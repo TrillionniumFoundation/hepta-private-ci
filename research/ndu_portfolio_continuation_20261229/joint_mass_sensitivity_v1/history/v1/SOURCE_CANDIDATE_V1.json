@@ -1,0 +1,110 @@
+{
+  "schema": "hepta.joint-mass-sensitivity.source-candidate.v1",
+  "status": "SOURCE_ONLY_READY_FOR_INDEPENDENT_REVIEW",
+  "author": "/root/general_ndu_solver",
+  "repository_full_name": "TrillionniumFoundation/hepta-private-ci",
+  "source_freeze": {
+    "path": "SOURCE_FREEZE_V1.json",
+    "bytes": 4661,
+    "lines": 143,
+    "sha256": "444399ac6c310241eeb5979cd2ffb44adc5e55a343020de47f39c6b8429c62e2",
+    "git_blob_sha1": "ee47f6e068833343b030244ece9974649c2b499f"
+  },
+  "source_locations": {
+    "path": "SOURCE_LOCATIONS_V1.json",
+    "bytes": 4006,
+    "lines": 122,
+    "sha256": "73cb07dcb458f9e4e2adeaa04d7a877a420e9053f7386c3972c8f9d8b071ccff",
+    "git_blob_sha1": "a1123a63ff1b88cb83ecce6577bc1b3920d5a265"
+  },
+  "mathematical_basis": {
+    "name": "BELIEF_MASS_ADJOINT_V2_ZH.md",
+    "bytes": 14106,
+    "lines": 259,
+    "sha256": "4f03a232342ab1ef2b997151b4673f8dceb82dd4f93fffb3317487477be703e6",
+    "git_blob_sha1": "624fa616044dac18d7280c60a4d2cf120c29118f",
+    "expected_match": true
+  },
+  "mathematical_delta_peer": {
+    "name": "DELTA_REVIEW_V2.json",
+    "bytes": 9541,
+    "lines": 278,
+    "sha256": "e0ca461db17b70697ed61d393bedfff92cb709eb99fe97a0b410a588d736f8f4",
+    "git_blob_sha1": "fc667e6206d3e3e113677d7b62c21f7da29439b5"
+  },
+  "new_runtime_modules": [
+    "science_repo/joint_mass_sensitivity_v1/work.py",
+    "science_repo/joint_mass_sensitivity_v1/contract.py",
+    "science_repo/joint_mass_sensitivity_v1/core.py",
+    "science_repo/joint_mass_sensitivity_v1/__init__.py"
+  ],
+  "independent_reference_and_fixtures": [
+    "qualification_reference/polynomial_reference.py",
+    "qualification_reference/fixtures.py"
+  ],
+  "documents": [
+    "METHOD_AND_BOUNDS_V1_ZH.md",
+    "QUALIFICATION_PLAN_V1_ZH.md",
+    "API_AND_SCOPE_V1_ZH.md",
+    "BASIS_REFERENCE_V1.json"
+  ],
+  "api": "directional_moments(JointDirection, *, deadline_ns: int, operation_limit: int = 4096) -> SensitivityResult",
+  "implemented": [
+    "strict Fraction and tuple admission with bounded dimensions and bits before gcd",
+    "right-hand affine local feasibility of b and joint K",
+    "fixed box-valued quadratic critic and analytic C+C^T gradient",
+    "positive-mass first/second moment adjoints",
+    "true first-order support birth and distinct zero-first-order branch",
+    "complete moments, variance and one-sided directions",
+    "bounded attempted work, monotonic deadline and errors without partial result",
+    "independent polynomial/quotient reference source, no candidate imports"
+  ],
+  "planned_qualification": {
+    "records": 26,
+    "positive": 8,
+    "rejections": 18,
+    "candidate_calls": 26,
+    "reference_calls": 8,
+    "maximum_shape_candidate_attempts": 2321,
+    "maximum_shape_reference_arithmetic": 2569,
+    "mid_second_branch_budget_case": {
+      "limit": 1500,
+      "expected_attempts": 1501,
+      "expected_completed_branches": 1
+    },
+    "preexpired_case_scope": "preexpired only; no claim of late timeout or retention coverage",
+    "all_expected_counts_are_unexecuted_paper_predictions": true
+  },
+  "activity": {
+    "ast_runs": 0,
+    "candidate_imports": 0,
+    "fixture_constructions": 0,
+    "numerical_evaluations": 0,
+    "ndu_roots": 0,
+    "autograd": 0,
+    "finite_differences": 0,
+    "models": 0,
+    "media": 0,
+    "science": 0,
+    "new_providers": 0
+  },
+  "scope": {
+    "critic_coefficient_directions": "unsupported; C fixed",
+    "actual_physical_kernel_binding": null,
+    "natural_calibration": null,
+    "actual_host_or_failure_cost": null,
+    "hcsn_or_full_neural_training": false,
+    "execution_authority": "DENY_ALL",
+    "actual_qualification_entry": "not yet authored",
+    "run_freeze": null
+  },
+  "integrity": {
+    "payload_files": 10,
+    "payload_bytes": 56275,
+    "all_payloads_exact_git_readback": true,
+    "git_tree_commit_ref_changes": 0,
+    "largest_payload_logical_group_lines": 355,
+    "provenance_and_metadata_group_lines": 424
+  },
+  "next_gate": "ROOT independent implementation review of source and proof; only afterward author a concrete qualification entry and transport for Runtime. No execution authorization is included."
+}

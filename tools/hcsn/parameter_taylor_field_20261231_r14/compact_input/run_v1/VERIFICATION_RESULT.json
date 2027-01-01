@@ -1,0 +1,336 @@
+{
+  "schema": "hepta.hcsn.r14.independent-compact-verification.v1",
+  "execution_id": "3b4416e7-8bbc-436e-941d-3b01936ba549",
+  "status": "completed",
+  "accepted": true,
+  "checks": {
+    "pre_enforced_resources": true,
+    "original_proof_and_extraction_chain": true,
+    "independent_157_leaf_proof_and_lift": true,
+    "eight_fixed_representation_rejections": true,
+    "bounded_saved_arithmetic_work": true,
+    "source_inputs_and_exact_attempt_counts": true
+  },
+  "inputs": {
+    "full_FIELD": {
+      "path": "/workspace/scratch/3c210f35677b/r14-compact-input-preparation-20261231-v1/FIELD.json",
+      "bytes": 6858811,
+      "sha256": "46ec4550742de460dd28689e6c20b4f00cb79047e107956005bd9dfc71d195f6"
+    },
+    "saved_proof": {
+      "path": "/workspace/scratch/3c210f35677b/r14-compact-input-preparation-20261231-v1/ROOT_SAVED_FIELD_REVIEW.json",
+      "bytes": 2097,
+      "sha256": "9106aca4ab2041c538692e0e28c1a6ecdf6fc76a510825a01f3acf08dbcedbec"
+    },
+    "extraction_result": {
+      "path": "/workspace/scratch/3c210f35677b/hcsn-r14-compact-input-20261231-v1/stage_extract/extraction/EXTRACTION_RESULT.json",
+      "bytes": 4125,
+      "sha256": "6199360f2f838b3c54cf9d086df391178b7521082159402698037403f8d4cbad"
+    },
+    "compact": {
+      "path": "/workspace/scratch/3c210f35677b/hcsn-r14-compact-input-20261231-v1/stage_extract/extraction/COMPACT_FIELD.json",
+      "bytes": 1003249,
+      "sha256": "7871f2217a41c5f855de1645ea0c172acc7560f6071bc800e75afc18fb8288eb"
+    }
+  },
+  "positive": {
+    "status": "completed",
+    "counts": {
+      "leaf_attempts": 157,
+      "binary64_identity_attempts": 3297,
+      "binary64_identities_completed": 3297,
+      "coefficient_identity_attempts": 3297,
+      "coefficient_identities_completed": 3297,
+      "bound_reconstruction_attempts": 157,
+      "taylor_values_read": 3297,
+      "bound_reconstructions_completed": 157,
+      "error_term_identity_attempts": 1256,
+      "error_term_identities_completed": 1256,
+      "leaves_completed": 157
+    },
+    "checks": {
+      "frozen_header": true,
+      "all_leaf_identities": true
+    },
+    "current_leaf": {
+      "index": 156,
+      "status": "completed"
+    },
+    "maximum_error": "233722393278571782707581640931536012069243139376636674638254080536399915895399350799747223774992974401496438307997760244437961107006639237942707521217685045358547359005213189596055421779489247892754161661997447207433836693351608848795151399884724704801282538506530727133183/1189613526782217997525951827875978810668449497061811265687400909508398478356979072053693743999173489795744776517148063650043776082377062448671712421913319692002721265324737364967205143786091489791908533802824301377127667586487837702072995127291105052059255811779691297641717915243773952"
+  },
+  "negative_controls": [
+    {
+      "name": "missing_last_leaf",
+      "status": "rejected",
+      "rejected": true,
+      "validation": {
+        "status": "started",
+        "counts": {},
+        "checks": {
+          "frozen_header": false
+        }
+      },
+      "mutation": {
+        "removed_leaf_index": 156
+      },
+      "mutated_bytes": 996767,
+      "mutated_sha256": "21aba23e209711008626db9bc704f3a093f0f1747df79948c5c71f16fa97d5d4",
+      "failure": {
+        "type": "ValueError",
+        "message": "Compact header"
+      }
+    },
+    {
+      "name": "node_bits",
+      "status": "rejected",
+      "rejected": true,
+      "validation": {
+        "status": "started",
+        "counts": {
+          "leaf_attempts": 1,
+          "binary64_identity_attempts": 1
+        },
+        "checks": {
+          "frozen_header": true,
+          "all_leaf_identities": false
+        },
+        "current_leaf": {
+          "index": 0,
+          "status": "started"
+        }
+      },
+      "mutation": {
+        "/patches/0/left_node/binary64_hex": "0000000000000000"
+      },
+      "mutated_bytes": 1003249,
+      "mutated_sha256": "5aab710036c08d6632c6d8c84a04fac036ff3309d9b98e4b7921aed474ca6b33",
+      "failure": {
+        "type": "ValueError",
+        "message": "Original binary64 bytes changed"
+      }
+    },
+    {
+      "name": "q_ratio",
+      "status": "rejected",
+      "rejected": true,
+      "validation": {
+        "status": "started",
+        "counts": {
+          "leaf_attempts": 1,
+          "binary64_identity_attempts": 3,
+          "binary64_identities_completed": 2
+        },
+        "checks": {
+          "frozen_header": true,
+          "all_leaf_identities": false
+        },
+        "current_leaf": {
+          "index": 0,
+          "status": "started"
+        }
+      },
+      "mutation": {
+        "/patches/0/q_coefficients/0": "-506614078513017503/144115188075855872000"
+      },
+      "mutated_bytes": 1003253,
+      "mutated_sha256": "8f45a848ee1ab1008bd8ded06a5e2d1f3e3e6498dfa5b6c1c82a41fc47a69a05",
+      "failure": {
+        "type": "ValueError",
+        "message": "Exact binary64 rational changed"
+      }
+    },
+    {
+      "name": "lifted_coefficient",
+      "status": "rejected",
+      "rejected": true,
+      "validation": {
+        "status": "started",
+        "counts": {
+          "leaf_attempts": 1,
+          "binary64_identity_attempts": 21,
+          "binary64_identities_completed": 21,
+          "coefficient_identity_attempts": 11,
+          "coefficient_identities_completed": 10
+        },
+        "checks": {
+          "frozen_header": true,
+          "all_leaf_identities": false
+        },
+        "current_leaf": {
+          "index": 0,
+          "status": "started"
+        }
+      },
+      "mutation": {
+        "/patches/0/coefficients/10": "1208888203690397221414051/1208925819614629174706176000"
+      },
+      "mutated_bytes": 1003258,
+      "mutated_sha256": "cefeff794ea6f889a9ce87c0752a7a4373fd56bd49d859fbe73c966bbe8a0e39",
+      "failure": {
+        "type": "ValueError",
+        "message": "Exact coefficient lift"
+      }
+    },
+    {
+      "name": "delta",
+      "status": "rejected",
+      "rejected": true,
+      "validation": {
+        "status": "started",
+        "counts": {},
+        "checks": {
+          "frozen_header": false
+        }
+      },
+      "mutation": {
+        "/delta_g": "0"
+      },
+      "mutated_bytes": 1002690,
+      "mutated_sha256": "4884523518b4200adcae54c4b853a7e97feb8aa4c823e3ddb41624e8768ba7ca",
+      "failure": {
+        "type": "ValueError",
+        "message": "Original uniform delta unchanged"
+      }
+    },
+    {
+      "name": "error_total",
+      "status": "rejected",
+      "rejected": true,
+      "validation": {
+        "status": "started",
+        "counts": {
+          "leaf_attempts": 1,
+          "binary64_identity_attempts": 21,
+          "binary64_identities_completed": 21,
+          "coefficient_identity_attempts": 21,
+          "coefficient_identities_completed": 21,
+          "bound_reconstruction_attempts": 1,
+          "taylor_values_read": 21,
+          "bound_reconstructions_completed": 1,
+          "error_term_identity_attempts": 8,
+          "error_term_identities_completed": 7
+        },
+        "checks": {
+          "frozen_header": true,
+          "all_leaf_identities": false
+        },
+        "current_leaf": {
+          "index": 0,
+          "status": "started"
+        }
+      },
+      "mutation": {
+        "/patches/0/error_terms/total": "0"
+      },
+      "mutated_bytes": 1002690,
+      "mutated_sha256": "02c1a4b1874dbc52eb79f6da1ba7d8c5cae66cbdea691647c3fd7369e1a56d09",
+      "failure": {
+        "type": "ValueError",
+        "message": "Compact error term preserved"
+      }
+    },
+    {
+      "name": "source_identity",
+      "status": "rejected",
+      "rejected": true,
+      "validation": {
+        "status": "started",
+        "counts": {},
+        "checks": {
+          "frozen_header": false
+        }
+      },
+      "mutation": {
+        "/source_FIELD/sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "mutated_bytes": 1003249,
+      "mutated_sha256": "4916abf9e95339c70a12b1bb0a4bcb69ce79864f2f59a6019792149ecc4d6b3e",
+      "failure": {
+        "type": "ValueError",
+        "message": "Original FIELD binding"
+      }
+    },
+    {
+      "name": "degree",
+      "status": "rejected",
+      "rejected": true,
+      "validation": {
+        "status": "started",
+        "counts": {},
+        "checks": {
+          "frozen_header": false
+        }
+      },
+      "mutation": {
+        "/degree": 19
+      },
+      "mutated_bytes": 1003249,
+      "mutated_sha256": "0092b5292319640ce91b40cbfd9b2d47fcf514194433edf0731403895f04d5c7",
+      "failure": {
+        "type": "ValueError",
+        "message": "Compact header"
+      }
+    }
+  ],
+  "failures": [],
+  "postflight_failures": [],
+  "source_sha256_before": "9f627488203d93516077cdc2eba1c66b49c2a53f87cc5906828efb0987f42070",
+  "qualified_for_science": true,
+  "new_financial_calls": 0,
+  "new_interval_oracle_calls": 0,
+  "new_ODE_solves": 0,
+  "new_FIELD_builds": 0,
+  "parameter_files_written": 0,
+  "counts": {
+    "read_attempts": 4,
+    "reads_completed": 4,
+    "postflight_attempts": 4,
+    "postflight_completed": 4,
+    "validation_attempts": 9,
+    "validations_completed": 1,
+    "negative_attempts": 8,
+    "negative_rejections": 8
+  },
+  "resources": {
+    "affinity": [
+      2
+    ],
+    "AS": [
+      268435456,
+      268435456
+    ],
+    "internal_seconds": 20,
+    "external_wall_required_seconds": 25
+  },
+  "current_read": {
+    "label": "compact",
+    "status": "completed"
+  },
+  "combined_validation_counts": {
+    "leaf_attempts": 161,
+    "binary64_identity_attempts": 3343,
+    "binary64_identities_completed": 3341,
+    "coefficient_identity_attempts": 3329,
+    "coefficient_identities_completed": 3328,
+    "bound_reconstruction_attempts": 158,
+    "taylor_values_read": 3318,
+    "bound_reconstructions_completed": 158,
+    "error_term_identity_attempts": 1264,
+    "error_term_identities_completed": 1263,
+    "leaves_completed": 157
+  },
+  "compact_identity": {
+    "bytes": 1003249,
+    "sha256": "7871f2217a41c5f855de1645ea0c172acc7560f6071bc800e75afc18fb8288eb",
+    "delta_g": "233722393278571782707581640931536012069243139376636674638254080536399915895399350799747223774992974401496438307997760244437961107006639237942707521217685045358547359005213189596055421779489247892754161661997447207433836693351608848795151399884724704801282538506530727133183/1189613526782217997525951827875978810668449497061811265687400909508398478356979072053693743999173489795744776517148063650043776082377062448671712421913319692002721265324737364967205143786091489791908533802824301377127667586487837702072995127291105052059255811779691297641717915243773952",
+    "original_FIELD_sha256": "46ec4550742de460dd28689e6c20b4f00cb79047e107956005bd9dfc71d195f6",
+    "extractor_sha256": "de7d0e94ec97d6640a4f3e76d546a1f253d6fa9d36fc3b83783431776daafe7e"
+  },
+  "source_sha256_after": "9f627488203d93516077cdc2eba1c66b49c2a53f87cc5906828efb0987f42070",
+  "seconds_before_final_write": 2.122960366999905,
+  "rusage": {
+    "user_seconds": 0.8666349999999999,
+    "system_seconds": 0.383418,
+    "maximum_rss_bytes": 39104512
+  }
+}

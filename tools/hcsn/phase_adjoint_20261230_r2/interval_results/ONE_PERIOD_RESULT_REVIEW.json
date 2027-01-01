@@ -1,0 +1,152 @@
+{
+  "schema": "hepta.hcsn.adjoint-result-readback-review.v1",
+  "reviewer_role": "Module author performing independent arithmetic readback of a separately executed result; not independent code audit.",
+  "result_commit": "3aad0fc3a06a4e0f0343222cd96aeb9a45036d21",
+  "result_execution_id": "48db1575-ac7d-4546-8cfa-b20c77ce4220",
+  "reviewed_scope": "Original fixed-duration one-reference-period loss, fixed initial state; no new ODE run.",
+  "new_numerical_execution_performed": false,
+  "checks": {
+    "eleven_fixed_source_hashes_match": true,
+    "exactly_66_reported_model_calls": true,
+    "stored_acceptance_matches_all_recorded_checks": true,
+    "all_fd_values_recompute": true,
+    "normalized_observation_jumps": true,
+    "recorded_terminal_right_zero": true,
+    "input_and_initial_directional_derivatives": true,
+    "empty_stderr_and_successful_wrapper": true
+  },
+  "finite_difference_arithmetic": [
+    {
+      "step": 0.0002,
+      "recomputed": {
+        "max_abs": 2.847971613382139e-11,
+        "relative_l2": 0.000002052110956487012
+      },
+      "reported": {
+        "max_abs": 2.847971613382139e-11,
+        "relative_l2": 0.000002052110956487012
+      },
+      "per_layer": [
+        {
+          "max_abs": 2.847971613382139e-11,
+          "relative_l2": 0.0000019980914490941344
+        },
+        {
+          "max_abs": 6.749507758159275e-12,
+          "relative_l2": 0.000021102972343390668
+        }
+      ]
+    },
+    {
+      "step": 0.00005,
+      "recomputed": {
+        "max_abs": 2.0797774428620323e-12,
+        "relative_l2": 1.528685861001592e-7
+      },
+      "reported": {
+        "max_abs": 2.0797774428620323e-12,
+        "relative_l2": 1.5286858610015926e-7
+      },
+      "per_layer": [
+        {
+          "max_abs": 2.0797774428620323e-12,
+          "relative_l2": 1.4235708987787904e-7
+        },
+        {
+          "max_abs": 8.274106204852668e-13,
+          "relative_l2": 0.0000025060690494045204
+        }
+      ]
+    }
+  ],
+  "observation_jump_arithmetic": [
+    {
+      "observation": 0,
+      "time": 5.301443262897551,
+      "normalized_jump_max_abs_error": 0,
+      "left_right_identity_max_abs_error": 0
+    },
+    {
+      "observation": 1,
+      "time": 10.602886525795101,
+      "normalized_jump_max_abs_error": 0,
+      "left_right_identity_max_abs_error": 0
+    },
+    {
+      "observation": 2,
+      "time": 15.904329788692653,
+      "normalized_jump_max_abs_error": 0,
+      "left_right_identity_max_abs_error": 0
+    },
+    {
+      "observation": 3,
+      "time": 21.205773051590203,
+      "normalized_jump_max_abs_error": 0,
+      "left_right_identity_max_abs_error": 0
+    }
+  ],
+  "direction_arithmetic": [
+    {
+      "kind": "inputs_direction",
+      "step": 0.0002,
+      "recomputed_analytic": -0.000019870055964167018,
+      "analytic_record_error": 0,
+      "recomputed_difference": {
+        "max_abs": 2.4163756323007483e-11,
+        "relative_l2": 0.0000012160875128555851
+      }
+    },
+    {
+      "kind": "inputs_direction",
+      "step": 0.00005,
+      "recomputed_analytic": -0.000019870055964167018,
+      "analytic_record_error": 0,
+      "recomputed_difference": {
+        "max_abs": 1.3333698464193956e-12,
+        "relative_l2": 6.710447918963389e-8
+      }
+    },
+    {
+      "kind": "initial_direction",
+      "step": 0.0002,
+      "recomputed_analytic": 0.000055738356034663395,
+      "analytic_record_error": 0,
+      "recomputed_difference": {
+        "max_abs": 1.5980082130733495e-9,
+        "relative_l2": 0.000028670634418941302
+      }
+    },
+    {
+      "kind": "initial_direction",
+      "step": 0.00005,
+      "recomputed_analytic": 0.000055738356034663395,
+      "analytic_record_error": 0,
+      "recomputed_difference": {
+        "max_abs": 1.0020022454175579e-10,
+        "relative_l2": 0.0000017976921423480448
+      }
+    }
+  ],
+  "call_accounting": {
+    "count": 66,
+    "sum_recorded_model_seconds": 193.65105200499875,
+    "qualification_seconds": 193.73983428600013,
+    "wrapper_seconds": 198.30123851200005,
+    "total_reported_rhs": 32491
+  },
+  "performance": {
+    "adjoint_single_sample_seconds": 6.856569262999983,
+    "forward_single_sample_seconds": 6.373576352999862,
+    "adjoint_to_forward_single_sample_ratio": 1.0757805168165577,
+    "forward_rhs": 556,
+    "adjoint_rhs": 959,
+    "dense_backing_bytes": 8744,
+    "peak_rss_measured": false
+  },
+  "qualifications": [
+    "One-period means a fixed finite horizon equal to the old lower-cell reference period, not a full four-state periodic BVP derivative.",
+    "One h=2e-4 initial-state directional difference is 2.8671e-5, below but close to the predeclared 3e-5 threshold; h=5e-5 is 1.7977e-6.",
+    "No statistical performance or constant-total-memory claim; the retained forward dense trajectory grows with accepted steps.",
+    "Three-period result was still unknown after an environment disconnect at the time of this review."
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "schema": "hepta.final-format-staging-failure.v1",
+  "job_id": "1a2c17e9211-49c7-14ee4",
+  "state": "failed",
+  "exit_code": 1,
+  "formatter_executed": false,
+  "reason": "Existing GOV02 helper/test were already formatted by prior just fmt; stale preformat identity guard stopped restaging before the formatter.",
+  "original_formatted_job": "1a2c175d228-49c7-14db5",
+  "prior_receipt_scope": "Recorded pre-format staged source identities and unchanged Rust source set; did not record Python post-format identities.",
+  "python_ast_equal_for_both_files": true,
+  "formatted_files": [
+    {
+      "path": "scripts/hepta_legacy_documents.py",
+      "bytes": 4457,
+      "sha256": "05007532bf7cd9dbb2edf5424a85239287d013622bd300dac01dcfbefbf1726e",
+      "lines": 141,
+      "git_blob": "0abd8865c322212b7216c713c362046b8a00022d"
+    },
+    {
+      "path": "scripts/test_hepta_legacy_documents.py",
+      "bytes": 10921,
+      "sha256": "d198fe2238611450c4160880b781a7c4f27df4d691d6153242f89aea9fb140c4",
+      "lines": 282,
+      "git_blob": "3afce5257eaaa04f62b9bf54d6fc4d0b932cb2a9"
+    }
+  ],
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 14, in <module>\n    assert allowed_previous.get(item['path'])==sha(p.read_bytes()),item['path']\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: scripts/hepta_legacy_documents.py\nError in sys.excepthook:\nTraceback (most recent call last):\n  File \"/usr/lib/python3/dist-packages/apport_python_hook.py\", line 238, in partial_apport_excepthook\n    return apport_excepthook(binary, exc_type, exc_obj, exc_tb)\n  File \"/usr/lib/python3/dist-packages/apport_python_hook.py\", line 122, in apport_excepthook\n    report[\"ExecutableTimestamp\"] = str(int(os.stat(binary).st_mtime))\n                                            ~~~~~~~^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/var/tmp/hepta-test-82bfb0d6061d/repo/-c'\n\nOriginal exception was:\nTraceback (most recent call last):\n  File \"<string>\", line 14, in <module>\n    assert allowed_previous.get(item['path'])==sha(p.read_bytes()),item['path']\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: scripts/hepta_legacy_documents.py\n",
+  "retry": "v2 stages already formatted exact Python sources, verifies all staged post-format identities, and performs no Rust tests."
+}

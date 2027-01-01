@@ -1,0 +1,35 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-I",
+      "-S",
+      "-c",
+      "import hashlib,json,pathlib,sys\nP=json.load(sys.stdin);B=pathlib.Path(\"/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/rust_progress_tail_ndu_candidate_v1\");O=B/\"build_after_fix_v2\"\ndef ident(p):\n h=hashlib.sha256()\n with p.open(\"rb\") as f:\n  for block in iter(lambda:f.read(1048576),b\"\"):h.update(block)\n return {\"bytes\":p.stat().st_size,\"sha256\":h.hexdigest()}\ndef put(name,value):\n p=O/name;b=(value if isinstance(value,str) else json.dumps(value,indent=2,allow_nan=False)+\"\\n\").encode()\n if p.exists():assert p.read_bytes()==b,name\n else:p.write_bytes(b)\nr=json.loads((O/\"FINAL_BUILD_CONTINUATION_RECEIPT.json\").read_bytes())\nassert P[\"status\"][\"state\"]==\"succeeded\" and P[\"status\"][\"exit_code\"]==0\nassert r[\"passed\"] and not r[\"tests_repeated\"] and not r[\"just_fix_repeated\"] and not r[\"scientific_execution\"]\nput(\"HEPTA_START.json\",P[\"start\"]);put(\"HEPTA_STATUS.json\",P[\"status\"]);put(\"ACTUAL_BUILD_CONTINUATION.py\",P[\"script\"])\nput(\"HEPTA_STDOUT.log\",P[\"stdout\"]);put(\"HEPTA_STDERR.log\",P[\"stderr\"])\nfreeze=json.loads(pathlib.Path(r[\"source_freeze\"][\"path\"]).read_bytes())\nsummary={\"schema\":\"hepta.progress-tail-build-continuation-summary.v2\",\"authoritative_job\":P[\"status\"][\"job_id\"],\"authoritative_exit\":0,\"original_tests\":112,\"tests_repeated\":False,\"source_files\":151,\"mechanical_fix_accepted_by_root\":r[\"root_clippy_review\"],\"source_freeze\":r[\"source_freeze\"],\"final_receipt\":{\"path\":str(O/\"FINAL_BUILD_CONTINUATION_RECEIPT.json\"),**ident(O/\"FINAL_BUILD_CONTINUATION_RECEIPT.json\")},\"binary\":r[\"retained_binary\"],\"elapsed_seconds\":r[\"elapsed_seconds\"],\"prior_failed_gate_retained\":r[\"prior_failed_gate\"],\"science_executed\":False}\nput(\"BUILD_CONTINUATION_SUMMARY.json\",summary)\nprint(json.dumps({\"summary\":{\"path\":str(O/\"BUILD_CONTINUATION_SUMMARY.json\"),**ident(O/\"BUILD_CONTINUATION_SUMMARY.json\")},\"final\":summary[\"final_receipt\"],\"freeze_keys\":list(freeze),\"scientific_limits\":freeze[\"scientific_limits\"],\"qualification_argv\":freeze[\"qualification_argv\"],\"prior_keys\":[k for k in freeze if \"prior\" in k],\"qualifier\":freeze[\"qualifier\"]},allow_nan=False))\n"
+    ],
+    "created_unix_ms": 1798568599851,
+    "cwd": null,
+    "env_keys": [],
+    "executable": "/usr/bin/python3",
+    "execution_mode": "operator",
+    "host": "rog",
+    "id": "1a2c30ae12b-49c7-18d79",
+    "idempotency_key": "ndu-macro-build-v2-archive-20261229",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2c30ae12b-49c7-18d79",
+    "request_digest": "bf9fb236cf9e3f1a289143088c2e618649b92ef87e0dc2d21d6bd4fcb49a717b",
+    "request_fingerprint": 13807950931022463000,
+    "ssh_target": "rog-ts",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a2c30ae12b-49c7-18d79"
+  },
+  "launch": {
+    "backend": "systemd",
+    "launcher_pid": null,
+    "ok": true,
+    "unit": "hepta-runtime-job-1a2c30ae12b-49c7-18d79"
+  },
+  "local_record_pending": false,
+  "reused": false
+}

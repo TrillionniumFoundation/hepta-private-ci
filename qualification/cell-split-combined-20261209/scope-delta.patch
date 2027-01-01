@@ -1,0 +1,196 @@
+diff --git a/codex-rs/hepta-runtime/src/cell_split.rs b/codex-rs/hepta-runtime/src/cell_split.rs
+--- a/codex-rs/hepta-runtime/src/cell_split.rs
++++ b/codex-rs/hepta-runtime/src/cell_split.rs
+@@ -21,6 +21,7 @@
+ #[path = "cell_split_persistence.rs"]
+ mod persistence;
+ use persistence::JOURNAL_VERSION;
++use persistence::JournalDirectorySync;
+ use persistence::SNAPSHOT_VERSION;
+ use persistence::JournalState;
+ use persistence::PersistedEnvelope;
+@@ -301,7 +302,7 @@
+         // A previous writer may have renamed this envelope and then failed to
+         // synchronize its directory. Reconcile the visible entry under the
+         // same lock before returning it as a persistent owner.
+-        sync_journal_directory(path)?;
++        sync_journal_directory(path, JournalDirectorySync::Ancestry)?;
+         Ok(Self {
+             plan,
+             handoff_plan_digest,
+@@ -423,7 +424,15 @@
+                     return Err(CellSplitMigrationError::JournalIo);
+                 }
+             }
+-            if let Err(error) = write_atomic(path, &envelope) {
++            // Creation reaches sequence 1 only after synchronizing the whole
++            // directory chain. Reopen also establishes that invariant before
++            // returning an owner. Later replaces change only the parent entry.
++            let directory_sync = if self.journal.sequence == 0 {
++                JournalDirectorySync::Ancestry
++            } else {
++                JournalDirectorySync::Parent
++            };
++            if let Err(error) = write_atomic(path, &envelope, directory_sync) {
+                 if error == CellSplitMigrationError::JournalDurabilityUnknown {
+                     // Do not retry or roll back an indeterminate publication
+                     // from this stale in-memory journal. A locked reopen must
+diff --git a/codex-rs/hepta-runtime/src/cell_split_persistence.rs b/codex-rs/hepta-runtime/src/cell_split_persistence.rs
+--- a/codex-rs/hepta-runtime/src/cell_split_persistence.rs
++++ b/codex-rs/hepta-runtime/src/cell_split_persistence.rs
+@@ -24,6 +24,14 @@
+     pub(super) sequence: u64,
+     pub(super) head: Digest32,
+     pub(super) witness: Digest32,
++}
++
++/// The directory chain is established on create/reopen. Later replacements
++/// change only the immediate parent's entry while that namespace stays stable.
++#[derive(Clone, Copy, Debug)]
++pub(super) enum JournalDirectorySync {
++    Parent,
++    Ancestry,
+ }
+ 
+ #[derive(Clone, Debug, Serialize, Deserialize)]
+@@ -181,6 +189,7 @@
+ pub(super) fn write_atomic(
+     path: &Path,
+     envelope: &PersistedEnvelope,
++    directory_sync: JournalDirectorySync,
+ ) -> Result<(), CellSplitMigrationError> {
+     let parent = path
+         .parent()
+@@ -194,14 +203,16 @@
+         .map_err(|_| CellSplitMigrationError::JournalIo)?;
+     file.persist(path)
+         .map_err(|_| CellSplitMigrationError::JournalIo)?;
+-    sync_journal_directory(path)?;
++    sync_journal_directory(path, directory_sync)?;
+     Ok(())
+ }
+ 
+-/// On Unix, acknowledge the renamed entry and any directories created by
+-/// `lock_journal` only after their containing directories are synchronized.
++/// On Unix, synchronize the directory entries required by this owner state.
+ /// Failure is indeterminate: the new envelope may already be visible.
+-pub(super) fn sync_journal_directory(path: &Path) -> Result<(), CellSplitMigrationError> {
++pub(super) fn sync_journal_directory(
++    path: &Path,
++    directory_sync: JournalDirectorySync,
++) -> Result<(), CellSplitMigrationError> {
+     #[cfg(unix)]
+     {
+         let parent = path
+@@ -210,14 +221,18 @@
+             .unwrap_or_else(|| Path::new("."));
+         let parent = fs::canonicalize(parent)
+             .map_err(|_| CellSplitMigrationError::JournalDurabilityUnknown)?;
+-        for directory in parent.ancestors() {
++        let limit = match directory_sync {
++            JournalDirectorySync::Parent => 1,
++            JournalDirectorySync::Ancestry => usize::MAX,
++        };
++        for directory in parent.ancestors().take(limit) {
+             File::open(directory)
+                 .and_then(|directory| directory.sync_all())
+                 .map_err(|_| CellSplitMigrationError::JournalDurabilityUnknown)?;
+         }
+     }
+     #[cfg(not(unix))]
+-    let _ = path;
++    let _ = (path, directory_sync);
+     Ok(())
+ }
+ 
+diff --git a/codex-rs/hepta-runtime/src/cell_split_tests.rs b/codex-rs/hepta-runtime/src/cell_split_tests.rs
+--- a/codex-rs/hepta-runtime/src/cell_split_tests.rs
++++ b/codex-rs/hepta-runtime/src/cell_split_tests.rs
+@@ -772,3 +772,65 @@
+     assert_eq!(fs::read(&path).expect("unchanged journal"), bytes);
+     assert!(directory.path().join(".hepta-cell-split-fsync-observed").exists());
+ }
++
++#[cfg(target_os = "linux")]
++#[test]
++#[ignore = "requires the qualification directory-fsync fault interposer"]
++fn audit_directory_sync_error_checks_ancestry_on_create_and_reopen() {
++    let directory = tempdir().expect("tempdir");
++    let path = directory.path().join("new/owner/cell-split.journal");
++    let parent = parent();
++    let plan = plan(&parent);
++    let marker = directory_sync_fault(directory.path(), "any");
++    assert!(
++        CellSplitMigrationOwnerV1::create_persistent(
++            &path,
++            plan.clone(),
++            digest("handoff"),
++            parent,
++            children(),
++        )
++        .is_err(),
++        "a new directory chain cannot be acknowledged before ancestor sync"
++    );
++    fs::remove_file(marker).expect("clear ancestor fault");
++    let mut owner = CellSplitMigrationOwnerV1::reopen_persistent(
++        &path,
++        plan.clone(),
++        digest("handoff"),
++        children(),
++    )
++    .expect("reconcile and establish the existing directory chain");
++
++    let marker = directory_sync_fault(directory.path(), "any");
++    let snapshot = owner
++        .snapshot(generation(7))
++        .expect("only the already established immediate parent changes");
++    owner
++        .migrate(&snapshot, generation(7), generation(8))
++        .expect("candidate commit after immediate-parent synchronization");
++    let state = owner.state().clone();
++    let bytes = fs::read(&path).expect("committed envelope");
++    drop(owner);
++    assert!(
++        CellSplitMigrationOwnerV1::reopen_persistent(
++            &path,
++            plan.clone(),
++            digest("handoff"),
++            children(),
++        )
++        .is_err(),
++        "reopen must establish ancestry again instead of trusting sequence"
++    );
++    assert_eq!(fs::read(&path).expect("unchanged journal"), bytes);
++    fs::remove_file(marker).expect("clear ancestor fault");
++    let reopened =
++        CellSplitMigrationOwnerV1::reopen_persistent(&path, plan, digest("handoff"), children())
++            .expect("reconcile the same committed envelope");
++    assert_eq!(reopened.state(), &state);
++    assert_eq!(reopened.phase(), CellSplitPhaseV1::Committed);
++    assert_eq!(fs::read(&path).expect("unchanged journal"), bytes);
++    let observed = fs::read_to_string(directory.path().join(".hepta-cell-split-fsync-observed"))
++        .expect("ancestor sync faults were reached");
++    assert_eq!(observed.lines().count(), 2);
++}
+diff --git a/codex-rs/hepta-runtime/CELL_SPLIT_MIGRATION.md b/codex-rs/hepta-runtime/CELL_SPLIT_MIGRATION.md
+--- a/codex-rs/hepta-runtime/CELL_SPLIT_MIGRATION.md
++++ b/codex-rs/hepta-runtime/CELL_SPLIT_MIGRATION.md
+@@ -38,10 +38,14 @@
+ in-memory snapshot format remains V1.
+ 
+ On Unix, a successful persistent write also synchronizes the containing
+-directory and its ancestry. Synchronizing the ancestry covers directories that
+-`lock_journal` creates automatically. The state directory and the path to it
+-must remain stable while an owner is live; this is also required for adjacent
+-file locks to identify the same writer domain. The filesystem and device must
++directory. Creation and reopening synchronize its full ancestry to cover
++directories that `lock_journal` creates automatically. Once this directory
++chain is established, later writes by the same live owner synchronize only
++the parent changed by the rename. Sequence 1 is acknowledged only after the
++initial full synchronization; reopening establishes the full chain before
++returning an owner regardless of the retained sequence. The state directory
++and the path to it must remain stable while an owner is live; adjacent file
++locks also require this to identify the same writer domain. The filesystem and device must
+ honor their synchronization contract. Non-Unix publication retains its existing
+ atomic-file behavior; this implementation does not claim directory durability
+ on those platforms.

@@ -1,0 +1,58 @@
+{
+  "schema": "hepta.controlled-drift-calibration.root-acceptance.v1",
+  "status": "ACCEPTED_SOURCE_THEORY_WITH_SCOPE",
+  "author_and_acceptor": "root",
+  "independent_reviewer": "natural_inputs_decoder",
+  "paper": {
+    "git_blob": "45a4b093354290a1392dc539c10ea9b1247471a8",
+    "bytes": 13207,
+    "sha256": "a138312154d80f51ea55dbcc0c473123252a149b46e1d16a288ad94c95c26b68",
+    "lines": 188
+  },
+  "independent_review": {
+    "git_blob": "68ba03fbda76dcfc530d13266f039d84ba03a7a1",
+    "bytes": 11824,
+    "sha256": "7e89e0a1dc2c4844ab13139668cd08bb0caa0e6e7a3d0115743abf85388c6142",
+    "lines": 276,
+    "manual_checks": 30,
+    "passed": 30,
+    "required_changes": 0
+  },
+  "basis_exact_checks": [
+    {
+      "path": "CONTROLLED_DRIFT_CALIBRATION_AND_NDU_V1_ZH.md",
+      "exact": true
+    },
+    {
+      "path": "basis/ADAPTIVE_SAMPLING_TIME_UNIFORM_NDU_V2_ZH.md",
+      "exact": true
+    },
+    {
+      "path": "basis/BELIEF_NDU_ENCODER_AND_POLICY_V1_ZH.md",
+      "exact": true
+    }
+  ],
+  "accepted_results": [
+    "Time-uniform TV coverage of empirical laws around the random average of predictable conditional laws.",
+    "Saturated drift ledger U_t=min(N_t,U_(t-1)+N_t*eta_t), including all changed unvisited rows.",
+    "Current/counterfactual/surrogate triangle bound r+U/N+b+h and correct zero-sample/singleton branches.",
+    "Fixed-time finite-CTMC Duhamel row-TV bound h*norm_inf(Q-Q')/2 and joint-emission extension.",
+    "Complete visible-policy NDU value/regret bounds and same-objective improvement threshold, with explicit cross-time assumptions.",
+    "Bounded same-denominator u64 representation and two manual invariant anchors."
+  ],
+  "limitations": [
+    "True-law eta needs a valid pathwise bound or an additional simultaneous probabilistic event; model parameter changes alone do not supply it.",
+    "Native ABI, drift-ledger implementation/qualification, natural calibration, initial-law drift and actual costs remain open.",
+    "No global neural-parameter optimum or arbitrary-environment cross-time monotonicity is established."
+  ],
+  "execution": {
+    "ast": 0,
+    "compilation": 0,
+    "candidate_calls": 0,
+    "numerical_experiments": 0,
+    "statistical_samples": 0,
+    "models": 0
+  },
+  "publication_authorization": "Normal fast-forward publication of the complete paper, both exact basis papers, full peer/identity/readout/manifest and this acceptance. Preserve concurrent changes and all original source history.",
+  "next_implementation": "An isolated bounded u64 drift ledger is being prepared separately; this mathematics acceptance does not count its tests as executed."
+}

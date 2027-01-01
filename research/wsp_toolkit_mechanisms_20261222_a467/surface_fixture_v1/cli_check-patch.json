@@ -1,0 +1,7 @@
+{
+  "command": "check-patch",
+  "returncode": 0,
+  "stderr": "",
+  "stdout": "{\n  \"n_tensors\": 1,\n  \"total_nnz\": 2048,\n  \"l0_fraction\": 0.07126949,\n  \"max_rank\": 1,\n  \"within_l0_budget\": null,\n  \"within_rank_budget\": true,\n  \"ok\": true,\n  \"warnings\": [],\n  \"tensors\": [\n    {\n      \"name\": \"model.layers.1.mlp.up_proj.weight\",\n      \"shape\": [\n        64,\n        32\n      ],\n      \"dtype\": \"float32\",\n      \"nnz\": 2048,\n      \"frobenius_norm\": 0.983306,\n      \"rel_norm_to_base\": 0.110351,\n      \"rank\": 1,\n      \"nonfinite\": false\n    }\n  ],\n  \"tensors_truncated\": false\n}\n",
+  "wall_seconds": 0.2776786530012032
+}

@@ -1,0 +1,171 @@
+{
+  "schema": "hepta.tv104-signed-dag-ordinary-test-plan.v1",
+  "status": "SOURCE_ONLY_NOT_EXECUTED",
+  "source_generation": "ff20bf75e2433b9aaa5c5c6c40b2b09e2dc7ea4cd56826ce76be3a72e78cd07b",
+  "test_source": {
+    "path": "tests/test_tv104_bounded_dag.py",
+    "git_blob": "3bc58568187495e0388e4c65aa90cc7534e4627f",
+    "bytes": 13149,
+    "sha256": "ad50218ae2d451dc2c29ef001ebdcc86505bb88d5ee2f50d41077c36d876d0cc",
+    "lines": 234
+  },
+  "module": "test_tv104_bounded_dag",
+  "class": "IntegrationTests",
+  "import_roots": [
+    "science_repo",
+    "tests"
+  ],
+  "launcher": "Existing bounded ordinary-test carrier; no new runner or provider route.",
+  "cases": [
+    {
+      "method": "test_wide104_and_mixed_legacy_backup",
+      "new_evaluate": 1,
+      "legacy_evaluate": 0,
+      "returns": 1,
+      "refusals_or_injected_failures": 0,
+      "tv_enclose_attempts": 1,
+      "tv_enclose_returns": 1,
+      "tv_rational_attempts_and_returns": 2,
+      "public_leaf_calls": 2,
+      "backups": 2
+    },
+    {
+      "method": "test_complete_outer_scope_binding",
+      "new_evaluate": 10,
+      "legacy_evaluate": 0,
+      "returns": 0,
+      "refusals_or_injected_failures": 10,
+      "tv_enclose_attempts": 0,
+      "tv_enclose_returns": 0,
+      "tv_rational_attempts_and_returns": 0,
+      "public_leaf_calls": 0,
+      "backups": 0
+    },
+    {
+      "method": "test_row_scope_and_ordered_axis",
+      "new_evaluate": 4,
+      "legacy_evaluate": 0,
+      "returns": 0,
+      "refusals_or_injected_failures": 4,
+      "tv_enclose_attempts": 4,
+      "tv_enclose_returns": 0,
+      "tv_rational_attempts_and_returns": 0,
+      "public_leaf_calls": 0,
+      "backups": 0
+    },
+    {
+      "method": "test_row_catalog_cannot_omit_or_add_nodes",
+      "new_evaluate": 2,
+      "legacy_evaluate": 0,
+      "returns": 0,
+      "refusals_or_injected_failures": 2,
+      "tv_enclose_attempts": 0,
+      "tv_enclose_returns": 0,
+      "tv_rational_attempts_and_returns": 0,
+      "public_leaf_calls": 0,
+      "backups": 0
+    },
+    {
+      "method": "test_zero_history_and_wrong_common_denominator",
+      "new_evaluate": 2,
+      "legacy_evaluate": 0,
+      "returns": 0,
+      "refusals_or_injected_failures": 2,
+      "tv_enclose_attempts": 2,
+      "tv_enclose_returns": 0,
+      "tv_rational_attempts_and_returns": 0,
+      "public_leaf_calls": 0,
+      "backups": 0
+    },
+    {
+      "method": "test_later_row_failure_preserves_first_row",
+      "new_evaluate": 1,
+      "legacy_evaluate": 0,
+      "returns": 0,
+      "refusals_or_injected_failures": 1,
+      "tv_enclose_attempts": 2,
+      "tv_enclose_returns": 1,
+      "tv_rational_attempts_and_returns": 2,
+      "public_leaf_calls": 0,
+      "backups": 0
+    },
+    {
+      "method": "test_same_work_midrow_deadline_keeps_prefix",
+      "new_evaluate": 1,
+      "legacy_evaluate": 0,
+      "returns": 0,
+      "refusals_or_injected_failures": 1,
+      "tv_enclose_attempts": 1,
+      "tv_enclose_returns": 0,
+      "tv_rational_attempts_and_returns": 1,
+      "public_leaf_calls": 0,
+      "backups": 0
+    },
+    {
+      "method": "test_existing_budget_is_not_reset",
+      "new_evaluate": 1,
+      "legacy_evaluate": 0,
+      "returns": 0,
+      "refusals_or_injected_failures": 1,
+      "tv_enclose_attempts": 0,
+      "tv_enclose_returns": 0,
+      "tv_rational_attempts_and_returns": 0,
+      "public_leaf_calls": 0,
+      "backups": 0
+    },
+    {
+      "method": "test_final_checkpoint_keeps_provisional",
+      "new_evaluate": 1,
+      "legacy_evaluate": 0,
+      "returns": 0,
+      "refusals_or_injected_failures": 1,
+      "tv_enclose_attempts": 1,
+      "tv_enclose_returns": 1,
+      "tv_rational_attempts_and_returns": 2,
+      "public_leaf_calls": 2,
+      "backups": 1
+    },
+    {
+      "method": "test_original_public_entry_and_32bit_gate_unchanged",
+      "new_evaluate": 0,
+      "legacy_evaluate": 3,
+      "returns": 1,
+      "refusals_or_injected_failures": 2,
+      "tv_enclose_attempts": 0,
+      "tv_enclose_returns": 0,
+      "tv_rational_attempts_and_returns": 0,
+      "public_leaf_calls": 1,
+      "backups": 0
+    }
+  ],
+  "totals": {
+    "methods": 10,
+    "new_evaluate": 23,
+    "legacy_evaluate": 3,
+    "public_evaluate_total": 26,
+    "returns": 2,
+    "refusals_or_injected_failures": 24,
+    "tv_enclose_attempts": 11,
+    "tv_enclose_returns": 3,
+    "tv_rational_attempts": 7,
+    "tv_rational_returns": 7,
+    "public_leaf_calls": 5,
+    "backups": 3,
+    "phi_calls": 6,
+    "moments": 9,
+    "inverse_calls": 3
+  },
+  "declared_fault_injections": [
+    "Same original Work subclass raises an original OptimizationDeadline object immediately after one TV rational conversion.",
+    "Same original Work subclass raises an original OptimizationDeadline object after the outer Evaluation provisional is retained."
+  ],
+  "work_scope": "All production steps within an evaluation share the same caller Work. Independent ordinary cases use their declared separate Work. Actual inherited library counters are not reset. Whole-suite carrier deadline and resources are bound by Runtime.",
+  "expected_host_cost": null,
+  "actual_test_calls": 0,
+  "actual_scientific_calls": 0,
+  "no_new_oracle": true,
+  "no_tv_extremal_solver_calls": true,
+  "no_model_calls": true,
+  "no_native_calls": true,
+  "syntax_validation": "Manual source reading only; AST/import/test executions remain zero."
+}

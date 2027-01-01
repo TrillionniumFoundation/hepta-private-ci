@@ -1,0 +1,414 @@
+{
+  "actual": {
+    "guarded_arithmetic": {
+      "cap": 100000,
+      "every_comparison_counted": false,
+      "max_preoperation_bits": 240,
+      "max_value_bits": 125,
+      "method_calls": 294
+    },
+    "ledger": {
+      "actual": {
+        "candidate_returned": {
+          "original_rhs": 1236,
+          "shared_numeric_guard_rhs": 1236
+        },
+        "candidate_started": {
+          "original_rhs": 1236,
+          "shared_numeric_guard_rhs": 1236
+        },
+        "parent_returned": 1236,
+        "parent_started": 1236
+      },
+      "new_BFS": 0,
+      "new_DP": 0,
+      "new_PMF": 0,
+      "original_phase_sources_loaded": true,
+      "phase": "actual",
+      "solver_calls_started": 0,
+      "target_returned": true,
+      "target_started": true
+    },
+    "numeric_profiles_complete": 2,
+    "resources": {
+      "artifact_bytes_before_seal": 686189,
+      "cpu_process_total": 0.183041188,
+      "expanded_bytes": 0,
+      "logs_bytes_before_seal": 0,
+      "max_RSS_KiB": 43248,
+      "research_bytes_charged": 1249002,
+      "research_bytes_verified": 1249002,
+      "wall_active": 0.1801716780755669,
+      "wall_since_process_entry": 2.633311728015542
+    }
+  },
+  "exact": {
+    "guarded_arithmetic": {
+      "cap": 1500000,
+      "every_comparison_counted": false,
+      "max_preoperation_bits": 2152,
+      "max_value_bits": 1142,
+      "method_calls": 795653
+    },
+    "ledger": {
+      "new_BFS": 0,
+      "new_DP": 0,
+      "new_PMF": 0,
+      "original_phase_sources_loaded": true,
+      "phase": "exact",
+      "solver_calls_started": 0,
+      "target_returned": true,
+      "target_started": true
+    },
+    "numeric_profiles_complete": 0,
+    "resources": {
+      "artifact_bytes_before_seal": 48329,
+      "cpu_process_total": 0.966036144,
+      "expanded_bytes": 0,
+      "logs_bytes_before_seal": 0,
+      "max_RSS_KiB": 37692,
+      "research_bytes_charged": 1968777,
+      "research_bytes_verified": 1968777,
+      "wall_active": 0.9597381521016359,
+      "wall_since_process_entry": 2.4462559029925615
+    }
+  },
+  "gradient_guarded": {
+    "guarded_arithmetic": {
+      "cap": 1000,
+      "every_comparison_counted": false,
+      "max_preoperation_bits": 0,
+      "max_value_bits": 0,
+      "method_calls": 0
+    },
+    "ledger": {
+      "new_BFS": 0,
+      "new_DP": 0,
+      "new_PMF": 0,
+      "optimizer_call_returned": true,
+      "optimizer_call_started": true,
+      "original_phase_sources_loaded": true,
+      "phase": "gradient_guarded",
+      "shared_numeric_guard_rhs": {
+        "acceleration_sqrt_returned": 8192,
+        "coefficient_product_terms_returned": 1587360978,
+        "final_reconstructions_returned": 1,
+        "final_reconstructions_started": 1,
+        "gradient_row_visits_returned": 16195584,
+        "gradient_row_visits_started": 16195584,
+        "gradients_returned": 8192,
+        "gradients_started": 8192,
+        "gradients_validated": 8192,
+        "iterations_completed": 8192,
+        "iterations_started": 8192,
+        "matrix_forward_returned": 8193,
+        "matrix_forward_started": 8193,
+        "matrix_transpose_returned": 8193,
+        "matrix_transpose_started": 8193,
+        "orthant_projections_returned": 8192,
+        "trace_norm_dots_returned": 8192,
+        "trace_norm_dots_started": 8192,
+        "trace_norm_product_terms_returned": 401408,
+        "trace_records_completed": 8192,
+        "trace_records_started": 8192
+      },
+      "solver_calls_started": 0,
+      "target_returned": true,
+      "target_started": true
+    },
+    "numeric_profiles_complete": 2,
+    "resources": {
+      "artifact_bytes_before_seal": 2362191,
+      "cpu_process_total": 0.478451213,
+      "expanded_bytes": 0,
+      "logs_bytes_before_seal": 0,
+      "max_RSS_KiB": 42104,
+      "research_bytes_charged": 941503,
+      "research_bytes_verified": 941503,
+      "wall_active": 0.46821210300549865,
+      "wall_since_process_entry": 1.4688298508990556
+    }
+  },
+  "gradient_original": {
+    "guarded_arithmetic": {
+      "cap": 1000,
+      "every_comparison_counted": false,
+      "max_preoperation_bits": 0,
+      "max_value_bits": 0,
+      "method_calls": 0
+    },
+    "ledger": {
+      "new_BFS": 0,
+      "new_DP": 0,
+      "new_PMF": 0,
+      "optimizer_call_returned": true,
+      "optimizer_call_started": true,
+      "original_phase_sources_loaded": true,
+      "original_rhs": {
+        "acceleration_sqrt_returned": 8192,
+        "coefficient_product_terms_returned": 1587360978,
+        "final_reconstructions_returned": 1,
+        "final_reconstructions_started": 1,
+        "gradient_row_visits_returned": 16195584,
+        "gradient_row_visits_started": 16195584,
+        "gradients_returned": 8192,
+        "gradients_started": 8192,
+        "gradients_validated": 8192,
+        "iterations_completed": 8192,
+        "iterations_started": 8192,
+        "matrix_forward_returned": 8193,
+        "matrix_forward_started": 8193,
+        "matrix_transpose_returned": 8193,
+        "matrix_transpose_started": 8193,
+        "orthant_projections_returned": 8192,
+        "trace_norm_dots_returned": 8192,
+        "trace_norm_dots_started": 8192,
+        "trace_norm_product_terms_returned": 401408,
+        "trace_records_completed": 8192,
+        "trace_records_started": 8192
+      },
+      "phase": "gradient_original",
+      "solver_calls_started": 0,
+      "target_returned": true,
+      "target_started": true
+    },
+    "numeric_profiles_complete": 2,
+    "resources": {
+      "artifact_bytes_before_seal": 2362165,
+      "cpu_process_total": 0.479090931,
+      "expanded_bytes": 0,
+      "logs_bytes_before_seal": 0,
+      "max_RSS_KiB": 41752,
+      "research_bytes_charged": 941503,
+      "research_bytes_verified": 941503,
+      "wall_active": 0.4715281950775534,
+      "wall_since_process_entry": 0.989992996910587
+    }
+  },
+  "prepare": {
+    "guarded_arithmetic": {
+      "cap": 250000,
+      "every_comparison_counted": false,
+      "max_preoperation_bits": 2152,
+      "max_value_bits": 1076,
+      "method_calls": 2812
+    },
+    "ledger": {
+      "new_BFS": 0,
+      "new_DP": 0,
+      "new_PMF": 0,
+      "original_phase_sources_loaded": true,
+      "phase": "prepare",
+      "qualification": {
+        "complete": true,
+        "optimizer_calls_returned": 4,
+        "optimizer_calls_started": 4,
+        "real_axis_rejection_call_returned": true,
+        "real_axis_rejection_call_started": true,
+        "real_axis_rejection_ledger": {
+          "original_rhs": {
+            "acceleration_sqrt_returned": 0,
+            "coefficient_product_terms_returned": 0,
+            "final_reconstructions_returned": 0,
+            "final_reconstructions_started": 0,
+            "gradient_row_visits_returned": 0,
+            "gradient_row_visits_started": 0,
+            "gradients_returned": 0,
+            "gradients_started": 0,
+            "gradients_validated": 0,
+            "iterations_completed": 0,
+            "iterations_started": 0,
+            "matrix_forward_returned": 0,
+            "matrix_forward_started": 0,
+            "matrix_transpose_returned": 0,
+            "matrix_transpose_started": 0,
+            "orthant_projections_returned": 0,
+            "trace_norm_dots_returned": 0,
+            "trace_norm_dots_started": 0,
+            "trace_norm_product_terms_returned": 0,
+            "trace_records_completed": 0,
+            "trace_records_started": 0
+          }
+        },
+        "tests": [
+          {
+            "actual_word_feasibility_not_assumed": true,
+            "dimension": 1,
+            "dual_gap": "0",
+            "exact_optimum": "1/2",
+            "name": "analytic_projection_0",
+            "passed": true,
+            "point_squared_error": "0",
+            "rows": 1
+          },
+          {
+            "actual_word_feasibility_not_assumed": true,
+            "dimension": 1,
+            "dual_gap": "0",
+            "exact_optimum": "1/2",
+            "name": "analytic_projection_1",
+            "passed": true,
+            "point_squared_error": "0",
+            "rows": 1
+          },
+          {
+            "actual_word_feasibility_not_assumed": true,
+            "dimension": 2,
+            "dual_gap": "1/5070602400912917605986812821504",
+            "exact_optimum": "1",
+            "name": "analytic_projection_2",
+            "passed": true,
+            "point_squared_error": "1/2535301200456458802993406410752",
+            "rows": 2
+          },
+          {
+            "actual_word_feasibility_not_assumed": true,
+            "dimension": 1,
+            "dual_gap": "0",
+            "exact_optimum": "1/2",
+            "name": "analytic_projection_3",
+            "passed": true,
+            "point_squared_error": "0",
+            "rows": 2
+          },
+          {
+            "name": "zero_edit_geometry",
+            "passed": true
+          },
+          {
+            "name": "protected_signed_zero_rejected",
+            "passed": true
+          },
+          {
+            "name": "outside_original_ball_rejected",
+            "passed": true
+          },
+          {
+            "name": "guard_formula",
+            "passed": true
+          },
+          {
+            "name": "payload_not_admitted",
+            "passed": true
+          },
+          {
+            "name": "real_axis_guard",
+            "passed": true
+          }
+        ],
+        "tiny_full_gradients_validated": 1024,
+        "tiny_ledger": {
+          "qualification_0": {
+            "acceleration_sqrt_returned": 256,
+            "coefficient_product_terms_returned": 514,
+            "final_reconstructions_returned": 1,
+            "final_reconstructions_started": 1,
+            "gradient_row_visits_returned": 256,
+            "gradient_row_visits_started": 256,
+            "gradients_returned": 256,
+            "gradients_started": 256,
+            "gradients_validated": 256,
+            "iterations_completed": 256,
+            "iterations_started": 256,
+            "matrix_forward_returned": 257,
+            "matrix_forward_started": 257,
+            "matrix_transpose_returned": 257,
+            "matrix_transpose_started": 257,
+            "orthant_projections_returned": 256,
+            "trace_norm_dots_returned": 256,
+            "trace_norm_dots_started": 256,
+            "trace_norm_product_terms_returned": 256,
+            "trace_records_completed": 256,
+            "trace_records_started": 256
+          },
+          "qualification_1": {
+            "acceleration_sqrt_returned": 256,
+            "coefficient_product_terms_returned": 514,
+            "final_reconstructions_returned": 1,
+            "final_reconstructions_started": 1,
+            "gradient_row_visits_returned": 256,
+            "gradient_row_visits_started": 256,
+            "gradients_returned": 256,
+            "gradients_started": 256,
+            "gradients_validated": 256,
+            "iterations_completed": 256,
+            "iterations_started": 256,
+            "matrix_forward_returned": 257,
+            "matrix_forward_started": 257,
+            "matrix_transpose_returned": 257,
+            "matrix_transpose_started": 257,
+            "orthant_projections_returned": 256,
+            "trace_norm_dots_returned": 256,
+            "trace_norm_dots_started": 256,
+            "trace_norm_product_terms_returned": 256,
+            "trace_records_completed": 256,
+            "trace_records_started": 256
+          },
+          "qualification_2": {
+            "acceleration_sqrt_returned": 256,
+            "coefficient_product_terms_returned": 2056,
+            "final_reconstructions_returned": 1,
+            "final_reconstructions_started": 1,
+            "gradient_row_visits_returned": 512,
+            "gradient_row_visits_started": 512,
+            "gradients_returned": 256,
+            "gradients_started": 256,
+            "gradients_validated": 256,
+            "iterations_completed": 256,
+            "iterations_started": 256,
+            "matrix_forward_returned": 257,
+            "matrix_forward_started": 257,
+            "matrix_transpose_returned": 257,
+            "matrix_transpose_started": 257,
+            "orthant_projections_returned": 256,
+            "trace_norm_dots_returned": 256,
+            "trace_norm_dots_started": 256,
+            "trace_norm_product_terms_returned": 512,
+            "trace_records_completed": 256,
+            "trace_records_started": 256
+          },
+          "qualification_3": {
+            "acceleration_sqrt_returned": 256,
+            "coefficient_product_terms_returned": 1028,
+            "final_reconstructions_returned": 1,
+            "final_reconstructions_started": 1,
+            "gradient_row_visits_returned": 512,
+            "gradient_row_visits_started": 512,
+            "gradients_returned": 256,
+            "gradients_started": 256,
+            "gradients_validated": 256,
+            "iterations_completed": 256,
+            "iterations_started": 256,
+            "matrix_forward_returned": 257,
+            "matrix_forward_started": 257,
+            "matrix_transpose_returned": 257,
+            "matrix_transpose_started": 257,
+            "orthant_projections_returned": 256,
+            "trace_norm_dots_returned": 256,
+            "trace_norm_dots_started": 256,
+            "trace_norm_product_terms_returned": 256,
+            "trace_records_completed": 256,
+            "trace_records_started": 256
+          }
+        }
+      },
+      "qualification_call_returned": true,
+      "qualification_call_started": true,
+      "solver_calls_started": 0,
+      "target_returned": true,
+      "target_started": true
+    },
+    "numeric_profiles_complete": 2,
+    "resources": {
+      "artifact_bytes_before_seal": 2667277,
+      "cpu_process_total": 0.335131247,
+      "expanded_bytes": 0,
+      "logs_bytes_before_seal": 0,
+      "max_RSS_KiB": 54216,
+      "research_bytes_charged": 1946993,
+      "research_bytes_verified": 1946993,
+      "wall_active": 0.41572122694924474,
+      "wall_since_process_entry": 0.507017927011475
+    }
+  }
+}

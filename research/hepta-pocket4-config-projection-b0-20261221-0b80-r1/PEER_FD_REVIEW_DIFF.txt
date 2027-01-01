@@ -1,0 +1,26 @@
+--- probe_config.pre_peer_fd_review_v1.py
++++ probe_config.DRAFT.py
+@@ -187,8 +187,9 @@
+     try:
+         link = binding['references'][0]
+         linkfd = open_path(link['path'], False)
+-        held.append((linkfd, metadata(os.fstat(linkfd)), 'fragment_link'))
+         counts['endpoints_opened'] += 1
++        held.append((linkfd, None, 'fragment_link'))
++        held[-1] = (linkfd, metadata(os.fstat(linkfd)), 'fragment_link')
+         need(held[-1][1] == link['metadata'] and held[-1][1]['kind'] == 'symlink', 'LINK_METADATA_CHANGED')
+         buf = ct.create_string_buffer(4097)
+         counts['readlink_calls'] += 1
+@@ -206,9 +207,10 @@
+                   for r in binding['references'][1:]]
+         for row in files:
+             fd = open_path(row['path'], True)
++            counts['endpoints_opened'] += 1
++            held.append((fd, None, row['role']))
+             before = metadata(os.fstat(fd))
+-            held.append((fd, before, row['role']))
+-            counts['endpoints_opened'] += 1
++            held[-1] = (fd, before, row['role'])
+             need(before['kind'] == 'regular' and before['nlink'] == 1 and
+                  0 <= before['size_bytes'] <= row['cap'], 'REGULAR_FILE_SCOPE')
+             if row['expected'] is not None:

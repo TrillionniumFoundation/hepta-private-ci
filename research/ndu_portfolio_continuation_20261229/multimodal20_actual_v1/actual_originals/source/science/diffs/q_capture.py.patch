@@ -1,0 +1,20 @@
+--- a/basis/fixedlaw20_templates/q_capture.py
++++ b/science_repo/fixed_law_multimodal_qualification_v1/q_capture.py
+@@ -4,11 +4,12 @@
+ import struct
+ 
+ FIELDS = {
+-    "Case": ("name", "kind", "problem", "max_evaluations", "operation_limit",
+-             "mask", "weights", "expected_exception"),
+-    "Problem": ("task_id", "law_id", "fee_catalog_id", "label_ids", "model_ids",
+-                "predictions", "nodes", "supports", "information_scope"),
+-    "LogLeaf": ("context", "outcome"),
++    "Case": ("name", "operation", "problem", "mask", "weights",
++             "max_evaluations", "operation_limit", "expected_exception"),
++    "Problem": ("task_id", "law_id", "fee_catalog_id", "utility_id", "model_ids",
++                "modalities", "eta", "nodes", "supports", "information_scope"),
++    "Modality": ("modality_id", "label_ids", "context_ids", "predictions"),
++    "JointLogLeaf": ("scenario_id", "contexts", "outcomes"),
+     "ChanceNode": ("children", "probabilities"), "PaidSupport": ("mask", "fees")}
+ 
+ 

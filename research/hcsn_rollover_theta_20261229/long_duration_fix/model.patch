@@ -1,0 +1,21 @@
+--- a/tools/hcsn/direct_stem_20261227/upstream/model.py
++++ b/tools/hcsn/direct_stem_20261227/upstream/model.py
+@@ -57,9 +57,15 @@
+     db=torch.exp(-BOUNDARY_RATE*dt); da=torch.exp(-lam*dt)
+     gap=(lam-BOUNDARY_RATE)*dt
+     near=gap.abs()<1e-4
+-    safe_gap=torch.where(near,torch.ones_like(gap),gap)
+-    blend=torch.where(near,1+gap*(-.5+gap*(1/6-gap/24)),-torch.expm1(-gap)/safe_gap)
+-    integral=dt*db*blend
++    absolute_gap=gap.abs()
++    safe_gap=torch.where(near,torch.ones_like(gap),absolute_gap)
++    # Scale by the slower decay. A negative gap otherwise evaluates exp(+|gap|)
++    # and can overflow before multiplication by the underflowed faster decay.
++    decay=torch.where(gap>=0,db,da)
++    tail=decay*(-torch.expm1(-absolute_gap)/safe_gap)
++    series_gap=torch.where(near,gap,torch.zeros_like(gap))
++    near_integral=db*(1+series_gap*(-.5+series_gap*(1/6-series_gap/24)))
++    integral=dt*torch.where(near,near_integral,tail)
+     g=BOUNDARY_RATE*.25*hit*integral
+     rb=-torch.expm1(-BOUNDARY_RATE*dt)*steady-g*equilibrium
+     ra=-torch.expm1(-lam*dt)*equilibrium

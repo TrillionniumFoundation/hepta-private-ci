@@ -1,0 +1,54 @@
+{
+  "schema": "hepta.anytime8.readonly-recovery-inputs.v1",
+  "source_job_id": "1a2cb80d80b-13a23-3249",
+  "source_authority_safe_projection": {
+    "at_unix_ms": 1798710606780,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 1,
+    "job_id": "1a2cb80d80b-13a23-3249",
+    "log_bytes": {
+      "stderr": {
+        "seen": 1581,
+        "stored": 1581
+      },
+      "stdout": {
+        "seen": 0,
+        "stored": 0
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "failed",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "source_authority_is_projection": true,
+  "outer_streams": {
+    "stdout": "",
+    "stderr": "Traceback (most recent call last):\n  File \"/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/time_uniform_confidence_test_transport_v1/RUN_ONCE.py\", line 155, in <module>\n    if __name__==\"__main__\":main()\n                            ^^^^^^\n  File \"/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/time_uniform_confidence_test_transport_v1/RUN_ONCE.py\", line 150, in main\n    if failure.primary is not None:raise failure.primary.with_traceback(failure.tb)\n                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/time_uniform_confidence_test_transport_v1/RUN_ONCE.py\", line 97, in main\n    xml=read(jp,2*1024**2);put(root/\"JUNIT.xml\",xml,2*1024**2)\n        ^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/time_uniform_confidence_test_transport_v1/retention.py\", line 10, in read\n    p=Path(path);s=p.lstat()\n                   ^^^^^^^^^\n  File \"/usr/lib/python3.12/pathlib.py\", line 849, in lstat\n    return self.stat(follow_symlinks=False)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/pathlib.py\", line 842, in stat\n    return os.stat(self, follow_symlinks=follow_symlinks)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/time_uniform_confidence_target_v1/nextest/local/junit.xml'\n"
+  },
+  "source_run_sha256": "8d4b5f12d50fda7ae4b403723babbb65b0787b4e3cd31a22f8a30494b88833d2",
+  "root_gate_blob": "4bc62812fadfa956aef8c193dc833375f39b685c",
+  "junit_original": {
+    "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/time_uniform_confidence_checkout_v3/repo/codex-rs/target/nextest/local/junit.xml",
+    "bytes": 2047,
+    "sha256": "dd76ba703b65e1b76bbedd15993b916165862b3c31303ba4bd2f928cca6fe1ac"
+  },
+  "original_failure_preserved": true,
+  "additional_test_runs": 0
+}

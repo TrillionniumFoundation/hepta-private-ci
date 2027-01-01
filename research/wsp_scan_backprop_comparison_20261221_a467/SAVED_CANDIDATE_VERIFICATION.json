@@ -1,0 +1,248 @@
+{
+  "backward_calls": 0,
+  "cache_file_sha256": "f0fc38d572b770cf6c404615124f3b7c23df3ad365b4bf70af7b33551490060b",
+  "candidate_count": 8,
+  "candidates": [
+    {
+      "archive_sha256": "39e1b158a9e3eb5c0d19d962150f881fa74fbd0fa3aff6194c0a9eb450eb35a7",
+      "changed_coordinates": 738697,
+      "child_params_sha256": "2a83b737b8c6b618fad72976a6ea488cdd47d2ea2d40ecf7165e7a5e8fe54d5b",
+      "family": "seq_grad_full",
+      "grid_index": 0,
+      "lr": 0.001,
+      "name": "seq_grad_full_lr0_step10",
+      "official_support": true,
+      "permitted_coordinates": 803975,
+      "serialized_values_restored_exactly": true,
+      "steps": 10,
+      "training_ce": 0.027689840644598007
+    },
+    {
+      "archive_sha256": "858a3d83346e55f13371b05fbb7cfe14b0da28c467eb163125c32cfd84089c1c",
+      "changed_coordinates": 757678,
+      "child_params_sha256": "af091128511fc7f02b6d7b59d4516a6b37358fec996c36c601c7bc9a5d7f9f41",
+      "family": "seq_grad_full",
+      "grid_index": 1,
+      "lr": 0.01,
+      "name": "seq_grad_full_lr1_step10",
+      "official_support": true,
+      "permitted_coordinates": 803975,
+      "serialized_values_restored_exactly": true,
+      "steps": 10,
+      "training_ce": 6.947655200958252
+    },
+    {
+      "archive_sha256": "ba5eb762bf4f1507966e2acc32cb06fa905fb78fa641a98a2e34f88dd8019c94",
+      "changed_coordinates": 2951,
+      "child_params_sha256": "9815e4b54f86a38951e01b5a382038ee4fccb462d1f274fce651d164eca04fd8",
+      "family": "seq_grad_emb_head",
+      "grid_index": 0,
+      "lr": 0.001,
+      "name": "seq_grad_emb_head_lr0_step10",
+      "official_support": true,
+      "permitted_coordinates": 3079,
+      "serialized_values_restored_exactly": true,
+      "steps": 10,
+      "training_ce": 7.832660742224107e-09
+    },
+    {
+      "archive_sha256": "bdf96672a6b4c72e22fb2193a4e7b1e87b9e19b12951f6a8d30da6415309b07c",
+      "changed_coordinates": 2951,
+      "child_params_sha256": "586dfab8df9e0dc39f69016cdfd152ccace729be8e3719cb36f637f3987ce782",
+      "family": "seq_grad_emb_head",
+      "grid_index": 1,
+      "lr": 0.01,
+      "name": "seq_grad_emb_head_lr1_step10",
+      "official_support": true,
+      "permitted_coordinates": 3079,
+      "serialized_values_restored_exactly": true,
+      "steps": 10,
+      "training_ce": 0.06507460027933121
+    },
+    {
+      "archive_sha256": "2584493727036fb06f09696d6174cd9ca1f09180d898c2f30b175713053515be",
+      "changed_coordinates": 128,
+      "child_params_sha256": "0838bf0684e796281da0cc0841b30e7c79e89f10fd5176e02965f9851064cd5c",
+      "family": "seq_grad_new_row",
+      "grid_index": 0,
+      "lr": 0.001,
+      "name": "seq_grad_new_row_lr0_step10",
+      "official_support": true,
+      "permitted_coordinates": 128,
+      "serialized_values_restored_exactly": true,
+      "steps": 10,
+      "training_ce": 5.234509714568958e-09
+    },
+    {
+      "archive_sha256": "001d9b31a47924c761ef694acb9bab9329b831e91497cb497dd0db91a46e4bb6",
+      "changed_coordinates": 128,
+      "child_params_sha256": "8a83535eca5de69062d7056cdd799d4e87a008761b58bb5959cd96057b839afe",
+      "family": "seq_grad_new_row",
+      "grid_index": 1,
+      "lr": 0.01,
+      "name": "seq_grad_new_row_lr1_step10",
+      "official_support": true,
+      "permitted_coordinates": 128,
+      "serialized_values_restored_exactly": true,
+      "steps": 10,
+      "training_ce": 5.272717817916828e-09
+    },
+    {
+      "archive_sha256": "884ee35c66a9fb310f2a185744d1943f9e5bb62d972fb535be420529521c632f",
+      "changed_coordinates": 257,
+      "child_params_sha256": "4d396b3e9837514161284588514271fa776bd73625dcebea331e91462c364572",
+      "family": "same257",
+      "grid_index": 0,
+      "lr": 0.001,
+      "name": "same257_lr0_step10",
+      "official_support": false,
+      "permitted_coordinates": 257,
+      "serialized_values_restored_exactly": true,
+      "steps": 10,
+      "training_ce": 4.202891368265682e-09
+    },
+    {
+      "archive_sha256": "922dc3676222c8a485221d940960235680205a5dbabf69e3e085287ce1860876",
+      "changed_coordinates": 257,
+      "child_params_sha256": "b8a739d58095a2d6c170b67b76012a68129a470626c72eaacb00795555dd86ce",
+      "family": "same257",
+      "grid_index": 1,
+      "lr": 0.01,
+      "name": "same257_lr1_step10",
+      "official_support": false,
+      "permitted_coordinates": 257,
+      "serialized_values_restored_exactly": true,
+      "steps": 10,
+      "training_ce": 4.088267058222073e-09
+    }
+  ],
+  "completed": true,
+  "cpu_seconds": 2.007775479,
+  "model_forwards": 0,
+  "official_selected_procedures": {
+    "seq_grad_emb_head": {
+      "new_full_test_model_forward_claimed": false,
+      "readout": {
+        "new": {
+          "broken": 0,
+          "delta": 0.0,
+          "em_base": 0.0,
+          "em_child": 0.0,
+          "fixed": 0,
+          "n": 2568,
+          "token_acc_base": 0.8759410695742471,
+          "token_acc_child": 0.8759410695742471
+        },
+        "old": {
+          "broken": 0,
+          "delta": 0.0,
+          "em_base": 0.996,
+          "em_child": 0.996,
+          "fixed": 0,
+          "n": 1000,
+          "token_acc_base": 0.999875,
+          "token_acc_child": 0.999875
+        }
+      },
+      "reused_prior_exact_model_and_test_identity": true,
+      "selected": {
+        "changed_coordinates": 0,
+        "child_params_sha256": "9cee872c639d5d419cf759c9cff80ec86462b5533fdb64252220efd0a93126bc",
+        "grid_index": -1,
+        "lr": null,
+        "name": "base",
+        "steps": 0,
+        "training_ce": 5.234509714568958e-09
+      }
+    },
+    "seq_grad_full": {
+      "new_full_test_model_forward_claimed": false,
+      "readout": {
+        "new": {
+          "broken": 0,
+          "delta": 0.0,
+          "em_base": 0.0,
+          "em_child": 0.0,
+          "fixed": 0,
+          "n": 2568,
+          "token_acc_base": 0.8759410695742471,
+          "token_acc_child": 0.8759410695742471
+        },
+        "old": {
+          "broken": 0,
+          "delta": 0.0,
+          "em_base": 0.996,
+          "em_child": 0.996,
+          "fixed": 0,
+          "n": 1000,
+          "token_acc_base": 0.999875,
+          "token_acc_child": 0.999875
+        }
+      },
+      "reused_prior_exact_model_and_test_identity": true,
+      "selected": {
+        "changed_coordinates": 0,
+        "child_params_sha256": "9cee872c639d5d419cf759c9cff80ec86462b5533fdb64252220efd0a93126bc",
+        "grid_index": -1,
+        "lr": null,
+        "name": "base",
+        "steps": 0,
+        "training_ce": 5.234509714568958e-09
+      }
+    },
+    "seq_grad_new_row": {
+      "new_full_test_model_forward_claimed": false,
+      "readout": {
+        "new": {
+          "broken": 0,
+          "delta": 0.0,
+          "em_base": 0.0,
+          "em_child": 0.0,
+          "fixed": 0,
+          "n": 2568,
+          "token_acc_base": 0.8759410695742471,
+          "token_acc_child": 0.8759410695742471
+        },
+        "old": {
+          "broken": 0,
+          "delta": 0.0,
+          "em_base": 0.996,
+          "em_child": 0.996,
+          "fixed": 0,
+          "n": 1000,
+          "token_acc_base": 0.999875,
+          "token_acc_child": 0.999875
+        }
+      },
+      "reused_prior_exact_model_and_test_identity": true,
+      "selected": {
+        "changed_coordinates": 0,
+        "child_params_sha256": "9cee872c639d5d419cf759c9cff80ec86462b5533fdb64252220efd0a93126bc",
+        "grid_index": -1,
+        "lr": null,
+        "name": "base",
+        "steps": 0,
+        "training_ce": 5.234509714568958e-09
+      }
+    }
+  },
+  "optimizer_steps": 0,
+  "rejected_candidate_test_quality": "unmeasured",
+  "same257_full_test_quality": "unmeasured",
+  "same257_selected": {
+    "changed_coordinates": 257,
+    "child_params_sha256": "b8a739d58095a2d6c170b67b76012a68129a470626c72eaacb00795555dd86ce",
+    "family": "same257",
+    "grid_index": 1,
+    "lr": 0.01,
+    "name": "same257_lr1_step10",
+    "official_support": false,
+    "permitted_coordinates": 257,
+    "steps": 10,
+    "training_ce": 4.088267058222073e-09
+  },
+  "schema": "scan-saved-candidates-and-cached-base-audit-v1",
+  "scope": "Artifact roundtrip and cached scores for unchanged selected models; not fresh test evaluation or a strong-training impossibility claim",
+  "test_content_sha256": "32f4aea890601a2193db6b704c3475fe3408812b391f79a455f1e9a15d6c393a",
+  "wall_seconds": 2.364614215999609
+}

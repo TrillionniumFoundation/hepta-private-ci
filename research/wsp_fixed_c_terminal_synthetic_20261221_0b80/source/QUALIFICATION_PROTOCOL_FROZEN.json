@@ -1,0 +1,93 @@
+{
+  "Actor": 0,
+  "Bellman_DP": 0,
+  "actual_worlds": 0,
+  "capture": "Bash time real/user/sys and external tool return/exit; Python clocks/RSS explicitly before final result write",
+  "case_counts": {
+    "incomplete": 2,
+    "path": 6,
+    "rejection": 12,
+    "terminal": 20,
+    "total": 40
+  },
+  "failure_rule": "retain logs/error/partial counts; any failed guard is failure, not partial success",
+  "inputs": {
+    "MATHEMATICS_AND_SCOPE_ZH.md": {
+      "bytes": 10710,
+      "sha256": "856b50abfeb1addf4cd3f0f0e7ebfdacaccc387be9d01048dca9a0f273ae39e0"
+    },
+    "SOURCE_DIFF_V1_V2_ZH.md": {
+      "bytes": 1216,
+      "sha256": "ea915e7a80e5ac4b168c339cc9e2bc5eb9db95655a4b7a648186a6e9c8885f36"
+    },
+    "SYNTHETIC_INPUTS.json": {
+      "bytes": 143103,
+      "sha256": "5505b67f9a7e09cc11fa7cef91e5f9ca0447b48749d693788c1892f90b85fe66"
+    },
+    "SYNTHETIC_QUALIFICATION_SCOPE_ZH.md": {
+      "bytes": 5037,
+      "sha256": "74dcf2982dc5c90e473a5879aab28b2525c9f3fe6d10e159215ad3db85c91dfb"
+    },
+    "TERMINAL_BOX_STATIC_REVIEW_ZH.md": {
+      "bytes": 2948,
+      "sha256": "6fbf26dbca6c7d992f3cd5598b0def396fc6747bfb6809d7951cb876e162ec3c"
+    },
+    "bruteforce_reference.py": {
+      "bytes": 3751,
+      "sha256": "84de4c57571da8f1a948360c27df3f295d74aee7debf89670747ef9b78f37376"
+    },
+    "build_synthetic_inputs.py": {
+      "bytes": 7841,
+      "sha256": "c2d44e56cd25bfae4f0ef4174ce63482f01342e5430dda527c4754389be2bb4e"
+    },
+    "fixed_path.py": {
+      "bytes": 7999,
+      "sha256": "525f69167c1bd2e10230b79a70267f8de739df44032614c4e1506f989bb389f2"
+    },
+    "launch_qualification_once.sh": {
+      "bytes": 149,
+      "sha256": "85a2ff81fabd8dfd9ab1e9dd9ebfe7e0db8d264fe836482b6834bb155e347c9c"
+    },
+    "path_reference.py": {
+      "bytes": 6782,
+      "sha256": "0f353f4e2b4fc5b3cb88a8c48dfc09f557bc2210d4490ffcd38cb9df09d7d37b"
+    },
+    "qualification_cases.py": {
+      "bytes": 8113,
+      "sha256": "c1aaa339373737095ed8b1abb850f947a94bc71fd8aa9a511dfda9566cab6668"
+    },
+    "qualify_synthetic.py": {
+      "bytes": 6089,
+      "sha256": "9f50376677db49ccd5935eaf5bcd2a03013e00cfa466282e82c00f97a93462b8"
+    },
+    "terminal_box.py": {
+      "bytes": 10884,
+      "sha256": "47cce47010fabd737a2eebdbfe55a18af79d0e530565811a3821ac2a7294277d"
+    }
+  },
+  "launch": "bash launch_qualification_once.sh",
+  "new_worlds": 0,
+  "old_UNKNOWN_job_unchanged": "952a45d1-418c-466a-a8ae-fbf79072039e",
+  "one_time_guard": "exclusive output_once directory plus EXECUTION_STARTED.json; never overwrite/retry same event",
+  "prior_source_review_v2_sha256": "056966d04dae5c16e4497f398d65234c672c654c7f7adeede05c06e27fb5b908",
+  "reference": "all deterministic terminal tables and all pairwise root mixtures; independently realized binary/STOP payoff and finite eta",
+  "required_before_execution": "root full source/input/resource review and explicit one-run authorization",
+  "resource": {
+    "Fraction_bit_limit": 16384,
+    "address_space_bytes": 268435456,
+    "affinity_cpus": 1,
+    "file_limit_bytes": 4194304,
+    "inner_wall_seconds": 40,
+    "nice_increment": 15,
+    "nofile": 64,
+    "outer_kill_wall_seconds": 45,
+    "output_total_limit_bytes": 8388608,
+    "python_cpu_hard_seconds": 31,
+    "python_cpu_soft_seconds": 30,
+    "result_reserve_bytes": 1048576
+  },
+  "schema": "hepta-fixed-C-terminal-synthetic-qualification-v1",
+  "science_scope": "synthetic only; no actual305, model, cloud or UNKNOWN job access",
+  "source_delta_from_v2": "Only verify_eta explicitly rejects >1 strict fractional coordinate; prior v1 and v2 remain immutable",
+  "status": "FROZEN_PENDING_ROOT_AUTHORIZATION"
+}

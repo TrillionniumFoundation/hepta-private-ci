@@ -1,0 +1,51 @@
+{
+  "scientific_request": {
+    "args": [
+      "-B",
+      "/tmp/wsp0b80-confirm64-original-ast-v2/run_event.py",
+      "/tmp/wsp0b80-confirm64-original-ast-v2",
+      "e98e9725633dcc48dfc446f576c39adc52fdd7b82363fa11a210cf99ca6155f9"
+    ],
+    "cpu_quota_percent": 100,
+    "cwd": "/tmp/wsp0b80-confirm64-original-ast-v2",
+    "env": {
+      "BLIS_NUM_THREADS": "1",
+      "CUDA_VISIBLE_DEVICES": "-1",
+      "HIP_VISIBLE_DEVICES": "",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "ROCR_VISIBLE_DEVICES": "",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    },
+    "executable": "/usr/bin/python3",
+    "host": "rog",
+    "idempotency_key": "wsp0b80-confirm64-original-ast-reviewed-once-v2",
+    "memory_max_bytes": 2147483648,
+    "nice": 15,
+    "timeout_seconds": 930
+  },
+  "observer_request": {
+    "host": "rog",
+    "executable": "/usr/bin/python3",
+    "args": [
+      "-B",
+      "-c",
+      "from pathlib import Path\nimport hashlib,json,os,resource,time,traceback\nroot=Path('/tmp/wsp0b80-confirm64-original-ast-v2')\nstart=time.monotonic();result={'schema':'originalast64-live-resource-observation-v1','Actor':0,'fit':0,'DP':0,'read_only':True}\ntry:\n while not (root/'execution/RESOURCE_PARTITIONS_ACTIVE.json').exists():\n  if time.monotonic()-start>40:raise TimeoutError('waiting for approved partitions only')\n  time.sleep(.1)\n raw=(root/'execution/RESOURCE_PARTITIONS_ACTIVE.json').read_bytes();parts=json.loads(raw)\n run=json.loads((root/'execution/RUN_START.json').read_bytes())\n assert run['source_protocol_sha256']=='e98e9725633dcc48dfc446f576c39adc52fdd7b82363fa11a210cf99ca6155f9'\n pids={name:item['pid'] for name,item in parts['children'].items()}\n first_status=Path('/proc/'+str(pids['actor'])+'/status').read_text()\n pids['controller']=int(next(line.split()[1] for line in first_status.splitlines() if line.startswith('PPid:')))\n observed={}\n for name,pid in pids.items():\n  assert type(pid) is int and pid>0\n  base=Path('/proc')/str(pid);cg=base.joinpath('cgroup').read_text()\n  lines=[line.split(':',2) for line in cg.splitlines()];assert len(lines)==1 and lines[0][:2]==['0','']\n  group=lines[0][2];path=Path('/sys/fs/cgroup')/group.lstrip('/')\n  limits=base.joinpath('limits').read_text()\n  observed[name]={'pid':pid,'cgroup':group,'memory_max':path.joinpath('memory.max').read_text().strip(),'memory_current':path.joinpath('memory.current').read_text().strip(),'cpu_max':path.joinpath('cpu.max').read_text().strip(),'limits':[line for line in limits.splitlines() if line.startswith(('Max cpu time','Max file size','Max address space'))]}\n groups={v['cgroup'] for v in observed.values()}\n assert len(groups)==1 and all(v['memory_max']=='2147483648' for v in observed.values())\n result.update(completed=True,source_protocol_sha256=run['source_protocol_sha256'],partition_sha256=hashlib.sha256(raw).hexdigest(),observed=observed,shared_H_MemoryMax_2GiB_verified=True)\nexcept BaseException as e:\n result.update(completed=False,error={'type':type(e).__name__,'message':str(e),'traceback':traceback.format_exc()})\nresult.update(CPU_seconds=resource.getrusage(resource.RUSAGE_SELF).ru_utime+resource.getrusage(resource.RUSAGE_SELF).ru_stime,wall_seconds=time.monotonic()-start)\nprint(json.dumps(result,sort_keys=True),flush=True)\n"
+    ],
+    "cwd": "/tmp/wsp0b80-confirm64-original-ast-v2",
+    "idempotency_key": "wsp0b80-confirm64-resourcev2-live-limits-readonly-v1",
+    "nice": 15,
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 134217728,
+    "timeout_seconds": 50,
+    "env": {
+      "PYTHONDONTWRITEBYTECODE": "1"
+    }
+  },
+  "root_approval_protocol": "e98e9725633dcc48dfc446f576c39adc52fdd7b82363fa11a210cf99ca6155f9",
+  "scientific_execution_authorized_once": true
+}

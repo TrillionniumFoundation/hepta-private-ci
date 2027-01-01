@@ -1,0 +1,37 @@
+--- previous_conditional_installer
++++ two_event_installer
+@@ -22,7 +22,8 @@
+ 
+ EVENT = 'wsp0b80-pocket72-rog-cpu-wheel-install-v1'
+ ROOT = Path('/home/qian-qi') / EVENT
+-DOWNLOAD = Path('/home/qian-qi/wsp0b80-pocket72-rog-cpu-public-download-v1')
++DOWNLOAD = Path('/home/qian-qi/wsp0b80-pocket72-rog-cpu-public-completion-v1')
++PRIOR = Path('/home/qian-qi/wsp0b80-pocket72-rog-cpu-public-download-v1')
+ 
+ 
+ def need(ok, code):
+@@ -109,7 +110,14 @@
+         result = json.loads(result_raw)
+         need(result['complete'] is True and result['failure'] is None
+              and result['event'] == DOWNLOAD.name and result['protocol_sha256'] == p['download_protocol_sha256']
+-             and result['ledger']['objects_completed'] == 37, 'COMPLETE_ORIGINAL_DOWNLOAD')
++             and result['ledger']['objects_completed'] == 37
++             and result['closure_is_two_distinct_events'] is True and result['prior_failure_retained'] is True
++             and result['prior_event_stays_failed'] == PRIOR.name
++             and result['prior_failed_result_pin'] == p['prior_failed_result'], 'COMPLETE_TWO_EVENT_PUBLIC_CLOSURE')
++        locations = {row['name']: row['path'] for row in result['objects']}
++        need(len(locations) == len(result['objects']) == 37
++             and all(Path(path) in (DOWNLOAD / name, PRIOR / name) for name,path in locations.items()),
++             'EXACT_TWO_ROOT_ARTIFACT_LOCATIONS')
+         lock_raw = read_pin(DOWNLOAD / 'DEPENDENCY_LOCK.json', p['dependency_lock'], 128 << 10)
+         lock = json.loads(lock_raw); save('DEPENDENCY_LOCK.json', lock_raw)
+         need(lock['wheel_count'] == 32 and len(lock['wheels']) == 32 and lock['wheel_bytes'] == 36450525,
+@@ -118,7 +126,7 @@
+         site = ROOT / 'site'; site.mkdir(mode=0o700)
+         targets = set(); directories = {site}; csv.field_size_limit(4096)
+         for wheel in lock['wheels']:
+-            name = wheel['name']; path = DOWNLOAD / 'wheels' / wheel['filename']
++            name = wheel['name']; path = Path(locations['wheels/' + wheel['filename']])
+             ledger['wheel_reads_started'] += 1
+             body = read_pin(path, wheel, 16 << 20)
+             ledger['wheel_bytes_verified'] += len(body); ledger['wheel_reads_returned'] += 1

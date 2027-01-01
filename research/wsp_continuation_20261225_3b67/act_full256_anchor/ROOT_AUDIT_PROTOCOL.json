@@ -1,0 +1,65 @@
+{
+  "checks": [
+    "all72 original primitive rows and positive canonical scales",
+    "all original rounded base intercepts and fixed B/A",
+    "one modular Gram rank check; no original experiment imports",
+    "three predeclared anchors: all72 original equations and all256 row-span coordinates",
+    "Gram RHS and norm identity; minimum only for each equality anchor",
+    "original two reference centers, exact layer radius and outward sqrt bounds",
+    "identity before/after and no new model/solver/candidate"
+  ],
+  "fixed_modulus": 65521,
+  "inputs": {
+    "NOOP_archive": {
+      "bytes": 87670,
+      "path": "/workspace/scratch/3b67c274e91c/runtime_work/act_head_feasibility_v4/NOOP_RESULT_BUNDLE.private.zip",
+      "sha256": "8c0ecc82aa360dd95eb4d7e1f1081ee99e7adc0d58ad5be2d40ba490d9783220"
+    },
+    "geometry": {
+      "bytes": 5614884,
+      "path": "/tmp/hepta-wsp-3b67-act-geometry-receipts-v1/collected/results_v1/CERTIFICATE.private.json",
+      "sha256": "0d02dd297f6d294584adc89eb411aaaab446704a6bca16c6220d0d4a909766ae"
+    },
+    "original_protocol": {
+      "bytes": 6737,
+      "path": "/tmp/hepta-wsp-3b67-act-full256-v1/PROTOCOL.json",
+      "sha256": "b082e32c5284594bcbc853cf8994f158a6b15bf08a04f16a33959c1dbf025a14"
+    },
+    "original_source": {
+      "bytes": 21071,
+      "path": "/tmp/hepta-wsp-3b67-act-full256-v1/SOURCE.py",
+      "sha256": "7f8b0fa1af365a846ec7e7666d3abb6e4fd7a7c04b0eafa9d50bbfe568197934"
+    },
+    "result": {
+      "bytes": 163835,
+      "path": "/tmp/hepta-wsp-3b67-act-full256-v1/collected/results_v1/RESULT.json",
+      "sha256": "7078ab5bfec28455d329f8e6cde3db62d9f7bc58c87b0bea330531c9163ea356"
+    },
+    "structure": {
+      "bytes": 1089530,
+      "path": "/tmp/hepta-wsp-3b67-act-full256-v1/collected/results_v1/STRUCTURE.private.json",
+      "sha256": "93c35b6648357c23de1954701860d2ec8221f6573288c36cd186804bc1cfc5ae"
+    },
+    "witnesses": {
+      "bytes": 8451339,
+      "path": "/tmp/hepta-wsp-3b67-act-full256-v1/collected/results_v1/ANCHORS.private.json",
+      "sha256": "badd1aff738670155b7cd15f1cbd8fc23b50e074d81430b6278edbbff50ecc05"
+    }
+  },
+  "max_executions": 1,
+  "rank_check": "Rebuild integer Gram from exact original F32; nonzero determinant mod fixed prime proves real rank. A zero is inconclusive and preserves failure without selecting another modulus.",
+  "resources": {
+    "AS_bytes": 536870912,
+    "CPU_soft_hard": [
+      90,
+      95
+    ],
+    "CPUs": 1,
+    "wall_alarm": 120
+  },
+  "schema": "hepta-root-full256-audit-protocol.v1",
+  "source": {
+    "bytes": 13617,
+    "sha256": "8b36bb53d114a91025ed0573ed01898a5fcba4392b7d61abf77654ae2dcbaa2e"
+  }
+}

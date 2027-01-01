@@ -1,0 +1,1112 @@
+{
+  "schema": "hepta.joint-clock-hcsn.qualification.v1",
+  "scope": "Simultaneous deterministic HCSN features with a service simplex and fixed finite input law",
+  "source_sha256": {
+    "model.py": "21b086797fcbd7229de5e52c465a937d077b729655da66314a728b880e7f202f",
+    "qualify.py": "89b4bf6799cb2894ee18ea285b352741e05447143bbd9e3e6a9106612c41c394"
+  },
+  "dependency_sha256": {
+    "tools/hcsn/direct_stem_20261227/upstream/model.py": "ae37b71c544e7159ed83d7cf728e53e60badd4c351184ad3b82fc3fbbe52cb26",
+    "tools/hcsn/direct_stem_20261227/upstream/config.py": "82686f883b18754989cf09ed63f972168576a2bf2967073e4793eeb0f4da909e"
+  },
+  "runtime": {
+    "python": "3.13.18",
+    "torch": "2.14.1+cpu",
+    "device": "cpu",
+    "dtype": "float64",
+    "threads": 1
+  },
+  "structural": {
+    "profiles": [
+      {
+        "horizon": 1,
+        "service_budget": 8.0,
+        "masks": 15,
+        "max_matrix_exp_state_error": 4.440892098500626e-16,
+        "max_matrix_exp_allocation_error": 0.0,
+        "max_ledger_residual": 1.7763568394002505e-15,
+        "state_minimum": 0.2156117102342695,
+        "state_maximum": 0.7524316213269184,
+        "hidden_nan_and_large_replacement_invariant": true,
+        "idle_identity_and_onehot_unchanged_modes": true
+      },
+      {
+        "horizon": 5,
+        "service_budget": 1.0,
+        "masks": 15,
+        "max_matrix_exp_state_error": 6.661338147750939e-16,
+        "max_matrix_exp_allocation_error": 1.1102230246251565e-16,
+        "max_ledger_residual": 2.220446049250313e-16,
+        "state_minimum": 0.2156117102342695,
+        "state_maximum": 0.7154592789152947,
+        "hidden_nan_and_large_replacement_invariant": true,
+        "idle_identity_and_onehot_unchanged_modes": true
+      },
+      {
+        "horizon": 64,
+        "service_budget": 0.25,
+        "masks": 15,
+        "max_matrix_exp_state_error": 3.4416913763379853e-15,
+        "max_matrix_exp_allocation_error": 5.551115123125783e-16,
+        "max_ledger_residual": 8.326672684688674e-17,
+        "state_minimum": 0.2156117102342695,
+        "state_maximum": 0.7154592789152947,
+        "hidden_nan_and_large_replacement_invariant": true,
+        "idle_identity_and_onehot_unchanged_modes": true
+      }
+    ],
+    "invalid_contracts_rejected": 4,
+    "numerical_contract_rejections": [
+      "python_cap_underflow",
+      "f32_cap_subnormal",
+      "allocated_service_subnormal"
+    ],
+    "large_eta_zero_reduction": "explicit_rejection"
+  },
+  "gradient": {
+    "finite_difference": [
+      {
+        "eta": 0.0,
+        "finite_input_root_cost": 0.708532193063073,
+        "parameter_tensors": 29,
+        "directions_checked": 29,
+        "maximum_absolute_error": 4.803241138162662e-12,
+        "directions": [
+          {
+            "parameter": "mode_embedding",
+            "directional_autograd": 0.001562243336177958,
+            "five_point_difference": 0.00156224333885957,
+            "absolute_error": 2.681612093838326e-12,
+            "gradient_norm": 0.0059370414159506885
+          },
+          {
+            "parameter": "encoders.0.weight",
+            "directional_autograd": -0.0015533120524621308,
+            "five_point_difference": -0.0015533120562942018,
+            "absolute_error": 3.832070945286592e-12,
+            "gradient_norm": 0.005017569599632427
+          },
+          {
+            "parameter": "encoders.0.bias",
+            "directional_autograd": 0.00321503405190426,
+            "five_point_difference": 0.0032150340505595247,
+            "absolute_error": 1.3447350871720332e-12,
+            "gradient_norm": 0.003944846938769758
+          },
+          {
+            "parameter": "encoders.1.weight",
+            "directional_autograd": -0.0014365105230777768,
+            "five_point_difference": -0.0014365105248844339,
+            "absolute_error": 1.8066570375147029e-12,
+            "gradient_norm": 0.002763019399708544
+          },
+          {
+            "parameter": "encoders.1.bias",
+            "directional_autograd": -0.0013828744883280684,
+            "five_point_difference": -0.0013828744871435814,
+            "absolute_error": 1.1844869703125926e-12,
+            "gradient_norm": 0.0015375976995521518
+          },
+          {
+            "parameter": "encoders.2.weight",
+            "directional_autograd": 0.0016939542306967505,
+            "five_point_difference": 0.0016939542278141908,
+            "absolute_error": 2.8825596423698308e-12,
+            "gradient_norm": 0.0032684528781098004
+          },
+          {
+            "parameter": "encoders.2.bias",
+            "directional_autograd": 0.0021622342681947414,
+            "five_point_difference": 0.002162234269409424,
+            "absolute_error": 1.214682434497183e-12,
+            "gradient_norm": 0.0027614208743147513
+          },
+          {
+            "parameter": "encoders.3.weight",
+            "directional_autograd": -0.0005502778541653214,
+            "five_point_difference": -0.0005502778556894701,
+            "absolute_error": 1.5241486458345e-12,
+            "gradient_norm": 0.002897750227707983
+          },
+          {
+            "parameter": "encoders.3.bias",
+            "directional_autograd": 0.001682802982226174,
+            "five_point_difference": 0.0016828029835343665,
+            "absolute_error": 1.3081924866292782e-12,
+            "gradient_norm": 0.0031139992732213844
+          },
+          {
+            "parameter": "initializer.weight",
+            "directional_autograd": -0.0019856380116406265,
+            "five_point_difference": -0.0019856380109595224,
+            "absolute_error": 6.811040446919048e-13,
+            "gradient_norm": 0.03446433730878519
+          },
+          {
+            "parameter": "initializer.bias",
+            "directional_autograd": 0.0007083134775003296,
+            "five_point_difference": 0.0007083134731522555,
+            "absolute_error": 4.348074092615228e-12,
+            "gradient_norm": 0.025896927190157192
+          },
+          {
+            "parameter": "rates.0.weight",
+            "directional_autograd": 0.0002934923047614499,
+            "five_point_difference": 0.0002934923068464989,
+            "absolute_error": 2.0850489845965214e-12,
+            "gradient_norm": 0.0038324463000974887
+          },
+          {
+            "parameter": "rates.0.bias",
+            "directional_autograd": 0.0003351309150707453,
+            "five_point_difference": 0.00033513091514854776,
+            "absolute_error": 7.780245631777705e-14,
+            "gradient_norm": 0.0013405620643285468
+          },
+          {
+            "parameter": "rates.1.weight",
+            "directional_autograd": -6.280065965336883e-05,
+            "five_point_difference": -6.280065680449216e-05,
+            "absolute_error": 2.848876665714588e-12,
+            "gradient_norm": 0.0007613816591329369
+          },
+          {
+            "parameter": "rates.1.bias",
+            "directional_autograd": -0.00011024924033025691,
+            "five_point_difference": -0.00011024923890490256,
+            "absolute_error": 1.4253543549440362e-12,
+            "gradient_norm": 0.00014665937188381418
+          },
+          {
+            "parameter": "rates.2.weight",
+            "directional_autograd": 9.324510011342396e-05,
+            "five_point_difference": 9.324509590384147e-05,
+            "absolute_error": 4.2095824845682014e-12,
+            "gradient_norm": 0.0016610550612889267
+          },
+          {
+            "parameter": "rates.2.bias",
+            "directional_autograd": -8.953677418965621e-05,
+            "five_point_difference": -8.953677799183878e-05,
+            "absolute_error": 3.802182567814831e-12,
+            "gradient_norm": 0.0005338005049043008
+          },
+          {
+            "parameter": "rates.3.weight",
+            "directional_autograd": 2.33108535484659e-05,
+            "five_point_difference": 2.331085602325089e-05,
+            "absolute_error": 2.4747849880761997e-12,
+            "gradient_norm": 0.004466028773310412
+          },
+          {
+            "parameter": "rates.3.bias",
+            "directional_autograd": -0.0003297240474882452,
+            "five_point_difference": -0.0003297240457518964,
+            "absolute_error": 1.7363488034535801e-12,
+            "gradient_norm": 0.0015664385130495385
+          },
+          {
+            "parameter": "actor.weight",
+            "directional_autograd": -0.0002728216892018074,
+            "five_point_difference": -0.0002728216870010828,
+            "absolute_error": 2.2007246285732363e-12,
+            "gradient_norm": 0.03270283966098519
+          },
+          {
+            "parameter": "actor.bias",
+            "directional_autograd": 0.0031897496189985637,
+            "five_point_difference": 0.0031897496213795225,
+            "absolute_error": 2.38095871143984e-12,
+            "gradient_norm": 0.011809651025923271
+          },
+          {
+            "parameter": "readouts.0.weight",
+            "directional_autograd": 0.010569117005526475,
+            "five_point_difference": 0.010569117001960983,
+            "absolute_error": 3.565491651924546e-12,
+            "gradient_norm": 0.15978111313133644
+          },
+          {
+            "parameter": "readouts.0.bias",
+            "directional_autograd": -0.12505965981604733,
+            "five_point_difference": -0.1250596598112441,
+            "absolute_error": 4.803241138162662e-12,
+            "gradient_norm": 0.13467769119624248
+          },
+          {
+            "parameter": "readouts.1.weight",
+            "directional_autograd": 0.0037257410066594233,
+            "five_point_difference": 0.003725741008764327,
+            "absolute_error": 2.104903491090271e-12,
+            "gradient_norm": 0.03733845508447345
+          },
+          {
+            "parameter": "readouts.1.bias",
+            "directional_autograd": -0.0206574183758528,
+            "five_point_difference": -0.020657418376331577,
+            "absolute_error": 4.787767404756949e-13,
+            "gradient_norm": 0.0317774058873984
+          },
+          {
+            "parameter": "readouts.2.weight",
+            "directional_autograd": 0.02375495725994431,
+            "five_point_difference": 0.023754957259591866,
+            "absolute_error": 3.524437686142079e-13,
+            "gradient_norm": 0.06975128355806222
+          },
+          {
+            "parameter": "readouts.2.bias",
+            "directional_autograd": 0.009253589383699606,
+            "five_point_difference": 0.009253589383177255,
+            "absolute_error": 5.223512594687563e-13,
+            "gradient_norm": 0.05587788207601131
+          },
+          {
+            "parameter": "readouts.3.weight",
+            "directional_autograd": -0.02651121388074441,
+            "five_point_difference": -0.026511213879754077,
+            "absolute_error": 9.903328157534474e-13,
+            "gradient_norm": 0.14289214165541186
+          },
+          {
+            "parameter": "readouts.3.bias",
+            "directional_autograd": -0.011640703131052917,
+            "five_point_difference": -0.011640703132439107,
+            "absolute_error": 1.386189774077451e-12,
+            "gradient_norm": 0.1117699965598616
+          }
+        ]
+      },
+      {
+        "eta": 1e-08,
+        "finite_input_root_cost": 0.7085321932733077,
+        "parameter_tensors": 29,
+        "directions_checked": 29,
+        "maximum_absolute_error": 6.67879640481317e-12,
+        "directions": [
+          {
+            "parameter": "mode_embedding",
+            "directional_autograd": 0.001562243334038317,
+            "five_point_difference": 0.0015622433314580833,
+            "absolute_error": 2.5802337697000688e-12,
+            "gradient_norm": 0.005937041416661202
+          },
+          {
+            "parameter": "encoders.0.weight",
+            "directional_autograd": -0.0015533120565066109,
+            "five_point_difference": -0.0015533120604575381,
+            "absolute_error": 3.950927258966619e-12,
+            "gradient_norm": 0.005017569603984784
+          },
+          {
+            "parameter": "encoders.0.bias",
+            "directional_autograd": 0.003215034051535678,
+            "five_point_difference": 0.0032150340496343386,
+            "absolute_error": 1.9013393290356895e-12,
+            "gradient_norm": 0.003944846939526952
+          },
+          {
+            "parameter": "encoders.1.weight",
+            "directional_autograd": -0.0014365105195248504,
+            "five_point_difference": -0.0014365105230340622,
+            "absolute_error": 3.509211801352996e-12,
+            "gradient_norm": 0.0027630193978780086
+          },
+          {
+            "parameter": "encoders.1.bias",
+            "directional_autograd": -0.0013828744871535363,
+            "five_point_difference": -0.0013828744843680239,
+            "absolute_error": 2.7855124890702188e-12,
+            "gradient_norm": 0.0015375976982614802
+          },
+          {
+            "parameter": "encoders.2.weight",
+            "directional_autograd": 0.0016939542379168547,
+            "five_point_difference": 0.0016939542379912351,
+            "absolute_error": 7.438038900076105e-14,
+            "gradient_norm": 0.0032684528872746004
+          },
+          {
+            "parameter": "encoders.2.bias",
+            "directional_autograd": 0.002162234273566363,
+            "five_point_difference": 0.0021622342786612827,
+            "absolute_error": 5.094919711817747e-12,
+            "gradient_norm": 0.0027614208797415965
+          },
+          {
+            "parameter": "encoders.3.weight",
+            "directional_autograd": -0.0005502778538807074,
+            "five_point_difference": -0.0005502778492131691,
+            "absolute_error": 4.6675382742861204e-12,
+            "gradient_norm": 0.0028977502233078728
+          },
+          {
+            "parameter": "encoders.3.bias",
+            "directional_autograd": 0.0016828029805298441,
+            "five_point_difference": 0.0016828029793710302,
+            "absolute_error": 1.1588139302298739e-12,
+            "gradient_norm": 0.0031139992694416987
+          },
+          {
+            "parameter": "initializer.weight",
+            "directional_autograd": -0.0019856380020574944,
+            "five_point_difference": -0.0019856379989321065,
+            "absolute_error": 3.12538796926054e-12,
+            "gradient_norm": 0.03446433730583406
+          },
+          {
+            "parameter": "initializer.bias",
+            "directional_autograd": 0.0007083134818012407,
+            "five_point_difference": 0.0007083134791659635,
+            "absolute_error": 2.6352771961141164e-12,
+            "gradient_norm": 0.025896927192296894
+          },
+          {
+            "parameter": "rates.0.weight",
+            "directional_autograd": 0.0002934923056754391,
+            "five_point_difference": 0.00029349230962205647,
+            "absolute_error": 3.946617392700663e-12,
+            "gradient_norm": 0.003832446306707363
+          },
+          {
+            "parameter": "rates.0.bias",
+            "directional_autograd": 0.0003351309161070467,
+            "five_point_difference": 0.0003351309179241053,
+            "absolute_error": 1.8170586021069857e-12,
+            "gradient_norm": 0.0013405620667953503
+          },
+          {
+            "parameter": "rates.1.weight",
+            "directional_autograd": -6.280065936755355e-05,
+            "five_point_difference": -6.280066513116485e-05,
+            "absolute_error": 5.763611295043006e-12,
+            "gradient_norm": 0.0007613816584608466
+          },
+          {
+            "parameter": "rates.1.bias",
+            "directional_autograd": -0.0001102492401449701,
+            "five_point_difference": -0.00011024924399342476,
+            "absolute_error": 3.848454649575672e-12,
+            "gradient_norm": 0.00014665937146536402
+          },
+          {
+            "parameter": "rates.2.weight",
+            "directional_autograd": 9.324510032719077e-05,
+            "five_point_difference": 9.324510284273538e-05,
+            "absolute_error": 2.5155446031332324e-12,
+            "gradient_norm": 0.0016610550657306072
+          },
+          {
+            "parameter": "rates.2.bias",
+            "directional_autograd": -8.95367745187497e-05,
+            "five_point_difference": -8.953677059035195e-05,
+            "absolute_error": 3.928397754662805e-12,
+            "gradient_norm": 0.0005338005064780343
+          },
+          {
+            "parameter": "rates.3.weight",
+            "directional_autograd": 2.3310853421402522e-05,
+            "five_point_difference": 2.3310851859914546e-05,
+            "absolute_error": 1.5614879757318376e-12,
+            "gradient_norm": 0.004466028769452051
+          },
+          {
+            "parameter": "rates.3.bias",
+            "directional_autograd": -0.0003297240466432714,
+            "five_point_difference": -0.00032972404621448936,
+            "absolute_error": 4.2878200989804327e-13,
+            "gradient_norm": 0.0015664385116707308
+          },
+          {
+            "parameter": "actor.weight",
+            "directional_autograd": -0.0002728216901068084,
+            "five_point_difference": -0.00027282169625294134,
+            "absolute_error": 6.1461329190111436e-12,
+            "gradient_norm": 0.032702839658630786
+          },
+          {
+            "parameter": "actor.bias",
+            "directional_autograd": 0.0031897496194995614,
+            "five_point_difference": 0.00318974962415508,
+            "absolute_error": 4.655518592161512e-12,
+            "gradient_norm": 0.011809651025073515
+          },
+          {
+            "parameter": "readouts.0.weight",
+            "directional_autograd": 0.010569116976127627,
+            "five_point_difference": 0.010569116980219116,
+            "absolute_error": 4.091489300139806e-12,
+            "gradient_norm": 0.1597811132511849
+          },
+          {
+            "parameter": "readouts.0.bias",
+            "directional_autograd": -0.12505965985677842,
+            "five_point_difference": -0.12505965985334005,
+            "absolute_error": 3.43836070726411e-12,
+            "gradient_norm": 0.13467769128488363
+          },
+          {
+            "parameter": "readouts.1.weight",
+            "directional_autograd": 0.0037257410159966826,
+            "five_point_difference": 0.003725741013852849,
+            "absolute_error": 2.1438337216572734e-12,
+            "gradient_norm": 0.037338454952247545
+          },
+          {
+            "parameter": "readouts.1.bias",
+            "directional_autograd": -0.020657418254004547,
+            "five_point_difference": -0.020657418260683343,
+            "absolute_error": 6.67879640481317e-12,
+            "gradient_norm": 0.03177740576563743
+          },
+          {
+            "parameter": "readouts.2.weight",
+            "directional_autograd": 0.02375495736269758,
+            "five_point_difference": 0.02375495736460046,
+            "absolute_error": 1.902880630844095e-12,
+            "gradient_norm": 0.06975128384894244
+          },
+          {
+            "parameter": "readouts.2.bias",
+            "directional_autograd": 0.009253589472392462,
+            "five_point_difference": 0.009253589471532504,
+            "absolute_error": 8.599579381929345e-13,
+            "gradient_norm": 0.05587788231187586
+          },
+          {
+            "parameter": "readouts.3.weight",
+            "directional_autograd": -0.02651121386181967,
+            "five_point_difference": -0.026511213861712953,
+            "absolute_error": 1.0671671879514122e-13,
+            "gradient_norm": 0.14289214168201342
+          },
+          {
+            "parameter": "readouts.3.bias",
+            "directional_autograd": -0.011640703253258947,
+            "five_point_difference": -0.011640703249012525,
+            "absolute_error": 4.246422657949722e-12,
+            "gradient_norm": 0.11176999657433394
+          }
+        ]
+      },
+      {
+        "eta": 1.0,
+        "finite_input_root_cost": 0.7299867450012463,
+        "parameter_tensors": 29,
+        "directions_checked": 29,
+        "maximum_absolute_error": 1.971566204565789e-11,
+        "directions": [
+          {
+            "parameter": "mode_embedding",
+            "directional_autograd": 0.0013139302516250223,
+            "five_point_difference": 0.0013139302368347925,
+            "absolute_error": 1.479022980477307e-11,
+            "gradient_norm": 0.00607835833069906
+          },
+          {
+            "parameter": "encoders.0.weight",
+            "directional_autograd": -0.0019624472474782224,
+            "five_point_difference": -0.0019624472472982526,
+            "absolute_error": 1.7996975437695184e-13,
+            "gradient_norm": 0.005474689502783817
+          },
+          {
+            "parameter": "encoders.0.bias",
+            "directional_autograd": 0.0031674517828673776,
+            "five_point_difference": 0.0031674517767902675,
+            "absolute_error": 6.077110169255828e-12,
+            "gradient_norm": 0.004021546570615062
+          },
+          {
+            "parameter": "encoders.1.weight",
+            "directional_autograd": -0.0010875953049720266,
+            "five_point_difference": -0.0010875953008563735,
+            "absolute_error": 4.1156531307984245e-12,
+            "gradient_norm": 0.0026072026273427466
+          },
+          {
+            "parameter": "encoders.1.bias",
+            "directional_autograd": -0.0012555630158483553,
+            "five_point_difference": -0.0012555630239200846,
+            "absolute_error": 8.071729265882177e-12,
+            "gradient_norm": 0.0014178470371078587
+          },
+          {
+            "parameter": "encoders.2.weight",
+            "directional_autograd": 0.0024803793200476793,
+            "five_point_difference": 0.002480379309351595,
+            "absolute_error": 1.0696084209310674e-11,
+            "gradient_norm": 0.004287919536457806
+          },
+          {
+            "parameter": "encoders.2.bias",
+            "directional_autograd": 0.002751436866226342,
+            "five_point_difference": 0.002751436865381743,
+            "absolute_error": 8.445986965366359e-13,
+            "gradient_norm": 0.00337739045538224
+          },
+          {
+            "parameter": "encoders.3.weight",
+            "directional_autograd": -0.0005125381467110993,
+            "five_point_difference": -0.0005125381452586452,
+            "absolute_error": 1.4524541508756372e-12,
+            "gradient_norm": 0.002448231614985846
+          },
+          {
+            "parameter": "encoders.3.bias",
+            "directional_autograd": 0.0014943680993201776,
+            "five_point_difference": 0.0014943680940830242,
+            "absolute_error": 5.237153375900472e-12,
+            "gradient_norm": 0.0027122954610459206
+          },
+          {
+            "parameter": "initializer.weight",
+            "directional_autograd": -0.0009589725520065468,
+            "five_point_difference": -0.0009589725717222088,
+            "absolute_error": 1.971566204565789e-11,
+            "gradient_norm": 0.0350498278831556
+          },
+          {
+            "parameter": "initializer.bias",
+            "directional_autograd": 0.0010548422173126777,
+            "five_point_difference": 0.0010548422154273613,
+            "absolute_error": 1.885316338809395e-12,
+            "gradient_norm": 0.02673100219140345
+          },
+          {
+            "parameter": "rates.0.weight",
+            "directional_autograd": 0.0003807192519897177,
+            "five_point_difference": 0.0003807192542707819,
+            "absolute_error": 2.2810642263948466e-12,
+            "gradient_norm": 0.004550900788125899
+          },
+          {
+            "parameter": "rates.0.bias",
+            "directional_autograd": 0.00043628250463630575,
+            "five_point_difference": 0.00043628249716635514,
+            "absolute_error": 7.469950602089631e-12,
+            "gradient_norm": 0.0016011007462844633
+          },
+          {
+            "parameter": "rates.1.weight",
+            "directional_autograd": -3.748566958068698e-05,
+            "five_point_difference": -3.748566827314429e-05,
+            "absolute_error": 1.3075426903859898e-12,
+            "gradient_norm": 0.000710478370291119
+          },
+          {
+            "parameter": "rates.1.bias",
+            "directional_autograd": -9.229743324304754e-05,
+            "five_point_difference": -9.22974382107829e-05,
+            "absolute_error": 4.9677353566477886e-12,
+            "gradient_norm": 0.00011155688406273423
+          },
+          {
+            "parameter": "rates.2.weight",
+            "directional_autograd": 0.00011681739132896355,
+            "five_point_difference": 0.0001168173890953028,
+            "absolute_error": 2.2336607525619626e-12,
+            "gradient_norm": 0.002146514870550384
+          },
+          {
+            "parameter": "rates.2.bias",
+            "directional_autograd": -0.0001249816799656703,
+            "five_point_difference": -0.00012498166575743613,
+            "absolute_error": 1.4208234171446052e-11,
+            "gradient_norm": 0.000703940877865077
+          },
+          {
+            "parameter": "rates.3.weight",
+            "directional_autograd": 9.78276825708956e-06,
+            "five_point_difference": 9.782776440777258e-06,
+            "absolute_error": 8.183687698993603e-12,
+            "gradient_norm": 0.004099329514934517
+          },
+          {
+            "parameter": "rates.3.bias",
+            "directional_autograd": -0.0002453146072648842,
+            "five_point_difference": -0.000245314598264675,
+            "absolute_error": 9.000209215057065e-12,
+            "gradient_norm": 0.001435598854429929
+          },
+          {
+            "parameter": "actor.weight",
+            "directional_autograd": -0.0003721794704717148,
+            "five_point_difference": -0.0003721794779772598,
+            "absolute_error": 7.505545013622439e-12,
+            "gradient_norm": 0.03249202307911847
+          },
+          {
+            "parameter": "actor.bias",
+            "directional_autograd": 0.00322675563217752,
+            "five_point_difference": 0.0032267556312100725,
+            "absolute_error": 9.674474762966234e-13,
+            "gradient_norm": 0.011724743406391283
+          },
+          {
+            "parameter": "readouts.0.weight",
+            "directional_autograd": 0.007679780145168003,
+            "five_point_difference": 0.007679780145153358,
+            "absolute_error": 1.4645402945934194e-14,
+            "gradient_norm": 0.1749903902136067
+          },
+          {
+            "parameter": "readouts.0.bias",
+            "directional_autograd": -0.12974347354765212,
+            "five_point_difference": -0.12974347355550658,
+            "absolute_error": 7.85446707673998e-12,
+            "gradient_norm": 0.14616710824916987
+          },
+          {
+            "parameter": "readouts.1.weight",
+            "directional_autograd": 0.0049137797831094124,
+            "five_point_difference": 0.004913779797869703,
+            "absolute_error": 1.4760290212301186e-11,
+            "gradient_norm": 0.027163545534667644
+          },
+          {
+            "parameter": "readouts.1.bias",
+            "directional_autograd": -0.007601951923937156,
+            "five_point_difference": -0.007601951910555607,
+            "absolute_error": 1.338154934082958e-11,
+            "gradient_norm": 0.02178357906251452
+          },
+          {
+            "parameter": "readouts.2.weight",
+            "directional_autograd": 0.03471213078820112,
+            "five_point_difference": 0.03471213077902805,
+            "absolute_error": 9.173072024193374e-12,
+            "gradient_norm": 0.10066382402532019
+          },
+          {
+            "parameter": "readouts.2.bias",
+            "directional_autograd": 0.018748130084740865,
+            "five_point_difference": 0.018748130081736033,
+            "absolute_error": 3.004832493935794e-12,
+            "gradient_norm": 0.08093619826600802
+          },
+          {
+            "parameter": "readouts.3.weight",
+            "directional_autograd": -0.024632170951553387,
+            "five_point_difference": -0.02463217095849401,
+            "absolute_error": 6.940625157936253e-12,
+            "gradient_norm": 0.14977779540106925
+          },
+          {
+            "parameter": "readouts.3.bias",
+            "directional_autograd": -0.023354515663156484,
+            "five_point_difference": -0.02335451564916546,
+            "absolute_error": 1.3991023617432319e-11,
+            "gradient_norm": 0.11657125874088001
+          }
+        ]
+      }
+    ],
+    "hidden_input_gradient_maximum": 0.0,
+    "detached_allocation_ablation": {
+      "identical_forward_predictions": true,
+      "correct_actor_gradient_norm": 0.03454274412549882,
+      "incorrect_actor_gradient_absent": true
+    }
+  },
+  "simultaneous_calibration": {
+    "scope": "Synthetic exact renewal calibration, not natural output quality or empirical portfolio optimality",
+    "initial_boundary": 0.25,
+    "initial_ready": 0.4444444444444444,
+    "drive": 0.825,
+    "time_pre": 0,
+    "target_boundary": 0.27925508616111827,
+    "relative_face_interior_allocation": [
+      0.25,
+      0.25,
+      0.25,
+      0.25,
+      0
+    ],
+    "relative_face_interior_cost": 0.0,
+    "onehot_costs": [
+      0.002047915005152078,
+      0.002047915005152078,
+      0.002047915005152078,
+      0.002047915005152078
+    ],
+    "random_onehot_equal_cost": 0.002047915005152078,
+    "finite_five_softmax_allocation": [
+      0.2475,
+      0.2475,
+      0.2475,
+      0.2475,
+      0.010000000000000002
+    ],
+    "finite_five_softmax_cost": 7.90517006435744e-08,
+    "finite_softmax_analytic_state_error": 0.0,
+    "balanced_spent_service": 1.0,
+    "finite_softmax_spent_service": 0.99
+  },
+  "finite_input_training": {
+    "scope": "Optimize the declared 15 synthetic training inputs; no held-out or natural-model efficacy claim",
+    "runs": [
+      {
+        "seed": 281606,
+        "uniform_input_count": 15,
+        "update_count": 25,
+        "optimizer": {
+          "name": "SGD",
+          "learning_rate": 0.05,
+          "momentum": 0,
+          "weight_decay": 0
+        },
+        "objective_eta": 1.0,
+        "service_price": 0.07,
+        "parameter_tensor_count": 29,
+        "gradient_tensor_counts": [
+          29,
+          29,
+          29,
+          29,
+          29,
+          29,
+          29,
+          29,
+          29,
+          29,
+          29,
+          29,
+          29,
+          29,
+          29,
+          29,
+          29,
+          29,
+          29,
+          29,
+          29,
+          29,
+          29,
+          29,
+          29
+        ],
+        "history": [
+          {
+            "step": 0,
+            "root_cost": 0.8011544817150442,
+            "mean_service_spent": 0.8258753390582253
+          },
+          {
+            "step": 1,
+            "root_cost": 0.7906104816348472,
+            "mean_service_spent": 0.8248950512766765
+          },
+          {
+            "step": 2,
+            "root_cost": 0.7806612900901517,
+            "mean_service_spent": 0.8239053957488053
+          },
+          {
+            "step": 3,
+            "root_cost": 0.7712713084052916,
+            "mean_service_spent": 0.8229063109783948
+          },
+          {
+            "step": 4,
+            "root_cost": 0.762407195795626,
+            "mean_service_spent": 0.8218977316909524
+          },
+          {
+            "step": 5,
+            "root_cost": 0.7540377137596823,
+            "mean_service_spent": 0.8208795891116688
+          },
+          {
+            "step": 6,
+            "root_cost": 0.7461335824455966,
+            "mean_service_spent": 0.8198518112151951
+          },
+          {
+            "step": 7,
+            "root_cost": 0.7386673479399937,
+            "mean_service_spent": 0.818814322950445
+          },
+          {
+            "step": 8,
+            "root_cost": 0.7316132595334959,
+            "mean_service_spent": 0.8177670464432562
+          },
+          {
+            "step": 9,
+            "root_cost": 0.7249471561109906,
+            "mean_service_spent": 0.8167099011794334
+          },
+          {
+            "step": 10,
+            "root_cost": 0.7186463608981426,
+            "mean_service_spent": 0.8156428041703946
+          },
+          {
+            "step": 11,
+            "root_cost": 0.7126895838697203,
+            "mean_service_spent": 0.8145656701034022
+          },
+          {
+            "step": 12,
+            "root_cost": 0.7070568311912848,
+            "mean_service_spent": 0.8134784114781399
+          },
+          {
+            "step": 13,
+            "root_cost": 0.7017293211246538,
+            "mean_service_spent": 0.812380938731193
+          },
+          {
+            "step": 14,
+            "root_cost": 0.6966894058801154,
+            "mean_service_spent": 0.8112731603498301
+          },
+          {
+            "step": 15,
+            "root_cost": 0.6919204989454921,
+            "mean_service_spent": 0.8101549829763238
+          },
+          {
+            "step": 16,
+            "root_cost": 0.6874070074642908,
+            "mean_service_spent": 0.8090263115039171
+          },
+          {
+            "step": 17,
+            "root_cost": 0.6831342692731242,
+            "mean_service_spent": 0.807887049165428
+          },
+          {
+            "step": 18,
+            "root_cost": 0.6790884942426381,
+            "mean_service_spent": 0.8067370976153744
+          },
+          {
+            "step": 19,
+            "root_cost": 0.6752567095968844,
+            "mean_service_spent": 0.8055763570064154
+          },
+          {
+            "step": 20,
+            "root_cost": 0.6716267089137644,
+            "mean_service_spent": 0.8044047260608181
+          },
+          {
+            "step": 21,
+            "root_cost": 0.6681870045341864,
+            "mean_service_spent": 0.8032221021375913
+          },
+          {
+            "step": 22,
+            "root_cost": 0.6649267831301979,
+            "mean_service_spent": 0.8020283812958622
+          },
+          {
+            "step": 23,
+            "root_cost": 0.6618358642028648,
+            "mean_service_spent": 0.8008234583550133
+          },
+          {
+            "step": 24,
+            "root_cost": 0.6589046612992413,
+            "mean_service_spent": 0.7996072269520532
+          },
+          {
+            "step": 25,
+            "root_cost": 0.6561241457546862,
+            "mean_service_spent": 0.7983795795966399
+          }
+        ],
+        "final_cost_improved": true,
+        "root_cost_increases": 0,
+        "elapsed_seconds": 1.0033466719999922
+      },
+      {
+        "seed": 281607,
+        "uniform_input_count": 15,
+        "update_count": 25,
+        "optimizer": {
+          "name": "SGD",
+          "learning_rate": 0.05,
+          "momentum": 0,
+          "weight_decay": 0
+        },
+        "objective_eta": 1.0,
+        "service_price": 0.07,
+        "parameter_tensor_count": 29,
+        "gradient_tensor_counts": [
+          29,
+          29,
+          29,
+          29,
+          29,
+          29,
+          29,
+          29,
+          29,
+          29,
+          29,
+          29,
+          29,
+          29,
+          29,
+          29,
+          29,
+          29,
+          29,
+          29,
+          29,
+          29,
+          29,
+          29,
+          29
+        ],
+        "history": [
+          {
+            "step": 0,
+            "root_cost": 0.7290087550111188,
+            "mean_service_spent": 0.7949415901560325
+          },
+          {
+            "step": 1,
+            "root_cost": 0.7230393967924709,
+            "mean_service_spent": 0.7937201230246422
+          },
+          {
+            "step": 2,
+            "root_cost": 0.717404667717477,
+            "mean_service_spent": 0.7924877870479212
+          },
+          {
+            "step": 3,
+            "root_cost": 0.7120847413472635,
+            "mean_service_spent": 0.7912444954899464
+          },
+          {
+            "step": 4,
+            "root_cost": 0.7070610003023527,
+            "mean_service_spent": 0.7899901600751577
+          },
+          {
+            "step": 5,
+            "root_cost": 0.7023159593144404,
+            "mean_service_spent": 0.7887246910861663
+          },
+          {
+            "step": 6,
+            "root_cost": 0.6978331934751654,
+            "mean_service_spent": 0.7874479974566538
+          },
+          {
+            "step": 7,
+            "root_cost": 0.6935972713003964,
+            "mean_service_spent": 0.7861599868599568
+          },
+          {
+            "step": 8,
+            "root_cost": 0.6895936922598342,
+            "mean_service_spent": 0.7848605657938668
+          },
+          {
+            "step": 9,
+            "root_cost": 0.685808828450003,
+            "mean_service_spent": 0.7835496396621352
+          },
+          {
+            "step": 10,
+            "root_cost": 0.6822298701144605,
+            "mean_service_spent": 0.7822271128531167
+          },
+          {
+            "step": 11,
+            "root_cost": 0.67884477473847,
+            "mean_service_spent": 0.7808928888159513
+          },
+          {
+            "step": 12,
+            "root_cost": 0.6756422194666767,
+            "mean_service_spent": 0.7795468701346411
+          },
+          {
+            "step": 13,
+            "root_cost": 0.6726115566117996,
+            "mean_service_spent": 0.7781889586003604
+          },
+          {
+            "step": 14,
+            "root_cost": 0.6697427720400895,
+            "mean_service_spent": 0.7768190552822903
+          },
+          {
+            "step": 15,
+            "root_cost": 0.6670264462355453,
+            "mean_service_spent": 0.7754370605972577
+          },
+          {
+            "step": 16,
+            "root_cost": 0.6644537178597356,
+            "mean_service_spent": 0.7740428743784309
+          },
+          {
+            "step": 17,
+            "root_cost": 0.6620162496376882,
+            "mean_service_spent": 0.7726363959433014
+          },
+          {
+            "step": 18,
+            "root_cost": 0.6597061964127957,
+            "mean_service_spent": 0.7712175241611697
+          },
+          {
+            "step": 19,
+            "root_cost": 0.6575161752251595,
+            "mean_service_spent": 0.7697861575203256
+          },
+          {
+            "step": 20,
+            "root_cost": 0.655439237278316,
+            "mean_service_spent": 0.7683421941951127
+          },
+          {
+            "step": 21,
+            "root_cost": 0.6534688416690124,
+            "mean_service_spent": 0.7668855321130413
+          },
+          {
+            "step": 22,
+            "root_cost": 0.651598830763604,
+            "mean_service_spent": 0.765416069022107
+          },
+          {
+            "step": 23,
+            "root_cost": 0.6498234071128968,
+            "mean_service_spent": 0.7639337025584645
+          },
+          {
+            "step": 24,
+            "root_cost": 0.6481371118048336,
+            "mean_service_spent": 0.7624383303145881
+          },
+          {
+            "step": 25,
+            "root_cost": 0.6465348041614463,
+            "mean_service_spent": 0.7609298499080481
+          }
+        ],
+        "final_cost_improved": true,
+        "root_cost_increases": 0,
+        "elapsed_seconds": 1.2876962759999913
+      }
+    ]
+  },
+  "limitations": [
+    "Outputs are feature vectors, not text tokens, waveforms, pixels or video frames.",
+    "Service budget is a dynamics resource. Every interval evaluates four rate heads; this is not measured MAC or latency.",
+    "Finite-input entropic differentiation uses the declared empirical law; minibatch root gradients generally have ratio bias.",
+    "No jumps, stochastic path sampling, first-passage/reset, adaptive STOP, global optimum or unseen natural quality is qualified.",
+    "Matrix-exponential and directional differences are numerical checks, not uniform floating-point error bounds."
+  ],
+  "elapsed_seconds": 14.759080903000012,
+  "passed": true
+}

@@ -1,0 +1,27 @@
+{
+  "schema": "hepta.norm-gate-primary-source-read.v1",
+  "sources": [
+    {
+      "repository": "bminor/glibc",
+      "ref": "glibc-2.42",
+      "path": "sysdeps/ieee754/dbl-64/e_pow.c",
+      "git_blob": "3d6933137c3558fd2f55972d76c8dd09003764f3",
+      "url": "https://github.com/bminor/glibc/blob/glibc-2.42/sysdeps/ieee754/dbl-64/e_pow.c",
+      "read_succeeded": true
+    },
+    {
+      "repository": "python/cpython",
+      "ref": "v3.14.4",
+      "path": "Objects/floatobject.c",
+      "git_blob": "1b04696752993465e5c83a1798dbda67ab377ad3",
+      "url": "https://github.com/python/cpython/blob/v3.14.4/Objects/floatobject.c",
+      "read_succeeded": true
+    }
+  ],
+  "conclusions": [
+    "CPython float_pow uses the C pow function in its ordinary finite positive branch.",
+    "The inspected generic glibc implementation documents a 0.54 ULP analysis but is not yet bound to the actual loaded ROG binary or IFUNC implementation.",
+    "Actual legacy pow error and Torch reduction contracts remain external requirements."
+  ],
+  "manual": "https://sourceware.org/glibc/manual/latest/html_node/Errors-in-Math-Functions.html"
+}

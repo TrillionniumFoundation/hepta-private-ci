@@ -1,0 +1,43 @@
+--- PROTOCOL_DRAFT.json
++++ PROTOCOL_FROZEN.json
+@@ -9,7 +9,7 @@
+     "source_loading": "six verified byte strings, isolated no-site stdlib"
+   },
+   "event": "wsp0b80-filter177-all-parent-stoploss-once-v1",
+-  "execution_authorized": false,
++  "execution_authorized": true,
+   "fixed_inputs": {
+     "bytes": 80234,
+     "path": "/home/qian-qi/wsp0b80-filter177-stoploss-order-v1/FIXED_INPUTS.json",
+@@ -77,12 +77,18 @@
+     "work_CPU": 40,
+     "work_wall": 60
+   },
+-  "reviews": [],
++  "reviews": [
++    {
++      "bytes": 479,
++      "name": "PARENT_APPROVAL_MESSAGE.json",
++      "sha256": "31152c50dcd51712fde9fb631f9c0d5bf1092f7eb88fe976ae93f30a2d8ea5f7"
++    }
++  ],
+   "route": {
+-    "final_route_review_pending": true,
+-    "planned": "rog isolated single CPU operator; no provider allocation in preparation",
++    "final_route_review_pending": false,
++    "planned": "rog isolated single CPU operator; approved one existing-saved-PMF event",
+     "previous_fee_UNKNOWN_not_reused": true,
+-    "reason": "all exact PMFs already immutable on ROG; formal cloud input/output limits must be checked before execution"
++    "reason": "Current-turn formal Colab keyring/Kaggle HTTP_ERROR plans had zero allocation; ROOT approved fixed 8MB ROG assets and 90s CPU analysis without repeating authentication or using old fee UNKNOWN."
+   },
+   "schema": "hepta.saved-stoploss.protocol.v1",
+   "scientific_execution_performed_during_preparation": false,
+@@ -112,7 +118,7 @@
+       "sha256": "6cc42d82c22347b55a7a3e4c369f3cfa8fc89544cde9faf08ac7082df9edc118"
+     }
+   },
+-  "status": "DRAFT_SOURCE_REVIEW_ONLY",
++  "status": "FROZEN_FOR_ONE_REVIEWED_SAVED_PMF_EVENT",
+   "theory": {
+     "bytes": 6701,
+     "sha256": "23456c7e126fb1df27a43a47e51d2147e4dee9eb15ad1887e40c507edd8c31e7"

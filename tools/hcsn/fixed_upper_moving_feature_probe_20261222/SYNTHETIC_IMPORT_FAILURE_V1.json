@@ -1,0 +1,50 @@
+{
+  "schema": "hepta.hcsn.fixed-H.moving-feature-synthetic-import-failure.v1",
+  "job_id": "1a2a15b7c62-d253-10138",
+  "status": {
+    "at_unix_ms": 1798003457954,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 1,
+    "job_id": "1a2a15b7c62-d253-10138",
+    "launch_nonce": "450b62586a1b410bb4d8b97a34bd5308",
+    "log_bytes": {
+      "stderr": {
+        "seen": 512,
+        "stored": 512
+      },
+      "stdout": {
+        "seen": 0,
+        "stored": 0
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "failed",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "stderr": "Traceback (most recent call last):\n  File \"/home/qian-qi/work/hcsn-c0011f66-recovery-20261222-v1/source/tools/hcsn/fixed_upper_moving_feature_probe_20261222/qualify_candidate.py\", line 179, in <module>\n    report = qualify()\n  File \"/home/qian-qi/work/hcsn-c0011f66-recovery-20261222-v1/source/tools/hcsn/fixed_upper_moving_feature_probe_20261222/qualify_candidate.py\", line 18, in qualify\n    spec, protocol_sha = run.protocol()\n    ^^^^^^^^^^^^^^^^^^\nValueError: too many values to unpack (expected 2, got 16)\n",
+  "stdout": "",
+  "qualifier_sha256": "691639db71a886209f3336ed46a33a9afedd8c0f8944de5bbb86a2dbbb69ec41",
+  "reason": "A qualifier import by common module name run_seed resolved the old frozen pilot after assembly modified sys.path. It failed before source qualification, construction, real data reads or any synthetic/real forward or fitting. Only the qualifier import is changed to an explicit named import of this directory's run_seed.py.",
+  "scientific_source_or_protocol_changes": 0,
+  "real_forward": 0,
+  "real_fitting": 0,
+  "synthetic_forward": 0,
+  "synthetic_fitting": 0
+}

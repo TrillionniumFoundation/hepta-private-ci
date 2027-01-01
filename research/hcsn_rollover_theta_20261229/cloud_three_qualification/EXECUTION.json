@@ -1,0 +1,227 @@
+{
+  "schema": "hepta.hcsn.three-cloud-execution.v1",
+  "source_commit": "32528c196ee265ecb0bd835e0e3dc9c51b3a5ce5",
+  "source_file_count": 20,
+  "job_source_sha256": "ffa941965d091ee29b88f008293bff7e10c5d3a5cd1666366e064c6688e61cfa",
+  "provider": "colab",
+  "requested_accelerator": "cpu",
+  "actual_spec": {
+    "accelerator": "NONE",
+    "shape": "STANDARD",
+    "variant": "DEFAULT"
+  },
+  "resource_contract": {
+    "limits": {
+      "max_artifact_bytes": 33554432,
+      "max_output_bytes": 8388608,
+      "max_wall_seconds": 600,
+      "max_work_file_bytes": 1073741824
+    },
+    "name": "public-ml-600s-work1g-art32m-v1",
+    "schema": "hepta-colab-resource-v2",
+    "sha256": "ae67f2071ef73784efbfd9ffdff3e5a8c36cdbcda4095247412ae3c14525d1cc"
+  },
+  "scientific_timeout_seconds": 120,
+  "router_version": "0.1.11-private-owned-encoder-v1+adoption-v1",
+  "state": "COLLECTED",
+  "outcome": {
+    "accelerator_execution_verification": "requires_task_specific_artifact",
+    "accelerator_requested": "cpu",
+    "compute_succeeded": false,
+    "provider_terminal_state": "failed"
+  },
+  "created_at": "2026-12-29T08:21:47.229800+00:00",
+  "updated_at": "2026-12-29T08:25:54.589211+00:00",
+  "effects": {
+    "allocate": {
+      "at": "2026-12-29T08:23:09.188352+00:00",
+      "status": "confirmed"
+    },
+    "bind": {
+      "at": "2026-12-29T08:23:27.694902+00:00",
+      "status": "confirmed"
+    },
+    "release": {
+      "at": "2026-12-29T08:25:44.327632+00:00",
+      "status": "confirmed"
+    },
+    "run": {
+      "at": "2026-12-29T08:23:44.241450+00:00",
+      "status": "confirmed"
+    },
+    "submit_local": {
+      "at": "2026-12-29T08:23:43.264197+00:00",
+      "status": "confirmed"
+    }
+  },
+  "events": [
+    {
+      "at": "2026-12-29T08:21:47.229819+00:00",
+      "event": "planned"
+    },
+    {
+      "at": "2026-12-29T08:23:05.474138+00:00",
+      "event": "execution_claimed"
+    },
+    {
+      "at": "2026-12-29T08:23:09.188376+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "allocate"
+    },
+    {
+      "at": "2026-12-29T08:23:27.685785+00:00",
+      "event": "effect_response_received",
+      "stage": "allocate"
+    },
+    {
+      "at": "2026-12-29T08:23:27.694936+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "bind"
+    },
+    {
+      "at": "2026-12-29T08:23:43.258363+00:00",
+      "event": "effect_response_received",
+      "stage": "bind"
+    },
+    {
+      "at": "2026-12-29T08:23:43.264221+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "submit_local"
+    },
+    {
+      "at": "2026-12-29T08:23:44.227974+00:00",
+      "event": "effect_response_received",
+      "stage": "submit_local"
+    },
+    {
+      "at": "2026-12-29T08:23:44.238534+00:00",
+      "event": "adapter_job_bound"
+    },
+    {
+      "at": "2026-12-29T08:23:44.241463+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "run"
+    },
+    {
+      "at": "2026-12-29T08:24:40.804302+00:00",
+      "event": "effect_response_received",
+      "stage": "run"
+    },
+    {
+      "at": "2026-12-29T08:24:47.233374+00:00",
+      "event": "observed_original_binding"
+    },
+    {
+      "at": "2026-12-29T08:25:41.521543+00:00",
+      "event": "observed_original_binding"
+    },
+    {
+      "at": "2026-12-29T08:25:44.317337+00:00",
+      "event": "artifacts_verified_and_retained"
+    },
+    {
+      "at": "2026-12-29T08:25:44.327654+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "release"
+    },
+    {
+      "at": "2026-12-29T08:25:54.583704+00:00",
+      "event": "effect_response_received",
+      "stage": "release"
+    },
+    {
+      "at": "2026-12-29T08:25:54.589228+00:00",
+      "event": "complete_and_resources_reconciled"
+    }
+  ],
+  "execution_configuration": {
+    "network": "provider_default",
+    "visibility": "authenticated_account_runtime"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "asserts_active": true,
+    "numpy": "2.4.6",
+    "scipy": "1.16.3"
+  },
+  "source_unchanged_after": true,
+  "all_sections_passed": false,
+  "elapsed_scientific_seconds": 2.234679404000076,
+  "outer_stages_seconds": {
+    "plan": 16.073243622002337,
+    "execute": 180.00393464199806,
+    "collect": 14.116620053999213
+  },
+  "outer_stages_exit_codes": {
+    "plan": 0,
+    "execute": 0,
+    "collect": 0
+  },
+  "outer_receipts_semantics": "Router success reports a terminal observation/collection; it does not imply all numerical sections passed.",
+  "artifact_integrity": {
+    "raw_result_bytes": 245247,
+    "raw_result_sha256": "fecc2a29db00f8b3fd547051426fe96243b03788f6076d00f71ab118735c6468",
+    "public_result_bytes": 245083,
+    "public_result_sha256": "a7027f1249650c1cce756e15c49628d3105c5ea3f759df05ca6f7aa3cf16a3c2",
+    "redaction": "Only the common transient Colab job directory prefix is replaced by <COLAB_JOB_DIR>. All failures, source paths below it, stack frames, checks and numerical values remain.",
+    "download": "Four binary_read chunks at offsets 0,65536,131072,196608; one pinned file version; each chunk and the combined SHA256 verified.",
+    "stdout": {
+      "bytes": 636,
+      "complete": true,
+      "sha256": "a677750df4883eeb60e5d5bfcd77e9a7afed2350f76b0651efb4328ba4140848"
+    },
+    "stderr": {
+      "bytes": 0,
+      "complete": true,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "missing_expected_artifacts": []
+  },
+  "sections": {
+    "analytic": {
+      "entrypoint": "tools/hcsn/analytic_target_20261229/qualify.py",
+      "passed": false,
+      "exit_code": 1,
+      "elapsed_seconds": 0.42839255199999116,
+      "failure": "compiler.py:100 rejects the unchanged fixed JSON bank because regenerated baseline_grid arrays are not bitwise identical in this environment; no 37-check result was produced."
+    },
+    "opposed": {
+      "entrypoint": "tools/hcsn/hx_opposed_20261229/qualify.py",
+      "passed": true,
+      "exit_code": 0,
+      "elapsed_seconds": 1.4627810539999473,
+      "independent_flow": {
+        "cases": 360,
+        "maxima": {
+          "value": 3.1093615000562283e-15,
+          "state_jacobian": 3.747520882166802e-16,
+          "channel_jacobian": 9.097934695995768e-13,
+          "duration_jacobian": 4.134294546525101e-15
+        },
+        "invariance_violation": 0.0,
+        "contraction_violation": 0.0,
+        "exact_polarity_maximum_error": 0.0
+      },
+      "sequence_maximum_scaled_error": 4.364736153903885e-11,
+      "invalid_inputs_rejected": 7
+    },
+    "theta_r5": {
+      "entrypoint": "tools/hcsn/theta_memory_20261229/qualify.py",
+      "passed": true,
+      "exit_code": 0,
+      "elapsed_seconds": 0.16345090599998002,
+      "checked": 42,
+      "passed_count": 42,
+      "qualification_revision": 5
+    }
+  },
+  "old_selection_entrypoint_executed": false,
+  "claims_not_made": [
+    "Analytic 37 checks passed",
+    "GPU execution",
+    "All GitHub CI passed",
+    "Large-model training advantage",
+    "A new confirmatory heldout benchmark"
+  ]
+}

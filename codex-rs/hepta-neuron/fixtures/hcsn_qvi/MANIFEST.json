@@ -1,0 +1,85 @@
+{
+  "schema": "hcsn.qvi.native-parity.v1",
+  "oracle_sha256": "57dbe6a76220da09e29e55ca53a071c67cd9d25bff9e0ea447449e6475ede199",
+  "source_main": "494689d10dde0883f9140b9ed6c42f1c97833fac",
+  "source_relation": "new QVI research oracle; this is not the older main PEN neuron",
+  "model_format": "HCSNQ001",
+  "model_bytes": 1526,
+  "trace_fields": [
+    "boundary",
+    "observations",
+    "drive",
+    "target",
+    "boundary_velocity",
+    "active",
+    "age",
+    "escape",
+    "events"
+  ],
+  "trace_scalars_per_step": 448,
+  "parameters": 166,
+  "cases": [
+    {
+      "name": "training",
+      "model": "teacher.hcsnq",
+      "batch": 2,
+      "steps": 32,
+      "bytes": 232368,
+      "sha256": "08816bc806bf0c95bcc465358ba2d4e8d6bbdfc2f35454aaf0c36ca5d95a985e",
+      "maximum_mass_error": 1.2212453270876722e-15,
+      "minimum_probability": 0.0,
+      "total_expected_events": 1.3338896058747762,
+      "oracle_seconds": 0.03403416500077583
+    },
+    {
+      "name": "holdout16",
+      "model": "teacher.hcsnq",
+      "batch": 2,
+      "steps": 16,
+      "bytes": 116400,
+      "sha256": "e6d801736a500968ce56614589357055295d47011ea5cc9ec6c7beed1f13fb86",
+      "maximum_mass_error": 7.771561172376096e-16,
+      "minimum_probability": 0.0,
+      "total_expected_events": 0.027385573541533068,
+      "oracle_seconds": 0.009724456998810638
+    },
+    {
+      "name": "holdout64",
+      "model": "teacher.hcsnq",
+      "batch": 2,
+      "steps": 64,
+      "bytes": 464304,
+      "sha256": "b373e07319cd78740baa0baf0920ba6f82b8fb9d5bdc3cc1f41fa1d7b274eb8c",
+      "maximum_mass_error": 2.220446049250313e-15,
+      "minimum_probability": 0.0,
+      "total_expected_events": 8.128537073605951,
+      "oracle_seconds": 0.08016547300212551
+    },
+    {
+      "name": "zero128",
+      "model": "teacher.hcsnq",
+      "batch": 1,
+      "steps": 128,
+      "bytes": 464096,
+      "sha256": "b44422c16a1d9f237f54ed87b4de730c1f9e8c3eff9311303378954ead077a4b",
+      "maximum_mass_error": 3.552713678800501e-15,
+      "minimum_probability": 0.0,
+      "total_expected_events": 10.711977784441716,
+      "oracle_seconds": 0.06840007199934917
+    },
+    {
+      "name": "edge192",
+      "model": "edge.hcsnq",
+      "batch": 1,
+      "steps": 192,
+      "bytes": 696032,
+      "sha256": "4dd5d0a57c3f5170b0585ad5b03dd3cef6aee6cb1be9f28245d298611be17409",
+      "maximum_mass_error": 5.10702591327572e-15,
+      "minimum_probability": 0.0,
+      "total_expected_events": 18.18065475404816,
+      "oracle_seconds": 0.09245367999392329
+    }
+  ],
+  "scope": "independent actual full-state numerical oracle; no task training or production activation",
+  "total_oracle_seconds": 0.320864776003873
+}

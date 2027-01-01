@@ -1,0 +1,61 @@
+{
+  "blocker_found": false,
+  "checks": [
+    {
+      "finding": "An executable deterministic measurable encoder must reproduce phi from currently permitted observations, state and declared RNG. Hidden environmental truth and future labels cannot be silently supplied at inference. Existence of a full-information abstraction alone does not establish deployability.",
+      "name": "online_information",
+      "passed": true
+    },
+    {
+      "finding": "Initialization already quoted is charged once. Added representation updates, observations or processing enter the same feasibility, cost and timing contract. Changed actions, horizon or rate require renewed abstraction/error assumptions.",
+      "name": "same_control_problem",
+      "passed": true
+    },
+    {
+      "finding": "Budget, phase, operation allowance, epoch and output commitment are preserved as exact engineering state; learning a semantic representation does not replace their identities.",
+      "name": "exact_control_state",
+      "passed": true
+    },
+    {
+      "finding": "The inherited proof is restricted to finite deterministic Markov policies with a nonempty legal action set at every nonterminal state, or an explicit stopping/absorbing convention. WAIT is a real priced transition.",
+      "name": "policy_and_actions",
+      "passed": true
+    },
+    {
+      "finding": "The old example concerns a deterministic encoder collision, with controller randomization under a specified joint-law risk convention. The addendum correctly declines to infer an overlap-independent lower bound for arbitrary stochastic encoders.",
+      "name": "collision_counterexample_scope",
+      "passed": true
+    },
+    {
+      "finding": "C, the transition-law constant, error recursion and gamma plus twice the initial error bound remain conditional on the original hypotheses. No new natural-data, paired-context, training-quality or calibrated-law result is asserted.",
+      "name": "unchanged_conditional_bounds",
+      "passed": true
+    }
+  ],
+  "conclusion": "The addendum closes the deployment-information, cost-accounting and policy-class clarifications from the original independent review without changing its conditional mathematics or claiming empirical encoder sufficiency.",
+  "previous_review": {
+    "bytes": 7742,
+    "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/natural_inputs/theory_reviews/ENCODER_NDU_ABSTRACTION_REVIEW_V1.json",
+    "sha256": "f0ec91518ff9faaeed7a6d07d0d963505957fed25a8fe5471f356a457d2f349a"
+  },
+  "remaining_conditions": [
+    "Actual online encoder availability and its quoted execution must still be demonstrated for a deployed task.",
+    "Approximate joint transition/reward errors need independent evidence on the intended natural task.",
+    "Random encoding or different risk nesting needs its own explicitly defined control problem and proof."
+  ],
+  "schema": "hepta-independent-source-review-v1",
+  "scope": {
+    "complete_source_read": true,
+    "imports": 0,
+    "model_calls": 0,
+    "native_calls": 0,
+    "source_modified": false,
+    "training_or_sampling": 0
+  },
+  "source": {
+    "bytes": 3614,
+    "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/encoder_ndu_abstraction_source_v1/DEPLOYMENT_INFORMATION_ADDENDUM_V1_ZH.md",
+    "sha256": "dd177a1c69327ca3260ae2087d3368d88f291cbf518a69bd8e32fe6a061dc87b"
+  },
+  "status": "PASSED_SOURCE_ONLY_INFORMATION_BOUNDARY_CLARIFICATION"
+}

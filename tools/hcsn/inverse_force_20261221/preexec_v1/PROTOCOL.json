@@ -1,0 +1,129 @@
+{
+  "schema": "hcsn.qvi.inverse-force-editing.protocol.v1",
+  "status": "frozen before any inverse-force or baseline execution",
+  "data": {
+    "fit_examples": 5999,
+    "fit_sha256": "02158986a9070faad0c03ff6ccc6528bad5d745b3b0f1b7b997efa7cafef025b",
+    "development_examples": 1495,
+    "development_sha256": "ea7433fb6da645255eabed3b2ef3540fdb44fcc0e01ddad47335bb6cbd8430d6",
+    "fit_panel_size": 256,
+    "fit_panel_index": "(37 * position + 17) % 1000; position in 0..256",
+    "development_policy": "evaluate the final selected model once; never use development to choose scales, rounds, solver settings or acceptance",
+    "official_test": "unopened",
+    "development_is_independent": false
+  },
+  "model": {
+    "initial": "trained_raw.hcsnq",
+    "sha256": "143327a76405958b17ccf3ea6f7c3db50b5f4f9efca4c7f339104562a7b39299",
+    "mutable_raw_indices": "24..28, 36..44, 48..68 (zero-based half-open); exactly 32",
+    "frozen": "all lower-cell parameters, all 8 initial-boundary parameters, and the 90-parameter raw readout",
+    "upper_effective_coefficient_order": [
+      "bias",
+      "self",
+      "lower0",
+      "lower1",
+      "lower2",
+      "lower3",
+      "positive_Call_gain",
+      "positive_Risk_gain"
+    ],
+    "row_order": [
+      "1",
+      "self_normalized_boundary",
+      "lower0_normalized_boundary",
+      "lower1_normalized_boundary",
+      "lower2_normalized_boundary",
+      "lower3_normalized_boundary",
+      "negative_Call",
+      "Risk"
+    ]
+  },
+  "feature_target": {
+    "margin": 1.0,
+    "lambda_f": 1.0,
+    "raw_head_matrix": "W = raw_parameters[76:156].reshape(8,10); unchanged and not separately centered",
+    "logit_residual": "r=e_y*max(0,1+max_{k!=y}(logit_k)-logit_y); then r -= mean(r)",
+    "ridge": "delta_f = solve(W W^T + lambda_f I8, W r)",
+    "per_example_infinity_cap": 0.02,
+    "cap_operation": "multiply the entire 8-vector by min(1,cap/max(abs(delta_f))); no coordinatewise clipping",
+    "head_solve_relative_residual_limit": 1e-09
+  },
+  "forced_trajectory": {
+    "steps": 80,
+    "u": "n/80, n=1..80; initial perturbation explicitly zero",
+    "phi": "u*(1-u)/mean(u*(1-u))",
+    "psi": "u-mean(u)*phi",
+    "delta_normalized_boundary": "scale*(delta_mean*phi + delta_final*psi)",
+    "physical_target": "baseline_free_boundary + SPAN/2*delta_normalized_boundary",
+    "upper_velocity": "(desired_next_boundary - current_forced_boundary)/DT",
+    "lower_velocity": "the unchanged corresponding baseline-free-trajectory lower-cell velocity",
+    "drive_inverse": "logit((current_forced_b + velocity/RELAXATION - LOW)/SPAN)",
+    "phase_features": "original phase_observations of the current forced pre-step law; never baseline phase values",
+    "feasibility": [
+      "all target values finite",
+      "desired b lies in original closed [LOW,HIGH] interval",
+      "abs(velocity)<=RELAXATION*SPAN=0.6",
+      "inverse sigmoid argument strictly between 0 and 1",
+      "original law_step validates probability and boundary state"
+    ],
+    "lower_state_max_error_limit": 1e-12,
+    "target_feature_max_error_limit": 1e-12,
+    "invalid_target_policy": "reject and log the candidate at its first infeasible row; no boundary, velocity or sigmoid clipping",
+    "scale_location": "scales act only on target trajectories before collocation; no independent parameter-step interpolation"
+  },
+  "drive_regression": {
+    "lambda_drive": 1.0,
+    "anchor": "original raw effective coefficients, fixed across all rounds",
+    "row_normalization": "divide squared residual sum by rows per upper cell",
+    "column_normalization": "positive RMS s_j=max(sqrt(mean(X_j^2)),1e-8), no centering; s_intercept=1",
+    "coefficient_coordinate": "beta_j=s_j*c_j; beta_anchor=s_j*c_raw_j",
+    "objective": "mean((X/s @ beta - target_drive)^2) + lambda_drive*||beta-beta_anchor||^2",
+    "ridge_metric": "standardized coefficient metric; not an unscaled physical-coefficient ridge",
+    "effective_gain_lower_bound": 1e-08,
+    "solver": "NumPy float64; enumerate all 4 active sets of the two gain lower bounds; solve the free SPD system, enforce primal bounds and KKT, select minimum objective",
+    "kkt_relative_tolerance": 1e-08,
+    "kkt_scale": "1+max(abs(rhs_of_normal_equations))",
+    "inverse_softplus": "stable exact evaluation on strictly positive fitted gains; no fitted-gain clipping",
+    "failure_policy": "reject candidate if no finite primal/KKT-valid solution"
+  },
+  "selection": {
+    "target_scales": [
+      1.0,
+      0.5,
+      0.25,
+      0.125
+    ],
+    "maximum_rounds": 3,
+    "evaluate": "every feasible fitted candidate uses a fresh original free forward on the fixed 256-example fit panel",
+    "acceptance": "candidate mean CE < current mean CE - 1e-10 and candidate correct >= current correct",
+    "minimum_ce_decrease": 1e-10,
+    "chosen_candidate": "minimum CE among passing candidates; fixed scale order breaks exact ties",
+    "stop": "stop after the first round with no acceptable candidate, or after 3 accepted rounds",
+    "rejected_candidates": "retain all feasibility, regression and true-forward rejection records and costs"
+  },
+  "baseline_reverse": {
+    "initial": "same raw checkpoint",
+    "mutable_parameters": "same 32 raw indices; head/lower/all initial boundaries frozen",
+    "optimizer": "SGD on raw coordinates, no clipping/momentum/weight decay/candidate selection",
+    "learning_rate": 0.01,
+    "steps": 24,
+    "batch_size": 32,
+    "panel_position": "(step*32+position)%256; fixed fit panel gives three complete passes",
+    "gradient": "one original primal trace and CE logits VJP per training example; take only 32 mutable coordinates",
+    "evaluation": "initial and final fixed fit panel; final full1495 development exactly once",
+    "interpretation": "fixed 768-example gradient-query reference, not an assertion of matched wall time or identical parameter geometry"
+  },
+  "timing": {
+    "include": "all process startup after timer initialization, input verification/loading, original feature/trace forwards, forced law and phase calls, all solves, all rejected candidates, acceptance evaluations, final development evaluation and artifact writing",
+    "separate": "compiler/transfer/orchestration costs are executor receipt fields; worker-native timings and owner wall time are both retained",
+    "no_unmeasured_speedup_claim": true
+  },
+  "interpretation_limits": [
+    "structured inverse-force regression editing, not general weight-space programming",
+    "the fixed head supplies global target information; this does not eliminate global credit assignment",
+    "the collocation residual is not a task-quality metric; only a fresh unforced rollout enters acceptance",
+    "rank and parameter count are small; no from-scratch or multimodal foundation-model conclusion",
+    "negative results and early infeasibility are retained without outcome-driven protocol changes"
+  ],
+  "production_activation": false
+}

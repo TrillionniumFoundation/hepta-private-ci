@@ -1,0 +1,11 @@
+--- tested-v3
++++ after-just-fix
+@@ -206,7 +206,7 @@
+         Some(expected_history(&writer, &acknowledged, HistoricalAppendStateV1::WitnessAcknowledged)));
+     assert_eq!(must(writer.historical_outcome_receipt(acknowledged.chain_digest, &outcome, &outcome_evidence)),
+         Some(expected_history(&writer, &committed, HistoricalAppendStateV1::LedgerCommittedUnacknowledged)));
+-    assert!(matches!(writer.append_outcome(acknowledged.chain_digest, outcome.clone(), &outcome_evidence, 91),
++    assert!(matches!(writer.append_outcome(acknowledged.chain_digest, outcome, &outcome_evidence, 91),
+         Err(ProductionLedgerError::Evidence(_))));
+     assert_eq!(persistent_state(&fixture, &writer), before);
+     assert_eq!(before.0, poisoned.0);

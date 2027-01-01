@@ -1,0 +1,765 @@
+{
+  "schema": "hepta.wsp.final-delivery-independent-review.v1",
+  "reviewer": "/root/wsp_research",
+  "reviewed_at_New_York": "2026-12-21T21:53:38.884564-05:00",
+  "report": {
+    "path": "wsp_delivery_20261221_a467/Hepta_Weight_Space_Programming_20261221_a467_ZH.md",
+    "bytes": 52763,
+    "sha256": "2a192195c319fa05b63128426a6873a9f2aaa680edf79d29c87c1abdbc87c074"
+  },
+  "review_scope": [
+    "R1-R5 and supplemental fixes",
+    "chapters11-12 costs/commits/dependencies/remaining work/references",
+    "rerendered figureD",
+    "earlier chapters1-10 quantitative audit retained"
+  ],
+  "figures": [
+    {
+      "path": "wsp_delivery_20261221_a467/WSP_Checkpoint_And_Ablations_20261221_a467.png",
+      "bytes": 491815,
+      "sha256": "ba6c02746c4087b706bfd47bc7efa59544e447bd75079a0c941795c199522656"
+    },
+    {
+      "path": "neuron_audit/e6_transport_comparison_v1/report_figures/second64_complete_family.png",
+      "bytes": 170949,
+      "sha256": "96fd380f01e0ea57cd7d10eeebc286be155f7fe4ed0aebf9996e97631fe4c626"
+    }
+  ],
+  "core_scientific_and_scope_review": "pass_no_open_review_findings",
+  "substantive_blocking_issues": [],
+  "revision_checks": {
+    "R1_relative_not_absolute_utility": true,
+    "R2_checkpoint_byte_MiB_units": true,
+    "R3_nonzero_subnormal_condition": true,
+    "R4_complete_SCAN_failure_costs": true,
+    "R5_same257_norm_mismatch": true,
+    "one_temperature_buffer_three_scalars": true,
+    "CVaR95_worst5percent_definition": true,
+    "SCAN1200_seconds_wall_budget": true,
+    "figureD_competitor_minus_target_source": true,
+    "fixed_family_not_global_optimal": true,
+    "no_cross_round_95_claim": true,
+    "no_false20hour_claim": true,
+    "C1_timing_rounding_corrected": true,
+    "C2_shared_preparation_explicit": true
+  },
+  "git_link_occurrences": 19,
+  "unique_git_commits": 16,
+  "git_checks": [
+    {
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "kind": "tree",
+      "commit": "dcb4aa66377ef6a663d441e0b5606df34f1a5730",
+      "path": "research/wsp_factorial_components_20261221_a467",
+      "commit_in_existing_receipt": true,
+      "linked_path_in_receipt_or_publication_payload": true,
+      "evidence": [
+        "factorial-api-push-receipt.json"
+      ]
+    },
+    {
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "kind": "tree",
+      "commit": "6fb41fddbb9edfe4cadf98ae42bd99bb59107c6f",
+      "path": "research/wsp_e6_firsthit_coverage_20261221_a467",
+      "commit_in_existing_receipt": true,
+      "linked_path_in_receipt_or_publication_payload": true,
+      "evidence": [
+        "neuron_audit/COVERAGE_GITHUB_RECEIPT.json",
+        "neuron_audit/COVERAGE_PUBLICATION_PHASE1.json",
+        "neuron_audit/COVERAGE_PUBLICATION_PHASE2.json"
+      ]
+    },
+    {
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "kind": "tree",
+      "commit": "6ab1b872dadb0da644ffa6c24bb622d35572beb0",
+      "path": "research/wsp_representation_transport_20261221_a467",
+      "commit_in_existing_receipt": true,
+      "linked_path_in_receipt_or_publication_payload": true,
+      "evidence": [
+        "transport-api-push-receipt.json"
+      ]
+    },
+    {
+      "repository": "TrillionniumFoundation/hepta-runtime",
+      "kind": "tree",
+      "commit": "8c85d93bc17ea59197937ffb49807dc5be1a589a",
+      "path": "experiments/weight/readout_preflight_20261221_a467",
+      "commit_in_existing_receipt": true,
+      "linked_path_in_receipt_or_publication_payload": true,
+      "evidence": [
+        "preflight-push-receipt.json"
+      ]
+    },
+    {
+      "repository": "TrillionniumFoundation/hepta-runtime",
+      "kind": "tree",
+      "commit": "1e70b7767b1f5ec8343799029160a35767dea5b3",
+      "path": "experiments/weight/hia_read49_transaction_20261221_a467",
+      "commit_in_existing_receipt": true,
+      "linked_path_in_receipt_or_publication_payload": true,
+      "evidence": [
+        "native49-push-receipt.json"
+      ]
+    },
+    {
+      "repository": "TrillionniumFoundation/hepta-runtime",
+      "kind": "tree",
+      "commit": "e900acf39e97c835ea9ec9e6f72ccfc21e9565a2",
+      "path": "experiments/weight/hia_policy_step_gate_20261221_a467",
+      "commit_in_existing_receipt": true,
+      "linked_path_in_receipt_or_publication_payload": true,
+      "evidence": [
+        "stepgate-push-receipt.json"
+      ]
+    },
+    {
+      "repository": "TrillionniumFoundation/hepta-runtime",
+      "kind": "tree",
+      "commit": "f9ebe74069a8df01e9abb61e2be97b8300b18c01",
+      "path": "experiments/weight/hia_recursive_value_20261221_a467",
+      "commit_in_existing_receipt": true,
+      "linked_path_in_receipt_or_publication_payload": true,
+      "evidence": [
+        "q32-api-push-receipt.json"
+      ]
+    },
+    {
+      "repository": "TrillionniumFoundation/hepta-runtime",
+      "kind": "tree",
+      "commit": "588f31d4501e3f6b0a4aaa7e32ff57cd0beee0f1",
+      "path": "experiments/weight/hia_cvar_reducer_20261221_a467",
+      "commit_in_existing_receipt": true,
+      "linked_path_in_receipt_or_publication_payload": true,
+      "evidence": [
+        "cvar-api-push-receipt.json"
+      ]
+    },
+    {
+      "repository": "TrillionniumFoundation/heptatrader",
+      "kind": "tree",
+      "commit": "52c2569b9c26e21b479c9370cf93d00db60e3db3",
+      "path": "docs/research/wsp_checkpoint_20261221_a467",
+      "commit_in_existing_receipt": true,
+      "linked_path_in_receipt_or_publication_payload": true,
+      "evidence": [
+        "pocket4_progress.private.json"
+      ]
+    },
+    {
+      "repository": "TrillionniumFoundation/heptatrader",
+      "kind": "tree",
+      "commit": "2774fcb798a41622b0f460108866a548cda38aac",
+      "path": "docs/research/wsp_checkpoint_20261221_a467",
+      "commit_in_existing_receipt": true,
+      "linked_path_in_receipt_or_publication_payload": true,
+      "evidence": [
+        "pocket4_progress.private.json"
+      ]
+    },
+    {
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "kind": "tree",
+      "commit": "1d4a54a5edf4e8ffef2e67c0a7ef96e00343f098",
+      "path": "research/wsp_public_method_reproduction_20261221_a467",
+      "commit_in_existing_receipt": true,
+      "linked_path_in_receipt_or_publication_payload": true,
+      "evidence": [
+        "wsp_publication_receipt.json"
+      ]
+    },
+    {
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "kind": "commit",
+      "commit": "c1716e76f8b7e54a3691d9c2b9e7b42ea45c48ed",
+      "path": "",
+      "commit_in_existing_receipt": true,
+      "linked_path_in_receipt_or_publication_payload": true,
+      "evidence": [
+        "read49-push-receipt.json"
+      ]
+    },
+    {
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "kind": "commit",
+      "commit": "9c92149f1f42f0960a953d4f2f729e887deb111f",
+      "path": "",
+      "commit_in_existing_receipt": true,
+      "linked_path_in_receipt_or_publication_payload": true,
+      "evidence": [
+        "bp-push-receipt.json"
+      ]
+    },
+    {
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "kind": "tree",
+      "commit": "ee7699fcbf406438c51493b392fb760a90f788cb",
+      "path": "research/wsp_e6_guard_bp_confirm64_20261221_a467",
+      "commit_in_existing_receipt": true,
+      "linked_path_in_receipt_or_publication_payload": true,
+      "evidence": [
+        "neuron_audit/E6_GITHUB_RECEIPT.json"
+      ]
+    },
+    {
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "kind": "commit",
+      "commit": "dcb4aa66377ef6a663d441e0b5606df34f1a5730",
+      "path": "",
+      "commit_in_existing_receipt": true,
+      "linked_path_in_receipt_or_publication_payload": true,
+      "evidence": [
+        "factorial-api-push-receipt.json"
+      ]
+    },
+    {
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "kind": "commit",
+      "commit": "6ab1b872dadb0da644ffa6c24bb622d35572beb0",
+      "path": "",
+      "commit_in_existing_receipt": true,
+      "linked_path_in_receipt_or_publication_payload": true,
+      "evidence": [
+        "transport-api-push-receipt.json"
+      ]
+    },
+    {
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "kind": "tree",
+      "commit": "6fb41fddbb9edfe4cadf98ae42bd99bb59107c6f",
+      "path": "research/wsp_e6_firsthit_coverage_20261221_a467",
+      "commit_in_existing_receipt": true,
+      "linked_path_in_receipt_or_publication_payload": true,
+      "evidence": [
+        "neuron_audit/COVERAGE_GITHUB_RECEIPT.json",
+        "neuron_audit/COVERAGE_PUBLICATION_PHASE1.json",
+        "neuron_audit/COVERAGE_PUBLICATION_PHASE2.json"
+      ]
+    },
+    {
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "kind": "commit",
+      "commit": "9e86064ce7fa839fe51383535d8a32cc687e4c8e",
+      "path": "",
+      "commit_in_existing_receipt": true,
+      "linked_path_in_receipt_or_publication_payload": true,
+      "evidence": [
+        "neuron_audit/TRANSPORT_GITHUB_RECEIPT.json"
+      ]
+    },
+    {
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "kind": "tree",
+      "commit": "65fab9cbc89a2c2f62cfc8575caf0287ff106516",
+      "path": "research/wsp_scan_backprop_comparison_20261221_a467",
+      "commit_in_existing_receipt": true,
+      "linked_path_in_receipt_or_publication_payload": true,
+      "evidence": [
+        "weightcode_scan_training_preparation/FINAL_PUBLICATION_RECEIPT.json"
+      ]
+    }
+  ],
+  "git_verification_scope": "Existing CAS/readback receipts and prepared publication paths; no claim of rereading all private remote trees or current main.",
+  "library_dependency_identities": [
+    {
+      "name": "Hepta_OwnC_Head196_Complete_Comparison_20261221_0b80.private.zip",
+      "bytes": 152472944,
+      "sha256": "0576c1d712ce8b852742250d255b7dd4a9e111121a8a59cddce72fdc6f1c4641",
+      "receipt": "original_archive_reference.json"
+    },
+    {
+      "name": "Hepta_E6_Guard_BP_Prospective64_20261221_a467.private.zip",
+      "bytes": 100157319,
+      "sha256": "f7fd96918a2ce8f48629b0d1957065ae6e93aba92fcc87680db9359c346d7884",
+      "receipt": "neuron_audit/E6_PRIVATE_ARCHIVE_RECEIPT.json"
+    },
+    {
+      "name": "scan_bp_public_evidence_20261221_a467.tar.gz",
+      "bytes": 6426603,
+      "sha256": "d50619817b9b1cac0188c2f8e6b2160c16a489e5774c351843e2154e0586b711",
+      "receipt": "weightcode_scan_training_preparation/FINAL_PUBLICATION_RECEIPT.json"
+    }
+  ],
+  "cost_readbacks": [
+    {
+      "source": "read_row_repair_20261221_a467/run_v1/fit/RESULT.json",
+      "recorded_time_fields": {
+        "CPU_seconds": 1.428640475,
+        "wall_seconds": 1.461512526000206
+      }
+    },
+    {
+      "source": "neuron_audit/read49_evaluation_v1/applied/RESULT.json",
+      "recorded_time_fields": {
+        "cpu_seconds": 36.592947467,
+        "wall_seconds": 48.270376950000355
+      }
+    },
+    {
+      "source": "neuron_audit/read49_evaluation_v1/evaluation/RESULT.json",
+      "recorded_time_fields": {
+        "cpu_seconds": 128.900318202,
+        "wall_seconds": 141.52963487700026
+      }
+    },
+    {
+      "source": "full_mlp_bp_20261221_a467/run_v1/RESULT.json",
+      "recorded_time_fields": {
+        "CPU_seconds": 29.765298107,
+        "wall_seconds": 31.1822227560001
+      }
+    },
+    {
+      "source": "representation_transport_20261221_a467/run_v1/RESULT.json",
+      "recorded_time_fields": {
+        "CPU_seconds": 8.089370476,
+        "wall_seconds": 17.341885089000243
+      }
+    },
+    {
+      "source": "neuron_audit/e6_transport_comparison_v1/TRANSPORT_INDEPENDENT_REVIEW.json",
+      "recorded_time_fields": {
+        "CPU_seconds": 4.759625399,
+        "wall_seconds": 5.686347713000032
+      }
+    },
+    {
+      "source": "neuron_audit/e6_comparison_v1/fresh_evaluation/RESULT.json",
+      "recorded_time_fields": {
+        "CPU_seconds": 59.020688396,
+        "wall_seconds": 64.33772050799962
+      }
+    },
+    {
+      "source": "neuron_factorial_20261221_a467/run_v1/applied/RESULT.json",
+      "recorded_time_fields": {
+        "CPU_seconds": 16.215966767,
+        "wall_seconds": 17.20614690899947
+      }
+    },
+    {
+      "source": "neuron_factorial_20261221_a467/run_v1/evaluation/RESULT.json",
+      "recorded_time_fields": {
+        "CPU_seconds": 56.381384147,
+        "wall_seconds": 74.57900769800017
+      }
+    },
+    {
+      "source": "neuron_audit/e6_transport_comparison_v1/fresh_generation/generation/RESULT.json",
+      "recorded_time_fields": {
+        "cpu_seconds": 51.719026862999996,
+        "wall_seconds": 92.991472402
+      }
+    },
+    {
+      "source": "neuron_audit/e6_transport_comparison_v1/fresh_applied/RESULT.json",
+      "recorded_time_fields": {
+        "CPU_seconds": 51.335497538,
+        "wall_seconds": 74.93008945900056
+      }
+    },
+    {
+      "source": "neuron_audit/e6_transport_comparison_v1/fresh_evaluation/RESULT.json",
+      "recorded_time_fields": {
+        "CPU_seconds": 178.18903974,
+        "wall_seconds": 274.6598575090002
+      }
+    },
+    {
+      "source": "neuron_audit/e6_transport_comparison_v1/old_applied/RESULT.json",
+      "recorded_time_fields": {
+        "CPU_seconds": 81.208087782,
+        "wall_seconds": 151.1872763350002
+      }
+    },
+    {
+      "source": "neuron_audit/e6_transport_comparison_v1/old_evaluation/RESULT.json",
+      "recorded_time_fields": {
+        "CPU_seconds": 369.646195865,
+        "wall_seconds": 598.9166581059999
+      }
+    },
+    {
+      "source": "neuron_audit/e6_coverage_v1/data/RESULT.json",
+      "recorded_time_fields": {
+        "CPU_seconds": 17.175405328,
+        "wall_seconds": 29.506499350000013
+      }
+    },
+    {
+      "source": "neuron_audit/e6_coverage_v1/fit_warmstart_v3/utility/RESULT.json",
+      "recorded_time_fields": {
+        "CPU_seconds": 49.328176866999996,
+        "cumulative_CPU_with_shared_data": 203.279847231,
+        "cumulative_wall_with_shared_data": 359.62550313800057,
+        "wall_seconds": 120.26153374900059
+      }
+    },
+    {
+      "source": "neuron_audit/e6_coverage_v1/fit_resource_v2/cost/RESULT.json",
+      "recorded_time_fields": {
+        "CPU_seconds": 131.885793417,
+        "cumulative_CPU_with_shared_data": 193.601783374,
+        "cumulative_wall_with_shared_data": 271.6471313109996,
+        "wall_seconds": 186.15174976900016
+      }
+    },
+    {
+      "source": "pocket4_recovery_review/docs/research/wsp_checkpoint_20261221_a467/future_quality_summary.json",
+      "recorded_time_fields": {
+        "CPU_seconds": 237.12690892,
+        "wall_seconds": 162.65426353178918
+      }
+    },
+    {
+      "source": "native-cvar-reducer-v1/RESULT.json",
+      "recorded_time_fields": {
+        "CPU_ns": 4928112614,
+        "wall_ns": 10915304107
+      }
+    },
+    {
+      "source": "wsp_scan_backprop_comparison_20261221_a467/training_process/PROCESS_RECEIPT.json",
+      "recorded_time_fields": {
+        "cpu_system_seconds": 18.285819,
+        "cpu_user_seconds": 299.708404,
+        "original_event_total_wall_seconds": 1187.798413991928,
+        "wall_seconds": 421.9611664419999
+      }
+    },
+    {
+      "source": "wsp_scan_backprop_comparison_20261221_a467/same257_readout/PROCESS_RECEIPT.json",
+      "recorded_time_fields": {
+        "cpu_system_seconds": 8.676408,
+        "cpu_user_seconds": 33.529172,
+        "wall_seconds": 42.83753546373919
+      }
+    },
+    {
+      "source": "wsp_scan_backprop_comparison_20261221_a467/same257_readout/RESULT.json",
+      "recorded_time_fields": {
+        "cpu_seconds": 42.083734748,
+        "wall_seconds": 42.61393605731428
+      }
+    },
+    {
+      "source": "weightcode_scan_evidence/reproduction_process_ledger.json",
+      "recorded_time_fields": {
+        "wall_seconds": 212.3071415424347
+      }
+    }
+  ],
+  "evidence_pins": [
+    {
+      "path": "read_row_repair_20261221_a467/run_v1/fit/RESULT.json",
+      "bytes": 5379,
+      "sha256": "37ea49d63986f84bd1beaaab7009d871b3cbeca09c450bfa6b4dc3fa983602cf"
+    },
+    {
+      "path": "neuron_audit/read49_evaluation_v1/applied/RESULT.json",
+      "bytes": 558,
+      "sha256": "40a3b211f6a6e36f1d10634d1035f8922b13786c9039af14f7cf56bbd8628c26"
+    },
+    {
+      "path": "neuron_audit/read49_evaluation_v1/evaluation/RESULT.json",
+      "bytes": 550,
+      "sha256": "ef80f827fb5c7ec52cc443616566d6843bdba3d5f0f3dbfeb68f659116a091e6"
+    },
+    {
+      "path": "full_mlp_bp_20261221_a467/run_v1/RESULT.json",
+      "bytes": 3508,
+      "sha256": "c2f8be653dd59afeb4cf3783a73388cd004a16c9e9d9a345855466794f85606c"
+    },
+    {
+      "path": "representation_transport_20261221_a467/run_v1/RESULT.json",
+      "bytes": 8018,
+      "sha256": "3f6b5befe00b2efdf0c6dd6d6554cdffd1114d6d2169b4cb525d5d4fa230f109"
+    },
+    {
+      "path": "neuron_audit/e6_transport_comparison_v1/TRANSPORT_INDEPENDENT_REVIEW.json",
+      "bytes": 4643,
+      "sha256": "f7a6ca5488307512713a3caca67d770c1276e31fdd189a08d024d2648c33046c"
+    },
+    {
+      "path": "neuron_audit/e6_comparison_v1/fresh_evaluation/RESULT.json",
+      "bytes": 467,
+      "sha256": "99899bc6993e1e6a157cbc5f36b1722e9b3c2959838e3b715f98130eedbad67f"
+    },
+    {
+      "path": "neuron_factorial_20261221_a467/run_v1/applied/RESULT.json",
+      "bytes": 292,
+      "sha256": "6cb8d39daa1f1628d2a1646f7f699ccd442f43414ba8be490ce7633bf4d00dd1"
+    },
+    {
+      "path": "neuron_factorial_20261221_a467/run_v1/evaluation/RESULT.json",
+      "bytes": 421,
+      "sha256": "435740e22b7bfa4bb27ff7e31afb0a41b226908e2432e8a5e34cf9d20fcf8049"
+    },
+    {
+      "path": "neuron_audit/e6_transport_comparison_v1/fresh_generation/generation/RESULT.json",
+      "bytes": 836,
+      "sha256": "f8e0f9011d2782eff042b0e659e999f488d3a6e202707eebb4abe5df18d1b1d1"
+    },
+    {
+      "path": "neuron_audit/e6_transport_comparison_v1/fresh_applied/RESULT.json",
+      "bytes": 296,
+      "sha256": "4e2fc9cdf428b10bffc5bdbfea7027b3b0a570fc872f1e772caa371f073cfc96"
+    },
+    {
+      "path": "neuron_audit/e6_transport_comparison_v1/fresh_evaluation/RESULT.json",
+      "bytes": 467,
+      "sha256": "609b1993087b3cf11afa27f2a395f1340afc93c7b5a0fe6ba7ab335f53925abb"
+    },
+    {
+      "path": "neuron_audit/e6_transport_comparison_v1/old_applied/RESULT.json",
+      "bytes": 248,
+      "sha256": "c65e064d652e9c923c7f7eff9b18a587505a3bdc905a8999b7b0c49f6e8f5326"
+    },
+    {
+      "path": "neuron_audit/e6_transport_comparison_v1/old_evaluation/RESULT.json",
+      "bytes": 548,
+      "sha256": "a6c95e386a268762980604e86c67bfc63109bc7310f70641cdad0dfd91c3bcc1"
+    },
+    {
+      "path": "neuron_audit/e6_coverage_v1/data/RESULT.json",
+      "bytes": 405,
+      "sha256": "088204b0b2b9b4c88af7018fd13c98a0e4bf9f37b9ce82eef11c3f3dbbaf422b"
+    },
+    {
+      "path": "neuron_audit/e6_coverage_v1/fit_warmstart_v3/utility/RESULT.json",
+      "bytes": 2813,
+      "sha256": "180c8a9fe6fcead962968beb0d64381b7c9005463f2d87e7e8ea7deff34c9f36"
+    },
+    {
+      "path": "neuron_audit/e6_coverage_v1/fit_resource_v2/cost/RESULT.json",
+      "bytes": 1273,
+      "sha256": "2dd04739190703af5b7f96679045b997ca9db145a8e5209796384372fcabcc31"
+    },
+    {
+      "path": "pocket4_recovery_review/docs/research/wsp_checkpoint_20261221_a467/future_quality_summary.json",
+      "bytes": 38636,
+      "sha256": "121eb181dbe81fe607ae4355e29b33aa1b639c5bf3d89932535d8bb714bbc7f2"
+    },
+    {
+      "path": "native-cvar-reducer-v1/RESULT.json",
+      "bytes": 679,
+      "sha256": "f106438ddbf8e1c89f8bac3be742f062118f257af559f8b023f470213b2e8019"
+    },
+    {
+      "path": "wsp_scan_backprop_comparison_20261221_a467/training_process/PROCESS_RECEIPT.json",
+      "bytes": 969,
+      "sha256": "24f34315be75d8bb00d9282b4c9402b5a1222851318ac618debfb23037738825"
+    },
+    {
+      "path": "wsp_scan_backprop_comparison_20261221_a467/parallel_readout/INTERRUPTION.json",
+      "bytes": 750,
+      "sha256": "2ff4fccc8c53e7fdefd2b6e1588d1b982fd9b523d96333c70e2b162359643772"
+    },
+    {
+      "path": "wsp_scan_backprop_comparison_20261221_a467/same257_readout/PROCESS_RECEIPT.json",
+      "bytes": 702,
+      "sha256": "3fb94be9cbeb6de9b7db0cc7e3a5faf4919764520991dc17dd43ec3e6f692ece"
+    },
+    {
+      "path": "wsp_scan_backprop_comparison_20261221_a467/same257_readout/RESULT.json",
+      "bytes": 3055,
+      "sha256": "ac7dd78c3a2bfe20f68e706d716d93c41336ca719c2d1c166288c986910ec749"
+    },
+    {
+      "path": "weightcode_scan_evidence/reproduction_process_ledger.json",
+      "bytes": 1754,
+      "sha256": "498236fafcb7e24ac04bb45e6d15dd39c28e76ee4bfdae42855739dccd906aa8"
+    },
+    {
+      "path": "weightcode_scan_training_preparation/FROZEN_CPU_PROTOCOL.json",
+      "bytes": 6568,
+      "sha256": "bd595242a84c608113d3436f7f3f5429674e60c6d1d214886b79ed8653f1d47a"
+    },
+    {
+      "path": "weightcode_scan_training_preparation/EDIT_GEOMETRY.json",
+      "bytes": 1300,
+      "sha256": "de57a45213a95f20f3fd68bda3b362d777939bd0586924d87f51febc1f5edb28"
+    },
+    {
+      "path": "original_archive_reference.json",
+      "bytes": 687,
+      "sha256": "abd7e82223ab2df6816c37fe42ae552ab36268e2679d69233ca7d09069ce4450"
+    },
+    {
+      "path": "neuron_audit/E6_PRIVATE_ARCHIVE_RECEIPT.json",
+      "bytes": 517,
+      "sha256": "2695354f9a32ad587488c54d8048448e6bb2f7916f09ca2ea47635e28dd988ab"
+    },
+    {
+      "path": "weightcode_scan_training_preparation/FINAL_PUBLICATION_RECEIPT.json",
+      "bytes": 2372,
+      "sha256": "76fe75b8adca64e70b6d3e7530cece36cd3b15588d9501e3776ddff86b6336d8"
+    },
+    {
+      "path": "weightcode_scan_training_preparation/PACKAGE_RECEIPT.json",
+      "bytes": 446,
+      "sha256": "aada2c9752737978767cc30636deb7e5cdd53096482b90fc484f39b11a561c51"
+    }
+  ],
+  "bibliography": [
+    {
+      "entry": 1,
+      "url": "https://rikiyat.github.io/blog/weight-space-programming/",
+      "date": "2026-11-02",
+      "ref": "turn476431813view1"
+    },
+    {
+      "entry": 2,
+      "url": "https://arxiv.org/abs/2611.25476",
+      "v1": "2026-11-19",
+      "v2": "2026-11-26",
+      "v2_UTC": "2026-11-26T07:50:25Z",
+      "ref": "turn476431813view0"
+    },
+    {
+      "entry": 3,
+      "url": "https://github.com/Gen-Verse/Weight-Intelligence/tree/297c24db4b63c09a78d3552ac5f90865eaf95c9a",
+      "commit": "297c24db4b63c09a78d3552ac5f90865eaf95c9a",
+      "source_identity": "weightcode_scan_evidence/source_identity.json",
+      "new_web_open": "tool_internal_error; existing fixed source identity retained",
+      "ref": "turn159989328view0"
+    },
+    {
+      "entry": 4,
+      "url": "https://arxiv.org/abs/2611.07319",
+      "v1": "2026-11-05",
+      "v2": "2026-11-14",
+      "ref": "turn476431813view2"
+    },
+    {
+      "entry": 5,
+      "url": "https://arxiv.org/abs/2611.23718",
+      "v1": "2026-11-18",
+      "ref": "turn462012670view0"
+    },
+    {
+      "entry": 6,
+      "url": "https://arxiv.org/abs/2612.14947",
+      "v1": "2026-12-09",
+      "ref": "turn462012670view1"
+    },
+    {
+      "entry": 7,
+      "url": "https://arxiv.org/abs/2612.29121",
+      "v1": "2026-12-17",
+      "ref": "turn462012670view2"
+    },
+    {
+      "entry": 8,
+      "url": "https://arxiv.org/abs/2612.16706",
+      "v1": "2026-12-10",
+      "ref": "turn462012670view3",
+      "project_url": "https://lzrbit.github.io/ALTER/",
+      "project_ref": "turn159989328view2"
+    },
+    {
+      "entry": 9,
+      "url": "https://arxiv.org/abs/2612.29914",
+      "v1": "2026-12-18",
+      "ref": "turn462012670view4"
+    },
+    {
+      "entry": 10,
+      "url": "https://arxiv.org/abs/2612.11933",
+      "v1": "2026-12-07",
+      "ref": "turn462012670view5"
+    },
+    {
+      "entry": 11,
+      "url": "https://arxiv.org/abs/2612.25872",
+      "v1": "2026-12-16",
+      "ref": "turn462012670view6"
+    },
+    {
+      "entry": 12,
+      "url": "https://github.com/morluto/rea/blob/main/docs/rea-guide.md",
+      "meaning": "ReverseEngineerAnything tooling analogy, not WSP paper acronym",
+      "ref": "turn159989328view1"
+    }
+  ],
+  "statistical_scope": {
+    "first64_major_comparisons": 12,
+    "first64_radius": 1.6553910298388703,
+    "second64_major_comparisons": 44,
+    "second64_radius": 1.8411846604119115,
+    "second64_table_cells_previously_checked": 48,
+    "cross_round_95percent_claim": false,
+    "fixed16_prices_global_NDU_claim": false
+  },
+  "new_execution_counts": {
+    "model_forward": 0,
+    "native_calls": 0,
+    "backpropagation": 0,
+    "fit": 0,
+    "candidate_generation": 0,
+    "world_generation": 0,
+    "experiment_tests": 0
+  },
+  "main_report_edited_by_reviewer": false,
+  "production_mutations": 0,
+  "git_mutations": 0,
+  "review_file": {
+    "path": "REPORT_DELIVERY_REVIEW.md",
+    "bytes": 20482,
+    "sha256": "e1a1141e104819fbfd9b5e6b373673f28bcefa026e6b1621c9f6ce84d49bb86c"
+  },
+  "applies_only_to_pinned_report": true,
+  "revision_check_evidence": {
+    "one_temperature_buffer_three_scalars": "1个含3标量的F32温度buffer张量"
+  },
+  "report_review_history": [
+    {
+      "path": "wsp_delivery_20261221_a467/Hepta_Weight_Space_Programming_20261221_a467_ZH.md",
+      "bytes": 52357,
+      "sha256": "a8ff8015e2fbd283e11524dc0a74f7d79a975cc66d295018bae77357748f7120"
+    }
+  ],
+  "resolved_nonblocking_issues": [
+    {
+      "id": "C1",
+      "severity": "nonblocking_precision",
+      "status": "closed_in_final_revision",
+      "description": "Three-decimal timing table rounding differs in three cells; no scientific or resource-budget conclusion changes.",
+      "cells": [
+        {
+          "location": "11.1 READ49 old bad-joint fit CPU",
+          "reported": 1.43,
+          "actual": 1.428640475,
+          "three_decimal_value": "1.429"
+        },
+        {
+          "location": "11.1 READ49 old bad-joint fit wall",
+          "reported": 1.46,
+          "actual": 1.461512526000206,
+          "three_decimal_value": "1.462"
+        },
+        {
+          "location": "11.1 old READ49 model application CPU",
+          "reported": 36.59,
+          "actual": 36.592947467,
+          "three_decimal_value": "36.593"
+        }
+      ],
+      "verified_correction": true
+    },
+    {
+      "id": "C2",
+      "severity": "nonblocking_accounting_clarity",
+      "status": "closed_in_final_revision",
+      "description": "Both coverage-arm cumulative costs include the same preparation; report gives no wrong combined total but should explicitly prevent adding arm CPU totals.",
+      "shared_CPU_seconds": 17.175405328,
+      "shared_preparation_phase_wall_seconds": 29.506499350000013,
+      "unique_stage_CPU_sum_seconds": 379.706225277,
+      "combined_end_to_end_wall_seconds": null,
+      "verified_correction": true
+    }
+  ],
+  "nonblocking_issues": [],
+  "report_unchanged_during_final_receipt_write": true
+}

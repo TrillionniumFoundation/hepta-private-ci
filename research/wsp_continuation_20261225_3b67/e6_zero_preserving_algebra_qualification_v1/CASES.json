@@ -1,0 +1,153 @@
+{
+  "actual_checkpoint_or_world_values": false,
+  "all_inputs_are_artificial": true,
+  "anchor_case": {
+    "expected_child_value": "1/4",
+    "expected_score": "-1/8",
+    "scale": "2",
+    "terminal_utility": "3/4",
+    "terminal_word": "1/8"
+  },
+  "divergence_cases": [
+    {
+      "CVaR": "0",
+      "NDU": "0",
+      "calls": "0",
+      "mean": "0",
+      "probability": "0"
+    },
+    {
+      "CVaR": "4/5",
+      "NDU": "1203/5000",
+      "calls": "3/50",
+      "mean": "1/25",
+      "probability": "1/100"
+    },
+    {
+      "CVaR": "4",
+      "NDU": "253/50",
+      "calls": "6",
+      "mean": "4",
+      "probability": "1"
+    }
+  ],
+  "expected_contract_rejections": 37,
+  "expected_public_api_invocations": 60,
+  "expected_returns": 23,
+  "fixed_response_cases": [
+    {
+      "gap": "-1",
+      "id": "negative-gap",
+      "status": "ideal_pair_unreachable",
+      "strict": false
+    },
+    {
+      "gap": "0",
+      "id": "strict-zero",
+      "status": "ideal_pair_unreachable",
+      "strict": true
+    },
+    {
+      "gap": "0",
+      "id": "weak-zero",
+      "status": "no_pair_obstruction",
+      "strict": false
+    },
+    {
+      "gap": "1",
+      "id": "strict-positive",
+      "status": "no_pair_obstruction",
+      "strict": true
+    }
+  ],
+  "infinite_first_word": "000000000000f07f",
+  "malformed_record_cases": [
+    "bool_action",
+    "integer_mask",
+    "tuple_mask",
+    "empty_legal",
+    "extra_record_key",
+    "extra_binding",
+    "missing_auxiliary",
+    "uppercase_digest",
+    "score_short",
+    "score_uppercase",
+    "nan_score",
+    "infinite_score",
+    "wrong_recorded_argmax",
+    "boolean_digest"
+  ],
+  "method_names": [
+    "test_01_lowest_index_tie",
+    "test_02_signed_zero_record",
+    "test_03_malformed_schema",
+    "test_04_sphere_tangent",
+    "test_05_fixed_terminal",
+    "test_06_strict_combination",
+    "test_07_no_certificate",
+    "test_08_anchor_call_scope",
+    "test_09_first_divergence_endpoints"
+  ],
+  "nan_first_word": "000000000000f87f",
+  "schema": "hepta.e6-algebra.synthetic-cases.v1",
+  "signed_zero_first_word": "0000000000000080",
+  "sphere_cases": [
+    {
+      "id": "weak-tangent",
+      "radius": "1",
+      "response_squared": "1",
+      "status": "no_pair_obstruction",
+      "strict": false
+    },
+    {
+      "id": "strict-tangent",
+      "radius": "1",
+      "response_squared": "1",
+      "status": "ideal_pair_unreachable",
+      "strict": true
+    },
+    {
+      "id": "weak-insufficient",
+      "radius": "1/2",
+      "response_squared": "1/4",
+      "status": "ideal_pair_unreachable",
+      "strict": false
+    },
+    {
+      "id": "weak-larger-ball",
+      "radius": "2",
+      "response_squared": "4",
+      "status": "no_pair_obstruction",
+      "strict": false
+    }
+  ],
+  "synthetic_zero_record": {
+    "action": 0,
+    "auxiliary": {
+      "bank9_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+      "belief_word_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+      "four_head_words_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+      "hidden48_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+      "mass33_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+      "public43_sha256": "2222222222222222222222222222222222222222222222222222222222222222"
+    },
+    "binding": {
+      "actor_source_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+      "checkpoint_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+      "numeric_profile_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+      "public_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+      "state_schema_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+      "state_sha256": "1111111111111111111111111111111111111111111111111111111111111111"
+    },
+    "legal": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "schema": "hepta.e6.forward-score-record.v1",
+    "scores_f64le_hex": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+  }
+}

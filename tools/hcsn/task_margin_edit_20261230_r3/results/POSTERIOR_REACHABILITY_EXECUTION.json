@@ -1,0 +1,162 @@
+{
+  "schema": "hepta.hcsn.posterior48-source-run-binding.v1",
+  "source_commit": "83a71aaa19411041c75cffcec19d756046f53ef1",
+  "data_commit": "0a388cfbdf00ccbcd9adc0450d42b63611de8180",
+  "request_id": "hcsn-posterior48-83a71aaa-20261231-colab-v1",
+  "scientific_execution_id": "47795085-7000-43b2-b024-3da00451d6e8",
+  "independent_execution_id": "353b1b69-7317-4bd7-b7ce-65f9f222cb8b",
+  "provider": "HeptaRuntime Colab CPU",
+  "scientific_utc": "2026-12-31T08:34:26.105831+00:00",
+  "versions": {
+    "python": "3.13.18",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3"
+  },
+  "scientific_source_sha256": {
+    "tools/hcsn/task_margin_edit_20261230_r3/posterior_bank.py": "4feb1bb1a18623eabe989b9cb04daf22273cb5b529c13a62fd67e583314a8ccf",
+    "tools/hcsn/task_margin_edit_20261230_r3/posterior_guard.py": "4ffbc05df2e4cce7a350ba621ca1617214dfad37a6978bac0944b8f11187f54f",
+    "tools/hcsn/task_margin_edit_20261230_r3/POSTERIOR_REACHABILITY_PROTOCOL_ZH.md": "971482317757989e41f4ea97dd7f0b8ea189643eb5ac17816aa7567b0c8faf7b",
+    "tools/hcsn/task_margin_edit_20261230_r3/POSTERIOR_SOURCE_BINDING.json": "f5c13619762b214f7a384b4013cc060bc1b42c979aa996373d049ddd52fc22c8",
+    "tools/hcsn/task_margin_edit_20261230_r3/posterior_reachability.py": "47cbf843c023617feb9fe6691b7efc1a7ec22669d36b1de799e7aa6c6f5fc194",
+    "tools/hcsn/task_margin_edit_20261230_r3/verify_posterior_reachability.py": "62bbf08c13171875641fdc9b381ea7887c47d88757ba15bc83e9574d21b7105f"
+  },
+  "wrapper_sha256": "214780729c44e473709c93a5003045a2f77f828a9af4085ee0905d38d27e9949",
+  "wrapper_bytes": 65796,
+  "source_sha256_verified_in_collected_archive": true,
+  "input_archives": [
+    {
+      "relative": "tools/hcsn/task_edit_20261230_r2/results/TASK_EDIT_RESULTS.zip",
+      "url": "https://raw.githubusercontent.com/TrillionniumFoundation/hepta-private-ci/df3f58100c20be2fb38b35b4ebab4eda7898fa8b/tools/hcsn/task_edit_20261230_r2/results/TASK_EDIT_RESULTS.zip",
+      "bytes": 1369222,
+      "sha256": "7d03df964ae56ff132114e5fba45355f45c3fed0d90791f373cd9bb21486f5c9"
+    },
+    {
+      "relative": "tools/hcsn/task_margin_edit_20261230_r3/results/REACHABILITY_V1.zip",
+      "url": "https://raw.githubusercontent.com/TrillionniumFoundation/hepta-private-ci/020b83f3208b06d1413e1da5642c6003ea6dd35f/tools/hcsn/task_margin_edit_20261230_r3/results/REACHABILITY_V1.zip",
+      "bytes": 34988,
+      "sha256": "e7a002482412bcfe0174d25d32dae52f4523d4a99126ca61a990e9f13a1d8680"
+    }
+  ],
+  "raw_archive": {
+    "name": "POSTERIOR_REACHABILITY_V1.zip",
+    "bytes": 195834,
+    "sha256": "19307dbe9abad7dfecdfb759d32b4a977bc0682eba7f4ef6c414d0bab682309d",
+    "git_blob_sha": "17ac987777c171bd67b7bab52ff59e67df263ba4",
+    "byte_for_byte_collected_copy": true
+  },
+  "actual_field_archive": {
+    "name": "POSTERIOR_FIELDS_V1.npz",
+    "bytes": 2606,
+    "sha256": "b8b2231e129099fe51d1b8320aa10b37bef7b3b32fd7faf8a6a9b8973c9c5ade",
+    "source_member": "results/science/FIELDS.npz"
+  },
+  "frozen_candidate_fields": {
+    "hcsn": {
+      "npz_key": "hcsn_posterior_probe",
+      "dtype": "<f4",
+      "shape": [
+        2,
+        48
+      ],
+      "array_sha256": "d6da1a416a44e6f2fa7817b587db7cb6643c78e84f2d2291a33ea6c55d0df8cd",
+      "stored_rms_l1_upper": 0.4612720851965845,
+      "stored_and_ideal_q_admitted": true
+    },
+    "ewma": {
+      "npz_key": "ewma_posterior_probe",
+      "dtype": "<f4",
+      "shape": [
+        2,
+        48
+      ],
+      "array_sha256": "0d9a565cc8f317fccbfc24187752a1ce0c9e68dcd6b4d54fabab70a245c617c7",
+      "stored_rms_l1_upper": 0.4686409411232564,
+      "stored_and_ideal_q_admitted": true
+    }
+  },
+  "counts": {
+    "lp_calls": 2,
+    "core_forward_calls": 0,
+    "new_seeds": 0,
+    "heldout_decoded": false,
+    "float_bank_replays": 1,
+    "float_bank_updates": 24576,
+    "float_hypothesis_updates": 294912,
+    "independent_integer_reference_passes": 1,
+    "independent_reference_updates": 24576,
+    "independent_hypothesis_updates": 294912,
+    "kernel_submit_attempts": 1
+  },
+  "timings_seconds": {
+    "floating_bank_replay": 1.850039650999861,
+    "hcsn_lp": 0.07160300700002153,
+    "ewma_lp": 0.14867423800001234,
+    "scientific_main": 3.2987833910001427,
+    "integer_reference": 3.3599424730000464,
+    "independent_checker": 5.179616558999896,
+    "combined_scientific_subprocesses": 10.480040236999912,
+    "wrapper_including_preparation": 20.233926683999925
+  },
+  "limits": {
+    "scientific_main_plus_checker_seconds": 180,
+    "integer_reference_seconds": 120,
+    "requested_external_supervisor_seconds": 240,
+    "scientific_cpu_affinity_count": 1,
+    "scientific_address_space_limit_bytes": 1073741824,
+    "maximum_child_rss_bytes": 100429824,
+    "provider_resource_contract": {
+      "limits": {
+        "max_artifact_bytes": 33554432,
+        "max_output_bytes": 8388608,
+        "max_wall_seconds": 600,
+        "max_work_file_bytes": 1073741824
+      },
+      "name": "public-ml-600s-work1g-art32m-v1",
+      "schema": "hepta-colab-resource-v2",
+      "sha256": "ae67f2071ef73784efbfd9ffdff3e5a8c36cdbcda4095247412ae3c14525d1cc"
+    },
+    "scope": "The 600-second provider profile is an outer service ceiling. The scientific children enforce one CPU affinity, RLIMIT_AS and a shared 180-second subprocess timeout. The original 240-second controller has no confirmed terminal receipt; this is not evidence that total orchestration/recovery took <=240 seconds."
+  },
+  "provider_final": {
+    "state": "COLLECTED",
+    "compute_succeeded": true,
+    "cloud_execution_stopped": true,
+    "release_phase": "released",
+    "owned_kernel": true,
+    "owned_runtime": true,
+    "kernel_submit_attempts": 1,
+    "runtime_submit_attempts": 1,
+    "release_submit_attempts": 1,
+    "release_updated_at": "2026-12-31T08:40:34.359535+00:00",
+    "completion_event": {
+      "at": "2026-12-31T08:40:34.586804+00:00",
+      "event": "complete_and_resources_reconciled"
+    }
+  },
+  "controller_recovery": {
+    "original_controller_job": "1a2cb3b915e-13a23-29eb",
+    "original_controller_terminal_receipt": "unknown: supervisor disappeared without a confirmed terminal receipt",
+    "read_only_row_observation": "EFFECT_PENDING with allocate/bind/submit_local confirmed and run started; this was never treated as zero science.",
+    "formal_inspect_job": "1a2cb414f9a-13a23-2a8a",
+    "formal_collect_job": "1a2cb41d921-13a23-2a9b",
+    "same_provider_request_retained": true,
+    "scientific_resubmissions": 0,
+    "rog_scientific_fallback": false
+  },
+  "preparation_history": [
+    {
+      "source_commit": "2029fef1406a8a864f0a9c238e9f6d48ce69ba83",
+      "request_id": "hcsn-posterior48-2029fef1-20261231-colab-v1",
+      "outcome": "NO_READY_ACCOUNT",
+      "scientific_submit": false
+    },
+    {
+      "source_commit": "eb3ca3fdc8f791b65bf907f7579155b61bf6e5df",
+      "request_id": "hcsn-posterior48-eb3ca3fd-20261231-colab-v1",
+      "outcome": "PLANNED, superseded by pre-science raw-marginal checkpoint patch",
+      "scientific_submit": false
+    }
+  ],
+  "privacy": "Public projection omits provider account identities, endpoint/kernel/session bindings and controller home paths. The unchanged scientific archive contains the actual source, arrays, logs and results.",
+  "scope": "Fixed TRAIN repair reachability with stored rows and additional declared posterior state. Neither unseen-task retention nor HCSN-exclusive advantage nor multimodal capability is claimed."
+}

@@ -1,0 +1,22 @@
+{
+  "base": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/rust_stochastic_finite_ndu_candidate_v2",
+  "gate_directory": "build_gates_v1",
+  "stage": "stochastic-finite-ndu-v1-build-only",
+  "freeze": "research/ndu_portfolio_continuation_20261229/rust_moment_ndu/stochastic_finite_ndu_v1/SOURCE_FREEZE_V1.json",
+  "freeze_sha256": "7a6570cde3578b52daa0c821e11892f19a1e72f9edac1c14e2e70352cd57fc96",
+  "cargo_target": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/target-stochastic-finite-ndu-v1",
+  "name": "build-probe",
+  "argv": [
+    "/home/qian-qi/.cargo/bin/cargo",
+    "build",
+    "--locked",
+    "-p",
+    "codex-hepta-bellman-operator",
+    "--example",
+    "stochastic_finite_ndu_probe",
+    "-j",
+    "3"
+  ],
+  "timeout": 240,
+  "science": false
+}

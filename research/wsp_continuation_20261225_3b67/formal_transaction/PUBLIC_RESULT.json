@@ -1,0 +1,238 @@
+{
+  "actual_both_attempt_costs": {
+    "Core_admission": 8,
+    "native_admission": 8,
+    "new_RN_reference": 0,
+    "new_model": 0,
+    "new_original72": 0,
+    "new_training": 0,
+    "new_v2": 0,
+    "patch_owned": 3,
+    "quality_owned": 144,
+    "total_native_including_admission": 155,
+    "total_owned": 147
+  },
+  "q1": {
+    "Core_admission": 4,
+    "complete_new_q2_not_inherited_stage": true,
+    "error": "wire keys must be exactly retained keys plus cost",
+    "native_admission": 4,
+    "observed_final": {
+      "patch": {
+        "active": 0,
+        "complete": 1,
+        "owned": 1,
+        "pending": 0
+      },
+      "quality": {
+        "active": 0,
+        "complete": 0,
+        "owned": 0,
+        "pending": 0
+      }
+    },
+    "original_failure_not_relabelled": true,
+    "passed": false,
+    "patch_owned": 1,
+    "phase": "actual_stage_patch",
+    "quality_owned": 0,
+    "result": {
+      "bytes": 13710,
+      "sha256": "7584a8a0cb6a7949ac246e64d88e22c6c97e49329122969ce58977715cf56e6a"
+    },
+    "total_native_including_admission": 5,
+    "total_wall_seconds": 13.902052963152528
+  },
+  "q2": {
+    "Core_admission": 4,
+    "actual_Rust_data_pages": 10,
+    "all_client_terminals_succeeded": true,
+    "bytes_restored": true,
+    "complete_replays": {
+      "patch": {
+        "changed_content_refused": true,
+        "extra_owned": 0,
+        "same_client_job": true,
+        "same_complete_reply": true
+      },
+      "quality": {
+        "changed_content_refused": true,
+        "extra_owned": 0,
+        "same_client_job": true,
+        "same_complete_reply": true
+      }
+    },
+    "costs": {
+      "cleanup_wall_seconds": 0.028215184109285474,
+      "coordinator_CPU_seconds": 2.74414482,
+      "coordinator_maxrss_KiB": 88368,
+      "initialization_wall_seconds": 4.445515278959647,
+      "local_child_CPU_seconds": 2.863304,
+      "local_child_cost_excludes_separately_supervised_workers": true,
+      "preparation_and_review_cost_not_in_run_clock": true,
+      "total_wall_seconds": 34.2160601192154
+    },
+    "final_store_counts": {
+      "patch": {
+        "active": 0,
+        "closed_owners": 1,
+        "complete": 2,
+        "owned": 2,
+        "pending": 0,
+        "released": 3
+      },
+      "quality": {
+        "active": 0,
+        "closed_owners": 1,
+        "complete": 144,
+        "owned": 144,
+        "pending": 0,
+        "released": 1
+      }
+    },
+    "inverse_handoff": {
+      "actual_native_bytes_consumed_by_official_put": true,
+      "complete_actual_adapter": {
+        "bytes": 9988,
+        "sha256": "94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0"
+      },
+      "official_store_unchanged_exact_dedup": true,
+      "phase": "inverse",
+      "registration_template_is_not_execution_evidence": true
+    },
+    "inverse_quality": {
+      "ACT40_raw_correct": 20,
+      "ACT40_recommendation_cost": [
+        1,
+        2
+      ],
+      "ACT40_v2_covered": 40,
+      "decision": "ACCEPT",
+      "gates": {
+        "ACT40_coverage_not_lower": true,
+        "ACT40_raw_correct_not_lower": true,
+        "ACT40_recommendation_cost_not_higher": true,
+        "PRICE32_ACT2_logits_byte_preserved": true
+      },
+      "historical_v2_exact_identity": true,
+      "native_rows_confirmed": 72,
+      "new_model": 0,
+      "new_v2": 0,
+      "status": "EVALUATED"
+    },
+    "native_admission": 4,
+    "passed": true,
+    "patch_owned": 2,
+    "process_read": {
+      "bytes": 1384,
+      "sha256": "5a0eaeabca3877ab83e9e0ba1462f9e092069a2418fd8c55f99efdc346d90877"
+    },
+    "protocol": {
+      "bytes": 39077,
+      "sha256": "fc0ff48a2c44e156ab0498bd9a61f61ee8490afcd38940e643d9eadb8611dd23"
+    },
+    "quality_owned": 144,
+    "restart": {
+      "patch": {
+        "new_owned": 0,
+        "python_coordinator_process_restarted": false,
+        "rust_controller_epoch": 2,
+        "same_session": true,
+        "same_worker": true
+      },
+      "quality": {
+        "new_owned": 0,
+        "python_coordinator_process_restarted": false,
+        "rust_controller_epoch": 2,
+        "same_session": true,
+        "same_worker": true
+      }
+    },
+    "restored_adapter": {
+      "bytes": 9988,
+      "sha256": "94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0"
+    },
+    "restored_logits": {
+      "bytes": 576,
+      "sha256": "d3d4d0633e1d11d736f3936025e88ee373d414e9d809c1016129dc44c4814195"
+    },
+    "result": {
+      "bytes": 116387,
+      "sha256": "bd4d3322e1c811b91af6736b5e289d2c3879055a98c088c66acd9864e2cc39dc"
+    },
+    "six_distinct_mutation_clients": true,
+    "source_after_files": 425,
+    "stage_handoff": {
+      "actual_native_bytes_consumed_by_official_put": true,
+      "complete_actual_adapter": {
+        "bytes": 9988,
+        "sha256": "c0181aac1d645767352f19ce63c9f0df252cc5e7fc78dfa907d8021b9c7de912"
+      },
+      "official_store_unchanged_exact_dedup": true,
+      "phase": "stage",
+      "registration_template_is_not_execution_evidence": true
+    },
+    "stage_quality": {
+      "ACT40_raw_correct": 20,
+      "ACT40_recommendation_cost": [
+        1,
+        2
+      ],
+      "ACT40_v2_covered": 40,
+      "decision": "REJECT",
+      "gates": {
+        "ACT40_coverage_not_lower": true,
+        "ACT40_raw_correct_not_lower": true,
+        "ACT40_recommendation_cost_not_higher": true,
+        "PRICE32_ACT2_logits_byte_preserved": false
+      },
+      "historical_v2_exact_identity": true,
+      "native_rows_confirmed": 72,
+      "new_model": 0,
+      "new_v2": 0,
+      "status": "EVALUATED"
+    },
+    "total_native_including_admission": 150,
+    "total_owned": 146,
+    "trusted_terminal": {
+      "bytes": 730,
+      "sha256": "1ee7b5037e3368dd42725dabe7dfaf3c604822536d9c46516269c41f92d7cdde"
+    },
+    "two_worker_terminals_succeeded": true,
+    "unfinished_original_operations": []
+  },
+  "resources": {
+    "before": {
+      "MemAvailable": 13949169664,
+      "home_free_bytes": 23748956160
+    },
+    "cleanup_time_separate": true,
+    "declared_cgroup_caps_sum_bytes": 6979321856,
+    "main_alarm_seconds": 420,
+    "minimum_MemAvailable_bytes": 10737418240,
+    "minimum_home_free_bytes": 2147483648,
+    "outer_timeout_seconds": 600,
+    "overhead_not_separately_counted": [
+      "SSH",
+      "status and metadata services"
+    ],
+    "whole_host_upper_bound": false
+  },
+  "schema": "hepta.fixed-copy-transaction.public-result.v1",
+  "scope": {
+    "PRICE_gate": "ACT2 logits on PRICE inputs; not PRICE forecast head",
+    "Rust_binary_source_commit": "73e12d840c9c9a8c47661c0432483d820b01d010",
+    "arbitrary_B": false,
+    "cross_store_ACID": false,
+    "full_Python_crash_recovery_qualified": false,
+    "live_service_deployed": false,
+    "native_encoder_base_A_softmax": false,
+    "new_holdout": false,
+    "new_model_gain_claim": false,
+    "predeclared_failed_control": true,
+    "private_copy_only": true,
+    "production_eligible": false,
+    "three_unchanged_production_modules_commit": "d3d7256cd3f08a7e2aa73f8962e61255d0d30750"
+  },
+  "status": "qualified_fixed_private_copy_compensation"
+}

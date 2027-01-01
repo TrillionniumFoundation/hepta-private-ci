@@ -1,0 +1,32 @@
+{
+  "schema": "prepared-fwsp-pfg-functional-qualification-v1",
+  "status": "prepared_not_executed",
+  "original_method": "arXiv:2611.34612v4 Section3.2 canonical rank-one hard PFG",
+  "implementation": "independent arithmetic kernel, not authors benchmark code",
+  "sources": {
+    "pfg_kernel.py": {
+      "bytes": 5152,
+      "sha256": "179ac9b3858ed63d15d06ac1e619409bcd51666a78f07778d462b7334eec1833"
+    },
+    "qualify_pfg.py": {
+      "bytes": 6993,
+      "sha256": "92c77cf9c8e9eb0f3f0c854fe4c6a31ee803a0a9cf47b29ea535ebc0fe29ab07"
+    }
+  },
+  "fixed_cases": 14,
+  "CPU_soft_seconds": 8,
+  "CPU_hard_seconds": 9,
+  "wall_seconds": 15,
+  "address_space_bytes": 268435456,
+  "file_size_bytes": 1048576,
+  "threads": 1,
+  "nice": 19,
+  "checkpoint_reads": 0,
+  "Actor_calls": 0,
+  "new_worlds": 0,
+  "training_fits": 0,
+  "native_calls": 0,
+  "scientific_data_or_checkpoint_inputs": false,
+  "permission": "requires root review and preregistration before the first qualification run",
+  "finite_overflow_negative_control": "A=I2, contrast=(1e200,1e200), Q has zero columns; raw finite but norm overflows; must reject"
+}

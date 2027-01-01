@@ -1,0 +1,38 @@
+--- original0929
++++ history4304
+@@ -12,7 +12,7 @@
+ from pathlib import Path
+ 
+ ROOT = Path(__file__).resolve().parents[1]
+-HISTORY_COUNT = 4240
++HISTORY_COUNT = 4304
+ WORLDS_PER_DOMAIN = 32
+ TAPE_BYTES = 131072
+ SLOTS_PER_DOMAIN = 4096
+@@ -87,12 +87,12 @@
+ 
+ 
+ def load_history(root=ROOT):
+-    """Read exact previously exposed4240 signatures; never extend during sampling."""
++    """Read exact previously exposed4304 signatures; never extend during sampling."""
+     root = Path(root).resolve()
+-    raw = _read(root / "known_history/NEXT_KNOWN4240.private.jsonl",
+-        {"bytes": 1711534, "sha256": "a026b28c87a19a4096c0a370aca0bb2d5b8647aa6bf9af3fe7b93693347174a9"})
+-    mirror = _read(root / "known_history/NEXT_KNOWN4240.sha256.bin",
+-        {"bytes": 135680, "sha256": "ab4f2734feeb0a6e96534657c51f1a048042dba240ccd6bcb195dcfd746e624f"})
++    raw = _read(root / "known_history/NEXT_KNOWN4304.private.jsonl",
++        {"bytes": 1737365, "sha256": "f68617422c3876661b3b43ccd339a5744c7a0d5355f304a68cd974a869760a4b"})
++    mirror = _read(root / "known_history/NEXT_KNOWN4304.sha256.bin",
++        {"bytes": 137728, "sha256": "7bd594b4f820946ffae395b1d83de342f6fcfc10bb5d94da3433c0da97232140"})
+     signatures = [json.loads(line) for line in raw.decode("utf-8").splitlines()]
+     _need(len(signatures) == HISTORY_COUNT and all(type(x) is str for x in signatures), "history shape")
+     known = frozenset(signatures)
+@@ -122,7 +122,7 @@
+     Caller must save all returned worlds before ANY Actor forward.
+     """
+     _need(type(tape) is bytes and len(tape) == TAPE_BYTES, "one complete saved tape")
+-    _need(type(known) is frozenset and known == load_history(interfaces.root), "exact frozen4240 set")
++    _need(type(known) is frozenset and known == load_history(interfaces.root), "exact frozen4304 set")
+     _need(type(namespace) is str and len(namespace) > 0, "predeclared namespace")
+     _need(callable(record) and callable(check_budget), "owner evidence and budget callbacks")
+     counts = {"rng_choice_calls": 0, "default_rng_calls": 0,

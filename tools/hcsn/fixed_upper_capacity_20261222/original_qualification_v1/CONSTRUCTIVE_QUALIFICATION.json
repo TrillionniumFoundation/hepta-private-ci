@@ -1,0 +1,252 @@
+{
+  "schema": "hepta.hcsn.static-capacity.constructive-qualification.v1",
+  "status": "passed",
+  "source_sha256": {
+    "fixed_upper_capacity_20261222/constructive.py": "1c071f60777ced9d9216d538186bddb14d33f3f8159b43da72881a30c8d0c884",
+    "fixed_upper_capacity_20261222/qualify_constructive.py": "cf664ea8ccda450a7d8d0c656af187a975460de47ff281fab0ee7a670e1c64ea",
+    "fixed_upper_capacity_20261222/CONSTRUCTIVE.md": "210bde09d50d554899b4288f479cba9f4f65c0cb19ba7015f5dfe9f33ae67781",
+    "fixed_upper_capacity_20261222/qualify_capacity.py": "2bbb417e8eeca10b37bb1ec42dd6e079fc43a7ea9f0c4e4af6d9231166dd446a",
+    "fixed_upper_moving_network_20261222/network.py": "b523e358dbf9ce3279165dbb2748787745c2ad80c8cc01d5cfd438d6c41ac391",
+    "fixed_upper_moving_network_20261222/direct_target.py": "f178be87b3bda495a0bf8ec49419a99057f90748c4c7cc0d2873be9b69618cca",
+    "fixed_upper_moving_phase_20261222/moving.py": "c172b95e96346827f44881cec76cf5843fe1cc38fc8da1c8f68525ead60fe095",
+    "fixed_upper_cost_20261222/fixed_upper.py": "7c8abb00d3866557b075c53c71d35490f0c39e2d1873ba71246d4d9b87749cb3"
+  },
+  "metadata": {
+    "width": 7,
+    "input_dimension": 2,
+    "output_dimension": 3,
+    "order": [
+      1,
+      5,
+      3,
+      0,
+      7,
+      4,
+      6,
+      2
+    ],
+    "direction": [
+      1.0,
+      2.0
+    ],
+    "slope": 256,
+    "exact_gain": {
+      "numerator": "364690537716813095649329085152243008238719367529836997384888619983276731219792408998891205726865330627909570456051545091917787334801489749141108502026662735397637651440280982558719740076855421373176494671537659566870562314214172314845646010904265183651",
+      "denominator": "3665779701564795034165604343510379326812382614037843523768505561895816192685171732396196386025552432054958017180031964169522798176905392217656963333320266191425647911421339149090150561469309283359365121053663391676919110861662410702765924749628709797888"
+    },
+    "exact_remainder_bound": {
+      "numerator": "2272991870063359343104121485781141264689389296517971066864364186255082719823528950930657969580795472745283617941621145198374599174919256637948729226975449765972887108621582494074640286226511591622627254845221343063212985389611399394897950575429658237992276158319673104257229414653691593",
+      "denominator": "2379227053564452900476899997039840896210016322655031134489234974905505051456646997672269303193850160943677958064308756880727336392871849132465328929763831401252753344715935798308298255734876378992382713251762299529708397931004608141051358304557852932819272168726630260518024558103494656"
+    },
+    "minimum_projected_gap": {
+      "numerator": "1",
+      "denominator": "2"
+    },
+    "exact_coefficient_separation_margin": {
+      "numerator": "8712013052793933727044179950355504648096437971084097697216112975934007205917746349018851923780175874786601637059858404048003909024194901577040009998539471102245596401064532742179398240080267646945546306262476057419338338155112847011736628762929476008916401002724905256743039344983996727",
+      "denominator": "2379227053564452900476899997039840896210016322655031134489234974905505051456646997672269303193850160943677958064308756880727336392871849132465328929763831401252753344715935798308298255734876378992382713251762299529708397931004608141051358304557852932819272168726630260518024558103494656"
+    },
+    "rounded_control_separation_margin": {
+      "numerator": "8712013052793933727044179950355504648096437971084097697216112975934007205917746349018851923780175874786601637059858404048003909024194901577040009998539471102245596401064532742179398240080267646945546306262476057419338338155112847011736628762929476008916401002724905256743039344983996727",
+      "denominator": "2379227053564452900476899997039840896210016322655031134489234974905505051456646997672269303193850160943677958064308756880727336392871849132465328929763831401252753344715935798308298255734876378992382713251762299529708397931004608141051358304557852932819272168726630260518024558103494656"
+    },
+    "thresholds": [
+      {
+        "numerator": "-7",
+        "denominator": "4"
+      },
+      {
+        "numerator": "-5",
+        "denominator": "4"
+      },
+      {
+        "numerator": "-1",
+        "denominator": "4"
+      },
+      {
+        "numerator": "1",
+        "denominator": "1"
+      },
+      {
+        "numerator": "7",
+        "denominator": "4"
+      },
+      {
+        "numerator": "11",
+        "denominator": "4"
+      },
+      {
+        "numerator": "19",
+        "denominator": "4"
+      }
+    ],
+    "initial_state": [
+      -0.2617863446117897,
+      -0.2617863446117897,
+      -0.5617863446117897
+    ],
+    "risk_amplitude": 0.16309608477402146,
+    "upper_risk": 0.0365041027417981,
+    "scope": "finite anchors, supplied separating direction; no generalization or efficiency guarantee",
+    "scalar_arithmetic_cost": "O(nd+n log n+nq), excluding exact-rational bit complexity and physics setup"
+  },
+  "configuration": {
+    "profile": "hepta.hcsn.fixed-H.moving-network.direct-target-old-state-clock.v1",
+    "sizes": [
+      7
+    ],
+    "input_size": 2,
+    "phase": {
+      "profile": "hepta.hcsn.fixed-H.direct-target-moving-phase.exact-b-rk4.v1",
+      "physics": {
+        "mu": -0.5,
+        "diffusion": 0.03125,
+        "discount": 0.5,
+        "reward": 1.0,
+        "delay": 0.1,
+        "upper": 1.75,
+        "reset": 0.2
+      },
+      "restoring": 1.0,
+      "risk_weight": 6.2594850859985565,
+      "damping": 0.1,
+      "epsilon": 0.1,
+      "gamma": 1.0,
+      "relaxation": 2.0,
+      "dt": 0.1,
+      "substeps": 2,
+      "cost_box": [
+        0.2,
+        0.8
+      ],
+      "boundary_box": [
+        -0.844183015367999,
+        -0.2793896738555802
+      ],
+      "output_order": [
+        "Call",
+        "Risk",
+        "x_minus_actual_b",
+        "actual_b"
+      ],
+      "control_order": [
+        "drive",
+        "target_boundary"
+      ],
+      "target_cost_semantics": "analytic K_H(target_boundary); metadata, not a held cost input",
+      "target_derivative": "identity with respect to the second control",
+      "cost_inverse_calls_per_step": 0,
+      "relation_to_cost_mode": "equal held target implies the same discrete state map; parameterization differs"
+    },
+    "geometry": {
+      "profile": "hepta.hcsn.fixed-H.margin-risk.geometry.v1",
+      "physics": {
+        "mu": -0.5,
+        "diffusion": 0.03125,
+        "discount": 0.5,
+        "reward": 1.0,
+        "delay": 0.1,
+        "upper": 1.75,
+        "reset": 0.2
+      },
+      "cost_box": [
+        0.2,
+        0.8
+      ],
+      "boundary_box": [
+        -0.844183015367999,
+        -0.2793896738555802
+      ],
+      "lower_jacobian": 0.00207024776045239,
+      "spatial_slope_bound": 0.13168714505178147
+    },
+    "clock": "all controls read the macro-step start state; then all cells advance",
+    "state_order": [
+      "x",
+      "v",
+      "actual_boundary"
+    ],
+    "message_order": [
+      "margin",
+      "Risk"
+    ],
+    "observation_order": [
+      "Call",
+      "Risk",
+      "margin",
+      "actual_boundary"
+    ],
+    "trainable": [
+      "U",
+      "V",
+      "bias",
+      "offset"
+    ],
+    "target_transform": "b_lo+(b_hi-b_lo)*stable_sigmoid(V@message+offset)",
+    "cost_semantics": "K_H(target_boundary) is analytic metadata; boundary sigmoid differs from cost sigmoid",
+    "linear_step": {
+      "h": 0.05,
+      "matrix": [
+        [
+          0.9948881052343751,
+          -0.049748551041666665
+        ],
+        [
+          0.004974855104166669,
+          0.9948881052343751
+        ]
+      ],
+      "weight": [
+        [
+          0.1,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "q": 0.9950124792031101,
+      "spectral_radius": 0.9950124792031102,
+      "forcing_gain": 0.01577192562212399
+    },
+    "numerical_scope": "real discrete-map derivative, evaluated in binary64; no universal floating-point proof"
+  },
+  "anchors": 8,
+  "classes": 3,
+  "construction": "explicit supervised interpolation with supplied projection",
+  "initial_maximum_anchor_error": 2.220446049250313e-16,
+  "edited_maximum_anchor_error": 1.249000902703301e-16,
+  "six_retained_anchor_maximum_change": 2.220446049250313e-16,
+  "sorted_normalized_risk_matches_exact_triangular_gates": true,
+  "projection_collision_rejected": true,
+  "gradient_and_neural_reverse_calls": 0,
+  "construction_neuron_forward_calls": 0,
+  "construction_uses_physics_box_and_channel_setup": true,
+  "validation_cell_forward_calls": 56,
+  "head_edit_neuron_forward_reverse_and_cost_inverse_calls": 0,
+  "head_edit_uses_saved_order_and_amplitude": true,
+  "optimizer_iterations": 0,
+  "real_data_read": false,
+  "learned_parameter_count": 87,
+  "timing": {
+    "construction_wall_seconds": 0.010190367000177503,
+    "anchor_evaluation_wall_seconds": 0.012334380997344851,
+    "algebraic_head_edit_wall_seconds": 6.709480658173561e-05,
+    "total_wall_seconds": 0.02511877496726811,
+    "cpu_seconds": 0.017742119
+  },
+  "timing_scope": "single tiny synthetic construction; no BP benchmark or time-to-quality comparison",
+  "limitations": [
+    "width n-1, potentially large slopes",
+    "supplied labels and separating projection",
+    "no independent-test or unseen-input quality assessment",
+    "exact rational separation bound plus finite floating-point qualification; no interval implementation proof"
+  ],
+  "environment": {
+    "python": "3.14.4",
+    "numpy": "2.3.5",
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43"
+  },
+  "artifact_sha256": "af3efb4dbdd1dbd0719becf64b39e6bf441010a878735dcc8290e68cba188d4a"
+}

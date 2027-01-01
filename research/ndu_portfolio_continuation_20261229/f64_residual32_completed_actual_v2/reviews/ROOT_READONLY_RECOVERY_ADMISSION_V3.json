@@ -1,0 +1,71 @@
+{
+  "schema": "hepta.f64-v2.root-readonly-recovery-acceptance.v3",
+  "status": "ACCEPTED_FOR_ONE_READONLY_RECOVERY",
+  "parent_acceptance": "478fde56fcf26b4df77d5c1d77e4406e5c9af4d3",
+  "entry": "fab438d623e54dbac5d46459d536e3228b9a9500",
+  "entry_identity": {
+    "bytes": 17358,
+    "sha256": "f269541aca64852e497f7e898aa80d9283f589f8b7bb2de8945232e82cd7f1d9"
+  },
+  "patch": "709149237e8fb99414b44fe9dc53b7947f97735b",
+  "freeze": "15441c22b726a9e9dd4ae9ccd9d998b80e6aff88",
+  "invocation": "0f394cba72c6c2bfe2bf2ce99bbb4e35e93ea7dd",
+  "source_delta": {
+    "entry_one_line_exact": true,
+    "invocation_only_new_source_output_key": true
+  },
+  "independent_archive_diagnosis": {
+    "original_combined_inventory_is_path_parts": true,
+    "partitions": [
+      {
+        "archive": 0,
+        "members": 247,
+        "bound": 2771849,
+        "exact_members": true,
+        "exact_bound": true
+      },
+      {
+        "archive": 1,
+        "members": 0,
+        "bound": 4096,
+        "exact_members": true,
+        "exact_bound": true
+      },
+      {
+        "archive": 2,
+        "members": 0,
+        "bound": 4096,
+        "exact_members": true,
+        "exact_bound": true
+      },
+      {
+        "archive": 3,
+        "members": 0,
+        "bound": 4096,
+        "exact_members": true,
+        "exact_bound": true
+      }
+    ],
+    "archive_observations_exact": true,
+    "bytes": 2622201,
+    "archive_bytes": 2660149,
+    "worker_equation": true,
+    "collect_equation": true,
+    "archives_accounting": true,
+    "original_count": true,
+    "original_bytes": true
+  },
+  "original_scientific_job": "1a2cbf31795-13a23-4260",
+  "original_scientific_attempts": 1,
+  "original_reader_failures": [
+    "1a2cbf97d6e-13a23-432d",
+    "1a2cc02466e-13a23-4436"
+  ],
+  "scope": "Only readonly outer grouping order changes from complete path strings to canonical path components, matching frozen stage_inventory. Seven V2 dependencies remain byte-identical. All scientific checks, original files and exact partition/member/byte/hash/capacity gates remain unchanged.",
+  "conditions": [
+    "Fresh external source_v3 directory, exact eight-source readback before executing.",
+    "Execute only the frozen V3 readonly invocation once; preserve both failed readers and original science.",
+    "All original inputs and hashes stay exact; output only the new original_readback_v3.json.",
+    "Internal110s, outer120s, AS512MiB, FSIZE512KiB, CPU1 unchanged; no scientific, model, training, fixture or provider call."
+  ]
+}

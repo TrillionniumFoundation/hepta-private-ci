@@ -1,0 +1,20 @@
+Traceback (most recent call last):
+  File "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/time_uniform_confidence_test_transport_v1/RUN_ONCE.py", line 155, in <module>
+    if __name__=="__main__":main()
+                            ^^^^^^
+  File "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/time_uniform_confidence_test_transport_v1/RUN_ONCE.py", line 150, in main
+    if failure.primary is not None:raise failure.primary.with_traceback(failure.tb)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/time_uniform_confidence_test_transport_v1/RUN_ONCE.py", line 97, in main
+    xml=read(jp,2*1024**2);put(root/"JUNIT.xml",xml,2*1024**2)
+        ^^^^^^^^^^^^^^^^^^
+  File "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/time_uniform_confidence_test_transport_v1/retention.py", line 10, in read
+    p=Path(path);s=p.lstat()
+                   ^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 849, in lstat
+    return self.stat(follow_symlinks=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 842, in stat
+    return os.stat(self, follow_symlinks=follow_symlinks)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/time_uniform_confidence_target_v1/nextest/local/junit.xml'

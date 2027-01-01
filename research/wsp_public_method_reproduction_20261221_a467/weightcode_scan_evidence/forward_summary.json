@@ -1,0 +1,30 @@
+{
+  "parent": {
+    "wall_seconds": 212.30748176574707,
+    "call_counts": {
+      "experience_rebuild::forward": 2,
+      "experience_rebuild::_forward_chunk": 2,
+      "heldout::forward": 8,
+      "heldout::_forward_chunk": 16
+    },
+    "input_rows": {
+      "experience_rebuild::forward": 65,
+      "experience_rebuild::_forward_chunk": 65,
+      "heldout::forward": 7136,
+      "heldout::_forward_chunk": 7136
+    },
+    "note": "forward and _forward_chunk are nested; do not sum their rows as independent work"
+  },
+  "program": {
+    "wall_seconds": 145.15312242973596,
+    "call_counts": {
+      "published_program::forward": 10,
+      "published_program::_forward_chunk": 31
+    },
+    "input_rows": {
+      "published_program::forward": 15195,
+      "published_program::_forward_chunk": 15195
+    },
+    "note": "forward and _forward_chunk are nested; do not sum their rows as independent work"
+  }
+}

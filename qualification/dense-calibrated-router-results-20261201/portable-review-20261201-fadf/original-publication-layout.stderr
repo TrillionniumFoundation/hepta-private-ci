@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/fadf42de35d0/hepta-saved-final-portable-fadf-x8ts8sl9/original-review.py", line 168, in <module>
+    main()
+  File "/workspace/scratch/fadf42de35d0/hepta-saved-final-portable-fadf-x8ts8sl9/original-review.py", line 26, in main
+    complete = read_json(ATTEMPT / "ARTIFACT_MANIFEST.json")["files"]
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/fadf42de35d0/hepta-saved-final-portable-fadf-x8ts8sl9/original-review.py", line 22, in read_json
+    return json.loads(path.read_text())
+                      ^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/fadf42de35d0/hepta-saved-final-portable-fadf-x8ts8sl9/final-attempt-v1/ARTIFACT_MANIFEST.json'

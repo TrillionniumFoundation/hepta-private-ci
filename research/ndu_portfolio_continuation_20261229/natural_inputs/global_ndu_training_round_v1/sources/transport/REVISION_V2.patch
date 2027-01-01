@@ -1,0 +1,322 @@
+--- v1/BUILD_BUNDLE.py
++++ v2/BUILD_BUNDLE.py
+@@ -59,7 +59,7 @@
+     args = parser.parse_args()
+     os.umask(0o077)
+     root = Path(__file__).resolve().parent
+-    freeze_path = root/"TRANSPORT_SOURCE_FREEZE_V1.json"
++    freeze_path = root/"TRANSPORT_SOURCE_FREEZE_V2.json"
+     frozen = freeze_path.read_bytes()
+     if len(frozen)>65536 or hashlib.sha256(frozen).hexdigest()!=args.transport_freeze_sha256:
+         raise ValueError("externally reviewed transport freeze")
+@@ -72,8 +72,8 @@
+     binding = json.loads(binding_raw)
+     if (set(binding)!={"schema","bundle_directory","proposed_execution_directory","request_id",
+             "expected_environment","rog_python_executable","science_freeze","science_locations",
+-            "scientific_source_count","prerequisite_evidence"}
+-            or binding["schema"]!="hepta.global-ndu-training-pre-execution-bindings.v1"):
++            "scientific_source_count","prerequisite_evidence","execution_route"}
++            or binding["schema"]!="hepta.global-ndu-training-pre-execution-bindings.v2"):
+         raise ValueError("explicit final scientific and environment binding")
+     target, actual = Path(binding["bundle_directory"]).resolve(),Path(binding["proposed_execution_directory"]).resolve()
+     if target.parent != C/"execution" or actual.parent != C/"execution" or target==actual or target.exists() or actual.exists():
+@@ -86,9 +86,15 @@
+             or environment["cuda"] is not None or type(environment["python"]) is not str
+             or re.fullmatch(r"3\.[0-9]{1,2}\.[0-9]{1,3}",environment["python"]) is None):
+         raise ValueError("one explicit reviewed CPU runtime")
++    route = binding["execution_route"]
++    if route not in ("rog","colab_private_cpu600"):
++        raise ValueError("explicit reviewed execution route")
+     executable = binding["rog_python_executable"]
+-    if type(executable) is not str or not Path(executable).is_absolute() or "\x00" in executable:
+-        raise ValueError("explicit ROG Python path; not executed by builder")
++    if route == "rog":
++        if type(executable) is not str or not Path(executable).is_absolute() or "\x00" in executable:
++            raise ValueError("explicit ROG Python path; not executed by builder")
++    elif executable is not None:
++        raise ValueError("cloud binding must not claim a ROG interpreter invocation")
+     members, originals = {}, {str(binding_path):identity(binding_raw)}
+     for row in json.loads(frozen)["files"]:
+         name = row["relative_path"]
+@@ -101,8 +107,8 @@
+             ast.parse(raw,filename=name)
+         members["transport/"+name]=raw
+         originals[str(root/name)]=expected
+-    members["metadata/TRANSPORT_SOURCE_FREEZE_V1.json"]=frozen
+-    members["metadata/PRE_EXECUTION_BINDINGS_V1.json"]=binding_raw
++    members["metadata/TRANSPORT_SOURCE_FREEZE_V2.json"]=frozen
++    members["metadata/PRE_EXECUTION_BINDINGS_V2.json"]=binding_raw
+     for key,name in (("science_freeze","SOURCE_FREEZE.json"),("science_locations","SOURCE_LOCATIONS.json")):
+         row=binding[key]
+         if set(row)!={"path","bytes","sha256"}:
+@@ -172,7 +178,7 @@
+             raise ValueError("bounded public source member")
+     if sum(map(len,members.values()))>2*1024*1024:
+         raise ValueError("uncompressed public source packet cap")
+-    packet=dict(schema="hepta.global-ndu-training-transport-packet.v1",
++    packet=dict(schema="hepta.global-ndu-training-transport-packet.v2",
+         source_count=len(members),scientific_source_count=len(fixed),
+         sources={name:dict(identity=identity(raw),compressed_b85=base64.b85encode(zlib.compress(raw,9)).decode("ascii"))
+                  for name,raw in sorted(members.items())},
+@@ -180,7 +186,8 @@
+         scientific_freeze_identity=identity(members["metadata/SOURCE_FREEZE.json"]),
+         supervisor_identity=identity(members["transport/training_supervisor_540.py"]),
+         private_inputs=input_ids,input_manifest_sha256=INPUT_SHA,
+-        rog_private_input_directory=str(target/"private_inputs"),expected_environment=environment)
++        rog_private_input_directory=str(target/"private_inputs"),expected_environment=environment,
++        execution_route=route)
+     packet_raw=encode(packet)
+     template=members["transport/PUBLIC_ENTRY_TEMPLATE.py"].decode()
+     replacements=dict(DRIVER_B64=base64.b64encode(members["transport/TRANSPORT_DRIVER.py"]).decode(),
+@@ -212,7 +219,7 @@
+     artifact_paths=["global_ndu_training_work/artifacts/training_public.volume%02d.zip"%i for i in range(4)]
+     artifact_paths+=["global_ndu_training_work/artifacts/training_private.volume%02d.zip"%i for i in range(24)]
+     artifact_paths+=["global_ndu_training_work/artifacts/training_artifact_manifest.json"]
+-    run=dict(schema="hepta.global-ndu-training-transport-run-freeze.v1",
++    run=dict(schema="hepta.global-ndu-training-transport-run-freeze.v2",
+         status="SOURCE_PACKAGING_ONLY",scientific_invocations_at_build=0,
+         source=identity(source),packet=identity(packet_raw),transport_freeze=identity(frozen),
+         final_bindings=identity(binding_raw),scientific_freeze=packet["scientific_freeze_identity"],
+@@ -220,17 +227,22 @@
+         packet_members={name:identity(raw) for name,raw in sorted(members.items())},
+         private_inputs=input_ids,formal_private_manifest=identity(formal_raw),
+         input_directory=str(target/"private_inputs"),original_input_directory=str(C.parent/"private-inputs/global-ndu-development64-20261229-v1"),
+-        entry=str(target/"source.py"),rog_argv=[executable,"-B",str(target/"source.py")],
++        entry=str(target/"source.py"),execution_route=route,
++        rog_argv=[executable,"-B",str(target/"source.py")] if route=="rog" else None,
+         proposed_execution_directory=str(actual),formal_request_id=request,
+         expected_environment=environment,prerequisite_identities=evidence,
+         prerequisite_byte_identity_check_does_not_replace_scientific_review=True,
+         resources=dict(affinity_cpus=1,torch_threads=1,interop_threads=1,
+-            per_process_rlimit_as_bytes=17179869184,requested_H_memory_max_bytes=2147483648,
++            per_process_rlimit_as_bytes=17179869184,execution_route=route,
++            requested_H_memory_max_bytes=2147483648 if route=="rog" else None,
+             aggregate_enforcement_not_inferred_from_request_or_AS=True,
+             scientific_activity_seconds=450,scientific_tree_seconds=540,external_task_seconds=600),
+         predicted_regular_artifact_paths=artifact_paths,declared_user_artifact_count=29,
+         provider_reserved_artifacts_added_separately=2,
+-        artifacts=dict(single_file_bytes=4194304,total_including_manifest_bytes=100663296,
++        artifacts=dict(single_file_bytes=4194304,inclusive_provider_cap_bytes=100663296,
++            user_total_cap_bytes=92274688,reserved_provider_maximum_bytes=8388608,
++            actual_reserved_bytes_unknown_until_provider_collection=True,
++            user_total_includes_manifest_and_empty_volume_containers=True,
+             fixed_public_volumes=4,fixed_private_volumes=24,fragment_bytes=4194304-4096,
+             each_unused_volume_is_an_explicit_nonempty_valid_empty_ZIP=True,
+             no_fake_or_empty_scientific_records_created=True,
+@@ -239,7 +251,7 @@
+         at_most_event_segments=16,inputs_reprepared=False,models_loaded_during_build=False,
+         native_executed_during_build=False,training_executed_during_build=False,
+         no_allocation_or_execution_authorized_by_builder=True)
+-    run_raw=encode(run);write(target/"RUN_FREEZE_V1.json",run_raw)
++    run_raw=encode(run);write(target/"RUN_FREEZE_V2.json",run_raw)
+     after={path:identity(exact(path,pin)) for path,pin in originals.items()}
+     for name,pin in input_ids.items():
+         exact(target/"private_inputs"/name,pin)
+--- v1/RECOVER_VOLUMES.py
++++ v2/RECOVER_VOLUMES.py
+@@ -29,7 +29,7 @@
+     if identity(manifest_path,CAP)["sha256"]!=manifest_sha256:
+         raise ValueError("exact actual artifact manifest")
+     manifest=json.loads(manifest_path.read_bytes())
+-    if (manifest["schema"]!="hepta.global-ndu-training-artifact-manifest.v1"
++    if (manifest["schema"]!="hepta.global-ndu-training-artifact-manifest.v2"
+             or manifest["whole_scientific_tree_quiescent_before_io"] is not True):
+         raise ValueError("actual bounded same-job archive manifest")
+     count=4 if group=="public" else 24 if group=="private" else None
+@@ -37,10 +37,23 @@
+         raise ValueError("explicit public/private archive group")
+     source=manifest["archives"][group]
+     delivery=source["delivery"]
+-    if (source["is_private"]!=(group=="private") or delivery["reassembly_verified"] is not True
+-            or len(delivery["volumes"])!=count or source["file"]!="training_"+group+"_results.zip"
+-            or delivery["original"]!={k:source[k] for k in ("bytes","sha256")}):
+-        raise ValueError("complete original archive identity")
++    original=delivery["original"]
++    if (type(original) is not dict or set(original)!={"bytes","sha256"}
++            or type(original["bytes"]) is not int or not 0<=original["bytes"]<=128*1024*1024
++            or type(original["sha256"]) is not str or len(original["sha256"])!=64
++            or any(c not in "0123456789abcdef" for c in original["sha256"])):
++        raise ValueError("bounded retained original byte identity")
++    retained=[row for row in manifest["original_archive_identities"] if row["file"]==source["file"]]
++    if (len(retained)!=1 or {k:retained[0][k] for k in ("bytes","sha256")}!=original
++            or source["is_private"]!=(group=="private") or type(source["archive_complete"]) is not bool
++            or delivery["available"] is not True or delivery["fits_fixed_volume_count"] is not True
++            or delivery["reassembly_verified"] is not True or len(delivery["volumes"])!=count
++            or source["file"]!="training_"+group+"_results.zip"):
++        raise ValueError("retained original/delivery identity differs")
++    source_fields={k:source[k] for k in ("bytes","sha256") if k in source}
++    if ((source["archive_complete"] and source_fields!=original)
++            or (source_fields and source_fields!=original)):
++        raise ValueError("optional validated-archive identity differs from retained bytes")
+     if output.exists() or output.is_symlink() or output.with_suffix(output.suffix+".pending").exists():
+         raise ValueError("new reconstruction destination")
+     output.parent.mkdir(mode=0o700,parents=True,exist_ok=True)
+@@ -83,7 +96,9 @@
+     os.link(pending,output)
+     pending.unlink()
+     print(json.dumps(dict(output=str(output),identity=actual,is_private=group=="private",
+-        archive_members_extracted=False,tensors_deserialized=False,scientific_calls=0),sort_keys=True))
++        producer_archive_complete=source["archive_complete"],original_zip_validity_rechecked=False,
++        reconstructs_original_bytes_only=True,archive_members_extracted=False,
++        tensors_deserialized=False,scientific_calls=0),sort_keys=True))
+ 
+ 
+ if __name__=="__main__":
+--- v1/TRANSPORT_DRIVER.py
++++ v2/TRANSPORT_DRIVER.py
+@@ -63,7 +63,10 @@
+ 
+ 
+ def prepare_inputs(packet, work):
+-    root = Path(os.environ.get("HEPTA_PRIVATE_INPUT_ROOT", packet["rog_private_input_directory"])).resolve()
++    formal_root = os.environ.get("HEPTA_PRIVATE_INPUT_ROOT")
++    if packet["execution_route"] == "colab_private_cpu600" and not formal_root:
++        raise ValueError("formal cloud private input root is required")
++    root = Path(formal_root or packet["rog_private_input_directory"]).resolve()
+     declarations = packet["private_inputs"]
+     if len(declarations) != 14 or sum(row["bytes"] for row in declarations.values()) != 3248049:
+         raise ValueError("exact fourteen original development inputs")
+@@ -84,7 +87,9 @@
+     return root, output, before, copies
+ 
+ 
+-def resources():
++def resources(route):
++    if route not in ("rog", "colab_private_cpu600"):
++        raise ValueError("explicit reviewed execution route")
+     allowed = sorted(os.sched_getaffinity(0))
+     if not allowed:
+         raise RuntimeError("no allowed CPU")
+@@ -105,7 +110,8 @@
+     except (OSError, ValueError) as error:
+         observation = dict(error_type=type(error).__name__, error=str(error)[:512])
+     return dict(affinity=sorted(os.sched_getaffinity(0)), per_process_rlimit_as=list(resource.getrlimit(resource.RLIMIT_AS)),
+-        cgroup_observation=observation, requested_H_memory_max_bytes=2147483648,
++        cgroup_observation=observation, execution_route=route,
++        requested_H_memory_max_bytes=2147483648 if route == "rog" else None,
+         aggregate_enforcement_not_inferred_from_request_or_AS=True,
+         internal_activity_seconds=450, whole_scientific_tree_seconds=540, external_task_seconds=600,
+         requested_torch_threads=1, requested_torch_interop_threads=1)
+@@ -135,12 +141,12 @@
+ def run(packet):
+     began = time.monotonic()
+     os.umask(0o077)
+-    if packet["schema"] != "hepta.global-ndu-training-transport-packet.v1":
++    if packet["schema"] != "hepta.global-ndu-training-transport-packet.v2":
+         raise ValueError("fixed training packet schema")
+     work = Path.cwd()/"global_ndu_training_work"
+     work.mkdir(mode=0o700, exist_ok=False)
+     phases, phase = {}, time.monotonic()
+-    observed = resources()
++    observed = resources(packet["execution_route"])
+     document(work/"RESOURCES.json", observed)
+     before, freeze, supervisor = materialize(packet, work)
+     input_root, inputs, input_before, copied = prepare_inputs(packet, work)
+--- v1/TRANSPORT_PROTOCOL_V1_ZH.md
++++ v2/TRANSPORT_PROTOCOL_V2_ZH.md
+@@ -1,4 +1,4 @@
+-# 四臂全局 NDU 训练运输固定协议 V1
++# 四臂全局 NDU 训练运输固定协议 V2
+ 
+ 此目录只提供可审的运行包装源码。它不授权科学执行，不导入训练模块，不准备新数据，也不重跑已完成资格。最终 source.py/PACKET/RUN 只有在最终科学源、单一运行环境、当前正式路由和根审证据均可逐字绑定时才能构建；实际运行仅由 runtime_compute 执行一次。
+ 
+@@ -10,7 +10,7 @@
+ 
+ ## 2. 独立进程与时间边界
+ 
+-薄入口只解包公开代码与身份元数据，并启动独立OS driver。driver固定一颗实际affinity CPU、逐进程AS16 GiB；独立child内核对Python patch和CPU Torch，再由科学入口设置threads1/interop1。科学主活动450s，整个科学树540s，外任务600s。请求H memory2GiB与实际cgroup观察分列，不能把请求或AS当作持续整树内存证明。
++薄入口只解包公开代码与身份元数据，并启动独立OS driver。driver固定一颗实际affinity CPU、逐进程AS16 GiB；独立child内核对Python patch和CPU Torch，再由科学入口设置threads1/interop1。科学主活动450s，整个科学树540s，外任务600s。最终execution_route必须显式冻结为rog或colab_private_cpu600。仅rog记录requested_H_memory_max_bytes=2GiB；cloud该字段为null，不虚构H请求。两路均记录实际cgroup观察，不能把请求或AS当作持续整树内存证明。
+ 
+ 原ff8dcce924dcb68d73e586d6c1f66b09059407e494f6e37f8f8a95b8fb81d403 supervisor逐字保留于source_history。新training_supervisor_540.py只把两个240字面量改成540：配置最大值及错误说明；其收养子孙、SIGKILL清理、waitpid ECHILD与失败语义不改，精确patch随包。driver等待548s，异常后有限7s/2s清理并记录原异常与清理异常。没有完成树静止回执时拒绝日志/hash/归档读取。
+ 
+@@ -20,7 +20,7 @@
+ 
+ 只接受明确冻结的2.9.1+cpu或2.14.1+cpu、cuda=None和精确Python patch。2.14需要已实际通过的独立迁移资格；旧2.9只读环境可按当前路由作为后备。正式profile不匹配时由operator保留实际原因，不能在科学失败后临时换版本重跑。
+ 
+-BUILD_BUNDLE.py要求两个外部SHA：本目录transport freeze和PRE_EXECUTION_BINDINGS文件。后者严格列source freeze/locations及其文件数、单一环境、ROG解释器、当前request ID、新bundle/actual目录及先决回执身份。builder验证先决文件原字节但只把名称/路径/SHA/bytes写入公开包，不嵌原始回执内容或任何lease key。字节核验不代替根审，也不创建运行授权。
++BUILD_BUNDLE.py要求两个外部SHA：本目录transport freeze和PRE_EXECUTION_BINDINGS文件。后者严格列source freeze/locations及其文件数、单一环境、显式execution_route、仅ROG非空的解释器、当前request ID、新bundle/actual目录及先决回执身份。builder验证先决文件原字节但只把名称/路径/SHA/bytes写入公开包，不嵌原始回执内容或任何lease key。字节核验不代替根审，也不创建运行授权。
+ 
+ ## 4. 公开与私有边界
+ 
+@@ -34,9 +34,11 @@
+ 
+ 正式成功收集要求预声明regular files存在。因此固定输出4公共volume ZIP、24私有volume ZIP及training_artifact_manifest.json，共29用户件；两个平台reserved自动另加，总31。每个使用中的volume仅含ZIP_STORED的fragment.bin，最多4MiB−4096原字节，剩余空间用于ZIP头/目录。没有对应片的volume为合法22字节空ZIP，manifest明确used=false；它不是空Tensor、空样本或科学成功证据。
+ 
+-先生成两个完整原始ZIP：training_public_results.zip与training_private_results.zip。逐成员SHA、原件身份、CRC、分片外层ZIP身份及有序重组原ZIP的SHA/bytes都核验，原完整ZIP持续保留。4公共/24私有volume容量不足、实际总量含manifest和空容器超过96MiB、任一文件超过4MiB、或任何校验失败，均报告交付失败，原件/残件不删；不另开任务绕过限制。成功门不预设压缩率。
++先生成两个完整原始ZIP：training_public_results.zip与training_private_results.zip。逐成员SHA、原件身份、CRC、分片外层ZIP身份及有序重组原ZIP的SHA/bytes都核验，原完整ZIP持续保留。4公共/24私有volume容量不足、用户实际总量含manifest和空容器超过88MiB、任一文件超过4MiB、或任何校验失败，均报告交付失败，原件/残件不删；不另开任务绕过限制。成功门不预设压缩率。
+ 
+-RECOVER_VOLUMES.py只重组原ZIP，不解其成员、不载入Tensor；公共或私有组必须显式选择，并验证实际manifest外部SHA、volume顺序/类型/范围和完整重组身份。发布者仍须按公开白名单读取重组后的公共ZIP，私有ZIP保持私有。
++平台reserved的实际字节在本wrapper内未被观察，按每件4MiB保守预留两件，共8MiB。用户总上限88MiB，平台inclusive上限96MiB；manifest分别记录actual_user_delivery_bytes、reserved_provider_maximum_bytes=8MiB和total_with_reserved_upper_bound_bytes。后者是用户实际字节加平台预留的上界，不是平台实际输出总量。builder/RUN也明确这两级容量，不能以零reserved尺寸假称通过。
++
++RECOVER_VOLUMES.py只重组原归档文件字节，不解其成员、不载入Tensor；公共或私有组必须显式选择，并验证实际manifest外部SHA、volume顺序/类型/范围和完整重组身份。恢复身份绑定delivery.original和original_archive_identities，而非只依赖成功归档才写入的bytes/sha字段。archive_complete=false但已形成并分卷的失败原件也能按原SHA恢复；此时明确producer_archive_complete=false，不称它是有效或完整ZIP。发布者仍须按公开白名单读取重组后的公共ZIP，私有ZIP保持私有。
+ 
+ ## 6. 结果门与可复核输出
+ 
+@@ -45,3 +47,7 @@
+ 实际工作至多3328个B8预测、384模型backward、207根、28隐式backward、16560二分迭代、24接受更新；forward MAC上限17114333184、events2449408、输出Tensor字节519700480。允许提前停止导致更少工作，未知失败内核量不推断为零。forward MAC不是总CPU或反传成本，归档/复制/压缩和空运输容器均单独实际测量。
+ 
+ 当前仅SOURCE ONLY；无模型、根、反传、参数更新、provider分配或科学重试。
++
++## 7. 源码修订与历史
++
++原V1全目录和source freeze保持原字节，V2只修容量、路由请求记录及失败归档字节恢复。科学33源、14数据、资源时间预算、监督器540修订、阈值和所有训练算法均不变。精确REVISION_V2.patch与原V1身份索引随新候选保留；本阶段仍不运行包装器、模型或试验。
+--- v1/transport_io.py
++++ v2/transport_io.py
+@@ -8,6 +8,9 @@
+ 
+ ARTIFACT_CAP = 4 * 1024 * 1024
+ TOTAL_CAP = 96 * 1024 * 1024
++RESERVED_OUTPUT_COUNT = 2
++RESERVED_MAXIMUM_BYTES = RESERVED_OUTPUT_COUNT * ARTIFACT_CAP
++USER_TOTAL_CAP = TOTAL_CAP - RESERVED_MAXIMUM_BYTES
+ MEMBER_CAP = 8 * 1024 * 1024
+ ARCHIVE_CAP = 128 * 1024 * 1024
+ FRAGMENT_BYTES = ARTIFACT_CAP - 4096
+@@ -224,7 +227,7 @@
+     archive_index = [dict(file=p.name, **file_identity(p, ARCHIVE_CAP)) for p in sorted(originals.iterdir())]
+     complete = len(delivered) == PUBLIC_VOLUME_COUNT + PRIVATE_VOLUME_COUNT and not errors
+     payload_bytes = sum(row["bytes"] for row in delivered)
+-    manifest = dict(schema="hepta.global-ndu-training-artifact-manifest.v1", passed=False,
++    manifest = dict(schema="hepta.global-ndu-training-artifact-manifest.v2", passed=False,
+         scientific_stage_passed=scientific_passed, transport_invariants_passed=transport_passed,
+         archive_collection_complete=complete, archive_errors=errors, archives=records,
+         original_archive_identities=archive_index, originals_retained=True,
+@@ -233,10 +236,13 @@
+         expected_normal_private_tensor_files=28, actual_private_tensor_files=len(private["tensors"]),
+         public_has_private_tensor_or_raw_payload=False, all_available_failure_files_retained=True,
+         fixed_public_volumes=PUBLIC_VOLUME_COUNT, fixed_private_volumes=PRIVATE_VOLUME_COUNT,
+-        declared_user_regular_files=USER_FILE_COUNT, reserved_provider_outputs=2,
++        declared_user_regular_files=USER_FILE_COUNT, reserved_provider_outputs=RESERVED_OUTPUT_COUNT,
+         fragment_bytes=FRAGMENT_BYTES, single_file_cap_bytes=ARTIFACT_CAP,
+-        inclusive_total_cap_bytes=TOTAL_CAP, artifact_files=delivered,
+-        artifact_payload_bytes=payload_bytes, manifest_bytes=0, inclusive_delivery_bytes=0,
++        inclusive_total_cap_bytes=TOTAL_CAP, user_total_cap_bytes=USER_TOTAL_CAP,
++        reserved_provider_maximum_bytes=RESERVED_MAXIMUM_BYTES,
++        reserved_provider_actual_bytes=None, reserved_provider_sizes_are_not_observed_by_this_wrapper=True,
++        artifact_files=delivered, artifact_payload_bytes=payload_bytes, manifest_bytes=0,
++        actual_user_delivery_bytes=0, total_with_reserved_upper_bound_bytes=RESERVED_MAXIMUM_BYTES,
+         delivery_caps_satisfied=False, no_second_job_or_profile_limit_bypass=True,
+         whole_scientific_tree_quiescent_before_io=True, scientific_retry_performed=False,
+         host_phases=dict(host_phases, archive_before_manifest_seconds=time.monotonic()-began),
+@@ -246,8 +252,10 @@
+         raw = (json.dumps(manifest, sort_keys=True, indent=2, allow_nan=False)+"\n").encode()
+         size = len(raw)
+         cap = (complete and len(delivered)+1 == USER_FILE_COUNT and USER_FILE_COUNT <= 30
+-            and size <= ARTIFACT_CAP and payload_bytes+size <= TOTAL_CAP)
+-        revised = dict(manifest, manifest_bytes=size, inclusive_delivery_bytes=payload_bytes+size,
++            and size <= ARTIFACT_CAP and payload_bytes+size <= USER_TOTAL_CAP
++            and payload_bytes+size+RESERVED_MAXIMUM_BYTES <= TOTAL_CAP)
++        revised = dict(manifest, manifest_bytes=size, actual_user_delivery_bytes=payload_bytes+size,
++            total_with_reserved_upper_bound_bytes=payload_bytes+size+RESERVED_MAXIMUM_BYTES,
+             delivery_caps_satisfied=cap, passed=scientific_passed and transport_passed and cap)
+         if revised == manifest:
+             break
+@@ -256,7 +264,7 @@
+         raise ValueError("inclusive manifest accounting failed to converge")
+     write(artifacts/"training_artifact_manifest.json", raw)
+     actual = list(artifacts.iterdir())
+-    if (len(actual) != len(delivered)+1 or sum(p.stat().st_size for p in actual) != manifest["inclusive_delivery_bytes"]
++    if (len(actual) != len(delivered)+1 or sum(p.stat().st_size for p in actual) != manifest["actual_user_delivery_bytes"]
+             or (artifacts/"training_artifact_manifest.json").stat().st_size != manifest["manifest_bytes"]):
+         raise ValueError("inclusive final directory accounting")
+     return manifest

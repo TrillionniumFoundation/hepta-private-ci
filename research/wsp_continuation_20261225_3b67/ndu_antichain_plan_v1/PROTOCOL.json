@@ -1,0 +1,123 @@
+{
+  "authority": {
+    "actual_parameter_implementation": false,
+    "adoption": null,
+    "decision": null,
+    "external_origin": false,
+    "graph_and_antichain": false,
+    "model_quality": false,
+    "production": false
+  },
+  "execution_authorized": false,
+  "failure_policy": "Keep first result, partial call records, exact terminal and input postcheck. No automatic retry or budget growth.",
+  "implementation_limits": {
+    "maximum_input_or_candidate_atoms": 512,
+    "maximum_input_rational_bits": 32768,
+    "maximum_nodes": 32,
+    "maximum_total_menu_plus_baseline_atoms": 4096,
+    "these_caps_do_not_prove_general_wall_completion": true
+  },
+  "independent_reference": "Manual exact values plus independent worst-loss mass integration with split atoms; no eta-min helper used by reference.",
+  "inputs": {
+    "METHODOLOGY_MODULE_STATIC_REVIEW.zh.md": {
+      "bytes": 2359,
+      "sha256": "952971542804aec9a67799c8438200641816a9a22ee3d6ebecd0bf1665d25416"
+    },
+    "METHODOLOGY_PROOF_STATIC_REVIEW.zh.md": {
+      "bytes": 2836,
+      "sha256": "ff5b2e46edd0ae8012fa9c648a4f3c99b711bd050d1ebea4ddd42e223ef79d02"
+    },
+    "METHODOLOGY_TEST_STATIC_REVIEW.zh.md": {
+      "bytes": 2337,
+      "sha256": "212c8df1747631e08a088e05fba11fe23204534e1fefd3d2b33aa2b550d77d76"
+    },
+    "PROOF_AND_INTERFACE.zh.md": {
+      "bytes": 13706,
+      "sha256": "dbfd04f7f99d0be9a7803f91e2373364a6e123fd012a1d93b6775d778aa89d10"
+    },
+    "QUALIFY.py": {
+      "bytes": 8064,
+      "sha256": "6c8aa0da9ed091063e58f97280ede10d847d86e9455316e3ee085d94dbb726fb"
+    },
+    "conditional_plan.py": {
+      "bytes": 10014,
+      "sha256": "872e6b262c287cb97316b669e87e1a5e7e3dae19225b703c9ae22d36fd51f448"
+    },
+    "test_conditional_plan.py": {
+      "bytes": 11630,
+      "sha256": "9c9c76bc8e7ca3aaafb3a99eca5d59d1616afc1d3e4c9ae1becf244bf732c6ce"
+    }
+  },
+  "known_external_obligations": [
+    "true source-bound DAG and full-support antichain",
+    "correct baseline occupancy and suffix measures",
+    "all other full-support actions protected",
+    "actual stored parameter words implement the plan",
+    "new independent model quality evaluation"
+  ],
+  "meaningful_coverage": [
+    "baseline threshold slack19 counterexample",
+    "single-baseline-threshold sufficient not necessary",
+    "two disjoint nodes and all4plans with reversed order",
+    "zero occupancy and no edits",
+    "8atom-tail distributions",
+    "49type extent consistency refusals",
+    "input immutability"
+  ],
+  "operation_key": "wsp-3b67-ndu-antichain-exact-record-v1-q1",
+  "output_directory": "execution_q1",
+  "planned_execution": {
+    "Core": 0,
+    "actual_parameter_edits": 0,
+    "checker_calls": 71,
+    "expected_contract_refusals": 49,
+    "native": 0,
+    "real_TRAIN_TEST_evaluations": 0,
+    "real_model_calls": 0,
+    "returned": 22,
+    "unittest_methods": 10
+  },
+  "prepared_not_executed": true,
+  "prior_preparation": {
+    "ENTRY_FREEZE.json": {
+      "bytes": 1448,
+      "sha256": "a5fc4839ec283af49d33bab2cab558807a4c1f14c245cbe8a9583fa7e13934ba"
+    },
+    "EXEC_REQUEST.json": {
+      "bytes": 804,
+      "sha256": "44a75d58e460162c542a66493113db8c1abb056d6f20decaa396be65949f053e"
+    },
+    "PROTOCOL.json": {
+      "bytes": 3661,
+      "sha256": "c1cce73457d3e1b122202f1b80dcd9d0294f083c77ea65ea90fd4e04d575065c"
+    },
+    "QUALIFY.py": {
+      "bytes": 7004,
+      "sha256": "75b30bc29261f26eb7feb2524d84e02cacee0c0f7dc7d5b89295265e274575d6"
+    }
+  },
+  "prior_preparation_executed": false,
+  "python_executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+  "python_executable_identity": {
+    "bytes": 13363368,
+    "sha256": "ffa91f4fb142089dcfe1b2b874ce8641ef1a6f55c2505b8a81ca687ed7b8e796"
+  },
+  "python_version": [
+    3,
+    12,
+    16
+  ],
+  "resources": {
+    "CPU_hard_seconds": 10,
+    "CPU_soft_seconds": 8,
+    "Core_dump_bytes": 0,
+    "address_space_bytes": 134217728,
+    "inner_wall_alarm_seconds": 15,
+    "outer_kill_grace_seconds": 3,
+    "outer_wall_seconds": 25,
+    "per_file_bytes": 8388608
+  },
+  "schema": "hepta.ndu-antichain.synthetic-qualification.protocol.v2",
+  "scope": "Artificial finite joint-measure record arithmetic only; no graph provenance or parameter implementation.",
+  "source_binding": "Protocol and executable module/test parsed from exactly the in-memory bytes whose hashes were checked; no second source read for execution."
+}

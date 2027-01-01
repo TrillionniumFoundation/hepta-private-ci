@@ -1,0 +1,199 @@
+{
+  "ACT_rank_after_PRICE_projection": 4,
+  "PRICE_null_dimension": 32,
+  "cases": [
+    {
+      "all_72_finite_branch_envelopes": true,
+      "arms": {
+        "conditional_F32_unprotected_superset": {
+          "actual_decoder_global_guarantee": false,
+          "current_error_targets_excluded": 20,
+          "displayed_numbers_are_approximations": true,
+          "ideal_OOD_excluded": 40,
+          "ideal_v2_ACT_excluded": 40,
+          "lower_gap_min": 2510.7537295363536,
+          "minimum_ideal_v2_ACT_deficit": 1597.146047007439,
+          "parent_correct_ACT_targets_excluded": 20,
+          "raw_current_errors": 20,
+          "raw_target_excluded": 20,
+          "rows": 40,
+          "upper_gap_max": 2730.495760173969
+        },
+        "real_PRICE_ideal_preserved": {
+          "actual_decoder_global_guarantee": false,
+          "current_error_targets_excluded": 20,
+          "displayed_numbers_are_approximations": true,
+          "ideal_OOD_excluded": 40,
+          "ideal_v2_ACT_excluded": 40,
+          "lower_gap_min": 2521.783355926328,
+          "minimum_ideal_v2_ACT_deficit": 1614.8664811625229,
+          "parent_correct_ACT_targets_excluded": 20,
+          "raw_current_errors": 20,
+          "raw_target_excluded": 20,
+          "rows": 40,
+          "upper_gap_max": 2712.7753260188847
+        },
+        "real_unprotected": {
+          "actual_decoder_global_guarantee": false,
+          "current_error_targets_excluded": 20,
+          "displayed_numbers_are_approximations": true,
+          "ideal_OOD_excluded": 40,
+          "ideal_v2_ACT_excluded": 40,
+          "lower_gap_min": 2510.7540729175016,
+          "minimum_ideal_v2_ACT_deficit": 1597.1464167364566,
+          "parent_correct_ACT_targets_excluded": 20,
+          "raw_current_errors": 20,
+          "raw_target_excluded": 20,
+          "rows": 40,
+          "upper_gap_max": 2730.4953904449508
+        }
+      },
+      "exact_layer_radius_upper": 0.004139206954690934,
+      "machine_total_base_radius_upper": 0.004139206954690934,
+      "reference": "historical_parent_base"
+    },
+    {
+      "all_72_finite_branch_envelopes": true,
+      "arms": {
+        "conditional_F32_unprotected_superset": {
+          "actual_decoder_global_guarantee": false,
+          "current_error_targets_excluded": 20,
+          "displayed_numbers_are_approximations": true,
+          "ideal_OOD_excluded": 40,
+          "ideal_v2_ACT_excluded": 40,
+          "lower_gap_min": 2506.1868333636753,
+          "minimum_ideal_v2_ACT_deficit": 1592.225194075811,
+          "parent_correct_ACT_targets_excluded": 20,
+          "raw_current_errors": 20,
+          "raw_target_excluded": 20,
+          "rows": 40,
+          "upper_gap_max": 2735.4166131055963
+        },
+        "real_PRICE_ideal_preserved": {
+          "actual_decoder_global_guarantee": false,
+          "current_error_targets_excluded": 20,
+          "displayed_numbers_are_approximations": true,
+          "ideal_OOD_excluded": 40,
+          "ideal_v2_ACT_excluded": 40,
+          "lower_gap_min": 2521.7833556635064,
+          "minimum_ideal_v2_ACT_deficit": 1614.8664829491788,
+          "parent_correct_ACT_targets_excluded": 20,
+          "raw_current_errors": 20,
+          "raw_target_excluded": 20,
+          "rows": 40,
+          "upper_gap_max": 2712.7753242322287
+        },
+        "real_unprotected": {
+          "actual_decoder_global_guarantee": false,
+          "current_error_targets_excluded": 20,
+          "displayed_numbers_are_approximations": true,
+          "ideal_OOD_excluded": 40,
+          "ideal_v2_ACT_excluded": 40,
+          "lower_gap_min": 2508.0471334608546,
+          "minimum_ideal_v2_ACT_deficit": 1600.0657981881232,
+          "parent_correct_ACT_targets_excluded": 20,
+          "raw_current_errors": 20,
+          "raw_target_excluded": 20,
+          "rows": 40,
+          "upper_gap_max": 2727.576008993284
+        }
+      },
+      "exact_layer_radius_upper": 0.004138646017272015,
+      "machine_total_base_radius_upper": 0.005515173034895513,
+      "reference": "prospective_child_merged"
+    }
+  ],
+  "certificate": {
+    "bytes": 5614884,
+    "sha256": "0d02dd297f6d294584adc89eb411aaaab446704a6bca16c6220d0d4a909766ae"
+  },
+  "counts": {
+    "LP": 0,
+    "backward": 0,
+    "decoder": 0,
+    "exact_Gram_RHS": 74,
+    "exact_RNE32_reference_operations": 256,
+    "exact_rank_eliminations": 3,
+    "full_encoder": 0,
+    "head_forward": 0,
+    "optimizer": 0,
+    "parameter_proposals": 0
+  },
+  "environment_summary": {
+    "CPU_affinity_count": 1,
+    "NumPy_imports": 0,
+    "Torch_imports": 0,
+    "arithmetic": "Python stdlib Fraction with outward isqrt and exact RNE32 lattice reference",
+    "python": "3.14.4"
+  },
+  "exact_current_child_LAYER_budget_pass": true,
+  "exact_current_parent_LAYER_budget_pass": true,
+  "ideal_ACT_threshold": [
+    4327.641807181408,
+    4327.641807181408
+  ],
+  "interpretation": {
+    "PRICE_ideal_constraint_is_actual_byte_constraint": false,
+    "actual_softmax_global_contract": false,
+    "all_finite_B_extension_in_this_run": false,
+    "machine_family": "fixed original B; original gate intersect additional exact ACT layer gate under explicit finite IEEE contract",
+    "new_holdout": false,
+    "new_model_or_candidate": false,
+    "unlimited_radius_separability_proved": false
+  },
+  "labels_already_exposed": true,
+  "new_labels": 0,
+  "no_model_or_policy_improvement_claim": true,
+  "observed_branch_change_abs_max": 2.924560546875,
+  "opposite_target_identical_head_input_pairs": 0,
+  "original_norm_report_AST": {
+    "bytes": 3567,
+    "sha256": "dc6f09a9c6c31e12fcf04b31f803925fe5ae684861fd3df2ebee9039ad79208a"
+  },
+  "original_norm_report_calls": 0,
+  "original_result": {
+    "bytes": 6049,
+    "sha256": "034760189302c8d80faffd7f77e1f45f389b70ab1e88e1300dcfb8e413d26f63"
+  },
+  "protocol": {
+    "bytes": 6411,
+    "sha256": "3ed866c73423ecccfe1ea502928e7b41ae7454efc8c8dbf4ad1117143bcadd6b"
+  },
+  "ranks": {
+    "ACT40": 35,
+    "ALL72": 36,
+    "PRICE32": 32
+  },
+  "resource_observation": {
+    "CPU_seconds_before_result_write": 0.9797280359999999,
+    "max_RSS_KiB": 46176,
+    "wall_seconds_before_result_write": 0.980867468053475
+  },
+  "resources": {
+    "CPU_hard_seconds": 91,
+    "CPU_soft_seconds": 90,
+    "address_space_bytes": 268435456,
+    "alarm_seconds": 110
+  },
+  "saved_ACT40_raw_errors": 20,
+  "schema": "hepta-act64-geometry-public-result-v1",
+  "source": {
+    "bytes": 24384,
+    "sha256": "682971a959bd96c14a83de73783ff447643bd64a0274d5aa6cab61145e985630"
+  },
+  "source_private_NOOP_archive": {
+    "bytes": 87670,
+    "sha256": "8c0ecc82aa360dd95eb4d7e1f1081ee99e7adc0d58ad5be2d40ba490d9783220"
+  },
+  "source_private_NOOP_result": {
+    "bytes": 159131,
+    "sha256": "7ae7e1cb247539b166968c35ba770d07ffb75ceaa86234dd8e40154dfaf56d1b"
+  },
+  "status": "passed_exact_qualification_only",
+  "temperature": 2688.9150390625,
+  "terminal_totals": {
+    "CPU_seconds": 0.9803888229999999,
+    "includes_RESULT_serialization": true,
+    "wall_seconds": 0.9811467009130865
+  }
+}

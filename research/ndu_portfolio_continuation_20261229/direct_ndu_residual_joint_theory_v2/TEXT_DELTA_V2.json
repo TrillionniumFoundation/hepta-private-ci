@@ -1,0 +1,72 @@
+{
+  "schema": "hepta.direct-ndu-training.exact-text-delta.v2",
+  "v1": {
+    "blob": "837ebe753d09ad5b2d182a97cba65e801823f12c",
+    "bytes": 16608,
+    "sha256": "96d4c995fe5db1fd8bde737624a772dfab345eb8b6860a744909f70045dcb966"
+  },
+  "v2": {
+    "blob": "5ebf0b0e3d55c1c0d34cad93d1b50cad44ee8b96",
+    "bytes": 17877,
+    "sha256": "3ef6d67007cedeb1613ac16174f03c01cf129a0aa292459a5bd978f7b6a3fb1b"
+  },
+  "unchanged_lines": 274,
+  "exact_replay": true,
+  "hunks": [
+    {
+      "old_start": 1,
+      "new_start": 1,
+      "removed": [
+        "# 固定条件律下的直接 NDU 残差训练与输出组合联合改进"
+      ],
+      "added": [
+        "# 固定条件律下的直接 NDU 残差训练与输出组合联合改进 V2"
+      ]
+    },
+    {
+      "old_start": 156,
+      "new_start": 156,
+      "removed": [
+        "固定 \\(\\Theta\\) 时，它对 \\(w\\) 凹，适用已有组合求解器；同时改变 \\(w\\) 与各头时，不能沿用这一结论。"
+      ],
+      "added": [
+        "固定 \\(\\Theta\\) 时，它对 \\(w\\) 凹，因此可采用已有固定条件律组合算法的数学结构；同时改变 \\(w\\) 与各头时，不能沿用这一结论。这里须区分算法结构与现有 M9 实现的概率准入门：旧实现要求每个报告概率至少 \\(1/4096\\)，第2节的新头类仅保证 \\(e^{-1/2}/4096\\)，所以当前冻结的 M9 源不能直接覆盖整个新头类。比如 \\(K=256\\)、某基线 \\(b_y=0\\) 时 \\(B_y=1/4096\\)，可行 gauge 编辑该行 \\(-a\\)、其余行 \\(a/255\\)（取 \\(a=1/8\\)、单位特征）严格使 \\(q_y<B_y\\)，但仍满足本稿的参数球和 \\(-8.9\\) 叶域。全类数值接入必须另版冻结概率门、相应梯度界及有理输出误差桥，并作独立资格；不能静默放宽当前门或把旧资格移用。"
+      ]
+    },
+    {
+      "old_start": 255,
+      "new_start": 255,
+      "removed": [
+        "J^*\\le\\max_j u_j+L\\delta,\\qquad"
+      ],
+      "added": [
+        "J^*\\le\\max_j u_j+L\\delta.",
+        "\\]",
+        "若实际保存并选中的可行覆盖点 \\(x_{\\rm selected}=x_{j_*}\\) 满足",
+        "\\(j_*\\in\\arg\\max_j\\ell_j\\)，则",
+        "\\["
+      ]
+    },
+    {
+      "old_start": 258,
+      "new_start": 262,
+      "removed": [],
+      "added": [
+        "若采用其他实际点，必须扣除该同一点自己的有效下界",
+        "\\(\\ell_{\\rm selected}\\)，不能借用另一个覆盖点的较大下界。"
+      ]
+    },
+    {
+      "old_start": 278,
+      "new_start": 284,
+      "removed": [],
+      "added": [
+        "## V2 修订记录",
+        "",
+        "保留 V1 原稿 837ebe753d09ad5b2d182a97cba65e801823f12c。按独立审阅仅修正两处：§5 明确新头类与现 M9 概率准入不相同；§7 把所报告 gap 绑定到实际选中的同一点下界。其余假设、推导、训练参数化与实验状态不变。本次修订没有执行训练、候选或参考程序。",
+        ""
+      ]
+    }
+  ],
+  "operation": "Text LCS and UTF8 identity only; no candidate execution."
+}

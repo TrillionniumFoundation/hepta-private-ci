@@ -1,0 +1,133 @@
+{
+  "all_scalar_function_upper_bound": 7811,
+  "binary": {
+    "input_bytes": 16,
+    "output_bytes": 8
+  },
+  "body_scalar_function_upper_bound": 7168,
+  "case_counts": {
+    "add": 203,
+    "dot53": 75,
+    "multiply": 202
+  },
+  "contract_guard_cases": 32,
+  "dot": {
+    "fma": false,
+    "initial_accumulator_word": "0x0000000000000000",
+    "input_bytes": 848,
+    "order": "left-fold RN multiply then RN add",
+    "output_bytes": 8,
+    "terms": 53
+  },
+  "error_priority": [
+    "all public buffer extents",
+    "first encountered ordered multiply/add error"
+  ],
+  "execution_authorized": false,
+  "expected_guard_status_counts": {
+    "status1": 18,
+    "status2": 1,
+    "status3": 13
+  },
+  "finite_numeric_body_cases": 448,
+  "inherited_sources": [
+    {
+      "bytes": 16108,
+      "path": "<PRIVATE_RESEARCH_ROOT>/rn_f64_primitives_v1/BUILD_HIA.py",
+      "role": "BUILD_HIA.py",
+      "sha256": "5cc8fa85cc17da8da8d2fc459f600e6376d1df13b970bf063c6d4c8165e251b5"
+    },
+    {
+      "bytes": 25241,
+      "path": "<PRIVATE_RESEARCH_ROOT>/rn_f64_primitives_v1/PRIMITIVES.hia",
+      "role": "PRIMITIVES.hia",
+      "sha256": "1f860d095d12e050df001ce578345fd3e7c092b59a58dde47a283c4f559831b2"
+    },
+    {
+      "bytes": 20071,
+      "path": "<PRIVATE_RESEARCH_ROOT>/rn_f64_primitives_v1/QUALIFY.py",
+      "role": "QUALIFY.py",
+      "sha256": "4e706eddec19e3e5912f97a9025aa4e66528de80b761a96a8bc5beb62033a3f1"
+    },
+    {
+      "bytes": 4990,
+      "path": "<PRIVATE_RESEARCH_ROOT>/native_route_v1/rn_f32_primitives_recovery_v2/REFERENCE.py",
+      "role": "RN32_REFERENCE.py",
+      "sha256": "d5b32690077c7df4d75781dbd2e10fb667a5c6cf5a99d3021291679e6309fd95"
+    },
+    {
+      "bytes": 3977,
+      "path": "<PRIVATE_RESEARCH_ROOT>/native_route_v1/rn_f32_primitives_recovery_v2/CASES.py",
+      "role": "RN32_CASES.py",
+      "sha256": "1be1fb4201d03105175a96af787cd1d78863a8596d618a2dd670df97900cbb75"
+    },
+    {
+      "bytes": 13406,
+      "path": "<PRIVATE_RESEARCH_ROOT>/native_route_v1/rn_f32_primitives_recovery_v2/PROOF.zh.md",
+      "role": "RN32_PROOF.zh.md",
+      "sha256": "7446cee8e2f35ac266a9307b9eae4b402d614d300711713a8d96df4a2fa88959"
+    }
+  ],
+  "interfaces": [
+    "grouped_cases() -> add,multiply,dot53",
+    "expected(case, dot_trace=None) -> exact u64 finite/status word",
+    "observation(case,result) -> u32 status and two buffer metadata entries"
+  ],
+  "oracle": {
+    "algorithm": "exact Fraction monotone finite-word lattice binary search",
+    "hia_shift_jam_simulation": false,
+    "host_float": false,
+    "libm": false,
+    "maximum_lattice_search_steps": 63,
+    "numpy": false
+  },
+  "preparation_allowed": [
+    "create-only source/doc write",
+    "AST parsing without import",
+    "SHA256/size before-after validation"
+  ],
+  "preparation_forbidden": [
+    "grouped_cases invocation",
+    "expected/oracle invocation",
+    "Core/native/compiler invocation",
+    "model/label/PMF/training execution"
+  ],
+  "prepared_files": [
+    {
+      "bytes": 5761,
+      "name": "REFERENCE.py",
+      "path": "<PRIVATE_RESEARCH_ROOT>/rn_f64_primitives_v1/reference_prepare_v1/REFERENCE.py",
+      "sha256": "8c8da0c1fac31c952adc2b2b52902e55dfbc2a728a15f1103826db5485ed890a"
+    },
+    {
+      "bytes": 9894,
+      "name": "CASES.py",
+      "path": "<PRIVATE_RESEARCH_ROOT>/rn_f64_primitives_v1/reference_prepare_v1/CASES.py",
+      "sha256": "c56faa8105baaa23e276e30dfad9d3a0569afbc850ab5a33e86938c4c7c3fcb8"
+    },
+    {
+      "bytes": 11121,
+      "name": "PROOF.zh.md",
+      "path": "<PRIVATE_RESEARCH_ROOT>/rn_f64_primitives_v1/reference_prepare_v1/PROOF.zh.md",
+      "sha256": "877455eec53623365657403e62faf00449ce560febdfb4aa4bb74e7525e42dcd"
+    },
+    {
+      "bytes": 1825,
+      "name": "INDEPENDENT_HIA_STATIC_REVIEW.zh.md",
+      "path": "<PRIVATE_RESEARCH_ROOT>/rn_f64_primitives_v1/reference_prepare_v1/INDEPENDENT_HIA_STATIC_REVIEW.zh.md",
+      "sha256": "ff6a31e657f0215418b8ec37c7e5a25d11da830000c2a83b2579066f1daafcca"
+    }
+  ],
+  "schema": "hepta.rn64.reference-preparation.v1",
+  "scope": "Independent reference, fixed synthetic menu and static proof; future scientific qualification requires root protocol and separate authorization.",
+  "separate_qualification_obligations": [
+    "all source/driver/dependency/protocol pins",
+    "actual complete 480-case axis",
+    "trace-based early-exit accounting",
+    "exact status and both buffer identities",
+    "prefix and failure preservation",
+    "no general BLAS/Torch equivalence claim"
+  ],
+  "status": "frozen_preparation_only",
+  "total_cases": 480
+}

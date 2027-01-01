@@ -1,0 +1,49 @@
+{
+  "schema": "hepta.bounded-rust-build-pipeline.v1",
+  "stage": "progress-tail-ndu-v1-build-only",
+  "started_unix": 1798567678.389456,
+  "source_freeze": {
+    "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/rust_progress_tail_ndu_candidate_v1/repo/research/ndu_portfolio_continuation_20261229/rust_moment_ndu/progress_tail_ndu_v1/SOURCE_FREEZE_V1.json",
+    "bytes": 35434,
+    "sha256": "297f05a39a6745d51a88cde8c3064db10b026fda3d837a127cbcbcd707602586"
+  },
+  "runner": {
+    "bytes": 5366,
+    "sha256": "a6dbf7d6629061bc5d62d150b0d5e374a93a0c966232192a94695a48c4d79441"
+  },
+  "stage_runner": {
+    "bytes": 5206,
+    "sha256": "3e49355845d2e130dc45da21dd9dfff465563331cd5f565cb9cd60f3a4109cdb"
+  },
+  "stages": [
+    {
+      "name": "just-test",
+      "wrapper_exit_code": 0,
+      "elapsed_seconds": 10.47299553600169,
+      "receipt": {
+        "bytes": 57144,
+        "sha256": "6a90ec6eca613ca8d5436ab627406cfb0b8f87d704a2b088e7fe0f73b03775cb"
+      },
+      "child_exit_code": 0,
+      "source_changed": false
+    },
+    {
+      "name": "just-fix",
+      "wrapper_exit_code": 90,
+      "elapsed_seconds": 5.752569261996541,
+      "receipt": {
+        "bytes": 57123,
+        "sha256": "d1846450234c7b82bc889a7a3ac35bccd75b6c2bcd02d532d72b8b22b3906b96"
+      },
+      "child_exit_code": 0,
+      "source_changed": true
+    }
+  ],
+  "tests_repeated_after_fix": false,
+  "prior_stationary_failed_qualification_changed": false,
+  "execution_route": "authorized-isolated-ROG-native-candidate",
+  "all_passed": false,
+  "error_type": "RuntimeError",
+  "error": "stage failed: just-fix; preserved raw logs",
+  "finished_unix": 1798567694.6879833
+}

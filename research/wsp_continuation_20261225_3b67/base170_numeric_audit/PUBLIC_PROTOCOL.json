@@ -1,0 +1,67 @@
+{
+  "CPU_quota_percent": 100,
+  "CPU_seconds": 90,
+  "H_timeout_seconds": 180,
+  "all_descriptors_before_payload": true,
+  "chunk_bytes": 1048576,
+  "dtype_contract": {
+    "F16": 169,
+    "F32_temperature": {
+      "count": 1,
+      "shape": [
+        3
+      ]
+    },
+    "parameters_excluding_temperature": 321908995,
+    "total_elements": 321908998
+  },
+  "environment_policy": "record actual Python/NumPy; no install/change; no Torch import",
+  "frozen_utc": "2026-12-25T16:00:18.149523+00:00",
+  "header_cap_bytes": 1048576,
+  "input": {
+    "bytes": 643835514,
+    "path": "<PRIVATE_MODEL_PATH>",
+    "sha256": "9d628fd971b700382ac6f65920a86f149777b2e748e0c955fb3b19695aa8f204",
+    "uid": 1000
+  },
+  "input_open": "O_RDONLY|O_NOFOLLOW|O_NOATIME; before/after descriptor+path stable",
+  "interpreter": "<PRIVATE_INTERPRETER_PATH>",
+  "live_service_mutations": 0,
+  "memory_max_bytes": 268435456,
+  "model_forward_backward_GPU_calls": 0,
+  "new_full_model_copies": 0,
+  "no_extra_base_hash_pass": true,
+  "numerical_method": "Full binary16-word histogram, exact integer sum/sumsq scaled by 2^24 and 2^48, exact finite rational mean/mean-square, descriptive RMS and exponent counts; 3 F32 temperature words",
+  "one_sequential_payload_pass": true,
+  "output_cap_bytes": 1048576,
+  "parameter_writes": 0,
+  "prior_coverage": "Base hash/header/temperature, finite adapter, three full edited matrices exact geometry, actual144 CPU forward. No all170 tensor numeric profile found in reviewed reports.",
+  "process_affinity": "one inherited allowed CPU",
+  "public_derivative": {
+    "added_or_changed_markers": [
+      "/schema",
+      "/public_derivative"
+    ],
+    "not_the_original_executed_protocol_bytes": true,
+    "original_protocol": {
+      "bytes": 2271,
+      "schema": "hepta.base170.numeric-audit.protocol.v1",
+      "sha256": "18ee5cc59a4aed381e0d32e6e08acbd50307142d8ada3a1d23b703c162d65f5f"
+    },
+    "remaining_original_values_unchanged": true,
+    "replaced_json_pointers": [
+      "/input/path",
+      "/interpreter"
+    ]
+  },
+  "root_authorization": "2026-12-25 root approved one source-frozen scan CPU1 MemoryMax256MiB; all170 identities first; no model or duplicate hash pass",
+  "schema": "hepta.base170.numeric-audit.protocol.public-derivative.v1",
+  "selection_or_generalization_claim": false,
+  "source": {
+    "bytes": 12910,
+    "sha256": "b10e817d89f4af7c5aa1ae0ced6cd3cae9867a31d1945b1618a336e5bc7b56a2"
+  },
+  "unknown_or_failed_run_policy": "Keep source, result and durable job; no new-key retry.",
+  "wall_seconds": 150,
+  "whole_sha_during_required_numeric_read": true
+}

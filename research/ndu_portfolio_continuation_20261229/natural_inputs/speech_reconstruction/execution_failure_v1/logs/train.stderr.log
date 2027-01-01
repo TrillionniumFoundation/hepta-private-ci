@@ -1,0 +1,25 @@
+Traceback (most recent call last):
+  File "/tmp/hepta-speech-state-pilot-i0vmv7v9/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/speech_reconstruction/train_speech.py", line 182, in <module>
+    main()
+  File "/tmp/hepta-speech-state-pilot-i0vmv7v9/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/speech_reconstruction/train_speech.py", line 165, in main
+    report["runs"].append(train_arm(kind,types,data,args,output))
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/hepta-speech-state-pilot-i0vmv7v9/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/speech_reconstruction/train_speech.py", line 75, in train_arm
+    validation = metrics(predictions(model, validation_x, validation_lengths)[0], *data["validation"])
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/qian-qi/ndu-hcsn-graph-env-282018-r330-v1/.venv/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/hepta-speech-state-pilot-i0vmv7v9/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/speech_reconstruction/train_speech.py", line 45, in predictions
+    value = model(signals[start:start+16], lengths[start:start+16])
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/qian-qi/ndu-hcsn-graph-env-282018-r330-v1/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1775, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/qian-qi/ndu-hcsn-graph-env-282018-r330-v1/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1786, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/hepta-speech-state-pilot-i0vmv7v9/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/speech_reconstruction/speech_models.py", line 50, in forward
+    states = [block[key][batch, last] for block in output["cache"]["blocks"] for key in ("b", "ready")]
+              ~~~~~^^^^^
+TypeError: 'int' object is not subscriptable

@@ -1,0 +1,62 @@
+{
+  "schema": "hepta.root-gap54-publication-tree-review.v1",
+  "status": "ACCEPTED_PUBLICATION_WITH_ONE_METADATA_COUNT_CORRECTION",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "commit": "ce800679007691fe0e30fcc3a5c36d68200af090",
+  "tree": "fc4f03e109ae97857b47a908498b4ecc0f5b136a",
+  "parents": [
+    "c8197283396d3e4307c68bdbadff562e5d70427f",
+    "7c680d1a11e4ee7837546844cd752f5feb410ec1"
+  ],
+  "publisher_receipt": "136f7bc807f3b63d55780e1d9087b679c7fbb82f",
+  "reviewer": "root",
+  "observed": {
+    "file_count": 54,
+    "total_bytes": 410548,
+    "all_54_path_mode_size_blob_match": true,
+    "all_responses_untruncated": true,
+    "outside_root_entries": 55,
+    "outside_research_entries": 228,
+    "outside_portfolio_entries": 106,
+    "all_outside_entries_preserved": true,
+    "architecture_blob": "267cc00fba07c4d465b5c99d584b00bdf044c660",
+    "actuals": {
+      "m20": {
+        "old_file_count": 282,
+        "new_file_count": 283,
+        "all_original_files_preserved": true,
+        "added": [
+          {
+            "path": "reviews/ROOT_PUBLICATION_ACCEPTANCE_V1.json",
+            "sha": "92c285d8b6e4e58882a7ec1e6e25ac425b170f15",
+            "size": 1983
+          }
+        ],
+        "all_trees_untruncated": true
+      },
+      "unsmoothed32": {
+        "old_file_count": 370,
+        "new_file_count": 371,
+        "all_original_files_preserved": true,
+        "added": [
+          {
+            "path": "reviews/ROOT_PUBLICATION_ACCEPTANCE_V1.json",
+            "sha": "696fcc1041196fa97095af91687c418ef2359fc3",
+            "size": 1207
+          }
+        ],
+        "all_trees_untruncated": true
+      }
+    }
+  },
+  "correction": {
+    "field": "tree_readback.outside_portfolio_entries",
+    "publisher_record": 105,
+    "independently_observed_against_final_upstream": 106,
+    "explanation": "Final-upstream portfolio has 109 entries; three existing items change and two items are added, yielding 111. The unchanged complement is 106. No source, result, or external path change was found."
+  },
+  "scope": "ROOT fetched the commit and complete Git trees and matched all published identities. Publisher separately performed 54 full-text readbacks. This review does not claim a new ROOT reread of all 54 file contents or any scientific execution.",
+  "scientific_executions": 0,
+  "ast_or_imports": 0,
+  "git_ref_mutations": 0
+}

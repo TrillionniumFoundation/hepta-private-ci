@@ -1,0 +1,454 @@
+{
+  "schema": "hepta.hcsn.fixed-H.temporal-gradient-refinement.v1",
+  "status": "passed",
+  "protocol": {
+    "physical_horizon": 0.8,
+    "parameters": [
+      0.28,
+      0.3,
+      0.05,
+      0.03
+    ],
+    "initial": "B3 approximation to a fixed physical reset Dirac at cost theta0",
+    "target_cost": "theta1+theta2*sin(2*pi*t/T)+theta3*cos(2*pi*t/T), sampled at step start",
+    "running_observation": "dt*(cos(.7*t_next)*Call-.4*sin(.2+1.1*t_next)*Risk)",
+    "event_weight": 0.13,
+    "terminal": "0.2*b + .31*(y^2 dot active) + .11*(cos(remaining_age) dot refractory)",
+    "physical_refractory_duration": 0.1,
+    "relaxation": 5.0,
+    "configuration_selection": "fixed before execution; all five retained",
+    "finite_difference_levels": [
+      0,
+      3
+    ],
+    "finite_difference_step": 2e-06
+  },
+  "source_sha256": {
+    "fixed_upper_cost_20261222/fixed_upper.py": "7c8abb00d3866557b075c53c71d35490f0c39e2d1873ba71246d4d9b87749cb3",
+    "fixed_upper_temporal_20261222/temporal.py": "e38177df93e32522774393d252a81ece313314dda2e6af9e6b72e3a30b9f3e93"
+  },
+  "script_sha256": "d58ced3ba6bf40cf6009b06962f64d29b3ca7eaf6003363ed1dac67c26960597",
+  "levels": [
+    {
+      "bins": 16,
+      "dt": 0.025,
+      "steps": 32,
+      "delay": 0.1,
+      "delay_bins": 4,
+      "objective": 0.004386310694532235,
+      "gradient": [
+        0.08856822883491432,
+        -0.2334364567720529,
+        0.22744754063844516,
+        -0.07402056641135908
+      ],
+      "accumulated_events": 0.29540138112445447,
+      "terminal_boundary": -0.3772073366945786,
+      "maximum_mass_error": 2.220446049250313e-16,
+      "minimum_mass": 0.0,
+      "maximum_adjoint_residual": 1.6653345369377348e-16,
+      "forward_solves": 32,
+      "adjoint_solves": 32,
+      "wall_seconds": 0.025544001953676343
+    },
+    {
+      "bins": 32,
+      "dt": 0.0125,
+      "steps": 64,
+      "delay": 0.1,
+      "delay_bins": 8,
+      "objective": 0.0005039126479935152,
+      "gradient": [
+        0.06820927852129541,
+        -0.2633682770282463,
+        0.25027928904964863,
+        -0.08965259817717446
+      ],
+      "accumulated_events": 0.2890447335436067,
+      "terminal_boundary": -0.3786984594264892,
+      "maximum_mass_error": 1.3322676295501878e-15,
+      "minimum_mass": 0.0,
+      "maximum_adjoint_residual": 2.220446049250313e-16,
+      "forward_solves": 64,
+      "adjoint_solves": 64,
+      "wall_seconds": 0.04577735788188875
+    },
+    {
+      "bins": 64,
+      "dt": 0.00625,
+      "steps": 128,
+      "delay": 0.1,
+      "delay_bins": 16,
+      "objective": -0.0005469884906792039,
+      "gradient": [
+        0.06123683691751237,
+        -0.27962905445844455,
+        0.2568683675141816,
+        -0.10283464171023418
+      ],
+      "accumulated_events": 0.28681277545567313,
+      "terminal_boundary": -0.37944172759444983,
+      "maximum_mass_error": 7.771561172376096e-16,
+      "minimum_mass": 0.0,
+      "maximum_adjoint_residual": 2.220446049250313e-16,
+      "forward_solves": 128,
+      "adjoint_solves": 128,
+      "wall_seconds": 0.1376526860985905
+    },
+    {
+      "bins": 128,
+      "dt": 0.003125,
+      "steps": 256,
+      "delay": 0.1,
+      "delay_bins": 32,
+      "objective": -0.0008380387769133663,
+      "gradient": [
+        0.05931623957274374,
+        -0.28594038353998,
+        0.2584676161677792,
+        -0.10853051856413033
+      ],
+      "accumulated_events": 0.2859988661399898,
+      "terminal_boundary": -0.37981265569945966,
+      "maximum_mass_error": 2.3314683517128287e-15,
+      "minimum_mass": 0.0,
+      "maximum_adjoint_residual": 4.440892098500626e-16,
+      "forward_solves": 256,
+      "adjoint_solves": 256,
+      "wall_seconds": 0.46206128410995007
+    },
+    {
+      "bins": 256,
+      "dt": 0.0015625,
+      "steps": 512,
+      "delay": 0.1,
+      "delay_bins": 64,
+      "objective": -0.0009289003122994952,
+      "gradient": [
+        0.05875954270498221,
+        -0.28828641008789224,
+        0.2588730017437357,
+        -0.11093220773892479
+      ],
+      "accumulated_events": 0.2856610964803022,
+      "terminal_boundary": -0.3799979279358087,
+      "maximum_mass_error": 1.6653345369377348e-15,
+      "minimum_mass": 0.0,
+      "maximum_adjoint_residual": 7.771561172376096e-16,
+      "forward_solves": 512,
+      "adjoint_solves": 512,
+      "wall_seconds": 1.7011397511232644
+    }
+  ],
+  "discrete_finite_differences": [
+    {
+      "level": 0,
+      "bins": 16,
+      "dt": 0.025,
+      "step": 2e-06,
+      "gradient": [
+        0.08856822883491432,
+        -0.2334364567720529,
+        0.22744754063844516,
+        -0.07402056641135908
+      ],
+      "central_difference": [
+        0.08856822882041815,
+        -0.23343645678443325,
+        0.227447540615891,
+        -0.0740205664175736
+      ],
+      "maximum_scaled_error": 1.5502253929018304e-11
+    },
+    {
+      "level": 3,
+      "bins": 128,
+      "dt": 0.003125,
+      "step": 2e-06,
+      "gradient": [
+        0.05931623957274374,
+        -0.28594038353998,
+        0.2584676161677792,
+        -0.10853051856413033
+      ],
+      "central_difference": [
+        0.059316239604118026,
+        -0.2859403835271668,
+        0.25846761616231395,
+        -0.10853051858432383
+      ],
+      "maximum_scaled_error": 2.8046999973964667e-11
+    }
+  ],
+  "adjacent_differences": [
+    {
+      "coarse_bins": 16,
+      "fine_bins": 32,
+      "absolute_objective_difference": 0.0038823980465387195,
+      "gradient_difference": [
+        0.02035895031361891,
+        0.02993182025619337,
+        -0.022831748411203473,
+        0.015632031765815374
+      ],
+      "gradient_l2_difference": 0.04556369030666221,
+      "event_difference": 0.006356647580847752
+    },
+    {
+      "coarse_bins": 32,
+      "fine_bins": 64,
+      "absolute_objective_difference": 0.001050901138672719,
+      "gradient_difference": [
+        0.00697244160378304,
+        0.01626077743019827,
+        -0.006589078464532938,
+        0.013182043533059726
+      ],
+      "gradient_l2_difference": 0.02302629043662621,
+      "event_difference": 0.002231958087933583
+    },
+    {
+      "coarse_bins": 64,
+      "fine_bins": 128,
+      "absolute_objective_difference": 0.0002910502862341624,
+      "gradient_difference": [
+        0.0019205973447686264,
+        0.006311329081535477,
+        -0.001599248653597618,
+        0.005695876853896151
+      ],
+      "gradient_l2_difference": 0.008861274080342593,
+      "event_difference": 0.0008139093156833144
+    },
+    {
+      "coarse_bins": 128,
+      "fine_bins": 256,
+      "absolute_objective_difference": 9.08615353861289e-05,
+      "gradient_difference": [
+        0.0005566968677615317,
+        0.0023460265479122167,
+        -0.00040538557595648506,
+        0.002401689174794455
+      ],
+      "gradient_l2_difference": 0.003427273015620853,
+      "event_difference": 0.0003377696596876256
+    }
+  ],
+  "adjacent_gradient_difference_ratios": [
+    1.9787681577310186,
+    2.5985304401887963,
+    2.5855174186458463
+  ],
+  "observed_gradient_differences_decrease": true,
+  "work": {
+    "forward_solves": 3296,
+    "adjoint_solves": 992,
+    "parameter_updates": 0,
+    "data_samples_used": 0
+  },
+  "timing": {
+    "wall_seconds": 6.044267688877881,
+    "cpu_seconds": 6.038827764
+  },
+  "environment": {
+    "utc_finished": "2026-12-23T03:28:48.010915+00:00",
+    "python": "3.14.4",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43"
+  },
+  "interpretation": [
+    "exact derivative of each frozen finite-step model",
+    "fixed physical horizon and refractory duration, not fixed step count",
+    "B3 initialization chain and reset-geometry terms are included",
+    "simultaneous spatial and temporal refinement; no separate order claim",
+    "observed decreasing differences are a numerical diagnostic, not a continuous PDE gradient theorem",
+    "no independent continuum solver, training, representation comparison or speedup claim"
+  ],
+  "tensor_artifact": {
+    "filename": "REFINEMENT.npz",
+    "sha256": "cd504a7d591600ade77c06ae796fe874d9782cac4208bbb593d7d4169374b381",
+    "arrays": {
+      "level_0_trajectory": {
+        "shape": [
+          32,
+          5
+        ],
+        "dtype": "float64",
+        "sha256": "39f1d9aef2690fce6399e34085226f4ae6dea75a93519ef271b9c950e6d56870"
+      },
+      "level_0_target_costs": {
+        "shape": [
+          32
+        ],
+        "dtype": "float64",
+        "sha256": "b733ea82937a8b4ddd0414d62666837184238a96c53174286eda6b59838e92c1"
+      },
+      "level_0_terminal_active": {
+        "shape": [
+          16
+        ],
+        "dtype": "float64",
+        "sha256": "72db52718a44c9ce1a5c34be1b91c0c54a5f247a6293bc55caa60316adb965f8"
+      },
+      "level_0_terminal_refractory": {
+        "shape": [
+          4
+        ],
+        "dtype": "float64",
+        "sha256": "1ce9e0bd533d3ee6a88810f56d4a4768c256aaacb1d91e3958aa259c22307931"
+      },
+      "level_0_initial_active": {
+        "shape": [
+          16
+        ],
+        "dtype": "float64",
+        "sha256": "69f2dafc01d78d55425cb7dad5ba6ffb39fadfbd6bcbc2a47df4fd7dc532bb56"
+      },
+      "level_1_trajectory": {
+        "shape": [
+          64,
+          5
+        ],
+        "dtype": "float64",
+        "sha256": "e0671e6999919fab97897d24fd27fa6eb9ac5abedfd94cf130fbef138d56722a"
+      },
+      "level_1_target_costs": {
+        "shape": [
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "cf2fba7dec661f54a4d8f8a3862490c90242ac33ead66b0eb24a18c8f4f0e88a"
+      },
+      "level_1_terminal_active": {
+        "shape": [
+          32
+        ],
+        "dtype": "float64",
+        "sha256": "a9d5fafc5f05da3ff6e4c3ad8822fd8757055e05fa839c3ecadbca64bb095209"
+      },
+      "level_1_terminal_refractory": {
+        "shape": [
+          8
+        ],
+        "dtype": "float64",
+        "sha256": "414e77298c87f370973c1c11bfa3f8742690907ec6bbeddc1c1e86bd29a0e02e"
+      },
+      "level_1_initial_active": {
+        "shape": [
+          32
+        ],
+        "dtype": "float64",
+        "sha256": "8ef2464cc933f1ffd49066769e728660b4ce3e6c570a67f023c1920a2a8c32ff"
+      },
+      "level_2_trajectory": {
+        "shape": [
+          128,
+          5
+        ],
+        "dtype": "float64",
+        "sha256": "5b2dff357517146fa09fea66af52a1c3c48391baeec8e7cc6f842068edd2af49"
+      },
+      "level_2_target_costs": {
+        "shape": [
+          128
+        ],
+        "dtype": "float64",
+        "sha256": "eb506d682a772935edd743769cc4d59b2867be4b0804e2fa8b1075b6b8e4f0e7"
+      },
+      "level_2_terminal_active": {
+        "shape": [
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "5897151c19b1dafae5941d0e2cfb19c3a77fb0ba20e032c29baf233c30d07bc0"
+      },
+      "level_2_terminal_refractory": {
+        "shape": [
+          16
+        ],
+        "dtype": "float64",
+        "sha256": "28c6cca9727bb86483bb967a47813c36c2a8c210118c3931a2d0c51802a4b324"
+      },
+      "level_2_initial_active": {
+        "shape": [
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "b63bac769ba720f6b678f84ab64e77005cf5355253aab60cb954feb2d6bc1a07"
+      },
+      "level_3_trajectory": {
+        "shape": [
+          256,
+          5
+        ],
+        "dtype": "float64",
+        "sha256": "7dc67d3243c1b1a10ead9236a09bbdaf32ea5eddaa0502c1c3a75358d9c2f49d"
+      },
+      "level_3_target_costs": {
+        "shape": [
+          256
+        ],
+        "dtype": "float64",
+        "sha256": "f21e5e791c7c4ff1d17f076ec96369e5a8a7b92b379e895e479bd71fc5973b73"
+      },
+      "level_3_terminal_active": {
+        "shape": [
+          128
+        ],
+        "dtype": "float64",
+        "sha256": "ce02163cf8fc34996c717803b8861b7ae38327d7c511a31992e3f00aeef42c63"
+      },
+      "level_3_terminal_refractory": {
+        "shape": [
+          32
+        ],
+        "dtype": "float64",
+        "sha256": "6e26833e391c53972a205c8afda43ba76275f7348015d2d1fe2f27b214687f80"
+      },
+      "level_3_initial_active": {
+        "shape": [
+          128
+        ],
+        "dtype": "float64",
+        "sha256": "4742036c8f6deabad3105cca53967c5042ff11a02a06a8f5245435a1a7ee3d9d"
+      },
+      "level_4_trajectory": {
+        "shape": [
+          512,
+          5
+        ],
+        "dtype": "float64",
+        "sha256": "86cac406d78b8d37a0f89bf486b7a71ba53f5dbc2de45475f56f6569dbf6d861"
+      },
+      "level_4_target_costs": {
+        "shape": [
+          512
+        ],
+        "dtype": "float64",
+        "sha256": "0c85632e742b0862f83f724c7fec924ba2df86f6900642570d29a077877740ac"
+      },
+      "level_4_terminal_active": {
+        "shape": [
+          256
+        ],
+        "dtype": "float64",
+        "sha256": "3e948a8c8644f666ca561a652222e64372a2d400cb22b3dfca99a4bd009b131a"
+      },
+      "level_4_terminal_refractory": {
+        "shape": [
+          64
+        ],
+        "dtype": "float64",
+        "sha256": "dd2d913a2fe6ddb6571cf482bc4f362b5e103d60e29114f5b352cc4038da2952"
+      },
+      "level_4_initial_active": {
+        "shape": [
+          256
+        ],
+        "dtype": "float64",
+        "sha256": "eeafdc1228f2e0dde8166eefc5c1f925a7e4998e0d39bbe41c5775c238971ab8"
+      }
+    }
+  }
+}

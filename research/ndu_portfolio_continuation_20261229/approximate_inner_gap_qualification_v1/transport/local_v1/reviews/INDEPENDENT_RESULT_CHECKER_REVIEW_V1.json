@@ -1,0 +1,221 @@
+{
+  "schema": "general.gap22.result_checker.independent_source_review.v1",
+  "status": "PASS_SOURCE_WITH_DECLARED_SCOPE",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "reviewer": "general_ndu_solver",
+  "source_packet_blob": "a437961b06d6822f63752bf10292dda0ba93be02",
+  "checker": {
+    "path": "transport/result_checks.py",
+    "git_blob": "410bf20167ca6aea97c6fdff5b97e0b7b14fc44d",
+    "bytes": 16301,
+    "sha256": "abb92c5bcc89b9031daa7df633dded776eb420e64d4df6052792d73876193efe",
+    "lines": 266
+  },
+  "original_science_packet_blob": "28892789db6e76fc87d64dcaecc3e12a669e202b",
+  "original_root_acceptance_blob": "12c05d64e8682a4f02b94154d3434038f5c8e38f",
+  "summary": "新增结果检查器与既定 Gap22 writer、封存/参考顺序、容量、计数、失败和未知字段相容。24项窄源审全部通过，无必须修订项；原源未改。",
+  "findings": [],
+  "manual_checks": [
+    {
+      "id": "S01",
+      "title": "范围独立",
+      "status": "PASS",
+      "conclusion": "全文审新增 checker；原科学只作 writer/API 对照，不称对本人原理论的独立审查。"
+    },
+    {
+      "id": "S02",
+      "title": "原件身份",
+      "status": "PASS",
+      "conclusion": "64 件 bytes/SHA256/Git 全符；45 旧科学逐字；单独 fetch checker 与包内一致。"
+    },
+    {
+      "id": "S03",
+      "title": "固定元数据",
+      "status": "PASS",
+      "conclusion": "OUTPUT_LIMITS 和 CALL_LEDGER 原 bytes 先核 RUN pin；不从结果扩案例。"
+    },
+    {
+      "id": "S04",
+      "title": "文件闭合",
+      "status": "PASS",
+      "conclusion": "180=6+22×4+8×3+62；196=180+2+14；119=1+22×3+8+44。literal 集合与冻结 JSON 相同。"
+    },
+    {
+      "id": "S05",
+      "title": "容量",
+      "status": "PASS",
+      "conclusion": "WORK/失败4MiB；RETURNED/REFERENCE1MiB；其余64KiB；科学总128MiB。逐名科学门比外层 inventory 更紧。"
+    },
+    {
+      "id": "S06",
+      "title": "解析",
+      "status": "PASS",
+      "conclusion": "exact_path/bounded_read；重复 key、float/nonfinite 拒绝；原 ASCII/整数/hex writer 相容。"
+    },
+    {
+      "id": "S07",
+      "title": "来源",
+      "status": "PASS",
+      "conclusion": "SOURCE_BEFORE 对应 freeze 顺序、源根、长度和SHA；SOURCE_AFTER identity 与 before 相同。"
+    },
+    {
+      "id": "S08",
+      "title": "模块",
+      "status": "PASS",
+      "conclusion": "两真实 import 根及 __init__ 规则一致；preseal 禁止 checks/reference，postseal 和终末要求存在；来源路径精确。"
+    },
+    {
+      "id": "S09",
+      "title": "封存",
+      "status": "PASS",
+      "conclusion": "119 原件身份逐项核，REFERENCE_MODULE 绑定 seal；原 run 在 seal 后才 import 参考模块。"
+    },
+    {
+      "id": "S10",
+      "title": "事件",
+      "status": "PASS",
+      "conclusion": "44候选+1seal+16参考+1完成=62；参考45+2i/46+2i索引与writer一致。"
+    },
+    {
+      "id": "S11",
+      "title": "案例",
+      "status": "PASS",
+      "conclusion": "P01–P08/R01–R14顺序、fixture和ledger一致；无WORK_REUSED或预热。"
+    },
+    {
+      "id": "S12",
+      "title": "类型",
+      "status": "PASS",
+      "conclusion": "returned 为 bool，六计数为 int；成功/拒绝状态、GapResult及provisional记录相容。"
+    },
+    {
+      "id": "S13",
+      "title": "首拒",
+      "status": "PASS",
+      "conclusion": "14首拒码逐项对应原 EXPECTED_FAILURES；不误称到达后续分支。"
+    },
+    {
+      "id": "S14",
+      "title": "计量",
+      "status": "PASS",
+      "conclusion": "22/8公共调用；829/824原语、1683/1681checkpoint从原件汇总并对seal/Q；参考另计。"
+    },
+    {
+      "id": "S15",
+      "title": "轨迹",
+      "status": "PASS",
+      "conclusion": "trace长度、completed、by_kind及逐类tally交叉；完整算术关系沿原postseal reader/reference，不运输重算。"
+    },
+    {
+      "id": "S16",
+      "title": "失败前缀",
+      "status": "PASS",
+      "conclusion": "R11第31 pending/第30完成，R12final失败保provisional，R13仅预到期/零原语。"
+    },
+    {
+      "id": "S17",
+      "title": "观察异常",
+      "status": "PASS",
+      "conclusion": "正常门拒secondary；entry state保留局部Failure原traceback，后续观察/IO错不被normal门接受。"
+    },
+    {
+      "id": "S18",
+      "title": "参考记录",
+      "status": "PASS",
+      "conclusion": "八次原返回/部分work/failure/实际时钟及INPUT/WORK/seal引用与call_reference对应。"
+    },
+    {
+      "id": "S19",
+      "title": "参考比对",
+      "status": "PASS",
+      "conclusion": "独立参考2340步；五有理字段和first vertex按原保留值比较，CHECK和Q引用闭合。"
+    },
+    {
+      "id": "S20",
+      "title": "未知",
+      "status": "PASS",
+      "conclusion": "DENY_ALL和三物理/校准None保留；roots/models/FD为0，不升级真实P0或自然校准。"
+    },
+    {
+      "id": "S21",
+      "title": "资源",
+      "status": "PASS",
+      "conclusion": "route先强制CPU0故checker[0]相容；512MiB AS、4MiB FSIZE、前后相同和ECHILD对原writer。"
+    },
+    {
+      "id": "S22",
+      "title": "期限",
+      "status": "PASS",
+      "conclusion": "RESOURCE只观察final output前；原持久Phase/cleanup及flush/journal/disarm后检查仍必要，最终须外层exit0。"
+    },
+    {
+      "id": "S23",
+      "title": "收取",
+      "status": "PASS",
+      "conclusion": "checker仅normal validator；失败部分由外层保留，不伪造180成功文件。本次不替代archive/builder/ORCH审阅。"
+    },
+    {
+      "id": "S24",
+      "title": "调用范围",
+      "status": "PASS",
+      "conclusion": "checker无科学import/调用；源码通过非RUN授权或actual完成。"
+    }
+  ],
+  "manual_check_count": 24,
+  "read_scope": {
+    "full_text": [
+      "transport/result_checks.py",
+      "transport/route_support.py",
+      "transport/actions_io.py",
+      "transport/transport_limits.py",
+      "transport/science_child.py",
+      "science/RUN_QUALIFICATION.py",
+      "science/PROTOCOL_V1_ZH.md",
+      "science/OUTPUT_LIMITS_V1.json",
+      "science/CALL_LEDGER_V1.json",
+      "science/core_source/science_repo/approximate_inner_gap_v1/wire.py",
+      "science/science_repo/approximate_inner_gap_qualification_v1/run.py",
+      "science/science_repo/approximate_inner_gap_qualification_v1/layout.py",
+      "science/science_repo/approximate_inner_gap_qualification_v1/capture.py",
+      "science/science_repo/approximate_inner_gap_qualification_v1/capture_input.py",
+      "science/science_repo/approximate_inner_gap_qualification_v1/reference_calls.py",
+      "science/science_repo/approximate_inner_gap_qualification_v1/entry.py",
+      "science/science_repo/approximate_inner_gap_qualification_v1/admission.py",
+      "science/science_repo/approximate_inner_gap_qualification_v1/support.py",
+      "science/science_repo/approximate_inner_gap_qualification_v1/fixtures.py",
+      "science/science_repo/approximate_inner_gap_qualification_v1/checks.py",
+      "science/science_repo/approximate_inner_gap_qualification_v1/reference.py"
+    ],
+    "selected_blocks": [
+      {
+        "path": "transport/LAUNCH_ONCE.py",
+        "scope": "validate 导入与 scientific_originals/result_record 调用块"
+      }
+    ],
+    "metadata_only": "64 files full UTF-8 hashes/Git IDs; original45 exact comparison; literal manifest membership. Not a full transport semantic audit."
+  },
+  "identity": {
+    "file_count": 64,
+    "original_science_exact": 45,
+    "metadata_checks": 246,
+    "failed": 0,
+    "sha256": "8187e76d00e68ae4f1b9006edde69403d5d7d272d7ec37bafd529e5a0474fbb6"
+  },
+  "scope_limits": [
+    "本人原 Gap22 科学源码仅作接口依据；本次独立对象是 Runtime 新结果检查器。",
+    "RESOURCE 时钟是 final output 前观察；最终 exit0、完整收取和外层 source/environment/retention 仍是独立必要条件。",
+    "未读实际结果、未运行检查器/候选/fixture/参考/provider、未做 Python AST。",
+    "archive/builder/ORCH整体由 ROOT/Restart另审；本报告不授权执行或修改Git refs。"
+  ],
+  "actual": {
+    "candidate_calls": 0,
+    "reference_calls": 0,
+    "fixture_calls": 0,
+    "checker_calls": 0,
+    "python_ast": 0,
+    "provider_calls": 0,
+    "source_mutations": 0,
+    "git_ref_writes": 0
+  },
+  "next_gate": "可交ROOT合并其余运输审查与具体RUN末门；Runtime仍为唯一科学执行者。"
+}

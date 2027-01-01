@@ -1,0 +1,33 @@
+--- reviewed-v1/run_once.py
++++ final/run_once.py
+@@ -240,9 +240,11 @@
+             operations=work.operations,max_value_bits=work.max_value_bits,
+             max_pre_operation_bits=work.max_pre_bits,operation_cap=work.cap),
+         guarded_arithmetic_does_not_count_every_Fraction_comparison=True)
+-    raw=encode(result); need(len(raw)<=64<<10,'compact aggregate result bound')
++    raw=encode(result); need(len(raw)<=48<<10,'compact aggregate result bound')
+     result_ref=writer.save('RESULT.json',raw,terminal=True)
+-    raw=encode(writer.files.copy()); need(len(raw)<=64<<10,'complete manifest bound')
++    need(len(writer.files)<=351 and all(len(r['name'])<=48 for r in writer.files),
++         'fixed complete output count and basename extent before terminal manifest')
++    raw=encode(writer.files.copy()); need(len(raw)<=128<<10,'complete manifest bound')
+     manifest_ref=writer.save('OUTPUT_MANIFEST.json',raw,terminal=True)
+     writer.sync_directory()
+     emit(dict(event_key=EVENT,phase='all_result_artifacts_fsynced',result=result_ref))
+@@ -336,7 +338,15 @@
+              aggregate['new_forward']==aggregate['new_LP']==aggregate['new_DP_or_PMF']==0,
+              'complete fixed full-axis analysis, never a partial no-conflict claim')
+         budget()
+-        result=dict(complete=True,aggregate=aggregate,qualification=qualified,
++        # Keep full case/group tables in ordinary analysis output, outside the
++        # terminal reserve. The final result preserves their exact artifact pin.
++        aggregate_ref=writer.json('ANALYSIS_AGGREGATE.private.json',aggregate)
++        aggregate_summary={key:value for key,value in aggregate.items()
++                           if key not in ('cases','group_files','binding')}
++        budget()
++        result=dict(complete=True,aggregate=aggregate_summary,qualification=qualified,
++            complete_aggregate_artifact=aggregate_ref,
++            full_detail_fields_preserved=['cases','group_files','binding'],
+             no_new_weight_candidate=True,no_policy_quality_evaluation=True,
+             scope='fixed stored scores and H, teacher-positive own-law support only')
+     except BaseException as exc:

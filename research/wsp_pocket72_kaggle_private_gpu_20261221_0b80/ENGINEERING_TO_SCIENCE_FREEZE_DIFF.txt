@@ -1,0 +1,213 @@
+--- prepared_review_v1/inputs/SCIENCE_PROTOCOL.json
++++ prepared_frozen_v1/inputs/SCIENCE_PROTOCOL.json
+@@ -484,5 +484,5 @@
+       "sha256": "b6bcdbbe577ac3583a6e3262cc2a82549dd31c4cb5608787b34d9ba79caaa778"
+     }
+   ],
+-  "status": "DRAFT_NOT_AUTHORIZED"
++  "status": "FROZEN_APPROVED_ONCE"
+ }
+--- prepared_review_v1/framework/kaggle_science_entry.py
++++ prepared_frozen_v1/framework/kaggle_science_entry.py
+@@ -10,7 +10,7 @@
+ import zipfile
+ from kaggle_contract import native_binding, pin as file_pin
+ 
+-EXPECTED_PROTOCOL_SHA256 = '6b90c44fce316af2181d47e5f9b6ee96da8e1212e9c973e1173edfdb7e4d6c96'
++EXPECTED_PROTOCOL_SHA256 = 'ed1bd7d125f2382772d5e1a5a033db0c8a9c2e571f7611616fe996a34d30c8f7'
+ EXPECTED_EVENT = 'wsp0b80-pocket72-kaggle-private-t4-sixff-v1'
+ 
+ 
+--- prepared_review_v1/release/RELEASE_SPEC.json
++++ prepared_frozen_v1/release/RELEASE_SPEC.json
+@@ -44,7 +44,7 @@
+   "event": "wsp0b80-pocket72-kaggle-private-t4-sixff-v1",
+   "framework_archive": {
+     "bytes": 56501,
+-    "sha256": "f8a01e7120d0c0088bbe1efa418732d024e9cdd002b772f9bb8c9220060746c3"
++    "sha256": "463f6c95b882b6f47a6f737e1ad42cedf661973f19a0f9640ae1bae498b04004"
+   },
+   "framework_files": {
+     "kaggle_child.py": {
+@@ -73,7 +73,7 @@
+     },
+     "kaggle_science_entry.py": {
+       "bytes": 3840,
+-      "sha256": "3569933b342ea807ecf61cda4314608d9028c460f0dbbd9cc8707419892e6c69"
++      "sha256": "014bbe59cd32ea149ab942670a3410a227e02975c180d3ff1c88b67a1945b135"
+     }
+   },
+   "intent": {
+@@ -103,7 +103,7 @@
+       {
+         "bytes": 15205,
+         "name": "SCIENCE_PROTOCOL.json",
+-        "sha256": "6b90c44fce316af2181d47e5f9b6ee96da8e1212e9c973e1173edfdb7e4d6c96"
++        "sha256": "ed1bd7d125f2382772d5e1a5a033db0c8a9c2e571f7611616fe996a34d30c8f7"
+       },
+       {
+         "bytes": 344508,
+@@ -121,17 +121,17 @@
+         "sha256": "4e394fc98e2cce78629ca38f024b403f9fbcf236f5c521167a1dd6861e0ca6a9"
+       }
+     ],
+-    "private_input_manifest_sha256": "a8583d42c8b27f75970bb8e5801a40512ee7d270814eaa16078e325f1cff26b6",
++    "private_input_manifest_sha256": "cd51bc08e21de2afab1f6468c280184d1ecf4ee8b8ceba398a6c7755984905b6",
+     "private_input_total_bytes": 784386,
+     "requested_account": "qiqian",
+     "requested_provider": "kaggle",
+-    "source_sha256": "c81b16ada3c283b3a99f342d0cec8b1393b0d0276d945fe83b5f6f38ed0d6c5a",
++    "source_sha256": "37c0b0d029671f2c8072a21ff279e5f931b86cbb452e15dea3a6a6e2b2536b43",
+     "timeout": 180
+   },
+-  "intent_sha256": "0dfba55ed54f053a78827391b22ba47a35b2905d991b78e236fcf02a766847ed",
++  "intent_sha256": "cd4551902aabbc003ba205bc81c21f57e65844b686ec3dbc99e6f088fa9684e7",
+   "manifest_pin": {
+     "bytes": 1999,
+-    "sha256": "a8583d42c8b27f75970bb8e5801a40512ee7d270814eaa16078e325f1cff26b6"
++    "sha256": "cd51bc08e21de2afab1f6468c280184d1ecf4ee8b8ceba398a6c7755984905b6"
+   },
+   "private_files": [
+     {
+@@ -152,7 +152,7 @@
+     {
+       "bytes": 15205,
+       "name": "SCIENCE_PROTOCOL.json",
+-      "sha256": "6b90c44fce316af2181d47e5f9b6ee96da8e1212e9c973e1173edfdb7e4d6c96"
++      "sha256": "ed1bd7d125f2382772d5e1a5a033db0c8a9c2e571f7611616fe996a34d30c8f7"
+     },
+     {
+       "bytes": 344508,
+@@ -204,13 +204,13 @@
+   },
+   "protocol_pin": {
+     "bytes": 15205,
+-    "sha256": "6b90c44fce316af2181d47e5f9b6ee96da8e1212e9c973e1173edfdb7e4d6c96"
++    "sha256": "ed1bd7d125f2382772d5e1a5a033db0c8a9c2e571f7611616fe996a34d30c8f7"
+   },
+   "requested_account": "qiqian",
+   "requested_provider": "kaggle",
+-  "science_status": "DRAFT_NOT_AUTHORIZED",
++  "science_status": "FROZEN_APPROVED_ONCE",
+   "source_pin": {
+     "bytes": 82150,
+-    "sha256": "c81b16ada3c283b3a99f342d0cec8b1393b0d0276d945fe83b5f6f38ed0d6c5a"
++    "sha256": "37c0b0d029671f2c8072a21ff279e5f931b86cbb452e15dea3a6a6e2b2536b43"
+   }
+ }
+--- prepared_review_v1/release/runtime-files.json
++++ prepared_frozen_v1/release/runtime-files.json
+@@ -1,6 +1,6 @@
+ {
+   "files": {
+-    "RELEASE_SPEC.json": "ba33da061eb6881e9c8e9b8271a5c6dff888b78cae717dbf8a2693849aa7a1ea",
++    "RELEASE_SPEC.json": "36531f0eccf0ccffcef2230b12f007c652bb862d4b5acdaa96da17ec7974f77e",
+     "host_entry.py": "b94d622a50d6c0a89868b3a189dcaa80e52ccd49f9ea0500c836b7bd47c1befe",
+     "kaggle_collection.py": "0be4390dbd9fe40d55e976acc83e249fd44c051820e1dd77c532ca4dc27c4a4f",
+     "kaggle_contract.py": "a5afd74eab84fd279c6aa38c7ad6467ead1952b82d511fa7547dea246c4f7588",
+--- prepared_review_v1/release/bootstrap_fixed.py
++++ prepared_frozen_v1/release/bootstrap_fixed.py
+@@ -13,7 +13,7 @@
+ NEW = HOME / '.hepta-kaggle-adoption-releases/pocket72-kaggle-private-gpu-v1'
+ ENV = HOME / '.hepta-kaggle-adoption-releases/sdk-20261109-v1/venv'
+ OLD_MAP_SHA = '73ca5ecb3f5b640e0cc29762f4bfb901a3c0dd514e8c3be138f4550c670fd558'
+-NEW_MAP_SHA = '4723fa5c4b9ae8557b1129a38b6dd9e22044656cf0ee361e10ff880da6c15cae'
++NEW_MAP_SHA = '4a1aaa6649a1dafe622d18d52d2c95e69d7371a928218115226e8098538943db'
+ EXPECTED_OLD_NAMES = ['colab_private_gpu_protocol.py', 'colab_private_protocol.py', 'colab_private_protocols.py', 'hepta_compute_base.py', 'hepta_compute_private_gpu_entry.py', 'private_gpu_resources.py', 'reservation_retirement.py', 'resource_profiles.py', 'stage_absence_contract.py', 'stage_absence_router.py', 'stage_failure_evidence.py', 'stage_phase_receipts.py']
+ EXPECTED_NEW_NAMES = ['RELEASE_SPEC.json', 'host_entry.py', 'kaggle_collection.py', 'kaggle_contract.py', 'kaggle_io.py', 'kaggle_resources.py', 'kaggle_result.py']
+ 
+--- prepared_review_v1/stage/PRIVATE_INPUT_MANIFEST.json
++++ prepared_frozen_v1/stage/PRIVATE_INPUT_MANIFEST.json
+@@ -22,7 +22,7 @@
+       "bytes": 15205,
+       "name": "SCIENCE_PROTOCOL.json",
+       "path": "/home/qian-qi/wsp0b80-pocket72-kaggle-private-t4-sixff-v1/inputs/SCIENCE_PROTOCOL.json",
+-      "sha256": "6b90c44fce316af2181d47e5f9b6ee96da8e1212e9c973e1173edfdb7e4d6c96"
++      "sha256": "ed1bd7d125f2382772d5e1a5a033db0c8a9c2e571f7611616fe996a34d30c8f7"
+     },
+     {
+       "bytes": 344508,
+--- prepared_review_v1/PLAN_REQUEST_DRAFT.json
++++ prepared_frozen_v1/PLAN_REQUEST_DRAFT.json
+@@ -52,7 +52,7 @@
+       {
+         "bytes": 15205,
+         "name": "SCIENCE_PROTOCOL.json",
+-        "sha256": "6b90c44fce316af2181d47e5f9b6ee96da8e1212e9c973e1173edfdb7e4d6c96"
++        "sha256": "ed1bd7d125f2382772d5e1a5a033db0c8a9c2e571f7611616fe996a34d30c8f7"
+       },
+       {
+         "bytes": 344508,
+@@ -70,13 +70,13 @@
+         "sha256": "4e394fc98e2cce78629ca38f024b403f9fbcf236f5c521167a1dd6861e0ca6a9"
+       }
+     ],
+-    "private_input_manifest_sha256": "a8583d42c8b27f75970bb8e5801a40512ee7d270814eaa16078e325f1cff26b6",
++    "private_input_manifest_sha256": "cd51bc08e21de2afab1f6468c280184d1ecf4ee8b8ceba398a6c7755984905b6",
+     "private_input_total_bytes": 784386,
+     "requested_account": "qiqian",
+     "requested_provider": "kaggle",
+-    "source_sha256": "c81b16ada3c283b3a99f342d0cec8b1393b0d0276d945fe83b5f6f38ed0d6c5a",
++    "source_sha256": "37c0b0d029671f2c8072a21ff279e5f931b86cbb452e15dea3a6a6e2b2536b43",
+     "timeout": 180
+   },
+-  "expected_intent_sha256": "0dfba55ed54f053a78827391b22ba47a35b2905d991b78e236fcf02a766847ed",
++  "expected_intent_sha256": "cd4551902aabbc003ba205bc81c21f57e65844b686ec3dbc99e6f088fa9684e7",
+   "source_only_not_dispatched": true
+ }
+--- prepared_review_v1/install_bundle/INSTALL_PLAN_DRAFT.json
++++ prepared_frozen_v1/install_bundle/INSTALL_PLAN_DRAFT.json
+@@ -3,12 +3,12 @@
+     {
+       "bytes": 7535,
+       "path": "/home/qian-qi/.hepta-kaggle-adoption-releases/pocket72-kaggle-private-gpu-v1/RELEASE_SPEC.json",
+-      "sha256": "ba33da061eb6881e9c8e9b8271a5c6dff888b78cae717dbf8a2693849aa7a1ea"
++      "sha256": "36531f0eccf0ccffcef2230b12f007c652bb862d4b5acdaa96da17ec7974f77e"
+     },
+     {
+       "bytes": 4540,
+       "path": "/home/qian-qi/.hepta-kaggle-adoption-releases/pocket72-kaggle-private-gpu-v1/bootstrap_fixed.py",
+-      "sha256": "a4d5bfa57297cafac333734f5988dddc27a718dc9dc716f74a06012817d28abd"
++      "sha256": "f24a4f43ce6fdea90fb4b3872b6c66bfcbd2d96063a0f71d78b518690a4bd758"
+     },
+     {
+       "bytes": 7513,
+@@ -43,17 +43,17 @@
+     {
+       "bytes": 721,
+       "path": "/home/qian-qi/.hepta-kaggle-adoption-releases/pocket72-kaggle-private-gpu-v1/runtime-files.json",
+-      "sha256": "4723fa5c4b9ae8557b1129a38b6dd9e22044656cf0ee361e10ff880da6c15cae"
++      "sha256": "4a1aaa6649a1dafe622d18d52d2c95e69d7371a928218115226e8098538943db"
+     },
+     {
+       "bytes": 1999,
+       "path": "/home/qian-qi/wsp0b80-pocket72-kaggle-private-t4-sixff-v1/PRIVATE_INPUT_MANIFEST.json",
+-      "sha256": "a8583d42c8b27f75970bb8e5801a40512ee7d270814eaa16078e325f1cff26b6"
++      "sha256": "cd51bc08e21de2afab1f6468c280184d1ecf4ee8b8ceba398a6c7755984905b6"
+     },
+     {
+       "bytes": 82150,
+       "path": "/home/qian-qi/wsp0b80-pocket72-kaggle-private-t4-sixff-v1/kaggle_task.py",
+-      "sha256": "c81b16ada3c283b3a99f342d0cec8b1393b0d0276d945fe83b5f6f38ed0d6c5a"
++      "sha256": "37c0b0d029671f2c8072a21ff279e5f931b86cbb452e15dea3a6a6e2b2536b43"
+     },
+     {
+       "bytes": 1416,
+@@ -73,7 +73,7 @@
+     {
+       "bytes": 15205,
+       "path": "/home/qian-qi/wsp0b80-pocket72-kaggle-private-t4-sixff-v1/inputs/SCIENCE_PROTOCOL.json",
+-      "sha256": "6b90c44fce316af2181d47e5f9b6ee96da8e1212e9c973e1173edfdb7e4d6c96"
++      "sha256": "ed1bd7d125f2382772d5e1a5a033db0c8a9c2e571f7611616fe996a34d30c8f7"
+     },
+     {
+       "bytes": 344508,
+@@ -167,7 +167,7 @@
+   "partial_install_resume": false,
+   "prepared_index": {
+     "bytes": 5056,
+-    "sha256": "a3b095510aa092cde7f2cb3ea2ecb241039f53f092f5187a56c7486e54ec343f"
++    "sha256": "a9a7a53caced437631749471006cbc805965b1a0e91c0af04c7734b6ec3a8307"
+   },
+   "provider_auth_GPU_model_calls": 0,
+   "receipt_directory": "/home/qian-qi/wsp0b80-pocket72-kaggle-release-install-v1",

@@ -1,0 +1,129 @@
+{
+  "dyadic_peer_note": {
+    "bytes": 4920,
+    "path": "/workspace/scratch/0b80cd98f64f/hepta_neuron_peer_review/DYADIC_CONTRACT_STATIC_REVIEW_ZH.md",
+    "sha256": "d16fa7e0ef11bcdaa1feae91741b946341435ed73ea14fa24d5b38a98c915249"
+  },
+  "events": {
+    "fixed_c_dyadic_contract": {
+      "all_14_original_expected_outcomes_match": true,
+      "combined_output_only_no_invented_separate_stderr": true,
+      "event": "wsp0b80-dyadic-14-fixtures-once-v1",
+      "input_files_verified": [
+        "FIXTURES.json",
+        "MATHEMATICS_ZH.md",
+        "check_fixtures_once.py",
+        "dyadic_threshold.py"
+      ],
+      "maxrss_kib_before_result": 11520,
+      "original_outer_request_file_available": false,
+      "outer_exit_code": 0,
+      "post_fsync_stdout": {
+        "counts": {
+          "DP": 0,
+          "grid_points_checked": 247,
+          "model_forward": 0,
+          "native_hia": 0,
+          "new_real_worlds": 0,
+          "optimizer_iterations": 0,
+          "random_draws": 0,
+          "selector_calls": 14,
+          "three_atom_tail_evaluations": 98,
+          "word_comparisons": 158
+        },
+        "output_bytes": 7493,
+        "post_fsync_cpu_seconds": 0.057689807,
+        "post_fsync_wall_seconds": 0.018435939000482904,
+        "status": "PASS_SYNTHETIC_ONLY"
+      },
+      "protocol": {
+        "bytes": 3314,
+        "sha256": "d94501c1ab85edf51f4a029c4fef6548861db59599c00488c3b8c5279a7ada4d"
+      },
+      "result_counts": {
+        "DP": 0,
+        "grid_points_checked": 247,
+        "model_forward": 0,
+        "native_hia": 0,
+        "new_real_worlds": 0,
+        "optimizer_iterations": 0,
+        "random_draws": 0,
+        "selector_calls": 14,
+        "three_atom_tail_evaluations": 98,
+        "word_comparisons": 158
+      },
+      "result_sha256": "96f437e59e0397b2a7a3361b72de7f7221df6a597ae446d7b5afff7cdf20885e",
+      "saved_expected_status_counts": {
+        "GRID_INFEASIBLE": 4,
+        "QUALIFIED_DYADIC": 8,
+        "REFERENCE_REJECTED": 2
+      },
+      "source_pin_and_result_binding_equal": true,
+      "tool_wall_time_seconds": 0.011969549
+    },
+    "fixed_c_robust_law": {
+      "combined_output_only_no_invented_separate_stderr": true,
+      "event": "wsp0b80-fixed-c-robust-law-synthetic-once-v1",
+      "fixed_axes_complete_and_in_order": true,
+      "input_files_verified": [
+        "FIXTURES.json",
+        "MATHEMATICS_ZH.md",
+        "robust_checks.py",
+        "run_once.sh"
+      ],
+      "maxrss_kib_before_result": 11648,
+      "original_outer_request_file_available": true,
+      "outer_exit_code": 0,
+      "post_fsync_stdout": {
+        "counts": {
+          "Actor": 0,
+          "DP": 0,
+          "LP": 0,
+          "TV_distribution_pairs": 225,
+          "actual_worlds_read": 0,
+          "hinge_reference_calls": 1795,
+          "lower_law_comparisons": 243,
+          "mixture_laws": 7,
+          "pointwise_hinge_comparisons": 1350,
+          "provider_calls": 0,
+          "random_draws": 0,
+          "rounding_pairs": 243,
+          "tail_fill_calls": 1795,
+          "weak_dominance_pairs": 81
+        },
+        "post_fsync_cpu_seconds": 0.345764616,
+        "post_fsync_wall_seconds": 0.29650888700052747,
+        "status": "PASS_SYNTHETIC_ONLY",
+        "written_file_bytes": 15599
+      },
+      "protocol": {
+        "bytes": 3227,
+        "sha256": "b2279b66a194d93ad17334f7561cf229d59fe01e850c9bc7c7a694b7b221b178"
+      },
+      "recomputed_tails": 0,
+      "result_counts": {
+        "Actor": 0,
+        "DP": 0,
+        "LP": 0,
+        "TV_distribution_pairs": 225,
+        "actual_worlds_read": 0,
+        "hinge_reference_calls": 1795,
+        "lower_law_comparisons": 243,
+        "mixture_laws": 7,
+        "pointwise_hinge_comparisons": 1350,
+        "provider_calls": 0,
+        "random_draws": 0,
+        "rounding_pairs": 243,
+        "tail_fill_calls": 1795,
+        "weak_dominance_pairs": 81
+      },
+      "result_sha256": "05efdd071583e7765c8dc13a8105b7804724bea0ee30c6e34f33bdf8555abf31",
+      "source_pin_and_result_binding_equal": true,
+      "tail_trace_sha256": "d9b8cab1473fd742a25ad4748bd43b53147cd63058bab23177ef843869ac54dd",
+      "tool_wall_time_seconds": 0.462474163
+    }
+  },
+  "qualification_reexecution": false,
+  "schema": "wsp.dyadic-robust.saved-byte-verification.v1",
+  "target_module_imports": 0
+}

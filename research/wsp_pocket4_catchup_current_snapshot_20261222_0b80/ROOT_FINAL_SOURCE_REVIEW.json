@@ -1,0 +1,32 @@
+{
+  "schema": "wsp.root.catchup-resource-continuation-review.v2",
+  "source_bytes": 32994,
+  "source_sha256": "eace95d6f03c46c6a0155c140fc82dbe2655758030ccf801cae65ac38e69133c",
+  "draft_protocol_bytes": 7575,
+  "draft_protocol_sha256": "154e38703be355b4515fac9b9c2c5a017e5a6d2442a1d0c29fd37b5d5ff459bb",
+  "reviewed_complete_v1_source": true,
+  "reviewed_complete_final_v1_to_v2_diff": true,
+  "independent_AST_changed_functions": [
+    "check_time",
+    "open_input",
+    "source_chunks",
+    "main"
+  ],
+  "all_review_index_file_identities_verified": true,
+  "source_logic_and_privacy_unchanged": true,
+  "authorized": true,
+  "event": "wsp0b80-pocket4-current-catchup-predicates-once-v2",
+  "reason": "Observed 53,092,563B journal exceeded earlier diagnostic read capacity before any journal record; independent bounded current-snapshot inspection preserves that failure.",
+  "scope": "same four authorized paths; current before/after full stat; three old full hashes; exact journal size; prior stat comparison only; current journal hash cannot backdate old event",
+  "prohibited": [
+    "original Replay/Init",
+    "broker or quote",
+    "service mutation",
+    "ledger/baseline modification",
+    "raw financial values export",
+    "model or training"
+  ],
+  "resource_policy": "CPU40/41, acceptance39; wall180/alarm190/H210; 64MiB physical and decoded; 25%quota/nice19; prior finite row/output/memory caps retained",
+  "allow_mechanical_freeze_only": true,
+  "automatic_retry": false
+}

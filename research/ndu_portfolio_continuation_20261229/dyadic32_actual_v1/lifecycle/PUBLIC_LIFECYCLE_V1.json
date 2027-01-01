@@ -1,0 +1,211 @@
+{
+  "schema": "hepta.dyadic32.safe-lifecycle-projection.v1",
+  "scope": "Selected original fields; full private controller receipt remains retained and authoritative",
+  "request_id": "ndu-dyadic32-ca8ebade3ce1-v1",
+  "provider": "colab",
+  "account": "qiqian",
+  "state": "COLLECTED",
+  "intent": {
+    "accelerator": "cpu",
+    "artifacts": [
+      "DYADIC32_DELIVERY.json",
+      "DYADIC32_EVIDENCE_00.zip",
+      "DYADIC32_EVIDENCE_01.zip"
+    ],
+    "colab_resource_contract": {
+      "limits": {
+        "max_artifact_bytes": 33554432,
+        "max_output_bytes": 8388608,
+        "max_wall_seconds": 600,
+        "max_work_file_bytes": 1073741824
+      },
+      "name": "public-ml-600s-work1g-art32m-v1",
+      "schema": "hepta-colab-resource-v2",
+      "sha256": "ae67f2071ef73784efbfd9ffdff3e5a8c36cdbcda4095247412ae3c14525d1cc"
+    },
+    "colab_resource_profile": "public-ml-600s-work1g-art32m-v1",
+    "kaggle_internet": false,
+    "kaggle_private": true,
+    "requested_account": "qiqian",
+    "requested_provider": "colab",
+    "source_sha256": "ea1bc4594e3a3f2353b0d0b71fccf11687943da94c89160f3e9217c75346fd6c",
+    "timeout": 300
+  },
+  "digest": "e0185c7e8b304f7a0c55f23173bdcd1664907d850ba5581931b2d6c26b4b973c",
+  "original_failed_execute": {
+    "job_id": "1a2cadf2a68-13a23-2224",
+    "state": "failed",
+    "exit_code": 2,
+    "error_code": "BOOTSTRAP_OPERATION_FAILED",
+    "science_started": false
+  },
+  "authorized_recovery": {
+    "job_id": "1a2caea4988-13a23-22a9",
+    "state": "succeeded",
+    "exit_code": 0,
+    "record_blob": "0bac51fc7739eb290f58faf8703711eb164607a9",
+    "fresh_gate_blob": "ac3a8d7ca9aaf335cf62d67665d4661c90dd3cfc"
+  },
+  "collect": {
+    "job_id": "1a2caec46ac-13a23-22ce",
+    "state": "succeeded",
+    "exit_code": 0
+  },
+  "effects": {
+    "allocate": {
+      "at": "2026-12-31T07:04:46.013229+00:00",
+      "status": "confirmed"
+    },
+    "bind": {
+      "at": "2026-12-31T07:04:57.793096+00:00",
+      "status": "confirmed"
+    },
+    "release": {
+      "at": "2026-12-31T07:06:59.293800+00:00",
+      "status": "confirmed"
+    },
+    "run": {
+      "at": "2026-12-31T07:05:13.193107+00:00",
+      "status": "confirmed"
+    },
+    "submit_local": {
+      "at": "2026-12-31T07:05:11.934987+00:00",
+      "status": "confirmed"
+    }
+  },
+  "release": {
+    "phase": "released",
+    "owned_runtime": true
+  },
+  "provider_terminal_state": "succeeded",
+  "submit_attempts": 1,
+  "events": [
+    {
+      "at": "2026-12-31T06:52:08.796695+00:00",
+      "event": "planned"
+    },
+    {
+      "at": "2026-12-31T06:52:33.339552+00:00",
+      "event": "execution_claimed"
+    },
+    {
+      "at": "2026-12-31T06:52:55.270121+00:00",
+      "error_code": "BOOTSTRAP_OPERATION_FAILED",
+      "event": "pre_effect_preparation_failed"
+    },
+    {
+      "at": "2026-12-31T07:04:42.204875+00:00",
+      "event": "execution_claimed"
+    },
+    {
+      "at": "2026-12-31T07:04:46.013259+00:00",
+      "event": "effect_intent_persisted"
+    },
+    {
+      "at": "2026-12-31T07:04:57.786796+00:00",
+      "event": "effect_response_received"
+    },
+    {
+      "at": "2026-12-31T07:04:57.793127+00:00",
+      "event": "effect_intent_persisted"
+    },
+    {
+      "at": "2026-12-31T07:05:11.929059+00:00",
+      "event": "effect_response_received"
+    },
+    {
+      "at": "2026-12-31T07:05:11.935021+00:00",
+      "event": "effect_intent_persisted"
+    },
+    {
+      "at": "2026-12-31T07:05:13.182890+00:00",
+      "event": "effect_response_received"
+    },
+    {
+      "at": "2026-12-31T07:05:13.189882+00:00",
+      "event": "adapter_job_bound"
+    },
+    {
+      "at": "2026-12-31T07:05:13.193130+00:00",
+      "event": "effect_intent_persisted"
+    },
+    {
+      "at": "2026-12-31T07:05:41.398754+00:00",
+      "event": "effect_response_received"
+    },
+    {
+      "at": "2026-12-31T07:05:47.209585+00:00",
+      "event": "observed_original_binding"
+    },
+    {
+      "at": "2026-12-31T07:06:53.677536+00:00",
+      "event": "observed_original_binding"
+    },
+    {
+      "at": "2026-12-31T07:06:59.288092+00:00",
+      "event": "artifacts_verified_and_retained"
+    },
+    {
+      "at": "2026-12-31T07:06:59.293821+00:00",
+      "event": "effect_intent_persisted"
+    },
+    {
+      "at": "2026-12-31T07:07:11.907994+00:00",
+      "event": "effect_response_received"
+    },
+    {
+      "at": "2026-12-31T07:07:11.914165+00:00",
+      "event": "complete_and_resources_reconciled"
+    }
+  ],
+  "outputs": {
+    "files": [
+      {
+        "name": "DYADIC32_DELIVERY.json",
+        "bytes": 31591,
+        "sha256": "a9d941fcafff8da6ce5fdef5fe0e8a852c7fb5076d9d71e5c3902662221c0d51"
+      },
+      {
+        "name": "DYADIC32_EVIDENCE_00.zip",
+        "bytes": 4373262,
+        "sha256": "659ef969b4337dad1af8840836d3c246abcf2b1f84657af7de84eab3f38d7556"
+      },
+      {
+        "name": "DYADIC32_EVIDENCE_01.zip",
+        "bytes": 22,
+        "sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
+      }
+    ],
+    "logs": {
+      "stderr": {
+        "bytes": 0,
+        "complete": true,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 1073,
+        "complete": true,
+        "sha256": "3e6d1b12b38aeaf30dc0ae10ef7ad444658c15adc3298903457ea043f41772ff"
+      }
+    },
+    "missing_expected_artifacts": []
+  },
+  "raw_controller_stdout": {
+    "bytes": 12044,
+    "sha256": "fc42cd10eb8002b310f49b4960aee4fd53cd3a36afc9a8043c5b89e7e4e4b19a",
+    "local_path": "/workspace/scratch/ca8ebade3ce1/runtime_compute/dyadic32_collected_after_recovery_v1/private_control/COLLECT.stdout.log",
+    "library_file_id": "libfile_fde3_f-22491a7256f4819182c8bf3eb8531ba0_8da960a3c0b48191a74898256d846263",
+    "library_member": "private_control/COLLECT.stdout.log"
+  },
+  "readback": {
+    "job_id": "1a2caef1b35-13a23-22ff",
+    "state": "succeeded",
+    "exit_code": 0,
+    "checks": 965,
+    "members": 199,
+    "member_bytes": 4337452,
+    "report_blob": "8231d97862a2558c7fedd8688d609b9fc5d55934"
+  },
+  "aggregate_memory_verified": false,
+  "scientific_semantic_acceptance": "ROOT_PENDING"
+}

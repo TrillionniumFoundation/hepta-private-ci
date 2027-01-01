@@ -1,0 +1,76 @@
+--- engineering_full_prerun/experiment.py
++++ frozen_final/experiment.py
+@@ -39,6 +39,11 @@
+ METHODS = ("oracle_joint", "empirical_joint", "marginal_product", "risk_neutral")
+ ATOM_SUMS = (-1.0, 0.0, 0.0, 1.0)
+ Z95 = 1.959963984540054
++SCIENTIFIC_OUTPUTS = (
++    "config.json", "seeds.json", "training_counts.csv.gz", "context_metrics.json",
++    "root_distributions.json", "root_distributions.json.gz", "results_summary.json",
++    "numerical_validation.json", "run_manifest.json", "experiment_bundle.zip",
++)
+ 
+ 
+ def stable_logsumexp(log_terms):
+@@ -274,9 +279,9 @@
+         + "\n"
+     ).encode("utf-8")
+     if path.suffix == ".gz":
+-        path.write_bytes(gzip.compress(serialized, mtime=0))
+-    else:
+-        path.write_bytes(serialized)
++        serialized = gzip.compress(serialized, mtime=0)
++    with path.open("xb") as output:
++        output.write(serialized)
+ 
+ 
+ def run_experiment(output_directory, smoke=False):
+@@ -284,6 +289,16 @@
+     wall_start = time.perf_counter()
+     cpu_start = time.process_time()
+     output_directory.mkdir(parents=True, exist_ok=True)
++    existing_outputs = [
++        name for name in SCIENTIFIC_OUTPUTS
++        if (output_directory / name).exists() or (output_directory / name).is_symlink()
++    ]
++    if existing_outputs:
++        raise FileExistsError("refusing to overwrite scientific outputs: " + ", ".join(existing_outputs))
++    source_bytes = Path(__file__).read_bytes()
++    source_copy = output_directory / "experiment.py"
++    if source_copy.exists() and source_copy.read_bytes() != source_bytes:
++        raise FileExistsError("existing experiment.py differs from the executed source")
+     config = dict(CONFIG)
+     if smoke:
+         config["replications"] = 2
+@@ -321,7 +336,7 @@
+     root_distributions = {}
+     context_records = []
+     training_counts_path = output_directory / "training_counts.csv.gz"
+-    with training_counts_path.open("wb") as raw_counts:
++    with training_counts_path.open("xb") as raw_counts:
+         with gzip.GzipFile(fileobj=raw_counts, mode="wb", mtime=0) as compressed_counts:
+             with io.TextIOWrapper(compressed_counts, encoding="utf-8", newline="") as counts_stream:
+                 counts_writer = csv.writer(counts_stream, lineterminator="\n")
+@@ -462,10 +477,9 @@
+         "mc_uncertainty": "independent training-stream repetitions; exact analytic evaluation has no evaluation Monte Carlo error",
+         "results_by_sample_size": summaries,
+     }
+-    source_bytes = Path(__file__).read_bytes()
+-    source_copy = output_directory / "experiment.py"
+-    if source_copy.resolve() != Path(__file__).resolve():
+-        source_copy.write_bytes(source_bytes)
++    if not source_copy.exists():
++        with source_copy.open("xb") as output:
++            output.write(source_bytes)
+     write_json(output_directory / "config.json", config)
+     write_json(output_directory / "seeds.json", seed_schedule)
+     write_json(output_directory / "numerical_validation.json", validation)
+@@ -495,7 +509,7 @@
+         "files": file_receipts,
+     }
+     write_json(output_directory / "run_manifest.json", manifest)
+-    with zipfile.ZipFile(output_directory / "experiment_bundle.zip", "w", zipfile.ZIP_DEFLATED) as bundle:
++    with zipfile.ZipFile(output_directory / "experiment_bundle.zip", "x", zipfile.ZIP_DEFLATED) as bundle:
+         for name in [*artifact_names, "run_manifest.json"]:
+             bundle.write(output_directory / name, arcname=name)
+     print(json.dumps({

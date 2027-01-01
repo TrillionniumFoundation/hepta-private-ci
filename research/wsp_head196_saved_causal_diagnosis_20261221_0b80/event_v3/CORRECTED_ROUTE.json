@@ -1,0 +1,60 @@
+{
+  "schema": "head196-saved-causal-route-v3",
+  "protocol_sha256": "a873752500e948d3cda7a41556ce746d19787616a1fce7177b65f967c6ab1eae",
+  "formal_discovery": {
+    "job_id": "1a29b1584d4-d253-6a0d",
+    "colab_stdout_sha256": "c126a05abd984db93e862f706e61e053886ac5463477d2b98a9b5b4710dbce28",
+    "kaggle_stdout_sha256": "1fcd32a8477b874f7dbeca0fda406b1b26411cbe3e836fedc57151e5cedc334c",
+    "colab_cpu_ready_accounts": 3,
+    "active_count_each": 0,
+    "kaggle_blocker": "HTTP_ERROR"
+  },
+  "private_profile": {
+    "source_sha256": "c0b0e80b5441697b507425872ba8c7ca3fc1e0751b1f682f13ffc44458a38aae",
+    "file_bytes": 4194304,
+    "total_bytes": 8388608,
+    "cpu_soft": 45,
+    "cpu_hard": 46,
+    "wall": 60
+  },
+  "frozen_payload": {
+    "archive_bytes": 152472944,
+    "manifest_bytes": 6128785
+  },
+  "reason": "Frozen complete archive and manifest exceed formal Colab private-input limits; fixed diagnosis resource budget also differs. No profile expansion or data splitting.",
+  "chosen": "rog isolated CPU",
+  "new_cloud_plan_or_execute": 0,
+  "old_UNKNOWN_untouched": true,
+  "launch": {
+    "host": "rog",
+    "executable": "/usr/bin/python3",
+    "args": [
+      "-B",
+      "/home/qian-qi/wsp0b80-head196-saved-diagnosis-preparation-v3/diagnose.py",
+      "--protocol",
+      "/home/qian-qi/wsp0b80-head196-saved-diagnosis-preparation-v3/PROTOCOL_V3_DRAFT.json",
+      "--protocol-sha256",
+      "a873752500e948d3cda7a41556ce746d19787616a1fce7177b65f967c6ab1eae",
+      "--archive",
+      "/home/qian-qi/wsp0b80-ownc-head196-completed-archive-20261221/Hepta_OwnC_Head196_Complete_Comparison_20261221_0b80.private.zip",
+      "--output",
+      "/home/qian-qi/wsp0b80-head196-saved-causal-diagnosis-v3/output",
+      "--execute-reviewed-once"
+    ],
+    "cwd": "/home/qian-qi/wsp0b80-head196-saved-diagnosis-preparation-v3",
+    "idempotency_key": "wsp0b80-head196-saved-causal-diagnosis-reviewed-once-v3",
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 536870912,
+    "nice": 15,
+    "timeout_seconds": 400
+  },
+  "status": "PREPARED_ONLY_AWAITING_ROOT_REVIEW_AFTER_STRUCTURE_QUALIFICATION",
+  "prior_failed_job": "1a29b2c666b-d253-6b2f",
+  "io_qualification_job": "1a29b2782c5-d253-6aeb",
+  "io_qualification_protocol_sha256": "6a562b13df5e69a3f0145754b14325b0668ae9c868d40e8c2c70482d9a542dc6",
+  "structure_qualification_job": "1a29b311f54-d253-6b7d",
+  "structure_qualification_result": {
+    "bytes": 16852,
+    "sha256": "f6c362bb73eb74502a42b875a976633b26c8496fd3d9e647e5f8e750d8d8dc4f"
+  }
+}

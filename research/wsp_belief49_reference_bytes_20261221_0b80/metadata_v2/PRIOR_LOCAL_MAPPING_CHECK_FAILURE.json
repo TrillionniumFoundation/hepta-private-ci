@@ -1,0 +1,10 @@
+{
+  "kind": "local read-only byte-mapping check failure",
+  "exec_chunk": "aebfb1",
+  "exit_code": 1,
+  "artifact_changed": false,
+  "reason": "Checker incorrectly treated tensor_data_relative_byte_offset as relative to named tensor instead of whole safetensors data blob. Original bias word field includes1536-byte W2 prefix.",
+  "old_predicate": "tensor_data_relative_byte_offset == 8*tensor_index",
+  "correct_predicate": "tensor_data_relative_byte_offset == header[tensor].data_offsets[0] + 8*tensor_index",
+  "model_DP_projection_calls": 0
+}

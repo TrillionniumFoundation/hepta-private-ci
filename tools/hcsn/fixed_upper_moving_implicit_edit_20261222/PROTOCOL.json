@@ -1,0 +1,89 @@
+{
+  "schema": "hepta.hcsn.fixed-H.moving-implicit-edit.protocol.v1",
+  "purpose": "known-next-margin/Risk local realization by joint affine drive/logit ridge, with full residual and state-drift budgets",
+  "frozen_dependencies": {
+    "fixed_upper_cost_20261222/fixed_upper.py": "7c8abb00d3866557b075c53c71d35490f0c39e2d1873ba71246d4d9b87749cb3",
+    "fixed_upper_moving_phase_20261222/moving.py": "c172b95e96346827f44881cec76cf5843fe1cc38fc8da1c8f68525ead60fe095",
+    "fixed_upper_geometry_20261222/geometry.py": "46afc39c9df1dd9afd03673ecd23e8f1c6589ea806e4a402f4b05a60dc68a682"
+  },
+  "model": "MovingImplicit default configuration; endpoint b and backward Euler x/v; no RK4 replacement claim",
+  "anchors": 16,
+  "features": "sin(.37*i), cos(.21*i), ((i%5)-2)/2; i=0,...,15; append one",
+  "old_state": "b=lo+span*(.2+.6*i/15), x=b+.18+.05*sin(.31*i), v=.03*cos(.29*i)",
+  "prior": [
+    [
+      0.05,
+      -0.03
+    ],
+    [
+      -0.04,
+      0.02
+    ],
+    [
+      0.03,
+      0.04
+    ],
+    [
+      1.1,
+      -0.1
+    ]
+  ],
+  "teacher_delta": [
+    [
+      0.08,
+      0.15
+    ],
+    [
+      -0.06,
+      -0.12
+    ],
+    [
+      0.04,
+      0.07
+    ],
+    [
+      0.05,
+      0.2
+    ]
+  ],
+  "ridge_strength": 0.0001,
+  "derivative": {
+    "width": 0.000001,
+    "output": "three post states and four observations",
+    "inputs": "old x,v,b and held u,target",
+    "cases": [
+      "interior",
+      "lower_contact",
+      "upper_contact"
+    ],
+    "contact_scheme": "retain raw central plus both one-sided three-point formulas",
+    "scaled_gate": 0.000002
+  },
+  "old_state_drift": [
+    0.02,
+    -0.015,
+    0.025
+  ],
+  "feature_drift": [
+    0.03,
+    -0.04,
+    0.02
+  ],
+  "contradictory_raw_controls": [
+    [
+      1,
+      -0.6
+    ],
+    [
+      1.8,
+      0.7
+    ]
+  ],
+  "high_precision_budget_digits": [
+    80,
+    160
+  ],
+  "numeric_comparison_slack": 2e-12,
+  "editing_guard": "reject MovingImplicit.step/pullback and cost solve during prepare/ridge; geometry Risk-coordinate decoding remains permitted",
+  "scope": "synthetic qualification only; known internal targets; no labels, dataset fitting, temporal credit discovery or speed claim"
+}

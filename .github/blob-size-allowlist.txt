@@ -1,0 +1,39 @@
+# Paths are matched exactly, relative to the repository root.
+# Keep this list short and limited to intentional large checked-in assets.
+
+.github/codex-cli-splash.png
+MODULE.bazel.lock
+codex-rs/app-server-protocol/schema/json/codex_app_server_protocol.schemas.json
+codex-rs/app-server-protocol/schema/json/codex_app_server_protocol.v2.schemas.json
+codex-rs/tui/tests/fixtures/oss-story.jsonl
+codex-rs/tui_app_server/tests/fixtures/oss-story.jsonl
+codex-rs/tui/src/app.rs
+
+# Immutable original CI artifact, required to retain the selected native ELF.
+# SHA256 1f71716ad17bcb2aa1357fde7466d8c96421e5ce011d05fd183a8432dee1f649
+qualification/dense-calibrated-router-results-20261201/ci-development-46567461580-1.zip
+
+# Complete one-attempt final evidence, including every retained prediction.
+# SHA256 87ca4efaa71e1285c924369deea242a02640d13158a6e7f162374f5859e5ac8d
+qualification/dense-calibrated-router-results-20261201/calibrated-final-e6dac557-20261201-fadf.tar.gz
+
+# Immutable original Cell Circuit experiment archives, retained for replay provenance.
+# SHA256 4019ca48c29f74b0dd4bb092ad349d56b402244b9a457816b25ae7b5a0b79f24
+qualification/cell_circuit_route_20261208/native/NATIVE_CIRCUIT_EVIDENCE_V1.tar.xz
+# SHA256 5a11a7adb965efaa9478e6569d61d288cd2cc4c0e60118d505f5bb7539a49dac
+qualification/cell_circuit_route_20261208/native/SEMANTIC_ROUTER_DEVELOPMENT_V1.tar.xz
+
+# Intentional immutable HCSN original evidence: all outputs and failed attempts.
+# Exact-path exceptions preserve the existing 512000-byte default policy.
+# SHA256 25d414b09849be93d70095cdbd250622b50f226ab75549aa85e15f999f87e880
+research/hcsn_continuation_20261228/editing/results/pocket4_v1/evidence_0p1b.zip
+# SHA256 84c20874f3d5653c70f7853fa0aac26230bc440e712f89d661475f35dcc4a667
+research/hcsn_continuation_20261228/inventory/INVENTORY_EVIDENCE.tar.gz
+# SHA256 8d6b52e5e98c31cf509ec82444fe026e745a0c231b4d27da6fca65fd1c6cd454
+research/hcsn_continuation_20261228/runtime/native_retention/NATIVE_PUBLIC_EVIDENCE.zip
+# SHA256 a3a6e70328560cb6041b400acdf85a62c531dca01319504e6b0a323de1d812f5
+research/hcsn_continuation_20261228/runtime/rocm_scan/outputs.npz
+# SHA256 d0f3fe24eb1f787649e5628711a93481f121df19292609361a1d47346adbdb72
+research/hcsn_continuation_20261228/scan/results/local_v1/outputs.npz
+# SHA256 d319c2f43e7e26a04a8303a039c80db779485aefc225f4cf1a3b811cc365ca71
+research/hcsn_continuation_20261228/editing/native_bridge/ROG_ORIGINALS.zip

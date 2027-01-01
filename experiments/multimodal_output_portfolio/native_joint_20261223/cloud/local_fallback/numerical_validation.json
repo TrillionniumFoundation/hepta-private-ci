@@ -1,0 +1,130 @@
+{
+  "passed": true,
+  "decimal_precision": 100,
+  "logsumexp_cases": [
+    {
+      "case": "equal_zero",
+      "observed": 0.6931471805599453,
+      "decimal_reference": "0.6931471805599453094172321214581765680755001343602552541206800094933936219696947156058633269964186875",
+      "absolute_error": "2.31904681384629961549485546387547865041206800094933936219696947156058633269964186875E-17",
+      "tolerance": 2e-14,
+      "passed": true
+    },
+    {
+      "case": "large_positive",
+      "observed": 1001.4076059644444,
+      "decimal_reference": "1001.407605964444380304482919904545070451472947108306194074728513802535306829905036584361095230733332",
+      "absolute_error": "4.8232325198319598911482120802891693805925271486197464693170094963415638904769266668E-14",
+      "tolerance": 4.547473508864641e-13,
+      "passed": true
+    },
+    {
+      "case": "large_negative",
+      "observed": -999.5923940355556,
+      "decimal_reference": "-999.5923940355556196955170800954549295485270528916938059252714861974646931700949634156389047692666676",
+      "absolute_error": "4.82323251983195989114821208028916938059252714861974646931700949634156389047692666676E-14",
+      "tolerance": 4.547473508864641e-13,
+      "passed": true
+    },
+    {
+      "case": "million_scale",
+      "observed": 1000000.3132616875,
+      "decimal_reference": "1000000.313261687518222834048995494967855641915280085670348374719063514837194901509187220936200406277",
+      "absolute_error": "4.531239094009876125894358084719914329651625280936485162805098490812779063799593723E-12",
+      "tolerance": 4.656612873077393e-10,
+      "passed": true
+    },
+    {
+      "case": "small_tail_preserved",
+      "observed": 4.248354255291589e-18,
+      "decimal_reference": "4.248354255291588986304977843631582181877750679822974542205451375458783923974602881202663527631586578E-18",
+      "absolute_error": "1.15350451087230661882220208783405361305835747775610348663619130316505397902631586578E-34",
+      "tolerance": 2e-14,
+      "passed": true
+    },
+    {
+      "case": "underflow_tail",
+      "observed": 0.0,
+      "decimal_reference": "0",
+      "absolute_error": "0",
+      "tolerance": 2e-14,
+      "passed": true
+    },
+    {
+      "case": "nearly_equal",
+      "observed": 1.0986122886681098,
+      "decimal_reference": "1.098612288668109691395245570255859037980810482254474511033962906738818661642615276522850043068426788",
+      "absolute_error": "9.0712972016681967088833078067550212988966037093261181338357384723477149956931573212E-17",
+      "tolerance": 2e-14,
+      "passed": true
+    },
+    {
+      "case": "tiny_mass",
+      "observed": -690.7755278982137,
+      "decimal_reference": "-690.7755278982136815102421678602695465087890625",
+      "absolute_error": "0E-43",
+      "tolerance": 4.547473508864641e-13,
+      "passed": true
+    },
+    {
+      "case": "zero_mass",
+      "observed": -3.0,
+      "decimal_reference": "-3",
+      "absolute_error": "0",
+      "tolerance": 2e-14,
+      "passed": true
+    }
+  ],
+  "maximum_true_ce_decimal_error": 1.0441807951694502e-16,
+  "gradient_cases": 512,
+  "maximum_gradient_error": 2.6211895501337956e-11,
+  "maximum_lipschitz_excess": 0.0,
+  "maximum_translation_error": 1.1368683772161603e-13,
+  "pairing_examples": [
+    {
+      "counts": [
+        16,
+        0,
+        0,
+        16
+      ],
+      "decisions_and_scores": {
+        "empirical_joint": [
+          false,
+          -0.4337808304830272
+        ],
+        "marginal_product": [
+          false,
+          -0.24022901391655516
+        ],
+        "risk_neutral": [
+          true,
+          0.0
+        ]
+      }
+    },
+    {
+      "counts": [
+        0,
+        16,
+        16,
+        0
+      ],
+      "decisions_and_scores": {
+        "empirical_joint": [
+          true,
+          -0.0
+        ],
+        "marginal_product": [
+          false,
+          -0.24022901391655516
+        ],
+        "risk_neutral": [
+          true,
+          0.0
+        ]
+      }
+    }
+  ],
+  "scope": "finite numerical validation, not a universal formal proof"
+}

@@ -1,0 +1,15 @@
+{
+  "schema": "hepta.hcsn.fixed-H.phase-head-refit.seal-review.v1",
+  "reviewed_candidate_protocol_sha256": "2d29a29cdac8374b792d36f8f34d0c5d775af6d9d17efb743ca2a703ff40d641",
+  "runner_sha256": "e4f2319fb2e5d88376fe249ca8a9402bba4f4d3ef5a58bd7b69f250e56da2633",
+  "synthetic_qualification_sha256": "3e079dcdbb3378e103fa0d83e38838c048d4a491733886c9fce012d3c39e3b74",
+  "review": "Root read the complete protocol, runner, archive helper, synthetic qualifier and saved qualification. The fit uses only fixed fit features/labels, original statistics, original prior, lambda=1 and unchanged Newton. All five outcomes and solver statuses remain visible.",
+  "change": "Only protocol.status changes from candidate_before_new_fitting to sealed_before_new_fitting. Candidate bytes are retained as PROTOCOL_CANDIDATE.json.",
+  "guard_scope": "Saved synthetic qualification predates sealing and tests candidate rejection. Re-running qualify_candidate.py against the sealed protocol is not the recorded qualification.",
+  "authorization": "One scientific execution per registered seed after this sealed snapshot is published; root supplies verified commit and protocol digest.",
+  "reviewed_at_utc": "2026-12-23T04:33:40Z",
+  "development_already_exposed": true,
+  "independent_test": false,
+  "no_new_real_fitting_at_seal": true,
+  "sealed_protocol_sha256": "ecf44ce81311a12d29033d421e213a8f7128c8bae00d46f5fff509daf39c7ecf"
+}

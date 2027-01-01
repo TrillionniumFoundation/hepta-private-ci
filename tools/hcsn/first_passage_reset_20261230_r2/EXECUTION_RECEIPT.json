@@ -1,0 +1,89 @@
+{
+  "schema": "hepta.hcsn.first-passage-reset.execution-receipt.v1",
+  "execution_id": "hcsn-first-passage-reset-20261230-local-v1",
+  "source_commit": "b634da05655277cb6166a93105dbd8bb132edf4c",
+  "protocol_commit": "30077adfcd810b489d35fe3112b30c103978d5f1",
+  "execution_route": {
+    "preferred": "Colab CPU",
+    "connector_failure": "tunnel_client_not_connected",
+    "cloud_request_planned_or_submitted": false,
+    "cloud_runtime_allocated": false,
+    "actual": "Local executor CPU (h connector unavailable)",
+    "fallback": "Bounded local CPU execution after coordination; unchanged mathematical panel and budget"
+  },
+  "source_payload": {
+    "sha256": "ea2d2cf1aa0c536627c37d2e7674e2333ef3423bd4cce0606bc0e9e432cebf74",
+    "bytes": 53665
+  },
+  "result": {
+    "sha256": "229e4c43891745f1d73676d151d57aa273318d4141efd322d370cd870c8277a1",
+    "bytes": 168737
+  },
+  "execution_bundle": {
+    "sha256": "a7e45e673849e9fcbf7b054d04385c1db7ab9fcc3b965978f8e759da2a818298",
+    "bytes": 181652
+  },
+  "process": {
+    "execution_id": "hcsn-first-passage-reset-20261230-local-v1",
+    "provider": "Local executor CPU",
+    "source_payload_sha256": "ea2d2cf1aa0c536627c37d2e7674e2333ef3423bd4cce0606bc0e9e432cebf74",
+    "started_at_utc": "2026-12-31T06:35:47.303665+00:00",
+    "exit_code": 0,
+    "timed_out": false,
+    "stdout": "{\"execution_id\": \"hcsn-first-passage-reset-20261230-local-v1\", \"exit_code\": 0, \"artifacts\": [\"RESULTS.json\"], \"elapsed_seconds\": 55.41524991599999}\n",
+    "stderr": "",
+    "process_seconds": 55.79250310400039
+  },
+  "scientific_program": {
+    "accepted": true,
+    "checks": {
+      "uniform_error_gate_all_thirteen_points": true,
+      "independent_values_and_all_first_derivatives": true,
+      "independent_volterra_refinement": true,
+      "high_precision_two_cycle_convolution": true,
+      "all_four_mechanism_and_precision_negative_controls": true,
+      "invalid_input_rejection_without_terms": true,
+      "exact_zero_time_extension": true,
+      "deterministic_global_clock_chain_rule": true,
+      "source_bytes_unchanged": true,
+      "bounded_calls_and_runtime": true
+    },
+    "environment": {
+      "python": "3.12.16",
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "mpmath": "1.3.0",
+      "openblas_threads": "1",
+      "omp_threads": "1"
+    },
+    "counts": {
+      "interval_terms": 436,
+      "reference_terms": 9232,
+      "quadrature_nodes": 25488,
+      "grid_runs": 9
+    },
+    "arithmetic_operations": {
+      "cdf_endpoints": 1744,
+      "taylor_terms": 41280,
+      "continued_fraction_levels": 178138
+    },
+    "seconds": 54.76094518299942,
+    "wrapper_seconds": 55.41524991599999,
+    "stderr": ""
+  },
+  "source_sha256": {
+    "tools/hcsn/first_passage_reset_20261230_r2/model.py": "1790ab7b763d6b97ac48148719cec9d4676778426faf08633a7da7a736f93715",
+    "tools/hcsn/first_passage_reset_20261230_r2/qualify.py": "12e290407b5529cebfc8499824c040e4c26c748f7e18728acd7abb849d987fb2",
+    "tools/hcsn/first_passage_reset_20261230_r2/THEOREM_ZH.md": "44b8f986a377a01d8a74c63f3a25b503d8cb5b4ba11b263ff278e52d1ed8e263",
+    "tools/hcsn/first_passage_reset_20261230_r2/PROTOCOL_ZH.md": "ac41ae2328cd68cf8ea925bdb3f44e35cc3f0741204b49f5bdaa47b80471e4f3",
+    "tools/hcsn/first_passage_reset_20261230_r2/PUBLIC_SOURCES.md": "e4d2679e6184d98ad9a739a92bb00533666b52818e4aec66e3a6634b34e938a6"
+  },
+  "source_git_blobs": {
+    "tools/hcsn/first_passage_reset_20261230_r2/model.py": "1073c325e223a8cd1f2511d89978ef859493a7c5",
+    "tools/hcsn/first_passage_reset_20261230_r2/qualify.py": "143fd306d7b6903df29046c0c7b3f8d3083fab8b",
+    "tools/hcsn/first_passage_reset_20261230_r2/THEOREM_ZH.md": "02894eec0006d0e3d0de6c2df804c8106b0d219c",
+    "tools/hcsn/first_passage_reset_20261230_r2/PROTOCOL_ZH.md": "22b717b0685e1a2b7ba5087133c7ea6397119716",
+    "tools/hcsn/first_passage_reset_20261230_r2/PUBLIC_SOURCES.md": "0d1c565038183d756a881224145b82e649338103"
+  },
+  "scope": "True discrete first-passage/reset with constant coefficients and reset distance. Continuous differentiable population expectation only."
+}

@@ -1,0 +1,194 @@
+{
+  "schema": "hepta.e6.head147.machine-qualification.protocol.v1",
+  "state": "PREPARED_NOT_EXECUTED",
+  "operation_key": "wsp-3b67-e6-head-machine-synthetic-v2-q1",
+  "execution_authorized": false,
+  "parent_freeze_sha256": "719e6abad264ad1fc174b36b62411d48879e98be4183f7aa94e970c8ed9fd4f0",
+  "core_inputs": [
+    {
+      "path": "QUALIFY.py",
+      "bytes": 22988,
+      "sha256": "679a9d0f5ea23ef65a52429e1c6fa035129bc2b72a94ef0cc07a2d301116db60"
+    },
+    {
+      "path": "module/enclosure.py",
+      "bytes": 17687,
+      "sha256": "34a6c733b746ba05168a89f25773230385d4aa899947ba15a9d61d61ed9563be"
+    },
+    {
+      "path": "module/test_enclosure.py",
+      "bytes": 13739,
+      "sha256": "bde0edd4d02d06a38a6b4a8d366283c5238cb83fe1f1ddf10b12740c87bd2ac6"
+    },
+    {
+      "path": "EXPECTED_EXECUTION_COUNTS.json",
+      "bytes": 3157,
+      "sha256": "c6046950c42a32b7aa32cd3738e6b63d991b66c12e8b5efb131e792f6a3c8982"
+    },
+    {
+      "path": "PYTHON_WORD_EXTRACTION.zh.md",
+      "bytes": 3326,
+      "sha256": "588702baac48240fde7497e7b86946457fd55cee3100666f7b86cfd35a9886d5"
+    },
+    {
+      "path": "README.zh.md",
+      "bytes": 1891,
+      "sha256": "b7bc48d1f1163291c8eafdd938f26225885991dc53e97304057f9962460d1911"
+    },
+    {
+      "path": "PARENT_PROTOCOL_DESIGN.json",
+      "bytes": 5873,
+      "sha256": "a8392839ca583bf5b058a81e2b1257c4028d68704468a8a62dd5900c45cc53e1"
+    },
+    {
+      "path": "PARENT_FREEZE.json",
+      "bytes": 1835,
+      "sha256": "719e6abad264ad1fc174b36b62411d48879e98be4183f7aa94e970c8ed9fd4f0"
+    },
+    {
+      "path": "PARENT_FIXTURE_DESIGN.json",
+      "bytes": 3029,
+      "sha256": "87a2ff98d13ceaa5daa14ffd01ccdb145321b42308aaae9d0a0616dd4ca4a701"
+    },
+    {
+      "path": "PREPARATION_AST_ONLY.json",
+      "bytes": 1095,
+      "sha256": "596296b51c2879d253559b173de236b273d1f41f03c76060fe6ef4a2d9422a74"
+    },
+    {
+      "path": "QUALIFICATION_V1_FREEZE.json",
+      "bytes": 2278,
+      "sha256": "ccb02c6c007d9db13a476eefafee7c005526ad22e716e37eed0d0143e9ce1c1b"
+    },
+    {
+      "path": "SOURCE_DIFF.v1_to_v2.patch",
+      "bytes": 5108,
+      "sha256": "d818f5ff45ef4fa2c2ce20f68c9421e4c54363f731de1dc5ce3a5c457b703974"
+    },
+    {
+      "path": "REVISION_REASON.json",
+      "bytes": 635,
+      "sha256": "4f53ba24a1fddc55c46faf7d148659e67889b52c33e9f84814e4580753336cbf"
+    }
+  ],
+  "scope": "one synthetic qualification of the unchanged 12-method fixture source plus separately counted finite Python word probes; no actual NumPy profile",
+  "authority": {
+    "decision": null,
+    "actual_numpy_blas_registry": [],
+    "adoption": false,
+    "quality": false,
+    "patch": false,
+    "rollback": false,
+    "production": false
+  },
+  "resources": {
+    "cpu_affinity_count": 1,
+    "nice": 19,
+    "address_space_MiB": 256,
+    "cpu_soft_seconds": 10,
+    "cpu_hard_seconds": 12,
+    "inner_alarm_seconds": 20,
+    "outer_seconds": 30,
+    "outer_TERM_grace_seconds": 3,
+    "per_file_MiB": 4,
+    "artifact_total_MiB": 8,
+    "inner_alarm_excludes_finalization": true,
+    "outer_includes_startup_and_finalization": true
+  },
+  "expected_counts": {
+    "method_count": 12,
+    "top_level_api_calls": 61,
+    "inclusive_round_entries": 213,
+    "finite_round_returns": 208,
+    "RNOverflow": 3,
+    "round_contract_rejections": 2,
+    "sequential_reference_calls": 2,
+    "rn_operations_inside_two_references": 194,
+    "other_numeric_rn_attempts": 17,
+    "head_review_calls": 27,
+    "head_review_enclosure": 3,
+    "head_review_not_evaluated": 15,
+    "head_review_contract_error": 9,
+    "conditional_rn291_is_not_execution_count": true
+  },
+  "python_word_probe": {
+    "fixed_finite_roundtrips": 7,
+    "word_inputs": [
+      "0000000000000000",
+      "8000000000000000",
+      "0000000000000001",
+      "7fefffffffffffff",
+      "3ff0000000000000",
+      "3ff0000000000001",
+      "bc90000000000000"
+    ],
+    "unpack_count": 9,
+    "pack_count": 8,
+    "host_float_subtractions": 1,
+    "subtraction_new_word": "3ff0000000000000",
+    "subtraction_old_word": "bc90000000000000",
+    "expected_difference_word": "3ff0000000000000",
+    "exact_difference": "1+2^-54",
+    "rounding_term": "-2^-54",
+    "scope": "synthetic CPython word extraction only; no actual model or NumPy records"
+  },
+  "negative_tests": "unknown/actual numeric scope, caller verified, FMA/FTZ/excess/pairwise/type confusion, malformed/changed protected bytes, masks/extents/nonfinite values, conservative finite guard; no quality/adoption result",
+  "execution_gates": [
+    "separate ROOT_EXECUTION_APPROVAL binds exact REQUEST and FREEZE SHA plus operation_key",
+    "create-only results_q1 blocks any repeat",
+    "Python exact version/executable plus -I -S -B",
+    "all frozen members before and after unchanged; approval/request/freeze unchanged",
+    "one failfast run of exactly12methods",
+    "all inclusive/top-level/per-method API counts and review outcome distribution match predeclared data",
+    "review calls execute0RNreference; two seq references each48mul49add",
+    "observed Python word and subtraction results match fixed expected",
+    "complete RESULT/manifest and trusted outer exit0 required"
+  ],
+  "failure_rules": [
+    "retain first failure and original bytes",
+    "no new key or automatic retry",
+    "source-after attempted on ordinary failure without replacing primary error",
+    "hard kill or absent final ledger is not success and does not imply zero reference work",
+    "no profile fallback or expected-value edits"
+  ],
+  "preparation_actual": {
+    "ast_files": 3,
+    "tests": 0,
+    "word_probes": 0,
+    "reference_calls": 0,
+    "model": 0,
+    "core": 0,
+    "native": 0,
+    "train_read": 0,
+    "test_data_read": 0,
+    "parameter_write": 0
+  },
+  "primary_python_references": [
+    {
+      "url": "https://docs.python.org/3.12/library/struct.html",
+      "tool_ref": "turn513563385view0",
+      "find_ref": "turn119244851view0"
+    },
+    {
+      "url": "https://docs.python.org/3.12/library/fractions.html",
+      "tool_ref": "turn513563385view1"
+    }
+  ],
+  "revision": {
+    "from_qualification_freeze": "ccb02c6c007d9db13a476eefafee7c005526ad22e716e37eed0d0143e9ce1c1b",
+    "old_run_count": 0,
+    "same_checked_bytes_used_for": [
+      "REQUEST parse",
+      "APPROVAL parse",
+      "module compile/exec",
+      "test module compile/exec",
+      "expected counts parse"
+    ],
+    "source_diff": {
+      "path": "SOURCE_DIFF.v1_to_v2.patch",
+      "bytes": 5108,
+      "sha256": "d818f5ff45ef4fa2c2ce20f68c9421e4c54363f731de1dc5ce3a5c457b703974"
+    },
+    "no_numerical_change": true
+  }
+}

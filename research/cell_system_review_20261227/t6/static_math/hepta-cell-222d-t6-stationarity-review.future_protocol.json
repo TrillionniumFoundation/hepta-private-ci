@@ -1,0 +1,50 @@
+{
+  "assessment_worlds_per_family": 32,
+  "beta_binary64": 0.6,
+  "candidate_budget_per_fit": 48,
+  "constructor": "Let H=10, A=sum(beta**j,j=0..H-1), v=A*q, a=-beta**H*q, m=m0+xi. For action sign e and state sign s: P(next_plus|s,e)=(1+rho*e)/2; reward(s,e)=a*(e-m); terminal(s)=v*s/rho-v*m; initial=(1/2,1/2). Form coefficients as exact rationals derived from binary64 beta, then round each saved constant once to binary64.",
+  "families_if_later_registered": 24,
+  "fixed_monotone_gate_stop": "After a nonzero rejected fixed-step candidate, unchanged state and unchanged step imply identical future candidate; stop and report unused budget rather than repeat identical native calls.",
+  "gamma_binary64_catalog": [
+    -0.125,
+    -0.15
+  ],
+  "horizon": 10,
+  "initial_step_q32": 134217728,
+  "initial_t_q32": 0,
+  "latent_m_catalog": "m0 = r/128 for all odd integers r with 1 <= abs(r) <= 63; select catalog identities before any generated data",
+  "maximum_scalar_native_calls_if_three_arms": 6912,
+  "new_seed_list": null,
+  "no_general_RSI_claim": true,
+  "no_independent_data_custody_claim": true,
+  "parameter_bound_q32": 3865470566,
+  "primary_causal_contrast": "monotone_backtracking versus fixed_monotone_gate isolates step adaptation under the same acceptance predicate",
+  "q_catalog": [
+    "1/64",
+    "1/32"
+  ],
+  "recommended_arms": [
+    "fixed_unconditional",
+    "fixed_monotone_gate",
+    "monotone_backtracking"
+  ],
+  "report_all": [
+    "full paired trajectories",
+    "all rejections and unused budgets",
+    "actual diagnostic/native/CPU/wall cost",
+    "all assessment gains and losses",
+    "stationarity or lattice residual bounds separately from stop reason"
+  ],
+  "rho": "1/2",
+  "scope": "Artificial interior-curvature mechanism test of tied-policy acceptance and backtracking",
+  "secondary_contrast": "fixed_unconditional documents the deterministic coarse-step cycle mechanism",
+  "selection_rule": "No rejection/resampling based on fitted performance, assessment, or seed outcomes. If arithmetic conformance fails, retain the attempt and mark the protocol execution invalid; do not replace families.",
+  "status": "design_only_not_executed",
+  "structural_gate": "Whole family training mean must remain strictly concave with unique root inside the predeclared band m0 +/- 1/1024 +/- 1e-9; this is a distribution-wide algebraic property, not a data-selection filter.",
+  "training_worlds_per_family": 12,
+  "world_jitter_catalog": [
+    "-1/1024",
+    "0",
+    "1/1024"
+  ]
+}

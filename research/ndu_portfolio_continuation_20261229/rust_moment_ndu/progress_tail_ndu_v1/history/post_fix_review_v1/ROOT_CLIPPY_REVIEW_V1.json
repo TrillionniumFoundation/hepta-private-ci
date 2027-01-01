@@ -1,0 +1,16 @@
+{
+  "schema": "hepta.root-progress-tail-clippy-review.v1",
+  "passed": true,
+  "before": {
+    "bytes": 11458,
+    "sha256": "7fcfe6f2466d48b659d14ff05b57fb17add68e5b7e36a46d198ad47e8e87e9d0"
+  },
+  "after": {
+    "bytes": 11467,
+    "sha256": "fdc1056264a0fc85fd24d0ebd4df6e6b3d1c0b9db9054f8309ae3d6f36fa7e5d"
+  },
+  "sole_change": "u32 n % 2 == 0 becomes n.is_multiple_of(2)",
+  "semantic_equivalence": "The divisor is the fixed nonzero integer 2; both expressions hold exactly for even u32 n, including zero. No arithmetic, loop, counter, profile, input or precision bound changes.",
+  "original_failed_identity_gate_preserved": true,
+  "approved_next_step": "Create a separately bound V2 freeze retaining the original 112-test source identities and just-fix receipt; build the probe only. No test rerun and no scientific execution authorized by this review."
+}

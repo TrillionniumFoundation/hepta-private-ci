@@ -1,0 +1,1425 @@
+{
+  "CPU_operators_synchronous": true,
+  "WATCH226_used": false,
+  "cpu_seconds_before_report": 20.962527042999998,
+  "event": "wsp0b80-pocket72-rog-cpu-sixff-v1",
+  "existing_Pocket_v1_v2_and_552_failures_unchanged": true,
+  "explicit_warmup_calls": 0,
+  "failure": null,
+  "ledger": {
+    "ACT_host_returned": 6,
+    "ACT_host_started": 6,
+    "call_intents": 6,
+    "derived_raw_softmax_returned": 6,
+    "derived_raw_softmax_started": 6,
+    "encoder_hook_returns": 6,
+    "encoder_host_returned": 6,
+    "encoder_host_started": 6,
+    "experimental_parameter_edits": 0,
+    "final_frozen_base_check_returned": 1,
+    "final_frozen_base_check_started": 1,
+    "full_model_returned": 6,
+    "full_model_started": 6,
+    "model_loader_returned": 1,
+    "model_loader_started": 1,
+    "observers_completed": 6,
+    "optimizer_steps": 0,
+    "post_snapshot_network_attempts": 0,
+    "public_cache_files_opened": 0,
+    "public_download_attempts": 0,
+    "public_redirects": 0,
+    "public_snapshot_attempts": 0,
+    "public_snapshot_bytes_read": 0,
+    "public_snapshot_returned": 0,
+    "resident_constructor_returned": 1,
+    "resident_constructor_started": 1,
+    "restore_current_child_returned": 1,
+    "restore_current_child_started": 1,
+    "runtime_warmups": 0,
+    "scorer_host_returned": 6,
+    "scorer_host_started": 6,
+    "torch_import_returned": 1,
+    "torch_import_started": 1
+  },
+  "library_internal_compile_or_autotuning_not_counted_as_extra_model_API_calls": true,
+  "model_accuracy_claimed": false,
+  "new_epoch_repeat_qualification_passed": true,
+  "no_CUDA_synchronize_or_GPU_probe": true,
+  "production_adoption": false,
+  "public_snapshot_bytes_read_scope": "file bodies only; HTTP/TLS headers and redirect wire bytes unmeasured",
+  "resource_admission_and_complete_group_accounting_are_separate_formal_receipts": true,
+  "result": {
+    "capture": {
+      "WATCH226_used": false,
+      "actual_accuracy_claimed": false,
+      "adapter_words_unchanged": true,
+      "all_historical_word_checks_passed": false,
+      "all_repeat_word_checks_passed": true,
+      "ledger": {
+        "ACT_host_returned": 6,
+        "ACT_host_started": 6,
+        "call_intents": 6,
+        "derived_raw_softmax_returned": 6,
+        "derived_raw_softmax_started": 6,
+        "encoder_hook_returns": 6,
+        "encoder_host_returned": 6,
+        "encoder_host_started": 6,
+        "experimental_parameter_edits": 0,
+        "final_frozen_base_check_returned": 1,
+        "final_frozen_base_check_started": 1,
+        "full_model_returned": 6,
+        "full_model_started": 6,
+        "model_loader_returned": 1,
+        "model_loader_started": 1,
+        "observers_completed": 6,
+        "optimizer_steps": 0,
+        "post_snapshot_network_attempts": 0,
+        "public_cache_files_opened": 0,
+        "public_download_attempts": 0,
+        "public_redirects": 0,
+        "public_snapshot_attempts": 0,
+        "public_snapshot_bytes_read": 0,
+        "public_snapshot_returned": 0,
+        "resident_constructor_returned": 1,
+        "resident_constructor_started": 1,
+        "restore_current_child_returned": 1,
+        "restore_current_child_started": 1,
+        "runtime_warmups": 0,
+        "scorer_host_returned": 6,
+        "scorer_host_started": 6,
+        "torch_import_returned": 1,
+        "torch_import_started": 1
+      },
+      "production_adoption": false,
+      "records": [
+        {
+          "artifacts": {
+            "act2_input": {
+              "bytes": 1024,
+              "name": "CALL_00_act2_input.f32le.bin",
+              "sha256": "8a19eeb1fb73f4ab0c8560b4566fcfebb4c7eca88b4ccec20cb7a6ccc0c171d7"
+            },
+            "act_input": {
+              "bytes": 3088,
+              "name": "CALL_00_act_input.f32le.bin",
+              "sha256": "8da4029eba6e8702f0a0122c96c5d65b7b9d0b7832906470c2662a6f9ec2fe8d"
+            },
+            "action_logits": {
+              "bytes": 8,
+              "name": "CALL_00_action_logits.f32le.bin",
+              "sha256": "4a537c60f01350fb9daa9e43bc23e11bd3135c6c42cd7264811fadf52b0b5029"
+            },
+            "encoder_cls_and_markers": {
+              "bytes": 24576,
+              "name": "CALL_00_encoder_cls_and_markers.f32le.bin",
+              "sha256": "973b7b084451ace230063dc710d80607e6f01218b411ce016b974b78cfed23ed"
+            },
+            "pre_layernorm_markers": {
+              "bytes": 21504,
+              "name": "CALL_00_pre_layernorm_markers.f32le.bin",
+              "sha256": "70328b481ccf6c699c8bb41d8fe555b81759cb2b31473465eee8ea67fbfe80f4"
+            },
+            "price_logits": {
+              "bytes": 28,
+              "name": "CALL_00_price_logits.f32le.bin",
+              "sha256": "b92e2d9baa24c2ede14dd89ed4dbfe216e7a7d8bd2c9f3bf0f7eaa02bd55ec6f"
+            },
+            "raw_price_probs": {
+              "bytes": 28,
+              "name": "CALL_00_raw_price_probs.f32le.bin",
+              "sha256": "1202f33b13db3a03e5e29aaf1900e24851df37703076c7eec681eb64b4aa76ab"
+            },
+            "scorer1_input": {
+              "bytes": 21504,
+              "name": "CALL_00_scorer1_input.f32le.bin",
+              "sha256": "8c3df539d3c27ef424ef74394dd18e162fc4676b3ff63fe0523e1dd5b8282ba0"
+            },
+            "scorer3_input": {
+              "bytes": 21504,
+              "name": "CALL_00_scorer3_input.f32le.bin",
+              "sha256": "872927d34c9033ef5fc7031ac8b09cf75d51ce354eb05cc2d05175a6c90341e4"
+            }
+          },
+          "historical_saved_outputs_all_bitmatch": false,
+          "index": 0,
+          "ledger": {
+            "ACT_host_returned": 1,
+            "ACT_host_started": 1,
+            "call_intents": 1,
+            "derived_raw_softmax_returned": 1,
+            "derived_raw_softmax_started": 1,
+            "encoder_hook_returns": 1,
+            "encoder_host_returned": 1,
+            "encoder_host_started": 1,
+            "experimental_parameter_edits": 0,
+            "full_model_returned": 1,
+            "full_model_started": 1,
+            "model_loader_returned": 1,
+            "model_loader_started": 1,
+            "observers_completed": 1,
+            "optimizer_steps": 0,
+            "post_snapshot_network_attempts": 0,
+            "public_cache_files_opened": 0,
+            "public_download_attempts": 0,
+            "public_redirects": 0,
+            "public_snapshot_attempts": 0,
+            "public_snapshot_bytes_read": 0,
+            "public_snapshot_returned": 0,
+            "resident_constructor_returned": 1,
+            "resident_constructor_started": 1,
+            "restore_current_child_returned": 1,
+            "restore_current_child_started": 1,
+            "runtime_warmups": 0,
+            "scorer_host_returned": 1,
+            "scorer_host_started": 1,
+            "torch_import_returned": 1,
+            "torch_import_started": 1
+          },
+          "old_saved_word_checks": {
+            "act2_input": {
+              "all_finite": true,
+              "byte_identical": false,
+              "max_absolute_difference_F64_display": 0.00225830078125,
+              "word_mismatches": 131,
+              "words": 256
+            },
+            "act_input": {
+              "all_finite": true,
+              "byte_identical": false,
+              "max_absolute_difference_F64_display": 0.00042724609375,
+              "word_mismatches": 761,
+              "words": 772
+            },
+            "action_logits": {
+              "all_finite": true,
+              "byte_identical": false,
+              "max_absolute_difference_F64_display": 0.0023193359375,
+              "word_mismatches": 2,
+              "words": 2
+            },
+            "price_logits": {
+              "all_finite": true,
+              "byte_identical": false,
+              "max_absolute_difference_F64_display": 8.821487426757812e-06,
+              "word_mismatches": 7,
+              "words": 7
+            },
+            "raw_price_probs": {
+              "all_finite": true,
+              "byte_identical": false,
+              "max_absolute_difference_F64_display": 1.4007091522216797e-06,
+              "word_mismatches": 7,
+              "words": 7
+            },
+            "scorer1_input": {
+              "all_finite": true,
+              "byte_identical": false,
+              "max_absolute_difference_F64_display": 3.814697265625e-06,
+              "word_mismatches": 5170,
+              "words": 5376
+            },
+            "scorer3_input": {
+              "all_finite": true,
+              "byte_identical": false,
+              "max_absolute_difference_F64_display": 2.1457672119140625e-05,
+              "word_mismatches": 4282,
+              "words": 5376
+            }
+          },
+          "ordinal": 0,
+          "repeat": 0,
+          "repeat_all_bitmatch": null,
+          "same_worker_repeat_checks": {}
+        },
+        {
+          "artifacts": {
+            "act2_input": {
+              "bytes": 1024,
+              "name": "CALL_01_act2_input.f32le.bin",
+              "sha256": "8a19eeb1fb73f4ab0c8560b4566fcfebb4c7eca88b4ccec20cb7a6ccc0c171d7"
+            },
+            "act_input": {
+              "bytes": 3088,
+              "name": "CALL_01_act_input.f32le.bin",
+              "sha256": "8da4029eba6e8702f0a0122c96c5d65b7b9d0b7832906470c2662a6f9ec2fe8d"
+            },
+            "action_logits": {
+              "bytes": 8,
+              "name": "CALL_01_action_logits.f32le.bin",
+              "sha256": "4a537c60f01350fb9daa9e43bc23e11bd3135c6c42cd7264811fadf52b0b5029"
+            },
+            "encoder_cls_and_markers": {
+              "bytes": 24576,
+              "name": "CALL_01_encoder_cls_and_markers.f32le.bin",
+              "sha256": "973b7b084451ace230063dc710d80607e6f01218b411ce016b974b78cfed23ed"
+            },
+            "pre_layernorm_markers": {
+              "bytes": 21504,
+              "name": "CALL_01_pre_layernorm_markers.f32le.bin",
+              "sha256": "70328b481ccf6c699c8bb41d8fe555b81759cb2b31473465eee8ea67fbfe80f4"
+            },
+            "price_logits": {
+              "bytes": 28,
+              "name": "CALL_01_price_logits.f32le.bin",
+              "sha256": "b92e2d9baa24c2ede14dd89ed4dbfe216e7a7d8bd2c9f3bf0f7eaa02bd55ec6f"
+            },
+            "raw_price_probs": {
+              "bytes": 28,
+              "name": "CALL_01_raw_price_probs.f32le.bin",
+              "sha256": "1202f33b13db3a03e5e29aaf1900e24851df37703076c7eec681eb64b4aa76ab"
+            },
+            "scorer1_input": {
+              "bytes": 21504,
+              "name": "CALL_01_scorer1_input.f32le.bin",
+              "sha256": "8c3df539d3c27ef424ef74394dd18e162fc4676b3ff63fe0523e1dd5b8282ba0"
+            },
+            "scorer3_input": {
+              "bytes": 21504,
+              "name": "CALL_01_scorer3_input.f32le.bin",
+              "sha256": "872927d34c9033ef5fc7031ac8b09cf75d51ce354eb05cc2d05175a6c90341e4"
+            }
+          },
+          "historical_saved_outputs_all_bitmatch": false,
+          "index": 0,
+          "ledger": {
+            "ACT_host_returned": 2,
+            "ACT_host_started": 2,
+            "call_intents": 2,
+            "derived_raw_softmax_returned": 2,
+            "derived_raw_softmax_started": 2,
+            "encoder_hook_returns": 2,
+            "encoder_host_returned": 2,
+            "encoder_host_started": 2,
+            "experimental_parameter_edits": 0,
+            "full_model_returned": 2,
+            "full_model_started": 2,
+            "model_loader_returned": 1,
+            "model_loader_started": 1,
+            "observers_completed": 2,
+            "optimizer_steps": 0,
+            "post_snapshot_network_attempts": 0,
+            "public_cache_files_opened": 0,
+            "public_download_attempts": 0,
+            "public_redirects": 0,
+            "public_snapshot_attempts": 0,
+            "public_snapshot_bytes_read": 0,
+            "public_snapshot_returned": 0,
+            "resident_constructor_returned": 1,
+            "resident_constructor_started": 1,
+            "restore_current_child_returned": 1,
+            "restore_current_child_started": 1,
+            "runtime_warmups": 0,
+            "scorer_host_returned": 2,
+            "scorer_host_started": 2,
+            "torch_import_returned": 1,
+            "torch_import_started": 1
+          },
+          "old_saved_word_checks": {
+            "act2_input": {
+              "all_finite": true,
+              "byte_identical": false,
+              "max_absolute_difference_F64_display": 0.00225830078125,
+              "word_mismatches": 131,
+              "words": 256
+            },
+            "act_input": {
+              "all_finite": true,
+              "byte_identical": false,
+              "max_absolute_difference_F64_display": 0.00042724609375,
+              "word_mismatches": 761,
+              "words": 772
+            },
+            "action_logits": {
+              "all_finite": true,
+              "byte_identical": false,
+              "max_absolute_difference_F64_display": 0.0023193359375,
+              "word_mismatches": 2,
+              "words": 2
+            },
+            "price_logits": {
+              "all_finite": true,
+              "byte_identical": false,
+              "max_absolute_difference_F64_display": 8.821487426757812e-06,
+              "word_mismatches": 7,
+              "words": 7
+            },
+            "raw_price_probs": {
+              "all_finite": true,
+              "byte_identical": false,
+              "max_absolute_difference_F64_display": 1.4007091522216797e-06,
+              "word_mismatches": 7,
+              "words": 7
+            },
+            "scorer1_input": {
+              "all_finite": true,
+              "byte_identical": false,
+              "max_absolute_difference_F64_display": 3.814697265625e-06,
+              "word_mismatches": 5170,
+              "words": 5376
+            },
+            "scorer3_input": {
+              "all_finite": true,
+              "byte_identical": false,
+              "max_absolute_difference_F64_display": 2.1457672119140625e-05,
+              "word_mismatches": 4282,
+              "words": 5376
+            }
+          },
+          "ordinal": 1,
+          "repeat": 1,
+          "repeat_all_bitmatch": true,
+          "same_worker_repeat_checks": {
+            "act2_input": {
+              "all_finite": true,
+              "byte_identical": true,
+              "max_absolute_difference_F64_display": 0.0,
+              "word_mismatches": 0,
+              "words": 256
+            },
+            "act_input": {
+              "all_finite": true,
+              "byte_identical": true,
+              "max_absolute_difference_F64_display": 0.0,
+              "word_mismatches": 0,
+              "words": 772
+            },
+            "action_logits": {
+              "all_finite": true,
+              "byte_identical": true,
+              "max_absolute_difference_F64_display": 0.0,
+              "word_mismatches": 0,
+              "words": 2
+            },
+            "encoder_cls_and_markers": {
+              "all_finite": true,
+              "byte_identical": true,
+              "max_absolute_difference_F64_display": 0.0,
+              "word_mismatches": 0,
+              "words": 6144
+            },
+            "pre_layernorm_markers": {
+              "all_finite": true,
+              "byte_identical": true,
+              "max_absolute_difference_F64_display": 0.0,
+              "word_mismatches": 0,
+              "words": 5376
+            },
+            "price_logits": {
+              "all_finite": true,
+              "byte_identical": true,
+              "max_absolute_difference_F64_display": 0.0,
+              "word_mismatches": 0,
+              "words": 7
+            },
+            "raw_price_probs": {
+              "all_finite": true,
+              "byte_identical": true,
+              "max_absolute_difference_F64_display": 0.0,
+              "word_mismatches": 0,
+              "words": 7
+            },
+            "scorer1_input": {
+              "all_finite": true,
+              "byte_identical": true,
+              "max_absolute_difference_F64_display": 0.0,
+              "word_mismatches": 0,
+              "words": 5376
+            },
+            "scorer3_input": {
+              "all_finite": true,
+              "byte_identical": true,
+              "max_absolute_difference_F64_display": 0.0,
+              "word_mismatches": 0,
+              "words": 5376
+            }
+          }
+        },
+        {
+          "artifacts": {
+            "act2_input": {
+              "bytes": 1024,
+              "name": "CALL_02_act2_input.f32le.bin",
+              "sha256": "0d00f5a16730874d631173011b979e2dbcac3e8186b5e59b1ccb641b43c234e9"
+            },
+            "act_input": {
+              "bytes": 3088,
+              "name": "CALL_02_act_input.f32le.bin",
+              "sha256": "227d293a017e1be3d5f61fd90e52fcba043e7d5c25fc4058cdae661be2c5ed7d"
+            },
+            "action_logits": {
+              "bytes": 8,
+              "name": "CALL_02_action_logits.f32le.bin",
+              "sha256": "e28161a29612baf79b70ca585f6ae1f1278e59414a3a075268ba46073698311a"
+            },
+            "encoder_cls_and_markers": {
+              "bytes": 24576,
+              "name": "CALL_02_encoder_cls_and_markers.f32le.bin",
+              "sha256": "8f8f26b72a98d344d933b90d37fd79a8b0ea4a9e876a234a1c7fa26b0c5e38f6"
+            },
+            "pre_layernorm_markers": {
+              "bytes": 21504,
+              "name": "CALL_02_pre_layernorm_markers.f32le.bin",
+              "sha256": "32affcf51194ccffbba8401873276675ed837ab3d70f6d54e94fca86b4fb1990"
+            },
+            "price_logits": {
+              "bytes": 28,
+              "name": "CALL_02_price_logits.f32le.bin",
+              "sha256": "ecb082ab19df54fdee74b3970b9190f5131482bca68ba45694683a831dea94db"
+            },
+            "raw_price_probs": {
+              "bytes": 28,
+              "name": "CALL_02_raw_price_probs.f32le.bin",
+              "sha256": "543015f0e0309ef34bb7d7d10ff44570168167675d35485bc520d1e0a3524a10"
+            },
+            "scorer1_input": {
+              "bytes": 21504,
+              "name": "CALL_02_scorer1_input.f32le.bin",
+              "sha256": "91ef31df3842a9c7efce69aa1f9fc39570ee75105ef48d14be616c69967434eb"
+            },
+            "scorer3_input": {
+              "bytes": 21504,
+              "name": "CALL_02_scorer3_input.f32le.bin",
+              "sha256": "e6b7b100cf2e3bdca5cf948c655a090e0106caf19672d320790bfbcace33a3bb"
+            }
+          },
+          "historical_saved_outputs_all_bitmatch": false,
+          "index": 15,
+          "ledger": {
+            "ACT_host_returned": 3,
+            "ACT_host_started": 3,
+            "call_intents": 3,
+            "derived_raw_softmax_returned": 3,
+            "derived_raw_softmax_started": 3,
+            "encoder_hook_returns": 3,
+            "encoder_host_returned": 3,
+            "encoder_host_started": 3,
+            "experimental_parameter_edits": 0,
+            "full_model_returned": 3,
+            "full_model_started": 3,
+            "model_loader_returned": 1,
+            "model_loader_started": 1,
+            "observers_completed": 3,
+            "optimizer_steps": 0,
+            "post_snapshot_network_attempts": 0,
+            "public_cache_files_opened": 0,
+            "public_download_attempts": 0,
+            "public_redirects": 0,
+            "public_snapshot_attempts": 0,
+            "public_snapshot_bytes_read": 0,
+            "public_snapshot_returned": 0,
+            "resident_constructor_returned": 1,
+            "resident_constructor_started": 1,
+            "restore_current_child_returned": 1,
+            "restore_current_child_started": 1,
+            "runtime_warmups": 0,
+            "scorer_host_returned": 3,
+            "scorer_host_started": 3,
+            "torch_import_returned": 1,
+            "torch_import_started": 1
+          },
+          "old_saved_word_checks": {
+            "act2_input": {
+              "all_finite": true,
+              "byte_identical": false,
+              "max_absolute_difference_F64_display": 0.00091552734375,
+              "word_mismatches": 126,
+              "words": 256
+            },
+            "act_input": {
+              "all_finite": true,
+              "byte_identical": false,
+              "max_absolute_difference_F64_display": 0.00018310546875,
+              "word_mismatches": 732,
+              "words": 772
+            },
+            "action_logits": {
+              "all_finite": true,
+              "byte_identical": false,
+              "max_absolute_difference_F64_display": 0.0003662109375,
+              "word_mismatches": 2,
+              "words": 2
+            },
+            "price_logits": {
+              "all_finite": true,
+              "byte_identical": false,
+              "max_absolute_difference_F64_display": 1.1682510375976562e-05,
+              "word_mismatches": 7,
+              "words": 7
+            },
+            "raw_price_probs": {
+              "all_finite": true,
+              "byte_identical": false,
+              "max_absolute_difference_F64_display": 6.109476089477539e-07,
+              "word_mismatches": 7,
+              "words": 7
+            },
+            "scorer1_input": {
+              "all_finite": true,
+              "byte_identical": false,
+              "max_absolute_difference_F64_display": 3.516674041748047e-06,
+              "word_mismatches": 5148,
+              "words": 5376
+            },
+            "scorer3_input": {
+              "all_finite": true,
+              "byte_identical": false,
+              "max_absolute_difference_F64_display": 2.8848648071289062e-05,
+              "word_mismatches": 4253,
+              "words": 5376
+            }
+          },
+          "ordinal": 2,
+          "repeat": 0,
+          "repeat_all_bitmatch": null,
+          "same_worker_repeat_checks": {}
+        },
+        {
+          "artifacts": {
+            "act2_input": {
+              "bytes": 1024,
+              "name": "CALL_03_act2_input.f32le.bin",
+              "sha256": "0d00f5a16730874d631173011b979e2dbcac3e8186b5e59b1ccb641b43c234e9"
+            },
+            "act_input": {
+              "bytes": 3088,
+              "name": "CALL_03_act_input.f32le.bin",
+              "sha256": "227d293a017e1be3d5f61fd90e52fcba043e7d5c25fc4058cdae661be2c5ed7d"
+            },
+            "action_logits": {
+              "bytes": 8,
+              "name": "CALL_03_action_logits.f32le.bin",
+              "sha256": "e28161a29612baf79b70ca585f6ae1f1278e59414a3a075268ba46073698311a"
+            },
+            "encoder_cls_and_markers": {
+              "bytes": 24576,
+              "name": "CALL_03_encoder_cls_and_markers.f32le.bin",
+              "sha256": "8f8f26b72a98d344d933b90d37fd79a8b0ea4a9e876a234a1c7fa26b0c5e38f6"
+            },
+            "pre_layernorm_markers": {
+              "bytes": 21504,
+              "name": "CALL_03_pre_layernorm_markers.f32le.bin",
+              "sha256": "32affcf51194ccffbba8401873276675ed837ab3d70f6d54e94fca86b4fb1990"
+            },
+            "price_logits": {
+              "bytes": 28,
+              "name": "CALL_03_price_logits.f32le.bin",
+              "sha256": "ecb082ab19df54fdee74b3970b9190f5131482bca68ba45694683a831dea94db"
+            },
+            "raw_price_probs": {
+              "bytes": 28,
+              "name": "CALL_03_raw_price_probs.f32le.bin",
+              "sha256": "543015f0e0309ef34bb7d7d10ff44570168167675d35485bc520d1e0a3524a10"
+            },
+            "scorer1_input": {
+              "bytes": 21504,
+              "name": "CALL_03_scorer1_input.f32le.bin",
+              "sha256": "91ef31df3842a9c7efce69aa1f9fc39570ee75105ef48d14be616c69967434eb"
+            },
+            "scorer3_input": {
+              "bytes": 21504,
+              "name": "CALL_03_scorer3_input.f32le.bin",
+              "sha256": "e6b7b100cf2e3bdca5cf948c655a090e0106caf19672d320790bfbcace33a3bb"
+            }
+          },
+          "historical_saved_outputs_all_bitmatch": false,
+          "index": 15,
+          "ledger": {
+            "ACT_host_returned": 4,
+            "ACT_host_started": 4,
+            "call_intents": 4,
+            "derived_raw_softmax_returned": 4,
+            "derived_raw_softmax_started": 4,
+            "encoder_hook_returns": 4,
+            "encoder_host_returned": 4,
+            "encoder_host_started": 4,
+            "experimental_parameter_edits": 0,
+            "full_model_returned": 4,
+            "full_model_started": 4,
+            "model_loader_returned": 1,
+            "model_loader_started": 1,
+            "observers_completed": 4,
+            "optimizer_steps": 0,
+            "post_snapshot_network_attempts": 0,
+            "public_cache_files_opened": 0,
+            "public_download_attempts": 0,
+            "public_redirects": 0,
+            "public_snapshot_attempts": 0,
+            "public_snapshot_bytes_read": 0,
+            "public_snapshot_returned": 0,
+            "resident_constructor_returned": 1,
+            "resident_constructor_started": 1,
+            "restore_current_child_returned": 1,
+            "restore_current_child_started": 1,
+            "runtime_warmups": 0,
+            "scorer_host_returned": 4,
+            "scorer_host_started": 4,
+            "torch_import_returned": 1,
+            "torch_import_started": 1
+          },
+          "old_saved_word_checks": {
+            "act2_input": {
+              "all_finite": true,
+              "byte_identical": false,
+              "max_absolute_difference_F64_display": 0.00091552734375,
+              "word_mismatches": 126,
+              "words": 256
+            },
+            "act_input": {
+              "all_finite": true,
+              "byte_identical": false,
+              "max_absolute_difference_F64_display": 0.00018310546875,
+              "word_mismatches": 732,
+              "words": 772
+            },
+            "action_logits": {
+              "all_finite": true,
+              "byte_identical": false,
+              "max_absolute_difference_F64_display": 0.0003662109375,
+              "word_mismatches": 2,
+              "words": 2
+            },
+            "price_logits": {
+              "all_finite": true,
+              "byte_identical": false,
+              "max_absolute_difference_F64_display": 1.1682510375976562e-05,
+              "word_mismatches": 7,
+              "words": 7
+            },
+            "raw_price_probs": {
+              "all_finite": true,
+              "byte_identical": false,
+              "max_absolute_difference_F64_display": 6.109476089477539e-07,
+              "word_mismatches": 7,
+              "words": 7
+            },
+            "scorer1_input": {
+              "all_finite": true,
+              "byte_identical": false,
+              "max_absolute_difference_F64_display": 3.516674041748047e-06,
+              "word_mismatches": 5148,
+              "words": 5376
+            },
+            "scorer3_input": {
+              "all_finite": true,
+              "byte_identical": false,
+              "max_absolute_difference_F64_display": 2.8848648071289062e-05,
+              "word_mismatches": 4253,
+              "words": 5376
+            }
+          },
+          "ordinal": 3,
+          "repeat": 1,
+          "repeat_all_bitmatch": true,
+          "same_worker_repeat_checks": {
+            "act2_input": {
+              "all_finite": true,
+              "byte_identical": true,
+              "max_absolute_difference_F64_display": 0.0,
+              "word_mismatches": 0,
+              "words": 256
+            },
+            "act_input": {
+              "all_finite": true,
+              "byte_identical": true,
+              "max_absolute_difference_F64_display": 0.0,
+              "word_mismatches": 0,
+              "words": 772
+            },
+            "action_logits": {
+              "all_finite": true,
+              "byte_identical": true,
+              "max_absolute_difference_F64_display": 0.0,
+              "word_mismatches": 0,
+              "words": 2
+            },
+            "encoder_cls_and_markers": {
+              "all_finite": true,
+              "byte_identical": true,
+              "max_absolute_difference_F64_display": 0.0,
+              "word_mismatches": 0,
+              "words": 6144
+            },
+            "pre_layernorm_markers": {
+              "all_finite": true,
+              "byte_identical": true,
+              "max_absolute_difference_F64_display": 0.0,
+              "word_mismatches": 0,
+              "words": 5376
+            },
+            "price_logits": {
+              "all_finite": true,
+              "byte_identical": true,
+              "max_absolute_difference_F64_display": 0.0,
+              "word_mismatches": 0,
+              "words": 7
+            },
+            "raw_price_probs": {
+              "all_finite": true,
+              "byte_identical": true,
+              "max_absolute_difference_F64_display": 0.0,
+              "word_mismatches": 0,
+              "words": 7
+            },
+            "scorer1_input": {
+              "all_finite": true,
+              "byte_identical": true,
+              "max_absolute_difference_F64_display": 0.0,
+              "word_mismatches": 0,
+              "words": 5376
+            },
+            "scorer3_input": {
+              "all_finite": true,
+              "byte_identical": true,
+              "max_absolute_difference_F64_display": 0.0,
+              "word_mismatches": 0,
+              "words": 5376
+            }
+          }
+        },
+        {
+          "artifacts": {
+            "act2_input": {
+              "bytes": 1024,
+              "name": "CALL_04_act2_input.f32le.bin",
+              "sha256": "f8c96e4f5cfe68607d061a32d26328d2404c73ead85ab58a9a3a70391667d2b2"
+            },
+            "act_input": {
+              "bytes": 3088,
+              "name": "CALL_04_act_input.f32le.bin",
+              "sha256": "f6bcba74e0d10aa025e3bfb32a5720e9955d5dd6c96755e1781d74375977ae29"
+            },
+            "action_logits": {
+              "bytes": 8,
+              "name": "CALL_04_action_logits.f32le.bin",
+              "sha256": "f92020ce759fe47da52f22a083ecf003e7a684bd2c8c7c1558580b0178805f93"
+            },
+            "encoder_cls_and_markers": {
+              "bytes": 24576,
+              "name": "CALL_04_encoder_cls_and_markers.f32le.bin",
+              "sha256": "cd1d864a192b9d4974ad3a8c1d264c7bf691d141d94564e2da0cefaf5711d290"
+            },
+            "pre_layernorm_markers": {
+              "bytes": 21504,
+              "name": "CALL_04_pre_layernorm_markers.f32le.bin",
+              "sha256": "b1c6d418cbf5c7d5987f94c9a39df412446beb2dad63975c1548df06b13abb64"
+            },
+            "price_logits": {
+              "bytes": 28,
+              "name": "CALL_04_price_logits.f32le.bin",
+              "sha256": "226d34a21e4db04b0b14754b58236014766bad8cbd49a02727efb2fd1c990e74"
+            },
+            "raw_price_probs": {
+              "bytes": 28,
+              "name": "CALL_04_raw_price_probs.f32le.bin",
+              "sha256": "58d819df00a558a275a101a3703ed9fcbd99753c661467d091879f3fa308dfac"
+            },
+            "scorer1_input": {
+              "bytes": 21504,
+              "name": "CALL_04_scorer1_input.f32le.bin",
+              "sha256": "16d8b7973ed795e60b62f44173254ee9280ea39c8e8b02c529240296a595ac8b"
+            },
+            "scorer3_input": {
+              "bytes": 21504,
+              "name": "CALL_04_scorer3_input.f32le.bin",
+              "sha256": "e22f451610d44aa5e67f7280cf6a98ada8c6f62e7bb8339513024d4cd18d3d50"
+            }
+          },
+          "historical_saved_outputs_all_bitmatch": false,
+          "index": 31,
+          "ledger": {
+            "ACT_host_returned": 5,
+            "ACT_host_started": 5,
+            "call_intents": 5,
+            "derived_raw_softmax_returned": 5,
+            "derived_raw_softmax_started": 5,
+            "encoder_hook_returns": 5,
+            "encoder_host_returned": 5,
+            "encoder_host_started": 5,
+            "experimental_parameter_edits": 0,
+            "full_model_returned": 5,
+            "full_model_started": 5,
+            "model_loader_returned": 1,
+            "model_loader_started": 1,
+            "observers_completed": 5,
+            "optimizer_steps": 0,
+            "post_snapshot_network_attempts": 0,
+            "public_cache_files_opened": 0,
+            "public_download_attempts": 0,
+            "public_redirects": 0,
+            "public_snapshot_attempts": 0,
+            "public_snapshot_bytes_read": 0,
+            "public_snapshot_returned": 0,
+            "resident_constructor_returned": 1,
+            "resident_constructor_started": 1,
+            "restore_current_child_returned": 1,
+            "restore_current_child_started": 1,
+            "runtime_warmups": 0,
+            "scorer_host_returned": 5,
+            "scorer_host_started": 5,
+            "torch_import_returned": 1,
+            "torch_import_started": 1
+          },
+          "old_saved_word_checks": {
+            "act2_input": {
+              "all_finite": true,
+              "byte_identical": false,
+              "max_absolute_difference_F64_display": 0.00079345703125,
+              "word_mismatches": 122,
+              "words": 256
+            },
+            "act_input": {
+              "all_finite": true,
+              "byte_identical": false,
+              "max_absolute_difference_F64_display": 0.000213623046875,
+              "word_mismatches": 732,
+              "words": 772
+            },
+            "action_logits": {
+              "all_finite": true,
+              "byte_identical": false,
+              "max_absolute_difference_F64_display": 0.000244140625,
+              "word_mismatches": 2,
+              "words": 2
+            },
+            "price_logits": {
+              "all_finite": true,
+              "byte_identical": false,
+              "max_absolute_difference_F64_display": 1.2159347534179688e-05,
+              "word_mismatches": 7,
+              "words": 7
+            },
+            "raw_price_probs": {
+              "all_finite": true,
+              "byte_identical": false,
+              "max_absolute_difference_F64_display": 4.231929779052734e-06,
+              "word_mismatches": 7,
+              "words": 7
+            },
+            "scorer1_input": {
+              "all_finite": true,
+              "byte_identical": false,
+              "max_absolute_difference_F64_display": 9.059906005859375e-06,
+              "word_mismatches": 5197,
+              "words": 5376
+            },
+            "scorer3_input": {
+              "all_finite": true,
+              "byte_identical": false,
+              "max_absolute_difference_F64_display": 4.57763671875e-05,
+              "word_mismatches": 4216,
+              "words": 5376
+            }
+          },
+          "ordinal": 4,
+          "repeat": 0,
+          "repeat_all_bitmatch": null,
+          "same_worker_repeat_checks": {}
+        },
+        {
+          "artifacts": {
+            "act2_input": {
+              "bytes": 1024,
+              "name": "CALL_05_act2_input.f32le.bin",
+              "sha256": "f8c96e4f5cfe68607d061a32d26328d2404c73ead85ab58a9a3a70391667d2b2"
+            },
+            "act_input": {
+              "bytes": 3088,
+              "name": "CALL_05_act_input.f32le.bin",
+              "sha256": "f6bcba74e0d10aa025e3bfb32a5720e9955d5dd6c96755e1781d74375977ae29"
+            },
+            "action_logits": {
+              "bytes": 8,
+              "name": "CALL_05_action_logits.f32le.bin",
+              "sha256": "f92020ce759fe47da52f22a083ecf003e7a684bd2c8c7c1558580b0178805f93"
+            },
+            "encoder_cls_and_markers": {
+              "bytes": 24576,
+              "name": "CALL_05_encoder_cls_and_markers.f32le.bin",
+              "sha256": "cd1d864a192b9d4974ad3a8c1d264c7bf691d141d94564e2da0cefaf5711d290"
+            },
+            "pre_layernorm_markers": {
+              "bytes": 21504,
+              "name": "CALL_05_pre_layernorm_markers.f32le.bin",
+              "sha256": "b1c6d418cbf5c7d5987f94c9a39df412446beb2dad63975c1548df06b13abb64"
+            },
+            "price_logits": {
+              "bytes": 28,
+              "name": "CALL_05_price_logits.f32le.bin",
+              "sha256": "226d34a21e4db04b0b14754b58236014766bad8cbd49a02727efb2fd1c990e74"
+            },
+            "raw_price_probs": {
+              "bytes": 28,
+              "name": "CALL_05_raw_price_probs.f32le.bin",
+              "sha256": "58d819df00a558a275a101a3703ed9fcbd99753c661467d091879f3fa308dfac"
+            },
+            "scorer1_input": {
+              "bytes": 21504,
+              "name": "CALL_05_scorer1_input.f32le.bin",
+              "sha256": "16d8b7973ed795e60b62f44173254ee9280ea39c8e8b02c529240296a595ac8b"
+            },
+            "scorer3_input": {
+              "bytes": 21504,
+              "name": "CALL_05_scorer3_input.f32le.bin",
+              "sha256": "e22f451610d44aa5e67f7280cf6a98ada8c6f62e7bb8339513024d4cd18d3d50"
+            }
+          },
+          "historical_saved_outputs_all_bitmatch": false,
+          "index": 31,
+          "ledger": {
+            "ACT_host_returned": 6,
+            "ACT_host_started": 6,
+            "call_intents": 6,
+            "derived_raw_softmax_returned": 6,
+            "derived_raw_softmax_started": 6,
+            "encoder_hook_returns": 6,
+            "encoder_host_returned": 6,
+            "encoder_host_started": 6,
+            "experimental_parameter_edits": 0,
+            "full_model_returned": 6,
+            "full_model_started": 6,
+            "model_loader_returned": 1,
+            "model_loader_started": 1,
+            "observers_completed": 6,
+            "optimizer_steps": 0,
+            "post_snapshot_network_attempts": 0,
+            "public_cache_files_opened": 0,
+            "public_download_attempts": 0,
+            "public_redirects": 0,
+            "public_snapshot_attempts": 0,
+            "public_snapshot_bytes_read": 0,
+            "public_snapshot_returned": 0,
+            "resident_constructor_returned": 1,
+            "resident_constructor_started": 1,
+            "restore_current_child_returned": 1,
+            "restore_current_child_started": 1,
+            "runtime_warmups": 0,
+            "scorer_host_returned": 6,
+            "scorer_host_started": 6,
+            "torch_import_returned": 1,
+            "torch_import_started": 1
+          },
+          "old_saved_word_checks": {
+            "act2_input": {
+              "all_finite": true,
+              "byte_identical": false,
+              "max_absolute_difference_F64_display": 0.00079345703125,
+              "word_mismatches": 122,
+              "words": 256
+            },
+            "act_input": {
+              "all_finite": true,
+              "byte_identical": false,
+              "max_absolute_difference_F64_display": 0.000213623046875,
+              "word_mismatches": 732,
+              "words": 772
+            },
+            "action_logits": {
+              "all_finite": true,
+              "byte_identical": false,
+              "max_absolute_difference_F64_display": 0.000244140625,
+              "word_mismatches": 2,
+              "words": 2
+            },
+            "price_logits": {
+              "all_finite": true,
+              "byte_identical": false,
+              "max_absolute_difference_F64_display": 1.2159347534179688e-05,
+              "word_mismatches": 7,
+              "words": 7
+            },
+            "raw_price_probs": {
+              "all_finite": true,
+              "byte_identical": false,
+              "max_absolute_difference_F64_display": 4.231929779052734e-06,
+              "word_mismatches": 7,
+              "words": 7
+            },
+            "scorer1_input": {
+              "all_finite": true,
+              "byte_identical": false,
+              "max_absolute_difference_F64_display": 9.059906005859375e-06,
+              "word_mismatches": 5197,
+              "words": 5376
+            },
+            "scorer3_input": {
+              "all_finite": true,
+              "byte_identical": false,
+              "max_absolute_difference_F64_display": 4.57763671875e-05,
+              "word_mismatches": 4216,
+              "words": 5376
+            }
+          },
+          "ordinal": 5,
+          "repeat": 1,
+          "repeat_all_bitmatch": true,
+          "same_worker_repeat_checks": {
+            "act2_input": {
+              "all_finite": true,
+              "byte_identical": true,
+              "max_absolute_difference_F64_display": 0.0,
+              "word_mismatches": 0,
+              "words": 256
+            },
+            "act_input": {
+              "all_finite": true,
+              "byte_identical": true,
+              "max_absolute_difference_F64_display": 0.0,
+              "word_mismatches": 0,
+              "words": 772
+            },
+            "action_logits": {
+              "all_finite": true,
+              "byte_identical": true,
+              "max_absolute_difference_F64_display": 0.0,
+              "word_mismatches": 0,
+              "words": 2
+            },
+            "encoder_cls_and_markers": {
+              "all_finite": true,
+              "byte_identical": true,
+              "max_absolute_difference_F64_display": 0.0,
+              "word_mismatches": 0,
+              "words": 6144
+            },
+            "pre_layernorm_markers": {
+              "all_finite": true,
+              "byte_identical": true,
+              "max_absolute_difference_F64_display": 0.0,
+              "word_mismatches": 0,
+              "words": 5376
+            },
+            "price_logits": {
+              "all_finite": true,
+              "byte_identical": true,
+              "max_absolute_difference_F64_display": 0.0,
+              "word_mismatches": 0,
+              "words": 7
+            },
+            "raw_price_probs": {
+              "all_finite": true,
+              "byte_identical": true,
+              "max_absolute_difference_F64_display": 0.0,
+              "word_mismatches": 0,
+              "words": 7
+            },
+            "scorer1_input": {
+              "all_finite": true,
+              "byte_identical": true,
+              "max_absolute_difference_F64_display": 0.0,
+              "word_mismatches": 0,
+              "words": 5376
+            },
+            "scorer3_input": {
+              "all_finite": true,
+              "byte_identical": true,
+              "max_absolute_difference_F64_display": 0.0,
+              "word_mismatches": 0,
+              "words": 5376
+            }
+          }
+        }
+      ]
+    },
+    "encoder_features_are_new_full_forward_outputs": true,
+    "historical_bitmatch_diagnostic_only": false,
+    "new_epoch_repeat_qualification_passed": true,
+    "numeric_profile": {
+      "CUDA": null,
+      "HIP": null,
+      "autocast_cpu_enabled": false,
+      "compute_dtype": "torch.float32",
+      "configured_training_amp_dtype": "bf16",
+      "cpu_capability": "AVX512",
+      "default_dtype": "torch.float32",
+      "denormal_flush_requested": false,
+      "denormal_setter_returned_true": true,
+      "deterministic_algorithms_enabled": false,
+      "device_name": "CPU",
+      "encoder_reference_compile_config": null,
+      "floating_parameter_and_buffer_bytes": 1287646020,
+      "floating_parameter_and_buffer_count": 180,
+      "framework_compatibility_is_not_numerical_equivalence": true,
+      "generic_fp32_precision": "ieee",
+      "implementation_sources": [
+        {
+          "class": "transformers.models.modernbert.modeling_modernbert.ModernBertModel",
+          "source_bytes": 35097,
+          "source_sha256": "29b598c408582bd53c0a48ae34dce2cb008aefc5f6087b03c310b5ce7bb0de9b"
+        },
+        {
+          "class": "transformers.models.modernbert.configuration_modernbert.ModernBertConfig",
+          "source_bytes": 7878,
+          "source_sha256": "6bddc1471bde497acf90e786585df6bf2a4a43c913c572a1ba2e6b3315b2b648"
+        }
+      ],
+      "interop_threads": 1,
+      "intraop_threads": 2,
+      "mkl_available": true,
+      "mkldnn_conv_fp32_precision": "ieee",
+      "mkldnn_deterministic": false,
+      "mkldnn_enabled": true,
+      "mkldnn_matmul_fp32_precision": "ieee",
+      "mkldnn_rnn_fp32_precision": "ieee",
+      "openmp_available": true,
+      "packages": {
+        "anyio": {
+          "metadata_bytes": 4091,
+          "metadata_path": "/REDACTED_LOCAL_PATH",
+          "metadata_sha256": "cab41c4ad137ce03f81be673fbba956b0f7da9bf834ccda01e0c0fff5a4006ee",
+          "version": "4.11.0",
+          "wheel_native_bytes_fully_hashed": true
+        },
+        "certifi": {
+          "metadata_bytes": 2474,
+          "metadata_path": "/REDACTED_LOCAL_PATH",
+          "metadata_sha256": "473c91e2c4fac51375a4d372db820754e959b83261d4135f68c6b4e3311a76d9",
+          "version": "2025.10.5",
+          "wheel_native_bytes_fully_hashed": true
+        },
+        "click": {
+          "metadata_bytes": 2621,
+          "metadata_path": "/REDACTED_LOCAL_PATH",
+          "metadata_sha256": "194c9dd81d567f9081f026c7e401060fbafa7bc147c8e0a58b3668b40a64c031",
+          "version": "8.4.2",
+          "wheel_native_bytes_fully_hashed": true
+        },
+        "filelock": {
+          "metadata_bytes": 2110,
+          "metadata_path": "/REDACTED_LOCAL_PATH",
+          "metadata_sha256": "808821a9d71b18dcb0c70e76a4dd36fdaf4ec45ab386303cbfef46b035ad3688",
+          "version": "3.20.0",
+          "wheel_native_bytes_fully_hashed": true
+        },
+        "fsspec": {
+          "metadata_bytes": 10397,
+          "metadata_path": "/REDACTED_LOCAL_PATH",
+          "metadata_sha256": "5663281a5ba84614179508a062cf64cf09577cf220d4a06444bed5d85e4ed81d",
+          "version": "2025.9.0",
+          "wheel_native_bytes_fully_hashed": true
+        },
+        "h11": {
+          "metadata_bytes": 8348,
+          "metadata_path": "/REDACTED_LOCAL_PATH",
+          "metadata_sha256": "28f326098ac09fcba79b8f180f96087c841fe2456215cb7b872a9c7d5cd19d64",
+          "version": "0.16.0",
+          "wheel_native_bytes_fully_hashed": true
+        },
+        "hf-xet": {
+          "metadata_bytes": 4882,
+          "metadata_path": "/REDACTED_LOCAL_PATH",
+          "metadata_sha256": "56388269c9d1fb62d668bd240aa759ccb0176f52f665137921d4c8dba26c02f6",
+          "version": "1.5.2",
+          "wheel_native_bytes_fully_hashed": true
+        },
+        "httpcore": {
+          "metadata_bytes": 21529,
+          "metadata_path": "/REDACTED_LOCAL_PATH",
+          "metadata_sha256": "fe2d4fda6199128978779e0cf27f3c045c531863fcdd987eacc74f3a18d41c21",
+          "version": "1.0.9",
+          "wheel_native_bytes_fully_hashed": true
+        },
+        "httpx": {
+          "metadata_bytes": 7052,
+          "metadata_path": "/REDACTED_LOCAL_PATH",
+          "metadata_sha256": "febb9b0f8f3e80d57c8199c304f35c4336e8581d1d18d7983c92766b82793b25",
+          "version": "0.28.1",
+          "wheel_native_bytes_fully_hashed": true
+        },
+        "huggingface-hub": {
+          "metadata_bytes": 16321,
+          "metadata_path": "/REDACTED_LOCAL_PATH",
+          "metadata_sha256": "9074a7b1a425e426705b35600411a126e90026b44475c3159b3b647edff1e1df",
+          "version": "1.31.0",
+          "wheel_native_bytes_fully_hashed": true
+        },
+        "idna": {
+          "metadata_bytes": 8378,
+          "metadata_path": "/REDACTED_LOCAL_PATH",
+          "metadata_sha256": "7c2c12c30f52ba237c4c81e59454804944025b9e6102cf1dcca9ebf5168411b0",
+          "version": "3.11",
+          "wheel_native_bytes_fully_hashed": true
+        },
+        "jinja2": {
+          "metadata_bytes": 2871,
+          "metadata_path": "/REDACTED_LOCAL_PATH",
+          "metadata_sha256": "68c5548fb67c4132a13898d9b31ec50c6bea2abdd915d921f214355c3a6499c8",
+          "version": "3.1.6",
+          "wheel_native_bytes_fully_hashed": true
+        },
+        "markdown-it-py": {
+          "metadata_bytes": 7288,
+          "metadata_path": "/REDACTED_LOCAL_PATH",
+          "metadata_sha256": "e9fcaa1e2daf3f96d840a09fbaaa394feaadf37a36d88a7b6b6b672487c65bfb",
+          "version": "4.0.0",
+          "wheel_native_bytes_fully_hashed": true
+        },
+        "markupsafe": {
+          "metadata_bytes": 2690,
+          "metadata_path": "/REDACTED_LOCAL_PATH",
+          "metadata_sha256": "12b4cc61a7fa288cf7667ee3f213786d9619db57fb33ff6f934afbcb5c12ec81",
+          "version": "3.0.3",
+          "wheel_native_bytes_fully_hashed": true
+        },
+        "mdurl": {
+          "metadata_bytes": 1638,
+          "metadata_path": "/REDACTED_LOCAL_PATH",
+          "metadata_sha256": "b53b29d48f499367053fda3c81e7ce27d2558380ebbf83e66023b02eb7ddd25d",
+          "version": "0.1.2",
+          "wheel_native_bytes_fully_hashed": true
+        },
+        "mpmath": {
+          "metadata_bytes": 8630,
+          "metadata_path": "/REDACTED_LOCAL_PATH",
+          "metadata_sha256": "44b66ea444b9c0d19ae94815d356bf047ae6b680c19268b5c265687cd6a81406",
+          "version": "1.3.0",
+          "wheel_native_bytes_fully_hashed": true
+        },
+        "networkx": {
+          "metadata_bytes": 6336,
+          "metadata_path": "/REDACTED_LOCAL_PATH",
+          "metadata_sha256": "18b28258a7a706532cc5e97549a0f1beb39ba7b299c085904367c4930d4f8b94",
+          "version": "3.5",
+          "wheel_native_bytes_fully_hashed": true
+        },
+        "numpy": {
+          "metadata_bytes": 7423,
+          "metadata_path": "/usr/lib/python3/dist-packages/numpy-2.3.5.dist-info/METADATA",
+          "metadata_sha256": "416e2240648c8132dd718a415fd97c0964038b85deec8f618a58ad13ebcce615",
+          "version": "2.3.5",
+          "wheel_native_bytes_fully_hashed": false
+        },
+        "packaging": {
+          "metadata_bytes": 3281,
+          "metadata_path": "/REDACTED_LOCAL_PATH",
+          "metadata_sha256": "5b611a609c38fefc3d616bf45d20aec98fb7d53f245daca9e2c30fc85c7ac282",
+          "version": "25.0",
+          "wheel_native_bytes_fully_hashed": true
+        },
+        "pygments": {
+          "metadata_bytes": 2512,
+          "metadata_path": "/REDACTED_LOCAL_PATH",
+          "metadata_sha256": "7ae100d67d67006c6479803dd835fcf47a9b59fac794441ea8e66aa7f5984d82",
+          "version": "2.19.2",
+          "wheel_native_bytes_fully_hashed": true
+        },
+        "pyyaml": {
+          "metadata_bytes": 2351,
+          "metadata_path": "/REDACTED_LOCAL_PATH",
+          "metadata_sha256": "03c3b415ed38d09faedc49360e930769b40c58f68585e6de00e2e4916a858d34",
+          "version": "6.0.3",
+          "wheel_native_bytes_fully_hashed": true
+        },
+        "regex": {
+          "metadata_bytes": 40468,
+          "metadata_path": "/REDACTED_LOCAL_PATH",
+          "metadata_sha256": "eb99666c7e87fa1ec497a3e959a985a75a20d744db2969bc7e5023e99e07d6c7",
+          "version": "2025.10.22",
+          "wheel_native_bytes_fully_hashed": true
+        },
+        "rich": {
+          "metadata_bytes": 18257,
+          "metadata_path": "/REDACTED_LOCAL_PATH",
+          "metadata_sha256": "222fe35ac48d4a6c59c49a59ca471bb9f7111bcf88f33897190bac074fd5c35f",
+          "version": "14.2.0",
+          "wheel_native_bytes_fully_hashed": true
+        },
+        "safetensors": {
+          "metadata_bytes": 4189,
+          "metadata_path": "/REDACTED_LOCAL_PATH",
+          "metadata_sha256": "645be7b8d55e91534f991d144dc9e279581ea8dbea1a8c5b0be14e529d01e345",
+          "version": "0.8.0",
+          "wheel_native_bytes_fully_hashed": true
+        },
+        "setuptools": {
+          "metadata_bytes": 6572,
+          "metadata_path": "/REDACTED_LOCAL_PATH",
+          "metadata_sha256": "7f890ca8dbc16b63b568c89312ed6a7f9f0a79d0b2b7f3c83bf796ac3d930615",
+          "version": "80.9.0",
+          "wheel_native_bytes_fully_hashed": true
+        },
+        "shellingham": {
+          "metadata_bytes": 3461,
+          "metadata_path": "/REDACTED_LOCAL_PATH",
+          "metadata_sha256": "183d80220a37493262795739dd357cc5bb3f49bd390cc9198d5180e5451a07fa",
+          "version": "1.5.4",
+          "wheel_native_bytes_fully_hashed": true
+        },
+        "sniffio": {
+          "metadata_bytes": 3875,
+          "metadata_path": "/REDACTED_LOCAL_PATH",
+          "metadata_sha256": "0b318b57098edeccf585e60a889a6b6a7b5c4086f3a9aa62eff76a1d3cee12d9",
+          "version": "1.3.1",
+          "wheel_native_bytes_fully_hashed": true
+        },
+        "sympy": {
+          "metadata_bytes": 12816,
+          "metadata_path": "/REDACTED_LOCAL_PATH",
+          "metadata_sha256": "b756c2fbfd5be05ac5bdb0ebca61f55618f30f633ed92d88a5687429313a7595",
+          "version": "1.14.0",
+          "wheel_native_bytes_fully_hashed": true
+        },
+        "tokenizers": {
+          "metadata_bytes": 9830,
+          "metadata_path": "/REDACTED_LOCAL_PATH",
+          "metadata_sha256": "67226b8d55c78feec1f100f38cd5b04ad7385af8484696b7fd332c1d8cec4345",
+          "version": "0.23.1",
+          "wheel_native_bytes_fully_hashed": true
+        },
+        "torch": {
+          "metadata_bytes": 35446,
+          "metadata_path": "/REDACTED_LOCAL_PATH",
+          "metadata_sha256": "8bbf94c86c3be6cf586385861d476b78cb66d19b67fef49ece4f7d68ca428cc3",
+          "version": "2.15.0+cpu",
+          "wheel_native_bytes_fully_hashed": false
+        },
+        "tqdm": {
+          "metadata_bytes": 57675,
+          "metadata_path": "/REDACTED_LOCAL_PATH",
+          "metadata_sha256": "688a1632df525a198fec52dcfefb1246d31eacee9c035aacac2d7eaf8d8ff669",
+          "version": "4.67.1",
+          "wheel_native_bytes_fully_hashed": true
+        },
+        "transformers": {
+          "metadata_bytes": 31391,
+          "metadata_path": "/REDACTED_LOCAL_PATH",
+          "metadata_sha256": "580eb0d3151a225af46a6828ab0801053b4376f198ce03717935e0b3738b30fb",
+          "version": "5.20.2",
+          "wheel_native_bytes_fully_hashed": true
+        },
+        "typer": {
+          "metadata_bytes": 16081,
+          "metadata_path": "/REDACTED_LOCAL_PATH",
+          "metadata_sha256": "338bbea20e04077e1d7ef2c3c8817d82eda95baa49177c69d6cf1d8b6a7b333e",
+          "version": "0.20.0",
+          "wheel_native_bytes_fully_hashed": true
+        },
+        "typing-extensions": {
+          "metadata_bytes": 3259,
+          "metadata_path": "/REDACTED_LOCAL_PATH",
+          "metadata_sha256": "c138378fe8f18934ac99de060535c53ec6c13aeed65e94c32641da7ee3192a72",
+          "version": "4.15.0",
+          "wheel_native_bytes_fully_hashed": true
+        }
+      },
+      "parameter_profile_unchanged": true,
+      "platform": {
+        "machine": "x86_64",
+        "release": "7.0.0-44-generic",
+        "system": "Linux",
+        "version": "#44-Ubuntu SMP PREEMPT_DYNAMIC Fri Nov  6 02:38:04 UTC 2026"
+      },
+      "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+      "same_as_T4_producer": false,
+      "same_as_historical_ROCm_producer": false,
+      "schema": "hepta-pocket72-new-rog-cpu-epoch-v1",
+      "seed": 20261007,
+      "torch": "2.15.0+cpu"
+    }
+  },
+  "schema": "hepta-pocket72-rog-cpu-sixff-report-v1",
+  "science_completed": true,
+  "scientific_attempt_reported": true,
+  "successful_call_requires_observers_completed_not_only_host_return": true,
+  "training_or_parameter_edits": 0,
+  "wall_seconds_before_report": 16.20478086709045
+}

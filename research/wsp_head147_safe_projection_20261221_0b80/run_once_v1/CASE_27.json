@@ -1,0 +1,183 @@
+{
+  "dual_lower_bound_valid": true,
+  "exact": {
+    "actual_point_norm_squared": "1379203853048313588828413087449089/324518553658426726783156020576256",
+    "all_rows_checked": 10,
+    "complementarity": "-9007199254740991/324518553658426726783156020576256",
+    "dual_lower_bound": "202824096036516704239472512860159/162259276829213363391578010288128",
+    "dual_nonnegative": true,
+    "exact_linear_feasible": false,
+    "exact_operations": 207,
+    "gap": "-18014398509481979/649037107316853453566312041152512",
+    "gap_identity": true,
+    "maximum_fraction_bits": 111,
+    "minimum_slack": "-1/18014398509481984",
+    "objective": "811296384146066798943491541958657/649037107316853453566312041152512",
+    "radius_reference_norm_squared": "37/4",
+    "stationarity_cost": "3/649037107316853453566312041152512",
+    "violated_indices": [
+      8
+    ],
+    "zero_feasible": true
+  },
+  "feasible_primal_upper_bound_valid": true,
+  "float_close_to_independent_optimum": true,
+  "independent_oracle": {
+    "counts": {
+      "infeasible": 10,
+      "kkt": 2,
+      "negative_dual": 224,
+      "singular": 150,
+      "subsets": 386
+    },
+    "maximum_fraction_bits": 6,
+    "objective": "5/4",
+    "operations": 63882,
+    "point": [
+      "-1",
+      "0",
+      "3/2",
+      "-1"
+    ]
+  },
+  "maximum_coordinate_error": "1/18014398509481984",
+  "name": "grid_n4_v1",
+  "problem": {
+    "bounds": [
+      "-2/2",
+      "-2/2",
+      "-3/2",
+      "-1/2",
+      "-1/2",
+      "-3/2",
+      "-2/2",
+      "-2/2",
+      "-1/2",
+      "-2/2"
+    ],
+    "matrix": [
+      [
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        -1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        -1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        -1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        -1
+      ],
+      [
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        -1,
+        1,
+        -1
+      ]
+    ],
+    "name": "grid_n4_v1",
+    "reference": [
+      "-4/2",
+      "-1/2",
+      "2/2",
+      "-4/2"
+    ]
+  },
+  "proposal": {
+    "active_indices": [
+      8,
+      0,
+      6
+    ],
+    "exact_feasibility_claimed": false,
+    "model_quality_claimed": false,
+    "multipliers": [
+      "0x1.fffffffffffffp-2",
+      "0x1.0000000000000p-1",
+      "0x1.0000000000001p-1"
+    ],
+    "point": [
+      "-0x1.0000000000000p+0",
+      "-0x1.0000000000000p-54",
+      "0x1.8000000000000p+0",
+      "-0x1.0000000000000p+0"
+    ],
+    "status": "FLOAT_TOLERANCE_REACHED",
+    "trace": [
+      {
+        "full": true,
+        "query": 1,
+        "removed": null,
+        "row": 8,
+        "step": "0x1.8000000000000p-1"
+      },
+      {
+        "full": true,
+        "query": 2,
+        "removed": null,
+        "row": 0,
+        "step": "0x1.5555555555555p-2"
+      },
+      {
+        "full": true,
+        "query": 3,
+        "removed": null,
+        "row": 6,
+        "step": "0x1.0000000000001p-1"
+      }
+    ],
+    "work": {
+      "full_steps": 3,
+      "linear_solves": 2,
+      "maximum_active_rows": 3,
+      "partial_steps": 0,
+      "qr_factorizations": 2,
+      "queries": 4,
+      "row_fetches": 3,
+      "singular_value_checks": 2,
+      "updates": 3
+    }
+  }
+}

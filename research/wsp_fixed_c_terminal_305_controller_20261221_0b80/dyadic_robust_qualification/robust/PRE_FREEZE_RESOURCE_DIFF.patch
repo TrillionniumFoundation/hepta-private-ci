@@ -1,0 +1,16 @@
+--- reviewed_v1
++++ frozen_v2
+@@ -264,11 +264,11 @@
+         os.fsync(fd)
+     finally:
+         os.close(fd)
+-    signal.alarm(0)
+     print(json.dumps({"status": result["status"], "counts": result["counts"],
+                       "post_fsync_cpu_seconds": time.process_time(),
+                       "post_fsync_wall_seconds": time.monotonic() - wall,
+-                      "written_file_bytes": written}, sort_keys=True))
++                      "written_file_bytes": written}, sort_keys=True), flush=True)
++    signal.alarm(0)
+ 
+ 
+ if __name__ == "__main__":

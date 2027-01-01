@@ -1,0 +1,113 @@
+{
+  "schema": "hepta.lsq159.numeric-receipt-source-origins.v1",
+  "references": [
+    {
+      "source_path": "/home/qian-qi/hepta-wsp-3b67/fresh_iid_prepare_v1/new_lsq159_package_v2/candidate/solve.py",
+      "materialized_path": "reference/solve.py",
+      "bytes": 6529,
+      "sha256": "4d1d0fa997eefb35dc4969331c16dd85a145dfae79913c060f872ba64dccaddd",
+      "materialization": "restored from previously observed complete UTF-8 source; byte SHA verified during preparation",
+      "executed_or_imported": false
+    },
+    {
+      "source_path": "/home/qian-qi/hepta-wsp-3b67/fresh_iid_prepare_v1/new_lsq159_package_v2/candidate/gram.py",
+      "materialized_path": "reference/gram.py",
+      "bytes": 4182,
+      "sha256": "7b6ac6658e250fc6dd429dfcecddf1e8b9b606413a3b60c2b2ba6ee4861e81a2",
+      "materialization": "restored from previously observed complete UTF-8 source; byte SHA verified during preparation",
+      "executed_or_imported": false
+    },
+    {
+      "source_path": "/home/qian-qi/hepta-wsp-3b67/fresh_iid_prepare_v1/new_lsq159_package_v2/candidate/common.py",
+      "materialized_path": "reference/common.py",
+      "bytes": 4424,
+      "sha256": "bcf5c98fd4079891ceb725d90b3f6c4a8e910c0e9b9d5c097c9e5aa41d708d6a",
+      "materialization": "restored from previously observed complete UTF-8 source; byte SHA verified during preparation",
+      "executed_or_imported": false
+    },
+    {
+      "source_path": "/home/qian-qi/hepta-wsp-3b67/fresh_iid_prepare_v1/new_lsq159_package_v2/candidate/exact.py",
+      "materialized_path": "reference/exact.py",
+      "bytes": 12187,
+      "sha256": "7cdad79bab7313a0e67743dab3778999d8358587d8a1827896d84f2c534e1707",
+      "materialization": "restored from previously observed complete UTF-8 source; byte SHA verified during preparation",
+      "executed_or_imported": false
+    },
+    {
+      "source_path": "/home/qian-qi/hepta-wsp-3b67/fresh_iid_prepare_v1/new_lsq159_package_v2/candidate/fit_worker.py",
+      "materialized_path": "reference/fit_worker.py",
+      "bytes": 3809,
+      "sha256": "38adb47b180801bc84a56e97869a67217d36ce1bf2355588c1715d4e02185941",
+      "materialization": "restored from previously observed complete UTF-8 source; byte SHA verified during preparation",
+      "executed_or_imported": false
+    },
+    {
+      "source_path": "/home/qian-qi/hepta-wsp-3b67/native_lsq159_design_v1/LAMBDA_AND_CERTIFICATE.zh.md",
+      "materialized_path": "reference/LAMBDA_AND_CERTIFICATE.zh.md",
+      "bytes": 9272,
+      "sha256": "a5ba9fda1f567aadeac04318494acae04b61de2020ece167ea24163ad79a483a",
+      "materialization": "restored from previously observed complete UTF-8 source; byte SHA verified during preparation",
+      "executed_or_imported": false
+    },
+    {
+      "source_path": "/home/qian-qi/hepta-wsp-3b67/native_lsq159_design_v1/NATIVE_KERNEL_CONTRACT.zh.md",
+      "materialized_path": "reference/NATIVE_KERNEL_CONTRACT.zh.md",
+      "bytes": 10128,
+      "sha256": "eb0df9b2b46e900f814cae1acfe3485ac3c5d7e3ab4c62ae318429bb2b5e4242",
+      "materialization": "restored from previously observed complete UTF-8 source; byte SHA verified during preparation",
+      "executed_or_imported": false
+    },
+    {
+      "source_path": "/home/qian-qi/hepta-wsp-3b67/native_lsq159_design_v1/PROTOCOL_DESIGN.json",
+      "materialized_path": "reference/PROTOCOL_DESIGN.json",
+      "bytes": 6210,
+      "sha256": "81350aab9b11c961dd71044a38c25742ca785862082a52d1207c40ae1e6ab213",
+      "materialization": "restored from previously observed complete UTF-8 source; byte SHA verified during preparation",
+      "executed_or_imported": false
+    }
+  ],
+  "constraint_values": {
+    "source": "explicit root-approved original LS159 fit contract, checked as complete canonical fit_constraints against each supplied GRAM",
+    "matrix_lower_bound": "1/131072",
+    "radius": "708199901541993/1125899906842624",
+    "reservation": "1099511627775/1099511627776"
+  },
+  "mathematical_origin": {
+    "certificate_functions": "reference/solve.py",
+    "compiled_matrix_definition": "reference/gram.py",
+    "fit_binding": "reference/fit_worker.py",
+    "residual_decoder": "reference/exact.py"
+  },
+  "runtime_base": {
+    "repository": "TrillionniumFoundation/hepta-runtime",
+    "commit": "2a6b3e4ccd93b69039a8ad5fc1457a1b5dd51f27",
+    "branch": "codex/wsp-owned-close-20261225-3b67",
+    "pull_request": 734,
+    "production_files_changed": false,
+    "observed_sources": [
+      {
+        "path": "workers/weight/weight_runtime/native_quality.py",
+        "sha256": "9b7928a9d1cbc2138f1324358f3268dd448638522e24a986ff2a5f642422dd38",
+        "git_blob": "b5c3b1294bc846a422ca4368b63d7ea98a4f1462"
+      },
+      {
+        "path": "workers/weight/weight_runtime/native_lifecycle.py",
+        "sha256": "eca622013d1528ec9fa23aaa6779c4d67b72f937436bd6634c608d96e4b89f35",
+        "git_blob": "8ced7acafe2f531b9b3a53818f3d1f3989b31885"
+      },
+      {
+        "path": "workers/weight/weight_runtime/native_factory.py",
+        "sha256": "cde962a5310290eae197d1a4bee94c58aa499437757c509489fca5a7473068d6",
+        "git_blob": "0bdbc9dc5408bc29059115d17f493ba03ce0fc5e"
+      }
+    ]
+  },
+  "actual_lsq_kernel_receipt": null,
+  "no_claims": [
+    "full LDL native execution",
+    "Core budget sufficient",
+    "new provider registered",
+    "production deployment",
+    "quality improvement"
+  ]
+}

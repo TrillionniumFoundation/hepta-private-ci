@@ -1,0 +1,61 @@
+{
+  "schema": "hepta.hcsn.posterior48.root-stored-review.v1",
+  "execution_id": "a75c1ba6-08bb-45d7-875f-fe29e752ab16",
+  "utc": "2026-12-31T08:53:39.098162+00:00",
+  "python": "3.12.16",
+  "reviewer_sha256": "5f421ae87f5abc8986f01675cac0eb1b955a9785d69d4325370e4c49d23d3b32",
+  "science_commit": "83a71aaa19411041c75cffcec19d756046f53ef1",
+  "archive_sha256": "19307dbe9abad7dfecdfb759d32b4a977bc0682eba7f4ef6c414d0bab682309d",
+  "new_lp_calls": 0,
+  "new_core_calls": 0,
+  "new_filter_replays": 0,
+  "new_exact_probability_replays": 0,
+  "new_seeds": 0,
+  "status": "completed",
+  "checks": {
+    "archive_sources_execution_and_saved_resource_records": true,
+    "fixed_train_and_saved_probability_coordinates": true,
+    "both_actual_fields_all_constraints_and_duals": true
+  },
+  "models": {
+    "hcsn": {
+      "stored_cost_exact": "2230574934646519853519851/4835703278458516698824704",
+      "stored_cost_upper": 0.4612720851965845,
+      "weak_margin_dual_exact": "5862032277496560232366246644405960990552047530232868663/12864209705351672014233122158275401623242816569993068544",
+      "weak_margin_dual_lower": 0.4556853791848466,
+      "minimum_margin_excess_lower": 9.992490411147813e-06,
+      "stored_field_sha256": "d6da1a416a44e6f2fa7817b587db7cb6643c78e84f2d2291a33ea6c55d0df8cd",
+      "rows": 354,
+      "actual_f32_under_budget_four": true,
+      "all_stored_margins_with_roundoff": true,
+      "all_48_dual_constraints": true,
+      "static_before": 90,
+      "static_after": 114,
+      "selected_errors_after": 0,
+      "static_old_correct_losses": 0,
+      "dynamic_old_sign_changes": 0,
+      "candidate_matches_saved_normalized_coefficients": true
+    },
+    "ewma": {
+      "stored_cost_exact": "36259336566553847897481161/77371252455336267181195264",
+      "stored_cost_upper": 0.4686409411232564,
+      "weak_margin_dual_exact": "31546185608428924629979424094097699458383107789549/68199161142400625766594758290735284805164171526144",
+      "weak_margin_dual_lower": 0.46255973064771466,
+      "minimum_margin_excess_lower": 1.0002241288267956e-05,
+      "stored_field_sha256": "0d9a565cc8f317fccbfc24187752a1ce0c9e68dcd6b4d54fabab70a245c617c7",
+      "rows": 354,
+      "actual_f32_under_budget_four": true,
+      "all_stored_margins_with_roundoff": true,
+      "all_48_dual_constraints": true,
+      "static_before": 90,
+      "static_after": 114,
+      "selected_errors_after": 0,
+      "static_old_correct_losses": 0,
+      "dynamic_old_sign_changes": 0,
+      "candidate_matches_saved_normalized_coefficients": true
+    }
+  },
+  "all_checks_passed": true,
+  "scope": "Archived TRAIN, q rows and F32 fields only. Exact rational arithmetic validates the saved-row acceptance and duals. No posterior-filter replay, no new optimization, no ideal-probability recalculation and no unseen-data or full-neural-chain theorem.",
+  "elapsed_seconds": 1.7269243109985837
+}

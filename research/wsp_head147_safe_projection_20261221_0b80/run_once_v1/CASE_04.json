@@ -1,0 +1,97 @@
+{
+  "dual_lower_bound_valid": true,
+  "exact": {
+    "actual_point_norm_squared": "4",
+    "all_rows_checked": 2,
+    "complementarity": "0",
+    "dual_lower_bound": "1/2",
+    "dual_nonnegative": true,
+    "exact_linear_feasible": true,
+    "exact_operations": 53,
+    "gap": "0",
+    "gap_identity": true,
+    "maximum_fraction_bits": 3,
+    "minimum_slack": "0",
+    "objective": "1/2",
+    "radius_reference_norm_squared": "5",
+    "stationarity_cost": "0",
+    "violated_indices": [],
+    "zero_feasible": true
+  },
+  "feasible_primal_upper_bound_valid": true,
+  "float_close_to_independent_optimum": true,
+  "independent_oracle": {
+    "counts": {
+      "infeasible": 1,
+      "kkt": 1,
+      "negative_dual": 1,
+      "singular": 1,
+      "subsets": 4
+    },
+    "maximum_fraction_bits": 2,
+    "objective": "1/2",
+    "operations": 88,
+    "point": [
+      "0",
+      "2"
+    ]
+  },
+  "maximum_coordinate_error": "0",
+  "name": "two_sided_zero",
+  "problem": {
+    "bounds": [
+      0,
+      0
+    ],
+    "matrix": [
+      [
+        1,
+        0
+      ],
+      [
+        -1,
+        0
+      ]
+    ],
+    "name": "two_sided_zero",
+    "reference": [
+      1,
+      2
+    ]
+  },
+  "proposal": {
+    "active_indices": [
+      1
+    ],
+    "exact_feasibility_claimed": false,
+    "model_quality_claimed": false,
+    "multipliers": [
+      "0x1.0000000000000p+0"
+    ],
+    "point": [
+      "0x0.0p+0",
+      "0x1.0000000000000p+1"
+    ],
+    "status": "FLOAT_TOLERANCE_REACHED",
+    "trace": [
+      {
+        "full": true,
+        "query": 1,
+        "removed": null,
+        "row": 1,
+        "step": "0x1.0000000000000p+0"
+      }
+    ],
+    "work": {
+      "full_steps": 1,
+      "linear_solves": 0,
+      "maximum_active_rows": 1,
+      "partial_steps": 0,
+      "qr_factorizations": 0,
+      "queries": 2,
+      "row_fetches": 1,
+      "singular_value_checks": 0,
+      "updates": 1
+    }
+  }
+}

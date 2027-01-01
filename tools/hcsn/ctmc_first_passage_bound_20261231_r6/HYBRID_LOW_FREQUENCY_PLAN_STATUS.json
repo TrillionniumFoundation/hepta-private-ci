@@ -1,0 +1,50 @@
+{
+  "schema": "hepta.hcsn.hybrid-low-frequency-design.v1",
+  "stage": "Pure proof and implementation design; no hybrid implementation or execution",
+  "predecessor_proof_commit": "5cb7c67bd521d4db578d711f10857551b304e342",
+  "predecessor_review_commit": "3b5ebb824a17ec17fdb319428794d536bbf826e6",
+  "implementation_target": "tools/hcsn/hybrid_uniform_bound_20261231_r9",
+  "fixed_panel": {
+    "D": "8/25",
+    "mus": [
+      "-1/5",
+      "0",
+      "1/5"
+    ],
+    "ell": "1/8",
+    "beta": "1/4",
+    "upper": "4",
+    "reset": "17/20",
+    "refractory": "1/5",
+    "Tmax": "6/5",
+    "q": "1/2",
+    "omega": "4096",
+    "upper_escape_q": "8",
+    "grids": [
+      {
+        "delta": "1/8",
+        "gate": "1/50"
+      },
+      {
+        "delta": "1/16",
+        "gate": "1/100"
+      }
+    ],
+    "channels": [
+      "fresh_internal_9/20",
+      "mixed_internal_beta_1/2_internal_5/4_1/4_refractory_remaining_1/10_1/4"
+    ]
+  },
+  "new_scientific_runs": 0,
+  "new_gaussian_reference_calls": 0,
+  "new_parameter_scans": 0,
+  "science_seconds_limit": 180,
+  "wrapper_seconds_limit": 240,
+  "peer_review_status": "New design pending; predecessor common-factor proof independently reviewed",
+  "v3_evidence_not_reused_as_hybrid_nodes": true,
+  "scope_limits": [
+    "Fixed coefficients, exact physical h and retained mode",
+    "Original twelve gates unchanged",
+    "No global-space, neural-gradient, moving-boundary or training-efficiency conclusion"
+  ]
+}

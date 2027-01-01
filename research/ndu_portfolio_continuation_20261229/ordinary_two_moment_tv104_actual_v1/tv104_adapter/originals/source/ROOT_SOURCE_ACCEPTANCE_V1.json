@@ -1,0 +1,318 @@
+{
+  "schema": "hepta.tv104-p256-adapter.root-independent-review.v1",
+  "status": "ACCEPT_SOURCE_AND_ORDINARY_TEST_SCOPE",
+  "source_packet": "9bbef8220f4fce4b9c58b8311cffe672d8aef03d",
+  "source_packet_bytes": 124137,
+  "source_packet_sha256": "0927caddf6961a660b075ea4a159648090d5d00b9cf1aba7157a055ad5cc7245",
+  "map": "febad23b1f1ef10292dd40a199d954a679c7f42d",
+  "freeze": "2c6380a38bfd31b14b77671dc61ca9dc4e2a91bc",
+  "reviewer": "root",
+  "full_semantic_reads": [
+    "New adapter 211 lines and initializer 2 lines",
+    "All 142 ordinary test lines",
+    "Original interval_fixed.py 130 lines and package initializer",
+    "Existing caller Work protocol and failure semantics",
+    "Entire METHOD_AND_API, TEST_PLAN, AUTHOR_SCOPE, freeze and candidate metadata"
+  ],
+  "source_identity_scope": "All 19 supplied texts independently hashed against their declared immutable Git identities; 10 inherited source pins are retained. Full semantic review of unchanged inherited theory/consumer files is not newly claimed.",
+  "manual_checks": [
+    {
+      "id": "S01",
+      "result": "PASS",
+      "finding": "Strict nominal dataclasses are re-admitted; expected and declared scope fields, epoch and complete ordered unique u32 axis are equal. ASCII labels are declarations, not source authentication."
+    },
+    {
+      "id": "S02",
+      "result": "PASS",
+      "finding": "N is an exact int in 1..2^40, B in 1..2^64-1, A in 0..B; bool is rejected. Every complete count is bounded before prefix addition, then sum equals N."
+    },
+    {
+      "id": "S03",
+      "result": "PASS",
+      "finding": "C=N*B is checked in the 104-bit domain; exact nonnegative mass coordinates are bounded before prefix addition and normalized before TV arithmetic. Zero coordinates and original order are preserved."
+    },
+    {
+      "id": "S04",
+      "result": "PASS",
+      "finding": "TV equals sum(abs(n_i-count_i*B))/(2*C). The implemented integer gate L1<=2*N*A is exactly the declared TV ball. Both normalized rows ensure all L1 prefixes and the limit stay below 2^105."
+    },
+    {
+      "id": "S05",
+      "result": "PASS",
+      "finding": "The exact unchanged rational(n,C) computes floor(n*2^256/C), ceil(n*2^256/C) in the genuine existing Interval class. n<=C<2^104 gives at most 360-bit product; endpoints at one need 257 bits; each width is 0 or 1 grid unit."
+    },
+    {
+      "id": "S06",
+      "result": "PASS",
+      "finding": "The complete exact row is normalized, hence sum lower<=2^256<=sum upper. Interval endpoint rows are not separately asserted to be normalized probability laws."
+    },
+    {
+      "id": "S07",
+      "result": "PASS",
+      "finding": "Fresh Progress retains input law and expected scope before the first metered step. Shared Work is caller owned, never copied or reset. Every step has before/after explicit checkpoint, and take may impose additional checks."
+    },
+    {
+      "id": "S08",
+      "result": "PASS",
+      "finding": "Partial prefixes and intervals remain available. Rational attempts/returns and last interval are updated in the documented order. The final provisional result is retained before the last checkpoint; returned is set only after that checkpoint succeeds."
+    },
+    {
+      "id": "S09",
+      "result": "PASS",
+      "finding": "No exception is caught or replaced by the adapter. Logical reservations are exactly 30+24*L and steps 24+6*L, giving 6174,1560 and3120 explicit checkpoints at L256. Import/startup and external clock enforcement remain outside these row counts."
+    },
+    {
+      "id": "S10",
+      "result": "PASS",
+      "finding": "All eight ordinary tests were read: hand-computed thirds, maximum C/256 axes/rare1/C, singleton endpoint, exact TV boundary/outside, ten strict type/range failures, three scope/axis failures, same shared budget across rows, and final checkpoint original exception."
+    },
+    {
+      "id": "S11",
+      "result": "PASS",
+      "finding": "Planned public calls sum21, successful returns5 and refusals/stops16. Successful output coordinates264 plus final-checkpoint retained2 give planned266 rational calls. These are source-plan counts, not executed test results."
+    },
+    {
+      "id": "S12",
+      "result": "PASS_WITH_SCOPE",
+      "finding": "No old public admission is widened. P256Law is not a legacy Problem and old evaluation._moments is not connected. Full robust value/gradient, one consistent P0, lower bound, rectangularity, statistical law coverage and physical fees remain separate work."
+    }
+  ],
+  "mandatory_findings": [],
+  "metadata": {
+    "script_blob": "e012e4aab261b3c30d0a7a5120c5380603c9f64c",
+    "safe_status": {
+      "job_id": "1a2cdf39e4d-13a23-5bc8",
+      "state": "succeeded",
+      "exit_code": 0,
+      "output_complete": true,
+      "output_durable": true,
+      "terminal_publication_confirmed": true,
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 3434,
+          "stored": 3434
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "timed_out": false,
+      "cancelled": false,
+      "automatic_retry": false
+    },
+    "result": {
+      "addition_rebuilt": [
+        {
+          "exact": true,
+          "lines": 211,
+          "path": "science_repo/tv104_p256_adapter_v1/adapter.py"
+        },
+        {
+          "exact": true,
+          "lines": 2,
+          "path": "science_repo/tv104_p256_adapter_v1/__init__.py"
+        },
+        {
+          "exact": true,
+          "lines": 142,
+          "path": "tests/test_adapter.py"
+        }
+      ],
+      "ast_only": [
+        {
+          "ast_nodes": 3,
+          "pass": true,
+          "path": "science_repo/categorical256_ndu_interval_v1/__init__.py"
+        },
+        {
+          "ast_nodes": 1095,
+          "pass": true,
+          "path": "science_repo/categorical256_ndu_interval_v1/interval_fixed.py"
+        },
+        {
+          "ast_nodes": 1750,
+          "pass": true,
+          "path": "science_repo/tv104_p256_adapter_v1/adapter.py"
+        },
+        {
+          "ast_nodes": 9,
+          "pass": true,
+          "path": "science_repo/tv104_p256_adapter_v1/__init__.py"
+        },
+        {
+          "ast_nodes": 1451,
+          "pass": true,
+          "path": "tests/test_adapter.py"
+        }
+      ],
+      "candidate_calls": 0,
+      "candidate_freeze_match": true,
+      "elapsed_ns": 8546093,
+      "file_count": 19,
+      "filesystem_writes": 0,
+      "freeze_payload_count": 17,
+      "identities": [
+        {
+          "bytes": 63,
+          "git_blob": "6066cee75de58a6e009ba93a5ef8c28e082e53e5",
+          "pass": true,
+          "path": "science_repo/categorical256_ndu_interval_v1/__init__.py"
+        },
+        {
+          "bytes": 4212,
+          "git_blob": "7d7bf149a0492c24849bdfc3a28a302202d7a437",
+          "pass": true,
+          "path": "science_repo/categorical256_ndu_interval_v1/interval_fixed.py"
+        },
+        {
+          "bytes": 8155,
+          "git_blob": "2e531d482cc2ae5559756216115fc5a63efd3956",
+          "pass": true,
+          "path": "basis/TV104_P256_INTERFACE_METHOD_V1_ZH.md"
+        },
+        {
+          "bytes": 13846,
+          "git_blob": "7ce0fc838dc58175f2248d700b219fa6aa34f2b0",
+          "pass": true,
+          "path": "basis/INDEPENDENT_REVIEW_TV104_P256_V1_ZH.md"
+        },
+        {
+          "bytes": 10182,
+          "git_blob": "e83426fdcfdd747f7b4639fcb393d5f41d4d4147",
+          "pass": true,
+          "path": "basis/consumer_contract.py"
+        },
+        {
+          "bytes": 3459,
+          "git_blob": "2f6327145a601bc3cdc58f3e7b1fd7d99ebf7830",
+          "pass": true,
+          "path": "basis/consumer_control.py"
+        },
+        {
+          "bytes": 5709,
+          "git_blob": "9c129fb4539b2fa2296596a12266810f8cb750c0",
+          "pass": true,
+          "path": "basis/consumer_evaluation.py"
+        },
+        {
+          "bytes": 3918,
+          "git_blob": "2c01e690377be3a1c3eb104b18a66fda74d09bd1",
+          "pass": true,
+          "path": "basis/consumer_interval_math.py"
+        },
+        {
+          "bytes": 2652,
+          "git_blob": "07f79068be7429b5a6a3e7419ca7192987c6f2ab",
+          "pass": true,
+          "path": "basis/ROOT_METHOD_ACCEPTANCE_V1.json"
+        },
+        {
+          "bytes": 10513,
+          "git_blob": "97f1e433d607ab66fda066e86c6a6fedc57e8e29",
+          "pass": true,
+          "path": "basis/tv_exact_law.py"
+        },
+        {
+          "bytes": 8166,
+          "git_blob": "4b5cc6d9539a44ec1d533df4180cc26678353b71",
+          "pass": true,
+          "path": "science_repo/tv104_p256_adapter_v1/adapter.py"
+        },
+        {
+          "bytes": 155,
+          "git_blob": "f1d2b38917fe9b672881c63b42d1451f297307ff",
+          "pass": true,
+          "path": "science_repo/tv104_p256_adapter_v1/__init__.py"
+        },
+        {
+          "bytes": 6390,
+          "git_blob": "947a25f7ffb036aac42b94bf1d7525916fd6c66a",
+          "pass": true,
+          "path": "tests/test_adapter.py"
+        },
+        {
+          "bytes": 7901,
+          "git_blob": "61404aed4871f9c672e1a3a04a89dab7ce9d2703",
+          "pass": true,
+          "path": "METHOD_AND_API_V1_ZH.md"
+        },
+        {
+          "bytes": 3250,
+          "git_blob": "e41e76ea630de64527cd0971ac854c681402aad7",
+          "pass": true,
+          "path": "TEST_PLAN_V1.json"
+        },
+        {
+          "bytes": 3338,
+          "git_blob": "82531fce706f32e607173e924ac0ce7050b8d8ff",
+          "pass": true,
+          "path": "AUTHOR_SCOPE_V1.json"
+        },
+        {
+          "bytes": 15631,
+          "git_blob": "7f75405dfd7bcdacf9e9e3c6fd72638d0cf4dbfd",
+          "pass": true,
+          "path": "ADDITION_V1.patch"
+        },
+        {
+          "bytes": 5313,
+          "git_blob": "2c6380a38bfd31b14b77671dc61ca9dc4e2a91bc",
+          "pass": true,
+          "path": "SOURCE_FREEZE_V1.json"
+        },
+        {
+          "bytes": 1315,
+          "git_blob": "44968247edfd5dc5142ec15e8dadb487353c4395",
+          "pass": true,
+          "path": "SOURCE_CANDIDATE_V1.json"
+        }
+      ],
+      "model_calls": 0,
+      "new_python_lines": 355,
+      "packet_bytes": 124137,
+      "passed": true,
+      "provider_calls": 0,
+      "reference_calls": 0,
+      "schema": "hepta.tv104-p256-adapter.root-source-metadata.v1",
+      "source_imports": 0,
+      "test_plan_call_sum": 21,
+      "tests_executed": 0,
+      "unchanged_inherited_count": 10
+    }
+  },
+  "ordinary_execution_scope": {
+    "executor": "runtime_compute",
+    "already_authorized_by_user": true,
+    "source_tests": "tests/test_adapter.py",
+    "methods": 8,
+    "public_calls": 21,
+    "planned_rational_calls": 266,
+    "additional_scientific_variants": 0,
+    "use_existing_execution_path": true,
+    "no_new_qualification_framework": true,
+    "actual_completed_so_far": 0
+  },
+  "claims": {
+    "tests_executed_by_root": 0,
+    "candidate_calls_by_root": 0,
+    "model_calls": 0,
+    "scientific_acceptance": false,
+    "robust_consumer_connected": false,
+    "natural_calibration": null,
+    "physical_fee": null,
+    "hia_execution": false
+  }
+}

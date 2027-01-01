@@ -1,0 +1,91 @@
+{
+  "schema": "hepta.uniformization-independent-reference.basis.v1",
+  "status": "SOURCE_ONLY",
+  "candidate_root": "/workspace/scratch/ca8ebade3ce1/root_uniformization_v1",
+  "candidate_source_freeze_sha256": "43aef9b4d281b39c158db60cc4c005d8cc269b99dd0eab5d2b7468022603bc45",
+  "freshly_read": [
+    {
+      "path": "science_repo/finite_ctmc_uniformization_v1/contract.py",
+      "absolute_path": "/workspace/scratch/ca8ebade3ce1/root_uniformization_v1/science_repo/finite_ctmc_uniformization_v1/contract.py",
+      "bytes": 3245,
+      "lines": 70,
+      "sha256": "4645338e0440fa554ea363014f030c695f23cab8850dfbd678dd7fbbb95ce29d",
+      "retained_path": "basis/candidate_contract.py.source",
+      "scope": "Full source or metadata read; SHA verified locally."
+    },
+    {
+      "path": "METHOD_AND_BOUNDS_V1_ZH.md",
+      "absolute_path": "/workspace/scratch/ca8ebade3ce1/root_uniformization_v1/METHOD_AND_BOUNDS_V1_ZH.md",
+      "bytes": 7847,
+      "lines": 105,
+      "sha256": "5613c8fbd7ca0d752a44224b1d54b0585f0caba0beebc449b33881c3b8fc8543",
+      "retained_path": "basis/CANDIDATE_METHOD_AND_BOUNDS_V1_ZH.md",
+      "scope": "Full source or metadata read; SHA verified locally."
+    },
+    {
+      "path": "BASIS_V1.json",
+      "absolute_path": "/workspace/scratch/ca8ebade3ce1/root_uniformization_v1/BASIS_V1.json",
+      "bytes": 1380,
+      "lines": 42,
+      "sha256": "64adf3a789d72a1a47f8188670043a9404574e17471ce0d38430b12197f7927b",
+      "retained_path": "basis/CANDIDATE_BASIS_V1.json",
+      "scope": "Full source or metadata read; SHA verified locally."
+    },
+    {
+      "path": "SOURCE_FREEZE_V1.json",
+      "absolute_path": "/workspace/scratch/ca8ebade3ce1/root_uniformization_v1/SOURCE_FREEZE_V1.json",
+      "bytes": 1368,
+      "lines": 44,
+      "sha256": "43aef9b4d281b39c158db60cc4c005d8cc269b99dd0eab5d2b7468022603bc45",
+      "retained_path": "basis/CANDIDATE_SOURCE_FREEZE_V1.json",
+      "scope": "Full source or metadata read; SHA verified locally."
+    }
+  ],
+  "candidate_runtime_not_read_by_reference_author": [
+    "science_repo/finite_ctmc_uniformization_v1/core.py",
+    "science_repo/finite_ctmc_uniformization_v1/work.py",
+    "science_repo/finite_ctmc_uniformization_v1/__init__.py"
+  ],
+  "cached_work_basis": {
+    "path": "basis/QUALIFIED_WORK_V2.py.source",
+    "bytes": 6341,
+    "lines": 172,
+    "sha256": "3d3b39cf2bdce4937494acaa7cf73e9b1999fe71ab567427ab6b03fe172aedd9",
+    "prior_blob_sha": "302562d2671259817830f56ac7cef10559d193b5",
+    "fresh_git_fetch": false,
+    "scope": "Exact previously retained complete source; read only to check rejection codes and tick semantics; never imported or reused by the reference."
+  },
+  "api_handoff": {
+    "provider": "/root/runtime_compute",
+    "method": "Independent source reviewer supplied the public API without the numerical implementation.",
+    "entry": "semigroup_direction(value: FiniteGeneratorPath, *, deadline_ns: int, operation_limit: int = 65536)",
+    "result_fields": [
+      "transition",
+      "direction",
+      "row_total_variation_bound",
+      "direction_row_l1_bound",
+      "poisson_mass_lower",
+      "poisson_first_moment_lower",
+      "exp_negative_bracket",
+      "rate",
+      "horizon",
+      "work"
+    ],
+    "error": "UniformizationError(code,work)",
+    "deadline": "UniformizationDeadline(work), TimeoutError, code DEADLINE",
+    "fresh_core_source_read_by_reference_author": false
+  },
+  "runtime_dependencies": [
+    "Python standard library: dataclasses, fractions, math.gcd, time.monotonic_ns",
+    "Local reference_guard.py",
+    "Local fixtures.py, independent from the reference"
+  ],
+  "candidate_imports": 0,
+  "reference_imports": 0,
+  "ast_runs": 0,
+  "candidate_calls": 0,
+  "reference_calls": 0,
+  "model_calls": 0,
+  "native_calls": 0,
+  "git_requests": 0
+}

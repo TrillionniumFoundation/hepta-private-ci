@@ -1,0 +1,85 @@
+{
+  "schema": "hepta.f64-moment-residual.author-scope.v1",
+  "status": "SOURCE_ONLY_V2_CORE_REVIEWED_INTEGRATION_REVIEW_PENDING",
+  "author": "ROOT integer optimization; general_ndu_solver V2 binding author",
+  "scientific_scope": "EXACT_REAL_PROBLEM_OF_SUPPLIED_F64_WORDS",
+  "author_changes": {
+    "replaced_runtime_files": 1,
+    "fixture_runtime_changes": 0,
+    "old_rust_source_modified": 0,
+    "old_experiments_modified": 0
+  },
+  "fixed_domain": {
+    "atoms": "1..4",
+    "counts": "u32 with total 1..1e9",
+    "payoff": "[-M,0]",
+    "M": "[exact original F64 1e-8 word,4]",
+    "delta": "[same minimum,1e6]",
+    "profile": "rho>lambda>=0; rho<=1e6; beta>=0; beta*M<=1 exactly; exact real capacity strictly above R",
+    "candidate": "in [-M,0]"
+  },
+  "paper_bounds": {
+    "sqrt_grid_bits": 96,
+    "cosh_included_terms": "n=0..24",
+    "atanh_included_terms": "j=0..40",
+    "f64_ceiling_index_steps": 63,
+    "normalized_success_integer_bits_strictly_below": 400000,
+    "normal_bit_cap": 524288,
+    "raw_bit_cap": 1048576,
+    "success_logical_primitives_upper": 1643,
+    "logical_operation_cap": 4096,
+    "cooperative_deadline_ns": 5000000000,
+    "math_wire_upper_bytes": 2621773,
+    "logcosh_primitives_upper": 1049,
+    "log_primitives_exact_success": 308,
+    "new_series_integer_bits_strictly_below": 362000
+  },
+  "author_self_checks": [
+    "All parent87 source bodies retained in immutable parent packet; only explicitly versioned V2 bodies change here.",
+    "ROOT integer-series proof and new166-line module received independent30-item review; this binding is not an independent review of itself.",
+    "Ordinary source/hash/JSON manipulation only; no AST/import/fixture/candidate/reference execution.",
+    "Fixed fixture and all mathematical relationship/anchor reader code remain byte-exact, except documented work metadata changes.",
+    "Prior failed P08 and UNKNOWN remain preserved; no5-second success guarantee is inferred from1643 logical primitives."
+  ],
+  "limitations": [
+    "Author self-checks are not an independent peer.",
+    "Cooperative time checks do not guarantee all legal large inputs finish in five seconds or hard preemption of one bigint primitive.",
+    "The real sufficient range check does not claim native floating constructor acceptance.",
+    "No actual native input/output pair is authenticated; synthetic cases are not native observations.",
+    "P10 coarse anchor is not an independent high-precision transcendental oracle.",
+    "No runtime qualification, complete artifact writer, resource supervision, final RUN or provider authority is implemented here.",
+    "No changes to old numerical_error_bound=None, failure records or UNKNOWN."
+  ],
+  "actual_authoring": {
+    "AST": 0,
+    "Python_import": 0,
+    "fixture_factory": 0,
+    "residual_core": 0,
+    "isqrt_or_series": 0,
+    "root_solver": 0,
+    "native": 0,
+    "model": 0,
+    "provider": 0,
+    "git_ref_updates": 0
+  },
+  "unknown": {
+    "native_origin": null,
+    "physical_cost": null,
+    "model_error": null,
+    "probability_projection_error": null,
+    "actual_numerical_error": null
+  },
+  "execution_authority": "DENY_ALL",
+  "revision": {
+    "source_revision": "LOGCOSH_INTEGER_V2",
+    "legacy_filenames_and_namespaces_retained": true,
+    "original_objects_preserved_in": "5b38adff322a14c1638ddab5f5cfce03bb93c2f7",
+    "execution_authority": "DENY_ALL"
+  },
+  "optimization_review": {
+    "blob": "59583c58ad9229de09a4ba230fa468a14b9338cf",
+    "bytes": 16871,
+    "sha256": "0fa9365a6e5a4fc5511a9a7354796f9cff032a3b56dbc03ac708e585caf06cab"
+  },
+  "integration_review": null
+}

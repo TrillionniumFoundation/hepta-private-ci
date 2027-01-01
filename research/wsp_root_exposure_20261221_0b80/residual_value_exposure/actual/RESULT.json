@@ -1,0 +1,400 @@
+{
+  "all_state_value_gate_passed": true,
+  "completed": true,
+  "counts_before_result": {
+    "backward_selected_edges": 934,
+    "backward_states": 1668,
+    "combined_backward_passes": 6,
+    "cvar_evaluations": 12,
+    "forward_distribution_passes": 6,
+    "forward_path_edges": 50,
+    "forward_selected_edges": 934,
+    "forward_states": 1668,
+    "laws_validated": 2,
+    "normalized_edges": 578,
+    "normalized_rows": 450,
+    "output_bytes": 162371,
+    "saved_delta_equalities": 556,
+    "stoploss_knot_comparisons": 14,
+    "stored_numeric_words": 5050,
+    "terminal_path_atoms": 18
+  },
+  "full177_qualified": false,
+  "independent_holdout": false,
+  "laws": {
+    "independent": {
+      "comparisons": {
+        "e6": {
+          "all_state_nonregression": true,
+          "negative_states": [],
+          "positive_states": [
+            1,
+            3,
+            5,
+            6,
+            8,
+            11,
+            14,
+            17,
+            20
+          ],
+          "risk": {
+            "knots": [
+              {
+                "loss_threshold": "-3551239579487931/72057594037927936",
+                "new_minus_old": "0"
+              },
+              {
+                "loss_threshold": "2539811234775085/72057594037927936",
+                "new_minus_old": "0"
+              },
+              {
+                "loss_threshold": "10991657076932135/72057594037927936",
+                "new_minus_old": "0"
+              }
+            ],
+            "new_stoploss_not_larger_all_real_thresholds": true,
+            "reason": "piecewise affine stop-loss difference; all union support knots and lower-tail means covered"
+          },
+          "root_gain": {
+            "display": 0.0,
+            "exact": "0"
+          }
+        },
+        "r3": {
+          "all_state_nonregression": true,
+          "negative_states": [],
+          "positive_states": [
+            0,
+            2,
+            9,
+            12,
+            18,
+            23,
+            29,
+            30,
+            42,
+            43,
+            53,
+            54,
+            59,
+            73,
+            101,
+            114,
+            150,
+            153
+          ],
+          "risk": {
+            "knots": [
+              {
+                "loss_threshold": "-3551239579487931/72057594037927936",
+                "new_minus_old": "-497760150802221362500893367075/81129638414606315778319281291264"
+              },
+              {
+                "loss_threshold": "-2650519654013831/72057594037927936",
+                "new_minus_old": "0"
+              },
+              {
+                "loss_threshold": "2539811234775085/72057594037927936",
+                "new_minus_old": "0"
+              },
+              {
+                "loss_threshold": "10991657076932135/72057594037927936",
+                "new_minus_old": "0"
+              }
+            ],
+            "new_stoploss_not_larger_all_real_thresholds": true,
+            "reason": "piecewise affine stop-loss difference; all union support knots and lower-tail means covered"
+          },
+          "root_gain": {
+            "display": 0.0061353675491373355,
+            "exact": "497760150802221362500893367075/81129638414606315778319281291264"
+          }
+        }
+      },
+      "cost_convention": "one residual gate charged per model decision including the final terminal action decision",
+      "inclusive_gate_price_break_even_vs_e6": {
+        "display": 0.0,
+        "exact": "0"
+      },
+      "policies": {
+        "e6": {
+          "distribution_atoms": 3,
+          "expected_continuation_decisions": {
+            "display": 5.08,
+            "exact": "366052577712672290/72057594037927611"
+          },
+          "expected_inclusive_decisions": {
+            "display": 6.08,
+            "exact": "438110171750599901/72057594037927611"
+          },
+          "first_hit_changed_probability": {
+            "display": 0.0,
+            "exact": "0"
+          },
+          "reachable_states": 9,
+          "root_loss_CVaR95": {
+            "display": 0.1525398845699263,
+            "exact": "10991657076932135/72057594037927936"
+          },
+          "root_loss_CVaR99": {
+            "display": 0.1525398845699263,
+            "exact": "10991657076932135/72057594037927936"
+          },
+          "root_value": {
+            "display": -0.0031404332144433864,
+            "exact": "-16306061513792752631184462482557/5192296858534804209812434002640896"
+          }
+        },
+        "r3": {
+          "distribution_atoms": 3,
+          "expected_continuation_decisions": {
+            "display": 5.570829403930987,
+            "exact": "133806854547669766/24019198012642537"
+          },
+          "expected_inclusive_decisions": {
+            "display": 6.570829403930987,
+            "exact": "157826052560312303/24019198012642537"
+          },
+          "first_hit_changed_probability": {
+            "display": 0.0,
+            "exact": "0"
+          },
+          "reachable_states": 10,
+          "root_loss_CVaR95": {
+            "display": 0.1525398845699263,
+            "exact": "10991657076932135/72057594037927936"
+          },
+          "root_loss_CVaR99": {
+            "display": 0.1525398845699263,
+            "exact": "10991657076932135/72057594037927936"
+          },
+          "root_value": {
+            "display": -0.009275800763580722,
+            "exact": "-48162711165134919831241637975357/5192296858534804209812434002640896"
+          }
+        },
+        "residual": {
+          "distribution_atoms": 3,
+          "expected_continuation_decisions": {
+            "display": 5.08,
+            "exact": "366052577712672290/72057594037927611"
+          },
+          "expected_inclusive_decisions": {
+            "display": 6.08,
+            "exact": "438110171750599901/72057594037927611"
+          },
+          "first_hit_changed_probability": {
+            "display": 0.0,
+            "exact": "0"
+          },
+          "reachable_states": 9,
+          "root_loss_CVaR95": {
+            "display": 0.1525398845699263,
+            "exact": "10991657076932135/72057594037927936"
+          },
+          "root_loss_CVaR99": {
+            "display": 0.1525398845699263,
+            "exact": "10991657076932135/72057594037927936"
+          },
+          "root_value": {
+            "display": -0.0031404332144433864,
+            "exact": "-16306061513792752631184462482557/5192296858534804209812434002640896"
+          }
+        }
+      }
+    },
+    "learned": {
+      "comparisons": {
+        "e6": {
+          "all_state_nonregression": true,
+          "negative_states": [],
+          "positive_states": [
+            1,
+            3,
+            5,
+            6,
+            8,
+            11,
+            14,
+            17,
+            20
+          ],
+          "risk": {
+            "knots": [
+              {
+                "loss_threshold": "-2087106163715523/72057594037927936",
+                "new_minus_old": "0"
+              },
+              {
+                "loss_threshold": "2687945138198477/72057594037927936",
+                "new_minus_old": "0"
+              },
+              {
+                "loss_threshold": "11716055289019343/72057594037927936",
+                "new_minus_old": "0"
+              }
+            ],
+            "new_stoploss_not_larger_all_real_thresholds": true,
+            "reason": "piecewise affine stop-loss difference; all union support knots and lower-tail means covered"
+          },
+          "root_gain": {
+            "display": 0.0,
+            "exact": "0"
+          }
+        },
+        "r3": {
+          "all_state_nonregression": true,
+          "negative_states": [],
+          "positive_states": [
+            0,
+            2,
+            9,
+            12,
+            18,
+            23,
+            29,
+            30,
+            42,
+            43,
+            53,
+            54,
+            59,
+            73,
+            101,
+            114,
+            150,
+            153
+          ],
+          "risk": {
+            "knots": [
+              {
+                "loss_threshold": "-2087106163715523/72057594037927936",
+                "new_minus_old": "-1989033117792304628543728753075/324518553658429838770498533588992"
+              },
+              {
+                "loss_threshold": "-1186386238241423/72057594037927936",
+                "new_minus_old": "0"
+              },
+              {
+                "loss_threshold": "2687945138198477/72057594037927936",
+                "new_minus_old": "0"
+              },
+              {
+                "loss_threshold": "11716055289019343/72057594037927936",
+                "new_minus_old": "0"
+              }
+            ],
+            "new_stoploss_not_larger_all_real_thresholds": true,
+            "reason": "piecewise affine stop-loss difference; all union support knots and lower-tail means covered"
+          },
+          "root_gain": {
+            "display": 0.006129181507094507,
+            "exact": "1989033117792304628543728753075/324518553658429838770498533588992"
+          }
+        }
+      },
+      "cost_convention": "one residual gate charged per model decision including the final terminal action decision",
+      "inclusive_gate_price_break_even_vs_e6": {
+        "display": 0.0,
+        "exact": "0"
+      },
+      "policies": {
+        "e6": {
+          "distribution_atoms": 3,
+          "expected_continuation_decisions": {
+            "display": 5.079999999999999,
+            "exact": "366052577712677370/72057594037928627"
+          },
+          "expected_inclusive_decisions": {
+            "display": 6.079999999999999,
+            "exact": "438110171750605997/72057594037928627"
+          },
+          "first_hit_changed_probability": {
+            "display": 0.0,
+            "exact": "0"
+          },
+          "reachable_states": 9,
+          "root_loss_CVaR95": {
+            "display": 0.16259292924563273,
+            "exact": "11716055289019343/72057594037927936"
+          },
+          "root_loss_CVaR99": {
+            "display": 0.16259292924563273,
+            "exact": "11716055289019343/72057594037927936"
+          },
+          "root_value": {
+            "display": -0.014832877418749979,
+            "exact": "-77016702824408437244767139080589/5192296858534877420327976537423872"
+          }
+        },
+        "r3": {
+          "distribution_atoms": 3,
+          "expected_continuation_decisions": {
+            "display": 5.57033452056756,
+            "exact": "401384903538516982/72057594037928627"
+          },
+          "expected_inclusive_decisions": {
+            "display": 6.57033452056756,
+            "exact": "473442497576445609/72057594037928627"
+          },
+          "first_hit_changed_probability": {
+            "display": 0.0,
+            "exact": "0"
+          },
+          "reachable_states": 10,
+          "root_loss_CVaR95": {
+            "display": 0.16259292924563273,
+            "exact": "11716055289019343/72057594037927936"
+          },
+          "root_loss_CVaR99": {
+            "display": 0.16259292924563273,
+            "exact": "11716055289019343/72057594037927936"
+          },
+          "root_value": {
+            "display": -0.020962058925844487,
+            "exact": "-108841232709085311301466799129789/5192296858534877420327976537423872"
+          }
+        },
+        "residual": {
+          "distribution_atoms": 3,
+          "expected_continuation_decisions": {
+            "display": 5.079999999999999,
+            "exact": "366052577712677370/72057594037928627"
+          },
+          "expected_inclusive_decisions": {
+            "display": 6.079999999999999,
+            "exact": "438110171750605997/72057594037928627"
+          },
+          "first_hit_changed_probability": {
+            "display": 0.0,
+            "exact": "0"
+          },
+          "reachable_states": 9,
+          "root_loss_CVaR95": {
+            "display": 0.16259292924563273,
+            "exact": "11716055289019343/72057594037927936"
+          },
+          "root_loss_CVaR99": {
+            "display": 0.16259292924563273,
+            "exact": "11716055289019343/72057594037927936"
+          },
+          "root_value": {
+            "display": -0.014832877418749979,
+            "exact": "-77016702824408437244767139080589/5192296858534877420327976537423872"
+          }
+        }
+      }
+    }
+  },
+  "maxrss_kib": 14140,
+  "new_model_forward": 0,
+  "new_parameters": 0,
+  "new_training": 0,
+  "process_cpu_seconds_before_result": 0.06236496799999999,
+  "production_NDU_qualified": false,
+  "protocol_sha256": "c5838731d9ecf0f65770232e34bfea9baeb5a2cdcee08b15dab729b083ffb635",
+  "schema": "hepta.residual-value-exposure.result.v1",
+  "strict_root_improvement_vs_e6_both_laws": false,
+  "wall_seconds_before_result": 0.07993848700425588
+}

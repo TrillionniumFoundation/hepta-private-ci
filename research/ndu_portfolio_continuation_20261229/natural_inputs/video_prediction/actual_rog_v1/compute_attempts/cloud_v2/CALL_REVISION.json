@@ -1,0 +1,36 @@
+{
+  "changes": [
+    "Only user artifacts supplied; both platform attestation names automatically appended by installed router.",
+    "Private manifest uses exact installed row key name, not basename; new owning_task."
+  ],
+  "expected_artifacts": [
+    "bundle_receipt.json",
+    "hepta-input-attestation.json",
+    "hepta-process-resources.json",
+    "video_private_data.zip",
+    "video_private_predictions.zip",
+    "video_private_weights_refs.zip",
+    "video_state_public_results.zip"
+  ],
+  "installed_sources": {
+    "colab_private_cpu600.py": "1c300b275fdf0d75d5e25fb012caa829a3979dddd90ba6cee50cc8f4fc5f94c9",
+    "hepta_compute_adoption.py": "81da653d820443ee6418162c770e46d8eaee8a4b4f8395b59cc46b12c76348b1",
+    "hepta_compute_base.py": "a320e54d55c55f67e23f6a9bb45a29c0cdbf3238d5d5b5128b5ab370802160d2",
+    "resource_profiles.py": "c1ce19614cdf869abb19f77b4bede6c49fb6dffc5a859eb44a6a960065fe97fa"
+  },
+  "new_request": "ndu-portfolio-ca8ebade3ce1-video-state-20261229-v2",
+  "old_plan_error": "PRIVATE_INPUT_ATTESTATION_NAME_RESERVED",
+  "old_plan_stdout_sha256": "e438229f04a8bfb7cbdeb1da70ff287cd59e6afc0269f4831d2d56f95ae58b76",
+  "old_request": "ndu-portfolio-ca8ebade3ce1-video-state-20261229-v1",
+  "private_manifest_sha256": "59627b9ab859b66bedffc17e3ad36d2eec939609f7770949f6ba24d5d8cf7aff",
+  "schema": "hepta.video-private-cli-correction.v1",
+  "scientific_execution_started": false,
+  "scientific_source_unchanged_sha256": "8d36e54d00f2ccfb83bf9bad14020e2cc24e0e0e4a1f16de065d8042934f2f59",
+  "user_artifacts": [
+    "video_state_public_results.zip",
+    "video_private_data.zip",
+    "video_private_weights_refs.zip",
+    "video_private_predictions.zip",
+    "bundle_receipt.json"
+  ]
+}

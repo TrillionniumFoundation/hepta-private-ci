@@ -1,0 +1,70 @@
+{
+  "schema": "hepta.hcsn.reflected-comparison.preparation-receipt.v1",
+  "prepared_on_client_date": "2026-12-21",
+  "status": "refrozen_after_runner_contract_correction_for_root_build_review",
+  "supersedes_preparation_receipt_sha256": "98e7be3e9f6b072dc0f8fd6d8ed0cc89d297f729fb782bccdd570376f452303c",
+  "compilation_attempts_by_this_preparation": 0,
+  "scientific_model_calls": 0,
+  "finite_difference_evaluations": 0,
+  "training_updates": 0,
+  "checks_scope": "AST/JSON parsing and static source review only; no imported preparation module, compiler, native executable or synthetic process test",
+  "static_contract_checks": [
+    "bootstrap/owner cap_resources ASTs equal",
+    "owner sole Popen inherits process group",
+    "bootstrap execv retained",
+    "public runner source Git blobs matched"
+  ],
+  "installed_scientific_runner_fully_verified": false,
+  "files": [
+    {
+      "path": "EXECUTION_PROTOCOL.json",
+      "bytes": 14487,
+      "sha256": "b51758c59a0676362db6d4043dd1ca2e923437194ee040e8b47d5579d9410d5a",
+      "check": "json_parse_passed"
+    },
+    {
+      "path": "run_comparison.py",
+      "bytes": 20674,
+      "sha256": "a85f75748f51574a3ef7b78652acd4947e90edd876181f8c4fe53fbc75d2190a",
+      "check": "ast_parse_passed_no_import_or_execution"
+    },
+    {
+      "path": "cloud_bootstrap.py",
+      "bytes": 12430,
+      "sha256": "5959a11e9e9fa18942b2d50bf5ef1f5b50d8bf910cba3c4625bdde3c487a4c8f",
+      "check": "ast_parse_passed_no_import_or_execution"
+    },
+    {
+      "path": "build_package.py",
+      "bytes": 13229,
+      "sha256": "141c3e7ea902eda70a101c20d77db7677d7b3cc9e21ecb303d3edb2b4fd94dba",
+      "check": "ast_parse_passed_no_import_or_execution"
+    },
+    {
+      "path": "RUN_PLAN.template.json",
+      "bytes": 1381,
+      "sha256": "b7ebe2e0e072fe0b305c77beb00d50079c05007183dbbf821c57c2247dacc6c6",
+      "check": "json_parse_passed"
+    },
+    {
+      "path": "PACKAGE_FORMAT.md",
+      "bytes": 6823,
+      "sha256": "2112479874de867cd76c4af55ae3054209deffaeb818269d48bebc19d00a93b0",
+      "check": "document_read"
+    },
+    {
+      "path": "STATIC_REVIEW.md",
+      "bytes": 7964,
+      "sha256": "85ed48dcb0c39700b2847384e66c1691703e69acd91b794113bb8145f6eab572",
+      "check": "document_read"
+    },
+    {
+      "path": "HOST_CONTRACT_REVIEW.md",
+      "bytes": 5976,
+      "sha256": "d5ee684107b05340ff53144b4f71c160aadc04331d822178d3b4838c8c2d48a0",
+      "check": "document_read"
+    }
+  ],
+  "wall_seconds": 0.021271539999361266,
+  "owner_cpu_seconds": 0.021272280000000005
+}

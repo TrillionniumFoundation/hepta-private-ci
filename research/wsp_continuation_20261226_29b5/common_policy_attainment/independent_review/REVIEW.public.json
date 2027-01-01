@@ -1,0 +1,98 @@
+{
+  "CPU_seconds": 0.118150059,
+  "absolute_maximin_interval_only": {
+    "closed": false,
+    "feasible_lower": "-12139376637276373/225179981368524800",
+    "gap": "7737857898326767183739/70065458303986785706835968",
+    "inherited_upper": "-94236682559378950038542517/1751636457599669642670899200"
+  },
+  "cost_scope": "Inclusive task decisions, not all implementation compute.",
+  "laws": {
+    "independent": {
+      "J_improvement": "729583139634020387/7205759403792793600",
+      "absolute_J": "-2295064156387887/56294995342131200",
+      "active_upper_records": 201,
+      "all_four_constraints": true,
+      "inherited_absolute_upper": "-2295064156387887/56294995342131200",
+      "inherited_relative_upper": "729583139634020387/7205759403792793600",
+      "job": {
+        "call_cost": "1/100",
+        "id": "independent_k1_c1",
+        "kappa": "1/4",
+        "law": "independent"
+      },
+      "parent_J": "-1023351351651669923/7205759403792793600",
+      "phase_multiplier_domains_checked": 261,
+      "strict_negative_exclusions": 261,
+      "terminal_loss_knots_matched": 462,
+      "upper_not_repriced": true
+    },
+    "learned": {
+      "J_improvement": "729583139634020387/7205759403792793600",
+      "absolute_J": "-12139376637276373/225179981368524800",
+      "active_upper_records": 201,
+      "all_four_constraints": true,
+      "inherited_absolute_upper": "-94236682559378950038542517/1751636457599669642670899200",
+      "inherited_relative_upper": "710186551117698916032462781/7006545830398678570683596800",
+      "job": {
+        "call_cost": "1/100",
+        "id": "learned_k1_c1",
+        "kappa": "1/4",
+        "law": "learned"
+      },
+      "parent_J": "-1118043192026864323/7205759403792793600",
+      "phase_multiplier_domains_checked": 263,
+      "strict_negative_exclusions": 261,
+      "terminal_loss_knots_matched": 462,
+      "upper_not_repriced": true
+    }
+  },
+  "new_LP_DP_optimizations": 0,
+  "new_graph_PMF_propagations": 0,
+  "new_model_calls": 0,
+  "new_native_calls": 0,
+  "new_random_draws": 0,
+  "new_worlds": 0,
+  "observable_root_bindings_reconstructed": 2,
+  "ok": true,
+  "old_eta1_scope": "Different one-world problem with own SUBMIT_0 baselines and fixed hinges.",
+  "original_archive": {
+    "bytes": 815329,
+    "sha256": "04aae6836213f92114f61bf64477b7db0946f6ace892beabf4fe81ce02b5a18c"
+  },
+  "original_payload_files_verified": 73,
+  "policy_scope": "One observable lookup on two already seen equal-weight contexts with parent fallback; no neural weight or population theorem.",
+  "producer_result": {
+    "bytes": 8331,
+    "sha256": "61e9f0060a87f5ab9205a3e7755202cf1926a7564b5bc5f25afad7e441652054"
+  },
+  "producer_whole_child_CPU_seconds": 0.696055,
+  "producer_whole_child_wall_seconds": 0.7170709910024016,
+  "quality_alpha": 0,
+  "relative_maximin": {
+    "gap": "0",
+    "lower": "729583139634020387/7205759403792793600",
+    "upper": "729583139634020387/7205759403792793600"
+  },
+  "review_source": {
+    "bytes": 10673,
+    "sha256": "9e5b6dcdf0907e2b124ca31ca759f8ee4fe175f10b8625e26956296dc8d995f1"
+  },
+  "schema": "hepta.common-relative-ndu-independent-review.v1",
+  "source_pins": {
+    "PROTOCOL.public.json": {
+      "bytes": 2094,
+      "sha256": "261fb6722ec0eb4523a22f0e4f43612b1565809c18ce9bf96f488112f7f3cbb2"
+    },
+    "common_policy.py": {
+      "bytes": 2003,
+      "sha256": "8c6ee43e9fb00dce2fc9bc71f36795fcdc1a24d739c3d377f399c5607be728b4"
+    },
+    "readback.py": {
+      "bytes": 10699,
+      "sha256": "5c53cfef836b9ec7eb3c2b83d7036751fe7125cd15097f4f0a8035d7da7146f2"
+    }
+  },
+  "upper_scope": "Inherited original per-law finite-graph upper; exact aggregation, multiplier domains and terminal-support coverage rechecked, no DP repricing.",
+  "wall_seconds": 0.11815560900140554
+}

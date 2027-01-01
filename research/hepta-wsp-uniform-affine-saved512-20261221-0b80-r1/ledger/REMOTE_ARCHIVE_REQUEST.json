@@ -1,0 +1,15 @@
+{
+  "host": "rog",
+  "executable": "/usr/bin/python3",
+  "args": [
+    "-I",
+    "-S",
+    "-c",
+    "import json,hashlib,zipfile,os\nfrom pathlib import Path\nroot=Path('/home/qian-qi/.local/state/hepta-research/wsp0b80-affine-saved512-v1').resolve(strict=True)\ndest=Path('/home/qian-qi/.local/state/hepta-research/wsp0b80-affine-saved512-delivery-v1')\ndest.mkdir(exist_ok=False)\ndef sh(b):return hashlib.sha256(b).hexdigest()\nassert sh((root/'run.py').read_bytes())=='067ec6ecb03f21c07d7dba3800281c3fc0172d558f7c20fea891fcf3b686d121'\nassert sh((root/'PROTOCOL_FROZEN.json').read_bytes())=='c57047144a59e7ee84420e42807b58c0ef2a59f2763de48b38495ff1c1f94afe'\nassert sh((root/'output'/'OUTPUT_MANIFEST.json').read_bytes())=='56007b4cc268bcb3ed51d08e9103cbaac25aaca62e862d5ef5c6497b48f38955'\np=json.loads((root/'PROTOCOL_FROZEN.json').read_bytes())\nfor k,v in p['inputs'].items():\n raw=(root/v['path']).read_bytes();assert len(raw)==v['bytes'] and sh(raw)==v['sha256'],k\nmanifest=json.loads((root/'output'/'OUTPUT_MANIFEST.json').read_bytes())\nfor v in manifest['files']:\n raw=(root/'output'/v['path']).read_bytes();assert len(raw)==v['bytes'] and sh(raw)==v['sha256']\npaths=sorted(q for q in root.rglob('*') if q.is_file())\nassert len(paths)<=100 and not any(q.is_symlink() for q in root.rglob('*'))\nitems=[];total=0\nfor q in paths:\n raw=q.read_bytes();total+=len(raw);assert total<=4*1024*1024\n items.append((str(q.relative_to(root)),raw))\nrecords=[{'path':n,'bytes':len(b),'sha256':sh(b)} for n,b in items]\nindex=(json.dumps({'schema':'hepta.research.affine512.remote-event-files.v1','files':records,'input_count_verified':34,'output_manifest_sha256':'56007b4cc268bcb3ed51d08e9103cbaac25aaca62e862d5ef5c6497b48f38955','new_science_execution':False},sort_keys=True,indent=2)+'\\n').encode()\nitems.append(('REMOTE_EVENT_MANIFEST.json',index))\nz=dest/'AFFINE512_REMOTE_EVENT.private.zip'\nwith zipfile.ZipFile(z,'x',compression=zipfile.ZIP_DEFLATED,compresslevel=9) as f:\n for n,b in items:\n  zi=zipfile.ZipInfo(n,date_time=(2026,12,21,0,0,0));zi.compress_type=zipfile.ZIP_DEFLATED;zi.external_attr=0o100600<<16\n  f.writestr(zi,b)\nwith z.open('rb') as f:os.fsync(f.fileno())\nwith zipfile.ZipFile(z) as f:\n assert f.namelist()==[n for n,b in items]\n for n,b in items:assert f.read(n)==b\nraw=z.read_bytes()\nreceipt={'schema':'hepta.research.affine512.remote-archive-receipt.v1','archive_path':str(z),'archive_bytes':len(raw),'archive_sha256':sh(raw),'logical_files':len(items),'logical_bytes':sum(len(b) for n,b in items),'all_members_verified':True,'remote_event_manifest_sha256':sh(index),'science_rerun':False}\nb=(json.dumps(receipt,sort_keys=True,indent=2)+'\\n').encode()\nwith (dest/'ARCHIVE_RECEIPT.json').open('xb') as f:f.write(b);f.flush();os.fsync(f.fileno())\nfd=os.open(dest,os.O_RDONLY|os.O_DIRECTORY);os.fsync(fd);os.close(fd)\nprint(json.dumps(receipt,sort_keys=True))\n"
+  ],
+  "idempotency_key": "wsp0b80-affine-saved512-archive-full-v1",
+  "timeout_seconds": 30,
+  "memory_max_bytes": 268435456,
+  "cpu_quota_percent": 100,
+  "nice": 15
+}

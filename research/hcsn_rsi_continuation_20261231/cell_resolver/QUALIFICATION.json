@@ -1,0 +1,39 @@
+{
+  "external_actions": 0,
+  "full_agentd_package_compiled": false,
+  "historical_failures_retained": [
+    "missing contracts workspace declaration",
+    "quoted TOML header guard",
+    "fixture used noncanonical Agentd UUID; corrected original admission, never relabeled committed history"
+  ],
+  "live_outcome_evidence": false,
+  "model_adoption": false,
+  "neuron": {
+    "command": "just test -p codex-hepta-neuron --lib --offline --test-threads=1 -E test(cell_journal)",
+    "passed": 113,
+    "skipped": 283
+  },
+  "original_record_hashes": {
+    "evidence/BOOTSTRAP_RUN06.json": "65d55d342a981a00ceb349785a0719b249bfcff5227e542e602ef88443e4cbfe",
+    "evidence/BOOTSTRAP_RUN06.stderr": "e0215a2b5a7dd6a46925e147793ee60f05fdd7e5ed686c2a805484af5615c2a0",
+    "prior_evidence/RUN02.stderr": "b7ff8248fb1d27c2c8814d86879c1a61ccbadd1730b8cff11abe8f4d681866d6"
+  },
+  "production_process_source_selector_changed": false,
+  "resolver": {
+    "original_full_projection_passed": 13,
+    "original_full_projection_skipped": 0,
+    "original_pass_lines": [
+      "PASS [   0.015s] ( 7/13) codex-hepta-agentd-resolver-qualification plasticity_owner_evidence::cell_source::tests::real_resolver_keeps_original_cell_eligibility_after_later_work",
+      "PASS [   0.011s] ( 8/13) codex-hepta-agentd-resolver-qualification plasticity_owner_evidence::cell_source::tests::real_resolver_rejects_latest_shared_head_as_the_ndu_action_subject",
+      "PASS [   0.004s] ( 9/13) codex-hepta-agentd-resolver-qualification plasticity_owner_evidence::tests::concrete_adapters_reject_rollback_frontiers_and_missing_dynamic_owner",
+      "PASS [   0.003s] (10/13) codex-hepta-agentd-resolver-qualification plasticity_owner_evidence::tests::concrete_dataset_and_policy_adapters_bind_live_frontiers",
+      "PASS [   0.005s] (11/13) codex-hepta-agentd-resolver-qualification plasticity_owner_evidence::tests::dynamic_owner_adapters_bind_ndu_neuron_broadcast_and_exact_signal_values",
+      "PASS [   0.006s] (12/13) codex-hepta-agentd-resolver-qualification plasticity_owner_evidence::tests::dynamic_owner_adapters_reject_ndu_rollback_and_unavailable_neuron_owner",
+      "PASS [   0.005s] (13/13) codex-hepta-agentd-resolver-qualification plasticity_owner_evidence::tests::dynamic_owner_adapters_reject_stale_wrong_owner_and_value_substitution"
+    ],
+    "published_subset_passed": 7,
+    "workspace": "11 actual Linux Hepta libraries; reduced manifest and original production modules; offline regenerated lock"
+  },
+  "schema": "hepta.cell-resolver-qualified-subset.v1",
+  "source_manifest_sha256": "6841c37f7045d114a8c6b0c6b52031e45a606be5d612a3bbf3ddeb57e11722b1"
+}

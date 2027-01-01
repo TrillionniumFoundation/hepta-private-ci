@@ -1,0 +1,2891 @@
+{
+  "schema": "hepta.hcsn.fixed-H.history-probe-audit.v1",
+  "created_utc": "2026-12-23T03:49:04.788660+00:00",
+  "auditor_sha256": "91159cdc4cf0e24d5922312eaa2a3375753cfd6c6a675ad30a1a0b4d26e110bb",
+  "base_auditor_sha256": "6d337122126056f582d2ce80f115d33f7f740a1a6afcaf9c4933e8fcd8b25bac",
+  "protocol_sha256": "22a73c86e8e721b16b03bc3b158d3ba28e30ddc39618b6c19f93d493b67a8673",
+  "runner_sha256": "ab669c53d0602e842ebb32e1084736a24b293d02c98e9274d4e0021ef798173e",
+  "frozen_commit": "be0f7beed3ed515a9b572953a54dc1fd088d0419",
+  "bundle_sha256": "3ae956c2cda2b910071db46e8d5adabb172f7562fa0cead1e4de5db89748d578",
+  "data_sha256": "511c6e1573c8a848ebfcdda27d554e68e157d7a7344fbf02154ab9837f7ec26c",
+  "data_manifest_sha256": "5df39b22cbfdfd1cdc625d47ca1b542bdf39717770234fb8c19d917bbb8b0737",
+  "local_scientific_sources_match": {
+    "fixed_upper_cost_20261222/fixed_upper.py": true,
+    "fixed_upper_cost_20261222/coupled.py": true,
+    "fixed_upper_temporal_20261222/temporal.py": true,
+    "fixed_upper_closed_loop_20261222/closed_loop.py": true,
+    "fixed_upper_pilot_20261222/prepare.py": true,
+    "fixed_upper_pilot_20261222/readout.py": true,
+    "fixed_upper_pilot_20261222/run_seed.py": true,
+    "fixed_upper_pilot_20261222/PROTOCOL.json": true,
+    "fixed_upper_history_probe_20261222/PROTOCOL.json": true,
+    "fixed_upper_history_probe_20261222/run_seed.py": true
+  },
+  "tolerances": {
+    "default_absolute": 2e-11,
+    "default_relative": 2e-11,
+    "scaled_linear_residual": 1e-10
+  },
+  "status_counts": {
+    "completed": 1,
+    "missing": 4
+  },
+  "seeds": [
+    {
+      "seed": 11,
+      "path": "tools/hcsn/fixed_upper_history_probe_20261222/results/HISTORY_SEED_11.zip",
+      "status": "completed",
+      "eligible_for_complete_aggregate": true,
+      "archive_sha256": "4f378f1ca308dd728168835b7a867e81c10e147d504d48f112010f2f4674cc17",
+      "members": {
+        "RESULTS.json": {
+          "bytes": 17984,
+          "sha256": "6545e30b52c37c5ffd9ab2d02e64a492b3f145704ceb78f7261bf620001e5741"
+        },
+        "TRACE.json": {
+          "bytes": 56877,
+          "sha256": "4d79df3de0af5752fcb802c740c80f31587bb769b2395e4abfbf3a65cd8a76f7"
+        },
+        "PARAMETERS.npz": {
+          "bytes": 382612,
+          "sha256": "74337664a533206d359812ee2a77738d28e202eba92d320a5b27bdde921cc609"
+        },
+        "OUTPUTS.npz": {
+          "bytes": 453698,
+          "sha256": "10bd1c06c6eda18d28ded3661c636bf5a6eaf508369a18afda6a823b47d55e3f"
+        }
+      },
+      "result": {
+        "schema": "hepta.hcsn.fixed-H.history-probe-results.v1",
+        "seed": 11,
+        "status": "completed",
+        "frozen_commit": "be0f7beed3ed515a9b572953a54dc1fd088d0419",
+        "protocol_sha256": "22a73c86e8e721b16b03bc3b158d3ba28e30ddc39618b6c19f93d493b67a8673",
+        "source_sha256": {
+          "fixed_upper_cost_20261222/fixed_upper.py": "7c8abb00d3866557b075c53c71d35490f0c39e2d1873ba71246d4d9b87749cb3",
+          "fixed_upper_cost_20261222/coupled.py": "defd77da6fd2e5b01ec64eae5684bef5dee7fc3f1fb4088d61c0b917ea0339eb",
+          "fixed_upper_temporal_20261222/temporal.py": "e38177df93e32522774393d252a81ece313314dda2e6af9e6b72e3a30b9f3e93",
+          "fixed_upper_closed_loop_20261222/closed_loop.py": "2de7e5ce765441ba11c8c9ee9a001998c3372f845a854685a529bb99e4dbc2a7",
+          "fixed_upper_pilot_20261222/prepare.py": "4d555ab28145e56427cd1e5037e3c6d1182b9b8f6ee8d70e6d466551140c7f0c",
+          "fixed_upper_pilot_20261222/readout.py": "23fd628d9e8e73eece05e0e10ce29e973a1609721947f8eb211c200959725410",
+          "fixed_upper_pilot_20261222/run_seed.py": "f1f03c31bdde933c3cc2a96889d2cada8ec86134cb1896857efce0798a5dd10e",
+          "fixed_upper_pilot_20261222/PROTOCOL.json": "386c2f2fb3e8bf538934b9939c2c7e6c9a1c9435155b739077403ade588cce7f",
+          "fixed_upper_history_probe_20261222/PROTOCOL.json": "22a73c86e8e721b16b03bc3b158d3ba28e30ddc39618b6c19f93d493b67a8673",
+          "fixed_upper_history_probe_20261222/run_seed.py": "ab669c53d0602e842ebb32e1084736a24b293d02c98e9274d4e0021ef798173e"
+        },
+        "request_id": "hcsn-c0011f66-fixedh-history-probe-20261222-s11-v2",
+        "metrics": {
+          "hcsn_last6": {
+            "fit": {
+              "mean_ce": 1.1882752727065997,
+              "sum_ce": 152.09923490644476,
+              "correct": 73,
+              "rows": 128,
+              "accuracy": 0.5703125
+            },
+            "development": {
+              "mean_ce": 1.4077916488244988,
+              "sum_ce": 360.3946620990717,
+              "correct": 127,
+              "rows": 256,
+              "accuracy": 0.49609375
+            }
+          },
+          "hcsn_history48": {
+            "fit": {
+              "mean_ce": 0.28988057640713655,
+              "sum_ce": 37.10471378011348,
+              "correct": 121,
+              "rows": 128,
+              "accuracy": 0.9453125
+            },
+            "development": {
+              "mean_ce": 0.7526906507566027,
+              "sum_ce": 192.6888065936903,
+              "correct": 205,
+              "rows": 256,
+              "accuracy": 0.80078125
+            }
+          },
+          "reservoir_last6": {
+            "fit": {
+              "mean_ce": 1.0801127477397854,
+              "sum_ce": 138.25443171069253,
+              "correct": 79,
+              "rows": 128,
+              "accuracy": 0.6171875
+            },
+            "development": {
+              "mean_ce": 1.2995099404307153,
+              "sum_ce": 332.6745447502631,
+              "correct": 150,
+              "rows": 256,
+              "accuracy": 0.5859375
+            }
+          },
+          "reservoir_history48": {
+            "fit": {
+              "mean_ce": 0.13418309604654974,
+              "sum_ce": 17.175436293958366,
+              "correct": 127,
+              "rows": 128,
+              "accuracy": 0.9921875
+            },
+            "development": {
+              "mean_ce": 0.5369985403886064,
+              "sum_ce": 137.47162633948324,
+              "correct": 220,
+              "rows": 256,
+              "accuracy": 0.859375
+            }
+          },
+          "input_flat40": {
+            "fit": {
+              "mean_ce": 0.14046709020361337,
+              "sum_ce": 17.97978754606251,
+              "correct": 127,
+              "rows": 128,
+              "accuracy": 0.9921875
+            },
+            "development": {
+              "mean_ce": 0.4986417247914333,
+              "sum_ce": 127.65228154660693,
+              "correct": 219,
+              "rows": 256,
+              "accuracy": 0.85546875
+            }
+          }
+        },
+        "optimizer_status": {
+          "hcsn_last6": "stationary",
+          "hcsn_history48": "stationary",
+          "reservoir_last6": "stationary",
+          "reservoir_history48": "stationary",
+          "input_flat40": "stationary"
+        },
+        "body_bp_calls": 0,
+        "interpretation": [
+          "Exploratory representation/history bottleneck diagnostic; development already exposed and no independent test.",
+          "HCSN48 versus reservoir48 is the primary equal-feature-dimension and equal-head-parameter comparison.",
+          "Last6 versus history48 changes the linear head from 70 to 490 parameters; gains do not by themselves isolate temporal information from readout capacity.",
+          "The input40 baseline has 410 head parameters. Different-dimension arms are not matched-parameter comparisons.",
+          "Feature generators, frozen body parameter counts and compute budgets differ even for equal output dimension.",
+          "All bodies are fixed and no BP is performed; this does not establish a replacement for end-to-end representation learning.",
+          "Fixed endpoints and descriptive five-seed differences do not establish time-to-quality, energy or large-model superiority.",
+          "The raw input40 representation and zero-prior solver are deterministic across seeds; its repeated result is a common baseline, not five independent data replications."
+        ],
+        "environment": {
+          "python": "3.13.18",
+          "numpy": "2.4.6",
+          "scipy": "1.16.3",
+          "mpmath": "1.3.0",
+          "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+          "blas_thread_environment": {
+            "OMP_NUM_THREADS": "1",
+            "OPENBLAS_NUM_THREADS": "1",
+            "MKL_NUM_THREADS": "1",
+            "NUMEXPR_NUM_THREADS": "1"
+          }
+        },
+        "data_manifest": {
+          "schema": "hepta.hcsn.fixed-H.pilot-data.v1",
+          "protocol_sha256": "386c2f2fb3e8bf538934b9939c2c7e6c9a1c9435155b739077403ade588cce7f",
+          "prepare_sha256": "4d555ab28145e56427cd1e5037e3c6d1182b9b8f6ee8d70e6d466551140c7f0c",
+          "archive_sha256": "94472892e6683380c82bc417c800b60b46fc2dcfd6655386feb2acaa89803dcd",
+          "members": {
+            "fit": {
+              "member": "inputs/fit_inputs.bin",
+              "sha256": "02158986a9070faad0c03ff6ccc6528bad5d745b3b0f1b7b997efa7cafef025b",
+              "original_rows": 5999,
+              "selected_rows": 128,
+              "row_ids": [
+                17,
+                54,
+                91,
+                128,
+                165,
+                202,
+                239,
+                276,
+                313,
+                350,
+                387,
+                424,
+                461,
+                498,
+                535,
+                572,
+                609,
+                646,
+                683,
+                720,
+                757,
+                794,
+                831,
+                868,
+                905,
+                942,
+                979,
+                1016,
+                1053,
+                1090,
+                1127,
+                1164,
+                1201,
+                1238,
+                1275,
+                1312,
+                1349,
+                1386,
+                1423,
+                1460,
+                1497,
+                1534,
+                1571,
+                1608,
+                1645,
+                1682,
+                1719,
+                1756,
+                1793,
+                1830,
+                1867,
+                1904,
+                1941,
+                1978,
+                2015,
+                2052,
+                2089,
+                2126,
+                2163,
+                2200,
+                2237,
+                2274,
+                2311,
+                2348,
+                2385,
+                2422,
+                2459,
+                2496,
+                2533,
+                2570,
+                2607,
+                2644,
+                2681,
+                2718,
+                2755,
+                2792,
+                2829,
+                2866,
+                2903,
+                2940,
+                2977,
+                3014,
+                3051,
+                3088,
+                3125,
+                3162,
+                3199,
+                3236,
+                3273,
+                3310,
+                3347,
+                3384,
+                3421,
+                3458,
+                3495,
+                3532,
+                3569,
+                3606,
+                3643,
+                3680,
+                3717,
+                3754,
+                3791,
+                3828,
+                3865,
+                3902,
+                3939,
+                3976,
+                4013,
+                4050,
+                4087,
+                4124,
+                4161,
+                4198,
+                4235,
+                4272,
+                4309,
+                4346,
+                4383,
+                4420,
+                4457,
+                4494,
+                4531,
+                4568,
+                4605,
+                4642,
+                4679,
+                4716
+              ]
+            },
+            "development": {
+              "member": "inputs/development_inputs.bin",
+              "sha256": "ea7433fb6da645255eabed3b2ef3540fdb44fcc0e01ddad47335bb6cbd8430d6",
+              "original_rows": 1495,
+              "selected_rows": 256,
+              "row_ids": [
+                11,
+                64,
+                117,
+                170,
+                223,
+                276,
+                329,
+                382,
+                435,
+                488,
+                541,
+                594,
+                647,
+                700,
+                753,
+                806,
+                859,
+                912,
+                965,
+                1018,
+                1071,
+                1124,
+                1177,
+                1230,
+                1283,
+                1336,
+                1389,
+                1442,
+                0,
+                53,
+                106,
+                159,
+                212,
+                265,
+                318,
+                371,
+                424,
+                477,
+                530,
+                583,
+                636,
+                689,
+                742,
+                795,
+                848,
+                901,
+                954,
+                1007,
+                1060,
+                1113,
+                1166,
+                1219,
+                1272,
+                1325,
+                1378,
+                1431,
+                1484,
+                42,
+                95,
+                148,
+                201,
+                254,
+                307,
+                360,
+                413,
+                466,
+                519,
+                572,
+                625,
+                678,
+                731,
+                784,
+                837,
+                890,
+                943,
+                996,
+                1049,
+                1102,
+                1155,
+                1208,
+                1261,
+                1314,
+                1367,
+                1420,
+                1473,
+                31,
+                84,
+                137,
+                190,
+                243,
+                296,
+                349,
+                402,
+                455,
+                508,
+                561,
+                614,
+                667,
+                720,
+                773,
+                826,
+                879,
+                932,
+                985,
+                1038,
+                1091,
+                1144,
+                1197,
+                1250,
+                1303,
+                1356,
+                1409,
+                1462,
+                20,
+                73,
+                126,
+                179,
+                232,
+                285,
+                338,
+                391,
+                444,
+                497,
+                550,
+                603,
+                656,
+                709,
+                762,
+                815,
+                868,
+                921,
+                974,
+                1027,
+                1080,
+                1133,
+                1186,
+                1239,
+                1292,
+                1345,
+                1398,
+                1451,
+                9,
+                62,
+                115,
+                168,
+                221,
+                274,
+                327,
+                380,
+                433,
+                486,
+                539,
+                592,
+                645,
+                698,
+                751,
+                804,
+                857,
+                910,
+                963,
+                1016,
+                1069,
+                1122,
+                1175,
+                1228,
+                1281,
+                1334,
+                1387,
+                1440,
+                1493,
+                51,
+                104,
+                157,
+                210,
+                263,
+                316,
+                369,
+                422,
+                475,
+                528,
+                581,
+                634,
+                687,
+                740,
+                793,
+                846,
+                899,
+                952,
+                1005,
+                1058,
+                1111,
+                1164,
+                1217,
+                1270,
+                1323,
+                1376,
+                1429,
+                1482,
+                40,
+                93,
+                146,
+                199,
+                252,
+                305,
+                358,
+                411,
+                464,
+                517,
+                570,
+                623,
+                676,
+                729,
+                782,
+                835,
+                888,
+                941,
+                994,
+                1047,
+                1100,
+                1153,
+                1206,
+                1259,
+                1312,
+                1365,
+                1418,
+                1471,
+                29,
+                82,
+                135,
+                188,
+                241,
+                294,
+                347,
+                400,
+                453,
+                506,
+                559,
+                612,
+                665,
+                718,
+                771,
+                824,
+                877,
+                930,
+                983,
+                1036,
+                1089,
+                1142,
+                1195,
+                1248,
+                1301,
+                1354,
+                1407,
+                1460,
+                18,
+                71
+              ]
+            }
+          },
+          "data_sha256": "511c6e1573c8a848ebfcdda27d554e68e157d7a7344fbf02154ab9837f7ec26c",
+          "arrays": {
+            "fit_x": {
+              "shape": [
+                128,
+                8,
+                5
+              ],
+              "dtype": "float64",
+              "sha256": "2d4a696b13c5e1d140eb019e3910633fe0e9887b8a44930eb9c006959da11f61"
+            },
+            "fit_y": {
+              "shape": [
+                128
+              ],
+              "dtype": "int64",
+              "sha256": "be53a1802d99316cc4f7c5dc556fa57aa715fc6ca6e91644c850bd2f89990448"
+            },
+            "fit_ids": {
+              "shape": [
+                128
+              ],
+              "dtype": "int64",
+              "sha256": "a503895367cf0337097d58a827986078fb481b5734b28b78cc3798e1f449ebbe"
+            },
+            "development_x": {
+              "shape": [
+                256,
+                8,
+                5
+              ],
+              "dtype": "float64",
+              "sha256": "b08ab79e806a7e5dc07d50bf2faf4acc0da9e5be3610400c61e2865cf88cff73"
+            },
+            "development_y": {
+              "shape": [
+                256
+              ],
+              "dtype": "int64",
+              "sha256": "bb5f8dc8979bd82cbe31a21fb14c3be683b92fa440ad704bb30bfa8e283228e0"
+            },
+            "development_ids": {
+              "shape": [
+                256
+              ],
+              "dtype": "int64",
+              "sha256": "2b73c10aac4fb06504f130c501eb6a01ab806680440a13cfa669ce164d42743f"
+            }
+          },
+          "preprocessing": "exact stored f32 converted to f64; 8 original observations each advance one step; no repetition",
+          "fitting_performed": false
+        },
+        "input_arrays": {
+          "fit_x": {
+            "shape": [
+              128,
+              8,
+              5
+            ],
+            "dtype": "float64",
+            "sha256": "2d4a696b13c5e1d140eb019e3910633fe0e9887b8a44930eb9c006959da11f61"
+          },
+          "fit_y": {
+            "shape": [
+              128
+            ],
+            "dtype": "int64",
+            "sha256": "be53a1802d99316cc4f7c5dc556fa57aa715fc6ca6e91644c850bd2f89990448"
+          },
+          "fit_ids": {
+            "shape": [
+              128
+            ],
+            "dtype": "int64",
+            "sha256": "a503895367cf0337097d58a827986078fb481b5734b28b78cc3798e1f449ebbe"
+          },
+          "development_x": {
+            "shape": [
+              256,
+              8,
+              5
+            ],
+            "dtype": "float64",
+            "sha256": "b08ab79e806a7e5dc07d50bf2faf4acc0da9e5be3610400c61e2865cf88cff73"
+          },
+          "development_y": {
+            "shape": [
+              256
+            ],
+            "dtype": "int64",
+            "sha256": "bb5f8dc8979bd82cbe31a21fb14c3be683b92fa440ad704bb30bfa8e283228e0"
+          },
+          "development_ids": {
+            "shape": [
+              256
+            ],
+            "dtype": "int64",
+            "sha256": "2b73c10aac4fb06504f130c501eb6a01ab806680440a13cfa669ce164d42743f"
+          }
+        },
+        "parameters": {
+          "frozen_body": 72,
+          "frozen_reservoir_matrix": 30,
+          "learned_heads": {
+            "hcsn_last6": 70,
+            "hcsn_history48": 490,
+            "reservoir_last6": 70,
+            "reservoir_history48": 490,
+            "input_flat40": 410
+          }
+        },
+        "setup_scalar_inverse_calls": 15,
+        "all_fit_endpoints_locked_before_development": true,
+        "fit_endpoints_lock_elapsed_seconds": 15.387851632999855,
+        "first_development_feature_start_elapsed_seconds": 15.387854567999966,
+        "phases": {
+          "hcsn_fit_history": {
+            "wall_seconds": 12.530693459999839,
+            "cpu_seconds": 12.404332534
+          },
+          "reservoir_fit_history": {
+            "wall_seconds": 0.0061784009999428235,
+            "cpu_seconds": 0.000828165999999797
+          },
+          "fit_standardization": {
+            "wall_seconds": 0.0007086030000209576,
+            "cpu_seconds": 0.0007101149999986234
+          },
+          "hcsn_last6_optimization": {
+            "wall_seconds": 0.01306219800017061,
+            "cpu_seconds": 0.007169591999998559
+          },
+          "hcsn_history48_optimization": {
+            "wall_seconds": 0.990837430000056,
+            "cpu_seconds": 0.9860905809999991
+          },
+          "reservoir_last6_optimization": {
+            "wall_seconds": 0.0061921779999920545,
+            "cpu_seconds": 0.0059947000000004635
+          },
+          "reservoir_history48_optimization": {
+            "wall_seconds": 0.8674928650000311,
+            "cpu_seconds": 0.8669374770000005
+          },
+          "input_flat40_optimization": {
+            "wall_seconds": 0.954813225999942,
+            "cpu_seconds": 0.921168441999999
+          },
+          "hcsn_development_history": {
+            "wall_seconds": 24.04882447199998,
+            "cpu_seconds": 23.885288078000002
+          },
+          "reservoir_development_history": {
+            "wall_seconds": 0.0005353359999844542,
+            "cpu_seconds": 0.000536308000000929
+          },
+          "endpoint_scoring": {
+            "wall_seconds": 0.002183514999842373,
+            "cpu_seconds": 0.0021860439999983328
+          }
+        },
+        "work": {
+          "hcsn_fit_history": {
+            "attempted_rows": 128,
+            "timesteps": 1024,
+            "cells": 3,
+            "scalar_inverse_calls": 22089,
+            "population_linear_solves": 3072,
+            "controller_iterations": 7363,
+            "maximum_mass_error": 7.771561172376096e-16,
+            "maximum_controller_residual": 4.9960036108132044e-15,
+            "maximum_population_residual": 2.220446049250313e-16,
+            "completed_rows": 128
+          },
+          "reservoir_fit_history": {
+            "attempted_timesteps": 8,
+            "completed_timesteps": 8
+          },
+          "hcsn_development_history": {
+            "attempted_rows": 256,
+            "timesteps": 2048,
+            "cells": 3,
+            "scalar_inverse_calls": 44115,
+            "population_linear_solves": 6144,
+            "controller_iterations": 14705,
+            "maximum_mass_error": 7.771561172376096e-16,
+            "maximum_controller_residual": 4.9960036108132044e-15,
+            "maximum_population_residual": 2.220446049250313e-16,
+            "completed_rows": 256
+          },
+          "reservoir_development_history": {
+            "attempted_timesteps": 8,
+            "completed_timesteps": 8
+          }
+        },
+        "compute_envelope": {
+          "wall_seconds": 39.44036316400002,
+          "cpu_seconds": 39.094848330000005
+        },
+        "output_sha256": {
+          "TRACE.json": "4d79df3de0af5752fcb802c740c80f31587bb769b2395e4abfbf3a65cd8a76f7",
+          "PARAMETERS.npz": "74337664a533206d359812ee2a77738d28e202eba92d320a5b27bdde921cc609",
+          "OUTPUTS.npz": "10bd1c06c6eda18d28ded3661c636bf5a6eaf508369a18afda6a823b47d55e3f"
+        },
+        "trace_encoding": "Every 2D weights/gradient/direction/trial matrix is stored losslessly as binary64 in PARAMETERS.npz; TRACE.json retains shape/dtype/key references. No trace truncation."
+      },
+      "parameter_keys": [
+        "body0_E",
+        "body0_U",
+        "body0_V",
+        "body0_bias",
+        "body0_raw_coupling",
+        "body0_xi",
+        "head_hcsn_history48",
+        "head_hcsn_last6",
+        "head_input_flat40",
+        "head_reservoir_history48",
+        "head_reservoir_last6",
+        "mean_hcsn_history48",
+        "mean_hcsn_last6",
+        "mean_input_flat40",
+        "mean_reservoir_history48",
+        "mean_reservoir_last6",
+        "prior_hcsn_history48",
+        "prior_hcsn_last6",
+        "prior_input_flat40",
+        "prior_reservoir_history48",
+        "prior_reservoir_last6",
+        "reservoir_B",
+        "scale_hcsn_history48",
+        "scale_hcsn_last6",
+        "scale_input_flat40",
+        "scale_reservoir_history48",
+        "scale_reservoir_last6",
+        "trace__hcsn_history48__solves__0__direction",
+        "trace__hcsn_history48__solves__1__direction",
+        "trace__hcsn_history48__solves__2__direction",
+        "trace__hcsn_history48__solves__3__direction",
+        "trace__hcsn_history48__solves__4__direction",
+        "trace__hcsn_history48__solves__5__direction",
+        "trace__hcsn_history48__solves__6__direction",
+        "trace__hcsn_history48__solves__7__direction",
+        "trace__hcsn_history48__states__0__gradient",
+        "trace__hcsn_history48__states__0__weights",
+        "trace__hcsn_history48__states__1__gradient",
+        "trace__hcsn_history48__states__1__weights",
+        "trace__hcsn_history48__states__2__gradient",
+        "trace__hcsn_history48__states__2__weights",
+        "trace__hcsn_history48__states__3__gradient",
+        "trace__hcsn_history48__states__3__weights",
+        "trace__hcsn_history48__states__4__gradient",
+        "trace__hcsn_history48__states__4__weights",
+        "trace__hcsn_history48__states__5__gradient",
+        "trace__hcsn_history48__states__5__weights",
+        "trace__hcsn_history48__states__6__gradient",
+        "trace__hcsn_history48__states__6__weights",
+        "trace__hcsn_history48__states__7__gradient",
+        "trace__hcsn_history48__states__7__weights",
+        "trace__hcsn_history48__states__8__gradient",
+        "trace__hcsn_history48__states__8__weights",
+        "trace__hcsn_history48__trials__0__weights",
+        "trace__hcsn_history48__trials__1__weights",
+        "trace__hcsn_history48__trials__2__weights",
+        "trace__hcsn_history48__trials__3__weights",
+        "trace__hcsn_history48__trials__4__weights",
+        "trace__hcsn_history48__trials__5__weights",
+        "trace__hcsn_history48__trials__6__weights",
+        "trace__hcsn_history48__trials__7__weights",
+        "trace__hcsn_last6__solves__0__direction",
+        "trace__hcsn_last6__solves__1__direction",
+        "trace__hcsn_last6__solves__2__direction",
+        "trace__hcsn_last6__solves__3__direction",
+        "trace__hcsn_last6__solves__4__direction",
+        "trace__hcsn_last6__solves__5__direction",
+        "trace__hcsn_last6__states__0__gradient",
+        "trace__hcsn_last6__states__0__weights",
+        "trace__hcsn_last6__states__1__gradient",
+        "trace__hcsn_last6__states__1__weights",
+        "trace__hcsn_last6__states__2__gradient",
+        "trace__hcsn_last6__states__2__weights",
+        "trace__hcsn_last6__states__3__gradient",
+        "trace__hcsn_last6__states__3__weights",
+        "trace__hcsn_last6__states__4__gradient",
+        "trace__hcsn_last6__states__4__weights",
+        "trace__hcsn_last6__states__5__gradient",
+        "trace__hcsn_last6__states__5__weights",
+        "trace__hcsn_last6__states__6__gradient",
+        "trace__hcsn_last6__states__6__weights",
+        "trace__hcsn_last6__trials__0__weights",
+        "trace__hcsn_last6__trials__1__weights",
+        "trace__hcsn_last6__trials__2__weights",
+        "trace__hcsn_last6__trials__3__weights",
+        "trace__hcsn_last6__trials__4__weights",
+        "trace__hcsn_last6__trials__5__weights",
+        "trace__input_flat40__solves__0__direction",
+        "trace__input_flat40__solves__1__direction",
+        "trace__input_flat40__solves__2__direction",
+        "trace__input_flat40__solves__3__direction",
+        "trace__input_flat40__solves__4__direction",
+        "trace__input_flat40__solves__5__direction",
+        "trace__input_flat40__solves__6__direction",
+        "trace__input_flat40__states__0__gradient",
+        "trace__input_flat40__states__0__weights",
+        "trace__input_flat40__states__1__gradient",
+        "trace__input_flat40__states__1__weights",
+        "trace__input_flat40__states__2__gradient",
+        "trace__input_flat40__states__2__weights",
+        "trace__input_flat40__states__3__gradient",
+        "trace__input_flat40__states__3__weights",
+        "trace__input_flat40__states__4__gradient",
+        "trace__input_flat40__states__4__weights",
+        "trace__input_flat40__states__5__gradient",
+        "trace__input_flat40__states__5__weights",
+        "trace__input_flat40__states__6__gradient",
+        "trace__input_flat40__states__6__weights",
+        "trace__input_flat40__states__7__gradient",
+        "trace__input_flat40__states__7__weights",
+        "trace__input_flat40__trials__0__weights",
+        "trace__input_flat40__trials__1__weights",
+        "trace__input_flat40__trials__2__weights",
+        "trace__input_flat40__trials__3__weights",
+        "trace__input_flat40__trials__4__weights",
+        "trace__input_flat40__trials__5__weights",
+        "trace__input_flat40__trials__6__weights",
+        "trace__reservoir_history48__solves__0__direction",
+        "trace__reservoir_history48__solves__1__direction",
+        "trace__reservoir_history48__solves__2__direction",
+        "trace__reservoir_history48__solves__3__direction",
+        "trace__reservoir_history48__solves__4__direction",
+        "trace__reservoir_history48__solves__5__direction",
+        "trace__reservoir_history48__solves__6__direction",
+        "trace__reservoir_history48__states__0__gradient",
+        "trace__reservoir_history48__states__0__weights",
+        "trace__reservoir_history48__states__1__gradient",
+        "trace__reservoir_history48__states__1__weights",
+        "trace__reservoir_history48__states__2__gradient",
+        "trace__reservoir_history48__states__2__weights",
+        "trace__reservoir_history48__states__3__gradient",
+        "trace__reservoir_history48__states__3__weights",
+        "trace__reservoir_history48__states__4__gradient",
+        "trace__reservoir_history48__states__4__weights",
+        "trace__reservoir_history48__states__5__gradient",
+        "trace__reservoir_history48__states__5__weights",
+        "trace__reservoir_history48__states__6__gradient",
+        "trace__reservoir_history48__states__6__weights",
+        "trace__reservoir_history48__states__7__gradient",
+        "trace__reservoir_history48__states__7__weights",
+        "trace__reservoir_history48__trials__0__weights",
+        "trace__reservoir_history48__trials__1__weights",
+        "trace__reservoir_history48__trials__2__weights",
+        "trace__reservoir_history48__trials__3__weights",
+        "trace__reservoir_history48__trials__4__weights",
+        "trace__reservoir_history48__trials__5__weights",
+        "trace__reservoir_history48__trials__6__weights",
+        "trace__reservoir_last6__solves__0__direction",
+        "trace__reservoir_last6__solves__1__direction",
+        "trace__reservoir_last6__solves__2__direction",
+        "trace__reservoir_last6__solves__3__direction",
+        "trace__reservoir_last6__solves__4__direction",
+        "trace__reservoir_last6__solves__5__direction",
+        "trace__reservoir_last6__states__0__gradient",
+        "trace__reservoir_last6__states__0__weights",
+        "trace__reservoir_last6__states__1__gradient",
+        "trace__reservoir_last6__states__1__weights",
+        "trace__reservoir_last6__states__2__gradient",
+        "trace__reservoir_last6__states__2__weights",
+        "trace__reservoir_last6__states__3__gradient",
+        "trace__reservoir_last6__states__3__weights",
+        "trace__reservoir_last6__states__4__gradient",
+        "trace__reservoir_last6__states__4__weights",
+        "trace__reservoir_last6__states__5__gradient",
+        "trace__reservoir_last6__states__5__weights",
+        "trace__reservoir_last6__states__6__gradient",
+        "trace__reservoir_last6__states__6__weights",
+        "trace__reservoir_last6__trials__0__weights",
+        "trace__reservoir_last6__trials__1__weights",
+        "trace__reservoir_last6__trials__2__weights",
+        "trace__reservoir_last6__trials__3__weights",
+        "trace__reservoir_last6__trials__4__weights",
+        "trace__reservoir_last6__trials__5__weights"
+      ],
+      "output_keys": [
+        "development_ids",
+        "development_x",
+        "development_y",
+        "fit_ids",
+        "fit_x",
+        "fit_y",
+        "hcsn_development_history",
+        "hcsn_fit_history",
+        "hcsn_history48_development_logits",
+        "hcsn_history48_fit_logits",
+        "hcsn_last6_development_logits",
+        "hcsn_last6_fit_logits",
+        "input_flat40_development_logits",
+        "input_flat40_fit_logits",
+        "reservoir_development_history",
+        "reservoir_fit_history",
+        "reservoir_history48_development_logits",
+        "reservoir_history48_fit_logits",
+        "reservoir_last6_development_logits",
+        "reservoir_last6_fit_logits"
+      ],
+      "recomputed_metrics": {
+        "hcsn_last6": {
+          "fit": {
+            "mean_ce": 1.1882752727065997,
+            "sum_ce": 152.09923490644476,
+            "correct": 73,
+            "rows": 128,
+            "accuracy": 0.5703125
+          },
+          "development": {
+            "mean_ce": 1.407791648824499,
+            "sum_ce": 360.39466209907175,
+            "correct": 127,
+            "rows": 256,
+            "accuracy": 0.49609375
+          }
+        },
+        "hcsn_history48": {
+          "fit": {
+            "mean_ce": 0.2898805764071366,
+            "sum_ce": 37.104713780113485,
+            "correct": 121,
+            "rows": 128,
+            "accuracy": 0.9453125
+          },
+          "development": {
+            "mean_ce": 0.7526906507566027,
+            "sum_ce": 192.6888065936903,
+            "correct": 205,
+            "rows": 256,
+            "accuracy": 0.80078125
+          }
+        },
+        "reservoir_last6": {
+          "fit": {
+            "mean_ce": 1.0801127477397854,
+            "sum_ce": 138.25443171069253,
+            "correct": 79,
+            "rows": 128,
+            "accuracy": 0.6171875
+          },
+          "development": {
+            "mean_ce": 1.2995099404307153,
+            "sum_ce": 332.6745447502631,
+            "correct": 150,
+            "rows": 256,
+            "accuracy": 0.5859375
+          }
+        },
+        "reservoir_history48": {
+          "fit": {
+            "mean_ce": 0.1341830960465496,
+            "sum_ce": 17.17543629395835,
+            "correct": 127,
+            "rows": 128,
+            "accuracy": 0.9921875
+          },
+          "development": {
+            "mean_ce": 0.5369985403886064,
+            "sum_ce": 137.47162633948324,
+            "correct": 220,
+            "rows": 256,
+            "accuracy": 0.859375
+          }
+        },
+        "input_flat40": {
+          "fit": {
+            "mean_ce": 0.1404670902036133,
+            "sum_ce": 17.979787546062504,
+            "correct": 127,
+            "rows": 128,
+            "accuracy": 0.9921875
+          },
+          "development": {
+            "mean_ce": 0.4986417247914332,
+            "sum_ce": 127.6522815466069,
+            "correct": 219,
+            "rows": 256,
+            "accuracy": 0.85546875
+          }
+        }
+      },
+      "dense_trace_arrays_restored": 146,
+      "audit": {
+        "passed": true,
+        "checks": 1077,
+        "errors": [],
+        "maximum_scaled_error": {
+          "initial": {
+            "value": 1.0911281345390663e-16,
+            "check": "initial/raw_coupling",
+            "absolute": 2.220446049250313e-16
+          },
+          "histories": {
+            "value": 1.5743871633446769e-16,
+            "check": "histories/reservoir_fit_history/independent_recurrence",
+            "absolute": 2.220446049250313e-16
+          },
+          "standardization": {
+            "value": 0.0,
+            "check": "standardization/hcsn_last6/mean",
+            "absolute": 0.0
+          },
+          "predictions": {
+            "value": 1.3636033843992145e-15,
+            "check": "predictions/hcsn_history48_development",
+            "absolute": 3.552713678800501e-15
+          },
+          "metrics": {
+            "value": 5.024930671746495e-16,
+            "check": "metrics/reservoir_history48_fit/sum_ce",
+            "absolute": 1.7763568394002505e-14
+          },
+          "hcsn_last6": {
+            "value": 3.3303067287588706e-15,
+            "check": "hcsn_last6/newton/state_5/gradient",
+            "absolute": 3.3306690738754696e-15
+          },
+          "hcsn_history48": {
+            "value": 7.59608311206088e-15,
+            "check": "hcsn_history48/newton/state_4/gradient",
+            "absolute": 7.882583474838611e-15
+          },
+          "reservoir_last6": {
+            "value": 3.774749646058677e-15,
+            "check": "reservoir_last6/newton/state_5/gradient",
+            "absolute": 3.774758283725532e-15
+          },
+          "reservoir_history48": {
+            "value": 1.187938636348528e-14,
+            "check": "reservoir_history48/newton/state_7/gradient",
+            "absolute": 1.1879386363489175e-14
+          },
+          "input_flat40": {
+            "value": 7.99492880459366e-15,
+            "check": "input_flat40/newton/state_4/gradient",
+            "absolute": 8.382183835919932e-15
+          },
+          "nested": {
+            "value": 2.789591429991756e-16,
+            "check": "nested/hcsn/logits",
+            "absolute": 1.7763568394002505e-15
+          }
+        },
+        "sections": {
+          "initialization_histories": {
+            "passed": true,
+            "detail": {
+              "hcsn": "conditional on saved history; no physics replay",
+              "reservoir": "fixed recurrence recomputed"
+            }
+          },
+          "standardizers_priors": {
+            "passed": true,
+            "detail": null
+          },
+          "predictions": {
+            "passed": true,
+            "detail": {
+              "recomputed": {
+                "hcsn_last6": {
+                  "fit": {
+                    "mean_ce": 1.1882752727065997,
+                    "sum_ce": 152.09923490644476,
+                    "correct": 73,
+                    "rows": 128,
+                    "accuracy": 0.5703125
+                  },
+                  "development": {
+                    "mean_ce": 1.407791648824499,
+                    "sum_ce": 360.39466209907175,
+                    "correct": 127,
+                    "rows": 256,
+                    "accuracy": 0.49609375
+                  }
+                },
+                "hcsn_history48": {
+                  "fit": {
+                    "mean_ce": 0.2898805764071366,
+                    "sum_ce": 37.104713780113485,
+                    "correct": 121,
+                    "rows": 128,
+                    "accuracy": 0.9453125
+                  },
+                  "development": {
+                    "mean_ce": 0.7526906507566027,
+                    "sum_ce": 192.6888065936903,
+                    "correct": 205,
+                    "rows": 256,
+                    "accuracy": 0.80078125
+                  }
+                },
+                "reservoir_last6": {
+                  "fit": {
+                    "mean_ce": 1.0801127477397854,
+                    "sum_ce": 138.25443171069253,
+                    "correct": 79,
+                    "rows": 128,
+                    "accuracy": 0.6171875
+                  },
+                  "development": {
+                    "mean_ce": 1.2995099404307153,
+                    "sum_ce": 332.6745447502631,
+                    "correct": 150,
+                    "rows": 256,
+                    "accuracy": 0.5859375
+                  }
+                },
+                "reservoir_history48": {
+                  "fit": {
+                    "mean_ce": 0.1341830960465496,
+                    "sum_ce": 17.17543629395835,
+                    "correct": 127,
+                    "rows": 128,
+                    "accuracy": 0.9921875
+                  },
+                  "development": {
+                    "mean_ce": 0.5369985403886064,
+                    "sum_ce": 137.47162633948324,
+                    "correct": 220,
+                    "rows": 256,
+                    "accuracy": 0.859375
+                  }
+                },
+                "input_flat40": {
+                  "fit": {
+                    "mean_ce": 0.1404670902036133,
+                    "sum_ce": 17.979787546062504,
+                    "correct": 127,
+                    "rows": 128,
+                    "accuracy": 0.9921875
+                  },
+                  "development": {
+                    "mean_ce": 0.4986417247914332,
+                    "sum_ce": 127.6522815466069,
+                    "correct": 219,
+                    "rows": 256,
+                    "accuracy": 0.85546875
+                  }
+                }
+              },
+              "missing": []
+            }
+          },
+          "hcsn_last6": {
+            "passed": true,
+            "detail": {
+              "status": "stationary",
+              "states": 7,
+              "accepted_steps": 6,
+              "gradient_inf": 1.7672786845057686e-09,
+              "threshold": 2.8975435078559268e-09,
+              "maximum_solve_residual": 3.3302706974992094e-15,
+              "armijo_roundoff_ambiguous": [],
+              "endpoint_available": true
+            }
+          },
+          "hcsn_history48": {
+            "passed": true,
+            "detail": {
+              "status": "stationary",
+              "states": 9,
+              "accepted_steps": 8,
+              "gradient_inf": 6.772360450213455e-15,
+              "threshold": 2.8975435078559268e-09,
+              "maximum_solve_residual": 6.216217605716959e-15,
+              "armijo_roundoff_ambiguous": [
+                {
+                  "iteration": 7,
+                  "backtrack": 0,
+                  "margin": 1.4210854715202004e-14,
+                  "tolerance": 1.1806602590815773e-09
+                }
+              ],
+              "endpoint_available": true
+            }
+          },
+          "reservoir_last6": {
+            "passed": true,
+            "detail": {
+              "status": "stationary",
+              "states": 7,
+              "accepted_steps": 6,
+              "gradient_inf": 9.450501492480612e-11,
+              "threshold": 2.19912369716339e-09,
+              "maximum_solve_residual": 3.77469550446189e-15,
+              "armijo_roundoff_ambiguous": [
+                {
+                  "iteration": 5,
+                  "backtrack": 0,
+                  "margin": -1.6541434888495132e-10,
+                  "tolerance": 3.2035672531968205e-09
+                }
+              ],
+              "endpoint_available": true
+            }
+          },
+          "reservoir_history48": {
+            "passed": true,
+            "detail": {
+              "status": "stationary",
+              "states": 8,
+              "accepted_steps": 7,
+              "gradient_inf": 1.465175203385627e-11,
+              "threshold": 2.3097114617239744e-09,
+              "maximum_solve_residual": 1.0367043401777707e-14,
+              "armijo_roundoff_ambiguous": [
+                {
+                  "iteration": 6,
+                  "backtrack": 0,
+                  "margin": -1.2796874671039404e-11,
+                  "tolerance": 7.047146181628739e-10
+                }
+              ],
+              "endpoint_available": true
+            }
+          },
+          "input_flat40": {
+            "passed": true,
+            "detail": {
+              "status": "stationary",
+              "states": 8,
+              "accepted_steps": 7,
+              "gradient_inf": 4.118927421359331e-14,
+              "threshold": 2.5286833411695453e-09,
+              "maximum_solve_residual": 7.6092932027402e-15,
+              "armijo_roundoff_ambiguous": [
+                {
+                  "iteration": 6,
+                  "backtrack": 0,
+                  "margin": -6.394884621840902e-14,
+                  "tolerance": 7.591241723108296e-10
+                }
+              ],
+              "endpoint_available": true
+            }
+          },
+          "nested_fit_objectives": {
+            "passed": true,
+            "detail": [
+              {
+                "generator": "hcsn",
+                "full_status": "stationary",
+                "last_status": "stationary",
+                "stationary_endpoint_test_applied": true,
+                "full_fit_penalized_objective": 58.033012954078885,
+                "last_fit_penalized_objective": 171.8666785127968,
+                "embedded_last_objective": 171.8666785127968,
+                "full_minus_last": -113.83366555871791,
+                "gradient_suboptimality_bound": 8.610385031325324e-28,
+                "floating_allowance": 4.617993829337514e-09,
+                "interpretation": "nested optimum theorem; no development guarantee or nonstationary-endpoint optimality claim"
+              },
+              {
+                "generator": "reservoir",
+                "full_status": "stationary",
+                "last_status": "stationary",
+                "stationary_endpoint_test_applied": true,
+                "full_fit_penalized_objective": 34.2357309081309,
+                "last_fit_penalized_objective": 159.17836265967563,
+                "embedded_last_objective": 159.17836265967563,
+                "full_minus_last": -124.94263175154472,
+                "gradient_suboptimality_bound": 1.7893849448418003e-21,
+                "floating_allowance": 3.88828187135613e-09,
+                "interpretation": "nested optimum theorem; no development guarantee or nonstationary-endpoint optimality claim"
+              }
+            ]
+          },
+          "durations": {
+            "passed": true,
+            "detail": {
+              "order_evidence": "recorded times do not independently attest execution order"
+            }
+          }
+        }
+      }
+    },
+    {
+      "seed": 29,
+      "path": "tools/hcsn/fixed_upper_history_probe_20261222/results/HISTORY_SEED_29.zip",
+      "status": "missing",
+      "eligible_for_complete_aggregate": false
+    },
+    {
+      "seed": 47,
+      "path": "tools/hcsn/fixed_upper_history_probe_20261222/results/HISTORY_SEED_47.zip",
+      "status": "missing",
+      "eligible_for_complete_aggregate": false
+    },
+    {
+      "seed": 71,
+      "path": "tools/hcsn/fixed_upper_history_probe_20261222/results/HISTORY_SEED_71.zip",
+      "status": "missing",
+      "eligible_for_complete_aggregate": false
+    },
+    {
+      "seed": 101,
+      "path": "tools/hcsn/fixed_upper_history_probe_20261222/results/HISTORY_SEED_101.zip",
+      "status": "missing",
+      "eligible_for_complete_aggregate": false
+    }
+  ],
+  "aggregate": {
+    "planned_seeds": [
+      11,
+      29,
+      47,
+      71,
+      101
+    ],
+    "verified_complete_seeds": [
+      11
+    ],
+    "complete_five_seed_aggregate": false,
+    "excluded": [
+      {
+        "seed": 29,
+        "status": "missing",
+        "audit_passed": null
+      },
+      {
+        "seed": 47,
+        "status": "missing",
+        "audit_passed": null
+      },
+      {
+        "seed": 71,
+        "status": "missing",
+        "audit_passed": null
+      },
+      {
+        "seed": 101,
+        "status": "missing",
+        "audit_passed": null
+      }
+    ],
+    "arms": {
+      "hcsn_last6": {
+        "fit": {
+          "mean_ce": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": 1.1882752727065997
+            },
+            "mean": 1.1882752727065997,
+            "sample_std": null
+          },
+          "correct": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": 73
+            },
+            "mean": 73.0,
+            "sample_std": null
+          },
+          "accuracy": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": 0.5703125
+            },
+            "mean": 0.5703125,
+            "sample_std": null
+          }
+        },
+        "development": {
+          "mean_ce": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": 1.407791648824499
+            },
+            "mean": 1.407791648824499,
+            "sample_std": null
+          },
+          "correct": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": 127
+            },
+            "mean": 127.0,
+            "sample_std": null
+          },
+          "accuracy": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": 0.49609375
+            },
+            "mean": 0.49609375,
+            "sample_std": null
+          }
+        }
+      },
+      "hcsn_history48": {
+        "fit": {
+          "mean_ce": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": 0.2898805764071366
+            },
+            "mean": 0.2898805764071366,
+            "sample_std": null
+          },
+          "correct": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": 121
+            },
+            "mean": 121.0,
+            "sample_std": null
+          },
+          "accuracy": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": 0.9453125
+            },
+            "mean": 0.9453125,
+            "sample_std": null
+          }
+        },
+        "development": {
+          "mean_ce": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": 0.7526906507566027
+            },
+            "mean": 0.7526906507566027,
+            "sample_std": null
+          },
+          "correct": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": 205
+            },
+            "mean": 205.0,
+            "sample_std": null
+          },
+          "accuracy": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": 0.80078125
+            },
+            "mean": 0.80078125,
+            "sample_std": null
+          }
+        }
+      },
+      "reservoir_last6": {
+        "fit": {
+          "mean_ce": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": 1.0801127477397854
+            },
+            "mean": 1.0801127477397854,
+            "sample_std": null
+          },
+          "correct": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": 79
+            },
+            "mean": 79.0,
+            "sample_std": null
+          },
+          "accuracy": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": 0.6171875
+            },
+            "mean": 0.6171875,
+            "sample_std": null
+          }
+        },
+        "development": {
+          "mean_ce": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": 1.2995099404307153
+            },
+            "mean": 1.2995099404307153,
+            "sample_std": null
+          },
+          "correct": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": 150
+            },
+            "mean": 150.0,
+            "sample_std": null
+          },
+          "accuracy": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": 0.5859375
+            },
+            "mean": 0.5859375,
+            "sample_std": null
+          }
+        }
+      },
+      "reservoir_history48": {
+        "fit": {
+          "mean_ce": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": 0.1341830960465496
+            },
+            "mean": 0.1341830960465496,
+            "sample_std": null
+          },
+          "correct": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": 127
+            },
+            "mean": 127.0,
+            "sample_std": null
+          },
+          "accuracy": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": 0.9921875
+            },
+            "mean": 0.9921875,
+            "sample_std": null
+          }
+        },
+        "development": {
+          "mean_ce": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": 0.5369985403886064
+            },
+            "mean": 0.5369985403886064,
+            "sample_std": null
+          },
+          "correct": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": 220
+            },
+            "mean": 220.0,
+            "sample_std": null
+          },
+          "accuracy": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": 0.859375
+            },
+            "mean": 0.859375,
+            "sample_std": null
+          }
+        }
+      },
+      "input_flat40": {
+        "fit": {
+          "mean_ce": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": 0.1404670902036133
+            },
+            "mean": 0.1404670902036133,
+            "sample_std": null
+          },
+          "correct": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": 127
+            },
+            "mean": 127.0,
+            "sample_std": null
+          },
+          "accuracy": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": 0.9921875
+            },
+            "mean": 0.9921875,
+            "sample_std": null
+          }
+        },
+        "development": {
+          "mean_ce": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": 0.4986417247914332
+            },
+            "mean": 0.4986417247914332,
+            "sample_std": null
+          },
+          "correct": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": 219
+            },
+            "mean": 219.0,
+            "sample_std": null
+          },
+          "accuracy": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": 0.85546875
+            },
+            "mean": 0.85546875,
+            "sample_std": null
+          }
+        }
+      }
+    },
+    "paired_differences": {
+      "hcsn_last6 minus hcsn_history48": {
+        "fit": {
+          "mean_ce": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": 0.8983946962994631
+            },
+            "mean": 0.8983946962994631,
+            "sample_std": null
+          },
+          "correct": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": -48
+            },
+            "mean": -48.0,
+            "sample_std": null
+          },
+          "accuracy": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": -0.375
+            },
+            "mean": -0.375,
+            "sample_std": null
+          }
+        },
+        "development": {
+          "mean_ce": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": 0.6551009980678963
+            },
+            "mean": 0.6551009980678963,
+            "sample_std": null
+          },
+          "correct": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": -78
+            },
+            "mean": -78.0,
+            "sample_std": null
+          },
+          "accuracy": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": -0.3046875
+            },
+            "mean": -0.3046875,
+            "sample_std": null
+          }
+        }
+      },
+      "hcsn_last6 minus reservoir_last6": {
+        "fit": {
+          "mean_ce": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": 0.10816252496681433
+            },
+            "mean": 0.10816252496681433,
+            "sample_std": null
+          },
+          "correct": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": -6
+            },
+            "mean": -6.0,
+            "sample_std": null
+          },
+          "accuracy": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": -0.046875
+            },
+            "mean": -0.046875,
+            "sample_std": null
+          }
+        },
+        "development": {
+          "mean_ce": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": 0.1082817083937837
+            },
+            "mean": 0.1082817083937837,
+            "sample_std": null
+          },
+          "correct": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": -23
+            },
+            "mean": -23.0,
+            "sample_std": null
+          },
+          "accuracy": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": -0.08984375
+            },
+            "mean": -0.08984375,
+            "sample_std": null
+          }
+        }
+      },
+      "hcsn_last6 minus reservoir_history48": {
+        "fit": {
+          "mean_ce": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": 1.0540921766600502
+            },
+            "mean": 1.0540921766600502,
+            "sample_std": null
+          },
+          "correct": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": -54
+            },
+            "mean": -54.0,
+            "sample_std": null
+          },
+          "accuracy": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": -0.421875
+            },
+            "mean": -0.421875,
+            "sample_std": null
+          }
+        },
+        "development": {
+          "mean_ce": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": 0.8707931084358926
+            },
+            "mean": 0.8707931084358926,
+            "sample_std": null
+          },
+          "correct": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": -93
+            },
+            "mean": -93.0,
+            "sample_std": null
+          },
+          "accuracy": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": -0.36328125
+            },
+            "mean": -0.36328125,
+            "sample_std": null
+          }
+        }
+      },
+      "hcsn_last6 minus input_flat40": {
+        "fit": {
+          "mean_ce": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": 1.0478081825029864
+            },
+            "mean": 1.0478081825029864,
+            "sample_std": null
+          },
+          "correct": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": -54
+            },
+            "mean": -54.0,
+            "sample_std": null
+          },
+          "accuracy": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": -0.421875
+            },
+            "mean": -0.421875,
+            "sample_std": null
+          }
+        },
+        "development": {
+          "mean_ce": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": 0.9091499240330658
+            },
+            "mean": 0.9091499240330658,
+            "sample_std": null
+          },
+          "correct": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": -92
+            },
+            "mean": -92.0,
+            "sample_std": null
+          },
+          "accuracy": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": -0.359375
+            },
+            "mean": -0.359375,
+            "sample_std": null
+          }
+        }
+      },
+      "hcsn_history48 minus reservoir_last6": {
+        "fit": {
+          "mean_ce": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": -0.7902321713326488
+            },
+            "mean": -0.7902321713326488,
+            "sample_std": null
+          },
+          "correct": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": 42
+            },
+            "mean": 42.0,
+            "sample_std": null
+          },
+          "accuracy": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": 0.328125
+            },
+            "mean": 0.328125,
+            "sample_std": null
+          }
+        },
+        "development": {
+          "mean_ce": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": -0.5468192896741126
+            },
+            "mean": -0.5468192896741126,
+            "sample_std": null
+          },
+          "correct": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": 55
+            },
+            "mean": 55.0,
+            "sample_std": null
+          },
+          "accuracy": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": 0.21484375
+            },
+            "mean": 0.21484375,
+            "sample_std": null
+          }
+        }
+      },
+      "hcsn_history48 minus reservoir_history48": {
+        "fit": {
+          "mean_ce": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": 0.155697480360587
+            },
+            "mean": 0.155697480360587,
+            "sample_std": null
+          },
+          "correct": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": -6
+            },
+            "mean": -6.0,
+            "sample_std": null
+          },
+          "accuracy": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": -0.046875
+            },
+            "mean": -0.046875,
+            "sample_std": null
+          }
+        },
+        "development": {
+          "mean_ce": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": 0.2156921103679963
+            },
+            "mean": 0.2156921103679963,
+            "sample_std": null
+          },
+          "correct": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": -15
+            },
+            "mean": -15.0,
+            "sample_std": null
+          },
+          "accuracy": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": -0.05859375
+            },
+            "mean": -0.05859375,
+            "sample_std": null
+          }
+        }
+      },
+      "hcsn_history48 minus input_flat40": {
+        "fit": {
+          "mean_ce": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": 0.1494134862035233
+            },
+            "mean": 0.1494134862035233,
+            "sample_std": null
+          },
+          "correct": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": -6
+            },
+            "mean": -6.0,
+            "sample_std": null
+          },
+          "accuracy": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": -0.046875
+            },
+            "mean": -0.046875,
+            "sample_std": null
+          }
+        },
+        "development": {
+          "mean_ce": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": 0.2540489259651695
+            },
+            "mean": 0.2540489259651695,
+            "sample_std": null
+          },
+          "correct": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": -14
+            },
+            "mean": -14.0,
+            "sample_std": null
+          },
+          "accuracy": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": -0.0546875
+            },
+            "mean": -0.0546875,
+            "sample_std": null
+          }
+        }
+      },
+      "reservoir_last6 minus reservoir_history48": {
+        "fit": {
+          "mean_ce": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": 0.9459296516932358
+            },
+            "mean": 0.9459296516932358,
+            "sample_std": null
+          },
+          "correct": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": -48
+            },
+            "mean": -48.0,
+            "sample_std": null
+          },
+          "accuracy": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": -0.375
+            },
+            "mean": -0.375,
+            "sample_std": null
+          }
+        },
+        "development": {
+          "mean_ce": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": 0.7625114000421089
+            },
+            "mean": 0.7625114000421089,
+            "sample_std": null
+          },
+          "correct": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": -70
+            },
+            "mean": -70.0,
+            "sample_std": null
+          },
+          "accuracy": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": -0.2734375
+            },
+            "mean": -0.2734375,
+            "sample_std": null
+          }
+        }
+      },
+      "reservoir_last6 minus input_flat40": {
+        "fit": {
+          "mean_ce": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": 0.939645657536172
+            },
+            "mean": 0.939645657536172,
+            "sample_std": null
+          },
+          "correct": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": -48
+            },
+            "mean": -48.0,
+            "sample_std": null
+          },
+          "accuracy": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": -0.375
+            },
+            "mean": -0.375,
+            "sample_std": null
+          }
+        },
+        "development": {
+          "mean_ce": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": 0.8008682156392821
+            },
+            "mean": 0.8008682156392821,
+            "sample_std": null
+          },
+          "correct": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": -69
+            },
+            "mean": -69.0,
+            "sample_std": null
+          },
+          "accuracy": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": -0.26953125
+            },
+            "mean": -0.26953125,
+            "sample_std": null
+          }
+        }
+      },
+      "reservoir_history48 minus input_flat40": {
+        "fit": {
+          "mean_ce": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": -0.00628399415706371
+            },
+            "mean": -0.00628399415706371,
+            "sample_std": null
+          },
+          "correct": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": 0
+            },
+            "mean": 0.0,
+            "sample_std": null
+          },
+          "accuracy": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": 0.0
+            },
+            "mean": 0.0,
+            "sample_std": null
+          }
+        },
+        "development": {
+          "mean_ce": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": 0.03835681559717319
+            },
+            "mean": 0.03835681559717319,
+            "sample_std": null
+          },
+          "correct": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": 1
+            },
+            "mean": 1.0,
+            "sample_std": null
+          },
+          "accuracy": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": 0.00390625
+            },
+            "mean": 0.00390625,
+            "sample_std": null
+          }
+        }
+      }
+    },
+    "timing_by_phase": {
+      "endpoint_scoring": {
+        "wall_seconds": {
+          "n": 1,
+          "seeds": [
+            11
+          ],
+          "values": {
+            "11": 0.002183514999842373
+          },
+          "mean": 0.002183514999842373,
+          "sample_std": null
+        },
+        "cpu_seconds": {
+          "n": 1,
+          "seeds": [
+            11
+          ],
+          "values": {
+            "11": 0.0021860439999983328
+          },
+          "mean": 0.0021860439999983328,
+          "sample_std": null
+        }
+      },
+      "fit_standardization": {
+        "wall_seconds": {
+          "n": 1,
+          "seeds": [
+            11
+          ],
+          "values": {
+            "11": 0.0007086030000209576
+          },
+          "mean": 0.0007086030000209576,
+          "sample_std": null
+        },
+        "cpu_seconds": {
+          "n": 1,
+          "seeds": [
+            11
+          ],
+          "values": {
+            "11": 0.0007101149999986234
+          },
+          "mean": 0.0007101149999986234,
+          "sample_std": null
+        }
+      },
+      "hcsn_development_history": {
+        "wall_seconds": {
+          "n": 1,
+          "seeds": [
+            11
+          ],
+          "values": {
+            "11": 24.04882447199998
+          },
+          "mean": 24.04882447199998,
+          "sample_std": null
+        },
+        "cpu_seconds": {
+          "n": 1,
+          "seeds": [
+            11
+          ],
+          "values": {
+            "11": 23.885288078000002
+          },
+          "mean": 23.885288078000002,
+          "sample_std": null
+        }
+      },
+      "hcsn_fit_history": {
+        "wall_seconds": {
+          "n": 1,
+          "seeds": [
+            11
+          ],
+          "values": {
+            "11": 12.530693459999839
+          },
+          "mean": 12.530693459999839,
+          "sample_std": null
+        },
+        "cpu_seconds": {
+          "n": 1,
+          "seeds": [
+            11
+          ],
+          "values": {
+            "11": 12.404332534
+          },
+          "mean": 12.404332534,
+          "sample_std": null
+        }
+      },
+      "hcsn_history48_optimization": {
+        "wall_seconds": {
+          "n": 1,
+          "seeds": [
+            11
+          ],
+          "values": {
+            "11": 0.990837430000056
+          },
+          "mean": 0.990837430000056,
+          "sample_std": null
+        },
+        "cpu_seconds": {
+          "n": 1,
+          "seeds": [
+            11
+          ],
+          "values": {
+            "11": 0.9860905809999991
+          },
+          "mean": 0.9860905809999991,
+          "sample_std": null
+        }
+      },
+      "hcsn_last6_optimization": {
+        "wall_seconds": {
+          "n": 1,
+          "seeds": [
+            11
+          ],
+          "values": {
+            "11": 0.01306219800017061
+          },
+          "mean": 0.01306219800017061,
+          "sample_std": null
+        },
+        "cpu_seconds": {
+          "n": 1,
+          "seeds": [
+            11
+          ],
+          "values": {
+            "11": 0.007169591999998559
+          },
+          "mean": 0.007169591999998559,
+          "sample_std": null
+        }
+      },
+      "input_flat40_optimization": {
+        "wall_seconds": {
+          "n": 1,
+          "seeds": [
+            11
+          ],
+          "values": {
+            "11": 0.954813225999942
+          },
+          "mean": 0.954813225999942,
+          "sample_std": null
+        },
+        "cpu_seconds": {
+          "n": 1,
+          "seeds": [
+            11
+          ],
+          "values": {
+            "11": 0.921168441999999
+          },
+          "mean": 0.921168441999999,
+          "sample_std": null
+        }
+      },
+      "reservoir_development_history": {
+        "wall_seconds": {
+          "n": 1,
+          "seeds": [
+            11
+          ],
+          "values": {
+            "11": 0.0005353359999844542
+          },
+          "mean": 0.0005353359999844542,
+          "sample_std": null
+        },
+        "cpu_seconds": {
+          "n": 1,
+          "seeds": [
+            11
+          ],
+          "values": {
+            "11": 0.000536308000000929
+          },
+          "mean": 0.000536308000000929,
+          "sample_std": null
+        }
+      },
+      "reservoir_fit_history": {
+        "wall_seconds": {
+          "n": 1,
+          "seeds": [
+            11
+          ],
+          "values": {
+            "11": 0.0061784009999428235
+          },
+          "mean": 0.0061784009999428235,
+          "sample_std": null
+        },
+        "cpu_seconds": {
+          "n": 1,
+          "seeds": [
+            11
+          ],
+          "values": {
+            "11": 0.000828165999999797
+          },
+          "mean": 0.000828165999999797,
+          "sample_std": null
+        }
+      },
+      "reservoir_history48_optimization": {
+        "wall_seconds": {
+          "n": 1,
+          "seeds": [
+            11
+          ],
+          "values": {
+            "11": 0.8674928650000311
+          },
+          "mean": 0.8674928650000311,
+          "sample_std": null
+        },
+        "cpu_seconds": {
+          "n": 1,
+          "seeds": [
+            11
+          ],
+          "values": {
+            "11": 0.8669374770000005
+          },
+          "mean": 0.8669374770000005,
+          "sample_std": null
+        }
+      },
+      "reservoir_last6_optimization": {
+        "wall_seconds": {
+          "n": 1,
+          "seeds": [
+            11
+          ],
+          "values": {
+            "11": 0.0061921779999920545
+          },
+          "mean": 0.0061921779999920545,
+          "sample_std": null
+        },
+        "cpu_seconds": {
+          "n": 1,
+          "seeds": [
+            11
+          ],
+          "values": {
+            "11": 0.0059947000000004635
+          },
+          "mean": 0.0059947000000004635,
+          "sample_std": null
+        }
+      }
+    },
+    "primary_equal_dimension_comparison": {
+      "left": "hcsn_history48",
+      "right": "reservoir_history48",
+      "features_each": 48,
+      "head_parameters_each": 490,
+      "paired": {
+        "fit": {
+          "mean_ce": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": 0.155697480360587
+            },
+            "mean": 0.155697480360587,
+            "sample_std": null
+          },
+          "correct": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": -6
+            },
+            "mean": -6.0,
+            "sample_std": null
+          },
+          "accuracy": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": -0.046875
+            },
+            "mean": -0.046875,
+            "sample_std": null
+          }
+        },
+        "development": {
+          "mean_ce": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": 0.2156921103679963
+            },
+            "mean": 0.2156921103679963,
+            "sample_std": null
+          },
+          "correct": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": -15
+            },
+            "mean": -15.0,
+            "sample_std": null
+          },
+          "accuracy": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": -0.05859375
+            },
+            "mean": -0.05859375,
+            "sample_std": null
+          }
+        }
+      }
+    }
+  },
+  "scope": {
+    "fitting_performed": false,
+    "physics_replayed": false,
+    "bp_replayed": false,
+    "hcsn": "all history values conditional on retained features; source hashes are not execution attestation",
+    "reservoir": "fixed eight-step recurrence independently recomputed without fitting",
+    "newton": "independent logaddexp CE, gradients, Kronecker Hessian and solve residuals; no optimization",
+    "trace": "strict path/shape/dtype-bound lossless matrix references",
+    "nested": "fit penalized objective only; stationary error bounded by squared gradient norm over 2*lambda",
+    "timing": "durations and recorded lock order do not independently attest execution order",
+    "partial": "incomplete and failed seeds retained; no missing-seed imputation"
+  },
+  "interpretation": [
+    "Exploratory representation/history bottleneck diagnostic; development already exposed and no independent test.",
+    "HCSN48 versus reservoir48 is the primary equal-feature-dimension and equal-head-parameter comparison.",
+    "Last6 versus history48 changes the linear head from 70 to 490 parameters; gains do not by themselves isolate temporal information from readout capacity.",
+    "The input40 baseline has 410 head parameters. Different-dimension arms are not matched-parameter comparisons.",
+    "Feature generators, frozen body parameter counts and compute budgets differ even for equal output dimension.",
+    "All bodies are fixed and no BP is performed; this does not establish a replacement for end-to-end representation learning.",
+    "Fixed endpoints and descriptive five-seed differences do not establish time-to-quality, energy or large-model superiority.",
+    "The raw input40 representation and zero-prior solver are deterministic across seeds; its repeated result is a common baseline, not five independent data replications.",
+    "Mean/std and paired differences are descriptive; incomplete five-seed summaries are labeled.",
+    "CE gradient stationarity and Hessian solve residuals are checked; this protocol has no ridge arm.",
+    "Raw input40 has no seed-dependent representation or initialization; its repeated seeds are execution replicates.",
+    "Nested fit optima do not guarantee improved development CE, accuracy, or unregularized fit CE."
+  ]
+}

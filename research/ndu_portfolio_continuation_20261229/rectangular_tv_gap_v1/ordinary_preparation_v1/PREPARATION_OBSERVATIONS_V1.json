@@ -1,0 +1,41 @@
+{
+  "schema": "hepta.ordinary-rectangular-gap.preparation-observations.v1",
+  "scope": "Text and immutable Git preparation only; no Python/BUILD/test/provider dispatch",
+  "records": [
+    {
+      "stage": "retrieve_existing_in_memory_launcher",
+      "result": "initial cache locator absent",
+      "visible_error": "NO_ORIGINAL_TV10_ARCHIVE",
+      "resolution": "Read exact prior ten-test launcher from the already published 450-row actual-originals cache; original blob fbffb02244756ab66ed501d0416bbd6fefe8af06 unchanged.",
+      "external_dispatches": 0
+    },
+    {
+      "stage": "text_patch_audit_helper",
+      "result": "one V8 helper failed before its checks",
+      "visible_error": "TypeError: text is not a function",
+      "resolution": "Renamed the helper local variable and completed exact patch-context application. No Python source was run or changed by this helper failure.",
+      "external_dispatches": 0
+    },
+    {
+      "stage": "launcher_patch_initial_git_readback",
+      "blob": "c1301876fb04939c22d693505632c8e7a5ba0ba1",
+      "result": "comparison gate failed",
+      "visible_error": "READBACK RUN_ORDINARY_TESTS_V1.patch",
+      "first_raw_response_retained": false,
+      "first_raw_response": null,
+      "limitation": "Only the visible comparator failure is retained; the unavailable first raw response is not reconstructed.",
+      "resolution": "A separate read-only request of the identical immutable blob returned all 1093 bytes exactly. No second create or source mutation was used.",
+      "diagnostic": {
+        "isError": false,
+        "returned_content": "--- a/RUN_ORDINARY_TESTS_TEN.py\n+++ b/RUN_ORDINARY_TESTS.py\n@@ -121,7 +121,7 @@\n                 row = identity(path)\n                 row[\"path\"] = prefix + \"/\" + path.relative_to(root).as_posix()\n                 entries.append(row)\n-    if len(entries) > 63 or sum(row[\"bytes\"] for row in entries) > 4 << 20:\n+    if len(entries) > 95 or sum(row[\"bytes\"] for row in entries) > 4 << 20:\n         raise ValueError(\"ARCHIVE_INCLUSIVE_CAP\")\n     manifest = raw({\"originals\": entries, \"all_sources_retained\": True,\n                     \"new_application_calls_by_archive\": 0})\n@@ -252,7 +252,7 @@\n         seen = [line.split(\" \", 1)[0] for line in lines\n                 if line.startswith(\"test_\") and line.endswith(\" ... ok\")]\n         if (not result[\"passed\"] or seen != sorted(run[\"test_methods\"])\n-                or not any(line.startswith(\"Ran 10 tests in \") for line in lines)\n+                or not any(line.startswith(\"Ran 11 tests in \") for line in lines)\n                 or not lines or lines[-1] != \"OK\"):\n             raise ValueError(\"ORIGINAL_UNITTEST_RESULT\")\n         check()\n",
+        "full_text_equal": true
+      }
+    }
+  ],
+  "scientific_calls": 0,
+  "tests": 0,
+  "BUILD": 0,
+  "Python_AST": 0,
+  "provider_calls": 0,
+  "git_ref_writes": 0
+}

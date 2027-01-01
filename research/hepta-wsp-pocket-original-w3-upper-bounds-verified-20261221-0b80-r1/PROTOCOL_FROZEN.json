@@ -1,0 +1,90 @@
+{
+  "baseline_path": "/tmp/wsp0b80-pocket-tail-552-v1/inputs/phasea/completed_event/actual_output/worker/arms/original_latest_noop/RESULT.json",
+  "baseline_sha256": "eb06d6f229d4d2821faa7701bcaffa155f5bb3eabaf07116b11e3e59da2c914f",
+  "budgets": {
+    "address_space_limit_bytes": 536870912,
+    "cpu_quota_percent": 100,
+    "cpu_seconds": 60,
+    "memory_max_bytes": 536870912,
+    "nice": 15,
+    "open_file_limit": 64,
+    "per_file_size_limit_bytes": 524288,
+    "result_bytes": 524288,
+    "supervisor_timeout_seconds": 120,
+    "wall_seconds": 90
+  },
+  "claim_scope": "Existing exact upper bounds, independently verified. Fixed original H, ideal real merged W3 and original parent-centred budget only. Does not exclude W1 changes, all unmerged F32 factor realizations, new worlds or different masks/budgets; does not claim trading profitability or a new model experiment.",
+  "compatibility_note": "Historical interface names containing certificate are retained unchanged; narrative terminology is exact upper bounds / independent verification.",
+  "environment": {
+    "CUDA_VISIBLE_DEVICES": "",
+    "HIP_VISIBLE_DEVICES": "",
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "ROCR_VISIBLE_DEVICES": ""
+  },
+  "executable": "/usr/bin/python3",
+  "execution_root": "/tmp/wsp0b80-pocket-prior-bound-verification-v1",
+  "failure_policy": "Single execution after review. Preserve any mismatch, partial result and full logs; no threshold/radius/input changes, no automatic retry and no 552 re-run.",
+  "fixed_checks": [
+    "88 input file SHA/size checks and original row ordering/labels/masks",
+    "Recompute the three original parent squared norms and latest squared distances from FULL original F32 tensors",
+    "Verify per-layer 1/40000 and global 1/160000 budgets and original nominal/construction radius fractions; verify latest W3 is inside the nominal ball",
+    "For 32 rows x 6 competitors verify saved parent margin against original H and parent W3; verify nonnegative saved sqrt term squares above rho_squared times norm_squared and is the minimal 128-fractional-bit ceil on its fixed grid",
+    "Verify saved negative/tie-losing flags, baseline correctness axis and coverage of every originally wrong row",
+    "Report original upper-bound dominance over every pairwise-protected subset; no new SVD or dual optimization"
+  ],
+  "fixed_tie_rule": "Lowest legal class index wins exact ties; upper=0 only excludes a target if the certified tying competitor has lower index.",
+  "host": "pocket4",
+  "idempotency_key": "wsp0b80-pocket-prior-bound-verification-actual-v1",
+  "input_bytes": 6708315,
+  "input_bytes_definition": "Sum of the 88 files listed inside INPUT_MANIFEST.json; excludes the 12656-byte INPUT_MANIFEST.json itself.",
+  "input_files": 88,
+  "input_manifest_sha256": "8bb1bf6977ebcaba6f0b463db213b7ec936c1b0da4a860148ce51993f309694d",
+  "input_root": "/tmp/wsp0b80-pocket-pairwise-preparation-v1/inputs",
+  "known_readonly_summary_not_a_new_result": {
+    "candidate_SVD_execution_cancelled": true,
+    "old_baseline_correct_rows": [
+      7
+    ],
+    "old_ruled_out_rows": 31
+  },
+  "old_bounds_path": "/tmp/wsp0b80-pocket-tail-552-v1/inputs/phasea/completed_event/actual_output/worker/TRAIN32_IDEAL_OUTER_BOUNDS.private.json",
+  "old_bounds_sha256": "79a3f9d44da0965c4a5489f3ae2bc33cf8b67d89ff31eca68158309337d667e5",
+  "old_budget_sha256": "ce8b8148bcf66153e24dd474967c1958b1a17735564e310bfc84e107460c3a57",
+  "output_directory": "/tmp/wsp0b80-pocket-prior-bound-verification-v1/output",
+  "preparation": {
+    "archive_bytes": 4169160,
+    "archive_sha256": "12b7d85c189ee117a27b5b1882d96f716417e2d3c5fecf23397e6966e574fa26",
+    "job_id": "1a29a3f1409-d253-59f1",
+    "linear_algebra_calls": 0,
+    "new_NumPy_import": 0,
+    "new_Torch_import": 0,
+    "source_sha256": "81225cf788376340749f555adf6b17c5eb77a912af7c5e857e14a2fedd19f3e3",
+    "status": "BYTE_COPY_COMPLETE_NO_LINEAR_ALGEBRA"
+  },
+  "purpose": "Independently verify the existing 192 exact R7 upper-bound certificates and full three-layer original-word budget. No new bound solving, SVD, candidate fitting, network forward, optimizer or encoder.",
+  "python_flags": [
+    "-S"
+  ],
+  "schema": "hepta-pocket-prior-w3-bound-certificate-review-v1",
+  "scientific_counts": {
+    "full_layer_budget_checks": 3,
+    "historical480_reads": 0,
+    "new_SVD": 0,
+    "new_encoder": 0,
+    "new_fit": 0,
+    "new_forward": 0,
+    "new_upper_bound_solutions": 0,
+    "saved_pair_certificate_checks": 192
+  },
+  "source_sha256": "77a0df08034052050e67a7aef12386bd3a7ba4ccc6f80fb4d768c8e3aa380402",
+  "status": "FROZEN_SAVED_CERTIFICATE_REVIEW",
+  "word_definition": {
+    "H": "Original 72-row scorer3_input F32 words; FAILED 552 replay is excluded.",
+    "arithmetic": "Decode F32 as integer times 2^-149; all proof comparisons are Fraction/integer, display_float is informational.",
+    "latest": "Exact R7 latest_effective/*.f32le captured by the original norm path; W3 original_latest_noop SHA38ac10...",
+    "parent": "Exact stored F32 words from original full three-layer parent snapshot, SHA1616fd... manifest; not a saved F64 approximation and not a real BA substitution."
+  }
+}

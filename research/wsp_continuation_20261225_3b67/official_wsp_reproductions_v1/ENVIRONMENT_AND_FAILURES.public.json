@@ -1,0 +1,94 @@
+{
+  "abi": "cpython-314-x86_64-linux-gnu",
+  "actual_blas": "scipy-openblas 0.3.34.106.0, ILP64, DYNAMIC_ARCH, NO_AFFINITY, Haswell, MAX_THREADS=64; actual loaded wheel libraries pinned in q3 import receipt",
+  "actual_threadpool_size_measured": false,
+  "full_environment_inventory": {
+    "bytes": 165694,
+    "sha256": "5f8b262fa5bd26c6310f4eefd2e16069f164c0bc098f66bf4dafbd8cc04ed337"
+  },
+  "installed_payload_manifest": {
+    "bytes": 137648,
+    "sha256": "c7e6dd93eadbc9a49a1d6f8e61fe4d553355985842cab183d3f8ed1c776e16ac"
+  },
+  "installed_payloads": 926,
+  "interpreter_identity": {
+    "bytes": 7477160,
+    "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41"
+  },
+  "normal_startup_source": {
+    "bytes": 155,
+    "preserved": true,
+    "sha256": "43d81125d92376b1a69d53a71126a041cc9a18d8080e92dea0a2ae23be138b1e"
+  },
+  "numpy": "2.5.4",
+  "preparation_failures_and_success": [
+    {
+      "job": "1a2b0593276-d253-2ba68",
+      "model_or_program_runs": 0,
+      "name": "q1",
+      "result_sha256": "92b086dbe80034b48976f0d9f6c1d22934f31961c5e21db892ad6b17dffd2d83",
+      "status": "failed_download_timeout",
+      "wall_seconds": 240.1320163011551
+    },
+    {
+      "actual_numpy_imports": 0,
+      "job": "1a2b063aa3a-d253-2bbaf",
+      "model_or_program_runs": 0,
+      "name": "q2",
+      "result_sha256": "b7e3fa934ecb51de185576e38daa88689a3cd2fa8f5766e783be14b7035cc681",
+      "status": "failed_startup_absence_gate_after_exact_range_install",
+      "wall_seconds": 140.023809598
+    },
+    {
+      "actual_numpy_imports": 1,
+      "job": "1a2b073d5d8-d253-2bd70",
+      "model_or_program_runs": 0,
+      "name": "q3",
+      "status": "successful_import_only_with_pinned_normal_startup",
+      "wall_seconds": 1.1436434108763933
+    }
+  ],
+  "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+  "q3_actual": {
+    "child_cpu_seconds": 0.37793899999999997,
+    "child_max_rss_kib": 69280,
+    "model_forwards": 0,
+    "model_imports": 0,
+    "new_downloads": 0,
+    "new_installed_payloads": 0,
+    "parent_cpu_seconds": 0.262710518,
+    "parent_max_rss_kib": 53716,
+    "status": "prepared_private_numpy_environment_no_model",
+    "wall_seconds": 1.1436434108763933
+  },
+  "q3_original_import_receipt": {
+    "bytes": 30319,
+    "git_blob": "6809e8c6e71298b6dc90347c2864c1cbbde1731b",
+    "sha256": "1bc070a19d8fb7ceefcd6a2a81ac66dcc32ee6c3a74c8b24e5a819c15211d221"
+  },
+  "q3_source_result": {
+    "bytes": 1911,
+    "git_blob": "e663e8b8737b54c5351082238d648c1cf620052c",
+    "sha256": "cee4f23f61ac106a2cc4c1d0701062686f0c56999d44ea099fe218b3a956a751"
+  },
+  "record": {
+    "bytes": 86660,
+    "sha256": "bdea00173b6ad425cfa38438bcdc589efa26136c70186f5b97eab725fd598c2b"
+  },
+  "requested_threads": {
+    "R1": 1,
+    "SCAN": 4
+  },
+  "scope": "public derived summary; original environment/source/requests retained in private archive",
+  "scope_limits": [
+    "Original R0 arithmetic uses its separately approved stdlib-only interpreter flags; SCAN/R1 and successful NumPy import preserve normal site startup.",
+    "Read-only mode seal touches only newly created task venv; no source/payload-byte modification or system initialization bypass.",
+    "Requested cgroup MemoryMax is not a running-enforcement measurement.",
+    "Full wheel/venv are excluded from small evidence archives; original wheel identity and every RECORD payload remain bound."
+  ],
+  "wheel": {
+    "bytes": 16721710,
+    "sha256": "d549420b8858885cea8838a727842249218b9c1da24dd517e25c9c7a948310a3"
+  },
+  "wheel_source": "https://files.pythonhosted.org/packages/16/d5/928078d2b28f26829b138b4a6c3980045022fb409f570657a224ae60ef4e/numpy-2.5.4-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl"
+}

@@ -1,0 +1,184 @@
+{
+  "schema": "hepta.hcsn.r19.replay-results.v1",
+  "date": "2026-12-21",
+  "source_commit": "95db28a351a65fe6b274d38c3eac8ad2213c71f8",
+  "baseline_commit": "b25601c9bae257ffb651c8f9354fc380d8333f38",
+  "new_training": false,
+  "new_independent_samples": false,
+  "all_blockers_closed": false,
+  "modes": {
+    "continuous": {
+      "replay_completed": true,
+      "scientific_gate_passed": false,
+      "setup_wall_seconds": 0.1768484520000584,
+      "runner_wall_seconds": 96.61764888200003,
+      "replayed_command_cpu_seconds": 94.625919,
+      "runner_exit_code": 1,
+      "receipt_sha256": "3d79f6789794c7f1301e759517da3613edb9c172969c77cfa84a2607e93414bd",
+      "verified_dependencies": [
+        {
+          "path": "tools/hcsn/continuous_task_r18_20261101/BLOCKERS.json",
+          "git_blob": "1dfee865c1561eca4d93278f82ae892f9090a61a",
+          "sha256": "b5f86065bed5852790f8250530d48466197b5f201852e87ff028dd883565d49a",
+          "bytes": 2543
+        },
+        {
+          "path": "tools/hcsn/continuous_task_r18_20261101/REPORT_ZH.md",
+          "git_blob": "462a8422e6b7b7d4c9ce4c470f6a1e0e6ce42120",
+          "sha256": "ad2289f80abad290d94f4d56eb8ad0154f5a7c78eee482a2930853390f60cfbc",
+          "bytes": 8914
+        },
+        {
+          "path": "tools/hcsn/continuous_task_r18_20261101/TASK_DERIVATION.md",
+          "git_blob": "51229a014a5b18f3ad0eb49ae83f68d04c58b36a",
+          "sha256": "0b11d73e399192717e66b4caa2937ff6da39a6e813400c0cef9f5ade1f17387e",
+          "bytes": 5877
+        },
+        {
+          "path": "tools/hcsn/continuous_task_r18_20261101/followup.py",
+          "git_blob": "01469308d0edf1d0d54d50ff436bd0d821bd5270",
+          "sha256": "73ba835963b823782749e0521337b46fa106ed1c6afa7083e9893080aa785fd6",
+          "bytes": 9510
+        },
+        {
+          "path": "tools/hcsn/continuous_task_r18_20261101/gradients.py",
+          "git_blob": "879238595eff0927f3cf0d972af95535514058b1",
+          "sha256": "0de810d0c24871795c478a8152319bbf30b9c1e08ebcf2667c9d4c9206050db3",
+          "bytes": 2649
+        },
+        {
+          "path": "tools/hcsn/continuous_task_r18_20261101/jump_solver.py",
+          "git_blob": "8a9b9bf74b9256f07da24e6c93fefdd315c3943d",
+          "sha256": "06a79c5c0bbd811da374ab321b0ac442052307692520dae6df3f54d80cb46b2b",
+          "bytes": 4351
+        },
+        {
+          "path": "tools/hcsn/continuous_task_r18_20261101/meter.py",
+          "git_blob": "43ce0e559100871fb31e299669588d4282ad7925",
+          "sha256": "977a58c9a2e541928ad418d5e77677286bd0ab8f30b66f10449ada4884fa1965",
+          "bytes": 1642
+        },
+        {
+          "path": "tools/hcsn/continuous_task_r18_20261101/positive_reference.py",
+          "git_blob": "14f38e633907b431c9bb440607b2fd76de37868a",
+          "sha256": "0d489c2ec49e35538091b8d0a0bd6c7c1e7c7ba447c55a16002091cd0cd16364",
+          "bytes": 3246
+        },
+        {
+          "path": "tools/hcsn/continuous_task_r18_20261101/solver.py",
+          "git_blob": "43123e6ee6944ec58bac83f4b27b8801d341b7ca",
+          "sha256": "e3a25bf5661ff840fe11dcba56356c0091de3650c8826c539f9d173cd6e22588",
+          "bytes": 4006
+        },
+        {
+          "path": "tools/hcsn/continuous_task_r18_20261101/task.py",
+          "git_blob": "56c33a16754e6dc5c4f4a093767c5d8d68ffdf1a",
+          "sha256": "6b03ca072e84108112c9d1377d9fe064c555db19873b247313faae949e4e1bc7",
+          "bytes": 3279
+        }
+      ],
+      "frozen_files": 7,
+      "commands": [
+        {
+          "label": "confirmation",
+          "returncode": 1,
+          "wall_seconds": 96.4299779260001,
+          "user_cpu_seconds": 92.793747,
+          "system_cpu_seconds": 1.832172,
+          "maximum_rss_native_units": 57392,
+          "maximum_rss_unit": "KiB"
+        }
+      ],
+      "records": 156,
+      "failed_records": 12,
+      "stable_records": 144,
+      "scalar_checks": 1919112,
+      "maximum_scaled_error": 0.010100183806748136,
+      "result_sha256": "9064328125ec4e9b175bf804f4fd2aa234107353f44da33048107205cf720237"
+    },
+    "unknown": {
+      "replay_completed": true,
+      "scientific_gate_passed": false,
+      "setup_wall_seconds": 1.8260875679999344,
+      "runner_wall_seconds": 23.116689070999996,
+      "replayed_command_cpu_seconds": 20.197764,
+      "runner_exit_code": 0,
+      "receipt_sha256": "aa7fdd38a4dabae805915d46d715c2bf1fd2b63b2ebcfaf934fb3079a04f0fdd",
+      "verified_dependencies": [
+        {
+          "path": "experiments/hcsn_unknown_generator_r18_20261101/campaign.py",
+          "git_blob": "22c9c035b9ccbe8d9a8fa1a2404247c189782088",
+          "sha256": "707983a0c5aeec2e58a2d56e06a20a7227f1ca7034de0fbab1da4d97a1edfdbc",
+          "bytes": 11979
+        },
+        {
+          "path": "experiments/hcsn_unknown_generator_r18_20261101/fit.py",
+          "git_blob": "f29ea6772fea6140c47d47b2c3a3c67e7a067d29",
+          "sha256": "1f646a8b1100c42329eee1ea6bd7d0dc6fe27f1f720ad7561164afd11edc2f6d",
+          "bytes": 1363
+        },
+        {
+          "path": "experiments/hcsn_unknown_generator_r18_20261101/posterior.py",
+          "git_blob": "f88002bdddf198245d6dc1bbf52d600f687b5166",
+          "sha256": "2dd83628b521f56b2753084ac87a59433251ce00843e7985706aa43de2a133bc",
+          "bytes": 7321
+        },
+        {
+          "path": "experiments/hcsn_unknown_generator_r18_20261101/world.py",
+          "git_blob": "58de0664b67d119c17fda52bb791904f606ba918",
+          "sha256": "14c46e7c4129c566e448918955b1c977bcde18c42604b35325b1022692f9ed92",
+          "bytes": 3013
+        }
+      ],
+      "frozen_files": 8,
+      "commands": [
+        {
+          "label": "restore",
+          "returncode": 0,
+          "wall_seconds": 2.927154322999968,
+          "user_cpu_seconds": 1.7969879999999998,
+          "system_cpu_seconds": 0.789113,
+          "maximum_rss_native_units": 17400,
+          "maximum_rss_unit": "KiB"
+        },
+        {
+          "label": "reference",
+          "returncode": 0,
+          "wall_seconds": 5.640134755000076,
+          "user_cpu_seconds": 5.12496,
+          "system_cpu_seconds": 0.200558,
+          "maximum_rss_native_units": 29616,
+          "maximum_rss_unit": "KiB"
+        },
+        {
+          "label": "statistics",
+          "returncode": 0,
+          "wall_seconds": 12.694680738999978,
+          "user_cpu_seconds": 9.65264,
+          "system_cpu_seconds": 2.633505,
+          "maximum_rss_native_units": 267492,
+          "maximum_rss_unit": "KiB"
+        }
+      ],
+      "archival_audits_passed": true,
+      "reference": {
+        "independent_action_comparisons": 192,
+        "marginal_components": 656,
+        "maximum_absolute_error": 3.3306690738754696e-16,
+        "passed": true,
+        "process_cpu_seconds": 4.802857426,
+        "raw_owner_prediction_checks": 22528,
+        "reference_worlds": 12
+      },
+      "statistics": {
+        "calibration_prediction_records": 16384,
+        "confirmation_prediction_records": 6144,
+        "numerical_statistic_checks": 136,
+        "passed": true,
+        "process_cpu_seconds": 5.075107909
+      },
+      "unseen_family_gate": false
+    }
+  },
+  "historical_worktree_components_unchanged": true
+}

@@ -1,0 +1,81 @@
+{
+  "artifact_directory": "PRIVATE_INPUT_DIRECTORY",
+  "complete_trajectories": 12,
+  "execution_platform": "Linux-7.0.14-p4cred1-ashmem1-x86_64-with-glibc2.43",
+  "frozen_service_sequence_steps_replayed": 128,
+  "independent_native_refinement_proved": false,
+  "independent_rk4_affine_max_error": 2.6225910332300373e-11,
+  "invalid_inputs_rejected_before_ffi": 12,
+  "maximum_observed_linear_row_sum": 0.9753084069687921,
+  "maximum_state_errors": [
+    1.3383468335792514e-06,
+    1.274517831273414e-06
+  ],
+  "native_calls": 12852,
+  "native_integer_max_word_error": 0,
+  "native_return_retention": {
+    "closed": true,
+    "durable_bytes": 5966326,
+    "durable_outcomes": 12852,
+    "durable_prefix_sha256": "d3af301134eb55c9c4424b23bc1212cefc0522648c7c0b27ebe87cc774103c5d",
+    "durable_records": 25706,
+    "exceptions_observed": 0,
+    "invocations_observed": 12852,
+    "last_durable_record_sha256": "c626b5dcd516063e4846b32554ab52e245bdc4da54fe5b44f625e351d6d2508d",
+    "last_observed": {
+      "call_sequence": 12852,
+      "kind": "returned",
+      "raw_return": 5592409,
+      "raw_type": "int"
+    },
+    "normal_terminal_status": "external; not inferred",
+    "path": "NATIVE_RETURNS.jsonl",
+    "pending_request": null,
+    "poisoned": false,
+    "requests": 12852,
+    "returns_observed": 12852
+  },
+  "native_scope": "affine transition only",
+  "native_sha256": "2f2ee4cbc8bb4f4cd9b1c4589057ca07f61b5c16e79a02ab7efc84ddd642e028",
+  "output_directory": "PRIVATE_OUTPUT_DIRECTORY",
+  "passed": true,
+  "profile_sha256": "a086dc550d29ad61c09636cffe908c67ebe57f82336c3513ca7f022b5d39f14b",
+  "python_optimize": 0,
+  "python_version": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+  "qualification_gates": "explicit require; optimization-disabled guard",
+  "runtime_slot_changed": false,
+  "runtime_source_sha256": "48a55c78400ecb5a5d83e7310f5a9e78585f5355e11c79baec588560320e5bbf",
+  "schema": "hepta.hcsn.native-affine-renewal.qualification.v2",
+  "state_steps": 6144,
+  "steps_per_trajectory": 512,
+  "trajectory_bytes": 725001,
+  "trajectory_sha256": "26327a1e89b56620bd27d52ee9f509b1caf18902cf7165421238b74c86c5bc5b",
+  "uniform_analytic_state_error_bound": 8.692344029744458e-06,
+  "upstream_consumer_comparison": {
+    "cpu_rng_unchanged": true,
+    "device": "cpu",
+    "results": {
+      "torch.float32": {
+        "coefficient_adjustment": "floor only; no clamp or projection; exact native guards retained",
+        "coefficient_max_error": 6.267209673449514e-08,
+        "explicit_preparation_roundoff_budget": 1.1920928955078125e-07,
+        "native_upstream_sequential_state_max_error": 2.980232238769531e-07,
+        "points": 77,
+        "raw_coefficient_budget_overshoot": 2.9802322387695312e-08,
+        "raw_coefficient_overbox_rows": 1
+      },
+      "torch.float64": {
+        "coefficient_adjustment": "floor only; no clamp or projection; exact native guards retained",
+        "coefficient_max_error": 1.1102230246251565e-16,
+        "explicit_preparation_roundoff_budget": 0.0,
+        "native_upstream_sequential_state_max_error": 3.8596588486372596e-07,
+        "points": 77,
+        "raw_coefficient_budget_overshoot": 0.0,
+        "raw_coefficient_overbox_rows": 0
+      }
+    },
+    "scope": "pinned coefficient preparation and sequential scan; no dense-network native claim",
+    "source_sha256": "ae37b71c544e7159ed83d7cf728e53e60badd4c351184ad3b82fc3fbbe52cb26",
+    "torch_version": "2.13.0+rocm7.14.0"
+  }
+}

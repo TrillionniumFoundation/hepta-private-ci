@@ -1,0 +1,194 @@
+{
+  "schema": "hepta.typed-genesis.resource-compatibility-review.v1",
+  "reviewed_date": "2026-12-29",
+  "scope": "Read-only contract and retained-artifact inspection before the typed-genesis Rust candidate is frozen.",
+  "conclusion": {
+    "selected_validation_path": "Authorized isolated ROG checkout with existing Rust 1.96.0 warm cache; run the required just test -> just fix -> just fmt sequence after source freeze.",
+    "private_cpu600": "The observed neuron/infer-core rlibs and neuron test executable exceed the 4 MiB scientific-child RLIMIT_FSIZE. The 12,048,664-byte executable also exceeds the 4 MiB per-private-input and 8 MiB total-input limits. The current unchanged build cannot use this contract.",
+    "owned1560": "Not a general-purpose toolchain-preparation contract. Preparation is bound to an exact EmbeddingGemma2/Python recipe and science-source identity. Scientific phase retains the same 4 MiB file limit; its preparation allowance cannot be repurposed for Rust.",
+    "public_ml": "The 1 GiB per-work-file limit itself admits the observed artifacts. This does not establish a working Rust validation environment: source and wrapped-source caps are 2 MiB, private-input protocols cannot be combined with this profile, and no pinned Rust/just/nextest/clippy/rustfmt/dependency delivery closure was qualified in this review.",
+    "universal_colab_rust_impossibility_claimed": false
+  },
+  "readiness_context_from_root": {
+    "observed_at_utc": "2026-12-29 15:10 UTC",
+    "colab_sunfo_tomas": "ready=true, authenticated=true, active_runtime_count=0",
+    "colab_qiqian": "busy",
+    "kaggle_three_accounts": "HTTP_ERROR",
+    "independent_new_readiness_execution_by_this_review": false,
+    "readiness_is_toolchain_or_allocation_guarantee": false
+  },
+  "profiles": {
+    "public-ml-600s-work1g-art32m-v1": {
+      "max_wall_seconds": 600,
+      "max_artifact_bytes": 33554432,
+      "max_output_bytes": 8388608,
+      "max_work_file_bytes": 1073741824,
+      "source_and_wrapped_source_max_bytes": 2097152,
+      "private_manifest_or_private_protocol_allowed": false,
+      "explicit_cpu_as_or_native_toolchain_guarantee_in_resource_profiles_module": false,
+      "current_cloud_toolchain_or_ABI_probed": false
+    },
+    "private-ml-cpu600-as16g-art96m-v1": {
+      "max_wall_seconds": 600,
+      "max_artifact_bytes": 100663296,
+      "max_output_bytes": 8388608,
+      "max_work_file_bytes": 4194304,
+      "process_profile": "private-cpu-process-600-as16g-v1",
+      "cpu_soft_seconds": 550,
+      "cpu_hard_seconds": 560,
+      "address_space_bytes": 17179869184,
+      "file_bytes": 4194304,
+      "nofile": 64,
+      "core_bytes": 0,
+      "nice": 15,
+      "affinity_count": 1,
+      "cgroup_enforced": false,
+      "aggregate_memory_or_CPU_quota_claimed": false,
+      "private_files_max": 16,
+      "private_file_max_bytes": 4194304,
+      "private_total_max_bytes": 8388608,
+      "private_bundle_max_bytes": 9437184,
+      "private_file_shape": "Flat declared names; private regular single-link sources; exact bytes/SHA256 before and after; remote materialized mode 0600."
+    },
+    "private-owned-encoder-cpu1560-as16g-art96m-v1": {
+      "max_wall_seconds": 1560,
+      "max_artifact_bytes": 100663296,
+      "max_output_bytes": 2097152,
+      "max_work_file_bytes": 4194304,
+      "preparation_wall_seconds": 900,
+      "science_wall_seconds": 600,
+      "reap_publication_seconds": 60,
+      "preparation_cpu_seconds": [
+        240,
+        250
+      ],
+      "preparation_address_space_bytes": 4294967296,
+      "preparation_file_bytes": 2147483648,
+      "preparation_affinity_count": 1,
+      "scientific_process_limits": "Same CPU550/560, AS16GiB, FSIZE4MiB, NOFILE64, CORE0, nice15 and one-CPU science profile.",
+      "preparation_is_caller_selected": false,
+      "bound_preparation_recipe_sha256": "70c8699187fb6a726e0bdd9cc41b299f4ca2c701e3dd9f0b135a02be9a284b59",
+      "required_preparation_scope": "Fixed provider environment and model assets; fixed preparation and science source identities; no previous-runtime reuse."
+    }
+  },
+  "installed_source_evidence": {
+    "root": "/home/qian-qi/.hepta-kaggle-adoption-releases/v23-readiness-diagnostics-29c21622-v2",
+    "entry": "/home/qian-qi/.local/bin/hepta-compute",
+    "files": {
+      "resource_profiles.py": {
+        "bytes": 14926,
+        "sha256": "c1ce19614cdf869abb19f77b4bede6c49fb6dffc5a859eb44a6a960065fe97fa",
+        "relevant_functions": [
+          "contract",
+          "validate_router_request",
+          "router_contract"
+        ]
+      },
+      "colab_private_cpu600.py": {
+        "bytes": 16064,
+        "sha256": "1c300b275fdf0d75d5e25fb012caa829a3979dddd90ba6cee50cc8f4fc5f94c9",
+        "relevant_functions": [
+          "declaration",
+          "pack_declared",
+          "child_bootstrap",
+          "verify_resource_receipt"
+        ]
+      },
+      "colab_private_owned_encoder.py": {
+        "bytes": 149178,
+        "sha256": "fa49986624c5ebe344a9c3cdfacd53f25f114b78e217dde774221e7cdf171276",
+        "relevant_functions": [
+          "child_bootstrap",
+          "owned_preparation_bootstrap",
+          "validate_owned_preparation"
+        ]
+      },
+      "hepta_compute_base.py": {
+        "bytes": 134515,
+        "sha256": "a320e54d55c55f67e23f6a9bb45a29c0cdbf3238d5d5b5128b5ab370802160d2",
+        "source_cap_bytes": 2097152
+      },
+      "hepta_compute_adoption.py": {
+        "bytes": 27201,
+        "sha256": "81da653d820443ee6418162c770e46d8eaee8a4b4f8395b59cc46b12c76348b1"
+      },
+      "bootstrap_fixed.py": {
+        "bytes": 4523,
+        "sha256": "460f386f11e9d3fbc17c018095e80c6fa315fe5e4c77fd8ecdc431b4acd0ddb4"
+      }
+    }
+  },
+  "original_rust_validation": {
+    "job": "1a2c1e2a977-49c7-161c7",
+    "checkout": "/var/tmp/hepta-test-7ecbb5178714-v1/repo",
+    "cached_target_from_original_request_build_argument": "/var/tmp/hepta-test-82bfb0d6061d/target",
+    "observed_old_result": "368 passed, zero failed, zero skipped; this does not validate the new typed-genesis source.",
+    "source_of_result": "research/cell_system_review_20261229/continuation_7ecbb/rust_validation/VALIDATION_RESULT.json"
+  },
+  "observed_artifacts": [
+    {
+      "filename": "libcodex_hepta_neuron-0a8a207d7e298fad.rlib",
+      "bytes": 11599072
+    },
+    {
+      "filename": "libcodex_hepta_infer_core-aa51b28e83ded232.rlib",
+      "bytes": 6927730
+    },
+    {
+      "filename": "libcodex_hepta_types-318687c2b65e2e3e.rlib",
+      "bytes": 3857460
+    },
+    {
+      "filename": "codex_hepta_neuron-cfb8886330ab67b1",
+      "bytes": 12048664,
+      "mode": "0700",
+      "format": "ELF64 x86-64 Linux dynamic",
+      "loader": "/lib64/ld-linux-x86-64.so.2",
+      "needed": [
+        "libgcc_s.so.1",
+        "libm.so.6",
+        "libc.so.6",
+        "ld-linux-x86-64.so.2"
+      ]
+    }
+  ],
+  "artifact_directory": "/var/tmp/hepta-test-82bfb0d6061d/target/debug/deps",
+  "future_portable_test_requirements": [
+    "An explicitly supported source or private-artifact delivery route with exact final binary size and content identity; current unchanged ELF does not fit privateCPU600.",
+    "Match target CPU/architecture, dynamic loader, required shared libraries and symbol versions. Current readelf inspection is ROG-only; Colab ABI has not been qualified.",
+    "Freeze source/compiler/flags, fixtures and runner identity; preserve full test discovery, selected test names, exit status, all failures and resource/collection receipts.",
+    "A prebuilt binary run is execution qualification only and cannot replace the requested source compilation, clippy fix and fmt gates.",
+    "Do not evade profile limits by splitting/reassembling oversized executables, changing hard limits, reclassifying private inputs, or using the fixed owned preparation phase for a different toolchain."
+  ],
+  "readonly_jobs": [
+    {
+      "job": "1a2c260c50f-49c7-176be",
+      "idempotency_key": "hepta-7ecbb-typed-cloud-contract-read-v1",
+      "purpose": "Fixed installed source file hashes and bounded source-contract excerpts."
+    },
+    {
+      "job": "1a2c2612b17-49c7-176d9",
+      "idempotency_key": "hepta-7ecbb-typed-rust-artifact-stat-v1",
+      "purpose": "Old checkout target existence and only CARGO_TARGET_DIR path extracted from original request; no raw environment output."
+    },
+    {
+      "job": "1a2c26302af-49c7-17732",
+      "idempotency_key": "hepta-7ecbb-typed-rust-artifact-stat-v2",
+      "purpose": "Stat exact observed cache artifacts; readelf metadata, no binary execution."
+    }
+  ],
+  "limitations": [
+    "A later read-only listing of .hepta-colab-releases via h_view failed with SSH session-open refusal. No configuration or credentials were opened to work around it.",
+    "Public-ML current remote runner/toolchain was not independently qualified; only the formal resource module and retained successful public-ML Python execution were inspected.",
+    "New Rust candidate was not frozen or executed by this review."
+  ],
+  "actions": {
+    "cloud_jobs_created": 0,
+    "cloud_runtimes_allocated": 0,
+    "existing_runtimes_taken_over": 0,
+    "profiles_modified": 0,
+    "credentials_or_raw_provider_configs_read": 0,
+    "git_writes": 0,
+    "rust_source_changes": 0
+  }
+}

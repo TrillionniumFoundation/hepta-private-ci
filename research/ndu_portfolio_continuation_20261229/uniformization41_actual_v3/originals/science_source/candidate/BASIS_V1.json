@@ -1,0 +1,42 @@
+{
+  "schema": "hepta.finite-ctmc-uniformization.basis.v1",
+  "status": "SOURCE_ONLY",
+  "author": "root",
+  "theory": {
+    "blob_sha": "dad7aa477cb4569e51f68acc5abb7477447fb55f",
+    "name": "CTMC uniformization and NDU error budget"
+  },
+  "work_basis": {
+    "blob_sha": "302562d2671259817830f56ac7cef10559d193b5",
+    "path": "science_repo/joint_mass_sensitivity_v1/work.py",
+    "bytes": 6341,
+    "sha256": "3d3b39cf2bdce4937494acaa7cf73e9b1999fe71ab567427ab6b03fe172aedd9"
+  },
+  "work_changes": [
+    "Module description and attribution",
+    "MAX_OPERATIONS 4096 -> 65536",
+    "SensitivityError/Deadline -> UniformizationError/Deadline",
+    "completed_branches -> completed_terms",
+    "Exception docstring sensitivity -> semigroup"
+  ],
+  "scope": "Finite immutable affine generator path with fixed rate and horizon; no natural calibration, NN, native, full cost or global optimization claim.",
+  "preserved_work_limits": {
+    "input_bits": 64,
+    "result_bits": 524288,
+    "internal_ns": 5000000000
+  },
+  "new_core_limits": {
+    "states": 4,
+    "poisson_mean": 4,
+    "poisson_cutoff": 32,
+    "taylor_odd_degree": 31,
+    "maximum_operations": 65536
+  },
+  "candidate_imports": 0,
+  "candidate_calls": 0,
+  "independent_numeric_reference_calls": 0,
+  "models": 0,
+  "native": 0,
+  "training": 0,
+  "git_publication": "PENDING_NORMAL_GITHUB_API_AVAILABILITY"
+}

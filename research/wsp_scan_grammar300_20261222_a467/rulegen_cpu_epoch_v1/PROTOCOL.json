@@ -1,0 +1,90 @@
+{
+  "CPU_limit_per_child_seconds": 5000,
+  "additional_grammar_labels_per_trajectory": 2000,
+  "artifact_bytes_per_child": 33554432,
+  "check_queries": 8,
+  "epoch_wall_seconds": 6500,
+  "fallback_evidence": {
+    "colab": "all 3 AUTH_KEYRING_LOCKED",
+    "colab_evaluation_job": "1a29d118030-d253-92d2",
+    "kaggle": "all 3 HTTP_ERROR",
+    "kaggle_evaluation_job": "1a29d11ba18-d253-92d4"
+  },
+  "files": {
+    "ADAPTATION_QUALIFICATION.json": {
+      "bytes": 973,
+      "sha256": "da0ee687fd39d040551b260c3b198010445e673551216f383068004150e71a68"
+    },
+    "coordinator.py": {
+      "bytes": 3244,
+      "sha256": "ccbaa6933ba9238d3de0e122031761940011a601815af9f5c5fdf3ba400818c9"
+    },
+    "cpu_support.py": {
+      "bytes": 7281,
+      "sha256": "9dca26ca028ac0fad626d83fea71e81c91c08feb364036989c18882cce9751b6"
+    },
+    "cpu_worker.py": {
+      "bytes": 13788,
+      "sha256": "1310241fd80edb111b73d203652f63034ceba8f712546ea96c4bf3d6d9700b54"
+    },
+    "drivers/rulegen_grad_full_lr0.py": {
+      "bytes": 95025,
+      "sha256": "ba471e2e1adbbc35e8564362e77b53e387a223c6706bdaf123f8a18c4187fdd7"
+    },
+    "drivers/rulegen_grad_full_lr1.py": {
+      "bytes": 95023,
+      "sha256": "4d7432acd2a19ee757cff0ecafe9e46b5c1427d18b4b3358a7085fc8c1804add"
+    }
+  },
+  "group_CPU_percent": 200,
+  "group_memory_bytes": 12884901888,
+  "historical_test": "already exposed, not fresh holdout",
+  "no_automatic_replay": true,
+  "optimizer_updates": 600,
+  "parallelism": 2,
+  "parent_sha256": "9cee872c639d5d419cf759c9cff80ec86462b5533fdb64252220efd0a93126bc",
+  "resource_qualification_job": "1a29d176f4c-d253-935f",
+  "schema": "hepta.scan.rulegen-cpu-resource-epoch.v1",
+  "selector": "original 8-query family joint-score/count/order selector, parent included, no historical-test selection",
+  "source_commit": "297c24db4b63c09a78d3552ac5f90865eaf95c9a",
+  "trajectories": [
+    {
+      "budget_CPU_seconds": 5000,
+      "budget_wall_seconds": 6000,
+      "bytes": 95025,
+      "checkpoints": [
+        10,
+        30,
+        100,
+        300
+      ],
+      "driver": "drivers/rulegen_grad_full_lr0.py",
+      "fit_rows": 2065,
+      "id": "rulegen_grad_full_lr0",
+      "lr": 0.001,
+      "method": "rulegen_grad_full",
+      "permitted_coordinates": 803975,
+      "sha256": "ba471e2e1adbbc35e8564362e77b53e387a223c6706bdaf123f8a18c4187fdd7"
+    },
+    {
+      "budget_CPU_seconds": 5000,
+      "budget_wall_seconds": 6000,
+      "bytes": 95023,
+      "checkpoints": [
+        10,
+        30,
+        100,
+        300
+      ],
+      "driver": "drivers/rulegen_grad_full_lr1.py",
+      "fit_rows": 2065,
+      "id": "rulegen_grad_full_lr1",
+      "lr": 0.01,
+      "method": "rulegen_grad_full",
+      "permitted_coordinates": 803975,
+      "sha256": "4d7432acd2a19ee757cff0ecafe9e46b5c1427d18b4b3358a7085fc8c1804add"
+    }
+  ],
+  "wall_limit_per_child_seconds": 6000,
+  "work_directory_bytes_per_child": 1073741824
+}

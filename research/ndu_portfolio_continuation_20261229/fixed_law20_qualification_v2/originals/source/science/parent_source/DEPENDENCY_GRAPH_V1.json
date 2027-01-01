@@ -1,0 +1,93 @@
+{
+  "schema": "fixed-law-optimizer.dependency-graph.v1",
+  "import_root": "science_repo",
+  "runtime_package": "fixed_law_probability_optimizer_v1",
+  "runtime_edges": {
+    "__init__.py": [
+      "contract.py",
+      "optimizer.py"
+    ],
+    "contract.py": [
+      "stdlib:dataclasses",
+      "stdlib:fractions"
+    ],
+    "control.py": [
+      "stdlib:time",
+      "finite_census_interval_v2/interval_fixed.py",
+      "finite_census_interval_v2/elementary.py"
+    ],
+    "interval_math.py": [
+      "stdlib:fractions",
+      "control.py (Work protocol)",
+      "finite_census_interval_v2/interval_fixed.py",
+      "finite_census_interval_v2/elementary.py"
+    ],
+    "evaluation.py": [
+      "stdlib:dataclasses",
+      "stdlib:fractions",
+      "contract.py",
+      "interval_math.py",
+      "finite_census_interval_v2/interval_fixed.py"
+    ],
+    "optimizer.py": [
+      "stdlib:dataclasses",
+      "stdlib:fractions",
+      "contract.py",
+      "control.py",
+      "interval_math.py",
+      "evaluation.py",
+      "finite_census_interval_v2/interval_fixed.py"
+    ],
+    "fixtures.py": [
+      "stdlib:dataclasses",
+      "stdlib:fractions",
+      "contract.py",
+      "optimizer.py (invoke only)"
+    ],
+    "finite_census_interval_v2/interval_fixed.py": [
+      "stdlib:dataclasses",
+      "stdlib:math"
+    ],
+    "finite_census_interval_v2/elementary.py": [
+      "finite_census_interval_v2/interval_fixed.py"
+    ]
+  },
+  "independent_reference": {
+    "path": "reference/independent_decimal.py",
+    "imports": [
+      "stdlib:decimal",
+      "stdlib:fractions"
+    ],
+    "candidate_imports": [],
+    "permission": "AFTER_ALL_CANDIDATE_RESULTS_SEALED_ONLY"
+  },
+  "basis": [
+    {
+      "path": "science_repo/finite_census_interval_v2/interval_fixed.py",
+      "blob": "9342a2ba7e4b160cb9df1cb1219db237bdb73b94",
+      "sha256": "d68df2c2bf362c7e3bece5b2a5beb6d828573f36b7ca77fb5c89883d521ece05"
+    },
+    {
+      "path": "science_repo/finite_census_interval_v2/elementary.py",
+      "blob": "669b9c31dada89ce116612136a48e3f40387e729",
+      "sha256": "c489e78bc1a1ffe638ce1c78d96e49e8c594f0527ae28811c7871f47872d0c2c"
+    },
+    {
+      "path": "science_repo/finite_census_interval_v2/__init__.py",
+      "blob": "6066cee75de58a6e009ba93a5ef8c28e082e53e5",
+      "sha256": "4a9eb6400ec935af0ab3557639ac74c961c74276380644c913256605b6086fbe"
+    },
+    {
+      "path": "basis/RECURSIVE_CONCAVITY_V2_ZH.md",
+      "blob": "7a33f38d6ac851a04294f3b953aedbbb9062f1c0",
+      "sha256": "c3e9a2eb68b08283fa834c5b599ca51182f22ccf823cc458d5184492a48e19b4"
+    },
+    {
+      "path": "basis/RECURSIVE_CONCAVITY_DELTA_REVIEW_V2.json",
+      "blob": "2948210195b806cf0f23c0e3cc68a5674c25303c",
+      "sha256": "9bb477af13a9a4688337fa9853f487ea4e21315e4028e5a14b6d3a277e03dfcf"
+    }
+  ],
+  "inspection": "Manual import-text and API review; no Python AST or import was executed.",
+  "runtime_dependency_closure": "Complete frozen source text plus Python standard library; no network/model/native library dependency."
+}

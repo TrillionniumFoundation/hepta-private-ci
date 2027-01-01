@@ -1,0 +1,28 @@
+--- original/39942ae263e70bd99ac51aa8db6520a808916ac9ce93c1ab8d4d7c55f9df7e73
++++ cpu/capture_saved_inputs.py
+@@ -126,13 +126,13 @@
+                      'SAVED_INPUT_DTYPE')
+                 raw = read_saved(input_root, descriptor)
+                 cpu = torch.frombuffer(bytearray(raw), dtype=dtype).reshape(descriptor['shape'])
+-                batch[name] = cpu.to(device='cuda:0', non_blocking=False)
++                batch[name] = cpu.to(device='cpu', non_blocking=False)
+             references = {name: read_saved(input_root, row['references'][name])
+                           for name in REFERENCE_NAMES}
+             state.clear()
+             state.update(captures={}, length=row['sequence_length'],
+                          encoder_indices=torch.tensor([0] + row['marker_positions'],
+-                                                      dtype=torch.int64, device='cuda:0'))
++                                                      dtype=torch.int64, device='cpu'))
+             ledger['call_intents'] += 1
+             writer.json(f'CALL_{ordinal:02}_INTENT.json', {
+                 'index': index, 'repeat': repeat, 'row_id': row['row_id'],
+@@ -165,7 +165,8 @@
+                     repeated[name] = comparison(raw, repeats[index][name])
+             if not repeat:
+                 repeats[index] = words
+-            torch.cuda.synchronize()
++            # CPU operators and completed byte copies are synchronous.
++            # This explicitly new CPU epoch makes no GPU synchronization call.
+             ledger['observers_completed'] += 1
+             record = {'ordinal': ordinal, 'index': index, 'repeat': repeat,
+                       'artifacts': artifacts, 'old_saved_word_checks': checks,

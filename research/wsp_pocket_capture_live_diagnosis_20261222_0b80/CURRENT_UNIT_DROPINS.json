@@ -1,0 +1,96 @@
+{
+  "atomic_snapshot": false,
+  "encoding": "utf-8",
+  "files": [
+    {
+      "eof": true,
+      "path": "/home/alex/.config/systemd/user.control/heptatrader-gateway.service.d/50-CPUWeight.conf",
+      "sha256": "379aa3956c6e320bc6a33536a309d1f9f50f87342bc39bf815606f28a2c903ae",
+      "size": 146,
+      "text": "# This is a drop-in unit file extension, created via \"systemctl set-property\"\n# or an equivalent operation. Do not edit.\n[Service]\nCPUWeight=1000\n",
+      "version": "66306:33451271:146:1793587811214412604:1793587811214412604"
+    },
+    {
+      "eof": true,
+      "path": "/home/alex/.config/systemd/user.control/heptatrader-gateway.service.d/50-MemoryLow.conf",
+      "sha256": "3192d4677e83d9fc6110aa2cd76178808011d49ea312cd1d7078357a7cb5b690",
+      "size": 150,
+      "text": "# This is a drop-in unit file extension, created via \"systemctl set-property\"\n# or an equivalent operation. Do not edit.\n[Service]\nMemoryLow=67108864\n",
+      "version": "66306:33451272:150:1793587811214614719:1793587811214614719"
+    },
+    {
+      "eof": true,
+      "path": "/home/alex/.config/systemd/user/heptatrader-gateway.service.d/95-risk-stop-continuity.conf",
+      "sha256": "896e27cd6a65891cd2184253fcfba7e691f0d46047f41d08ee11be81a7d06098",
+      "size": 28,
+      "text": "[Unit]\nRefuseManualStop=yes\n",
+      "version": "66306:32679882:28:1792626097820690346:1792626097820690346"
+    },
+    {
+      "eof": true,
+      "path": "/home/alex/.config/systemd/user/heptatrader-gateway.service.d/99-audit-integrity.conf",
+      "sha256": "30c197eb98d8b810772910f2ffc909a4279301d85ca6bf6aa29964ac3c33a6ba",
+      "size": 140,
+      "text": "[Service]\nExecStart=\nExecStart=/home/alex/.local/share/heptatrader/gateway-candidates/native-hold-0004c4f57c5a-20261021/hepta-tool-gatewayd\n",
+      "version": "66306:32681746:140:1792626097112312988:1792626097112312988"
+    },
+    {
+      "eof": true,
+      "path": "/home/alex/.config/systemd/user/heptatrader-gateway.service.d/zzz-gateway-release.conf",
+      "sha256": "a959d5b146654a998ef41b118bf66ad67bc2f33864bd36ef616daa0a7c7f5f62",
+      "size": 161,
+      "text": "[Service]\nExecStart=\nExecStart=/home/alex/.local/share/heptatrader/gateway-candidates/fullpush-observation-1877b20a2947-e17a4d871b512bec/bin/hepta-tool-gatewayd\n",
+      "version": "66306:32701825:161:1793590747496400349:1793590747579959345"
+    },
+    {
+      "eof": true,
+      "path": "/home/alex/.config/systemd/user.control/heptatrader-execution.service.d/50-CPUWeight.conf",
+      "sha256": "379aa3956c6e320bc6a33536a309d1f9f50f87342bc39bf815606f28a2c903ae",
+      "size": 146,
+      "text": "# This is a drop-in unit file extension, created via \"systemctl set-property\"\n# or an equivalent operation. Do not edit.\n[Service]\nCPUWeight=1000\n",
+      "version": "66306:33451274:146:1793587811221297896:1793587811221297896"
+    },
+    {
+      "eof": true,
+      "path": "/home/alex/.config/systemd/user.control/heptatrader-execution.service.d/50-MemoryLow.conf",
+      "sha256": "3192d4677e83d9fc6110aa2cd76178808011d49ea312cd1d7078357a7cb5b690",
+      "size": 150,
+      "text": "# This is a drop-in unit file extension, created via \"systemctl set-property\"\n# or an equivalent operation. Do not edit.\n[Service]\nMemoryLow=67108864\n",
+      "version": "66306:33451275:150:1793587811221538515:1793587811221538515"
+    },
+    {
+      "eof": true,
+      "path": "/home/alex/.config/systemd/user/heptatrader-execution.service.d/95-paper-hold-rearm-20261014.conf",
+      "sha256": "efd758045f183a8c1c68162d0ab0edd5e27b892f5389b043eef249d2c62aeb08",
+      "size": 317,
+      "text": "# PAPER startup hold shares the operator lock with explicit resume.\n# Reviewed source 780ccc74550dd31e4a023964a38bd271199afc36.\n[Service]\nExecStartPre=/usr/bin/python3 -B /home/alex/.local/share/heptatrader/operator-cli/releases/native-hold-resume-780ccc74550d-20261020/hepta_maintenance_latch.py native-startup-hold\n",
+      "version": "66306:31593469:317:1792528123880328918:1792528123881328946"
+    },
+    {
+      "eof": true,
+      "path": "/home/alex/.config/systemd/user/heptatrader-execution.service.d/95-risk-stop-continuity.conf",
+      "sha256": "896e27cd6a65891cd2184253fcfba7e691f0d46047f41d08ee11be81a7d06098",
+      "size": 28,
+      "text": "[Unit]\nRefuseManualStop=yes\n",
+      "version": "66306:31650555:28:1793090619780505191:1793090619780505191"
+    },
+    {
+      "eof": true,
+      "path": "/home/alex/.config/systemd/user/heptatrader-execution.service.d/99-r14-current-main-native.conf",
+      "sha256": "86133813fb67f036461e1ac65e22826888f048ec47eac531f356b659f28966c0",
+      "size": 141,
+      "text": "[Service]\nExecStart=\nExecStart=/home/alex/.local/share/heptatrader/execution-candidates/sdk-9682cca-20261027/payload/bin/hepta-ib-executiond\n",
+      "version": "66306:31650572:141:1793090617488157966:1793090617488157966"
+    },
+    {
+      "eof": true,
+      "path": "/home/alex/.config/systemd/user/heptatrader-execution.service.d/zz-progress-observer-startup-guard.conf",
+      "sha256": "98b025db8a7644396f4a267ad1743473f8d8ba4333ba8c85c19ba0961bf94cc2",
+      "size": 189,
+      "text": "[Service]\nExecStartPre=\nExecStartPre=/usr/bin/python3 -B /home/alex/.local/share/heptatrader/operator-cli/releases/postboot-3093e0de-20261021/hepta_maintenance_latch.py native-startup-hold\n",
+      "version": "66306:31652534:189:1792644168701739802:1792644168701739802"
+    }
+  ],
+  "snapshot_scope": "independent_file",
+  "truncated": false
+}

@@ -1,0 +1,294 @@
+{
+  "schema": "hepta.belief-mass-adjoint.independent-mathematical-review.v1",
+  "artifact_name": "INDEPENDENT_MATHEMATICAL_REVIEW_V1.json",
+  "reviewer": "/root/general_ndu_solver",
+  "author": "/root",
+  "repository_full_name": "TrillionniumFoundation/hepta-private-ci",
+  "status": "FAIL_SOURCE_PENDING_REGULARITY_FIX",
+  "summary": "24项完整纸面核对：23项通过，1项共同参数/后验零支持极限的正则性缺口R1。原文及旧版本保留；此报告不授予科学执行或发布ref。",
+  "input_identities": [
+    {
+      "id": "theory",
+      "bytes": 12083,
+      "lines": 243,
+      "sha256": "3068e146ed9d14ef8768b6cffb7f6935725b447bda45d8ece159aa72a913b4c8",
+      "git_blob_sha1": "6e7c7d5ebb88e6e0f3ac9ae2ecd81249f03cf6de"
+    },
+    {
+      "id": "manifest",
+      "bytes": 1517,
+      "lines": 43,
+      "sha256": "0762487f9bb4101f9cdfc8830aca1c6853295565f85fc36ee558db852613b991",
+      "git_blob_sha1": "9adeeef2fa0baa44cf9c45e167a1eaddb337724c"
+    }
+  ],
+  "independent_input_metadata_readback": [
+    {
+      "id": "theory",
+      "bytes": 12083,
+      "sha256": "3068e146ed9d14ef8768b6cffb7f6935725b447bda45d8ece159aa72a913b4c8",
+      "git_blob_sha1": "6e7c7d5ebb88e6e0f3ac9ae2ecd81249f03cf6de",
+      "matches_declared": true
+    },
+    {
+      "id": "manifest",
+      "bytes": 1517,
+      "sha256": "0762487f9bb4101f9cdfc8830aca1c6853295565f85fc36ee558db852613b991",
+      "git_blob_sha1": "9adeeef2fa0baa44cf9c45e167a1eaddb337724c",
+      "matches_declared": true
+    }
+  ],
+  "basis": [
+    {
+      "id": "belief_v2",
+      "repository_full_name": "TrillionniumFoundation/hepta-private-ci",
+      "path": "research/ndu_portfolio_continuation_20261229/belief_ndu_control_v2/BELIEF_NDU_CONTROL_V2_ZH.md",
+      "git_blob_sha1": "c3e0a47dd9a98e20e4b3cde8fe540c7945df2c4b",
+      "bytes": 14369,
+      "lines": 180,
+      "sha256": "14e4f546e2b5849e26835cd37f10d116530d90a74023e6b780e8bca1b0cccf49",
+      "git_hash_exact": true,
+      "identity_scope": "Previously fetched in full from immutable Git blob and metadata-hashed; no fresh repository tree membership claim."
+    },
+    {
+      "id": "approx_belief_v1",
+      "repository_full_name": "TrillionniumFoundation/hepta-private-ci",
+      "path": "research/ndu_portfolio_continuation_20261229/approximate_belief_policy_v1/APPROXIMATE_BELIEF_POLICY_V1_ZH.md",
+      "git_blob_sha1": "36dd6d06d6e052bb40f1338fed2f9a1a860999c2",
+      "bytes": 12921,
+      "lines": 195,
+      "sha256": "20ca12e6de5945af737d95c3bec2f785282e677f06e247a20d081367f1625127",
+      "git_hash_exact": true,
+      "identity_scope": "Previously fetched in full from immutable Git blob and metadata-hashed; no fresh repository tree membership claim."
+    },
+    {
+      "id": "law_v2",
+      "repository_full_name": "TrillionniumFoundation/hepta-private-ci",
+      "git_blob_sha1": "ae2c7420ad67ad4a83b8a425f5cb4f118e1e786e",
+      "bytes": 22808,
+      "sha256": "1190436ffdcf26e257107f4c28de362539901bd3e0691b0eed89c132307421fe",
+      "identity_scope": "Previously fetched in full and independently reviewed in the same cloud session."
+    }
+  ],
+  "method": {
+    "reading": "Full 243-line immutable theory and 43-line manifest; three named mathematical bases were read in full earlier in this cloud session.",
+    "mathematics": "Independent symbolic differentiation, norm inequalities, finite-max directional argument, and exact paper counterexamples.",
+    "tools": "Cloud text retention and standard UTF-8/SHA256/Git-blob-SHA1 metadata verification only.",
+    "filesystem": "Workspace offline; no claim of accessible local source files.",
+    "excluded_claims": [
+      "No 14-file or other package-level fresh identity claim.",
+      "No floating-point or automatic-differentiation correctness claim.",
+      "No natural-data calibration or end-to-end physical improvement claim."
+    ]
+  },
+  "count": {
+    "checks": 24,
+    "passed": 23,
+    "blocked": 1
+  },
+  "checks": [
+    {
+      "id": "C01",
+      "status": "PASS",
+      "subject": "不可变原文与审阅范围",
+      "finding": "全文阅读243行正文及43行manifest；两个Git blob的UTF-8长度、SHA256和Git blob SHA1均与声明一致。三份数学依据先前已完整云读；本次不冒称任何本地运行树或完整历史包fresh核验。"
+    },
+    {
+      "id": "C02",
+      "status": "PASS",
+      "subject": "联合质量与观察语义",
+      "finding": "m_y=bK_a、q_y=sum m_y及q>0时b_y=m_y/q_y与共同联合模型相容；各模态未被拆成独立似然。固定动作含义、观测日程、终止及费用单位是必要前提。"
+    },
+    {
+      "id": "C03",
+      "status": "PASS",
+      "subject": "正质量第一矩伴随",
+      "finding": "式(3)来自qv的完整链式法则，psi1=g+(v-b·g)1；显式theta项为q r·theta_dot。代数正确；联合变化路径的正则性须按R1建议显式为邻域joint-C1。"
+    },
+    {
+      "id": "C04",
+      "status": "PASS",
+      "subject": "正质量第二矩伴随",
+      "finding": "式(4)的psi2=2vg+(v^2-2v b·g)1以及2qv r项正确。它使用与第一矩完全相同的continuation及参数点。"
+    },
+    {
+      "id": "C05",
+      "status": "PASS",
+      "subject": "simplex法向扩展不变性",
+      "finding": "将g替换为g+c1时b·1=1，psi1和psi2的新增法向项恰好抵消；不需选择特定simplex法向梯度。"
+    },
+    {
+      "id": "C06",
+      "status": "PASS",
+      "subject": "系数界与小支持范围",
+      "finding": "|b·g|<=G推出||psi1||inf<=M+2G、||psi2||inf<=M^2+4MG。该界依赖真实critic导数共同界，不是后验Jacobian本身的统一界，也不说明实际浮点实现无需计算b。"
+    },
+    {
+      "id": "C07",
+      "status": "PASS",
+      "subject": "共同critic的两矩",
+      "finding": "式(6)对同一完整critic求一、二阶矩且总质量为1，故方差非负。不能在两个矩中分别换critic或mask。"
+    },
+    {
+      "id": "C08",
+      "status": "PASS",
+      "subject": "固定目标隐式NDU导数",
+      "finding": "d variance=d s2-2mu d mu，因此式(7)的mu系数为1+beta mu/s，s2系数为-beta/(2s)；分母h'(w)>=1+rho-lambda>0，费用项符号正确。"
+    },
+    {
+      "id": "C09",
+      "status": "PASS",
+      "subject": "clip边界",
+      "finding": "严格饱和区导数0；w=-M的单侧方向导数max(0,w_dot)、w=0的min(0,w_dot)正确。合法非正continuation和非负费用使w>0不可达。"
+    },
+    {
+      "id": "C10",
+      "status": "PASS",
+      "subject": "质量到encoder及物理核的完整链",
+      "finding": "式(8)-(9)保留b_dot K+b K_dot、显式continuation参数项及费用导数；概率归一化参数化必须继续参与拉回。偏好参数和时钟固定，预测Q的导数不替代物理P改善。"
+    },
+    {
+      "id": "C11",
+      "status": "PASS",
+      "subject": "原点连续性与固定参数射线",
+      "finding": "|P_v(m)|<=M||m||1在统一有界条件下给原点连续性。固定theta和非负d的精确射线m=td满足式(10)，Q=0只能为d=0。"
+    },
+    {
+      "id": "C12",
+      "status": "PASS",
+      "subject": "原零支持非线性反例",
+      "finding": "v=-b1^2在e1、e2、e1+e2给-1、0、-1/2；嵌入另一零continuation分支并取rho=1,beta=lambda=c=0，NDU方向值为-1/2、0、-1/4。无需数值求根即可核实。"
+    },
+    {
+      "id": "C13",
+      "status": "BLOCKED_PENDING_FIX",
+      "subject": "参数与后验同时趋近零支持",
+      "finding": "正文第129行把逐b的theta连续与下一节固定theta的Lipschitz合并用于一般m(t)=td+o(t)、theta(t)变化路径；这些条件不能保证联合极限。见唯一阻断R1的有界光滑移动bump反例。"
+    },
+    {
+      "id": "C14",
+      "status": "PASS",
+      "subject": "共同线性方向导数的仿射条件",
+      "finding": "所有非负d有同一个线性导数，当且仅当v在simplex仿射；取Q=1得到必要性，代入给充分性。非恒定仿射v的平方一般非仿射，所以第一矩可线性化不等于风险目标全可线性化。"
+    },
+    {
+      "id": "C15",
+      "status": "PASS",
+      "subject": "支持新生与实际准入",
+      "finding": "方向公式只覆盖预先声明的结果、continuation与完整策略。观测到精确模型q=0的实际结果仍是SUPPORT_MISMATCH，不能靠导数公式虚构后验或执行权限。"
+    },
+    {
+      "id": "C16",
+      "status": "PASS",
+      "subject": "第一矩perspective的全局L1界",
+      "finding": "qhat||b-bhat||1<=2||m-mhat||1与|q-qhat|<=||m-mhat||1给(M+2L)系数；零质量直接由有界性处理，不需要最小q。"
+    },
+    {
+      "id": "C17",
+      "status": "PASS",
+      "subject": "第二矩perspective的全局L1界",
+      "finding": "|v^2-vhat^2|<=2ML||b-bhat||1，故式(12)系数M^2+4ML正确；此处theta固定且使用同一critic。"
+    },
+    {
+      "id": "C18",
+      "status": "PASS",
+      "subject": "两矩到NDU的粗连续性常数",
+      "finding": "sqrt在[1,infinity)的导数至多1/2，|mu^2-muhat^2|<=2M|mu-muhat|，得到式(13)的(1+beta M)及beta/2，A_M,L代入正确。"
+    },
+    {
+      "id": "C19",
+      "status": "PASS",
+      "subject": "critic差、费用差与完整clip界",
+      "finding": "先固定v比较质量，再固定mhat比较两份盒内critic。beta M<=1时未反演的Phi对continuation的supnorm常数1；因此epsilon_v只加一次。最后乘C0并以M截断，式(14)成立。"
+    },
+    {
+      "id": "C20",
+      "status": "PASS",
+      "subject": "TV与L1的范数换算及critic范围",
+      "finding": "有限共同任务中已证明的TV-Lipschitz Lambda_m转成L1常数Lambda_m/2方向正确。这个常数不自动适用于任意神经critic或变更的动作/观察任务。"
+    },
+    {
+      "id": "C21",
+      "status": "PASS",
+      "subject": "联合质量对belief和核的扰动",
+      "finding": "在bK-bhat Khat中插入bhat K并使用逐行归一化得式(15)；D_m<=min(2,2delta0+2eta)。需要共同隐藏状态、动作和联合观察字母表。"
+    },
+    {
+      "id": "C22",
+      "status": "PASS",
+      "subject": "有限动作平局方向导数",
+      "finding": "有限个非最大动作的正间隙与连续性将其局部排除；其余有限个一阶展开取最大得到式(16)。不能以平局梯度平均替代该最大方向导数。"
+    },
+    {
+      "id": "C23",
+      "status": "PASS",
+      "subject": "完整反馈策略及HCSN接线范围",
+      "finding": "同理可用于有限完整策略，但不降低枚举复杂度或证明非凸参数全局最优。解析flow只提供局部链条；事件时刻、reset、全图依赖及真实物理校准仍需各自证据。"
+    },
+    {
+      "id": "C24",
+      "status": "PASS",
+      "subject": "后继资格设计与当前执行事实",
+      "finding": "正文只声明未来固定正支持/极小支持/支持新生/clip/tie核验。原点不得用跨出非负域的中心差分。当前没有算法资格、模型、AD、FD、根、采样或运行结果。"
+    }
+  ],
+  "blockers": [
+    {
+      "id": "R1",
+      "severity": "SOURCE_BLOCKER",
+      "source_location": {
+        "file": "BELIEF_MASS_ADJOINT_V1_ZH.md",
+        "line": 129,
+        "related_line": 29
+      },
+      "claim": "把逐belief的theta连续性与固定theta的Lipschitz条件直接用于m(t)=t d+o(t)、theta(t)同时变化的一般零支持路径。",
+      "reason": "逐变量条件不保证v(b(t),theta(t))趋于v(d/Q,theta0)。原点的q因子只把这个函数值乘以tQ；该函数值若没有正确极限，其偏差仍进入一阶项。",
+      "counterexample": {
+        "domain": "两个隐藏状态，x=b1属于[0,1]，theta>=0；M=1。",
+        "function": "取光滑bump phi，support(phi)包含于[-1/2,1/2]，0<=phi<=1，phi(0)=1。theta>0时v(x,theta)=-phi((x-theta)/theta^2)，theta=0时v(x,0)=0。",
+        "hypotheses_satisfied": "每个固定x下v对theta在0连续；每个固定theta下v关于x光滑且有有限Lipschitz常数，theta=0时该常数为0；全体值始终在[-1,0]。不存在theta邻域内的统一Lipschitz常数。",
+        "path": "0<t<1时m(t)=(t^2,t-t^2)，theta(t)=t。q(t)=t，b1(t)=t，m(t)=t(0,1)+o(t)。",
+        "claimed_limit": "Q=1且v((0,1),0)=0，所以把原句应用于该共同路径会给方向值0。",
+        "actual_limit": "v(b(t),t)=-1，故P_v(m(t),t)=-t，一阶方向值为-1；第二矩perspective为+t，其方向值也不等于基点的0。",
+        "normalized_ndu_embedding": "另加质量1-t、continuation恒0的分支，并取rho=1、beta=lambda=c=0。实际U(t)=-t/2，合法方向导数-1/2，错误延拓会给0；没有数值求根或候选执行。"
+      },
+      "minimal_correction": [
+        "精确射线m=td且d固定时，逐该belief的theta连续足够。",
+        "固定theta的一般m(t)=td+o(t)可以使用第5节固定theta的Lipschitz条件。",
+        "theta(t)也变化且Q>0时，明确要求在(d/Q,theta0)联合连续；或要求theta邻域内统一的belief-Lipschitz常数，并且在基点belief处对theta连续。",
+        "Q=0时m(t)=o(t)，统一|v|<=M已直接保证P_v/t趋于0，不需定义d/Q。",
+        "第29行正质量的共同参数链条宜显式要求在(b,theta)邻域joint-C1，避免把仅分变量偏导存在误当完整链式法则。"
+      ],
+      "effect_on_other_claims": "不否定正质量伴随代数、固定参数零支持方向公式、固定参数全局L1界或有限max方向法则；只阻断原稿当前共同变化路径的正则性声明。",
+      "original_preserved": true,
+      "numerical_or_scientific_execution": 0
+    }
+  ],
+  "required_next_gate": "Author must preserve V1 and freeze a new version making the joint regularity assumptions explicit. A narrow independent delta review can then close R1; this V1 report remains unchanged.",
+  "actual_execution": {
+    "candidate_imports": 0,
+    "numerical_evaluations": 0,
+    "roots": 0,
+    "finite_differences": 0,
+    "autograd": 0,
+    "models": 0,
+    "media_reads": 0,
+    "sampling": 0,
+    "science": 0,
+    "provider_calls": 0,
+    "new_executors": 0
+  },
+  "evidence_limits": {
+    "natural_calibration": null,
+    "physical_parameter_gain": null,
+    "full_network_optimum": null,
+    "implementation_qualification": false
+  },
+  "storage_and_publication": {
+    "destination": "Immutable Git blob in the existing authorized project repository.",
+    "create_tree": false,
+    "create_commit": false,
+    "update_ref": false
+  },
+  "original_source_modified": false
+}

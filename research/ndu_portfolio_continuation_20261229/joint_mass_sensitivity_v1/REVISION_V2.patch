@@ -1,0 +1,25 @@
+--- a/science_repo/joint_mass_sensitivity_v1/work.py
++++ b/science_repo/joint_mass_sensitivity_v1/work.py
+@@ -88,5 +88,5 @@
+         if type(numerator) is not int or type(denominator) is not int:
+             raise SensitivityError("FRACTION_INTERNAL_TYPE", self.snapshot())
+-        if (denominator <= 0 or abs(numerator).bit_length() > MAX_INPUT_BITS
++        if (denominator <= 0 or numerator.bit_length() > MAX_INPUT_BITS
+                 or denominator.bit_length() > MAX_INPUT_BITS):
+             raise SensitivityError("INPUT_BITS_OR_DENOMINATOR", self.snapshot())
+@@ -103,5 +103,5 @@
+                 or denominator <= 0):
+             raise SensitivityError("INTERNAL_FRACTION_FORM", self.snapshot())
+-        if (abs(numerator).bit_length() > MAX_RESULT_BITS
++        if (numerator.bit_length() > MAX_RESULT_BITS
+                 or denominator.bit_length() > MAX_RESULT_BITS):
+             raise SensitivityError("ARITHMETIC_BITS", self.snapshot())
+--- a/qualification_reference/polynomial_reference.py
++++ b/qualification_reference/polynomial_reference.py
+@@ -37,5 +37,5 @@
+             raise ReferenceFailure("REFERENCE_FRACTION", self.steps)
+         if (value.denominator <= 0
+-                or abs(value.numerator).bit_length() > MAX_BITS
++                or value.numerator.bit_length() > MAX_BITS
+                 or value.denominator.bit_length() > MAX_BITS):
+             raise ReferenceFailure("REFERENCE_BITS", self.steps)

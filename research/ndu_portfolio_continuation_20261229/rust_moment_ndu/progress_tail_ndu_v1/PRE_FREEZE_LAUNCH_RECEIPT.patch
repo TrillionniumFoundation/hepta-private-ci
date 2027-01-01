@@ -1,0 +1,27 @@
+--- before/qualify_tail.py
++++ after/qualify_tail.py
+@@ -35,7 +35,7 @@
+ def invoke(binary, path, raw):
+     path.mkdir()
+     (path/"input.tsv").write_bytes(raw)
+-    began, timed_out, process = time.perf_counter(), False, None
++    began, timed_out, process, failure = time.perf_counter(), False, None, None
+     with (path/"input.tsv").open("rb") as inp, (path/"stdout.tsv").open("xb") as out, (path/"stderr.log").open("xb") as err:
+         try:
+             # The qualified Rust probe creates no child processes. Inherit the
+@@ -45,11 +45,14 @@
+                 process.wait(timeout=45)
+             except subprocess.TimeoutExpired:
+                 timed_out = True; process.kill(); process.wait()
++        except Exception as error:
++            failure = dict(error_type=type(error).__name__,error=str(error),traceback=traceback.format_exc())
+         finally:
+             if process is not None and process.poll() is None:
+                 process.kill(); process.wait()
+     receipt = dict(returncode=process.returncode if process else None, timed_out=timed_out,
+-        wall_seconds=time.perf_counter()-began, one_launch=True, argv_has_options=False,
++        wall_seconds=time.perf_counter()-began, launch_attempts=1, process_started=process is not None,
++        failure=failure, argv_has_options=False,
+         external_seconds=45, native_process_group_inherited=True)
+     for name in ("input.tsv","stdout.tsv","stderr.log"):
+         receipt[name] = identity((path/name).read_bytes())

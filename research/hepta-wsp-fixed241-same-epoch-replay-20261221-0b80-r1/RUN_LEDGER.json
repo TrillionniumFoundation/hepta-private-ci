@@ -1,0 +1,97 @@
+{
+  "schema": "fixed241-run-ledger-v1",
+  "event": "wsp0b80-rog-fixed241-epoch-replay-20261221-v1",
+  "host": "rog",
+  "formal_execution_count": 1,
+  "new_worlds": 0,
+  "fit_calls": 0,
+  "parameter_modifications": 0,
+  "preparation": {
+    "job_id": "1a299ca42b0-d253-4f62",
+    "idempotency_key": "wsp0b80-epoch241-deploy-and-freeze-preparation-20261221-v1",
+    "created_unix_ms": 1797876499120,
+    "actor_calls": 0,
+    "reference_checks": 5125
+  },
+  "formal": {
+    "job_id": "1a299ce0fe9-d253-4fbb",
+    "idempotency_key": "wsp0b80-rog-fixed241-epoch-replay-20261221-v1",
+    "created_unix_ms": 1797876748265,
+    "argv": [
+      "/tmp/wsp0b80-epoch241-rog-v1/run.py",
+      "/tmp/wsp0b80-epoch241-rog-v1/PROTOCOL.json"
+    ],
+    "reused": false,
+    "supervisor_timeout_seconds": 930,
+    "protocol_wall_limit_seconds": 900,
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 1073741824,
+    "numerical_environment": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1",
+      "BLIS_NUM_THREADS": "1",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0"
+    },
+    "terminal_status": {
+      "at_unix_ms": 1797876797062,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a299ce0fe9-d253-4fbb",
+      "launch_nonce": "6ce9201bc3cd00096a1b1240a4402c33",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 1157,
+          "stored": 1157
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "wall_seconds": 48.23718369496055,
+    "cpu_seconds": 48.193433158000005,
+    "max_rss_kib": 70132,
+    "worlds": 241,
+    "actor_calls": 210800,
+    "gate_calls": 316200,
+    "exact_DP_passes": 2410
+  },
+  "saved_output_audit_and_packaging": {
+    "job_id": "1a299d0a5f4-d253-4ff8",
+    "idempotency_key": "wsp0b80-fixed241-saved-byte-audit-and-package-20261221-v1",
+    "created_unix_ms": 1797876917748,
+    "new_actor_calls": 0,
+    "new_DP_passes": 0,
+    "archive": {
+      "path": "/tmp/wsp0b80-epoch241-rog-v1/Hepta_Fixed241_Same_Epoch_Replay_20261221_0b80.private.zip",
+      "bytes": 47719112,
+      "sha256": "88d9a18ef717a657bf14d1ef73cab2f115bf5a567a82ce92219481af40cf5c28"
+    }
+  },
+  "scope": "Scientific execution and saved-byte audit only; transport ledger and persistent Library receipt recorded separately. Runtime excludes agent/tool-service cost and is not production NDU."
+}

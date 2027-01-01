@@ -1,0 +1,100 @@
+{
+  "all_192_jpeg_pixels_fully_decoded": true,
+  "all_192_original_jpeg_sha_and_crc_rechecked": true,
+  "all_192_resized_rgb8_sha_readback_checked": true,
+  "archive_bytes": 528164,
+  "archive_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/private-inputs/davis-rgb32-subset-20261229-v1/video_subset.zip",
+  "archive_sha256": "411fb60aefa6047801adea783b5a24bdb56980abf57eb8b4e32898b04c2e1cdb",
+  "canonical_manifest_roundtrip": true,
+  "completed": true,
+  "driver_sha256": "d80d80d64e03a339c9e936f2a4d6dd4f34eb5616d681039329c46554bd309a0b",
+  "elapsed_seconds": 0.6109366980017512,
+  "manifest_sha256": "3abe4c6121a1b641047ee147781bd21213d1ef06a1fe7e48f1d682c098ca8497",
+  "models_trained": false,
+  "pillow": "13.0.0",
+  "pillow_overlay_used": true,
+  "pillow_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/pillow-overlay-v1/PIL/__init__.py",
+  "pixels_synthetic": false,
+  "prepare_result_sha256": "aac14056d55be498ee3e82c206133663abfccf53b4ae6889210ccb5349ff140b",
+  "readonly_torch_environment_modified": false,
+  "schema": "hepta.davis-rgb32-prepare-readback.v1",
+  "source_candidate_sha256": "8dc72c2671d8ca4cdfc9384d4a053b06be5fef5cc79d66f72c811ba5c750b3c1",
+  "source_identities": {
+    "ATTRIBUTION.md": "c1df8fdd0bc5ffb453972e650990537c2bee240e120aab7ce7c4f70dda13f4fc",
+    "UPSTREAM_README.md": "a99c97a7c801aae2722f18d503baaffaa073c4161138bccbc8d76429f9c0f0a7",
+    "VIDEO_PRE_RUN_PROTOCOL.md": "b7e3f1dc81e4c9a6a1b00b05578c11c752dfff1a437dac8056c49d7d32253518",
+    "qualify_video.py": "e59aa3fa10590a261a7a801198dbb6692233b17ac940061e875e9f82752c6e46",
+    "train_video.py": "5227275de7501396a855a519cab79154820c815177d0de8845078423d76bfd53",
+    "video_data.py": "7d37fe8d6cdb2f171751fd3eb8b21149c3dffcd3b49727eecbebdff71913b743",
+    "video_metrics.py": "f36a67a5b9b8e3c6db163786ef04a0b20242358581220a67ca03266ab40651b3",
+    "video_models.py": "e4c99a0e2b504026ae684224f5364b587f595691de720a7ecfe9186c00d188b7"
+  },
+  "splits": {
+    "test": {
+      "captures": [
+        "camel",
+        "goat"
+      ],
+      "files": {
+        "test.rgb8": {
+          "bytes": 147456,
+          "sha256": "2eb7c74a8297536b4b3977366614f6bc563260c2010af276e74b846b32a076ba"
+        }
+      },
+      "frames": 48,
+      "shape": [
+        2,
+        24,
+        32,
+        32,
+        3
+      ],
+      "windows": 34
+    },
+    "train": {
+      "captures": [
+        "dance-jump",
+        "mallard-water",
+        "stroller",
+        "horsejump-low"
+      ],
+      "files": {
+        "train.rgb8": {
+          "bytes": 294912,
+          "sha256": "4164efc0e86b720b3bbc803137250e12d139eb3ddaff21b95edf5607ff5e6693"
+        }
+      },
+      "frames": 96,
+      "shape": [
+        4,
+        24,
+        32,
+        32,
+        3
+      ],
+      "windows": 68
+    },
+    "validation": {
+      "captures": [
+        "boat",
+        "hockey"
+      ],
+      "files": {
+        "validation.rgb8": {
+          "bytes": 147456,
+          "sha256": "3c69211be8355f415b20543781cf7dd9256fad67975b558be7941535ade67e50"
+        }
+      },
+      "frames": 48,
+      "shape": [
+        2,
+        24,
+        32,
+        32,
+        3
+      ],
+      "windows": 34
+    }
+  },
+  "torch_imported": false
+}

@@ -1,0 +1,14 @@
+--- reviewed-core
++++ bounded-failure-output-core
+@@ -105,9 +105,9 @@
+         original_min = original_slack if original_min is None else min(original_min, original_slack)
+         guarded_min = guarded_slack if guarded_min is None else min(guarded_min, guarded_slack)
+         if original_slack < 0:
+-            original_bad.append(dict(row=index, feature=row['feature'], slack=str(original_slack)))
++            original_bad.append(dict(row=index, feature=row['feature']))
+         if guarded_slack < 0:
+-            guarded_bad.append(dict(row=index, feature=row['feature'], slack=str(guarded_slack)))
++            guarded_bad.append(dict(row=index, feature=row['feature']))
+     return dict(rows=len(rows), original_failures=original_bad, guarded_failures=guarded_bad,
+                 original_minimum=str(original_min), guarded_minimum=str(guarded_min),
+                 all_original_rows_pass=not original_bad, all_guarded_rows_pass=not guarded_bad)

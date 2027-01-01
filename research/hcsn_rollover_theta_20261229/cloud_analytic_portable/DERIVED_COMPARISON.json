@@ -1,0 +1,75 @@
+{
+  "schema": "hepta.hcsn.saved-array-comparison.v1",
+  "scope": "Only already-saved arrays compared; no scientific entrypoint, formula regeneration, select or evaluate was rerun. ULP distance applies to positive binary64 values.",
+  "local_result_sha256": "51dbefeffef009b093179292f4b20966025ca8ff23e9ccc821912552d5514e1b",
+  "cloud_result_sha256": "f36d797f1d9e26c5ab3a728e3dbea243da944a471f822fcbb8fb1cc4067f0d88",
+  "frozen_bank_vs_cloud_input_rates": {
+    "shape": [
+      151
+    ],
+    "bitwise_equal": true,
+    "differing_elements": 0,
+    "maximum_absolute_difference": 0.0,
+    "maximum_relative_difference": 0.0,
+    "maximum_ulp_distance": 0
+  },
+  "frozen_bank_vs_cloud_input_weights": {
+    "shape": [
+      151
+    ],
+    "bitwise_equal": true,
+    "differing_elements": 0,
+    "maximum_absolute_difference": 0.0,
+    "maximum_relative_difference": 0.0,
+    "maximum_ulp_distance": 0
+  },
+  "cloud_regenerated_vs_frozen_rates": {
+    "shape": [
+      151
+    ],
+    "bitwise_equal": false,
+    "differing_elements": 9,
+    "maximum_absolute_difference": 2.3283064365386963e-10,
+    "maximum_relative_difference": 1.721243538554006e-16,
+    "maximum_ulp_distance": 1
+  },
+  "cloud_regenerated_vs_frozen_weights": {
+    "shape": [
+      151
+    ],
+    "bitwise_equal": false,
+    "differing_elements": 10,
+    "maximum_absolute_difference": 6.938893903907228e-18,
+    "maximum_relative_difference": 1.9208988109306234e-16,
+    "maximum_ulp_distance": 1
+  },
+  "local_vs_cloud_final_weights": {
+    "shape": [
+      151
+    ],
+    "bitwise_equal": true,
+    "differing_elements": 0,
+    "maximum_absolute_difference": 0.0,
+    "maximum_relative_difference": 0.0,
+    "maximum_ulp_distance": 0
+  },
+  "local_vs_cloud_dates": {
+    "shape": [
+      2002
+    ],
+    "bitwise_equal": false,
+    "differing_elements": 104,
+    "maximum_absolute_difference": 0.0001220703125
+  },
+  "local_vs_cloud_predictions": {
+    "shape": [
+      2002
+    ],
+    "bitwise_equal": false,
+    "differing_elements": 149,
+    "maximum_absolute_difference": 2.220446049250313e-16,
+    "maximum_relative_difference": 4.207633769085316e-16,
+    "maximum_ulp_distance": 2
+  },
+  "prediction_comparison_caveat": "Aligned grid indices use the same construction recipe, but 104 dates differ in F64. Their saved prediction differences are not a same-input operator error bound."
+}

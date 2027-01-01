@@ -1,0 +1,147 @@
+{
+  "source": {
+    "tools/hcsn/event_encoder_task_20261228/data.py": "2f8a12bf566df9ec2eab14b8fe42ee26b58266d4f186fbf86fa6aa7a8bb1ba98",
+    "tools/hcsn/event_encoder_task_20261228/models.py": "a2dac81d8cb60938ff4a4f42854d28617dfcbba3fb03c6aba3b51f96400785a3",
+    "tools/hcsn/event_encoder_task_20261228/shared.py": "4f52d104cfab0d16e32f2b4869059a8973290032290ad565cdcbd0b02999f502",
+    "tools/hcsn/event_encoder_task_20261228/headfit.py": "46ff8cfd13ed9aee604be15a48356c39170df5340874213ab64aa43ea7c362df",
+    "tools/hcsn/event_encoder_task_20261228/fit.py": "9fae96df0f669ee0f9f9c5d4be8c12db0b9c6ffbd7f073b01c61b0b562d82991",
+    "tools/hcsn/event_encoder_task_20261228/train.py": "a808f7903b70d34a33dc613fab8404a0c358d62d57cc8c8e3b88858a8d1f7855",
+    "tools/hcsn/event_encoder_task_20261228/evaluate.py": "27c1c3b765a23231a8671f6f7edc21d7e63759c8c42076a55dfe920459cc04eb",
+    "tools/hcsn/linear_work_scan_20261228/scan.py": "322f81cda5dacd595b13de14c6253fcb03bdc5156d2959c5a74efea543e3afcb",
+    "tools/hcsn/linear_work_scan_20261228/stem.py": "85d35a2f23c0d4ea72e10fa9e60d5f0227a71656a4654153b07fb35dd0581ff3",
+    "tools/hcsn/direct_stem_20261227/upstream/model.py": "ae37b71c544e7159ed83d7cf728e53e60badd4c351184ad3b82fc3fbbe52cb26",
+    "tools/hcsn/direct_stem_20261227/upstream/config.py": "82686f883b18754989cf09ed63f972168576a2bf2967073e4793eeb0f4da909e",
+    "research/hcsn_continuation_20261228/encoder/PROTOCOL.json": "280a634a28bb16a246022eab825d97f28bf7fa0a3fe8542e670cf048c5a0c530"
+  },
+  "qualifier_sha256": "29cb923d9a0f7a42e4df51ae03b9cb6d808be28105dff9bd18e8a5a1e0cf6a05",
+  "profile": {
+    "python": "3.12.16",
+    "torch": "2.16.0+cpu",
+    "numpy": "2.3.5",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "device": "cpu",
+    "device_name": "",
+    "cuda_version": null,
+    "cpu_threads": 2,
+    "tf32_matmul": false,
+    "deterministic_algorithms": false,
+    "cudnn_benchmark": false
+  },
+  "scope": "synthetic one-step function/gradient/checkpoint qualification; zero dataset rows",
+  "arms": [
+    {
+      "arm": "hcsn_full",
+      "parameters": {
+        "total": 35078,
+        "trainable": 35078,
+        "body": 33920,
+        "readout": 1158,
+        "buffers": 0
+      },
+      "all_trainable_gradients_present_and_finite": true,
+      "changed_body_elements": 33920,
+      "body_update_contract": true,
+      "cold_checkpoint_output_equal": true,
+      "finite_outputs": true,
+      "initial_cross_entropy": 1.788615107536316
+    },
+    {
+      "arm": "hcsn_frozen_head",
+      "parameters": {
+        "total": 35078,
+        "trainable": 1158,
+        "body": 33920,
+        "readout": 1158,
+        "buffers": 0
+      },
+      "all_trainable_gradients_present_and_finite": true,
+      "changed_body_elements": 0,
+      "body_update_contract": true,
+      "cold_checkpoint_output_equal": true,
+      "finite_outputs": true,
+      "initial_cross_entropy": 1.788615107536316
+    },
+    {
+      "arm": "hcsn_ridge",
+      "parameters": {
+        "total": 35078,
+        "trainable": 1158,
+        "body": 33920,
+        "readout": 1158,
+        "buffers": 0
+      },
+      "all_trainable_gradients_present_and_finite": true,
+      "changed_body_elements": 0,
+      "body_update_contract": true,
+      "cold_checkpoint_output_equal": true,
+      "finite_outputs": true,
+      "initial_cross_entropy": 1.788615107536316
+    },
+    {
+      "arm": "gru",
+      "parameters": {
+        "total": 32550,
+        "trainable": 32550,
+        "body": 30816,
+        "readout": 1734,
+        "buffers": 0
+      },
+      "all_trainable_gradients_present_and_finite": true,
+      "changed_body_elements": 30816,
+      "body_update_contract": true,
+      "cold_checkpoint_output_equal": true,
+      "finite_outputs": true,
+      "initial_cross_entropy": 1.8084964752197266
+    },
+    {
+      "arm": "transformer",
+      "parameters": {
+        "total": 35270,
+        "trainable": 35270,
+        "body": 34112,
+        "readout": 1158,
+        "buffers": 8192
+      },
+      "all_trainable_gradients_present_and_finite": true,
+      "changed_body_elements": 34110,
+      "body_update_contract": true,
+      "cold_checkpoint_output_equal": true,
+      "finite_outputs": true,
+      "initial_cross_entropy": 2.049152135848999
+    },
+    {
+      "arm": "lif",
+      "parameters": {
+        "total": 36614,
+        "trainable": 36614,
+        "body": 34304,
+        "readout": 2310,
+        "buffers": 0
+      },
+      "all_trainable_gradients_present_and_finite": true,
+      "changed_body_elements": 34304,
+      "body_update_contract": true,
+      "cold_checkpoint_output_equal": true,
+      "finite_outputs": true,
+      "initial_cross_entropy": 1.7740627527236938
+    },
+    {
+      "arm": "raw_ridge",
+      "parameters": {
+        "total": 168,
+        "trainable": 168,
+        "body": 0,
+        "readout": 168,
+        "buffers": 0
+      },
+      "all_trainable_gradients_present_and_finite": true,
+      "changed_body_elements": 0,
+      "body_update_contract": true,
+      "cold_checkpoint_output_equal": true,
+      "finite_outputs": true,
+      "initial_cross_entropy": 1.809659481048584
+    }
+  ],
+  "source_unchanged": true,
+  "passed": true
+}

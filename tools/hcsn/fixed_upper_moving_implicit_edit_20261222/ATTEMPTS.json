@@ -1,0 +1,41 @@
+{
+  "attempts": [
+    {
+      "archive": {
+        "bytes": 27533,
+        "filename": "QUALIFICATION_attempt_1.npz",
+        "sha256": "5061dc820eed3ee0f2bc7ec3cac537b2c1319ba66ee215a96dc96f6cc02d93e7"
+      },
+      "attempt": 1,
+      "correction": "Convert checks values to native bool; no equations, fixtures, protocol, gates or numerical operations changed",
+      "job_id": "1a2a148d5ff-d253-fde3",
+      "reason": "numpy.bool_ in teacher_parameter_bound was not accepted by json.dumps",
+      "result": "failed during JSON serialization after numerical arrays were saved",
+      "source": {
+        "filename": "qualify_attempt_1.py.txt",
+        "sha256": "7c7970a5dd30c1d61e2445988a784d6f532193ba5037bf5e0b75d5c115187ec8"
+      }
+    },
+    {
+      "archive": {
+        "bytes": 27533,
+        "filename": "QUALIFICATION.npz",
+        "sha256": "5061dc820eed3ee0f2bc7ec3cac537b2c1319ba66ee215a96dc96f6cc02d93e7"
+      },
+      "attempt": 2,
+      "elapsed_seconds": 0.11994227184914052,
+      "job_id": "1a2a149a85e-d253-fe0b",
+      "numeric_arrays_identical_to_attempt_1": true,
+      "report": {
+        "filename": "QUALIFICATION.json",
+        "sha256": "1429f13b85f62ee3764f61e4090e9cc20e43c9fecdf3f40652d1fbf963b8c666"
+      },
+      "result": "passed",
+      "source": {
+        "filename": "qualify.py",
+        "sha256": "02055a124026bb6c32ba6e9bac9291fa5ec8320d1faca2158ee1cec6eea17244"
+      }
+    }
+  ],
+  "schema": "hepta.hcsn.moving-implicit-edit.attempts.v1"
+}

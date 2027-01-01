@@ -1,0 +1,19 @@
+{
+  "schema": "hepta.fixed-c.dyadic.synthetic-fixtures.v1",
+  "fixtures": [
+    {"id":"margin_grid32_reject","x":"1/3","rows":[["1","1/100"],["-1","1/100"]],"bits":5,"status":"GRID_INFEASIBLE","enumerate":true},
+    {"id":"margin_grid64_accept","x":"1/3","rows":[["1","1/100"],["-1","1/100"]],"bits":6,"status":"QUALIFIED_DYADIC","numerator":"21","enumerate":true},
+    {"id":"nondyadic_zero_margin_16","x":"1/15","rows":[["1","0"],["-1","0"]],"bits":4,"status":"GRID_INFEASIBLE","enumerate":true},
+    {"id":"nondyadic_zero_margin_u64","x":"1/15","rows":[["1","0"],["-1","0"]],"bits":64,"status":"GRID_INFEASIBLE","enumerate":false},
+    {"id":"stop_endpoint_u64","x":"0","rows":[["1","0"],["-1","0"]],"bits":64,"status":"QUALIFIED_DYADIC","numerator":"0","enumerate":false},
+    {"id":"keep_endpoint_u64","x":"1","rows":[["1","0"],["-1","0"]],"bits":64,"status":"QUALIFIED_DYADIC","numerator":"18446744073709551616","enumerate":false},
+    {"id":"negative_coefficient","x":"3/10","rows":[["-2","1/100"],["1","1/20"]],"bits":4,"status":"QUALIFIED_DYADIC","numerator":"5","enumerate":true},
+    {"id":"zero_row_feasible","x":"1/2","rows":[["0","0"]],"bits":1,"status":"QUALIFIED_DYADIC","numerator":"1","enumerate":true},
+    {"id":"invalid_reference","x":"1/2","rows":[["1","-1/100"]],"bits":4,"status":"REFERENCE_REJECTED","enumerate":false},
+    {"id":"tie_smaller_k","x":"3/8","rows":[],"bits":2,"status":"QUALIFIED_DYADIC","numerator":"1","enumerate":true},
+    {"id":"one_sided_more_than_half_step","x":"9/32","rows":[["-1","0"]],"bits":3,"status":"QUALIFIED_DYADIC","numerator":"3","enumerate":true},
+    {"id":"zero_row_inconsistent","x":"1/2","rows":[["0","-1"]],"bits":4,"status":"REFERENCE_REJECTED","enumerate":false},
+    {"id":"risk_mean_exact_row_reject32","x":"1/3","rows":[["-1/2","1/200"],["1/4","1/400"]],"bits":5,"status":"GRID_INFEASIBLE","enumerate":true},
+    {"id":"risk_mean_exact_row_accept64","x":"1/3","rows":[["-1/2","1/200"],["1/4","1/400"]],"bits":6,"status":"QUALIFIED_DYADIC","numerator":"21","enumerate":true}
+  ]
+}

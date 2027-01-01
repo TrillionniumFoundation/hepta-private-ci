@@ -1,0 +1,32 @@
+--- PROTOCOL_DRAFT.json
++++ PROTOCOL_FROZEN.json
+@@ -1,7 +1,7 @@
+ {
+   "schema": "wsp.pocket4.current-catchup-predicates.protocol.v1",
+-  "status": "DRAFT_FOR_INDEPENDENT_REVIEWED_READONLY_RESOURCE_CONTINUATION",
+-  "execution_authorized": false,
++  "status": "FROZEN_FOR_ONE_REVIEWED_READONLY_RESOURCE_CONTINUATION",
++  "execution_authorized": true,
+   "event": "wsp0b80-pocket4-current-catchup-predicates-once-v2",
+   "host": "pocket4",
+   "source": {
+@@ -9,7 +9,7 @@
+     "bytes": 32994,
+     "sha256": "eace95d6f03c46c6a0155c140fc82dbe2655758030ccf801cae65ac38e69133c"
+   },
+-  "parent_authorization": "ROOT authorized source-only preparation of an independent bounded read after v1 extent discovery; this draft is not execution approval.",
++  "parent_authorization": "ROOT reviewed the complete v2 source, diff, and review-index identities, then authorized one current-snapshot diagnostic using the unchanged source and bounds.",
+   "installed_source_commit": "9682ccade08f936c1ffe48952e3036d06244a684",
+   "purpose": "Current stable configured-source predicate projection, not reproduction of a historical invocation",
+   "historical_exit6_input_identity_proven": false,
+@@ -226,5 +226,10 @@
+     "journal_new_full_hash_only_after_complete_stream": true,
+     "journal_new_hash_does_not_establish_old_event_content": true,
+     "all_source_final_descriptor_and_path_stability_required": true
++  },
++  "root_final_source_review": {
++    "name": "ROOT_FINAL_SOURCE_REVIEW.json",
++    "bytes": 1493,
++    "sha256": "48c7c5416c8e84acc1f8618ff1463f9348bbca7f4cf2748440fd85e38313c9f3"
+   }
+ }

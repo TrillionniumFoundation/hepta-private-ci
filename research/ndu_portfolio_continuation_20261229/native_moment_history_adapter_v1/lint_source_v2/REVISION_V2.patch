@@ -1,0 +1,70 @@
+--- V1/RUN_LINT_V1.py
++++ V2/RUN_LINT_V2.py
+@@ -1,7 +1,7 @@
+ import hashlib,json,os,pathlib,resource,subprocess,sys,time,traceback,difflib
+ START=time.monotonic()
+ P=json.load(sys.stdin)
+-ROOT=pathlib.Path('/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/moment_history_rust_lint_v1')
++ROOT=pathlib.Path('/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/moment_history_rust_lint_v2')
+ REPO=ROOT/'repo'
+ ORIGINAL=pathlib.Path('/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/moment_history_rust_checkout_prepare_v1/repo')
+ FORMAT=ROOT.parent/'moment_history_rust_format_v1'
+@@ -36,21 +36,43 @@
+ for row in freeze['files']:exact(ORIGINAL/row['path'],row)
+ exact(pathlib.Path(P['cargo_clippy']['path']),P['cargo_clippy'])
+ original_status=subprocess.check_output(['/usr/bin/git','status','--porcelain','--untracked-files=all'],cwd=ORIGINAL,timeout=20).decode()
+-preparation=[]
+-def prepare(argv):
+- index=len(preparation)
+- with (ROOT/f'prepare_{index:02d}.stdout.log').open('xb') as out,(ROOT/f'prepare_{index:02d}.stderr.log').open('xb') as err:
+-  result=subprocess.run(argv,cwd=ROOT,stdout=out,stderr=err,timeout=30,check=False)
+- preparation.append({'argv':argv,'returncode':result.returncode})
+- write(f'prepare_{index:02d}.receipt.json',preparation[-1])
+- if result.returncode!=0:raise RuntimeError('CHECKOUT_PREPARATION_FAILED')
+-prepare(['/usr/bin/git','clone','--shared','--no-hardlinks','--no-checkout',str(ORIGINAL),str(REPO)])
+-prepare(['/usr/bin/git','-C',str(REPO),'sparse-checkout','set','codex-rs','scripts','.github'])
+-prepare(['/usr/bin/git','-C',str(REPO),'checkout','--detach',freeze['base_commit']])
+-for row in freeze['files']:
+- dst=REPO/row['path'];dst.parent.mkdir(parents=True,exist_ok=True)
+- dst.write_bytes((ORIGINAL/row['path']).read_bytes())
+-prepare(['/usr/bin/git','-C',str(REPO),'add','-N','--',*[r['path'] for r in freeze['files']]])
++copy_started=time.monotonic()
++rows=[];total=0
++if (ORIGINAL/'.git').is_symlink() or not (ORIGINAL/'.git').is_dir() or (ORIGINAL/'.git/objects/info/alternates').exists():raise ValueError('COPY_GIT_BOUNDARY')
++for directory,subdirs,names in os.walk(ORIGINAL,followlinks=False):
++ subdirs.sort();names.sort()
++ for name in list(subdirs):
++  path=pathlib.Path(directory)/name
++  if path.is_symlink():raise ValueError('DIRECTORY_SYMLINK')
++ for name in names:
++  path=pathlib.Path(directory)/name;rel=path.relative_to(ORIGINAL).as_posix()
++  if rel.startswith('.git/') and name.endswith('.lock'):raise ValueError('GIT_LOCK_PRESENT')
++  if path.is_symlink():
++   rows.append({'path':rel,'symlink':os.readlink(path)})
++  elif path.is_file():
++   row={'path':rel,**ident(path)};total+=row['bytes'];rows.append(row)
++  else:raise ValueError('SPECIAL_FILE')
++  if len(rows)>12000 or total>256*1024**2 or time.monotonic()-copy_started>45:raise ValueError('COPY_CAP')
++REPO.mkdir()
++for row in rows:
++ src=ORIGINAL/row['path'];dst=REPO/row['path'];dst.parent.mkdir(parents=True,exist_ok=True)
++ if 'symlink' in row:
++  if os.readlink(src)!=row['symlink']:raise ValueError('SYMLINK_CHANGED')
++  dst.symlink_to(row['symlink'])
++ else:
++  raw=src.read_bytes()
++  if {'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest()}!={k:row[k] for k in ('bytes','sha256')}:raise ValueError('COPY_SOURCE_CHANGED')
++  with dst.open('xb') as stream:stream.write(raw)
++  os.chmod(dst,src.stat().st_mode&0o777)
++  exact(dst,row)
++ if time.monotonic()-copy_started>45:raise ValueError('COPY_DEADLINE')
++for row in rows:
++ if 'symlink' in row:
++  if os.readlink(ORIGINAL/row['path'])!=row['symlink']:raise ValueError('COPY_SOURCE_SYMLINK_CHANGED')
++ else:exact(ORIGINAL/row['path'],row)
++write('CHECKOUT_COPY_MANIFEST_V2.json',{'schema':'hepta.moment-history-isolated-copy.v2','source':str(ORIGINAL),'destination':str(REPO),'files':rows,'regular_bytes':total,'source_before_after_exact':True,'copy_seconds':time.monotonic()-copy_started,'no_network':True,'prior_clone_failure_retained':True})
++if subprocess.check_output(['/usr/bin/git','rev-parse','--show-toplevel'],cwd=REPO,timeout=20).decode().strip()!=str(REPO):raise ValueError('COPY_TOPLEVEL')
++if subprocess.check_output(['/usr/bin/git','rev-parse','--absolute-git-dir'],cwd=REPO,timeout=20).decode().strip()!=str(REPO/'.git'):raise ValueError('COPY_GIT_DIRECTORY')
+ for row in freeze['files']:exact(REPO/row['path'],row)
+ for row in P['entry_pins']:exact(pathlib.Path(row['path']),row)
+ def git(*args):

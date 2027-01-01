@@ -1,0 +1,425 @@
+{
+  "schema": "hepta.wsp.independent-paired-bounds-review.v1",
+  "passed": true,
+  "input_identities": {
+    "moments": {
+      "bytes": 819995,
+      "sha256": "0bf86dd4f612dc0473d7b34642e92a6c131c731e81405d09f1f342f990a957df"
+    },
+    "report": {
+      "bytes": 19577,
+      "sha256": "182e7f430c4d023eae134a5be1d536700d61f6c3409bf75dbb76aa3fac675f60"
+    },
+    "grids": {
+      "bytes": 61524,
+      "sha256": "58be43f94a2d06d8b99e9672bc39e4a46d513c58c74dd2f0381a68f244c27e25"
+    },
+    "support": {
+      "bytes": 2996,
+      "sha256": "610c8c0d5359310df587c8ee092dff82b692003f3dca38bfc349ae6fafe4ac97"
+    }
+  },
+  "coordinates_recomputed": 15150,
+  "summary_bounds_verified": 120,
+  "sample_pairs": 512,
+  "familywise_alpha": "1/40",
+  "new_model_forwards": 0,
+  "new_PMF_computations": 0,
+  "full_world_execution_replayed": false,
+  "original_moment_accumulation_independently_rebuilt": false,
+  "summaries": [
+    {
+      "cohort": "iid",
+      "law": "learned",
+      "candidate": "gated_direct",
+      "parent": "e6",
+      "passes": false,
+      "lower_bound_display": {
+        "mean": -0.3489849713687931,
+        "calls": -0.8415873504964259,
+        "risk": -1.8203423622867883,
+        "J": -0.8124864354454544
+      }
+    },
+    {
+      "cohort": "iid",
+      "law": "learned",
+      "candidate": "gated_adam",
+      "parent": "e6",
+      "passes": false,
+      "lower_bound_display": {
+        "mean": -0.3465458108423053,
+        "calls": -0.831594957447125,
+        "risk": -1.8255708202208634,
+        "J": -0.8112544654719924
+      }
+    },
+    {
+      "cohort": "iid",
+      "law": "learned",
+      "candidate": "gated_direct",
+      "parent": "gated_adam",
+      "passes": false,
+      "lower_bound_display": {
+        "mean": -0.3489489108766484,
+        "calls": -0.8458768963018687,
+        "risk": -1.821039597554208,
+        "J": -0.8126675792282191
+      }
+    },
+    {
+      "cohort": "iid",
+      "law": "learned",
+      "candidate": "gated_direct",
+      "parent": "direct",
+      "passes": false,
+      "lower_bound_display": {
+        "mean": -0.3517232070032741,
+        "calls": -1.1223843781083545,
+        "risk": -1.827205574767952,
+        "J": -0.8197484444763457
+      }
+    },
+    {
+      "cohort": "iid",
+      "law": "learned",
+      "candidate": "gated_adam",
+      "parent": "adam",
+      "passes": false,
+      "lower_bound_display": {
+        "mean": -0.3497519799685526,
+        "calls": -0.9492215599283077,
+        "risk": -1.8286329789173166,
+        "J": -0.8164024402971648
+      }
+    },
+    {
+      "cohort": "iid",
+      "law": "independent",
+      "candidate": "gated_direct",
+      "parent": "e6",
+      "passes": false,
+      "lower_bound_display": {
+        "mean": -0.34907505512869663,
+        "calls": -0.8416031297734039,
+        "risk": -1.806911848747559,
+        "J": -0.8092190486133204
+      }
+    },
+    {
+      "cohort": "iid",
+      "law": "independent",
+      "candidate": "gated_adam",
+      "parent": "e6",
+      "passes": false,
+      "lower_bound_display": {
+        "mean": -0.34648248031005474,
+        "calls": -0.8315823958643569,
+        "risk": -1.8120503490985838,
+        "J": -0.8078108915433443
+      }
+    },
+    {
+      "cohort": "iid",
+      "law": "independent",
+      "candidate": "gated_direct",
+      "parent": "gated_adam",
+      "passes": false,
+      "lower_bound_display": {
+        "mean": -0.3490755262773495,
+        "calls": -0.8458874043045072,
+        "risk": -1.8075846592088758,
+        "J": -0.8094305651226136
+      }
+    },
+    {
+      "cohort": "iid",
+      "law": "independent",
+      "candidate": "gated_direct",
+      "parent": "direct",
+      "passes": false,
+      "lower_bound_display": {
+        "mean": -0.3518164803712867,
+        "calls": -1.1223916528502338,
+        "risk": -1.813762852799989,
+        "J": -0.8164811100997863
+      }
+    },
+    {
+      "cohort": "iid",
+      "law": "independent",
+      "candidate": "gated_adam",
+      "parent": "adam",
+      "passes": false,
+      "lower_bound_display": {
+        "mean": -0.3497876535744614,
+        "calls": -0.9491704155403453,
+        "risk": -1.8149591154463982,
+        "J": -0.8130191365914644
+      }
+    },
+    {
+      "cohort": "ood",
+      "law": "learned",
+      "candidate": "gated_direct",
+      "parent": "e6",
+      "passes": false,
+      "lower_bound_display": {
+        "mean": -0.4251540956001969,
+        "calls": -0.8413866551813771,
+        "risk": -2.8810644872261477,
+        "J": -1.1538340839585477
+      }
+    },
+    {
+      "cohort": "ood",
+      "law": "learned",
+      "candidate": "gated_adam",
+      "parent": "e6",
+      "passes": false,
+      "lower_bound_display": {
+        "mean": -0.4252000719922129,
+        "calls": -0.8424260702840131,
+        "risk": -2.8812072239900193,
+        "J": -1.1539261386925577
+      }
+    },
+    {
+      "cohort": "ood",
+      "law": "learned",
+      "candidate": "gated_direct",
+      "parent": "gated_adam",
+      "passes": false,
+      "lower_bound_display": {
+        "mean": -0.4179413303644942,
+        "calls": -0.8307055341719002,
+        "risk": -2.877876965274957,
+        "J": -1.1457176270249525
+      }
+    },
+    {
+      "cohort": "ood",
+      "law": "learned",
+      "candidate": "gated_direct",
+      "parent": "direct",
+      "passes": false,
+      "lower_bound_display": {
+        "mean": -0.4301487950840993,
+        "calls": -1.1393232201097285,
+        "risk": -2.977298626799935,
+        "J": -1.1858666839851804
+      }
+    },
+    {
+      "cohort": "ood",
+      "law": "learned",
+      "candidate": "gated_adam",
+      "parent": "adam",
+      "passes": false,
+      "lower_bound_display": {
+        "mean": -0.4255065949722114,
+        "calls": -0.9732427253654701,
+        "risk": -2.9167427548440537,
+        "J": -1.1644247109368795
+      }
+    },
+    {
+      "cohort": "ood",
+      "law": "independent",
+      "candidate": "gated_direct",
+      "parent": "e6",
+      "passes": false,
+      "lower_bound_display": {
+        "mean": -0.42549427815925656,
+        "calls": -0.8413788780285484,
+        "risk": -2.8812853540878822,
+        "J": -1.1542294054615125
+      }
+    },
+    {
+      "cohort": "ood",
+      "law": "independent",
+      "candidate": "gated_adam",
+      "parent": "e6",
+      "passes": false,
+      "lower_bound_display": {
+        "mean": -0.42554042528146907,
+        "calls": -0.842417326062264,
+        "risk": -2.881432910421795,
+        "J": -1.1543228261475404
+      }
+    },
+    {
+      "cohort": "ood",
+      "law": "independent",
+      "candidate": "gated_direct",
+      "parent": "gated_adam",
+      "passes": false,
+      "lower_bound_display": {
+        "mean": -0.4179412901265639,
+        "calls": -0.8307045728970801,
+        "risk": -2.877869376930589,
+        "J": -1.145715680088182
+      }
+    },
+    {
+      "cohort": "ood",
+      "law": "independent",
+      "candidate": "gated_direct",
+      "parent": "direct",
+      "passes": false,
+      "lower_bound_display": {
+        "mean": -0.4304477407071734,
+        "calls": -1.1392756994549855,
+        "risk": -2.975107801648591,
+        "J": -1.185617448113871
+      }
+    },
+    {
+      "cohort": "ood",
+      "law": "independent",
+      "candidate": "gated_adam",
+      "parent": "adam",
+      "passes": false,
+      "lower_bound_display": {
+        "mean": -0.4256438029077076,
+        "calls": -0.9732740906734064,
+        "risk": -2.915348101510883,
+        "J": -1.1642135691921625
+      }
+    },
+    {
+      "cohort": "pooled",
+      "law": "learned",
+      "candidate": "gated_direct",
+      "parent": "e6",
+      "passes": false,
+      "lower_bound_display": {
+        "mean": -0.42204219009037003,
+        "calls": -0.8298162274143905,
+        "risk": -3.015264482857965,
+        "J": -1.184156473079005
+      }
+    },
+    {
+      "cohort": "pooled",
+      "law": "learned",
+      "candidate": "gated_adam",
+      "parent": "e6",
+      "passes": false,
+      "lower_bound_display": {
+        "mean": -0.42149052397577386,
+        "calls": -0.8305587034047992,
+        "risk": -3.017630818619142,
+        "J": -1.1842038156646073
+      }
+    },
+    {
+      "cohort": "pooled",
+      "law": "learned",
+      "candidate": "gated_direct",
+      "parent": "gated_adam",
+      "passes": false,
+      "lower_bound_display": {
+        "mean": -0.41931674044481837,
+        "calls": -0.8331413226451958,
+        "risk": -3.0167911782772996,
+        "J": -1.1818459482405952
+      }
+    },
+    {
+      "cohort": "pooled",
+      "law": "learned",
+      "candidate": "gated_direct",
+      "parent": "direct",
+      "passes": false,
+      "lower_bound_display": {
+        "mean": -0.4239488930971957,
+        "calls": -1.0884507446129639,
+        "risk": -3.0395364135418634,
+        "J": -1.1947175039287912
+      }
+    },
+    {
+      "cohort": "pooled",
+      "law": "learned",
+      "candidate": "gated_adam",
+      "parent": "adam",
+      "passes": false,
+      "lower_bound_display": {
+        "mean": -0.42179573540344156,
+        "calls": -0.9351513517965229,
+        "risk": -3.0251566141211526,
+        "J": -1.1874364024516948
+      }
+    },
+    {
+      "cohort": "pooled",
+      "law": "independent",
+      "candidate": "gated_direct",
+      "parent": "e6",
+      "passes": false,
+      "lower_bound_display": {
+        "mean": -0.4222216653426469,
+        "calls": -0.8298287223494555,
+        "risk": -3.006479361832172,
+        "J": -1.1821397930241844
+      }
+    },
+    {
+      "cohort": "pooled",
+      "law": "independent",
+      "candidate": "gated_adam",
+      "parent": "e6",
+      "passes": false,
+      "lower_bound_display": {
+        "mean": -0.4216468072473445,
+        "calls": -0.8305549009127623,
+        "risk": -3.0087460617392705,
+        "J": -1.1821388716912897
+      }
+    },
+    {
+      "cohort": "pooled",
+      "law": "independent",
+      "candidate": "gated_direct",
+      "parent": "gated_adam",
+      "passes": false,
+      "lower_bound_display": {
+        "mean": -0.41937989172932577,
+        "calls": -0.8331485830214537,
+        "risk": -3.0079281097564916,
+        "J": -1.1796934049986632
+      }
+    },
+    {
+      "cohort": "pooled",
+      "law": "independent",
+      "candidate": "gated_direct",
+      "parent": "direct",
+      "passes": false,
+      "lower_bound_display": {
+        "mean": -0.42407226697726536,
+        "calls": -1.0884362066209496,
+        "risk": -3.031408324741672,
+        "J": -1.192808710228893
+      }
+    },
+    {
+      "cohort": "pooled",
+      "law": "independent",
+      "candidate": "gated_adam",
+      "parent": "adam",
+      "passes": false,
+      "lower_bound_display": {
+        "mean": -0.42183575182384625,
+        "calls": -0.9351450692418236,
+        "risk": -3.016347193557111,
+        "J": -1.1852740009055422
+      }
+    }
+  ],
+  "CPU_seconds": 0.29788838700000003,
+  "wall_seconds": 0.3060025041922927
+}
+

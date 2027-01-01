@@ -1,0 +1,86 @@
+{
+  "schema": "hepta.hcsn.first-passage-refractory.execution.v1",
+  "source_commit": "262c60a466afea693a9f62fbd78ac3e319be8752",
+  "protocol_commit": "61786e899bf00019d7a68613cb446299f3e896cc",
+  "base_primitive_commit": "b634da05655277cb6166a93105dbd8bb132edf4c",
+  "execution_id": "hcsn-first-passage-refractory-20261230-colab-v1",
+  "provider": "HeptaRuntime Colab CPU",
+  "request_id": "hcsn-first-passage-refractory-20261230-colab-v1",
+  "actual_accelerator_spec": {
+    "accelerator": "NONE",
+    "shape": "STANDARD",
+    "variant": "DEFAULT"
+  },
+  "resource_profile": "public-ml-600s-work1g-art32m-v1",
+  "provider_task_timeout_seconds": 180,
+  "program_budget_seconds": 120,
+  "subprocess_timeout_seconds": 180,
+  "started_at_utc": "2026-12-31T07:11:20.566014+00:00",
+  "science_elapsed_seconds": 12.914454226999993,
+  "subprocess_seconds": 13.51836375800002,
+  "science_returncode": 0,
+  "timed_out": false,
+  "checks": {
+    "six_point_precision_gates": true,
+    "all_six_parameter_derivatives": true,
+    "cutoff_center_derivatives": true,
+    "cutoff_continuity": true,
+    "exact_rational_activation": true,
+    "independent_unequal_gap_convolution": true,
+    "spatial_scale_and_zero_direction": true,
+    "three_mechanism_precision_negative_controls": true,
+    "zero_time_and_first_event_separation": true,
+    "invalid_input_rejection_without_terms": true,
+    "initial_age_limitation": true,
+    "source_bytes_unchanged": true,
+    "bounded_work": true
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.4.6",
+    "mpmath": "1.3.0",
+    "openblas_threads": "1",
+    "omp_threads": "1"
+  },
+  "source_manifest": "SOURCE_MANIFEST.json",
+  "payload": {
+    "bytes": 49894,
+    "sha256": "bfa0477e432f53ac2dd42bb2423d5c1d67e2f59549463eaf349f771d96f1df30"
+  },
+  "result": {
+    "file": "RESULTS.json",
+    "bytes": 124000,
+    "sha256": "9c5058bb6661587c8db24341777985db5914dd22e65552c07bf277e40fa12002"
+  },
+  "science_stdout": {
+    "file": "QUALIFICATION_STDOUT.txt",
+    "sha256": "7b3050341b00556c4fa0b1433474b5d2d399567098c60d0afb5f972ad3f44dc6"
+  },
+  "provider_stdout": {
+    "file": "TRANSPORT_STDOUT.txt",
+    "bytes": 1415,
+    "sha256": "747649a7fece5177d7dbe6a6bd68945594793a28046624ec382a5189ad6d1fc4"
+  },
+  "full_transport_artifact": {
+    "filename": "hcsn_first_passage_refractory_bundle.json",
+    "bytes": 134831,
+    "sha256": "19c1ecb75dc08f4e2489abfacc80667ffc8b25998d9742d6ccb637f844f9eb79"
+  },
+  "collect": {
+    "state": "COLLECTED",
+    "missing_expected_artifacts": [],
+    "artifact_hashes_verified": true
+  },
+  "release": {
+    "phase": "released",
+    "effect_status": "confirmed",
+    "at_utc": "2026-12-31T07:12:41.525845+00:00",
+    "submit_attempts": 1
+  },
+  "notes": [
+    "This is one bounded Colab CPU qualification, not a performance benchmark.",
+    "No old first-passage-reset panel was rerun.",
+    "A successful transport exit alone is not the scientific acceptance criterion; the raw result contains all 13 checks.",
+    "Account identity, runtime endpoint and credential-bearing records are omitted from this public receipt."
+  ]
+}

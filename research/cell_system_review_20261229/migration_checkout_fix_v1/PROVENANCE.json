@@ -1,0 +1,64 @@
+{
+  "schema": "hepta.cognitive-migration-checkout.provenance.v1",
+  "baseline_commit": "19887a661693df01cf77f1c837b45d49f044e58d",
+  "historical_snapshot": "87bb35d51e514cdc2fe96792259b089193f015ac",
+  "original_test_creation_commit": "ab5cc62673e19e4686ad59bafde219484c6d202b",
+  "original_test_git_blob": "407cf67eca34a3811c354d39cbb7ea910bde2337",
+  "original_test_bytes_unchanged_between_snapshots": true,
+  "schema_expansion_commit": "1ee3c849dffe7a7cf6e4f7f1e233d39db5e8c2d5",
+  "migrations_added": [
+    "codex-rs/hepta-memory/migrations/0016_atomic_semantic_commits.sql"
+  ],
+  "existing_fifteen_migration_blobs_unchanged": true,
+  "object_delta": {
+    "old_count": 128,
+    "new_count": 131,
+    "added": [
+      [
+        "cognitive_atomic_semantic_commits",
+        "table"
+      ],
+      [
+        "cognitive_atomic_semantic_commits_no_update",
+        "trigger"
+      ],
+      [
+        "cognitive_atomic_semantic_commits_no_delete",
+        "trigger"
+      ]
+    ],
+    "removed": []
+  },
+  "observed_oracles": {
+    "current": {
+      "migration_count": 16,
+      "required_object_count": 131,
+      "expected_lf": "8dd19df2a61d0598fc052edb5b80f2726f31b334ec869a05a82f7234de2f36e8",
+      "observed_lf": "8dd19df2a61d0598fc052edb5b80f2726f31b334ec869a05a82f7234de2f36e8",
+      "observed_unpinned_crlf": "77e33210f96e36214ecfe42477face33002dfbce0b9a454d77b4be15b0358760",
+      "all_checked_out_migrations_contain_crlf": true
+    },
+    "historical": {
+      "migration_count": 15,
+      "required_object_count": 128,
+      "expected_lf": "046f23bab5d4c779735c762159c79e61cfe3a6a8a35e18ff8ec4f40e5c4e2be2",
+      "observed_lf": "046f23bab5d4c779735c762159c79e61cfe3a6a8a35e18ff8ec4f40e5c4e2be2",
+      "observed_unpinned_crlf": "0d4c6e5e3e1c7f5cd356f779db66da8ab281525b4e7250455617d482d5ea6aa5",
+      "all_checked_out_migrations_contain_crlf": true
+    }
+  },
+  "causal_object_selection_control": {
+    "description": "Current 16 migrations, frozen historical 128 required names; same Python/SQLite process.",
+    "lf": "046f23bab5d4c779735c762159c79e61cfe3a6a8a35e18ff8ec4f40e5c4e2be2",
+    "crlf": "0d4c6e5e3e1c7f5cd356f779db66da8ab281525b4e7250455617d482d5ea6aa5"
+  },
+  "historical_native_ci_evidence_boundary": "The original checked-in test records the native-CI bad digest. Its exact bytes and matching historical inputs are preserved in SOURCE_INPUTS.zip. No original native Windows job log was obtained in this task; the new historical execution is an explicitly labelled local reproduction, not the old native execution.",
+  "source_links": {
+    "original_test": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/ab5cc62673e19e4686ad59bafde219484c6d202b/scripts/test_hepta_cognitive_migration_checkout.py#L97-L105",
+    "schema_expansion": "https://github.com/TrillionniumFoundation/hepta-private-ci/commit/1ee3c849dffe7a7cf6e4f7f1e233d39db5e8c2d5",
+    "required_objects": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/19887a661693df01cf77f1c837b45d49f044e58d/codex-rs/hepta-memory/src/cognitive_store.rs#L63-L206",
+    "runtime_byte_oracle": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/19887a661693df01cf77f1c837b45d49f044e58d/codex-rs/hepta-memory/src/cognitive_store.rs#L602-L650",
+    "lf_pin": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/19887a661693df01cf77f1c837b45d49f044e58d/.gitattributes#L8-L10",
+    "published_fix": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/aa857ad8b1d6e908a1b58897bb03a54311026914/scripts/test_hepta_cognitive_migration_checkout.py#L97-L113"
+  }
+}

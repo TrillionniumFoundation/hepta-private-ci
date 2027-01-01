@@ -1,0 +1,74 @@
+# HCSN 统一研究入口
+
+审计基线为 b648eab6a6f50d3cd557733480c1595c17cb6bdb，日期 2026-12-31。以下按可复用能力组织已有来源，历史快照保留自己的模型、源码身份与结果。
+
+## 研究判断
+
+保留首达、reset、完整状态与物理时钟；在明确观察律、动作、费用和终止条件的子问题中增加解析控制或 FBSDE。现有证据不支持用一个预设处处可解的耦合 FBSDE 替换全部 HCSN。完整数学判断见 [FBSDE 重构审查](../hcsn_fbsde_review_20261231/FBSDE_RECONSTRUCTION_REVIEW_ZH.md)。
+
+## 规范能力入口
+
+| 入口 | 已有证据与范围 |
+|---|---|
+| [首达、重置、物理不应期](../../tools/hcsn/first_passage_refractory_20261230_r2/THEOREM_ZH.md) | 保留活动距离与年龄状态，不随意改变物理等待 |
+| [连续金融反馈](../../tools/hcsn/financial_feedback_field_20261230_r4/RESULTS_ZH.md) | 固定物理模型与误差范围 |
+| [两 cell 稳态耦合](../../tools/hcsn/coupled_stationary_field_20261230_r9/ACTUAL_RESULTS_ZH.md) | 保持盒与收缩条件；不是任意随机网络 |
+| [rate/Fano 参数生成](../../tools/hcsn/joint_rate_fano_newton_completion_20261231_ed6d/README_ZH.md) | 42 原文件已整合；实际 F64/F32 结果与失败历史保留 |
+| [时钟形状、五矩字段](../../tools/hcsn/clock_shape_operator_20261231_r15/financial_v1/results_colab/RESULTS_ZH.md) | 原 Colab 13/13 检查、18/18 字段；不等于语义任务资格 |
+| [状态时钟首达变换](../../tools/hcsn/state_clock_transform_20261231_r17/JOINT_TRANSFORM_ZH.md) | 特殊函数表示与数值求值分开 |
+| [活动/年龄 resolvent](../../tools/hcsn/stateful_resolvent_20261231_r18/NUMERICAL_REFERENCE_ZH.md) | 本轮正核参考、大距离修复、独立 BVP 与 Colab |
+| [任意有理先验停止](../hcsn_arbitrary_prior_20261231/IMPLEMENTATION_AND_RESULTS_ZH.md) | 复用 main 规范求解器；16 案例/122 状态交叉一致；参考仅归档 |
+| [可控连续观测速率](../hcsn_fbsde_review_20261231/CONTINUOUS_BELIEF_THEORY_ZH.md) | 真实物理费用下最优速率与停止；28 CTMC 求解及 Colab |
+| [regime belief](../hcsn_rsi_continuation_20261231/regime_panel/README_ZH.md) | 新族改善，旧 Markov 保持和整体采用门未通过 |
+| [持久 belief cell](../../tools/hcsn/persistent_belief_cell_20261231/README.md) | 状态/模型/运行身份与实际消费需同时验证 |
+| [NDU 后向接口](../../docs/learning/NDU_FBSDE_SPEC.md) | value、costate、Z 与参数梯度各有语义 |
+| [foundation 参数场](../hcsn_foundation_20261227/RESULTS.md) | 参数量不是任务控制或跨来源收益的证据 |
+
+## 直接影响研发方向的反例
+
+- 两层窗口网络编辑在目标点命中，另外四输入平均损失从 0.0232822525 升至 0.0237203670。相同均值的不同距离分布也不具有相同未来首达计数。
+- 181 参数 regime 在新四族提高 3.3203125 pp，但旧 Markov 保持失败；整体提高 0.859375 pp，同时 Hoeffding 下界为 −8.32079005 pp，未采用。
+- R18 原积分在小距离面板通过，却在 x=10000 漏峰；现已修复并保留初版和回归证据。
+- 已经达到同一任务 Bellman 最优值的控制器，不会因改写为 FBSDE 自动得到更高最优值。
+- 连续观测最优速率改善净价值，却增加等待时间，不能合称所有指标同时提升。
+
+## 整理与完整范围
+
+[MODULE_CATALOG.json](MODULE_CATALOG.json)包含固定基线的 185 个模块、3959 个文件。[DUPLICATE_BLOBS.json](DUPLICATE_BLOBS.json)记录 77 组非空相同 blob 和 1,225,445 重复逻辑字节；Git 已在对象层去重，该数字不是可回收磁盘空间。
+
+主仓 273 个相关命名分支已做完整路径/blob 差量，API 截断已补齐；[范围记录](PUBLIC_MAIN_SCOPE_MANIFEST.json)和[分支审阅](PUBLIC_MAIN_BRANCH_REVIEW_ZH.md)区分树清点与代码/证明语义审阅。并未宣称所有历史分支和所有证明逐行完成。
+
+[CONSOLIDATION_ZH.md](CONSOLIDATION_ZH.md)记录实际整合。Newton 42 文件已并入 main；任意先验复用并行 main 已有实现，独立参考仅归档，避免增加第二套活跃 compiler。冻结副本与失败原件按身份保留。
+
+## 计算与发布状态
+
+R18 初版、修订版及连续 belief 的三个 Colab CPU 请求已完成、回取并释放。第四个任意先验参考请求在 PLANNED 后因 Hepta 隧道断连，执行与释放未确认，见[云端状态](../hcsn_arbitrary_prior_20261231/CLOUD_STATUS_ZH.md)。
+
+参考头在本地 Python 3.13.5/3.14.11 的实际装载与 fresh 编译均通过，见[可移植性](../hcsn_arbitrary_prior_20261231/LOCAL_PORTABILITY_ZH.md)。该结果不覆盖 Colab、规范实现的 native 资格或生产采用。
+
+工作区随后离线；完整参考归档已发布，交叉验收部分原件暂未上传，公开摘要保留原件摘要与这一限制。发布记录见 [DELIVERY_20261231.json](DELIVERY_20261231.json)。
+
+## 距离完整目标仍需的证据
+
+| 对象 | 验收 |
+|---|---|
+| 真实观察和 encoder | 未暴露任务的后验校准、状态充分性、相关观察去重 |
+| 完整物理传播 | 活动/年龄分布、参数切换顺序、投影和时间离散误差 |
+| 多 cell 联合控制 | 共享预算、真实通信费用与旧能力保持 |
+| 稳定权重编辑 | F32 写回、完整模型消费、未暴露保持和失败回滚 |
+| 一般 FBSDE | 具体模型适定性、解耦场及同任务同成本基线 |
+| HIA 与应用 | 原生误差/性能、持久状态、授权、撤销与真实费用 |
+| foundation | 多任务多源强基线和部署消费，不能由参数数量代替 |
+
+数学性质、有限数值、原生执行、真实任务和采用状态分别记录。
+## 追加能力：有限剩余观察额度
+
+[有限额度停止头](../hcsn_binary_stopping_field_20261231/FINITE_OBSERVATION_RESULTS_ZH.md)复用规范 binary_stopping_field 依赖，新增保存的 (k,h) 三角形和保额度重基；唯一实际CPU资格6,328项通过，53头/536行，原三步同预算值保持413/512。完整1,146原件和实际终态随[源码/证明](../hcsn_binary_stopping_field_20261231/FINITE_OBSERVATION_THEORY_ZH.md)保存。
+
+这是硬的未来观察数这一能力轴。同期[有限终端效用](../hcsn_finite_utility_stopping_20261231/README_ZH.md)扩展动作/效用，[多观察通道](../hcsn_multi_observation_parameter_field_20261231/THEORY_ZH.md)目前为另一理论方向；本次未合并其schema或继承其资格。真实owner当前性、物理deadline和新HIA/native仍独立验收。
+
+## 明确选择停止场的研究 profile
+
+[固定接口核对](../cell_system_review_20261231/HCSN_STOPPING_PROFILE_RECONCILIATION_ZH.md)已比较当前三种无限时域接口：64位binary loader重新构造/求解；32位arbitrary-prior与finite-utility loader核保存Bellman行。三者不共享wire、State或runtime身份，有限效用的15头不继承另一个实现的13头资格。已归档v1–v3的历史去重选择不表示当前主干只有一个可调用研究构造器。
+
+有限剩余额度扩展另按剩余h限制观察，不借目标变换或恢复原预算提高分数。正式消费之前要分别量出构造、admission、forward、observe以及真实owner/物理时间成本；当前数学头成功不等于Agentd自动采用。

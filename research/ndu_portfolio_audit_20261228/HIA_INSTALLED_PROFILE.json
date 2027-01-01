@@ -1,0 +1,49 @@
+{
+  "schema": "hepta.ndu-portfolio.hia-installed-profile.v1",
+  "observed_date_client": "2026-12-28",
+  "timezone": "America/New_York",
+  "observation_kind": "Read-only installed service discovery, not target-code execution or performance proof.",
+  "source_observation_sha256": "bca6d64ba20fde96cec4c5e0015cd740a4091f744fb9706dea570d2caa941ee7",
+  "installed_identity": {
+    "backend_sha256": "b657c65daaf6932af8847853e0952514b5ea973421d827917ef54504b2f52e98",
+    "catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+    "native_helpers_sha256": "7989f17fd12929886b3dc33c00a51efbc42fe886bffd9d5850e1fed090f7f9cc",
+    "worker_sha256": "66cafa9be89f637b5cff3ac4d66430d2282c16830399542db4920a44426d7498"
+  },
+  "backend": {
+    "name": "hia-direct",
+    "target": "x86_64-unknown-linux-gnu",
+    "output_kinds": [
+      "object",
+      "shared"
+    ],
+    "core_schemas": [
+      "hepta.hia.program.v1",
+      "hepta.hia.program.v2",
+      "hepta.hia.program.v3",
+      "hepta.hia.program.v4",
+      "hepta.hia.program.v5",
+      "hepta.hia.program.v6",
+      "hepta.hia.program.v7",
+      "hepta.hia.program.v8",
+      "hepta.hia.program.v9"
+    ]
+  },
+  "implementation": {
+    "worker_owner": "hosted-python",
+    "whole_worker_self_hosted": false,
+    "assembly_parser_owner": "hosted-python",
+    "native_assembly_core_selected": false,
+    "native_stdio_frontend_selected": false
+  },
+  "qualification": {
+    "whole_native_delivery_qualified": false,
+    "universal_refinement_proved": false,
+    "target_execution_observed": false
+  },
+  "independent_validation_profiles": [
+    "hia.agent.safe-core.scalar-supplied-elf.x86_64.v1: exact retained Core/object/final ELF; one unsigned scalar acyclic function, no borrowed or foreign entries. All-input return/abort refinement, modeled memory bounds, SysV saved state and termination under explicit caller/loader assumptions.",
+    "hia.agent.safe-core.scalar-calls-supplied-elf.x86_64.v1: exact retained primitive v8/v9 Core/object/final shared ELF; one explicit exported invocation, two to four reachable straight-line unsigned scalar functions and an acyclic call graph; no resources or foreign entries. All-input return/abort refinement, modeled memory bounds, saved SysV state and model termination under explicit caller/loader/solver assumptions."
+  ],
+  "task_conclusion": "Useful candidate for bounded control and measured numeric kernels. This observation neither executes the new portfolio solver in HIA nor qualifies a native tensor, autodiff, GPU or natural multimodal training stack. Full-path acceleration requires compile/adopt/marshalling/fallback and execution costs."
+}

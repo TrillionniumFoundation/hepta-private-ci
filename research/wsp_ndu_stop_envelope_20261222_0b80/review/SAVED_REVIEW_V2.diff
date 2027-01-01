@@ -1,0 +1,21 @@
+--- v1
++++ v2
+@@ -83,7 +83,8 @@
+             assert witness['mode']=='C_THEN_STOP' and witness['proved'] is True and witness['strict_everywhere'] is True
+             assert F(witness['cutoff'])==cutoff and F(witness['comparator_minus_candidate_at_zero'])==zero
+             assert F(witness['comparator_minus_candidate_at_cutoff'])==endpoint and zero>0 and endpoint>0
+-            assert crl-rh>0 and comparison['pairwise_C_crossing_interval']==[str((cml-ih)/(crh-rl)),str((cmh-il)/(crl-rh))]
++            expected_crossing=[str((cml-ih)/(crh-rl)),str((cmh-il)/(crl-rh))] if crl-rh>0 else None
++            assert comparison['pairwise_C_crossing_interval']==expected_crossing
+             assert models[name]['possible_optimal']['empty'] is True
+             strict+=1;cuts.append(dict(model=name,cutoff=str(cutoff),margin_zero=str(zero),margin_cutoff=str(endpoint)))
+         assert models['C']['stop_crossing_interval']==[str(cml/crh),str(cmh/crl)]
+@@ -98,7 +99,7 @@
+         qualification_reused=True,families=6,interval_records=24,regions_checked=regions,strict_witnesses=strict,
+         empty_possible_regions=empty,summaries=summaries,target_imports=0,model_calls=0,new_PMF_CVaR_DP_LP=0,
+         input_pins=inputs,CPU=time.process_time(),wall=time.monotonic()-start)
+-    directory=ROOT/'saved_result_once';directory.mkdir(mode=0o700,exist_ok=False)
++    directory=ROOT/'saved_result_v2_once';directory.mkdir(mode=0o700,exist_ok=False)
+     raw=(json.dumps(output,ensure_ascii=False,sort_keys=True,indent=2)+'\n').encode();assert len(raw)<=128<<10
+     with (directory/'REVIEW_RESULT.json').open('xb') as handle:handle.write(raw);handle.flush();os.fsync(handle.fileno())
+     print(json.dumps(dict(complete=True,bytes=len(raw),sha256=hashlib.sha256(raw).hexdigest(),regions=regions,

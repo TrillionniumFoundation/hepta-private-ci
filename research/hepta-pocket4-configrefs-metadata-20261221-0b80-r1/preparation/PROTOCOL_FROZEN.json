@@ -1,0 +1,93 @@
+{
+  "current_reference_gate": "ordered FragmentPath + DropInPaths + EnvironmentFiles must exactly match frozen historical seed; counts/duplicate flags retained before refusal",
+  "event": "wsp0b80-pocket4-configrefs-meta-v1",
+  "expected_metadata_targets": 8,
+  "host": "pocket4",
+  "on_failure": "Retain terminal and stop; no budget/path expansion or automatic repeat.",
+  "on_unknown": "Only recover original exact request/job identity.",
+  "phase_B_parser_authorized": false,
+  "prior_A": {
+    "event": "wsp0b80-pocket4-catchup-meta-v1",
+    "job_id": "1a29bf9a45b-d253-7b95",
+    "rerun_authorized": false,
+    "terminal": "FAILED_EXIT1_CONFIG_FILE_COUNT_LIMIT"
+  },
+  "privacy": "No raw command output or new unknown path exported; no account, environment, credential, journal or amount read; known roles with stat metadata only.",
+  "profile": "Pocket4 /usr/bin/python3 -I -S; expected uid1000, stdlib only; actual version recorded at execution",
+  "read_contract": {
+    "HFX_OMS_opens": 0,
+    "cap_plus_one_detection_max": 8193,
+    "component_opens_max": 256,
+    "config_body_bytes": 0,
+    "journal_magic_bytes": 0,
+    "journalctl_calls": 0,
+    "max_components_per_path": 12,
+    "metadata_opens_max": 8,
+    "proc_body_bytes": 0,
+    "recursive_directory_enumeration": false,
+    "systemctl_calls": 1,
+    "systemctl_combined_stdout_stderr_limit": 8192
+  },
+  "reference_roles": [
+    "fragment",
+    "dropin_0",
+    "dropin_1",
+    "dropin_2",
+    "dropin_3",
+    "dropin_4",
+    "dropin_5",
+    "execution_environment"
+  ],
+  "resource_contract": {
+    "H_cpu_quota_percent_requested": 100,
+    "H_memory_max_bytes_requested": 268435456,
+    "H_supervisor_seconds": 8,
+    "accounted_cpu_acceptance_seconds": 3,
+    "cgroup_actual_verified": false,
+    "child_as_bytes": 134217728,
+    "child_count_max": 1,
+    "child_nproc_hard": 1,
+    "cpu_affinity_count": 1,
+    "direct_child_cpu_hard_seconds": 1,
+    "fsize_bytes": 16384,
+    "nice_min": 15,
+    "nofile": 32,
+    "parent_as_bytes": 134217728,
+    "parent_cpu_hard_seconds": 2,
+    "python_wall_guard_seconds": 6,
+    "stdout_total_bytes": 16384
+  },
+  "resource_scope": [
+    "Parent+one child memory cap covers fork/preexec interval.",
+    "Systemctl internal local system IPC allowed; no application/broker probe.",
+    "Captured command bytes are not systemd backend physical I/O measurement.",
+    "CPU SELF+waited CHILDREN excludes daemon processing; snapshots precede terminal and teardown.",
+    "Alarm remains active through stdout flush; durable exit0 is necessary."
+  ],
+  "schema": "wsp.pocket4.configrefs-meta.protocol.v1",
+  "scientific_calls": {
+    "DP": 0,
+    "broker": 0,
+    "encoder": 0,
+    "model": 0,
+    "production_writes": 0,
+    "training": 0
+  },
+  "seed_bytes": 1986,
+  "seed_file": "REFERENCE_SEED.json",
+  "seed_sha256": "602414fc516edca3adb34895bcc558363df7b38a7c65f605f47a1c6f2d63fed4",
+  "source_bytes": 13924,
+  "source_file": "probe_refs.DRAFT.py",
+  "source_sha256": "58c89e03b0cab17117dcfa7f97c7b49dc1d955bd1cf98727a8d949f83127bc07",
+  "status": "FROZEN_APPROVED_ONCE",
+  "systemctl_property_allowlist": [
+    "MainPID",
+    "ActiveState",
+    "SubState",
+    "InvocationID",
+    "ExecMainStatus",
+    "FragmentPath",
+    "DropInPaths",
+    "EnvironmentFiles"
+  ]
+}

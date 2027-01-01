@@ -1,0 +1,27 @@
+{
+  "schema": "hepta.hcsn.r19.exact-readout-source.v1",
+  "date": "2026-12-31",
+  "timezone": "America/New_York",
+  "author": "/root",
+  "model": "fixed constant physical clock, m=beta/s>0, nu=D/s>0, fixed reset a and physical refractory h",
+  "source_model_review_commit": "7abf60c3ddbb7f254df429003acc524fd35e746b",
+  "transient_kernel_commit": "836ce43f2836931a06c8791e3f8f3fb375a75581",
+  "status": "new complete analytic derivation; independent review pending; no numerical qualification",
+  "scientific_evaluations": 0,
+  "parameters_changed": false,
+  "original_r19_gate_changed": false,
+  "new_machine_reference_values": 0,
+  "new_parameter_fields": 0,
+  "coverage": [
+    "finite Gaussian integral for exponential polynomial active readouts",
+    "truncated first-passage Laplace moments through order two",
+    "full refractory age integration and preserved initial atoms",
+    "true T_q0^2 g target represented by degree-one exponential polynomials",
+    "same four frozen initial states reduced to three active references and one age value"
+  ],
+  "remaining": [
+    "independent mathematical review",
+    "fixed special-function and cancellation budget",
+    "full numeric qualification and original artifact retention"
+  ]
+}

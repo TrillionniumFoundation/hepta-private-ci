@@ -1,0 +1,142 @@
+{
+  "accepted": true,
+  "artifact_count": 16,
+  "artifacts": [
+    "R14_ARTIFACT_00.zip",
+    "R14_ARTIFACT_01.zip",
+    "R14_ARTIFACT_02.zip",
+    "R14_ARTIFACT_03.zip",
+    "R14_ARTIFACT_04.zip",
+    "R14_ARTIFACT_05.zip",
+    "R14_ARTIFACT_06.zip",
+    "R14_ARTIFACT_07.zip",
+    "R14_ARTIFACT_08.zip",
+    "R14_ARTIFACT_09.zip",
+    "R14_ARTIFACT_10.zip",
+    "R14_ARTIFACT_11.zip",
+    "R14_RECEIPT.json",
+    "R14_BOOTSTRAP_RECEIPT.json",
+    "hepta-input-attestation.json",
+    "hepta-process-resources.json"
+  ],
+  "coefficient_fields_created": 0,
+  "contains_compressed_source": false,
+  "destination": "/home/qian-qi/work/hcsn-audit-3c210f35677b/r14-fixed-materials-fe71fe29-20261231-v1/colab-build",
+  "downloads_required": false,
+  "elapsed_seconds": 0.0837858350132592,
+  "execution_id": "8da78def-a81b-419b-9c8b-8d99389623a0",
+  "execution_manifest": {
+    "bytes": 2121,
+    "sha256": "ceda40d294afc220578f4d708d9317ab7b6f5e2caf6601c342f1d47a7527e31e"
+  },
+  "formal_input_schema": "hepta-colab-private-inputs-cpu600-v1",
+  "input_bytes_copied": 1790802,
+  "input_read_attempts": 4,
+  "input_write_attempts": 4,
+  "input_writes_completed": 4,
+  "inputs": [
+    {
+      "input": "/home/qian-qi/work/hcsn-audit-3c210f35677b/r14-fixed-materials-fe71fe29-20261231-v1/inputs/COMPACT_FIELD.json",
+      "name": "COMPACT_FIELD.json",
+      "observed": {
+        "bytes": 1003249,
+        "sha256": "7871f2217a41c5f855de1645ea0c172acc7560f6071bc800e75afc18fb8288eb"
+      },
+      "output": "/home/qian-qi/work/hcsn-audit-3c210f35677b/r14-fixed-materials-fe71fe29-20261231-v1/colab-build/inputs/COMPACT_FIELD.json",
+      "status": "copied_readback"
+    },
+    {
+      "input": "/home/qian-qi/work/hcsn-audit-3c210f35677b/r14-fixed-materials-fe71fe29-20261231-v1/inputs/VERIFICATION_RESULT.json",
+      "name": "VERIFICATION_RESULT.json",
+      "observed": {
+        "bytes": 11081,
+        "sha256": "b1196aa544f094d0b4a9c5fdff5735ab82ef4fddd42523e27e3399664891db52"
+      },
+      "output": "/home/qian-qi/work/hcsn-audit-3c210f35677b/r14-fixed-materials-fe71fe29-20261231-v1/colab-build/inputs/VERIFICATION_RESULT.json",
+      "status": "copied_readback"
+    },
+    {
+      "input": "/home/qian-qi/work/hcsn-audit-3c210f35677b/r14-fixed-materials-fe71fe29-20261231-v1/inputs/R11_RESULTS.json",
+      "name": "R11_RESULTS.json",
+      "observed": {
+        "bytes": 179016,
+        "sha256": "3adad43f9fd0fddd808657c9c45320b4ec0b6b6ef095cc9a9d2b4cdf06f8f3fa"
+      },
+      "output": "/home/qian-qi/work/hcsn-audit-3c210f35677b/r14-fixed-materials-fe71fe29-20261231-v1/colab-build/inputs/R11_RESULTS.json",
+      "status": "copied_readback"
+    },
+    {
+      "input": "/home/qian-qi/work/hcsn-audit-3c210f35677b/r14-fixed-materials-fe71fe29-20261231-v1/inputs/DOMAIN_RESULTS.json",
+      "name": "DOMAIN_RESULTS.json",
+      "observed": {
+        "bytes": 597456,
+        "sha256": "38028d60ff7bf162b5291ac9eeff89909b67d6df3bcf313ef1b6edaa4c27e30d"
+      },
+      "output": "/home/qian-qi/work/hcsn-audit-3c210f35677b/r14-fixed-materials-fe71fe29-20261231-v1/colab-build/inputs/DOMAIN_RESULTS.json",
+      "status": "copied_readback"
+    }
+  ],
+  "new_ODE": 0,
+  "new_model_imports": 0,
+  "ordinary_input_total": 1790802,
+  "parameter_fields_created": 0,
+  "payload": {
+    "bytes": 129836,
+    "sha256": "6e0c3548322c146809b4decd906b84a20e9e322a4c9f61c2213cf8ce0ff379c5"
+  },
+  "plan_timeout": 600,
+  "private_input_manifest": {
+    "bytes": 1396,
+    "sha256": "55d83c974fb5bbd8c866b502e12624f5b859be270023e3cf70b073bb30503e5c"
+  },
+  "profile": "private-ml-cpu600-as16g-art96m-v1",
+  "provider": "HeptaRuntime Colab private CPU600",
+  "request_id": "hcsn-r14-parameter-field-20261231-v1",
+  "resources": {
+    "affinity": [
+      0
+    ],
+    "max_rss": 25572,
+    "rlimit_as": [
+      268435456,
+      268435456
+    ]
+  },
+  "schema": "hepta.hcsn.r14.payload-build.v1",
+  "source_input_unchanged": true,
+  "source_limit": 262144,
+  "source_read_attempts": 5,
+  "source_reads_completed": 5,
+  "sources": {
+    "tools/hcsn/parameter_taylor_field_20261231_r14/SCIENCE_SOURCE_MANIFEST.json": {
+      "bytes": 2271,
+      "sha256": "c4d10f4cc6e05eb609cb0d80ffdd3ba49b636cf58f1885f275f33edc632415ef"
+    },
+    "tools/hcsn/parameter_taylor_field_20261231_r14/algebra_controls.py": {
+      "bytes": 6034,
+      "sha256": "dc679f4066788bf16a3609b5c39af8b0095ed297210200af760151a96c625868"
+    },
+    "tools/hcsn/parameter_taylor_field_20261231_r14/error_kernels.py": {
+      "bytes": 11168,
+      "sha256": "9f26cb3e4ecf446ec659d0c9f395745f29f3733dc883d1c1cd7afa6591d4eed8"
+    },
+    "tools/hcsn/parameter_taylor_field_20261231_r14/jet_core.py": {
+      "bytes": 20550,
+      "sha256": "29895a9825680da3dc35aad3e7b4b6132c493bce864a7f22db6f5b2f49272476"
+    },
+    "tools/hcsn/parameter_taylor_field_20261231_r14/multi_target_edit.py": {
+      "bytes": 16349,
+      "sha256": "68938abe918a3ac1c7958706a4a3618da01ee38f0e39649c158b9b0074aaa86b"
+    },
+    "tools/hcsn/parameter_taylor_field_20261231_r14/qualify.py": {
+      "bytes": 29869,
+      "sha256": "dc52b86e88908ba77d861ca447ab9648764c357215f6ac6540a54ad78abc2b3e"
+    },
+    "tools/hcsn/parameter_taylor_field_20261231_r14/run_isolated.py": {
+      "bytes": 31319,
+      "sha256": "58cc040e44ec2c13a7f7f8f7645b595820c2d5bbada335f84ead4e5afd7c7a18"
+    }
+  },
+  "status": "completed",
+  "wrapper_runtime_executions": 0
+}

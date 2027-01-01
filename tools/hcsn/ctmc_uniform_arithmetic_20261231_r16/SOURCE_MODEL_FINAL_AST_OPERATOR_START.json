@@ -1,0 +1,35 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-I",
+      "-B",
+      "-c",
+      "import os,sys,time,signal,resource\nSTART=time.monotonic()\nsignal.signal(signal.SIGALRM,signal.SIG_DFL)\nsignal.pthread_sigmask(signal.SIG_UNBLOCK,{signal.SIGALRM})\nsignal.setitimer(signal.ITIMER_REAL,15)\nos.sched_setaffinity(0,{2})\nresource.setrlimit(resource.RLIMIT_AS,(192<<20,192<<20))\nresource.setrlimit(resource.RLIMIT_CPU,(10,12))\nresource.setrlimit(resource.RLIMIT_FSIZE,(16<<20,16<<20))\nimport ast,difflib,hashlib,json\nfrom pathlib import Path\ndata=json.load(sys.stdin)\nroot=Path(\"/home/qian-qi/work/hcsn-audit-3c210f35677b/r16_manifest_source_38bd_prefix_v1\")\nroot.mkdir(mode=0o700,exist_ok=False)\ndef save(path,raw):\n path.parent.mkdir(parents=True,exist_ok=True)\n with path.open(\"xb\") as out:\n  assert out.write(raw)==len(raw);out.flush();os.fsync(out.fileno())\n assert path.read_bytes()==raw\nrows=[]\nparsed=[]\nfor relative,text in data[\"files\"].items():\n path=root/relative\n raw=text.encode(\"utf-8\")\n save(path,raw)\n digest=hashlib.sha256(raw).hexdigest()\n if relative in data[\"expected_unchanged\"]:assert digest==data[\"expected_unchanged\"][relative]\n if relative in data[\"parse\"]:\n  ast.parse(raw,filename=relative);parsed.append(relative)\n rows.append({\"path\":relative,\"bytes\":len(raw),\"sha256\":digest})\nassert set(parsed)==set(data[\"parse\"]) and len(parsed)==2\ndirectory=root/\"tools/hcsn/ctmc_uniform_arithmetic_20261231_r16\"\nmanifest={\"schema\":\"hepta.hcsn.r16.source-manifest.v1\",\"request_id\":\"hcsn-ctmc-uniform-arithmetic-r16-20261231-v1\",\"files\":rows,\n \"source_commit_before_prefix_fix\":\"38bdbe9cae8d8263ad3772ee9353f4e6877d48c2\",\n \"revision\":\"Only pre-register each uniform-bound attempt and preserve each completed bound; scientific formulas, counts, inputs and gates unchanged\"}\nmanifest_text=json.dumps(manifest,indent=2,sort_keys=True)+\"\\n\"\nsave(directory/\"SOURCE_MANIFEST.json\",manifest_text.encode())\nold=data[\"before_qualify\"];new=data[\"files\"][data[\"parse\"][0]]\ndiff=\"\".join(difflib.unified_diff(old.splitlines(True),new.splitlines(True),fromfile=\"38bdbe9/qualify.py\",tofile=\"prefix-fix/qualify.py\"))\nsave(directory/\"BOUND_PREFIX_REVISION.diff\",diff.encode())\nreceipt={\"schema\":\"hepta.hcsn.r16.final-api-driver-ast.v1\",\"accepted\":True,\"source_commit_before_fix\":\"38bdbe9cae8d8263ad3772ee9353f4e6877d48c2\",\n \"files\":rows,\"ast_parsed_files\":parsed,\"ast_parse_calls\":2,\"other_source_action\":\"hash only; no repeated old bounds AST\",\n \"manifest\":{\"bytes\":len(manifest_text.encode()),\"sha256\":hashlib.sha256(manifest_text.encode()).hexdigest()},\n \"revision\":{\"old_sha256\":hashlib.sha256(old.encode()).hexdigest(),\"new_sha256\":hashlib.sha256(new.encode()).hexdigest(),\"bytes\":len(diff.encode())},\n \"new_imported_scientific_modules\":0,\"derive_calls\":0,\"new_poisson_tables\":0,\"new_matrix_powers\":0,\"new_ODE_solves\":0,\n \"elapsed_seconds\":time.monotonic()-START,\"python\":sys.version,\"resources\":{\"affinity\":sorted(os.sched_getaffinity(0)),\"AS\":resource.getrlimit(resource.RLIMIT_AS),\"CPU\":resource.getrlimit(resource.RLIMIT_CPU),\"FSIZE\":resource.getrlimit(resource.RLIMIT_FSIZE)}}\ntext=json.dumps(receipt,indent=2,sort_keys=True)+\"\\n\"\nsave(directory/\"SOURCE_MODEL_FINAL_AST_HASH.json\",text.encode())\nprint(json.dumps({\"receipt\":receipt,\"manifest_text\":manifest_text,\"diff_text\":diff,\"receipt_text\":text,\"root\":str(root)},sort_keys=True),flush=True)\n"
+    ],
+    "created_unix_ms": 1798748534111,
+    "cwd": "/home/qian-qi/work/hcsn-audit-3c210f35677b",
+    "env_keys": [],
+    "executable": "/usr/bin/python3",
+    "execution_mode": "operator",
+    "host": "rog",
+    "id": "1a2cdc4755f-13a23-5968",
+    "idempotency_key": "hcsn-r16-final-source-ast-38bd-prefix-20261231-v1",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2cdc4755f-13a23-5968",
+    "request_digest": "ceaf2cbfa6c62bbd556dc97c9f47829b303936ad8f0a8bfbbb6548fae247e20d",
+    "request_fingerprint": 14893171694385900477,
+    "ssh_target": "rog-ts",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a2cdc4755f-13a23-5968"
+  },
+  "launch": {
+    "backend": "systemd",
+    "launcher_pid": null,
+    "ok": true,
+    "unit": "hepta-runtime-job-1a2cdc4755f-13a23-5968"
+  },
+  "local_record_pending": false,
+  "reused": false
+}

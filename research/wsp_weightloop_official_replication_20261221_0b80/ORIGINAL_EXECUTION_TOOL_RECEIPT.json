@@ -1,0 +1,26 @@
+{
+  "schema": "weightloop-original-unified-exec-receipt-v1",
+  "command": "env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 CUDA_VISIBLE_DEVICES= HIP_VISIBLE_DEVICES= ROCR_VISIBLE_DEVICES= /usr/bin/timeout --signal=KILL 45s python3 -I -B /workspace/scratch/0b80cd98f64f/weightloop_official_replication/run_once.py > /workspace/scratch/0b80cd98f64f/weightloop_official_replication/ORIGINAL.stdout 2> /workspace/scratch/0b80cd98f64f/weightloop_official_replication/ORIGINAL.stderr",
+  "initial": {
+    "chunk_id": "ee2865",
+    "wall_time_seconds": 1.000829507,
+    "session_id": 5373,
+    "original_token_count": 0,
+    "output": ""
+  },
+  "terminal": {
+    "chunk_id": "5fa8e1",
+    "wall_time_seconds": 0.000020134,
+    "exit_code": 0,
+    "original_token_count": 0,
+    "output": ""
+  },
+  "saved_audit": {
+    "chunk_id": "944bf7",
+    "wall_time_seconds": 0.103142233,
+    "exit_code": 0,
+    "original_token_count": 572,
+    "output": "{\"CPU_seconds_before_output\": 0.012387058000000006, \"hidden_directional_difference_exactly_zero_from_original_zero_output_weights\": true, \"model_forward_calls\": 0, \"new_query_evaluations\": 0, \"parameter_fits\": 0, \"radial_clip_counterexample\": {\"H_diagonal\": [\"1\", \"4\"], \"b\": [\"3\", \"16\"], \"clipped\": [\"3/5\", \"4/5\"], \"clipped_objective\": \"-657/50\", \"competitor_improvement\": \"736/625\", \"competitor_objective\": \"-17897/1250\", \"feasible_competitor\": [\"7/25\", \"24/25\"], \"penalty_for_lambda_point_one\": \"5/22\", \"radius_squared\": \"1\", \"scope\": \"generic helper quadratic, not an observed failure in the upstream demo\", \"unconstrained\": [\"3\", \"4\"]}, \"saved_tensor_audit\": {\"bias\": {\"changed_coordinates\": 0, \"dtype\": \"float64\", \"original_all_zero\": false, \"original_sha256\": \"45d2b662d9d490ae9b932759c910b26b9a874065de620f4ac0a3a23a65e40b8c\", \"shape\": [], \"updated_sha256\": \"45d2b662d9d490ae9b932759c910b26b9a874065de620f4ac0a3a23a65e40b8c\"}, \"hidden_bias\": {\"changed_coordinates\": 0, \"dtype\": \"float64\", \"original_all_zero\": false, \"original_sha256\": \"2871cc13b0cae040ca4e4922740453d4f155c33d1b15496cb0b08f52e72d124d\", \"shape\": [128], \"updated_sha256\": \"2871cc13b0cae040ca4e4922740453d4f155c33d1b15496cb0b08f52e72d124d\"}, \"w\": {\"changed_coordinates\": 128, \"dtype\": \"float64\", \"original_all_zero\": true, \"original_sha256\": \"5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef\", \"shape\": [128], \"updated_sha256\": \"be535133ae2acdb0a598871e12e1f3f18b9a38a372e8e9f512ecac30f9b8aef2\"}}, \"schema\": \"weightloop-saved-result-and-exact-algebra-audit-v1\", \"six_matching_scope_pairs\": [{\"lambda_rel\": \"0.1\", \"pair_loss_word_equal\": true, \"radius\": \"0.25\", \"utility_word_equal\": true}, {\"lambda_rel\": \"0.1\", \"pair_loss_word_equal\": true, \"radius\": \"1.0\", \"utility_word_equal\": true}, {\"lambda_rel\": \"1.0\", \"pair_loss_word_equal\": true, \"radius\": \"0.25\", \"utility_word_equal\": true}, {\"lambda_rel\": \"1.0\", \"pair_loss_word_equal\": true, \"radius\": \"1.0\", \"utility_word_equal\": true}, {\"lambda_rel\": \"10.0\", \"pair_loss_word_equal\": true, \"radius\": \"0.25\", \"utility_word_equal\": true}, {\"lambda_rel\": \"10.0\", \"pair_loss_word_equal\": true, \"radius\": \"1.0\", \"utility_word_equal\": true}], \"source_commit\": \"cbd76b57e6ecfc0be0fda3c797146cb06e82f7be\", \"wall_seconds_before_output\": 0.012401814999975613}\n"
+  },
+  "scope": "Original one-time demo+18 tests; saved audit adds no forward or fit"
+}

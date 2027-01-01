@@ -1,0 +1,3535 @@
+{
+  "schema": "hepta.hcsn.fixed-H.cloud-execution.v1",
+  "date": "2026-12-22",
+  "timezone": "America/New_York",
+  "status": "all_five_completed_collected_released_and_independently_audited",
+  "frozen_commit": "836edf60ca41ba26eee07a67fb123d554d1c5c44",
+  "protocol_sha256": "386c2f2fb3e8bf538934b9939c2c7e6c9a1c9435155b739077403ade588cce7f",
+  "package": {
+    "manifest_path": "tools/hcsn/fixed_upper_pilot_20261222/cloud_package/CLOUD_PACKAGE.json",
+    "manifest_sha256": "ff90e802dc1a89f775f83d11fde0909c54f16494bc41a89dd2372b39f505806e",
+    "bundle_sha256": "4a7dc03328c77ab876882b91ca92df71a5d72823c47c9f558c7c8d503f36c10a",
+    "bundle_bytes": 57555,
+    "files": {
+      "tools/hcsn/fixed_upper_cost_20261222/fixed_upper.py": {
+        "bytes": 15492,
+        "sha256": "7c8abb00d3866557b075c53c71d35490f0c39e2d1873ba71246d4d9b87749cb3"
+      },
+      "tools/hcsn/fixed_upper_cost_20261222/coupled.py": {
+        "bytes": 11405,
+        "sha256": "defd77da6fd2e5b01ec64eae5684bef5dee7fc3f1fb4088d61c0b917ea0339eb"
+      },
+      "tools/hcsn/fixed_upper_temporal_20261222/temporal.py": {
+        "bytes": 12285,
+        "sha256": "e38177df93e32522774393d252a81ece313314dda2e6af9e6b72e3a30b9f3e93"
+      },
+      "tools/hcsn/fixed_upper_closed_loop_20261222/closed_loop.py": {
+        "bytes": 10351,
+        "sha256": "2de7e5ce765441ba11c8c9ee9a001998c3372f845a854685a529bb99e4dbc2a7"
+      },
+      "tools/hcsn/fixed_upper_pilot_20261222/prepare.py": {
+        "bytes": 5706,
+        "sha256": "4d555ab28145e56427cd1e5037e3c6d1182b9b8f6ee8d70e6d466551140c7f0c"
+      },
+      "tools/hcsn/fixed_upper_pilot_20261222/readout.py": {
+        "bytes": 7365,
+        "sha256": "23fd628d9e8e73eece05e0e10ce29e973a1609721947f8eb211c200959725410"
+      },
+      "tools/hcsn/fixed_upper_pilot_20261222/run_seed.py": {
+        "bytes": 16355,
+        "sha256": "f1f03c31bdde933c3cc2a96889d2cada8ec86134cb1896857efce0798a5dd10e"
+      },
+      "tools/hcsn/fixed_upper_pilot_20261222/PROTOCOL.json": {
+        "bytes": 3914,
+        "sha256": "386c2f2fb3e8bf538934b9939c2c7e6c9a1c9435155b739077403ade588cce7f"
+      },
+      "data/DATA.npz": {
+        "bytes": 130554,
+        "sha256": "511c6e1573c8a848ebfcdda27d554e68e157d7a7344fbf02154ab9837f7ec26c"
+      },
+      "data/DATA_MANIFEST.json": {
+        "bytes": 7289,
+        "sha256": "5df39b22cbfdfd1cdc625d47ca1b542bdf39717770234fb8c19d917bbb8b0737"
+      }
+    },
+    "remote_verification_job": "1a2a0c75ebe-d253-e99f",
+    "all_five_sources_byte_verified": true
+  },
+  "route": {
+    "host": "rog",
+    "provider": "colab",
+    "accelerator": "cpu",
+    "profile": "public-ml-600s-work1g-art32m-v1",
+    "staging_directory": "/home/qian-qi/work/hcsn-c0011f66-fixedh-pilot-20261222-v1",
+    "task_owned_only": true,
+    "automatic_scientific_retry": false
+  },
+  "tasks": [
+    {
+      "seed": 11,
+      "request_id": "hcsn-c0011f66-fixedh-pilot-20261222-s11-v1",
+      "account": "sunfo",
+      "source": "seed_11.py",
+      "source_sha256": "7488ebf4a31ab506a84d3117fe799d46ac70e4546a7353987ad6e657680b024b",
+      "source_bytes": 83203,
+      "artifact": "SEED_11.zip",
+      "state": "collected_released_verified_in_canonical_repo",
+      "operations": [
+        {
+          "operation": "plan",
+          "host": "rog",
+          "job_id": "1a2a0c7b201-d253-e9ac",
+          "idempotency_key": "hcsn-c0011f66-fixedh-plan-s11-20261222-v1",
+          "created_unix_ms": 1797993771521,
+          "process_state": "succeeded",
+          "process_exit_code": 0,
+          "summary": {
+            "request_id": "hcsn-c0011f66-fixedh-pilot-20261222-s11-v1",
+            "action": "plan",
+            "account": "sunfo",
+            "exit_code": 0,
+            "elapsed_seconds": 15.771682664984837,
+            "router_state": "PLANNED",
+            "outcome": null,
+            "release_phase": null,
+            "release_blocker": null,
+            "outputs": {},
+            "stdout_bytes": 2296,
+            "stdout_sha256": "d8ea0511dd311ff3ba35e482e3f816e5419c591f0b7b3757ddf19da60e6b3639",
+            "stderr_bytes": 0,
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "automatic_retry": false,
+            "raw_response_retained_at": "/home/qian-qi/work/hcsn-c0011f66-fixedh-pilot-20261222-v1/receipts/hcsn-c0011f66-fixedh-pilot-20261222-s11-v1-plan",
+            "unknown_result": false
+          }
+        },
+        {
+          "operation": "execute",
+          "host": "rog",
+          "job_id": "1a2a0c895dd-d253-e9ca",
+          "idempotency_key": "hcsn-c0011f66-fixedh-execute-s11-20261222-v1",
+          "created_unix_ms": 1797993829853,
+          "summary": {
+            "request_id": "hcsn-c0011f66-fixedh-pilot-20261222-s11-v1",
+            "action": "execute",
+            "account": "sunfo",
+            "exit_code": 2,
+            "elapsed_seconds": 0.10558221000246704,
+            "router_state": null,
+            "outcome": null,
+            "release_phase": null,
+            "release_blocker": null,
+            "outputs": {},
+            "stdout_bytes": 0,
+            "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_bytes": 287,
+            "stderr_sha256": "8aebe42210f05bae708698a5cc4dc043049633cc1625629746a2c9b2e882602b",
+            "automatic_retry": false,
+            "raw_response_retained_at": "/home/qian-qi/work/hcsn-c0011f66-fixedh-pilot-20261222-v1/receipts/hcsn-c0011f66-fixedh-pilot-20261222-s11-v1-execute",
+            "unknown_result": true
+          },
+          "dispatch_classification": "Argument parser rejection before router dispatch; no allocation or scientific job."
+        },
+        {
+          "operation": "native_inspect",
+          "host": "rog",
+          "job_id": "1a2a0ca0dcf-d253-e9f6",
+          "summary": {
+            "operation": "native-inspect-s11-v1",
+            "request_id": "hcsn-c0011f66-fixedh-pilot-20261222-s11-v1",
+            "exit_code": 0,
+            "elapsed_seconds": 0.10338203003630042,
+            "router_state": "PLANNED",
+            "error": null,
+            "effect_statuses": {},
+            "provider": "colab",
+            "account": "sunfo",
+            "adapter_job_id": null,
+            "lease_until": 1797994687.5085647,
+            "raw_stdout_sha256": "d8ea0511dd311ff3ba35e482e3f816e5419c591f0b7b3757ddf19da60e6b3639",
+            "raw_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        {
+          "operation": "native_execute",
+          "host": "rog",
+          "job_id": "1a2a0cadec5-d253-ea12",
+          "idempotency_key": "hcsn-c0011f66-fixedh-native-execute-s11-20261222-v1",
+          "created_unix_ms": 1797993979589,
+          "summary": {
+            "request_id": "hcsn-c0011f66-fixedh-pilot-20261222-s11-v1",
+            "seed": 11,
+            "operation": "execute",
+            "exit_code": 0,
+            "elapsed_seconds": 226.78595736296847,
+            "router_state": "REMOTE_TERMINAL",
+            "provider": "colab",
+            "account": "sunfo",
+            "error": null,
+            "outcome": {
+              "accelerator_execution_verification": "requires_task_specific_artifact",
+              "accelerator_requested": "cpu",
+              "compute_succeeded": true,
+              "provider_terminal_state": "succeeded"
+            },
+            "adapter_job_id": "037c534e-d114-4df9-bb36-c485e79b7d95",
+            "effect_statuses": {
+              "allocate": "confirmed",
+              "bind": "confirmed",
+              "run": "confirmed",
+              "submit_local": "confirmed"
+            },
+            "receipt_fields": {
+              "allocate": [
+                "actual_spec",
+                "endpoint",
+                "kernel_submit_attempts",
+                "key",
+                "owned_kernel",
+                "owned_runtime",
+                "phase",
+                "resource_contract",
+                "runtime_submit_attempts",
+                "updated_at"
+              ],
+              "bind": [
+                "actual_spec",
+                "bound_resource_contract_sha256",
+                "endpoint",
+                "kernel_id",
+                "kernel_submit_attempts",
+                "key",
+                "owned_kernel",
+                "owned_runtime",
+                "phase",
+                "profile_hash",
+                "resource_contract",
+                "runtime_submit_attempts",
+                "updated_at"
+              ],
+              "observation": [
+                "cloud_execution_stopped",
+                "code_sha256",
+                "endpoint",
+                "error_code",
+                "job_id",
+                "kernel_id",
+                "local_only_cancel",
+                "payload_sha256",
+                "private_inputs",
+                "remote_dir",
+                "resource_contract",
+                "session_id",
+                "state",
+                "submit_attempts",
+                "updated_at"
+              ],
+              "run": [
+                "cloud_execution_stopped",
+                "code_sha256",
+                "endpoint",
+                "error_code",
+                "job_id",
+                "kernel_id",
+                "local_only_cancel",
+                "payload_sha256",
+                "private_inputs",
+                "remote_dir",
+                "resource_contract",
+                "session_id",
+                "state",
+                "submit_attempts",
+                "updated_at"
+              ],
+              "submit_local": [
+                "cloud_execution_stopped",
+                "code_sha256",
+                "endpoint",
+                "error_code",
+                "job_id",
+                "kernel_id",
+                "local_only_cancel",
+                "payload_sha256",
+                "private_inputs",
+                "remote_dir",
+                "resource_contract",
+                "session_id",
+                "state",
+                "submit_attempts",
+                "updated_at"
+              ]
+            },
+            "allocation": {
+              "key": "hc-5fb055e43fb44118eeba58f74cf74e343f3f6e60",
+              "phase": "runtime_ready",
+              "owned_runtime": true,
+              "runtime_submit_attempts": 1
+            },
+            "allocation_endpoint_present": true,
+            "release": {
+              "key": null,
+              "phase": null,
+              "owned_runtime": null,
+              "runtime_submit_attempts": null
+            },
+            "release_blocker": null,
+            "outputs": {},
+            "stdout_bytes": 8337,
+            "stdout_sha256": "71e960534246958ce297abe180d068eaa57b5ddea5821ee18b272a5d49df90ef",
+            "stderr_bytes": 0,
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "raw_response_retained_at": "/home/qian-qi/work/hcsn-c0011f66-fixedh-pilot-20261222-v1/receipts/hcsn-c0011f66-fixedh-pilot-20261222-s11-v1-native-execute-1",
+            "automatic_retry": false
+          },
+          "process_state": "succeeded",
+          "process_exit_code": 0
+        },
+        {
+          "operation": "native_collect",
+          "host": "rog",
+          "job_id": "1a2a0cfa439-d253-eaa4",
+          "idempotency_key": "hcsn-c0011f66-fixedh-native-collect-s11-20261222-v1",
+          "created_unix_ms": 1797994292281,
+          "summary": {
+            "request_id": "hcsn-c0011f66-fixedh-pilot-20261222-s11-v1",
+            "seed": 11,
+            "operation": "collect",
+            "exit_code": 0,
+            "elapsed_seconds": 11.428764390992,
+            "router_state": "COLLECTED",
+            "provider": "colab",
+            "account": "sunfo",
+            "error": null,
+            "outcome": {
+              "accelerator_execution_verification": "requires_task_specific_artifact",
+              "accelerator_requested": "cpu",
+              "compute_succeeded": true,
+              "provider_terminal_state": "succeeded"
+            },
+            "adapter_job_id": "037c534e-d114-4df9-bb36-c485e79b7d95",
+            "effect_statuses": {
+              "allocate": "confirmed",
+              "bind": "confirmed",
+              "release": "confirmed",
+              "run": "confirmed",
+              "submit_local": "confirmed"
+            },
+            "receipt_fields": {
+              "allocate": [
+                "actual_spec",
+                "endpoint",
+                "kernel_submit_attempts",
+                "key",
+                "owned_kernel",
+                "owned_runtime",
+                "phase",
+                "resource_contract",
+                "runtime_submit_attempts",
+                "updated_at"
+              ],
+              "bind": [
+                "actual_spec",
+                "bound_resource_contract_sha256",
+                "endpoint",
+                "kernel_id",
+                "kernel_submit_attempts",
+                "key",
+                "owned_kernel",
+                "owned_runtime",
+                "phase",
+                "profile_hash",
+                "resource_contract",
+                "runtime_submit_attempts",
+                "updated_at"
+              ],
+              "observation": [
+                "cloud_execution_stopped",
+                "code_sha256",
+                "endpoint",
+                "error_code",
+                "job_id",
+                "kernel_id",
+                "local_only_cancel",
+                "payload_sha256",
+                "private_inputs",
+                "remote_dir",
+                "resource_contract",
+                "session_id",
+                "state",
+                "submit_attempts",
+                "updated_at"
+              ],
+              "release": [
+                "actual_spec",
+                "bound_resource_contract_sha256",
+                "endpoint",
+                "kernel_id",
+                "kernel_submit_attempts",
+                "key",
+                "owned_kernel",
+                "owned_runtime",
+                "phase",
+                "profile_hash",
+                "release_submit_attempts",
+                "resource_contract",
+                "runtime_submit_attempts",
+                "updated_at"
+              ],
+              "run": [
+                "cloud_execution_stopped",
+                "code_sha256",
+                "endpoint",
+                "error_code",
+                "job_id",
+                "kernel_id",
+                "local_only_cancel",
+                "payload_sha256",
+                "private_inputs",
+                "remote_dir",
+                "resource_contract",
+                "session_id",
+                "state",
+                "submit_attempts",
+                "updated_at"
+              ],
+              "submit_local": [
+                "cloud_execution_stopped",
+                "code_sha256",
+                "endpoint",
+                "error_code",
+                "job_id",
+                "kernel_id",
+                "local_only_cancel",
+                "payload_sha256",
+                "private_inputs",
+                "remote_dir",
+                "resource_contract",
+                "session_id",
+                "state",
+                "submit_attempts",
+                "updated_at"
+              ]
+            },
+            "allocation": {
+              "key": "hc-5fb055e43fb44118eeba58f74cf74e343f3f6e60",
+              "phase": "runtime_ready",
+              "owned_runtime": true,
+              "runtime_submit_attempts": 1
+            },
+            "allocation_endpoint_present": true,
+            "release": {
+              "key": "hc-5fb055e43fb44118eeba58f74cf74e343f3f6e60",
+              "phase": "released",
+              "owned_runtime": true,
+              "runtime_submit_attempts": 1
+            },
+            "release_blocker": null,
+            "outputs": {
+              "directory": "/home/qian-qi/.local/state/hepta-compute/jobs/5fb055e43fb44118eeba58f74cf74e343f3f6e60f28f7bc99511de1ad5621a2c/outputs",
+              "files": [
+                {
+                  "bytes": 474144,
+                  "name": "SEED_11.zip",
+                  "path": "/home/qian-qi/.local/state/hepta-compute/jobs/5fb055e43fb44118eeba58f74cf74e343f3f6e60f28f7bc99511de1ad5621a2c/outputs/artifacts/SEED_11.zip",
+                  "sha256": "2952a89c951d271a00aec3ac600a76f9d843d37bda78d18267148977e3fdee47"
+                }
+              ],
+              "logs": {
+                "stderr": {
+                  "bytes": 0,
+                  "complete": true,
+                  "path": "/home/qian-qi/.local/state/hepta-compute/jobs/5fb055e43fb44118eeba58f74cf74e343f3f6e60f28f7bc99511de1ad5621a2c/outputs/logs/stderr.log",
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                },
+                "stdout": {
+                  "bytes": 376,
+                  "complete": true,
+                  "path": "/home/qian-qi/.local/state/hepta-compute/jobs/5fb055e43fb44118eeba58f74cf74e343f3f6e60f28f7bc99511de1ad5621a2c/outputs/logs/stdout.log",
+                  "sha256": "4b89a3f1c422a2b22cfbb66c6e508a174f34ac54ffbe0ee1d85125c4805a91cc"
+                }
+              },
+              "missing_expected_artifacts": []
+            },
+            "stdout_bytes": 10718,
+            "stdout_sha256": "1e1e8387f61a743f2ce7e210aba26845294539de7c5d1f560bd23846cbb01a55",
+            "stderr_bytes": 0,
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "raw_response_retained_at": "/home/qian-qi/work/hcsn-c0011f66-fixedh-pilot-20261222-v1/receipts/hcsn-c0011f66-fixedh-pilot-20261222-s11-v1-native-collect-1",
+            "automatic_retry": false
+          },
+          "process_state": "succeeded",
+          "process_exit_code": 0
+        }
+      ],
+      "scientific_submit_attempts": 1,
+      "local_artifact": {
+        "path": "tools/hcsn/fixed_upper_pilot_20261222/results/SEED_11.zip",
+        "bytes": 474144,
+        "sha256": "2952a89c951d271a00aec3ac600a76f9d843d37bda78d18267148977e3fdee47",
+        "canonical_host": "rog"
+      },
+      "resource_released": true,
+      "execute_invocations": 1,
+      "native_execute_invocations": 1,
+      "actual_spec": {
+        "accelerator": "NONE",
+        "shape": "STANDARD",
+        "variant": "DEFAULT"
+      },
+      "intent_source_sha256": "7488ebf4a31ab506a84d3117fe799d46ac70e4546a7353987ad6e657680b024b",
+      "scientific_transport_outcome": {
+        "accelerator_execution_verification": "requires_task_specific_artifact",
+        "accelerator_requested": "cpu",
+        "compute_succeeded": true,
+        "provider_terminal_state": "succeeded"
+      },
+      "independent_audit": {
+        "report_path": "tools/hcsn/fixed_upper_pilot_20261222/results/AUDIT_FIVE_SEEDS_FINAL_ROG.json",
+        "report_sha256": "638b383c071812c8e97b30bdb934251e10ec989def449c2e1f61c176bdbeade2",
+        "checks_passed": 2089,
+        "errors": 0,
+        "scope": {
+          "fitting_performed": false,
+          "physics_replayed": false,
+          "bp_replayed": false,
+          "feature_authenticity": "conditional on retained features; source identities are evidence, not execution attestation",
+          "adam_gradients": "saved gradients replayed; gradient equations not recomputed",
+          "armijo": "independent objective plus recorded exact decision; roundoff-ambiguous trials listed",
+          "endpoint_lock": "recorded contract assertion; the boolean is not independent proof of execution order",
+          "failure_logs": "truncated logs cannot reproduce full original log SHA256"
+        }
+      },
+      "scientific_timing": {
+        "wall_seconds": 169.02634729700003,
+        "cpu_seconds": 167.548121308
+      },
+      "environment": {
+        "python": "3.13.18",
+        "numpy": "2.4.6",
+        "scipy": "1.16.3",
+        "mpmath": "1.3.0",
+        "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+        "blas_thread_environment": {
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "MKL_NUM_THREADS": "1"
+        }
+      },
+      "scientific_status": "completed",
+      "remote_archive_copy": "/home/qian-qi/work/hcsn-c0011f66-fixedh-pilot-20261222-v1/collected/SEED_11.zip",
+      "allocation_submit_attempts": 1,
+      "release_submit_attempts": 1,
+      "scientific_phases": {
+        "initial_hcsn_fit_features": {
+          "wall_seconds": 12.141454695999983,
+          "cpu_seconds": 12.055248437000001
+        },
+        "reservoir_fit_features": {
+          "wall_seconds": 0.005854456000179198,
+          "cpu_seconds": 0.000633985999998643
+        },
+        "hcsn_frozen_ce_newton_optimization": {
+          "wall_seconds": 0.015560747000108677,
+          "cpu_seconds": 0.007191459999999594
+        },
+        "matched_tanh_reservoir_ce_newton_optimization": {
+          "wall_seconds": 0.006218168000032165,
+          "cpu_seconds": 0.006201003999999344
+        },
+        "hcsn_frozen_ridge_optimization": {
+          "wall_seconds": 0.013132230000110212,
+          "cpu_seconds": 0.0013652569999997866
+        },
+        "joint_optimization": {
+          "wall_seconds": 96.61636595300001,
+          "cpu_seconds": 95.793323196
+        },
+        "initial_hcsn_development_features": {
+          "wall_seconds": 24.24465816599991,
+          "cpu_seconds": 24.01768871600001
+        },
+        "joint_fit_evaluation_features": {
+          "wall_seconds": 12.159629052000128,
+          "cpu_seconds": 12.049527060999992
+        },
+        "joint_development_features": {
+          "wall_seconds": 23.802495220000083,
+          "cpu_seconds": 23.601169117000012
+        },
+        "reservoir_development_features": {
+          "wall_seconds": 0.0005370720000428264,
+          "cpu_seconds": 0.0005379880000191406
+        }
+      },
+      "work_counts": {
+        "initial_fit_forward": {
+          "attempted_rows": 128,
+          "timesteps": 1024,
+          "cells": 3,
+          "scalar_inverse_calls": 22089,
+          "population_linear_solves": 3072,
+          "controller_iterations": 7363,
+          "maximum_mass_error": 7.771561172376096e-16,
+          "maximum_controller_residual": 4.9960036108132044e-15,
+          "maximum_population_residual": 2.220446049250313e-16,
+          "completed_rows": 128
+        },
+        "joint_forward": {
+          "timesteps": 7680,
+          "cells": 3,
+          "scalar_inverse_calls": 166014,
+          "population_linear_solves": 23040,
+          "controller_iterations": 55338,
+          "maximum_mass_error": 7.771561172376096e-16,
+          "maximum_controller_residual": 4.9960036108132044e-15,
+          "maximum_population_residual": 2.220446049250313e-16
+        },
+        "joint_reverse": {
+          "population_adjoint_solves": 23040,
+          "controller_adjoint_solves": 7680,
+          "maximum_population_adjoint_residual": 7.105427357601002e-15,
+          "maximum_controller_adjoint_residual": 2.498001805406602e-16,
+          "maximum_controller_condition_inf": 1.0625760191987248
+        },
+        "initial_dev_forward": {
+          "attempted_rows": 256,
+          "timesteps": 2048,
+          "cells": 3,
+          "scalar_inverse_calls": 44115,
+          "population_linear_solves": 6144,
+          "controller_iterations": 14705,
+          "maximum_mass_error": 7.771561172376096e-16,
+          "maximum_controller_residual": 4.9960036108132044e-15,
+          "maximum_population_residual": 2.220446049250313e-16,
+          "completed_rows": 256
+        },
+        "joint_fit_evaluation_forward": {
+          "attempted_rows": 128,
+          "timesteps": 1024,
+          "cells": 3,
+          "scalar_inverse_calls": 22287,
+          "population_linear_solves": 3072,
+          "controller_iterations": 7429,
+          "maximum_mass_error": 8.881784197001252e-16,
+          "maximum_controller_residual": 4.9960036108132044e-15,
+          "maximum_population_residual": 2.220446049250313e-16,
+          "completed_rows": 128
+        },
+        "joint_dev_forward": {
+          "attempted_rows": 256,
+          "timesteps": 2048,
+          "cells": 3,
+          "scalar_inverse_calls": 44523,
+          "population_linear_solves": 6144,
+          "controller_iterations": 14841,
+          "maximum_mass_error": 6.661338147750939e-16,
+          "maximum_controller_residual": 4.9960036108132044e-15,
+          "maximum_population_residual": 2.220446049250313e-16,
+          "completed_rows": 256
+        }
+      },
+      "physics_replay": {
+        "report_path": "tools/hcsn/fixed_upper_pilot_20261222/results/PHYSICS_REPLAY.json",
+        "report_sha256": "9f7b4bf31923e3661652e0684b78b8dbd00eebdd0e77079a0f7719cb4139120a",
+        "status": "passed",
+        "maximum_scaled_error": 5.066429633024863e-15,
+        "scope": [
+          "independent CE/logit and gradient aggregation on retained checkpoints",
+          "reuses the qualified frozen physics/VJP implementation, not an independent PDE solver",
+          "replays two saved minibatches per seed and fixed endpoint feature rows",
+          "no optimizer, hyperparameter selection, new training endpoint, or test data",
+          "host timing is verification overhead, not a new training-speed measurement"
+        ]
+      }
+    },
+    {
+      "seed": 29,
+      "request_id": "hcsn-c0011f66-fixedh-pilot-20261222-s29-v1",
+      "account": "sunfo",
+      "source": "seed_29.py",
+      "source_sha256": "6950320fce01c03ee0b43cfc86e28f6c0cbea887f43ada0c2972be5196dc2a6b",
+      "source_bytes": 83203,
+      "artifact": "SEED_29.zip",
+      "state": "collected_released_verified_in_canonical_repo",
+      "operations": [
+        {
+          "operation": "plan",
+          "host": "rog",
+          "job_id": "1a2a0c7b828-d253-e9ad",
+          "idempotency_key": "hcsn-c0011f66-fixedh-plan-s29-20261222-v1",
+          "created_unix_ms": 1797993773096,
+          "process_state": "failed",
+          "process_exit_code": 1,
+          "summary": {
+            "request_id": "hcsn-c0011f66-fixedh-pilot-20261222-s29-v1",
+            "action": "plan",
+            "account": "tomas",
+            "exit_code": 2,
+            "elapsed_seconds": 12.21999258804135,
+            "router_state": null,
+            "outcome": null,
+            "release_phase": null,
+            "release_blocker": null,
+            "outputs": {},
+            "stdout_bytes": 789,
+            "stdout_sha256": "644e8e676d353ae2f92b2e8043aa424deaaf1b1b91d2a9554bb34071a9cf0ae0",
+            "stderr_bytes": 0,
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "automatic_retry": false,
+            "raw_response_retained_at": "/home/qian-qi/work/hcsn-c0011f66-fixedh-pilot-20261222-v1/receipts/hcsn-c0011f66-fixedh-pilot-20261222-s29-v1-plan",
+            "unknown_result": true
+          }
+        },
+        {
+          "operation": "native_inspect",
+          "host": "rog",
+          "job_id": "1a2a0ca0dcf-d253-e9f6",
+          "summary": {
+            "operation": "native-inspect-s29-v1",
+            "request_id": "hcsn-c0011f66-fixedh-pilot-20261222-s29-v1",
+            "exit_code": 2,
+            "elapsed_seconds": 0.10224531195126474,
+            "router_state": null,
+            "error": {
+              "code": "REQUEST_NOT_FOUND",
+              "details": {}
+            },
+            "effect_statuses": {},
+            "provider": null,
+            "account": null,
+            "adapter_job_id": null,
+            "lease_until": null,
+            "raw_stdout_sha256": "264af0fb324c85e3521b5cbd7c150deab501567db7a3393d982fbba0809cd0fd",
+            "raw_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        {
+          "operation": "native_plan",
+          "account": "sunfo",
+          "host": "rog",
+          "job_id": "1a2a0d07578-d253-eab7",
+          "idempotency_key": "hcsn-c0011f66-fixedh-native-plan-s29-sunfo-20261222-v1",
+          "created_unix_ms": 1797994345848,
+          "summary": {
+            "request_id": "hcsn-c0011f66-fixedh-pilot-20261222-s29-v1",
+            "seed": 29,
+            "operation": "plan",
+            "exit_code": 0,
+            "elapsed_seconds": 11.876763974083588,
+            "router_state": "PLANNED",
+            "provider": "colab",
+            "account": "sunfo",
+            "error": null,
+            "outcome": null,
+            "adapter_job_id": null,
+            "effect_statuses": {},
+            "receipt_fields": {},
+            "allocation": {
+              "key": null,
+              "phase": null,
+              "owned_runtime": null,
+              "runtime_submit_attempts": null
+            },
+            "allocation_endpoint_present": false,
+            "release": {
+              "key": null,
+              "phase": null,
+              "owned_runtime": null,
+              "runtime_submit_attempts": null
+            },
+            "release_blocker": null,
+            "outputs": {},
+            "stdout_bytes": 2296,
+            "stdout_sha256": "d1cadb72033e243a10e677b10ec166cd97968fed86a9f44fa549ac97c5d75472",
+            "stderr_bytes": 0,
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "raw_response_retained_at": "/home/qian-qi/work/hcsn-c0011f66-fixedh-pilot-20261222-v1/receipts/hcsn-c0011f66-fixedh-pilot-20261222-s29-v1-native-plan-sunfo1",
+            "automatic_retry": false
+          },
+          "previous_allocation_released": true
+        },
+        {
+          "operation": "native_execute",
+          "host": "rog",
+          "job_id": "1a2a0d18386-d253-ead3",
+          "idempotency_key": "hcsn-c0011f66-fixedh-native-execute-s29-20261222-v1",
+          "created_unix_ms": 1797994414982,
+          "summary": {
+            "request_id": "hcsn-c0011f66-fixedh-pilot-20261222-s29-v1",
+            "seed": 29,
+            "operation": "execute",
+            "exit_code": 0,
+            "elapsed_seconds": 244.3384410208091,
+            "router_state": "REMOTE_TERMINAL",
+            "provider": "colab",
+            "account": "sunfo",
+            "error": null,
+            "outcome": {
+              "accelerator_execution_verification": "requires_task_specific_artifact",
+              "accelerator_requested": "cpu",
+              "compute_succeeded": true,
+              "provider_terminal_state": "succeeded"
+            },
+            "adapter_job_id": "ac60508d-679a-40b6-9816-3f1161a3ec9a",
+            "effect_statuses": {
+              "allocate": "confirmed",
+              "bind": "confirmed",
+              "run": "confirmed",
+              "submit_local": "confirmed"
+            },
+            "receipt_fields": {
+              "allocate": [
+                "actual_spec",
+                "endpoint",
+                "kernel_submit_attempts",
+                "key",
+                "owned_kernel",
+                "owned_runtime",
+                "phase",
+                "resource_contract",
+                "runtime_submit_attempts",
+                "updated_at"
+              ],
+              "bind": [
+                "actual_spec",
+                "bound_resource_contract_sha256",
+                "endpoint",
+                "kernel_id",
+                "kernel_submit_attempts",
+                "key",
+                "owned_kernel",
+                "owned_runtime",
+                "phase",
+                "profile_hash",
+                "resource_contract",
+                "runtime_submit_attempts",
+                "updated_at"
+              ],
+              "observation": [
+                "cloud_execution_stopped",
+                "code_sha256",
+                "endpoint",
+                "error_code",
+                "job_id",
+                "kernel_id",
+                "local_only_cancel",
+                "payload_sha256",
+                "private_inputs",
+                "remote_dir",
+                "resource_contract",
+                "session_id",
+                "state",
+                "submit_attempts",
+                "updated_at"
+              ],
+              "run": [
+                "cloud_execution_stopped",
+                "code_sha256",
+                "endpoint",
+                "error_code",
+                "job_id",
+                "kernel_id",
+                "local_only_cancel",
+                "payload_sha256",
+                "private_inputs",
+                "remote_dir",
+                "resource_contract",
+                "session_id",
+                "state",
+                "submit_attempts",
+                "updated_at"
+              ],
+              "submit_local": [
+                "cloud_execution_stopped",
+                "code_sha256",
+                "endpoint",
+                "error_code",
+                "job_id",
+                "kernel_id",
+                "local_only_cancel",
+                "payload_sha256",
+                "private_inputs",
+                "remote_dir",
+                "resource_contract",
+                "session_id",
+                "state",
+                "submit_attempts",
+                "updated_at"
+              ]
+            },
+            "allocation": {
+              "key": "hc-503845d65a7e3c951d17eb951aaf1edbd68bf6b7",
+              "phase": "runtime_ready",
+              "owned_runtime": true,
+              "runtime_submit_attempts": 1
+            },
+            "allocation_endpoint_present": true,
+            "release": {
+              "key": null,
+              "phase": null,
+              "owned_runtime": null,
+              "runtime_submit_attempts": null
+            },
+            "release_blocker": null,
+            "outputs": {},
+            "stdout_bytes": 8332,
+            "stdout_sha256": "04e01d683890107494a214e14ebabe7060fd2ef555160a6ee4e3100ac6260b71",
+            "stderr_bytes": 0,
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "raw_response_retained_at": "/home/qian-qi/work/hcsn-c0011f66-fixedh-pilot-20261222-v1/receipts/hcsn-c0011f66-fixedh-pilot-20261222-s29-v1-native-execute-1",
+            "automatic_retry": false
+          }
+        },
+        {
+          "operation": "native_collect",
+          "host": "rog",
+          "job_id": "1a2a0d6f230-d253-eb53",
+          "idempotency_key": "hcsn-c0011f66-fixedh-native-collect-s29-20261222-v1",
+          "created_unix_ms": 1797994770992,
+          "summary": {
+            "request_id": "hcsn-c0011f66-fixedh-pilot-20261222-s29-v1",
+            "seed": 29,
+            "operation": "collect",
+            "exit_code": 0,
+            "elapsed_seconds": 13.583586204098538,
+            "router_state": "COLLECTED",
+            "provider": "colab",
+            "account": "sunfo",
+            "error": null,
+            "outcome": {
+              "accelerator_execution_verification": "requires_task_specific_artifact",
+              "accelerator_requested": "cpu",
+              "compute_succeeded": true,
+              "provider_terminal_state": "succeeded"
+            },
+            "adapter_job_id": "ac60508d-679a-40b6-9816-3f1161a3ec9a",
+            "effect_statuses": {
+              "allocate": "confirmed",
+              "bind": "confirmed",
+              "release": "confirmed",
+              "run": "confirmed",
+              "submit_local": "confirmed"
+            },
+            "receipt_fields": {
+              "allocate": [
+                "actual_spec",
+                "endpoint",
+                "kernel_submit_attempts",
+                "key",
+                "owned_kernel",
+                "owned_runtime",
+                "phase",
+                "resource_contract",
+                "runtime_submit_attempts",
+                "updated_at"
+              ],
+              "bind": [
+                "actual_spec",
+                "bound_resource_contract_sha256",
+                "endpoint",
+                "kernel_id",
+                "kernel_submit_attempts",
+                "key",
+                "owned_kernel",
+                "owned_runtime",
+                "phase",
+                "profile_hash",
+                "resource_contract",
+                "runtime_submit_attempts",
+                "updated_at"
+              ],
+              "observation": [
+                "cloud_execution_stopped",
+                "code_sha256",
+                "endpoint",
+                "error_code",
+                "job_id",
+                "kernel_id",
+                "local_only_cancel",
+                "payload_sha256",
+                "private_inputs",
+                "remote_dir",
+                "resource_contract",
+                "session_id",
+                "state",
+                "submit_attempts",
+                "updated_at"
+              ],
+              "release": [
+                "actual_spec",
+                "bound_resource_contract_sha256",
+                "endpoint",
+                "kernel_id",
+                "kernel_submit_attempts",
+                "key",
+                "owned_kernel",
+                "owned_runtime",
+                "phase",
+                "profile_hash",
+                "release_submit_attempts",
+                "resource_contract",
+                "runtime_submit_attempts",
+                "updated_at"
+              ],
+              "run": [
+                "cloud_execution_stopped",
+                "code_sha256",
+                "endpoint",
+                "error_code",
+                "job_id",
+                "kernel_id",
+                "local_only_cancel",
+                "payload_sha256",
+                "private_inputs",
+                "remote_dir",
+                "resource_contract",
+                "session_id",
+                "state",
+                "submit_attempts",
+                "updated_at"
+              ],
+              "submit_local": [
+                "cloud_execution_stopped",
+                "code_sha256",
+                "endpoint",
+                "error_code",
+                "job_id",
+                "kernel_id",
+                "local_only_cancel",
+                "payload_sha256",
+                "private_inputs",
+                "remote_dir",
+                "resource_contract",
+                "session_id",
+                "state",
+                "submit_attempts",
+                "updated_at"
+              ]
+            },
+            "allocation": {
+              "key": "hc-503845d65a7e3c951d17eb951aaf1edbd68bf6b7",
+              "phase": "runtime_ready",
+              "owned_runtime": true,
+              "runtime_submit_attempts": 1
+            },
+            "allocation_endpoint_present": true,
+            "release": {
+              "key": "hc-503845d65a7e3c951d17eb951aaf1edbd68bf6b7",
+              "phase": "released",
+              "owned_runtime": true,
+              "runtime_submit_attempts": 1
+            },
+            "release_blocker": null,
+            "outputs": {
+              "directory": "/home/qian-qi/.local/state/hepta-compute/jobs/503845d65a7e3c951d17eb951aaf1edbd68bf6b710e3f45a3cbef1e337f49277/outputs",
+              "files": [
+                {
+                  "bytes": 478530,
+                  "name": "SEED_29.zip",
+                  "path": "/home/qian-qi/.local/state/hepta-compute/jobs/503845d65a7e3c951d17eb951aaf1edbd68bf6b710e3f45a3cbef1e337f49277/outputs/artifacts/SEED_29.zip",
+                  "sha256": "244b2f84f8ffcd7fb0c0dea10d09f598516a410571ffefb9d23cde4ff9a47e99"
+                }
+              ],
+              "logs": {
+                "stderr": {
+                  "bytes": 0,
+                  "complete": true,
+                  "path": "/home/qian-qi/.local/state/hepta-compute/jobs/503845d65a7e3c951d17eb951aaf1edbd68bf6b710e3f45a3cbef1e337f49277/outputs/logs/stderr.log",
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                },
+                "stdout": {
+                  "bytes": 376,
+                  "complete": true,
+                  "path": "/home/qian-qi/.local/state/hepta-compute/jobs/503845d65a7e3c951d17eb951aaf1edbd68bf6b710e3f45a3cbef1e337f49277/outputs/logs/stdout.log",
+                  "sha256": "03baece0720373b4f115e5e598dd567bd27f35449f8225241dc32fc07e18a29e"
+                }
+              },
+              "missing_expected_artifacts": []
+            },
+            "stdout_bytes": 10712,
+            "stdout_sha256": "029de4fa42b15b5b0cca01ad2e97ab48875a6e2b9634fc73c08750e44355ca78",
+            "stderr_bytes": 0,
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "raw_response_retained_at": "/home/qian-qi/work/hcsn-c0011f66-fixedh-pilot-20261222-v1/receipts/hcsn-c0011f66-fixedh-pilot-20261222-s29-v1-native-collect-1",
+            "automatic_retry": false
+          },
+          "process_state": "succeeded",
+          "process_exit_code": 0
+        }
+      ],
+      "scientific_submit_attempts": 1,
+      "local_artifact": {
+        "path": "tools/hcsn/fixed_upper_pilot_20261222/results/SEED_29.zip",
+        "bytes": 478530,
+        "sha256": "244b2f84f8ffcd7fb0c0dea10d09f598516a410571ffefb9d23cde4ff9a47e99",
+        "canonical_host": "rog"
+      },
+      "resource_released": true,
+      "plan_rejection": {
+        "error": {
+          "code": "NO_READY_ACCOUNT",
+          "details": {
+            "evaluation": {
+              "automatic_account_rotation": false,
+              "candidates": [
+                {
+                  "account": "tomas",
+                  "account_identity_sha256": "b79925d6457bbc4938c59afd736e8dd44b42955006f4dfa8a974f974f2f45cc0",
+                  "active_runtime_count": 1,
+                  "allocation_blockers": [],
+                  "authenticated": true,
+                  "blockers": [
+                    "EXISTING_RUNTIME_REQUIRES_EXPLICIT_BINDING"
+                  ],
+                  "completed_at": "2026-12-23T02:43:05.584806+00:00",
+                  "observed_at": "2026-12-23T02:42:53.473691+00:00",
+                  "profile_binding_ready": true,
+                  "provider": "colab",
+                  "ready": false,
+                  "resource": {
+                    "accelerator": "cpu",
+                    "eligibility_evidence": "public_runtime_specs_eligible_true",
+                    "eligible": true
+                  }
+                }
+              ],
+              "elapsed_seconds": 12.112,
+              "observed_at": "2026-12-23T02:43:05.585015+00:00",
+              "quota_is_allocation_guarantee": false,
+              "schema": "hepta-compute-evaluation-v1"
+            }
+          }
+        },
+        "ok": false
+      },
+      "dispatch_classification": "Explicit planning rejection before task allocation or scientific submission; existing unrelated runtime was not bound or cancelled.",
+      "initial_account": "tomas",
+      "native_execute_invocations": 1,
+      "actual_spec": {
+        "accelerator": "NONE",
+        "shape": "STANDARD",
+        "variant": "DEFAULT"
+      },
+      "intent_source_sha256": "6950320fce01c03ee0b43cfc86e28f6c0cbea887f43ada0c2972be5196dc2a6b",
+      "remote_artifact": {
+        "bytes": 478530,
+        "name": "SEED_29.zip",
+        "path": "/home/qian-qi/.local/state/hepta-compute/jobs/503845d65a7e3c951d17eb951aaf1edbd68bf6b710e3f45a3cbef1e337f49277/outputs/artifacts/SEED_29.zip",
+        "sha256": "244b2f84f8ffcd7fb0c0dea10d09f598516a410571ffefb9d23cde4ff9a47e99"
+      },
+      "scientific_timing": {
+        "wall_seconds": 167.77223916399998,
+        "cpu_seconds": 166.554679542
+      },
+      "scientific_status": "completed",
+      "remote_archive_copy": "/home/qian-qi/work/hcsn-c0011f66-fixedh-pilot-20261222-v1/collected/SEED_29.zip",
+      "independent_audit": {
+        "report_path": "tools/hcsn/fixed_upper_pilot_20261222/results/AUDIT_FIVE_SEEDS_FINAL_ROG.json",
+        "report_sha256": "638b383c071812c8e97b30bdb934251e10ec989def449c2e1f61c176bdbeade2",
+        "checks_passed": 2119,
+        "errors": 0,
+        "scope": {
+          "fitting_performed": false,
+          "physics_replayed": false,
+          "bp_replayed": false,
+          "feature_authenticity": "conditional on retained features; source identities are evidence, not execution attestation",
+          "adam_gradients": "saved gradients replayed; gradient equations not recomputed",
+          "armijo": "independent objective plus recorded exact decision; roundoff-ambiguous trials listed",
+          "endpoint_lock": "recorded contract assertion; the boolean is not independent proof of execution order",
+          "failure_logs": "truncated logs cannot reproduce full original log SHA256"
+        }
+      },
+      "allocation_submit_attempts": 1,
+      "release_submit_attempts": 1,
+      "environment": {
+        "python": "3.13.18",
+        "numpy": "2.4.6",
+        "scipy": "1.16.3",
+        "mpmath": "1.3.0",
+        "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+        "blas_thread_environment": {
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "MKL_NUM_THREADS": "1"
+        }
+      },
+      "scientific_phases": {
+        "initial_hcsn_fit_features": {
+          "wall_seconds": 12.099334567000028,
+          "cpu_seconds": 11.983219905
+        },
+        "reservoir_fit_features": {
+          "wall_seconds": 0.004735465000067052,
+          "cpu_seconds": 0.0005131580000004021
+        },
+        "hcsn_frozen_ce_newton_optimization": {
+          "wall_seconds": 0.012134841000033703,
+          "cpu_seconds": 0.006367065999999255
+        },
+        "matched_tanh_reservoir_ce_newton_optimization": {
+          "wall_seconds": 0.006056565999983832,
+          "cpu_seconds": 0.006055414000000425
+        },
+        "hcsn_frozen_ridge_optimization": {
+          "wall_seconds": 0.010779045999925074,
+          "cpu_seconds": 0.0008636109999997643
+        },
+        "joint_optimization": {
+          "wall_seconds": 96.15076097899998,
+          "cpu_seconds": 95.447447529
+        },
+        "initial_hcsn_development_features": {
+          "wall_seconds": 24.18197047800004,
+          "cpu_seconds": 24.018352101000005
+        },
+        "joint_fit_evaluation_features": {
+          "wall_seconds": 12.06853506199991,
+          "cpu_seconds": 11.989791674999992
+        },
+        "joint_development_features": {
+          "wall_seconds": 23.217767119999962,
+          "cpu_seconds": 23.086511515000012
+        },
+        "reservoir_development_features": {
+          "wall_seconds": 0.0005428769999298311,
+          "cpu_seconds": 0.0005433009999933347
+        }
+      },
+      "work_counts": {
+        "initial_fit_forward": {
+          "attempted_rows": 128,
+          "timesteps": 1024,
+          "cells": 3,
+          "scalar_inverse_calls": 23454,
+          "population_linear_solves": 3072,
+          "controller_iterations": 7818,
+          "maximum_mass_error": 6.661338147750939e-16,
+          "maximum_controller_residual": 4.9960036108132044e-15,
+          "maximum_population_residual": 2.220446049250313e-16,
+          "completed_rows": 128
+        },
+        "joint_forward": {
+          "timesteps": 7680,
+          "cells": 3,
+          "scalar_inverse_calls": 174534,
+          "population_linear_solves": 23040,
+          "controller_iterations": 58178,
+          "maximum_mass_error": 7.771561172376096e-16,
+          "maximum_controller_residual": 4.9960036108132044e-15,
+          "maximum_population_residual": 2.220446049250313e-16
+        },
+        "joint_reverse": {
+          "population_adjoint_solves": 23040,
+          "controller_adjoint_solves": 7680,
+          "maximum_population_adjoint_residual": 3.552713678800501e-15,
+          "maximum_controller_adjoint_residual": 2.498001805406602e-16,
+          "maximum_controller_condition_inf": 1.0581540306261972
+        },
+        "initial_dev_forward": {
+          "attempted_rows": 256,
+          "timesteps": 2048,
+          "cells": 3,
+          "scalar_inverse_calls": 46887,
+          "population_linear_solves": 6144,
+          "controller_iterations": 15629,
+          "maximum_mass_error": 6.661338147750939e-16,
+          "maximum_controller_residual": 4.9960036108132044e-15,
+          "maximum_population_residual": 2.220446049250313e-16,
+          "completed_rows": 256
+        },
+        "joint_fit_evaluation_forward": {
+          "attempted_rows": 128,
+          "timesteps": 1024,
+          "cells": 3,
+          "scalar_inverse_calls": 23229,
+          "population_linear_solves": 3072,
+          "controller_iterations": 7743,
+          "maximum_mass_error": 7.771561172376096e-16,
+          "maximum_controller_residual": 4.9960036108132044e-15,
+          "maximum_population_residual": 2.220446049250313e-16,
+          "completed_rows": 128
+        },
+        "joint_dev_forward": {
+          "attempted_rows": 256,
+          "timesteps": 2048,
+          "cells": 3,
+          "scalar_inverse_calls": 46521,
+          "population_linear_solves": 6144,
+          "controller_iterations": 15507,
+          "maximum_mass_error": 7.771561172376096e-16,
+          "maximum_controller_residual": 4.9960036108132044e-15,
+          "maximum_population_residual": 2.220446049250313e-16,
+          "completed_rows": 256
+        }
+      },
+      "physics_replay": {
+        "report_path": "tools/hcsn/fixed_upper_pilot_20261222/results/PHYSICS_REPLAY.json",
+        "report_sha256": "9f7b4bf31923e3661652e0684b78b8dbd00eebdd0e77079a0f7719cb4139120a",
+        "status": "passed",
+        "maximum_scaled_error": 1.6860574725916622e-15,
+        "scope": [
+          "independent CE/logit and gradient aggregation on retained checkpoints",
+          "reuses the qualified frozen physics/VJP implementation, not an independent PDE solver",
+          "replays two saved minibatches per seed and fixed endpoint feature rows",
+          "no optimizer, hyperparameter selection, new training endpoint, or test data",
+          "host timing is verification overhead, not a new training-speed measurement"
+        ]
+      }
+    },
+    {
+      "seed": 47,
+      "request_id": "hcsn-c0011f66-fixedh-pilot-20261222-s47-v1",
+      "account": "sunfo",
+      "source": "seed_47.py",
+      "source_sha256": "77c6e684e0e9c47721d99450588f5ff6ce41a4912e6a5ab4d73c306dee0a18ee",
+      "source_bytes": 83203,
+      "artifact": "SEED_47.zip",
+      "state": "collected_released_verified_in_canonical_repo",
+      "operations": [
+        {
+          "operation": "native_plan",
+          "host": "rog",
+          "job_id": "1a2a0d85845-d253-eb72",
+          "idempotency_key": "hcsn-c0011f66-fixedh-native-plan-s47-20261222-v1",
+          "created_unix_ms": 1797994862661,
+          "previous_allocation_released": true,
+          "summary": {
+            "request_id": "hcsn-c0011f66-fixedh-pilot-20261222-s47-v1",
+            "seed": 47,
+            "operation": "plan",
+            "exit_code": 0,
+            "elapsed_seconds": 12.65361018315889,
+            "router_state": "PLANNED",
+            "provider": "colab",
+            "account": "sunfo",
+            "error": null,
+            "outcome": null,
+            "adapter_job_id": null,
+            "effect_statuses": {},
+            "receipt_fields": {},
+            "allocation": {
+              "key": null,
+              "phase": null,
+              "owned_runtime": null,
+              "runtime_submit_attempts": null
+            },
+            "allocation_endpoint_present": false,
+            "release": {
+              "key": null,
+              "phase": null,
+              "owned_runtime": null,
+              "runtime_submit_attempts": null
+            },
+            "release_blocker": null,
+            "outputs": {},
+            "stdout_bytes": 2296,
+            "stdout_sha256": "2c9a2c8f8c87f857aa434a916105c2805463292872aaa3fd84ef4877165b51d8",
+            "stderr_bytes": 0,
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "raw_response_retained_at": "/home/qian-qi/work/hcsn-c0011f66-fixedh-pilot-20261222-v1/receipts/hcsn-c0011f66-fixedh-pilot-20261222-s47-v1-native-plan-1",
+            "automatic_retry": false
+          }
+        },
+        {
+          "operation": "native_execute",
+          "host": "rog",
+          "job_id": "1a2a0d911ba-d253-eb88",
+          "idempotency_key": "hcsn-c0011f66-fixedh-native-execute-s47-20261222-v1",
+          "created_unix_ms": 1797994910138,
+          "summary": {
+            "request_id": "hcsn-c0011f66-fixedh-pilot-20261222-s47-v1",
+            "seed": 47,
+            "operation": "execute",
+            "exit_code": 0,
+            "elapsed_seconds": 217.84726546495222,
+            "router_state": "REMOTE_TERMINAL",
+            "provider": "colab",
+            "account": "sunfo",
+            "error": null,
+            "outcome": {
+              "accelerator_execution_verification": "requires_task_specific_artifact",
+              "accelerator_requested": "cpu",
+              "compute_succeeded": true,
+              "provider_terminal_state": "succeeded"
+            },
+            "adapter_job_id": "1a41f043-88f6-449b-8634-d8badd886b8f",
+            "effect_statuses": {
+              "allocate": "confirmed",
+              "bind": "confirmed",
+              "run": "confirmed",
+              "submit_local": "confirmed"
+            },
+            "receipt_fields": {
+              "allocate": [
+                "actual_spec",
+                "endpoint",
+                "kernel_submit_attempts",
+                "key",
+                "owned_kernel",
+                "owned_runtime",
+                "phase",
+                "resource_contract",
+                "runtime_submit_attempts",
+                "updated_at"
+              ],
+              "bind": [
+                "actual_spec",
+                "bound_resource_contract_sha256",
+                "endpoint",
+                "kernel_id",
+                "kernel_submit_attempts",
+                "key",
+                "owned_kernel",
+                "owned_runtime",
+                "phase",
+                "profile_hash",
+                "resource_contract",
+                "runtime_submit_attempts",
+                "updated_at"
+              ],
+              "observation": [
+                "cloud_execution_stopped",
+                "code_sha256",
+                "endpoint",
+                "error_code",
+                "job_id",
+                "kernel_id",
+                "local_only_cancel",
+                "payload_sha256",
+                "private_inputs",
+                "remote_dir",
+                "resource_contract",
+                "session_id",
+                "state",
+                "submit_attempts",
+                "updated_at"
+              ],
+              "run": [
+                "cloud_execution_stopped",
+                "code_sha256",
+                "endpoint",
+                "error_code",
+                "job_id",
+                "kernel_id",
+                "local_only_cancel",
+                "payload_sha256",
+                "private_inputs",
+                "remote_dir",
+                "resource_contract",
+                "session_id",
+                "state",
+                "submit_attempts",
+                "updated_at"
+              ],
+              "submit_local": [
+                "cloud_execution_stopped",
+                "code_sha256",
+                "endpoint",
+                "error_code",
+                "job_id",
+                "kernel_id",
+                "local_only_cancel",
+                "payload_sha256",
+                "private_inputs",
+                "remote_dir",
+                "resource_contract",
+                "session_id",
+                "state",
+                "submit_attempts",
+                "updated_at"
+              ]
+            },
+            "allocation": {
+              "key": "hc-37ee64c43871d5ee9f9bbe28c84e74664f6a5e0f",
+              "phase": "runtime_ready",
+              "owned_runtime": true,
+              "runtime_submit_attempts": 1
+            },
+            "allocation_endpoint_present": true,
+            "release": {
+              "key": null,
+              "phase": null,
+              "owned_runtime": null,
+              "runtime_submit_attempts": null
+            },
+            "release_blocker": null,
+            "outputs": {},
+            "stdout_bytes": 8331,
+            "stdout_sha256": "b27f890e6feffaa533ab78b1a711a63c9c60adcd8f70e495ce12d3ce0753e5a8",
+            "stderr_bytes": 0,
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "raw_response_retained_at": "/home/qian-qi/work/hcsn-c0011f66-fixedh-pilot-20261222-v1/receipts/hcsn-c0011f66-fixedh-pilot-20261222-s47-v1-native-execute-1",
+            "automatic_retry": false
+          }
+        },
+        {
+          "operation": "native_collect",
+          "host": "rog",
+          "job_id": "1a2a0de9881-d253-ec70",
+          "idempotency_key": "hcsn-c0011f66-fixedh-native-collect-s47-20261222-v1",
+          "created_unix_ms": 1797995272321,
+          "summary": {
+            "request_id": "hcsn-c0011f66-fixedh-pilot-20261222-s47-v1",
+            "seed": 47,
+            "operation": "collect",
+            "exit_code": 0,
+            "elapsed_seconds": 12.309245489072055,
+            "router_state": "COLLECTED",
+            "provider": "colab",
+            "account": "sunfo",
+            "error": null,
+            "outcome": {
+              "accelerator_execution_verification": "requires_task_specific_artifact",
+              "accelerator_requested": "cpu",
+              "compute_succeeded": true,
+              "provider_terminal_state": "succeeded"
+            },
+            "adapter_job_id": "1a41f043-88f6-449b-8634-d8badd886b8f",
+            "effect_statuses": {
+              "allocate": "confirmed",
+              "bind": "confirmed",
+              "release": "confirmed",
+              "run": "confirmed",
+              "submit_local": "confirmed"
+            },
+            "receipt_fields": {
+              "allocate": [
+                "actual_spec",
+                "endpoint",
+                "kernel_submit_attempts",
+                "key",
+                "owned_kernel",
+                "owned_runtime",
+                "phase",
+                "resource_contract",
+                "runtime_submit_attempts",
+                "updated_at"
+              ],
+              "bind": [
+                "actual_spec",
+                "bound_resource_contract_sha256",
+                "endpoint",
+                "kernel_id",
+                "kernel_submit_attempts",
+                "key",
+                "owned_kernel",
+                "owned_runtime",
+                "phase",
+                "profile_hash",
+                "resource_contract",
+                "runtime_submit_attempts",
+                "updated_at"
+              ],
+              "observation": [
+                "cloud_execution_stopped",
+                "code_sha256",
+                "endpoint",
+                "error_code",
+                "job_id",
+                "kernel_id",
+                "local_only_cancel",
+                "payload_sha256",
+                "private_inputs",
+                "remote_dir",
+                "resource_contract",
+                "session_id",
+                "state",
+                "submit_attempts",
+                "updated_at"
+              ],
+              "release": [
+                "actual_spec",
+                "bound_resource_contract_sha256",
+                "endpoint",
+                "kernel_id",
+                "kernel_submit_attempts",
+                "key",
+                "owned_kernel",
+                "owned_runtime",
+                "phase",
+                "profile_hash",
+                "release_submit_attempts",
+                "resource_contract",
+                "runtime_submit_attempts",
+                "updated_at"
+              ],
+              "run": [
+                "cloud_execution_stopped",
+                "code_sha256",
+                "endpoint",
+                "error_code",
+                "job_id",
+                "kernel_id",
+                "local_only_cancel",
+                "payload_sha256",
+                "private_inputs",
+                "remote_dir",
+                "resource_contract",
+                "session_id",
+                "state",
+                "submit_attempts",
+                "updated_at"
+              ],
+              "submit_local": [
+                "cloud_execution_stopped",
+                "code_sha256",
+                "endpoint",
+                "error_code",
+                "job_id",
+                "kernel_id",
+                "local_only_cancel",
+                "payload_sha256",
+                "private_inputs",
+                "remote_dir",
+                "resource_contract",
+                "session_id",
+                "state",
+                "submit_attempts",
+                "updated_at"
+              ]
+            },
+            "allocation": {
+              "key": "hc-37ee64c43871d5ee9f9bbe28c84e74664f6a5e0f",
+              "phase": "runtime_ready",
+              "owned_runtime": true,
+              "runtime_submit_attempts": 1
+            },
+            "allocation_endpoint_present": true,
+            "release": {
+              "key": "hc-37ee64c43871d5ee9f9bbe28c84e74664f6a5e0f",
+              "phase": "released",
+              "owned_runtime": true,
+              "runtime_submit_attempts": 1
+            },
+            "release_blocker": null,
+            "outputs": {
+              "directory": "/home/qian-qi/.local/state/hepta-compute/jobs/37ee64c43871d5ee9f9bbe28c84e74664f6a5e0f18e997d241be733f490bb52e/outputs",
+              "files": [
+                {
+                  "bytes": 473104,
+                  "name": "SEED_47.zip",
+                  "path": "/home/qian-qi/.local/state/hepta-compute/jobs/37ee64c43871d5ee9f9bbe28c84e74664f6a5e0f18e997d241be733f490bb52e/outputs/artifacts/SEED_47.zip",
+                  "sha256": "6e05f666a9b380548c0e4da049a3c518c9aa9caed8a5b3cff4c0a0afdd58b229"
+                }
+              ],
+              "logs": {
+                "stderr": {
+                  "bytes": 0,
+                  "complete": true,
+                  "path": "/home/qian-qi/.local/state/hepta-compute/jobs/37ee64c43871d5ee9f9bbe28c84e74664f6a5e0f18e997d241be733f490bb52e/outputs/logs/stderr.log",
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                },
+                "stdout": {
+                  "bytes": 376,
+                  "complete": true,
+                  "path": "/home/qian-qi/.local/state/hepta-compute/jobs/37ee64c43871d5ee9f9bbe28c84e74664f6a5e0f18e997d241be733f490bb52e/outputs/logs/stdout.log",
+                  "sha256": "9cfce2ec5461bcf8aefdcb403a9f49fd7d7883b0f76eb4c8170e079d2d117c95"
+                }
+              },
+              "missing_expected_artifacts": []
+            },
+            "stdout_bytes": 10711,
+            "stdout_sha256": "1ba961c9ab5d37c7291658aafea700a1587ea5210db6048ab7663d4ee7e30cba",
+            "stderr_bytes": 0,
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "raw_response_retained_at": "/home/qian-qi/work/hcsn-c0011f66-fixedh-pilot-20261222-v1/receipts/hcsn-c0011f66-fixedh-pilot-20261222-s47-v1-native-collect-1",
+            "automatic_retry": false
+          }
+        }
+      ],
+      "scientific_submit_attempts": 1,
+      "local_artifact": {
+        "path": "tools/hcsn/fixed_upper_pilot_20261222/results/SEED_47.zip",
+        "bytes": 473104,
+        "sha256": "6e05f666a9b380548c0e4da049a3c518c9aa9caed8a5b3cff4c0a0afdd58b229",
+        "canonical_host": "rog"
+      },
+      "resource_released": true,
+      "native_execute_invocations": 1,
+      "remote_artifact": {
+        "bytes": 473104,
+        "name": "SEED_47.zip",
+        "path": "/home/qian-qi/.local/state/hepta-compute/jobs/37ee64c43871d5ee9f9bbe28c84e74664f6a5e0f18e997d241be733f490bb52e/outputs/artifacts/SEED_47.zip",
+        "sha256": "6e05f666a9b380548c0e4da049a3c518c9aa9caed8a5b3cff4c0a0afdd58b229"
+      },
+      "scientific_timing": {
+        "wall_seconds": 167.61927941,
+        "cpu_seconds": 166.11238847
+      },
+      "allocation_submit_attempts": 1,
+      "release_submit_attempts": 1,
+      "actual_spec": {
+        "accelerator": "NONE",
+        "shape": "STANDARD",
+        "variant": "DEFAULT"
+      },
+      "intent_source_sha256": "77c6e684e0e9c47721d99450588f5ff6ce41a4912e6a5ab4d73c306dee0a18ee",
+      "scientific_status": "completed",
+      "environment": {
+        "python": "3.13.18",
+        "numpy": "2.4.6",
+        "scipy": "1.16.3",
+        "mpmath": "1.3.0",
+        "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+        "blas_thread_environment": {
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "MKL_NUM_THREADS": "1"
+        }
+      },
+      "scientific_phases": {
+        "initial_hcsn_fit_features": {
+          "wall_seconds": 11.983097568000062,
+          "cpu_seconds": 11.866054723
+        },
+        "reservoir_fit_features": {
+          "wall_seconds": 0.003969942000026094,
+          "cpu_seconds": 0.0006330469999991095
+        },
+        "hcsn_frozen_ce_newton_optimization": {
+          "wall_seconds": 0.013747831000046062,
+          "cpu_seconds": 0.006712068999998877
+        },
+        "matched_tanh_reservoir_ce_newton_optimization": {
+          "wall_seconds": 0.005142781000017749,
+          "cpu_seconds": 0.005141928000000462
+        },
+        "hcsn_frozen_ridge_optimization": {
+          "wall_seconds": 0.01209954600005858,
+          "cpu_seconds": 0.001141888999999452
+        },
+        "joint_optimization": {
+          "wall_seconds": 96.02856436100001,
+          "cpu_seconds": 95.16879129
+        },
+        "initial_hcsn_development_features": {
+          "wall_seconds": 23.622424791999947,
+          "cpu_seconds": 23.41257647399999
+        },
+        "joint_fit_evaluation_features": {
+          "wall_seconds": 12.028612865000014,
+          "cpu_seconds": 11.931347082999991
+        },
+        "joint_development_features": {
+          "wall_seconds": 23.901810526999952,
+          "cpu_seconds": 23.704753248000003
+        },
+        "reservoir_development_features": {
+          "wall_seconds": 0.0005529210000077001,
+          "cpu_seconds": 0.000554582000006576
+        }
+      },
+      "work_counts": {
+        "initial_fit_forward": {
+          "attempted_rows": 128,
+          "timesteps": 1024,
+          "cells": 3,
+          "scalar_inverse_calls": 21747,
+          "population_linear_solves": 3072,
+          "controller_iterations": 7249,
+          "maximum_mass_error": 5.551115123125783e-16,
+          "maximum_controller_residual": 4.9960036108132044e-15,
+          "maximum_population_residual": 1.6653345369377348e-16,
+          "completed_rows": 128
+        },
+        "joint_forward": {
+          "timesteps": 7680,
+          "cells": 3,
+          "scalar_inverse_calls": 165561,
+          "population_linear_solves": 23040,
+          "controller_iterations": 55187,
+          "maximum_mass_error": 7.771561172376096e-16,
+          "maximum_controller_residual": 4.9960036108132044e-15,
+          "maximum_population_residual": 2.220446049250313e-16
+        },
+        "joint_reverse": {
+          "population_adjoint_solves": 23040,
+          "controller_adjoint_solves": 7680,
+          "maximum_population_adjoint_residual": 7.105427357601002e-15,
+          "maximum_controller_adjoint_residual": 4.440892098500626e-16,
+          "maximum_controller_condition_inf": 1.0505962088602623
+        },
+        "initial_dev_forward": {
+          "attempted_rows": 256,
+          "timesteps": 2048,
+          "cells": 3,
+          "scalar_inverse_calls": 43452,
+          "population_linear_solves": 6144,
+          "controller_iterations": 14484,
+          "maximum_mass_error": 7.771561172376096e-16,
+          "maximum_controller_residual": 4.9960036108132044e-15,
+          "maximum_population_residual": 2.220446049250313e-16,
+          "completed_rows": 256
+        },
+        "joint_fit_evaluation_forward": {
+          "attempted_rows": 128,
+          "timesteps": 1024,
+          "cells": 3,
+          "scalar_inverse_calls": 22572,
+          "population_linear_solves": 3072,
+          "controller_iterations": 7524,
+          "maximum_mass_error": 7.771561172376096e-16,
+          "maximum_controller_residual": 4.9960036108132044e-15,
+          "maximum_population_residual": 2.220446049250313e-16,
+          "completed_rows": 128
+        },
+        "joint_dev_forward": {
+          "attempted_rows": 256,
+          "timesteps": 2048,
+          "cells": 3,
+          "scalar_inverse_calls": 45120,
+          "population_linear_solves": 6144,
+          "controller_iterations": 15040,
+          "maximum_mass_error": 7.771561172376096e-16,
+          "maximum_controller_residual": 4.9960036108132044e-15,
+          "maximum_population_residual": 2.220446049250313e-16,
+          "completed_rows": 256
+        }
+      },
+      "remote_archive_copy": "/home/qian-qi/work/hcsn-c0011f66-fixedh-pilot-20261222-v1/collected/SEED_47.zip",
+      "independent_audit": {
+        "report_path": "tools/hcsn/fixed_upper_pilot_20261222/results/AUDIT_FIVE_SEEDS_FINAL_ROG.json",
+        "report_sha256": "638b383c071812c8e97b30bdb934251e10ec989def449c2e1f61c176bdbeade2",
+        "checks_passed": 2089,
+        "errors": 0,
+        "scope": {
+          "fitting_performed": false,
+          "physics_replayed": false,
+          "bp_replayed": false,
+          "feature_authenticity": "conditional on retained features; source identities are evidence, not execution attestation",
+          "adam_gradients": "saved gradients replayed; gradient equations not recomputed",
+          "armijo": "independent objective plus recorded exact decision; roundoff-ambiguous trials listed",
+          "endpoint_lock": "recorded contract assertion; the boolean is not independent proof of execution order",
+          "failure_logs": "truncated logs cannot reproduce full original log SHA256"
+        }
+      },
+      "physics_replay": {
+        "report_path": "tools/hcsn/fixed_upper_pilot_20261222/results/PHYSICS_REPLAY.json",
+        "report_sha256": "9f7b4bf31923e3661652e0684b78b8dbd00eebdd0e77079a0f7719cb4139120a",
+        "status": "passed",
+        "maximum_scaled_error": 8.792042969226183e-16,
+        "scope": [
+          "independent CE/logit and gradient aggregation on retained checkpoints",
+          "reuses the qualified frozen physics/VJP implementation, not an independent PDE solver",
+          "replays two saved minibatches per seed and fixed endpoint feature rows",
+          "no optimizer, hyperparameter selection, new training endpoint, or test data",
+          "host timing is verification overhead, not a new training-speed measurement"
+        ]
+      }
+    },
+    {
+      "seed": 71,
+      "request_id": "hcsn-c0011f66-fixedh-pilot-20261222-s71-v1",
+      "account": "sunfo",
+      "source": "seed_71.py",
+      "source_sha256": "5855b19e6244caafd0289d0b78af77fb4e1436631493af073bb8adde5ad678a5",
+      "source_bytes": 83203,
+      "artifact": "SEED_71.zip",
+      "state": "collected_released_verified_in_canonical_repo",
+      "operations": [
+        {
+          "operation": "native_plan",
+          "host": "rog",
+          "job_id": "1a2a0dfbc28-d253-eca5",
+          "idempotency_key": "hcsn-c0011f66-fixedh-native-plan-s71-sunfo-20261222-v1",
+          "created_unix_ms": 1797995346984,
+          "previous_allocation_released": true,
+          "route_change_reason": "Explicit parent-authorized account-only route after tomas existing runtime observation; no prior scientific task for this seed.",
+          "summary": {
+            "request_id": "hcsn-c0011f66-fixedh-pilot-20261222-s71-v1",
+            "seed": 71,
+            "operation": "plan",
+            "exit_code": 0,
+            "elapsed_seconds": 12.3698657869827,
+            "router_state": "PLANNED",
+            "provider": "colab",
+            "account": "sunfo",
+            "error": null,
+            "outcome": null,
+            "adapter_job_id": null,
+            "effect_statuses": {},
+            "receipt_fields": {},
+            "allocation": {
+              "key": null,
+              "phase": null,
+              "owned_runtime": null,
+              "runtime_submit_attempts": null
+            },
+            "allocation_endpoint_present": false,
+            "release": {
+              "key": null,
+              "phase": null,
+              "owned_runtime": null,
+              "runtime_submit_attempts": null
+            },
+            "release_blocker": null,
+            "outputs": {},
+            "stdout_bytes": 2294,
+            "stdout_sha256": "58ff53c213b50b3c6450cf0b16039ac73dc5c81e92043debb271fdecc686e262",
+            "stderr_bytes": 0,
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "raw_response_retained_at": "/home/qian-qi/work/hcsn-c0011f66-fixedh-pilot-20261222-v1/receipts/hcsn-c0011f66-fixedh-pilot-20261222-s71-v1-native-plan-sunfo1",
+            "automatic_retry": false
+          }
+        },
+        {
+          "operation": "native_execute",
+          "host": "rog",
+          "job_id": "1a2a0e20458-d253-ed08",
+          "idempotency_key": "hcsn-c0011f66-fixedh-native-execute-s71-20261222-v1",
+          "created_unix_ms": 1797995496536,
+          "summary": {
+            "request_id": "hcsn-c0011f66-fixedh-pilot-20261222-s71-v1",
+            "seed": 71,
+            "operation": "execute",
+            "exit_code": 0,
+            "elapsed_seconds": 235.99687469704077,
+            "router_state": "REMOTE_TERMINAL",
+            "provider": "colab",
+            "account": "sunfo",
+            "error": null,
+            "outcome": {
+              "accelerator_execution_verification": "requires_task_specific_artifact",
+              "accelerator_requested": "cpu",
+              "compute_succeeded": true,
+              "provider_terminal_state": "succeeded"
+            },
+            "adapter_job_id": "2015df30-86a8-4cad-92f6-011959215bf7",
+            "effect_statuses": {
+              "allocate": "confirmed",
+              "bind": "confirmed",
+              "run": "confirmed",
+              "submit_local": "confirmed"
+            },
+            "receipt_fields": {
+              "allocate": [
+                "actual_spec",
+                "endpoint",
+                "kernel_submit_attempts",
+                "key",
+                "owned_kernel",
+                "owned_runtime",
+                "phase",
+                "resource_contract",
+                "runtime_submit_attempts",
+                "updated_at"
+              ],
+              "bind": [
+                "actual_spec",
+                "bound_resource_contract_sha256",
+                "endpoint",
+                "kernel_id",
+                "kernel_submit_attempts",
+                "key",
+                "owned_kernel",
+                "owned_runtime",
+                "phase",
+                "profile_hash",
+                "resource_contract",
+                "runtime_submit_attempts",
+                "updated_at"
+              ],
+              "observation": [
+                "cloud_execution_stopped",
+                "code_sha256",
+                "endpoint",
+                "error_code",
+                "job_id",
+                "kernel_id",
+                "local_only_cancel",
+                "payload_sha256",
+                "private_inputs",
+                "remote_dir",
+                "resource_contract",
+                "session_id",
+                "state",
+                "submit_attempts",
+                "updated_at"
+              ],
+              "run": [
+                "cloud_execution_stopped",
+                "code_sha256",
+                "endpoint",
+                "error_code",
+                "job_id",
+                "kernel_id",
+                "local_only_cancel",
+                "payload_sha256",
+                "private_inputs",
+                "remote_dir",
+                "resource_contract",
+                "session_id",
+                "state",
+                "submit_attempts",
+                "updated_at"
+              ],
+              "submit_local": [
+                "cloud_execution_stopped",
+                "code_sha256",
+                "endpoint",
+                "error_code",
+                "job_id",
+                "kernel_id",
+                "local_only_cancel",
+                "payload_sha256",
+                "private_inputs",
+                "remote_dir",
+                "resource_contract",
+                "session_id",
+                "state",
+                "submit_attempts",
+                "updated_at"
+              ]
+            },
+            "allocation": {
+              "key": "hc-ead9d13f34eb7bf7bc8da5a5ab0193b748f3bc30",
+              "phase": "runtime_ready",
+              "owned_runtime": true,
+              "runtime_submit_attempts": 1
+            },
+            "allocation_endpoint_present": true,
+            "release": {
+              "key": null,
+              "phase": null,
+              "owned_runtime": null,
+              "runtime_submit_attempts": null
+            },
+            "release_blocker": null,
+            "outputs": {},
+            "stdout_bytes": 8330,
+            "stdout_sha256": "ef2029214cd9064fec6d5d7eae3857fc0b9427e0a33ad7a70dfcd55ea3737460",
+            "stderr_bytes": 0,
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "raw_response_retained_at": "/home/qian-qi/work/hcsn-c0011f66-fixedh-pilot-20261222-v1/receipts/hcsn-c0011f66-fixedh-pilot-20261222-s71-v1-native-execute-1",
+            "automatic_retry": false
+          }
+        },
+        {
+          "operation": "native_collect",
+          "host": "rog",
+          "job_id": "1a2a0e69e0f-d253-edcd",
+          "idempotency_key": "hcsn-c0011f66-fixedh-native-collect-s71-20261222-v1",
+          "created_unix_ms": 1797995798031,
+          "summary": {
+            "request_id": "hcsn-c0011f66-fixedh-pilot-20261222-s71-v1",
+            "seed": 71,
+            "operation": "collect",
+            "exit_code": 0,
+            "elapsed_seconds": 12.652920151827857,
+            "router_state": "COLLECTED",
+            "provider": "colab",
+            "account": "sunfo",
+            "error": null,
+            "outcome": {
+              "accelerator_execution_verification": "requires_task_specific_artifact",
+              "accelerator_requested": "cpu",
+              "compute_succeeded": true,
+              "provider_terminal_state": "succeeded"
+            },
+            "adapter_job_id": "2015df30-86a8-4cad-92f6-011959215bf7",
+            "effect_statuses": {
+              "allocate": "confirmed",
+              "bind": "confirmed",
+              "release": "confirmed",
+              "run": "confirmed",
+              "submit_local": "confirmed"
+            },
+            "receipt_fields": {
+              "allocate": [
+                "actual_spec",
+                "endpoint",
+                "kernel_submit_attempts",
+                "key",
+                "owned_kernel",
+                "owned_runtime",
+                "phase",
+                "resource_contract",
+                "runtime_submit_attempts",
+                "updated_at"
+              ],
+              "bind": [
+                "actual_spec",
+                "bound_resource_contract_sha256",
+                "endpoint",
+                "kernel_id",
+                "kernel_submit_attempts",
+                "key",
+                "owned_kernel",
+                "owned_runtime",
+                "phase",
+                "profile_hash",
+                "resource_contract",
+                "runtime_submit_attempts",
+                "updated_at"
+              ],
+              "observation": [
+                "cloud_execution_stopped",
+                "code_sha256",
+                "endpoint",
+                "error_code",
+                "job_id",
+                "kernel_id",
+                "local_only_cancel",
+                "payload_sha256",
+                "private_inputs",
+                "remote_dir",
+                "resource_contract",
+                "session_id",
+                "state",
+                "submit_attempts",
+                "updated_at"
+              ],
+              "release": [
+                "actual_spec",
+                "bound_resource_contract_sha256",
+                "endpoint",
+                "kernel_id",
+                "kernel_submit_attempts",
+                "key",
+                "owned_kernel",
+                "owned_runtime",
+                "phase",
+                "profile_hash",
+                "release_submit_attempts",
+                "resource_contract",
+                "runtime_submit_attempts",
+                "updated_at"
+              ],
+              "run": [
+                "cloud_execution_stopped",
+                "code_sha256",
+                "endpoint",
+                "error_code",
+                "job_id",
+                "kernel_id",
+                "local_only_cancel",
+                "payload_sha256",
+                "private_inputs",
+                "remote_dir",
+                "resource_contract",
+                "session_id",
+                "state",
+                "submit_attempts",
+                "updated_at"
+              ],
+              "submit_local": [
+                "cloud_execution_stopped",
+                "code_sha256",
+                "endpoint",
+                "error_code",
+                "job_id",
+                "kernel_id",
+                "local_only_cancel",
+                "payload_sha256",
+                "private_inputs",
+                "remote_dir",
+                "resource_contract",
+                "session_id",
+                "state",
+                "submit_attempts",
+                "updated_at"
+              ]
+            },
+            "allocation": {
+              "key": "hc-ead9d13f34eb7bf7bc8da5a5ab0193b748f3bc30",
+              "phase": "runtime_ready",
+              "owned_runtime": true,
+              "runtime_submit_attempts": 1
+            },
+            "allocation_endpoint_present": true,
+            "release": {
+              "key": "hc-ead9d13f34eb7bf7bc8da5a5ab0193b748f3bc30",
+              "phase": "released",
+              "owned_runtime": true,
+              "runtime_submit_attempts": 1
+            },
+            "release_blocker": null,
+            "outputs": {
+              "directory": "/home/qian-qi/.local/state/hepta-compute/jobs/ead9d13f34eb7bf7bc8da5a5ab0193b748f3bc30a937343220bccb8d6b142852/outputs",
+              "files": [
+                {
+                  "bytes": 473427,
+                  "name": "SEED_71.zip",
+                  "path": "/home/qian-qi/.local/state/hepta-compute/jobs/ead9d13f34eb7bf7bc8da5a5ab0193b748f3bc30a937343220bccb8d6b142852/outputs/artifacts/SEED_71.zip",
+                  "sha256": "dd43ca456a0ae2ff640584095461460d6835e477d4c7f537d92c0669b136303b"
+                }
+              ],
+              "logs": {
+                "stderr": {
+                  "bytes": 0,
+                  "complete": true,
+                  "path": "/home/qian-qi/.local/state/hepta-compute/jobs/ead9d13f34eb7bf7bc8da5a5ab0193b748f3bc30a937343220bccb8d6b142852/outputs/logs/stderr.log",
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                },
+                "stdout": {
+                  "bytes": 376,
+                  "complete": true,
+                  "path": "/home/qian-qi/.local/state/hepta-compute/jobs/ead9d13f34eb7bf7bc8da5a5ab0193b748f3bc30a937343220bccb8d6b142852/outputs/logs/stdout.log",
+                  "sha256": "bca0e67b4a4ab4623fea1f0e3719430613484a2c6fcd0f349ccadd9c0acb265c"
+                }
+              },
+              "missing_expected_artifacts": []
+            },
+            "stdout_bytes": 10710,
+            "stdout_sha256": "11350d58531ca9bfcda15e4dcc3ebeed6a62e86d90080cc3525c48bb89d5b147",
+            "stderr_bytes": 0,
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "raw_response_retained_at": "/home/qian-qi/work/hcsn-c0011f66-fixedh-pilot-20261222-v1/receipts/hcsn-c0011f66-fixedh-pilot-20261222-s71-v1-native-collect-1",
+            "automatic_retry": false
+          }
+        }
+      ],
+      "scientific_submit_attempts": 1,
+      "local_artifact": {
+        "path": "tools/hcsn/fixed_upper_pilot_20261222/results/SEED_71.zip",
+        "bytes": 473427,
+        "sha256": "dd43ca456a0ae2ff640584095461460d6835e477d4c7f537d92c0669b136303b",
+        "canonical_host": "rog"
+      },
+      "resource_released": true,
+      "initial_account": "tomas",
+      "native_execute_invocations": 1,
+      "remote_artifact": {
+        "bytes": 473427,
+        "name": "SEED_71.zip",
+        "path": "/home/qian-qi/.local/state/hepta-compute/jobs/ead9d13f34eb7bf7bc8da5a5ab0193b748f3bc30a937343220bccb8d6b142852/outputs/artifacts/SEED_71.zip",
+        "sha256": "dd43ca456a0ae2ff640584095461460d6835e477d4c7f537d92c0669b136303b"
+      },
+      "scientific_timing": {
+        "wall_seconds": 176.10037422200003,
+        "cpu_seconds": 172.339521551
+      },
+      "independent_audit": {
+        "report_path": "tools/hcsn/fixed_upper_pilot_20261222/results/AUDIT_FIVE_SEEDS_FINAL_ROG.json",
+        "report_sha256": "638b383c071812c8e97b30bdb934251e10ec989def449c2e1f61c176bdbeade2",
+        "checks_passed": 2089,
+        "errors": 0,
+        "scope": {
+          "fitting_performed": false,
+          "physics_replayed": false,
+          "bp_replayed": false,
+          "feature_authenticity": "conditional on retained features; source identities are evidence, not execution attestation",
+          "adam_gradients": "saved gradients replayed; gradient equations not recomputed",
+          "armijo": "independent objective plus recorded exact decision; roundoff-ambiguous trials listed",
+          "endpoint_lock": "recorded contract assertion; the boolean is not independent proof of execution order",
+          "failure_logs": "truncated logs cannot reproduce full original log SHA256"
+        }
+      },
+      "allocation_submit_attempts": 1,
+      "release_submit_attempts": 1,
+      "actual_spec": {
+        "accelerator": "NONE",
+        "shape": "STANDARD",
+        "variant": "DEFAULT"
+      },
+      "intent_source_sha256": "5855b19e6244caafd0289d0b78af77fb4e1436631493af073bb8adde5ad678a5",
+      "scientific_status": "completed",
+      "environment": {
+        "python": "3.13.18",
+        "numpy": "2.4.6",
+        "scipy": "1.16.3",
+        "mpmath": "1.3.0",
+        "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+        "blas_thread_environment": {
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "MKL_NUM_THREADS": "1"
+        }
+      },
+      "scientific_phases": {
+        "initial_hcsn_fit_features": {
+          "wall_seconds": 12.510151284000017,
+          "cpu_seconds": 12.23803806
+        },
+        "reservoir_fit_features": {
+          "wall_seconds": 0.005487343999902805,
+          "cpu_seconds": 0.0008102389999997683
+        },
+        "hcsn_frozen_ce_newton_optimization": {
+          "wall_seconds": 0.01569959599999038,
+          "cpu_seconds": 0.007513095000000192
+        },
+        "matched_tanh_reservoir_ce_newton_optimization": {
+          "wall_seconds": 0.005363795999983267,
+          "cpu_seconds": 0.005332109999999446
+        },
+        "hcsn_frozen_ridge_optimization": {
+          "wall_seconds": 0.016974441000002116,
+          "cpu_seconds": 0.0014071160000010963
+        },
+        "joint_optimization": {
+          "wall_seconds": 101.51545611799997,
+          "cpu_seconds": 99.18420486
+        },
+        "initial_hcsn_development_features": {
+          "wall_seconds": 24.509663979000038,
+          "cpu_seconds": 24.136007684999996
+        },
+        "joint_fit_evaluation_features": {
+          "wall_seconds": 12.766272415000003,
+          "cpu_seconds": 12.462510385999991
+        },
+        "joint_development_features": {
+          "wall_seconds": 24.73494443300001,
+          "cpu_seconds": 24.28916814600001
+        },
+        "reservoir_development_features": {
+          "wall_seconds": 0.0003882500000145228,
+          "cpu_seconds": 0.0003890229999967687
+        }
+      },
+      "work_counts": {
+        "initial_fit_forward": {
+          "attempted_rows": 128,
+          "timesteps": 1024,
+          "cells": 3,
+          "scalar_inverse_calls": 21678,
+          "population_linear_solves": 3072,
+          "controller_iterations": 7226,
+          "maximum_mass_error": 6.661338147750939e-16,
+          "maximum_controller_residual": 4.9960036108132044e-15,
+          "maximum_population_residual": 2.220446049250313e-16,
+          "completed_rows": 128
+        },
+        "joint_forward": {
+          "timesteps": 7680,
+          "cells": 3,
+          "scalar_inverse_calls": 164259,
+          "population_linear_solves": 23040,
+          "controller_iterations": 54753,
+          "maximum_mass_error": 7.771561172376096e-16,
+          "maximum_controller_residual": 4.9960036108132044e-15,
+          "maximum_population_residual": 2.220446049250313e-16
+        },
+        "joint_reverse": {
+          "population_adjoint_solves": 23040,
+          "controller_adjoint_solves": 7680,
+          "maximum_population_adjoint_residual": 3.552713678800501e-15,
+          "maximum_controller_adjoint_residual": 2.7755575615628914e-16,
+          "maximum_controller_condition_inf": 1.0569578502734658
+        },
+        "initial_dev_forward": {
+          "attempted_rows": 256,
+          "timesteps": 2048,
+          "cells": 3,
+          "scalar_inverse_calls": 43350,
+          "population_linear_solves": 6144,
+          "controller_iterations": 14450,
+          "maximum_mass_error": 8.881784197001252e-16,
+          "maximum_controller_residual": 4.9960036108132044e-15,
+          "maximum_population_residual": 2.220446049250313e-16,
+          "completed_rows": 256
+        },
+        "joint_fit_evaluation_forward": {
+          "attempted_rows": 128,
+          "timesteps": 1024,
+          "cells": 3,
+          "scalar_inverse_calls": 22002,
+          "population_linear_solves": 3072,
+          "controller_iterations": 7334,
+          "maximum_mass_error": 6.661338147750939e-16,
+          "maximum_controller_residual": 4.9960036108132044e-15,
+          "maximum_population_residual": 1.6653345369377348e-16,
+          "completed_rows": 128
+        },
+        "joint_dev_forward": {
+          "attempted_rows": 256,
+          "timesteps": 2048,
+          "cells": 3,
+          "scalar_inverse_calls": 43992,
+          "population_linear_solves": 6144,
+          "controller_iterations": 14664,
+          "maximum_mass_error": 6.661338147750939e-16,
+          "maximum_controller_residual": 4.9960036108132044e-15,
+          "maximum_population_residual": 2.220446049250313e-16,
+          "completed_rows": 256
+        }
+      },
+      "remote_archive_copy": "/home/qian-qi/work/hcsn-c0011f66-fixedh-pilot-20261222-v1/collected/SEED_71.zip",
+      "physics_replay": {
+        "report_path": "tools/hcsn/fixed_upper_pilot_20261222/results/PHYSICS_REPLAY.json",
+        "report_sha256": "9f7b4bf31923e3661652e0684b78b8dbd00eebdd0e77079a0f7719cb4139120a",
+        "status": "passed",
+        "maximum_scaled_error": 1.120108010951134e-15,
+        "scope": [
+          "independent CE/logit and gradient aggregation on retained checkpoints",
+          "reuses the qualified frozen physics/VJP implementation, not an independent PDE solver",
+          "replays two saved minibatches per seed and fixed endpoint feature rows",
+          "no optimizer, hyperparameter selection, new training endpoint, or test data",
+          "host timing is verification overhead, not a new training-speed measurement"
+        ]
+      }
+    },
+    {
+      "seed": 101,
+      "request_id": "hcsn-c0011f66-fixedh-pilot-20261222-s101-v1",
+      "account": "sunfo",
+      "source": "seed_101.py",
+      "source_sha256": "547018d2d76b9cb9c940c8a0165ef026f088f4bc50afab133dd8d60668ffa23a",
+      "source_bytes": 83204,
+      "artifact": "SEED_101.zip",
+      "state": "collected_released_verified_in_canonical_repo",
+      "operations": [
+        {
+          "operation": "native_plan",
+          "host": "rog",
+          "job_id": "1a2a0e7b9e3-d253-ee02",
+          "idempotency_key": "hcsn-c0011f66-fixedh-native-plan-s101-20261222-v1",
+          "created_unix_ms": 1797995870691,
+          "previous_allocation_released": true,
+          "summary": {
+            "request_id": "hcsn-c0011f66-fixedh-pilot-20261222-s101-v1",
+            "seed": 101,
+            "operation": "plan",
+            "exit_code": 0,
+            "elapsed_seconds": 20.169072728138417,
+            "router_state": "PLANNED",
+            "provider": "colab",
+            "account": "sunfo",
+            "error": null,
+            "outcome": null,
+            "adapter_job_id": null,
+            "effect_statuses": {},
+            "receipt_fields": {},
+            "allocation": {
+              "key": null,
+              "phase": null,
+              "owned_runtime": null,
+              "runtime_submit_attempts": null
+            },
+            "allocation_endpoint_present": false,
+            "release": {
+              "key": null,
+              "phase": null,
+              "owned_runtime": null,
+              "runtime_submit_attempts": null
+            },
+            "release_blocker": null,
+            "outputs": {},
+            "stdout_bytes": 2297,
+            "stdout_sha256": "1bc561c915c61369ae6abc8492af67f000b400f1b146b5e5f97ddc6ef6501de5",
+            "stderr_bytes": 0,
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "raw_response_retained_at": "/home/qian-qi/work/hcsn-c0011f66-fixedh-pilot-20261222-v1/receipts/hcsn-c0011f66-fixedh-pilot-20261222-s101-v1-native-plan-1",
+            "automatic_retry": false
+          }
+        },
+        {
+          "operation": "native_execute",
+          "host": "rog",
+          "job_id": "1a2a0e9463e-d253-ee56",
+          "idempotency_key": "hcsn-c0011f66-fixedh-native-execute-s101-20261222-v1",
+          "created_unix_ms": 1797995972158,
+          "summary": {
+            "request_id": "hcsn-c0011f66-fixedh-pilot-20261222-s101-v1",
+            "seed": 101,
+            "operation": "execute",
+            "exit_code": 0,
+            "elapsed_seconds": 224.49978294991888,
+            "router_state": "REMOTE_TERMINAL",
+            "provider": "colab",
+            "account": "sunfo",
+            "error": null,
+            "outcome": {
+              "accelerator_execution_verification": "requires_task_specific_artifact",
+              "accelerator_requested": "cpu",
+              "compute_succeeded": true,
+              "provider_terminal_state": "succeeded"
+            },
+            "adapter_job_id": "14fa77f8-7bab-416a-895c-537447c22364",
+            "effect_statuses": {
+              "allocate": "confirmed",
+              "bind": "confirmed",
+              "run": "confirmed",
+              "submit_local": "confirmed"
+            },
+            "receipt_fields": {
+              "allocate": [
+                "actual_spec",
+                "endpoint",
+                "kernel_submit_attempts",
+                "key",
+                "owned_kernel",
+                "owned_runtime",
+                "phase",
+                "resource_contract",
+                "runtime_submit_attempts",
+                "updated_at"
+              ],
+              "bind": [
+                "actual_spec",
+                "bound_resource_contract_sha256",
+                "endpoint",
+                "kernel_id",
+                "kernel_submit_attempts",
+                "key",
+                "owned_kernel",
+                "owned_runtime",
+                "phase",
+                "profile_hash",
+                "resource_contract",
+                "runtime_submit_attempts",
+                "updated_at"
+              ],
+              "observation": [
+                "cloud_execution_stopped",
+                "code_sha256",
+                "endpoint",
+                "error_code",
+                "job_id",
+                "kernel_id",
+                "local_only_cancel",
+                "payload_sha256",
+                "private_inputs",
+                "remote_dir",
+                "resource_contract",
+                "session_id",
+                "state",
+                "submit_attempts",
+                "updated_at"
+              ],
+              "run": [
+                "cloud_execution_stopped",
+                "code_sha256",
+                "endpoint",
+                "error_code",
+                "job_id",
+                "kernel_id",
+                "local_only_cancel",
+                "payload_sha256",
+                "private_inputs",
+                "remote_dir",
+                "resource_contract",
+                "session_id",
+                "state",
+                "submit_attempts",
+                "updated_at"
+              ],
+              "submit_local": [
+                "cloud_execution_stopped",
+                "code_sha256",
+                "endpoint",
+                "error_code",
+                "job_id",
+                "kernel_id",
+                "local_only_cancel",
+                "payload_sha256",
+                "private_inputs",
+                "remote_dir",
+                "resource_contract",
+                "session_id",
+                "state",
+                "submit_attempts",
+                "updated_at"
+              ]
+            },
+            "allocation": {
+              "key": "hc-b51750e7b5c109880423b8f11b5ec7262c47d2be",
+              "phase": "runtime_ready",
+              "owned_runtime": true,
+              "runtime_submit_attempts": 1
+            },
+            "allocation_endpoint_present": true,
+            "release": {
+              "key": null,
+              "phase": null,
+              "owned_runtime": null,
+              "runtime_submit_attempts": null
+            },
+            "release_blocker": null,
+            "outputs": {},
+            "stdout_bytes": 8334,
+            "stdout_sha256": "248dfd7a00f5911cf0e745ebf6bb07273097d8df0dcfd6606277e149a42dc01f",
+            "stderr_bytes": 0,
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "raw_response_retained_at": "/home/qian-qi/work/hcsn-c0011f66-fixedh-pilot-20261222-v1/receipts/hcsn-c0011f66-fixedh-pilot-20261222-s101-v1-native-execute-1",
+            "automatic_retry": false
+          },
+          "process_state": "succeeded",
+          "process_exit_code": 0
+        },
+        {
+          "operation": "native_collect",
+          "host": "rog",
+          "job_id": "1a2a0edd40c-d253-ef09",
+          "idempotency_key": "hcsn-c0011f66-fixedh-native-collect-s101-20261222-v1",
+          "created_unix_ms": 1797996270604,
+          "summary": {
+            "request_id": "hcsn-c0011f66-fixedh-pilot-20261222-s101-v1",
+            "seed": 101,
+            "operation": "collect",
+            "exit_code": 0,
+            "elapsed_seconds": 11.917002920992672,
+            "router_state": "COLLECTED",
+            "provider": "colab",
+            "account": "sunfo",
+            "error": null,
+            "outcome": {
+              "accelerator_execution_verification": "requires_task_specific_artifact",
+              "accelerator_requested": "cpu",
+              "compute_succeeded": true,
+              "provider_terminal_state": "succeeded"
+            },
+            "adapter_job_id": "14fa77f8-7bab-416a-895c-537447c22364",
+            "effect_statuses": {
+              "allocate": "confirmed",
+              "bind": "confirmed",
+              "release": "confirmed",
+              "run": "confirmed",
+              "submit_local": "confirmed"
+            },
+            "receipt_fields": {
+              "allocate": [
+                "actual_spec",
+                "endpoint",
+                "kernel_submit_attempts",
+                "key",
+                "owned_kernel",
+                "owned_runtime",
+                "phase",
+                "resource_contract",
+                "runtime_submit_attempts",
+                "updated_at"
+              ],
+              "bind": [
+                "actual_spec",
+                "bound_resource_contract_sha256",
+                "endpoint",
+                "kernel_id",
+                "kernel_submit_attempts",
+                "key",
+                "owned_kernel",
+                "owned_runtime",
+                "phase",
+                "profile_hash",
+                "resource_contract",
+                "runtime_submit_attempts",
+                "updated_at"
+              ],
+              "observation": [
+                "cloud_execution_stopped",
+                "code_sha256",
+                "endpoint",
+                "error_code",
+                "job_id",
+                "kernel_id",
+                "local_only_cancel",
+                "payload_sha256",
+                "private_inputs",
+                "remote_dir",
+                "resource_contract",
+                "session_id",
+                "state",
+                "submit_attempts",
+                "updated_at"
+              ],
+              "release": [
+                "actual_spec",
+                "bound_resource_contract_sha256",
+                "endpoint",
+                "kernel_id",
+                "kernel_submit_attempts",
+                "key",
+                "owned_kernel",
+                "owned_runtime",
+                "phase",
+                "profile_hash",
+                "release_submit_attempts",
+                "resource_contract",
+                "runtime_submit_attempts",
+                "updated_at"
+              ],
+              "run": [
+                "cloud_execution_stopped",
+                "code_sha256",
+                "endpoint",
+                "error_code",
+                "job_id",
+                "kernel_id",
+                "local_only_cancel",
+                "payload_sha256",
+                "private_inputs",
+                "remote_dir",
+                "resource_contract",
+                "session_id",
+                "state",
+                "submit_attempts",
+                "updated_at"
+              ],
+              "submit_local": [
+                "cloud_execution_stopped",
+                "code_sha256",
+                "endpoint",
+                "error_code",
+                "job_id",
+                "kernel_id",
+                "local_only_cancel",
+                "payload_sha256",
+                "private_inputs",
+                "remote_dir",
+                "resource_contract",
+                "session_id",
+                "state",
+                "submit_attempts",
+                "updated_at"
+              ]
+            },
+            "allocation": {
+              "key": "hc-b51750e7b5c109880423b8f11b5ec7262c47d2be",
+              "phase": "runtime_ready",
+              "owned_runtime": true,
+              "runtime_submit_attempts": 1
+            },
+            "allocation_endpoint_present": true,
+            "release": {
+              "key": "hc-b51750e7b5c109880423b8f11b5ec7262c47d2be",
+              "phase": "released",
+              "owned_runtime": true,
+              "runtime_submit_attempts": 1
+            },
+            "release_blocker": null,
+            "outputs": {
+              "directory": "/home/qian-qi/.local/state/hepta-compute/jobs/b51750e7b5c109880423b8f11b5ec7262c47d2be10b142a62bb45aca252bec05/outputs",
+              "files": [
+                {
+                  "bytes": 473237,
+                  "name": "SEED_101.zip",
+                  "path": "/home/qian-qi/.local/state/hepta-compute/jobs/b51750e7b5c109880423b8f11b5ec7262c47d2be10b142a62bb45aca252bec05/outputs/artifacts/SEED_101.zip",
+                  "sha256": "16732e3decba81b39be52c72b5e85445711ec0d26e7aa86ba7258df2d1d43a3b"
+                }
+              ],
+              "logs": {
+                "stderr": {
+                  "bytes": 0,
+                  "complete": true,
+                  "path": "/home/qian-qi/.local/state/hepta-compute/jobs/b51750e7b5c109880423b8f11b5ec7262c47d2be10b142a62bb45aca252bec05/outputs/logs/stderr.log",
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                },
+                "stdout": {
+                  "bytes": 379,
+                  "complete": true,
+                  "path": "/home/qian-qi/.local/state/hepta-compute/jobs/b51750e7b5c109880423b8f11b5ec7262c47d2be10b142a62bb45aca252bec05/outputs/logs/stdout.log",
+                  "sha256": "5bb91d641a3a280c0bd1951d7cbac69bd1b81f947ac8bcd73df65c8262857561"
+                }
+              },
+              "missing_expected_artifacts": []
+            },
+            "stdout_bytes": 10716,
+            "stdout_sha256": "49dc75f806752a3be453c39ca02c2fd2fb5df0c3ffaed813089e5cfe2622d42a",
+            "stderr_bytes": 0,
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "raw_response_retained_at": "/home/qian-qi/work/hcsn-c0011f66-fixedh-pilot-20261222-v1/receipts/hcsn-c0011f66-fixedh-pilot-20261222-s101-v1-native-collect-1",
+            "automatic_retry": false
+          },
+          "process_state": "succeeded",
+          "process_exit_code": 0
+        }
+      ],
+      "scientific_submit_attempts": 1,
+      "local_artifact": {
+        "path": "tools/hcsn/fixed_upper_pilot_20261222/results/SEED_101.zip",
+        "bytes": 473237,
+        "sha256": "16732e3decba81b39be52c72b5e85445711ec0d26e7aa86ba7258df2d1d43a3b",
+        "canonical_host": "rog"
+      },
+      "resource_released": true,
+      "native_execute_invocations": 1,
+      "remote_artifact": {
+        "bytes": 473237,
+        "name": "SEED_101.zip",
+        "path": "/home/qian-qi/.local/state/hepta-compute/jobs/b51750e7b5c109880423b8f11b5ec7262c47d2be10b142a62bb45aca252bec05/outputs/artifacts/SEED_101.zip",
+        "sha256": "16732e3decba81b39be52c72b5e85445711ec0d26e7aa86ba7258df2d1d43a3b"
+      },
+      "allocation_submit_attempts": 1,
+      "release_submit_attempts": 1,
+      "actual_spec": {
+        "accelerator": "NONE",
+        "shape": "STANDARD",
+        "variant": "DEFAULT"
+      },
+      "intent_source_sha256": "547018d2d76b9cb9c940c8a0165ef026f088f4bc50afab133dd8d60668ffa23a",
+      "scientific_status": "completed",
+      "scientific_timing": {
+        "wall_seconds": 163.86137094200012,
+        "cpu_seconds": 162.322921281
+      },
+      "environment": {
+        "python": "3.13.18",
+        "numpy": "2.4.6",
+        "scipy": "1.16.3",
+        "mpmath": "1.3.0",
+        "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+        "blas_thread_environment": {
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "MKL_NUM_THREADS": "1"
+        }
+      },
+      "scientific_phases": {
+        "initial_hcsn_fit_features": {
+          "wall_seconds": 11.797521695999876,
+          "cpu_seconds": 11.700433846000001
+        },
+        "reservoir_fit_features": {
+          "wall_seconds": 0.0030063780000091356,
+          "cpu_seconds": 0.0005812120000001642
+        },
+        "hcsn_frozen_ce_newton_optimization": {
+          "wall_seconds": 0.010954922999871997,
+          "cpu_seconds": 0.007008922999999001
+        },
+        "matched_tanh_reservoir_ce_newton_optimization": {
+          "wall_seconds": 0.005931055000019114,
+          "cpu_seconds": 0.005930231000000674
+        },
+        "hcsn_frozen_ridge_optimization": {
+          "wall_seconds": 0.006995486000050732,
+          "cpu_seconds": 0.0010709180000016971
+        },
+        "joint_optimization": {
+          "wall_seconds": 94.72522897499994,
+          "cpu_seconds": 93.751576269
+        },
+        "initial_hcsn_development_features": {
+          "wall_seconds": 23.399723386999995,
+          "cpu_seconds": 23.18137017800001
+        },
+        "joint_fit_evaluation_features": {
+          "wall_seconds": 11.726085283999964,
+          "cpu_seconds": 11.634256117000007
+        },
+        "joint_development_features": {
+          "wall_seconds": 22.168170160000045,
+          "cpu_seconds": 22.02538782100001
+        },
+        "reservoir_development_features": {
+          "wall_seconds": 0.0004156899999543384,
+          "cpu_seconds": 0.0004161309999801688
+        }
+      },
+      "work_counts": {
+        "initial_fit_forward": {
+          "attempted_rows": 128,
+          "timesteps": 1024,
+          "cells": 3,
+          "scalar_inverse_calls": 21702,
+          "population_linear_solves": 3072,
+          "controller_iterations": 7234,
+          "maximum_mass_error": 6.661338147750939e-16,
+          "maximum_controller_residual": 4.9960036108132044e-15,
+          "maximum_population_residual": 2.220446049250313e-16,
+          "completed_rows": 128
+        },
+        "joint_forward": {
+          "timesteps": 7680,
+          "cells": 3,
+          "scalar_inverse_calls": 162492,
+          "population_linear_solves": 23040,
+          "controller_iterations": 54164,
+          "maximum_mass_error": 7.771561172376096e-16,
+          "maximum_controller_residual": 4.9960036108132044e-15,
+          "maximum_population_residual": 2.220446049250313e-16
+        },
+        "joint_reverse": {
+          "population_adjoint_solves": 23040,
+          "controller_adjoint_solves": 7680,
+          "maximum_population_adjoint_residual": 7.105427357601002e-15,
+          "maximum_controller_adjoint_residual": 2.498001805406602e-16,
+          "maximum_controller_condition_inf": 1.057703743311319
+        },
+        "initial_dev_forward": {
+          "attempted_rows": 256,
+          "timesteps": 2048,
+          "cells": 3,
+          "scalar_inverse_calls": 43386,
+          "population_linear_solves": 6144,
+          "controller_iterations": 14462,
+          "maximum_mass_error": 7.771561172376096e-16,
+          "maximum_controller_residual": 4.9960036108132044e-15,
+          "maximum_population_residual": 2.220446049250313e-16,
+          "completed_rows": 256
+        },
+        "joint_fit_evaluation_forward": {
+          "attempted_rows": 128,
+          "timesteps": 1024,
+          "cells": 3,
+          "scalar_inverse_calls": 21810,
+          "population_linear_solves": 3072,
+          "controller_iterations": 7270,
+          "maximum_mass_error": 6.661338147750939e-16,
+          "maximum_controller_residual": 4.9960036108132044e-15,
+          "maximum_population_residual": 2.220446049250313e-16,
+          "completed_rows": 128
+        },
+        "joint_dev_forward": {
+          "attempted_rows": 256,
+          "timesteps": 2048,
+          "cells": 3,
+          "scalar_inverse_calls": 43569,
+          "population_linear_solves": 6144,
+          "controller_iterations": 14523,
+          "maximum_mass_error": 7.771561172376096e-16,
+          "maximum_controller_residual": 4.9960036108132044e-15,
+          "maximum_population_residual": 2.220446049250313e-16,
+          "completed_rows": 256
+        }
+      },
+      "remote_archive_copy": "/home/qian-qi/work/hcsn-c0011f66-fixedh-pilot-20261222-v1/collected/SEED_101.zip",
+      "independent_audit": {
+        "report_path": "tools/hcsn/fixed_upper_pilot_20261222/results/AUDIT_FIVE_SEEDS_FINAL_ROG.json",
+        "report_sha256": "638b383c071812c8e97b30bdb934251e10ec989def449c2e1f61c176bdbeade2",
+        "checks_passed": 2089,
+        "errors": 0,
+        "scope": {
+          "fitting_performed": false,
+          "physics_replayed": false,
+          "bp_replayed": false,
+          "feature_authenticity": "conditional on retained features; source identities are evidence, not execution attestation",
+          "adam_gradients": "saved gradients replayed; gradient equations not recomputed",
+          "armijo": "independent objective plus recorded exact decision; roundoff-ambiguous trials listed",
+          "endpoint_lock": "recorded contract assertion; the boolean is not independent proof of execution order",
+          "failure_logs": "truncated logs cannot reproduce full original log SHA256"
+        }
+      },
+      "physics_replay": {
+        "report_path": "tools/hcsn/fixed_upper_pilot_20261222/results/PHYSICS_REPLAY.json",
+        "report_sha256": "9f7b4bf31923e3661652e0684b78b8dbd00eebdd0e77079a0f7719cb4139120a",
+        "status": "passed",
+        "maximum_scaled_error": 1.1727579017053951e-15,
+        "scope": [
+          "independent CE/logit and gradient aggregation on retained checkpoints",
+          "reuses the qualified frozen physics/VJP implementation, not an independent PDE solver",
+          "replays two saved minibatches per seed and fixed endpoint feature rows",
+          "no optimizer, hyperparameter selection, new training endpoint, or test data",
+          "host timing is verification overhead, not a new training-speed measurement"
+        ]
+      }
+    }
+  ],
+  "accounting": {
+    "scientific_process_wall_seconds": 844.3796110350002,
+    "scientific_process_cpu_seconds": 834.8776321519999,
+    "plan_execute_collect_wall_seconds": 1296.5264107880648,
+    "monetary_cost": null,
+    "monetary_cost_status": "not reported by provider adapter; no currency cost inferred",
+    "completed_seed_count": 5,
+    "failed_seed_count": 0,
+    "observed_plan_wall_sum_seconds": 85.06098792538978,
+    "scientific_submit_attempts": 5,
+    "task_owned_allocations": 5,
+    "task_owned_releases": 5,
+    "operation_wall_seconds_including_rejections": {
+      "plan": 85.06098792538978,
+      "execute": 1149.573903705692,
+      "inspect": 0.32233454193919897,
+      "collect": 61.89151915698312
+    },
+    "successful_operation_wall_seconds": {
+      "plan": 72.84099533734843,
+      "execute": 1149.4683214956895,
+      "collect": 61.89151915698312
+    },
+    "all_recorded_operation_wall_seconds": 1296.848745330004,
+    "read_only_inspect_wall_seconds": 0.32233454193919897,
+    "scientific_deadline_seconds_each": 555,
+    "resource_wall_limit_seconds_each": 600,
+    "per_operation_receipt_accounting": [
+      {
+        "operation": "collect",
+        "request_id": "hcsn-c0011f66-fixedh-pilot-20261222-s101-v1",
+        "elapsed_seconds": 11.917002920992672,
+        "exit_code": 0,
+        "router_state": "COLLECTED",
+        "receipt_name": "hcsn-c0011f66-fixedh-pilot-20261222-s101-v1-native-collect-1.result.json",
+        "sha256": "52c4816aa760de3a0f52fced53e3bf72a77c3323d0c09f17babbd8e5a169868c"
+      },
+      {
+        "operation": "execute",
+        "request_id": "hcsn-c0011f66-fixedh-pilot-20261222-s101-v1",
+        "elapsed_seconds": 224.49978294991888,
+        "exit_code": 0,
+        "router_state": "REMOTE_TERMINAL",
+        "receipt_name": "hcsn-c0011f66-fixedh-pilot-20261222-s101-v1-native-execute-1.result.json",
+        "sha256": "02b1e488503b0d8e96cfabeace1a6f2f80909598e3d670a21b98605eb452fe5f"
+      },
+      {
+        "operation": "plan",
+        "request_id": "hcsn-c0011f66-fixedh-pilot-20261222-s101-v1",
+        "elapsed_seconds": 20.169072728138417,
+        "exit_code": 0,
+        "router_state": "PLANNED",
+        "receipt_name": "hcsn-c0011f66-fixedh-pilot-20261222-s101-v1-native-plan-1.result.json",
+        "sha256": "cd28f11ad62cf83550b47226e20b80505d3605b9944bb3b3aa9c2ace4a389f5b"
+      },
+      {
+        "operation": "execute",
+        "request_id": "hcsn-c0011f66-fixedh-pilot-20261222-s11-v1",
+        "elapsed_seconds": 0.10558221000246704,
+        "exit_code": 2,
+        "router_state": null,
+        "receipt_name": "hcsn-c0011f66-fixedh-pilot-20261222-s11-v1-execute.result.json",
+        "sha256": "13e1acc6b9d4f6d0ca9cb0e02ccd80485bcfb1270eac9728270c021264ae046a"
+      },
+      {
+        "operation": "collect",
+        "request_id": "hcsn-c0011f66-fixedh-pilot-20261222-s11-v1",
+        "elapsed_seconds": 11.428764390992,
+        "exit_code": 0,
+        "router_state": "COLLECTED",
+        "receipt_name": "hcsn-c0011f66-fixedh-pilot-20261222-s11-v1-native-collect-1.result.json",
+        "sha256": "4614c50437ffa0e7f788b8c138ef373a569dfaef0494ad13d833212c38e1b1c6"
+      },
+      {
+        "operation": "execute",
+        "request_id": "hcsn-c0011f66-fixedh-pilot-20261222-s11-v1",
+        "elapsed_seconds": 226.78595736296847,
+        "exit_code": 0,
+        "router_state": "REMOTE_TERMINAL",
+        "receipt_name": "hcsn-c0011f66-fixedh-pilot-20261222-s11-v1-native-execute-1.result.json",
+        "sha256": "4aa82fbed89940f7d00f9b6a08e76873e7faef4bae23989800816dbabe036388"
+      },
+      {
+        "operation": "plan",
+        "request_id": "hcsn-c0011f66-fixedh-pilot-20261222-s11-v1",
+        "elapsed_seconds": 15.771682664984837,
+        "exit_code": 0,
+        "router_state": "PLANNED",
+        "receipt_name": "hcsn-c0011f66-fixedh-pilot-20261222-s11-v1-plan.result.json",
+        "sha256": "5b2cbc6046df260fa67120820e15ee5f15652811758055493a7cfafcc0b1c93d"
+      },
+      {
+        "operation": "inspect",
+        "request_id": "hcsn-c0011f66-fixedh-pilot-20261222-s29-v1",
+        "elapsed_seconds": 0.11670719995163381,
+        "exit_code": 2,
+        "router_state": null,
+        "receipt_name": "hcsn-c0011f66-fixedh-pilot-20261222-s29-v1-inspect-1797993884653448857.result.json",
+        "sha256": "e9c5dbcbda34b69c212702215366874f6968f0262a46c65d9223264614625fba"
+      },
+      {
+        "operation": "collect",
+        "request_id": "hcsn-c0011f66-fixedh-pilot-20261222-s29-v1",
+        "elapsed_seconds": 13.583586204098538,
+        "exit_code": 0,
+        "router_state": "COLLECTED",
+        "receipt_name": "hcsn-c0011f66-fixedh-pilot-20261222-s29-v1-native-collect-1.result.json",
+        "sha256": "cad289b5f7cbe3504acf6f54289d344c73bba68698b58ef483dd648c9693d20d"
+      },
+      {
+        "operation": "execute",
+        "request_id": "hcsn-c0011f66-fixedh-pilot-20261222-s29-v1",
+        "elapsed_seconds": 244.3384410208091,
+        "exit_code": 0,
+        "router_state": "REMOTE_TERMINAL",
+        "receipt_name": "hcsn-c0011f66-fixedh-pilot-20261222-s29-v1-native-execute-1.result.json",
+        "sha256": "6b67c248d3710ffaa093a162141075ac265b5829826f2b8ae04d1c90de7dd26a"
+      },
+      {
+        "operation": "plan",
+        "request_id": "hcsn-c0011f66-fixedh-pilot-20261222-s29-v1",
+        "elapsed_seconds": 11.876763974083588,
+        "exit_code": 0,
+        "router_state": "PLANNED",
+        "receipt_name": "hcsn-c0011f66-fixedh-pilot-20261222-s29-v1-native-plan-sunfo1.result.json",
+        "sha256": "ddcb936ce39b5f86873393e21d24ce904f32f72b8c570a8d15ab0f45af4eeb14"
+      },
+      {
+        "operation": "plan",
+        "request_id": "hcsn-c0011f66-fixedh-pilot-20261222-s29-v1",
+        "elapsed_seconds": 12.21999258804135,
+        "exit_code": 2,
+        "router_state": null,
+        "receipt_name": "hcsn-c0011f66-fixedh-pilot-20261222-s29-v1-plan.result.json",
+        "sha256": "d0dfa9bc8c2ff6edc708e283b03b1ae39319041965ca04fc7ad957a596bc166f"
+      },
+      {
+        "operation": "collect",
+        "request_id": "hcsn-c0011f66-fixedh-pilot-20261222-s47-v1",
+        "elapsed_seconds": 12.309245489072055,
+        "exit_code": 0,
+        "router_state": "COLLECTED",
+        "receipt_name": "hcsn-c0011f66-fixedh-pilot-20261222-s47-v1-native-collect-1.result.json",
+        "sha256": "1a2aa66d3c59686d9bde564b418f678d24082d8b31c7f9685e6d7c2abf70863d"
+      },
+      {
+        "operation": "execute",
+        "request_id": "hcsn-c0011f66-fixedh-pilot-20261222-s47-v1",
+        "elapsed_seconds": 217.84726546495222,
+        "exit_code": 0,
+        "router_state": "REMOTE_TERMINAL",
+        "receipt_name": "hcsn-c0011f66-fixedh-pilot-20261222-s47-v1-native-execute-1.result.json",
+        "sha256": "6e00d7bf147f1e4fac063b3334d4de5e029c2cd7f4732635a0c9eb2b8223e5ec"
+      },
+      {
+        "operation": "plan",
+        "request_id": "hcsn-c0011f66-fixedh-pilot-20261222-s47-v1",
+        "elapsed_seconds": 12.65361018315889,
+        "exit_code": 0,
+        "router_state": "PLANNED",
+        "receipt_name": "hcsn-c0011f66-fixedh-pilot-20261222-s47-v1-native-plan-1.result.json",
+        "sha256": "3938936ce694ee1bcadfa88507573f0d1eb052939b50c2a5f4ed6caf4ed8fe92"
+      },
+      {
+        "operation": "collect",
+        "request_id": "hcsn-c0011f66-fixedh-pilot-20261222-s71-v1",
+        "elapsed_seconds": 12.652920151827857,
+        "exit_code": 0,
+        "router_state": "COLLECTED",
+        "receipt_name": "hcsn-c0011f66-fixedh-pilot-20261222-s71-v1-native-collect-1.result.json",
+        "sha256": "3348c5e8e614487072a5a1c7429e3fc09f3c3c76d33788818615605aa54d6f63"
+      },
+      {
+        "operation": "execute",
+        "request_id": "hcsn-c0011f66-fixedh-pilot-20261222-s71-v1",
+        "elapsed_seconds": 235.99687469704077,
+        "exit_code": 0,
+        "router_state": "REMOTE_TERMINAL",
+        "receipt_name": "hcsn-c0011f66-fixedh-pilot-20261222-s71-v1-native-execute-1.result.json",
+        "sha256": "6454c4330f7e36d79f9e060adc97ff6501463d2bb70adcbac5d63ba5e446c33c"
+      },
+      {
+        "operation": "plan",
+        "request_id": "hcsn-c0011f66-fixedh-pilot-20261222-s71-v1",
+        "elapsed_seconds": 12.3698657869827,
+        "exit_code": 0,
+        "router_state": "PLANNED",
+        "receipt_name": "hcsn-c0011f66-fixedh-pilot-20261222-s71-v1-native-plan-sunfo1.result.json",
+        "sha256": "727b2a16ee7f159267b469a0054b8a0ec45e4911439cd55ad624ff680c0b8b00"
+      },
+      {
+        "operation": "inspect",
+        "request_id": "hcsn-c0011f66-fixedh-pilot-20261222-s11-v1",
+        "elapsed_seconds": 0.10338203003630042,
+        "exit_code": 0,
+        "router_state": "PLANNED",
+        "receipt_name": "native-inspect-s11-v1.result.json",
+        "sha256": "cb655de65be9097e0d57ff78b508eddf3daaabba19cae7997d8ce9830e09703f"
+      },
+      {
+        "operation": "inspect",
+        "request_id": "hcsn-c0011f66-fixedh-pilot-20261222-s29-v1",
+        "elapsed_seconds": 0.10224531195126474,
+        "exit_code": 2,
+        "router_state": null,
+        "receipt_name": "native-inspect-s29-v1.result.json",
+        "sha256": "7b19bd9e506e7224b414154b71b84e97576c18963cc6f6ad0827ea7b2e074a3e"
+      }
+    ],
+    "timing_relationship": "Scientific wall time is contained within execute command wall time; they must not be added. Command totals exclude human/tool gaps and are not end-to-end elapsed time.",
+    "verification_overhead": {
+      "physics_replay_host": "rog",
+      "wall_seconds": 5.339999998919666,
+      "cpu_seconds": 5.284222576,
+      "fitting_performed": false
+    },
+    "pre_dispatch_rejections": {
+      "cli_argument_refusals": 2,
+      "resource_plan_refusals": 1,
+      "scientific_runs_repeated": 0
+    }
+  },
+  "original_unknown_request_replayed": false,
+  "other_task_runtime_touched": false,
+  "native_cli_contract": [
+    {
+      "operation": "help_execute",
+      "exit_code": 0,
+      "stdout": "usage: bootstrap_fixed.py execute [-h] --request-id REQUEST_ID\n\noptions:\n  -h, --help            show this help message and exit\n  --request-id REQUEST_ID\n",
+      "stderr": ""
+    },
+    {
+      "operation": "help_inspect",
+      "exit_code": 0,
+      "stdout": "usage: bootstrap_fixed.py inspect [-h] --request-id REQUEST_ID\n\noptions:\n  -h, --help            show this help message and exit\n  --request-id REQUEST_ID\n",
+      "stderr": ""
+    },
+    {
+      "operation": "help_collect",
+      "exit_code": 0,
+      "stdout": "usage: bootstrap_fixed.py collect [-h] --request-id REQUEST_ID\n                                  [--max-bytes MAX_BYTES]\n\noptions:\n  -h, --help            show this help message and exit\n  --request-id REQUEST_ID\n  --max-bytes MAX_BYTES\n",
+      "stderr": ""
+    }
+  ],
+  "controller_correction": {
+    "reason": "--json is accepted for plan/evaluate but not execute/inspect/collect; the frozen helper's initial execute/inspect commands were rejected by argparse before dispatch.",
+    "parser_refusal_stderr": "usage: bootstrap_fixed.py [-h] [--version]\n                          {evaluate,plan,execute,inspect,collect,adoption-intent,authorize-adoption,retire-private-stage-absent,batch-plan,batch-execute,batch-inspect,batch-collect} ...\nbootstrap_fixed.py: error: unrecognized arguments: --json\n",
+    "stderr_sha256": "8aebe42210f05bae708698a5cc4dc043049633cc1625629746a2c9b2e882602b",
+    "frozen_scientific_sources_modified": false,
+    "correction": "Use verified native CLI argv without --json for execute/inspect/collect, retaining the same original request IDs and every refusal receipt."
+  },
+  "routing_authorization": {
+    "reason": "tomas existing runtime belongs outside this task and must not be touched. Protocol fixes task-owned Colab CPU but does not fix an account.",
+    "authorized_by": "parent/root under user's cloud computation authorization",
+    "new_serial_order": [
+      11,
+      29,
+      47,
+      71,
+      101
+    ],
+    "effective_account": "sunfo",
+    "conditions": [
+      "Prior task's collected outputs verified and owned allocation release confirmed",
+      "Inspect confirms original 29 REQUEST_NOT_FOUND and no allocation/scientific job",
+      "Scientific source bytes, seed, input data, CPU profile and 600-second budget remain unchanged"
+    ],
+    "transport_id_policy": "Keep original request IDs if accepted; only an explicit account-intent conflict may use a linked transport-only ID after parent coordination."
+  },
+  "controller_patch": {
+    "schema": "hepta.hcsn.fixed-H.controller-correction.v1",
+    "before_commit": "836edf60ca41ba26eee07a67fb123d554d1c5c44",
+    "before_sha256": "ed85d9ed5cafca67cd89a55faabb5d1784ca73b27ecd3b63699c1e1ecbe452ea",
+    "after_sha256": "174267fea8a7ea07422a54f279f16232414c693d5c5560d2bb16b62bf8c9302a",
+    "static_argv_matched_live_help_job": "1a2a0ca0dcf-d253-e9f6",
+    "base_argv": "argv = [str(ENTRY), args.action, '--request-id', task['request_id']]",
+    "plan_only_extra": "argv += ['--provider', 'colab', '--account', task['account'], '--accelerator', 'cpu', '--timeout', '600', '--source', str(source.resolve()), '--artifact', task['artifact'], '--colab-resource-profile', PROFILE, '--json']",
+    "build_function_ast_unchanged": true,
+    "all_five_frozen_sources_unchanged": true,
+    "account_summary": "requested_account separate from actual router account",
+    "scientific_execution_repeated": false,
+    "cas_transfer": {
+      "mode": 384,
+      "sha256": "174267fea8a7ea07422a54f279f16232414c693d5c5560d2bb16b62bf8c9302a",
+      "size": 15288,
+      "version": "66306:32792413:15288:1797994596227484088:1797994596229433802",
+      "written": 15288
+    },
+    "format_execution": {
+      "host": "desktop",
+      "job_id": "1a2a0d5234c-d253-eb20",
+      "schema": "hepta.hcsn.fixed-H.cloud-helper-format.v1",
+      "source_directory": "/home/qian-qi/work/hcsn-c0011f66a271-buildqual-20261222/source",
+      "source_baseline": "48e46d169f1d56a6cdc156c520e10c9cc927bdb4",
+      "command": [
+        "/home/qian-qi/.cargo/bin/just",
+        "fmt"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.2616618820466101,
+      "stdout": "",
+      "stderr": "",
+      "files_checked": 24,
+      "before_matches": true,
+      "after_unchanged": true,
+      "scope": "Task-owned isolated source snapshot; tools/hcsn Python is outside repository formatter Python groups."
+    },
+    "remote_patch_file": "/home/qian-qi/work/hcsn-c0011f66-fixedh-pilot-20261222-v1/CONTROLLER_ARGV_FIX.patch",
+    "deployment_status": "Applied by expected-version CAS to task-owned remote helper; frozen scientific package unchanged."
+  },
+  "recovery_checkpoint": {
+    "reason": "Local exec-server disconnected after ENOSPC reported by independent audit; ongoing cloud states preserved outside local workspace.",
+    "remote_path": "/home/qian-qi/work/hcsn-c0011f66-fixedh-pilot-20261222-v1/CLOUD_EXECUTION_CHECKPOINT_2.json"
+  },
+  "canonical_repository": {
+    "host": "rog",
+    "path": "/home/qian-qi/work/hcsn-c0011f66-recovery-20261222-v1/source",
+    "parent_reported_head": "2daab039",
+    "root_agents_sha256": "c3f80e8386eb170b00af1e21de40d770c4941e464915687e728e2d14a7e79480",
+    "helper_transfer": {
+      "mode": 384,
+      "sha256": "174267fea8a7ea07422a54f279f16232414c693d5c5560d2bb16b62bf8c9302a",
+      "size": 15288,
+      "version": "66306:32793400:15288:1797995484120927056:1797995484123926347",
+      "written": 15288
+    }
+  },
+  "draft": false,
+  "final_ready": true,
+  "published_receipt_index": [
+    {
+      "name": "hcsn-c0011f66-fixedh-pilot-20261222-s101-v1-native-collect-1.result.json",
+      "original_sha256": "52c4816aa760de3a0f52fced53e3bf72a77c3323d0c09f17babbd8e5a169868c",
+      "published_sha256": "52c4816aa760de3a0f52fced53e3bf72a77c3323d0c09f17babbd8e5a169868c",
+      "bytes": 4705,
+      "raw_path": "/home/qian-qi/work/hcsn-c0011f66-fixedh-pilot-20261222-v1/receipts/hcsn-c0011f66-fixedh-pilot-20261222-s101-v1-native-collect-1.result.json"
+    },
+    {
+      "name": "hcsn-c0011f66-fixedh-pilot-20261222-s101-v1-native-collect-1.started.json",
+      "original_sha256": "26f613d7044b1106440361dafea4b42e53014ff24253e89ce6f183aa01566f3e",
+      "published_sha256": "26f613d7044b1106440361dafea4b42e53014ff24253e89ce6f183aa01566f3e",
+      "bytes": 599,
+      "raw_path": "/home/qian-qi/work/hcsn-c0011f66-fixedh-pilot-20261222-v1/receipts/hcsn-c0011f66-fixedh-pilot-20261222-s101-v1-native-collect-1.started.json"
+    },
+    {
+      "name": "hcsn-c0011f66-fixedh-pilot-20261222-s101-v1-native-execute-1.result.json",
+      "original_sha256": "02b1e488503b0d8e96cfabeace1a6f2f80909598e3d670a21b98605eb452fe5f",
+      "published_sha256": "02b1e488503b0d8e96cfabeace1a6f2f80909598e3d670a21b98605eb452fe5f",
+      "bytes": 3111,
+      "raw_path": "/home/qian-qi/work/hcsn-c0011f66-fixedh-pilot-20261222-v1/receipts/hcsn-c0011f66-fixedh-pilot-20261222-s101-v1-native-execute-1.result.json"
+    },
+    {
+      "name": "hcsn-c0011f66-fixedh-pilot-20261222-s101-v1-native-execute-1.started.json",
+      "original_sha256": "c1e59d7805da87bf5ce5bafaf0da6670f4d4994e33a176dd497a82f4a812d075",
+      "published_sha256": "c1e59d7805da87bf5ce5bafaf0da6670f4d4994e33a176dd497a82f4a812d075",
+      "bytes": 593,
+      "raw_path": "/home/qian-qi/work/hcsn-c0011f66-fixedh-pilot-20261222-v1/receipts/hcsn-c0011f66-fixedh-pilot-20261222-s101-v1-native-execute-1.started.json"
+    },
+    {
+      "name": "hcsn-c0011f66-fixedh-pilot-20261222-s101-v1-native-plan-1.result.json",
+      "original_sha256": "cd28f11ad62cf83550b47226e20b80505d3605b9944bb3b3aa9c2ace4a389f5b",
+      "published_sha256": "cd28f11ad62cf83550b47226e20b80505d3605b9944bb3b3aa9c2ace4a389f5b",
+      "bytes": 1078,
+      "raw_path": "/home/qian-qi/work/hcsn-c0011f66-fixedh-pilot-20261222-v1/receipts/hcsn-c0011f66-fixedh-pilot-20261222-s101-v1-native-plan-1.result.json"
+    },
+    {
+      "name": "hcsn-c0011f66-fixedh-pilot-20261222-s101-v1-native-plan-1.started.json",
+      "original_sha256": "d88f16fa6550e7ae85a1d80193a5f73c66cbe8c1e5e4c0d5a4953299d419509f",
+      "published_sha256": "d88f16fa6550e7ae85a1d80193a5f73c66cbe8c1e5e4c0d5a4953299d419509f",
+      "bytes": 938,
+      "raw_path": "/home/qian-qi/work/hcsn-c0011f66-fixedh-pilot-20261222-v1/receipts/hcsn-c0011f66-fixedh-pilot-20261222-s101-v1-native-plan-1.started.json"
+    },
+    {
+      "name": "hcsn-c0011f66-fixedh-pilot-20261222-s11-v1-execute.result.json",
+      "original_sha256": "13e1acc6b9d4f6d0ca9cb0e02ccd80485bcfb1270eac9728270c021264ae046a",
+      "published_sha256": "13e1acc6b9d4f6d0ca9cb0e02ccd80485bcfb1270eac9728270c021264ae046a",
+      "bytes": 705,
+      "raw_path": "/home/qian-qi/work/hcsn-c0011f66-fixedh-pilot-20261222-v1/receipts/hcsn-c0011f66-fixedh-pilot-20261222-s11-v1-execute.result.json"
+    },
+    {
+      "name": "hcsn-c0011f66-fixedh-pilot-20261222-s11-v1-execute.started.json",
+      "original_sha256": "c5a4f64baf5b925a291f17c72a0244031070c39754c38d4ba72fec94826f2b12",
+      "published_sha256": "c5a4f64baf5b925a291f17c72a0244031070c39754c38d4ba72fec94826f2b12",
+      "bytes": 618,
+      "raw_path": "/home/qian-qi/work/hcsn-c0011f66-fixedh-pilot-20261222-v1/receipts/hcsn-c0011f66-fixedh-pilot-20261222-s11-v1-execute.started.json"
+    },
+    {
+      "name": "hcsn-c0011f66-fixedh-pilot-20261222-s11-v1-native-collect-1.result.json",
+      "original_sha256": "4614c50437ffa0e7f788b8c138ef373a569dfaef0494ad13d833212c38e1b1c6",
+      "published_sha256": "4614c50437ffa0e7f788b8c138ef373a569dfaef0494ad13d833212c38e1b1c6",
+      "bytes": 4697,
+      "raw_path": "/home/qian-qi/work/hcsn-c0011f66-fixedh-pilot-20261222-v1/receipts/hcsn-c0011f66-fixedh-pilot-20261222-s11-v1-native-collect-1.result.json"
+    },
+    {
+      "name": "hcsn-c0011f66-fixedh-pilot-20261222-s11-v1-native-collect-1.started.json",
+      "original_sha256": "911af321d0d38f2d5735cf183f476c44114f4f0487e76f0bf6ad81eba5675f87",
+      "published_sha256": "911af321d0d38f2d5735cf183f476c44114f4f0487e76f0bf6ad81eba5675f87",
+      "bytes": 609,
+      "raw_path": "/home/qian-qi/work/hcsn-c0011f66-fixedh-pilot-20261222-v1/receipts/hcsn-c0011f66-fixedh-pilot-20261222-s11-v1-native-collect-1.started.json"
+    },
+    {
+      "name": "hcsn-c0011f66-fixedh-pilot-20261222-s11-v1-native-execute-1.result.json",
+      "original_sha256": "4aa82fbed89940f7d00f9b6a08e76873e7faef4bae23989800816dbabe036388",
+      "published_sha256": "4aa82fbed89940f7d00f9b6a08e76873e7faef4bae23989800816dbabe036388",
+      "bytes": 3108,
+      "raw_path": "/home/qian-qi/work/hcsn-c0011f66-fixedh-pilot-20261222-v1/receipts/hcsn-c0011f66-fixedh-pilot-20261222-s11-v1-native-execute-1.result.json"
+    },
+    {
+      "name": "hcsn-c0011f66-fixedh-pilot-20261222-s11-v1-native-execute-1.started.json",
+      "original_sha256": "5499275d7ae7f9fefdd48fb13934de0da315257f87383dabfcc32808bbffa7cd",
+      "published_sha256": "5499275d7ae7f9fefdd48fb13934de0da315257f87383dabfcc32808bbffa7cd",
+      "bytes": 597,
+      "raw_path": "/home/qian-qi/work/hcsn-c0011f66-fixedh-pilot-20261222-v1/receipts/hcsn-c0011f66-fixedh-pilot-20261222-s11-v1-native-execute-1.started.json"
+    },
+    {
+      "name": "hcsn-c0011f66-fixedh-pilot-20261222-s11-v1-plan.result.json",
+      "original_sha256": "5b2cbc6046df260fa67120820e15ee5f15652811758055493a7cfafcc0b1c93d",
+      "published_sha256": "5b2cbc6046df260fa67120820e15ee5f15652811758055493a7cfafcc0b1c93d",
+      "bytes": 705,
+      "raw_path": "/home/qian-qi/work/hcsn-c0011f66-fixedh-pilot-20261222-v1/receipts/hcsn-c0011f66-fixedh-pilot-20261222-s11-v1-plan.result.json"
+    },
+    {
+      "name": "hcsn-c0011f66-fixedh-pilot-20261222-s11-v1-plan.started.json",
+      "original_sha256": "2b8efa7fd72893e6ce85e9f2584b5c3748ca6bb64a3c097cf57f0a56afb18752",
+      "published_sha256": "2b8efa7fd72893e6ce85e9f2584b5c3748ca6bb64a3c097cf57f0a56afb18752",
+      "bytes": 944,
+      "raw_path": "/home/qian-qi/work/hcsn-c0011f66-fixedh-pilot-20261222-v1/receipts/hcsn-c0011f66-fixedh-pilot-20261222-s11-v1-plan.started.json"
+    },
+    {
+      "name": "hcsn-c0011f66-fixedh-pilot-20261222-s29-v1-inspect-1797993884653448857.result.json",
+      "original_sha256": "e9c5dbcbda34b69c212702215366874f6968f0262a46c65d9223264614625fba",
+      "published_sha256": "e9c5dbcbda34b69c212702215366874f6968f0262a46c65d9223264614625fba",
+      "bytes": 725,
+      "raw_path": "/home/qian-qi/work/hcsn-c0011f66-fixedh-pilot-20261222-v1/receipts/hcsn-c0011f66-fixedh-pilot-20261222-s29-v1-inspect-1797993884653448857.result.json"
+    },
+    {
+      "name": "hcsn-c0011f66-fixedh-pilot-20261222-s29-v1-inspect-1797993884653448857.started.json",
+      "original_sha256": "acdc4ea2ad1a98fa556d1aab6f86d757d13acbfcbbc0ded0e6b3a8c004753ae8",
+      "published_sha256": "acdc4ea2ad1a98fa556d1aab6f86d757d13acbfcbbc0ded0e6b3a8c004753ae8",
+      "bytes": 618,
+      "raw_path": "/home/qian-qi/work/hcsn-c0011f66-fixedh-pilot-20261222-v1/receipts/hcsn-c0011f66-fixedh-pilot-20261222-s29-v1-inspect-1797993884653448857.started.json"
+    },
+    {
+      "name": "hcsn-c0011f66-fixedh-pilot-20261222-s29-v1-native-collect-1.result.json",
+      "original_sha256": "cad289b5f7cbe3504acf6f54289d344c73bba68698b58ef483dd648c9693d20d",
+      "published_sha256": "cad289b5f7cbe3504acf6f54289d344c73bba68698b58ef483dd648c9693d20d",
+      "bytes": 4700,
+      "raw_path": "/home/qian-qi/work/hcsn-c0011f66-fixedh-pilot-20261222-v1/receipts/hcsn-c0011f66-fixedh-pilot-20261222-s29-v1-native-collect-1.result.json"
+    },
+    {
+      "name": "hcsn-c0011f66-fixedh-pilot-20261222-s29-v1-native-collect-1.started.json",
+      "original_sha256": "1f746146766ea4d06ff9eeb86211d43c4ffc84cb5464f2e5b66b8e68bc4d346d",
+      "published_sha256": "1f746146766ea4d06ff9eeb86211d43c4ffc84cb5464f2e5b66b8e68bc4d346d",
+      "bytes": 621,
+      "raw_path": "/home/qian-qi/work/hcsn-c0011f66-fixedh-pilot-20261222-v1/receipts/hcsn-c0011f66-fixedh-pilot-20261222-s29-v1-native-collect-1.started.json"
+    },
+    {
+      "name": "hcsn-c0011f66-fixedh-pilot-20261222-s29-v1-native-execute-1.result.json",
+      "original_sha256": "6b67c248d3710ffaa093a162141075ac265b5829826f2b8ae04d1c90de7dd26a",
+      "published_sha256": "6b67c248d3710ffaa093a162141075ac265b5829826f2b8ae04d1c90de7dd26a",
+      "bytes": 3107,
+      "raw_path": "/home/qian-qi/work/hcsn-c0011f66-fixedh-pilot-20261222-v1/receipts/hcsn-c0011f66-fixedh-pilot-20261222-s29-v1-native-execute-1.result.json"
+    },
+    {
+      "name": "hcsn-c0011f66-fixedh-pilot-20261222-s29-v1-native-execute-1.started.json",
+      "original_sha256": "2865277724a946341019b0f3ad2a308067c5a7f5ba2961fb76e28a73eba2cf6a",
+      "published_sha256": "2865277724a946341019b0f3ad2a308067c5a7f5ba2961fb76e28a73eba2cf6a",
+      "bytes": 605,
+      "raw_path": "/home/qian-qi/work/hcsn-c0011f66-fixedh-pilot-20261222-v1/receipts/hcsn-c0011f66-fixedh-pilot-20261222-s29-v1-native-execute-1.started.json"
+    },
+    {
+      "name": "hcsn-c0011f66-fixedh-pilot-20261222-s29-v1-native-plan-sunfo1.result.json",
+      "original_sha256": "ddcb936ce39b5f86873393e21d24ce904f32f72b8c570a8d15ab0f45af4eeb14",
+      "published_sha256": "ddcb936ce39b5f86873393e21d24ce904f32f72b8c570a8d15ab0f45af4eeb14",
+      "bytes": 1080,
+      "raw_path": "/home/qian-qi/work/hcsn-c0011f66-fixedh-pilot-20261222-v1/receipts/hcsn-c0011f66-fixedh-pilot-20261222-s29-v1-native-plan-sunfo1.result.json"
+    },
+    {
+      "name": "hcsn-c0011f66-fixedh-pilot-20261222-s29-v1-native-plan-sunfo1.started.json",
+      "original_sha256": "dabd43dfa584b1947f8a8020a4161adc3056b6af3aa991ae311e1f378d1cc583",
+      "published_sha256": "dabd43dfa584b1947f8a8020a4161adc3056b6af3aa991ae311e1f378d1cc583",
+      "bytes": 982,
+      "raw_path": "/home/qian-qi/work/hcsn-c0011f66-fixedh-pilot-20261222-v1/receipts/hcsn-c0011f66-fixedh-pilot-20261222-s29-v1-native-plan-sunfo1.started.json"
+    },
+    {
+      "name": "hcsn-c0011f66-fixedh-pilot-20261222-s29-v1-plan.result.json",
+      "original_sha256": "d0dfa9bc8c2ff6edc708e283b03b1ae39319041965ca04fc7ad957a596bc166f",
+      "published_sha256": "d0dfa9bc8c2ff6edc708e283b03b1ae39319041965ca04fc7ad957a596bc166f",
+      "bytes": 697,
+      "raw_path": "/home/qian-qi/work/hcsn-c0011f66-fixedh-pilot-20261222-v1/receipts/hcsn-c0011f66-fixedh-pilot-20261222-s29-v1-plan.result.json"
+    },
+    {
+      "name": "hcsn-c0011f66-fixedh-pilot-20261222-s29-v1-plan.started.json",
+      "original_sha256": "ee04cea2b2d3f9d1c78dfba1098a87dc0083f6077762f340c86151df3fbbbd7d",
+      "published_sha256": "ee04cea2b2d3f9d1c78dfba1098a87dc0083f6077762f340c86151df3fbbbd7d",
+      "bytes": 944,
+      "raw_path": "/home/qian-qi/work/hcsn-c0011f66-fixedh-pilot-20261222-v1/receipts/hcsn-c0011f66-fixedh-pilot-20261222-s29-v1-plan.started.json"
+    },
+    {
+      "name": "hcsn-c0011f66-fixedh-pilot-20261222-s47-v1-native-collect-1.result.json",
+      "original_sha256": "1a2aa66d3c59686d9bde564b418f678d24082d8b31c7f9685e6d7c2abf70863d",
+      "published_sha256": "1a2aa66d3c59686d9bde564b418f678d24082d8b31c7f9685e6d7c2abf70863d",
+      "bytes": 4700,
+      "raw_path": "/home/qian-qi/work/hcsn-c0011f66-fixedh-pilot-20261222-v1/receipts/hcsn-c0011f66-fixedh-pilot-20261222-s47-v1-native-collect-1.result.json"
+    },
+    {
+      "name": "hcsn-c0011f66-fixedh-pilot-20261222-s47-v1-native-collect-1.started.json",
+      "original_sha256": "512f09abd1f38db59e1f87fee68847868aa78e65af6ff76c5c17b029679b7a52",
+      "published_sha256": "512f09abd1f38db59e1f87fee68847868aa78e65af6ff76c5c17b029679b7a52",
+      "bytes": 596,
+      "raw_path": "/home/qian-qi/work/hcsn-c0011f66-fixedh-pilot-20261222-v1/receipts/hcsn-c0011f66-fixedh-pilot-20261222-s47-v1-native-collect-1.started.json"
+    },
+    {
+      "name": "hcsn-c0011f66-fixedh-pilot-20261222-s47-v1-native-execute-1.result.json",
+      "original_sha256": "6e00d7bf147f1e4fac063b3334d4de5e029c2cd7f4732635a0c9eb2b8223e5ec",
+      "published_sha256": "6e00d7bf147f1e4fac063b3334d4de5e029c2cd7f4732635a0c9eb2b8223e5ec",
+      "bytes": 3108,
+      "raw_path": "/home/qian-qi/work/hcsn-c0011f66-fixedh-pilot-20261222-v1/receipts/hcsn-c0011f66-fixedh-pilot-20261222-s47-v1-native-execute-1.result.json"
+    },
+    {
+      "name": "hcsn-c0011f66-fixedh-pilot-20261222-s47-v1-native-execute-1.started.json",
+      "original_sha256": "46d932ccabb62e99bf34c8076fd6b7d469c3d20f389a58c6131d49a48a2025d9",
+      "published_sha256": "46d932ccabb62e99bf34c8076fd6b7d469c3d20f389a58c6131d49a48a2025d9",
+      "bytes": 542,
+      "raw_path": "/home/qian-qi/work/hcsn-c0011f66-fixedh-pilot-20261222-v1/receipts/hcsn-c0011f66-fixedh-pilot-20261222-s47-v1-native-execute-1.started.json"
+    },
+    {
+      "name": "hcsn-c0011f66-fixedh-pilot-20261222-s47-v1-native-plan-1.result.json",
+      "original_sha256": "3938936ce694ee1bcadfa88507573f0d1eb052939b50c2a5f4ed6caf4ed8fe92",
+      "published_sha256": "3938936ce694ee1bcadfa88507573f0d1eb052939b50c2a5f4ed6caf4ed8fe92",
+      "bytes": 1074,
+      "raw_path": "/home/qian-qi/work/hcsn-c0011f66-fixedh-pilot-20261222-v1/receipts/hcsn-c0011f66-fixedh-pilot-20261222-s47-v1-native-plan-1.result.json"
+    },
+    {
+      "name": "hcsn-c0011f66-fixedh-pilot-20261222-s47-v1-native-plan-1.started.json",
+      "original_sha256": "3fe4f135f1374dc33d8b3ab635d13cca7268a8ff267d80b088c586b6657145a8",
+      "published_sha256": "3fe4f135f1374dc33d8b3ab635d13cca7268a8ff267d80b088c586b6657145a8",
+      "bytes": 935,
+      "raw_path": "/home/qian-qi/work/hcsn-c0011f66-fixedh-pilot-20261222-v1/receipts/hcsn-c0011f66-fixedh-pilot-20261222-s47-v1-native-plan-1.started.json"
+    },
+    {
+      "name": "hcsn-c0011f66-fixedh-pilot-20261222-s71-v1-native-collect-1.result.json",
+      "original_sha256": "3348c5e8e614487072a5a1c7429e3fc09f3c3c76d33788818615605aa54d6f63",
+      "published_sha256": "3348c5e8e614487072a5a1c7429e3fc09f3c3c76d33788818615605aa54d6f63",
+      "bytes": 4700,
+      "raw_path": "/home/qian-qi/work/hcsn-c0011f66-fixedh-pilot-20261222-v1/receipts/hcsn-c0011f66-fixedh-pilot-20261222-s71-v1-native-collect-1.result.json"
+    },
+    {
+      "name": "hcsn-c0011f66-fixedh-pilot-20261222-s71-v1-native-collect-1.started.json",
+      "original_sha256": "40316a5fe0b93ebdead2f76c4b80cde35489f3e450500aa993ee86495818b910",
+      "published_sha256": "40316a5fe0b93ebdead2f76c4b80cde35489f3e450500aa993ee86495818b910",
+      "bytes": 586,
+      "raw_path": "/home/qian-qi/work/hcsn-c0011f66-fixedh-pilot-20261222-v1/receipts/hcsn-c0011f66-fixedh-pilot-20261222-s71-v1-native-collect-1.started.json"
+    },
+    {
+      "name": "hcsn-c0011f66-fixedh-pilot-20261222-s71-v1-native-execute-1.result.json",
+      "original_sha256": "6454c4330f7e36d79f9e060adc97ff6501463d2bb70adcbac5d63ba5e446c33c",
+      "published_sha256": "6454c4330f7e36d79f9e060adc97ff6501463d2bb70adcbac5d63ba5e446c33c",
+      "bytes": 3108,
+      "raw_path": "/home/qian-qi/work/hcsn-c0011f66-fixedh-pilot-20261222-v1/receipts/hcsn-c0011f66-fixedh-pilot-20261222-s71-v1-native-execute-1.result.json"
+    },
+    {
+      "name": "hcsn-c0011f66-fixedh-pilot-20261222-s71-v1-native-execute-1.started.json",
+      "original_sha256": "e6c9547b00d510257adb5387811cb12c56801a9569a8fd766a7d7b6b66258ce1",
+      "published_sha256": "e6c9547b00d510257adb5387811cb12c56801a9569a8fd766a7d7b6b66258ce1",
+      "bytes": 585,
+      "raw_path": "/home/qian-qi/work/hcsn-c0011f66-fixedh-pilot-20261222-v1/receipts/hcsn-c0011f66-fixedh-pilot-20261222-s71-v1-native-execute-1.started.json"
+    },
+    {
+      "name": "hcsn-c0011f66-fixedh-pilot-20261222-s71-v1-native-plan-sunfo1.result.json",
+      "original_sha256": "727b2a16ee7f159267b469a0054b8a0ec45e4911439cd55ad624ff680c0b8b00",
+      "published_sha256": "727b2a16ee7f159267b469a0054b8a0ec45e4911439cd55ad624ff680c0b8b00",
+      "bytes": 1078,
+      "raw_path": "/home/qian-qi/work/hcsn-c0011f66-fixedh-pilot-20261222-v1/receipts/hcsn-c0011f66-fixedh-pilot-20261222-s71-v1-native-plan-sunfo1.result.json"
+    },
+    {
+      "name": "hcsn-c0011f66-fixedh-pilot-20261222-s71-v1-native-plan-sunfo1.started.json",
+      "original_sha256": "430d0a4e11cce68850ae5ad736f08f281eaa9e0196e48f807c1e2611a0ce1277",
+      "published_sha256": "430d0a4e11cce68850ae5ad736f08f281eaa9e0196e48f807c1e2611a0ce1277",
+      "bytes": 961,
+      "raw_path": "/home/qian-qi/work/hcsn-c0011f66-fixedh-pilot-20261222-v1/receipts/hcsn-c0011f66-fixedh-pilot-20261222-s71-v1-native-plan-sunfo1.started.json"
+    },
+    {
+      "name": "native-inspect-s11-v1.result.json",
+      "original_sha256": "cb655de65be9097e0d57ff78b508eddf3daaabba19cae7997d8ce9830e09703f",
+      "published_sha256": "97354692a15cef7ea853ec9dcfdb298dfd865494b52628892d2b6af42f51da48",
+      "bytes": 526,
+      "raw_path": "/home/qian-qi/work/hcsn-c0011f66-fixedh-pilot-20261222-v1/receipts/native-inspect-s11-v1.result.json"
+    },
+    {
+      "name": "native-inspect-s29-v1.result.json",
+      "original_sha256": "7b19bd9e506e7224b414154b71b84e97576c18963cc6f6ad0827ea7b2e074a3e",
+      "published_sha256": "7f0589be5d5173b257495ed3e30768f617a730895bfd66de3e4a95c25678a835",
+      "bytes": 553,
+      "raw_path": "/home/qian-qi/work/hcsn-c0011f66-fixedh-pilot-20261222-v1/receipts/native-inspect-s29-v1.result.json"
+    }
+  ],
+  "raw_receipts_retained_on_rog": "/home/qian-qi/work/hcsn-c0011f66-fixedh-pilot-20261222-v1/receipts",
+  "publication_scope": "Sanitized operation summaries and command start receipts; original raw responses and runtime endpoint details retained only in the task staging directory.",
+  "final_validation": {
+    "algebra_audit": {
+      "path": "tools/hcsn/fixed_upper_pilot_20261222/results/AUDIT_FIVE_SEEDS_FINAL_ROG.json",
+      "sha256": "638b383c071812c8e97b30bdb934251e10ec989def449c2e1f61c176bdbeade2",
+      "bytes": 298566,
+      "checks": 10475,
+      "errors": 0,
+      "complete_five_seed_aggregate": true
+    },
+    "physics_replay": {
+      "path": "tools/hcsn/fixed_upper_pilot_20261222/results/PHYSICS_REPLAY.json",
+      "sha256": "9f7b4bf31923e3661652e0684b78b8dbd00eebdd0e77079a0f7719cb4139120a",
+      "bytes": 19822,
+      "status": "passed",
+      "parameter_updates_performed": 0,
+      "scope": [
+        "independent CE/logit and gradient aggregation on retained checkpoints",
+        "reuses the qualified frozen physics/VJP implementation, not an independent PDE solver",
+        "replays two saved minibatches per seed and fixed endpoint feature rows",
+        "no optimizer, hyperparameter selection, new training endpoint, or test data",
+        "host timing is verification overhead, not a new training-speed measurement"
+      ]
+    },
+    "artifact_and_current_frozen_science_hashes_verified": true
+  },
+  "final_ready_scope": "Transport, immutable artifacts, resource release, accounting and stated finite validation for this five-seed pilot; not a claim that the wider HCSN research objective or performance advantages are proved.",
+  "pre_dispatch_rejection_resolution": "The initial execute/inspect --json invocations were parser refusals; original request inspection proved no dispatch. The tomas NO_READY_ACCOUNT plan created no request; account-only sunfo routing was explicitly authorized. All scientific run receipts show one submit."
+}

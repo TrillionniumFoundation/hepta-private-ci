@@ -1,0 +1,52 @@
+{
+  "schema": "hepta.hcsn.native-affine-renewal.input-preservation.v2",
+  "historical_manifest_sha256": "82ac8e48b43f73f407b700a83dcdc830a85223a96c4bb979c29938af75f8ad30",
+  "historical_manifest_verified": true,
+  "trajectory_sha256": "26327a1e89b56620bd27d52ee9f509b1caf18902cf7165421238b74c86c5bc5b",
+  "trajectory_bytes": 725001,
+  "collection_request": {
+    "host": "pocket4",
+    "executable": "/home/alex/.local/share/heptatrader/laya-runtime/venvs/20261021-rocm714-torch213-transformers5202/bin/python",
+    "args": [
+      "-c",
+      "import json,hashlib\nfrom pathlib import Path\nbase=Path('/home/alex/hcsn_direct_c7da57679085');old=base/'hia_renewal';q=base/'hia_renewal_qualification_explicit_gates_v2';g=base/'hia_renewal_gate_regression_v2'\nfor line in (old/'FILES_SHA256.tsv').read_text().splitlines()[1:]:\n sha,n,blob,path=line.split('\\t');b=(old/Path(path).name).read_bytes()\n if hashlib.sha256(b).hexdigest()!=sha or len(b)!=int(n):raise RuntimeError('historical artifact changed')\npaths={'QUALIFICATION.json':q/'QUALIFICATION.json','QUALIFICATION_STDOUT.log':q/'stdout.log','QUALIFICATION_STDERR.log':q/'stderr.log','GATE_REGRESSION.json':g/'GATE_REGRESSION.json'}\nprint(json.dumps({'historical_manifest_verified':True,'files':{n:p.read_text() for n,p in paths.items()},'trajectory_sha256':hashlib.sha256((q/'TRAJECTORIES.json').read_bytes()).hexdigest(),'trajectory_bytes':(q/'TRAJECTORIES.json').stat().st_size}))"
+    ],
+    "cwd": "/home/alex/hcsn_direct_c7da57679085",
+    "timeout_seconds": 60,
+    "idempotency_key": "hcsn-event-hia-renewal-explicit-gates-collect-v2"
+  },
+  "collection_launch": {
+    "audit_recorded": true,
+    "job": {
+      "args": [
+        "-c",
+        "import json,hashlib\nfrom pathlib import Path\nbase=Path('/home/alex/hcsn_direct_c7da57679085');old=base/'hia_renewal';q=base/'hia_renewal_qualification_explicit_gates_v2';g=base/'hia_renewal_gate_regression_v2'\nfor line in (old/'FILES_SHA256.tsv').read_text().splitlines()[1:]:\n sha,n,blob,path=line.split('\\t');b=(old/Path(path).name).read_bytes()\n if hashlib.sha256(b).hexdigest()!=sha or len(b)!=int(n):raise RuntimeError('historical artifact changed')\npaths={'QUALIFICATION.json':q/'QUALIFICATION.json','QUALIFICATION_STDOUT.log':q/'stdout.log','QUALIFICATION_STDERR.log':q/'stderr.log','GATE_REGRESSION.json':g/'GATE_REGRESSION.json'}\nprint(json.dumps({'historical_manifest_verified':True,'files':{n:p.read_text() for n,p in paths.items()},'trajectory_sha256':hashlib.sha256((q/'TRAJECTORIES.json').read_bytes()).hexdigest(),'trajectory_bytes':(q/'TRAJECTORIES.json').stat().st_size}))"
+      ],
+      "created_unix_ms": 1798395302662,
+      "cwd": "/home/alex/hcsn_direct_c7da57679085",
+      "env_keys": [],
+      "executable": "/home/alex/.local/share/heptatrader/laya-runtime/venvs/20261021-rocm714-torch213-transformers5202/bin/python",
+      "execution_mode": "operator",
+      "host": "pocket4",
+      "id": "1a2b8b69306-49c7-865",
+      "idempotency_key": "hcsn-event-hia-renewal-explicit-gates-collect-v2",
+      "launch_error": null,
+      "launch_state": "launched",
+      "remote_job_dir": "/home/alex/.local/state/hepta-runtime-mac-worker/jobs/1a2b8b69306-49c7-865",
+      "request_digest": "a49a529424c1551610d5b5d1cbaff5f5a4c4047e4eb3e4e33bd4bc4906b4b09e",
+      "request_fingerprint": 11860883364858910000,
+      "ssh_target": "hepta-pocket4",
+      "system_jobctl": false,
+      "unit": "hepta-runtime-job-1a2b8b69306-49c7-865"
+    },
+    "launch": {
+      "backend": "systemd",
+      "launcher_pid": null,
+      "ok": true,
+      "unit": "hepta-runtime-job-1a2b8b69306-49c7-865"
+    },
+    "local_record_pending": false,
+    "reused": false
+  },
+  "scope": "Actual post-run validation of all 18 historical input files against their original manifest; new full replay trajectory hash unchanged."
+}

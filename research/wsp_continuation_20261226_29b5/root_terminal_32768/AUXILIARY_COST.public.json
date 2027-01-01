@@ -1,0 +1,204 @@
+{
+  "completed": true,
+  "control_cost_exclusions": [
+    "guard selection outside timed predict",
+    "read-only FENV/audit checks outside timed predict",
+    "data validation and shared serialization",
+    "deployment runtime scheduling",
+    "new shared-forward functional qualification"
+  ],
+  "count_only_shared_schedule": {
+    "all_five_output_if_preserving_full_4x48_head_calls": 126264,
+    "all_five_output_if_shared_encoder_calls": 56142,
+    "all_five_output_if_shared_represent_calls": 32768,
+    "encoder_calls_avoided": 70122,
+    "new_shared_implementation_or_word_equivalence_qualification_performed": false,
+    "one_child_belief_shared_encoder_calls": 32768,
+    "one_child_full_MLP_encoder_calls": 56142,
+    "one_child_unguarded_complete_calls": 56142,
+    "original_4x48_head_calls": 126264,
+    "original_complete_represent_calls": 126264,
+    "original_encoder_calls": 126264,
+    "represent_calls_avoided": 93496,
+    "runtime_speedup_predicted_from_counts": false
+  },
+  "new_Actor_calls": 0,
+  "new_endpoints": 0,
+  "new_entropy": 0,
+  "new_worlds": 0,
+  "no_registered_method_superiority_or_compute_adjusted_population_test": true,
+  "observed_n": 32768,
+  "observed_root_SUBMIT_count": 23374,
+  "offline_research_costs": {
+    "endpoint_CPU_seconds": 69.198682008,
+    "serialization_CPU_seconds": 4.034467155,
+    "statistics_CPU_seconds": 27.862957585,
+    "whole_wall": 295.30055715600247,
+    "whole_worker_CPU_including_import_and_exit": 221.042718
+  },
+  "paired_IID_candidate_predict_cost_difference": "0 by frozen public scope; no candidate is called on declared IID support",
+  "paired_IID_total_control_cost_proved_zero": false,
+  "pooled_gain_and_auxiliary_predict_cost_half_OOD_so_ratio_unchanged": true,
+  "postprocessing_CPU_seconds": 0.16307530400000003,
+  "postprocessing_presentation_fix": "Unsuccessful B17 has no registered beta lower bound; its hypothetical beta ratio is omitted. Existing model-word audit and cost values unchanged; no model or audit rerun. Clarify IID zero is candidate-predict cost only; control cost is not proved zero.",
+  "rows": [
+    {
+      "child_predict_CPU_microseconds_per_OOD_world": 191.60468481445312,
+      "child_predict_CPU_microseconds_per_invoked_prediction": 268.6105207495508,
+      "child_predict_CPU_per_OOD_world_exact": "784812789/4096000000000",
+      "child_predict_wall_seconds": 8.858595589,
+      "complete_child_predict_returns": 23374,
+      "conditional_beta_break_even_exact": null,
+      "conditional_beta_break_even_if_measured_cost_is_a_valid_upper_bound": null,
+      "empirical_gain_break_even": {
+        "independent": {
+          "break_even_exact": null,
+          "gain_exact": "-1584948441839525101/147573952589676412928",
+          "nonnegative_price_possible_from_empirical_mean": false,
+          "utility_per_CPU_second_break_even": null
+        },
+        "learned": {
+          "break_even_exact": null,
+          "gain_exact": "-1394743397007873919/147573952589676412928",
+          "nonnegative_price_possible_from_empirical_mean": false,
+          "utility_per_CPU_second_break_even": null
+        }
+      },
+      "encoder_words_identical_to_parent": true,
+      "label": "b17",
+      "non_network_artifact_bytes_identical_to_parent": true,
+      "registered_beta_lower_applicable": false,
+      "this_is_not_a_population_compute_upper_bound": true,
+      "three_continuation_head_rows_identical_to_parent": true,
+      "whole_child_predict_CPU_seconds": 6.278502312
+    },
+    {
+      "child_predict_CPU_microseconds_per_OOD_world": 161.69390093994141,
+      "child_predict_CPU_microseconds_per_invoked_prediction": 226.67860640027382,
+      "child_predict_CPU_per_OOD_world_exact": "2649192873/16384000000000",
+      "child_predict_wall_seconds": 7.195864303,
+      "complete_child_predict_returns": 23374,
+      "conditional_beta_break_even_exact": "1638400000/2649192873",
+      "conditional_beta_break_even_if_measured_cost_is_a_valid_upper_bound": 0.6184525168772036,
+      "empirical_gain_break_even": {
+        "independent": {
+          "break_even_exact": "500669674492597251953125/11651273472339232161792",
+          "gain_exact": "256342873340209793/36893488147419103232",
+          "nonnegative_price_possible_from_empirical_mean": true,
+          "utility_per_CPU_second_break_even": 42.97124049840687
+        },
+        "learned": {
+          "break_even_exact": "145472699591277673828125/3883757824113077387264",
+          "gain_exact": "223446066572202507/36893488147419103232",
+          "nonnegative_price_possible_from_empirical_mean": true,
+          "utility_per_CPU_second_break_even": 37.456686585368864
+        }
+      },
+      "encoder_words_identical_to_parent": true,
+      "label": "ball_direct",
+      "non_network_artifact_bytes_identical_to_parent": true,
+      "registered_beta_lower_applicable": true,
+      "this_is_not_a_population_compute_upper_bound": true,
+      "three_continuation_head_rows_identical_to_parent": true,
+      "whole_child_predict_CPU_seconds": 5.298385746
+    },
+    {
+      "child_predict_CPU_microseconds_per_OOD_world": 161.14102905273438,
+      "child_predict_CPU_microseconds_per_invoked_prediction": 225.9035355523231,
+      "child_predict_CPU_per_OOD_world_exact": "132006731/819200000000",
+      "child_predict_wall_seconds": 7.557237912,
+      "complete_child_predict_returns": 23374,
+      "conditional_beta_break_even_exact": "81920000/132006731",
+      "conditional_beta_break_even_if_measured_cost_is_a_valid_upper_bound": 0.6205744160121653,
+      "empirical_gain_break_even": {
+        "independent": {
+          "break_even_exact": "454571449989563456640625/9289147883468707856384",
+          "gain_exact": "1163702911973282449/147573952589676412928",
+          "nonnegative_price_possible_from_empirical_mean": true,
+          "utility_per_CPU_second_break_even": 48.935753385790605
+        },
+        "learned": {
+          "break_even_exact": "24683913925842426171875/580571742716794241024",
+          "gain_exact": "63190819650156611/9223372036854775808",
+          "nonnegative_price_possible_from_empirical_mean": true,
+          "utility_per_CPU_second_break_even": 42.51656102023443
+        }
+      },
+      "encoder_words_identical_to_parent": true,
+      "label": "ball_adam",
+      "non_network_artifact_bytes_identical_to_parent": true,
+      "registered_beta_lower_applicable": true,
+      "this_is_not_a_population_compute_upper_bound": true,
+      "three_continuation_head_rows_identical_to_parent": true,
+      "whole_child_predict_CPU_seconds": 5.28026924
+    },
+    {
+      "child_predict_CPU_microseconds_per_OOD_world": 151.5150330505371,
+      "child_predict_CPU_microseconds_per_invoked_prediction": 212.40885612218705,
+      "child_predict_CPU_per_OOD_world_exact": "4964844603/32768000000000",
+      "child_predict_wall_seconds": 6.797982941,
+      "complete_child_predict_returns": 23374,
+      "conditional_beta_break_even_exact": "3276800000/4964844603",
+      "conditional_beta_break_even_if_measured_cost_is_a_valid_upper_bound": 0.6600005160322638,
+      "empirical_gain_break_even": {
+        "independent": {
+          "break_even_exact": "1603145822939210603515625/21835617484397673971712",
+          "gain_exact": "820810661344875829/73786976294838206464",
+          "nonnegative_price_possible_from_empirical_mean": true,
+          "utility_per_CPU_second_break_even": 73.41884533765602
+        },
+        "learned": {
+          "break_even_exact": "2790603493791008064453125/43671234968795347943424",
+          "gain_exact": "1428788988820996129/147573952589676412928",
+          "nonnegative_price_possible_from_empirical_mean": true,
+          "utility_per_CPU_second_break_even": 63.9002651467263
+        }
+      },
+      "encoder_words_identical_to_parent": false,
+      "label": "full_mlp_adam",
+      "non_network_artifact_bytes_identical_to_parent": true,
+      "registered_beta_lower_applicable": true,
+      "this_is_not_a_population_compute_upper_bound": true,
+      "three_continuation_head_rows_identical_to_parent": false,
+      "whole_child_predict_CPU_seconds": 4.964844603
+    }
+  ],
+  "schema": "hepta.root-scope.auxiliary-cost-readback.v1",
+  "source_bound_call_count_not_hardware_BLAS_trace": true,
+  "sources": {
+    "models": {
+      "b17": {
+        "bytes": 162017,
+        "sha256": "cbf8412a0633853f97f4b7aa284e2afca9f38c79e8f8d6d0a6bd0b4711e6af54"
+      },
+      "ball_adam": {
+        "bytes": 162016,
+        "sha256": "58010714fd40da0b9d78a542a9889cac4ec3c31f95e4900262393cb433208690"
+      },
+      "ball_direct": {
+        "bytes": 162019,
+        "sha256": "00706cd6043c6d7e9fe17fe376d57bd893bd1da06e8d95394e466005b7f8b220"
+      },
+      "e6": {
+        "bytes": 172222,
+        "sha256": "da7e77018f55126fe75cb83b1013ac117b444314228438a1e1abde866b620e3d"
+      },
+      "full_mlp_adam": {
+        "bytes": 162400,
+        "sha256": "34399e4fdb596bb4f3ef0893588e9d19e145ab3a8c8211df561b91b13cd62042"
+      }
+    },
+    "process": {
+      "bytes": 695,
+      "sha256": "3bb6f79166b041d40f0f2516530f9a68ebd27240266530cc6e988948c0080a88"
+    },
+    "request": {
+      "bytes": 11586,
+      "sha256": "23a79d1c7629646e3d8aeffbc3e0f6a3b0dd2d31fc171de0b30f56b447a17a50"
+    },
+    "worker": {
+      "bytes": 3853,
+      "sha256": "3532c281f0099f73b74b6b7150b4419efacc2131f333539a2bd9bca7eadc719e"
+    }
+  }
+}

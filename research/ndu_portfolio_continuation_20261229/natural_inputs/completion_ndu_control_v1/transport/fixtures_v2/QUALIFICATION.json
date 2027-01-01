@@ -1,0 +1,219 @@
+{
+  "affinity": [
+    0
+  ],
+  "cases": [
+    {
+      "name": "normal",
+      "passed": true,
+      "stable_log": {
+        "bytes": 15,
+        "sha256": "a4bfb072723075ebbab48f1c36043166cbcfb91099ae10ba0a09608f60a4b64d"
+      },
+      "supervisor": {
+        "adopted_descendants": [],
+        "affinity": [
+          0
+        ],
+        "all_reaped": [
+          {
+            "pid": 8,
+            "returncode": 0
+          }
+        ],
+        "cleanup": {
+          "complete": true,
+          "killed_pids": [],
+          "seconds": 1.268900086870417e-05
+        },
+        "complete_tree_quiescent": true,
+        "error": null,
+        "leader_left_descendants": false,
+        "passed": true,
+        "per_process_rlimit_as": [
+          268435456,
+          268435456
+        ],
+        "schema": "hepta.completion-scientific-supervision.v1",
+        "scientific_deadline_seconds": 2,
+        "scientific_exit_code": 0,
+        "scientific_leader_pid": 8,
+        "scientific_seconds": 0.20237135799834505,
+        "scientific_timeout": false,
+        "subreaper_readback": true,
+        "supervisor_pid": 7,
+        "whole_tree_memory_enforcement": "requires separate authoritative runtime receipt"
+      },
+      "unrelated_sibling_alive": true
+    },
+    {
+      "name": "exit7",
+      "passed": true,
+      "stable_log": {
+        "bytes": 15,
+        "sha256": "a4bfb072723075ebbab48f1c36043166cbcfb91099ae10ba0a09608f60a4b64d"
+      },
+      "supervisor": {
+        "adopted_descendants": [],
+        "affinity": [
+          0
+        ],
+        "all_reaped": [
+          {
+            "pid": 10,
+            "returncode": 7
+          }
+        ],
+        "cleanup": {
+          "complete": true,
+          "killed_pids": [],
+          "seconds": 7.332799577852711e-05
+        },
+        "complete_tree_quiescent": true,
+        "error": null,
+        "leader_left_descendants": false,
+        "passed": false,
+        "per_process_rlimit_as": [
+          268435456,
+          268435456
+        ],
+        "schema": "hepta.completion-scientific-supervision.v1",
+        "scientific_deadline_seconds": 2,
+        "scientific_exit_code": 7,
+        "scientific_leader_pid": 10,
+        "scientific_seconds": 0.05368601800000761,
+        "scientific_timeout": false,
+        "subreaper_readback": true,
+        "supervisor_pid": 9,
+        "whole_tree_memory_enforcement": "requires separate authoritative runtime receipt"
+      },
+      "unrelated_sibling_alive": true
+    },
+    {
+      "name": "orphan_writer",
+      "passed": true,
+      "stable_log": {
+        "bytes": 18,
+        "sha256": "67aaa94aaf2ae82ef940e95d3a9fcc80c33b390cee9396ff68f3f6719d38e170"
+      },
+      "supervisor": {
+        "adopted_descendants": [
+          {
+            "pid": 13,
+            "returncode": -9
+          }
+        ],
+        "affinity": [
+          0
+        ],
+        "all_reaped": [
+          {
+            "pid": 12,
+            "returncode": 0
+          },
+          {
+            "pid": 13,
+            "returncode": -9
+          }
+        ],
+        "cleanup": {
+          "complete": true,
+          "killed_pids": [
+            13
+          ],
+          "seconds": 0.008273526997072622
+        },
+        "complete_tree_quiescent": true,
+        "error": null,
+        "leader_left_descendants": true,
+        "passed": false,
+        "per_process_rlimit_as": [
+          268435456,
+          268435456
+        ],
+        "schema": "hepta.completion-scientific-supervision.v1",
+        "scientific_deadline_seconds": 2,
+        "scientific_exit_code": 0,
+        "scientific_leader_pid": 12,
+        "scientific_seconds": 0.2775417209995794,
+        "scientific_timeout": false,
+        "subreaper_readback": true,
+        "supervisor_pid": 11,
+        "whole_tree_memory_enforcement": "requires separate authoritative runtime receipt"
+      },
+      "unrelated_sibling_alive": true
+    },
+    {
+      "name": "timeout_writer",
+      "passed": true,
+      "stable_log": {
+        "bytes": 1908,
+        "sha256": "caedf86a2861a90dc88e9a44c113812b3caa0a1c5f11ffef2d7342a68eace19d"
+      },
+      "supervisor": {
+        "adopted_descendants": [
+          {
+            "pid": 16,
+            "returncode": -9
+          }
+        ],
+        "affinity": [
+          0
+        ],
+        "all_reaped": [
+          {
+            "pid": 15,
+            "returncode": -9
+          },
+          {
+            "pid": 16,
+            "returncode": -9
+          }
+        ],
+        "cleanup": {
+          "complete": true,
+          "killed_pids": [
+            15,
+            16
+          ],
+          "seconds": 0.0389265530029661
+        },
+        "complete_tree_quiescent": true,
+        "error": null,
+        "leader_left_descendants": false,
+        "passed": false,
+        "per_process_rlimit_as": [
+          268435456,
+          268435456
+        ],
+        "schema": "hepta.completion-scientific-supervision.v1",
+        "scientific_deadline_seconds": 1.5,
+        "scientific_exit_code": -9,
+        "scientific_leader_pid": 15,
+        "scientific_seconds": 1.5495007890058332,
+        "scientific_timeout": true,
+        "subreaper_readback": true,
+        "supervisor_pid": 14,
+        "whole_tree_memory_enforcement": "requires separate authoritative runtime receipt"
+      },
+      "unrelated_sibling_alive": true
+    }
+  ],
+  "errors": [],
+  "passed": true,
+  "per_process_rlimit_as": [
+    268435456,
+    268435456
+  ],
+  "qualifier": {
+    "bytes": 6210,
+    "sha256": "ccc2654421bdc5fb1883e283f98dc8f8d3f1ebda0938cfd47177b55be8b6fba7"
+  },
+  "schema": "hepta.completion-supervisor-fixtures.v2",
+  "scientific_source_modified": false,
+  "scope": "Actual owned standard-library process fixtures only; no Torch/model/native solver/data execution",
+  "supervisor": {
+    "bytes": 7348,
+    "sha256": "ff8dcce924dcb68d73e586d6c1f66b09059407e494f6e37f8f8a95b8fb81d403"
+  }
+}

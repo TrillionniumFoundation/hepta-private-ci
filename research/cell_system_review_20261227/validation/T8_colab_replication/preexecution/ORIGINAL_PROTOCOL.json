@@ -1,0 +1,169 @@
+{
+  "adaptive_acceptance": {
+    "armijo_fraction_denominator": 4,
+    "armijo_fraction_numerator": 1,
+    "on_computed_zero_shared_gradient": "Stop before native invocation and report unused budget; no claim of exact stationarity.",
+    "on_reject": "Hold current parameters, log the candidate as rejected, shrink the next step by floor division by 2; a rejection at minimum step ends the fit. Never retry an unresolved native call.",
+    "on_zero_actual_update": "Log candidate and both scalar calls, hold current parameters, stop, and report unused proposal budget.",
+    "predicate": "Require the outward interval lower bound on the exact training directional derivative to be strictly positive, and interval lower bound on U(candidate)-U(current) >= outward upper bound of (1/4)*max(0,directional_derivative_upper)+1e-12. This additive floor is fixed.",
+    "strict_improvement_floor_decimal": "0.000000000001",
+    "target": "Exact real Bellman objective defined by the saved binary64 world constants and exact Q32 policy coordinates."
+  },
+  "assessment_order": "Durably save all72 completed fit records, costs, curvature/guard logs and full native receipt, validate exact seed/arm coverage, then and only then generate assessment worlds.",
+  "assessment_seed_offset": 57000000,
+  "assessment_worlds": 32,
+  "center_denominator": 128,
+  "constructor": "H=10,beta=exact rational represented by binary64 .6,A=sum(beta**j,j=0..H-1),v=A*q,a=-beta**H*q,rho=1/2,m=m0+xi. P(next_plus|state,e)=(1+rho*e)/2; reward(state,e)=a*(e-m); terminal(state)=v*state/rho-v*m; initial=(1/2,1/2). Compute each saved reward/terminal coefficient as an exact Fraction then round once to binary64.",
+  "cost_scope": {
+    "common": "Training generation, native initialization, final guard close, barriers, assessment and aggregate report work are identified separately. Guard close is additionally attributed to guard aggregate.",
+    "complete_process": "Supervisor reports complete child CPU/wall through process exit, including startup, reports and final IO. Do not represent logical or posterior avoided calls as measured speed.",
+    "durable_fit": "An outer per-fit timer starts before fit dispatch and ends after candidate and fit-summary flush/fsync. Cost-journal serialization/fsync is separately timed and included in final complete-fit costs.",
+    "engine": "Keep original fit diagnostics timers; guarded fit includes first arithmetic import, mu construction, every guard computation and durable guard/proof logs.",
+    "nested_costs": "Guard subcomponents are inside fit totals and must not be added twice."
+  },
+  "delta_bound_q32": 134217728,
+  "execution_arm_order": "Rotate the three declared arms by family_index modulo3; retain all arms and all families.",
+  "failure_scope": "One scientific attempt; no automatic retry, reroll, family replacement, extra partition or assessment-driven tuning. Preserve all failures and partial outputs.",
+  "family_catalog_order": {
+    "absolute_center_numerators": [
+      9,
+      27,
+      53
+    ],
+    "gamma_binary64": [
+      -0.125,
+      -0.15
+    ],
+    "nested_order": [
+      "absolute_center_numerator",
+      "sign",
+      "q_denominator",
+      "gamma"
+    ],
+    "q_denominators": [
+      64,
+      32
+    ],
+    "signs": [
+      -1,
+      1
+    ]
+  },
+  "fixed_monotone_gate_rule": "Use the identical Armijo-plus-floor predicate as adaptive. On the first rejection, hold and stop: the deterministic next fixed proposal would repeat exactly; report unused budget.",
+  "fresh_draw_scope": "Same 24 catalog families and same three-point support. Fresh PRNG seeds can yield repeated exact coefficients; keep all twelve observations.",
+  "frozen_T4_source_commit": "42a5717d4c79f04160998724c8efb3b3eb366475",
+  "frozen_T6_source_commit": "9f1ae4287ce04762858634d5551618aa94c6cfb4",
+  "frozen_T7_bundle_sha256": "00f48921842e6c535997f6786d850ddf4c2ac53b8e3da7dc8313dbe291def13c",
+  "frozen_T7_source_commit": "d03960646fbb1b00f2a7a54b13c453dc74e1c603",
+  "gradient_absolute_limit": 12,
+  "guard": {
+    "derivative_source": "Existing current_bound.tied_derivative; exact binary64 endpoint fractions; tied derivative is the sum of both partials.",
+    "factor_denominator": 16,
+    "factor_numerator": 9,
+    "historical_results_loaded": false,
+    "independent_new_implementation": true,
+    "maximum_guard_checks": 1152,
+    "maximum_second_AD_layers": 720,
+    "maximum_unique_world_propagations": 72,
+    "maximum_world_propagations_per_fit": 3,
+    "mu_source": "Fresh actual saved training coefficients; full-box directed second AD and positive-kappa product bound; require each distinct world to have a positive proved bound, then downward mean with actual twelve-world multiplicity.",
+    "name": "whole_box_Armijo_A_only",
+    "on_invalid_input_or_io": "Abort and preserve partial evidence; do not swallow integrity, nonfinite or native errors.",
+    "on_unproved_bound": "Continue the original backtracking rule unchanged; no subdivision or old-result lookup.",
+    "placement": "Before diagnostics, proposal or native call at each candidate-loop entry.",
+    "precision_decimal_digits": 80,
+    "same_state_cache": "Reuse only the same fit Q32 coordinates and exact binary64 G endpoints; still log/count every loop entry.",
+    "strict_remainder_predicate": "(9/16)*max(abs(G_lower),abs(G_upper))**2/(2*mu) < exact Fraction(1,10**12); equality continues.",
+    "subintervals": 1
+  },
+  "horizon": 10,
+  "hyperparameter_search": false,
+  "hyperparameter_search_scope": "No external hyperparameter tuning or assessment-driven selection. The predeclared training-only backtracking line search counts every rejected candidate in the budget.",
+  "id": "cells-ndu-T8-online-armijo-A-guard-20261227-v1",
+  "independent_data_custody": false,
+  "initial_parameters_q32": [
+    0,
+    0
+  ],
+  "initial_step_q32": 134217728,
+  "interval_contract": "Python IEEE binary64 operations with one nextafter outward on each elementary operation; no decimal reinterpretation of saved world constants. Bound values and tied-policy derivative. Fixed decimal floor is bracketed from an exact Fraction.",
+  "jitter_denominator": 1024,
+  "jitter_numerators": [
+    -1,
+    0,
+    1
+  ],
+  "limits": {
+    "address_space_bytes": 1073741824,
+    "child_cpu_seconds": 240,
+    "child_wall_seconds": 300,
+    "file_bytes": 33554432
+  },
+  "max_candidate_proposals_per_fit": 48,
+  "maximum_native_call_formula": "24 catalog families * 3 arms * 48 proposals * 2 coordinates",
+  "maximum_native_calls": 6912,
+  "methods": [
+    "monotone_backtracking",
+    "armijo_a_guarded_backtracking",
+    "fixed_monotone_gate"
+  ],
+  "minimum_step_q32": 1,
+  "native_image_sha256": "89f1f72ae942c163dc481579fb56ccaf75512ae69a81641d7c512f514d27f099",
+  "native_journal": "Fsync intent before every scalar call and returned after validated value; unknown intent aborts attempt without retry or counting zero.",
+  "native_learning_rate": "Per-candidate step_q32 under the frozen deterministic schedule; both coordinates use the same step. Native delta bound remains initial_step_q32.",
+  "normalization": "All arms use the same T4 shared_broadcast gradient averaged over12 training worlds and maxabs normalization. Both coordinates remain tied.",
+  "original_baseline": "Call the exact frozen T7 fit directly with its original monotone_backtracking arm. Fixed gate directly calls its original arm.",
+  "outer_execution_timeout_seconds": 360,
+  "parameter_bound_q32": 3865470566,
+  "partial_fit_retention": "After each fit, fsync candidate/guard/proof logs and append+flush+fsync completed fit and cost records before the next fit. Retain partial attempts.",
+  "predeclared_limits_note": "Root science approval received; source review plus GitHub freeze still required before any fresh world, fit or native call.",
+  "preregistered_run_status": "source_and_protocol_only_no_data_generated",
+  "primary_endpoints": [
+    "For every family, final Q32 integers and entire accepted-state sequence equal between guard and baseline.",
+    "Guard candidate trajectory is the numerically identical prefix of baseline, excluding arm labels, global sequence offsets and clocks.",
+    "Every true guard has a valid strict proof and baseline omitted suffix has no accepts and the same final state.",
+    "Actual native calls, candidates, diagnostics, proof work, durable IO, CPU and wall differences; retain zero benefit or regressions."
+  ],
+  "production_claims": {
+    "RSI_claimed": false,
+    "full_lifecycle_net_benefit_claimed": false,
+    "general_agent_quality_improvement_claimed": false,
+    "native_forward_or_gradient": false,
+    "new_agentd_acknowledgements": 0,
+    "production_nonlinear_ndu_registered": false
+  },
+  "replicate_seeds": [
+    278001,
+    278002,
+    278003,
+    278004,
+    278005,
+    278006,
+    278007,
+    278008,
+    278009,
+    278010,
+    278011,
+    278012,
+    278013,
+    278014,
+    278015,
+    278016,
+    278017,
+    278018,
+    278019,
+    278020,
+    278021,
+    278022,
+    278023,
+    278024
+  ],
+  "schema": "hepta.cell.ndu-T8-protocol.v1",
+  "scope": "Fresh draws in the same 24 artificial interior families and same three-point support; known finite tied model; online guard cost and path equivalence.",
+  "secondary_endpoint": "Report all fixed-gate comparisons and all assessment outcomes. Equal primary endpoints imply identical primary-arm assessment, not improved quality.",
+  "source_review_rule": "The guard extension numerical AST, after removal of its disclosed guard/report-only additions, must equal original frozen T7 fit.",
+  "step_reset": "Reset per fit only; adaptive halves on rejection and retains reduced step after acceptance; fixed arms retain initial step.",
+  "training_seed_offset": 19000000,
+  "training_worlds": 12,
+  "true_model_known": true
+}

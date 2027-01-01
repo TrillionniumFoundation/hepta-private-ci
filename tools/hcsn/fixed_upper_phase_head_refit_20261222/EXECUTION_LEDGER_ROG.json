@@ -1,0 +1,716 @@
+{
+  "all_five_terminal_and_audited": true,
+  "authorized_frozen_commit": "e55140041978c97454b0ba0d66f7b6b833e97850",
+  "environment": {
+    "numpy": "2.3.5",
+    "python": "3.14.4",
+    "scipy": "1.16.3"
+  },
+  "execution_contract": "Five fixed seeds, one scientific submission each, serial, no scientific retry. Metadata/control reconciliation uses the original durable job identity.",
+  "host": "rog",
+  "limits": {
+    "artifacts_bytes": 16777216,
+    "blas_threads": 1,
+    "packaging_reserve_seconds": 45,
+    "per_seed_wall_seconds": 600,
+    "serial_seeds": true
+  },
+  "original_artifacts": {
+    "101": "277ed3fbce8f5c8487481c61ec248c90d8e244419514b10bced5d54c3857d113",
+    "11": "664a83f2e87855c108c288beaa277e4a4195e56786cf906ea36bd0ece1f0ff0f",
+    "29": "d71513fc1d9ae836041dc27f82a6337d46214d6601354ccc97adfbd19d2b8314",
+    "47": "6f799c6907e80b104d5db2ceb640a636e759afa42e62946cee7955fda47967cb",
+    "71": "463f169a1abe1ed5d235ae9b10ed7bf9d28a816cff0f4ad9ddfa425c37eace0b"
+  },
+  "outer_process_limits": {
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 1073741824,
+    "timeout_seconds": 600
+  },
+  "precision_addendum": {
+    "path": "/home/qian-qi/work/hcsn-c0011f66-recovery-20261222-v1/source/tools/hcsn/fixed_upper_phase_head_refit_20261222/results/RESIDUAL_PRECISION_REVIEW.json",
+    "sha256": "9a0e613d60fb9e8adefc3a40b906f324f69762e71c2d563690d0f116b1728f8f"
+  },
+  "preflight": {
+    "environment_verified": true,
+    "neural_forward": 0,
+    "neural_reverse": 0,
+    "protocol_sources_original_archives_verified": true,
+    "real_fits_performed": 0
+  },
+  "protocol_sha256": "ecf44ce81311a12d29033d421e213a8f7128c8bae00d46f5fff509daf39c7ecf",
+  "schema": "hepta.hcsn.fixed-H.phase-head-refit-rog-execution-ledger.v1",
+  "seeds": {
+    "101": {
+      "argv": [
+        "-B",
+        "tools/hcsn/fixed_upper_phase_head_refit_20261222/run_seed.py",
+        "--seed",
+        "101",
+        "--out",
+        "tools/hcsn/fixed_upper_phase_head_refit_20261222/runs_rog_20261222_v1/SEED_101",
+        "--protocol-sha256",
+        "ecf44ce81311a12d29033d421e213a8f7128c8bae00d46f5fff509daf39c7ecf",
+        "--frozen-commit",
+        "e55140041978c97454b0ba0d66f7b6b833e97850",
+        "--environment-id",
+        "rog-python3.14.4-numpy2.3.5-scipy1.16.3-blas1"
+      ],
+      "artifact_bytes": 189580,
+      "artifact_sha256": "f9fb7304028fca73cf802d353df61e5adf90a2fc5a67ae07b81baa737f5663b9",
+      "audit_receipt": {
+        "eligible_for_complete_aggregate": true,
+        "passed": true,
+        "path": "tools/hcsn/fixed_upper_phase_head_refit_20261222/results/AUDIT_FIVE_HEAD_REFIT_SEEDS_ORIGINAL_RULE.json",
+        "sha256": "5452841d77880dfd761333e39fb021a31f6624ed700c85a15afcc9c1073112e5",
+        "status": "completed"
+      },
+      "canonical_artifact": "tools/hcsn/fixed_upper_phase_head_refit_20261222/results/PHASE_HEAD_REFIT_SEED_101.zip",
+      "collection_recorded": true,
+      "compute_envelope": {
+        "cpu_seconds": 0.024798482999999996,
+        "wall_seconds": 0.026468160096555948
+      },
+      "executable": "/usr/bin/python3",
+      "final_verification_receipt": {
+        "original_audit_passed": true,
+        "passed": true,
+        "path": "/home/qian-qi/work/hcsn-c0011f66-recovery-20261222-v1/source/tools/hcsn/fixed_upper_phase_head_refit_20261222/results/COMBINED_VERIFICATION_FIVE_HEAD_REFIT_SEEDS.json",
+        "sha256": "db7cb993160f0535500e9e5246605f192382236f8a10b19a835a26fe03482f85"
+      },
+      "idempotency_key": "hcsn-c0011f66-fixedh-phase-head-refit-20261222-s101-v1",
+      "job_id": "1a2a1472418-d253-fda3",
+      "launch_receipt": {
+        "audit_recorded": true,
+        "job": {
+          "args": [
+            "-B",
+            "tools/hcsn/fixed_upper_phase_head_refit_20261222/run_seed.py",
+            "--seed",
+            "101",
+            "--out",
+            "tools/hcsn/fixed_upper_phase_head_refit_20261222/runs_rog_20261222_v1/SEED_101",
+            "--protocol-sha256",
+            "ecf44ce81311a12d29033d421e213a8f7128c8bae00d46f5fff509daf39c7ecf",
+            "--frozen-commit",
+            "e55140041978c97454b0ba0d66f7b6b833e97850",
+            "--environment-id",
+            "rog-python3.14.4-numpy2.3.5-scipy1.16.3-blas1"
+          ],
+          "created_unix_ms": 1798002123800,
+          "cwd": "/home/qian-qi/work/hcsn-c0011f66-recovery-20261222-v1/source",
+          "env_keys": [
+            "MKL_NUM_THREADS",
+            "NUMEXPR_NUM_THREADS",
+            "OMP_NUM_THREADS",
+            "OPENBLAS_NUM_THREADS"
+          ],
+          "executable": "/usr/bin/python3",
+          "execution_mode": "operator",
+          "host": "rog",
+          "id": "1a2a1472418-d253-fda3",
+          "idempotency_key": "hcsn-c0011f66-fixedh-phase-head-refit-20261222-s101-v1",
+          "launch_error": null,
+          "launch_state": "launched",
+          "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a1472418-d253-fda3",
+          "request_digest": "15fe8898f0454f0135b958679342af1329307e25243fcdad4220edf6b3936a66",
+          "request_fingerprint": 1584854309328473900,
+          "ssh_target": "rog-ts",
+          "system_jobctl": false,
+          "unit": "hepta-runtime-job-1a2a1472418-d253-fda3"
+        },
+        "launch": {
+          "backend": "systemd",
+          "launcher_pid": null,
+          "ok": true,
+          "unit": "hepta-runtime-job-1a2a1472418-d253-fda3"
+        },
+        "local_record_pending": false,
+        "reused": false
+      },
+      "optimizer_status": "stationary",
+      "output_directory": "tools/hcsn/fixed_upper_phase_head_refit_20261222/runs_rog_20261222_v1/SEED_101",
+      "science_submission_count": 1,
+      "scientific_status": "completed",
+      "seed": 101,
+      "status": "collected",
+      "terminal_status": {
+        "at_unix_ms": 1798002124491,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 0,
+        "job_id": "1a2a1472418-d253-fda3",
+        "launch_nonce": "2c3739d66dd5885c033c7e83154b95be",
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 273,
+            "stored": 273
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "succeeded",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      }
+    },
+    "11": {
+      "argv": [
+        "-B",
+        "tools/hcsn/fixed_upper_phase_head_refit_20261222/run_seed.py",
+        "--seed",
+        "11",
+        "--out",
+        "tools/hcsn/fixed_upper_phase_head_refit_20261222/runs_rog_20261222_v1/SEED_11",
+        "--protocol-sha256",
+        "ecf44ce81311a12d29033d421e213a8f7128c8bae00d46f5fff509daf39c7ecf",
+        "--frozen-commit",
+        "e55140041978c97454b0ba0d66f7b6b833e97850",
+        "--environment-id",
+        "rog-python3.14.4-numpy2.3.5-scipy1.16.3-blas1"
+      ],
+      "artifact_bytes": 164746,
+      "artifact_sha256": "80b765f528eabd7fcc4fc74f367910e3f42a3b13a41ebb2ebc3a1887b907dd7f",
+      "audit_receipt": {
+        "eligible_for_complete_aggregate": true,
+        "passed": true,
+        "path": "tools/hcsn/fixed_upper_phase_head_refit_20261222/results/AUDIT_AFTER_HEAD_REFIT_SEED_11.json",
+        "sha256": "6ffa27f596412d09a998c2c94bc3796232fe60b4ed5847552dcb6e2e7ef1941e",
+        "status": "completed"
+      },
+      "canonical_artifact": "tools/hcsn/fixed_upper_phase_head_refit_20261222/results/PHASE_HEAD_REFIT_SEED_11.zip",
+      "collection_recorded": true,
+      "compute_envelope": {
+        "cpu_seconds": 0.026171149000000005,
+        "wall_seconds": 0.029426167951896787
+      },
+      "executable": "/usr/bin/python3",
+      "final_verification_receipt": {
+        "original_audit_passed": true,
+        "passed": true,
+        "path": "/home/qian-qi/work/hcsn-c0011f66-recovery-20261222-v1/source/tools/hcsn/fixed_upper_phase_head_refit_20261222/results/COMBINED_VERIFICATION_FIVE_HEAD_REFIT_SEEDS.json",
+        "sha256": "db7cb993160f0535500e9e5246605f192382236f8a10b19a835a26fe03482f85"
+      },
+      "idempotency_key": "hcsn-c0011f66-fixedh-phase-head-refit-20261222-s11-v1",
+      "job_id": "1a2a13cd3dc-d253-fc22",
+      "launch_receipt": {
+        "audit_recorded": true,
+        "job": {
+          "args": [
+            "-B",
+            "tools/hcsn/fixed_upper_phase_head_refit_20261222/run_seed.py",
+            "--seed",
+            "11",
+            "--out",
+            "tools/hcsn/fixed_upper_phase_head_refit_20261222/runs_rog_20261222_v1/SEED_11",
+            "--protocol-sha256",
+            "ecf44ce81311a12d29033d421e213a8f7128c8bae00d46f5fff509daf39c7ecf",
+            "--frozen-commit",
+            "e55140041978c97454b0ba0d66f7b6b833e97850",
+            "--environment-id",
+            "rog-python3.14.4-numpy2.3.5-scipy1.16.3-blas1"
+          ],
+          "created_unix_ms": 1798001447900,
+          "cwd": "/home/qian-qi/work/hcsn-c0011f66-recovery-20261222-v1/source",
+          "env_keys": [
+            "MKL_NUM_THREADS",
+            "NUMEXPR_NUM_THREADS",
+            "OMP_NUM_THREADS",
+            "OPENBLAS_NUM_THREADS"
+          ],
+          "executable": "/usr/bin/python3",
+          "execution_mode": "operator",
+          "host": "rog",
+          "id": "1a2a13cd3dc-d253-fc22",
+          "idempotency_key": "hcsn-c0011f66-fixedh-phase-head-refit-20261222-s11-v1",
+          "launch_error": null,
+          "launch_state": "launched",
+          "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a13cd3dc-d253-fc22",
+          "request_digest": "2ab684d07103c5abd88268d0737b9eba19834fbf8b8ba9cafeb96fb7c0ba5f6d",
+          "request_fingerprint": 3077793426138449400,
+          "ssh_target": "rog-ts",
+          "system_jobctl": false,
+          "unit": "hepta-runtime-job-1a2a13cd3dc-d253-fc22"
+        },
+        "launch": {
+          "backend": "systemd",
+          "launcher_pid": null,
+          "ok": true,
+          "unit": "hepta-runtime-job-1a2a13cd3dc-d253-fc22"
+        },
+        "local_record_pending": false,
+        "reused": false
+      },
+      "optimizer_status": "stationary",
+      "output_directory": "tools/hcsn/fixed_upper_phase_head_refit_20261222/runs_rog_20261222_v1/SEED_11",
+      "science_submission_count": 1,
+      "scientific_status": "completed",
+      "seed": 11,
+      "status": "collected",
+      "terminal_status": {
+        "at_unix_ms": 1798001448505,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 0,
+        "job_id": "1a2a13cd3dc-d253-fc22",
+        "launch_nonce": "4710667c68d0ceb0ecda395f55f6a154",
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 270,
+            "stored": 270
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "succeeded",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      }
+    },
+    "29": {
+      "argv": [
+        "-B",
+        "tools/hcsn/fixed_upper_phase_head_refit_20261222/run_seed.py",
+        "--seed",
+        "29",
+        "--out",
+        "tools/hcsn/fixed_upper_phase_head_refit_20261222/runs_rog_20261222_v1/SEED_29",
+        "--protocol-sha256",
+        "ecf44ce81311a12d29033d421e213a8f7128c8bae00d46f5fff509daf39c7ecf",
+        "--frozen-commit",
+        "e55140041978c97454b0ba0d66f7b6b833e97850",
+        "--environment-id",
+        "rog-python3.14.4-numpy2.3.5-scipy1.16.3-blas1"
+      ],
+      "artifact_bytes": 189609,
+      "artifact_sha256": "8341057430fa822635a6ecdce2aa8c0ca1bbd07150ebd96b19599d5f4dbb9d69",
+      "audit_receipt": {
+        "eligible_for_complete_aggregate": true,
+        "passed": true,
+        "path": "tools/hcsn/fixed_upper_phase_head_refit_20261222/results/AUDIT_AFTER_HEAD_REFIT_SEED_29.json",
+        "sha256": "d090e6907405199f0d782fa7bc5376d55acfe57812b2e7c0c4a8b4280efea313",
+        "status": "completed"
+      },
+      "canonical_artifact": "tools/hcsn/fixed_upper_phase_head_refit_20261222/results/PHASE_HEAD_REFIT_SEED_29.zip",
+      "collection_recorded": true,
+      "compute_envelope": {
+        "cpu_seconds": 0.023518935999999997,
+        "wall_seconds": 0.026010373840108514
+      },
+      "executable": "/usr/bin/python3",
+      "final_verification_receipt": {
+        "original_audit_passed": true,
+        "passed": true,
+        "path": "/home/qian-qi/work/hcsn-c0011f66-recovery-20261222-v1/source/tools/hcsn/fixed_upper_phase_head_refit_20261222/results/COMBINED_VERIFICATION_FIVE_HEAD_REFIT_SEEDS.json",
+        "sha256": "db7cb993160f0535500e9e5246605f192382236f8a10b19a835a26fe03482f85"
+      },
+      "idempotency_key": "hcsn-c0011f66-fixedh-phase-head-refit-20261222-s29-v1",
+      "job_id": "1a2a13efc4b-d253-fc8c",
+      "launch_receipt": {
+        "audit_recorded": true,
+        "job": {
+          "args": [
+            "-B",
+            "tools/hcsn/fixed_upper_phase_head_refit_20261222/run_seed.py",
+            "--seed",
+            "29",
+            "--out",
+            "tools/hcsn/fixed_upper_phase_head_refit_20261222/runs_rog_20261222_v1/SEED_29",
+            "--protocol-sha256",
+            "ecf44ce81311a12d29033d421e213a8f7128c8bae00d46f5fff509daf39c7ecf",
+            "--frozen-commit",
+            "e55140041978c97454b0ba0d66f7b6b833e97850",
+            "--environment-id",
+            "rog-python3.14.4-numpy2.3.5-scipy1.16.3-blas1"
+          ],
+          "created_unix_ms": 1798001589323,
+          "cwd": "/home/qian-qi/work/hcsn-c0011f66-recovery-20261222-v1/source",
+          "env_keys": [
+            "MKL_NUM_THREADS",
+            "NUMEXPR_NUM_THREADS",
+            "OMP_NUM_THREADS",
+            "OPENBLAS_NUM_THREADS"
+          ],
+          "executable": "/usr/bin/python3",
+          "execution_mode": "operator",
+          "host": "rog",
+          "id": "1a2a13efc4b-d253-fc8c",
+          "idempotency_key": "hcsn-c0011f66-fixedh-phase-head-refit-20261222-s29-v1",
+          "launch_error": null,
+          "launch_state": "launched",
+          "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a13efc4b-d253-fc8c",
+          "request_digest": "04c42cd42010a67bf57b56a1283c7051ac2992826c61e75f2696333525807499",
+          "request_fingerprint": 343448761169651300,
+          "ssh_target": "rog-ts",
+          "system_jobctl": false,
+          "unit": "hepta-runtime-job-1a2a13efc4b-d253-fc8c"
+        },
+        "launch": {
+          "backend": "systemd",
+          "launcher_pid": null,
+          "ok": true,
+          "unit": "hepta-runtime-job-1a2a13efc4b-d253-fc8c"
+        },
+        "local_record_pending": false,
+        "reused": false
+      },
+      "optimizer_status": "stationary",
+      "output_directory": "tools/hcsn/fixed_upper_phase_head_refit_20261222/runs_rog_20261222_v1/SEED_29",
+      "science_submission_count": 1,
+      "scientific_status": "completed",
+      "seed": 29,
+      "status": "collected",
+      "terminal_status": {
+        "at_unix_ms": 1798001589904,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 0,
+        "job_id": "1a2a13efc4b-d253-fc8c",
+        "launch_nonce": "a54b4061b6488994cc246ff3bc17c757",
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 270,
+            "stored": 270
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "succeeded",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      }
+    },
+    "47": {
+      "argv": [
+        "-B",
+        "tools/hcsn/fixed_upper_phase_head_refit_20261222/run_seed.py",
+        "--seed",
+        "47",
+        "--out",
+        "tools/hcsn/fixed_upper_phase_head_refit_20261222/runs_rog_20261222_v1/SEED_47",
+        "--protocol-sha256",
+        "ecf44ce81311a12d29033d421e213a8f7128c8bae00d46f5fff509daf39c7ecf",
+        "--frozen-commit",
+        "e55140041978c97454b0ba0d66f7b6b833e97850",
+        "--environment-id",
+        "rog-python3.14.4-numpy2.3.5-scipy1.16.3-blas1"
+      ],
+      "artifact_bytes": 204416,
+      "artifact_sha256": "f32bffc8a709dcdb154edd5628cf6ee41116dc3a5efddb7bfe3ff3912399e180",
+      "audit_receipt": {
+        "eligible_for_complete_aggregate": false,
+        "passed": false,
+        "path": "tools/hcsn/fixed_upper_phase_head_refit_20261222/results/AUDIT_AFTER_HEAD_REFIT_SEED_47.json",
+        "sha256": "6f101c2ff30f070ec6539a4b2051e91c34cefd804f305766fc8c967fb380d649",
+        "status": "completed"
+      },
+      "canonical_artifact": "tools/hcsn/fixed_upper_phase_head_refit_20261222/results/PHASE_HEAD_REFIT_SEED_47.zip",
+      "collection_recorded": true,
+      "compute_envelope": {
+        "cpu_seconds": 0.024689214,
+        "wall_seconds": 0.02534021600149572
+      },
+      "executable": "/usr/bin/python3",
+      "final_verification_receipt": {
+        "original_audit_passed": false,
+        "passed": true,
+        "path": "/home/qian-qi/work/hcsn-c0011f66-recovery-20261222-v1/source/tools/hcsn/fixed_upper_phase_head_refit_20261222/results/COMBINED_VERIFICATION_FIVE_HEAD_REFIT_SEEDS.json",
+        "sha256": "db7cb993160f0535500e9e5246605f192382236f8a10b19a835a26fe03482f85"
+      },
+      "idempotency_key": "hcsn-c0011f66-fixedh-phase-head-refit-20261222-s47-v1",
+      "job_id": "1a2a1404c51-d253-fcc6",
+      "launch_receipt": {
+        "audit_recorded": true,
+        "job": {
+          "args": [
+            "-B",
+            "tools/hcsn/fixed_upper_phase_head_refit_20261222/run_seed.py",
+            "--seed",
+            "47",
+            "--out",
+            "tools/hcsn/fixed_upper_phase_head_refit_20261222/runs_rog_20261222_v1/SEED_47",
+            "--protocol-sha256",
+            "ecf44ce81311a12d29033d421e213a8f7128c8bae00d46f5fff509daf39c7ecf",
+            "--frozen-commit",
+            "e55140041978c97454b0ba0d66f7b6b833e97850",
+            "--environment-id",
+            "rog-python3.14.4-numpy2.3.5-scipy1.16.3-blas1"
+          ],
+          "created_unix_ms": 1798001675345,
+          "cwd": "/home/qian-qi/work/hcsn-c0011f66-recovery-20261222-v1/source",
+          "env_keys": [
+            "MKL_NUM_THREADS",
+            "NUMEXPR_NUM_THREADS",
+            "OMP_NUM_THREADS",
+            "OPENBLAS_NUM_THREADS"
+          ],
+          "executable": "/usr/bin/python3",
+          "execution_mode": "operator",
+          "host": "rog",
+          "id": "1a2a1404c51-d253-fcc6",
+          "idempotency_key": "hcsn-c0011f66-fixedh-phase-head-refit-20261222-s47-v1",
+          "launch_error": null,
+          "launch_state": "launched",
+          "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a1404c51-d253-fcc6",
+          "request_digest": "7cdd2394de64549cee3c2c342662a38dacd8c92e450698e6799ad42a1bb84350",
+          "request_fingerprint": 8997386752849368000,
+          "ssh_target": "rog-ts",
+          "system_jobctl": false,
+          "unit": "hepta-runtime-job-1a2a1404c51-d253-fcc6"
+        },
+        "launch": {
+          "backend": "systemd",
+          "launcher_pid": null,
+          "ok": true,
+          "unit": "hepta-runtime-job-1a2a1404c51-d253-fcc6"
+        },
+        "local_record_pending": false,
+        "reused": false
+      },
+      "optimizer_status": "stationary",
+      "output_directory": "tools/hcsn/fixed_upper_phase_head_refit_20261222/runs_rog_20261222_v1/SEED_47",
+      "science_submission_count": 1,
+      "scientific_status": "completed",
+      "seed": 47,
+      "status": "collected",
+      "terminal_status": {
+        "at_unix_ms": 1798001675951,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 0,
+        "job_id": "1a2a1404c51-d253-fcc6",
+        "launch_nonce": "e86a592e7f5d6270198c34a2963fde45",
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 270,
+            "stored": 270
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "succeeded",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      }
+    },
+    "71": {
+      "argv": [
+        "-B",
+        "tools/hcsn/fixed_upper_phase_head_refit_20261222/run_seed.py",
+        "--seed",
+        "71",
+        "--out",
+        "tools/hcsn/fixed_upper_phase_head_refit_20261222/runs_rog_20261222_v1/SEED_71",
+        "--protocol-sha256",
+        "ecf44ce81311a12d29033d421e213a8f7128c8bae00d46f5fff509daf39c7ecf",
+        "--frozen-commit",
+        "e55140041978c97454b0ba0d66f7b6b833e97850",
+        "--environment-id",
+        "rog-python3.14.4-numpy2.3.5-scipy1.16.3-blas1"
+      ],
+      "artifact_bytes": 171679,
+      "artifact_sha256": "914e4434be879578286909d385ac501fb345d8306a38767db846806e67e76f02",
+      "audit_receipt": {
+        "eligible_for_complete_aggregate": true,
+        "passed": true,
+        "path": "tools/hcsn/fixed_upper_phase_head_refit_20261222/results/AUDIT_AFTER_HEAD_REFIT_SEED_71.json",
+        "sha256": "f00244b07e3da694e42902d140814ccabb602ff59d95fdcb62149b8071ea4e1e",
+        "status": "completed"
+      },
+      "canonical_artifact": "tools/hcsn/fixed_upper_phase_head_refit_20261222/results/PHASE_HEAD_REFIT_SEED_71.zip",
+      "collection_recorded": true,
+      "compute_envelope": {
+        "cpu_seconds": 0.026545204999999995,
+        "wall_seconds": 0.030712225008755922
+      },
+      "executable": "/usr/bin/python3",
+      "final_verification_receipt": {
+        "original_audit_passed": true,
+        "passed": true,
+        "path": "/home/qian-qi/work/hcsn-c0011f66-recovery-20261222-v1/source/tools/hcsn/fixed_upper_phase_head_refit_20261222/results/COMBINED_VERIFICATION_FIVE_HEAD_REFIT_SEEDS.json",
+        "sha256": "db7cb993160f0535500e9e5246605f192382236f8a10b19a835a26fe03482f85"
+      },
+      "idempotency_key": "hcsn-c0011f66-fixedh-phase-head-refit-20261222-s71-v1",
+      "job_id": "1a2a1446f93-d253-fd4d",
+      "launch_receipt": {
+        "audit_recorded": true,
+        "job": {
+          "args": [
+            "-B",
+            "tools/hcsn/fixed_upper_phase_head_refit_20261222/run_seed.py",
+            "--seed",
+            "71",
+            "--out",
+            "tools/hcsn/fixed_upper_phase_head_refit_20261222/runs_rog_20261222_v1/SEED_71",
+            "--protocol-sha256",
+            "ecf44ce81311a12d29033d421e213a8f7128c8bae00d46f5fff509daf39c7ecf",
+            "--frozen-commit",
+            "e55140041978c97454b0ba0d66f7b6b833e97850",
+            "--environment-id",
+            "rog-python3.14.4-numpy2.3.5-scipy1.16.3-blas1"
+          ],
+          "created_unix_ms": 1798001946515,
+          "cwd": "/home/qian-qi/work/hcsn-c0011f66-recovery-20261222-v1/source",
+          "env_keys": [
+            "MKL_NUM_THREADS",
+            "NUMEXPR_NUM_THREADS",
+            "OMP_NUM_THREADS",
+            "OPENBLAS_NUM_THREADS"
+          ],
+          "executable": "/usr/bin/python3",
+          "execution_mode": "operator",
+          "host": "rog",
+          "id": "1a2a1446f93-d253-fd4d",
+          "idempotency_key": "hcsn-c0011f66-fixedh-phase-head-refit-20261222-s71-v1",
+          "launch_error": null,
+          "launch_state": "launched",
+          "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a1446f93-d253-fd4d",
+          "request_digest": "1023cdc4c103abe603ac96900168306306e8061bec18c745952b6f5630d97c27",
+          "request_fingerprint": 1162999373727247400,
+          "ssh_target": "rog-ts",
+          "system_jobctl": false,
+          "unit": "hepta-runtime-job-1a2a1446f93-d253-fd4d"
+        },
+        "launch": {
+          "backend": "systemd",
+          "launcher_pid": null,
+          "ok": true,
+          "unit": "hepta-runtime-job-1a2a1446f93-d253-fd4d"
+        },
+        "local_record_pending": false,
+        "reused": false
+      },
+      "optimizer_status": "stationary",
+      "output_directory": "tools/hcsn/fixed_upper_phase_head_refit_20261222/runs_rog_20261222_v1/SEED_71",
+      "science_submission_count": 1,
+      "scientific_status": "completed",
+      "seed": 71,
+      "status": "collected",
+      "terminal_status": {
+        "at_unix_ms": 1798001947190,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 0,
+        "job_id": "1a2a1446f93-d253-fd4d",
+        "launch_nonce": "bbca50f5a232aa6ffac2110d5cd69586",
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 270,
+            "stored": 270
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "succeeded",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      }
+    }
+  },
+  "selected_environment_id": "rog-python3.14.4-numpy2.3.5-scipy1.16.3-blas1",
+  "source_sha256": {
+    "fixed_upper_cost_20261222/fixed_upper.py": "7c8abb00d3866557b075c53c71d35490f0c39e2d1873ba71246d4d9b87749cb3",
+    "fixed_upper_phase_20261222/phase.py": "7d275ca50c91f4e42291e4e054ec260c218c1afb223a1efe756faf95c3e0dc00",
+    "fixed_upper_phase_head_refit_20261222/PROTOCOL.json": "ecf44ce81311a12d29033d421e213a8f7128c8bae00d46f5fff509daf39c7ecf",
+    "fixed_upper_phase_head_refit_20261222/run_seed.py": "6401e9ab93d83e413ee425e366e0e51c8262d1f4c3b99f953a5e5760367ac345",
+    "fixed_upper_phase_network_20261222/network.py": "bf34cde28e1350e6a30cc4b24cfa3ba1f8d418f29ec6be223c89bb87260b0b0f",
+    "fixed_upper_phase_pilot_20261222/PROTOCOL.json": "4befadfe60e0246ac78ab2f23a97ce3209b152a6b3f9727556907483ae834303",
+    "fixed_upper_phase_pilot_20261222/analysis_common.py": "d25455d86500aac9500a35b33e87338591f6c54751fb2973a3a4826a3ca4f041",
+    "fixed_upper_phase_pilot_20261222/run_seed.py": "ca69a31573ab403ba7345e7a03f2d456d58dd00c03d8558103ec6e11a9138920",
+    "fixed_upper_pilot_20261222/PROTOCOL.json": "386c2f2fb3e8bf538934b9939c2c7e6c9a1c9435155b739077403ade588cce7f",
+    "fixed_upper_pilot_20261222/audit_results.py": "6d337122126056f582d2ce80f115d33f7f740a1a6afcaf9c4933e8fcd8b25bac",
+    "fixed_upper_pilot_20261222/prepare.py": "4d555ab28145e56427cd1e5037e3c6d1182b9b8f6ee8d70e6d466551140c7f0c",
+    "fixed_upper_pilot_20261222/readout.py": "23fd628d9e8e73eece05e0e10ce29e973a1609721947f8eb211c200959725410"
+  },
+  "verification_status": "verified_with_precision_addendum"
+}

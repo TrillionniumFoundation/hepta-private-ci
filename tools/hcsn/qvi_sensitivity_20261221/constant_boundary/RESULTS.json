@@ -1,0 +1,388 @@
+{
+  "schema": "hcsn.constant-boundary-oracle.v1",
+  "status": "retained replay of previously explored six levels; parameters unchanged",
+  "arithmetic": "float64; analytic references evaluated numerically",
+  "parameters": {
+    "mu": -0.5,
+    "D": 0.03125,
+    "q": 0.5,
+    "L": 2.0,
+    "tau": 0.1,
+    "gap": 0.45,
+    "levels": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  "analytic_reference": {
+    "beta": -8.0,
+    "z": 8.94427190999916,
+    "delay_discount": 0.951229424500714,
+    "hit": 0.6538205461130322,
+    "hit_db": 0.6173843758854698,
+    "count": 1.729379018070564,
+    "count_db": 4.319354783450448
+  },
+  "rows": [
+    {
+      "level": 0,
+      "active_cells": 40,
+      "age_cells": 8,
+      "h": 0.05,
+      "dt": 0.0125,
+      "right_rate": 7.499999999999998,
+      "left_rate": 17.5,
+      "kill_rate": 24.999999999999996,
+      "modified_discount_rate": 0.5015657603009608,
+      "maximum_outgoing_probability": 0.53125,
+      "fixed_delay": 0.1,
+      "reset_indices": [
+        7,
+        8,
+        9,
+        10
+      ],
+      "reset_weights": [
+        0.020833333333333332,
+        0.4791666666666667,
+        0.4791666666666667,
+        0.020833333333333332
+      ],
+      "reset_boundary_derivatives": [
+        2.5,
+        12.5,
+        -12.5,
+        -2.5
+      ],
+      "reset_mass": 1.0,
+      "reset_mean": 0.45000000000000007,
+      "reset_variance": 0.0008333333333333332,
+      "reset_derivative_mass": 0.0,
+      "linear_residual_max_absolute": 3.552713678800501e-15,
+      "linear_residual_scaled": 1.3664283380001927e-16,
+      "renewal_denominator": 0.3845268014050981,
+      "observed": {
+        "hit": 0.6470291842769209,
+        "hit_db": 0.6125728495831544,
+        "count": 1.6826634240126144,
+        "count_db": 4.142900598881118
+      },
+      "absolute_error": {
+        "hit": 0.006791361836111287,
+        "hit_db": 0.004811526302315405,
+        "count": 0.04671559405794956,
+        "count_db": 0.17645418456933015
+      },
+      "wall_seconds": 0.001476170999922033,
+      "cpu_seconds": 0.0011481460000000165
+    },
+    {
+      "level": 1,
+      "active_cells": 80,
+      "age_cells": 32,
+      "h": 0.025,
+      "dt": 0.003125,
+      "right_rate": 39.99999999999999,
+      "left_rate": 59.99999999999999,
+      "kill_rate": 99.99999999999999,
+      "modified_discount_rate": 0.5003908285300185,
+      "maximum_outgoing_probability": 0.49999999999999994,
+      "fixed_delay": 0.1,
+      "reset_indices": [
+        16,
+        17,
+        18,
+        19
+      ],
+      "reset_weights": [
+        0.020833333333333332,
+        0.4791666666666667,
+        0.4791666666666667,
+        0.020833333333333332
+      ],
+      "reset_boundary_derivatives": [
+        5.0,
+        25.0,
+        -25.0,
+        -5.0
+      ],
+      "reset_mass": 1.0,
+      "reset_mean": 0.45,
+      "reset_variance": 0.00020833333333333362,
+      "reset_derivative_mass": 0.0,
+      "linear_residual_max_absolute": 1.4210854715202004e-14,
+      "linear_residual_scaled": 1.4070153183368323e-16,
+      "renewal_denominator": 0.37969043336833075,
+      "observed": {
+        "hit": 0.6521135182054113,
+        "hit_db": 0.6161756095118265,
+        "count": 1.7174873552128924,
+        "count_db": 4.274105064766188
+      },
+      "absolute_error": {
+        "hit": 0.001707027907620895,
+        "hit_db": 0.0012087663736433107,
+        "count": 0.011891662857671514,
+        "count_db": 0.04524971868426064
+      },
+      "wall_seconds": 0.0006624530001317908,
+      "cpu_seconds": 0.0005216980000000149,
+      "previous_to_current_error_ratio": {
+        "hit": 3.9784714741872547,
+        "hit_db": 3.9805262681266615,
+        "count": 3.9284324334685063,
+        "count_db": 3.8995642337707346
+      }
+    },
+    {
+      "level": 2,
+      "active_cells": 160,
+      "age_cells": 128,
+      "h": 0.0125,
+      "dt": 0.00078125,
+      "right_rate": 179.99999999999997,
+      "left_rate": 219.99999999999997,
+      "kill_rate": 399.99999999999994,
+      "modified_discount_rate": 0.5000976689668993,
+      "maximum_outgoing_probability": 0.48437499999999994,
+      "fixed_delay": 0.1,
+      "reset_indices": [
+        34,
+        35,
+        36,
+        37
+      ],
+      "reset_weights": [
+        0.020833333333333332,
+        0.4791666666666667,
+        0.4791666666666667,
+        0.020833333333333332
+      ],
+      "reset_boundary_derivatives": [
+        10.0,
+        50.0,
+        -50.0,
+        -10.0
+      ],
+      "reset_mass": 1.0,
+      "reset_mean": 0.45000000000000007,
+      "reset_variance": 5.2083333333333384e-05,
+      "reset_derivative_mass": 0.0,
+      "linear_residual_max_absolute": 5.684341886080802e-14,
+      "linear_residual_scaled": 1.4175416174765093e-16,
+      "renewal_denominator": 0.3784731514894182,
+      "observed": {
+        "hit": 0.6533932114608544,
+        "hit_db": 0.6170818143268872,
+        "count": 1.726392503377146,
+        "count_db": 4.307969250643033
+      },
+      "absolute_error": {
+        "hit": 0.0004273346521778132,
+        "hit_db": 0.0003025615585825481,
+        "count": 0.002986514693418041,
+        "count_db": 0.011385532807414833
+      },
+      "wall_seconds": 0.000210233999951015,
+      "cpu_seconds": 0.00021084699999995848,
+      "previous_to_current_error_ratio": {
+        "hit": 3.994592759846219,
+        "hit_db": 3.9951088938931485,
+        "count": 3.981786154904735,
+        "count_db": 3.974317183890748
+      }
+    },
+    {
+      "level": 3,
+      "active_cells": 320,
+      "age_cells": 512,
+      "h": 0.00625,
+      "dt": 0.0001953125,
+      "right_rate": 759.9999999999999,
+      "left_rate": 839.9999999999999,
+      "kill_rate": 1599.9999999999998,
+      "modified_discount_rate": 0.500024414857248,
+      "maximum_outgoing_probability": 0.47656249999999994,
+      "fixed_delay": 0.1,
+      "reset_indices": [
+        70,
+        71,
+        72,
+        73
+      ],
+      "reset_weights": [
+        0.020833333333333332,
+        0.4791666666666667,
+        0.4791666666666667,
+        0.020833333333333332
+      ],
+      "reset_boundary_derivatives": [
+        20.0,
+        100.0,
+        -100.0,
+        -20.0
+      ],
+      "reset_mass": 1.0,
+      "reset_mean": 0.45,
+      "reset_variance": 1.3020833333333263e-05,
+      "reset_derivative_mass": 0.0,
+      "linear_residual_max_absolute": 2.2737367544323206e-13,
+      "linear_residual_scaled": 1.4201978478652847e-16,
+      "renewal_denominator": 0.3781683159136108,
+      "observed": {
+        "hit": 0.6537136762908479,
+        "hit_db": 0.6173087123389935,
+        "count": 1.728631534642323,
+        "count_db": 4.316503797650293
+      },
+      "absolute_error": {
+        "hit": 0.00010686982218433005,
+        "hit_db": 7.566354647625673e-05,
+        "count": 0.0007474834282408249,
+        "count_db": 0.0028509858001548594
+      },
+      "wall_seconds": 0.00014466599986917572,
+      "cpu_seconds": 0.0001448519999999176,
+      "previous_to_current_error_ratio": {
+        "hit": 3.9986466098983717,
+        "hit_db": 3.998775799882604,
+        "count": 3.995425959404471,
+        "count_db": 3.9935424465447693
+      }
+    },
+    {
+      "level": 4,
+      "active_cells": 640,
+      "age_cells": 2048,
+      "h": 0.003125,
+      "dt": 4.8828125e-05,
+      "right_rate": 3119.9999999999995,
+      "left_rate": 3279.9999999999995,
+      "kill_rate": 6399.999999999999,
+      "modified_discount_rate": 0.5000061035652958,
+      "maximum_outgoing_probability": 0.47265624999999994,
+      "fixed_delay": 0.1,
+      "reset_indices": [
+        142,
+        143,
+        144,
+        145
+      ],
+      "reset_weights": [
+        0.020833333333333332,
+        0.4791666666666667,
+        0.4791666666666667,
+        0.020833333333333332
+      ],
+      "reset_boundary_derivatives": [
+        40.0,
+        200.0,
+        -200.0,
+        -40.0
+      ],
+      "reset_mass": 1.0,
+      "reset_mean": 0.45000000000000007,
+      "reset_variance": 3.255208333333321e-06,
+      "reset_derivative_mass": 0.0,
+      "linear_residual_max_absolute": 9.094947017729282e-13,
+      "linear_residual_scaled": 1.4208634616043249e-16,
+      "renewal_denominator": 0.3780920747745451,
+      "observed": {
+        "hit": 0.6537938263967024,
+        "hit_db": 0.6173654585510233,
+        "count": 1.7291920937156835,
+        "count_db": 4.318641748808706
+      },
+      "absolute_error": {
+        "hit": 2.6719716329837162e-05,
+        "hit_db": 1.8917334446477696e-05,
+        "count": 0.00018692435488043557,
+        "count_db": 0.0007130346417421052
+      },
+      "wall_seconds": 0.0001870510000117065,
+      "cpu_seconds": 0.00018742100000002093,
+      "previous_to_current_error_ratio": {
+        "hit": 3.999661555725107,
+        "hit_db": 3.9996938622790412,
+        "count": 3.9988551985050087,
+        "count_db": 3.998383294799331
+      }
+    },
+    {
+      "level": 5,
+      "active_cells": 1280,
+      "age_cells": 8192,
+      "h": 0.0015625,
+      "dt": 1.220703125e-05,
+      "right_rate": 12639.999999999998,
+      "left_rate": 12959.999999999998,
+      "kill_rate": 25599.999999999996,
+      "modified_discount_rate": 0.5000015258820106,
+      "maximum_outgoing_probability": 0.47070312499999994,
+      "fixed_delay": 0.1,
+      "reset_indices": [
+        286,
+        287,
+        288,
+        289
+      ],
+      "reset_weights": [
+        0.020833333333333332,
+        0.4791666666666667,
+        0.4791666666666667,
+        0.020833333333333332
+      ],
+      "reset_boundary_derivatives": [
+        80.0,
+        400.0,
+        -400.0,
+        -80.0
+      ],
+      "reset_mass": 1.0,
+      "reset_mean": 0.45,
+      "reset_variance": 8.138020833333511e-07,
+      "reset_derivative_mass": 0.0,
+      "linear_residual_max_absolute": 5.4569682106375694e-12,
+      "linear_residual_scaled": 2.1315449438059335e-16,
+      "renewal_denominator": 0.37807301247320957,
+      "observed": {
+        "hit": 0.6538138660431269,
+        "hit_db": 0.6173796464607815,
+        "count": 1.7293322836404685,
+        "count_db": 4.319176506776325
+      },
+      "absolute_error": {
+        "hit": 6.6800699053404244e-06,
+        "hit_db": 4.72942468832116e-06,
+        "count": 4.673443009539646e-05,
+        "count_db": 0.00017827667412362302
+      },
+      "wall_seconds": 0.00016670300010446226,
+      "cpu_seconds": 0.00016694600000000115,
+      "previous_to_current_error_ratio": {
+        "hit": 3.9999156758039187,
+        "hit_db": 3.999922970164248,
+        "count": 3.9997140116799756,
+        "count_db": 3.9995958262473703
+      }
+    }
+  ],
+  "environment": {
+    "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "machine": "x86_64",
+    "thread_environment": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1"
+    }
+  },
+  "script_sha256": "6f0279bbf5023a4068068e23b3693ba52ed6a916887a6f97cd35d3ce1c152150",
+  "scope": "constant boundary, finite corridor, discounted event count and boundary derivative"
+}

@@ -1,0 +1,111 @@
+{
+  "schema": "hepta.f64-moment-residual.source-candidate.v1",
+  "status": "SOURCE_ONLY_V2_CORE_REVIEWED_BINDING_REVIEW_PENDING",
+  "logical_root": "/workspace/scratch/ca8ebade3ce1/general_source_revisions/f64_residual32_complete_source_v2/science_source/core",
+  "materialized_tree_observed": false,
+  "freeze": {
+    "path": "SOURCE_FREEZE_V1.json",
+    "bytes": 6116,
+    "sha256": "b0085c8dcac07426e4e0e036d5f65e8deab3502a06d5dbe68ee3f37483a7a77f",
+    "lines": 221
+  },
+  "locations": {
+    "path": "SOURCE_LOCATIONS_V1.json",
+    "bytes": 7392,
+    "sha256": "4a8cf3b50a7b175d925bcae1c084131214e4396f1c1aeffcc252672d5156d728",
+    "lines": 149
+  },
+  "API": "f64_moment_residual_v1.enclose_residual",
+  "fixture": "fixtures/fixed_cases.py",
+  "method": "METHOD_AND_BOUNDS_V1_ZH.md",
+  "protocol": "PRE_RUN_PROTOCOL_V1_ZH.md",
+  "wire_contract": "API_AND_WIRE_V1_ZH.md",
+  "fixed_plan": "FIXED_QUALIFICATION_PLAN_V1.json",
+  "payload_count": 19,
+  "total_files": 23,
+  "source_groups": [
+    {
+      "name": "g1_arithmetic_contract",
+      "lines": 257
+    },
+    {
+      "name": "g2_words_transcendentals",
+      "lines": 217
+    },
+    {
+      "name": "g3_residual_wire",
+      "lines": 187
+    },
+    {
+      "name": "g4_fixed_fixture",
+      "lines": 121
+    },
+    {
+      "name": "g5_native_basis",
+      "lines": 356
+    },
+    {
+      "name": "g7_scope_dependencies",
+      "lines": 320
+    },
+    {
+      "name": "g8_fixed_plan_history",
+      "lines": 236
+    },
+    {
+      "name": "g6a_method_with_integer_proof",
+      "lines": 335
+    },
+    {
+      "name": "g6b_api_protocol_anchors",
+      "lines": 257
+    }
+  ],
+  "planned_calls": {
+    "positive": 10,
+    "rejection": 22,
+    "total": 32,
+    "per_case": 1,
+    "native_solver": 0,
+    "neural": 0,
+    "extra_root_solver": 0
+  },
+  "core_limits": {
+    "atoms": 4,
+    "total_count": 1000000000,
+    "normalized_integer_bits": 524288,
+    "raw_integer_bits": 1048576,
+    "operations": 4096,
+    "cooperative_call_ns": 5000000000,
+    "success_paper_operations_upper": 1643,
+    "total_attempts_including_first_over": 131104,
+    "math_wire_max_bytes": 2621773,
+    "math_wire_hard_cap": 3145728,
+    "source_words_max_bytes": 118
+  },
+  "actual": {
+    "AST": 0,
+    "imports": 0,
+    "fixtures": 0,
+    "scientific_calls": 0,
+    "provider": 0,
+    "git_ref_updates": 0
+  },
+  "gate": "ROOT independent proof/source review, then separately frozen qualification/transport and Runtime-only concrete RUN; no authorization to execute now",
+  "native_source_or_old_result_mutations": 0,
+  "execution_authority": "DENY_ALL",
+  "source_revision": "LOGCOSH_INTEGER_V2",
+  "independent_new_core_review": {
+    "blob": "59583c58ad9229de09a4ba230fa468a14b9338cf",
+    "bytes": 16871,
+    "sha256": "0fa9365a6e5a4fc5511a9a7354796f9cff032a3b56dbc03ac708e585caf06cab"
+  },
+  "previous_package": {
+    "packet_blob": "5b38adff322a14c1638ddab5f5cfce03bb93c2f7",
+    "sha256": "888976f90147f5941d8bf464ae8a651af6d55d16e60805885f9a1a9f214dca5f",
+    "actual_summary_blob": "a43d1ac268839756a9b6e60650220c86e3939510",
+    "old_scientific_job": "1a2cba1deca-13a23-3673",
+    "old_terminal_state": "failed",
+    "old_exit_code": 1
+  }
+}

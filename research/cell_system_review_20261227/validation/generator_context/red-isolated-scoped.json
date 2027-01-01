@@ -1,0 +1,32 @@
+{
+  "stage": "red-isolated-scoped",
+  "command": [
+    "/workspace/scratch/e683e72245d6/toolchain/bin/just",
+    "test",
+    "-p",
+    "codex-hepta-plasticity",
+    "-E",
+    "test(generator_v3::context_tests::)",
+    "--retries",
+    "0"
+  ],
+  "exit_code": 100,
+  "elapsed_seconds": 65.1505878550015,
+  "cwd": "/tmp/hepta-cell-222d/generator-validation/isolated/codex-rs",
+  "stdout": "red-isolated-scoped.stdout.log",
+  "stderr": "red-isolated-scoped.stderr.log",
+  "generator_sha256": "2aab790a24343f62ec4a8a341e7da9c46b2ee21ad9795564b7fa94804d087bc2",
+  "tests_sha256": "499d55be5bca580456fc94070be5e6a43e4fb80e5a8fcd1ac471859f095c17da",
+  "junit": {
+    "path": "red-isolated-scoped.junit.xml",
+    "sha256": "c45e94970c625ff0ffb23b08f8a3ece40606012e1e965bdb088871a0f0057399",
+    "cases": 6,
+    "failures": [
+      "generator_v3::context_tests::empty_signals_reject_another_policy_window_digest",
+      "generator_v3::context_tests::empty_signals_reject_another_policy_artifact",
+      "generator_v3::context_tests::empty_signals_reject_another_policy_window_id"
+    ],
+    "errors": [],
+    "skipped": []
+  }
+}

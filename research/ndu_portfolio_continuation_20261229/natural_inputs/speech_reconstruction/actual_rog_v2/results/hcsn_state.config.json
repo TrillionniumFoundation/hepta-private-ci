@@ -1,0 +1,48 @@
+{
+  "checkpoint": {
+    "bytes": 1148085,
+    "file": "hcsn_state.pt",
+    "sha256": "3ec3adad97fc8c462ba53115d631481f27079d483b7c2a8a9ef5589d4deee018"
+  },
+  "model": {
+    "architecture": {
+      "decoder_receives_lengths": false,
+      "decoder_width": 64,
+      "dt_max": 1.0,
+      "dt_min": 0.05,
+      "dtype": "float32",
+      "frame_samples": 64,
+      "hcsn_layers": 2,
+      "hcsn_width": 32,
+      "last_valid_frame_state_only": true,
+      "max_frames": 64,
+      "mlp_width": 34,
+      "samples": 4096
+    },
+    "decoder_input": "actual boundary and ready states of both layers at the last valid PCM frame only",
+    "hcsn_config": {
+      "bias": true,
+      "dt_max": 1.0,
+      "dt_min": 0.05,
+      "heads": {},
+      "initial_boundary": 0.5,
+      "initial_ready": 0.5,
+      "input_dim": 64,
+      "layers": 2,
+      "residual_scale": null,
+      "rms_eps": 1e-06,
+      "scan_mode": "sequential",
+      "vocab_size": 256,
+      "width": 32
+    },
+    "kind": "hcsn_state",
+    "upstream_sha256": {
+      "config.py": "82686f883b18754989cf09ed63f972168576a2bf2967073e4793eeb0f4da909e",
+      "model.py": "3e9df1af745713b8f974836a91a2ef3c7a95ead66229235cc796e9143de1b8e3"
+    }
+  },
+  "schema": "hepta.speech-reconstruction-checkpoint.v1",
+  "seed": 2963,
+  "selected_step": 100,
+  "subset_sha256": "a3b4cd020fba3a776e2a5ade622128e0dfabc9312881ffc92e2892cb4418cbf9"
+}

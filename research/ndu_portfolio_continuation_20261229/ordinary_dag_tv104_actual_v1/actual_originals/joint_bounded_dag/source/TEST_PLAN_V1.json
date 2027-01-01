@@ -1,0 +1,63 @@
+{
+  "schema": "JOINT_BOUNDED_DAG_ORDINARY_TEST_PLAN_V1",
+  "status": "UNEXECUTED",
+  "test_file": "tests/test_bounded_dag.py",
+  "test_methods": 8,
+  "planned_public_evaluate_calls": 10,
+  "planned_successful_returns": 4,
+  "planned_failures": 6,
+  "planned_original_leaf_public_calls": 6,
+  "planned_ndu_backups": 4,
+  "planned_phi_calls": 8,
+  "planned_moments": 12,
+  "planned_inverse_calls": 4,
+  "cosh_and_internal_inverse_iterations": "observe actual counters; not a fixed equality",
+  "cases": [
+    [
+      "test_exact_signed_leaf_anchor",
+      1,
+      "Exact manual -9/16 and signed (3/4,-3/4); no implicit root."
+    ],
+    [
+      "test_shared_zero_mass_unequal_depth",
+      1,
+      "Both leaves evaluated; shared child and zero probability retained; positive/negative root gradients."
+    ],
+    [
+      "test_zero_utility_and_paid_zero_weight",
+      2,
+      "Allzero utility with fee 0 versus fee 1/64, same paid mask including zero-weight model."
+    ],
+    [
+      "test_bad_law_fails_before_all_leaves",
+      1,
+      "LAW_SUM; no leaf call."
+    ],
+    [
+      "test_same_context_conflict_is_not_a_new_report",
+      1,
+      "CONTEXT_REPORT_MISMATCH; no leaf call."
+    ],
+    [
+      "test_fee_cap_and_bool_child_before_leaf_calls",
+      2,
+      "FEE_CAP and CHILD_INDEX; no leaf call."
+    ],
+    [
+      "test_existing_budget_is_not_reset",
+      1,
+      "Existing caller spend retained; budget rejection before leaf calls."
+    ],
+    [
+      "test_final_checkpoint_keeps_provisional_and_original",
+      1,
+      "Synthetic post-provisional checkpoint exception; original object and traceback preserved, no public success."
+    ]
+  ],
+  "reference_runner_added": false,
+  "native_calls": 0,
+  "model_calls": 0,
+  "provider_calls": 0,
+  "actual_execution_authority": "Runtime only after ROOT independent review",
+  "no_claim_of_actual_wall_clock_timeout": true
+}

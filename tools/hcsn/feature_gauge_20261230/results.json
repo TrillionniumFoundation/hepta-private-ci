@@ -1,0 +1,330 @@
+{
+  "scope": "Two exact feature equivalences removed; finite-panel numerical rank is not a global inverse theorem",
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0"
+  },
+  "source_sha256": {
+    "tools/hcsn/feature_gauge_20261230/gauge.py": "d17a6e4ae20c6322c7ca06a5df54145074c0aeb6ee1ed9368cfded6002463e8d",
+    "tools/hcsn/feature_gauge_20261230/verify.py": "f17ee0adc35372079ab8fa333794370bd2fad749453bb8e35630d356492684e7",
+    "tools/hcsn/parameter_gauge_20261230/gauge.py": "8a0a4eb883512be0ac2c8809c186a1bd2b9d69bf8828cc99de55f51dfa0f76bb",
+    "tools/hcsn/parameter_flow_20261230/model.py": "dad471364eb3a943b049916d43cc630b2933b9cc2f72ff62cb12c20244dd10f4",
+    "tools/hcsn/calibrated_operator_r11_20261031/numerics/kernel.py": "1a7fb9480bca8fd127241b2488834bc682626f817469f8a69e07097f74adf4b6"
+  },
+  "parameter_names": [
+    "r_m",
+    "delta_m",
+    "sigma_sqrt_m",
+    "alpha_canonical",
+    "tax_canonical",
+    "liquidity_m",
+    "principal_canonical"
+  ],
+  "m_ref": 1.0,
+  "coupon_ref": 6.39,
+  "finite_transforms": [
+    {
+      "shift": -0.2,
+      "parameters": [
+        0.08,
+        0.02,
+        0.23,
+        0.5670496398345783,
+        0.2464135702746365,
+        0.01,
+        1.0,
+        6.1899999999999995,
+        59.45777777777778
+      ],
+      "field_max_abs_error": 8.455458555545192e-13,
+      "debt_shift_max_abs_error": 2.042810365310288e-14
+    },
+    {
+      "shift": 0.17,
+      "parameters": [
+        0.08,
+        0.02,
+        0.23,
+        0.6280078061406084,
+        0.2889176829268293,
+        0.01,
+        1.0,
+        6.56,
+        63.568888888888885
+      ],
+      "field_max_abs_error": 8.455458555545192e-13,
+      "debt_shift_max_abs_error": 3.175237850427948e-14
+    }
+  ],
+  "coupon_null_direction": [
+    0.0,
+    0.0,
+    0.0,
+    0.1647518008271084,
+    0.11424100156494522,
+    0.0,
+    0.0,
+    1.0,
+    11.11111111111111
+  ],
+  "null_direction_errors": {
+    "time": 4.15639744844043e-15,
+    "coupon": 3.961349604975844e-15
+  },
+  "group_error": 7.105427357601002e-15,
+  "inverse_error": 0.0,
+  "observation_spectra": {
+    "narrow": {
+      "raw_nine": {
+        "singular_values": [
+          0.6006417852810463,
+          0.08232538999841568,
+          0.019065544391115342,
+          0.00282745935513338,
+          0.00044818190158421703,
+          0.00010398086354483799,
+          5.192350792364358e-06,
+          5.369113940695222e-16,
+          2.4046664854972183e-16
+        ],
+        "numerical_rank_relative_1e_9": 7,
+        "largest_over_smallest": 2497817426672581.5
+      },
+      "time_only_eight": {
+        "singular_values": [
+          0.5989645567950536,
+          0.07375899624667778,
+          0.0189254603859772,
+          0.001692493227172107,
+          0.00040044602806476085,
+          8.485185477963663e-05,
+          4.973431304888113e-06,
+          4.6392610272313e-16
+        ],
+        "numerical_rank_relative_1e_9": 7,
+        "largest_over_smallest": 1291077508420590.2
+      },
+      "feature_seven": {
+        "singular_values": [
+          0.5983990114278475,
+          0.07325159155704918,
+          0.018483489484654593,
+          0.001689683394203961,
+          0.0003860717713083314,
+          5.421720081070581e-05,
+          3.3960720042005673e-06
+        ],
+        "numerical_rank_relative_1e_9": 7,
+        "largest_over_smallest": 176203.27563364196
+      }
+    },
+    "wide": {
+      "raw_nine": {
+        "singular_values": [
+          0.5901848020659969,
+          0.12223555748828768,
+          0.030859463368650003,
+          0.0059470486700314035,
+          0.001117196406384982,
+          0.0003813879942877362,
+          0.00010234666311930018,
+          8.06498107417871e-16,
+          2.156483776721232e-16
+        ],
+        "numerical_rank_relative_1e_9": 7,
+        "largest_over_smallest": 2736792219060083.0
+      },
+      "time_only_eight": {
+        "singular_values": [
+          0.5795586199838753,
+          0.11330770744088044,
+          0.03084093551035636,
+          0.004188395488155084,
+          0.0008627268520655272,
+          0.000321356173758112,
+          9.102023533358788e-05,
+          7.258354323336111e-16
+        ],
+        "numerical_rank_relative_1e_9": 7,
+        "largest_over_smallest": 798471105386181.2
+      },
+      "feature_seven": {
+        "singular_values": [
+          0.5789553373510867,
+          0.11330266861844195,
+          0.029969942776251632,
+          0.004178632482265412,
+          0.0008603339340927228,
+          0.00025638736735230093,
+          4.8071679248507586e-05
+        ],
+        "numerical_rank_relative_1e_9": 7,
+        "largest_over_smallest": 12043.584630321828
+      }
+    }
+  },
+  "raw_parameters": [
+    [
+      0.0821,
+      0.0188,
+      0.235,
+      0.588,
+      0.28,
+      0.0106,
+      0.98,
+      6.465,
+      61.18
+    ],
+    [
+      0.0785,
+      0.021,
+      0.2225,
+      0.608,
+      0.262,
+      0.0104,
+      1.03,
+      6.3,
+      62.18
+    ]
+  ],
+  "canonical_parameters": [
+    [
+      0.080458,
+      0.018424,
+      0.23263813101037414,
+      0.5969072957516954,
+      0.286118309859155,
+      0.010388,
+      1.0,
+      6.39,
+      61.777714814080966
+    ],
+    [
+      0.080855,
+      0.021630000000000003,
+      0.2258128373233019,
+      0.5921070398982177,
+      0.2505661971830986,
+      0.010712,
+      1.0,
+      6.39,
+      61.09882446732993
+    ]
+  ],
+  "coordinates": [
+    [
+      0.080458,
+      0.018424,
+      0.23263813101037414,
+      0.5969072957516954,
+      0.286118309859155,
+      0.010388,
+      61.777714814080966
+    ],
+    [
+      0.080855,
+      0.021630000000000003,
+      0.2258128373233019,
+      0.5921070398982177,
+      0.2505661971830986,
+      0.010712,
+      61.09882446732993
+    ]
+  ],
+  "prediction_max_abs_error": 7.771561172376096e-16,
+  "loss_original": 0.00010851701472649958,
+  "loss_canonical": 0.0001085170147265,
+  "scaled_gradients": [
+    [
+      -1.2168598989982793e-05,
+      6.536496976137984e-06,
+      2.466393967649714e-05,
+      -2.4823110277256517e-05,
+      -1.4020991024373197e-05,
+      5.61101057092873e-06,
+      2.686510476829447e-05
+    ],
+    [
+      6.783613661391644e-06,
+      -3.3551815971144957e-06,
+      -1.1636402508515757e-05,
+      1.3416437999596299e-05,
+      8.168201457280818e-06,
+      -3.2350137133939292e-06,
+      -1.4839806676675217e-05
+    ]
+  ],
+  "finite_differences": [
+    {
+      "step": 0.0002,
+      "max_abs_error": 6.1736438715116054e-12,
+      "max_relative_error": 5.0529861952835e-07
+    },
+    {
+      "step": 5e-05,
+      "max_abs_error": 4.004367096157452e-13,
+      "max_relative_error": 3.228100303238552e-08
+    }
+  ],
+  "normalization_jacobian_fd_max_abs_error": 3.6213521070749266e-10,
+  "raw_gradient_reconstruction_max_abs_error": 3.961241057393039e-15,
+  "idempotence_max_abs_error": 0.0,
+  "rejections": [
+    {
+      "name": "complex_reference_coupon",
+      "passed": true,
+      "error": "Reference coupon must be a real numeric scalar"
+    },
+    {
+      "name": "boolean_reference_coupon",
+      "passed": true,
+      "error": "Reference coupon must be a real numeric scalar"
+    },
+    {
+      "name": "zero_reference_coupon",
+      "passed": true,
+      "error": "Reference coupon must be inside the original parameter box"
+    },
+    {
+      "name": "nonfinite_reference_coupon",
+      "passed": true,
+      "error": "Reference coupon must be inside the original parameter box"
+    },
+    {
+      "name": "complex_coordinates",
+      "passed": true,
+      "error": "Expected real coordinates; complex input is not admitted"
+    },
+    {
+      "name": "nonfinite_coordinates",
+      "passed": true,
+      "error": "Expected finite nonempty coordinates with last dimension 7"
+    },
+    {
+      "name": "canonical_box",
+      "passed": true,
+      "error": "feature-canonical endpoint: Outside the registered controlled parameter box"
+    },
+    {
+      "name": "raw_box",
+      "passed": true,
+      "error": "raw endpoint: Outside the registered controlled parameter box"
+    }
+  ],
+  "checks": {
+    "two_finite_transforms_preserve_four_fields": true,
+    "debt_prices_change_by_the_declared_constant": true,
+    "two_analytic_null_directions": true,
+    "coupon_group_and_inverse": true,
+    "full_recurrent_prediction_preserved": true,
+    "all_14_scaled_gradients_nonzero": true,
+    "two_full_loss_central_difference_steps": true,
+    "normalizer_jacobian_central_difference": true,
+    "full_raw_gradient_reconstructed": true,
+    "normalization_idempotent": true,
+    "two_observation_panels_have_numerical_rank_seven": true,
+    "all_invalid_inputs_rejected": true
+  },
+  "elapsed_seconds": 9.138639028000398
+}

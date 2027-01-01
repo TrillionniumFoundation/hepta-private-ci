@@ -1,0 +1,444 @@
+--- qualified_finite108/TRANSPORT_DRIVER.py
++++ compute_prefix20/TRANSPORT_DRIVER.py
+@@ -1,4 +1,4 @@
+-"""One independent OS driver for the frozen 108-case Decimal qualification."""
++"""One independent OS driver for the unchanged 20-case pure-Fraction entry."""
+ import argparse
+ import base64
+ import hashlib
+@@ -13,7 +13,7 @@
+ 
+ 
+ def expired(signum, frame):
+-    raise TimeoutError("frozen 180s transport-driver deadline")
++    raise TimeoutError("frozen 90s transport-driver deadline")
+ 
+ 
+ def main():
+@@ -29,26 +29,27 @@
+     from transport_io import pin, write_json, source_check, retain
+     from baseline_setup_supervisor_v1 import supervise
+     raw = Path(args.packet).read_bytes()
+-    if len(raw) > 256 * 1024 or hashlib.sha256(raw).hexdigest() != args.packet_sha256:
++    if len(raw) > 4 * 1024 * 1024 or hashlib.sha256(raw).hexdigest() != args.packet_sha256:
+         raise ValueError("exact bounded packet")
+     packet = json.loads(raw)
+-    if packet["schema"] != "hepta.finite-jump-public-packet.v1":
++    if packet["schema"] != "hepta.compute-prefix-public-packet.v1":
+         raise ValueError("packet schema")
+     run_raw = base64.b64decode(packet["run_b64"], validate=True)
+     if hashlib.sha256(run_raw).hexdigest() != packet["run_sha256"]:
+         raise ValueError("exact run freeze")
+     run = json.loads(run_raw)
+-    if run["schema"] != "hepta.finite-jump-public-run.v1":
++    if run["schema"] != "hepta.compute-prefix-public-run.v1":
+         raise ValueError("run schema")
+     if (run["scientific_deadline_seconds"], run["driver_deadline_seconds"],
+-            run["scientific_address_space_bytes"]) != (120, 180, 268435456):
++            run["scientific_address_space_bytes"]) != (20, 90, 134217728):
+         raise ValueError("frozen scientific and transport bounds")
+     allowed = {row["relative_path"]: row for row in run["packet_files"]}
+-    if set(allowed) != {row["relative_path"] for row in packet["files"]}:
++    if (len(allowed) != len(run["packet_files"]) or len(packet["files"]) != len(allowed)
++            or set(allowed) != {row["relative_path"] for row in packet["files"]}):
+         raise ValueError("packet exact file set")
+     for item in packet["files"]:
+         rel = Path(item["relative_path"])
+-        if rel.is_absolute() or ".." in rel.parts or rel.parts[0] not in {"science", "metadata"}:
++        if rel.is_absolute() or ".." in rel.parts or rel.parts[0] not in {"source_root", "basis_repo", "basis_originals", "metadata"}:
+             raise ValueError("bounded packet relative path")
+         data = base64.b64decode(item["data_b64"], validate=True)
+         expected = allowed[item["relative_path"]]
+@@ -69,35 +70,32 @@
+     if not cpus:
+         raise ValueError("available CPU affinity")
+     os.sched_setaffinity(0, {cpus[0]})
+-    resource.setrlimit(resource.RLIMIT_AS, (268435456, 268435456))
++    resource.setrlimit(resource.RLIMIT_AS, (134217728, 134217728))
+     resource.setrlimit(resource.RLIMIT_FSIZE, (33554432, 33554432))
+     signal.signal(signal.SIGALRM, expired)
+-    signal.setitimer(signal.ITIMER_REAL, max(.001, 180 - (time.monotonic() - began)))
++    signal.setitimer(signal.ITIMER_REAL, max(.001, 90 - (time.monotonic() - began)))
+     os.environ["PYTHONNOUSERSITE"] = "1"
+     os.environ["PYTHONDONTWRITEBYTECODE"] = "1"
+     environment = {"python_version": sys.version, "python_executable": sys.executable,
+         "driver_pid": os.getpid(), "affinity": sorted(os.sched_getaffinity(0)),
+         "driver_address_space_bytes": list(resource.getrlimit(resource.RLIMIT_AS)),
+         "driver_work_file_bytes": list(resource.getrlimit(resource.RLIMIT_FSIZE)),
+-        "scientific_file_limit_set_by_frozen_entry_bytes": 4194304,
++        "scientific_file_limit_set_by_transport_child_bytes": 2097152,
+         "aggregate_memory_enforcement_claim": False,
+         "provider_memory_enforcement": "not established by this AS-only contract"}
+-    if len(environment["affinity"]) != 1 or environment["driver_address_space_bytes"] != [268435456] * 2:
++    if len(environment["affinity"]) != 1 or environment["driver_address_space_bytes"] != [134217728] * 2:
+         raise ValueError("driver resource readback")
+     write_json(work / "ENVIRONMENT.json", environment)
+     before = source_check(work, run["packet_files"])
+     write_json(work / "SOURCE_BEFORE.json", before)
+-    science = work / "science"
+-    command = [sys.executable, "-I", "-S", "-B", str(science / "qualify_jump.py"),
+-        "--source-freeze", str(science / "SOURCE_FREEZE_V1.json"),
+-        "--freeze-sha256", run["science_freeze"]["sha256"],
+-        "--output", str(work / "results")]
++    command = [sys.executable, "-I", "-S", "-B", str(control / "SCIENCE_CHILD.py"),
++        "--work", str(work), "--freeze-sha256", run["execution_freeze"]["sha256"]]
+     supervision_config = {"schema": "hepta.completion-supervisor-command.v1",
+-        "argv": command, "deadline_seconds": 120,
++        "argv": command, "deadline_seconds": 20,
+         "stdout": str(work / "science.stdout.log"),
+         "stderr": str(work / "science.stderr.log")}
+     write_json(work / "SUPERVISION_COMMAND.json", supervision_config)
+-    receipt = {"schema": "hepta.finite-jump-transport-receipt.v1",
++    receipt = {"schema": "hepta.compute-prefix-transport-receipt.v1",
+         "command": command, "run_freeze": pin(run_path),
+         "packet": pin(Path(args.packet)),
+         "scientific_launch_attempted": False, "scientific_process_created": None,
+@@ -119,51 +117,41 @@
+         write_json(work / "SOURCE_AFTER.json", after)
+         receipt["source_unchanged"] = before == after
+         qualification = work / "results" / "QUALIFICATION.json"
+-        entry = work / "results" / "RUN_RECEIPT.json"
+-        artifact_manifest = work / "results" / "ARTIFACT_MANIFEST.json"
+-        if qualification.exists() and entry.exists() and artifact_manifest.exists():
++        child_receipt = work / "CHILD_RECEIPT.json"
++        if qualification.exists() and child_receipt.exists():
+             q = json.loads(qualification.read_bytes())
+-            e = json.loads(entry.read_bytes())
+-            terminal_lines = (work / "science.stdout.log").read_text().splitlines()
+-            terminal = json.loads(terminal_lines[-1]) if terminal_lines else {}
+-            qpin = pin(qualification)
+-            em = json.loads(artifact_manifest.read_bytes())
+-            listed = em.get("files", {})
+-            actual_names = {p.name for p in qualification.parent.iterdir()}
+-            manifest_exact = set(listed) == actual_names - {"ARTIFACT_MANIFEST.json"}
+-            for name, original in listed.items():
+-                if Path(name).name != name or pin(qualification.parent / name) != original:
+-                    manifest_exact = False
+-            manifest_exact = manifest_exact and em.get("bytes") == sum(x["bytes"] for x in listed.values())
+-            fixed = {"backup_calls": 3725, "nonlinear_solve_calls": 2553,
+-                     "closed_solve_calls": 1172, "flow_evaluations": 24584,
+-                     "reference_steps": 24576}
++            child = json.loads(child_receipt.read_bytes())
++            records = q.get("records", [])
+             receipt["scientific_gates"] = {
+                 "supervision": supervision.get("passed") is True,
+                 "unique_process_exit_zero": supervision.get("scientific_exit_code") == 0,
+-                "qualification": (q.get("passed") is True
+-                    and set(q.get("gates", {})) == {"all_fixed_cases", "all_numerical_comparisons",
+-                        "reference_import_after_discrete_seal", "no_model_native_or_training"}
+-                    and all(q["gates"].values())),
+-                "terminal_schema": terminal.get("schema") == "hepta.finite-jump-decimal-terminal.v1",
+-                "entry_terminal_qualification_identity": e.get("qualification") == qpin and terminal.get("qualification") == qpin,
+-                "scientific_manifest_exact": manifest_exact,
+-                "no_models_native_training": q.get("model_calls") == q.get("native_calls") == q.get("training_updates") == 0,
+-                "unknown_roundoff_retained": q.get("roundoff_bound", "MISSING") is None,
+-                "entry_receipt": e.get("passed") is True,
+-                "terminal": terminal.get("passed") is True,
+-                "case_count": q.get("case_count") == 108,
+-                "fixed_work": all(q.get("work", {}).get(k) == v for k, v in fixed.items()),
+-                "source_unchanged": q.get("source_unchanged") is True and before == after,
+-                "affinity": len(q.get("resources", {}).get("affinity", [])) == 1,
+-                "AS256MiB": q.get("resources", {}).get("address_space_bytes") == [268435456] * 2,
+-                "FSIZE4MiB": q.get("resources", {}).get("per_file_bytes") == [4194304] * 2}
++                "qualification": q.get("passed") is True
++                    and q.get("schema") == "hepta.copy-compute-prefix-qualification.v1",
++                "case_count": q.get("expected_records") == 20 and len(records) == 20,
++                "eight_positive": sum(r.get("kind") == "positive" for r in records) == 8,
++                "twelve_rejections": q.get("expected_rejections") == 12
++                    and sum(r.get("kind") == "rejection" for r in records) == 12,
++                "all_records_passed": all(r.get("passed") is True for r in records),
++                "no_models_native_roots": q.get("model_calls") == q.get("native_calls")
++                    == q.get("numeric_roots") == 0 and child.get("torch_modules_loaded") is False,
++                "no_owner_authority": q.get("authority") == "DENY_ALL"
++                    and q.get("actual_owner_route_qualified") is False,
++                "child_returned": child.get("entry_returned") is True,
++                "source_unchanged": (q.get("sources_before") == q.get("sources_after")
++                    == run["science_active_files"] and before == after),
++                "all_basis_bytes_checked_by_entry": len(run["basis_files"]) == 141,
++                "no_retention_errors": q.get("retention_errors") == [],
++                "affinity": len(q.get("resources", {}).get("affinity", [])) == 1
++                    and len(child.get("affinity", [])) == 1,
++                "AS128MiB": q.get("resources", {}).get("rlimit_as") == [134217728] * 2
++                    and child.get("rlimit_as") == [134217728] * 2,
++                "FSIZE2MiB": child.get("rlimit_fsize") == [2097152] * 2}
+             receipt["scientific_passed"] = all(receipt["scientific_gates"].values())
+             receipt["qualification"] = pin(qualification)
+-            receipt["entry_receipt"] = pin(entry)
+-            receipt["work"] = q.get("work")
+-            receipt["roundoff_bound"] = q.get("roundoff_bound")
+-            receipt["case_count"] = q.get("case_count")
++            receipt["child_receipt"] = pin(child_receipt)
++            receipt["case_count"] = len(records)
++            receipt["rejection_count"] = sum(r.get("kind") == "rejection" for r in records)
++            receipt["qualification_seconds"] = q.get("wall_seconds")
+         else:
+             receipt["scientific_terminal_missing"] = True
+     except BaseException as error:
+@@ -179,7 +167,7 @@
+     rows = [(work / row["relative_path"], row["relative_path"]) for row in run["packet_files"]]
+     rows += [(control / row["name"], "transport/" + row["name"]) for row in run["executed_transport_files"]]
+     for name in ("RUN_FREEZE_V1.json", "ENVIRONMENT.json", "SOURCE_BEFORE.json", "SOURCE_AFTER.json",
+-                 "SUPERVISION_COMMAND.json", "SUPERVISION_RECEIPT.json", "RUN_RECEIPT.json"):
++                 "SUPERVISION_COMMAND.json", "SUPERVISION_RECEIPT.json", "CHILD_RECEIPT.json", "RUN_RECEIPT.json"):
+         if (work / name).is_file():
+             rows.append((work / name, "transport/" + name))
+     rows.append((control / "PACKET.json", "transport/PACKET.json"))
+--- qualified_finite108/transport_io.py
++++ compute_prefix20/transport_io.py
+@@ -7,12 +7,12 @@
+ import zipfile
+ 
+ MIB = 1024 * 1024
+-MAX_SCIENCE_TOTAL = 24 * MIB
+-MAX_SCIENCE_FILE = 3 * MIB
++MAX_SCIENCE_TOTAL = 6 * MIB
++MAX_SCIENCE_FILE = 2 * MIB
+ MAX_ARCHIVE = 32 * MIB
+-MAX_DELIVERY = 40 * MIB
++MAX_DELIVERY = 24 * MIB
+ MAX_MANIFEST = 1 * MIB
+-MAX_WORKER_TREE = 80 * MIB
++MAX_WORKER_TREE = 48 * MIB
+ 
+ 
+ def pin(path, relative_to=None):
+@@ -60,15 +60,14 @@
+         return []
+     rows = []
+     for path in sorted(root.iterdir()):
+-        if (not path.name.isascii() or len(path.name) > 128
+-                or path.suffix not in {".json", ".jsonl"}):
++        if path.name not in {"QUALIFICATION.json", "PARTIAL.json", "PARTIAL.write"}:
+             raise ValueError("unexpected scientific output name")
+         item = pin(path)
+         if item["bytes"] > MAX_SCIENCE_FILE:
+-            raise ValueError("scientific logical file exceeds frozen 3MiB")
++            raise ValueError("scientific logical file exceeds frozen 2MiB")
+         rows.append((path, "results/" + path.name, item))
+     if len(rows) > 512 or sum(row[2]["bytes"] for row in rows) > MAX_SCIENCE_TOTAL:
+-        raise ValueError("scientific evidence exceeds frozen 24MiB")
++        raise ValueError("scientific evidence exceeds frozen 6MiB")
+     return rows
+ 
+ 
+@@ -119,10 +118,10 @@
+         if name.startswith("logs/") and item["bytes"] > 4 * MIB:
+             raise ValueError("scientific stream exceeds inherited 4MiB limit")
+         public.append((source, name, item))
+-    if sum(row[2]["bytes"] for row in public) > 10 * MIB:
+-        raise ValueError("transport originals bounded at 10MiB")
+-    archives = [stored_zip(folder / "finite_jump_results.zip", results),
+-                stored_zip(folder / "finite_jump_transport.zip", public)]
++    if sum(row[2]["bytes"] for row in public) > 16 * MIB:
++        raise ValueError("transport originals bounded at 16MiB")
++    archives = [stored_zip(folder / "compute_prefix_results.zip", results),
++                stored_zip(folder / "compute_prefix_transport.zip", public)]
+     known = {str(source.resolve()) for source, _, _ in results + public}
+     known.update(str(Path(row["path"]).resolve()) for row in archives)
+     worker_before_manifest = []
+@@ -136,7 +135,7 @@
+     if {str((work / row["path"]).resolve()) for row in worker_before_manifest} != known:
+         raise ValueError("worker raw and archive inventory incomplete")
+     worker_bytes_before_manifest = sum(row["bytes"] for row in worker_before_manifest)
+-    manifest = {"schema": "hepta.finite-jump-public-delivery.v1",
++    manifest = {"schema": "hepta.compute-prefix-public-delivery.v1",
+         "scientific_passed": receipt["scientific_passed"],
+         "complete_tree_quiescent": True,
+         "source_unchanged": receipt["source_unchanged"],
+@@ -154,7 +153,7 @@
+         "worker_tree_files_before_this_manifest": worker_before_manifest,
+         "worker_tree_excludes_provider_outer_files": True,
+         "provider_artifact_limit_is_per_file_bytes": MAX_ARCHIVE,
+-        "formal_collect_total_limit_bytes": 64 * MIB,
++        "formal_collect_total_limit_bytes": 40 * MIB,
+         "provider_stdout_stderr_limit_each_bytes": 8 * MIB,
+         "provider_streams_must_be_measured_after_collect": True,
+         "passed": False}
+--- qualified_finite108/PUBLIC_ENTRY_TEMPLATE.py
++++ compute_prefix20/PUBLIC_ENTRY_TEMPLATE.py
+@@ -12,18 +12,18 @@
+ 
+ 
+ def main():
+-    work = Path.cwd() / "finite_jump_work"
++    work = Path.cwd() / "compute_choice_prefix_work"
+     work.mkdir(mode=0o700, exist_ok=False)
+     control = work / "control"
+     control.mkdir(mode=0o700)
+     if set(PAYLOADS) != {"TRANSPORT_DRIVER.py", "transport_io.py",
+-                         "baseline_setup_supervisor_v1.py", "PACKET.json"}:
++                         "baseline_setup_supervisor_v1.py", "SCIENCE_CHILD.py", "PACKET.json"}:
+         raise ValueError("fixed public entry payload names")
+     for name, item in PAYLOADS.items():
+         data = zlib.decompress(base64.b64decode(item["zlib_b64"], validate=True))
+         if (len(data), hashlib.sha256(data).hexdigest()) != (item["bytes"], item["sha256"]):
+             raise ValueError("embedded public payload identity")
+-        if len(data) > 256 * 1024:
++        if len(data) > 4 * 1024 * 1024:
+             raise ValueError("bounded embedded payload")
+         with (control / name).open("xb") as stream:
+             stream.write(data)
+@@ -34,11 +34,11 @@
+     # resident notebook kernel. The installed public runner enforces the task wall.
+     child = subprocess.Popen(argv, cwd=work, stdin=subprocess.DEVNULL)
+     code = child.wait()
+-    print(json.dumps({"schema": "hepta.finite-jump-public-entry.v1",
++    print(json.dumps({"schema": "hepta.compute-prefix-public-entry.v1",
+                       "driver_returncode": code, "driver_pid": child.pid,
+                       "resident_kernel_limits_modified": False}), flush=True)
+     if code:
+-        raise RuntimeError("frozen finite-jump driver failed; retained evidence unchanged")
++        raise RuntimeError("frozen compute-prefix driver failed; retained evidence unchanged")
+ 
+ 
+ if __name__ == "__main__":
+--- qualified_finite108/BUILD_BUNDLE.py
++++ compute_prefix20/BUILD_BUNDLE.py
+@@ -67,9 +67,16 @@
+         exact(item)
+         original_pins.append(item)
+     freeze_bytes = exact(config["science_freeze"])
++    execution_bytes = exact(config["execution_freeze"])
+     scientific = json.loads(freeze_bytes)
+-    if scientific["schema"] != "hepta.finite-jump-decimal.source-freeze.v1":
++    execution = json.loads(execution_bytes)
++    if scientific["schema"] != "hepta.copy-compute-choice-source-freeze.v1":
+         raise ValueError("scientific freeze schema")
++    if len(scientific["files"]) != 10 or len(scientific["basis"]) != 141:
++        raise ValueError("all 151 original source identities required")
++    if {k: v for k, v in scientific.items() if k != "basis"} != {
++            k: v for k, v in execution.items() if k != "basis"}:
++        raise ValueError("execution freeze changed more than basis paths")
+     science_root = Path(config["science_freeze"]["path"]).parent
+     entries = []
+     for row in scientific["files"]:
+@@ -78,49 +85,70 @@
+         data = exact(item)
+         if row["relative_path"].endswith(".py"):
+             ast.parse(data)
+-        entries.append(("science/" + row["relative_path"], data, item))
+-        original_pins.append(item)
+-    entries.append(("science/SOURCE_FREEZE_V1.json", freeze_bytes, config["science_freeze"]))
+-    original_pins.append(config["science_freeze"])
++        entries.append(("source_root/" + row["relative_path"], data, item))
++        original_pins.append(item)
++    for row, changed in zip(scientific["basis"], execution["basis"]):
++        if {k: v for k, v in row.items() if k != "path"} != {
++                k: v for k, v in changed.items() if k != "path"}:
++            raise ValueError("basis bytes or metadata changed")
++        rel = Path(changed["path"])
++        if rel.is_absolute() or ".." in rel.parts or rel.parts[0] not in {"basis_repo", "basis_originals"}:
++            raise ValueError("bounded execution relative basis path")
++        item = {k: row[k] for k in ("path", "bytes", "sha256")}
++        data = exact(item)
++        entries.append((rel.as_posix(), data, item))
++        original_pins.append(item)
++    entries.append(("source_root/SOURCE_FREEZE_EXECUTION_V1.json", execution_bytes, config["execution_freeze"]))
++    entries.append(("metadata/SOURCE_FREEZE_ORIGINAL_V1.json", freeze_bytes, config["science_freeze"]))
++    original_pins += [config["science_freeze"], config["execution_freeze"]]
+     for item in config["metadata_originals"]:
+         entries.append(("metadata/" + item["name"], exact(item), item))
+         original_pins.append({k: item[k] for k in ("path", "bytes", "sha256")})
+     for name in ("BUILD_BUNDLE.py", "PUBLIC_ENTRY_TEMPLATE.py", "TRANSPORT_PROTOCOL_V1_ZH.md",
+-                 "BUILD_CONFIG_V1.json", "PROFILE_COMPATIBILITY_V1.json"):
++                 "BUILD_CONFIG_V1.json", "PROFILE_COMPATIBILITY_V1.json",
++                 "SOURCE_PREPARATION_RECEIPT_V1.json", "PREPARE_SOURCE_IDENTITIES_V1.py",
++                 "IMPORT_AND_IDENTITY_READBACK_V1.json", "PATH_RELOCATION_V1.json",
++                 "CAPACITY_PROOF_V1.json", "INSTALLED_CONTRACT_READBACK_V1.json",
++                 "SOURCE_BASIS_V1.json", "TRANSPORT_DERIVATION_V1.patch"):
+         item = identity(transport / name)
+         entries.append(("metadata/transport/" + name, exact(item), item))
+     entries.append(("metadata/transport/TRANSPORT_SOURCE_FREEZE_V1.json", freeze_raw,
+                     identity(args.transport_freeze)))
++    if len(execution["basis"]) != len(scientific["basis"]):
++        raise ValueError("complete basis mapping")
+     if len({name for name, _, _ in entries}) != len(entries):
+         raise ValueError("unique packet members")
+     packet_rows = [{"relative_path": name, "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}
+                    for name, data, _ in entries]
+-    if sum(row["bytes"] for row in packet_rows) > 512 * 1024:
++    if sum(row["bytes"] for row in packet_rows) > 3 * 1024 * 1024:
+         raise ValueError("bounded source metadata")
+     executed = []
+-    for name in ("TRANSPORT_DRIVER.py", "transport_io.py", "baseline_setup_supervisor_v1.py"):
++    for name in ("TRANSPORT_DRIVER.py", "transport_io.py", "baseline_setup_supervisor_v1.py", "SCIENCE_CHILD.py"):
+         item = identity(transport / name)
+         executed.append({"name": name, "bytes": item["bytes"], "sha256": item["sha256"]})
+-    run = {"schema": "hepta.finite-jump-public-run.v1",
++    run = {"schema": "hepta.compute-prefix-public-run.v1",
+         "status": "FROZEN_SOURCE_ONLY_PENDING_ROOT_FINAL_EXECUTION_GATE",
+-        "science_freeze": config["science_freeze"], "packet_files": packet_rows,
+-        "executed_transport_files": executed, "scientific_deadline_seconds": 120,
+-        "scientific_internal_deadline_seconds": 110, "driver_deadline_seconds": 180,
+-        "provider_task_wall_seconds": 300, "provider_profile_max_wall_seconds": 600,
+-        "scientific_address_space_bytes": 268435456, "cpu_affinity_count": 1,
+-        "scientific_file_limit_bytes": 4194304, "evidence_file_limit_bytes": 3145728,
+-        "evidence_total_limit_bytes": 25165824, "driver_work_file_limit_bytes": 33554432,
++        "science_freeze": config["science_freeze"], "execution_freeze": config["execution_freeze"],
++        "science_active_files": scientific["files"], "basis_files": execution["basis"],
++        "path_revision_only": True, "packet_files": packet_rows,
++        "executed_transport_files": executed, "scientific_deadline_seconds": 20,
++        "scientific_internal_deadline_seconds": 10, "driver_deadline_seconds": 90,
++        "provider_task_wall_seconds": 120, "provider_profile_max_wall_seconds": 600,
++        "scientific_address_space_bytes": 134217728, "cpu_affinity_count": 1,
++        "scientific_file_limit_bytes": 2097152, "evidence_file_limit_bytes": 2097152,
++        "evidence_total_limit_bytes": 6291456, "driver_work_file_limit_bytes": 33554432,
+         "aggregate_memory_claim": False, "model_calls": 0, "native_calls": 0,
+-        "training_updates": 0, "private_inputs": 0, "fixed_counts": scientific["case_and_invocation_counts"],
+-        "roundoff_bound": None, "artifacts": config["artifacts"],
++        "training_updates": 0, "private_inputs": 0, "fixed_counts": {"records": 20, "positive": 8, "rejections": 12, "numeric_roots": 0},
++        "exact_fraction_qualification": True, "actual_owner_route_qualified": False,
++        "authority": "DENY_ALL", "artifacts": config["artifacts"],
+         "formal_resource_profile": "public-ml-600s-work1g-art32m-v1",
+         "provider_per_artifact_limit_bytes": 33554432,
+         "provider_stdout_stderr_limit_each_bytes": 8388608,
+-        "returned_user_artifacts_limit_including_manifest_bytes": 41943040,
+-        "worker_tree_limit_including_originals_archives_manifest_bytes": 83886080,
+-        "scientific_originals_limit_bytes": 25165824,
+-        "transport_originals_limit_bytes": 10485760,
+-        "formal_collect_total_limit_including_platform_bytes": 67108864,
++        "returned_user_artifacts_limit_including_manifest_bytes": 25165824,
++        "worker_tree_limit_including_originals_archives_manifest_bytes": 50331648,
++        "scientific_originals_limit_bytes": 6291456,
++        "transport_originals_limit_bytes": 16777216,
++        "formal_collect_total_limit_including_platform_bytes": 41943040,
+         "provider_profile_not_modified": True,
+         "installed_contract_sources": config["installed_contract_sources"],
+         "all_artifact_io_requires_kernel_ECHILD": True,
+@@ -128,13 +156,13 @@
+         "historical_metric_request": "UNKNOWN_submit1_unchanged",
+         "source_origins": [{"relative_path": name, **item} for name, _, item in entries]}
+     run_raw = encoded(run)
+-    packet = {"schema": "hepta.finite-jump-public-packet.v1",
++    packet = {"schema": "hepta.compute-prefix-public-packet.v1",
+         "run_b64": base64.b64encode(run_raw).decode(),
+         "run_sha256": hashlib.sha256(run_raw).hexdigest(),
+         "files": [{"relative_path": name, "data_b64": base64.b64encode(data).decode()}
+                   for name, data, _ in entries]}
+     packet_raw = encoded(packet)
+-    if len(packet_raw) > 256 * 1024:
++    if len(packet_raw) > 4 * 1024 * 1024:
+         raise ValueError("public packet cap")
+     payloads = {}
+     for name, data in [("PACKET.json", packet_raw)] + [(row["name"], (transport / row["name"]).read_bytes()) for row in executed]:
+@@ -145,7 +173,7 @@
+         raise ValueError("single public entry replacement")
+     source = template.replace("__PAYLOADS__", repr(payloads)).encode()
+     ast.parse(source)
+-    if len(source) > 256 * 1024:
++    if len(source) > 2 * 1024 * 1024:
+         raise ValueError("public source cap")
+     target = Path(config["bundle_directory"])
+     target.mkdir(mode=0o700, exist_ok=False)
+@@ -158,9 +186,9 @@
+     after = [identity(row["path"]) for row in original_pins]
+     if after != original_pins:
+         raise ValueError("source assembly original changed")
+-    receipt = {"schema": "hepta.finite-jump-public-build.v1", "passed": True,
++    receipt = {"schema": "hepta.compute-prefix-public-build.v1", "passed": True,
+         "source_only": True, "science_imports": 0, "numerical_calls": 0, "provider_calls": 0,
+-        "scientific_source_files": len(scientific["files"]), "packet_members": len(entries),
++        "scientific_source_files": len(scientific["files"]), "basis_source_files": len(scientific["basis"]), "packet_members": len(entries),
+         "files": pins, "originals_before": original_pins, "originals_after": after,
+         "rendered_entry_matches_template": True}
+     rp = put(target / "BUILD_RECEIPT_V1.json", encoded(receipt))

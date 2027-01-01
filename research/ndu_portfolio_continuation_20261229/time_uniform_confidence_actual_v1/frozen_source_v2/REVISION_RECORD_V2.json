@@ -1,0 +1,167 @@
+{
+  "schema": "hepta.time-uniform-u64.source-revision.v2",
+  "status": "AUTHOR_MINIMAL_REVISION_PENDING_INDEPENDENT_DELTA_REVIEW",
+  "reason": "R1: Statistical denotes z<Q² search, not necessarily returned radius<1.",
+  "original_packet": {
+    "blob": "1e4d776320b1df938e789fa5ec5c53d14a262e9e",
+    "bytes": 185554,
+    "sha256": "55cb9b0a1df1154e168c9fe5895e563651093344f21420e3c48d6f7a2195821b",
+    "lines": 275
+  },
+  "original_manifest": {
+    "blob": "9bba6088013e4add1271bfc1b580e2cc3210436e",
+    "bytes": 12394,
+    "lines": 347,
+    "sha256": "9c9ab711b81b717b4b953e0ff992441eb008aa7c040d3c7c302483e3706d2bd6"
+  },
+  "original_review": {
+    "key": "time_uniform_u64_general_review_v1",
+    "blob": "b475e4dfd6cca390cd9f3dd0f5455ec08de30776",
+    "bytes": 15022,
+    "sha256": "d1335ab7a767baff5eb9bdff477d2c04c03e65a6002729e6956c96dd9e9a0a5f"
+  },
+  "original_review_metadata": {
+    "key": "time_uniform_u64_general_metadata_v1",
+    "blob": "8825158043a8713d90fb1e307429d9b79fdbc7df",
+    "bytes": 38326,
+    "sha256": "48d61238bd480c15d83a0fb09ef27dfe9be6b49a39ee3a34e03b82cdf7927e37"
+  },
+  "original_payload_count": 35,
+  "unchanged_original_payload_count": 29,
+  "changed_original_payload_count": 6,
+  "changes": [
+    {
+      "path": "AUTHOR_SCOPE_V1.json",
+      "before": {
+        "bytes": 1252,
+        "sha256": "f50693ab6ecd1b31b49a400df6671d7434eeec86133354306f5ca19bdb6afdf4"
+      },
+      "after": {
+        "bytes": 1509,
+        "sha256": "e5644c4389b73fa2c3dcdf16a24ecec84fd2c731acb709ccfac673cdeb3c4c7d"
+      },
+      "added_lines": 3,
+      "removed_lines": 1,
+      "hunks": 1
+    },
+    {
+      "path": "MANUAL_ANCHORS_V1_ZH.md",
+      "before": {
+        "bytes": 2622,
+        "sha256": "d2db500669981e11641e25988f9cf25473c03fd64ff88bae22175d4911704ad1"
+      },
+      "after": {
+        "bytes": 2917,
+        "sha256": "e8c022dad29cf4eb5346b6eef2098519b848a0b35eb2f9b937994e440230ea0e"
+      },
+      "added_lines": 4,
+      "removed_lines": 2,
+      "hunks": 2
+    },
+    {
+      "path": "METHOD_AND_BOUNDS_V1_ZH.md",
+      "before": {
+        "bytes": 6069,
+        "sha256": "be15449f1fac74dcd7426a4f1ad960a855621261a2762474b1d031fcb3ba66b2"
+      },
+      "after": {
+        "bytes": 6172,
+        "sha256": "37750c53871d4e7e3872e9db8945bf33606a1a5c24cae570c3b0bd1df637d9b5"
+      },
+      "added_lines": 3,
+      "removed_lines": 3,
+      "hunks": 2
+    },
+    {
+      "path": "QUALIFICATION_PLAN_V1.json",
+      "before": {
+        "bytes": 4032,
+        "sha256": "ef0a37e669100fe417aa97c14e07f55d6ae8d94b7dcb679c03190f39ced4b02d"
+      },
+      "after": {
+        "bytes": 4103,
+        "sha256": "af27b1ea80260561770554e4ee0ec7e4465fc0654153fda2bd0931106ecb4387"
+      },
+      "added_lines": 10,
+      "removed_lines": 9,
+      "hunks": 4
+    },
+    {
+      "path": "QUALIFICATION_PROTOCOL_V1_ZH.md",
+      "before": {
+        "bytes": 4032,
+        "sha256": "4b6056cc3b01f0399bfa7149e3a0641afe395b05bf646d8b3f9f6a35b76a4d90"
+      },
+      "after": {
+        "bytes": 4032,
+        "sha256": "1a0218157e996a224b22530ca62a3190a4a0402d2f2158673ac62714a1bf63c5"
+      },
+      "added_lines": 3,
+      "removed_lines": 3,
+      "hunks": 2
+    },
+    {
+      "path": "source/research_time_uniform_confidence_tests.rs",
+      "before": {
+        "bytes": 5886,
+        "sha256": "2eef001aaccc28b5658a0b7e692db062a1646a80e0f666955e1d64f502b1f9be"
+      },
+      "after": {
+        "bytes": 6457,
+        "sha256": "45dd20aa00e4f1208d942bf28d74d2fe9e2cfa02e677613c8f76e1bf32991016"
+      },
+      "added_lines": 14,
+      "removed_lines": 0,
+      "hunks": 1
+    }
+  ],
+  "patch": {
+    "path": "REVISION_V2.patch",
+    "bytes": 10482,
+    "lines": 165,
+    "sha256": "ddf022946506807b0e05ea0346c2a8e468f0d1dff77625ae357b8bfebb0f9138"
+  },
+  "core_production_byte_exact": true,
+  "fixed_n_package_byte_exact": true,
+  "mathematical_coverage_formula_changed": false,
+  "new_boundary_case": {
+    "d": 2,
+    "k": 1,
+    "r": 1,
+    "n": 4,
+    "e": 2,
+    "m": 4,
+    "factor": 12,
+    "ell": 4,
+    "A": 700,
+    "B": 288,
+    "z": 3,
+    "numerator": 2,
+    "denominator": 2,
+    "kind": "Statistical",
+    "search_steps": 1,
+    "inside_existing_test": true
+  },
+  "normal_v2": {
+    "tests": 8,
+    "new_radius_calls": 23,
+    "existing_budget_calls": 4,
+    "total_calls": 27,
+    "legal_radius_returns": 16,
+    "radius_rejections": 7,
+    "statistical_returns": 10,
+    "total_search_steps": 121,
+    "source_integer_operations_bound": 3624
+  },
+  "resource_proposal_unchanged": true,
+  "source_schema_note": "Canonical non-control V1 filenames/schema formats retained; SOURCE_FREEZE_V2 and the new package root define this revision.",
+  "actual": {
+    "ast": 0,
+    "compilation": 0,
+    "tests": 0,
+    "candidate_calls": 0,
+    "numerical_evaluations": 0,
+    "ref_updates": 0
+  },
+  "history": "Full V1 38-body packet and delivery map, plus BLOCKED independent review and identity, are preserved as exact payloads."
+}

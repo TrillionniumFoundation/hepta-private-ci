@@ -1,0 +1,111 @@
+{
+  "blocking_findings": [],
+  "checks": [
+    {
+      "finding": "Compactness and continuity force every nearby optimal selection to converge to the unique optimizer at theta0. Jointly continuous parameter derivatives give a uniform first-order expansion on the compact choice set. The two optimality inequalities imply differentiability of the value without requiring differentiability of the optimizer or an unconstrained stationary point.",
+      "id": "fixed_set_exact_envelope",
+      "passed": true
+    },
+    {
+      "finding": "For t decreasing to zero in a fixed direction, subsequential new optimizers lie in the old optimal set. Maximizing the old active parameter slopes yields (2). Equal parameter gradients on all old maximizers imply a common derivative; an arbitrary tie-break otherwise does not give a unique gradient.",
+      "id": "ties_and_directional_derivative",
+      "passed": true
+    },
+    {
+      "finding": "Differentiating mean and centered variance gives 2 sum p(y-mean)dy + sum (y-mean)^2 dp, since sum dp=0 and sum p(y-mean)=0. Combining with risk derivative beta/(2s) gives every term in (3), including changing probabilities, rates and preimage costs. A common deterministic base derivative is counted once.",
+      "id": "complete_probability_content_derivative",
+      "passed": true
+    },
+    {
+      "finding": "Within the fixed negative box and beta M<=1, continuation coefficients are nonnegative and sum to one before division by H'. These are gradient weights, not executable resource allocations. This statement does not turn probability-independent existing batches into a paired joint law.",
+      "id": "gradient_weights_scope",
+      "passed": true
+    },
+    {
+      "finding": "The constrained first-order inequality at the global optimizer combines with m-strong concavity on feasible differences to give F(a*)-F(ahat)>=m||ahat-a*||^2/2. This remains valid at a boundary optimum and yields (4).",
+      "id": "constrained_strong_concavity_distance",
+      "passed": true
+    },
+    {
+      "finding": "The inverse second derivative has magnitude at most Delta lambda C^3. Splitting g'(F(ahat))J(ahat)-g'(F(a*))J(a*) yields C L_theta,a sqrt(2 eta/m) plus Delta lambda C^3 B_theta eta, as in (5).",
+      "id": "approximate_configuration_gradient",
+      "passed": true
+    },
+    {
+      "finding": "The reciprocal H' is Delta lambda C^2-Lipschitz in u, and a true scalar residual tau implies |uhat-g(F(ahat))|<=C tau. Adding the independent J error gives (6), with no missing power of C.",
+      "id": "root_and_jacobian_errors",
+      "passed": true
+    },
+    {
+      "finding": "epsilon_D<1/C makes both the exact H'(uhat) and approximate denominator positive with the stated lower bounds. The same-numerator reciprocal difference yields (7) with numerator bounded by B_theta+epsilon_J.",
+      "id": "denominator_error",
+      "passed": true
+    },
+    {
+      "finding": "For any feasible-difference vector, covariance Cauchy-Schwarz bounds the risk Hessian below by beta Sigma/s^3. Adding cost curvature and using s_max gives (8). Positive m is explicitly required; covariance degeneracy, beta0 and singleton sets are not silently assigned it.",
+      "id": "feasible_difference_curvature",
+      "passed": true
+    },
+    {
+      "finding": "The epsilon sin(N theta) additive perturbation has uniform value error epsilon but derivative error epsilon N at theta0=0. It can stay inside a fixed negative-value range. Consequently the previous statistical value bounds do not automatically give epsilon_J.",
+      "id": "value_is_not_gradient_control",
+      "passed": true
+    },
+    {
+      "finding": "For maximization with L=F-nu G-zeta h, stationarity and differentiation of active feasibility give minus nu G_theta and minus zeta h_theta. The a<=theta example has multiplier1 and derivative1 despite zero partial F_theta, confirming the sign and missing-budget-path warning.",
+      "id": "moving_budget_envelope_sign",
+      "passed": true
+    },
+    {
+      "finding": "Negative definiteness of L_aa on ker J and full row rank of J make the displayed KKT block matrix invertible. C2 data, strict complementarity and retained inactive slack justify a local C1 active-set branch. Its global-optimal status is separately required; local KKT alone is not promoted to global allocation optimality.",
+      "id": "kkt_ift_conditions",
+      "passed": true
+    },
+    {
+      "finding": "Differentiating H_theta(U*)=F_theta* gives (10) with a fixed-u H parameter derivative. Both Delta/rho and Delta/lambda product terms are correct. Changes to beta and Delta also belong in F; action-dependent profiles cannot use the same preimage maximization reduction.",
+      "id": "parameter_dependent_shared_profile",
+      "passed": true
+    },
+    {
+      "finding": "The smoothness lower bound plus gradV dot Ghat>=||Ghat||^2-e||Ghat|| gives (11). For 0<alpha<=1/L and norm(Ghat)>2e its lower bound is strictly positive. Feasible update segments, established L/e and the unchanged complete cost objective are explicit prerequisites, not consequences of finite-difference diagnostics.",
+      "id": "one_step_learning_bound",
+      "passed": true
+    }
+  ],
+  "decision": "PASS_WITH_STATED_CONDITIONS",
+  "execution": {
+    "candidate_imports": 0,
+    "model_calls": 0,
+    "samples": 0,
+    "solver_calls": 0,
+    "training_updates": 0
+  },
+  "inputs": [
+    {
+      "bytes": 13553,
+      "observed_path": "/workspace/scratch/ca8ebade3ce1/root_persistent/output_allocation_envelope_source_v1/THEORY_SOURCE_ONLY_V1_ZH.md",
+      "reviewed_snapshot": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/general_solver_reviews_v1/output_allocation_envelope_v1/reviewed_sources/THEORY_SOURCE_ONLY_V1_ZH.md",
+      "sha256": "6266c5335e9c554dfb8113d19e8c81819458eedf1edcb34a3720297b79c30e4f"
+    },
+    {
+      "bytes": 1137,
+      "observed_path": "/workspace/scratch/ca8ebade3ce1/root_persistent/output_allocation_envelope_source_v1/REVIEW_PROTOCOL_V1_ZH.md",
+      "reviewed_snapshot": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/general_solver_reviews_v1/output_allocation_envelope_v1/reviewed_sources/REVIEW_PROTOCOL_V1_ZH.md",
+      "sha256": "f91648d3f42589893bb4f0e48a8a8dfc112020c60a8702f9ac19f32c7848de9a"
+    }
+  ],
+  "limits": [
+    "No practical m,L_theta,a,B_theta,epsilon_J,epsilon_D or outer smoothness constant has been measured or certified for current neural models by this review.",
+    "The envelope applies to the same optimal NDU outer objective, not to an unrelated content loss.",
+    "A true objective gap is required; sample objective error can transfer the gap but cannot replace derivative control.",
+    "Existing content, initial-state and persistent-context stages retain their original separate scopes and execution status."
+  ],
+  "reference_checked": {
+    "publication": "Milgrom and Segal (2002), Econometrica 70(2),583-601",
+    "scope": "Author-hosted original paper opened; envelope background checked. The reviewed finite-dimensional compact-set and NDU error proofs were independently checked directly.",
+    "url": "https://web.stanford.edu/~isegal/envelope.pdf"
+  },
+  "reviewer": "general_ndu_solver",
+  "schema": "hepta.output-allocation-envelope-independent-mathematical-review.v1",
+  "source_only": true
+}

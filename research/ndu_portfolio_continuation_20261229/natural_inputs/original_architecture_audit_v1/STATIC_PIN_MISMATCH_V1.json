@@ -1,0 +1,68 @@
+{
+  "actual_model_sha256": "3e9df1af745713b8f974836a91a2ef3c7a95ead66229235cc796e9143de1b8e3",
+  "call_paths": [
+    {
+      "entry": "DirectProgram.__init__",
+      "guard": "check_upstream_source",
+      "result_in_this_source_combination": "raises before constructing programmed model"
+    },
+    {
+      "entry": "consumer.load_direct_stem",
+      "guard": "check_upstream_source",
+      "result_in_this_source_combination": "raises before importing torch"
+    },
+    {
+      "entry": "hia_renewal.compare_upstream",
+      "guard": "MODEL_SHA",
+      "result_in_this_source_combination": "optional upstream comparison rejects; not a claim that standalone affine native operator is unusable"
+    }
+  ],
+  "consumer_pin": {
+    "bytes": 8760,
+    "git_oid": "a13cf9a64dae779a1ca8dfb2a3b05516b73961af",
+    "lines": 147,
+    "path": "tools/hcsn/direct_stem_20261227/consumer.py",
+    "sha256": "a8cc904e3520a1fffb47b15395ff68b2b6f5d1c5a0456cd61110fe530455a0db",
+    "snapshot_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/natural_inputs/original_architecture_audit_v1/pinned_sources/tools/hcsn/direct_stem_20261227/consumer.py",
+    "source": "local_existing_git_object",
+    "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/82655405824dbd8bd56d55fd86ae0d11ae35d849/tools/hcsn/direct_stem_20261227/consumer.py"
+  },
+  "expected_model_sha256": "ae37b71c544e7159ed83d7cf728e53e60badd4c351184ad3b82fc3fbbe52cb26",
+  "fixed_commit": "82655405824dbd8bd56d55fd86ae0d11ae35d849",
+  "historical_runs_not_reclassified": true,
+  "native_comparison_pin": {
+    "bytes": 29230,
+    "git_oid": "71ac2beeba7a6b6e6ce4822243f590689d516352",
+    "lines": 598,
+    "path": "tools/hcsn/direct_stem_20261227/hia_renewal/native_renewal.py",
+    "sha256": "48a55c78400ecb5a5d83e7310f5a9e78585f5355e11c79baec588560320e5bbf",
+    "snapshot_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/natural_inputs/original_architecture_audit_v1/pinned_sources/tools/hcsn/direct_stem_20261227/hia_renewal/native_renewal.py",
+    "source": "local_existing_git_object",
+    "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/82655405824dbd8bd56d55fd86ae0d11ae35d849/tools/hcsn/direct_stem_20261227/hia_renewal/native_renewal.py"
+  },
+  "native_literal_line": 26,
+  "no_candidate_import_or_execution": true,
+  "program_literal_line": 23,
+  "program_pin": {
+    "bytes": 12274,
+    "git_oid": "e7350cec2264428df460ec605a3f2a3ac7a60668",
+    "lines": 259,
+    "path": "tools/hcsn/direct_stem_20261227/program.py",
+    "sha256": "3561face7e8c69e268644b49630a9be29f78e08be2c00c01da5627823ba7a562",
+    "snapshot_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/natural_inputs/original_architecture_audit_v1/pinned_sources/tools/hcsn/direct_stem_20261227/program.py",
+    "source": "local_existing_git_object",
+    "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/82655405824dbd8bd56d55fd86ae0d11ae35d849/tools/hcsn/direct_stem_20261227/program.py"
+  },
+  "required_resolution": "versioned compatibility/admission decision and new qualification; preserve old sources/manifests and actual receipts",
+  "status": "SOURCE_ONLY_STATIC_CONTRADICTION",
+  "upstream_pin": {
+    "bytes": 13012,
+    "git_oid": "36f6c71d0b01cfab16bb28f2d6e22041587444cd",
+    "lines": 246,
+    "path": "tools/hcsn/direct_stem_20261227/upstream/model.py",
+    "sha256": "3e9df1af745713b8f974836a91a2ef3c7a95ead66229235cc796e9143de1b8e3",
+    "snapshot_path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/natural_inputs/original_architecture_audit_v1/pinned_sources/tools/hcsn/direct_stem_20261227/upstream/model.py",
+    "source": "local_existing_git_object",
+    "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/82655405824dbd8bd56d55fd86ae0d11ae35d849/tools/hcsn/direct_stem_20261227/upstream/model.py"
+  }
+}

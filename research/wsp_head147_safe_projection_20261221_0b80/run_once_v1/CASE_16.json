@@ -1,0 +1,117 @@
+{
+  "dual_lower_bound_valid": true,
+  "exact": {
+    "actual_point_norm_squared": "1/2",
+    "all_rows_checked": 6,
+    "complementarity": "0",
+    "dual_lower_bound": "1",
+    "dual_nonnegative": true,
+    "exact_linear_feasible": true,
+    "exact_operations": 73,
+    "gap": "0",
+    "gap_identity": true,
+    "maximum_fraction_bits": 4,
+    "minimum_slack": "0",
+    "objective": "1",
+    "radius_reference_norm_squared": "5/2",
+    "stationarity_cost": "0",
+    "violated_indices": [],
+    "zero_feasible": true
+  },
+  "feasible_primal_upper_bound_valid": true,
+  "float_close_to_independent_optimum": true,
+  "independent_oracle": {
+    "counts": {
+      "infeasible": 2,
+      "kkt": 1,
+      "negative_dual": 17,
+      "singular": 2,
+      "subsets": 22
+    },
+    "maximum_fraction_bits": 3,
+    "objective": "1",
+    "operations": 733,
+    "point": [
+      "1/2",
+      "1/2"
+    ]
+  },
+  "maximum_coordinate_error": "0",
+  "name": "grid_n2_v2",
+  "problem": {
+    "bounds": [
+      "-3/2",
+      "-3/2",
+      "-1/2",
+      "-2/2",
+      "-2/2",
+      "-0/2"
+    ],
+    "matrix": [
+      [
+        1,
+        0
+      ],
+      [
+        -1,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        -1
+      ]
+    ],
+    "name": "grid_n2_v2",
+    "reference": [
+      "-1/2",
+      "3/2"
+    ]
+  },
+  "proposal": {
+    "active_indices": [
+      5
+    ],
+    "exact_feasibility_claimed": false,
+    "model_quality_claimed": false,
+    "multipliers": [
+      "0x1.0000000000000p+0"
+    ],
+    "point": [
+      "0x1.0000000000000p-1",
+      "0x1.0000000000000p-1"
+    ],
+    "status": "FLOAT_TOLERANCE_REACHED",
+    "trace": [
+      {
+        "full": true,
+        "query": 1,
+        "removed": null,
+        "row": 5,
+        "step": "0x1.0000000000000p+0"
+      }
+    ],
+    "work": {
+      "full_steps": 1,
+      "linear_solves": 0,
+      "maximum_active_rows": 1,
+      "partial_steps": 0,
+      "qr_factorizations": 0,
+      "queries": 2,
+      "row_fetches": 1,
+      "singular_value_checks": 0,
+      "updates": 1
+    }
+  }
+}

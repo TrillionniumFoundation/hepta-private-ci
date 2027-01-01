@@ -1,0 +1,67 @@
+{
+  "schema": "hepta.audit.r4-aborted-duplicate-execution.v1",
+  "fixed_science_source_commit": "babf43ee70f29270bc89db8b8c0dc7796c5d0bf3",
+  "frozen_entry_sha256": "aa60bb5e15e280ed22d024b270e6189532c0a36f574950403e498c4a2729092f",
+  "payload_sha256": "bfd02d1ee93c53d13419e27c11aa5f4ffde986bae515e9249a08c56954b40d33",
+  "activity_final_state": "stopped_before_provider_execution",
+  "upstream_completed_result_commits_reported_before_retry": [
+    "c5623ed",
+    "cb69296"
+  ],
+  "stop_reason": "The parent observed an already-completed execution of the same fixed scientific panel in upstream commits. No corrected execute call was issued.",
+  "cli": {
+    "execute_attempts": 1,
+    "exit_code": 2,
+    "error": "unrecognized arguments: --json",
+    "failure_stage": "argument parsing before provider dispatch",
+    "corrected_execute_retry_performed": false
+  },
+  "scientific_execution_count": 0,
+  "provider_effect_count": 0,
+  "provider_receipt_count": 0,
+  "provider_request_identity_assigned_at_plan": true,
+  "outputs_directory_created": false,
+  "closure": {
+    "observed_utc": "2026-12-31T10:19:11.000184+00:00",
+    "plan_lease_expired": true,
+    "plan_reservation_active": false,
+    "explicit_cancellation_performed": false,
+    "router_row_state": "PLANNED",
+    "router_row_preserved": true,
+    "database_manually_mutated": false,
+    "collect_result": "REQUEST_NOT_EXECUTED",
+    "provider_resource_release_needed": false,
+    "qualification": "Reservation expiry was observed. No native CANCELLED transition is claimed; the unexecuted historical row is retained as PLANNED."
+  },
+  "private_original_evidence": {
+    "R4_FINAL_PLAN_RESERVATION_OBSERVATION.json": {
+      "bytes": 998,
+      "sha256": "0afabb83f86b6c9c6634802e0c9d1c8722d206ced8da3a63d9501afa43a37e4c"
+    },
+    "R4_REQUEST_BINDING.json": {
+      "bytes": 649,
+      "sha256": "be52d96f598968cc38a7588d68e7d2699cbf83a2697211d0880a2a862a97ae49"
+    },
+    "R4_PLAN_ATTEMPT2.stdout.raw.json": {
+      "bytes": 2519,
+      "sha256": "6393f5f3f451b430e648b68d46940bb916c4eca99c3ef7bd601579ddcfe84cc4"
+    },
+    "R4_EXECUTE_OPERATION.json": {
+      "bytes": 694,
+      "sha256": "397566214a0c07ac2b9a5d4ba93c2705594c0de3f1dc41293034f0ee8156e035"
+    },
+    "R4_EXECUTE.stderr.raw.txt": {
+      "bytes": 381,
+      "sha256": "ac3173df7f7fba4b5baa99981c84422720420b6b96d6e03c3b8490db9332d8ba"
+    },
+    "R4_NOT_EXECUTED_INSPECTION.json": {
+      "bytes": 3146,
+      "sha256": "cc3beb3f7a54724e0ac12508f783b3e6a24de488146f27d1b1f277dd735d3373"
+    },
+    "R4_PLAN_ONLY_COLLECTION.json": {
+      "bytes": 3133,
+      "sha256": "c6ae62d8d475ee7b1326954cd524bf61bb947fc0545ca8042e90f39454d671cd"
+    }
+  },
+  "publication": "Account identifiers, provider request/session identifiers and private paths are omitted. Full original records remain private."
+}

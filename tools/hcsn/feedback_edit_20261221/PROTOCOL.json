@@ -1,0 +1,158 @@
+{
+  "schema": "hcsn.qvi.forward-feedback-editing.protocol.v4",
+  "status": "fixed before v4 execution; explicitly adaptive after v3 fit outcomes",
+  "parent_v3": {
+    "archive_sha256": "f603c43fc9ba102dba7add4e27a7cb80ec8ec4b3a2574c4235fee5ecaeaaff73",
+    "archive_bytes": 1769490,
+    "member_sha256": {
+      "EXECUTION.json": "9d0070b591b312fab9c52ec0a3a93777cd4c8e8dc504943c79e348120594e968",
+      "INPUT_MANIFEST.json": "d499ef2ea54f16efaa7111a4ae65deb253949fd87964deeda5c45b977f072024",
+      "inverse_output/INPUT_RECEIPT.json": "880ae6670b48943c90ce2fbeff76fe31e51a6ef1cc3b4789c24fee49936f48a2",
+      "inverse_output/PROTOCOL.json": "4857f5eff1b94f56aa75a0d725d380a5450b32f9d883ffdadbdafc8fdf8ec4f2",
+      "inverse_output/RESULTS.json": "ee6aa88059380d985f26c95900379d00915cf9eb1b723526e26f47f43b3f7585",
+      "inverse_output/TIMING.json": "cea2e363683247ceec9a1a5bba74ba85d7ae440421fb2b8f3384097bef21c6b2",
+      "inverse_output/raw_parameters.json": "2ecd6fddf74f1231e322ebc93a9899cccfe10a201d4213dadd25218abccba00d",
+      "inverse_output/initial_fit_features.csv": "a02f2bf4db838f5e021b64d03a725e8fb415eb073e13e9f4783355186c877d6c",
+      "inverse_output/round_0/candidate_3/CANDIDATE.json": "e666b41701218698fc6190f1ba9cd0cc9a182bbb276f896a928d3378063144ed",
+      "inverse_output/round_0/candidate_3/effective_coefficients.txt": "5524211041a27e3a9393d8cfe23335e781871acafcf1ff943a3997933a71bff8",
+      "inverse_output/round_0/candidate_3/candidate.hcsnq": "6bd6044a7b628f6af5ca7e74d81b859427e81d0c891a70541a0f6c938853404a",
+      "inverse_output/round_0/candidate_3/fit_features.csv": "56a0f3aac21dd85a6b67b2a94a42d1bbd86cdae18e36b134c0c1827df4f9fa8e"
+    },
+    "candidate_index": 3,
+    "parent_scale": 0.125,
+    "reuse": "verified raw fit and existing positive-one observation; no repeated parent forward/regression"
+  },
+  "data": {
+    "fit_examples": 5999,
+    "fit_sha256": "02158986a9070faad0c03ff6ccc6528bad5d745b3b0f1b7b997efa7cafef025b",
+    "development_examples": 1495,
+    "development_sha256": "ea7433fb6da645255eabed3b2ef3540fdb44fcc0e01ddad47335bb6cbd8430d6",
+    "fit_panel_size": 256,
+    "fit_panel_index": "(37 * position + 17) % 1000; position in 0..256",
+    "development_policy": "evaluate the final selected model once; never use development to choose scales, rounds, solver settings or acceptance",
+    "official_test": "unopened",
+    "development_is_independent": false
+  },
+  "model": {
+    "initial": "trained_raw.hcsnq",
+    "sha256": "143327a76405958b17ccf3ea6f7c3db50b5f4f9efca4c7f339104562a7b39299",
+    "mutable_raw_indices": "24..28, 36..44, 48..68 (zero-based half-open); exactly 32",
+    "frozen": "all lower-cell parameters, all 8 initial-boundary parameters, and the 90-parameter raw readout",
+    "upper_effective_coefficient_order": [
+      "bias",
+      "self",
+      "lower0",
+      "lower1",
+      "lower2",
+      "lower3",
+      "positive_Call_gain",
+      "positive_Risk_gain"
+    ],
+    "row_order": [
+      "1",
+      "self_normalized_boundary",
+      "lower0_normalized_boundary",
+      "lower1_normalized_boundary",
+      "lower2_normalized_boundary",
+      "lower3_normalized_boundary",
+      "negative_Call",
+      "Risk"
+    ]
+  },
+  "direction": {
+    "coordinate": "effective upper32 in the registered model coefficient order",
+    "definition": "D=sealed v3 round0 candidate3 effective coefficients-original raw effective coefficients",
+    "start": "every probe starts from original raw",
+    "candidate": "c(tau)=c_raw+tau*D",
+    "factors": [
+      -1.0,
+      -0.5,
+      -0.25,
+      -0.125
+    ],
+    "effective_gain_lower_bound": 1e-08,
+    "invalid_policy": "reject/log nonfinite coefficients or gain below bound; no clipping or hidden smaller factor",
+    "forbidden": "no refit, new target construction, BP/JVP/VJP, regression solve, alternate coordinate path, or new positive-factor evaluation"
+  },
+  "selection": {
+    "mean_ce_reference": "verified saved initial raw fit",
+    "correct_reference": 195,
+    "minimum_ce_decrease": 1e-10,
+    "acceptance": "new real free-fit mean CE < raw mean CE - 1e-10 and correct >=195",
+    "chosen_candidate": "lowest CE among acceptable candidates; declared factor order breaks ties",
+    "final_if_none": "original raw checkpoint",
+    "development": "once for final selected model; never used for selection"
+  },
+  "reuse_validation": {
+    "saved_ce_absolute_tolerance": 1e-12,
+    "head_logits_scaled_tolerance": 1e-12,
+    "effective_coefficient_absolute_tolerance": 1e-12,
+    "raw_parameters": "saved166 values match current raw checkpoint bits",
+    "fit_labels": "saved panel indices/labels match frozen fit binary",
+    "parent_final": "accepted_rounds0/mutable_changes0/final_model_hash=raw",
+    "frozen_coordinates": "all134 checked by each sealed patch and independently on final model"
+  },
+  "sealed_sources": {
+    "tools/hcsn/inverse_force_20261221/inverse_force.rs": "8a60a28875d9759e32a4382e1fb73878c518daecf7a8d7b6732113d2ef124422",
+    "tools/hcsn/inverse_force_20261221/force_collocation.rs": "ca2a0402c0bc5b0e457e611b00ff07ee885d062a7fd971c9b2888f3f6ab0aa8b",
+    "tools/hcsn/inverse_force_20261221/force_solver.py": "cb1d6ba33ebe6a10fb88ed4a991d3b4b7612faa98a4525a8d41d69d7045cae29",
+    "tools/hcsn/qvi_sensitivity_20261221/training_common.rs": "701577d4b2c9bed77c6112132d1ddfbe99dfe38ed78d47bf601230af495671d8",
+    "codex-rs/hepta-neuron/src/hcsn_qvi.rs": "dd67a32894130ac8ea3eac4e6252ba662015fcd0bce209b972b763ed056fed28",
+    "tools/hcsn/reachable_inverse_20261221/run_reachable_inverse.py": "e869d471fb4ef8eb5e42d035e40a487fcf227f04e2c06e728a2403a6c40375ca",
+    "tools/hcsn/reachable_inverse_20261221/reachable_targets.py": "10c602dc48b22cd7e776a7484c55ca8cea07562790b11f073803756c4b4a42a1"
+  },
+  "work_budget": {
+    "maximum_new_candidate_fit_examples": 1024,
+    "new_final_development_examples": 1495,
+    "new_original_fit_examples": 0,
+    "retained_forward_examples": 0,
+    "regression_solves": 0,
+    "body_bp_jvp_vjp_calls": 0,
+    "baseline_reexecuted": false
+  },
+  "parent_cost_references": {
+    "v2": {
+      "archive_sha256": "fb59a7aa13244c79c9b1281063090a52ff76f00eeae32cf9681a122eaca5d113",
+      "inverse_scientific_wall_seconds": 4.80820161299971,
+      "baseline_scientific_wall_seconds": 5.549568621999697,
+      "executor_before_final_receipt_and_archive_seconds": 16.548183290999987
+    },
+    "v3_first_compile_failure": {
+      "archive_sha256": "885bb26b04e605a7fe475dab945a52a7c08040e719dc6881bcde611c3483ec69",
+      "scientific_executions": 0,
+      "executor_wall_seconds_through_archive": 3.5712373520000256
+    },
+    "v3_second_disk_failure": {
+      "archive_sha256": "b52e0d0edb0425e6eba53be5855c662c4290ae99518c6aabc4e7802e258dd63d",
+      "scientific_executions": 0,
+      "known_compile_wall_seconds": [
+        3.6097068429999126,
+        2.5963657950005654
+      ],
+      "executor_total_wall_seconds": null,
+      "unknown_is_not_zero": true,
+      "scope": "EXECUTION/stderr truncated at8192 bytes; preserve partial known work"
+    },
+    "v3_success": {
+      "archive_sha256": "f603c43fc9ba102dba7add4e27a7cb80ec8ec4b3a2574c4235fee5ecaeaaff73",
+      "scientific_process_wall_seconds": 6.163063236999733,
+      "executor_wall_seconds_through_archive": 11.790481887999704
+    },
+    "aggregation": "do not sum overlapping inner/outer timers; direction and raw evaluation are inherited work, not free; incomplete historical totals stay unknown"
+  },
+  "timing": {
+    "include": "parent/source/input validation; all patch/free-fit calls, rejects, selection, final development, artifacts and summary",
+    "outer_receipt": "startup/compiler/transfer/archive separately; no repeated timing run",
+    "scope": "no matched-query/wall/time-to-quality/from-scratch speed claim"
+  },
+  "interpretation_limits": [
+    "adaptive four-point negative effective-parameter probing after observing v3 fit failure",
+    "positive-one loss increase proves neither negative-factor improvement nor local directional derivative sign",
+    "use fresh unforced candidate forwards; never infer quality from forced trajectories",
+    "inherited direction used output CE derivatives; whole method is not globally derivative-free and still uses global label feedback",
+    "success on one inherited direction is not all-network credit assignment or large-model training",
+    "preserve rejects and all parent costs; exposed development is not an independent test"
+  ],
+  "production_activation": false,
+  "history": "HISTORY.md"
+}

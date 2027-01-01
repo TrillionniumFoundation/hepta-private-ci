@@ -1,0 +1,43 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-m",
+      "tools.hcsn.event_encoder_task_20261228.run_suite",
+      "--data",
+      "<ENCODER_TASK_ROOT>/prepared_v1",
+      "--output",
+      "<ENCODER_TASK_ROOT>/suite_prespecified",
+      "--device",
+      "cuda"
+    ],
+    "created_unix_ms": 1798496538506,
+    "cwd": "<ENCODER_TASK_ROOT>/source",
+    "env_keys": [
+      "MKL_NUM_THREADS",
+      "OMP_NUM_THREADS",
+      "OPENBLAS_NUM_THREADS"
+    ],
+    "executable": "<RUNTIME_PREFIX>/bin/python",
+    "execution_mode": "operator",
+    "host": "pocket4",
+    "id": "1a2bebf4f8a-49c7-d839",
+    "idempotency_key": "hcsn-20261228-har-full-suite-882a59df-v1",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "<RUNTIME_JOBS>/1a2bebf4f8a-49c7-d839",
+    "request_digest": "cb90c1e09be3b4fbb26cf065b092e5b10617543341fab0c89b1b9b19c1ce2a5a",
+    "request_fingerprint": 14668437156777932027,
+    "ssh_target": "hepta-pocket4",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a2bebf4f8a-49c7-d839"
+  },
+  "launch": {
+    "backend": "systemd",
+    "launcher_pid": null,
+    "ok": true,
+    "unit": "hepta-runtime-job-1a2bebf4f8a-49c7-d839"
+  },
+  "local_record_pending": false,
+  "reused": false
+}

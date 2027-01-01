@@ -1,0 +1,440 @@
+--- source_v1/PRE_RUN_PROTOCOL_V1_ZH.md
++++ source_v2/PRE_RUN_PROTOCOL_V2_ZH.md
+@@ -1,4 +1,4 @@
+-# PRE_RUN_PROTOCOL_V1 — Copy15 retained storage 新 profile
++# PRE_RUN_PROTOCOL_V2 — Copy15 retained storage 新 profile
+ 
+ 状态：SOURCE_ONLY。这个文件不构成执行许可；ROOT/Natural 先审源码，runtime 才可在单独最终 RUN/运输门后执行一次。原 Copy15 的 source、16门实际结果和现有出版物不变。
+ 
+@@ -10,16 +10,17 @@
+ 
+ ## 2. 固定资格
+ 
+-唯一完整入口预定195条，32拒绝；没有结果驱动删例、改阈值、追加训练或重试：
++唯一完整入口预定210条，44拒绝；没有结果驱动删例、改阈值、追加训练或重试：
+ 
+ - 150条阶段schema例：3image模式×5video前缀×(8槽+cleanup+close)，每条对image/video两完整payload往返。
+ - 3条最大decision/proof与两种emission例。
+ - 3条真实原JointOwner正例：普通双pending、setup空outbox已ACK、setup后真实全成员restore再双pending。每条读回180行全部前缀和全部原账，不能用mock dict作为owner。
+ - 6条同实际Torch2.9.1+cpu的CPU F32位往返，含正/负零、最小subnormal、最大finite、copy/learned/video状态和metadata。用原state_codec.tree_digest独立比较，检查全部storage无hidden backing。
+ - 1条实际codec attempt/complete计数。
+-- 16条wire拒绝与16条真实owner拒绝。owner拒绝前后真实inspect逐字相等；故意损坏的ledger只属于独立disposable fixture，明确标注，绝不改已有数据库。
++- 3条实际原类方法来源正例（两处声明no_grad与一处未包装方法），以及8条隔离函数副本负例；不实例化原decoder，不调用原方法。
++- 16条wire拒绝与20条真实owner拒绝（新增四成员各一条额外初态字段拒绝）。owner拒绝前后真实inspect逐字相等；故意损坏的ledger只属于独立disposable fixture，明确标注，绝不改已有数据库。
+ 
+-拒绝不返部分可用scope；所有输出authority=DENY_ALL。失败保存进入记录、主异常、secondary retention错误和所有已产生记录。Codec任何实际尝试均进计数，不以失败免除host工作。所有Owner夹具明确是owner-and-wire-only；未实例化原decoder，也未执行observe_producers。新profile的成功只说明编码/owner/bound功能资格；不说明原decoder重新执行、native质量、15→5 selector或完整setup净收益已经通过。
++拒绝不返部分可用scope；所有输出authority=DENY_ALL。失败保存进入记录、主异常、secondary retention错误和所有已产生记录。Codec任何实际尝试均进计数，不以失败免除host工作。所有Owner夹具明确是owner-and-wire-only；未实例化原decoder，也未执行observe_producers。新增来源资格只核实际函数对象，另报actual_declared_method_origins_qualified；actual_producer_guard_qualified仍false。新profile的成功只说明编码/owner/bound功能资格；不说明原decoder重新执行、native质量、15→5 selector或完整setup净收益已经通过。
+ 
+ ## 3. 资源与一次运行方式
+ 
+@@ -29,7 +30,7 @@
+     python -B -m shared_capture_copy_retained_v1.qualify_storage
+       --source-root <本SOURCE根>
+       --basis-repo <freeze中的唯一旧science_repo>
+-      --source-freeze <SOURCE_FREEZE_V1.json>
++      --source-freeze <SOURCE_FREEZE_V2.json>
+       --freeze-sha256 <最终SHA>
+       --output <全新且不存在的私有结果目录>
+ 上面的参数是接口，不是已发起命令或占位RUN授权。SOURCE_FREEZE列全新源与精确旧basis；entry逐件前后复核，不修改source/sys.modules中的旧实现。
+@@ -47,3 +48,11 @@
+ 通过源审后还须把支配证明记录与真实copy5 native value一起放进新decision schema的两个独立有界字段。源码上分别验证value≤65536、proof≤16384，不能把完整proof依赖留在未计量外部文件。旧payload没有该字段，必须新schema，不能给旧freeze打补丁或伪造未求解GroupValue。
+ 
+ 仅在同一actual pending scope成立、所有真实资源条件成立且独立支配证明成立时，后继selector才可省略原10项。每次原始执行仍由JointOwner票据决定；ProofScope永远不是执行授权。所有prefix retained上界已有结构性证明；未闭合的是新selector/实际模型/真实codec路径的后继端到端资格以及它的实际W、host和完整setup比较。新边界不满足时返回unsupported，不退已尝试费用、不回滚owner余额、不静默再运行全15。
++
++## 6. V2 固定新增来源门
++
++在相同资源/截止、原195例不删除的前提下新增15例：四成员extra-metadata拒绝、三实际方法来源正例、八来源拒绝。总数210，正例166，拒绝44。八例依次为缺失wrapped、wrapped与closure目标不一致、两层wrapper、enable_grad替换factory、伪造wrapper文件名、内层code变化、内层globals副本、未声明方法新增wrapper。各例仅创建隔离FunctionType/装饰器对象并检查，绝不修改原类/方法/sys.modules或调用function。
++
++全套先保留entered/原异常/完整实际grad-mode与方法metadata前后观察，再判定预期拒绝。包装对象构造不进入context，grad mode必须逐例相等。Torch源码编译用于读取CodeType，编译和来源哈希均为真实host工作，纳入90秒总计时；无新Tensor/forward预算。仍需单独ROOT源码门与runtime运输门；本文没有授权任何运行。
++
++V1的195例尚未执行，不把V2新增来源门称为补跑或已通过。原V1 source/manifest/候选/作者回执逐字复制到 source_history/source_v1 并保留在原目录。
+--- source_v1/THEORY_AND_INTERFACE_V1_ZH.md
++++ source_v2/THEORY_AND_INTERFACE_V2_ZH.md
+@@ -1,4 +1,4 @@
+-# Copy15 的 retained 存储闭合：独立新 typed-tree profile V1
++# Copy15 的 retained 存储闭合：独立新 typed-tree profile V2
+ 
+ 状态：SOURCE_ONLY。未执行本候选、Torch、模型、native、资格或 Git。原 Copy15 包和实际结果保持原字节。本稿只解决固定任务中剪枝所需的存储可行性，不是已经部署的 15→5 selector。
+ 
+@@ -33,7 +33,7 @@
+ 
+ 本版本各状态取 N≤1024；controller/image/video 取 U≤8192；decision 取 U≤98304。原 decision.value_json 仍≤65536，新增独立 storage_proof_json≤16384；其余键、摘要和字段留出超过8192字节，不挤占旧 value 上限。controller 只需保留证明摘要，禁止把一套未计量的完整表放到其他持久位置。
+ 
+-原固定 schema 的结构可直接逐项计数：video 的9个顶层字段、state 的2字段、2层各2个快状态及≤4 history，其节点数最多39；image的9字段、inner至多11字段与两处≤1 history，其节点数最多50。controller使用原固定8个初始字段，最多另4个字段；conditional_members恰3个64字节摘要，总节点≤31。新decision至多7个原字段加独立证明字符串；原实现实际为6原字段，按8字段放宽，节点≤17。它们均小于1024；其余所有键、phase和固定profile字符串及64字节摘要之和逐字段界小于8192。decision额外的65536+16384字符串与这些metadata总计小于98304。
++原固定 schema 的结构可直接逐项计数：video 实际8个顶层字段（按至多9字段放宽）、state 的2字段、2层各2个快状态及≤4 history，其节点数最多39；image的9字段、inner至多11字段与两处≤1 history，其节点数最多50。controller使用原固定8个初始字段，最多另4个字段；conditional_members恰3个64字节摘要，总节点≤31。新decision为6个原字段加独立证明字符串；实际7字段，按8字段放宽，节点≤17。它们均小于1024；其余所有键、phase和固定profile字符串及64字节摘要之和逐字段界小于8192。decision额外的65536+16384字符串与这些metadata总计小于98304。
+ 
+ 新 bridge 对 controller 的实际固定字段集另行验证；capture_joint 同时读取实际 ImageChoiceAdapter/DeferredVideoAdapter 及其原 delegate、HCSNImage/HCSNPatches/HCSNStem 的 source、类型、两层和projection/head形状、CPU F32/eval参数及完整Binding。这些检查不运行forward。实际有限输入和原冻结模型成功生成合法状态是原模型域前提；本定理证明该状态一定可成功编码，不保证磁盘、硬件或神经求值绝无异常。任意未来schema、可变callback新增字段、模型形状变化或另存proof均属unsupported，不能继承本界。受信冻结模块/参数不被任意篡改的原条件保留；不是恶意Python代码沙箱。
+ 
+@@ -107,8 +107,20 @@
+ 
+ ## 9. 固定资格范围
+ 
+-独立入口195条：150个双成员阶段shape往返、3个最大metadata/emission例、3个实际原Owner只读正例、6个Torch F32 bit往返、1个attempt账、32个拒绝（16wire、16owner）。三个owner例分别初始、setup outbox已确认、setup后全四成员真实restore；每例核完整180行和原账不变。拒绝覆盖旧wire/旧Binding、同revision旧epoch、不同owner、部分/调序票据、变费、已失败批次、账本不一致等。
++独立入口210条：150个双成员阶段shape往返、3个最大metadata/emission例、3个实际原Owner只读正例、6个Torch F32 bit往返、1个attempt账、3个实际方法来源正例、44个拒绝（16wire、20owner、8个方法来源）。三个owner例分别初始、setup outbox已确认、setup后全四成员真实restore；每例核完整180行和原账不变。拒绝覆盖旧wire/旧Binding、同revision旧epoch、不同owner、部分/调序票据、变费、已失败批次、账本不一致等。
+ 
+ capture_pending/prove_for_owner 只确认实际Owner及新wire；它们不检查原模型实例，结果明确标为owner-and-wire-only。capture_joint/prove_for_joint才额外绑定真实冻结生产者。不能把前者的合成fixture通过报告作为后者或剪枝的通过。
+ 
+ 全部modelstate是明确的schema fixture；Torch只做有限buffer/clone/hash，不创建原decoder、不读媒体/权重、不执行forward/backward、native或数值根。资格通过也不能替代真实新codec+pruned selector的后续端到端门。原Copy15 actual通过不能自动变成本候选通过。
++
++## 10. V2 来源与初态修订
++
++V1 原目录及其冻结文件完整保留。V1 producer_guard 对所有方法直接要求 co_filename 为 adapter 文件，会误拒绝原 NeuralAdapter.execute_admitted 和 VideoAdapter.execute_admitted：二者实际声明 @torch.no_grad()，外层函数属于已安装 torch/utils/_contextlib.py。该缺陷由静态源码确认；V1 从未做资格运行，不能把它称为曾经通过。
++
++V2 只允许以上两个确切类/方法的一层装饰器。method_origin 逐字核原 adapter 与 Torch2.9.1+cpu 两个实现文件、Python3.12.3/optimize0；将完整原源编译成 CodeType 用于比较，绝不 exec。核实已加载 wrapper 的代码结构、真实 globals、源路径、恰两个 closure 字段、closure.func 与 __wrapped__ 同一对象、原 no_grad.clone 的 bound instance/type/function，以及内部未包装方法的原 code/globals/source。仅用 __wrapped__、复制 filename、增加第二层装饰器或换 context factory 均不足以通过。其余方法仍拒绝任何包装。类和每实例方法替换门保持。
++
++该检查属于冻结受信模块的来源准入，不承诺防任意恶意 Python 全局篡改。新预声明资格只 import 原类并检查方法对象，不实例化原模型，不调用任何原方法；它不等于完整 observe_producers 或新 bridge 的实际模型资格。
++
++capture_pending 现在对 controller/decision/image/video 初态逐项检查完整字段集，拒绝额外metadata；索引必须 exact int0，状态必须NEW（controller为READY），摘要必须64位小写hex，所有原值/证明/branch/pending/history必须处于原初态。这使 owner-and-wire-only 的范围本身清楚封闭；它依然不假装已检查真实生产者。
++
++codec、180阶段表、326176字节峰值与14008字节证明格式界原数值不变。_source返回的生产者metadata字段不变；新方法来源记录只属于资格报告，不额外偷偷放进 owner payload。新的 executable source generation 因来源门与初态门变更而改变；旧 Binding 不可冒充 V2。
+--- /dev/null
++++ source_v2/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/shared_capture_copy_retained_v1/method_origin.py
+@@ -0,0 +1,121 @@
++"""Bounded source admission for two explicitly declared torch.no_grad wrappers."""
++import hashlib
++import struct
++from pathlib import Path
++import sys
++from types import CodeType, FunctionType, MethodType
++from .retained_contract import Unsupported
++
++CONTEXT_SHA = "64fe29ee3f970cd805a97661596ef05bc680b9694d5c66a79fbf0cd28e1e5d6b"
++GRAD_SHA = "84d64257ccd56bd1af2994d84e34f4f4b04e11a90b8b82edccfe27ce210e7318"
++DECLARED_NO_GRAD = {("NeuralAdapter", "execute_admitted"),
++                    ("VideoAdapter", "execute_admitted")}
++
++def _compiled(path, expected):
++    raw = path.read_bytes()
++    if len(raw) > 65536 or hashlib.sha256(raw).hexdigest() != expected:
++        raise Unsupported("exact bounded source for method admission")
++    # Parse to CodeType only. This never executes the module or a method.
++    return compile(raw, str(path), "exec", dont_inherit=True, optimize=0)
++
++def _find(code, names):
++    for name in names:
++        matches = [c for c in code.co_consts if type(c) is CodeType and c.co_name == name]
++        if len(matches) != 1:
++            raise Unsupported("one exact declared source code object")
++        code = matches[0]
++    return code
++
++def _constant(value, depth):
++    if depth > 8:
++        raise Unsupported("bounded compiled constant tree")
++    if type(value) is CodeType:
++        return ("code", _signature(value, depth+1))
++    if type(value) is tuple:
++        return ("tuple", tuple(_constant(v,depth+1) for v in value))
++    if type(value) is frozenset:
++        return ("frozenset", frozenset(_constant(v,depth+1) for v in value))
++    if type(value) is float:
++        return ("float", struct.pack(">d",value))
++    if value is None or value is Ellipsis or type(value) in (bool,int,str,bytes):
++        return (type(value).__name__,value)
++    raise Unsupported("unsupported compiled constant")
++
++def _signature(code, depth=0):
++    if type(code) is not CodeType or depth > 8:
++        raise Unsupported("bounded code object tree")
++    return (code.co_name,code.co_qualname,code.co_argcount,code.co_posonlyargcount,
++        code.co_kwonlyargcount,code.co_nlocals,code.co_stacksize,code.co_flags,
++        code.co_code,tuple(_constant(c,depth+1) for c in code.co_consts),
++        code.co_names,code.co_varnames,code.co_freevars,code.co_cellvars,code.co_exceptiontable)
++
++def _same_code(actual, expected):
++    return _signature(actual) == _signature(expected)
++
++def _ordinary(function, module, path, expected):
++    if (type(function) is not FunctionType or function.__globals__ is not module.__dict__
++            or Path(function.__code__.co_filename).resolve() != path
++            or hasattr(function, "__wrapped__") or not _same_code(function.__code__, expected)):
++        raise Unsupported("unwrapped original method body/global/source mismatch")
++
++def _torch_basis():
++    import torch
++    import torch.utils._contextlib as context
++    import torch.autograd.grad_mode as grad
++    if sys.version_info[:3] != (3,12,3) or sys.flags.optimize != 0 or torch.__version__ != "2.9.1+cpu":
++        raise Unsupported("the frozen Python/Torch method-origin runtime")
++    context_path, grad_path = Path(context.__file__).resolve(), Path(grad.__file__).resolve()
++    cc, gc = _compiled(context_path, CONTEXT_SHA), _compiled(grad_path, GRAD_SHA)
++    if torch.no_grad is not grad.no_grad:
++        raise Unsupported("original installed no_grad class")
++    _ordinary(context.context_decorator,context,context_path,_find(cc,("context_decorator",)))
++    for clsname, method in (("_DecoratorContextManager","__call__"),
++                            ("_NoParamDecoratorContextManager","__new__")):
++        _ordinary(getattr(getattr(context,clsname),method),context,context_path,
++                  _find(cc,(clsname,method)))
++    if (grad.no_grad.__bases__ != (context._NoParamDecoratorContextManager,)
++            or context._NoParamDecoratorContextManager.__bases__ != (context._DecoratorContextManager,)):
++        raise Unsupported("the frozen single no_grad class hierarchy")
++    clone = context._DecoratorContextManager.clone
++    _ordinary(clone, context, context_path, _find(cc, ("_DecoratorContextManager","clone")))
++    for name in ("__init__","__enter__","__exit__"):
++        _ordinary(getattr(grad.no_grad,name), grad, grad_path, _find(gc, ("no_grad",name)))
++    return torch, context, context_path, cc, clone
++
++def declared_method(cls, method, function, path, source_sha256):
++    """Inspect an actual class method; qualification may supply an isolated bad copy."""
++    if type(cls) is not type and not isinstance(cls, type):
++        raise Unsupported("real class")
++    module = sys.modules.get(cls.__module__)
++    path = Path(path).resolve(strict=True)
++    if module is None or Path(module.__file__).resolve() != path:
++        raise Unsupported("declared class module")
++    name = cls.__name__
++    declaring = "PatchForecaster" if (name,method)==("HCSNPatches","forward") else name
++    code = _compiled(path,source_sha256)
++    expected = _find(code,(declaring,method))
++    if (name,method) not in DECLARED_NO_GRAD:
++        _ordinary(function,module,path,expected)
++        return {"class":name,"method":method,"wrapper_layers":0,"source_sha256":source_sha256}
++    torch, context, context_path, cc, clone = _torch_basis()
++    if (type(function) is not FunctionType or function.__globals__ is not context.__dict__
++            or Path(function.__code__.co_filename).resolve() != context_path
++            or not _same_code(function.__code__,_find(cc,("context_decorator","decorate_context")))
++            or set(function.__dict__) != {"__wrapped__"}):
++        raise Unsupported("one exact declared no_grad wrapper")
++    cells = function.__closure__
++    if cells is None or len(cells)!=2 or set(function.__code__.co_freevars)!={"ctx_factory","func"}:
++        raise Unsupported("exact wrapper closure fields")
++    closure = dict(zip(function.__code__.co_freevars,(c.cell_contents for c in cells)))
++    inner, factory = closure["func"], closure["ctx_factory"]
++    if function.__wrapped__ is not inner or type(inner) is not FunctionType or hasattr(inner,"__wrapped__"):
++        raise Unsupported("one wrapper only, closure and wrapped target must agree")
++    if (type(factory) is not MethodType or type(factory.__self__) is not torch.no_grad
++            or factory.__func__ is not clone):
++        raise Unsupported("only original no_grad.clone context factory")
++    _ordinary(inner,module,path,expected)
++    if hashlib.sha256(path.read_bytes()).hexdigest()!=source_sha256:
++        raise Unsupported("producer source changed during method admission")
++    return {"class":name,"method":method,"wrapper_layers":1,
++            "source_sha256":source_sha256,"wrapper_source_sha256":CONTEXT_SHA,
++            "no_grad_source_sha256":GRAD_SHA,"original_function_invoked":False}
+--- source_v1/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/shared_capture_copy_retained_v1/producer_guard.py
++++ source_v2/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/shared_capture_copy_retained_v1/producer_guard.py
+@@ -5,6 +5,7 @@
+ import sys
+ from durable_state_v1.budget_types import action_set_digest
+ from .retained_contract import Unsupported, digest, hex_digest
++from .method_origin import declared_method
+ 
+ PINS = {
+     "ImageChoiceAdapter": "67f6ba326b0293bea094cbf545cdfe99789c5be67be9c02a6dfd3a1e00987eec",
+@@ -29,8 +30,7 @@
+         if method in getattr(value, "__dict__", {}):
+             raise Unsupported("per-instance producer method replacement")
+         function = getattr(cls, method, None)
+-        if function is None or Path(function.__code__.co_filename).resolve() != path:
+-            raise Unsupported("producer method origin: " + name + "." + method)
++        declared_method(cls, method, function, path, PINS[name])
+     return {"class": name, "source_sha256": PINS[name]}
+ 
+ def _model(value, name, input_shape, head_name, head_shapes):
+--- source_v1/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/shared_capture_copy_retained_v1/qualification_fixtures.py
++++ source_v2/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/shared_capture_copy_retained_v1/qualification_fixtures.py
+@@ -53,7 +53,9 @@
+ 
+ def control(phase="NEW"):
+     return dict(schema="hepta.joint-controller-state.v1", phase=phase,
+-                profile="hepta.copy-catalog-real.v1", objective_digest=sha("objective"))
++                profile="hepta.copy-catalog-real.v1", objective_digest=sha("objective"),
++                execution_generation=sha("execution"), original_decoder_family=sha("decoder-family"),
++                catalog_identity=sha("catalog"), source_generation=sha("controller-source"))
+ 
+ def decision():
+     return dict(schema="hepta.paid-pruned-copy-decision-state.v1", phase="NEW",
+@@ -61,7 +63,7 @@
+                 value_digest=None, storage_proof_json=None)
+ 
+ def fixture(directory, name, acknowledged=False, restored=False, maximum=MAX_RETAINED,
+-            old_binding=False, old_wire=False):
++            old_binding=False, old_wire=False, extra_member=None):
+     owner = JointOwner.create(Path(directory) / (name + ".sqlite3"))
+     actions = {"controller": CONTROL_ACTIONS, "decision": ("plan", "stop"),
+                "image": ("initialize", "readout", "stop"),
+@@ -74,6 +76,8 @@
+                      maximum_retained_bytes=maximum)
+     payloads = {"controller": control(), "decision": decision(),
+                 "image": image_payload(), "video": video_payload()}
++    if extra_member is not None:
++        payloads[extra_member]["unexpected"] = None
+     local = {}
+     for kind in MEMBERS:
+         raw = encode_tree(payloads[kind])[0]
+@@ -83,6 +87,8 @@
+                                           raw, actions[kind])
+     ticket = owner.admit_batch("setup", [(local["controller"], "setup:controller", "setup", Cost())])[0]
+     payloads["controller"] = control("READY")
++    if extra_member == "controller":
++        payloads["controller"]["unexpected"] = None
+     local["controller"] = owner.complete_batch("setup", [Completion(ticket,
+         tree_identity(payloads["controller"]), encode_tree(payloads["controller"])[0])])[0]
+     if acknowledged:
+--- /dev/null
++++ source_v2/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/shared_capture_copy_retained_v1/qualification_origins.py
+@@ -0,0 +1,82 @@
++"""Fixed actual-method origin checks; never instantiate a model or invoke a method."""
++import hashlib
++from pathlib import Path
++import sys
++from types import FunctionType
++from .method_origin import declared_method
++from .producer_guard import PINS
++from .retained_contract import Unsupported
++
++def _cell(value):
++    return (lambda: value).__closure__[0]
++
++def _copy(function, *, code=None, globals_=None, targets=None, attributes=None):
++    closure = function.__closure__
++    if targets is not None:
++        current = dict(zip(function.__code__.co_freevars,
++                           (cell.cell_contents for cell in function.__closure__)))
++        current.update(targets)
++        closure = tuple(_cell(current[name]) for name in function.__code__.co_freevars)
++    result = FunctionType(code if code is not None else function.__code__,
++        globals_ if globals_ is not None else function.__globals__,
++        function.__name__, function.__defaults__, closure)
++    result.__kwdefaults__ = function.__kwdefaults__
++    result.__annotations__ = dict(function.__annotations__)
++    result.__dict__.update(function.__dict__ if attributes is None else attributes)
++    return result
++
++def origin_cases(evidence):
++    import torch
++    from real_adapters import NeuralAdapter
++    from video_adapter import VideoAdapter
++    from shared_capture_copy_catalog_v1.copy_image import ImageChoiceAdapter
++    declarations = ((NeuralAdapter, "execute_admitted", 1),
++                    (VideoAdapter, "execute_admitted", 1),
++                    (ImageChoiceAdapter, "validate", 0))
++    def observe():
++        return {"grad_enabled": bool(torch.is_grad_enabled()),
++            "declared_methods": [{"class": cls.__name__, "method": name,
++                "module_file_sha256": hashlib.sha256(Path(sys.modules[cls.__module__].__file__).read_bytes()).hexdigest(),
++                "function_code_filename": getattr(cls,name).__code__.co_filename,
++                "wrapper_keys": sorted(getattr(cls,name).__dict__)}
++                for cls,name,_ in declarations]}
++    def check(cls, name, function):
++        path = Path(sys.modules[cls.__module__].__file__).resolve()
++        return declared_method(cls, name, function, path, PINS[cls.__name__])
++    before = observe()
++    for cls, name, layers in declarations:
++        values = check(cls,name,getattr(cls,name))
++        evidence.check("actual-method-origin:" + cls.__name__ + "." + name,
++            values["wrapper_layers"] == layers and observe() == before,
++            {"admission": values, "before": before, "after": observe(),
++             "producer_instances": 0, "original_method_calls": 0, "neural_forwards": 0})
++    function = NeuralAdapter.execute_admitted
++    inner = function.__wrapped__
++    other = VideoAdapter.execute_admitted.__wrapped__
++    wrong_inner = _copy(inner, code=inner.__code__.replace(co_name="altered_execute_body"))
++    wrong_globals = _copy(inner, globals_=dict(inner.__globals__))
++    wrapped_wrong_inner = _copy(function, targets={"func": wrong_inner},
++                               attributes={"__wrapped__": wrong_inner})
++    wrapped_wrong_globals = _copy(function, targets={"func": wrong_globals},
++                                 attributes={"__wrapped__": wrong_globals})
++    cases = (
++        ("missing-wrapped", NeuralAdapter, "execute_admitted", _copy(function, attributes={})),
++        ("wrapped-closure-mismatch", NeuralAdapter, "execute_admitted",
++            _copy(function, attributes={"__wrapped__": other})),
++        ("two-wrappers", NeuralAdapter, "execute_admitted", torch.no_grad()(function)),
++        ("different-context-factory", NeuralAdapter, "execute_admitted",
++            _copy(function, targets={"ctx_factory": torch.enable_grad().clone})),
++        ("forged-wrapper-filename", NeuralAdapter, "execute_admitted",
++            _copy(function, code=function.__code__.replace(co_filename=inner.__code__.co_filename))),
++        ("different-inner-code", NeuralAdapter, "execute_admitted", wrapped_wrong_inner),
++        ("different-inner-globals", NeuralAdapter, "execute_admitted", wrapped_wrong_globals),
++        ("undeclared-wrapper", ImageChoiceAdapter, "validate", torch.no_grad()(ImageChoiceAdapter.validate)),
++    )
++    if len(cases) != 8:
++        raise AssertionError("fixed eight source-origin rejections")
++    for label, cls, name, candidate in cases:
++        evidence.reject("method-origin-reject:" + label,
++            lambda cls=cls,name=name,candidate=candidate: check(cls,name,candidate),
++            (Unsupported,), observer=observe)
++    if observe() != before:
++        raise AssertionError("method-origin inspection altered original declarations or grad mode")
+--- source_v1/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/shared_capture_copy_retained_v1/qualification_owner.py
++++ source_v2/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/shared_capture_copy_retained_v1/qualification_owner.py
+@@ -80,8 +80,11 @@
+     # This one is a deliberately damaged disposable fixture; inspect() is still
+     # readable, while storage_receipt() correctly refuses the inconsistent ledger.
+     cases.append(("ledger-mismatch", lambda: _capture(corrupt), corrupt[0]))
+-    if len(cases) != 16:
+-        raise AssertionError("fixed 16 real-owner rejections")
++    for kind in ("controller", "decision", "image", "video"):
++        f = fixture(directory, "extra-" + kind, extra_member=kind)
++        cases.append(("extra-initial-field:" + kind, lambda f=f: _capture(f), f[0]))
++    if len(cases) != 20:
++        raise AssertionError("fixed 20 real-owner rejections")
+     for name, action, actual_owner in cases:
+         observer = (lambda actual_owner=actual_owner: actual_owner.inspect("run"))
+         evidence.reject("owner-reject:" + name, action, (ValueError,), observer=observer)
+--- source_v1/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/shared_capture_copy_retained_v1/qualify_storage.py
++++ source_v2/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/shared_capture_copy_retained_v1/qualify_storage.py
+@@ -1,4 +1,4 @@
+-"""One fixed 195-case qualification; requires a separately approved bounded runner."""
++"""One fixed 210-case qualification; requires a separately approved bounded runner."""
+ import argparse
+ import hashlib
+ import json
+@@ -118,10 +118,11 @@
+     args = parser.parse_args()
+     output = Path(args.output)
+     output.mkdir(mode=0o700, parents=False, exist_ok=False)
+-    report = {"schema": "hepta.copy15-retained-qualification.v1", "authority": "DENY_ALL",
+-        "records": [], "expected_records": 195, "expected_rejections": 32,
++    report = {"schema": "hepta.copy15-retained-qualification.v2", "authority": "DENY_ALL",
++        "records": [], "expected_records": 210, "expected_rejections": 44,
+         "neural_forwards": 0, "native_calls": 0, "numeric_roots": 0, "training_updates": 0,
+         "actual_decoder_execution_qualified": False, "actual_producer_guard_qualified": False,
++        "actual_declared_method_origins_qualified": False,
+         "pruned_five_plan_selector_qualified": False,
+         "passed": False, "retention_errors": []}
+     primary, trace, freeze = None, None, None
+@@ -138,19 +139,23 @@
+         if basis != expected_basis:
+             raise ValueError("the exact approved inherited repository")
+         natural = basis / "research/ndu_portfolio_continuation_20261229/natural_inputs"
+-        for path in (basis, natural, natural / "forward_process_interface_v1"):
++        for path in (basis, natural, natural / "forward_process_interface_v1",
++                     natural / "video_forward_owner_v1"):
+             sys.path.insert(0, str(path))
+         from .qualification_codec import codec_cases, torch_cases
+         from .qualification_owner import owner_cases
++        from .qualification_origins import origin_cases
+         evidence = Evidence(report, output, start)
+         private = output / "private_fixtures"
+         private.mkdir(mode=0o700)
+         codec_cases(evidence)
+         owner_cases(evidence, private)
+         torch_cases(evidence)
++        origin_cases(evidence)
++        report["actual_declared_method_origins_qualified"] = True
+         report["sources_after"] = source_check(Path(args.source_root), freeze)
+-        report["passed"] = (len(report["records"]) == 195
+-            and sum(r["kind"] == "rejection" for r in report["records"]) == 32
++        report["passed"] = (len(report["records"]) == 210
++            and sum(r["kind"] == "rejection" for r in report["records"]) == 44
+             and all(r["passed"] for r in report["records"])
+             and report["sources_before"] == report["sources_after"])
+         if not report["passed"]:
+--- source_v1/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/shared_capture_copy_retained_v1/scope_readback.py
++++ source_v2/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/shared_capture_copy_retained_v1/scope_readback.py
+@@ -8,7 +8,7 @@
+ from durable_state_v1.budget_types import Cost, Frontier, Ticket
+ from joint_state_v1.joint_owner import JointOwner
+ from .retained_contract import (MEMBERS, AXES, FULL_LIMITS, MAX_RETAINED,
+-    MAX_OWNER_OPERATIONS, PROFILE, WIRE, Unsupported, canonical, digest)
++    MAX_OWNER_OPERATIONS, PROFILE, WIRE, Unsupported, canonical, digest, hex_digest)
+ from .storage_bindings import BindingScope, source_generation
+ from .typed_wire import decode_tree, tree_identity
+ 
+@@ -47,25 +47,41 @@
+ def _initial_payload(kind, value):
+     if type(value) is not dict:
+         raise Unsupported("actual initial member payload")
++    controller = {"schema", "phase", "profile", "objective_digest", "execution_generation",
++                  "original_decoder_family", "catalog_identity", "source_generation"}

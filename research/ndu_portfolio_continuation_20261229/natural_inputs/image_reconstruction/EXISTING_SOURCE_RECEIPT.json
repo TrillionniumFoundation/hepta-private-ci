@@ -1,0 +1,52 @@
+{
+  "schema": "hepta.existing-fashion-raw-identity-observation.v1",
+  "operator_host": "rog",
+  "cache_relative_to_operator_home": "hepta-wsp-3b67/diagnosis_numerical_v1/data_semantic_v2/data/FashionMNIST/raw",
+  "verification_job_id": "1a2c0db954c-49c7-137d5",
+  "all_four_match": true,
+  "new_downloads": 0,
+  "original_private_E64_recovered": false,
+  "prior_science_protocol": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "commit": "1a293d71644e9e4af2999a26932f36cf4ab72740",
+    "path": "research/wsp_continuation_20261225_3b67/diagnosis_numerical/SCIENCE_PROTOCOL.json",
+    "git_blob": "65a0bf76041656959752a1b70443b0500de84bc6"
+  },
+  "prior_semantic_manifest": {
+    "bytes": 11242,
+    "sha256": "9237ce1c5a8cc6a9b5e52678cc76a4dc09213ebf4c7eede66c7c8829f287e7bb"
+  },
+  "files": [
+    {
+      "filename": "t10k-images-idx3-ubyte",
+      "bytes": 7840016,
+      "sha256": "5b4141f0afbad91edebe8549f8fcffe087ea10ca49f1dbef5c9a5cd8815ce37b",
+      "matches_expected": true
+    },
+    {
+      "filename": "t10k-labels-idx1-ubyte",
+      "bytes": 10008,
+      "sha256": "0402a96d92fd2663957122ceb108a494c5af83dab82d92729df917d7dec38c34",
+      "matches_expected": true
+    },
+    {
+      "filename": "train-images-idx3-ubyte",
+      "bytes": 47040016,
+      "sha256": "c59f468a2f672dc815687fe0f83887768d799fd8a3f3276145d20f83aa44d888",
+      "matches_expected": true
+    },
+    {
+      "filename": "train-labels-idx1-ubyte",
+      "bytes": 60008,
+      "sha256": "bad3541b69d912435c50bb6ba87bec294ff4f6a2e1246121d8633921760443d9",
+      "matches_expected": true
+    }
+  ],
+  "publisher": {
+    "repository": "https://github.com/zalandoresearch/fashion-mnist",
+    "commit": "b2617bb6d3ffa2e429640350f613e3291e10b141",
+    "license": "MIT",
+    "license_git_blob": "6bc221fc3a933bbcba0161c926d69e4897382eda"
+  },
+  "scope": "Exact raw IDX files recovered at their separately verified cache path. Prior semantic-repair NPZ identity and removed E64 data remain separate, unresolved identities."
+}

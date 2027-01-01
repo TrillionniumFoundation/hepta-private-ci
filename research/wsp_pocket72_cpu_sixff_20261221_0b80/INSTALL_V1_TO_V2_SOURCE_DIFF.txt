@@ -1,0 +1,26 @@
+--- v1/failed_source.py
++++ v2/installer.py
+@@ -20,7 +20,7 @@
+ import time
+ import zipfile
+ 
+-EVENT = 'wsp0b80-pocket72-rog-cpu-wheel-install-v1'
++EVENT = 'wsp0b80-pocket72-rog-cpu-wheel-install-v2'
+ ROOT = Path('/home/qian-qi') / EVENT
+ DOWNLOAD = Path('/home/qian-qi/wsp0b80-pocket72-rog-cpu-public-completion-v1')
+ PRIOR = Path('/home/qian-qi/wsp0b80-pocket72-rog-cpu-public-download-v1')
+@@ -145,9 +145,11 @@
+                          and (stat.S_IFMT(mode) in (0, stat.S_IFDIR) if row.is_dir()
+                               else stat.S_IFMT(mode) in (0, stat.S_IFREG))
+                          and row.file_size <= 32 << 20, 'WHEEL_MEMBER_TYPE_OR_SIZE')
+-                records = [row for row in files if row.filename.endswith('.dist-info/RECORD')]
+-                metas = [row for row in files if row.filename.endswith('.dist-info/METADATA')]
+-                whls = [row for row in files if row.filename.endswith('.dist-info/WHEEL')]
++                # Nested vendored dist-info files remain in the root RECORD namespace.
++                root_info = '-'.join(wheel['filename'].split('-')[:2]) + '.dist-info/'
++                records = [row for row in files if row.filename == root_info + 'RECORD']
++                metas = [row for row in files if row.filename == root_info + 'METADATA']
++                whls = [row for row in files if row.filename == root_info + 'WHEEL']
+                 need(len(records) == len(metas) == len(whls) == 1 and records[0].file_size <= 4 << 20
+                      and metas[0].file_size <= 512 << 10 and whls[0].file_size <= 16384, 'WHEEL_METADATA_AXIS')
+                 record = {}

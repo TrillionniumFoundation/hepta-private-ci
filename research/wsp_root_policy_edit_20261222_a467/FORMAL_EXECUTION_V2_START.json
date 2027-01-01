@@ -1,0 +1,38 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-c",
+      "import os,runpy,sys; os.sched_setaffinity(0,{max(os.sched_getaffinity(0))}); root='/tmp/wsp-neuron-a467-20261222/confirmation1024_v2/code'; sys.path.insert(0,root); sys.argv=[root+'/prospective_coordinator.py','--protocol',root+'/CONFIRMATION_PROTOCOL.json','--sha256','2bb3032c5b339f6e143527d8b51a901cefd1faddf698900406020bc114bb5df9']; runpy.run_path(sys.argv[0],run_name='__main__')"
+    ],
+    "created_unix_ms": 1797926263676,
+    "cwd": "/tmp/wsp-neuron-a467-20261222/confirmation1024_v2",
+    "env_keys": [
+      "MKL_NUM_THREADS",
+      "NUMEXPR_NUM_THREADS",
+      "OMP_NUM_THREADS",
+      "OPENBLAS_NUM_THREADS"
+    ],
+    "executable": "/usr/bin/python3",
+    "execution_mode": "operator",
+    "host": "rog",
+    "id": "1a29cc19b7c-d253-8c1f",
+    "idempotency_key": "wsp-neuron-a467-confirmation1024-v2",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a29cc19b7c-d253-8c1f",
+    "request_digest": "ea49df1fcae461a5bf2779ac9b82a93fd99c99dede471611592467699282a5b3",
+    "request_fingerprint": 16882270005815960000,
+    "ssh_target": "rog-ts",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a29cc19b7c-d253-8c1f"
+  },
+  "launch": {
+    "backend": "systemd",
+    "launcher_pid": null,
+    "ok": true,
+    "unit": "hepta-runtime-job-1a29cc19b7c-d253-8c1f"
+  },
+  "local_record_pending": false,
+  "reused": false
+}

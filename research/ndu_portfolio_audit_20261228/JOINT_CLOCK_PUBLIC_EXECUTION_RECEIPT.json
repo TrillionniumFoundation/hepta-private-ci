@@ -1,0 +1,103 @@
+{
+  "schema": "hepta.ndu.joint-clock-hcsn-colab.v1",
+  "request_id": "ndu-portfolio-ca8ebade3ce1-joint-clock-20261228-v1",
+  "provider": "colab",
+  "account_alias": "tomas",
+  "state": "COLLECTED",
+  "outcome": {
+    "accelerator_execution_verification": "requires_task_specific_artifact",
+    "accelerator_requested": "cpu",
+    "compute_succeeded": true,
+    "provider_terminal_state": "succeeded"
+  },
+  "source_sha256": "1d134ed4cdcb2fc93677f70297180accf3fa0c2e14e5dd65ea6307714d89dd35",
+  "source_bytes": 58939,
+  "resource_contract": {
+    "limits": {
+      "max_artifact_bytes": 33554432,
+      "max_output_bytes": 8388608,
+      "max_wall_seconds": 600,
+      "max_work_file_bytes": 1073741824
+    },
+    "name": "public-ml-600s-work1g-art32m-v1",
+    "schema": "hepta-colab-resource-v2",
+    "sha256": "ae67f2071ef73784efbfd9ffdff3e5a8c36cdbcda4095247412ae3c14525d1cc"
+  },
+  "actual_spec": {
+    "accelerator": "NONE",
+    "shape": "STANDARD",
+    "variant": "DEFAULT"
+  },
+  "runtime_submit_attempts": 1,
+  "kernel_submit_attempts": 1,
+  "kernel_counter_source": "receipts.release.kernel_submit_attempts (bind fallback)",
+  "science_submit_attempts": 1,
+  "release_phase": "released",
+  "release_submit_attempts": 1,
+  "missing_expected_artifacts": [],
+  "artifact_manifest": {
+    "bundle_evidence.zip": {
+      "sha256": "1c8174043087ebcaa5010276bc4071372927d57679acf29a0aec83cc01fb60a2",
+      "size": 19308
+    },
+    "bundle_receipt.json": {
+      "sha256": "6f3210fd11d333830a2d16dfb8a5ab5fda368b4f79235a391826fcdd966b206a",
+      "size": 1636
+    },
+    "joint_clock_hcsn_results.zip": {
+      "sha256": "eaeb5537227c5a534e1e7649bf813b1613b03c6d5767850a3e64f8b3ae4b3c65",
+      "size": 25457
+    },
+    "stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "stdout": {
+      "sha256": "577214517a12421618045b169db9471575c819fac3d945727a3d14d61614dc17",
+      "size": 679
+    }
+  },
+  "phase_elapsed_seconds": {
+    "plan": 17.63899712499915,
+    "execute": 79.58398615000078,
+    "collect": 17.18297343300037
+  },
+  "phase_exit_codes": {
+    "plan": 0,
+    "execute": 0,
+    "collect": 0
+  },
+  "private_receipt_sha256": {
+    "plan": "feb27f86effaabf7be75a845bc83c12dc2c021802e977caf12fdc0aa23ba558e",
+    "execute": "f9c5137943083e3282eb11a0c2cdbe2da45ba5186dfc20b0ef8ff2769e0687a2",
+    "collect": "be4a7410c12e69eebea785669a2454828c278819f3401d566c2ea9b51381ec0f"
+  },
+  "scope": "Public synthetic common-prestate joint-clock HCSN allocation qualification only; no natural-media quality, full-model optimality or encoder-graph training claim",
+  "bundle_all_passed": true,
+  "qualification_steps": [
+    {
+      "name": "joint_clock_hcsn",
+      "entry": "experiments.multimodal_output_portfolio.joint_clock_hcsn_20261228.qualify",
+      "argv": [],
+      "exit_code": 0,
+      "timed_out": false,
+      "timeout_seconds": 300,
+      "elapsed_seconds": 19.322020533,
+      "stdout_sha256": "3cd720287da9db3dbbc55f426ff9e6e21840366725c8cd295ae0cb4fe1b54813",
+      "stderr_sha256": "093cc35a1cf61ca2c45d20d6852c07a19058f1e1911938e72e18382b2f8ff854",
+      "missing_expected_files": [],
+      "artifact": "joint_clock_hcsn_results.zip"
+    }
+  ],
+  "scientific_source_sha256": {
+    "science_repo/experiments/multimodal_output_portfolio/joint_clock_hcsn_20261228/model.py": "21b086797fcbd7229de5e52c465a937d077b729655da66314a728b880e7f202f",
+    "science_repo/experiments/multimodal_output_portfolio/joint_clock_hcsn_20261228/qualify.py": "89b4bf6799cb2894ee18ea285b352741e05447143bbd9e3e6a9106612c41c394",
+    "science_repo/tools/hcsn/direct_stem_20261227/upstream/model.py": "ae37b71c544e7159ed83d7cf728e53e60badd4c351184ad3b82fc3fbbe52cb26",
+    "science_repo/tools/hcsn/direct_stem_20261227/upstream/config.py": "82686f883b18754989cf09ed63f972168576a2bf2967073e4793eeb0f4da909e"
+  },
+  "qualification_elapsed_seconds": 19.324577637999994,
+  "runtime": {
+    "python": "3.13.18",
+    "platform": "linux"
+  }
+}

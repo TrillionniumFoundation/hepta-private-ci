@@ -1,0 +1,148 @@
+{
+  "schema": "hepta.hcsn.cloud-readiness-public.v1",
+  "source_operation": "hepta-compute evaluate --accelerator T4 --timeout 120 --json",
+  "worker_alias": "rog",
+  "source_process_id": "1a2bf946a0e-49c7-fb0a",
+  "process_terminal": {
+    "at_unix_ms": 1798510516263,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a2bf946a0e-49c7-fb0a",
+    "launch_nonce": "9b2b62bb1baa8370f90e8ee24a1e2a41",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 2323,
+        "stored": 2323
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "projection": "Account aliases replaced by stable account-1/account-2/account-3 labels; account_identity_sha256 omitted. All readiness, errors, timing and resource observations unchanged.",
+  "evaluation": {
+    "automatic_account_rotation": false,
+    "candidates": [
+      {
+        "account": "account-1",
+        "authenticated": false,
+        "blockers": [
+          "HTTP_ERROR"
+        ],
+        "completed_at": "2026-12-29T02:15:06.718776+00:00",
+        "observed_at": "2026-12-29T02:15:05.085453+00:00",
+        "provider": "kaggle",
+        "ready": false,
+        "resource": {
+          "accelerator": "T4"
+        }
+      },
+      {
+        "account": "account-2",
+        "authenticated": false,
+        "blockers": [
+          "HTTP_ERROR"
+        ],
+        "completed_at": "2026-12-29T02:15:06.452137+00:00",
+        "observed_at": "2026-12-29T02:15:05.085667+00:00",
+        "provider": "kaggle",
+        "ready": false,
+        "resource": {
+          "accelerator": "T4"
+        }
+      },
+      {
+        "account": "account-3",
+        "authenticated": false,
+        "blockers": [
+          "HTTP_ERROR"
+        ],
+        "completed_at": "2026-12-29T02:15:06.452342+00:00",
+        "observed_at": "2026-12-29T02:15:05.085844+00:00",
+        "provider": "kaggle",
+        "ready": false,
+        "resource": {
+          "accelerator": "T4"
+        }
+      },
+      {
+        "account": "account-1",
+        "active_runtime_count": 0,
+        "allocation_blockers": [],
+        "authenticated": true,
+        "blockers": [],
+        "completed_at": "2026-12-29T02:15:15.870460+00:00",
+        "observed_at": "2026-12-29T02:15:05.086116+00:00",
+        "profile_binding_ready": true,
+        "provider": "colab",
+        "ready": true,
+        "resource": {
+          "accelerator": "T4",
+          "eligibility_evidence": "public_runtime_specs_eligible_true",
+          "eligible": true
+        }
+      },
+      {
+        "account": "account-2",
+        "active_runtime_count": 0,
+        "allocation_blockers": [],
+        "authenticated": true,
+        "blockers": [],
+        "completed_at": "2026-12-29T02:15:16.195021+00:00",
+        "observed_at": "2026-12-29T02:15:05.086246+00:00",
+        "profile_binding_ready": true,
+        "provider": "colab",
+        "ready": true,
+        "resource": {
+          "accelerator": "T4",
+          "eligibility_evidence": "public_runtime_specs_eligible_true",
+          "eligible": true
+        }
+      },
+      {
+        "account": "account-3",
+        "active_runtime_count": 0,
+        "allocation_blockers": [],
+        "authenticated": true,
+        "blockers": [],
+        "completed_at": "2026-12-29T02:15:15.161869+00:00",
+        "observed_at": "2026-12-29T02:15:05.086429+00:00",
+        "profile_binding_ready": true,
+        "provider": "colab",
+        "ready": true,
+        "resource": {
+          "accelerator": "T4",
+          "eligibility_evidence": "public_runtime_specs_eligible_true",
+          "eligible": true
+        }
+      }
+    ],
+    "elapsed_seconds": 11.111,
+    "observed_at": "2026-12-29T02:15:16.195646+00:00",
+    "quota_is_allocation_guarantee": false,
+    "schema": "hepta-compute-evaluation-v1"
+  },
+  "compute_dispatched": false,
+  "interpretation": "Readiness is a point-in-time eligibility observation, not an allocation or successful computation receipt."
+}

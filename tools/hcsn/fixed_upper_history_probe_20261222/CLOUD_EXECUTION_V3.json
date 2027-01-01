@@ -1,0 +1,3528 @@
+{
+  "schema": "hepta.hcsn.history-v3-rog-execution.v1",
+  "frozen_commit": "103a342e116a3747f85b7d304c82658d2f49520e",
+  "protocol_sha256": "1997a3aa33f8a1a240a4ca0fcb0191001fc368da78366d6ff6c67b923e6234c6",
+  "manifest_sha256": "05b5e905361d69adbada7d121e75c7aa80359e9d9d8621a786c3144f9fbc9b2d",
+  "bundle_sha256": "0372b11ce6b5a193d813d59acc9de4e30024990d250832bbabf849cf41518218",
+  "environment_id": "hcsn-rog-cpu-py3144-np235-sp1163-mp130-20261222-v1",
+  "queue_gate_sha256": "7c5029de43e61d25bac1947c41941728443f4ea1ccf04ca7cc50bab2da139f18",
+  "runnable_seeds": [
+    29,
+    47,
+    71,
+    101
+  ],
+  "preserved_seed11": {
+    "request_id": "hcsn-c0011f66-fixedh-history-probe-20261222-s11-v2",
+    "provider": "colab",
+    "account": "qiqian",
+    "frozen_commit": "be0f7beed3ed515a9b572953a54dc1fd088d0419",
+    "protocol_sha256": "22a73c86e8e721b16b03bc3b158d3ba28e30ddc39618b6c19f93d493b67a8673",
+    "bundle_sha256": "3ae956c2cda2b910071db46e8d5adabb172f7562fa0cead1e4de5db89748d578",
+    "artifact": "results/HISTORY_SEED_11.zip",
+    "artifact_sha256": "4f378f1ca308dd728168835b7a867e81c10e147d504d48f112010f2f4674cc17",
+    "audit": "results/AUDIT_AFTER_HISTORY_SEED_11.json",
+    "audit_sha256": "d719d1308c1470c51ed7e060500b7f1f012ec2b55728d6858a1978f84511d808",
+    "status": "completed_and_audited",
+    "resource_release_status": "pending_reconciliation_of_original_owned_key"
+  },
+  "final_ready": false,
+  "draft": false,
+  "scientific_retry_allowed": false,
+  "cross_host_timing_pooling_prohibited": true,
+  "status": "all_five_scientific_results_complete_and_audited_colab_release_pending",
+  "updated_unix": 1797999451.853582,
+  "outcomes": [
+    {
+      "seed": 29,
+      "request_id": "hcsn-c0011f66-fixedh-history-probe-20261222-s29-v3",
+      "host": "rog",
+      "environment_id": "hcsn-rog-cpu-py3144-np235-sp1163-mp130-20261222-v1",
+      "job_id": "1a2a11b64cc-d253-f642",
+      "durable_state": "succeeded",
+      "native_exit_code": 0,
+      "process_group_terminal": true,
+      "scientific_submissions": 1,
+      "artifact_status": "verified_retained",
+      "resource_release": "ROG supervised process terminal; no task-owned Colab allocation created",
+      "scientific_status": "completed",
+      "automatic_retry": false,
+      "wrapper": {
+        "schema": "hepta.hcsn.history-v3-rog-wrapper-receipt.v1",
+        "seed": 29,
+        "request_id": "hcsn-c0011f66-fixedh-history-probe-20261222-s29-v3",
+        "frozen_commit": "103a342e116a3747f85b7d304c82658d2f49520e",
+        "protocol_sha256": "1997a3aa33f8a1a240a4ca0fcb0191001fc368da78366d6ff6c67b923e6234c6",
+        "bundle_sha256": "0372b11ce6b5a193d813d59acc9de4e30024990d250832bbabf849cf41518218",
+        "environment": {
+          "id": "hcsn-rog-cpu-py3144-np235-sp1163-mp130-20261222-v1",
+          "host": "rog",
+          "route": "rog",
+          "python": "3.14.4",
+          "executable": "/usr/bin/python3",
+          "resolved_executable": "/usr/bin/python3.14",
+          "executable_sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41",
+          "libraries": {
+            "numpy": "2.3.5",
+            "scipy": "1.16.3",
+            "mpmath": "1.3.0"
+          },
+          "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+          "machine": "x86_64",
+          "logical_cpus": 32,
+          "load_average_at_start": [
+            4.2607421875,
+            4.09326171875,
+            3.8994140625
+          ],
+          "blas_thread_environment": {
+            "OMP_NUM_THREADS": "1",
+            "OPENBLAS_NUM_THREADS": "1",
+            "MKL_NUM_THREADS": "1",
+            "VECLIB_MAXIMUM_THREADS": "1",
+            "NUMEXPR_NUM_THREADS": "1"
+          },
+          "identity_scope": "Observed interpreter and library versions; full package closure and unrelated host load are not claimed frozen."
+        },
+        "queue_gate_sha256": "7c5029de43e61d25bac1947c41941728443f4ea1ccf04ca7cc50bab2da139f18",
+        "child_command": [
+          "/usr/bin/python3",
+          "/home/qian-qi/work/hcsn-c0011f66-fixedh-history-probe-20261222-v3/runs/SEED_29/fixed_h_history_seed_29/tools/hcsn/fixed_upper_history_probe_20261222/run_seed.py",
+          "--seed",
+          "29",
+          "--data",
+          "/home/qian-qi/work/hcsn-c0011f66-fixedh-history-probe-20261222-v3/runs/SEED_29/fixed_h_history_seed_29/data",
+          "--out",
+          "/home/qian-qi/work/hcsn-c0011f66-fixedh-history-probe-20261222-v3/runs/SEED_29/fixed_h_history_seed_29/result",
+          "--protocol-sha256",
+          "1997a3aa33f8a1a240a4ca0fcb0191001fc368da78366d6ff6c67b923e6234c6",
+          "--frozen-commit",
+          "103a342e116a3747f85b7d304c82658d2f49520e"
+        ],
+        "child_status": "exited",
+        "child_exit_code": 0,
+        "scientific_submissions": 1,
+        "automatic_retry": false,
+        "runner_artifact_retained": true,
+        "wrapper_error": null,
+        "artifact": {
+          "name": "HISTORY_SEED_29.zip",
+          "bytes": 779519,
+          "sha256": "84143dffa5979ef377f4f3116998aa18be28104ba44579e88dd76a6427bab3b2"
+        },
+        "started_unix": 1797999257.2976782,
+        "ended_unix": 1797999267.7823713,
+        "wrapper_wall_seconds": 10.484694922110066,
+        "child_user_seconds": 10.385586,
+        "child_system_seconds": 0.052856,
+        "child_max_rss_kib": 94752,
+        "resource_contract": {
+          "cpu_quota_percent": 100,
+          "memory_max_bytes": 1073741824,
+          "process_timeout_seconds": 600,
+          "child_deadline_seconds": 585
+        },
+        "resource_release": "This task uses a supervised ROG process, no Colab/Kaggle allocation. Terminal supervisor state is required before the next seed.",
+        "logs": {
+          "stdout": {
+            "total_bytes": 138,
+            "sha256": "65a9224d30f365fc7adc90d5bee12368f72da3e4668823ccd2278c85609edea2",
+            "retained_bytes": 138,
+            "truncated": false
+          },
+          "stderr": {
+            "total_bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "retained_bytes": 0,
+            "truncated": false
+          }
+        }
+      },
+      "scientific_timing": {
+        "wall_seconds": 10.197259298991412,
+        "cpu_seconds": 10.168732447
+      },
+      "scientific_phases": {
+        "hcsn_fit_history": {
+          "wall_seconds": 3.0552585148252547,
+          "cpu_seconds": 3.04469617
+        },
+        "reservoir_fit_history": {
+          "wall_seconds": 0.00015569105744361877,
+          "cpu_seconds": 0.00015585100000015117
+        },
+        "fit_standardization": {
+          "wall_seconds": 0.00025087897665798664,
+          "cpu_seconds": 0.0002510400000002022
+        },
+        "hcsn_last6_optimization": {
+          "wall_seconds": 0.0018083469476550817,
+          "cpu_seconds": 0.001808422999999948
+        },
+        "hcsn_history48_optimization": {
+          "wall_seconds": 0.30012258398346603,
+          "cpu_seconds": 0.2993538710000001
+        },
+        "reservoir_last6_optimization": {
+          "wall_seconds": 0.001387191005051136,
+          "cpu_seconds": 0.0013873349999999895
+        },
+        "reservoir_history48_optimization": {
+          "wall_seconds": 0.33954144711606205,
+          "cpu_seconds": 0.339532191
+        },
+        "input_flat40_optimization": {
+          "wall_seconds": 0.20678846701048315,
+          "cpu_seconds": 0.20651595199999973
+        },
+        "hcsn_development_history": {
+          "wall_seconds": 6.284334573894739,
+          "cpu_seconds": 6.269839436999999
+        },
+        "reservoir_development_history": {
+          "wall_seconds": 0.00012260908260941505,
+          "cpu_seconds": 0.00012266999999965833
+        },
+        "endpoint_scoring": {
+          "wall_seconds": 0.0005350999999791384,
+          "cpu_seconds": 0.00053570199999875
+        }
+      },
+      "scientific_work": {
+        "hcsn_fit_history": {
+          "attempted_rows": 128,
+          "timesteps": 1024,
+          "cells": 3,
+          "scalar_inverse_calls": 23454,
+          "population_linear_solves": 3072,
+          "controller_iterations": 7818,
+          "maximum_mass_error": 6.661338147750939e-16,
+          "maximum_controller_residual": 4.9960036108132044e-15,
+          "maximum_population_residual": 2.220446049250313e-16,
+          "completed_rows": 128
+        },
+        "reservoir_fit_history": {
+          "attempted_timesteps": 8,
+          "completed_timesteps": 8
+        },
+        "hcsn_development_history": {
+          "attempted_rows": 256,
+          "timesteps": 2048,
+          "cells": 3,
+          "scalar_inverse_calls": 46893,
+          "population_linear_solves": 6144,
+          "controller_iterations": 15631,
+          "maximum_mass_error": 6.661338147750939e-16,
+          "maximum_controller_residual": 4.9960036108132044e-15,
+          "maximum_population_residual": 2.220446049250313e-16,
+          "completed_rows": 256
+        },
+        "reservoir_development_history": {
+          "attempted_timesteps": 8,
+          "completed_timesteps": 8
+        }
+      },
+      "environment": {
+        "python": "3.14.4",
+        "numpy": "2.3.5",
+        "scipy": "1.16.3",
+        "mpmath": "1.3.0",
+        "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+        "blas_thread_environment": {
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "MKL_NUM_THREADS": "1",
+          "NUMEXPR_NUM_THREADS": "1"
+        }
+      },
+      "optimizer_status": {
+        "hcsn_last6": "stationary",
+        "hcsn_history48": "stationary",
+        "reservoir_last6": "stationary",
+        "reservoir_history48": "stationary",
+        "input_flat40": "stationary"
+      },
+      "metrics": {
+        "hcsn_last6": {
+          "fit": {
+            "mean_ce": 1.3552340403235403,
+            "sum_ce": 173.46995716141316,
+            "correct": 66,
+            "rows": 128,
+            "accuracy": 0.515625
+          },
+          "development": {
+            "mean_ce": 1.6255546670163907,
+            "sum_ce": 416.141994756196,
+            "correct": 125,
+            "rows": 256,
+            "accuracy": 0.48828125
+          }
+        },
+        "hcsn_history48": {
+          "fit": {
+            "mean_ce": 0.3310538498391363,
+            "sum_ce": 42.37489277940945,
+            "correct": 117,
+            "rows": 128,
+            "accuracy": 0.9140625
+          },
+          "development": {
+            "mean_ce": 0.731534327732869,
+            "sum_ce": 187.27278789961446,
+            "correct": 208,
+            "rows": 256,
+            "accuracy": 0.8125
+          }
+        },
+        "reservoir_last6": {
+          "fit": {
+            "mean_ce": 1.0407718885976047,
+            "sum_ce": 133.2188017404934,
+            "correct": 81,
+            "rows": 128,
+            "accuracy": 0.6328125
+          },
+          "development": {
+            "mean_ce": 1.2248336308191052,
+            "sum_ce": 313.55740948969094,
+            "correct": 150,
+            "rows": 256,
+            "accuracy": 0.5859375
+          }
+        },
+        "reservoir_history48": {
+          "fit": {
+            "mean_ce": 0.1023522163232577,
+            "sum_ce": 13.101083689376985,
+            "correct": 128,
+            "rows": 128,
+            "accuracy": 1.0
+          },
+          "development": {
+            "mean_ce": 0.5225930048811915,
+            "sum_ce": 133.78380924958503,
+            "correct": 220,
+            "rows": 256,
+            "accuracy": 0.859375
+          }
+        },
+        "input_flat40": {
+          "fit": {
+            "mean_ce": 0.14046709020361337,
+            "sum_ce": 17.97978754606251,
+            "correct": 127,
+            "rows": 128,
+            "accuracy": 0.9921875
+          },
+          "development": {
+            "mean_ce": 0.4986417247914333,
+            "sum_ce": 127.65228154660693,
+            "correct": 219,
+            "rows": 256,
+            "accuracy": 0.85546875
+          }
+        }
+      },
+      "data_manifest": {
+        "schema": "hepta.hcsn.fixed-H.pilot-data.v1",
+        "protocol_sha256": "386c2f2fb3e8bf538934b9939c2c7e6c9a1c9435155b739077403ade588cce7f",
+        "prepare_sha256": "4d555ab28145e56427cd1e5037e3c6d1182b9b8f6ee8d70e6d466551140c7f0c",
+        "archive_sha256": "94472892e6683380c82bc417c800b60b46fc2dcfd6655386feb2acaa89803dcd",
+        "members": {
+          "fit": {
+            "member": "inputs/fit_inputs.bin",
+            "sha256": "02158986a9070faad0c03ff6ccc6528bad5d745b3b0f1b7b997efa7cafef025b",
+            "original_rows": 5999,
+            "selected_rows": 128,
+            "row_ids": [
+              17,
+              54,
+              91,
+              128,
+              165,
+              202,
+              239,
+              276,
+              313,
+              350,
+              387,
+              424,
+              461,
+              498,
+              535,
+              572,
+              609,
+              646,
+              683,
+              720,
+              757,
+              794,
+              831,
+              868,
+              905,
+              942,
+              979,
+              1016,
+              1053,
+              1090,
+              1127,
+              1164,
+              1201,
+              1238,
+              1275,
+              1312,
+              1349,
+              1386,
+              1423,
+              1460,
+              1497,
+              1534,
+              1571,
+              1608,
+              1645,
+              1682,
+              1719,
+              1756,
+              1793,
+              1830,
+              1867,
+              1904,
+              1941,
+              1978,
+              2015,
+              2052,
+              2089,
+              2126,
+              2163,
+              2200,
+              2237,
+              2274,
+              2311,
+              2348,
+              2385,
+              2422,
+              2459,
+              2496,
+              2533,
+              2570,
+              2607,
+              2644,
+              2681,
+              2718,
+              2755,
+              2792,
+              2829,
+              2866,
+              2903,
+              2940,
+              2977,
+              3014,
+              3051,
+              3088,
+              3125,
+              3162,
+              3199,
+              3236,
+              3273,
+              3310,
+              3347,
+              3384,
+              3421,
+              3458,
+              3495,
+              3532,
+              3569,
+              3606,
+              3643,
+              3680,
+              3717,
+              3754,
+              3791,
+              3828,
+              3865,
+              3902,
+              3939,
+              3976,
+              4013,
+              4050,
+              4087,
+              4124,
+              4161,
+              4198,
+              4235,
+              4272,
+              4309,
+              4346,
+              4383,
+              4420,
+              4457,
+              4494,
+              4531,
+              4568,
+              4605,
+              4642,
+              4679,
+              4716
+            ]
+          },
+          "development": {
+            "member": "inputs/development_inputs.bin",
+            "sha256": "ea7433fb6da645255eabed3b2ef3540fdb44fcc0e01ddad47335bb6cbd8430d6",
+            "original_rows": 1495,
+            "selected_rows": 256,
+            "row_ids": [
+              11,
+              64,
+              117,
+              170,
+              223,
+              276,
+              329,
+              382,
+              435,
+              488,
+              541,
+              594,
+              647,
+              700,
+              753,
+              806,
+              859,
+              912,
+              965,
+              1018,
+              1071,
+              1124,
+              1177,
+              1230,
+              1283,
+              1336,
+              1389,
+              1442,
+              0,
+              53,
+              106,
+              159,
+              212,
+              265,
+              318,
+              371,
+              424,
+              477,
+              530,
+              583,
+              636,
+              689,
+              742,
+              795,
+              848,
+              901,
+              954,
+              1007,
+              1060,
+              1113,
+              1166,
+              1219,
+              1272,
+              1325,
+              1378,
+              1431,
+              1484,
+              42,
+              95,
+              148,
+              201,
+              254,
+              307,
+              360,
+              413,
+              466,
+              519,
+              572,
+              625,
+              678,
+              731,
+              784,
+              837,
+              890,
+              943,
+              996,
+              1049,
+              1102,
+              1155,
+              1208,
+              1261,
+              1314,
+              1367,
+              1420,
+              1473,
+              31,
+              84,
+              137,
+              190,
+              243,
+              296,
+              349,
+              402,
+              455,
+              508,
+              561,
+              614,
+              667,
+              720,
+              773,
+              826,
+              879,
+              932,
+              985,
+              1038,
+              1091,
+              1144,
+              1197,
+              1250,
+              1303,
+              1356,
+              1409,
+              1462,
+              20,
+              73,
+              126,
+              179,
+              232,
+              285,
+              338,
+              391,
+              444,
+              497,
+              550,
+              603,
+              656,
+              709,
+              762,
+              815,
+              868,
+              921,
+              974,
+              1027,
+              1080,
+              1133,
+              1186,
+              1239,
+              1292,
+              1345,
+              1398,
+              1451,
+              9,
+              62,
+              115,
+              168,
+              221,
+              274,
+              327,
+              380,
+              433,
+              486,
+              539,
+              592,
+              645,
+              698,
+              751,
+              804,
+              857,
+              910,
+              963,
+              1016,
+              1069,
+              1122,
+              1175,
+              1228,
+              1281,
+              1334,
+              1387,
+              1440,
+              1493,
+              51,
+              104,
+              157,
+              210,
+              263,
+              316,
+              369,
+              422,
+              475,
+              528,
+              581,
+              634,
+              687,
+              740,
+              793,
+              846,
+              899,
+              952,
+              1005,
+              1058,
+              1111,
+              1164,
+              1217,
+              1270,
+              1323,
+              1376,
+              1429,
+              1482,
+              40,
+              93,
+              146,
+              199,
+              252,
+              305,
+              358,
+              411,
+              464,
+              517,
+              570,
+              623,
+              676,
+              729,
+              782,
+              835,
+              888,
+              941,
+              994,
+              1047,
+              1100,
+              1153,
+              1206,
+              1259,
+              1312,
+              1365,
+              1418,
+              1471,
+              29,
+              82,
+              135,
+              188,
+              241,
+              294,
+              347,
+              400,
+              453,
+              506,
+              559,
+              612,
+              665,
+              718,
+              771,
+              824,
+              877,
+              930,
+              983,
+              1036,
+              1089,
+              1142,
+              1195,
+              1248,
+              1301,
+              1354,
+              1407,
+              1460,
+              18,
+              71
+            ]
+          }
+        },
+        "data_sha256": "511c6e1573c8a848ebfcdda27d554e68e157d7a7344fbf02154ab9837f7ec26c",
+        "arrays": {
+          "fit_x": {
+            "shape": [
+              128,
+              8,
+              5
+            ],
+            "dtype": "float64",
+            "sha256": "2d4a696b13c5e1d140eb019e3910633fe0e9887b8a44930eb9c006959da11f61"
+          },
+          "fit_y": {
+            "shape": [
+              128
+            ],
+            "dtype": "int64",
+            "sha256": "be53a1802d99316cc4f7c5dc556fa57aa715fc6ca6e91644c850bd2f89990448"
+          },
+          "fit_ids": {
+            "shape": [
+              128
+            ],
+            "dtype": "int64",
+            "sha256": "a503895367cf0337097d58a827986078fb481b5734b28b78cc3798e1f449ebbe"
+          },
+          "development_x": {
+            "shape": [
+              256,
+              8,
+              5
+            ],
+            "dtype": "float64",
+            "sha256": "b08ab79e806a7e5dc07d50bf2faf4acc0da9e5be3610400c61e2865cf88cff73"
+          },
+          "development_y": {
+            "shape": [
+              256
+            ],
+            "dtype": "int64",
+            "sha256": "bb5f8dc8979bd82cbe31a21fb14c3be683b92fa440ad704bb30bfa8e283228e0"
+          },
+          "development_ids": {
+            "shape": [
+              256
+            ],
+            "dtype": "int64",
+            "sha256": "2b73c10aac4fb06504f130c501eb6a01ab806680440a13cfa669ce164d42743f"
+          }
+        },
+        "preprocessing": "exact stored f32 converted to f64; 8 original observations each advance one step; no repetition",
+        "fitting_performed": false
+      },
+      "interpretation": "Identity and transport verified here; numerical conclusions require the independent result audit.",
+      "artifact": {
+        "path": "/home/qian-qi/work/hcsn-c0011f66-recovery-20261222-v1/source/tools/hcsn/fixed_upper_history_probe_20261222/results/HISTORY_SEED_29.zip",
+        "bytes": 779519,
+        "sha256": "84143dffa5979ef377f4f3116998aa18be28104ba44579e88dd76a6427bab3b2"
+      }
+    },
+    {
+      "seed": 47,
+      "request_id": "hcsn-c0011f66-fixedh-history-probe-20261222-s47-v3",
+      "host": "rog",
+      "environment_id": "hcsn-rog-cpu-py3144-np235-sp1163-mp130-20261222-v1",
+      "job_id": "1a2a11ca029-d253-f677",
+      "durable_state": "succeeded",
+      "native_exit_code": 0,
+      "process_group_terminal": true,
+      "scientific_submissions": 1,
+      "artifact_status": "verified_retained",
+      "resource_release": "ROG supervised process terminal; no task-owned Colab allocation created",
+      "scientific_status": "completed",
+      "automatic_retry": false,
+      "wrapper": {
+        "schema": "hepta.hcsn.history-v3-rog-wrapper-receipt.v1",
+        "seed": 47,
+        "request_id": "hcsn-c0011f66-fixedh-history-probe-20261222-s47-v3",
+        "frozen_commit": "103a342e116a3747f85b7d304c82658d2f49520e",
+        "protocol_sha256": "1997a3aa33f8a1a240a4ca0fcb0191001fc368da78366d6ff6c67b923e6234c6",
+        "bundle_sha256": "0372b11ce6b5a193d813d59acc9de4e30024990d250832bbabf849cf41518218",
+        "environment": {
+          "id": "hcsn-rog-cpu-py3144-np235-sp1163-mp130-20261222-v1",
+          "host": "rog",
+          "route": "rog",
+          "python": "3.14.4",
+          "executable": "/usr/bin/python3",
+          "resolved_executable": "/usr/bin/python3.14",
+          "executable_sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41",
+          "libraries": {
+            "numpy": "2.3.5",
+            "scipy": "1.16.3",
+            "mpmath": "1.3.0"
+          },
+          "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+          "machine": "x86_64",
+          "logical_cpus": 32,
+          "load_average_at_start": [
+            6.7216796875,
+            5.0419921875,
+            4.2587890625
+          ],
+          "blas_thread_environment": {
+            "OMP_NUM_THREADS": "1",
+            "OPENBLAS_NUM_THREADS": "1",
+            "MKL_NUM_THREADS": "1",
+            "VECLIB_MAXIMUM_THREADS": "1",
+            "NUMEXPR_NUM_THREADS": "1"
+          },
+          "identity_scope": "Observed interpreter and library versions; full package closure and unrelated host load are not claimed frozen."
+        },
+        "queue_gate_sha256": "7c5029de43e61d25bac1947c41941728443f4ea1ccf04ca7cc50bab2da139f18",
+        "child_command": [
+          "/usr/bin/python3",
+          "/home/qian-qi/work/hcsn-c0011f66-fixedh-history-probe-20261222-v3/runs/SEED_47/fixed_h_history_seed_47/tools/hcsn/fixed_upper_history_probe_20261222/run_seed.py",
+          "--seed",
+          "47",
+          "--data",
+          "/home/qian-qi/work/hcsn-c0011f66-fixedh-history-probe-20261222-v3/runs/SEED_47/fixed_h_history_seed_47/data",
+          "--out",
+          "/home/qian-qi/work/hcsn-c0011f66-fixedh-history-probe-20261222-v3/runs/SEED_47/fixed_h_history_seed_47/result",
+          "--protocol-sha256",
+          "1997a3aa33f8a1a240a4ca0fcb0191001fc368da78366d6ff6c67b923e6234c6",
+          "--frozen-commit",
+          "103a342e116a3747f85b7d304c82658d2f49520e"
+        ],
+        "child_status": "exited",
+        "child_exit_code": 0,
+        "scientific_submissions": 1,
+        "automatic_retry": false,
+        "runner_artifact_retained": true,
+        "wrapper_error": null,
+        "artifact": {
+          "name": "HISTORY_SEED_47.zip",
+          "bytes": 762208,
+          "sha256": "1e181ff29eba89ac1f59a51bf3fa8ea8e6a9192e8eca4b52cb103c94c64e8617"
+        },
+        "started_unix": 1797999338.046499,
+        "ended_unix": 1797999347.6834993,
+        "wrapper_wall_seconds": 9.63700133888051,
+        "child_user_seconds": 9.490862,
+        "child_system_seconds": 0.062318,
+        "child_max_rss_kib": 93180,
+        "resource_contract": {
+          "cpu_quota_percent": 100,
+          "memory_max_bytes": 1073741824,
+          "process_timeout_seconds": 600,
+          "child_deadline_seconds": 585
+        },
+        "resource_release": "This task uses a supervised ROG process, no Colab/Kaggle allocation. Terminal supervisor state is required before the next seed.",
+        "logs": {
+          "stdout": {
+            "total_bytes": 138,
+            "sha256": "bbf9807f19ef6a323c1754b1aa0666953c4050c18c75946823501d66d83dee8f",
+            "retained_bytes": 138,
+            "truncated": false
+          },
+          "stderr": {
+            "total_bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "retained_bytes": 0,
+            "truncated": false
+          }
+        }
+      },
+      "scientific_timing": {
+        "wall_seconds": 9.294891519006342,
+        "cpu_seconds": 9.279276553
+      },
+      "scientific_phases": {
+        "hcsn_fit_history": {
+          "wall_seconds": 2.8336025800090283,
+          "cpu_seconds": 2.828317294
+        },
+        "reservoir_fit_history": {
+          "wall_seconds": 0.00016226316802203655,
+          "cpu_seconds": 0.0001624040000001159
+        },
+        "fit_standardization": {
+          "wall_seconds": 0.00022759498097002506,
+          "cpu_seconds": 0.00022769600000005497
+        },
+        "hcsn_last6_optimization": {
+          "wall_seconds": 0.0017452090978622437,
+          "cpu_seconds": 0.001745295000000091
+        },
+        "hcsn_history48_optimization": {
+          "wall_seconds": 0.2935867179185152,
+          "cpu_seconds": 0.2926267469999999
+        },
+        "reservoir_last6_optimization": {
+          "wall_seconds": 0.001361824106425047,
+          "cpu_seconds": 0.0013618979999998615
+        },
+        "reservoir_history48_optimization": {
+          "wall_seconds": 0.2893829171080142,
+          "cpu_seconds": 0.28937855100000043
+        },
+        "input_flat40_optimization": {
+          "wall_seconds": 0.2060807899106294,
+          "cpu_seconds": 0.20599733200000037
+        },
+        "hcsn_development_history": {
+          "wall_seconds": 5.6608263310045,
+          "cpu_seconds": 5.653522633000001
+        },
+        "reservoir_development_history": {
+          "wall_seconds": 0.00010813213884830475,
+          "cpu_seconds": 0.00010818300000003944
+        },
+        "endpoint_scoring": {
+          "wall_seconds": 0.000512637896463275,
+          "cpu_seconds": 0.0005127800000011007
+        }
+      },
+      "scientific_work": {
+        "hcsn_fit_history": {
+          "attempted_rows": 128,
+          "timesteps": 1024,
+          "cells": 3,
+          "scalar_inverse_calls": 21747,
+          "population_linear_solves": 3072,
+          "controller_iterations": 7249,
+          "maximum_mass_error": 5.551115123125783e-16,
+          "maximum_controller_residual": 4.9960036108132044e-15,
+          "maximum_population_residual": 1.6653345369377348e-16,
+          "completed_rows": 128
+        },
+        "reservoir_fit_history": {
+          "attempted_timesteps": 8,
+          "completed_timesteps": 8
+        },
+        "hcsn_development_history": {
+          "attempted_rows": 256,
+          "timesteps": 2048,
+          "cells": 3,
+          "scalar_inverse_calls": 43452,
+          "population_linear_solves": 6144,
+          "controller_iterations": 14484,
+          "maximum_mass_error": 7.771561172376096e-16,
+          "maximum_controller_residual": 4.9960036108132044e-15,
+          "maximum_population_residual": 2.220446049250313e-16,
+          "completed_rows": 256
+        },
+        "reservoir_development_history": {
+          "attempted_timesteps": 8,
+          "completed_timesteps": 8
+        }
+      },
+      "environment": {
+        "python": "3.14.4",
+        "numpy": "2.3.5",
+        "scipy": "1.16.3",
+        "mpmath": "1.3.0",
+        "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+        "blas_thread_environment": {
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "MKL_NUM_THREADS": "1",
+          "NUMEXPR_NUM_THREADS": "1"
+        }
+      },
+      "optimizer_status": {
+        "hcsn_last6": "stationary",
+        "hcsn_history48": "stationary",
+        "reservoir_last6": "stationary",
+        "reservoir_history48": "stationary",
+        "input_flat40": "stationary"
+      },
+      "metrics": {
+        "hcsn_last6": {
+          "fit": {
+            "mean_ce": 1.3225816160431032,
+            "sum_ce": 169.2904468535172,
+            "correct": 71,
+            "rows": 128,
+            "accuracy": 0.5546875
+          },
+          "development": {
+            "mean_ce": 1.5844533862986228,
+            "sum_ce": 405.6200668924474,
+            "correct": 122,
+            "rows": 256,
+            "accuracy": 0.4765625
+          }
+        },
+        "hcsn_history48": {
+          "fit": {
+            "mean_ce": 0.33835227616979924,
+            "sum_ce": 43.3090913497343,
+            "correct": 117,
+            "rows": 128,
+            "accuracy": 0.9140625
+          },
+          "development": {
+            "mean_ce": 0.7210228408305818,
+            "sum_ce": 184.58184725262893,
+            "correct": 209,
+            "rows": 256,
+            "accuracy": 0.81640625
+          }
+        },
+        "reservoir_last6": {
+          "fit": {
+            "mean_ce": 1.0757663110928128,
+            "sum_ce": 137.69808781988004,
+            "correct": 85,
+            "rows": 128,
+            "accuracy": 0.6640625
+          },
+          "development": {
+            "mean_ce": 1.2948455558387617,
+            "sum_ce": 331.480462294723,
+            "correct": 154,
+            "rows": 256,
+            "accuracy": 0.6015625
+          }
+        },
+        "reservoir_history48": {
+          "fit": {
+            "mean_ce": 0.11642792812890414,
+            "sum_ce": 14.90277480049973,
+            "correct": 127,
+            "rows": 128,
+            "accuracy": 0.9921875
+          },
+          "development": {
+            "mean_ce": 0.5042710743235772,
+            "sum_ce": 129.09339502683576,
+            "correct": 223,
+            "rows": 256,
+            "accuracy": 0.87109375
+          }
+        },
+        "input_flat40": {
+          "fit": {
+            "mean_ce": 0.14046709020361337,
+            "sum_ce": 17.97978754606251,
+            "correct": 127,
+            "rows": 128,
+            "accuracy": 0.9921875
+          },
+          "development": {
+            "mean_ce": 0.4986417247914333,
+            "sum_ce": 127.65228154660693,
+            "correct": 219,
+            "rows": 256,
+            "accuracy": 0.85546875
+          }
+        }
+      },
+      "data_manifest": {
+        "schema": "hepta.hcsn.fixed-H.pilot-data.v1",
+        "protocol_sha256": "386c2f2fb3e8bf538934b9939c2c7e6c9a1c9435155b739077403ade588cce7f",
+        "prepare_sha256": "4d555ab28145e56427cd1e5037e3c6d1182b9b8f6ee8d70e6d466551140c7f0c",
+        "archive_sha256": "94472892e6683380c82bc417c800b60b46fc2dcfd6655386feb2acaa89803dcd",
+        "members": {
+          "fit": {
+            "member": "inputs/fit_inputs.bin",
+            "sha256": "02158986a9070faad0c03ff6ccc6528bad5d745b3b0f1b7b997efa7cafef025b",
+            "original_rows": 5999,
+            "selected_rows": 128,
+            "row_ids": [
+              17,
+              54,
+              91,
+              128,
+              165,
+              202,
+              239,
+              276,
+              313,
+              350,
+              387,
+              424,
+              461,
+              498,
+              535,
+              572,
+              609,
+              646,
+              683,
+              720,
+              757,
+              794,
+              831,
+              868,
+              905,
+              942,
+              979,
+              1016,
+              1053,
+              1090,
+              1127,
+              1164,
+              1201,
+              1238,
+              1275,
+              1312,
+              1349,
+              1386,
+              1423,
+              1460,
+              1497,
+              1534,
+              1571,
+              1608,
+              1645,
+              1682,
+              1719,
+              1756,
+              1793,
+              1830,
+              1867,
+              1904,
+              1941,
+              1978,
+              2015,
+              2052,
+              2089,
+              2126,
+              2163,
+              2200,
+              2237,
+              2274,
+              2311,
+              2348,
+              2385,
+              2422,
+              2459,
+              2496,
+              2533,
+              2570,
+              2607,
+              2644,
+              2681,
+              2718,
+              2755,
+              2792,
+              2829,
+              2866,
+              2903,
+              2940,
+              2977,
+              3014,
+              3051,
+              3088,
+              3125,
+              3162,
+              3199,
+              3236,
+              3273,
+              3310,
+              3347,
+              3384,
+              3421,
+              3458,
+              3495,
+              3532,
+              3569,
+              3606,
+              3643,
+              3680,
+              3717,
+              3754,
+              3791,
+              3828,
+              3865,
+              3902,
+              3939,
+              3976,
+              4013,
+              4050,
+              4087,
+              4124,
+              4161,
+              4198,
+              4235,
+              4272,
+              4309,
+              4346,
+              4383,
+              4420,
+              4457,
+              4494,
+              4531,
+              4568,
+              4605,
+              4642,
+              4679,
+              4716
+            ]
+          },
+          "development": {
+            "member": "inputs/development_inputs.bin",
+            "sha256": "ea7433fb6da645255eabed3b2ef3540fdb44fcc0e01ddad47335bb6cbd8430d6",
+            "original_rows": 1495,
+            "selected_rows": 256,
+            "row_ids": [
+              11,
+              64,
+              117,
+              170,
+              223,
+              276,
+              329,
+              382,
+              435,
+              488,
+              541,
+              594,
+              647,
+              700,
+              753,
+              806,
+              859,
+              912,
+              965,
+              1018,
+              1071,
+              1124,
+              1177,
+              1230,
+              1283,
+              1336,
+              1389,
+              1442,
+              0,
+              53,
+              106,
+              159,
+              212,
+              265,
+              318,
+              371,
+              424,
+              477,
+              530,
+              583,
+              636,
+              689,
+              742,
+              795,
+              848,
+              901,
+              954,
+              1007,
+              1060,
+              1113,
+              1166,
+              1219,
+              1272,
+              1325,
+              1378,
+              1431,
+              1484,
+              42,
+              95,
+              148,
+              201,
+              254,
+              307,
+              360,
+              413,
+              466,
+              519,
+              572,
+              625,
+              678,
+              731,
+              784,
+              837,
+              890,
+              943,
+              996,
+              1049,
+              1102,
+              1155,
+              1208,
+              1261,
+              1314,
+              1367,
+              1420,
+              1473,
+              31,
+              84,
+              137,
+              190,
+              243,
+              296,
+              349,
+              402,
+              455,
+              508,
+              561,
+              614,
+              667,
+              720,
+              773,
+              826,
+              879,
+              932,
+              985,
+              1038,
+              1091,
+              1144,
+              1197,
+              1250,
+              1303,
+              1356,
+              1409,
+              1462,
+              20,
+              73,
+              126,
+              179,
+              232,
+              285,
+              338,
+              391,
+              444,
+              497,
+              550,
+              603,
+              656,
+              709,
+              762,
+              815,
+              868,
+              921,
+              974,
+              1027,
+              1080,
+              1133,
+              1186,
+              1239,
+              1292,
+              1345,
+              1398,
+              1451,
+              9,
+              62,
+              115,
+              168,
+              221,
+              274,
+              327,
+              380,
+              433,
+              486,
+              539,
+              592,
+              645,
+              698,
+              751,
+              804,
+              857,
+              910,
+              963,
+              1016,
+              1069,
+              1122,
+              1175,
+              1228,
+              1281,
+              1334,
+              1387,
+              1440,
+              1493,
+              51,
+              104,
+              157,
+              210,
+              263,
+              316,
+              369,
+              422,
+              475,
+              528,
+              581,
+              634,
+              687,
+              740,
+              793,
+              846,
+              899,
+              952,
+              1005,
+              1058,
+              1111,
+              1164,
+              1217,
+              1270,
+              1323,
+              1376,
+              1429,
+              1482,
+              40,
+              93,
+              146,
+              199,
+              252,
+              305,
+              358,
+              411,
+              464,
+              517,
+              570,
+              623,
+              676,
+              729,
+              782,
+              835,
+              888,
+              941,
+              994,
+              1047,
+              1100,
+              1153,
+              1206,
+              1259,
+              1312,
+              1365,
+              1418,
+              1471,
+              29,
+              82,
+              135,
+              188,
+              241,
+              294,
+              347,
+              400,
+              453,
+              506,
+              559,
+              612,
+              665,
+              718,
+              771,
+              824,
+              877,
+              930,
+              983,
+              1036,
+              1089,
+              1142,
+              1195,
+              1248,
+              1301,
+              1354,
+              1407,
+              1460,
+              18,
+              71
+            ]
+          }
+        },
+        "data_sha256": "511c6e1573c8a848ebfcdda27d554e68e157d7a7344fbf02154ab9837f7ec26c",
+        "arrays": {
+          "fit_x": {
+            "shape": [
+              128,
+              8,
+              5
+            ],
+            "dtype": "float64",
+            "sha256": "2d4a696b13c5e1d140eb019e3910633fe0e9887b8a44930eb9c006959da11f61"
+          },
+          "fit_y": {
+            "shape": [
+              128
+            ],
+            "dtype": "int64",
+            "sha256": "be53a1802d99316cc4f7c5dc556fa57aa715fc6ca6e91644c850bd2f89990448"
+          },
+          "fit_ids": {
+            "shape": [
+              128
+            ],
+            "dtype": "int64",
+            "sha256": "a503895367cf0337097d58a827986078fb481b5734b28b78cc3798e1f449ebbe"
+          },
+          "development_x": {
+            "shape": [
+              256,
+              8,
+              5
+            ],
+            "dtype": "float64",
+            "sha256": "b08ab79e806a7e5dc07d50bf2faf4acc0da9e5be3610400c61e2865cf88cff73"
+          },
+          "development_y": {
+            "shape": [
+              256
+            ],
+            "dtype": "int64",
+            "sha256": "bb5f8dc8979bd82cbe31a21fb14c3be683b92fa440ad704bb30bfa8e283228e0"
+          },
+          "development_ids": {
+            "shape": [
+              256
+            ],
+            "dtype": "int64",
+            "sha256": "2b73c10aac4fb06504f130c501eb6a01ab806680440a13cfa669ce164d42743f"
+          }
+        },
+        "preprocessing": "exact stored f32 converted to f64; 8 original observations each advance one step; no repetition",
+        "fitting_performed": false
+      },
+      "interpretation": "Identity and transport verified here; numerical conclusions require the independent result audit.",
+      "artifact": {
+        "path": "/home/qian-qi/work/hcsn-c0011f66-recovery-20261222-v1/source/tools/hcsn/fixed_upper_history_probe_20261222/results/HISTORY_SEED_47.zip",
+        "bytes": 762208,
+        "sha256": "1e181ff29eba89ac1f59a51bf3fa8ea8e6a9192e8eca4b52cb103c94c64e8617"
+      }
+    },
+    {
+      "seed": 71,
+      "request_id": "hcsn-c0011f66-fixedh-history-probe-20261222-s71-v3",
+      "host": "rog",
+      "environment_id": "hcsn-rog-cpu-py3144-np235-sp1163-mp130-20261222-v1",
+      "job_id": "1a2a11d488f-d253-f68f",
+      "durable_state": "succeeded",
+      "native_exit_code": 0,
+      "process_group_terminal": true,
+      "scientific_submissions": 1,
+      "artifact_status": "verified_retained",
+      "resource_release": "ROG supervised process terminal; no task-owned Colab allocation created",
+      "scientific_status": "completed",
+      "automatic_retry": false,
+      "wrapper": {
+        "schema": "hepta.hcsn.history-v3-rog-wrapper-receipt.v1",
+        "seed": 71,
+        "request_id": "hcsn-c0011f66-fixedh-history-probe-20261222-s71-v3",
+        "frozen_commit": "103a342e116a3747f85b7d304c82658d2f49520e",
+        "protocol_sha256": "1997a3aa33f8a1a240a4ca0fcb0191001fc368da78366d6ff6c67b923e6234c6",
+        "bundle_sha256": "0372b11ce6b5a193d813d59acc9de4e30024990d250832bbabf849cf41518218",
+        "environment": {
+          "id": "hcsn-rog-cpu-py3144-np235-sp1163-mp130-20261222-v1",
+          "host": "rog",
+          "route": "rog",
+          "python": "3.14.4",
+          "executable": "/usr/bin/python3",
+          "resolved_executable": "/usr/bin/python3.14",
+          "executable_sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41",
+          "libraries": {
+            "numpy": "2.3.5",
+            "scipy": "1.16.3",
+            "mpmath": "1.3.0"
+          },
+          "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+          "machine": "x86_64",
+          "logical_cpus": 32,
+          "load_average_at_start": [
+            5.05859375,
+            4.857421875,
+            4.23681640625
+          ],
+          "blas_thread_environment": {
+            "OMP_NUM_THREADS": "1",
+            "OPENBLAS_NUM_THREADS": "1",
+            "MKL_NUM_THREADS": "1",
+            "VECLIB_MAXIMUM_THREADS": "1",
+            "NUMEXPR_NUM_THREADS": "1"
+          },
+          "identity_scope": "Observed interpreter and library versions; full package closure and unrelated host load are not claimed frozen."
+        },
+        "queue_gate_sha256": "7c5029de43e61d25bac1947c41941728443f4ea1ccf04ca7cc50bab2da139f18",
+        "child_command": [
+          "/usr/bin/python3",
+          "/home/qian-qi/work/hcsn-c0011f66-fixedh-history-probe-20261222-v3/runs/SEED_71/fixed_h_history_seed_71/tools/hcsn/fixed_upper_history_probe_20261222/run_seed.py",
+          "--seed",
+          "71",
+          "--data",
+          "/home/qian-qi/work/hcsn-c0011f66-fixedh-history-probe-20261222-v3/runs/SEED_71/fixed_h_history_seed_71/data",
+          "--out",
+          "/home/qian-qi/work/hcsn-c0011f66-fixedh-history-probe-20261222-v3/runs/SEED_71/fixed_h_history_seed_71/result",
+          "--protocol-sha256",
+          "1997a3aa33f8a1a240a4ca0fcb0191001fc368da78366d6ff6c67b923e6234c6",
+          "--frozen-commit",
+          "103a342e116a3747f85b7d304c82658d2f49520e"
+        ],
+        "child_status": "exited",
+        "child_exit_code": 0,
+        "scientific_submissions": 1,
+        "automatic_retry": false,
+        "runner_artifact_retained": true,
+        "wrapper_error": null,
+        "artifact": {
+          "name": "HISTORY_SEED_71.zip",
+          "bytes": 797020,
+          "sha256": "c4427ff0cbf54f7d435797c7e3e2f76c5519e053cef7b4963c9ed4f02b03720e"
+        },
+        "started_unix": 1797999381.152902,
+        "ended_unix": 1797999390.7647161,
+        "wrapper_wall_seconds": 9.611815046984702,
+        "child_user_seconds": 9.51802,
+        "child_system_seconds": 0.044969999999999996,
+        "child_max_rss_kib": 95132,
+        "resource_contract": {
+          "cpu_quota_percent": 100,
+          "memory_max_bytes": 1073741824,
+          "process_timeout_seconds": 600,
+          "child_deadline_seconds": 585
+        },
+        "resource_release": "This task uses a supervised ROG process, no Colab/Kaggle allocation. Terminal supervisor state is required before the next seed.",
+        "logs": {
+          "stdout": {
+            "total_bytes": 138,
+            "sha256": "812012446ea11cafa310d7bb8c8c259fc1ca71e799daa0432edbd3b0379b362e",
+            "retained_bytes": 138,
+            "truncated": false
+          },
+          "stderr": {
+            "total_bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "retained_bytes": 0,
+            "truncated": false
+          }
+        }
+      },
+      "scientific_timing": {
+        "wall_seconds": 9.311141308862716,
+        "cpu_seconds": 9.289846374
+      },
+      "scientific_phases": {
+        "hcsn_fit_history": {
+          "wall_seconds": 2.823513540904969,
+          "cpu_seconds": 2.814152627
+        },
+        "reservoir_fit_history": {
+          "wall_seconds": 0.0001607199665158987,
+          "cpu_seconds": 0.00016100200000002118
+        },
+        "fit_standardization": {
+          "wall_seconds": 0.00024766288697719574,
+          "cpu_seconds": 0.0002478139999997353
+        },
+        "hcsn_last6_optimization": {
+          "wall_seconds": 0.0018682889640331268,
+          "cpu_seconds": 0.0018683149999998427
+        },
+        "hcsn_history48_optimization": {
+          "wall_seconds": 0.349861865863204,
+          "cpu_seconds": 0.347114205
+        },
+        "reservoir_last6_optimization": {
+          "wall_seconds": 0.001469754846766591,
+          "cpu_seconds": 0.0014696690000000068
+        },
+        "reservoir_history48_optimization": {
+          "wall_seconds": 0.34887247788719833,
+          "cpu_seconds": 0.34813809900000026
+        },
+        "input_flat40_optimization": {
+          "wall_seconds": 0.20899887685663998,
+          "cpu_seconds": 0.20828987099999985
+        },
+        "hcsn_development_history": {
+          "wall_seconds": 5.5684334030374885,
+          "cpu_seconds": 5.562810959
+        },
+        "reservoir_development_history": {
+          "wall_seconds": 0.00012156693264842033,
+          "cpu_seconds": 0.0001217179999990492
+        },
+        "endpoint_scoring": {
+          "wall_seconds": 0.0005228160880506039,
+          "cpu_seconds": 0.0005229379999995842
+        }
+      },
+      "scientific_work": {
+        "hcsn_fit_history": {
+          "attempted_rows": 128,
+          "timesteps": 1024,
+          "cells": 3,
+          "scalar_inverse_calls": 21681,
+          "population_linear_solves": 3072,
+          "controller_iterations": 7227,
+          "maximum_mass_error": 5.551115123125783e-16,
+          "maximum_controller_residual": 4.9404924595819466e-15,
+          "maximum_population_residual": 2.220446049250313e-16,
+          "completed_rows": 128
+        },
+        "reservoir_fit_history": {
+          "attempted_timesteps": 8,
+          "completed_timesteps": 8
+        },
+        "hcsn_development_history": {
+          "attempted_rows": 256,
+          "timesteps": 2048,
+          "cells": 3,
+          "scalar_inverse_calls": 43350,
+          "population_linear_solves": 6144,
+          "controller_iterations": 14450,
+          "maximum_mass_error": 8.881784197001252e-16,
+          "maximum_controller_residual": 4.9960036108132044e-15,
+          "maximum_population_residual": 2.220446049250313e-16,
+          "completed_rows": 256
+        },
+        "reservoir_development_history": {
+          "attempted_timesteps": 8,
+          "completed_timesteps": 8
+        }
+      },
+      "environment": {
+        "python": "3.14.4",
+        "numpy": "2.3.5",
+        "scipy": "1.16.3",
+        "mpmath": "1.3.0",
+        "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+        "blas_thread_environment": {
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "MKL_NUM_THREADS": "1",
+          "NUMEXPR_NUM_THREADS": "1"
+        }
+      },
+      "optimizer_status": {
+        "hcsn_last6": "stationary",
+        "hcsn_history48": "stationary",
+        "reservoir_last6": "stationary",
+        "reservoir_history48": "stationary",
+        "input_flat40": "stationary"
+      },
+      "metrics": {
+        "hcsn_last6": {
+          "fit": {
+            "mean_ce": 1.263988930761324,
+            "sum_ce": 161.79058313744946,
+            "correct": 73,
+            "rows": 128,
+            "accuracy": 0.5703125
+          },
+          "development": {
+            "mean_ce": 1.4363650468321278,
+            "sum_ce": 367.7094519890247,
+            "correct": 143,
+            "rows": 256,
+            "accuracy": 0.55859375
+          }
+        },
+        "hcsn_history48": {
+          "fit": {
+            "mean_ce": 0.29127374114097904,
+            "sum_ce": 37.28303886604532,
+            "correct": 116,
+            "rows": 128,
+            "accuracy": 0.90625
+          },
+          "development": {
+            "mean_ce": 0.6848204075127597,
+            "sum_ce": 175.3140243232665,
+            "correct": 207,
+            "rows": 256,
+            "accuracy": 0.80859375
+          }
+        },
+        "reservoir_last6": {
+          "fit": {
+            "mean_ce": 0.9970067070262236,
+            "sum_ce": 127.61685849935662,
+            "correct": 86,
+            "rows": 128,
+            "accuracy": 0.671875
+          },
+          "development": {
+            "mean_ce": 1.1568755486485727,
+            "sum_ce": 296.1601404540346,
+            "correct": 163,
+            "rows": 256,
+            "accuracy": 0.63671875
+          }
+        },
+        "reservoir_history48": {
+          "fit": {
+            "mean_ce": 0.12378484435853454,
+            "sum_ce": 15.844460077892421,
+            "correct": 127,
+            "rows": 128,
+            "accuracy": 0.9921875
+          },
+          "development": {
+            "mean_ce": 0.5138507033090391,
+            "sum_ce": 131.54578004711402,
+            "correct": 224,
+            "rows": 256,
+            "accuracy": 0.875
+          }
+        },
+        "input_flat40": {
+          "fit": {
+            "mean_ce": 0.14046709020361337,
+            "sum_ce": 17.97978754606251,
+            "correct": 127,
+            "rows": 128,
+            "accuracy": 0.9921875
+          },
+          "development": {
+            "mean_ce": 0.4986417247914333,
+            "sum_ce": 127.65228154660693,
+            "correct": 219,
+            "rows": 256,
+            "accuracy": 0.85546875
+          }
+        }
+      },
+      "data_manifest": {
+        "schema": "hepta.hcsn.fixed-H.pilot-data.v1",
+        "protocol_sha256": "386c2f2fb3e8bf538934b9939c2c7e6c9a1c9435155b739077403ade588cce7f",
+        "prepare_sha256": "4d555ab28145e56427cd1e5037e3c6d1182b9b8f6ee8d70e6d466551140c7f0c",
+        "archive_sha256": "94472892e6683380c82bc417c800b60b46fc2dcfd6655386feb2acaa89803dcd",
+        "members": {
+          "fit": {
+            "member": "inputs/fit_inputs.bin",
+            "sha256": "02158986a9070faad0c03ff6ccc6528bad5d745b3b0f1b7b997efa7cafef025b",
+            "original_rows": 5999,
+            "selected_rows": 128,
+            "row_ids": [
+              17,
+              54,
+              91,
+              128,
+              165,
+              202,
+              239,
+              276,
+              313,
+              350,
+              387,
+              424,
+              461,
+              498,
+              535,
+              572,
+              609,
+              646,
+              683,
+              720,
+              757,
+              794,
+              831,
+              868,
+              905,
+              942,
+              979,
+              1016,
+              1053,
+              1090,
+              1127,
+              1164,
+              1201,
+              1238,
+              1275,
+              1312,
+              1349,
+              1386,
+              1423,
+              1460,
+              1497,
+              1534,
+              1571,
+              1608,
+              1645,
+              1682,
+              1719,
+              1756,
+              1793,
+              1830,
+              1867,
+              1904,
+              1941,
+              1978,
+              2015,
+              2052,
+              2089,
+              2126,
+              2163,
+              2200,
+              2237,
+              2274,
+              2311,
+              2348,
+              2385,
+              2422,
+              2459,
+              2496,
+              2533,
+              2570,
+              2607,
+              2644,
+              2681,
+              2718,
+              2755,
+              2792,
+              2829,
+              2866,
+              2903,
+              2940,
+              2977,
+              3014,
+              3051,
+              3088,
+              3125,
+              3162,
+              3199,
+              3236,
+              3273,
+              3310,
+              3347,
+              3384,
+              3421,
+              3458,
+              3495,
+              3532,
+              3569,
+              3606,
+              3643,
+              3680,
+              3717,
+              3754,
+              3791,
+              3828,
+              3865,
+              3902,
+              3939,
+              3976,
+              4013,
+              4050,
+              4087,
+              4124,
+              4161,
+              4198,
+              4235,
+              4272,
+              4309,
+              4346,
+              4383,
+              4420,
+              4457,
+              4494,
+              4531,
+              4568,
+              4605,
+              4642,
+              4679,
+              4716
+            ]
+          },
+          "development": {
+            "member": "inputs/development_inputs.bin",
+            "sha256": "ea7433fb6da645255eabed3b2ef3540fdb44fcc0e01ddad47335bb6cbd8430d6",
+            "original_rows": 1495,
+            "selected_rows": 256,
+            "row_ids": [
+              11,
+              64,
+              117,
+              170,
+              223,
+              276,
+              329,
+              382,
+              435,
+              488,
+              541,
+              594,
+              647,
+              700,
+              753,
+              806,
+              859,
+              912,
+              965,
+              1018,
+              1071,
+              1124,
+              1177,
+              1230,
+              1283,
+              1336,
+              1389,
+              1442,
+              0,
+              53,
+              106,
+              159,
+              212,
+              265,
+              318,
+              371,
+              424,
+              477,
+              530,
+              583,
+              636,
+              689,
+              742,
+              795,
+              848,
+              901,
+              954,
+              1007,
+              1060,
+              1113,
+              1166,
+              1219,
+              1272,
+              1325,
+              1378,
+              1431,
+              1484,
+              42,
+              95,
+              148,
+              201,
+              254,
+              307,
+              360,
+              413,
+              466,
+              519,
+              572,
+              625,
+              678,
+              731,
+              784,
+              837,
+              890,
+              943,
+              996,
+              1049,
+              1102,
+              1155,
+              1208,
+              1261,
+              1314,
+              1367,
+              1420,
+              1473,
+              31,
+              84,
+              137,
+              190,
+              243,
+              296,
+              349,
+              402,
+              455,
+              508,
+              561,
+              614,
+              667,
+              720,
+              773,
+              826,
+              879,
+              932,
+              985,
+              1038,
+              1091,
+              1144,
+              1197,
+              1250,
+              1303,
+              1356,
+              1409,
+              1462,
+              20,
+              73,
+              126,
+              179,
+              232,
+              285,
+              338,
+              391,
+              444,
+              497,
+              550,
+              603,
+              656,
+              709,
+              762,
+              815,
+              868,
+              921,
+              974,
+              1027,
+              1080,
+              1133,
+              1186,
+              1239,
+              1292,
+              1345,
+              1398,
+              1451,
+              9,
+              62,
+              115,
+              168,
+              221,
+              274,
+              327,
+              380,
+              433,
+              486,
+              539,
+              592,
+              645,
+              698,
+              751,
+              804,
+              857,
+              910,
+              963,
+              1016,
+              1069,
+              1122,
+              1175,
+              1228,
+              1281,
+              1334,
+              1387,
+              1440,
+              1493,
+              51,
+              104,
+              157,
+              210,
+              263,
+              316,
+              369,
+              422,
+              475,
+              528,
+              581,
+              634,
+              687,
+              740,
+              793,
+              846,
+              899,
+              952,
+              1005,
+              1058,
+              1111,
+              1164,
+              1217,
+              1270,
+              1323,
+              1376,
+              1429,
+              1482,
+              40,
+              93,
+              146,
+              199,
+              252,
+              305,
+              358,
+              411,
+              464,
+              517,
+              570,
+              623,
+              676,
+              729,
+              782,
+              835,
+              888,
+              941,
+              994,
+              1047,
+              1100,
+              1153,
+              1206,
+              1259,
+              1312,
+              1365,
+              1418,
+              1471,
+              29,
+              82,
+              135,
+              188,
+              241,
+              294,
+              347,
+              400,
+              453,
+              506,
+              559,
+              612,
+              665,
+              718,
+              771,
+              824,
+              877,
+              930,
+              983,
+              1036,
+              1089,
+              1142,
+              1195,
+              1248,
+              1301,
+              1354,
+              1407,
+              1460,
+              18,
+              71
+            ]
+          }
+        },
+        "data_sha256": "511c6e1573c8a848ebfcdda27d554e68e157d7a7344fbf02154ab9837f7ec26c",
+        "arrays": {
+          "fit_x": {
+            "shape": [
+              128,
+              8,
+              5
+            ],
+            "dtype": "float64",
+            "sha256": "2d4a696b13c5e1d140eb019e3910633fe0e9887b8a44930eb9c006959da11f61"
+          },
+          "fit_y": {
+            "shape": [
+              128
+            ],
+            "dtype": "int64",
+            "sha256": "be53a1802d99316cc4f7c5dc556fa57aa715fc6ca6e91644c850bd2f89990448"
+          },
+          "fit_ids": {
+            "shape": [
+              128
+            ],
+            "dtype": "int64",
+            "sha256": "a503895367cf0337097d58a827986078fb481b5734b28b78cc3798e1f449ebbe"
+          },
+          "development_x": {
+            "shape": [
+              256,
+              8,
+              5
+            ],
+            "dtype": "float64",
+            "sha256": "b08ab79e806a7e5dc07d50bf2faf4acc0da9e5be3610400c61e2865cf88cff73"
+          },
+          "development_y": {
+            "shape": [
+              256
+            ],
+            "dtype": "int64",
+            "sha256": "bb5f8dc8979bd82cbe31a21fb14c3be683b92fa440ad704bb30bfa8e283228e0"
+          },
+          "development_ids": {
+            "shape": [
+              256
+            ],
+            "dtype": "int64",
+            "sha256": "2b73c10aac4fb06504f130c501eb6a01ab806680440a13cfa669ce164d42743f"
+          }
+        },
+        "preprocessing": "exact stored f32 converted to f64; 8 original observations each advance one step; no repetition",
+        "fitting_performed": false
+      },
+      "interpretation": "Identity and transport verified here; numerical conclusions require the independent result audit.",
+      "artifact": {
+        "path": "/home/qian-qi/work/hcsn-c0011f66-recovery-20261222-v1/source/tools/hcsn/fixed_upper_history_probe_20261222/results/HISTORY_SEED_71.zip",
+        "bytes": 797020,
+        "sha256": "c4427ff0cbf54f7d435797c7e3e2f76c5519e053cef7b4963c9ed4f02b03720e"
+      }
+    },
+    {
+      "seed": 101,
+      "request_id": "hcsn-c0011f66-fixedh-history-probe-20261222-s101-v3",
+      "host": "rog",
+      "environment_id": "hcsn-rog-cpu-py3144-np235-sp1163-mp130-20261222-v1",
+      "job_id": "1a2a11dee44-d253-f6ad",
+      "durable_state": "succeeded",
+      "native_exit_code": 0,
+      "process_group_terminal": true,
+      "scientific_submissions": 1,
+      "artifact_status": "verified_retained",
+      "resource_release": "ROG supervised process terminal; no task-owned Colab allocation created",
+      "scientific_status": "completed",
+      "automatic_retry": false,
+      "wrapper": {
+        "schema": "hepta.hcsn.history-v3-rog-wrapper-receipt.v1",
+        "seed": 101,
+        "request_id": "hcsn-c0011f66-fixedh-history-probe-20261222-s101-v3",
+        "frozen_commit": "103a342e116a3747f85b7d304c82658d2f49520e",
+        "protocol_sha256": "1997a3aa33f8a1a240a4ca0fcb0191001fc368da78366d6ff6c67b923e6234c6",
+        "bundle_sha256": "0372b11ce6b5a193d813d59acc9de4e30024990d250832bbabf849cf41518218",
+        "environment": {
+          "id": "hcsn-rog-cpu-py3144-np235-sp1163-mp130-20261222-v1",
+          "host": "rog",
+          "route": "rog",
+          "python": "3.14.4",
+          "executable": "/usr/bin/python3",
+          "resolved_executable": "/usr/bin/python3.14",
+          "executable_sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41",
+          "libraries": {
+            "numpy": "2.3.5",
+            "scipy": "1.16.3",
+            "mpmath": "1.3.0"
+          },
+          "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+          "machine": "x86_64",
+          "logical_cpus": 32,
+          "load_average_at_start": [
+            5.49755859375,
+            4.974609375,
+            4.30078125
+          ],
+          "blas_thread_environment": {
+            "OMP_NUM_THREADS": "1",
+            "OPENBLAS_NUM_THREADS": "1",
+            "MKL_NUM_THREADS": "1",
+            "VECLIB_MAXIMUM_THREADS": "1",
+            "NUMEXPR_NUM_THREADS": "1"
+          },
+          "identity_scope": "Observed interpreter and library versions; full package closure and unrelated host load are not claimed frozen."
+        },
+        "queue_gate_sha256": "7c5029de43e61d25bac1947c41941728443f4ea1ccf04ca7cc50bab2da139f18",
+        "child_command": [
+          "/usr/bin/python3",
+          "/home/qian-qi/work/hcsn-c0011f66-fixedh-history-probe-20261222-v3/runs/SEED_101/fixed_h_history_seed_101/tools/hcsn/fixed_upper_history_probe_20261222/run_seed.py",
+          "--seed",
+          "101",
+          "--data",
+          "/home/qian-qi/work/hcsn-c0011f66-fixedh-history-probe-20261222-v3/runs/SEED_101/fixed_h_history_seed_101/data",
+          "--out",
+          "/home/qian-qi/work/hcsn-c0011f66-fixedh-history-probe-20261222-v3/runs/SEED_101/fixed_h_history_seed_101/result",
+          "--protocol-sha256",
+          "1997a3aa33f8a1a240a4ca0fcb0191001fc368da78366d6ff6c67b923e6234c6",
+          "--frozen-commit",
+          "103a342e116a3747f85b7d304c82658d2f49520e"
+        ],
+        "child_status": "exited",
+        "child_exit_code": 0,
+        "scientific_submissions": 1,
+        "automatic_retry": false,
+        "runner_artifact_retained": true,
+        "wrapper_error": null,
+        "artifact": {
+          "name": "HISTORY_SEED_101.zip",
+          "bytes": 762599,
+          "sha256": "c7a5c22edebac05f4201a4271ac9290ac52514f1b84d2e67be178a812178aad0"
+        },
+        "started_unix": 1797999423.5731614,
+        "ended_unix": 1797999433.3194215,
+        "wrapper_wall_seconds": 9.746261538937688,
+        "child_user_seconds": 9.607293,
+        "child_system_seconds": 0.061043999999999994,
+        "child_max_rss_kib": 96060,
+        "resource_contract": {
+          "cpu_quota_percent": 100,
+          "memory_max_bytes": 1073741824,
+          "process_timeout_seconds": 600,
+          "child_deadline_seconds": 585
+        },
+        "resource_release": "This task uses a supervised ROG process, no Colab/Kaggle allocation. Terminal supervisor state is required before the next seed.",
+        "logs": {
+          "stdout": {
+            "total_bytes": 139,
+            "sha256": "1ac21f0c05f4db066b63a7be37f919f684311600b7ae4cb660522016a60d3418",
+            "retained_bytes": 139,
+            "truncated": false
+          },
+          "stderr": {
+            "total_bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "retained_bytes": 0,
+            "truncated": false
+          }
+        }
+      },
+      "scientific_timing": {
+        "wall_seconds": 9.41651354613714,
+        "cpu_seconds": 9.398581952
+      },
+      "scientific_phases": {
+        "hcsn_fit_history": {
+          "wall_seconds": 2.8982205979991704,
+          "cpu_seconds": 2.894250444
+        },
+        "reservoir_fit_history": {
+          "wall_seconds": 0.00015054084360599518,
+          "cpu_seconds": 0.00015069200000006333
+        },
+        "fit_standardization": {
+          "wall_seconds": 0.0002301400527358055,
+          "cpu_seconds": 0.00023027999999980509
+        },
+        "hcsn_last6_optimization": {
+          "wall_seconds": 0.0017758868634700775,
+          "cpu_seconds": 0.0017759329999997853
+        },
+        "hcsn_history48_optimization": {
+          "wall_seconds": 0.3002829789184034,
+          "cpu_seconds": 0.300284011
+        },
+        "reservoir_last6_optimization": {
+          "wall_seconds": 0.0014291899278759956,
+          "cpu_seconds": 0.001429263000000347
+        },
+        "reservoir_history48_optimization": {
+          "wall_seconds": 0.3014097139239311,
+          "cpu_seconds": 0.30140718099999964
+        },
+        "input_flat40_optimization": {
+          "wall_seconds": 0.20935510681010783,
+          "cpu_seconds": 0.20836319700000017
+        },
+        "hcsn_development_history": {
+          "wall_seconds": 5.695890448987484,
+          "cpu_seconds": 5.685947766
+        },
+        "reservoir_development_history": {
+          "wall_seconds": 0.0001091640442609787,
+          "cpu_seconds": 0.00010935499999931153
+        },
+        "endpoint_scoring": {
+          "wall_seconds": 0.0005181077867746353,
+          "cpu_seconds": 0.0005183500000001118
+        }
+      },
+      "scientific_work": {
+        "hcsn_fit_history": {
+          "attempted_rows": 128,
+          "timesteps": 1024,
+          "cells": 3,
+          "scalar_inverse_calls": 21702,
+          "population_linear_solves": 3072,
+          "controller_iterations": 7234,
+          "maximum_mass_error": 6.661338147750939e-16,
+          "maximum_controller_residual": 4.9960036108132044e-15,
+          "maximum_population_residual": 2.220446049250313e-16,
+          "completed_rows": 128
+        },
+        "reservoir_fit_history": {
+          "attempted_timesteps": 8,
+          "completed_timesteps": 8
+        },
+        "hcsn_development_history": {
+          "attempted_rows": 256,
+          "timesteps": 2048,
+          "cells": 3,
+          "scalar_inverse_calls": 43386,
+          "population_linear_solves": 6144,
+          "controller_iterations": 14462,
+          "maximum_mass_error": 7.771561172376096e-16,
+          "maximum_controller_residual": 4.9960036108132044e-15,
+          "maximum_population_residual": 2.220446049250313e-16,
+          "completed_rows": 256
+        },
+        "reservoir_development_history": {
+          "attempted_timesteps": 8,
+          "completed_timesteps": 8
+        }
+      },
+      "environment": {
+        "python": "3.14.4",
+        "numpy": "2.3.5",
+        "scipy": "1.16.3",
+        "mpmath": "1.3.0",
+        "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+        "blas_thread_environment": {
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "MKL_NUM_THREADS": "1",
+          "NUMEXPR_NUM_THREADS": "1"
+        }
+      },
+      "optimizer_status": {
+        "hcsn_last6": "stationary",
+        "hcsn_history48": "stationary",
+        "reservoir_last6": "stationary",
+        "reservoir_history48": "stationary",
+        "input_flat40": "stationary"
+      },
+      "metrics": {
+        "hcsn_last6": {
+          "fit": {
+            "mean_ce": 1.0931095664844648,
+            "sum_ce": 139.9180245100115,
+            "correct": 83,
+            "rows": 128,
+            "accuracy": 0.6484375
+          },
+          "development": {
+            "mean_ce": 1.3236024483789093,
+            "sum_ce": 338.8422267850008,
+            "correct": 146,
+            "rows": 256,
+            "accuracy": 0.5703125
+          }
+        },
+        "hcsn_history48": {
+          "fit": {
+            "mean_ce": 0.24083993017093866,
+            "sum_ce": 30.82751106188015,
+            "correct": 122,
+            "rows": 128,
+            "accuracy": 0.953125
+          },
+          "development": {
+            "mean_ce": 0.6026344122431105,
+            "sum_ce": 154.2744095342363,
+            "correct": 212,
+            "rows": 256,
+            "accuracy": 0.828125
+          }
+        },
+        "reservoir_last6": {
+          "fit": {
+            "mean_ce": 1.1131133300572857,
+            "sum_ce": 142.47850624733258,
+            "correct": 94,
+            "rows": 128,
+            "accuracy": 0.734375
+          },
+          "development": {
+            "mean_ce": 1.2799138737267752,
+            "sum_ce": 327.65795167405446,
+            "correct": 165,
+            "rows": 256,
+            "accuracy": 0.64453125
+          }
+        },
+        "reservoir_history48": {
+          "fit": {
+            "mean_ce": 0.19230962438930455,
+            "sum_ce": 24.615631921830982,
+            "correct": 127,
+            "rows": 128,
+            "accuracy": 0.9921875
+          },
+          "development": {
+            "mean_ce": 0.5221230236174594,
+            "sum_ce": 133.66349404606962,
+            "correct": 216,
+            "rows": 256,
+            "accuracy": 0.84375
+          }
+        },
+        "input_flat40": {
+          "fit": {
+            "mean_ce": 0.14046709020361337,
+            "sum_ce": 17.97978754606251,
+            "correct": 127,
+            "rows": 128,
+            "accuracy": 0.9921875
+          },
+          "development": {
+            "mean_ce": 0.4986417247914333,
+            "sum_ce": 127.65228154660693,
+            "correct": 219,
+            "rows": 256,
+            "accuracy": 0.85546875
+          }
+        }
+      },
+      "data_manifest": {
+        "schema": "hepta.hcsn.fixed-H.pilot-data.v1",
+        "protocol_sha256": "386c2f2fb3e8bf538934b9939c2c7e6c9a1c9435155b739077403ade588cce7f",
+        "prepare_sha256": "4d555ab28145e56427cd1e5037e3c6d1182b9b8f6ee8d70e6d466551140c7f0c",
+        "archive_sha256": "94472892e6683380c82bc417c800b60b46fc2dcfd6655386feb2acaa89803dcd",
+        "members": {
+          "fit": {
+            "member": "inputs/fit_inputs.bin",
+            "sha256": "02158986a9070faad0c03ff6ccc6528bad5d745b3b0f1b7b997efa7cafef025b",
+            "original_rows": 5999,
+            "selected_rows": 128,
+            "row_ids": [
+              17,
+              54,
+              91,
+              128,
+              165,
+              202,
+              239,
+              276,
+              313,
+              350,
+              387,
+              424,
+              461,
+              498,
+              535,
+              572,
+              609,
+              646,
+              683,
+              720,
+              757,
+              794,
+              831,
+              868,
+              905,
+              942,
+              979,
+              1016,
+              1053,
+              1090,
+              1127,
+              1164,
+              1201,
+              1238,
+              1275,
+              1312,
+              1349,
+              1386,
+              1423,
+              1460,
+              1497,
+              1534,
+              1571,
+              1608,
+              1645,
+              1682,
+              1719,
+              1756,
+              1793,
+              1830,
+              1867,
+              1904,
+              1941,
+              1978,
+              2015,
+              2052,
+              2089,
+              2126,
+              2163,
+              2200,
+              2237,
+              2274,
+              2311,
+              2348,
+              2385,
+              2422,
+              2459,
+              2496,
+              2533,
+              2570,
+              2607,
+              2644,
+              2681,
+              2718,
+              2755,
+              2792,
+              2829,
+              2866,
+              2903,
+              2940,
+              2977,
+              3014,
+              3051,
+              3088,
+              3125,
+              3162,
+              3199,
+              3236,
+              3273,
+              3310,
+              3347,
+              3384,
+              3421,
+              3458,
+              3495,
+              3532,
+              3569,
+              3606,
+              3643,
+              3680,
+              3717,
+              3754,
+              3791,
+              3828,
+              3865,
+              3902,
+              3939,
+              3976,
+              4013,
+              4050,
+              4087,
+              4124,
+              4161,
+              4198,
+              4235,
+              4272,
+              4309,
+              4346,
+              4383,
+              4420,
+              4457,
+              4494,
+              4531,
+              4568,
+              4605,
+              4642,
+              4679,
+              4716
+            ]
+          },
+          "development": {
+            "member": "inputs/development_inputs.bin",
+            "sha256": "ea7433fb6da645255eabed3b2ef3540fdb44fcc0e01ddad47335bb6cbd8430d6",
+            "original_rows": 1495,
+            "selected_rows": 256,
+            "row_ids": [
+              11,
+              64,
+              117,
+              170,
+              223,
+              276,
+              329,
+              382,
+              435,
+              488,
+              541,
+              594,
+              647,
+              700,
+              753,
+              806,
+              859,
+              912,
+              965,
+              1018,
+              1071,
+              1124,
+              1177,
+              1230,
+              1283,
+              1336,
+              1389,
+              1442,
+              0,
+              53,
+              106,
+              159,
+              212,
+              265,
+              318,
+              371,
+              424,
+              477,
+              530,
+              583,
+              636,
+              689,
+              742,
+              795,
+              848,
+              901,
+              954,
+              1007,
+              1060,
+              1113,
+              1166,
+              1219,
+              1272,
+              1325,
+              1378,
+              1431,
+              1484,
+              42,
+              95,
+              148,
+              201,
+              254,
+              307,
+              360,
+              413,
+              466,
+              519,
+              572,
+              625,
+              678,
+              731,
+              784,
+              837,
+              890,
+              943,
+              996,
+              1049,
+              1102,
+              1155,
+              1208,
+              1261,
+              1314,
+              1367,
+              1420,
+              1473,
+              31,
+              84,
+              137,
+              190,
+              243,
+              296,
+              349,
+              402,
+              455,
+              508,
+              561,
+              614,
+              667,
+              720,
+              773,
+              826,
+              879,
+              932,
+              985,
+              1038,
+              1091,
+              1144,
+              1197,
+              1250,
+              1303,
+              1356,
+              1409,
+              1462,
+              20,
+              73,
+              126,
+              179,
+              232,
+              285,
+              338,
+              391,
+              444,
+              497,
+              550,
+              603,
+              656,
+              709,
+              762,
+              815,
+              868,
+              921,
+              974,
+              1027,
+              1080,
+              1133,
+              1186,
+              1239,
+              1292,
+              1345,
+              1398,
+              1451,
+              9,
+              62,
+              115,
+              168,
+              221,
+              274,
+              327,
+              380,
+              433,
+              486,
+              539,
+              592,
+              645,
+              698,
+              751,
+              804,
+              857,
+              910,
+              963,
+              1016,
+              1069,
+              1122,
+              1175,
+              1228,
+              1281,
+              1334,
+              1387,
+              1440,
+              1493,
+              51,
+              104,
+              157,
+              210,
+              263,
+              316,
+              369,
+              422,
+              475,
+              528,
+              581,
+              634,
+              687,
+              740,
+              793,
+              846,
+              899,
+              952,
+              1005,
+              1058,
+              1111,
+              1164,
+              1217,
+              1270,
+              1323,
+              1376,
+              1429,
+              1482,
+              40,
+              93,
+              146,
+              199,
+              252,
+              305,
+              358,
+              411,
+              464,
+              517,
+              570,
+              623,
+              676,
+              729,
+              782,
+              835,
+              888,
+              941,
+              994,
+              1047,
+              1100,
+              1153,
+              1206,
+              1259,
+              1312,
+              1365,
+              1418,
+              1471,
+              29,
+              82,
+              135,
+              188,
+              241,
+              294,
+              347,
+              400,
+              453,
+              506,
+              559,
+              612,
+              665,
+              718,
+              771,
+              824,
+              877,
+              930,
+              983,
+              1036,
+              1089,
+              1142,
+              1195,
+              1248,
+              1301,
+              1354,
+              1407,
+              1460,
+              18,
+              71
+            ]
+          }
+        },
+        "data_sha256": "511c6e1573c8a848ebfcdda27d554e68e157d7a7344fbf02154ab9837f7ec26c",
+        "arrays": {
+          "fit_x": {
+            "shape": [
+              128,
+              8,
+              5
+            ],
+            "dtype": "float64",
+            "sha256": "2d4a696b13c5e1d140eb019e3910633fe0e9887b8a44930eb9c006959da11f61"
+          },
+          "fit_y": {
+            "shape": [
+              128
+            ],
+            "dtype": "int64",
+            "sha256": "be53a1802d99316cc4f7c5dc556fa57aa715fc6ca6e91644c850bd2f89990448"
+          },
+          "fit_ids": {
+            "shape": [
+              128
+            ],
+            "dtype": "int64",
+            "sha256": "a503895367cf0337097d58a827986078fb481b5734b28b78cc3798e1f449ebbe"
+          },
+          "development_x": {
+            "shape": [
+              256,
+              8,
+              5
+            ],
+            "dtype": "float64",
+            "sha256": "b08ab79e806a7e5dc07d50bf2faf4acc0da9e5be3610400c61e2865cf88cff73"
+          },
+          "development_y": {
+            "shape": [
+              256
+            ],
+            "dtype": "int64",
+            "sha256": "bb5f8dc8979bd82cbe31a21fb14c3be683b92fa440ad704bb30bfa8e283228e0"
+          },
+          "development_ids": {
+            "shape": [
+              256
+            ],
+            "dtype": "int64",
+            "sha256": "2b73c10aac4fb06504f130c501eb6a01ab806680440a13cfa669ce164d42743f"
+          }
+        },
+        "preprocessing": "exact stored f32 converted to f64; 8 original observations each advance one step; no repetition",
+        "fitting_performed": false
+      },
+      "interpretation": "Identity and transport verified here; numerical conclusions require the independent result audit.",
+      "artifact": {
+        "path": "/home/qian-qi/work/hcsn-c0011f66-recovery-20261222-v1/source/tools/hcsn/fixed_upper_history_probe_20261222/results/HISTORY_SEED_101.zip",
+        "bytes": 762599,
+        "sha256": "c7a5c22edebac05f4201a4271ac9290ac52514f1b84d2e67be178a812178aad0"
+      }
+    }
+  ],
+  "native_receipts": [
+    {
+      "seed": 29,
+      "request_id": "hcsn-c0011f66-fixedh-history-probe-20261222-s29-v3",
+      "job_id": "1a2a11b64cc-d253-f642",
+      "created_unix_ms": 1797999256780,
+      "unit": "hepta-runtime-job-1a2a11b64cc-d253-f642",
+      "executable": "/usr/bin/python3",
+      "cwd": "/home/qian-qi/work/hcsn-c0011f66-fixedh-history-probe-20261222-v3/runs/SEED_29",
+      "execution_mode": "operator",
+      "request_digest": "b7f7d999ceaa266611d7cc1514fc557ec6e668d1e59fb2f87e9ea4e111b2b25d",
+      "request_fingerprint": 13256303282808826000,
+      "launch": {
+        "backend": "systemd",
+        "launcher_pid": null,
+        "ok": true,
+        "unit": "hepta-runtime-job-1a2a11b64cc-d253-f642"
+      },
+      "resource_requested": {
+        "cpu_quota_percent": 100,
+        "memory_max_bytes": 1073741824,
+        "timeout_seconds": 600
+      },
+      "terminal": {
+        "at_unix_ms": 1797999267842,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 0,
+        "job_id": "1a2a11b64cc-d253-f642",
+        "launch_nonce": "23d40ebc85f47d83d90f19a16acf8cde",
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 386,
+            "stored": 386
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "succeeded",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      },
+      "logs": {
+        "stdout": {
+          "bytes": 386,
+          "sha256": "e37cbfde7175b04c19ef2a05bf9c0a339e3d3e1b753426137a7772178ff0a4fd"
+        },
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "seed": 47,
+      "request_id": "hcsn-c0011f66-fixedh-history-probe-20261222-s47-v3",
+      "job_id": "1a2a11ca029-d253-f677",
+      "created_unix_ms": 1797999337513,
+      "unit": "hepta-runtime-job-1a2a11ca029-d253-f677",
+      "executable": "/usr/bin/python3",
+      "cwd": "/home/qian-qi/work/hcsn-c0011f66-fixedh-history-probe-20261222-v3/runs/SEED_47",
+      "execution_mode": "operator",
+      "request_digest": "732462535bb1c792c08324b72ef146355c47986358df7da212cfb7ad816e76b2",
+      "request_fingerprint": 8296864523683482000,
+      "launch": {
+        "backend": "systemd",
+        "launcher_pid": null,
+        "ok": true,
+        "unit": "hepta-runtime-job-1a2a11ca029-d253-f677"
+      },
+      "resource_requested": {
+        "cpu_quota_percent": 100,
+        "memory_max_bytes": 1073741824,
+        "timeout_seconds": 600
+      },
+      "terminal": {
+        "at_unix_ms": 1797999347718,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 0,
+        "job_id": "1a2a11ca029-d253-f677",
+        "launch_nonce": "a7ce9db32d194145b034bcb41bc83c16",
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 386,
+            "stored": 386
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "succeeded",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      },
+      "logs": {
+        "stdout": {
+          "bytes": 386,
+          "sha256": "a08d2a737c8a162be062a24005fab869561890c147b5b79cebd43ac088646d4a"
+        },
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "seed": 71,
+      "request_id": "hcsn-c0011f66-fixedh-history-probe-20261222-s71-v3",
+      "job_id": "1a2a11d488f-d253-f68f",
+      "created_unix_ms": 1797999380623,
+      "unit": "hepta-runtime-job-1a2a11d488f-d253-f68f",
+      "executable": "/usr/bin/python3",
+      "cwd": "/home/qian-qi/work/hcsn-c0011f66-fixedh-history-probe-20261222-v3/runs/SEED_71",
+      "execution_mode": "operator",
+      "request_digest": "43b546156a67f34242ebe639122d52fea1497e0af97e44f4f6c5bdc187c9b7ab",
+      "request_fingerprint": 4878882829119256000,
+      "launch": {
+        "backend": "systemd",
+        "launcher_pid": null,
+        "ok": true,
+        "unit": "hepta-runtime-job-1a2a11d488f-d253-f68f"
+      },
+      "resource_requested": {
+        "cpu_quota_percent": 100,
+        "memory_max_bytes": 1073741824,
+        "timeout_seconds": 600
+      },
+      "terminal": {
+        "at_unix_ms": 1797999390810,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 0,
+        "job_id": "1a2a11d488f-d253-f68f",
+        "launch_nonce": "aa717a9f202ee91dbb57111f7b4b19f2",
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 386,
+            "stored": 386
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "succeeded",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      },
+      "logs": {
+        "stdout": {
+          "bytes": 386,
+          "sha256": "02e21b6bcda94d0b60ae377d63af4fad9d23b36b4db14d93043784f8bda5700e"
+        },
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "seed": 101,
+      "request_id": "hcsn-c0011f66-fixedh-history-probe-20261222-s101-v3",
+      "job_id": "1a2a11dee44-d253-f6ad",
+      "created_unix_ms": 1797999423044,
+      "unit": "hepta-runtime-job-1a2a11dee44-d253-f6ad",
+      "executable": "/usr/bin/python3",
+      "cwd": "/home/qian-qi/work/hcsn-c0011f66-fixedh-history-probe-20261222-v3/runs/SEED_101",
+      "execution_mode": "operator",
+      "request_digest": "84f3c83e3c5b952ff7beb69e6fd1cd5822a5c54054f107479d29089011b7fff4",
+      "request_fingerprint": 9580221001973340000,
+      "launch": {
+        "backend": "systemd",
+        "launcher_pid": null,
+        "ok": true,
+        "unit": "hepta-runtime-job-1a2a11dee44-d253-f6ad"
+      },
+      "resource_requested": {
+        "cpu_quota_percent": 100,
+        "memory_max_bytes": 1073741824,
+        "timeout_seconds": 600
+      },
+      "terminal": {
+        "at_unix_ms": 1797999433365,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 0,
+        "job_id": "1a2a11dee44-d253-f6ad",
+        "launch_nonce": "be669fcde0e5ef9820e24fe344b73fbc",
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 389,
+            "stored": 389
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "succeeded",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      },
+      "logs": {
+        "stdout": {
+          "bytes": 389,
+          "sha256": "11f2a96963401ceebdb619ec81994dec46eaab3e25c4f983caa196301b1f3bea"
+        },
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    }
+  ],
+  "seed11_retained_separately": {
+    "artifact_sha256": "4f378f1ca308dd728168835b7a867e81c10e147d504d48f112010f2f4674cc17",
+    "request_id": "hcsn-c0011f66-fixedh-history-probe-20261222-s11-v2",
+    "provider": "colab",
+    "scientific_status": "completed_and_independently_audited",
+    "resource_released": false,
+    "release_blocker": "Original key hc-4aab5e9504bb398306da1c55769e1f38d5702046 remains RELEASE_PENDING; no new evidence permitting another reconcile was observed.",
+    "science_wall_seconds": 39.44036316400002,
+    "science_cpu_seconds": 39.094848330000005
+  },
+  "timing_policy": "Colab seed11 and ROG seeds are separate host groups. Do not pool cross-host timings or infer speed/energy advantage.",
+  "cost_observations": {
+    "rog_scientific_wall_seconds": 38.21980567299761,
+    "rog_scientific_cpu_seconds": 38.136437326,
+    "rog_wrapper_wall_seconds": 39.479772846912965,
+    "rog_child_cpu_seconds": 39.222949,
+    "monetary_cost": null,
+    "monetary_cost_reason": "The observed runtime receipts do not report a monetary charge; missing is not zero.",
+    "science_included_in_wrapper_cost": true,
+    "durable_rog_elapsed_seconds_from_job_timestamps": 41.775,
+    "accounting": "Scientific, child CPU, wrapper and durable elapsed scopes overlap and must not be added. Preparation/independent audit are separately identified. Colab seed11 remains its own host group. Monetary and unreported external costs remain null, never zero."
+  },
+  "scientific_execution_complete": true,
+  "independent_audit_passed": true,
+  "all_task_resources_released": false,
+  "all_blockers_closed": false,
+  "finality_scope": "Final scientific execution and audit accounting for the fixed five-seed history probe; original seed11 Colab release remains an explicit open resource obligation.",
+  "finalized_unix": 1798000134.835668,
+  "serialization": {
+    "phase_last_terminal_unix_ms": 1797998989319,
+    "checks": [
+      {
+        "seed": 29,
+        "job_id": "1a2a11b64cc-d253-f642",
+        "created_unix_ms": 1797999256780,
+        "terminal_unix_ms": 1797999267842,
+        "previous_terminal_unix_ms": 1797998989319,
+        "gap_seconds": 267.461
+      },
+      {
+        "seed": 47,
+        "job_id": "1a2a11ca029-d253-f677",
+        "created_unix_ms": 1797999337513,
+        "terminal_unix_ms": 1797999347718,
+        "previous_terminal_unix_ms": 1797999267842,
+        "gap_seconds": 69.671
+      },
+      {
+        "seed": 71,
+        "job_id": "1a2a11d488f-d253-f68f",
+        "created_unix_ms": 1797999380623,
+        "terminal_unix_ms": 1797999390810,
+        "previous_terminal_unix_ms": 1797999347718,
+        "gap_seconds": 32.905
+      },
+      {
+        "seed": 101,
+        "job_id": "1a2a11dee44-d253-f6ad",
+        "created_unix_ms": 1797999423044,
+        "terminal_unix_ms": 1797999433365,
+        "previous_terminal_unix_ms": 1797999390810,
+        "gap_seconds": 32.234
+      }
+    ],
+    "all_ordered": true,
+    "scope": "Task-owned phase and history science only; unrelated background host load is not claimed absent."
+  },
+  "independent_audit": {
+    "path": "tools/hcsn/fixed_upper_history_probe_20261222/results/AUDIT_FIVE_SEEDS_MIXED_V2_V3_FINAL.json",
+    "sha256": "6eea19fda33f4b79153ede95cc3d56073af748815bbdda13e37d6857eb2f2630",
+    "bytes": 306718,
+    "checks": 5363,
+    "errors": 0,
+    "eligible_seeds": [
+      11,
+      29,
+      47,
+      71,
+      101
+    ],
+    "native_status": {
+      "at_unix_ms": 1797999549181,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a2a11fcb52-d253-f704",
+      "launch_nonce": "93577b5009b036add2f239473dd7cf0e",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 104,
+          "stored": 104
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "auditor_sha256": "fc906414b45146f886f971c42a5621cf47b3d783c52a4d99f293fb6d6a947ebe",
+    "scope": {
+      "fitting_performed": false,
+      "physics_replayed": false,
+      "bp_replayed": false,
+      "identity": "seed11 retains v2 protocol/commit/package/ZIP; other fixed seeds use v3",
+      "numerical": "unchanged pinned auditor: all metrics, Newton algebra, history dimensions, priors and nesting checks",
+      "sources": "both versions checked, with original protocol restored from verified v2 embedded package",
+      "timing": "no pooled cross-host timing statistics",
+      "inference": "retained phase/history values are not independent execution attestation"
+    }
+  },
+  "control_preparation": {
+    "package_build_receipt": {
+      "command": [
+        "/usr/bin/python3",
+        "/home/qian-qi/work/hcsn-c0011f66-fixedh-history-probe-20261222-v3/rog_package_v3.py",
+        "--repo",
+        "/home/qian-qi/work/hcsn-c0011f66-recovery-20261222-v1/source",
+        "--stage",
+        "/home/qian-qi/work/hcsn-c0011f66-fixedh-history-probe-20261222-v3",
+        "--data",
+        "/home/qian-qi/work/hcsn-c0011f66-recovery-20261222-v1/source/tools/hcsn/fixed_upper_pilot_20261222/data",
+        "--out",
+        "/home/qian-qi/work/hcsn-c0011f66-fixedh-history-probe-20261222-v3/package",
+        "--previous-package",
+        "/home/qian-qi/work/hcsn-c0011f66-fixedh-history-probe-20261222-v2/package"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.05453540594317019,
+      "stdout_sha256": "e2e31a5bb72af7ef5f70ecfc4c811180e032960aebd9db83fb5c09de1a360d2c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "helper_sha256": "ce88cf75e405cb44168ce07dcf81fd83e54f848aa49b515e8caeb6441782e7d3",
+      "scientific_fitting": false
+    },
+    "formatting": {
+      "host": "desktop",
+      "job_id": "1a2a11ad499-d253-f61e",
+      "schema": "hepta.hcsn.fixed-H.cloud-helper-format.v1",
+      "source_directory": "/home/qian-qi/work/hcsn-c0011f66a271-buildqual-20261222/source",
+      "source_baseline": "48e46d169f1d56a6cdc156c520e10c9cc927bdb4",
+      "command": [
+        "/home/qian-qi/.cargo/bin/just",
+        "fmt"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.5599878369830549,
+      "stdout": "",
+      "stderr": "",
+      "files_checked": 24,
+      "before_matches": true,
+      "after_unchanged": true,
+      "scope": "Task-owned isolated source snapshot; tools/hcsn Python is outside repository formatter Python groups."
+    },
+    "qualification_path": "tools/hcsn/fixed_upper_history_probe_20261222/CONTROL_QUALIFICATION_V3.json",
+    "qualification_sha256": "48c76c68dadc074cae17f57c5652c1ecf5e3f543900dc7b2741f8521f141bb28",
+    "unreported_external_model_tool_network_costs": null
+  },
+  "retained_failure_and_recovery_records": [
+    "CLOUD_EXECUTION_V1_RETIRED.json",
+    "CLOUD_EXECUTION_V2.json",
+    "transport_v3_candidate"
+  ],
+  "resource_release_next_action": "Only reconcile original owned Colab key after new evidence capable of changing state or explicit root instruction; no scientific rerun, foreign allocation use or blind repeated cleanup."
+}

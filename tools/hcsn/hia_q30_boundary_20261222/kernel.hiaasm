@@ -1,0 +1,25 @@
+hia-asm.v1 hepta.hia.program.v6 hcsn_q30_boundary_relaxation_20261222
+exports(relax_q30)
+fn relax_q30(b:u64,t:u64,a:u64) -> (u64) effects(trap) entry(entry)
+block entry(b:u64,t:u64,a:u64)
+  input_scale:u64 = const() {"value":1073741824}
+  valid_b:bool = compare.le(b,input_scale)
+  valid_t:bool = compare.le(t,input_scale)
+  valid_a:bool = compare.le(a,input_scale)
+  valid_bt:bool = bool.and(valid_b,valid_t)
+  valid_all:bool = bool.and(valid_bt,valid_a)
+  branch valid_all compute(b,t,a) invalid()
+block compute(cb:u64,ct:u64,ca:u64)
+  scale:u64 = const() {"value":1073741824}
+  half:u64 = const() {"value":536870912}
+  shift:u64 = const() {"value":30}
+  q:u64 = int.sub.checked(scale,ca)
+  weighted_b:u64 = int.mul.checked(q,cb)
+  weighted_t:u64 = int.mul.checked(ca,ct)
+  weighted_sum:u64 = int.add.checked(weighted_b,weighted_t)
+  rounded_sum:u64 = int.add.checked(weighted_sum,half)
+  answer:u64 = int.shr.checked(rounded_sum,shift)
+  ret(answer)
+block invalid()
+  trap bounds
+end

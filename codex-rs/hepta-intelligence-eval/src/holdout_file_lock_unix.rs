@@ -1,0 +1,79 @@
+use std::collections::BTreeSet;
+use std::fs::File;
+use std::fs::TryLockError;
+use std::io;
+use std::os::unix::fs::MetadataExt;
+use std::sync::Mutex;
+use std::sync::atomic::AtomicU32;
+use std::sync::atomic::Ordering;
+
+// File locks belong to open file descriptions. Permit only one managed owner
+// per inode even when a caller supplies another reference to that description.
+type FileIdentity = (u64, u64);
+static HELD: Mutex<BTreeSet<FileIdentity>> = Mutex::new(BTreeSet::new());
+static ORIGIN: AtomicU32 = AtomicU32::new(0);
+
+pub(super) struct Lease {
+    identity: FileIdentity,
+    process_id: u32,
+}
+
+impl Lease {
+    pub(super) fn acquire(file: &File) -> Result<Self, TryLockError> {
+        let process_id = std::process::id();
+        // An inherited process must not try to lock a mutex held by a thread
+        // that did not survive the fork. A fresh exec initializes its own state.
+        if let Err(origin) =
+            ORIGIN.compare_exchange(0, process_id, Ordering::Relaxed, Ordering::Relaxed)
+            && origin != process_id
+        {
+            return Err(TryLockError::Error(inherited_owner()));
+        }
+        let metadata = file.metadata().map_err(TryLockError::Error)?;
+        let identity = (metadata.dev(), metadata.ino());
+        let mut held = HELD
+            .lock()
+            .map_err(|_| TryLockError::Error(io::Error::other("holdout lock registry poisoned")))?;
+        if !held.insert(identity) {
+            return Err(TryLockError::WouldBlock);
+        }
+        if let Err(error) = file.try_lock() {
+            held.remove(&identity);
+            return Err(error);
+        }
+        Ok(Self {
+            identity,
+            process_id,
+        })
+    }
+
+    pub(super) fn check_process(&self) -> io::Result<()> {
+        if self.process_id != std::process::id() {
+            return Err(inherited_owner());
+        }
+        Ok(())
+    }
+
+    pub(super) fn release(&self, file: &File) {
+        // Keep the reservation when ownership cannot be confirmed or the OS
+        // lock cannot be released. A new owner must not assume it is free.
+        if self.check_process().is_ok()
+            && let Ok(mut held) = HELD.lock()
+            && held.contains(&self.identity)
+            && file.unlock().is_ok()
+        {
+            held.remove(&self.identity);
+        }
+    }
+}
+
+fn inherited_owner() -> io::Error {
+    io::Error::new(
+        io::ErrorKind::Unsupported,
+        "holdout lock owner belongs to a different process",
+    )
+}
+
+#[cfg(test)]
+#[path = "holdout_file_lock_unix_tests.rs"]
+mod tests;

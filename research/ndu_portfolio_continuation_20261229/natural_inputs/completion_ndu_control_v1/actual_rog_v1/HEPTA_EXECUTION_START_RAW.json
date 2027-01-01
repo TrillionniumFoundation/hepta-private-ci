@@ -1,0 +1,36 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "-c",
+      "import hashlib,io,pathlib,runpy,sys\np=pathlib.Path('/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/completion_control_rog_transport_v1')\nb=(p/'ROG_CONFIG.json').read_bytes()\nassert hashlib.sha256(b).hexdigest()=='534920ed346b7f9646842f734116f83dc2d47a853d4196301d1a51bdfce1a7b8'\nassert hashlib.sha256((p/'ROG_SUPERVISOR_V2.py').read_bytes()).hexdigest()=='a4536171a3a051d4ac16d822d02aa636c3308b33af4e02d7d007c6db6182264a'\nsys.stdin=io.StringIO(b.decode())\nrunpy.run_path(str(p/'ROG_SUPERVISOR_V2.py'),run_name='__main__')\n"
+    ],
+    "created_unix_ms": 1798555855991,
+    "cwd": null,
+    "env_keys": [],
+    "executable": "/usr/bin/python3",
+    "execution_mode": "operator",
+    "host": "rog",
+    "id": "1a2c2486c77-49c7-1729e",
+    "idempotency_key": "ndu-completion-control-actual-rog-20261229-v1",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2c2486c77-49c7-1729e",
+    "request_digest": "cb661bd73d1f36283d3cff5f7bea1b329b3ade73b019bbd67d0357207173ef9d",
+    "request_fingerprint": 14656432648581232168,
+    "ssh_target": "rog-ts",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a2c2486c77-49c7-1729e"
+  },
+  "launch": {
+    "backend": "systemd",
+    "launcher_pid": null,
+    "ok": true,
+    "unit": "hepta-runtime-job-1a2c2486c77-49c7-1729e"
+  },
+  "local_record_pending": false,
+  "reused": false
+}

@@ -1,0 +1,381 @@
+{
+  "schema": "hepta.hcsn.moving-network.direct-target-qualification.v1",
+  "status": "passed",
+  "source_sha256": {
+    "fixed_upper_moving_network_20261222/network.py": "b523e358dbf9ce3279165dbb2748787745c2ad80c8cc01d5cfd438d6c41ac391",
+    "fixed_upper_moving_network_20261222/direct_target.py": "f178be87b3bda495a0bf8ec49419a99057f90748c4c7cc0d2873be9b69618cca",
+    "fixed_upper_moving_network_20261222/qualify.py": "12f1c459a5166d50e2f3a9a63a90bad2b00856d74409ad1ff1046ab5bcaddfa9",
+    "fixed_upper_moving_phase_20261222/moving.py": "c172b95e96346827f44881cec76cf5843fe1cc38fc8da1c8f68525ead60fe095",
+    "fixed_upper_geometry_20261222/geometry.py": "46afc39c9df1dd9afd03673ecd23e8f1c6589ea806e4a402f4b05a60dc68a682",
+    "fixed_upper_cost_20261222/fixed_upper.py": "7c8abb00d3866557b075c53c71d35490f0c39e2d1873ba71246d4d9b87749cb3"
+  },
+  "configuration": {
+    "profile": "hepta.hcsn.fixed-H.moving-network.direct-target-old-state-clock.v1",
+    "sizes": [
+      2,
+      2
+    ],
+    "input_size": 2,
+    "phase": {
+      "profile": "hepta.hcsn.fixed-H.direct-target-moving-phase.exact-b-rk4.v1",
+      "physics": {
+        "mu": -0.5,
+        "diffusion": 0.03125,
+        "discount": 0.5,
+        "reward": 1.0,
+        "delay": 0.1,
+        "upper": 1.75,
+        "reset": 0.2
+      },
+      "restoring": 1.0,
+      "risk_weight": 6.2594850859985565,
+      "damping": 0.1,
+      "epsilon": 0.1,
+      "gamma": 1.0,
+      "relaxation": 2.0,
+      "dt": 0.1,
+      "substeps": 2,
+      "cost_box": [
+        0.2,
+        0.8
+      ],
+      "boundary_box": [
+        -0.844183015367999,
+        -0.2793896738555802
+      ],
+      "output_order": [
+        "Call",
+        "Risk",
+        "x_minus_actual_b",
+        "actual_b"
+      ],
+      "control_order": [
+        "drive",
+        "target_boundary"
+      ],
+      "target_cost_semantics": "analytic K_H(target_boundary); metadata, not a held cost input",
+      "target_derivative": "identity with respect to the second control",
+      "cost_inverse_calls_per_step": 0,
+      "relation_to_cost_mode": "equal held target implies the same discrete state map; parameterization differs"
+    },
+    "geometry": {
+      "profile": "hepta.hcsn.fixed-H.margin-risk.geometry.v1",
+      "physics": {
+        "mu": -0.5,
+        "diffusion": 0.03125,
+        "discount": 0.5,
+        "reward": 1.0,
+        "delay": 0.1,
+        "upper": 1.75,
+        "reset": 0.2
+      },
+      "cost_box": [
+        0.2,
+        0.8
+      ],
+      "boundary_box": [
+        -0.844183015367999,
+        -0.2793896738555802
+      ],
+      "lower_jacobian": 0.00207024776045239,
+      "spatial_slope_bound": 0.13168714505178147
+    },
+    "clock": "all controls read the macro-step start state; then all cells advance",
+    "state_order": [
+      "x",
+      "v",
+      "actual_boundary"
+    ],
+    "message_order": [
+      "margin",
+      "Risk"
+    ],
+    "observation_order": [
+      "Call",
+      "Risk",
+      "margin",
+      "actual_boundary"
+    ],
+    "trainable": [
+      "U",
+      "V",
+      "bias",
+      "offset"
+    ],
+    "target_transform": "b_lo+(b_hi-b_lo)*stable_sigmoid(V@message+offset)",
+    "cost_semantics": "K_H(target_boundary) is analytic metadata; boundary sigmoid differs from cost sigmoid",
+    "linear_step": {
+      "h": 0.05,
+      "matrix": [
+        [
+          0.9948881052343751,
+          -0.049748551041666665
+        ],
+        [
+          0.004974855104166669,
+          0.9948881052343751
+        ]
+      ],
+      "weight": [
+        [
+          0.1,
+          0.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "q": 0.9950124792031101,
+      "spectral_radius": 0.9950124792031102,
+      "forcing_gain": 0.01577192562212399
+    },
+    "numerical_scope": "real discrete-map derivative, evaluated in binary64; no universal floating-point proof"
+  },
+  "parameter_signature": "4685ed34427048a62a06297ea1d98c06236afa01a2ea856d9c402361749ce63b",
+  "coordinates": 52,
+  "descriptors": [
+    {
+      "kind": "parameter",
+      "key": "U",
+      "layer": 0,
+      "shape": [
+        2,
+        2
+      ],
+      "size": 4
+    },
+    {
+      "kind": "parameter",
+      "key": "U",
+      "layer": 1,
+      "shape": [
+        2,
+        4
+      ],
+      "size": 8
+    },
+    {
+      "kind": "parameter",
+      "key": "V",
+      "layer": 0,
+      "shape": [
+        2,
+        2
+      ],
+      "size": 4
+    },
+    {
+      "kind": "parameter",
+      "key": "V",
+      "layer": 1,
+      "shape": [
+        2,
+        4
+      ],
+      "size": 8
+    },
+    {
+      "kind": "parameter",
+      "key": "bias",
+      "layer": 0,
+      "shape": [
+        2
+      ],
+      "size": 2
+    },
+    {
+      "kind": "parameter",
+      "key": "bias",
+      "layer": 1,
+      "shape": [
+        2
+      ],
+      "size": 2
+    },
+    {
+      "kind": "parameter",
+      "key": "offset",
+      "layer": 0,
+      "shape": [
+        2
+      ],
+      "size": 2
+    },
+    {
+      "kind": "parameter",
+      "key": "offset",
+      "layer": 1,
+      "shape": [
+        2
+      ],
+      "size": 2
+    },
+    {
+      "kind": "input",
+      "layer": null,
+      "shape": [
+        4,
+        2
+      ],
+      "size": 8
+    },
+    {
+      "kind": "initial",
+      "layer": 0,
+      "shape": [
+        2,
+        3
+      ],
+      "size": 6
+    },
+    {
+      "kind": "initial",
+      "layer": 1,
+      "shape": [
+        2,
+        3
+      ],
+      "size": 6
+    }
+  ],
+  "direct_target_oracle": [
+    {
+      "held_cost": 0.2,
+      "target": -0.2793896738555802,
+      "target_cost_metadata": 0.1999999999999999,
+      "bitwise_forward_equal": true,
+      "cost_chain_scaled_error": 0.0,
+      "boundary_chain_scaled_error": 6.308717925669811e-18,
+      "reciprocal_error": 0.0,
+      "direct_step_and_pullback_inverses": 0
+    },
+    {
+      "held_cost": 0.45,
+      "target": -0.5478220938271434,
+      "target_cost_metadata": 0.4499999999999999,
+      "bitwise_forward_equal": true,
+      "cost_chain_scaled_error": 0.0,
+      "boundary_chain_scaled_error": 0.0,
+      "reciprocal_error": 0.0,
+      "direct_step_and_pullback_inverses": 0
+    },
+    {
+      "held_cost": 0.8,
+      "target": -0.844183015367999,
+      "target_cost_metadata": 0.7999999999999999,
+      "bitwise_forward_equal": true,
+      "cost_chain_scaled_error": 0.0,
+      "boundary_chain_scaled_error": 6.171526282425471e-18,
+      "reciprocal_error": 0.0,
+      "direct_step_and_pullback_inverses": 0
+    }
+  ],
+  "direct_target_local_fd_scaled_error": 4.029040533563031e-11,
+  "full_coordinate_fd": {
+    "widths": [
+      2e-06,
+      1e-06
+    ],
+    "maximum_scaled_errors": [
+      2.782421593370069e-10,
+      5.184390025222746e-10
+    ],
+    "includes": "all 32 trainable, 8 input and 12 initial-state coordinates",
+    "objective_evaluations": 208
+  },
+  "causality": {
+    "first_step_top_loss_bottom_parameter_nonzeros": 0,
+    "first_step_top_loss_external_input_nonzeros": 0,
+    "cross_step_bottom_parameter_max": 0.01057035595750748,
+    "first_step_old_lower_state_gradient_max": 0.0190364158879609
+  },
+  "streaming": {
+    "bitwise_outputs_and_states_equal": true,
+    "maximum_composed_gradient_scaled_error": 1.9562484060923816e-17
+  },
+  "inverse_calls": {
+    "fixed_box_constructor": 4,
+    "network_forward": 0,
+    "saved_pullbacks": 0,
+    "direct_step_count": 16,
+    "expected_per_direct_step": 0,
+    "oracle_cost_mode_inversions": 3,
+    "oracle_constructor_inversions": 2
+  },
+  "immutable_trace_arrays": 332,
+  "external_alias_mutation_isolated": true,
+  "configuration_and_parameter_mismatches_rejected": true,
+  "geometry": {
+    "maximum_value_scaled_error": 2.360783851544052e-17,
+    "maximum_shape_derivative_scaled_error": 5.818176868157203e-17
+  },
+  "minimum_stage_join_distance": 0.9189223474333259,
+  "boundary_box_invariant_on_saved_stages": true,
+  "boundedness": {
+    "layers": [
+      {
+        "drive_absolute_bound": [
+          0.8682442583807368,
+          0.9929057216010455
+        ],
+        "weighted_radius": [
+          25.702136976800325,
+          26.09635113768801
+        ],
+        "x_absolute_bound": [
+          81.27729358032332,
+          82.52390821462048
+        ],
+        "v_absolute_bound": [
+          25.702136976800325,
+          26.09635113768801
+        ],
+        "margin_absolute_bound": [
+          82.12147659569132,
+          83.36809122998848
+        ],
+        "risk_absolute_bound": 1.0
+      },
+      {
+        "drive_absolute_bound": [
+          12.6975689064439,
+          23.327257629194897
+        ],
+        "weighted_radius": [
+          63.10974610908731,
+          96.72377334805171
+        ],
+        "x_absolute_bound": [
+          199.5705402596651,
+          305.8674276657336
+        ],
+        "v_absolute_bound": [
+          63.10974610908731,
+          96.72377334805171
+        ],
+        "margin_absolute_bound": [
+          200.4147232750331,
+          306.7116106811016
+        ],
+        "risk_absolute_bound": 1.0
+      }
+    ],
+    "q": 0.9950124792031101,
+    "scope": "fixed finite parameters, bounded inputs, invariant b box and stable linear RK4 part; not gradient or trajectory-difference contraction"
+  },
+  "environment": {
+    "python": "3.14.4",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43"
+  },
+  "qualification_wall_seconds": 1.0050456491298974,
+  "qualification_cpu_seconds": 1.001448715,
+  "fitting_performed": false,
+  "real_data_read": false,
+  "learning_updates": 0,
+  "parameterization_change": "boundary sigmoid is a new parameterization, not the old cost sigmoid with a renamed input",
+  "artifact_sha256": "6b582467d53e5f21bdf73b9badf43a2f258c1b2605506258279d8876a3548a4c",
+  "scope": "Finite synthetic correctness and conditional real-arithmetic boundedness; no training or speed claim."
+}

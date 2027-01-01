@@ -1,0 +1,225 @@
+{
+  "counts": {
+    "Core": 0,
+    "HIA_parse": 0,
+    "HIA_verify": 0,
+    "PMF": 0,
+    "TEST_read": 0,
+    "fit": 0,
+    "gradient": 0,
+    "model": 0,
+    "native": 0,
+    "oracle": 0,
+    "solver": 0,
+    "source_emission": 0,
+    "world": 0
+  },
+  "current_runtime": {
+    "borrowed_core_steps": 10000000,
+    "current_profile_can_complete_full53": false,
+    "full_success_static_minimum_ticks": 13276500,
+    "proposed_research_cap_not_approved": 100000000,
+    "scientific_resource_authorization": null
+  },
+  "directory": "/workspace/scratch/3b67c274e91c/hepta-private-ci/research/wsp_continuation_20261225_3b67/native_lsq159_kernel_reference_v1",
+  "execution_authorized": false,
+  "interfaces": {
+    "expected": "expected(case) -> {'status':u32,'workspace_hex':str,'output_hex':str}",
+    "function": "ldl159_rne",
+    "menu": "grouped_cases() -> {'ldl': cases}",
+    "observation": "observation(case,result) -> full three-buffer length/SHA and returned u32"
+  },
+  "layout": {
+    "D_word_offset": 1378,
+    "D_words": 53,
+    "G_shape": [
+      3,
+      53,
+      53
+    ],
+    "G_word_offset": 0,
+    "L_word_offset": 0,
+    "L_words": 1378,
+    "b_word_offset": 8427,
+    "b_words": 159,
+    "encoding": "binary64 little endian exact words",
+    "input_bytes": 68696,
+    "lambda_word_offset": 8586,
+    "output_bytes": 1272,
+    "output_semantics": "residual_delta_3x53",
+    "staged_word_offset": 1484,
+    "staged_words": 159,
+    "workspace_bytes": 13144,
+    "z_word_offset": 1431,
+    "z_words": 53
+  },
+  "menu": {
+    "generated_at_preparation": 0,
+    "reference_calls_at_preparation": 0,
+    "refusal": 9,
+    "status_counts": {
+      "0": 3,
+      "1": 1,
+      "2": 1,
+      "3": 3,
+      "5": 1,
+      "6": 1,
+      "7": 2
+    },
+    "success": 3,
+    "total": 12
+  },
+  "new_kernel_source_pins": [
+    {
+      "bytes": 18310,
+      "name": "../native_lsq159_kernel_v1/BUILD_LDL159.py",
+      "sha256": "ba385115f51cdedd0b3b96d1aeb6a91b0513bf124a17d38435efbe385472b160"
+    },
+    {
+      "bytes": 50688,
+      "name": "../native_lsq159_kernel_v1/LDL159.hia",
+      "sha256": "394f5f65e8806ab1f6b3f92bb091af2b4b1bc60d881e021645647f21a781987e"
+    }
+  ],
+  "original_design": [
+    {
+      "bytes": 10128,
+      "name": "NATIVE_KERNEL_CONTRACT.zh.md",
+      "path": "/home/qian-qi/hepta-wsp-3b67/native_lsq159_design_v1/NATIVE_KERNEL_CONTRACT.zh.md",
+      "sha256": "eb0df9b2b46e900f814cae1acfe3485ac3c5d7e3ab4c62ae318429bb2b5e4242"
+    },
+    {
+      "bytes": 9272,
+      "name": "LAMBDA_AND_CERTIFICATE.zh.md",
+      "path": "/home/qian-qi/hepta-wsp-3b67/native_lsq159_design_v1/LAMBDA_AND_CERTIFICATE.zh.md",
+      "sha256": "a5ba9fda1f567aadeac04318494acae04b61de2020ece167ea24163ad79a483a"
+    },
+    {
+      "bytes": 8132,
+      "name": "QUALIFICATION_DESIGN.zh.md",
+      "path": "/home/qian-qi/hepta-wsp-3b67/native_lsq159_design_v1/QUALIFICATION_DESIGN.zh.md",
+      "sha256": "11fbceee15ae16cd388600498cb139b064314c1a7c6bcc1d0d33b834ed54d5b3"
+    },
+    {
+      "bytes": 4687,
+      "name": "SOURCE_REVIEW.json",
+      "path": "/home/qian-qi/hepta-wsp-3b67/native_lsq159_design_v1/SOURCE_REVIEW.json",
+      "sha256": "86f2fdadb9b9f0b7624f370fca5f5641f0192df951c5f0328c973a9d02578592"
+    },
+    {
+      "bytes": 6210,
+      "name": "PROTOCOL_DESIGN.json",
+      "path": "/home/qian-qi/hepta-wsp-3b67/native_lsq159_design_v1/PROTOCOL_DESIGN.json",
+      "sha256": "81350aab9b11c961dd71044a38c25742ca785862082a52d1207c40ae1e6ab213"
+    },
+    {
+      "bytes": 7208,
+      "name": "FREEZE.json",
+      "path": "/home/qian-qi/hepta-wsp-3b67/native_lsq159_design_v1/FREEZE.json",
+      "sha256": "7b05d5281745c469a479cafa5f67c7c175c3ad1be3bceed5108952739edaad40"
+    }
+  ],
+  "original_scientific_source_pins": [
+    {
+      "bytes": 6529,
+      "path": "/home/qian-qi/hepta-wsp-3b67/fresh_iid_prepare_v1/new_lsq159_package_v2/candidate/solve.py",
+      "role": "solve",
+      "sha256": "4d1d0fa997eefb35dc4969331c16dd85a145dfae79913c060f872ba64dccaddd"
+    },
+    {
+      "bytes": 12187,
+      "path": "/home/qian-qi/hepta-wsp-3b67/fresh_iid_prepare_v1/new_lsq159_package_v2/candidate/exact.py",
+      "role": "teacher_and_decoder",
+      "sha256": "7cdad79bab7313a0e67743dab3778999d8358587d8a1827896d84f2c534e1707"
+    },
+    {
+      "bytes": 4182,
+      "path": "/home/qian-qi/hepta-wsp-3b67/fresh_iid_prepare_v1/new_lsq159_package_v2/candidate/gram.py",
+      "role": "gram",
+      "sha256": "7b6ac6658e250fc6dd429dfcecddf1e8b9b606413a3b60c2b2ba6ee4861e81a2"
+    },
+    {
+      "bytes": 3809,
+      "path": "/home/qian-qi/hepta-wsp-3b67/fresh_iid_prepare_v1/new_lsq159_package_v2/candidate/fit_worker.py",
+      "role": "fit_worker",
+      "sha256": "38adb47b180801bc84a56e97869a67217d36ce1bf2355588c1715d4e02185941"
+    },
+    {
+      "bytes": 15355,
+      "path": "/home/qian-qi/hepta-wsp-3b67/fresh_iid_prepare_v1/new_lsq159_package_v2/PROTOCOL.json",
+      "role": "study_protocol",
+      "sha256": "a8eaa4b843834bffba62fcb8f339848be4e74a060cbc7483acc39d8b36f6b9bd"
+    },
+    {
+      "bytes": 11486,
+      "path": "/home/qian-qi/hepta-wsp-3b67/fresh_iid_prepare_v1/new_lsq159_package_v2/FREEZE.json",
+      "role": "study_freeze",
+      "sha256": "3835b1e7a6db5f5bef7f60de10248e7ccf1b699a22922791cdda547fa6bb3b50"
+    },
+    {
+      "bytes": 16108,
+      "path": "/home/qian-qi/hepta-wsp-3b67/rn_f64_primitives_v1/BUILD_HIA.py",
+      "role": "rn64_generator",
+      "sha256": "5cc8fa85cc17da8da8d2fc459f600e6376d1df13b970bf063c6d4c8165e251b5"
+    },
+    {
+      "bytes": 25241,
+      "path": "/home/qian-qi/hepta-wsp-3b67/rn_f64_primitives_v1/PRIMITIVES.hia",
+      "role": "rn64_hia",
+      "sha256": "1f860d095d12e050df001ce578345fd3e7c092b59a58dde47a283c4f559831b2"
+    },
+    {
+      "bytes": 6523,
+      "path": "/home/qian-qi/hepta-wsp-3b67/rn_f64_division_v1/BUILD_DIVISION.py",
+      "role": "division_generator",
+      "sha256": "30ac98a8556e854afba928ddc29a1aa057a548a5ee9f3e924c001546779557ba"
+    },
+    {
+      "bytes": 15719,
+      "path": "/home/qian-qi/hepta-wsp-3b67/rn_f64_division_v1/PRIMITIVES_DIVISION.hia",
+      "role": "division_hia",
+      "sha256": "81e610a175d8bd9fbeecc363c460929bd0437c2b45d391a7b9508cb97dac67db"
+    },
+    {
+      "bytes": 5217,
+      "path": "/home/qian-qi/hepta-wsp-3b67/rn_f64_division_v1/reference_prepare_v1/FREEZE.json",
+      "role": "division_reference_freeze",
+      "sha256": "d3b069d4d149f632b5f6562d17c0220fa26898ba17153b15057125627d9b5e13"
+    }
+  ],
+  "preparation_authorization": "Parent authorized source, AST, pure proof and readonly source inspection; no case/reference/solver/Core/native execution.",
+  "qualification_gate": "Root must approve actual kernel, complete runtime source gates, explicit bounded Core budget implementation/profile and final execution protocol. No automatic retry or budget extension.",
+  "remaining_readonly_source_gates": [
+    "full native allocator/snapshot implementation blocks",
+    "complete context budget schema",
+    "full service/opcode identities and selected owner propagation"
+  ],
+  "scalar_path_per_full_menu_per_backend": 895491,
+  "scalar_path_per_full_success": {
+    "add_subtract": 82839,
+    "divide": 4293,
+    "multiply": 157092,
+    "total": 244224
+  },
+  "schema": "hepta.native-lsq159.symbolic-reference-preparation.v1",
+  "snapshots_declared_bytes": 997341,
+  "source_failure": {
+    "metadata_only_key": "wsp25-3b67-ldl159-reference-source-discovery-v1",
+    "observed": "two INTERNAL ERROR replies; no durable job id; dispatch unconfirmed",
+    "record": "source_evidence/REMOTE_READ_FAILURES.json",
+    "scientific_calls": 0
+  },
+  "source_order": "L*D then *L; per-term RN subtraction; z retained; backward writes staged; D positive before store; no bulk clear",
+  "source_package_git_commit_verified": null,
+  "source_package_inherited_sha256": "b704385a7c3808646848a6006db5e82633e319ff12dba7618204a0e1eb236d54",
+  "static_text_comparison": "Six original helper bodies matched modulo local SSA renaming; this is source text only, not HIA verification.",
+  "status": "frozen_preparation_only",
+  "unchanged": [
+    "original RN primitives and results",
+    "direct/Adam scientific study",
+    "TEST confidentiality",
+    "production Runtime",
+    "trading guard",
+    "quality/patch/adoption permissions"
+  ]
+}

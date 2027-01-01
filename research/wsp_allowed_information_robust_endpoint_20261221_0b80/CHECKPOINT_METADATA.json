@@ -1,0 +1,84 @@
+{
+  "top_keys": [
+    "bank_semantics",
+    "confusion",
+    "coordinates",
+    "core",
+    "family",
+    "fit",
+    "head_dimensions",
+    "n_grid",
+    "network",
+    "nominal_raw",
+    "parameter_count",
+    "public_dimensions",
+    "schema",
+    "target"
+  ],
+  "non_arrays": {
+    "bank_semantics": "no-new-observation predictive state probability at next boundary, two boundaries and deadline6; thresholds normalized(-.5,0,.5), strict>; actual scheduled future drives and durations",
+    "family": "renewal",
+    "fit": 53,
+    "n_grid": 31,
+    "parameter_count": 4332,
+    "public_dimensions": 43,
+    "schema": "joint-policy-v1",
+    "target": "sign(X_deadline6)>0, including early submit; learned belief is not privileged posterior"
+  },
+  "dict_keys": {
+    "core": [
+      "generators",
+      "kind",
+      "optimizer_constraint",
+      "physical",
+      "raw",
+      "tables"
+    ],
+    "network": [
+      "b1",
+      "b2",
+      "w1",
+      "w2"
+    ]
+  },
+  "confusion": [
+    [
+      0.9848484848484849,
+      0.015151515151515152
+    ],
+    [
+      0.015151515151515152,
+      0.9848484848484849
+    ]
+  ],
+  "core_other_fields": {
+    "kind": "full_distribution_ctmc",
+    "optimizer_constraint": "smooth bounded physical raw",
+    "physical": {
+      "boundary": 1.0086074998662533,
+      "diffusion": 0.5573992944533059,
+      "drift_bias": 0.0151778367692265,
+      "gain": 0.21248754718169788,
+      "recovery_rate": 0.9769351608211666,
+      "reset_minus": -0.11215254905892282,
+      "reset_plus": 0.13354329502602108,
+      "reset_sd": 0.11265027266467269
+    },
+    "raw": [
+      0.08612820126117447,
+      -0.1567710108521809,
+      0.24063693893313187,
+      0.07603537553720693,
+      0.22436315267385626,
+      -0.18749225813604273,
+      -0.34172085910963956,
+      1.8276525377610944
+    ]
+  },
+  "top_list_lengths": {
+    "confusion": 2,
+    "coordinates": 33,
+    "head_dimensions": 3,
+    "nominal_raw": 8
+  }
+}

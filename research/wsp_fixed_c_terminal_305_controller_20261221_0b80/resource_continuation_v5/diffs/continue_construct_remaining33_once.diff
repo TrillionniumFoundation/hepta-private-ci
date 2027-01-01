@@ -1,0 +1,72 @@
+--- approved_v4/continue_construct_remaining33_once.py
++++ prepared_v5/continue_construct_remaining33_once.py
+@@ -1,4 +1,4 @@
+-"""Sequential official dispatch of reviewed resource successor for unchanged scientific batches c11..c19 after completed c10 receipt admission.
++"""Sequential official dispatch of reviewed resource successor for unchanged scientific batches c17..c19 after exact reuse of272 completed worlds.
+ 
+ No automatic retry, alternate account, source change, or scientific fallback.
+ Any uncertain/nonzero router call stops the sequence for original-ID recovery.
+@@ -11,13 +11,13 @@
+ import sys
+ import time
+ 
+-ROOT = Path('/home/qian-qi/wsp0b80-fixedc305-resource-continuation-v4-20261221')
++ROOT = Path('/home/qian-qi/wsp0b80-fixedc305-resource-continuation-v5-20261221')
+ CLI = '/home/qian-qi/.local/bin/hepta-compute'
+ ACCOUNT = '1fd6411625081413fdab90518e3636ba9e9a830c41208aa895d13a3167f42ca9'
+-PREPARED = 'f6d9028293edc4614a6c644224dfa8de223378ca947fc09e765e70320437a91c'
++PREPARED = 'e196de3c6ae7c4aa579f6716918b684d37a9779b6e5b40ba029d343113971122'
+ ENTRY = 'ba16e0312973729b9922a543e7c0d06a62a296dd08004181c721398a52b09714'
+ EXPORT = '0a7b91580f63f17246211abbf8640c6ed71bf95caf61a0b3e7f1df7ea6255ab4'
+-VERIFY = '9b0cee9062ef1083ce13f23889a5fd850750f443abee47d958d1ac01be95a001'
++VERIFY = 'fe5dfa7c5a0de31a95e84cb4b9f56506a94ff6bd9d7e6ff392c084f58bd82f0b'
+ 
+ 
+ def need(ok, text):
+@@ -119,11 +119,11 @@
+ 
+ def main():
+     os.umask(0o077)
+-    base = ROOT / 'control' / 'remaining129_resource_driver_v4_receipt_amendment_v1'
++    base = ROOT / 'control' / 'remaining33_resource_driver_v5'
+     base.mkdir(mode=0o700)
+-    save(base / 'START.json', dict(schema='fixed-c-sequential-resource-continuation-v4-receipt-amendment-v1', first=11, last=19,
++    save(base / 'START.json', dict(schema='fixed-c-sequential-resource-continuation-v5', first=17, last=19,
+           time=time.time(), pid=os.getpid(), no_retries=True, no_alternate_account=True,
+-          no_independent_law=True, all_first160_original_bytes_must_be_verified=True))
++          no_independent_law=True, all_first272_original_bytes_must_be_verified=True))
+     start, cpu = time.monotonic(), time.process_time()
+     current = None
+     completed = []
+@@ -131,14 +131,14 @@
+         prepared = json.loads(checked(ROOT / 'construct' / 'PREPARED_INDEX.json', PREPARED))
+         checked(ROOT / 'export_formal_receipts_registered_runner_v1.py', EXPORT)
+         checked(ROOT / 'verify_construct_batch.py', VERIFY)
+-        source_manifest = json.loads(checked(ROOT / 'source' / 'SOURCE_MANIFEST_FROZEN.json', '278178c9be286e2d5a56e212e2550aad42a8a404f8e6564f07fb4d008d0a1db8'))
++        source_manifest = json.loads(checked(ROOT / 'source' / 'SOURCE_MANIFEST_FROZEN.json', '37e2ff4ec03d86f81f29230f83af2e8819dc77d73ca5e3add4f9ea1cca76ae78'))
+         for field in source_manifest['files']:
+             raw = checked(ROOT / 'source' / field['name'], field['sha256'])
+             need(len(raw) == field['bytes'], 'complete resource-source identity')
+         sys.dont_write_bytecode = True
+         sys.path.insert(0, str(ROOT / 'source'))
+         import resource_continuation as resource_map
+-        prefix = json.loads(checked(ROOT / 'source' / 'FIRST160_REUSE_MANIFEST.json', '6448d0ee6afaa6224dfe27eda222a3d8e986f95c069f928827e1856e238be4fe'))
++        prefix = json.loads(checked(ROOT / 'source' / 'PREFIX272_REUSE_MANIFEST.json', '488479ff6054be7c2db7ecc233c01d6d7f9a2e331d506b27e614e64a3e436d6b'))
+         for prior in prefix['batches']:
+             checked(Path(prior['verified_path']), prior['verified']['sha256'])
+             item = json.loads(checked(Path(prior['receipt_item_path']), prior['receipt_item']['sha256']))
+@@ -146,11 +146,11 @@
+             batch = prepared['batches'][prior['batch_index']]
+             resource_map.validate_prepared(batch, 'construct')
+             resource_map.validate_reused_receipts(batch, raw)
+-        save(base / 'PREFIX_REUSE_VERIFIED.json', dict(reused_worlds=160, batches=10,
++        save(base / 'PREFIX_REUSE_VERIFIED.json', dict(reused_worlds=272, batches=17,
+              member_and_all_nine_role_bytes_equal=True, new_Actor=0, new_LP=0, new_DP=0))
+-        for index in range(11, 20):
++        for index in range(17, 20):
+             current = index
+-            previous_root = Path('/home/qian-qi/wsp0b80-fixedc305-official-dispatch-v3-20261221') if index == 10 else ROOT
++            previous_root = Path('/home/qian-qi/wsp0b80-fixedc305-resource-continuation-v4-20261221') if index == 17 else ROOT
+             previous = json.loads(checked(previous_root / 'control' / f'construct_{index-1:02d}' / 'VERIFIED.json'))
+             need(previous['batch_index'] == index - 1 and
+                  previous['all_required_original_seal_checks_passed'] is True and

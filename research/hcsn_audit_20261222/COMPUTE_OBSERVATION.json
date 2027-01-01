@@ -1,0 +1,197 @@
+{
+  "schema": "hepta.hcsn.compute-observation.v1",
+  "date": "2026-12-22",
+  "timezone": "America/New_York",
+  "cloud_preference": "Existing HeptaRuntime Colab/Kaggle evaluated first; no ready provider was observed",
+  "cloud_evaluation": {
+    "host_alias": "rog",
+    "runtime_job_id": "1a2a061d700-d253-de56",
+    "exit_code": 0,
+    "candidates": [
+      {
+        "provider": "kaggle",
+        "ready": false,
+        "blockers": [
+          "TRANSPORT_ERROR"
+        ]
+      },
+      {
+        "provider": "kaggle",
+        "ready": false,
+        "blockers": [
+          "TRANSPORT_ERROR"
+        ]
+      },
+      {
+        "provider": "kaggle",
+        "ready": false,
+        "blockers": [
+          "TRANSPORT_ERROR"
+        ]
+      },
+      {
+        "provider": "colab",
+        "ready": false,
+        "blockers": [
+          "BOOTSTRAP_OPERATION_FAILED"
+        ]
+      },
+      {
+        "provider": "colab",
+        "ready": false,
+        "blockers": [
+          "ACCOUNT_OR_REQUEST_BUSY"
+        ]
+      },
+      {
+        "provider": "colab",
+        "ready": false,
+        "blockers": [
+          "BOOTSTRAP_OPERATION_FAILED"
+        ]
+      }
+    ],
+    "allocation_or_training_submitted": false
+  },
+  "source_only_qualification": {
+    "host_alias": "desktop",
+    "job_id": "1a2a073a4a2-d253-e036",
+    "exit_code": 0,
+    "tests_passed": 8,
+    "scientific_training_requested": false,
+    "receipt": "../../tools/hcsn/reflected_normalized_bp_20261222/qualification/EXECUTION.json"
+  },
+  "combined_scientific_request": {
+    "idempotency_key": "hcsn-c0011f66-normalized-build-run-20261222-v1",
+    "host_alias": "desktop",
+    "job_id": null,
+    "observed_response": "MCP request timed out",
+    "state": "unknown",
+    "original_request_replayed": false,
+    "artifact_observation": "Expected source and training output directories were absent when checked; absence is not proof of no dispatch or termination",
+    "recovery": "Synchronous process list timed out; page continuation rejected; asynchronous host-filtered read-only list failed with response budget limit; bounded configured-controller metadata reads found no matching record",
+    "readonly_recovery_operation": "b212f30a94b2d19d2a925a547cd34779f6072c2e6ecb5ad6f8d260a2f84fab0c",
+    "readonly_recovery_result": {
+      "status": "failed",
+      "bytes": 206,
+      "sha256": "441e5ffd124b041cacdbb699b4618854e3ca271ef6efc5de0cb5a81cb81e994e",
+      "error": "Durable job inventory exceeds the 1 MiB response budget; narrow using the configured host filter. No partial inventory returned.",
+      "host_filter_was_supplied": true
+    },
+    "bounded_controller_recovery": {
+      "host_alias": "mac",
+      "job_id": "1a2a087a19b-d253-e1ca",
+      "state": "succeeded",
+      "exit_code": 0,
+      "metadata_prefixes": [
+        "1a2a06",
+        "1a2a07"
+      ],
+      "configured_state_roots": 1,
+      "candidate_records": 760,
+      "records_read": 760,
+      "matching_original_records": 0,
+      "read_errors": 0,
+      "cap_reached": false,
+      "deadline_reached": false,
+      "enumeration_complete": true,
+      "interpretation": "No match in this explicit range; does not establish that the original request never dispatched or has terminated",
+      "scientific_request_replayed": false
+    }
+  },
+  "hia_discovery": {
+    "manifest_refresh_status": "completed",
+    "request_id": "r-f7cbeed001a39fc1e4eb1def8e7cc1133cd85d553bd7d5d10bce92d61d48ea27",
+    "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+    "language_catalogs": [
+      {
+        "id": "hepta.hia.program.v8",
+        "sha256": "1b2680291060df62d51179b38628fbbc9e7a1af30e17990e4e120502af2b5d32"
+      }
+    ],
+    "backend_profiles": [
+      {
+        "id": "hia-backend-v1",
+        "sha256": "8014880ee9d746896b56ca255831d2722a47cc2a93364eb5a5ef70e4bad6c8ee"
+      }
+    ],
+    "manifest": {
+      "id": "a-7f9b7e5f5bb041c2aa4977e6cdc4b8db",
+      "sha256": "d05cf5c78bed8da1cb9486f307097e4a2303780dd76da1c7ee44bafbee08969c",
+      "uri": "hia://artifacts/55e2e5105fec409f842905c2cbf9272e"
+    },
+    "backend_and_core_reads": [
+      {
+        "kind": "backend",
+        "original_job_id": "1a22b752cea-ffbe-636e",
+        "observed_terminal_state": "failed",
+        "exit_code": 127,
+        "reason": "Configured interpreter path did not exist for the retained original job",
+        "scientific_native_execution": false
+      },
+      {
+        "kind": "core",
+        "original_job_id": "1a22b755b72-ffbe-6370",
+        "observed_terminal_state": "failed",
+        "exit_code": 127,
+        "reason": "Configured interpreter path did not exist for the retained original job",
+        "scientific_native_execution": false
+      }
+    ],
+    "runtime_configuration_changed": false,
+    "hcsn_native_kernel_verified": false,
+    "latest_readback": {
+      "receipt": "HIA_READBACK.json",
+      "backend": "HIA_BACKEND_PROFILE.json",
+      "backend_complete": true,
+      "core_coverage": "first 4096-byte page; remainder not read in this refresh",
+      "reads": [
+        {
+          "kind": "backend",
+          "job_id": "1a2a08f21a6-d253-e259",
+          "read_status": "completed",
+          "exit_code": 0
+        },
+        {
+          "kind": "core_first_page",
+          "job_id": "1a2a08f21a6-d253-e25a",
+          "read_status": "completed",
+          "exit_code": 0
+        }
+      ],
+      "numeric_interface_gap": "Observed direct-linux-x86_64.v1 profile declares integer/bool scalar ABI and no f64 arithmetic or exp/expm1/log1p/sqrt interfaces; no HCSN native kernel executed"
+    }
+  },
+  "scope": "Observed discovery, build, request states and separately identified local fixed-feature experiments. No claimed new cloud scientific run, HIA model training, hardware advantage, independent-test superiority or continuous20-hour research completion.",
+  "local_followups": [
+    {
+      "kind": "coupled_fixed_H_equilibrium_qualification",
+      "receipt": "../../tools/hcsn/fixed_upper_cost_20261222/COUPLED_QUALIFICATION.json",
+      "status": "passed",
+      "converged_forwards": 329,
+      "scalar_inverse_calls": 7923,
+      "training": false
+    },
+    {
+      "kind": "frozen_readout_ridge_and_RLS",
+      "receipt": "../../tools/hcsn/frozen_readout_rls_20261222/RESULTS.json",
+      "passed_numerical_checks": true,
+      "fit_rows": 256,
+      "development_rows": 1495,
+      "body_forwards": 0,
+      "body_vjps": 0,
+      "result": "Squared objective decreases; development CE and accuracy worsen"
+    },
+    {
+      "kind": "frozen_readout_cross_entropy_Newton",
+      "receipt": "../../tools/hcsn/frozen_readout_ce_20261222/RESULTS.json",
+      "status": "stationary",
+      "accepted_updates": 4,
+      "fit_rows": 256,
+      "development_rows": 1495,
+      "body_forwards": 0,
+      "body_vjps": 0,
+      "result": "Fit and development CE decrease; development correct count decreases from1135 to1127"
+    }
+  ]
+}

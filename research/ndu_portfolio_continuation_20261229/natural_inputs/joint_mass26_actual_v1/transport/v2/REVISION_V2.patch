@@ -1,0 +1,11 @@
+--- v1/BUILD_RUN.py
++++ v2/BUILD_RUN.py
+@@ -154,7 +154,7 @@
+     support = [{'path': str(ROOT / name), **small_pin(read(ROOT / name))}
+                for name in ('BUILD_RUN.py', 'PROTOCOL_V1_ZH.md', 'INHERITED_FILES_V1.json', 'SOURCE_FREEZE_V1.json')]
+     science_argv = [str(PYTHON), '-I', '-B', str(SOURCE / 'RUN_QUALIFICATION.py'), '--source-root', str(SOURCE),
+-                   '--source-freeze', str(SOURCE / 'SOURCE_FREEZE_V1.json'), '--freeze-sha256', contract['FREEZE_SHA'],
++                   '--source-freeze', str(SOURCE / 'SOURCE_FREEZE_V1.json'), '--source-freeze-sha256', contract['FREEZE_SHA'],
+                    '--output', str(ACTUAL / 'science')]
+     run = {'schema': 'hepta.joint26.local-run.v1', 'status': 'FINAL_AUTHORIZATION_REQUIRED', 'request_id': request,
+         'execution_route': 'local_executor', 'maximum_scientific_executions': 1, 'actions_activation': False,

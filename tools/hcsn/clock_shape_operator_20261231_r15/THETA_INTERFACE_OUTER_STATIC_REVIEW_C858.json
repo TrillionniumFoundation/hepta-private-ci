@@ -1,0 +1,45 @@
+{
+  "schema": "hepta.hcsn.r15.independent-outer-static-review.v1",
+  "reviewer_role": "theta_interface",
+  "source_commit": "c858d3ecbc005acd0300b9b0a279dbf269571ec7",
+  "status": "static_review_passed",
+  "sources": {
+    "run_source_only.py": {
+      "bytes": 16451,
+      "sha256": "7b42d14fe6f346dc6575144912580ffa778d777df52df09d70814fd2e28d86b7",
+      "blob": "87bd4f0635da31c39f642d226bcb9b67b46cc5f1"
+    },
+    "build_source_payload.py": {
+      "bytes": 7444,
+      "sha256": "76f8283ce5686eb64b2b9b371a200baef8319f6846d45466c5d76bf481c2cde1",
+      "blob": "a4157f1dfba8b4aac421054b064ea02d51e9923d"
+    },
+    "SOURCE_ONLY_EXECUTION_PROTOCOL_ZH.md": {
+      "bytes": 4905,
+      "sha256": "5fcc39ab8034ef7a95fe3e57b24828bf759918fc073ca9e2442b6603fead9ac0",
+      "blob": "0c8d6efeef4bd31b660329a8a5e3dd0072f1745a"
+    }
+  },
+  "scope": "Full text review of the three named source/protocol files only",
+  "imports": 0,
+  "runtime_calls": 0,
+  "new_ODE": 0,
+  "findings": [
+    "Plain source-only builder pins the three scientific modules and the supplied frozen supervisor, bounds source size, parses syntax, writes and reads back exact text without scientific imports.",
+    "Exclusive canonical provider work root, backing filesystem rejection, original request and complete source/manifest preflight and postflight are explicit.",
+    "Bootstrap default unblocked SIGALRM70 is retained by supervisor; worker qualifier retains original60 and scientific20. Platform600 and ROG80 are distinct external contracts.",
+    "Parent and one worker have AS128MiB each and same allowed CPU. This is an owned-process sum, not platform aggregate memory.",
+    "Child preexec sets and reads back PDEATHSIG SIGKILL, with parent PID checks on both sides. SIGKILL cannot be caught or blocked.",
+    "Attempt-before-Popen records unknown counts until a returned child. Unknown historical launch is not converted to zero execution or confirmed reaping.",
+    "WNOWAIT holds the unreaped session leader identity through group signals, then wait/reap, then read-only group absence observation. No post-reap group signal is sent.",
+    "Successful adoption requires worker zero exit, reaping, group absence, unchanged sources, original result acceptance and18 qualified saved fields; runtime adoption remains false.",
+    "Archive covers all stored source/log/science/supervisor members under128 entries,1MiB each,8MiB total. R15 registers one ZIP; the16-artifact plan is R14, not R15.",
+    "COLLECTION is deliberately after ZIP. Retain exact final stdout and original COLLECTION identity separately; collector must independently check each ZIP member bytes/SHA. This review does not claim runtime collection or per-member ZIP verification already occurred."
+  ],
+  "blockers_found": [],
+  "limitations": [
+    "No execution or process lifecycle was observed by this static review.",
+    "No additional scientific-source or numerical qualification is claimed.",
+    "Hard termination can only retain already-written prefixes."
+  ]
+}

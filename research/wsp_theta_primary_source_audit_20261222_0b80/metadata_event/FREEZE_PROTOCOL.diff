@@ -1,0 +1,31 @@
+--- PROTOCOL_DRAFT
++++ PROTOCOL_FROZEN
+@@ -8,7 +8,7 @@
+     "six files fsync plus output and parent directories; original durable0 and postflush CPU/wall"
+   ],
+   "event": "wsp0b80-theta-lape-index-membership-v1",
+-  "execution_authorized": false,
++  "execution_authorized": true,
+   "input": {
+     "bytes": 2591,
+     "sha256": "133a20294155d06e028e91b61467cabfb29206b4a3265dea41b0c39001c8fec8"
+@@ -61,6 +61,10 @@
+     "signed_redirect_URLs_omitted": true,
+     "total_prewrite_limit": 131072
+   },
++  "root_review": {
++    "bytes": 1442,
++    "sha256": "788b2c020262706e909cb7158ba1a908ac150633a06c931988a6af8bbc02216e"
++  },
+   "route": {
+     "argv_prefix": [
+       "-I",
+@@ -84,7 +88,7 @@
+     "bytes": 15304,
+     "sha256": "0307886a4bda341fa51786463511d5fbe97ea1a3f59e9bb836b7b0bcff8ac123"
+   },
+-  "status": "DRAFT_NOT_EXECUTED",
++  "status": "FROZEN_APPROVED_ONCE",
+   "zero_scope": {
+     "HF_token_reads": 0,
+     "LAPE_vectors": 0,

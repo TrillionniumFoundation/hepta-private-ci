@@ -1,0 +1,134 @@
+{
+  "schema": "wsp0b80.pocket552.parent-current-tail-replay.protocol.v1",
+  "event_id": "wsp0b80-pocket552-parent-current-tail-replay-v1",
+  "status": "FROZEN_APPROVED_ONCE",
+  "source_sha256": "c9fb10f9a342a180db7eec44ed33903fcda10dc9fbc47aec2cfa1b1c4727c395",
+  "prepare_source_sha256": "a4d918e4db561205b8c46eb398c64080cde0c3193ac39421383d25ea00a44fc3",
+  "input_manifest_sha256": "11558a6c29e0429c913842f45540055f6027aa50508cc4d4cce8f5acbbcf8a21",
+  "purpose": "Compute previously absent parent predictions on the fixed exposed480 and compare parent/current on all saved552 upstream inputs in one new CPU epoch; no fit or new encoder pass.",
+  "execution_location": {
+    "host": "pocket4",
+    "root": "/tmp/wsp0b80-pocket-tail-552-v1",
+    "executable": "/home/alex/.local/share/heptatrader/laya-runtime/venvs/20261021-rocm714-torch213-transformers5202/bin/python",
+    "production_paths": "read-only original source evidence only; computation reads recovered isolated copies"
+  },
+  "arms": [
+    {
+      "name": "parent",
+      "adapter_sha256": "52adec4b889f2898d554877e3534f3121503f88850920868e9adc5b6547a7a73",
+      "candidate_id": "76d6b1bf3d1b00505277c88a6d93159f3f17fe2511a65f21fc99647cf56b8ff6",
+      "PRICE": "original unmerged W1 and W3 with actual four factors",
+      "ACT": "actual frozen base plain Linear; common child-v2 scoring only, not original parent's deployed policy"
+    },
+    {
+      "name": "child",
+      "adapter_sha256": "94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0",
+      "candidate_id": "8fe51f354c8a75001b0948c3588cab7d62dcb54c90f932f32e7bf9eb1505bf5a",
+      "PRICE": "original unmerged W1 and W3",
+      "ACT": "original unmerged MaskedActionLinear with current two factors"
+    }
+  ],
+  "fixed_rows": {
+    "price_train32": 32,
+    "act_protection40": 40,
+    "exposed_price480": 480,
+    "order": "unchanged input manifest order, parent then child on each row",
+    "all_have_7_legal_price_options": true,
+    "new_rows": 0,
+    "heldout": false
+  },
+  "runtime": {
+    "python_version": [
+      3,
+      14,
+      4
+    ],
+    "torch_version": "2.13.0+rocm7.14.0",
+    "numpy_version": "2.4.1",
+    "torch_metadata_sha256": "3d2b1dbd4331e8624a26aac15ac8aa517c407f8b3485d54bada4a1b0aca4f18c",
+    "environment": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1",
+      "CUDA_VISIBLE_DEVICES": "",
+      "HIP_VISIBLE_DEVICES": "",
+      "ROCR_VISIBLE_DEVICES": ""
+    },
+    "device": "cpu",
+    "dtype": "F32 model inputs/operations; original F64 norm and metric arithmetic recorded",
+    "batch_rows": 1,
+    "mode": "eval + no_grad",
+    "affinity": "minimum CPU from allowed affinity, one CPU only",
+    "deterministic_algorithms": true,
+    "model_random_constructor_calls": 0,
+    "original_AST_semantics": true,
+    "full_numeric_images": "SHA all mapped shared images before rows; verify unchanged identities after, add any lazy images with SHA"
+  },
+  "noop_compatibility": {
+    "ulp_scale": 32,
+    "formula": "32*2^-23*max(1,abs(saved F32 component)); empirical gate adopted from existing R7, not a proved roundoff bound",
+    "tensors": [
+      "scorer3_input",
+      "price_logits",
+      "raw_price_probs",
+      "act_input",
+      "act2_input",
+      "action_logits"
+    ],
+    "also_require": [
+      "same PRICE argmax",
+      "same original frozen-v2 research recommendation"
+    ],
+    "failure_handling": "Finish the fixed552 pairs and retain all raw data. Report failed compatibility; no retuned tolerance or numerical rerun."
+  },
+  "metrics": {
+    "primary": [
+      "PRICE correct/count by original 32/40/480 groups",
+      "paired parent-child correctness wins/losses",
+      "raw PRICE argmax changes",
+      "CE from F32 logits using stable F64 scalar arithmetic",
+      "Brier from actual F32 softmax outputs"
+    ],
+    "secondary": [
+      "common frozen v2 gate recommendation and own-answer correctness cost 0/3/0.5",
+      "historical parent72 metadata top1/probability differences as diagnostic only"
+    ],
+    "forbidden_claims": [
+      "new fresh validation",
+      "natural-population ACT calibration",
+      "trading profit or deployment eligibility",
+      "same-capacity optimizer comparison",
+      "historical parent full GPU bitwise replay"
+    ]
+  },
+  "budget": {
+    "tail_forwards": 1104,
+    "encoder_forwards": 0,
+    "optimizer_steps": 0,
+    "new_candidate_parameters": 0,
+    "cpu_quota_percent": 100,
+    "nice": 15,
+    "memory_max_bytes": 2147483648,
+    "wall_seconds": 600,
+    "cpu_seconds": 600,
+    "supervisor_timeout_seconds": 630,
+    "output_bytes": 67108864,
+    "numeric_image_hash_read_cap_bytes": 8589934592,
+    "analytic_W1_dense_MACs": 4558159872,
+    "expected_wall": "1-3 minutes including imports/image identity; hard cap10min. No empirical estimate claimed."
+  },
+  "artifacts": [
+    "all parent/child H,PRICE logits/probs,ACT input/hidden/logits raw F32 streams",
+    "complete per-row quality and NOOP drift diagnostics",
+    "effective-head raw bytes and original norm report",
+    "numeric profiles before/after",
+    "input/source/protocol/outputs manifests",
+    "failed partial streams if an ordinary exception interrupts execution"
+  ],
+  "prior_experiments_not_repeated": "R7 24-slot/14-unique W3 heads, protect40 H equality, direct constrained ridge and PGD/CE tracks are not rerun.",
+  "source_scope": "Common current pinned deployed class and original ACT-tail AST with unchanged captured upstream words. Parent historical model.py SHA differs and Torch2.11 differs: historical full execution identity is not claimed.",
+  "release_requirement": "Root review of this concrete protocol and source before one execution. Updating only status to FROZEN_APPROVED_ONCE after review creates separately pinned final protocol."
+}
+

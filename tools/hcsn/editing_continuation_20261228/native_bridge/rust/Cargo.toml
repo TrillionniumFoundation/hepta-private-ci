@@ -1,0 +1,21 @@
+[package]
+name = "codex-hcsn-event-bridge"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[workspace]
+
+[dependencies]
+codex-hepta-types = { path = "../../../../../codex-rs/hepta-types" }
+codex-hepta-infer-core = { path = "../../../../../codex-rs/hepta-infer-core" }
+codex-hepta-neuron = { path = "../../../../../codex-rs/hepta-neuron" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[lib]
+path = "lib.rs"
+
+[[bin]]
+name = "qualify-event-bridge"
+path = "qualify.rs"

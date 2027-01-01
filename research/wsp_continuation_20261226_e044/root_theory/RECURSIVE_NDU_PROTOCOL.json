@@ -1,0 +1,47 @@
+{
+  "schema": "hepta.recursive-ndu-artificial-qualification-protocol.v1",
+  "source_sha256": "7233dac2fe4906c30c9bead8d60845a1911d4da3e2f7cadc2704d824ef8d936e",
+  "source_bindings": [
+    {
+      "path": "docs/learning/NDU_FBSDE_SPEC.md",
+      "git_blob": "d7ecc62df03eb1cf9456787b5cc7d916c414b258",
+      "commit": "d41e7663870ad0cdebbdacc98a1d11986b31911c"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/RECURSIVE_UTILITY.md",
+      "git_blob": "7d706fac79df55512ce6af6af6012c05e6d99a3b",
+      "commit": "d41e7663870ad0cdebbdacc98a1d11986b31911c"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/recursive.rs",
+      "git_blob": "e471d92e69c160f9f5c82727e1ce6b7a1be0ed2d",
+      "commit": "d41e7663870ad0cdebbdacc98a1d11986b31911c"
+    }
+  ],
+  "cases": {
+    "policy_pairs": "8 policies squared for each of 3 declared monotone profiles",
+    "Q32": "fixed signed word grid and 6 declared discounts; documented NDU-GV-001 golden",
+    "Euler": "fixed two-outcome counterexample and fixed 4-outcome/2-driver affine profiles"
+  },
+  "limits": {
+    "cpu_seconds": [
+      8,
+      9
+    ],
+    "address_space_bytes": 268435456,
+    "file_bytes": 1048576,
+    "wall_alarm_seconds": 15,
+    "outer_wall_seconds": 20,
+    "cpu_affinity_count": 1
+  },
+  "scope": {
+    "artificial_exact_arithmetic": true,
+    "new_model_calls": 0,
+    "new_worlds": 0,
+    "optimizer_calls": 0,
+    "Rust_executions": 0,
+    "native_calls": 0,
+    "production_changes": false
+  },
+  "status": "FROZEN_BEFORE_ONE_QUALIFICATION"
+}

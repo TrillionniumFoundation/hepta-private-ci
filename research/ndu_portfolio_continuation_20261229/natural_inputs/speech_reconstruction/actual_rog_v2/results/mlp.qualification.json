@@ -1,0 +1,98 @@
+{
+  "active_gradient_receipt": {
+    "inactive_with_gradient": [],
+    "missing_or_nonfinite_active": [],
+    "passed": true,
+    "squared_l2_by_group": {
+      "input_encoder": 1.6260325628419704e-06,
+      "output_decoder": 8.306500950858606e-07,
+      "recurrent_or_mlp_body": 4.492688500811077e-07
+    }
+  },
+  "actual_state_detached": false,
+  "actual_state_gradient_squared_l2": [
+    2.676245550871595e-07
+  ],
+  "actual_state_shapes": [
+    [
+      8,
+      34
+    ]
+  ],
+  "checkpoint_sha256": "b5c5d7d95c88c29355cbeaeb3655109b9d58111c399df3cfb2117096b4a3c8fe",
+  "configuration_sha256": "30bee4637c3f3f3ac8b7e7077f9eefa1dd5a865c95589544e44851983ebd57b7",
+  "diagnostics": {
+    "independent_reload_max_abs_error": 0.0,
+    "invalid_padding_output_max_abs_error": 0.0,
+    "invalid_padding_state_max_abs_error": 0.0,
+    "original_padding_input_gradient_max_abs": 0.0,
+    "padding_probe_ignored_samples": 16499,
+    "padding_probe_valid_lengths": [
+      2048,
+      1933,
+      2048,
+      2048,
+      2048,
+      2048,
+      2048,
+      2048
+    ],
+    "state_only_decode_max_abs_error": 0.0,
+    "swap_matches_donor_output_max_abs_error": 0.0,
+    "swapped_state_output_max_abs_change": 0.0739590972661972,
+    "time_reversal_output_max_abs_change": 0.08595074713230133,
+    "time_reversal_state_max_abs_change": 0.12432762235403061,
+    "zero_state_across_input_output_spread": 0.0,
+    "zero_state_output_max_abs_change": 0.18646645545959473
+  },
+  "elapsed_seconds": 0.19281281100120395,
+  "encoded_gradient_squared_l2": 9.89871843614992e-08,
+  "gates": {
+    "active_gradients": true,
+    "actual_input_intervention": true,
+    "finite_actual_path": true,
+    "inactive_parameters_unchanged": true,
+    "independent_reload": true,
+    "nonzero_actual_path_derivatives": true,
+    "padding_independence": true,
+    "selected_checkpoint_trained": true,
+    "state_only_decoder": true,
+    "swap_intervention": true,
+    "zero_intervention": true
+  },
+  "input_gradient_squared_l2": 4.365501686302261e-08,
+  "input_split": "first eight frozen training recordings; no selection",
+  "input_tensor_sha256": "13fbce8b2fed9ab910cd2843a1b6b633f44c9c79b5a841373226c2b7052010b9",
+  "kind": "mlp",
+  "limitations": [
+    "Natural short-waveform functional reconstruction; no intelligibility, speaker-identity or full-utterance quality claim.",
+    "Zero/swap/time-reversal/padding are predeclared diagnostic interventions; not replacement training data."
+  ],
+  "mse": 0.004389347042888403,
+  "passed": true,
+  "reference_sha256": "2df70c21e2b13d19b7166e60cd97b210f98c1bc495b8d0d7e5cdb0fa6264c254",
+  "schema": "hepta.real-speech-state-qualification.v1",
+  "subset_sha256": "a3b4cd020fba3a776e2a5ade622128e0dfabc9312881ffc92e2892cb4418cbf9",
+  "target_detached_for_input_derivative": true,
+  "torch": "2.9.1+cpu",
+  "trained_parameter_changes": {
+    "active_squared_l2_by_group": {
+      "input_encoder": 2.774871056341859,
+      "output_decoder": 117.8452707777276,
+      "recurrent_or_mlp_body": 1.0261956460637522
+    },
+    "all_active_groups_updated": true,
+    "inactive_squared_l2_by_tensor": {},
+    "inactive_unchanged": true
+  },
+  "valid_lengths": [
+    3942,
+    1933,
+    3074,
+    3638,
+    2320,
+    3733,
+    4096,
+    4096
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "schema": "hcsn.reflected-comparison.metadata-lifecycle-final.v1",
+  "supersedes_lifecycle_snapshot": "CLOUD_METADATA_RECEIPT.json",
+  "observed_utc": "2026-12-22T04:21:34.596585+00:00",
+  "request_id": "hcsn-da8d-reflected-metadata-cpu-v1",
+  "router_version": "0.1.9-private-stage-absence-v1+adoption-v1",
+  "state": "RETIRED_REMOTE_ABSENT",
+  "compute_succeeded": true,
+  "original_submission_attempts": 1,
+  "cloud_execution_stopped": true,
+  "artifact": {
+    "name": "CLOUD_METADATA.json",
+    "bytes": 998,
+    "sha256": "62612fd6e4d43533eb79a0a53dd0342dd44fb85844d1902e16b743eb18b8a33d",
+    "retained": true
+  },
+  "original_release_effect": {
+    "at": "2026-12-22T03:21:20.340129+00:00",
+    "error_code": "FIXED_RUNTIME_NOT_FOUND",
+    "status": "unknown"
+  },
+  "reservation_retirement": {
+    "at": "2026-12-22T04:21:34.596559+00:00",
+    "prior_state": "REMOTE_TERMINAL",
+    "remote_mutation_performed": false,
+    "original_request_must_not_be_replayed": true,
+    "evidence": {
+      "method": "colab_account_assignments_and_consumption",
+      "observed_at": "2026-12-22T04:21:31.908076+00:00",
+      "assignment_count": 0,
+      "execution_history": "previously_terminal_outputs_retained"
+    }
+  },
+  "interpretation": "Official same-request inspection independently observed the original remote absent after its required age gate and retired its reservation. This does not retroactively change the unconfirmed release call into a confirmed deletion.",
+  "model_calls_added": 0,
+  "training_updates_added": 0,
+  "account_locks_changed": false
+}

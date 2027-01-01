@@ -1,0 +1,15 @@
+{
+  "host": "rog",
+  "executable": "/usr/bin/python3",
+  "args": [
+    "-B",
+    "-"
+  ],
+  "stdin": "\"\"\"Read back isolated bytes only; no model/graph/Fraction or gzip decoding.\"\"\"\nfrom pathlib import Path\nimport hashlib,json,os,resource,time\nroot=Path('/home/qian-qi/wsp0b80-head147-reward-only-export-preparation-v1')\nresource.setrlimit(resource.RLIMIT_CPU,(10,11));resource.setrlimit(resource.RLIMIT_AS,(256*1024**2,256*1024**2));os.sched_setaffinity(0,{min(os.sched_getaffinity(0))})\ncpu=time.process_time();wall=time.monotonic()\ndef pin(b):return dict(bytes=len(b),sha256=hashlib.sha256(b).hexdigest())\nraw=(root/'allowed_inputs/SELECTED_INPUT_IDENTITIES.json').read_bytes();assert pin(raw)==dict(bytes=486663,sha256='2ffb9104427da7ca2bf4da59dece7db96244609458863a836b361c9db5515e30')\nm=json.loads(raw);prepraw=(root/'OPAQUE_PREPARATION.json').read_bytes();p=json.loads(prepraw);assert p['complete'] and p['manifest']==pin(raw)\nrefs=[x for c in m['cases'] for x in c['roles'].values()]+list(m['common'].values())+list(m['source_refs'].values());expected={x['sha256']:{k:x[k] for k in ('bytes','sha256')} for x in refs}\nfolder=root/'allowed_inputs/objects';assert {x.name for x in folder.iterdir()}==set(expected) and len(expected)==1254\nassert {x.name for x in (root/'allowed_inputs').iterdir()}=={'objects','SELECTED_INPUT_IDENTITIES.json'}\ntotal=0\nfor sha,ident in sorted(expected.items()):\n path=folder/sha;st=path.lstat();assert path.is_file() and not path.is_symlink() and st.st_nlink==1 and st.st_uid==os.getuid() and st.st_mode&0o777==0o600\n b=path.read_bytes();assert pin(b)==ident;total+=len(b)\nassert total==32809778 and len(p['files'])==1254\nassert {x['object']:{k:x[k] for k in ('bytes','sha256')} for x in p['files']}==expected\nout=dict(scope='read-only byte/identity verification of isolated own objects; no inner payload decoding',complete=True,objects=1254,object_bytes=total,manifest=pin(raw),preparation_receipt=pin(prepraw),all_objects_full_sha_match=True,exact_directory_membership=True,private_owned_regular_files=True,new_scientific_execution=0,CPU_seconds=time.process_time()-cpu,wall_seconds=time.monotonic()-wall)\nprint(json.dumps(out,sort_keys=True),flush=True)\n",
+  "cwd": "/home/qian-qi/wsp0b80-head147-reward-only-export-preparation-v1",
+  "idempotency_key": "wsp0b80-reward147-opaque-saved-bytes-readback-v2",
+  "nice": 15,
+  "cpu_quota_percent": 100,
+  "memory_max_bytes": 268435456,
+  "timeout_seconds": 20
+}

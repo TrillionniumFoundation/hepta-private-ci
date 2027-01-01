@@ -1,0 +1,51 @@
+{
+  "actor_execution": "complete pinned predict at every reached state independently in each arm; no cross-arm prediction cache",
+  "analytic_full": "replace both terminal scores at every reached state with 1-2*bank[7] and 2*bank[7]-1",
+  "analytic_terminal": "change only side of parent SUBMIT using bank[7]",
+  "arms": [
+    "E6",
+    "analytic_terminal",
+    "analytic_full",
+    "reversed_terminal"
+  ],
+  "full_actor_call_cap": 40000,
+  "heldout_reads": 0,
+  "law": "saved learned law with exact rational row normalization",
+  "new_worlds": 0,
+  "quality_adoption": false,
+  "reversed_terminal": "less likely bank[7] side at parent SUBMIT states",
+  "schema": "hepta.wsp.belief-train-diagnostic-protocol.v1",
+  "source_pins": {
+    "actor_loader": {
+      "bytes": 5197,
+      "sha256": "cf63b42e25752d5d23bd11b76bb8edae6704aa0999a99d161c05918c04bc35bc"
+    },
+    "archive": {
+      "bytes": 1080062,
+      "sha256": "c8a335587e30959f6bd02e75f6bc98d91c7a28500131e03c27b82fd65fed2c65"
+    },
+    "checkpoint": {
+      "bytes": 172222,
+      "sha256": "da7e77018f55126fe75cb83b1013ac117b444314228438a1e1abde866b620e3d"
+    },
+    "graph_parser": {
+      "bytes": 9924,
+      "sha256": "029b68cf4d50e3ed54f8d3512c74eb23d124eeba90a643e1f8ecc9dbcb2fbde3"
+    },
+    "saved_verifier": {
+      "bytes": 9289,
+      "sha256": "aaa7ab1b03a5df282e1d4f0fc6a491f66ed4478c6658924808873d52a01fd60e"
+    },
+    "script": {
+      "bytes": 11630,
+      "sha256": "f04d93ba567fbb8ea15644fe7a8d2a0449d59495be2222620b152f4d45714bc0"
+    },
+    "shared_loader": {
+      "bytes": 9735,
+      "sha256": "1540ac874ab6f81d1300e6ae6accfd2a8330fad7ea28d8eb77a7cefccd35384b"
+    }
+  },
+  "weight_mutations": 0,
+  "world_source": "pinned old TRAIN only",
+  "worlds": 128
+}

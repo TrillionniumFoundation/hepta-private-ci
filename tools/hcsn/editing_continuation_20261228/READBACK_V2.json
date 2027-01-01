@@ -1,0 +1,10 @@
+{
+  "schema": "hepta.hcsn.edited-session.readback-protocol.v2",
+  "parent_protocol_sha256": "2bc1c82a360877687ec7bc5fb997827f7d3c629cf5518d31c42077361a6ce022",
+  "reason": "Independent review found that v1 reopens verified marker and transition JSON for parsing; concurrent replacement could make parsing consume unverified bytes.",
+  "repair": "Keep v1 source and evidence frozen. A v2 runtime inherits the existing transition code but parses marker and transition directly from the bytes whose SHA-256 was verified. Bind both source versions and this protocol in v2 records.",
+  "qualification": "Repeat the frozen smoke checkpoint/session qualification in fresh processes, and inject two deterministic replacements after the first read: one at ADOPTED.json and one at transition.json. Each replacement supplies a self-consistent alternate marker, transition and modified state with the same declared model/binding/cursor. The original trusted marker digest must not authorize that alternate state.",
+  "required_outcome": "Both replacement attempts reject before returning a resumed session; the existing live session remains unchanged. Record which read triggered replacement and the actual rejection reason. Retain all failed attempts and source snapshots.",
+  "existing_large_model_evidence": "The previous 0.1B v1 numerical result remains a v1 result; it is not relabelled as a v2 run. No new 0.1B neural execution is required for this parser repair.",
+  "remaining_scope": "Single local session, one head transition, trusted expected identities. Preparation/adoption artifacts remain caller-owned and externally immutable during those operations. This repair does not claim a multi-file transactional filesystem, distributed writer fencing or production authorization."
+}

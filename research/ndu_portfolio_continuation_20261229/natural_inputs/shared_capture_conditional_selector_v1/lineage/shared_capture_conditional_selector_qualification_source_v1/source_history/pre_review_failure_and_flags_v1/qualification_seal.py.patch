@@ -1,0 +1,11 @@
+--- before/qualification_seal.py
++++ after/qualification_seal.py
+@@ -43,7 +43,7 @@
+ def seal_choices(output,cases,recovery,source_freeze):
+     output=Path(output);files={}
+     names=("RESULT.json","CASE_GATE.json","UNSUPPORTED.json","EMISSIONS.f32",
+-        "OWNER_FINAL.json","STAGE_COSTS.json")
++        "OWNER_FINAL.json","STAGE_COSTS.json","repeat_paid_plan.json")
+     for item in cases:
+         where=output/item["directory"]
+         for name in names:

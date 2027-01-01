@@ -1,0 +1,187 @@
+{
+  "CPU_seconds": 0.8530174560000001,
+  "all_saved_records_match": true,
+  "current_five_checkpoint_identities": {
+    "b17": {
+      "bytes": 162017,
+      "sha256": "cbf8412a0633853f97f4b7aa284e2afca9f38c79e8f8d6d0a6bd0b4711e6af54"
+    },
+    "ball_adam": {
+      "bytes": 162016,
+      "sha256": "58010714fd40da0b9d78a542a9889cac4ec3c31f95e4900262393cb433208690"
+    },
+    "ball_direct": {
+      "bytes": 162019,
+      "sha256": "00706cd6043c6d7e9fe17fe376d57bd893bd1da06e8d95394e466005b7f8b220"
+    },
+    "e6": {
+      "bytes": 172222,
+      "sha256": "da7e77018f55126fe75cb83b1013ac117b444314228438a1e1abde866b620e3d"
+    },
+    "full_mlp_adam": {
+      "bytes": 162400,
+      "sha256": "34399e4fdb596bb4f3ef0893588e9d19e145ab3a8c8211df561b91b13cd62042"
+    }
+  },
+  "limitations": [
+    "80 old engineering inputs only; not a new full 32768 integrated execution.",
+    "All 16 IID examples have non-SUBMIT parents; the inactive-scope/SUBMIT branch is not observed here.",
+    "Counts are bound to executed sources and saved returns, not hardware instrumentation.",
+    "Memory addresses differ across processes; output equality is checked on these 80 inputs, not assumed from alignment.",
+    "Function, graph and process times are nested. Zero short-function CPU readings do not establish zero work.",
+    "No new quality claim, optimization, training or production adoption."
+  ],
+  "native_records": {
+    "bytes": 13888,
+    "sha256": "580ca2a4b47bb1b0f2d1fdb7bde47bd4170d0e0c0178f392f90f03144d4bb5d4"
+  },
+  "native_return_code_counts": {
+    "1": 38,
+    "10": 42,
+    "4": 139,
+    "5": 29
+  },
+  "new_endpoint_calls": 0,
+  "new_model_calls": 0,
+  "new_native_calls": 0,
+  "new_observations": {
+    "bytes": 29390,
+    "sha256": "776dd17f6ae76841fad34670ae6b2853c7823a7a43a0418709945e4fb2f7d73a"
+  },
+  "new_quality_alpha": 0,
+  "new_worlds": 0,
+  "ok": true,
+  "process_address_residue_differences": [
+    {
+      "array": "w1",
+      "integration_address_mod_64": 32,
+      "previous_address_mod_64": 0,
+      "role": "b17"
+    },
+    {
+      "array": "w2",
+      "integration_address_mod_64": 48,
+      "previous_address_mod_64": 16,
+      "role": "b17"
+    },
+    {
+      "array": "w1",
+      "integration_address_mod_64": 32,
+      "previous_address_mod_64": 0,
+      "role": "ball_adam"
+    },
+    {
+      "array": "b1",
+      "integration_address_mod_64": 32,
+      "previous_address_mod_64": 0,
+      "role": "ball_adam"
+    },
+    {
+      "array": "w2",
+      "integration_address_mod_64": 48,
+      "previous_address_mod_64": 16,
+      "role": "ball_adam"
+    },
+    {
+      "array": "w1",
+      "integration_address_mod_64": 0,
+      "previous_address_mod_64": 32,
+      "role": "ball_direct"
+    },
+    {
+      "array": "b1",
+      "integration_address_mod_64": 48,
+      "previous_address_mod_64": 32,
+      "role": "ball_direct"
+    },
+    {
+      "array": "w2",
+      "integration_address_mod_64": 16,
+      "previous_address_mod_64": 48,
+      "role": "ball_direct"
+    },
+    {
+      "array": "b2",
+      "integration_address_mod_64": 48,
+      "previous_address_mod_64": 16,
+      "role": "ball_direct"
+    },
+    {
+      "array": "w1",
+      "integration_address_mod_64": 0,
+      "previous_address_mod_64": 32,
+      "role": "e6"
+    },
+    {
+      "array": "b1",
+      "integration_address_mod_64": 32,
+      "previous_address_mod_64": 0,
+      "role": "e6"
+    },
+    {
+      "array": "w2",
+      "integration_address_mod_64": 16,
+      "previous_address_mod_64": 48,
+      "role": "e6"
+    },
+    {
+      "array": "b2",
+      "integration_address_mod_64": 32,
+      "previous_address_mod_64": 48,
+      "role": "e6"
+    },
+    {
+      "array": "w1",
+      "integration_address_mod_64": 0,
+      "previous_address_mod_64": 32,
+      "role": "full_mlp_adam"
+    },
+    {
+      "array": "w2",
+      "integration_address_mod_64": 16,
+      "previous_address_mod_64": 48,
+      "role": "full_mlp_adam"
+    }
+  ],
+  "producer_equality_check_sites": 1280,
+  "producer_maximum_RSS_KiB": 57984,
+  "producer_result": {
+    "bytes": 2781,
+    "sha256": "ffc4dfb6c1bf89568107dd6ee025d2c5a268eab98b60437e634109b6a881d79b"
+  },
+  "reconstructed": {
+    "F64_word_pairs": 12400,
+    "gain_pairs": 640,
+    "output_pairs": 248,
+    "parent_SUBMIT": 42,
+    "phase0_records": 80,
+    "phase1_records": 168,
+    "queries": 80,
+    "scope_false": 16,
+    "unique_tail_pairs": 160
+  },
+  "request": {
+    "bytes": 2702,
+    "sha256": "dd0cbae217073ea716f124c32dc2429b98dc7e9b7909249fc5f135a71461e44f"
+  },
+  "review_source": {
+    "bytes": 12318,
+    "sha256": "6ce101f79577478bf87a35810fb297f9c3c73619dd72aff89e0954aa96d9994c"
+  },
+  "saved_model_words_and_nonaddress_descriptors_match_prior_full_shared_replay": true,
+  "schema": "hepta.native-shared-integration-independent-review.v1",
+  "source_bound_components": {
+    "encoder_invocations_source_bound": 122,
+    "full_prediction_outputs": 248,
+    "graph_queries": 80,
+    "native_phase0_calls": 80,
+    "native_phase1_calls": 168,
+    "original_4x48_head_invocations_source_bound": 248,
+    "representation_invocations_source_bound": 80
+  },
+  "unique_gain_values_checked": 640,
+  "unique_tail_values_checked": 160,
+  "wall_seconds": 1.0288527090015123,
+  "whole_child_CPU_seconds": 1.043072,
+  "whole_child_wall_seconds": 1.1064624079990608
+}

@@ -1,0 +1,688 @@
+{
+  "actual_limits": {
+    "AS": [
+      134217728,
+      134217728
+    ],
+    "CPU": [
+      10,
+      15
+    ],
+    "FSIZE": [
+      1048576,
+      1048576
+    ]
+  },
+  "actual_provider_inventory_observations": 0,
+  "actual_source_bound_proofs": {
+    "control": {
+      "binding": {
+        "capture_policy": {
+          "adapter_source_sha256": "88cd82b7cf72fe78644b87246a14e0b123224358f9d6f53a560eb3fef0d9a00c",
+          "schema": "hepta-colab-stage-receipts-v1",
+          "sink_source_sha256": "0d7a935f3ff89a6fdf796e14d2b2225ccca4a421115f283daf455528ed9504c4"
+        },
+        "code_sha256": "90ba71ed29836d6bccb8d4078177f3af9e0158974aa830d42651b2230deb71e8",
+        "identity": {
+          "private_identity_canonical_sha256": "75a47994c34df479f968d8119ec2f77eafdf5c44a33f99bfd11402c6502cf5bf",
+          "redacted": true,
+          "removed_fields": [
+            "endpoint",
+            "job_id",
+            "kernel_id",
+            "session_id"
+          ]
+        },
+        "payload_sha256": "722afa2fc0a5dbbd41277838ea740557ea3e2edf001b97c40f88ad88d2a43e42",
+        "private_contract_sha256": "672b35e1e88506f2250f9c3408349e7ca7e256b44700bb8984cca112c5d432e2",
+        "private_protocol_sha256": "1c300b275fdf0d75d5e25fb012caa829a3979dddd90ba6cee50cc8f4fc5f94c9",
+        "profile_sha256": "77f4be4f0e5aea07fe09528f2b83d140ea778cdb904f1e84433c650f4b759e55",
+        "runner_sha256": "80b94654b31fb659a1468f4ffa634ce31f99f13308275684da6c0ed74fa37171"
+      },
+      "failure": {
+        "error": {
+          "class": "ReadTimeout",
+          "module": "requests.exceptions"
+        }
+      },
+      "failure_phase": "first_archive_put",
+      "initial_refresh_error": {
+        "error": {
+          "class": "ReadTimeout",
+          "module": "requests.exceptions"
+        }
+      },
+      "last_record_sha256": "9b71bd54b80d98c3b4a6d1e544ca134138cfc3b7d2e3977911cf181f5d0caa48",
+      "observation_segments": [
+        {
+          "error": {
+            "error": {
+              "class": "IntegrityError",
+              "module": "__main__"
+            }
+          },
+          "kind": "closed_open_failure",
+          "records": 2
+        },
+        {
+          "error": {
+            "error": {
+              "class": "IntegrityError",
+              "module": "__main__"
+            }
+          },
+          "kind": "closed_open_failure",
+          "records": 2
+        },
+        {
+          "kind": "closed_status_observation",
+          "records": 4
+        },
+        {
+          "error": {
+            "error": {
+              "class": "FileNotFoundError",
+              "module": "builtins"
+            }
+          },
+          "kind": "closed_refresh_error",
+          "records": 5
+        }
+      ],
+      "partial_upload_absence_inferred": false,
+      "phase_bytes": 51699,
+      "phase_records": 37,
+      "phase_sha256": "e45cbfbf615900d2f039465c0d79d53fe2a8805e8eb8348a8b7861fc644d0f2a",
+      "prefix_records": 24,
+      "schema": "hepta-colab-source-bound-pre-science-failure-v2",
+      "scientific_wrapper_not_reached_by_original_invocation": true,
+      "source_abi": "private-cpu600-chunk256-first-put-closed-observation-v2",
+      "source_abi_sha256": "c6bd82a5e5eb0e9ff4f35ffa83a11965c6d24106183127395dad6e7eea3911e8",
+      "tail_language": "closed-status-observation-2-or-4-or-5-v2"
+    },
+    "router": {
+      "binding": {
+        "capture_policy": {
+          "adapter_source_sha256": "88cd82b7cf72fe78644b87246a14e0b123224358f9d6f53a560eb3fef0d9a00c",
+          "schema": "hepta-colab-stage-receipts-v1",
+          "sink_source_sha256": "0d7a935f3ff89a6fdf796e14d2b2225ccca4a421115f283daf455528ed9504c4"
+        },
+        "code_sha256": "90ba71ed29836d6bccb8d4078177f3af9e0158974aa830d42651b2230deb71e8",
+        "identity": {
+          "private_identity_canonical_sha256": "75a47994c34df479f968d8119ec2f77eafdf5c44a33f99bfd11402c6502cf5bf",
+          "redacted": true,
+          "removed_fields": [
+            "endpoint",
+            "job_id",
+            "kernel_id",
+            "session_id"
+          ]
+        },
+        "payload_sha256": "722afa2fc0a5dbbd41277838ea740557ea3e2edf001b97c40f88ad88d2a43e42",
+        "private_contract_sha256": "672b35e1e88506f2250f9c3408349e7ca7e256b44700bb8984cca112c5d432e2",
+        "private_protocol_sha256": "1c300b275fdf0d75d5e25fb012caa829a3979dddd90ba6cee50cc8f4fc5f94c9",
+        "profile_sha256": "77f4be4f0e5aea07fe09528f2b83d140ea778cdb904f1e84433c650f4b759e55",
+        "runner_sha256": "80b94654b31fb659a1468f4ffa634ce31f99f13308275684da6c0ed74fa37171"
+      },
+      "failure": {
+        "error": {
+          "class": "ReadTimeout",
+          "module": "requests.exceptions"
+        }
+      },
+      "failure_phase": "first_archive_put",
+      "initial_refresh_error": {
+        "error": {
+          "class": "ReadTimeout",
+          "module": "requests.exceptions"
+        }
+      },
+      "last_record_sha256": "9b71bd54b80d98c3b4a6d1e544ca134138cfc3b7d2e3977911cf181f5d0caa48",
+      "observation_segments": [
+        {
+          "error": {
+            "error": {
+              "class": "IntegrityError",
+              "module": "__main__"
+            }
+          },
+          "kind": "closed_open_failure",
+          "records": 2
+        },
+        {
+          "error": {
+            "error": {
+              "class": "IntegrityError",
+              "module": "__main__"
+            }
+          },
+          "kind": "closed_open_failure",
+          "records": 2
+        },
+        {
+          "kind": "closed_status_observation",
+          "records": 4
+        },
+        {
+          "error": {
+            "error": {
+              "class": "FileNotFoundError",
+              "module": "builtins"
+            }
+          },
+          "kind": "closed_refresh_error",
+          "records": 5
+        }
+      ],
+      "partial_upload_absence_inferred": false,
+      "phase_bytes": 51699,
+      "phase_records": 37,
+      "phase_sha256": "e45cbfbf615900d2f039465c0d79d53fe2a8805e8eb8348a8b7861fc644d0f2a",
+      "prefix_records": 24,
+      "schema": "hepta-colab-source-bound-pre-science-failure-v2",
+      "scientific_wrapper_not_reached_by_original_invocation": true,
+      "source_abi": "private-cpu600-chunk256-first-put-closed-observation-v2",
+      "source_abi_sha256": "c6bd82a5e5eb0e9ff4f35ffa83a11965c6d24106183127395dad6e7eea3911e8",
+      "tail_language": "closed-status-observation-2-or-4-or-5-v2"
+    }
+  },
+  "affinity": [
+    0
+  ],
+  "after": [
+    {
+      "bytes": 66542,
+      "path": "original/control/manage_colab.py",
+      "sha256": "1d7154e7efc6c751945e911ec458d2b972b4291be9280e489b278fe9696a3ae1"
+    },
+    {
+      "bytes": 9616,
+      "path": "original/control/stage_absence_contract.py",
+      "sha256": "fab7630b6d324d8493488a43250d5152d5bba3b8fdcaccc46b1a0f74923704aa"
+    },
+    {
+      "bytes": 5690,
+      "path": "original/control/stage_absence_control.py",
+      "sha256": "ac1c18256cd09408003351b3b89874d26b1f9b708f3634c58275c87de62ca70f"
+    },
+    {
+      "bytes": 12265,
+      "path": "original/control/stage_continuation.py",
+      "sha256": "a0b1fcc278296b05a7ae1ec508b3109e9973ae27292107adee9d9efa79540084"
+    },
+    {
+      "bytes": 4121,
+      "path": "original/control/stage_control.py",
+      "sha256": "8b200043d98b94beb6465bec4b1c4ac10bc1384c47746ece100766c775a5d955"
+    },
+    {
+      "bytes": 9148,
+      "path": "original/control/stage_failure_evidence.py",
+      "sha256": "93ebbb4d7290206e3f3ea7aa813af1c6f2a93e63882a2550e0b5cc52b22379df"
+    },
+    {
+      "bytes": 10001,
+      "path": "original/control/stage_observation.py",
+      "sha256": "80b74b7220da7dd75a63f033fd695d2eab8bd32787c40f516c009ca69cb44825"
+    },
+    {
+      "bytes": 10465,
+      "path": "original/control/stage_registered_runner.py",
+      "sha256": "4d4a488992efe7c00b37d9471d96525452e6afe0a6633d90e11b74bf0d418cc0"
+    },
+    {
+      "bytes": 9616,
+      "path": "original/router/stage_absence_contract.py",
+      "sha256": "fab7630b6d324d8493488a43250d5152d5bba3b8fdcaccc46b1a0f74923704aa"
+    },
+    {
+      "bytes": 14576,
+      "path": "original/router/stage_absence_router.py",
+      "sha256": "2a71f3ffabdffd7d17afb20564b37cd66528cec01e9564380d6fba54ec3c38d7"
+    },
+    {
+      "bytes": 8558,
+      "path": "original/router/stage_failure_evidence.py",
+      "sha256": "93e54c2b8734cf6be0439e2a3dae07b925958ec6913113aaa0fdb4a99362249d"
+    },
+    {
+      "bytes": 16064,
+      "path": "original/runtime/colab_private_cpu600.py",
+      "sha256": "1c300b275fdf0d75d5e25fb012caa829a3979dddd90ba6cee50cc8f4fc5f94c9"
+    },
+    {
+      "bytes": 15695,
+      "path": "original/runtime/colab_private_protocol.py",
+      "sha256": "c0b0e80b5441697b507425872ba8c7ca3fc1e0751b1f682f13ffc44458a38aae"
+    },
+    {
+      "bytes": 65895,
+      "path": "original/runtime/hepta_colab.py",
+      "sha256": "88cd82b7cf72fe78644b87246a14e0b123224358f9d6f53a560eb3fef0d9a00c"
+    },
+    {
+      "bytes": 131364,
+      "path": "original/runtime/hepta_compute_base.py",
+      "sha256": "930cb45c210cf6c2e88babb6805861bb0cd70a56600d1f611192004c7a6697a0"
+    },
+    {
+      "bytes": 31582,
+      "path": "original/runtime/release_dispatcher.py",
+      "sha256": "17b14ce00e6ce19f11580467662c0ab884849273377e3c9ed84a94cd8e66b264"
+    },
+    {
+      "bytes": 42920,
+      "path": "original/runtime/remote_runner.py",
+      "sha256": "80b94654b31fb659a1468f4ffa634ce31f99f13308275684da6c0ed74fa37171"
+    },
+    {
+      "bytes": 14926,
+      "path": "original/runtime/resource_profiles.py",
+      "sha256": "c1ce19614cdf869abb19f77b4bede6c49fb6dffc5a859eb44a6a960065fe97fa"
+    },
+    {
+      "bytes": 14626,
+      "path": "original/runtime/stage_phase_receipts.py",
+      "sha256": "0d7a935f3ff89a6fdf796e14d2b2225ccca4a421115f283daf455528ed9504c4"
+    },
+    {
+      "bytes": 7798,
+      "path": "original/runtime/stage_upload_diagnostics.py",
+      "sha256": "16a44081f282c8ce38eb0a68d7c1c86cc850fea8aab1a668954b4eab5ac4edb5"
+    },
+    {
+      "bytes": 9777,
+      "path": "candidate/control/stage_absence_contract.py",
+      "sha256": "727579ad4ec3bf9ee62c60c0ae2a59842c910d299e8a60e878ee801e471cd969"
+    },
+    {
+      "bytes": 5901,
+      "path": "candidate/control/stage_absence_control.py",
+      "sha256": "b38163de6c66223182ab33e0677d70270d6e81dc4acbd9af9cd76e5694ce4939"
+    },
+    {
+      "bytes": 14610,
+      "path": "candidate/control/stage_cpu600_failure_v2.py",
+      "sha256": "783c6b57f39f948deb53e13547057d3d2f227853e6a4abc00785d702d006f5bc"
+    },
+    {
+      "bytes": 9721,
+      "path": "candidate/control/stage_failure_evidence.py",
+      "sha256": "47e7d433deb9296aedc9768a76eb6918d0e15c294041a8e2de116b39df6b42c9"
+    },
+    {
+      "bytes": 9777,
+      "path": "candidate/router/stage_absence_contract.py",
+      "sha256": "727579ad4ec3bf9ee62c60c0ae2a59842c910d299e8a60e878ee801e471cd969"
+    },
+    {
+      "bytes": 16056,
+      "path": "candidate/router/stage_absence_router.py",
+      "sha256": "cff42d3a94876c737c5eaf2b719ab617ec9668a51151afb0bcaac94757aeff93"
+    },
+    {
+      "bytes": 14610,
+      "path": "candidate/router/stage_cpu600_failure_v2.py",
+      "sha256": "783c6b57f39f948deb53e13547057d3d2f227853e6a4abc00785d702d006f5bc"
+    },
+    {
+      "bytes": 9131,
+      "path": "candidate/router/stage_failure_evidence.py",
+      "sha256": "0fab8382d68a67b376750e1b2d144ceaa2e532bcb00775b84e0b3179b315a8cb"
+    },
+    {
+      "bytes": 14610,
+      "path": "candidate/shared/stage_cpu600_failure_v2.py",
+      "sha256": "783c6b57f39f948deb53e13547057d3d2f227853e6a4abc00785d702d006f5bc"
+    },
+    {
+      "bytes": 28192,
+      "path": "fixtures/private/COLAB_EVENT_SCAN.py",
+      "sha256": "90ba71ed29836d6bccb8d4078177f3af9e0158974aa830d42651b2230deb71e8"
+    },
+    {
+      "bytes": 5830,
+      "path": "fixtures/private/EVENT_LEDGER_RESULT.private.json",
+      "sha256": "64cc3df904e96a944209026ec0a5c569d33eeebe824bf62cb06f42537b312627"
+    },
+    {
+      "bytes": 14465,
+      "path": "fixtures/private/EXECUTE.stdout",
+      "sha256": "33758e2c50034af6a1c3cbe194f14740032358267978e53172edf3c62ab9bf68"
+    },
+    {
+      "bytes": 734,
+      "path": "fixtures/private/EXECUTE_STATUS_4.raw.json",
+      "sha256": "975ba942e76b9b93e24dd42779ba7564fd1d91b97a5f71a284d87ad2b1d36ddd"
+    },
+    {
+      "bytes": 14702,
+      "path": "fixtures/private/INSPECT_RECONCILE_V3.stdout",
+      "sha256": "db3003f31fdd4942108de03a0221510eb81f385cd7a11c8585d246a6bef6ec7a"
+    },
+    {
+      "bytes": 8582,
+      "path": "fixtures/private/ORIGINAL_STAGE_CHAIN_READONLY_CHECK.json",
+      "sha256": "409cee18fb10c5841590fc136995cdbbe283af9ee4ae081c39399cdc5e18efa1"
+    },
+    {
+      "bytes": 51699,
+      "path": "fixtures/private/ORIGINAL_STAGE_JOURNAL.jsonl",
+      "sha256": "e45cbfbf615900d2f039465c0d79d53fe2a8805e8eb8348a8b7861fc644d0f2a"
+    },
+    {
+      "bytes": 22952,
+      "path": "tests/test_stage_cpu600_retirement_v2.py",
+      "sha256": "f82a8c024435a9a5c0f027fb916ef2f7d42cd1f22c7d269cb95069fb206e8f2e"
+    },
+    {
+      "bytes": 4905,
+      "path": "RUN_OFFLINE.py",
+      "sha256": "7ef966e2e65ce3371db61bc88fa0298b7a1c04d9592a47ece3b79f8effcd4dd6"
+    }
+  ],
+  "approval_sha256": "24d0b3eccf132c9687df9bbae1fb6e6d4e04c1206a7f26baeb86713b87107084",
+  "before": [
+    {
+      "bytes": 66542,
+      "path": "original/control/manage_colab.py",
+      "sha256": "1d7154e7efc6c751945e911ec458d2b972b4291be9280e489b278fe9696a3ae1"
+    },
+    {
+      "bytes": 9616,
+      "path": "original/control/stage_absence_contract.py",
+      "sha256": "fab7630b6d324d8493488a43250d5152d5bba3b8fdcaccc46b1a0f74923704aa"
+    },
+    {
+      "bytes": 5690,
+      "path": "original/control/stage_absence_control.py",
+      "sha256": "ac1c18256cd09408003351b3b89874d26b1f9b708f3634c58275c87de62ca70f"
+    },
+    {
+      "bytes": 12265,
+      "path": "original/control/stage_continuation.py",
+      "sha256": "a0b1fcc278296b05a7ae1ec508b3109e9973ae27292107adee9d9efa79540084"
+    },
+    {
+      "bytes": 4121,
+      "path": "original/control/stage_control.py",
+      "sha256": "8b200043d98b94beb6465bec4b1c4ac10bc1384c47746ece100766c775a5d955"
+    },
+    {
+      "bytes": 9148,
+      "path": "original/control/stage_failure_evidence.py",
+      "sha256": "93ebbb4d7290206e3f3ea7aa813af1c6f2a93e63882a2550e0b5cc52b22379df"
+    },
+    {
+      "bytes": 10001,
+      "path": "original/control/stage_observation.py",
+      "sha256": "80b74b7220da7dd75a63f033fd695d2eab8bd32787c40f516c009ca69cb44825"
+    },
+    {
+      "bytes": 10465,
+      "path": "original/control/stage_registered_runner.py",
+      "sha256": "4d4a488992efe7c00b37d9471d96525452e6afe0a6633d90e11b74bf0d418cc0"
+    },
+    {
+      "bytes": 9616,
+      "path": "original/router/stage_absence_contract.py",
+      "sha256": "fab7630b6d324d8493488a43250d5152d5bba3b8fdcaccc46b1a0f74923704aa"
+    },
+    {
+      "bytes": 14576,
+      "path": "original/router/stage_absence_router.py",
+      "sha256": "2a71f3ffabdffd7d17afb20564b37cd66528cec01e9564380d6fba54ec3c38d7"
+    },
+    {
+      "bytes": 8558,
+      "path": "original/router/stage_failure_evidence.py",
+      "sha256": "93e54c2b8734cf6be0439e2a3dae07b925958ec6913113aaa0fdb4a99362249d"
+    },
+    {
+      "bytes": 16064,
+      "path": "original/runtime/colab_private_cpu600.py",
+      "sha256": "1c300b275fdf0d75d5e25fb012caa829a3979dddd90ba6cee50cc8f4fc5f94c9"
+    },
+    {
+      "bytes": 15695,
+      "path": "original/runtime/colab_private_protocol.py",
+      "sha256": "c0b0e80b5441697b507425872ba8c7ca3fc1e0751b1f682f13ffc44458a38aae"
+    },
+    {
+      "bytes": 65895,
+      "path": "original/runtime/hepta_colab.py",
+      "sha256": "88cd82b7cf72fe78644b87246a14e0b123224358f9d6f53a560eb3fef0d9a00c"
+    },
+    {
+      "bytes": 131364,
+      "path": "original/runtime/hepta_compute_base.py",
+      "sha256": "930cb45c210cf6c2e88babb6805861bb0cd70a56600d1f611192004c7a6697a0"
+    },
+    {
+      "bytes": 31582,
+      "path": "original/runtime/release_dispatcher.py",
+      "sha256": "17b14ce00e6ce19f11580467662c0ab884849273377e3c9ed84a94cd8e66b264"
+    },
+    {
+      "bytes": 42920,
+      "path": "original/runtime/remote_runner.py",
+      "sha256": "80b94654b31fb659a1468f4ffa634ce31f99f13308275684da6c0ed74fa37171"
+    },
+    {
+      "bytes": 14926,
+      "path": "original/runtime/resource_profiles.py",
+      "sha256": "c1ce19614cdf869abb19f77b4bede6c49fb6dffc5a859eb44a6a960065fe97fa"
+    },
+    {
+      "bytes": 14626,
+      "path": "original/runtime/stage_phase_receipts.py",
+      "sha256": "0d7a935f3ff89a6fdf796e14d2b2225ccca4a421115f283daf455528ed9504c4"
+    },
+    {
+      "bytes": 7798,
+      "path": "original/runtime/stage_upload_diagnostics.py",
+      "sha256": "16a44081f282c8ce38eb0a68d7c1c86cc850fea8aab1a668954b4eab5ac4edb5"
+    },
+    {
+      "bytes": 9777,
+      "path": "candidate/control/stage_absence_contract.py",
+      "sha256": "727579ad4ec3bf9ee62c60c0ae2a59842c910d299e8a60e878ee801e471cd969"
+    },
+    {
+      "bytes": 5901,
+      "path": "candidate/control/stage_absence_control.py",
+      "sha256": "b38163de6c66223182ab33e0677d70270d6e81dc4acbd9af9cd76e5694ce4939"
+    },
+    {
+      "bytes": 14610,
+      "path": "candidate/control/stage_cpu600_failure_v2.py",
+      "sha256": "783c6b57f39f948deb53e13547057d3d2f227853e6a4abc00785d702d006f5bc"
+    },
+    {
+      "bytes": 9721,
+      "path": "candidate/control/stage_failure_evidence.py",
+      "sha256": "47e7d433deb9296aedc9768a76eb6918d0e15c294041a8e2de116b39df6b42c9"
+    },
+    {
+      "bytes": 9777,
+      "path": "candidate/router/stage_absence_contract.py",
+      "sha256": "727579ad4ec3bf9ee62c60c0ae2a59842c910d299e8a60e878ee801e471cd969"
+    },
+    {
+      "bytes": 16056,
+      "path": "candidate/router/stage_absence_router.py",
+      "sha256": "cff42d3a94876c737c5eaf2b719ab617ec9668a51151afb0bcaac94757aeff93"
+    },
+    {
+      "bytes": 14610,
+      "path": "candidate/router/stage_cpu600_failure_v2.py",
+      "sha256": "783c6b57f39f948deb53e13547057d3d2f227853e6a4abc00785d702d006f5bc"
+    },
+    {
+      "bytes": 9131,
+      "path": "candidate/router/stage_failure_evidence.py",
+      "sha256": "0fab8382d68a67b376750e1b2d144ceaa2e532bcb00775b84e0b3179b315a8cb"
+    },
+    {
+      "bytes": 14610,
+      "path": "candidate/shared/stage_cpu600_failure_v2.py",
+      "sha256": "783c6b57f39f948deb53e13547057d3d2f227853e6a4abc00785d702d006f5bc"
+    },
+    {
+      "bytes": 28192,
+      "path": "fixtures/private/COLAB_EVENT_SCAN.py",
+      "sha256": "90ba71ed29836d6bccb8d4078177f3af9e0158974aa830d42651b2230deb71e8"
+    },
+    {
+      "bytes": 5830,
+      "path": "fixtures/private/EVENT_LEDGER_RESULT.private.json",
+      "sha256": "64cc3df904e96a944209026ec0a5c569d33eeebe824bf62cb06f42537b312627"
+    },
+    {
+      "bytes": 14465,
+      "path": "fixtures/private/EXECUTE.stdout",
+      "sha256": "33758e2c50034af6a1c3cbe194f14740032358267978e53172edf3c62ab9bf68"
+    },
+    {
+      "bytes": 734,
+      "path": "fixtures/private/EXECUTE_STATUS_4.raw.json",
+      "sha256": "975ba942e76b9b93e24dd42779ba7564fd1d91b97a5f71a284d87ad2b1d36ddd"
+    },
+    {
+      "bytes": 14702,
+      "path": "fixtures/private/INSPECT_RECONCILE_V3.stdout",
+      "sha256": "db3003f31fdd4942108de03a0221510eb81f385cd7a11c8585d246a6bef6ec7a"
+    },
+    {
+      "bytes": 8582,
+      "path": "fixtures/private/ORIGINAL_STAGE_CHAIN_READONLY_CHECK.json",
+      "sha256": "409cee18fb10c5841590fc136995cdbbe283af9ee4ae081c39399cdc5e18efa1"
+    },
+    {
+      "bytes": 51699,
+      "path": "fixtures/private/ORIGINAL_STAGE_JOURNAL.jsonl",
+      "sha256": "e45cbfbf615900d2f039465c0d79d53fe2a8805e8eb8348a8b7861fc644d0f2a"
+    },
+    {
+      "bytes": 22952,
+      "path": "tests/test_stage_cpu600_retirement_v2.py",
+      "sha256": "f82a8c024435a9a5c0f027fb916ef2f7d42cd1f22c7d269cb95069fb206e8f2e"
+    },
+    {
+      "bytes": 4905,
+      "path": "RUN_OFFLINE.py",
+      "sha256": "7ef966e2e65ce3371db61bc88fa0298b7a1c04d9592a47ece3b79f8effcd4dd6"
+    }
+  ],
+  "check_count": 91,
+  "checks": [
+    "actual37_control",
+    "legacy_rejects600_control",
+    "actual37_router",
+    "legacy_rejects600_router",
+    "trusted_original_control_terminal_not_science",
+    "legacy60_control_private-inputs-phase-chunks-v1_prefix",
+    "legacy60_control_private-inputs-phase-chunks-v1_normal",
+    "legacy60_control_private-inputs-phase-chunks-v1_failed_open",
+    "legacy60_control_public-ml-workfiles-v1_prefix",
+    "legacy60_control_public-ml-workfiles-v1_normal",
+    "legacy60_control_public-ml-workfiles-v1_failed_open",
+    "legacy60_control_private-upload-diagnostics-v1_prefix",
+    "legacy60_control_private-upload-diagnostics-v1_normal",
+    "legacy60_control_private-upload-diagnostics-v1_failed_open",
+    "legacy60_control_private-upload-chunk256-a467-v1_prefix",
+    "legacy60_control_private-upload-chunk256-a467-v1_normal",
+    "legacy60_control_private-upload-chunk256-a467-v1_failed_open",
+    "legacy60_router_private-inputs-phase-chunks-v1_prefix",
+    "legacy60_router_private-inputs-phase-chunks-v1_normal",
+    "legacy60_router_private-inputs-phase-chunks-v1_failed_open",
+    "legacy60_router_public-ml-workfiles-v1_prefix",
+    "legacy60_router_public-ml-workfiles-v1_normal",
+    "legacy60_router_public-ml-workfiles-v1_failed_open",
+    "legacy60_router_private-upload-diagnostics-v1_prefix",
+    "legacy60_router_private-upload-diagnostics-v1_normal",
+    "legacy60_router_private-upload-diagnostics-v1_failed_open",
+    "reject_adapter",
+    "reject_sink",
+    "reject_runner",
+    "reject_protocol",
+    "reject_schema",
+    "reject_cpu_limit",
+    "reject_wall",
+    "reject_wall_bool",
+    "reject_attempt2",
+    "reject_attempt_bool",
+    "reject_cancel",
+    "reject_state_running",
+    "reject_receipt_present",
+    "reject_manifest_present",
+    "reject_file_total",
+    "reject_archive_unbounded",
+    "reject_truncated_newline",
+    "reject_hash_tamper",
+    "reject_missing_whole_log",
+    "phase_missing_prepare_pair",
+    "phase_reordered_verified_pairs",
+    "phase_science_after_failure",
+    "phase_unknown_closed_tail",
+    "phase_open_enter",
+    "phase_disconnect_open",
+    "phase_unexpected_open_exception",
+    "phase_unexpected_refresh_exception",
+    "phase_duplicate_observed_error",
+    "phase_nested_mismatch",
+    "phase_unreviewed_put_exception",
+    "phase_put_return_not_failure",
+    "phase_repeated_original_dispatch_prefix",
+    "synthetic_closed_prefix24",
+    "router_actual600_contract_and_source",
+    "router_reject_timeout",
+    "router_reject_profile_name",
+    "router_reject_resource_field",
+    "router_reject_profile_bound",
+    "router_reject_wrong_job",
+    "router_reject_already_stopped",
+    "router_reject_run_effect_confirmed",
+    "router_reject_output_present",
+    "summary_reject_schema",
+    "summary_reject_abi",
+    "summary_reject_count_even_guess",
+    "summary_reject_count_bool",
+    "summary_reject_tail_name",
+    "summary_reject_partial_claim",
+    "summary_reject_scope_runner",
+    "cpu600_profile_exact",
+    "profile_reject_none",
+    "profile_reject_old",
+    "profile_reject_wrong_limits",
+    "legacy_profile_none",
+    "legacy_profile_reject600",
+    "continuation_source_table_unchanged",
+    "synthetic_manager_v2_receipt_shape",
+    "receipt_reject_wrong_envelope",
+    "receipt_reject_remote_not_absent",
+    "receipt_reject_one_observation",
+    "receipt_reject_unordered",
+    "receipt_reject_stale",
+    "receipt_reject_worker_unresolved",
+    "receipt_reject_scientific_claim",
+    "receipt_reject_new_authority"
+  ],
+  "cloud_calls": 0,
+  "cpu_seconds": 0.8140131340000001,
+  "errors": [],
+  "failures": [],
+  "ledger_writes": 0,
+  "original_event_state": "UNKNOWN_UNCHANGED",
+  "peak_rss_kib": 30972,
+  "production_source_writes": 0,
+  "protocol_sha256": "1659425a8c7721be9b3de525abd4ef081496d43c36bcd2e9190010fa04d619bf",
+  "reconstructed_job_scope": "only immutable fields required by phase binding; not an original DB row",
+  "schema": "cpu600-retirement-offline-qualification-v2",
+  "scientific_calls": 0,
+  "scope": "metadata predicates and synthetic manager receipt; no cloud retirement or scientific outcome",
+  "status": "passed",
+  "synthetic_manager_receipt_is_not_live_evidence": true,
+  "unittest_methods": 7,
+  "wall_seconds": 0.8166455930004304
+}

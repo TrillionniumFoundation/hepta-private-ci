@@ -1,0 +1,1 @@
+Original development-only plot source; SHA256 58935b5f7771d55468e376aa3e6184820946982278948148f503d18f283774dd. Inputs are pinned in earlier research events. The current validation figure includes the later 64-world failures. Source preserved without another scientific run.

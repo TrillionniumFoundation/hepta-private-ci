@@ -1,0 +1,105 @@
+{
+  "schema": "hepta.finite-success-attempt-observed-acceptance.v1",
+  "status": "accepted_fixed_R1_qualification",
+  "original_job": {
+    "host": "ai395",
+    "job_id": "1a2cec2bad7-13a23-5fda",
+    "idempotency_key": "a77714-finite-attempt-r1-ai395-qualification-20270101-v1",
+    "request_digest": "77fa03508f257f31dba6a5f7aa6abe7a042025be11784fb18cbc1f7650581a2e",
+    "reused": false,
+    "created_unix_ms": 1798765198039,
+    "terminal_at_unix_ms": 1798765199381,
+    "exit_code": 0,
+    "state": "succeeded"
+  },
+  "source_transport_git_blob": "c0c44213b9b290d4041e767f346fc36d59bdd9be",
+  "execution_transport_git_blob": "752e2830a8b60b38c52b1df3258d1284400627e3",
+  "original_result": {
+    "git_blob": "ecc2d43a24e43c107530c4ebbbf075b0d459396b",
+    "bytes": 466108,
+    "sha256": "b1be6a177c3972c4b3f2fd139ebc18591dd35523ea520b7786cfbcfb5c20dc70",
+    "read_version": "66306:111454469:466108:1798765199343651699:1798765199343651699",
+    "chunks": 8
+  },
+  "checks": {
+    "outer_exit_zero": true,
+    "result_present": true,
+    "result_status_passed": true,
+    "failure_absent_at_after_termination_probe": true,
+    "original_stdout_complete": true,
+    "original_stderr_complete": true,
+    "output_complete": true,
+    "output_durable": true,
+    "all_five_actual_source_bytes_equal_R1": true,
+    "actual_envelope_bytes_equal_R1": true,
+    "exact_protocol_identity": true,
+    "frozen_completed_counts_match": true,
+    "inflight_null": true,
+    "post_publication_summary_matches_result": true,
+    "result_full_sha256_matches_original_file": true
+  },
+  "counts": {
+    "dp_completed": 1800,
+    "dp_expanded_states": 11466,
+    "dp_started": 1800,
+    "enumeration_completed": 54,
+    "enumeration_started": 54,
+    "inflight": null,
+    "policies_evaluated": 18972,
+    "policy_visited_nodes": 206892,
+    "tree_completed": 1800,
+    "tree_started": 1800,
+    "tree_visited_nodes": 26100
+  },
+  "timing": {
+    "result_pre_publication_elapsed_seconds": 0.8013413630001196,
+    "result_pre_publication_cpu_user_seconds": 0.747026,
+    "result_pre_publication_cpu_system_seconds": 0.017372,
+    "result_publication_completed_elapsed_seconds": 0.8157381390001319,
+    "cpu_user_seconds_after_result_publication": 0.758517,
+    "cpu_system_seconds_after_result_publication": 0.0185,
+    "runtime_outer_wall_elapsed_seconds": 1.342,
+    "outer_scope": "original runtime created_unix_ms through terminal at_unix_ms; includes launch/materialization and original process exit; wall-clock observation, not a hard monotonic deadline or later artifact-download time",
+    "original_timer_seconds": 75
+  },
+  "resource_observations": {
+    "actual_affinity": [
+      0
+    ],
+    "actual_nice": 10,
+    "python_version": "3.14.4",
+    "python_binary_sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41",
+    "runner_limits": {
+      "address_space_bytes": 536870912,
+      "automatic_retry": false,
+      "cpu_hard_seconds": 65,
+      "cpu_soft_seconds": 60,
+      "logical_report_max_bytes": 4194304,
+      "maximum_logical_reports": 3,
+      "model_training_calls": 0,
+      "native_calls": 0,
+      "physical_attempts": 0,
+      "provider_calls": 0,
+      "single_file_bytes": 8388608,
+      "single_process": true,
+      "wall_scope": "timer is armed after retained INTENT before solver loads and remains active through RESULT encoding/fsync and summary flush; original deadline is checked after publication and after flush; trigger, no hard total wall-clock claim",
+      "wall_trigger_seconds": 75
+    }
+  },
+  "total_scientific_processes": 1,
+  "automatic_retry": false,
+  "external_cloud_jobs": 0,
+  "math_native_calls": 0,
+  "physical_attempts": 0,
+  "model_training_calls": 0,
+  "excluded_claims": [
+    "calibration of eta/p or label independence",
+    "physical observation/source/decoder",
+    "live owner budget or actual paid fee",
+    "HIA/native ABI",
+    "complete H3 A4 Cartesian policy enumeration",
+    "infinite-h stopping",
+    "timeout/failure-path fault injection"
+  ],
+  "frozen_zero_execution_records_unchanged": true
+}

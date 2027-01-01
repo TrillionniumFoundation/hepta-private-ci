@@ -1,0 +1,1208 @@
+{
+  "schema": "hepta.hcsn.fixed-H.next-actual-boundary-edit.qualification.v1",
+  "status": "passed",
+  "source_sha256": {
+    "fixed_upper_cost_20261222/fixed_upper.py": "7c8abb00d3866557b075c53c71d35490f0c39e2d1873ba71246d4d9b87749cb3",
+    "fixed_upper_cost_20261222/coupled.py": "defd77da6fd2e5b01ec64eae5684bef5dee7fc3f1fb4088d61c0b917ea0339eb",
+    "fixed_upper_temporal_20261222/temporal.py": "e38177df93e32522774393d252a81ece313314dda2e6af9e6b72e3a30b9f3e93",
+    "fixed_upper_closed_loop_20261222/closed_loop.py": "2de7e5ce765441ba11c8c9ee9a001998c3372f845a854685a529bb99e4dbc2a7",
+    "fixed_upper_controller_edit_20261222/edit.py": "a660a8ecfb83a9e13ff6c9b75af37e6e685775fde9d671f05851bedab40ec3f4",
+    "fixed_upper_controller_edit_20261222/qualify_next_boundary.py": "50841573921cba2abfa8a2a5f00957a563d0d44570369c0fd964a52c7792dedf"
+  },
+  "original_target_only_code": {
+    "reference_commit": "4307050c1f77e61b3a24312d446b7212f2ce0a62",
+    "original_edit_sha256": "684bf51f4eb7ad7c522baf0f37fe3832ce83c30efa5013390e480e3e8b81f6f1",
+    "preserved_ast": {
+      "Edit": "f5a9630068a90f7840014cafd45913616f48620807a94c788544068a6c76e726",
+      "realize": "6c289e0312e022e8fce8e3f9f7aff71c3e95aaaccdfbeed7efc72ee414773c02",
+      "verify_realization": "89e076b72b23f72bf87481c8fe4f2cc779df1d45918cee6a4251fc0b7715d3fc"
+    },
+    "target_only_qualification_rerun": false
+  },
+  "configuration": [
+    "hepta.hcsn.fixed-H.coupled-ale.closed-loop.research.v1",
+    3,
+    5,
+    [
+      [
+        "hepta.hcsn.fixed-H.ale-sg-be-fifo.cubic-reset.research.v1",
+        16,
+        0.025,
+        5.0,
+        -0.5,
+        0.03125,
+        0.5,
+        1.0,
+        0.1,
+        1.75,
+        0.2
+      ],
+      [
+        "hepta.hcsn.fixed-H.ale-sg-be-fifo.cubic-reset.research.v1",
+        16,
+        0.025,
+        5.0,
+        -0.5,
+        0.03125,
+        0.5,
+        1.0,
+        0.1,
+        1.75,
+        0.2
+      ],
+      [
+        "hepta.hcsn.fixed-H.ale-sg-be-fifo.cubic-reset.research.v1",
+        16,
+        0.025,
+        5.0,
+        -0.5,
+        0.03125,
+        0.5,
+        1.0,
+        0.1,
+        1.75,
+        0.2
+      ]
+    ],
+    [
+      0.05,
+      0.05,
+      0.05
+    ],
+    [
+      0.8,
+      0.8,
+      0.8
+    ],
+    [
+      -1.5,
+      -1.5,
+      -1.5
+    ],
+    1.01,
+    0.8
+  ],
+  "anchors": 16,
+  "neural_adjoint_calls": 0,
+  "environment": {
+    "utc_finished": "2026-12-23T03:18:28.285958+00:00",
+    "python": "3.14.4",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+    "git_head": "4307050c1f77e61b3a24312d446b7212f2ce0a62",
+    "blas_threads": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1"
+    }
+  },
+  "construction": {
+    "inputs": "fixed trigonometric design, no random selection",
+    "current_boundaries": "different per cell and anchor; interior quarter-to-three-quarter box",
+    "old_population": "cell.initial at that current boundary",
+    "teacher": "same family, only U and bias differ",
+    "desired": "q*current+alpha*teacher_target",
+    "design_rank": 6
+  },
+  "inverse_cost_error": 5.551115123125783e-16,
+  "edit": {
+    "strength": 0.0001,
+    "objective_before": 1.2755706374856959,
+    "objective_after": 2.407495739768778e-05,
+    "rank": 6,
+    "singular_values": [
+      4.006624440620542,
+      2.5280690742299794,
+      2.2677693959438967,
+      2.0966544197399415,
+      1.6898533133514686,
+      1.5914519214148386
+    ],
+    "normal_scaled_residual": 3.105449581628853e-16,
+    "edited_parameters": 18,
+    "frozen_keys": [
+      "E",
+      "V",
+      "raw_coupling",
+      "xi"
+    ],
+    "scalar_inverse_calls": 48,
+    "least_squares_solves": 1,
+    "neural_vjp_calls": 0,
+    "target_source": "caller-supplied anchors; useful task targets are not inferred"
+  },
+  "realization": {
+    "anchors": [
+      {
+        "cost": [
+          0.3940251165965536,
+          0.47229307186248154,
+          0.5377977381193753
+        ],
+        "target_cost": [
+          0.3940259330289767,
+          0.47229359799909787,
+          0.5377972768682473
+        ],
+        "absolute_cost_error": [
+          8.164324231119124e-07,
+          5.261366163300529e-07,
+          4.612511279589171e-07
+        ],
+        "cost_error_bound": [
+          9.661549726281756e-07,
+          6.798736344495088e-07,
+          6.493387542423066e-07
+        ],
+        "absolute_boundary_error": [
+          8.067954491153273e-07,
+          4.874592216541629e-07,
+          4.083749489680599e-07
+        ],
+        "boundary_error_bound": [
+          1.973521112395076e-06,
+          1.3887471568841657e-06,
+          1.326374936629021e-06
+        ],
+        "controller_residual": 5.551115123125783e-17,
+        "controller_iterations": 7
+      },
+      {
+        "cost": [
+          0.542327359360963,
+          0.5636277890228724,
+          0.42375004452336484
+        ],
+        "target_cost": [
+          0.5423285062971884,
+          0.5636273820761447,
+          0.42374847159632645
+        ],
+        "absolute_cost_error": [
+          1.1469362254379334e-06,
+          4.0694672764907125e-07,
+          1.5729270383957328e-06
+        ],
+        "cost_error_bound": [
+          1.5668360084987378e-06,
+          7.770231853885418e-07,
+          1.8427231256884913e-06
+        ],
+        "absolute_boundary_error": [
+          1.0125097498203672e-06,
+          3.5450577984263987e-07,
+          1.5144328953109465e-06
+        ],
+        "boundary_error_bound": [
+          3.2005051260271426e-06,
+          1.5871901554399144e-06,
+          3.7640472759274896e-06
+        ],
+        "controller_residual": 2.220446049250313e-16,
+        "controller_iterations": 7
+      },
+      {
+        "cost": [
+          0.6013952655510414,
+          0.49740800765056076,
+          0.3000164088877063
+        ],
+        "target_cost": [
+          0.6013957695386496,
+          0.4974066937423487,
+          0.3000150988011825
+        ],
+        "absolute_cost_error": [
+          5.039876082024719e-07,
+          1.3139082120638967e-06,
+          1.310086523820253e-06
+        ],
+        "cost_error_bound": [
+          1.0038641116385415e-06,
+          1.7198634282909416e-06,
+          1.7707105516183098e-06
+        ],
+        "absolute_boundary_error": [
+          4.293987769798946e-07,
+          1.1953624556859666e-06,
+          1.4290565708563463e-06
+        ],
+        "boundary_error_bound": [
+          2.050547866979548e-06,
+          3.5130873227670064e-06,
+          3.6169504443510592e-06
+        ],
+        "controller_residual": 2.886579864025407e-15,
+        "controller_iterations": 7
+      },
+      {
+        "cost": [
+          0.4676836439520066,
+          0.3017004260766768,
+          0.34655772957928016
+        ],
+        "target_cost": [
+          0.4676830906551731,
+          0.3016996369079777,
+          0.34655778387155695
+        ],
+        "absolute_cost_error": [
+          5.53296833516459e-07,
+          7.891686991112756e-07,
+          5.429227678543924e-08
+        ],
+        "cost_error_bound": [
+          6.724190322776511e-07,
+          1.0055921465667905e-06,
+          1.6905600493963656e-07
+        ],
+        "absolute_boundary_error": [
+          5.14399065121296e-07,
+          8.590760447457768e-07,
+          5.619473963935917e-08
+        ],
+        "boundary_error_bound": [
+          1.3735199778213206e-06,
+          2.0540776458560967e-06,
+          3.453230634604812e-07
+        ],
+        "controller_residual": 1.6653345369377348e-16,
+        "controller_iterations": 7
+      },
+      {
+        "cost": [
+          0.3619847505795797,
+          0.30398629802569743,
+          0.47431174592465025
+        ],
+        "target_cost": [
+          0.3619842381655493,
+          0.3039861853451771,
+          0.47431221626641185
+        ],
+        "absolute_cost_error": [
+          5.124140303736091e-07,
+          1.1268052035884324e-07,
+          4.7034176159366226e-07
+        ],
+        "cost_error_bound": [
+          6.176743336009564e-07,
+          2.1321815461402747e-07,
+          5.66521649444076e-07
+        ],
+        "absolute_boundary_error": [
+          5.220751031487225e-07,
+          1.223246235415587e-07,
+          4.351115907574865e-07
+        ],
+        "boundary_error_bound": [
+          1.261695455160873e-06,
+          4.355310913859384e-07,
+          1.157208178275396e-06
+        ],
+        "controller_residual": 4.440892098500626e-16,
+        "controller_iterations": 7
+      },
+      {
+        "cost": [
+          0.39079217024922375,
+          0.4298667322851174,
+          0.5182598922277883
+        ],
+        "target_cost": [
+          0.3907924267604098,
+          0.4298668633213346,
+          0.5182597290435709
+        ],
+        "absolute_cost_error": [
+          2.5651118606973e-07,
+          1.3103621721022307e-07,
+          1.6318421747207879e-07
+        ],
+        "cost_error_bound": [
+          3.021855534246945e-07,
+          1.7455083229208654e-07,
+          2.1685793017398084e-07
+        ],
+        "absolute_boundary_error": [
+          2.542345508560473e-07,
+          1.255204715722158e-07,
+          1.4634686418268927e-07
+        ],
+        "boundary_error_bound": [
+          6.172607774528707e-07,
+          3.565470990409505e-07,
+          4.4296589647979164e-07
+        ],
+        "controller_residual": 1.4432899320127035e-15,
+        "controller_iterations": 6
+      },
+      {
+        "cost": [
+          0.41283354001854855,
+          0.43342199548813976,
+          0.4933796050721661
+        ],
+        "target_cost": [
+          0.41283388371392565,
+          0.43342226806739836,
+          0.49337943316990296
+        ],
+        "absolute_cost_error": [
+          3.436953771029927e-07,
+          2.725792586089071e-07,
+          1.719022631463396e-07
+        ],
+        "cost_error_bound": [
+          4.048497310696738e-07,
+          3.34682712961624e-07,
+          2.3789925366894443e-07
+        ],
+        "absolute_boundary_error": [
+          3.3401186949610917e-07,
+          2.603411088930585e-07,
+          1.5683876553040932e-07
+        ],
+        "boundary_error_bound": [
+          8.269682548339551e-07,
+          6.836412570404692e-07,
+          4.859460573509672e-07
+        ],
+        "controller_residual": 1.1102230246251565e-15,
+        "controller_iterations": 6
+      },
+      {
+        "cost": [
+          0.4201772463908155,
+          0.42091213748664963,
+          0.4752146838589549
+        ],
+        "target_cost": [
+          0.4201774752770326,
+          0.4209124149904647,
+          0.4752146282105253
+        ],
+        "absolute_cost_error": [
+          2.28886217090718e-07,
+          2.77503815093727e-07,
+          5.564842958660776e-08
+        ],
+        "cost_error_bound": [
+          2.709729250793015e-07,
+          3.218700017511994e-07,
+          9.859906416558136e-08
+        ],
+        "absolute_boundary_error": [
+          2.2104088603924765e-07,
+          2.6782498485644624e-07,
+          5.144571213477889e-08
+        ],
+        "boundary_error_bound": [
+          5.535041516960209e-07,
+          6.574693107200879e-07,
+          2.0140385373564543e-07
+        ],
+        "controller_residual": 3.885780586188048e-16,
+        "controller_iterations": 6
+      },
+      {
+        "cost": [
+          0.4412272715687906,
+          0.4636444670647439,
+          0.48167529859773023
+        ],
+        "target_cost": [
+          0.4412276134689301,
+          0.4636445864716786,
+          0.4816750388117428
+        ],
+        "absolute_cost_error": [
+          3.4190013947776876e-07,
+          1.1940693472878294e-07,
+          2.5978598744424986e-07
+        ],
+        "cost_error_bound": [
+          3.996069875237942e-07,
+          1.7667907672108127e-07,
+          3.2177519841231786e-07
+        ],
+        "absolute_boundary_error": [
+          3.244844315464235e-07,
+          1.113528398377639e-07,
+          2.3902774537454263e-07
+        ],
+        "boundary_error_bound": [
+          8.162591394562005e-07,
+          3.6089436778349283e-07,
+          6.572756602229019e-07
+        ],
+        "controller_residual": 2.1649348980190553e-15,
+        "controller_iterations": 6
+      },
+      {
+        "cost": [
+          0.4172291142625832,
+          0.41820161515995197,
+          0.47907739580594005
+        ],
+        "target_cost": [
+          0.41722914668304617,
+          0.4182018139627835,
+          0.47907749311548664
+        ],
+        "absolute_cost_error": [
+          3.242046298090884e-08,
+          1.98802831530287e-07,
+          9.730954658726532e-08
+        ],
+        "cost_error_bound": [
+          6.247397986614627e-08,
+          2.3256767109026454e-07,
+          1.2714866495693986e-07
+        ],
+        "absolute_boundary_error": [
+          3.1388021959344314e-08,
+          1.9231192349700166e-07,
+          8.970446940814725e-08
+        ],
+        "boundary_error_bound": [
+          1.2761277614272974e-07,
+          4.7505547449459563e-07,
+          2.597208334215543e-07
+        ],
+        "controller_residual": 5.551115123125783e-17,
+        "controller_iterations": 6
+      },
+      {
+        "cost": [
+          0.41097845345426204,
+          0.38152829403645755,
+          0.4671270543489647
+        ],
+        "target_cost": [
+          0.4109783352979888,
+          0.3815286308506956,
+          0.4671273891839055
+        ],
+        "absolute_cost_error": [
+          1.1815627326550171e-07,
+          3.3681423805553834e-07,
+          3.3483494082942045e-07
+        ],
+        "cost_error_bound": [
+          2.0165651373559282e-07,
+          4.240872937862593e-07,
+          4.082384606736878e-07
+        ],
+        "absolute_boundary_error": [
+          1.150123463133923e-07,
+          3.367173070367713e-07,
+          3.1142616796486777e-07
+        ],
+        "boundary_error_bound": [
+          4.1191464991024783e-07,
+          8.66263955055763e-07,
+          8.338902596956881e-07
+        ],
+        "controller_residual": 1.6653345369377348e-16,
+        "controller_iterations": 6
+      },
+      {
+        "cost": [
+          0.4401165546425999,
+          0.4881858912942768,
+          0.4979521609336875
+        ],
+        "target_cost": [
+          0.4401170678978375,
+          0.48818629482284176,
+          0.49795190400230943
+        ],
+        "absolute_cost_error": [
+          5.132552375886057e-07,
+          4.035285649517384e-07,
+          2.569313780620419e-07
+        ],
+        "cost_error_bound": [
+          6.062379962640186e-07,
+          5.084341624906111e-07,
+          3.573698419417057e-07
+        ],
+        "absolute_boundary_error": [
+          4.875472836562977e-07,
+          3.6953729254385337e-07,
+          2.3366049139994516e-07
+        ],
+        "boundary_error_bound": [
+          1.2383349655682733e-06,
+          1.0385554930267797e-06,
+          7.299832304197776e-07
+        ],
+        "controller_residual": 1.1102230246251565e-16,
+        "controller_iterations": 7
+      },
+      {
+        "cost": [
+          0.3673778148621845,
+          0.49142790329703584,
+          0.5747847212793822
+        ],
+        "target_cost": [
+          0.3673783348592202,
+          0.4914287124199405,
+          0.5747846903931098
+        ],
+        "absolute_cost_error": [
+          5.19997035708375e-07,
+          8.091229046769399e-07,
+          3.0886272428531925e-08
+        ],
+        "cost_error_bound": [
+          6.380593464465512e-07,
+          9.459255540425187e-07,
+          1.3977179539209744e-07
+        ],
+        "absolute_boundary_error": [
+          5.269783553973895e-07,
+          7.392473426737212e-07,
+          2.6725508917024854e-08
+        ],
+        "boundary_error_bound": [
+          1.3033349999202298e-06,
+          1.9321993930008565e-06,
+          2.855055316574218e-07
+        ],
+        "controller_residual": 0.0,
+        "controller_iterations": 7
+      },
+      {
+        "cost": [
+          0.27585624643244516,
+          0.31603355405660594,
+          0.5764004671808678
+        ],
+        "target_cost": [
+          0.2758557980321812,
+          0.3160344547113919,
+          0.5764014229804482
+        ],
+        "absolute_cost_error": [
+          4.4840026397485744e-07,
+          9.006547859735647e-07,
+          9.55799580371064e-07
+        ],
+        "cost_error_bound": [
+          7.979825174951019e-07,
+          1.2490613084518528e-06,
+          1.3708756068550146e-06
+        ],
+        "absolute_boundary_error": [
+          5.043691989614629e-07,
+          9.639805013117453e-07,
+          8.262453028429206e-07
+        ],
+        "boundary_error_bound": [
+          1.6300028362063105e-06,
+          2.551401103075648e-06,
+          2.800225666940676e-06
+        ],
+        "controller_residual": 1.2212453270876722e-15,
+        "controller_iterations": 7
+      },
+      {
+        "cost": [
+          0.3687427966403352,
+          0.27504203877271133,
+          0.4429383655672328
+        ],
+        "target_cost": [
+          0.36874189525180207,
+          0.2750420197406621,
+          0.44293930760306294
+        ],
+        "absolute_cost_error": [
+          9.013885331476956e-07,
+          1.9032049214384728e-08,
+          9.420358301204246e-07
+        ],
+        "cost_error_bound": [
+          1.0750802675479003e-06,
+          1.6641889663436666e-07,
+          1.0911201922630582e-06
+        ],
+        "absolute_boundary_error": [
+          9.122689303975307e-07,
+          2.1430789587384425e-08,
+          8.928223755866327e-07
+        ],
+        "boundary_error_bound": [
+          2.19601789116047e-06,
+          3.3993636146797855e-07,
+          2.228781920703766e-06
+        ],
+        "controller_residual": 5.551115123125783e-16,
+        "controller_iterations": 7
+      },
+      {
+        "cost": [
+          0.5057461673680907,
+          0.38248705156920565,
+          0.3522989964158311
+        ],
+        "target_cost": [
+          0.5057459010537813,
+          0.382486223153567,
+          0.3522987956007524
+        ],
+        "absolute_cost_error": [
+          2.663143094938647e-07,
+          8.284156386428876e-07,
+          2.0081507873248583e-07
+        ],
+        "cost_error_bound": [
+          3.887501751140537e-07,
+          9.62454662602855e-07,
+          3.0921348723099065e-07
+        ],
+        "absolute_boundary_error": [
+          2.408813748466798e-07,
+          8.274299122534856e-07,
+          2.0661839505997648e-07
+        ],
+        "boundary_error_bound": [
+          7.94082419249864e-07,
+          1.965962656283721e-06,
+          6.316164203219556e-07
+        ],
+        "controller_residual": 2.7755575615628914e-16,
+        "controller_iterations": 7
+      }
+    ],
+    "contraction_row_sum": 0.20426596283345438,
+    "gbar": [
+      [
+        0.03176198226898649,
+        0.0821967566435028,
+        0.08922439512853547
+      ],
+      [
+        0.036585799522162774,
+        0.07450200116644126,
+        0.09317816214485036
+      ],
+      [
+        0.04019406811126209,
+        0.06513273191860819,
+        0.09548413564656313
+      ]
+    ],
+    "inverse": [
+      [
+        1.0412925766867809,
+        0.10043779351373419,
+        0.11306303553814204
+      ],
+      [
+        0.04615650852213662,
+        1.0928419189516216,
+        0.117131486856374
+      ],
+      [
+        0.04959568539910363,
+        0.08315695303331738,
+        1.1190224483320135
+      ]
+    ],
+    "scalar_inverse_calls": 366,
+    "neural_vjp_calls": 0,
+    "scope": "specified state/input anchors; not a free-running task-improvement guarantee"
+  },
+  "next_actual_boundary": {
+    "maximum_absolute_error": 1.7795055606839583e-07,
+    "maximum_bound": 4.422872137394961e-07,
+    "numerical_slack": 2e-12,
+    "maximum_error_minus_bound": -1.1306706657434832e-08,
+    "errors": [
+      [
+        9.480096418990058e-08,
+        5.7277968368296683e-08,
+        4.7985321438570594e-08
+      ],
+      [
+        1.1897303175967266e-07,
+        4.165552719426202e-08,
+        1.7795055606839583e-07
+      ],
+      [
+        5.045568629569175e-08,
+        1.404587910980304e-07,
+        1.6791857349041095e-07
+      ],
+      [
+        6.044348344058648e-08,
+        1.0094409619298972e-07,
+        6.6030559908725195e-09
+      ],
+      [
+        6.134544172642364e-08,
+        1.4373522150279427e-08,
+        5.112695966591474e-08
+      ],
+      [
+        2.987334718485002e-08,
+        1.4749044208173245e-08,
+        1.7196209844971833e-08
+      ],
+      [
+        3.924742919547697e-08,
+        3.059088671264476e-08,
+        1.8429040737899527e-08
+      ],
+      [
+        2.597298875972598e-08,
+        3.14702652826071e-08,
+        6.04503058720951e-09
+      ],
+      [
+        3.812792576107782e-08,
+        1.3084303585042534e-08,
+        2.808650045871275e-08
+      ],
+      [
+        3.6881898091145615e-09,
+        2.2597246684963324e-08,
+        1.0540552985993656e-08
+      ],
+      [
+        1.3514306951289967e-08,
+        3.956532657056755e-08,
+        3.6593539420870513e-08
+      ],
+      [
+        5.7288315924441946e-08,
+        4.342177650773493e-08,
+        2.7455831497213978e-08
+      ],
+      [
+        6.1921589078473e-08,
+        8.686385249978557e-08,
+        3.14033005155423e-09
+      ],
+      [
+        5.926494317520792e-08,
+        1.1327069471267492e-07,
+        9.708638232241995e-08
+      ],
+      [
+        1.0719442500306542e-07,
+        2.5181841611932043e-09,
+        1.049093946159374e-07
+      ],
+      [
+        2.8304307675419693e-08,
+        9.72255775888442e-08,
+        2.4278301369307087e-08
+      ]
+    ],
+    "bounds": [
+      [
+        2.3189484352111625e-07,
+        1.631820924607263e-07,
+        1.5585316338807095e-07
+      ],
+      [
+        3.760692656020691e-07,
+        1.8649975945142744e-07,
+        4.422872137394961e-07
+      ],
+      [
+        2.4094572576864794e-07,
+        4.127986419159145e-07,
+        4.250028804092735e-07
+      ],
+      [
+        1.61392851755943e-07,
+        2.413604857198339e-07,
+        4.057652956558287e-08
+      ],
+      [
+        1.482531239763413e-07,
+        5.11762522585594e-08,
+        1.3597554530179674e-07
+      ],
+      [
+        7.253005326375305e-08,
+        4.189538851178872e-08,
+        5.2049864885766986e-08
+      ],
+      [
+        9.717133140720136e-08,
+        8.03299652232159e-08,
+        5.7100166915542496e-08
+      ],
+      [
+        6.503845225656844e-08,
+        7.72546804651814e-08,
+        2.3665576645337444e-08
+      ],
+      [
+        9.591297717973626e-08,
+        4.240620605433461e-08,
+        7.723192593194601e-08
+      ],
+      [
+        1.4994896466549393e-08,
+        5.582048969725973e-08,
+        3.051800239034297e-08
+      ],
+      [
+        4.840124723523613e-08,
+        1.0178869789837099e-07,
+        9.798468841877948e-08
+      ],
+      [
+        1.4550819409207052e-07,
+        1.2203348726842925e-07,
+        8.577529063562687e-08
+      ],
+      [
+        1.531458994605331e-07,
+        2.2703941350176529e-07,
+        3.354778429897892e-08
+      ],
+      [
+        1.9153038205013588e-07,
+        2.997975323604686e-07,
+        3.2903518932764654e-07
+      ],
+      [
+        2.580389041910001e-07,
+        3.994357539661007e-08,
+        2.618887791461472e-07
+      ],
+      [
+        9.330714386497694e-08,
+        2.3100670151635364e-07,
+        7.421688576625989e-08
+      ]
+    ],
+    "maximum_forward_mass_error": 4.440892098500626e-16
+  },
+  "changed_old_boundary_control": {
+    "displacement": [
+      0.007963815823391602,
+      -0.007963815823391602,
+      0.007963815823391602
+    ],
+    "identical_mass_coordinates": true,
+    "maximum_summary_difference": 0.0,
+    "maximum_target_cost_difference": 0.0,
+    "maximum_shift_law_error": 1.1449174941446927e-16,
+    "predicted_output_shift": [
+      0.007028042796897279,
+      -0.007028042796897279,
+      0.007028042796897279
+    ],
+    "maximum_error_against_original_desired": 0.007028183255688436
+  },
+  "rejected": [
+    "unreachable_next",
+    "current_outside_box",
+    "wrong_current_rank",
+    "wrong_desired_shape",
+    "next_lower_endpoint",
+    "next_upper_endpoint"
+  ],
+  "immutable_return": true,
+  "original_parameters_byte_identical": true,
+  "frozen_parameters_byte_identical": true,
+  "work": {
+    "total_scalar_inverse_calls": 1419,
+    "edit_lstsq_solves": 1,
+    "population_forward_solves": 96,
+    "population_adjoint_solves": 0,
+    "one_step_forward_runs": 32
+  },
+  "timing": {
+    "wall_seconds": 0.18802660587243736,
+    "cpu_seconds": 0.167773025
+  },
+  "interpretation": [
+    "synthetic anchor realization; no real-data training",
+    "only the newly added next-boundary contract is qualified here",
+    "original target-only AST identity is checked instead of rerunning unrelated qualification",
+    "boundary bound is conditional on the same old state and input",
+    "changed-old-state control deliberately demonstrates failure of an unconditional target claim",
+    "regularization leaves a measurable realization residual",
+    "numeric bounds are not outward interval certificates"
+  ],
+  "tensor_artifact": {
+    "filename": "NEXT_BOUNDARY_QUALIFICATION.npz",
+    "sha256": "750af05aa92899dec05b3321500c5527090f10a2aff30d15322f79d35b7b56c4",
+    "arrays": {
+      "inputs": {
+        "shape": [
+          16,
+          5
+        ],
+        "dtype": "float64",
+        "sha256": "fb2e3a42b3de4bb6236f54c938e09c31f729bf916159eac6f72847d69cf443e1"
+      },
+      "summaries": {
+        "shape": [
+          16,
+          3
+        ],
+        "dtype": "float64",
+        "sha256": "921a185c83f31bde14cecb8db61b0a697cca8c2fb218fe3cb0d55e02cc7e8d11"
+      },
+      "current_boundaries": {
+        "shape": [
+          16,
+          3
+        ],
+        "dtype": "float64",
+        "sha256": "4df22dd516de38a94207a3d540767d618c82b28347cde0c589902bf8dad89f0b"
+      },
+      "old_active": {
+        "shape": [
+          16,
+          3,
+          16
+        ],
+        "dtype": "float64",
+        "sha256": "78ab3b38c8ad9cd4c4a32dfdde5130bf685ca5f98f347aebbec66040420dfdbb"
+      },
+      "old_refractory": {
+        "shape": [
+          16,
+          3,
+          4
+        ],
+        "dtype": "float64",
+        "sha256": "80422bc3d307b4a25bdafcc84ac7fb01cb55a09810e8b0f37bb12e0edb5c48ca"
+      },
+      "desired_next_boundaries": {
+        "shape": [
+          16,
+          3
+        ],
+        "dtype": "float64",
+        "sha256": "c236d1990102cbe8e7ee9c11475e0acf100204d0973b5f4bfb94a68f57cdb0a6"
+      },
+      "teacher_costs": {
+        "shape": [
+          16,
+          3
+        ],
+        "dtype": "float64",
+        "sha256": "d370224c3c81c8af6fa67f79430c1097591f5fe05486069c477c72aa2a8ce6f3"
+      },
+      "teacher_targets": {
+        "shape": [
+          16,
+          3
+        ],
+        "dtype": "float64",
+        "sha256": "afa1a17cedee8ee8eb1ba52d0bee9a0fe43a7117c8496bc3446f12fe4eb3b88f"
+      },
+      "recovered_costs": {
+        "shape": [
+          16,
+          3
+        ],
+        "dtype": "float64",
+        "sha256": "670b2a1fd4fa32274dc5da2e7e42706c6521f253301a1872895cd61aaa81c722"
+      },
+      "actual_next_boundaries": {
+        "shape": [
+          16,
+          3
+        ],
+        "dtype": "float64",
+        "sha256": "cbd0dce567c4e229aa69ed7a989c2cd8772431b8327a850003284b1e2038f6a1"
+      },
+      "next_boundary_error": {
+        "shape": [
+          16,
+          3
+        ],
+        "dtype": "float64",
+        "sha256": "d076bcf677f0764ecb73504a3c60db28d6e3c14ae010bd6c7fbbbee634ed6f9c"
+      },
+      "next_boundary_bound": {
+        "shape": [
+          16,
+          3
+        ],
+        "dtype": "float64",
+        "sha256": "8a7c8d3cf4880629e5d8e81296d26ea18ec9f5050af7af24aa56a7d06e0d1eae"
+      },
+      "event_masses": {
+        "shape": [
+          16,
+          3
+        ],
+        "dtype": "float64",
+        "sha256": "ef3480e726d39e76b9c56b7e6633453c657c4f7a09678c6ba8daf24ec521cef3"
+      },
+      "displacement": {
+        "shape": [
+          3
+        ],
+        "dtype": "float64",
+        "sha256": "c255f443521091ad7c28c30c9a433e9a17becc1fa604558442bcf96a754e3d04"
+      },
+      "changed_old_actual_next": {
+        "shape": [
+          16,
+          3
+        ],
+        "dtype": "float64",
+        "sha256": "e9efc073793f092fbf4c0976dbeea04f5e3c3e2d925b9103945ea49e4f0a850d"
+      },
+      "original_E": {
+        "shape": [
+          3,
+          5
+        ],
+        "dtype": "float64",
+        "sha256": "fdace8430042c41d2395e257d771308e3832b22d74fc6a11e6dbb170712fc2f6"
+      },
+      "original_U": {
+        "shape": [
+          3,
+          5
+        ],
+        "dtype": "float64",
+        "sha256": "b5cf824b39567045dbd15ecdd84ed01b2d520b543e46b1603efc4e2d62f80251"
+      },
+      "original_V": {
+        "shape": [
+          3,
+          3
+        ],
+        "dtype": "float64",
+        "sha256": "8e668442657411423e8c56ccff4e2cc125a8dc69237274b0e2408427a059959e"
+      },
+      "original_bias": {
+        "shape": [
+          3
+        ],
+        "dtype": "float64",
+        "sha256": "44f4622b104ade324b87c8227bb934b0969fc7c44348b81ea426896f5f7d19cb"
+      },
+      "original_raw_coupling": {
+        "shape": [
+          3,
+          3,
+          3
+        ],
+        "dtype": "float64",
+        "sha256": "0bef90f3f9f2c1eb64956599a2a625419802a7886d1178baf27cc6a325edd22f"
+      },
+      "original_xi": {
+        "shape": [
+          3
+        ],
+        "dtype": "float64",
+        "sha256": "9d908ecfb6b256def8b49a7c504e6c889c4b0e41fe6ce3e01863dd7b61a20aa0"
+      },
+      "teacher_E": {
+        "shape": [
+          3,
+          5
+        ],
+        "dtype": "float64",
+        "sha256": "fdace8430042c41d2395e257d771308e3832b22d74fc6a11e6dbb170712fc2f6"
+      },
+      "teacher_U": {
+        "shape": [
+          3,
+          5
+        ],
+        "dtype": "float64",
+        "sha256": "2ec67c3298165ae45ffdfd6e324c1b9120f350e1edc0eb5eb05db99ad052c493"
+      },
+      "teacher_V": {
+        "shape": [
+          3,
+          3
+        ],
+        "dtype": "float64",
+        "sha256": "8e668442657411423e8c56ccff4e2cc125a8dc69237274b0e2408427a059959e"
+      },
+      "teacher_bias": {
+        "shape": [
+          3
+        ],
+        "dtype": "float64",
+        "sha256": "7c59aad69805589ee9fd7548b8be9b57963c7568080ac46591251372ba62e29d"
+      },
+      "teacher_raw_coupling": {
+        "shape": [
+          3,
+          3,
+          3
+        ],
+        "dtype": "float64",
+        "sha256": "0bef90f3f9f2c1eb64956599a2a625419802a7886d1178baf27cc6a325edd22f"
+      },
+      "teacher_xi": {
+        "shape": [
+          3
+        ],
+        "dtype": "float64",
+        "sha256": "9d908ecfb6b256def8b49a7c504e6c889c4b0e41fe6ce3e01863dd7b61a20aa0"
+      },
+      "edited_E": {
+        "shape": [
+          3,
+          5
+        ],
+        "dtype": "float64",
+        "sha256": "fdace8430042c41d2395e257d771308e3832b22d74fc6a11e6dbb170712fc2f6"
+      },
+      "edited_U": {
+        "shape": [
+          3,
+          5
+        ],
+        "dtype": "float64",
+        "sha256": "6de7b2dccd5aa01bab4b378246514893899c96c4b101b0a5c4790547b0adfd8a"
+      },
+      "edited_V": {
+        "shape": [
+          3,
+          3
+        ],
+        "dtype": "float64",
+        "sha256": "8e668442657411423e8c56ccff4e2cc125a8dc69237274b0e2408427a059959e"
+      },
+      "edited_bias": {
+        "shape": [
+          3
+        ],
+        "dtype": "float64",
+        "sha256": "cde56fe9a285f87cc0ca2268580383a98b3ab6dfcff4a9ed056f8fe1d93282d5"
+      },
+      "edited_raw_coupling": {
+        "shape": [
+          3,
+          3,
+          3
+        ],
+        "dtype": "float64",
+        "sha256": "0bef90f3f9f2c1eb64956599a2a625419802a7886d1178baf27cc6a325edd22f"
+      },
+      "edited_xi": {
+        "shape": [
+          3
+        ],
+        "dtype": "float64",
+        "sha256": "9d908ecfb6b256def8b49a7c504e6c889c4b0e41fe6ce3e01863dd7b61a20aa0"
+      }
+    }
+  }
+}

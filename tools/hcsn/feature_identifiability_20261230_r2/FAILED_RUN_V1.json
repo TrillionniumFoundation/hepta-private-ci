@@ -1,0 +1,21 @@
+{
+  "schema": "hepta.hcsn.feature-identifiability-failed-run.v1",
+  "execution_id": "hcsn-feature-identifiability-r2-20261230-v1",
+  "tool_session_id": 17171,
+  "source_commit": "d0b741e452cde900e98e4ab5adccda4aa9b50cc2",
+  "verify_sha256": "951d50c404675d1de70339c2314db6c97cd4a6138bb055b5767bf7033b563165",
+  "model_sha256": "8b3a1bd89ae014e77ad52497ac584839070f227a4e7e7bdcc452656d7f5c90f0",
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-B",
+    "/workspace/scratch/3c210f35677b/hepta-private-ci/tools/hcsn/feature_identifiability_20261230_r2/verify.py",
+    "--source-commit",
+    "d0b741e452cde900e98e4ab5adccda4aa9b50cc2"
+  ],
+  "process_exit_code": 1,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"/workspace/scratch/3c210f35677b/hepta-private-ci/tools/hcsn/feature_identifiability_20261230_r2/verify.py\", line 325, in <module>\n    args.output.write_text(json.dumps(result, indent=2, sort_keys=True, allow_nan=False) + \"\\n\")\n                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/__init__.py\", line 238, in dumps\n    **kw).encode(obj)\n          ^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/encoder.py\", line 202, in encode\n    chunks = list(chunks)\n             ^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/encoder.py\", line 432, in _iterencode\n    yield from _iterencode_dict(o, _current_indent_level)\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/encoder.py\", line 406, in _iterencode_dict\n    yield from chunks\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/encoder.py\", line 406, in _iterencode_dict\n    yield from chunks\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/encoder.py\", line 439, in _iterencode\n    o = _default(o)\n        ^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/encoder.py\", line 180, in default\n    raise TypeError(f'Object of type {o.__class__.__name__} '\nTypeError: Object of type bool is not JSON serializable\n",
+  "result_file_created": false,
+  "checks": "Not persisted and not claimed as passed.",
+  "correction": "Convert the actual-R11 comparison passed flag explicitly to Python bool. No model, theorem, interval box, numerical threshold or panel change."
+}

@@ -1,0 +1,96 @@
+{
+  "count_derivation": "1080 lower-law +648 dominance +60 cached TV risks +7 mixtures =1795; rounding has no new tail call",
+  "event": "wsp0b80-fixed-c-robust-law-synthetic-once-v1",
+  "execution": {
+    "argv": [
+      "/bin/sh",
+      "/workspace/scratch/0b80cd98f64f/fixed_c_robust_law/run_once.sh"
+    ],
+    "exclusive_output_directory": "run_once",
+    "failure_retained": true,
+    "retry_permitted": false
+  },
+  "expected_counts": {
+    "TV_distribution_pairs": 225,
+    "best_atom_only_bound": "3/2",
+    "best_common_threshold": "2/3",
+    "lower_law_comparisons": 243,
+    "mixture_laws": 7,
+    "rounding_pairs": 243,
+    "tail_fill_calls": 1795,
+    "weak_dominance_pairs": 81,
+    "worst_mixture_CVaR": "4/3",
+    "worst_mixture_weight": "2/3"
+  },
+  "independent_static_review": {
+    "bytes": 2971,
+    "sha256": "c0d0c2adb93e5b1d72586b8ca8bc76990975f76c3f2441f68ac2a6cfa37b28c2"
+  },
+  "inputs": {
+    "FIXTURES.json": {
+      "bytes": 1179,
+      "sha256": "91b44c77ed5ab1f2b7f4a847c9190618ded5b0182d6ba9acfc757b8ebe14c891"
+    },
+    "MATHEMATICS_ZH.md": {
+      "bytes": 10615,
+      "sha256": "efb9ac9203b24e4f7fcaa3963ca15d0e4b5048aabd38223e731448aa7dbaf557"
+    },
+    "robust_checks.py": {
+      "bytes": 13395,
+      "sha256": "aa6fd8f758735e012942b57e284ce288401ba9c7cd837c3fab8ce92442d2041d"
+    },
+    "run_once.sh": {
+      "bytes": 150,
+      "sha256": "f0a50b5861b9c876011ba4ef0e9eda5a74503deb3465985cc49180f550e28ca5"
+    }
+  },
+  "limits": {
+    "CPU_soft_hard_seconds": [
+      5,
+      5
+    ],
+    "address_space_bytes": 268435456,
+    "affinity_count": 1,
+    "alarm_seconds_through_stdout_flush": 8,
+    "core_bytes": 0,
+    "external_GNU_timeout_KILL_seconds": 10,
+    "file_size_bytes": 65536,
+    "full_process_termination_required": true,
+    "nice_min": 15,
+    "nofile": 32,
+    "stdout_not_in_written_file_bytes": true,
+    "written_START_RESULT_total_bytes": 131072
+  },
+  "parent_authorization": "Root delegated implementation, independent static review, freeze, one bounded synthetic execution and publication; no real305 work authorized by this protocol.",
+  "pre_freeze_change": {
+    "diff": {
+      "bytes": 564,
+      "sha256": "c1ba9dbde6ec2bb9b23ab0107b9e6adce22da41d1170d7f9cb7445bd6443a85f"
+    },
+    "new_source": {
+      "bytes": 13395,
+      "sha256": "aa6fd8f758735e012942b57e284ce288401ba9c7cd837c3fab8ce92442d2041d"
+    },
+    "old_source": {
+      "bytes": 13383,
+      "sha256": "805907f1bcc23690eb6df4ed85869365d6c57bf1167f920fa6c00864b2ec2ea1"
+    },
+    "only_change": "retain alarm through final stdout flush; cancel after explicit flush",
+    "scientific_loop_change": false
+  },
+  "risk_scope": "fixed synthetic mean, hinge, exact upper-tail CVaR, TV and coin-coupling; not statistical coverage or actual model quality",
+  "schema": "hepta.fixed-c.robust-law.synthetic-protocol.v1",
+  "scope": {
+    "Actor": 0,
+    "DP": 0,
+    "LP": 0,
+    "RNG": 0,
+    "actual305_candidate_reads": 0,
+    "dyadic_reexecution": false,
+    "native_HIA": 0,
+    "provider": 0,
+    "real_worlds": 0
+  },
+  "status": "FROZEN_BEFORE_SINGLE_EXECUTION",
+  "tail_reference": "each of 1795 descending atom-fill calls must equal independent single-law min-eta hinge result"
+}

@@ -1,0 +1,67 @@
+{
+  "schema": "wsp.head147.numeric-contract.toy-fixtures.v1",
+  "scope": "synthetic constants only; no actual checkpoint, graph, Q, hidden or optimizer",
+  "case_count": 12,
+  "binary64_words": {
+    "one": "3ff0000000000000",
+    "minus_one": "bff0000000000000",
+    "half_ulp_at_one": "3ca0000000000000",
+    "competitor": "3c90000000000000",
+    "min_subnormal": "0000000000000001"
+  },
+  "expected_stored_words": {
+    "parent_action0": "0000000000000000",
+    "candidate_action0": "3ca0000000000000",
+    "action1": "3c90000000000000",
+    "rounded_half_min_subnormal": "0000000000000000",
+    "rounded_radius_candidate": "3ff0000000000001"
+  },
+  "qp_cases": [
+    {
+      "id": "qp_exact_optimum_2d",
+      "A": [["1", "0"], ["0", "1"], ["-1", "-1"]],
+      "b": ["0", "0", "-2"], "d": ["-1", "2"], "delta": ["0", "2"],
+      "lambda": ["1", "0", "0"], "known_optimum": ["0", "2"],
+      "expected": {"primal_feasible": true, "dual_feasible": true, "P": "1/2", "D": "1/2", "algebra_gap": "0"}
+    },
+    {
+      "id": "qp_feasible_positive_gap_2d",
+      "A": [["1", "0"], ["0", "1"], ["-1", "-1"]],
+      "b": ["0", "0", "-2"], "d": ["-1", "2"], "delta": ["1/4", "7/4"],
+      "lambda": ["1", "0", "0"], "known_optimum": ["0", "2"],
+      "expected": {"primal_feasible": true, "dual_feasible": true, "P": "13/16", "D": "1/2", "algebra_gap": "5/16"}
+    },
+    {
+      "id": "qp_infeasible_primal_must_reject",
+      "A": [["1", "0"], ["0", "1"], ["-1", "-1"]],
+      "b": ["0", "0", "-2"], "d": ["-1", "2"], "delta": ["-1/4", "7/4"],
+      "lambda": ["1", "0", "0"], "known_optimum": null,
+      "expected": {"primal_feasible": false, "dual_feasible": true, "P": "5/16", "D": "1/2", "algebra_gap": "-3/16"}
+    },
+    {
+      "id": "qp_negative_dual_must_reject",
+      "A": [["1", "0"], ["0", "1"], ["-1", "-1"]],
+      "b": ["0", "0", "-2"], "d": ["-1", "2"], "delta": ["0", "2"],
+      "lambda": ["-1", "0", "0"], "known_optimum": null,
+      "expected": {"primal_feasible": true, "dual_feasible": false, "P": "1/2", "D": "-3/2", "algebra_gap": "2"}
+    },
+    {
+      "id": "qp_negative_A_sign_1d",
+      "A": [["-1"]], "b": ["-1"], "d": ["2"], "delta": ["1"],
+      "lambda": ["1"], "known_optimum": ["1"],
+      "expected": {"primal_feasible": true, "dual_feasible": true, "P": "1/2", "D": "1/2", "algebra_gap": "0"}
+    },
+    {
+      "id": "qp_zero_row_feasible",
+      "A": [["0"]], "b": ["0"], "d": ["1/3"], "delta": ["1/3"],
+      "lambda": ["0"], "known_optimum": ["1/3"],
+      "expected": {"primal_feasible": true, "dual_feasible": true, "P": "0", "D": "0", "algebra_gap": "0"}
+    },
+    {
+      "id": "qp_empty_set_zero_gap_must_reject",
+      "A": [["0"]], "b": ["1"], "d": ["0"], "delta": ["0"],
+      "lambda": ["0"], "known_optimum": null,
+      "expected": {"primal_feasible": false, "dual_feasible": true, "P": "0", "D": "0", "algebra_gap": "0"}
+    }
+  ]
+}

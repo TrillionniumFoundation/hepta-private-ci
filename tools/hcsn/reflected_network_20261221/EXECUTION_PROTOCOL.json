@@ -1,0 +1,139 @@
+{
+  "schema": "hcsn.reflected-network.fixed-qualification-and-bp-pilot.v1.20261221",
+  "status": "fixed-before-first-coupled-network-execution",
+  "scope": "numerical derivative qualification followed by a fixed small-data fine-tuning pilot; no model superiority claim",
+  "core_contract": "PROTOCOL.json",
+  "actual_case_authority": "This file fixes the executed cases; PROTOCOL.json contains earlier recommendations, not additional completed experiments.",
+  "initializer": {
+    "file": "fixtures/initializer.f64le",
+    "bytes": 1328,
+    "sha256": "a009c7ad20d62c2f179f429fa87ac59add1a40bd5bfb8432aa4a48a2d186e0e9",
+    "provenance": "fixtures/SOURCE.json",
+    "interpretation": "numeric warm start from an already trained absorbing profile, explicitly imported into the new reflected profile"
+  },
+  "data": {
+    "fit_examples": 5999,
+    "fit_sha256": "02158986a9070faad0c03ff6ccc6528bad5d745b3b0f1b7b997efa7cafef025b",
+    "development_examples": 1495,
+    "development_sha256": "ea7433fb6da645255eabed3b2ef3540fdb44fcc0e01ddad47335bb6cbd8430d6",
+    "input_shape": "8 original five-feature points, each repeated10 times, T=80",
+    "development_status": "already exposed, not independent test",
+    "official_test": "not read"
+  },
+  "whole_network_qualification": {
+    "fit_sample": 17,
+    "CE_case": {
+      "T": 80,
+      "all_parameter_coordinates": 166,
+      "parameter_fd_steps": [
+        1e-05,
+        1e-06
+      ],
+      "all_input_coordinates": 400,
+      "input_fd_steps": [
+        1e-06
+      ]
+    },
+    "B3_case": {
+      "T": 16,
+      "input": "first16 timesteps of the same sample",
+      "initial_boundary_all_cells": -0.225,
+      "logit_cotangent": "(i-4.5)/10 for i=0..9",
+      "initial_parameter_coordinates": [
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75
+      ],
+      "fd_steps": [
+        1e-05,
+        1e-06
+      ],
+      "dense_parameter_direction": "0.01*cos(i+1)",
+      "dense_input_direction": "0.01*sin(5*t+j+1)",
+      "mixed_direction_checks": 2
+    },
+    "saturation_cases": {
+      "raw_bias_and_raw_initial_boundary": [
+        -80,
+        80
+      ],
+      "T": 80,
+      "gate": "forward legality, exact zero escape, mass<=1e-10 and probability>=-1e-14; no FD requirement"
+    },
+    "trace_modes": "retained and omitted logits/features bitwise identical on CE case",
+    "causal_zero": "same-old-frame lower-to-upper coupling makes final-time input gradients structurally zero; nonzero is not required for every coordinate",
+    "scaled_error": "abs(a-fd)/(1+abs(a)+abs(fd))",
+    "error_limit": 5e-06,
+    "comparisons": 750,
+    "omitted_forwards": 1503,
+    "retained_forwards": 2,
+    "VJP_calls": 2,
+    "reverse_steps": 96,
+    "derivative_scope": "fixed physical parameters; analytic field derivatives numerically evaluated, not an exact real-program C2 claim for the finite Taylor branch"
+  },
+  "local_qualification": {
+    "source": "local_checks.rs",
+    "law_cases": "3 fixed mass-zero state/velocity directions by2 FD steps, nonzero old age0 release and top mass0.4",
+    "phase_cases": "8 cells by2 single-channel seeds by(boundary plus3 mass-zero probability directions) by2 steps",
+    "fd_steps": [
+      1e-05,
+      1e-06
+    ],
+    "scaled_error_limit": 5e-06,
+    "comparisons": 134,
+    "law_calls": 13,
+    "law_pullbacks": 1,
+    "phase_observation_calls": 256,
+    "phase_pullbacks": 16,
+    "scaled_error": "abs(a-fd)/(1+max(abs(a),abs(fd)))"
+  },
+  "pilot": {
+    "prerequisite": "qualification process succeeds and saved SUMMARY.tsv passed is true",
+    "optimizer": "plain full166-parameter mean-minibatch SGD",
+    "updates": 24,
+    "batch_size": 32,
+    "learning_rate": 0.01,
+    "training_sample": "(37*(32*update+j)+17)%1000, update=0..23,j=0..31",
+    "training_examples": 768,
+    "fit_evaluation_indices": "(37*i+17)%1000, i=0..255",
+    "development_evaluation": "all1495, once before training and once after final fixed update",
+    "retained_training_forwards": 768,
+    "VJP_calls": 768,
+    "reverse_steps": 61440,
+    "omitted_evaluation_forwards": 3502,
+    "parameter_write": "all166 allowed; save every update checkpoint and full mean gradient",
+    "selection": "none; retain fixed final checkpoint regardless of development results",
+    "no_adaptation": [
+      "no learning-rate change",
+      "no clipping",
+      "no best-development selection",
+      "no early-stop tuning",
+      "no extra candidate retry"
+    ],
+    "timing": "native train interval includes batch loading, retained forward, reverse, updates, checkpoint and trace writes; executor also records whole process including all evaluations"
+  },
+  "execution": {
+    "phase_order": [
+      "compile_verify",
+      "verify",
+      "compile_pilot",
+      "pilot"
+    ],
+    "failure": "stop next phases, retain partial artifacts and unknown work; fixes require a new attempt directory",
+    "environment": "current workspace CPU, no claim of Colab/Kaggle/GPU execution",
+    "resources": "compile only when sufficient actual disk space is available; preserve original evidence",
+    "all_source_hashes": "frozen input receipt and archive bind exact final source after formatting"
+  },
+  "limits": [
+    "not from-scratch pretraining",
+    "not independent generalization",
+    "not a multimodal foundation model",
+    "not a HIA execution",
+    "not a matched time-to-quality advantage experiment"
+  ]
+}

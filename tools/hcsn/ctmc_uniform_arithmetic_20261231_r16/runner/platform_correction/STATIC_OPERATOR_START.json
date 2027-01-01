@@ -1,0 +1,35 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-I",
+      "-B",
+      "-c",
+      "import os,sys,time,signal,resource\nSTART=time.monotonic()\nsignal.signal(signal.SIGALRM,signal.SIG_DFL)\nsignal.pthread_sigmask(signal.SIG_UNBLOCK,{signal.SIGALRM})\nsignal.setitimer(signal.ITIMER_REAL,15)\nos.sched_setaffinity(0,{2})\nresource.setrlimit(resource.RLIMIT_AS,(192<<20,192<<20))\nresource.setrlimit(resource.RLIMIT_CPU,(10,12))\nresource.setrlimit(resource.RLIMIT_FSIZE,(4<<20,4<<20))\nimport ast,hashlib,json\nfrom pathlib import Path\ndata=json.load(sys.stdin)\nroot=Path(\"/home/qian-qi/work/hcsn-audit-3c210f35677b/r16_runner_source_v2_no_platform\")\nroot.mkdir(mode=0o700,exist_ok=False)\nrows={}\nfor name,text in data[\"files\"].items():\n raw=text.encode()\n with (root/name).open(\"xb\") as out:\n  assert out.write(raw)==len(raw);out.flush();os.fsync(out.fileno())\n assert (root/name).read_bytes()==raw\n rows[name]={\"path\":name,\"bytes\":len(raw),\"sha256\":hashlib.sha256(raw).hexdigest()}\nast.parse(data[\"files\"][\"run_isolated.py\"],filename=\"run_isolated.py\")\nmanifest={\"schema\":\"hepta.hcsn.r16.runner-manifest.v1\",\n \"request_id\":\"hcsn-ctmc-uniform-arithmetic-r16-20261231-v1\",\n \"science_commit\":\"e793d03d54cda792fd7f1e3da968bb2ba7a1db3f\",\n \"source_manifest_sha256\":\"d393776a3b3eb8752e92d2d41a5227745992ba3cbc03893a772c85ae99179ee4\",\n \"runner\":rows[\"run_isolated.py\"],\"resource_contract\":rows[\"RESOURCE_CONTRACT_ZH.md\"],\n \"limits\":{\"whole_program_seconds\":60,\"complete_scientific_entry_seconds\":30,\n  \"address_space_bytes\":192<<20,\"CPU\":[45,50],\"FSIZE\":4<<20,\"scientific_file_bytes\":(3<<20)-8192,\n  \"scientific_total_bytes\":30<<20,\"archive_parts\":12,\"archive_part_bytes\":3<<20,\n  \"archive_total_bytes\":31<<20,\"ordinary_input_bytes\":3738658,\"subprocesses\":0}}\nmanifest_text=json.dumps(manifest,indent=2,sort_keys=True)+\"\\n\"\n(root/\"RUNNER_MANIFEST.json\").write_text(manifest_text)\nassert (root/\"RUNNER_MANIFEST.json\").read_text()==manifest_text\nreceipt={\"schema\":\"hepta.hcsn.r16.runner-static-preparation.v1\",\"accepted\":True,\"files\":rows,\"supersedes_static_preparation_only\":\"da494d142a3981dd318adad55894b3bb6bc44374\",\"change\":\"replace platform.platform with sys.platform and os.uname five fields\",\n \"manifest\":{\"bytes\":len(manifest_text.encode()),\"sha256\":hashlib.sha256(manifest_text.encode()).hexdigest()},\n \"ast_parse_calls\":1,\"parsed_file\":\"run_isolated.py\",\"wrapper_runtime_executions\":0,\n \"source_imports\":0,\"numerical_qualification_executions\":0,\"new_poisson_tables\":0,\"new_ODE_solves\":0,\n \"elapsed_seconds\":time.monotonic()-START,\"python\":sys.version,\n \"resources\":{\"affinity\":sorted(os.sched_getaffinity(0)),\"AS\":resource.getrlimit(resource.RLIMIT_AS),\n \"CPU\":resource.getrlimit(resource.RLIMIT_CPU),\"FSIZE\":resource.getrlimit(resource.RLIMIT_FSIZE)}}\nreceipt_text=json.dumps(receipt,indent=2,sort_keys=True)+\"\\n\"\n(root/\"STATIC_PREPARATION.json\").write_text(receipt_text)\nprint(json.dumps({\"root\":str(root),\"receipt\":receipt,\"receipt_text\":receipt_text,\n \"manifest_text\":manifest_text},sort_keys=True),flush=True)\n"
+    ],
+    "created_unix_ms": 1798749671805,
+    "cwd": "/home/qian-qi/work/hcsn-audit-3c210f35677b",
+    "env_keys": [],
+    "executable": "/usr/bin/python3",
+    "execution_mode": "operator",
+    "host": "rog",
+    "id": "1a2cdd5d17d-13a23-5a55",
+    "idempotency_key": "hcsn-r16-runner-no-platform-ast-20261231-v1",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2cdd5d17d-13a23-5a55",
+    "request_digest": "fd6dd7e80fa30ba7e1bb9d5ed0eed43172ef035bc62ce921fe38c66cbc71727b",
+    "request_fingerprint": 18261489455751957415,
+    "ssh_target": "rog-ts",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a2cdd5d17d-13a23-5a55"
+  },
+  "launch": {
+    "backend": "systemd",
+    "launcher_pid": null,
+    "ok": true,
+    "unit": "hepta-runtime-job-1a2cdd5d17d-13a23-5a55"
+  },
+  "local_record_pending": false,
+  "reused": false
+}

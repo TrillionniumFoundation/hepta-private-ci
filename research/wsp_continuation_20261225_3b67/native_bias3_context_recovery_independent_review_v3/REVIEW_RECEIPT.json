@@ -1,0 +1,74 @@
+{
+  "all_frozen_files_before_after_equal": true,
+  "blockers": [],
+  "environment_manifest": {
+    "bytes": 101723,
+    "path": "<WORKSPACE_ROOT>/hepta-private-ci/research/wsp_continuation_20261225_3b67/native_bias3_patch_v1/reference/NORM_ENVIRONMENT_MANIFEST.json",
+    "sha256": "9aa9d78c758bd4a7fb2318e21b02b85cf00ba721639bf0c408147ce310da3e24"
+  },
+  "execution_authorized_by_this_review": false,
+  "frozen_file_count": 64,
+  "new_HIA_Core_native_oracle_model_PMF_TEST": 0,
+  "new_fixture_runs": 0,
+  "new_target_imports": 0,
+  "official_api_sources": {
+    "ToolClient": {
+      "bytes": 26017,
+      "path": "<WORKSPACE_ROOT>/hepta_compiler_original_4c1b7b8/tools/hia_agent_native_qualification.py",
+      "sha256": "6c3cc066fec04a9a70963c0c974c14a81af73a5dc3a21ae295cfd9dbaab05dbd"
+    },
+    "actual_service_overlay": {
+      "bytes": 260669,
+      "path": "<WORKSPACE_ROOT>/hepta-private-ci/research/wsp_continuation_20261225_3b67/native_core_budget_v1/overlay/hepta/hia_agent_service.py",
+      "sha256": "3da0463280cfa21909c03e90097d12710bb6b785abd7e110577676cb138fab4b"
+    },
+    "original_contract": {
+      "bytes": 31350,
+      "path": "<WORKSPACE_ROOT>/hepta_compiler_original_4c1b7b8/hepta/hia_agent_contract.py",
+      "sha256": "ced846e4cd7761a9b20040dc34db3daf67a1b99cb62f825d3206a022e9dc42de"
+    },
+    "original_store": {
+      "bytes": 21825,
+      "path": "<WORKSPACE_ROOT>/hepta_compiler_original_4c1b7b8/hepta/hia_agent_store.py",
+      "sha256": "d51503beefbf043075deb7e626f1810b42d8842a51da21f4f71abddf1a3f0f9e"
+    }
+  },
+  "passed": true,
+  "patches": [
+    {
+      "diff": "RUN.v2_to_v3.diff",
+      "matches_exact_before_and_after": true,
+      "source": "RUN.py"
+    },
+    {
+      "diff": "owned_patch_route.v2_to_v3.diff",
+      "matches_exact_before_and_after": true,
+      "source": "owned_patch_route.py"
+    },
+    {
+      "diff": "FINAL_GATE.v2_to_v3.diff",
+      "matches_exact_before_and_after": true,
+      "source": "FINAL_GATE.py"
+    },
+    {
+      "diff": "PROTOCOL.v2_to_v3.diff",
+      "matches_exact_before_and_after": true,
+      "source": "PROTOCOL.json"
+    },
+    {
+      "diff": "CONTRACT.v2_to_v3.diff",
+      "matches_exact_before_and_after": true,
+      "source": "CONTRACT.json"
+    }
+  ],
+  "review": {
+    "bytes": 4732,
+    "sha256": "347eb2aa6138e274ad64fd3903308e92689236c62df52bf00988f40a28a0d4f7"
+  },
+  "schema": "hepta.bias3-context-recovery.independent-static-review.v1",
+  "source_freeze": {
+    "bytes": 10282,
+    "sha256": "81312cdc4dd92a0545a811a2f4a1cc6f4b28479f891ef6a6c144266f7b083115"
+  },
+  "source_modifications": 0
+}

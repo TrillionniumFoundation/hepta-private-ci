@@ -1,0 +1,231 @@
+{
+  "schema": "hepta.hcsn.fixed-H.history-probe-protocol.v1",
+  "status": "sealed_before_new_fitting",
+  "purpose": "Diagnose whether retaining eight observation times improves fixed-feature linear readout relative to the last observation only.",
+  "prior_information": {
+    "development_previously_exposed": true,
+    "independent_test_available": false,
+    "prior_pilot_commit": "836edf60ca41ba26eee07a67fb123d554d1c5c44",
+    "pilot_seeds_with_outcome_metrics_inspected_before_draft": [
+      11,
+      29
+    ],
+    "additional_pilot_seed_audit_available_during_draft": [
+      47,
+      71
+    ],
+    "motivating_observation": "Previously inspected seed 11 endpoint Call/Risk channels were reported to be highly correlated (approximately 0.9996); this is exploratory motivation, not a selection threshold.",
+    "known_pilot_development": {
+      "11": {
+        "hcsn_initial": {
+          "correct": 47,
+          "rows": 256,
+          "mean_ce": 2.2647080565468074
+        },
+        "hcsn_frozen_ce_newton": {
+          "correct": 128,
+          "rows": 256,
+          "mean_ce": 1.4043468260147578
+        },
+        "hcsn_frozen_ridge": {
+          "correct": 132,
+          "rows": 256,
+          "mean_ce": 2.137225483209016
+        },
+        "hcsn_joint_adam": {
+          "correct": 155,
+          "rows": 256,
+          "mean_ce": 1.187341016173085
+        },
+        "matched_tanh_reservoir_ce_newton": {
+          "correct": 150,
+          "rows": 256,
+          "mean_ce": 1.3005169044084406
+        }
+      },
+      "29": {
+        "hcsn_initial": {
+          "correct": 35,
+          "rows": 256,
+          "mean_ce": 2.3001387761035184
+        },
+        "hcsn_frozen_ce_newton": {
+          "correct": 128,
+          "rows": 256,
+          "mean_ce": 1.6264084292210705
+        },
+        "hcsn_frozen_ridge": {
+          "correct": 120,
+          "rows": 256,
+          "mean_ce": 2.1417846335381485
+        },
+        "hcsn_joint_adam": {
+          "correct": 121,
+          "rows": 256,
+          "mean_ce": 1.5494572794751096
+        },
+        "matched_tanh_reservoir_ce_newton": {
+          "correct": 149,
+          "rows": 256,
+          "mean_ce": 1.2262318786587514
+        }
+      }
+    },
+    "no_outcome_based_seed_or_arm_selection": true
+  },
+  "seeds": [
+    11,
+    29,
+    47,
+    71,
+    101
+  ],
+  "data": {
+    "prepared_data": "../fixed_upper_pilot_20261222/data/DATA.npz",
+    "data_sha256": "511c6e1573c8a848ebfcdda27d554e68e157d7a7344fbf02154ab9837f7ec26c",
+    "manifest_sha256": "5df39b22cbfdfd1cdc625d47ca1b542bdf39717770234fb8c19d917bbb8b0737",
+    "loader": "unchanged frozen pilot prepare.load_data; original row identities and preprocessing retained",
+    "fit_rows": 128,
+    "development_rows": 256,
+    "shape": [
+      8,
+      5
+    ],
+    "classes": 10,
+    "fit_selection": "(37*i+17)%5999, i=0..127",
+    "development_selection": "(53*i+11)%1495, i=0..255",
+    "preprocessing": "stored f32 converted exactly to f64; eight original observations, one physics step each; no repetition or augmentation",
+    "development_use": "Read input identities with load_data; extract all development representations/designs and evaluate only after all five fit endpoints are locked; no selection."
+  },
+  "network": {
+    "cells": 3,
+    "bins": 16,
+    "delay_bins": 4,
+    "input_size": 5,
+    "relaxation": 5,
+    "physics": "unchanged frozen FixedUpperModel defaults",
+    "body": "unchanged frozen pilot run_seed.initialize(network,seed); fixed throughout; its random head is discarded",
+    "initial_state": "unchanged closed-loop B3 initializer",
+    "hcsn_history": "8 x 3 x 2 actual-boundary Call/Risk; reshape with time then cell then channel in C order"
+  },
+  "reservoir": {
+    "dimension": 6,
+    "B": "PCG64(seed+10000) standard_normal((6,5))/sqrt(5), identical to frozen pilot",
+    "initial": "zeros",
+    "update": "r=.5*r+.5*tanh(B@u+.2*r)",
+    "history": "all eight post-update states; time then state coordinate in C order"
+  },
+  "arms": [
+    {
+      "name": "hcsn_last6",
+      "features": 6,
+      "head_parameters": 70,
+      "representation": "last of eight HCSN observations, cell-major Call/Risk"
+    },
+    {
+      "name": "hcsn_history48",
+      "features": 48,
+      "head_parameters": 490,
+      "representation": "all eight HCSN observations flattened"
+    },
+    {
+      "name": "reservoir_last6",
+      "features": 6,
+      "head_parameters": 70,
+      "representation": "last of eight reservoir states"
+    },
+    {
+      "name": "reservoir_history48",
+      "features": 48,
+      "head_parameters": 490,
+      "representation": "all eight reservoir states flattened"
+    },
+    {
+      "name": "input_flat40",
+      "features": 40,
+      "head_parameters": 410,
+      "representation": "original 8 x 5 inputs flattened"
+    }
+  ],
+  "primary_comparison": [
+    "hcsn_history48",
+    "reservoir_history48"
+  ],
+  "standardization": {
+    "scope": "own initial fit features for each arm",
+    "formula": "(x-mean)/max(population_std,1e-4)",
+    "intercept": true,
+    "frozen_for_development": true
+  },
+  "frozen_ce": {
+    "objective": "sum CE + .5*||W||^2",
+    "prior": "all-zero head of shape(features+1,10), including intercept",
+    "lambda": 1,
+    "max_iterations": 30,
+    "stationarity_relative": 1e-10,
+    "armijo_c": 0.0001,
+    "shrink": 0.5,
+    "max_backtracks": 20,
+    "solver": "unchanged frozen readout.Head/newton with exact Hessian Cholesky"
+  },
+  "recording": {
+    "dense_optimizer_arrays": "Every 2D weights/gradient/direction/trial matrix is stored losslessly as binary64 in PARAMETERS.npz; TRACE.json retains shape/dtype/key references. No trace truncation.",
+    "retain": "Full successful sample histories at every original observation time; partial prefixes on failure; input identities and SHA; every endpoint, logit, head, standardizer, optimizer status and trajectory; separate phase wall/CPU.",
+    "members": [
+      "RESULTS.json",
+      "TRACE.json",
+      "PARAMETERS.npz",
+      "OUTPUTS.npz"
+    ],
+    "failures": "Preserve failed/partial seeds and exceptions; never silently retry, change initialization or choose an endpoint using development.",
+    "endpoint": "Each Newton return including stationary, iteration_limit or line_search_failed is retained; a raised exception stops that seed and prevents development extraction."
+  },
+  "aggregation": {
+    "seeds": "fixed five, no omission or imputation",
+    "summaries": "mean, sample std(ddof=1), same-seed paired differences; incomplete five-seed aggregation explicitly marked",
+    "metrics": [
+      "fit mean CE",
+      "fit correct/128",
+      "development mean CE",
+      "development correct/256"
+    ]
+  },
+  "limits": {
+    "per_seed_wall_seconds": 600,
+    "packaging_reserve_seconds": 45,
+    "artifacts_bytes": 16777216,
+    "blas_threads": 1,
+    "route": "task-owned Colab CPU public data profile",
+    "body_bp_calls": 0
+  },
+  "cloud": {
+    "request_id_template": "hcsn-c0011f66-fixedh-history-probe-20261222-s{seed}-v2",
+    "artifact_template": "HISTORY_SEED_{seed}.zip"
+  },
+  "interpretation": [
+    "Exploratory representation/history bottleneck diagnostic; development already exposed and no independent test.",
+    "HCSN48 versus reservoir48 is the primary equal-feature-dimension and equal-head-parameter comparison.",
+    "Last6 versus history48 changes the linear head from 70 to 490 parameters; gains do not by themselves isolate temporal information from readout capacity.",
+    "The input40 baseline has 410 head parameters. Different-dimension arms are not matched-parameter comparisons.",
+    "Feature generators, frozen body parameter counts and compute budgets differ even for equal output dimension.",
+    "All bodies are fixed and no BP is performed; this does not establish a replacement for end-to-end representation learning.",
+    "Fixed endpoints and descriptive five-seed differences do not establish time-to-quality, energy or large-model superiority.",
+    "The raw input40 representation and zero-prior solver are deterministic across seeds; its repeated result is a common baseline, not five independent data replications."
+  ],
+  "execution_amendment": {
+    "previous_sealed_commit": "17393c34600d922a62b3bb2b55916eb45b22b9ce",
+    "previous_protocol_sha256": "0a56ba2ec5db516b118ffdd275ea7f838908415cb298a17bb4f2793062e19784",
+    "scope": "Transport request generation only, before the first scientific dispatch or fit; Colab CPU route, algorithm, data, seeds, arms, objective and budgets unchanged.",
+    "retired_request": "hcsn-c0011f66-fixedh-history-probe-20261222-s11-v1",
+    "reason": "Original execute returned ACCOUNT_OR_REQUEST_BUSY; subsequent same-request inspect returned PLANNED with empty effects/receipts and no adapter job or allocation.",
+    "retired_execute_job": "1a2a0f12912-d253-ef81",
+    "zero_effects_inspection_job": "1a2a0f3de1f-d253-eff3",
+    "zero_effects_inspection_stdout_sha256": "2c590a0ac1ba1791cb7a979438c48ed20aeae13aaa1dc246410827bd5535ba7e",
+    "old_request_will_not_be_executed_again": true,
+    "new_request_policy": "Use a freshly evaluated ready task-owned Colab CPU account; preserve original rejected request and all five new outcomes.",
+    "scientific_runs_before_amendment": 0,
+    "history_outcome_metrics_observed_before_amendment": false,
+    "prior_pilot_all_five_results_available": true,
+    "post_pilot_outcome_scientific_settings_changes": 0
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "schema": "wsp.pocket4.catchup-A.static-self-review.v1",
+  "mode": "AST and source only; no target module import or execution",
+  "source_bytes": 24505,
+  "source_sha256": "18a6c0d406bf03cc82b5432b3ae04f7ce89740a7d50a741fdc2215ef527fb7fa",
+  "imports": [
+    "datetime",
+    "hashlib",
+    "json",
+    "math",
+    "os",
+    "re",
+    "resource",
+    "selectors",
+    "signal",
+    "stat",
+    "subprocess",
+    "sys",
+    "time"
+  ],
+  "checks": {
+    "ast_parsed": true,
+    "one_fixed_Popen_site": true,
+    "no_network_model_imports_or_eval_exec": true,
+    "no_create_rw_open_flags": true,
+    "two_stream_bounded_commands": true,
+    "hfx_body_reads": 0,
+    "journal_pread_max": 2,
+    "fixed_redacted_exception_codes": true,
+    "parent_child_cpu_partition": [
+      3,
+      1,
+      1
+    ],
+    "parent_child_AS_partition": [
+      134217728,
+      134217728
+    ],
+    "max_concurrent_direct_children": 1,
+    "probe_runs": 0,
+    "new_live_target_reads": 0
+  }
+}

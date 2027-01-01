@@ -1,0 +1,1701 @@
+{
+  "schema": "hepta.hcsn.newmodules-colab-crosscheck.v1",
+  "request_id": "hcsn-3c210-crosscheck-newmodules-20261230-v1",
+  "scope": "Independent environment qualification of restored time/feature gauges, phase feedback, and drift/paired guards; no training-performance benchmark.",
+  "source_manifest": {
+    "schema": "hepta.hcsn.newmodules-source-manifest.v1",
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "request_id": "hcsn-3c210-crosscheck-newmodules-20261230-v1",
+    "provider": "colab",
+    "accelerator": "cpu",
+    "resource_profile": "public-ml-600s-work1g-art32m-v1",
+    "execution_timeout_seconds": 180,
+    "artifact_name": "hcsn_newmodules_cloud_results.json",
+    "source_commits": {
+      "parameter_gauge": "a7430ad202cbb165f573c4e0222a1b762e05a747",
+      "phase_feedback": "46d6e0d5ef0d36689d3b014daa58ee415be698bb",
+      "feature_gauge": "95d0b96aa01d78d0d142867d5c96055a515f913b",
+      "drift_and_paired_guards": "98e82fe03800f1fcfeaec8b9ed11dff49a4345a1",
+      "original_stem_dependencies": "6d341283fb8c4eda5b147f77b4c8fb09c7e305ef"
+    },
+    "scope": "Independent environment qualification of restored modules only; no unrelated old qualification, training, or performance benchmark.",
+    "files": [
+      {
+        "path": "tools/hcsn/calibrated_operator_r11_20261031/numerics/kernel.py",
+        "source_commit": "a7430ad202cbb165f573c4e0222a1b762e05a747",
+        "git_blob": "509a4811d9f6ac9b96ef8933e82bd8ad6045f040",
+        "sha256": "1a7fb9480bca8fd127241b2488834bc682626f817469f8a69e07097f74adf4b6",
+        "bytes": 11926
+      },
+      {
+        "path": "tools/hcsn/direct_stem_20261227/program.py",
+        "source_commit": "6d341283fb8c4eda5b147f77b4c8fb09c7e305ef",
+        "git_blob": "dea5f6e00ac187ce3538e9e5f9c7c45d171fc950",
+        "sha256": "5de6d87a9d38700edb65766c1f2129bbd8a47b405b276b5b78191dea9f67f081",
+        "bytes": 11578
+      },
+      {
+        "path": "tools/hcsn/direct_stem_20261227/source_profiles.py",
+        "source_commit": "6d341283fb8c4eda5b147f77b4c8fb09c7e305ef",
+        "git_blob": "78ed062dd3ebb4cedc8b94f082f1ad0dbca5e04f",
+        "sha256": "5b43bbe8785e649ae18f1d6cd159436fcb3c3e4af18d574c8d439d58055c53ff",
+        "bytes": 4831
+      },
+      {
+        "path": "tools/hcsn/direct_stem_20261227/upstream/config.py",
+        "source_commit": "6d341283fb8c4eda5b147f77b4c8fb09c7e305ef",
+        "git_blob": "2d8cece354840fc1aa952d3d54ea67e97fe9d892",
+        "sha256": "82686f883b18754989cf09ed63f972168576a2bf2967073e4793eeb0f4da909e",
+        "bytes": 4854
+      },
+      {
+        "path": "tools/hcsn/direct_stem_20261227/upstream/model.py",
+        "source_commit": "6d341283fb8c4eda5b147f77b4c8fb09c7e305ef",
+        "git_blob": "36f6c71d0b01cfab16bb28f2d6e22041587444cd",
+        "sha256": "3e9df1af745713b8f974836a91a2ef3c7a95ead66229235cc796e9143de1b8e3",
+        "bytes": 13012
+      },
+      {
+        "path": "tools/hcsn/feature_gauge_20261230/gauge.py",
+        "source_commit": "95d0b96aa01d78d0d142867d5c96055a515f913b",
+        "git_blob": "739421c1ade3f1e4dae0b58bc689acfa241f0709",
+        "sha256": "d17a6e4ae20c6322c7ca06a5df54145074c0aeb6ee1ed9368cfded6002463e8d",
+        "bytes": 4769
+      },
+      {
+        "path": "tools/hcsn/feature_gauge_20261230/verify.py",
+        "source_commit": "95d0b96aa01d78d0d142867d5c96055a515f913b",
+        "git_blob": "c9e0eaa07d46311ae61cd6b5f81a67c505df1532",
+        "sha256": "f17ee0adc35372079ab8fa333794370bd2fad749453bb8e35630d356492684e7",
+        "bytes": 9945
+      },
+      {
+        "path": "tools/hcsn/foundation_20261227/artifacts.py",
+        "source_commit": "6d341283fb8c4eda5b147f77b4c8fb09c7e305ef",
+        "git_blob": "e654088f3b7709cf71b32df1aafd714835a860b4",
+        "sha256": "9cbe03abfb79acf7a00991c7f9b1f867bd08253b2aa647bd81bb50b2fd44b57f",
+        "bytes": 18253
+      },
+      {
+        "path": "tools/hcsn/leased_stem_20261230/affine_step.hepta",
+        "source_commit": "6d341283fb8c4eda5b147f77b4c8fb09c7e305ef",
+        "git_blob": "9612a941587573ef72be2b1f5452f83bf9cd3e91",
+        "sha256": "f5bd27856831b3f09643ed2897585c1ba13e3f96a7589b8220411c8e249d945f",
+        "bytes": 14721
+      },
+      {
+        "path": "tools/hcsn/leased_stem_20261230/hia_kernel.py",
+        "source_commit": "6d341283fb8c4eda5b147f77b4c8fb09c7e305ef",
+        "git_blob": "04e99b214cf4a65c087bf557ee2b105b817781b7",
+        "sha256": "1401a4eec111d49e335221090e362cff11a616df32ffe3b7f948d4d9d36650ad",
+        "bytes": 8916
+      },
+      {
+        "path": "tools/hcsn/leased_stem_20261230/model.py",
+        "source_commit": "6d341283fb8c4eda5b147f77b4c8fb09c7e305ef",
+        "git_blob": "8f8a92a1b9516e702660f2f103d491989348666c",
+        "sha256": "9a43c839ee50747c1157ec40f3a5eb969a3ab822f1e8d7de2ee4f64bd91f484b",
+        "bytes": 15362
+      },
+      {
+        "path": "tools/hcsn/parameter_flow_20261230/model.py",
+        "source_commit": "a7430ad202cbb165f573c4e0222a1b762e05a747",
+        "git_blob": "939701b21871b1a049943ca2de24078074bb9503",
+        "sha256": "dad471364eb3a943b049916d43cc630b2933b9cc2f72ff62cb12c20244dd10f4",
+        "bytes": 9130
+      },
+      {
+        "path": "tools/hcsn/parameter_gauge_20261230/gauge.py",
+        "source_commit": "a7430ad202cbb165f573c4e0222a1b762e05a747",
+        "git_blob": "59ae5f3fb01335dbf8d45c49ed00b8953cf8eabd",
+        "sha256": "8a0a4eb883512be0ac2c8809c186a1bd2b9d69bf8828cc99de55f51dfa0f76bb",
+        "bytes": 4289
+      },
+      {
+        "path": "tools/hcsn/parameter_gauge_20261230/verify.py",
+        "source_commit": "a7430ad202cbb165f573c4e0222a1b762e05a747",
+        "git_blob": "b0d199048c3ad903650efea9c1afa7e52f675a0f",
+        "sha256": "a0a4d96d0d50a2efe15e3d73403247138ead713b71dd3f3a9eee32358602a83b",
+        "bytes": 7845
+      },
+      {
+        "path": "tools/hcsn/phase_feedback_20261230/model.py",
+        "source_commit": "46d6e0d5ef0d36689d3b014daa58ee415be698bb",
+        "git_blob": "98934d49660ace3922e5421d2cb5491121403e08",
+        "sha256": "ef9e5b194620faf050de3b06282104bc5bea8a135e3c49713e91b331acc96b76",
+        "bytes": 5693
+      },
+      {
+        "path": "tools/hcsn/phase_feedback_20261230/qualify.py",
+        "source_commit": "46d6e0d5ef0d36689d3b014daa58ee415be698bb",
+        "git_blob": "29f97a33e88160e5a5035d32b21953eb7e37d304",
+        "sha256": "cb4645870e05436c46b89ffce94bdfd666dd0bc074165dbd70dcad0b93ea8de2",
+        "bytes": 15010
+      },
+      {
+        "path": "tools/hcsn/replayed_feature_edit_20261230/QUALIFICATION.json",
+        "source_commit": "98e82fe03800f1fcfeaec8b9ed11dff49a4345a1",
+        "git_blob": "be59b93f07075ced7f41c660ea1abf90a3d7fd5c",
+        "sha256": "fa3cbc1c7c91f1b7f8e206a63845392640cf2b20a309650ba95e4cd4e61d2c09",
+        "bytes": 4692
+      },
+      {
+        "path": "tools/hcsn/replayed_feature_edit_20261230/SOURCE_DEPENDENCIES.json",
+        "source_commit": "98e82fe03800f1fcfeaec8b9ed11dff49a4345a1",
+        "git_blob": "0b55a034c31fe2e62a00618ef150ff4d27a60a2f",
+        "sha256": "ab1debad79d70948bac59836861893b225711986ee0f135ba7ee39a302b29a74",
+        "bytes": 2321
+      },
+      {
+        "path": "tools/hcsn/replayed_feature_edit_20261230/drift_guard.py",
+        "source_commit": "98e82fe03800f1fcfeaec8b9ed11dff49a4345a1",
+        "git_blob": "d6cd7a60c0ed0b2b0c65ca4c7f3cf21779d8fc12",
+        "sha256": "2f38fdb3b8aa1a45de0c8b8fd4919f8ecb9748232f0ccc159475d2ad06702fa5",
+        "bytes": 8254
+      },
+      {
+        "path": "tools/hcsn/replayed_feature_edit_20261230/editor.py",
+        "source_commit": "98e82fe03800f1fcfeaec8b9ed11dff49a4345a1",
+        "git_blob": "4016570d9c5b9ade0551242730fa3a12fca606e6",
+        "sha256": "24a0102bc7fdc989299a32ae88896fc81ec720b4f94003719a5affedf67e8977",
+        "bytes": 9251
+      },
+      {
+        "path": "tools/hcsn/replayed_feature_edit_20261230/paired_guard.py",
+        "source_commit": "98e82fe03800f1fcfeaec8b9ed11dff49a4345a1",
+        "git_blob": "3c56d394078fb129e07e83dfbc03eb453957d053",
+        "sha256": "91e8b6d029be51e04f24878548444f07d2e37701213a5678f67c2ca7a2f69c79",
+        "bytes": 4531
+      },
+      {
+        "path": "tools/hcsn/replayed_feature_edit_20261230/qualify.py",
+        "source_commit": "98e82fe03800f1fcfeaec8b9ed11dff49a4345a1",
+        "git_blob": "9b801751de7bbc9879c14362948f5e6b547d2a0b",
+        "sha256": "658a4b2e187a059953ca246abbe80ea883637e8bcbbfd74c50b9bec11f6048b4",
+        "bytes": 7135
+      },
+      {
+        "path": "tools/hcsn/replayed_feature_edit_20261230/qualify_guard.py",
+        "source_commit": "98e82fe03800f1fcfeaec8b9ed11dff49a4345a1",
+        "git_blob": "13c90e16a82bba375a692fff7835ebfc6568c53c",
+        "sha256": "0a0666aeaeca2598f811913955a99522120af6aed0604cf4e13f985e4fdec99c",
+        "bytes": 6228
+      },
+      {
+        "path": "tools/hcsn/replayed_feature_edit_20261230/qualify_paired_guard.py",
+        "source_commit": "98e82fe03800f1fcfeaec8b9ed11dff49a4345a1",
+        "git_blob": "33a29c8ab9bb0d76efd96233cb960992fd036f63",
+        "sha256": "197620b031cbfb80ca9e2b46780f04e7dcd1f8f017b0fc7b78c27e07aa2aaf59",
+        "bytes": 6658
+      },
+      {
+        "path": "tools/hcsn/theta_memory_20261229/memory.py",
+        "source_commit": "6d341283fb8c4eda5b147f77b4c8fb09c7e305ef",
+        "git_blob": "b65e4ad9439284301ed2e1b6d898b758874d5517",
+        "sha256": "e976e759765940cd8b17fc862a07604adf380b96c06a233eac315334e29bee5b",
+        "bytes": 13747
+      }
+    ]
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.4.6",
+    "scipy": "1.16.3",
+    "mpmath": "1.3.0",
+    "matplotlib": "3.10.0",
+    "provider": "Colab CPU crosscheck"
+  },
+  "runs": [
+    {
+      "name": "parameter_gauge",
+      "equivalent_command": [
+        "python3",
+        "-B",
+        "tools/hcsn/parameter_gauge_20261230/verify.py"
+      ],
+      "execution_method": "in-process runpy; no child process",
+      "cwd_relative": ".",
+      "return_code": 0,
+      "elapsed_seconds": 2.546955134999962,
+      "stdout": "{\n  \"checks\": {\n    \"full_predictions_preserved\": true,\n    \"loss_preserved\": true,\n    \"boundary_and_three_channels_preserved\": true,\n    \"debt_unit_change_preserved\": true,\n    \"all_16_scaled_gradients_nonzero\": true,\n    \"two_central_difference_steps_pass\": true,\n    \"full_raw_gradient_reconstructed\": true,\n    \"canonicalization_idempotent\": true,\n    \"all_rejections_pass\": true,\n    \"frozen_sources_unchanged\": true\n  },\n  \"prediction_error\": 7.216449660063518e-16,\n  \"fd_relative_errors\": [\n    1.964907600778809e-08,\n    4.253142045880235e-09\n  ],\n  \"elapsed_seconds\": 2.33597556299992\n}\n",
+      "stderr": "",
+      "result_relative_path": "tools/hcsn/parameter_gauge_20261230/results.json",
+      "result_sha256": "138e91836cb668adc68657158fefb8a6220865fa4ebdf8d81f502f4618a83341",
+      "result_utf8": "{\n  \"scope\": \"one time-unit gauge removed; fixed-maturity eight-coordinate adapter; no remaining-identifiability claim\",\n  \"source_sha256\": {\n    \"gauge.py\": \"8a0a4eb883512be0ac2c8809c186a1bd2b9d69bf8828cc99de55f51dfa0f76bb\",\n    \"verify.py\": \"a0a4d96d0d50a2efe15e3d73403247138ead713b71dd3f3a9eee32358602a83b\",\n    \"parameter_flow/model.py\": \"dad471364eb3a943b049916d43cc630b2933b9cc2f72ff62cb12c20244dd10f4\",\n    \"financial_kernel.py\": \"1a7fb9480bca8fd127241b2488834bc682626f817469f8a69e07097f74adf4b6\"\n  },\n  \"environment\": {\n    \"python\": \"3.13.18\",\n    \"numpy\": \"2.4.6\",\n    \"scipy\": \"1.16.3\"\n  },\n  \"parameter_names\": [\n    \"r_m\",\n    \"delta_m\",\n    \"sigma_sqrt_m\",\n    \"alpha\",\n    \"tax\",\n    \"liquidity_m\",\n    \"coupon_m\",\n    \"principal\"\n  ],\n  \"m_ref\": 0.8,\n  \"raw_parameters\": [\n    [\n      0.0821,\n      0.0188,\n      0.23500000000000001,\n      0.588,\n      0.28,\n      0.0106,\n      0.98,\n      6.465,\n      61.18\n    ],\n    [\n      0.0785,\n      0.021,\n      0.2225,\n      0.608,\n      0.262,\n      0.0104,\n      1.03,\n      6.3,\n      62.18\n    ]\n  ],\n  \"canonical_parameters\": [\n    [\n      0.10057250000000001,\n      0.02303,\n      0.26009733754884923,\n      0.588,\n      0.28,\n      0.012985,\n      0.8,\n      7.919625,\n      61.18\n    ],\n    [\n      0.10106875,\n      0.027037500000000006,\n      0.2524664272235024,\n      0.608,\n      0.262,\n      0.013389999999999999,\n      0.8,\n      8.11125,\n      62.18\n    ]\n  ],\n  \"eta\": [\n    [\n      0.080458,\n      0.018424,\n      0.23263813101037417,\n      0.588,\n      0.28,\n      0.010388,\n      6.3357,\n      61.18\n    ],\n    [\n      0.080855,\n      0.021630000000000003,\n      0.2258128373233019,\n      0.608,\n      0.262,\n      0.010712,\n      6.489,\n      62.18\n    ]\n  ],\n  \"eta_scales\": [\n    0.0048000000000000004,\n    0.0032,\n    0.022360679774997897,\n    0.04,\n    0.04,\n    0.0016,\n    0.24,\n    2.0\n  ],\n  \"inputs\": [\n    -0.5,\n    0.3,\n    -0.2,\n    0.7,\n    0.1,\n    -0.6,\n    0.4,\n    0.0\n  ],\n  \"target\": [\n    [\n      0.3643006577860274,\n      0.7485641310028859,\n      0.1325464092799059\n    ],\n    [\n      0.350145689006463,\n      0.7480536127898085,\n      0.12840101141432828\n    ],\n    [\n      0.3398005126863222,\n      0.7454470781599435,\n      0.13967241916650283\n    ],\n    [\n      0.32715384013925297,\n      0.7475271278738608,\n      0.11634483481259977\n    ],\n    [\n      0.3206627404018878,\n      0.7442185011852118,\n      0.14362581555458634\n    ],\n    [\n      0.31468523616535765,\n      0.7417713840334135,\n      0.14075216962914835\n    ],\n    [\n      0.3076261540348421,\n      0.7418553000182393,\n      0.1286732782565237\n    ],\n    [\n      0.30403217847605024,\n      0.7390316665469779,\n      0.1439127591570899\n    ]\n  ],\n  \"original_loss\": 2.659505619356825e-05,\n  \"canonical_loss\": 2.6595056193563636e-05,\n  \"prediction_max_abs_error\": 7.216449660063518e-16,\n  \"all_outputs_max_abs_error\": 1.7763568394002505e-15,\n  \"financial_unit_checks\": [\n    {\n      \"layer\": 0,\n      \"asset\": 80.7744565423995,\n      \"factor\": 1.2249999999999999,\n      \"before\": [\n        67.10395957911163,\n        11.437622993371377,\n        0.3754730058795762,\n        0.36045674078505235,\n        55.04358286506741\n      ],\n      \"after\": [\n        67.10395957911153,\n        11.437622993371296,\n        0.3754730058795725,\n        0.3604567407850487,\n        67.42838900970764\n      ],\n      \"boundary_equity_F_G_max_abs_error\": 9.947598300641403e-14,\n      \"debt_scaling_abs_error\": 7.105427357601002e-14\n    },\n    {\n      \"layer\": 1,\n      \"asset\": 89.5249940965627,\n      \"factor\": 1.2874999999999999,\n      \"before\": [\n        68.02858156982467,\n        21.78202711399504,\n        0.18555704480354082,\n        0.17585465109478893,\n        57.49731130642398\n      ],\n      \"after\": [\n        68.02858156982457,\n        21.78202711399502,\n        0.18555704480353857,\n        0.1758546510947867,\n        74.02778830702093\n      ],\n      \"boundary_equity_F_G_max_abs_error\": 9.947598300641403e-14,\n      \"debt_scaling_abs_error\": 5.684341886080802e-14\n    }\n  ],\n  \"analytic_eta_gradients\": [\n    [\n      0.018254066440962446,\n      -0.01433069204105416,\n      -0.007788745407442728,\n      0.005703138038172081,\n      0.0032388710613264846,\n      -0.0258654163579226,\n      6.214941927186543e-05,\n      -0.00012407339071984097\n    ],\n    [\n      -0.02552785485413151,\n      0.01965378419993667,\n      0.012755792467583628,\n      -0.007806853151677907,\n      -0.004446071715563797,\n      0.03526443550390991,\n      -7.011577615581748e-05,\n      0.00016748011117444938\n    ]\n  ],\n  \"analytic_scaled_eta_gradients\": [\n    [\n      8.761951891661975e-05,\n      -4.585821453137332e-05,\n      -0.00017416164190481236,\n      0.00022812552152688323,\n      0.0001295548424530594,\n      -4.138466617267616e-05,\n      1.4915860625247702e-05,\n      -0.00024814678143968193\n    ],\n    [\n      -0.00012253370329983127,\n      6.289210943979735e-05,\n      0.00028522819064396774,\n      -0.0003122741260671163,\n      -0.00017784286862255187,\n      5.642309680625586e-05,\n      -1.6827786277396192e-05,\n      0.00033496022234889877\n    ]\n  ],\n  \"finite_differences\": [\n    {\n      \"step_in_scaled_coordinates\": 0.0002,\n      \"numerical\": [\n        [\n          8.761951889553542e-05,\n          -4.585821454638209e-05,\n          -0.0001741616450771474,\n          0.00022812552081733409,\n          0.00012955484256713248,\n          -4.138466618530646e-05,\n          1.491586062891857e-05,\n          -0.0002481467821869316\n        ],\n        [\n          -0.00012253370367430096,\n          6.289210940817155e-05,\n          0.00028522818568487216,\n          -0.00031227413220301446,\n          -0.00017784286927911068,\n          5.6423096843404185e-05,\n          -1.68277862720621e-05,\n          0.0003349602268606868\n        ]\n      ],\n      \"max_absolute_error\": 6.135898158923098e-12,\n      \"max_relative_error\": 1.964907600778809e-08\n    },\n    {\n      \"step_in_scaled_coordinates\": 5e-05,\n      \"numerical\": [\n        [\n          8.761951911894883e-05,\n          -4.585821435373292e-05,\n          -0.00017416164236789557,\n          0.0002281255214786127,\n          0.0001295548424666066,\n          -4.138466618117294e-05,\n          1.491586063714326e-05,\n          -0.00024814678149205963\n        ],\n        [\n          -0.00012253370330327513,\n          6.289210926040665e-05,\n          0.0002852281905067343,\n          -0.00031227412644332594,\n          -0.00017784286866045476,\n          5.6423096566280415e-05,\n          -1.68277862761448e-05,\n          0.00033496022264316576\n        ]\n      ],\n      \"max_absolute_error\": 4.630832121845646e-13,\n      \"max_relative_error\": 4.253142045880235e-09\n    }\n  ],\n  \"raw_gradient\": [\n    [\n      0.01788898511214498,\n      -0.014044078200234322,\n      -0.007710464572354414,\n      0.005703138038172609,\n      0.003238871061326769,\n      -0.025348108030765207,\n      0.00043239546004664425,\n      6.09064308864298e-05,\n      -0.0001240733907198519\n    ],\n    [\n      -0.026293690499758257,\n      0.02024339772593662,\n      0.012945715458033843,\n      -0.007806853151678663,\n      -0.0044460717155642045,\n      0.03632236856902884,\n      -0.00026792344236630254,\n      -7.221924944049225e-05,\n      0.0001674801111744646\n    ]\n  ],\n  \"reconstructed_raw_gradient\": [\n    [\n      0.017888985112143197,\n      -0.014044078200233078,\n      -0.007710464572353665,\n      0.005703138038172081,\n      0.0032388710613264846,\n      -0.025348108030764146,\n      0.0004323954600466092,\n      6.0906430886428116e-05,\n      -0.00012407339071984097\n    ],\n    [\n      -0.026293690499755457,\n      0.02024339772593477,\n      0.012945715458032636,\n      -0.007806853151677907,\n      -0.004446071715563797,\n      0.03632236856902721,\n      -0.00026792344236627094,\n      -7.2219249440492e-05,\n      0.00016748011117444938\n    ]\n  ],\n  \"raw_gradient_reconstruction_max_abs_error\": 2.7998436902265667e-15,\n  \"idempotence_max_abs_error\": 8.881784197001252e-16,\n  \"rejections\": [\n    {\n      \"name\": \"raw_box_even_if_canonical_legal\",\n      \"passed\": true,\n      \"error\": \"raw endpoint: Outside the registered controlled parameter box\"\n    },\n    {\n      \"name\": \"canonical_box_even_if_raw_legal\",\n      \"passed\": true,\n      \"error\": \"canonical endpoint: Outside the registered controlled parameter box\"\n    },\n    {\n      \"name\": \"raw_stopping\",\n      \"passed\": true,\n      \"error\": \"raw endpoint: Outside the established sufficient stopping-admission margins\"\n    },\n    {\n      \"name\": \"canonical_stopping\",\n      \"passed\": true,\n      \"error\": \"canonical endpoint: Outside the established sufficient stopping-admission margins\"\n    },\n    {\n      \"name\": \"nonfinite_coordinates\",\n      \"passed\": true,\n      \"error\": \"Expected finite nonempty coordinates with last dimension 8\"\n    },\n    {\n      \"name\": \"complex_numpy_coordinates\",\n      \"passed\": true,\n      \"error\": \"Expected real coordinates; complex input is not admitted\"\n    },\n    {\n      \"name\": \"zero_reference_maturity\",\n      \"passed\": true,\n      \"error\": \"Fixed finite m_ref must be in the original maturity interval\"\n    },\n    {\n      \"name\": \"reference_maturity_outside_box\",\n      \"passed\": true,\n      \"error\": \"Fixed finite m_ref must be in the original maturity interval\"\n    },\n    {\n      \"name\": \"complex_reference_maturity\",\n      \"passed\": true,\n      \"error\": \"Fixed m_ref must be a real numeric scalar\"\n    },\n    {\n      \"name\": \"nonnumeric_reference_maturity\",\n      \"passed\": true,\n      \"error\": \"Fixed m_ref must be a real numeric scalar\"\n    }\n  ],\n  \"checks\": {\n    \"full_predictions_preserved\": true,\n    \"loss_preserved\": true,\n    \"boundary_and_three_channels_preserved\": true,\n    \"debt_unit_change_preserved\": true,\n    \"all_16_scaled_gradients_nonzero\": true,\n    \"two_central_difference_steps_pass\": true,\n    \"full_raw_gradient_reconstructed\": true,\n    \"canonicalization_idempotent\": true,\n    \"all_rejections_pass\": true,\n    \"frozen_sources_unchanged\": true\n  },\n  \"elapsed_seconds\": 2.33597556299992\n}\n",
+      "result": {
+        "scope": "one time-unit gauge removed; fixed-maturity eight-coordinate adapter; no remaining-identifiability claim",
+        "source_sha256": {
+          "gauge.py": "8a0a4eb883512be0ac2c8809c186a1bd2b9d69bf8828cc99de55f51dfa0f76bb",
+          "verify.py": "a0a4d96d0d50a2efe15e3d73403247138ead713b71dd3f3a9eee32358602a83b",
+          "parameter_flow/model.py": "dad471364eb3a943b049916d43cc630b2933b9cc2f72ff62cb12c20244dd10f4",
+          "financial_kernel.py": "1a7fb9480bca8fd127241b2488834bc682626f817469f8a69e07097f74adf4b6"
+        },
+        "environment": {
+          "python": "3.13.18",
+          "numpy": "2.4.6",
+          "scipy": "1.16.3"
+        },
+        "parameter_names": [
+          "r_m",
+          "delta_m",
+          "sigma_sqrt_m",
+          "alpha",
+          "tax",
+          "liquidity_m",
+          "coupon_m",
+          "principal"
+        ],
+        "m_ref": 0.8,
+        "raw_parameters": [
+          [
+            0.0821,
+            0.0188,
+            0.23500000000000001,
+            0.588,
+            0.28,
+            0.0106,
+            0.98,
+            6.465,
+            61.18
+          ],
+          [
+            0.0785,
+            0.021,
+            0.2225,
+            0.608,
+            0.262,
+            0.0104,
+            1.03,
+            6.3,
+            62.18
+          ]
+        ],
+        "canonical_parameters": [
+          [
+            0.10057250000000001,
+            0.02303,
+            0.26009733754884923,
+            0.588,
+            0.28,
+            0.012985,
+            0.8,
+            7.919625,
+            61.18
+          ],
+          [
+            0.10106875,
+            0.027037500000000006,
+            0.2524664272235024,
+            0.608,
+            0.262,
+            0.013389999999999999,
+            0.8,
+            8.11125,
+            62.18
+          ]
+        ],
+        "eta": [
+          [
+            0.080458,
+            0.018424,
+            0.23263813101037417,
+            0.588,
+            0.28,
+            0.010388,
+            6.3357,
+            61.18
+          ],
+          [
+            0.080855,
+            0.021630000000000003,
+            0.2258128373233019,
+            0.608,
+            0.262,
+            0.010712,
+            6.489,
+            62.18
+          ]
+        ],
+        "eta_scales": [
+          0.0048000000000000004,
+          0.0032,
+          0.022360679774997897,
+          0.04,
+          0.04,
+          0.0016,
+          0.24,
+          2.0
+        ],
+        "inputs": [
+          -0.5,
+          0.3,
+          -0.2,
+          0.7,
+          0.1,
+          -0.6,
+          0.4,
+          0.0
+        ],
+        "target": [
+          [
+            0.3643006577860274,
+            0.7485641310028859,
+            0.1325464092799059
+          ],
+          [
+            0.350145689006463,
+            0.7480536127898085,
+            0.12840101141432828
+          ],
+          [
+            0.3398005126863222,
+            0.7454470781599435,
+            0.13967241916650283
+          ],
+          [
+            0.32715384013925297,
+            0.7475271278738608,
+            0.11634483481259977
+          ],
+          [
+            0.3206627404018878,
+            0.7442185011852118,
+            0.14362581555458634
+          ],
+          [
+            0.31468523616535765,
+            0.7417713840334135,
+            0.14075216962914835
+          ],
+          [
+            0.3076261540348421,
+            0.7418553000182393,
+            0.1286732782565237
+          ],
+          [
+            0.30403217847605024,
+            0.7390316665469779,
+            0.1439127591570899
+          ]
+        ],
+        "original_loss": 2.659505619356825e-05,
+        "canonical_loss": 2.6595056193563636e-05,
+        "prediction_max_abs_error": 7.216449660063518e-16,
+        "all_outputs_max_abs_error": 1.7763568394002505e-15,
+        "financial_unit_checks": [
+          {
+            "layer": 0,
+            "asset": 80.7744565423995,
+            "factor": 1.2249999999999999,
+            "before": [
+              67.10395957911163,
+              11.437622993371377,
+              0.3754730058795762,
+              0.36045674078505235,
+              55.04358286506741
+            ],
+            "after": [
+              67.10395957911153,
+              11.437622993371296,
+              0.3754730058795725,
+              0.3604567407850487,
+              67.42838900970764
+            ],
+            "boundary_equity_F_G_max_abs_error": 9.947598300641403e-14,
+            "debt_scaling_abs_error": 7.105427357601002e-14
+          },
+          {
+            "layer": 1,
+            "asset": 89.5249940965627,
+            "factor": 1.2874999999999999,
+            "before": [
+              68.02858156982467,
+              21.78202711399504,
+              0.18555704480354082,
+              0.17585465109478893,
+              57.49731130642398
+            ],
+            "after": [
+              68.02858156982457,
+              21.78202711399502,
+              0.18555704480353857,
+              0.1758546510947867,
+              74.02778830702093
+            ],
+            "boundary_equity_F_G_max_abs_error": 9.947598300641403e-14,
+            "debt_scaling_abs_error": 5.684341886080802e-14
+          }
+        ],
+        "analytic_eta_gradients": [
+          [
+            0.018254066440962446,
+            -0.01433069204105416,
+            -0.007788745407442728,
+            0.005703138038172081,
+            0.0032388710613264846,
+            -0.0258654163579226,
+            6.214941927186543e-05,
+            -0.00012407339071984097
+          ],
+          [
+            -0.02552785485413151,
+            0.01965378419993667,
+            0.012755792467583628,
+            -0.007806853151677907,
+            -0.004446071715563797,
+            0.03526443550390991,
+            -7.011577615581748e-05,
+            0.00016748011117444938
+          ]
+        ],
+        "analytic_scaled_eta_gradients": [
+          [
+            8.761951891661975e-05,
+            -4.585821453137332e-05,
+            -0.00017416164190481236,
+            0.00022812552152688323,
+            0.0001295548424530594,
+            -4.138466617267616e-05,
+            1.4915860625247702e-05,
+            -0.00024814678143968193
+          ],
+          [
+            -0.00012253370329983127,
+            6.289210943979735e-05,
+            0.00028522819064396774,
+            -0.0003122741260671163,
+            -0.00017784286862255187,
+            5.642309680625586e-05,
+            -1.6827786277396192e-05,
+            0.00033496022234889877
+          ]
+        ],
+        "finite_differences": [
+          {
+            "step_in_scaled_coordinates": 0.0002,
+            "numerical": [
+              [
+                8.761951889553542e-05,
+                -4.585821454638209e-05,
+                -0.0001741616450771474,
+                0.00022812552081733409,
+                0.00012955484256713248,
+                -4.138466618530646e-05,
+                1.491586062891857e-05,
+                -0.0002481467821869316
+              ],
+              [
+                -0.00012253370367430096,
+                6.289210940817155e-05,
+                0.00028522818568487216,
+                -0.00031227413220301446,
+                -0.00017784286927911068,
+                5.6423096843404185e-05,
+                -1.68277862720621e-05,
+                0.0003349602268606868
+              ]
+            ],
+            "max_absolute_error": 6.135898158923098e-12,
+            "max_relative_error": 1.964907600778809e-08
+          },
+          {
+            "step_in_scaled_coordinates": 5e-05,
+            "numerical": [
+              [
+                8.761951911894883e-05,
+                -4.585821435373292e-05,
+                -0.00017416164236789557,
+                0.0002281255214786127,
+                0.0001295548424666066,
+                -4.138466618117294e-05,
+                1.491586063714326e-05,
+                -0.00024814678149205963
+              ],
+              [
+                -0.00012253370330327513,
+                6.289210926040665e-05,
+                0.0002852281905067343,
+                -0.00031227412644332594,
+                -0.00017784286866045476,
+                5.6423096566280415e-05,
+                -1.68277862761448e-05,
+                0.00033496022264316576
+              ]
+            ],
+            "max_absolute_error": 4.630832121845646e-13,
+            "max_relative_error": 4.253142045880235e-09
+          }
+        ],
+        "raw_gradient": [
+          [
+            0.01788898511214498,
+            -0.014044078200234322,
+            -0.007710464572354414,
+            0.005703138038172609,
+            0.003238871061326769,
+            -0.025348108030765207,
+            0.00043239546004664425,
+            6.09064308864298e-05,
+            -0.0001240733907198519
+          ],
+          [
+            -0.026293690499758257,
+            0.02024339772593662,
+            0.012945715458033843,
+            -0.007806853151678663,
+            -0.0044460717155642045,
+            0.03632236856902884,
+            -0.00026792344236630254,
+            -7.221924944049225e-05,
+            0.0001674801111744646
+          ]
+        ],
+        "reconstructed_raw_gradient": [
+          [
+            0.017888985112143197,
+            -0.014044078200233078,
+            -0.007710464572353665,
+            0.005703138038172081,
+            0.0032388710613264846,
+            -0.025348108030764146,
+            0.0004323954600466092,
+            6.0906430886428116e-05,
+            -0.00012407339071984097
+          ],
+          [
+            -0.026293690499755457,
+            0.02024339772593477,
+            0.012945715458032636,
+            -0.007806853151677907,
+            -0.004446071715563797,
+            0.03632236856902721,
+            -0.00026792344236627094,
+            -7.2219249440492e-05,
+            0.00016748011117444938
+          ]
+        ],
+        "raw_gradient_reconstruction_max_abs_error": 2.7998436902265667e-15,
+        "idempotence_max_abs_error": 8.881784197001252e-16,
+        "rejections": [
+          {
+            "name": "raw_box_even_if_canonical_legal",
+            "passed": true,
+            "error": "raw endpoint: Outside the registered controlled parameter box"
+          },
+          {
+            "name": "canonical_box_even_if_raw_legal",
+            "passed": true,
+            "error": "canonical endpoint: Outside the registered controlled parameter box"
+          },
+          {
+            "name": "raw_stopping",
+            "passed": true,
+            "error": "raw endpoint: Outside the established sufficient stopping-admission margins"
+          },
+          {
+            "name": "canonical_stopping",
+            "passed": true,
+            "error": "canonical endpoint: Outside the established sufficient stopping-admission margins"
+          },
+          {
+            "name": "nonfinite_coordinates",
+            "passed": true,
+            "error": "Expected finite nonempty coordinates with last dimension 8"
+          },
+          {
+            "name": "complex_numpy_coordinates",
+            "passed": true,
+            "error": "Expected real coordinates; complex input is not admitted"
+          },
+          {
+            "name": "zero_reference_maturity",
+            "passed": true,
+            "error": "Fixed finite m_ref must be in the original maturity interval"
+          },
+          {
+            "name": "reference_maturity_outside_box",
+            "passed": true,
+            "error": "Fixed finite m_ref must be in the original maturity interval"
+          },
+          {
+            "name": "complex_reference_maturity",
+            "passed": true,
+            "error": "Fixed m_ref must be a real numeric scalar"
+          },
+          {
+            "name": "nonnumeric_reference_maturity",
+            "passed": true,
+            "error": "Fixed m_ref must be a real numeric scalar"
+          }
+        ],
+        "checks": {
+          "full_predictions_preserved": true,
+          "loss_preserved": true,
+          "boundary_and_three_channels_preserved": true,
+          "debt_unit_change_preserved": true,
+          "all_16_scaled_gradients_nonzero": true,
+          "two_central_difference_steps_pass": true,
+          "full_raw_gradient_reconstructed": true,
+          "canonicalization_idempotent": true,
+          "all_rejections_pass": true,
+          "frozen_sources_unchanged": true
+        },
+        "elapsed_seconds": 2.33597556299992
+      },
+      "passed": true
+    },
+    {
+      "name": "feature_gauge",
+      "equivalent_command": [
+        "python3",
+        "-B",
+        "tools/hcsn/feature_gauge_20261230/verify.py",
+        "--output",
+        "crosscheck_outputs/FEATURE_GAUGE_QUALIFICATION.json"
+      ],
+      "execution_method": "in-process runpy; no child process",
+      "cwd_relative": ".",
+      "return_code": 0,
+      "elapsed_seconds": 3.2667100370001663,
+      "stdout": "{\"checks\": {\"two_finite_transforms_preserve_four_fields\": true, \"debt_prices_change_by_the_declared_constant\": true, \"two_analytic_null_directions\": true, \"coupon_group_and_inverse\": true, \"full_recurrent_prediction_preserved\": true, \"all_14_scaled_gradients_nonzero\": true, \"two_full_loss_central_difference_steps\": true, \"normalizer_jacobian_central_difference\": true, \"full_raw_gradient_reconstructed\": true, \"normalization_idempotent\": true, \"two_observation_panels_have_numerical_rank_seven\": true, \"all_invalid_inputs_rejected\": true}, \"elapsed_seconds\": 3.250718882000001}\n",
+      "stderr": "",
+      "result_relative_path": "crosscheck_outputs/FEATURE_GAUGE_QUALIFICATION.json",
+      "result_sha256": "bafcd0c2748320f4d6eb61c0b722899b1f0d04ac0db2950585086296052cf2cb",
+      "result_utf8": "{\n  \"scope\": \"Two exact feature equivalences removed; finite-panel numerical rank is not a global inverse theorem\",\n  \"environment\": {\n    \"python\": \"3.13.18\",\n    \"numpy\": \"2.4.6\",\n    \"scipy\": \"1.16.3\"\n  },\n  \"source_sha256\": {\n    \"tools/hcsn/feature_gauge_20261230/gauge.py\": \"d17a6e4ae20c6322c7ca06a5df54145074c0aeb6ee1ed9368cfded6002463e8d\",\n    \"tools/hcsn/feature_gauge_20261230/verify.py\": \"f17ee0adc35372079ab8fa333794370bd2fad749453bb8e35630d356492684e7\",\n    \"tools/hcsn/parameter_gauge_20261230/gauge.py\": \"8a0a4eb883512be0ac2c8809c186a1bd2b9d69bf8828cc99de55f51dfa0f76bb\",\n    \"tools/hcsn/parameter_flow_20261230/model.py\": \"dad471364eb3a943b049916d43cc630b2933b9cc2f72ff62cb12c20244dd10f4\",\n    \"tools/hcsn/calibrated_operator_r11_20261031/numerics/kernel.py\": \"1a7fb9480bca8fd127241b2488834bc682626f817469f8a69e07097f74adf4b6\"\n  },\n  \"parameter_names\": [\n    \"r_m\",\n    \"delta_m\",\n    \"sigma_sqrt_m\",\n    \"alpha_canonical\",\n    \"tax_canonical\",\n    \"liquidity_m\",\n    \"principal_canonical\"\n  ],\n  \"m_ref\": 1.0,\n  \"coupon_ref\": 6.39,\n  \"finite_transforms\": [\n    {\n      \"shift\": -0.2,\n      \"parameters\": [\n        0.08,\n        0.02,\n        0.23,\n        0.5670496398345783,\n        0.2464135702746365,\n        0.01,\n        1.0,\n        6.1899999999999995,\n        59.45777777777778\n      ],\n      \"field_max_abs_error\": 8.455458555545192e-13,\n      \"debt_shift_max_abs_error\": 2.042810365310288e-14\n    },\n    {\n      \"shift\": 0.17,\n      \"parameters\": [\n        0.08,\n        0.02,\n        0.23,\n        0.6280078061406084,\n        0.2889176829268293,\n        0.01,\n        1.0,\n        6.56,\n        63.568888888888885\n      ],\n      \"field_max_abs_error\": 8.455458555545192e-13,\n      \"debt_shift_max_abs_error\": 3.175237850427948e-14\n    }\n  ],\n  \"coupon_null_direction\": [\n    0.0,\n    0.0,\n    0.0,\n    0.1647518008271084,\n    0.11424100156494522,\n    0.0,\n    0.0,\n    1.0,\n    11.11111111111111\n  ],\n  \"null_direction_errors\": {\n    \"time\": 2.777292285038868e-15,\n    \"coupon\": 3.961349604975844e-15\n  },\n  \"group_error\": 7.105427357601002e-15,\n  \"inverse_error\": 0.0,\n  \"observation_spectra\": {\n    \"narrow\": {\n      \"raw_nine\": {\n        \"singular_values\": [\n          0.6006417852810463,\n          0.08232538999841577,\n          0.019065544391115453,\n          0.0028274593551333516,\n          0.00044818190158417616,\n          0.00010398086354477557,\n          5.192350792389401e-06,\n          5.12309715376449e-16,\n          2.634655403370992e-16\n        ],\n        \"numerical_rank_relative_1e_9\": 7,\n        \"largest_over_smallest\": 2279773607252533.0\n      },\n      \"time_only_eight\": {\n        \"singular_values\": [\n          0.5989645567950536,\n          0.07375899624667787,\n          0.018925460385977283,\n          0.0016924932271720563,\n          0.0004004460280647726,\n          8.485185477960257e-05,\n          4.973431304907949e-06,\n          4.466032319771903e-16\n        ],\n        \"numerical_rank_relative_1e_9\": 7,\n        \"largest_over_smallest\": 1341155893886690.2\n      },\n      \"feature_seven\": {\n        \"singular_values\": [\n          0.5983990114278476,\n          0.0732515915570493,\n          0.018483489484654673,\n          0.0016896833942039065,\n          0.0003860717713083612,\n          5.421720081069509e-05,\n          3.3960720042173364e-06\n        ],\n        \"numerical_rank_relative_1e_9\": 7,\n        \"largest_over_smallest\": 176203.27563277195\n      }\n    },\n    \"wide\": {\n      \"raw_nine\": {\n        \"singular_values\": [\n          0.5901848020659969,\n          0.12223555748828772,\n          0.030859463368649993,\n          0.005947048670031394,\n          0.0011171964063849712,\n          0.0003813879942878175,\n          0.00010234666311922027,\n          8.055101864948784e-16,\n          2.1987569447340522e-16\n        ],\n        \"numerical_rank_relative_1e_9\": 7,\n        \"largest_over_smallest\": 2684174817409761.0\n      },\n      \"time_only_eight\": {\n        \"singular_values\": [\n          0.5795586199838751,\n          0.11330770744088048,\n          0.030840935510356333,\n          0.004188395488155077,\n          0.0008627268520655273,\n          0.000321356173758174,\n          9.102023533350272e-05,\n          7.465815998627624e-16\n        ],\n        \"numerical_rank_relative_1e_9\": 7,\n        \"largest_over_smallest\": 776283021293868.5\n      },\n      \"feature_seven\": {\n        \"singular_values\": [\n          0.5789553373510867,\n          0.11330266861844192,\n          0.02996994277625161,\n          0.004178632482265399,\n          0.0008603339340927239,\n          0.0002563873673523472,\n          4.807167924842961e-05\n        ],\n        \"numerical_rank_relative_1e_9\": 7,\n        \"largest_over_smallest\": 12043.584630341364\n      }\n    }\n  },\n  \"raw_parameters\": [\n    [\n      0.0821,\n      0.0188,\n      0.235,\n      0.588,\n      0.28,\n      0.0106,\n      0.98,\n      6.465,\n      61.18\n    ],\n    [\n      0.0785,\n      0.021,\n      0.2225,\n      0.608,\n      0.262,\n      0.0104,\n      1.03,\n      6.3,\n      62.18\n    ]\n  ],\n  \"canonical_parameters\": [\n    [\n      0.080458,\n      0.018424,\n      0.23263813101037414,\n      0.5969072957516954,\n      0.286118309859155,\n      0.010388,\n      1.0,\n      6.39,\n      61.777714814080966\n    ],\n    [\n      0.080855,\n      0.021630000000000003,\n      0.2258128373233019,\n      0.5921070398982177,\n      0.2505661971830986,\n      0.010712,\n      1.0,\n      6.39,\n      61.09882446732993\n    ]\n  ],\n  \"coordinates\": [\n    [\n      0.080458,\n      0.018424,\n      0.23263813101037414,\n      0.5969072957516954,\n      0.286118309859155,\n      0.010388,\n      61.777714814080966\n    ],\n    [\n      0.080855,\n      0.021630000000000003,\n      0.2258128373233019,\n      0.5921070398982177,\n      0.2505661971830986,\n      0.010712,\n      61.09882446732993\n    ]\n  ],\n  \"prediction_max_abs_error\": 7.771561172376096e-16,\n  \"loss_original\": 0.00010851701472649958,\n  \"loss_canonical\": 0.00010851701472649984,\n  \"scaled_gradients\": [\n    [\n      -1.2168598989982734e-05,\n      6.536496976137951e-06,\n      2.4663939676497086e-05,\n      -2.4823110277256395e-05,\n      -1.402099102437315e-05,\n      5.6110105709287066e-06,\n      2.686510476829437e-05\n    ],\n    [\n      6.783613661391614e-06,\n      -3.35518159711449e-06,\n      -1.1636402508515703e-05,\n      1.3416437999596246e-05,\n      8.1682014572808e-06,\n      -3.235013713393936e-06,\n      -1.4839806676675183e-05\n    ]\n  ],\n  \"finite_differences\": [\n    {\n      \"step\": 0.0002,\n      \"max_abs_error\": 6.173880986526728e-12,\n      \"max_relative_error\": 5.052869775228997e-07\n    },\n    {\n      \"step\": 5e-05,\n      \"max_abs_error\": 4.0490898936713926e-13,\n      \"max_relative_error\": 3.238582766811498e-08\n    }\n  ],\n  \"normalization_jacobian_fd_max_abs_error\": 3.6213521070749266e-10,\n  \"raw_gradient_reconstruction_max_abs_error\": 3.963192621303513e-15,\n  \"idempotence_max_abs_error\": 0.0,\n  \"rejections\": [\n    {\n      \"name\": \"complex_reference_coupon\",\n      \"passed\": true,\n      \"error\": \"Reference coupon must be a real numeric scalar\"\n    },\n    {\n      \"name\": \"boolean_reference_coupon\",\n      \"passed\": true,\n      \"error\": \"Reference coupon must be a real numeric scalar\"\n    },\n    {\n      \"name\": \"zero_reference_coupon\",\n      \"passed\": true,\n      \"error\": \"Reference coupon must be inside the original parameter box\"\n    },\n    {\n      \"name\": \"nonfinite_reference_coupon\",\n      \"passed\": true,\n      \"error\": \"Reference coupon must be inside the original parameter box\"\n    },\n    {\n      \"name\": \"complex_coordinates\",\n      \"passed\": true,\n      \"error\": \"Expected real coordinates; complex input is not admitted\"\n    },\n    {\n      \"name\": \"nonfinite_coordinates\",\n      \"passed\": true,\n      \"error\": \"Expected finite nonempty coordinates with last dimension 7\"\n    },\n    {\n      \"name\": \"canonical_box\",\n      \"passed\": true,\n      \"error\": \"feature-canonical endpoint: Outside the registered controlled parameter box\"\n    },\n    {\n      \"name\": \"raw_box\",\n      \"passed\": true,\n      \"error\": \"raw endpoint: Outside the registered controlled parameter box\"\n    }\n  ],\n  \"checks\": {\n    \"two_finite_transforms_preserve_four_fields\": true,\n    \"debt_prices_change_by_the_declared_constant\": true,\n    \"two_analytic_null_directions\": true,\n    \"coupon_group_and_inverse\": true,\n    \"full_recurrent_prediction_preserved\": true,\n    \"all_14_scaled_gradients_nonzero\": true,\n    \"two_full_loss_central_difference_steps\": true,\n    \"normalizer_jacobian_central_difference\": true,\n    \"full_raw_gradient_reconstructed\": true,\n    \"normalization_idempotent\": true,\n    \"two_observation_panels_have_numerical_rank_seven\": true,\n    \"all_invalid_inputs_rejected\": true\n  },\n  \"elapsed_seconds\": 3.250718882000001\n}\n",
+      "result": {
+        "scope": "Two exact feature equivalences removed; finite-panel numerical rank is not a global inverse theorem",
+        "environment": {
+          "python": "3.13.18",
+          "numpy": "2.4.6",
+          "scipy": "1.16.3"
+        },
+        "source_sha256": {
+          "tools/hcsn/feature_gauge_20261230/gauge.py": "d17a6e4ae20c6322c7ca06a5df54145074c0aeb6ee1ed9368cfded6002463e8d",
+          "tools/hcsn/feature_gauge_20261230/verify.py": "f17ee0adc35372079ab8fa333794370bd2fad749453bb8e35630d356492684e7",
+          "tools/hcsn/parameter_gauge_20261230/gauge.py": "8a0a4eb883512be0ac2c8809c186a1bd2b9d69bf8828cc99de55f51dfa0f76bb",
+          "tools/hcsn/parameter_flow_20261230/model.py": "dad471364eb3a943b049916d43cc630b2933b9cc2f72ff62cb12c20244dd10f4",
+          "tools/hcsn/calibrated_operator_r11_20261031/numerics/kernel.py": "1a7fb9480bca8fd127241b2488834bc682626f817469f8a69e07097f74adf4b6"
+        },
+        "parameter_names": [
+          "r_m",
+          "delta_m",
+          "sigma_sqrt_m",
+          "alpha_canonical",
+          "tax_canonical",
+          "liquidity_m",
+          "principal_canonical"
+        ],
+        "m_ref": 1.0,
+        "coupon_ref": 6.39,
+        "finite_transforms": [
+          {
+            "shift": -0.2,
+            "parameters": [
+              0.08,
+              0.02,
+              0.23,
+              0.5670496398345783,
+              0.2464135702746365,
+              0.01,
+              1.0,
+              6.1899999999999995,
+              59.45777777777778
+            ],
+            "field_max_abs_error": 8.455458555545192e-13,
+            "debt_shift_max_abs_error": 2.042810365310288e-14
+          },
+          {
+            "shift": 0.17,
+            "parameters": [
+              0.08,
+              0.02,
+              0.23,
+              0.6280078061406084,
+              0.2889176829268293,
+              0.01,
+              1.0,
+              6.56,
+              63.568888888888885
+            ],
+            "field_max_abs_error": 8.455458555545192e-13,
+            "debt_shift_max_abs_error": 3.175237850427948e-14
+          }
+        ],
+        "coupon_null_direction": [
+          0.0,
+          0.0,
+          0.0,
+          0.1647518008271084,
+          0.11424100156494522,
+          0.0,
+          0.0,
+          1.0,
+          11.11111111111111
+        ],
+        "null_direction_errors": {
+          "time": 2.777292285038868e-15,
+          "coupon": 3.961349604975844e-15
+        },
+        "group_error": 7.105427357601002e-15,
+        "inverse_error": 0.0,
+        "observation_spectra": {
+          "narrow": {
+            "raw_nine": {
+              "singular_values": [
+                0.6006417852810463,
+                0.08232538999841577,
+                0.019065544391115453,
+                0.0028274593551333516,
+                0.00044818190158417616,
+                0.00010398086354477557,
+                5.192350792389401e-06,
+                5.12309715376449e-16,
+                2.634655403370992e-16
+              ],
+              "numerical_rank_relative_1e_9": 7,
+              "largest_over_smallest": 2279773607252533.0
+            },
+            "time_only_eight": {
+              "singular_values": [
+                0.5989645567950536,
+                0.07375899624667787,
+                0.018925460385977283,
+                0.0016924932271720563,
+                0.0004004460280647726,
+                8.485185477960257e-05,
+                4.973431304907949e-06,
+                4.466032319771903e-16
+              ],
+              "numerical_rank_relative_1e_9": 7,
+              "largest_over_smallest": 1341155893886690.2
+            },
+            "feature_seven": {
+              "singular_values": [
+                0.5983990114278476,
+                0.0732515915570493,
+                0.018483489484654673,
+                0.0016896833942039065,
+                0.0003860717713083612,
+                5.421720081069509e-05,
+                3.3960720042173364e-06
+              ],
+              "numerical_rank_relative_1e_9": 7,
+              "largest_over_smallest": 176203.27563277195
+            }
+          },
+          "wide": {
+            "raw_nine": {
+              "singular_values": [
+                0.5901848020659969,
+                0.12223555748828772,
+                0.030859463368649993,
+                0.005947048670031394,
+                0.0011171964063849712,
+                0.0003813879942878175,
+                0.00010234666311922027,
+                8.055101864948784e-16,
+                2.1987569447340522e-16
+              ],
+              "numerical_rank_relative_1e_9": 7,
+              "largest_over_smallest": 2684174817409761.0
+            },
+            "time_only_eight": {
+              "singular_values": [
+                0.5795586199838751,
+                0.11330770744088048,
+                0.030840935510356333,
+                0.004188395488155077,
+                0.0008627268520655273,
+                0.000321356173758174,
+                9.102023533350272e-05,
+                7.465815998627624e-16
+              ],
+              "numerical_rank_relative_1e_9": 7,
+              "largest_over_smallest": 776283021293868.5
+            },
+            "feature_seven": {
+              "singular_values": [
+                0.5789553373510867,
+                0.11330266861844192,
+                0.02996994277625161,
+                0.004178632482265399,
+                0.0008603339340927239,
+                0.0002563873673523472,
+                4.807167924842961e-05
+              ],
+              "numerical_rank_relative_1e_9": 7,
+              "largest_over_smallest": 12043.584630341364
+            }
+          }
+        },
+        "raw_parameters": [
+          [
+            0.0821,
+            0.0188,
+            0.235,
+            0.588,
+            0.28,
+            0.0106,
+            0.98,
+            6.465,
+            61.18
+          ],
+          [
+            0.0785,
+            0.021,
+            0.2225,
+            0.608,
+            0.262,
+            0.0104,
+            1.03,
+            6.3,
+            62.18
+          ]
+        ],
+        "canonical_parameters": [
+          [
+            0.080458,
+            0.018424,
+            0.23263813101037414,
+            0.5969072957516954,
+            0.286118309859155,
+            0.010388,
+            1.0,
+            6.39,
+            61.777714814080966
+          ],
+          [
+            0.080855,
+            0.021630000000000003,
+            0.2258128373233019,
+            0.5921070398982177,
+            0.2505661971830986,
+            0.010712,
+            1.0,
+            6.39,
+            61.09882446732993
+          ]
+        ],
+        "coordinates": [
+          [
+            0.080458,
+            0.018424,
+            0.23263813101037414,
+            0.5969072957516954,
+            0.286118309859155,
+            0.010388,
+            61.777714814080966
+          ],
+          [
+            0.080855,
+            0.021630000000000003,
+            0.2258128373233019,
+            0.5921070398982177,
+            0.2505661971830986,
+            0.010712,
+            61.09882446732993
+          ]
+        ],
+        "prediction_max_abs_error": 7.771561172376096e-16,
+        "loss_original": 0.00010851701472649958,
+        "loss_canonical": 0.00010851701472649984,
+        "scaled_gradients": [
+          [
+            -1.2168598989982734e-05,
+            6.536496976137951e-06,
+            2.4663939676497086e-05,
+            -2.4823110277256395e-05,
+            -1.402099102437315e-05,
+            5.6110105709287066e-06,
+            2.686510476829437e-05
+          ],
+          [
+            6.783613661391614e-06,
+            -3.35518159711449e-06,
+            -1.1636402508515703e-05,
+            1.3416437999596246e-05,
+            8.1682014572808e-06,
+            -3.235013713393936e-06,
+            -1.4839806676675183e-05
+          ]
+        ],
+        "finite_differences": [
+          {
+            "step": 0.0002,
+            "max_abs_error": 6.173880986526728e-12,
+            "max_relative_error": 5.052869775228997e-07
+          },
+          {
+            "step": 5e-05,
+            "max_abs_error": 4.0490898936713926e-13,
+            "max_relative_error": 3.238582766811498e-08
+          }
+        ],
+        "normalization_jacobian_fd_max_abs_error": 3.6213521070749266e-10,
+        "raw_gradient_reconstruction_max_abs_error": 3.963192621303513e-15,
+        "idempotence_max_abs_error": 0.0,
+        "rejections": [
+          {
+            "name": "complex_reference_coupon",
+            "passed": true,
+            "error": "Reference coupon must be a real numeric scalar"
+          },
+          {
+            "name": "boolean_reference_coupon",
+            "passed": true,
+            "error": "Reference coupon must be a real numeric scalar"
+          },
+          {
+            "name": "zero_reference_coupon",
+            "passed": true,
+            "error": "Reference coupon must be inside the original parameter box"
+          },
+          {
+            "name": "nonfinite_reference_coupon",
+            "passed": true,
+            "error": "Reference coupon must be inside the original parameter box"
+          },
+          {
+            "name": "complex_coordinates",
+            "passed": true,
+            "error": "Expected real coordinates; complex input is not admitted"
+          },
+          {
+            "name": "nonfinite_coordinates",
+            "passed": true,
+            "error": "Expected finite nonempty coordinates with last dimension 7"
+          },
+          {
+            "name": "canonical_box",
+            "passed": true,
+            "error": "feature-canonical endpoint: Outside the registered controlled parameter box"
+          },
+          {
+            "name": "raw_box",
+            "passed": true,
+            "error": "raw endpoint: Outside the registered controlled parameter box"
+          }
+        ],
+        "checks": {
+          "two_finite_transforms_preserve_four_fields": true,
+          "debt_prices_change_by_the_declared_constant": true,
+          "two_analytic_null_directions": true,
+          "coupon_group_and_inverse": true,
+          "full_recurrent_prediction_preserved": true,
+          "all_14_scaled_gradients_nonzero": true,
+          "two_full_loss_central_difference_steps": true,
+          "normalizer_jacobian_central_difference": true,
+          "full_raw_gradient_reconstructed": true,
+          "normalization_idempotent": true,
+          "two_observation_panels_have_numerical_rank_seven": true,
+          "all_invalid_inputs_rejected": true
+        },
+        "elapsed_seconds": 3.250718882000001
+      },
+      "passed": true
+    },
+    {
+      "name": "phase_feedback",
+      "equivalent_command": [
+        "python3",
+        "-B",
+        "qualify.py"
+      ],
+      "execution_method": "in-process runpy; no child process",
+      "cwd_relative": "tools/hcsn/phase_feedback_20261230",
+      "return_code": 0,
+      "elapsed_seconds": 9.657757817999936,
+      "stdout": "{\n  \"acceptance\": true,\n  \"r11_comparison\": {\n    \"source_git_blob\": \"509a4811d9f6ac9b96ef8933e82bd8ad6045f040\",\n    \"points\": 33,\n    \"max_value_abs_error\": 3.126388037344441e-13,\n    \"max_qx_derivative_abs_error\": 3.4638958368304884e-14\n  },\n  \"negative_controls\": [\n    {\n      \"name\": \"below_hopf\",\n      \"gain\": 5.9758890569335,\n      \"horizon\": 1800.0,\n      \"success\": true,\n      \"maximum_equilibrium_eigenvalue_real\": -0.011000000000002515,\n      \"final_norm\": 1.887864302811026e-10\n    },\n    {\n      \"name\": \"opposite_chart\",\n      \"gain\": 6.341759815521266,\n      \"horizon\": 180.0,\n      \"success\": true,\n      \"maximum_equilibrium_eigenvalue_real\": -0.15015433324009736,\n      \"final_norm\": 6.032016375907516e-14\n    },\n    {\n      \"name\": \"frozen_financial_feedback\",\n      \"gain\": 0.0,\n      \"horizon\": 120.0,\n      \"success\": true,\n      \"maximum_equilibrium_eigenvalue_real\": -0.22984378812835757,\n      \"final_norm\": 2.690107503666112e-14\n    }\n  ]\n}\n[\n  {\n    \"gain_ratio\": 1.002,\n    \"tolerance\": 1e-09,\n    \"period\": 20.959273029471618,\n    \"z_half_range\": 0.09552399521139779,\n    \"floquet_divergence\": 0.9549394760248389\n  },\n  {\n    \"gain_ratio\": 1.002,\n    \"tolerance\": 1e-11,\n    \"period\": 20.95927302946901,\n    \"z_half_range\": 0.09552399520717042,\n    \"floquet_divergence\": 0.9549394760324579\n  },\n  {\n    \"gain_ratio\": 1.01,\n    \"tolerance\": 1e-09,\n    \"period\": 21.017991370796494,\n    \"z_half_range\": 0.21402730491875321,\n    \"floquet_divergence\": 0.793790474326936\n  },\n  {\n    \"gain_ratio\": 1.01,\n    \"tolerance\": 1e-11,\n    \"period\": 21.017991370792096,\n    \"z_half_range\": 0.21402730491953514,\n    \"floquet_divergence\": 0.7937904743246154\n  },\n  {\n    \"gain_ratio\": 1.04,\n    \"tolerance\": 1e-09,\n    \"period\": 21.20577305158853,\n    \"z_half_range\": 0.430219962788169,\n    \"floquet_divergence\": 0.3991004367298963\n  },\n  {\n    \"gain_ratio\": 1.04,\n    \"tolerance\": 1e-11,\n    \"period\": 21.205773051589038,\n    \"z_half_range\": 0.430219962788243,\n    \"floquet_divergence\": 0.3991004367302669\n  }\n]\n",
+      "stderr": "",
+      "result_relative_path": "tools/hcsn/phase_feedback_20261230/results.json",
+      "result_sha256": "71e847981e9fdaa073000cbc60b1bec8d75cd779171e2fba4f0d80abe2f61f95",
+      "result_utf8": "{\n  \"acceptance\": true,\n  \"financial_theta\": [\n    \".08\",\n    \".02\",\n    \".23\",\n    \".6\",\n    \".27\",\n    \".01\",\n    \"1\",\n    \"6.39\",\n    \"61.68\"\n  ],\n  \"provider\": \"Colab CPU crosscheck\",\n  \"boundary\": 67.44151539060373,\n  \"reference_asset\": 91.03652354627901,\n  \"guaranteed_log_distance_interval\": [\n    0.21999999999999997,\n    0.38\n  ],\n  \"interval_inclusion\": {\n    \"q1\": {\n      \"enclosure\": \"[0.18039156847285425319989527733612745699215100114262864586046560653, 0.18039156847285425319989527733612745699215100114262864586158018746]\",\n      \"containing_rational_bounds\": [\n        \".18039\",\n        \".18040\"\n      ],\n      \"passed\": true\n    },\n    \"q2\": {\n      \"enclosure\": \"[0.065053554943702639459733363881374428547495701026460676400638337839, 0.065053554943702639459733363881374428547495701026460676401117082183]\",\n      \"containing_rational_bounds\": [\n        \".06505\",\n        \".06506\"\n      ],\n      \"passed\": true\n    },\n    \"q3\": {\n      \"enclosure\": \"[-0.34533121778458347652282145561729165173413621384709592221433458911, -0.34533121778458347652282145561729165173413621384709592221182422475]\",\n      \"containing_rational_bounds\": [\n        \"-.34534\",\n        \"-.34532\"\n      ],\n      \"passed\": true\n    },\n    \"hopf_gain\": {\n      \"enclosure\": \"[6.0978459764627557019279163737041908236374983134766221566677281485, 6.0978459764627557019279163737041908236374983134766221567054066391]\",\n      \"containing_rational_bounds\": [\n        \"6.097\",\n        \"6.099\"\n      ],\n      \"passed\": true\n    },\n    \"radial_cubic\": {\n      \"enclosure\": \"[-0.12068324261893608549199465490202583072125494781677197229601727896, -0.12068324261893608549199465490202583072125494781677197229395139346]\",\n      \"containing_rational_bounds\": [\n        \"-.121\",\n        \"-.120\"\n      ],\n      \"passed\": true\n    },\n    \"stopping_margins_positive\": true\n  },\n  \"high_precision\": [\n    {\n      \"dps\": 70,\n      \"q_derivatives\": [\n        \"0.180391568472854253199895277336127456992151001\",\n        \"0.065053554943702639459733363881374428547495701\",\n        \"-0.345331217784583476522821455617291651734136214\"\n      ],\n      \"gain\": \"6.09784597646275570192791637370419082363749831\",\n      \"radial_cubic\": \"-0.120683242618936085491994654902025830721254948\"\n    },\n    {\n      \"dps\": 100,\n      \"q_derivatives\": [\n        \"0.180391568472854253199895277336127456992151001\",\n        \"0.065053554943702639459733363881374428547495701\",\n        \"-0.345331217784583476522821455617291651734136214\"\n      ],\n      \"gain\": \"6.09784597646275570192791637370419082363749831\",\n      \"radial_cubic\": \"-0.120683242618936085491994654902025830721254948\"\n    }\n  ],\n  \"r11_comparison\": {\n    \"source_git_blob\": \"509a4811d9f6ac9b96ef8933e82bd8ad6045f040\",\n    \"points\": 33,\n    \"max_value_abs_error\": 3.126388037344441e-13,\n    \"max_qx_derivative_abs_error\": 3.4638958368304884e-14\n  },\n  \"cycles\": [\n    {\n      \"gain_ratio\": 1.002,\n      \"gain\": 6.110041668415681,\n      \"tolerance\": 1e-09,\n      \"a_at_upcrossing\": -0.02745596869211114,\n      \"period\": 20.959273029471618,\n      \"shooting_residual\": 2.603472992745992e-14,\n      \"z_half_range\": 0.09552399521139779,\n      \"predicted_leading_radius\": 0.09547130461864724,\n      \"floquet_divergence\": 0.9549394760248389,\n      \"poincare_derivative\": 0.9549394631496518,\n      \"multiplier_agreement\": 1.2875187027638901e-08,\n      \"min_log_distance\": 0.29232762925813527,\n      \"call_range\": [\n        0.26048258654760137,\n        0.27559198888196673\n      ],\n      \"risk_range\": [\n        0.14005115215731923,\n        0.15931348787197147\n      ]\n    },\n    {\n      \"gain_ratio\": 1.002,\n      \"gain\": 6.110041668415681,\n      \"tolerance\": 1e-11,\n      \"a_at_upcrossing\": -0.02745596869093362,\n      \"period\": 20.95927302946901,\n      \"shooting_residual\": 5.175374018229206e-14,\n      \"z_half_range\": 0.09552399520717042,\n      \"predicted_leading_radius\": 0.09547130461864724,\n      \"floquet_divergence\": 0.9549394760324579,\n      \"poincare_derivative\": 0.9549394848209705,\n      \"multiplier_agreement\": 8.788512584345654e-09,\n      \"min_log_distance\": 0.29232762925847633,\n      \"call_range\": [\n        0.260482586547945,\n        0.27559198888164294\n      ],\n      \"risk_range\": [\n        0.14005115215771458,\n        0.15931348787151828\n      ]\n    },\n    {\n      \"gain_ratio\": 1.01,\n      \"gain\": 6.158824436227383,\n      \"tolerance\": 1e-09,\n      \"a_at_upcrossing\": -0.058289729316722404,\n      \"period\": 21.017991370796494,\n      \"shooting_residual\": 2.962213807577996e-14,\n      \"z_half_range\": 0.21402730491875321,\n      \"predicted_leading_radius\": 0.2134803270278849,\n      \"floquet_divergence\": 0.793790474326936,\n      \"poincare_derivative\": 0.79379049108024,\n      \"multiplier_agreement\": 1.675330407735487e-08,\n      \"min_log_distance\": 0.2828666559472516,\n      \"call_range\": [\n        0.2508969417415346,\n        0.2843521884881504\n      ],\n      \"risk_range\": [\n        0.12953288392548812,\n        0.17227638853191898\n      ]\n    },\n    {\n      \"gain_ratio\": 1.01,\n      \"gain\": 6.158824436227383,\n      \"tolerance\": 1e-11,\n      \"a_at_upcrossing\": -0.05828972931693979,\n      \"period\": 21.017991370792096,\n      \"shooting_residual\": 4.0044356719448615e-14,\n      \"z_half_range\": 0.21402730491953514,\n      \"predicted_leading_radius\": 0.2134803270278849,\n      \"floquet_divergence\": 0.7937904743246154,\n      \"poincare_derivative\": 0.7937904744174287,\n      \"multiplier_agreement\": 9.281331259103354e-11,\n      \"min_log_distance\": 0.28286665594718885,\n      \"call_range\": [\n        0.2508969417414709,\n        0.2843521884882073\n      ],\n      \"risk_range\": [\n        0.129532883925424,\n        0.17227638853200755\n      ]\n    },\n    {\n      \"gain_ratio\": 1.04,\n      \"gain\": 6.341759815521266,\n      \"tolerance\": 1e-09,\n      \"a_at_upcrossing\": -0.10684688635618977,\n      \"period\": 21.20577305158853,\n      \"shooting_residual\": 1.0841327835464654e-13,\n      \"z_half_range\": 0.430219962788169,\n      \"predicted_leading_radius\": 0.4269606540557698,\n      \"floquet_divergence\": 0.3991004367298963,\n      \"poincare_derivative\": 0.39910043284071783,\n      \"multiplier_agreement\": 3.8891784792660644e-09,\n      \"min_log_distance\": 0.26653601373540015,\n      \"call_range\": [\n        0.23399841308855907,\n        0.298393472280583\n      ],\n      \"risk_range\": [\n        0.11365931727071674,\n        0.19655345955320014\n      ]\n    },\n    {\n      \"gain_ratio\": 1.04,\n      \"gain\": 6.341759815521266,\n      \"tolerance\": 1e-11,\n      \"a_at_upcrossing\": -0.10684688635606143,\n      \"period\": 21.205773051589038,\n      \"shooting_residual\": 4.578282197797989e-14,\n      \"z_half_range\": 0.430219962788243,\n      \"predicted_leading_radius\": 0.4269606540557698,\n      \"floquet_divergence\": 0.3991004367302669,\n      \"poincare_derivative\": 0.3991004421149728,\n      \"multiplier_agreement\": 5.384705903388465e-09,\n      \"min_log_distance\": 0.26653601373539215,\n      \"call_range\": [\n        0.23399841308855013,\n        0.298393472280583\n      ],\n      \"risk_range\": [\n        0.11365931727071482,\n        0.19655345955321257\n      ]\n    }\n  ],\n  \"tolerance_refinement\": {\n    \"period\": 4.39825953435502e-12,\n    \"z_half_range\": 4.227368455289593e-12,\n    \"floquet_divergence\": 7.6190165287926e-12\n  },\n  \"negative_controls\": [\n    {\n      \"name\": \"below_hopf\",\n      \"gain\": 5.9758890569335,\n      \"horizon\": 1800.0,\n      \"success\": true,\n      \"maximum_equilibrium_eigenvalue_real\": -0.011000000000002515,\n      \"final_norm\": 1.887864302811026e-10\n    },\n    {\n      \"name\": \"opposite_chart\",\n      \"gain\": 6.341759815521266,\n      \"horizon\": 180.0,\n      \"success\": true,\n      \"maximum_equilibrium_eigenvalue_real\": -0.15015433324009736,\n      \"final_norm\": 6.032016375907516e-14\n    },\n    {\n      \"name\": \"frozen_financial_feedback\",\n      \"gain\": 0.0,\n      \"horizon\": 120.0,\n      \"success\": true,\n      \"maximum_equilibrium_eigenvalue_real\": -0.22984378812835757,\n      \"final_norm\": 2.690107503666112e-14\n    }\n  ],\n  \"versions\": {\n    \"numpy\": \"2.4.6\",\n    \"scipy\": \"1.16.3\",\n    \"mpmath\": \"1.3.0\"\n  },\n  \"source_sha256\": {\n    \"model.py\": \"ef9e5b194620faf050de3b06282104bc5bea8a135e3c49713e91b331acc96b76\",\n    \"qualify.py\": \"cb4645870e05436c46b89ffce94bdfd666dd0bc074165dbd70dcad0b93ea8de2\",\n    \"kernel.py\": \"1a7fb9480bca8fd127241b2488834bc682626f817469f8a69e07097f74adf4b6\"\n  },\n  \"scope\": \"Local supercritical Hopf with interval coefficient signs and numerical stable cycles. No global-cycle, biological-spike, moving-boundary first-passage, training or multimodal-performance claim.\"\n}\n",
+      "result": {
+        "acceptance": true,
+        "financial_theta": [
+          ".08",
+          ".02",
+          ".23",
+          ".6",
+          ".27",
+          ".01",
+          "1",
+          "6.39",
+          "61.68"
+        ],
+        "provider": "Colab CPU crosscheck",
+        "boundary": 67.44151539060373,
+        "reference_asset": 91.03652354627901,
+        "guaranteed_log_distance_interval": [
+          0.21999999999999997,
+          0.38
+        ],
+        "interval_inclusion": {
+          "q1": {
+            "enclosure": "[0.18039156847285425319989527733612745699215100114262864586046560653, 0.18039156847285425319989527733612745699215100114262864586158018746]",
+            "containing_rational_bounds": [
+              ".18039",
+              ".18040"
+            ],
+            "passed": true
+          },
+          "q2": {
+            "enclosure": "[0.065053554943702639459733363881374428547495701026460676400638337839, 0.065053554943702639459733363881374428547495701026460676401117082183]",
+            "containing_rational_bounds": [
+              ".06505",
+              ".06506"
+            ],
+            "passed": true
+          },
+          "q3": {
+            "enclosure": "[-0.34533121778458347652282145561729165173413621384709592221433458911, -0.34533121778458347652282145561729165173413621384709592221182422475]",
+            "containing_rational_bounds": [
+              "-.34534",
+              "-.34532"
+            ],
+            "passed": true
+          },
+          "hopf_gain": {
+            "enclosure": "[6.0978459764627557019279163737041908236374983134766221566677281485, 6.0978459764627557019279163737041908236374983134766221567054066391]",
+            "containing_rational_bounds": [
+              "6.097",
+              "6.099"
+            ],
+            "passed": true
+          },
+          "radial_cubic": {
+            "enclosure": "[-0.12068324261893608549199465490202583072125494781677197229601727896, -0.12068324261893608549199465490202583072125494781677197229395139346]",
+            "containing_rational_bounds": [
+              "-.121",
+              "-.120"
+            ],
+            "passed": true
+          },
+          "stopping_margins_positive": true
+        },
+        "high_precision": [
+          {
+            "dps": 70,
+            "q_derivatives": [
+              "0.180391568472854253199895277336127456992151001",
+              "0.065053554943702639459733363881374428547495701",
+              "-0.345331217784583476522821455617291651734136214"
+            ],
+            "gain": "6.09784597646275570192791637370419082363749831",
+            "radial_cubic": "-0.120683242618936085491994654902025830721254948"
+          },
+          {
+            "dps": 100,
+            "q_derivatives": [
+              "0.180391568472854253199895277336127456992151001",
+              "0.065053554943702639459733363881374428547495701",
+              "-0.345331217784583476522821455617291651734136214"
+            ],
+            "gain": "6.09784597646275570192791637370419082363749831",
+            "radial_cubic": "-0.120683242618936085491994654902025830721254948"
+          }
+        ],
+        "r11_comparison": {
+          "source_git_blob": "509a4811d9f6ac9b96ef8933e82bd8ad6045f040",
+          "points": 33,
+          "max_value_abs_error": 3.126388037344441e-13,
+          "max_qx_derivative_abs_error": 3.4638958368304884e-14
+        },
+        "cycles": [
+          {
+            "gain_ratio": 1.002,
+            "gain": 6.110041668415681,
+            "tolerance": 1e-09,
+            "a_at_upcrossing": -0.02745596869211114,
+            "period": 20.959273029471618,
+            "shooting_residual": 2.603472992745992e-14,
+            "z_half_range": 0.09552399521139779,
+            "predicted_leading_radius": 0.09547130461864724,
+            "floquet_divergence": 0.9549394760248389,
+            "poincare_derivative": 0.9549394631496518,
+            "multiplier_agreement": 1.2875187027638901e-08,
+            "min_log_distance": 0.29232762925813527,
+            "call_range": [
+              0.26048258654760137,
+              0.27559198888196673
+            ],
+            "risk_range": [
+              0.14005115215731923,
+              0.15931348787197147
+            ]
+          },
+          {
+            "gain_ratio": 1.002,
+            "gain": 6.110041668415681,
+            "tolerance": 1e-11,
+            "a_at_upcrossing": -0.02745596869093362,
+            "period": 20.95927302946901,
+            "shooting_residual": 5.175374018229206e-14,
+            "z_half_range": 0.09552399520717042,
+            "predicted_leading_radius": 0.09547130461864724,
+            "floquet_divergence": 0.9549394760324579,
+            "poincare_derivative": 0.9549394848209705,
+            "multiplier_agreement": 8.788512584345654e-09,
+            "min_log_distance": 0.29232762925847633,
+            "call_range": [
+              0.260482586547945,
+              0.27559198888164294
+            ],
+            "risk_range": [
+              0.14005115215771458,
+              0.15931348787151828
+            ]
+          },
+          {
+            "gain_ratio": 1.01,
+            "gain": 6.158824436227383,
+            "tolerance": 1e-09,
+            "a_at_upcrossing": -0.058289729316722404,
+            "period": 21.017991370796494,
+            "shooting_residual": 2.962213807577996e-14,
+            "z_half_range": 0.21402730491875321,
+            "predicted_leading_radius": 0.2134803270278849,
+            "floquet_divergence": 0.793790474326936,
+            "poincare_derivative": 0.79379049108024,
+            "multiplier_agreement": 1.675330407735487e-08,
+            "min_log_distance": 0.2828666559472516,
+            "call_range": [
+              0.2508969417415346,
+              0.2843521884881504
+            ],
+            "risk_range": [
+              0.12953288392548812,
+              0.17227638853191898
+            ]
+          },
+          {
+            "gain_ratio": 1.01,
+            "gain": 6.158824436227383,
+            "tolerance": 1e-11,
+            "a_at_upcrossing": -0.05828972931693979,
+            "period": 21.017991370792096,
+            "shooting_residual": 4.0044356719448615e-14,
+            "z_half_range": 0.21402730491953514,
+            "predicted_leading_radius": 0.2134803270278849,
+            "floquet_divergence": 0.7937904743246154,
+            "poincare_derivative": 0.7937904744174287,
+            "multiplier_agreement": 9.281331259103354e-11,
+            "min_log_distance": 0.28286665594718885,
+            "call_range": [
+              0.2508969417414709,
+              0.2843521884882073
+            ],
+            "risk_range": [
+              0.129532883925424,
+              0.17227638853200755
+            ]
+          },
+          {
+            "gain_ratio": 1.04,
+            "gain": 6.341759815521266,
+            "tolerance": 1e-09,
+            "a_at_upcrossing": -0.10684688635618977,
+            "period": 21.20577305158853,
+            "shooting_residual": 1.0841327835464654e-13,
+            "z_half_range": 0.430219962788169,
+            "predicted_leading_radius": 0.4269606540557698,
+            "floquet_divergence": 0.3991004367298963,
+            "poincare_derivative": 0.39910043284071783,
+            "multiplier_agreement": 3.8891784792660644e-09,
+            "min_log_distance": 0.26653601373540015,
+            "call_range": [
+              0.23399841308855907,
+              0.298393472280583
+            ],
+            "risk_range": [
+              0.11365931727071674,
+              0.19655345955320014
+            ]
+          },
+          {
+            "gain_ratio": 1.04,
+            "gain": 6.341759815521266,
+            "tolerance": 1e-11,
+            "a_at_upcrossing": -0.10684688635606143,
+            "period": 21.205773051589038,
+            "shooting_residual": 4.578282197797989e-14,
+            "z_half_range": 0.430219962788243,
+            "predicted_leading_radius": 0.4269606540557698,
+            "floquet_divergence": 0.3991004367302669,
+            "poincare_derivative": 0.3991004421149728,
+            "multiplier_agreement": 5.384705903388465e-09,
+            "min_log_distance": 0.26653601373539215,
+            "call_range": [
+              0.23399841308855013,
+              0.298393472280583
+            ],
+            "risk_range": [
+              0.11365931727071482,
+              0.19655345955321257
+            ]
+          }
+        ],
+        "tolerance_refinement": {
+          "period": 4.39825953435502e-12,
+          "z_half_range": 4.227368455289593e-12,
+          "floquet_divergence": 7.6190165287926e-12
+        },
+        "negative_controls": [
+          {
+            "name": "below_hopf",
+            "gain": 5.9758890569335,
+            "horizon": 1800.0,
+            "success": true,
+            "maximum_equilibrium_eigenvalue_real": -0.011000000000002515,
+            "final_norm": 1.887864302811026e-10
+          },
+          {
+            "name": "opposite_chart",
+            "gain": 6.341759815521266,
+            "horizon": 180.0,
+            "success": true,
+            "maximum_equilibrium_eigenvalue_real": -0.15015433324009736,
+            "final_norm": 6.032016375907516e-14
+          },
+          {
+            "name": "frozen_financial_feedback",
+            "gain": 0.0,
+            "horizon": 120.0,
+            "success": true,
+            "maximum_equilibrium_eigenvalue_real": -0.22984378812835757,
+            "final_norm": 2.690107503666112e-14
+          }
+        ],
+        "versions": {
+          "numpy": "2.4.6",
+          "scipy": "1.16.3",
+          "mpmath": "1.3.0"
+        },
+        "source_sha256": {
+          "model.py": "ef9e5b194620faf050de3b06282104bc5bea8a135e3c49713e91b331acc96b76",
+          "qualify.py": "cb4645870e05436c46b89ffce94bdfd666dd0bc074165dbd70dcad0b93ea8de2",
+          "kernel.py": "1a7fb9480bca8fd127241b2488834bc682626f817469f8a69e07097f74adf4b6"
+        },
+        "scope": "Local supercritical Hopf with interval coefficient signs and numerical stable cycles. No global-cycle, biological-spike, moving-boundary first-passage, training or multimodal-performance claim."
+      },
+      "passed": true
+    },
+    {
+      "name": "drift_guard",
+      "equivalent_command": [
+        "python3",
+        "-B",
+        "-m",
+        "tools.hcsn.replayed_feature_edit_20261230.qualify_guard",
+        "--output",
+        "crosscheck_outputs/GUARD_QUALIFICATION.json"
+      ],
+      "execution_method": "in-process runpy; no child process",
+      "cwd_relative": ".",
+      "return_code": 0,
+      "elapsed_seconds": 2.619189322000011,
+      "stdout": "{\n  \"passed\": true,\n  \"checks\": {\n    \"old_result_reproduced\": true,\n    \"unsafe_edit_denied\": true,\n    \"unsafe_edit_observed_failure_retained\": true,\n    \"nonzero_small_edits_pass_real_bound\": true,\n    \"small_edits_still_require_numerical_qualification\": true,\n    \"amplified_edit_denied\": true,\n    \"amplified_edit_observed_failure\": true,\n    \"all_diagnostic_drifts_within_envelopes\": true,\n    \"no_production_admission_claimed\": true,\n    \"original_result_unchanged\": true\n  },\n  \"cases\": {\n    \"original_compensated_core_edit\": {\n      \"decision\": \"REJECT_DRIFT_ENVELOPE\",\n      \"bound\": 2.566489584417841,\n      \"observed\": 0.05762412121937036\n    },\n    \"small_rate_only_edit\": {\n      \"decision\": \"NUMERICAL_QUALIFICATION_REQUIRED\",\n      \"bound\": 1.490116118886508e-08,\n      \"observed\": 7.368312626709894e-10\n    },\n    \"small_readout_only_edit\": {\n      \"decision\": \"NUMERICAL_QUALIFICATION_REQUIRED\",\n      \"bound\": 9.5367431640625e-07,\n      \"observed\": 9.5367431640625e-07\n    },\n    \"large_readout_amplifies_small_rate_edit\": {\n      \"decision\": \"REJECT_DRIFT_ENVELOPE\",\n      \"bound\": 3.999999999999775,\n      \"observed\": 0.1977643183145119\n    }\n  }\n}\n",
+      "stderr": "",
+      "result_relative_path": "crosscheck_outputs/GUARD_QUALIFICATION.json",
+      "result_sha256": "b119d97cfb723ccb4e04d46eb08959de9c0924258609127219a031101105d913",
+      "result_utf8": "{\n  \"schema\": \"hepta.hcsn.replayed-feature-drift-guard-qualification.v1\",\n  \"original_qualification_sha256\": \"fa3cbc1c7c91f1b7f8e206a63845392640cf2b20a309650ba95e4cd4e61d2c09\",\n  \"original_qualification_unchanged\": true,\n  \"protocol\": {\n    \"drift_budget\": 0.001,\n    \"max_events\": 17,\n    \"input_bound\": 1.0,\n    \"diagnostic_rows\": 102,\n    \"diagnostic_histories_refitted\": false,\n    \"diagnostic_scope\": \"reuse of original holdout as a known failure probe, not a new blind evaluation\",\n    \"small_rate_factor\": 1.0000000149011612,\n    \"small_readout_bias_delta\": 9.5367431640625e-07,\n    \"amplified_readout_factor\": 16384.0,\n    \"amplified_rate_factor\": 1.000244140625,\n    \"numeric_comparison_slack\": 1e-11,\n    \"slack_is_a_uniform_roundoff_proof\": false\n  },\n  \"cases\": {\n    \"original_compensated_core_edit\": {\n      \"guard\": {\n        \"schema\": \"hepta.hcsn.real-drift-envelope.v1\",\n        \"base_identity\": \"90ab1f5f911c3987c4caeef4dc61118f20cc61efa397e78351b3e9bfce673071\",\n        \"candidate_identity\": \"be75352396bc60da0a1fc0596ea97c25992080f2d1e49b0c0d1577ecd4a8ca4a\",\n        \"scope\": {\n          \"max_events\": 17,\n          \"input_linf_bound\": 1.0,\n          \"initial_state\": \"each model's shared fresh initial state\",\n          \"elapsed\": \"same legal elapsed times for both models\"\n        },\n        \"construction\": \"exact rational arithmetic on stored parameter values\",\n        \"dynamics\": \"real-arithmetic continuous flow and exact real exponential lowpass\",\n        \"bound_type\": \"finite-event nonlinear propagation bound\",\n        \"shared_transition_core\": false,\n        \"output_linf_upper_bound\": 2.566489584417841,\n        \"output_linf_exact_rational_bound\": \"13325975806635109832213653789090105/5192296858534827628530496329220096\",\n        \"worst_output_coordinate\": 20,\n        \"per_output_upper_bounds\": [\n          2.4555754853351863,\n          1.9222808257555095,\n          1.6820583365317858,\n          1.809736863133166,\n          2.140960873474083,\n          2.1328259595265893,\n          2.159881798739012,\n          2.219100154031811,\n          0.7445380001457297,\n          0.6118471442990171,\n          0.5221606831513499,\n          0.6107533387278724,\n          0.7596799969847878,\n          0.6118498146902367,\n          0.54568109388102,\n          0.617317387483508,\n          0.7394317696767073,\n          0.6107914109675955,\n          0.5433098742334388,\n          0.6108968871184174,\n          2.566489584417841,\n          0.6004450107742644,\n          0.5448804077614362,\n          0.6131988340667572,\n          0.7391947489961153,\n          0.6158507632696136,\n          0.5455038262572592,\n          0.6141849766862045\n        ],\n        \"drift_budget\": 0.001,\n        \"mathematical_gate_passed\": false,\n        \"decision\": \"REJECT_DRIFT_ENVELOPE\",\n        \"production_admissible\": false,\n        \"floating_execution_error_bounded\": false,\n        \"reason\": \"candidate fails the declared sufficient all-history drift test\",\n        \"holdout_used_for_envelope\": false\n      },\n      \"observed_diagnostic_max_abs_drift\": 0.05762412121937036,\n      \"observed_exceeds_declared_budget\": true,\n      \"observed_within_envelope_plus_comparison_slack\": true\n    },\n    \"small_rate_only_edit\": {\n      \"guard\": {\n        \"schema\": \"hepta.hcsn.real-drift-envelope.v1\",\n        \"base_identity\": \"90ab1f5f911c3987c4caeef4dc61118f20cc61efa397e78351b3e9bfce673071\",\n        \"candidate_identity\": \"0bd47805979456bdf8ce5315a33479f4d9940855dac8e4e1b54c0146bb66ac50\",\n        \"scope\": {\n          \"max_events\": 17,\n          \"input_linf_bound\": 1.0,\n          \"initial_state\": \"each model's shared fresh initial state\",\n          \"elapsed\": \"same legal elapsed times for both models\"\n        },\n        \"construction\": \"exact rational arithmetic on stored parameter values\",\n        \"dynamics\": \"real-arithmetic continuous flow and exact real exponential lowpass\",\n        \"bound_type\": \"all-time shared-core positive-kernel bound\",\n        \"shared_transition_core\": true,\n        \"output_linf_upper_bound\": 1.490116118886508e-08,\n        \"output_linf_exact_rational_bound\": \"254316752608004706980859810603274277057356841125475152339361418675326900139417590203744311381742321753957305293057495923163644117710965202947782498860997444632479498480632607125480488933073894775774841089391731271729335674051151/17066908369398983841261790737488537017007969833767213175783242729119767311198037587711294108014493567330515070524243834134145731540481461596529624624776075991849369682782477226736084962504103167614720315290896920416774933502384542842880\",\n        \"worst_output_coordinate\": 4,\n        \"per_output_upper_bounds\": [\n          0.0,\n          0.0,\n          0.0,\n          0.0,\n          1.490116118886508e-08,\n          1.490116118886508e-08,\n          1.490116118886508e-08,\n          1.490116118886508e-08,\n          0.0,\n          0.0,\n          0.0,\n          0.0,\n          0.0,\n          0.0,\n          0.0,\n          0.0,\n          0.0,\n          0.0,\n          0.0,\n          0.0,\n          0.0,\n          0.0,\n          0.0,\n          0.0,\n          0.0,\n          0.0,\n          0.0,\n          0.0\n        ],\n        \"drift_budget\": 0.001,\n        \"mathematical_gate_passed\": true,\n        \"decision\": \"NUMERICAL_QUALIFICATION_REQUIRED\",\n        \"production_admissible\": false,\n        \"floating_execution_error_bounded\": false,\n        \"reason\": \"real bound passes; a whole-path floating execution error bound is still required\",\n        \"holdout_used_for_envelope\": false\n      },\n      \"observed_diagnostic_max_abs_drift\": 7.368312626709894e-10,\n      \"observed_exceeds_declared_budget\": false,\n      \"observed_within_envelope_plus_comparison_slack\": true\n    },\n    \"small_readout_only_edit\": {\n      \"guard\": {\n        \"schema\": \"hepta.hcsn.real-drift-envelope.v1\",\n        \"base_identity\": \"90ab1f5f911c3987c4caeef4dc61118f20cc61efa397e78351b3e9bfce673071\",\n        \"candidate_identity\": \"bb4f2b68fd3d806b00880e248570cb8795914520b103663f2ca1251cb2fe4237\",\n        \"scope\": {\n          \"max_events\": 17,\n          \"input_linf_bound\": 1.0,\n          \"initial_state\": \"each model's shared fresh initial state\",\n          \"elapsed\": \"same legal elapsed times for both models\"\n        },\n        \"construction\": \"exact rational arithmetic on stored parameter values\",\n        \"dynamics\": \"real-arithmetic continuous flow and exact real exponential lowpass\",\n        \"bound_type\": \"all-time shared-core positive-kernel bound\",\n        \"shared_transition_core\": true,\n        \"output_linf_upper_bound\": 9.5367431640625e-07,\n        \"output_linf_exact_rational_bound\": \"1/1048576\",\n        \"worst_output_coordinate\": 20,\n        \"per_output_upper_bounds\": [\n          0.0,\n          0.0,\n          0.0,\n          0.0,\n          0.0,\n          0.0,\n          0.0,\n          0.0,\n          0.0,\n          0.0,\n          0.0,\n          0.0,\n          0.0,\n          0.0,\n          0.0,\n          0.0,\n          0.0,\n          0.0,\n          0.0,\n          0.0,\n          9.5367431640625e-07,\n          0.0,\n          0.0,\n          0.0,\n          0.0,\n          0.0,\n          0.0,\n          0.0\n        ],\n        \"drift_budget\": 0.001,\n        \"mathematical_gate_passed\": true,\n        \"decision\": \"NUMERICAL_QUALIFICATION_REQUIRED\",\n        \"production_admissible\": false,\n        \"floating_execution_error_bounded\": false,\n        \"reason\": \"real bound passes; a whole-path floating execution error bound is still required\",\n        \"holdout_used_for_envelope\": false\n      },\n      \"observed_diagnostic_max_abs_drift\": 9.5367431640625e-07,\n      \"observed_exceeds_declared_budget\": false,\n      \"observed_within_envelope_plus_comparison_slack\": true\n    },\n    \"large_readout_amplifies_small_rate_edit\": {\n      \"guard\": {\n        \"schema\": \"hepta.hcsn.real-drift-envelope.v1\",\n        \"base_identity\": \"8cb5c3bfae4ce8d51beb4114928a3a957c7c6f56867c8ad41083e84547caa29f\",\n        \"candidate_identity\": \"ccf8723864ba584dd610527c82145289ec72288fb54a17633cc805aebcef1301\",\n        \"scope\": {\n          \"max_events\": 17,\n          \"input_linf_bound\": 1.0,\n          \"initial_state\": \"each model's shared fresh initial state\",\n          \"elapsed\": \"same legal elapsed times for both models\"\n        },\n        \"construction\": \"exact rational arithmetic on stored parameter values\",\n        \"dynamics\": \"real-arithmetic continuous flow and exact real exponential lowpass\",\n        \"bound_type\": \"all-time shared-core positive-kernel bound\",\n        \"shared_transition_core\": true,\n        \"output_linf_upper_bound\": 3.999999999999775,\n        \"output_linf_exact_rational_bound\": \"50863350538605519549746946124552626732306418200925356677034405116144520285615710676140979411598578670135092891962416235665257631540014231460932108730578001612762005609841514643687565443420965610418346277386405847883156059556795/12715837634652095914827131284392280144250370438223490995007189161419695102570978989982079049955676173665013216826501365105916359678269521591461915243250188225395507874177751859080854775387125587176323171921742648196797768400896\",\n        \"worst_output_coordinate\": 4,\n        \"per_output_upper_bounds\": [\n          0.0,\n          0.0,\n          0.0,\n          0.0,\n          3.999999999999775,\n          3.999999999999775,\n          3.999999999999775,\n          3.999999999999775,\n          0.0,\n          0.0,\n          0.0,\n          0.0,\n          0.0,\n          0.0,\n          0.0,\n          0.0,\n          0.0,\n          0.0,\n          0.0,\n          0.0,\n          0.0,\n          0.0,\n          0.0,\n          0.0,\n          0.0,\n          0.0,\n          0.0,\n          0.0\n        ],\n        \"drift_budget\": 0.001,\n        \"mathematical_gate_passed\": false,\n        \"decision\": \"REJECT_DRIFT_ENVELOPE\",\n        \"production_admissible\": false,\n        \"floating_execution_error_bounded\": false,\n        \"reason\": \"candidate fails the declared sufficient all-history drift test\",\n        \"holdout_used_for_envelope\": false\n      },\n      \"observed_diagnostic_max_abs_drift\": 0.1977643183145119,\n      \"observed_exceeds_declared_budget\": true,\n      \"observed_within_envelope_plus_comparison_slack\": true\n    }\n  },\n  \"checks\": {\n    \"old_result_reproduced\": true,\n    \"unsafe_edit_denied\": true,\n    \"unsafe_edit_observed_failure_retained\": true,\n    \"nonzero_small_edits_pass_real_bound\": true,\n    \"small_edits_still_require_numerical_qualification\": true,\n    \"amplified_edit_denied\": true,\n    \"amplified_edit_observed_failure\": true,\n    \"all_diagnostic_drifts_within_envelopes\": true,\n    \"no_production_admission_claimed\": true,\n    \"original_result_unchanged\": true\n  },\n  \"source_sha256\": {\n    \"drift_guard.py\": \"2f38fdb3b8aa1a45de0c8b8fd4919f8ecb9748232f0ccc159475d2ad06702fa5\",\n    \"qualify_guard.py\": \"0a0666aeaeca2598f811913955a99522120af6aed0604cf4e13f985e4fdec99c\",\n    \"editor.py\": \"24a0102bc7fdc989299a32ae88896fc81ec720b4f94003719a5affedf67e8977\",\n    \"qualify.py\": \"658a4b2e187a059953ca246abbe80ea883637e8bcbbfd74c50b9bec11f6048b4\"\n  },\n  \"passed\": true\n}\n",
+      "result": {
+        "schema": "hepta.hcsn.replayed-feature-drift-guard-qualification.v1",
+        "original_qualification_sha256": "fa3cbc1c7c91f1b7f8e206a63845392640cf2b20a309650ba95e4cd4e61d2c09",
+        "original_qualification_unchanged": true,
+        "protocol": {
+          "drift_budget": 0.001,
+          "max_events": 17,
+          "input_bound": 1.0,
+          "diagnostic_rows": 102,
+          "diagnostic_histories_refitted": false,
+          "diagnostic_scope": "reuse of original holdout as a known failure probe, not a new blind evaluation",
+          "small_rate_factor": 1.0000000149011612,
+          "small_readout_bias_delta": 9.5367431640625e-07,
+          "amplified_readout_factor": 16384.0,
+          "amplified_rate_factor": 1.000244140625,
+          "numeric_comparison_slack": 1e-11,
+          "slack_is_a_uniform_roundoff_proof": false
+        },
+        "cases": {
+          "original_compensated_core_edit": {
+            "guard": {
+              "schema": "hepta.hcsn.real-drift-envelope.v1",
+              "base_identity": "90ab1f5f911c3987c4caeef4dc61118f20cc61efa397e78351b3e9bfce673071",
+              "candidate_identity": "be75352396bc60da0a1fc0596ea97c25992080f2d1e49b0c0d1577ecd4a8ca4a",
+              "scope": {
+                "max_events": 17,
+                "input_linf_bound": 1.0,
+                "initial_state": "each model's shared fresh initial state",
+                "elapsed": "same legal elapsed times for both models"
+              },
+              "construction": "exact rational arithmetic on stored parameter values",
+              "dynamics": "real-arithmetic continuous flow and exact real exponential lowpass",
+              "bound_type": "finite-event nonlinear propagation bound",
+              "shared_transition_core": false,
+              "output_linf_upper_bound": 2.566489584417841,
+              "output_linf_exact_rational_bound": "13325975806635109832213653789090105/5192296858534827628530496329220096",
+              "worst_output_coordinate": 20,
+              "per_output_upper_bounds": [
+                2.4555754853351863,
+                1.9222808257555095,
+                1.6820583365317858,
+                1.809736863133166,
+                2.140960873474083,
+                2.1328259595265893,
+                2.159881798739012,
+                2.219100154031811,
+                0.7445380001457297,
+                0.6118471442990171,
+                0.5221606831513499,
+                0.6107533387278724,
+                0.7596799969847878,
+                0.6118498146902367,
+                0.54568109388102,
+                0.617317387483508,
+                0.7394317696767073,
+                0.6107914109675955,
+                0.5433098742334388,
+                0.6108968871184174,
+                2.566489584417841,
+                0.6004450107742644,
+                0.5448804077614362,
+                0.6131988340667572,
+                0.7391947489961153,
+                0.6158507632696136,
+                0.5455038262572592,
+                0.6141849766862045
+              ],
+              "drift_budget": 0.001,
+              "mathematical_gate_passed": false,
+              "decision": "REJECT_DRIFT_ENVELOPE",
+              "production_admissible": false,
+              "floating_execution_error_bounded": false,
+              "reason": "candidate fails the declared sufficient all-history drift test",
+              "holdout_used_for_envelope": false
+            },
+            "observed_diagnostic_max_abs_drift": 0.05762412121937036,
+            "observed_exceeds_declared_budget": true,
+            "observed_within_envelope_plus_comparison_slack": true
+          },
+          "small_rate_only_edit": {
+            "guard": {
+              "schema": "hepta.hcsn.real-drift-envelope.v1",
+              "base_identity": "90ab1f5f911c3987c4caeef4dc61118f20cc61efa397e78351b3e9bfce673071",
+              "candidate_identity": "0bd47805979456bdf8ce5315a33479f4d9940855dac8e4e1b54c0146bb66ac50",
+              "scope": {
+                "max_events": 17,
+                "input_linf_bound": 1.0,
+                "initial_state": "each model's shared fresh initial state",
+                "elapsed": "same legal elapsed times for both models"
+              },
+              "construction": "exact rational arithmetic on stored parameter values",
+              "dynamics": "real-arithmetic continuous flow and exact real exponential lowpass",
+              "bound_type": "all-time shared-core positive-kernel bound",
+              "shared_transition_core": true,
+              "output_linf_upper_bound": 1.490116118886508e-08,
+              "output_linf_exact_rational_bound": "254316752608004706980859810603274277057356841125475152339361418675326900139417590203744311381742321753957305293057495923163644117710965202947782498860997444632479498480632607125480488933073894775774841089391731271729335674051151/17066908369398983841261790737488537017007969833767213175783242729119767311198037587711294108014493567330515070524243834134145731540481461596529624624776075991849369682782477226736084962504103167614720315290896920416774933502384542842880",
+              "worst_output_coordinate": 4,
+              "per_output_upper_bounds": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.490116118886508e-08,
+                1.490116118886508e-08,
+                1.490116118886508e-08,
+                1.490116118886508e-08,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "drift_budget": 0.001,
+              "mathematical_gate_passed": true,
+              "decision": "NUMERICAL_QUALIFICATION_REQUIRED",
+              "production_admissible": false,
+              "floating_execution_error_bounded": false,
+              "reason": "real bound passes; a whole-path floating execution error bound is still required",
+              "holdout_used_for_envelope": false
+            },
+            "observed_diagnostic_max_abs_drift": 7.368312626709894e-10,
+            "observed_exceeds_declared_budget": false,
+            "observed_within_envelope_plus_comparison_slack": true
+          },
+          "small_readout_only_edit": {
+            "guard": {
+              "schema": "hepta.hcsn.real-drift-envelope.v1",
+              "base_identity": "90ab1f5f911c3987c4caeef4dc61118f20cc61efa397e78351b3e9bfce673071",
+              "candidate_identity": "bb4f2b68fd3d806b00880e248570cb8795914520b103663f2ca1251cb2fe4237",
+              "scope": {
+                "max_events": 17,
+                "input_linf_bound": 1.0,
+                "initial_state": "each model's shared fresh initial state",
+                "elapsed": "same legal elapsed times for both models"
+              },
+              "construction": "exact rational arithmetic on stored parameter values",
+              "dynamics": "real-arithmetic continuous flow and exact real exponential lowpass",
+              "bound_type": "all-time shared-core positive-kernel bound",
+              "shared_transition_core": true,
+              "output_linf_upper_bound": 9.5367431640625e-07,
+              "output_linf_exact_rational_bound": "1/1048576",
+              "worst_output_coordinate": 20,
+              "per_output_upper_bounds": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                9.5367431640625e-07,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "drift_budget": 0.001,
+              "mathematical_gate_passed": true,
+              "decision": "NUMERICAL_QUALIFICATION_REQUIRED",
+              "production_admissible": false,
+              "floating_execution_error_bounded": false,
+              "reason": "real bound passes; a whole-path floating execution error bound is still required",
+              "holdout_used_for_envelope": false
+            },
+            "observed_diagnostic_max_abs_drift": 9.5367431640625e-07,
+            "observed_exceeds_declared_budget": false,
+            "observed_within_envelope_plus_comparison_slack": true
+          },
+          "large_readout_amplifies_small_rate_edit": {
+            "guard": {
+              "schema": "hepta.hcsn.real-drift-envelope.v1",
+              "base_identity": "8cb5c3bfae4ce8d51beb4114928a3a957c7c6f56867c8ad41083e84547caa29f",
+              "candidate_identity": "ccf8723864ba584dd610527c82145289ec72288fb54a17633cc805aebcef1301",
+              "scope": {
+                "max_events": 17,
+                "input_linf_bound": 1.0,
+                "initial_state": "each model's shared fresh initial state",
+                "elapsed": "same legal elapsed times for both models"
+              },
+              "construction": "exact rational arithmetic on stored parameter values",
+              "dynamics": "real-arithmetic continuous flow and exact real exponential lowpass",
+              "bound_type": "all-time shared-core positive-kernel bound",
+              "shared_transition_core": true,
+              "output_linf_upper_bound": 3.999999999999775,
+              "output_linf_exact_rational_bound": "50863350538605519549746946124552626732306418200925356677034405116144520285615710676140979411598578670135092891962416235665257631540014231460932108730578001612762005609841514643687565443420965610418346277386405847883156059556795/12715837634652095914827131284392280144250370438223490995007189161419695102570978989982079049955676173665013216826501365105916359678269521591461915243250188225395507874177751859080854775387125587176323171921742648196797768400896",
+              "worst_output_coordinate": 4,
+              "per_output_upper_bounds": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                3.999999999999775,
+                3.999999999999775,
+                3.999999999999775,
+                3.999999999999775,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "drift_budget": 0.001,
+              "mathematical_gate_passed": false,
+              "decision": "REJECT_DRIFT_ENVELOPE",
+              "production_admissible": false,
+              "floating_execution_error_bounded": false,
+              "reason": "candidate fails the declared sufficient all-history drift test",
+              "holdout_used_for_envelope": false
+            },
+            "observed_diagnostic_max_abs_drift": 0.1977643183145119,
+            "observed_exceeds_declared_budget": true,
+            "observed_within_envelope_plus_comparison_slack": true
+          }
+        },
+        "checks": {
+          "old_result_reproduced": true,
+          "unsafe_edit_denied": true,
+          "unsafe_edit_observed_failure_retained": true,
+          "nonzero_small_edits_pass_real_bound": true,
+          "small_edits_still_require_numerical_qualification": true,
+          "amplified_edit_denied": true,
+          "amplified_edit_observed_failure": true,
+          "all_diagnostic_drifts_within_envelopes": true,
+          "no_production_admission_claimed": true,
+          "original_result_unchanged": true
+        },
+        "source_sha256": {
+          "drift_guard.py": "2f38fdb3b8aa1a45de0c8b8fd4919f8ecb9748232f0ccc159475d2ad06702fa5",
+          "qualify_guard.py": "0a0666aeaeca2598f811913955a99522120af6aed0604cf4e13f985e4fdec99c",
+          "editor.py": "24a0102bc7fdc989299a32ae88896fc81ec720b4f94003719a5affedf67e8977",
+          "qualify.py": "658a4b2e187a059953ca246abbe80ea883637e8bcbbfd74c50b9bec11f6048b4"
+        },
+        "passed": true
+      },
+      "passed": true
+    },
+    {
+      "name": "paired_guard",
+      "equivalent_command": [
+        "python3",
+        "-B",
+        "-m",
+        "tools.hcsn.replayed_feature_edit_20261230.qualify_paired_guard",
+        "--output",
+        "crosscheck_outputs/PAIRED_GUARD_QUALIFICATION.json"
+      ],
+      "execution_method": "in-process runpy; no child process",
+      "cwd_relative": ".",
+      "return_code": 0,
+      "elapsed_seconds": 0.7049052049999318,
+      "stdout": "{\n  \"passed\": true,\n  \"cases\": {\n    \"original_compensated_core_edit\": {\n      \"rows\": 102,\n      \"decisions\": {\n        \"BASE_FALLBACK_DRIFT\": 102\n      },\n      \"raw_candidate_max_abs_drift\": 0.05762412121937036,\n      \"released_numeric_max_abs_drift_exact\": \"0\",\n      \"released_numeric_max_abs_drift_display\": 0.0,\n      \"all_released_numeric_vectors_within_budget\": true,\n      \"receipts_agree_with_independent_replay\": true,\n      \"model_activated\": false\n    },\n    \"small_readout_only_edit\": {\n      \"rows\": 102,\n      \"decisions\": {\n        \"CANDIDATE_WITHIN_NUMERIC_BUDGET\": 102\n      },\n      \"raw_candidate_max_abs_drift\": 9.5367431640625e-07,\n      \"released_numeric_max_abs_drift_exact\": \"1/1048576\",\n      \"released_numeric_max_abs_drift_display\": 9.5367431640625e-07,\n      \"all_released_numeric_vectors_within_budget\": true,\n      \"receipts_agree_with_independent_replay\": true,\n      \"model_activated\": false\n    }\n  },\n  \"checks\": {\n    \"raw_failure_preserved\": true,\n    \"unsafe_candidate_is_actually_denied\": true,\n    \"all_released_outputs_meet_exact_budget\": true,\n    \"exact_receipts_match_independent_replay\": true,\n    \"small_candidate_selected_on_all_rows\": true,\n    \"candidate_arithmetic_failure_falls_back\": true,\n    \"failed_candidate_stays_disabled\": true,\n    \"baseline_continues_with_correct_state\": true,\n    \"original_result_unchanged\": true\n  }\n}\n",
+      "stderr": "",
+      "result_relative_path": "crosscheck_outputs/PAIRED_GUARD_QUALIFICATION.json",
+      "result_sha256": "2ef28fa50d1b7f8b956c2e6a165ca9c244259828597e41fbade85adada520839",
+      "result_utf8": "{\n  \"schema\": \"hepta.hcsn.paired-output-guard-qualification.v1\",\n  \"protocol\": {\n    \"budget_exact\": \"1152921504606847/1152921504606846976\",\n    \"drift_budget\": 0.001,\n    \"original_holdout_is_now_known_diagnostic\": true,\n    \"diagnostic_histories_refitted\": false,\n    \"same_realized_input_history_reference\": true,\n    \"per_event_numeric_guard_only\": true,\n    \"whole_model_or_semantic_admission\": false,\n    \"production_owner_integration\": false,\n    \"two_model_forwards_per_event_while_shadow_enabled\": true\n  },\n  \"original_qualification_sha256\": \"fa3cbc1c7c91f1b7f8e206a63845392640cf2b20a309650ba95e4cd4e61d2c09\",\n  \"cases\": {\n    \"original_compensated_core_edit\": {\n      \"rows\": 102,\n      \"decisions\": {\n        \"BASE_FALLBACK_DRIFT\": 102\n      },\n      \"raw_candidate_max_abs_drift\": 0.05762412121937036,\n      \"released_numeric_max_abs_drift_exact\": \"0\",\n      \"released_numeric_max_abs_drift_display\": 0.0,\n      \"all_released_numeric_vectors_within_budget\": true,\n      \"receipts_agree_with_independent_replay\": true,\n      \"model_activated\": false\n    },\n    \"small_readout_only_edit\": {\n      \"rows\": 102,\n      \"decisions\": {\n        \"CANDIDATE_WITHIN_NUMERIC_BUDGET\": 102\n      },\n      \"raw_candidate_max_abs_drift\": 9.5367431640625e-07,\n      \"released_numeric_max_abs_drift_exact\": \"1/1048576\",\n      \"released_numeric_max_abs_drift_display\": 9.5367431640625e-07,\n      \"all_released_numeric_vectors_within_budget\": true,\n      \"receipts_agree_with_independent_replay\": true,\n      \"model_activated\": false\n    }\n  },\n  \"arithmetic_failure_control\": {\n    \"first_receipt\": {\n      \"schema\": \"hepta.hcsn.paired-output-guard.v1\",\n      \"event_cursor\": 1,\n      \"base_model_id\": \"90ab1f5f911c3987c4caeef4dc61118f20cc61efa397e78351b3e9bfce673071\",\n      \"candidate_model_id\": \"e6efd697713b34ab15160b8ee6eed5cf960de8badf7d06dc425d2346982a7532\",\n      \"selected_model_id\": \"90ab1f5f911c3987c4caeef4dc61118f20cc61efa397e78351b3e9bfce673071\",\n      \"decision\": \"BASE_FALLBACK_CANDIDATE_ERROR\",\n      \"drift_budget_exact\": \"1152921504606847/1152921504606846976\",\n      \"candidate_numeric_drift_exact\": null,\n      \"released_numeric_drift_exact\": \"0\",\n      \"worst_output_coordinate\": null,\n      \"candidate_error_type\": \"FloatingPointError\",\n      \"candidate_shadow_enabled\": false,\n      \"whole_model_admission\": false\n    },\n    \"second_receipt\": {\n      \"schema\": \"hepta.hcsn.paired-output-guard.v1\",\n      \"event_cursor\": 2,\n      \"base_model_id\": \"90ab1f5f911c3987c4caeef4dc61118f20cc61efa397e78351b3e9bfce673071\",\n      \"candidate_model_id\": \"e6efd697713b34ab15160b8ee6eed5cf960de8badf7d06dc425d2346982a7532\",\n      \"selected_model_id\": \"90ab1f5f911c3987c4caeef4dc61118f20cc61efa397e78351b3e9bfce673071\",\n      \"decision\": \"BASE_ONLY_AFTER_CANDIDATE_ERROR\",\n      \"drift_budget_exact\": \"1152921504606847/1152921504606846976\",\n      \"candidate_numeric_drift_exact\": null,\n      \"released_numeric_drift_exact\": \"0\",\n      \"worst_output_coordinate\": null,\n      \"candidate_error_type\": null,\n      \"candidate_shadow_enabled\": false,\n      \"whole_model_admission\": false\n    },\n    \"source\": \"finite maximum-F64 rates overflow at elapsed 1e6\"\n  },\n  \"checks\": {\n    \"raw_failure_preserved\": true,\n    \"unsafe_candidate_is_actually_denied\": true,\n    \"all_released_outputs_meet_exact_budget\": true,\n    \"exact_receipts_match_independent_replay\": true,\n    \"small_candidate_selected_on_all_rows\": true,\n    \"candidate_arithmetic_failure_falls_back\": true,\n    \"failed_candidate_stays_disabled\": true,\n    \"baseline_continues_with_correct_state\": true,\n    \"original_result_unchanged\": true\n  },\n  \"passed\": true,\n  \"source_sha256\": {\n    \"paired_guard.py\": \"91e8b6d029be51e04f24878548444f07d2e37701213a5678f67c2ca7a2f69c79\",\n    \"qualify_paired_guard.py\": \"197620b031cbfb80ca9e2b46780f04e7dcd1f8f017b0fc7b78c27e07aa2aaf59\",\n    \"editor.py\": \"24a0102bc7fdc989299a32ae88896fc81ec720b4f94003719a5affedf67e8977\",\n    \"qualify.py\": \"658a4b2e187a059953ca246abbe80ea883637e8bcbbfd74c50b9bec11f6048b4\"\n  }\n}\n",
+      "result": {
+        "schema": "hepta.hcsn.paired-output-guard-qualification.v1",
+        "protocol": {
+          "budget_exact": "1152921504606847/1152921504606846976",
+          "drift_budget": 0.001,
+          "original_holdout_is_now_known_diagnostic": true,
+          "diagnostic_histories_refitted": false,
+          "same_realized_input_history_reference": true,
+          "per_event_numeric_guard_only": true,
+          "whole_model_or_semantic_admission": false,
+          "production_owner_integration": false,
+          "two_model_forwards_per_event_while_shadow_enabled": true
+        },
+        "original_qualification_sha256": "fa3cbc1c7c91f1b7f8e206a63845392640cf2b20a309650ba95e4cd4e61d2c09",
+        "cases": {
+          "original_compensated_core_edit": {
+            "rows": 102,
+            "decisions": {
+              "BASE_FALLBACK_DRIFT": 102
+            },
+            "raw_candidate_max_abs_drift": 0.05762412121937036,
+            "released_numeric_max_abs_drift_exact": "0",
+            "released_numeric_max_abs_drift_display": 0.0,
+            "all_released_numeric_vectors_within_budget": true,
+            "receipts_agree_with_independent_replay": true,
+            "model_activated": false
+          },
+          "small_readout_only_edit": {
+            "rows": 102,
+            "decisions": {
+              "CANDIDATE_WITHIN_NUMERIC_BUDGET": 102
+            },
+            "raw_candidate_max_abs_drift": 9.5367431640625e-07,
+            "released_numeric_max_abs_drift_exact": "1/1048576",
+            "released_numeric_max_abs_drift_display": 9.5367431640625e-07,
+            "all_released_numeric_vectors_within_budget": true,
+            "receipts_agree_with_independent_replay": true,
+            "model_activated": false
+          }
+        },
+        "arithmetic_failure_control": {
+          "first_receipt": {
+            "schema": "hepta.hcsn.paired-output-guard.v1",
+            "event_cursor": 1,
+            "base_model_id": "90ab1f5f911c3987c4caeef4dc61118f20cc61efa397e78351b3e9bfce673071",
+            "candidate_model_id": "e6efd697713b34ab15160b8ee6eed5cf960de8badf7d06dc425d2346982a7532",
+            "selected_model_id": "90ab1f5f911c3987c4caeef4dc61118f20cc61efa397e78351b3e9bfce673071",
+            "decision": "BASE_FALLBACK_CANDIDATE_ERROR",
+            "drift_budget_exact": "1152921504606847/1152921504606846976",
+            "candidate_numeric_drift_exact": null,
+            "released_numeric_drift_exact": "0",
+            "worst_output_coordinate": null,
+            "candidate_error_type": "FloatingPointError",
+            "candidate_shadow_enabled": false,
+            "whole_model_admission": false
+          },
+          "second_receipt": {
+            "schema": "hepta.hcsn.paired-output-guard.v1",
+            "event_cursor": 2,
+            "base_model_id": "90ab1f5f911c3987c4caeef4dc61118f20cc61efa397e78351b3e9bfce673071",
+            "candidate_model_id": "e6efd697713b34ab15160b8ee6eed5cf960de8badf7d06dc425d2346982a7532",
+            "selected_model_id": "90ab1f5f911c3987c4caeef4dc61118f20cc61efa397e78351b3e9bfce673071",
+            "decision": "BASE_ONLY_AFTER_CANDIDATE_ERROR",
+            "drift_budget_exact": "1152921504606847/1152921504606846976",
+            "candidate_numeric_drift_exact": null,
+            "released_numeric_drift_exact": "0",
+            "worst_output_coordinate": null,
+            "candidate_error_type": null,
+            "candidate_shadow_enabled": false,
+            "whole_model_admission": false
+          },
+          "source": "finite maximum-F64 rates overflow at elapsed 1e6"
+        },
+        "checks": {
+          "raw_failure_preserved": true,
+          "unsafe_candidate_is_actually_denied": true,
+          "all_released_outputs_meet_exact_budget": true,
+          "exact_receipts_match_independent_replay": true,
+          "small_candidate_selected_on_all_rows": true,
+          "candidate_arithmetic_failure_falls_back": true,
+          "failed_candidate_stays_disabled": true,
+          "baseline_continues_with_correct_state": true,
+          "original_result_unchanged": true
+        },
+        "passed": true,
+        "source_sha256": {
+          "paired_guard.py": "91e8b6d029be51e04f24878548444f07d2e37701213a5678f67c2ca7a2f69c79",
+          "qualify_paired_guard.py": "197620b031cbfb80ca9e2b46780f04e7dcd1f8f017b0fc7b78c27e07aa2aaf59",
+          "editor.py": "24a0102bc7fdc989299a32ae88896fc81ec720b4f94003719a5affedf67e8977",
+          "qualify.py": "658a4b2e187a059953ca246abbe80ea883637e8bcbbfd74c50b9bec11f6048b4"
+        }
+      },
+      "passed": true
+    }
+  ],
+  "frozen_source_files_unchanged": true,
+  "elapsed_seconds": 19.455362212999944,
+  "passed": true
+}

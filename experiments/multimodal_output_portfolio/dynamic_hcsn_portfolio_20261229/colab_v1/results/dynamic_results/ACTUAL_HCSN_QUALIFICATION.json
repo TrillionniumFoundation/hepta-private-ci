@@ -1,0 +1,2246 @@
+{
+  "schema": "hepta.dynamic-hcsn-allocator-qualification.v1",
+  "passed": true,
+  "source_sha256": {
+    "oracle.py": "54896932d5d0e26a206adfeed3c0fb03e2c1ee069914ed514015e6be79ca0161",
+    "qualify_oracle.py": "1d6199942d2812e60582982a91cbab48fceb280cde46819ca07dfc440e3ce11d",
+    "qualify_torch.py": "a8cd368ed32ed207202d92a358666e7a80ba7e56650fa1956d358503d8a91008",
+    "torch_model.py": "2f0d4436ddca603f15f3368ee4c0fef25e425cabab7ce44cbde47ab9ed5d4eaf"
+  },
+  "upstream_sha256": {
+    "config.py": "82686f883b18754989cf09ed63f972168576a2bf2967073e4793eeb0f4da909e",
+    "model.py": "3e9df1af745713b8f974836a91a2ef3c7a95ead66229235cc796e9143de1b8e3"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.4.6",
+    "scipy": "1.16.3",
+    "torch": "2.14.1+cpu",
+    "device": "cpu",
+    "dtype": "float64"
+  },
+  "protocol": {
+    "adam_steps": 300,
+    "adam_learning_rate": 0.05,
+    "lbfgs_max_iter": 80,
+    "lbfgs_max_eval": 100,
+    "lbfgs_line_search": "strong_wolfe",
+    "seeds": [
+      29291,
+      29292,
+      29293
+    ],
+    "full_event_expectation": true,
+    "minibatch_sampling": false,
+    "early_target_or_deadline_observed": false,
+    "recourse": "proved deterministic allocation to revealed target",
+    "body_initial_state_readout_and_task_scale_trainable": false
+  },
+  "limitations": [
+    "Logical service budget is not measured hardware cost.",
+    "Known exogenous law and declared feature quality; no natural-media claim.",
+    "The exact oracle is only used after optimization.",
+    "Fixed two-stage entropic model, not arbitrary NDU or high-dimensional global optimization."
+  ],
+  "actual_flow": {
+    "cases": 48,
+    "independent_reference": "scipy.linalg.expm of the triangular generator",
+    "matrix_exponential_max_error": 1.1102230246251565e-16,
+    "semigroup_max_error": 2.220446049250313e-16,
+    "passed": true
+  },
+  "actual_graph": [
+    {
+      "budget": 0.25,
+      "hazard": 0.1,
+      "eta": 0.0,
+      "event_cost_max_error": 3.608224830031759e-15,
+      "gradient_max_error": 5.43391720508879e-13,
+      "gradient_sum_shift_error": 0.0,
+      "logical_budget_max_error": 0.0,
+      "simplex_mass_error": 0.0,
+      "ready_equilibrium_error": 0.0,
+      "physical_state_in_unit_interval": true,
+      "trainable_names": [
+        "logits"
+      ],
+      "passed": true
+    },
+    {
+      "budget": 0.25,
+      "hazard": 0.25,
+      "eta": 1e-12,
+      "event_cost_max_error": 3.3306690738754696e-15,
+      "gradient_max_error": 1.717154196612114e-12,
+      "gradient_sum_shift_error": 8.326672684688674e-17,
+      "logical_budget_max_error": 0.0,
+      "simplex_mass_error": 0.0,
+      "ready_equilibrium_error": 5.551115123125783e-17,
+      "physical_state_in_unit_interval": true,
+      "trainable_names": [
+        "logits"
+      ],
+      "passed": true
+    },
+    {
+      "budget": 0.25,
+      "hazard": 0.25,
+      "eta": 1e-08,
+      "event_cost_max_error": 2.831068712794149e-15,
+      "gradient_max_error": 7.531197887544749e-13,
+      "gradient_sum_shift_error": 0.0,
+      "logical_budget_max_error": 2.7755575615628914e-17,
+      "simplex_mass_error": 2.220446049250313e-16,
+      "ready_equilibrium_error": 0.0,
+      "physical_state_in_unit_interval": true,
+      "trainable_names": [
+        "logits"
+      ],
+      "passed": true
+    },
+    {
+      "budget": 0.25,
+      "hazard": 0.25,
+      "eta": 2.0,
+      "event_cost_max_error": 1.9984014443252818e-15,
+      "gradient_max_error": 9.241912790614037e-13,
+      "gradient_sum_shift_error": 2.7755575615628914e-17,
+      "logical_budget_max_error": 0.0,
+      "simplex_mass_error": 0.0,
+      "ready_equilibrium_error": 5.551115123125783e-17,
+      "physical_state_in_unit_interval": true,
+      "trainable_names": [
+        "logits"
+      ],
+      "passed": true
+    },
+    {
+      "budget": 0.25,
+      "hazard": 0.9,
+      "eta": 8.0,
+      "event_cost_max_error": 3.1086244689504383e-15,
+      "gradient_max_error": 6.455114220926816e-13,
+      "gradient_sum_shift_error": 8.673617379884035e-17,
+      "logical_budget_max_error": 0.0,
+      "simplex_mass_error": 0.0,
+      "ready_equilibrium_error": 0.0,
+      "physical_state_in_unit_interval": true,
+      "trainable_names": [
+        "logits"
+      ],
+      "passed": true
+    },
+    {
+      "budget": 1.0,
+      "hazard": 0.1,
+      "eta": 0.0,
+      "event_cost_max_error": 1.1102230246251565e-15,
+      "gradient_max_error": 1.0396128402589966e-12,
+      "gradient_sum_shift_error": 2.7755575615628914e-17,
+      "logical_budget_max_error": 0.0,
+      "simplex_mass_error": 0.0,
+      "ready_equilibrium_error": 5.551115123125783e-17,
+      "physical_state_in_unit_interval": true,
+      "trainable_names": [
+        "logits"
+      ],
+      "passed": true
+    },
+    {
+      "budget": 1.0,
+      "hazard": 0.25,
+      "eta": 1e-12,
+      "event_cost_max_error": 4.440892098500626e-16,
+      "gradient_max_error": 1.1349601813925858e-12,
+      "gradient_sum_shift_error": 2.7755575615628914e-17,
+      "logical_budget_max_error": 0.0,
+      "simplex_mass_error": 0.0,
+      "ready_equilibrium_error": 0.0,
+      "physical_state_in_unit_interval": true,
+      "trainable_names": [
+        "logits"
+      ],
+      "passed": true
+    },
+    {
+      "budget": 1.0,
+      "hazard": 0.25,
+      "eta": 1e-08,
+      "event_cost_max_error": 6.661338147750939e-16,
+      "gradient_max_error": 9.536746392591056e-13,
+      "gradient_sum_shift_error": 2.7755575615628914e-17,
+      "logical_budget_max_error": 0.0,
+      "simplex_mass_error": 0.0,
+      "ready_equilibrium_error": 5.551115123125783e-17,
+      "physical_state_in_unit_interval": true,
+      "trainable_names": [
+        "logits"
+      ],
+      "passed": true
+    },
+    {
+      "budget": 1.0,
+      "hazard": 0.25,
+      "eta": 2.0,
+      "event_cost_max_error": 5.551115123125783e-16,
+      "gradient_max_error": 1.1864259574778657e-12,
+      "gradient_sum_shift_error": 1.3877787807814457e-17,
+      "logical_budget_max_error": 1.1102230246251565e-16,
+      "simplex_mass_error": 0.0,
+      "ready_equilibrium_error": 0.0,
+      "physical_state_in_unit_interval": true,
+      "trainable_names": [
+        "logits"
+      ],
+      "passed": true
+    },
+    {
+      "budget": 1.0,
+      "hazard": 0.9,
+      "eta": 8.0,
+      "event_cost_max_error": 6.661338147750939e-16,
+      "gradient_max_error": 1.0347833701018772e-12,
+      "gradient_sum_shift_error": 4.163336342344337e-17,
+      "logical_budget_max_error": 0.0,
+      "simplex_mass_error": 0.0,
+      "ready_equilibrium_error": 5.551115123125783e-17,
+      "physical_state_in_unit_interval": true,
+      "trainable_names": [
+        "logits"
+      ],
+      "passed": true
+    },
+    {
+      "budget": 2.0,
+      "hazard": 0.1,
+      "eta": 0.0,
+      "event_cost_max_error": 4.440892098500626e-16,
+      "gradient_max_error": 9.646103360516634e-13,
+      "gradient_sum_shift_error": 1.3877787807814457e-17,
+      "logical_budget_max_error": 4.440892098500626e-16,
+      "simplex_mass_error": 1.1102230246251565e-16,
+      "ready_equilibrium_error": 0.0,
+      "physical_state_in_unit_interval": true,
+      "trainable_names": [
+        "logits"
+      ],
+      "passed": true
+    },
+    {
+      "budget": 2.0,
+      "hazard": 0.25,
+      "eta": 1e-12,
+      "event_cost_max_error": 4.440892098500626e-16,
+      "gradient_max_error": 9.380760057631221e-13,
+      "gradient_sum_shift_error": 0.0,
+      "logical_budget_max_error": 0.0,
+      "simplex_mass_error": 0.0,
+      "ready_equilibrium_error": 0.0,
+      "physical_state_in_unit_interval": true,
+      "trainable_names": [
+        "logits"
+      ],
+      "passed": true
+    },
+    {
+      "budget": 2.0,
+      "hazard": 0.25,
+      "eta": 1e-08,
+      "event_cost_max_error": 6.661338147750939e-16,
+      "gradient_max_error": 4.950762022559729e-13,
+      "gradient_sum_shift_error": 0.0,
+      "logical_budget_max_error": 4.440892098500626e-16,
+      "simplex_mass_error": 0.0,
+      "ready_equilibrium_error": 5.551115123125783e-17,
+      "physical_state_in_unit_interval": true,
+      "trainable_names": [
+        "logits"
+      ],
+      "passed": true
+    },
+    {
+      "budget": 2.0,
+      "hazard": 0.25,
+      "eta": 2.0,
+      "event_cost_max_error": 7.771561172376096e-16,
+      "gradient_max_error": 9.299228054260311e-13,
+      "gradient_sum_shift_error": 0.0,
+      "logical_budget_max_error": 0.0,
+      "simplex_mass_error": 0.0,
+      "ready_equilibrium_error": 1.1102230246251565e-16,
+      "physical_state_in_unit_interval": true,
+      "trainable_names": [
+        "logits"
+      ],
+      "passed": true
+    },
+    {
+      "budget": 2.0,
+      "hazard": 0.9,
+      "eta": 8.0,
+      "event_cost_max_error": 8.881784197001252e-16,
+      "gradient_max_error": 6.329381463388017e-13,
+      "gradient_sum_shift_error": 2.220446049250313e-16,
+      "logical_budget_max_error": 4.440892098500626e-16,
+      "simplex_mass_error": 2.220446049250313e-16,
+      "ready_equilibrium_error": 0.0,
+      "physical_state_in_unit_interval": true,
+      "trainable_names": [
+        "logits"
+      ],
+      "passed": true
+    }
+  ],
+  "training": [
+    {
+      "budget": 1.0,
+      "hazard": 0.1,
+      "eta": 0.0,
+      "seed": 29291,
+      "passed": true,
+      "initial_cost": 0.6301383622822345,
+      "final_cost": 0.09865682233886942,
+      "initial_shares": [
+        0.33610779959865417,
+        0.2417586704359131,
+        0.13897958400356633,
+        0.173451894310759,
+        0.10970205165110736
+      ],
+      "final_shares": [
+        0.011473618437056982,
+        0.011473663513432488,
+        0.011473584971540973,
+        0.011473666817629381,
+        0.9541054662603402
+      ],
+      "oracle": {
+        "budget": 1.0,
+        "hazard": 0.1,
+        "eta": 0.0,
+        "early_allocation": [
+          0.011473633793057846,
+          0.011473633793057846,
+          0.011473633793057846,
+          0.011473633793057846,
+          0.9541054648277686
+        ],
+        "optimum": 0.09865682233886386,
+        "wait_all_cost": 0.1,
+        "best_blind_cost": 0.75,
+        "gain_over_wait": 0.0013431776611361468,
+        "gain_over_blind": 0.6513431776611361,
+        "blind_early_per_modality": 0.22172664747947118,
+        "first_order_residual": -6.106226635438361e-16,
+        "scalar_curvature": 20.50597469270064,
+        "du_deta": 0.010446721644271082,
+        "du_dhazard": 0.11934892891919605,
+        "deadline": 0.9739660302953027,
+        "continued": 0.0014002436770373112,
+        "deadline_derivative": -2.2026295044161657,
+        "continued_derivative": 0.2447366116017956,
+        "deadline_second": 11.533143041132483,
+        "continued_second": 21.502955987319325,
+        "deadline_weight": 0.10000000000000003,
+        "continued_weight": 0.8999999999999999,
+        "first": -6.106226635438361e-16,
+        "second": 20.50597469270064
+      },
+      "root_optimality_gap": 5.564992910933597e-15,
+      "share_max_abs_error": 4.8821516872646353e-08,
+      "final_gradient_max_abs": 1.3794200659851218e-09,
+      "all_physical_buffers_unchanged": true,
+      "trainable_parameters": 5,
+      "trainable_names": [
+        "logits"
+      ],
+      "adam_steps": 300,
+      "lbfgs_function_evaluations": 15,
+      "lbfgs_closure_costs": [
+        0.0987341970792582,
+        0.09873377565135216,
+        0.09873007143794782,
+        0.09870127794639749,
+        0.09867843851316598,
+        0.09867136115724073,
+        0.0986612829143729,
+        0.098657075863432,
+        0.09865688335092271,
+        0.0986568563443457,
+        0.09865683225230261,
+        0.09865682374461447,
+        0.09865682234924991,
+        0.09865682233896926,
+        0.09865682233886942
+      ],
+      "trajectory": [
+        {
+          "phase": "adam",
+          "step": 0,
+          "cost": 0.6301383622822345,
+          "shares": [
+            0.33610779959865417,
+            0.2417586704359131,
+            0.13897958400356633,
+            0.173451894310759,
+            0.10970205165110736
+          ]
+        },
+        {
+          "phase": "adam",
+          "step": 50,
+          "cost": 0.10383686594908936,
+          "shares": [
+            0.04886465776957218,
+            0.030171138229774897,
+            0.028524317883822425,
+            0.023976359717103497,
+            0.868463526399727
+          ]
+        },
+        {
+          "phase": "adam",
+          "step": 100,
+          "cost": 0.09955572810853625,
+          "shares": [
+            0.029783213712612968,
+            0.018256502486582067,
+            0.017148986819718885,
+            0.014424604246344072,
+            0.9203866927347418
+          ]
+        },
+        {
+          "phase": "adam",
+          "step": 150,
+          "cost": 0.09906509703981921,
+          "shares": [
+            0.024892711608957476,
+            0.015512564256946896,
+            0.01460613147986618,
+            0.0123830973199881,
+            0.9326054953342414
+          ]
+        },
+        {
+          "phase": "adam",
+          "step": 200,
+          "cost": 0.09886947741574534,
+          "shares": [
+            0.021913182962147185,
+            0.013915132253218153,
+            0.013140425826464002,
+            0.011243254811982987,
+            0.9397880041461877
+          ]
+        },
+        {
+          "phase": "adam",
+          "step": 250,
+          "cost": 0.09877940251725775,
+          "shares": [
+            0.019908196482758576,
+            0.012898983248331832,
+            0.01222046141543374,
+            0.010562420851733027,
+            0.9444099380017428
+          ]
+        },
+        {
+          "phase": "adam",
+          "step": 300,
+          "cost": 0.0987341970792582,
+          "shares": [
+            0.018480241747166285,
+            0.012228295888611691,
+            0.01162552579549087,
+            0.010158101417757864,
+            0.9475078351509733
+          ]
+        }
+      ],
+      "actual_wait_baseline_error": 0.0,
+      "actual_blind_baseline_error": 0.0,
+      "elapsed_seconds": 1.353020585999957
+    },
+    {
+      "budget": 1.0,
+      "hazard": 0.1,
+      "eta": 0.0,
+      "seed": 29292,
+      "passed": true,
+      "initial_cost": 0.3694791315747364,
+      "final_cost": 0.09865682233887751,
+      "initial_shares": [
+        0.13972331830486312,
+        0.09039460235178673,
+        0.2738127915963923,
+        0.1447471328238074,
+        0.3513221549231503
+      ],
+      "final_shares": [
+        0.011473561184666543,
+        0.011473650386648297,
+        0.011473627306830075,
+        0.011473708344891425,
+        0.9541054527769638
+      ],
+      "oracle": {
+        "budget": 1.0,
+        "hazard": 0.1,
+        "eta": 0.0,
+        "early_allocation": [
+          0.011473633793057846,
+          0.011473633793057846,
+          0.011473633793057846,
+          0.011473633793057846,
+          0.9541054648277686
+        ],
+        "optimum": 0.09865682233886386,
+        "wait_all_cost": 0.1,
+        "best_blind_cost": 0.75,
+        "gain_over_wait": 0.0013431776611361468,
+        "gain_over_blind": 0.6513431776611361,
+        "blind_early_per_modality": 0.22172664747947118,
+        "first_order_residual": -6.106226635438361e-16,
+        "scalar_curvature": 20.50597469270064,
+        "du_deta": 0.010446721644271082,
+        "du_dhazard": 0.11934892891919605,
+        "deadline": 0.9739660302953027,
+        "continued": 0.0014002436770373112,
+        "deadline_derivative": -2.2026295044161657,
+        "continued_derivative": 0.2447366116017956,
+        "deadline_second": 11.533143041132483,
+        "continued_second": 21.502955987319325,
+        "deadline_weight": 0.10000000000000003,
+        "continued_weight": 0.8999999999999999,
+        "first": -6.106226635438361e-16,
+        "second": 20.50597469270064
+      },
+      "root_optimality_gap": 1.3655743202889425e-14,
+      "share_max_abs_error": 7.455183357978068e-08,
+      "final_gradient_max_abs": 2.1756546955688024e-09,
+      "all_physical_buffers_unchanged": true,
+      "trainable_parameters": 5,
+      "trainable_names": [
+        "logits"
+      ],
+      "adam_steps": 300,
+      "lbfgs_function_evaluations": 15,
+      "lbfgs_closure_costs": [
+        0.09873487364692186,
+        0.0987346727913958,
+        0.09873289681526426,
+        0.09871814035245266,
+        0.0986931576528576,
+        0.09867657122292617,
+        0.09865876643985386,
+        0.0986574837611399,
+        0.09865687372913999,
+        0.09865683052306937,
+        0.09865682237362132,
+        0.09865682234054117,
+        0.09865682233899406,
+        0.09865682233889222,
+        0.09865682233887751
+      ],
+      "trajectory": [
+        {
+          "phase": "adam",
+          "step": 0,
+          "cost": 0.3694791315747364,
+          "shares": [
+            0.13972331830486312,
+            0.09039460235178673,
+            0.2738127915963923,
+            0.1447471328238074,
+            0.3513221549231503
+          ]
+        },
+        {
+          "phase": "adam",
+          "step": 50,
+          "cost": 0.10045502255957486,
+          "shares": [
+            0.019013772629562598,
+            0.011322176233441183,
+            0.03991066118516758,
+            0.01980122437890182,
+            0.9099521655729267
+          ]
+        },
+        {
+          "phase": "adam",
+          "step": 100,
+          "cost": 0.09919504011842925,
+          "shares": [
+            0.014100202806101901,
+            0.008614658947037255,
+            0.028855514599796857,
+            0.01465940800541216,
+            0.9337702156416516
+          ]
+        },
+        {
+          "phase": "adam",
+          "step": 150,
+          "cost": 0.09892850421070769,
+          "shares": [
+            0.012416139170842028,
+            0.007922057025844545,
+            0.024473749300413416,
+            0.012873907210756251,
+            0.9423141472921436
+          ]
+        },
+        {
+          "phase": "adam",
+          "step": 200,
+          "cost": 0.0988189807946068,
+          "shares": [
+            0.011488481643355057,
+            0.007716838978125845,
+            0.021741522992437676,
+            0.011875928443147044,
+            0.9471772279429345
+          ]
+        },
+        {
+          "phase": "adam",
+          "step": 250,
+          "cost": 0.09876552185764959,
+          "shares": [
+            0.010965040136525349,
+            0.0078038014124847885,
+            0.019886718609709326,
+            0.011297773814132498,
+            0.950046666027148
+          ]
+        },
+        {
+          "phase": "adam",
+          "step": 300,
+          "cost": 0.09873487364692186,
+          "shares": [
+            0.010680131712135667,
+            0.008090886520315987,
+            0.018547431247476237,
+            0.010966604410460311,
+            0.9517149461096117
+          ]
+        }
+      ],
+      "actual_wait_baseline_error": 0.0,
+      "actual_blind_baseline_error": 0.0,
+      "elapsed_seconds": 1.4254238189998887
+    },
+    {
+      "budget": 1.0,
+      "hazard": 0.1,
+      "eta": 0.0,
+      "seed": 29293,
+      "passed": true,
+      "initial_cost": 0.4815595058178942,
+      "final_cost": 0.09865682233886452,
+      "initial_shares": [
+        0.0403523746180483,
+        0.4246454878880139,
+        0.16715848515511791,
+        0.04383892266610242,
+        0.32400472967271754
+      ],
+      "final_shares": [
+        0.011473639175641669,
+        0.011473637609980976,
+        0.01147362776957335,
+        0.011473613278856922,
+        0.9541054821659471
+      ],
+      "oracle": {
+        "budget": 1.0,
+        "hazard": 0.1,
+        "eta": 0.0,
+        "early_allocation": [
+          0.011473633793057846,
+          0.011473633793057846,
+          0.011473633793057846,
+          0.011473633793057846,
+          0.9541054648277686
+        ],
+        "optimum": 0.09865682233886386,
+        "wait_all_cost": 0.1,
+        "best_blind_cost": 0.75,
+        "gain_over_wait": 0.0013431776611361468,
+        "gain_over_blind": 0.6513431776611361,
+        "blind_early_per_modality": 0.22172664747947118,
+        "first_order_residual": -6.106226635438361e-16,
+        "scalar_curvature": 20.50597469270064,
+        "du_deta": 0.010446721644271082,
+        "du_dhazard": 0.11934892891919605,
+        "deadline": 0.9739660302953027,
+        "continued": 0.0014002436770373112,
+        "deadline_derivative": -2.2026295044161657,
+        "continued_derivative": 0.2447366116017956,
+        "deadline_second": 11.533143041132483,
+        "continued_second": 21.502955987319325,
+        "deadline_weight": 0.10000000000000003,
+        "continued_weight": 0.8999999999999999,
+        "first": -6.106226635438361e-16,
+        "second": 20.50597469270064
+      },
+      "root_optimality_gap": 6.661338147750939e-16,
+      "share_max_abs_error": 2.0514200923041348e-08,
+      "final_gradient_max_abs": 9.730175337280583e-10,
+      "all_physical_buffers_unchanged": true,
+      "trainable_parameters": 5,
+      "trainable_names": [
+        "logits"
+      ],
+      "adam_steps": 300,
+      "lbfgs_function_evaluations": 17,
+      "lbfgs_closure_costs": [
+        0.09887903163063451,
+        0.09887814001581156,
+        0.09887418173529744,
+        0.09885405949981214,
+        0.09876555858512792,
+        0.09873250218936039,
+        0.0986738565671964,
+        0.09866635991347765,
+        0.09865808245220019,
+        0.09865744271291904,
+        0.09865684315241817,
+        0.0986568293591195,
+        0.09865682259909551,
+        0.09865682234152251,
+        0.09865682233896154,
+        0.09865682233886969,
+        0.09865682233886452
+      ],
+      "trajectory": [
+        {
+          "phase": "adam",
+          "step": 0,
+          "cost": 0.4815595058178942,
+          "shares": [
+            0.0403523746180483,
+            0.4246454878880139,
+            0.16715848515511791,
+            0.04383892266610242,
+            0.32400472967271754
+          ]
+        },
+        {
+          "phase": "adam",
+          "step": 50,
+          "cost": 0.1023045686558201,
+          "shares": [
+            0.011387225014795771,
+            0.057818161115228285,
+            0.018720863910808464,
+            0.011741959445070452,
+            0.9003317905140972
+          ]
+        },
+        {
+          "phase": "adam",
+          "step": 100,
+          "cost": 0.09984650560956498,
+          "shares": [
+            0.007905548472219194,
+            0.039824102175655955,
+            0.013166945897899325,
+            0.008155271105273122,
+            0.9309481323489524
+          ]
+        },
+        {
+          "phase": "adam",
+          "step": 150,
+          "cost": 0.09931945838859127,
+          "shares": [
+            0.0071956349296806036,
+            0.03297091451792201,
+            0.011451125562716581,
+            0.0073933296306861575,
+            0.9409889953589946
+          ]
+        },
+        {
+          "phase": "adam",
+          "step": 200,
+          "cost": 0.0990854123371466,
+          "shares": [
+            0.007059712428868411,
+            0.028717722302976905,
+            0.010537380951614226,
+            0.007211278659866767,
+            0.9464739056566737
+          ]
+        },
+        {
+          "phase": "adam",
+          "step": 250,
+          "cost": 0.09895883975009195,
+          "shares": [
+            0.007261134250859185,
+            0.025804991976425655,
+            0.010033598783433528,
+            0.007363267064961145,
+            0.9495370079243205
+          ]
+        },
+        {
+          "phase": "adam",
+          "step": 300,
+          "cost": 0.09887903163063451,
+          "shares": [
+            0.007697002356861315,
+            0.02366887820014524,
+            0.009764902734388035,
+            0.007742091152573568,
+            0.9511271255560318
+          ]
+        }
+      ],
+      "actual_wait_baseline_error": 0.0,
+      "actual_blind_baseline_error": 0.0,
+      "elapsed_seconds": 1.3970989209999516
+    },
+    {
+      "budget": 1.0,
+      "hazard": 0.1,
+      "eta": 2.0,
+      "seed": 29291,
+      "passed": true,
+      "initial_cost": 0.6523491971222761,
+      "final_cost": 0.21980848172110667,
+      "initial_shares": [
+        0.33610779959865417,
+        0.2417586704359131,
+        0.13897958400356633,
+        0.173451894310759,
+        0.10970205165110736
+      ],
+      "final_shares": [
+        0.05061999290441062,
+        0.05061999291320752,
+        0.05061999251298618,
+        0.05061999285449559,
+        0.7975200288149
+      ],
+      "oracle": {
+        "budget": 1.0,
+        "hazard": 0.1,
+        "eta": 2.0,
+        "early_allocation": [
+          0.05061999278059247,
+          0.05061999278059247,
+          0.05061999278059247,
+          0.05061999278059247,
+          0.7975200288776301
+        ],
+        "optimum": 0.21980848172110667,
+        "wait_all_cost": 0.24701435402208938,
+        "best_blind_cost": 0.75,
+        "gain_over_wait": 0.027205872300982703,
+        "gain_over_blind": 0.5301915182788933,
+        "blind_early_per_modality": 0.22172664747947118,
+        "first_order_residual": -4.440892098500626e-16,
+        "scalar_curvature": 22.168290755757646,
+        "du_deta": 0.02668040661296206,
+        "du_dhazard": 0.34125470615823694,
+        "deadline": 0.896472980606689,
+        "continued": 0.027770052803594805,
+        "deadline_derivative": -1.7591790800016571,
+        "continued_derivative": 1.11074231791934,
+        "deadline_second": 11.124840402648614,
+        "continued_second": 22.765617967102795,
+        "deadline_weight": 0.38702882898603935,
+        "continued_weight": 0.6129711710139607,
+        "first": -4.440892098500626e-16,
+        "second": 22.168290755757646
+      },
+      "root_optimality_gap": 0.0,
+      "share_max_abs_error": 2.676062912931876e-10,
+      "final_gradient_max_abs": 4.7970666048609385e-11,
+      "all_physical_buffers_unchanged": true,
+      "trainable_parameters": 5,
+      "trainable_names": [
+        "logits"
+      ],
+      "adam_steps": 300,
+      "lbfgs_function_evaluations": 15,
+      "lbfgs_closure_costs": [
+        0.21980848340139114,
+        0.21980848336464676,
+        0.2198084830617404,
+        0.21980848303538625,
+        0.21980848281292398,
+        0.21980848279238163,
+        0.21980848261718078,
+        0.21980848260060204,
+        0.21980848245863271,
+        0.21980848175531031,
+        0.2198084819827254,
+        0.2198084817216751,
+        0.21980848172111633,
+        0.2198084817211834,
+        0.21980848172110667
+      ],
+      "trajectory": [
+        {
+          "phase": "adam",
+          "step": 0,
+          "cost": 0.6523491971222761,
+          "shares": [
+            0.33610779959865417,
+            0.2417586704359131,
+            0.13897958400356633,
+            0.173451894310759,
+            0.10970205165110736
+          ]
+        },
+        {
+          "phase": "adam",
+          "step": 50,
+          "cost": 0.2204279278324437,
+          "shares": [
+            0.06268373556014857,
+            0.04015112469959308,
+            0.048271520510306906,
+            0.04205342123879424,
+            0.8068401979911571
+          ]
+        },
+        {
+          "phase": "adam",
+          "step": 100,
+          "cost": 0.21989151215126024,
+          "shares": [
+            0.053923703722180465,
+            0.04830933539647539,
+            0.047179842466034766,
+            0.04699006697816804,
+            0.8035970514371414
+          ]
+        },
+        {
+          "phase": "adam",
+          "step": 150,
+          "cost": 0.21981492464121888,
+          "shares": [
+            0.052334551679091554,
+            0.050676824464422274,
+            0.04990431279714485,
+            0.05054879082678552,
+            0.7965355202325559
+          ]
+        },
+        {
+          "phase": "adam",
+          "step": 200,
+          "cost": 0.21980910306171764,
+          "shares": [
+            0.051156287370300584,
+            0.05054997326028821,
+            0.05041257894614782,
+            0.05054030052434513,
+            0.7973408598989182
+          ]
+        },
+        {
+          "phase": "adam",
+          "step": 250,
+          "cost": 0.21980852288388697,
+          "shares": [
+            0.05075935283213077,
+            0.050604138483816646,
+            0.05057099031721723,
+            0.05059794068973539,
+            0.7974675776771
+          ]
+        },
+        {
+          "phase": "adam",
+          "step": 300,
+          "cost": 0.21980848340139114,
+          "shares": [
+            0.05064819529451335,
+            0.05061692556480332,
+            0.05061015519028048,
+            0.050615759586141354,
+            0.7975089643642616
+          ]
+        }
+      ],
+      "actual_wait_baseline_error": 0.0,
+      "actual_blind_baseline_error": 0.0,
+      "elapsed_seconds": 1.094065768000064
+    },
+    {
+      "budget": 1.0,
+      "hazard": 0.1,
+      "eta": 2.0,
+      "seed": 29292,
+      "passed": true,
+      "initial_cost": 0.4048832794263673,
+      "final_cost": 0.21980848172111922,
+      "initial_shares": [
+        0.13972331830486312,
+        0.09039460235178673,
+        0.2738127915963923,
+        0.1447471328238074,
+        0.3513221549231503
+      ],
+      "final_shares": [
+        0.050619985658511696,
+        0.05061998924488815,
+        0.05061991608278552,
+        0.05062001024347994,
+        0.7975200987703346
+      ],
+      "oracle": {
+        "budget": 1.0,
+        "hazard": 0.1,
+        "eta": 2.0,
+        "early_allocation": [
+          0.05061999278059247,
+          0.05061999278059247,
+          0.05061999278059247,
+          0.05061999278059247,
+          0.7975200288776301
+        ],
+        "optimum": 0.21980848172110667,
+        "wait_all_cost": 0.24701435402208938,
+        "best_blind_cost": 0.75,
+        "gain_over_wait": 0.027205872300982703,
+        "gain_over_blind": 0.5301915182788933,
+        "blind_early_per_modality": 0.22172664747947118,
+        "first_order_residual": -4.440892098500626e-16,
+        "scalar_curvature": 22.168290755757646,
+        "du_deta": 0.02668040661296206,
+        "du_dhazard": 0.34125470615823694,
+        "deadline": 0.896472980606689,
+        "continued": 0.027770052803594805,
+        "deadline_derivative": -1.7591790800016571,
+        "continued_derivative": 1.11074231791934,
+        "deadline_second": 11.124840402648614,
+        "continued_second": 22.765617967102795,
+        "deadline_weight": 0.38702882898603935,
+        "continued_weight": 0.6129711710139607,
+        "first": -4.440892098500626e-16,
+        "second": 22.168290755757646
+      },
+      "root_optimality_gap": 1.2545520178264269e-14,
+      "share_max_abs_error": 7.669780694580242e-08,
+      "final_gradient_max_abs": 1.5637496694135472e-08,
+      "all_physical_buffers_unchanged": true,
+      "trainable_parameters": 5,
+      "trainable_names": [
+        "logits"
+      ],
+      "adam_steps": 300,
+      "lbfgs_function_evaluations": 1,
+      "lbfgs_closure_costs": [
+        0.21980848172111922
+      ],
+      "trajectory": [
+        {
+          "phase": "adam",
+          "step": 0,
+          "cost": 0.4048832794263673,
+          "shares": [
+            0.13972331830486312,
+            0.09039460235178673,
+            0.2738127915963923,
+            0.1447471328238074,
+            0.3513221549231503
+          ]
+        },
+        {
+          "phase": "adam",
+          "step": 50,
+          "cost": 0.22046402002693444,
+          "shares": [
+            0.039561734219281476,
+            0.046023882940408725,
+            0.05556390492091769,
+            0.03917856351777963,
+            0.8196719144016125
+          ]
+        },
+        {
+          "phase": "adam",
+          "step": 100,
+          "cost": 0.21981470500071565,
+          "shares": [
+            0.05111453685723491,
+            0.04963789915867338,
+            0.0518967006548168,
+            0.05122348274771333,
+            0.7961273805815615
+          ]
+        },
+        {
+          "phase": "adam",
+          "step": 150,
+          "cost": 0.2198086179843336,
+          "shares": [
+            0.05064707286739965,
+            0.050567246292487204,
+            0.05087644999299367,
+            0.050577162024244116,
+            0.7973320688228752
+          ]
+        },
+        {
+          "phase": "adam",
+          "step": 200,
+          "cost": 0.2198084841890977,
+          "shares": [
+            0.05061561992343319,
+            0.050620715422452243,
+            0.05065499415869913,
+            0.05061290837009842,
+            0.7974957621253169
+          ]
+        },
+        {
+          "phase": "adam",
+          "step": 250,
+          "cost": 0.21980848173027545,
+          "shares": [
+            0.05061949144393081,
+            0.05061987501519374,
+            0.050622122844131395,
+            0.050619642727057636,
+            0.7975188679696864
+          ]
+        },
+        {
+          "phase": "adam",
+          "step": 300,
+          "cost": 0.21980848172111922,
+          "shares": [
+            0.050619985658511696,
+            0.05061998924488815,
+            0.05061991608278552,
+            0.05062001024347994,
+            0.7975200987703346
+          ]
+        }
+      ],
+      "actual_wait_baseline_error": 0.0,
+      "actual_blind_baseline_error": 0.0,
+      "elapsed_seconds": 1.0470267880000392
+    },
+    {
+      "budget": 1.0,
+      "hazard": 0.1,
+      "eta": 2.0,
+      "seed": 29293,
+      "passed": true,
+      "initial_cost": 0.5549157944946459,
+      "final_cost": 0.21980848172110667,
+      "initial_shares": [
+        0.0403523746180483,
+        0.4246454878880139,
+        0.16715848515511791,
+        0.04383892266610242,
+        0.32400472967271754
+      ],
+      "final_shares": [
+        0.050619992929256966,
+        0.050619998070571305,
+        0.05061999319105323,
+        0.05061999285871373,
+        0.797520022950405
+      ],
+      "oracle": {
+        "budget": 1.0,
+        "hazard": 0.1,
+        "eta": 2.0,
+        "early_allocation": [
+          0.05061999278059247,
+          0.05061999278059247,
+          0.05061999278059247,
+          0.05061999278059247,
+          0.7975200288776301
+        ],
+        "optimum": 0.21980848172110667,
+        "wait_all_cost": 0.24701435402208938,
+        "best_blind_cost": 0.75,
+        "gain_over_wait": 0.027205872300982703,
+        "gain_over_blind": 0.5301915182788933,
+        "blind_early_per_modality": 0.22172664747947118,
+        "first_order_residual": -4.440892098500626e-16,
+        "scalar_curvature": 22.168290755757646,
+        "du_deta": 0.02668040661296206,
+        "du_dhazard": 0.34125470615823694,
+        "deadline": 0.896472980606689,
+        "continued": 0.027770052803594805,
+        "deadline_derivative": -1.7591790800016571,
+        "continued_derivative": 1.11074231791934,
+        "deadline_second": 11.124840402648614,
+        "continued_second": 22.765617967102795,
+        "deadline_weight": 0.38702882898603935,
+        "continued_weight": 0.6129711710139607,
+        "first": -4.440892098500626e-16,
+        "second": 22.168290755757646
+      },
+      "root_optimality_gap": 0.0,
+      "share_max_abs_error": 5.92722504411114e-09,
+      "final_gradient_max_abs": 1.3261338325928e-09,
+      "all_physical_buffers_unchanged": true,
+      "trainable_parameters": 5,
+      "trainable_names": [
+        "logits"
+      ],
+      "adam_steps": 300,
+      "lbfgs_function_evaluations": 8,
+      "lbfgs_closure_costs": [
+        0.21980850867187685,
+        0.2198085078266645,
+        0.21980850130862895,
+        0.21980848635151207,
+        0.21980848218231153,
+        0.2198084817225303,
+        0.219808481721114,
+        0.21980848172110667
+      ],
+      "trajectory": [
+        {
+          "phase": "adam",
+          "step": 0,
+          "cost": 0.5549157944946459,
+          "shares": [
+            0.0403523746180483,
+            0.4246454878880139,
+            0.16715848515511791,
+            0.04383892266610242,
+            0.32400472967271754
+          ]
+        },
+        {
+          "phase": "adam",
+          "step": 50,
+          "cost": 0.22080850969337928,
+          "shares": [
+            0.04520268151677643,
+            0.06923111074771339,
+            0.03863261086658418,
+            0.04444975526498743,
+            0.8024838416039387
+          ]
+        },
+        {
+          "phase": "adam",
+          "step": 100,
+          "cost": 0.21988663554577426,
+          "shares": [
+            0.05028709497514472,
+            0.056910159820100746,
+            0.0500869751747724,
+            0.05036753560952781,
+            0.7923482344204544
+          ]
+        },
+        {
+          "phase": "adam",
+          "step": 150,
+          "cost": 0.2198230473223204,
+          "shares": [
+            0.050382997255840375,
+            0.05334084764678697,
+            0.05042501103234584,
+            0.05037278921930263,
+            0.7954783548457242
+          ]
+        },
+        {
+          "phase": "adam",
+          "step": 200,
+          "cost": 0.21981078351558836,
+          "shares": [
+            0.05051894465492338,
+            0.05170156394313714,
+            0.050530222533306315,
+            0.05051551523629876,
+            0.7967337536323342
+          ]
+        },
+        {
+          "phase": "adam",
+          "step": 250,
+          "cost": 0.21980876863013332,
+          "shares": [
+            0.050584061426859735,
+            0.051001793364272574,
+            0.05058743766967108,
+            0.05058308608714954,
+            0.7972436214520471
+          ]
+        },
+        {
+          "phase": "adam",
+          "step": 300,
+          "cost": 0.21980850867187685,
+          "shares": [
+            0.050608981393793946,
+            0.05073700251678034,
+            0.05061003122330022,
+            0.05060870097489784,
+            0.7974352838912278
+          ]
+        }
+      ],
+      "actual_wait_baseline_error": 0.0,
+      "actual_blind_baseline_error": 0.0,
+      "elapsed_seconds": 1.0776219739998396
+    },
+    {
+      "budget": 1.0,
+      "hazard": 0.25,
+      "eta": 2.0,
+      "seed": 29291,
+      "passed": true,
+      "initial_cost": 0.6805210983698312,
+      "final_cost": 0.4003131818282816,
+      "initial_shares": [
+        0.33610779959865417,
+        0.2417586704359131,
+        0.13897958400356633,
+        0.173451894310759,
+        0.10970205165110736
+      ],
+      "final_shares": [
+        0.0887957018534461,
+        0.08879565292299194,
+        0.08879561388389591,
+        0.08879570201888706,
+        0.6448173293207788
+      ],
+      "oracle": {
+        "budget": 1.0,
+        "hazard": 0.25,
+        "eta": 2.0,
+        "early_allocation": [
+          0.0887956802995458,
+          0.0887956802995458,
+          0.0887956802995458,
+          0.0887956802995458,
+          0.6448172788018167
+        ],
+        "optimum": 0.40031318182826836,
+        "wait_all_cost": 0.47722929639662026,
+        "best_blind_cost": 0.75,
+        "gain_over_wait": 0.0769161145683519,
+        "gain_over_blind": 0.34968681817173164,
+        "blind_early_per_modality": 0.22172664747947118,
+        "first_order_residual": -3.1086244689504383e-15,
+        "scalar_curvature": 21.49346985433909,
+        "du_deta": 0.028063356157775148,
+        "du_dhazard": 0.19949798431742863,
+        "deadline": 0.8373270233994435,
+        "continued": 0.08708769966111443,
+        "deadline_derivative": -1.3419023338340466,
+        "continued_derivative": 2.005622764232764,
+        "deadline_second": 10.737838157461466,
+        "continued_second": 24.14121643245599,
+        "deadline_weight": 0.5991359901650956,
+        "continued_weight": 0.40086400983490444,
+        "first": -3.1086244689504383e-15,
+        "second": 21.49346985433909
+      },
+      "root_optimality_gap": 1.3211653993039363e-14,
+      "share_max_abs_error": 6.641564989640081e-08,
+      "final_gradient_max_abs": 2.3849630829393297e-08,
+      "all_physical_buffers_unchanged": true,
+      "trainable_parameters": 5,
+      "trainable_names": [
+        "logits"
+      ],
+      "adam_steps": 300,
+      "lbfgs_function_evaluations": 1,
+      "lbfgs_closure_costs": [
+        0.4003131818282816
+      ],
+      "trajectory": [
+        {
+          "phase": "adam",
+          "step": 0,
+          "cost": 0.6805210983698312,
+          "shares": [
+            0.33610779959865417,
+            0.2417586704359131,
+            0.13897958400356633,
+            0.173451894310759,
+            0.10970205165110736
+          ]
+        },
+        {
+          "phase": "adam",
+          "step": 50,
+          "cost": 0.4022612268603567,
+          "shares": [
+            0.08225810651611391,
+            0.07659584912440773,
+            0.07154010117674424,
+            0.07262471737884814,
+            0.6969812258038859
+          ]
+        },
+        {
+          "phase": "adam",
+          "step": 100,
+          "cost": 0.4003248613356951,
+          "shares": [
+            0.08858555755322639,
+            0.0883240846656242,
+            0.09104079625316483,
+            0.08834927245344068,
+            0.6437002890745439
+          ]
+        },
+        {
+          "phase": "adam",
+          "step": 150,
+          "cost": 0.4003132002766896,
+          "shares": [
+            0.08883080146799972,
+            0.08886457027172887,
+            0.08874952941200084,
+            0.08877033820545963,
+            0.6447847606428109
+          ]
+        },
+        {
+          "phase": "adam",
+          "step": 200,
+          "cost": 0.4003131822171915,
+          "shares": [
+            0.088793335485559,
+            0.08879111491671503,
+            0.08878525128487742,
+            0.08879146035227667,
+            0.6448388379605718
+          ]
+        },
+        {
+          "phase": "adam",
+          "step": 250,
+          "cost": 0.40031318183138476,
+          "shares": [
+            0.0887951542942409,
+            0.08879599266803874,
+            0.08879489884499278,
+            0.08879510563717045,
+            0.6448188485555573
+          ]
+        },
+        {
+          "phase": "adam",
+          "step": 300,
+          "cost": 0.4003131818282816,
+          "shares": [
+            0.0887957018534461,
+            0.08879565292299194,
+            0.08879561388389591,
+            0.08879570201888706,
+            0.6448173293207788
+          ]
+        }
+      ],
+      "actual_wait_baseline_error": 0.0,
+      "actual_blind_baseline_error": 0.0,
+      "elapsed_seconds": 1.081311390999872
+    },
+    {
+      "budget": 1.0,
+      "hazard": 0.25,
+      "eta": 2.0,
+      "seed": 29292,
+      "passed": true,
+      "initial_cost": 0.49947673412363186,
+      "final_cost": 0.4003131818282687,
+      "initial_shares": [
+        0.13972331830486312,
+        0.09039460235178673,
+        0.2738127915963923,
+        0.1447471328238074,
+        0.3513221549231503
+      ],
+      "final_shares": [
+        0.08879567956034357,
+        0.08879566989020969,
+        0.08879567598691332,
+        0.08879568104337411,
+        0.6448172935191593
+      ],
+      "oracle": {
+        "budget": 1.0,
+        "hazard": 0.25,
+        "eta": 2.0,
+        "early_allocation": [
+          0.0887956802995458,
+          0.0887956802995458,
+          0.0887956802995458,
+          0.0887956802995458,
+          0.6448172788018167
+        ],
+        "optimum": 0.40031318182826836,
+        "wait_all_cost": 0.47722929639662026,
+        "best_blind_cost": 0.75,
+        "gain_over_wait": 0.0769161145683519,
+        "gain_over_blind": 0.34968681817173164,
+        "blind_early_per_modality": 0.22172664747947118,
+        "first_order_residual": -3.1086244689504383e-15,
+        "scalar_curvature": 21.49346985433909,
+        "du_deta": 0.028063356157775148,
+        "du_dhazard": 0.19949798431742863,
+        "deadline": 0.8373270233994435,
+        "continued": 0.08708769966111443,
+        "deadline_derivative": -1.3419023338340466,
+        "continued_derivative": 2.005622764232764,
+        "deadline_second": 10.737838157461466,
+        "continued_second": 24.14121643245599,
+        "deadline_weight": 0.5991359901650956,
+        "continued_weight": 0.40086400983490444,
+        "first": -3.1086244689504383e-15,
+        "second": 21.49346985433909
+      },
+      "root_optimality_gap": 3.3306690738754696e-16,
+      "share_max_abs_error": 1.4717342566861191e-08,
+      "final_gradient_max_abs": 4.5279793639372515e-09,
+      "all_physical_buffers_unchanged": true,
+      "trainable_parameters": 5,
+      "trainable_names": [
+        "logits"
+      ],
+      "adam_steps": 300,
+      "lbfgs_function_evaluations": 1,
+      "lbfgs_closure_costs": [
+        0.4003131818282687
+      ],
+      "trajectory": [
+        {
+          "phase": "adam",
+          "step": 0,
+          "cost": 0.49947673412363186,
+          "shares": [
+            0.13972331830486312,
+            0.09039460235178673,
+            0.2738127915963923,
+            0.1447471328238074,
+            0.3513221549231503
+          ]
+        },
+        {
+          "phase": "adam",
+          "step": 50,
+          "cost": 0.40080858730680613,
+          "shares": [
+            0.0887624348728384,
+            0.09378422462559755,
+            0.0744913020324125,
+            0.089554568922371,
+            0.6534074695467804
+          ]
+        },
+        {
+          "phase": "adam",
+          "step": 100,
+          "cost": 0.4003163351648157,
+          "shares": [
+            0.08879934850571994,
+            0.0884247761336364,
+            0.0899492827637732,
+            0.08873748598592077,
+            0.6440891066109496
+          ]
+        },
+        {
+          "phase": "adam",
+          "step": 150,
+          "cost": 0.40031318266904925,
+          "shares": [
+            0.08879555810392054,
+            0.0887913695508864,
+            0.08877817355667925,
+            0.08879065140745011,
+            0.6448442473810637
+          ]
+        },
+        {
+          "phase": "adam",
+          "step": 200,
+          "cost": 0.4003131819176743,
+          "shares": [
+            0.08879559697799892,
+            0.08879647187392575,
+            0.08878937159044412,
+            0.08879556618858553,
+            0.6448229933690457
+          ]
+        },
+        {
+          "phase": "adam",
+          "step": 250,
+          "cost": 0.40031318182845366,
+          "shares": [
+            0.08879566241006141,
+            0.0887956751038003,
+            0.08879539530527647,
+            0.08879567386058904,
+            0.6448175933202729
+          ]
+        },
+        {
+          "phase": "adam",
+          "step": 300,
+          "cost": 0.4003131818282687,
+          "shares": [
+            0.08879567956034357,
+            0.08879566989020969,
+            0.08879567598691332,
+            0.08879568104337411,
+            0.6448172935191593
+          ]
+        }
+      ],
+      "actual_wait_baseline_error": 0.0,
+      "actual_blind_baseline_error": 0.0,
+      "elapsed_seconds": 1.1210972199999105
+    },
+    {
+      "budget": 1.0,
+      "hazard": 0.25,
+      "eta": 2.0,
+      "seed": 29293,
+      "passed": true,
+      "initial_cost": 0.6533542486115906,
+      "final_cost": 0.4003131818282756,
+      "initial_shares": [
+        0.0403523746180483,
+        0.4246454878880139,
+        0.16715848515511791,
+        0.04383892266610242,
+        0.32400472967271754
+      ],
+      "final_shares": [
+        0.08879568637702709,
+        0.0887956267743834,
+        0.08879566404730065,
+        0.08879568805451736,
+        0.6448173347467714
+      ],
+      "oracle": {
+        "budget": 1.0,
+        "hazard": 0.25,
+        "eta": 2.0,
+        "early_allocation": [
+          0.0887956802995458,
+          0.0887956802995458,
+          0.0887956802995458,
+          0.0887956802995458,
+          0.6448172788018167
+        ],
+        "optimum": 0.40031318182826836,
+        "wait_all_cost": 0.47722929639662026,
+        "best_blind_cost": 0.75,
+        "gain_over_wait": 0.0769161145683519,
+        "gain_over_blind": 0.34968681817173164,
+        "blind_early_per_modality": 0.22172664747947118,
+        "first_order_residual": -3.1086244689504383e-15,
+        "scalar_curvature": 21.49346985433909,
+        "du_deta": 0.028063356157775148,
+        "du_dhazard": 0.19949798431742863,
+        "deadline": 0.8373270233994435,
+        "continued": 0.08708769966111443,
+        "deadline_derivative": -1.3419023338340466,
+        "continued_derivative": 2.005622764232764,
+        "deadline_second": 10.737838157461466,
+        "continued_second": 24.14121643245599,
+        "deadline_weight": 0.5991359901650956,
+        "continued_weight": 0.40086400983490444,
+        "first": -3.1086244689504383e-15,
+        "second": 21.49346985433909
+      },
+      "root_optimality_gap": 7.216449660063518e-15,
+      "share_max_abs_error": 5.594495466887395e-08,
+      "final_gradient_max_abs": 1.8978866018615204e-08,
+      "all_physical_buffers_unchanged": true,
+      "trainable_parameters": 5,
+      "trainable_names": [
+        "logits"
+      ],
+      "adam_steps": 300,
+      "lbfgs_function_evaluations": 1,
+      "lbfgs_closure_costs": [
+        0.4003131818282756
+      ],
+      "trajectory": [
+        {
+          "phase": "adam",
+          "step": 0,
+          "cost": 0.6533542486115906,
+          "shares": [
+            0.0403523746180483,
+            0.4246454878880139,
+            0.16715848515511791,
+            0.04383892266610242,
+            0.32400472967271754
+          ]
+        },
+        {
+          "phase": "adam",
+          "step": 50,
+          "cost": 0.4005112639213473,
+          "shares": [
+            0.08985081635480234,
+            0.07968556585664308,
+            0.09164090796039157,
+            0.08859789048072482,
+            0.6502248193474381
+          ]
+        },
+        {
+          "phase": "adam",
+          "step": 100,
+          "cost": 0.40032454696203135,
+          "shares": [
+            0.08886778251536347,
+            0.08658687305394773,
+            0.08941155254288244,
+            0.08878117317898188,
+            0.6463526187088245
+          ]
+        },
+        {
+          "phase": "adam",
+          "step": 150,
+          "cost": 0.40031323187419343,
+          "shares": [
+            0.0887999389348743,
+            0.08894081953387796,
+            0.08875150183547807,
+            0.0888014042548659,
+            0.6447063354409036
+          ]
+        },
+        {
+          "phase": "adam",
+          "step": 200,
+          "cost": 0.40031318199292754,
+          "shares": [
+            0.08879505731265902,
+            0.08878761934991268,
+            0.08879901595206627,
+            0.08879543844964785,
+            0.6448228689357142
+          ]
+        },
+        {
+          "phase": "adam",
+          "step": 250,
+          "cost": 0.4003131818290333,
+          "shares": [
+            0.08879568068856938,
+            0.08879626509651675,
+            0.08879559438340218,
+            0.08879564563772671,
+            0.644816814193785
+          ]
+        },
+        {
+          "phase": "adam",
+          "step": 300,
+          "cost": 0.4003131818282756,
+          "shares": [
+            0.08879568637702709,
+            0.0887956267743834,
+            0.08879566404730065,
+            0.08879568805451736,
+            0.6448173347467714
+          ]
+        }
+      ],
+      "actual_wait_baseline_error": 0.0,
+      "actual_blind_baseline_error": 0.0,
+      "elapsed_seconds": 1.0950199880001037
+    },
+    {
+      "budget": 1.0,
+      "hazard": 0.5,
+      "eta": 8.0,
+      "seed": 29291,
+      "passed": true,
+      "initial_cost": 0.7947025210418596,
+      "final_cost": 0.6765156503510004,
+      "initial_shares": [
+        0.33610779959865417,
+        0.2417586704359131,
+        0.13897958400356633,
+        0.173451894310759,
+        0.10970205165110736
+      ],
+      "final_shares": [
+        0.18930366251614256,
+        0.1893036572669211,
+        0.1893036425706581,
+        0.18930364966830543,
+        0.24278538797797278
+      ],
+      "oracle": {
+        "budget": 1.0,
+        "hazard": 0.5,
+        "eta": 8.0,
+        "early_allocation": [
+          0.18930366175093655,
+          0.18930366175093655,
+          0.18930366175093655,
+          0.18930366175093655,
+          0.2427853529962538
+        ],
+        "optimum": 0.6765156503509981,
+        "wait_all_cost": 0.9133985282266188,
+        "best_blind_cost": 0.75,
+        "gain_over_wait": 0.23688287787562068,
+        "gain_over_blind": 0.07348434964900186,
+        "blind_early_per_modality": 0.22172664747947118,
+        "first_order_residual": 9.992007221626409e-16,
+        "scalar_curvature": 22.535441116167796,
+        "du_deta": 0.004377807172277438,
+        "du_dhazard": 0.05188002020553131,
+        "deadline": 0.7550306924904855,
+        "continued": 0.41749750303265354,
+        "deadline_derivative": -0.31192271908996644,
+        "continued_derivative": 4.642558887418605,
+        "deadline_second": 9.769643022479176,
+        "continued_second": 28.525752920070865,
+        "deadline_weight": 0.9370423095969914,
+        "continued_weight": 0.06295769040300862,
+        "first": 9.992007221626409e-16,
+        "second": 22.535441116167796
+      },
+      "root_optimality_gap": 2.220446049250313e-15,
+      "share_max_abs_error": 3.498171896598734e-08,
+      "final_gradient_max_abs": 2.5567021051320886e-08,
+      "all_physical_buffers_unchanged": true,
+      "trainable_parameters": 5,
+      "trainable_names": [
+        "logits"
+      ],
+      "adam_steps": 300,
+      "lbfgs_function_evaluations": 1,
+      "lbfgs_closure_costs": [
+        0.6765156503510004
+      ],
+      "trajectory": [
+        {
+          "phase": "adam",
+          "step": 0,
+          "cost": 0.7947025210418596,
+          "shares": [
+            0.33610779959865417,
+            0.2417586704359131,
+            0.13897958400356633,
+            0.173451894310759,
+            0.10970205165110736
+          ]
+        },
+        {
+          "phase": "adam",
+          "step": 50,
+          "cost": 0.6766787426951422,
+          "shares": [
+            0.18637677361215116,
+            0.18916149640763802,
+            0.19344527337646353,
+            0.19101071101733058,
+            0.24000574558641685
+          ]
+        },
+        {
+          "phase": "adam",
+          "step": 100,
+          "cost": 0.6765170611033,
+          "shares": [
+            0.18977363079219933,
+            0.1894344999648854,
+            0.18913507643396493,
+            0.18940059331361797,
+            0.2422561994953323
+          ]
+        },
+        {
+          "phase": "adam",
+          "step": 150,
+          "cost": 0.6765156619405028,
+          "shares": [
+            0.1893487034231682,
+            0.189312027431914,
+            0.18929637796575463,
+            0.18932294490530327,
+            0.2427199462738598
+          ]
+        },
+        {
+          "phase": "adam",
+          "step": 200,
+          "cost": 0.676515650375443,
+          "shares": [
+            0.1893017963205099,
+            0.1893023995183503,
+            0.1893022395961075,
+            0.18930255111522032,
+            0.24279101344981183
+          ]
+        },
+        {
+          "phase": "adam",
+          "step": 250,
+          "cost": 0.6765156503513453,
+          "shares": [
+            0.18930364583472084,
+            0.18930371215745992,
+            0.1893038966488284,
+            0.1893038186126721,
+            0.24278492674631877
+          ]
+        },
+        {
+          "phase": "adam",
+          "step": 300,
+          "cost": 0.6765156503510004,
+          "shares": [
+            0.18930366251614256,
+            0.1893036572669211,
+            0.1893036425706581,
+            0.18930364966830543,
+            0.24278538797797278
+          ]
+        }
+      ],
+      "actual_wait_baseline_error": 0.0,
+      "actual_blind_baseline_error": 0.0,
+      "elapsed_seconds": 1.092764146000036
+    },
+    {
+      "budget": 1.0,
+      "hazard": 0.5,
+      "eta": 8.0,
+      "seed": 29292,
+      "passed": true,
+      "initial_cost": 0.7668168625977886,
+      "final_cost": 0.6765156503509999,
+      "initial_shares": [
+        0.13972331830486312,
+        0.09039460235178673,
+        0.2738127915963923,
+        0.1447471328238074,
+        0.3513221549231503
+      ],
+      "final_shares": [
+        0.18930366068195223,
+        0.18930366771418744,
+        0.18930364450015766,
+        0.18930365914630964,
+        0.2427853679573931
+      ],
+      "oracle": {
+        "budget": 1.0,
+        "hazard": 0.5,
+        "eta": 8.0,
+        "early_allocation": [
+          0.18930366175093655,
+          0.18930366175093655,
+          0.18930366175093655,
+          0.18930366175093655,
+          0.2427853529962538
+        ],
+        "optimum": 0.6765156503509981,
+        "wait_all_cost": 0.9133985282266188,
+        "best_blind_cost": 0.75,
+        "gain_over_wait": 0.23688287787562068,
+        "gain_over_blind": 0.07348434964900186,
+        "blind_early_per_modality": 0.22172664747947118,
+        "first_order_residual": 9.992007221626409e-16,
+        "scalar_curvature": 22.535441116167796,
+        "du_deta": 0.004377807172277438,
+        "du_dhazard": 0.05188002020553131,
+        "deadline": 0.7550306924904855,
+        "continued": 0.41749750303265354,
+        "deadline_derivative": -0.31192271908996644,
+        "continued_derivative": 4.642558887418605,
+        "deadline_second": 9.769643022479176,
+        "continued_second": 28.525752920070865,
+        "deadline_weight": 0.9370423095969914,
+        "continued_weight": 0.06295769040300862,
+        "first": 9.992007221626409e-16,
+        "second": 22.535441116167796
+      },
+      "root_optimality_gap": 1.7763568394002505e-15,
+      "share_max_abs_error": 1.725077888869997e-08,
+      "final_gradient_max_abs": 3.1139389633418325e-08,
+      "all_physical_buffers_unchanged": true,
+      "trainable_parameters": 5,
+      "trainable_names": [
+        "logits"
+      ],
+      "adam_steps": 300,
+      "lbfgs_function_evaluations": 1,
+      "lbfgs_closure_costs": [
+        0.6765156503509999
+      ],
+      "trajectory": [
+        {
+          "phase": "adam",
+          "step": 0,
+          "cost": 0.7668168625977886,
+          "shares": [
+            0.13972331830486312,
+            0.09039460235178673,
+            0.2738127915963923,
+            0.1447471328238074,
+            0.3513221549231503
+          ]
+        },
+        {
+          "phase": "adam",
+          "step": 50,
+          "cost": 0.6768738651295026,
+          "shares": [
+            0.18596179752539135,
+            0.19273025356943518,
+            0.18268790132518958,
+            0.187332142617446,
+            0.25128790496253794
+          ]
+        },
+        {
+          "phase": "adam",
+          "step": 100,
+          "cost": 0.6765168241970776,
+          "shares": [
+            0.18934028035167247,
+            0.1894743240451864,
+            0.1888855014899993,
+            0.18928669265076478,
+            0.24301320146237687
+          ]
+        },
+        {
+          "phase": "adam",
+          "step": 150,
+          "cost": 0.6765156582233609,
+          "shares": [
+            0.1893077644244607,
+            0.18933147644193826,
+            0.18928012915652237,
+            0.18930597387060277,
+            0.24277465610647594
+          ]
+        },
+        {
+          "phase": "adam",
+          "step": 200,
+          "cost": 0.676515650424516,
+          "shares": [
+            0.1893046959754977,
+            0.18930243630696147,
+            0.1893070009274688,
+            0.18930465058648785,
+            0.24278121620358428
+          ]
+        },
+        {
+          "phase": "adam",
+          "step": 250,
+          "cost": 0.6765156503511165,
+          "shares": [
+            0.1893036276872415,
+            0.18930375056926116,
+            0.18930355533047402,
+            0.1893036429368494,
+            0.24278542347617396
+          ]
+        },
+        {
+          "phase": "adam",
+          "step": 300,
+          "cost": 0.6765156503509999,
+          "shares": [
+            0.18930366068195223,
+            0.18930366771418744,
+            0.18930364450015766,
+            0.18930365914630964,
+            0.2427853679573931
+          ]
+        }
+      ],
+      "actual_wait_baseline_error": 0.0,
+      "actual_blind_baseline_error": 0.0,
+      "elapsed_seconds": 1.095912220000173
+    },
+    {
+      "budget": 1.0,
+      "hazard": 0.5,
+      "eta": 8.0,
+      "seed": 29293,
+      "passed": true,
+      "initial_cost": 0.9932439392329523,
+      "final_cost": 0.6765156503510075,
+      "initial_shares": [
+        0.0403523746180483,
+        0.4246454878880139,
+        0.16715848515511791,
+        0.04383892266610242,
+        0.32400472967271754
+      ],
+      "final_shares": [
+        0.18930363448986076,
+        0.18930362415721314,
+        0.1893036420041436,
+        0.18930363820492138,
+        0.2427854611438613
+      ],
+      "oracle": {
+        "budget": 1.0,
+        "hazard": 0.5,
+        "eta": 8.0,
+        "early_allocation": [
+          0.18930366175093655,
+          0.18930366175093655,
+          0.18930366175093655,
+          0.18930366175093655,
+          0.2427853529962538
+        ],
+        "optimum": 0.6765156503509981,
+        "wait_all_cost": 0.9133985282266188,
+        "best_blind_cost": 0.75,
+        "gain_over_wait": 0.23688287787562068,
+        "gain_over_blind": 0.07348434964900186,
+        "blind_early_per_modality": 0.22172664747947118,
+        "first_order_residual": 9.992007221626409e-16,
+        "scalar_curvature": 22.535441116167796,
+        "du_deta": 0.004377807172277438,
+        "du_dhazard": 0.05188002020553131,
+        "deadline": 0.7550306924904855,
+        "continued": 0.41749750303265354,
+        "deadline_derivative": -0.31192271908996644,
+        "continued_derivative": 4.642558887418605,
+        "deadline_second": 9.769643022479176,
+        "continued_second": 28.525752920070865,
+        "deadline_weight": 0.9370423095969914,
+        "continued_weight": 0.06295769040300862,
+        "first": 9.992007221626409e-16,
+        "second": 22.535441116167796
+      },
+      "root_optimality_gap": 9.325873406851315e-15,
+      "share_max_abs_error": 1.0814760748045771e-07,
+      "final_gradient_max_abs": 3.0575670248527774e-08,
+      "all_physical_buffers_unchanged": true,
+      "trainable_parameters": 5,
+      "trainable_names": [
+        "logits"
+      ],
+      "adam_steps": 300,
+      "lbfgs_function_evaluations": 1,
+      "lbfgs_closure_costs": [
+        0.6765156503510075
+      ],
+      "trajectory": [
+        {
+          "phase": "adam",
+          "step": 0,
+          "cost": 0.9932439392329523,
+          "shares": [
+            0.0403523746180483,
+            0.4246454878880139,
+            0.16715848515511791,
+            0.04383892266610242,
+            0.32400472967271754
+          ]
+        },
+        {
+          "phase": "adam",
+          "step": 50,
+          "cost": 0.6782248998976962,
+          "shares": [
+            0.17772545404220821,
+            0.17447388947105677,
+            0.1772464825411358,
+            0.17676708336169056,
+            0.2937870905839089
+          ]
+        },
+        {
+          "phase": "adam",
+          "step": 100,
+          "cost": 0.6765244449622827,
+          "shares": [
+            0.19030174217034762,
+            0.18909058759853667,
+            0.18967369951159138,
+            0.1902433835970204,
+            0.24069058712250396
+          ]
+        },
+        {
+          "phase": "adam",
+          "step": 150,
+          "cost": 0.6765157077357562,
+          "shares": [
+            0.18934493882051617,
+            0.18940770377178856,
+            0.18935948816962878,
+            0.18934740224258895,
+            0.2425404669954774
+          ]
+        },
+        {
+          "phase": "adam",
+          "step": 200,
+          "cost": 0.6765156505408736,
+          "shares": [
+            0.1892991733023216,
+            0.1893000513823017,
+            0.18929914728760003,
+            0.18930006067070876,
+            0.24280156735706793
+          ]
+        },
+        {
+          "phase": "adam",
+          "step": 250,
+          "cost": 0.6765156503560341,
+          "shares": [
+            0.18930347875110426,
+            0.1893026247716715,
+            0.18930335477245686,
+            0.18930346660228595,
+            0.24278707510248132
+          ]
+        },
+        {
+          "phase": "adam",
+          "step": 300,
+          "cost": 0.6765156503510075,
+          "shares": [
+            0.18930363448986076,
+            0.18930362415721314,
+            0.1893036420041436,
+            0.18930363820492138,
+            0.2427854611438613
+          ]
+        }
+      ],
+      "actual_wait_baseline_error": 0.0,
+      "actual_blind_baseline_error": 0.0,
+      "elapsed_seconds": 1.2032696049998322
+    }
+  ],
+  "elapsed_seconds": 20.62498026000003
+}

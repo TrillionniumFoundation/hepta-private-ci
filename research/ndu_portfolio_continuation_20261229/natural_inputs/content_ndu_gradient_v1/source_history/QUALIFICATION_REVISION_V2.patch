@@ -1,0 +1,41 @@
+--- V1/gradient_checks.py
++++ V2/gradient_checks.py
+@@ -105,13 +105,36 @@
+ 
+ def compare_gradients(active, first, second):
+     records = []
++    groups = {key: dict(tensor_count=0, all_differences_finite=True,
++                        max_abs_diff=0., l2_diff=0.) for key in GROUPS}
+     for (name, _), left, right in zip(active, first, second):
+         valid = left is not None and right is not None
+         if valid:
+             valid = bool(torch.isfinite(left).all() and torch.isfinite(right).all())
++        maximum = norm = None
++        if valid:
++            difference = left-right
++            if bool(torch.isfinite(difference).all()):
++                maximum = float(difference.abs().max())
++                norm = (maximum * math.sqrt(float((difference/maximum).square().sum()))
++                        if maximum > 0 else 0.)
++                if not math.isfinite(norm):
++                    norm = None
+         records.append(dict(name=name, passed=valid and torch.allclose(left, right, atol=CHAIN_ATOL, rtol=CHAIN_RTOL),
+-            max_absolute_error=(float((left-right).abs().max()) if valid and bool(torch.isfinite(left-right).all()) else None)))
+-    return dict(atol=CHAIN_ATOL, rtol=CHAIN_RTOL, tensors=records,
++                            max_absolute_error=maximum, l2_diff=norm))
++        row = groups[group(name)]
++        row["tensor_count"] += 1
++        if maximum is None or norm is None or not row["all_differences_finite"]:
++            row.update(all_differences_finite=False, max_abs_diff=None, l2_diff=None)
++        else:
++            combined = math.hypot(row["l2_diff"], norm)
++            if not math.isfinite(combined):
++                row.update(all_differences_finite=False, max_abs_diff=None, l2_diff=None)
++            else:
++                row["max_abs_diff"] = max(row["max_abs_diff"], maximum)
++                row["l2_diff"] = combined
++    return dict(atol=CHAIN_ATOL, rtol=CHAIN_RTOL, tensors=records, by_group=groups,
++                group_summaries_add_no_new_threshold_or_model_call=True,
+                 passed=all(row["passed"] for row in records))
+ 
+ 

@@ -1,0 +1,12 @@
+{
+  "artifact_profile": {
+    "id": "hia-artifact-v1",
+    "sha256": "446331ac5e87a161a49a3df0330aabf3d38273b481c4637ebc15ff28635c1d1a"
+  },
+  "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+  "request_key": "wsp0b80-uniform-affine-native-v1-artifact-source",
+  "source": {
+    "kind": "utf8",
+    "text": "hia-asm.v1 hepta.hia.program.v8 wsp_uniform_floor_word_v1\nexports(wsp_uniform_floor_word_v1)\nfn wsp_uniform_floor_word_v1(m:u32) -> (u64) effects() entry(entry)\nblock entry(m:u32)\n  limit:u32 = const() {\"value\":8388608}\n  valid:bool = compare.le(m,limit)\n  m64:u64 = int.cast(m) {\"mode\":\"wrap\"}\n  d01:u64 = int.add.wrap(m64,m64)\n  d02:u64 = int.add.wrap(d01,d01)\n  d03:u64 = int.add.wrap(d02,d02)\n  d04:u64 = int.add.wrap(d03,d03)\n  d05:u64 = int.add.wrap(d04,d04)\n  d06:u64 = int.add.wrap(d05,d05)\n  d07:u64 = int.add.wrap(d06,d06)\n  d08:u64 = int.add.wrap(d07,d07)\n  d09:u64 = int.add.wrap(d08,d08)\n  d10:u64 = int.add.wrap(d09,d09)\n  d11:u64 = int.add.wrap(d10,d10)\n  d12:u64 = int.add.wrap(d11,d11)\n  d13:u64 = int.add.wrap(d12,d12)\n  d14:u64 = int.add.wrap(d13,d13)\n  d15:u64 = int.add.wrap(d14,d14)\n  d16:u64 = int.add.wrap(d15,d15)\n  d17:u64 = int.add.wrap(d16,d16)\n  d18:u64 = int.add.wrap(d17,d17)\n  d19:u64 = int.add.wrap(d18,d18)\n  d20:u64 = int.add.wrap(d19,d19)\n  d21:u64 = int.add.wrap(d20,d20)\n  d22:u64 = int.add.wrap(d21,d21)\n  d23:u64 = int.add.wrap(d22,d22)\n  minus4:u64 = int.sub.wrap(d23,d02)\n  minus6:u64 = int.sub.wrap(minus4,d01)\n  minus7:u64 = int.sub.wrap(minus6,m64)\n  offset:u64 = const() {\"value\":8388608}\n  numerator:u64 = int.add.wrap(minus7,offset)\n  sentinel:u64 = const() {\"value\":70368744177664}\n  answer:u64 = select(valid,numerator,sentinel)\n  ret(answer)\nend\n"
+  }
+}

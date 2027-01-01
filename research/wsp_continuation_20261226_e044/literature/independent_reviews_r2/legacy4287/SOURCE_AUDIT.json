@@ -1,0 +1,191 @@
+{
+  "schema": "source-bound-legacy-baseline-audit-v1",
+  "decision": "confirmed_distinct_support_and_decoder",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "commit": "67221fa3731fb8c7ab0ac6faf2f7efea988533da",
+  "base_path": "research/wsp_action_programming_20261225_e16e",
+  "editable_blocks": [
+    {
+      "name": "w1",
+      "shape": [
+        48,
+        85
+      ],
+      "words": 4080
+    },
+    {
+      "name": "b1",
+      "shape": [
+        48
+      ],
+      "words": 48
+    },
+    {
+      "name": "w2[:3]",
+      "shape": [
+        3,
+        48
+      ],
+      "words": 144
+    },
+    {
+      "name": "b2[:3]",
+      "shape": [
+        3
+      ],
+      "words": 3
+    },
+    {
+      "name": "external_risk_coefficients",
+      "shape": [
+        3,
+        4
+      ],
+      "words": 12
+    }
+  ],
+  "editable_words": 4287,
+  "original_network_words": 4324,
+  "not_equivalent_to_original_network_training": true,
+  "decoder": "fixed learned posterior with analytic rho/A shift; original learned sigmoid is not authoritative",
+  "belief_word_preservation_is_not_function_preservation": true,
+  "actual_materialization": "complete checkpoint writes w1,b1,w2[:3],b2[:3]; 12 new coefficients stored separately",
+  "objective": "weighted squared hinge on saved teacher-support action pair improvements; not original NDU end-to-end gradient",
+  "original_fit_receipt": {
+    "completed": true,
+    "command_exit": 0,
+    "completed_updates": 4096,
+    "training_encoder_backward_calls": 4096,
+    "CPU_seconds": 10.865969008,
+    "fit_CPU_seconds": 5.542640973,
+    "freeze_CPU_seconds": 0.010093739000000004,
+    "failed_attempts": 0,
+    "attempts": 1,
+    "new_worlds": 0,
+    "new_PMF_evaluations": 0,
+    "evaluation_performed": false,
+    "final_objective": 0.0013108783936485685,
+    "preflight": {
+      "direct159_containment_max_absolute_error": 6.551562677786782e-16,
+      "editable_parameters": 4287,
+      "initial_forward_max_absolute_error": 5.551115123125783e-16,
+      "initial_loss": 0.0056285508236391954,
+      "original_affine_parameters": 159,
+      "original_zero159_loss": 0.0056285508236391954,
+      "source_shapes": [
+        [
+          48,
+          85
+        ],
+        [
+          48
+        ],
+        [
+          3,
+          48
+        ],
+        [
+          3
+        ],
+        [
+          3,
+          4
+        ]
+      ]
+    },
+    "block_changes": {
+      "b1": {
+        "changed_words": 48,
+        "delta_norm": 0.029145287691941323
+      },
+      "continuation_b2": {
+        "changed_words": 3,
+        "delta_norm": 0.013635747661227316
+      },
+      "continuation_w2": {
+        "changed_words": 144,
+        "delta_norm": 0.1262577714736333
+      },
+      "risk_coefficients": {
+        "changed_words": 12,
+        "delta_norm": 0.040111055198433
+      },
+      "w1": {
+        "changed_words": 4080,
+        "delta_norm": 0.6140566722460699
+      }
+    },
+    "artifacts": {
+      "CHECKPOINT.private.json.gz": {
+        "bytes": 162441,
+        "sha256": "01d612afd00cc7af2eabb20291874403fc932bc8449c711ace48f61c9ff8b80a"
+      },
+      "DELTA.f64le": {
+        "bytes": 34296,
+        "sha256": "4f88855240e3750aead49899c3739b80b551ec59a174d1fcda93318409a51d80"
+      },
+      "PARAMETERS.f64le": {
+        "bytes": 34296,
+        "sha256": "241581305a9e1de799f54e33388a98f241f41fac31cf4871fe4a0a332398e45c"
+      },
+      "RISK_COEFFICIENTS.f64le": {
+        "bytes": 96,
+        "sha256": "6f4c9f3abf0843731df1a8930185b166f6dc545e5c1ba514aa1c58ce17c779ff"
+      }
+    }
+  },
+  "review_execution": {
+    "source_and_public_metadata_only": true,
+    "checkpoint_reads": 0,
+    "training_arrays_read": 0,
+    "new_v6_data_reads": 0,
+    "worlds": 0,
+    "fit": 0,
+    "actor": 0,
+    "scientific_runs": 0
+  },
+  "source_pins": [
+    {
+      "name": "full_bp_baseline/core.py",
+      "blob": "129dd654db955fcd62a1367b0bef11de8bc48576",
+      "bytes": 4912,
+      "sha256": "b89b577f6cde30a126aad758519e7beb468eaa269f8eda4269eaf7b17fdd407f"
+    },
+    {
+      "name": "full_bp_baseline/PROTOCOL.json",
+      "blob": "d8dbf333e1df0829bfd5082925c3e9fe54ff6af2",
+      "bytes": 3872,
+      "sha256": "10121f0476316d6e5558a4bccb920695a5c1182583ee1bd75ceb9646a3a3f626"
+    },
+    {
+      "name": "full_bp_baseline/run.py",
+      "blob": "3e93737b53ad4ac4807579b2707084fb82549a3e",
+      "bytes": 11578,
+      "sha256": "bb76d6ad6f079916f7fecb17c6e99075199ec22c819d4d04e4e289fe041c4817"
+    },
+    {
+      "name": "full_bp_baseline/prepare.py",
+      "blob": "1f51bdd8428b02c95480f2ff0f202fa9162ea9a7",
+      "bytes": 8698,
+      "sha256": "0b1da48ab5bbe318c29973f7d6bb9d958ff902ffd3b6ba78a12d4a3104c320b0"
+    },
+    {
+      "name": "full_bp_baseline/RESULT.public.json",
+      "blob": "a6172fd52ae1633e9137d9e45c6a43c91ba02b71",
+      "bytes": 8466,
+      "sha256": "09a466cc04929abb1460724e13742e3a0f459fca7941f6a8d12f998283dc0fa4"
+    },
+    {
+      "name": "full_bp_evaluation/common.py",
+      "blob": "a36e025d1346b2849760fa81525ffc47642aa4dc",
+      "bytes": 6435,
+      "sha256": "97040597434748ccd236dcdfad4c174441fc3cf09075eaec16202416824d0bb2"
+    },
+    {
+      "name": "full_bp_evaluation/evaluate.py",
+      "blob": "592d088f62526165f81f7da062fee172c196b99d",
+      "bytes": 12478,
+      "sha256": "b686ccd072351230d95218706fb510f9fc85a281461744da92d8fa25a4d98a9e"
+    }
+  ]
+}

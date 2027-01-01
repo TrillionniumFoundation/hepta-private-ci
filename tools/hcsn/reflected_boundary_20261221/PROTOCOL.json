@@ -1,0 +1,80 @@
+{
+  "schema": "hepta.hcsn.reflected-boundary.qualification.v1.20261221",
+  "status": "frozen-before-first-native-execution",
+  "profile": "hepta.hcsn.reflected-upper.fixed-L.research.v1",
+  "purpose": "Qualify independent reflected-upper analytic fields and finite-volume law; no trained network or HCSNQ001 checkpoint reinterpretation.",
+  "parent_kernel": {
+    "path": "codex-rs/hepta-neuron/src/hcsn_qvi.rs",
+    "sha256": "dd67a32894130ac8ea3eac4e6252ba662015fcd0bce209b972b763ed056fed28",
+    "reuse": ["constants", "State", "deposit", "law_step"],
+    "forbidden_calls": ["Model::decode", "Model::forward", "phase_observations", "boundary_velocity", "Linearization", "JVP", "VJP"]
+  },
+  "constants": {
+    "mu": -0.5, "sigma": 0.25, "r": 0.5, "Q": 1.0,
+    "reset": 0.2, "tau": 0.1, "lower_b": -0.45, "upper_b": -0.05,
+    "L": 2.0, "active_bins": 40, "age_bins": 8, "spacing": 0.05,
+    "dt_definition": "tau / age_bins", "cells": 8
+  },
+  "geometry": {
+    "y": "X-b", "upper_wall": "b+L", "L_is_fixed": true,
+    "backward_upper": "f_y(L)=0",
+    "forward_upper": "(mu-v)*p(L)-D*p_y(L)=0",
+    "forward_PDE_scope": "deterministic prescribed b, or deterministic population-law feedback with fixed inputs; no marginal closure claim for arbitrary Brownian-correlated adapted b"
+  },
+  "analytic_fields": {
+    "call": "C(0)=C_y(0)=C_y(L)=0; (r-Lgen)C=Q*y-D*C_yy(0)",
+    "call_normalization": "C_reflected(L), changing old learned parameter semantics",
+    "call_curvature": "C is not globally convex; C_yy is negative near upper wall",
+    "hit": "discounted first lower-hit transform, not eventual lower-hit probability",
+    "risk_shape": "psi=2*h-h*h",
+    "intercept": "I=(Q*b+D*C_yy(0))/r",
+    "cost": "K=exp(-r*tau)*(I+C(reset-b))-I, implied by b",
+    "amplitude": "a=(1-exp(-r*tau))/(1-exp(-r*tau)*psi(reset-b))",
+    "phase_call_age": "(exp(-r*s)*(I+C(reset-b))-I)/C(L)",
+    "phase_risk_age": "exp(-r*s)*a*psi(reset-b)",
+    "native_derivatives": "spatial y and analytic scalar b diagnostics only; not native network sensitivities"
+  },
+  "numerics": {
+    "arithmetic": "binary64, fixed constants only",
+    "call_small_argument": "expm1(z)-z evaluated by terms n=2..24 for abs(z)<=0.5",
+    "call_dy": "expm1 combination from lower endpoint for y<=L/2, upper-endpoint expm1 combination otherwise",
+    "hit_complement": "stable expm1 combination; psi derivatives use it instead of subtracting rounded h from 1",
+    "no_clipping": true, "no_mass_renormalization": true,
+    "continuous_vs_grid": "analytic fields solve continuous frozen-b BVP; their samples are not claimed to solve the 40-bin discrete BVP exactly"
+  },
+  "law": {
+    "input_escape": "exactly zero in all cells, otherwise reject",
+    "escape_rejection_case": "b=-0.25, active=age=0, escape=1; old State mass is valid; wrapper must return NonzeroEscape before calling the old kernel and leave every input bit unchanged",
+    "algorithm": "call pinned old law_step once; add each newly accumulated upper escape to active[39]; set escape to zero; revalidate",
+    "preserved": ["relative drift mu-v", "lower kill", "FIFO delay", "new-boundary B3 reset"],
+    "old_tolerances": "retain pinned State::validate boundary/mass tolerances; do not clamp values",
+    "law_max_steps": 1000000,
+    "initial_constant_and_moving": "active=deposit(b), age=0, escape=0; all eight cells identical",
+    "constant_cases": {"boundaries": [-0.45, -0.25, -0.05], "steps": 4096},
+    "upper_edge_cases": {"boundaries": [-0.45, -0.25, -0.05], "steps": 1, "initial": "active[39]=1; all other probabilities zero"},
+    "moving_case": {"steps": 4096, "center": -0.25, "amplitude": 0.15, "period_steps": 512, "target": "b_n=center+amplitude*sin(2*pi*n/period_steps)", "velocity": "(b_n-current_b)/DT"},
+    "tail_events": "sum over last min(1024,steps) transitions",
+    "matrix_cases": {"boundaries": [-0.45, -0.25, -0.05], "ordering": "40 active bins, then 8 remaining-age bins", "columns": 48, "steps_per_column": 1}
+  },
+  "field_table": {
+    "b": [-0.45, -0.35, -0.25, -0.15, -0.05],
+    "y": [0.0, 1e-12, 1e-8, 0.005, 0.025, 0.25, 0.45, 0.65, 1.0, 1.975, 2.0],
+    "columns": ["b", "y", "call", "call_dy", "call_dyy", "hit", "hit_dy", "hit_dyy", "one_minus_hit", "risk_shape", "risk_shape_dy", "risk_shape_dyy", "intercept", "reset_cost", "amplitude", "mfpt_reset", "event_rate", "reset_cost_db", "event_rate_db", "call_scale"]
+  },
+  "native_CLI": {
+    "fields": "fixed 55-row CSV with registered field_table columns",
+    "phase B": "JSON with boundary, call_scale, intercept, reset_value, reset_cost, amplitude, call_active[40], risk_active[40], call_age[8], risk_age[8]; optional diagnostic, outside initial execution plan",
+    "constant B STEPS": "JSON with cell0 full state and metrics over all eight cells",
+    "upper-edge B": "same law JSON, exactly one step",
+    "moving STEPS": "same law JSON, registered sinusoidal boundary",
+    "matrix B": "CSV source,target,probability,lower_event,returned_upper; 2304 rows, 48 full eight-cell law calls",
+    "reject-escape": "JSON status=rejected, reason=NonzeroEscape, state_unchanged=true, law_attempts=law_successes=0",
+    "planned_initial_commands": 12,
+    "planned_initial_law_calls": 16531,
+    "planned_initial_cell_updates": 132248,
+    "elapsed_seconds_scope": "native computation through final observations, before stdout serialization; owner must also record full process and artifact wall/CPU costs"
+  },
+  "qualification_responsibility": "Independent owner records exact-binary64-input mpmath field oracle, continuous identities, 48-state finite-volume stationary solve, top-edge return, moving-boundary mass and all timings before claiming qualification. This native code alone is not verification.",
+  "scope_limits": ["no training", "no learned controller", "no checkpoint conversion", "no native JVP/VJP", "no empirical accuracy or training-speed claim", "no independent optimal-stopping or vanilla-put claim"],
+  "execution_policy": "Do not execute scientific qualification until root reviews frozen source and independent oracle protocol. All failed attempts and source identities must be retained."
+}

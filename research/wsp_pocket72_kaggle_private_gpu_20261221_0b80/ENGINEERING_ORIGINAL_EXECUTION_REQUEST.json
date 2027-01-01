@@ -1,0 +1,50 @@
+{
+  "arguments": {
+    "cmd": "timeout --signal=KILL 10s /usr/bin/python3 -I -B /workspace/scratch/0b80cd98f64f/pocket72_kaggle_private_gpu_v1/qualify_engineering_once.py 01682d9538e849d18cb233c093b937debdd119acd137d34229f45b6826d9fbc6",
+    "max_output_tokens": 4000,
+    "workdir": "/workspace/scratch/0b80cd98f64f/pocket72_kaggle_private_gpu_v1",
+    "yield_time_ms": 10000
+  },
+  "event": "wsp0b80-kaggle-private-gpu-engineering-v1",
+  "execution_started": false,
+  "no_automatic_retry": true,
+  "protocol": {
+    "bytes": 3685,
+    "sha256": "01682d9538e849d18cb233c093b937debdd119acd137d34229f45b6826d9fbc6"
+  },
+  "resources": {
+    "CPU_limits_not_aggregate": true,
+    "FSIZE_per_file_bytes": 1048576,
+    "NOFILE": 64,
+    "aggregate_is_acceptance_not_shared_write_reservation": false,
+    "aggregate_precharged_for_four_files": true,
+    "child_AS_bytes": 134217728,
+    "child_CPU_soft_hard_seconds": [
+      1,
+      1
+    ],
+    "intended_max_output_files": 4,
+    "intended_total_output_bytes_max": 1048576,
+    "outer_timeout_seconds": 10,
+    "parent_AS_bytes": 268435456,
+    "parent_CPU_soft_hard_seconds": [
+      5,
+      6
+    ],
+    "parent_alarm_seconds": 8,
+    "single_inherited_affinity_CPU": true
+  },
+  "schema": "actual-local-exec-request-v1",
+  "scope": {
+    "actual_scientific_input_reads": 0,
+    "checks": 35,
+    "installation_or_cloud_plan": 0,
+    "one_owned_CPU_pipe_overflow_cleanup_case": 1,
+    "provider_auth_Torch_GPU_model_calls": 0,
+    "retained_prefix_bytes": 65536,
+    "synthetic_receipt_cases": 34,
+    "tiny_child_stdout_bytes": 65537,
+    "tiny_children": 1
+  },
+  "tool": "exec_command"
+}

@@ -1,0 +1,406 @@
+{
+  "schema": "hepta.hcsn.fixed-H.moving-feature-protocol.v1",
+  "status": "candidate_unsealed_no_real_forward_or_fitting",
+  "purpose": "Fixed-representation diagnostic: on one shared-clock moving-boundary MR-message trajectory, compare margin/Risk versus Call/Risk readout and final versus eight-time history, retaining previously evaluated baselines.",
+  "client_date": "2026-12-22",
+  "prior_information": {
+    "development_previously_exposed": true,
+    "independent_test_available": false,
+    "prior_experiments_fully_exposed": [
+      "original fixed-upper probability pilot, all five seeds",
+      "fixed-body probability history probe, all five seeds",
+      "fixed-b two-state phase pilot, all five seeds",
+      "phase saved-state/gradient/feature diagnostics and selected physics replays",
+      "fixed joint-body phase head refit, all five seeds and seed47 residual precision review"
+    ],
+    "exposure_evidence": [
+      {
+        "path": "tools/hcsn/fixed_upper_history_probe_20261222/results/AUDIT_FIVE_SEEDS_MIXED_V2_V3_FINAL.json",
+        "sha256": "6eea19fda33f4b79153ede95cc3d56073af748815bbdda13e37d6857eb2f2630"
+      },
+      {
+        "path": "tools/hcsn/fixed_upper_phase_pilot_20261222/results/AUDIT_FIVE_PHASE_SEEDS_FINAL_ROG.json",
+        "sha256": "b9c7c09e82a086662eb49cc24199164ef79cbcdd697d5fd40092edf27994bc03"
+      },
+      {
+        "path": "tools/hcsn/fixed_upper_phase_pilot_20261222/results/SAVED_PHASE_DIAGNOSTICS.json",
+        "sha256": "0d9824ee866f71a8839335dd33d9654ea8d4fc878982b2b699999901a8dfcd0a"
+      },
+      {
+        "path": "tools/hcsn/fixed_upper_phase_pilot_20261222/results/COLUMN_DIAGNOSTIC_ADDENDUM.json",
+        "sha256": "76918433bdf8705ecce53dbf6c897bd424472c94c7e1d07689bb3453ab018882"
+      },
+      {
+        "path": "tools/hcsn/fixed_upper_phase_head_refit_20261222/results/COMBINED_VERIFICATION_FIVE_HEAD_REFIT_SEEDS.json",
+        "sha256": "db7cb993160f0535500e9e5246605f192382236f8a10b19a835a26fe03482f85"
+      }
+    ],
+    "known_development_means": {
+      "history_probability_last6": 0.51796875,
+      "history_probability48": 0.81328125,
+      "history_reservoir6": 0.6109375,
+      "history_reservoir48": 0.86171875,
+      "history_raw40": 0.85546875,
+      "phase_frozen_ce": 0.384375,
+      "phase_joint_adam": 0.3171875,
+      "phase_joint_head_refit_ce": 0.3859375,
+      "phase_joint_head_refit_mean_ce": 2.0715162762895436
+    },
+    "motivation": "Saved fixed-b Call/Risk features often nearly collinear or constant and joint head was not stationary; later head refitting lowered fit CE but did not show robust development improvement over the original frozen phase body. Moving-boundary margin/Risk is an injective state coordinate map at fixed configuration, but this does not prove task-relevant representation quality.",
+    "no_outcome_based_seed_arm_or_hyperparameter_selection": true,
+    "new_moving_real_forward_before_sealing": 0,
+    "new_moving_real_fit_before_sealing": 0
+  },
+  "seeds": [
+    11,
+    29,
+    47,
+    71,
+    101
+  ],
+  "data": {
+    "prepared_data": "../fixed_upper_pilot_20261222/data/DATA.npz",
+    "data_sha256": "511c6e1573c8a848ebfcdda27d554e68e157d7a7344fbf02154ab9837f7ec26c",
+    "manifest_sha256": "5df39b22cbfdfd1cdc625d47ca1b542bdf39717770234fb8c19d917bbb8b0737",
+    "fit_rows": 128,
+    "development_rows": 256,
+    "shape": [
+      8,
+      5
+    ],
+    "classes": 10,
+    "fit_selection": "(37*i+17)%5999, i=0..127",
+    "development_selection": "(53*i+11)%1495, i=0..255",
+    "preprocessing": "unchanged stored f32 converted exactly to f64; eight original observations plus one new all-zero external flush input; no input repetition, augmentation, row reselection or label change",
+    "development_use": "Raw identities may be read at setup. No new development trajectory, feature, design, logit or score is computed before all four fixed fit endpoints are locked."
+  },
+  "network": {
+    "sizes": [
+      3,
+      3
+    ],
+    "input_size": 5,
+    "physics": {
+      "mu": -0.5,
+      "diffusion": 0.03125,
+      "discount": 0.5,
+      "reward": 1,
+      "delay": 0.1,
+      "upper": 1.75,
+      "reset": 0.2
+    },
+    "phase": {
+      "restoring": 1,
+      "risk_weight": 6.2594850859985565,
+      "damping": 0.1,
+      "epsilon": 0.1,
+      "gamma": 1,
+      "relaxation": 2,
+      "dt": 0.8,
+      "substeps": 4,
+      "cost_box": [
+        0.2,
+        0.8
+      ]
+    },
+    "state_order": [
+      "x",
+      "v",
+      "actual_boundary"
+    ],
+    "message_order": [
+      "margin",
+      "Risk"
+    ],
+    "observation_order": [
+      "Call",
+      "Risk",
+      "margin",
+      "actual_boundary"
+    ],
+    "body": "one unchanged frozen MovingNetwork body per seed; U,V,bias,offset fixed; all four arms use the same MR internal message trajectory",
+    "counts": {
+      "layer0_fixed_parameters": 36,
+      "layer1_fixed_parameters": 42,
+      "total_fixed_parameters": 78,
+      "hidden_state_coordinates": 18,
+      "constructor_cost_inverses": 4,
+      "runtime_cost_inverses_per_step": 0
+    },
+    "target_semantics": "b_target=b_lo+(b_hi-b_lo)*sigmoid(V@old_message+offset); direct held target boundary; K_H(target) is analytic metadata. All cells read macro-step-start states before any cell advances."
+  },
+  "clock": {
+    "original_observations": 8,
+    "flush_steps": 1,
+    "total_macrosteps": 9,
+    "macro_dt": 0.8,
+    "substeps_per_macrostep": 4,
+    "total_physical_model_time": 7.2,
+    "flush_input": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "final_readout_step": 9,
+    "history_readout_steps": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "history_state_array_slice": "observations[:,2:10,-1,...], initial is index0",
+    "causal_reason": "The top layer's step8 state cannot depend on original input8 under shared old-state clock; the genuine zero-input step9 lets that bottom update reach the top. A two-layer pipeline needs one flush; no repeated original input is used.",
+    "baseline_clock": "Existing reservoir and raw baselines use eight original observations and no new flush. Report new nine-step cost and latency explicitly; physical model time is not calibrated to a biological or pen time unit."
+  },
+  "initialization": {
+    "rng": "numpy.Generator(numpy.PCG64(seed))",
+    "initial_state": [
+      -0.2,
+      -0.2,
+      -0.5
+    ],
+    "affine_sd": 0.2,
+    "bias_noise_sd": 0.05,
+    "offset_noise_sd": 0.05,
+    "reference_drive": 0.8674255121664852,
+    "draw_order": [
+      "layer0 U (3,5)",
+      "layer0 V (3,5)",
+      "layer0 bias_noise (3,)",
+      "layer0 offset_noise (3,)",
+      "layer1 U (3,6)",
+      "layer1 V (3,6)",
+      "layer1 bias_noise (3,)",
+      "layer1 offset_noise (3,)"
+    ],
+    "U_formula": ".2*standard_normal((3,message_width))/sqrt(message_width)",
+    "V_formula": ".2*standard_normal((3,message_width))/sqrt(message_width)",
+    "reference_messages": "layer0=zeros(5); layer1=tile([x0-b0,P_b0(x0)],3) evaluated once by the frozen actual-boundary phase observation at x0=-.2,b0=-.5",
+    "bias_formula": "ucrit - U@reference_message + .05*standard_normal(3), ucrit=0.8674255121664852",
+    "boundary_box_reference": [
+      -0.844183015367999,
+      -0.2793896738555802
+    ],
+    "reference_logit_formula": "q=(-.5-b_lo)/(b_hi-b_lo); logit=log(q)-log1p(-q), using the frozen constructor's exact binary64 endpoints",
+    "offset_formula": "reference_logit - V@reference_message + .05*standard_normal(3)",
+    "no_head_rng": true,
+    "body_updates": 0
+  },
+  "arms": [
+    {
+      "name": "moving_mr_last6",
+      "features": 6,
+      "head_parameters": 70,
+      "readout": "top step9 cell-major [margin,Risk]"
+    },
+    {
+      "name": "moving_cr_last6",
+      "features": 6,
+      "head_parameters": 70,
+      "readout": "top step9 cell-major [Call,Risk]"
+    },
+    {
+      "name": "moving_mr_history48",
+      "features": 48,
+      "head_parameters": 490,
+      "readout": "top steps2..9 time-major then cell-major [margin,Risk]"
+    },
+    {
+      "name": "moving_cr_history48",
+      "features": 48,
+      "head_parameters": 490,
+      "readout": "top steps2..9 time-major then cell-major [Call,Risk]"
+    }
+  ],
+  "baselines": {
+    "identities_path": "BASELINE_IDENTITIES.json",
+    "identities_sha256": "207e6418c8596d58bee817e85bfef755e40f730f6437d551675bcf869d92a78d",
+    "reuse_only": true,
+    "new_fits": 0,
+    "names": [
+      "reservoir_last6",
+      "reservoir_history48",
+      "input_flat40"
+    ],
+    "features": [
+      6,
+      48,
+      40
+    ],
+    "head_parameters": [
+      70,
+      490,
+      410
+    ],
+    "fixed_body_parameters": [
+      30,
+      30,
+      0
+    ],
+    "source": "already completed fixed_upper_history_probe_20261222 artifacts, pinned exact ZIP/members and 27 selected arrays per seed",
+    "validation": "After all new fit endpoints, verify all six raw input/label/row-ID arrays, saved normalization against own current fit features, exact zero priors, lambda1 solver contract, saved heads/logits/metrics and original per-seed source/protocol/environment identities. Never refit or regenerate their reservoir dynamics.",
+    "timing": "Retain seed11 Colab v2 timing and seeds29/47/71/101 ROG v3 timing separately. Reuse is not a contemporaneous same-host speed control; no speed win is inferred."
+  },
+  "comparisons": {
+    "primary": [
+      "moving_mr_history48",
+      "reservoir_history48"
+    ],
+    "same_trajectory_channel_comparisons": [
+      [
+        "moving_mr_last6",
+        "moving_cr_last6"
+      ],
+      [
+        "moving_mr_history48",
+        "moving_cr_history48"
+      ]
+    ],
+    "same_dimension_baselines": [
+      [
+        "moving_mr_last6",
+        "reservoir_last6"
+      ],
+      [
+        "moving_cr_last6",
+        "reservoir_last6"
+      ],
+      [
+        "moving_mr_history48",
+        "reservoir_history48"
+      ],
+      [
+        "moving_cr_history48",
+        "reservoir_history48"
+      ]
+    ],
+    "capacity_changed_history_comparisons": [
+      [
+        "moving_mr_history48",
+        "moving_mr_last6"
+      ],
+      [
+        "moving_cr_history48",
+        "moving_cr_last6"
+      ]
+    ],
+    "additional_baseline": "input_flat40; distinct feature/head dimensions"
+  },
+  "standardization": {
+    "scope": "each new arm's own complete fixed fit features",
+    "formula": "(x-mean)/max(population_std,1e-4)",
+    "intercept": true,
+    "frozen_for_development": true,
+    "no_message_normalization": "Internal physical MR messages remain the frozen network's raw margin/Risk coordinates; only linear-head designs are standardized."
+  },
+  "frozen_ce": {
+    "objective": "sum CE + .5*||W||^2",
+    "prior": "all-zero head including intercept",
+    "lambda": 1,
+    "max_iterations": 30,
+    "stationarity_relative": 1e-10,
+    "armijo_c": 0.0001,
+    "shrink": 0.5,
+    "max_backtracks": 20,
+    "solver": "unchanged fixed_upper_pilot_20261222/readout.py Head/newton; exact dense Hessian and Cholesky"
+  },
+  "diagnostics": {
+    "predeclared_for_all_arms": [
+      "exact constant columns from ptp==0",
+      "column ptp",
+      "stable translated-centered within-cell channel correlations",
+      "standardized design singular values, numerical rank and condition",
+      "all-state physical MR Jacobians in x/actual-boundary coordinates, determinant and singular-value/condition ranges",
+      "x<=actual_boundary and x>=upper state fractions, including initial and flush"
+    ],
+    "no_selection": true,
+    "nested_fit_objective_check": "Full-history standardized design includes final6 and the same intercept. With zero prior and lambda1, its exact optimum regularized fit objective cannot exceed the corresponding last6 optimum. Audit retained finite-iteration endpoints with actual gradient strong-convexity gap allowance, not as a development guarantee."
+  },
+  "recording": {
+    "members": [
+      "RESULTS.json",
+      "TRACE.json",
+      "PARAMETERS.npz",
+      "OUTPUTS.npz"
+    ],
+    "dense_optimizer_arrays": "All two-dimensional Newton states, gradients, directions and trial matrices stored losslessly as binary64 NPZ arrays with TRACE.json references; no truncation.",
+    "retain": "Original six input/label/ID arrays, fixed 78 body parameters and all initial states, all successful sample states/observations at indices0..9 and MR Jacobians, full selected raw features, all logits/heads/standardizers/zero priors, every Newton state/trial/solve and phase wall/CPU timing; complete successful sample prefixes on failure.",
+    "failure_policy": "Retain every fixed seed and all partial/failed/nonstationary outcomes. An exception stops that seed before development. The latest accepted trial head is retained even when budget expires before the next saved Newton state. No scientific retry or replacement.",
+    "endpoint_policy": "Every returned Newton endpoint (stationary, iteration_limit, line_search_failed) is fixed and retained; four endpoints precede new development work. Source order and elapsed markers are evidence of implementation order, not independent timestamps proving execution ordering."
+  },
+  "limits": {
+    "per_seed_wall_seconds": 600,
+    "science_deadline_seconds": 555,
+    "packaging_reserve_seconds": 45,
+    "artifacts_bytes": 16777216,
+    "blas_threads": 1,
+    "parallel_science_jobs": 1,
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 1073741824,
+    "body_bp_calls": 0
+  },
+  "execution": {
+    "priority": "Prefer safe ready task-owned heptaruntime Colab/Kaggle CPU; ROG fallback allowed before first fit if clouds have no available safe slot or an existing owned request is pending transport/release recovery.",
+    "selected_route": "ROG CPU, all five seeds same selected host and environment, serial, one first execution each",
+    "selection_evidence": "Root's latest resource inspection: six cloud candidates, zero ready; Kaggle HTTP_ERROR, Colab qiqian/sunfo busy, tomas existing unrelated runtime requiring explicit binding and left untouched. No new moving science has run.",
+    "environment_id": "rog-python3.14.4-numpy2.3.5-scipy1.16.3-blas1",
+    "versions": {
+      "python": "3.14.4",
+      "numpy": "2.3.5",
+      "scipy": "1.16.3",
+      "mpmath": "1.3.0"
+    },
+    "order": [
+      11,
+      29,
+      47,
+      71,
+      101
+    ],
+    "request_id_template": "hcsn-c0011f66-fixedh-moving-feature-20261222-s{seed}-rog-v1",
+    "artifact_template": "MOVING_FEATURE_SEED_{seed}.zip",
+    "authorization": "Candidate only; root must review, publish exact scientific closure, provide protocol SHA/commit and explicitly authorize first real forward/fitting."
+  },
+  "aggregation": {
+    "seeds": "fixed five; incomplete/failing seeds visible, no omission or imputation",
+    "summaries": "all-five means and sample std(ddof=1), same-seed paired differences for all predeclared comparisons; no best-arm or winner selection",
+    "metrics": [
+      "fit CE",
+      "fit correct/128",
+      "development CE",
+      "development correct/256"
+    ],
+    "raw_baseline": "raw40 is a deterministic common baseline repeated across seeds, not five independent data replications"
+  },
+  "interpretation": [
+    "Exploratory fixed-representation probe on repeatedly exposed development data; no independent test or confirmatory generalization claim.",
+    "Four new arms share one frozen MR-message trajectory; Call/Risk arms change the readout only, not the internal coupling.",
+    "Matched feature dimension and head parameter count do not match hidden state count, fixed body parameters, integration steps or total compute. Moving body has 78 fixed parameters and 18 state coordinates; saved reservoir has 30 fixed parameters and 6 state coordinates.",
+    "History48 versus last6 changes the head from 70 to 490 trainable coordinates, so improvement alone does not isolate information retention from readout capacity.",
+    "Nine moving macrosteps include a real zero-input flush and latency cost; baseline uses eight original observations. Old baselines are reused, not contemporaneously timed.",
+    "Fixed bodies and zero body BP do not establish BP replacement for learned representations, multimodal pretraining, large-model advantage, biological spikes, time-to-quality or energy efficiency.",
+    "Current moving network is a fixed-step shared-clock controlled three-state system built from analytic scalar fields; it is not a closed-form temporal solution of the financial model."
+  ],
+  "science_source_sha256": {
+    "fixed_upper_cost_20261222/fixed_upper.py": "7c8abb00d3866557b075c53c71d35490f0c39e2d1873ba71246d4d9b87749cb3",
+    "fixed_upper_phase_20261222/phase.py": "7d275ca50c91f4e42291e4e054ec260c218c1afb223a1efe756faf95c3e0dc00",
+    "fixed_upper_moving_phase_20261222/moving.py": "c172b95e96346827f44881cec76cf5843fe1cc38fc8da1c8f68525ead60fe095",
+    "fixed_upper_moving_network_20261222/direct_target.py": "f178be87b3bda495a0bf8ec49419a99057f90748c4c7cc0d2873be9b69618cca",
+    "fixed_upper_moving_network_20261222/network.py": "b523e358dbf9ce3279165dbb2748787745c2ad80c8cc01d5cfd438d6c41ac391",
+    "fixed_upper_geometry_20261222/geometry.py": "46afc39c9df1dd9afd03673ecd23e8f1c6589ea806e4a402f4b05a60dc68a682",
+    "fixed_upper_pilot_20261222/prepare.py": "4d555ab28145e56427cd1e5037e3c6d1182b9b8f6ee8d70e6d466551140c7f0c",
+    "fixed_upper_pilot_20261222/readout.py": "23fd628d9e8e73eece05e0e10ce29e973a1609721947f8eb211c200959725410",
+    "fixed_upper_history_probe_20261222/PROTOCOL.json": "1997a3aa33f8a1a240a4ca0fcb0191001fc368da78366d6ff6c67b923e6234c6",
+    "fixed_upper_history_probe_20261222/protocol_versions/PROTOCOL_V2.json": "22a73c86e8e721b16b03bc3b158d3ba28e30ddc39618b6c19f93d493b67a8673",
+    "fixed_upper_moving_feature_probe_20261222/BASELINE_IDENTITIES.json": "207e6418c8596d58bee817e85bfef755e40f730f6437d551675bcf869d92a78d",
+    "fixed_upper_moving_feature_probe_20261222/assembly.py": "6cf7a4b1b6efb25a97be21d949087a99d056421b402b85e14d609da59f6a649b",
+    "fixed_upper_moving_feature_probe_20261222/saved_baselines.py": "58061a849c02cb1dd9b96a9c701d025b1dc7f8b1c03ac0ab07ffe567d7bb1d7d",
+    "fixed_upper_moving_feature_probe_20261222/run_seed.py": "1717f8f2819ed2fdadeefb5e7128f8b3c7020e96145e383c1432131a2594b7e7"
+  }
+}

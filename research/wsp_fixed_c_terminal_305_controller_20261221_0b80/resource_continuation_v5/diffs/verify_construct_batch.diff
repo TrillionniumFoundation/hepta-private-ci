@@ -1,0 +1,19 @@
+--- approved_v4/verify_construct_batch.py
++++ prepared_v5/verify_construct_batch.py
+@@ -17,14 +17,14 @@
+     import seal_construct as seal
+     source_raw = c.read(source / 'SOURCE_MANIFEST_FROZEN.json', 1 << 20)
+     c.need(c.pin(source_raw)['sha256'] ==
+-           '278178c9be286e2d5a56e212e2550aad42a8a404f8e6564f07fb4d008d0a1db8',
++           '37e2ff4ec03d86f81f29230f83af2e8819dc77d73ca5e3add4f9ea1cca76ae78',
+            'original frozen source manifest')
+     manifest = c.unique(source_raw)
+     for row in manifest['files']:
+         c.read(source / row['name'], 1 << 20, row)
+     prep_raw = c.read(root / 'construct' / 'PREPARED_INDEX.json', 1 << 20)
+     c.need(c.pin(prep_raw)['sha256'] ==
+-           'f6d9028293edc4614a6c644224dfa8de223378ca947fc09e765e70320437a91c',
++           'e196de3c6ae7c4aa579f6716918b684d37a9779b6e5b40ba029d343113971122',
+            'complete original rebound index')
+     prep = c.unique(prep_raw)
+     batch = prep['batches'][a.index]

@@ -1,0 +1,115 @@
+{
+  "schema": "hepta.residual15.root-actual-review.v1",
+  "status": "FINITE_QUALIFICATION_AND_LOCAL_ORIGINALS_ACCEPTED_DELIVERY_PENDING",
+  "request_id": "ndu-residual15-local-ca8ebade3ce1-v1",
+  "run_blob": "389772256ae5da1a090890ab8018cb816d5d6edd",
+  "authorization_blob": "c30caa12839cf30c8f0c6938fbc5ec4bfa2b82c7",
+  "source_packet_blob": "419213b63e439cf95ffee4486fddf711d5de6447",
+  "checks": {
+    "all_fifteen_cases_passed": true,
+    "four_positive_fits": 4,
+    "eleven_expected_refusals": 11,
+    "all_case_result_weight_event_identities": true,
+    "pre_manifest_originals_exact": true,
+    "pre_manifest_files": 126,
+    "source_before_after_identical": true,
+    "supervision_passed": true,
+    "scientific_child_exit": 0,
+    "complete_tree_quiescent": true,
+    "no_adopted_descendants": true,
+    "no_killed_processes": true,
+    "terminal_passed": true,
+    "terminal_primary_null": true
+  },
+  "actuals": {
+    "science_files": 113,
+    "science_bytes": 173120,
+    "science_elapsed_seconds": 0.11094477300503058,
+    "supervisor_child_seconds": 0.24139537000155542,
+    "terminal_elapsed_seconds": 0.892923998,
+    "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+    "numpy": "2.3.5"
+  },
+  "positive_results": [
+    {
+      "case": "zero_features_baseline",
+      "accepted_updates": 0,
+      "baseline_objective": 0.916290731874155,
+      "objective": 0.916290731874155,
+      "stop_reason": "FLOATING_STATIONARITY_STOP",
+      "gradient_gap_diagnostic": 0,
+      "strict_real_optimality_gap": null,
+      "scalar_reference": null
+    },
+    {
+      "case": "binary_unique_optimum",
+      "accepted_updates": 26,
+      "baseline_objective": 0.6931471805599453,
+      "objective": 0.22571223545076732,
+      "stop_reason": "FINITE_DESCENT_SEARCH_EXHAUSTED",
+      "gradient_gap_diagnostic": 1.2523411914209024e-16,
+      "strict_real_optimality_gap": null,
+      "scalar_reference": {
+        "bisections": 128,
+        "decimal_precision": 80,
+        "lower_decimal": "1.0640172592331136601473071769496869518257659517252761938857004083156658234396194",
+        "midpoint_float": 1.0640172592331136,
+        "strict_real_error_bound": null,
+        "upper_decimal": "1.0640172592331136601473071769496869518551533104958333815849188217462219653850860"
+      }
+    },
+    {
+      "case": "redundant_features",
+      "accepted_updates": 45,
+      "baseline_objective": 0.6931471805599453,
+      "objective": 0.15604793080280455,
+      "stop_reason": "FINITE_DESCENT_SEARCH_EXHAUSTED",
+      "gradient_gap_diagnostic": 1.5730180906175976e-16,
+      "strict_real_optimality_gap": null,
+      "scalar_reference": {
+        "bisections": 128,
+        "decimal_precision": 80,
+        "lower_decimal": "1.3234951252985166767941382276316343963650279311622612218779556694638104982419553",
+        "midpoint_float": 1.3234951252985168,
+        "strict_real_error_bound": null,
+        "upper_decimal": "1.3234951252985166767941382276316343963944152899328184095771740828943666401874220"
+      }
+    },
+    {
+      "case": "one_update_budget",
+      "accepted_updates": 1,
+      "baseline_objective": 0.6931471805599453,
+      "objective": 0.2424524333302835,
+      "stop_reason": "ITERATION_BUDGET",
+      "gradient_gap_diagnostic": 0.05705652783288466,
+      "strict_real_optimality_gap": null,
+      "scalar_reference": null
+    }
+  ],
+  "runtime_external_completion": {
+    "reported_session_id": 82601,
+    "reported_final_chunk": "c55a0a",
+    "reported_exit_code": 0,
+    "root_observation_scope": "Full local scientific and supervision originals read; no second process invocation or polling."
+  },
+  "resource_scope": {
+    "cpu_affinity": [
+      0
+    ],
+    "per_process_as_bytes": 2147483648,
+    "aggregate_owned_cgroup_memory_verified": false,
+    "aggregate_owned_cgroup_memory_bytes": null
+  },
+  "limits_of_conclusion": {
+    "natural_data_evaluations": 0,
+    "hcsn_forward_calls": 0,
+    "feature_producer_gradient_calls": 0,
+    "strict_real_error_bound": null,
+    "natural_calibration_proved": false,
+    "performance_advantage_claimed": false
+  },
+  "remaining_delivery": [
+    "Complete inclusive transfer, archival CRC/SHA checks, and Git publication receipt are not part of this local-original acceptance."
+  ],
+  "scientific_calls_added_by_root_review": 0
+}

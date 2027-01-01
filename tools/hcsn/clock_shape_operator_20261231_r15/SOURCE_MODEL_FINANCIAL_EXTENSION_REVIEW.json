@@ -1,0 +1,65 @@
+{
+  "schema": "hepta.hcsn.r15.financial-extension-source-model-review.v1",
+  "reviewer": "source_model",
+  "reviewed_commit": "834dea3256822fc1b38c8cb6547deb51d6dcc1c7",
+  "reviewed_path": "tools/hcsn/clock_shape_operator_20261231_r15/FINANCIAL_EXTENSION_ZH.md",
+  "git_blob": "88afc83579c53f8843c5a912d559ae621fd73f9c",
+  "characters": 4820,
+  "mode": "Complete static mathematical review; no import, evaluation, ODE or experiment.",
+  "scope": "Fixed saturated financial drift with common strictly negative drift bound; positive clock; independent reset cycles; no numerical source reviewed.",
+  "checks": [
+    {
+      "id": "green_kernel_difference",
+      "status": "passed",
+      "finding": "Common b and b_tilde <= -beta gives |K_b-K_tilde| <= eta_b t/D exp(-beta*t/D). Integrating R=(1/D)int K f gives eta_f/beta+M_f*eta_b/beta^2."
+    },
+    {
+      "id": "covariance_drift_constant",
+      "status": "passed",
+      "finding": "For W_ij=2 int K R_i R_j, kernel variation contributes 2D M_i M_j eta_b/beta^4 and product variation contributes 4D M_i M_j eta_b/beta^4; integration over reset distance a gives 6Da M_i M_j eta_b/beta^4, with the separately stated reward-error term."
+    },
+    {
+      "id": "five_exact_tail_values",
+      "status": "passed",
+      "finding": "R0,R1,W00,W01,W11 follow direct exponential integration for the actually constant tail drift. W11 includes the factor 2D and denominator (beta_c+D alpha)^2(beta_c+2D alpha)."
+    },
+    {
+      "id": "reverse_coordinate_and_readout",
+      "status": "passed",
+      "finding": "u=L-x gives the displayed stable reverse ODE signs; readout integrates u in [L-a,L], not the initial segment [0,a]."
+    },
+    {
+      "id": "triangular_error_reuse",
+      "status": "passed",
+      "finding": "C=(R0^2,R0 R1,R1^2) is Lipschitz in l1 with (B_true+B_nominal); RHS 2C gives factor 2. This supports reuse of the stated two-block residual bound, not a claim that the full five-state system contracts in an unweighted norm."
+    },
+    {
+      "id": "reward_forcing_and_model_errors",
+      "status": "passed",
+      "finding": "Separate residual from actual polynomial reward approximation and model perturbation; do not charge one omitted reward term twice or omit it."
+    },
+    {
+      "id": "decoded_shape_moments",
+      "status": "passed",
+      "finding": "For the actual decoded theta, mean/covariance endpoint errors combine as Delta_m0+|theta|Delta_m1 and Delta_V00+2|theta|Delta_V01+theta^2 Delta_V11."
+    },
+    {
+      "id": "normalized_variability_and_encoded_clock",
+      "status": "passed",
+      "finding": "Given positive mean/time denominator lower bounds, the stated C=v/m^2, rate and Fano perturbation bounds follow endpoint derivatives. Readback must use each actual encoded theta and s, not ideal intended fields."
+    },
+    {
+      "id": "conditional_monotonicity",
+      "status": "passed",
+      "finding": "A+B theta must be rechecked for the financial family; the constant-drift sign does not automatically transfer."
+    }
+  ],
+  "qualifications": [
+    "M_i=1 for exp(-alpha*x) requires alpha>=0; the declared alpha=1 satisfies it.",
+    "Constant-tail formulas apply only to a truly saturated constant tail after L, not the unsaturated financial field.",
+    "The proof assumes the stated well-defined killed diffusion/Green integrability hypotheses; no new full-domain solver qualification is inferred.",
+    "No finite-time/moving-boundary/online-coupling or semantic-training claim."
+  ],
+  "blocking_findings": [],
+  "new_scientific_calls": 0
+}

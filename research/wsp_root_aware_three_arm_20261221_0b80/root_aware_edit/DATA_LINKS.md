@@ -1,0 +1,5 @@
+# 完整私有复现数据
+
+[Hepta_Root_Aware_Three_Arm_Development_Full_Reproduction_20261221_0b80.private.zip](https://chatgpt.com/library?file_id=libfile_fde3_f-c2c42d05e7108191b94155095d05ec1e_8da960a3c0b48191a74898256d846263&account_id=personal)
+
+大小：65373067 bytes；SHA-256：`f202fb81f1707f7d42e0c3fae8dea48bec0a16e1480d21f1ceb5679a71c9848f`。Library version 0。完整源、输入、实际输出和原始失败均保留；包内manifest逐项经本地SHA验证。协议的绝对路径记录原执行位置，可按内容哈希重定位；没有把数据下载链接或历史运行冒充新模型执行。

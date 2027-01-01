@@ -1,0 +1,36 @@
+{
+  "schema": "hepta.encoder-abstraction-run.v1",
+  "host": "ChatGPT local executor",
+  "python": "3.12.16",
+  "source_freeze_sha256": "5d89add7465e6e71da3b31e00e342ca6b4a4fdaa7e531df13a54d4255f1e5936",
+  "argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "-m",
+    "experiments.multimodal_output_portfolio.encoder_abstraction_20261229.qualify",
+    "--output-dir",
+    "/workspace/scratch/ca8ebade3ce1/hepta-private-ci/experiments/multimodal_output_portfolio/encoder_abstraction_20261229/results_local_v1"
+  ],
+  "cpu_affinity": [
+    0
+  ],
+  "blas_threads": 1,
+  "memory_rlimit_as_bytes": 536870912,
+  "cpu_time_limit_seconds": 30,
+  "wall_timeout_seconds": 30,
+  "elapsed_wall_seconds": 10.328440180994221,
+  "exit_code": 0,
+  "timed_out": false,
+  "max_rss_kib": 62148,
+  "scientific_executions": 1,
+  "training_steps": 0,
+  "outputs": {
+    "FINITE_ARRAYS.npz": {
+      "bytes": 103079,
+      "sha256": "bd2a16527f213b45f26623abee5e8848904dc6cff1f40da81a4e0b8f34f1917b"
+    },
+    "QUALIFICATION.json": {
+      "bytes": 67270,
+      "sha256": "43c7ed546a77e14325f1046a8c1dd85545efbdb441bd8d5158ee70655e18238a"
+    }
+  }
+}

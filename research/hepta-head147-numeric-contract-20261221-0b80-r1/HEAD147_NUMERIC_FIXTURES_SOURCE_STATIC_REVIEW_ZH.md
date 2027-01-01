@@ -1,0 +1,17 @@
+# 147 数值合同微型夹具：源码独立静审
+
+最终源 run_once.py 为17,582 B，SHA256 04b37a357a5c693c9a47c269f1e5d60b924389fb3631c83752032907bf3bf3af；fixtures SHA256 85ca4e09b2397ad68787050205682eb772d3769f6302ad1d04d94cc01c960cc7；DRAFT SHA256 8bb171523b0dd1a55754908780b9dcd5fea1625ebbf212fc829b4ca6796a93b4。只读完整前稿、实际最小最终diff、fixture及协议并做AST解析，没有导入/运行目标模块，没有执行任何夹具、solver、模型、DP 或优化。
+
+未发现执行前阻断。DRAFT不能进入科学分支；根批准后仍需正式FROZEN_APPROVED_ONCE状态、最终protocol SHA与argv绑定。实际source/profile/7输入SHA和数值环境均在运行前核验。
+
+最终diff仅把expected-words判定移到实际40B文件保存、fsync与读回之后，并在失败文本保留实际words。原字前稿保留，科学常数、运算、判断条件、调用计数和预算没有变化。
+
+两个显式toy求和顺序的4次add加观察gap的1次add合计5；2次Fraction→float和7个QP点另外计数。5个big-endian F64字在保存后用于判断，没有把理想连续值冒充实际word。
+
+7个QP固定预期逐式核对正确。P−D和stationarity/complementarity恒等式号向一致；primal/dual任一失败均不发gap或距离上界，包含空集但代数gap=0的反例。合格点还核known optimum全约束可行且P*=D；positive-gap点的实际距离平方独立对照2gap。
+
+half-gap保留Fraction，实际零gap与first-legal tie另外核验；保存半径反例从读回word重建exact差。两个不同toy producer明确same_producer_claim=false，不冒称实际NumPy/BLAS路线。
+
+进程RLIMIT_CPU5秒、AS256MiB、单文件64KiB，9秒Python guard与10秒外层KILL明确；选定affinity必须仍可用且设置后恰一核。输出固定少数文件，每次先核大小和已记累计192KiB上限；失败保留partial rows和实际计数。快照明确是fsync后、最终flush/teardown前，flush后再核9秒门，完成必须结合原外层durable exit0和完整manifest；不声称cgroup。
+
+此资格只覆盖12个固定合成检查的功能，不提供实际producer误差界、真实147参数安全性、收益、风险、泛化或NDU证明。真正科学事件仍须fee/state/canonical-value闭包和实际producer全声明域赢家验收。

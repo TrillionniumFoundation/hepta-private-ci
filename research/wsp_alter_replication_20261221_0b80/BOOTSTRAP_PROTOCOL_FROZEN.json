@@ -1,0 +1,188 @@
+{
+  "schema": "hepta.alter.paired-bootstrap.v1",
+  "status": "FROZEN_POST_PUBLICATION_DESCRIPTIVE",
+  "event": "wsp0b80-alter-released-paired-bootstrap-once-v1",
+  "source_bytes": 7036,
+  "source_sha256": "fcbc6efd0c2a7de3b46f6333180473fac4f42db094ed44e78e70395c3b2a2f30",
+  "upstream_stats_sha256": "ce58beb20ac623e7665ca40d1430e9d795a533b270991e9c3b7a46bfec26323f",
+  "B": 10000,
+  "levels": [
+    0.95,
+    0.975
+  ],
+  "comparisons": [
+    {
+      "row": "pi0.5 (no update)",
+      "arms": [
+        "v044"
+      ],
+      "reference_arms": [
+        "S",
+        "S2"
+      ]
+    },
+    {
+      "row": "LoRA",
+      "arms": [
+        "S",
+        "S2"
+      ],
+      "reference_arms": [
+        "S",
+        "S2"
+      ]
+    },
+    {
+      "row": "EWC",
+      "arms": [
+        "EWC_s1000",
+        "EWC_s2000"
+      ],
+      "reference_arms": [
+        "S",
+        "S2"
+      ]
+    },
+    {
+      "row": "O-LoRA-style",
+      "arms": [
+        "OL_s1000",
+        "OL_s2000"
+      ],
+      "reference_arms": [
+        "S",
+        "S2"
+      ]
+    },
+    {
+      "row": "InfLoRA-style",
+      "arms": [
+        "INF_s1000",
+        "INF_s2000"
+      ],
+      "reference_arms": [
+        "S",
+        "S2"
+      ]
+    },
+    {
+      "row": "KL regularization",
+      "arms": [
+        "KL_s1000",
+        "KL_s2000"
+      ],
+      "reference_arms": [
+        "S",
+        "S2"
+      ]
+    },
+    {
+      "row": "Replay 20%",
+      "arms": [
+        "REP_s1000",
+        "REP_s2000"
+      ],
+      "reference_arms": [
+        "S",
+        "S2"
+      ]
+    },
+    {
+      "row": "KL + replay + 0.8B",
+      "arms": [
+        "DRY1_s1000",
+        "DRY1_s2000"
+      ],
+      "reference_arms": [
+        "S",
+        "S2"
+      ]
+    },
+    {
+      "row": "Guard null-space projection",
+      "arms": [
+        "C9_O4"
+      ],
+      "reference_arms": [
+        "S"
+      ]
+    },
+    {
+      "row": "RegMean",
+      "arms": [
+        "C_RM"
+      ],
+      "reference_arms": [
+        "S"
+      ]
+    },
+    {
+      "row": "ALTER-N (AlphaEdit)",
+      "arms": [
+        "C9_AE_lit",
+        "C9_S2_AElit"
+      ],
+      "reference_arms": [
+        "S",
+        "S2"
+      ]
+    },
+    {
+      "row": "ALTER-R(0.3)",
+      "arms": [
+        "C9_F03",
+        "C9_S2_F03"
+      ],
+      "reference_arms": [
+        "S",
+        "S2"
+      ]
+    },
+    {
+      "row": "Best session (s=0.5)",
+      "arms": [
+        "p2b_edit"
+      ],
+      "reference_arms": [
+        "S"
+      ]
+    },
+    {
+      "row": "Mean of the four sessions",
+      "arms": [
+        "p2a_edit",
+        "p2b_edit",
+        "p2c_edit",
+        "p2d_edit"
+      ],
+      "reference_arms": [
+        "S"
+      ]
+    }
+  ],
+  "metric_fields": [
+    "success",
+    "strict"
+  ],
+  "raw_data_identity": "4db179df498f0755bdf2e3f14540dccf7d65bc7b05b1164857c95d368a54f944",
+  "grouping": "Six tasks separately; sample layout/init-state clusters with replacement; same multiplicities across all arms and metrics. Old is equal-weight average a,b1,b2,c.",
+  "seeds": "Official sha256 first12hex seeding of event/task_key; no search or resampling based on results.",
+  "inference_scope": "Fixed released checkpoints; descriptive post-publication cluster intervals. Does not include training seed, Agent design session, task sampling or additional rendering uncertainty; no familywise significance claim. All fourteen rows reported without selection.",
+  "exposure": "Paper row means and released episodes observed before this protocol; no claim of preregistered confirmation.",
+  "resources": {
+    "cpu_soft_hard_seconds": [
+      15,
+      20
+    ],
+    "inner_wall_seconds": 30,
+    "outer_wall_seconds": 35,
+    "as_bytes": 1073741824,
+    "single_core": true,
+    "blas_threads": 1,
+    "nice": 15,
+    "final_artifact_cap_bytes": 1048576
+  },
+  "model_forwards": 0,
+  "simulator_rollouts": 0,
+  "gradient_steps": 0
+}

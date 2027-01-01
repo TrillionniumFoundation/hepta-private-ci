@@ -1,0 +1,41 @@
+{
+  "schema": "hepta.pfg-independent-static-review.v1",
+  "reviewer": "hia_wsp_runtime",
+  "decision": "PASS_WITH_SCOPE",
+  "sources": {
+    "pfg_kernel.py": {
+      "bytes": 5152,
+      "sha256": "179ac9b3858ed63d15d06ac1e619409bcd51666a78f07778d462b7334eec1833"
+    },
+    "qualify_pfg.py": {
+      "bytes": 6993,
+      "sha256": "92c77cf9c8e9eb0f3f0c854fe4c6a31ee803a0a9cf47b29ea535ebc0fe29ab07"
+    },
+    "QUALIFICATION_PROTOCOL.json": {
+      "bytes": 1126,
+      "sha256": "1853d1b0e7cb21549781e33f8085da72525fd0648db76cc9e812e1ad84ad58ac"
+    }
+  },
+  "execution": {
+    "source_module_imports": 0,
+    "qualification_runs": 0,
+    "native": 0,
+    "Actor": 0,
+    "fit": 0
+  },
+  "checks": [
+    "A is d-by-d; mu is d; Q is d-by-k with k<=d; Q.T Q is checked numerically; Cholesky rejects nonpositive metric.",
+    "KKT elimination uses A^-1 mu - A^-1 Q (Q.T A^-1 Q)^-1 Q.T A^-1 mu. This is the correct metric projection, including nondiagonal A.",
+    "KKT residual sign A raw - mu + Q nu and protection Q.T raw are consistent.",
+    "Full protected span and numerically zero direction abstain; malformed/indefinite/nonfinite inputs reject.",
+    "Revised kernel explicitly rejects nonfinite norm, orientation, residual and protected response before normalization. The previous finite-large-raw norm overflow defect is closed in source.",
+    "Three repeated continuation rows have 49 coordinates each. Requested-radius Fraction check expressly does not certify saved-old effective parameter changes.",
+    "Fixed qualification contains 3 KKT proposal cases, 3 abstentions, 5 rejections (including finite norm overflow), and 3 requested-radius cases: total14."
+  ],
+  "scope": [
+    "Static source review only; no numerical or empirical qualification asserted.",
+    "Numerical leakage and KKT residual are diagnostics, not interval or exact orthogonality certificates.",
+    "Finite input is not guaranteed acceptable: overflowing intermediate arithmetic rejects.",
+    "No benchmark reproduction, checkpoint edit, Actor evaluation or ability to bypass fixed-representation alias is established."
+  ]
+}

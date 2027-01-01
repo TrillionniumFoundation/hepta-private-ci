@@ -1,0 +1,77 @@
+{
+  "schema": "hepta.joint-clock.cloud-verification.v1",
+  "scope": "Root independent readback of collected artifacts and exact frozen source identities; no science rerun.",
+  "archives": {
+    "joint_clock_hcsn_results.zip": {
+      "bytes": 25457,
+      "sha256": "eaeb5537227c5a534e1e7649bf813b1613b03c6d5767850a3e64f8b3ae4b3c65",
+      "matches_receipt": true
+    },
+    "bundle_evidence.zip": {
+      "bytes": 19308,
+      "sha256": "1c8174043087ebcaa5010276bc4071372927d57679acf29a0aec83cc01fb60a2",
+      "matches_receipt": true
+    },
+    "bundle_receipt.json": {
+      "bytes": 1636,
+      "sha256": "6f3210fd11d333830a2d16dfb8a5ab5fda368b4f79235a391826fcdd966b206a",
+      "matches_receipt": true
+    }
+  },
+  "sources": {
+    "experiments/multimodal_output_portfolio/joint_clock_hcsn_20261228/model.py": {
+      "bytes": 12253,
+      "sha256": "21b086797fcbd7229de5e52c465a937d077b729655da66314a728b880e7f202f",
+      "archive_matches_canonical": true,
+      "receipt_matches": true
+    },
+    "experiments/multimodal_output_portfolio/joint_clock_hcsn_20261228/qualify.py": {
+      "bytes": 18416,
+      "sha256": "89b4bf6799cb2894ee18ea285b352741e05447143bbd9e3e6a9106612c41c394",
+      "archive_matches_canonical": true,
+      "receipt_matches": true
+    },
+    "tools/hcsn/direct_stem_20261227/upstream/model.py": {
+      "bytes": 12653,
+      "sha256": "ae37b71c544e7159ed83d7cf728e53e60badd4c351184ad3b82fc3fbbe52cb26",
+      "archive_matches_canonical": true,
+      "receipt_matches": true
+    },
+    "tools/hcsn/direct_stem_20261227/upstream/config.py": {
+      "bytes": 4854,
+      "sha256": "82686f883b18754989cf09ed63f972168576a2bf2967073e4793eeb0f4da909e",
+      "archive_matches_canonical": true,
+      "receipt_matches": true
+    }
+  },
+  "qualification": {
+    "bytes": 40036,
+    "sha256": "50645c0f2432a6f49d810057932f6b871a92855594227d96cfd4999172019b3f",
+    "passed": true,
+    "executed_horizons": [
+      1,
+      5,
+      64
+    ],
+    "directions_per_risk": [
+      29,
+      29,
+      29
+    ]
+  },
+  "source_scope": {
+    "new_scientific_sources": 2,
+    "pinned_upstream_dependencies": 2
+  },
+  "public_execution_receipt": {
+    "path": "research/ndu_portfolio_audit_20261228/JOINT_CLOCK_PUBLIC_EXECUTION_RECEIPT.json",
+    "bytes": 4002,
+    "sha256": "0cbe40f6f7914cfe7e7a5d8a9babb4331926c997b624d396d81bbaaea2f2b59d"
+  },
+  "preserved_stderr": {
+    "bytes": 464,
+    "sha256": "093cc35a1cf61ca2c45d20d6852c07a19058f1e1911938e72e18382b2f8ff854",
+    "contains_scalar_conversion_user_warning": true,
+    "scope": "Diagnostic scalar conversion in calibration assertion; not loss construction. Original qualified source retained."
+  }
+}

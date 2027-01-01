@@ -1,0 +1,79 @@
+{
+  "schema": "fixed-law-probability-qualification.root-source-review.v2",
+  "status": "SOURCE_ACCEPTED_READY_FOR_RUNTIME_BINDING",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "packet_blob": "973e8976932657d07e6c25d16999e67f7906b37c",
+  "source_freeze_blob": "00ca72a02c44dc70587a0213929178adb7477048",
+  "source_freeze_sha256": "172ddea5dac84d003e625ae3962fff62e0804297b3b3ba2f32e6bcb21931aee0",
+  "original_core_acceptance_blob": "a101856865f347ba0f023107aa0fcc7d6a2d5590",
+  "original50_packet_blob": "3f5e925cbf3331b0dcbf4377e32848468c2eb739",
+  "reviewed_scope": {
+    "new_runtime_python_files_full_read": 15,
+    "reused_io_full_read": true,
+    "protocol_capacity_full_read": true,
+    "original50_utf8_size_sha256_exact": 50,
+    "original50_python_ast_parses": 28,
+    "original_parent23_byte_identical": 23,
+    "current54_git_full_text_readbacks": 54,
+    "unchanged_payloads_from_v1": 45,
+    "v2_changed_runtime_source_only": "science_repo/fixed_law_probability_qualification_v1/q_candidate.py",
+    "v2_python_ast_parses": 1,
+    "current_freeze50_payload_identity_links_exact": true,
+    "v1_history_packet_full_text_exact": true,
+    "v2_eight_other_small_or_changed_objects_sha256_exact": true
+  },
+  "r1": {
+    "finding": "A checker or output failure after an expected candidate rejection could lose the local secondary exception details after RETURNED was sealed.",
+    "fixed_by_blob": "0bbff3340f45b89cbd9a3e1f950311fe6c916e02",
+    "fix": "Preserve one bounded local Failure snapshot into state.candidate_observation_failure, including unavailable status if capture fails. Existing final journal and failure records retain the state; original exception identity and traceback remain primary.",
+    "prefix_suffix_outside_handler_unchanged": true,
+    "delta_patch_blob": "047547ec5967b9dc19eb6ccd4bf56975a5fb1920",
+    "normal_case_files_and_numerics_unchanged": true
+  },
+  "checks": [
+    "Invalid typed input capture avoids Problem.record and retains original scalar types and float bits.",
+    "Twenty original calls share one science deadline, with only the original preexpired case using zero.",
+    "All candidate originals are retained and sealed before loading the independent Decimal reference.",
+    "Same-point signed support cuts are independently rebuilt from interval endpoints and feasible weights.",
+    "Per-face and complete-catalog bounds include unvisited faces; selected lower and policy belong to the same saved point.",
+    "Decimal diagnostics do not import or call candidate arithmetic and preserve the exact original reference parameters.",
+    "Post-reference candidate library counts must remain unchanged.",
+    "Full first failure, bounded secondary observations, final flush and disarm deadlines remain visible.",
+    "Per-process address-space and file limits do not establish an aggregate process-tree memory guarantee.",
+    "The old belief28 inventory and manifest limits are not invoked by the new Store."
+  ],
+  "frozen_scope": {
+    "cases": 20,
+    "optimize_calls": 17,
+    "evaluate_at_calls": 3,
+    "positive_returns": 10,
+    "expected_refusals": 10,
+    "max_completed_points": 20,
+    "max_mathematical_backups": 22,
+    "max_reference_calls": 25,
+    "max_reference_roots": 27,
+    "max_reference_h_evaluations": 7560,
+    "science_seconds": 240,
+    "cleanup_absolute_seconds": 270,
+    "outer_seconds": 300,
+    "cpu": 1,
+    "address_space_bytes": 536870912,
+    "total_science_bytes": 8388608,
+    "json_writer_bytes": 2097152,
+    "file_count_cap": 192
+  },
+  "limitations": [
+    "No candidate, fixture, reference or model was executed by this source review.",
+    "Source acceptance does not bind an actual interpreter, host, output root or execution authorization.",
+    "No test of arbitrary external corruption or all late-error paths was added; capacity refusals and diagnostic recording failure remain explicit.",
+    "Natural calibration, online planning cost and complete neural-policy optimality remain unestablished."
+  ],
+  "actuals": {
+    "candidate_imports": 0,
+    "fixture_calls": 0,
+    "candidate_calls": 0,
+    "reference_calls": 0,
+    "model_calls": 0,
+    "provider_calls": 0
+  }
+}

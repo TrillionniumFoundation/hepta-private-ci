@@ -1,0 +1,88 @@
+{
+  "assumptions": [
+    "IEEE binary32 RNE full precision factors and products",
+    "gradual underflow",
+    "finite operands and no overflow",
+    "rank one or two dot products as pinned",
+    "binary16 base widened exactly to binary32"
+  ],
+  "cpu_seconds": 0.289872164,
+  "does_not_establish": [
+    "ROCm kernel instruction identity",
+    "two-linear FP32 activation behavior",
+    "FP64 reduction implementation identity",
+    "future quality or candidate admission"
+  ],
+  "global_relative_norm_upper": {
+    "denominator": "2678195486886737972178052791592317",
+    "display": 0.00033134423087861453,
+    "numerator": "887404623745062707093594148422"
+  },
+  "gradient_steps": 0,
+  "input_sha256": "b3fc2c56db0f6e83189049b4ef26a759afd5d7dc8f21c0a17d6465b6264cdbae",
+  "layers": [
+    {
+      "child_error_norm_upper": {
+        "denominator": "5192296858534827628530496329220096",
+        "display": 8.560579505734068e-08,
+        "numerator": "444490700748606317591236867"
+      },
+      "exact_relative_norm_upper": {
+        "denominator": "101657621626488224429282122901342029",
+        "display": 0.00030845823810618246,
+        "numerator": "31357130856971507138846548315231"
+      },
+      "module": "scorer.1",
+      "parent_error_norm_upper": {
+        "denominator": "2596148429267413814265248164610048",
+        "display": 8.513442776114702e-08,
+        "numerator": "221021610908681936988240999"
+      },
+      "pass_under_arithmetic_assumptions": true
+    },
+    {
+      "child_error_norm_upper": {
+        "denominator": "2596148429267413814265248164610048",
+        "display": 2.489593708772055e-08,
+        "numerator": "64633547965426058777621095"
+      },
+      "exact_relative_norm_upper": {
+        "denominator": "2162267390416306587081519070397653",
+        "display": 0.004688503887757571,
+        "numerator": "10137799066338270578298540477039"
+      },
+      "module": "scorer.3",
+      "parent_error_norm_upper": {
+        "denominator": "81129638414606681695789005144064",
+        "display": 2.4831058812841878e-08,
+        "numerator": "2014534822937694287381473"
+      },
+      "pass_under_arithmetic_assumptions": true
+    },
+    {
+      "child_error_norm_upper": {
+        "denominator": "5192296858534827628530496329220096",
+        "display": 2.5597979474287157e-08,
+        "numerator": "132912308409180212123059393"
+      },
+      "exact_relative_norm_upper": {
+        "denominator": "1432799417844483311986196317669522",
+        "display": 0.0016628224325708004,
+        "numerator": "2382491013366190486706196338463"
+      },
+      "module": "act_head.2",
+      "parent_error_norm_upper": {
+        "denominator": "1",
+        "display": 0.0,
+        "numerator": "0"
+      },
+      "pass_under_arithmetic_assumptions": true
+    }
+  ],
+  "model_forwards": 0,
+  "parameter_writes": 0,
+  "pass_under_arithmetic_assumptions": true,
+  "schema": "hepta.wsp.pocket4.fp32_effective_norm_bound.v1",
+  "source_sha256": "943f8450c4fadc294030a1767d037e9606971b371b0fa970e59b179c870d7ee4",
+  "wall_seconds": 0.29548078100197017
+}

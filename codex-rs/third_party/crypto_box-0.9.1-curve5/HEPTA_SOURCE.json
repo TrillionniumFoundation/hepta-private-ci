@@ -1,0 +1,44 @@
+{
+  "package": "crypto_box",
+  "version": "0.9.1",
+  "upstream_url": "https://static.crates.io/crates/crypto_box/crypto_box-0.9.1.crate",
+  "upstream_archive_sha256": "16182b4f39a82ec8a6851155cc4c0cda3065bb1db33651726a29e1951de0f009",
+  "upstream_license": "Apache-2.0 OR MIT",
+  "published_at": "2023-08-17T21:19:48.982052Z",
+  "local_changes": [
+    "Cargo.toml and Cargo.toml.orig: curve25519-dalek = 5.1.0; inherited minimum Rust version 1.85.",
+    "Repository rustfmt normalization only; published Rust implementation and RNG interfaces are unchanged.",
+    "HEPTA provenance and maintenance documentation; trailing whitespace normalization in upstream x25519 LICENSE and CHANGELOG, with wording unchanged."
+  ],
+  "verification": {
+    "rustfmt_version": "rustfmt 1.9.0-stable (ac68faa20c 2026-05-25)",
+    "rust_files": [
+      {
+        "path": "src/lib.rs",
+        "upstream_sha256": "0b588025aadd6da948a4734dac68d0589b743cc17ec5ef7eb705f3a17a927586",
+        "vendored_sha256": "5bdcb6db2f93ca4856b9007eff884fad012e7bf530dd3f0fa491c6ce431356c9",
+        "unchanged_or_exact_rustfmt": true
+      },
+      {
+        "path": "src/public_key.rs",
+        "upstream_sha256": "2d96928577caa420fcb23a8429572d19f9c2739f5569a60f4810792ac96c3118",
+        "vendored_sha256": "08cd815223753ef6d364c55dbd2504170142b3a112bf808813497adffc20ae44",
+        "unchanged_or_exact_rustfmt": true
+      },
+      {
+        "path": "src/secret_key.rs",
+        "upstream_sha256": "cec5588ca73be86d52d11c3d036e6d2a0bedcc6dc85ddbbb62b7ba5dc3e33098",
+        "vendored_sha256": "e0031f6610e437ab3a9dd20838ff0835ab0bc69ac9be08814741202ef3112271",
+        "unchanged_or_exact_rustfmt": true
+      },
+      {
+        "path": "tests/lib.rs",
+        "upstream_sha256": "e794523dc8e51445800fee7a81197733783058b946dff475e221496c5f8886f8",
+        "vendored_sha256": "ec9cc5c9890f5b329de961f3f53aeebf86ad16c20f11334d77b94fe5b3e4e7bc",
+        "unchanged_or_exact_rustfmt": true
+      }
+    ],
+    "other_format_only_files_requiring_review": [],
+    "whitespace_only_upstream_files": []
+  }
+}

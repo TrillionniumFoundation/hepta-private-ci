@@ -1,0 +1,72 @@
+{
+  "schema": "hepta.hia-controlled-drift.root-source-acceptance.v1",
+  "status": "SOURCE_MATH_ACCEPTED_TOOLCHAIN_AND_ACTUAL_PENDING",
+  "author": "root",
+  "independent_reviewer": "natural_inputs_decoder",
+  "packet": {
+    "git_blob": "d8021c5c6b84397da97b4a0ab8338dcf5682c356",
+    "bytes": 192540,
+    "sha256": "c212959a686bed213aa1c50d3e1a912fa4d4c34faaa493761b12bf2a9d086c67",
+    "files": 17
+  },
+  "source_core": {
+    "path": "drift_accumulate.core.json",
+    "bytes": 8472,
+    "sha256": "7f9fb4e5ad160ab6e19d65cad8c381bcdd9197c0bb2120748e482a80a7e7a352"
+  },
+  "independent_peer": {
+    "git_blob": "d4e8d300b1e7646b6d33a851d7a34f0e29f74fcb",
+    "bytes": 13401,
+    "sha256": "1ce82a8bf126adea8361b0bf7ce3bc37a82b4f4533398ecc0c6160d3648d44a5",
+    "lines": 330,
+    "manual_passes": 30,
+    "metadata_passes": 56
+  },
+  "accepted_mathematical_scope": [
+    "Five-u64 input return domain exactly matches the stated count, power-of-two denominator, drift and old-ledger bounds under pinned Core semantics.",
+    "Three reached products are below2^50 and the reached sum below2^51, so the selected wrapping operations are exact on the admitted domain.",
+    "Return equals min(N_new*Q, u_old+N_new*a), including unchanged-count rows, zero counts, saturation and maximal endpoints."
+  ],
+  "source_status": {
+    "functions": 1,
+    "blocks": 1,
+    "abi_input_words": 5,
+    "ops": 21,
+    "returns": 1,
+    "opcode_classes": 7,
+    "planned_positive_native": 10,
+    "planned_abort_native": 12,
+    "source_integer_update_only": true
+  },
+  "current_backend_observation": {
+    "profile_sha256": "18cdaa12f5fec3c6068fba5ee203b800fa9b6032a997038638e7c06d2b2f2b76",
+    "catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+    "full_artifact_read_and_hash_match": true,
+    "target": "x86_64-unknown-linux-gnu",
+    "self_hosted": false,
+    "universal_backend_refinement_proved": false,
+    "interpretation": "Current published contract supports the listed Core schema/operations. It does not establish an exact installed producer/checker match to the archived source or successful compilation."
+  },
+  "authorization": {
+    "normal_fast_forward_source_publication": true,
+    "isolated_materialization_and_source_only_preparation": true,
+    "read_only_toolchain_identity_discovery": true,
+    "scientific_or_native_execution_now": false,
+    "automatic_retries": 0
+  },
+  "remaining": [
+    "Bind complete installed producer/checker dependencies and exact solver identity against the reviewed source profile.",
+    "Freeze concrete build/verify/evaluate route, final object/ELF identities, resources, cleanup and complete original retention.",
+    "Observe exactly one SAT and four UNSAT obligations on the actual image; unknown/timeout/unsupported is not acceptance.",
+    "Execute only the fixed10 return and12 SIGABRT cases once under a separately reviewed controlled run; require final exit and full-tree cleanup.",
+    "Whole-row inventory, version/budget management and true drift/sampling premises remain outside this scalar leaf."
+  ],
+  "execution_in_this_acceptance": {
+    "compiler": 0,
+    "verifier": 0,
+    "smt": 0,
+    "native": 0,
+    "provider_allocation": 0,
+    "git_ref_updates": 0
+  }
+}

@@ -1,0 +1,628 @@
+{
+  "schema": "hepta.hcsn.fixed-H.moving-phase.qualification.v1",
+  "status": "passed",
+  "sources_sha256": {
+    "fixed_upper_cost_20261222/fixed_upper.py": "7c8abb00d3866557b075c53c71d35490f0c39e2d1873ba71246d4d9b87749cb3",
+    "fixed_upper_phase_20261222/phase.py": "7d275ca50c91f4e42291e4e054ec260c218c1afb223a1efe756faf95c3e0dc00",
+    "fixed_upper_moving_phase_20261222/moving.py": "c172b95e96346827f44881cec76cf5843fe1cc38fc8da1c8f68525ead60fe095",
+    "fixed_upper_moving_phase_20261222/qualify.py": "99cadd7cfaa1271a21c3932afefc3912ea26861e8ff65685c37bd3fbb3f94e12"
+  },
+  "configuration": {
+    "profile": "hepta.hcsn.fixed-H.moving-boundary-phase.exact-b-rk4.v1",
+    "physics": {
+      "mu": -0.5,
+      "diffusion": 0.03125,
+      "discount": 0.5,
+      "reward": 1.0,
+      "delay": 0.1,
+      "upper": 1.75,
+      "reset": 0.2
+    },
+    "restoring": 1.0,
+    "risk_weight": 6.2594850859985565,
+    "damping": 0.1,
+    "epsilon": 0.1,
+    "gamma": 1.0,
+    "relaxation": 2.0,
+    "dt": 0.1,
+    "substeps": 2,
+    "cost_box": [
+      0.2,
+      0.8
+    ],
+    "boundary_box": [
+      -0.844183015367999,
+      -0.2793896738555802
+    ],
+    "output_order": [
+      "Call",
+      "Risk",
+      "x_minus_actual_b",
+      "actual_b"
+    ]
+  },
+  "previous_failed_attempt": {
+    "job_id": "1a2a116ba20-d253-f52f",
+    "qualifier_sha256": "b8dd462ec8d47754ceb5c7c10d263bf9a783ec7e1ea43db19d51ed5ca698ae51",
+    "archive": "qualify_attempt_1.py.txt",
+    "failure": "raw upper C1 central FD 5.78825e-6 exceeded 5e-6 gate",
+    "correction": "use left/right second-order one-sided checks at C1 joins; retain raw central data",
+    "dynamics_and_parameters_changed": false
+  },
+  "inverse_contract": {
+    "calls_for_one_step_with_all_vjps_and_observation": [
+      0.57
+    ],
+    "expected_count": 1,
+    "constructor_endpoint_inverses": 2,
+    "note": "stage channels use direct actual-boundary fields, never target-cost substitution"
+  },
+  "step_derivative": {
+    "output_order": [
+      "x_plus",
+      "v_plus",
+      "b_plus",
+      "Call",
+      "Risk",
+      "margin",
+      "boundary"
+    ],
+    "input_order": [
+      "old_x",
+      "old_v",
+      "old_b",
+      "u",
+      "K"
+    ],
+    "fd_step": 2e-06,
+    "maximum_scaled_error": 2.4026620386225586e-11,
+    "maximum_actual_vs_target_channel_difference": 0.08503119490821223,
+    "target_cost": 0.57,
+    "stage_actual_cost_range": [
+      0.2999999999999999,
+      0.3442854904769609
+    ]
+  },
+  "shape_derivatives": [
+    {
+      "case": "below",
+      "raw_central_scaled_error": 1.0026285681563365e-11,
+      "scheme": "central difference",
+      "maximum_scaled_error": 1.0026285681563365e-11
+    },
+    {
+      "case": "lower_join",
+      "raw_central_scaled_error": 3.6817970101535007e-07,
+      "scheme": "left and right second-order one-sided probes; raw central retained",
+      "left_scaled_error": 3.326190943873913e-12,
+      "right_scaled_error": 4.1182064475637036e-11,
+      "maximum_scaled_error": 4.1182064475637036e-11
+    },
+    {
+      "case": "interior",
+      "raw_central_scaled_error": 1.0225682131991613e-11,
+      "scheme": "central difference",
+      "maximum_scaled_error": 1.0225682131991613e-11
+    },
+    {
+      "case": "upper_join",
+      "raw_central_scaled_error": 5.788253012694463e-06,
+      "scheme": "left and right second-order one-sided probes; raw central retained",
+      "left_scaled_error": 2.7755575607925194e-10,
+      "right_scaled_error": 1.2406110924500717e-12,
+      "predicted_leading_raw_call_x": 5.7883414321032276e-06,
+      "maximum_scaled_error": 2.7755575607925194e-10
+    },
+    {
+      "case": "above",
+      "raw_central_scaled_error": 1.2406110924500717e-12,
+      "scheme": "central difference",
+      "maximum_scaled_error": 1.2406110924500717e-12
+    }
+  ],
+  "sequence_derivative": {
+    "steps": 12,
+    "coordinates": 27,
+    "fd_step": 2e-06,
+    "maximum_scaled_error": 1.566342045659646e-11
+  },
+  "invariant_box": {
+    "alternating_endpoint_steps": 20,
+    "maximum_closed_boundary_error": 1.1102230246251565e-16
+  },
+  "continuous_hopf": {
+    "fixed_cost": 0.4002873062666252,
+    "fixed_boundary": -0.49999999999999994,
+    "continuous_eigenvalues": [
+      [
+        -2.7755575615628914e-17,
+        0.3
+      ],
+      [
+        -2.7755575615628914e-17,
+        -0.3
+      ],
+      [
+        -2.0,
+        0.0
+      ]
+    ],
+    "planar_cubic": -0.14355510057537624,
+    "extra_eigenvalue": -2.0,
+    "equilibrium_step_residual": 0.0,
+    "discrete_planar_jacobian_error": 7.354669291892172e-17,
+    "discrete_boundary_multiplier": 0.8187307530779818,
+    "scope": "constant held u,K; no instantaneous own-state control feedback"
+  },
+  "refinement": {
+    "macro_duration": 0.8,
+    "levels": [
+      {
+        "substeps": 1,
+        "substep_dt": 0.8,
+        "primal_l2_error": 0.002615423133474975,
+        "gradient_l2_error": 0.028869344536968402,
+        "minimum_stage_margin": 0.18376268668178047
+      },
+      {
+        "substeps": 2,
+        "substep_dt": 0.4,
+        "primal_l2_error": 0.00025475440307102886,
+        "gradient_l2_error": 0.003140143014388921,
+        "minimum_stage_margin": 0.21419899454307956
+      },
+      {
+        "substeps": 4,
+        "substep_dt": 0.2,
+        "primal_l2_error": 1.9037905163923033e-05,
+        "gradient_l2_error": 0.000249854018727185,
+        "minimum_stage_margin": 0.21640074369334739
+      },
+      {
+        "substeps": 8,
+        "substep_dt": 0.1,
+        "primal_l2_error": 1.2665252725940632e-06,
+        "gradient_l2_error": 1.7051581449735354e-05,
+        "minimum_stage_margin": 0.21640074369334739
+      },
+      {
+        "substeps": 16,
+        "substep_dt": 0.05,
+        "primal_l2_error": 8.087653695656381e-08,
+        "gradient_l2_error": 1.099298335616785e-06,
+        "minimum_stage_margin": 0.21640074369334739
+      },
+      {
+        "substeps": 32,
+        "substep_dt": 0.025,
+        "primal_l2_error": 5.0952084719916435e-09,
+        "gradient_l2_error": 6.951415057683528e-08,
+        "minimum_stage_margin": 0.21640074369334739
+      }
+    ],
+    "primal_error_ratios": [
+      10.266449183788046,
+      13.381430408309328,
+      15.031603060655952,
+      15.659983973773175,
+      15.873057481581384
+    ],
+    "gradient_error_ratios": [
+      9.19364003635562,
+      12.567910776002508,
+      14.652835542773822,
+      15.51133199903209,
+      15.81402241838099
+    ],
+    "reference": "DOP853 state plus variational ODE with exact prescribed b(t)",
+    "reference_rtol": 3e-13,
+    "reference_atol": 1e-14,
+    "reference_rhs_evaluations": 1937
+  },
+  "discrete_boundedness": {
+    "linear_matrix": [
+      [
+        -0.1,
+        -1.0
+      ],
+      [
+        0.1,
+        -0.1
+      ]
+    ],
+    "metric": [
+      [
+        0.1,
+        0.0
+      ],
+      [
+        0.0,
+        1.0
+      ]
+    ],
+    "substep": 0.05,
+    "linear_substep_norm": 0.9950124792031101,
+    "stage_force_coefficient_norms": [
+      0.002622088895559966,
+      0.005257153620904891,
+      0.005257451722185485,
+      0.0026352313834736496
+    ],
+    "input_bound": 2.0,
+    "uniform_risk_amplitude_bound": 1.0,
+    "weighted_absorbing_radius": 29.28106288130213,
+    "scope": "bounded inputs and this stable linear RK4 part; not trajectory contraction"
+  },
+  "rejected_calls": [
+    "boundary_outside_box",
+    "target_cost_outside_box",
+    "nonfinite_input",
+    "cross_dt_trace",
+    "cross_relaxation_sequence",
+    "readonly_trace",
+    "wrong_observation_seed",
+    "invalid_substeps"
+  ],
+  "work": {
+    "successful_step_calls": 698,
+    "target_inverses_inside_successful_steps": 698,
+    "successful_step_pullbacks": 68,
+    "real_data_samples": 0,
+    "parameter_updates": 0
+  },
+  "timing": {
+    "wall_seconds": 0.25039879186078906,
+    "cpu_seconds": 0.24792720899999998
+  },
+  "environment": {
+    "utc_finished": "2026-12-23T04:12:20.473765+00:00",
+    "python": "3.14.4",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43"
+  },
+  "interpretation": [
+    "new three-state phase dynamics; no probability law, reset or refractory queue",
+    "K is a target control; channel derivatives use actual K_H(b)",
+    "margin carries phase while an independently controlled boundary alone does not",
+    "C1 contacts, exact b clock and finite-step derivative have distinct numerical contracts",
+    "continuous Hopf inheritance does not identify the exact finite-RK4 threshold",
+    "refinement is numerical consistency on one path, not a global error theorem",
+    "no dataset fitting, multimodal result or training-time comparison"
+  ],
+  "tensor_artifact": {
+    "filename": "QUALIFICATION.npz",
+    "sha256": "b1914905d12621eb18da5f688f295c3c495bbbf1a23daab01a7edb7aa12103d5",
+    "arrays": {
+      "step_analytic_jacobian": {
+        "shape": [
+          7,
+          5
+        ],
+        "dtype": "float64",
+        "sha256": "32a7a659f3e85e8b4c254d270690fc17a807a81aa9b732a8b06a454247ab12fb"
+      },
+      "step_fd_jacobian": {
+        "shape": [
+          7,
+          5
+        ],
+        "dtype": "float64",
+        "sha256": "ad2a268fd540e0e7897b401112bd07517bb21c8e296b8e54eeb3048903f66f62"
+      },
+      "step_stage_boundaries": {
+        "shape": [
+          2,
+          4
+        ],
+        "dtype": "float64",
+        "sha256": "e9b21876daa495e99bdc4eab6cfc8e65beff735eae0fb0d78e8e8973569c0932"
+      },
+      "step_stage_actual_costs": {
+        "shape": [
+          2,
+          4
+        ],
+        "dtype": "float64",
+        "sha256": "61f49949408ae92b2355dd6726403b56b1ee2890b86a41986e69a8de1b8fbf33"
+      },
+      "below_shape_jacobian": {
+        "shape": [
+          2,
+          2
+        ],
+        "dtype": "float64",
+        "sha256": "27c31df497f2afbec803c84bf2168e982c0cfdb8b801777fdaa6e68e3c5f5b02"
+      },
+      "below_shape_fd": {
+        "shape": [
+          2,
+          2
+        ],
+        "dtype": "float64",
+        "sha256": "7b94bcc6e6104eb44801e9d2684cbeff742668dac5901e212c9f21bc78db989e"
+      },
+      "lower_join_shape_left_fd": {
+        "shape": [
+          2,
+          2
+        ],
+        "dtype": "float64",
+        "sha256": "c2669ad0802ef9828b4c8874054049b48427ea7750ec3931715cac237404ca14"
+      },
+      "lower_join_shape_right_fd": {
+        "shape": [
+          2,
+          2
+        ],
+        "dtype": "float64",
+        "sha256": "c3fda70c61a9cce9d9729de17435a66beefbdd27d7133af7e3ca66cc864aff31"
+      },
+      "lower_join_shape_jacobian": {
+        "shape": [
+          2,
+          2
+        ],
+        "dtype": "float64",
+        "sha256": "27c31df497f2afbec803c84bf2168e982c0cfdb8b801777fdaa6e68e3c5f5b02"
+      },
+      "lower_join_shape_fd": {
+        "shape": [
+          2,
+          2
+        ],
+        "dtype": "float64",
+        "sha256": "6c41cf96d00c711310309137627741e91f3b64bbc4b11a1afb1b082642b52ba1"
+      },
+      "interior_shape_jacobian": {
+        "shape": [
+          2,
+          2
+        ],
+        "dtype": "float64",
+        "sha256": "808ea45112430163b48b6a443fe31dad03cc89bca901c7b7633362ae1fedd12d"
+      },
+      "interior_shape_fd": {
+        "shape": [
+          2,
+          2
+        ],
+        "dtype": "float64",
+        "sha256": "a50e159a004ca84d4bf0d4e227dfdc6fbe5e396d3786a42ad0a641989821e346"
+      },
+      "upper_join_shape_left_fd": {
+        "shape": [
+          2,
+          2
+        ],
+        "dtype": "float64",
+        "sha256": "1e673e10b3cd664df450f02f3ea9ac59e33aae60603fb9aaa0c207bd57320ad0"
+      },
+      "upper_join_shape_right_fd": {
+        "shape": [
+          2,
+          2
+        ],
+        "dtype": "float64",
+        "sha256": "0473e1f573aa5ed055f729482fb4dc5ea0f6ba5fb2cd4002353279c236471c92"
+      },
+      "upper_join_shape_jacobian": {
+        "shape": [
+          2,
+          2
+        ],
+        "dtype": "float64",
+        "sha256": "69e741b3bf1f9bd2941f57273f5665ea5bdbea7d02fddd6b5c3986e0a3ceb053"
+      },
+      "upper_join_shape_fd": {
+        "shape": [
+          2,
+          2
+        ],
+        "dtype": "float64",
+        "sha256": "2b0497e208e720bea211118706ff48d7ea58977977bdf645aac81b9d1dea5862"
+      },
+      "above_shape_jacobian": {
+        "shape": [
+          2,
+          2
+        ],
+        "dtype": "float64",
+        "sha256": "69e741b3bf1f9bd2941f57273f5665ea5bdbea7d02fddd6b5c3986e0a3ceb053"
+      },
+      "above_shape_fd": {
+        "shape": [
+          2,
+          2
+        ],
+        "dtype": "float64",
+        "sha256": "0473e1f573aa5ed055f729482fb4dc5ea0f6ba5fb2cd4002353279c236471c92"
+      },
+      "sequence_states": {
+        "shape": [
+          13,
+          3
+        ],
+        "dtype": "float64",
+        "sha256": "037b1a4b0c6068e46c1452b4b894bffd1cf98f32ec4a6a27a7d2d986d03bbc27"
+      },
+      "sequence_controls": {
+        "shape": [
+          12,
+          2
+        ],
+        "dtype": "float64",
+        "sha256": "c8d6ac791456266d98235f46956f86c69dd1963d36c9ce6a8715d07c57d6c727"
+      },
+      "sequence_outputs": {
+        "shape": [
+          12,
+          4
+        ],
+        "dtype": "float64",
+        "sha256": "a8a23df0e7f97318baf3daa606463ada269568ddf8bb1e3018a283f1ecc24fb3"
+      },
+      "sequence_gradient": {
+        "shape": [
+          27
+        ],
+        "dtype": "float64",
+        "sha256": "cecf6ad978b672842f41edf85d445373b8315576d1566cce838f24ee3a57411e"
+      },
+      "sequence_fd": {
+        "shape": [
+          27
+        ],
+        "dtype": "float64",
+        "sha256": "3e66e623479fcb465d29e9c5e14112ee0f434971705ba385cc1783875af07288"
+      },
+      "sequence_stage_boundaries": {
+        "shape": [
+          12,
+          2,
+          4
+        ],
+        "dtype": "float64",
+        "sha256": "ed33410b7787c7ca9b3b73612d0226b83830ab2208524bfbad72dabb43a34a62"
+      },
+      "sequence_stage_actual_costs": {
+        "shape": [
+          12,
+          2,
+          4
+        ],
+        "dtype": "float64",
+        "sha256": "ad4bef83448b0c99043837c9328aeab0b6709623d8bb418d9ed14596c1ed213d"
+      },
+      "invariant_states": {
+        "shape": [
+          21,
+          3
+        ],
+        "dtype": "float64",
+        "sha256": "57e0dd5440f26bf943f7f5c0a58bfc592dfcc9e3f694eb14dcf55fd6cfcd737d"
+      },
+      "continuous_equilibrium_jacobian": {
+        "shape": [
+          3,
+          3
+        ],
+        "dtype": "float64",
+        "sha256": "972e4f20d40c04e8b04213d97a30bc58b7b7efc5a44860fa668cde29695e2f65"
+      },
+      "discrete_equilibrium_jacobian": {
+        "shape": [
+          3,
+          3
+        ],
+        "dtype": "float64",
+        "sha256": "6f4aef965d1da6514f12256dc7af1b2fe7bfefd6a2310f6b3fb90f0731968f1d"
+      },
+      "refine_1_jacobian": {
+        "shape": [
+          7,
+          5
+        ],
+        "dtype": "float64",
+        "sha256": "0f6e57d923fc881a825edb352bd717620eb4e3c721e4befd3a518855aaa3e2ed"
+      },
+      "refine_1_value": {
+        "shape": [
+          7
+        ],
+        "dtype": "float64",
+        "sha256": "347a1ab47eccad3fa396e27ad7329b9405c7c3ab8b70ca8af0f2dac6b9988b59"
+      },
+      "refine_2_jacobian": {
+        "shape": [
+          7,
+          5
+        ],
+        "dtype": "float64",
+        "sha256": "a3abe2113a76e055de5a268b5071543338de6c950549593cd33465236649667c"
+      },
+      "refine_2_value": {
+        "shape": [
+          7
+        ],
+        "dtype": "float64",
+        "sha256": "dfbcc6d208cb9128e8ab011ec432fe07a905c22e52e04e2498d4b4569312ad1d"
+      },
+      "refine_4_jacobian": {
+        "shape": [
+          7,
+          5
+        ],
+        "dtype": "float64",
+        "sha256": "068cf50914901eabd38ae4f5f24028b4c066b944399e72fbc9f19e5eaed1e6bc"
+      },
+      "refine_4_value": {
+        "shape": [
+          7
+        ],
+        "dtype": "float64",
+        "sha256": "93a98f973690963325aa0f34610d183cca39bdf1cd2a8da176bd73465fd5f7f3"
+      },
+      "refine_8_jacobian": {
+        "shape": [
+          7,
+          5
+        ],
+        "dtype": "float64",
+        "sha256": "5d7454605a1d2ef1bc8810e0440868c5916b3d470a4c85d4a4927c69d7252f70"
+      },
+      "refine_8_value": {
+        "shape": [
+          7
+        ],
+        "dtype": "float64",
+        "sha256": "6cfd6bfc7775ae11984e74932d78867ec136297443606a008444b098c89ddca3"
+      },
+      "refine_16_jacobian": {
+        "shape": [
+          7,
+          5
+        ],
+        "dtype": "float64",
+        "sha256": "1626bad97825c74aab07cb68bf3a15b8753c588412806ddc11f8018e3635074c"
+      },
+      "refine_16_value": {
+        "shape": [
+          7
+        ],
+        "dtype": "float64",
+        "sha256": "bd0c28d10b5904d8460879a1fd9885eef93acda6d232da261c9cb9c6af9a58f7"
+      },
+      "refine_32_jacobian": {
+        "shape": [
+          7,
+          5
+        ],
+        "dtype": "float64",
+        "sha256": "e0dd1fb48b2af2e101d3504bdf30db45c7ad1ac370dd3e7be3b2d9079fd37e56"
+      },
+      "refine_32_value": {
+        "shape": [
+          7
+        ],
+        "dtype": "float64",
+        "sha256": "1c4f33d0c68ef5e3582ab06fa461b247fac53466dd724ed339364044d2223047"
+      },
+      "continuous_reference_value": {
+        "shape": [
+          7
+        ],
+        "dtype": "float64",
+        "sha256": "623affb537323669a14142b85cae0c24c40894b27ecbeb04421803856b9b5729"
+      },
+      "continuous_reference_jacobian": {
+        "shape": [
+          7,
+          5
+        ],
+        "dtype": "float64",
+        "sha256": "96403d131cbfa8e641632e668923cce897c97b0a42a07131142f2416214b42e2"
+      }
+    }
+  }
+}

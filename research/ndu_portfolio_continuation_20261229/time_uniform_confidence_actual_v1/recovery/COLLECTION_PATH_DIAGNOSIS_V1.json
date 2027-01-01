@@ -1,0 +1,86 @@
+{
+  "schema": "hepta.anytime8.collection-path-diagnosis.v1",
+  "status": "READ_ONLY_POSTRUN_DIAGNOSIS",
+  "original_execution": {
+    "host": "rog",
+    "job_id": "1a2cb80d80b-13a23-3249",
+    "state": "failed",
+    "exit_code": 1,
+    "terminal_passed": false,
+    "scientific_tests": null
+  },
+  "readonly_recovery": {
+    "host": "rog",
+    "job_id": "1a2cb8a21f2-13a23-3348",
+    "state": "succeeded",
+    "exit_code": 0,
+    "additional_test_compiler_formatter_calls": 0
+  },
+  "exact_existing_tests": {
+    "passed": 8,
+    "failures": 0,
+    "retries": 0,
+    "other_tests_skipped": 136,
+    "nextest_run_uuid": "3c88ccc4-c3d0-499b-90fa-961bc647093b"
+  },
+  "workspace_root": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/time_uniform_confidence_checkout_v3/repo/codex-rs",
+  "frozen_compile_target": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/time_uniform_confidence_target_v1",
+  "frozen_test_argv": [
+    "/home/qian-qi/.cargo/bin/just",
+    "test",
+    "-p",
+    "codex-hepta-bellman-operator",
+    "--lib",
+    "--locked",
+    "--test-threads",
+    "1",
+    "--retries",
+    "0",
+    "--color",
+    "never",
+    "--no-tests",
+    "fail",
+    "-E",
+    "test(/^research_time_uniform_confidence::tests::(frozen_time_uniform_hand_anchors|epoch_constant_then_power_of_two_boundary|small_epochs_and_radius_bit_zero_are_explicit|singleton_and_zero_count_do_not_construct_an_epoch|base_failure_budget_is_separate_from_epoch_factor|invalid_inputs_are_checked_before_degenerate_returns|exact_sample_cap_and_independent_outward_square_test|late_invalid_failure_exponent_is_not_hidden_by_budget_failure)$/)"
+  ],
+  "configuration": {
+    "nextest_git_blob": "b4d157a15341bce7a32d6a1eb7003787d3ede138",
+    "default_junit_path": "junit.xml",
+    "local_inherits": "default",
+    "local_junit_path": "junit.xml",
+    "explicit_store_directory_in_repository_configuration": false,
+    "retries_override_from_test_argv": 0
+  },
+  "collector": {
+    "path": "collector_source/RUN_ONCE.py",
+    "bytes": 9185,
+    "sha256": "589b34cc68e6cf354a94d839cdaa16bc1808fd504872bee29e1f692361c265d1",
+    "assignment_line": 96,
+    "read_line": 97,
+    "incorrect_rule": "target / \"nextest/local/junit.xml\""
+  },
+  "actual_existing_junit": {
+    "path": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/time_uniform_confidence_checkout_v3/repo/codex-rs/target/nextest/local/junit.xml",
+    "bytes": 2047,
+    "sha256": "dd76ba703b65e1b76bbedd15993b916165862b3c31303ba4bd2f928cca6fe1ac"
+  },
+  "rule_evidence": {
+    "official_configuration_url": "https://nexte.st/docs/configuration/reference/",
+    "official_junit_url": "https://www.nexte.st/docs/machine-readable/junit/",
+    "description": "JUnit path is resolved below the profile-specific store directory. The default store is target/nextest below the workspace root; profile local therefore resolves junit.xml below workspace_root/target/nextest/local. Setting the Cargo compilation target directory does not establish this path.",
+    "evidence_scope": "Current official documentation, exact frozen repository configuration, and this original run's existing XML/UUID and child working directory. Attempts to read the cargo-nextest-0.9.137 raw tagged source through the web tool were inaccessible; no tagged implementation readback is claimed."
+  },
+  "source_immutability": {
+    "before_after_current_exact_pins": 137,
+    "source_before_after_sha256": "d32fc4438fe3e3f6df907688ba9cb3362835fd5e622e5c394b86668baa88a270"
+  },
+  "preservation": {
+    "original_terminal_or_result_rewritten": false,
+    "original_reserved_junit_review_bytes": 131072,
+    "original_reserved_junit_review_is_json": false,
+    "failed_host_and_original_error_retained": true,
+    "all_29_original_bytes_preserved": true
+  },
+  "future_collector_fix": "A separately reviewed future collector must bind the actual nextest profile store path or an explicitly configured output path. This recovery does not alter or rerun the original collector.",
+  "scientific_scope": "Eight finite Rust named tests. Source-static planned calls are 23 radius and 4 existing budget-helper calls; no dynamic call counter was measured. No old UNKNOWN test was selected."
+}

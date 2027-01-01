@@ -1,0 +1,164 @@
+{
+  "schema": "hepta.terminal-kernel.root-source-review.v1",
+  "status": "ACCEPTED_SOURCE_FOR_ISOLATED_INTEGRATION_AND_FINITE_RUN_PREPARATION",
+  "packet": "7061d4773a6678cfd6362b4c619abd34a8758342",
+  "metadata_review": "f18ab00c3ca5d0e41fc590bebe2df3c068fa7669",
+  "manual_checks": [
+    {
+      "id": "T01",
+      "passed": true,
+      "conclusion": "The new entry validates the declared complete second kernel and invokes the actual pinned D2 solver exactly once; it accepts no caller-supplied plan."
+    },
+    {
+      "id": "T02",
+      "passed": true,
+      "conclusion": "All result fields are private, getters are immutable, and no Deserialize or external result constructor exists. Cloning an extracted old plan cannot insert it back."
+    },
+    {
+      "id": "T03",
+      "passed": true,
+      "conclusion": "First-stage scope construction calls the accepted binder for every actual root action; its complete task validation precedes bounded second-stage traversal."
+    },
+    {
+      "id": "T04",
+      "passed": true,
+      "conclusion": "The root action and calibration dimensions, n, q1, radius bits, m and q2 are validated before shifts or array contractions. q2=0 is admitted."
+    },
+    {
+      "id": "T05",
+      "passed": true,
+      "conclusion": "Complete binding equality includes the two clocks and positions, model names, cell/encoder/frontier and calibration lineage; identifiers do not authenticate physical meaning."
+    },
+    {
+      "id": "T06",
+      "passed": true,
+      "conclusion": "Every one of the 64 visible slots, 256 label slots and 4096 S slots is visited. Active latent rows normalize by checked subtraction, including zero-occupancy rows."
+    },
+    {
+      "id": "T07",
+      "passed": true,
+      "conclusion": "All inactive visible/latent/terminal positions require zero or None, and labels match the exact complete task terminal value."
+    },
+    {
+      "id": "T08",
+      "passed": true,
+      "conclusion": "W and M are computed from the same B and T supplied to the binder; A uses every active next-latent k, preserving the supplied joint model."
+    },
+    {
+      "id": "T09",
+      "passed": true,
+      "conclusion": "For M>0, A_z*C = C_z*Q2*M is necessary and sufficient for equality of the two positive-denominator terminal laws; the comparison requires no probability division."
+    },
+    {
+      "id": "T10",
+      "passed": true,
+      "conclusion": "W,M<=2^40 and A,Q2*M<=2^60; C<=10^9<2^30 gives strict cross products below2^90. Checked u64 sums/products and u128 cross products cover the full admitted domain."
+    },
+    {
+      "id": "T11",
+      "passed": true,
+      "conclusion": "Zero M implies zero W and A by nonnegativity. Zero histories retain complete validation and are counted separately without claiming a defined conditional posterior."
+    },
+    {
+      "id": "T12",
+      "passed": true,
+      "conclusion": "Conditional probabilities such as1/3 and2/3 are accepted when the exact integer equality holds; the first-stage dyadic constraint is not incorrectly imposed on the posterior denominator."
+    },
+    {
+      "id": "T13",
+      "passed": true,
+      "conclusion": "The old actor continues to index only visible action/history. No hidden-state actor input or replacement numerical solver is introduced."
+    },
+    {
+      "id": "T14",
+      "passed": true,
+      "conclusion": "The raw identity includes the complete S and labels, while the combined identity also binds the actual task/calibration result and canonical scopes. Equal terminal margins do not collapse different hidden joint arrays."
+    },
+    {
+      "id": "T15",
+      "passed": true,
+      "conclusion": "A shared WorkControl alone is not treated as cumulative: every public binder and D2 call is reserved before entry under the unchanged absolute deadline and cancellation handle."
+    },
+    {
+      "id": "T16",
+      "passed": true,
+      "conclusion": "Local checkpoints sum to6983; four378-unit binder reservations plus the pinned2004527 controller reservation give2013022. Returned internal controller operations are diagnostic, not added twice."
+    },
+    {
+      "id": "T17",
+      "passed": true,
+      "conclusion": "A failed pre-reservation starts no child; reservations are not refunded, and failure returns diagnostics without a partial successful plan."
+    },
+    {
+      "id": "T18",
+      "passed": true,
+      "conclusion": "The complete patch reconstructs exactly five new Rust modules plus the11-line lib append; it does not overwrite the existing D2 or occupancy implementations."
+    },
+    {
+      "id": "T19",
+      "passed": true,
+      "conclusion": "Fourteen named tests plan26 wrapper calls,9 D2 starts and8 D2 successes. Their exact-label, zero-history, non-dyadic, width, full1024-policy shape and work-failure coverage is source-only until execution."
+    },
+    {
+      "id": "T20",
+      "passed": true,
+      "conclusion": "The wrapper carries the original plan's DENY_ALL, physical_calibration_verified=None and full_host_cost=None semantics. Natural calibration, actual latent semantics, encoder sufficiency and complete real costs remain external obligations."
+    }
+  ],
+  "metadata_checks": 117,
+  "fresh_complete_blob_readbacks": [
+    {
+      "path": "INTEGRATION_CONTRACT_V1.json",
+      "git_blob": "3fc5cfc3fd2edd2c413348df028f9715ce124df8",
+      "exact": true
+    },
+    {
+      "path": "METHOD_AND_INTEGER_CONTRACT_V1_ZH.md",
+      "git_blob": "9b0694213f1212a68dc31edf6dce3da0442585d2",
+      "exact": true
+    },
+    {
+      "path": "overlay/codex-rs/hepta-bellman-operator/src/research_terminal_kernel_check.rs",
+      "git_blob": "20a42c97f323279fad5b7b5de96b2b5867f5730a",
+      "exact": true
+    },
+    {
+      "path": "overlay/codex-rs/hepta-bellman-operator/src/research_terminal_kernel_driver.rs",
+      "git_blob": "3aeeb67decdab681837c1744692891d75cab4c74",
+      "exact": true
+    },
+    {
+      "path": "overlay/codex-rs/hepta-bellman-operator/src/research_terminal_kernel_test_fixtures.rs",
+      "git_blob": "e8eac448bead1f03a541e411ec98dacf225350a6",
+      "exact": true
+    },
+    {
+      "path": "overlay/codex-rs/hepta-bellman-operator/src/research_terminal_kernel_tests.rs",
+      "git_blob": "e1fac565475205007e72811c909172ae2b24506a",
+      "exact": true
+    },
+    {
+      "path": "overlay/codex-rs/hepta-bellman-operator/src/research_terminal_kernel.rs",
+      "git_blob": "e20f80ea43dc7ecac2609d50be69382ae353888b",
+      "exact": true
+    },
+    {
+      "path": "QUALIFICATION_PLAN_V1_ZH.md",
+      "git_blob": "48e2953a4d75aff6d5b457209dda77786dc075cb",
+      "exact": true
+    }
+  ],
+  "mandatory_findings": [],
+  "public_interface": "solve_research_terminal_kernel_history_controlled_v1",
+  "allowed": [
+    "Non-destructive publication of the immutable source packet and reviews",
+    "Isolated additive integration after the accepted occupancy and D2 sources, preserving concurrent lib exports",
+    "Repository-required formatting and preparation of a concrete bounded14-test qualification run"
+  ],
+  "requires_for_actual_result": "Retain formatted identities, exact dependency pins, finite command and resource/retention accounting before execution; actual test output must be reviewed independently.",
+  "new_scientific_runs": 0,
+  "new_AST_or_compiler_runs": 0,
+  "natural_calibration": null,
+  "physical_full_cost": null,
+  "capability_gate": "DENY_ALL"
+}

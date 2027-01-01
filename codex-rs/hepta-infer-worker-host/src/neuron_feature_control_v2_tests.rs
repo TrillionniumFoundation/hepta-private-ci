@@ -1,0 +1,355 @@
+use super::super::NeuronMicrobatchPlanV1;
+use super::super::NeuronSnapshotIdentityV1;
+use super::*;
+use codex_hepta_contracts::FinalUseAuthority;
+use codex_hepta_contracts::FinalUseBinding;
+use codex_hepta_contracts::FinalUseError;
+use codex_hepta_contracts::FinalUseGrant;
+use codex_hepta_contracts::FinalUseRevocations;
+use codex_hepta_infer_core::durable_control::Assignment;
+use codex_hepta_infer_core::durable_control::InferenceRequest;
+use codex_hepta_infer_core::durable_control::Reservation;
+use codex_hepta_neuron::NeuronMetricsGroupCommitWriterV1;
+use codex_hepta_types::Digest32;
+use codex_hepta_types::Generation;
+use codex_hepta_types::StableId;
+use ed25519_dalek::Signer;
+use ed25519_dalek::SigningKey;
+use std::collections::BTreeSet;
+use std::fs;
+use std::fs::OpenOptions;
+use std::sync::Arc;
+
+const Q: i64 = 1 << 24;
+const WEIGHTS: [i64; 4] = [Q, Q / 2, -Q / 4, Q];
+
+fn id(name: &str) -> StableId {
+    StableId::new(name).expect("id")
+}
+fn d(name: &str) -> Digest32 {
+    Digest32::of_bytes(name.as_bytes())
+}
+fn generation() -> Generation {
+    Generation::new(/*value*/ 1).expect("generation")
+}
+
+fn runtime() -> NeuronModelRuntimeTupleV1 {
+    NeuronModelRuntimeTupleV1 {
+        model_id: id("matrix"),
+        model_manifest_digest: d("matrix-manifest"),
+        weights_digest: Digest32::of_bytes(
+            &WEIGHTS
+                .iter()
+                .flat_map(|x| x.to_be_bytes())
+                .collect::<Vec<_>>(),
+        ),
+        tokenizer_digest: d("tokenizer"),
+        preprocessor_digest: d("preprocessor"),
+        quantization_digest: d("q24"),
+        runtime_digest: d("matrix-runtime"),
+        device_digest: d("cpu"),
+    }
+}
+
+struct Fixture {
+    root: tempfile::TempDir,
+    key: SigningKey,
+    now: u64,
+    plan: NeuronFeaturePlanV2,
+}
+
+impl Fixture {
+    fn new() -> Self {
+        let now = system_unix_ms().expect("clock");
+        let snapshot = Arc::new(
+            NeuronFrozenFeatureV1::freeze(
+                NeuronSnapshotIdentityV1 {
+                    subject_id: id("subject"),
+                    scope_digest: d("scope"),
+                    ndu_snapshot_digest: d("ndu"),
+                    generation: generation(),
+                    authority_epoch: 1,
+                    encoder_digest: d("encoder"),
+                    tokenizer_digest: d("tokenizer"),
+                    normalizer_digest: d("normalizer"),
+                    source_digest: d("source"),
+                },
+                vec![Q, -Q / 2],
+            )
+            .expect("snapshot"),
+        );
+        let request = NeuronFeatureRequestV1 {
+            request_id: id("request"),
+            generation: generation(),
+            model_id: id("matrix"),
+            encoder_digest: d("encoder"),
+            head_digest: d("head"),
+            weights_digest: runtime().weights_digest,
+            input_digest: d("input"),
+            feature_vector_q24: vec![Q, -Q / 2],
+            expected_output_width: 2,
+        };
+        Self {
+            root: tempfile::tempdir().expect("root"),
+            key: SigningKey::from_bytes(&[23; 32]),
+            now,
+            plan: NeuronFeaturePlanV2::freeze(
+                id("worker"),
+                snapshot,
+                now + 60_000,
+                id("reservation"),
+                request,
+                runtime(),
+            )
+            .expect("plan"),
+        }
+    }
+
+    fn control(&self) -> DurableInferenceControl {
+        DurableInferenceControl::open(self.root.path().join("control"), /*capacity*/ 8)
+            .expect("control")
+    }
+
+    fn authority(&self) -> FinalUseAuthority {
+        FinalUseAuthority::open_state_dir(
+            &self.root.path().join("authority"),
+            "test.issuer".into(),
+            self.key.verifying_key().to_bytes(),
+            FinalUseRevocations {
+                authority_epoch: 1,
+                revision: 1,
+                revoked_grant_ids: BTreeSet::new(),
+            },
+        )
+        .expect("fixture verifier")
+    }
+
+    fn worker(&self, authority: &FinalUseAuthority) -> NeuronMicrobatchWorkerV1 {
+        let file = OpenOptions::new()
+            .read(true)
+            .write(true)
+            .create(true)
+            .truncate(false)
+            .open(self.root.path().join("metrics"))
+            .expect("metrics file");
+        NeuronMicrobatchWorkerV1::new_authorized(
+            id("worker"),
+            generation(),
+            d("scope"),
+            NeuronMetricsGroupCommitWriterV1::open(file, d("scope"), generation())
+                .expect("metrics"),
+            authority.clone(),
+        )
+        .expect("worker")
+    }
+
+    fn assign(&self, control: &mut DurableInferenceControl) {
+        let submitted = control
+            .submit(
+                self.now,
+                InferenceRequest {
+                    request_id: "request".into(),
+                    principal_id: "subject".into(),
+                    model_digest: self.plan.runtime().model_manifest_digest.to_string(),
+                    payload_digest: neuron_feature_request_digest_v1(self.plan.request())
+                        .expect("digest")
+                        .to_string(),
+                    maximum_tokens: 1,
+                    deadline_ms: self.now + 60_000,
+                    semantic_digest: self.plan.digest().to_string(),
+                },
+            )
+            .expect("submit");
+        let reserved = control
+            .reserve(
+                self.now,
+                "request",
+                submitted.revision,
+                Reservation {
+                    reservation_id: "reservation".into(),
+                    quota_units: 1,
+                    maximum_tokens: 1,
+                    authority_epoch: 1,
+                    valid_until_ms: self.now + 60_000,
+                },
+            )
+            .expect("reserve");
+        control
+            .assign(
+                "request",
+                reserved.revision,
+                Assignment {
+                    worker_id: "worker".into(),
+                    worker_generation: 1,
+                    assignment_digest: d("assignment").to_string(),
+                },
+            )
+            .expect("assign");
+    }
+
+    fn signed(&self, binding: FinalUseBinding) -> SignedFinalUseGrant {
+        let grant = FinalUseGrant {
+            schema_version: 1,
+            signer_id: "test.issuer".into(),
+            authority_epoch: 1,
+            grant_id: "test.grant".into(),
+            nonce: [29; 32],
+            binding,
+            not_before_unix_ms: self.now.saturating_sub(1000),
+            expires_at_unix_ms: self.now + 30_000,
+        };
+        SignedFinalUseGrant {
+            signature: self
+                .key
+                .sign(&grant.signing_bytes().expect("bytes"))
+                .to_bytes()
+                .to_vec(),
+            grant,
+        }
+    }
+
+    fn run<B: NeuronFeatureBackendV2>(
+        &self,
+        control: &mut DurableInferenceControl,
+        worker: &mut NeuronMicrobatchWorkerV1,
+        backend: &mut B,
+        signed: &SignedFinalUseGrant,
+    ) -> Result<NeuronFeatureReceiptV1, NeuronFeatureControlErrorV2> {
+        worker.run_authorized_feature_v2(
+            NeuronFeatureDispatchV2 {
+                control,
+                plan: &self.plan,
+                signed,
+            },
+            backend,
+            NeuronHostResourceSampleV1::default(),
+        )
+    }
+}
+
+#[derive(Default)]
+enum Fault {
+    #[default]
+    None,
+    Runtime,
+    Numeric,
+    MetricsTail(std::path::PathBuf),
+    #[cfg(unix)]
+    ReceiptPermission(std::path::PathBuf),
+}
+
+#[derive(Default)]
+struct MatrixBackend {
+    calls: u64,
+    fault: Fault,
+}
+
+impl NeuronFeatureBackendV2 for MatrixBackend {
+    fn execute_feature(
+        &mut self,
+        request: &NeuronFeatureRequestV1,
+        _selected: &NeuronModelRuntimeTupleV1,
+    ) -> Result<NeuronFeatureObservedV2, NeuronMicrobatchErrorV1> {
+        self.calls += 1;
+        let began = std::time::Instant::now();
+        let mut drive = WEIGHTS
+            .chunks_exact(2)
+            .map(|row| {
+                row.iter()
+                    .zip(&request.feature_vector_q24)
+                    .map(|(w, x)| i128::from(*w) * i128::from(*x))
+                    .sum::<i128>()
+                    / i128::from(Q)
+            })
+            .map(|value| i64::try_from(value).expect("bounded matrix"))
+            .collect::<Vec<_>>();
+        let mut actual_runtime = runtime();
+        match &self.fault {
+            Fault::None => (),
+            Fault::Runtime => actual_runtime.device_digest = d("different-device"),
+            Fault::Numeric => drive[0] = i64::MAX,
+            Fault::MetricsTail(path) => {
+                use std::io::Write;
+                let mut file = OpenOptions::new()
+                    .append(true)
+                    .open(path)
+                    .expect("fixture metrics");
+                file.write_all(&[0]).expect("partial trailing frame");
+                file.sync_all().expect("sync fixture tail");
+            }
+            #[cfg(unix)]
+            Fault::ReceiptPermission(path) => {
+                use std::os::unix::fs::PermissionsExt;
+                fs::set_permissions(path, fs::Permissions::from_mode(0o644))
+                    .expect("change fixture permission");
+            }
+        }
+        Ok(NeuronFeatureObservedV2 {
+            runtime: actual_runtime,
+            observation: NeuronFeatureObservationV1 {
+                encoder_digest: d("encoder"),
+                head_digest: d("head"),
+                drive_q24: drive,
+                prediction_q24: vec![0; 2],
+                observed_memory_bytes: 32,
+                transient_allocation_bytes: 32,
+                queue_age_micros: 0,
+                latency_micros: u64::try_from(began.elapsed().as_micros()).expect("elapsed"),
+                status: NeuronFeatureTerminalStatusV1::Succeeded,
+            },
+        })
+    }
+}
+
+#[test]
+fn signed_matrix_fixture_recovers_from_both_journals_without_execution_or_budget_release() {
+    let fixture = Fixture::new();
+    let authority = fixture.authority();
+    let mut control = fixture.control();
+    fixture.assign(&mut control);
+    let original = control.get("request").cloned();
+    let mut worker = fixture.worker(&authority);
+    let signed = fixture.signed(fixture.plan.final_use_binding());
+    let mut backend = MatrixBackend::default();
+    let receipt = fixture
+        .run(&mut control, &mut worker, &mut backend, &signed)
+        .expect("authorized result");
+    assert_eq!(receipt.drive_q24, vec![3 * Q / 4, -3 * Q / 4]);
+    assert_eq!(backend.calls, 1);
+    assert_eq!(worker.metrics.recorded_sequence(), 2);
+    assert_eq!(control.get("request").cloned(), original);
+    assert!(!receipt.authority.grants_any());
+    let bytes = fs::read(fixture.root.path().join("control")).expect("bytes");
+    drop(worker);
+    drop(control);
+    drop(authority);
+    let authority = fixture.authority();
+    let mut worker = fixture.worker(&authority);
+    let mut control = fixture.control();
+    assert_eq!(
+        recover_neuron_feature_v2(&control, &worker, &fixture.plan).expect("readback"),
+        Some(receipt)
+    );
+    let mut after = MatrixBackend::default();
+    assert_eq!(
+        fixture.run(&mut control, &mut worker, &mut after, &signed),
+        Err(NeuronFeatureControlErrorV2::ReconcileOnly)
+    );
+    assert_eq!(after.calls, 0);
+    assert_eq!(
+        authority
+            .claim(&signed, &fixture.plan.final_use_binding())
+            .unwrap_err(),
+        FinalUseError::AlreadyClaimed
+    );
+    assert_eq!(
+        fs::read(fixture.root.path().join("control")).expect("bytes"),
+        bytes
+    );
+}
+
+#[path = "neuron_feature_control_v2_failure_tests.rs"]
+mod failure;
+
+#[path = "neuron_feature_sequence_integration_tests.rs"]
+mod sequence_integration;

@@ -1,0 +1,531 @@
+{
+  "schema": "hepta-bias3-v4-existing-train-functional-qualification",
+  "completed": true,
+  "world": {
+    "bytes": 250305,
+    "sha256": "47da84d74aa9297f910170787ccc6254ed4f90d53db8cd4612677cafdd9f2bd6"
+  },
+  "model": {
+    "bytes": 161922,
+    "sha256": "5eb60cd9e3199b635e73f720cd9aa96d68ff0f1dec38460e14904f98aaca76e5"
+  },
+  "physical_states": 711,
+  "augmented_states": 780,
+  "fixed_gamma_menu": [
+    "1/1024",
+    "1/256",
+    "1/64",
+    "1/16",
+    "1/4"
+  ],
+  "zero_bytes_identity": true,
+  "zero_receipt": {
+    "mode": "identity_noop",
+    "base": {
+      "bytes": 161922,
+      "sha256": "5eb60cd9e3199b635e73f720cd9aa96d68ff0f1dec38460e14904f98aaca76e5"
+    },
+    "edited": {
+      "bytes": 161922,
+      "sha256": "5eb60cd9e3199b635e73f720cd9aa96d68ff0f1dec38460e14904f98aaca76e5"
+    },
+    "editable_coordinates": 147,
+    "changed_saved_coordinates": 0,
+    "actual_norm_squared": "0",
+    "requested_norm_squared": "0",
+    "radius_squared": "501547100544088579179142412049/1267650600228229401496703205376",
+    "protected_semantics": {
+      "bytes": 380525,
+      "sha256": "ebab031128aff8de2a2f5c61a09c872ea1cf0f3f4b70451b59857557748d4a15"
+    },
+    "protected_network_words": {
+      "bytes": 33416,
+      "sha256": "7b22a174296a16fd75843724be62ad4dea83dcad1e11320713e7b9320090efdd"
+    },
+    "parameter_arithmetic": "componentwise binary64 add for nonzero requests; zero requests preserve words; exact saved-word budget",
+    "evaluation_required": "original Actor on saved checkpoint; residual output shortcut is not the evaluation contract"
+  },
+  "programs": {
+    "bias_g0": {
+      "recipe": {
+        "schema": "hepta-original-bias3-fixed-program-v1",
+        "gamma": "1/1024",
+        "operation": "lower_all_three_continuation_biases"
+      },
+      "checkpoint": {
+        "bytes": 161921,
+        "sha256": "012b2cf494cc664cfbfe98896239ade982ba50c8b643f2ea2191db87f7714a4a"
+      },
+      "edit": {
+        "mode": "existing_parameter_edit",
+        "base": {
+          "bytes": 161922,
+          "sha256": "5eb60cd9e3199b635e73f720cd9aa96d68ff0f1dec38460e14904f98aaca76e5"
+        },
+        "edited": {
+          "bytes": 161921,
+          "sha256": "012b2cf494cc664cfbfe98896239ade982ba50c8b643f2ea2191db87f7714a4a"
+        },
+        "editable_coordinates": 147,
+        "changed_saved_coordinates": 3,
+        "actual_norm_squared": "3/1048576",
+        "requested_norm_squared": "3/1048576",
+        "radius_squared": "501547100544088579179142412049/1267650600228229401496703205376",
+        "protected_semantics": {
+          "bytes": 380525,
+          "sha256": "ebab031128aff8de2a2f5c61a09c872ea1cf0f3f4b70451b59857557748d4a15"
+        },
+        "protected_network_words": {
+          "bytes": 33416,
+          "sha256": "7b22a174296a16fd75843724be62ad4dea83dcad1e11320713e7b9320090efdd"
+        },
+        "parameter_arithmetic": "componentwise binary64 add for nonzero requests; zero requests preserve words; exact saved-word budget",
+        "evaluation_required": "original Actor on saved checkpoint; residual output shortcut is not the evaluation contract",
+        "program": {
+          "schema": "hepta-original-bias3-fixed-program-v1",
+          "gamma": "1/1024",
+          "operation": "lower_all_three_continuation_biases"
+        },
+        "ideal_norm_squared": "3/1048576",
+        "actual_bias_differences": [
+          "-1/1024",
+          "-1/1024",
+          "-1/1024"
+        ],
+        "common_actual_translation": true,
+        "before_bias_words_le": "000000a00f75adbf000000a0454753bf00000000b9e98cbf",
+        "after_bias_words_le": "000000a00ff5adbf000000d0a2a361bf00000000b9e98ebf",
+        "protected_nonbias_network_word_count": 4321,
+        "protected_nonbias_words": {
+          "bytes": 34568,
+          "sha256": "8a30b182930435e9de77704425793988006be26f0c6277766356822893ef763c"
+        },
+        "all_nonbias_fields_unchanged": true,
+        "parameter_fit_calls": 0,
+        "gradient_calls": 0
+      }
+    },
+    "bias_g1": {
+      "recipe": {
+        "schema": "hepta-original-bias3-fixed-program-v1",
+        "gamma": "1/256",
+        "operation": "lower_all_three_continuation_biases"
+      },
+      "checkpoint": {
+        "bytes": 161922,
+        "sha256": "43d18c034f351e8562c76b2d4a66e5db71a5a8767e1b9ad2ebb2846ca41e9c29"
+      },
+      "edit": {
+        "mode": "existing_parameter_edit",
+        "base": {
+          "bytes": 161922,
+          "sha256": "5eb60cd9e3199b635e73f720cd9aa96d68ff0f1dec38460e14904f98aaca76e5"
+        },
+        "edited": {
+          "bytes": 161922,
+          "sha256": "43d18c034f351e8562c76b2d4a66e5db71a5a8767e1b9ad2ebb2846ca41e9c29"
+        },
+        "editable_coordinates": 147,
+        "changed_saved_coordinates": 3,
+        "actual_norm_squared": "3/65536",
+        "requested_norm_squared": "3/65536",
+        "radius_squared": "501547100544088579179142412049/1267650600228229401496703205376",
+        "protected_semantics": {
+          "bytes": 380525,
+          "sha256": "ebab031128aff8de2a2f5c61a09c872ea1cf0f3f4b70451b59857557748d4a15"
+        },
+        "protected_network_words": {
+          "bytes": 33416,
+          "sha256": "7b22a174296a16fd75843724be62ad4dea83dcad1e11320713e7b9320090efdd"
+        },
+        "parameter_arithmetic": "componentwise binary64 add for nonzero requests; zero requests preserve words; exact saved-word budget",
+        "evaluation_required": "original Actor on saved checkpoint; residual output shortcut is not the evaluation contract",
+        "program": {
+          "schema": "hepta-original-bias3-fixed-program-v1",
+          "gamma": "1/256",
+          "operation": "lower_all_three_continuation_biases"
+        },
+        "ideal_norm_squared": "3/65536",
+        "actual_bias_differences": [
+          "-1/256",
+          "-1/256",
+          "-1/256"
+        ],
+        "common_actual_translation": true,
+        "before_bias_words_le": "000000a00f75adbf000000a0454753bf00000000b9e98cbf",
+        "after_bias_words_le": "000000a00f75afbf00000068d1d174bf00000080dc7492bf",
+        "protected_nonbias_network_word_count": 4321,
+        "protected_nonbias_words": {
+          "bytes": 34568,
+          "sha256": "8a30b182930435e9de77704425793988006be26f0c6277766356822893ef763c"
+        },
+        "all_nonbias_fields_unchanged": true,
+        "parameter_fit_calls": 0,
+        "gradient_calls": 0
+      }
+    },
+    "bias_g2": {
+      "recipe": {
+        "schema": "hepta-original-bias3-fixed-program-v1",
+        "gamma": "1/64",
+        "operation": "lower_all_three_continuation_biases"
+      },
+      "checkpoint": {
+        "bytes": 161920,
+        "sha256": "abb37d7adeaef5a802afe1b5e04e45e28d9e8a726417eb3b0cacb90eac8d3be6"
+      },
+      "edit": {
+        "mode": "existing_parameter_edit",
+        "base": {
+          "bytes": 161922,
+          "sha256": "5eb60cd9e3199b635e73f720cd9aa96d68ff0f1dec38460e14904f98aaca76e5"
+        },
+        "edited": {
+          "bytes": 161920,
+          "sha256": "abb37d7adeaef5a802afe1b5e04e45e28d9e8a726417eb3b0cacb90eac8d3be6"
+        },
+        "editable_coordinates": 147,
+        "changed_saved_coordinates": 3,
+        "actual_norm_squared": "3/4096",
+        "requested_norm_squared": "3/4096",
+        "radius_squared": "501547100544088579179142412049/1267650600228229401496703205376",
+        "protected_semantics": {
+          "bytes": 380525,
+          "sha256": "ebab031128aff8de2a2f5c61a09c872ea1cf0f3f4b70451b59857557748d4a15"
+        },
+        "protected_network_words": {
+          "bytes": 33416,
+          "sha256": "7b22a174296a16fd75843724be62ad4dea83dcad1e11320713e7b9320090efdd"
+        },
+        "parameter_arithmetic": "componentwise binary64 add for nonzero requests; zero requests preserve words; exact saved-word budget",
+        "evaluation_required": "original Actor on saved checkpoint; residual output shortcut is not the evaluation contract",
+        "program": {
+          "schema": "hepta-original-bias3-fixed-program-v1",
+          "gamma": "1/64",
+          "operation": "lower_all_three_continuation_biases"
+        },
+        "ideal_norm_squared": "3/4096",
+        "actual_bias_differences": [
+          "-1/64",
+          "-1/64",
+          "-1/64"
+        ],
+        "common_actual_translation": true,
+        "before_bias_words_le": "000000a00f75adbf000000a0454753bf00000000b9e98cbf",
+        "after_bias_words_le": "000000d087bab2bf0000005a743491bf00000080dc749ebf",
+        "protected_nonbias_network_word_count": 4321,
+        "protected_nonbias_words": {
+          "bytes": 34568,
+          "sha256": "8a30b182930435e9de77704425793988006be26f0c6277766356822893ef763c"
+        },
+        "all_nonbias_fields_unchanged": true,
+        "parameter_fit_calls": 0,
+        "gradient_calls": 0
+      }
+    },
+    "bias_g3": {
+      "recipe": {
+        "schema": "hepta-original-bias3-fixed-program-v1",
+        "gamma": "1/16",
+        "operation": "lower_all_three_continuation_biases"
+      },
+      "checkpoint": {
+        "bytes": 161921,
+        "sha256": "1a95930ac00fabe468290206d144f308b26fa09de2809543ca7bfc06f5af1584"
+      },
+      "edit": {
+        "mode": "existing_parameter_edit",
+        "base": {
+          "bytes": 161922,
+          "sha256": "5eb60cd9e3199b635e73f720cd9aa96d68ff0f1dec38460e14904f98aaca76e5"
+        },
+        "edited": {
+          "bytes": 161921,
+          "sha256": "1a95930ac00fabe468290206d144f308b26fa09de2809543ca7bfc06f5af1584"
+        },
+        "editable_coordinates": 147,
+        "changed_saved_coordinates": 3,
+        "actual_norm_squared": "3/256",
+        "requested_norm_squared": "3/256",
+        "radius_squared": "501547100544088579179142412049/1267650600228229401496703205376",
+        "protected_semantics": {
+          "bytes": 380525,
+          "sha256": "ebab031128aff8de2a2f5c61a09c872ea1cf0f3f4b70451b59857557748d4a15"
+        },
+        "protected_network_words": {
+          "bytes": 33416,
+          "sha256": "7b22a174296a16fd75843724be62ad4dea83dcad1e11320713e7b9320090efdd"
+        },
+        "parameter_arithmetic": "componentwise binary64 add for nonzero requests; zero requests preserve words; exact saved-word budget",
+        "evaluation_required": "original Actor on saved checkpoint; residual output shortcut is not the evaluation contract",
+        "program": {
+          "schema": "hepta-original-bias3-fixed-program-v1",
+          "gamma": "1/16",
+          "operation": "lower_all_three_continuation_biases"
+        },
+        "ideal_norm_squared": "3/256",
+        "actual_bias_differences": [
+          "-1/16",
+          "-1/16",
+          "-1/16"
+        ],
+        "common_actual_translation": true,
+        "before_bias_words_le": "000000a00f75adbf000000a0454753bf00000000b9e98cbf",
+        "after_bias_words_le": "000000d087babebf000080161d4db0bf00000020379db3bf",
+        "protected_nonbias_network_word_count": 4321,
+        "protected_nonbias_words": {
+          "bytes": 34568,
+          "sha256": "8a30b182930435e9de77704425793988006be26f0c6277766356822893ef763c"
+        },
+        "all_nonbias_fields_unchanged": true,
+        "parameter_fit_calls": 0,
+        "gradient_calls": 0
+      }
+    },
+    "bias_g4": {
+      "recipe": {
+        "schema": "hepta-original-bias3-fixed-program-v1",
+        "gamma": "1/4",
+        "operation": "lower_all_three_continuation_biases"
+      },
+      "checkpoint": {
+        "bytes": 161925,
+        "sha256": "d32a0be0e951ea2dcbe8c5987519f0dddfac40d9300d364d01e64a4a9481d03b"
+      },
+      "edit": {
+        "mode": "existing_parameter_edit",
+        "base": {
+          "bytes": 161922,
+          "sha256": "5eb60cd9e3199b635e73f720cd9aa96d68ff0f1dec38460e14904f98aaca76e5"
+        },
+        "edited": {
+          "bytes": 161925,
+          "sha256": "d32a0be0e951ea2dcbe8c5987519f0dddfac40d9300d364d01e64a4a9481d03b"
+        },
+        "editable_coordinates": 147,
+        "changed_saved_coordinates": 3,
+        "actual_norm_squared": "3/16",
+        "requested_norm_squared": "3/16",
+        "radius_squared": "501547100544088579179142412049/1267650600228229401496703205376",
+        "protected_semantics": {
+          "bytes": 380525,
+          "sha256": "ebab031128aff8de2a2f5c61a09c872ea1cf0f3f4b70451b59857557748d4a15"
+        },
+        "protected_network_words": {
+          "bytes": 33416,
+          "sha256": "7b22a174296a16fd75843724be62ad4dea83dcad1e11320713e7b9320090efdd"
+        },
+        "parameter_arithmetic": "componentwise binary64 add for nonzero requests; zero requests preserve words; exact saved-word budget",
+        "evaluation_required": "original Actor on saved checkpoint; residual output shortcut is not the evaluation contract",
+        "program": {
+          "schema": "hepta-original-bias3-fixed-program-v1",
+          "gamma": "1/4",
+          "operation": "lower_all_three_continuation_biases"
+        },
+        "ideal_norm_squared": "3/16",
+        "actual_bias_differences": [
+          "-1/4",
+          "-1/4",
+          "-1/4"
+        ],
+        "common_actual_translation": true,
+        "before_bias_words_le": "000000a00f75adbf000000a0454753bf00000000b9e98cbf",
+        "after_bias_words_le": "000000f4a1aed3bf0000a0454713d0bf000000c84de7d0bf",
+        "protected_nonbias_network_word_count": 4321,
+        "protected_nonbias_words": {
+          "bytes": 34568,
+          "sha256": "8a30b182930435e9de77704425793988006be26f0c6277766356822893ef763c"
+        },
+        "all_nonbias_fields_unchanged": true,
+        "parameter_fit_calls": 0,
+        "gradient_calls": 0
+      }
+    }
+  },
+  "qualifications": {
+    "e6": {
+      "checked_physical_states": 711,
+      "prefix_failures": 0,
+      "score_monotonicity_failures": 0,
+      "examples": [],
+      "prefix_qualified": true,
+      "score_monotone_qualified": true,
+      "qualified": true,
+      "scope": "all enumerated physical states in this world only"
+    },
+    "zero_bias3": {
+      "checked_physical_states": 711,
+      "prefix_failures": 0,
+      "score_monotonicity_failures": 0,
+      "examples": [],
+      "prefix_qualified": true,
+      "score_monotone_qualified": true,
+      "qualified": true,
+      "scope": "all enumerated physical states in this world only"
+    },
+    "bias_g0": {
+      "checked_physical_states": 711,
+      "prefix_failures": 0,
+      "score_monotonicity_failures": 0,
+      "examples": [],
+      "prefix_qualified": true,
+      "score_monotone_qualified": true,
+      "qualified": true,
+      "scope": "all enumerated physical states in this world only"
+    },
+    "bias_g1": {
+      "checked_physical_states": 711,
+      "prefix_failures": 0,
+      "score_monotonicity_failures": 0,
+      "examples": [],
+      "prefix_qualified": true,
+      "score_monotone_qualified": true,
+      "qualified": true,
+      "scope": "all enumerated physical states in this world only"
+    },
+    "bias_g2": {
+      "checked_physical_states": 711,
+      "prefix_failures": 0,
+      "score_monotonicity_failures": 0,
+      "examples": [],
+      "prefix_qualified": true,
+      "score_monotone_qualified": true,
+      "qualified": true,
+      "scope": "all enumerated physical states in this world only"
+    },
+    "bias_g3": {
+      "checked_physical_states": 711,
+      "prefix_failures": 0,
+      "score_monotonicity_failures": 0,
+      "examples": [],
+      "prefix_qualified": true,
+      "score_monotone_qualified": true,
+      "qualified": true,
+      "scope": "all enumerated physical states in this world only"
+    },
+    "bias_g4": {
+      "checked_physical_states": 711,
+      "prefix_failures": 0,
+      "score_monotonicity_failures": 0,
+      "examples": [],
+      "prefix_qualified": true,
+      "score_monotone_qualified": true,
+      "qualified": true,
+      "scope": "all enumerated physical states in this world only"
+    }
+  },
+  "all_five_prefix_qualified": true,
+  "numerical_near_tie_fixture": {
+    "dot": [
+      1.0,
+      1.0,
+      0.0
+    ],
+    "before_bias": [
+      0.0,
+      8.326672684688674e-17,
+      -1.0
+    ],
+    "after_bias": [
+      -0.25,
+      -0.24999999999999992,
+      -1.25
+    ],
+    "before_score": [
+      1.0,
+      1.0,
+      -1.0
+    ],
+    "after_score": [
+      0.75,
+      0.7500000000000001,
+      -1.25
+    ],
+    "actual_bias_delta": [
+      "-1/4",
+      "-1/4",
+      "-1/4"
+    ],
+    "all_scores_nonincreasing": true,
+    "first_argmax_changed": true,
+    "meaning": "exactly common saved bias translation can still change the continuation winner after output rounding"
+  },
+  "counts": {
+    "original_actor_bit_qualifications": 3,
+    "original_encoder_forward_rows": 711,
+    "worlds_prepared": 1,
+    "augmented_states": 780,
+    "logical_candidate_world_evaluations": 7,
+    "representation_cache_hits": 4266,
+    "actual_original_predict_calls": 4284,
+    "zero_edit_score_word_checks": 711,
+    "uncached_predict_qualifications": 18,
+    "checkpoint_world_evaluations": 6,
+    "prefix_physical_state_checks": 4266,
+    "identical_checkpoint_action_reuses": 1
+  },
+  "new_world_samples": 0,
+  "parameter_fit_calls": 0,
+  "gradient_calls": 0,
+  "test_records_read": false,
+  "quality_objectives_compared": false,
+  "sources": {
+    "bias_program.py": {
+      "bytes": 2242,
+      "sha256": "d4126e0228d2af901d2e4b2f6d2ca1e679c1327ef397d14b74ef802fac4d380d"
+    },
+    "semantic_actor.py": {
+      "bytes": 4259,
+      "sha256": "8a1fac224554f8da871a01858133d4250b59b9af978bfce358adf8867349e166"
+    },
+    "checkpoint_edit.py": {
+      "bytes": 3786,
+      "sha256": "c619d468b039f6e2717a570d661828729a8a18e0c2f2a9b4464693c9ef699a66"
+    },
+    "context.py": {
+      "bytes": 2649,
+      "sha256": "eff8fc8d4cb983fc91b7d9c4831b5a98f0f6d23e4c1b39538625ed973d2e8d2f"
+    },
+    "worlds.py": {
+      "bytes": 8414,
+      "sha256": "12f219fd3ede5261756eb2fac4ab3b9601362e5000c7bd0ae2aa1425dfc9203d"
+    },
+    "source/joint_deploy.py": {
+      "bytes": 4445,
+      "sha256": "c91ef40c484000e2a2b923425467c03fbbfb4e15a1f54856f6c850f9242c8e26"
+    },
+    "source/joint_law.py": {
+      "bytes": 4396,
+      "sha256": "2e7f19a2534567e31370eea24dec096a309e4db4aa42770efbf544bed84bcf65"
+    },
+    "source/joint_task.py": {
+      "bytes": 12845,
+      "sha256": "51139ba57004f2a5d69381af2f781b3717404318f122d8b6bec8416004efffa5"
+    },
+    "source/legacy_task.py": {
+      "bytes": 12163,
+      "sha256": "d8e88364932bb344e4df811f40163550e9c198b8e34778b5664c72367f4bde06"
+    },
+    "source/planning.py": {
+      "bytes": 12785,
+      "sha256": "2fbd9b00861d3ff932c81b975b60e39dc9d4e9138e160a99222e6fdc6eb0a687"
+    },
+    "source/policy.py": {
+      "bytes": 991,
+      "sha256": "a178d048f0028e543e7552f6fc0745e5a91f81b85106a03d52c853ed13843b2d"
+    },
+    "source/risk_graph.py": {
+      "bytes": 6475,
+      "sha256": "8373b737b47aa2bfd89abfe04c20db7aeb30b8209b9e564a9a124238c7e65c4f"
+    },
+    "source/risk_summary.py": {
+      "bytes": 1916,
+      "sha256": "c638f8b7c1c45922a776eb7f348b7a669755e411e89c715949484ee9c4a9fe11"
+    }
+  },
+  "qualifier_source": {
+    "bytes": 4436,
+    "sha256": "d53ae8859a2a684d60c825087c067d821cc66a54841859d766795b219d6b056a"
+  },
+  "CPU_seconds": 1.949876186
+}

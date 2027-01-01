@@ -1,0 +1,6 @@
+[env]
+# Let bundled SQLite use Linux's supported data-sync primitive without changing
+# FULL/WAL durability. The C compiler expands __linux__ only for Linux targets;
+# other targets keep SQLite's default synchronization paths.
+# Keep this value aligned with MODULE.bazel.
+LIBSQLITE3_FLAGS = { value = "-DHAVE_FDATASYNC=__linux__", force = false }

@@ -1,0 +1,166 @@
+{
+  "schema": "wsp0b80.pocket552.failure-ledger.v1",
+  "scientific_status": "FAILED_RETAINED",
+  "actual_job": {
+    "audit_recorded": true,
+    "job": {
+      "args": [
+        "/tmp/wsp0b80-pocket-tail-552-v1/replay_tail.py",
+        "--root",
+        "/tmp/wsp0b80-pocket-tail-552-v1",
+        "--inputs",
+        "/tmp/wsp0b80-pocket-tail-552-v1/preparation/INPUT_MANIFEST.json",
+        "--inputs-sha",
+        "11558a6c29e0429c913842f45540055f6027aa50508cc4d4cce8f5acbbcf8a21",
+        "--protocol",
+        "/tmp/wsp0b80-pocket-tail-552-v1/PROTOCOL_FROZEN.json",
+        "--protocol-sha",
+        "77d25f501245727036b208cebafa5ab864ebdee3da2a1d98c219d892fce19bd4",
+        "--source-sha",
+        "c9fb10f9a342a180db7eec44ed33903fcda10dc9fbc47aec2cfa1b1c4727c395",
+        "--out",
+        "/tmp/wsp0b80-pocket-tail-552-v1/output"
+      ],
+      "created_unix_ms": 1797882676965,
+      "cwd": null,
+      "env_keys": [
+        "CUDA_VISIBLE_DEVICES",
+        "HIP_VISIBLE_DEVICES",
+        "MKL_NUM_THREADS",
+        "NUMEXPR_NUM_THREADS",
+        "OMP_NUM_THREADS",
+        "OPENBLAS_NUM_THREADS",
+        "ROCR_VISIBLE_DEVICES",
+        "VECLIB_MAXIMUM_THREADS"
+      ],
+      "executable": "/home/alex/.local/share/heptatrader/laya-runtime/venvs/20261021-rocm714-torch213-transformers5202/bin/python",
+      "execution_mode": "operator",
+      "host": "pocket4",
+      "id": "1a29a2886e5-d253-57fc",
+      "idempotency_key": "wsp0b80-pocket552-parent-current-tail-actual-v1",
+      "launch_error": null,
+      "launch_state": "launched",
+      "remote_job_dir": "/home/alex/.local/state/hepta-runtime-mac-worker/jobs/1a29a2886e5-d253-57fc",
+      "request_digest": "23b9e722d11c21698bfad6208d974ea04c1c571cb4a2943a26b40f1068641b77",
+      "request_fingerprint": 2574342798742135300,
+      "ssh_target": "hepta-pocket4",
+      "system_jobctl": false,
+      "unit": "hepta-runtime-job-1a29a2886e5-d253-57fc"
+    },
+    "launch": {
+      "backend": "systemd",
+      "launcher_pid": null,
+      "ok": true,
+      "unit": "hepta-runtime-job-1a29a2886e5-d253-57fc"
+    },
+    "local_record_pending": false,
+    "reused": false
+  },
+  "actual_status": {
+    "at_unix_ms": 1797882689654,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 1,
+    "job_id": "1a29a2886e5-d253-57fc",
+    "launch_nonce": "f1cd733c2d5a5e50117b1fdb83712446",
+    "log_bytes": {
+      "stderr": {
+        "seen": 110,
+        "stored": 110
+      },
+      "stdout": {
+        "seen": 1302,
+        "stored": 1302
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "failed",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "input_prepare_failed_before_write": {
+    "job": "1a29a2249e1-d253-5767",
+    "reason": "Staged string omitted the terminal extra newline of locally pinned file; source SHA gate rejected before file write or sample/model work",
+    "model_calls": 0
+  },
+  "input_prepare_corrected_exact_bytes": {
+    "job": "1a29a22a676-d253-5770",
+    "exit_code": 0,
+    "source_sha256": "a4d918e4db561205b8c46eb398c64080cde0c3193ac39421383d25ea00a44fc3",
+    "input_manifest_sha256": "11558a6c29e0429c913842f45540055f6027aa50508cc4d4cce8f5acbbcf8a21"
+  },
+  "library_recovery_failed_before_network": {
+    "job": "1a29a11406c-d253-559e",
+    "reason": "Wrapper supplied transfer under nested transfer key; canonical helper requires full transfer object directly",
+    "model_calls": 0
+  },
+  "library_recovery_corrected": {
+    "job": "1a29a141252-d253-55ed",
+    "exit_code": 0,
+    "wall_seconds": 34.005951983854175,
+    "original_helper_sha256": "3442adec7c5aca50c6517509ad8e0a044cf569bb2bb26e2015c1f9e9dc7bc2d9"
+  },
+  "read_only_metadata_locator_failure": {
+    "job": "1a29a1bfa9f-d253-56c3",
+    "reason": "Assumed price480/output/worker/MANIFEST.json; actual fixed manifest is output/worker/capture/MANIFEST.json",
+    "model_calls": 0
+  },
+  "saved_analysis_job": {
+    "job": "1a29a2c322a-d253-5837",
+    "status": {
+      "at_unix_ms": 1797882918832,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a29a2c322a-d253-5837",
+      "launch_nonce": "f6c76e3eb334cfec888603857f4e4240",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 6983,
+          "stored": 6983
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    }
+  },
+  "root_review": "Root reviewed full source c9fb10f9... and input11558...; authorized exactly one1104-tail run with status-only protocol update, fixed600s/2GiB/1CPU. Later explicitly instructed preserving FAILED and no rerun1104.",
+  "original_stdout_hex": "7b226163636f756e74696e67223a207b2263616e6469646174655f706172616d657465725f6564697473223a20302c2022636f6e7374727563746f725f72616e646f6d5f6472617773223a20302c2022656e636f6465725f666f727761726473223a20302c20226578706c696369745f6566666563746976655f7765696768745f726561646f757473223a20362c20226e65775f726f7773223a20302c20226f7074696d697a65725f7374657073223a20302c20226f726967696e616c5f6e6f726d5f7265706f72745f63616c6c735f636f6d706c65746564223a20322c20226f726967696e616c5f6e6f726d5f7265706f72745f63616c6c735f73746172746564223a20322c20226f726967696e616c5f76325f63616c6c73223a20313635362c20227461696c5f666f7277617264735f636f6d706c65746564223a20313130342c20227461696c5f666f7277617264735f73746172746564223a20313130347d2c20226370755f7365636f6e6473223a20392e3236303036383834323939393939392c20226572726f72223a207b226d657373616765223a20224350555f4f4e4c595f424f554e44415259222c202274726163656261636b223a202254726163656261636b20286d6f737420726563656e742063616c6c206c617374293a5c6e202046696c65205c222f746d702f777370306238302d706f636b65742d7461696c2d3535322d76312f7265706c61795f7461696c2e70795c222c206c696e65203234342c20696e206d61696e5c6e202020207472793a726573756c742e757064617465286578656375746528612c702c696e707574732c6529295c6e202020202020202020202020202020202020202020207e7e7e7e7e7e7e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5c6e202046696c65205c222f746d702f777370306238302d706f636b65742d7461696c2d3535322d76312f7265706c61795f7461696c2e70795c222c206c696e65203230352c20696e20657865637574655c6e202020206770755f626f756e6461727928746f726368295c6e202020207e7e7e7e7e7e7e7e7e7e7e7e5e5e5e5e5e5e5e5c6e202046696c65205c222f746d702f777370306238302d706f636b65742d7461696c2d3535322d76312f7265706c61795f7461696c2e70795c222c206c696e652034392c20696e206770755f626f756e646172795c6e202020206e656564286e6f7420746f7263682e637564612e69735f696e697469616c697a6564282920616e64206e6f74206664732c5c224350555f4f4e4c595f424f554e444152595c22295c6e202020207e7e7e7e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5c6e202046696c65205c222f746d702f777370306238302d706f636b65742d7461696c2d3535322d76312f707265706172655f696e707574732e70795c222c206c696e652032352c20696e206e6565645c6e202020206966206e6f7420763a72616973652056616c75654572726f72286d295c6e202020202020202020202020205e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5c6e56616c75654572726f723a204350555f4f4e4c595f424f554e444152595c6e222c202274797065223a202256616c75654572726f72227d2c20226d61787273735f6b6962223a203936393238342c2022737461747573223a20224641494c4544222c202277616c6c5f7365636f6e6473223a2031312e3233303032373634333033323337327d0a",
+  "original_stderr_hex": "1b5b313b39316d452d3030316820726f6353484d454d1b5b306d20436f756c64206e6f74206f70656e206c69626e756d612e2052657475726e696e67091b5b39306d4e554d4157726170706572407372632f6764612f6e756d615f777261707065722e6370703a34381b5b306d0a"
+}

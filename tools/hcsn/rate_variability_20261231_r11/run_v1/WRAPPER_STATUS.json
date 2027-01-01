@@ -1,0 +1,189 @@
+{
+  "request_id": "hcsn-rate-variability-r11-20261231-v1",
+  "science_commit": "e3dbd647dd360f94e43e20546a8a891bdef00724",
+  "stage": "worker_terminal",
+  "science_gate_writes": 1,
+  "gate_write_intent": true,
+  "timed_out": false,
+  "cleanup": [],
+  "source_manifest_sha256": "d772fad8df7e9509a22dc7492d59057d549f84dfa3c5a38df2f21df76cae11f4",
+  "science_accepted": true,
+  "archive_failures": [],
+  "worker_creation_attempted": true,
+  "worker_creation_returned": true,
+  "worker_creation_unknown": false,
+  "worker_creation_intent": true,
+  "worker_identity": {
+    "pid": 1205249,
+    "pgid": 1205249,
+    "start_ticks": 21733572
+  },
+  "resource_handshake": {
+    "request_id": "hcsn-rate-variability-r11-20261231-v1",
+    "manifest_sha256": "d772fad8df7e9509a22dc7492d59057d549f84dfa3c5a38df2f21df76cae11f4",
+    "parent_limit_bytes": 268435456,
+    "worker_limit_bytes": 805306368,
+    "total_address_limit_bytes": 1073741824,
+    "parent": {
+      "identity": {
+        "pid": 1205186,
+        "pgid": 1205186,
+        "start_ticks": 21733558
+      },
+      "memory": {
+        "VmPeak_bytes": 55570432,
+        "VmSize_bytes": 44490752,
+        "VmRSS_bytes": 31264768,
+        "ru_maxrss_bytes": 40837120
+      },
+      "rlimit_as": [
+        268435456,
+        268435456
+      ],
+      "rlimit_cpu": [
+        61,
+        66
+      ],
+      "rlimit_fsize": [
+        67108864,
+        67108864
+      ],
+      "thread_affinities": {
+        "1205186": [
+          0
+        ]
+      }
+    },
+    "worker": {
+      "request_id": "hcsn-rate-variability-r11-20261231-v1",
+      "stage": "awaiting_parent_gate",
+      "identity": {
+        "pid": 1205249,
+        "pgid": 1205249,
+        "start_ticks": 21733572
+      },
+      "parent_pid": 1205186,
+      "thread_affinities": {
+        "1205249": [
+          0
+        ]
+      },
+      "rlimit_as": [
+        805306368,
+        805306368
+      ],
+      "memory": {
+        "VmPeak_bytes": 39288832,
+        "VmSize_bytes": 39288832,
+        "VmRSS_bytes": 25706496,
+        "ru_maxrss_bytes": 40837120
+      },
+      "numeric_dependencies": [],
+      "numeric_library_imported_before_gate": false,
+      "rlimit_cpu": [
+        200,
+        210
+      ],
+      "rlimit_fsize": [
+        67108864,
+        67108864
+      ],
+      "manifest_sha256": "d772fad8df7e9509a22dc7492d59057d549f84dfa3c5a38df2f21df76cae11f4",
+      "verified_file_count": 11,
+      "parent_death_signal": "SIGTERM",
+      "parent_death_signal_number": 15,
+      "rounding_mode": 0,
+      "scientific_module_imported": false
+    },
+    "logical_cpu": 0,
+    "worker_start_monotonic": 217335.721872467,
+    "worker_deadline_monotonic": 217575.721872467,
+    "worker_wall_limit_seconds": 240
+  },
+  "worker_returncode": 0,
+  "child_seconds_through_artifacts": 7.650498128990876,
+  "science_execution_id": "8a0b0201-0ab9-41a2-a4cb-fc9592e2377a",
+  "scientific_raw_files_verified": {
+    "RESULTS.json": {
+      "bytes": 179016,
+      "sha256": "3adad43f9fd0fddd808657c9c45320b4ec0b6b6ef095cc9a9d2b4cdf06f8f3fa"
+    },
+    "LAST_PROGRESS.json": {
+      "bytes": 58,
+      "sha256": "208adc9efce4573219a3de6407e2986051e9749c95df17ca4109f558f0d55f2d"
+    },
+    "SUMMARY.json": {
+      "bytes": 123481,
+      "sha256": "2ec7b432a458ba03d09518124889a2d63efe2f6928f549239712626ce0a13166"
+    },
+    "STEP_EVENTS.jsonl.gz": {
+      "bytes": 2510575,
+      "sha256": "1ac063c0ffd2eb756428b28e1fbc57eb4f62026f22b887d3e87689d4440c0597"
+    }
+  },
+  "worker_terminal": {
+    "request_id": "hcsn-rate-variability-r11-20261231-v1",
+    "exit_code": 0,
+    "identity": {
+      "pid": 1205249,
+      "pgid": 1205249,
+      "start_ticks": 21733572
+    },
+    "source_identity_after": true,
+    "failures": [],
+    "memory": {
+      "VmPeak_bytes": 66895872,
+      "VmSize_bytes": 52125696,
+      "VmRSS_bytes": 38858752,
+      "ru_maxrss_bytes": 53391360
+    },
+    "rlimit_as": [
+      805306368,
+      805306368
+    ],
+    "thread_affinities": {
+      "1205249": [
+        0
+      ]
+    },
+    "rlimit_cpu": [
+      200,
+      210
+    ],
+    "rlimit_fsize": [
+      67108864,
+      67108864
+    ]
+  },
+  "owned_worker_reaped": true,
+  "postflight_verification": {
+    "passed": true,
+    "verified_files": 11
+  },
+  "elapsed_wrapper_seconds_before_archive": 7.680204756994499,
+  "parent_terminal_memory": {
+    "VmPeak_bytes": 55570432,
+    "VmSize_bytes": 44490752,
+    "VmRSS_bytes": 31449088,
+    "ru_maxrss_bytes": 40837120
+  },
+  "parent_terminal_rlimit_as": [
+    268435456,
+    268435456
+  ],
+  "parent_terminal_rlimit_cpu": [
+    61,
+    66
+  ],
+  "parent_terminal_thread_affinities": {
+    "1205186": [
+      0
+    ]
+  },
+  "parent_rusage": {
+    "user_cpu_seconds": 0.08151,
+    "system_cpu_seconds": 0.026812,
+    "maximum_rss_bytes": 40837120
+  },
+  "allocation_release_claimed": false
+}

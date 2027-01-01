@@ -1,0 +1,45 @@
+{
+  "allowed": "stdlib exact Fraction on fixed published table only",
+  "command": "/usr/bin/timeout --signal=KILL 8s /usr/bin/python3 -I -B consistency.py PROTOCOL_FROZEN.json <final protocol sha256>",
+  "data_axis": {
+    "datasets": 4,
+    "decimal_mean_cells": 60,
+    "metrics": 4,
+    "models": 3,
+    "overall_interval_checks": 12,
+    "sum_interval_checks": 15
+  },
+  "event": "wsp0b80-har-table-means-consistency-v1",
+  "failure": "preserve original unique execution and partial output; no retry/new key",
+  "forbidden": [
+    "author module import",
+    "model forward",
+    "training",
+    "LLM or provider",
+    "new datasets",
+    "private checkpoint data"
+  ],
+  "inputs": {
+    "PUBLISHED_MEANS.json": {
+      "bytes": 1053,
+      "sha256": "e1f03dd063213591e3b8585cadd474907dd597522317acf9fdf6b4669fa53fd2"
+    },
+    "consistency.py": {
+      "bytes": 4499,
+      "sha256": "cdec30ff781144ff2bcc17e269b413edd4e30fe492785b1860e8bb2ca5bdad30"
+    }
+  },
+  "resources": {
+    "address_space_bytes": 134217728,
+    "aggregate_output_bytes_after_writes": 131072,
+    "cpu_hard_seconds": 3,
+    "cpu_soft_seconds": 2,
+    "file_size_bytes": 65536,
+    "open_files": 32,
+    "outer_timeout_seconds": 8,
+    "wall_alarm_seconds": 5
+  },
+  "schema": "hepta.public-rounded-table-consistency.v1",
+  "source": "https://arxiv.org/html/2612.29121v1#S4.T2",
+  "status": "DRAFT_NOT_EXECUTED"
+}

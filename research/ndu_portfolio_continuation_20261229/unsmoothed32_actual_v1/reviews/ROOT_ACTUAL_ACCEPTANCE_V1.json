@@ -1,0 +1,144 @@
+{
+  "schema": "hepta.unsmoothed32.root-actual-acceptance.v1",
+  "status": "FINITE_ACTUAL_ACCEPTED_WITH_SCOPE",
+  "authorized_blob": "47fa7d7962bdce1d8ffb57ff09793821c8acff4a",
+  "authorization_sha256": "60f66ea09ff08655633df888769d3b34196d542e3e09335896dc41883d1e0c25",
+  "source_packet_blob": "2eb8e123f3b695d07919324a6ae89d70bebf2cdd",
+  "root_original_read_receipt_blob": "0d19e80886db1c859e85fc063b5277503e8b3226",
+  "transport_checker_peer_blob": "8e99cb91ed98db3d49aa43f900b834338d7bfe00",
+  "scientific_job": {
+    "id": "1a2cdae8778-13a23-5849",
+    "host": "pocket4",
+    "state": "succeeded",
+    "exit_code": 0,
+    "full_durable_untruncated": true,
+    "scientific_submissions_all_routes": 1
+  },
+  "original_archive": {
+    "bytes": 815839,
+    "path": "UNSMOOTHED32_COMPLETE_ORIGINALS_V1.zip",
+    "sha256": "222bafc3f8f0208c3edeadaa66a4ad11cf44fa1d6934179276e7ad3489cf8744"
+  },
+  "archive_carrier_blob": "a6dc9ce01f0d2420f6696f6f1890a9c51b593585",
+  "verified": {
+    "all13_original_zip_chunks_and_receipt": true,
+    "complete_zip_sha256_and344_member_crc": true,
+    "original_manifest343": true,
+    "source117_plus_auth": true,
+    "sealed135_originals_before_reference": true,
+    "science207_and_reference10": true,
+    "candidate_calls": 32,
+    "normal_returns": 11,
+    "expected_refusals": 21,
+    "completed_rows": 76,
+    "reused_batch_rows": 68,
+    "separate_partial_row_at_last_checkpoint": 1,
+    "point_value_gradient_saved_comparisons": 12,
+    "all12_inside_original_intervals_without_tolerance_expansion": true,
+    "library_inverse_calls": 1,
+    "library_h_evaluations": 45,
+    "independent_reference_roots": 1,
+    "independent_reference_h_evaluations": 280,
+    "model_calls": 0,
+    "training_calls": 0
+  },
+  "known_work": {
+    "bridge_attempted": 326763,
+    "bridge_completed_rows": 76,
+    "bridge_reserved": 326762,
+    "solver_attempted": 204783,
+    "solver_by_kind": {
+      "add": 1065,
+      "admission": 51,
+      "cosh_reserved": 1024,
+      "div": 34,
+      "divide_integer": 1024,
+      "evaluation_attempt": 2,
+      "exact_leaf_product": 12,
+      "intersect": 31,
+      "interval": 13,
+      "inverse_reserved": 200000,
+      "joint_leaf_term": 6,
+      "leaf_term_admission": 6,
+      "mul": 1075,
+      "neg": 2,
+      "normalization_add": 20,
+      "point": 4,
+      "point_bound_reserved": 256,
+      "range_reduction": 54,
+      "rational": 41,
+      "scale": 6,
+      "sqrt_bounds": 5,
+      "square": 9,
+      "sub": 35,
+      "utility_sum": 8
+    },
+    "solver_reserved": 204783,
+    "unmetered_bridge_ids": [
+      "R13_nonempty_work"
+    ]
+  },
+  "batch_boundaries": [
+    {
+      "attempted": 281218,
+      "name": "P29_full_batch64",
+      "reserved": 281218,
+      "returned": true,
+      "rows_attempted": 64,
+      "rows_completed": 64
+    },
+    {
+      "attempted": 4398,
+      "name": "R30_second_row_domain",
+      "reserved": 4398,
+      "returned": false,
+      "rows_attempted": 2,
+      "rows_completed": 1
+    },
+    {
+      "attempted": 4399,
+      "name": "R31_batch_budget",
+      "reserved": 4398,
+      "returned": false,
+      "rows_attempted": 2,
+      "rows_completed": 1
+    },
+    {
+      "attempted": 8790,
+      "name": "R32_batch_final_callback",
+      "reserved": 8790,
+      "returned": false,
+      "rows_attempted": 2,
+      "rows_completed": 2
+    }
+  ],
+  "observed_durations_seconds": {
+    "scientific_child": 2.8569377179956064,
+    "scientific_entry": 2.782709403,
+    "launcher_pre_final_terminal": 3.487475204
+  },
+  "accepted_scope": [
+    "Given complete original Binary64 probability words satisfying the frozen unsmoothed normalized-domain gate, the finite row/point/batch bridge checks passed.",
+    "Exact row comparisons include stable remainders, zero and invalid input refusals, subnormal-source handling and saved partial state.",
+    "R31 records 4398 reserved and4399 attempted units; R32 retains two completed rows despite refusing at the final callback.",
+    "The two synthetic NDU points use the declared paid support and fixed joint scenarios; their saved values and gradients agree with saved independent references within original production intervals."
+  ],
+  "scope_limits": {
+    "producer_authentication": false,
+    "source_word_error_bound": null,
+    "natural_conditional_calibration": null,
+    "full_head_forward": null,
+    "full_foundation_training": null,
+    "physical_net_benefit": null,
+    "actual_host_fee": null,
+    "aggregate_cgroup_memory_verified": false,
+    "library_file_ids": null,
+    "reference_decimal_is_outward_proof": false,
+    "global_model_portfolio_optimality": null
+  },
+  "library_delivery": "TRANSFER_GAP; complete original ZIP is durable on pocket4 and in immutable Git chunks. Local Library upload was unavailable and has not been claimed.",
+  "reviewer_history": "One ROOT metadata reader failed because it expected a non-existent capture passed key. Its original stderr is preserved alongside the corrected same-archive read. These were read-only metadata jobs, not new scientific cohorts.",
+  "publication_authorized": true,
+  "publication_rule": "Publish original finite results, exact sources, byte carrier and this scoped acceptance via normal fast-forward preserving concurrent work. Keep old source-only labels as historical source state and add the actual acceptance separately. Do not replay this scientific cohort.",
+  "all_blockers_closed": false
+}

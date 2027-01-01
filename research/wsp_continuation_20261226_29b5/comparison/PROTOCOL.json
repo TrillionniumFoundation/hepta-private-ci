@@ -1,0 +1,51 @@
+{
+  "schema": "hepta.wsp.projected-adam-safe-stopping.protocol.v1",
+  "frozen_before_optimizer": true,
+  "training_data": "Original 1386 positive-baseline E6 TRAIN physical rows; exact pinned archive",
+  "selection_projection": "377 archived locally safe alternatives",
+  "family": "Shared 49-dimensional affine reduction of the three continuation head rows; encoder, belief and terminal decoder fixed",
+  "stored_coordinates": 147,
+  "independent_coordinates": 49,
+  "L1_v_budget": "1/2",
+  "stored_L2_budget": "1",
+  "search_ticks": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "steps_per_tick": 1024,
+  "learning_rate": 0.01,
+  "beta1": 0.9,
+  "beta2": 0.999,
+  "epsilon": 1e-8,
+  "initialization": "v=0; Adam moments=0, separately per tick",
+  "objective": "same direct LP surrogate: sum reach*J_lower*clip(Hv/(gap*1025/1024),0,1)",
+  "gradient": "explicit analytical first-order gradient, derivative active on 0 <= ratio < 1",
+  "projection": "Euclidean full-polytope QP: H v>=0, unsafe H v<=gap*1023/1024, ||v||1<=1/2; SLSQP constraint generation with all omitted constraints checked",
+  "QP_ftol": 1e-12,
+  "QP_maxiter": 200,
+  "projection_feasibility_tolerance": 1e-9,
+  "max_constraint_rounds": 64,
+  "diagnostics": [
+    32,
+    128,
+    512,
+    1024
+  ],
+  "diagnostics_used_for_selection": false,
+  "CPU_ceiling_seconds": 120,
+  "threads": 1,
+  "selection": "Same exact stored-word action/norm/J gate; six-menu completion required; largest exact J_lower, ties smaller norm then tick",
+  "failure": "Keep failed or partial endpoint; no tuning/restart or best-epoch selection; incomplete/invalid menu falls back to original E6",
+  "fairness": "Same parent, data, support, target, protection, norm budget and final menu. Fixed 120-CPU ceiling for Adam; actual solver/training times separately reported, no equal-time claim.",
+  "forbidden": [
+    "TEST reads",
+    "fresh quality labels",
+    "production writes",
+    "post-outcome hyperparameter changes"
+  ],
+  "scope": "Saved-score-anchor head training; full Actor and paired PMF verification by same independent math verifier"
+}

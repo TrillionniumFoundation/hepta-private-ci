@@ -1,0 +1,5 @@
+test evidence cases_sha256:
+    cargo run --offline --locked --bin qualify-event-bridge -- "{{evidence}}" "{{cases_sha256}}"
+
+fmt:
+    rustfmt --edition 2024 lib.rs wire.rs consumer.rs qualify.rs

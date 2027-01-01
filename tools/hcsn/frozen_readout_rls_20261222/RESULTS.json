@@ -1,0 +1,223 @@
+{
+  "schema": "hepta.hcsn.frozen-readout-ridge-rls.results.v1",
+  "date": "2026-12-22",
+  "passed": true,
+  "protocol_sha256": "d518346d6e335761bb87b5b7ba698856eaba731d202540745743b71e49bfc034",
+  "script_sha256": "eb0861790386b8dbefec02b8ff29cf541b4dc5573646c5910997e806dac0d34d",
+  "archive_sha256": "68004d36837b091dd4c0f6cf22163d8ba66438f7d8488cb4d6b1048f90b0725f",
+  "inputs_and_original_sources": {
+    "initializer": {
+      "member": "initial/INITIAL.f64le",
+      "bytes": 1328,
+      "sha256": "a009c7ad20d62c2f179f429fa87ac59add1a40bd5bfb8432aa4a48a2d186e0e9"
+    },
+    "pinned_initializer": {
+      "member": "inputs/initializer.f64le",
+      "bytes": 1328,
+      "sha256": "a009c7ad20d62c2f179f429fa87ac59add1a40bd5bfb8432aa4a48a2d186e0e9"
+    },
+    "fit_features": {
+      "member": "initial/INITIAL_FIT.csv",
+      "bytes": 125677,
+      "sha256": "05df599c2faf395a7dc92599efbd3f726b35630c3507988608dc74e70c5bc542"
+    },
+    "development_features": {
+      "member": "initial/INITIAL_DEVELOPMENT.csv",
+      "bytes": 733961,
+      "sha256": "d35cc5d28a45dae7ed4afb7f1969c1360320002bc76651daca6c9a40a6a121ee"
+    },
+    "fit_input": {
+      "member": "inputs/fit_inputs.bin",
+      "bytes": 965859,
+      "sha256": "02158986a9070faad0c03ff6ccc6528bad5d745b3b0f1b7b997efa7cafef025b"
+    },
+    "development_input": {
+      "member": "inputs/development_inputs.bin",
+      "bytes": 240715,
+      "sha256": "ea7433fb6da645255eabed3b2ef3540fdb44fcc0e01ddad47335bb6cbd8430d6"
+    },
+    "tools/hcsn/reflected_network_20261221/network.rs": {
+      "member": "provenance/source/tools/hcsn/reflected_network_20261221/network.rs",
+      "bytes": 8906,
+      "sha256": "249e799bd92716d00b1717f381a1773a24f57e8a137894bb54f991a8acbf4d93"
+    },
+    "tools/hcsn/reflected_network_20261221/data.rs": {
+      "member": "provenance/source/tools/hcsn/reflected_network_20261221/data.rs",
+      "bytes": 3086,
+      "sha256": "5bf6d63c5fad8f6947a42e0f68f51d45c954eb4e2326d409f8d1440578855aed"
+    },
+    "tools/hcsn/reflected_comparison_20261221/records.rs": {
+      "member": "provenance/source/tools/hcsn/reflected_comparison_20261221/records.rs",
+      "bytes": 11046,
+      "sha256": "68f2c93cc5a2b21b1c0d50ae87dd0ecaaba8c049cdc4492faf6fee95d09418ba"
+    },
+    "tools/hcsn/reflected_comparison_20261221/EXECUTION_PROTOCOL.json": {
+      "member": "provenance/source/tools/hcsn/reflected_comparison_20261221/EXECUTION_PROTOCOL.json",
+      "bytes": 14487,
+      "sha256": "b51758c59a0676362db6d4043dd1ca2e923437194ee040e8b47d5579d9410d5a"
+    }
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41"
+  },
+  "parameter_scope": {
+    "total_raw_coordinates": 166,
+    "trainable_readout_coordinates": 90,
+    "frozen_body_coordinates": 76,
+    "frozen_byte_prefix": 608,
+    "candidate": "Write the batch solution into a 166-value little-endian research initializer; preserve the first 608 bytes exactly"
+  },
+  "body_prefix_sha256": "dfce2c3f80e6793d78ef035ef38160c1ae807c221dad642eacb2fc656f8edae0",
+  "body_bytes_unchanged": true,
+  "methods": {
+    "baseline": {
+      "fit": {
+        "rows": 256,
+        "mean_ce": 0.8309671709835367,
+        "correct": 195,
+        "accuracy": 0.76171875,
+        "squared_data_loss_sum": 34976.63817905991,
+        "squared_data_loss_per_row": 136.62749288695278,
+        "prior_penalty": 0.0,
+        "regularized_squared_objective": 34976.63817905991
+      },
+      "development": {
+        "rows": 1495,
+        "mean_ce": 0.8831609065662779,
+        "correct": 1135,
+        "accuracy": 0.7591973244147158,
+        "squared_data_loss_sum": 200229.1501582995,
+        "squared_data_loss_per_row": 133.93254191190601,
+        "prior_penalty": 0.0,
+        "regularized_squared_objective": 200229.1501582995
+      },
+      "normal_equation_max_abs_residual": 643.4471316340844,
+      "normal_equation_scaled_residual": 20.647997904311406
+    },
+    "batch": {
+      "fit": {
+        "rows": 256,
+        "mean_ce": 1.8241077713258154,
+        "correct": 181,
+        "accuracy": 0.70703125,
+        "squared_data_loss_sum": 194.95834180953636,
+        "squared_data_loss_per_row": 0.7615560226935014,
+        "prior_penalty": 546.8973477648832,
+        "regularized_squared_objective": 741.8556895744196
+      },
+      "development": {
+        "rows": 1495,
+        "mean_ce": 1.8462851004751264,
+        "correct": 1019,
+        "accuracy": 0.6816053511705685,
+        "squared_data_loss_sum": 1224.994725870947,
+        "squared_data_loss_per_row": 0.8193944654655163,
+        "prior_penalty": 546.8973477648832,
+        "regularized_squared_objective": 1771.89207363583
+      },
+      "normal_equation_max_abs_residual": 1.2079226507921703e-13,
+      "normal_equation_scaled_residual": 3.876182383280957e-15
+    },
+    "stream": {
+      "fit": {
+        "rows": 256,
+        "mean_ce": 1.8241077713258151,
+        "correct": 181,
+        "accuracy": 0.70703125,
+        "squared_data_loss_sum": 194.95834180953634,
+        "squared_data_loss_per_row": 0.7615560226935013,
+        "prior_penalty": 546.8973477648834,
+        "regularized_squared_objective": 741.8556895744198
+      },
+      "development": {
+        "rows": 1495,
+        "mean_ce": 1.8462851004751264,
+        "correct": 1019,
+        "accuracy": 0.6816053511705685,
+        "squared_data_loss_sum": 1224.9947258709467,
+        "squared_data_loss_per_row": 0.8193944654655162,
+        "prior_penalty": 546.8973477648834,
+        "regularized_squared_objective": 1771.89207363583
+      },
+      "normal_equation_max_abs_residual": 1.7408297026122455e-13,
+      "normal_equation_scaled_residual": 5.5862628464931445e-15
+    }
+  },
+  "checks": {
+    "fit_baseline_logit_max_abs_error": 3.552713678800501e-15,
+    "fit_baseline_ce_max_abs_error": 1.7763568394002505e-15,
+    "development_baseline_logit_max_abs_error": 3.552713678800501e-15,
+    "development_baseline_ce_max_abs_error": 1.7763568394002505e-15,
+    "batch_stream_max_abs_parameter_difference": 3.552713678800501e-15,
+    "batch_stream_scaled_parameter_difference": 6.732120498007516e-16,
+    "batch_stream_relative_objective_difference": 3.060805465103107e-16,
+    "quadratic_objective_identity_residual": -7.275957614183426e-12,
+    "gram_min_eigenvalue": 1.040969350816859,
+    "augmented_rank": 9,
+    "augmented_singular_values": [
+      17.718959244871147,
+      12.247734309471511,
+      5.752407583114085,
+      3.248648704879268,
+      2.472667556215637,
+      1.333150218214095,
+      1.1810947009282358,
+      1.0423993005818903,
+      1.0202790553651717
+    ],
+    "rls_minimum_denominator": 1.0117394588849287,
+    "rls_inverse_scaled_residual": 3.312627949725311e-14,
+    "rls_covariance_symmetry_error": 5.898059818321144e-17
+  },
+  "timing": {
+    "batch": {
+      "wall_seconds": 0.002307599,
+      "cpu_seconds": 0.002308828
+    },
+    "stream": {
+      "wall_seconds": 0.006399056,
+      "cpu_seconds": 0.006401589
+    },
+    "scope": {
+      "repetitions": 1,
+      "batch_window": "Augmented-system allocation and lstsq solve only, after parsing the fixed fit arrays",
+      "stream_window": "P/W initialization and one sequential RLS pass only, after parsing the fixed fit arrays",
+      "clocks": "perf_counter_ns wall time and process_time_ns CPU time",
+      "excluded": "Historical feature extraction and body forward, archive IO, parsing, validation, evaluation, artifact writes, imports, runtime allocation and end-to-end model training",
+      "interpretation": "One tiny local solve per method; no end-to-end speedup, hardware efficiency, or stable benchmark claim"
+    },
+    "stream_includes_per_iterate_finiteness_guards": true,
+    "first_call_library_initialization_may_be_included": true
+  },
+  "work": {
+    "body_forwards": 0,
+    "body_vjps": 0,
+    "batch_solves": 1,
+    "rls_updates": 256,
+    "hyperparameter_searches": 0,
+    "development_updates": 0
+  },
+  "development_objective_scope": "Squared-data diagnostic plus the same prior penalty; never optimized or used for selection",
+  "artifacts": {
+    "ROW_IDS.json": {
+      "bytes": 9135,
+      "sha256": "aceeff2676b9c4c360f2a5d12d41abd655146ba197dc2f75e2b4adfcf406185d"
+    },
+    "READOUTS.npz": {
+      "bytes": 3830,
+      "sha256": "e92d86441682fe99646610a553ed16e4e306d91b89911981e6be61ca66d43761"
+    },
+    "CANDIDATE.f64le": {
+      "bytes": 1328,
+      "sha256": "772d826047843aa4f7f8cd065f1b5df6c7664eb1536d24600207a0db5efe6717"
+    }
+  },
+  "limitations": [
+    "A rerun of the HCSN body or validation of a continuum limit",
+    "A replacement for or replay of the unknown normalized-BP scientific request",
+    "A matched victory over upper32 Direct/BP, a Transformer, SNN, or full-network pretraining",
+    "An independent generalization test, optimal CE fit, or end-to-end training-time improvement"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "CPU_before_failure_receipt": {
+    "observed_total": 0.205654403,
+    "reaped_children": 0.002632,
+    "self": 0.203022403
+  },
+  "error": "ORIGINAL_ADMISSION_REFUSED",
+  "error_type": "ValueError",
+  "ledger": {
+    "full_model_returned": 0,
+    "full_model_started": 0,
+    "model_loader_returned": 0,
+    "model_loader_started": 0,
+    "observers_completed": 0,
+    "original_resident_config_and_bootstrap_check_returned": 1,
+    "original_resident_config_and_bootstrap_check_started": 1,
+    "resident_constructor_returned": 0,
+    "resident_constructor_started": 0,
+    "restore_current_child_returned": 0,
+    "restore_current_child_started": 0
+  },
+  "no_automatic_retry": true,
+  "phase": "prepare",
+  "status": "FAILED",
+  "traceback": "Traceback (most recent call last):\n  File \"/REDACTED_LOCAL_PATH\", line 345, in main\n    prepare(args, protocol, raw, admission, plan)\n    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/REDACTED_LOCAL_PATH\", line 189, in prepare\n    need(first['admit_new_worker'] is True, 'ORIGINAL_ADMISSION_REFUSED')\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/REDACTED_LOCAL_PATH\", line 37, in need\n    raise ValueError(reason)\nValueError: ORIGINAL_ADMISSION_REFUSED\n",
+  "wall_before_failure_receipt": 0.21887527406215668
+}

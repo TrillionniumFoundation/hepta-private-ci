@@ -1,0 +1,107 @@
+{
+  "frozen_unix": 1796003079.74308,
+  "canonical_head": "a679b4e66d102b004f54533893b50f3fa1d55a00",
+  "projection_head": "94d0db46c0ad45b1536b149dfe57da94cbb61a1d",
+  "sources": {
+    "codex-rs/hepta-learning-ledger/src/historical_append.rs": {
+      "bytes": 9768,
+      "lines": 210,
+      "sha256": "0c15ee47e27f1b293e83545c436fd31a32be382d0a690053ca9b5fdfbe77db0b",
+      "git_blob_sha1": "727f5a23efb460922b399294bf5972b2603cc94f"
+    },
+    "codex-rs/hepta-learning-ledger/src/historical_append_tests.rs": {
+      "bytes": 18493,
+      "lines": 558,
+      "sha256": "677b27fa07b1f2284df2cf3235fab44ffa690eb4591a3fdbf67bf25b75e2218c",
+      "git_blob_sha1": "bc8eca3bd4a036ac73f55584066db208198a6b6c"
+    },
+    "codex-rs/hepta-learning-ledger/src/production.rs": {
+      "bytes": 48424,
+      "lines": 1251,
+      "sha256": "dbeed43a3393711f4ffe757e5127f9937be6820153fbd8008f95a0ee08f46db6",
+      "git_blob_sha1": "9b45e099134fb06df367fd13eac87f06f26f4980"
+    },
+    "codex-rs/hepta-learning-ledger/src/production_tests.rs": {
+      "bytes": 32124,
+      "lines": 981,
+      "sha256": "79265ced3318e8405d9306043ecbabfe06ca3405fa272cacde75432c81ae8d70",
+      "git_blob_sha1": "ed58a0b4ff993942b4692422408a916ab9fd2411"
+    },
+    "codex-rs/hepta-learning-ledger/src/lib.rs": {
+      "bytes": 8366,
+      "lines": 203,
+      "sha256": "72ab35b46c526d7d139787e178ff9d80e0d3b58b9e0fe0e33930cf5e4ed822a3",
+      "git_blob_sha1": "abec485dc9d752fa8f588d3f06ee54a671990d96"
+    }
+  },
+  "artifacts": {
+    "base-source.json": {
+      "sha256": "af877200cbd3c62348213c264128d18f793922b78ce1ac4f2cc6b549a1833c8a",
+      "bytes": 16422
+    },
+    "ledger-tests-v1.log": {
+      "sha256": "e48c95c8ef5630713307e77f8ab1d0e4c90903d69c99243fe9d5b12912c49de8",
+      "bytes": 17549
+    },
+    "ledger-tests-v1-result.json": {
+      "sha256": "c9dc105ca847ffe3f5b75fdb738d0faf070f581becb1532ad9f47a6635f153a1",
+      "bytes": 1474
+    },
+    "ledger-tests-v2.log": {
+      "sha256": "f9c6c5a9268a2713f69a8fa8b689d7f09aebe14663449e0f46406dddeb408d33",
+      "bytes": 37684
+    },
+    "ledger-tests-v2-result.json": {
+      "sha256": "e3ec3306b6f5a8a07796f6b605bb7dd9908959c8583e9080206fa4e424395cd5",
+      "bytes": 1477
+    },
+    "ledger-tests-v3.log": {
+      "sha256": "eb2116bb7fb2d8e9423cf402d798aec983fd82d6f1843c0b187dd78b5033abee",
+      "bytes": 33588
+    },
+    "ledger-tests-v3-result.json": {
+      "sha256": "8442f0046229a4d08db5ad9839e5db264fc4dcec2a865dfbcb89c7712d7ec792",
+      "bytes": 1475
+    },
+    "ledger-fix.log": {
+      "sha256": "6cede55f3e93e23334d3c603f9664c452f3c456eb07a942ae046540213788ed3",
+      "bytes": 15923
+    },
+    "ledger-fix-result.json": {
+      "sha256": "cab3e95dd43dc75355c0ab9f8d8e1e2b2544a3591977cec4f00b5dd09b414e91",
+      "bytes": 9036
+    },
+    "ledger-fmt.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "ledger-fmt-result.json": {
+      "sha256": "2741b2109284179cfbd0300799a2e3f32b1719acff4aa6ca826f9d092905cc15",
+      "bytes": 3485
+    },
+    "test-clippy-fix.diff": {
+      "sha256": "a039ac5178c296b15975f8b138e6c6a704ce14dc3bf6b3819b6fe21093580e91",
+      "bytes": 750
+    },
+    "ledger-historical-receipts.patch": {
+      "sha256": "cb63fdec529bc96bc3dd8a1ea189b3e912eecc4937b86a89f1d4f3090286c8e0",
+      "bytes": 31360
+    },
+    "HISTORICAL_APPEND_AUDIT.md": {
+      "sha256": "44ab66af891f737fb722559cf38da98eedfe86b4eab6da009c7d1c3d92fd32de",
+      "bytes": 10097
+    }
+  },
+  "test": {
+    "passed": 129,
+    "skipped": 1,
+    "job": "1a22a1b549a-ffbe-61f1",
+    "scope": "all default ledger lib tests in reduced qualified workspace; not entire current Agentd test suite"
+  },
+  "post_test_changes": {
+    "fix": "one redundant clone removed in regression test, production unchanged",
+    "fmt": "formatting only; final native workspace integration gate separately owned"
+  },
+  "fix_job": "1a22a1cb369-ffbe-61f3",
+  "fmt_job": "1a22a1e0c9b-ffbe-61f4"
+}

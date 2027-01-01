@@ -1,0 +1,48 @@
+{
+  "schema": "hepta.hcsn.ctmc-uniform.runner-preparation-history.v1",
+  "previous_wrapper_commit": "71d401c59bb21d8082eff0dbbad6c6e7e624d082",
+  "previous_preparation": {
+    "schema": "hepta.hcsn.ctmc-uniform.payload-preparation.v1",
+    "scientific_source_commit": "eec4948988c72c1082fa271c636d99f59db68a72",
+    "proposed_request_id": "hcsn-ctmc-uniform-r7-20261231-v1",
+    "execution_status": "prepared_not_dispatched",
+    "provider_accounts_selected": 0,
+    "provider_plan_calls": 0,
+    "provider_execute_calls": 0,
+    "scientific_modules_imported": 0,
+    "new_scientific_evaluations": 0,
+    "python": "3.12.16",
+    "preparation_seconds": 0.0809308819953003,
+    "source_file_count": 9,
+    "source_bytes": 58090,
+    "source_python_files_ast_parsed": [
+      "tools/hcsn/ctmc_uniform_bound_20261231_r7/arithmetic.py",
+      "tools/hcsn/ctmc_uniform_bound_20261231_r7/model.py",
+      "tools/hcsn/ctmc_uniform_bound_20261231_r7/qualify.py"
+    ],
+    "runner_component_sha256": {
+      "child.py": "828ab648e2526e8150b3722d866a5d4211451c3068fdc9fa602c2b0822a1bb3d",
+      "controller.py": "3c7e4c263975d0740b56bcded80d27474b4c9ba1f01d09a61eeceab8b496c19e"
+    },
+    "builder_sha256": "8380e637e420e0576c019499fab0e92f6e4e73824cdc33e0bbf5e7d9641b624a",
+    "payload_sha256": "f8a9520e7be698f63571bbbb50d3ace6052f8106ba7cb8b9bae23e8b6dd6d7bc",
+    "payload_bytes": 105549,
+    "payload_ast_parsed": true,
+    "source_profile_precheck_bytes": 262144,
+    "actual_plan_admission": "Not requested; provider admission remains authoritative",
+    "artifact_names": [
+      "CTMC_UNIFORM_RESULTS.zip",
+      "CTMC_UNIFORM_RECEIPT.json"
+    ]
+  },
+  "previous_disposition": "superseded before any provider plan or scientific dispatch",
+  "change": "Only precise pre-gate and post-entry import observations and corresponding success fields; source/parameters/budgets/resources unchanged.",
+  "failed_local_preparation_before_recovery": {
+    "chunk_id": "abcb16",
+    "wall_time_seconds": 0.129134339,
+    "exit_code": 1,
+    "original_token_count": 175,
+    "output": "Traceback (most recent call last):\n  File \"<stdin>\", line 10, in <module>\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py\", line 1027, in read_text\n    with self.open(mode='r', encoding=encoding, errors=errors) as f:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py\", line 1013, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/tmp/hcsn_ctmc_uniform_r7_20261231/SOURCE_MANIFEST.json'\n"
+  },
+  "recovery": "Source-only preparation directory disappeared; restored exact already-published strings and verified all source hashes before rebuilding. No scientific import or execution."
+}

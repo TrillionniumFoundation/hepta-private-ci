@@ -1,0 +1,34 @@
+{
+  "schema": "hepta.f32-norm-gate-bound-protocol.v1",
+  "status": "frozen_not_run",
+  "created_utc": "2026-12-25T16:50:23.086801+00:00",
+  "fixed_seed": 202612251650,
+  "fixed_cases": 16,
+  "sum_orders": [
+    "sequential",
+    "reverse",
+    "balanced"
+  ],
+  "pow_contracts": "0, u64, 2*u64, 1/1000 are declared hypothetical relative-error bounds. Worst allowed under-estimation acceptance is checked exactly without calling the original pow gate.",
+  "reference": "F64 rounding proposals independently verified using exact neighboring midpoint inequalities; square-root proposals verified using squared exact midpoints.",
+  "source_files": {
+    "DERIVATION.zh.md": {
+      "bytes": 5633,
+      "sha256": "90929e391cdd39080199eb22ccfe7ae81ef0120b0f2e4dbcebbacaa908a19ee8"
+    },
+    "gate_bound.py": {
+      "bytes": 4861,
+      "sha256": "153da69f115104de0864eb7479018747703d7fd470052bcbbaa51420a9cb1ae1"
+    },
+    "qualify.py": {
+      "bytes": 9628,
+      "sha256": "382315b23162dbb77f903441b38b629496ff1bcd3b9c40ac5ab0e75f41170ffe"
+    }
+  },
+  "wall_budget_seconds": 90,
+  "checkpoint_reads": 0,
+  "model_calls": 0,
+  "native_calls": 0,
+  "actual_backend_contract_established": false,
+  "original_failures_retained": true
+}

@@ -1,0 +1,118 @@
+{
+  "schema": "fixed-law-probability-qualification.source-candidate.v2",
+  "status": "SOURCE_ONLY_READY_FOR_ROOT_R1_DELTA_REVIEW",
+  "root": "fixed_law_probability_qualification_source_v2",
+  "freeze": {
+    "path": "SOURCE_FREEZE_V1.json",
+    "blob": "00ca72a02c44dc70587a0213929178adb7477048",
+    "bytes": 16726,
+    "sha256": "172ddea5dac84d003e625ae3962fff62e0804297b3b3ba2f32e6bcb21931aee0"
+  },
+  "locations": {
+    "path": "SOURCE_LOCATIONS_V2.json",
+    "blob": "50c9c9826c2c9060892c5e0704de10c035f831b9",
+    "bytes": 12509,
+    "sha256": "f2223532090ddad0454b7091afcfcf9b363e27d437bfd30f9cd0bde831301a76"
+  },
+  "core_acceptance": "a101856865f347ba0f023107aa0fcc7d6a2d5590",
+  "payloads": {
+    "total": 50,
+    "v1_unchanged": 45,
+    "runtime_changed": 1,
+    "entire_v1_history": 2,
+    "revision": 2
+  },
+  "entry": {
+    "file": "RUN_QUALIFICATION.py",
+    "argv": [
+      "--bundle",
+      "<exact_bundle_root>",
+      "--output",
+      "<fresh_output_outside_bundle>"
+    ],
+    "environment": "Runtime must bind one Linux Python >=3.11 and its source/host identity; not observed by this source package",
+    "runtime_source_roots": [
+      "science_repo",
+      "parent_source/science_repo"
+    ]
+  },
+  "fixed_plan": {
+    "candidate_calls": 20,
+    "optimize_calls": 17,
+    "evaluate_at_calls": 3,
+    "positive_returns": 10,
+    "expected_refusals": 10,
+    "max_completed_points": 20,
+    "max_backups": 22,
+    "reference_calls": "actual completed points + 5",
+    "max_reference_calls": 25,
+    "max_reference_roots": 27,
+    "max_reference_h": 7560,
+    "preseal_members": 84,
+    "reference_import_after_seal": true
+  },
+  "resources": {
+    "cpu_affinity": 1,
+    "address_space_bytes": 536870912,
+    "science_seconds": 240,
+    "supervisor_seconds": 270,
+    "outer_seconds": 300,
+    "file_bytes": 4194304,
+    "json_writer_bytes": 2097152,
+    "science_total_bytes": 8388608,
+    "hard_file_count": 192,
+    "max_normal_files": 167,
+    "all_allowed_names": 168
+  },
+  "preserved": {
+    "fixture_source": true,
+    "candidate_source": true,
+    "reference_source": true,
+    "inverse_root_width_bits": 160,
+    "tolerance": "1/2^40",
+    "decimal_comparison_tolerance": "1e-65 diagnostic only",
+    "preexpired_case_only": true,
+    "original_library_counters_not_reset": true,
+    "first_primary_and_traceback": true,
+    "partial_and_unknown_preserved": true
+  },
+  "not_claimed": [
+    "All finite searches closed their gaps",
+    "Whole HCSN label domain",
+    "Natural calibration",
+    "Actual host cost",
+    "Any actual source/fixture/candidate/reference execution"
+  ],
+  "author": {
+    "ast": 0,
+    "imports": 0,
+    "fixture_calls": 0,
+    "candidate_calls": 0,
+    "reference_calls": 0,
+    "provider_calls": 0,
+    "git_ref_changes": 0
+  },
+  "next_step": "ROOT independent one-runtime-file delta review, then Runtime binds the V2 freeze and one concrete execution.",
+  "revision": {
+    "required_finding": "R1 complete local Failure record after expected refusal was not durable",
+    "changed_runtime": "science_repo/fixed_law_probability_qualification_v1/q_candidate.py",
+    "new_state_field": "candidate_observation_failure",
+    "new_output_names": 0,
+    "new_candidates": 0,
+    "new_tests": 0,
+    "patch": {
+      "path": "REVISION_V2.patch",
+      "blob": "047547ec5967b9dc19eb6ccd4bf56975a5fb1920",
+      "bytes": 1046,
+      "sha256": "2db51f8307598e648e2fa5673020137db48a472fb3ff25db7e43eb77924bb600"
+    },
+    "explanation": {
+      "path": "REVISION_V2_ZH.md",
+      "blob": "1381f1b08b3af5590b0abae0f3f413887e410550",
+      "bytes": 3999,
+      "sha256": "3a680176f37a009f1cac038640978f39faa243db37b2bc60e3b8b70de2f8d4b7"
+    },
+    "legacy_freeze_filename_preserved": true,
+    "original_v1_packet": "3f5e925cbf3331b0dcbf4377e32848468c2eb739"
+  }
+}

@@ -1,0 +1,149 @@
+{
+  "schema": "hepta.hcsn.frozen-readout-ridge-independent-review.v1",
+  "scope": "Read-only static review and recomputation from frozen saved heads/data; no solve, RLS update, body forward or scientific refitting executed. Validation cost is excluded from original timing.",
+  "protocol_sha256": "d518346d6e335761bb87b5b7ba698856eaba731d202540745743b71e49bfc034",
+  "script_sha256": "eb0861790386b8dbefec02b8ff29cf541b4dc5573646c5910997e806dac0d34d",
+  "archive_sha256": "68004d36837b091dd4c0f6cf22163d8ba66438f7d8488cb4d6b1048f90b0725f",
+  "input_and_source_identities_checked": 10,
+  "artifact_identities_checked": 3,
+  "baseline_layout_checks": {
+    "fit": {
+      "rows": 256,
+      "unique_ids": 256,
+      "explicit_native_layout_logit_max_abs_error": 0.0,
+      "predictions_equal": true
+    },
+    "development": {
+      "rows": 1495,
+      "unique_ids": 1495,
+      "explicit_native_layout_logit_max_abs_error": 0.0,
+      "predictions_equal": true
+    }
+  },
+  "parameter_partition": {
+    "frozen_raw": 76,
+    "editable_head_raw": 90,
+    "prefix_bytes_unchanged": 608,
+    "candidate_head_matches_saved_batch": true
+  },
+  "recomputed_metrics": {
+    "baseline": {
+      "fit": {
+        "mean_ce": 0.8309671709835367,
+        "correct": 195,
+        "squared_data_loss_sum": 34976.63817905991,
+        "prior_penalty": 0.0,
+        "regularized_squared_objective": 34976.63817905991
+      },
+      "development": {
+        "mean_ce": 0.8831609065662779,
+        "correct": 1135,
+        "squared_data_loss_sum": 200229.1501582995,
+        "prior_penalty": 0.0,
+        "regularized_squared_objective": 200229.1501582995
+      }
+    },
+    "batch": {
+      "fit": {
+        "mean_ce": 1.8241077713258154,
+        "correct": 181,
+        "squared_data_loss_sum": 194.95834180953636,
+        "prior_penalty": 546.8973477648832,
+        "regularized_squared_objective": 741.8556895744196
+      },
+      "development": {
+        "mean_ce": 1.8462851004751264,
+        "correct": 1019,
+        "squared_data_loss_sum": 1224.994725870947,
+        "prior_penalty": 546.8973477648832,
+        "regularized_squared_objective": 1771.89207363583
+      }
+    },
+    "stream": {
+      "fit": {
+        "mean_ce": 1.8241077713258154,
+        "correct": 181,
+        "squared_data_loss_sum": 194.95834180953634,
+        "prior_penalty": 546.8973477648834,
+        "regularized_squared_objective": 741.8556895744198
+      },
+      "development": {
+        "mean_ce": 1.8462851004751264,
+        "correct": 1019,
+        "squared_data_loss_sum": 1224.9947258709467,
+        "prior_penalty": 546.8973477648834,
+        "regularized_squared_objective": 1771.89207363583
+      }
+    }
+  },
+  "maximum_recomputed_metric_delta": 2.220446049250313e-16,
+  "scaled_normal_equation_residuals": {
+    "baseline": 20.647997904311406,
+    "batch": 3.876182383280957e-15,
+    "stream": 5.5862628464931445e-15
+  },
+  "batch_rls_max_abs_weight_difference": 3.552713678800501e-15,
+  "rls_inverse_max_abs_residual_unscaled": 3.312627949725311e-14,
+  "directional_validation": {
+    "point": "original W0",
+    "direction": "normalized cos(arange(90)+0.25)",
+    "step": 1e-05,
+    "objective_evaluations": 2,
+    "analytic": 575.9990540547916,
+    "central_difference": 575.9990541264415,
+    "scaled_difference": 6.214223458862028e-11
+  },
+  "findings": [
+    {
+      "severity": "nonblocking_label",
+      "field": "checks.rls_inverse_scaled_residual",
+      "observation": "The saved field is actually maxabs(SP-I), not a normalized residual. Numerical result is small; no impact on the stationarity checks or README conclusions."
+    }
+  ],
+  "conclusion": "No blocking identity/indexing/objective or development-selection issue found. Squared objective improves while CE/accuracy degrade, as reported. Method-only single-run timings do not establish full-network speed.",
+  "date": "2026-12-22",
+  "timezone": "America/New_York",
+  "reviewed_module": "tools/hcsn/frozen_readout_rls_20261222",
+  "validation_work": {
+    "new_fits": 0,
+    "batch_solves": 0,
+    "rls_updates": 0,
+    "body_forwards": 0,
+    "body_vjps": 0,
+    "saved_head_split_metric_recomputations": 6,
+    "directional_objective_evaluations": 2,
+    "included_in_original_training_timing": false
+  },
+  "reviewed_artifacts": {
+    "tools/hcsn/frozen_readout_rls_20261222/run.py": {
+      "bytes": 12607,
+      "sha256": "eb0861790386b8dbefec02b8ff29cf541b4dc5573646c5910997e806dac0d34d"
+    },
+    "tools/hcsn/frozen_readout_rls_20261222/PROTOCOL.json": {
+      "bytes": 4939,
+      "sha256": "d518346d6e335761bb87b5b7ba698856eaba731d202540745743b71e49bfc034"
+    },
+    "tools/hcsn/frozen_readout_rls_20261222/RESULTS.json": {
+      "bytes": 8865,
+      "sha256": "cdd5daf84b3c205f3550c26b26a9b348b73e1642181999328061521b36144c6f"
+    },
+    "tools/hcsn/frozen_readout_rls_20261222/ROW_IDS.json": {
+      "bytes": 9135,
+      "sha256": "aceeff2676b9c4c360f2a5d12d41abd655146ba197dc2f75e2b4adfcf406185d"
+    },
+    "tools/hcsn/frozen_readout_rls_20261222/READOUTS.npz": {
+      "bytes": 3830,
+      "sha256": "e92d86441682fe99646610a553ed16e4e306d91b89911981e6be61ca66d43761"
+    },
+    "tools/hcsn/frozen_readout_rls_20261222/CANDIDATE.f64le": {
+      "bytes": 1328,
+      "sha256": "772d826047843aa4f7f8cd065f1b5df6c7664eb1536d24600207a0db5efe6717"
+    }
+  },
+  "original_layout_sources": [
+    "tools/hcsn/reflected_network_20261221/network.rs",
+    "tools/hcsn/reflected_network_20261221/data.rs",
+    "tools/hcsn/reflected_comparison_20261221/batch.rs"
+  ],
+  "frozen_receipt_unchanged": true
+}

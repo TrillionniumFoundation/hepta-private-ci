@@ -1,0 +1,872 @@
+{
+  "adaptation_activated_families": 24,
+  "adaptive_minus_control_assessment": {
+    "fixed_monotone_gate": {
+      "losses": 0,
+      "mean": 7.69030959085464e-10,
+      "ties": 0,
+      "wins": 24,
+      "worst": 2.6537705719942654e-10
+    },
+    "fixed_unconditional": {
+      "losses": 0,
+      "mean": 4.852983866542685e-09,
+      "ties": 0,
+      "wins": 24,
+      "worst": 2.740137333691343e-10
+    }
+  },
+  "additional_assessment_world_scores": 3072,
+  "all_fits_completed_before_assessment_generation": true,
+  "arms": {
+    "fixed_monotone_gate": {
+      "accepted_objective_decreases": 0,
+      "accepted_proposals": 176,
+      "accepted_two_cycles": 0,
+      "candidate_objective_decreases": 24,
+      "candidate_proposals": 200,
+      "certified_accepted_steps": 176,
+      "equal_families": 0,
+      "improved_families": 24,
+      "logical_counts": {
+        "candidate_world_scores": 2400,
+        "gradient_world_evaluations": 2400,
+        "initial_and_final_world_scores": 576,
+        "interval_world_evaluations": 2688,
+        "native_scalar_calls": 400,
+        "reference_world_evaluations": 2400
+      },
+      "mean_assessment_gain": 9.227956767197106e-07,
+      "mean_assessment_ndu": -7.776775885851843e-10,
+      "native_calls": 400,
+      "rejected_proposals": 24,
+      "repeated_accepted_states": 0,
+      "stop_reasons": {
+        "unchanged_fixed_proposal_rejected": 24
+      },
+      "training_cpu_seconds_including_all_diagnostics": 2.9930084090000078,
+      "training_wall_seconds_including_all_diagnostics": 3.058010065993585,
+      "unused_candidate_budget": 952,
+      "worsened_families": 0,
+      "worst_assessment_gain": 2.2213573350688514e-08,
+      "zero_actual_updates": 0
+    },
+    "fixed_unconditional": {
+      "accepted_objective_decreases": 496,
+      "accepted_proposals": 1152,
+      "accepted_two_cycles": 960,
+      "candidate_objective_decreases": 496,
+      "candidate_proposals": 1152,
+      "certified_accepted_steps": 656,
+      "equal_families": 0,
+      "improved_families": 24,
+      "logical_counts": {
+        "candidate_world_scores": 13824,
+        "gradient_world_evaluations": 13824,
+        "initial_and_final_world_scores": 576,
+        "interval_world_evaluations": 14112,
+        "native_scalar_calls": 2304,
+        "reference_world_evaluations": 13824
+      },
+      "mean_assessment_gain": 9.187117238122534e-07,
+      "mean_assessment_ndu": -4.861630496042406e-09,
+      "native_calls": 2304,
+      "rejected_proposals": 0,
+      "repeated_accepted_states": 960,
+      "stop_reasons": {
+        "candidate_budget_exhausted": 24
+      },
+      "training_cpu_seconds_including_all_diagnostics": 16.32990375199999,
+      "training_wall_seconds_including_all_diagnostics": 16.584779292003077,
+      "unused_candidate_budget": 0,
+      "worsened_families": 0,
+      "worst_assessment_gain": 2.2213573350688514e-08,
+      "zero_actual_updates": 0
+    },
+    "monotone_backtracking": {
+      "accepted_objective_decreases": 0,
+      "accepted_proposals": 205,
+      "accepted_two_cycles": 0,
+      "candidate_objective_decreases": 136,
+      "candidate_proposals": 877,
+      "certified_accepted_steps": 205,
+      "equal_families": 0,
+      "improved_families": 24,
+      "logical_counts": {
+        "candidate_world_scores": 10524,
+        "gradient_world_evaluations": 10524,
+        "initial_and_final_world_scores": 576,
+        "interval_world_evaluations": 10812,
+        "native_scalar_calls": 1754,
+        "reference_world_evaluations": 10524
+      },
+      "mean_assessment_gain": 9.23564707678796e-07,
+      "mean_assessment_ndu": -8.64662949972034e-12,
+      "native_calls": 1754,
+      "rejected_proposals": 672,
+      "repeated_accepted_states": 0,
+      "stop_reasons": {
+        "minimum_step_rejected": 24
+      },
+      "training_cpu_seconds_including_all_diagnostics": 11.933066524000004,
+      "training_wall_seconds_including_all_diagnostics": 12.036424807003641,
+      "unused_candidate_budget": 275,
+      "worsened_families": 0,
+      "worst_assessment_gain": 2.2487587084057647e-08,
+      "zero_actual_updates": 0
+    }
+  },
+  "families": [
+    {
+      "adaptation_activated": true,
+      "adaptive_minus_fixed_gate_training_interval": [
+        2.8996042866735103e-10,
+        2.899604301468215e-10
+      ],
+      "arms": {
+        "fixed_monotone_gate": {
+          "assessment_gain": 2.2213573350688514e-08,
+          "assessment_ndu": -2.767324479651782e-10
+        },
+        "fixed_unconditional": {
+          "assessment_gain": 2.2213573350688514e-08,
+          "assessment_ndu": -2.767324479651782e-10
+        },
+        "monotone_backtracking": {
+          "assessment_gain": 2.2487587084057647e-08,
+          "assessment_ndu": -2.718714596043924e-12
+        }
+      },
+      "catalog": {
+        "center_denominator": 128,
+        "center_numerator": -9,
+        "gamma": -0.125,
+        "q_denominator": 64
+      },
+      "initial_assessment_ndu": -2.249030579865369e-08,
+      "mechanism_qualified": true,
+      "seed": 277001
+    },
+    {
+      "adaptation_activated": true,
+      "adaptive_minus_fixed_gate_training_interval": [
+        3.3402747852831657e-10,
+        3.340274800139045e-10
+      ],
+      "arms": {
+        "fixed_monotone_gate": {
+          "assessment_gain": 2.6775715691714428e-08,
+          "assessment_ndu": -3.4903213182629455e-10
+        },
+        "fixed_unconditional": {
+          "assessment_gain": 2.6775715691714428e-08,
+          "assessment_ndu": -3.4903213182629455e-10
+        },
+        "monotone_backtracking": {
+          "assessment_gain": 2.7120180400914877e-08,
+          "assessment_ndu": -4.567422625843734e-12
+        }
+      },
+      "catalog": {
+        "center_denominator": 128,
+        "center_numerator": -9,
+        "gamma": -0.15,
+        "q_denominator": 64
+      },
+      "initial_assessment_ndu": -2.7124747823540722e-08,
+      "mechanism_qualified": true,
+      "seed": 277002
+    },
+    {
+      "adaptation_activated": true,
+      "adaptive_minus_fixed_gate_training_interval": [
+        1.0669397211639104e-09,
+        1.0669397241541385e-09
+      ],
+      "arms": {
+        "fixed_monotone_gate": {
+          "assessment_gain": 8.910804477459606e-08,
+          "assessment_ndu": -1.1519149722509251e-09
+        },
+        "fixed_unconditional": {
+          "assessment_gain": 8.910804477459606e-08,
+          "assessment_ndu": -1.1519149722509251e-09
+        },
+        "monotone_backtracking": {
+          "assessment_gain": 9.024745372482531e-08,
+          "assessment_ndu": -1.2506022021680144e-11
+        }
+      },
+      "catalog": {
+        "center_denominator": 128,
+        "center_numerator": -9,
+        "gamma": -0.125,
+        "q_denominator": 32
+      },
+      "initial_assessment_ndu": -9.025995974684699e-08,
+      "mechanism_qualified": true,
+      "seed": 277003
+    },
+    {
+      "adaptation_activated": true,
+      "adaptive_minus_fixed_gate_training_interval": [
+        1.567242959034463e-09,
+        1.5672429619535541e-09
+      ],
+      "arms": {
+        "fixed_monotone_gate": {
+          "assessment_gain": 1.0655210421811675e-07,
+          "assessment_ndu": -1.336578417764476e-09
+        },
+        "fixed_unconditional": {
+          "assessment_gain": 1.0655210421811675e-07,
+          "assessment_ndu": -1.336578417764476e-09
+        },
+        "monotone_backtracking": {
+          "assessment_gain": 1.0787171717561695e-07,
+          "assessment_ndu": -1.696546026426714e-11
+        }
+      },
+      "catalog": {
+        "center_denominator": 128,
+        "center_numerator": -9,
+        "gamma": -0.15,
+        "q_denominator": 32
+      },
+      "initial_assessment_ndu": -1.0788868263588122e-07,
+      "mechanism_qualified": true,
+      "seed": 277004
+    },
+    {
+      "adaptation_activated": true,
+      "adaptive_minus_fixed_gate_training_interval": [
+        2.842301401425879e-10,
+        2.842301416251192e-10
+      ],
+      "arms": {
+        "fixed_monotone_gate": {
+          "assessment_gain": 2.2260228986986655e-08,
+          "assessment_ndu": -2.7652508444600023e-10
+        },
+        "fixed_unconditional": {
+          "assessment_gain": 2.2260228986986655e-08,
+          "assessment_ndu": -2.7652508444600023e-10
+        },
+        "monotone_backtracking": {
+          "assessment_gain": 2.2534307235776283e-08,
+          "assessment_ndu": -2.4468356563707173e-12
+        }
+      },
+      "catalog": {
+        "center_denominator": 128,
+        "center_numerator": 9,
+        "gamma": -0.125,
+        "q_denominator": 64
+      },
+      "initial_assessment_ndu": -2.2536754071432654e-08,
+      "mechanism_qualified": true,
+      "seed": 277005
+    },
+    {
+      "adaptation_activated": true,
+      "adaptive_minus_fixed_gate_training_interval": [
+        3.480459157508394e-10,
+        3.480459172307823e-10
+      ],
+      "arms": {
+        "fixed_monotone_gate": {
+          "assessment_gain": 2.6759734121122443e-08,
+          "assessment_ndu": -3.377116087348069e-10
+        },
+        "fixed_unconditional": {
+          "assessment_gain": 2.6759734121122443e-08,
+          "assessment_ndu": -3.377116087348069e-10
+        },
+        "monotone_backtracking": {
+          "assessment_gain": 2.7093857031799144e-08,
+          "assessment_ndu": -3.588698058104121e-12
+        }
+      },
+      "catalog": {
+        "center_denominator": 128,
+        "center_numerator": 9,
+        "gamma": -0.15,
+        "q_denominator": 64
+      },
+      "initial_assessment_ndu": -2.709744572985725e-08,
+      "mechanism_qualified": true,
+      "seed": 277006
+    },
+    {
+      "adaptation_activated": true,
+      "adaptive_minus_fixed_gate_training_interval": [
+        1.0442207989415006e-09,
+        1.0442208019372925e-09
+      ],
+      "arms": {
+        "fixed_monotone_gate": {
+          "assessment_gain": 8.962341085974818e-08,
+          "assessment_ndu": -1.1709583505095682e-09
+        },
+        "fixed_unconditional": {
+          "assessment_gain": 8.962341085974818e-08,
+          "assessment_ndu": -1.1709583505095682e-09
+        },
+        "monotone_backtracking": {
+          "assessment_gain": 9.078077557855952e-08,
+          "assessment_ndu": -1.359363169822206e-11
+        }
+      },
+      "catalog": {
+        "center_denominator": 128,
+        "center_numerator": 9,
+        "gamma": -0.125,
+        "q_denominator": 32
+      },
+      "initial_assessment_ndu": -9.079436921025775e-08,
+      "mechanism_qualified": true,
+      "seed": 277007
+    },
+    {
+      "adaptation_activated": true,
+      "adaptive_minus_fixed_gate_training_interval": [
+        1.308826810127425e-09,
+        1.3088268131105202e-09
+      ],
+      "arms": {
+        "fixed_monotone_gate": {
+          "assessment_gain": 1.0750962033809995e-07,
+          "assessment_ndu": -1.3941203676573568e-09
+        },
+        "fixed_unconditional": {
+          "assessment_gain": 1.0750962033809995e-07,
+          "assessment_ndu": -1.3941203676573568e-09
+        },
+        "monotone_backtracking": {
+          "assessment_gain": 1.088880808420346e-07,
+          "assessment_ndu": -1.5659863722713588e-11
+        }
+      },
+      "catalog": {
+        "center_denominator": 128,
+        "center_numerator": 9,
+        "gamma": -0.15,
+        "q_denominator": 32
+      },
+      "initial_assessment_ndu": -1.089037407057573e-07,
+      "mechanism_qualified": true,
+      "seed": 277008
+    },
+    {
+      "adaptation_activated": true,
+      "adaptive_minus_fixed_gate_training_interval": [
+        2.7262804944939707e-10,
+        2.726280508647208e-10
+      ],
+      "arms": {
+        "fixed_monotone_gate": {
+          "assessment_gain": 2.0234507472530016e-07,
+          "assessment_ndu": -2.7067895667606436e-10
+        },
+        "fixed_unconditional": {
+          "assessment_gain": 2.0007532593456058e-07,
+          "assessment_ndu": -2.5404277474156415e-09
+        },
+        "monotone_backtracking": {
+          "assessment_gain": 2.026126271744904e-07,
+          "assessment_ndu": -3.126507485821175e-12
+        }
+      },
+      "catalog": {
+        "center_denominator": 128,
+        "center_numerator": -27,
+        "gamma": -0.125,
+        "q_denominator": 64
+      },
+      "initial_assessment_ndu": -2.026157536819762e-07,
+      "mechanism_qualified": true,
+      "seed": 277009
+    },
+    {
+      "adaptation_activated": true,
+      "adaptive_minus_fixed_gate_training_interval": [
+        3.4108402884912623e-10,
+        3.4108403026502814e-10
+      ],
+      "arms": {
+        "fixed_monotone_gate": {
+          "assessment_gain": 2.423722907865685e-07,
+          "assessment_ndu": -3.3461153041749117e-10
+        },
+        "fixed_unconditional": {
+          "assessment_gain": 2.39690553537527e-07,
+          "assessment_ndu": -3.0163487794590232e-09
+        },
+        "monotone_backtracking": {
+          "assessment_gain": 2.427038029896337e-07,
+          "assessment_ndu": -3.0993273522975664e-12
+        }
+      },
+      "catalog": {
+        "center_denominator": 128,
+        "center_numerator": -27,
+        "gamma": -0.15,
+        "q_denominator": 64
+      },
+      "initial_assessment_ndu": -2.42706902316986e-07,
+      "mechanism_qualified": true,
+      "seed": 277010
+    },
+    {
+      "adaptation_activated": true,
+      "adaptive_minus_fixed_gate_training_interval": [
+        1.2327866851909524e-09,
+        1.232786688060412e-09
+      ],
+      "arms": {
+        "fixed_monotone_gate": {
+          "assessment_gain": 8.046958529814446e-07,
+          "assessment_ndu": -1.1595348555796665e-09
+        },
+        "fixed_unconditional": {
+          "assessment_gain": 7.959335032633552e-07,
+          "assessment_ndu": -9.921884573669025e-09
+        },
+        "monotone_backtracking": {
+          "assessment_gain": 8.058423384492486e-07,
+          "assessment_ndu": -1.304938777562625e-11
+        }
+      },
+      "catalog": {
+        "center_denominator": 128,
+        "center_numerator": -27,
+        "gamma": -0.125,
+        "q_denominator": 32
+      },
+      "initial_assessment_ndu": -8.058553878370242e-07,
+      "mechanism_qualified": true,
+      "seed": 277011
+    },
+    {
+      "adaptation_activated": true,
+      "adaptive_minus_fixed_gate_training_interval": [
+        1.2809799849189935e-09,
+        1.2809799877506817e-09
+      ],
+      "arms": {
+        "fixed_monotone_gate": {
+          "assessment_gain": 9.641498730250997e-07,
+          "assessment_ndu": -1.4039115436819647e-09
+        },
+        "fixed_unconditional": {
+          "assessment_gain": 9.536784929343447e-07,
+          "assessment_ndu": -1.1875291634436868e-08
+        },
+        "monotone_backtracking": {
+          "assessment_gain": 9.655387771729585e-07,
+          "assessment_ndu": -1.5007395823040826e-11
+        }
+      },
+      "catalog": {
+        "center_denominator": 128,
+        "center_numerator": -27,
+        "gamma": -0.15,
+        "q_denominator": 32
+      },
+      "initial_assessment_ndu": -9.655537845687815e-07,
+      "mechanism_qualified": true,
+      "seed": 277012
+    },
+    {
+      "adaptation_activated": true,
+      "adaptive_minus_fixed_gate_training_interval": [
+        2.8416189242784476e-10,
+        2.8416189384351035e-10
+      ],
+      "arms": {
+        "fixed_monotone_gate": {
+          "assessment_gain": 2.0355107567027485e-07,
+          "assessment_ndu": -2.7265504442975665e-10
+        },
+        "fixed_unconditional": {
+          "assessment_gain": 2.0128819266047416e-07,
+          "assessment_ndu": -2.535538054230444e-09
+        },
+        "monotone_backtracking": {
+          "assessment_gain": 2.038207401251642e-07,
+          "assessment_ndu": -2.9905895404027297e-12
+        }
+      },
+      "catalog": {
+        "center_denominator": 128,
+        "center_numerator": 27,
+        "gamma": -0.125,
+        "q_denominator": 64
+      },
+      "initial_assessment_ndu": -2.038237307147046e-07,
+      "mechanism_qualified": true,
+      "seed": 277013
+    },
+    {
+      "adaptation_activated": true,
+      "adaptive_minus_fixed_gate_training_interval": [
+        2.9227711398468235e-10,
+        2.9227711539851403e-10
+      ],
+      "arms": {
+        "fixed_monotone_gate": {
+          "assessment_gain": 2.4382648116359676e-07,
+          "assessment_ndu": -3.4740158269679633e-10
+        },
+        "fixed_unconditional": {
+          "assessment_gain": 2.411943562729283e-07,
+          "assessment_ndu": -2.9795264733652567e-09
+        },
+        "monotone_backtracking": {
+          "assessment_gain": 2.4417094655009235e-07,
+          "assessment_ndu": -2.9361962012242424e-12
+        }
+      },
+      "catalog": {
+        "center_denominator": 128,
+        "center_numerator": 27,
+        "gamma": -0.15,
+        "q_denominator": 64
+      },
+      "initial_assessment_ndu": -2.4417388274629357e-07,
+      "mechanism_qualified": true,
+      "seed": 277014
+    },
+    {
+      "adaptation_activated": true,
+      "adaptive_minus_fixed_gate_training_interval": [
+        1.1597042651420094e-09,
+        1.1597042679736991e-09
+      ],
+      "arms": {
+        "fixed_monotone_gate": {
+          "assessment_gain": 8.167604929440848e-07,
+          "assessment_ndu": -1.0915803993264564e-09
+        },
+        "fixed_unconditional": {
+          "assessment_gain": 8.077052925783494e-07,
+          "assessment_ndu": -1.0146780765061823e-08
+        },
+        "monotone_backtracking": {
+          "assessment_gain": 8.178390234695664e-07,
+          "assessment_ndu": -1.304987384483546e-11
+        }
+      },
+      "catalog": {
+        "center_denominator": 128,
+        "center_numerator": 27,
+        "gamma": -0.125,
+        "q_denominator": 32
+      },
+      "initial_assessment_ndu": -8.178520733434112e-07,
+      "mechanism_qualified": true,
+      "seed": 277015
+    },
+    {
+      "adaptation_activated": true,
+      "adaptive_minus_fixed_gate_training_interval": [
+        1.335922110740016e-09,
+        1.335922113571303e-09
+      ],
+      "arms": {
+        "fixed_monotone_gate": {
+          "assessment_gain": 9.801626990309689e-07,
+          "assessment_ndu": -1.3502736543146622e-09
+        },
+        "fixed_unconditional": {
+          "assessment_gain": 9.694618785680616e-07,
+          "assessment_ndu": -1.205109411722185e-08
+        },
+        "monotone_backtracking": {
+          "assessment_gain": 9.814986178930379e-07,
+          "assessment_ndu": -1.4354792245609034e-11
+        }
+      },
+      "catalog": {
+        "center_denominator": 128,
+        "center_numerator": 27,
+        "gamma": -0.15,
+        "q_denominator": 32
+      },
+      "initial_assessment_ndu": -9.815129726852834e-07,
+      "mechanism_qualified": true,
+      "seed": 277016
+    },
+    {
+      "adaptation_activated": true,
+      "adaptive_minus_fixed_gate_training_interval": [
+        2.667650291644539e-10,
+        2.667650307518074e-10
+      ],
+      "arms": {
+        "fixed_monotone_gate": {
+          "assessment_gain": 7.774306243642295e-07,
+          "assessment_ndu": -2.897799894961038e-10
+        },
+        "fixed_unconditional": {
+          "assessment_gain": 7.752373648237721e-07,
+          "assessment_ndu": -2.4830395299535517e-09
+        },
+        "monotone_backtracking": {
+          "assessment_gain": 7.777176856509108e-07,
+          "assessment_ndu": -2.7187028148330853e-12
+        }
+      },
+      "catalog": {
+        "center_denominator": 128,
+        "center_numerator": -53,
+        "gamma": -0.125,
+        "q_denominator": 64
+      },
+      "initial_assessment_ndu": -7.777204043537256e-07,
+      "mechanism_qualified": true,
+      "seed": 277017
+    },
+    {
+      "adaptation_activated": true,
+      "adaptive_minus_fixed_gate_training_interval": [
+        2.8531811776871453e-10,
+        2.853181193545582e-10
+      ],
+      "arms": {
+        "fixed_monotone_gate": {
+          "assessment_gain": 9.307092199405019e-07,
+          "assessment_ndu": -3.278306816653447e-10
+        },
+        "fixed_unconditional": {
+          "assessment_gain": 9.27993539381834e-07,
+          "assessment_ndu": -3.04351124033323e-09
+        },
+        "monotone_backtracking": {
+          "assessment_gain": 9.310328094222627e-07,
+          "assessment_ndu": -4.241199904459038e-12
+        }
+      },
+      "catalog": {
+        "center_denominator": 128,
+        "center_numerator": -53,
+        "gamma": -0.15,
+        "q_denominator": 64
+      },
+      "initial_assessment_ndu": -9.310370506221672e-07,
+      "mechanism_qualified": true,
+      "seed": 277018
+    },
+    {
+      "adaptation_activated": true,
+      "adaptive_minus_fixed_gate_training_interval": [
+        1.2078957109011143e-09,
+        1.2078957141312182e-09
+      ],
+      "arms": {
+        "fixed_monotone_gate": {
+          "assessment_gain": 3.088249044841023e-06,
+          "assessment_ndu": -1.1068006324033764e-09
+        },
+        "fixed_unconditional": {
+          "assessment_gain": 3.079263497720278e-06,
+          "assessment_ndu": -1.0092347753148431e-08
+        },
+        "monotone_backtracking": {
+          "assessment_gain": 3.0893433391240556e-06,
+          "assessment_ndu": -1.2506349370781619e-11
+        }
+      },
+      "catalog": {
+        "center_denominator": 128,
+        "center_numerator": -53,
+        "gamma": -0.125,
+        "q_denominator": 32
+      },
+      "initial_assessment_ndu": -3.0893558454734264e-06,
+      "mechanism_qualified": true,
+      "seed": 277019
+    },
+    {
+      "adaptation_activated": true,
+      "adaptive_minus_fixed_gate_training_interval": [
+        1.335922110550857e-09,
+        1.335922113725323e-09
+      ],
+      "arms": {
+        "fixed_monotone_gate": {
+          "assessment_gain": 3.6980176604643173e-06,
+          "assessment_ndu": -1.3476658587911522e-09
+        },
+        "fixed_unconditional": {
+          "assessment_gain": 3.687316848682116e-06,
+          "assessment_ndu": -1.20484776409927e-08
+        },
+        "monotone_backtracking": {
+          "assessment_gain": 3.699353581493051e-06,
+          "assessment_ndu": -1.1744830057651094e-11
+        }
+      },
+      "catalog": {
+        "center_denominator": 128,
+        "center_numerator": -53,
+        "gamma": -0.15,
+        "q_denominator": 32
+      },
+      "initial_assessment_ndu": -3.6993653263231087e-06,
+      "mechanism_qualified": true,
+      "seed": 277020
+    },
+    {
+      "adaptation_activated": true,
+      "adaptive_minus_fixed_gate_training_interval": [
+        3.0743381962286504e-10,
+        3.0743382104028353e-10
+      ],
+      "arms": {
+        "fixed_monotone_gate": {
+          "assessment_gain": 7.858606318196318e-07,
+          "assessment_ndu": -2.6836762717489217e-10
+        },
+        "fixed_unconditional": {
+          "assessment_gain": 7.83582185976053e-07,
+          "assessment_ndu": -2.546813470753765e-09
+        },
+        "monotone_backtracking": {
+          "assessment_gain": 7.861260088768312e-07,
+          "assessment_ndu": -2.9905699754656165e-12
+        }
+      },
+      "catalog": {
+        "center_denominator": 128,
+        "center_numerator": 53,
+        "gamma": -0.125,
+        "q_denominator": 64
+      },
+      "initial_assessment_ndu": -7.861289994468067e-07,
+      "mechanism_qualified": true,
+      "seed": 277021
+    },
+    {
+      "adaptation_activated": true,
+      "adaptive_minus_fixed_gate_training_interval": [
+        2.9235479599634017e-10,
+        2.923547974107983e-10
+      ],
+      "arms": {
+        "fixed_monotone_gate": {
+          "assessment_gain": 9.457035453312506e-07,
+          "assessment_ndu": -3.5092733475659364e-10
+        },
+        "fixed_unconditional": {
+          "assessment_gain": 9.430844222609432e-07,
+          "assessment_ndu": -2.9700504050640413e-09
+        },
+        "monotone_backtracking": {
+          "assessment_gain": 9.460507208311736e-07,
+          "assessment_ndu": -3.7518348335859515e-12
+        }
+      },
+      "catalog": {
+        "center_denominator": 128,
+        "center_numerator": 53,
+        "gamma": -0.15,
+        "q_denominator": 64
+      },
+      "initial_assessment_ndu": -9.460544726660072e-07,
+      "mechanism_qualified": true,
+      "seed": 277022
+    },
+    {
+      "adaptation_activated": true,
+      "adaptive_minus_fixed_gate_training_interval": [
+        1.2327909524380978e-09,
+        1.2327909553294376e-09
+      ],
+      "arms": {
+        "fixed_monotone_gate": {
+          "assessment_gain": 3.1670330077387075e-06,
+          "assessment_ndu": -1.1491995979599635e-09
+        },
+        "fixed_unconditional": {
+          "assessment_gain": 3.1582358780742514e-06,
+          "assessment_ndu": -9.946329262416054e-09
+        },
+        "monotone_backtracking": {
+          "assessment_gain": 3.16817024539001e-06,
+          "assessment_ndu": -1.1961946657592839e-11
+        }
+      },
+      "catalog": {
+        "center_denominator": 128,
+        "center_numerator": 53,
+        "gamma": -0.125,
+        "q_denominator": 32
+      },
+      "initial_assessment_ndu": -3.1681822073366676e-06,
+      "mechanism_qualified": true,
+      "seed": 277023
+    },
+    {
+      "adaptation_activated": true,
+      "adaptive_minus_fixed_gate_training_interval": [
+        1.450262260652023e-09,
+        1.450262263527511e-09
+      ],
+      "arms": {
+        "fixed_monotone_gate": {
+          "assessment_gain": 3.805426234104981e-06,
+          "assessment_ndu": -1.2994694555195331e-09
+        },
+        "fixed_unconditional": {
+          "assessment_gain": 3.794537606484159e-06,
+          "assessment_ndu": -1.2188097076341428e-08
+        },
+        "monotone_backtracking": {
+          "assessment_gain": 3.8067077606050336e-06,
+          "assessment_ndu": -1.794295546681622e-11
+        }
+      },
+      "catalog": {
+        "center_denominator": 128,
+        "center_numerator": 53,
+        "gamma": -0.15,
+        "q_denominator": 32
+      },
+      "initial_assessment_ndu": -3.8067257035605004e-06,
+      "mechanism_qualified": true,
+      "seed": 277024
+    }
+  ],
+  "full_lifecycle_net_benefit_claimed": false,
+  "independent_data_custody": false,
+  "maximum_native_calls": 6912,
+  "mechanism_qualified_families": 24,
+  "native": {
+    "calls": 4458,
+    "image_sha256": "89f1f72ae942c163dc481579fb56ccaf75512ae69a81641d7c512f514d27f099",
+    "journal": {
+      "all_intents_completed": true,
+      "bytes": 1196904,
+      "durability": "flush and fsync before invocation and after validated return",
+      "intent_sequences": 4458,
+      "schema": "hepta.cell.native-call-journal.v1",
+      "sha256": "435ecb24000a3c3e22c00067e6cff1bb83cbb7a20144c8f6155aa2c98930e6be",
+      "unresolved_intent_means": "native call may or may not have executed; do not retry or count as zero",
+      "validated_return_sequences": 4458
+    },
+    "loading": "sealed memfd; RTLD_LOCAL|RTLD_NOW; bounded research child",
+    "mismatches": 0,
+    "production_owner_or_adoption_authority": false,
+    "trace_sha256": "45f01ca69f31578797e8a3494778337770c82a6b84cfc34c24d073006db19d10"
+  },
+  "native_forward_or_gradient": false,
+  "new_agentd_acknowledgements": 0,
+  "production_nonlinear_ndu_registered": false,
+  "protocol": "cells-ndu-T7-interior-peak-step-control-20261227-v1",
+  "schema": "hepta.cell.ndu-T7-results.v1",
+  "scope": "Artificial interior-peak tied-policy mechanism study; exact known finite model; not real Agent or general task quality.",
+  "total_child_cpu_seconds": 31.684985463,
+  "total_child_wall_seconds": 32.104779229004635,
+  "true_model_known": true
+}

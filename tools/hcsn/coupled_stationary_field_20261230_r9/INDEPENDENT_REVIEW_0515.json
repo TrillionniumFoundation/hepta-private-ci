@@ -1,0 +1,75 @@
+{
+  "schema": "hepta.hcsn.coupled-stationary-field.independent-static-review.v1",
+  "reviewed_commit": "0515e0751ddec6eed06be6f039176be0a2e95b52",
+  "scope": "Static mathematical/source review only; no import, compiler execution, solver or arithmetic qualification.",
+  "execution": {
+    "imports": 0,
+    "compiler_runs": 0,
+    "financial_evaluations": 0,
+    "rate_solves": 0,
+    "network_iterations": 0,
+    "ode_solves": 0,
+    "arithmetic_qualification_runs": 0
+  },
+  "sources": [
+    {
+      "path": "tools/hcsn/coupled_stationary_field_20261230_r9/THEORY_ZH.md",
+      "git_blob_sha": "4a8f51a209961ebe07c3863fc4aa0ec9113322f3"
+    },
+    {
+      "path": "tools/hcsn/coupled_stationary_field_20261230_r9/compile_fields.py",
+      "git_blob_sha": "91c9468e7e87c7a31730bf6e0aa1c56caa6ffda8"
+    },
+    {
+      "path": "tools/hcsn/coupled_stationary_field_20261230_r9/STATUS.json",
+      "git_blob_sha": "3c437d0a4623d6c7bba670fb4bebb22065a5e0b4"
+    }
+  ],
+  "related_reads": [
+    {
+      "path": "tools/hcsn/stationary_rate_edit_20261230_r8/qualify.py",
+      "git_blob_sha": "98273dc5dfac21f6b14b9f152239b7fc31b46211",
+      "scope": "Producer same-input and F32 qualification semantics; not a new qualification of the complete R8 solver."
+    },
+    {
+      "path": "tools/hcsn/stationary_rate_edit_20261230_r8/rate_core.py",
+      "git_blob_sha": "5450e965528e14df7a119479052ff085acff66d4",
+      "scope": "Producer same-input and F32 qualification semantics; not a new qualification of the complete R8 solver."
+    }
+  ],
+  "conclusion": "Core fixed-field mathematics and successful-path byte propagation are consistent. Two pre-execution corrections requested.",
+  "consistent": [
+    "Positive mean first-passage integral and differentiated-integral bound.",
+    "Decreasing Lambda, rate box, sign-aware affine invariant box and weighted-sup small gain.",
+    "Direct target bias, stated local inversion cost and stationary-only scope.",
+    "Actual decoded F64/F32 byte Fraction error and residual/(1-q) propagation.",
+    "Implicit derivative and exact-real protected Moore-Penrose algebra.",
+    "Only standard-library compiler imports; no scientific solver invoked."
+  ],
+  "findings": [
+    {
+      "id": "R9-STATIC-01",
+      "location": "THEORY_ZH.md section 6",
+      "status": "correction_requested",
+      "finding": "Use a whole-initial-history contraction envelope, not the literal ratio of actual errors at consecutive cycle endpoints. Inexact updates also need qualified-box preservation.",
+      "counterexample": "T(r)=1/2+(r-1/2)/2, B=1,tau=1; history r[-1]=1,r[0]=1/2 admits r[1]=3/4,r[2]=1/2,r[3]=5/8,r[4]=9/16. Actual error is zero at 2 and 1/16 at 4. The whole-history q^ell bound remains valid.",
+      "requested": "State q^ell E0 after ell(B+tau), explicit indexing and E0 bounding full history. For epsilon errors require updates remain in the same box, e.g. error margin or explicit nonexpansive box projection, before the limsup epsilon/(1-q) conclusion.",
+      "impact": "Does not invalidate synchronous fixed points or non-iterative byte construction."
+    },
+    {
+      "id": "R9-STATIC-02",
+      "location": "compile_fields.py compile_one and execute formats loop",
+      "status": "correction_requested",
+      "finding": "formats.append happens only after compile_one returns. Failure after binary write but before return leaves candidate identity, completed rows and failed phase absent from RESULTS.",
+      "requested": "Attach format record before work, persist phases/byte identity/row prefixes and local failure. Distinguish RAM, persisted prefixes and OS-kill unknown work.",
+      "impact": "Failure-metadata gap, not deletion of the already written binary or a successful-path numerical error."
+    }
+  ],
+  "not_verified": [
+    "R8 actual scientific acceptance",
+    "R9 compiler execution or runtime adoption",
+    "Finite-time stochastic closure, population limit, physical distribution, performance or multimodal ability",
+    "Whole R8 solver requalification",
+    "Tamper-proof provenance or adversarial-input attestation"
+  ]
+}

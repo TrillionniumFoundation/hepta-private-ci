@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "<string>", line 47, in <module>
+    prepare(['/usr/bin/git','clone','--shared','--no-hardlinks','--no-checkout',str(ORIGINAL),str(REPO)])
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<string>", line 46, in prepare
+    if result.returncode!=0:raise RuntimeError('CHECKOUT_PREPARATION_FAILED')
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: CHECKOUT_PREPARATION_FAILED

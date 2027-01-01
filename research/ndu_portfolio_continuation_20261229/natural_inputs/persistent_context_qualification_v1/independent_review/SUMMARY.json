@@ -1,0 +1,169 @@
+{
+  "actual_cost": {
+    "block_completed": 3870,
+    "block_entries": 3870,
+    "completed_block_events": 16200,
+    "completed_dense_macs": 125575168,
+    "completed_output_tensor_bytes": 3747840,
+    "decoder_completed": 48,
+    "decoder_entries": 48,
+    "head_completed": 54,
+    "head_entries": 54,
+    "input_projection_completed": 56,
+    "input_projection_entries": 56,
+    "model_forward_entries": 0,
+    "stem_forward_entries": 0
+  },
+  "audit_job_id": "1a2c4cafc6e-49c7-1c37b",
+  "audit_resources": {
+    "address_space": [
+      134217728,
+      134217728
+    ],
+    "affinity": [
+      0
+    ]
+  },
+  "audit_seconds": 0.12215368599572685,
+  "episodes": 81,
+  "fd_count": 16,
+  "fixed_rejections": 45,
+  "max_fd_absolute_error": 4.0658008383653854e-09,
+  "max_fd_relative_error": 2.2125173488951205e-06,
+  "min_raw_signal": 2.5772126654999283e-09,
+  "min_raw_signal_multiple": 322.15158318749104,
+  "new_model_or_root_or_backward_calls": 0,
+  "original_qualification": {
+    "bytes": 1766225,
+    "sha256": "2388405c54554697f39822fb3433a20be9ee531365aed3669577c99a78d7f7fa"
+  },
+  "partial_rows": 174,
+  "passed": true,
+  "per_kind": {
+    "image": {
+      "actual_cost": {
+        "block_completed": 1179,
+        "block_entries": 1179,
+        "completed_block_events": 4932,
+        "completed_dense_macs": 31711232,
+        "completed_output_tensor_bytes": 602112,
+        "decoder_completed": 24,
+        "decoder_entries": 24,
+        "head_completed": 27,
+        "head_entries": 27,
+        "input_projection_completed": 28,
+        "input_projection_entries": 28,
+        "model_forward_entries": 0,
+        "stem_forward_entries": 0
+      },
+      "fixed_fd_passed": true,
+      "group_norms": {
+        "actual_context": {
+          "ad_l2": 0.07468600464918154,
+          "difference_l2": 0.0,
+          "max_abs_difference": 0.0,
+          "passed": true
+        },
+        "context_head": {
+          "ad_l2": 0.9493508410062472,
+          "difference_l2": 0.0,
+          "max_abs_difference": 0.0,
+          "passed": true
+        },
+        "input_encoder": {
+          "ad_l2": 0.17011985846115163,
+          "difference_l2": 0.0,
+          "max_abs_difference": 0.0,
+          "passed": true
+        },
+        "output_decoder": {
+          "ad_l2": 0.05057792250047624,
+          "difference_l2": 0.0,
+          "max_abs_difference": 0.0,
+          "passed": true
+        },
+        "raw_input": {
+          "ad_l2": 0.023629161815675353,
+          "difference_l2": 0.0,
+          "max_abs_difference": 0.0,
+          "passed": true
+        },
+        "recurrent_body": {
+          "ad_l2": 0.11800799182153367,
+          "difference_l2": 0.0,
+          "max_abs_difference": 0.0,
+          "passed": true
+        }
+      },
+      "rejection_interface_calls": 302,
+      "terminal_utility": -0.3277103178476356
+    },
+    "speech": {
+      "actual_cost": {
+        "block_completed": 2691,
+        "block_entries": 2691,
+        "completed_block_events": 11268,
+        "completed_dense_macs": 93863936,
+        "completed_output_tensor_bytes": 3145728,
+        "decoder_completed": 24,
+        "decoder_entries": 24,
+        "head_completed": 27,
+        "head_entries": 27,
+        "input_projection_completed": 28,
+        "input_projection_entries": 28,
+        "model_forward_entries": 0,
+        "stem_forward_entries": 0
+      },
+      "fixed_fd_passed": true,
+      "group_norms": {
+        "actual_context": {
+          "ad_l2": 0.021726896509655865,
+          "difference_l2": 0.0,
+          "max_abs_difference": 0.0,
+          "passed": true
+        },
+        "context_head": {
+          "ad_l2": 0.10648927701528825,
+          "difference_l2": 0.0,
+          "max_abs_difference": 0.0,
+          "passed": true
+        },
+        "input_encoder": {
+          "ad_l2": 0.016119717038752757,
+          "difference_l2": 0.0,
+          "max_abs_difference": 0.0,
+          "passed": true
+        },
+        "output_decoder": {
+          "ad_l2": 0.033763247484672965,
+          "difference_l2": 0.0,
+          "max_abs_difference": 0.0,
+          "passed": true
+        },
+        "raw_input": {
+          "ad_l2": 0.006203850247919832,
+          "difference_l2": 0.0,
+          "max_abs_difference": 0.0,
+          "passed": true
+        },
+        "recurrent_body": {
+          "ad_l2": 0.02332985735504242,
+          "difference_l2": 0.0,
+          "max_abs_difference": 0.0,
+          "passed": true
+        }
+      },
+      "rejection_interface_calls": 308,
+      "terminal_utility": -0.25529395327101845
+    }
+  },
+  "physical_hooks": 23742,
+  "pt_deserializations": 0,
+  "rejection_interface_attempts": 610,
+  "schema": "hepta.persistent-context-public-independent-summary.v1",
+  "scope": "Fixed4 training inputs per modality and frozen random context heads; no optimizer update, no quality/generalization/owner/native-memory claim.",
+  "source_scientific_passed": true,
+  "tensor_scope": "No PT loaded; Tensor equality/AD values/padding are reported public evidence, not an independent Tensor recomputation.",
+  "total_checks": 63669,
+  "weak_count": 0
+}

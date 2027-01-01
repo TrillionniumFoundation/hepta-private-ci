@@ -1,0 +1,342 @@
+{
+  "alpha_exact": "8388601/8388608",
+  "data_scope": {
+    "all": 512,
+    "exposed480": 480,
+    "new_samples": 0,
+    "original_552_status": "FAILED_CPU_BOUNDARY_AND_CHILD_NOOP_RETAINED",
+    "train32": 32,
+    "use_for_parameter_selection": false
+  },
+  "epsilon_exact": "1/8388608",
+  "event_key": "wsp0b80-affine-saved512-scientific-v1",
+  "expected_counts": {
+    "Fraction_to_F64_input_conversions": 3584,
+    "actual_native_matrix_words_consumed": 49,
+    "encoder_calls": 0,
+    "exact_input_normalization_divisions": 3584,
+    "exact_input_normalization_rows": 512,
+    "model_forward_calls": 0,
+    "native_calls": 0,
+    "native_fixture_observations_rechecked": 62,
+    "new_F64_dot_multiply_terms": 25088,
+    "new_F64_dot_products": 3584,
+    "new_Fraction_affine_components": 3584,
+    "new_exact_matrix_applications": 0,
+    "new_matrix_F64_words_read_back": 49,
+    "new_output_normalization_divisions": 3584,
+    "new_seven_class_matrix_applications": 512,
+    "new_worlds": 0,
+    "old_F64_matrix_applications": 0,
+    "old_exact_matrix_applications": 0,
+    "optimizer_steps": 0
+  },
+  "failure_policy": {
+    "identity_or_unexpected_exception": "Preserve FAILED.json, partial outputs, durable logs; no retry, threshold adjustment, precision change or fallback",
+    "no_production_action": true,
+    "observed_numeric_gate_failure": "finish all fixed512 if finite arithmetic permits; save RESULT with failed gates and exit1",
+    "original_552_failed_record": "immutable; no encoder/tail reexecution",
+    "unknown_launch": "reconcile same durable event key only; never launch another job to replace unknown"
+  },
+  "fixed_gates": {
+    "F64_linear_mass_absolute_tolerance": "1e-12",
+    "all_512_finite_NLL": true,
+    "ideal_saved_row_argmax_and_ties_identical": true,
+    "numeric_profile_identical": true,
+    "positive_published_probability_lower_bound": "2^-32",
+    "published_F64_vs_ideal_predictions_equal": true,
+    "published_F64_vs_original_predictions_equal": true,
+    "these_are_not_production_or_value_qualification": true
+  },
+  "grid_M": 8388608,
+  "host": "rog",
+  "input_bytes": 915095,
+  "input_count": 34,
+  "inputs": {
+    "exposed_index": {
+      "bytes": 199547,
+      "original_path": "/home/qian-qi/.local/state/hepta-research/wsp0b80-simplex-readout-v1/inputs/EXPOSED_INDEX.json",
+      "path": "inputs/old/exposed_index.bin",
+      "sha256": "029636fdcb4a3b52188c64a86375b84d20f454748d3af5f81d4dfb68cf6b5a5d"
+    },
+    "exposed_raw": {
+      "bytes": 13440,
+      "original_path": "/home/qian-qi/.local/state/hepta-research/wsp0b80-simplex-readout-v1/inputs/exposed480.raw_f32le",
+      "path": "inputs/old/exposed_raw.bin",
+      "sha256": "0ce75281258c32b96c69a5224e75d6e8e28213606b71d2f60c079f0156b1e8ce"
+    },
+    "native_build": {
+      "bytes": 8388,
+      "original_archive_path": "native/artifacts/build_receipt.json",
+      "path": "inputs/native/build_receipt.json",
+      "sha256": "691827cec1b0e5980170d717c5032a7c37f19f27c290fc0258b6be8a37c7c5be"
+    },
+    "native_core": {
+      "bytes": 3379,
+      "original_archive_path": "native/artifacts/candidate.core.json",
+      "path": "inputs/native/candidate.core.json",
+      "sha256": "e8047cb4531e13dc984e20d404d1cd1a35feec00524d569387fc9f412784e46e"
+    },
+    "native_core_verification": {
+      "bytes": 8638,
+      "original_archive_path": "native/artifacts/core_verification.json",
+      "path": "inputs/native/core_verification.json",
+      "sha256": "94846e8a932d3969fa086ce799cf779fc25262c8fc6dbf5562d34b10aa44651e"
+    },
+    "native_elf": {
+      "bytes": 13736,
+      "original_archive_path": "native/artifacts/word_transform.so",
+      "path": "inputs/native/word_transform.so",
+      "sha256": "8377fc9190b902308718d1e1bdf0a39fb2f3e54ee25d692143b4ea16faac2664"
+    },
+    "native_evaluation": {
+      "bytes": 2142,
+      "original_archive_path": "native/artifacts/evaluation_receipt.json",
+      "path": "inputs/native/evaluation_receipt.json",
+      "sha256": "6200dcbd97a729c1062cab6d510de9567e0df95a36009955b61c8648308f7da8"
+    },
+    "native_hia_source": {
+      "bytes": 1397,
+      "original_archive_path": "preparation/source/word_transform.hia",
+      "path": "inputs/native/word_transform.hia",
+      "sha256": "384dcbe3f3e7aa71ee46815ba268be9f1bbfae12852cc6d17f502ea759a56abc"
+    },
+    "native_machine_evidence": {
+      "bytes": 18469,
+      "original_archive_path": "native/artifacts/machine_evidence.json",
+      "path": "inputs/native/machine_evidence.json",
+      "sha256": "47c3eb492a4e7cf97d9257e1b53fda176363b4256a8cfea0126c96accd06077b"
+    },
+    "native_measurements": {
+      "bytes": 243891,
+      "original_archive_path": "native/artifacts/measurements.json",
+      "path": "inputs/native/measurements.json",
+      "sha256": "8988f6ae5247fa05b0fd17f7114e4443240899472edb40b72904e38bd4384fbe"
+    },
+    "native_object": {
+      "bytes": 1736,
+      "original_archive_path": "native/artifacts/word_transform.o",
+      "path": "inputs/native/word_transform.o",
+      "sha256": "f087d7e48cb735c8ca320294c4754b491461fcf8df01900a3782378f585ce243"
+    },
+    "native_pretty_core": {
+      "bytes": 11260,
+      "original_archive_path": "preparation/source/word_transform.core.json",
+      "path": "inputs/native/word_transform.core.json",
+      "sha256": "abfdc705144ddaea0411a9c9dbe9f702ae0a103ea00ca5685428b654e184c8c3"
+    },
+    "native_qualification_summary": {
+      "bytes": 4770,
+      "original_archive_path": "native/QUALIFICATION_SUMMARY.json",
+      "path": "inputs/native/QUALIFICATION_SUMMARY.json",
+      "sha256": "0543fff066b9bdc570046aca2540f64db1faa052751fc469b23db871c799a971"
+    },
+    "native_root_approval": {
+      "bytes": 1600,
+      "original_archive_path": "native/ROOT_APPROVAL.json",
+      "path": "inputs/native/ROOT_APPROVAL.json",
+      "sha256": "1bd56397a1551a859f6392935f84a462d89a75ae70158acaf3f2215f9fff8136"
+    },
+    "native_verification": {
+      "bytes": 13012,
+      "original_archive_path": "native/artifacts/native_verification.json",
+      "path": "inputs/native/native_verification.json",
+      "sha256": "68536c9823493197fcbe2cfc6421cc5bfb32a727cce87fe686e3b3c6a1726273"
+    },
+    "native_workload": {
+      "bytes": 13263,
+      "original_archive_path": "preparation/workload.json",
+      "path": "inputs/native/workload.json",
+      "sha256": "5ae96f3d9394a1b40971f03ee62e257c906a54911a264fb13bcb2adb2ce4f949"
+    },
+    "native_workload_map": {
+      "bytes": 1483,
+      "original_archive_path": "preparation/WORKLOAD_MAP.json",
+      "path": "inputs/native/WORKLOAD_MAP.json",
+      "sha256": "8b241ae71acfd503e691ce4799d7954fca40cca34bbfbb6ac4331507ec8b54e8"
+    },
+    "old_exact_gap": {
+      "bytes": 78969,
+      "original_path": "/home/qian-qi/.local/state/hepta-research/wsp0b80-simplex-readout-v1/output/EXACT_GAP.json",
+      "path": "inputs/old/old_exact_gap.bin",
+      "sha256": "220b921d9c10dec3680a7b6f286a9096ccdd3e0012e0d969a628d0491e1738cd"
+    },
+    "old_exact_q": {
+      "bytes": 52291,
+      "original_path": "/home/qian-qi/.local/state/hepta-research/wsp0b80-simplex-readout-v1/output/analytic_grid.exact_q.jsonl.gz",
+      "path": "inputs/old/old_exact_q.bin",
+      "sha256": "7a2001145f184c318549f311cded4c95af3158a3b33351ec5dec4019a4496c7a"
+    },
+    "old_linear_q": {
+      "bytes": 28672,
+      "original_path": "/home/qian-qi/.local/state/hepta-research/wsp0b80-simplex-readout-v1/output/analytic_grid.linear_q.f64le",
+      "path": "inputs/old/old_linear_q.bin",
+      "sha256": "86c27c324f863fcc080e229f77a8f3170593edc37a8d671b103a3303823e854b"
+    },
+    "old_normalization": {
+      "bytes": 3651,
+      "original_path": "/home/qian-qi/.local/state/hepta-research/wsp0b80-simplex-readout-v1/output/INPUT_NORMALIZATION.jsonl.gz",
+      "path": "inputs/old/old_normalization.bin",
+      "sha256": "d55cc941269ba17ebf07e5a743a225f58bdf822005130e76890796769bd0f36a"
+    },
+    "old_normalized_q": {
+      "bytes": 28672,
+      "original_path": "/home/qian-qi/.local/state/hepta-research/wsp0b80-simplex-readout-v1/output/analytic_grid.normalized_q.f64le",
+      "path": "inputs/old/old_normalized_q.bin",
+      "sha256": "40b96bb6c86dd88a66d4635d458a3d91fafb98d5ff2042aa43f4bf4ce15b5cc6"
+    },
+    "old_profile_after": {
+      "bytes": 5146,
+      "original_path": "/home/qian-qi/.local/state/hepta-research/wsp0b80-simplex-readout-v1/output/NUMERIC_PROFILE_AFTER.json",
+      "path": "inputs/old/old_profile_after.bin",
+      "sha256": "ebcd177aebeae2f9cd472e1c37cc8ce753d693191bae1a1fbeb6cc414c776e2b"
+    },
+    "old_profile_before": {
+      "bytes": 3782,
+      "original_path": "/home/qian-qi/.local/state/hepta-research/wsp0b80-simplex-readout-v1/output/NUMERIC_PROFILE_BEFORE.json",
+      "path": "inputs/old/old_profile_before.bin",
+      "sha256": "f637fa9e2a4ff21415cb44b29ae1c286b1b1370764725be2a93c7f635480976f"
+    },
+    "old_protocol": {
+      "bytes": 20974,
+      "original_path": "/home/qian-qi/.local/state/hepta-research/wsp0b80-simplex-readout-v1/PROTOCOL_FROZEN.json",
+      "path": "inputs/old/old_protocol.bin",
+      "sha256": "296ad2188dcd3b3dadca3a9f32550ff05495f71954d9b4841cccf22013652fe6"
+    },
+    "old_result": {
+      "bytes": 16787,
+      "original_path": "/home/qian-qi/.local/state/hepta-research/wsp0b80-simplex-readout-v1/output/RESULT.json",
+      "path": "inputs/old/old_result.bin",
+      "sha256": "a638ecd1a0cd2394a6aa4b632c85a75834992b319db83252825df78213ed7ed0"
+    },
+    "old_row_metrics": {
+      "bytes": 60444,
+      "original_path": "/home/qian-qi/.local/state/hepta-research/wsp0b80-simplex-readout-v1/output/ROW_METRICS.jsonl.gz",
+      "path": "inputs/old/old_row_metrics.bin",
+      "sha256": "b8c036e0e07eef7a968d57850e3d7bb31da5c0fd1735f2320e2542a898d7afdc"
+    },
+    "original_output_manifest": {
+      "bytes": 4270,
+      "original_path": "/home/qian-qi/.local/state/hepta-research/wsp0b80-simplex-readout-v1/output/OUTPUT_MANIFEST.json",
+      "path": "inputs/old/original_output_manifest.bin",
+      "sha256": "b8994454f3fe2454605dd7f5e2620e9916270a984986300c39491941511c2ed0"
+    },
+    "original_source": {
+      "bytes": 32482,
+      "original_path": "/home/qian-qi/.local/state/hepta-research/wsp0b80-simplex-readout-v1/run.py",
+      "path": "inputs/old/original_source.bin",
+      "sha256": "3a46ae6f8ae9c41af3e5ef4ab0ff3bb0c2c2ee0893abc04501e3df54c0543df0"
+    },
+    "parent_artifact": {
+      "bytes": 380,
+      "original_path": "/home/qian-qi/.local/state/hepta-research/wsp0b80-simplex-readout-v1/output/analytic_block.matrix.safetensors",
+      "path": "inputs/old/parent_artifact.bin",
+      "sha256": "50524fe32f6f9c8f1f2d5b5ba5ae15efb2a8bdca20f2112e6d322bb33792d35f"
+    },
+    "parent_words": {
+      "bytes": 196,
+      "original_path": "/home/qian-qi/.local/state/hepta-research/wsp0b80-simplex-readout-v1/output/analytic_block.matrix.F32.words",
+      "path": "inputs/old/parent_words.bin",
+      "sha256": "e956cedd0108dd5fe6723aa34b3049a7c083bdfe47db8a1c9c066de4e6209ff0"
+    },
+    "saved_baselines": {
+      "bytes": 4211,
+      "original_path": "/home/qian-qi/.local/state/hepta-research/wsp0b80-simplex-readout-v1/inputs/SAVED_BASELINES.json",
+      "path": "inputs/old/saved_baselines.bin",
+      "sha256": "4e918db6f949071b154596bbb73cae034cc7b01e5eae81bd6ff0121ebed4559f"
+    },
+    "train_index": {
+      "bytes": 13121,
+      "original_path": "/home/qian-qi/.local/state/hepta-research/wsp0b80-simplex-readout-v1/inputs/TRAIN_INDEX.json",
+      "path": "inputs/old/train_index.bin",
+      "sha256": "f652d49120b8a2c3fe50ea12029596431b1ff14e1ef906acdcf6bb4a098d5ec2"
+    },
+    "train_raw": {
+      "bytes": 896,
+      "original_path": "/home/qian-qi/.local/state/hepta-research/wsp0b80-simplex-readout-v1/inputs/train32.raw_f32le",
+      "path": "inputs/old/train_raw.bin",
+      "sha256": "1d3dcab3bad959ef4ba8d9cdfcd3d1cf40103b42a6a3a351c1fe233e53fad3f0"
+    }
+  },
+  "new_matrix_denominator": 70368744177664,
+  "not_authorized": [
+    "fit",
+    "newencoder",
+    "neural_tail",
+    "Actor",
+    "DP",
+    "native_call",
+    "adopt",
+    "production_write",
+    "extra_iteration",
+    "newworld",
+    "epsilon_search",
+    "repeated_scientific_event"
+  ],
+  "numeric_profile_source_sha256": "3a46ae6f8ae9c41af3e5ef4ab0ff3bb0c2c2ee0893abc04501e3df54c0543df0",
+  "numeric_profile_stable_sha256": "9a53c44c3faa804467ed2295e10a70f151707472d1a531911d02c39e789b1a76",
+  "old_output_links": {
+    "old_exact_gap": "EXACT_GAP.json",
+    "old_exact_q": "analytic_grid.exact_q.jsonl.gz",
+    "old_linear_q": "analytic_grid.linear_q.f64le",
+    "old_normalization": "INPUT_NORMALIZATION.jsonl.gz",
+    "old_normalized_q": "analytic_grid.normalized_q.f64le",
+    "old_profile_after": "NUMERIC_PROFILE_AFTER.json",
+    "old_profile_before": "NUMERIC_PROFILE_BEFORE.json",
+    "old_result": "RESULT.json",
+    "old_row_metrics": "ROW_METRICS.jsonl.gz",
+    "parent_artifact": "analytic_block.matrix.safetensors",
+    "parent_words": "analytic_block.matrix.F32.words"
+  },
+  "original_infinite_nll_rows": [
+    358,
+    359,
+    360,
+    361,
+    362,
+    363,
+    434,
+    511
+  ],
+  "output_limits_scope": {
+    "cost": "all phase snapshots and actual counts retained; no claim scalar call timing includes all prior research",
+    "filesystem": "inode/block overhead and supervisor logs not included in logical byte cap",
+    "reservation": "logical raw bytes reserved before every new file, ordinary writes limited to1966080, two final records each<=65536, total<=2097152; RLIMIT_FSIZE separately2MiB per file",
+    "stdout": "terminal JSON<=16384, outside artifact byte cap and captured by H",
+    "time": "watchdog from module guard through terminal stdout flush;30s supervisor covers interpreter startup/teardown; need durable exit0"
+  },
+  "publication": {
+    "full_outputs_library": true,
+    "github_repository": "TrillionniumFoundation/hepta-private-ci",
+    "original_scientific_library_id": "libfile_fde3_f-ef026bfbd86081918665ea9cedd76741_8da960a3c0b48191a74898256d846263",
+    "parent_native_commit": "95db28a351a65fe6b274d38c3eac8ad2213c71f8",
+    "parent_native_library_id": "libfile_fde3_f-e603ccbf7bb08191980f65693c6386fc_8da960a3c0b48191a74898256d846263",
+    "prefix": "research/hepta-wsp-uniform-affine-saved512-20261221-0b80-r1"
+  },
+  "remote_root": "/home/qian-qi/.local/state/hepta-research/wsp0b80-affine-saved512-v1",
+  "resource_limits": {
+    "address_space_bytes": 268435456,
+    "aggregate_output_bytes": 2097152,
+    "cpu_seconds": 10,
+    "nofile": 64,
+    "ordinary_output_bytes": 1966080,
+    "per_file_bytes": 2097152,
+    "python_wall_seconds": 20,
+    "supervisor_wall_seconds": 30
+  },
+  "schema": "hepta.research.affine512.protocol.v1",
+  "source_bytes": 32609,
+  "source_semantics": {
+    "NLL": "new published F64 q -> CPython math.log; ideal positivity formal; 23*log(2) display for class0 is approximate",
+    "exact_Brier": "complete per-row rational values; displayed aggregate uses conversion to F64, math.fsum, division, no exact large common-denominator mean claim",
+    "ideal_argmax": "all-input algebraic invariance and exact saved-row maximal bitsets; actual F64 results measured separately",
+    "input": "raw F32 -> exact Fraction sum/divide P* -> float each component; profile/normalization functions AST-identical to original source",
+    "new_F64_dot": "explicit seven scalar multiplication terms in column order0..6, math.fsum; common math.fsum output denominator, seven F64 divisions",
+    "new_exact_q": "alpha times pinned previous exact q plus epsilon; no new exact matrix dots",
+    "new_feasible_family": "new independent F64 readout, no original F32 grid/LoRA budget equivalence",
+    "new_matrix": "Consume actual previous candidate-native integers n at workload offset13, verify n=M+(M-7)m, store n/2^46 in F64",
+    "old_F64": "read pinned old linear/published bytes; recompute metrics only, never apply old matrix"
+  },
+  "source_sha256": "067ec6ecb03f21c07d7dba3800281c3fc0172d558f7c20fea891fcf3b686d121",
+  "status": "FROZEN_APPROVED_ONCE"
+}

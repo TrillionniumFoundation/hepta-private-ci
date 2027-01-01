@@ -1,0 +1,11 @@
+--- private-owned-encoder-v1/remote_runner.py
++++ current-contract-base-282018-v24-r2/remote_runner.py
+@@ -39,7 +39,7 @@
+     if (not isinstance(capture, dict)
+             or capture.get("schema") != "hepta-colab-stage-receipts-v1"
+             or capture.get("adapter_source_sha256") !=
+-            "88cd82b7cf72fe78644b87246a14e0b123224358f9d6f53a560eb3fef0d9a00c"
++            "491247ea4b3c57d1df63227badc12176eb8567ad290e10d3a829e2b06fe44756"
+             or capture.get("sink_source_sha256") !=
+             "0d7a935f3ff89a6fdf796e14d2b2225ccca4a421115f283daf455528ed9504c4"):
+         raise ValueError("private_chunk_source_binding_mismatch")

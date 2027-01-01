@@ -1,0 +1,209 @@
+{
+  "schema": "hepta.hcsn.runtime.public-projections.v1",
+  "records": [
+    {
+      "name": "encoder_launch/STAGE_CONTROL.json",
+      "provenance": "h_read_multiple_files; complete remote file bytes; preflight 1a2bebecd4a-49c7-d827",
+      "original_bytes": 3115,
+      "original_sha256": "3438ba8a3e89dd0e9d18789204c3719c3a134f667ee6bed227dc7667d5603256",
+      "public_bytes": 3115,
+      "public_sha256": "3438ba8a3e89dd0e9d18789204c3719c3a134f667ee6bed227dc7667d5603256",
+      "changed_string_values": [],
+      "non_string_values_unchanged": true
+    },
+    {
+      "name": "encoder_launch/RESOURCE_PRELAUNCH.json",
+      "provenance": "h_read_multiple_files; complete remote file bytes; preflight 1a2bebecd4a-49c7-d827",
+      "original_bytes": 2695,
+      "original_sha256": "ca5064a408896debe9c420011b07c5f6bd33db3e252b780435e7bd24148ac1b8",
+      "public_bytes": 2695,
+      "public_sha256": "ca5064a408896debe9c420011b07c5f6bd33db3e252b780435e7bd24148ac1b8",
+      "changed_string_values": [],
+      "non_string_values_unchanged": true
+    },
+    {
+      "name": "rocm_scan/qualification.stdout.log",
+      "provenance": "h_process_read full stdout of 1a2bead7d26-49c7-d5b4; bytes=64",
+      "original_bytes": 64,
+      "original_sha256": "742b23e93baf63ce6c0f596fcab227a4e8bb0bc189d3dd2b33974d065c5a9229",
+      "public_bytes": 64,
+      "public_sha256": "742b23e93baf63ce6c0f596fcab227a4e8bb0bc189d3dd2b33974d065c5a9229",
+      "changed_string_values": [],
+      "non_string_values_unchanged": true
+    },
+    {
+      "name": "rocm_scan/qualification.stderr.log",
+      "provenance": "h_process_read full stderr of 1a2bead7d26-49c7-d5b4; bytes=110",
+      "original_bytes": 110,
+      "original_sha256": "750c6c0facb6027d81ae964415a98f8fa181fed4ef4821b164bb0aa0c9404b48",
+      "public_bytes": 110,
+      "public_sha256": "750c6c0facb6027d81ae964415a98f8fa181fed4ef4821b164bb0aa0c9404b48",
+      "changed_string_values": [],
+      "non_string_values_unchanged": true
+    },
+    {
+      "name": "rocm_scan/benchmark.stdout.log",
+      "provenance": "h_process_read full stdout of 1a2beafe6ec-49c7-d616; bytes=5026",
+      "original_bytes": 5026,
+      "original_sha256": "11e404e0ef86b073870de12a9eb435e339e58da56fc2c9eb983830abf79ede10",
+      "public_bytes": 5026,
+      "public_sha256": "11e404e0ef86b073870de12a9eb435e339e58da56fc2c9eb983830abf79ede10",
+      "changed_string_values": [],
+      "non_string_values_unchanged": true
+    },
+    {
+      "name": "rocm_scan/benchmark.stderr.log",
+      "provenance": "h_process_read full stderr of 1a2beafe6ec-49c7-d616; bytes=110",
+      "original_bytes": 110,
+      "original_sha256": "750c6c0facb6027d81ae964415a98f8fa181fed4ef4821b164bb0aa0c9404b48",
+      "public_bytes": 110,
+      "public_sha256": "750c6c0facb6027d81ae964415a98f8fa181fed4ef4821b164bb0aa0c9404b48",
+      "changed_string_values": [],
+      "non_string_values_unchanged": true
+    },
+    {
+      "name": "encoder_launch/SUITE_LAUNCH_PUBLIC.json",
+      "provenance": "Exact captured h_process_start tool text; JSON integers parsed without binary64 rounding.",
+      "original_bytes": 1486,
+      "original_sha256": "b31021268edc25aeff39ce30c386b521f1ca1db78ec6794968106f07158a16fc",
+      "public_bytes": 1250,
+      "public_sha256": "cc50ff4c140428bfbb71957a1534116aabfba3b179c15ba27f68c34700094c14",
+      "changed_string_values": [
+        {
+          "location": "$/job/args/3",
+          "original_value_sha256": "2c273881234f822d4f0b9a44a74ed0a8c1961479bd5293aae963cd2581874cd1",
+          "public_value": "<ENCODER_TASK_ROOT>/prepared_v1"
+        },
+        {
+          "location": "$/job/args/5",
+          "original_value_sha256": "62776080c6fa230968818e0c73c5c18a16cfe90e52c437e46500d472ddbaff85",
+          "public_value": "<ENCODER_TASK_ROOT>/suite_prespecified"
+        },
+        {
+          "location": "$/job/cwd",
+          "original_value_sha256": "18bb14afa4e90853cf8965922a622421855bfab00c6c804118f8959aa03adf03",
+          "public_value": "<ENCODER_TASK_ROOT>/source"
+        },
+        {
+          "location": "$/job/executable",
+          "original_value_sha256": "8bf4752823b55bf6de95501f035634a844d2ac0be698e443dd11a5f3cd94055b",
+          "public_value": "<RUNTIME_PREFIX>/bin/python"
+        },
+        {
+          "location": "$/job/remote_job_dir",
+          "original_value_sha256": "d0befb4e134dad6977df44d5266fd57c8ac8c57df382d0962f958977ca61eb6e",
+          "public_value": "<RUNTIME_JOBS>/1a2bebf4f8a-49c7-d839"
+        }
+      ],
+      "non_string_values_unchanged": true
+    },
+    {
+      "name": "encoder_launch/PREFLIGHT_LAUNCH_PUBLIC.json",
+      "provenance": "Exact captured h_process_start tool text; JSON integers parsed without binary64 rounding.",
+      "original_bytes": 1192,
+      "original_sha256": "4972194ffbda22fce9ea2723f7184f2462b79f5f58d62054b94bf7f19e97b3fb",
+      "public_bytes": 1034,
+      "public_sha256": "9d7506ee500904f0df140a4e284b1ceac09cbfc5894492622725c91eb5e85c18",
+      "changed_string_values": [
+        {
+          "location": "$/job/cwd",
+          "original_value_sha256": "6f6ae0438f55f7b5d54f14a96510eeaf5891f653294a6c4d4a8bdff6c9dc17ac",
+          "public_value": "<ENCODER_TASK_ROOT>"
+        },
+        {
+          "location": "$/job/executable",
+          "original_value_sha256": "8bf4752823b55bf6de95501f035634a844d2ac0be698e443dd11a5f3cd94055b",
+          "public_value": "<RUNTIME_PREFIX>/bin/python"
+        },
+        {
+          "location": "$/job/remote_job_dir",
+          "original_value_sha256": "d777de1f7da5ff47f154451e4cec0f7891d46f0530bf40342c85f36821f413f3",
+          "public_value": "<RUNTIME_JOBS>/1a2bebecd4a-49c7-d827"
+        }
+      ],
+      "non_string_values_unchanged": true
+    },
+    {
+      "name": "desktop_install/INSTALL_STDOUT.log",
+      "provenance": "Complete retained file from failed desktop task-only venv install, job 1a2be9f64d3-49c7-d36a",
+      "original_bytes": 5084,
+      "original_sha256": "cafe9b4bd496ff8aae36ab95dbc1f67b42ff94815c6fd2d40f9701b6ea36a93c",
+      "public_bytes": 5084,
+      "public_sha256": "cafe9b4bd496ff8aae36ab95dbc1f67b42ff94815c6fd2d40f9701b6ea36a93c",
+      "changed_string_values": [],
+      "non_string_values_unchanged": true
+    },
+    {
+      "name": "desktop_install/INSTALL_STDERR.log",
+      "provenance": "Complete retained file from failed desktop task-only venv install, job 1a2be9f64d3-49c7-d36a",
+      "original_bytes": 4551,
+      "original_sha256": "19c7f268bf33ea5c3eb269e49060978f21e9305d06d3cbba7e5f2b4cbc1f558f",
+      "public_bytes": 3879,
+      "public_sha256": "ae6f58d442b247c1b98710acc252f16e32d06faf14b53c2df7b673ead4ff5843",
+      "changed_string_values": [
+        {
+          "location": "$",
+          "original_value_sha256": "19c7f268bf33ea5c3eb269e49060978f21e9305d06d3cbba7e5f2b4cbc1f558f",
+          "public_value": "ERROR: Exception:\nTraceback (most recent call last):\n  File \"<DESKTOP_TASK_ROOT>/venv/lib/python3.12/site-packages/pip/_vendor/urllib3/response.py\", line 438, in _error_catcher\n    yield\n  File \"<DESKTOP_TASK_ROOT>/venv/lib/python3.12/site-packages/pip/_vendor/urllib3/response.py\", line 561, in read\n    data = self._fp_read(amt) if not fp_closed else b\"\"\n           ^^^^^^^^^^^^^^^^^^\n  File \"<DESKTOP_TASK_ROOT>/venv/lib/python3.12/site-packages/pip/_vendor/urllib3/response.py\", line 527, in _fp_read\n    return self._fp.read(amt) if amt is not None else self._fp.read()\n           ^^^^^^^^^^^^^^^^^^\n  File \"<DESKTOP_TASK_ROOT>/venv/lib/python3.12/site-packages/pip/_vendor/cachecontrol/filewrapper.py\", line 98, in read\n    data: bytes = self.__fp.read(amt)\n                  ^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/http/client.py\", line 493, in read\n    s = self.fp.read(amt)\n        ^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/socket.py\", line 707, in readinto\n    return self._sock.recv_into(b)\n           ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/ssl.py\", line 1265, in recv_into\n    return self.read(nbytes, buffer)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/ssl.py\", line 1117, in read\n    return self._sslobj.read(len, buffer)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTimeoutError: The read operation timed out\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"<DESKTOP_TASK_ROOT>/venv/lib/python3.12/site-packages/pip/_internal/cli/base_command.py\", line 180, in exc_logging_wrapper\n    status = run_func(*args)\n             ^^^^^^^^^^^^^^^\n  File \"<DESKTOP_TASK_ROOT>/venv/lib/python3.12/site-packages/pip/_internal/cli/req_command.py\", line 245, in wrapper\n    return func(self, options, args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<DESKTOP_TASK_ROOT>/venv/lib/python3.12/site-packages/pip/_internal/commands/install.py\", line 377, in run\n    requirement_set = resolver.resolve(\n                      ^^^^^^^^^^^^^^^^^\n  File \"<DESKTOP_TASK_ROOT>/venv/lib/python3.12/site-packages/pip/_internal/resolution/resolvelib/resolver.py\", line 179, in resolve\n    self.factory.preparer.prepare_linked_requirements_more(reqs)\n  File \"<DESKTOP_TASK_ROOT>/venv/lib/python3.12/site-packages/pip/_internal/operations/prepare.py\", line 552, in prepare_linked_requirements_more\n    self._complete_partial_requirements(\n  File \"<DESKTOP_TASK_ROOT>/venv/lib/python3.12/site-packages/pip/_internal/operations/prepare.py\", line 467, in _complete_partial_requirements\n    for link, (filepath, _) in batch_download:\n  File \"<DESKTOP_TASK_ROOT>/venv/lib/python3.12/site-packages/pip/_internal/network/download.py\", line 183, in __call__\n    for chunk in chunks:\n  File \"<DESKTOP_TASK_ROOT>/venv/lib/python3.12/site-packages/pip/_internal/cli/progress_bars.py\", line 53, in _rich_progress_bar\n    for chunk in iterable:\n  File \"<DESKTOP_TASK_ROOT>/venv/lib/python3.12/site-packages/pip/_internal/network/utils.py\", line 63, in response_chunks\n    for chunk in response.raw.stream(\n  File \"<DESKTOP_TASK_ROOT>/venv/lib/python3.12/site-packages/pip/_vendor/urllib3/response.py\", line 622, in stream\n    data = self.read(amt=amt, decode_content=decode_content)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<DESKTOP_TASK_ROOT>/venv/lib/python3.12/site-packages/pip/_vendor/urllib3/response.py\", line 560, in read\n    with self._error_catcher():\n  File \"/usr/lib/python3.12/contextlib.py\", line 158, in __exit__\n    self.gen.throw(value)\n  File \"<DESKTOP_TASK_ROOT>/venv/lib/python3.12/site-packages/pip/_vendor/urllib3/response.py\", line 443, in _error_catcher\n    raise ReadTimeoutError(self._pool, None, \"Read timed out.\")\npip._vendor.urllib3.exceptions.ReadTimeoutError: HTTPSConnectionPool(host='download-r2.pytorch.org', port=443): Read timed out.\n"
+        }
+      ],
+      "non_string_values_unchanged": true
+    },
+    {
+      "name": "desktop_install/INSTALL_RESULT.json",
+      "provenance": "Complete retained file from failed desktop task-only venv install, job 1a2be9f64d3-49c7-d36a",
+      "original_bytes": 178,
+      "original_sha256": "68da9a7d5d43109c9264715e20c326f34033cd0cc236286a8d4dedd0d8e58a4a",
+      "public_bytes": 162,
+      "public_sha256": "14a92c81d5da4ddafda747f99c193f2cb2c5cf9373ae071ca71cddb506e2e523",
+      "changed_string_values": [
+        {
+          "location": "$/failed_command/0",
+          "original_value_sha256": "84092d7cbaf50b6b28c9b7654c0eb3d50402daf11bc58c09bd2674b56cbe1994",
+          "public_value": "<DESKTOP_TASK_ROOT>/venv/bin/python"
+        }
+      ],
+      "non_string_values_unchanged": true
+    },
+    {
+      "name": "rocm_scan/QUALIFICATION_PROCESS_STATUS.json",
+      "provenance": "Captured terminal process-status fields serialized for the archive; no opaque request-fingerprint field.",
+      "original_bytes": 732,
+      "original_sha256": "3bcad990e997b78bc876ea0522430332662b9be1d5909e061464aef5ec2be59b",
+      "public_bytes": 732,
+      "public_sha256": "3bcad990e997b78bc876ea0522430332662b9be1d5909e061464aef5ec2be59b",
+      "changed_string_values": [],
+      "non_string_values_unchanged": true
+    },
+    {
+      "name": "rocm_scan/BENCHMARK_PROCESS_STATUS.json",
+      "provenance": "Captured terminal process-status fields serialized for the archive; no opaque request-fingerprint field.",
+      "original_bytes": 736,
+      "original_sha256": "02802d13a3a64e58e3cd33334216b8f764335dc688c84bf13b5f67aa2ce4b2cc",
+      "public_bytes": 736,
+      "public_sha256": "02802d13a3a64e58e3cd33334216b8f764335dc688c84bf13b5f67aa2ce4b2cc",
+      "changed_string_values": [],
+      "non_string_values_unchanged": true
+    },
+    {
+      "name": "desktop_install/PROCESS_STATUS.json",
+      "provenance": "Captured terminal process-status fields serialized for the archive; no opaque request-fingerprint field.",
+      "original_bytes": 727,
+      "original_sha256": "81859b0aa541fc3cd3200a8e542f483ce9177aa0119f99d9bdb3a7de5cc640e2",
+      "public_bytes": 727,
+      "public_sha256": "81859b0aa541fc3cd3200a8e542f483ce9177aa0119f99d9bdb3a7de5cc640e2",
+      "changed_string_values": [],
+      "non_string_values_unchanged": true
+    },
+    {
+      "name": "encoder_launch/PREFLIGHT_PROCESS_STATUS.json",
+      "provenance": "Captured terminal process-status fields serialized for the archive; no opaque request-fingerprint field.",
+      "original_bytes": 734,
+      "original_sha256": "a63789e78ac2894f08b0558af577f32b3c934e0c2792e8d970c6202d65a6fd73",
+      "public_bytes": 734,
+      "public_sha256": "a63789e78ac2894f08b0558af577f32b3c934e0c2792e8d970c6202d65a6fd73",
+      "changed_string_values": [],
+      "non_string_values_unchanged": true
+    }
+  ]
+}

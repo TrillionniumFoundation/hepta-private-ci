@@ -1,0 +1,256 @@
+{
+  "schema": "hepta.hcsn.fixed-H.phase-pilot-protocol.v1",
+  "status": "sealed_before_new_fitting",
+  "experiment": "fixed-clock two-state Call/Risk phase network PenDigits pilot",
+  "candidate_client_date": "2026-12-22",
+  "seeds": [
+    11,
+    29,
+    47,
+    71,
+    101
+  ],
+  "question": "Can this new two-state phase network learn useful final-step six-dimensional features under the fixed pilot budget?",
+  "prior_evidence": {
+    "probability_pilot_frozen_commit": "836edf60ca41ba26eee07a67fb123d554d1c5c44",
+    "probability_pilot_all_five_complete": true,
+    "audit_sha256": "638b383c071812c8e97b30bdb934251e10ec989def449c2e1f61c176bdbeade2",
+    "development_accuracy_means": {
+      "frozen_ce": 0.52109375,
+      "joint_adam": 0.546875,
+      "reservoir": 0.60625
+    },
+    "history_probe": "history seed11 completed and independently audited before this candidate was sealed; no scientific settings changed after that observation",
+    "development_exposed": true,
+    "independent_test": false,
+    "history_seed11": {
+      "audit_sha256": "d719d1308c1470c51ed7e060500b7f1f012ec2b55728d6858a1978f84511d808",
+      "development_correct": {
+        "hcsn_last6": 127,
+        "hcsn_history48": 205,
+        "reservoir_last6": 150,
+        "reservoir_history48": 220,
+        "input_flat40": 219
+      },
+      "development_rows": 256
+    }
+  },
+  "data": {
+    "archive": "tools/hcsn/reflected_network_20261221/RAW_RESULTS.zip",
+    "archive_sha256": "94472892e6683380c82bc417c800b60b46fc2dcfd6655386feb2acaa89803dcd",
+    "fit_member": "inputs/fit_inputs.bin",
+    "development_member": "inputs/development_inputs.bin",
+    "expected_counts": [
+      5999,
+      1495
+    ],
+    "fit_rows": {
+      "count": 128,
+      "formula": "(37*i+17)%5999"
+    },
+    "development_rows": {
+      "count": 256,
+      "formula": "(53*i+11)%1495"
+    },
+    "shape": [
+      8,
+      5
+    ],
+    "preprocessing": "exact stored f32 converted to f64; 8 original observations each advance one step; no repetition",
+    "development_use": "all fixed endpoints evaluated only after fitting; no selection",
+    "data_npz_sha256": "511c6e1573c8a848ebfcdda27d554e68e157d7a7344fbf02154ab9837f7ec26c",
+    "manifest_sha256": "5df39b22cbfdfd1cdc625d47ca1b542bdf39717770234fb8c19d917bbb8b0737"
+  },
+  "network": {
+    "profile": "hepta.hcsn.fixed-H.phase-network.sample-hold-rk4.v1",
+    "widths": [
+      3,
+      3
+    ],
+    "input_dim": 5,
+    "dt": 0.8,
+    "substeps": 4,
+    "physics": {
+      "mu": -0.5,
+      "diffusion": 0.03125,
+      "discount": 0.5,
+      "reward": 1,
+      "delay": 0.1,
+      "upper": 1.75,
+      "reset": 0.2
+    },
+    "boundary": -0.5,
+    "restoring": 1,
+    "damping": 0.1,
+    "epsilon": 0.1,
+    "gamma": 1,
+    "risk_weight": 6.2594850859985565,
+    "critical_input": 0.8674255121664852,
+    "initial_state": [
+      -0.2,
+      -0.2
+    ],
+    "state_coordinates": 12,
+    "schedule": "ascending layers each macro step; upper layer holds lower current endpoint margin x-b throughout its own RK4 substeps",
+    "feature": "top layer Call/Risk at final of 8 macro steps, C-order flatten (cell,channel), width 6",
+    "trainable_body_parameters": 30,
+    "head_parameters": 70,
+    "fixed_physics": true,
+    "physical_time_per_sequence": 6.4
+  },
+  "initialization": {
+    "rng": "NumPy Generator(PCG64(seed))",
+    "array_order": "C-order normal draws",
+    "draw_order": [
+      "U_0 shape (3,5)",
+      "bias_0 noise shape (3,)",
+      "U_1 shape (3,3)",
+      "bias_1 noise shape (3,)",
+      "head shape (7,10)"
+    ],
+    "weights": ".2*standard_normal/sqrt(input width)",
+    "bias": "critical_input - U @ reference_message + .05*standard_normal",
+    "reference_messages": {
+      "layer_0": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "layer_1": [
+        0.3,
+        0.3,
+        0.3
+      ]
+    },
+    "head": ".05*standard_normal",
+    "shared_prior": "All arms use the same initialized head W0 as the prior; the initial arm uses W0 directly."
+  },
+  "arms": [
+    "phase_initial",
+    "phase_frozen_ce_newton",
+    "phase_joint_adam",
+    "matched_tanh_reservoir_ce_newton"
+  ],
+  "standardization": {
+    "statistics": "initial fit features only, mean and population standard deviation (ddof=0)",
+    "floor": 0.0001,
+    "intercept": "append one",
+    "joint": "initial phase fit statistics remain fixed throughout all body updates and endpoint evaluation",
+    "reservoir": "separate fixed reservoir fit statistics"
+  },
+  "frozen_ce": {
+    "objective": "sum CE + .5*lambda*||W-W0||^2",
+    "lambda": 1,
+    "max_iterations": 30,
+    "stationarity_relative": 1e-10,
+    "armijo_c": 0.0001,
+    "shrink": 0.5,
+    "max_backtracks": 20,
+    "solver": "exact Hessian Cholesky"
+  },
+  "joint": {
+    "objective": "mean CE + .5/128*||head-head0||^2 + .05/128*||body-body0||^2",
+    "updates": 60,
+    "batch_size": 16,
+    "order": "independent PCG64(seed+20000) permutation per epoch; cycle through128",
+    "head_lr": 0.03,
+    "controller_lr": 0.01,
+    "adam_beta": [
+      0.9,
+      0.999
+    ],
+    "epsilon": 1e-08,
+    "global_gradient_clip_l2": 5,
+    "selection": "fixed last update",
+    "trace": "all parameter/gradient states and batch losses",
+    "controller_lr_semantics": "applies only to the 30 U/bias body parameters",
+    "initialization": "joint starts at initial body/head, not the frozen-CE solution",
+    "update_order": "sorted body keys, then head; one L2 norm and clipping factor over all 100 coordinates"
+  },
+  "reservoir": {
+    "width": 6,
+    "rng": "NumPy Generator(PCG64(seed+10000))",
+    "matrix": "B=standard_normal((6,5))/sqrt(5)",
+    "initial": "zero",
+    "recurrence": "state=.5*state+.5*tanh(input[t]@B.T+.2*state)",
+    "features": "six final coordinates after 8 observations",
+    "fixed_parameters": 30,
+    "trainable_head": 70,
+    "prior": "same head0 as phase arms"
+  },
+  "endpoint_order": {
+    "fitting": [
+      "initial phase fit features",
+      "reservoir fit features",
+      "phase frozen CE",
+      "reservoir frozen CE",
+      "60 joint Adam updates"
+    ],
+    "development": "no development representation or score until every fit endpoint is locked",
+    "selection": "no seed, hyperparameter, development or intermediate-update selection"
+  },
+  "recording": {
+    "outer_members": [
+      "RESULTS.json",
+      "TRACE.json",
+      "PARAMETERS.npz",
+      "OUTPUTS.npz"
+    ],
+    "optimization": "all Newton accepted states/trials/directions and all 60 Adam batches, before/after parameters, raw gradients, global clips, losses",
+    "trajectories": "all macro endpoint states and channels for initial/joint fit/development; full reservoir history; partial prefixes retained on failure",
+    "inputs": "selected input arrays, labels/row IDs and each raw-array SHA256",
+    "timing": "per-phase wall/CPU plus total scientific envelope",
+    "failures": "all seeds retained; no scientific retry, early success filtering or silent parameter changes"
+  },
+  "limits": {
+    "per_seed_wall_seconds": 600,
+    "packaging_reserve_seconds": 45,
+    "artifacts_bytes": 16777216,
+    "blas_threads": 1,
+    "route": "one selected environment for all five seeds; choose before first fit under the transport policy"
+  },
+  "transport": {
+    "preference": "verified ready task-owned Colab or Kaggle CPU",
+    "fallback": "ROG CPU allowed before first fit if no eligible cloud resource is ready or a prior task-owned request is in transport recovery",
+    "same_science": true,
+    "same_wall_budget": true,
+    "same_blas_threads": true,
+    "selection": "select and record one route/environment before first scientific fit; all five seeds use it serially",
+    "no_duplicate_dispatch": "existing requests may only be recovered with their original identity; a transport failure does not authorize scientific rerun",
+    "timing_interpretation": "wall/CPU times from a new environment are not directly comparable to the original sunfo Colab pilot"
+  },
+  "cloud": {
+    "request_id_template": "hcsn-c0011f66-fixedh-phase-pilot-20261222-s{seed}-v1",
+    "artifact_template": "PHASE_SEED_{seed}.zip"
+  },
+  "dependencies": {
+    "fixed_upper_cost_20261222/fixed_upper.py": "7c8abb00d3866557b075c53c71d35490f0c39e2d1873ba71246d4d9b87749cb3",
+    "fixed_upper_phase_20261222/phase.py": "7d275ca50c91f4e42291e4e054ec260c218c1afb223a1efe756faf95c3e0dc00",
+    "fixed_upper_phase_network_20261222/network.py": "bf34cde28e1350e6a30cc4b24cfa3ba1f8d418f29ec6be223c89bb87260b0b0f",
+    "fixed_upper_pilot_20261222/prepare.py": "4d555ab28145e56427cd1e5037e3c6d1182b9b8f6ee8d70e6d466551140c7f0c",
+    "fixed_upper_pilot_20261222/readout.py": "23fd628d9e8e73eece05e0e10ce29e973a1609721947f8eb211c200959725410",
+    "fixed_upper_pilot_20261222/PROTOCOL.json": "386c2f2fb3e8bf538934b9939c2c7e6c9a1c9435155b739077403ade588cce7f"
+  },
+  "interpretation": [
+    "This is a new fixed-clock two-state dynamical model using borrowed stationary channel shapes, not the earlier probability/reset/queue neuron.",
+    "The fixed boundary margin x-b is not an adaptive free boundary, and RK4 is not a closed-form temporal solution.",
+    "Single-cell continuous Hopf evidence does not establish synchronized spiking, exact finite-step Hopf thresholds, biological realism or a network-level phase transition.",
+    "Frozen phase CE and reservoir CE share six head inputs and 70 trainable head coordinates; their feature dynamics, state sizes and computational costs differ.",
+    "Joint Adam learns 100 coordinates versus the frozen arms' 70; comparisons must identify their different trainable spaces.",
+    "The exposed development split supports descriptive exploratory comparison, not a new independent-test generalization claim.",
+    "No result here alone establishes BP replacement, time-to-quality, energy, Transformer, encoder or multimodal large-model superiority."
+  ],
+  "execution_selection": {
+    "route": "rog",
+    "environment_id": "rog-python3.14.4-numpy2.3.5-scipy1.16.3-blas1",
+    "selected_before_first_real_fit": true,
+    "all_seeds_serial_same_environment": true,
+    "reason": "Previously authorized transport fallback: task-owned qiqian history seed11 completed scientifically and is in same-request allocation-release recovery; no scientific rerun or use of another task allocation.",
+    "recovery_job_observed": "1a2a105c0ff-d253-f2c8",
+    "client_date": "2026-12-22",
+    "science_changed": false,
+    "cross_environment_time_comparison_allowed": false
+  }
+}

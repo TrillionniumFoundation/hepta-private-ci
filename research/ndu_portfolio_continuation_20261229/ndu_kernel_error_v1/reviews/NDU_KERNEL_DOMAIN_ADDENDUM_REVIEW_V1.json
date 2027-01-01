@@ -1,0 +1,35 @@
+{
+  "addendum_source": {
+    "bytes": 426,
+    "sha256": "f1741c4d461aee3cf7217cd519d5621ca925467d94c19b6dac152ce52140cc61"
+  },
+  "derivation_script_executions": 0,
+  "findings": [
+    "Under beta M<=1, monotonicity and zero variance at constant vectors imply -M<=Phi_p(y)<=0 for every probability vector, including zero-probability labels.",
+    "For r in [-R,0], the inverse argument lies between -M-Delta R and H(0). The stated condition makes H(-M)<=-M-Delta R, so increasing g maps it into [-M,0]. Backward induction then covers fixed policies and maxima.",
+    "log cosh M<=M and lambda>=0 make R<=(rho-lambda)M a valid stronger sufficient condition.",
+    "The displayed binary64 relation rho=4 lambda is exact power-of-two scaling for the declared 0.02 and 0.005 words. Given the separately stated R=rho and M=4, the margin is exactly 2rho>0.",
+    "The five-word DECLARED_PROFILE and original Fraction script do not add an R word or calculate this margin. The addendum's R=rho statement is an explicit additional profile premise, consistent with the frozen four_contract PROFILE reward_bound=0.02; it is not a new measured rate or a claimed script output."
+  ],
+  "model_calls": 0,
+  "native_calls": 0,
+  "parent_review": {
+    "bytes": 6551,
+    "sha256": "0ee4ab1cfe1f6f2bf674b0fa2884d9d28d8f40bdcbb04aea3109a84b889550e5"
+  },
+  "schema": "hepta.ndu-kernel-domain-independent-review.v1",
+  "scope": [
+    "cost rates only",
+    "unchanged preference coordinates and finite recursion",
+    "no empirical joint-law identification",
+    "no quality calibration",
+    "no continuous-time convergence conclusion"
+  ],
+  "source_imports": 0,
+  "status": "PASS_SOURCE_AND_MATHEMATICAL_REVIEW",
+  "theory": {
+    "bytes": 1921,
+    "sha256": "5f9593eb77289912dbdfba8e3a11ade5fef9dc45e2571b3f2d79d36e08541054"
+  },
+  "training_updates": 0
+}

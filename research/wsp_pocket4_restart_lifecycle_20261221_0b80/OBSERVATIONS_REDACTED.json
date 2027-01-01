@@ -1,0 +1,140 @@
+{
+  "schema": "hepta-wsp-pocket4-readonly-restart-summary-v1",
+  "observed_at_utc": [
+    "2026-12-21T20:09:13.167557+00:00",
+    "2026-12-21T20:09:52.380747+00:00",
+    "2026-12-21T20:12:46.003628+00:00",
+    "2026-12-21T20:13:54.598417+00:00",
+    "2026-12-21T20:16:31.175326+00:00"
+  ],
+  "unit_status": {
+    "ActiveState": "activating",
+    "ExecMainStatus": "6",
+    "MainPID": "0",
+    "NRestarts": "49250",
+    "SubState": "auto-restart"
+  },
+  "unit_identity": {
+    "bytes": 517,
+    "sha256": "ec505dd42f21d843740e11c1b25e3f80067f97fb4ab8971420aecfd131da2e32"
+  },
+  "environment_identity": {
+    "bytes": 1162,
+    "sha256": "75380e4d6fc9496b5b8300e96f7f09d50e2baebce03739ec5232151d9db88e5a"
+  },
+  "binary_identity": {
+    "bytes": 5811816,
+    "sha256": "a7f08557daff9e07eac0b3c8cad2644bdf5710c274fbfae97f4900e28d7d5172"
+  },
+  "manifest_identity": {
+    "bytes": 33802,
+    "keys": [
+      "authorization",
+      "created_by",
+      "files",
+      "profile",
+      "schema",
+      "source_date_epoch",
+      "source_sha",
+      "version"
+    ],
+    "sha256": "6f70823eab97befc03f34f87e51498634754e504d54afebea2da6b357ee85beb",
+    "source_fields": {
+      "source_date_epoch": 1791382755,
+      "source_sha": "f7fdb01d1bdeb1e23e0c9d730ddc408dd91ee006",
+      "version": "0.1.0-beta.1"
+    }
+  },
+  "journal_identity": {
+    "bytes": 53092563,
+    "rows": 47519,
+    "invalid_json": 0,
+    "sha256": "1ca0aac88a70ba36cac799b2e6b91805f2a08ab2debc5cf0682a8048a04a2e80",
+    "stable": true
+  },
+  "lifecycle_counts": {
+    "accepted_without_any_execution_order_count": 1,
+    "binary_manifest_entries": [
+      {
+        "mode": 493,
+        "path": "bin/hepta-ib-executiond",
+        "sha256": "a7f08557daff9e07eac0b3c8cad2644bdf5710c274fbfae97f4900e28d7d5172",
+        "size": 5811816
+      }
+    ],
+    "checkpoint_cutoff_ms": 1793743883318,
+    "journal_sha256": "1ca0aac88a70ba36cac799b2e6b91805f2a08ab2debc5cf0682a8048a04a2e80",
+    "manifest_source_sha": "f7fdb01d1bdeb1e23e0c9d730ddc408dd91ee006",
+    "observed_at_utc": "2026-12-21T20:13:54.598417+00:00",
+    "own_distinct_order_counts": {
+      "broker_execution": 0,
+      "broker_order_accepted": 1,
+      "broker_order_status": 1,
+      "flatten_sent": 0,
+      "place_sent": 1
+    },
+    "own_max_ts": 1793745122709,
+    "own_min_ts": 1793745120568,
+    "own_order_status_counts": {
+      "PreSubmitted": 1
+    },
+    "own_source_event_counts": {
+      "broker_order_accepted": 1,
+      "broker_order_status": 1,
+      "order_intent": 1,
+      "place_send_attempt": 1,
+      "place_sent": 1
+    },
+    "post_checkpoint_event_counts": {
+      "broker_error": 7,
+      "broker_order_accepted": 1,
+      "broker_order_status": 1,
+      "order_intent": 1,
+      "place_send_attempt": 1,
+      "place_sent": 1
+    },
+    "stable": true,
+    "writes": 0
+  },
+  "failure_codes": {
+    "observed_at_utc": "2026-12-21T20:16:31.175326+00:00",
+    "exit": 0,
+    "rows": [
+      {
+        "time_unix_us": "1797884086449823",
+        "codes": [
+          "IB_FX_CASH_RESTART_CATCHUP_EXECUTION_INVALID"
+        ],
+        "message_sha256": "56f4f4cef852be43228207e6aac32f624236e2a60b2e76ecdca625b8d70dc607"
+      },
+      {
+        "time_unix_us": "1797884117112054",
+        "codes": [
+          "IB_FX_CASH_RESTART_CATCHUP_EXECUTION_INVALID"
+        ],
+        "message_sha256": "56f4f4cef852be43228207e6aac32f624236e2a60b2e76ecdca625b8d70dc607"
+      },
+      {
+        "time_unix_us": "1797884148002469",
+        "codes": [
+          "IB_FX_CASH_RESTART_CATCHUP_EXECUTION_INVALID"
+        ],
+        "message_sha256": "56f4f4cef852be43228207e6aac32f624236e2a60b2e76ecdca625b8d70dc607"
+      },
+      {
+        "time_unix_us": "1797884178821117",
+        "codes": [
+          "IB_FX_CASH_RESTART_CATCHUP_EXECUTION_INVALID"
+        ],
+        "message_sha256": "56f4f4cef852be43228207e6aac32f624236e2a60b2e76ecdca625b8d70dc607"
+      }
+    ],
+    "writes": 0
+  },
+  "counts": {
+    "production_writes": 0,
+    "broker_calls": 0,
+    "model_calls": 0
+  },
+  "scope": "Saved journal consistency evidence, not full runtime replay or authoritative broker state."
+}

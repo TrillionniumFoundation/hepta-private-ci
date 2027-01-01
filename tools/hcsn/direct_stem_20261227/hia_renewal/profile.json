@@ -1,0 +1,31 @@
+{
+  "schema": "hepta.hcsn.native-affine-renewal.q24.v1",
+  "scale": 16777216,
+  "row_max": 16374562,
+  "state_domain": [
+    0,
+    16777216
+  ],
+  "coefficient_order": [
+    "db",
+    "g",
+    "rb",
+    "da",
+    "ra"
+  ],
+  "coefficient_rounding": "floor",
+  "state_rounding": "nearest, halfway toward positive infinity",
+  "physical_duration_domain": [
+    0.05,
+    1
+  ],
+  "rational_contraction_bound": [
+    122,
+    125
+  ],
+  "uniform_state_error_bound": 0.000008692344029744458,
+  "scope": "Affine two-state transition only; coefficient preparation and matrices are external",
+  "source_commit": "143a05e75e0c2bc3bb2b7d23196316dff5968eb0",
+  "upstream_model_sha256": "ae37b71c544e7159ed83d7cf728e53e60badd4c351184ad3b82fc3fbbe52cb26",
+  "pinned_coupling": "g=0.75*0.25*Hit*integral; lambda=0.5+Hit"
+}

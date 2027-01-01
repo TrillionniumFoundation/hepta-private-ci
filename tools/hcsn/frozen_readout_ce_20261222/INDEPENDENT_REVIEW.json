@@ -1,0 +1,240 @@
+{
+  "schema": "hepta.hcsn.frozen-readout-ce-independent-review.v1",
+  "date": "2026-12-22",
+  "timezone": "America/New_York",
+  "reviewed_module": "tools/hcsn/frozen_readout_ce_20261222",
+  "scope": "Static source review plus recomputation from saved data, accepted weights, gradients and directions. No new fit, optimizer, Newton direction solve, line-search selection, body forward or body VJP. Validation cost is separate from original training timing.",
+  "protocol_sha256": "f9e12505a92ed4e6896b0296d0ca3ad98fafad7d5da38f6dd135fe90f3036d49",
+  "script_sha256": "3e2ddf13cd04423f61eac182bac85a2da53c5662aa82a104dc70a412214166a2",
+  "archive_sha256": "68004d36837b091dd4c0f6cf22163d8ba66438f7d8488cb4d6b1048f90b0725f",
+  "reviewed_artifacts": {
+    "tools/hcsn/frozen_readout_ce_20261222/run.py": {
+      "bytes": 15173,
+      "sha256": "3e2ddf13cd04423f61eac182bac85a2da53c5662aa82a104dc70a412214166a2"
+    },
+    "tools/hcsn/frozen_readout_ce_20261222/PROTOCOL.json": {
+      "bytes": 2784,
+      "sha256": "f9e12505a92ed4e6896b0296d0ca3ad98fafad7d5da38f6dd135fe90f3036d49"
+    },
+    "tools/hcsn/frozen_readout_ce_20261222/RESULTS.json": {
+      "bytes": 7868,
+      "sha256": "c9aa8d86250aaa67e4dfe10a0e0af9ca286695e22a5269d86b872b575dfef6fd"
+    },
+    "tools/hcsn/frozen_readout_ce_20261222/TRACE.json": {
+      "bytes": 45807,
+      "sha256": "ef76c0323705c775f880c06db529a880405d0968c4d85a372acfc8f7d0ab40c4"
+    },
+    "tools/hcsn/frozen_readout_ce_20261222/HEAD.npz": {
+      "bytes": 1958,
+      "sha256": "df9328245829f4fb98b348318fd8b82d4512d81f98edf5fdd8aa1c7f8b069eaa"
+    },
+    "tools/hcsn/frozen_readout_ce_20261222/CANDIDATE.f64le": {
+      "bytes": 1328,
+      "sha256": "600a01920c3db53ce59031712fe0a1a6e1561841b42d41321ce890a80902f9c4"
+    },
+    "tools/hcsn/frozen_readout_ce_20261222/ROW_IDS.json": {
+      "bytes": 9135,
+      "sha256": "aceeff2676b9c4c360f2a5d12d41abd655146ba197dc2f75e2b4adfcf406185d"
+    }
+  },
+  "identity_checks": {
+    "input_and_source_identities": 10,
+    "artifact_identities": 4,
+    "parent_bindings": 3,
+    "body_prefix_bytes_unchanged": 608,
+    "editable_head_coordinates": 90,
+    "frozen_body_coordinates": 76,
+    "candidate_head_matches_saved_endpoint": true
+  },
+  "baseline_and_rows": {
+    "fit": {
+      "rows": 256,
+      "unique_ids": 256,
+      "labels_match_pinned_inputs": true,
+      "native_order_logit_max_abs_error": 0.0
+    },
+    "development": {
+      "rows": 1495,
+      "unique_ids": 1495,
+      "labels_match_pinned_inputs": true,
+      "native_order_logit_max_abs_error": 0.0
+    }
+  },
+  "saved_trace_validation": {
+    "states": 5,
+    "trials": 4,
+    "directions": 4,
+    "full_gradients_present": true,
+    "full_weights_present": true,
+    "max_gradient_absolute_error": 4.440892098500626e-16,
+    "max_state_metric_absolute_error": 2.842170943040401e-14,
+    "max_trial_metric_absolute_error": 2.842170943040401e-14,
+    "max_saved_direction_scaled_solve_residual": 6.787955016968755e-16,
+    "all_accepted_states_reconstruct_exactly": true,
+    "trial_checks": [
+      {
+        "iteration": 0,
+        "alpha": 1.0,
+        "accepted": true,
+        "linear_residual_scaled": 6.787955016968755e-16,
+        "objective_absolute_error": 0.0
+      },
+      {
+        "iteration": 1,
+        "alpha": 1.0,
+        "accepted": true,
+        "linear_residual_scaled": 5.171055433882011e-16,
+        "objective_absolute_error": 0.0
+      },
+      {
+        "iteration": 2,
+        "alpha": 1.0,
+        "accepted": true,
+        "linear_residual_scaled": 4.283697782429434e-16,
+        "objective_absolute_error": 0.0
+      },
+      {
+        "iteration": 3,
+        "alpha": 1.0,
+        "accepted": true,
+        "linear_residual_scaled": 3.8856943218108516e-16,
+        "objective_absolute_error": 2.842170943040401e-14
+      }
+    ]
+  },
+  "recomputed_metrics": {
+    "baseline": {
+      "fit": {
+        "sum_ce": 212.7275957717854,
+        "mean_ce": 0.8309671709835367,
+        "prior_penalty": 0.0,
+        "regularized_objective": 212.7275957717854,
+        "correct": 195,
+        "accuracy": 0.76171875,
+        "rows": 256
+      },
+      "development": {
+        "sum_ce": 1320.3255553165855,
+        "mean_ce": 0.8831609065662779,
+        "prior_penalty": 0.0,
+        "regularized_objective": 1320.3255553165855,
+        "correct": 1135,
+        "accuracy": 0.7591973244147158,
+        "rows": 1495
+      }
+    },
+    "endpoint": {
+      "fit": {
+        "sum_ce": 197.53608132137916,
+        "mean_ce": 0.7716253176616373,
+        "prior_penalty": 4.976807762337267,
+        "regularized_objective": 202.51288908371643,
+        "correct": 200,
+        "accuracy": 0.78125,
+        "rows": 256
+      },
+      "development": {
+        "sum_ce": 1295.4309689718505,
+        "mean_ce": 0.8665090093457194,
+        "prior_penalty": 4.976807762337267,
+        "regularized_objective": 1300.4077767341878,
+        "correct": 1127,
+        "accuracy": 0.7538461538461538,
+        "rows": 1495
+      }
+    }
+  },
+  "maximum_endpoint_metric_absolute_error": 2.842170943040401e-14,
+  "endpoint_stationarity": {
+    "gradient_inf": 2.5966173655689317e-11,
+    "threshold": 5.233849767594673e-10,
+    "passed": true
+  },
+  "initial_algebra_validation": {
+    "schema": "hepta.hcsn.frozen-readout-ce-initial-math-review.v1",
+    "protocol_sha256": "f9e12505a92ed4e6896b0296d0ca3ad98fafad7d5da38f6dd135fe90f3036d49",
+    "scope": "Independent algebra at the original frozen W0 only; no optimizer, solve, fitting or body execution. Does not replace the protocolled scientific run.",
+    "fit_rows": 256,
+    "feature_major_hessian_kron_vs_source_einsum_max_abs_error": 8.881784197001252e-15,
+    "hessian_symmetry_max_abs_error": 0.0,
+    "hessian_min_eigenvalue": 0.9999999999999941,
+    "initial_objective": 212.7275957717854,
+    "initial_gradient_inf": 4.2338497675946725,
+    "directional_checks": [
+      {
+        "step": 1e-05,
+        "analytic_directional_gradient": -2.747400837733206,
+        "central_difference": -2.7474008390981903,
+        "gradient_scaled_error": 3.642482309297682e-10,
+        "hessian_vector_scaled_error": 8.063571585743188e-11
+      },
+      {
+        "step": 5e-06,
+        "analytic_directional_gradient": -2.747400837733206,
+        "central_difference": -2.7474008362560194,
+        "gradient_scaled_error": 3.9418970141579403e-10,
+        "hessian_vector_scaled_error": 2.6288153424101297e-10
+      }
+    ],
+    "validation_work": {
+      "objective_evaluations": 5,
+      "gradient_evaluations": 5,
+      "hessian_constructions": 2,
+      "fitting_runs": 0,
+      "linear_solves": 0,
+      "body_forwards": 0,
+      "body_vjps": 0,
+      "included_in_training_timing": false
+    }
+  },
+  "endpoint_directional_checks": [
+    {
+      "step": 1e-05,
+      "gradient_scaled_error": 1.4233424228676966e-09,
+      "hessian_vector_scaled_error": 6.36151948729507e-11
+    },
+    {
+      "step": 5e-06,
+      "gradient_scaled_error": 2.2569513507037578e-12,
+      "hessian_vector_scaled_error": 1.2055716493426363e-10
+    }
+  ],
+  "cost_count_consistency": {
+    "expected_head_calls": {
+      "optimization/objective": 5,
+      "optimization/gradient": 5,
+      "optimization/hessian": 4,
+      "optimization/spd_solve": 4,
+      "validation/objective": 11,
+      "validation/gradient": 11,
+      "validation/hessian": 2,
+      "reporting/objective": 2
+    },
+    "development_reporting_objective_calls": 2,
+    "all_counts_match": true
+  },
+  "validation_work": {
+    "objective_evaluations": 15,
+    "gradient_evaluations": 9,
+    "hessian_vector_products": 5,
+    "new_fits": 0,
+    "new_linear_solves": 0,
+    "new_rls_updates": 0,
+    "new_line_search_decisions": 0,
+    "body_forwards": 0,
+    "body_vjps": 0,
+    "included_in_original_training_timing": false
+  },
+  "closed_pre_execution_findings": [
+    {
+      "id": "POSTPROCESS_FAILURE_RETENTION",
+      "resolution": "Original optimization trace and last finite endpoint are persisted before guarded postprocessing. Postprocessing failure is explicit passed=false and exits nonzero; code inspected, not fault-injection tested."
+    },
+    {
+      "id": "FULL_ACCEPTED_GRADIENT_RETENTION",
+      "resolution": "Accepted states retain 9x10 weights and gradients, and solve records retain directions. All saved states and trials were independently checked after the one original run."
+    }
+  ],
+  "conclusion": "No remaining blocking identity, indexing, derivative, trace, optimizer-count or development-selection defect found for this retained run. CE improves on exposed development while correct count decreases from 1135 to 1127. This is derivative-based head optimization with a frozen body, not gradient-free full-network training or an end-to-end speed result.",
+  "frozen_results_unchanged": true
+}

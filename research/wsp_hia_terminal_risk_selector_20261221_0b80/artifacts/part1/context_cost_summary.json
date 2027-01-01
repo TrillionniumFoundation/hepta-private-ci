@@ -1,0 +1,76 @@
+{
+  "adoption_wall_ns": null,
+  "context": {
+    "id": "ctx-94d862f73f8e41e490a25ae1d92df150",
+    "sha256": "a90728bc63f13eaf8a9a00312b735cebbbb20f1f7f7a63510ac16cbaf2e4d45f"
+  },
+  "context_tool_wall_ns_before_evaluation": "3464392420",
+  "entries": [
+    {
+      "context_id": "ctx-94d862f73f8e41e490a25ae1d92df150",
+      "details": {
+        "error": null,
+        "replayed": false
+      },
+      "request_id": "r-420b0ec343b7d0b96802a167d100e482d81a50467d8932569b7055cd161aba6f",
+      "sequence": 2767,
+      "status": "completed",
+      "tool": "hia_candidate",
+      "wall_ns": "62954799"
+    },
+    {
+      "context_id": "ctx-94d862f73f8e41e490a25ae1d92df150",
+      "details": {
+        "error": null,
+        "replayed": false
+      },
+      "request_id": "r-06031ea554036021dcc13b58cd733eadbfe049ce416030b2a3d0497386b106cd",
+      "sequence": 2768,
+      "status": "completed",
+      "tool": "hia_verify",
+      "wall_ns": "115827269"
+    },
+    {
+      "context_id": "ctx-94d862f73f8e41e490a25ae1d92df150",
+      "details": {
+        "error": null,
+        "replayed": false
+      },
+      "request_id": "r-6f032bd4da832452bc2dd513073ab543f8836526042d26f4ce5f4f0b292b5b09",
+      "sequence": 2769,
+      "status": "completed",
+      "tool": "hia_emit",
+      "wall_ns": "292037080"
+    },
+    {
+      "context_id": "ctx-94d862f73f8e41e490a25ae1d92df150",
+      "details": {
+        "error": null,
+        "replayed": false
+      },
+      "request_id": "r-e245b41958a8d3e4c01401bc199197e40d16d8e3b40d331914926acd3cd97373",
+      "sequence": 2770,
+      "status": "completed",
+      "tool": "hia_verify",
+      "wall_ns": "2993573272"
+    }
+  ],
+  "entries_truncated": false,
+  "evaluation_wall_ns_through_report": "8327106167",
+  "excluded_other_or_unscoped_entries": 2200,
+  "external_cost_source": "caller-supplied report, independently unmeasured",
+  "external_costs": {
+    "discovery_wall_ns": null,
+    "model_tokens": null,
+    "model_wall_ns": null
+  },
+  "external_costs_complete": false,
+  "failed_attempts_retained": true,
+  "full_search_cost_complete": false,
+  "future_execution_count": "0",
+  "native_child_wall_ns": "245896109",
+  "net_optimization_benefit_proved": false,
+  "schema": "hepta.hia.agent.cost-ledger.v1",
+  "scope": "observed request prefix; unscoped calls cannot be uniquely attributed and adoption/future/model cost may be unknown",
+  "scope_note": "Only exact context-bound records. Full historical ledger remains private. External discovery/model costs are unknown; later artifact recovery is outside the evaluation prefix."
+}

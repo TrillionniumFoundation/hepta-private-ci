@@ -1,0 +1,67 @@
+{
+  "schema": "wsp.root.theta-original-H-readback.v1",
+  "status": {
+    "at_unix_ms": 1797965739276,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 1,
+    "job_id": "1a29f1a9297-d253-c2c8",
+    "launch_nonce": "00e0f0fb4b3dd99f8d6a642e64cee9cb",
+    "log_bytes": {
+      "stderr": {
+        "seen": 562,
+        "stored": 562
+      },
+      "stdout": {
+        "seen": 774,
+        "stored": 774
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "failed",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "read": {
+    "audit_recorded": true,
+    "job_id": "1a29f1a9297-d253-c2c8",
+    "stderr": {
+      "bytes_hex": "54726163656261636b20286d6f737420726563656e742063616c6c206c617374293a0a202046696c6520223c737472696e673e222c206c696e65203332302c20696e203c6d6f64756c653e0a202020206d61696e28290a202020207e7e7e7e5e5e0a202046696c6520223c737472696e673e222c206c696e65203331352c20696e206d61696e0a202020206e65656428726573756c745b22636f6d706c657465225d20616e642074696d652e70726f636573735f74696d652829203c20313220616e642074696d652e6d6f6e6f746f6e69632829202d2073746172746564203c2039302c0a202020207e7e7e7e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e0a2020202020202020202244555241424c455f455849545f5a45524f5f414e445f504f5354464c5553485f4c494d4954535f524551554952454422290a2020202020202020205e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e0a202046696c6520223c737472696e673e222c206c696e652034352c20696e206e6565640a2020202072616973652052656a656374656428636f6465290a52656a65637465643a2044555241424c455f455849545f5a45524f5f414e445f504f5354464c5553485f4c494d4954535f52455155495245440a",
+      "eof": true,
+      "next_offset": 562,
+      "offset": 0,
+      "size": 562,
+      "text": "Traceback (most recent call last):\n  File \"<string>\", line 320, in <module>\n    main()\n    ~~~~^^\n  File \"<string>\", line 315, in main\n    need(result[\"complete\"] and time.process_time() < 12 and time.monotonic() - started < 90,\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n         \"DURABLE_EXIT_ZERO_AND_POSTFLUSH_LIMITS_REQUIRED\")\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<string>\", line 45, in need\n    raise Rejected(code)\nRejected: DURABLE_EXIT_ZERO_AND_POSTFLUSH_LIMITS_REQUIRED\n"
+    },
+    "stdout": {
+      "bytes_hex": "7b22636f6d706c657465223a2066616c73652c20226370755f61667465725f6673796e63223a20302e3937303436303034382c20226576656e74223a2022777370306238302d74686574612d6c6170652d696e6465782d6d656d626572736869702d7631222c20226c6564676572223a207b22454f465f6f62736572766564223a2066616c73652c2022485454505f726571756573745f696e74656e7473223a20322c2022485454505f72657475726e6564223a20312c20226175746f6d617469635f6170706c69636174696f6e5f72657472696573223a20302c2022626f64795f6279746573223a2036313939373035362c20226578706c696369745f6f626a6563745f6f70656e5f617474656d707473223a20312c20226d61785f6275666665725f63686172616374657273223a2036353636392c20226e6f6e656d7074795f626c6f636b73223a203934362c2022726561645f617474656d707473223a203934372c202272656469726563745f7265717565737473223a20312c2022726f77735f706172736564223a203836343939317d2c20226d616e6966657374223a207b226279746573223a203838332c20226e616d65223a20224f55545055545f4d414e49464553542e6a736f6e222c2022736861323536223a202234316133363632373837396336383061323739376361626166373834656130633165643165326164653665393366343562386663313362386139623661363032227d2c20226d61787273735f4b6942223a2032353935322c20226f75747075745f6279746573223a2032363136392c20226f75747075745f66696c6573223a20362c2022726573756c74223a207b226279746573223a20323532372c20226e616d65223a2022524553554c542e6a736f6e222c2022736861323536223a202265373634376634353136343936643639333066633637396430386637653462623337616163346638393765336437313830346631353831376138356361656435227d2c202277616c6c5f61667465725f6673796e63223a2039302e30303534303437343839353338387d0a",
+      "eof": true,
+      "next_offset": 774,
+      "offset": 0,
+      "size": 774,
+      "text": "{\"complete\": false, \"cpu_after_fsync\": 0.970460048, \"event\": \"wsp0b80-theta-lape-index-membership-v1\", \"ledger\": {\"EOF_observed\": false, \"HTTP_request_intents\": 2, \"HTTP_returned\": 1, \"automatic_application_retries\": 0, \"body_bytes\": 61997056, \"explicit_object_open_attempts\": 1, \"max_buffer_characters\": 65669, \"nonempty_blocks\": 946, \"read_attempts\": 947, \"redirect_requests\": 1, \"rows_parsed\": 864991}, \"manifest\": {\"bytes\": 883, \"name\": \"OUTPUT_MANIFEST.json\", \"sha256\": \"41a36627879c680a2797cabaf784ea0c1ed1e2ade6e93f45b8fc13b8a9b6a602\"}, \"maxrss_KiB\": 25952, \"output_bytes\": 26169, \"output_files\": 6, \"result\": {\"bytes\": 2527, \"name\": \"RESULT.json\", \"sha256\": \"e7647f4516496d6930fc679d08f7e4bb37aac4f897e3d71804f15817a85caed5\"}, \"wall_after_fsync\": 90.00540474895388}\n"
+    }
+  },
+  "interpretation": {
+    "durable_exit": 1,
+    "complete_index": false,
+    "missing_LAPE_keys_proven": false,
+    "source_mapping_usable": false,
+    "automatic_retry": false
+  }
+}

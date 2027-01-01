@@ -1,0 +1,419 @@
+{
+  "checks": {
+    "author_sources_unchanged": true,
+    "directional_loss_derivatives": true,
+    "directional_state_derivatives": true,
+    "equivalent_raw_feature_dynamics": true,
+    "independent_expansion": true,
+    "interior_chart_margin": true,
+    "nondefault_coupon_units": true,
+    "rejection_controls": true,
+    "sensitivity_column_selection": true,
+    "sensitivity_shape": true,
+    "wrong_coupon_units_detected": true
+  },
+  "directional_differences": [
+    {
+      "analytic_loss": -3.9850541691851706e-05,
+      "direction": "lower_layer_parameters",
+      "finite_difference_loss": -3.985054213592569e-05,
+      "loss_absolute_error": 4.4407398358580277e-13,
+      "state_max_absolute_error": 1.439714250595081e-10,
+      "state_relative_l2_error": 8.958220639145266e-09,
+      "step": 0.0002
+    },
+    {
+      "analytic_loss": -3.9850541691851706e-05,
+      "direction": "lower_layer_parameters",
+      "finite_difference_loss": -3.985054238637639e-05,
+      "loss_absolute_error": 6.945246854299543e-13,
+      "state_max_absolute_error": 1.6841946240409023e-10,
+      "state_relative_l2_error": 9.570452953813629e-09,
+      "step": 6e-05
+    },
+    {
+      "analytic_loss": 1.6989881096013407e-05,
+      "direction": "both_layers_parameters",
+      "finite_difference_loss": 1.6989878571941133e-05,
+      "loss_absolute_error": 2.5240722733481727e-12,
+      "state_max_absolute_error": 1.9240645621892982e-10,
+      "state_relative_l2_error": 7.435839045529562e-08,
+      "step": 0.0002
+    },
+    {
+      "analytic_loss": 1.6989881096013407e-05,
+      "direction": "both_layers_parameters",
+      "finite_difference_loss": 1.6989889002327434e-05,
+      "loss_absolute_error": 7.906314027815919e-12,
+      "state_max_absolute_error": 5.965276371824868e-10,
+      "state_relative_l2_error": 2.2133171616269935e-07,
+      "step": 6e-05
+    },
+    {
+      "analytic_loss": 0.003339252929991719,
+      "direction": "input_sequence",
+      "finite_difference_loss": 0.003339252921692043,
+      "loss_absolute_error": 8.299676050593785e-12,
+      "state_max_absolute_error": 6.413969355634208e-11,
+      "state_relative_l2_error": 2.675523770481361e-10,
+      "step": 0.0002
+    },
+    {
+      "analytic_loss": 0.003339252929991719,
+      "direction": "input_sequence",
+      "finite_difference_loss": 0.0033392529308802947,
+      "loss_absolute_error": 8.885756713761239e-13,
+      "state_max_absolute_error": 2.3113606861802083e-10,
+      "state_relative_l2_error": 1.1445425479104938e-09,
+      "step": 6e-05
+    },
+    {
+      "analytic_loss": 0.035517988102337354,
+      "direction": "initial_state",
+      "finite_difference_loss": 0.03551798691969407,
+      "loss_absolute_error": 1.1826432819161958e-09,
+      "state_max_absolute_error": 1.541798866355748e-08,
+      "state_relative_l2_error": 8.00847236442685e-09,
+      "step": 0.0002
+    },
+    {
+      "analytic_loss": 0.035517988102337354,
+      "direction": "initial_state",
+      "finite_difference_loss": 0.035517987987577555,
+      "loss_absolute_error": 1.147597988859772e-10,
+      "state_max_absolute_error": 1.2490679601739885e-09,
+      "state_relative_l2_error": 6.500052751859061e-10,
+      "step": 6e-05
+    }
+  ],
+  "directions": [
+    {
+      "initial": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "inputs": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "name": "lower_layer_parameters",
+      "parameter": [
+        [
+          0.005082392021619086,
+          -0.0013553045390984227,
+          0.010935566477015646,
+          0.0075294696616579025,
+          -0.005019646441105269,
+          0.0008470653369365141,
+          -1.0039292882210538
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    {
+      "initial": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "inputs": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "name": "both_layers_parameters",
+      "parameter": [
+        [
+          -0.0015516785820582656,
+          0.0020689047760776872,
+          -0.009274113128053088,
+          0.005108406854512808,
+          0.010216813709025616,
+          -0.0004310218283495182,
+          0.1277101713628202
+        ],
+        [
+          0.003620583358135953,
+          -0.0006896349253592291,
+          0.005564467876831854,
+          -0.015325220563538425,
+          0.01277101713628202,
+          0.0006896349253592291,
+          -0.3831305140884606
+        ]
+      ]
+    },
+    {
+      "initial": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "inputs": [
+        0.7682212795973759,
+        -0.3841106397986879,
+        0.5121475197315839
+      ],
+      "name": "input_sequence",
+      "parameter": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    {
+      "initial": [
+        [
+          0.667124384994991,
+          -0.29649972666444047
+        ],
+        [
+          -0.44474958999666064,
+          0.5188745216627707
+        ]
+      ],
+      "inputs": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "name": "initial_state",
+      "parameter": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ]
+    }
+  ],
+  "elapsed_seconds": 9.229959608999707,
+  "environment": {
+    "numpy": "2.3.5",
+    "python": "3.12.16",
+    "scipy": "1.17.0"
+  },
+  "equivalent_raw_max_errors": {
+    "initial_gradient": 1.1657341758564144e-15,
+    "input_gradient": 1.3704315460216776e-16,
+    "prediction": 1.5279444376403717e-14,
+    "states": 1.5279444376403717e-14
+  },
+  "fixture": {
+    "atol": 2e-13,
+    "canonical_theta": [
+      [
+        0.06595555555555556,
+        0.017274074074074074,
+        0.2126656217320201,
+        0.6389607720374357,
+        0.3289574759945131,
+        0.008637037037037037,
+        1.35,
+        5.4,
+        65.97219463753724
+      ],
+      [
+        0.0536148148148148,
+        0.013229629629629628,
+        0.18774983355518587,
+        0.8780955478566324,
+        0.4004115226337449,
+        0.006614814814814814,
+        1.35,
+        5.4,
+        78.4805681957939
+      ]
+    ],
+    "coupon_ref": 5.4,
+    "initial": [
+      [
+        0.12,
+        -0.035
+      ],
+      [
+        -0.075,
+        0.022
+      ]
+    ],
+    "inputs": [
+      0.21,
+      -0.37,
+      0.46
+    ],
+    "maturity": 1.35,
+    "raw_theta": [
+      [
+        0.084,
+        0.022,
+        0.24,
+        0.58,
+        0.29,
+        0.011,
+        1.06,
+        6.5,
+        62.0
+      ],
+      [
+        0.077,
+        0.019,
+        0.225,
+        0.61,
+        0.25,
+        0.0095,
+        0.94,
+        6.2,
+        60.5
+      ]
+    ],
+    "rtol": 2e-11,
+    "segment_duration": 0.43,
+    "seven_coordinates": [
+      [
+        0.08904000000000001,
+        0.02332,
+        0.24709512338368803,
+        0.6389607720374357,
+        0.3289574759945131,
+        0.01166,
+        65.97219463753724
+      ],
+      [
+        0.07237999999999999,
+        0.017859999999999997,
+        0.2181455935837348,
+        0.8780955478566324,
+        0.4004115226337449,
+        0.008929999999999999,
+        78.4805681957939
+      ]
+    ],
+    "target": [
+      [
+        0.018,
+        -0.012
+      ],
+      [
+        -0.026,
+        0.009
+      ],
+      [
+        0.011,
+        0.017
+      ]
+    ]
+  },
+  "guaranteed_log_distance_lower_bounds": [
+    0.20265909933330886,
+    0.14715731339886312
+  ],
+  "loss": 0.0026646558748359816,
+  "passed": true,
+  "prediction": [
+    [
+      -0.10336775238048779,
+      0.017291114806726057
+    ],
+    [
+      -0.05504836018684481,
+      0.013265654064506818
+    ],
+    [
+      -0.11335215350257592,
+      0.009106416615462198
+    ]
+  ],
+  "provider": "local CPU independent review",
+  "rejection_controls": [
+    {
+      "error": "Real parameters, inputs and initial states required",
+      "name": "complex_input",
+      "rejected": true
+    },
+    {
+      "error": "Real parameters, inputs and initial states required",
+      "name": "complex_initial",
+      "rejected": true
+    },
+    {
+      "error": "Expected finite nonempty coordinates with last dimension 7",
+      "name": "nonfinite_parameter",
+      "rejected": true
+    },
+    {
+      "error": "The whole bounded asset chart must remain inside the declared continuation margin",
+      "name": "outside_entire_continuation_chart",
+      "rejected": true
+    }
+  ],
+  "review_script_sha256": "1843e3969adb92de8f59e110496c42ef4f4a3ee6a1d11b831a2616409d9cae23",
+  "scope": "independent nondefault-coordinate three-segment direction panel; not full-suite rerun",
+  "sensitivity_selection_max_error": 4.3156589413229085e-12,
+  "sensitivity_shape": [
+    3,
+    4,
+    21
+  ],
+  "source_sha256": {
+    "tools/hcsn/calibrated_operator_r11_20261031/numerics/kernel.py": "1a7fb9480bca8fd127241b2488834bc682626f817469f8a69e07097f74adf4b6",
+    "tools/hcsn/feature_gauge_20261230/gauge.py": "d17a6e4ae20c6322c7ca06a5df54145074c0aeb6ee1ed9368cfded6002463e8d",
+    "tools/hcsn/parameter_flow_20261230/model.py": "dad471364eb3a943b049916d43cc630b2933b9cc2f72ff62cb12c20244dd10f4",
+    "tools/hcsn/parameter_gauge_20261230/gauge.py": "8a0a4eb883512be0ac2c8809c186a1bd2b9d69bf8828cc99de55f51dfa0f76bb",
+    "tools/hcsn/phase_network_20261230/feature_chart.py": "045465e951a6630b30b488ac4b47b871445e2bb2caebf95d5daff814bc9c710e",
+    "tools/hcsn/phase_network_20261230/model.py": "942d2365f16b9e818a661e46145481821ae840d2f258c82532239353abfab711"
+  },
+  "wrong_coupon_units_prediction_max_error": 0.01650849800287381
+}

@@ -1,0 +1,106 @@
+[
+  {
+    "old": "\"\"\"Owned-process wrapper for the frozen saved-jet signed-time qualifier.\"\"\"",
+    "new": "\"\"\"Owned-process wrapper for the frozen R9 refined signed-time qualifier.\"\"\""
+  },
+  {
+    "old": "SCIENTIFIC_COMMIT = \"d728e466bc771a35de8da0e86398b5d7458e696b\"",
+    "new": "SCIENTIFIC_COMMIT = \"eb8256f6572f4146be4eb4d08a055a7d8a5c2fbe\""
+  },
+  {
+    "old": "EXPECTED_SOURCE_NAMES = {\"signed_qualify.py\", \"arithmetic.py\", \"THEORY_ZH.md\", \"PROTOCOL_ZH.md\"}",
+    "new": "EXPECTED_SOURCE_NAMES = {\"refined_qualify.py\", \"model.py\", \"legacy_signed.py\", \"arithmetic.py\", \"THEORY_ZH.md\", \"PROTOCOL_ZH.md\"}"
+  },
+  {
+    "old": "require(len(obj[\"files\"]) == 4 and {x[\"path\"] for x in obj[\"files\"]} == EXPECTED_SOURCE_NAMES,",
+    "new": "require(len(obj[\"files\"]) == 6 and {x[\"path\"] for x in obj[\"files\"]} == EXPECTED_SOURCE_NAMES,"
+  },
+  {
+    "old": "def archive_run(root, source_rows, input_path, input_pin, report):",
+    "new": "def archive_run(root, source_rows, input_path, input_pin, prior_path, prior_pin, report):"
+  },
+  {
+    "old": "members = [(\"input/R7R2_RESULTS.json\", input_path),",
+    "new": "members = [(\"input/R7R2_RESULTS.json\", input_path),\n               (\"input/R8_RESULTS.json\", prior_path),"
+  },
+  {
+    "old": "archive = root/\"R8_SIGNED_TIME_V1.zip\"",
+    "new": "archive = root/\"R9_SIGNED_REFINED_V1.zip\""
+  },
+  {
+    "old": "require(digest(input_path, 16*MIB) == input_pin, \"Pinned input changed during archival\")",
+    "new": "require(digest(input_path, 16*MIB) == input_pin, \"Pinned input changed during archival\")\n    require(digest(prior_path, 2*MIB) == prior_pin, \"Pinned R8 input changed during archival\")"
+  },
+  {
+    "old": "parser.add_argument(\"--input\", required=True)",
+    "new": "parser.add_argument(\"--input\", required=True)\n    parser.add_argument(\"--prior-signed-input\", required=True)"
+  },
+  {
+    "old": "request = \"hcsn-ctmc-signed-time-r8-20261231-v1\"",
+    "new": "request = \"hcsn-ctmc-signed-refined-r9-20261231-v1\""
+  },
+  {
+    "old": "\"schema\":\"hepta.hcsn.signed-time-wrapper.v1\",",
+    "new": "\"schema\":\"hepta.hcsn.signed-refined-wrapper.v1\","
+  },
+  {
+    "old": "input_path, pin, manifest = None, None, None",
+    "new": "input_path, pin, manifest = None, None, None\n    prior_path, prior_pin = None, None"
+  },
+  {
+    "old": "manifest[\"schema\"] == \"hepta.hcsn.signed-time-runner-manifest.v1\"",
+    "new": "manifest[\"schema\"] == \"hepta.hcsn.signed-refined-runner-manifest.v1\""
+  },
+  {
+    "old": "report[\"input\"] = {\"path\":str(input_path), \"execution_id\":input_id, **pin}\n        command = [sys.executable,\"-B\",str(SOURCE/\"signed_qualify.py\"),",
+    "new": "report[\"input\"] = {\"path\":str(input_path), \"execution_id\":input_id, **pin}\n        prior_pin = {k:manifest[\"prior_signed_input\"][k] for k in (\"bytes\",\"sha256\")}\n        prior_id = manifest[\"prior_signed_input\"][\"execution_id\"]\n        require(str(uuid.UUID(prior_id)) == prior_id and prior_id not in {input_id,LOST_ORIGINAL_ID},\n                \"Distinct canonical R8 execution UUID\")\n        require(0 < prior_pin[\"bytes\"] <= 2*MIB and len(prior_pin[\"sha256\"]) == 64 and\n                all(c in \"0123456789abcdef\" for c in prior_pin[\"sha256\"]), \"Bounded R8 input\")\n        supplied_prior = Path(args.prior_signed_input)\n        prior_path = supplied_prior.resolve(strict=True)\n        require(supplied_prior.is_absolute() and prior_path == supplied_prior and\n                base in prior_path.parents and root not in prior_path.parents and\n                prior_path != input_path, \"Canonical distinct R8 input under persistent root\")\n        require(digest(prior_path,2*MIB) == prior_pin, \"Exact frozen R8 input bytes\")\n        report[\"prior_signed_input\"] = {\"path\":str(prior_path), \"execution_id\":prior_id, **prior_pin}\n        command = [sys.executable,\"-B\",str(SOURCE/\"refined_qualify.py\"),"
+  },
+  {
+    "old": "\"--input-execution-id\",input_id,\"--output\",str(root/\"science\")]",
+    "new": "\"--input-execution-id\",input_id,\"--prior-signed-input\",str(prior_path),\n                   \"--output\",str(root/\"science\")]"
+  },
+  {
+    "old": "result[\"schema\"] == \"hepta.hcsn.ctmc-signed-time-bound.v1\"",
+    "new": "result[\"schema\"] == \"hepta.hcsn.ctmc-signed-refined-bound.v1\""
+  },
+  {
+    "old": "and result[\"execution_id\"] != input_id, \"New scientific execution UUID\")",
+    "new": "and result[\"execution_id\"] not in {input_id,prior_id}, \"New scientific execution UUID\")"
+  },
+  {
+    "old": "report[\"completed_channel_centers\"] = result.get(\"completed_channel_centers\")",
+    "new": "report[\"completed_channel_centers\"] = result.get(\"completed_channel_centers\")\n        report[\"completed_new_frequency_leaves\"] = result.get(\"completed_new_frequency_leaves\")\n        report[\"completed_signed_time_integral_outputs\"] = result.get(\"completed_signed_time_integral_outputs\")\n        report[\"new_transform_jets\"] = result.get(\"new_transform_jets\")\n        report[\"new_transform_jet_attempts\"] = result.get(\"new_transform_jet_attempts\")\n        report[\"new_transform_jet_failed\"] = result.get(\"new_transform_jet_failed\")"
+  },
+  {
+    "old": "zero_keys = (\"new_transform_jets\",\"new_ode_solves\",\"new_financial_calls\",",
+    "new": "zero_keys = (\"new_whole_cell_jet_requests\",\"new_tail_function_calls\",\"new_ode_solves\",\"new_financial_calls\","
+  },
+  {
+    "old": "report[\"scope_counts\"] = {k:result[k] for k in zero_keys}",
+    "new": "report[\"scope_counts\"] = {k:result[k] for k in zero_keys}\n        report[\"scope_counts\"].update(new_transform_jets=result[\"new_transform_jets\"],\n            new_transform_jet_attempts=result[\"new_transform_jet_attempts\"],\n            new_transform_jet_failed=result.get(\"new_transform_jet_failed\"))"
+  },
+  {
+    "old": "            require(result[\"completed_time_cells\"] == 384 and\n                    result[\"completed_channel_centers\"] == 768, \"All fixed cells completed\")",
+    "new": "            require(result[\"completed_time_cells\"] == 384 and\n                    result[\"completed_channel_centers\"] == 768 and\n                    result[\"completed_new_frequency_leaves\"] == 466 and\n                    result[\"completed_signed_time_integral_outputs\"] == 1536 and\n                    result[\"new_transform_jets\"] == 466 and\n                    result[\"new_transform_jet_attempts\"] == 466 and\n                    result[\"new_transform_jet_failed\"] == 0, \"All fixed refined work completed\")\n            expected_counts = {\n                \"input_admission\":1, \"input_row\":6, \"input_node\":1252,\n                \"configuration\":3, \"context\":3, \"refine_parent\":233, \"refine_leaf\":466,\n                \"jet\":466, \"time_cell\":384, \"frequency_cell\":59648, \"phase\":119296,\n                \"setup\":1, \"pi_term\":80, \"coefficient\":66,\n            }\n            actual_counts = result[\"budget\"][\"attempts\"]\n            require(set(result[\"structural_counts_verified\"]) == set(expected_counts) and\n                    all(actual_counts[k] == {\"started\":v,\"completed\":v,\"failed\":0} and\n                        result[\"structural_counts_verified\"][k] == actual_counts[k]\n                        for k,v in expected_counts.items()), \"Actual exact fixed work counts\")\n            require(not result[\"budget\"][\"failures\"] and\n                    all(v[\"started\"] == v[\"completed\"] and v[\"failed\"] == 0 and\n                        0 <= v[\"started\"] <= result[\"budget\"][\"limits\"][k]\n                        for k,v in actual_counts.items()), \"All actual primitive requests completed\")"
+  },
+  {
+    "old": "            require(result[\"primitive_checks\"] and all(result[\"primitive_checks\"].values()),\n                    \"All primitive checks\")",
+    "new": "            require(len(result[\"primitive_checks\"]) == 6 and\n                    all(v is True for v in result[\"primitive_checks\"].values()),\n                    \"All six primitive checks\")"
+  },
+  {
+    "old": "                    result[\"sources_unchanged_after\"] is True, \"Scientific input/source postflight\")",
+    "new": "                    result[\"prior_signed_input\"][\"sha256\"] == prior_pin[\"sha256\"] and\n                    result[\"prior_signed_input\"][\"execution_id\"] == prior_id and\n                    result[\"prior_signed_input\"][\"unchanged_after\"] is True and\n                    result[\"sources_unchanged_after\"] is True and\n                    not result[\"postflight_failures\"], \"Scientific inputs/source postflight\")"
+  },
+  {
+    "old": "        require(digest(input_path,16*MIB) == pin, \"Input postflight bytes\")",
+    "new": "        require(digest(input_path,16*MIB) == pin, \"Input postflight bytes\")\n        require(digest(prior_path,2*MIB) == prior_pin, \"R8 input postflight bytes\")"
+  },
+  {
+    "old": "            if source_before is not None and input_path is not None and pin is not None and quiescent:\n                archive_run(root, source_before[\"scientific_files\"], input_path, pin, report)",
+    "new": "            if (source_before is not None and input_path is not None and pin is not None and\n                    prior_path is not None and prior_pin is not None and quiescent):\n                archive_run(root, source_before[\"scientific_files\"], input_path, pin,\n                            prior_path, prior_pin, report)"
+  },
+  {
+    "old": "        \"original_result\":report.get(\"original_result\"),",
+    "new": "        \"original_result\":report.get(\"original_result\"),\n        \"new_transform_jets\":report.get(\"new_transform_jets\"),\n        \"completed_signed_time_integral_outputs\":report.get(\"completed_signed_time_integral_outputs\"),"
+  }
+]

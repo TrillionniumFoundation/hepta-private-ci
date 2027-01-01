@@ -1,0 +1,984 @@
+{
+  "common": {
+    "accelerator": "T4",
+    "account": "qiqian",
+    "artifact_bytes_limit": 33554432,
+    "checkpoint_serialization": "exact child values; differs from rounded-delta original CLI executor",
+    "checkpoints": [
+      10,
+      30,
+      100,
+      300
+    ],
+    "compute_wall_seconds": 570,
+    "controller_timeout_seconds": 600,
+    "cost_scope": "training, grammar labels, check queries, WSP previous discovery and this replay are separate",
+    "evaluation_batch": 128,
+    "experience_sha256": "9806cdd3425e394089f2083f147c6a3957e97e54fac2923dee346838f3504255",
+    "failure_policy": "preserve partial snapshots and exact counters; reconcile original request identity before any next event",
+    "forward_sha256": "ea46799a4674ee314adccd652eb8417604347d4ec8fd4f4ca55ba70113a897f0",
+    "frozen_utc": "2026-12-22T06:31:28.928631+00:00",
+    "global_selector": "combine all eight check entries with lr_index*4+query_index; include unchanged base",
+    "hf_manifest_sha256": "31edb7a83866bb9950e527a8f2d7d55826089a75552f1a34efa6a8247faba0e4",
+    "hf_revision": "4c27541829737b8a4c438634d12792043409706d",
+    "historical_evaluation": "previously exposed fixed test; no prospective holdout claim; no test-based selection",
+    "parent_sha256": "9cee872c639d5d419cf759c9cff80ec86462b5533fdb64252220efd0a93126bc",
+    "planned_check_queries": 48,
+    "planned_optimizer_updates": 3600,
+    "profile": "public-ml-600s-work1g-art32m-v1",
+    "provider": "colab",
+    "public_inputs_only": true,
+    "scan_commit": "c4b756cbc010d75c912f16c42c8f15dc6b7e6c8f",
+    "schema": "hepta-scan-original-check-selector-r2-v1",
+    "sealed_sha256": "32f4aea890601a2193db6b704c3475fe3408812b391f79a455f1e9a15d6c393a",
+    "seed": 0,
+    "selection_information": "V_check and old_check only; original fixed 8-query budget per family",
+    "selector": "official JointPatchCheckOracle and choose_final; max S_joint, min changes, earliest query",
+    "source_commit": "297c24db4b63c09a78d3552ac5f90865eaf95c9a",
+    "source_manifest": {
+      "bytes": 76877,
+      "sha256": "307022733a18eb484dcc28b6becb7ef872542af6f162d01caacbbd225b644a14"
+    },
+    "source_metadata": "never rewrite archived schema or active index; independent driver",
+    "support_source": {
+      "bytes": 7656,
+      "sha256": "d7fff88d7ba621be16f729612cd9549b42ad549de478f4312cbf928824cbcb83"
+    },
+    "work_directory_bytes_limit": 1073741824,
+    "worker_source": {
+      "bytes": 13925,
+      "sha256": "7c725bbabbad6f37404bf2dfab1a4c55b566e7586f42af56ee2a7ff9ebe4c0c8"
+    },
+    "wsp_child_sha256": "6c9bc3bdaf347dfb6c868a71f17506bea58ab51f82707f236692604dc34198a0",
+    "wsp_materialized_patch": {
+      "bytes": 23642,
+      "sha256": "726d113006767f543c7519e50464ab8826e37b1eb3d45c3d9a79c167f97bb013"
+    },
+    "wsp_previous_input_record": {
+      "bytes": 23642,
+      "sha256": "ffc679a21d77a937a6e73fa81b2d76dc3839b8536b99b2f8d4acdbc3722a87f5"
+    },
+    "wsp_semantically_equal_previous_driver": {
+      "bytes": 105192,
+      "sha256": "b5b08cc962dbcac65fc75d5490a42917c1af3c4cecb89ce4d9e51214b828b3e7"
+    }
+  },
+  "freeze_source": {
+    "bytes": 5833,
+    "sha256": "dd44edeb8d6b408b04f039fcc3be005e50ea4a547c68b47a99fe1f12f3a4c01c"
+  },
+  "trajectories": [
+    {
+      "accelerator": "T4",
+      "account": "qiqian",
+      "artifact_bytes_limit": 33554432,
+      "checkpoint_serialization": "exact child values; differs from rounded-delta original CLI executor",
+      "checkpoints": [
+        10,
+        30,
+        100,
+        300
+      ],
+      "compute_wall_seconds": 570,
+      "controller_timeout_seconds": 600,
+      "cost_scope": "training, grammar labels, check queries, WSP previous discovery and this replay are separate",
+      "evaluation_batch": 128,
+      "experience_sha256": "9806cdd3425e394089f2083f147c6a3957e97e54fac2923dee346838f3504255",
+      "failure_policy": "preserve partial snapshots and exact counters; reconcile original request identity before any next event",
+      "fit_rows": 65,
+      "forward_sha256": "ea46799a4674ee314adccd652eb8417604347d4ec8fd4f4ca55ba70113a897f0",
+      "frozen_utc": "2026-12-22T06:31:28.928631+00:00",
+      "global_selector": "combine all eight check entries with lr_index*4+query_index; include unchanged base",
+      "hf_manifest_sha256": "31edb7a83866bb9950e527a8f2d7d55826089a75552f1a34efa6a8247faba0e4",
+      "hf_revision": "4c27541829737b8a4c438634d12792043409706d",
+      "historical_evaluation": "previously exposed fixed test; no prospective holdout claim; no test-based selection",
+      "lr": 0.001,
+      "lr_index": 0,
+      "method": "seq_grad_full",
+      "parent_sha256": "9cee872c639d5d419cf759c9cff80ec86462b5533fdb64252220efd0a93126bc",
+      "permitted_coordinates": 803975,
+      "planned_check_queries": 48,
+      "planned_optimizer_updates": 3600,
+      "profile": "public-ml-600s-work1g-art32m-v1",
+      "provider": "colab",
+      "public_inputs_only": true,
+      "request_id": "wsp-scan-r2-a467-20261222-seq-grad-full-lr0",
+      "scan_commit": "c4b756cbc010d75c912f16c42c8f15dc6b7e6c8f",
+      "schema": "hepta-scan-original-check-selector-r2-v1",
+      "score_fixed_wsp": true,
+      "sealed_sha256": "32f4aea890601a2193db6b704c3475fe3408812b391f79a455f1e9a15d6c393a",
+      "seed": 0,
+      "selection_information": "V_check and old_check only; original fixed 8-query budget per family",
+      "selector": "official JointPatchCheckOracle and choose_final; max S_joint, min changes, earliest query",
+      "source": {
+        "bytes": 91594,
+        "path": "frozen/seq_grad_full_lr0.py",
+        "sha256": "d712b2fbd8e313c84e1acebb17c5ce485b30b43f00b4350aa014cd0bf9b691a9"
+      },
+      "source_commit": "297c24db4b63c09a78d3552ac5f90865eaf95c9a",
+      "source_manifest": {
+        "bytes": 76877,
+        "sha256": "307022733a18eb484dcc28b6becb7ef872542af6f162d01caacbbd225b644a14"
+      },
+      "source_metadata": "never rewrite archived schema or active index; independent driver",
+      "support_source": {
+        "bytes": 7656,
+        "sha256": "d7fff88d7ba621be16f729612cd9549b42ad549de478f4312cbf928824cbcb83"
+      },
+      "work_directory_bytes_limit": 1073741824,
+      "worker_source": {
+        "bytes": 13925,
+        "sha256": "7c725bbabbad6f37404bf2dfab1a4c55b566e7586f42af56ee2a7ff9ebe4c0c8"
+      },
+      "wsp_child_sha256": "6c9bc3bdaf347dfb6c868a71f17506bea58ab51f82707f236692604dc34198a0",
+      "wsp_materialized_patch": {
+        "bytes": 23642,
+        "sha256": "726d113006767f543c7519e50464ab8826e37b1eb3d45c3d9a79c167f97bb013"
+      },
+      "wsp_previous_input_record": {
+        "bytes": 23642,
+        "sha256": "ffc679a21d77a937a6e73fa81b2d76dc3839b8536b99b2f8d4acdbc3722a87f5"
+      },
+      "wsp_semantically_equal_previous_driver": {
+        "bytes": 105192,
+        "sha256": "b5b08cc962dbcac65fc75d5490a42917c1af3c4cecb89ce4d9e51214b828b3e7"
+      }
+    },
+    {
+      "accelerator": "T4",
+      "account": "qiqian",
+      "artifact_bytes_limit": 33554432,
+      "checkpoint_serialization": "exact child values; differs from rounded-delta original CLI executor",
+      "checkpoints": [
+        10,
+        30,
+        100,
+        300
+      ],
+      "compute_wall_seconds": 570,
+      "controller_timeout_seconds": 600,
+      "cost_scope": "training, grammar labels, check queries, WSP previous discovery and this replay are separate",
+      "evaluation_batch": 128,
+      "experience_sha256": "9806cdd3425e394089f2083f147c6a3957e97e54fac2923dee346838f3504255",
+      "failure_policy": "preserve partial snapshots and exact counters; reconcile original request identity before any next event",
+      "fit_rows": 65,
+      "forward_sha256": "ea46799a4674ee314adccd652eb8417604347d4ec8fd4f4ca55ba70113a897f0",
+      "frozen_utc": "2026-12-22T06:31:28.928631+00:00",
+      "global_selector": "combine all eight check entries with lr_index*4+query_index; include unchanged base",
+      "hf_manifest_sha256": "31edb7a83866bb9950e527a8f2d7d55826089a75552f1a34efa6a8247faba0e4",
+      "hf_revision": "4c27541829737b8a4c438634d12792043409706d",
+      "historical_evaluation": "previously exposed fixed test; no prospective holdout claim; no test-based selection",
+      "lr": 0.01,
+      "lr_index": 1,
+      "method": "seq_grad_full",
+      "parent_sha256": "9cee872c639d5d419cf759c9cff80ec86462b5533fdb64252220efd0a93126bc",
+      "permitted_coordinates": 803975,
+      "planned_check_queries": 48,
+      "planned_optimizer_updates": 3600,
+      "profile": "public-ml-600s-work1g-art32m-v1",
+      "provider": "colab",
+      "public_inputs_only": true,
+      "request_id": "wsp-scan-r2-a467-20261222-seq-grad-full-lr1",
+      "scan_commit": "c4b756cbc010d75c912f16c42c8f15dc6b7e6c8f",
+      "schema": "hepta-scan-original-check-selector-r2-v1",
+      "score_fixed_wsp": false,
+      "sealed_sha256": "32f4aea890601a2193db6b704c3475fe3408812b391f79a455f1e9a15d6c393a",
+      "seed": 0,
+      "selection_information": "V_check and old_check only; original fixed 8-query budget per family",
+      "selector": "official JointPatchCheckOracle and choose_final; max S_joint, min changes, earliest query",
+      "source": {
+        "bytes": 91594,
+        "path": "frozen/seq_grad_full_lr1.py",
+        "sha256": "2ea52d41bc29a72a37a9c2af2e989657672d4a11d4366f5961cdee31b69e452b"
+      },
+      "source_commit": "297c24db4b63c09a78d3552ac5f90865eaf95c9a",
+      "source_manifest": {
+        "bytes": 76877,
+        "sha256": "307022733a18eb484dcc28b6becb7ef872542af6f162d01caacbbd225b644a14"
+      },
+      "source_metadata": "never rewrite archived schema or active index; independent driver",
+      "support_source": {
+        "bytes": 7656,
+        "sha256": "d7fff88d7ba621be16f729612cd9549b42ad549de478f4312cbf928824cbcb83"
+      },
+      "work_directory_bytes_limit": 1073741824,
+      "worker_source": {
+        "bytes": 13925,
+        "sha256": "7c725bbabbad6f37404bf2dfab1a4c55b566e7586f42af56ee2a7ff9ebe4c0c8"
+      },
+      "wsp_child_sha256": "6c9bc3bdaf347dfb6c868a71f17506bea58ab51f82707f236692604dc34198a0",
+      "wsp_materialized_patch": {
+        "bytes": 23642,
+        "sha256": "726d113006767f543c7519e50464ab8826e37b1eb3d45c3d9a79c167f97bb013"
+      },
+      "wsp_previous_input_record": {
+        "bytes": 23642,
+        "sha256": "ffc679a21d77a937a6e73fa81b2d76dc3839b8536b99b2f8d4acdbc3722a87f5"
+      },
+      "wsp_semantically_equal_previous_driver": {
+        "bytes": 105192,
+        "sha256": "b5b08cc962dbcac65fc75d5490a42917c1af3c4cecb89ce4d9e51214b828b3e7"
+      }
+    },
+    {
+      "accelerator": "T4",
+      "account": "qiqian",
+      "artifact_bytes_limit": 33554432,
+      "checkpoint_serialization": "exact child values; differs from rounded-delta original CLI executor",
+      "checkpoints": [
+        10,
+        30,
+        100,
+        300
+      ],
+      "compute_wall_seconds": 570,
+      "controller_timeout_seconds": 600,
+      "cost_scope": "training, grammar labels, check queries, WSP previous discovery and this replay are separate",
+      "evaluation_batch": 128,
+      "experience_sha256": "9806cdd3425e394089f2083f147c6a3957e97e54fac2923dee346838f3504255",
+      "failure_policy": "preserve partial snapshots and exact counters; reconcile original request identity before any next event",
+      "fit_rows": 65,
+      "forward_sha256": "ea46799a4674ee314adccd652eb8417604347d4ec8fd4f4ca55ba70113a897f0",
+      "frozen_utc": "2026-12-22T06:31:28.928631+00:00",
+      "global_selector": "combine all eight check entries with lr_index*4+query_index; include unchanged base",
+      "hf_manifest_sha256": "31edb7a83866bb9950e527a8f2d7d55826089a75552f1a34efa6a8247faba0e4",
+      "hf_revision": "4c27541829737b8a4c438634d12792043409706d",
+      "historical_evaluation": "previously exposed fixed test; no prospective holdout claim; no test-based selection",
+      "lr": 0.001,
+      "lr_index": 0,
+      "method": "seq_grad_emb_head",
+      "parent_sha256": "9cee872c639d5d419cf759c9cff80ec86462b5533fdb64252220efd0a93126bc",
+      "permitted_coordinates": 3079,
+      "planned_check_queries": 48,
+      "planned_optimizer_updates": 3600,
+      "profile": "public-ml-600s-work1g-art32m-v1",
+      "provider": "colab",
+      "public_inputs_only": true,
+      "request_id": "wsp-scan-r2-a467-20261222-seq-grad-emb-head-lr0",
+      "scan_commit": "c4b756cbc010d75c912f16c42c8f15dc6b7e6c8f",
+      "schema": "hepta-scan-original-check-selector-r2-v1",
+      "score_fixed_wsp": false,
+      "sealed_sha256": "32f4aea890601a2193db6b704c3475fe3408812b391f79a455f1e9a15d6c393a",
+      "seed": 0,
+      "selection_information": "V_check and old_check only; original fixed 8-query budget per family",
+      "selector": "official JointPatchCheckOracle and choose_final; max S_joint, min changes, earliest query",
+      "source": {
+        "bytes": 91601,
+        "path": "frozen/seq_grad_emb_head_lr0.py",
+        "sha256": "7e101aab777f3b065e51fd5d058aec803bd622616071fbf9eb38093a9d2252ef"
+      },
+      "source_commit": "297c24db4b63c09a78d3552ac5f90865eaf95c9a",
+      "source_manifest": {
+        "bytes": 76877,
+        "sha256": "307022733a18eb484dcc28b6becb7ef872542af6f162d01caacbbd225b644a14"
+      },
+      "source_metadata": "never rewrite archived schema or active index; independent driver",
+      "support_source": {
+        "bytes": 7656,
+        "sha256": "d7fff88d7ba621be16f729612cd9549b42ad549de478f4312cbf928824cbcb83"
+      },
+      "work_directory_bytes_limit": 1073741824,
+      "worker_source": {
+        "bytes": 13925,
+        "sha256": "7c725bbabbad6f37404bf2dfab1a4c55b566e7586f42af56ee2a7ff9ebe4c0c8"
+      },
+      "wsp_child_sha256": "6c9bc3bdaf347dfb6c868a71f17506bea58ab51f82707f236692604dc34198a0",
+      "wsp_materialized_patch": {
+        "bytes": 23642,
+        "sha256": "726d113006767f543c7519e50464ab8826e37b1eb3d45c3d9a79c167f97bb013"
+      },
+      "wsp_previous_input_record": {
+        "bytes": 23642,
+        "sha256": "ffc679a21d77a937a6e73fa81b2d76dc3839b8536b99b2f8d4acdbc3722a87f5"
+      },
+      "wsp_semantically_equal_previous_driver": {
+        "bytes": 105192,
+        "sha256": "b5b08cc962dbcac65fc75d5490a42917c1af3c4cecb89ce4d9e51214b828b3e7"
+      }
+    },
+    {
+      "accelerator": "T4",
+      "account": "qiqian",
+      "artifact_bytes_limit": 33554432,
+      "checkpoint_serialization": "exact child values; differs from rounded-delta original CLI executor",
+      "checkpoints": [
+        10,
+        30,
+        100,
+        300
+      ],
+      "compute_wall_seconds": 570,
+      "controller_timeout_seconds": 600,
+      "cost_scope": "training, grammar labels, check queries, WSP previous discovery and this replay are separate",
+      "evaluation_batch": 128,
+      "experience_sha256": "9806cdd3425e394089f2083f147c6a3957e97e54fac2923dee346838f3504255",
+      "failure_policy": "preserve partial snapshots and exact counters; reconcile original request identity before any next event",
+      "fit_rows": 65,
+      "forward_sha256": "ea46799a4674ee314adccd652eb8417604347d4ec8fd4f4ca55ba70113a897f0",
+      "frozen_utc": "2026-12-22T06:31:28.928631+00:00",
+      "global_selector": "combine all eight check entries with lr_index*4+query_index; include unchanged base",
+      "hf_manifest_sha256": "31edb7a83866bb9950e527a8f2d7d55826089a75552f1a34efa6a8247faba0e4",
+      "hf_revision": "4c27541829737b8a4c438634d12792043409706d",
+      "historical_evaluation": "previously exposed fixed test; no prospective holdout claim; no test-based selection",
+      "lr": 0.01,
+      "lr_index": 1,
+      "method": "seq_grad_emb_head",
+      "parent_sha256": "9cee872c639d5d419cf759c9cff80ec86462b5533fdb64252220efd0a93126bc",
+      "permitted_coordinates": 3079,
+      "planned_check_queries": 48,
+      "planned_optimizer_updates": 3600,
+      "profile": "public-ml-600s-work1g-art32m-v1",
+      "provider": "colab",
+      "public_inputs_only": true,
+      "request_id": "wsp-scan-r2-a467-20261222-seq-grad-emb-head-lr1",
+      "scan_commit": "c4b756cbc010d75c912f16c42c8f15dc6b7e6c8f",
+      "schema": "hepta-scan-original-check-selector-r2-v1",
+      "score_fixed_wsp": false,
+      "sealed_sha256": "32f4aea890601a2193db6b704c3475fe3408812b391f79a455f1e9a15d6c393a",
+      "seed": 0,
+      "selection_information": "V_check and old_check only; original fixed 8-query budget per family",
+      "selector": "official JointPatchCheckOracle and choose_final; max S_joint, min changes, earliest query",
+      "source": {
+        "bytes": 91600,
+        "path": "frozen/seq_grad_emb_head_lr1.py",
+        "sha256": "5e87fc193827859ac32c1e12ead2fdb5d5088ebbad7fa6e3e6bd587871cd8ce3"
+      },
+      "source_commit": "297c24db4b63c09a78d3552ac5f90865eaf95c9a",
+      "source_manifest": {
+        "bytes": 76877,
+        "sha256": "307022733a18eb484dcc28b6becb7ef872542af6f162d01caacbbd225b644a14"
+      },
+      "source_metadata": "never rewrite archived schema or active index; independent driver",
+      "support_source": {
+        "bytes": 7656,
+        "sha256": "d7fff88d7ba621be16f729612cd9549b42ad549de478f4312cbf928824cbcb83"
+      },
+      "work_directory_bytes_limit": 1073741824,
+      "worker_source": {
+        "bytes": 13925,
+        "sha256": "7c725bbabbad6f37404bf2dfab1a4c55b566e7586f42af56ee2a7ff9ebe4c0c8"
+      },
+      "wsp_child_sha256": "6c9bc3bdaf347dfb6c868a71f17506bea58ab51f82707f236692604dc34198a0",
+      "wsp_materialized_patch": {
+        "bytes": 23642,
+        "sha256": "726d113006767f543c7519e50464ab8826e37b1eb3d45c3d9a79c167f97bb013"
+      },
+      "wsp_previous_input_record": {
+        "bytes": 23642,
+        "sha256": "ffc679a21d77a937a6e73fa81b2d76dc3839b8536b99b2f8d4acdbc3722a87f5"
+      },
+      "wsp_semantically_equal_previous_driver": {
+        "bytes": 105192,
+        "sha256": "b5b08cc962dbcac65fc75d5490a42917c1af3c4cecb89ce4d9e51214b828b3e7"
+      }
+    },
+    {
+      "accelerator": "T4",
+      "account": "qiqian",
+      "artifact_bytes_limit": 33554432,
+      "checkpoint_serialization": "exact child values; differs from rounded-delta original CLI executor",
+      "checkpoints": [
+        10,
+        30,
+        100,
+        300
+      ],
+      "compute_wall_seconds": 570,
+      "controller_timeout_seconds": 600,
+      "cost_scope": "training, grammar labels, check queries, WSP previous discovery and this replay are separate",
+      "evaluation_batch": 128,
+      "experience_sha256": "9806cdd3425e394089f2083f147c6a3957e97e54fac2923dee346838f3504255",
+      "failure_policy": "preserve partial snapshots and exact counters; reconcile original request identity before any next event",
+      "fit_rows": 65,
+      "forward_sha256": "ea46799a4674ee314adccd652eb8417604347d4ec8fd4f4ca55ba70113a897f0",
+      "frozen_utc": "2026-12-22T06:31:28.928631+00:00",
+      "global_selector": "combine all eight check entries with lr_index*4+query_index; include unchanged base",
+      "hf_manifest_sha256": "31edb7a83866bb9950e527a8f2d7d55826089a75552f1a34efa6a8247faba0e4",
+      "hf_revision": "4c27541829737b8a4c438634d12792043409706d",
+      "historical_evaluation": "previously exposed fixed test; no prospective holdout claim; no test-based selection",
+      "lr": 0.001,
+      "lr_index": 0,
+      "method": "seq_grad_new_row",
+      "parent_sha256": "9cee872c639d5d419cf759c9cff80ec86462b5533fdb64252220efd0a93126bc",
+      "permitted_coordinates": 128,
+      "planned_check_queries": 48,
+      "planned_optimizer_updates": 3600,
+      "profile": "public-ml-600s-work1g-art32m-v1",
+      "provider": "colab",
+      "public_inputs_only": true,
+      "request_id": "wsp-scan-r2-a467-20261222-seq-grad-new-row-lr0",
+      "scan_commit": "c4b756cbc010d75c912f16c42c8f15dc6b7e6c8f",
+      "schema": "hepta-scan-original-check-selector-r2-v1",
+      "score_fixed_wsp": false,
+      "sealed_sha256": "32f4aea890601a2193db6b704c3475fe3408812b391f79a455f1e9a15d6c393a",
+      "seed": 0,
+      "selection_information": "V_check and old_check only; original fixed 8-query budget per family",
+      "selector": "official JointPatchCheckOracle and choose_final; max S_joint, min changes, earliest query",
+      "source": {
+        "bytes": 91598,
+        "path": "frozen/seq_grad_new_row_lr0.py",
+        "sha256": "e09175daf88b0ef92abde19615b95853e65afe3f90dd25ac5ad14216dff66a8e"
+      },
+      "source_commit": "297c24db4b63c09a78d3552ac5f90865eaf95c9a",
+      "source_manifest": {
+        "bytes": 76877,
+        "sha256": "307022733a18eb484dcc28b6becb7ef872542af6f162d01caacbbd225b644a14"
+      },
+      "source_metadata": "never rewrite archived schema or active index; independent driver",
+      "support_source": {
+        "bytes": 7656,
+        "sha256": "d7fff88d7ba621be16f729612cd9549b42ad549de478f4312cbf928824cbcb83"
+      },
+      "work_directory_bytes_limit": 1073741824,
+      "worker_source": {
+        "bytes": 13925,
+        "sha256": "7c725bbabbad6f37404bf2dfab1a4c55b566e7586f42af56ee2a7ff9ebe4c0c8"
+      },
+      "wsp_child_sha256": "6c9bc3bdaf347dfb6c868a71f17506bea58ab51f82707f236692604dc34198a0",
+      "wsp_materialized_patch": {
+        "bytes": 23642,
+        "sha256": "726d113006767f543c7519e50464ab8826e37b1eb3d45c3d9a79c167f97bb013"
+      },
+      "wsp_previous_input_record": {
+        "bytes": 23642,
+        "sha256": "ffc679a21d77a937a6e73fa81b2d76dc3839b8536b99b2f8d4acdbc3722a87f5"
+      },
+      "wsp_semantically_equal_previous_driver": {
+        "bytes": 105192,
+        "sha256": "b5b08cc962dbcac65fc75d5490a42917c1af3c4cecb89ce4d9e51214b828b3e7"
+      }
+    },
+    {
+      "accelerator": "T4",
+      "account": "qiqian",
+      "artifact_bytes_limit": 33554432,
+      "checkpoint_serialization": "exact child values; differs from rounded-delta original CLI executor",
+      "checkpoints": [
+        10,
+        30,
+        100,
+        300
+      ],
+      "compute_wall_seconds": 570,
+      "controller_timeout_seconds": 600,
+      "cost_scope": "training, grammar labels, check queries, WSP previous discovery and this replay are separate",
+      "evaluation_batch": 128,
+      "experience_sha256": "9806cdd3425e394089f2083f147c6a3957e97e54fac2923dee346838f3504255",
+      "failure_policy": "preserve partial snapshots and exact counters; reconcile original request identity before any next event",
+      "fit_rows": 65,
+      "forward_sha256": "ea46799a4674ee314adccd652eb8417604347d4ec8fd4f4ca55ba70113a897f0",
+      "frozen_utc": "2026-12-22T06:31:28.928631+00:00",
+      "global_selector": "combine all eight check entries with lr_index*4+query_index; include unchanged base",
+      "hf_manifest_sha256": "31edb7a83866bb9950e527a8f2d7d55826089a75552f1a34efa6a8247faba0e4",
+      "hf_revision": "4c27541829737b8a4c438634d12792043409706d",
+      "historical_evaluation": "previously exposed fixed test; no prospective holdout claim; no test-based selection",
+      "lr": 0.01,
+      "lr_index": 1,
+      "method": "seq_grad_new_row",
+      "parent_sha256": "9cee872c639d5d419cf759c9cff80ec86462b5533fdb64252220efd0a93126bc",
+      "permitted_coordinates": 128,
+      "planned_check_queries": 48,
+      "planned_optimizer_updates": 3600,
+      "profile": "public-ml-600s-work1g-art32m-v1",
+      "provider": "colab",
+      "public_inputs_only": true,
+      "request_id": "wsp-scan-r2-a467-20261222-seq-grad-new-row-lr1",
+      "scan_commit": "c4b756cbc010d75c912f16c42c8f15dc6b7e6c8f",
+      "schema": "hepta-scan-original-check-selector-r2-v1",
+      "score_fixed_wsp": false,
+      "sealed_sha256": "32f4aea890601a2193db6b704c3475fe3408812b391f79a455f1e9a15d6c393a",
+      "seed": 0,
+      "selection_information": "V_check and old_check only; original fixed 8-query budget per family",
+      "selector": "official JointPatchCheckOracle and choose_final; max S_joint, min changes, earliest query",
+      "source": {
+        "bytes": 91597,
+        "path": "frozen/seq_grad_new_row_lr1.py",
+        "sha256": "d5a382a62e255cb3a8a3bf07c87bf1789a3c3c7bce979f9f74f758fbc82d6295"
+      },
+      "source_commit": "297c24db4b63c09a78d3552ac5f90865eaf95c9a",
+      "source_manifest": {
+        "bytes": 76877,
+        "sha256": "307022733a18eb484dcc28b6becb7ef872542af6f162d01caacbbd225b644a14"
+      },
+      "source_metadata": "never rewrite archived schema or active index; independent driver",
+      "support_source": {
+        "bytes": 7656,
+        "sha256": "d7fff88d7ba621be16f729612cd9549b42ad549de478f4312cbf928824cbcb83"
+      },
+      "work_directory_bytes_limit": 1073741824,
+      "worker_source": {
+        "bytes": 13925,
+        "sha256": "7c725bbabbad6f37404bf2dfab1a4c55b566e7586f42af56ee2a7ff9ebe4c0c8"
+      },
+      "wsp_child_sha256": "6c9bc3bdaf347dfb6c868a71f17506bea58ab51f82707f236692604dc34198a0",
+      "wsp_materialized_patch": {
+        "bytes": 23642,
+        "sha256": "726d113006767f543c7519e50464ab8826e37b1eb3d45c3d9a79c167f97bb013"
+      },
+      "wsp_previous_input_record": {
+        "bytes": 23642,
+        "sha256": "ffc679a21d77a937a6e73fa81b2d76dc3839b8536b99b2f8d4acdbc3722a87f5"
+      },
+      "wsp_semantically_equal_previous_driver": {
+        "bytes": 105192,
+        "sha256": "b5b08cc962dbcac65fc75d5490a42917c1af3c4cecb89ce4d9e51214b828b3e7"
+      }
+    },
+    {
+      "accelerator": "T4",
+      "account": "qiqian",
+      "artifact_bytes_limit": 33554432,
+      "checkpoint_serialization": "exact child values; differs from rounded-delta original CLI executor",
+      "checkpoints": [
+        10,
+        30,
+        100,
+        300
+      ],
+      "compute_wall_seconds": 570,
+      "controller_timeout_seconds": 600,
+      "cost_scope": "training, grammar labels, check queries, WSP previous discovery and this replay are separate",
+      "evaluation_batch": 128,
+      "experience_sha256": "9806cdd3425e394089f2083f147c6a3957e97e54fac2923dee346838f3504255",
+      "failure_policy": "preserve partial snapshots and exact counters; reconcile original request identity before any next event",
+      "fit_rows": 65,
+      "forward_sha256": "ea46799a4674ee314adccd652eb8417604347d4ec8fd4f4ca55ba70113a897f0",
+      "frozen_utc": "2026-12-22T06:31:28.928631+00:00",
+      "global_selector": "combine all eight check entries with lr_index*4+query_index; include unchanged base",
+      "hf_manifest_sha256": "31edb7a83866bb9950e527a8f2d7d55826089a75552f1a34efa6a8247faba0e4",
+      "hf_revision": "4c27541829737b8a4c438634d12792043409706d",
+      "historical_evaluation": "previously exposed fixed test; no prospective holdout claim; no test-based selection",
+      "lr": 0.001,
+      "lr_index": 0,
+      "method": "same257",
+      "parent_sha256": "9cee872c639d5d419cf759c9cff80ec86462b5533fdb64252220efd0a93126bc",
+      "permitted_coordinates": 257,
+      "planned_check_queries": 48,
+      "planned_optimizer_updates": 3600,
+      "profile": "public-ml-600s-work1g-art32m-v1",
+      "provider": "colab",
+      "public_inputs_only": true,
+      "request_id": "wsp-scan-r2-a467-20261222-same257-lr0",
+      "scan_commit": "c4b756cbc010d75c912f16c42c8f15dc6b7e6c8f",
+      "schema": "hepta-scan-original-check-selector-r2-v1",
+      "score_fixed_wsp": false,
+      "sealed_sha256": "32f4aea890601a2193db6b704c3475fe3408812b391f79a455f1e9a15d6c393a",
+      "seed": 0,
+      "selection_information": "V_check and old_check only; original fixed 8-query budget per family",
+      "selector": "official JointPatchCheckOracle and choose_final; max S_joint, min changes, earliest query",
+      "source": {
+        "bytes": 91580,
+        "path": "frozen/same257_lr0.py",
+        "sha256": "6e596f9a90173f108b0b7563e30830ece0afbbdbc919cfb1181687c4950eb772"
+      },
+      "source_commit": "297c24db4b63c09a78d3552ac5f90865eaf95c9a",
+      "source_manifest": {
+        "bytes": 76877,
+        "sha256": "307022733a18eb484dcc28b6becb7ef872542af6f162d01caacbbd225b644a14"
+      },
+      "source_metadata": "never rewrite archived schema or active index; independent driver",
+      "support_source": {
+        "bytes": 7656,
+        "sha256": "d7fff88d7ba621be16f729612cd9549b42ad549de478f4312cbf928824cbcb83"
+      },
+      "work_directory_bytes_limit": 1073741824,
+      "worker_source": {
+        "bytes": 13925,
+        "sha256": "7c725bbabbad6f37404bf2dfab1a4c55b566e7586f42af56ee2a7ff9ebe4c0c8"
+      },
+      "wsp_child_sha256": "6c9bc3bdaf347dfb6c868a71f17506bea58ab51f82707f236692604dc34198a0",
+      "wsp_materialized_patch": {
+        "bytes": 23642,
+        "sha256": "726d113006767f543c7519e50464ab8826e37b1eb3d45c3d9a79c167f97bb013"
+      },
+      "wsp_previous_input_record": {
+        "bytes": 23642,
+        "sha256": "ffc679a21d77a937a6e73fa81b2d76dc3839b8536b99b2f8d4acdbc3722a87f5"
+      },
+      "wsp_semantically_equal_previous_driver": {
+        "bytes": 105192,
+        "sha256": "b5b08cc962dbcac65fc75d5490a42917c1af3c4cecb89ce4d9e51214b828b3e7"
+      }
+    },
+    {
+      "accelerator": "T4",
+      "account": "qiqian",
+      "artifact_bytes_limit": 33554432,
+      "checkpoint_serialization": "exact child values; differs from rounded-delta original CLI executor",
+      "checkpoints": [
+        10,
+        30,
+        100,
+        300
+      ],
+      "compute_wall_seconds": 570,
+      "controller_timeout_seconds": 600,
+      "cost_scope": "training, grammar labels, check queries, WSP previous discovery and this replay are separate",
+      "evaluation_batch": 128,
+      "experience_sha256": "9806cdd3425e394089f2083f147c6a3957e97e54fac2923dee346838f3504255",
+      "failure_policy": "preserve partial snapshots and exact counters; reconcile original request identity before any next event",
+      "fit_rows": 65,
+      "forward_sha256": "ea46799a4674ee314adccd652eb8417604347d4ec8fd4f4ca55ba70113a897f0",
+      "frozen_utc": "2026-12-22T06:31:28.928631+00:00",
+      "global_selector": "combine all eight check entries with lr_index*4+query_index; include unchanged base",
+      "hf_manifest_sha256": "31edb7a83866bb9950e527a8f2d7d55826089a75552f1a34efa6a8247faba0e4",
+      "hf_revision": "4c27541829737b8a4c438634d12792043409706d",
+      "historical_evaluation": "previously exposed fixed test; no prospective holdout claim; no test-based selection",
+      "lr": 0.01,
+      "lr_index": 1,
+      "method": "same257",
+      "parent_sha256": "9cee872c639d5d419cf759c9cff80ec86462b5533fdb64252220efd0a93126bc",
+      "permitted_coordinates": 257,
+      "planned_check_queries": 48,
+      "planned_optimizer_updates": 3600,
+      "profile": "public-ml-600s-work1g-art32m-v1",
+      "provider": "colab",
+      "public_inputs_only": true,
+      "request_id": "wsp-scan-r2-a467-20261222-same257-lr1",
+      "scan_commit": "c4b756cbc010d75c912f16c42c8f15dc6b7e6c8f",
+      "schema": "hepta-scan-original-check-selector-r2-v1",
+      "score_fixed_wsp": false,
+      "sealed_sha256": "32f4aea890601a2193db6b704c3475fe3408812b391f79a455f1e9a15d6c393a",
+      "seed": 0,
+      "selection_information": "V_check and old_check only; original fixed 8-query budget per family",
+      "selector": "official JointPatchCheckOracle and choose_final; max S_joint, min changes, earliest query",
+      "source": {
+        "bytes": 91579,
+        "path": "frozen/same257_lr1.py",
+        "sha256": "4925673dd5a0181c8f6358d68f973cac3de183d6a39c309dc4c61688715c10dc"
+      },
+      "source_commit": "297c24db4b63c09a78d3552ac5f90865eaf95c9a",
+      "source_manifest": {
+        "bytes": 76877,
+        "sha256": "307022733a18eb484dcc28b6becb7ef872542af6f162d01caacbbd225b644a14"
+      },
+      "source_metadata": "never rewrite archived schema or active index; independent driver",
+      "support_source": {
+        "bytes": 7656,
+        "sha256": "d7fff88d7ba621be16f729612cd9549b42ad549de478f4312cbf928824cbcb83"
+      },
+      "work_directory_bytes_limit": 1073741824,
+      "worker_source": {
+        "bytes": 13925,
+        "sha256": "7c725bbabbad6f37404bf2dfab1a4c55b566e7586f42af56ee2a7ff9ebe4c0c8"
+      },
+      "wsp_child_sha256": "6c9bc3bdaf347dfb6c868a71f17506bea58ab51f82707f236692604dc34198a0",
+      "wsp_materialized_patch": {
+        "bytes": 23642,
+        "sha256": "726d113006767f543c7519e50464ab8826e37b1eb3d45c3d9a79c167f97bb013"
+      },
+      "wsp_previous_input_record": {
+        "bytes": 23642,
+        "sha256": "ffc679a21d77a937a6e73fa81b2d76dc3839b8536b99b2f8d4acdbc3722a87f5"
+      },
+      "wsp_semantically_equal_previous_driver": {
+        "bytes": 105192,
+        "sha256": "b5b08cc962dbcac65fc75d5490a42917c1af3c4cecb89ce4d9e51214b828b3e7"
+      }
+    },
+    {
+      "accelerator": "T4",
+      "account": "qiqian",
+      "artifact_bytes_limit": 33554432,
+      "checkpoint_serialization": "exact child values; differs from rounded-delta original CLI executor",
+      "checkpoints": [
+        10,
+        30,
+        100,
+        300
+      ],
+      "compute_wall_seconds": 570,
+      "controller_timeout_seconds": 600,
+      "cost_scope": "training, grammar labels, check queries, WSP previous discovery and this replay are separate",
+      "evaluation_batch": 128,
+      "experience_sha256": "9806cdd3425e394089f2083f147c6a3957e97e54fac2923dee346838f3504255",
+      "failure_policy": "preserve partial snapshots and exact counters; reconcile original request identity before any next event",
+      "fit_rows": 65,
+      "forward_sha256": "ea46799a4674ee314adccd652eb8417604347d4ec8fd4f4ca55ba70113a897f0",
+      "frozen_utc": "2026-12-22T06:31:28.928631+00:00",
+      "global_selector": "combine all eight check entries with lr_index*4+query_index; include unchanged base",
+      "hf_manifest_sha256": "31edb7a83866bb9950e527a8f2d7d55826089a75552f1a34efa6a8247faba0e4",
+      "hf_revision": "4c27541829737b8a4c438634d12792043409706d",
+      "historical_evaluation": "previously exposed fixed test; no prospective holdout claim; no test-based selection",
+      "lr": 1e-05,
+      "lr_index": 0,
+      "method": "f1_full",
+      "parent_sha256": "9cee872c639d5d419cf759c9cff80ec86462b5533fdb64252220efd0a93126bc",
+      "permitted_coordinates": 803975,
+      "planned_check_queries": 48,
+      "planned_optimizer_updates": 3600,
+      "profile": "public-ml-600s-work1g-art32m-v1",
+      "provider": "colab",
+      "public_inputs_only": true,
+      "request_id": "wsp-scan-r2-a467-20261222-f1-full-lr0",
+      "scan_commit": "c4b756cbc010d75c912f16c42c8f15dc6b7e6c8f",
+      "schema": "hepta-scan-original-check-selector-r2-v1",
+      "score_fixed_wsp": false,
+      "sealed_sha256": "32f4aea890601a2193db6b704c3475fe3408812b391f79a455f1e9a15d6c393a",
+      "seed": 0,
+      "selection_information": "V_check and old_check only; original fixed 8-query budget per family",
+      "selector": "official JointPatchCheckOracle and choose_final; max S_joint, min changes, earliest query",
+      "source": {
+        "bytes": 91583,
+        "path": "frozen/f1_full_lr0.py",
+        "sha256": "62bbc4c283eb953f26dddbfb14374fde6eea797443a5d49bd2c6dc410d9efbe1"
+      },
+      "source_commit": "297c24db4b63c09a78d3552ac5f90865eaf95c9a",
+      "source_manifest": {
+        "bytes": 76877,
+        "sha256": "307022733a18eb484dcc28b6becb7ef872542af6f162d01caacbbd225b644a14"
+      },
+      "source_metadata": "never rewrite archived schema or active index; independent driver",
+      "support_source": {
+        "bytes": 7656,
+        "sha256": "d7fff88d7ba621be16f729612cd9549b42ad549de478f4312cbf928824cbcb83"
+      },
+      "work_directory_bytes_limit": 1073741824,
+      "worker_source": {
+        "bytes": 13925,
+        "sha256": "7c725bbabbad6f37404bf2dfab1a4c55b566e7586f42af56ee2a7ff9ebe4c0c8"
+      },
+      "wsp_child_sha256": "6c9bc3bdaf347dfb6c868a71f17506bea58ab51f82707f236692604dc34198a0",
+      "wsp_materialized_patch": {
+        "bytes": 23642,
+        "sha256": "726d113006767f543c7519e50464ab8826e37b1eb3d45c3d9a79c167f97bb013"
+      },
+      "wsp_previous_input_record": {
+        "bytes": 23642,
+        "sha256": "ffc679a21d77a937a6e73fa81b2d76dc3839b8536b99b2f8d4acdbc3722a87f5"
+      },
+      "wsp_semantically_equal_previous_driver": {
+        "bytes": 105192,
+        "sha256": "b5b08cc962dbcac65fc75d5490a42917c1af3c4cecb89ce4d9e51214b828b3e7"
+      }
+    },
+    {
+      "accelerator": "T4",
+      "account": "qiqian",
+      "artifact_bytes_limit": 33554432,
+      "checkpoint_serialization": "exact child values; differs from rounded-delta original CLI executor",
+      "checkpoints": [
+        10,
+        30,
+        100,
+        300
+      ],
+      "compute_wall_seconds": 570,
+      "controller_timeout_seconds": 600,
+      "cost_scope": "training, grammar labels, check queries, WSP previous discovery and this replay are separate",
+      "evaluation_batch": 128,
+      "experience_sha256": "9806cdd3425e394089f2083f147c6a3957e97e54fac2923dee346838f3504255",
+      "failure_policy": "preserve partial snapshots and exact counters; reconcile original request identity before any next event",
+      "fit_rows": 65,
+      "forward_sha256": "ea46799a4674ee314adccd652eb8417604347d4ec8fd4f4ca55ba70113a897f0",
+      "frozen_utc": "2026-12-22T06:31:28.928631+00:00",
+      "global_selector": "combine all eight check entries with lr_index*4+query_index; include unchanged base",
+      "hf_manifest_sha256": "31edb7a83866bb9950e527a8f2d7d55826089a75552f1a34efa6a8247faba0e4",
+      "hf_revision": "4c27541829737b8a4c438634d12792043409706d",
+      "historical_evaluation": "previously exposed fixed test; no prospective holdout claim; no test-based selection",
+      "lr": 0.0001,
+      "lr_index": 1,
+      "method": "f1_full",
+      "parent_sha256": "9cee872c639d5d419cf759c9cff80ec86462b5533fdb64252220efd0a93126bc",
+      "permitted_coordinates": 803975,
+      "planned_check_queries": 48,
+      "planned_optimizer_updates": 3600,
+      "profile": "public-ml-600s-work1g-art32m-v1",
+      "provider": "colab",
+      "public_inputs_only": true,
+      "request_id": "wsp-scan-r2-a467-20261222-f1-full-lr1",
+      "scan_commit": "c4b756cbc010d75c912f16c42c8f15dc6b7e6c8f",
+      "schema": "hepta-scan-original-check-selector-r2-v1",
+      "score_fixed_wsp": false,
+      "sealed_sha256": "32f4aea890601a2193db6b704c3475fe3408812b391f79a455f1e9a15d6c393a",
+      "seed": 0,
+      "selection_information": "V_check and old_check only; original fixed 8-query budget per family",
+      "selector": "official JointPatchCheckOracle and choose_final; max S_joint, min changes, earliest query",
+      "source": {
+        "bytes": 91584,
+        "path": "frozen/f1_full_lr1.py",
+        "sha256": "7472a89e88bfab6bf45c9a50387192f7079c49089b3d97ca9772c11a1e88ed7f"
+      },
+      "source_commit": "297c24db4b63c09a78d3552ac5f90865eaf95c9a",
+      "source_manifest": {
+        "bytes": 76877,
+        "sha256": "307022733a18eb484dcc28b6becb7ef872542af6f162d01caacbbd225b644a14"
+      },
+      "source_metadata": "never rewrite archived schema or active index; independent driver",
+      "support_source": {
+        "bytes": 7656,
+        "sha256": "d7fff88d7ba621be16f729612cd9549b42ad549de478f4312cbf928824cbcb83"
+      },
+      "work_directory_bytes_limit": 1073741824,
+      "worker_source": {
+        "bytes": 13925,
+        "sha256": "7c725bbabbad6f37404bf2dfab1a4c55b566e7586f42af56ee2a7ff9ebe4c0c8"
+      },
+      "wsp_child_sha256": "6c9bc3bdaf347dfb6c868a71f17506bea58ab51f82707f236692604dc34198a0",
+      "wsp_materialized_patch": {
+        "bytes": 23642,
+        "sha256": "726d113006767f543c7519e50464ab8826e37b1eb3d45c3d9a79c167f97bb013"
+      },
+      "wsp_previous_input_record": {
+        "bytes": 23642,
+        "sha256": "ffc679a21d77a937a6e73fa81b2d76dc3839b8536b99b2f8d4acdbc3722a87f5"
+      },
+      "wsp_semantically_equal_previous_driver": {
+        "bytes": 105192,
+        "sha256": "b5b08cc962dbcac65fc75d5490a42917c1af3c4cecb89ce4d9e51214b828b3e7"
+      }
+    },
+    {
+      "accelerator": "T4",
+      "account": "qiqian",
+      "artifact_bytes_limit": 33554432,
+      "checkpoint_serialization": "exact child values; differs from rounded-delta original CLI executor",
+      "checkpoints": [
+        10,
+        30,
+        100,
+        300
+      ],
+      "compute_wall_seconds": 570,
+      "controller_timeout_seconds": 600,
+      "cost_scope": "training, grammar labels, check queries, WSP previous discovery and this replay are separate",
+      "evaluation_batch": 128,
+      "experience_sha256": "9806cdd3425e394089f2083f147c6a3957e97e54fac2923dee346838f3504255",
+      "failure_policy": "preserve partial snapshots and exact counters; reconcile original request identity before any next event",
+      "fit_rows": 2065,
+      "forward_sha256": "ea46799a4674ee314adccd652eb8417604347d4ec8fd4f4ca55ba70113a897f0",
+      "frozen_utc": "2026-12-22T06:31:28.928631+00:00",
+      "global_selector": "combine all eight check entries with lr_index*4+query_index; include unchanged base",
+      "hf_manifest_sha256": "31edb7a83866bb9950e527a8f2d7d55826089a75552f1a34efa6a8247faba0e4",
+      "hf_revision": "4c27541829737b8a4c438634d12792043409706d",
+      "historical_evaluation": "previously exposed fixed test; no prospective holdout claim; no test-based selection",
+      "lr": 0.001,
+      "lr_index": 0,
+      "method": "rulegen_grad_full",
+      "parent_sha256": "9cee872c639d5d419cf759c9cff80ec86462b5533fdb64252220efd0a93126bc",
+      "permitted_coordinates": 803975,
+      "planned_check_queries": 48,
+      "planned_optimizer_updates": 3600,
+      "profile": "public-ml-600s-work1g-art32m-v1",
+      "provider": "colab",
+      "public_inputs_only": true,
+      "request_id": "wsp-scan-r2-a467-20261222-rulegen-grad-full-lr0",
+      "scan_commit": "c4b756cbc010d75c912f16c42c8f15dc6b7e6c8f",
+      "schema": "hepta-scan-original-check-selector-r2-v1",
+      "score_fixed_wsp": false,
+      "sealed_sha256": "32f4aea890601a2193db6b704c3475fe3408812b391f79a455f1e9a15d6c393a",
+      "seed": 0,
+      "selection_information": "V_check and old_check only; original fixed 8-query budget per family",
+      "selector": "official JointPatchCheckOracle and choose_final; max S_joint, min changes, earliest query",
+      "source": {
+        "bytes": 91605,
+        "path": "frozen/rulegen_grad_full_lr0.py",
+        "sha256": "e33c68d17e3fc60e4791d46cad516afac0874cce1633c00dd1eca90f8cdb5e06"
+      },
+      "source_commit": "297c24db4b63c09a78d3552ac5f90865eaf95c9a",
+      "source_manifest": {
+        "bytes": 76877,
+        "sha256": "307022733a18eb484dcc28b6becb7ef872542af6f162d01caacbbd225b644a14"
+      },
+      "source_metadata": "never rewrite archived schema or active index; independent driver",
+      "support_source": {
+        "bytes": 7656,
+        "sha256": "d7fff88d7ba621be16f729612cd9549b42ad549de478f4312cbf928824cbcb83"
+      },
+      "work_directory_bytes_limit": 1073741824,
+      "worker_source": {
+        "bytes": 13925,
+        "sha256": "7c725bbabbad6f37404bf2dfab1a4c55b566e7586f42af56ee2a7ff9ebe4c0c8"
+      },
+      "wsp_child_sha256": "6c9bc3bdaf347dfb6c868a71f17506bea58ab51f82707f236692604dc34198a0",
+      "wsp_materialized_patch": {
+        "bytes": 23642,
+        "sha256": "726d113006767f543c7519e50464ab8826e37b1eb3d45c3d9a79c167f97bb013"
+      },
+      "wsp_previous_input_record": {
+        "bytes": 23642,
+        "sha256": "ffc679a21d77a937a6e73fa81b2d76dc3839b8536b99b2f8d4acdbc3722a87f5"
+      },
+      "wsp_semantically_equal_previous_driver": {
+        "bytes": 105192,
+        "sha256": "b5b08cc962dbcac65fc75d5490a42917c1af3c4cecb89ce4d9e51214b828b3e7"
+      }
+    },
+    {
+      "accelerator": "T4",
+      "account": "qiqian",
+      "artifact_bytes_limit": 33554432,
+      "checkpoint_serialization": "exact child values; differs from rounded-delta original CLI executor",
+      "checkpoints": [
+        10,
+        30,
+        100,
+        300
+      ],
+      "compute_wall_seconds": 570,
+      "controller_timeout_seconds": 600,
+      "cost_scope": "training, grammar labels, check queries, WSP previous discovery and this replay are separate",
+      "evaluation_batch": 128,
+      "experience_sha256": "9806cdd3425e394089f2083f147c6a3957e97e54fac2923dee346838f3504255",
+      "failure_policy": "preserve partial snapshots and exact counters; reconcile original request identity before any next event",
+      "fit_rows": 2065,
+      "forward_sha256": "ea46799a4674ee314adccd652eb8417604347d4ec8fd4f4ca55ba70113a897f0",
+      "frozen_utc": "2026-12-22T06:31:28.928631+00:00",
+      "global_selector": "combine all eight check entries with lr_index*4+query_index; include unchanged base",
+      "hf_manifest_sha256": "31edb7a83866bb9950e527a8f2d7d55826089a75552f1a34efa6a8247faba0e4",
+      "hf_revision": "4c27541829737b8a4c438634d12792043409706d",
+      "historical_evaluation": "previously exposed fixed test; no prospective holdout claim; no test-based selection",
+      "lr": 0.01,
+      "lr_index": 1,
+      "method": "rulegen_grad_full",
+      "parent_sha256": "9cee872c639d5d419cf759c9cff80ec86462b5533fdb64252220efd0a93126bc",
+      "permitted_coordinates": 803975,
+      "planned_check_queries": 48,
+      "planned_optimizer_updates": 3600,
+      "profile": "public-ml-600s-work1g-art32m-v1",
+      "provider": "colab",
+      "public_inputs_only": true,
+      "request_id": "wsp-scan-r2-a467-20261222-rulegen-grad-full-lr1",
+      "scan_commit": "c4b756cbc010d75c912f16c42c8f15dc6b7e6c8f",
+      "schema": "hepta-scan-original-check-selector-r2-v1",
+      "score_fixed_wsp": false,
+      "sealed_sha256": "32f4aea890601a2193db6b704c3475fe3408812b391f79a455f1e9a15d6c393a",
+      "seed": 0,
+      "selection_information": "V_check and old_check only; original fixed 8-query budget per family",
+      "selector": "official JointPatchCheckOracle and choose_final; max S_joint, min changes, earliest query",
+      "source": {
+        "bytes": 91604,
+        "path": "frozen/rulegen_grad_full_lr1.py",
+        "sha256": "087af3c22703dceb88aa6e5cf55c754ce2c6bf273f6cfc90995b8dd5b2776866"
+      },
+      "source_commit": "297c24db4b63c09a78d3552ac5f90865eaf95c9a",
+      "source_manifest": {
+        "bytes": 76877,
+        "sha256": "307022733a18eb484dcc28b6becb7ef872542af6f162d01caacbbd225b644a14"
+      },
+      "source_metadata": "never rewrite archived schema or active index; independent driver",
+      "support_source": {
+        "bytes": 7656,
+        "sha256": "d7fff88d7ba621be16f729612cd9549b42ad549de478f4312cbf928824cbcb83"
+      },
+      "work_directory_bytes_limit": 1073741824,
+      "worker_source": {
+        "bytes": 13925,
+        "sha256": "7c725bbabbad6f37404bf2dfab1a4c55b566e7586f42af56ee2a7ff9ebe4c0c8"
+      },
+      "wsp_child_sha256": "6c9bc3bdaf347dfb6c868a71f17506bea58ab51f82707f236692604dc34198a0",
+      "wsp_materialized_patch": {
+        "bytes": 23642,
+        "sha256": "726d113006767f543c7519e50464ab8826e37b1eb3d45c3d9a79c167f97bb013"
+      },
+      "wsp_previous_input_record": {
+        "bytes": 23642,
+        "sha256": "ffc679a21d77a937a6e73fa81b2d76dc3839b8536b99b2f8d4acdbc3722a87f5"
+      },
+      "wsp_semantically_equal_previous_driver": {
+        "bytes": 105192,
+        "sha256": "b5b08cc962dbcac65fc75d5490a42917c1af3c4cecb89ce4d9e51214b828b3e7"
+      }
+    }
+  ]
+}

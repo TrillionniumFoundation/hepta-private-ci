@@ -1,0 +1,54 @@
+{
+  "artifact_id": "fb9bb1d17e5c0d1b038c61ce9fe18d674c19bcd2881825ee8bfb7c53b47cdd48",
+  "spec": {
+    "budget": {
+      "absolute": "1E-7",
+      "relative": "0.000002"
+    },
+    "contract": {
+      "coordinate_unit": "state_unit",
+      "delay": 0.0,
+      "fixed_sigma": 0.75,
+      "time_unit": "s",
+      "x": 1.0
+    },
+    "mode": "fixed_sigma_laplace",
+    "parameter_names": [
+      "x",
+      "mu",
+      "sigma",
+      "delay"
+    ],
+    "schema": "hcsn.first_passage.inverse.v1",
+    "source_pins": {
+      "refractory": {
+        "path": "tools/hcsn/first_passage_refractory_20261230_r2/model.py",
+        "sha256": "5a7d3854c794e1d3b4ddfd019d57afd00213c09e14475ece782276a49bd904b8"
+      },
+      "reset": {
+        "path": "tools/hcsn/first_passage_reset_20261230_r2/model.py",
+        "sha256": "1790ab7b763d6b97ac48148719cec9d4676778426faf08633a7da7a736f93715"
+      }
+    },
+    "state_rule": "New installation and rollback require fresh origin state; no state migration.",
+    "storage": "little-endian IEEE-754 binary32",
+    "targets": [
+      {
+        "p": "0.6",
+        "q": "0.2"
+      }
+    ]
+  },
+  "f32_target_checks": [
+    {
+      "actual_lower": "0.59999999582353983222582245737223493632284916629005690810571063936741070487471171423102914851895338602192360823",
+      "actual_upper": "0.59999999582353983222582245737223493632284916629005690810571063936741070487471171423102914851895338604335462182",
+      "budget_lower": "0.0000012999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999635878568",
+      "error_upper": "0.0000000041764601677741775426277650636771508337099430918942893606325892951252882857689708514810466139809338602487165971",
+      "q": "0.2",
+      "quantity": "laplace",
+      "target": "0.6"
+    }
+  ],
+  "npz_sha256": "d2f8d8c13c7df12fd9144fa5019f26a6f057068bf07b9211a7ef344eb7108b4b"
+}

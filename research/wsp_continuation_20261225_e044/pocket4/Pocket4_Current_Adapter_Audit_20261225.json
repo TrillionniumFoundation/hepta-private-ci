@@ -1,0 +1,105 @@
+{
+  "schema": "hepta.wsp.current-adapter-audit.v1",
+  "status_observation_new_york": "2026-12-25T20:11:05.778-05:00",
+  "latest_candidate_id": "8fe51f354c8a75001b0948c3588cab7d62dcb54c90f932f32e7bf9eb1505bf5a",
+  "training_job_id": "c216bbf84a164b52050b719f352e5c5e4f4feab18de2015af1cfd1ed00aab286",
+  "parent_id": "76d6b1bf3d1b00505277c88a6d93159f3f17fe2511a65f21fc99647cf56b8ff6",
+  "registration_state": "NO_FORWARD_TRIAL",
+  "future_observations": 0,
+  "registration_is_performance_result": false,
+  "adapter_bytes": 9988,
+  "adapter_sha256": "94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0",
+  "complete_header_bytes": 472,
+  "parameter_count": 2379,
+  "tensors": {
+    "model.act_head.2.A": {
+      "shape": [
+        1,
+        64
+      ],
+      "dtype": "F32",
+      "parameters": 64,
+      "finite": true,
+      "zeros": 0,
+      "l2": 0.09753384388265646,
+      "min": -0.016147127375006676,
+      "max": 0.029471490532159805
+    },
+    "model.act_head.2.B": {
+      "shape": [
+        2,
+        1
+      ],
+      "dtype": "F32",
+      "parameters": 2,
+      "finite": true,
+      "zeros": 0,
+      "l2": 0.014113333205028455,
+      "min": -0.00997963361442089,
+      "max": 0.00997963361442089
+    },
+    "model.scorer.1.A": {
+      "shape": [
+        2,
+        768
+      ],
+      "dtype": "F32",
+      "parameters": 1536,
+      "finite": true,
+      "zeros": 0,
+      "l2": 0.46668151296783095,
+      "min": -0.03811582922935486,
+      "max": 0.03662294149398804
+    },
+    "model.scorer.1.B": {
+      "shape": [
+        4,
+        2
+      ],
+      "dtype": "F32",
+      "parameters": 8,
+      "finite": true,
+      "zeros": 0,
+      "l2": 0.016919389069491992,
+      "min": -0.0015187012031674385,
+      "max": 0.007376534398645163
+    },
+    "model.scorer.3.A": {
+      "shape": [
+        1,
+        768
+      ],
+      "dtype": "F32",
+      "parameters": 768,
+      "finite": true,
+      "zeros": 0,
+      "l2": 0.3129663226919341,
+      "min": -0.041795581579208374,
+      "max": 0.03756873309612274
+    },
+    "model.scorer.3.B": {
+      "shape": [
+        1,
+        1
+      ],
+      "dtype": "F32",
+      "parameters": 1,
+      "finite": true,
+      "zeros": 0,
+      "l2": 0.007111467886716127,
+      "min": 0.007111467886716127,
+      "max": 0.007111467886716127
+    }
+  },
+  "remote_complete_file_identity_matched": true,
+  "source_checkpoint_written": false,
+  "model_forward_performed": false,
+  "scope": "Current status maps latest candidate identity to its completed job directory; remote file identity matches retained local complete bytes.",
+  "recovery_identity_rechecked": true,
+  "recovery_status_observation_new_york": "2026-12-25T20:55:27.106-05:00",
+  "recovery_adapter_identity": {
+    "size": 9988,
+    "sha256": "94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0",
+    "version": "66306:43950295:9988:1793830627072894027:1793830627072894027"
+  }
+}

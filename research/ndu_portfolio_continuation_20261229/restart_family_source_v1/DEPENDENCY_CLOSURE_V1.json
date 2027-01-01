@@ -1,0 +1,86 @@
+{
+  "schema": "hepta.restart-family.dependency-closure.v1",
+  "method": "Manual imports and module-path review; no AST, compiler or test execution.",
+  "new_files": [
+    {
+      "path": "source/research_restart_family.rs",
+      "role": "Private fixed state, public types, checked epoch allocation and zero-history construction",
+      "uses": [
+        "research_count_confidence::{research_failure_allocation_v1,ResearchCountConfidenceErrorV1}",
+        "research_drift_ledger::{ResearchDriftAuthorityV1,ResearchDriftBindingV1,ResearchDriftRadiusV1,ResearchDriftScopeV1,ResearchDriftWorkV1}"
+      ],
+      "child_modules": [
+        "research_restart_family_ops.rs",
+        "research_restart_family_tests.rs"
+      ]
+    },
+    {
+      "path": "source/research_restart_family_ops.rs",
+      "role": "Atomic advance/restart and read-only radius composition",
+      "uses": [
+        "parent private state and allocation",
+        "research_drift_ledger::{public bound, comparison, radius and work types}",
+        "research_time_uniform_confidence::research_time_uniform_confidence_v1"
+      ]
+    },
+    {
+      "path": "source/research_restart_family_tests.rs",
+      "role": "Seven fixed workflow/anchor tests and bounded fixtures",
+      "child_modules": [
+        "research_restart_family_boundaries_tests.rs"
+      ]
+    },
+    {
+      "path": "source/research_restart_family_boundaries_tests.rs",
+      "role": "Seven fixed domain, overflow and budget boundary tests"
+    }
+  ],
+  "reused_runtime_files": [
+    {
+      "path": "basis/old_ledger/basis/runtime/research_count_confidence_tests.rs",
+      "target": "codex-rs/hepta-bellman-operator/src/research_count_confidence_tests.rs",
+      "bytes": 3299,
+      "sha256": "276033313e707818616fe4f8a6db3ae6de5a6b3246e64bc21b9fb46c8b60c8ba"
+    },
+    {
+      "path": "basis/old_ledger/basis/runtime/research_count_confidence.rs",
+      "target": "codex-rs/hepta-bellman-operator/src/research_count_confidence.rs",
+      "bytes": 4321,
+      "sha256": "80af744e32c12512e0138375c57aae6da96922dfcbab8b83213c6a74fbc67462"
+    },
+    {
+      "path": "basis/old_ledger/basis/runtime/research_time_uniform_confidence_tests.rs",
+      "target": "codex-rs/hepta-bellman-operator/src/research_time_uniform_confidence_tests.rs",
+      "bytes": 6457,
+      "sha256": "45dd20aa00e4f1208d942bf28d74d2fe9e2cfa02e677613c8f76e1bf32991016"
+    },
+    {
+      "path": "basis/old_ledger/basis/runtime/research_time_uniform_confidence.rs",
+      "target": "codex-rs/hepta-bellman-operator/src/research_time_uniform_confidence.rs",
+      "bytes": 4295,
+      "sha256": "8ec9fa1f5d8b65107248a6f56b18693382012397e68d326fd0926a7c884e481a"
+    },
+    {
+      "path": "basis/old_ledger/source/research_drift_ledger_tests.rs",
+      "target": "codex-rs/hepta-bellman-operator/src/research_drift_ledger_tests.rs",
+      "bytes": 12323,
+      "sha256": "5d31731954ce0008c74fe7742e89c6fc240c64bede8a6d671d4c7c1eb469ce42"
+    },
+    {
+      "path": "basis/old_ledger/source/research_drift_ledger.rs",
+      "target": "codex-rs/hepta-bellman-operator/src/research_drift_ledger.rs",
+      "bytes": 12266,
+      "sha256": "c7ec8c9add65eabcd1aa0b86533001d477e93c4d50e3d4dda0c8e4fdb85a26e3"
+    }
+  ],
+  "exports": "Append LIBRARY_EXPORTS_V1.rs.fragment to the current lib.rs only after checking concurrent changes; do not replace the file.",
+  "dependencies_changed": false,
+  "new_external_crates": [],
+  "old_runtime_entry_calls": 0,
+  "old_helpers_called": [
+    "research_failure_allocation_v1",
+    "research_time_uniform_confidence_v1"
+  ],
+  "compatibility": "The earlier helper comments state a fixed row law; the separately accepted restart/drift theorem supplies the adapted qbar interpretation without changing numeric helper bytes.",
+  "qualification": "Only the fourteen new tests may be selected after independent review and a separately bound run."
+}

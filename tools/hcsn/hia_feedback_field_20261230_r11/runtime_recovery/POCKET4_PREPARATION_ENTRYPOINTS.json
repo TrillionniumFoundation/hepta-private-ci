@@ -1,0 +1,46 @@
+{
+  "source_identities": {
+    "launch_input_restore.py": {
+      "bytes": 2902,
+      "sha256": "d986ae4a93953e56a9de2a8b4a7e2124105d7c4f25f292c4a83277ad45092a59",
+      "ast_parse": true,
+      "executed": false
+    },
+    "probe_nextest_version.py": {
+      "bytes": 4150,
+      "sha256": "568170c67edc01d706d56ce4185f3a8af18774de9c8f16c72a9539b2b753da15",
+      "ast_parse": true,
+      "executed": false
+    }
+  },
+  "restore_request": {
+    "host": "pocket4",
+    "executable": "/usr/bin/taskset",
+    "args": [
+      "-c",
+      "1",
+      "/usr/bin/python3",
+      "-"
+    ],
+    "inner_seconds": 60,
+    "outer_seconds": 70,
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 536870912
+  },
+  "nextest_version_request": {
+    "host": "pocket4",
+    "executable": "/usr/bin/taskset",
+    "args": [
+      "-c",
+      "1",
+      "/usr/bin/python3",
+      "-"
+    ],
+    "inner_seconds": 15,
+    "outer_seconds": 20,
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 536870912
+  },
+  "actual_preparation_runs_at_freeze": 0,
+  "actual_qualification_runs_at_freeze": 0
+}

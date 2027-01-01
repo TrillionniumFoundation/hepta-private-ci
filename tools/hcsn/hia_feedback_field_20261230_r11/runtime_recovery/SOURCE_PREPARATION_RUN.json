@@ -1,0 +1,25 @@
+{
+  "schema": "hepta.hcsn.r11.observer-source-preparation-run.v1",
+  "runtime_ref": "ee6104c5008e589a57405c9857360b9ac10e8391",
+  "proposal_ref": "eb8c9cf2433fe8215f0ed5b1c7bf38005a231356",
+  "proposal_patch_sha256": "3085b97fc353a3faec9ca573000203bba7dacc1505ef826bbcff2d557f933825",
+  "purpose": "Isolated exact-source patch compatibility, formatting, and pinned nextest preparation; no original controller observation or deployment.",
+  "resource_limits": {
+    "one_cpu": true,
+    "memory_max_bytes": 1073741824,
+    "preparation_deadline_seconds": 210,
+    "external_supervision_seconds": 240
+  },
+  "source_checkout": "new isolated sparse checkout; no shared checkout edits",
+  "toolchain": "Rust 1.95.0 already installed",
+  "nextest": {
+    "version": "0.9.137",
+    "archive_sha256": "38fd6275e111b200bbbed1bd2ae91cbb0d7edd28504879875cff2b3d96f3f311",
+    "source": "official nextest-rs/nextest release; installed only inside own directory"
+  },
+  "deployed_services_modified": 0,
+  "original_hia_requests_replayed": 0,
+  "private_controller_reads": 0,
+  "scientific_calls": 0,
+  "followup": "Record formatted source hashes before bounded check/lint and 18 isolated fixture tests in each feature configuration. These do not constitute a real controller job observation or a deployment qualification."
+}

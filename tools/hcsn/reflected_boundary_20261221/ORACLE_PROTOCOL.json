@@ -1,0 +1,73 @@
+{
+  "schema": "hepta.hcsn.reflected-boundary.independent-oracle.v1.20261221",
+  "status": "declared-before-first-native-qualification",
+  "native_protocol": "PROTOCOL.json",
+  "source_files": ["qualify.py", "reference.py"],
+  "field_oracle": {
+    "arithmetic": "mpmath 80 decimal digits; input binary64 numbers embedded exactly",
+    "cases": "same ordered 5 boundaries by 11 positions as native PROTOCOL.json",
+    "mixed_absolute_tolerance": "5e-13*(1+abs(reference))",
+    "near_boundary_relative_tolerance": 3e-10,
+    "near_boundary_positions": [1e-12, 1e-8],
+    "near_boundary_fields": ["call", "call_dy", "risk_shape_dy", "one_minus_hit"],
+    "differential_equation_residual_absolute_tolerance": 5e-12,
+    "identities": [
+      "r*C-mu*C_y-D*C_yy=Q*y-D*C_yy(0)",
+      "r*h-mu*h_y-D*h_yy=0",
+      "r*psi-mu*psi_y-D*psi_yy=r*h*h+2*D*h_y*h_y"
+    ],
+    "scope": "fixed constants only, includes positivity, endpoint slopes, reset cost and derivatives"
+  },
+  "stationary_grid_oracle": {
+    "boundaries": [-0.45, -0.25, -0.05],
+    "levels": [0, 1, 2, 3, 4, 5],
+    "active_bins": "40*2**level",
+    "spacing": "0.05/2**level",
+    "dt": "0.0125/4**level",
+    "age_bins": "8*4**level",
+    "independent_assembly": "tridiagonal G, lower kill=2*D/h^2, zero upper outgoing rate",
+    "linear_solves_per_grid": 3,
+    "systems": [
+      "-G^T*m=1",
+      "((exp(r*dt)-1)/dt*I-G^T)*h=lower_kill_vector",
+      "-G*occupation=B3_reset_weights"
+    ],
+    "normalization": "j=1/(tau+w^T*m), active=j*occupation, every age slot=j*dt",
+    "derivatives": "analytic derivatives of normalized cubic B3 deposit at fixed G",
+    "total_linear_solves": 54,
+    "mass_and_flux_absolute_tolerance": 1e-9,
+    "scaled_linear_residual_tolerance": 2e-8,
+    "refinement_gate": "finest absolute error less than coarsest for all five declared scalar observations",
+    "error_ratios": "reported, not forced to equal a preselected order",
+    "continuum_density": "cell-integrated stationary density compared to active cell masses"
+  },
+  "native_law_checks": {
+    "constant_steps": 4096,
+    "constant_stationary_mass_vector_absolute_tolerance": 5e-9,
+    "constant_tail_rate_absolute_tolerance": 1e-7,
+    "mass_error_limit": 1e-10,
+    "probability_lower_limit": -1e-14,
+    "escape": "exactly zero",
+    "upper_edge_reference": "independent zero-flux step; all initial mass at active39",
+    "upper_edge_absolute_tolerance": 5e-14,
+    "full_transition_matrix": "all 48 columns compared to independent FV/FIFO assembly",
+    "matrix_absolute_tolerance": 5e-14,
+    "moving_reference": "4096 independent one-cell NumPy FV/FIFO steps at declared sinusoidal boundary",
+    "moving_state_absolute_tolerance": 5e-11,
+    "moving_accumulated_events_absolute_tolerance": 5e-10,
+    "phase_oracle": "mpmath analytic fields, active and age coefficients independently summed",
+    "phase_absolute_tolerance": 5e-12,
+    "moving_phase_absolute_tolerance": 5e-11,
+    "incompatible_state_case": "nonzero old escape is rejected before original kernel; immutable input bits retained"
+  },
+  "execution": {
+    "native_commands": 12,
+    "native_law_calls": 16531,
+    "native_cell_updates": 132248,
+    "task_model_forwards": 0,
+    "training_updates": 0,
+    "output": "new empty directory, all stdout/stderr and actual process timings retained",
+    "unexpected_failure": "retain partial work and exception; no automatic retry or tolerance revision",
+    "scope": "numerical qualification, not proof of full coupled-network convergence, generalization or speedup"
+  }
+}

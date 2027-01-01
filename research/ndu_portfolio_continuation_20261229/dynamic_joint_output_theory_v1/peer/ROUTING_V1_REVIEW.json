@@ -1,0 +1,245 @@
+{
+  "schema": "independent-routing-portfolio-control-mathematical-review.v1",
+  "status": "FAIL_SOURCE_PENDING_R1_OBSERVABLE_STATE_PREMISE",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "reviewer": "general_ndu_solver",
+  "author_of_reviewed_paper": "root",
+  "subject": {
+    "blob": "ce16d967d7ef42dd820a456b8e7496d868d5dcd3",
+    "bytes": 15646,
+    "sha256": "0600f006e256ea31c115392c0a77aeb6f7e74cb016b1fab9becb03520ad1a6e4",
+    "lines": 236
+  },
+  "coverage": {
+    "subject_full_text_read": true,
+    "bases": [
+      "7a33f38d6ac851a04294f3b953aedbbb9062f1c0",
+      "0b44e66afaf03140d9cf500c1ce10667f8d7b454",
+      "4942ac8249e3d05a8e10d7cbf6154902d075e643"
+    ],
+    "basis_scope": "Exact source identities and previously reviewed source context; no new full-repository or M9 implementation acceptance.",
+    "checks": 29,
+    "mandatory_findings": 1,
+    "other_confirmed_mandatory_findings": 0
+  },
+  "findings": [
+    {
+      "id": "R1",
+      "severity": "required theorem premise clarification",
+      "location": "Section 5 definition of state/information and Proposition 3",
+      "issue": "The text requires the state to preserve allowed history but does not explicitly require every policy-used state coordinate to be measurable from allowed information. A state containing both history and extra hidden latent data preserves history but makes the pointwise maximizing action inadmissible.",
+      "exact_counterexample": {
+        "horizon": 1,
+        "initial_hidden_state": "S uniform on {0,1}; allowed observation history is the same empty history for both states.",
+        "actions": "{0,1}; action a guesses S.",
+        "terminal": "0 if a=S, otherwise -1; a deterministic transition to a terminal outcome label.",
+        "parameters": "M=1, beta=lambda=0, rho>0, all fees zero.",
+        "all_box_conditions": "G in [-1,0]; h(u)=(1+rho)u; both action RHS 0 or -1 belong to h([-1,0]).",
+        "pointwise_state_dp": "V0(S)=0 by a*(S)=S, hence its initial aggregation is zero.",
+        "allowed_history_value": "Every deterministic allowed policy chooses one fixed a and has value -1/[2*(1+rho)]<0. An uninformative independent coin also gives the same value.",
+        "violation": "a*(S) is not measurable from the allowed empty history, so it is not an allowed controller."
+      },
+      "minimal_change": "Require s_t to be a measurable function of the allowed observed history (or an explicitly supplied observable controlled-sufficient statistic), K_t to be the controlled conditional transition law for that information, and feasible actions/fees/terminal scores to be determined by it. Hidden state must be handled through an appropriate belief/information state. Keep finite maxima and the existing proof.",
+      "downstream": "The fixed-policy/optimal-value model comparison and g+2E statement then concern the same implementable policy class. No algebra change to those bounds is needed."
+    }
+  ],
+  "checks": [
+    {
+      "id": "M01",
+      "section": "§1",
+      "status": "PASS",
+      "result": "固定 Delta=1；均值/方差风险与执行费用在同一 h 之前比较，没有移用另一时标的公式。"
+    },
+    {
+      "id": "M02",
+      "section": "§1/§3",
+      "status": "PASS",
+      "result": "h'(u)=1+rho+lambda*tanh(u)>=1+rho-lambda>1；h''>=0，故逆严格递增且凹，逆 Lipschitz 常数 C 合法。"
+    },
+    {
+      "id": "M03",
+      "section": "§1",
+      "status": "PASS",
+      "result": "共同闭盒与 beta*M<=1 是坐标单调条件；rho>lambda 单独只保证根映射单调。未知费用不得置零。"
+    },
+    {
+      "id": "M04",
+      "section": "§2 命题1",
+      "status": "PASS",
+      "result": "固定 y 时 Var_p(y) 为线性二阶矩减均值平方，关于正规化 p 凹。"
+    },
+    {
+      "id": "M05",
+      "section": "§2 命题1",
+      "status": "PASS",
+      "result": "sqrt(1+x) 对 x>=0 递增且凹，故 H_p(y) 关于 p 凸；再减 affine 费用保持凸。"
+    },
+    {
+      "id": "M06",
+      "section": "§2 命题1",
+      "status": "PASS",
+      "result": "Jensen 后使用 h^{-1} 单调即可得到完整 simplex 的纯顶点最大值；正文正确避免声称逆复合仍凸。"
+    },
+    {
+      "id": "M07",
+      "section": "§2 范围",
+      "status": "PASS",
+      "result": "不交并需固定结果效用/后续策略；随机成本、硬币揭示时点、资源截面和额外奖励均明确不自动适用。"
+    },
+    {
+      "id": "M08",
+      "section": "§3",
+      "status": "PASS",
+      "result": "固定 p 时 sqrt(1+Var_p(y)) 是仿射均值消去后的增广范数，因此 H 对 y 凹；盒内单调与 log 混合叶凹性给既有递归凹性。"
+    },
+    {
+      "id": "M09",
+      "section": "§3",
+      "status": "PASS",
+      "result": "完整混合报告 log(sum w*q) 与抽中报告 log q_I 明确不同；所有已调用报告付费，零权重不退款。"
+    },
+    {
+      "id": "M10",
+      "section": "§3",
+      "status": "PASS",
+      "result": "自身报告律替代外部物理律会改变目标；beta=0 的负熵例与已有 predictor/actor 角色问题没有混同。"
+    },
+    {
+      "id": "M11",
+      "section": "§4",
+      "status": "PASS",
+      "result": "反相关二情景的组合均值为 -a/2，方差为 a^2*(w-1/2)^2；beta>0 且同付费面费用固定时 w=1/2 唯一最优。"
+    },
+    {
+      "id": "M12",
+      "section": "§4 完整费用",
+      "status": "PASS",
+      "result": "对称纯计划费用 c1 与双调用费用 c12 在同一备份比较，差 D 的符号与根后价值差严格一致。"
+    },
+    {
+      "id": "M13",
+      "section": "§4 低费用锚",
+      "status": "PASS",
+      "result": "sqrt(5)>35/16 的平方比较及 3/320>1/128 正确；beta 的原 F64 精确实数大于 1/10，给严格正优势。"
+    },
+    {
+      "id": "M14",
+      "section": "§4 高费用锚",
+      "status": "PASS",
+      "result": "sqrt(5)<9/4 与 beta<1/8 给风险收益小于 1/64，故额外费用 1/64 严格不值得；没有求数值根。"
+    },
+    {
+      "id": "M15",
+      "section": "§4 命题2",
+      "status": "PASS",
+      "result": "同向相关构造保持两边际完全相同，却令所有组合收益等于单收益，正额外费用必劣，足以证明边际不能识别最优调用集合。"
+    },
+    {
+      "id": "M16",
+      "section": "§5 有限取得",
+      "status": "PASS_WITH_REQUIRED_R1",
+      "result": "在可见受控充分状态和完整允许反馈策略类下，有限动作最大值取得与逐状态拼接归纳正确；参见 R1 的必要前提。"
+    },
+    {
+      "id": "M17",
+      "section": "§5 状态/信息",
+      "status": "REQUIRED_FIX",
+      "result": "需要明确 s_t 对允许观测历史可测，以及 K 是该信息下的受控条件律。保存允许历史不排除状态中额外含不可见 latent；原文仅凭此不能保证 a_t*(s_t) 是允许策略。"
+    },
+    {
+      "id": "M18",
+      "section": "§5 随机化/压缩",
+      "status": "PASS",
+      "result": "随机化无增益只沿命题1的节点假设；压缩状态、HCSN reset/cell/budget 充分性未被自动认定。"
+    },
+    {
+      "id": "M19",
+      "section": "§6 均值",
+      "status": "PASS",
+      "result": "在共同盒 [-M,0]，有界函数振幅 M 给 |mu_p-mu_q|<=M*TV，TV 采用半 L1。"
+    },
+    {
+      "id": "M20",
+      "section": "§6 方差",
+      "status": "PASS",
+      "result": "Var_p=min_b E_p(y-b)^2，最小点位于盒内；各 b 的平方损失在 [0,M^2]，最小值扰动至多 M^2*TV。"
+    },
+    {
+      "id": "M21",
+      "section": "§6 同值换律",
+      "status": "PASS",
+      "result": "sqrt(1+x) 导数不超过1/2，故 H 的 law 扰动系数 M+beta*M^2/2 及费用另加均正确。"
+    },
+    {
+      "id": "M22",
+      "section": "§6 同律换值",
+      "status": "PASS",
+      "result": "H 的第 j 导数为 p_j*(1-beta*(y_j-mu)/sqrt(1+Var))，非负且和1；沿盒内线段得到 sup 范数1-Lipschitz。"
+    },
+    {
+      "id": "M23",
+      "section": "§6 单步传播",
+      "status": "PASS",
+      "result": "先比较两个 RHS，再用逆的 C 界，得到 C*(E_next+law_error+fee_error)；无额外错误折扣或重复计费。"
+    },
+    {
+      "id": "M24",
+      "section": "§6 最优/固定策略",
+      "status": "PASS_WITH_REQUIRED_R1",
+      "result": "同状态、动作及信息下，有限 max 的差受逐动作最大差控制；固定策略同样递推，须保留 R1 的真实可实现策略前提。"
+    },
+    {
+      "id": "M25",
+      "section": "§6 展开",
+      "status": "PASS",
+      "result": "终值误差乘 C^(T-t)，每步新增项 delta 乘 C*(1-C^(T-t))/(1-C)，幂次和首项一致。"
+    },
+    {
+      "id": "M26",
+      "section": "§6 策略 regret",
+      "status": "PASS_WITH_REQUIRED_R1",
+      "result": "同时覆盖最优与所选策略的 E0，加估计问题真实全局 gap g，三项分解给 g+2E0。只在共同有效事件内作自适应选择，不额外创造统计覆盖。"
+    },
+    {
+      "id": "M27",
+      "section": "§6 范围",
+      "status": "PASS",
+      "result": "较小固定权重类的 gap 不能代替完整反馈 gap；变化的信息/动作集需新映射，未知 tau/kappa/terminal 误差不能填0。"
+    },
+    {
+      "id": "M28",
+      "section": "§7",
+      "status": "PASS",
+      "result": "预测联合核、真实 owner 可行性、付费信息获取与训练采用语义明确；解析例子不被当成自然模型质量或端到端控制实际结果。"
+    },
+    {
+      "id": "M29",
+      "section": "§8/相关源",
+      "status": "PASS",
+      "result": "既有凹性、角色与固定 DAG 优化器是沿用基础；本审不延伸到尚未独审 M9/256 扩域、经典连续模型或全仓实现。"
+    }
+  ],
+  "useful_conclusions": {
+    "pure_routing": "Correct under fixed continuation vector, full simplex, affine deterministic pre-inverse costs and common domain.",
+    "paired_portfolio": "Correct interior optimum and opposite fee-threshold examples; joint coupling is not identified by marginals.",
+    "error_transfer": "Correct M*TV mean, M^2*TV variance, law coefficient, C recursion, geometric sum and g+2E under the stated common model class plus R1.",
+    "no_numerical_or_natural_claims": "No source execution, empirical prediction improvement, natural joint calibration, M9 deployment or physical-cost estimate established."
+  },
+  "editorial_notes": [
+    "Section 6's phrase about norm lying in [-M,0] should be read as componentwise y in the box; the displayed derivations use that standard meaning.",
+    "The pure-mixture structure and prior concavity/fee lemmas already have repository precedents; this review accepts the displayed proof without claiming first discovery.",
+    "Bibliographic descriptions of Merton and Duffie–Epstein were not independently literature-audited here; no external continuous-time theorem was invoked in this verification."
+  ],
+  "execution": {
+    "ast": 0,
+    "imports": 0,
+    "fixtures": 0,
+    "candidate": 0,
+    "reference": 0,
+    "numeric_experiments": 0,
+    "models": 0,
+    "provider": 0,
+    "git_ref_changes": 0
+  },
+  "next_step": "Preserve V1. Author adds R1 premise in a new immutable version; review exact delta only."
+}

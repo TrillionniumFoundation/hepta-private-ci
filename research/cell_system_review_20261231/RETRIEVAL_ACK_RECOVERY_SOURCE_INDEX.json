@@ -1,0 +1,675 @@
+{
+  "schema": "hepta.retrieval-ack-recovery.readonly-source-index.v1",
+  "source_commit": "4a5867e73cb34d5ce532768e6c295c4739046b57",
+  "prior_reference_commit": "d9510860b5238cfa7aab6b9f272104bfba8c4d4d",
+  "scope": "Read-only source audit and proposed API/test plan. Full text bytes fetched; semantic review limited to listed scopes, not whole-repository or formal verification.",
+  "production_files_changed": 0,
+  "rust_tests_executed": 0,
+  "models_or_providers_executed": 0,
+  "local_filesystem_state_at_delivery": "offline; source texts and new documents retained in tool store and immutable Git objects",
+  "source_files": 24,
+  "entries": [
+    {
+      "path": "AGENTS.md",
+      "git_blob": "faa57cc0db48123e1011f1eb47692cd3bbbcfc3a",
+      "sha256": "c3f80e8386eb170b00af1e21de40d770c4941e464915687e728e2d14a7e79480",
+      "utf8_bytes": 22519,
+      "source_ref": "4a5867e73cb34d5ce532768e6c295c4739046b57",
+      "source_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/4a5867e73cb34d5ce532768e6c295c4739046b57/AGENTS.md",
+      "review_scope": "Repository review, module-size and test conventions; no production edits made.",
+      "symbols": []
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cognitive_retrieval_learning.rs",
+      "git_blob": "4f1b1376da8c068e643ca00d329d4e599771c7e9",
+      "sha256": "952760739493f54f00e877c73793a7f447fd7041f65c053afeba6b5f21590e7c",
+      "utf8_bytes": 4004,
+      "source_ref": "4a5867e73cb34d5ce532768e6c295c4739046b57",
+      "source_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/4a5867e73cb34d5ce532768e6c295c4739046b57/codex-rs/hepta-agentd/src/cognitive_retrieval_learning.rs",
+      "review_scope": "Current private Mutex writer, identity derivation and typed-receipt-to-String loss.",
+      "symbols": [
+        {
+          "symbol": "pub struct CognitiveRetrievalLearningSink",
+          "lines": [
+            20
+          ]
+        },
+        {
+          "symbol": "pub(crate) fn append_with_delivery_policy",
+          "lines": [
+            56
+          ]
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cognitive_context_core.rs",
+      "git_blob": "4e3d21695929f1459d96df6f22355e532ed03806",
+      "sha256": "59003660f96603ac9d416e89fddf12ff5596155661e9f94a795ab36284f91a9d",
+      "utf8_bytes": 28223,
+      "source_ref": "4a5867e73cb34d5ce532768e6c295c4739046b57",
+      "source_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/4a5867e73cb34d5ce532768e6c295c4739046b57/codex-rs/hepta-agentd/src/cognitive_context_core.rs",
+      "review_scope": "Owner retrieval, post-provider cut check, final delivery fields, blocking append and erased successful/error receipt.",
+      "symbols": [
+        {
+          "symbol": "pub(crate) enum CognitiveContextError",
+          "lines": [
+            42
+          ]
+        },
+        {
+          "symbol": "pub(super) async fn read_with_retrieval_context_and_learning",
+          "lines": [
+            107
+          ]
+        },
+        {
+          "symbol": "if let Some(sink) = learning_sink",
+          "lines": [
+            423
+          ]
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cognitive_context.rs",
+      "git_blob": "3fc00b99c1f4a63e35712b4307f782179c815471",
+      "sha256": "db935a5f36a94ab936585877970aa2ce5880324d7ae325e9541cd3d7b43a7f2c",
+      "utf8_bytes": 20664,
+      "source_ref": "4a5867e73cb34d5ce532768e6c295c4739046b57",
+      "source_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/4a5867e73cb34d5ce532768e6c295c4739046b57/codex-rs/hepta-agentd/src/cognitive_context.rs",
+      "review_scope": "Postcommit authenticated-plan/currentness fallibility and process-local lease; complete request binding is formed after core append.",
+      "symbols": [
+        {
+          "symbol": "pub(crate) struct ContextPlanningHostV1",
+          "lines": [
+            58
+          ]
+        },
+        {
+          "symbol": "pub(crate) async fn read_with_retrieval_context_and_learning",
+          "lines": [
+            128
+          ]
+        },
+        {
+          "symbol": "fn request_binding_digest",
+          "lines": [
+            324
+          ]
+        },
+        {
+          "symbol": "fn register_plan_lease",
+          "lines": [
+            380
+          ]
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/state_control.rs",
+      "git_blob": "c9bd9de5c5747b8aabee43d9ee45aed2771e3e2c",
+      "sha256": "f5ce2460262b189d8f47e38bd46602549667e05754fc339772ea38de74a42aca",
+      "utf8_bytes": 58178,
+      "source_ref": "4a5867e73cb34d5ce532768e6c295c4739046b57",
+      "source_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/4a5867e73cb34d5ce532768e6c295c4739046b57/codex-rs/hepta-agentd/src/state_control.rs",
+      "review_scope": "CognitiveContext route, original spawn/body identity and generation/readiness checks before matching returned result; existing live reconciliation guard.",
+      "symbols": [
+        {
+          "symbol": "crate::AgentdMethod::CognitiveContext { query, limit }",
+          "lines": [
+            253
+          ]
+        },
+        {
+          "symbol": "fn require_run_reconciliation_ready",
+          "lines": [
+            1236
+          ]
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/control.rs",
+      "git_blob": "7042273c675606b9a3cb478737234ec43aaa62a1",
+      "sha256": "cac1d5b5436e9bc2b2755d234c1baac288b96f15d284d2a8ffc4cf84366b0cfe",
+      "utf8_bytes": 10141,
+      "source_ref": "4a5867e73cb34d5ce532768e6c295c4739046b57",
+      "source_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/4a5867e73cb34d5ce532768e6c295c4739046b57/codex-rs/hepta-agentd/src/control.rs",
+      "review_scope": "Bounded newline JSON transport, generic string error response, serialization and write failures after business completion.",
+      "symbols": [
+        {
+          "symbol": "async fn serve_connection",
+          "lines": [
+            104
+          ]
+        },
+        {
+          "symbol": "fn error_response",
+          "lines": [
+            150
+          ]
+        },
+        {
+          "symbol": "fn bounded_message",
+          "lines": [
+            170
+          ]
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/error.rs",
+      "git_blob": "74d6047cb5b782f300cf0dfc053dbe1c3738011e",
+      "sha256": "73865546debac8bfbb769a73f80d94df5172025337704f2dc68b9fbfec306f5c",
+      "utf8_bytes": 5331,
+      "source_ref": "4a5867e73cb34d5ce532768e6c295c4739046b57",
+      "source_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/4a5867e73cb34d5ce532768e6c295c4739046b57/codex-rs/hepta-agentd/src/error.rs",
+      "review_scope": "Existing typed IntuitionPolicy error precedent; no retrieval commit carrier in this fixed version.",
+      "symbols": [
+        {
+          "symbol": "pub enum AgentdError",
+          "lines": [
+            14
+          ]
+        },
+        {
+          "symbol": "IntuitionPolicy(Box",
+          "lines": [
+            29,
+            50
+          ]
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/intuition_policy.rs",
+      "git_blob": "1cb7ac1d96134ea35f5fda4aaaab702f40376461",
+      "sha256": "cbe97ed31ecf6a3d9da72f8c0903b9bb4793f3683cae7e6dccfa114cad1c57c7",
+      "utf8_bytes": 45847,
+      "source_ref": "4a5867e73cb34d5ce532768e6c295c4739046b57",
+      "source_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/4a5867e73cb34d5ce532768e6c295c4739046b57/codex-rs/hepta-agentd/src/intuition_policy.rs",
+      "review_scope": "Existing sole writer synchronous borrow; typed Decision indeterminate receipt preservation precedent.",
+      "symbols": [
+        {
+          "symbol": "pub struct IntuitionPolicyLearningSink",
+          "lines": [
+            83
+          ]
+        },
+        {
+          "symbol": "pub(crate) fn with_writer",
+          "lines": [
+            101
+          ]
+        },
+        {
+          "symbol": "fn append_decision_locked",
+          "lines": [
+            134
+          ]
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/lib.rs",
+      "git_blob": "37b1fcadfb63b0aa0f50493212eb0a98b0b92a09",
+      "sha256": "4c84a896c876f26b840b206f136144a3e43468c3bd14eef9cabde9b5475ec748",
+      "utf8_bytes": 18671,
+      "source_ref": "4a5867e73cb34d5ce532768e6c295c4739046b57",
+      "source_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/4a5867e73cb34d5ce532768e6c295c4739046b57/codex-rs/hepta-agentd/src/lib.rs",
+      "review_scope": "Actual agent-protocol type reexports and module boundaries.",
+      "symbols": [
+        {
+          "symbol": "pub use codex_hepta_agent_protocol::AgentdRequest",
+          "lines": [
+            178
+          ]
+        },
+        {
+          "symbol": "pub use cognitive_retrieval_learning::CognitiveRetrievalLearningSink",
+          "lines": [
+            234
+          ]
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-agent-protocol/src/lib.rs",
+      "git_blob": "cc664cece280c87e6281035c3895efe9c37e8948",
+      "sha256": "64f2f5a57515153f92076fdc6eff2db69cf57962b9d540bfd86bc85e87d41f8e",
+      "utf8_bytes": 47023,
+      "source_ref": "4a5867e73cb34d5ce532768e6c295c4739046b57",
+      "source_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/4a5867e73cb34d5ce532768e6c295c4739046b57/codex-rs/hepta-agent-protocol/src/lib.rs",
+      "review_scope": "Actual control schema 2, strict request/method/payload/snapshot fields, 64KiB frame and 8KiB context caps.",
+      "symbols": [
+        {
+          "symbol": "pub const AGENTD_CONTROL_SCHEMA_VERSION",
+          "lines": [
+            49
+          ]
+        },
+        {
+          "symbol": "pub const MAX_CONTROL_FRAME_BYTES",
+          "lines": [
+            54
+          ]
+        },
+        {
+          "symbol": "pub struct AgentdRequest",
+          "lines": [
+            206
+          ]
+        },
+        {
+          "symbol": "pub enum AgentdMethod",
+          "lines": [
+            574
+          ]
+        },
+        {
+          "symbol": "pub struct AgentdResponse",
+          "lines": [
+            726
+          ]
+        },
+        {
+          "symbol": "pub enum AgentdPayload",
+          "lines": [
+            737
+          ]
+        },
+        {
+          "symbol": "pub struct CognitiveContextSnapshot",
+          "lines": [
+            782
+          ]
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-learning-ledger/src/production.rs",
+      "git_blob": "9b45e099134fb06df367fd13eac87f06f26f4980",
+      "sha256": "dbeed43a3393711f4ffe757e5127f9937be6820153fbd8008f95a0ee08f46db6",
+      "utf8_bytes": 48424,
+      "source_ref": "4a5867e73cb34d5ce532768e6c295c4739046b57",
+      "source_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/4a5867e73cb34d5ce532768e6c295c4739046b57/codex-rs/hepta-learning-ledger/src/production.rs",
+      "review_scope": "Retrieval current append is mutating; writer commit/witness semantics, historical lag bounds, public whole-history accessors and receipt-bearing error.",
+      "symbols": [
+        {
+          "symbol": "pub fn records",
+          "lines": [
+            257
+          ]
+        },
+        {
+          "symbol": "pub fn append_retrieval_assignment_current",
+          "lines": [
+            569
+          ]
+        },
+        {
+          "symbol": "fn commit(",
+          "lines": [
+            659
+          ]
+        },
+        {
+          "symbol": "fn validate_witness_state",
+          "lines": [
+            1103
+          ]
+        },
+        {
+          "symbol": "pub enum ProductionLedgerError",
+          "lines": [
+            1190
+          ]
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-learning-ledger/src/historical_append.rs",
+      "git_blob": "38aeeb6ff00c0256caee840729766582a09184b8",
+      "sha256": "c3d3645582cda8007f1b8e53885f495db56e1161d6e060809a75ec90a5a15fc2",
+      "utf8_bytes": 13097,
+      "source_ref": "4a5867e73cb34d5ce532768e6c295c4739046b57",
+      "source_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/4a5867e73cb34d5ce532768e6c295c4739046b57/codex-rs/hepta-learning-ledger/src/historical_append.rs",
+      "review_scope": "Read-only Decision/Outcome/Credit history machinery reusable for retrieval; witness validates original indexed record; no current grant.",
+      "symbols": [
+        {
+          "symbol": "pub enum HistoricalAppendStateV1",
+          "lines": [
+            38
+          ]
+        },
+        {
+          "symbol": "pub struct HistoricalAppendReceiptV1",
+          "lines": [
+            45
+          ]
+        },
+        {
+          "symbol": "fn historical_record",
+          "lines": [
+            228
+          ]
+        },
+        {
+          "symbol": "fn historical_receipt",
+          "lines": [
+            244
+          ]
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-learning-ledger/src/ledger.rs",
+      "git_blob": "d043d06c49312f75a023f8d0766ea088fbdc60db",
+      "sha256": "391374c52e45a583347225ac2aa690d4a6f99f90e158f7c71a0f2e0b0c13410f",
+      "utf8_bytes": 63708,
+      "source_ref": "4a5867e73cb34d5ce532768e6c295c4739046b57",
+      "source_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/4a5867e73cb34d5ce532768e6c295c4739046b57/codex-rs/hepta-learning-ledger/src/ledger.rs",
+      "review_scope": "Canonical pure prepare/idempotent branch, exact historical index including inactive records, retrieval candidate/selection bounds.",
+      "symbols": [
+        {
+          "symbol": "const MAX_RETRIEVAL_CANDIDATES",
+          "lines": [
+            34
+          ]
+        },
+        {
+          "symbol": "const MAX_RETRIEVAL_SELECTED",
+          "lines": [
+            35
+          ]
+        },
+        {
+          "symbol": "pub(crate) fn prepare",
+          "lines": [
+            148
+          ]
+        },
+        {
+          "symbol": "pub(crate) fn record_by_id",
+          "lines": [
+            236
+          ]
+        },
+        {
+          "symbol": "fn validate_retrieval_assignment",
+          "lines": [
+            391
+          ]
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-learning-ledger/src/model.rs",
+      "git_blob": "ebdec3db9e6c28a7abacffc332d37c0fd6e2e22d",
+      "sha256": "fb5aa0c5716d1f75ec424dee4951a1f9b610225af6d0de2538ed4664cf7f2ad8",
+      "utf8_bytes": 12595,
+      "source_ref": "4a5867e73cb34d5ce532768e6c295c4739046b57",
+      "source_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/4a5867e73cb34d5ce532768e6c295c4739046b57/codex-rs/hepta-learning-ledger/src/model.rs",
+      "review_scope": "Complete persisted RetrievalAssignmentFact fields and explicitly separate inference delivery proof.",
+      "symbols": [
+        {
+          "symbol": "pub struct RetrievalAssignmentFact",
+          "lines": [
+            79
+          ]
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-learning-ledger/src/retrieval_assignment.rs",
+      "git_blob": "52d16861093cf7bd55e5afb7a681d194cc54e858",
+      "sha256": "50c1dcadc52e4345197225ce26dcce88d865acd48433d3e7589639e19c366b41",
+      "utf8_bytes": 8050,
+      "source_ref": "4a5867e73cb34d5ce532768e6c295c4739046b57",
+      "source_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/4a5867e73cb34d5ce532768e6c295c4739046b57/codex-rs/hepta-learning-ledger/src/retrieval_assignment.rs",
+      "review_scope": "Lossy candidate-identity compression, field preservation, event bridge and its bounds; no owner action in the bridge.",
+      "symbols": [
+        {
+          "symbol": "pub fn retrieval_assignment_event_with_delivery_policy",
+          "lines": [
+            67
+          ]
+        },
+        {
+          "symbol": "fn candidate_identity_digest",
+          "lines": [
+            180
+          ]
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-learning-ledger/src/lib.rs",
+      "git_blob": "abec485dc9d752fa8f588d3f06ee54a671990d96",
+      "sha256": "72ab35b46c526d7d139787e178ff9d80e0d3b58b9e0fe0e33930cf5e4ed822a3",
+      "utf8_bytes": 8366,
+      "source_ref": "4a5867e73cb34d5ce532768e6c295c4739046b57",
+      "source_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/4a5867e73cb34d5ce532768e6c295c4739046b57/codex-rs/hepta-learning-ledger/src/lib.rs",
+      "review_scope": "Public historical receipt and retrieval bridge exports; confirms no retrieval-specific history method export.",
+      "symbols": [
+        {
+          "symbol": "pub use production::HistoricalAppendReceiptV1",
+          "lines": [
+            111
+          ]
+        },
+        {
+          "symbol": "pub use retrieval_assignment::retrieval_assignment_event_with_delivery_policy",
+          "lines": [
+            151
+          ]
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-learning-ledger/src/ack_only_recovery.rs",
+      "git_blob": "403c90983550ced68ba7812c30574502e2810c51",
+      "sha256": "c274892fd96b70988ef4ade08c313f075496cc8f2c95dbf62c6dea62c987cb29",
+      "utf8_bytes": 23692,
+      "source_ref": "4a5867e73cb34d5ce532768e6c295c4739046b57",
+      "source_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/4a5867e73cb34d5ce532768e6c295c4739046b57/codex-rs/hepta-learning-ledger/src/ack_only_recovery.rs",
+      "review_scope": "Only module qualification scope and entry contract inspected; this mutates witness and is not the proposed read-only recovery.",
+      "symbols": [
+        {
+          "symbol": "pub fn reconcile_one_existing_ack_qualification",
+          "lines": [
+            451
+          ]
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/cognitive_retrieval_adapter.rs",
+      "git_blob": "0e60a4dcdb076e1ee11bc6da1dab575fb1e6bf7c",
+      "sha256": "58005d4a037d60786b3f0108f06369b6946300fafd3daa623e0589f1ad1d3553",
+      "utf8_bytes": 18401,
+      "source_ref": "4a5867e73cb34d5ce532768e6c295c4739046b57",
+      "source_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/4a5867e73cb34d5ce532768e6c295c4739046b57/codex-rs/hepta-memory/src/cognitive_retrieval_adapter.rs",
+      "review_scope": "Actual query digest combined with snapshot/objective/context/profile into a cue; cue digest is not a direct query hash.",
+      "symbols": [
+        {
+          "symbol": "pub fn execute_owner_observation",
+          "lines": [
+            120
+          ]
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-memory-retrieval/src/decision.rs",
+      "git_blob": "abee3e06c64ff468340e928a57ac50dc3bfcda9d",
+      "sha256": "3510e9b45bb953974eef2af17ffc1eee2631e8c093819a9b58865e059f05dd72",
+      "utf8_bytes": 16503,
+      "source_ref": "4a5867e73cb34d5ce532768e6c295c4739046b57",
+      "source_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/4a5867e73cb34d5ce532768e6c295c4739046b57/codex-rs/hepta-memory-retrieval/src/decision.rs",
+      "review_scope": "Original full observation versus the smaller persisted fact; exact raw candidate identities are not retained in the fact.",
+      "symbols": [
+        {
+          "symbol": "pub struct RetrievalAssignmentObservationV1",
+          "lines": [
+            49
+          ]
+        },
+        {
+          "symbol": "pub fn compute_observation_digest",
+          "lines": [
+            138
+          ]
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/lib.rs",
+      "git_blob": "90196c958df2b4c9480f02bfb7cfa643e4e3956e",
+      "sha256": "116849af2a2003e8b5c75ea472cfc7a1f2fb6013107560a54e16ccd6b253c8a1",
+      "utf8_bytes": 24568,
+      "source_ref": "4a5867e73cb34d5ce532768e6c295c4739046b57",
+      "source_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/4a5867e73cb34d5ce532768e6c295c4739046b57/codex-rs/hepta-memory/src/lib.rs",
+      "review_scope": "Discovery of actual owner adapter module/export only.",
+      "symbols": [
+        {
+          "symbol": "pub use cognitive_retrieval_adapter::execute_owner_observation",
+          "lines": [
+            143
+          ]
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-memory-retrieval/src/lib.rs",
+      "git_blob": "b0acc2e43ddfac3b090b132f504cb14a3ef578c6",
+      "sha256": "84981b64ae23fea85bb07e628ffb3d4a6e36cf62b1e4488fe4b1a535a7117f23",
+      "utf8_bytes": 9106,
+      "source_ref": "4a5867e73cb34d5ce532768e6c295c4739046b57",
+      "source_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/4a5867e73cb34d5ce532768e6c295c4739046b57/codex-rs/hepta-memory-retrieval/src/lib.rs",
+      "review_scope": "Discovery of actual assignment observation module/export only.",
+      "symbols": [
+        {
+          "symbol": "pub use decision::RetrievalAssignmentObservationV1",
+          "lines": [
+            29
+          ]
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cognitive_retrieval_learning_tests.rs",
+      "git_blob": "dade398e970aeb9d60077cd391b0077f22ac2ac5",
+      "sha256": "2ab4af6563d844aeebc1c6fe048ef6a930c222c46feeea91fb52dfd90ddeb2bc",
+      "utf8_bytes": 10534,
+      "source_ref": "4a5867e73cb34d5ce532768e6c295c4739046b57",
+      "source_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/4a5867e73cb34d5ce532768e6c295c4739046b57/codex-rs/hepta-agentd/src/cognitive_retrieval_learning_tests.rs",
+      "review_scope": "Existing real writer retry-after-later-append and changed-assignment rejection baseline, not newly executed.",
+      "symbols": [
+        {
+          "symbol": "fn historical_assignment_retry_keeps_original_predecessor_after_later_appends",
+          "lines": [
+            262
+          ]
+        },
+        {
+          "symbol": "fn indexed_historical_identity_does_not_accept_changed_assignment",
+          "lines": [
+            289
+          ]
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-learning-ledger/src/production_tests.rs",
+      "git_blob": "db99394dce5e97d1e229b0824374ecc9e083a407",
+      "sha256": "bb6a84c905a10be37f8248df265ec4144c96986bc6c2e584de4411f035b2d0b2",
+      "utf8_bytes": 32140,
+      "source_ref": "4a5867e73cb34d5ce532768e6c295c4739046b57",
+      "source_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/4a5867e73cb34d5ce532768e6c295c4739046b57/codex-rs/hepta-learning-ledger/src/production_tests.rs",
+      "review_scope": "Existing real file/signed trust fixture and historical test-module linkage; no tests executed.",
+      "symbols": [
+        {
+          "symbol": "fn lost_ack_after_ledger_sync_reconciles_exact_decision_into_witness",
+          "lines": [
+            609
+          ]
+        },
+        {
+          "symbol": "mod historical_append_tests",
+          "lines": [
+            981
+          ]
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-learning-ledger/src/historical_append_tests.rs",
+      "git_blob": "af1fe185fa6abb920de7824d6e3bc479efd9f4b3",
+      "sha256": "540a9bd4b1dccd8909ce4cfb3d963002680f370924ca72dd480c13a13c92fc3a",
+      "utf8_bytes": 18588,
+      "source_ref": "4a5867e73cb34d5ce532768e6c295c4739046b57",
+      "source_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/4a5867e73cb34d5ce532768e6c295c4739046b57/codex-rs/hepta-learning-ledger/src/historical_append_tests.rs",
+      "review_scope": "Actual close/reopen, poisoned witness and lag-one history, independent original witness anchor, read-only byte equality and inactive history fixtures.",
+      "symbols": [
+        {
+          "symbol": "fn reopen",
+          "lines": [
+            52
+          ]
+        },
+        {
+          "symbol": "fn persistent_state",
+          "lines": [
+            87
+          ]
+        },
+        {
+          "symbol": "fn poisoned_witness_is_unreadable_and_reopen_keeps_last_commit_unacknowledged",
+          "lines": [
+            365
+          ]
+        },
+        {
+          "symbol": "fn source_withdrawal_and_signer_revocation_preserve_only_exact_historical_facts",
+          "lines": [
+            446
+          ]
+        }
+      ]
+    }
+  ],
+  "prior_reference_comparisons": [
+    {
+      "path": "codex-rs/hepta-agentd/src/cognitive_retrieval_learning.rs",
+      "d951_index_blob": "4f1b1376da8c068e643ca00d329d4e599771c7e9",
+      "actual_4a_blob": "4f1b1376da8c068e643ca00d329d4e599771c7e9",
+      "equal": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cognitive_context_core.rs",
+      "d951_index_blob": "4e3d21695929f1459d96df6f22355e532ed03806",
+      "actual_4a_blob": "4e3d21695929f1459d96df6f22355e532ed03806",
+      "equal": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/intuition_policy.rs",
+      "d951_index_blob": "1cb7ac1d96134ea35f5fda4aaaab702f40376461",
+      "actual_4a_blob": "1cb7ac1d96134ea35f5fda4aaaab702f40376461",
+      "equal": true
+    },
+    {
+      "path": "codex-rs/hepta-learning-ledger/src/production.rs",
+      "d951_index_blob": "9b45e099134fb06df367fd13eac87f06f26f4980",
+      "actual_4a_blob": "9b45e099134fb06df367fd13eac87f06f26f4980",
+      "equal": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cognitive_retrieval_learning_tests.rs",
+      "d951_index_blob": "dade398e970aeb9d60077cd391b0077f22ac2ac5",
+      "actual_4a_blob": "dade398e970aeb9d60077cd391b0077f22ac2ac5",
+      "equal": true
+    }
+  ]
+}

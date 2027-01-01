@@ -1,0 +1,77 @@
+--- unrun_v1/PROBE.py
++++ unrun_v2/PROBE.py
+@@ -50,7 +50,7 @@
+     protocol_raw = (here / sys.argv[1]).read_bytes()
+     need(hashlib.sha256(protocol_raw).hexdigest() == sys.argv[2], "frozen protocol")
+     protocol = json.loads(protocol_raw)
+-    need(protocol["schema"] == "hepta.e6-core-gauge-bridge.v1", "protocol schema")
++    need(protocol["schema"] == "hepta.e6-core-gauge-bridge.v2", "protocol schema")
+     os.umask(0o077)
+     lim = protocol["resources"]
+     resource.setrlimit(resource.RLIMIT_CPU, tuple(lim["cpu_seconds"]))
+@@ -69,10 +69,11 @@
+                   jvp_attempts=0, jvp_returns=0, finite_difference_perturbations=0,
+                   finite_scale_probes=0, optimizer_steps=0, TEST_reads=0, new_PMFs=0,
+                   quality_evaluations=0, parent_file_writes=0)
+-    result = {"schema": "hepta.e6-core-gauge-bridge-result.v1", "passed": False,
++    result = {"schema": "hepta.e6-core-gauge-bridge-result.v2", "passed": False,
+               "phase": "preflight", "counts": counts, "protocol": pin(protocol_raw),
+               "quality_admitted": False, "production_adoption": False}
+     frozen, env_before, model, saved_parameters, old_matrix_exp = {}, {}, None, None, None
++    parameter_bytes, initial_parameter_pin = None, None
+     def save(name, value):
+         raw = value if isinstance(value, bytes) else (
+             json.dumps(value, sort_keys=True, indent=2, allow_nan=False) + "\n").encode()
+@@ -296,18 +297,44 @@
+                  and x["action_differences"] == 0 for x in gauge["finite_scale_checks"]),
+              "finite gauge probes")
+         need(pin(parameter_bytes()) == initial_parameter_pin, "probe parameter words restored")
+-        result.update(parameter_words_restored=True, phase="complete", passed=True)
++        completed_counts = {
++            "numpy_original_predict": counts["numpy_predict_returns"],
++            "torch_batch": counts["torch_batch_returns"],
++            "torch_rows": counts["torch_row_returns"],
++            "matrix_exp": counts["matrix_exp_returns"],
++            "direct_backward": counts["backward_returns"],
++            "jvp_API": counts["jvp_returns"],
++            "jvp_internal_reverse_passes": "not independently counted",
++            "finite_difference_perturbations": counts["finite_difference_perturbations"],
++            "derivative_comparisons": len(derivative_records),
++            "finite_gauge_probes": counts["finite_scale_probes"],
++            "optimizer_steps": counts["optimizer_steps"],
++            "TEST_reads": counts["TEST_reads"], "new_PMFs": counts["new_PMFs"]}
++        need(completed_counts == protocol["planned_completed_counts"], "complete fixed operation menu")
++        need(all(counts[prefix+"_attempts"] == counts[prefix+"_returns"] for prefix in
++                 ("numpy_predict", "torch_batch", "torch_row", "matrix_exp", "backward", "jvp")),
++             "all attempted functional operations returned")
++        result.update(parameter_words_restored=True, completed_counts=completed_counts,
++                      phase="complete", passed=True)
+     except BaseException as error:
+         result.update(passed=False, error_type=type(error).__name__, error=str(error))
+         save("FAILURE.txt", traceback.format_exc().encode())
+     finally:
+-        if model is not None and saved_parameters is not None:
+-            with torch.no_grad():
+-                for name, value in model.named_parameters():
+-                    value.copy_(saved_parameters[name])
+-            result["parameter_words_restored_after_finally"] = pin(parameter_bytes()) == initial_parameter_pin
+-        if old_matrix_exp is not None:
+-            torch.matrix_exp = old_matrix_exp
++        try:
++            if model is not None and saved_parameters is not None:
++                with torch.no_grad():
++                    for name, value in model.named_parameters():
++                        value.copy_(saved_parameters[name])
++                need(parameter_bytes is not None and initial_parameter_pin is not None,
++                     "saved parameter identity initialized")
++                restored = pin(parameter_bytes()) == initial_parameter_pin
++                result["parameter_words_restored_after_finally"] = restored
++                need(restored, "final restoration identity")
++        except BaseException as error:
++            result.update(passed=False, restoration_error=type(error).__name__+": "+str(error))
++        finally:
++            if old_matrix_exp is not None:
++                torch.matrix_exp = old_matrix_exp
+         try:
+             need((here/sys.argv[1]).read_bytes() == protocol_raw, "protocol after")
+             for name, raw in frozen.items():

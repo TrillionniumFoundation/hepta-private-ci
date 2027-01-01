@@ -1,0 +1,610 @@
+{
+  "base_id": "24a87544b623b73d2a94e8e7110c7e640e1b1d88f15f234540ef252a4ed29af7",
+  "call_axis": [
+    {
+      "index": 0,
+      "repeat": 0
+    },
+    {
+      "index": 0,
+      "repeat": 1
+    },
+    {
+      "index": 15,
+      "repeat": 0
+    },
+    {
+      "index": 15,
+      "repeat": 1
+    },
+    {
+      "index": 31,
+      "repeat": 0
+    },
+    {
+      "index": 31,
+      "repeat": 1
+    }
+  ],
+  "candidate_id": "8fe51f354c8a75001b0948c3588cab7d62dcb54c90f932f32e7bf9eb1505bf5a",
+  "controller_files": {
+    "cpu_admission.py": {
+      "bytes": 4729,
+      "sha256": "2bfb084b07f37144559cd2289c5155798814906c5d2667a157a93e136929260b"
+    },
+    "cpu_event_io.py": {
+      "bytes": 5300,
+      "sha256": "2e9c0ef11c88e1f4ccbec853d65086801d2b6a505d77610901fa9e1ff52d3062"
+    },
+    "run_once.py": {
+      "bytes": 10332,
+      "sha256": "fa96453596f55a87fc8dba80e5efbc40ede90725933c3c328a4c2174eddb66c7"
+    }
+  },
+  "cost_scope": {
+    "ACT_host_calls": 6,
+    "CPU_strict_load_includes_simultaneous_initialized_F32_model_and_loaded_checkpoint": true,
+    "capture_F32_bytes": 559584,
+    "encoder_host_calls": 6,
+    "extra_seven_class_softmax": 6,
+    "frozen_base_tensor_hash_passes": 2,
+    "frozen_hash_chunk_not_model_RSS_upper_bound": true,
+    "full_model_calls": 6,
+    "model_base_public_snapshot_complete_loader_hash_bytes": 678201614,
+    "no_physical_energy_price_measurement": true,
+    "original_input_tensor_reconstructions": 30,
+    "overlay_complete_file_hash_passes": 2,
+    "public_acquisition_and_wheel_install_costs_are_separate_required_events": true,
+    "scorer_host_calls": 6,
+    "shared_Torch_and_NumPy_native_libraries_not_fully_pinned": true
+  },
+  "event": "wsp0b80-pocket72-rog-cpu-sixff-v1",
+  "failure": "Never repeat this key after failure or UNKNOWN. Preserve all negative outputs/attempt counts and partial files. Genuine same-event reconciliation only. Old Pocket, cloud, public-download failures stay unchanged.",
+  "input_pack_inventory": [
+    {
+      "bytes": 1024,
+      "name": "000_act2_input.bin",
+      "sha256": "9e1d658ad4cc36aa505a5895912ecd4b8f8f86b2f18584957d777311e1fd9ebf"
+    },
+    {
+      "bytes": 3088,
+      "name": "000_act_input.bin",
+      "sha256": "65eb8266b3d2c1eda3f4d3559949aec55038a1f21e5d433a99b3538f3546cb6b"
+    },
+    {
+      "bytes": 8,
+      "name": "000_action_logits.bin",
+      "sha256": "75a377a3b4f7badb383769740aca1ae5c58987011d12461c9936d011527236d5"
+    },
+    {
+      "bytes": 3048,
+      "name": "000_input_attention_mask.bin",
+      "sha256": "2e8a9147c78e967674bedd6bb1ed31999207dbeda03599d937e2be563f036474"
+    },
+    {
+      "bytes": 3048,
+      "name": "000_input_input_ids.bin",
+      "sha256": "126e2c42b9a4fda2dd3ce7dd7fc6737830ee059e895d68c872ff8624f6626b99"
+    },
+    {
+      "bytes": 7,
+      "name": "000_input_marker_mask.bin",
+      "sha256": "c36336f242c655c52fa06c4d03f665ca9ea0bb84f20f1b1f90976aa58ca40a4a"
+    },
+    {
+      "bytes": 56,
+      "name": "000_input_marker_pos.bin",
+      "sha256": "8cbfbb85852e700819edb5bf5f7d04e9ad4ca62bf4d36562ae8b5e9adc18d52c"
+    },
+    {
+      "bytes": 8,
+      "name": "000_input_qtype.bin",
+      "sha256": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc"
+    },
+    {
+      "bytes": 28,
+      "name": "000_price_logits.bin",
+      "sha256": "47ec2564a9645ad2bb6ab64a5e041834697705b14a2e9502bd426cf29137c4c9"
+    },
+    {
+      "bytes": 28,
+      "name": "000_raw_price_probs.bin",
+      "sha256": "9034b8f690c2a78f3ecd6306f2b56abdbc8add0f9921a29d0ff2493ff6c7ab7f"
+    },
+    {
+      "bytes": 21504,
+      "name": "000_scorer1_input.bin",
+      "sha256": "b24bc1a3dc4ce8845b6a9f07ee404c44dddb530d53fc2c70dbb852f86c88cfd7"
+    },
+    {
+      "bytes": 21504,
+      "name": "000_scorer3_input.bin",
+      "sha256": "b59af447b2da5994fcef3bde1750d431b665bb689d08b5d1dfc1a9d2cc450310"
+    },
+    {
+      "bytes": 1024,
+      "name": "015_act2_input.bin",
+      "sha256": "10ed5933cb18b6f982934fee31489b5e740921477970c76cd72bed5ce4b469d7"
+    },
+    {
+      "bytes": 3088,
+      "name": "015_act_input.bin",
+      "sha256": "4c59f983c118c5dedd670240a66b4042fe9d52c1711444a34954de0a14349092"
+    },
+    {
+      "bytes": 8,
+      "name": "015_action_logits.bin",
+      "sha256": "c061a73b8c06e119583c840a511db2af188cde3f07236bbfdf936314f753a1d3"
+    },
+    {
+      "bytes": 6736,
+      "name": "015_input_attention_mask.bin",
+      "sha256": "c662d4c1e2dcd542f9f50398387e9138ebeb191128f660c3c80069f2220a07e8"
+    },
+    {
+      "bytes": 6736,
+      "name": "015_input_input_ids.bin",
+      "sha256": "3b5fc751dee3edf0088531d0a2a81a31b6b4a3ce3cc10de55eab8d9f8bc8a4f6"
+    },
+    {
+      "bytes": 7,
+      "name": "015_input_marker_mask.bin",
+      "sha256": "c36336f242c655c52fa06c4d03f665ca9ea0bb84f20f1b1f90976aa58ca40a4a"
+    },
+    {
+      "bytes": 56,
+      "name": "015_input_marker_pos.bin",
+      "sha256": "8cbfbb85852e700819edb5bf5f7d04e9ad4ca62bf4d36562ae8b5e9adc18d52c"
+    },
+    {
+      "bytes": 8,
+      "name": "015_input_qtype.bin",
+      "sha256": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc"
+    },
+    {
+      "bytes": 28,
+      "name": "015_price_logits.bin",
+      "sha256": "944bbc1e9c0da83928abdcd2bc7ba00df6575b19932bf78c1d8dd36d8cee71a3"
+    },
+    {
+      "bytes": 28,
+      "name": "015_raw_price_probs.bin",
+      "sha256": "ec102309c1aa4f34050bed559d5a0f2eaeba142776de87475368586ed6d36369"
+    },
+    {
+      "bytes": 21504,
+      "name": "015_scorer1_input.bin",
+      "sha256": "d8d957a52b9608d39247089607259630379c183f53c2dd108b2d3e4f056994cc"
+    },
+    {
+      "bytes": 21504,
+      "name": "015_scorer3_input.bin",
+      "sha256": "f847258daf44bf679fc6c511e79512c02dbc935969d192c28fe354b02b330f93"
+    },
+    {
+      "bytes": 1024,
+      "name": "031_act2_input.bin",
+      "sha256": "056bbcbd68e08bb34e7e3bbc63dbe293963a467f7c56deab50539ccc07c6a3fa"
+    },
+    {
+      "bytes": 3088,
+      "name": "031_act_input.bin",
+      "sha256": "522fdd28c6fc0e82a6e8a0e0d42e6b0ffa9ea4521d08c9522b07f86da0ea2864"
+    },
+    {
+      "bytes": 8,
+      "name": "031_action_logits.bin",
+      "sha256": "aa8e7856cdc41c71621e465a2b5c4c527da006498eeebfd753ff5ce585340387"
+    },
+    {
+      "bytes": 6752,
+      "name": "031_input_attention_mask.bin",
+      "sha256": "6244f4865f1e4f5dfd6eb63336833d01e19819274745b66de613efc506e3b2db"
+    },
+    {
+      "bytes": 6752,
+      "name": "031_input_input_ids.bin",
+      "sha256": "742ca41ad49ac2ca4690e5ce9733c2a441b07da962f6233dcc7d57e8ce859961"
+    },
+    {
+      "bytes": 7,
+      "name": "031_input_marker_mask.bin",
+      "sha256": "c36336f242c655c52fa06c4d03f665ca9ea0bb84f20f1b1f90976aa58ca40a4a"
+    },
+    {
+      "bytes": 56,
+      "name": "031_input_marker_pos.bin",
+      "sha256": "8cbfbb85852e700819edb5bf5f7d04e9ad4ca62bf4d36562ae8b5e9adc18d52c"
+    },
+    {
+      "bytes": 8,
+      "name": "031_input_qtype.bin",
+      "sha256": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc"
+    },
+    {
+      "bytes": 28,
+      "name": "031_price_logits.bin",
+      "sha256": "f4ac04215a1901657190419346e90c90a85fc5556f8a706086e3ac15ed060a21"
+    },
+    {
+      "bytes": 28,
+      "name": "031_raw_price_probs.bin",
+      "sha256": "b78a87fa4c5b8324f61fbd5d7de6fe330c63f0a76268f165c9a00bab4cef19bd"
+    },
+    {
+      "bytes": 21504,
+      "name": "031_scorer1_input.bin",
+      "sha256": "3d690e9fca9b74aa8f7d3a2758ed0d7f891312f02813618e1eff87c9b56d4e04"
+    },
+    {
+      "bytes": 21504,
+      "name": "031_scorer3_input.bin",
+      "sha256": "58efe5a9c6b1066624b5232e6140d8a1557486c20398f09071514e32d40ac1db"
+    }
+  ],
+  "installed_binding": {
+    "event": "wsp0b80-pocket72-rog-cpu-wheel-install-v3",
+    "manifest": {
+      "bytes": 1378599,
+      "sha256": "795d1e9b95ccb9ff3a90a697c5577c8f2e80f04835fdac7e0a0c1d91de68376e"
+    },
+    "protocol_sha256": "b34606daca0d85a174ab1d61110c99896b1906bad5413c62151339c077b2df01",
+    "result": {
+      "bytes": 1270,
+      "sha256": "5e29493625e8125f264a4de31b557415b61a39952b995de83ea07f30a2833c35"
+    }
+  },
+  "installed_package_metadata": {
+    "anyio": {
+      "bytes": 4091,
+      "sha256": "cab41c4ad137ce03f81be673fbba956b0f7da9bf834ccda01e0c0fff5a4006ee",
+      "version": "4.11.0"
+    },
+    "certifi": {
+      "bytes": 2474,
+      "sha256": "473c91e2c4fac51375a4d372db820754e959b83261d4135f68c6b4e3311a76d9",
+      "version": "2025.10.5"
+    },
+    "click": {
+      "bytes": 2621,
+      "sha256": "194c9dd81d567f9081f026c7e401060fbafa7bc147c8e0a58b3668b40a64c031",
+      "version": "8.4.2"
+    },
+    "filelock": {
+      "bytes": 2110,
+      "sha256": "808821a9d71b18dcb0c70e76a4dd36fdaf4ec45ab386303cbfef46b035ad3688",
+      "version": "3.20.0"
+    },
+    "fsspec": {
+      "bytes": 10397,
+      "sha256": "5663281a5ba84614179508a062cf64cf09577cf220d4a06444bed5d85e4ed81d",
+      "version": "2025.9.0"
+    },
+    "h11": {
+      "bytes": 8348,
+      "sha256": "28f326098ac09fcba79b8f180f96087c841fe2456215cb7b872a9c7d5cd19d64",
+      "version": "0.16.0"
+    },
+    "hf-xet": {
+      "bytes": 4882,
+      "sha256": "56388269c9d1fb62d668bd240aa759ccb0176f52f665137921d4c8dba26c02f6",
+      "version": "1.5.2"
+    },
+    "httpcore": {
+      "bytes": 21529,
+      "sha256": "fe2d4fda6199128978779e0cf27f3c045c531863fcdd987eacc74f3a18d41c21",
+      "version": "1.0.9"
+    },
+    "httpx": {
+      "bytes": 7052,
+      "sha256": "febb9b0f8f3e80d57c8199c304f35c4336e8581d1d18d7983c92766b82793b25",
+      "version": "0.28.1"
+    },
+    "huggingface-hub": {
+      "bytes": 16321,
+      "sha256": "9074a7b1a425e426705b35600411a126e90026b44475c3159b3b647edff1e1df",
+      "version": "1.31.0"
+    },
+    "idna": {
+      "bytes": 8378,
+      "sha256": "7c2c12c30f52ba237c4c81e59454804944025b9e6102cf1dcca9ebf5168411b0",
+      "version": "3.11"
+    },
+    "jinja2": {
+      "bytes": 2871,
+      "sha256": "68c5548fb67c4132a13898d9b31ec50c6bea2abdd915d921f214355c3a6499c8",
+      "version": "3.1.6"
+    },
+    "markdown-it-py": {
+      "bytes": 7288,
+      "sha256": "e9fcaa1e2daf3f96d840a09fbaaa394feaadf37a36d88a7b6b6b672487c65bfb",
+      "version": "4.0.0"
+    },
+    "markupsafe": {
+      "bytes": 2690,
+      "sha256": "12b4cc61a7fa288cf7667ee3f213786d9619db57fb33ff6f934afbcb5c12ec81",
+      "version": "3.0.3"
+    },
+    "mdurl": {
+      "bytes": 1638,
+      "sha256": "b53b29d48f499367053fda3c81e7ce27d2558380ebbf83e66023b02eb7ddd25d",
+      "version": "0.1.2"
+    },
+    "mpmath": {
+      "bytes": 8630,
+      "sha256": "44b66ea444b9c0d19ae94815d356bf047ae6b680c19268b5c265687cd6a81406",
+      "version": "1.3.0"
+    },
+    "networkx": {
+      "bytes": 6336,
+      "sha256": "18b28258a7a706532cc5e97549a0f1beb39ba7b299c085904367c4930d4f8b94",
+      "version": "3.5"
+    },
+    "numpy": {
+      "bytes": 7423,
+      "sha256": "416e2240648c8132dd718a415fd97c0964038b85deec8f618a58ad13ebcce615",
+      "version": "2.3.5"
+    },
+    "packaging": {
+      "bytes": 3281,
+      "sha256": "5b611a609c38fefc3d616bf45d20aec98fb7d53f245daca9e2c30fc85c7ac282",
+      "version": "25.0"
+    },
+    "pygments": {
+      "bytes": 2512,
+      "sha256": "7ae100d67d67006c6479803dd835fcf47a9b59fac794441ea8e66aa7f5984d82",
+      "version": "2.19.2"
+    },
+    "pyyaml": {
+      "bytes": 2351,
+      "sha256": "03c3b415ed38d09faedc49360e930769b40c58f68585e6de00e2e4916a858d34",
+      "version": "6.0.3"
+    },
+    "regex": {
+      "bytes": 40468,
+      "sha256": "eb99666c7e87fa1ec497a3e959a985a75a20d744db2969bc7e5023e99e07d6c7",
+      "version": "2025.10.22"
+    },
+    "rich": {
+      "bytes": 18257,
+      "sha256": "222fe35ac48d4a6c59c49a59ca471bb9f7111bcf88f33897190bac074fd5c35f",
+      "version": "14.2.0"
+    },
+    "safetensors": {
+      "bytes": 4189,
+      "sha256": "645be7b8d55e91534f991d144dc9e279581ea8dbea1a8c5b0be14e529d01e345",
+      "version": "0.8.0"
+    },
+    "setuptools": {
+      "bytes": 6572,
+      "sha256": "7f890ca8dbc16b63b568c89312ed6a7f9f0a79d0b2b7f3c83bf796ac3d930615",
+      "version": "80.9.0"
+    },
+    "shellingham": {
+      "bytes": 3461,
+      "sha256": "183d80220a37493262795739dd357cc5bb3f49bd390cc9198d5180e5451a07fa",
+      "version": "1.5.4"
+    },
+    "sniffio": {
+      "bytes": 3875,
+      "sha256": "0b318b57098edeccf585e60a889a6b6a7b5c4086f3a9aa62eff76a1d3cee12d9",
+      "version": "1.3.1"
+    },
+    "sympy": {
+      "bytes": 12816,
+      "sha256": "b756c2fbfd5be05ac5bdb0ebca61f55618f30f633ed92d88a5687429313a7595",
+      "version": "1.14.0"
+    },
+    "tokenizers": {
+      "bytes": 9830,
+      "sha256": "67226b8d55c78feec1f100f38cd5b04ad7385af8484696b7fd332c1d8cec4345",
+      "version": "0.23.1"
+    },
+    "torch": {
+      "bytes": 35446,
+      "sha256": "8bbf94c86c3be6cf586385861d476b78cb66d19b67fef49ece4f7d68ca428cc3",
+      "version": "2.15.0+cpu"
+    },
+    "tqdm": {
+      "bytes": 57675,
+      "sha256": "688a1632df525a198fec52dcfefb1246d31eacee9c035aacac2d7eaf8d8ff669",
+      "version": "4.67.1"
+    },
+    "transformers": {
+      "bytes": 31391,
+      "sha256": "580eb0d3151a225af46a6828ab0801053b4376f198ce03717935e0b3738b30fb",
+      "version": "5.20.2"
+    },
+    "typer": {
+      "bytes": 16081,
+      "sha256": "338bbea20e04077e1d7ef2c3c8817d82eda95baa49177c69d6cf1d8b6a7b333e",
+      "version": "0.20.0"
+    },
+    "typing-extensions": {
+      "bytes": 3259,
+      "sha256": "c138378fe8f18934ac99de060535c53ec6c13aeed65e94c32641da7ee3192a72",
+      "version": "4.15.0"
+    }
+  },
+  "prepared_public_binding": {
+    "event": "wsp0b80-pocket72-rog-cpu-public-completion-v1",
+    "known_public_base_bytes": 678201614,
+    "prior_failed_event": "wsp0b80-pocket72-rog-cpu-public-download-v1",
+    "prior_failed_result": {
+      "bytes": 10262,
+      "sha256": "c750d8ca904b845c23eb1e93ad09c002bfd928ccfa8825ba66d86cffa9212971"
+    },
+    "protocol_sha256": "3412b3a2c7cbfd6c59cb986e90ab8d2e22440cc71515c5e57c406ad3334a2986",
+    "result": {
+      "bytes": 21371,
+      "sha256": "6fefce3844b6645bde3b4309e56e2c653140c4d04f7caa8760118ee631dbbf66"
+    }
+  },
+  "private_files": {
+    "BASE_MANIFEST.json": {
+      "bytes": 1416,
+      "sha256": "3e5ec6c86be1cfa0bad3835467a7dd4b06f59f76dc956e920a3fcd2de6428701"
+    },
+    "INPUT_PACK.zip": {
+      "bytes": 179155,
+      "sha256": "3495cd079be5b15d90df19982a1d6eeeaffbb15b78f3cad3a1de94ecc16faa20"
+    },
+    "INPUT_PLAN.json": {
+      "bytes": 14761,
+      "sha256": "479220d3422bf30fca6ced0260ca2d1085302efef550c01cacc92137056f929d"
+    },
+    "SOURCE_PACK.zip": {
+      "bytes": 345696,
+      "sha256": "41120ee69681f41faf412ec0757e9095956aa99c03be1fd6b70aa9eed1c6a739"
+    },
+    "adapter.safetensors": {
+      "bytes": 9988,
+      "sha256": "94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0"
+    },
+    "candidate.json": {
+      "bytes": 219353,
+      "sha256": "4e394fc98e2cce78629ca38f024b403f9fbcf236f5c521167a1dd6861e0ca6a9"
+    }
+  },
+  "public_snapshot_path": "/home/qian-qi/wsp0b80-pocket72-rog-cpu-public-download-v1/base",
+  "qualification": {
+    "historical_ROCm_bytes": "Always reported, diagnostic only, no gate and no T4/Pocket equivalence claim.",
+    "no_WATCH226": true,
+    "no_accuracy_claim": true,
+    "no_alternative_backend_or_extra_warmup": true,
+    "no_teacher_or_label_fit": true,
+    "required": "Exactly3 original rows0/15/31, each repeated2 times through current model;9 channels identical and finite within this CPU epoch; actual6 adapter tensor words unchanged; original frozen full-base hashes unchanged."
+  },
+  "resources": {
+    "CPU_soft_hard_seconds": [
+      240,
+      241
+    ],
+    "H_CPU_percent": 200,
+    "H_memory_max_bytes": 6442450944,
+    "H_timeout_seconds": 210,
+    "NOFILE": 128,
+    "RLIMIT_FSIZE_bytes": 8388608,
+    "actual_own_cgroup_initial_headroom_min_bytes": 5368709120,
+    "actual_own_cgroup_memory_max_required_bytes": 6442450944,
+    "ancestor_finite_memory_headroom_min_bytes": 6442450944,
+    "cache_terminal_bytes": 2097152,
+    "cache_terminal_directories": 128,
+    "cache_terminal_files": 256,
+    "controller_metadata_each_bytes": 1048576,
+    "host_MemAvailable_min_bytes": 8589934592,
+    "interop_threads": 1,
+    "intraop_threads": 2,
+    "nice": 15,
+    "process_AS_bytes": 8589934592,
+    "science_bundle_after_write_max_bytes": 2097152,
+    "science_emergency_total_prewrite_bytes": 2097152,
+    "science_files_max": 128,
+    "science_regular_prewrite_bytes": 1835008,
+    "wall_alarm_seconds": 180
+  },
+  "schema": "hepta-pocket72-rog-cpu-sixff-protocol-v1",
+  "software_scope": {
+    "compute": "CPU FP32 IEEE generic and oneDNN matmul/conv/rnn; no autocast, flush_denormal(False)",
+    "numpy": "2.3.5 existing exact METADATA",
+    "other_distributions": "32 pinned wheel overlay; actual wheel METADATA and ABI tags required",
+    "python": "3.14.4 GIL Linux x86_64",
+    "site_policy": "-I -S; no inherited PYTHONPATH/user-site/.pth. Add only source, owned overlay, observed Torch root, system NumPy parent. Only declared wheel files are exhaustively byte verified; optional files in shared package parent directories are not exhaustively inventoried.",
+    "source_model": "Original load_verified_laya(...,enforce_gpu=False), original strict copy and original unmerged LoRA, no architecture edits",
+    "subprocess_policy": "Python-audited child creation and networking forbidden during science; not a native security sandbox. No compiler fallback/config toggle if code requires spawn.",
+    "torch": "2.15.0+cpu existing exact METADATA"
+  },
+  "source_pack_inventory": [
+    {
+      "bytes": 10600,
+      "name": "capture_saved_inputs.py",
+      "sha256": "d9097b70909d37143e1dc93df9761ca2211d71e145db99cb9492ec8ec14070a5"
+    },
+    {
+      "bytes": 9383,
+      "name": "cloud_support.py",
+      "sha256": "9013c92a9f4760f368d844b7dd911130dcbd3a62a3259172c3911f925c5724ed"
+    },
+    {
+      "bytes": 6145,
+      "name": "laya/__init__.py",
+      "sha256": "ccccad93135410078b6df29b23eec8f8d26532757d72a4078b9ef1a4c41280e5"
+    },
+    {
+      "bytes": 49542,
+      "name": "laya/common.py",
+      "sha256": "09367ede4c900fba2116e3dfdfe857dce63aa717e773b63f91051a1bc1191e7f"
+    },
+    {
+      "bytes": 12074,
+      "name": "laya/confidence.py",
+      "sha256": "37ddd611706b85971e8e98dc40d28306a7aa36c78f358e5e584772b960f7d690"
+    },
+    {
+      "bytes": 16429,
+      "name": "laya/email.py",
+      "sha256": "0850ee825ba511547a18b5fc847b619f676bbbe9dc92f65fd082176b03d8ac75"
+    },
+    {
+      "bytes": 21324,
+      "name": "laya/hooks.py",
+      "sha256": "61f034082d0cf9e9b4f83212bf9b547adb7269a1adda14a8ad3d77d76077cb7b"
+    },
+    {
+      "bytes": 41251,
+      "name": "laya/lang.py",
+      "sha256": "9a19b93dda8e784dfc8e326a1d29b67b14e170280ac0327171fc68fd2b76d1c9"
+    },
+    {
+      "bytes": 8322,
+      "name": "laya/presets.py",
+      "sha256": "40d91d74f5bd585b40f70c34c95cb4fe2aec83a85cfdb93e4c623a5d904defa3"
+    },
+    {
+      "bytes": 7015,
+      "name": "laya/revisions.py",
+      "sha256": "3d07822d231e94d7e22da0fbae89cac159b7525ff87c54efb72f10a09f7319bc"
+    },
+    {
+      "bytes": 97575,
+      "name": "laya/router.py",
+      "sha256": "3c7295150eafd15719410977e02310c6bdfc8bf726eee27eb373fe581458a9f2"
+    },
+    {
+      "bytes": 20763,
+      "name": "laya/structured.py",
+      "sha256": "acd3feafb7584e8b08bc129e1e3e59895dffb3b929565fdd15bea0c7855964b0"
+    },
+    {
+      "bytes": 68,
+      "name": "laya_cell/__init__.py",
+      "sha256": "c8e978d5daccc20df5af6989cc08a0e9e70781092ede35e15f9e9552a67d41ce"
+    },
+    {
+      "bytes": 7283,
+      "name": "laya_cell/integrity.py",
+      "sha256": "85b038abf31b281a6972d48ac2ed96c2124353f47c17316dcdb10b331de01694"
+    },
+    {
+      "bytes": 11379,
+      "name": "laya_cell/model.py",
+      "sha256": "22b0dfbb7d776c61bea429d4a8f8cd37ba8d6f16ee7bbf2732f644f10c9220bd"
+    },
+    {
+      "bytes": 4248,
+      "name": "laya_cell/resident_model.py",
+      "sha256": "5d4c0dc65fd5b765f4f01e949220854a352ef5cb2e984e5551d2470ec4f34cdb"
+    },
+    {
+      "bytes": 2672,
+      "name": "laya_cell/tokenizer.py",
+      "sha256": "23c270172ffa944060cce3bd0b3cda343da119ee16990d938b99b38f49e34770"
+    },
+    {
+      "bytes": 17603,
+      "name": "science_entry.py",
+      "sha256": "4a723e3708d50c25de5be838968ee0597ce3b874d02cba1757c31790ed49bf78"
+    }
+  ],
+  "status": "FROZEN_APPROVED_ONCE"
+}

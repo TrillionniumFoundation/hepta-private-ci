@@ -1,0 +1,74 @@
+{
+  "files": {
+    "THEORY_ZH.md": {
+      "bytes": 8530,
+      "lines": 141,
+      "sha256": "e42bfd1bc6e735aafd0a55bf4e0b9a691b5525e0ab6908b2f393e27689392334"
+    },
+    "__init__.py": {
+      "bytes": 76,
+      "lines": 1,
+      "sha256": "25eec6a0c64b59c51a303c3eda7b6594dddcd5a812f34d0f2c5881cfea32aaa5"
+    },
+    "finite_control.py": {
+      "bytes": 11199,
+      "lines": 217,
+      "sha256": "640a638a72815344d269f831420de1b4478f845ce7db7c0d6d4269e7b4c25261"
+    },
+    "independent_checks.py": {
+      "bytes": 7863,
+      "lines": 149,
+      "sha256": "ed80cc438bbd32cf2babc322ddebe1d7292e7285742347005b617e46e936426d"
+    },
+    "qualify.py": {
+      "bytes": 5179,
+      "lines": 88,
+      "sha256": "54be5808cf8853830530d336b3d857c87d51655b383288cf5b7d067feedc69fc"
+    },
+    "torch_bridge.py": {
+      "bytes": 5596,
+      "lines": 103,
+      "sha256": "b451ba46889b1a22f6aaad33437047d0160bde80539509c488edd4b28ba60c68"
+    }
+  },
+  "numpy_all_passed": true,
+  "numpy_entry": "python3 -m experiments.multimodal_output_portfolio.finite_ndu_hcsn_bridge_20261229.qualify --output-dir FRESH_DIRECTORY",
+  "numpy_outputs": [
+    "QUALIFICATION.json",
+    "FINITE_CONTROL.npz"
+  ],
+  "resource_budget": {
+    "cpu_threads": 1,
+    "gpu_required": false,
+    "memory_bytes": 2147483648,
+    "timeout_seconds": 120,
+    "training_steps": 0
+  },
+  "review_groups": [
+    [
+      "__init__.py",
+      "finite_control.py",
+      "THEORY_ZH.md"
+    ],
+    [
+      "independent_checks.py",
+      "qualify.py"
+    ],
+    [
+      "torch_bridge.py"
+    ]
+  ],
+  "schema": "hepta.finite-ndu-hcsn-source-freeze.v1",
+  "scope": "Finite eight-event HCSN service model. Full seven-dimensional Z. Fixed-policy concavity, exact finite-budget optimum, conservative continuous-share rounding bound. No natural media claim.",
+  "torch_entry": "python3 -m experiments.multimodal_output_portfolio.finite_ndu_hcsn_bridge_20261229.torch_bridge --upstream-dir PINNED_DIRECTORY --output-dir FRESH_DIRECTORY",
+  "torch_executed": false,
+  "torch_outputs": [
+    "TORCH_QUALIFICATION.json",
+    "TORCH_FLOW_CONTROL.npz"
+  ],
+  "upstream_commit": "1466940fc26191200410096cf40a2a9f9c02e963",
+  "upstream_sha256": {
+    "config.py": "82686f883b18754989cf09ed63f972168576a2bf2967073e4793eeb0f4da909e",
+    "model.py": "3e9df1af745713b8f974836a91a2ef3c7a95ead66229235cc796e9143de1b8e3"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "schema": "hepta.hcsn.frozen-readout-ce-newton.protocol.v1",
+  "date": "2026-12-22",
+  "timezone": "America/New_York",
+  "recording_scope": "Written before CE execution after sealing the observed ridge/RLS mismatch. Adaptive follow-up, not an original preregistered arm.",
+  "parent_results_sha256": "cdd5daf84b3c205f3550c26b26a9b348b73e1642181999328061521b36144c6f",
+  "decoder_sha256": "eb0861790386b8dbefec02b8ff29cf541b4dc5573646c5910997e806dac0d34d",
+  "parent_protocol_sha256": "d518346d6e335761bb87b5b7ba698856eaba731d202540745743b71e49bfc034",
+  "archive_sha256": "68004d36837b091dd4c0f6cf22163d8ba66438f7d8488cb4d6b1048f90b0725f",
+  "data": "Same256 INITIAL fit rows, ordered (37*i+17)%1000, eight features plus intercept, one-hot ten-class pinned labels. Original W0, not ridge solution. No transforms/tuning. Same1495 exposed dev rows decoded after fitting; final reporting only.",
+  "objective": "sum CE(ZW,y)+(lambda/2)||W-W0||_F^2; lambda=1; intercept regularized",
+  "gradient": "Z^T(P-Y)+(W-W0)",
+  "hessian": "sum zz^T tensor (diag(p)-p p^T)+I90; feature-major coordinates",
+  "optimizer": {
+    "max_iterations": 30,
+    "stationarity_relative": 1e-10,
+    "stationarity": "gradient_inf<=1e-10*(1+initial_gradient_inf)",
+    "armijo_c": 0.0001,
+    "shrink": 0.5,
+    "max_backtracks": 20,
+    "candidates": "alpha=1,1/2,...,2^-20: at most21 trials per direction",
+    "linear_solve": "SPD Cholesky then solves with L and L^T; no inverse",
+    "acceptance": "First F(W+alpha*d)<=F(W)+c*alpha*<g,d>",
+    "endpoint": "Stationarity or last accepted iterate at fixed limit; no dev selection",
+    "failure": "Retain failure, all trials and last finite accepted iterate; no fallback"
+  },
+  "checks": {
+    "baseline_logit_tolerance": 5e-12,
+    "body_frozen_bytes": 608,
+    "solve_scaled_tolerance": 1e-10,
+    "directional": "At W0 and endpoint on fit data; sin(1..90) normalized to L2=1, central steps1e-5 and5e-6",
+    "gradient_scaled_tolerance": 0.000001,
+    "hessian_vector_scaled_tolerance": 0.000001
+  },
+  "reporting": "Retain baseline/endpoint fit+dev CE,correct,accuracy,sumCE,prior penalty,objective; all accepted-state gradients and every line-search trial; actual head loss/gradient/Hessian/SPD solve counts and wall/CPU costs; validation/reporting separately counted.",
+  "timing_scope": "One local run. Exclude historical feature extraction, body work, IO, parsing, imports and writes. No speed victory claim or GD baseline.",
+  "scope": {
+    "trainable_head": 90,
+    "frozen_body": 76,
+    "body_forwards": 0,
+    "body_vjps": 0,
+    "development_updates": 0,
+    "hyperparameter_searches": 0,
+    "method": "Head derivative-based Newton; no body BP; not gradient-free",
+    "independent_test": false,
+    "general_bp_replacement": false
+  }
+}

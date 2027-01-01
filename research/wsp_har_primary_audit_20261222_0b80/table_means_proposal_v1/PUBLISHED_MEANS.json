@@ -1,0 +1,13 @@
+{
+  "source": "https://arxiv.org/html/2612.29121v1#S4.T2",
+  "scope": "Table II displayed means only; not raw runs, standard deviations or model outputs",
+  "assumption": "Three completed runs per dataset and model; overall means equally weight the four datasets",
+  "fields": ["wall_minutes", "input_M", "output_M", "total_M"],
+  "datasets": ["MHEALTH", "MotionSense", "UCI-HAR", "watchHAR"],
+  "rows": {
+    "Haiku": [["40.2", "26.24", "0.422", "26.66"], ["40.9", "25.62", "0.334", "25.95"], ["37.1", "24.33", "0.369", "24.70"], ["38.6", "19.72", "0.339", "20.05"]],
+    "Sonnet": [["59.6", "21.90", "0.396", "22.29"], ["54.3", "15.57", "0.296", "15.87"], ["87.3", "15.54", "0.421", "15.96"], ["53.5", "15.79", "0.331", "16.12"]],
+    "Opus": [["55.6", "15.74", "0.286", "16.03"], ["61.0", "19.58", "0.251", "19.83"], ["53.2", "17.47", "0.249", "17.72"], ["76.2", "18.71", "0.276", "18.99"]]
+  },
+  "overall": {"Haiku": ["39.2", "23.98", "0.366", "24.34"], "Sonnet": ["61.5", "17.35", "0.355", "17.70"], "Opus": ["61.5", "17.88", "0.266", "18.14"]}
+}

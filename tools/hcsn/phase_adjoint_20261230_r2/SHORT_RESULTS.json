@@ -1,0 +1,1196 @@
+{
+  "schema": "hepta.hcsn.phase-adjoint.v1",
+  "execution_id": "0288ece3-f609-4ae3-b82a-28459badb116",
+  "started_at_utc": "2026-12-31T04:41:21.940036+00:00",
+  "provider": "local audit CPU, isolated restored source bundle",
+  "suite": "short",
+  "cases": [
+    {
+      "name": "short_nondefault_chart",
+      "scope": "Nondefault fixed maturity/coupon, nonzero segment inputs and a hand-written target.",
+      "maturity": 0.9,
+      "coupon_ref": 7.1,
+      "segment_duration": 0.33,
+      "horizon": 1.32,
+      "rtol": 5e-11,
+      "atol": 5e-13,
+      "gains": [
+        5.9,
+        5.2
+      ],
+      "coupling": 0.05,
+      "eta": [
+        [
+          0.08024,
+          0.01992,
+          0.23075,
+          0.5992,
+          0.27040000000000003,
+          0.01006,
+          61.7
+        ],
+        [
+          0.07982,
+          0.02008,
+          0.22975,
+          0.6012,
+          0.2692,
+          0.01002,
+          61.64
+        ]
+      ],
+      "inputs": [
+        0.31,
+        -0.48,
+        0.62,
+        -0.17
+      ],
+      "initial": [
+        [
+          0.11,
+          -0.025
+        ],
+        [
+          -0.09,
+          0.035
+        ]
+      ],
+      "target": [
+        [
+          0.12,
+          0.015
+        ],
+        [
+          -0.08,
+          0.07
+        ],
+        [
+          0.04,
+          -0.02
+        ],
+        [
+          0.1,
+          0.03
+        ]
+      ],
+      "loss": 0.009314771482858475,
+      "states": [
+        [
+          0.06516291018454966,
+          -0.021344825542122824,
+          -0.12734055766450253,
+          0.030315524567193972
+        ],
+        [
+          0.1667113490944531,
+          -0.016892846379873504,
+          -0.07796225794901342,
+          0.026017988982135053
+        ],
+        [
+          0.06702643332819376,
+          -0.012557446469564373,
+          -0.14408093458869325,
+          0.021533253077248075
+        ],
+        [
+          0.10432537719988338,
+          -0.009366662664256049,
+          -0.12336688387462631,
+          0.016498486038524086
+        ]
+      ],
+      "gradient": [
+        [
+          -0.004561178026121506,
+          0.003276618070373104,
+          0.0006123872741539229,
+          -0.0015547377478951352,
+          -0.0007829460021319094,
+          0.0060430456504644535,
+          3.2205415616561126e-05
+        ],
+        [
+          -0.09764825640123878,
+          0.07307798297775099,
+          0.03468009580253599,
+          -0.030181245500448425,
+          -0.01616232227677287,
+          0.1263520258413931,
+          0.0006380857000347674
+        ]
+      ],
+      "input_gradient": [
+        0.006076099911087344,
+        0.004201784648356464,
+        0.004271272728890643,
+        0.0028638615569776442
+      ],
+      "initial_gradient": [
+        [
+          0.004990419096237045,
+          -0.0027020421744161885
+        ],
+        [
+          -0.061691241064880734,
+          0.05577049055213596
+        ]
+      ],
+      "variational_comparison": {
+        "parameters_scaled": {
+          "max_abs": 2.736526283353413e-16,
+          "relative_l2": 1.7122842851494356e-13
+        },
+        "inputs": {
+          "max_abs": 3.0791341698588326e-16,
+          "relative_l2": 4.477783494214218e-14
+        },
+        "initial": {
+          "max_abs": 4.85722573273506e-16,
+          "relative_l2": 6.886916938058273e-15
+        }
+      },
+      "state_max_abs_error": 0.0,
+      "parameter_finite_differences": [
+        {
+          "step": 0.0002,
+          "numeric_scaled": [
+            [
+              -2.736706902761732e-05,
+              1.3106470518262081e-05,
+              1.5309684279866953e-05,
+              -6.218950996533801e-05,
+              -3.1317841067864116e-05,
+              1.2086092296241524e-05,
+              6.441083322521884e-05
+            ],
+            [
+              -0.0005858895410796802,
+              0.00029231193232007874,
+              0.0008670023969419016,
+              -0.0012072498207582952,
+              -0.000646492889833962,
+              0.00025270405182038075,
+              0.0012761714013320713
+            ]
+          ],
+          "max_abs": 2.672247514413917e-12,
+          "relative_l2": 2.519551888177744e-09,
+          "per_layer": [
+            {
+              "max_abs": 2.4260188787885405e-12,
+              "relative_l2": 3.902030979920939e-08
+            },
+            {
+              "max_abs": 2.672247514413917e-12,
+              "relative_l2": 1.749188177770574e-09
+            }
+          ]
+        },
+        {
+          "step": 5e-05,
+          "numeric_scaled": [
+            [
+              -2.736706455203075e-05,
+              1.3106475262730788e-05,
+              1.5309682774994338e-05,
+              -6.218951423275776e-05,
+              -3.1317824323445764e-05,
+              1.2086078422790525e-05,
+              6.441084027253297e-05
+            ],
+            [
+              -0.0005858895238755601,
+              0.00029231194645373826,
+              0.0008670023888233958,
+              -0.001207249810675215,
+              -0.0006464928740609888,
+              0.0002527040827288163,
+              0.0012761714103699806
+            ]
+          ],
+          "max_abs": 3.1046030058833746e-11,
+          "relative_l2": 2.2669857696777162e-08,
+          "per_layer": [
+            {
+              "max_abs": 1.5761830615646996e-11,
+              "relative_l2": 2.2842813453471689e-07
+            },
+            {
+              "max_abs": 3.1046030058833746e-11,
+              "relative_l2": 2.0046645282302185e-08
+            }
+          ]
+        }
+      ],
+      "input_initial_finite_differences": [
+        {
+          "kind": "inputs",
+          "step": 0.0002,
+          "numeric": [
+            0.006076099902585161,
+            0.004201784639694048,
+            0.004271272724615596,
+            0.0028638615526439815
+          ],
+          "max_abs": 8.662416270399653e-12,
+          "relative_l2": 1.5085638284540703e-09
+        },
+        {
+          "kind": "inputs",
+          "step": 5e-05,
+          "numeric": [
+            0.0060760999105041735,
+            0.004201784641229278,
+            0.004271272716661889,
+            0.002863861552106217
+          ],
+          "max_abs": 1.2228753600018738e-11,
+          "relative_l2": 1.6642804741349098e-09
+        },
+        {
+          "kind": "initial",
+          "step": 0.0002,
+          "numeric": [
+            [
+              0.0049904189837642055,
+              -0.0027020421436516756
+            ],
+            [
+              -0.06169123919410203,
+              0.055770489736568264
+            ]
+          ],
+          "max_abs": 1.870778705559406e-09,
+          "relative_l2": 2.4522916542713405e-08
+        },
+        {
+          "kind": "initial",
+          "step": 5e-05,
+          "numeric": [
+            [
+              0.004990419097874316,
+              -0.002702042166558699
+            ],
+            [
+              -0.061691240942768344,
+              0.05577049049961674
+            ]
+          ],
+          "max_abs": 1.2211238964443538e-10,
+          "relative_l2": 1.597583834719906e-09
+        }
+      ],
+      "observation_jumps": [
+        {
+          "observation": 0,
+          "time": 0.33,
+          "lambda_right": [
+            0.003336517735290201,
+            -0.0013891200016725538,
+            -0.03888155644480606,
+            0.033689494637387185
+          ],
+          "jump": [
+            0.0,
+            0.0,
+            -0.030917569708062816,
+            0.0019144405708992466
+          ],
+          "lambda_left": [
+            0.003336517735290201,
+            -0.0013891200016725538,
+            -0.06979912615286887,
+            0.03560393520828643
+          ]
+        },
+        {
+          "observation": 1,
+          "time": 0.66,
+          "lambda_right": [
+            0.0018371006371851232,
+            -0.0005636924131681713,
+            -0.0427791642339343,
+            0.02665305050462843
+          ],
+          "jump": [
+            0.0,
+            0.0,
+            0.00025471775637332314,
+            -0.005497751377233119
+          ],
+          "lambda_left": [
+            0.0018371006371851232,
+            -0.0005636924131681713,
+            -0.04252444647756097,
+            0.021155299127395312
+          ]
+        },
+        {
+          "observation": 2,
+          "time": 0.99,
+          "lambda_right": [
+            0.0008125902441519338,
+            -0.00013402043183055216,
+            -0.02556597813732354,
+            0.007050747600198134
+          ],
+          "jump": [
+            0.0,
+            0.0,
+            -0.023010116823586658,
+            0.005191656634656009
+          ],
+          "lambda_left": [
+            0.0008125902441519338,
+            -0.00013402043183055216,
+            -0.0485760949609102,
+            0.012242404234854143
+          ]
+        },
+        {
+          "observation": 3,
+          "time": 1.32,
+          "lambda_right": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "jump": [
+            0.0,
+            0.0,
+            -0.02792086048432829,
+            -0.001687689245184489
+          ],
+          "lambda_left": [
+            0.0,
+            0.0,
+            -0.02792086048432829,
+            -0.001687689245184489
+          ]
+        }
+      ],
+      "lower_return_max_abs_error": null,
+      "guaranteed_lower_bounds": [
+        0.19486327620914606,
+        0.13592483336637182
+      ],
+      "minimum_sampled_log_distance": 0.2672485660906437,
+      "adjoint_metrics": {
+        "forward_setup_seconds": 0.012224789000015335,
+        "backward_setup_seconds": 0.014986759999999322,
+        "forward_seconds": 1.170769026999949,
+        "backward_seconds": 1.2951492330000178,
+        "total_seconds": 2.494037874000014,
+        "forward_nfev": 184,
+        "backward_nfev": 148,
+        "total_flow_evaluations": 332,
+        "forward_dense_evaluations_during_adjoint": 148,
+        "forward_integrated_state_dimension": 4,
+        "backward_integrated_state_dimension": 19,
+        "original_forward_variational_integrated_dimension": 100,
+        "forward_rows": [
+          {
+            "segment": 0,
+            "nfev": 46,
+            "accepted_steps": 3
+          },
+          {
+            "segment": 1,
+            "nfev": 46,
+            "accepted_steps": 3
+          },
+          {
+            "segment": 2,
+            "nfev": 46,
+            "accepted_steps": 3
+          },
+          {
+            "segment": 3,
+            "nfev": 46,
+            "accepted_steps": 3
+          }
+        ],
+        "backward_rows": [
+          {
+            "segment": 0,
+            "nfev": 37,
+            "accepted_steps": 3
+          },
+          {
+            "segment": 1,
+            "nfev": 37,
+            "accepted_steps": 3
+          },
+          {
+            "segment": 2,
+            "nfev": 37,
+            "accepted_steps": 3
+          },
+          {
+            "segment": 3,
+            "nfev": 37,
+            "accepted_steps": 3
+          }
+        ],
+        "dense_storage": {
+          "numpy_backing_array_count": 28,
+          "numpy_backing_array_bytes": 3200,
+          "scope": "Retained dense interpolation objects only; excludes Python overhead, solver work arrays and process peak memory."
+        },
+        "retained_endpoint_state_bytes": 128
+      },
+      "forward_variational_metrics": {
+        "nfev": 148,
+        "timed_seconds": 0.5213734100000238,
+        "integrated_state_dimension": 100,
+        "returned_seven_chart_sensitivity_bytes": 2816
+      },
+      "checks": {
+        "all_gradient_blocks_match_variational": true,
+        "same_observed_forward_trajectory": true,
+        "all_14_parameter_fd_two_steps": true,
+        "input_initial_fd_two_steps": true,
+        "observation_jumps_applied": true,
+        "terminal_right_adjoint_zero": true,
+        "continuation_chart_admitted": true,
+        "forward_dense_storage_recorded": true
+      }
+    }
+  ],
+  "controls": {
+    "jump_controls": [
+      {
+        "name": "terminal_only",
+        "observation": 3,
+        "comparison": {
+          "parameters_scaled": {
+            "max_abs": 1.9312351197398048e-17,
+            "relative_l2": 2.698511722697271e-13
+          },
+          "inputs": {
+            "max_abs": 2.076247160309741e-17,
+            "relative_l2": 4.1616183360400845e-14
+          },
+          "initial": {
+            "max_abs": 3.5561831257524545e-17,
+            "relative_l2": 8.492880197548e-15
+          }
+        },
+        "jump": [
+          0.0,
+          0.0,
+          0.0037500000000000016,
+          -0.0024999999999999996
+        ],
+        "expected_jump": [
+          0.0,
+          0.0,
+          0.00375,
+          -0.0025
+        ],
+        "future_input_max_abs": 0.0,
+        "preceding_input_norm": 0.0005743527773309112
+      },
+      {
+        "name": "internal_only",
+        "observation": 1,
+        "comparison": {
+          "parameters_scaled": {
+            "max_abs": 1.2072337080741916e-17,
+            "relative_l2": 5.838373741635334e-13
+          },
+          "inputs": {
+            "max_abs": 2.4882439858542327e-17,
+            "relative_l2": 5.250057592398863e-14
+          },
+          "initial": {
+            "max_abs": 1.734723475976807e-17,
+            "relative_l2": 4.43637735064157e-15
+          }
+        },
+        "jump": [
+          0.0,
+          0.0,
+          0.00375,
+          -0.0024999999999999996
+        ],
+        "expected_jump": [
+          0.0,
+          0.0,
+          0.00375,
+          -0.0025
+        ],
+        "future_input_max_abs": 0.0,
+        "preceding_input_norm": 0.0005022563261866395
+      }
+    ],
+    "detached_lower_gradient": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "detached_lower_initial_gradient": [
+      0.0,
+      0.0
+    ],
+    "detached_finite_differences": [
+      {
+        "step": 0.0002,
+        "numeric_lower_layer_direction": 0.0
+      },
+      {
+        "step": 5e-05,
+        "numeric_lower_layer_direction": 0.0
+      }
+    ],
+    "checks": {
+      "isolated_terminal_and_internal_jump": true,
+      "internal_observation_has_no_future_input_gradient": true,
+      "observation_controls_are_nontrivial": true,
+      "coupled_lower_layer_gradient_nonzero": true,
+      "detached_lower_parameters_and_initial_zero": true,
+      "detached_gradients_match_variational": true,
+      "detached_lower_direction_fd_zero": true
+    }
+  },
+  "source_sha256": {
+    "tools/hcsn/phase_adjoint_20261230_r2/model.py": "08296a4342476e164d4ae2c1dc8d513161fca0150c403cb986721779f99cd8ca",
+    "tools/hcsn/phase_adjoint_20261230_r2/cases.py": "ac95be1fd5bec9f7569af0852f57624d3d5b9e44742c05795f64ab2893de7683",
+    "tools/hcsn/phase_adjoint_20261230_r2/qualify.py": "f96d3a319d858b74e456e370e839346c9ebc3bd05e91fb66542f6b0861728bbf",
+    "tools/hcsn/phase_network_20261230/feature_chart.py": "045465e951a6630b30b488ac4b47b871445e2bb2caebf95d5daff814bc9c710e",
+    "tools/hcsn/phase_network_20261230/model.py": "942d2365f16b9e818a661e46145481821ae840d2f258c82532239353abfab711",
+    "tools/hcsn/feature_gauge_20261230/gauge.py": "d17a6e4ae20c6322c7ca06a5df54145074c0aeb6ee1ed9368cfded6002463e8d",
+    "tools/hcsn/parameter_gauge_20261230/gauge.py": "8a0a4eb883512be0ac2c8809c186a1bd2b9d69bf8828cc99de55f51dfa0f76bb",
+    "tools/hcsn/parameter_flow_20261230/model.py": "dad471364eb3a943b049916d43cc630b2933b9cc2f72ff62cb12c20244dd10f4",
+    "tools/hcsn/calibrated_operator_r11_20261031/numerics/kernel.py": "1a7fb9480bca8fd127241b2488834bc682626f817469f8a69e07097f74adf4b6",
+    "tools/hcsn/phase_network_20261230/PERIODIC_TRAINING.json": "393f61fd500e3213c4aadc4615cbaaa2c5e74157e16661bbe28cd91f3df9b93a"
+  },
+  "model_calls": [
+    {
+      "case": "short_nondefault_chart",
+      "method": "adjoint",
+      "seconds": 2.494256684999982,
+      "nfev": 332
+    },
+    {
+      "case": "short_nondefault_chart",
+      "method": "variational",
+      "seconds": 0.5213734100000238,
+      "nfev": 148
+    },
+    {
+      "case": "short_nondefault_chart",
+      "method": "forward",
+      "seconds": 0.6223850399999833,
+      "nfev": 148
+    },
+    {
+      "case": "short_nondefault_chart",
+      "method": "forward",
+      "seconds": 0.49302457200002436,
+      "nfev": 148
+    },
+    {
+      "case": "short_nondefault_chart",
+      "method": "forward",
+      "seconds": 0.7220447779999972,
+      "nfev": 148
+    },
+    {
+      "case": "short_nondefault_chart",
+      "method": "forward",
+      "seconds": 0.4251411679999819,
+      "nfev": 148
+    },
+    {
+      "case": "short_nondefault_chart",
+      "method": "forward",
+      "seconds": 0.7901255330000367,
+      "nfev": 148
+    },
+    {
+      "case": "short_nondefault_chart",
+      "method": "forward",
+      "seconds": 1.418501913,
+      "nfev": 148
+    },
+    {
+      "case": "short_nondefault_chart",
+      "method": "forward",
+      "seconds": 0.4042351789999543,
+      "nfev": 148
+    },
+    {
+      "case": "short_nondefault_chart",
+      "method": "forward",
+      "seconds": 0.8561940810000124,
+      "nfev": 148
+    },
+    {
+      "case": "short_nondefault_chart",
+      "method": "forward",
+      "seconds": 0.9609572769999772,
+      "nfev": 148
+    },
+    {
+      "case": "short_nondefault_chart",
+      "method": "forward",
+      "seconds": 0.4629839309999966,
+      "nfev": 148
+    },
+    {
+      "case": "short_nondefault_chart",
+      "method": "forward",
+      "seconds": 0.8615942459999815,
+      "nfev": 148
+    },
+    {
+      "case": "short_nondefault_chart",
+      "method": "forward",
+      "seconds": 1.0244376420000094,
+      "nfev": 148
+    },
+    {
+      "case": "short_nondefault_chart",
+      "method": "forward",
+      "seconds": 1.2604710989999717,
+      "nfev": 148
+    },
+    {
+      "case": "short_nondefault_chart",
+      "method": "forward",
+      "seconds": 1.0810061909999717,
+      "nfev": 148
+    },
+    {
+      "case": "short_nondefault_chart",
+      "method": "forward",
+      "seconds": 0.8315788730000122,
+      "nfev": 148
+    },
+    {
+      "case": "short_nondefault_chart",
+      "method": "forward",
+      "seconds": 0.5906752129999973,
+      "nfev": 148
+    },
+    {
+      "case": "short_nondefault_chart",
+      "method": "forward",
+      "seconds": 0.6261566780000294,
+      "nfev": 148
+    },
+    {
+      "case": "short_nondefault_chart",
+      "method": "forward",
+      "seconds": 0.8778269300000261,
+      "nfev": 148
+    },
+    {
+      "case": "short_nondefault_chart",
+      "method": "forward",
+      "seconds": 0.3553549060000023,
+      "nfev": 148
+    },
+    {
+      "case": "short_nondefault_chart",
+      "method": "forward",
+      "seconds": 2.701568762000022,
+      "nfev": 148
+    },
+    {
+      "case": "short_nondefault_chart",
+      "method": "forward",
+      "seconds": 1.0952890780000075,
+      "nfev": 148
+    },
+    {
+      "case": "short_nondefault_chart",
+      "method": "forward",
+      "seconds": 0.36606790300004377,
+      "nfev": 148
+    },
+    {
+      "case": "short_nondefault_chart",
+      "method": "forward",
+      "seconds": 0.6127820109999789,
+      "nfev": 148
+    },
+    {
+      "case": "short_nondefault_chart",
+      "method": "forward",
+      "seconds": 0.5754550350000045,
+      "nfev": 148
+    },
+    {
+      "case": "short_nondefault_chart",
+      "method": "forward",
+      "seconds": 1.0804724619999888,
+      "nfev": 148
+    },
+    {
+      "case": "short_nondefault_chart",
+      "method": "forward",
+      "seconds": 0.9054441670000415,
+      "nfev": 148
+    },
+    {
+      "case": "short_nondefault_chart",
+      "method": "forward",
+      "seconds": 0.6547813139999903,
+      "nfev": 148
+    },
+    {
+      "case": "short_nondefault_chart",
+      "method": "forward",
+      "seconds": 0.4756794979999768,
+      "nfev": 148
+    },
+    {
+      "case": "short_nondefault_chart",
+      "method": "forward",
+      "seconds": 0.33150708499999837,
+      "nfev": 148
+    },
+    {
+      "case": "short_nondefault_chart",
+      "method": "forward",
+      "seconds": 1.0387471209999717,
+      "nfev": 148
+    },
+    {
+      "case": "short_nondefault_chart",
+      "method": "forward",
+      "seconds": 0.8739504849999662,
+      "nfev": 148
+    },
+    {
+      "case": "short_nondefault_chart",
+      "method": "forward",
+      "seconds": 1.180300659000011,
+      "nfev": 148
+    },
+    {
+      "case": "short_nondefault_chart",
+      "method": "forward",
+      "seconds": 1.0905621930000393,
+      "nfev": 148
+    },
+    {
+      "case": "short_nondefault_chart",
+      "method": "forward",
+      "seconds": 0.8202878799999667,
+      "nfev": 148
+    },
+    {
+      "case": "short_nondefault_chart",
+      "method": "forward",
+      "seconds": 1.118006252999976,
+      "nfev": 148
+    },
+    {
+      "case": "short_nondefault_chart",
+      "method": "forward",
+      "seconds": 1.2932800480000424,
+      "nfev": 148
+    },
+    {
+      "case": "short_nondefault_chart",
+      "method": "forward",
+      "seconds": 1.351489963000006,
+      "nfev": 148
+    },
+    {
+      "case": "short_nondefault_chart",
+      "method": "forward",
+      "seconds": 0.4887530359999914,
+      "nfev": 148
+    },
+    {
+      "case": "short_nondefault_chart",
+      "method": "forward",
+      "seconds": 0.4917655410000066,
+      "nfev": 148
+    },
+    {
+      "case": "short_nondefault_chart",
+      "method": "forward",
+      "seconds": 0.495649176000029,
+      "nfev": 148
+    },
+    {
+      "case": "short_nondefault_chart",
+      "method": "forward",
+      "seconds": 0.4844784300000242,
+      "nfev": 148
+    },
+    {
+      "case": "short_nondefault_chart",
+      "method": "forward",
+      "seconds": 0.6549817079999798,
+      "nfev": 148
+    },
+    {
+      "case": "short_nondefault_chart",
+      "method": "forward",
+      "seconds": 0.6609431910000012,
+      "nfev": 148
+    },
+    {
+      "case": "short_nondefault_chart",
+      "method": "forward",
+      "seconds": 0.49433374699998467,
+      "nfev": 148
+    },
+    {
+      "case": "short_nondefault_chart",
+      "method": "forward",
+      "seconds": 0.6673396309999475,
+      "nfev": 148
+    },
+    {
+      "case": "short_nondefault_chart",
+      "method": "forward",
+      "seconds": 0.44831646199997977,
+      "nfev": 148
+    },
+    {
+      "case": "short_nondefault_chart",
+      "method": "forward",
+      "seconds": 0.42029026199998043,
+      "nfev": 148
+    },
+    {
+      "case": "short_nondefault_chart",
+      "method": "forward",
+      "seconds": 0.47008476799999244,
+      "nfev": 148
+    },
+    {
+      "case": "short_nondefault_chart",
+      "method": "forward",
+      "seconds": 0.3623503640000081,
+      "nfev": 148
+    },
+    {
+      "case": "short_nondefault_chart",
+      "method": "forward",
+      "seconds": 0.8193924530000345,
+      "nfev": 148
+    },
+    {
+      "case": "short_nondefault_chart",
+      "method": "forward",
+      "seconds": 0.4443166699999779,
+      "nfev": 148
+    },
+    {
+      "case": "short_nondefault_chart",
+      "method": "forward",
+      "seconds": 0.4440454840000143,
+      "nfev": 148
+    },
+    {
+      "case": "short_nondefault_chart",
+      "method": "forward",
+      "seconds": 0.32859710799999675,
+      "nfev": 148
+    },
+    {
+      "case": "short_nondefault_chart",
+      "method": "forward",
+      "seconds": 0.6180873659999975,
+      "nfev": 148
+    },
+    {
+      "case": "short_nondefault_chart",
+      "method": "forward",
+      "seconds": 0.537332570999979,
+      "nfev": 148
+    },
+    {
+      "case": "short_nondefault_chart",
+      "method": "forward",
+      "seconds": 0.6117936619999682,
+      "nfev": 148
+    },
+    {
+      "case": "short_nondefault_chart",
+      "method": "forward",
+      "seconds": 0.3721918749999986,
+      "nfev": 148
+    },
+    {
+      "case": "short_nondefault_chart",
+      "method": "forward",
+      "seconds": 0.6931916860000342,
+      "nfev": 148
+    },
+    {
+      "case": "short_nondefault_chart",
+      "method": "forward",
+      "seconds": 0.4970357500000091,
+      "nfev": 148
+    },
+    {
+      "case": "short_nondefault_chart",
+      "method": "forward",
+      "seconds": 0.5821951539999759,
+      "nfev": 148
+    },
+    {
+      "case": "short_nondefault_chart",
+      "method": "forward",
+      "seconds": 0.9046826100000089,
+      "nfev": 148
+    },
+    {
+      "case": "short_nondefault_chart",
+      "method": "forward",
+      "seconds": 0.5535411899999758,
+      "nfev": 148
+    },
+    {
+      "case": "short_nondefault_chart",
+      "method": "forward",
+      "seconds": 0.4865189080000505,
+      "nfev": 148
+    },
+    {
+      "case": "short_nondefault_chart",
+      "method": "forward",
+      "seconds": 0.6467768979999846,
+      "nfev": 148
+    },
+    {
+      "case": "short_nondefault_chart",
+      "method": "forward",
+      "seconds": 0.914610625000023,
+      "nfev": 148
+    },
+    {
+      "case": "short_nondefault_chart",
+      "method": "forward",
+      "seconds": 0.5224285910000503,
+      "nfev": 148
+    },
+    {
+      "case": "short_nondefault_chart",
+      "method": "forward",
+      "seconds": 1.1933302509999635,
+      "nfev": 148
+    },
+    {
+      "case": "short_nondefault_chart",
+      "method": "forward",
+      "seconds": 1.0256888380000078,
+      "nfev": 148
+    },
+    {
+      "case": "short_nondefault_chart",
+      "method": "forward",
+      "seconds": 0.7050241590000041,
+      "nfev": 148
+    },
+    {
+      "case": "short_nondefault_chart",
+      "method": "forward",
+      "seconds": 0.9248316719999821,
+      "nfev": 148
+    },
+    {
+      "case": "short_nondefault_chart",
+      "method": "forward",
+      "seconds": 0.4804606210000202,
+      "nfev": 148
+    },
+    {
+      "case": "short_nondefault_chart",
+      "method": "forward",
+      "seconds": 1.0337419649999902,
+      "nfev": 148
+    },
+    {
+      "case": "short_nondefault_chart",
+      "method": "forward",
+      "seconds": 0.7839118340000368,
+      "nfev": 148
+    },
+    {
+      "case": "short_nondefault_chart",
+      "method": "forward",
+      "seconds": 0.648528305999946,
+      "nfev": 148
+    },
+    {
+      "case": "short_nondefault_chart",
+      "method": "forward",
+      "seconds": 1.022687474999998,
+      "nfev": 148
+    },
+    {
+      "case": "short_nondefault_chart",
+      "method": "forward",
+      "seconds": 1.0627665050000132,
+      "nfev": 148
+    },
+    {
+      "case": "short_nondefault_chart",
+      "method": "forward",
+      "seconds": 1.3856046120000087,
+      "nfev": 148
+    },
+    {
+      "case": "short_nondefault_chart",
+      "method": "forward",
+      "seconds": 1.024048375999996,
+      "nfev": 148
+    },
+    {
+      "case": "short_nondefault_chart",
+      "method": "forward",
+      "seconds": 1.4761478390000207,
+      "nfev": 148
+    },
+    {
+      "case": "short_nondefault_chart",
+      "method": "forward",
+      "seconds": 0.346025453999971,
+      "nfev": 148
+    },
+    {
+      "case": "short_nondefault_chart",
+      "method": "forward",
+      "seconds": 0.4935072989999867,
+      "nfev": 148
+    },
+    {
+      "case": "short_nondefault_chart",
+      "method": "forward",
+      "seconds": 0.44332838799999763,
+      "nfev": 148
+    },
+    {
+      "case": "short_nondefault_chart",
+      "method": "forward",
+      "seconds": 0.48347623000000794,
+      "nfev": 148
+    },
+    {
+      "case": "short_nondefault_chart",
+      "method": "forward",
+      "seconds": 0.6887298400000077,
+      "nfev": 148
+    },
+    {
+      "case": "short_nondefault_chart",
+      "method": "forward",
+      "seconds": 0.48311543300002313,
+      "nfev": 148
+    },
+    {
+      "case": "short_nondefault_chart",
+      "method": "forward",
+      "seconds": 0.5200098710000134,
+      "nfev": 148
+    },
+    {
+      "case": "short_nondefault_chart",
+      "method": "forward",
+      "seconds": 0.78154834999998,
+      "nfev": 148
+    },
+    {
+      "case": "short_nondefault_chart",
+      "method": "forward",
+      "seconds": 0.4183699839999804,
+      "nfev": 148
+    },
+    {
+      "case": "short_nondefault_chart",
+      "method": "adjoint",
+      "seconds": 1.9918206169999735,
+      "nfev": 332
+    },
+    {
+      "case": "short_nondefault_chart",
+      "method": "variational",
+      "seconds": 0.9761067910000065,
+      "nfev": 148
+    },
+    {
+      "case": "short_nondefault_chart",
+      "method": "adjoint",
+      "seconds": 0.9572030859999927,
+      "nfev": 332
+    },
+    {
+      "case": "short_nondefault_chart",
+      "method": "variational",
+      "seconds": 0.3709349879999877,
+      "nfev": 148
+    },
+    {
+      "case": "short_nondefault_chart",
+      "method": "adjoint",
+      "seconds": 1.0225961720000214,
+      "nfev": 332
+    },
+    {
+      "case": "short_nondefault_chart",
+      "method": "variational",
+      "seconds": 0.38825809899998376,
+      "nfev": 148
+    },
+    {
+      "case": "short_nondefault_chart",
+      "method": "forward",
+      "seconds": 0.33606356299998197,
+      "nfev": 148
+    },
+    {
+      "case": "short_nondefault_chart",
+      "method": "forward",
+      "seconds": 0.3284121420000474,
+      "nfev": 148
+    },
+    {
+      "case": "short_nondefault_chart",
+      "method": "forward",
+      "seconds": 0.3064600920000089,
+      "nfev": 148
+    },
+    {
+      "case": "short_nondefault_chart",
+      "method": "forward",
+      "seconds": 0.9951517130000411,
+      "nfev": 148
+    }
+  ],
+  "runtime_seconds": 76.56872036699997,
+  "budget": {
+    "maximum_model_calls": 260,
+    "maximum_seconds_checked_before_call": 900.0
+  },
+  "performance_scope": "One sequential execution per comparison, not a statistical benchmark; dense trajectory storage grows with accepted forward steps.",
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "openblas_threads": "1",
+    "omp_threads": "1"
+  },
+  "checks": {
+    "all_case_checks": true,
+    "all_jump_and_coupling_checks": true,
+    "source_bytes_unchanged": true,
+    "declared_call_budget": true
+  },
+  "acceptance": true
+}

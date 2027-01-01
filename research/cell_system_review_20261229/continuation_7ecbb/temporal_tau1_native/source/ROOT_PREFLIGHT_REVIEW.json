@@ -1,0 +1,51 @@
+{
+  "schema": "hepta.temporal-feedback.root-preflight.v1",
+  "status": "frozen_driver_protocol_and_independent_checker_reviewed",
+  "files": [
+    {
+      "path": "temporal_feedback_tau1.rs",
+      "bytes": 12176,
+      "sha256": "c05b94183a0f6ed4e75a17d3a985babd906eb0f4d2be69474c790623e686db25"
+    },
+    {
+      "path": "PROTOCOL.md",
+      "bytes": 8809,
+      "sha256": "b8a95b5ad2eca6f76f6b54e0696dc574ec528ec747ef7ea2444415bcf0df59f5"
+    },
+    {
+      "path": "check_tau1.py",
+      "bytes": 22994,
+      "sha256": "3c471a43c10ed1da0f3053aa7557d7f850b5903954abb7e7507e43637599734f"
+    },
+    {
+      "path": "CHECKER_FREEZE.json",
+      "bytes": 1327,
+      "sha256": "850baf92959ea40a2e900296fe713f47eabf74dc4cf36572443e36ba6384e4ff"
+    }
+  ],
+  "build_baseline": "f8d3c710c68914cb44f01f45e4232b5bcf2cc19b",
+  "original_kernel_sha256": "e1a1f48364d34bff7d273d05292ec8b96446bf51eeaa35510ab0a80d33c84c61",
+  "genesis_extended_kernel_sha256": "bcda14a4b94051fb72caca2a7abc20e0bc9af5704b82e5ffbd7db385b5a284de",
+  "kernel_difference": "Private exact-genesis codec hook and constructor documentation only; this experiment builds the original f8d public step implementation.",
+  "reviewed_constraints": [
+    "full signed i128 states remain decimal strings",
+    "actual own dt and coupled paired clocks",
+    "synchronous updates read only pre-event history",
+    "every complete sliding B window and full D+1 initial history",
+    "direct Python integer numerator independent from overflow-safe Rust decomposition",
+    "independent actual config/input/checkpoint codec reconstruction",
+    "strict 32+1 files, ordering, identities, row counts and exclusive result creation",
+    "negative fixed-coefficient row is a separate reachable control",
+    "main acceptance S=4F+4 unchanged by later sharper derivations"
+  ],
+  "expected_workload": {
+    "scenarios_main": 32,
+    "negative_controls": 1,
+    "rows": 13480,
+    "actual_public_kernel_calls": 107996
+  },
+  "scientific_driver_runs_at_review": 0,
+  "checker_trace_runs_at_review": 0,
+  "remaining_execution_gate": "Review final post-fix/fmt example bytes and exact built executable identity before launching scientific emission.",
+  "scope": "Numerical and functional kernel evidence; not a Cell-family, training, owner migration, Agentd or RSI result."
+}

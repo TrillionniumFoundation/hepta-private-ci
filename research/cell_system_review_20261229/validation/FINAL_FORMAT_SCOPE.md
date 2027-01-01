@@ -1,0 +1,10 @@
+# 最终格式化的范围与失败保留
+
+原 `GOVERNANCE_PROOF_FORMAT_OBSERVATION.json` 记录暂存时的源码身份及格式化前后6663份Rust源文件不变。仓库 `just fmt` 实际调用 `scripts/format.py`，同时会格式化指定目录下的Python文件，因此原记录中的暂存Python身份不能当作格式化后的身份。
+
+该次格式化改变了GOV02新helper和test的排版。根任务已完整比较差异并验证两者Python AST不变；新的身份分别为 `05007532bf7cd9dbb2edf5424a85239287d013622bd300dac01dcfbefbf1726e` 和 `d198fe2238611450c4160880b781a7c4f27df4d691d6153242f89aea9fb140c4`。后续复用旧身份的暂存操作被校验拦截，尚未运行formatter即exit1；原错误保留于 [FINAL_FORMAT_STAGING_FAILURE.json](FINAL_FORMAT_STAGING_FAILURE.json)。没有放宽校验或覆盖为旧排版。
+
+随后使用准确的已格式化源码执行job `1a2c181ac1d-49c7-14f47`，`just fmt` exit0、耗时0.600653544秒；10项暂存源码的格式化后身份均等于格式化前身份，6663份Rust文件集合及字节亦不变。完整原始回执见 [CONDITIONAL_COMPARE_FORMAT_OBSERVATION.json](CONDITIONAL_COMPARE_FORMAT_OBSERVATION.json)，SHA256 `5910f7e6249a0a86769407f4ea8c356bf802303b743121fb42bf457e5b527a39`。
+
+`research/`中的比较runner与证明checker不属于该formatter的Python选择目录；记录它们的前后身份只证明保留源码没有被此命令改变，不意味着它们获得了额外格式化或科学资格。此阶段没有重跑Rust测试。GOV02的最终Python验证使用上述已格式化的三个准确源码，其单独报告保留完整CI中的历史失败。
+

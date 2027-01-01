@@ -1,0 +1,47 @@
+{
+  "schema": "hepta-tanh-belief-conditional-independent-review-v1",
+  "status": "PASS_WITH_EXPLICIT_CONDITIONS",
+  "primary_sources": [
+    {
+      "url": "https://doi.org/10.1016/S0893-6080(05)80037-1",
+      "review_scope": "publisher abstract"
+    },
+    {
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2023/file/fb64a43508e0cfe53ee6179ff31ea900-Paper-Conference.pdf",
+      "review_scope": "Appendix A Lemmas A.1 and A.2",
+      "web_ref": "turn151092634view2"
+    },
+    {
+      "url": "https://arxiv.org/html/2611.30553v1",
+      "review_scope": "Definition 1.2, Lemma2.4, Cor2.6, Lemma4.2",
+      "web_refs": [
+        "turn872289140view0",
+        "turn872289140view1"
+      ]
+    }
+  ],
+  "assumptions": [
+    "Fixed input coordinates and same shallow tanh architecture",
+    "At most 48 hidden units",
+    "Original scalar Belief subnetwork irreducible",
+    "Exact real logit equality on a nonempty open set"
+  ],
+  "conclusions": [
+    "Candidate width 48 with only signed permutation equivalence",
+    "Zero charge column remains zero",
+    "4177-dimensional Belief realization differential is injective; full4324-dimensional Belief map has147 free head directions"
+  ],
+  "exclusions": [
+    "No finite-reachable-domain implication",
+    "No F64/clip/saturation implication",
+    "No numerical singular value certificate",
+    "No new E6 parameter qualification"
+  ],
+  "execution": {
+    "checkpoint_reads": 0,
+    "Actor_calls": 0,
+    "worlds": 0,
+    "fits": 0,
+    "qualification_reruns": 0
+  }
+}

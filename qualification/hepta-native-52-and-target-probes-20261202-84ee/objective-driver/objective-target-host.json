@@ -1,0 +1,47 @@
+{
+  "buildProfile": "release",
+  "host": {
+    "cargo": "cargo 1.96.0 (30a34c682 2026-05-25)",
+    "hostname": "qian-qi",
+    "machine": "x86_64",
+    "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "rustc": "rustc 1.96.0 (ac68faa20 2026-05-25)"
+  },
+  "hostProfileId": "desktop-linux-x86_64-84ee-20261202",
+  "interpretation": {
+    "activationGranted": false,
+    "ciRunnerIsNotProductionEvidence": true,
+    "ordinaryAndConflictAreSeparate": true,
+    "releaseGranted": false
+  },
+  "measurements": [
+    {
+      "harnessWallNanoseconds": 51113976885,
+      "latencyNanoseconds": {
+        "p50": 172952,
+        "p95": 225528,
+        "p99": 249355
+      },
+      "path": "ordinary_authenticated_admission_compile",
+      "samples": 1000,
+      "schema": "hepta.objective-target-measurement.v1"
+    },
+    {
+      "constraintAtoms": 256,
+      "harnessWallNanoseconds": 1512120908,
+      "latencyNanoseconds": {
+        "p50": 150909,
+        "p95": 178312,
+        "p99": 195041
+      },
+      "oracleCallsPerSample": 257,
+      "path": "maximum_conflict_extraction",
+      "samples": 64,
+      "schema": "hepta.objective-target-measurement.v1"
+    }
+  ],
+  "schema": "hepta.objective-target-host-evidence.v1",
+  "sourceCommit": "72e7ede2881d4e9f69e981bd0ee661915acd0d0b",
+  "sourceTree": "3e0640ca00601eb55b1386b1df4067045b6a04a9"
+}

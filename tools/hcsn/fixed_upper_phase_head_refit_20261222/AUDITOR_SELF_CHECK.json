@@ -1,0 +1,43 @@
+{
+  "audit": {
+    "checks": 27,
+    "errors": [],
+    "maximum_scaled_error": {
+      "newton": {
+        "absolute": 0.0,
+        "check": "newton/state_0/chain",
+        "value": 0.0
+      },
+      "selfcheck": {
+        "absolute": 4.163336342344337e-16,
+        "check": "selfcheck/gradient",
+        "value": 4.163336342344335e-16
+      }
+    },
+    "passed": true,
+    "sections": {
+      "stationary_trace": {
+        "detail": {
+          "accepted_steps": 0,
+          "armijo_roundoff_ambiguous": [],
+          "endpoint_available": true,
+          "gradient_inf": 4.163336342344337e-16,
+          "maximum_solve_residual": 0,
+          "states": 1,
+          "status": "stationary",
+          "threshold": 1.0000000000000004e-10
+        },
+        "passed": true
+      }
+    }
+  },
+  "schema": "hepta.hcsn.fixed-H.phase-head-refit-auditor-self-check.v1",
+  "source_sha256": "576de4a98522a9d7a05fc9879be244ddc705b5d64f082503a5a6889bbef6a8e5",
+  "work": {
+    "neural_forward": 0,
+    "neural_reverse": 0,
+    "optimizer_calls": 0,
+    "original_artifact_reads": 0,
+    "real_data_reads": 0
+  }
+}

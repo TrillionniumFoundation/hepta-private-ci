@@ -1,0 +1,14 @@
+{
+  "request": {
+    "cmd": "timeout --signal=KILL 15s python -B ndu_stop_envelope_audit_v1/run_once.py",
+    "yield_time_ms": 10000,
+    "max_output_tokens": 3000
+  },
+  "result": {
+    "chunk_id": "b8c4d0",
+    "wall_time_seconds": 0.170655907,
+    "exit_code": 1,
+    "original_token_count": 108,
+    "output": "Traceback (most recent call last):\n  File \"/workspace/scratch/0b80cd98f64f/ndu_stop_envelope_audit_v1/run_once.py\", line 154, in <module>\n    main()\n  File \"/workspace/scratch/0b80cd98f64f/ndu_stop_envelope_audit_v1/run_once.py\", line 93, in main\n    assert bounds['number_of_loss_envelopes'] == 24 and len(bounds['records']) == 24\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+  }
+}

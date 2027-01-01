@@ -1,0 +1,364 @@
+{
+  "schema": "hepta.controlled-drift-ledger.independent-source-review.v1",
+  "status": "PASS_SOURCE_MATH_WITH_SCOPE",
+  "reviewer": "natural_inputs_decoder",
+  "author": "general_ndu_solver",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "logical_review_root": "natural_source_reviews/controlled_drift_ledger_source_v1",
+  "source_origin": {
+    "packet_blob": "41ee3a894030577b5334eb61a0dce45f18fb4d2d",
+    "bytes": 207111,
+    "sha256": "f44d69933a52866f454dcc7804fdc37110e417fa66df53cea65174ee1e87b893",
+    "map_blob": "37a96a394995070809dc6604835d592bce7c4d47",
+    "map_bytes": 6756,
+    "map_sha256": "da26837145e97f997bd2c785305c0f0ccf04eae3a6325210368a0228e484e421"
+  },
+  "source_freeze": {
+    "path": "SOURCE_FREEZE_V1.json",
+    "bytes": 5186,
+    "sha256": "6f50987dab9f754eae9a131b68be80a1e97d8c25c67d300b3e607c6d7a0b4103",
+    "lines": 162
+  },
+  "decision": {
+    "required_changes": [],
+    "confirmed_blockers": 0,
+    "manual_checks": 36,
+    "manual_passed": 36,
+    "metadata_checks": 174,
+    "metadata_passed": 174,
+    "source_passed": true,
+    "compiled": null,
+    "qualification_passed": null,
+    "execution_authorized": false
+  },
+  "read_scope": {
+    "complete_new_texts": [
+      "source/research_drift_ledger.rs",
+      "source/research_drift_ledger_tests.rs",
+      "METHOD_AND_BOUNDS_V1_ZH.md",
+      "API_AND_INTEGRATION_V1_ZH.md",
+      "MANUAL_ANCHORS_V1_ZH.md",
+      "QUALIFICATION_PROTOCOL_V1_ZH.md",
+      "QUALIFICATION_PLAN_V1.json",
+      "DEPENDENCY_CLOSURE_V1.json",
+      "LIBRARY_EXPORTS_V1.rs.fragment",
+      "AUTHOR_SCOPE_V1.json",
+      "BASIS_IDENTITIES_V1.json",
+      "SOURCE_CANDIDATE_V1.json"
+    ],
+    "metadata_controls": [
+      "SOURCE_FREEZE_V1.json",
+      "SOURCE_LOCATIONS_V1.json",
+      "AUTHOR_METADATA_READBACK_V1.json"
+    ],
+    "full_current_interface_reads": [
+      "basis/runtime/research_count_confidence.rs",
+      "basis/runtime/research_time_uniform_confidence.rs"
+    ],
+    "prior_accepted_math_and_history": "Inherited source/theory/review bytes were bound unchanged. Prior mathematical reviews are reused, not counted as a fresh full independent re-review.",
+    "authorship_disclosure": "Reviewer authored the original time-uniform dependency. This peer independently reviews General's new ledger and its actual calls, and uses existing ROOT/General acceptance for the unchanged dependency; it does not relabel own old implementation as an independent review.",
+    "complete_byte_scope": "All28 complete immutable packet texts; after semantic reading all cached original bodies rehashed. No local filesystem check or current installed crate asserted."
+  },
+  "checks": [
+    {
+      "id": "D01",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "topic": "固定库存与语义",
+      "evidence": "core:13–33,150–198; METHOD §1",
+      "conclusion": "构造冻结1–64行、递增ID、1–16结果、四份256位opaque scope和epoch；相等比较不是hash/物理语义认证。"
+    },
+    {
+      "id": "D02",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "topic": "全零唯一公开初值",
+      "evidence": "core:35–63,150–198",
+      "conclusion": "new仅产生全零counts/N/u及revision0，无Default/Deserialize/非零导入；私有测试seed不扩大生产接口。"
+    },
+    {
+      "id": "D03",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "topic": "全行预算",
+      "evidence": "core:166–185; count helper",
+      "conclusion": "逐行width/order先验后恰一次原budget helper；全体k先检查，再减法核总预算，singleton也保守分配。"
+    },
+    {
+      "id": "D04",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "topic": "预算精度不可后选",
+      "evidence": "private fields; API §§1,5",
+      "conclusion": "k/k_total/s/spec均私有、getter不可变，正常API不能见结果后改预算/结果集。跨实例预算仍须共同预分配。"
+    },
+    {
+      "id": "D05",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "topic": "内部统计重算",
+      "evidence": "core:281–304",
+      "conclusion": "不接caller statistic；私有counts+固定k/s直接调用time-uniform一次，不能凭公开结果struct注入小半径。"
+    },
+    {
+      "id": "D06",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "topic": "完整binding",
+      "evidence": "core:209–212,231–233,288–290",
+      "conclusion": "expected及visit.generated_under均比较完整旧binding，Eq覆盖epoch/revision/scope全部字；来源真实性不在此认证。"
+    },
+    {
+      "id": "D07",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "topic": "revision末端",
+      "evidence": "core:212,263–267",
+      "conclusion": "checked_add拒绝回绕；成功加1，epoch/scope保持；只相对传入snapshot，不是全局anti-rollback。"
+    },
+    {
+      "id": "D08",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "topic": "全行漂移覆盖",
+      "evidence": "core:213–227,248–261",
+      "conclusion": "长度/顺序/row ID/s/numerator先核，再处理所有行；未访问行也更新，缺/重复/错序不能通过。"
+    },
+    {
+      "id": "D09",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "topic": "unknown按1",
+      "evidence": "core:255–260; METHOD §2",
+      "conclusion": "None取Q并设mask，Some(0)是显式零界；N=0仍留unknown标记，单位零不冒称已校准。"
+    },
+    {
+      "id": "D10",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "topic": "一次旧绑定观测",
+      "evidence": "core:228–244",
+      "conclusion": "每步None或唯一visit，行/索引/sample cap和旧binding先验；只增一计数。预测选行及真实数据需外部证明。"
+    },
+    {
+      "id": "D11",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "topic": "计数归纳",
+      "evidence": "core:183–185,239–253",
+      "conclusion": "从零归纳sum(counts)=N≤10^9，未用槽零，各项≤N<2^32；满N拒绝新增，正常API不造不一致N。"
+    },
+    {
+      "id": "D12",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "topic": "新N漂移递推",
+      "evidence": "core:249–260; METHOD §§2–3",
+      "conclusion": "先纳入旧版本观测，再用新N算min(NQ,u+Na)；新样本更新前距离零，转新律时仍需加入a/Q。"
+    },
+    {
+      "id": "D13",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "topic": "算术上界",
+      "evidence": "core:216,255–260; METHOD §2",
+      "conclusion": "Q≤2^20、N≤10^9给NQ/Na<2^50、和<2^51；组合≤4Q≤2^22。无外部任意N/u恢复入口。"
+    },
+    {
+      "id": "D14",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "topic": "旧值与拒绝路径",
+      "evidence": "core:209–246; API §2",
+      "conclusion": "所有普通准入在clone前，旧值只借用；错误不返半表。OOM/panic及外部提交不冒称原子持久事务。"
+    },
+    {
+      "id": "D15",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "topic": "64位unknown mask",
+      "evidence": "core:248,257",
+      "conclusion": "库存索引0–63，1_u64<<index不越位；64未知行可置满mask。"
+    },
+    {
+      "id": "D16",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "topic": "零分支也实调stat",
+      "evidence": "core:302–315",
+      "conclusion": "域/binding错误先拒，正常singleton/N0也调旧核一次；不把shortcut费用记0。"
+    },
+    {
+      "id": "D17",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "topic": "非平稳qbar依据",
+      "evidence": "METHOD §3; inherited drift theory",
+      "conclusion": "旧核固定律文档不改；同一整数公式在非平稳qbar下依新增已审漂移理论成立，不把旧文档当真实校准证据。"
+    },
+    {
+      "id": "D18",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "topic": "上整账本比率",
+      "evidence": "core:310,319; METHOD §4",
+      "conclusion": "N>0时ceil(u/N)≤Q，除Q上包u/(NQ)；未约分NQ与总dyadic半径分开保留。"
+    },
+    {
+      "id": "D19",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "topic": "b/h瞬时组合",
+      "evidence": "core:297–314; API §3",
+      "conclusion": "b/h同Q且各≤Q，None各取Q；min(Q,stat+ceiling+b+h)只读，不污染u/版本，不把未知填0。"
+    },
+    {
+      "id": "D20",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "topic": "N0/singleton",
+      "evidence": "core:305–319",
+      "conclusion": "多结果N0返回1、ratio_denominator=None；singleton基于同一完整唯一law返回0，不证明标签/评分变化后仍同合同。"
+    },
+    {
+      "id": "D21",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "topic": "旧Kind边界",
+      "evidence": "METHOD §3; anytime source",
+      "conclusion": "不从Statistical推radius<1，保留V2修订及原samples/base k/epoch/search_steps。"
+    },
+    {
+      "id": "D22",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "topic": "静态工作界",
+      "evidence": "METHOD §5; work; plan",
+      "conclusion": "new/advance≤16R+128，radius≤16R+512含一次旧核，最大1152/1152/1536；55主入口粗界69120，排除比较/分配/断言/编译等，不称真实收费。"
+    },
+    {
+      "id": "D23",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "topic": "逻辑字段容量",
+      "evidence": "METHOD §5; API §6",
+      "conclusion": "counts≤4096B；最小整数字段147+64×90=5907B，明确不含Rust padding/Vec/allocator/codec，不是RSS或交付大小。"
+    },
+    {
+      "id": "D24",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "topic": "原名义接线",
+      "evidence": "DEPENDENCY_CLOSURE; exports; four prior files",
+      "conclusion": "用原budget/time-uniform函数和类型，不调fixed-n半径。exports仅追加，实际crate待绑定；四旧源逐字不变。"
+    },
+    {
+      "id": "D25",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "topic": "T01/T02手锚",
+      "evidence": "tests:53–87; MANUAL §§1–2",
+      "conclusion": "N11/u27/Q8给27/88与ceiling3；u80在N11/12仅分母稀释，ceiling8/7；stat分子7，总半径饱和。仅纸面。"
+    },
+    {
+      "id": "D26",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "topic": "T03/T04全行与未知",
+      "evidence": "tests:89–115; MANUAL §3",
+      "conclusion": "未访问行N5/u10给ceiling2；None把N5/u1饱和cap40，显式0仍u1，旧值保留。"
+    },
+    {
+      "id": "D27",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "topic": "T05/T06分支先拒",
+      "evidence": "tests:117–150",
+      "conclusion": "N0多结果/singleton各实调一次stat后给1/0；错误精度或>Q先拒，无统计调用。"
+    },
+    {
+      "id": "D28",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "topic": "T07–T09首拒",
+      "evidence": "tests:152–213; plan",
+      "conclusion": "binding、库存、visit及构造域/预算均对应首拒；并非每opaque字逐例变异，plan如实列未覆盖。"
+    },
+    {
+      "id": "D29",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "topic": "T10临时项锚",
+      "evidence": "tests:215–227; MANUAL §4",
+      "conclusion": "N10^9/d2/k8/s20统计分子120，b1+h2给123，随后零项回120，unknown给Q；无真实校准宣称。"
+    },
+    {
+      "id": "D30",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "topic": "T11/T12边界",
+      "evidence": "tests:229–262; MANUAL §§5–6",
+      "conclusion": "64行满N/u不溢出、mask全1、stat156；sample cap拒绝。Q1/预算等号合法，revision max seed只是测试拒绝。"
+    },
+    {
+      "id": "D31",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "topic": "固定55主入口",
+      "evidence": "tests; QUALIFICATION_PLAN",
+      "conclusion": "逐测试手读表与计划相符：new19/advance21/radius15，32返回/23拒绝；budget13=11true+1false+1error，stat12。实际0。"
+    },
+    {
+      "id": "D32",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "topic": "搜索89步",
+      "evidence": "anytime loop; anchors; plan",
+      "conclusion": "7Statistical为T01一次s3、T02两次s3、T10三次s20、T11一次s20；二分初始宽2^s给3+6+60+20=89。另3Saturated/1Singleton/1NoSamples无搜索。"
+    },
+    {
+      "id": "D33",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "topic": "资格过滤/失败",
+      "evidence": "PROTOCOL §§2–3; test helpers",
+      "conclusion": "固定12新test前缀、单线程、零重试，旧tests不执行；seed是固定合成合法状态非观察。panic/timeout不冒typed拒绝，早失败不补造后续调用。"
+    },
+    {
+      "id": "D34",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "topic": "持久化/重启范围",
+      "evidence": "core:150–151; METHOD §6; API §5",
+      "conclusion": "可Clone/保留/分叉旧snapshot，没有全局anti-rollback/CAS/codec/owner；新实例/epoch必须追加共同失败预算。"
+    },
+    {
+      "id": "D35",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "topic": "未知费用与权限",
+      "evidence": "all return types; API §4; protocol",
+      "conclusion": "physical_cost_ticks=None、DenyAll；真实率/漂移/数据/模型误差、NDU改进、实际内存/时长/RUN未建立。"
+    },
+    {
+      "id": "D36",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "topic": "独审责任和历史",
+      "evidence": "basis identities; old source history",
+      "conclusion": "本审独立核General新账本/接线。reviewer曾作者旧anytime依赖，不把旧自身代码当新独审；沿用原ROOT/General门，BLOCKED/V2历史保留。"
+    }
+  ],
+  "fixed_plan_reconciliation": {
+    "method": "Manual source call inventory and paper anchors only, not execution.",
+    "test_functions": 12,
+    "constructor": 19,
+    "advance": 21,
+    "radius": 15,
+    "total_primary_entries": 55,
+    "expected_returns": 32,
+    "expected_typed_rejections": 23,
+    "budget_calls": 13,
+    "budget_true": 11,
+    "budget_false": 1,
+    "budget_error": 1,
+    "time_uniform_calls": 12,
+    "statistical": 7,
+    "saturated": 3,
+    "singleton": 1,
+    "no_samples": 1,
+    "search_steps": 89,
+    "search_derivation": "Three Statistical calls use s=3 and four use s=20. In the original dyadic binary search each step halves an initial width2^s, so3*3+4*20=89.",
+    "static_source_integer_upper": 69120,
+    "old_fixed_n_radius_calls": 0,
+    "note": "These totals apply only to the fixed all-pass path. Runtime must report actual reached tests/results without filling unattempted calls."
+  },
+  "limitations": [
+    "Opaque identity equality and private counters do not authenticate real observations, conditional laws, predictable sampling, physical drift or hash provenance.",
+    "Unknown drift is conservatively charged at1. Explicit zero bounds still require external evidence; temporary candidate/proxy terms cannot establish deployment changes.",
+    "Whole-inventory advance is an in-memory value transition, not a persistent transaction, global monotone owner, crash recovery or anti-rollback mechanism.",
+    "New independent instances or epochs require a predeclared joint failure budget. This module cannot authorize unlimited restarts or select a favorable run.",
+    "Static operation and logical-field bounds exclude actual Rust layout, allocation/framework costs, host retention, compilation and measurements; all physical costs remainNone.",
+    "Qualification is unexecuted. Exact live lib/dependency integration, twelve-test command filter, resources/capacity, first-error retention and process-tree terminal evidence remain future Runtime gates.",
+    "HIA accumulator is separate. This Rust source has no HIA/FFI/native/NN connection or natural calibration/complete NDU improvement claim."
+  ],
+  "source_mutated": false,
+  "execution": {
+    "ast": 0,
+    "formatter": 0,
+    "compiler": 0,
+    "tests": 0,
+    "candidate_calls": 0,
+    "old_statistics_calls": 0,
+    "old_budget_calls": 0,
+    "numerical_roots": 0,
+    "models": 0,
+    "providers": 0,
+    "git_ref_updates": 0
+  },
+  "storage": "Full review texts cached and retained as immutable project blobs; local materialization not asserted."
+}

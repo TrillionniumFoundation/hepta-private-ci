@@ -1,0 +1,57 @@
+--- before/qualification_child.py
++++ after/qualification_child.py
+@@ -8,7 +8,7 @@
+ 
+ from .qualification_io import decoded, read, write, resources, preserve_failure, bound_time
+ from .qualification_inputs import ActualInputs, RestoreInputs, DATA_FREEZE, REQUESTS
+-from .qualification_owner import Session
++from .qualification_owner import Session, model_flags
+ from .qualification_meter import Meter
+ from .qualification_cases import save_prefix, final_result
+ from shared_capture_conditional_data_v1.capture_registry import ModelPool
+@@ -23,7 +23,7 @@
+     session = Session(pool, bank, REQUESTS[0], directory, inputs)
+     meter = Meter(session, deadline, Path(directory)/"crash_admission_observations")
+     rng = torch.get_rng_state().clone()
+-    live = {"session":session, "meter":meter}
++    primary = None
+     try:
+         session.setup(); plan_once(session.joint, "conditional.plan")
+         save_prefix(session, meter, directory, "CRASH_PLANNED")
+@@ -53,19 +53,24 @@
+                 raw_returns=session.registry.raw_returns, bank_read_log=bank.read_log,
+                 value=session.value(), native_history=session.native_history(),
+                 model_parameters_unchanged=pool.parameter_digests()==pool.before_parameters,
++                model_flags=model_flags(pool),model_flags_unchanged=model_flags(pool)==session.before_flags,
+                 rng_unchanged=torch.equal(rng, torch.get_rng_state()), resources=resources())
+             write(Path(directory)/"COMMITTED_EXIT.json", row)
+-            if not row["model_parameters_unchanged"] or not row["rng_unchanged"]:
++            if not row["model_parameters_unchanged"] or not row["model_flags_unchanged"] or not row["rng_unchanged"]:
+                 raise ValueError("crash execution mutated model or RNG")
+             os._exit(77)
+         session.owner.complete_batch = committed_then_exit
+         dispatch_slot(session.joint, "conditional.slot0", session.registry.raw_input)
+         raise AssertionError("fixed actual commit did not terminate")
+     except BaseException as error:
++        primary = error
+         preserve_failure(Path(directory)/"CRASH_FAILED.json", error, {
+             "session":session.view, "meter":meter.totals, "native":session.native_history})
+         raise
+-    finally: meter.close()
++    finally:
++        try: meter.close()
++        except BaseException:
++            if primary is None: raise
+ 
+ def run_resume(repo, resume_root, directory, config, deadline):
+     import torch
+@@ -91,7 +96,8 @@
+                 raise ValueError("one epoch fence preserving complete committed state")
+         if (session.joint.control.get("conditional_slot") != 1
+                 or session.value() != before_owner["value"] or any(meter.totals().values())
+-                or bank.raw_attempts != 0 or session.factory is not None):
++                or bank.raw_attempts != 0 or session.factory is not None
++                or model_flags(pool) != before_owner["model_flags"]):
+             raise ValueError("restore must reuse the real stored paid plan")
+         for slot in range(1,8):
+             bound_time(deadline)

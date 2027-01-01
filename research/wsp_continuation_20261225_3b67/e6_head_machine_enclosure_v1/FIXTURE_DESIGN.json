@@ -1,0 +1,86 @@
+{
+  "schema": "hepta.e6.head147.machine-enclosure.fixture-design.v1",
+  "state": "PREPARED_NOT_EXECUTED",
+  "methods": [
+    {
+      "id": 1,
+      "name": "finite_word_interpretation",
+      "expected": "1, min-subnormal, negative-zero value, max finite decoded exactly; NaN/Inf/bool/extent rejected"
+    },
+    {
+      "id": 2,
+      "name": "independent_nearest_even_midpoints",
+      "expected": "1+2^-53->1; 1+3*2^-53->word 3ff0000000000002; below-one even cases; oversized rational rejected"
+    },
+    {
+      "id": 3,
+      "name": "subnormal_and_signed_zero",
+      "expected": "min-subnormal/2 -> signed zero; 3*2^-1075 -> subnormal word 2; exact zero add/mul signs"
+    },
+    {
+      "id": 4,
+      "name": "finite_overflow_boundary",
+      "expected": "Tinf-2^969 -> max finite; +/-Tinf and M+M -> RNOverflow"
+    },
+    {
+      "id": 5,
+      "name": "reduction_order_is_not_universal",
+      "expected": "[2^53,1,-2^53] left fold -> 0; [2^53,-2^53,1] -> 1; exactly two specified 97-op reference calls"
+    },
+    {
+      "id": 6,
+      "name": "baseline_word_anchor_has_directed_error",
+      "expected": "old ideal 1+2^-53, baseline 1, e0=-2^-53, nu midpoint +2^-53; new value 2 enclosed"
+    },
+    {
+      "id": 7,
+      "name": "planned_delta_is_not_saved_delta",
+      "expected": "planned 2^-53 at old1 but same stored new1: D=0, write response=-2^-53; no actual zero-forward qualification"
+    },
+    {
+      "id": 8,
+      "name": "zero_numeric_difference_is_not_word_identity",
+      "expected": "old -0 / new +0 gives exact norm0 yet bytes differ"
+    },
+    {
+      "id": 9,
+      "name": "low_index_ties_and_unresolved_intervals",
+      "expected": "lower-index tie certified; higher-index tie excluded; overlapping interval unresolved; all decisions null"
+    },
+    {
+      "id": 10,
+      "name": "profile_cannot_self_authorize",
+      "expected": "actual scope, FMA/FTZ/pairwise/excess/profile type changes/verified flags refused"
+    },
+    {
+      "id": 11,
+      "name": "record_identity_types_and_extents",
+      "expected": "changed hidden/protected words refused; nonfinite, masks, bool target, malformed buffers rejected"
+    },
+    {
+      "id": 12,
+      "name": "conservative_guard_is_not_actual_overflow",
+      "expected": "single M*1 + zero row is mathematically finite but conservative guard remains unproved, actual_overflow_proved=false"
+    }
+  ],
+  "independent_expected_values": "literal words, powers of two and hand-derived equalities in test_enclosure.py; no expected output generated from enclosure.py",
+  "planned_upper_bounds": {
+    "methods": 12,
+    "head_review_calls": 40,
+    "direct_rn_primitive_api_calls": 64,
+    "sequential_reference_calls": 2,
+    "rn_operations_inside_two_sequential_references": 194,
+    "standalone_argmax_calls": 8
+  },
+  "execution_actual": {
+    "fixture_methods": 0,
+    "head_review_calls": 0,
+    "rn_reference_calls": 0,
+    "model": 0,
+    "core": 0,
+    "native": 0,
+    "fit": 0,
+    "train_read": 0,
+    "test_data_read": 0
+  }
+}
