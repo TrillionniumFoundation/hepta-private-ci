@@ -50,6 +50,40 @@ def pin(raw):
     return len(raw), hashlib.sha256(raw).hexdigest()
 
 
+# BEGIN EXACT MAIN PHASE PRODUCTION LAYER
+MAIN_PHASE_MANIFEST_SHA256 = '5998e9c1d407b0f62b2fbd44c6a16c1399d8ac0e1227f039a2efe04ba3901720'
+MAIN_PHASE_OLD_MANIFEST = (60364, "061d9cbb4e2184fc9c3b56dbe24d7679c680d79578046bcfd02afb5bff3495bd")
+MAIN_PHASE_LAYER = json.loads('[{"path": "codex-rs/utils/hia-native/Cargo.toml", "current_identity": {"bytes": 6035, "sha256": "b529511e6eecd32d544bb21bebb2281a9f3b9a5132ef054875a9ddd2bf431cf1", "git_blob": "3be44e41cb89c9b477d5478ffba055b79f58f66e"}, "previous_identity": {"bytes": 5998, "sha256": "753c0f7f1853060c81ce1fba644283267c3f6f9182a0dcbbdb20954cca3dbe7b", "git_blob": "47c060069e84c3c47f72829d6eadfc417765225f"}, "operations": [{"occurrences": 1, "current_text": "neuron-phase-belief = [\\"hia-native\\"]\\n", "predecessor_text": ""}]}, {"path": "codex-rs/utils/hia-native/build.rs", "current_identity": {"bytes": 19241, "sha256": "6ce57033123da9c12311619ddd5d67cb01f7d1d5dff77e516c2f35e1af05d1d2", "git_blob": "db4148160bc0e7104aff4b8c01c20e917c1110a5"}, "previous_identity": {"bytes": 18626, "sha256": "a79080bba2390e0bb6ee11f504f8a2396e08f1f5239b663c73f7b9975bd25255", "git_blob": "813abacfa7f2db0768c719338a6faf78fc86ea12"}, "operations": [{"occurrences": 1, "current_text": "    if std::env::var_os(\\"CARGO_FEATURE_NEURON_PHASE_BELIEF\\").is_some() {\\n        link_native(\\"neuron_phase_belief\\");\\n        // link_native has admitted and captured these exact archive bytes.\\n        let out =\\n            std::path::PathBuf::from(std::env::var_os(\\"OUT_DIR\\").expect(\\"Cargo output directory\\"));\\n        let archive = std::fs::read(out.join(\\"libcodex_hia_neuron_phase_belief.a\\"))\\n            .expect(\\"read admitted Phase archive from Cargo output directory\\");\\n        println!(\\n            \\"cargo:rustc-env=CODEX_HIA_PHASE_BELIEF_ARCHIVE_SHA256={}\\",\\n            hia_sha256(&archive)\\n        );\\n    }\\n", "predecessor_text": ""}]}, {"path": "codex-rs/utils/hia-native/src/lib.rs", "current_identity": {"bytes": 32557, "sha256": "32710ba02df654c383ed869dc6f1a789cc622459a707de964f4b17e9adcc39f3", "git_blob": "7e2b45f1fa3541617e93c74f73b5da39da864c54"}, "previous_identity": {"bytes": 32259, "sha256": "c09e02c688e7c1a09252951fe8703f69c9f867126c97b9eecb0cfbbae220fce5", "git_blob": "34ae71c422d749107ebdbd465f19b2461e61911f"}, "operations": [{"occurrences": 1, "current_text": "    feature = \\"neuron-phase-belief\\",\\n", "predecessor_text": ""}, {"occurrences": 1, "current_text": "\\n#[cfg(feature = \\"neuron-phase-belief\\")]\\nmod neuron_phase_belief;\\n#[cfg(feature = \\"neuron-phase-belief\\")]\\npub use neuron_phase_belief::NEURON_PHASE_BELIEF_ARCHIVE_SHA256;\\n#[cfg(feature = \\"neuron-phase-belief\\")]\\npub use neuron_phase_belief::neuron_phase_belief;\\n", "predecessor_text": ""}]}]')
+
+
+def inverse_main_phase_manifest(raw):
+    assert type(raw) is bytes
+    assert hashlib.sha256(raw).hexdigest() == MAIN_PHASE_MANIFEST_SHA256
+    value = json.loads(raw)
+    for item in MAIN_PHASE_LAYER:
+        row, = [row for row in value["production_sources"]
+                if row["path"] == item["path"]]
+        assert json.dumps(row["current_identity"], sort_keys=True, allow_nan=False) == json.dumps(
+            item["current_identity"], sort_keys=True, allow_nan=False)
+        assert json.dumps(row["operations"][:len(item["operations"])], sort_keys=True, allow_nan=False) == json.dumps(
+            item["operations"], sort_keys=True, allow_nan=False)
+        del row["operations"][:len(item["operations"])]
+        row["current_identity"] = copy.deepcopy(item["previous_identity"])
+    restored = API.encoded(value)
+    assert pin(restored) == MAIN_PHASE_OLD_MANIFEST
+    return restored
+
+
+def inverse_main_phase_binding(raw):
+    assert type(raw) is bytes
+    inverse_main_phase_manifest((ROOT / API.MANIFEST).read_bytes())
+    before = ('MANIFEST_SHA256 = "' + MAIN_PHASE_MANIFEST_SHA256 + '"').encode()
+    after = ('MANIFEST_SHA256 = "' + MAIN_PHASE_OLD_MANIFEST[1] + '"').encode()
+    assert raw.count(before) == 1
+    return raw.replace(before, after, 1)
+# END EXACT MAIN PHASE PRODUCTION LAYER
+
+
 class PhaseRegistrationTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -212,6 +246,7 @@ class PhaseRegistrationTests(unittest.TestCase):
         restored = raw[:start] + raw[stop:]
         self.assertEqual(restored.count(CALL), 1)
         restored = restored.replace(CALL, "", 1).encode()
+        restored = inverse_main_phase_binding(restored)
         self.assertEqual(pin(restored), ORIGINAL_SOURCES["hia/memory_projection_digest_composition.py"])
         path = "hia/tests/test_memory_projection_digest_composition.py"
         raw = (ROOT / path).read_text()
@@ -337,6 +372,85 @@ class PhaseRegistrationTests(unittest.TestCase):
                         str(ROOT / "hia/tests/test_network_host_abi.py")})
                     self.assertEqual(before, {p.relative_to(root).as_posix(): p.read_bytes()
                                               for p in root.rglob("*") if p.is_file()})
+
+
+    # BEGIN EXACT MAIN PHASE PRODUCTION CONTROLS
+    def test_main_phase_manifest_preserves_complete_previous_document(self):
+        raw = (ROOT / API.MANIFEST).read_bytes()
+        restored = inverse_main_phase_manifest(raw)
+        self.assertEqual(pin(restored), MAIN_PHASE_OLD_MANIFEST)
+        self.assertEqual(len(MAIN_PHASE_LAYER), 3)
+        self.assertEqual({item["path"] for item in MAIN_PHASE_LAYER}, {
+            "codex-rs/utils/hia-native/Cargo.toml",
+            "codex-rs/utils/hia-native/build.rs",
+            "codex-rs/utils/hia-native/src/lib.rs",
+        })
+        for item in MAIN_PHASE_LAYER:
+            current = (ROOT / item["path"]).read_bytes()
+            API.exact(item["current_identity"], current)
+            previous = current
+            for operation in item["operations"]:
+                self.assertEqual(previous.count(operation["current_text"].encode()), 1)
+                previous = previous.replace(operation["current_text"].encode(),
+                                            operation["predecessor_text"].encode(), 1)
+            API.exact(item["previous_identity"], previous)
+
+    def test_main_phase_manifest_and_binding_reject_any_unreviewed_change(self):
+        raw = (ROOT / API.MANIFEST).read_bytes()
+        variants = [bytearray(raw), raw + b"\n", raw[:-1]]
+        for item in MAIN_PHASE_LAYER:
+            for field in ("bytes", "sha256", "git_blob"):
+                value = json.loads(raw)
+                row, = [row for row in value["production_sources"]
+                        if row["path"] == item["path"]]
+                row["current_identity"][field] = 0
+                variants.append(API.encoded(value))
+            for mutation in ("missing", "duplicated", "reordered", "boolean-count"):
+                value = json.loads(raw)
+                row, = [row for row in value["production_sources"]
+                        if row["path"] == item["path"]]
+                if mutation == "missing":
+                    row["operations"].pop(0)
+                elif mutation == "duplicated":
+                    row["operations"].insert(0, copy.deepcopy(row["operations"][0]))
+                elif mutation == "reordered":
+                    row["operations"] = row["operations"][::-1]
+                else:
+                    row["operations"][0]["occurrences"] = True
+                variants.append(API.encoded(value))
+        value = json.loads(raw)
+        value["unexpected"] = False
+        variants.append(API.encoded(value))
+        value = json.loads(raw)
+        value["original_189_qualification_transferred"] = True
+        variants.append(API.encoded(value))
+        for changed in variants:
+            with self.subTest(kind=type(changed).__name__, size=len(changed)):
+                with self.assertRaises(AssertionError):
+                    inverse_main_phase_manifest(changed)
+                if type(changed) is bytes:
+                    with self.assertRaises(AssertionError):
+                        API.Composition(ROOT, manifest_bytes=changed)
+
+    def test_all_original_fourteen_phase_controls_have_complete_inverse(self):
+        raw = Path(__file__).read_text()
+        begin = "\n# BEGIN EXACT MAIN PHASE PRODUCTION LAYER\n"
+        end = "# END EXACT MAIN PHASE PRODUCTION LAYER\n\n"
+        self.assertEqual(raw.count(begin), 1)
+        self.assertEqual(raw.count(end), 1)
+        start, stop = raw.index(begin), raw.index(end) + len(end)
+        raw = raw[:start] + raw[stop:]
+        begin = "\n    # BEGIN EXACT MAIN PHASE PRODUCTION CONTROLS\n"
+        end = "    # END EXACT MAIN PHASE PRODUCTION CONTROLS\n\n"
+        self.assertEqual(raw.count(begin), 1)
+        self.assertEqual(raw.count(end), 1)
+        start, stop = raw.index(begin), raw.index(end) + len(end)
+        raw = raw[:start] + raw[stop:]
+        call = "        restored = inverse_main_phase_binding(restored)\n"
+        self.assertEqual(raw.count(call), 1)
+        raw = raw.replace(call, "", 1)
+        self.assertEqual(pin(raw.encode()), (18226, 'd7fbf06f3f677bd0c8cef8ea3dd7b8839412a7c6bd4746ce0b0480073e2e9206'))
+    # END EXACT MAIN PHASE PRODUCTION CONTROLS
 
 
 if __name__ == "__main__":

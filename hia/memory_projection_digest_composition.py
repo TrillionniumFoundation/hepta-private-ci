@@ -12,7 +12,7 @@ from pathlib import Path
 import sys
 
 MANIFEST = "hia/memory_projection_digest_composition.json"
-MANIFEST_SHA256 = "061d9cbb4e2184fc9c3b56dbe24d7679c680d79578046bcfd02afb5bff3495bd"
+MANIFEST_SHA256 = "5998e9c1d407b0f62b2fbd44c6a16c1399d8ac0e1227f039a2efe04ba3901720"
 PREDECESSOR = "d5c767efe11f76e024f3e34d2f54ee8a1cb03a00"
 DIGEST_MODULE = "memory_projection_digest"
 CANONICAL_MODULE = "memory_projection_canonicalize"
