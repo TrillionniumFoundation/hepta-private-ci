@@ -5308,6 +5308,16 @@ async fn remote_v2_compaction_keeps_creation_time_instructions_after_same_path_m
         instruction_fragments(&requests[3]),
         vec![old_fragment.clone(), replacement_fragment]
     );
+    const INTERNAL_METADATA: &str = "internal_chat_message_metadata_passthrough";
+    let original_user = replacement_history
+        .iter()
+        .find(|item| item["content"][0]["text"] == "before remote v2 compaction")
+        .expect("persisted replacement history should contain the original user turn");
+    assert_eq!(
+        original_user[INTERNAL_METADATA]["content_item_kinds"],
+        json!(["user.text"]),
+        "the original user's item kinds should survive local compaction"
+    );
     let resumed_input = requests[3].input();
     assert_eq!(
         resumed_input.get(..replacement_history.len()),

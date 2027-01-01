@@ -8,6 +8,8 @@
 use std::collections::BTreeMap;
 use std::fs;
 use std::fs::OpenOptions;
+use std::fs::TryLockError;
+use std::io::Read;
 use std::io::Write;
 use std::path::PathBuf;
 
@@ -19,10 +21,10 @@ use codex_hepta_types::StableId;
 use super::ArtifactOwnerHostError as Error;
 use super::LearningArtifactOwnerHost;
 use super::ensure_real_directory;
-use super::open_small_record;
 use super::parse_digest;
 use super::sync_owner_directory;
 use super::sync_recovered_owner_file;
+use super::verify_owner_file;
 
 pub const MAX_PUBLICATION_HISTORY_BYTES_V1: usize = 16 * 1024 * 1024;
 const HISTORY_DIRECTORY: &str = "publication-history";
@@ -131,7 +133,7 @@ impl LearningArtifactOwnerHost {
             Err(error) => return Err(error.into()),
             Ok(_) => {}
         }
-        let (_, bytes) = open_small_record(&path, MAX_PUBLICATION_HISTORY_BYTES_V1)?;
+        let (_, bytes) = open_history_record(&path)?;
         if bytes.is_empty() {
             return Err(Error::Capacity);
         }
@@ -177,7 +179,7 @@ impl LearningArtifactOwnerHost {
         let orphan = orphan_staging(&directory)?;
         match fs::symlink_metadata(&path) {
             Ok(_) => {
-                let (file, existing) = open_small_record(&path, MAX_PUBLICATION_HISTORY_BYTES_V1)?;
+                let (file, existing) = open_history_record(&path)?;
                 if existing != bytes {
                     return Err(Error::IdentityConflict);
                 }
@@ -186,6 +188,7 @@ impl LearningArtifactOwnerHost {
                 if let Some(orphan) = orphan {
                     fs::remove_file(orphan)?;
                 }
+                verify_owner_file(&file, &path)?;
                 return sync_owner_directory(&directory);
             }
             Err(error) if error.kind() == std::io::ErrorKind::NotFound => {}
@@ -222,14 +225,52 @@ impl LearningArtifactOwnerHost {
         verify_history_file(&file, &path)?;
         sync_recovered_owner_file(&file)?;
         sync_owner_directory(&directory)?;
-        let (_, published) = open_small_record(&path, MAX_PUBLICATION_HISTORY_BYTES_V1)?;
+        let (_, published) = open_history_record(&path)?;
         if published != bytes {
             return Err(Error::IdentityConflict);
         }
         fs::remove_file(&temporary)?;
+        verify_owner_file(&file, &path)?;
         sync_owner_directory(&directory)?;
         Ok(())
     }
+}
+
+// History alone can retain the exact two-name publication window after a crash.
+// Reading it never reclaims staging or relaxes the owner's ordinary file checks.
+fn open_history_record(path: &std::path::Path) -> Result<(fs::File, Vec<u8>), Error> {
+    let before = fs::symlink_metadata(path)?;
+    if before.file_type().is_symlink()
+        || !before.is_file()
+        || before.len() > MAX_PUBLICATION_HISTORY_BYTES_V1 as u64
+    {
+        return Err(Error::Capacity);
+    }
+    let mut file = fs::File::open(path)?;
+    verify_history_file(&file, path)?;
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::MetadataExt;
+        let opened = file.metadata()?;
+        if (before.dev(), before.ino()) != (opened.dev(), opened.ino()) {
+            return Err(Error::IdentityConflict);
+        }
+    }
+    match file.try_lock_shared() {
+        Ok(()) => {}
+        Err(TryLockError::WouldBlock) => return Err(Error::WriterFenceBusy),
+        Err(TryLockError::Error(error)) => return Err(error.into()),
+    }
+    let mut bytes = Vec::new();
+    (&mut file)
+        .take(MAX_PUBLICATION_HISTORY_BYTES_V1 as u64 + 1)
+        .read_to_end(&mut bytes)?;
+    let _ = file.unlock();
+    verify_history_file(&file, path)?;
+    if bytes.len() > MAX_PUBLICATION_HISTORY_BYTES_V1 {
+        return Err(Error::Capacity);
+    }
+    Ok((file, bytes))
 }
 
 fn verify_history_file(file: &fs::File, path: &std::path::Path) -> Result<(), Error> {
@@ -243,6 +284,33 @@ fn verify_history_file(file: &fs::File, path: &std::path::Path) -> Result<(), Er
         use std::os::unix::fs::MetadataExt;
         if (located.dev(), located.ino()) != (opened.dev(), opened.ino()) {
             return Err(Error::IdentityConflict);
+        }
+        if located.nlink() != opened.nlink()
+            || located.mode() & 0o077 != 0
+            || opened.mode() & 0o077 != 0
+        {
+            return Err(Error::PathBoundary);
+        }
+        match opened.nlink() {
+            1 => {}
+            2 if path.file_name() == Some(std::ffi::OsStr::new(HISTORY_FILE)) => {
+                let pending = match fs::symlink_metadata(path.with_file_name(PENDING_FILE)) {
+                    Ok(metadata) => metadata,
+                    Err(error) if error.kind() == std::io::ErrorKind::NotFound => {
+                        return Err(Error::PathBoundary);
+                    }
+                    Err(error) => return Err(error.into()),
+                };
+                if !pending.is_file()
+                    || pending.file_type().is_symlink()
+                    || (pending.dev(), pending.ino()) != (opened.dev(), opened.ino())
+                    || pending.nlink() != 2
+                    || pending.mode() & 0o077 != 0
+                {
+                    return Err(Error::PathBoundary);
+                }
+            }
+            _ => return Err(Error::PathBoundary),
         }
     }
     Ok(())

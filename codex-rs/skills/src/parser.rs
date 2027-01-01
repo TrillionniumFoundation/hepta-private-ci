@@ -160,7 +160,7 @@ fn repair_frontmatter_scalar_fields(frontmatter: &str) -> Option<String> {
         }
         // Keep explicit node properties visible to the strict metadata parser.
         // Quoting a tag or anchor here would turn it into ordinary trusted text.
-        if matches!(first_char, '\'' | '"' | '!' | '&') {
+        if matches!(first_char, '\'' | '"' | '!' | '&' | '*') {
             repaired_lines.push(line.to_string());
             continue;
         }
@@ -187,7 +187,7 @@ fn repair_frontmatter_scalar_fields(frontmatter: &str) -> Option<String> {
             }
         }
         let invalid_flow_like_scalar = matches!(first_char, '[' | '{' | '@' | '`')
-            && codex_utils_yaml::validate(scalar).is_err();
+            && codex_utils_yaml::validate_strict(scalar).is_err();
         if !has_colon_separator && !invalid_flow_like_scalar {
             repaired_lines.push(line.to_string());
             continue;

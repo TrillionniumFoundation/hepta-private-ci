@@ -1,0 +1,380 @@
+{
+  "databases": 2,
+  "exhaustive": {
+    "distinct_single_edges": 315,
+    "new_submit_edges": 140,
+    "previously_assigned_serial_checks": 3570,
+    "repeated_actions": 20825,
+    "setup_actions": 115413,
+    "states": 1225,
+    "transitions": {
+      "changed": 3846,
+      "edges": 20825,
+      "ledger_only_reopen_slots": 140,
+      "repeat_submissions": 140,
+      "self_loops": 16979
+    }
+  },
+  "external": "simulated_local_database",
+  "journal_mode": "wal",
+  "orders": {
+    "same_task": 48,
+    "split": 336
+  },
+  "processes": {
+    "boundaries": 10,
+    "fresh_recovery_processes": 20,
+    "orderly_closes": 10,
+    "paired_readbacks": {
+      "both_saved": {
+        "before": [
+          "saved",
+          "saved"
+        ],
+        "local_count": [
+          1,
+          1
+        ],
+        "recovery": [],
+        "serial_after": [
+          2,
+          1
+        ],
+        "serial_before": [
+          2,
+          1
+        ]
+      },
+      "cancelled": {
+        "before": [
+          "cancelled",
+          "ledger_only"
+        ],
+        "local_count": [
+          0,
+          1
+        ],
+        "recovery": [
+          [
+            "B",
+            "read"
+          ],
+          [
+            "B",
+            "save"
+          ]
+        ],
+        "serial_after": [
+          null,
+          1
+        ],
+        "serial_before": [
+          null,
+          1
+        ]
+      },
+      "duplicate_submission": {
+        "before": [
+          "ledger_only",
+          "ledger_only"
+        ],
+        "local_count": [
+          1,
+          1
+        ],
+        "recovery": [
+          [
+            "A",
+            "read"
+          ],
+          [
+            "A",
+            "save"
+          ],
+          [
+            "B",
+            "read"
+          ],
+          [
+            "B",
+            "save"
+          ]
+        ],
+        "serial_after": [
+          2,
+          1
+        ],
+        "serial_before": [
+          2,
+          1
+        ]
+      },
+      "late_cancel": {
+        "before": [
+          "waiting",
+          "ledger_only"
+        ],
+        "local_count": [
+          1,
+          1
+        ],
+        "recovery": [
+          [
+            "A",
+            "read"
+          ],
+          [
+            "A",
+            "submit"
+          ],
+          [
+            "A",
+            "save"
+          ],
+          [
+            "B",
+            "read"
+          ],
+          [
+            "B",
+            "save"
+          ]
+        ],
+        "serial_after": [
+          2,
+          1
+        ],
+        "serial_before": [
+          null,
+          1
+        ]
+      },
+      "ledger_committed_before_return": {
+        "before": [
+          "ledger_only",
+          "ledger_only"
+        ],
+        "local_count": [
+          1,
+          1
+        ],
+        "recovery": [
+          [
+            "A",
+            "read"
+          ],
+          [
+            "A",
+            "save"
+          ],
+          [
+            "B",
+            "read"
+          ],
+          [
+            "B",
+            "save"
+          ]
+        ],
+        "serial_after": [
+          2,
+          1
+        ],
+        "serial_before": [
+          2,
+          1
+        ]
+      },
+      "local_receipt_committed": {
+        "before": [
+          "saved",
+          "ledger_only"
+        ],
+        "local_count": [
+          1,
+          1
+        ],
+        "recovery": [
+          [
+            "B",
+            "read"
+          ],
+          [
+            "B",
+            "save"
+          ]
+        ],
+        "serial_after": [
+          2,
+          1
+        ],
+        "serial_before": [
+          2,
+          1
+        ]
+      },
+      "lookup_empty": {
+        "before": [
+          "waiting",
+          "ledger_only"
+        ],
+        "local_count": [
+          1,
+          1
+        ],
+        "recovery": [
+          [
+            "A",
+            "read"
+          ],
+          [
+            "A",
+            "submit"
+          ],
+          [
+            "A",
+            "save"
+          ],
+          [
+            "B",
+            "read"
+          ],
+          [
+            "B",
+            "save"
+          ]
+        ],
+        "serial_after": [
+          2,
+          1
+        ],
+        "serial_before": [
+          null,
+          1
+        ]
+      },
+      "outbox_committed": {
+        "before": [
+          "waiting",
+          "ledger_only"
+        ],
+        "local_count": [
+          1,
+          1
+        ],
+        "recovery": [
+          [
+            "A",
+            "read"
+          ],
+          [
+            "A",
+            "submit"
+          ],
+          [
+            "A",
+            "save"
+          ],
+          [
+            "B",
+            "read"
+          ],
+          [
+            "B",
+            "save"
+          ]
+        ],
+        "serial_after": [
+          2,
+          1
+        ],
+        "serial_before": [
+          null,
+          1
+        ]
+      },
+      "receipt_in_memory": {
+        "before": [
+          "ledger_only",
+          "ledger_only"
+        ],
+        "local_count": [
+          1,
+          1
+        ],
+        "recovery": [
+          [
+            "A",
+            "read"
+          ],
+          [
+            "A",
+            "save"
+          ],
+          [
+            "B",
+            "read"
+          ],
+          [
+            "B",
+            "save"
+          ]
+        ],
+        "serial_after": [
+          2,
+          1
+        ],
+        "serial_before": [
+          2,
+          1
+        ]
+      },
+      "three_facts": {
+        "before": [
+          "collecting",
+          "ledger_only"
+        ],
+        "local_count": [
+          1,
+          1
+        ],
+        "recovery": [
+          [
+            "A",
+            "read"
+          ],
+          [
+            "A",
+            "submit"
+          ],
+          [
+            "A",
+            "save"
+          ],
+          [
+            "B",
+            "read"
+          ],
+          [
+            "B",
+            "save"
+          ]
+        ],
+        "serial_after": [
+          2,
+          1
+        ],
+        "serial_before": [
+          null,
+          1
+        ]
+      }
+    },
+    "planned_exits": 10,
+    "pre_return_exit_callbacks": 1,
+    "subprocesses": 40
+  },
+  "production": false,
+  "schema": "sqlite-outbox-positive-v1",
+  "synchronous": "FULL"
+}

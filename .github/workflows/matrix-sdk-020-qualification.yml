@@ -1,0 +1,146 @@
+name: Matrix SDK 0.20 qualification
+
+on:
+  workflow_dispatch:
+    inputs:
+      candidate_sha:
+        description: Exact candidate commit SHA; defaults to the dispatched revision
+        required: false
+        type: string
+  pull_request:
+    paths:
+      - "codex-rs/hepta-matrix*/**"
+      - "codex-rs/third_party/**"
+      - "codex-rs/hepta-fleet/src/**"
+      - "codex-rs/core-plugins/**"
+      - "codex-rs/external-agent-migration/**"
+      - "codex-rs/skills/**"
+      - "codex-rs/ext/skills/**"
+      - "codex-rs/utils/yaml/**"
+      - "codex-rs/Cargo.*"
+      - "codex-rs/rust-toolchain.toml"
+      - "MODULE.bazel"
+      - "MODULE.bazel.lock"
+      - "qualification/matrix-sdk-019/**"
+      - "qualification/matrix-sdk-020/**"
+      - ".github/workflows/hepta-safe-yaml-rustsec-qualification.yml"
+      - ".github/workflows/matrix-integration-parity.yml"
+      - ".github/workflows/matrix-sdk-020-qualification.yml"
+  push:
+    branches:
+      - main
+    paths:
+      - "codex-rs/hepta-matrix*/**"
+      - "codex-rs/third_party/**"
+      - "codex-rs/hepta-fleet/src/**"
+      - "codex-rs/core-plugins/**"
+      - "codex-rs/external-agent-migration/**"
+      - "codex-rs/skills/**"
+      - "codex-rs/ext/skills/**"
+      - "codex-rs/utils/yaml/**"
+      - "codex-rs/Cargo.*"
+      - "codex-rs/rust-toolchain.toml"
+      - "MODULE.bazel"
+      - "MODULE.bazel.lock"
+      - "qualification/matrix-sdk-019/**"
+      - "qualification/matrix-sdk-020/**"
+      - ".github/workflows/hepta-safe-yaml-rustsec-qualification.yml"
+      - ".github/workflows/matrix-integration-parity.yml"
+      - ".github/workflows/matrix-sdk-020-qualification.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  sdk-protocol:
+    name: Matrix SDK / ${{ matrix.gate }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        gate: [crypto-migration, synapse-protocol]
+    defaults:
+      run:
+        shell: bash
+        working-directory: current
+    env:
+      CARGO_BUILD_JOBS: "2"
+      CARGO_PROFILE_DEV_DEBUG: "0"
+      CARGO_PROFILE_TEST_DEBUG: "0"
+      CARGO_INCREMENTAL: "0"
+      RUSTUP_TOOLCHAIN: "1.96.0"
+      EXPECTED_SOURCE_SHA: ${{ inputs.candidate_sha || github.event.pull_request.head.sha || github.sha }}
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          ref: ${{ inputs.candidate_sha || github.event.pull_request.head.sha || github.sha }}
+          path: current
+          persist-credentials: false
+      - name: Bind the exact committed candidate
+        env:
+          CARGO_TARGET_DIR: ${{ runner.temp }}/matrix-sdk-020-target
+          HEPTA_SDK_ARTIFACTS: ${{ runner.temp }}/matrix-sdk-020-${{ matrix.gate }}
+        run: |
+          set -euo pipefail
+          [[ "$EXPECTED_SOURCE_SHA" =~ ^[0-9a-f]{40}$ ]]
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SOURCE_SHA"
+          git diff --check
+          test -z "$(git status --porcelain --untracked-files=normal)"
+          mkdir -p "$RUNNER_TEMP/matrix-sdk-020-bootstrap"
+          printf 'CARGO_TARGET_DIR=%s\n' "$CARGO_TARGET_DIR" >> "$GITHUB_ENV"
+          printf 'HEPTA_SDK_ARTIFACTS=%s\n' "$HEPTA_SDK_ARTIFACTS" >> "$GITHUB_ENV"
+          git rev-parse HEAD HEAD^{tree} > "$RUNNER_TEMP/matrix-sdk-020-bootstrap/source.txt"
+          sha256sum codex-rs/Cargo.lock > "$RUNNER_TEMP/matrix-sdk-020-bootstrap/Cargo.lock.sha256"
+      - name: Checkout the immutable isolated 0.18 fixture producer
+        if: matrix.gate == 'crypto-migration'
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          ref: ce4a8dd5ba6b6314aaddd7ff4cb1c46c2370e52e
+          path: legacy-matrix-source
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489 # 1.96.0
+        with:
+          components: rustfmt, clippy
+      - uses: taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532 # v2.62.49
+        with:
+          tool: just@1.51.0,nextest@0.9.111
+      - name: Require the committed consumer graph and source format
+        working-directory: current/codex-rs
+        run: |
+          set -euo pipefail
+          cargo metadata --locked --format-version 1 --no-deps >/dev/null
+          cargo fmt --all -- --check
+      - name: Migrate real old-engine encrypted state with the current consumer
+        if: matrix.gate == 'crypto-migration'
+        env:
+          HEPTA_MATRIX_LEGACY_SOURCE: ${{ github.workspace }}/legacy-matrix-source
+        run: bash qualification/matrix-sdk-020/run-crypto-migration.sh
+      - name: Exercise encrypted protocol and SQLite reopen against real Synapse
+        if: matrix.gate == 'synapse-protocol'
+        run: bash codex-rs/hepta-matrix-sdk/tests/support/run-synapse-sdk.sh
+      - name: Strict final-source lint for Matrix SDK, store and protocol
+        working-directory: current/codex-rs
+        run: >-
+          cargo clippy --locked -p codex-hepta-matrix-sdk
+          -p codex-hepta-matrix-store -p codex-hepta-matrix-protocol --all-targets
+          --features crypto-migration-qualification,synapse-sdk-qualification
+          --no-deps -- -D warnings
+      - name: Preserve the exact source after qualification
+        if: always()
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SOURCE_SHA"
+          git diff --exit-code
+          git diff --cached --exit-code
+          test -z "$(git status --porcelain --untracked-files=normal)"
+      - name: Retain actual results and failures
+        if: always()
+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0
+        with:
+          name: matrix-sdk-020-${{ matrix.gate }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/matrix-sdk-020-bootstrap/
+            ${{ runner.temp }}/matrix-sdk-020-${{ matrix.gate }}/
+          if-no-files-found: error
+          retention-days: 7

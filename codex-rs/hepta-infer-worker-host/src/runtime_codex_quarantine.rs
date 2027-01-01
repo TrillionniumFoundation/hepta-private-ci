@@ -538,6 +538,7 @@ fn require_reason_code(value: &str) -> Result<(), QuarantineProtocolError> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::tests::FixtureValue as _;
     use ed25519_dalek::Signer;
     use ed25519_dalek::SigningKey;
 
@@ -614,10 +615,10 @@ mod tests {
             resolution_id: "resolution:one".to_string(),
             operation_id: quarantine.operation_id.clone(),
             quarantine_revision: quarantine.quarantine_revision,
-            quarantine_record_sha256: quarantine.record_sha256().unwrap(),
+            quarantine_record_sha256: quarantine.record_sha256().required_value(),
             request_sha256: quarantine.request_sha256,
             dispatch_sha256: quarantine.local_dispatch_sha256,
-            evidence_set_sha256: quarantine.evidence_set_sha256().unwrap(),
+            evidence_set_sha256: quarantine.evidence_set_sha256().required_value(),
             authority_epoch: quarantine.authority_epoch,
             resolution_sequence: 1042,
             nonce: digest(16),
@@ -635,7 +636,7 @@ mod tests {
         resolution: QuarantineResolutionV1,
     ) -> SignedQuarantineResolutionV1 {
         let signature = key
-            .sign(&resolution.signing_bytes().unwrap())
+            .sign(&resolution.signing_bytes().required_value())
             .to_bytes()
             .to_vec();
         SignedQuarantineResolutionV1 {
@@ -652,7 +653,7 @@ mod tests {
             1000,
             BTreeSet::new(),
         )
-        .unwrap()
+        .required_value()
     }
 
     #[test]
@@ -667,7 +668,9 @@ mod tests {
             ),
         );
         let mut verifier = verifier(&key);
-        let verified = verifier.verify(&signed, &quarantine, 2_000).unwrap();
+        let verified = verifier
+            .verify(&signed, &quarantine, 2_000)
+            .required_value();
         assert_eq!(
             verified.resolution().disposition,
             QuarantineResolutionDispositionV1::TerminalObserved
@@ -720,7 +723,7 @@ mod tests {
             ),
         );
         let mut verifier = verifier(&key);
-        verifier.verify(&first, &quarantine, 2_000).unwrap();
+        verifier.verify(&first, &quarantine, 2_000).required_value();
         let mut second = resolution(
             &quarantine,
             QuarantineResolutionDispositionV1::AbandonWithoutReplay,
@@ -741,13 +744,13 @@ mod tests {
             &quarantine,
             QuarantineResolutionDispositionV1::AuthorizeNewOperation,
         );
-        let constraints = proposal.new_operation_constraints.as_mut().unwrap();
+        let constraints = proposal.new_operation_constraints.as_mut().required_value();
         constraints.operation_id = quarantine.operation_id;
         assert!(matches!(
             proposal.signing_bytes(),
             Err(QuarantineProtocolError::UnsafeNewOperation)
         ));
-        let constraints = proposal.new_operation_constraints.as_mut().unwrap();
+        let constraints = proposal.new_operation_constraints.as_mut().required_value();
         constraints.operation_id = "operation:new".to_string();
         constraints.maximum_attempts = 2;
         assert!(matches!(
@@ -758,7 +761,7 @@ mod tests {
 
     #[test]
     fn unknown_fields_and_empty_evidence_are_rejected() {
-        let mut value = serde_json::to_value(quarantine()).unwrap();
+        let mut value = serde_json::to_value(quarantine()).required_value();
         value["ambientAuthority"] = serde_json::json!(true);
         assert!(serde_json::from_value::<QuarantinedEffectV1>(value).is_err());
         let mut quarantine = quarantine();

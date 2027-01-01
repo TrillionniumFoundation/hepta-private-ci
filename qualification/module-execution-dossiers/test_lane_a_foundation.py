@@ -8,6 +8,7 @@ import tempfile
 import unittest
 from copy import deepcopy
 from pathlib import Path
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[2]
 SCRIPT = ROOT / "scripts/verify_lane_a_foundation.py"
@@ -44,14 +45,10 @@ class LaneAFoundationTruthTests(unittest.TestCase):
         mapped = [
             (entry["module"], entry["summary"])
             for entry in self.capability_map["entries"]
-            if entry["module"] != "kernel.operations"
         ]
         mapped.extend(
             ("kernel.operations", entry["summary"])
             for entry in self.operations_capability_map["entries"]
-        )
-        mapped.append(
-            ("kernel.operations", verify.REFERENCE_OPERATIONS_SUMMARY)
         )
         self.assertEqual(len(declared), len(set(declared)))
         self.assertEqual(len(mapped), len(set(mapped)))
@@ -123,6 +120,39 @@ class LaneAFoundationTruthTests(unittest.TestCase):
         value["entries"][0]["productionCaller"] = "unproven-product"
         with self.assertRaises(verify.VerificationError):
             verify.validate_capability_map(self.matrix, value)
+
+    def test_operations_extension_cannot_duplicate_or_promote_primary_evidence(
+        self,
+    ) -> None:
+        for case in (
+            "duplicate_id",
+            "missing",
+            "promoted_activation",
+            "wrong_module",
+            "unproven_caller",
+        ):
+            with self.subTest(case=case):
+                value = deepcopy(self.operations_capability_map)
+                if case == "duplicate_id":
+                    value["entries"][0]["capabilityId"] = self.capability_map[
+                        "entries"
+                    ][0]["capabilityId"]
+                elif case == "missing":
+                    value["entries"].pop()
+                    value["entryCount"] = len(value["entries"])
+                elif case == "promoted_activation":
+                    value["entries"][0]["activation"] = "production_activated"
+                elif case == "wrong_module":
+                    value["entries"][0]["module"] = "kernel.authority"
+                else:
+                    value["entries"][0]["productionCaller"] = "unproven-product"
+                with patch("lane_a_foundation_core.read_json", return_value=value):
+                    with self.assertRaises(verify.VerificationError) as rejected:
+                        verify.validate_capability_map(self.matrix, self.capability_map)
+                    if case == "unproven_caller":
+                        self.assertIn(
+                            "has no production caller", str(rejected.exception)
+                        )
 
     def test_frozen_wire_vector_is_self_consistent(self) -> None:
         verify.validate_wire_vector()

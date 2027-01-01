@@ -27,7 +27,7 @@ use super::super::support::decision;
 use super::super::support::digest;
 use super::super::support::id;
 
-pub(super) struct Capture {
+pub(crate) struct Capture {
     pub fixture: Fixture,
     pub source: SharedExperienceUseV1,
     pub access: CognitiveAccess,
@@ -51,6 +51,10 @@ async fn run_method(fixture: &Fixture, method: crate::AgentdMethod) -> crate::Ag
 impl Capture {
     pub async fn new() -> Self {
         let fixture = Fixture::new(WitnessMode::Writable).await;
+        Self::with_fixture(fixture).await
+    }
+
+    pub(crate) async fn with_fixture(fixture: Fixture) -> Self {
         fixture.state.mark_app_server_ready().expect("ready");
         let access = CognitiveAccess::agent_private(fixture.source.owner_agent_id().clone());
         let now = crate::authbus_ingress::now_ms().expect("clock");

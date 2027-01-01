@@ -256,10 +256,11 @@ impl<State> Attempt<State> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::tests::FixtureValue as _;
 
     fn identity() -> AttemptIdentity {
         AttemptIdentity {
-            operation_id: StableId::new("runtime-codex-attempt").unwrap(),
+            operation_id: StableId::new("runtime-codex-attempt").required_value(),
             request_digest: Digest32::of_bytes(b"request"),
             payload_digest: Digest32::of_bytes(b"payload"),
             deadline_ms: 10_000,
@@ -271,38 +272,38 @@ mod tests {
         let payload = identity().payload_digest;
         let dispatch = Digest32::of_bytes(b"dispatch");
         let attempt = Attempt::new(identity())
-            .unwrap()
+            .required_value()
             .freeze_payload(payload)
-            .unwrap()
+            .required_value()
             .authorize(Digest32::of_bytes(b"authority"))
-            .unwrap()
+            .required_value()
             .prepare_durable(dispatch)
-            .unwrap()
+            .required_value()
             .commit_owner(7, dispatch)
-            .unwrap();
+            .required_value();
         assert!(!attempt.effect_may_have_happened());
         let entered = attempt.enter_effect();
         assert!(entered.effect_may_have_happened());
         let terminal = entered
-            .started(StableId::new("turn-1").unwrap())
-            .unwrap()
+            .started(StableId::new("turn-1").required_value())
+            .required_value()
             .terminal(Digest32::of_bytes(b"terminal"))
-            .unwrap();
+            .required_value();
         assert_eq!(terminal.owner_revision(), Some(7));
-        assert_eq!(terminal.turn_id().unwrap().as_str(), "turn-1");
+        assert_eq!(terminal.turn_id().required_value().as_str(), "turn-1");
     }
 
     #[test]
     fn owner_dispatch_drift_is_rejected_before_effect_entry() {
         let payload = identity().payload_digest;
         let attempt = Attempt::new(identity())
-            .unwrap()
+            .required_value()
             .freeze_payload(payload)
-            .unwrap()
+            .required_value()
             .authorize(Digest32::of_bytes(b"authority"))
-            .unwrap()
+            .required_value()
             .prepare_durable(Digest32::of_bytes(b"dispatch-a"))
-            .unwrap();
+            .required_value();
         assert_eq!(
             attempt.commit_owner(2, Digest32::of_bytes(b"dispatch-b")),
             Err(AttemptError::OwnerDispatchMismatch)
@@ -314,17 +315,17 @@ mod tests {
         let payload = identity().payload_digest;
         let dispatch = Digest32::of_bytes(b"dispatch");
         let aborted = Attempt::new(identity())
-            .unwrap()
+            .required_value()
             .freeze_payload(payload)
-            .unwrap()
+            .required_value()
             .authorize(Digest32::of_bytes(b"authority"))
-            .unwrap()
+            .required_value()
             .prepare_durable(dispatch)
-            .unwrap()
+            .required_value()
             .commit_owner(2, dispatch)
-            .unwrap()
+            .required_value()
             .abort_before_effect(Digest32::of_bytes(b"cancelled"))
-            .unwrap();
+            .required_value();
         assert!(!aborted.effect_may_have_happened());
     }
 
@@ -333,18 +334,18 @@ mod tests {
         let payload = identity().payload_digest;
         let dispatch = Digest32::of_bytes(b"dispatch");
         let quarantined = Attempt::new(identity())
-            .unwrap()
+            .required_value()
             .freeze_payload(payload)
-            .unwrap()
+            .required_value()
             .authorize(Digest32::of_bytes(b"authority"))
-            .unwrap()
+            .required_value()
             .prepare_durable(dispatch)
-            .unwrap()
+            .required_value()
             .commit_owner(2, dispatch)
-            .unwrap()
+            .required_value()
             .enter_effect()
             .quarantine(Digest32::of_bytes(b"transport-unknown"))
-            .unwrap();
+            .required_value();
         assert!(quarantined.effect_may_have_happened());
         assert!(quarantined.turn_id().is_none());
     }

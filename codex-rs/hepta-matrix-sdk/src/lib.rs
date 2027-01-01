@@ -52,6 +52,7 @@ mod outbound_v2;
 #[cfg(feature = "qualification-failpoints")]
 mod qualification;
 mod sdk;
+mod session_publication;
 mod sync;
 
 pub use authority::MATRIX_FINAL_USE_REQUEST_SCHEMA_VERSION;

@@ -207,6 +207,49 @@ impl SessionV1 {
     /// Read owner feasibility without charging or executing.
     /// Costs are MP1 dense MAC units, not latency or Bellman structural work.
     pub fn eligible_actions(&self) -> Result<Vec<(ActionV1, u64)>, PortfolioError> {
+        Ok(self
+            .ready_menu_v1()?
+            .into_iter()
+            .filter_map(|entry| entry.eligible.then_some((entry.action, entry.cost_macs)))
+            .collect())
+    }
+
+    fn check_version(&self, session_id: u64, version: u64) -> Result<(), PortfolioError> {
+        if self.state.phase == PhaseV1::Sealed {
+            return Err(PortfolioError::Sealed);
+        }
+        if (session_id, version) != (self.state.session_id, self.state.version) {
+            return Err(PortfolioError::SnapshotMismatch);
+        }
+        Ok(())
+    }
+
+    fn eligible_action_v1(&self, action: ActionV1, cost_macs: u64, depth: u16) -> bool {
+        let physically_feasible = match action {
+            ActionV1::Emit => self.state.remaining_macs >= self.action_cost(ActionV1::Emit),
+            ActionV1::Refine(_) => {
+                depth < self.config.max_refinements
+                    && cost_macs
+                        .checked_add(self.action_cost(ActionV1::Emit))
+                        .is_some_and(|cost| cost <= self.state.remaining_macs)
+            }
+        };
+        let policy_feasible = match &self.config.policy {
+            PolicyV1::Adaptive => true,
+            PolicyV1::Clean => action == ActionV1::Emit,
+            PolicyV1::Committed(plan) => {
+                action
+                    == plan
+                        .get(usize::from(depth))
+                        .copied()
+                        .map_or(ActionV1::Emit, ActionV1::Refine)
+            }
+        };
+        physically_feasible && policy_feasible
+    }
+
+    /// Read-only menu from the same registered costs and eligibility as choose.
+    pub(crate) fn ready_menu_v1(&self) -> Result<[OwnerMenuEntryV1; 5], PortfolioError> {
         match self.state.phase {
             PhaseV1::Ready => {}
             PhaseV1::Sealed => return Err(PortfolioError::Sealed),
@@ -214,45 +257,7 @@ impl SessionV1 {
                 return Err(PortfolioError::PendingExecution);
             }
         }
-        Ok([
-            ActionV1::Emit,
-            ActionV1::Refine(ModalityV1::Text),
-            ActionV1::Refine(ModalityV1::Audio),
-            ActionV1::Refine(ModalityV1::Image),
-            ActionV1::Refine(ModalityV1::Video),
-        ]
-        .into_iter()
-        .filter_map(|action| {
-            let cost = self.action_cost(action);
-            let depth = self.state.total_refinements();
-            let physical = match action {
-                ActionV1::Emit => self.state.remaining_macs >= cost,
-                ActionV1::Refine(_) => {
-                    depth < self.config.max_refinements
-                        && cost
-                            .checked_add(self.action_cost(ActionV1::Emit))
-                            .is_some_and(|total| total <= self.state.remaining_macs)
-                }
-            };
-            let policy = match &self.config.policy {
-                PolicyV1::Adaptive => true,
-                PolicyV1::Clean => action == ActionV1::Emit,
-                PolicyV1::Committed(plan) => {
-                    action
-                        == plan
-                            .get(usize::from(depth))
-                            .copied()
-                            .map_or(ActionV1::Emit, ActionV1::Refine)
-                }
-            };
-            (physical && policy).then_some((action, cost))
-        })
-        .collect())
-    }
-
-    /// Complete read-only menu using the same public cost and eligibility APIs as choose.
-    pub(crate) fn ready_menu_v1(&self) -> Result<[OwnerMenuEntryV1; 5], PortfolioError> {
-        let eligible = self.eligible_actions()?;
+        let depth = self.state.total_refinements();
         Ok([
             ActionV1::Emit,
             ActionV1::Refine(ModalityV1::Text),
@@ -265,19 +270,9 @@ impl SessionV1 {
             OwnerMenuEntryV1 {
                 action,
                 cost_macs,
-                eligible: eligible.contains(&(action, cost_macs)),
+                eligible: self.eligible_action_v1(action, cost_macs, depth),
             }
         }))
-    }
-
-    fn check_version(&self, session_id: u64, version: u64) -> Result<(), PortfolioError> {
-        if self.state.phase == PhaseV1::Sealed {
-            return Err(PortfolioError::Sealed);
-        }
-        if (session_id, version) != (self.state.session_id, self.state.version) {
-            return Err(PortfolioError::SnapshotMismatch);
-        }
-        Ok(())
     }
 
     pub fn choose(
@@ -313,10 +308,10 @@ impl SessionV1 {
                 return Err(PortfolioError::InvalidTable);
             }
         }
-        let eligible = self.eligible_actions()?;
+        let depth = self.state.total_refinements();
         let mut selected: Option<ActionValueV1> = None;
         for candidate in ordered.into_iter().flatten() {
-            if !eligible.contains(&(candidate.action, candidate.cost_macs)) {
+            if !self.eligible_action_v1(candidate.action, candidate.cost_macs, depth) {
                 if candidate.value != 0.0 {
                     return Err(PortfolioError::NonZeroIneligible);
                 }

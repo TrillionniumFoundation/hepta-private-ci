@@ -1,4 +1,5 @@
 use super::*;
+use crate::fixture::FixtureValue;
 use std::time::SystemTime;
 use std::time::UNIX_EPOCH;
 
@@ -20,7 +21,7 @@ pub(super) fn journal_bytes(mut file: &File) -> std::io::Result<Vec<u8>> {
 fn path(label: &str) -> PathBuf {
     let nonce = SystemTime::now()
         .duration_since(UNIX_EPOCH)
-        .expect("time")
+        .fixture_value("time")
         .as_nanos();
     std::env::temp_dir().join(format!("hepta-infer-control-{label}-{nonce}.journal"))
 }
@@ -59,43 +60,49 @@ fn assignment() -> Assignment {
 fn reopens_exact_committed_state() {
     let path = path("reopen");
     {
-        let mut control = DurableInferenceControl::open(&path, 32).expect("open");
-        assert_eq!(control.submit(100, request()).expect("submit").revision, 1);
+        let mut control = DurableInferenceControl::open(&path, 32).fixture_value("open");
+        assert_eq!(
+            control
+                .submit(100, request())
+                .fixture_value("submit")
+                .revision,
+            1
+        );
         assert_eq!(
             control
                 .reserve(100, "request.1", 1, reservation())
-                .expect("reserve")
+                .fixture_value("reserve")
                 .revision,
             2
         );
         assert_eq!(
             control
                 .assign("request.1", 2, assignment())
-                .expect("assign")
+                .fixture_value("assign")
                 .revision,
             3
         );
     }
-    let reopened = DurableInferenceControl::open(&path, 32).expect("reopen");
-    let record = reopened.get("request.1").expect("record");
+    let reopened = DurableInferenceControl::open(&path, 32).fixture_value("reopen");
+    let record = reopened.get("request.1").fixture_value("record");
     assert_eq!(record.state, RequestState::Assigned);
     assert_eq!(record.revision, 3);
-    fs::remove_file(path).expect("cleanup");
+    fs::remove_file(path).fixture_value("cleanup");
 }
 
 #[test]
 fn cancellation_after_assignment_waits_for_observation_and_accounts_usage() {
     let path = path("cancel-race");
-    let mut control = DurableInferenceControl::open(&path, 32).expect("open");
-    control.submit(100, request()).expect("submit");
+    let mut control = DurableInferenceControl::open(&path, 32).fixture_value("open");
+    control.submit(100, request()).fixture_value("submit");
     control
         .reserve(100, "request.1", 1, reservation())
-        .expect("reserve");
+        .fixture_value("reserve");
     control
         .assign("request.1", 2, assignment())
-        .expect("assign");
+        .fixture_value("assign");
     assert_eq!(
-        control.cancel("request.1", 3).expect("cancel").state,
+        control.cancel("request.1", 3).fixture_value("cancel").state,
         RequestState::Cancelling
     );
     let observation = TerminalObservation {
@@ -113,25 +120,25 @@ fn cancellation_after_assignment_waits_for_observation_and_accounts_usage() {
     };
     let receipt = control
         .settle("request.1", 4, "6".repeat(64), observation)
-        .expect("settle");
+        .fixture_value("settle");
     assert_eq!(receipt.state, RequestState::Completed);
-    let record = control.get("request.1").expect("record");
+    let record = control.get("request.1").fixture_value("record");
     assert_eq!(record.consumed_tokens, 64);
     assert_eq!(record.usage_units, 50);
-    fs::remove_file(path).expect("cleanup");
+    fs::remove_file(path).fixture_value("cleanup");
 }
 
 #[test]
 fn missing_terminal_observation_becomes_indeterminate() {
     let path = path("indeterminate");
-    let mut control = DurableInferenceControl::open(&path, 32).expect("open");
-    control.submit(100, request()).expect("submit");
+    let mut control = DurableInferenceControl::open(&path, 32).fixture_value("open");
+    control.submit(100, request()).fixture_value("submit");
     control
         .reserve(100, "request.1", 1, reservation())
-        .expect("reserve");
+        .fixture_value("reserve");
     control
         .assign("request.1", 2, assignment())
-        .expect("assign");
+        .fixture_value("assign");
     let observation = TerminalObservation {
         request_id: "request.1".to_string(),
         reservation_id: "reservation.1".to_string(),
@@ -147,16 +154,16 @@ fn missing_terminal_observation_becomes_indeterminate() {
     };
     let receipt = control
         .settle("request.1", 3, "6".repeat(64), observation)
-        .expect("settle");
+        .fixture_value("settle");
     assert_eq!(receipt.state, RequestState::Indeterminate);
     assert!(!receipt.terminal_observed);
-    fs::remove_file(path).expect("cleanup");
+    fs::remove_file(path).fixture_value("cleanup");
 }
 
 #[test]
 fn one_writer_is_held_until_owner_drop() {
     let path = path("single-writer");
-    let control = DurableInferenceControl::open(&path, 32).expect("first owner");
+    let control = DurableInferenceControl::open(&path, 32).fixture_value("first owner");
     assert!(matches!(
         DurableInferenceControl::open(&path, 32),
         Err(Error::WriterUnavailable)
@@ -167,19 +174,19 @@ fn one_writer_is_held_until_owner_drop() {
     let inherited_file = control
         .file
         .try_clone()
-        .expect("duplicate writer descriptor");
+        .fixture_value("duplicate writer descriptor");
     drop(control);
-    let reopened = DurableInferenceControl::open(&path, 32).expect("owner releases on drop");
+    let reopened = DurableInferenceControl::open(&path, 32).fixture_value("owner releases on drop");
     drop(reopened);
     #[cfg(unix)]
     drop(inherited_file);
-    std::fs::remove_file(path).expect("cleanup");
+    std::fs::remove_file(path).fixture_value("cleanup");
 }
 
 #[test]
 fn invalid_event_is_rejected_before_append() {
     let path = path("rejected-event");
-    let mut control = DurableInferenceControl::open(&path, 32).expect("owner");
+    let mut control = DurableInferenceControl::open(&path, 32).fixture_value("owner");
     assert_eq!(
         control.commit(Event::Cancel {
             request_id: "missing".to_string(),
@@ -187,12 +194,12 @@ fn invalid_event_is_rejected_before_append() {
         }),
         Err(Error::RequestNotFound)
     );
-    assert_eq!(std::fs::metadata(&path).expect("metadata").len(), 0);
+    assert_eq!(std::fs::metadata(&path).fixture_value("metadata").len(), 0);
     drop(control);
-    let reopened =
-        DurableInferenceControl::open(&path, 32).expect("rejected event did not corrupt replay");
+    let reopened = DurableInferenceControl::open(&path, 32)
+        .fixture_value("rejected event did not corrupt replay");
     drop(reopened);
-    std::fs::remove_file(path).expect("cleanup");
+    std::fs::remove_file(path).fixture_value("cleanup");
 }
 
 #[cfg(target_os = "linux")]

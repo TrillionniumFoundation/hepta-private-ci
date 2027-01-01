@@ -71,7 +71,10 @@ def validate_matrix(matrix: dict[str, Any], root: Path = ROOT) -> dict[str, Any]
             if not isinstance(row.get(field), str) or not (root / row[field]).is_file():
                 raise VerificationError(f"{module}: missing {field}")
         current = read_text(root / row["currentSpecification"])
-        positions = [current.find(heading) for heading in SECTIONS]
+        section_order = (
+            PLATFORM_TYPES_SECTIONS if module == "platform.types" else SECTIONS
+        )
+        positions = [current.find(heading) for heading in section_order]
         if -1 in positions or positions != sorted(positions):
             raise VerificationError(
                 f"{module}: current-contract sections missing/out of order"
@@ -190,6 +193,7 @@ def write_receipt(output: Path, expected: str | None, native: bool) -> None:
         }
     else:
         capabilities = read_json(CAPABILITY_MAP_PATH)
+        operations = read_json(OPS_CAPABILITY_MAP_PATH)
         bindings = read_json(NATIVE_BINDINGS_PATH)
         receipt = {
             "schemaVersion": 2,
@@ -199,6 +203,9 @@ def write_receipt(output: Path, expected: str | None, native: bool) -> None:
             "sourceTree": tree,
             "matrixSha256": hashlib.sha256(canonical(matrix)).hexdigest(),
             "capabilityMapSha256": hashlib.sha256(canonical(capabilities)).hexdigest(),
+            "operationsCapabilityMapSha256": hashlib.sha256(
+                canonical(operations)
+            ).hexdigest(),
             "nativeBindingsSha256": hashlib.sha256(canonical(bindings)).hexdigest(),
             "boundaryPolicySha256": hashlib.sha256(
                 BOUNDARY_POLICY_PATH.read_bytes()
@@ -210,7 +217,7 @@ def write_receipt(output: Path, expected: str | None, native: bool) -> None:
                 for row in matrix["modules"]
             },
             "moduleCoverage": 7,
-            "capabilityCoverage": capabilities["entryCount"],
+            "capabilityCoverage": capabilities["entryCount"] + operations["entryCount"],
             "repositoryControlledDocumentationGaps": "closed",
             "currentImplementationTruth": "source_and_test_anchored",
             "nativeQualification": "separate_exact_candidate_receipt_required",

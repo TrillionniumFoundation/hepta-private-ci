@@ -338,8 +338,60 @@ async fn sqlite_rejects_illegal_state_jump_and_live_row_deletion() {
 }
 
 #[tokio::test]
+async fn dispatch_claim_is_exclusive_but_recording_an_existing_attempt_remains_idempotent() {
+    let (_root, store, _, reservation) = configured().await;
+    let time = sample(/*revision*/ 5, /*wall_time_ms*/ 1_500);
+    let (first, second) = tokio::join!(
+        store.claim_dispatch_attempt(
+            &reservation.reservation_id,
+            reservation.revision,
+            reservation.effect_digest,
+            time.clone(),
+        ),
+        store.claim_dispatch_attempt(
+            &reservation.reservation_id,
+            reservation.revision,
+            reservation.effect_digest,
+            time.clone(),
+        ),
+    );
+    let (winner, other) = match (first, second) {
+        (Ok(winner), Err(other)) | (Err(other), Ok(winner)) => (winner, other),
+        result => panic!("expected one dispatch claim and one rejection, got {result:?}"),
+    };
+    assert!(matches!(other, AuthBusAuthorityError::RevisionConflict));
+    assert_eq!(winner.state, ReservationState::DispatchAttempted);
+    assert_eq!(
+        store
+            .mark_dispatch_attempted(
+                &reservation.reservation_id,
+                reservation.revision,
+                reservation.effect_digest,
+                time,
+            )
+            .await
+            .expect("existing attempt remains readable via legacy record"),
+        winner
+    );
+}
+
+#[tokio::test]
 async fn terminal_compaction_preserves_operation_idempotency_without_lifetime_capacity_use() {
     let (_root, store, decision, reservation) = configured().await;
+    assert_eq!(
+        store
+            .reservation_by_operation(&reservation.operation_id)
+            .await
+            .expect("read live reservation"),
+        Some(reservation.clone())
+    );
+    assert_eq!(
+        store
+            .reservation_by_operation(&id("operation:missing"))
+            .await
+            .expect("look up missing reservation"),
+        None
+    );
     let dispatched = store
         .mark_dispatch_attempted(
             &reservation.reservation_id,
@@ -378,6 +430,13 @@ async fn terminal_compaction_preserves_operation_idempotency_without_lifetime_ca
         .await
         .expect("archived exact retry");
     assert_eq!(retry.state, ReservationState::Settled);
+    assert_eq!(
+        store
+            .reservation_by_operation(&retry.operation_id)
+            .await
+            .expect("read archived reservation"),
+        Some(retry)
+    );
     let quota = store
         .quota_snapshot(&reservation.quota_key)
         .await

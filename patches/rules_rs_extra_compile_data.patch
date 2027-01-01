@@ -1,0 +1,63 @@
+# Forward compile-time inputs through the annotation to the existing renderer.
+# Keep crate-relative labels unresolved until the external BUILD is evaluated.
+
+diff --git a/rs/extensions.bzl b/rs/extensions.bzl
+--- a/rs/extensions.bzl
++++ b/rs/extensions.bzl
+@@ -335,6 +335,7 @@
+             rustc_flags = annotation.rustc_flags,
+             rustc_flags_select = annotation.rustc_flags_select,
+             data = annotation.data,
++            extra_compile_data = annotation.extra_compile_data,
+             deps = annotation.deps,
+             crate_tags = annotation.tags,
+             deps_select = _select(feature_resolutions.deps),
+@@ -930,6 +931,9 @@
+         "crate_features_select": attr.string_list_dict(
+             doc = "A list of strings to add to a crate's `rust_library::crate_features` attribute. Keys should be the platform triplet. Value should be a list of features.",
+         ),
++        "extra_compile_data": attr.string_list(
++            doc = "Additional compile-time labels resolved within the crate repository.",
++        ),
+         "data": attr.label_list(
+             doc = "A list of labels to add to a crate's `rust_library::data` attribute.",
+         ),
+diff --git a/rs/private/annotations.bzl b/rs/private/annotations.bzl
+--- a/rs/private/annotations.bzl
++++ b/rs/private/annotations.bzl
+@@ -13,6 +13,7 @@
+         build_script_toolchains = [],
+         build_script_tags = [],
+         data = [],
++        extra_compile_data = [],
+         deps = [],
+         tags = [],
+         crate_features = [],
+@@ -41,6 +42,7 @@
+         build_script_toolchains = build_script_toolchains,
+         build_script_tags = build_script_tags,
+         data = data,
++        extra_compile_data = extra_compile_data,
+         deps = deps,
+         tags = tags,
+         crate_features = crate_features,
+diff --git a/rs/private/repository_utils.bzl b/rs/private/repository_utils.bzl
+--- a/rs/private/repository_utils.bzl
++++ b/rs/private/repository_utils.bzl
+@@ -230,7 +230,7 @@
+ {indent}    ],
+ """.format(
+             indent = indent,
+-            extra_compile_data = list_indent.join(['"%s"' % d for d in extra_compile_data]),
++            extra_compile_data = list_indent.join([repr(str(d)) for d in extra_compile_data]),
+         )
+     cargo_manifest_env = {"CARGO_MANIFEST_PATH": "$(execpath :Cargo.toml)"}
+     rustc_env = cargo_manifest_env | getattr(attr, "rustc_env", {})
+@@ -313,6 +313,7 @@
+     "rustc_flags_select": attr.string_list_dict(),
+     "crate_tags": attr.string_list(),
+     "data": attr.label_list(),
++    "extra_compile_data": attr.string_list(),
+     "deps": attr.label_list(),
+     "deps_select": _label_list_dict(),
+     "aliases": attr.string_dict(),

@@ -245,6 +245,7 @@ fn q24_round_ties_even(value: i128) -> Result<i64, ProjectionErrorV1> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::fixture::FixtureValue;
     use codex_hepta_types::Generation;
     use codex_hepta_types::StableId;
 
@@ -261,10 +262,10 @@ mod tests {
     fn identity(input: &str) -> SharedFeatureIdentityV2 {
         let p = pins();
         SharedFeatureIdentityV2 {
-            principal_id: StableId::new("principal.one".to_string()).expect("principal"),
-            purpose_id: StableId::new("purpose.prediction".to_string()).expect("purpose"),
-            scope_id: StableId::new("scope.prediction".to_string()).expect("scope"),
-            generation: Generation::new(3).expect("generation"),
+            principal_id: StableId::new("principal.one".to_string()).fixture_value("principal"),
+            purpose_id: StableId::new("purpose.prediction".to_string()).fixture_value("purpose"),
+            scope_id: StableId::new("scope.prediction".to_string()).fixture_value("scope"),
+            generation: Generation::new(3).fixture_value("generation"),
             authority_epoch: 4,
             encoder_digest: p.encoder_digest,
             tokenizer_digest: p.tokenizer_digest,
@@ -295,16 +296,17 @@ mod tests {
         let mut weights = vec![0_i64; 768 * 2];
         weights[0] = Q24;
         weights[768 + 767] = Q24;
-        let projector = PinnedQ24ProjectionV1::new(config(768, 2, weights)).expect("projector");
+        let projector =
+            PinnedQ24ProjectionV1::new(config(768, 2, weights)).fixture_value("projector");
         let mut input = vec![0_i64; 768];
         input[0] = Q24 / 2;
         input[767] = -(Q24 / 4);
         let source = identity("admitted complete state, question and options");
-        let mut cache = SharedFeatureCacheV2::new(4, 4096).expect("cache");
+        let mut cache = SharedFeatureCacheV2::new(4, 4096).fixture_value("cache");
 
         let snapshot = projector
             .project_into_cache(&mut cache, 1, 100, &source, &input)
-            .expect("project");
+            .fixture_value("project");
         assert_eq!(snapshot.features_q24.as_ref(), &[Q24 / 2, -(Q24 / 4)]);
         assert_eq!(snapshot.identity.input_digest, source.input_digest);
         assert_eq!(snapshot.identity.principal_id, source.principal_id);
@@ -329,13 +331,13 @@ mod tests {
         );
         let reused = projector
             .project_into_cache(&mut cache, 2, 100, &source, &input)
-            .expect("reused");
+            .fixture_value("reused");
         assert!(Arc::ptr_eq(&snapshot, &reused));
 
         let changed_input = identity("a different admitted joint input");
         let distinct = projector
             .project_into_cache(&mut cache, 3, 100, &changed_input, &input)
-            .expect("new identity");
+            .fixture_value("new identity");
         assert!(!Arc::ptr_eq(&snapshot, &distinct));
         assert_eq!(cache.len(), 2);
     }
@@ -343,8 +345,8 @@ mod tests {
     #[test]
     fn rejects_implicit_truncation_and_wrong_model_pins() {
         let projector =
-            PinnedQ24ProjectionV1::new(config(3, 1, vec![Q24, 0, Q24])).expect("projector");
-        let mut cache = SharedFeatureCacheV2::new(2, 128).expect("cache");
+            PinnedQ24ProjectionV1::new(config(3, 1, vec![Q24, 0, Q24])).fixture_value("projector");
+        let mut cache = SharedFeatureCacheV2::new(2, 128).fixture_value("cache");
         let source = identity("full input");
         assert_eq!(
             projector.project_into_cache(&mut cache, 1, 10, &source, &[Q24, 0]),
@@ -367,8 +369,9 @@ mod tests {
 
     #[test]
     fn rounding_is_ties_to_even_for_both_signs() {
-        let projector = PinnedQ24ProjectionV1::new(config(1, 1, vec![1])).expect("projector");
-        let mut cache = SharedFeatureCacheV2::new(4, 128).expect("cache");
+        let projector =
+            PinnedQ24ProjectionV1::new(config(1, 1, vec![1])).fixture_value("projector");
+        let mut cache = SharedFeatureCacheV2::new(4, 128).fixture_value("cache");
         for (label, feature, expected) in [
             ("positive even", Q24 / 2, 0),
             ("positive odd", 3 * Q24 / 2, 2),
@@ -377,16 +380,16 @@ mod tests {
         ] {
             let snapshot = projector
                 .project_into_cache(&mut cache, 1, 20, &identity(label), &[feature])
-                .expect("rounded");
+                .fixture_value("rounded");
             assert_eq!(snapshot.features_q24[0], expected);
         }
     }
 
     #[test]
     fn rejects_saturation_and_invalid_tensors_before_cache_mutation() {
-        let projector =
-            PinnedQ24ProjectionV1::new(config(2, 1, vec![8 * Q24, 8 * Q24])).expect("projector");
-        let mut cache = SharedFeatureCacheV2::new(2, 128).expect("cache");
+        let projector = PinnedQ24ProjectionV1::new(config(2, 1, vec![8 * Q24, 8 * Q24]))
+            .fixture_value("projector");
+        let mut cache = SharedFeatureCacheV2::new(2, 128).fixture_value("cache");
         assert_eq!(
             projector.project_into_cache(
                 &mut cache,
@@ -412,8 +415,8 @@ mod tests {
 
     #[test]
     fn projection_weights_change_the_selected_preprocessor_identity() {
-        let first = PinnedQ24ProjectionV1::new(config(2, 1, vec![Q24, 0])).expect("first");
-        let second = PinnedQ24ProjectionV1::new(config(2, 1, vec![0, Q24])).expect("second");
+        let first = PinnedQ24ProjectionV1::new(config(2, 1, vec![Q24, 0])).fixture_value("first");
+        let second = PinnedQ24ProjectionV1::new(config(2, 1, vec![0, Q24])).fixture_value("second");
         assert_ne!(first.projection_digest(), second.projection_digest());
         assert_ne!(
             first.projected_normalizer_digest(),

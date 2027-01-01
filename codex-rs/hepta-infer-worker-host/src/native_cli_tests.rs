@@ -11,6 +11,30 @@ const ABSOLUTE_JOURNAL_PATH: &str = if cfg!(windows) {
     "/journal"
 };
 
+#[track_caller]
+fn parsed<T, E: std::fmt::Debug>(result: Result<T, E>) -> T {
+    match result {
+        Ok(value) => value,
+        Err(error) => panic!("called `Result::unwrap()` on an `Err` value: {error:?}"),
+    }
+}
+
+#[track_caller]
+fn parse_error<T: std::fmt::Debug, E>(result: Result<T, E>) -> E {
+    match result {
+        Err(error) => error,
+        Ok(value) => panic!("called `Result::unwrap_err()` on an `Ok` value: {value:?}"),
+    }
+}
+
+#[track_caller]
+fn flag_position(index: Option<usize>) -> usize {
+    match index {
+        Some(value) => value,
+        None => panic!("called `Option::unwrap()` on a `None` value"),
+    }
+}
+
 fn required_arguments() -> Vec<String> {
     [
         "--profile",
@@ -57,7 +81,7 @@ fn complete_invocation_is_parsed_before_external_io() {
         .map(str::to_string),
     );
     assert_eq!(
-        parse(arguments).unwrap(),
+        parsed(parse(arguments)),
         Invocation::Run(Box::new(NativeCliOptions {
             agentd_socket: PathBuf::from("/agent.sock"),
             agent_id: "agent-1".into(),
@@ -88,7 +112,7 @@ fn independent_context_and_intelligence_cannot_be_combined() {
             .into_iter()
             .map(str::to_string),
     );
-    let Invocation::Run(options) = parse(arguments.clone()).unwrap() else {
+    let Invocation::Run(options) = parsed(parse(arguments.clone())) else {
         panic!("memory-only invocation should run");
     };
     assert_eq!(options.context_query, Some("question".into()));
@@ -108,7 +132,7 @@ fn independent_context_and_intelligence_cannot_be_combined() {
         .map(str::to_string),
     );
     assert_eq!(
-        parse(arguments).unwrap_err().to_string(),
+        parse_error(parse(arguments)).to_string(),
         "optional context query with intelligence requires a combined owner final-use port"
     );
 }
@@ -129,7 +153,7 @@ fn every_partial_intelligence_group_is_rejected_before_external_io() {
             }
         }
         assert_eq!(
-            parse(arguments).unwrap_err().to_string(),
+            parse_error(parse(arguments)).to_string(),
             "all four --intelligence-* arguments must be supplied together"
         );
     }
@@ -143,22 +167,18 @@ fn missing_required_arguments_and_invalid_flags_fail_during_parsing() {
         "--final-use-authority-config",
     ] {
         let mut arguments = required_arguments();
-        let position = arguments.iter().position(|value| value == flag).unwrap();
+        let position = flag_position(arguments.iter().position(|value| value == flag));
         arguments.drain(position..position + 2);
         assert_eq!(
-            parse(arguments).unwrap_err().to_string(),
+            parse_error(parse(arguments)).to_string(),
             format!("{flag} is required")
         );
     }
     let mut arguments = required_arguments();
-    let journal_index = arguments
-        .iter()
-        .position(|value| value == "--journal")
-        .unwrap()
-        + 1;
+    let journal_index = flag_position(arguments.iter().position(|value| value == "--journal")) + 1;
     arguments[journal_index] = "relative-journal".to_string();
     assert_eq!(
-        parse(arguments).unwrap_err().to_string(),
+        parse_error(parse(arguments)).to_string(),
         "--journal must be absolute"
     );
 
@@ -166,7 +186,7 @@ fn missing_required_arguments_and_invalid_flags_fail_during_parsing() {
     arguments.extend(["--timeout-ms".to_string(), "invalid".to_string()]);
     assert!(parse(arguments).is_err());
     assert!(parse(["--unknown".to_string(), "value".to_string()]).is_err());
-    assert_eq!(parse(["--help".to_string()]).unwrap(), Invocation::Help);
+    assert_eq!(parsed(parse(["--help".to_string()])), Invocation::Help);
 }
 
 #[test]

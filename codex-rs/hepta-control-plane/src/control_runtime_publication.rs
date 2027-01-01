@@ -1,7 +1,10 @@
 use std::fs;
 use std::fs::File;
 use std::fs::OpenOptions;
+use std::fs::TryLockError;
 use std::io::ErrorKind;
+use std::io::Read;
+use std::io::Seek;
 use std::io::Write;
 use std::path::Path;
 use std::path::PathBuf;
@@ -84,17 +87,32 @@ pub struct ControlRuntimePublicationV1 {
     pub publication_digest: Digest32,
 }
 
+/// Inputs used to validate and create one runtime publication.
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct ControlRuntimePublicationRequestV1 {
+    pub owner_id: StableId,
+    pub policy_epoch: u64,
+    pub kind: ControlRuntimePublicationKindV1,
+    pub subject_digest: Digest32,
+    pub payload: Vec<u8>,
+    pub journal_head: PlannerJournalHeadV1,
+    pub occurred_at_micros: u64,
+}
+
 impl ControlRuntimePublicationV1 {
     pub fn new(
-        owner_id: StableId,
         expected: ControlRuntimePublicationHeadV1,
-        policy_epoch: u64,
-        kind: ControlRuntimePublicationKindV1,
-        subject_digest: Digest32,
-        payload: Vec<u8>,
-        journal_head: PlannerJournalHeadV1,
-        occurred_at_micros: u64,
+        request: ControlRuntimePublicationRequestV1,
     ) -> Result<Self, ControlRuntimePublicationErrorV1> {
+        let ControlRuntimePublicationRequestV1 {
+            owner_id,
+            policy_epoch,
+            kind,
+            subject_digest,
+            payload,
+            journal_head,
+            occurred_at_micros,
+        } = request;
         if policy_epoch == 0 {
             return Err(ControlRuntimePublicationErrorV1::InvalidPolicyEpoch);
         }
@@ -688,30 +706,110 @@ fn io_error(operation: &'static str, kind: ErrorKind) -> ControlRuntimePublicati
     ControlRuntimePublicationErrorV1::Io { operation, kind }
 }
 
+const PUBLICATION_LOCK_MAGIC: &[u8] = b"HEPTA-CONTROL-PUBLICATION-LOCK-V1\n";
+
+// Keep one persistent lock inode; ownership ends when this file handle is closed.
 struct FileLockGuard {
-    path: PathBuf,
     _file: File,
 }
 
 impl FileLockGuard {
     fn acquire(path: &Path) -> Result<Self, ControlRuntimePublicationErrorV1> {
-        let file = match OpenOptions::new().write(true).create_new(true).open(path) {
-            Ok(file) => file,
-            Err(error) if error.kind() == ErrorKind::AlreadyExists => {
+        if let Ok(metadata) = fs::symlink_metadata(path)
+            && !metadata.file_type().is_file()
+        {
+            return Err(ControlRuntimePublicationErrorV1::Busy);
+        }
+        let mut options = OpenOptions::new();
+        options.read(true).write(true).truncate(false);
+        #[cfg(unix)]
+        {
+            use std::os::unix::fs::OpenOptionsExt;
+            options.mode(0o600).custom_flags(
+                (rustix::fs::OFlags::NOFOLLOW | rustix::fs::OFlags::NONBLOCK).bits() as i32,
+            );
+        }
+        #[cfg(windows)]
+        {
+            use std::os::windows::fs::OpenOptionsExt;
+            // Other writers may open and contend, but cannot delete or rename the locked file.
+            options.share_mode(0x0000_0001 | 0x0000_0002);
+        }
+        let (mut file, created) = match options.create_new(true).open(path) {
+            Ok(file) => (file, true),
+            Err(error) if error.kind() == ErrorKind::AlreadyExists => (
+                options
+                    .create_new(false)
+                    .create(false)
+                    .open(path)
+                    .map_err(|error| io_error("open publication lock", error.kind()))?,
+                false,
+            ),
+            Err(error) => return Err(io_error("create publication lock", error.kind())),
+        };
+        file.try_lock().map_err(|error| match error {
+            TryLockError::WouldBlock => ControlRuntimePublicationErrorV1::Busy,
+            TryLockError::Error(error) => io_error("acquire publication lock", error.kind()),
+        })?;
+        let opened = file
+            .metadata()
+            .map_err(|error| io_error("inspect publication lock", error.kind()))?;
+        let named = fs::symlink_metadata(path)
+            .map_err(|error| io_error("inspect publication lock path", error.kind()))?;
+        if !opened.is_file() || !named.file_type().is_file() {
+            return Err(ControlRuntimePublicationErrorV1::Busy);
+        }
+        #[cfg(unix)]
+        {
+            use std::os::unix::fs::MetadataExt;
+            if opened.dev() != named.dev()
+                || opened.ino() != named.ino()
+                || opened.nlink() != 1
+                || named.nlink() != 1
+                || opened.mode() & 0o077 != 0
+                || named.mode() & 0o077 != 0
+            {
                 return Err(ControlRuntimePublicationErrorV1::Busy);
             }
-            Err(error) => return Err(io_error("acquire publication lock", error.kind())),
-        };
-        Ok(Self {
-            path: path.to_path_buf(),
-            _file: file,
-        })
-    }
-}
-
-impl Drop for FileLockGuard {
-    fn drop(&mut self) {
-        let _ = fs::remove_file(&self.path);
+        }
+        if created {
+            if opened.len() != 0 || named.len() != 0 {
+                return Err(ControlRuntimePublicationErrorV1::Busy);
+            }
+            file.write_all(PUBLICATION_LOCK_MAGIC)
+                .map_err(|error| io_error("initialize publication lock", error.kind()))?;
+            file.sync_all()
+                .map_err(|error| io_error("sync publication lock", error.kind()))?;
+            let parent = path
+                .parent()
+                .filter(|parent| !parent.as_os_str().is_empty())
+                .unwrap_or_else(|| Path::new("."));
+            sync_parent(parent)?;
+            file.rewind()
+                .map_err(|error| io_error("rewind publication lock", error.kind()))?;
+        }
+        // An empty legacy sentinel may belong to a live writer that never takes an OS lock.
+        // Only the exact durable marker identifies this protocol; never adopt unknown bytes.
+        if file
+            .metadata()
+            .map_err(|error| io_error("inspect publication lock marker", error.kind()))?
+            .len()
+            != PUBLICATION_LOCK_MAGIC.len() as u64
+        {
+            return Err(ControlRuntimePublicationErrorV1::Busy);
+        }
+        let mut marker = [0_u8; PUBLICATION_LOCK_MAGIC.len()];
+        file.read_exact(&mut marker).map_err(|error| {
+            if error.kind() == ErrorKind::UnexpectedEof {
+                ControlRuntimePublicationErrorV1::Busy
+            } else {
+                io_error("read publication lock marker", error.kind())
+            }
+        })?;
+        if marker.as_slice() != PUBLICATION_LOCK_MAGIC {
+            return Err(ControlRuntimePublicationErrorV1::Busy);
+        }
+        Ok(Self { _file: file })
     }
 }
 
@@ -732,17 +830,19 @@ mod tests {
         payload: &[u8],
     ) -> ControlRuntimePublicationV1 {
         ControlRuntimePublicationV1::new(
-            id("control.runtime"),
             expected,
-            1,
-            ControlRuntimePublicationKindV1::DecisionCommitted,
-            Digest32::of_bytes(payload),
-            payload.to_vec(),
-            PlannerJournalHeadV1 {
-                sequence: 1,
-                entry_digest: digest("journal"),
+            ControlRuntimePublicationRequestV1 {
+                owner_id: id("control.runtime"),
+                policy_epoch: 1,
+                kind: ControlRuntimePublicationKindV1::DecisionCommitted,
+                subject_digest: Digest32::of_bytes(payload),
+                payload: payload.to_vec(),
+                journal_head: PlannerJournalHeadV1 {
+                    sequence: 1,
+                    entry_digest: digest("journal"),
+                },
+                occurred_at_micros: 10,
             },
-            10,
         )
         .expect("record")
     }
@@ -784,3 +884,7 @@ mod tests {
         ));
     }
 }
+
+#[cfg(test)]
+#[path = "control_runtime_publication_lock_tests.rs"]
+mod lock_tests;

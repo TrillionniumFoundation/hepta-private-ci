@@ -407,6 +407,7 @@ pub(super) fn qualify(
     dataset: &codex_hepta_learning_ledger::DatasetSnapshotReceiptV3,
     snapshot: &codex_hepta_learning_ledger::LedgerSnapshot,
     signing: &super::owners::Signing,
+    selection_id: StableId,
 ) -> (
     ProductQualificationReceiptV1,
     VerifiedSelfEvolutionSelectionV1,
@@ -420,6 +421,7 @@ pub(super) fn qualify(
         dataset,
         snapshot,
         signing,
+        selection_id,
     )
 }
 
@@ -451,6 +453,7 @@ pub(super) fn qualify_published_payload(
         dataset,
         snapshot,
         signing,
+        id("recipient-independent-selection"),
     )
 }
 
@@ -462,6 +465,7 @@ fn qualify_artifact(
     dataset: &codex_hepta_learning_ledger::DatasetSnapshotReceiptV3,
     snapshot: &codex_hepta_learning_ledger::LedgerSnapshot,
     signing: &super::owners::Signing,
+    selection_id: StableId,
 ) -> (
     ProductQualificationReceiptV1,
     VerifiedSelfEvolutionSelectionV1,
@@ -608,7 +612,7 @@ fn qualify_artifact(
         minimum_future_window_micros: minimum,
     };
     let selected_request = SelfEvolutionSelectionRequestV1 {
-        selection_id: id("recipient-independent-selection"),
+        selection_id,
         predecessor_id: id("baseline"),
         predecessor_generation,
         predecessor_artifact_digest: digest("baseline-model"),

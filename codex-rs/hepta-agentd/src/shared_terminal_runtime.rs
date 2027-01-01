@@ -26,6 +26,11 @@ use crate::SharedTerminalCandidateV1;
 use crate::SharedTerminalCellError;
 use crate::shared_terminal_clock::SharedTerminalClockV1;
 
+#[path = "shared_terminal_runtime_credit.rs"]
+mod credit;
+#[cfg(test)]
+#[path = "shared_terminal_runtime_credit_tests.rs"]
+mod credit_tests;
 #[path = "shared_terminal_lattice_runtime.rs"]
 mod lattice;
 #[path = "shared_terminal_pen_runtime.rs"]
@@ -300,79 +305,79 @@ impl SharedTerminalRuntimeOwnerV1 {
                     }
                 }
             };
-            let result = match result {
-                Ok(reply) => {
-                    if historical_only
-                        || (matches!(state.automation_admission_ready(), Ok(true))
-                            && !cancellation.is_cancelled())
-                    {
-                        Ok(reply)
-                    } else {
-                        self.models.clear();
-                        let recovery = match reply {
-                            SharedTerminalRuntimeReplyV1::Append(receipt) => Some(
-                                SharedTerminalRuntimeRecoveryV1::LedgerAcknowledged(*receipt),
-                            ),
-                            SharedTerminalRuntimeReplyV1::ParameterProposal(receipt) => Some(
-                                SharedTerminalRuntimeRecoveryV1::ParameterAcknowledged(receipt),
-                            ),
-                            SharedTerminalRuntimeReplyV1::Publication(publication) => {
-                                Some(SharedTerminalRuntimeRecoveryV1::PublicationAcknowledged(
-                                    publication.receipt().clone(),
-                                ))
-                            }
-                            SharedTerminalRuntimeReplyV1::AuthoredStoppingPublication(receipt) => {
-                                Some(SharedTerminalRuntimeRecoveryV1::PublicationAcknowledged(
-                                    receipt.publication,
-                                ))
-                            }
-                            SharedTerminalRuntimeReplyV1::HistoricalAuthoredStoppingPublication(
-                                receipt,
-                            ) => receipt.map(|receipt| {
-                                SharedTerminalRuntimeRecoveryV1::PublicationAcknowledged(
-                                    receipt.publication,
-                                )
-                            }),
-                            SharedTerminalRuntimeReplyV1::HistoricalAppend(receipt) => {
-                                receipt.map(|receipt| {
-                                    SharedTerminalRuntimeRecoveryV1::HistoricalAppend(*receipt)
-                                })
-                            }
-                            SharedTerminalRuntimeReplyV1::CanonicalProviderOutputRecovery(
-                                value,
-                            ) => match *value {
-                                CanonicalProviderOutputRecoveryV1::Historical {
-                                    receipt, ..
-                                } => Some(SharedTerminalRuntimeRecoveryV1::HistoricalAppend(
-                                    *receipt,
-                                )),
-                                _ => None,
-                            },
-                            SharedTerminalRuntimeReplyV1::CanonicalProviderOutputPrepared(_)
-                            | SharedTerminalRuntimeReplyV1::NativeTerminalPrepared(_)
-                            | SharedTerminalRuntimeReplyV1::NativeRetrievalTerminalPrepared(_)
-                            | SharedTerminalRuntimeReplyV1::Snapshot(_)
-                            | SharedTerminalRuntimeReplyV1::Dataset(_)
-                            | SharedTerminalRuntimeReplyV1::RetrievalDataset(_)
-                            | SharedTerminalRuntimeReplyV1::Candidate(_)
-                            | SharedTerminalRuntimeReplyV1::Loaded(_)
-                            | SharedTerminalRuntimeReplyV1::Prediction(_)
-                            | SharedTerminalRuntimeReplyV1::PenPhasePrediction(_)
-                            | SharedTerminalRuntimeReplyV1::LatticePrediction(_)
-                            | SharedTerminalRuntimeReplyV1::ThreeStepPrediction(_)
-                            | SharedTerminalRuntimeReplyV1::StoppingComparison(_) => None,
-                        };
-                        Err(SharedTerminalRuntimeErrorV1::AdmissionChanged {
-                            recovery: recovery.map(Box::new),
-                        })
-                    }
+            let result = result.and_then(|reply| {
+                if historical_only {
+                    Ok(reply)
+                } else {
+                    self.finish_reply(reply, &state, &cancellation)
                 }
-                Err(error) => Err(error),
-            };
+            });
             // Cancelling a producer future does not cancel an admitted operation.
             // A lost reply is reconciled through the existing durable owners.
             let _ = command.response.send(result);
             self.prune_models();
+        }
+    }
+
+    fn finish_reply(
+        &mut self,
+        reply: SharedTerminalRuntimeReplyV1,
+        state: &AgentdState,
+        cancellation: &CancellationToken,
+    ) -> Result<SharedTerminalRuntimeReplyV1, SharedTerminalRuntimeErrorV1> {
+        if matches!(state.automation_admission_ready(), Ok(true)) && !cancellation.is_cancelled() {
+            Ok(reply)
+        } else {
+            self.models.clear();
+            let recovery = match reply {
+                SharedTerminalRuntimeReplyV1::Append(receipt) => Some(
+                    SharedTerminalRuntimeRecoveryV1::LedgerAcknowledged(*receipt),
+                ),
+                SharedTerminalRuntimeReplyV1::ParameterProposal(receipt) => Some(
+                    SharedTerminalRuntimeRecoveryV1::ParameterAcknowledged(receipt),
+                ),
+                SharedTerminalRuntimeReplyV1::Publication(publication) => {
+                    Some(SharedTerminalRuntimeRecoveryV1::PublicationAcknowledged(
+                        publication.receipt().clone(),
+                    ))
+                }
+                SharedTerminalRuntimeReplyV1::AuthoredStoppingPublication(receipt) => Some(
+                    SharedTerminalRuntimeRecoveryV1::PublicationAcknowledged(receipt.publication),
+                ),
+                SharedTerminalRuntimeReplyV1::HistoricalAuthoredStoppingPublication(receipt) => {
+                    receipt.map(|receipt| {
+                        SharedTerminalRuntimeRecoveryV1::PublicationAcknowledged(
+                            receipt.publication,
+                        )
+                    })
+                }
+                SharedTerminalRuntimeReplyV1::HistoricalAppend(receipt) => receipt
+                    .map(|receipt| SharedTerminalRuntimeRecoveryV1::HistoricalAppend(*receipt)),
+                SharedTerminalRuntimeReplyV1::CanonicalProviderOutputRecovery(value) => {
+                    match *value {
+                        CanonicalProviderOutputRecoveryV1::Historical { receipt, .. } => {
+                            Some(SharedTerminalRuntimeRecoveryV1::HistoricalAppend(*receipt))
+                        }
+                        _ => None,
+                    }
+                }
+                SharedTerminalRuntimeReplyV1::CanonicalProviderOutputPrepared(_)
+                | SharedTerminalRuntimeReplyV1::NativeTerminalPrepared(_)
+                | SharedTerminalRuntimeReplyV1::NativeRetrievalTerminalPrepared(_)
+                | SharedTerminalRuntimeReplyV1::Snapshot(_)
+                | SharedTerminalRuntimeReplyV1::Dataset(_)
+                | SharedTerminalRuntimeReplyV1::RetrievalDataset(_)
+                | SharedTerminalRuntimeReplyV1::Candidate(_)
+                | SharedTerminalRuntimeReplyV1::Loaded(_)
+                | SharedTerminalRuntimeReplyV1::Prediction(_)
+                | SharedTerminalRuntimeReplyV1::PenPhasePrediction(_)
+                | SharedTerminalRuntimeReplyV1::LatticePrediction(_)
+                | SharedTerminalRuntimeReplyV1::ThreeStepPrediction(_)
+                | SharedTerminalRuntimeReplyV1::StoppingComparison(_) => None,
+            };
+            Err(SharedTerminalRuntimeErrorV1::AdmissionChanged {
+                recovery: recovery.map(Box::new),
+            })
         }
     }
 
@@ -547,18 +552,7 @@ impl SharedTerminalRuntimeOwnerV1 {
                 batch,
                 evidence,
             } => {
-                let receipt = learning.with_writer(
-                    |writer| -> Result<_, SharedTerminalRuntimeErrorV1> {
-                        Self::require_admission(state, cancellation)?;
-                        Ok(writer.append_credit_batch(
-                            predecessor,
-                            *batch,
-                            &evidence,
-                            clock.now()?,
-                        )?)
-                    },
-                )??;
-                Reply::Append(Box::new(receipt))
+                self.append_terminal_credit(predecessor, *batch, &evidence, state, cancellation)?
             }
             Request::HistoricalDecision {
                 predecessor,
@@ -660,15 +654,7 @@ impl SharedTerminalRuntimeOwnerV1 {
                 predecessor,
                 batch,
                 evidence,
-            } => {
-                let receipt = learning.with_writer(
-                    |writer| -> Result<_, SharedTerminalRuntimeErrorV1> {
-                        Self::require_admission(state, cancellation)?;
-                        Ok(writer.historical_credit_receipt(predecessor, &batch, &evidence)?)
-                    },
-                )??;
-                Reply::HistoricalAppend(receipt.map(Box::new))
-            }
+            } => self.read_terminal_credit(predecessor, &batch, &evidence, state, cancellation)?,
             Request::Freeze { plan, evidence } => {
                 let dataset = learning.with_writer(
                     |writer| -> Result<_, SharedTerminalRuntimeErrorV1> {

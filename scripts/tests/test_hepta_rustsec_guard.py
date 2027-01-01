@@ -76,6 +76,17 @@ class TrackedRustSecGuardTests(unittest.TestCase):
                 version = tuple(int(piece) for piece in package["version"].split("."))
                 self.assertGreaterEqual(version, (0, 4, 4))
 
+    def test_matrix_security_advisory_pins_cannot_regress(self):
+        """Resolved Matrix SDK and crypto packages must include the advisory fixes."""
+        lock_path = Path(__file__).resolve().parents[2] / "codex-rs" / "Cargo.lock"
+        packages = tomllib.loads(lock_path.read_text(encoding="utf-8"))["package"]
+        for package in packages:
+            if package["name"] not in {"matrix-sdk", "matrix-sdk-crypto"}:
+                continue  # Full removal of the affected package is permitted.
+            with self.subTest(package=package["name"], version=package["version"]):
+                version = tuple(int(piece) for piece in package["version"].split("."))
+                self.assertGreaterEqual(version, (0, 20, 1))
+
     def test_unrelated_existing_exceptions_are_not_silently_rewritten(self):
         policy = (
             "[advisories]\n"

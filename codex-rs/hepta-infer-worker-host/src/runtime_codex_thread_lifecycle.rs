@@ -330,6 +330,7 @@ fn validate_identity(value: &str, field: &'static str) -> Result<(), ThreadLifec
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::tests::FixtureValue as _;
 
     fn metrics() -> Arc<ThreadLifecycleMetrics> {
         Arc::new(ThreadLifecycleMetrics::default())
@@ -342,7 +343,7 @@ mod tests {
             7,
             metrics,
         )
-        .unwrap()
+        .required_value()
     }
 
     #[test]
@@ -350,13 +351,13 @@ mod tests {
         let metrics = metrics();
         {
             let mut guard = guard(Arc::clone(&metrics));
-            guard.mark_effect_entered().unwrap();
-            guard.mark_started("turn:one").unwrap();
-            guard.mark_terminal_observed("turn:one").unwrap();
-            guard.begin_cleanup().unwrap();
+            guard.mark_effect_entered().required_value();
+            guard.mark_started("turn:one").required_value();
+            guard.mark_terminal_observed("turn:one").required_value();
+            guard.begin_cleanup().required_value();
             guard
                 .complete_cleanup(ThreadCleanupDisposition::Unsubscribed)
-                .unwrap();
+                .required_value();
         }
         let snapshot = metrics.snapshot();
         assert_eq!(snapshot.prepared, 1);
@@ -375,11 +376,11 @@ mod tests {
         let metrics = metrics();
         {
             let mut guard = guard(Arc::clone(&metrics));
-            guard.begin_cleanup().unwrap();
-            guard.record_cleanup_failure().unwrap();
+            guard.begin_cleanup().required_value();
+            guard.record_cleanup_failure().required_value();
             guard
                 .complete_cleanup(ThreadCleanupDisposition::ConnectionClosed)
-                .unwrap();
+                .required_value();
         }
         let snapshot = metrics.snapshot();
         assert_eq!(snapshot.cleanup_attempted, 1);
@@ -394,13 +395,13 @@ mod tests {
         drop(guard(Arc::clone(&metrics)));
         {
             let mut value = guard(Arc::clone(&metrics));
-            value.mark_effect_entered().unwrap();
+            value.mark_effect_entered().required_value();
         }
         {
             let mut value = guard(Arc::clone(&metrics));
-            value.mark_effect_entered().unwrap();
-            value.mark_started("turn:one").unwrap();
-            value.mark_terminal_observed("turn:one").unwrap();
+            value.mark_effect_entered().required_value();
+            value.mark_started("turn:one").required_value();
+            value.mark_terminal_observed("turn:one").required_value();
         }
         let snapshot = metrics.snapshot();
         assert_eq!(snapshot.cleanup_failed, 3);
@@ -417,20 +418,20 @@ mod tests {
             value.mark_started("turn:one"),
             Err(ThreadLifecycleError::InvalidTransition { .. })
         ));
-        value.mark_effect_entered().unwrap();
-        value.mark_started("turn:one").unwrap();
+        value.mark_effect_entered().required_value();
+        value.mark_started("turn:one").required_value();
         assert_eq!(
             value.mark_terminal_observed("turn:other"),
             Err(ThreadLifecycleError::TurnMismatch)
         );
-        value.mark_terminal_observed("turn:one").unwrap();
-        value.begin_cleanup().unwrap();
+        value.mark_terminal_observed("turn:one").required_value();
+        value.begin_cleanup().required_value();
         assert_eq!(
             value.begin_cleanup(),
             Err(ThreadLifecycleError::CleanupAlreadyAttempted)
         );
         value
             .complete_cleanup(ThreadCleanupDisposition::Unsubscribed)
-            .unwrap();
+            .required_value();
     }
 }

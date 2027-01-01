@@ -28,14 +28,18 @@ impl Fixture {
             .await
             .unwrap();
         let access = CognitiveAccess::agent_private(owner);
-        let consumer = FederationConsumerAccess::new(agent_id(90), workspace("replay.consumer"));
+        let consumer =
+            FederationConsumerAccess::new(agent_id(/*suffix*/ 90), workspace("replay.consumer"));
         let purpose = SharedExperiencePurposeV1::Replay {
             parameter_scope: "domain.action-head".into(),
             artifact_consumer: consumer.agent_id().clone(),
         };
         let mut uses = Vec::new();
         for i in 0..count {
-            let raw = format!("PRIVATE CITATION {i}: {}", "unshared context ".repeat(256));
+            let raw = format!(
+                "PRIVATE CITATION {i}: {}",
+                "unshared context ".repeat(/*n*/ 256)
+            );
             let citation = store
                 .append_source(
                     &access,
@@ -238,8 +242,10 @@ async fn exact_consumer_purpose_policy_and_memory_revision_are_required() {
     let fixture = Fixture::new(/*owner*/ 1, /*count*/ 1).await;
     let other_workspace =
         FederationConsumerAccess::new(fixture.consumer.agent_id().clone(), workspace("other"));
-    let other_agent =
-        FederationConsumerAccess::new(agent_id(91), fixture.consumer.workspace_sha256().clone());
+    let other_agent = FederationConsumerAccess::new(
+        agent_id(/*suffix*/ 91),
+        fixture.consumer.workspace_sha256().clone(),
+    );
     for consumer in [&other_workspace, &other_agent] {
         assert!(matches!(
             with_shared_replay_sources_v1(
@@ -261,7 +267,7 @@ async fn exact_consumer_purpose_policy_and_memory_revision_are_required() {
         },
         SharedExperiencePurposeV1::Replay {
             parameter_scope: "domain.action-head".into(),
-            artifact_consumer: agent_id(91),
+            artifact_consumer: agent_id(/*suffix*/ 91),
         },
     ] {
         assert!(
@@ -401,12 +407,14 @@ async fn original_revoke_is_excluded_until_consumer_releases_real_transaction() 
             .build()
             .unwrap();
         for _ in 0..2 {
-            commands.recv_timeout(Duration::from_secs(5)).unwrap();
+            commands
+                .recv_timeout(Duration::from_secs(/*secs*/ 5))
+                .unwrap();
             let outcome = runtime.block_on(contender.revoke_shared_experience(&access, &receipt));
             result.send(outcome).unwrap();
         }
     });
-    let calls = AtomicUsize::new(0);
+    let calls = AtomicUsize::new(/*v*/ 0);
     let outcome = with_shared_replay_sources_v1(
         &fixture.consumer,
         &fixture.purpose,
@@ -414,10 +422,10 @@ async fn original_revoke_is_excluded_until_consumer_releases_real_transaction() 
         budget(),
         |entry| {
             entry.check_current().unwrap();
-            calls.fetch_add(1, Ordering::SeqCst);
+            calls.fetch_add(/*val*/ 1, Ordering::SeqCst);
             command.send(()).unwrap();
             let error = results
-                .recv_timeout(Duration::from_secs(2))
+                .recv_timeout(Duration::from_secs(/*secs*/ 2))
                 .unwrap()
                 .unwrap_err();
             assert!(
@@ -436,7 +444,7 @@ async fn original_revoke_is_excluded_until_consumer_releases_real_transaction() 
     );
     command.send(()).unwrap();
     results
-        .recv_timeout(Duration::from_secs(2))
+        .recv_timeout(Duration::from_secs(/*secs*/ 2))
         .unwrap()
         .unwrap();
     worker.join().unwrap();
@@ -474,7 +482,7 @@ async fn later_owner_failure_releases_earlier_owner_without_consuming() {
         .is_err()
     );
     tokio::time::timeout(
-        Duration::from_secs(2),
+        Duration::from_secs(/*secs*/ 2),
         first
             .store
             .revoke_shared_experience(&first.access, &first.uses[0]),
@@ -491,18 +499,19 @@ async fn callback_overrun_retains_outcome_and_never_claims_no_work() {
         maximum_elapsed_micros: 1_000_000,
         ..budget()
     };
-    let calls = AtomicUsize::new(0);
+    let calls = AtomicUsize::new(/*v*/ 0);
     let outcome = with_shared_replay_sources_v1(
         &fixture.consumer,
         &fixture.purpose,
         &[fixture.batch()],
         bounded,
         |entry| {
-            calls.fetch_add(1, Ordering::SeqCst);
+            calls.fetch_add(/*val*/ 1, Ordering::SeqCst);
             // A synchronous callback is deliberately not preempted. This one actual
             // elapsed-time test waits at most the admitted one-second interval.
             std::thread::sleep(
-                entry.deadline.saturating_duration_since(Instant::now()) + Duration::from_millis(1),
+                entry.deadline.saturating_duration_since(Instant::now())
+                    + Duration::from_millis(/*millis*/ 1),
             );
             "completion already happened"
         },
@@ -538,7 +547,7 @@ async fn cancellation_while_waiting_for_later_owner_releases_acquired_transactio
     let second_uses = second.uses.clone();
     let consumer = first.consumer.clone();
     let purpose = first.purpose.clone();
-    let calls = Arc::new(AtomicUsize::new(0));
+    let calls = Arc::new(AtomicUsize::new(/*v*/ 0));
     let entered = calls.clone();
     let task = tokio::spawn(async move {
         with_shared_replay_sources_v1(
@@ -556,12 +565,12 @@ async fn cancellation_while_waiting_for_later_owner_releases_acquired_transactio
             ],
             budget(),
             |_| {
-                entered.fetch_add(1, Ordering::SeqCst);
+                entered.fetch_add(/*val*/ 1, Ordering::SeqCst);
             },
         )
         .await
     });
-    tokio::time::timeout(Duration::from_secs(2), async {
+    tokio::time::timeout(Duration::from_secs(/*secs*/ 2), async {
         loop {
             match probe.pool.begin_with("BEGIN IMMEDIATE").await {
                 Ok(tx) => tx.rollback().await.unwrap(),
@@ -583,7 +592,7 @@ async fn cancellation_while_waiting_for_later_owner_releases_acquired_transactio
     blocker.rollback().await.unwrap();
     // Drop queues rollback, so wait for actual SQLite release rather than
     // assuming it happened synchronously with cancellation.
-    tokio::time::timeout(Duration::from_secs(2), async {
+    tokio::time::timeout(Duration::from_secs(/*secs*/ 2), async {
         loop {
             match probe.pool.begin_with("BEGIN IMMEDIATE").await {
                 Ok(tx) => {

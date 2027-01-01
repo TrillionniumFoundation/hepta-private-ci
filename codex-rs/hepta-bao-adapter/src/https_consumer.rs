@@ -282,13 +282,13 @@ impl BaoClient {
             .await?;
 
         // Re-sample authenticated time immediately before the irreversible
-        // boundary. Once this transition commits, timeout/transport uncertainty
-        // can never refund quota without signed terminal evidence.
+        // boundary. Only the caller that first commits this transition may
+        // contact the provider. Later callers can reconcile, not dispatch.
         let dispatch_time = authbus
             .observe_trusted_time_attestation(&evidence.trusted_time()?)
             .await?;
         let dispatched = authbus
-            .mark_dispatch_attempted(
+            .claim_dispatch_attempt(
                 &reservation.reservation_id,
                 reservation.revision,
                 effect_digest,
@@ -320,24 +320,15 @@ impl BaoClient {
                 ))
             }
             Err(error) if ambiguous_after_dispatch(error) => {
-                let time = authbus
-                    .observe_trusted_time_attestation(&evidence.trusted_time()?)
-                    .await;
-                match time {
-                    Ok(time) => {
-                        let _ = authbus
-                            .mark_indeterminate(
-                                &dispatched.reservation_id,
-                                dispatched.revision,
-                                time,
-                            )
-                            .await;
-                    }
-                    Err(_) => {
-                        // The durable DispatchAttempted row remains conservative;
-                        // restart reconciliation promotes it to Indeterminate.
-                    }
+                if let Ok(observed) = evidence.trusted_time()
+                    && let Ok(time) = authbus.observe_trusted_time_attestation(&observed).await
+                {
+                    let _ = authbus
+                        .mark_indeterminate(&dispatched.reservation_id, dispatched.revision, time)
+                        .await;
                 }
+                // Without fresh evidence, the durable attempt is still fenced
+                // and can be reconciled by reservation identity.
                 Err(BaoAuthBusError::Indeterminate {
                     reservation_id: dispatched.reservation_id,
                     provider_error: error,
@@ -515,47 +506,32 @@ async fn settle_observed<E: BaoAuthBusEvidenceProvider>(
     terminal_evidence_digest: Digest32,
     receipt: Option<BaoSecretReceipt>,
 ) -> Result<Option<BaoSecretReceipt>, BaoAuthBusError> {
-    let time = match authbus
-        .observe_trusted_time_attestation(&evidence.trusted_time()?)
-        .await
-    {
-        Ok(time) => time,
-        Err(error) => {
-            return Err(BaoAuthBusError::SettlementPending {
-                reservation_id: reservation.reservation_id.clone(),
-                receipt,
-                control_error: error.to_string(),
-            });
-        }
-    };
-    let signed = evidence.settlement_evidence(
-        reservation,
-        status,
-        observed_cost,
-        terminal_evidence_digest,
-        time.wall_time_ms(),
-    )?;
-    let issuer = match authbus
-        .settlement_issuer(&signed.claims.issuer_id, signed.claims.key_epoch)
-        .await
-    {
-        Ok(issuer) => issuer,
-        Err(error) => {
-            return Err(BaoAuthBusError::SettlementPending {
-                reservation_id: reservation.reservation_id.clone(),
-                receipt,
-                control_error: error.to_string(),
-            });
-        }
-    };
-    if let Err(error) = authbus.settle(&issuer, &signed, time).await {
-        return Err(BaoAuthBusError::SettlementPending {
+    let settlement = async {
+        let time = authbus
+            .observe_trusted_time_attestation(&evidence.trusted_time()?)
+            .await?;
+        let signed = evidence.settlement_evidence(
+            reservation,
+            status,
+            observed_cost,
+            terminal_evidence_digest,
+            time.wall_time_ms(),
+        )?;
+        let issuer = authbus
+            .settlement_issuer(&signed.claims.issuer_id, signed.claims.key_epoch)
+            .await?;
+        authbus.settle(&issuer, &signed, time).await?;
+        Ok::<(), BaoAuthBusError>(())
+    }
+    .await;
+    match settlement {
+        Ok(()) => Ok(receipt),
+        Err(error) => Err(BaoAuthBusError::SettlementPending {
             reservation_id: reservation.reservation_id.clone(),
             receipt,
             control_error: error.to_string(),
-        });
+        }),
     }
-    Ok(receipt)
 }
 
 fn ambiguous_after_dispatch(error: BaoClientError) -> bool {

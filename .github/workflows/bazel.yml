@@ -132,6 +132,17 @@ jobs:
             --test_verbose_timeout_warnings
             --build_metadata=COMMIT_SHA=${GITHUB_SHA}
           )
+          if [[ "${RUNNER_OS}" == "Linux" ]]; then
+            # Keep socket fixtures below a protected system ancestor when
+            # Bazel replaces /tmp. Both current owner overrides use this root.
+            linux_socket_tmpdir="$(mktemp -d /var/tmp/cbz.XXXXXX)"
+            trap 'rmdir -- "$linux_socket_tmpdir"' EXIT
+            bazel_test_args+=(
+              "--test_env=CODEX_BAZEL_LINUX_SOCKET_TMPDIR=${linux_socket_tmpdir}"
+              "--test_env=HEPTA_NATIVE_CAPTURE_TEST_TMPDIR=${linux_socket_tmpdir}"
+              "--sandbox_writable_path=${linux_socket_tmpdir}"
+            )
+          fi
           if [[ "${RUNNER_OS}" == "macOS" ]]; then
             # Darwin has a short Unix socket address limit. Use an owned,
             # canonical temporary directory rather than the long runner alias.
@@ -251,9 +262,10 @@ jobs:
     # Split the native Windows Bazel test leg across separate Windows hosts.
     # Build actions and host-loaded proc macros use the same MSVC ABI as the
     # test binaries, avoiding cross-ABI native archive linkage.
-    # Cold Windows shards can still be compiling Core at the 60-minute boundary.
-    # Use the existing 90-minute budget for every shard.
-    timeout-minutes: 90
+    # Shards 1 and 2 reached their one-hour job caps in run 52204042920.
+    # Private CI allows 120 minutes for cold builds; public shards retain 90.
+    # Target selection, per-test deadlines and failure handling stay unchanged.
+    timeout-minutes: ${{ github.repository == 'TrillionniumFoundation/hepta-private-ci' && 120 || 90 }}
     strategy:
       fail-fast: false
       matrix:
@@ -273,11 +285,16 @@ jobs:
       deployment: false
 
     steps:
-      - name: Enable Git long paths before checkout
+      - name: Enable Git long paths before checkout (Windows)
         if: runner.os == 'Windows'
-        shell: bash
-        working-directory: ${{ github.workspace }}
-        run: git config --global core.longpaths true
+        shell: pwsh
+        working-directory: ${{ runner.temp }}
+        run: |
+          $ErrorActionPreference = "Stop"
+          git config --global core.longpaths true
+          if ($LASTEXITCODE -ne 0) { throw "Failed to enable Git long paths" }
+          $longPaths = git config --get --bool core.longpaths
+          if ($LASTEXITCODE -ne 0 -or $longPaths -ne 'true') { throw "Git long paths verification failed" }
 
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
@@ -440,11 +457,16 @@ jobs:
       deployment: false
 
     steps:
-      - name: Enable Git long paths before checkout
+      - name: Enable Git long paths before checkout (Windows)
         if: runner.os == 'Windows'
-        shell: bash
-        working-directory: ${{ github.workspace }}
-        run: git config --global core.longpaths true
+        shell: pwsh
+        working-directory: ${{ runner.temp }}
+        run: |
+          $ErrorActionPreference = "Stop"
+          git config --global core.longpaths true
+          if ($LASTEXITCODE -ne 0) { throw "Failed to enable Git long paths" }
+          $longPaths = git config --get --bool core.longpaths
+          if ($LASTEXITCODE -ne 0 -or $longPaths -ne 'true') { throw "Git long paths verification failed" }
 
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
@@ -540,8 +562,9 @@ jobs:
 
   clippy:
     # The observed platforms were still compiling their full cold lint graphs.
-    # Use smaller Windows headroom without removing any lint flag or target.
-    timeout-minutes: ${{ matrix.os == 'windows-latest' && 90 || (matrix.os == 'ubuntu-24.04' || matrix.os == 'xcode-27') && 180 || 60 }}
+    # Windows job 162027209270 reached 6,741/7,064 actions at its 90-minute cap.
+    # Allow the complete cold build and lint graph to finish on every platform.
+    timeout-minutes: ${{ (matrix.os == 'windows-latest' || matrix.os == 'ubuntu-24.04' || matrix.os == 'xcode-27') && 180 || 60 }}
     strategy:
       fail-fast: false
       matrix:
@@ -567,11 +590,16 @@ jobs:
       deployment: false
 
     steps:
-      - name: Enable Git long paths before checkout
+      - name: Enable Git long paths before checkout (Windows)
         if: runner.os == 'Windows'
-        shell: bash
-        working-directory: ${{ github.workspace }}
-        run: git config --global core.longpaths true
+        shell: pwsh
+        working-directory: ${{ runner.temp }}
+        run: |
+          $ErrorActionPreference = "Stop"
+          git config --global core.longpaths true
+          if ($LASTEXITCODE -ne 0) { throw "Failed to enable Git long paths" }
+          $longPaths = git config --get --bool core.longpaths
+          if ($LASTEXITCODE -ne 0 -or $longPaths -ne 'true') { throw "Git long paths verification failed" }
 
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
@@ -657,7 +685,7 @@ jobs:
   verify-release-build:
     # Cold release-configuration checks need toolchain build headroom.
     # Keep debug-assertion flags, native ABI selection, and every release target.
-    timeout-minutes: ${{ matrix.os == 'windows-latest' && 90 || (matrix.os == 'ubuntu-24.04' || matrix.os == 'xcode-27') && 180 || 60 }}
+    timeout-minutes: ${{ matrix.os == 'windows-latest' && (github.repository == 'TrillionniumFoundation/hepta-private-ci' && 120 || 90) || (matrix.os == 'ubuntu-24.04' || matrix.os == 'xcode-27') && 180 || 60 }}
     strategy:
       fail-fast: false
       matrix:
@@ -679,11 +707,16 @@ jobs:
       deployment: false
 
     steps:
-      - name: Enable Git long paths before checkout
+      - name: Enable Git long paths before checkout (Windows)
         if: runner.os == 'Windows'
-        shell: bash
-        working-directory: ${{ github.workspace }}
-        run: git config --global core.longpaths true
+        shell: pwsh
+        working-directory: ${{ runner.temp }}
+        run: |
+          $ErrorActionPreference = "Stop"
+          git config --global core.longpaths true
+          if ($LASTEXITCODE -ne 0) { throw "Failed to enable Git long paths" }
+          $longPaths = git config --get --bool core.longpaths
+          if ($LASTEXITCODE -ne 0 -or $longPaths -ne 'true') { throw "Git long paths verification failed" }
 
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
