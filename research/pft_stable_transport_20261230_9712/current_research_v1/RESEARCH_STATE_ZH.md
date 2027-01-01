@@ -100,3 +100,11 @@ main推进到99041e08440d9952b81fee198cb62eea6642189c。Root全文复核cell_hea
 Root已准入唯一正常request pft971240-cell-gated-native88-colab-v1，先create-only源暂存并核完整身份，再普通plan/execute，明确终态后collect全部原件。provider/profile仍为Colab CPU600秒、32MiB产物，预算不扩张。此处是实际请求准入记录，尚无本轮模型通过结论；transport/setup、science wait4、原始输出收取都按实测记录。CLI源码已独立确认execute和collect不带--json；collect的32MiB和controller900秒为本轮明确参数，不冒称恢复出的旧命令。
 
 [早停独立符号审阅](../cell_gate_early_exit_static_peer_v1/STATIC_EARLY_EXIT_PEER_V1_ZH.md)已通过，0重跑140query。新的HIA完整12×128动态buffer门正在准备；旧V2 Q16 helper实际结果与原native88 full-scan源码保持不变。
+
+## 新候选实际完成：12个可分离局部权重解
+
+[新理论](../disjoint_local_rank_one_v1/THEORY_V1_ZH.md)给出互不相交量化支持、每Cell最小范数闭式解、直接和最优性、确定性边界控制解，以及只给target token时的一维凸投影。全部结论明确父模型、特征和支持等附加条件，未把它们解释为一般FBSDE历史全参数可辨识。
+
+[唯一实际构造](../disjoint_local_rank_one_v1/ACTUAL_RESULTS_V1_ZH.md)已完成12个rank-one编辑：36/36精确终端等式、12/12能量恒等式、4608/4608独立F32中点检查、11/11固定边界控制通过。18432B候选SHA65e92cc316ce7fc280913d4c924b98d0ccf939f6f017b5f7185d8d4a6640f10d；完整有理参数和F32原词已留存，最大storage-only终端残差约2.1645e-7。202130次高层运算/比较/化简与4372875次gcd除余、最大904bit均记录；425ms仅Date.now粗观察，CPU/RSS未知。
+
+新支持由保存距离计算，66对球不交且包含于原支持；没有重新模型前向或门query。全部12补丁连同中心/半径基础字段需24672B，原7776B共享场保持原样。实际机器margin/递归、typed field owner和物理多运营商执行仍待独立验证；已请求独立定理/源码审阅，未提前写成通过。
