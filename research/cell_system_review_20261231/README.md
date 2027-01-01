@@ -194,3 +194,7 @@ PRED原唯一调用恢复后仍无可读终态，原/tmp目录缺失；[最新�
 ### h/a R1 公开材料修正
 
 仓库为 public。当前版本以 [公开运行摘要](finite_attempt_reference_r1_results/PUBLIC_RUNTIME_RECEIPT.json) 代替 7 份原始主机环境记录；原始字节已私密保管，数学源码与全部原始数值结果不变。旧 Git 历史未改写，原元数据仍可能存在于旧对象。此修正新增科学执行 0 次；详见 [结果说明](finite_attempt_reference_r1_results/RESULTS_ZH.md)。
+
+## 多代采用判据与 HIA R2 实际结果
+
+[多代采用判据](rsi_acceptance_r0/RSI_ACCEPTANCE_SEQUENCE_THEORY_ZH.md)补充跨确认轮次的错误预算、完整任务流统计单位和未决区间处理；精确有理数参考的原46项算术检查通过，独立静态审查完成，真实Agent任务/HIA调用/采用均为0。[HIA R2原件核对](finite_native_bridge/NATIVE_R2_RESULT_ZH.md)确认首个CoreVM case达到10M步上限，outer1、native0；接口复核已定位固定预算入口，下一步推进ABI保持优化。

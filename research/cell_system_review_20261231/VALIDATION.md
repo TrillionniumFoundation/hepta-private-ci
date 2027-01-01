@@ -487,3 +487,11 @@ Library V5 已实际保存 336 成员、3,177,426 B，SHA256 `f81cad6488e9fec671
 ## 49. 发布目录树纠正
 
 `f7700ef7` 报告发布时漏传基础树，目录仅含 8 份报告。`997da698` 已恢复发布前完整树并保留该 8 份更新，未 force/未改写历史。逐层 Git 对象比对覆盖 384 个未改目录项或子树，差异恰为预期 8 文件。其余源码与原完整父版本完全同对象。详见 [恢复记录](PUBLICATION_TREE_RECOVERY_ZH.md)。恢复没有重新运行科学或测试任务。
+
+## 50. 多代 RSI 采用判据的精确算术参考
+
+见 `rsi_acceptance_r0/`。条件独立的新确认单位、预先固定 n/K/δ/成本尺度下，分配 α/[t(t+1)K]，使用有理数 log 上界和正 gap 检查。原一次46项合成算术检查全PASS，child/outer0，参考内部0.237658s、runner0.432715s，源码前后不变；独立审查仅静读。真实Agent任务、HIA、采用均0。旧holdout不可恢复独立，owner轮次/α/单位身份持久化和完整有限位宽ABI尚未闭合。
+
+## 51. HIA 桥接 R2 的实际步数阻断
+
+原唯一 `1a2cef85a16-13a23-6215`：service1、compiler emissions2、CoreVM reference process1/case1，10000001步触发10M上限，正常case0/native0/owner未获取。reference确定终止9.383853094s、wrapper失败19.354855492s、outer1且输出完整。104成员原件逐103个hash核验，失败及不完整全成本保持。固定4959的公开context无steps参数；source-only接口审查不是新运行资格。见 `finite_native_bridge/NATIVE_R2_RESULT_ZH.md`。
