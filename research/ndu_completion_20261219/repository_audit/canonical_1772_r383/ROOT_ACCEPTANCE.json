@@ -1,0 +1,63 @@
+{
+  "schema": "root-canonical-audit-ordered-join-v1",
+  "baseline": "85f378d4738b655294ff3b31647a2817ba87232c",
+  "total": 3898,
+  "accepted_before": 1755,
+  "new_full_read": 17,
+  "accepted_after": 1772,
+  "remaining": 2126,
+  "joins": [
+    {
+      "package_blob": "e5d38ef3675dc3908a354884365734a8508f22e4",
+      "package_pin": {
+        "bytes": 149146,
+        "sha256": "2e8223627a0e2092314f2f7376bc2ac964440e83e5b44cbfc22ee71e75d8fbac"
+      },
+      "added": 5,
+      "after_remaining": {
+        "count": 2138,
+        "bytes": 363010,
+        "sha256": "afa5bd7329840bf657c31ef15cf616e28df2b5b7233d284722ab771dd7c406eb"
+      }
+    },
+    {
+      "package_blob": "7efe1f4008a80dc44fd8c73e7708c1e2b8d1ed47",
+      "package_pin": {
+        "bytes": 135381,
+        "sha256": "ac83c345166d8f3cdbf10ec8ecdfd1f9d8e6e7778f9bf9c3f84301ae7ff0015e"
+      },
+      "added": 7,
+      "after_remaining": {
+        "count": 2131,
+        "bytes": 361780,
+        "sha256": "61ec278ab29575aad6a810125b0bd712d898ba8e3298713c74925d41de6b561d"
+      }
+    },
+    {
+      "package_blob": "53dd058b24a62b7650f125dcef77531eec9f601c",
+      "package_pin": {
+        "bytes": 271853,
+        "sha256": "81281aa86e9d09fe17f62834994c6e1d760113613e79e1efd5a7a263d5d80422"
+      },
+      "added": 5,
+      "after_remaining": {
+        "count": 2126,
+        "bytes": 360885,
+        "sha256": "6975cb693e88ea3c9a8af1f2be8154e6a90df13b826358054db1e7e85c4dc875"
+      }
+    }
+  ],
+  "root_review": "All member pins, complete per-file coverage ranges, EOF, source identities, ordered remaining-list deltas, full fresh Git source text readbacks, notes and findings checked.",
+  "fresh_ref": "bf3742338d4ca4ba6f6c3f16ec89dd6d70667d33",
+  "later_source_fix": {
+    "commit": "152da20d6fb217a66146f1759e36392717012927",
+    "paths": [
+      "codex-rs/thread-store/src/local/rollout_migration.rs",
+      "codex-rs/thread-store/src/local/rollout_migration/publish.rs"
+    ],
+    "status": "source-only directory sync fix; new regression gate not run"
+  },
+  "new_test_execution": 0,
+  "canonical_credit_for_support_or_tests": 0,
+  "status": "ROOT_ACCEPTED_PENDING_PUBLICATION"
+}
