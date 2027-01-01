@@ -1,0 +1,88 @@
+{
+  "schema": "joint-bounded-score.author-source-scope.v1",
+  "state": "SOURCE_ONLY_REVIEW_REQUIRED",
+  "author": "general_ndu_solver",
+  "new_namespace": "joint_bounded_score_v1",
+  "basis": {
+    "paper": "7cb2a800de3b789402b1c5af3ba2337e834d7c61",
+    "independent_math": "7fc803b97530ab0e7f3bfc600146db502043102b",
+    "root_math_acceptance": "61441b5a6fe817d4b08663300eed26d675891e80"
+  },
+  "new_python_lines": {
+    "production": 341,
+    "ordinary_tests": 150,
+    "total": 491
+  },
+  "unchanged_runtime_lines": 316,
+  "new_entry": "evaluate(Input, expected_scope=Scope, work=caller_owned_take_check, progress=fresh_Progress)",
+  "representation": {
+    "fraction_input_bits": 128,
+    "all_input_denominator_lcm_bits": 128,
+    "arithmetic_hard_cap": 4096,
+    "proved_canonical_denominator_bits": 1409,
+    "proved_canonical_numerator_bits": 1417,
+    "proved_naive_multiply_bits": 2834,
+    "proved_naive_add_sub_bits": 2827,
+    "proved_p256_scaled_numerator_bits": 1665
+  },
+  "work": {
+    "max_input_fractions": 4105,
+    "max_fraction_arithmetic_steps": 37188,
+    "max_total_steps": 43489,
+    "max_reservation_units": 43714,
+    "max_explicit_checks": 86978,
+    "max_p256_calls": 25
+  },
+  "dependency_closure": {
+    "runtime_stdlib": [
+      "dataclasses",
+      "fractions",
+      "math"
+    ],
+    "work_stdlib": [
+      "time"
+    ],
+    "original_p256": [
+      "science_repo/categorical256_ndu_interval_v1/__init__.py",
+      "science_repo/categorical256_ndu_interval_v1/interval_fixed.py",
+      "science_repo/categorical256_ndu_interval_v1/elementary.py"
+    ],
+    "original_work": "science_repo/joint_bounded_score_v1/inherited_work.py",
+    "work_origin": "Byte-identical to original fixed_law_multimodal_optimizer_v2/control.py, blob2f6327145a601bc3cdc58f3e7b1fd7d99ebf7830. Namespace relocation is explicit, not source provenance authentication.",
+    "test_only": [
+      "unittest"
+    ],
+    "basis_only": [
+      "consumer_contract.py",
+      "consumer_evaluation.py",
+      "consumer_interval_math.py"
+    ]
+  },
+  "unknowns": {
+    "calibration_coverage": null,
+    "physical_cost": null,
+    "ideal_probability_error": null,
+    "root_gradient_error": null
+  },
+  "limitations": [
+    "A leaf, not an NDU solver or robust value producer.",
+    "No legacy M20 type or32-bit gate is changed.",
+    "All matrix/utility/weight inputs are fixed for this call; true paired law and fees remain caller obligations.",
+    "New signed NDU consumer and completeP0/rootL/U0/gradient assembly are not implemented.",
+    "No full-parameter or physical decoder global optimality claim."
+  ],
+  "author_validation": "Hand reading and mathematical bounds plus immutable text identity only; not an independent implementation review.",
+  "actual": {
+    "ast": 0,
+    "candidate_imports": 0,
+    "fixtures": 0,
+    "candidates": 0,
+    "references": 0,
+    "tests": 0,
+    "models": 0,
+    "providers": 0,
+    "refs": 0
+  },
+  "environment_note": "Earlier long source-text preparation calls were aborted before dispatch; retained complete text was assembled in bounded cached segments. No partial candidate was executed.",
+  "execution_permission": "DENY_ALL"
+}

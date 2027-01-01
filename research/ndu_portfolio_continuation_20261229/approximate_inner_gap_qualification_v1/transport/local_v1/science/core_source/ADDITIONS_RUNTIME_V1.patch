@@ -1,0 +1,452 @@
+diff --git a/science_repo/approximate_inner_gap_v1/contract.py b/science_repo/approximate_inner_gap_v1/contract.py
+new file mode 100644
+--- /dev/null
++++ b/science_repo/approximate_inner_gap_v1/contract.py
+@@ -0,0 +1,112 @@
++"""Exact signed simplex-gap input; caller labels are declarations only."""
++
++from dataclasses import dataclass
++from fractions import Fraction
++
++from .work import GapError, calculate, compare, fraction_input
++
++
++@dataclass(frozen=True)
++class CallerScope:
++    task_id: str
++    law_id: str
++    model_id: str
++    fee_id: str
++    point_id: str
++    epoch: int
++
++
++@dataclass(frozen=True)
++class GapInput:
++    scope: CallerScope
++    payoff_range: Fraction
++    epsilon: Fraction
++    weights: tuple
++    value_lower: Fraction
++    model_value_upper: Fraction
++    gradient_lower: tuple
++    gradient_upper: tuple
++
++
++@dataclass(frozen=True)
++class VertexRecord:
++    index: int
++    vertex: tuple
++    directions: tuple
++    selected_gradient: tuple
++    products: tuple
++    cumulative: tuple
++
++
++@dataclass(frozen=True)
++class GapResult:
++    source: GapInput
++    radius: Fraction
++    vertices: tuple
++    maximizing_vertex: int
++    support_upper: Fraction
++    uncapped_value_upper: Fraction
++    value_upper: Fraction
++    inner_error_upper: Fraction
++    gap_upper: Fraction
++    execution_permission: str = "DENY_ALL"
++    calibration_coverage: object = None
++    physical_cost: object = None
++    physical_model_feasibility: object = None
++
++
++def validate(value, work):
++    def schema():
++        if type(value) is not GapInput or type(value.scope) is not CallerScope:
++            raise GapError("INPUT_TYPE")
++        scope = value.scope
++        for label in (scope.task_id, scope.law_id, scope.model_id,
++                      scope.fee_id, scope.point_id):
++            if type(label) is not str or not 1 <= len(label) <= 64:
++                raise GapError("SCOPE")
++            if not label.isascii() or any(ord(c) < 33 or ord(c) > 126 for c in label):
++                raise GapError("SCOPE")
++        if type(scope.epoch) is not int or not 0 <= scope.epoch < 2**64:
++            raise GapError("SCOPE")
++        rows = (value.weights, value.gradient_lower, value.gradient_upper)
++        if any(type(row) is not tuple for row in rows):
++            raise GapError("SHAPE")
++        k = len(value.weights)
++        if not 1 <= k <= 4 or any(len(row) != k for row in rows):
++            raise GapError("SHAPE")
++        return k
++
++    k = work.perform("admit", "schema", schema)
++    scalars = (("M", value.payoff_range), ("epsilon", value.epsilon),
++               ("L", value.value_lower), ("U0", value.model_value_upper))
++    for name, number in scalars:
++        fraction_input(work, name, number)
++    for i in range(k):
++        for name, row in (("w", value.weights), ("g_low", value.gradient_lower),
++                          ("g_high", value.gradient_upper)):
++            fraction_input(work, f"{name}/{i}", row[i])
++    zero, one = Fraction(0), Fraction(1)
++    if compare(work, value.payoff_range, zero, "M_positive") <= 0:
++        raise GapError("M_POSITIVE")
++    if compare(work, value.epsilon, zero, "epsilon_nonnegative") < 0:
++        raise GapError("EPSILON")
++    if compare(work, value.epsilon, Fraction(1, k), "epsilon_cap") > 0:
++        raise GapError("EPSILON")
++    negative_m = calculate(work, "mul", value.payoff_range, -one, "negative_M")
++    if compare(work, value.value_lower, negative_m, "L_floor") < 0:
++        raise GapError("VALUE_RANGE")
++    if compare(work, value.value_lower, value.model_value_upper, "L_U0") > 0:
++        raise GapError("VALUE_ORDER")
++    if compare(work, value.model_value_upper, zero, "U0_ceiling") > 0:
++        raise GapError("VALUE_RANGE")
++    total = zero
++    for i in range(k):
++        if compare(work, value.weights[i], value.epsilon, f"weight_floor/{i}") < 0:
++            raise GapError("WEIGHT_DOMAIN")
++        if compare(work, value.gradient_lower[i], value.gradient_upper[i], f"gradient_order/{i}") > 0:
++            raise GapError("GRADIENT_ORDER")
++        total = calculate(work, "add", total, value.weights[i], f"weight_sum/{i}")
++    if compare(work, total, one, "weight_sum_one") != 0:
++        raise GapError("WEIGHT_SUM")
++    work.admitted_input = value
++    return k
+diff --git a/science_repo/approximate_inner_gap_v1/work.py b/science_repo/approximate_inner_gap_v1/work.py
+new file mode 100644
+--- /dev/null
++++ b/science_repo/approximate_inner_gap_v1/work.py
+@@ -0,0 +1,160 @@
++"""One-use, caller-held partial work; no I/O, roots, or model calls."""
++
++from fractions import Fraction
++from math import gcd
++from time import monotonic_ns
++
++INPUT_BITS = 512
++INTERMEDIATE_BITS = 8192
++MAX_OPERATIONS = 128
++MAX_SECONDS_NS = 5_000_000_000
++
++
++class GapError(ValueError):
++    def __init__(self, code):
++        self.code = code
++        super().__init__(code)
++
++
++class GapDeadline(TimeoutError):
++    code = "DEADLINE"
++
++
++class GapWork:
++    def __init__(self, *, deadline_ns, operation_limit=MAX_OPERATIONS, checkpoint=None):
++        if type(deadline_ns) is not int or not 0 <= deadline_ns < 2**64:
++            raise GapError("DEADLINE_CONFIG")
++        if type(operation_limit) is not int or not 1 <= operation_limit <= MAX_OPERATIONS:
++            raise GapError("BUDGET_CONFIG")
++        if checkpoint is not None and not callable(checkpoint):
++            raise GapError("CHECKPOINT_CONFIG")
++        self.started_ns = monotonic_ns()
++        self.deadline_ns = min(deadline_ns, self.started_ns + MAX_SECONDS_NS)
++        self.operation_limit = operation_limit
++        self._hook = checkpoint
++        self.public_attempts = 0
++        self.public_returns = 0
++        self.attempts = 0
++        self.completed = 0
++        self.by_kind = {}
++        self.trace = []
++        self.pending = None
++        self.admitted_input = None
++        self.provisional_result = None
++        self.primary = None
++        self.secondary = []
++        self.expired = False
++        self.status = "NEW"
++        self.checkpoint_attempts = 0
++        self.checkpoint_completed = 0
++        self.last_clock_ns = self.started_ns
++
++    def claim(self):
++        self.public_attempts += 1
++        if self.public_attempts != 1:
++            raise GapError("WORK_REUSED")
++        self.status = "ENTERED"
++
++    def check(self, stage):
++        self.checkpoint_attempts += 1
++        self.last_clock_ns = monotonic_ns()
++        if self.expired or self.last_clock_ns >= self.deadline_ns:
++            self.expired = True
++            raise GapDeadline(stage)
++        if self._hook is not None:
++            try:
++                self._hook(stage)
++            except BaseException:
++                try:
++                    self.last_clock_ns = monotonic_ns()
++                    self.expired |= self.last_clock_ns >= self.deadline_ns
++                except BaseException as secondary:
++                    self.secondary.append(secondary)
++                raise
++        self.last_clock_ns = monotonic_ns()
++        if self.last_clock_ns >= self.deadline_ns:
++            self.expired = True
++            raise GapDeadline(stage)
++        self.checkpoint_completed += 1
++
++    def perform(self, kind, stage, function, operands=()):
++        self.attempts += 1
++        self.pending = (kind, stage)
++        if self.attempts > self.operation_limit:
++            raise GapError("OPERATION_BUDGET")
++        self.check(stage + ":before")
++        result = function()
++        self.trace.append((kind, stage, operands, result))
++        self.completed += 1
++        self.by_kind[kind] = self.by_kind.get(kind, 0) + 1
++        self.pending = None
++        self.check(stage + ":after")
++        return result
++
++    def fail(self, primary):
++        self.primary = primary
++        self.status = "FAILED"
++
++
++def _bits(number):
++    return abs(number).bit_length()
++
++
++def _width(numerator_bits, denominator_bits):
++    if max(numerator_bits, denominator_bits) > INTERMEDIATE_BITS:
++        raise GapError("INTERMEDIATE_BITS")
++
++
++def _fraction(number, cap):
++    if type(number) is not Fraction:
++        raise GapError("FRACTION_TYPE")
++    n, d = number.numerator, number.denominator
++    if type(n) is not int or type(d) is not int:
++        raise GapError("FRACTION_TYPE")
++    if max(_bits(n), _bits(d)) > cap:
++        raise GapError("INPUT_BITS" if cap == INPUT_BITS else "INTERMEDIATE_BITS")
++    if d <= 0 or gcd(abs(n), d) != 1:
++        raise GapError("FRACTION_CANONICAL")
++    return number
++
++
++def fraction_input(work, stage, value):
++    return work.perform("input", stage, lambda: _fraction(value, INPUT_BITS))
++
++
++def calculate(work, kind, left, right, stage):
++    def operation():
++        _fraction(left, INTERMEDIATE_BITS)
++        _fraction(right, INTERMEDIATE_BITS)
++        a, b = left.numerator, left.denominator
++        c, d = right.numerator, right.denominator
++        if kind == "mul":
++            first, second = gcd(abs(a), d), gcd(abs(c), b)
++            a, d, c, b = a // first, d // first, c // second, b // second
++            _width(_bits(a) + _bits(c), _bits(b) + _bits(d))
++            result = Fraction(a * c, b * d)
++        elif kind in ("add", "sub"):
++            common = gcd(b, d)
++            lb, rd = b // common, d // common
++            _width(max(_bits(a) + _bits(rd), _bits(c) + _bits(lb)) + 1,
++                   _bits(lb) + _bits(d))
++            numerator = a * rd + c * lb if kind == "add" else a * rd - c * lb
++            result = Fraction(numerator, lb * d)
++        else:
++            raise GapError("INTERNAL_OPERATION")
++        return _fraction(result, INTERMEDIATE_BITS)
++    return work.perform(kind, stage, operation, (left, right))
++
++
++def compare(work, left, right, stage):
++    def operation():
++        _fraction(left, INTERMEDIATE_BITS)
++        _fraction(right, INTERMEDIATE_BITS)
++        a, b = left.numerator, left.denominator
++        c, d = right.numerator, right.denominator
++        common = gcd(b, d)
++        lb, rd = b // common, d // common
++        _width(max(_bits(a) + _bits(rd), _bits(c) + _bits(lb)), 1)
++        l, r = a * rd, c * lb
++        return (l > r) - (l < r)
++    return work.perform("compare", stage, operation, (left, right))
+diff --git a/science_repo/approximate_inner_gap_v1/kernel.py b/science_repo/approximate_inner_gap_v1/kernel.py
+new file mode 100644
+--- /dev/null
++++ b/science_repo/approximate_inner_gap_v1/kernel.py
+@@ -0,0 +1,64 @@
++"""Exact global upper-gap bound for one declared complete fixed model."""
++
++from fractions import Fraction
++
++from .contract import GapResult, VertexRecord, validate
++from .work import GapError, GapWork, calculate, compare
++
++
++def compute_gap(value, *, work):
++    if type(work) is not GapWork:
++        raise GapError("WORK_TYPE")
++    work.claim()
++    try:
++        work.check("entry")
++        k = validate(value, work)
++        zero, one = Fraction(0), Fraction(1)
++        scaled_floor = calculate(work, "mul", Fraction(k), value.epsilon, "K_epsilon")
++        radius = calculate(work, "sub", one, scaled_floor, "radius")
++        corner = calculate(work, "add", value.epsilon, radius, "corner")
++        vertices = []
++        support, maximizing = None, None
++        for j in range(k):
++            point, directions, chosen, products, sums = [], [], [], [], []
++            total = zero
++            for i in range(k):
++                vertex_coordinate = corner if i == j else value.epsilon
++                direction = calculate(work, "sub", vertex_coordinate, value.weights[i],
++                                      f"vertex/{j}/direction/{i}")
++                sign = compare(work, direction, zero, f"vertex/{j}/sign/{i}")
++                gradient = value.gradient_upper[i] if sign >= 0 else value.gradient_lower[i]
++                product = calculate(work, "mul", gradient, direction,
++                                    f"vertex/{j}/product/{i}")
++                total = calculate(work, "add", total, product, f"vertex/{j}/sum/{i}")
++                point.append(vertex_coordinate)
++                directions.append(direction)
++                chosen.append(gradient)
++                products.append(product)
++                sums.append(total)
++            vertices.append(VertexRecord(j, tuple(point), tuple(directions),
++                                         tuple(chosen), tuple(products), tuple(sums)))
++            if support is None:
++                support, maximizing = total, j
++            elif compare(work, total, support, f"vertex/{j}/maximum") > 0:
++                support, maximizing = total, j
++        if compare(work, support, zero, "support_nonnegative") < 0:
++            raise GapError("INCONSISTENT_SUPPORT")
++        uncapped = calculate(work, "add", value.model_value_upper, support, "upper_uncapped")
++        upper = uncapped if compare(work, uncapped, zero, "upper_cap") <= 0 else zero
++        inner = calculate(work, "sub", value.model_value_upper, value.value_lower, "inner_error")
++        gap = calculate(work, "sub", upper, value.value_lower, "gap")
++        if compare(work, gap, zero, "gap_nonnegative") < 0:
++            raise GapError("INCONSISTENT_GAP")
++        if compare(work, gap, value.payoff_range, "gap_range") > 0:
++            raise GapError("INCONSISTENT_GAP")
++        result = GapResult(value, radius, tuple(vertices), maximizing, support,
++                           uncapped, upper, inner, gap)
++        work.provisional_result = result
++        work.check("final")
++        work.status = "RETURNED"
++        work.public_returns = 1
++        return result
++    except BaseException as primary:
++        work.fail(primary)
++        raise
+diff --git a/science_repo/approximate_inner_gap_v1/wire.py b/science_repo/approximate_inner_gap_v1/wire.py
+new file mode 100644
+--- /dev/null
++++ b/science_repo/approximate_inner_gap_v1/wire.py
+@@ -0,0 +1,82 @@
++"""Bounded diagnostic JSON; this observer does not authorize execution."""
++
++from dataclasses import fields
++from fractions import Fraction
++import json
++
++from .contract import CallerScope, GapInput, GapResult, VertexRecord
++from .work import GapDeadline, GapError, GapWork, INTERMEDIATE_BITS
++
++MAX_RECORD_BYTES = 4 * 1024 * 1024
++
++
++def record_bytes(work):
++    if type(work) is not GapWork or len(work.trace) > 128 or len(work.secondary) > 8:
++        raise GapError("RECORD_SHAPE")
++    nodes, rationals = 0, 0
++
++    def encode(value, depth=0):
++        nonlocal nodes, rationals
++        nodes += 1
++        if nodes > 4096 or depth > 12:
++            raise GapError("RECORD_SHAPE")
++        if type(value) is Fraction:
++            rationals += 1
++            if rationals > 512 or max(abs(value.numerator).bit_length(),
++                                     value.denominator.bit_length()) > INTERMEDIATE_BITS:
++                raise GapError("RECORD_BITS")
++            return {"n_hex": format(value.numerator, "x"),
++                    "d_hex": format(value.denominator, "x")}
++        if value is None or type(value) is bool:
++            return value
++        if type(value) is int:
++            if abs(value).bit_length() > 64:
++                raise GapError("RECORD_BITS")
++            return value
++        if type(value) is str:
++            if len(value) > 128 or not value.isascii():
++                raise GapError("RECORD_STRING")
++            return value
++        if type(value) in (CallerScope, GapInput, GapResult, VertexRecord):
++            return {field.name: encode(getattr(value, field.name), depth + 1)
++                    for field in fields(value)}
++        if type(value) in (tuple, list):
++            if len(value) > 128:
++                raise GapError("RECORD_SHAPE")
++            return [encode(item, depth + 1) for item in value]
++        if type(value) is dict:
++            if len(value) > 64 or any(type(k) is not str or not k.isascii() or len(k) > 128 for k in value):
++                raise GapError("RECORD_SHAPE")
++            return {key: encode(item, depth + 1) for key, item in value.items()}
++        raise GapError("RECORD_TYPE")
++
++    def exception_view(error):
++        if error is None:
++            return None
++        def name(text):
++            return "".join(c if 32 <= ord(c) <= 126 else "?" for c in text[:96])
++        code = error.code if type(error) is GapError else "DEADLINE" if type(error) is GapDeadline else None
++        return {"module": name(type(error).__module__), "type": name(type(error).__name__),
++                "code": name(code) if type(code) is str else None}
++
++    payload = {
++        "schema": "approximate_inner_gap.record.v1",
++        "public_attempts": work.public_attempts, "public_returns": work.public_returns,
++        "status": work.status, "attempts": work.attempts, "completed": work.completed,
++        "operation_limit": work.operation_limit, "by_kind": work.by_kind,
++        "started_ns": work.started_ns, "deadline_ns": work.deadline_ns,
++        "last_clock_ns": work.last_clock_ns, "expired": work.expired,
++        "checkpoint_attempts": work.checkpoint_attempts,
++        "checkpoint_completed": work.checkpoint_completed,
++        "pending": work.pending, "input": work.admitted_input,
++        "provisional_result": work.provisional_result, "trace": work.trace,
++        "primary": exception_view(work.primary),
++        "secondary": [exception_view(error) for error in work.secondary],
++        "execution_permission": "DENY_ALL", "calibration_coverage": None,
++        "physical_cost": None, "physical_model_feasibility": None,
++    }
++    data = (json.dumps(encode(payload), sort_keys=True, separators=(",", ":"),
++                       ensure_ascii=True, allow_nan=False) + "\n").encode("ascii")
++    if len(data) > MAX_RECORD_BYTES:
++        raise GapError("RECORD_BYTES")
++    return data
+diff --git a/science_repo/approximate_inner_gap_v1/__init__.py b/science_repo/approximate_inner_gap_v1/__init__.py
+new file mode 100644
+--- /dev/null
++++ b/science_repo/approximate_inner_gap_v1/__init__.py
+@@ -0,0 +1,9 @@
++"""Conditional exact simplex-gap arithmetic, version 1."""
++
++from .contract import CallerScope, GapInput, GapResult, VertexRecord
++from .kernel import compute_gap
++from .wire import record_bytes
++from .work import GapDeadline, GapError, GapWork
++
++__all__ = ["CallerScope", "GapInput", "GapResult", "VertexRecord",
++           "GapDeadline", "GapError", "GapWork", "compute_gap", "record_bytes"]
