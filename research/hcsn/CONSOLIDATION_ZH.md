@@ -71,3 +71,12 @@ Newton 的按文件整合不改变来源分支仍可 ancestry-diverged 的事实
 - [父与影子子代新进程](20270101_phase_type_stem/evidence/rust_phase_parent_process_ci_v2/README_ZH.md)，0e924bb7：固定d10+V2的run53121079421，定向1及全crate507过/1 skip/8 binaries；同case两次，3逻辑流/4文件、4旧回执去重、stale prepare拒绝及最终三路seq4。只覆盖同binary正常退出后新进程；无JUnit，格式后未测。并发6407ddd7另一套507不能相加；de845互补整合两者，但本证据不宣称整合main已过508。
 
 B2保留微小有效时间和全域误差，B4保留业务消费，B12保留真实admission、HIA-owner、不同参数分化、父cutover与设备任务。数学、有限数值、状态恢复和实际应用各自归档，不通过改索引抹平范围差异。
+
+## 2027-01-01 精确余时与同滤波器目标分化
+
+从main `8e5390d23fde8261f67c2dddbd7ead86122358da` 新读四份总入口前像，仅追加两项结果。前节26包全部字段、c163的20%结构限制、旧57源失败和UNKNOWN按历史身份保留；未运行任何模型或改冻结原件。
+
+- [R19精确E及逐层余时](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/9a87f663968c4e137cf6de5ce6df21fd2d4408c2/tools/hcsn/stateful_linear_operator_20261231_r19/exact_elapsed_20270101/README_ZH.md)已于9a87f663发布两源47行补丁及完整证据：16配置、34进入/30返回/4拒绝、820检查；526数值最大scaled误差约1.0648e-15，固定门3e-12。初始5·2^-54误差及第二层2^-53丢失已通过完整活动/年龄/计数/entropy读出核对。原像85比较69超门，35项PASS是复现流程；旧341/299/726/3265/3300和Scheduled/冻结reference不转移。
+- [Phase forecast owner生产](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/bbb9e0baf08b65643442136f7ff8ae73a958d51d/codex-rs/hepta-neuron/src/cell_journal_phase_forecast.rs)bbb9e0ba与[测试](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/8e5390d23fde8261f67c2dddbd7ead86122358da/codex-rs/hepta-neuron/src/cell_phase_forecast_tests.rs)8e5390d2已发布；17 F32及滤波语义不变，horizon-only genesis形成H=0与1.6秒子代，实际owner决定a/b，同H异标签决定及信号一致。V2定向4/全包512过1skip、fix/fmt exit0；四案包含在512中，格式后未重测。V1宏导入编译失败exit101原件保留，不能写成首轮全部通过。Q24是同tick只读重评并与实际proposal完整checkpoint相等，不是receipt存概率；未增加新episode或forecast专用新进程案例。
+
+Phase V2冻结/COMMANDS/日志及formatter记录已按SHA登记；[完整执行证据4b71869d](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/4b71869dc6d1f85105c24d0765db408c86e28aad/research/hcsn/20270101_phase_type_stem/evidence/rust_phase_forecast_v1/README_ZH.md)已发布，含冻结122成员归档和独立终态附录，源码发布与测试运行身份仍分开。B2只关闭已核反例和16配置；B12只新增同滤波器预测目标分化。异权重过滤迁移、正式admission、HIA-owner、父cutover、真实设备与foundation/RSI仍须独立验收。
