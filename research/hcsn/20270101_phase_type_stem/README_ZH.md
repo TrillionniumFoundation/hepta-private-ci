@@ -8,7 +8,9 @@
 
 ## 入口
 
-- [完整 HIA、Phase 子细胞、Gamma 后验和 PFT 修复的执行更新](INTEGRATION_PROGRESS_ZH.md)
+- [HIA、Phase 子细胞、Gamma、PFT 与 R19 修复的执行更新](INTEGRATION_PROGRESS_ZH.md)
+- [固定来源的 NDU／时钟／renderer 增量审阅](NDU_DELTA_REVIEW_ZH.md)
+- [仿生 Cell 七族与 typed ports 研发提案（无新运行）](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/5a3725f4b98a1d450cd751934c6fffd383281d73/research/cell_system_review_20261231/20270101_NEUROBIO_CELL_ARCHITECTURE_DELTA_ZH.md)
 - [架构、分裂分化、器官和 RSI 验收设计](ARCHITECTURE_ZH.md)
 - [固定快照全部 199 模块的逐项研究索引](MODULE_AUDIT_INDEX_ZH.md)
 - [主线历史合并后至 201 模块的增量核查](POST_MERGE_REVIEW_ZH.md)
@@ -159,6 +161,12 @@ R19 已有常数时钟完整瞬态参考；H/M 固定多通道 profile 已实际
 这些进展要求保留确定不应期的真实年龄，并允许固定先验族内的完整参数后验推断。它们丰富了可用算子，没有关闭通用模态语义或部署系统自主改进的能力缺口。
 具体结果、失败与固定来源见 [MAIN_DELTA_REVIEW_ZH.md](MAIN_DELTA_REVIEW_ZH.md)。
 
+### R19 后继边界修复（单独记账）
+
+[ScheduledLaw 修复][S10]以 17 新例及 94 个仅构造兼容窗口通过 299 项检查；[共享核心与 entropy 消费修复][S11]以 21 新案、旧 34 案仅构造及独立参考通过 341 项检查，均为首次本地 CPU gate。
+两者精确区分初始物理释放类别，拒绝被舍入吞掉的正窗口，同时保留普通 `age=.1, h=T=1` 的正窗口。共享核心 resolved-tiny 案仍有 20% 有效时间相对差，仅验非原子结构。
+旧 v4／3300／3265 项资格不自动转给新源；冻结 `FixedQuadrature` 未修复。完整数量、原反例、独立审阅及公开原件见[统一执行进展](INTEGRATION_PROGRESS_ZH.md)。
+
 [S1]: https://github.com/TrillionniumFoundation/hepta-private-ci/blob/7ef551bb88742cd8bf49d4dc5d80469ddc4505ed/research/hcsn/README_ZH.md
 [S2]: https://github.com/TrillionniumFoundation/hepta-private-ci/blob/7ef551bb88742cd8bf49d4dc5d80469ddc4505ed/research/cell_system_review_20261231/CELL_RUNTIME_AUDIT.md
 [S3]: https://github.com/TrillionniumFoundation/hepta-private-ci/blob/7ef551bb88742cd8bf49d4dc5d80469ddc4505ed/tools/hcsn/leased_stem_20261230/README_ZH.md
@@ -168,3 +176,5 @@ R19 已有常数时钟完整瞬态参考；H/M 固定多通道 profile 已实际
 [S7]: https://github.com/TrillionniumFoundation/hepta-private-ci/blob/7ef551bb88742cd8bf49d4dc5d80469ddc4505ed/research/hcsn_continuation_20261229_r2/INTEGRATION_ZH.md
 [S8]: https://github.com/TrillionniumFoundation/hepta-private-ci/blob/7ef551bb88742cd8bf49d4dc5d80469ddc4505ed/research/hcsn_rsi_continuation_20261231/regime_panel/README_ZH.md
 [S9]: https://github.com/TrillionniumFoundation/hepta-private-ci/tree/7ef551bb88742cd8bf49d4dc5d80469ddc4505ed/tools/hcsn/replayed_feature_edit_20261230
+[S10]: https://github.com/TrillionniumFoundation/hepta-private-ci/blob/568c2bc90ec6acc2283d3c89fbeff34e8fc19c8f/tools/hcsn/stateful_linear_operator_20261231_r19/scheduled_clock_20270101/release_boundary_20270101/README_ZH.md
+[S11]: https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c163eab353dd98356bfe4a7c7d5dd99355f91943/tools/hcsn/stateful_linear_operator_20261231_r19/core_release_boundary_20270101/README_ZH.md
