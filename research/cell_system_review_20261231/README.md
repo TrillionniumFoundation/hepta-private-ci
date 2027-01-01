@@ -2,13 +2,15 @@
 
 ## 当前新增结果
 
-[HIA bulk 数值资格](finite_native_bridge/bulk_numeric_v1/NUMERIC_RESULT_V1_ZH.md)已取得原完整终态：outer 0，2 次编译发射、6 个 CoreVM case 与 6 次原生调用，覆盖正常、错误 magic、越界 p 三种输入的两个角色。正常参考路径实际 6,663,754 步，低于原 10M 门；两个角色使用同一新 ELF。完整15节点帧与 original owner 调用仍须独立资格。
+[HIA bulk 数值资格](finite_native_bridge/bulk_numeric_v1/NUMERIC_RESULT_V1_ZH.md)与后续[完整输出帧 R1](finite_native_bridge/FULL_FRAME_R1_RESULT_ZH.md)各自保留原始终态。后者实际 outer 0：2 次编译发射、6 个 CoreVM case、6 次 admission native 调用，再进行 1 次原 owner 调用；正常路径 6,663,754 步。原 106,136 字节输出、15 个节点及头部通过 272 项独立只读检查，root Q 为 (1/2,1/2,413/512)，动作 observe；原调用完成、pending 为空、lease 释放。完整 162 成员私密归档已经原宿主持久化。该资格限于固定数值核、ABI 和原 owner 接口，生产模型采用为 0。
 
-[PRED 新诊断完整结果](pred_fresh_diagnostic_r1/RESULTS_ZH.md)已取回全部原始数组并核对12个成员 hash、1,257,728个有限数值和3,120项聚合。两族全时点准确率仅增加0.09765625和0.0732421875个百分点；事后条件风险仍显示约1.85和4.88个百分点的分类超额。固定bank不含真参数，下一步检验观察驱动的参数表示与联合后验。[只读分析独审](pred_fresh_diagnostic_r1/SAVED_CONDITIONAL_RISK_INDEPENDENT_REVIEW_ZH.md)保留64独立seed对、特权oracle与事后分析的边界。
+[PRED 新诊断完整结果](pred_fresh_diagnostic_r1/RESULTS_ZH.md)已取回全部原始数组并核对 12 个成员 hash、1,257,728 个有限数值和 3,120 项聚合。两族全时点准确率仅增加 0.09765625 和 0.0732421875 个百分点；事后条件风险仍显示约 1.85 和 4.88 个百分点的分类超额。固定 bank 不含真参数，下一步检验观察驱动的参数表示与联合后验。[只读分析独审](pred_fresh_diagnostic_r1/SAVED_CONDITIONAL_RISK_INDEPENDENT_REVIEW_ZH.md)保留 64 独立 seed 对、特权 oracle 与事后分析的边界。
 
-[PRED 可辨识性与采样设计](pred_moment_identifiability/RESULT_ZH.md)完成一次29,581项精确检查，给出固定参数模型的反演条件、重叠协方差、颜色组界与共享参数反例；这不是实际PRED样本的模型资格或新采用决定。
+[PRED 可辨识性与采样设计](pred_moment_identifiability/RESULT_ZH.md)完成一次 29,581 项精确检查，给出固定参数模型的反演条件、重叠协方差、颜色组界与共享参数反例；这不是实际 PRED 样本的模型资格或新采用决定。
 
-[Rust 39源 R2 原终态](canonical_rust_materialization/CLEAN39_R2_PUBLIC_TERMINAL.json)已对账：监督入口 PermissionError，未开始编译或测试。另行审查的[R3协议](canonical_rust_materialization/CLEAN39_PROTOCOL_R3.json)保留同一源与测试门，唯一新请求已启动且原head监督入口已实际通过；本次记录不宣称整套Rust通过。下文旧UNKNOWN段落保留其当时状态，新增实际证据见[验证记录第58—61节](VALIDATION.md)。
+[Rust 39 源 R2 原终态](canonical_rust_materialization/CLEAN39_R2_PUBLIC_TERMINAL.json)确认监督入口 PermissionError，未开始编译或测试；另行审查的[R3 原终态](canonical_rust_materialization/CLEAN39_R3_PUBLIC_TERMINAL.json)完成同源 Codex 构建，库测试编译因缺少 docs/modules/MODULES.json 而 exit 101，outer 1，实际测试数为 0。原 10,802 路径恢复验证了声明输入的字节，未覆盖这项外部编译依赖。当前正在准备包含新增 typed retrieval 接线的 57 源组合及完整目标输入，尚未执行该新组合。旧 UNKNOWN 与 SOURCE_ONLY 段落保留历史时点；最新状态见[验证记录第58—63节](VALIDATION.md)。
+
+并发主线已推进至 99041e08440d9952b81fee198cb62eea6642189c。其 NDU V10 发布记录包含完整 H36 图的原 8 项低层普通测试通过，原 7 项固定策略族测试另存；完整 2,478 节点 public entry、真实 owner 全图运行与新目标自然收益仍未由这两套测试建立。本轮读取原公开接受和说明，没有重跑这些套件。
 
 本目录汇集2026-12-31的仓库审计、机制研究、局部实现、数学资格及执行证据。**Cell路线延续既有DEVELOPMENT规划：保留ownership、稳定organ port与恢复协议，完善可替换kernel及真实consumer。** 七功能族、十一角色、十七合法绑定是现有实现，不是本目录新建的全局计划。
 

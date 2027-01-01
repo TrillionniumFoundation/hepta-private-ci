@@ -554,3 +554,28 @@ Root从56成员原始ZIP逐55 manifest核SHA、CRC，直接解析两个JUnit（1
 实际R2 outer1、未超时、输出完整持久；original_head子进程exit0，但group_observable的os.killpg(pid,0)报PermissionError。wrapper1.7670425秒；fmt、编译、测试均未开始，测试数null。后续group_gone没有抹掉监督失败。这是资格入口失败，不是Rust测试失败。[完整公开终态](canonical_rust_materialization/CLEAN39_R2_PUBLIC_TERMINAL.json)和私密38成员原归档分别保管。
 
 独立R3修正监督：保留原leader直至最终reap，kqueue NOTE_EXIT配合有界完整ps成员观察，只有原leader的已退出Z状态可排除；未知、缺失EOF、身份异常或未终止成员均不能通过。所有group signal在最终reap之前，观察进程成本计入原外层预算。原39源、31新例、4全lib、2完整capture、离线locked与原测试预算不变。R3已经唯一启动，原head阶段实际完整退出并reap；本次记录尚无整套通过证据。N1/N2a/N2b不在39源门内，不继承结果。
+
+
+## 62. HIA 完整输出帧 R1 与原 owner 的实际限定资格
+
+该新资格单独冻结源、Hepta 4959d90065628ef211531e7272e74d4f980d11b3、完整 runtime/compiler 依赖、同一 ABI 和原 3 case。权威 outer 0、输出完整持久、终止确认；固定源 SHA256 9ab814164f9dd60b3ca60fd955a2dc97bde4657e8e28ec5547118bfac68e9444，ELF e3848ba6d5064a141ab3fbdfd90136dddf9dbc464695c168ae8cbf30bd2959f2。2 次编译发射、6 个 CoreVM case、6 次 admission native 调用及 1 次原 owner 调用分别记账，不能与旧数值组相加为更多独立输入。
+
+两个角色的 normal/bad-magic/out-of-domain case 分别 6,663,754/807/2445 步，返回 0/10/11。原 owned 返回输出 106136 字节，SHA256 8316b4980f5bcf6300d5e95d9aca5d3e749f0942f5088221b1416faad49fad21。独立 collector 从原完整缓冲区以整数/Fraction 解码，272 项检查覆盖 15 节点、10 个头坐标、质量与尺度、所有可用 Q、终态并列、停止优先、排序和孩子索引。h=0 的 observe Q 为不可用；E[T]=19/8 和成功率 27/32 是参考结果，不是该 ABI 的输出。root Q=(1/2,1/2,413/512)，V=413/512，选择 observe。
+
+原 store 中的完整 artifact、generation、lease、function、argument 和 termination 绑定得到保留。completed=1、pending=[]、owner closed，原 lease 已释放，service/journal 关闭。一次隔离 kernel-slot adoption 与生产模型采用分别记录，后者为 0。完整私密 ZIP 1343620 字节，SHA256 a04e5e77d36529db02098e625c8e3f59be7209041a2926eadb29f90be129ce77，162 成员、161 成员 hash/CRC 由原只读 collector 核验并持久保存。root 独立观察到原任务成功终态并全文审阅公开结果与 checker；一次网关失败后，另以原路径只读取得 RUN_RESULT、CLOSED、完整帧 JSON、owner 关闭观察、原调用 RECEIPT 及 collector READBACK，六件完整 SHA/大小与原记录相等。原大整数 JSON 保留原始文本，不经 binary64 回写。尚未将这项小原件核对冒称另一次完整原 ZIP 下载或额外科学执行。
+
+provider 20.542 秒、wrapper 发布前 19.825921493 秒、owned host invoke 加解码及保管 0.269662071 秒；后一个数不是纯 FFI 延迟。每个 case 保持原 10M 步数帽，两个 native 角色共享 5000 ms，后续 owned 调用独立 5000 ms；完整外层 720 秒。进程 CPU/地址空间和文件帽已记录，整组累计 CPU、目录总量、能耗、物理费用及搜索总成本仍非已证值。此资格没有建立 HIA 全框架重写、真实任务收益或 RSI。
+
+见[公开结果](finite_native_bridge/FULL_FRAME_R1_PUBLIC_RESULT.json)、[报告](finite_native_bridge/FULL_FRAME_R1_RESULT_ZH.md)、[接口独审](finite_native_bridge/FULL_FRAME_R1_INDEPENDENT_REVIEW.json)及[原只读检查器](../../tools/hcsn/finite_observation_bulk_native_20261231/collect_original.py)。
+
+## 63. Rust clean39 R3 的实际失败与后续组合边界
+
+R3 原唯一任务 outer 1，已确认终态且无 timeout/cancel。13 个阶段完成各自原监督收尾；同源 Codex 构建 exit 0、460.446396416 秒，随后 lib_test 在 cargo test --no-run 阶段 exit 101、213.61769725 秒。完整 wrapper 684.335970459 秒。nextest 实际方法数为 0；31 项必选新增用例、两项 capture、fix 与最终 fmt 尚未由 R3 执行。
+
+失败来自 codex-rs/hepta-fleet/src/module_catalog.rs 的 include_str!(../../../docs/modules/MODULES.json)。固定 57a18477555f9479b32fd0eb1790f26ef8d31386 的原文件为 60117 字节、blob e4a5965a06b0af917130bd929158e714684a91bc、SHA256 be10ee569a0a12c94631e0d5f25e5ee627b337369e8bccf5b75f236c98d444a5。原内容恢复的 10802 个路径确实与其声明清单一致，但其声明清单缺少这项目标编译输入。原恢复结果与此次失败均保留；“声明文件恢复完整”不能换成“依赖闭包完整”。
+
+原同源 Codex 为 610607288 字节、SHA256 f22f2dcace0e1376aadb5175115d10c7dea5f3e518c3c53621759a78cc5afa2a。实际格式化修改均在 39 候选源范围内。完整 74 成员失败包已保存，原请求与客户端回执另保管；测试失败与原始源码不会通过删掉错误日志来转成通过。公开终态中的格式化后 Git blob 字段是内容身份，不能据字段存在推断每个对象都已单独上传到 GitHub。
+
+下一轮计划合并 C1、N1、N2a、N2b.1，共 57 份候选源；五个完整 lib、两项完整 capture 与 54 项必选新增用例另行执行，之前的 23、122+2 或单项通过均不移植为本轮成绩。需要在同一完整基底构建 Codex 与 hepta-infer-worker，显式绑定实际二进制，并核外部 include/build/fixture 路径。37 个动态 include 位点展开的 370 文件、9 个 build.rs 和资源 helper 的静审正在纳入新基底说明；vendor 自身未选测试 fixture 不被掩盖成全仓全目标依赖已闭合。当前新组合与 N2b.1 均无 Rust 编译或测试成绩。
+
+见[原 R3 终态](canonical_rust_materialization/CLEAN39_R3_PUBLIC_TERMINAL.json)与[完整实际源码保管补充](canonical_rust_materialization/CLEAN39_R3_SOURCE_CUSTODY_ADDENDUM.json)：原包两份 source capsule 各含39份完整实际源码，内容与原 fmt 后身份逐项相等。后续新输入、新测试与 typed 连接各有独立版本；不会覆盖原 R3 协议和失败证据。
