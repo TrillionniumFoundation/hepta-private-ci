@@ -62,6 +62,21 @@ impl SharedTerminalProcessBootstrapV1 {
         Ok(())
     }
 
+    /// Derive retrieval's adapter from this exact recovered writer. This does
+    /// not open a file, create trust or provide a retrieval currentness source.
+    pub(crate) fn retrieval_learning_for(
+        &self,
+        identity: &AgentdIdentity,
+    ) -> Result<Arc<crate::CognitiveRetrievalLearningSink>, AgentdError> {
+        self.require_identity(identity)?;
+        self.host
+            .require_learning_sink(&self.learning)
+            .map_err(|error| AgentdError::Invalid(error.to_string()))?;
+        Ok(Arc::new(
+            crate::CognitiveRetrievalLearningSink::from_shared(Arc::clone(&self.learning)),
+        ))
+    }
+
     pub(crate) fn compose(
         self,
         source: Arc<CognitiveStore>,

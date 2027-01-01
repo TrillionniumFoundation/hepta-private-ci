@@ -1,10 +1,10 @@
 //! Concrete durable learning-ledger sink for retrieval assignment evidence.
 //!
-//! This adapter owns one host-authorized DurableLedger handle. Agentd never
-//! invents a parallel file format or treats an in-memory callback as durable
-//! causal evidence.
+//! This adapter borrows the sole host-authorized writer through the original
+//! intuition learning sink. Standalone construction still moves exactly one
+//! LedgerWriter into that sink; shared composition never opens another ledger.
 
-use std::sync::Mutex;
+use std::sync::Arc;
 
 use codex_hepta_contracts::AgentId;
 use codex_hepta_learning_ledger::AppendReceipt;
@@ -17,16 +17,20 @@ use codex_hepta_types::Digest32;
 use codex_hepta_types::ProbabilityQ32;
 use codex_hepta_types::StableId;
 
+use crate::IntuitionPolicyLearningSink;
+
 pub struct CognitiveRetrievalLearningSink {
-    writer: Mutex<LedgerWriter>,
+    learning: Arc<IntuitionPolicyLearningSink>,
 }
 
 impl CognitiveRetrievalLearningSink {
     #[must_use]
     pub fn new(writer: LedgerWriter) -> Self {
-        Self {
-            writer: Mutex::new(writer),
-        }
+        Self::from_shared(Arc::new(IntuitionPolicyLearningSink::new(writer)))
+    }
+
+    pub(crate) fn from_shared(learning: Arc<IntuitionPolicyLearningSink>) -> Self {
+        Self { learning }
     }
 
     // Historical fixture compatibility only. Production always records the
@@ -98,15 +102,12 @@ impl CognitiveRetrievalLearningSink {
             delivery_propensity,
         )
         .map_err(|error| error.to_string())?;
-        let mut writer = self
-            .writer
-            .lock()
-            .map_err(|_| "retrieval learning ledger writer lock poisoned".to_string())?;
         let LedgerEvent::RetrievalAssignment(assignment) = event else {
             return Err("retrieval assignment bridge emitted wrong event kind".to_string());
         };
-        writer
-            .append_retrieval_assignment_current(assignment)
+        self.learning
+            .with_writer(|writer| writer.append_retrieval_assignment_current(assignment))
+            .map_err(|_| "retrieval learning ledger writer lock poisoned".to_string())?
             .map_err(|error| error.to_string())
     }
 }
