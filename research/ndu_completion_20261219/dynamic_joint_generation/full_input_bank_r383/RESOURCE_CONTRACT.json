@@ -1,0 +1,126 @@
+{
+  "schema": "hepta.full-input-bank.resource-contract.v1",
+  "status": "SOURCE_ONLY_UNEXECUTED",
+  "scope": "One new single-context episode. Explicit payload operations and stored evidence, not measured total FLOPs/DRAM/RSS.",
+  "notation": {
+    "n": "784 image or4096 speech original coordinates",
+    "R": "ceil(valid_length/32); image25, speech<=128",
+    "P": "full original model plus head parameter bytes",
+    "B": "256*ceil(n/32)",
+    "E": "image6528, speech0, padding-plus-payload construction"
+  },
+  "successful_path_counter_formulas": {
+    "admission_calls": "1",
+    "validated_input_words": "n",
+    "bank_retained_bytes": "B",
+    "token_read_bytes": "256R",
+    "recurrent_calls": "R(two original blocks per call)",
+    "decoder_calls": "1",
+    "dense_macs": "8192R+58368 image, or8192R+270336 speech",
+    "initialized_state_bytes": "1024",
+    "logical_state_commit_bytes": "1024(R+1)",
+    "state_evidence_retained_bytes": "1024(R+1)",
+    "read_evidence_retained_bytes": "256R",
+    "output_retained_bytes": "8n",
+    "copied_bytes": "(2R+4)P+(4R+5)*1024+24n+E",
+    "integrity_read_bytes": "(2R+4)P+(3R+4)*1024+32n+(image?B:0)+512R+(speech?16:0)"
+  },
+  "rows": [
+    {
+      "kind": "image",
+      "original_elements": 784,
+      "maximum_reads": 25,
+      "full_parameter_bytes": 778368,
+      "bank_bytes": 6400,
+      "maximum_forward_macs": 263168,
+      "parameter_copy_and_hash_payload_bytes": 42031872,
+      "explicit_copied_bytes": 42164736,
+      "explicit_hash_or_comparison_payload_bytes": 42157056,
+      "saved_fast_state_bytes": 26624,
+      "saved_consumed_input_bytes": 6400,
+      "terminal_output_words_bytes": 6272,
+      "private_numeric_payload_after_terminal": 46720,
+      "including_returned_output_tensor": 52992,
+      "including_original_parameters": 831360
+    },
+    {
+      "kind": "speech",
+      "original_elements": 4096,
+      "maximum_reads": 128,
+      "full_parameter_bytes": 2804736,
+      "bank_bytes": 32768,
+      "maximum_forward_macs": 1318912,
+      "parameter_copy_and_hash_payload_bytes": 729231360,
+      "explicit_copied_bytes": 729859072,
+      "explicit_hash_or_comparison_payload_bytes": 729825296,
+      "saved_fast_state_bytes": 132096,
+      "saved_consumed_input_bytes": 32768,
+      "terminal_output_words_bytes": 32768,
+      "private_numeric_payload_after_terminal": 231424,
+      "including_returned_output_tensor": 264192,
+      "including_original_parameters": 3068928
+    }
+  ],
+  "counter_boundaries": [
+    "integrity_read_bytes means declared hash/comparison payloads; excludes additional isfinite passes, metadata, allocator and total DRAM traffic",
+    "copied_bytes means explicit contiguous payload copies; noncontiguous checkpoint/state/output tensors are rejected",
+    "retention counters mean saved payload byte events, not RSS",
+    "all actual first-block input and four state words are retained per successful step; transient full-parameter integrity copies are not all archived",
+    "failed-stage started units bound an unknown prefix, not a completed-work claim",
+    "failure commit observation can add up to1024 state copy/hash bytes each and32768 terminal hash bytes per failed episode",
+    "dense MACs omit norms, exponentials, scan, bias, validation and host/runtime work",
+    "autograd graphs, framework temporaries, Python objects, raw checkpoint loader/storage and private input archive are excluded from numeric payload rows"
+  ],
+  "pricing": {
+    "every_work_key": "strictly-positive Fraction with numerator/denominator<=256bits",
+    "prepaid_shared_model_fee": "assigned single-stream share of a nonnegative exact prepaid invoice; same whole invoice must be paid once or split before multi-stream aggregation",
+    "fee": "known subtotal = assigned prepaid share + completed units*prices; complete-stream total exists only after successful terminal; failed work remains unquantified",
+    "failed_episode": "retains known completed fee plus unknown prefix; never accepted as scientific output",
+    "hardware_calibration": "PENDING; declared tariffs are not measured hardware prices",
+    "fraction_encoding": "decimal numerator and denominator strings"
+  },
+  "pure_stdlib_qualification_proposed_caps": {
+    "status": "SOURCE_ONLY_REQUEST_NOT_CREATED",
+    "cpu_soft_seconds": 25,
+    "cpu_hard_seconds": 30,
+    "wall_seconds": 45,
+    "address_space_bytes": 268435456,
+    "per_file_bytes": 2097152,
+    "total_artifact_bytes": 6291456,
+    "file_descriptors": 64,
+    "cpu_affinity_cores": 1,
+    "nice": 15,
+    "torch_imports": 0,
+    "model_calls": 0
+  },
+  "live_qualification": {
+    "status": "NO_PHYSICAL_OWNER_OR_REQUEST_FROZEN",
+    "prefer_compute": [
+      "normal Colab",
+      "normal Kaggle"
+    ],
+    "maximum_two_block_calls": 158,
+    "original_decoder_calls": 2,
+    "maximum_declared_dense_macs": 1623040,
+    "backwards": 0,
+    "optimizer_steps": 0,
+    "target_quality_evaluations": 0,
+    "risk_calls": 0,
+    "H_calls": 0,
+    "proposed_private_inputs": {
+      "files": 15,
+      "bytes": 6845572,
+      "largest_bytes": 3597523,
+      "basis": "unchanged14 prepared files3248049B plus original48-state context checkpoint3597523B",
+      "previously_read_cpu600_caps": {
+        "files": 16,
+        "total_bytes": 8388608,
+        "file_bytes": 4194304
+      },
+      "cap_changes": 0,
+      "actual_transport_source_admission": "still required"
+    },
+    "environment": "Root reports current main local interpreter has no Torch. No install, alternative interpreter qualification, profile approval or provider allocation implied.",
+    "actual_CPU_RSS_time": "Requires separate reviewed owner and actual measurement."
+  }
+}
