@@ -26,7 +26,10 @@ type Journal = CellOwnerJournalV1<FileAnchorWitnessStore, Kernel>;
 #[path = "cell_phase_belief_clone_tests.rs"]
 mod warm_clone;
 
-fn phase_definition(bytes: &[u8]) -> Definition {
+#[path = "cell_phase_mixed_journal_tests.rs"]
+mod mixed;
+
+fn phase_base_definition(bytes: &[u8]) -> CellDefinitionV1<PhaseBeliefConfigV1> {
     let base = definition();
     let native = checked(PhaseBeliefConfigV1::parse_numeric(
         bytes,
@@ -47,7 +50,7 @@ fn phase_definition(bytes: &[u8]) -> Definition {
     runtime.calibration.maximum_active_ppm = 1_000_000;
     let mut candidates = base.candidates;
     candidates[2].activation_index = 2;
-    let config = CellDefinitionV1 {
+    CellDefinitionV1 {
         cell_id: base.cell_id,
         bundle_digest: d("phase-bundle"),
         state_schema_digest: d("phase-f64bits-schema"),
@@ -57,7 +60,10 @@ fn phase_definition(bytes: &[u8]) -> Definition {
         max_input_bytes: base.max_input_bytes,
         max_queue_age_micros: base.max_queue_age_micros,
         max_resident_bytes: base.max_resident_bytes,
-    };
+    }
+}
+fn phase_definition(bytes: &[u8]) -> Definition {
+    let config = phase_base_definition(bytes);
     let (mut role, metrics) = super::roles::describe(&config, CellRoleV1::Predictor);
     role.capability_profile.update_mode = CellUpdateModeV1::InferenceOnly;
     checked(config.bind_role(CellFamilyV1::Prediction, &scope("run1"), role, metrics))

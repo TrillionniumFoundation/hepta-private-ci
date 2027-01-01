@@ -1,0 +1,106 @@
+{
+  "acceptance": [
+    "actual outer exit 0",
+    "child exit 0 and no timeout",
+    "450 explicit passing checks",
+    "99 original lines and frozen source bytes unchanged",
+    "full synthetic 1560-frame capacity decode bit-identical",
+    "RESULT and CLOSED and no FAILURE",
+    "all original logs and artifacts fsynced"
+  ],
+  "actual_input": {
+    "bytes": 4069178,
+    "sha256": "441bd6f016f7d9b2305dfa8658ff2e944181f58d1ea1ee48869c7580cb634ab9"
+  },
+  "actual_input_complete_records": 99,
+  "actual_input_is_partial_experiment": true,
+  "budgets": {
+    "automatic_retries": 0,
+    "child_address_space_bytes": 536870912,
+    "child_cpu_hard_s": 60,
+    "child_cpu_soft_s": 55,
+    "child_file_limit_bytes": 33554432,
+    "child_total_bytes": 67108864,
+    "child_wall_s": 60,
+    "codec_zip_bytes": 8388608,
+    "free_before_bytes": 100663296,
+    "outer_each_log_bytes": 1048576,
+    "outer_s": 75,
+    "outer_total_bytes": 69206016,
+    "parent_custody_guard_s": 72,
+    "parent_wait_s": 65,
+    "trace_bytes": 27262976
+  },
+  "capacity_bound": {
+    "dense_original_slots": 3895344,
+    "direct_frames": 780,
+    "direct_nonzero_word_bound": 1049880,
+    "frames": 1560,
+    "gaussian_frames": 780,
+    "gaussian_words": 1698840,
+    "header_and_metadata_bound": 3232396,
+    "mask_bytes": 274764,
+    "trace_bound_bytes": 25496920,
+    "trace_cap_bytes": 27262976,
+    "value_bytes": 21989760
+  },
+  "excluded_incomplete_tail_bytes": 10785,
+  "expected_checks": 450,
+  "gzip_footer_reconstructed": false,
+  "numerical_experiment_qualified": false,
+  "original_order": {
+    "t0": "gaussian then direct_complement",
+    "t_positive": "gaussian/direct_complement if (flow_index+t)%2==0, otherwise direct_complement/gaussian"
+  },
+  "revision": "r2",
+  "root_independent_check": {
+    "bytes": 1639,
+    "sha256": "fac74c551f845374b091d9c6062b009d03be3ef7d8e1484aaca4ae96fe9324d8"
+  },
+  "root_independent_lemma": {
+    "bytes": 4855,
+    "sha256": "d577fa003531470658a6b7ee59b53328d5ebc0c033ec2ae67006251fb2c9079e"
+  },
+  "runtime": "isolated CPython standard library (-I -S -B), exact interpreter identity in private request custody",
+  "schema": "hepta.gaussian-node.trace-codec.protocol.r2",
+  "scientific_calls": 0,
+  "scope": "Lossless codec only. Original numerical R0 remains failed. No algorithm, model, native, provider or owner execution.",
+  "sources": {
+    "RUN_CODEC_QUALIFICATION_R2.py": {
+      "bytes": 6995,
+      "sha256": "5a6a066edf74fabdc41583e257f67101930136d691d52de30fd2f9bb731ea579"
+    },
+    "qualify_codec.py": {
+      "bytes": 14601,
+      "sha256": "0deb95001993c0496125390699a8f5e7ab1cca72d5a0413c87a00217613d3c2c"
+    },
+    "trace_binary_codec.py": {
+      "bytes": 8462,
+      "sha256": "8f58101ec2a0c3fc6bc1a4e46865e95207805d073b8a7e1107d3ee62d21ae783"
+    },
+    "trace_json_bridge.py": {
+      "bytes": 5175,
+      "sha256": "61656f16a7d59af3922170474b3461598ca88b53228eba28e71f40e141a37639"
+    }
+  },
+  "supersedes": {
+    "protocol_r1": {
+      "bytes": 3212,
+      "sha256": "886d60ef10fae2285fe5e0e8e437334312d6adfa07ba34f7444bcb0e5eed4d3b"
+    },
+    "r1_codec_execution": 0,
+    "reason": "Original alternating algorithm order fixed before any codec execution."
+  },
+  "test_panel": {
+    "actual_json_roundtrips": 99,
+    "added_order_and_cross_flow_checks": 6,
+    "all_truncation_prefixes_of_155_byte_frame": 155,
+    "capacity_full_slots": 3895344,
+    "capacity_synthetic_frames": 1560,
+    "comparison_tolerance": "exact raw bits and original JSON bytes; none floating-point tolerance",
+    "stream_truncation_cuts": 79,
+    "synthetic_frames": 66,
+    "synthetic_word_seed": 202701010641,
+    "synthetic_words_are_scientific_data": false
+  }
+}
