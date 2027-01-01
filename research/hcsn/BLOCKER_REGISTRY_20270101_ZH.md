@@ -1,6 +1,6 @@
 # HCSN 当前 blocker 台账与已闭合范围
 
-本表以 main `8a71409833de700492cef0db8b4669639560c5b6` 的固定读取为底稿，另合入80601ec0实际新资格及2c19de76跨仓快照；R19 云端收集与释放另按原回执确认。机器版为 [BLOCKER_REGISTRY_20270101.json](BLOCKER_REGISTRY_20270101.json)。台账统一导航与适用范围，不是运行时 dispatcher，也不宣称所有长期目标已完成。
+本表保留原固定读取和历史快照，新增基于 main `db5f1a0f0d2b0462c34d5a46f19e829225ad7bf6` 的入口复核，以及随后已逐件读回的控制资格与 `657532be` Phase4整合。R19及各Colab任务的收集与释放仍按各自原回执确认。机器版为 [BLOCKER_REGISTRY_20270101.json](BLOCKER_REGISTRY_20270101.json)。台账统一导航与适用范围，不是运行时 dispatcher，也不宣称所有长期目标已完成。
 
 ## 覆盖范围分层
 
@@ -33,12 +33,26 @@ Source02原FROZEN继续写not executed，表示冻结时点；新增实际终态
 
 并发四相位的[v2边界修复](20270101_phase_type_stem/evidence/boundary_v2_RESULTS.json)已发布并通过13测试；[新种子确认协议](../../tools/hcsn/phase_type_stem_20270101/CONFIRMATION_PROTOCOL_V2.md)已冻结并完成新的6000条确认轨迹，原始分数与身份见[确认结果](20270101_phase_type_stem/evidence/confirmation_v2_results.json)。本轮只读复核原结果，没有重跑；新增3021018次HIA调用，最大误差3.44e−15。两批合计12000条独立episode，重放不重复计样本。
 
+## 后续已发布资格与证明整合
+
+| 工作包 | 实际证据 | 后续范围 |
+| --- | --- | --- |
+| [费用区域](../../tools/hcsn/multi_observation_integer_odds_20270101/cost_region_v1/RUN_ZH.md) | Colab127项；37文件完整读回 | 任意费用域、真实观察/owner仍独立 |
+| [预定时钟](../../tools/hcsn/stateful_linear_operator_20261231_r19/scheduled_clock_20270101/RUN_ZH.md) | Colab25案3300项、78 entered；48文件读回 | 预定时钟资格不覆盖反馈随机时钟 |
+| [单细胞控制](../../tools/hcsn/stateful_linear_operator_20261231_r19/entropy_control_20270101/RUN_ZH.md) | 本地34案3265项；65文件读回 | 匹配费用、已知物理下的解析价值/反馈 |
+| [单事件发放率编辑](../../tools/hcsn/stateful_linear_operator_20261231_r19/rate_edit_20270101/RUN_ZH.md) | 本地753项；实际目标最大绝对误差约4.55e−15；61文件读回 | 只返回编辑提议，正式owner写回仍待验证 |
+| [非退化参数辨识](../pft_stable_transport_20261230_9712/nondegenerate_fbsde_identifiability_v1/THEORY_V1_ZH.md) | 4文件，显式解/唯一性及独立审阅 | 已知输入输出不保证恢复历史参数函数 |
+| [单事件精确代数](../pft_stable_transport_20261230_9712/hcsn_single_event_v1/INTEGRATION_REVIEW_20270101_ZH.md) | 21文件；原18组174项保持 | 已给定事件jet的确定性公式 |
+| [Phase4桥接](../pft_stable_transport_20261230_9712/hcsn_phase_event_bridge_v1/INTEGRATION_REVIEW_20270101_ZH.md) | 28文件；原7轨迹、16积分、3384流调用；前后向最大差8.19e−13 | 原冻结环境/单次横截事件，整合新增科学0 |
+
+上述每个结果绑定原源码和协议。单细胞/发放率的本地执行不改变原云端预检 UNKNOWN；主干核心并发修改也不自动继承旧依赖上的通过。预定时钟参考收敛最大误差约1.88e−8、原门2e−8，未改写成更高精度。
+
 ## 剩余 blocker 与可验收下一步
 
 | ID | 当前状态与缺口 | 退出证据 |
 | --- | --- | --- |
-| B1 | 固定域及有界整数赔率通用构造已过；任意观察律和实际应用连接开放 | 费用区域资格、真实观察/费用/owner，同任务强基线和保持门 |
-| B2 | 常时钟参考已过；严格误差、投影与受控时钟组合开放 | 完整年龄和参数切换合同、向外误差、半群/边界及投影验证 |
+| B1 | 固定域、有界整数赔率构造及费用区域已过；任意观察律和实际应用连接开放 | 真实观察/费用/owner，同任务强基线和保持门 |
+| B2 | 常时钟、预定分段时钟和匹配费用单细胞控制已过；一般误差及反馈组合开放 | 固定终点受控核的质量/组合、完整年龄与一般参数切换误差 |
 | B3 | 真实观察接纳尚缺原owner同链 | operation/attempt/decoder/head/state/费用/pending/绝对D；收费失败、UNKNOWN、丢ACK、重开及rebase |
 | B4 | 已构建；计数核原生数值与完整帧未过 | t0/普通/t63→64及拒绝，原缓冲区全回读和真实owner关闭 |
 | B5 | 数学参考扩大；原任务采用未过 | 新确认集、原任务/保持门、同信息同真实成本；旧512 UNKNOWN保持 |
@@ -62,4 +76,5 @@ B6仅描述冻结57源候选，不声称当前整个main已被同样测试或构
 
 ## FBSDE建模决定
 
-保留首达、reset、确定不应期年龄、完整分布和物理费用基座；在具体观察/动作/目标合同内研究可解控制/FBSDE。相同任务已经达到Bellman最优值时，换写方程不增加最优值；phase反例也说明可解有限维替代可能改变原问题。当前结果不支持整体替换HCSN或宣称全方位收益，详见[FBSDE审查](../hcsn_fbsde_review_20261231/FBSDE_RECONSTRUCTION_REVIEW_ZH.md)。
+保留首达、reset、确定不应期年龄、完整分布和物理费用基座；在具体观察/动作/目标合同内研究可解控制/FBSDE。相同任务已经达到Bellman最优值时，换写方程不增加最优值；phase反例也说明可解有限维替代可能改变原问题。已知独立被动物理、有限计数势和匹配二次控制费用已给出可解析耦合的具体方向；完整参数函数的辨识仍有严格反例。当前证据支持扩展这一控制层，并按同目标/同费用验证应用收益，尚不支持整体替换HCSN或宣称全方位收益，详见[FBSDE审查](../hcsn_fbsde_review_20261231/FBSDE_RECONSTRUCTION_REVIEW_ZH.md)。
+
