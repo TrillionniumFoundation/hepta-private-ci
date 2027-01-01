@@ -201,6 +201,75 @@ class Generator:
                                for row in (a, b) for off in (0, 8)]
         f.ret(f.call("u64", "compare_source_bytes", args))
 
+    def stream_helpers(self):
+        # These private helpers batch unchanged stream bytes. The retained
+        # compression, padding and scalar boundary helpers stay byte-exact.
+        fields = [("source", "readbuf"), ("work", "mutbuf"),
+                  ("offset", "usize"), ("end", "usize"),
+                  ("used", "u64"), ("total", "u64")]
+        f = self.function("canonical_absorb_bytes",
+                          fields[:2] + [("start", "usize"), ("length", "usize")], None)
+        p = f.params
+        end = self.add(f, p["start"], p["length"])
+        used = self.load(f, p["work"], self.c(f, 24))
+        total = self.load(f, p["work"], self.c(f, 16))
+        f.jump("loop", [p["source"], p["work"], p["start"], end, used, total])
+        p = f.block("loop", fields)
+        f.branch(self.cmp(f, "lt", p["offset"], p["end"]), "width", list(p.values()),
+                 "done", [p["work"], p["used"], p["total"]])
+        p = f.block("width", fields)
+        remaining = self.a.sub(f, p["end"], p["offset"])
+        wide = self.a.both(f, self.cmp(f, "ge", remaining, self.c(f, 8)),
+                          self.cmp(f, "le", p["used"], self.c(f, 56, "u64")))
+        f.branch(wide, "word", list(p.values()), "byte", list(p.values()))
+        for name, step in (("word", 8), ("byte", 1)):
+            p = f.block(name, fields)
+            at = self.plus(f, self.cast(f, p["used"]), 64)
+            if step == 8:
+                value = self.load(f, p["source"], p["offset"])
+                self.store(f, p["work"], at, value)
+            else:
+                value = f.op("u8", "buffer.load", [p["source"], p["offset"]])
+                f.op(None, "buffer.store", [p["work"], at, value])
+            f.jump("advance", [p["source"], p["work"], self.plus(f, p["offset"], step),
+                               p["end"], self.plus(f, p["used"], step),
+                               self.plus(f, p["total"], step)])
+        p = f.block("advance", fields)
+        f.branch(self.eq(f, p["used"], 64), "compress", list(p.values()),
+                 "loop", list(p.values()))
+        p = f.block("compress", fields)
+        f.call(None, "compress_block", [p["work"]])
+        f.jump("loop", [p["source"], p["work"], p["offset"], p["end"],
+                        self.c(f, 0, "u64"), p["total"]])
+        p = f.block("done", [("work", "mutbuf"), ("used", "u64"), ("total", "u64")])
+        self.store(f, p["work"], self.c(f, 16), p["total"])
+        self.store(f, p["work"], self.c(f, 24), p["used"])
+        f.ret()
+
+        fields = [("work", "mutbuf"), ("value", "u64")]
+        f = self.function("canonical_append_u64_be", fields, None)
+        p = f.params
+        used = self.load(f, p["work"], self.c(f, 24))
+        f.branch(self.cmp(f, "le", used, self.c(f, 56, "u64")),
+                 "word", list(p.values()) + [used], "split", list(p.values()))
+        p = f.block("word", fields + [("used", "u64")])
+        self.store(f, p["work"], self.plus(f, self.cast(f, p["used"]), 64),
+                   p["value"], endian="be")
+        used = self.plus(f, p["used"], 8)
+        total = self.plus(f, self.load(f, p["work"], self.c(f, 16)), 8)
+        f.branch(self.eq(f, used, 64), "compress", [p["work"], total],
+                 "done", [p["work"], used, total])
+        p = f.block("compress", [("work", "mutbuf"), ("total", "u64")])
+        f.call(None, "compress_block", [p["work"]])
+        f.jump("done", [p["work"], self.c(f, 0, "u64"), p["total"]])
+        p = f.block("done", [("work", "mutbuf"), ("used", "u64"), ("total", "u64")])
+        self.store(f, p["work"], self.c(f, 16), p["total"])
+        self.store(f, p["work"], self.c(f, 24), p["used"])
+        f.ret()
+        p = f.block("split", fields)
+        f.call(None, "append_u64_be", list(p.values()))
+        f.ret()
+
     def hashes(self):
         f = self.function("hash_begin", [("work", "mutbuf"), ("domain", "u64")], None)
         p = f.params
@@ -210,8 +279,12 @@ class Generator:
             next_name = "choose" + str(i + 1)
             f.branch(self.eq(f, p["domain"], i), "domain" + str(i), [p["work"]], next_name, list(p.values()))
             w = f.block("domain" + str(i), [("work", "mutbuf")])["work"]
-            f.call(None, "append_u64_be", [w, self.c(f, len(domain), "u64")])
-            for byte in domain:
+            f.call(None, "canonical_append_u64_be", [w, self.c(f, len(domain), "u64")])
+            complete_words = len(domain) // 8
+            for index in range(complete_words):
+                value = int.from_bytes(domain[8 * index:8 * index + 8], "big")
+                f.call(None, "canonical_append_u64_be", [w, self.c(f, value, "u64")])
+            for byte in domain[8 * complete_words:]:
                 f.call(None, "append_one_byte", [w, self.c(f, byte, "u8")])
             f.ret()
             p = f.block(next_name, [("work", "mutbuf"), ("domain", "u64")])
@@ -221,13 +294,13 @@ class Generator:
         p = f.params
         at = self.add(f, p["row"], self.mul(f, p["field"], self.c(f, 16)))
         start, length = self.load(f, p["source"], at), self.load(f, p["source"], at, 8)
-        f.call(None, "append_u64_be", [p["work"], length])
-        f.call(None, "absorb_bytes", [p["source"], p["work"], self.cast(f, start), self.cast(f, length)])
+        f.call(None, "canonical_append_u64_be", [p["work"], length])
+        f.call(None, "canonical_absorb_bytes", [p["source"], p["work"], self.cast(f, start), self.cast(f, length)])
         f.ret()
         f = self.function("hash_number", [("work", "mutbuf"), ("bits", "u64")], None)
         p = f.params
-        f.call(None, "append_u64_be", [p["work"], self.c(f, 8, "u64")])
-        f.call(None, "append_u64_be", [p["work"], p["bits"]])
+        f.call(None, "canonical_append_u64_be", [p["work"], self.c(f, 8, "u64")])
+        f.call(None, "canonical_append_u64_be", [p["work"], p["bits"]])
         f.ret()
         f = self.function("hash_end", [("work", "mutbuf"), ("destination", "usize")], None)
         p = f.params
@@ -574,9 +647,9 @@ class Generator:
         index = self.cast(f, self.load(f, p["work"], self.at_index(f, array, p["position"])))
         row = self.derived(f, p["source"], index, True)
         self.store(f, p["work"], row, p["groups"], 24)
-        f.call(None, "append_u64_be", [p["work"], self.c(f, 32, "u64")])
+        f.call(None, "canonical_append_u64_be", [p["work"], self.c(f, 32, "u64")])
         for offset in range(96, 128, 8):
-            f.call(None, "append_u64_be", [p["work"], self.load(f, p["work"], row, offset, "be")])
+            f.call(None, "canonical_append_u64_be", [p["work"], self.load(f, p["work"], row, offset, "be")])
         f.jump("next", [p[name] for name, _ in fields] + [self.plus(f, p["position"], 1)])
         p = f.block("next", loop)
         f.branch(self.cmp(f, "lt", p["position"], self.count(f, p["source"], True)), "compare", list(p.values()), "finish", list(p.values()))
@@ -723,6 +796,7 @@ class Generator:
         self.stable_code()
         self.record_shape()
         self.field_comparator()
+        self.stream_helpers()
         self.hashes()
         self.record_hashes()
         self.record_hashes(True)
