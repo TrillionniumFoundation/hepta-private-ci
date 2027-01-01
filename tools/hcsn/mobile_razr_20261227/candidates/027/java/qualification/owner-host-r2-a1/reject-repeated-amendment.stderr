@@ -1,0 +1,8 @@
+Exception in thread "main" java.lang.IllegalStateException: owner loop already amended
+	at PatchHtpOwnerLoop.need(PatchHtpOwnerLoop.java:37)
+	at PatchHtpOwnerLoop$1$1.visitEnd(PatchHtpOwnerLoop.java:68)
+	at java.base/jdk.internal.org.objectweb.asm.ClassReader.readMethod(ClassReader.java:1550)
+	at java.base/jdk.internal.org.objectweb.asm.ClassReader.accept(ClassReader.java:776)
+	at java.base/jdk.internal.org.objectweb.asm.ClassReader.accept(ClassReader.java:456)
+	at PatchHtpOwnerLoop.patch(PatchHtpOwnerLoop.java:54)
+	at PatchHtpOwnerLoop.main(PatchHtpOwnerLoop.java:192)

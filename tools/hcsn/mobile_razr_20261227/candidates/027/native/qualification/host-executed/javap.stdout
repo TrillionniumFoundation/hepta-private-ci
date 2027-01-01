@@ -1,0 +1,20 @@
+Compiled from "LeasedStemHtpNative.java"
+final class org.trillionnium.hepta.hcsn.renewal.LeasedStemHtpNative {
+  static native long nativeAllocate(java.lang.String, java.lang.String, float[], java.lang.String, java.lang.String, java.lang.String, int, java.lang.String, java.lang.String, long);
+    descriptor: (Ljava/lang/String;Ljava/lang/String;[FLjava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;Ljava/lang/String;J)J
+
+  static native java.lang.String nativeOpen(long, long, long);
+    descriptor: (JJJ)Ljava/lang/String;
+
+  static native java.lang.String nativeBeginEvent(long, long, long);
+    descriptor: (JJJ)Ljava/lang/String;
+
+  static native org.trillionnium.hepta.hcsn.renewal.LeasedStemHtpNative$NativeDense nativeDense(long, int, double[], long);
+    descriptor: (JI[DJ)Lorg/trillionnium/hepta/hcsn/renewal/LeasedStemHtpNative$NativeDense;
+
+  static native java.lang.String nativeRetire(long);
+    descriptor: (J)Ljava/lang/String;
+
+  static native java.lang.String nativeClose(long);
+    descriptor: (J)Ljava/lang/String;
+}

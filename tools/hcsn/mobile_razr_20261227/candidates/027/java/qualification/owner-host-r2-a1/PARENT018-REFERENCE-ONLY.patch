@@ -1,0 +1,11 @@
+--- original-parent018/GeneralAppSession.java
++++ reference-only-owner-loop/GeneralAppSession.java
+@@ -433,7 +433,7 @@
+         });}catch(Throwable unavailable){/* One handoff only; manual recovery remains available. */}
+     }
+     private void startWorker(Operation operation,String name){
+-        try{new Thread(operation,name).start();}
++        try{new Thread(GeneralAppHtpOwnerLoop.wrap(operation),name).start();}
+         catch(RuntimeException|Error failure){operation.stop();operation.beforeWorkerFailure();finish(operation,"所选应用任务工作线程未能开始。");throw failure;}
+     }
+     void stop(){Operation operation=active;

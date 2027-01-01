@@ -278,3 +278,51 @@ jobs:
             ${{ runner.temp }}/razr-scoped-writer/writer-accepted/SOURCE-OVERLAY.json
           if-no-files-found: error
           retention-days: 7
+
+  owner-retirement-host:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.sha }}
+          path: source
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            tools/hcsn/mobile_razr_20261227/candidates/027/java
+            tools/hcsn/mobile_razr_20261227/source/src/org/trillionnium/hepta/local
+      - name: Bind source commit and select the installed JDK 21
+        env:
+          EXPECTED_SOURCE_SHA: ${{ github.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C source rev-parse HEAD)" = "$EXPECTED_SOURCE_SHA"
+          test -x "${JAVA_HOME_21_X64:?JDK 21 is required}/bin/java"
+      - name: Exercise fixed owner protocol and class amendment fixtures
+        shell: bash
+        run: |
+          set -euo pipefail
+          export JAVA_HOME="${JAVA_HOME_21_X64:?JDK 21 is required}"
+          export PATH="$JAVA_HOME/bin:$PATH"
+          python3 -I source/tools/hcsn/mobile_razr_20261227/candidates/027/java/host-tests/run_owner_retirement_tests.py \
+            --java-root "$GITHUB_WORKSPACE/source/tools/hcsn/mobile_razr_20261227/candidates/027/java" \
+            --parent-session "$GITHUB_WORKSPACE/source/tools/hcsn/mobile_razr_20261227/source/src/org/trillionnium/hepta/local/GeneralAppSession.java" \
+            --out "$RUNNER_TEMP/razr-owner-host"
+      - name: Retain original HOST owner results
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: razr-owner-host-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/razr-owner-host/RESULT.json
+            ${{ runner.temp }}/razr-owner-host/RUN-STARTED.json
+            ${{ runner.temp }}/razr-owner-host/*.stdout
+            ${{ runner.temp }}/razr-owner-host/*.stderr
+            ${{ runner.temp }}/razr-owner-host/inputs/
+            ${{ runner.temp }}/razr-owner-host/ORIGINAL-SESSION-STRUCTURE.json
+            ${{ runner.temp }}/razr-owner-host/PARENT018-REFERENCE-ONLY.patch
+            ${{ runner.temp }}/razr-owner-host/HOST-FIXTURE-PATCHED.jar.json
+          if-no-files-found: error
+          retention-days: 7

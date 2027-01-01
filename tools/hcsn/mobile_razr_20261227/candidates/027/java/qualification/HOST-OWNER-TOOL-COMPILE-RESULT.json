@@ -1,0 +1,38 @@
+{
+  "schema": "hepta.027-owner-helper-host-compile.v1",
+  "passed": true,
+  "returncode": 0,
+  "command": [
+    "java",
+    "-m",
+    "jdk.compiler/com.sun.tools.javac.Main",
+    "--add-exports",
+    "java.base/jdk.internal.org.objectweb.asm=ALL-UNNAMED",
+    "--add-exports",
+    "java.base/jdk.internal.org.objectweb.asm.tree=ALL-UNNAMED",
+    "-Xlint:all",
+    "-Werror",
+    "-encoding",
+    "UTF-8",
+    "-d",
+    "/workspace/scratch/daf91a501abb/release027/owner-retirement-r1/host-owner-source-compile-a1/classes",
+    "/workspace/scratch/daf91a501abb/release027/owner-retirement-r1/source/org/trillionnium/hepta/local/GeneralAppHtpOwnerLoop.java",
+    "/workspace/scratch/daf91a501abb/release027/owner-retirement-r1/tools/PatchHtpOwnerLoop.java"
+  ],
+  "source_pins": [
+    {
+      "path": "/workspace/scratch/daf91a501abb/release027/owner-retirement-r1/source/org/trillionnium/hepta/local/GeneralAppHtpOwnerLoop.java",
+      "bytes": 7826,
+      "sha256": "2c7a60b4245dd8647bfebdfc9d2363371dd916f71266d763e3cc1cfcb10d415a"
+    },
+    {
+      "path": "/workspace/scratch/daf91a501abb/release027/owner-retirement-r1/tools/PatchHtpOwnerLoop.java",
+      "bytes": 13803,
+      "sha256": "694f71ffe507f74e93dfa0351eb94497e3767260192508cf7751ac768a4d6da4"
+    }
+  ],
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "android_or_app_qualified": false,
+  "actual_026_jar_amended": false
+}
