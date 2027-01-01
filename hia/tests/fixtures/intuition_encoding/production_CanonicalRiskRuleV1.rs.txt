@@ -1,9 +1,0 @@
-#[derive(Clone, Copy, Debug, Eq, PartialEq)]
-pub enum CanonicalRiskRuleV1 {
-    /// Low and elevated risk may use the fast path; high risk must use slow path.
-    HighOnlySlowPath,
-    /// Only low risk may use the fast path.
-    ElevatedAndHighSlowPath,
-    /// Qualification profile disables direct fast-path selection for all risks.
-    AlwaysSlowPath,
-}

@@ -1,8 +1,0 @@
-fn push_optional_digest(bytes: &mut Vec<u8>, value: Option<Digest32>) {
-    if let Some(value) = value {
-        bytes.push(1);
-        push_digest(bytes, value);
-    } else {
-        bytes.push(0);
-    }
-}

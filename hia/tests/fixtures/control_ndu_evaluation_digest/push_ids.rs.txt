@@ -1,6 +1,0 @@
-fn push_ids(bytes: &mut Vec<u8>, values: &[StableId]) {
-    push_len(bytes, values.len());
-    for value in values {
-        push_id(bytes, value);
-    }
-}

@@ -1,4 +1,0 @@
-
-pub fn raw_decode_admits(source: &[u8; 128], written: u32, reply: &[u8; 160]) -> bool {
-    std::panic::catch_unwind(|| decode(source, written, reply)).is_ok()
-}

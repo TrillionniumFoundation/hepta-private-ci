@@ -1,7 +1,0 @@
-const fn risk_rule_code(rule: CanonicalRiskRuleV1) -> u8 {
-    match rule {
-        CanonicalRiskRuleV1::HighOnlySlowPath => 0,
-        CanonicalRiskRuleV1::ElevatedAndHighSlowPath => 1,
-        CanonicalRiskRuleV1::AlwaysSlowPath => 2,
-    }
-}

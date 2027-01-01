@@ -1,8 +1,0 @@
---- a/run_isolated.py
-+++ b/run_isolated.py
-@@ imports @@
--import argparse,hashlib,json,platform,runpy,stat,traceback,zipfile
-+import argparse,hashlib,json,runpy,stat,traceback,zipfile
-@@ runtime metadata @@
--        "runtime":{"python":sys.version,"platform":platform.platform(),"pid":os.getpid(),"ppid":os.getppid()},
-+        "runtime":{"python":sys.version,"sys_platform":sys.platform,"uname":dict(zip(("sysname","nodename","release","version","machine"),os.uname())),"pid":os.getpid(),"ppid":os.getppid()},

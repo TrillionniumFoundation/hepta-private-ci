@@ -1,8 +1,0 @@
-impl fmt::Debug for Digest32 {
-    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
-        formatter
-            .debug_tuple("Digest32")
-            .field(&self.to_string())
-            .finish()
-    }
-}

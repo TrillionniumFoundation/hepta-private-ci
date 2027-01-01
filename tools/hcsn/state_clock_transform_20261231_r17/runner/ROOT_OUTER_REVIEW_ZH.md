@@ -1,9 +1,0 @@
-# R17 完整外包与明文材料根侧审阅
-
-根侧全文审阅了首版33915字节wrapper、最终34544字节wrapper的两处收据绑定差量、20220字节builder、两件bootstrap模板、资源合同及完整Colab预览。独立解开六项字面量赋值，10件嵌入源码/文档/manifest与分别读取的固定Git内容逐字相等，UTF-8总长138507字节；没有执行这些源或导入科学模块。源码manifest与runner内部SHA/长度逐项对应。
-
-最终wrapper仅补原bootstrap路径等于14件返回产物中的同一路径，以及前后身份与归档原副本逐字比较。CORE=0实际设置/读回；完整runpy含最后科学receipt、stdout/stderr刷新与fsync不超过60秒；bootstrap最早120秒时钟跨同PID exec保持。外包15门与科学12门独立，12个ZIP逐成员读回，最终收据与post-ZIP stdout另存。没有普通输入或private attestation，正式公开profile身份由实际plan验证。
-
-源码审阅通过。可完成一次固定builder、核对与预览同一实际payload后，优先执行fresh正式Colab公开无输入计划与唯一科学资格；Kaggle需fresh真实准入后才能考虑ROG后备。任何原科学UNKNOWN沿同一身份恢复，不能换key重播。后续是否通过取决于实际终态、原件、全部固定数值与资源门；这份静审不替代它们。
-
-本文件只审固定实轴算子执行入口。未运行新模型，未对多模态训练、HIA速度或全部目标作完成声明。

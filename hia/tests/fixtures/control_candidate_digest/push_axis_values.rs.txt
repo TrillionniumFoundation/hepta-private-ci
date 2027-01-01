@@ -1,7 +1,0 @@
-fn push_axis_values(bytes: &mut Vec<u8>, values: &[PlannerAxisValueV1]) {
-    push_len(bytes, values.len());
-    for value in values {
-        push_id(bytes, &value.axis);
-        bytes.extend_from_slice(&value.value.raw().to_be_bytes());
-    }
-}

@@ -1,8 +1,0 @@
-fn validate_clock(snapshot: &GlobalStateSnapshotV1, now: u64) -> Result<(), PlannerError> {
-    if now < snapshot.collected_at_micros() {
-        return Err(PlannerError::InvalidTime(
-            "clock precedes snapshot collection",
-        ));
-    }
-    Ok(())
-}

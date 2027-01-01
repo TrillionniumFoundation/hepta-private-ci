@@ -1,8 +1,0 @@
-fn push_optional_id(bytes: &mut Vec<u8>, value: Option<&StableId>) {
-    if let Some(value) = value {
-        bytes.push(1);
-        push_id(bytes, value);
-    } else {
-        bytes.push(0);
-    }
-}

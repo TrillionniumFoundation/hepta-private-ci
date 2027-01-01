@@ -1,9 +1,0 @@
-#[derive(Clone, Debug, Eq, PartialEq)]
-pub struct PlanCandidateV1 {
-    pub candidate_id: StableId,
-    pub operation_id: StableId,
-    pub plan_digest: Digest32,
-    pub required_owner_ids: Vec<StableId>,
-    pub final_payload_digests: Vec<Digest32>,
-    pub resource_costs: Vec<PlannerAxisValueV1>,
-}
