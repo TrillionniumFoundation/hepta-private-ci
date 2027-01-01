@@ -349,3 +349,156 @@ def normal_cases(run):
     return {"plus": mp, "minus": mm, "one": mwrong, "N32": m9}
 
 
+def refusal_cases(run, context):
+    A, z, o = full.FullAtom, F(0), F(1)
+    atom = A(1, (z,), z)
+    n32, one = context["N32"], context["one"]
+    good = Evaluation(z, z, z)
+    base_risk = (good, F(1, 2), F(1, 8), 32)
+    D = (1 << 255) - 19
+    cases = (
+        ("N01", "reduce", ((), (o,), o, z), "finite atom count bound"),
+        ("N02", "reduce", ((atom,), (), o, z), "component dimension bound"),
+        ("N03", "reduce", ((A(-1, (z,), z),), (o,), o, z), "nonnegative integer count bound"),
+        ("N04", "reduce", ((A(True, (z,), z),), (o,), o, z), "nonnegative integer count bound"),
+        ("N05", "reduce", ((A(0, (z,), z), A(0, (o,), z)), (o,), o, z), "zero total count"),
+        ("N06", "reduce", ((A(0, (o, o), z),), (o, o), o, z), "atom outside total exposure support"),
+        ("N07", "reduce", ((A(1, (F(2),), z),), (o,), F(4), z), "atom outside component exposure support"),
+        ("N08", "reduce", ((A(1, (z,), -o),), (o,), o, z), "atom outside fee support"),
+        ("N09", "reduce", ((A(1, (), z),), (o,), o, z), "atom exposure tuple shape"),
+        ("N10", "reduce", ((atom,), (1.0,), o, z), "exact Fraction required"),
+        ("N11", "reduce", ((atom,) * 65, (o,), o, z), "finite atom count bound"),
+        ("N12", "reduce", ((A(500001, (z,), z), A(500000, (z,), z)), (o,), o, z), "total count bound"),
+        ("N13", "evaluate", (replace(n32, A_upper=(o, F(1, 2))), (z, z)), "full moment tuple shape"),
+        ("N14", "evaluate", (replace(n32, A_upper=(o, z, F(1, 2))), (F(-11, 40), F(-1, 2))),
+         "negative variance: supplied full moments lack a valid witness"),
+        ("N15", "evaluate", (n32, (z,)), "continuation dimension"),
+        ("N16", "evaluate", (n32, (z, F(5))), "continuation outside [-4,4]"),
+        ("N17", "evaluate", (n32, (F(-11, 40), 0.5)), "exact Fraction required"),
+        ("N18", "evaluate", ({"m": ()}, (z,)), "exact FullMoments required"),
+        ("N19", "difference", (one, n32, (-o, z), o), "common exposure coordinates required"),
+        ("N20", "difference", (context["plus"], context["minus"], [-o, z], o), "two endpoint value box required"),
+        ("N21", "difference", (context["plus"], context["minus"], (-o, z), -o), "value box or beta outside fixed bounds"),
+        ("N22", "reduce", ((A(1, (F(1, D),), z), A(1, (z,), z)), (o,), o, z), "fraction bit bound"),
+        ("N23", "risk", ({}, *base_risk[1:]), "exact Evaluation required"),
+        ("N24", "risk", (good, 0.5, F(1, 8), 32), "exact Fraction required"),
+        ("N25", "risk", (good, F(1, 2), z, 32), "beta or delta outside fixed support"),
+        ("N26", "risk", (*base_risk[:3], True), "precision bit bound"),
+        ("N27", "risk", (*base_risk[:3], 65), "precision bit bound"),
+        ("N28", "risk", (Evaluation(z, z, -o), *base_risk[1:]), "negative variance"),
+        ("N29", "risk", (Evaluation(o, z, z), *base_risk[1:]), "inconsistent evaluation moments"),
+        ("N30", "risk", (Evaluation(F(1 << 128), z, z), *base_risk[1:]), "fraction bit bound"),
+        ("N31", "risk", (good, -o, F(1, 8), 32), "beta or delta outside fixed support"),
+    )
+    run.report["planned_refusals"] = [{"id": label, "kind": kind, "message": message}
+                                     for label, kind, _, message in cases]
+    run.check("refusal_menu_size", len(cases), 31)
+    for label, kind, args, message in cases:
+        _, journal = run.call(label, kind, args, message)
+        check_refusal_prefix(run, label, journal, D)
+
+
+def check_refusal_prefix(run, label, j, D):
+    z, o = F(0), F(1)
+    if label in ("N01", "N11"):
+        run.check(label + ".empty_admission", j["atom_admission"]["rows"], [])
+    elif label == "N02":
+        run.check(label + ".support_prefix", j["support_checks"][0]["stage"], "DIMENSION")
+    elif label in ("N03", "N04", "N07", "N08", "N09"):
+        stage = {"N03": "COUNT", "N04": "COUNT", "N07": "EXPOSURE_SUPPORT",
+                 "N08": "FEE_SUPPORT", "N09": "EXPOSURE_SHAPE"}[label]
+        run.check(label + ".first_atom_stage", (j["atom_admission"]["current_atom"]["stage"],
+                  j["atom_admission"]["accepted_count"]), (stage, 0))
+    elif label == "N05":
+        a = j["atom_admission"]
+        run.check(label + ".all_zero_witness", (a["accepted_count"], a["total_count"],
+                  a["current_atom"], len(a["accepted_witness"])), (2, 0, None, 2))
+    elif label == "N06":
+        a = j["atom_admission"]
+        run.check(label + ".zero_count_support_not_skipped",
+                  (a["current_atom"]["count"], a["current_atom"]["exposure_sum"],
+                   a["current_atom"]["stage"], a["accepted_count"]), (0, F(2), "TOTAL_EXPOSURE", 0))
+    elif label == "N10":
+        run.check(label + ".float_support_prefix", (j["support_checks"][0]["current_component"],
+                  j["support_checks"][0]["current_value"]), (0, None))
+        run.check(label + ".float_record", run.report["calls"][-1]["inputs"][1][0],
+                  {"type": "builtins.float", "repr": "1.0", "accepted_numeric_value": False})
+    elif label == "N12":
+        a = j["atom_admission"]
+        run.check(label + ".retained_first_atom", (a["accepted_count"], a["total_count"],
+                  len(a["accepted_witness"]), a["current_atom"]["input_index"],
+                  a["current_atom"]["proposed_total_count"]), (1, 500001, 1, 1, 1000001))
+    elif label == "N13":
+        v = j["moment_validation"][0]
+        run.check(label + ".moment_shape_prefix", (v["stage"], v["current_field"], len(v["m"]), v["A_upper"]),
+                  ("VECTOR_SHAPE", "A_upper", 2, []))
+    elif label == "N14":
+        run.check(label + ".unclamped_bad_cross_variance",
+                  (j["evaluation_prefix"]["variance"], j["variance_clamped"]), (F(-3, 40), False))
+    elif label in ("N15", "N16", "N17"):
+        v = j["continuation_admission"]
+        expected = {"N15": ([], None), "N16": ([z], 1), "N17": ([F(-11, 40)], 1)}[label]
+        run.check(label + ".continuation_prefix", (v["values"], v["current_index"]), expected)
+        if label == "N17":
+            run.check(label + ".fresh_failed_coordinate", v["current_value"], None)
+            run.check(label + ".float_record", run.report["calls"][-1]["inputs"][1][1],
+                      {"type": "builtins.float", "repr": "0.5", "accepted_numeric_value": False})
+    elif label == "N18":
+        run.check(label + ".exact_type_prefix", j["moment_validation"][0]["stage"], "TYPE")
+    elif label == "N19":
+        run.check(label + ".both_validators_complete",
+                  tuple((x["dimension"], x["status"]) for x in j["moment_validation"]),
+                  ((1, "COMPLETE"), (2, "COMPLETE")))
+    elif label == "N20":
+        run.check(label + ".box_shape_prefix", j["bound_inputs"], {"current_field": "value_box"})
+    elif label == "N21":
+        run.check(label + ".negative_beta_prefix",
+                  (j["bound_inputs"]["beta"], j["bound_inputs"]["current_field"]), (-o, "beta"))
+    elif label == "N22":
+        a, acc = j["atom_admission"], j["accumulation"]
+        run.check(label + ".late_bit_prefix", (a["accepted_count"], len(a["accepted_witness"]),
+                  acc["atoms_completed"], acc["current_atom_index"], acc["m"],
+                  acc["A_upper"], acc["current_term"]),
+                  (2, 2, 0, 0, [F(1, 2 * D)], [z], {"stage": "SECOND", "index": 0, "i": 0, "j": 0}))
+        run.check(label + ".oversize_operand", j["current_operation"], ["mul", str(F(1, 2 * D)), str(F(1, D))])
+        run.check(label + ".bit_witness", (j["maximum_fraction_bits"], (2 * D * D).bit_length(),
+                  j["checked_operations"]), (511, 511, 6))
+    if label in tuple("N" + str(i) for i in range(23, 32)):
+        run.check(label + ".no_root_attempt", j["root_witness"], {})
+        if label == "N24":
+            run.check(label + ".float_record", run.report["calls"][-1]["inputs"][1],
+                      {"type": "builtins.float", "repr": "0.5", "accepted_numeric_value": False})
+        elif label == "N29":
+            run.check(label + ".inconsistent_moments_prefix", j["completed_fraction_stages"],
+                      {"mean_square": "1", "recomputed_variance": "-1"})
+        elif label == "N30":
+            run.check(label + ".early_result_bit_failure",
+                      (j["maximum_fraction_bits"], j["current_operation"], j["completed_fraction_stages"],
+                       j["checked_operations"]), (257, ["mul", str(1 << 128), str(1 << 128)], {}, 1))
+
+
+def qualify(report):
+    run = Run(report)
+    try:
+        report["phase"] = "NORMAL_FAMILIES"
+        context = normal_cases(run)
+        report["phase"] = "EXACT_REFUSALS"
+        refusal_cases(run, context)
+        report["phase"] = "FINAL_JOIN"
+        run.check("public_call_counts", (report["entered"], report["returned"], report["raised"],
+                  report["expected_refusals"]), (133, 102, 31, 31))
+        run.check("entered_by_kind", report["entered_by_kind"],
+                  {"reduce": 24, "evaluate": 52, "risk": 52, "difference": 5})
+        run.check("returned_by_kind", report["returned_by_kind"],
+                  {"reduce": 11, "evaluate": 46, "risk": 43, "difference": 2})
+        run.check("reference_and_root_counts", (len(report["references"]),
+                  report["root_witnesses_checked"], report["reference_root_started"],
+                  report["reference_root_returned"]), (101, 43, 1, 1))
+        run.check("unique_call_identifiers", len({r["id"] for r in report["calls"]}), 133)
+        run.require("all_checks_passed", report["checks_attempted"] == report["checks_passed"],
+                    (report["checks_attempted"], report["checks_passed"]))
+        report.update(status="PASS", phase="COMPLETE", current_case=None)
+        return report
+    except BaseException as error:
+        report.update(status="FAILED", first_error=error_record(error))
+        raise
