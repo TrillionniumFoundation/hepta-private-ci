@@ -1,0 +1,101 @@
+{
+  "schema": "hepta.full-joint-exposure.contract.SOURCE_ONLY.v1",
+  "status": "PROPOSED_INTERFACE_NOT_IMPLEMENTED_OR_EXECUTED",
+  "compatibility": {
+    "original_schema_unchanged": "hepta.joint-moment.algebra.v1",
+    "original_Module_sha256": "1287a5be501790bb2409adc2c90a96637917ff242bdcc7b8eb0910a7c60141db",
+    "conversion_requires": "X = gamma * one_hot(next_state); all omitted off-diagonal products proven zero"
+  },
+  "representation": {
+    "payoff": "Y(v)=dot(X,v)-C",
+    "dimension": "d",
+    "moment_fields": [
+      "m[d]",
+      "A_upper[d*(d+1)/2]",
+      "b[d]",
+      "c",
+      "d0"
+    ],
+    "A_order": "lexicographic (i,j), 0<=i<=j<d",
+    "quadratic_rule": "diagonal coefficient 1; off-diagonal coefficient 2",
+    "total_coordinates": "d*(d+1)/2+2*d+2",
+    "declared_joint_atom": [
+      "nonnegative exact weight or count",
+      "complete exposure tuple X",
+      "single total fee C"
+    ],
+    "candidate_numeric_type": "type(value) is fractions.Fraction; no float or bool coercion"
+  },
+  "source_binding_required": [
+    "task_id",
+    "target_and_scalarization",
+    "model_generation",
+    "encoder_generation",
+    "history_key",
+    "complete_action_contract",
+    "economic_clock_and_delta",
+    "fixed_beta",
+    "common_H_and_root_domain",
+    "source_term_placement",
+    "same_exogenous_scenario_semantics",
+    "legal_actor_information",
+    "fee_invoice_and_settlement_scope"
+  ],
+  "support_required": {
+    "exposure": "0<=X_i<=Gamma_i unless a separately qualified signed profile is used",
+    "total_exposure": "sum_i X_i<=Gamma_sum; never replace by max_i Gamma_i without proof",
+    "fee": "0<=C<=Cmax or separately declared bounded fee interval",
+    "continuation": "fixed product box",
+    "payoff": "one common [A0,B0] for both laws, all candidates and interpolation",
+    "monotone_transport": "beta*(B0-A0)<=1; common root interval H'>=m_H>0"
+  },
+  "calibration": {
+    "features": [
+      "X_i",
+      "X_i*X_j for i<=j",
+      "X_i*C",
+      "C",
+      "C*C"
+    ],
+    "positive_coordinate_budget": "new exact p from declared strictly positive supports",
+    "sample_index": "same deduplicated physical attempt prefix in submission order for every coordinate",
+    "anchor": "one complete legal (X,C) per row; all feature coordinates derived together",
+    "biases": [
+      "b_sample",
+      "b_deploy"
+    ],
+    "unknown": "pathwise width kept; numerical zero anchor does not settle real fee",
+    "new_cross_features": "require prior uniform budget or new predictably frozen version; old p does not extend silently"
+  },
+  "allocation_modes": {
+    "fixed_cost": "freeze joint law of (X,C) while v varies",
+    "affine_random_cost": "freeze law of the full output and fee coefficient vector; evaluate net R_i=output_i-fee_coefficient_i, intercept=-C0",
+    "law_dependent_allocation": "not covered by fixed-law concavity",
+    "changing_encoder_or_shared_theta": "not covered by one fixed-law inner optimum"
+  },
+  "algorithm_design": {
+    "reduce": "compute p once per atom and p*X_i once per coordinate, then accumulate upper triangle, cross-fee and fee moments",
+    "reduce_checked_ops_before_validation": "N*(d*d+5*d+5) for the stated exact loop, not a runtime measurement",
+    "example_raw_loop_upper": "64 atoms x d8 gives6976 checked arithmetic operations, excluding validation, serialization, comparisons and journaling",
+    "reuse_Work_limit": "must account for full validation and finite output before claiming old8192 sufficient; may explicitly refuse at unchanged gate",
+    "evaluate": "full symmetric quadratic form; negative variance is an inconsistency, not a value to clamp",
+    "difference_bound": "centered full-matrix bound from proof section7",
+    "failure_prefix": "caller-owned input/witness prefix and current atom/coordinate must be attached before each fallible operation"
+  },
+  "external_flags_default": {
+    "physical_law_admitted": false,
+    "statistical_calibration_admitted": false,
+    "ledger_complete": false,
+    "policy_activation": false,
+    "global_neural_optimum_claimed": false
+  },
+  "current_activity": {
+    "candidate_imports": 0,
+    "candidate_calls": 0,
+    "AST_calls": 0,
+    "H_calls": 0,
+    "model_calls": 0,
+    "provider_calls": 0,
+    "ordinary_Git_refs_changed": false
+  }
+}
