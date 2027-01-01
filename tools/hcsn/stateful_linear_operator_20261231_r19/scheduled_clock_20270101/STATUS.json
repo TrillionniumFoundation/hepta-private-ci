@@ -1,0 +1,114 @@
+{
+  "actual_provider_timeout_seconds": 600,
+  "actual_science_timeout_seconds": 540,
+  "additional_active_r19_core": false,
+  "archive": {
+    "all_122_members_verified": true,
+    "input_members": 8,
+    "path": "colab_validation/science_bundle.tar.gz",
+    "scientific_members": 114,
+    "sha256": "31e6a080098f4e14dd611e3568f511ae8a34f6d348bc978488d81955bc2968a3"
+  },
+  "automatic_numerical_retry": false,
+  "call_categories": {
+    "candidate": 25,
+    "guards": 21,
+    "reference": 32
+  },
+  "cases": 25,
+  "checks": 3300,
+  "claim_scope": "predetermined piecewise clocks, fixed physical refractory/reset/drift/diffusion and point initial states; fixed finite numerical panel",
+  "configured_event_limit": 8,
+  "device": "cpu",
+  "environment": {
+    "machine": "x86_64",
+    "packages": {
+      "numpy": "2.4.6",
+      "scipy": "1.16.3"
+    },
+    "python": "3.13.18",
+    "python_implementation": "CPython",
+    "system": "Linux"
+  },
+  "feedback_control_qualification": false,
+  "historical_static_reviews_preserved": true,
+  "maxima": {
+    "candidate_vs_reference": {
+      "absolute": 8.631761971855667e-12,
+      "actual": 1.2470322127553988,
+      "expected": 1.247032212746767,
+      "name": "three_event_piecewise:qualification:active_density:2",
+      "scaled": 3.841405531656452e-12
+    },
+    "direct_clock_anchors": {
+      "absolute": 1.1102230246251565e-16,
+      "actual": 0.6830913983096085,
+      "expected": 0.6830913983096086,
+      "name": "large_start_active_constant:direct_erfc_anchor",
+      "scaled": 6.596332354500742e-17
+    },
+    "mass_conservation": {
+      "absolute": 2.708944180085382e-14,
+      "actual": 1.000000000000027,
+      "expected": 1.0,
+      "name": "three_event_piecewise:mass:reference",
+      "scaled": 1.354472090042691e-14
+    },
+    "reference_convergence": {
+      "absolute": 6.767965254894648e-08,
+      "actual": 2.5998836626470863,
+      "expected": 2.5998835949674337,
+      "name": "three_event_piecewise:reference_convergence:second_moment",
+      "scaled": 1.880051139530214e-08
+    }
+  },
+  "maximum_actual_complete_event_bound": 3,
+  "metadata_time_fields_mutually_consistent": false,
+  "native_or_real_world_qualification": false,
+  "orchestrator": "HeptaRuntime",
+  "passed": 3300,
+  "predecessor_v1": {
+    "executed": false,
+    "planned": false,
+    "scientific_invocations": 0
+  },
+  "provider": "colab",
+  "raw_result_sha256": "73d4310720663f58ae5513ee29c1a602304dc79c06daa82fa3e2e421622b9962",
+  "reference_cases": {
+    "exact_atom": 1,
+    "piecewise_analytic_zero_quadrature_nodes": 4,
+    "piecewise_positive_quadrature_nodes": 3,
+    "piecewise_reference": 7,
+    "shared_r19_constant_arithmetic": 17
+  },
+  "reference_convergence_fraction_of_limit": 0.940025569765107,
+  "reproduction": "RUN_ZH.md",
+  "request_id": "hcsn-f7fe-scheduled-clock-colab-v2",
+  "resource_release": {
+    "effect_status": "confirmed",
+    "owned_kernel": "released",
+    "owned_runtime": "released",
+    "router_state": "COLLECTED",
+    "same_original_provision_key_verified": true
+  },
+  "reuse_existing_canonical_r19_core": true,
+  "runtime_limit_note": "colab_validation/RUNTIME_LIMIT_METADATA_NOTE.json",
+  "scaled_absolute_tolerance": 2e-08,
+  "schema": "hepta.hcsn.scheduled-clock-publication-status.v2",
+  "scientific_cpu_seconds": 14.394213178,
+  "scientific_invocations": 1,
+  "scientific_wall_seconds": 13.996783704999984,
+  "source_bytes": 81759,
+  "source_files": 8,
+  "source_hashes_before_after_equal": true,
+  "source_sha256": {
+    "INPUT_MANIFEST.json": "980fa0b98ad459d05d977c8c160492c619429cba4f7af4f0d905b793682c20bf",
+    "independent_clock_reference.py": "db388a8af636053e2e00d935e1d889c4dd8f823926451b5c930f707bace60290",
+    "qualify_scheduled_clock.py": "471e7583a51cecfef255f17aeafb0411b0f881b045767c72426067279fe98c56",
+    "scheduled_clock.py": "e0493f2b4022a9060d63bd8c53ba5f002398a1638f35b2e2e64ce3ce26060557",
+    "transient_reference.py": "06c42cb344ffdb3e682c413ce5abf0943c6682006170e14b42abdbe3fe4a3363"
+  },
+  "status": "passed_frozen_finite_panel_collected_released",
+  "uniform_outward_error_guarantee": false,
+  "unrelated_arbitrary_prior_v3_unknown_state_changed": false
+}
