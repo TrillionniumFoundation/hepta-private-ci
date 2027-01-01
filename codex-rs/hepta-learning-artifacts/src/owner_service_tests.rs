@@ -326,11 +326,21 @@ fn owner_service_durable_drain_survives_reopen_and_exact_retry() {
 #[cfg(unix)]
 #[test]
 fn owner_service_invalid_durable_drain_does_not_acknowledge_or_reopen() {
+    use std::io::Write;
+    use std::os::unix::fs::OpenOptionsExt;
+
     let directory = artifact_test_dir();
     let config = configuration(&directory);
     let mut service = LearningArtifactOwnerService::open(config.clone()).fixture("service");
     let marker = directory.path().join("writer/DRAIN.v1");
-    fs::write(&marker, b"incomplete drain record").fixture("write incomplete marker");
+    fs::OpenOptions::new()
+        .write(true)
+        .create_new(true)
+        .mode(0o600)
+        .open(&marker)
+        .fixture("create private incomplete marker")
+        .write_all(b"incomplete drain record")
+        .fixture("write incomplete marker");
 
     assert!(matches!(
         service.begin_drain_durable(),
@@ -348,6 +358,46 @@ fn owner_service_invalid_durable_drain_does_not_acknowledge_or_reopen() {
             ArtifactOwnerHostError::IdentityConflict
         ))
     ));
+}
+
+#[cfg(unix)]
+#[test]
+fn owner_service_non_private_durable_drain_does_not_acknowledge_or_reopen() {
+    use std::os::unix::fs::PermissionsExt;
+
+    let directory = artifact_test_dir();
+    let config = configuration(&directory);
+    let mut service = LearningArtifactOwnerService::open(config.clone()).fixture("service");
+    let marker = directory.path().join("writer/DRAIN.v1");
+    let incomplete_record = b"incomplete drain record";
+    fs::write(&marker, incomplete_record).fixture("write incomplete marker");
+    fs::set_permissions(&marker, fs::Permissions::from_mode(0o644))
+        .fixture("make marker non-private");
+
+    assert!(matches!(
+        service.begin_drain_durable(),
+        Err(LearningArtifactOwnerServiceError::Host(
+            ArtifactOwnerHostError::PathBoundary
+        ))
+    ));
+    assert!(service.status(20).draining);
+    assert!(!service.status(20).ready);
+    assert_eq!(
+        fs::read(&marker).fixture("unchanged marker"),
+        incomplete_record
+    );
+    drop(service);
+
+    assert!(matches!(
+        LearningArtifactOwnerService::open(config),
+        Err(LearningArtifactOwnerServiceError::Host(
+            ArtifactOwnerHostError::PathBoundary
+        ))
+    ));
+    assert_eq!(
+        fs::read(&marker).fixture("unchanged marker after refused reopen"),
+        incomplete_record
+    );
 }
 
 #[test]
