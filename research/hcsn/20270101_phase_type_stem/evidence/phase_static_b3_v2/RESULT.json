@@ -1,0 +1,134 @@
+{
+  "schema": "hepta.phase.static-b3-publication.v1",
+  "compiler_commit": "dc7c2d68440cc030426054e19665b6f20a85290a",
+  "source_base_commit": "8ca96bf8775de687119378c6918307008a638b19",
+  "published_generator_commit": "3fa95cd7b106e6d8cd2f37cf21976ba0e1dde1c0",
+  "published_module_commit": "e6d6f5762658bcf672ebe6f77546613b0cd2b2e8",
+  "candidate_manifest_sha256": "8667e73bd0116e1690a5a3700d794053ae2ec0a1a0dc47e7dc08a56794369cf4",
+  "first_attempt": {
+    "job_id": "1a2d111429b-5600-73f",
+    "exit_code": 1,
+    "status": "builder_failed",
+    "builder_seconds": 22.5604041,
+    "phase_numeric_calls": 0,
+    "cause": "locked selfhost supports at most 3 return values; first Phase source used 4-result helpers",
+    "source_unchanged": true
+  },
+  "second_attempt": {
+    "job_id": "1a2d12af369-5600-86a",
+    "result": {
+      "behavioral_qualification": false,
+      "build_entered": true,
+      "build_summary": {
+        "module_count": 190,
+        "phase_archive": "libcodex_hia_neuron_phase_belief.a",
+        "phase_archive_sha256": "9dcb393653aa5f679307a2404de4a67ef0524c2e1f0d8e73c1b23a1618d58672",
+        "phase_core_sha256": "5622c379c338b458e7a9ba12462f97b3d660abf4babbff2712697759df4a2098",
+        "phase_source_sha256": "beac222d8b231031ab7fc416cda47fe6de993db3242737e38e7f34f5ae155676",
+        "platform_component_count": 2,
+        "scope": "built_not_yet_behaviorally_verified"
+      },
+      "build_wall_seconds": 24.09838670099998,
+      "builder_exit_code": 0,
+      "disk_after": {
+        "free": 4324564992,
+        "total": 1005867986944,
+        "used": 996406644736
+      },
+      "evidence_files": [
+        {
+          "bytes": 408228,
+          "path": "ARTIFACT_MANIFEST.json",
+          "sha256": "10f71972372bbdb4c5f9eb05eeb281f6a165b2a3313d80de3cc55a9d15674823"
+        },
+        {
+          "bytes": 6542,
+          "path": "INPUT_LOCK.json",
+          "sha256": "b138b19c5640677f8dce4e4211ed5bc0ae13f57bae8615927e82c92efee59797"
+        },
+        {
+          "bytes": 4828,
+          "path": "PROTOCOL_V2_ZH.md",
+          "sha256": "cc4b80caaa446d3637189b82996df37eccc72aa01e06e965c13faa15da270587"
+        },
+        {
+          "bytes": 1161,
+          "path": "REQUEST.json",
+          "sha256": "9670ebb2ee0819106976ceab901c202303cee25f296a39c9b80fea1c2070a2f6"
+        },
+        {
+          "bytes": 1365262,
+          "path": "SOURCE_AFTER.json",
+          "sha256": "7ba6c81542112ec798c90fdbed47dc2f5009fe031080d325aa93a93ad3fec022"
+        },
+        {
+          "bytes": 1365262,
+          "path": "SOURCE_BEFORE.json",
+          "sha256": "7ba6c81542112ec798c90fdbed47dc2f5009fe031080d325aa93a93ad3fec022"
+        },
+        {
+          "bytes": 1175193,
+          "path": "build.json",
+          "sha256": "cfc06429032f554722180ee3ece6e26415cc1827ef2cd937fa5185c6d6f02a96"
+        },
+        {
+          "bytes": 13844,
+          "path": "run_build_gate.py",
+          "sha256": "8d7e00de4da2aa55d25e65fb7247a2cdf41e932f5107fe6506385c31220bfc05"
+        },
+        {
+          "bytes": 44291,
+          "path": "source_before/hia/build.py",
+          "sha256": "3b336a429a8b21eb5a18b337c9592e4338e0f6880fb3790790c143886846150b"
+        },
+        {
+          "bytes": 18654,
+          "path": "source_before/hia/cargo_build.rs",
+          "sha256": "14c86695afacc5b2698738c206e3a4b5e069da525c378aa76b76700d39eeb48b"
+        },
+        {
+          "bytes": 54770,
+          "path": "source_before/hia/neuron_phase_belief.hepta",
+          "sha256": "beac222d8b231031ab7fc416cda47fe6de993db3242737e38e7f34f5ae155676"
+        },
+        {
+          "bytes": 6352,
+          "path": "source_before/hia/toolchain.json",
+          "sha256": "724f4a4dd66c0f01751c5cc65aeaaa617aca91dcf81c22558abfc7388074ef3c"
+        },
+        {
+          "bytes": 0,
+          "path": "stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 4682,
+          "path": "stdout.log",
+          "sha256": "83d0aa8d6b0707cc2eed514f4e38d6eecc7a02852b30360f1a101510037aaac6"
+        }
+      ],
+      "gate_wall_seconds": 26.545862682993175,
+      "retry_count": 0,
+      "runner_exit_code": 0,
+      "rust_execution": false,
+      "schema": "hepta.phase.static-b3-build-result.v1",
+      "source_unchanged": true,
+      "status": "passed_build_only"
+    }
+  },
+  "bundle_scope": "Complete frozen gate controls, source inventories, bootstrap artifacts, Phase artifacts, candidate archives and deployment receipt. Other native module artifacts remain on ROG and are fully indexed, not all embedded.",
+  "rust_gates_run": false,
+  "general_foundation_or_rsi_completion": false,
+  "bundles": [
+    {
+      "path": "PHASE_STATIC_B3_ATTEMPT01_EVIDENCE.tar.xz",
+      "bytes": 672416,
+      "sha256": "5a7f83f0491b617e75369b73aa37e534372238575a0d4b67c3f5dd0ea39fc037"
+    },
+    {
+      "path": "PHASE_STATIC_B3_ATTEMPT02_EVIDENCE.tar.xz",
+      "bytes": 703544,
+      "sha256": "38b9e6983a89784ab0bff7b19f2022794e10a80b6c54d79f05809035caea6502"
+    }
+  ]
+}
