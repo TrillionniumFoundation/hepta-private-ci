@@ -1,0 +1,110 @@
+{
+  "schema": "hepta.runtime-original-family-six-readback.v1",
+  "status": "ACTUAL_SIX_ORIGINAL_TESTS_PASS_COMPLETE_ORIGINALS_RETAINED_PENDING_ROOT",
+  "concrete_binding_blob": "cb09bc3cc994ded0b365248c5c18b538497b9134",
+  "root_preparation_acceptance": "fbb581c201d30900385a31f3427c06a96a65416c",
+  "request_id": "ndu-frozen-family-selection-ordinary6-ca8ebade3ce1-v1",
+  "authoritative_execution": [
+    {
+      "chunk_id": "00fea4",
+      "wall_time_seconds": 0.501994335,
+      "exit_code": 0,
+      "original_token_count": 0,
+      "output": ""
+    }
+  ],
+  "test_invocations": 1,
+  "automatic_retries": 0,
+  "ordinary_methods": [
+    "test_binary64_and_boolean_are_not_p256",
+    "test_complete_family_upper_and_stable_tie",
+    "test_final_failure_keeps_same_primary_and_provisional",
+    "test_missing_or_reordered_action_rejected",
+    "test_new_objective_requires_versioned_owner_rebinding",
+    "test_tail_is_only_frozen_wait_suffix"
+  ],
+  "archive": {
+    "bytes": 137473,
+    "sha256": "7d0d9aeb5d3832d387d0fb4f7c0836c5268af3cc8b850ecda58cc534ac1f0155",
+    "members": 48,
+    "pre_manifest_originals": 47,
+    "expanded_bytes": 381432,
+    "original_bytes": 374731,
+    "all_crc": true,
+    "all_manifest_pins_exact": true,
+    "all38_source_originals_exact": true,
+    "source_before_after_exact": true,
+    "run_exact": true
+  },
+  "supervision": {
+    "adopted_descendants": [],
+    "affinity": [
+      0
+    ],
+    "all_reaped": [
+      {
+        "pid": 3,
+        "returncode": 0
+      }
+    ],
+    "cleanup": {
+      "complete": true,
+      "killed_pids": [],
+      "seconds": 0.000010275000022375025
+    },
+    "complete_tree_quiescent": true,
+    "error": null,
+    "leader_left_descendants": false,
+    "passed": true,
+    "per_process_rlimit_as": [
+      536870912,
+      536870912
+    ],
+    "schema": "hepta.completion-scientific-supervision.v1",
+    "scientific_deadline_seconds": 20,
+    "scientific_exit_code": 0,
+    "scientific_leader_pid": 3,
+    "scientific_seconds": 0.14804941100010183,
+    "scientific_timeout": false,
+    "subreaper_readback": true,
+    "supervisor_pid": 2,
+    "whole_tree_memory_enforcement": "requires separate authoritative runtime receipt"
+  },
+  "source_planned_call_counts": {
+    "direct_select_calls": 8,
+    "durable_owner_mutations": 0,
+    "model_evaluations": 0,
+    "native_evaluations": 0,
+    "ndu_solver_evaluations": 0,
+    "real_owner_capture_calls": 0,
+    "reference_evaluations": 0,
+    "refusals": 6,
+    "replay_calls": 1,
+    "returns": 3,
+    "select_calls_including_replay": 9,
+    "source_planned_public_calls": 9
+  },
+  "counts_are_not_dynamic_measurements": true,
+  "library": {
+    "status": "succeeded",
+    "id": "libfile_fde3_f-48cc3c1ea55481919e062b718eb66163_8da960a3c0b48191a74898256d846263",
+    "name": "ORDINARY_TEST_ORIGINALS(6).zip",
+    "version": 0,
+    "bytes": 137473
+  },
+  "library_identity_tool": {
+    "chunk_id": "8319a5",
+    "wall_time_seconds": 0.026351402,
+    "exit_code": 0,
+    "original_token_count": 149,
+    "output": "{\"results\":[{\"actual_xattrs\":{\"user.library-file-id\":\"libfile_fde3_f-48cc3c1ea55481919e062b718eb66163_8da960a3c0b48191a74898256d846263\",\"user.library-file-version\":\"0\"},\"bytes\":137473,\"library_file_id\":\"libfile_fde3_f-48cc3c1ea55481919e062b718eb66163_8da960a3c0b48191a74898256d846263\",\"passed\":true,\"path\":\"/tmp/ndu-frozen-family-selection-ordinary6-ca8ebade3ce1-v1/host/ORDINARY_TEST_ORIGINALS.zip\",\"sha256\":\"7d0d9aeb5d3832d387d0fb4f7c0836c5268af3cc8b850ecda58cc534ac1f0155\",\"tag\":\"frozen_family_selection\",\"version\":0}],\"schema\":\"hepta.library-original-zip-identity.v1\",\"scientific_calls\":0}\n"
+  },
+  "carrier_git_blob": "e0f07346f8bbe3563c0f7e090669b57530d14035",
+  "raw_stderr": "test_binary64_and_boolean_are_not_p256 (test_selection.SelectionTests.test_binary64_and_boolean_are_not_p256) ... ok\ntest_complete_family_upper_and_stable_tie (test_selection.SelectionTests.test_complete_family_upper_and_stable_tie) ... ok\ntest_final_failure_keeps_same_primary_and_provisional (test_selection.SelectionTests.test_final_failure_keeps_same_primary_and_provisional) ... ok\ntest_missing_or_reordered_action_rejected (test_selection.SelectionTests.test_missing_or_reordered_action_rejected) ... ok\ntest_new_objective_requires_versioned_owner_rebinding (test_selection.SelectionTests.test_new_objective_requires_versioned_owner_rebinding) ... ok\ntest_tail_is_only_frozen_wait_suffix (test_selection.SelectionTests.test_tail_is_only_frozen_wait_suffix) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.027s\n\nOK\n",
+  "new_calls_by_readback": 0,
+  "execution_permission": "DENY_ALL",
+  "real_H36_capture_tested": false,
+  "models_tested": false,
+  "global_dynamic_policy_gap": null,
+  "aggregate_memory_bound": null
+}
