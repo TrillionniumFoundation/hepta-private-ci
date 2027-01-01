@@ -2,6 +2,7 @@
 
 日期：2027-01-01（America/New_York）。状态：研究架构与下一阶段验收设计。
 本仓源码依据固定在 `7ef551bb88742cd8bf49d4dc5d80469ddc4505ed`；本次四相组件单独链接其新增文件。
+后续在 `f260bb7b21e73ebe8f8fcdaccee36bab257ea010` 对并行新增主线做了[增量审阅](MAIN_DELTA_REVIEW_ZH.md)，并据此细化年龄状态和参数后验分支。
 本文只使用本仓固定源码、公开研究和独立数学，不包含其他仓库的未公开研究材料。
 本文不汇报新任务成绩，不把架构提议、数值一致性或 artifact 身份当作已经获得的通用能力。
 
@@ -82,6 +83,10 @@ q_j(t+h)=e^{-\lambda_jh}q_j(t)+(1-e^{-\lambda_jh})u,
 renewal 的内部事件时长与外部物理 elapsed 分开建模；公开实现明确存在 elapsed 为零仍推进 renewal 的语义。[S1]
 新增专化必须声明采用哪一种时钟，重复到达、同刻多传感器和延迟反馈不能靠隐式约定处理。
 
+确定性物理不应期另保留年龄状态。新增 R19 参考已经提供常数时钟下的活动／年龄完整传播；有限 Erlang phases 对特定平滑读出有条件弱误差界，但不能普遍替代确定出口年龄。[D1]
+例如有限 Erlang 出口时间分布与确定出口原子的总变差为 1；在恰好释放时刻的非平滑读出上，增加 phase 数也不保证误差消失。
+因此基座保留带类型的动力学族和显式近似桥接，而不把相同平均停留时间作为模型等价的依据。
+
 永久任务事实放入有来源、版本和撤销规则的事实状态；控制流程放入有限程序状态。
 公开 program cell 已将明确 first-match 程序编译为整数参数，并给出受保护规则列的保持条件。[S3]
 这类精确状态与连续衰减状态同时存在是有意设计；不能用连续核的收缩性质推导事实状态必然遗忘或整系统稳定。
@@ -114,6 +119,10 @@ u'=-r(u+v),\quad v'=r(u-v),\quad z'=-2rz,
 冻结时钟、删除状态、最后传感器、匹配平均停留时间的二态滤波器用于回答“相位和时间是否真正被使用”。
 胜过弱化基线只能支持该生成律内的状态贡献；不能推出未知世界的动力识别或通用语义能力。
 实现和预固定评测见 [phase-type 源码][N1]、[独立 oracle][N2]、[评测协议][N3]；本文件不填入尚未审阅的分数。
+
+belief 层还应保留第二个分支：已声明先验族内的完整参数后验。并行连续先验研究已在长度 64 的离散结构流中执行联合末符号／翻转数／匹配数推断。[D2]
+固定先验和推断公式可以直接编译，随后观测更新后验状态；这不需要梯度，也不等于把估计值反复写进核心权重。
+其状态规模随流长增长，先验族与真实世界的一致性仍要评价。连续时间 phase rate 的联合后验需要重推时间似然，不能直接套用离散 hazard 表。
 
 ## 6. 参数场与受约束编辑
 
@@ -211,7 +220,8 @@ F32 存储、F64 前向和纯 F32 GPU 前向属于不同数值 profile，各自�
 多个候选比较应事先声明选择规则和统计处理，不能只报告最有利子集。
 
 无梯度路线可扩展规则、发射规格、时间谱和受保护读出，但每项未知知识仍需可追溯来源。
-若未知环境参数必须从数据学习，应明确放宽“无拟合”条件，或承认当前系统无法自主确定这些参数。
+已声明先验族内的未知参数可由完整后验表达，无需强行选成点估计；模型结构和先验之外的未知知识仍需新的观测、规格或候选来源。
+若选择从数据拟合或估计新参数，应记录这项方法变化；CPU 上运行也不能把拟合称为纯规格编译。
 仅由外部助手写好候选、宿主运行脚本，尚未形成部署系统自身的持续改进能力。
 要求实际部署的提议器产出下一版、独立 evaluator 拒绝退化版，且 owner 的下一次消费确实采用通过的版本。
 
@@ -279,6 +289,8 @@ PYTHONDONTWRITEBYTECODE=1 python3 -m tools.hcsn.phase_type_stem_20270101.indepen
 [P2]: https://proceedings.iclr.cc/paper_files/paper/2025/hash/29c8c615b3187ee995029284702d3f43-Abstract-Conference.html
 [P3]: https://proceedings.mlr.press/v267/sun25h.html
 [P4]: https://proceedings.mlr.press/v235/dao24a.html
+[D1]: https://github.com/TrillionniumFoundation/hepta-private-ci/blob/f260bb7b21e73ebe8f8fcdaccee36bab257ea010/tools/hcsn/stateful_linear_operator_20261231_r19/refractory_phase_reference/THEORY_ZH.md
+[D2]: https://github.com/TrillionniumFoundation/hepta-private-ci/blob/f260bb7b21e73ebe8f8fcdaccee36bab257ea010/research/cell_system_review_20261231/pred_continuous_prior/long_pattern_r0/EXECUTION_RESULT_R0_ZH.md
 [N1]: ../../../tools/hcsn/phase_type_stem_20270101/model.py
 [N2]: ../../../tools/hcsn/phase_type_stem_20270101/independent_oracle.py
 [N3]: ../../../tools/hcsn/phase_type_stem_20270101/BENCHMARK_PROTOCOL.md
