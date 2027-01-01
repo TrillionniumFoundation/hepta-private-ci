@@ -1,0 +1,355 @@
+{
+  "ast_parse": [
+    {
+      "parse_only": true,
+      "path": "source/generate_core.py",
+      "top_level_functions": [
+        "Builder",
+        "helpers",
+        "header",
+        "entry",
+        "generate"
+      ]
+    },
+    {
+      "parse_only": true,
+      "path": "source/run_native_once.py",
+      "top_level_functions": [
+        "need",
+        "digest",
+        "durable",
+        "write_json",
+        "checked_file",
+        "finite_f64_ratio",
+        "main"
+      ]
+    },
+    {
+      "parse_only": true,
+      "path": "source/prepare_build.py",
+      "top_level_functions": [
+        "digest",
+        "describe",
+        "durable",
+        "main"
+      ]
+    },
+    {
+      "parse_only": true,
+      "path": "source/prepare_freeze.py",
+      "top_level_functions": [
+        "sha",
+        "desc",
+        "main"
+      ]
+    }
+  ],
+  "constant_values": [
+    -2214592512,
+    -18,
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    10,
+    16,
+    18,
+    23,
+    24,
+    32,
+    40,
+    48,
+    52,
+    56,
+    64,
+    96,
+    123,
+    128,
+    994,
+    1446,
+    69408,
+    69472,
+    8388607,
+    8388608,
+    536870912,
+    2147483647,
+    2147483648,
+    4294967296,
+    9126805504,
+    68719476736,
+    4503599627370495,
+    288230376151711744,
+    3552018773303971144,
+    9223372036854775808,
+    18446744073709551615
+  ],
+  "f32_words_checked": 17352,
+  "feature_i64_values": [
+    2,
+    2,
+    0,
+    0,
+    0,
+    0,
+    1,
+    3,
+    -2,
+    -6,
+    4,
+    12,
+    2,
+    2,
+    -2,
+    -6,
+    2,
+    18,
+    2,
+    2,
+    -6,
+    -2,
+    18,
+    2
+  ],
+  "files_verified": 68,
+  "freeze_sha256": "fcf1907150e3b555ff4b1571fdf3b47d721cf917d5af8d645a3602fd952ccbab",
+  "functions": [
+    {
+      "blocks": 1,
+      "effects": [
+        "read",
+        "trap"
+      ],
+      "name": "word64",
+      "ops": {
+        "bit.or": 8,
+        "buffer.load": 8,
+        "const": 17,
+        "int.add.checked": 8,
+        "int.cast": 8,
+        "int.shl.checked": 8
+      },
+      "params": [
+        {
+          "name": "src",
+          "type": "readbuf"
+        },
+        {
+          "name": "off",
+          "type": "usize"
+        }
+      ],
+      "returns": [
+        "u64"
+      ]
+    },
+    {
+      "blocks": 5,
+      "effects": [
+        "read",
+        "trap"
+      ],
+      "name": "f32_q27",
+      "ops": {
+        "bit.and": 3,
+        "bit.or": 5,
+        "bool.and": 1,
+        "buffer.load": 4,
+        "compare.eq": 1,
+        "compare.ge": 1,
+        "compare.le": 1,
+        "compare.ne": 1,
+        "const": 20,
+        "int.add.checked": 4,
+        "int.cast": 5,
+        "int.neg.checked": 1,
+        "int.shl.checked": 5,
+        "int.shr.checked": 1,
+        "int.sub.checked": 1,
+        "select": 1
+      },
+      "params": [
+        {
+          "name": "src",
+          "type": "readbuf"
+        },
+        {
+          "name": "off",
+          "type": "usize"
+        }
+      ],
+      "returns": [
+        "i64"
+      ]
+    },
+    {
+      "blocks": 6,
+      "effects": [
+        "read",
+        "trap"
+      ],
+      "name": "dot6_q29",
+      "ops": {
+        "bool.and": 1,
+        "call": 2,
+        "compare.ge": 1,
+        "compare.le": 1,
+        "compare.lt": 1,
+        "const": 9,
+        "int.add.checked": 3,
+        "int.cast": 1,
+        "int.mul.checked": 4
+      },
+      "params": [
+        {
+          "name": "weights",
+          "type": "readbuf"
+        },
+        {
+          "name": "features",
+          "type": "readbuf"
+        },
+        {
+          "name": "row",
+          "type": "usize"
+        }
+      ],
+      "returns": [
+        "i64"
+      ]
+    },
+    {
+      "blocks": 8,
+      "effects": [
+        "trap"
+      ],
+      "name": "pack_q29_f64",
+      "ops": {
+        "bit.and": 1,
+        "bit.or": 2,
+        "compare.eq": 1,
+        "compare.gt": 1,
+        "compare.lt": 2,
+        "const": 14,
+        "int.add.checked": 2,
+        "int.cast": 1,
+        "int.neg.checked": 1,
+        "int.shl.checked": 2,
+        "int.shr.checked": 1,
+        "int.sub.checked": 1,
+        "select": 2
+      },
+      "params": [
+        {
+          "name": "value",
+          "type": "i64"
+        }
+      ],
+      "returns": [
+        "u64"
+      ]
+    },
+    {
+      "blocks": 7,
+      "effects": [
+        "trap"
+      ],
+      "name": "isqrt_u63",
+      "ops": {
+        "bool.and": 2,
+        "compare.eq": 1,
+        "compare.gt": 1,
+        "compare.le": 2,
+        "compare.lt": 2,
+        "const": 8,
+        "int.add.checked": 2,
+        "int.mul.checked": 3,
+        "int.shr.checked": 1,
+        "int.sub.checked": 1,
+        "select": 2
+      },
+      "params": [
+        {
+          "name": "n",
+          "type": "u64"
+        }
+      ],
+      "returns": [
+        "u64"
+      ]
+    },
+    {
+      "blocks": 16,
+      "effects": [
+        "read",
+        "write",
+        "trap"
+      ],
+      "name": "moment_bank_q29",
+      "ops": {
+        "bit.or": 8,
+        "bool.and": 5,
+        "buffer.len": 3,
+        "buffer.load": 8,
+        "buffer.store": 176,
+        "call": 5,
+        "compare.eq": 5,
+        "compare.ge": 3,
+        "compare.gt": 1,
+        "compare.le": 2,
+        "compare.lt": 4,
+        "const": 432,
+        "int.add.checked": 198,
+        "int.cast": 188,
+        "int.mul.checked": 7,
+        "int.neg.checked": 1,
+        "int.shl.checked": 8,
+        "int.shr.checked": 176,
+        "int.sub.checked": 2,
+        "select": 5
+      },
+      "params": [
+        {
+          "name": "weights",
+          "type": "readbuf"
+        },
+        {
+          "name": "features",
+          "type": "readbuf"
+        },
+        {
+          "name": "out",
+          "type": "mutbuf"
+        }
+      ],
+      "returns": [
+        "u32"
+      ]
+    }
+  ],
+  "generated_core_canonical_sha256": "2d1422bfcae2886c341a56859a6d9803ad4e1cf62e82dc89928cb1585a6ec63e",
+  "new_generator_invocations": 0,
+  "new_source_compile_or_emit": 0,
+  "nonzero_exponents": {
+    "123": 38,
+    "124": 530,
+    "125": 2530,
+    "126": 4102,
+    "127": 7252,
+    "128": 2
+  },
+  "original_build_source_reads": 36,
+  "original_build_tracked_files": 191,
+  "original_derived_core_relation_basis": "Original source preparation ran generator and checked exact bytes; this independent check parses actual Core and verifies canonical identity without invoking generator.",
+  "original_manifest_files_verified": 16,
+  "pass": true,
+  "schema": "hepta.q29.independent-source-static-byte-check.v1",
+  "scientific_executions": 0,
+  "target_calls": 0,
+  "target_loads": 0,
+  "zeros": 2898
+}

@@ -1,0 +1,1204 @@
+{
+  "PRICE_same_training_budget_parent_comparator_is_not_parent_own_consumer": true,
+  "calibration_fitted_on_future85": false,
+  "child_action_report_metadata": {
+    "action_support_diagnostic": {
+      "action_optimizer_admitted": true,
+      "diagnostic_only": true,
+      "frozen_profile_id": "dde97cdc565f3e5b976fb4c2768a7dd15ea678dd0faa8dbba1520160912f82ed",
+      "labels": {
+        "ACT_correct": 20,
+        "ESCALATE_wrong": 20
+      },
+      "legacy_refusal_reason": null,
+      "minimum_causal_rows": 16,
+      "minimum_unique_rows_per_label": 4,
+      "reason": null,
+      "schema": "heptatrader.laya-action-support-diagnostic.v1",
+      "shortfall_by_label": {
+        "ACT_correct": 0,
+        "ESCALATE_wrong": 0
+      }
+    },
+    "frozen_profile_id": "dde97cdc565f3e5b976fb4c2768a7dd15ea678dd0faa8dbba1520160912f82ed",
+    "model_or_trade_permission": false,
+    "ood_abstentions": 0,
+    "schema": "heptatrader.laya-action-v2-inference-research.v1",
+    "status": "FROZEN_TRAIN_TEMPERATURE_RESEARCH_ONLY",
+    "temperature_scaling_does_not_prove_calibration": true,
+    "training_only_temperature": 2688.9150390625
+  },
+  "counts": {
+    "action_internal_progress_if_failed": "ORIGINAL_FUNCTION_RETURNED_COMPLETE",
+    "all_statistic_element_traversals": "NOT_INSTRUMENTED",
+    "broker_orders": 0,
+    "checkpoint_tensor_reads": 0,
+    "explicit_rng_calls": 0,
+    "fixed_child_action_inference_attempted": 1,
+    "fixed_child_action_inference_completed": 1,
+    "fixed_price_apply_attempted": 170,
+    "fixed_price_apply_completed": 170,
+    "new_candidates": 0,
+    "new_fit_calls": 0,
+    "new_model_forwards": 0,
+    "new_model_instances": 0,
+    "new_thresholds_selected": 0,
+    "new_training_steps": 0,
+    "saved_action_logit_vectors_decode_attempted": 170,
+    "saved_action_logit_vectors_decode_completed": 170,
+    "saved_raw_price_vectors_consumed": 170,
+    "source_rows_decoded": 85,
+    "source_rows_qualified": 85,
+    "summary_group_memberships": 170,
+    "torch_float64_softmax_vectors_completed_from_return": 85
+  },
+  "elapsed_seconds": 1.463079566000033,
+  "groups": {
+    "300s": {
+      "ACT": {
+        "child_fixed_probability0": {
+          "max": 0.7363501312607372,
+          "mean": 0.7281112552229687,
+          "median": 0.7282430346339419,
+          "min": 0.7170815800632302,
+          "n": 65,
+          "p05": 0.7204003440967194,
+          "p95": 0.7347683365206135
+        },
+        "child_fixed_probability_metrics_nonabstained": {
+          "NLL_infinite": false,
+          "accuracy": 0.046153846153846156,
+          "choice_counts": {
+            "0": 65
+          },
+          "correct": 3,
+          "entropy_nats": {
+            "max": 0.5956885736507009,
+            "mean": 0.5850821294235435,
+            "median": 0.5849985373408242,
+            "min": 0.5768400498787831,
+            "n": 65,
+            "p05": 0.5784578318036722,
+            "p95": 0.5925746661287982
+          },
+          "max_probability": {
+            "max": 0.7363501312607372,
+            "mean": 0.7281112552229687,
+            "median": 0.7282430346339419,
+            "min": 0.7170815800632302,
+            "n": 65,
+            "p05": 0.7204003440967194,
+            "p95": 0.7347683365206135
+          },
+          "mean_Brier": 1.0176540441422384,
+          "mean_NLL": 1.2563034340428725,
+          "rows": 65,
+          "zero_target_probabilities": 0
+        },
+        "child_fixed_recommendation_correct": 62,
+        "child_fixed_recommendations": {
+          "ESCALATE_RESEARCH_ONLY": 65
+        },
+        "child_logit_gap_div_own_fixed_temperature": {
+          "max": 1.0270837593142275,
+          "mean": 0.9851671646109185,
+          "median": 0.9857266740731352,
+          "min": 0.9300310265416211,
+          "n": 65,
+          "p05": 0.946448626794976,
+          "p95": 1.0189526208765807
+        },
+        "child_ood_abstentions": 0,
+        "child_raw_argmax_to_fixed_recommendation_changed": 65,
+        "child_raw_diagnostic": {
+          "NLL_infinite": true,
+          "accuracy": 0.046153846153846156,
+          "choice_counts": {
+            "0": 65
+          },
+          "correct": 3,
+          "entropy_nats": {
+            "max": -0.0,
+            "mean": 0.0,
+            "median": -0.0,
+            "min": -0.0,
+            "n": 65,
+            "p05": 0.0,
+            "p95": 0.0
+          },
+          "max_probability": {
+            "max": 1.0,
+            "mean": 1.0,
+            "median": 1.0,
+            "min": 1.0,
+            "n": 65,
+            "p05": 1.0,
+            "p95": 1.0
+          },
+          "mean_Brier": 1.9076923076923078,
+          "mean_NLL": null,
+          "rows": 65,
+          "zero_target_probabilities": 62
+        },
+        "child_raw_probability0_minus_fixed_probability0": {
+          "max": 0.2829184199367698,
+          "mean": 0.2718887447770313,
+          "median": 0.2717569653660581,
+          "min": 0.26364986873926277,
+          "n": 65,
+          "p05": 0.2652316634793865,
+          "p95": 0.27959965590328056
+        },
+        "model_or_trade_permission": false,
+        "parent_child_raw_logit_bytes_identical": 0,
+        "parent_full_action_consumer_qualified": false,
+        "parent_logit_gap_div_own_fixed_temperature": null,
+        "parent_own_fixed_temperature": null,
+        "parent_raw_diagnostic": {
+          "NLL_infinite": true,
+          "accuracy": 0.046153846153846156,
+          "choice_counts": {
+            "0": 65
+          },
+          "correct": 3,
+          "entropy_nats": {
+            "max": -0.0,
+            "mean": 0.0,
+            "median": -0.0,
+            "min": -0.0,
+            "n": 65,
+            "p05": 0.0,
+            "p95": 0.0
+          },
+          "max_probability": {
+            "max": 1.0,
+            "mean": 1.0,
+            "median": 1.0,
+            "min": 1.0,
+            "n": 65,
+            "p05": 1.0,
+            "p95": 1.0
+          },
+          "mean_Brier": 1.9076923076923078,
+          "mean_NLL": null,
+          "rows": 65,
+          "zero_target_probabilities": 62
+        },
+        "raw_logit0_minus_logit1": {
+          "child": {
+            "max": 2761.740966796875,
+            "mean": 2649.0308049128607,
+            "median": 2650.5352783203125,
+            "min": 2500.7744140625,
+            "n": 65,
+            "p05": 2544.9199462890624,
+            "p95": 2739.8770263671877
+          },
+          "parent": {
+            "max": 2764.7125244140625,
+            "mean": 2651.8800649789664,
+            "median": 2653.386474609375,
+            "min": 2503.4609375,
+            "n": 65,
+            "p05": 2547.6544677734373,
+            "p95": 2742.8267333984377
+          }
+        },
+        "recommendation_is_argmax": false,
+        "recommendation_threshold": "5/6 inclusive; original fixed rule",
+        "temperature_scaling_proves_calibration": false
+      },
+      "ACT_target_counts": {
+        "0": 3,
+        "1": 62
+      },
+      "PRICE": {
+        "child_fixed_consumer": {
+          "NLL_infinite": false,
+          "accuracy": 0.07692307692307693,
+          "choice_counts": {
+            "3": 65
+          },
+          "correct": 5,
+          "entropy_nats": {
+            "max": 1.7938498456711203,
+            "mean": 1.7747226135592709,
+            "median": 1.7755101758867011,
+            "min": 1.757495219308629,
+            "n": 65,
+            "p05": 1.7624407257853494,
+            "p95": 1.7874042036016284
+          },
+          "max_probability": {
+            "max": 0.2604602824923027,
+            "mean": 0.2563899469257408,
+            "median": 0.25620417126064166,
+            "min": 0.25424923571661334,
+            "n": 65,
+            "p05": 0.2550665752956685,
+            "p95": 0.2585233298473137
+          },
+          "mean_Brier": 0.8091314127925617,
+          "mean_NLL": 1.7085251318261157,
+          "rows": 65,
+          "zero_target_probabilities": 0
+        },
+        "child_raw": {
+          "NLL_infinite": false,
+          "accuracy": 0.046153846153846156,
+          "choice_counts": {
+            "0": 50,
+            "2": 3,
+            "4": 6,
+            "5": 5,
+            "6": 1
+          },
+          "correct": 3,
+          "entropy_nats": {
+            "max": 1.8895334420404821,
+            "mean": 1.729221988114612,
+            "median": 1.7654617853777101,
+            "min": 1.2126235528862201,
+            "n": 65,
+            "p05": 1.537568244263892,
+            "p95": 1.8786943163775311
+          },
+          "max_probability": {
+            "max": 0.6562140583992004,
+            "mean": 0.3480103692183128,
+            "median": 0.335799902677536,
+            "min": 0.1853199154138565,
+            "n": 65,
+            "p05": 0.21832759380340577,
+            "p95": 0.5020322740077972
+          },
+          "mean_Brier": 0.9650778810055513,
+          "mean_NLL": 2.16959286922726,
+          "rows": 65,
+          "zero_target_probabilities": 0
+        },
+        "parent_distinct_fixed_comparator": {
+          "NLL_infinite": false,
+          "accuracy": 0.07692307692307693,
+          "choice_counts": {
+            "3": 65
+          },
+          "correct": 5,
+          "entropy_nats": {
+            "max": 1.7938107994768842,
+            "mean": 1.7747260165372218,
+            "median": 1.7755105674368026,
+            "min": 1.7575279514633781,
+            "n": 65,
+            "p05": 1.7624643199747605,
+            "p95": 1.7873926934654467
+          },
+          "max_probability": {
+            "max": 0.2604457556965285,
+            "mean": 0.25638929974826813,
+            "median": 0.2562013137146068,
+            "min": 0.2542598801453085,
+            "n": 65,
+            "p05": 0.25507242158855686,
+            "p95": 0.25851358156179655
+          },
+          "mean_Brier": 0.8091290449073719,
+          "mean_NLL": 1.7085174655152529,
+          "rows": 65,
+          "zero_target_probabilities": 0
+        },
+        "parent_raw": {
+          "NLL_infinite": false,
+          "accuracy": 0.046153846153846156,
+          "choice_counts": {
+            "0": 50,
+            "2": 3,
+            "4": 6,
+            "5": 5,
+            "6": 1
+          },
+          "correct": 3,
+          "entropy_nats": {
+            "max": 1.8891223826787742,
+            "mean": 1.7276958971095535,
+            "median": 1.7640873934817654,
+            "min": 1.2079476108797165,
+            "n": 65,
+            "p05": 1.5346003945764826,
+            "p95": 1.8782127669250426
+          },
+          "max_probability": {
+            "max": 0.6581175923347473,
+            "mean": 0.34888904438568996,
+            "median": 0.3365546762943268,
+            "min": 0.18545566499233246,
+            "n": 65,
+            "p05": 0.21858461797237397,
+            "p95": 0.5036167562007904
+          },
+          "mean_Brier": 0.9658708687132312,
+          "mean_NLL": 2.1712338457232216,
+          "rows": 65,
+          "zero_target_probabilities": 0
+        }
+      },
+      "PRICE_comparisons": {
+        "raw_child_to_child_fixed_consumer": {
+          "choices_changed": 65,
+          "correct_gains": 5,
+          "correct_losses": 3,
+          "mean_Brier_second_minus_first": -0.15594646821298946,
+          "probability_L1_change": {
+            "max": 1.2355430671956518,
+            "mean": 0.8202125445777739,
+            "median": 0.8066659765184343,
+            "min": 0.49305783803182174,
+            "n": 65,
+            "p05": 0.5578493403113511,
+            "p95": 1.070315601868297
+          },
+          "rows": 65
+        },
+        "raw_parent_to_child_fixed_consumer_mixed_postprocessing": {
+          "choices_changed": 65,
+          "correct_gains": 5,
+          "correct_losses": 3,
+          "mean_Brier_second_minus_first": -0.1567394559206696,
+          "probability_L1_change": {
+            "max": 1.2386942734953144,
+            "mean": 0.8217002823285517,
+            "median": 0.8082340853155077,
+            "min": 0.4930864855142169,
+            "n": 65,
+            "p05": 0.5582328619278101,
+            "p95": 1.0732153868356005
+          },
+          "rows": 65
+        },
+        "raw_parent_to_parent_distinct_comparator": {
+          "choices_changed": 65,
+          "correct_gains": 5,
+          "correct_losses": 3,
+          "mean_Brier_second_minus_first": -0.1567418238058593,
+          "probability_L1_change": {
+            "max": 1.2387402667409377,
+            "mean": 0.8217019553444281,
+            "median": 0.8082399299443745,
+            "min": 0.4930576245670903,
+            "n": 65,
+            "p05": 0.5582054931875575,
+            "p95": 1.0732317448789146
+          },
+          "rows": 65
+        },
+        "raw_parent_to_raw_child": {
+          "choices_changed": 0,
+          "correct_gains": 0,
+          "correct_losses": 0,
+          "mean_Brier_second_minus_first": -0.0007929877076801108,
+          "probability_L1_change": {
+            "max": 0.003807058557868004,
+            "mean": 0.001960044726729393,
+            "median": 0.00184587761759758,
+            "min": 0.0007681585848331451,
+            "n": 65,
+            "p05": 0.001004740595817566,
+            "p95": 0.003168919682502746
+          },
+          "rows": 65
+        },
+        "same_training_budget_parent_comparator_to_child_consumer": {
+          "choices_changed": 0,
+          "correct_gains": 0,
+          "correct_losses": 0,
+          "mean_Brier_second_minus_first": 2.3678851897143907e-06,
+          "probability_L1_change": {
+            "max": 6.594796347196563e-05,
+            "mean": 2.738991031585901e-05,
+            "median": 2.571846402991615e-05,
+            "min": 1.1742698521596817e-05,
+            "n": 65,
+            "p05": 1.4022702611565797e-05,
+            "p95": 5.0702408403152656e-05
+          },
+          "rows": 65
+        }
+      },
+      "PRICE_gold_counts": {
+        "1": 3,
+        "2": 30,
+        "3": 5,
+        "4": 6,
+        "5": 21
+      },
+      "rows": 65
+    },
+    "900s": {
+      "ACT": {
+        "child_fixed_probability0": {
+          "max": 0.7390923990406263,
+          "mean": 0.7265393674082985,
+          "median": 0.7251587727693298,
+          "min": 0.7164117593535124,
+          "n": 20,
+          "p05": 0.7183639636706793,
+          "p95": 0.7360401096215861
+        },
+        "child_fixed_probability_metrics_nonabstained": {
+          "NLL_infinite": false,
+          "accuracy": 0.1,
+          "choice_counts": {
+            "0": 20
+          },
+          "correct": 2,
+          "entropy_nats": {
+            "max": 0.5963104224694806,
+            "mean": 0.5865714990092077,
+            "median": 0.5880133295640191,
+            "min": 0.5740041001127735,
+            "n": 20,
+            "p05": 0.5771569557072528,
+            "p95": 0.5944913653334586
+          },
+          "max_probability": {
+            "max": 0.7390923990406263,
+            "mean": 0.7265393674082985,
+            "median": 0.7251587727693298,
+            "min": 0.7164117593535124,
+            "n": 20,
+            "p05": 0.7183639636706793,
+            "p95": 0.7360401096215861
+          },
+          "mean_Brier": 0.9642457590516343,
+          "mean_NLL": 1.1979526694484646,
+          "rows": 20,
+          "zero_target_probabilities": 0
+        },
+        "child_fixed_recommendation_correct": 18,
+        "child_fixed_recommendations": {
+          "ESCALATE_RESEARCH_ONLY": 20
+        },
+        "child_logit_gap_div_own_fixed_temperature": {
+          "max": 1.041256620333262,
+          "mean": 0.9773621238308754,
+          "median": 0.9702003741489311,
+          "min": 0.9267317553366705,
+          "n": 20,
+          "p05": 0.9363618320150473,
+          "p95": 1.0254905461295996
+        },
+        "child_ood_abstentions": 0,
+        "child_raw_argmax_to_fixed_recommendation_changed": 20,
+        "child_raw_diagnostic": {
+          "NLL_infinite": true,
+          "accuracy": 0.1,
+          "choice_counts": {
+            "0": 20
+          },
+          "correct": 2,
+          "entropy_nats": {
+            "max": -0.0,
+            "mean": 0.0,
+            "median": -0.0,
+            "min": -0.0,
+            "n": 20,
+            "p05": 0.0,
+            "p95": 0.0
+          },
+          "max_probability": {
+            "max": 1.0,
+            "mean": 1.0,
+            "median": 1.0,
+            "min": 1.0,
+            "n": 20,
+            "p05": 1.0,
+            "p95": 1.0
+          },
+          "mean_Brier": 1.8,
+          "mean_NLL": null,
+          "rows": 20,
+          "zero_target_probabilities": 18
+        },
+        "child_raw_probability0_minus_fixed_probability0": {
+          "max": 0.2835882406464876,
+          "mean": 0.2734606325917016,
+          "median": 0.27484122723067017,
+          "min": 0.2609076009593737,
+          "n": 20,
+          "p05": 0.2639598903784139,
+          "p95": 0.2816360363293207
+        },
+        "model_or_trade_permission": false,
+        "parent_child_raw_logit_bytes_identical": 0,
+        "parent_full_action_consumer_qualified": false,
+        "parent_logit_gap_div_own_fixed_temperature": null,
+        "parent_own_fixed_temperature": null,
+        "parent_raw_diagnostic": {
+          "NLL_infinite": true,
+          "accuracy": 0.1,
+          "choice_counts": {
+            "0": 20
+          },
+          "correct": 2,
+          "entropy_nats": {
+            "max": -0.0,
+            "mean": 0.0,
+            "median": -0.0,
+            "min": -0.0,
+            "n": 20,
+            "p05": 0.0,
+            "p95": 0.0
+          },
+          "max_probability": {
+            "max": 1.0,
+            "mean": 1.0,
+            "median": 1.0,
+            "min": 1.0,
+            "n": 20,
+            "p05": 1.0,
+            "p95": 1.0
+          },
+          "mean_Brier": 1.8,
+          "mean_NLL": null,
+          "rows": 20,
+          "zero_target_probabilities": 18
+        },
+        "raw_logit0_minus_logit1": {
+          "child": {
+            "max": 2799.8505859375,
+            "mean": 2628.0437133789064,
+            "median": 2608.786376953125,
+            "min": 2491.9029541015625,
+            "n": 20,
+            "p05": 2517.797412109375,
+            "p95": 2757.456951904297
+          },
+          "parent": {
+            "max": 2802.8653564453125,
+            "mean": 2630.8705810546876,
+            "median": 2611.5931396484375,
+            "min": 2494.5791015625,
+            "n": 20,
+            "p05": 2520.502899169922,
+            "p95": 2760.4240600585936
+          }
+        },
+        "recommendation_is_argmax": false,
+        "recommendation_threshold": "5/6 inclusive; original fixed rule",
+        "temperature_scaling_proves_calibration": false
+      },
+      "ACT_target_counts": {
+        "0": 2,
+        "1": 18
+      },
+      "PRICE": {
+        "child_fixed_consumer": {
+          "NLL_infinite": false,
+          "accuracy": 0.55,
+          "choice_counts": {
+            "3": 20
+          },
+          "correct": 11,
+          "entropy_nats": {
+            "max": 1.7878765043310034,
+            "mean": 1.7755862584550974,
+            "median": 1.7790246608126963,
+            "min": 1.7578521588295208,
+            "n": 20,
+            "p05": 1.7604197886574624,
+            "p95": 1.7844475365547232
+          },
+          "max_probability": {
+            "max": 0.2569557380362737,
+            "mean": 0.255787133130372,
+            "median": 0.2558379190396209,
+            "min": 0.2548453288523864,
+            "n": 20,
+            "p05": 0.2549112191662087,
+            "p95": 0.2566074866567778
+          },
+          "mean_Brier": 0.7660796389333023,
+          "mean_NLL": 1.5922389589923003,
+          "rows": 20,
+          "zero_target_probabilities": 0
+        },
+        "child_raw": {
+          "NLL_infinite": false,
+          "accuracy": 0.1,
+          "choice_counts": {
+            "0": 16,
+            "2": 1,
+            "4": 3
+          },
+          "correct": 2,
+          "entropy_nats": {
+            "max": 1.8843444633381485,
+            "mean": 1.6956226525025246,
+            "median": 1.6898202681820946,
+            "min": 1.3976877338585822,
+            "n": 20,
+            "p05": 1.4951828853770346,
+            "p95": 1.8721201749138008
+          },
+          "max_probability": {
+            "max": 0.5754270553588867,
+            "mean": 0.3815051354467869,
+            "median": 0.3837974816560745,
+            "min": 0.22635024785995483,
+            "n": 20,
+            "p05": 0.2356909118592739,
+            "p95": 0.5030882075428963
+          },
+          "mean_Brier": 1.023795008734281,
+          "mean_NLL": 2.422361216167926,
+          "rows": 20,
+          "zero_target_probabilities": 0
+        },
+        "parent_distinct_fixed_comparator": {
+          "NLL_infinite": false,
+          "accuracy": 0.55,
+          "choice_counts": {
+            "3": 20
+          },
+          "correct": 11,
+          "entropy_nats": {
+            "max": 1.7878665033157892,
+            "mean": 1.7755914073219152,
+            "median": 1.7790322925994388,
+            "min": 1.7578834502107892,
+            "n": 20,
+            "p05": 1.7604447687135096,
+            "p95": 1.7844325718543828
+          },
+          "max_probability": {
+            "max": 0.2569534521596677,
+            "mean": 0.25578895111369665,
+            "median": 0.2558387567540768,
+            "min": 0.2548510358639172,
+            "n": 20,
+            "p05": 0.25491702127030014,
+            "p95": 0.2566041171054603
+          },
+          "mean_Brier": 0.7660755287139513,
+          "mean_NLL": 1.5922338588731666,
+          "rows": 20,
+          "zero_target_probabilities": 0
+        },
+        "parent_raw": {
+          "NLL_infinite": false,
+          "accuracy": 0.1,
+          "choice_counts": {
+            "0": 16,
+            "2": 1,
+            "4": 3
+          },
+          "correct": 2,
+          "entropy_nats": {
+            "max": 1.8839012804033595,
+            "mean": 1.6937819287015163,
+            "median": 1.6880598570022207,
+            "min": 1.3937618787863755,
+            "n": 20,
+            "p05": 1.492106557545297,
+            "p95": 1.8715928966299957
+          },
+          "max_probability": {
+            "max": 0.5772334933280945,
+            "mean": 0.3825463630259037,
+            "median": 0.3848135620355606,
+            "min": 0.22669120132923126,
+            "n": 20,
+            "p05": 0.23606932237744332,
+            "p95": 0.5045915633440018
+          },
+          "mean_Brier": 1.0247991337310158,
+          "mean_NLL": 2.4250718787227714,
+          "rows": 20,
+          "zero_target_probabilities": 0
+        }
+      },
+      "PRICE_comparisons": {
+        "raw_child_to_child_fixed_consumer": {
+          "choices_changed": 20,
+          "correct_gains": 11,
+          "correct_losses": 2,
+          "mean_Brier_second_minus_first": -0.25771536980097876,
+          "probability_L1_change": {
+            "max": 1.0788915902641385,
+            "mean": 0.815383793496314,
+            "median": 0.826673374353988,
+            "min": 0.5430544289198072,
+            "n": 20,
+            "p05": 0.5561702785518968,
+            "p95": 1.0353070747428272
+          },
+          "rows": 20
+        },
+        "raw_parent_to_child_fixed_consumer_mixed_postprocessing": {
+          "choices_changed": 20,
+          "correct_gains": 11,
+          "correct_losses": 2,
+          "mean_Brier_second_minus_first": -0.25871949479771356,
+          "probability_L1_change": {
+            "max": 1.0819120519128411,
+            "mean": 0.817188294128302,
+            "median": 0.8286565102926324,
+            "min": 0.5437463531639726,
+            "n": 20,
+            "p05": 0.556552711452266,
+            "p95": 1.0374093043007586
+          },
+          "rows": 20
+        },
+        "raw_parent_to_parent_distinct_comparator": {
+          "choices_changed": 20,
+          "correct_gains": 11,
+          "correct_losses": 2,
+          "mean_Brier_second_minus_first": -0.25872360501706454,
+          "probability_L1_change": {
+            "max": 1.081925694574541,
+            "mean": 0.8171890051601494,
+            "median": 0.8286507443066756,
+            "min": 0.5437218414471903,
+            "n": 20,
+            "p05": 0.5565259123814221,
+            "p95": 1.0374311404075816
+          },
+          "rows": 20
+        },
+        "raw_parent_to_raw_child": {
+          "choices_changed": 0,
+          "correct_gains": 0,
+          "correct_losses": 0,
+          "mean_Brier_second_minus_first": -0.0010041249967348343,
+          "probability_L1_change": {
+            "max": 0.0036129020154476166,
+            "mean": 0.0022702498361468317,
+            "median": 0.0023359283804893494,
+            "min": 0.001063317060470581,
+            "n": 20,
+            "p05": 0.0011833395808935165,
+            "p95": 0.003181441687047482
+          },
+          "rows": 20
+        },
+        "same_training_budget_parent_comparator_to_child_consumer": {
+          "choices_changed": 0,
+          "correct_gains": 0,
+          "correct_losses": 0,
+          "mean_Brier_second_minus_first": 4.110219350972333e-06,
+          "probability_L1_change": {
+            "max": 5.948856331006169e-05,
+            "mean": 3.491157625748528e-05,
+            "median": 3.247592715665236e-05,
+            "min": 1.4877012822298724e-05,
+            "n": 20,
+            "p05": 1.8848610409326512e-05,
+            "p95": 5.48666024604393e-05
+          },
+          "rows": 20
+        }
+      },
+      "PRICE_gold_counts": {
+        "3": 11,
+        "4": 9
+      },
+      "rows": 20
+    },
+    "all": {
+      "ACT": {
+        "child_fixed_probability0": {
+          "max": 0.7390923990406263,
+          "mean": 0.7277413992665758,
+          "median": 0.7275855874129834,
+          "min": 0.7164117593535124,
+          "n": 85,
+          "p05": 0.719561600315208,
+          "p95": 0.7353113720776944
+        },
+        "child_fixed_probability_metrics_nonabstained": {
+          "NLL_infinite": false,
+          "accuracy": 0.058823529411764705,
+          "choice_counts": {
+            "0": 85
+          },
+          "correct": 5,
+          "entropy_nats": {
+            "max": 0.5963104224694806,
+            "mean": 0.5854325693260527,
+            "median": 0.58564550912401,
+            "min": 0.5740041001127735,
+            "n": 85,
+            "p05": 0.5779040911642346,
+            "p95": 0.5933667973000317
+          },
+          "max_probability": {
+            "max": 0.7390923990406263,
+            "mean": 0.7277413992665758,
+            "median": 0.7275855874129834,
+            "min": 0.7164117593535124,
+            "n": 85,
+            "p05": 0.719561600315208,
+            "p95": 0.7353113720776944
+          },
+          "mean_Brier": 1.0050873888268022,
+          "mean_NLL": 1.2425738423736001,
+          "rows": 85,
+          "zero_target_probabilities": 0
+        },
+        "child_fixed_recommendation_correct": 80,
+        "child_fixed_recommendations": {
+          "ESCALATE_RESEARCH_ONLY": 85
+        },
+        "child_logit_gap_div_own_fixed_temperature": {
+          "max": 1.041256620333262,
+          "mean": 0.983330684427379,
+          "median": 0.9824071555347493,
+          "min": 0.9267317553366705,
+          "n": 85,
+          "p05": 0.9422882537501148,
+          "p95": 1.0217400794421834
+        },
+        "child_ood_abstentions": 0,
+        "child_raw_argmax_to_fixed_recommendation_changed": 85,
+        "child_raw_diagnostic": {
+          "NLL_infinite": true,
+          "accuracy": 0.058823529411764705,
+          "choice_counts": {
+            "0": 85
+          },
+          "correct": 5,
+          "entropy_nats": {
+            "max": -0.0,
+            "mean": 0.0,
+            "median": -0.0,
+            "min": -0.0,
+            "n": 85,
+            "p05": 0.0,
+            "p95": 0.0
+          },
+          "max_probability": {
+            "max": 1.0,
+            "mean": 1.0,
+            "median": 1.0,
+            "min": 1.0,
+            "n": 85,
+            "p05": 1.0,
+            "p95": 1.0
+          },
+          "mean_Brier": 1.8823529411764706,
+          "mean_NLL": null,
+          "rows": 85,
+          "zero_target_probabilities": 80
+        },
+        "child_raw_probability0_minus_fixed_probability0": {
+          "max": 0.2835882406464876,
+          "mean": 0.2722586007334243,
+          "median": 0.2724144125870166,
+          "min": 0.2609076009593737,
+          "n": 85,
+          "p05": 0.26468862792230563,
+          "p95": 0.280438399684792
+        },
+        "model_or_trade_permission": false,
+        "parent_child_raw_logit_bytes_identical": 0,
+        "parent_full_action_consumer_qualified": false,
+        "parent_logit_gap_div_own_fixed_temperature": null,
+        "parent_own_fixed_temperature": null,
+        "parent_raw_diagnostic": {
+          "NLL_infinite": true,
+          "accuracy": 0.058823529411764705,
+          "choice_counts": {
+            "0": 85
+          },
+          "correct": 5,
+          "entropy_nats": {
+            "max": -0.0,
+            "mean": 0.0,
+            "median": -0.0,
+            "min": -0.0,
+            "n": 85,
+            "p05": 0.0,
+            "p95": 0.0
+          },
+          "max_probability": {
+            "max": 1.0,
+            "mean": 1.0,
+            "median": 1.0,
+            "min": 1.0,
+            "n": 85,
+            "p05": 1.0,
+            "p95": 1.0
+          },
+          "mean_Brier": 1.8823529411764706,
+          "mean_NLL": null,
+          "rows": 85,
+          "zero_target_probabilities": 80
+        },
+        "raw_logit0_minus_logit1": {
+          "child": {
+            "max": 2799.8505859375,
+            "mean": 2644.092665728401,
+            "median": 2641.609375,
+            "min": 2491.9029541015625,
+            "n": 85,
+            "p05": 2533.733056640625,
+            "p95": 2747.372265625
+          },
+          "parent": {
+            "max": 2802.8653564453125,
+            "mean": 2646.9366569967833,
+            "median": 2644.44921875,
+            "min": 2494.5791015625,
+            "n": 85,
+            "p05": 2536.457763671875,
+            "p95": 2750.329736328125
+          }
+        },
+        "recommendation_is_argmax": false,
+        "recommendation_threshold": "5/6 inclusive; original fixed rule",
+        "temperature_scaling_proves_calibration": false
+      },
+      "ACT_target_counts": {
+        "0": 5,
+        "1": 80
+      },
+      "PRICE": {
+        "child_fixed_consumer": {
+          "NLL_infinite": false,
+          "accuracy": 0.18823529411764706,
+          "choice_counts": {
+            "3": 85
+          },
+          "correct": 16,
+          "entropy_nats": {
+            "max": 1.7938498456711203,
+            "mean": 1.7749258241229948,
+            "median": 1.7758707910848543,
+            "min": 1.757495219308629,
+            "n": 85,
+            "p05": 1.760903858929279,
+            "p95": 1.7874042036016284
+          },
+          "max_probability": {
+            "max": 0.2604602824923027,
+            "mean": 0.25624810838565404,
+            "median": 0.25617937068499524,
+            "min": 0.25424923571661334,
+            "n": 85,
+            "p05": 0.2549349531532421,
+            "p95": 0.2580408865040586
+          },
+          "mean_Brier": 0.7990015836492066,
+          "mean_NLL": 1.6811636793946296,
+          "rows": 85,
+          "zero_target_probabilities": 0
+        },
+        "child_raw": {
+          "NLL_infinite": false,
+          "accuracy": 0.058823529411764705,
+          "choice_counts": {
+            "0": 66,
+            "2": 4,
+            "4": 9,
+            "5": 5,
+            "6": 1
+          },
+          "correct": 5,
+          "entropy_nats": {
+            "max": 1.8895334420404821,
+            "mean": 1.7213162620882385,
+            "median": 1.740853568369767,
+            "min": 1.2126235528862201,
+            "n": 85,
+            "p05": 1.5286979922755672,
+            "p95": 1.8786943163775311
+          },
+          "max_probability": {
+            "max": 0.6562140583992004,
+            "mean": 0.3558914906838361,
+            "median": 0.3509174585342407,
+            "min": 0.1853199154138565,
+            "n": 85,
+            "p05": 0.22410186529159545,
+            "p95": 0.5041020810604095
+          },
+          "mean_Brier": 0.9788936757652523,
+          "mean_NLL": 2.22906777438977,
+          "rows": 85,
+          "zero_target_probabilities": 0
+        },
+        "parent_distinct_fixed_comparator": {
+          "NLL_infinite": false,
+          "accuracy": 0.18823529411764706,
+          "choice_counts": {
+            "3": 85
+          },
+          "correct": 16,
+          "entropy_nats": {
+            "max": 1.7938107994768842,
+            "mean": 1.7749296378983261,
+            "median": 1.7758810270351062,
+            "min": 1.7575279514633781,
+            "n": 85,
+            "p05": 1.760923027433484,
+            "p95": 1.7873926934654467
+          },
+          "max_probability": {
+            "max": 0.2604457556965285,
+            "mean": 0.256248041246016,
+            "median": 0.25617726336999047,
+            "min": 0.2542598801453085,
+            "n": 85,
+            "p05": 0.2549413406706887,
+            "p95": 0.25803448166273907
+          },
+          "mean_Brier": 0.7989988058030377,
+          "mean_NLL": 1.6811566168935856,
+          "rows": 85,
+          "zero_target_probabilities": 0
+        },
+        "parent_raw": {
+          "NLL_infinite": false,
+          "accuracy": 0.058823529411764705,
+          "choice_counts": {
+            "0": 66,
+            "2": 4,
+            "4": 9,
+            "5": 5,
+            "6": 1
+          },
+          "correct": 5,
+          "entropy_nats": {
+            "max": 1.8891223826787742,
+            "mean": 1.7197161398370742,
+            "median": 1.7396153433661183,
+            "min": 1.2079476108797165,
+            "n": 85,
+            "p05": 1.5256778543690783,
+            "p95": 1.8782127669250426
+          },
+          "max_probability": {
+            "max": 0.6581175923347473,
+            "mean": 0.35680841347750497,
+            "median": 0.3518511652946472,
+            "min": 0.18545566499233246,
+            "n": 85,
+            "p05": 0.22443497478961943,
+            "p95": 0.505685830116272
+          },
+          "mean_Brier": 0.979736342835063,
+          "mean_NLL": 2.2309604417231155,
+          "rows": 85,
+          "zero_target_probabilities": 0
+        }
+      },
+      "PRICE_comparisons": {
+        "raw_child_to_child_fixed_consumer": {
+          "choices_changed": 85,
+          "correct_gains": 16,
+          "correct_losses": 5,
+          "mean_Brier_second_minus_first": -0.17989209211604576,
+          "probability_L1_change": {
+            "max": 1.2355430671956518,
+            "mean": 0.8190763678527244,
+            "median": 0.816573293969153,
+            "min": 0.49305783803182174,
+            "n": 85,
+            "p05": 0.5489483558357633,
+            "p95": 1.070315601868297
+          },
+          "rows": 85
+        },
+        "raw_parent_to_child_fixed_consumer_mixed_postprocessing": {
+          "choices_changed": 85,
+          "correct_gains": 16,
+          "correct_losses": 5,
+          "mean_Brier_second_minus_first": -0.1807347591858564,
+          "probability_L1_change": {
+            "max": 1.2386942734953144,
+            "mean": 0.8206386380461399,
+            "median": 0.8178284411282526,
+            "min": 0.4930864855142169,
+            "n": 85,
+            "p05": 0.5493066557467854,
+            "p95": 1.0732153868356005
+          },
+          "rows": 85
+        },
+        "raw_parent_to_parent_distinct_comparator": {
+          "choices_changed": 85,
+          "correct_gains": 16,
+          "correct_losses": 5,
+          "mean_Brier_second_minus_first": -0.18073753703202525,
+          "probability_L1_change": {
+            "max": 1.2387402667409377,
+            "mean": 0.8206400847128331,
+            "median": 0.8178304381553823,
+            "min": 0.4930576245670903,
+            "n": 85,
+            "p05": 0.5492781518519562,
+            "p95": 1.0732317448789146
+          },
+          "rows": 85
+        },
+        "raw_parent_to_raw_child": {
+          "choices_changed": 0,
+          "correct_gains": 0,
+          "correct_losses": 0,
+          "mean_Brier_second_minus_first": -0.0008426670698106339,
+          "probability_L1_change": {
+            "max": 0.003807058557868004,
+            "mean": 0.0020330341642393786,
+            "median": 0.0020285286009311676,
+            "min": 0.0007681585848331451,
+            "n": 85,
+            "p05": 0.0010229647159576416,
+            "p95": 0.0032042205333709713
+          },
+          "rows": 85
+        },
+        "same_training_budget_parent_comparator_to_child_consumer": {
+          "choices_changed": 0,
+          "correct_gains": 0,
+          "correct_losses": 0,
+          "mean_Brier_second_minus_first": 2.7778461688339066e-06,
+          "probability_L1_change": {
+            "max": 6.594796347196563e-05,
+            "mean": 2.9159714066829896e-05,
+            "median": 2.7365605716950236e-05,
+            "min": 1.1742698521596817e-05,
+            "n": 85,
+            "p05": 1.4412782739235685e-05,
+            "p95": 5.1823442124465655e-05
+          },
+          "rows": 85
+        }
+      },
+      "PRICE_gold_counts": {
+        "1": 3,
+        "2": 30,
+        "3": 16,
+        "4": 15,
+        "5": 21
+      },
+      "rows": 85
+    }
+  },
+  "independent_validation_claimed": false,
+  "model_adoption": false,
+  "original_raw_result_unchanged": true,
+  "parameters_sha256": "3e700bf92f5780efddc9e61ba681860b567ec64a05123d26baa1cdf5d779b09e",
+  "parent_full_action_consumer_unknown": true,
+  "protocol_sha256": "abbf4b88192077221f3059abfaa00a57bd9e5675600e5de6e77d830172c47ae5",
+  "quality_admission": false,
+  "runtime": {
+    "library_internal_import_rng_or_entropy_not_audited": true,
+    "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+    "torch_device": "cpu",
+    "torch_threads": 1,
+    "torch_version": "2.13.0+rocm7.14.0"
+  },
+  "schema": "hepta.fixed85.saved-consumer-replay.v1",
+  "status": "COMPLETE"
+}

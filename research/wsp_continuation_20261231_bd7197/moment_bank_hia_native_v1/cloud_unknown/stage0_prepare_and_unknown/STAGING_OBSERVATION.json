@@ -1,0 +1,30 @@
+{
+  "schema": "hepta.moment-bank-q29.cloud-staging-observation.v1",
+  "task_request_id": "wsp-bd719729-q29-meta-colab-qiqian-v1",
+  "state": "FIRST_TRANSPORT_JOB_UNKNOWN_BEFORE_CLOUD_PLAN",
+  "original_staging_host": "rog",
+  "original_staging_job_id": "1a2cf08e159-13a23-629c",
+  "original_staging_idempotency_key": "wsp-bd719729-q29-meta-source-part0-v1",
+  "original_request_digest": "708a3addd06fe0d3d039f12264a02b0c5eb3acd95844c62a5494828c25f03faa",
+  "source": {
+    "bytes": 1403322,
+    "sha256": "5a03296be2b77e5dd91fbba4e326cd0039e8635c59a3ed4d05b1b2c44fe1173e",
+    "git_blob_sha": "6ee74f0ec56b4d12a58a119197bcecd87cc77f10"
+  },
+  "attempted_part": {
+    "index": 0,
+    "bytes": 700000,
+    "sha256": "993ff26cc23aeca9aecf0464fc422cea8206155da4a0413b51db9c1a4072a80d"
+  },
+  "observed_status": "launch_unknown; same-host status/read could not find original remote job directory; exact planned output directory also absent at read-only observation",
+  "authoritative_terminal_received": false,
+  "absence_does_not_establish_terminal": true,
+  "second_part_submitted": false,
+  "automatic_retry": false,
+  "retired_or_cancelled": false,
+  "normal_cloud_plan_calls": 0,
+  "normal_cloud_execute_calls": 0,
+  "native_target_loads": 0,
+  "native_calls": 0,
+  "followup_rule": "Only observe original unknown job; a new transport path would require explicit separately identified authorization and must not adopt this job as completed."
+}

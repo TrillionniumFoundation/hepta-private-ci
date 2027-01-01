@@ -1,25 +1,33 @@
 # Hepta WSP 实际权重研究与执行证据
 
-本目录的当前结论以 [完整报告](WSP_CONTINUATION_REPORT_ZH.md) 和 [接受状态](CURRENT_EVIDENCE_STATUS.json) 为准；原始源码、协议、失败和历史结果保持原身份。本轮已经得到真实结果，生产采用仍为 **0**，真实下单为 **0**，全部 blocker 尚未闭合。
+当前结论见 [完整报告](WSP_CONTINUATION_REPORT_ZH.md) 和 [接受状态](CURRENT_EVIDENCE_STATUS.json)。原始源码、协议、失败和历史结果保持原身份。生产采用 **0**，真实下单 **0**，全部 blocker 尚未闭合。
 
 ## 已完成的实际工作
 
 | 对象 | 实际工作 | 结果与边界 |
 | --- | --- | --- |
 | HCSN 重建 checkpoint | 10 臂直接编辑、bias、随机、两类 Adam 对照 | direct 10% MSE 降 66.888%，仍为静音的 1.5313 倍；没有候选通过静音门 |
-| Pocket4 父子模型 | 固定 85 行，170 次完整前向，参数与 RNG 检查 | 双方均 5/85，答案变化 0；raw Brier/NLL 略降，固定 consumer 后处理另行核对 |
+| Pocket4 父子模型 | 85 行、170 次完整前向及固定 consumer 后处理 | raw 均 5/85；匹配后均 16/85，子 Brier 略差；没有权重质量增益 |
 | Posterior 联合字段 | 354 约束、1,536 条面板、实际 HIA shadow | 10/12 质量门；两项 high-hazard 失败，全部恢复，未采用 |
-| 有限 HMM 全局策略矩库 | V8 与正常 Colab CPU 各一次固定实验 | 1,446 个完整策略树 × 4 初始 law，Colab 5,784 次双矩读出，独立原包复核通过 |
-| HIA Q29 双矩核 | 原 F32 解码、整数读出、NDU 区间选择器完成编译冻结 | 源码传输 launch_unknown，原生科学执行 0，不能据编译声称成功 |
+| 有限 HMM 策略矩库 | V8 与正常 Colab CPU 各一次固定实验 | 1,446 个完整策略树 × 4 初始 law，Colab 5,784 次双矩读出，独立原包复核通过 |
+| HIA Q29 双矩核 | 四个固定 law 的真实原生调用及独立保存输出复核 | 5,784 双矩读出、11,568 保存字精确相等；5784 整数根区间通过；仅固定域 |
 
-## 研究结果
+[固定 consumer 的实际报告及独审](pocket4/fixed_consumer_v3/README_ZH.md) 区分子模型与父模型历史匹配比较器；父模型自己的 ACT profile 仍未知。85 行均为 ESCALATE，不代表金融 Call/Put。
 
-已补充实际 48 维电路布局、联合状态 (p,s,t) 的充分性边界、全局 NDU 的 W2 误差迁移、First-Passage 截断/Reset 条件及随机策略与组合风险的区别。这些证明分别声明了信息、目标、成本、策略类和可实现性；有限已知 HMM 的全局最优没有冒充真实市场的未知最优。
+[Q29 完整实际证据](moment_bank_hia_native_v1/actual_complete_v1/README_ZH.md) 保留原冻结、首次派发、外层终态和四个输出。旧云端 source 暂存与 retirement 仍 UNKNOWN；本地实际首次科学运行没有重放它，也不把它改写为成功。
 
-新 HIA shadow 的原始结果与独立审查见 [Runtime PR #764](https://github.com/TrillionniumFoundation/hepta-runtime/pull/764)。Pocket4 身份、170 次前向和不含逐行行情的聚合诊断见 [HeptaTrader PR #548](https://github.com/TrillionniumFoundation/heptatrader/pull/548)。本仓研究提交见 [PR #8903](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8903)。
+## 数学与上游研究
 
-## 下一步的具体缺口
+已补充实际 48 维电路、联合状态 (p,s,t) 的充分性边界、全局 NDU 的 W2 迁移、离散与连续 First-Passage 截断、Reset 计数和随机策略与组合收益的区别。[连续时间 r2](new_math_supplements/continuous_first_passage_v2/) 保留 r1 原缺口及拒绝审查，明确区分简单点过程与批量 Reset。
 
-真实状态充分性、First-Passage/Reset 消费及尾部、真实 Call/Put/Continue 的收益/费用身份、两项 high-hazard 失败、完整固定校准、受预算约束的真实参数编译、正式 HIA owner/并发/崩溃恢复仍需闭合。旧 installed v9 UNKNOWN 和 v5 严格协议失败保留，后续成功不回填旧状态。
+[主分支定域更新](read_only_main_increment_v2/LATEST_MAIN_SCOPED_REVIEW_ZH.md) 固定 main 997da698，逐字核对 56 份原文，更新 Gap22 有限实际资格。compare 300 文件截断，不能据此声称完整全仓审计。真实法则、物理费用、内容质量与全动态全局 gap 仍需闭合。
 
-[完整清单](ARTIFACT_MANIFEST.json)为每个成员记录字节数、SHA-256 与 Git blob 身份，并排除清单自身哈希。Library 第 6 版证据包保存旧失败及私有逐行输出；public Git 仅含研究代码、合成实验与经筛选聚合证据。没有周期续研任务，也没有以长时间计算代替持续研究。
+## 提交与保存
+
+- [Runtime PR #764](https://github.com/TrillionniumFoundation/hepta-runtime/pull/764)：原生字段 shadow 与完整 Q29 实际，已推 23bc28d。
+- [HeptaTrader PR #548](https://github.com/TrillionniumFoundation/heptatrader/pull/548)：完整 170 次前向、固定 consumer 实际与独审，已推 6c4a318。
+- [本仓 PR #8903](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8903)：研究、证明、复现和聚合证据。
+
+[完整清单](ARTIFACT_MANIFEST.json) 记录其余成员的字节数、SHA256 与 Git blob。Library 第 7 版私有证据包保存旧失败和原始逐行输出，25,098,494 字节、561 外层成员。public Git 仅含研究代码、合成实验与筛选后的聚合证据。
+
+真实状态充分性、停止/Reset 与费用身份、真实 Call/Put/Continue、两个 high-hazard 门、固定 consumer 的可表达能力、预算约束真实权重编译、正式 HIA owner/并发/崩溃恢复仍需闭合。没有周期续研任务或用长实验时长代替研究；连续 20 小时目标尚未完成。

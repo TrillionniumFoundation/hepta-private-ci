@@ -1,0 +1,14 @@
+{
+  "schema": "hepta.reserialized-original-tool-return.v1",
+  "representation": "NEW_DOCUMENT_CONTAINING_ORIGINAL_TOOL_RETURN_OBJECT",
+  "original_tool_return": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-B\",\n      \"-c\",\n      \"from pathlib import Path\\nimport hashlib,json,os,sys\\nos.umask(0o077)\\nr=Path('/home/qian-qi/wsp-bd719729-q29-meta-colab-qiqian-v1')\\nr.mkdir(mode=0o700,exist_ok=False)\\ndata=sys.stdin.buffer.read(1048577)\\nassert len(data)==700000 and hashlib.sha256(data).hexdigest()=='993ff26cc23aeca9aecf0464fc422cea8206155da4a0413b51db9c1a4072a80d'\\np=r/'source.part0'\\nwith p.open('xb') as f:f.write(data);f.flush();os.fsync(f.fileno())\\nassert p.read_bytes()==data\\nprint(json.dumps({'status':'STAGED_PART_NOT_EXECUTED','part':0,'path':str(p),'bytes':len(data),'sha256':hashlib.sha256(data).hexdigest(),'cloud_dispatches':0,'target_loads':0}))\\n\"\n    ],\n    \"created_unix_ms\": 1798769795417,\n    \"cwd\": \"/home/qian-qi\",\n    \"env_keys\": [],\n    \"executable\": \"/usr/bin/python3\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a2cf08e159-13a23-629c\",\n    \"idempotency_key\": \"wsp-bd719729-q29-meta-source-part0-v1\",\n    \"launch_error\": \"Remote launch outcome unavailable\",\n    \"launch_state\": \"launch_unknown\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2cf08e159-13a23-629c\",\n    \"request_digest\": \"708a3addd06fe0d3d039f12264a02b0c5eb3acd95844c62a5494828c25f03faa\",\n    \"request_fingerprint\": 8109358803393175763,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2cf08e159-13a23-629c\"\n  },\n  \"launch\": {\n    \"automatic_retry\": false,\n    \"job_id\": \"1a2cf08e159-13a23-629c\",\n    \"outcome\": \"unknown\",\n    \"reconcile_via\": \"process_status\",\n    \"state\": \"launch_unknown\",\n    \"status_authoritative\": false\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  }
+}

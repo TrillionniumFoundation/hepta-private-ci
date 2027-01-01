@@ -1,0 +1,82 @@
+{
+  "schema": "hepta.continuous-fpt-ndu.independent-math-review.v1",
+  "revision": "r1",
+  "source_bytes": 10501,
+  "source_sha256": "fd6656d638d43aa91889bd4cf430bc28084c775dc1637ec41d4c514f75fa92ba",
+  "read_in_full": true,
+  "review_pass": false,
+  "propositions": [
+    {
+      "section": 1,
+      "result": "PASS",
+      "finding": "Same law/information/fees and legal truncation; infinity convention and H=max(R/rho,G) path support correct."
+    },
+    {
+      "section": 2,
+      "result": "PASS",
+      "finding": "max(C+G,2G) is the sharp continuous-time uniform supremum; same-sign max(C,G) and distinction from discrete minimum remaining step correct."
+    },
+    {
+      "section": 3,
+      "result": "PASS",
+      "finding": "Common-path W1/W2 moments, negative cross-term interval direction, NDU sqrt(1+beta^2 Delta) and F versus U separation correct."
+    },
+    {
+      "section": 4,
+      "result": "PASS",
+      "finding": "Finite killed subgenerator survival and positive-s absorption resolvents correct, including nonabsorbing classes and internal reset distinction."
+    },
+    {
+      "section": 5,
+      "result": "CONDITIONAL_PASS_CLARIFY_NONLOCAL_DOMAIN",
+      "finding": "Semigroup identity correct. Reset exits need h=1 on full absorbing target/exterior, or kernel support inside live domain. Homogeneous full-generator PDE is distinct from inhomogeneous killed-generator equation."
+    },
+    {
+      "section": 6,
+      "result": "PASS_UNDER_DECLARED_DYNKIN_AND_LOCALIZATION_CONDITIONS",
+      "finding": "Every reachable continuation's conditional remaining mean<=M gives half-tail per2M. Common nonnegative V<=M and all-control drift<=-1 prove mean bound under legal stopped Dynkin."
+    },
+    {
+      "section": 7,
+      "result": "PASS",
+      "finding": "Legal truncated deployment eta+Omega; choosing full policies by truncated scores eta+2Omega. Continuous horizon does not imply finite trees."
+    },
+    {
+      "section": 8,
+      "result": "MISSING_EXPLICIT_SECOND_ORDER_CONDITION",
+      "finding": "Declare N({t},Xi)<=1 or control squared aggregate jumps. Nonexplosion plus bounded mean intensity and bounded per-mark cost do not by themselves imply stated L2 isometry."
+    },
+    {
+      "section": 9,
+      "result": "PASS",
+      "finding": "Zero-discount residual and uniform square-tail condition correct; jumping costs remain separate."
+    }
+  ],
+  "counterexample": {
+    "rho": 1,
+    "Lambda": 1,
+    "K": 1,
+    "R": 0,
+    "G": 0,
+    "T": 0,
+    "tau": "infinity",
+    "construction": "Eight simultaneous unit-cost marks at each jump of a rate-1/8 Poisson process.",
+    "first_moment_intensity": 1,
+    "nonexplosive": true,
+    "discounted_cost_mean": 1,
+    "variance": 4,
+    "second_moment": 5,
+    "actual_W2": "sqrt(5)",
+    "claimed_bound": "1+1/sqrt(2)",
+    "contradiction": "sqrt(5)>1+1/sqrt(2)",
+    "scope": "Excluded once the marked point process is explicitly simple."
+  },
+  "additional_clarifications": [
+    "Positive actual discount already yields a uniform bound with q<=1 even without eventual absorption.",
+    "Use predictable stopped integrand 1_(T,infinity)(t)1_(t<=tau); avoid charging absorbing jumps twice."
+  ],
+  "source_modified": false,
+  "new_scientific_executions": 0,
+  "model_head_reference_rng_native_calls": 0,
+  "production_adoptions": 0
+}

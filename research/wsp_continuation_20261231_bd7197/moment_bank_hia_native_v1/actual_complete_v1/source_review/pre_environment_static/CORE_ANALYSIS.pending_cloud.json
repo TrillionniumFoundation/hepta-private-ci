@@ -1,0 +1,85 @@
+{
+  "source_freeze_sha256": "fcf1907150e3b555ff4b1571fdf3b47d721cf917d5af8d645a3602fd952ccbab",
+  "source_tree": "cb49dd74618bb570db0bd488dc0df6fb55e7da85",
+  "static_scope_pass": true,
+  "final_scientific_execution_admission_pending_current_colab_metadata_and_outer_wrapper": true,
+  "original_frozen_bindings_verified": 68,
+  "original_consumer_manifest_bindings_verified": 16,
+  "exact_core_sha256": "5807aa5a5ff6f42bc84b331ef0b469dd908a27dbf39d3078ca5c639498654a8b",
+  "exact_core_canonical_sha256": "2d1422bfcae2886c341a56859a6d9803ad4e1cf62e82dc89928cb1585a6ec63e",
+  "native_elf": {
+    "bytes": 59056,
+    "sha256": "54cd889b766c76ffc805cd70355ee73adc568010ab7128c0d835e04822e06f6e",
+    "load_attempts_by_reviewer": 0,
+    "calls_by_reviewer": 0
+  },
+  "mathematical_checks": [
+    "Q=2^29, J=mQ signed, M=-J >=0. Maximize F=(Q-10M-sqrt(A))/(10Q) by minimizing C=10M+sqrt(A). No reversed sign.",
+    "F32 magnitude-zero test accepts both signs of zero; all nonzero exponent bits 123..128 imply exact integer W27. Rejects other exponents, NaN, infinities and subnormals.",
+    "Signed little-endian features X/4 with |X|<=18 give exact Q29 dot sums; products/prefix numerators fit below 2^36. int.mul.checked and int.add.checked use i64.",
+    "Original sequential F64 multiplication/addition is exact on this fixed dyadic domain, including RNE signed-zero behavior; no generic floating-point ABI claim.",
+    "pack_q29_f64 exponent 994+floor(log2(abs(n))) and shifted significand reconstruct bits exactly for |n|<2^36; zero becomes canonical +0.",
+    "M<=33*2^26 and S<=17Q imply M^2<18Q^2<2^63 and SQ<=17Q^2. SQ<M^2 rejects; no clamp or unsigned underflow.",
+    "A=Q^2+SQ-M^2 is in [Q^2,18Q^2] and below 2^63. The 32-step unsigned bisection keeps lo^2<=A<hi^2; every mid square and final hi square fit u64.",
+    "The pinned emitter uses unsigned MUL plus high-word overflow check for u64 and signed IMUL plus OF for i64. This matters because a valid bisection mid square may exceed 2^63 while fitting u64.",
+    "C interval width 0 for perfect squares, 1 otherwise. Candidate chosen by lowest lower endpoint must strictly beat all other 1445 lower endpoints using its upper endpoint; ambiguity returns2 without retry.",
+    "All1446 rows are scanned before historical optimum comparison. No193/213 winner constants in Core const values.",
+    "Host checks saved two-row F64 words, exact integer moment/bit consistency, root witness inequalities, all alternative intervals and membership in previously certified true-law optimum. No dot/reference/sqrt replay.",
+    "Old binary64 F is only checked against new exact-dyadic F intervals expanded by the predeclared1e-12. Entire old nonlinear objective is not claimed bit-identical.",
+    "Four external entry calls; internal isqrt helper5784 and pack helper11568 are part of that computation. Uncalled scalar helper exports means no separate external invocation, not zero internal helper calls."
+  ],
+  "source_execution_checks": [
+    "Exclusive actual_once directory and fsynced global/call intents precede target calls; unknown owner may only be observed and never redispatched.",
+    "Same weight allocation across four laws, disjoint feature/output allocations, 16-byte canaries, read-only complete-byte invariants and complete output storage.",
+    "CPU25s/AS256MiB and body timer30s; required independent outer TERM35s+KILL2s includes import/startup. A completed RESULT alone is insufficient.",
+    "All68 frozen files rehashed before and after successful science; original false admission template unchanged; final new admission binds review/freeze/bank/ELF.",
+    "Source metadata r1/r3/r4 failures and r2/r5 builds remain original. No new build/emit/generator/target load performed during this review.",
+    "0 model/checkpoint/privatepanel/newlaw/training/RNG/production operations; actual4 target calls and derived control-flow counts remain pending."
+  ],
+  "compiler_arithmetic_bindings": [
+    {
+      "path": "hepta/hia_program_native.py",
+      "bytes": 52188,
+      "sha256": "84f0ac31384218c0e9f3f0adb41f5551ce3aa6cf84ebec3a5eb70416a021d81a"
+    },
+    {
+      "path": "hepta/hia_machine_x64.py",
+      "bytes": 15167,
+      "sha256": "545b1f8a1a302cb70d30e6432af2b565c9a787454f5286c467fe1a7f0bbaa121"
+    }
+  ],
+  "original_build": {
+    "toolchain_commit": "f33d8da316de8fdf27b504371f1a5310997ff548",
+    "compiler_tracked_input_count": 191,
+    "compiler_read_source_count": 36,
+    "original_external_exit_code": 0,
+    "target_elf_load_attempts": 0,
+    "allowed_ctypes_dlopen_event": {
+      "requested": null,
+      "allowed": true
+    },
+    "universal_backend_refinement_proved": false
+  },
+  "evidence_limits": [
+    "No whole-language/compiler refinement proof, no universal hardware-FP capability, no real checkpoint gain, no adoption, no fixed2x48-budget representation claim.",
+    "Current source review is mathematical/static and byte-level; final Colab source/input/environment/wrapper binding is not yet supplied."
+  ],
+  "reviewer_added_science": {
+    "target_loads": 0,
+    "target_calls": 0,
+    "head_calls": 0,
+    "reference_calls": 0,
+    "model_calls": 0,
+    "generator_invocations": 0,
+    "new_builds": 0
+  },
+  "schema": "hepta.moment-bank-q29.independent-core-analysis.v1",
+  "reviewer": "/root/shadow_resume",
+  "state": "STATIC_CORE_PASS_AWAIT_CURRENT_CLOUD_EXECUTION_BINDING",
+  "static_check": {
+    "path": "BOUND_SOURCE_STATIC_CHECK.json",
+    "bytes": 6583,
+    "sha256": "52663856d5ac4f0cf500d26b120eeac3d03c179890d2a64ceb83f15e5533b0c6"
+  }
+}
+
