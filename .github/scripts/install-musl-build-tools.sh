@@ -131,6 +131,14 @@ for arg in "\$@"; do
       fi
       continue
       ;;
+    -march=armv8-a+crypto)
+      # sha2-asm requests this GCC architecture spelling. Zig 0.14 needs
+      # separate CPU and assembler features to preserve both C and assembly.
+      if [[ "${arch}" == "aarch64" ]]; then
+        args+=("-mcpu=generic+aes+sha2" "-Wa,-march=armv8-a+crypto")
+        continue
+      fi
+      ;;
     -I)
       pending_include=1
       continue
@@ -189,6 +197,14 @@ for arg in "\$@"; do
         skip_next=1
       fi
       continue
+      ;;
+    -march=armv8-a+crypto)
+      # sha2-asm requests this GCC architecture spelling. Zig 0.14 needs
+      # separate CPU and assembler features to preserve both C and assembly.
+      if [[ "${arch}" == "aarch64" ]]; then
+        args+=("-mcpu=generic+aes+sha2" "-Wa,-march=armv8-a+crypto")
+        continue
+      fi
       ;;
     -I)
       pending_include=1
