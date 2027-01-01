@@ -233,11 +233,18 @@ class ValidationTests(unittest.TestCase):
            'short-output': 10,
            'source-extent': 16,
            'workspace-extent': 12}))
+        corpus_fields = {"prepare-plan": ("raw_cases", "plan_cases"),
+                         "ndu-binding": ("raw_cases", "binding_cases"),
+                         "collect-snapshot": ("raw_cases", "snapshot_cases"),
+                         "finalize": ("whole_object_cases", "whole_object_cases"),
+                         "grant-requests": ("whole_object_cases", "whole_object_cases")}
         for name, cases_field, cases, typed, counts in rows:
+            source_field, typed_field = corpus_fields[name]
             total = sum(counts.values())
             yield {"schema": f"codex.hia.control-{name}-abi.v1", "passed": True,
                    "native_calls": counts, "native_call_total": total,
                    "verified_native_calls": total, "typed_cases": typed, cases_field: cases,
+                   "corpus": {source_field: cases, typed_field: typed},
                    "raw_abi_passed": True, "machine_code_execution": True,
                    "original_profiles_equal": True, "skipped": 0, "retries": 0}
 
@@ -296,6 +303,17 @@ class ValidationTests(unittest.TestCase):
                 invalid.append((f"missing {key}", {k: v for k, v in value.items() if k != key}))
                 for number in (None, True, False, -1, 0, 3.0, "3", [], {}):
                     invalid.append((f"{key} {number!r}", {**value, key: number}))
+            corpus = value["corpus"]
+            invalid.append(("missing corpus", {k: v for k, v in value.items() if k != "corpus"}))
+            for shape in (None, True, False, 1, [], "corpus", {}):
+                invalid.append((f"corpus shape {shape!r}", {**value, "corpus": shape}))
+            for key, count in corpus.items():
+                invalid.append((f"missing corpus {key}", {**value, "corpus": {
+                    k: v for k, v in corpus.items() if k != key}}))
+                for number in (None, True, False, -1, 0, count - 1, count + 1,
+                               float(count), str(count), [], {}):
+                    invalid.append((f"corpus {key} {number!r}",
+                                    {**value, "corpus": {**corpus, key: number}}))
             invalid.append(("wrong both-export count", {**value, cases: 4}))
             if cases == "whole_object_cases":
                 invalid.append(("typed count differs", {**value, "typed_cases": 4}))
@@ -383,6 +401,9 @@ class ValidationTests(unittest.TestCase):
                      "raw_abi_passed": True, "machine_code_execution": True,
                      "original_profiles_equal": True, "original_rust_oracle_executed": True,
                      "skipped": 0, "retries": 0}
+            if schema in ("codex.hia.compact-loss-accounting-abi.v1",
+                          "codex.hia.control-state-apply-abi.v1"):
+                value["corpus"] = {"whole_object_cases": whole}
             if frames is not None:
                 value["raw_frame_cases"] = frames
             if original is not None:
@@ -444,6 +465,16 @@ class ValidationTests(unittest.TestCase):
                 for number in (None, True, False, -1, 0, value[key] - 1, value[key] + 1,
                                float(value[key]), str(value[key]), [], {}):
                     mutations.append((f"{key} {number!r}", {**value, key: number}))
+            if "corpus" in value:
+                corpus = value["corpus"]
+                mutations.append(("missing corpus", {k: v for k, v in value.items() if k != "corpus"}))
+                for shape in (None, True, False, 1, [], "corpus", {}):
+                    mutations.append((f"corpus shape {shape!r}", {**value, "corpus": shape}))
+                count = corpus["whole_object_cases"]
+                for number in (None, True, False, -1, 0, count - 1, count + 1,
+                               float(count), str(count), [], {}):
+                    mutations.append((f"corpus whole_object_cases {number!r}",
+                                      {**value, "corpus": {"whole_object_cases": number}}))
             # A positive, arithmetically consistent total cannot replace a
             # missing observation from one of the two actual native exports.
             group = next(k for k in value["native_calls"]
@@ -784,6 +815,7 @@ raise SystemExit(int(os.environ.get("EXIT_CODE", "0")))
         history = declaration.read_text()
         real_stage = validate.Run.stage
         data = {"lock": {"revision": "a" * 40}, "owners": [], "link_owners": [],
+                "python_owners": [],
                 "domain_abi_modules": ["operations_claim_transition"],
                 "platform_count": 0, "platform_components": []}
 
@@ -836,6 +868,7 @@ raise SystemExit(int(os.environ.get("EXIT_CODE", "0")))
                           "args.report.write_text(json.dumps(dict(passed=True, skipped=0, native_calls=1)))\n")
         compiler = self.root / "qualified-rustc"
         data = {"lock": {"revision": "a" * 40}, "owners": [], "link_owners": [],
+                "python_owners": [],
                 "domain_abi_modules": ["supervisor_restart"],
                 "platform_count": 0, "platform_components": []}
         real_stage = validate.Run.stage
@@ -896,6 +929,7 @@ args.report.with_suffix('.environment.json').write_text(json.dumps(environment))
 args.report.write_text(json.dumps(dict(passed=True, skipped=0, native_calls=1)))
 """)
         data = {"lock": {"revision": "a" * 40}, "owners": [], "link_owners": [],
+                "python_owners": [],
                 "domain_abi_modules": ["supervisor_restart"],
                 "platform_count": 0, "platform_components": []}
         real_stage = validate.Run.stage
@@ -1008,6 +1042,7 @@ class NduValidationTests(unittest.TestCase):
         original = self.root / "prepared-ndu-original"
         original.mkdir()
         data = {"lock": {"revision": "a" * 40}, "owners": [], "link_owners": [],
+                "python_owners": [],
                 "domain_abi_modules": ["ndu_fixed"], "platform_count": 0, "platform_components": []}
         real_stage = validate.Run.stage
         current_environments = []
@@ -1521,6 +1556,7 @@ class OriginalSha2CustodyRoutingTests(unittest.TestCase):
         archive = self.root / "selected-original-archive.tar.gz"
         prepared = self.root / "admitted-input-directory"
         data = {"lock": {"revision": "a" * 40}, "owners": [], "link_owners": [],
+                "python_owners": [],
                 "domain_abi_modules": modules + ["supervisor_restart"],
                 "platform_count": 0, "platform_components": []}
         real_stage = validate.Run.stage

@@ -987,9 +987,8 @@ def positive_report(path, count):
     require(value.get("skipped", 0) == 0, f"report contains skipped checks: {path}")
     observed = value.get(count)
     if count == "native_calls":
-        grouped = grouped_original_native_calls(value, path)
-        if grouped is not None:
-            observed = grouped
+        # Keep the grouped evidence for the additional schema-specific checks below.
+        grouped_original_native_calls(value, path)
     if (count == "native_calls"
             and value.get("schema") == "codex.hia.prompt-portfolio-selection-abi.v1"):
         # This producer preserves per-domain evidence and a separate total.
