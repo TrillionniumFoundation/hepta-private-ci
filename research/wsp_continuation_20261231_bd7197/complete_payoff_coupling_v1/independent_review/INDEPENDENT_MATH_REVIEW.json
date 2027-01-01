@@ -1,0 +1,55 @@
+{
+  "schema": "hepta.payoff-coupling-tail.independent-math-review.v1",
+  "verdict": "PASS_WITH_EXPLICIT_QUANTIFIER_CLARIFICATIONS",
+  "source": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "tree": "a8872a1990c94bc6fc710a06283f9c2800cc7882",
+    "blob": "2952ea2bf5829afac9fa1af24184a0446c9fb182",
+    "bytes": 8202,
+    "sha256": "b6636e1a37511910170b1c37837d7d5954ef642a0c67c2cae229cedc108876ad"
+  },
+  "full_source_read": true,
+  "proof_checks": [
+    "conditional_first_disagreement_product_no_time_independence",
+    "bounded_complete_return_L2",
+    "Lp_tail_holder_and_uniformity",
+    "rare_disagreement_NDU_counterexample_beta_positive",
+    "strict_action_margin",
+    "normalized_belief_oscillation_TV",
+    "sharp_softmax_TV_temperature_constant",
+    "two_sided_NDU_L2_transfer"
+  ],
+  "blocking_mathematical_errors": [],
+  "clarifications": [
+    {
+      "section": 6,
+      "key": "gamma_component_only",
+      "statement": "gamma*m is association-independent at fixed Z marginal; entire posterior term is so only if alpha=0 or all effective coefficients equal."
+    },
+    {
+      "section": 8,
+      "key": "population_vs_empirical_error",
+      "statement": "Numerical eta alone does not cover finite-sample population-moment uncertainty. Any statistical interpretation needs separately valid evidence."
+    }
+  ],
+  "actual_task_covered": false,
+  "execution_admitted": false,
+  "source_modified": false,
+  "activity": {
+    "model_imports": 0,
+    "model_calls": 0,
+    "private_arrays": 0,
+    "labels": 0,
+    "H_processes": 0,
+    "SDK": 0,
+    "native": 0,
+    "RNG": 0,
+    "solvers": 0,
+    "numerical_examples_evaluated": 0,
+    "new_scientific_executions": 0
+  },
+  "report": {
+    "bytes": 7969,
+    "sha256": "03ede8f86a75bf17517843897df561d9fe6b72a09284d883f5f5a4352418846c"
+  }
+}

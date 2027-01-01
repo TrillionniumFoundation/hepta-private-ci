@@ -1,0 +1,76 @@
+--- original/check_saved_once.v1.py
++++ source/check_saved_once_v2.py
+@@ -1,4 +1,4 @@
+-"""Independent saved-only recount. Never imports task/scoring/filter modules."""
++"""Recovery-identity saved-only recount; does not recreate the lost original review."""
+ import time
+ START = time.monotonic()
+ import argparse
+@@ -17,6 +17,9 @@
+ 
+ MIB = 1024**2
+ KEY = "wsp-bd719729-representation48-fixed-head-once-v1"
++AUDIT_KEY = "wsp-bd719729-representation48-saved-recovery-audit-once-v2"
++ORIGINAL_AUDIT_SOURCE_SHA = "717a0b1cdf14679495f83ed65889fa651644d29dbcb9e50459fa27e564589258"
++MISSING_REVIEW = {"bytes":62221,"sha256":"d164b6d0e47ba179563519df0af617afcc598eb0f3777d9fe54db4a71b647ddc"}
+ FIELDS = ("hcsn_parent","hcsn_mixed_sign_control","hcsn_nonnegative_residual",
+           "ewma_parent","ewma_mixed_sign_control","ewma_nonnegative_residual")
+ ARMS = ("ORIGINAL_JOINT","ORIGINAL_INDEPENDENT","GAUSSIAN_MARGINAL_ONLY",
+@@ -674,14 +677,20 @@
+     raw=admission_path.read_bytes()
+     need(len(raw)<=65536 and sha(raw)==args.admission_sha256,"frozen audit admission")
+     cfg=load_json(raw)
+-    need(cfg["schema"]=="hepta.representation48.saved-only-audit-inputs.v1"
++    need(cfg["schema"]=="hepta.representation48.saved-only-audit-inputs.v2"
++         and cfg["audit_execution_id"]==AUDIT_KEY
++         and cfg["original_audit_source_sha256"]==ORIGINAL_AUDIT_SOURCE_SHA
++         and cfg["old_review_state"]=="MISSING_ORIGINAL_BYTES"
++         and cfg["missing_original_review"]==MISSING_REVIEW
+          and cfg["scientific_execution_admitted"] is False
+          and cfg["audit_source_sha256"]==sha(Path(__file__).read_bytes()),"audit-only exact source")
+     protocol=read_file_bound(cfg["protocol"],65536)
+     out=Path(cfg["output_root"])
+     need(out.is_absolute() and not out.exists(),"fresh one-shot local audit")
+     out.mkdir(mode=0o700)
+-    create(out/"AUDIT_INTENT.json",wire({"schema":"hepta.representation48.saved-audit-intent.v1",
++    create(out/"AUDIT_INTENT.json",wire({"schema":"hepta.representation48.saved-audit-intent.v2",
++         "audit_execution_id":AUDIT_KEY,"old_review_state":"MISSING_ORIGINAL_BYTES",
++         "missing_original_review":MISSING_REVIEW,
+         "admission":desc(raw),"source_sha256":cfg["audit_source_sha256"],"protocol":desc(protocol),
+         "wall_seconds":30,"cpu_seconds":[20,22],"memory_bytes":256*MIB,
+         "new_scientific_execution":False,"automatic_retry":False}))
+@@ -697,7 +706,11 @@
+         need(not any(name.split(".")[0] in
+             {"numpy","scipy","torch","jax","tensorflow","random","hepta","heptaruntime"}
+             for name in sys.modules),"no numerical/task/RNG library import")
+-        report={"schema":"hepta.representation48.saved-only-independent-review.v1",
++        report={"schema":"hepta.representation48.saved-only-recovery-review.v2",
++             "audit_execution_id":AUDIT_KEY,"repeat_saved_data_recount":True,
++             "old_review_state":"MISSING_ORIGINAL_BYTES","missing_original_review":MISSING_REVIEW,
++             "original_audit_source_sha256":ORIGINAL_AUDIT_SOURCE_SHA,
++             "recovered_old_review_or_repeated_original_science":False,
+             "review_pass":True,"scientific_execution_admitted":False,
+             "original_science_completed":True,"original_quality_adoption":False,
+             "original_result":ar.inventory[cfg["documents"]["result"]],
+@@ -729,16 +742,18 @@
+                             "solvers":0,"fit":0,"parameter_edits":0,"SDK_native":0,"H_processes":0},
+             "wall_before_publication":time.monotonic()-START}
+         create(out/"ROW_RECOUNT_INDEX.private.json",wire(row_index))
+-        create(out/"INDEPENDENT_ACTUAL_REVIEW.json",wire(report))
++        create(out/"INDEPENDENT_SAVED_RECOUNT_REVIEW.v2.json",wire(report))
+         status=0
+     except BaseException as exc:
+-        create(out/"FAILURE.private.json",wire({"schema":"hepta.representation48.saved-audit-failure.v1",
++        create(out/"FAILURE.private.json",wire({"schema":"hepta.representation48.saved-audit-failure.v2",
++            "audit_execution_id":AUDIT_KEY,"old_review_state":"MISSING_ORIGINAL_BYTES",
+             "error_type":type(exc).__name__,"message":str(exc)[:4096],"counts":dict(WORK),
+             "elapsed":time.monotonic()-START,"automatic_retry":False,
+             "scientific_execution_performed":0}))
+         raise
+     finally:
+-        print(json.dumps({"audit_intended_exit":status,"elapsed_after_saved_outputs":time.monotonic()-START,
++        print(json.dumps({"audit_execution_id":AUDIT_KEY,"audit_intended_exit":status,
++                           "elapsed_after_saved_outputs":time.monotonic()-START,
+                           "scientific_execution_performed":0},sort_keys=True),flush=True)
+     return status
+ 

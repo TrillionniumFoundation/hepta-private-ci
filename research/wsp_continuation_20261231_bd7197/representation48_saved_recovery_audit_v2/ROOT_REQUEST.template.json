@@ -1,0 +1,40 @@
+{
+  "schema": "hepta.representation48.saved-audit-root-request.v2",
+  "execution_id": "wsp-bd719729-representation48-saved-recovery-audit-once-v2",
+  "execute": false,
+  "scientific_execution_admitted": false,
+  "requires_root_dispatch": true,
+  "argv": [
+    "/usr/bin/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "35s",
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+    "-I",
+    "-S",
+    "-B",
+    "/dev/shm/bd719729_wsp/representation48_saved_review_recovery_v2/source/check_saved_once_v2.py",
+    "--admission",
+    "/dev/shm/bd719729_wsp/representation48_saved_review_recovery_v2/INPUT_ADMISSION.json",
+    "--admission-sha256",
+    "f0e34b9da90d52fba7a612e5b07c04b7b5605b3786ac9507fc6fcc8f7e51e44e"
+  ],
+  "resources": {
+    "single_cpu_affinity": true,
+    "script_wall_seconds": 30,
+    "outer_timeout_seconds": 35,
+    "outer_kill_after_seconds": 2,
+    "cpu_soft_seconds": 20,
+    "cpu_hard_seconds": 22,
+    "address_space_bytes": 268435456,
+    "per_output_file_bytes": 8388608
+  },
+  "before_dispatch_requirements": [
+    "all frozen source/input descriptors exact",
+    "actual_once does not exist",
+    "Root-only single dispatch",
+    "capture real external exit/stdout/stderr",
+    "no automatic retry on failure/unknown"
+  ],
+  "scope": "saved original evidence recount only; no new science"
+}

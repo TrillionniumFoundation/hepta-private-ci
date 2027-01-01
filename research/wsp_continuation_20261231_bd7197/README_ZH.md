@@ -1,8 +1,10 @@
 # Hepta Weight-Space Programming 连续研究
 
-更新：2027-01-01 13:56:45 America/New_York（18:56:45 UTC）。本目录保留实际 checkpoint 分析、数学证明、源码、固定实验、原始失败、独立保存结果审计和当前限制。
+更新：2027-01-01 14:34:13 America/New_York（19:34:13 UTC）。本目录保留实际 checkpoint 分析、数学证明、源码、固定实验、原始失败、独立保存结果审计和当前限制。
 
 **已完成：**32 独立新种子对、五方法完整后验诊断及独立保存件核验；完整 591,104 对权重的 582 项 HIA native 精确范数运行及私包保全；SCAN 暴露×顺序消融；正常 Colab 上 Dec9 当前源码比较及全部保存结果独审；受保护子空间与母锚预算的价值编辑理论；最新 v3 文献及有限目标字组件核验；85 项目标字离线资格与 Q32 3,444 条记录的实际运行、独审和完整保全；实际 48 维五设计消融与独审；正常 Colab WSP 编译器有限复现、最小修补与独审。**仍开放：**真实 Pocket 新 cohort、完整金融价值消费者、全 A 实际浮点前向域、修复后的完整 Colab 收尾流程、精确作者 REA 会话复现。生产采用与真实交易为 0。
+
+新增 R24：联合 587 项原生操作实际全过、完整原件保全；48 维消融的新保存件审计实际通过且完整私包已入 Library；收益耦合和正值过滤数学独审通过其条件范围。两参数 TRAIN 可行性与 NDU 原生算子资格正在准备。
 
 ## 当前入口
 
@@ -31,6 +33,10 @@
 | 决策分歧与收益尾部传递 | [complete_payoff_coupling_v1](complete_payoff_coupling_v1/PAYOFF_COUPLING_AND_TAIL_ZH.md) |
 | 新作者协议与公平比较 | [wsp_literature_protocol_audit_v1](wsp_literature_protocol_audit_v1/README_ZH.md) |
 | 联合事务第二次失败原件 | [joined587_v2_failure](joined587_v2_failure) |
+| 联合 587 项实际结果 | [joined587_v3_actual_early](joined587_v3_actual_early/README_ZH.md) |
+| 联合 587 完整原件保全 | [joined587_v3_custody](joined587_v3_custody/README_ZH.md) |
+| 48 维恢复后新独立重算 | [representation48_saved_recovery_audit_v2](representation48_saved_recovery_audit_v2/README_ZH.md) |
+| 正值过滤数值界独审 | [positive_filter_roundoff_independent_review_v1](positive_filter_roundoff_independent_review_v1/INDEPENDENT_REVIEW_ZH.md) |
 | 文件身份总清单 | [ARTIFACT_MANIFEST.json](ARTIFACT_MANIFEST.json) |
 
 ## 两个必须保留的语义纠正
@@ -43,4 +49,4 @@ ACT40 的 ACT 选择次数为 0，表示全部 40 行选择 ESCALATE。当前 Po
 - [hepta-runtime PR 764](https://github.com/TrillionniumFoundation/hepta-runtime/pull/764)：原生参数事务、独立范数核验与完整 582 项同图像运行。
 - [本研究 PR 8903](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8903)：研究、固定实验和可复核证据。
 
-已完成上传的私包留在 Library；实际48与新联合失败完整包仍在ROG，其当前保全状态见机器状态文件。本目录只发布公共研究源码、合成实验结果及去除凭据/能力字段后的实际聚合。没有用定时续研任务代替研究，也没有把一个长运行当作 20 小时主动研究完成。
+已完成上传的私包留在 Library；实际48原科学包与新保存件审计已完整进入 Library；新联合587成功包完整保存在ROG，Library传输仍待完成。原联合失败包及其状态继续保留。本目录只发布公共研究源码、合成实验结果及去除凭据/能力字段后的实际聚合。没有用定时续研任务代替研究，也没有把一个长运行当作 20 小时主动研究完成。
