@@ -1,0 +1,271 @@
+{
+  "schema": "hepta.ndu-moment-control.finite-source-review.v1",
+  "reviewer": "pocket_resume",
+  "review_date": "2027-01-01",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "reviewed_tree": "1276f06f256ffa0d016767cb091199346d45ec97",
+  "execution_id": "wsp-bd719729-ndu-moment-control-finite-v2",
+  "review_pass": true,
+  "source_and_metadata_eligibility": true,
+  "scientific_execution_admitted": false,
+  "scientific_execution_performed": 0,
+  "source_freeze_sha256": "37728332b663af6f854fbbc62ff80c67af92128f77c75208e9b67404f15a2614",
+  "source_freeze_git_blob": "cc11cd772039f82d7bc48c81fb26f25de080d484",
+  "fixed_cases_sha256": "1aa5be79fe4afbef4524f892a6b0e60c7d36139af0d0c8f6825fbd4aa2290d4f",
+  "reviewed_files": [
+    {
+      "path": "source/moment_region_bounds.py",
+      "bytes": 10787,
+      "sha256": "5e0c256ccf76a325d7054f085f68378ad5797d5bfc4184b9f1df24ab1d5b98f1",
+      "git_blob": "76088a46e0a99fd72cf077dd15cf0a018e4f31a1"
+    },
+    {
+      "path": "source/component_checks.py",
+      "bytes": 21392,
+      "sha256": "da9348e26679e25c1d2c5891d0e3e9bbc54f4c9610fa2accf8c48da456328067",
+      "git_blob": "6921252d4f116e3d9b6a317f64c4a9f83f0f51d8"
+    },
+    {
+      "path": "source/run_once.py",
+      "bytes": 18807,
+      "sha256": "277bb6f65138b3c11862c0cf527c25373abadc888afba4981d22e73bd66cd2fa",
+      "git_blob": "6644a1a6089e41fc39558a5e0f2c805b5e57f9e1"
+    },
+    {
+      "path": "FIXED_CASES.json",
+      "bytes": 12636,
+      "sha256": "1aa5be79fe4afbef4524f892a6b0e60c7d36139af0d0c8f6825fbd4aa2290d4f",
+      "git_blob": "486a2be3eace1af04f5789ba92770f46b6ffc28b"
+    },
+    {
+      "path": "PROTOCOL_ZH.md",
+      "bytes": 7830,
+      "sha256": "dcd3247680a2494c89119e2f85a7796f676784aa3c3e8360847d636b1efcfbd4",
+      "git_blob": "3dbd1cfebecdaea08f54695dfdd246fa1c6230f5"
+    },
+    {
+      "path": "math/NDU_CLUSTER_MOMENT_EXTREMA_ZH.md",
+      "bytes": 15889,
+      "sha256": "a55fdc5bdcdffd30e176933883612f59bd246fd07d747f0d4d70f147313ce4f8",
+      "git_blob": "8ad52224b041cebb60e105692cc89363080bc82e"
+    },
+    {
+      "path": "math/NDU_GLOBAL_CONTROL_DUAL_ZH.md",
+      "bytes": 11390,
+      "sha256": "b0164652d1029fe15ae4fd5435d83189aa1c70e110a60481b06a7dd12030f8a3",
+      "git_blob": "24bda68ed7adf670b7bd3c90791a1b84711b02f0"
+    },
+    {
+      "path": "math/CONTROL_MATHEMATICAL_REVIEW.v2.json",
+      "bytes": 3178,
+      "sha256": "898217d5ecd71f3698394781d393c447d53ae4c09db40ab358331b8b2c8fc0f5",
+      "git_blob": "82592583bd188cbca53148530c6a94488535a78b"
+    },
+    {
+      "path": "README_ZH.md",
+      "bytes": 782,
+      "sha256": "3d690425eeba46222a3be972b8163e9b2fbe06107f17d810ed2e2b4a2b605cc6",
+      "git_blob": "479dc0fe58328854baf181c8ac8075eae90fda1a"
+    },
+    {
+      "path": "ROOT_ADMISSION.template.json",
+      "bytes": 594,
+      "sha256": "17289e090e849585b2b7848e0c49f95acb62f203aeaf0d606f3323a6217bd816",
+      "git_blob": "08d44e9d8dee9a1eb6ef18eb34b1cad9098d4308"
+    },
+    {
+      "path": "INDEPENDENT_SOURCE_REVIEW.template.json",
+      "bytes": 422,
+      "sha256": "33970fc04a3b13cb1d89bc0b39371ed7285eb7751556552b2fbab6dc79e913c1",
+      "git_blob": "39e23c2d10c80d8dfcbf4727ef454eca2ef7b0fa"
+    },
+    {
+      "path": "NORMAL_ROUTE_REQUEST.template.json",
+      "bytes": 1627,
+      "sha256": "0767d73f46ba7082acf11ec2c1f1b98bfd1f227dff1af00c7105eee50de065a4",
+      "git_blob": "572d3a6c20abfa633b2d64f5cd85204eeffdbe79"
+    }
+  ],
+  "performed_scope": {
+    "complete_source_text_read": true,
+    "exact_12_binding_byte_and_sha_readback": true,
+    "mathematical_review": "Independent algebraic and control-flow source review of the two mathematical texts, original reference, checker, fixed cases and runner; no execution of their arithmetic.",
+    "revision_review": "Original v1 source was read and two lifecycle/collection issues were reported. Final v2 full runner, protocol, root admission and route template were then read, with all 12 bindings rechecked.",
+    "Python_parse_compile_import": 0,
+    "Fraction_isqrt_comb_or_exp_calls": 0,
+    "original_reference_calls": 0,
+    "fixture_cases_executed": 0,
+    "arrays_or_task_data_read": 0,
+    "model_forward_fit_gradient_rng_calls": 0,
+    "H_process_SDK_VM_native_calls": 0,
+    "Git_ref_changes": 0
+  },
+  "prior_findings": [
+    {
+      "id": "V1_ALARM_FAILURE_REENTRY",
+      "original_revision": "v1",
+      "finding": "SIGALRM raised a catchable TimeoutError. The top-level exception path could continue failure fsync after the advertised 65-second limit.",
+      "v2_resolution": "SIGALRM now calls os._exit(124); the ordinary error path also exits immediately if the alarm time has elapsed. The text explicitly describes CPython signal delivery rather than an independent OS watchdog.",
+      "resolved_for_source_contract": true,
+      "remaining_condition": "The actual normal provider must independently enforce its whole-process wall limit, including delayed CPython signal delivery."
+    },
+    {
+      "id": "V1_RAW_FAILURE_PREFIX_COLLECTION",
+      "original_revision": "v1",
+      "finding": "An early failure or alarm may leave no ZIP and no FAILURE.json; collecting only named final files would omit durable RECORDS prefixes.",
+      "v2_resolution": "The normal-route template and protocol now require the complete actual_once directory, any partial records/files, original stdout/stderr and authoritative terminal even when the ZIP or FAILURE is absent.",
+      "resolved_for_source_contract": true,
+      "remaining_condition": "The actual collector implementation and ownership record remain Root's pre-dispatch binding, not a fact proved by this template."
+    }
+  ],
+  "mathematics": [
+    {
+      "id": "MOMENT_REGION",
+      "status": "PASS_SOURCE_ALGEBRA",
+      "claim": "The normalized feasible region uses 0<=mu<=1 and mu^2<=nu<=mu, with the rectangle intersected through the stated clamping and feasibility tests. The upper/lower branch directions, beta=0 branch, singleton/empty domains, and the dedicated constant-payoff entry are consistent.",
+      "limit": "This is a finite exact-arithmetic implementation review, not a bound on an actual unknown return law."
+    },
+    {
+      "id": "NINETEEN_EXPECTED",
+      "status": "PASS_SOURCE_ALGEBRA",
+      "claim": "The 19 handwritten expected expressions and branch labels are consistent with the analytic extrema: stationary interior and endpoint branches, D contact, variance floor, beta threshold and both sides, D=0/1, clipping, singleton and negative affine payoff transform.",
+      "independence": "Expected expressions are literal fixture data. The checker does not invoke the tested optimizer to create them.",
+      "limit": "The source review did not execute these expressions."
+    },
+    {
+      "id": "SQRT_ORACLE",
+      "status": "PASS_WITH_SCOPE",
+      "claim": "Squared lower/upper inequalities and interval width independently constrain the tested rational square-root result.",
+      "limit": "The helper integer-sqrt construction is similar in method to the original floor/isqrt approach. It must not be advertised as an independent algorithm merely because it is a separate function."
+    },
+    {
+      "id": "LOG_ORACLE",
+      "status": "PASS_SOURCE_ALGEBRA",
+      "claim": "The independent exp oracle uses 128 positive Taylor terms and a geometric bound on the positive tail; endpoint exp comparisons enclose each fixed logarithm. It differs from the original artanh-series log implementation.",
+      "limit": "Only the stated fixed inputs and enclosing inequalities are tested."
+    },
+    {
+      "id": "RADICAL_TYPES_AND_TRANSPORT",
+      "status": "PASS_SOURCE_ALGEBRA",
+      "claim": "Single-radical simplification, sign comparisons, strict boolean rejection and canonical integer transport keep exact Fraction/integer semantics; expected rejects are retained."
+    },
+    {
+      "id": "CONTROL_1",
+      "status": "PASS_SOURCE_ALGEBRA",
+      "claim": "All four deterministic policies on the two equiprobable branches are represented. The global policy (1,0), 9/2-2*sqrt(5), differs from conditional NDU reselection (1,1), 13/2-2*sqrt(13).",
+      "limit": "This is a synthetic complete finite policy class."
+    },
+    {
+      "id": "CONTROL_2",
+      "status": "PASS_SOURCE_ALGEBRA",
+      "claim": "Keeping accumulated payoff in the policy state permits the constant-return-2 policy; the restricted physical-state-only constant-action class cannot obtain it.",
+      "limit": "The unrestricted and restricted classes are intentionally different and must not be called the same class."
+    },
+    {
+      "id": "CONTROL_GRID",
+      "status": "PASS_SOURCE_ALGEBRA",
+      "claim": "The fixed 16x32 grid per model covers the declared rational outer domain; the coordinate derivative bound of 16 gives the stated 7/4 cell bound. The exact four-policy NDU reference is evaluated after grid traversal and does not select centers.",
+      "limit": "A possibly wide final gap remains a valid finite bound; this is not a near-optimal efficiency claim or a general neural-control planner proof."
+    },
+    {
+      "id": "MIXTURE",
+      "status": "PASS_SCOPE",
+      "claim": "The fixed uniform mixture is a retained diagnostic. General dominance of deterministic policies is supplied by the separate law-convexity proof, not inferred from testing one mixture."
+    },
+    {
+      "id": "CLUSTER_MOMENTS",
+      "status": "PASS_SOURCE_ALGEBRA",
+      "claim": "The (0,1) pair separates mean(Y^2) from mean(Y)^2. Unequal fixed cluster sizes (1,2) distinguish uniform-member and uniform-cluster laws, with the stated weighting and squared-weight sum.",
+      "limit": "No independent-member claim is made inside a cluster."
+    },
+    {
+      "id": "BINOMIAL_CLUSTER_BOUND",
+      "status": "PASS_SOURCE_ALGEBRA",
+      "claim": "For 64 independent clusters with two completely dependent Bernoulli members per cluster, the fixed log/root interval comparisons yield the predeclared two integer tail cutoffs. The two exact tails are planned to be checked using both comb and the integer recurrence.",
+      "limit": "The tails themselves were not numerically executed in this source review. This synthetic counterexample is not a significance statement about Pocket or its market observations."
+    },
+    {
+      "id": "STATISTICAL_QUANTIFIERS",
+      "status": "PASS_SCOPE",
+      "claim": "The statistical guarantee requires independent whole clusters, fixed group weights and a fixed finite policy class, or the stated conditionally independent fresh evaluation. Within-cluster and across-policy dependence is not improperly treated as additional independent samples.",
+      "limit": "Adaptive post-selection outside that predeclared class is not admitted by the bound."
+    }
+  ],
+  "successful_plan_counts": {
+    "cases": 83,
+    "case_partition": {
+      "valid_moment": 19,
+      "expected_moment_rejections": 7,
+      "constant_payoff": 2,
+      "sqrt": 24,
+      "log": 8,
+      "signed_radical": 9,
+      "strict_type": 3,
+      "integer_transport": 6,
+      "cluster_negative": 2,
+      "complete_control_models": 2,
+      "exact_binomial_diagnostic": 1
+    },
+    "records": 1180,
+    "record_partition": {
+      "noncontrol_nonbinomial": 80,
+      "control_centers": 1024,
+      "control_policy_laws": 8,
+      "control_summaries": 2,
+      "binomial_masses": 65,
+      "binomial_summary": 1
+    },
+    "original_top_level_interfaces": {
+      "attempts": 73,
+      "returns": 61,
+      "expected_raises": 12
+    },
+    "explicit_interval_methods": {
+      "attempts": 29,
+      "returns": 28,
+      "expected_raises": 1
+    },
+    "control_centers": 1024,
+    "control_policy_identity_checks": 4096,
+    "Bellman_state_action_values": 4096,
+    "independent_exp_calls": 16,
+    "independent_exp_series_terms": 2048,
+    "comb_calls": 65,
+    "recurrence_checks": 65,
+    "integer_sqrt_counter": "Attempt counter advanced before the call; it is not a successful-return counter.",
+    "accounting_limit": "These are predeclared successful control-flow totals for explicit interfaces and logical work. They do not count every internal big-integer operation or make failure prefixes an upper bound on all work."
+  },
+  "runner_review": {
+    "create_only_output_and_intent": true,
+    "no_automatic_retry": true,
+    "one_process_no_child_lifecycle": true,
+    "source_and_selected_runtime_before_after_hashes": true,
+    "complete_runtime_image_identity_claimed": false,
+    "forbidden_network_process_framework_audit": true,
+    "per_record_fsync": true,
+    "ordinary_failure_prefix_retained_when_possible": true,
+    "hard_exit_may_omit_failure_or_terminal": true,
+    "work_stop_seconds": 55,
+    "success_checks_seconds": 60,
+    "CPython_alarm_exit_trigger_seconds": 65,
+    "actual_external_wall_seconds_required": 90,
+    "CPU_soft_hard_seconds": [
+      45,
+      46
+    ],
+    "AS_bytes": 268435456,
+    "own_affinity_cores": 1,
+    "source_output_limits": "8 MiB per file and ZIP; 32 MiB raw tree; raw+ZIP+outside packing terminal <=48 MiB, including manifests and terminals.",
+    "final_success_limit": "The internal wall values are prefix checks before the final print/exit. Authoritative external exit and provider enforcement are still required; the source alone does not prove a whole-process 60-second hard wall.",
+    "failure_collection": "All original actual_once files/partial RECORDS, stdout/stderr and external terminal must survive collect before owned allocation release; missing records are reported rather than reconstructed.",
+    "resource_clock_limit": "CPU begins at process start and wall at the script budget origin; do not sum them."
+  },
+  "pending_actual_admission": [
+    "Root must establish a currently supported normal Colab PUBLIC_ML plan with the declared 90-second whole-process wall and task ownership. A 60-second-only profile is incompatible with this unchanged source.",
+    "Root must bind the collector's preservation of the raw directory even when ZIP/failure/terminal files are absent.",
+    "The exact source review, SOURCE_FREEZE, FIXED_CASES and new root admission must be staged without modifying these reviewed bytes.",
+    "No success claim is available before a real external terminal, actual records and full source/runtime/accounting readback.",
+    "Original u512 16 inputs, SDK stores, leases and earlier experiments are not part of this execution."
+  ],
+  "conclusion": "PASS for the complete v2 source and finite mathematical design, with actual normal-route admission still separate and false here. No fixture or scientific execution was performed by this reviewer."
+}

@@ -1,5 +1,49 @@
 # 本轮连续研究结果与当前阻塞项（2027-01-01）
 
+## R26：联合 587 项独立重算完成；两个新规划组件通过源审
+
+**新增实际结果：同一保存候选的 587 项原生编辑、范数检查和恢复事务，已通过独立保存字节重算。** 本次没有重跑原生事务。独立解码 1,182,208 个 F32 词、591,104 对完整有效权重；重建 582 个整数范数输出，逐字核对 94,016 B 原生输出；核对 5 次参数操作、正向和逆向各 768 个词、四个新租约释放和六份保存 SQL 数据库的旧行。真实外部 exit 0，日志完整持久，终态确认。CPU 前缀约 0.883 秒，terminal 写入前 wall 约 0.960 秒。[完整源、独审、结果和保管导出器](owner587_saved_audit_v1/README_ZH.md)。
+
+原生参数暂存后运行 582 次范数，再执行逆修改。私有 receiver 的恢复由原保存源码执行校验支持，此独审没有重跑 receiver。这里关闭的是这一保存候选的有限事务；任意 F32 前向域、实际收益和生产采用仍需独立证据。
+
+新独审保全 14 份原件、4,321,666 B，连同保管元数据共 17 个 ZIP 成员，压缩包 1,141,642 B。该审计包、原 13,671,012 B 事务包与 609,847 B NDU 原件包均已在工作区恢复后完成 Library 保管，完整 SHA、CRC 与 Library 版本 xattr 已核；旧失联 receiver 和到期记录保留，没有重启原科学任务。
+
+### 精确二维规划和最终 F32 词
+
+[证明与源码](affine_cell_planner_v1/PROOF_ZH.md) 和 [独立审阅](affine_cell_planner_v1/independent_review/INDEPENDENT_SOURCE_REVIEW.json) 已完成。原保护条件形成
+\[
+c_i+p_i\alpha+q_i\gamma\ge0.
+\]
+每对下界 \(q_i>0\) 和上界 \(q_j<0\) 可以消去 \(\gamma\)，得到
+\[
+(q_ic_j-q_jc_i)+(q_ip_j-q_jp_i)\alpha\ge0.
+\]
+这给出精确有理可行区间，进而求得先最小 \(\alpha\)、再最小 \(\gamma\) 的连续点。不可行时，最多四条原约束的非负组合就足以给出可独立累加检查的矛盾。该次序是预声明的差异衰减规则，不是对金融 NDU 最优性的声明。
+
+物理层实现了不经过 float cast 的 nearest-even F32 半字提案和 48 个载荷相对偏移。连续点可行，舍入后的词仍可能越过保护边界；连续区间非空，也可能没有合法的存储词。证明给出两个精确反例，因此最终必须重新检查原 parent 预算、全部保护行、原两 F64 点积和动作的零分支。
+
+目前仅执行源码解析和数学源审，**数值执行、真实候选、模型前向及物理写入均为 0**。该模块不修改 Stage A 的冻结算法，也没有把暴露过的诊断集当新 holdout。
+
+### NDU 总体矩界和全局控制的有限核验
+
+[83 例固定协议](ndu_moment_control_finite_v2/source/PROTOCOL_ZH.md) 已通过 [完整源审](ndu_moment_control_finite_v2/independent_review/INDEPENDENT_SOURCE_REVIEW.v2.json)。计划保存 1,180 条原记录、1,024 个控制参数网格中心、完整策略收益和精确二项式质量，覆盖矩域极值、区间算术、局部 NDU 重选、遗漏累计收益，以及误把相关配对当独立成员的反例。
+
+源审在执行前修正了两个问题：可捕获期限信号可能进入过期失败收尾；只收最终 ZIP 会遗漏失败前缀。新版本要求实际 provider 独立期限和完整 raw 目录收集。**83 个病例尚未执行**，正常 Colab PUBLIC_ML 90 秒入口与收集器仍在绑定，不能把源码通过记作实验通过。
+
+### 当前实际环境与尚未闭合部分
+
+新的正常 readiness 于 21:20:44 UTC 完成：qiqian 和 tomas 均认证、ready、active runtime 为 0；sunfo active 为 1，须正式显式绑定。非原子 readiness 不保证分配。更早一次只读 H launch_unknown 和缺失远端 job 目录保留 UNKNOWN，新的独立观察没有替代原记录。
+
+Pocket4 v11 于 21:18:58 UTC 的两个 journal 查询均 return 0，实际保留 58 条 execution catchup-invalid 原因码与 8 条 gateway event-readiness-timeout 原因码。execution status 6、tools/supervisor socket 缺失仍在；细分 E5 仍未知，训练成熟行没有重新读取。v11 只修正固定源码已确认的两个日志前缀；v10 空结果与旧失败原样保留。v9/v10 的 85 份原件及 v11 的 29 成员私包均已保管。
+
+Stage A v2 的信号登记窗口已修复并完成最终独审。实际 metadata 任务 exit 0，核对 9 原输入、15 传输输入和全部冻结源；单一固定 qiqian 的正常 plan/execute/inspect/collect 流程已派发，此发布快照的科学结果仍待返回。
+
+仍开放的是：合格新数据和 cohort、真实完整支付的 NDU/Continuation Q 消费者、任意权重 F32 前向域、原 Colab 收尾资源门、新两参数候选及未暴露评价，以及作者未公开的完整 REA 会话/隐藏 checkpoint。历史直接编辑与 Adam 的固定对照及负结果保持原样。**生产采用、真实交易、所有 blocker 闭合与连续 20 小时完成均未宣称。**
+
+## R25 及更早的完整记录
+
+以下保留当时的实际结果和历史状态；当前状态以 R26 与机器可读文件为准。
+
 R25 完成 NDU 条件算术核的真实原生资格，总体矩界和全局 NDU 控制证明通过独立数学复核。Pocket4 新观察定位前向窗口等待、未登记 owner 与实际行情连接故障。两参数 Stage A 在正常 Colab 科学提交前被所有权检查拒绝，尚无数值结果。生产采用和真实交易仍为 0；全部 blocker 与 20 小时持续研究均未宣布完成。
 
 ## R25：实际执行与数学进展

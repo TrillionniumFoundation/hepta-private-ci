@@ -1,0 +1,42 @@
+{
+  "schema": "hepta.ndu-moment-control.normal-route-plan-template.v1",
+  "dispatch_allowed": false,
+  "route": "existing documented hepta-compute normal Colab PUBLIC_ML",
+  "provider_wall_seconds": 90,
+  "requested_cpu_cores": 1,
+  "physical_memory_max_bytes": 536870912,
+  "root_execution_owner": true,
+  "account_or_owned_runtime": "Root resolves through the current normal route",
+  "no_account_rotation": true,
+  "no_ownership_override": true,
+  "no_unknown_replay": true,
+  "worker_argv": [
+    "ACTUAL_NORMAL_ROUTE_PYTHON",
+    "-I",
+    "-B",
+    "source/run_once.py",
+    "ACTUAL_ROOT_ADMISSION_SHA256"
+  ],
+  "expected_outputs": [
+    "actual_once/ (all original files and partial prefixes even when ZIP is absent)",
+    "stdout/stderr and authoritative external terminal",
+    "NDU_MOMENT_CONTROL_EVIDENCE.zip if created",
+    "PACKING_TERMINAL.json if created"
+  ],
+  "external_observation_required": [
+    "actual allocation/ownership and resource contract",
+    "original request and authoritative exit",
+    "stdout/stderr",
+    "normal collect/release of this owned allocation only"
+  ],
+  "note": "Semantic template, not a guessed CLI/tool schema or an actual request.",
+  "raw_output_collection": {
+    "directory": "actual_once",
+    "recursive": true,
+    "required_even_if_zip_absent": true,
+    "preserve_partial_files_verbatim": true,
+    "missing_FAILURE_or_TERMINAL_recorded_not_recreated": true,
+    "collector_actual_binding_pending": true
+  },
+  "profile_compatibility": "The planned external 90s must be supported by the actual normal route; a 60s-only profile is not admitted by this template."
+}

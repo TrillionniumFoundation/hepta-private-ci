@@ -1,0 +1,147 @@
+{
+  "schema": "hepta.affine-cell-planner.independent-source-review.v1",
+  "review_date": "2027-01-01",
+  "reviewer": "pocket_resume",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "source_tree": "32156770688ca7fe751dac272f86eada87c990d6",
+  "review_pass": true,
+  "verdict": "PASS_SOURCE_AND_CONDITIONAL_MATHEMATICS",
+  "scientific_execution_admitted": false,
+  "physical_edit_admitted": false,
+  "production_adoption_admitted": false,
+  "reviewed_files": [
+    {
+      "path": "PROOF_ZH.md",
+      "git_blob": "f5a35d412d30f31c4f0d4283745043a6a4145604",
+      "bytes": 8544,
+      "sha256": "05ff23a848e23deef0be1b2593536e71538433f2daa87d1f8f0abdda5e9814bb"
+    },
+    {
+      "path": "source/exact_affine_planner.py",
+      "git_blob": "5f9f222788922cf8634d35c2d08cb8fcf924fd09",
+      "bytes": 9505,
+      "sha256": "102a7d48531e72ee3f6ad4a7b3f632c5f89bc8faa2a41f5e098e02b1ca33475e"
+    },
+    {
+      "path": "PREPARATION_STATUS.json",
+      "git_blob": "d2849ca39043ed0002b0d9bb22ad137232b41e03",
+      "bytes": 616,
+      "sha256": "6f4db4e1e1e9777a13653778429e918d62964819078bec321b0b95aa074546c3"
+    },
+    {
+      "path": "upstream/two_parameter_contract.py",
+      "git_blob": "b1f4910fb9a700a8e94b9140c340602967405980",
+      "bytes": 7754,
+      "sha256": "0b8d7ed76c9058d05486be83d9ae9fece2192b161bf111c222d79023b0516cf7"
+    }
+  ],
+  "performed_scope": {
+    "full_proof_planner_status_and_upstream_contract_text_read": true,
+    "byte_identity_checks": true,
+    "task_parse_compile_import": 0,
+    "Fraction_projection_search_calls": 0,
+    "private_arrays_labels_scores_read": 0,
+    "model_filter_solver_RNG_training": 0,
+    "H_SDK_native_calls": 0,
+    "Git_refs_changed": 0
+  },
+  "checks": [
+    {
+      "id": "FM_SIGN",
+      "status": "PASS_WITH_STATED_SCOPE",
+      "finding": "For q_l>0,q_u<0, the positive multipliers -q_u and q_l give the exact projected constant q_l*c_u-q_u*c_l and alpha coefficient q_l*p_u-q_u*p_l. Source and proof agree."
+    },
+    {
+      "id": "PROJECTION_COMPLETE",
+      "status": "PASS_WITH_STATED_SCOPE",
+      "finding": "All q=0 rows and all lower/upper gamma pairs are kept. Finite pairwise lower<=upper is equivalent to max lower<=min upper. Fixed alpha-domain rows bound the closed projected interval; the intended positive RMS budget provides a finite upper gamma row. Unsupported absence of an upper row is rejected, not called infeasible."
+    },
+    {
+      "id": "LEXICOGRAPHIC_POINT",
+      "status": "PASS_WITH_STATED_SCOPE",
+      "finding": "The largest alpha lower bound is the minimal feasible alpha; the largest gamma lower bound there is the minimal gamma. Every original row is exactly rechecked. This is a continuous ordering, not NDU optimization or a discrete-word optimum."
+    },
+    {
+      "id": "FARKAS_SIGNS",
+      "status": "PASS_WITH_STATED_SCOPE",
+      "finding": "A negative constant projected row gives support1 or2. Conflicting alpha bounds use -B_upper and B_lower; the final constant is B_lower*(-B_upper)*(upper-lower)<0. At most4 original rows occur, repeated names are positively added."
+    },
+    {
+      "id": "FARKAS_VERIFIER",
+      "status": "PASS_WITH_STATED_SCOPE",
+      "finding": "Strict Fraction positive weights, original row names, support<=4, exact zero alpha/gamma totals and a negative constant are rechecked. This proves infeasibility of these bound rows, not minimal support, unique root cause or authenticated provenance."
+    },
+    {
+      "id": "F32_DECODE",
+      "status": "PASS_WITH_STATED_SCOPE",
+      "finding": "Raw words0..0x7f7fffff are monotone. Subnormal/zero decode mantissa*2^-149; normal decode (2^23+fraction)*2^(exponent-150). Strict int checks reject bool, negative, signed-zero input words and nonfinite encodings."
+    },
+    {
+      "id": "MAX_SENTINEL",
+      "status": "PASS_WITH_STATED_SCOPE",
+      "finding": "MAX+1 is exclusive, never an evaluated midpoint. Because value<=decode(MAX), the first word not below value is<=MAX. Final right decoding cannot cross into a nonfinite sentinel."
+    },
+    {
+      "id": "NEAREST_EVEN",
+      "status": "PASS_WITH_STATED_SCOPE",
+      "finding": "Exact rational adjacent distances and low-bit parity correctly implement nearest-even at zero, the subnormal/normal boundary and normal exponent boundaries. The deliberate finite input-domain restriction rejects values above maximum finite F32 rather than emulating a wider overflow contract."
+    },
+    {
+      "id": "SIGNED_ZERO",
+      "status": "PASS_WITH_STATED_SCOPE",
+      "finding": "The proposal uses +0 for half-word0 and XOR for negative template entries. Recovering the original bytes at identity parameters still requires the proof's extra original four-word bit-template check; the upstream helper's decoded centered equality alone does not prove signed-zero identity."
+    },
+    {
+      "id": "OFFSETS",
+      "status": "PASS_WITH_STATED_SCOPE",
+      "finding": "The48 payload-relative4-byte offsets are row0 columns24..47 (96..188) and row1 columns24..47 (288..380). The old24 byte segments0..95 and192..287 are untouched. This assumes a bound C-order little-endian2x48 F32 payload; no container writes occur."
+    },
+    {
+      "id": "ROUNDING_PLANE",
+      "status": "PASS_WITH_STATED_SCOPE",
+      "finding": "alpha0 reuses one word across12 coefficients. Otherwise12 nearest-even searches produce exact coefficient errors. The realized vector is explicitly not assumed to remain in the two-dimensional affine plane."
+    },
+    {
+      "id": "PARENT_BUDGET",
+      "status": "PASS_WITH_STATED_SCOPE",
+      "finding": "The upstream helper fixes current old24 and the original zero-q parent. For nonnegative effective a_h, the cost is C_old+sum(RMS_even+RMS_odd)*a_h<=4; no parent reset is introduced."
+    },
+    {
+      "id": "PROTECTION_AND_ERROR",
+      "status": "PASS_WITH_STATED_SCOPE",
+      "finding": "The protected expression matches original Gamma99 and underflow: s*b-Gamma99*A_old-tau-mu+sum(s*d-Gamma99*m)*a. Its rounding difference is exactly sum k_h*e_h. Absolute-sum slack and positive-cost slack are sufficient. Positive q and nonnegative a are necessary for this affine magnitude form."
+    },
+    {
+      "id": "COUNTEREXAMPLES",
+      "status": "PASS_WITH_STATED_SCOPE",
+      "finding": "The two exact rational examples correctly separate continuous feasibility, nearest-even feasibility and existence of a stored gamma on one alpha slice. They do not exclude other alpha values. No example was executed."
+    },
+    {
+      "id": "RESOURCE_SCOPE",
+      "status": "PASS_WITH_STATED_SCOPE",
+      "finding": "Rows are capped at370 and strictly typed, but rational bit sizes and CPU/wall/memory are not bounded by this library. The proof explicitly leaves a later bounded execution contract. This review cannot admit arbitrary huge rational inputs."
+    }
+  ],
+  "counts_scope": {
+    "all_counts_are_source_plan_not_execution": true,
+    "projected_rows": "n_zero+n_plus*n_minus",
+    "loose_row_bound": "floor(370^2/4)+370 is valid and conservative",
+    "binary_search_comparisons_per_search": "at most31; range has fewer than2^31 words",
+    "comparison_counter_excludes": "initial MAX range decode and final adjacent/selected decodes",
+    "nearest_even_calls": "1 for alpha0; otherwise12",
+    "physical_offsets": 48,
+    "actual_changed_words": "UNKNOWN until compared to original bytes",
+    "actual_planner_executions": 0
+  },
+  "remaining_gates": [
+    "Bind original parent/current payload, RMS, full354 protection rows and source roles; verify original anchor. Input/provenance failures remain separate from exact infeasibility.",
+    "Freeze rational bit-size bounds, CPU/wall/memory/output caps and a unique owner before executing.",
+    "Verify actual payload shape/dtype/order/endianness and original signed-zero four-word template; offsets are not whole-container offsets.",
+    "Recheck rounded final words against original parent budget and every protected row. Continuous feasibility does not imply physical feasibility.",
+    "Preserve original qualified two-F64-dot consumer and action/tie rule. Zero non-strict margin alone does not preserve every zero-branch action.",
+    "Perform byte CAS, exact before/staged/restored container and transaction-state checks in a separately bound implementation; this library only proposes words.",
+    "Use an independently frozen unexposed evaluation for new quality claims. Training margins, native norm or feasibility cannot replace complete payoff/NDU evidence.",
+    "Keep original StageA alpha-zero protocol, inputs, budgets and all prior outcomes unchanged."
+  ],
+  "conclusion": "No mathematical or code-level blocker found within this source-only exact-rational/word-proposal scope. Actual data, runtime, physical consumer, transactions and quality remain unadmitted."
+}

@@ -1,15 +1,20 @@
 # Hepta Weight-Space Programming 连续研究
 
-更新：2027-01-01 15:40 America/New_York（20:40 UTC）。本目录保留实际 checkpoint、证明、源码、固定实验、失败与当前范围。
+更新：2027-01-01 16:33 America/New_York（21:33 UTC）。本目录保留实际 checkpoint、证明、源码、固定实验、失败与当前范围。
 
 **已完成：**32 独立新种子对、五方法完整后验诊断及独立保存件核验；完整 591,104 对权重的 582 项 HIA native 精确范数运行及私包保全；SCAN 暴露×顺序消融；正常 Colab 上 Dec9 当前源码比较及全部保存结果独审；受保护子空间与母锚预算的价值编辑理论；最新 v3 文献及有限目标字组件核验；85 项目标字离线资格与 Q32 3,444 条记录的实际运行、独审和完整保全；实际 48 维五设计消融与独审；正常 Colab WSP 编译器有限复现、最小修补与独审。**仍开放：**真实 Pocket 新 cohort、完整金融价值消费者、全 A 实际浮点前向域、修复后的完整 Colab 收尾流程、精确作者 REA 会话复现。生产采用与真实交易为 0。
 
-新增 R25：NDU 条件算术核实际 18 VM / 18 native 通过；总体矩界与全局控制证明通过数学复核。Stage A 正常 Colab 在科学提交前拒绝非本任务环境，原失败保留。Pocket4 新观察定位窗口、owner 未登记与行情连接故障。587/NDU 新包保存在 ROG；本地离线使 Library 交付待完成。
+历史 R25：NDU 条件算术核实际 18 VM / 18 native 通过；总体矩界与全局控制证明通过数学复核。Stage A 正常 Colab 在科学提交前拒绝非本任务环境，原失败保留。Pocket4 新观察定位窗口、owner 未登记与行情连接故障。587/NDU 新包保存在 ROG；本地离线使 Library 交付待完成。
+
+新增 R26：联合 587 项原结果的独立保存字节重算通过；原 587/NDU 及新独审三个完整原包均已入 Library。Pocket4 v11 已读到执行校验失败与事件就绪超时，具体执行分支继续定位。二维有理投影及 F32 词提案、83 个固定 NDU 数学病例的源码均通过独立审查，后两者尚未执行。
 
 ## 当前入口
 
 | 内容 | 入口 |
 |---|---|
+| 联合 587 独立保存字节重算 | [完整源与实际结果](owner587_saved_audit_v1/README_ZH.md) |
+| 二维精确参数与 F32 词规划 | [证明](affine_cell_planner_v1/PROOF_ZH.md)；[独审](affine_cell_planner_v1/independent_review) |
+| 83 例 NDU 固定核验的已审源 | [协议](ndu_moment_control_finite_v2/source/PROTOCOL_ZH.md)；[独审](ndu_moment_control_finite_v2/independent_review) |
 | NDU u512 实际原生结果 | [ndu_u512_v1/actual](ndu_u512_v1/actual/README_ZH.md) |
 | 全局 NDU 与 Continuation Q | [证明](ndu_global_control_dual_v1/THEOREM_ZH.md) |
 | 总体矩域与 cluster 界 | [ndu_cluster_moment_bounds_v1](ndu_cluster_moment_bounds_v1) |

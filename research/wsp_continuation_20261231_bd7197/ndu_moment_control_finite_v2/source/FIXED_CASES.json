@@ -1,0 +1,786 @@
+{
+  "schema": "hepta.ndu-moment-control.fixed-cases.v1",
+  "values_are_predeclared_symbolic_rationals": true,
+  "numerical_execution": false,
+  "moment_cases": [
+    {
+      "id": "M00_beta_zero",
+      "input": [
+        "-2",
+        "3",
+        "0",
+        "1",
+        "0",
+        "1",
+        "0",
+        "1"
+      ],
+      "lower": [
+        "-2",
+        "0",
+        "0"
+      ],
+      "upper": [
+        "3",
+        "0",
+        "0"
+      ],
+      "lower_branch": "BERNOULLI_LEFT_ENDPOINT",
+      "upper_branch": "RATIONAL_MAXIMUM_MEAN"
+    },
+    {
+      "id": "M01_beta_below",
+      "input": [
+        "0",
+        "1",
+        "1",
+        "1",
+        "0",
+        "1",
+        "0",
+        "1"
+      ],
+      "lower": [
+        "0",
+        "0",
+        "0"
+      ],
+      "upper": [
+        "1",
+        "0",
+        "0"
+      ],
+      "lower_branch": "BERNOULLI_LEFT_ENDPOINT",
+      "upper_branch": "RATIONAL_MAXIMUM_MEAN"
+    },
+    {
+      "id": "M02_beta_threshold",
+      "input": [
+        "0",
+        "1",
+        "2",
+        "1",
+        "0",
+        "1",
+        "0",
+        "1"
+      ],
+      "lower": [
+        "0",
+        "0",
+        "0"
+      ],
+      "upper": [
+        "1",
+        "0",
+        "0"
+      ],
+      "lower_branch": "BERNOULLI_LEFT_ENDPOINT",
+      "upper_branch": "RATIONAL_MAXIMUM_MEAN"
+    },
+    {
+      "id": "M03_interior",
+      "input": [
+        "0",
+        "1",
+        "4",
+        "1",
+        "0",
+        "1",
+        "0",
+        "1"
+      ],
+      "lower": [
+        "9/2",
+        "-1/2",
+        "85"
+      ],
+      "upper": [
+        "1",
+        "0",
+        "0"
+      ],
+      "lower_branch": "BERNOULLI_INTERIOR_STATIONARY_POINT",
+      "upper_branch": "RATIONAL_MAXIMUM_MEAN"
+    },
+    {
+      "id": "M04_left",
+      "input": [
+        "0",
+        "1",
+        "4",
+        "1",
+        "1/2",
+        "3/4",
+        "0",
+        "1"
+      ],
+      "lower": [
+        "9/2",
+        "-2",
+        "5"
+      ],
+      "upper": [
+        "3/4",
+        "0",
+        "0"
+      ],
+      "lower_branch": "BERNOULLI_LEFT_ENDPOINT",
+      "upper_branch": "RATIONAL_MAXIMUM_MEAN"
+    },
+    {
+      "id": "M05_right",
+      "input": [
+        "0",
+        "1",
+        "4",
+        "1",
+        "0",
+        "1/8",
+        "0",
+        "1"
+      ],
+      "lower": [
+        "33/8",
+        "-1/2",
+        "71"
+      ],
+      "upper": [
+        "1/8",
+        "0",
+        "0"
+      ],
+      "lower_branch": "BERNOULLI_RIGHT_ENDPOINT_OR_D_KINK",
+      "upper_branch": "RATIONAL_MAXIMUM_MEAN"
+    },
+    {
+      "id": "M06_D_kink",
+      "input": [
+        "0",
+        "1",
+        "4",
+        "1",
+        "0",
+        "1",
+        "0",
+        "1/8"
+      ],
+      "lower": [
+        "33/8",
+        "-1/2",
+        "71"
+      ],
+      "upper": [
+        "0",
+        "1",
+        "1/8"
+      ],
+      "lower_branch": "BERNOULLI_RIGHT_ENDPOINT_OR_D_KINK",
+      "upper_branch": "SQRT_D_DETERMINISTIC_LAW"
+    },
+    {
+      "id": "M07_A_equals_D",
+      "input": [
+        "0",
+        "1",
+        "4",
+        "1",
+        "1/2",
+        "3/4",
+        "0",
+        "1/2"
+      ],
+      "lower": [
+        "9/2",
+        "-2",
+        "5"
+      ],
+      "upper": [
+        "0",
+        "1",
+        "1/2"
+      ],
+      "lower_branch": "INCREASING_CONSTANT_SECOND_MOMENT_LEFT_ENDPOINT",
+      "upper_branch": "SQRT_D_DETERMINISTIC_LAW"
+    },
+    {
+      "id": "M08_A_above_D",
+      "input": [
+        "0",
+        "1",
+        "4",
+        "1",
+        "3/5",
+        "2/3",
+        "0",
+        "1/2"
+      ],
+      "lower": [
+        "23/5",
+        "-4",
+        "57/50"
+      ],
+      "upper": [
+        "2/3",
+        "0",
+        "0"
+      ],
+      "lower_branch": "INCREASING_CONSTANT_SECOND_MOMENT_LEFT_ENDPOINT",
+      "upper_branch": "RATIONAL_MAXIMUM_MEAN"
+    },
+    {
+      "id": "M09_second_moment_floor",
+      "input": [
+        "0",
+        "1",
+        "1",
+        "1",
+        "0",
+        "1/2",
+        "2/5",
+        "1"
+      ],
+      "lower": [
+        "7/5",
+        "-1/5",
+        "31"
+      ],
+      "upper": [
+        "3/2",
+        "-1",
+        "23/20"
+      ],
+      "lower_branch": "BERNOULLI_LEFT_ENDPOINT",
+      "upper_branch": "RATIONAL_MAXIMUM_MEAN"
+    },
+    {
+      "id": "M10_singleton",
+      "input": [
+        "0",
+        "1",
+        "4",
+        "1",
+        "1/2",
+        "1/2",
+        "1/4",
+        "1/4"
+      ],
+      "lower": [
+        "1/2",
+        "0",
+        "0"
+      ],
+      "upper": [
+        "1/2",
+        "0",
+        "0"
+      ],
+      "lower_branch": "INCREASING_CONSTANT_SECOND_MOMENT_LEFT_ENDPOINT",
+      "upper_branch": "RATIONAL_MAXIMUM_MEAN"
+    },
+    {
+      "id": "M11_D_zero",
+      "input": [
+        "0",
+        "1",
+        "4",
+        "1",
+        "0",
+        "1",
+        "0",
+        "0"
+      ],
+      "lower": [
+        "0",
+        "0",
+        "0"
+      ],
+      "upper": [
+        "0",
+        "0",
+        "0"
+      ],
+      "lower_branch": "INCREASING_CONSTANT_SECOND_MOMENT_LEFT_ENDPOINT",
+      "upper_branch": "SQRT_D_DETERMINISTIC_LAW"
+    },
+    {
+      "id": "M12_clipped",
+      "input": [
+        "0",
+        "1",
+        "1",
+        "1",
+        "-1",
+        "2",
+        "-1",
+        "2"
+      ],
+      "lower": [
+        "0",
+        "0",
+        "0"
+      ],
+      "upper": [
+        "1",
+        "0",
+        "0"
+      ],
+      "lower_branch": "BERNOULLI_LEFT_ENDPOINT",
+      "upper_branch": "RATIONAL_MAXIMUM_MEAN"
+    },
+    {
+      "id": "M13_left_stationary_equality",
+      "input": [
+        "0",
+        "1",
+        "6",
+        "3/20",
+        "1/4",
+        "3/4",
+        "0",
+        "1"
+      ],
+      "lower": [
+        "-1/5",
+        "0",
+        "0"
+      ],
+      "upper": [
+        "3/4",
+        "0",
+        "0"
+      ],
+      "lower_branch": "BERNOULLI_LEFT_ENDPOINT",
+      "upper_branch": "RATIONAL_MAXIMUM_MEAN"
+    },
+    {
+      "id": "M14_right_stationary_equality",
+      "input": [
+        "0",
+        "1",
+        "6",
+        "3/20",
+        "0",
+        "1/4",
+        "0",
+        "1"
+      ],
+      "lower": [
+        "-1/5",
+        "0",
+        "0"
+      ],
+      "upper": [
+        "1/4",
+        "0",
+        "0"
+      ],
+      "lower_branch": "BERNOULLI_RIGHT_ENDPOINT_OR_D_KINK",
+      "upper_branch": "RATIONAL_MAXIMUM_MEAN"
+    },
+    {
+      "id": "M15_rational_stationary",
+      "input": [
+        "0",
+        "1",
+        "6",
+        "3/20",
+        "0",
+        "1",
+        "0",
+        "1"
+      ],
+      "lower": [
+        "-1/5",
+        "0",
+        "0"
+      ],
+      "upper": [
+        "1",
+        "0",
+        "0"
+      ],
+      "lower_branch": "BERNOULLI_INTERIOR_STATIONARY_POINT",
+      "upper_branch": "RATIONAL_MAXIMUM_MEAN"
+    },
+    {
+      "id": "M16_upper_branch_equality",
+      "input": [
+        "0",
+        "1",
+        "1",
+        "1",
+        "0",
+        "1/2",
+        "0",
+        "1/4"
+      ],
+      "lower": [
+        "0",
+        "0",
+        "0"
+      ],
+      "upper": [
+        "1/2",
+        "0",
+        "0"
+      ],
+      "lower_branch": "BERNOULLI_LEFT_ENDPOINT",
+      "upper_branch": "RATIONAL_MAXIMUM_MEAN"
+    },
+    {
+      "id": "M17_negative_range",
+      "input": [
+        "-3",
+        "-1",
+        "2",
+        "4",
+        "0",
+        "1",
+        "0",
+        "1"
+      ],
+      "lower": [
+        "6",
+        "-1",
+        "85"
+      ],
+      "upper": [
+        "-1",
+        "0",
+        "0"
+      ],
+      "lower_branch": "BERNOULLI_INTERIOR_STATIONARY_POINT",
+      "upper_branch": "RATIONAL_MAXIMUM_MEAN"
+    },
+    {
+      "id": "M18_D_one_forced",
+      "input": [
+        "0",
+        "1",
+        "4",
+        "1",
+        "0",
+        "1",
+        "1",
+        "1"
+      ],
+      "lower": [
+        "1",
+        "0",
+        "0"
+      ],
+      "upper": [
+        "1",
+        "0",
+        "0"
+      ],
+      "lower_branch": "INCREASING_CONSTANT_SECOND_MOMENT_LEFT_ENDPOINT",
+      "upper_branch": "RATIONAL_MAXIMUM_MEAN"
+    }
+  ],
+  "reject_cases": [
+    {
+      "id": "E00_rectangle",
+      "input": [
+        "0",
+        "1",
+        "1",
+        "1",
+        "1",
+        "0",
+        "0",
+        "1"
+      ],
+      "error": "EMPTY_CLIPPED_RECTANGLE"
+    },
+    {
+      "id": "E01_second_box",
+      "input": [
+        "0",
+        "1",
+        "1",
+        "1",
+        "0",
+        "1",
+        "3/4",
+        "1/2"
+      ],
+      "error": "EMPTY_CLIPPED_RECTANGLE"
+    },
+    {
+      "id": "E02_square",
+      "input": [
+        "0",
+        "1",
+        "1",
+        "1",
+        "3/4",
+        "1",
+        "0",
+        "1/2"
+      ],
+      "error": "MOMENT_SUPPORT_CONSTRAINTS_EMPTY"
+    },
+    {
+      "id": "E03_floor_above_mean",
+      "input": [
+        "0",
+        "1",
+        "1",
+        "1",
+        "0",
+        "1/4",
+        "1/2",
+        "1"
+      ],
+      "error": "MOMENT_SUPPORT_CONSTRAINTS_EMPTY"
+    },
+    {
+      "id": "E04_delta_zero",
+      "input": [
+        "0",
+        "1",
+        "1",
+        "0",
+        "0",
+        "1",
+        "0",
+        "1"
+      ],
+      "error": "POSITIVE_RANGE_NDU_DOMAIN"
+    },
+    {
+      "id": "E05_negative_beta",
+      "input": [
+        "0",
+        "1",
+        "-1",
+        "1",
+        "0",
+        "1",
+        "0",
+        "1"
+      ],
+      "error": "POSITIVE_RANGE_NDU_DOMAIN"
+    },
+    {
+      "id": "E06_zero_range",
+      "input": [
+        "0",
+        "0",
+        "1",
+        "1",
+        "0",
+        "1",
+        "0",
+        "1"
+      ],
+      "error": "POSITIVE_RANGE_NDU_DOMAIN"
+    }
+  ],
+  "constant_cases": [
+    {
+      "id": "C00",
+      "input": [
+        "-7",
+        "-7",
+        "0",
+        "1"
+      ],
+      "value": "-7"
+    },
+    {
+      "id": "C01",
+      "input": [
+        "-7",
+        "-7",
+        "4",
+        "2"
+      ],
+      "value": "-7"
+    }
+  ],
+  "sqrt_cases": {
+    "values": [
+      "0",
+      "1",
+      "2",
+      "1/4",
+      "2/3",
+      "17/16"
+    ],
+    "precision_bits": [
+      0,
+      8,
+      32,
+      64
+    ]
+  },
+  "log_cases": {
+    "values": [
+      "1",
+      "2",
+      "3/2",
+      "4000"
+    ],
+    "series_terms": [
+      4,
+      16
+    ],
+    "independent_exp_series_degree": 128
+  },
+  "radical_cases": {
+    "values": [
+      [
+        "1",
+        "2",
+        "2"
+      ],
+      [
+        "1",
+        "-2",
+        "2"
+      ],
+      [
+        "-7",
+        "0",
+        "0"
+      ]
+    ],
+    "precision_bits": [
+      0,
+      8,
+      64
+    ]
+  },
+  "control": {
+    "beta": "4",
+    "Delta": "1",
+    "L": "0",
+    "U": "4",
+    "policies": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "models": [
+      {
+        "id": "CONDITIONAL_REOPTIMIZATION",
+        "outcome_table": [
+          [
+            "0",
+            "1"
+          ],
+          [
+            "0",
+            "4"
+          ]
+        ],
+        "expected_best_policy": [
+          1,
+          0
+        ],
+        "expected_best_value": [
+          "9/2",
+          "-2",
+          "5"
+        ],
+        "wrong_policy": [
+          1,
+          1
+        ]
+      },
+      {
+        "id": "CUMULATIVE_RETURN",
+        "outcome_table": [
+          [
+            "0",
+            "2"
+          ],
+          [
+            "2",
+            "4"
+          ]
+        ],
+        "expected_best_policy": [
+          1,
+          0
+        ],
+        "expected_best_value": [
+          "2",
+          "0",
+          "0"
+        ],
+        "wrong_policy": [
+          1,
+          1
+        ],
+        "restricted_policy_indices": [
+          0,
+          3
+        ]
+      }
+    ],
+    "lambda_range": [
+      "1/2",
+      "2"
+    ],
+    "b_range": [
+      "0",
+      "4"
+    ],
+    "grid_shape": [
+      16,
+      32
+    ],
+    "coordinate_Lipschitz": [
+      "16",
+      "16"
+    ],
+    "root_precision_bits": 64,
+    "uniform_policy_mixture": true
+  },
+  "cluster": {
+    "antithetic_pair": [
+      "0",
+      "1"
+    ],
+    "unequal_clusters": [
+      [
+        "0"
+      ],
+      [
+        "1",
+        "1"
+      ]
+    ],
+    "exact_binomial": {
+      "n_independent_clusters": 64,
+      "members_each": 2,
+      "identical_within_pair": true,
+      "member_marginal_success_probability": "1/2",
+      "K": 1,
+      "delta": "1/1000",
+      "correct_cutoff_absolute_success_count": 17,
+      "wrong_2n_cutoff_absolute_success_count": 12,
+      "series_terms": 16,
+      "precision_bits": 64,
+      "all_65_binomial_masses_retained": true
+    }
+  },
+  "source_only": true
+}
