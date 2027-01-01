@@ -1,0 +1,31 @@
+{
+  "schema": "ndu.realtime-buffer.root-source-admission.v1",
+  "status": "SOURCE_REVIEW_PASS_RUST_UNRUN",
+  "applicable_parent": "ac529509038f974c558436384f17e9c2ec80e237",
+  "original_patch_base": "2fd2ced96fead51c789628a6adb7706126c5c817",
+  "packet": {
+    "bytes": 2129631,
+    "sha256": "99c457334930e3c247146148d50ae00b7a68f8b232b9ebbee5d64d65d66bc9e3",
+    "git_blob": "a251c21de666bf62636515024b80be160645423f"
+  },
+  "all_members_verified": 40,
+  "exact_current_parent_files_verified": 3,
+  "new_files": 3,
+  "changed_lines": 384,
+  "full_patch_and_all_seven_new_fixture_sources_read": true,
+  "original_capacity_values_preserved": true,
+  "response_buffer_algorithm_unchanged": true,
+  "pending_message_limit": 1600,
+  "pending_payload_limit_bytes": 67108864,
+  "separate_terminal_error_slots": 1,
+  "cloneable_event_handles_preserved": true,
+  "normal_error_fifo_preserved": true,
+  "scope": "Logical pending count and queued payload; not RSS, predecode memory or hard real-time delivery.",
+  "concurrency_limit": "An already in-flight next_event may overlap terminal publication; no absolute ordering across all concurrent calls.",
+  "normal_gate": "All TEST gates before FIX then FMT; no tests after FIX/FMT.",
+  "rust_tests_executed": 0,
+  "rust_parser_or_compiler_runs": 0,
+  "physical_incident_reproduction": false,
+  "canonical_audit_new_credit": 0,
+  "library_file_id": "libfile_fde3_f-fff2c695676c8191b341b442c4653e36_8da960a3c0b48191a74898256d846263"
+}

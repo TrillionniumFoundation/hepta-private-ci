@@ -56,6 +56,13 @@ use tungstenite::protocol::WebSocketConfig;
 use tungstenite::protocol::frame::coding::CloseCode;
 use url::Url;
 
+#[path = "receive_buffer.rs"]
+mod receive_buffer;
+
+#[cfg(test)]
+#[path = "receive_buffer_tests.rs"]
+mod receive_buffer_tests;
+
 const REALTIME_WIRE_LOG_TARGET: &str = "codex_api::realtime_websocket::wire";
 const OPENAI_REALTIME_API_BASE_URL: &str = "https://api.openai.com/v1";
 const MAX_ACTIVE_TRANSCRIPT_BYTES: usize = 8 * 1024;
@@ -79,14 +86,15 @@ enum WsCommand {
 impl WsStream {
     fn new(
         inner: WebSocketStream<MaybeTlsStream<TcpStream>>,
-    ) -> (Self, async_channel::Receiver<Result<Message, WsError>>) {
+    ) -> (Self, receive_buffer::ReceiveQueue) {
         let (tx_command, mut rx_command) = mpsc::channel::<WsCommand>(32);
-        let (tx_message, rx_message) = async_channel::unbounded::<Result<Message, WsError>>();
+        let (mut tx_message, rx_message) = receive_buffer::channel();
 
         let pump_task = tokio::spawn(async move {
             let mut inner = inner;
             loop {
                 tokio::select! {
+                    _ = tx_message.messages.closed() => break,
                     command = rx_command.recv() => {
                         let Some(command) = command else {
                             break;
@@ -124,7 +132,7 @@ impl WsStream {
                                 trace!(payload_len = payload.len(), "realtime websocket received ping");
                                 if let Err(err) = inner.send(Message::Pong(payload)).await {
                                     error!("realtime websocket failed to send pong: {err}");
-                                    let _ = tx_message.send(Err(err)).await;
+                                    let _ = tx_message.send(Err(err));
                                     break;
                                 }
                             }
@@ -152,7 +160,7 @@ impl WsStream {
                                     }
                                     Message::Ping(_) | Message::Pong(_) => {}
                                 }
-                                if tx_message.send(Ok(message)).await.is_err() {
+                                if !tx_message.send(Ok(message)) {
                                     break;
                                 }
                                 if is_close {
@@ -161,7 +169,7 @@ impl WsStream {
                             }
                             Err(err) => {
                                 error!("realtime websocket receive failed: {err}");
-                                let _ = tx_message.send(Err(err)).await;
+                                let _ = tx_message.send(Err(err));
                                 break;
                             }
                         }
@@ -223,7 +231,7 @@ pub struct RealtimeWebsocketWriter {
 
 #[derive(Clone)]
 pub struct RealtimeWebsocketEvents {
-    rx_message: async_channel::Receiver<Result<Message, WsError>>,
+    rx_message: receive_buffer::ReceiveQueue,
     pending_events: Arc<Mutex<VecDeque<RealtimeEvent>>>,
     transcript_state: RealtimeTranscriptState,
     event_parser: RealtimeEventParser,
@@ -283,7 +291,7 @@ impl RealtimeWebsocketConnection {
 
     fn new(
         stream: WsStream,
-        rx_message: async_channel::Receiver<Result<Message, WsError>>,
+        rx_message: receive_buffer::ReceiveQueue,
         event_parser: RealtimeEventParser,
         transcript_state: RealtimeTranscriptState,
     ) -> Self {
@@ -524,6 +532,9 @@ impl RealtimeWebsocketEvents {
                 }
                 Err(_) => {
                     self.is_closed.store(true, Ordering::SeqCst);
+                    if *self.rx_message.failure.borrow() {
+                        return Ok(None);
+                    }
                     if self.event_parser == RealtimeEventParser::FramelessBidi {
                         error!("realtime websocket event stream ended unexpectedly");
                         return Err(ApiError::Stream(
@@ -1316,7 +1327,7 @@ mod tests {
 
     #[tokio::test]
     async fn takes_only_transcript_after_last_handoff_once() {
-        let (_tx_message, rx_message) = async_channel::unbounded();
+        let (_tx_message, rx_message) = receive_buffer::channel();
         let events = RealtimeWebsocketEvents {
             rx_message,
             pending_events: Arc::new(Mutex::new(VecDeque::new())),
@@ -1368,7 +1379,7 @@ mod tests {
     #[tokio::test]
     async fn transcript_state_survives_reconnect_and_reconciles_done() {
         let transcript_state = RealtimeTranscriptState::default();
-        let (_first_tx, first_rx) = async_channel::unbounded();
+        let (_first_tx, first_rx) = receive_buffer::channel();
         let first_events = RealtimeWebsocketEvents {
             rx_message: first_rx,
             pending_events: Arc::new(Mutex::new(VecDeque::new())),
@@ -1381,7 +1392,7 @@ mod tests {
         });
         first_events.update_active_transcript(&mut partial).await;
 
-        let (_second_tx, second_rx) = async_channel::unbounded();
+        let (_second_tx, second_rx) = receive_buffer::channel();
         let second_events = RealtimeWebsocketEvents {
             rx_message: second_rx,
             pending_events: Arc::new(Mutex::new(VecDeque::new())),
@@ -1406,7 +1417,7 @@ mod tests {
 
     #[tokio::test]
     async fn active_transcript_retains_a_bounded_suffix() {
-        let (_tx_message, rx_message) = async_channel::unbounded();
+        let (_tx_message, rx_message) = receive_buffer::channel();
         let events = RealtimeWebsocketEvents {
             rx_message,
             pending_events: Arc::new(Mutex::new(VecDeque::new())),
@@ -1448,7 +1459,7 @@ mod tests {
         event_parser: RealtimeEventParser,
         termination: TestRealtimeTermination,
     ) -> bool {
-        let (tx_message, rx_message) = async_channel::unbounded();
+        let (mut tx_message, rx_message) = receive_buffer::channel();
         let events = RealtimeWebsocketEvents {
             rx_message,
             pending_events: Arc::new(Mutex::new(VecDeque::new())),
@@ -1462,10 +1473,7 @@ mod tests {
                     code,
                     reason: "session ended".into(),
                 });
-                tx_message
-                    .send(Ok(Message::Close(frame)))
-                    .await
-                    .expect("send close frame");
+                assert!(tx_message.send(Ok(Message::Close(frame))));
             }
             TestRealtimeTermination::EventChannelEnd => drop(tx_message),
         }

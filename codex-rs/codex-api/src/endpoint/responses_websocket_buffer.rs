@@ -8,9 +8,9 @@ use tokio::sync::watch;
 use tokio_tungstenite::tungstenite::Error as WsError;
 use tokio_tungstenite::tungstenite::Message;
 
-pub(super) const MESSAGE_LIMIT: usize = 1600;
-pub(super) const PAYLOAD_LIMIT: u32 = 64 * 1024 * 1024;
-pub(super) const OVERFLOW: &str = "websocket receive buffer capacity exceeded";
+pub(super) use crate::endpoint::websocket_receive_limits::MESSAGE_LIMIT;
+pub(super) use crate::endpoint::websocket_receive_limits::OVERFLOW;
+pub(super) use crate::endpoint::websocket_receive_limits::PAYLOAD_LIMIT;
 
 pub(super) struct BufferedMessage {
     pub(super) message: Result<Message, WsError>,

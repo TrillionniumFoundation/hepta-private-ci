@@ -8,6 +8,7 @@ pub(crate) mod responses;
 pub(crate) mod responses_websocket;
 pub(crate) mod search;
 mod session;
+mod websocket_receive_limits;
 
 pub use compact::CompactClient;
 pub use images::ImagesClient;
