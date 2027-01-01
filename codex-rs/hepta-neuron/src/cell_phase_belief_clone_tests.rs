@@ -66,7 +66,10 @@ fn retained(fixture: &Fixture) -> (Vec<u8>, Vec<u8>) {
 
 // Read complete bytes through the current exclusive owner without reopening.
 fn retained_owner(owner: &mut Journal) -> (Vec<u8>, Vec<u8>) {
-    (journal_bytes(owner), checked(owner.witness.snapshot_bytes()))
+    (
+        journal_bytes(owner),
+        checked(owner.witness.snapshot_bytes()),
+    )
 }
 
 fn child_request(
@@ -316,7 +319,10 @@ fn phase_clone_rejects_incompatible_children_and_retained_source_without_mutatio
                 .is_err()
         );
         assert_eq!(
-            (retained_owner(&mut parent), checked(parent.snapshot(&source.scope))),
+            (
+                retained_owner(&mut parent),
+                checked(parent.snapshot(&source.scope))
+            ),
             (before.clone(), snapshot.clone())
         );
     }
@@ -427,7 +433,10 @@ fn phase_clone_requires_current_committed_source_and_refuses_pending_parent() {
                 .is_err()
         );
         assert_eq!(
-            (retained_owner(&mut parent), checked(parent.snapshot(&scope("run1")))),
+            (
+                retained_owner(&mut parent),
+                checked(parent.snapshot(&scope("run1")))
+            ),
             (before.clone(), snapshot.clone())
         );
     }
