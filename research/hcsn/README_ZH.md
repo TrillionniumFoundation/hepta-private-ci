@@ -8,6 +8,8 @@
 
 并发主干已保留连续先验T64长结构流Colab结果、Core v9计数核实际构建、57源Rust组合门真实失败，以及四相位belief同一6000条任务的Python/HIA两条实际路径。旧arbitrary-prior v3仍为RECONCILIATION_REQUIRED/unknown，新任务成功不覆盖旧请求。精确读取时的main和blob见[读取回执](CONSOLIDATION_READ_RECEIPTS_20270101.json)。
 
+新的[有界多通道整数赔率构造](../../tools/hcsn/multi_observation_integer_odds_20270101/EXECUTION_RESULT_ZH.md)已在Colab通过18任务、21,673独立精确系统、750检查及三个冷进程恢复；源码与H/M自动构造有独立身份。[公开跨仓新快照](cross_repo_public_snapshot_20270101/README_ZH.md)完整覆盖14个默认分支树，语义阅读另计。
+
 ## 2027-01-01 补充：直接赋权的相位 belief 与干细胞组合架构
 
 [新审计与实验入口](20270101_phase_type_stem/README_ZH.md)将共享多尺度 HCSN、非衰减事实／程序、完整 belief 与带类型角色组合为干细胞研发路线。固定 `7ef551bb` 的结构清点为 199 个 HCSN 模块、4,209 个文件；这与下文旧基线的清点分别保留。
@@ -32,6 +34,7 @@
 | [确定时刻完整状态R19](../../tools/hcsn/stateful_linear_operator_20261231_r19/TRANSIENT_REFERENCE_ZH.md) | v4本地726项、独审20项；v3/v4 Colab分别724/726项及释放；严格全域误差仍开放 |
 | [确定年龄/phase误差](../../tools/hcsn/stateful_linear_operator_20261231_r19/refractory_phase_reference/README_ZH.md) | 明确读出域弱界、540查询及释放反例；随机等待不等于确定h |
 | [固定多观测H/M](../hcsn_multi_observation_parameter_field_20261231/fixed_profile_reference/README.md) | 原源码3头27行117Q、729独立dense参考；候选策略求解0 |
+| [通用整数赔率多通道](../../tools/hcsn/multi_observation_integer_odds_20270101/README_ZH.md) | 自动包络/策略/H/M；18任务、129行543Q、750检查、三个真实冷进程；同任务资源释放 |
 | [连续先验长流](../cell_system_review_20261231/pred_continuous_prior/long_pattern_r0/EXECUTION_RESULT_R0_ZH.md) | Colab20结构流/452440比较；保存状态独立复核，不继承任务或native资格 |
 | [计数核构建](../cell_system_review_20261231/pred_count_kernel/COUNT_BUILD_ONLY_RESULT_R1_ZH.md) | 官方parse/Core/emit/encoding通过；VM/native数值和全帧下一门独立 |
 | [四相位belief原实验](20270101_phase_type_stem/evidence/README.md) | 同一6000任务的Python/HIA路径，原生标量3022782次；边界与后端合同独立保留 |
@@ -83,7 +86,7 @@ R18 初版、修订版及连续 belief 的三个 Colab CPU 请求已完成、回
 
 [有限额度停止头](../hcsn_binary_stopping_field_20261231/FINITE_OBSERVATION_RESULTS_ZH.md)复用规范 binary_stopping_field 依赖，新增保存的 (k,h) 三角形和保额度重基；唯一实际CPU资格6,328项通过，53头/536行，原三步同预算值保持413/512。完整1,146原件和实际终态随[源码/证明](../hcsn_binary_stopping_field_20261231/FINITE_OBSERVATION_THEORY_ZH.md)保存。
 
-这是硬的未来观察数这一能力轴。同期[有限终端效用](../hcsn_finite_utility_stopping_20261231/README_ZH.md)扩展动作/效用，[多观察通道理论](../hcsn_multi_observation_parameter_field_20261231/THEORY_ZH.md)与[Source02固定域实际资格](../hcsn_multi_observation_parameter_field_20261231/fixed_profile_reference/README.md)是另一能力轴；固定5内点/2通道/3目标已执行，不等于通用多通道编译器。本次未合并其schema或继承其资格。真实owner当前性、物理deadline和新HIA/native仍独立验收。
+这是硬的未来观察数这一能力轴。同期[有限终端效用](../hcsn_finite_utility_stopping_20261231/README_ZH.md)扩展动作/效用，[多观察通道理论](../hcsn_multi_observation_parameter_field_20261231/THEORY_ZH.md)与[Source02固定域实际资格](../hcsn_multi_observation_parameter_field_20261231/fixed_profile_reference/README.md)是另一能力轴；Source02固定域已执行；[新有界通用构造](../../tools/hcsn/multi_observation_integer_odds_20270101/EXECUTION_RESULT_ZH.md)以另一18任务协议通过，不混用源缓存与运行身份。本次未合并其schema或继承其资格。真实owner当前性、物理deadline和新HIA/native仍独立验收。
 
 ## 明确选择停止场的研究 profile
 

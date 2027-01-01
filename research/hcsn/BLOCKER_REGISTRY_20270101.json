@@ -3,7 +3,7 @@
   "registry_label": "20270101",
   "timezone": "America/New_York",
   "repository": "TrillionniumFoundation/hepta-private-ci",
-  "as_of_read_main_commit": "8a71409833de700492cef0db8b4669639560c5b6",
+  "as_of_read_main_commit": "be4e55244189ad61004c010cc60d7fe63cc23c9e",
   "purpose": "Scoped research navigation; not runtime dispatcher or all-proofs audit.",
   "snapshot": {
     "baseline": "8774b736d7b4a78eee98dd594f6e3f24c14e17d9",
@@ -42,9 +42,9 @@
     },
     "current_status_update": {
       "initial_read_main": "4d55879f4abe2aa3d891005a821b6100b4227103",
-      "latest_read_main": "b6f736df09988626801ad94a663540dc32ba0c10",
+      "latest_read_main": "be4e55244189ad61004c010cc60d7fe63cc23c9e",
       "published_files_retained": 21,
-      "scope": "Named hub/report/theory full text or structured result fields, separately completed execution receipts; no renewed all-repo/all-branch scan.",
+      "scope": "Named hub/report/theory full text or structured result fields, separately completed execution receipts; no renewed all-repo/all-branch scan.; Added separately qualified integer-odds compilation and cold-process evidence at 80601ec0.",
       "additional_final_reads": 4,
       "root_later_confirmation_reads": [
         {
@@ -69,6 +69,19 @@
           "review_level": "Root full source report/protocol and structured confirmation result read; no scientific rerun"
         }
       ]
+    },
+    "current_public_repository_snapshot": {
+      "publication_commit": "2c19de76d1a782f8873be3edba6cf1f00230632e",
+      "repositories": 14,
+      "complete_default_trees": 14,
+      "entries": 452599,
+      "blob_files": 398478,
+      "git_tree_objects_verified": 54135,
+      "tree_identity_mismatches": 0,
+      "full_text_public_source_reads": 10,
+      "source_bytes": 60914,
+      "non_default_branches_refreshed": false,
+      "scope_manifest": "cross_repo_public_snapshot_20270101/SCOPE_MANIFEST.json"
     }
   },
   "method_decision": {
@@ -170,7 +183,7 @@
         "guard_checks": 20,
         "zero_rate_absorbing_control": true,
         "maximum_probability_mass_error": 3.597122599785507e-14,
-        "minimum_probability": 0.0,
+        "minimum_probability": 0,
         "deterministic_oracle_mass_error": "1.054219794323052322434857405127001900770996138236850755007776302510814e-81",
         "maximum_cycle_linf_error": 2.220446049250313e-16
       },
@@ -453,18 +466,59 @@
           "review_level": "Root full source report/protocol and structured confirmation result read; no scientific rerun"
         }
       ]
+    },
+    {
+      "id": "B1.generic_integer_odds_v1",
+      "status": "qualified_declared_family_and_fixed_panel",
+      "title": "通用有界多通道整数赔率构造、缓存编辑和冷恢复",
+      "published_commit": "80601ec0b78f20a5d7840229eb6505c131a1ab12",
+      "actual": {
+        "successful_fresh_compiles": 18,
+        "independent_references": 18,
+        "policy_assignments": 21677,
+        "independent_linear_systems": 21673,
+        "residual_equations": 186672,
+        "saved_rows": 129,
+        "q_scalars": 543,
+        "checks_passed": 750,
+        "cold_processes": 3,
+        "protected_solver_attempts": 0,
+        "scientific_wall_seconds": 39.32333535799995,
+        "parent_cpu_seconds": 38.541781912000005,
+        "parent_cpu_excludes_cold_children": true,
+        "scientific_invocations": 1,
+        "provider": "Colab CPU",
+        "original_owned_resource_release": "confirmed/released",
+        "source_sha256": "ebe5b2d5c9a2326a1ce05cd688f89334099a8c0adf53fa246d421981fefe46e0",
+        "result_sha256": "1f6d6819deb0c72f1e23859a80019a78a08a1ad60982835a2cc115ccd41e182d"
+      },
+      "closed_scope": "静态二元隐藏态、已知对称条件独立整数赔率通道、正费用与有限效用；自动策略/H/M、完整保存行、缓存拒绝和三个真实冷加载进程。",
+      "not_closed": [
+        "任意观察似然或动态隐藏态",
+        "冷恢复后的真实外部观察owner",
+        "HIA完整帧与真实任务采用"
+      ],
+      "evidence": [
+        {
+          "path": "tools/hcsn/multi_observation_integer_odds_20270101/EXECUTION_RESULT_ZH.md",
+          "read_commit": "80601ec0b78f20a5d7840229eb6505c131a1ab12",
+          "git_blob": "9c3ef202c43e1da41c4d870a33cf04fe444b8587",
+          "review_level": "Full original result and saved-head/readback verification"
+        }
+      ]
     }
   ],
   "blockers": [
     {
       "id": "B1",
-      "status": "open_generalization",
+      "status": "open_beyond_declared_family_and_runtime",
       "priority": 1,
       "area": "multi_observation",
-      "current_gap": "固定H/M域已通过；通用通道律、先验、包络及缓存生成未完成",
-      "next_concrete_action_and_exit": "复用原Source02；另冻有界构造/策略/缓存生成、完整Q与children、算术预算；小域全策略独立对照及扩域拒绝。",
+      "current_gap": "有界整数赔率家族的自动策略/H/M及固定面板已通过；任意观测律、动态状态、真实owner和任务收益仍待接入",
+      "next_concrete_action_and_exit": "复用已核验头完成费用区域资格；在固定真实观察/费用/截止合同下接原owner，再做同任务强基线和保持验收。",
       "closed_subscopes": [
-        "B1.fixed_profile"
+        "B1.fixed_profile",
+        "B1.generic_integer_odds_v1"
       ],
       "historical_snapshot_entry": {
         "path": "research/hcsn_multi_observation_parameter_field_20261231/THEORY_ZH.md",
@@ -473,7 +527,7 @@
         "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/7ef551bb88742cd8bf49d4dc5d80469ddc4505ed/research/hcsn_multi_observation_parameter_field_20261231/THEORY_ZH.md"
       },
       "do_not_duplicate_or_inherit": "单通道finite-utility、N+1求值界和三对角求解不能直接继承",
-      "implementation_progress": "Generic bounded rational compiler and independent exhaustive-policy oracle are being implemented; no new scientific execution or closure claimed."
+      "implementation_progress": "One actual Colab run passed 750 checks, 18 cases and three cold processes; exact cost-region qualification is separately frozen and pending collection."
     },
     {
       "id": "B2",
@@ -601,13 +655,14 @@
     },
     {
       "id": "B8",
-      "status": "open_profile_cost_and_cold_state",
+      "status": "open_cross_profile_cost_and_owner",
       "priority": 3,
       "area": "profile_admission",
-      "current_gap": "不同停止profile的成本与冷恢复不能互相继承",
-      "next_concrete_action_and_exit": "共同可接纳任务中保持原wire，分别计compile/admission/load/forward/observe；真实新进程恢复与source/runtime/owner绑定。",
+      "current_gap": "新多通道profile三个冷进程已通过完整保存状态读取；其他profile及真实观察/owner成本不能继承",
+      "next_concrete_action_and_exit": "保留每个profile原wire与来源；继续核实际外部观察、物理费用及owner恢复，不重复已完成冷加载面板。",
       "closed_subscopes": [
-        "ARBITRARY_PRIOR.replay"
+        "ARBITRARY_PRIOR.replay",
+        "B1.generic_integer_odds_v1"
       ],
       "historical_snapshot_entry": {
         "path": "research/cell_system_review_20261231/HCSN_STOPPING_PROFILE_RECONCILIATION_ZH.md",

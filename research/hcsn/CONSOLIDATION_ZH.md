@@ -41,3 +41,9 @@ Newton 的按文件整合不改变来源分支仍可 ancestry-diverged 的事实
 7. 旧任意先验v3原请求继续reconciliation；新云结果和本地恢复对照不关闭其allocate UNKNOWN，不授权释放无本任务归属的会话。
 
 冻结依赖和相同blob按源身份保留；状态归并不删除失败/源闭包，不将不同wire/runtime包装成静默fallback。DELIVERY_20261231.json原历史字段保持，新增continuation指向本台账。每个既有入口读取时的base commit/blob已记录；发布须对当前分支重新核对，不能覆盖并发内容。
+
+## 2027-01-01 通用多通道构造与新跨仓索引
+
+[新公开跨仓快照](cross_repo_public_snapshot_20270101/README_ZH.md)固定14个公开默认分支，补齐完整树和同源关系；原273分支及8774→7ef截面继续保留身份。没有发现可直接删除的重复活跃HCSN模块，冻结依赖与失败记录仍按原字节保存。
+
+[多通道整数赔率规范实现](../../tools/hcsn/multi_observation_integer_odds_20270101/README_ZH.md)承接已有多观察理论，新增自动策略/H/M与有界构造，不替换既有单通道profile。一次Colab18任务750检查、三个冷进程通过。完整执行闭包保留在原science_bundle中，仅展开结果和后续复用的四头，避免把同一实验的全部文件再重复一份。费用区域资格复用这四份原件，不重复旧全策略面板。
