@@ -187,8 +187,8 @@ def main():
         assert build["modules"][MODULE]["memory_profile"] == PROFILE
         check = run_logged([sys.executable, "-I", "-B", str(HERE / "test_memory_projection_canonicalize_source.py")], directory, "source-admission", 60)
         assert check.returncode == 0, check.stderr[-4096:]
-        assert re.findall(rb"Ran ([0-9]+) tests? in ", check.stderr) == [b"5"] and b"OK" in check.stderr
-        report["source_admission"] = {"tests": 5, "native_calls": 0, "original_rust_executed": False,
+        assert re.findall(rb"Ran ([0-9]+) tests? in ", check.stderr) == [b"9"] and b"OK" in check.stderr
+        report["source_admission"] = {"tests": 9, "native_calls": 0, "original_rust_executed": False,
                                       "stdout": identity(directory / "source-admission.stdout.log"),
                                       "stderr": identity(directory / "source-admission.stderr.log")}
         raw_module = corpus_module()
