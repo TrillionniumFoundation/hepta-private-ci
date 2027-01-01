@@ -28,3 +28,7 @@ checkpoint 保存 config digest，后续 validate_frontier 拒绝与新 config �
 最小未闭合项是“保持过滤身份但允许独立读出身份的受控状态迁移与真实消费”，当前同模型 shadow clone 尚未实现这一项。
 
 来源：[数值核](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/d10cb2a86fcf6ee10514ae9a62abb18f582a4bf9/codex-rs/hepta-neuron/src/phase_belief_cell.rs)、[clone 校验](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/d10cb2a86fcf6ee10514ae9a62abb18f582a4bf9/codex-rs/hepta-neuron/src/phase_belief_clone.rs)。以上结论绑定该固定提交；本文件没有改变 clone 校验或扩展生产准入。
+
+## 后继实现与历史合同
+
+以上记录实现前的既有接口。原strict clone保持该限制；后继新增独立forecast genesis，将相同过滤器的完整后验用于不同canonical预测视野，真实target重新绑定而不放宽原clone。生产采用bbb9e0baf08b65643442136f7ff8ae73a958d51d，测试采用8e5390d23fde8261f67c2dddbd7ead86122358da；冻结V2实际定向4及完整包512通过/1跳过。新校准、异过滤权重历史迁移、fencing与业务采用仍分别验收。完整结果见[实际资格原件](evidence/rust_phase_forecast_v1/README_ZH.md)。

@@ -162,7 +162,7 @@ PFT 管理可证明的坐标编辑，theta 保留物理时间与成本；生产 
 同源子代不等于独立证据；融合须保存共同历史与观察时刻，参见 [融合合同](FUSION_CONTRACT_ZH.md)。
 后继[组织合流审阅](CONFLUENCE_IMPLEMENTATION_REVIEW_ZH.md)核对固定来源并集、原时刻重放及有界缺失因子TV预算。只读生产视图还需真实origin、已消费来源覆盖、过滤身份、依赖和选择机制；现有toy结果不授权组织采用。
 新增[时钟与分化合同](CLOCK_AND_DIFFERENTIATION_CONTRACT_ZH.md)区分计算服务、环境物理率、输出敞口与观察动作，属于静态设计而非新增运行。
-跨参数分化分别判断追溯历史重放／已证迁移与未来分段模型初始化；修改belief模型不表示物理环境已切换，也不扩大现有owner准入。[forecast/readout接口审阅](FORECAST_READOUT_EXISTING_API_REVIEW_ZH.md)说明保持过滤律时可复用posterior，但当前clone连只改horizon也会拒绝；这项生产分化仍待实现。
+跨参数分化分别判断追溯历史重放／已证迁移与未来分段模型初始化；修改belief模型不表示物理环境已切换。[原forecast/readout接口审阅](FORECAST_READOUT_EXISTING_API_REVIEW_ZH.md)所述strict clone继续拒绝更改horizon；后继独立forecast genesis已实现同过滤律、不同预测目标的接线，见第9节。异过滤权重的追溯迁移、父代fencing和业务准入仍分别验收。
 
 | 未闭合项 | 必须得到的实际证据 |
 | --- | --- |
@@ -179,3 +179,36 @@ PFT 管理可证明的坐标编辑，theta 保留物理时间与成本；生产 
 
 [R19S]: https://github.com/TrillionniumFoundation/hepta-private-ci/blob/568c2bc90ec6acc2283d3c89fbeff34e8fc19c8f/tools/hcsn/stateful_linear_operator_20261231_r19/scheduled_clock_20270101/release_boundary_20270101/README_ZH.md
 [R19C]: https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c163eab353dd98356bfe4a7c7d5dd99355f91943/tools/hcsn/stateful_linear_operator_20261231_r19/core_release_boundary_20270101/README_ZH.md
+
+## 9. 同过滤律、不同预测目标的实际分化
+
+新增独立forecast genesis复用原typed owner、bootstrap、锁、witness及CJ03事件。原strict clone validator逐字保持；内部兼容性投影只消去读出差异，真实checkpoint/header/receipt重新绑定实际target、horizon、canonical objective及外层谱系。投影定义不参与open、infer或commit。
+
+源采用分为[生产480行变更](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/bbb9e0baf08b65643442136f7ff8ae73a958d51d)及[测试611行新增](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/8e5390d23fde8261f67c2dddbd7ead86122358da)。实际资格来自固定475bae8f＋冻结V2组合，不是分别执行两个发布阶段。
+
+| 实际读出 | H=0子代 | H=1.6秒子代 |
+| --- | ---: | ---: |
+| 同一posterior/time/sequence | 逐bit相同 | 逐bit相同 |
+| positive Q24 | 16037362 | 7957834 |
+| complementary negative Q24 | 739854 | 8819382 |
+| 原prepare→infer→decide→commit选择 | a | b |
+
+Q24总量均为2^24；原时钟9223372036854775826按Python整数核对。日志Q24来自同tick一次额外只读数值复算，其checkpoint与原proposal相同；没有记为零额外数值调用。17 F32参数不变，新行为来自实际预测目标变化。同H、不同label对照的Q24、潜态和选择相同。
+
+V1编译期出现34处同一assert宏歧义，0测试执行；V2仅增加明确import，定向4通过/509过滤，完整包512通过/1默认跳过、8 binaries、0 retry。4个新增case各执行两遍，不合称8项独立设计。包回归含两套既有Phase fresh-process测试；新forecast恢复case自身是同进程drop/reopen。
+
+just fix和just fmt均exit0；fix未改13份源，fmt改4文件的排版、导入顺序和一个单表达式closure外块。保留tested/final各自SHA，按仓库指令没有fmt后测试；格式归一不是编译证明。实际JUnit保留4和512 testcase，默认ignore仅在console计1 skip。根审阅独立核对连续唯一PASS、JUnit、13源和u64 trace；其两次日志解析假设修正与脚本保留，未调用模型。[完整原件](evidence/rust_phase_forecast_v1/README_ZH.md)
+
+拒绝测试覆盖rate、发射、generation、clock、非canonical objective、错误source request、保留H/identity及绝对horizon溢出；旧操作Replay不新增编码/transport或文件变化。父代继续可写，不转移业务权限。filter_digest不含完整历史／原观测来源，不能充当组织融合或独立证据的key。新H沿用原校准材料，仅完成该功能资格；风险、净收益与部署采用仍需新目标真实评价。
+
+## 10. R19 精确有效时间与逐层余时
+
+[9a87f663源码、合同与完整原件][R19E]修复此前20%时间误差及第二层正余时丢失：保存精确E=T−h+age（活动初态E=T），每次精确计算E−n·h−z后仅舍入一次，entropy余时消费者同步。完整层数／预算按精确E/h，原特殊函数、年龄域与范围保护保持。
+
+首次冻结16配置，34顶层入口=30正常返回+4预定拒绝，820项通过：526数值、74舍入、14守恒、6指定字段bit兼容、4参考卷积收敛、196结构等。最大规定尺度误差1.0648336980567202e-15，门限3e-12。原像11入口复现5反例并保存6兼容读出，85数值比较中69项越门；原像PASS只表示反例流程符合预期。
+
+T=2,h=1,age=2^-53的真实E=1+2^-53，公开F64时间仍为1；保留余时后第二尾从0修正为0.31731050786291415，活动质量从4.203539960556668e-9修正为0.2997645737925996。完整传播、年龄及熵控制都独立对照，未用事后归一化补质量。
+
+120位参考及80/120位固定正卷积未导入候选；候选首次执行一次，12冻结输入不变。独立重算820新检查及35原像流程检查一致；原始工具完成退出均0，47成员归档逐件核验。独立参考至多两层、输入scale均1；没有任意参数／层数统一误差界。历史341/299/726/3265、Scheduled、FixedQuadrature和业务owner不继承此次资格。
+
+[R19E]: https://github.com/TrillionniumFoundation/hepta-private-ci/blob/9a87f663968c4e137cf6de5ce6df21fd2d4408c2/tools/hcsn/stateful_linear_operator_20261231_r19/exact_elapsed_20270101/README_ZH.md
