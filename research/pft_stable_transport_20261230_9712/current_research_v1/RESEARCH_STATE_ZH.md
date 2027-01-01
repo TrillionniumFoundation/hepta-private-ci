@@ -8,6 +8,8 @@
 
 [实际结果与完整原件](../joint76_native_actual_v1/ACTUAL_RESULTS_V1_ZH.md)；[逐次前向](../joint76_native_actual_v1/archive/native/science/FORWARD_EVENTS.jsonl)；[原科学JSON](../joint76_native_actual_v1/archive/native/science/JOINT_NATIVE_RESULTS.json)；[正常收取记录](../joint76_native_actual_v1/NORMAL_COLLECTION_PUBLIC_V1.json)。
 
+四份完整捕获 NPZ 共17,754,984 B已逐件核对原SHA并补齐Git；[数组交付记录](../joint76_native_actual_v1/RAW_ARRAY_DELIVERY_V1_ZH.md)与[结果图](../joint76_native_actual_v1/figures/Native88_Recorded_Results_V1.png)同时保留。
+
 本次没有backprop、optimizer、新solve、新候选或旧模型前向重放。原21科学源、原候选1536 B和原阈值不变。可选rho=1/512候选已暂停，保留未执行身份。
 
 ## 原目标的可解边界
@@ -28,7 +30,7 @@
 
 | 工作 | 已有证据 | 剩余步骤 |
 | --- | --- | --- |
-| 当前候选真实行为 | 原四门全部通过，88前向与恢复完整 | 此固定实例已闭合；原件持续同步 |
+| 当前候选真实行为 | 原四门全部通过，88前向与恢复完整 | 此固定实例已闭合；四份完整NPZ已补齐Git |
 | 新未用于设计输入 | 现有64保护均为开发/已曝光点 | 固定新输入、去重、父/候选配对、完整词表原件与原阈值 |
 | 物理Cell数值合并 | 全局共同乘子/版本/完整ownership理论，已有未执行协议 | 正常资源范围内完整4/4消息、真实恢复/合并及通信/失败费用 |
 | 活跃模型闭环 | Runtime有inactive存储与来源版本接口 | 独立Outcome、owner接受、完整切换、下一次正常使用及回滚 |

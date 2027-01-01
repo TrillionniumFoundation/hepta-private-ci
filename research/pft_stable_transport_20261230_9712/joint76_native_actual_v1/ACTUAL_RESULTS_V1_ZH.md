@@ -24,7 +24,7 @@
 - [已记录指标的摘要](RECORDED_METRIC_SUMMARY_V1.json)：只选择原结果中的有理数极值和计数，没有重算 logits 或再次运行模型。
 - [正常收取公开记录](NORMAL_COLLECTION_PUBLIC_V1.json)、[完整归档字节索引](ARCHIVE_BYTE_INDEX_V1.json)。
 
-完整 RESULTS_ARCHIVE.zip 为 18361014 B，SHA256 28c006b7db0b86a5626ea650523d2166f28c7b92bbca66a203860e6669185a8a；已由正常 collector 收到 ROG，file_info 再次核对完整文件 SHA。归档有 15 个成员，其中四份完整 NPZ 合计 17754984 B。完整归档及两条云日志均保存在 collection 记录指定的正常作业目录。当前 Git 中先发布完整 JSON/事件/源码 ZIP 原件；NPZ 的逐字节 Git 搬运另跟踪，不把部分区块写成完整 Git 文件。原始科学计算已经完整保留在正常收取目录，没有为发布而重新解码 NPZ 或重新运行科学任务。
+完整 RESULTS_ARCHIVE.zip 为 18361014 B，SHA256 28c006b7db0b86a5626ea650523d2166f28c7b92bbca66a203860e6669185a8a；已由正常 collector 收到 ROG，file_info 再次核对完整文件 SHA。归档有 15 个成员，其中四份完整 NPZ 合计 17754984 B。完整归档及两条云日志均保存在 collection 记录指定的正常作业目录。四份完整 NPZ 已按冻结字节范围取回，逐件核对完整 SHA256 并补入 Git；完整 JSON/事件/源码 ZIP 原件同时保留。此前“NPZ 正在搬运”的状态已被本次完整交付替代。Git 正文回读范围与原运输失败在 [原始数组交付](RAW_ARRAY_DELIVERY_V1_ZH.md) 中分开记录。原始科学计算已经完整保留在正常收取目录，没有为发布而重新解码 NPZ 或重新运行科学任务。
 
 LOAD_SCHEMA.private.json 是原运行采用的文件名，其全文只含公共模型张量 shape/dtype/键映射与加载验证记录，按原字节保留。正常生命周期中账户、endpoint 和 session 信息没有写入公开投影；投影明示它不是原生命周期回执字节。
 
@@ -62,3 +62,9 @@ LOAD_SCHEMA.private.json 是原运行采用的文件名，其全文只含公共�
 [持续编辑容量及增量 Cell 条件](../continual_capacity_rank76_v1/CONTINUAL_CAPACITY_AND_INCREMENTAL_CELL_CONDITIONS_V1_ZH.md)进一步给出新任务的 range 条件、最小能量和冲突见证。对当前固定 128 维头，在全部 76 列精确保持这一较强合同下有 52 个特征方向、156 个实参数自由度；它不是 52 个任务或实际容差可行域的终身容量。
 
 [六仓当前增量审阅](../current_repo_increment_review_v1/READONLY_INCREMENT_REVIEW_V1_ZH.md)保留了 HCSN 消费接口、多通道 Bellman 接受、HIA current-source readmission、HeptaTorch 超 CPU 预算及 Chain 读取/版本接口的各自进展与边界。真实多运营商数值合并、活跃 owner 采用、HIA 完整数值后端和跨任务质量仍需各自的实际证据。
+
+## 结果图
+
+![Native88 固定候选结果](figures/Native88_Recorded_Results_V1.png)
+
+图中点值直接来自保存的有理数指标；虚线为原 margin 和保护阈值。两组 32 点均为开发/已曝光保护集。图的 [原始指标](figures/RECORDED_PLOT_DATA_V1.json)、[绘制源码](figures/make_recorded_plot_v1.py) 与 SVG 一并保留；绘图没有重新运行模型或解码 NPZ。
