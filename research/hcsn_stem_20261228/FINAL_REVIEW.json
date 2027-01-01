@@ -1,0 +1,97 @@
+{
+  "schema": "hepta.hcsn.delivery-consistency-review.v1",
+  "status": "consistent",
+  "scope": "Read-only cross-check of retained reports, receipts, README CLI declarations and final REPORT_ZH numerical/main conclusions. No new model execution, tests or implementation.",
+  "test_or_model_reruns": 0,
+  "source_changes": 0,
+  "findings": [],
+  "report_count": 9,
+  "all_reported_checks_passed": true,
+  "summary_all_fields_match_original_reports": true,
+  "checks_per_scale": {
+    "full": 15,
+    "cold": 10,
+    "role": 9
+  },
+  "parameter_count_order": [
+    "parent",
+    "with_readout",
+    "with_64_pair_test_bank",
+    "with_11_role_bank"
+  ],
+  "mse_order": [
+    "full_stem",
+    "zero_body_residual",
+    "compact_memory"
+  ],
+  "scales": [
+    {
+      "scale": "0.1B",
+      "parameter_counts": [
+        100824092,
+        100856860,
+        100860956,
+        100857564
+      ],
+      "linear_sites": 105,
+      "mse": [
+        3.312472962591073e-09,
+        1.057518466242649e-13,
+        0.0
+      ]
+    },
+    {
+      "scale": "0.5B",
+      "parameter_counts": [
+        503687196,
+        503752732,
+        503756828,
+        503753436
+      ],
+      "linear_sites": 129,
+      "mse": [
+        3.5566694034372404e-09,
+        2.116519578956172e-13,
+        0.0
+      ]
+    },
+    {
+      "scale": "1B",
+      "parameter_counts": [
+        996692508,
+        996774428,
+        996778524,
+        996775132
+      ],
+      "linear_sites": 161,
+      "mse": [
+        3.7093090821116448e-09,
+        2.977305901818994e-13,
+        0.0
+      ]
+    }
+  ],
+  "recorded_cold_bitwise_equal_all_scales": true,
+  "recorded_hia_python_gpu_parity_all_scales": true,
+  "roles_per_scale": 11,
+  "native_calls_per_scale": 132,
+  "readme_cli_static_match": true,
+  "final_report_numbers_and_main_conclusions_consistent": true,
+  "limits_confirmed": [
+    "Existing full parent artifacts reused; explicit new edits, readout and banks are this campaign.",
+    "CPU construction; GPU evaluation only; zero gradient/optimizer steps in every report.",
+    "HIA binary-key/exact-Q24 row selector; lifecycle and V loading on host, dense forward in Torch.",
+    "64 synthetic pairs, 8 corrections and 11 role associations are not open semantic or eleven-role skills; 4096 rows is a capacity contract, not a full-capacity GPU result.",
+    "Compact MSE is zero; residual ablation improves reconstruction; no dense quality or scale advantage established.",
+    "No production activation, general foundation qualification or completed RSI claim.",
+    "Single-run timings are profiles, not a portable speedup claim; invalid source_v3 capture is distinguished from exact Git source_v4.",
+    "State identity lists only parent/patch/backend/bank/scope/frontier; internal dt is not physical elapsed-time input."
+  ],
+  "documents_sha256": {
+    "RESULTS_SUMMARY.json": "d3d23dfb72feda94fef7075b147836c5de13845ef5b46ce6dcf853a60fd4516d",
+    "REPORT_ZH.md": "8a7b9d7a5a6096dee4f2f44b918c1a7292786b85b188f5b8dd74dc1d3354661f",
+    "module_README.md": "ecdd2945b70b0e3633b315ba36b56a4aa5b9565de8707f168c1fc4e320c18738",
+    "hia_README.md": "92c827a06d0dcc7c0ddb8d91c9c2e5bbb500790ccbb52918413eca7b6b3be3c8"
+  },
+  "nine_reports_manifest_sha256": "887e0142e9946cbbaf13ba2730ee5f5a61e6f1de6e581e0ab83dbf515c46f122"
+}

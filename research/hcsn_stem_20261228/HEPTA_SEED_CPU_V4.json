@@ -1,0 +1,134 @@
+{
+  "schema": "hepta.hcsn.hepta-role-seed-cpu-review.v1",
+  "source_revision": "source_v4-exact-git-bytes",
+  "status": "passed",
+  "checks": {
+    "pure_build_and_saved_reload": true,
+    "fixed_unique_binary_keys": true,
+    "eleven_source_roles_and_design_families": true,
+    "actual_V_change_changes_readout": true,
+    "corrupt_family_not_repaired_from_role": true,
+    "frozen_020_tolerance_all_coordinates": true,
+    "unknown_ambiguous_nonfinite_overlimit_rejected": true,
+    "old_captured_source_bytes_rejected": true,
+    "no_torch_and_source_stable": true
+  },
+  "decoded": [
+    {
+      "role": "Representation",
+      "role_tag": 0,
+      "family": "PERC",
+      "communication": false,
+      "max_code_error": 0.0
+    },
+    {
+      "role": "MemoryRead",
+      "role_tag": 1,
+      "family": "MEM",
+      "communication": false,
+      "max_code_error": 0.0
+    },
+    {
+      "role": "Predictor",
+      "role_tag": 2,
+      "family": "PRED",
+      "communication": false,
+      "max_code_error": 0.0
+    },
+    {
+      "role": "Value",
+      "role_tag": 3,
+      "family": "CTRL",
+      "communication": false,
+      "max_code_error": 0.0
+    },
+    {
+      "role": "Decision",
+      "role_tag": 4,
+      "family": "CTRL",
+      "communication": false,
+      "max_code_error": 0.0
+    },
+    {
+      "role": "Evaluator",
+      "role_tag": 5,
+      "family": "VERIFY",
+      "communication": false,
+      "max_code_error": 0.0
+    },
+    {
+      "role": "Planner",
+      "role_tag": 6,
+      "family": "CTRL",
+      "communication": false,
+      "max_code_error": 0.0
+    },
+    {
+      "role": "Router",
+      "role_tag": 7,
+      "family": "CTRL",
+      "communication": false,
+      "max_code_error": 0.0
+    },
+    {
+      "role": "ActionProposal",
+      "role_tag": 8,
+      "family": "ACT",
+      "communication": false,
+      "max_code_error": 0.0
+    },
+    {
+      "role": "Plasticity",
+      "role_tag": 9,
+      "family": "LEARN",
+      "communication": false,
+      "max_code_error": 0.0
+    },
+    {
+      "role": "Communication",
+      "role_tag": 10,
+      "family": null,
+      "communication": true,
+      "max_code_error": 0.0
+    }
+  ],
+  "counterfactual": {
+    "original": {
+      "role": "Representation",
+      "role_tag": 0,
+      "family": "PERC",
+      "communication": false,
+      "max_code_error": 0.0
+    },
+    "altered": {
+      "role": "MemoryRead",
+      "role_tag": 1,
+      "family": "MEM",
+      "communication": false,
+      "max_code_error": 0.0
+    },
+    "is_source_fact": false
+  },
+  "implementation_sha256": "2633ddcf8c0fda065afd3832ee1009b32ce48573262aa2847c12f21f818618a7",
+  "source_sha256": "2f9378c1211a14c4f52aee8944374d27f7231ef77e4f7de35500dcc5ba594ae6",
+  "source_bytes": 22522,
+  "source_git_blob": "b199071fc551314263d1904c537c83bae3e5084b",
+  "source_acquisition": "git show raw stdout bytes; no text normalization",
+  "bank": {
+    "generation": 11,
+    "parent_digest": "a8c21f876dec5aa3f21087e36a07241ff38dedaf3c141b74f0573ea82213d3c1",
+    "digest": "fb2051b34b2f75c44d6f50e52e9d4052986949a4a5fe9c8bb6d0c2074bc91e03"
+  },
+  "relative_to_capture_v3": {
+    "K_unchanged": true,
+    "V_unchanged": true,
+    "provenance_bound_identity_changed": true
+  },
+  "decoder_max_abs_error": 0.2,
+  "gpu_calls": 0,
+  "gradient_steps": 0,
+  "optimizer_steps": 0,
+  "torch_imported": false,
+  "raw_sha256": "905f1008c9b7433cf1e7aa08ed2b23331d167733960a43e66c3dff49cc7a430d",
+  "wall_seconds": 0.02191021599992382
+}

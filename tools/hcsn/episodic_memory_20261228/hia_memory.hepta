@@ -1,0 +1,24 @@
+hia-asm.v1 hepta.hia.program.v8 hcsn_exact_binary_memory_v1
+fn memory_match(qkey:u64,rkey:u64,qcontext:u64,rcontext:u64,row:u64,budget:u64) -> (u64) effects() entry(entry)
+block entry(qkey:u64,rkey:u64,qcontext:u64,rcontext:u64,row:u64,budget:u64)
+  zero:u64 = const() {"value":0}
+  keymax:u64 = const() {"value":4294967295}
+  rowmax:u64 = const() {"value":4096}
+  gate0:bool = compare.le(qkey,keymax)
+  gate1:bool = compare.le(rkey,keymax)
+  gate2:bool = compare.eq(qkey,rkey)
+  gate3:bool = compare.eq(qcontext,rcontext)
+  gate4:bool = compare.gt(row,zero)
+  gate5:bool = compare.le(row,rowmax)
+  gate6:bool = compare.le(row,budget)
+  gate7:bool = compare.le(budget,rowmax)
+  pass1:bool = bool.and(gate0,gate1)
+  pass2:bool = bool.and(pass1,gate2)
+  pass3:bool = bool.and(pass2,gate3)
+  pass4:bool = bool.and(pass3,gate4)
+  pass5:bool = bool.and(pass4,gate5)
+  pass6:bool = bool.and(pass5,gate6)
+  pass7:bool = bool.and(pass6,gate7)
+  answer:u64 = select(pass7,row,zero)
+  ret(answer)
+end
