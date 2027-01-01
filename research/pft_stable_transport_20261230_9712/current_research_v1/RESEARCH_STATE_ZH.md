@@ -231,3 +231,8 @@ V1 run 53119762639 的首个 /etc/os-release O_NOFOLLOW / errno40 原失败保�
 run53124661446/job164507499824已完整回收：os-release实际相对vendor链接读取通过；A52对象335617260B、52GET/53open/1redirect取得并核验；B全部52hash和3类源码通过后，停在annotated-types依赖声明比较，exit1正常、无UNKNOWN、0模型/安装。源24件不变。两ZIP54837/16490B、完整日志48145B与6项sealed成员均核对。原失败不改写，V3正修正PEP508声明比较并保留完整actual/expected文本。
 
 公开跨仓审计固定6完整主分支+1研究子树，438693路径、34全文+2定点；后续Provider7全文含2重复。实际TorchProvider/Qwen full logits和HeptaTorch F32均存在，准确缺口为固定Pythia/body后动态field/full-V/版本持有/完整恢复。完整库存与已读语义范围分别存储于pft_cross_repository_audit_v1，未把路径计数当语义审计数。
+
+
+## Native88 V3：标准依赖解析的新有限运行
+
+在保存V2完整失败后，新V3使用原52对象锁中的packaging25.0 wheel（66469B/SHA29572ef2…），完整hash后从该zip加载Requirement；按Counter比较全部声明并保留actual/lock原字符串及解析表示。B安装前预固定12个正负parser控制，owner额外要求其通过；未知/解析失败不删除条目、不改锁、不重跑旧请求。22/24owning源及全部16科学源逐字不变，科学88forward/1136positions预算不变。新ADMISSION绑定fresh parent3ee177c8…，新工作流仅一次push启动；实际模型结果仍待新run原件。

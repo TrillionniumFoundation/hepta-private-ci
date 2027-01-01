@@ -1,0 +1,165 @@
+--- V2/env_supply_worker.py
++++ V3/env_supply_worker.py
+@@ -1,4 +1,4 @@
+-"""Fixed 52-object environment acquisition/static verification; no package/model execution."""
++"""Fixed 52-object supply; pinned packaging parses dependency metadata, no model execution."""
+ import argparse
+ import collections
+ import email.policy
+@@ -19,7 +19,7 @@
+ import urllib.request
+ import zipfile
+ 
+-SCHEMA = "pft.rankone.environment-worker.v1"
++SCHEMA = "pft.rankone.environment-worker.v2"
+ ROOT_NAME = "pft971240-rankone-exact-env-v1"
+ SOURCE = Path(__file__).resolve().parent
+ CHUNK = 65536
+@@ -28,6 +28,8 @@
+ RESULT_CAP = 1 << 20
+ STAGE = None
+ DEADLINE = None
++REQUIREMENT = None
++INVALID_REQUIREMENT = None
+ RESULT = {"schema": SCHEMA, "completed": False, "errors": [], "cleanup_errors": [],
+           "io": {}, "objects": [], "http_open_attempted": 0, "http_body_bytes_returned": 0,
+           "body_get_attempts": 0, "redirect_hops": 0, "large_file_content_executed": False,
+@@ -380,8 +382,100 @@
+ def norm_name(value):
+     return re.sub("[-_.]+", "-", value).lower()
+ 
+-def norm_requirement(value):
+-    return re.sub(r"\s+", " ", value).strip()
++def requirement_counter(values):
++    need(REQUIREMENT is not None and len(values) <= 2048, "REQUIREMENT_PARSER_NOT_READY")
++    need(all(type(value) is str and len(value) <= 8192 for value in values),
++         "REQUIREMENT_TEXT_CAP")
++    try:
++        return collections.Counter(REQUIREMENT(value) for value in values)
++    except INVALID_REQUIREMENT:
++        raise SupplyFailure("WHEEL_DEPENDENCY_PARSE") from None
++
++
++def requirement_parser_origins(wheel_path):
++    rows = []
++    for name, module in sorted(sys.modules.items()):
++        if name == "packaging" or name.startswith("packaging."):
++            origin = getattr(module, "__file__", None)
++            archive = getattr(getattr(module, "__loader__", None), "archive", None)
++            need(type(origin) is str and origin.startswith(str(wheel_path) + "/packaging/")
++                 and archive == str(wheel_path), "REQUIREMENT_PARSER_MODULE_ORIGIN")
++            rows.append({"name": name, "origin": origin})
++    need(0 < len(rows) <= 32, "REQUIREMENT_PARSER_MODULE_COUNT")
++    return rows
++
++
++def load_requirement_parser(root, lock):
++    global REQUIREMENT, INVALID_REQUIREMENT
++    need(REQUIREMENT is None and not any(
++        name == "packaging" or name.startswith("packaging.") for name in sys.modules),
++        "REQUIREMENT_PARSER_ALREADY_LOADED")
++    matches = [wheel for wheel in lock["wheels"] if wheel["name"] == "packaging"]
++    need(len(matches) == 1, "REQUIREMENT_PARSER_LOCK")
++    wheel = matches[0]
++    need(wheel["version"] == "25.0" and wheel["filename"] == "packaging-25.0-py3-none-any.whl"
++         and wheel["bytes"] == 66469 and wheel["sha256"] ==
++         "29572ef2b1f17581046b3a2227d5c611fb25ec70ca1ba8554b24b0e69331a484",
++         "REQUIREMENT_PARSER_PIN")
++    path = root / "wheelhouse" / wheel["filename"]
++    before = hash_file(path, {"bytes": wheel["bytes"], "sha256": wheel["sha256"]})
++    with zipfile.ZipFile(path, "r") as archive:
++        infos = archive.infolist()
++        need(0 < len(infos) <= 128, "REQUIREMENT_PARSER_ARCHIVE_CAP")
++        names = [archive_member(info) for info in infos]
++        need(len(set(names)) == len(names) and sum(info.file_size for info in infos) <= 1 << 20,
++             "REQUIREMENT_PARSER_ARCHIVE_SHAPE")
++    original_path = list(sys.path)
++    RESULT["large_file_content_executed"] = True
++    RESULT["artifact_python_execution_scope"] = "hash-pinned packaging 25.0 dependency parser only"
++    try:
++        sys.path.insert(0, str(path))
++        module = __import__("packaging.requirements", fromlist=["Requirement", "InvalidRequirement"])
++        package = sys.modules["packaging"]
++        need(package.__version__ == "25.0", "REQUIREMENT_PARSER_VERSION")
++        REQUIREMENT, INVALID_REQUIREMENT = module.Requirement, module.InvalidRequirement
++    finally:
++        sys.path[:] = original_path
++    RESULT["requirement_parser"] = {"version": "25.0", "wheel_before": before,
++        "module_origins": requirement_parser_origins(path),
++        "marker_evaluation_calls": 0, "installation_calls": 0, "network_calls": 0}
++    cases = [
++        ("quote_style", ["typing-extensions>=4.0.0; python_version < '3.9'"],
++         ['typing-extensions>=4.0.0; python_version < "3.9"'], True),
++        ("outside_whitespace", ["thing >= 2 ; os_name == 'posix'"],
++         ["thing>=2;os_name=='posix'"], True),
++        ("version_parentheses_and_order", ["thing (>=2,<3)"], ["thing<3,>=2"], True),
++        ("name_case_and_extra_order", ["Thing[z,a]>=1"], ["thing[a,z]>=1"], True),
++        ("changed_version", ["thing>=2"], ["thing>=3"], False),
++        ("changed_marker_operator", ["thing;python_version<'3.9'"],
++         ["thing;python_version<='3.9'"], False),
++        ("marker_literal_whitespace_preserved", ["thing;os_name=='a b'"],
++         ["thing;os_name=='ab'"], False),
++        ("boolean_operator_preserved", ["thing;os_name=='a' and sys_platform=='b'"],
++         ["thing;os_name=='a' or sys_platform=='b'"], False),
++        ("missing_dependency", ["first", "second"], ["first"], False),
++        ("duplicate_multiplicity", ["first", "first"], ["first"], False),
++    ]
++    controls = []
++    RESULT["requirement_parser_controls"] = controls
++    for name, left, right, expected in cases:
++        equal = requirement_counter(left) == requirement_counter(right)
++        controls.append({"name": name, "left": left, "right": right,
++                         "expected_equal": expected, "observed_equal": equal,
++                         "passed": equal is expected})
++        need(equal is expected, "REQUIREMENT_PARSER_CONTROL")
++    for name, raw in [("invalid_operator", "thing=>1"),
++                      ("unknown_marker", "thing;not_a_marker=='x'")]:
++        rejected = False
++        try:
++            REQUIREMENT(raw)
++        except INVALID_REQUIREMENT:
++            rejected = True
++        controls.append({"name": name, "raw": raw, "rejected": rejected, "passed": rejected})
++        need(rejected, "REQUIREMENT_PARSER_INVALID_CONTROL")
++    RESULT["requirement_parser_controls_passed"] = len(controls) == 12 and all(
++        item["passed"] for item in controls)
++    return path
+ 
+ def inspect_wheel(root, wheel):
+     tick()
+@@ -408,9 +502,14 @@
+              str(msg["Version"]) == wheel["version"], "WHEEL_NAME_VERSION")
+         need((str(msg["Requires-Python"]) if msg["Requires-Python"] is not None else "") ==
+              (wheel["requires_python"] or ""), "WHEEL_REQUIRES_PYTHON")
+-        requires = [norm_requirement(str(x)) for x in msg.get_all("Requires-Dist", [])]
+-        expected = [norm_requirement(x) for x in wheel["requires_dist"]]
+-        need(collections.Counter(requires) == collections.Counter(expected), "WHEEL_DEPENDENCY_DECLARATION")
++        requires = [str(x) for x in msg.get_all("Requires-Dist", [])]
++        expected = list(wheel["requires_dist"])
++        record.update(requires_dist_original=requires, requires_dist_lock_original=expected,
++                      metadata_bytes=len(metadata), metadata_sha256=hashlib.sha256(metadata).hexdigest())
++        actual_counter, expected_counter = requirement_counter(requires), requirement_counter(expected)
++        record.update(requires_dist_parsed=[str(REQUIREMENT(x)) for x in requires],
++                      requires_dist_lock_parsed=[str(REQUIREMENT(x)) for x in expected])
++        need(actual_counter == expected_counter, "WHEEL_DEPENDENCY_DECLARATION")
+         wheel_name = metadata_names[0].filename.rsplit("/", 1)[0] + "/WHEEL"
+         wheel_info = archive.getinfo(wheel_name)
+         need(wheel_info.file_size <= 65536, "WHEEL_TAG_METADATA_CAP")
+@@ -538,6 +637,7 @@
+         pin = hash_file(root / obj["relative"], {"bytes": obj["bytes"], "sha256": obj["sha256"]})
+         RESULT["objects_before"].append({"id": obj["id"], **pin})
+     class_pins(lock, root, objects[0])
++    requirement_wheel = load_requirement_parser(root, lock)
+     for wheel in lock["wheels"]:
+         inspect_wheel(root, wheel)
+     need(len(RESULT["wheel_checks"]) == 39 and all(r["validated"] for r in RESULT["wheel_checks"]),
+@@ -548,6 +648,9 @@
+         pin = hash_file(root / obj["relative"], {"bytes": obj["bytes"], "sha256": obj["sha256"]})
+         RESULT["objects_after"].append({"id": obj["id"], **pin})
+     need(RESULT["objects_before"] == RESULT["objects_after"], "INPUT_CHANGED")
++    RESULT["requirement_parser"]["module_origins_after"] = requirement_parser_origins(requirement_wheel)
++    RESULT["requirement_parser"]["wheel_after"] = hash_file(requirement_wheel,
++        RESULT["requirement_parser"]["wheel_before"])
+     RESULT["original_class_gate_passed"] = True
+     RESULT["all_declared_inputs_unchanged"] = True
+     RESULT["actual_class_alias_resolution"] = "pending unchanged scientific pre-model gate"
