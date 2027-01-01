@@ -1,0 +1,50 @@
+{
+  "schema": "pft.joint76.storage-r1-static-delta.v1",
+  "prior_tree": "51a3a47bd19e655ab571e4b11c23ff06e2f79a88",
+  "prior_executions": 0,
+  "changes": [
+    {
+      "file": "joint_storage_io.py",
+      "old": "    need(value is None or type(value) in (str,int,bool),\"JSON_VALUE_TYPE\")\n    return value",
+      "new": "    if type(value) is float:\n        need(math.isfinite(value),\"NONFINITE_METADATA_FLOAT\")\n        return value\n    need(value is None or type(value) in (str,int,bool),\"JSON_VALUE_TYPE\")\n    return value"
+    },
+    {
+      "file": "joint_storage_io.py",
+      "old": "          protection_comparisons=192,oldY_numeric_decodes=0,old_witness_member_reads=0)",
+      "new": "          protection_constraints=192,protection_comparisons=192,\n          protection_half_ulp_sufficient_comparisons=192,\n          oldY_numeric_decodes=0,old_witness_member_reads=0)"
+    },
+    {
+      "file": "local_storage_once.py",
+      "old": "IO_PIN=(24480,\"948e5626df3890305b2c492989669f49813048752ddefc52149b875d7c1734dd\")",
+      "new": "IO_PIN=(24688,\"5d553ebbd51337c54c6d3da6a91d1a4c411ad34332caf2b71864272756652ad7\")"
+    },
+    {
+      "file": "local_storage_once.py",
+      "old": "            cleanup.observe_terminal(proc,R,waited,\"normal_poll\")\n            if not R[\"child_terminal_received\"]:",
+      "new": "            terminal=cleanup.observe_terminal(proc,R,waited,\"normal_poll\")\n            if terminal:\n                need(time.monotonic()-began<=40,\"LATE_TERMINAL_OBSERVATION\")\n            if not R[\"child_terminal_received\"]:"
+    },
+    {
+      "file": "local_storage_once.py",
+      "old": "        error(\"receipt\",exc); R[\"completed\"]=False; raw=encode(R)\n    sys.stdout.buffer.write(raw); sys.stdout.buffer.flush(); signal.alarm(0)",
+      "new": "        error(\"receipt\",exc); R[\"completed\"]=False; raw=encode(R)\n    need(len(raw)<=65536,\"FINAL_STDOUT_CAP\")\n    sys.stdout.buffer.write(raw); sys.stdout.buffer.flush(); signal.alarm(0)"
+    }
+  ],
+  "final_sources": {
+    "joint_storage_io.py": {
+      "bytes": 24688,
+      "sha256": "5d553ebbd51337c54c6d3da6a91d1a4c411ad34332caf2b71864272756652ad7"
+    },
+    "local_storage_once.py": {
+      "bytes": 10106,
+      "sha256": "6d2da4bbad3c43a077a0847ac9c01e078003e604c922bce597a8c4a6eb789c15"
+    }
+  },
+  "unchanged": [
+    "ACTUAL_INPUTS_V1.private.json",
+    "joint_storage_step_draft.py",
+    "exact_binary32_rne.py",
+    "affine_actual_spec.py",
+    "wire_process_cleanup_v2.py"
+  ],
+  "no_qualification_or_science_executed": true
+}

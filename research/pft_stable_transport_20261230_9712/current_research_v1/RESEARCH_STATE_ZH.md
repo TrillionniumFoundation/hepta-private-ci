@@ -6,8 +6,8 @@
 
 - **论文接线已合入**：hepta-papers 的 journal/jmlr 提交 [2492b603](https://github.com/TrillionniumFoundation/hepta-papers/commit/2492b603c3731dd0de75b9986ae7cf504d490770)。固定基稿 56a5046e 的全部 33 份 TeX 引用闭包（248576 B）由独立审阅者全文阅读。Root 全文复核框架、分析、场几何和新增附录；新增共享静态路径兼容性、固定 body 保护 head 的两项命题及完整证明。标题、已有定理与实验不改。未执行 TeX 编译；catalog CI 不等于 PDF 编译。
 - **Cell 逆编译已实际往返**：[fafbdcff](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/fafbdcff5d93a502ffffc69b566271328d3b1db3)。已知观测律与可设计 eta/r 的内部解域内，从置信边界与期望时长构造参数；4 正例走原前向求解器、4 拒绝例、328/328 检查通过。最大记录误差 1.5543122344752192e-15，源前后相同；完整结果与外层退出/资源记录已保存。
-- **事件梯度已实际有限验收**：[abdafb03](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/abdafb036ed99148a52b5f57a406fba2cbac88c7)。18 组、174/174 检查、12 完整返回与8预期拒绝，涵盖矩形 reset、移动 guard、running/junction cost 与 h/r 梯度。给定事件 jet 的实现通过。原 Phase flow 的 hodograph 事件定位、reset、余段 forward/reverse 也已实际运行一次：7轨迹、16积分、5既有exact API，终态 numerically_passed。完整外层终态已收到，37519 B科学stdout待环境恢复后逐字回收。
-- **精确联合保护源已发布**：[7dd45d79](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/7dd45d79122ae19cdd0793598ee369973e0c912a)。保留原44列固定 D，加入32个已曝光点的精确父分数保护，形成3行共228条等式。未修改旧 solver；六批 GA=E 和一次 Schur 求解，成功须同时直接验等式、共同 dual 与能量；不相容须实际物理零向量。源码/理论已审，唯一实际执行已 completed_compatible：joint rank76、Schur rank32，全部228等式通过，共同dual与能量直接检查通过。总半能量0.4889282325638791357199673585176999989279，新增半能量0.2114884011335832633934543815688452400301。运行摘要和终态观察已留存，2778927 B完整见证仍待离线环境恢复后回收。
+- **事件梯度已实际有限验收**：[abdafb03](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/abdafb036ed99148a52b5f57a406fba2cbac88c7)。18 组、174/174 检查、12 完整返回与8预期拒绝，涵盖矩形 reset、移动 guard、running/junction cost 与 h/r 梯度。给定事件 jet 的实现通过。原 Phase flow 的 hodograph 事件定位、reset、余段 forward/reverse 也已实际运行一次：7轨迹、16积分、5既有exact API，终态 numerically_passed。完整外层终态与37519 B科学stdout已逐字回收、核对原SHA256并随本轮提交保存。16维forward/reverse最大差8.193445921733655e-13；3类预声明差分误差均小于1.07e-9。
+- **精确联合保护源已发布**：[7dd45d79](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/7dd45d79122ae19cdd0793598ee369973e0c912a)。保留原44列固定 D，加入32个已曝光点的精确父分数保护，形成3行共228条等式。未修改旧 solver；六批 GA=E 和一次 Schur 求解，成功须同时直接验等式、共同 dual 与能量；不相容须实际物理零向量。源码/理论已审，唯一实际执行已 completed_compatible：joint rank76、Schur rank32，全部228等式通过，共同dual与能量直接检查通过。总半能量0.4889282325638791357199673585176999989279，新增半能量0.2114884011335832633934543815688452400301。11份完整原始产物已回收，含2778927 B精确见证；SHA256与原终态一致。新增实际F32转换也已完成，192/192保护残差及充分界均通过预设1/5000门。
 
 ## 从原目标到可解问题
 
@@ -23,11 +23,11 @@ PFT 原稿的初态包含参数、优化器记忆、上下文；采样律、动�
 | --- | --- | --- |
 | 历史全权重唯一反演 | 一般命题被线性反例及适用架构的 gauge 对称性排除；可构造编辑已有精确子问题 | 约定参数化、观测、先验和可实现目标，不能把最小代表称历史真值 |
 | 原44列精确 head | a70d423 的实际 Colab 解，rank44、264项原/修复等式验证，剩252维仿射自由度 | 扩充真实保护范围与任务收益 |
-| 新32点共同保护 | 实际rank76/Schur32，228等式、共同dual、增量正交直接通过；7次solve；新增半能量0.2114884 | 完整raw见证回收、F32存储后检查、native实际生成 |
-| 存储后的权重 | 31f4fe4e 的384词 RNE与旧候选逐字相同；旧132严格等式有非零残差，96项保护仍在盒内 | 新联合候选的228项存储残差、native计算和实际生成检查 |
-| 已曝光点保持 | 旧候选新增32点严格联合门0/32，argmax31/32 | 新候选修复；使用过的32点不能当新的留出 |
+| 新32点共同保护 | 实际rank76/Schur32，228等式、共同dual、增量正交直接通过；7次solve；完整raw已回收并保存 | native实际生成与新留出任务 |
+| 存储后的权重 | 新联合候选384词RNE已实际完成；228严格等式均非零，192/192保护及half-ulp充分界通过1/5000；完整1536 B候选已保存 | native计算误差、完整词表间隔、实际生成与EOS |
+| 已曝光点保持 | 旧候选新增32点严格联合门0/32、argmax31/32；新联合候选在该集96项存储残差最大2.477142676941303e-7 | 新候选native复核；使用过的32点不能当新的留出 |
 | Cell stopped belief | 已知法则下4个逆编译目标原前向复核通过 | 一般观测律、共享参数、多 Cell 真实策略收益 |
-| HCSN reset | 单事件174检查通过；原Phase实际7轨迹/16积分/5exact API通过声明数值门；另有独立全文审阅通过的Brownian reset价值/梯度证明 | 原Phase完整科学stdout回收与误差读取；一般多事件/随机模型接线 |
+| HCSN reset | 单事件174检查通过；原Phase实际7轨迹/16积分/5exact API通过声明数值门，完整raw和误差已读；Brownian reset价值/梯度证明已独立终审 | 一般多事件/随机模型接线与真实策略收益 |
 | HIA效率 | 已有原生算术核与限定资格；raw-F64 bank4完整路径仍约为Python rowwise的1.51和1.45倍 | 保持同输入/输出和全成本口径下取得真实加速 |
 | 去中心化 | 共同统计量和物理坐标分块公式明确；现有数值块计算是单进程 | 多运营商实际执行、共同父版本、异步冲突、通信/失败成本及跨源保持 |
 | 活跃模型闭环 | Runtime有inactive artifact持久化/恢复程序；Chain读取的边界仍有HOLD/DENY | 质量接受、活跃父版本切换、消费、回滚与长期收益的真实闭环 |
@@ -52,13 +52,13 @@ Root 已打开原作者博客与两个作者预印本。原 WSP 的局部机制�
 
 [token_observation_identifiability_v1](../token_observation_identifiability_v1/TOKEN_OBSERVATION_IDENTIFIABILITY_V1_ZH.md)证明：有限正间隔 greedy 观测，在明确停止判定稳定的连续参数邻域中具有相同输出；softmax有限样本正支持不等于分布不可识别；显式FBSDE未知drift反例说明正向唯一性不能代替系数反演。独立审阅发现的停止规则量词已经补齐并终审通过。
 
-[hcsn_phase_event_bridge_v1](../hcsn_phase_event_bridge_v1/THEORY_SCOPE_V1_ZH.md)包含原Phase4非线性向量场的hodograph首次事件、reset、余段积分与16参数forward/reverse梯度接线。独立全文阅读14文件109758 B，原8依赖不改；唯一实际执行已完成7轨迹/16积分/5既有exact API；科学flow调用3384次。完整子进程CPU19.929082秒、wall22.755090674秒、RSS58724 KiB、exit0。源/解释器/包元数据前后身份相同。这里是固定参数实例的数值门通过，不是整个参数域的数值区间证明；完整科学stdout的误差和梯度值还待逐字回收。
+[hcsn_phase_event_bridge_v1](../hcsn_phase_event_bridge_v1/THEORY_SCOPE_V1_ZH.md)包含原Phase4非线性向量场的hodograph首次事件、reset、余段积分与16参数forward/reverse梯度接线。独立全文阅读14文件109758 B，原8依赖不改；唯一实际执行已完成7轨迹/16积分/5既有exact API；科学flow调用3384次。完整子进程CPU19.929082秒、wall22.755090674秒、RSS58724 KiB、exit0。源/解释器/包元数据前后身份相同。完整科学stdout已回收并入库。16维forward/reverse最大差8.193445921733655e-13；固定差分步2^-14下，物理14维最大误差1.837096481882572e-10、阈值2.4169977130839015e-10、reset1.0627516644490242e-9。遗漏时钟项产生1.1938464930365655的差异。这里是固定参数实例的数值门通过，不是整个参数域的数值区间证明。
 
-[joint_schur_actual_v1/stored_f32_bridge_v1](../joint_schur_actual_v1/stored_f32_bridge_v1/STORED_F32_JOINT76_BRIDGE_V1_ZH.md)的五文件条件性RNE/228残差/192保护门已通过独立静态审阅。绝对native分数定义补齐固定bias，数值源不改；现在已取得compatible Schur实际解；实际I/O adapter静态审阅拦截了metadata float序列化错误，待最小修复/终审后才做一次新cast。当前没有新F32结果。
+[joint_schur_actual_v1/stored_f32_bridge_v1](../joint_schur_actual_v1/stored_f32_bridge_v1/STORED_F32_JOINT76_BRIDGE_V1_ZH.md)的条件性RNE与残差实现已接入实际数据。I/O adapter静态审阅拦截metadata float序列化错误，最小R1修复和终审完成后唯一实际执行已退出0；384个绝对F32权重、228个残差、192个保护门完整保留。新加入保护最大绝对残差2.477142676941303e-7；全部192保护满足1/5000。存储半能量0.48892823488103215，理想半能量0.4889282325638792；因为存储点严格等式不成立，有符号差2.317153059232597e-9不作为严格可行最优性间隙。CPU1.226292秒、wall1.388938901秒、RSS27572 KiB，0次模型forward/solver/NPZ。实际二进制1536 B已保存，尚未安装到活跃模型。
 
 ## 当前执行事实
 
-belief与给定event jet的实际结果已完成并推送。HeptaRuntime主机发现仍返回tunnel_client_not_seen。本地曾恢复，Python3.13.5、NumPy2.2.4、SciPy1.15.3及固定源/归档核验后，Schur和Phase各唯一执行一次并已完整退出。Schur直接子进程CPU102.244455秒、wall133.41996437秒、RSS34080 KiB；Phase直接子进程CPU19.929082秒、wall22.755090674秒、RSS58724 KiB。父进程成本仅有截止记录，不冒称完整服务费用。当前环境再次offline，第一次只读回收在exec-server HTTP502处失败。已收到的终态和metadata与实际外层源码先行保存；全量科学raw还在原本地路径，不能标记为已上传。GitHub Actions备用入口未推送workflow、未触发科学。
+belief与给定event jet的实际结果已完成并推送。HeptaRuntime主机发现最近仍返回tunnel_client_not_seen。本地Python3.13.5、NumPy2.2.4、SciPy1.15.3及固定源/归档核验后，Schur和Phase各唯一执行一次并已完整退出。Schur直接子进程CPU102.244455秒、wall133.41996437秒、RSS34080 KiB；Phase直接子进程CPU19.929082秒、wall22.755090674秒、RSS58724 KiB。父进程成本仅有截止记录，不冒称完整服务费用。历史只读回收曾在exec-server HTTP502处失败；环境恢复后全量23份raw已成功回收并随本轮提交入库，Schur和Phase未重跑。新增F32后处理唯一执行成功。新的native环境只读检查发现本地无Torch/Transformers及固定checkpoint；原Colab运行的约606 MiB RSS也说明不能沿用纯整数后处理的512 MiB限制。GitHub Actions备用入口未推送workflow、未触发科学。
 
 没有把旧UNKNOWN改名重跑，没有小时续研任务。源码准备不等于结果通过；没有证明20小时持续执行或所有blocker闭合。
 
@@ -66,4 +66,4 @@ belief与给定event jet的实际结果已完成并推送。HeptaRuntime主机�
 
 [diffusion_reset_value_gradient_v1](../diffusion_reset_value_gradient_v1/DIFFUSION_RESET_VALUE_AND_GRADIENT_V1_ZH.md)给出常系数 Brownian 上阈值首达、严格内点reset、无限期折现的完整价值与参数梯度。正根 k 满足 sigma² k²/2 + mu k = rho，价值 V(x)=ell/rho+kappa exp(k(x-h))/(1-exp(k(r-h)))。证明处理永不触发、非爆炸、有符号成本、有界PDE解唯一性和移动边界链。固定rho下不同mu/sigma可有完全相同的价值族，不能把正向解唯一偷换成未知law唯一。Root及独立全文数学审阅通过；未做扩散模拟，没有把ODE的1/gamma路径盐跃套到Brownian样本路径。
 
-完整性状态与实际产物身份见 [RETENTION_STATUS.json](../actual_retention_v1/RETENTION_STATUS.json)。下一步按已完成任务的原路径回收，不重复科学执行；环境受阻期间继续推进可辨识性与实现审阅。
+完整实际结果、逐项误差和费用见 [ACTUAL_RESULTS_V2_ZH.md](../actual_retention_v1/ACTUAL_RESULTS_V2_ZH.md)，23份原文件身份见 [ACTUAL_RESULTS_INDEX_V2.json](../actual_retention_v1/ACTUAL_RESULTS_INDEX_V2.json)。下一步推进存储候选的native logits/greedy/EOS、同版本分块合并协议及新的留出任务；已完成数学求解保留原产物，不重复执行。

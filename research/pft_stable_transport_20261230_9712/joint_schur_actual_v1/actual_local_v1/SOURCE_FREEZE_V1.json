@@ -1,0 +1,167 @@
+{
+  "schema": "pft.incremental-schur.freeze.v1",
+  "status": "prepared-unexecuted",
+  "files": {
+    "run_schur_extension.py": {
+      "bytes": 41922,
+      "sha256": "a6ee5d65428334f64036465bc46e5c5d44762a581bfe81193545609c11668826"
+    },
+    "affine_contract.py": {
+      "bytes": 9383,
+      "sha256": "dd5a40cff35c586a1c3b6a4f882fa310b3196c41cbf8fa6af4ac9d35fa65b060"
+    },
+    "affine_linear.py": {
+      "bytes": 5686,
+      "sha256": "6d66bd12659b6181f531ea0286e2b66e59f7cfffc2d083dd3796ad3d3a4dc1c2"
+    },
+    "affine_actual_spec.py": {
+      "bytes": 6193,
+      "sha256": "1bfb7eef2eb77531b6650ba5bdd153fcee112e716df28ae1011b84d686feb0c2"
+    },
+    "EXECUTION_PROTOCOL_V1_ZH.md": {
+      "bytes": 8110,
+      "sha256": "bddc8b7d7977725bb83cd74b0c3740f0cc4672296c7dd548b6da0771601b7a64"
+    },
+    "OPERATION_BOUND_V1_ZH.md": {
+      "bytes": 4830,
+      "sha256": "79be1588ce973b7fade6f0841a079f5f15377ba220701d8592ac095846e2b947"
+    },
+    "REVIEW_SNAPSHOT_TO_FINAL_V1.diff": {
+      "bytes": 935,
+      "sha256": "5d0a8b31703f4b0942759792fe89417933048eb5ab6e9a74fa349972d3243422"
+    }
+  },
+  "review_snapshot_tree": "6c82529eb93ab67472aea41bd987f2626aaea776",
+  "dependencies": {
+    "core_commit": "784855b72a901ec361b1f5ffed3a4e91faa24383",
+    "metadata_commit": "83c1240e0cd60f8958a9e113614aac98c8843886",
+    "core_source_modified": false,
+    "old_audit_affine_lift_called": false
+  },
+  "input": {
+    "git_commit": "a70d423807d68f5ef85ccedc47e8e273e2614922",
+    "path": "research/pft_stable_transport_20261230_9712/exact_affine_actual_result_v1/AFFINE_RESULTS_ARCHIVE.zip",
+    "bytes": 2765970,
+    "sha256": "efad138bcaa85e86a703eaec5d858499de1b45a1a421741af83ee2e5f248f6aa",
+    "selected_json_members": 3,
+    "archive_open_count": 1,
+    "capsule_bytes": 42008,
+    "capsule_sha256": "77123e39b9c719feade371e0182c0c6e18ced7ede7f1312236c71673b7aeb8d8",
+    "new32": {
+      "offset": 25624,
+      "bytes": 16384,
+      "shape": [
+        32,
+        128
+      ],
+      "dtype": "float32",
+      "sha256": "24f1ffcdce6daf99d3c94b57573291faffe6754e0b139f2f74e17e0838ed85a9"
+    }
+  },
+  "problem": {
+    "d": 128,
+    "old_m": 44,
+    "added_exposed_m": 32,
+    "k": 3,
+    "head_row_ids": [
+      0,
+      2502,
+      4797
+    ],
+    "old_contract": "original fixed D, B=P K+[0,D^T]",
+    "added_contract": "exact T=P F",
+    "fresh_holdout": false,
+    "oldY_exactly_feasible": false,
+    "new_model_calls": 0,
+    "npz_decodes": 0,
+    "checkpoint_reads": 0,
+    "f32_casts": 0,
+    "physical_processes": 1,
+    "physical_coordinate_blocks": [
+      [
+        0,
+        32
+      ],
+      [
+        32,
+        64
+      ],
+      [
+        64,
+        96
+      ],
+      [
+        96,
+        128
+      ]
+    ]
+  },
+  "planned": {
+    "solve_gram_calls": 7,
+    "rhs_batches": [
+      6,
+      6,
+      6,
+      6,
+      6,
+      2,
+      3
+    ],
+    "gram_sizes": [
+      44,
+      44,
+      44,
+      44,
+      44,
+      44,
+      32
+    ],
+    "full_equality_checks_new_candidate": 228,
+    "f32_words_decoded": 10496,
+    "i64_words_decoded": 3,
+    "target_dyadics": 36
+  },
+  "bounds": {
+    "per_Work": 1500000,
+    "global_Work": 3000000,
+    "static_Work_upper": 2716015,
+    "canonical_result_bits": 32768,
+    "imported_old_output_bits": 5906,
+    "integer_multiplications": 276992,
+    "integer_additions": 284772,
+    "integer_return_bits": 565,
+    "cpu_soft_seconds": 450,
+    "cpu_hard_seconds": 460,
+    "alarm_seconds": 480,
+    "address_space_bytes": 536870912,
+    "single_cpu_affinity": true,
+    "nice_min": 15,
+    "all_four_output_caps_sum": 26378240,
+    "with_two_64KiB_logs": 26509312
+  },
+  "execution": {
+    "argv_shape": [
+      "PINNED_PYTHON",
+      "-I",
+      "-B",
+      "-S",
+      "run_schur_extension.py",
+      "FIXED_ARCHIVE",
+      "CREATE_ONLY_OUTPUT_DIR",
+      "a6ee5d65428334f64036465bc46e5c5d44762a581bfe81193545609c11668826"
+    ],
+    "route": "Root selects one currently available normal bounded route after review; no invocation prepared here",
+    "automatic_retry": false,
+    "qualification_runs": 0,
+    "actual_runs": 0,
+    "source_imports": 0,
+    "AST_checks": 0
+  },
+  "claim_limits": [
+    "Exact fixed-feature affine optimum only if complete output and exit0 pass.",
+    "An incompatible result requires directly verified physical null witness, not just elimination failure.",
+    "New exact preservation is stronger than the old raw-logit box; no statement on box feasibility if equality incompatible.",
+    "No native or F32 or decoder or generalization claim; no distributed-speed claim.",
+    "Static Work counts exclude Python internal arithmetic; full process cost requires external wait4."
+  ]
+}

@@ -1,6 +1,6 @@
 {
-  "schema": "pft.completed-local-science.retention-status.v1",
-  "scope": "Observed completed scientific processes and retained tool results. Full original scientific outputs still require local byte recovery and Git publication.",
+  "schema": "pft.completed-local-science.retention-status.v2",
+  "scope": "Three completed direct scientific processes, full original artifacts retained in this tree with exact byte identities. Later readback/recovery did not repeat scientific execution.",
   "schur": {
     "source_commit": "7dd45d79122ae19cdd0793598ee369973e0c912a",
     "exec_session_id": 83386,
@@ -102,9 +102,22 @@
       }
     },
     "metadata_projection_retained": true,
-    "full_raw_witness_retained_in_this_commit": false,
+    "full_raw_witness_retained_in_this_commit": true,
     "outer_tool_stdout_truncated": true,
-    "mathematical_rerun": false
+    "mathematical_rerun": false,
+    "full_raw_artifact_count": 11,
+    "full_raw_path": "../joint_schur_actual_v1/actual_local_v1/",
+    "full_witness_git_blob": "6934367c8e3eef6d619513bc5095032826b6e3d8",
+    "full_witness_root_readback": {
+      "blob": "6934367c8e3eef6d619513bc5095032826b6e3d8",
+      "bytes": 2778927,
+      "sha256": "7dabb75f9ca4d16675b3b6fda055dc914668eedbdc5d1797c8dcabed1d4b3031",
+      "canonical_zero_records": 228,
+      "energy_dual_and_summary_equal": true,
+      "incremental_orthogonality_record_zero": true,
+      "scientific_recomputation": false
+    },
+    "truncation_scope": "The earlier tool display remains partial and is preserved; the full original OUTER_RUN_RECEIPT.json and all scientific artifacts are now retained separately."
   },
   "phase": {
     "source_commit": "4f58edfdcb974cd6ecc3a80fa89045148fcfd51f",
@@ -143,23 +156,105 @@
       "child.stdout": {
         "bytes": 37519,
         "sha256": "2a37688e738c4a9523d357b4b74b45f7dc6abc1657ab154866876308aa032974"
+      },
+      "TERMINAL.json": {
+        "bytes": 8483,
+        "sha256": "eb0755d5f5a3dd259bef3f18318a133b81015fd3ab6ceba936057a94a6b15ba4"
       }
     },
-    "scientific_stdout_retained_in_this_commit": false
+    "scientific_stdout_retained_in_this_commit": true,
+    "full_raw_artifact_count": 4,
+    "full_raw_path": "../hcsn_phase_event_local_once_v1/actual_local_v1/",
+    "numerical_observations": {
+      "max_forward_reverse_error": 8.193445921733655e-13,
+      "predeclared_finite_difference_step": 0.00006103515625,
+      "physical14_max_error": 1.837096481882572e-10,
+      "threshold_error": 2.4169977130839015e-10,
+      "reset_error": 1.0627516644490242e-9,
+      "baseline_event_time": 0.00781319227250074,
+      "baseline_value": 129.07987749966782,
+      "threshold_gradient": 1.9442996620289266,
+      "reset_gradient": -1.8306939528406403,
+      "omitted_clock_difference": 1.1938464930365655,
+      "scope": "Fixed-instance numerical checks; no uniform interval proof or Brownian simulation."
+    }
   },
   "access": {
     "environment_id": "6b166d584c0c8191aea80432eb3cdd9c",
-    "last_user_state": "offline",
-    "one_read_attempt": "exec-server websocket HTTP 502; no read dispatched",
+    "latest_local_state": "restored; complete byte recovery succeeded",
+    "historical_read_failure": "exec-server websocket HTTP 502 before dispatch; no failed scientific run",
+    "hepta_runtime_latest_discovery": "tunnel_client_not_seen",
     "automatic_repeat_science": false
   },
   "next": {
-    "schur": "Recover and hash all original outputs, including the 2778927-byte witness; preserve completed run instead of re-solving.",
-    "phase": "Recover 37519-byte scientific stdout and original intent/stderr/terminal; inspect numerical errors and compare terminal stdout bytes.",
-    "joint_f32": "Prepared adapter requires finite metadata float correction and final peer; zero postprocessing executions so far."
+    "schur": "Native candidate forward and target/protection checks using the exact stored 1536 bytes; no further solve needed for this fixed system.",
+    "phase": "General multi-event and stochastic model integration; keep fixed-instance numerical results distinct from uniform mathematical bounds.",
+    "joint_f32": "Obtain native scores/greedy sequence including EOS. Previously exposed 32 points remain fit/protection data, not fresh holdout."
   },
   "github_actions_scientific_dispatches": 0,
   "hourly_automations": 0,
   "all_blockers_closed": false,
-  "continuous_20_hour_claim": false
+  "continuous_20_hour_claim": false,
+  "joint_f32": {
+    "schema": "pft.joint76.stored-f32.actual.v1r1",
+    "source_tree": "3378cbaad43df7b1324a0b955500fa40ae633c1f",
+    "exec_session_id": 48264,
+    "outer_exit_code": 0,
+    "request_id": "pft971240-joint76-stored-once-v1",
+    "full_raw_artifact_count": 8,
+    "full_raw_path": "../joint_schur_actual_v1/stored_f32_actual_v1r1/actual_local_v1/",
+    "binary_git_blob": "e66bb318c231279335696674966b1319963d38e2",
+    "binary_bytes": 1536,
+    "binary_sha256": "3b02be7c8a3504e9b51f84e45128973757061883c976f5b83a06f52c9b62d4a7",
+    "candidate_installed": false,
+    "native_forward_calls": 0,
+    "solver_calls": 0,
+    "npz_array_loads": 0,
+    "whole_child": {
+      "cpu_seconds": 1.226292,
+      "user_seconds": 0.8899039999999999,
+      "system_seconds": 0.336387,
+      "elapsed_parent_observation_seconds": 1.388938901000074,
+      "maxrss_kib": 27572,
+      "scope": "Direct scientific child through exit; elapsed observation includes the outer parent's short post-wait readback."
+    },
+    "diagnostics": {
+      "scope": "Presentation from sealed diagnostics only; no casts, solver, model, or extra feature products.",
+      "strict_equalities_passed": 0,
+      "strict_equalities_total": 228,
+      "protection_passed": 192,
+      "protection_total": 192,
+      "half_ulp_sufficient_passed": 192,
+      "word_differences_from_parent": 384,
+      "stored_half_energy": 0.48892823488103215,
+      "ideal_half_energy": 0.4889282325638792,
+      "signed_stored_minus_ideal": 2.317153059232597e-9,
+      "rounding_l2_squared_upper": 2.49998767415144e-15,
+      "maximum_abs_weight_error_by_row": [
+        4.157829966679087e-9,
+        6.8689621941306396e-9,
+        7.163073319613366e-9
+      ],
+      "subsets": {
+        "old_protect": {
+          "count": 96,
+          "exact_zero_count": 0,
+          "max_abs_residual": 3.078558583335944e-7,
+          "max_half_ulp_bound": 0.0000022248300454398226
+        },
+        "teacher": {
+          "count": 36,
+          "exact_zero_count": 0,
+          "max_abs_residual": 1.5890765185655464e-7,
+          "max_half_ulp_bound": 0.000002094504950748326
+        },
+        "exposed_protect": {
+          "count": 96,
+          "exact_zero_count": 0,
+          "max_abs_residual": 2.477142676941303e-7,
+          "max_half_ulp_bound": 0.0000022376905956340495
+        }
+      }
+    }
+  }
 }
