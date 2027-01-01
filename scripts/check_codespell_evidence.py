@@ -12,7 +12,7 @@ import subprocess
 import sys
 import tempfile
 
-LEDGER_DIGEST = "aa6cbe13daffea32abf024e84af559e68ce47375aa73d6ec2dffbe24aa6e1dc8"
+LEDGER_DIGEST = "90ec56ca06f9d4c92a42b8771e6cd5b9b30f304626f1ab5985f4bb99014f1b57"
 ADDENDUM_PATH = "scripts/codespell_frozen_evidence_addendum.json"
 ADDENDUM_DIGEST = "eeeb7de9859265c46cc81bf08104d49da22f90ab6cd0d801ab43f8f63009d183"
 FROZEN_COMMIT = "82655405824dbd8bd56d55fd86ae0d11ae35d849"
@@ -31,7 +31,7 @@ REVIEWED_CONFIG_PATH = "scripts/codespell_reviewed/.codespellrc"
 REVIEWED_IGNORE_PATH = "scripts/codespell_reviewed/.codespellignore"
 CURRENT_REVIEW_PATH = "scripts/codespell_current_scan_review.json"
 CURRENT_REVIEW_DIGEST = (
-    "005be86619025bcf004f291216070034b74b77f56599b7d4d9e270d1be8d4ea0"
+    "e208498f3e66618ca5094f89a6a97d8865dd5138d1c97ed839bc3224d265e883"
 )
 SKIP = (
     "./.git,"
@@ -216,8 +216,8 @@ def load_current_review(data, expected_digest):
             ):
                 raise ValueError("invalid or duplicate current diagnostic")
             expected[key] = count
-    if len(paths) != 31 or sum(expected.values()) != 132:
-        raise ValueError("current review scope must remain 31 files and 132 findings")
+    if len(paths) != 29 or sum(expected.values()) != 130:
+        raise ValueError("current review scope must remain 29 files and 130 findings")
     warnings = Counter()
     for entry in review["existing_encoding_warnings"]:
         path = canonical_path(entry["path"])
@@ -512,11 +512,11 @@ def main():
         verify_frozen_bindings(root, addendum)
         verify_findings(findings, current_expected)
         print(
-            "The original 220 diagnostics and 16 encoding warnings match their "
-            "original source, configuration and ignore-file bytes. "
+            "The reviewed 220 diagnostics and 16 encoding warnings match their "
+            "reviewed source, configuration and ignore-file bytes. "
             "The separate 4 frozen publication diagnostics match their "
             "source, freeze and manifest bindings. "
-            "The current full-repository scan matches exactly 132 diagnostics "
+            "The current full-repository scan matches exactly 130 diagnostics "
             "and 3 encoding warnings, with all configuration and exact-line "
             "exclusions bound to their reviewed bytes. "
             "No additional spelling diagnostic was accepted."

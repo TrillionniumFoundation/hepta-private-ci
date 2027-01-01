@@ -707,30 +707,6 @@
       ]
     },
     {
-      "path": "research/ndu_portfolio_continuation_20261229/uniformization41_actual_v3/science_source/candidate/METHOD_AND_BOUNDS_V1_ZH.md",
-      "blob": "13c5fdb03ba5e17200c1d97f40762c9b0346d321",
-      "review_basis": "mathematical identifier or published author address",
-      "diagnostics": [
-        {
-          "line": 72,
-          "diagnostic_sha256": "b9692d0c0cadcf75bc0100dc21747578134f228289153e5ea02d4f36a5545a0e",
-          "count": 1
-        }
-      ]
-    },
-    {
-      "path": "research/ndu_portfolio_continuation_20261229/uniformization41_actual_v3/science_source/reference/basis/CANDIDATE_METHOD_AND_BOUNDS_V1_ZH.md",
-      "blob": "13c5fdb03ba5e17200c1d97f40762c9b0346d321",
-      "review_basis": "mathematical identifier or published author address",
-      "diagnostics": [
-        {
-          "line": 72,
-          "diagnostic_sha256": "b9692d0c0cadcf75bc0100dc21747578134f228289153e5ea02d4f36a5545a0e",
-          "count": 1
-        }
-      ]
-    },
-    {
       "path": "research/ndu_portfolio_continuation_20261229/belief_ndu_encoder_theory_v1/source/basis/PORTFOLIO_SEMANTICS_AND_FINITE_CTMC_V2_ZH.md",
       "blob": "42d095ff347965d9b5325c68ab4650c2c82f2857",
       "review_basis": "mathematical identifier or published author address",
@@ -765,5 +741,44 @@
       "to_encoding": "iso-8859-1",
       "count": 1
     }
-  ]
+  ],
+  "retired_entries": [
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/uniformization41_actual_v3/science_source/candidate/METHOD_AND_BOUNDS_V1_ZH.md",
+      "blob": "13c5fdb03ba5e17200c1d97f40762c9b0346d321",
+      "review_basis": "mathematical identifier or published author address",
+      "diagnostics": [
+        {
+          "line": 72,
+          "diagnostic_sha256": "b9692d0c0cadcf75bc0100dc21747578134f228289153e5ea02d4f36a5545a0e",
+          "count": 1
+        }
+      ],
+      "retired_at_source_commit": "80bcd725e6f63c47dd23ec49f16b568b643adb12",
+      "retirement_reason": "This exact extracted source path is absent in both the fixed c35 base inventory and the PR head. Retained originals/PACKET.json and originals/PUBLIC_SOURCE.py remain independently bound. This retired entry is provenance only and cannot authorize current scanner output."
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/uniformization41_actual_v3/science_source/reference/basis/CANDIDATE_METHOD_AND_BOUNDS_V1_ZH.md",
+      "blob": "13c5fdb03ba5e17200c1d97f40762c9b0346d321",
+      "review_basis": "mathematical identifier or published author address",
+      "diagnostics": [
+        {
+          "line": 72,
+          "diagnostic_sha256": "b9692d0c0cadcf75bc0100dc21747578134f228289153e5ea02d4f36a5545a0e",
+          "count": 1
+        }
+      ],
+      "retired_at_source_commit": "80bcd725e6f63c47dd23ec49f16b568b643adb12",
+      "retirement_reason": "This exact extracted source path is absent in both the fixed c35 base inventory and the PR head. Retained originals/PACKET.json and originals/PUBLIC_SOURCE.py remain independently bound. This retired entry is provenance only and cannot authorize current scanner output."
+    }
+  ],
+  "current_source_retirement_review": {
+    "authority": "Current maintenance-task authorization to diagnose and repair PR 8937 Codespell blockers.",
+    "reviewed_source_commit": "80bcd725e6f63c47dd23ec49f16b568b643adb12",
+    "base_commit": "c35d156a427628d229815809c625285c86841741",
+    "prior_review_sha256": "005be86619025bcf004f291216070034b74b77f56599b7d4d9e270d1be8d4ea0",
+    "retired_diagnostic_paths": 2,
+    "retired_diagnostic_occurrences": 2,
+    "review_method": "Checked the complete fixed-base Git inventory and exact-path GitHub reads at the PR head. Remove only the two absent extracted-file coordinates from the live expectation; preserve their full prior entries here. All remaining file, diagnostic, warning and scanner-configuration identities are unchanged. A reintroduced path receives no exception from retired_entries."
+  }
 }
