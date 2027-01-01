@@ -24,6 +24,10 @@ Pocket4 base 为 643,835,514 字节、170 个 tensor，含 321,908,995 个 F16 �
 
 Parent/child 共有部分 2,214 个值改变，child 新增 66 个 ACT 参数。正式评价在加载 child 前保存 parent 的 zero-B ACT，并在完成后恢复全部 factor 原字。base 冻结、RNG 不变和 factor 恢复检查均通过。
 
+### 当前训练与版本复查
+
+纽约 22:02–22:07 的新只读快照确认：训练/评估/feed 服务 active，但任务队列为 114 完成、2 失败、0 RUNNING、0 ADMITTED，等待新成熟标签。注册仍是 child8fe51f…、job c216bb…；114 个 artifact metadata 中按 mtime 最新的仍是该子版本。两份小 adapter、父子 metadata、当前训练配置和九份关键源码均匹配冻结身份，没有发现新 Checkpoint。base 只核 stat 版本，未重新读643MB。NO_FORWARD_TRIAL / NO_CONTINUOUS_OPEN_WINDOW_FITS 是窗口状态，不能当作性能否决。canonical owner 未连接，自动交易 false。[快照与来源](pocket4/current_metadata_v4/REPORT_ZH.md)
+
 ### 实际完整前向
 
 纽约 2026-12-31 20:13 左右的资源观察显示约 14.696 GiB 可用内存、PSI full avg10/60=0，满足原 8 GiB 门槛。队列为 114 完成、2 失败、0 运行，控制器等待新的成熟标签；不能把这一状态描述为仍有训练 worker 正在运行。
@@ -72,6 +76,15 @@ ACT 的原温度 2688.9150390625 把 child 的 p(ACT) 映射到 0.71641175935351
 真实费用、成交滑点、容量和仓位尚未识别，PnL 与全局 NDU 收益仍未知；没有把费用假定为零。公开证据见 [heptatrader PR #548](https://github.com/TrillionniumFoundation/heptatrader/pull/548)，私有逐行输出保存在 Library。
 
 正常 Colab 公共 ML CPU 路线现已实际完成本轮合成 HMM；它没有上传 Pocket4 base 或私有市场材料。私有 checkpoint 的正式云合同仍须适配 643 MB 输入，Kaggle 私有 owner/版本绑定仍待闭合。
+
+
+### 固定消费层的可达集合与已有回滚资格
+
+[容量与已有资格整合](pocket4/CAPACITY_AND_EXISTING_QUALIFICATION_ZH.md)对应 HeptaTrader 新提交 b939d5139a3b5c8c34b765a19d71f6abc019b6ba，完整目录 195 文件。固定 child 与独立 parent 比较器均排除类别 0、1、4、5、6 成为 PRICE argmax；保持原先验/中心化统计，即使将混合权重放宽至原 cap 仍被排除。child cap=0.09029649466914888，五类的必要权重下界均超过它。类别 2/3 只是未被排除；Brier、校准和 NDU 不在此 argmax 结论范围内。
+
+Agent inspect 原型已经完成一次参数/接口执行，21 次合法调用、8 次非法输入拒绝，源审与实际独审通过，新增模型、consumer、拟合和85行读取均为0。这个结果可以提前停止特定无效权重搜索，但不自动授权改先验、cap或消费层，也不把强收缩本身判为质量缺陷。
+
+实际模型使用跨选项共享 scorer，原32行 A7/A10 的 merged 预算界有固定缓存与算术前提。补充核对相同身份 A14/A15 原件后，完整 encoder 数值一致性和真实因子/Adam 故障恢复已有有限资格：146 次历史完整前向、72 对 logits 字一致；20 次合成更新加8次参考更新。它们没有在本轮重放，也不证明新目标训练、未暴露数据质量或生产准入。后续不再把这两项已有资格列成“从未执行”的 blocker。
 
 ## 真实 HCSN 实验
 
@@ -401,6 +414,14 @@ Reset 的额外支付另计。若聚合跳跃 A=M+B 满足 d⟨M⟩≤Vdt、|dB|
 
 这些界没有确认真实 HeptaTrader 的停止、支付或 reset 强度；ρ=0 另需累计收益的二阶尾部。详见 [完整 r2 证明](new_math_supplements/continuous_first_passage_v2/r2/CONTINUOUS_TIME_FIRST_PASSAGE_NDU_BRIDGE_ZH.md)与[独审](new_math_supplements/continuous_first_passage_v2/r2/INDEPENDENT_REVIEW_ZH.md)。
 
+### 条件矩参数的无梯度可行性修复
+
+新增证明和独审已给出可执行的参数规则。对同一策略的有界剩余收益 G∈[-C,0]，条件矩必须满足 d²≤f≤-Cd。即便 d 和 f 分别正确舍入到 F32，也可能产生负方差：确定收益−1/10 的独立舍入给 f−d²=−9395241/2^54。固定序列化 d，将 f 投影到 [ceilF32(d²),-Cd]，并从同一 d 精确生成第二行的 2d，可无梯度恢复矩可行性。该投影固定 d 时逐坐标改变量最小；实际两行 L1 编辑量为 3||δd||1+||δf||1。
+
+对 C=2^k、0≤k≤63，已推导包括次正规数的统一量化界，以及全局 F、固定策略库 regret 和候选接受下界。条件独立、真实状态矩和误差来源仍是必要前提；修好辅助矩并不自动改变被执行策略的真实收益。原生实现正在单独准备，数学通过不等于新内核已执行。[负域证明及独审](new_math_supplements/f32_moment_projection_v1/)
+
+有符号收益扩展把 F 对均值的误差系数改为 1+βM。若 Call/Put 可同时组成仓位，必须保存交叉矩 E[G_cG_p|Z]；两个边际矩头不足。PSD 也不足以证明有界联合 law 可行。v2 明确条件于同一已实现信息、组合权重确定，并使用覆盖全部组合收益的界；保留 v1 的量词缺口。[有符号与联合矩 v2](new_math_supplements/signed_joint_moments_v2/SIGNED_RETURN_JOINT_MOMENT_NDU_ZH.md)、[独审](new_math_supplements/signed_joint_moments_v2/INDEPENDENT_REVIEW.json)
+
 ## 最新文献与实际复现范围
 
 检索日期2026-12-31。以下12月成果按arXiv预印本和作者仓库记录；论文中的作者结果与本项目执行结果分别列出。[此前检索与源码审计](LITERATURE_REVIEW.md)、[12月更新](WSP_DECEMBER_UPDATE_ZH.md)。
@@ -413,6 +434,8 @@ Reset 的额外支付另计。若聚合跳跃 A=M+B 满足 d⟨M⟩≤Vdt、|dB|
 | [LoopedWSP，2612.41432](https://arxiv.org/abs/2612.41432)；[官方仓库](https://github.com/mbzuai-oryx/LoopedWSP) | 循环结构提供计算过程，直接写入权重能实现算法；公开Maze规模结果是作者报告。 | 固定官方commit，完成16个5×5可解maze、3臂加恢复探针，共49个真实forward；全循环16/16，单循环及一个权重清零均0/16。不是完整MazeHard复现，单循环也不是梯度基线。 |
 | [WSP as Compilation，2612.46094](https://arxiv.org/abs/2612.46094) | 将已知算法/结构编译为权重，与从数据发现未知行为是不同任务。 | 对官方编译器的边界、dead-unit和大M条件做过定向源码/功能审核；不能直接推为checkpoint质量提升。 |
 | [Systematic Study，2612.48142](https://arxiv.org/abs/2612.48142)；[官方仓库](https://github.com/Jiawen-Dai/Systematic-Study-WSP) | 直接观察权重、少量标签和工具反馈下，能力受任务与表示约束；数据拟合和教师信息的作用必须计账。 | 用来校准“无需梯度”的定义，未冒充作者全部任务复现。 |
+
+追加核对了 12月30日 Systematic Study、12月9日 From Diagnosis to Repair、consumer/解码对照与官方 REA 接口。[最新原始来源及方法判断](literature_refresh_v2/LATEST_PRIMARY_AND_REA_ZH.md)。
 
 这些结果支持将GPT用作结构化编辑规划器：阅读架构、追踪真实参数消费、调用闭式解/约束求解器、构造候选，再用目标任务与回滚证据验收。它们没有证明任意大模型的缺陷可以从权重数值中直接读出并保证修复。
 
@@ -441,6 +464,9 @@ posterior 联合 shadow 的浮点 head 使用 NumPy，该实验的 HIA 原生部
 新 stdlib 夹具外部 exit 0，默认导入 4 次 pyc 拒读、source-only 为 0，双方读取 4 个绑定源并得同值 3。它不能解释旧 v5 未记录的拒读路径；旧 strict 失败保持不变。新 shadow 来源准入与真实成功不回填旧执行记录。
 
 [子系统设计](WSP_SYSTEM_DESIGN_ZH.md)、[原生接线](WSP_NATIVE_COMPONENT_INTEGRATION_ZH.md)、[Runtime PR #764](https://github.com/TrillionniumFoundation/hepta-runtime/pull/764)。
+
+
+当前新的 C=1、两状态 F32 矩 guard 仍在源码资格阶段。正常 Colab 的只读检查已完成，qiqian 有1个未显式绑定的现存 runtime，ready=false；全账户只读检查原任务已启动，但后续 status/read 报 Internal error，终态 UNKNOWN。未借用该现存 runtime，未重放状态不明请求，新 guard 的科学派发为0。[当前资源观察](runtime_capabilities_refresh/NORMAL_CLOUD_READINESS.json)。这不抹去此前正常 Colab HMM 完成及释放 runtime 的实际记录。
 
 ## 仓内相关主线的最新核对
 
@@ -493,8 +519,8 @@ C1 的共享 writer/历史读取组合 23 个选中测试通过；CLI 两项通�
 
 - [hepta-private-ci PR #8903](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8903)：真实重建对照、posterior、电路映射、全局规划、数学推导及本报告。
 - [hepta-runtime PR #764](https://github.com/TrillionniumFoundation/hepta-runtime/pull/764)：原生事务实际结果，已推提交23bc28d514c31ee49eb3f88a90a069bc15c789f7。
-- [heptatrader PR #548](https://github.com/TrillionniumFoundation/heptatrader/pull/548)：完整170次前向、当前指针与聚合机制诊断，已推提交6c4a3186f053bb186606af329a81e1186393a861。
+- [heptatrader PR #548](https://github.com/TrillionniumFoundation/heptatrader/pull/548)：完整170次前向、当前指针与聚合机制诊断，已推提交b939d5139a3b5c8c34b765a19d71f6abc019b6ba。
 - [完整目录清单](ARTIFACT_MANIFEST.json)保留每个文件的字节数、SHA-256及Git blob身份，排除自身哈希。
-- Library私有证据包第7版为25,098,494字节、561成员，SHA-256 fa9d37df5530869e3025bf4da1cbf2656cee0ecb7585d40d3f6855e6713ce312；保留原558成员，并新增115成员的HIA Q29完整实际包及54成员的Pocket4固定consumer独审包。其后增量以研究分支及对应独立记录为准。
+- Library私有证据包第7版为25,098,494字节、561成员，SHA-256 fa9d37df5530869e3025bf4da1cbf2656cee0ecb7585d40d3f6855e6713ce312；保留原558成员，并新增115成员的HIA Q29完整实际包及54成员的Pocket4固定consumer独审包。其后增量以研究分支及对应独立记录为准。旧 A14/A15/portable 原文件的重新包装遇到控制面错误，Pocket 提交状态 UNKNOWN、ROG 未派；不能声称这些缺失旧归档已恢复，详见[保全状态](pocket4/old_archive_preservation_v1/PRESERVATION_STATUS_PROJECTION.json)。
 
 仓库当前均为public，只提交研究源码、合成实验及经筛选的聚合证据。Pocket4原checkpoint、私有行情逐行材料及凭据未上传公共Git。生产参数未采用任何候选，共享main未合并或强推。

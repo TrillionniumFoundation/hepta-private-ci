@@ -16,18 +16,22 @@
 
 [Q29 完整实际证据](moment_bank_hia_native_v1/actual_complete_v1/README_ZH.md) 保留原冻结、首次派发、外层终态和四个输出。旧云端 source 暂存与 retirement 仍 UNKNOWN；本地实际首次科学运行没有重放它，也不把它改写为成功。
 
+[消费层容量与已有资格](pocket4/CAPACITY_AND_EXISTING_QUALIFICATION_ZH.md)新增目标限定的 Agent inspect：固定 profiles 下5类不能成为 PRICE argmax，Brier/NDU 仍需分别分析。原32行 A14/A15 已有完整 encoder 和六因子/Adam 回滚的有限资格；本轮只读复核原件。最新 Pocket 快照为等待成熟标签、0 running。
+
 ## 数学与上游研究
 
 已补充实际 48 维电路、联合状态 (p,s,t) 的充分性边界、全局 NDU 的 W2 迁移、离散与连续 First-Passage 截断、Reset 计数和随机策略与组合收益的区别。[连续时间 r2](new_math_supplements/continuous_first_passage_v2/) 保留 r1 原缺口及拒绝审查，明确区分简单点过程与批量 Reset。
 
 [主分支定域更新](read_only_main_increment_v2/LATEST_MAIN_SCOPED_REVIEW_ZH.md) 固定 main 997da698，逐字核对 56 份原文，更新 Gap22 有限实际资格。compare 300 文件截断，不能据此声称完整全仓审计。真实法则、物理费用、内容质量与全动态全局 gap 仍需闭合。
 
+新增[条件矩 F32 可行性投影](new_math_supplements/f32_moment_projection_v1/)和[有符号组合交叉矩](new_math_supplements/signed_joint_moments_v2/)均已独立审查，明确各自支持域与误差界。新 C=1 HIA guard 尚未科学执行。最新原始论文与官方 REA 工具见[文献更新](literature_refresh_v2/LATEST_PRIMARY_AND_REA_ZH.md)。
+
 ## 提交与保存
 
 - [Runtime PR #764](https://github.com/TrillionniumFoundation/hepta-runtime/pull/764)：原生字段 shadow 与完整 Q29 实际，已推 23bc28d。
-- [HeptaTrader PR #548](https://github.com/TrillionniumFoundation/heptatrader/pull/548)：完整 170 次前向、固定 consumer 实际与独审，已推 6c4a318。
+- [HeptaTrader PR #548](https://github.com/TrillionniumFoundation/heptatrader/pull/548)：完整 170 次前向、固定 consumer 实际与独审，已推 b939d51。
 - [本仓 PR #8903](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8903)：研究、证明、复现和聚合证据。
 
 [完整清单](ARTIFACT_MANIFEST.json) 记录其余成员的字节数、SHA256 与 Git blob。Library 第 7 版私有证据包保存旧失败和原始逐行输出，25,098,494 字节、561 外层成员。public Git 仅含研究代码、合成实验与筛选后的聚合证据。
 
-真实状态充分性、停止/Reset 与费用身份、真实 Call/Put/Continue、两个 high-hazard 门、固定 consumer 的可表达能力、预算约束真实权重编译、正式 HIA owner/并发/崩溃恢复仍需闭合。没有周期续研任务或用长实验时长代替研究；连续 20 小时目标尚未完成。
+真实状态充分性、停止/Reset 与费用身份、真实 Call/Put/Continue、两个 high-hazard 门、固定 consumer 之外的目标可达性、预算约束真实权重编译、正式 HIA owner/并发/崩溃恢复仍需闭合。没有周期续研任务或用长实验时长代替研究；连续 20 小时目标尚未完成。

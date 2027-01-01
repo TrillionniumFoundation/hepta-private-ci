@@ -1,0 +1,125 @@
+{
+  "schema": "hepta.f32-moment-feasibility-independent-math-review.v1",
+  "source_tree": "0cc99bb4dbdeec4ade28c9049fd92f554d9e788d",
+  "reviewer": "shadow_resume",
+  "mathematical_review_pass": true,
+  "source_execution_admitted": false,
+  "scope": "Pure proof for bounded nonpositive payoffs and a coherent two-row moment layout",
+  "bindings": [
+    {
+      "path": "F32_MOMENT_FEASIBILITY_REPAIR_AND_NDU_BOUND_ZH.md",
+      "git_blob_sha": "68611dd90dfe1b3e06d795ef3e4f709f0f8e0e19",
+      "bytes": 11605,
+      "sha256": "b385a860259baaaed225c7de22a08ab5a4b17e65affc4fe84d5646eec630b1dd"
+    },
+    {
+      "path": "F32_MOMENT_QUANTIZATION_AND_EDIT_BUDGET_ZH.md",
+      "git_blob_sha": "76d62a7b59c52133dd84a94f1af872f8059cb383",
+      "bytes": 5266,
+      "sha256": "831ada80fd6e7883aa939cc8b6c2fb3469003d47ffca6b86df406f793234ad7e"
+    },
+    {
+      "path": "MANIFEST.json",
+      "git_blob_sha": "8a9e2ef53f86770c6d0c7afeb7d7b8208b31fe6c",
+      "bytes": 1891,
+      "sha256": "b7f720d7651419a409d9ff03144d01154eacc24ddb95e313ccf56ebc640ae6ff"
+    },
+    {
+      "path": "QUANTIZATION_SUPPLEMENT_MANIFEST.json",
+      "git_blob_sha": "767324b323dcacac52eb78a2858a02372ec15bff",
+      "bytes": 1023,
+      "sha256": "a3b9ff93f8cf5ffc5f834c0951ab28ff3c52aa0f9dee493ec3ec12e5f421baf1"
+    }
+  ],
+  "claims_verified": [
+    {
+      "claim": "Moment feasibility and all-input variance",
+      "result": "PASS",
+      "detail": "d in [-C,0], d²<=f<=-Cd are necessary and sufficient: mix a point mass at d with an endpoint Bernoulli law. Degenerate endpoints need no division. Conditional independence then gives q=t1+2sd+pf. Total variance decomposes into nonnegative conditional variances plus Var(r_i+d_i). Feasible p_i=0 implies s_i=t_i=0."
+    },
+    {
+      "claim": "F32 endpoints and subnormals",
+      "result": "PASS",
+      "detail": "C=2^k,0<=k<=63 ensures C²<=2^126 and 2d_hat has magnitude <=2^64. Scaling d_hat by C is exact and finite, including subnormal inputs. U=-Cd_hat is a representable upper bound on exact d_hat², so ceilF32(d_hat²) exists and L<=U. Both d copies must be generated from the same serialized value."
+    },
+    {
+      "claim": "Uniform quantization radius",
+      "result": "PASS",
+      "detail": "The maximum F32 gap below the exact endpoint C is C2^-24, giving RN32 error <=C2^-25. Likewise f rounding error <=C²2^-25 and upward-rounding overshoot <=C²2^-24. The lower interval displacement is <=2C(C2^-25)+C²2^-24=C²2^-23; the upper displacement is <=C²2^-25. Projection therefore gives e_f<=C²2^-23, including subnormals."
+    },
+    {
+      "claim": "Global F error",
+      "result": "PASS",
+      "detail": "The realizable moment domain K_M is convex. F_m belongs to [1-beta*M,1], and |F_q|<=beta/2. Segment integration gives |delta F|<=(L_m+beta*B)e_d+(beta/2)e_f with L_m=max(1,beta*M-1), hence L_m=1 when beta*M<=2. Substitution yields (L_m+beta*B)C2^-25+beta*C²2^-24. This concerns one global terminal-law F, not recursively composed risk objectives."
+    },
+    {
+      "claim": "Finite bank and acceptance",
+      "result": "PASS",
+      "detail": "For each fixed legal policy, a numeric interval plus semantic error gives [a_pi-e_pi,b_pi+e_pi]. Best upper minus selected lower proves the stated regret bound; uniform semantic error and eta proxy-optimality give eta+2e. Strict true improvement requires a_new-e_new>b_old+e_old under one actual objective/information class. If 0<h'<=H, positive F gap g implies U gap >=g/H."
+    },
+    {
+      "claim": "Exact edit geometry and budgets",
+      "result": "PASS",
+      "detail": "Coherent stored rows [d,1,0],[f,2d,1] have edit L1=3||delta d||1+||delta f||1 and numerical L0=2 count(delta d!=0)+count(delta f!=0). Fixed-d interval projection minimizes every coordinate absolute edit. For a coherent parent d_hat=RN32(d), second copy=2d_hat and f_old=RN32(f), f-only cost <=5nC²2^-25. Violation lower bounds follow from alpha<=|delta f|+2C|delta d| and zeta<=|delta f|+C|delta d|; coordinate lower bounds add."
+    }
+  ],
+  "implementation_boundaries": [
+    "Exact RN32 of the mathematical coefficient is assumed. An unqualified binary64 conversion followed by binary32 can double-round near a tie; conversion needs exactness or its own error certificate.",
+    "ceilF32 must compare with the exact square of serialized d, not a square rounded first in F32. In the stated domain the exact square has at most 48 significant bits and exponents [-298,126], so a separately qualified binary64 product can represent it exactly.",
+    "k>=0 is substantive: negative k can underflow U and destroy a nonempty F32 interval. k<=63 ensures finite C². Hardware FTZ/DAZ must not silently replace subnormals with zero.",
+    "The shared 2d column must be generated from serialized d_hat. The phrase coherent independent RN32 compilation means independent d/f rounding followed by exact doubling, not independent rounding of the two real d copies.",
+    "The all-input certificate requires feasible true p,s,t and exact affine arithmetic. Dot rounding, NDU ABI, fixed-point scaling, state calibration and model/transition errors remain separate.",
+    "The F segment bound requires both moment pairs in K_M. An unrepaired negative-variance old proxy cannot be treated as a feasible endpoint.",
+    "Repairing an estimator for one fixed executed policy does not change that policy's actual law. It alone proves no actual F improvement; old/new strategy acceptance requires valid semantic and numeric evidence for each.",
+    "These unweighted edit-distance formulas do not replace the original HCSN RMS-weighted absolute L1<=4 contract or establish moment semantics for its existing 2x48 classification head.",
+    "Numerical L0/L1 omit negative-zero bit normalization, storage aliasing and byte counts. Exact physical byte diffs require separate accounting.",
+    "Fixed-d optimality is not a globally optimal joint edit. The necessary radius need not be attained by a discrete F32 candidate.",
+    "Projection establishes a feasible auxiliary law, not the market law or a realizable policy. True-coefficient error bounds cannot be inferred from arbitrary trained weights.",
+    "All per-family quality gates, state/Reset/Call-Put/Belief/Continuation-Q constraints, source identity, rollback and production gates remain."
+  ],
+  "diagnostic_counterexamples": [
+    {
+      "name": "Repeated column independent rounding",
+      "construction": "Exact d=-2^-150 has RN32(d)=-0, canonically +0, whereas RN32(2d)=-2^-149. Independently casting both real columns violates coherence; the f-only budget then cannot omit repairing the second column.",
+      "scientific_execution": false
+    },
+    {
+      "name": "Conditional covariance is essential",
+      "construction": "One declared state, R uniform on {-1,0}, G=R gives d=-1/2,f=1/2,p=1,s=-1/2,t=1/2. The independent-interface formula gives q=3/2; true Y=R+G gives q=2. Zero d/f error does not remove an omitted conditional covariance.",
+      "scientific_execution": false
+    },
+    {
+      "name": "Smallest nonzero subnormal",
+      "construction": "With C=1 and serialized d=-2^-149, exact d²=2^-298, L=U=2^-149. Projection remains feasible, and its uniform absolute bound covers the case.",
+      "scientific_execution": false
+    }
+  ],
+  "declared_scalar_integer_witness": {
+    "scope": "DECLARED_SCALAR_COUNTEREXAMPLE_ONLY",
+    "old_variance_numerator": "-9395241",
+    "new_variance_numerator": "7381975",
+    "denominator_power": 54,
+    "identities_pass": true,
+    "new_model_or_native_calls": 0
+  },
+  "review_execution_accounting": {
+    "original_source_files_read": 4,
+    "scalar_integer_variance_identities_checked": 2,
+    "model_calls": 0,
+    "head_readouts": 0,
+    "native_loads": 0,
+    "native_calls": 0,
+    "compiler_calls": 0,
+    "bank_decodes": 0,
+    "dp_or_law_enumerations": 0,
+    "reference_solvers": 0,
+    "new_samples": 0,
+    "training_steps": 0,
+    "checkpoint_edits": 0,
+    "production_adoptions": 0
+  },
+  "mathematical_revisions_required": false,
+  "future_implementation_source_review_required": true,
+  "source_tree_unchanged": true,
+  "git_ref_updates": 0
+}
