@@ -365,6 +365,13 @@ public final class HcsnLocalInferenceAdapter implements LocalInference {
         MobiMindPrivateFiles.writeNew(new File(value.directory,"LEASED-READY.json"),ready.toString().getBytes(StandardCharsets.UTF_8));
         current(value,exact,deadline);value.ready=true;
     }
+    private HiaCheckedRetireDrainNpuBusinessProvider.CurrentTask bindBusinessTask(final Binding value,final CurrentTask exact){
+        return new HiaCheckedRetireDrainNpuBusinessProvider.CurrentTask(){
+            public HiaCheckedRetireDrainNpuBusinessProvider.RuntimeIdentity runtimeIdentity(){return businessIdentity();}
+            public String boundTaskId(){return value.taskId;}
+            public void requireCurrent(long deadline)throws Exception{current(value,exact,deadline);requireNpuNotes(exact);}
+        };
+    }
     private LeasedStemHtpDense.TaskScope bindLeasedHtp(final Binding value,final CurrentTask exact){
         return new LeasedStemHtpDense.TaskScope(){
             public String taskId(){return value.taskId;}
@@ -620,13 +627,6 @@ public final class HcsnLocalInferenceAdapter implements LocalInference {
         if(!configuration().hcsnNpuBusinessConfiguration())throw new IllegalStateException("NPU business profile absent");
         return new HiaCheckedRetireDrainNpuBusinessProvider.RuntimeIdentity(configuration().profile.id,
                 configuration().profile.architecture,modelSha256(),editEpoch(),runtime.id,runtime.source.sha());
-    }
-    private HiaCheckedRetireDrainNpuBusinessProvider.CurrentTask bindBusinessTask(final Binding value,final CurrentTask exact){
-        return new HiaCheckedRetireDrainNpuBusinessProvider.CurrentTask(){
-            public HiaCheckedRetireDrainNpuBusinessProvider.RuntimeIdentity runtimeIdentity(){return businessIdentity();}
-            public String boundTaskId(){return value.taskId;}
-            public void requireCurrent(long deadline)throws Exception{current(value,exact,deadline);requireNpuNotes(exact);}
-        };
     }
     private void openNpuBusiness(Binding value,CurrentTask exact,HcsnModel model,long deadline)throws Exception{
         current(value,exact,deadline);requireNpuNotes(exact);

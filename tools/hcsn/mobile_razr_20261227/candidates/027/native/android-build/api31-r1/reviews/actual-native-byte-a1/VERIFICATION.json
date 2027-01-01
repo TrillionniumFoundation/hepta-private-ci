@@ -1,0 +1,157 @@
+{
+  "actual_command_logs_verified": 42,
+  "actual_qnn_execution_qualified": false,
+  "actual_successful_commands": 21,
+  "all_dependencies_bound_to_captured_sources_or_sdk_inventory": true,
+  "android_elf_note": {
+    "api": 31,
+    "ndk": "r26c",
+    "ndk_build": "11394342"
+  },
+  "android_library_executed_by_auditor": false,
+  "app_uid_admission_qualified": false,
+  "business_qualified": false,
+  "collection_files_verified": 92,
+  "collection_index_verified": true,
+  "compiled_translation_units": [
+    "htpa_scope.c",
+    "htpa_bridge.c",
+    "htpa_backend_qnn.c",
+    "htpa_jni.c",
+    "lsq_qnn_bank.c",
+    "probe_runtime.c",
+    "lsq_parameters.c",
+    "lsq_precision.c",
+    "lsq_output_guard.c",
+    "probe_integrity.c",
+    "jni_abi_guard.c"
+  ],
+  "compiler_dependency_closure": 157,
+  "completion_marker": {
+    "bytes": 1256,
+    "sha256": "f41cbc39c8de403750e19588872e6d1d4502898e5a744b42b2ac12add8fb961a"
+  },
+  "device_operations": 0,
+  "elf_load_segments": [
+    {
+      "alignment": 16384,
+      "filesz": 176772,
+      "flags": 4,
+      "memsz": 176772,
+      "offset": 0,
+      "vaddr": 0
+    },
+    {
+      "alignment": 16384,
+      "filesz": 38256,
+      "flags": 5,
+      "memsz": 38256,
+      "offset": 176784,
+      "vaddr": 193168
+    },
+    {
+      "alignment": 16384,
+      "filesz": 1216,
+      "flags": 6,
+      "memsz": 1216,
+      "offset": 215040,
+      "vaddr": 247808
+    },
+    {
+      "alignment": 16384,
+      "filesz": 40,
+      "flags": 6,
+      "memsz": 272,
+      "offset": 216256,
+      "vaddr": 265408
+    }
+  ],
+  "exact_compile_and_link_argv_verified": true,
+  "exact_jni_exports": [
+    "Java_org_trillionnium_hepta_hcsn_renewal_LeasedStemHtpNative_nativeAllocate",
+    "Java_org_trillionnium_hepta_hcsn_renewal_LeasedStemHtpNative_nativeBeginEvent",
+    "Java_org_trillionnium_hepta_hcsn_renewal_LeasedStemHtpNative_nativeClose",
+    "Java_org_trillionnium_hepta_hcsn_renewal_LeasedStemHtpNative_nativeDense",
+    "Java_org_trillionnium_hepta_hcsn_renewal_LeasedStemHtpNative_nativeOpen",
+    "Java_org_trillionnium_hepta_hcsn_renewal_LeasedStemHtpNative_nativeRetire"
+  ],
+  "independent_static_tools": {
+    "bytes": 3563,
+    "path": "/workspace/scratch/daf91a501abb/continuation028/hexagon-build-r1/reviews/actual-native-byte-a1/STATIC-COMMANDS.json",
+    "sha256": "a6354777d60a8b1247f71757c0320429cf83c37e77b404847a2988acf953010d"
+  },
+  "jni": {
+    "bytes": 229560,
+    "path": "/home/qq/hepta-razr-daf91a-20261231/release022/continuation028-native-api31-build-r1/libhepta_leased316_htp.so",
+    "resolved_path": "/home/qq/hepta-razr-daf91a-20261231/release022/continuation028-native-api31-build-r1/libhepta_leased316_htp.so",
+    "sha256": "5851dac0ceecef1f16d76c3607632ce5f35ddb07f128bd63794b671e724646ca"
+  },
+  "link_map_and_dependency_files_are_current_collected_auxiliary_readbacks": true,
+  "link_map_selected_original_crts_at_real_api31_paths": true,
+  "marker_result_manifest_source_descriptor_elf_chain_verified": true,
+  "needed": [
+    "libdl.so",
+    "libm.so",
+    "libc.so"
+  ],
+  "new_android_compile_by_auditor": false,
+  "new_jni_16k_loads": true,
+  "next_gate": "APK Java/ABI/DEX/signing/deployment chain, then App UID affine/full11-dense/owner-close on the protected background display",
+  "original_input_bytes_unchanged": true,
+  "original_source_pins_and_generated_guard_verified": true,
+  "passed": true,
+  "producer": {
+    "bytes": 37407,
+    "sha256": "1fc711429d388f088030c3f3ca6a3a6a56794892d230ade04efa0420a54f5791"
+  },
+  "relro_now_nonexec_stack": true,
+  "schema": "hepta.htp316.actual-native-byte-verification.v1",
+  "scope": "ACTUAL_ANDROID_BUILD_AND_ELF_READBACK_ONLY",
+  "sdk_crt_and_platform_objects_directly_read": [
+    {
+      "bytes": 3688,
+      "name": "crtbegin_so.o",
+      "remote_path": "/home/qq/hepta-razr-daf91a-20261231/release022/continuation028-api31-sdk-r1/sysroot/usr/lib/aarch64-linux-android/31/crtbegin_so.o",
+      "sha256": "17ff905ff94f31c0e51c6975b6111064e2655bba5c29a514a0734e757141ee81"
+    },
+    {
+      "bytes": 840,
+      "name": "crtend_so.o",
+      "remote_path": "/home/qq/hepta-razr-daf91a-20261231/release022/continuation028-api31-sdk-r1/sysroot/usr/lib/aarch64-linux-android/31/crtend_so.o",
+      "sha256": "60ac71634f21a7b2ba70e0c60deaaeee2058f4aa06b7000dc63677771a87c3b6"
+    },
+    {
+      "bytes": 322080,
+      "name": "libc.so",
+      "remote_path": "/home/qq/hepta-razr-daf91a-20261231/release022/continuation028-api31-sdk-r1/sysroot/usr/lib/aarch64-linux-android/31/libc.so",
+      "sha256": "ec38f4d4af5c7c4d227c3c7e083b3bab2794ca0205b9afaf0f6c39a69fe4cc8d"
+    },
+    {
+      "bytes": 66800,
+      "name": "libm.so",
+      "remote_path": "/home/qq/hepta-razr-daf91a-20261231/release022/continuation028-api31-sdk-r1/sysroot/usr/lib/aarch64-linux-android/31/libm.so",
+      "sha256": "2d6776177aa18fea4cde33027bed742e8b6d8a0c66ee5c5e8db6c239288a4aeb"
+    },
+    {
+      "bytes": 13072,
+      "name": "libdl.so",
+      "remote_path": "/home/qq/hepta-razr-daf91a-20261231/release022/continuation028-api31-sdk-r1/sysroot/usr/lib/aarch64-linux-android/31/libdl.so",
+      "sha256": "f01225c6979c956bb64a35caf36d5bca833fe327f3e2d2c3a49ea21e6ecba4dd"
+    }
+  ],
+  "sdk_inventory_entry_counts": {
+    "android_resource": 217,
+    "android_sysroot": 2426,
+    "qnn_headers": 168
+  },
+  "sdk_runtime_payloads_downloaded_by_this_review": false,
+  "sdk_runtime_pins_match_original_eight": true,
+  "soname": "libhepta_leased316_htp.so",
+  "staged_sources_and_headers_verified": 23,
+  "strict_binary32_flags": [
+    "-fno-fast-math",
+    "-ffp-contract=off"
+  ],
+  "vendor_library_16k_qualification": false,
+  "writable_executable_load": false
+}

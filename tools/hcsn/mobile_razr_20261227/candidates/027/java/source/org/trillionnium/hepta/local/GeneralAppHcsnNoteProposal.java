@@ -127,7 +127,7 @@ final class GeneralAppHcsnNoteProposal {
             if(npuLedger!=null)receipt.put("npu_state_ledger",npuLedger.evidence());
             if(leased!=null)receipt.put("schema","hepta.leased-stem-owned-note-proposal.v1")
                     .put("checkpoint_sha256",LeasedStemPhoneConfig.STEM_SHA).put("phone_head_sha256",LeasedStemPhoneConfig.HEAD_SHA)
-                    .put("edit_epoch",JSONObject.NULL).put("backend",LeasedStemPhoneConfig.BACKEND)
+                    .put("edit_epoch",JSONObject.NULL).put("backend",leased.usesHtpDense()?LeasedStemHtpConfig.BACKEND:LeasedStemPhoneConfig.BACKEND)
                     .put("state_values",316).put("state_scalar","f64").put("legacy_state64_used",false);
             String text=receipt.toString();MobiMindPrivateFiles.writeNew(new File(resource.directory,"hcsn-note-macro-"+modelRunId+".json"),text.getBytes(StandardCharsets.UTF_8));
             // A planning proposal has no verified input effect and does not commit recurrent state.
@@ -247,7 +247,8 @@ final class GeneralAppHcsnNoteProposal {
                     .put("actual_gpu_forward_calls",leased.usesHtpDense()?0:leased.forwardCount()).put("effect_commits",leased.commitCount())
                     .put("state_revision",leased.revision()).put("state_cursor",leased.cursor())
                     .put("runtime_profile",leased.runtimeProfile()).put("model_id",leased.modelId())
-                    .put("numeric_goal_committed_without_dispatch",false).put("legacy_state64_used",false);
+                    .put("numeric_goal_committed_without_dispatch",false).put("legacy_state64_used",false)
+                    .put("owned_state_trace",LeasedStemOwnedTrace.capture(leased,originalTask,modelRunId,began));
             if(leased!=null&&leased.usesHtpDense())result.put("actual_htp_model_forwards",leased.forwardCount())
                     .put("native_hardware_counts_inferred_from_model_forwards",false);
             return result;
@@ -413,6 +414,8 @@ final class GeneralAppHcsnNoteProposal {
                         .put("observation_id",view.id).put("graph_sha256",view.graph.sha256)
                         .put("candidate_role",option.kind.name()).put("node_id",option.node==null?JSONObject.NULL:option.node)
                         .put("stem_sha256",LeasedStemPhoneConfig.STEM_SHA).put("phone_head_sha256",LeasedStemPhoneConfig.HEAD_SHA)
+                        .put("owner_round_id",numeric.round.id).put("owner_candidate_id",numeric.id)
+                        .put("feature_snapshot_elapsed_ms",now)
                         .put("neutral_input32",doubles(numeric.neutralInput())).put("features71",doubles(numeric.features()))
                         .put("phone_heads28",doubles(heads)).put("candidate_state_sha256",numeric.stateSha())
                         .put("committed_parent_state_sha256",leased.stateSha()).put("state_values",316).put("state_scalar","f64")

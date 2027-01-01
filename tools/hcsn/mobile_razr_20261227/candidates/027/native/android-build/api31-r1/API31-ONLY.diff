@@ -1,0 +1,36 @@
+--- original/build_android_jni.py
++++ api31-r1/build_android_jni.py
+@@ -22,7 +22,7 @@
+ SCHEMA = "hepta.htp316.android-build-inputs.v1"
+ BUILD_SCHEMA = "hepta.htp316.android-native-build.v1"
+ SDK_BUILD = "v2.37.0.250724175447_124859"
+-TARGET = "aarch64-none-linux-android21"
++TARGET = "aarch64-none-linux-android31"
+ STEM = "101fee84aec8868f4c41004f77f78ed385d3bb5a3ed3991c1ca101bc38107fc6"
+ HEAD = "936d8e414eb284d1b53c3e85ef5f18238e7de266ce8da7f852c05f07970d0929"
+ PARAMETERS = (910429, "992716785fa42f8787f1024ead421831a74d609e99621ae72e51ca7bce7dfd6c")
+@@ -301,11 +301,11 @@
+              "historical QNN header: " + item["path"])
+         matched.append({"role": "qnn_header", **actual})
+     for name in ("crtbegin_so.o", "crtend_so.o"):
+-        path = paths["android_sysroot"] / "usr/lib/aarch64-linux-android/21" / name
++        path = paths["android_sysroot"] / "usr/lib/aarch64-linux-android/31" / name
+         actual = file_identity(path)
+         expected = historical["external_arm64_tool_pins"][name]
+         need((actual["bytes"], actual["sha256"]) == (expected["bytes"], expected["sha256"]),
+-             "original API21 startup object: " + name)
++             "original API31 startup object: " + name)
+         matched.append({"role": "android_crt", **actual})
+     build_id = regular_bytes(paths["qnn_headers"] / "QnnSdkBuildId.h", 8192)
+     need(SDK_BUILD.encode() in build_id, "exact original QNN SDK build id")
+@@ -616,8 +616,8 @@
+         write_new(source/"custom_package_pins.h",custom_pins())
+         guard=b'''#include <jni.h>
+ #include "org_trillionnium_hepta_hcsn_renewal_LeasedStemHtpNative.h"
+-#if !defined(__ANDROID__) || !defined(__aarch64__) || __ANDROID_API__ != 21
+-#error Real Android AArch64 API21 target required
++#if !defined(__ANDROID__) || !defined(__aarch64__) || __ANDROID_API__ != 31
++#error Real Android AArch64 API31 target required
+ #endif
+ _Static_assert(sizeof(void*)==8, "AArch64 pointers");
+ _Static_assert(sizeof(jint)==4 && sizeof(jlong)==8, "JNI integer ABI");

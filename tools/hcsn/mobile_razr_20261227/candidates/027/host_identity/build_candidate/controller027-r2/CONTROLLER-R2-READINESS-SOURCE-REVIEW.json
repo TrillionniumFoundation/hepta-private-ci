@@ -1,0 +1,70 @@
+{
+  "schema": "hepta.controller027-r2-readiness-source-review.v1",
+  "scope": "SOURCE_ONLY_AND_PEER_HOST_OUTPUT_READBACK",
+  "inputs": {
+    "generator_r1": {
+      "path": "continuation028/hcsn-candidate-r1/controller027-r1/generate_controller027.py",
+      "bytes": 30079,
+      "sha256": "a02760e54e8545a90d59e011862c8fa8818fd6c72603d3a7c5d1ac719edf2727"
+    },
+    "generator_r2": {
+      "path": "continuation028/hcsn-candidate-r1/controller027-r2/generate_controller027.py",
+      "bytes": 30292,
+      "sha256": "2194bb79472110ef7efdacbd15693df51ab6deb239ef9cbac52bd571e8cd9155"
+    },
+    "support_r1": {
+      "path": "continuation028/hcsn-candidate-r1/controller027-r1/htp316_controller_support.py",
+      "bytes": 9601,
+      "sha256": "6356e289ae2805720493caeb125c2169f27a61d4422d3744b4a9fff096cf150f"
+    },
+    "support_r2": {
+      "path": "continuation028/hcsn-candidate-r1/controller027-r2/htp316_controller_support.py",
+      "bytes": 9601,
+      "sha256": "e45fe6f1c11bf2b84e21075491500069a6140a5fa1f805208a9a15a05582e78b"
+    },
+    "preview_r1": {
+      "path": "continuation028/hcsn-candidate-r1/controller027-preview-a1/controller/ordinary_task_driver027.py",
+      "bytes": 421777,
+      "sha256": "9ca89ff28af5b9224e6ed594a41990ae87339ee346f6c860f95ff3406071dd14"
+    },
+    "preview_r2": {
+      "path": "continuation028/hcsn-candidate-r1/controller027-preview-a2/controller/ordinary_task_driver027.py",
+      "bytes": 419696,
+      "sha256": "0ab619eb159c93db7faa5ece3142bd34ddc7a1fb1ef26d77355a6815dc9e64fd"
+    },
+    "host_result": {
+      "path": "continuation028/hcsn-candidate-r1/controller027-r2/review-qualification-a1/checks/RESULT.json",
+      "bytes": 5401,
+      "sha256": "fb5f722f29e3d9712207c88adbd4be0eab4b2210f8e28fd3b7ab1040ddc19e16"
+    },
+    "host_qualification_source": {
+      "path": "continuation028/hcsn-candidate-r1/controller027-r2/qualify_review_fixes.py",
+      "bytes": 9118,
+      "sha256": "a6de5c8bf050f0fa00b05f39940af4248aa4f696b17e685e3b7ea9317b2eb7b2"
+    },
+    "host_execution": {
+      "path": "continuation028/hcsn-candidate-r1/controller027-r2/review-qualification-a1/EXECUTION.json",
+      "bytes": 1466,
+      "sha256": "9213afe9c3117467cb9b992453f225c9c77e62645bde0779f4dddbde23286383"
+    }
+  },
+  "observations": [
+    "All top-level function ASTs in generated preview-a1/a2 are unchanged except start_readiness_visible.",
+    "The new start_readiness_visible AST is exactly a return of htp316_readiness_visible(node,state); no generic or old-profile readiness shortcut remains in this entry.",
+    "The support module is byte-identical to r1 after the one source-manifest-r6-to-r7 pin replacement. Typed readiness still requires exact product/state, fixed HTP profile and text, App TextView visibility and 720x1280 bounds.",
+    "The generator diff declares the explicit function replacement and includes start_readiness_visible in the changed-function allowlist. It leaves the original 026 driver untouched.",
+    "Peer HOST output records four original-ready-string successes under r1 and four refusals under r2, plus the typed fixture and product/profile/bounds refusals. Actual signed-product and phone-readiness flags remain false."
+  ],
+  "top_level_function_count": 190,
+  "top_level_function_changes": [
+    "start_readiness_visible"
+  ],
+  "peer_host_checks_recorded": 5,
+  "peer_host_checks_independently_rerun": false,
+  "source_before_after_hashes_verified": true,
+  "deterministic_readiness_regression_found": false,
+  "binder_review_scope": "Not an independent full binder review; embedded-manifest binding changes remain the native peer scope.",
+  "phone_operations": 0,
+  "actual_phone_readiness_observed": false,
+  "actual_business_success_claimed": false
+}

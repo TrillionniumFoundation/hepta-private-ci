@@ -1,0 +1,58 @@
+Compiled from "LeasedStemPhoneGlesMixed.java"
+class org.trillionnium.hepta.hcsn.renewal.LeasedStemPhoneGlesMixed$2 implements org.trillionnium.hepta.hcsn.renewal.LeasedStemDenseKernel$Factory {
+  final org.trillionnium.hepta.hcsn.renewal.LeasedStemHtpDense val$owner;
+
+  final double[] val$phone;
+
+  final long val$originalOpenElapsedMillis;
+
+  strictfp org.trillionnium.hepta.hcsn.renewal.LeasedStemPhoneGlesMixed$2();
+    Code:
+       0: aload_0
+       1: aload_1
+       2: putfield      #1                  // Field val$owner:Lorg/trillionnium/hepta/hcsn/renewal/LeasedStemHtpDense;
+       5: aload_0
+       6: aload_2
+       7: putfield      #7                  // Field val$phone:[D
+      10: aload_0
+      11: lload_3
+      12: putfield      #11                 // Field val$originalOpenElapsedMillis:J
+      15: aload_0
+      16: invokespecial #15                 // Method java/lang/Object."<init>":()V
+      19: return
+
+  public strictfp org.trillionnium.hepta.hcsn.renewal.LeasedStemDenseKernel create(double[][], long);
+    Code:
+       0: aload_0
+       1: getfield      #1                  // Field val$owner:Lorg/trillionnium/hepta/hcsn/renewal/LeasedStemHtpDense;
+       4: aload_1
+       5: aload_0
+       6: getfield      #7                  // Field val$phone:[D
+       9: lload_2
+      10: aload_0
+      11: getfield      #11                 // Field val$originalOpenElapsedMillis:J
+      14: invokevirtual #21                 // Method org/trillionnium/hepta/hcsn/renewal/LeasedStemHtpDense.open:([[D[DJJ)Lorg/trillionnium/hepta/hcsn/renewal/LeasedStemDenseKernel;
+      17: areturn
+}
+Compiled from "LeasedStemPhoneGlesMixed.java"
+class org.trillionnium.hepta.hcsn.renewal.LeasedStemPhoneGlesMixed$3 implements org.trillionnium.hepta.hcsn.renewal.LeasedStemDenseKernel$Factory {
+  final double[] val$phone;
+
+  strictfp org.trillionnium.hepta.hcsn.renewal.LeasedStemPhoneGlesMixed$3();
+    Code:
+       0: aload_0
+       1: aload_1
+       2: putfield      #1                  // Field val$phone:[D
+       5: aload_0
+       6: invokespecial #7                  // Method java/lang/Object."<init>":()V
+       9: return
+
+  public strictfp org.trillionnium.hepta.hcsn.renewal.LeasedStemDenseKernel create(double[][], long);
+    Code:
+       0: aload_1
+       1: aload_0
+       2: getfield      #1                  // Field val$phone:[D
+       5: lload_2
+       6: invokestatic  #13                 // Method org/trillionnium/hepta/hcsn/renewal/LeasedStemPhoneAdrenoDense.standalone:([[D[DJ)Lorg/trillionnium/hepta/hcsn/renewal/LeasedStemDenseKernel;
+       9: areturn
+}

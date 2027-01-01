@@ -1,0 +1,126 @@
+{
+  "schema": "hepta.027-controller-peer-review-fixes-host.v1",
+  "scope": "HOST_FIXTURE_ONLY",
+  "passed": true,
+  "checks": [
+    {
+      "name": "four_old_ready_strings_are_no_longer_accepted",
+      "passed": true,
+      "duration_ns": 32974543,
+      "detail": {
+        "old_route_defect_reproduced": 4,
+        "new_route_rejected": 4
+      }
+    },
+    {
+      "name": "exact_htp_fixture_still_requires_product_route_and_bounds",
+      "passed": true,
+      "duration_ns": 1175780,
+      "detail": {
+        "typed_fixture_ready": true,
+        "foreign_state_or_bounds_rejected": 5,
+        "actual_product_bound": false,
+        "phone_readiness_observed": false
+      }
+    },
+    {
+      "name": "producer_embedded_manifest_is_joined_to_exact_raw_source",
+      "passed": true,
+      "duration_ns": 872583,
+      "detail": {
+        "manifest_raw": {
+          "bytes": 12298,
+          "sha256": "905a6b40961e24f033f76a058271b5b067230bf1375ae3b799b21bf29bf941af"
+        },
+        "actual_producer_embeds_json": true,
+        "compiled_jar_fixture": {
+          "bytes": 37,
+          "sha256": "8ea7dcfa3385b8c49f1130436323574ca72d1182ccef07d69826b83113710a19"
+        },
+        "actual_java_build_claimed": false
+      }
+    },
+    {
+      "name": "changed_embedded_manifest_is_rejected",
+      "passed": true,
+      "duration_ns": 553895,
+      "detail": "HTP027_BIND_EMBEDDED_JAVA_SOURCE_MANIFEST_DIFFERS"
+    },
+    {
+      "name": "wrong_compiled_jar_join_or_changed_raw_manifest_is_rejected",
+      "passed": true,
+      "duration_ns": 883519,
+      "detail": {
+        "compiled_jar_join": "HTP027_BIND_ACTUAL_SOURCE_LINEAGE_BINDING",
+        "actual_raw_pin": "input pin differs: /workspace/scratch/daf91a501abb/continuation028/hcsn-candidate-r1/controller027-r2/review-qualification-a1/checks/HOST_SOURCE_LINEAGE_FIXTURE/sources/APP-INTEGRATION-SOURCE-r7.json"
+      }
+    }
+  ],
+  "source_before": {
+    "/workspace/scratch/daf91a501abb/continuation028/hcsn-candidate-r1/controller027-r2/htp316_controller_support.py": {
+      "bytes": 9601,
+      "sha256": "e45fe6f1c11bf2b84e21075491500069a6140a5fa1f805208a9a15a05582e78b"
+    },
+    "/workspace/scratch/daf91a501abb/continuation028/hcsn-candidate-r1/controller027-r2/bind_product027.py": {
+      "bytes": 15911,
+      "sha256": "6f1ec376132d42f49ffdfd940ef2767a52105c1814d7dc4316fe146d5f2e6f50"
+    },
+    "/workspace/scratch/daf91a501abb/continuation028/hcsn-candidate-r1/controller027-preview-a2/controller/ordinary_task_driver027.py": {
+      "bytes": 419696,
+      "sha256": "0ab619eb159c93db7faa5ece3142bd34ddc7a1fb1ef26d77355a6815dc9e64fd"
+    },
+    "/workspace/scratch/daf91a501abb/continuation028/hcsn-candidate-r1/controller027-preview-a1/controller/ordinary_task_driver027.py": {
+      "bytes": 421777,
+      "sha256": "9ca89ff28af5b9224e6ed594a41990ae87339ee346f6c860f95ff3406071dd14"
+    },
+    "/workspace/scratch/daf91a501abb/continuation028/hcsn-candidate-r1/controller027-r2/qualify_controller_host.py": {
+      "bytes": 19421,
+      "sha256": "a7da1fda47aae68185cc9c345b96b51661840f2042855c3b1cc259a58570bf26"
+    },
+    "/workspace/scratch/daf91a501abb/continuation028/android-package-r4/package027.py": {
+      "bytes": 51687,
+      "sha256": "97672c7074204fa5611770465a1f1e850135bface105675409ae7694e7e89dab"
+    },
+    "/workspace/scratch/daf91a501abb/continuation028/android-owner-r6/java/APP-INTEGRATION-SOURCE-r7.json": {
+      "bytes": 12298,
+      "sha256": "905a6b40961e24f033f76a058271b5b067230bf1375ae3b799b21bf29bf941af"
+    }
+  },
+  "source_after": {
+    "/workspace/scratch/daf91a501abb/continuation028/hcsn-candidate-r1/controller027-r2/htp316_controller_support.py": {
+      "bytes": 9601,
+      "sha256": "e45fe6f1c11bf2b84e21075491500069a6140a5fa1f805208a9a15a05582e78b"
+    },
+    "/workspace/scratch/daf91a501abb/continuation028/hcsn-candidate-r1/controller027-r2/bind_product027.py": {
+      "bytes": 15911,
+      "sha256": "6f1ec376132d42f49ffdfd940ef2767a52105c1814d7dc4316fe146d5f2e6f50"
+    },
+    "/workspace/scratch/daf91a501abb/continuation028/hcsn-candidate-r1/controller027-preview-a2/controller/ordinary_task_driver027.py": {
+      "bytes": 419696,
+      "sha256": "0ab619eb159c93db7faa5ece3142bd34ddc7a1fb1ef26d77355a6815dc9e64fd"
+    },
+    "/workspace/scratch/daf91a501abb/continuation028/hcsn-candidate-r1/controller027-preview-a1/controller/ordinary_task_driver027.py": {
+      "bytes": 421777,
+      "sha256": "9ca89ff28af5b9224e6ed594a41990ae87339ee346f6c860f95ff3406071dd14"
+    },
+    "/workspace/scratch/daf91a501abb/continuation028/hcsn-candidate-r1/controller027-r2/qualify_controller_host.py": {
+      "bytes": 19421,
+      "sha256": "a7da1fda47aae68185cc9c345b96b51661840f2042855c3b1cc259a58570bf26"
+    },
+    "/workspace/scratch/daf91a501abb/continuation028/android-package-r4/package027.py": {
+      "bytes": 51687,
+      "sha256": "97672c7074204fa5611770465a1f1e850135bface105675409ae7694e7e89dab"
+    },
+    "/workspace/scratch/daf91a501abb/continuation028/android-owner-r6/java/APP-INTEGRATION-SOURCE-r7.json": {
+      "bytes": 12298,
+      "sha256": "905a6b40961e24f033f76a058271b5b067230bf1375ae3b799b21bf29bf941af"
+    }
+  },
+  "error": null,
+  "subprocess_attempts": 0,
+  "phone_operations": 0,
+  "actual_signed_product_bound": false,
+  "actual_java_build_claimed": false,
+  "business_success_claimed": false,
+  "old_ten_case_suite_rerun": false
+}

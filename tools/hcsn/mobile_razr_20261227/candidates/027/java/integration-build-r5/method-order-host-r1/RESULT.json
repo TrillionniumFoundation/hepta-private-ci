@@ -1,0 +1,1652 @@
+{
+  "actual026_jar_checked": false,
+  "android_qualification": false,
+  "class_readback": {
+    "after": {
+      "LeasedStemPhoneGlesMixed": {
+        "fields": [
+          {
+            "access": 25,
+            "descriptor": "I",
+            "name": "INPUTS"
+          },
+          {
+            "access": 25,
+            "descriptor": "I",
+            "name": "WIDTH"
+          },
+          {
+            "access": 25,
+            "descriptor": "I",
+            "name": "LAYERS"
+          },
+          {
+            "access": 25,
+            "descriptor": "I",
+            "name": "OUTPUTS"
+          },
+          {
+            "access": 25,
+            "descriptor": "I",
+            "name": "MODES"
+          },
+          {
+            "access": 25,
+            "descriptor": "I",
+            "name": "FEATURES"
+          },
+          {
+            "access": 25,
+            "descriptor": "I",
+            "name": "STATE_VALUES"
+          },
+          {
+            "access": 25,
+            "descriptor": "Ljava/lang/String;",
+            "name": "BACKEND"
+          },
+          {
+            "access": 25,
+            "descriptor": "Ljava/lang/String;",
+            "name": "PHONE_HEAD_ABI"
+          },
+          {
+            "access": 26,
+            "descriptor": "I",
+            "name": "PHONE_DENSE_SLOT"
+          },
+          {
+            "access": 18,
+            "descriptor": "Ljava/lang/String;",
+            "name": "phoneHeadSha"
+          },
+          {
+            "access": 18,
+            "descriptor": "Ljava/lang/String;",
+            "name": "phoneHeadId"
+          },
+          {
+            "access": 18,
+            "descriptor": "Lorg/trillionnium/hepta/hcsn/renewal/LeasedStemDenseKernel;",
+            "name": "kernel"
+          },
+          {
+            "access": 18,
+            "descriptor": "Ljava/lang/Thread;",
+            "name": "owner"
+          },
+          {
+            "access": 18,
+            "descriptor": "Ljava/util/concurrent/atomic/AtomicReference;",
+            "name": "life"
+          },
+          {
+            "access": 66,
+            "descriptor": "Z",
+            "name": "cleanupKnown"
+          },
+          {
+            "access": 26,
+            "descriptor": "[Ljava/lang/String;",
+            "name": "ARRAY_NAMES"
+          },
+          {
+            "access": 18,
+            "descriptor": "[[D",
+            "name": "arrays"
+          },
+          {
+            "access": 18,
+            "descriptor": "D",
+            "name": "dtMin"
+          },
+          {
+            "access": 18,
+            "descriptor": "D",
+            "name": "dtMax"
+          },
+          {
+            "access": 18,
+            "descriptor": "D",
+            "name": "eps"
+          },
+          {
+            "access": 18,
+            "descriptor": "D",
+            "name": "initialBoundary"
+          },
+          {
+            "access": 18,
+            "descriptor": "D",
+            "name": "initialReady"
+          },
+          {
+            "access": 18,
+            "descriptor": "D",
+            "name": "residualScale"
+          },
+          {
+            "access": 18,
+            "descriptor": "Z",
+            "name": "exactReceipt"
+          },
+          {
+            "access": 18,
+            "descriptor": "[Ljava/lang/String;",
+            "name": "origin"
+          },
+          {
+            "access": 18,
+            "descriptor": "Ljava/lang/String;",
+            "name": "corePayloadSha"
+          },
+          {
+            "access": 18,
+            "descriptor": "Ljava/lang/String;",
+            "name": "coreId"
+          },
+          {
+            "access": 18,
+            "descriptor": "Ljava/lang/String;",
+            "name": "identity"
+          },
+          {
+            "access": 18,
+            "descriptor": "Ljava/lang/String;",
+            "name": "runtimeProfile"
+          }
+        ],
+        "major": 52,
+        "methods": [
+          {
+            "access": 2050,
+            "descriptor": "([[D[DZ[Ljava/lang/String;Ljava/lang/String;[BLorg/trillionnium/hepta/hcsn/renewal/LeasedStemDenseKernel;Ljava/lang/String;)V",
+            "name": "<init>"
+          },
+          {
+            "access": 2057,
+            "descriptor": "([BLjava/lang/String;[BLjava/lang/String;Ljava/lang/Class;J)Lorg/trillionnium/hepta/hcsn/renewal/LeasedStemPhoneGlesMixed;",
+            "name": "loadShared"
+          },
+          {
+            "access": 2057,
+            "descriptor": "([BLjava/lang/String;[BLjava/lang/String;J)Lorg/trillionnium/hepta/hcsn/renewal/LeasedStemPhoneGlesMixed;",
+            "name": "loadStandalone"
+          },
+          {
+            "access": 2057,
+            "descriptor": "([BLjava/lang/String;[BLjava/lang/String;Lorg/trillionnium/hepta/hcsn/renewal/LeasedStemHtpDense;JJ)Lorg/trillionnium/hepta/hcsn/renewal/LeasedStemPhoneGlesMixed;",
+            "name": "loadHtp"
+          },
+          {
+            "access": 2058,
+            "descriptor": "([BLjava/lang/String;)[D",
+            "name": "readPhone"
+          },
+          {
+            "access": 2058,
+            "descriptor": "([BLjava/lang/String;Ljava/lang/String;Lorg/trillionnium/hepta/hcsn/renewal/LeasedStemDenseKernel$Factory;J)Lorg/trillionnium/hepta/hcsn/renewal/LeasedStemPhoneGlesMixed;",
+            "name": "load"
+          },
+          {
+            "access": 2049,
+            "descriptor": "()Ljava/lang/String;",
+            "name": "phoneHeadId"
+          },
+          {
+            "access": 2049,
+            "descriptor": "()Ljava/lang/String;",
+            "name": "phoneHeadSha256"
+          },
+          {
+            "access": 2049,
+            "descriptor": "()Ljava/lang/String;",
+            "name": "coreId"
+          },
+          {
+            "access": 2049,
+            "descriptor": "()Ljava/lang/String;",
+            "name": "modelId"
+          },
+          {
+            "access": 2049,
+            "descriptor": "()Ljava/lang/String;",
+            "name": "runtimeProfile"
+          },
+          {
+            "access": 2049,
+            "descriptor": "()Z",
+            "name": "usesHtpDense"
+          },
+          {
+            "access": 2049,
+            "descriptor": "()Ljava/lang/String;",
+            "name": "portableCorePayloadSha256"
+          },
+          {
+            "access": 2049,
+            "descriptor": "()[Ljava/lang/String;",
+            "name": "originMetadata"
+          },
+          {
+            "access": 2049,
+            "descriptor": "()Lorg/trillionnium/hepta/hcsn/renewal/LeasedStemPhoneGlesMixed$State;",
+            "name": "initial"
+          },
+          {
+            "access": 2049,
+            "descriptor": "(Ljava/lang/String;JDIJ[D)Lorg/trillionnium/hepta/hcsn/renewal/LeasedStemPhoneGlesMixed$State;",
+            "name": "restoreState"
+          },
+          {
+            "access": 2050,
+            "descriptor": "(Lorg/trillionnium/hepta/hcsn/renewal/LeasedStemPhoneGlesMixed$State;)V",
+            "name": "validate"
+          },
+          {
+            "access": 2049,
+            "descriptor": "([DLorg/trillionnium/hepta/hcsn/renewal/LeasedStemPhoneGlesMixed$State;DJ)Lorg/trillionnium/hepta/hcsn/renewal/LeasedStemPhoneGlesMixed$Result;",
+            "name": "step"
+          },
+          {
+            "access": 2049,
+            "descriptor": "([DLorg/trillionnium/hepta/hcsn/renewal/LeasedStemPhoneGlesMixed$State;DJJ)Lorg/trillionnium/hepta/hcsn/renewal/LeasedStemPhoneGlesMixed$Result;",
+            "name": "stepOwned"
+          },
+          {
+            "access": 2050,
+            "descriptor": "([DLorg/trillionnium/hepta/hcsn/renewal/LeasedStemPhoneGlesMixed$State;DJJ)Lorg/trillionnium/hepta/hcsn/renewal/LeasedStemPhoneGlesMixed$Result;",
+            "name": "stepBound"
+          },
+          {
+            "access": 2050,
+            "descriptor": "([DLorg/trillionnium/hepta/hcsn/renewal/LeasedStemPhoneGlesMixed$State;DJ)Lorg/trillionnium/hepta/hcsn/renewal/LeasedStemPhoneGlesMixed$Result;",
+            "name": "stepInternal"
+          },
+          {
+            "access": 2050,
+            "descriptor": "(I[DJ)[D",
+            "name": "dense"
+          },
+          {
+            "access": 2049,
+            "descriptor": "()V",
+            "name": "requestRetirement"
+          },
+          {
+            "access": 2049,
+            "descriptor": "()Z",
+            "name": "retired"
+          },
+          {
+            "access": 2049,
+            "descriptor": "()Z",
+            "name": "closed"
+          },
+          {
+            "access": 2049,
+            "descriptor": "()Z",
+            "name": "cleanupKnown"
+          },
+          {
+            "access": 2049,
+            "descriptor": "()Ljava/lang/String;",
+            "name": "kernelDiagnostics"
+          },
+          {
+            "access": 2049,
+            "descriptor": "()V",
+            "name": "close"
+          },
+          {
+            "access": 2050,
+            "descriptor": "()V",
+            "name": "requireOwner"
+          },
+          {
+            "access": 2058,
+            "descriptor": "(J)V",
+            "name": "remaining"
+          },
+          {
+            "access": 2058,
+            "descriptor": "([DLjava/lang/String;)V",
+            "name": "finiteArray"
+          },
+          {
+            "access": 2058,
+            "descriptor": "(D)Z",
+            "name": "finite"
+          },
+          {
+            "access": 2058,
+            "descriptor": "(DDD)D",
+            "name": "clip"
+          },
+          {
+            "access": 2058,
+            "descriptor": "(ZLjava/lang/String;)V",
+            "name": "require"
+          },
+          {
+            "access": 2058,
+            "descriptor": "(Ljava/lang/String;)Ljava/lang/String;",
+            "name": "property"
+          },
+          {
+            "access": 2058,
+            "descriptor": "()Ljava/security/MessageDigest;",
+            "name": "hasher"
+          },
+          {
+            "access": 2058,
+            "descriptor": "([B)[B",
+            "name": "digest"
+          },
+          {
+            "access": 2186,
+            "descriptor": "([Ljava/lang/String;)Ljava/lang/String;",
+            "name": "identity"
+          },
+          {
+            "access": 2058,
+            "descriptor": "(Ljava/security/MessageDigest;Ljava/lang/String;)V",
+            "name": "hashText"
+          },
+          {
+            "access": 2058,
+            "descriptor": "([B)Ljava/lang/String;",
+            "name": "hex"
+          },
+          {
+            "access": 2058,
+            "descriptor": "()[Ljava/lang/String;",
+            "name": "names"
+          },
+          {
+            "access": 2058,
+            "descriptor": "(I)[I",
+            "name": "shape"
+          },
+          {
+            "access": 4104,
+            "descriptor": "(ZLjava/lang/String;)V",
+            "name": "access$1000"
+          },
+          {
+            "access": 2056,
+            "descriptor": "()V",
+            "name": "<clinit>"
+          }
+        ],
+        "name": "org/trillionnium/hepta/hcsn/renewal/LeasedStemPhoneGlesMixed",
+        "source_file": "LeasedStemPhoneGlesMixed.java"
+      },
+      "LeasedStemPhoneGlesMixed$1": {
+        "fields": [
+          {
+            "access": 4112,
+            "descriptor": "[D",
+            "name": "val$phone"
+          },
+          {
+            "access": 4112,
+            "descriptor": "Ljava/lang/Class;",
+            "name": "val$boundLegacyGpu"
+          }
+        ],
+        "major": 52,
+        "methods": [
+          {
+            "access": 2048,
+            "descriptor": "([DLjava/lang/Class;)V",
+            "name": "<init>"
+          },
+          {
+            "access": 2049,
+            "descriptor": "([[DJ)Lorg/trillionnium/hepta/hcsn/renewal/LeasedStemDenseKernel;",
+            "name": "create"
+          }
+        ],
+        "name": "org/trillionnium/hepta/hcsn/renewal/LeasedStemPhoneGlesMixed$1",
+        "source_file": "LeasedStemPhoneGlesMixed.java"
+      },
+      "LeasedStemPhoneGlesMixed$2": {
+        "fields": [
+          {
+            "access": 4112,
+            "descriptor": "[D",
+            "name": "val$phone"
+          }
+        ],
+        "major": 52,
+        "methods": [
+          {
+            "access": 2048,
+            "descriptor": "([D)V",
+            "name": "<init>"
+          },
+          {
+            "access": 2049,
+            "descriptor": "([[DJ)Lorg/trillionnium/hepta/hcsn/renewal/LeasedStemDenseKernel;",
+            "name": "create"
+          }
+        ],
+        "name": "org/trillionnium/hepta/hcsn/renewal/LeasedStemPhoneGlesMixed$2",
+        "source_file": "LeasedStemPhoneGlesMixed.java"
+      },
+      "LeasedStemPhoneGlesMixed$3": {
+        "fields": [
+          {
+            "access": 4112,
+            "descriptor": "Lorg/trillionnium/hepta/hcsn/renewal/LeasedStemHtpDense;",
+            "name": "val$owner"
+          },
+          {
+            "access": 4112,
+            "descriptor": "[D",
+            "name": "val$phone"
+          },
+          {
+            "access": 4112,
+            "descriptor": "J",
+            "name": "val$originalOpenElapsedMillis"
+          }
+        ],
+        "major": 52,
+        "methods": [
+          {
+            "access": 2048,
+            "descriptor": "(Lorg/trillionnium/hepta/hcsn/renewal/LeasedStemHtpDense;[DJ)V",
+            "name": "<init>"
+          },
+          {
+            "access": 2049,
+            "descriptor": "([[DJ)Lorg/trillionnium/hepta/hcsn/renewal/LeasedStemDenseKernel;",
+            "name": "create"
+          }
+        ],
+        "name": "org/trillionnium/hepta/hcsn/renewal/LeasedStemPhoneGlesMixed$3",
+        "source_file": "LeasedStemPhoneGlesMixed.java"
+      },
+      "LeasedStemPhoneGlesMixed$Life": {
+        "fields": [
+          {
+            "access": 16409,
+            "descriptor": "Lorg/trillionnium/hepta/hcsn/renewal/LeasedStemPhoneGlesMixed$Life;",
+            "name": "IDLE"
+          },
+          {
+            "access": 16409,
+            "descriptor": "Lorg/trillionnium/hepta/hcsn/renewal/LeasedStemPhoneGlesMixed$Life;",
+            "name": "RUNNING"
+          },
+          {
+            "access": 16409,
+            "descriptor": "Lorg/trillionnium/hepta/hcsn/renewal/LeasedStemPhoneGlesMixed$Life;",
+            "name": "RETIRED"
+          },
+          {
+            "access": 16409,
+            "descriptor": "Lorg/trillionnium/hepta/hcsn/renewal/LeasedStemPhoneGlesMixed$Life;",
+            "name": "CLOSED"
+          },
+          {
+            "access": 4122,
+            "descriptor": "[Lorg/trillionnium/hepta/hcsn/renewal/LeasedStemPhoneGlesMixed$Life;",
+            "name": "$VALUES"
+          }
+        ],
+        "major": 52,
+        "methods": [
+          {
+            "access": 2057,
+            "descriptor": "()[Lorg/trillionnium/hepta/hcsn/renewal/LeasedStemPhoneGlesMixed$Life;",
+            "name": "values"
+          },
+          {
+            "access": 2057,
+            "descriptor": "(Ljava/lang/String;)Lorg/trillionnium/hepta/hcsn/renewal/LeasedStemPhoneGlesMixed$Life;",
+            "name": "valueOf"
+          },
+          {
+            "access": 2050,
+            "descriptor": "(Ljava/lang/String;I)V",
+            "name": "<init>"
+          },
+          {
+            "access": 4106,
+            "descriptor": "()[Lorg/trillionnium/hepta/hcsn/renewal/LeasedStemPhoneGlesMixed$Life;",
+            "name": "$values"
+          },
+          {
+            "access": 2056,
+            "descriptor": "()V",
+            "name": "<clinit>"
+          }
+        ],
+        "name": "org/trillionnium/hepta/hcsn/renewal/LeasedStemPhoneGlesMixed$Life",
+        "source_file": "LeasedStemPhoneGlesMixed.java"
+      },
+      "LeasedStemPhoneGlesMixed$Reader": {
+        "fields": [
+          {
+            "access": 18,
+            "descriptor": "Ljava/nio/ByteBuffer;",
+            "name": "b"
+          }
+        ],
+        "major": 52,
+        "methods": [
+          {
+            "access": 2048,
+            "descriptor": "([B)V",
+            "name": "<init>"
+          },
+          {
+            "access": 2048,
+            "descriptor": "()I",
+            "name": "position"
+          },
+          {
+            "access": 2048,
+            "descriptor": "()I",
+            "name": "remaining"
+          },
+          {
+            "access": 2048,
+            "descriptor": "(I)[B",
+            "name": "bytes"
+          },
+          {
+            "access": 2048,
+            "descriptor": "()I",
+            "name": "integer"
+          },
+          {
+            "access": 2048,
+            "descriptor": "()D",
+            "name": "real"
+          },
+          {
+            "access": 2048,
+            "descriptor": "()D",
+            "name": "single"
+          },
+          {
+            "access": 2048,
+            "descriptor": "()Ljava/lang/String;",
+            "name": "text"
+          }
+        ],
+        "name": "org/trillionnium/hepta/hcsn/renewal/LeasedStemPhoneGlesMixed$Reader",
+        "source_file": "LeasedStemPhoneGlesMixed.java"
+      },
+      "LeasedStemPhoneGlesMixed$Result": {
+        "fields": [
+          {
+            "access": 18,
+            "descriptor": "[D",
+            "name": "output"
+          },
+          {
+            "access": 18,
+            "descriptor": "[D",
+            "name": "features"
+          },
+          {
+            "access": 18,
+            "descriptor": "[D",
+            "name": "phoneOutput"
+          },
+          {
+            "access": 18,
+            "descriptor": "Lorg/trillionnium/hepta/hcsn/renewal/LeasedStemPhoneGlesMixed$State;",
+            "name": "state"
+          }
+        ],
+        "major": 52,
+        "methods": [
+          {
+            "access": 2050,
+            "descriptor": "([D[DLorg/trillionnium/hepta/hcsn/renewal/LeasedStemPhoneGlesMixed$State;[D)V",
+            "name": "<init>"
+          },
+          {
+            "access": 2049,
+            "descriptor": "()[D",
+            "name": "output"
+          },
+          {
+            "access": 2049,
+            "descriptor": "()[D",
+            "name": "phoneOutput"
+          },
+          {
+            "access": 2049,
+            "descriptor": "()[D",
+            "name": "features"
+          },
+          {
+            "access": 2049,
+            "descriptor": "()Lorg/trillionnium/hepta/hcsn/renewal/LeasedStemPhoneGlesMixed$State;",
+            "name": "state"
+          },
+          {
+            "access": 4096,
+            "descriptor": "([D[DLorg/trillionnium/hepta/hcsn/renewal/LeasedStemPhoneGlesMixed$State;[DLorg/trillionnium/hepta/hcsn/renewal/LeasedStemPhoneGlesMixed$1;)V",
+            "name": "<init>"
+          }
+        ],
+        "name": "org/trillionnium/hepta/hcsn/renewal/LeasedStemPhoneGlesMixed$Result",
+        "source_file": "LeasedStemPhoneGlesMixed.java"
+      },
+      "LeasedStemPhoneGlesMixed$State": {
+        "fields": [
+          {
+            "access": 18,
+            "descriptor": "Ljava/lang/String;",
+            "name": "core"
+          },
+          {
+            "access": 18,
+            "descriptor": "J",
+            "name": "cursor"
+          },
+          {
+            "access": 18,
+            "descriptor": "J",
+            "name": "receiptCursor"
+          },
+          {
+            "access": 18,
+            "descriptor": "D",
+            "name": "physicalTime"
+          },
+          {
+            "access": 18,
+            "descriptor": "I",
+            "name": "receipt"
+          },
+          {
+            "access": 18,
+            "descriptor": "[D",
+            "name": "boundary"
+          },
+          {
+            "access": 18,
+            "descriptor": "[D",
+            "name": "ready"
+          },
+          {
+            "access": 18,
+            "descriptor": "[D",
+            "name": "memory"
+          }
+        ],
+        "major": 52,
+        "methods": [
+          {
+            "access": 2050,
+            "descriptor": "(Ljava/lang/String;JDIJ[D[D[D)V",
+            "name": "<init>"
+          },
+          {
+            "access": 2049,
+            "descriptor": "()Ljava/lang/String;",
+            "name": "coreId"
+          },
+          {
+            "access": 2049,
+            "descriptor": "()J",
+            "name": "cursor"
+          },
+          {
+            "access": 2049,
+            "descriptor": "()D",
+            "name": "physicalTime"
+          },
+          {
+            "access": 2049,
+            "descriptor": "()I",
+            "name": "receipt"
+          },
+          {
+            "access": 2049,
+            "descriptor": "()J",
+            "name": "receiptCursor"
+          },
+          {
+            "access": 2049,
+            "descriptor": "()[D",
+            "name": "packed"
+          },
+          {
+            "access": 4096,
+            "descriptor": "(Ljava/lang/String;JDIJ[D[D[DLorg/trillionnium/hepta/hcsn/renewal/LeasedStemPhoneGlesMixed$1;)V",
+            "name": "<init>"
+          },
+          {
+            "access": 4104,
+            "descriptor": "(Lorg/trillionnium/hepta/hcsn/renewal/LeasedStemPhoneGlesMixed$State;)Ljava/lang/String;",
+            "name": "access$100"
+          },
+          {
+            "access": 4104,
+            "descriptor": "(Lorg/trillionnium/hepta/hcsn/renewal/LeasedStemPhoneGlesMixed$State;)J",
+            "name": "access$200"
+          },
+          {
+            "access": 4104,
+            "descriptor": "(Lorg/trillionnium/hepta/hcsn/renewal/LeasedStemPhoneGlesMixed$State;)D",
+            "name": "access$300"
+          },
+          {
+            "access": 4104,
+            "descriptor": "(Lorg/trillionnium/hepta/hcsn/renewal/LeasedStemPhoneGlesMixed$State;)I",
+            "name": "access$400"
+          },
+          {
+            "access": 4104,
+            "descriptor": "(Lorg/trillionnium/hepta/hcsn/renewal/LeasedStemPhoneGlesMixed$State;)J",
+            "name": "access$500"
+          },
+          {
+            "access": 4104,
+            "descriptor": "(Lorg/trillionnium/hepta/hcsn/renewal/LeasedStemPhoneGlesMixed$State;)[D",
+            "name": "access$600"
+          },
+          {
+            "access": 4104,
+            "descriptor": "(Lorg/trillionnium/hepta/hcsn/renewal/LeasedStemPhoneGlesMixed$State;)[D",
+            "name": "access$700"
+          },
+          {
+            "access": 4104,
+            "descriptor": "(Lorg/trillionnium/hepta/hcsn/renewal/LeasedStemPhoneGlesMixed$State;)[D",
+            "name": "access$800"
+          }
+        ],
+        "name": "org/trillionnium/hepta/hcsn/renewal/LeasedStemPhoneGlesMixed$State",
+        "source_file": "LeasedStemPhoneGlesMixed.java"
+      }
+    },
+    "before": {
+      "LeasedStemPhoneGlesMixed": {
+        "fields": [
+          {
+            "access": 25,
+            "descriptor": "I",
+            "name": "INPUTS"
+          },
+          {
+            "access": 25,
+            "descriptor": "I",
+            "name": "WIDTH"
+          },
+          {
+            "access": 25,
+            "descriptor": "I",
+            "name": "LAYERS"
+          },
+          {
+            "access": 25,
+            "descriptor": "I",
+            "name": "OUTPUTS"
+          },
+          {
+            "access": 25,
+            "descriptor": "I",
+            "name": "MODES"
+          },
+          {
+            "access": 25,
+            "descriptor": "I",
+            "name": "FEATURES"
+          },
+          {
+            "access": 25,
+            "descriptor": "I",
+            "name": "STATE_VALUES"
+          },
+          {
+            "access": 25,
+            "descriptor": "Ljava/lang/String;",
+            "name": "BACKEND"
+          },
+          {
+            "access": 25,
+            "descriptor": "Ljava/lang/String;",
+            "name": "PHONE_HEAD_ABI"
+          },
+          {
+            "access": 26,
+            "descriptor": "I",
+            "name": "PHONE_DENSE_SLOT"
+          },
+          {
+            "access": 18,
+            "descriptor": "Ljava/lang/String;",
+            "name": "phoneHeadSha"
+          },
+          {
+            "access": 18,
+            "descriptor": "Ljava/lang/String;",
+            "name": "phoneHeadId"
+          },
+          {
+            "access": 18,
+            "descriptor": "Lorg/trillionnium/hepta/hcsn/renewal/LeasedStemDenseKernel;",
+            "name": "kernel"
+          },
+          {
+            "access": 18,
+            "descriptor": "Ljava/lang/Thread;",
+            "name": "owner"
+          },
+          {
+            "access": 18,
+            "descriptor": "Ljava/util/concurrent/atomic/AtomicReference;",
+            "name": "life"
+          },
+          {
+            "access": 66,
+            "descriptor": "Z",
+            "name": "cleanupKnown"
+          },
+          {
+            "access": 26,
+            "descriptor": "[Ljava/lang/String;",
+            "name": "ARRAY_NAMES"
+          },
+          {
+            "access": 18,
+            "descriptor": "[[D",
+            "name": "arrays"
+          },
+          {
+            "access": 18,
+            "descriptor": "D",
+            "name": "dtMin"
+          },
+          {
+            "access": 18,
+            "descriptor": "D",
+            "name": "dtMax"
+          },
+          {
+            "access": 18,
+            "descriptor": "D",
+            "name": "eps"
+          },
+          {
+            "access": 18,
+            "descriptor": "D",
+            "name": "initialBoundary"
+          },
+          {
+            "access": 18,
+            "descriptor": "D",
+            "name": "initialReady"
+          },
+          {
+            "access": 18,
+            "descriptor": "D",
+            "name": "residualScale"
+          },
+          {
+            "access": 18,
+            "descriptor": "Z",
+            "name": "exactReceipt"
+          },
+          {
+            "access": 18,
+            "descriptor": "[Ljava/lang/String;",
+            "name": "origin"
+          },
+          {
+            "access": 18,
+            "descriptor": "Ljava/lang/String;",
+            "name": "corePayloadSha"
+          },
+          {
+            "access": 18,
+            "descriptor": "Ljava/lang/String;",
+            "name": "coreId"
+          },
+          {
+            "access": 18,
+            "descriptor": "Ljava/lang/String;",
+            "name": "identity"
+          },
+          {
+            "access": 18,
+            "descriptor": "Ljava/lang/String;",
+            "name": "runtimeProfile"
+          }
+        ],
+        "major": 52,
+        "methods": [
+          {
+            "access": 2050,
+            "descriptor": "([[D[DZ[Ljava/lang/String;Ljava/lang/String;[BLorg/trillionnium/hepta/hcsn/renewal/LeasedStemDenseKernel;Ljava/lang/String;)V",
+            "name": "<init>"
+          },
+          {
+            "access": 2057,
+            "descriptor": "([BLjava/lang/String;[BLjava/lang/String;Ljava/lang/Class;J)Lorg/trillionnium/hepta/hcsn/renewal/LeasedStemPhoneGlesMixed;",
+            "name": "loadShared"
+          },
+          {
+            "access": 2057,
+            "descriptor": "([BLjava/lang/String;[BLjava/lang/String;Lorg/trillionnium/hepta/hcsn/renewal/LeasedStemHtpDense;JJ)Lorg/trillionnium/hepta/hcsn/renewal/LeasedStemPhoneGlesMixed;",
+            "name": "loadHtp"
+          },
+          {
+            "access": 2057,
+            "descriptor": "([BLjava/lang/String;[BLjava/lang/String;J)Lorg/trillionnium/hepta/hcsn/renewal/LeasedStemPhoneGlesMixed;",
+            "name": "loadStandalone"
+          },
+          {
+            "access": 2058,
+            "descriptor": "([BLjava/lang/String;)[D",
+            "name": "readPhone"
+          },
+          {
+            "access": 2058,
+            "descriptor": "([BLjava/lang/String;Ljava/lang/String;Lorg/trillionnium/hepta/hcsn/renewal/LeasedStemDenseKernel$Factory;J)Lorg/trillionnium/hepta/hcsn/renewal/LeasedStemPhoneGlesMixed;",
+            "name": "load"
+          },
+          {
+            "access": 2049,
+            "descriptor": "()Ljava/lang/String;",
+            "name": "phoneHeadId"
+          },
+          {
+            "access": 2049,
+            "descriptor": "()Ljava/lang/String;",
+            "name": "phoneHeadSha256"
+          },
+          {
+            "access": 2049,
+            "descriptor": "()Ljava/lang/String;",
+            "name": "coreId"
+          },
+          {
+            "access": 2049,
+            "descriptor": "()Ljava/lang/String;",
+            "name": "modelId"
+          },
+          {
+            "access": 2049,
+            "descriptor": "()Ljava/lang/String;",
+            "name": "runtimeProfile"
+          },
+          {
+            "access": 2049,
+            "descriptor": "()Z",
+            "name": "usesHtpDense"
+          },
+          {
+            "access": 2049,
+            "descriptor": "()Ljava/lang/String;",
+            "name": "portableCorePayloadSha256"
+          },
+          {
+            "access": 2049,
+            "descriptor": "()[Ljava/lang/String;",
+            "name": "originMetadata"
+          },
+          {
+            "access": 2049,
+            "descriptor": "()Lorg/trillionnium/hepta/hcsn/renewal/LeasedStemPhoneGlesMixed$State;",
+            "name": "initial"
+          },
+          {
+            "access": 2049,
+            "descriptor": "(Ljava/lang/String;JDIJ[D)Lorg/trillionnium/hepta/hcsn/renewal/LeasedStemPhoneGlesMixed$State;",
+            "name": "restoreState"
+          },
+          {
+            "access": 2050,
+            "descriptor": "(Lorg/trillionnium/hepta/hcsn/renewal/LeasedStemPhoneGlesMixed$State;)V",
+            "name": "validate"
+          },
+          {
+            "access": 2049,
+            "descriptor": "([DLorg/trillionnium/hepta/hcsn/renewal/LeasedStemPhoneGlesMixed$State;DJ)Lorg/trillionnium/hepta/hcsn/renewal/LeasedStemPhoneGlesMixed$Result;",
+            "name": "step"
+          },
+          {
+            "access": 2049,
+            "descriptor": "([DLorg/trillionnium/hepta/hcsn/renewal/LeasedStemPhoneGlesMixed$State;DJJ)Lorg/trillionnium/hepta/hcsn/renewal/LeasedStemPhoneGlesMixed$Result;",
+            "name": "stepOwned"
+          },
+          {
+            "access": 2050,
+            "descriptor": "([DLorg/trillionnium/hepta/hcsn/renewal/LeasedStemPhoneGlesMixed$State;DJJ)Lorg/trillionnium/hepta/hcsn/renewal/LeasedStemPhoneGlesMixed$Result;",
+            "name": "stepBound"
+          },
+          {
+            "access": 2050,
+            "descriptor": "([DLorg/trillionnium/hepta/hcsn/renewal/LeasedStemPhoneGlesMixed$State;DJ)Lorg/trillionnium/hepta/hcsn/renewal/LeasedStemPhoneGlesMixed$Result;",
+            "name": "stepInternal"
+          },
+          {
+            "access": 2050,
+            "descriptor": "(I[DJ)[D",
+            "name": "dense"
+          },
+          {
+            "access": 2049,
+            "descriptor": "()V",
+            "name": "requestRetirement"
+          },
+          {
+            "access": 2049,
+            "descriptor": "()Z",
+            "name": "retired"
+          },
+          {
+            "access": 2049,
+            "descriptor": "()Z",
+            "name": "closed"
+          },
+          {
+            "access": 2049,
+            "descriptor": "()Z",
+            "name": "cleanupKnown"
+          },
+          {
+            "access": 2049,
+            "descriptor": "()Ljava/lang/String;",
+            "name": "kernelDiagnostics"
+          },
+          {
+            "access": 2049,
+            "descriptor": "()V",
+            "name": "close"
+          },
+          {
+            "access": 2050,
+            "descriptor": "()V",
+            "name": "requireOwner"
+          },
+          {
+            "access": 2058,
+            "descriptor": "(J)V",
+            "name": "remaining"
+          },
+          {
+            "access": 2058,
+            "descriptor": "([DLjava/lang/String;)V",
+            "name": "finiteArray"
+          },
+          {
+            "access": 2058,
+            "descriptor": "(D)Z",
+            "name": "finite"
+          },
+          {
+            "access": 2058,
+            "descriptor": "(DDD)D",
+            "name": "clip"
+          },
+          {
+            "access": 2058,
+            "descriptor": "(ZLjava/lang/String;)V",
+            "name": "require"
+          },
+          {
+            "access": 2058,
+            "descriptor": "(Ljava/lang/String;)Ljava/lang/String;",
+            "name": "property"
+          },
+          {
+            "access": 2058,
+            "descriptor": "()Ljava/security/MessageDigest;",
+            "name": "hasher"
+          },
+          {
+            "access": 2058,
+            "descriptor": "([B)[B",
+            "name": "digest"
+          },
+          {
+            "access": 2186,
+            "descriptor": "([Ljava/lang/String;)Ljava/lang/String;",
+            "name": "identity"
+          },
+          {
+            "access": 2058,
+            "descriptor": "(Ljava/security/MessageDigest;Ljava/lang/String;)V",
+            "name": "hashText"
+          },
+          {
+            "access": 2058,
+            "descriptor": "([B)Ljava/lang/String;",
+            "name": "hex"
+          },
+          {
+            "access": 2058,
+            "descriptor": "()[Ljava/lang/String;",
+            "name": "names"
+          },
+          {
+            "access": 2058,
+            "descriptor": "(I)[I",
+            "name": "shape"
+          },
+          {
+            "access": 4104,
+            "descriptor": "(ZLjava/lang/String;)V",
+            "name": "access$1000"
+          },
+          {
+            "access": 2056,
+            "descriptor": "()V",
+            "name": "<clinit>"
+          }
+        ],
+        "name": "org/trillionnium/hepta/hcsn/renewal/LeasedStemPhoneGlesMixed",
+        "source_file": "LeasedStemPhoneGlesMixed.java"
+      },
+      "LeasedStemPhoneGlesMixed$1": {
+        "fields": [
+          {
+            "access": 4112,
+            "descriptor": "[D",
+            "name": "val$phone"
+          },
+          {
+            "access": 4112,
+            "descriptor": "Ljava/lang/Class;",
+            "name": "val$boundLegacyGpu"
+          }
+        ],
+        "major": 52,
+        "methods": [
+          {
+            "access": 2048,
+            "descriptor": "([DLjava/lang/Class;)V",
+            "name": "<init>"
+          },
+          {
+            "access": 2049,
+            "descriptor": "([[DJ)Lorg/trillionnium/hepta/hcsn/renewal/LeasedStemDenseKernel;",
+            "name": "create"
+          }
+        ],
+        "name": "org/trillionnium/hepta/hcsn/renewal/LeasedStemPhoneGlesMixed$1",
+        "source_file": "LeasedStemPhoneGlesMixed.java"
+      },
+      "LeasedStemPhoneGlesMixed$2": {
+        "fields": [
+          {
+            "access": 4112,
+            "descriptor": "Lorg/trillionnium/hepta/hcsn/renewal/LeasedStemHtpDense;",
+            "name": "val$owner"
+          },
+          {
+            "access": 4112,
+            "descriptor": "[D",
+            "name": "val$phone"
+          },
+          {
+            "access": 4112,
+            "descriptor": "J",
+            "name": "val$originalOpenElapsedMillis"
+          }
+        ],
+        "major": 52,
+        "methods": [
+          {
+            "access": 2048,
+            "descriptor": "(Lorg/trillionnium/hepta/hcsn/renewal/LeasedStemHtpDense;[DJ)V",
+            "name": "<init>"
+          },
+          {
+            "access": 2049,
+            "descriptor": "([[DJ)Lorg/trillionnium/hepta/hcsn/renewal/LeasedStemDenseKernel;",
+            "name": "create"
+          }
+        ],
+        "name": "org/trillionnium/hepta/hcsn/renewal/LeasedStemPhoneGlesMixed$2",
+        "source_file": "LeasedStemPhoneGlesMixed.java"
+      },
+      "LeasedStemPhoneGlesMixed$3": {
+        "fields": [
+          {
+            "access": 4112,
+            "descriptor": "[D",
+            "name": "val$phone"
+          }
+        ],
+        "major": 52,
+        "methods": [
+          {
+            "access": 2048,
+            "descriptor": "([D)V",
+            "name": "<init>"
+          },
+          {
+            "access": 2049,
+            "descriptor": "([[DJ)Lorg/trillionnium/hepta/hcsn/renewal/LeasedStemDenseKernel;",
+            "name": "create"
+          }
+        ],
+        "name": "org/trillionnium/hepta/hcsn/renewal/LeasedStemPhoneGlesMixed$3",
+        "source_file": "LeasedStemPhoneGlesMixed.java"
+      },
+      "LeasedStemPhoneGlesMixed$Life": {
+        "fields": [
+          {
+            "access": 16409,
+            "descriptor": "Lorg/trillionnium/hepta/hcsn/renewal/LeasedStemPhoneGlesMixed$Life;",
+            "name": "IDLE"
+          },
+          {
+            "access": 16409,
+            "descriptor": "Lorg/trillionnium/hepta/hcsn/renewal/LeasedStemPhoneGlesMixed$Life;",
+            "name": "RUNNING"
+          },
+          {
+            "access": 16409,
+            "descriptor": "Lorg/trillionnium/hepta/hcsn/renewal/LeasedStemPhoneGlesMixed$Life;",
+            "name": "RETIRED"
+          },
+          {
+            "access": 16409,
+            "descriptor": "Lorg/trillionnium/hepta/hcsn/renewal/LeasedStemPhoneGlesMixed$Life;",
+            "name": "CLOSED"
+          },
+          {
+            "access": 4122,
+            "descriptor": "[Lorg/trillionnium/hepta/hcsn/renewal/LeasedStemPhoneGlesMixed$Life;",
+            "name": "$VALUES"
+          }
+        ],
+        "major": 52,
+        "methods": [
+          {
+            "access": 2057,
+            "descriptor": "()[Lorg/trillionnium/hepta/hcsn/renewal/LeasedStemPhoneGlesMixed$Life;",
+            "name": "values"
+          },
+          {
+            "access": 2057,
+            "descriptor": "(Ljava/lang/String;)Lorg/trillionnium/hepta/hcsn/renewal/LeasedStemPhoneGlesMixed$Life;",
+            "name": "valueOf"
+          },
+          {
+            "access": 2050,
+            "descriptor": "(Ljava/lang/String;I)V",
+            "name": "<init>"
+          },
+          {
+            "access": 4106,
+            "descriptor": "()[Lorg/trillionnium/hepta/hcsn/renewal/LeasedStemPhoneGlesMixed$Life;",
+            "name": "$values"
+          },
+          {
+            "access": 2056,
+            "descriptor": "()V",
+            "name": "<clinit>"
+          }
+        ],
+        "name": "org/trillionnium/hepta/hcsn/renewal/LeasedStemPhoneGlesMixed$Life",
+        "source_file": "LeasedStemPhoneGlesMixed.java"
+      },
+      "LeasedStemPhoneGlesMixed$Reader": {
+        "fields": [
+          {
+            "access": 18,
+            "descriptor": "Ljava/nio/ByteBuffer;",
+            "name": "b"
+          }
+        ],
+        "major": 52,
+        "methods": [
+          {
+            "access": 2048,
+            "descriptor": "([B)V",
+            "name": "<init>"
+          },
+          {
+            "access": 2048,
+            "descriptor": "()I",
+            "name": "position"
+          },
+          {
+            "access": 2048,
+            "descriptor": "()I",
+            "name": "remaining"
+          },
+          {
+            "access": 2048,
+            "descriptor": "(I)[B",
+            "name": "bytes"
+          },
+          {
+            "access": 2048,
+            "descriptor": "()I",
+            "name": "integer"
+          },
+          {
+            "access": 2048,
+            "descriptor": "()D",
+            "name": "real"
+          },
+          {
+            "access": 2048,
+            "descriptor": "()D",
+            "name": "single"
+          },
+          {
+            "access": 2048,
+            "descriptor": "()Ljava/lang/String;",
+            "name": "text"
+          }
+        ],
+        "name": "org/trillionnium/hepta/hcsn/renewal/LeasedStemPhoneGlesMixed$Reader",
+        "source_file": "LeasedStemPhoneGlesMixed.java"
+      },
+      "LeasedStemPhoneGlesMixed$Result": {
+        "fields": [
+          {
+            "access": 18,
+            "descriptor": "[D",
+            "name": "output"
+          },
+          {
+            "access": 18,
+            "descriptor": "[D",
+            "name": "features"
+          },
+          {
+            "access": 18,
+            "descriptor": "[D",
+            "name": "phoneOutput"
+          },
+          {
+            "access": 18,
+            "descriptor": "Lorg/trillionnium/hepta/hcsn/renewal/LeasedStemPhoneGlesMixed$State;",
+            "name": "state"
+          }
+        ],
+        "major": 52,
+        "methods": [
+          {
+            "access": 2050,
+            "descriptor": "([D[DLorg/trillionnium/hepta/hcsn/renewal/LeasedStemPhoneGlesMixed$State;[D)V",
+            "name": "<init>"
+          },
+          {
+            "access": 2049,
+            "descriptor": "()[D",
+            "name": "output"
+          },
+          {
+            "access": 2049,
+            "descriptor": "()[D",
+            "name": "phoneOutput"
+          },
+          {
+            "access": 2049,
+            "descriptor": "()[D",
+            "name": "features"
+          },
+          {
+            "access": 2049,
+            "descriptor": "()Lorg/trillionnium/hepta/hcsn/renewal/LeasedStemPhoneGlesMixed$State;",
+            "name": "state"
+          },
+          {
+            "access": 4096,
+            "descriptor": "([D[DLorg/trillionnium/hepta/hcsn/renewal/LeasedStemPhoneGlesMixed$State;[DLorg/trillionnium/hepta/hcsn/renewal/LeasedStemPhoneGlesMixed$1;)V",
+            "name": "<init>"
+          }
+        ],
+        "name": "org/trillionnium/hepta/hcsn/renewal/LeasedStemPhoneGlesMixed$Result",
+        "source_file": "LeasedStemPhoneGlesMixed.java"
+      },
+      "LeasedStemPhoneGlesMixed$State": {
+        "fields": [
+          {
+            "access": 18,
+            "descriptor": "Ljava/lang/String;",
+            "name": "core"
+          },
+          {
+            "access": 18,
+            "descriptor": "J",
+            "name": "cursor"
+          },
+          {
+            "access": 18,
+            "descriptor": "J",
+            "name": "receiptCursor"
+          },
+          {
+            "access": 18,
+            "descriptor": "D",
+            "name": "physicalTime"
+          },
+          {
+            "access": 18,
+            "descriptor": "I",
+            "name": "receipt"
+          },
+          {
+            "access": 18,
+            "descriptor": "[D",
+            "name": "boundary"
+          },
+          {
+            "access": 18,
+            "descriptor": "[D",
+            "name": "ready"
+          },
+          {
+            "access": 18,
+            "descriptor": "[D",
+            "name": "memory"
+          }
+        ],
+        "major": 52,
+        "methods": [
+          {
+            "access": 2050,
+            "descriptor": "(Ljava/lang/String;JDIJ[D[D[D)V",
+            "name": "<init>"
+          },
+          {
+            "access": 2049,
+            "descriptor": "()Ljava/lang/String;",
+            "name": "coreId"
+          },
+          {
+            "access": 2049,
+            "descriptor": "()J",
+            "name": "cursor"
+          },
+          {
+            "access": 2049,
+            "descriptor": "()D",
+            "name": "physicalTime"
+          },
+          {
+            "access": 2049,
+            "descriptor": "()I",
+            "name": "receipt"
+          },
+          {
+            "access": 2049,
+            "descriptor": "()J",
+            "name": "receiptCursor"
+          },
+          {
+            "access": 2049,
+            "descriptor": "()[D",
+            "name": "packed"
+          },
+          {
+            "access": 4096,
+            "descriptor": "(Ljava/lang/String;JDIJ[D[D[DLorg/trillionnium/hepta/hcsn/renewal/LeasedStemPhoneGlesMixed$1;)V",
+            "name": "<init>"
+          },
+          {
+            "access": 4104,
+            "descriptor": "(Lorg/trillionnium/hepta/hcsn/renewal/LeasedStemPhoneGlesMixed$State;)Ljava/lang/String;",
+            "name": "access$100"
+          },
+          {
+            "access": 4104,
+            "descriptor": "(Lorg/trillionnium/hepta/hcsn/renewal/LeasedStemPhoneGlesMixed$State;)J",
+            "name": "access$200"
+          },
+          {
+            "access": 4104,
+            "descriptor": "(Lorg/trillionnium/hepta/hcsn/renewal/LeasedStemPhoneGlesMixed$State;)D",
+            "name": "access$300"
+          },
+          {
+            "access": 4104,
+            "descriptor": "(Lorg/trillionnium/hepta/hcsn/renewal/LeasedStemPhoneGlesMixed$State;)I",
+            "name": "access$400"
+          },
+          {
+            "access": 4104,
+            "descriptor": "(Lorg/trillionnium/hepta/hcsn/renewal/LeasedStemPhoneGlesMixed$State;)J",
+            "name": "access$500"
+          },
+          {
+            "access": 4104,
+            "descriptor": "(Lorg/trillionnium/hepta/hcsn/renewal/LeasedStemPhoneGlesMixed$State;)[D",
+            "name": "access$600"
+          },
+          {
+            "access": 4104,
+            "descriptor": "(Lorg/trillionnium/hepta/hcsn/renewal/LeasedStemPhoneGlesMixed$State;)[D",
+            "name": "access$700"
+          },
+          {
+            "access": 4104,
+            "descriptor": "(Lorg/trillionnium/hepta/hcsn/renewal/LeasedStemPhoneGlesMixed$State;)[D",
+            "name": "access$800"
+          }
+        ],
+        "name": "org/trillionnium/hepta/hcsn/renewal/LeasedStemPhoneGlesMixed$State",
+        "source_file": "LeasedStemPhoneGlesMixed.java"
+      }
+    }
+  },
+  "commands": [
+    {
+      "argv": [
+        "/usr/bin/java",
+        "-Xmx128m",
+        "--module",
+        "jdk.compiler/com.sun.tools.javac.Main",
+        "-source",
+        "8",
+        "-target",
+        "8",
+        "-encoding",
+        "UTF-8",
+        "-d",
+        "/workspace/scratch/daf91a501abb/continuation028/android-owner-r5/method-order-host-r1/before/classes",
+        "/workspace/scratch/daf91a501abb/continuation028/android-owner-r5/method-order-host-r1/before/src/org/trillionnium/hepta/hcsn/renewal/LeasedStemDenseKernel.java",
+        "/workspace/scratch/daf91a501abb/continuation028/android-owner-r5/method-order-host-r1/before/src/org/trillionnium/hepta/hcsn/renewal/LeasedStemHtpDense.java",
+        "/workspace/scratch/daf91a501abb/continuation028/android-owner-r5/method-order-host-r1/before/src/org/trillionnium/hepta/hcsn/renewal/LeasedStemPhoneAdrenoDense.java",
+        "/workspace/scratch/daf91a501abb/continuation028/android-owner-r5/method-order-host-r1/before/src/org/trillionnium/hepta/hcsn/renewal/LeasedStemPhoneGlesMixed.java",
+        "/workspace/scratch/daf91a501abb/continuation028/android-owner-r5/method-order-host-r1/before/src/org/trillionnium/hepta/hcsn/renewal/LeasedStemScopedDenseKernel.java"
+      ],
+      "duration_ns": 3292017659,
+      "name": "before-compile",
+      "returncode": 0,
+      "stderr_sha256": "06379e2ae52eb01fa43f911cb1b8c6e73022716b5626b6ce32026167ead29658",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/java",
+        "--module",
+        "jdk.jdeps/com.sun.tools.javap.Main",
+        "-p",
+        "-c",
+        "-classpath",
+        "/workspace/scratch/daf91a501abb/continuation028/android-owner-r5/method-order-host-r1/before/classes",
+        "org.trillionnium.hepta.hcsn.renewal.LeasedStemPhoneGlesMixed$2",
+        "org.trillionnium.hepta.hcsn.renewal.LeasedStemPhoneGlesMixed$3"
+      ],
+      "duration_ns": 393803085,
+      "name": "before-javap",
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "54ce69fd3b2e9bf7b68f744d5a8e728e35d9cc661e7599258f844b5aee6cd54e"
+    },
+    {
+      "argv": [
+        "/usr/bin/java",
+        "-Xmx128m",
+        "--module",
+        "jdk.compiler/com.sun.tools.javac.Main",
+        "-source",
+        "8",
+        "-target",
+        "8",
+        "-encoding",
+        "UTF-8",
+        "-d",
+        "/workspace/scratch/daf91a501abb/continuation028/android-owner-r5/method-order-host-r1/after/classes",
+        "/workspace/scratch/daf91a501abb/continuation028/android-owner-r5/method-order-host-r1/after/src/org/trillionnium/hepta/hcsn/renewal/LeasedStemDenseKernel.java",
+        "/workspace/scratch/daf91a501abb/continuation028/android-owner-r5/method-order-host-r1/after/src/org/trillionnium/hepta/hcsn/renewal/LeasedStemHtpDense.java",
+        "/workspace/scratch/daf91a501abb/continuation028/android-owner-r5/method-order-host-r1/after/src/org/trillionnium/hepta/hcsn/renewal/LeasedStemPhoneAdrenoDense.java",
+        "/workspace/scratch/daf91a501abb/continuation028/android-owner-r5/method-order-host-r1/after/src/org/trillionnium/hepta/hcsn/renewal/LeasedStemPhoneGlesMixed.java",
+        "/workspace/scratch/daf91a501abb/continuation028/android-owner-r5/method-order-host-r1/after/src/org/trillionnium/hepta/hcsn/renewal/LeasedStemScopedDenseKernel.java"
+      ],
+      "duration_ns": 1604168471,
+      "name": "after-compile",
+      "returncode": 0,
+      "stderr_sha256": "06379e2ae52eb01fa43f911cb1b8c6e73022716b5626b6ce32026167ead29658",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/java",
+        "--module",
+        "jdk.jdeps/com.sun.tools.javap.Main",
+        "-p",
+        "-c",
+        "-classpath",
+        "/workspace/scratch/daf91a501abb/continuation028/android-owner-r5/method-order-host-r1/after/classes",
+        "org.trillionnium.hepta.hcsn.renewal.LeasedStemPhoneGlesMixed$2",
+        "org.trillionnium.hepta.hcsn.renewal.LeasedStemPhoneGlesMixed$3"
+      ],
+      "duration_ns": 593179460,
+      "name": "after-javap",
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "113f3fb70f36da108dab0dba58f8167534494fc63544c457d22d8b8d3c1feb8b"
+    }
+  ],
+  "htp_factory_capture_abi_unchanged": true,
+  "numerical_execution": false,
+  "original_shared_abi_unchanged": true,
+  "original_standalone_constructor_restored": [
+    {
+      "access": 2048,
+      "descriptor": "([D)V",
+      "name": "<init>"
+    }
+  ],
+  "passed": true,
+  "phone_operations": 0,
+  "schema": "hepta.method-order-anonymous-abi-host.v1",
+  "scope": "HOST_SIGNATURE_FIXTURE_ONLY",
+  "source_hashes": {
+    "after": "4d4509d401c9785c5f3bc62f48079ada4d66a36cd3e3c52b17d28953dc87e154",
+    "before": "292a3e79756bd1a104ddd9215c76d6fbe0155878294c25abfd042df75bdfea74"
+  }
+}

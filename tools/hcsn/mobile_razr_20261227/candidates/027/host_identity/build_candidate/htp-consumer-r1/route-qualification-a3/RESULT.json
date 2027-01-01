@@ -1,0 +1,47 @@
+{
+  "actual_business_validation_run": false,
+  "actual_installed_model_loaded": false,
+  "loaded_pins": {
+    "htp316_native_journal.py": {
+      "bytes": 19456,
+      "path": "/workspace/scratch/daf91a501abb/continuation028/hcsn-candidate-r1/htp-consumer-r1/htp316_native_journal.py",
+      "sha256": "ec544947164d6c73865e3040d54e54e2c97d94dcc02a50f8af529f51b56116e7"
+    },
+    "htp316_receipt_contract.py": {
+      "bytes": 17132,
+      "path": "/workspace/scratch/daf91a501abb/continuation028/hcsn-candidate-r1/htp-consumer-r1/htp316_receipt_contract.py",
+      "sha256": "1f34b6163f271dbe822000a39a59360e333decc116fca5e51bfdc77fc5449d75"
+    },
+    "ordinary_htp316_note_workflow.py": {
+      "bytes": 61636,
+      "path": "/workspace/scratch/daf91a501abb/continuation028/hcsn-candidate-r1/htp-consumer-r1/ordinary_htp316_note_workflow.py",
+      "sha256": "dba195d8adbef85d7e08ec6d1ef0b2c107a126d85280ed5f10687d3e294e760f"
+    }
+  },
+  "passed": 2,
+  "phone_operations": 0,
+  "schema": "hepta.htp316.route-host-qualification.v1",
+  "scope": "HOST_FIXTURE_ONLY",
+  "source_after": {
+    "bytes": 3458,
+    "path": "/workspace/scratch/daf91a501abb/continuation028/hcsn-candidate-r1/htp-consumer-r1/htp316_route.py",
+    "sha256": "35210ef16cec67f2de5f46d44b83d76729223740d3673da3403686229e41e73b"
+  },
+  "source_before": {
+    "bytes": 3458,
+    "path": "/workspace/scratch/daf91a501abb/continuation028/hcsn-candidate-r1/htp-consumer-r1/htp316_route.py",
+    "sha256": "35210ef16cec67f2de5f46d44b83d76729223740d3673da3403686229e41e73b"
+  },
+  "tests": [
+    {
+      "name": "foreign_import_cache_ignored_without_global_mutation",
+      "passed": true
+    },
+    {
+      "name": "changed_source_rejected_before_exec",
+      "passed": true,
+      "rejection": "HTP316_ROUTE_SOURCE_IDENTITY: ordinary_htp316_note_workflow.py"
+    }
+  ],
+  "total": 2
+}

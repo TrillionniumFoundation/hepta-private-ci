@@ -65,6 +65,17 @@ public strictfp final class LeasedStemPhoneGlesMixed implements AutoCloseable {
             }
         },originalDeadlineNanos);
     }
+    /** Explicit standalone numeric process only; no shared-mode fallback. */
+    public static LeasedStemPhoneGlesMixed loadStandalone(byte[] input,String expectedSha256,
+            byte[] phoneBytes,String phoneSha,long originalDeadlineNanos) {
+        remaining(originalDeadlineNanos);
+        final double[] phone=readPhone(phoneBytes,phoneSha);
+        return load(input,expectedSha256,phoneSha,new LeasedStemDenseKernel.Factory() {
+            @Override public LeasedStemDenseKernel create(double[][] values,long deadline) {
+                return LeasedStemPhoneAdrenoDense.standalone(values,phone,deadline);
+            }
+        },originalDeadlineNanos);
+    }
     /**
      * Explicit HTP path. The original App Binding retains owner before this factory
      * may allocate or open native resources; failed construction never loses it.
@@ -80,17 +91,6 @@ public strictfp final class LeasedStemPhoneGlesMixed implements AutoCloseable {
                 return owner.open(values,phone,deadline,originalOpenElapsedMillis);
             }
         },originalOpenMonoNanos);
-    }
-    /** Explicit standalone numeric process only; no shared-mode fallback. */
-    public static LeasedStemPhoneGlesMixed loadStandalone(byte[] input,String expectedSha256,
-            byte[] phoneBytes,String phoneSha,long originalDeadlineNanos) {
-        remaining(originalDeadlineNanos);
-        final double[] phone=readPhone(phoneBytes,phoneSha);
-        return load(input,expectedSha256,phoneSha,new LeasedStemDenseKernel.Factory() {
-            @Override public LeasedStemDenseKernel create(double[][] values,long deadline) {
-                return LeasedStemPhoneAdrenoDense.standalone(values,phone,deadline);
-            }
-        },originalDeadlineNanos);
     }
     private static double[] readPhone(byte[] bytes,String expectedSha) {
         require(bytes!=null&&bytes.length==28*71*4,"separate complete phone F32 readout");

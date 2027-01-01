@@ -1,0 +1,94 @@
+{
+  "android_library_executed": false,
+  "commands": [
+    {
+      "argv": [
+        "/usr/bin/readelf",
+        "-h",
+        "-l",
+        "-d",
+        "-n",
+        "--dyn-syms",
+        "--wide",
+        "/workspace/scratch/daf91a501abb/continuation028/root-inputs/native-review-api31-r1/build/libhepta_leased316_htp.so"
+      ],
+      "finished_monotonic_ns": 6703003470871,
+      "name": "gnu-readelf-jni",
+      "rc": 0,
+      "started_monotonic_ns": 6702980158523,
+      "stderr": {
+        "bytes": 0,
+        "path": "/workspace/scratch/daf91a501abb/continuation028/hexagon-build-r1/reviews/actual-native-byte-a1/gnu-readelf-jni.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 9577,
+        "path": "/workspace/scratch/daf91a501abb/continuation028/hexagon-build-r1/reviews/actual-native-byte-a1/gnu-readelf-jni.stdout",
+        "sha256": "503287fb5460eab40cd5159ec73513b0c09fc6c9bf3188e0e415eaa1ba0bfbee"
+      },
+      "tool": {
+        "bytes": 777864,
+        "path": "/usr/bin/x86_64-linux-gnu-readelf",
+        "sha256": "4a387d80a70e6e97ef940a666fab59d5c38e7cf19ff907192fa983cb8505a7de"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/nm",
+        "-D",
+        "--defined-only",
+        "/workspace/scratch/daf91a501abb/continuation028/root-inputs/native-review-api31-r1/build/libhepta_leased316_htp.so"
+      ],
+      "finished_monotonic_ns": 6702988914209,
+      "name": "gnu-nm-jni",
+      "rc": 0,
+      "started_monotonic_ns": 6702980680311,
+      "stderr": {
+        "bytes": 0,
+        "path": "/workspace/scratch/daf91a501abb/continuation028/hexagon-build-r1/reviews/actual-native-byte-a1/gnu-nm-jni.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 560,
+        "path": "/workspace/scratch/daf91a501abb/continuation028/hexagon-build-r1/reviews/actual-native-byte-a1/gnu-nm-jni.stdout",
+        "sha256": "7381a83e61a65aadec928c4ab15b8d2481ee44f5f62eddf95403ca59fca64b19"
+      },
+      "tool": {
+        "bytes": 45160,
+        "path": "/usr/bin/x86_64-linux-gnu-nm",
+        "sha256": "ddb55c0685721bf494aa2d090056b8b32a40614ad4464b305896f527d882c3c1"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/readelf",
+        "--version"
+      ],
+      "finished_monotonic_ns": 6702996667721,
+      "name": "gnu-readelf-version",
+      "rc": 0,
+      "started_monotonic_ns": 6702981199815,
+      "stderr": {
+        "bytes": 0,
+        "path": "/workspace/scratch/daf91a501abb/continuation028/hexagon-build-r1/reviews/actual-native-byte-a1/gnu-readelf-version.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 288,
+        "path": "/workspace/scratch/daf91a501abb/continuation028/hexagon-build-r1/reviews/actual-native-byte-a1/gnu-readelf-version.stdout",
+        "sha256": "a87e30813b76f838a61852bc2943afbe4a26ba28a4b2728efb9481b50f02aff8"
+      },
+      "tool": {
+        "bytes": 777864,
+        "path": "/usr/bin/x86_64-linux-gnu-readelf",
+        "sha256": "4a387d80a70e6e97ef940a666fab59d5c38e7cf19ff907192fa983cb8505a7de"
+      }
+    }
+  ],
+  "jni": {
+    "bytes": 229560,
+    "path": "/workspace/scratch/daf91a501abb/continuation028/root-inputs/native-review-api31-r1/build/libhepta_leased316_htp.so",
+    "sha256": "5851dac0ceecef1f16d76c3607632ce5f35ddb07f128bd63794b671e724646ca"
+  },
+  "schema": "hepta.htp316.independent-static-elf-observation.v1"
+}
