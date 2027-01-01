@@ -26,7 +26,9 @@ use codex_hepta_types::Generation;
 use codex_hepta_types::ProbabilityQ32;
 use codex_hepta_types::Revision;
 use codex_hepta_types::StableId;
+#[cfg(any(not(feature = "hia-native"), test))]
 use sha2::Digest;
+#[cfg(any(not(feature = "hia-native"), test))]
 use sha2::Sha256;
 use sqlx::Row;
 use sqlx::Sqlite;
@@ -43,6 +45,7 @@ use crate::cognitive_intelligence_writer::CanonicalFactSet;
 use crate::cognitive_intelligence_writer::ExpectedIdentities;
 use crate::cognitive_intelligence_writer::occurrence_edge_id;
 use crate::cognitive_store::unavailable;
+#[cfg(any(not(feature = "hia-native"), test))]
 use crate::framing::frame_part;
 
 #[path = "cognitive_projection_occurrence_ids.rs"]
@@ -846,7 +849,8 @@ impl CognitiveStore {
                 fact_set_sha256,
             });
         }
-        let input_heads_sha256 = input_heads_digest(&projection_scope, &heads);
+        let input_heads_sha256 =
+            crate::memory_projection_digest::input_heads_digest(&projection_scope, &heads)?;
         let generation_vector_digest = graph_source_vector_digest_tx(
             transaction,
             self.owner_agent_id.as_str(),
@@ -1020,7 +1024,8 @@ impl CognitiveStore {
                 source_revision: row.try_get("source_revision").map_err(unavailable)?,
             });
         }
-        let output_sha256 = output_digest(&projection_scope, &nodes, &edges);
+        let output_sha256 =
+            crate::memory_projection_digest::output_digest(&projection_scope, &nodes, &edges)?;
 
         #[cfg(test)]
         let projection_elapsed = projection_started.elapsed();
@@ -1180,6 +1185,7 @@ impl CognitiveStore {
     }
 }
 
+#[cfg(any(not(feature = "hia-native"), test))]
 pub(crate) fn input_heads_digest(scope: &str, heads: &[ProjectionHead]) -> Sha256Digest {
     let mut hasher = Sha256::new();
     frame_part(&mut hasher, b"hepta:cognitive:kg-projection-input:v1");
@@ -1199,6 +1205,7 @@ pub(crate) fn input_heads_digest(scope: &str, heads: &[ProjectionHead]) -> Sha25
     finish_digest(hasher)
 }
 
+#[cfg(any(not(feature = "hia-native"), test))]
 pub(crate) fn output_digest(
     scope: &str,
     nodes: &[ProjectionNode],
@@ -1249,6 +1256,7 @@ pub(crate) fn output_digest(
     finish_digest(hasher)
 }
 
+#[cfg(any(not(feature = "hia-native"), test))]
 fn finish_digest(hasher: Sha256) -> Sha256Digest {
     Sha256Digest::from_sha256_output(hasher.finalize())
 }

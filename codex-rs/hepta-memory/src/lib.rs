@@ -86,6 +86,7 @@ mod local_sqlite_fixed_rows;
 mod local_turn_binding;
 mod logical_turn_registry;
 mod memory_admission;
+mod memory_projection_digest;
 mod model_receipt;
 mod neuron_proposal;
 mod operation_claims;

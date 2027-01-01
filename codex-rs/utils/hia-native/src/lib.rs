@@ -52,6 +52,7 @@ impl Error for NativeAbiError {}
 
 #[cfg(any(
     feature = "arg0-dispatch",
+    feature = "memory-projection-digest",
     feature = "joint-action-table-owner",
     feature = "fleet-lease",
     feature = "control-finalize",
@@ -930,3 +931,8 @@ mod knowledge_support_normalize;
 pub use knowledge_support_normalize::KnowledgeSupportNormalizeAbiError;
 #[cfg(feature = "knowledge-support-normalize")]
 pub use knowledge_support_normalize::knowledge_support_normalize;
+
+#[cfg(feature = "memory-projection-digest")]
+mod memory_projection_digest;
+#[cfg(feature = "memory-projection-digest")]
+pub use memory_projection_digest::memory_projection_digest;

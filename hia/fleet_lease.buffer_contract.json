@@ -95,21 +95,21 @@
       "bytes": 672,
       "id": 3,
       "name": "host_admission",
-      "result": "Insert or Unchanged; original new identity→host capacity→generation/conflict→new-host count order"
+      "result": "Insert or Unchanged; original new identity\u2192host capacity\u2192generation/conflict\u2192new-host count order"
     },
     {
       "body": "now, grant_count, host_present, current_grant_present; new grant; optional host; optional current grant",
       "bytes": 2128,
       "id": 4,
       "name": "issue_preflight",
-      "result": "NeedCapacity or Unchanged; original validate_grant→host→clock→host-generation/failure-domain→expiry→current equivalence/conflict→grant count; revoked ignored only in original equivalent comparison"
+      "result": "NeedCapacity or Unchanged; original validate_grant\u2192host\u2192clock\u2192host-generation/failure-domain\u2192expiry\u2192current equivalence/conflict\u2192grant count; revoked ignored only in original equivalent comparison"
     },
     {
       "body": "now, expected_generation, authority_epoch, disposition(0 revoke/1 renew), requested_expiry(0 for revoke), current_present, host_present; requested allocation/digest text; optional current grant; optional host",
       "bytes": 1544,
       "id": 5,
       "name": "renew_revoke_preflight",
-      "result": "Unchanged, Revoke(next_generation), or Renew(next_generation,expiry,expired_requires_readmission). Original identity→digest→lookup→generation→authority/digest→disposition order; no lower observed_at check is added to renew."
+      "result": "Unchanged, Revoke(next_generation), or Renew(next_generation,expiry,expired_requires_readmission). Original identity\u2192digest\u2192lookup\u2192generation\u2192authority/digest\u2192disposition order; no lower observed_at check is added to renew."
     },
     {
       "body": "count, now, incoming CPU/memory/accelerator sums, target-host text; original iterator-order rows of host text, expiry, three resources, revoked flag",
@@ -192,22 +192,22 @@
       "sha256": "1b15351cbdd4fa833dc61e99102e0972740e9586885fd85d760157c264c6146d"
     },
     {
-      "bytes": 5863,
-      "git_blob": "ecc17f45b9b8583b00ce9834526197fdc8b5e727",
+      "bytes": 5950,
+      "git_blob": "828b4e5c66bf272b8e32b6079c167ee238e952fa",
       "path": "codex-rs/utils/hia-native/Cargo.toml",
-      "sha256": "526684a2aca2a95f16e3b02854d9b74e2114674be6575a5409df33107335f63b"
+      "sha256": "b741a0b4131687325148abbd9fa3492aa1abd4b849ca7c9dc15154a85bc110b3"
     },
     {
-      "bytes": 18209,
-      "git_blob": "72b90938062ae1ce926e447beecbc0cb600ad79a",
+      "bytes": 18481,
+      "git_blob": "c85623f7cbca3840df8a0fa99b314ed895e3edaf",
       "path": "codex-rs/utils/hia-native/build.rs",
-      "sha256": "b2603cc847f19aedde8d72e24526f034b6a70d63e30658e2a2fa0a9c98d2d2a8"
+      "sha256": "6c5356c473d62f7423c4bdb4a0bab0b3f6e3d4ef8557cc73519bcf7793f1ddc5"
     },
     {
-      "bytes": 31380,
-      "git_blob": "c9852e87dc9d9ed19f021edaa51dfb669171a6af",
+      "bytes": 31919,
+      "git_blob": "d1767de8a9f2e3b7b4d6269900cedafb065c422a",
       "path": "codex-rs/utils/hia-native/src/lib.rs",
-      "sha256": "98ffc33fe65ff1daa552fecde065fd769050f0709eea321a801dd214c3293b84"
+      "sha256": "a75dafaceef3e513d83ea77e130a5c0d139981f8e673615a7bb0e416076641ef"
     },
     {
       "bytes": 1583,
@@ -222,16 +222,16 @@
       "sha256": "f80c659c4dc56a5812623216f3cac53cb7a2f1de26429cbceda06c09c25ca482"
     },
     {
-      "bytes": 6115,
-      "git_blob": "7c5a66c709673f09197a8696e650710fc21b85f2",
+      "bytes": 6271,
+      "git_blob": "e58966cb604e8e8355ebb857a7d9d8ab76f40e8d",
       "path": "hia/toolchain.json",
-      "sha256": "eca9d358d55082ecc0514de15d823cb3f1e16095edd6f86c7fd3d593dbfa1ca8"
+      "sha256": "ddead03746358f04292fb9ebeb9ba60956b83f44efcb7e2800bd16b7b910fceb"
     },
     {
-      "bytes": 305649,
-      "git_blob": "fda33defb0a90c081f503ff60b52fc16c1b106ae",
+      "bytes": 310008,
+      "git_blob": "2b2a67e1b36c07111af4b695900a424ed4b30f0f",
       "path": "hia/joint_module_roles.json",
-      "sha256": "e91393add00b472471f45bbf13cfe713cc049d70806ece7c2e94b778ec5e879c"
+      "sha256": "10467d104e8ce0b8d4bd03e1e3fb0e4b3126930105a6f86ba74420d17911adbb"
     },
     {
       "bytes": 162164,

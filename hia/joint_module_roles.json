@@ -6295,6 +6295,32 @@
       "source_sha256": "cd4bb3c89052db980b8f3db5a8cd946adb960aa7cb21711993872cf7926e3f56",
       "authored_from_revision": "dc305c11d526b847e2a960c12ce910fd17827a63",
       "historical_qualification_transferred": false
+    },
+    {
+      "module": "memory_projection_digest",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/memory_projection_digest.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "The existing Memory projection write and reopen paths delegate both complete input-heads and output-nodes/edges digest domains to HIA under hia-native. HIA owns the original domain strings, every 8-byte length frame, complete original text and Digest strings, row counts, signed i64 big-endian fields, None-to-i64::MIN mapping and standard SHA-256. The safe Rust bridge transports original typed fields through bounded synchronous chunks without truncating a complete field or graph; all 10000-head, 10000-node and 50000-edge owner populations remain. Original write, validation, SQL, immutable identity, transaction, tombstone, historical predecessor and recovery order remain in their original owners. Invalid native replies return NativeBoundary without a successful Rust fallback. The exact original digest functions remain the default implementation and independent native-test oracle. Source registration transfers no native, consumer, performance or whole-product qualification.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-memory",
+          "path": "codex-rs/hepta-memory",
+          "link_feature": "memory-projection-digest"
+        }
+      ],
+      "raw_abi_gate": "test_memory_projection_digest_abi.py",
+      "abi_contract": "hia/memory_projection_digest.buffer_contract.json",
+      "source_git_blob": "ce7312c228014f85db142fcd2d0a511f97779de1",
+      "source_sha256": "00628e131e2880186db698e36517cfa409e266975e4a581bc5327f28112ac09f",
+      "authored_from_revision": "33b63dd09444742fa2329df2c0ab58c54d8f0bc5",
+      "historical_qualification_transferred": false,
+      "performance_qualified": false
     }
   ],
   "platform_components": [

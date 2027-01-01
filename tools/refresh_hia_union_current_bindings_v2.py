@@ -17,7 +17,9 @@ import tempfile
 NAMES = ("example_validation", "model_metadata_lookup", "timestamp_validation",
          "timestamp_deadline", "timestamp_arithmetic", "timestamp_epoch",
          "timestamp_format", "timestamp_calendar")
-KEYS = ("qualification_sources", "qualification_inputs")
+KEYS = ("qualification_sources", "qualification_inputs", "current_sources")
+PYTHON_CONTRACT = "hia/external_system_manifest_encoding.buffer_contract.json"
+PYTHON_SCHEMA = "codex.hia.external-system-manifest-encoding.buffer-contract.v1"
 FIELDS = ("bytes", "sha256", "git_blob")
 
 def sha(raw):
@@ -41,6 +43,35 @@ def noncurrent(value):
                 for field in FIELDS:
                     row.pop(field, None)
     return value
+
+def check_python_originals(path, doc, read):
+    """Admit the one current_sources inventory without rebinding its originals."""
+    if "current_sources" not in doc:
+        return
+    assert path == PYTHON_CONTRACT and doc.get("schema") == PYTHON_SCHEMA, (
+        path, "unsupported current_sources contract")
+    assert doc.get("module") == "external_system_manifest_encoding"
+    assert isinstance(doc["current_sources"], list)
+    expected = doc["qualification"]["python_import_closure"]["current_source_descriptors"]
+    assert type(expected) is int and expected == 54
+    assert len(doc["current_sources"]) == expected
+    reference = doc["semantic_reference"]
+    tests = doc["preserved_original_tests"]
+    assert reference["frozen_fixture"] == (
+        "hia/fixtures/external_system_manifest_encoding/proposal_original.py")
+    assert tests["path"] == (
+        "tools/hepta-engineering-control/test_assimilation_contracts.py")
+    assert tests["whole_file_unchanged"] is True
+    assert type(tests["methods"]) is int and tests["methods"] == 2
+    assert type(tests["skips_permitted"]) is int and tests["skips_permitted"] == 0
+    for source_path, expected in (
+        (reference["frozen_fixture"], reference), (tests["path"], tests)
+    ):
+        assert type(expected["bytes"]) is int and expected["bytes"] >= 0
+        assert record(read(source_path)) == {
+            field: expected[field] for field in FIELDS
+        }, (source_path, "frozen Python original differs")
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -69,6 +100,7 @@ def main():
         path = file.relative_to(root).as_posix()
         raw = physical(path)
         doc = json.loads(raw)
+        check_python_originals(path, doc, physical)
         if not any(key in doc for key in KEYS):
             continue
         inputs = []

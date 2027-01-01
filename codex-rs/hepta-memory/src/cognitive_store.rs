@@ -35,9 +35,7 @@ use crate::cognitive_kg_store::ProjectionHead;
 use crate::cognitive_kg_store::ProjectionNode;
 use crate::cognitive_kg_store::canonical_generation_from_projection;
 use crate::cognitive_kg_store::graph_source_vector_digest_tx;
-use crate::cognitive_kg_store::input_heads_digest;
 use crate::cognitive_kg_store::load_canonical_generation_tx;
-use crate::cognitive_kg_store::output_digest;
 use crate::cognitive_model::COGNITIVE_SCHEMA_VERSION;
 use crate::cognitive_model::CognitiveAccess;
 use crate::cognitive_model::CognitiveScope;
@@ -47,6 +45,8 @@ use crate::cognitive_model::SourceEventId;
 use crate::cognitive_model::SourceRevisionId;
 use crate::cognitive_path::canonical_path_without_redirection;
 use crate::framing::frame_part;
+use crate::memory_projection_digest::input_heads_digest;
+use crate::memory_projection_digest::output_digest;
 
 #[path = "cognitive_store_gate.rs"]
 mod gate;
@@ -1061,7 +1061,7 @@ async fn verify_current_projection_contents(
                 })
             })
             .collect::<Result<Vec<_>, CognitiveStoreError>>()?;
-        let expected_input = input_heads_digest(&projection_scope, &heads);
+        let expected_input = input_heads_digest(&projection_scope, &heads)?;
         let stored_input: String = current.try_get("input_heads_sha256").map_err(unavailable)?;
         if expected_input.as_str() != stored_input {
             return Err(CognitiveStoreError::Corrupt(format!(
@@ -1397,7 +1397,7 @@ async fn verify_current_projection_contents(
             }
         }
 
-        let expected_output = output_digest(&projection_scope, &expected_nodes, &expected_edges);
+        let expected_output = output_digest(&projection_scope, &expected_nodes, &expected_edges)?;
         let stored_output: String = current.try_get("output_sha256").map_err(unavailable)?;
         if expected_output.as_str() != stored_output {
             return Err(CognitiveStoreError::Corrupt(format!(
