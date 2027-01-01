@@ -26,20 +26,20 @@ jobs:
       PYTHONDONTWRITEBYTECODE: "1"
     steps:
       - name: Checkout research protocol
-        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           ref: ${{ github.event.pull_request.head.sha }}
           path: research
           persist-credentials: false
           sparse-checkout: qualification/hia-rust-boundary-20261130
       - name: Checkout exact original Rust subject
-        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           ref: a8e9eebbdf37ce9c2d6f0edd4b23f7f536f395b9
           path: subject
           persist-credentials: false
       - name: Checkout immutable HIA fixture and corrected compiler
-        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           ref: 844f2272620510b06f08fdc9d5551bb8a65e6fc9
           path: prior

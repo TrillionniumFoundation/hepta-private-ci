@@ -35,7 +35,7 @@ jobs:
           mkdir -p "$EVIDENCE"
           printf '{"publisher":"%s","baseline":"d10cb2a86fcf6ee10514ae9a62abb18f582a4bf9","status":"started"}\n' "$PUBLISHER_SHA" > "$EVIDENCE/START.json"
       - name: Checkout exact published capsule
-        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           ref: ${{ github.sha }}
           path: capsule
@@ -45,7 +45,7 @@ jobs:
             research/hcsn/20270101_phase_type_stem/phase_process_ci_v2
             .github/workflows
       - name: Checkout frozen production baseline
-        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           ref: d10cb2a86fcf6ee10514ae9a62abb18f582a4bf9
           path: base
