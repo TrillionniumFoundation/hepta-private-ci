@@ -1,0 +1,39 @@
+{
+  "schema": "ndu.repository.root-acceptance.v1",
+  "status": "PASS",
+  "fixed_baseline": "85f378d4738b655294ff3b31647a2817ba87232c",
+  "packet": {
+    "bytes": 623617,
+    "sha256": "92da073830c73b139b6c54385f592aefa70b44346ce315a033b1b6c2525407a9",
+    "git_blob": "840e2b551cb94d5414af722718b033bd074257e5"
+  },
+  "all_members_checked": 18,
+  "source_git_objects_checked": 8,
+  "new_canonical_source_bytes": 132668,
+  "new_canonical_source_lines": 3354,
+  "review_basis": "Delegated complete canonical semantic read; root all notes and source contexts below.",
+  "root_source_contexts": [
+    "turn.rs 2840-2905,3090-3175,3310-3340",
+    "session/mod.rs 2171-2215,2435-2474,4167-4193,4601-4641,5076-5122",
+    "tasks/mod.rs 3690-3719,4259-4338",
+    "session/rollout_budget.rs 1-37; rollout_budget.rs 1-127",
+    "turn_timing.rs 1-42,141-210,379-420"
+  ],
+  "root_did_not_reread_all_canonical_source_lines": true,
+  "ordered_full_field_delta_checked": true,
+  "accepted_before": 1976,
+  "accepted_after": 1977,
+  "remaining_before": 1922,
+  "remaining_after": 1921,
+  "fixed_denominator": 3898,
+  "supporting_source_extra_credit": 0,
+  "current_identity_extra_credit": 0,
+  "source_finding": "Accepted Completed can suspend on parser/event persistence/state before the shared RolloutBudget charge; actual abort can drop that pending future.",
+  "timing_callee_check": "Completed returns before the turn-timing mutex await; no extra pre-match wait is asserted for this variant.",
+  "scope": "Source-reachable cancellation interleaving; no observed runtime incident or calibrated physical-cost claim.",
+  "repair_status": "Narrow production patch and regression source are being prepared separately.",
+  "rust_test_runs": 0,
+  "h_calls": 0,
+  "model_or_provider_calls": 0,
+  "library_file_id": "libfile_fde3_f-ceaeb86c3c308191825489e217e4c404_8da960a3c0b48191a74898256d846263"
+}
