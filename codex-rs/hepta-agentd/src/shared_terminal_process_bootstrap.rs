@@ -72,9 +72,9 @@ impl SharedTerminalProcessBootstrapV1 {
         self.host
             .require_learning_sink(&self.learning)
             .map_err(|error| AgentdError::Invalid(error.to_string()))?;
-        Ok(Arc::new(crate::CognitiveRetrievalLearningSink::from_shared(
-            Arc::clone(&self.learning),
-        )))
+        Ok(Arc::new(
+            crate::CognitiveRetrievalLearningSink::from_shared(Arc::clone(&self.learning)),
+        ))
     }
 
     pub(crate) fn compose(

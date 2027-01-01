@@ -461,9 +461,14 @@ impl AgentdConfig {
                 "cognitive retrieval learning already configured".into(),
             ));
         }
-        let bootstrap = self.shared_terminal_process_bootstrap.as_ref().ok_or_else(|| {
-            AgentdError::Invalid("configure the shared process owner before retrieval learning".into())
-        })?;
+        let bootstrap = self
+            .shared_terminal_process_bootstrap
+            .as_ref()
+            .ok_or_else(|| {
+                AgentdError::Invalid(
+                    "configure the shared process owner before retrieval learning".into(),
+                )
+            })?;
         self.cognitive_retrieval_learning = Some(bootstrap.retrieval_learning_for(&self.identity)?);
         Ok(self)
     }

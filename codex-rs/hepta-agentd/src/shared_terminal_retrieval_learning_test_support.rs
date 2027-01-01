@@ -76,7 +76,10 @@ impl Context {
             .expect("original SQLite memory");
         let now = i64::try_from(crate::authbus_ingress::now_ms().expect("clock") / 1000)
             .expect("seconds");
-        let cut = store.lane_c_snapshot(&access, &scope, now).await.expect("owner cut");
+        let cut = store
+            .lane_c_snapshot(&access, &scope, now)
+            .await
+            .expect("owner cut");
         let retrieval_policy = sqlite_owner_retrieval_policy_v1().expect("policy");
         let external = digest("shared-retrieval-external");
         let vector = LaneCGenerationVectorV1 {
@@ -120,7 +123,8 @@ impl Context {
                 digest("shared-retrieval-engram"),
                 vec![node],
                 Vec::new(),
-            ).expect("engram"),
+            )
+            .expect("engram"),
             dynamics_policy: EngramDynamicsPolicyV1::product_default().expect("dynamics"),
         };
         context.validate().expect("current fixture context");
@@ -146,19 +150,19 @@ impl CurrentMemoryRetrievalContext for Context {
         if owner != &self.identity.agent_id || body_generation != self.identity.spawn_generation {
             return Err("wrong retrieval host identity".into());
         }
-        if self.calls.fetch_add(1, Ordering::SeqCst)
-            == self.mutate_on_call.load(Ordering::SeqCst)
-        {
-            tokio::runtime::Handle::current().block_on(self.store.append_source(
-                &CognitiveAccess::agent_private(owner.clone()),
-                &SourceDraft {
-                    scope: CognitiveScope::AgentPrivate,
-                    kind: LedgerSourceKind::ExplicitMemoryDirective,
-                    event_key: "shared-source-drift".into(),
-                    content: b"source changed before assignment".to_vec(),
-                    observed_at_unix_seconds: 100,
-                },
-            )).map_err(|error| error.to_string())?;
+        if self.calls.fetch_add(1, Ordering::SeqCst) == self.mutate_on_call.load(Ordering::SeqCst) {
+            tokio::runtime::Handle::current()
+                .block_on(self.store.append_source(
+                    &CognitiveAccess::agent_private(owner.clone()),
+                    &SourceDraft {
+                        scope: CognitiveScope::AgentPrivate,
+                        kind: LedgerSourceKind::ExplicitMemoryDirective,
+                        event_key: "shared-source-drift".into(),
+                        content: b"source changed before assignment".to_vec(),
+                        observed_at_unix_seconds: 100,
+                    },
+                ))
+                .map_err(|error| error.to_string())?;
         }
         Ok(self.context.clone())
     }
