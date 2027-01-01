@@ -1,6 +1,6 @@
 # 主线历史合并后的 HCSN 增量核查
 
-日期：2027-01-01（America/New_York）。核查终点：`80601ec0b78f20a5d7840229eb6505c131a1ab12`。
+日期：2027-01-01（America/New_York）。合并范围基准：`80601ec0b78f20a5d7840229eb6505c131a1ab12`；第 5、6 节分别补查 `4c2c01fd` 与 `06bd3a6b` 的后续结果。
 
 本轮已发布的 `f27d84da` 随后成为合并提交 `a24e7a2e` 的第二父提交；第一父提交为 `3c2d41d9`，合入另一工作线的 HIA union 历史。
 终点相对 `f27d84da` ahead 2,005，包含历史合并；不能解释成 2,005 次新的研究实验。
@@ -88,3 +88,16 @@
 [S2]: https://github.com/TrillionniumFoundation/hepta-private-ci/blob/80601ec0b78f20a5d7840229eb6505c131a1ab12/tools/hcsn/multi_observation_integer_odds_20270101/README_ZH.md
 [S3]: https://github.com/TrillionniumFoundation/hepta-private-ci/blob/80601ec0b78f20a5d7840229eb6505c131a1ab12/tools/hcsn/multi_observation_integer_odds_20270101/results/colab_v1/COLD_PROCESS_SUMMARY.json
 [S4]: https://github.com/TrillionniumFoundation/hepta-private-ci/blob/4c2c01fd4aa2a86d29ab06f2d2406add054269d9/research/cell_system_review_20261231/pred_continuous_prior/gaussian_rule_r0/EXECUTION_RESULT_R0_ZH.md
+
+## 6. Core v9 计数核已补上原 owner 完整输出帧的实际执行
+
+后继提交 `06bd3a6b356f5027329b050ea0a1c2a24da4f2c6` 有 12 个路径变化，均为 count 工作流与研究记录；没有改动本轮 Rust crate。新增结果把此前“已构建、原生运行待验”的时点推进到了固定 24 例的实际原 owner 验证。本轮读取其完整中文结果、交付清单和机器结果，没有重跑或认领该工作线的执行。
+
+原监督终态为 `succeeded / exit 0`。两次编译发射、48 次 CoreVM、48 次 admission native、24 次原 owned native；原生调用合计 72 次，26 个原生子进程。72 个真实返回 buffer 共 3,201,789 字节；八个正例比较全部 66,560 个 u64 槽，16 个拒绝例保持输入输出。独立只读 collector 的 68,431 项核对不计为新的数值实验。[S5]
+
+这是单一 HIA 代码代次与 lease 的完整帧资格：一次代码采用、一次 acquire、一次 release、24 completed、零 pending，关闭后再次回读 72 个原 artifact。原数据中的 T63 用独立组合参考生成，不能写成已经实跑一条 64 步串行历史；大于 `2^53` 的计数仍以完整整数保存。
+
+该结果尚不包括 PRED/Agentd 的业务 owner、连续先验 Beta 积分、后验归一化、任意观测历史的当前性、任意 buffer alias、跨重启恢复、业务采用或 RSI。私密原 SQLite、身份和全部 bytes 未在本轮逐件下载；核查范围是固定公开原结果与交付身份。26.1715 秒为结果写出前的整体墙钟，不是单核性能优势。[S5]、[S6]
+
+[S5]: https://github.com/TrillionniumFoundation/hepta-private-ci/blob/06bd3a6b356f5027329b050ea0a1c2a24da4f2c6/research/cell_system_review_20261231/pred_count_kernel/COUNT_FRAME_RESULT_R0_ZH.md
+[S6]: https://github.com/TrillionniumFoundation/hepta-private-ci/blob/06bd3a6b356f5027329b050ea0a1c2a24da4f2c6/research/cell_system_review_20261231/pred_count_kernel/COUNT_FRAME_RESULT_R0.json
