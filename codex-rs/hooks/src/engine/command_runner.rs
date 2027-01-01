@@ -264,11 +264,24 @@ pub(crate) async fn run_command(
         job: process_tree_job,
     };
 
-    if let Some(mut stdin) = child.stdin.take()
-        && let Err(err) = stdin.write_all(input_json.as_bytes()).await
-        && err.kind() != ErrorKind::BrokenPipe
-    {
-        let _ = child.kill().await;
+    let timeout_duration = Duration::from_secs(/*secs*/ handler.timeout_sec);
+    let mut stdin_error = None;
+    let result = timeout(timeout_duration, async {
+        if let Some(mut stdin) = child.stdin.take()
+            && let Err(err) = stdin.write_all(input_json.as_bytes()).await
+            && err.kind() != ErrorKind::BrokenPipe
+        {
+            stdin_error = Some(format!("failed to write hook stdin: {err}"));
+            let _ = child.kill().await;
+            return Err(err);
+        }
+
+        child.wait_with_output().await
+    })
+    .await;
+
+    // Keep an observed stdin failure even if cleanup reaches the same deadline.
+    if let Some(error) = stdin_error {
         return finish_command_run(
             started_at,
             started,
@@ -276,14 +289,13 @@ pub(crate) async fn run_command(
                 exit_code: None,
                 stdout: String::new(),
                 stderr: String::new(),
-                error: Some(format!("failed to write hook stdin: {err}")),
+                error: Some(error),
                 outcome: "stdin_error",
             },
         );
     }
 
-    let timeout_duration = Duration::from_secs(handler.timeout_sec);
-    match timeout(timeout_duration, child.wait_with_output()).await {
+    match result {
         Ok(Ok(output)) => {
             // Successfully completed hooks may intentionally leave detached helpers running.
             #[cfg(windows)]

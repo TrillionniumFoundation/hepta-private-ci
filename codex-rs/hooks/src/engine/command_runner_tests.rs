@@ -530,3 +530,101 @@ print(json.dumps({{
         "shutdown must not deliver a late async result"
     );
 }
+
+#[cfg(unix)]
+#[tokio::test]
+async fn user_prompt_submit_deadline_covers_blocked_stdin() {
+    let temp = TempDir::new().expect("hook deadline directory");
+    let (runtime, _results) = runtime();
+    let mut handler = write_handler(
+        &temp,
+        r#"from pathlib import Path
+import time
+
+Path("started").write_text("started", encoding="utf-8")
+time.sleep(60)
+"#,
+    );
+    handler.timeout_sec = 2;
+    let ConfiguredHandlerKind::Command { r#async, .. } = &mut handler.kind else {
+        panic!("command fixture must produce a command hook");
+    };
+    *r#async = false;
+    let engine = ClaudeHooksEngine {
+        handlers: vec![handler],
+        warnings: Vec::new(),
+        required_load_errors: Vec::new(),
+        command_runtime: runtime.clone(),
+        mcp_executor: mcp_executor(),
+    };
+    let outcome = timeout(
+        ASYNC_HOOK_TEST_TIMEOUT,
+        engine.run_user_prompt_submit(UserPromptSubmitRequest {
+            session_id: ThreadId::new(),
+            turn_id: "blocked-stdin-turn".to_string(),
+            subagent: None,
+            cwd: AbsolutePathBuf::try_from(temp.path().to_path_buf())
+                .expect("absolute hook cwd"),
+            transcript_path: None,
+            model: "test-model".to_string(),
+            permission_mode: "default".to_string(),
+            prompt: "x".repeat(1024 * 1024),
+        }),
+    )
+    .await
+    .expect("configured hook deadline must include its blocked stdin write");
+
+    assert!(temp.path().join("started").exists());
+    assert!(!outcome.should_stop);
+    assert!(outcome.additional_contexts.is_empty());
+    assert_eq!(outcome.hook_events.len(), 1);
+    assert_eq!(outcome.hook_events[0].run.status, HookRunStatus::Failed);
+    assert_eq!(
+        outcome.hook_events[0].run.entries,
+        vec![HookOutputEntry {
+            kind: HookOutputEntryKind::Error,
+            text: "hook timed out after 2s".to_string(),
+        }]
+    );
+    runtime.shutdown().await;
+}
+
+#[cfg(unix)]
+#[tokio::test]
+async fn command_deadline_still_covers_wait_after_input_is_consumed() {
+    let temp = TempDir::new().expect("hook wait deadline directory");
+    let (runtime, _results) = runtime();
+    let mut handler = write_handler(
+        &temp,
+        r#"from pathlib import Path
+import sys
+import time
+
+data = sys.stdin.read()
+Path("input_length").write_text(str(len(data)), encoding="utf-8")
+time.sleep(60)
+"#,
+    );
+    handler.timeout_sec = 2;
+    let ConfiguredHandlerKind::Command { command, env, .. } = &handler.kind else {
+        panic!("command fixture must produce a command hook");
+    };
+    let input_json = "{}";
+    let result = timeout(
+        ASYNC_HOOK_TEST_TIMEOUT,
+        run_command(&runtime, &handler, command, env, input_json, temp.path()),
+    )
+    .await
+    .expect("configured hook deadline must still cover waiting for exit");
+
+    assert_eq!(
+        std::fs::read_to_string(temp.path().join("input_length"))
+            .expect("hook must have consumed its stdin"),
+        input_json.len().to_string()
+    );
+    assert_eq!(result.exit_code, None);
+    assert_eq!(result.error.as_deref(), Some("hook timed out after 2s"));
+    assert!(result.stdout.is_empty());
+    assert!(result.stderr.is_empty());
+    runtime.shutdown().await;
+}
