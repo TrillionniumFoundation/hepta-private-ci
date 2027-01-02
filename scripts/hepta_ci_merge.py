@@ -181,6 +181,9 @@ def qualify_merge(
     observed = read_api(prefix + "commits/" + merge)
     require(observed.get("sha") == merge, "GitHub merge commit identity differs")
     parents = observed.get("parents")
+    record["github_merge_parent_count"] = (
+        len(parents) if isinstance(parents, list) else None
+    )
     require(
         isinstance(parents, list)
         and len(parents) == 2
