@@ -1,0 +1,115 @@
+{
+  "kind": "targeted_four_predeclared_cases_not_a_full_qualification",
+  "candidate_sha256": "11e4c0b3b04d12eb037214b4b2ce5def8f0b74562d86f52e7579b6a5dbc2121d",
+  "candidate_unchanged_during_run": true,
+  "script_sha256": "b07fa41f31bb61113deb922d07c14fd7a54a9bce791e518ffc022f99f4e3395c",
+  "started_at_utc": "2027-01-02T09:32:55.115843+00:00",
+  "finished_at_utc": "2027-01-02T09:33:00.069357+00:00",
+  "mp_decimal_digits": 430,
+  "physical_binary64_masses": [
+    0.4095469413483396,
+    0.5904530586516604
+  ],
+  "independent_high_precision_first_hit_probability": "0.59045305865166044420545085014341755185707333885808674255219710056",
+  "exact_input_convention": "mp.mpf(binary64 scalar): exact stored input values, not rounded decimal substitutes",
+  "reference": "lambda * (delta/lambda)^2 * integral_0^1 s q_s(1-q_s) ds; independent Bernoulli KL cross-check",
+  "cases": [
+    {
+      "input": {
+        "name": "ordinary_fee_dual_1e-150",
+        "temperature": 1.0,
+        "fee": 0.2,
+        "dual": 1e-150
+      },
+      "positive_variance_integral": "0.1241444728090148177592230112708504452807890104831622687791388142",
+      "same_physical_masses_reference": "1.2414447280901481932229086902485869227920286832501961058458345288e-301",
+      "independently_evaluated_first_hit_reference": "1.2414447280901481841815305478114138236731190175919343550248148841e-301",
+      "original_unconstrained_risk": "0.54136489310962092262075029158270258867781503131613913239299328705",
+      "variance_integral_vs_closed_bernoulli_relative_error": "2.2590709553580410200465910234097422721314820463145885434465597316e-131",
+      "correctly_rounded_binary64_reference": 1.2414447280901483e-301,
+      "exact_positive_result_representable_as_nonzero_binary64": true,
+      "final_reference_is_subnormal": false,
+      "candidate_returned": true,
+      "candidate_constraint_extra_cost": 1.241444728090148e-301,
+      "candidate_partition_precision_digits": 0,
+      "candidate_relative_error": "0.00000000000000010303904258581758371049723619842166079283685210801388786820109556",
+      "matches_correctly_rounded_reference": false,
+      "ulps_from_correctly_rounded_reference": -1.0,
+      "mathematical_positive_was_returned_as_zero": false,
+      "final_representable_result_lost": false
+    },
+    {
+      "input": {
+        "name": "ordinary_fee_dual_1e-160",
+        "temperature": 1.0,
+        "fee": 0.2,
+        "dual": 1e-160
+      },
+      "positive_variance_integral": "0.1241444728090148177592230112708504452807890104831622687791388142",
+      "same_physical_masses_reference": "1.2414447280901481493782821530329892918649424104549623829814735075e-321",
+      "independently_evaluated_first_hit_reference": "1.2414447280901481403369040105958165120641941314516769562040636361e-321",
+      "original_unconstrained_risk": "0.54136489310962092262075029158270258867781503131613913239299328705",
+      "variance_integral_vs_closed_bernoulli_relative_error": "1.1569187114547355011901434950945461474213022600013664042423308035e-111",
+      "correctly_rounded_binary64_reference": 1.24e-321,
+      "exact_positive_result_representable_as_nonzero_binary64": true,
+      "final_reference_is_subnormal": true,
+      "candidate_returned": true,
+      "candidate_constraint_extra_cost": 1.24e-321,
+      "candidate_partition_precision_digits": 0,
+      "candidate_relative_error": "0.0010793529492696205031464242409109731194279452983331235188471445895",
+      "matches_correctly_rounded_reference": true,
+      "ulps_from_correctly_rounded_reference": 0.0,
+      "mathematical_positive_was_returned_as_zero": false,
+      "final_representable_result_lost": false
+    },
+    {
+      "input": {
+        "name": "ordinary_fee_dual_1e-170",
+        "temperature": 1.0,
+        "fee": 0.2,
+        "dual": 1e-170
+      },
+      "positive_variance_integral": "0.1241444728090148177592230112708504452807890104831622687791388142",
+      "same_physical_masses_reference": "1.2414447280901481362409453031828139070188669293284546868865234768e-341",
+      "independently_evaluated_first_hit_reference": "1.2414447280901481271995671607456412228966676476709082336218674282e-341",
+      "original_unconstrained_risk": "0.54136489310962092262075029158270258867781503131613913239299328705",
+      "variance_integral_vs_closed_bernoulli_relative_error": "6.0797907564430790774283442177221072147620720985906677520059904911e-93",
+      "correctly_rounded_binary64_reference": 0.0,
+      "exact_positive_result_representable_as_nonzero_binary64": false,
+      "final_reference_is_subnormal": false,
+      "candidate_returned": true,
+      "candidate_constraint_extra_cost": 0.0,
+      "candidate_partition_precision_digits": 0,
+      "candidate_relative_error": "1.0",
+      "matches_correctly_rounded_reference": true,
+      "ulps_from_correctly_rounded_reference": 0.0,
+      "mathematical_positive_was_returned_as_zero": true,
+      "final_representable_result_lost": false
+    },
+    {
+      "input": {
+        "name": "scaled_temperature_intermediate_underflow",
+        "temperature": 1e+100,
+        "fee": 2e+99,
+        "dual": 1e-80
+      },
+      "positive_variance_integral": "0.12414447280901481754543778161203637181432472983560534970990064923",
+      "same_physical_masses_reference": "1.2414447280901480599351450650044622366319040965422681358755326228e-261",
+      "independently_evaluated_first_hit_reference": "1.2414447280901480508937669225672889785789330921907434985481894989e-261",
+      "original_unconstrained_risk": "0.54136489310962092778902738811146083857212066572792779200673862868",
+      "variance_integral_vs_closed_bernoulli_relative_error": "4.6019595386057639082001060833490276673254903803149936736779606407e-72",
+      "correctly_rounded_binary64_reference": 1.241444728090148e-261,
+      "exact_positive_result_representable_as_nonzero_binary64": true,
+      "final_reference_is_subnormal": false,
+      "candidate_returned": true,
+      "candidate_constraint_extra_cost": 0.0,
+      "candidate_partition_precision_digits": 0,
+      "candidate_relative_error": "1.0",
+      "matches_correctly_rounded_reference": false,
+      "ulps_from_correctly_rounded_reference": -5501655643018049.0,
+      "mathematical_positive_was_returned_as_zero": true,
+      "final_representable_result_lost": true
+    }
+  ],
+  "scope": "Only four requested entropy arithmetic probes; no source edit, model change, rollout, or general task claim"
+}

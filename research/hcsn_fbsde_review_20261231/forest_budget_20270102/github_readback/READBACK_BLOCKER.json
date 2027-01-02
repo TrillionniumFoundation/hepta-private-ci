@@ -1,0 +1,70 @@
+{
+  "schema": "hcsn.forest-budget.github-readback-blocked.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "run_id": 53278052494,
+  "job_id": 164994091440,
+  "source_commit": "173981a582ac9990a39440c8823e7fa51cb74355",
+  "run_attempt": 1,
+  "run_created_at": "2027-01-02T09:24:17Z",
+  "observed_utc": "2027-01-02 09:34:29 UTC",
+  "elapsed_since_creation_seconds": 612,
+  "run_status": "queued",
+  "job_response": {
+    "jobs": [
+      {
+        "id": 164994091440,
+        "name": "qualification",
+        "status": "queued",
+        "conclusion": null,
+        "run_id": 53278052494,
+        "logs_url": null,
+        "steps": null
+      }
+    ]
+  },
+  "job_logs_response": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "GitHub API error 404: \ufeff<?xml version=\"1.0\" encoding=\"utf-8\"?><Error><Code>BlobNotFound</Code><Message>The specified blob does not exist.\nRequestId:c4da4260-501e-0062-3c9c-9a3245000000\nTime:2027-01-02T09:34:36.6848638Z</Message></Error>"
+        }
+      ],
+      "structuredContent": {
+        "error": "GitHub API error 404: \ufeff<?xml version=\"1.0\" encoding=\"utf-8\"?><Error><Code>BlobNotFound</Code><Message>The specified blob does not exist.\nRequestId:c4da4260-501e-0062-3c9c-9a3245000000\nTime:2027-01-02T09:34:36.6848638Z</Message></Error>",
+        "error_code": "NOT_FOUND",
+        "error_data": {
+          "error_str": "GitHub API error 404: \ufeff<?xml version=\"1.0\" encoding=\"utf-8\"?><Error><Code>BlobNotFound</Code><Message>The specified blob does not exist.\nRequestId:c4da4260-501e-0062-3c9c-9a3245000000\nTime:2027-01-02T09:34:36.6848638Z</Message></Error>"
+        }
+      },
+      "isError": true
+    }
+  },
+  "artifacts_response": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Action completed."
+        }
+      ],
+      "structuredContent": {
+        "artifacts": []
+      },
+      "isError": false
+    }
+  },
+  "remote_source_files_verified": 9,
+  "scientific_result_observed": false,
+  "manifest_observed": false,
+  "original_file_count": 0,
+  "remote_assertions": null,
+  "remote_completed_cases": null,
+  "git_tree_entries": [],
+  "blocker": "Unique run remained queued beyond ten minutes. Job logs returned 404 BlobNotFound and run artifacts were empty. No remote scientific result or publisher manifest can be read back.",
+  "rerun_requested": false,
+  "new_task_triggered": false,
+  "branch_updated": false
+}

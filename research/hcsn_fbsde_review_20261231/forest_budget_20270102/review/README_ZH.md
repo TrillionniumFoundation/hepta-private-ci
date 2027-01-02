@@ -23,3 +23,9 @@ R2 是高度数树的 degree² 重复邻居卷积。R3 是缓存消息系数门�
 - [`PROVENANCE.json`](PROVENANCE.json) 保存文件身份和范围。规范源 `count_potential.py` 没有复制到本目录。
 
 当前理论与合同见 [`../THEORY_ZH.md`](../THEORY_ZH.md)；正式试验集中在 [工具目录资格入口](../../../../tools/hcsn/stateful_linear_operator_20261231_r19/forest_budget_20270102/README_ZH.md)。源更新和新资格不消除本次历史失败。
+
+## 后续普通费用与极小对偶下溢
+
+独立定向复核另外发现 `11e4c0b3…2121d` 在普通非零费用下未按极小对偶选择 mp，导致最终可表示的约束增量被中间下溢抹零。该次四例旧结果与 `8a4b7079…2300c9` 修复后新结果分别保留在 [`underflow/`](underflow/REVIEW_ZH.md)；新结果见 [`FIX_REVIEW_ZH.md`](underflow/FIX_REVIEW_ZH.md)。它们不修改上述更早审阅的源身份。
+
+修复后的三项可表示正增量均正确舍入；最终不可非零表示的正增量明确拒绝。次正规数正确舍入仍可能有明显相对量化误差，不能冒称统一高相对精度，也不能将其误判成实现漏算。固定四例复核与正式森林资格保持独立范围。
