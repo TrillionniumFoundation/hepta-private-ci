@@ -120,6 +120,7 @@ def project_gaussian_source(path, content):
 def project_gaussian_registration(root, lock, roles):
     """Prove the complete 192 to 191 view before the original Phase/Memory views."""
     assert type(lock) is dict and type(roles) is dict
+    lock, roles = SOURCE_REVISION.registration_view(root, lock, roles)
     layer = validated_gaussian_source_layer(GAUSSIAN_SOURCE_LAYER)
     lock, roles = copy.deepcopy(lock), copy.deepcopy(roles)
     modules, rows = lock["modules"], roles["modules"]

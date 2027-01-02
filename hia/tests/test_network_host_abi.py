@@ -124,12 +124,14 @@ def profile_module_count(source, profile):
 
 
 # BEGIN EXACT GAUSSIAN OWNED ARTIFACT ADMISSION
+GAUSSIAN_OWNED_MODULES = ("gaussian_pairwise_frame", "gaussian_pairwise_forecast")
+
+
 def gaussian_owned_inputs(source, lock, build, bind):
-    """Bind the one owned profile without changing the pure-module admission."""
+    """Bind the two explicit owned modules without changing pure admission."""
     import importlib.util
-    module = "gaussian_pairwise_frame"
     field = "gaussian_pairwise_allocator_profile"
-    if module not in lock["modules"]:
+    if not any(name in lock["modules"] for name in GAUSSIAN_OWNED_MODULES):
         if field in lock or field in build:
             raise RuntimeError("orphan Gaussian allocator profile")
         return None
@@ -149,7 +151,9 @@ def gaussian_owned_inputs(source, lock, build, bind):
         raise RuntimeError("cannot load the bound Gaussian object admission")
     api = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(api)
-    if (api.MODULE != module or api.PROFILE != "libc-calloc-free-v1"
+    if (api.MODULE != GAUSSIAN_OWNED_MODULES[0]
+            or api.MODULES != GAUSSIAN_OWNED_MODULES
+            or api.PROFILE != "libc-calloc-free-v1"
             or api.admitted_profile(lock, seed_only=False) != api.PROFILE
             or api.PROFILE_FIELDS != (
                 "allocator_profile", "owned_build_helper_sha256",
@@ -160,8 +164,10 @@ def gaussian_owned_inputs(source, lock, build, bind):
 
 def gaussian_owned_link(api, directory, name, module, build, fields, bind):
     """Verify the complete named object and the distinct canonical owned receipt."""
-    if name != api.MODULE or module.get("allocator_profile") != api.PROFILE:
-        raise RuntimeError("allocator artifacts require their sole explicit module")
+    if (api.MODULES != GAUSSIAN_OWNED_MODULES
+            or name not in GAUSSIAN_OWNED_MODULES
+            or module.get("allocator_profile") != api.PROFILE):
+        raise RuntimeError("allocator artifacts require an exact explicit module")
     original_fields = (
         "module", "target", "mode", "revision", "symbol", "object", "archive",
         "archive_member", "source_sha256", "toolchain_lock_sha256",
@@ -170,12 +176,16 @@ def gaussian_owned_link(api, directory, name, module, build, fields, bind):
     )
     if tuple(fields) != original_fields:
         raise RuntimeError("Gaussian owned receipt lost original field order")
-    domain = {
+    domain = ({
         "maximum_live_payload_bytes": 62984,
         "maximum_seed_allocations": 3,
         "maximum_step_allocations": 4,
         "scope": "source bound; allocator bookkeeping and call time measured separately",
-    }
+    } if name == GAUSSIAN_OWNED_MODULES[0] else {
+        "maximum_live_payload_bytes": 36720,
+        "maximum_forecast_allocations": 3,
+        "scope": "source bound; allocator bookkeeping and call time measured separately",
+    })
     canonical = lambda value: json.dumps(value, sort_keys=True, allow_nan=False)
     if canonical(module.get("allocation_domain")) != canonical(domain):
         raise RuntimeError("Gaussian allocation domain differs")
@@ -269,8 +279,10 @@ def native_inputs(library, source, profile, report):
         entry_profiles = {'token_budget': 'u64-pair-to-u64-v1', 'prefix_admission': 'u64-pair-to-u64-v1'}
         if profile == 'current-locked' and 'neuron_phase_belief' in modules:
             entry_profiles['neuron_phase_belief'] = 'borrowed-buffers-u32-v1'
-        if profile == 'current-locked' and 'gaussian_pairwise_frame' in modules:
-            entry_profiles['gaussian_pairwise_frame'] = 'borrowed-buffers-u32-v1'
+        if profile == 'current-locked':
+            for name in GAUSSIAN_OWNED_MODULES:
+                if name in modules:
+                    entry_profiles[name] = 'borrowed-buffers-u32-v1'
         if (build.get('status') != 'built'
                 or (not source_producer and build.get('build_mode') != 'native-selfhost')
                 or build.get('compiler_fixed_point') is not True
@@ -314,7 +326,7 @@ def native_inputs(library, source, profile, report):
         for name in modules:
             module = build['modules'][name]
             link = module['codex_link_abi']
-            owned = owned_api is not None and name == owned_api.MODULE
+            owned = owned_api is not None and name in GAUSSIAN_OWNED_MODULES
             symbol = 'codex_hia_' + name
             profile_name = 'u64-pair-to-u64-v1' if name in ('prefix_admission', 'token_budget') else 'borrowed-buffers-u32-v1'
             if (module['entry_profile'] != profile_name

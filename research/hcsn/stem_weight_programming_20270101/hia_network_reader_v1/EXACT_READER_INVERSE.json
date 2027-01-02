@@ -1,0 +1,54 @@
+{
+  "schema": "hepta.hia.gaussian-reader.exact-source-inverse.v1",
+  "base": "2eadb0889d28bdbdb4121770419dedff8b3efcd4",
+  "path": "hia/tests/test_network_host_abi.py",
+  "before": {
+    "git_blob": "2a095f40cdce8cb67cff67915f90ab2eded7e0a3",
+    "bytes": 35853,
+    "sha256": "4effeb4282e58c3f224a1103704ab1c0983b3cbcb7444832c4627c0ded9be33e"
+  },
+  "after": {
+    "git_blob": "75a510165cb87343f6d8677a27aeb42a7df066dd",
+    "bytes": 36366,
+    "sha256": "dfc3ecfe098874995be8e612416e59a60ce3cff95c41de82a5e0c7e86ba48d03"
+  },
+  "inverse_operations": [
+    {
+      "find": "# BEGIN EXACT GAUSSIAN OWNED ARTIFACT ADMISSION\nGAUSSIAN_OWNED_MODULES = (\"gaussian_pairwise_frame\", \"gaussian_pairwise_forecast\")\n\n\n",
+      "replace": "# BEGIN EXACT GAUSSIAN OWNED ARTIFACT ADMISSION\n",
+      "count": 1
+    },
+    {
+      "find": "    \"\"\"Bind the two explicit owned modules without changing pure admission.\"\"\"\n    import importlib.util\n    field = \"gaussian_pairwise_allocator_profile\"\n    if not any(name in lock[\"modules\"] for name in GAUSSIAN_OWNED_MODULES):\n",
+      "replace": "    \"\"\"Bind the one owned profile without changing the pure-module admission.\"\"\"\n    import importlib.util\n    module = \"gaussian_pairwise_frame\"\n    field = \"gaussian_pairwise_allocator_profile\"\n    if module not in lock[\"modules\"]:\n",
+      "count": 1
+    },
+    {
+      "find": "    if (api.MODULE != GAUSSIAN_OWNED_MODULES[0]\n            or api.MODULES != GAUSSIAN_OWNED_MODULES\n            or api.PROFILE != \"libc-calloc-free-v1\"\n",
+      "replace": "    if (api.MODULE != module or api.PROFILE != \"libc-calloc-free-v1\"\n",
+      "count": 1
+    },
+    {
+      "find": "    if (api.MODULES != GAUSSIAN_OWNED_MODULES\n            or name not in GAUSSIAN_OWNED_MODULES\n            or module.get(\"allocator_profile\") != api.PROFILE):\n        raise RuntimeError(\"allocator artifacts require an exact explicit module\")\n",
+      "replace": "    if name != api.MODULE or module.get(\"allocator_profile\") != api.PROFILE:\n        raise RuntimeError(\"allocator artifacts require their sole explicit module\")\n",
+      "count": 1
+    },
+    {
+      "find": "    domain = ({\n        \"maximum_live_payload_bytes\": 62984,\n        \"maximum_seed_allocations\": 3,\n        \"maximum_step_allocations\": 4,\n        \"scope\": \"source bound; allocator bookkeeping and call time measured separately\",\n    } if name == GAUSSIAN_OWNED_MODULES[0] else {\n        \"maximum_live_payload_bytes\": 36720,\n        \"maximum_forecast_allocations\": 3,\n        \"scope\": \"source bound; allocator bookkeeping and call time measured separately\",\n    })\n",
+      "replace": "    domain = {\n        \"maximum_live_payload_bytes\": 62984,\n        \"maximum_seed_allocations\": 3,\n        \"maximum_step_allocations\": 4,\n        \"scope\": \"source bound; allocator bookkeeping and call time measured separately\",\n    }\n",
+      "count": 1
+    },
+    {
+      "find": "        if profile == 'current-locked':\n            for name in GAUSSIAN_OWNED_MODULES:\n                if name in modules:\n                    entry_profiles[name] = 'borrowed-buffers-u32-v1'\n",
+      "replace": "        if profile == 'current-locked' and 'gaussian_pairwise_frame' in modules:\n            entry_profiles['gaussian_pairwise_frame'] = 'borrowed-buffers-u32-v1'\n",
+      "count": 1
+    },
+    {
+      "find": "            owned = owned_api is not None and name in GAUSSIAN_OWNED_MODULES\n",
+      "replace": "            owned = owned_api is not None and name == owned_api.MODULE\n",
+      "count": 1
+    }
+  ],
+  "qualification_transferred": false,
+  "source_only": true
+}

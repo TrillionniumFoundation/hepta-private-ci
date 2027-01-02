@@ -74,7 +74,7 @@ class GaussianForecastRegistrationTests(unittest.TestCase):
         build = self.repo / "codex-rs/utils/hia-native/build.rs"
         build.write_text(build.read_text().replace("mod gaussian_forecast_owned {",
                                                   "mod other_owned {"))
-        with self.assertRaisesRegex(ValueError, "exact cfg"):
+        with self.assertRaisesRegex(ValueError, "reviewed fixed helper closure"):
             consumers.select_consumers(self.repo, self.rows, self.owners)
 
     def test_forecast_cannot_use_the_legacy_or_crossed_owned_link_helper(self):
