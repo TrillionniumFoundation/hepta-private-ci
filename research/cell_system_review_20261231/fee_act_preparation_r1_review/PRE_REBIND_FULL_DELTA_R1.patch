@@ -1,0 +1,3217 @@
+--- original_r0/BINDING.json
++++ preparation_r1/BINDING.json
+@@ -1,5 +1,5 @@
+ {
+-  "artifact_prefix": "fee-act-production-preparation-r0",
++  "artifact_prefix": "fee-act-production-preparation-r1",
+   "candidate_source_count": 23,
+   "draft_source_base_commit": "5be885e8dd2ab7aa4e1e90c202dc28e2cdf5badb",
+   "execution_enabled": true,
+@@ -8,15 +8,16 @@
+     "sha256": "815abd1a491328c520e2d3341a0fe272a063f7a285e4a16504ae7c35ab4d6260"
+   },
+   "operation_mode": "preparation-only",
++  "operation_revision": "preparation-r1-source-link",
+   "production_parent_commit": "f9357e12607725ac29e957b7dc683a20b9009025",
+   "production_parent_tree": "5ed8d3e28c275e4c5eafe3f0d786552c7adccc37",
+   "protocol": {
+-    "bytes": 21024,
+-    "sha256": "5a66fee9150905e5c0762c281f6fc500f4281f1760949bd119ba60c8c7672ce8"
++    "bytes": 24964,
++    "sha256": "8559d0adba35a17333345c830b963011a54eb1b958bb5ca4b92475513a16e2a5"
+   },
+-  "reason": "Exact root-reviewed f935 source/parent three-way merge and shared A-F controls; prepared for root final review and sole CAS publication. Source preparation has not run. Formal qualification remains UNBOUND pending actual formatter/lock/build outputs.",
++  "reason": "Independent R1 preparation-only identity following retained original R0 preflight failure. Exact f93523 overlay, reviewed G source guard and completed R2 ordinary-filesystem regression; no numerical/resource changes. Root final exact binding review and sole CAS publication required; no R1 CI execution yet.",
+   "schema": "fee-act.production.preparation-binding.r0",
+-  "sole_marker": "[ACT-PRODUCTION-PREPARATION-R0-ONCE]",
++  "sole_marker": "[ACT-PRODUCTION-PREPARATION-R1-ONCE]",
+   "source_merge_review_sha256": "5daf4ee16134a1180624acd2fbffdf82fc3d8ddc1eb560c7610cf2581b41516c",
+   "source_overlay_inventory_sha256": "9b9e966af47af8bac9ed7a1c947552db1159af81fed3ef8b7aefb6f2d9e14a02",
+   "status": "root-reviewed-bound",
+@@ -25,74 +26,87 @@
+     "sha256": "d47b11e4dbf3a9a4b4fb6851ba225e93a836b3c797bbd5cf14b25821d1ade04e"
+   },
+   "trigger_changed_paths": [
+-    ".github/workflows/hepta-fee-act-production-preparation-r0.yml",
+-    "research/cell_system_review_20261231/fee_act_production_preparation_r0/BINDING.json",
+-    "research/cell_system_review_20261231/fee_act_production_preparation_r0/CAPSULE_MANIFEST.json",
+-    "research/cell_system_review_20261231/fee_act_production_preparation_r0/CONTROL_REVISION_SCOPE_R1_ZH.md",
+-    "research/cell_system_review_20261231/fee_act_production_preparation_r0/PROTOCOL.json",
+-    "research/cell_system_review_20261231/fee_act_production_preparation_r0/README_PREPARATION_R0_ZH.md",
+-    "research/cell_system_review_20261231/fee_act_production_preparation_r0/REUSED_CONTROL_FRAGMENTS_R1.json",
+-    "research/cell_system_review_20261231/fee_act_production_preparation_r0/SOURCE_REVIEW_CORRECTION_R0.json",
+-    "research/cell_system_review_20261231/fee_act_production_preparation_r0/checks/AD_MECHANICAL_RESULT_R2.json",
+-    "research/cell_system_review_20261231/fee_act_production_preparation_r0/checks/B3_RAW_BUDGET_DECISION_F_R0.json",
+-    "research/cell_system_review_20261231/fee_act_production_preparation_r0/checks/B3_RAW_BUDGET_ORIGINAL_READOUT_R0.json",
+-    "research/cell_system_review_20261231/fee_act_production_preparation_r0/checks/EF_MECHANICAL_RESULT_R1.json",
+-    "research/cell_system_review_20261231/fee_act_production_preparation_r0/checks/EF_TEST_R0_R1.patch",
+-    "research/cell_system_review_20261231/fee_act_production_preparation_r0/checks/MECHANICAL_REJECTION_HISTORY_R0.json",
+-    "research/cell_system_review_20261231/fee_act_production_preparation_r0/checks/MECHANICAL_SCOPE_R1_ZH.md",
+-    "research/cell_system_review_20261231/fee_act_production_preparation_r0/checks/ORIGINAL_B3_PRODUCT_ROWS_R0.json",
+-    "research/cell_system_review_20261231/fee_act_production_preparation_r0/checks/check_EF_r1.py",
+-    "research/cell_system_review_20261231/fee_act_production_preparation_r0/checks/check_control_revision_r2.py",
+-    "research/cell_system_review_20261231/fee_act_production_preparation_r0/checks/read_original_B3_budget_r0.py",
+-    "research/cell_system_review_20261231/fee_act_production_preparation_r0/controls/bazel_entry.py",
+-    "research/cell_system_review_20261231/fee_act_production_preparation_r0/controls/collect.py",
+-    "research/cell_system_review_20261231/fee_act_production_preparation_r0/controls/custody.py",
+-    "research/cell_system_review_20261231/fee_act_production_preparation_r0/controls/entry.py",
+-    "research/cell_system_review_20261231/fee_act_production_preparation_r0/controls/held_commands.py",
+-    "research/cell_system_review_20261231/fee_act_production_preparation_r0/controls/launch.py",
+-    "research/cell_system_review_20261231/fee_act_production_preparation_r0/controls/panel_codec.py",
+-    "research/cell_system_review_20261231/fee_act_production_preparation_r0/controls/preparation_common.py",
+-    "research/cell_system_review_20261231/fee_act_production_preparation_r0/controls/preparation_worker.py",
+-    "research/cell_system_review_20261231/fee_act_production_preparation_r0/controls/prepare.py",
+-    "research/cell_system_review_20261231/fee_act_production_preparation_r0/controls/qualification_common.py",
+-    "research/cell_system_review_20261231/fee_act_production_preparation_r0/controls/read_preparation.py",
+-    "research/cell_system_review_20261231/fee_act_production_preparation_r0/controls/read_saved.py",
+-    "research/cell_system_review_20261231/fee_act_production_preparation_r0/controls/retained_service.py",
+-    "research/cell_system_review_20261231/fee_act_production_preparation_r0/controls/source_rebase.py",
+-    "research/cell_system_review_20261231/fee_act_production_preparation_r0/controls/stage_entry.py",
+-    "research/cell_system_review_20261231/fee_act_production_preparation_r0/controls/verify_download.py",
+-    "research/cell_system_review_20261231/fee_act_production_preparation_r0/controls/worker.py",
+-    "research/cell_system_review_20261231/fee_act_production_preparation_r0/harness/fee_act_raw_r0.rs",
+-    "research/cell_system_review_20261231/fee_act_production_preparation_r0/harness/fee_act_typed_r0.rs",
+-    "research/cell_system_review_20261231/fee_act_production_preparation_r0/inputs/MATHEMATICAL_EXPECTATIONS_R2.zip",
+-    "research/cell_system_review_20261231/fee_act_production_preparation_r0/inputs/SOURCE_OVERLAY.json",
+-    "research/cell_system_review_20261231/fee_act_production_preparation_r0/inputs/SOURCE_REBASE_REVIEW.json",
+-    "research/cell_system_review_20261231/fee_act_production_preparation_r0/inputs/captured_examples.json",
+-    "research/cell_system_review_20261231/fee_act_production_preparation_r0/inputs/model.bin",
+-    "research/cell_system_review_20261231/fee_act_production_preparation_r0/inputs/native_seed.bin",
+-    "research/cell_system_review_20261231/fee_act_production_preparation_r0/inputs/native_t1.bin",
+-    "research/cell_system_review_20261231/fee_act_production_preparation_r0/inputs/native_t64.bin",
+-    "research/cell_system_review_20261231/fee_act_production_preparation_r0/reference/ACTUAL_PARENTS_F935_R0.json",
+-    "research/cell_system_review_20261231/fee_act_production_preparation_r0/reference/ACT_CANDIDATE_R0_TO_REBASED_R1.patch",
+-    "research/cell_system_review_20261231/fee_act_production_preparation_r0/reference/ACT_SOURCE_REBASE_RESULT_R1.json",
+-    "research/cell_system_review_20261231/fee_act_production_preparation_r0/reference/CANONICAL_SOURCE_CAPSULE_R0.json",
+-    "research/cell_system_review_20261231/fee_act_production_preparation_r0/reference/FORMAL_QUALIFICATION_UNBOUND_BINDING_R1.json",
+-    "research/cell_system_review_20261231/fee_act_production_preparation_r0/reference/FORMAL_QUALIFICATION_UNBOUND_PROTOCOL_R1.json",
+-    "research/cell_system_review_20261231/fee_act_production_preparation_r0/reference/FORMAL_QUALIFICATION_WORKFLOW_R1.yml.disabled",
+-    "research/cell_system_review_20261231/fee_act_production_preparation_r0/reference/NEW_PATH_ABSENCE_R0.json",
+-    "research/cell_system_review_20261231/fee_act_production_preparation_r0/reference/OLD_TO_F935_PARENT_DELTA_R0.patch",
+-    "research/cell_system_review_20261231/fee_act_production_preparation_r0/reference/ORIGINAL_AGENTS.md",
+-    "research/cell_system_review_20261231/fee_act_production_preparation_r0/reference/ORIGINAL_OWNER49_BAZEL_ENTRY.py",
+-    "research/cell_system_review_20261231/fee_act_production_preparation_r0/reference/ORIGINAL_OWNER49_QUALIFIER.py",
+-    "research/cell_system_review_20261231/fee_act_production_preparation_r0/reference/ORIGINAL_R3_CUSTODY.py",
+-    "research/cell_system_review_20261231/fee_act_production_preparation_r0/reference/ORIGINAL_R3_RETAINED_SERVICE.py",
+-    "research/cell_system_review_20261231/fee_act_production_preparation_r0/reference/PREBINDING_CHECKLIST_R0.json",
+-    "research/cell_system_review_20261231/fee_act_production_preparation_r0/reference/README_UNBOUND_QUALIFICATION_ZH.md",
+-    "research/cell_system_review_20261231/fee_act_production_preparation_r0/reference/REUSED_CONTROL_FRAGMENTS_R0.json",
+-    "research/cell_system_review_20261231/fee_act_production_preparation_r0/reference/SHARED_CLEANUP_E.py",
+-    "research/cell_system_review_20261231/fee_act_production_preparation_r0/reference/SOURCE_PARENT_IMAGES_R0.json"
++    ".github/workflows/hepta-fee-act-production-preparation-r1.yml",
++    "research/cell_system_review_20261231/fee_act_production_preparation_r1/BINDING.json",
++    "research/cell_system_review_20261231/fee_act_production_preparation_r1/CAPSULE_MANIFEST.json",
++    "research/cell_system_review_20261231/fee_act_production_preparation_r1/CONTROL_REVISION_SCOPE_R1_ZH.md",
++    "research/cell_system_review_20261231/fee_act_production_preparation_r1/CONTROL_SOURCE_LINK_REVISION_G_R1_ZH.md",
++    "research/cell_system_review_20261231/fee_act_production_preparation_r1/PROTOCOL.json",
++    "research/cell_system_review_20261231/fee_act_production_preparation_r1/README_PREPARATION_R0_ZH.md",
++    "research/cell_system_review_20261231/fee_act_production_preparation_r1/README_PREPARATION_R1_ZH.md",
++    "research/cell_system_review_20261231/fee_act_production_preparation_r1/REUSED_CONTROL_FRAGMENTS_R1.json",
++    "research/cell_system_review_20261231/fee_act_production_preparation_r1/REUSED_CONTROL_FRAGMENTS_R2.json",
++    "research/cell_system_review_20261231/fee_act_production_preparation_r1/SOURCE_REVIEW_CORRECTION_R0.json",
++    "research/cell_system_review_20261231/fee_act_production_preparation_r1/checks/AD_MECHANICAL_RESULT_R2.json",
++    "research/cell_system_review_20261231/fee_act_production_preparation_r1/checks/B3_RAW_BUDGET_DECISION_F_R0.json",
++    "research/cell_system_review_20261231/fee_act_production_preparation_r1/checks/B3_RAW_BUDGET_ORIGINAL_READOUT_R0.json",
++    "research/cell_system_review_20261231/fee_act_production_preparation_r1/checks/EF_MECHANICAL_RESULT_R1.json",
++    "research/cell_system_review_20261231/fee_act_production_preparation_r1/checks/EF_TEST_R0_R1.patch",
++    "research/cell_system_review_20261231/fee_act_production_preparation_r1/checks/G_MECHANICAL_CLOSED_R2.json",
++    "research/cell_system_review_20261231/fee_act_production_preparation_r1/checks/G_MECHANICAL_LAYERS_R2.json",
++    "research/cell_system_review_20261231/fee_act_production_preparation_r1/checks/G_MECHANICAL_R1_R2_FUNCTIONAL.patch",
++    "research/cell_system_review_20261231/fee_act_production_preparation_r1/checks/G_MECHANICAL_READBACK_R2.json",
++    "research/cell_system_review_20261231/fee_act_production_preparation_r1/checks/G_MECHANICAL_RESULT_R2.json",
++    "research/cell_system_review_20261231/fee_act_production_preparation_r1/checks/G_SOURCE_DIFF_R0_R1.patch",
++    "research/cell_system_review_20261231/fee_act_production_preparation_r1/checks/G_SOURCE_IDENTITY_AND_AST_R1.json",
++    "research/cell_system_review_20261231/fee_act_production_preparation_r1/checks/G_VERIFY_SOURCE_LINK_R2.py",
++    "research/cell_system_review_20261231/fee_act_production_preparation_r1/checks/MECHANICAL_REJECTION_HISTORY_R0.json",
++    "research/cell_system_review_20261231/fee_act_production_preparation_r1/checks/MECHANICAL_SCOPE_R1_ZH.md",
++    "research/cell_system_review_20261231/fee_act_production_preparation_r1/checks/ORIGINAL_B3_PRODUCT_ROWS_R0.json",
++    "research/cell_system_review_20261231/fee_act_production_preparation_r1/checks/check_EF_r1.py",
++    "research/cell_system_review_20261231/fee_act_production_preparation_r1/checks/check_control_revision_r2.py",
++    "research/cell_system_review_20261231/fee_act_production_preparation_r1/checks/read_original_B3_budget_r0.py",
++    "research/cell_system_review_20261231/fee_act_production_preparation_r1/controls/bazel_entry.py",
++    "research/cell_system_review_20261231/fee_act_production_preparation_r1/controls/collect.py",
++    "research/cell_system_review_20261231/fee_act_production_preparation_r1/controls/custody.py",
++    "research/cell_system_review_20261231/fee_act_production_preparation_r1/controls/entry.py",
++    "research/cell_system_review_20261231/fee_act_production_preparation_r1/controls/held_commands.py",
++    "research/cell_system_review_20261231/fee_act_production_preparation_r1/controls/launch.py",
++    "research/cell_system_review_20261231/fee_act_production_preparation_r1/controls/panel_codec.py",
++    "research/cell_system_review_20261231/fee_act_production_preparation_r1/controls/preparation_common.py",
++    "research/cell_system_review_20261231/fee_act_production_preparation_r1/controls/preparation_worker.py",
++    "research/cell_system_review_20261231/fee_act_production_preparation_r1/controls/prepare.py",
++    "research/cell_system_review_20261231/fee_act_production_preparation_r1/controls/qualification_common.py",
++    "research/cell_system_review_20261231/fee_act_production_preparation_r1/controls/read_preparation.py",
++    "research/cell_system_review_20261231/fee_act_production_preparation_r1/controls/read_saved.py",
++    "research/cell_system_review_20261231/fee_act_production_preparation_r1/controls/retained_service.py",
++    "research/cell_system_review_20261231/fee_act_production_preparation_r1/controls/source_rebase.py",
++    "research/cell_system_review_20261231/fee_act_production_preparation_r1/controls/stage_entry.py",
++    "research/cell_system_review_20261231/fee_act_production_preparation_r1/controls/verify_download.py",
++    "research/cell_system_review_20261231/fee_act_production_preparation_r1/controls/worker.py",
++    "research/cell_system_review_20261231/fee_act_production_preparation_r1/harness/fee_act_raw_r0.rs",
++    "research/cell_system_review_20261231/fee_act_production_preparation_r1/harness/fee_act_typed_r0.rs",
++    "research/cell_system_review_20261231/fee_act_production_preparation_r1/inputs/MATHEMATICAL_EXPECTATIONS_R2.zip",
++    "research/cell_system_review_20261231/fee_act_production_preparation_r1/inputs/SOURCE_OVERLAY.json",
++    "research/cell_system_review_20261231/fee_act_production_preparation_r1/inputs/SOURCE_REBASE_REVIEW.json",
++    "research/cell_system_review_20261231/fee_act_production_preparation_r1/inputs/captured_examples.json",
++    "research/cell_system_review_20261231/fee_act_production_preparation_r1/inputs/model.bin",
++    "research/cell_system_review_20261231/fee_act_production_preparation_r1/inputs/native_seed.bin",
++    "research/cell_system_review_20261231/fee_act_production_preparation_r1/inputs/native_t1.bin",
++    "research/cell_system_review_20261231/fee_act_production_preparation_r1/inputs/native_t64.bin",
++    "research/cell_system_review_20261231/fee_act_production_preparation_r1/reference/ACTUAL_PARENTS_F935_R0.json",
++    "research/cell_system_review_20261231/fee_act_production_preparation_r1/reference/ACT_CANDIDATE_R0_TO_REBASED_R1.patch",
++    "research/cell_system_review_20261231/fee_act_production_preparation_r1/reference/ACT_SOURCE_REBASE_RESULT_R1.json",
++    "research/cell_system_review_20261231/fee_act_production_preparation_r1/reference/CANONICAL_SOURCE_CAPSULE_R0.json",
++    "research/cell_system_review_20261231/fee_act_production_preparation_r1/reference/FORMAL_QUALIFICATION_UNBOUND_BINDING_R1.json",
++    "research/cell_system_review_20261231/fee_act_production_preparation_r1/reference/FORMAL_QUALIFICATION_UNBOUND_PROTOCOL_R1.json",
++    "research/cell_system_review_20261231/fee_act_production_preparation_r1/reference/FORMAL_QUALIFICATION_WORKFLOW_R1.yml.disabled",
++    "research/cell_system_review_20261231/fee_act_production_preparation_r1/reference/NEW_PATH_ABSENCE_R0.json",
++    "research/cell_system_review_20261231/fee_act_production_preparation_r1/reference/OLD_TO_F935_PARENT_DELTA_R0.patch",
++    "research/cell_system_review_20261231/fee_act_production_preparation_r1/reference/ORIGINAL_AGENTS.md",
++    "research/cell_system_review_20261231/fee_act_production_preparation_r1/reference/ORIGINAL_OWNER49_BAZEL_ENTRY.py",
++    "research/cell_system_review_20261231/fee_act_production_preparation_r1/reference/ORIGINAL_OWNER49_QUALIFIER.py",
++    "research/cell_system_review_20261231/fee_act_production_preparation_r1/reference/ORIGINAL_R3_CUSTODY.py",
++    "research/cell_system_review_20261231/fee_act_production_preparation_r1/reference/ORIGINAL_R3_RETAINED_SERVICE.py",
++    "research/cell_system_review_20261231/fee_act_production_preparation_r1/reference/PREBINDING_CHECKLIST_R0.json",
++    "research/cell_system_review_20261231/fee_act_production_preparation_r1/reference/PREPARATION_R0_REJECTION_SUMMARY.json",
++    "research/cell_system_review_20261231/fee_act_production_preparation_r1/reference/PREPARATION_R0_REJECTION_ZH.md",
++    "research/cell_system_review_20261231/fee_act_production_preparation_r1/reference/README_UNBOUND_QUALIFICATION_ZH.md",
++    "research/cell_system_review_20261231/fee_act_production_preparation_r1/reference/REUSED_CONTROL_FRAGMENTS_R0.json",
++    "research/cell_system_review_20261231/fee_act_production_preparation_r1/reference/SHARED_CLEANUP_E.py",
++    "research/cell_system_review_20261231/fee_act_production_preparation_r1/reference/SOURCE_PARENT_IMAGES_R0.json"
+   ],
+-  "trigger_parent_commit": "0294711298298ee0b8916fffa9efc39633e600d2",
+-  "work_prefix": "hepta-fee-act-production-preparation-r0",
+-  "workflow_path": ".github/workflows/hepta-fee-act-production-preparation-r0.yml"
++  "trigger_parent_commit": "db55fb912fe1f300531ed2af961c67f3a486325d",
++  "work_prefix": "hepta-fee-act-production-preparation-r1",
++  "workflow_path": ".github/workflows/hepta-fee-act-production-preparation-r1.yml"
+ }
+--- original_r0/CONTROL_SOURCE_LINK_REVISION_G_R1_ZH.md
++++ preparation_r1/CONTROL_SOURCE_LINK_REVISION_G_R1_ZH.md
+@@ -0,0 +1,23 @@
++# ACT preparation R1：唯一原源链接的保管修订 G
++
++本文件记录新 preparation-only R1，原 R0 run 53298011884 的失败不改写。原 R0 在完整源 inventory 前置检查拒绝合法 Git mode 120000；实际 B3、Rust、测试、ACT 和 forecast 应用调用均为 0。其完整私密原件已独立保管，公开投影见 reference/PREPARATION_R0_REJECTION_*。原 R0 未取得该链接的 checkout inode/lstat/readlink；此次 Git 原件读回及机械 fixture 不冒充那个缺失的现场观察。
++
++## 唯一允许的源对象
++
++固定生产 revision 为 f9357e12607725ac29e957b7dc683a20b9009025。原 ls-tree 包含 58,207 条：58,102 个 100644、104 个 100755、一个 120000；160000 为 0。唯一链接为 codex-rs/vendor/bubblewrap/LICENSE，其本体严格为 7 字节 ASCII COPYING，无换行；Git blob d24842f3cdcf2e447f9a7a26fa387ad63f5c4b91，SHA256 400d38e5cfee181230373a8b02d38f50271a5bf62c62410382efddb8e8b19e22。它不是文件目标的内容摘要。dc7 编译器完整源仍要求没有链接。
++
++Linux O_PATH、O_NOFOLLOW 和逐级持有的普通目录 fd 绑定原链接本体；空路径 readlink 从 held fd 读取文字。九项链接身份为 dev/ino/mode/nlink/uid/gid/size/mtime_ns/ctime_ns。前后命名对象、held 对象与祖先连接均须一致。链接对象不在 mutable 集；即使更换的新 inode 仍写 COPYING，也拒绝。完整源扫描、原 inventory、三个中间 snapshot、最终 inventory 和两个保存件读者都验证同一个完整链接行。未知链接、链接目录、gitlink、FIFO、错误文字、绝对/上溯文字均拒绝；不解析或读取链接目标。
++
++本轮只修改 qualification_common、preparation_common、read_preparation、verify_download 四份生产控制。新增五个源专用函数、修改六个原 guard；qualification_common 的 preparation-only work_prefix 另作一个 R0→R1 操作身份文字变化。所有 ordinary artifact/product guard 保持拒绝 symlink，原 held/pidfd/cgroup/失败清理、封包、资源门与阶段命令逐字不变。REUSED_CONTROL_FRAGMENTS_R2.json 给出每个控制文件与函数的独立静态对照。原 A–F 控制和预算仍适用。
++
++## 机械证据分层
++
++首次机械 R1 原 exit1：仅前 7 项完成，随后抽出的中间 guard fixture 缺少 rows 局部变量而 NameError。保留这个实际脚本失败。新的机械 R2 只补 env['rows']=env['revision']['files']，并独立更名输出；四份生产修订源、40 用例和限制不变。R2 原唯一执行 exit0，40/40，116,891 条显式断言，脚本墙钟 0.5731902569968952 秒，stderr 空。两轮不合并成一次结果。
++
++这些断言包含原完整 ls-tree 盘点、原始链接文字、真实普通文件系统 O_PATH/no-follow、显式注入竞态、三份中间快照标签和两个读者所增 AST guard。它们没有运行 Git 子进程、完整 CI 读者、formatter、B3、Rust、模型、native、真实 service 或 cgroup。五个原完整正式控制算法不借此获得新执行资格。checks/G_* 是保存原机械源码和结果，不是此 workflow 的额外执行阶段。
++
++## 新运行及接受条件
++
++新 R1 独立 work/artifact/marker/workflow 身份，仅允许主审以完整 manifest 与准确 trigger parent 做一次 main push / attempt1；禁止重试旧 run。源仍是原 23 unique f935 overlay，79,438 B Core、所有数学/typed/forecast fixture、194 模块及 1 MiB 正式 ABI extent 不变。本准备运行的应用调用为 0；后继 8,633 raw + 40 ACT + 3 forecast、注册/Rust 测试仍需另一份依据真实末态源码的资格封套。
++
++两次 B3 的 raw+manifest 上限 512 MiB，ZIP 单独 256 MiB，全 evidence 512 MiB，工作 native 树 4 GiB；不以压缩率代替原始容量门。原异常清理 E 和末尾原件保管 C 不放宽成功资格。新运行必须具备原 service/pidfd/held-cgroup 成功终态、全部阶段、保存件读者、Actions 权威与完整 artifact 才能接受 preparation；单有文件或 marker 不足。
+--- original_r0/PROTOCOL.json
++++ preparation_r1/PROTOCOL.json
+@@ -1,23 +1,72 @@
+ {
+-  "schema": "fee-act.production.preparation-protocol.r0",
+-  "status": "bound-source-preparation-pending-root-publication",
+-  "execution_enabled": true,
+-  "scope": "One separately bound preparation-only operation: full B3, scoped fix, repository fmt/Bazel locks, second B3 and clippy, complete source/product custody. No ACT/forecast application or test execution.",
+-  "source_candidate_revision": "canonical23-R0-exact-three-way-f935-R1",
+-  "candidate_source_files": 23,
+-  "historical_draft_base": "5be885e8dd2ab7aa4e1e90c202dc28e2cdf5badb",
+-  "final_parent_requirement": "Before any preparation dispatch bind one real promoted source commit/tree and all23 unique overlay before-images, toolchain/role hashes, sole push identity and full source/compiler inventory. No prior fmt receipt is required for this preparation-only operation; all actual outputs remain review-required.",
+-  "repository": "TrillionniumFoundation/hepta-private-ci",
++  "ACT_application_calls": 0,
+   "Core": {
+     "bytes": 79438,
+     "sha256": "243e6b8e156c09d95667b3de11500d7ba73d576188a126145e80e0d069ceb174"
+   },
++  "authoring_checks": {
++    "A_D": {
++      "actual_exit_code": 0,
++      "checks": 94,
++      "ordinary_file_and_explicit_injection_only": true
++    },
++    "E_F": {
++      "actual_exit_code": 0,
++      "checks": 93,
++      "ordinary_file_and_explicit_injection_only": true,
++      "real_cgroups": 0,
++      "real_services": 0
++    },
++    "G": {
++      "mechanical_R1": {
++        "completed_cases": 7,
++        "entered_next_case": 7,
++        "failure": "NameError: rows absent from the extracted intermediate guard fixture environment",
++        "included_in_R2_pass_count": false,
++        "original_exit_code": 1,
++        "retained_original_failure_bytes": 3069,
++        "retained_original_failure_sha256": "73ef36e17fe8b530e1b3b162f76aa02fcc597f9c1e1ab2bc7a3062c892909733"
++      },
++      "mechanical_R2": {
++        "Git_B3_Rust_native_model_service_calls": 0,
++        "all_41_closed_members_hashed": true,
++        "explicit_checks": 116891,
++        "fixture_directories": 37,
++        "four_production_sources_unchanged": true,
++        "full_result_bytes": 10949,
++        "full_result_sha256": "5ffe796c9617f739051b6914f8c33af6bfaa24a34ce5e54e7b4959ff56646eab",
++        "limits_unchanged": true,
++        "original_exit_code": 0,
++        "passed_cases": 40,
++        "script_elapsed_seconds": 0.5731902569968952,
++        "stderr_bytes": 0,
++        "tool_reported_wall_seconds": 0.639993446
++      },
++      "new_CI_or_scientific_dispatch": 0,
++      "new_production_qualification": false,
++      "original_CI_R0": {
++        "B3_Rust_native_calls": 0,
++        "conclusion": "failure",
++        "qualification_accepted": false,
++        "run": 53298011884
++      },
++      "production_repair_source_revision": "r1",
++      "schema": "hepta.act-preparation.source-link.mechanical-layered-summary.r2",
++      "scope": "one R2 ordinary-filesystem regression, saved original tree and exact added guard AST only; no full CI reader or build invocation",
++      "source_index_git_blob": "9579a3e8a5e8e34ba115f0073c99f09faaeaeecc"
++    },
++    "all_prior_test_author_failures_retained": true,
++    "application_native": 0,
++    "compiler": 0
++  },
++  "authority": {
++    "command_children": "Original session leader remains unreaped through two complete procfs group scans; no numeric PGID signals after reap. This alone does not claim escaped-session isolation; the enclosing actual cgroup owns descendants.",
++    "final": "Original attempt1 push run and exact job conclusion success, every required step success, immutable artifact API size+digest/full readback, in-job saved reader, complete no-FAILURE namespace, and separate post-download authority reader.",
++    "in_job": "Original service Id/Description/InvocationID/MainPID/ExecMainPID and original pidfd plus held original cgroup fd; successful terminal requires both actual empty observations and bounded stop. Empty ControlGroup alone never qualifies."
++  },
++  "automatic_retries": 0,
++  "candidate_source_files": 23,
+   "compiler": {
+-    "repository": "TrillionniumFoundation/Hepta",
+-    "revision": "dc7c2d68440cc030426054e19665b6f20a85290a",
+-    "full_files": 3546,
+-    "not_hosted_250_projection": true,
+-    "bootstrap_sha256": "515c38463d19e40c88f136b70386902d5dfc9b6cc7ca8ddd2f18bee7a702aa3a",
+     "actual_command": [
+       "python3",
+       "-B",
+@@ -27,34 +76,260 @@
+       "--output",
+       "@NATIVE@"
+     ],
++    "bootstrap_sha256": "515c38463d19e40c88f136b70386902d5dfc9b6cc7ca8ddd2f18bee7a702aa3a",
++    "compiler_native_calls": "Recorded separately by original complete B3 report/streams; never counted as ACT application calls.",
+     "formal_build_invocations": 2,
++    "full_files": 3546,
++    "not_hosted_250_projection": true,
++    "preparation_sequence": "First complete current/ products support scoped fix. Keep exact products by rename to initial/, rebuild new current/ after final source freeze. Both trees together stay under4GiB; combined raw+manifest512MiB and independently actual ZIP256MiB; whole evidence512MiB.",
++    "repository": "TrillionniumFoundation/Hepta",
+     "require_full_B1_B2_B3": true,
+-    "compiler_native_calls": "Recorded separately by original complete B3 report/streams; never counted as ACT application calls.",
+-    "preparation_sequence": "First complete current/ products support scoped fix. Keep exact products by rename to initial/, rebuild new current/ after final source freeze. Both trees together stay under4GiB; combined raw+manifest512MiB and independently actual ZIP256MiB; whole evidence512MiB."
+-  },
+-  "production_modules": 194,
+-  "production_platform_components": [
+-    "fd_transfer",
+-    "fd_sync"
++    "revision": "dc7c2d68440cc030426054e19665b6f20a85290a"
++  },
++  "control_reuse": {
++    "custody": 14,
++    "exact_original_functions": 33,
++    "held_commands": 9,
++    "modified_original_functions": [
++      "custody.run_control",
++      "retained_service.identity",
++      "retained_service.stop_original"
++    ],
++    "new_cleanup_helper": "original_failed_terminal",
++    "retained_service": 10,
++    "shared_E_helper_git": "805779ef241f6c5ed6813c327c27970ec53c8e81",
++    "source_link_revision": "See REUSED_CONTROL_FRAGMENTS_R2.json; G adds5 helpers and changes6 guard functions, plus a separate work-prefix literal. The original A-F service/command/custody functions remain exactly unchanged.",
++    "success_predicate_AST_unchanged": true
++  },
++  "control_revisions": {
++    "A": "Independent preparation-only mode; actual formatted bytes require root review and a later bound qualification capsule.",
++    "B": "Only source_base_tree/compiler_base_tree exact full git ls-tree argv allow16MiB per stream; all other control calls retain4MiB.",
++    "C": "A complete native archive requires matching verified receipt/full CRC/SHA/current files, never pathname existence. Preserve unclosed complete zip and attempt distinct partial within original limits.",
++    "D": "Post-download reader resets/unblocks SIGALRM and SIGXCPU, observes mask, and checks wall after result/fsync.",
++    "E": "Only stop_original may recognize the same original failed terminal for cleanup; success qualification predicate unchanged. Preserve invocation, original leader exit and held cgroup empty/removed proof. Shared frozen helper805779ef.",
++    "F": "Two preparation B3 raw+manifest512MiB, ZIP256MiB, total evidence512MiB and working native tree4GiB; qualification single B3 raw256MiB unchanged. Actual read+write checks use separate raw/archive caps.",
++    "G": "Bind the sole f935 mode120000 Git blob COPYING through held O_PATH|O_NOFOLLOW fd and full before/after link identity; reject every other link/gitlink. Base/three source revisions/final and both readers retain the same literal and inode. Ordinary artifact/product guards remain unchanged."
++  },
++  "custody": {
++    "Library_after_download": true,
++    "artifact_overwrite": false,
++    "completed_native_receipt": "Collector rechecks all CRC/SHA/current product paths against the original closed receipt. Invalid or missing completion receipt never suppresses bounded partial custody.",
++    "executables": "No application/test executable is invoked. Rust/build/compiler products remain separately attributed.",
++    "native_products": "All initial/current B3 bytes in one archive with raw+manifest512MiB and independently ZIP256MiB; all product and source identities retained.",
++    "partial": "Always attempt partial actual preparation/B3/call custody within original wall/byte limits, never rerun or regenerate missing returns.",
++    "retention_days": 14,
++    "upload_compression_level": 0
++  },
++  "data_preparation": {
++    "actual_tools_frozen_before_worker": true,
++    "byte_only_panel": true,
++    "candidate_calls": 0,
++    "compiler_full_Git_blob_and_SHA_inventory": true,
++    "complete_OS_or_container_attestation_claim": false,
++    "complete_stdlib_namespace_before_after": true,
++    "known_exclusions": [
++      "site-packages",
++      "dist-packages",
++      "__pycache__",
++      ".pyc",
++      ".pyo"
++    ]
++  },
++  "execution_enabled": true,
++  "final_parent_requirement": "Before any preparation dispatch bind one real promoted source commit/tree and all23 unique overlay before-images, toolchain/role hashes, sole push identity and full source/compiler inventory. No prior fmt receipt is required for this preparation-only operation; all actual outputs remain review-required.",
++  "forecast_application_calls": 0,
++  "historical_B3_budget": {
++    "derived_manifest_bytes": 659169,
++    "future_194_product_size_observed": false,
++    "headroom_under_512MiB": 28376241,
++    "new_build_calls": 0,
++    "raw_files": 2368,
++    "single_raw_bytes": 253917751,
++    "two_raw_bytes": 507835502,
++    "two_raw_plus_manifest": 508494671
++  },
++  "historical_draft_base": "5be885e8dd2ab7aa4e1e90c202dc28e2cdf5badb",
++  "new_IID_samples": 0,
++  "nonclaims": [
++    "Preparation is not application numerical qualification.",
++    "No test-runner, ACT, forecast, fit, sampling, owner or adoption calls.",
++    "Formal bootstrap/native compiler work is real and recorded in two complete original reports.",
++    "UNBOUND inputs cannot execute; root must review actual proposed bytes before a qualification revision."
+   ],
+-  "production_common_extent": 1048576,
++  "operation_mode": "preparation-only",
++  "operation_revision": "preparation-r1-source-link",
++  "original_math": {
++    "bytes": 951996,
++    "git_blob": "274c05656fa18a2d9fce0270658fc914264366ba",
++    "independent_math_R0_timeout_retained": true,
++    "independent_math_R2_suffix_merge_not_reexecuted": true,
++    "original_expected_rows": 8633,
++    "sha256": "06cbb97cfd985a7cfab9cac7dcb951d8abcf5c10cda5eebc97d1cdd3f9822215"
++  },
++  "phases": [
++    {
++      "AS_bytes": null,
++      "CPU_soft_hard": [
++        1800,
++        1900
++      ],
++      "RLIMIT_FSIZE_bytes": 268435456,
++      "held_command_limit_seconds": 1202,
++      "name": "preparation_B3_initial",
++      "retries": 0,
++      "wall_seconds": 1200
++    },
++    {
++      "AS_bytes": null,
++      "CPU_soft_hard": [
++        1800,
++        1900
++      ],
++      "RLIMIT_FSIZE_bytes": 268435456,
++      "held_command_limit_seconds": 2402,
++      "name": "preparation_fix",
++      "retries": 0,
++      "wall_seconds": 2400
++    },
++    {
++      "AS_bytes": null,
++      "CPU_soft_hard": [
++        1800,
++        1900
++      ],
++      "RLIMIT_FSIZE_bytes": 268435456,
++      "held_command_limit_seconds": 602,
++      "name": "preparation_fmt",
++      "retries": 0,
++      "wall_seconds": 600
++    },
++    {
++      "AS_bytes": null,
++      "CPU_soft_hard": [
++        1800,
++        1900
++      ],
++      "RLIMIT_FSIZE_bytes": 268435456,
++      "held_command_limit_seconds": 902,
++      "name": "preparation_bazel_update",
++      "retries": 0,
++      "wall_seconds": 900
++    },
++    {
++      "AS_bytes": null,
++      "CPU_soft_hard": [
++        1800,
++        1900
++      ],
++      "RLIMIT_FSIZE_bytes": 268435456,
++      "held_command_limit_seconds": 602,
++      "name": "preparation_fmt_check",
++      "retries": 0,
++      "wall_seconds": 600
++    },
++    {
++      "AS_bytes": null,
++      "CPU_soft_hard": [
++        1800,
++        1900
++      ],
++      "RLIMIT_FSIZE_bytes": 268435456,
++      "held_command_limit_seconds": 302,
++      "name": "preparation_bazel_check",
++      "retries": 0,
++      "wall_seconds": 300
++    },
++    {
++      "AS_bytes": null,
++      "CPU_soft_hard": [
++        1800,
++        1900
++      ],
++      "RLIMIT_FSIZE_bytes": 268435456,
++      "held_command_limit_seconds": 1202,
++      "name": "preparation_B3_final",
++      "retries": 0,
++      "wall_seconds": 1200
++    },
++    {
++      "AS_bytes": null,
++      "CPU_soft_hard": [
++        1800,
++        1900
++      ],
++      "RLIMIT_FSIZE_bytes": 268435456,
++      "held_command_limit_seconds": 2402,
++      "name": "preparation_clippy",
++      "retries": 0,
++      "wall_seconds": 2400
++    },
++    {
++      "AS_bytes": 1073741824,
++      "CPU_soft_hard": [
++        60,
++        65
++      ],
++      "RLIMIT_FSIZE_bytes": 33554432,
++      "held_command_limit_seconds": 92,
++      "name": "preparation_saved_reader",
++      "retries": 0,
++      "wall_seconds": 90
++    }
++  ],
++  "post_download_reader": {
++    "AS_bytes": 2147483648,
++    "CPU_soft_hard": [
++      90,
++      95
++    ],
++    "mask_contract": "Reset defaults, unblock SIGALRM/SIGXCPU and observe actual mask; elapsed check after create-only result and directory fsync.",
++    "new_native_calls": 0,
++    "new_numeric_algorithm_calls": 0,
++    "raw_API_integer_preservation": "Preserve original tool/API JSON bytes; do not parse u64/nanoseconds through JavaScript Number before writing custody files.",
++    "wall_seconds": 180
++  },
++  "preparation_phase_names": [
++    "preparation_B3_initial",
++    "preparation_fix",
++    "preparation_fmt",
++    "preparation_bazel_update",
++    "preparation_fmt_check",
++    "preparation_bazel_check",
++    "preparation_B3_final",
++    "preparation_clippy",
++    "preparation_saved_reader"
++  ],
++  "preparation_source_custody": {
++    "all_changed_source_bytes_per_revision": 67108864,
++    "all_parent_and_final_inventory_json_cap": 16777216,
++    "changed_file_bytes": 16777216,
++    "changed_locks_do_not_silently_expand_qualification": true,
++    "failure_snapshot": "After an actual command fails, attempt full original changed-source custody within the same remaining wall/byte limits; no tool retries and no promotion.",
++    "full_before_after_text_and_modes": true,
++    "mutable_before_json_cap": 134217728,
++    "patch_bytes": 16777216,
++    "proposed_source_count": [
++      23,
++      24,
++      25
++    ],
++    "revision_snapshots": [
++      "after_fix",
++      "after_fmt",
++      "after_locks"
++    ]
++  },
+   "product_ABI": {
+-    "symbol": "codex_hia_fee_aware_act",
+-    "input_bytes": 32,
+-    "output_bytes": 96,
+-    "workspace_bytes": 0,
++    "Core_arithmetic_invariant_refusal": 4294967292,
+     "Core_bytes_unchanged": true,
+-    "packed_ABI_extent": 4294967296,
+-    "packed_ABI_alias": 17179869184,
+     "Core_domain_refusal": 4294967295,
+     "Core_uncertainty_refusal": 4294967293,
+-    "Core_arithmetic_invariant_refusal": 4294967292,
+-    "success_return": 96,
+-    "output_binding": "all96 bytes, exact32-byte input and full typed provenance",
+-    "probability_domain": [
+-      "1/128",
+-      "127/128"
+-    ],
++    "action_value": "(word-65536)/65536",
++    "action_word": [
++      1024,
++      130048
++    ],
++    "clamping": false,
+     "fee_basis_points": [
+       0,
+       1,
+@@ -62,30 +337,108 @@
+       10,
+       50
+     ],
+-    "action_word": [
+-      1024,
+-      130048
+-    ],
+-    "action_value": "(word-65536)/65536",
+-    "clamping": false
+-  },
+-  "original_math": {
+-    "bytes": 951996,
+-    "sha256": "06cbb97cfd985a7cfab9cac7dcb951d8abcf5c10cda5eebc97d1cdd3f9822215",
+-    "git_blob": "274c05656fa18a2d9fce0270658fc914264366ba",
+-    "original_expected_rows": 8633,
+-    "independent_math_R0_timeout_retained": true,
+-    "independent_math_R2_suffix_merge_not_reexecuted": true
+-  },
+-  "total_application_calls": 0,
+-  "automatic_retries": 0,
+-  "warmups": 0,
+-  "new_IID_samples": 0,
+-  "training_or_fit_calls": 0,
++    "input_bytes": 32,
++    "output_binding": "all96 bytes, exact32-byte input and full typed provenance",
++    "output_bytes": 96,
++    "packed_ABI_alias": 17179869184,
++    "packed_ABI_extent": 4294967296,
++    "probability_domain": [
++      "1/128",
++      "127/128"
++    ],
++    "success_return": 96,
++    "symbol": "codex_hia_fee_aware_act",
++    "workspace_bytes": 0
++  },
++  "production_common_extent": 1048576,
++  "production_modules": 194,
++  "production_platform_components": [
++    "fd_transfer",
++    "fd_sync"
++  ],
++  "publication_gate": "This exact activatable preparation-only binding is for root final static review and one CAS push only. No execution has occurred while constructing this capsule.",
++  "reference_qualification_not_executed": {
++    "pure_test_names": [
++      "fee_aware_act::tests::saved_replies_keep_all_bytes_and_exact_brackets",
++      "fee_aware_act::tests::unsupported_words_fees_headers_and_lengths_are_rejected_without_clamping",
++      "fee_aware_act::tests::reply_binding_bracket_mode_and_full_certificate_are_retained",
++      "fee_aware_act::tests::forecast_provenance_binds_full_identity_even_with_identical_input_bytes",
++      "fee_aware_act_native::tests::injected_return_statuses_keep_uncertainty_domain_and_abi_distinct"
++    ],
++    "raw_panel": {
++      "ABI_alias": 1,
++      "ABI_extent": 2,
++      "Core_refusal": 39,
++      "actual_intent_and_return_fsynced_before_assert": true,
++      "alias": {
++        "distinct_empty_work_allocation": true,
++        "one_shared_allocation_bytes": 104,
++        "output_length": 96,
++        "output_offset": 8,
++        "source_length": 32,
++        "source_offset": 0
++      },
++      "all_live_before_after_bytes_retained": true,
++      "calls": 8633,
++      "changed_only_ABI_extent_ordinals": [
++        8630,
++        8631
++      ],
++      "empty_loan_live_dummy_byte": 93,
++      "expected_uncertain_returns": 0,
++      "extent_tail_byte": 92,
++      "new_extent": 1048576,
++      "old_extent": 97,
++      "over_extent_length": 1048577,
++      "redzone_byte": 199,
++      "redzone_bytes_each": 32,
++      "success": 8591,
++      "unchanged_Core_rows": 8630,
++      "unchanged_coherent_alias": 1
++    },
++    "registration_tests": {
++      "new_ACT_and_combined_routes": 5,
++      "original_Gaussian_scoped_in_canonical_R0": 4
++    },
++    "total_application_calls": 8676,
++    "typed_panel": {
++      "ACT_calls": 40,
++      "actual_forecast_reply_bytes": 8,
++      "all_ACT_reply_bytes": 96,
++      "causal_chain_ACT_requests": 15,
++      "forecast_calls": 3,
++      "forecast_cursors": [
++        0,
++        1,
++        64
++      ],
++      "forecast_probability_bits_hex": [
++        "3fe0000000000000",
++        "3fdaaaaaaaaaaaac",
++        "3f9f0ff4d35661c3"
++      ],
++      "full_frame_bytes": 17584,
++      "full_model_bytes": 1712,
++      "known_forecast_failure_limitation": "The existing method does not return its failed local output buffer; a failed result records null, never fabricated output.",
++      "owner_calls": 0,
++      "purpose": "DeterministicReplay",
++      "records": 43,
++      "saved_ACT_requests": 25
++    }
++  },
++  "rejected_unexecuted_source_draft": {
++    "bytes": 704527,
++    "candidate_executions": 0,
++    "git_blob": "ec90a700373b1e9a8511f1de6e5552d0ba13b171",
++    "reason": "Original R0 already scoped Gaussian tests. The mistaken proposed revision appended a duplicate path and is rejected; no candidate bytes promoted.",
++    "rows": 24,
++    "sha256": "2ec5914fc0ceea5cf7e782ee5aed8920607f1ddf35fdea37e755e5c20b21c742",
++    "unique_paths": 23
++  },
++  "repository": "TrillionniumFoundation/hepta-private-ci",
+   "required_AGENTS_gates": {
+-    "source_git_blob": "faa57cc0db48123e1011f1eb47692cd3bbbcfc3a",
++    "Bazel_scope": "Two actual repository lock recipes only; no Bazel //... test claim.",
+     "cargo_dependency_additions": 0,
+-    "feature_only_is_not_a_gate_exemption": true,
+     "commands": [
+       "just fix <two exact packages/features>",
+       "just fmt",
+@@ -94,197 +447,10 @@
+       "just bazel-lock-check",
+       "just clippy <same exact packages/features>"
+     ],
++    "feature_only_is_not_a_gate_exemption": true,
+     "lock_and_source_change_policy": "Capture every source change after fix/fmt/lock update. Permit only the23 candidate paths except immutable Core, two qualification-only harnesses and two lockfiles. Any other edit, missing/extra source or Core change fails. Final compiled source bytes and full text/mode diff require root review; no promotion from preparation success.",
+-    "Bazel_scope": "Two actual repository lock recipes only; no Bazel //... test claim.",
+-    "pending_qualification": "All9 registration tests,5 exact Rust pure tests and full actual raw/typed panels remain mandatory later; preparation does not waive them."
+-  },
+-  "phases": [
+-    {
+-      "name": "preparation_B3_initial",
+-      "wall_seconds": 1200,
+-      "CPU_soft_hard": [
+-        1800,
+-        1900
+-      ],
+-      "AS_bytes": null,
+-      "RLIMIT_FSIZE_bytes": 268435456,
+-      "held_command_limit_seconds": 1202,
+-      "retries": 0
+-    },
+-    {
+-      "name": "preparation_fix",
+-      "wall_seconds": 2400,
+-      "CPU_soft_hard": [
+-        1800,
+-        1900
+-      ],
+-      "AS_bytes": null,
+-      "RLIMIT_FSIZE_bytes": 268435456,
+-      "held_command_limit_seconds": 2402,
+-      "retries": 0
+-    },
+-    {
+-      "name": "preparation_fmt",
+-      "wall_seconds": 600,
+-      "CPU_soft_hard": [
+-        1800,
+-        1900
+-      ],
+-      "AS_bytes": null,
+-      "RLIMIT_FSIZE_bytes": 268435456,
+-      "held_command_limit_seconds": 602,
+-      "retries": 0
+-    },
+-    {
+-      "name": "preparation_bazel_update",
+-      "wall_seconds": 900,
+-      "CPU_soft_hard": [
+-        1800,
+-        1900
+-      ],
+-      "AS_bytes": null,
+-      "RLIMIT_FSIZE_bytes": 268435456,
+-      "held_command_limit_seconds": 902,
+-      "retries": 0
+-    },
+-    {
+-      "name": "preparation_fmt_check",
+-      "wall_seconds": 600,
+-      "CPU_soft_hard": [
+-        1800,
+-        1900
+-      ],
+-      "AS_bytes": null,
+-      "RLIMIT_FSIZE_bytes": 268435456,
+-      "held_command_limit_seconds": 602,
+-      "retries": 0
+-    },
+-    {
+-      "name": "preparation_bazel_check",
+-      "wall_seconds": 300,
+-      "CPU_soft_hard": [
+-        1800,
+-        1900
+-      ],
+-      "AS_bytes": null,
+-      "RLIMIT_FSIZE_bytes": 268435456,
+-      "held_command_limit_seconds": 302,
+-      "retries": 0
+-    },
+-    {
+-      "name": "preparation_B3_final",
+-      "wall_seconds": 1200,
+-      "CPU_soft_hard": [
+-        1800,
+-        1900
+-      ],
+-      "AS_bytes": null,
+-      "RLIMIT_FSIZE_bytes": 268435456,
+-      "held_command_limit_seconds": 1202,
+-      "retries": 0
+-    },
+-    {
+-      "name": "preparation_clippy",
+-      "wall_seconds": 2400,
+-      "CPU_soft_hard": [
+-        1800,
+-        1900
+-      ],
+-      "AS_bytes": null,
+-      "RLIMIT_FSIZE_bytes": 268435456,
+-      "held_command_limit_seconds": 2402,
+-      "retries": 0
+-    },
+-    {
+-      "name": "preparation_saved_reader",
+-      "wall_seconds": 90,
+-      "CPU_soft_hard": [
+-        60,
+-        65
+-      ],
+-      "AS_bytes": 1073741824,
+-      "RLIMIT_FSIZE_bytes": 33554432,
+-      "held_command_limit_seconds": 92,
+-      "retries": 0
+-    }
+-  ],
+-  "resources": {
+-    "workflow_wall_minutes": 240,
+-    "initial_free_bytes": 64424509440,
+-    "remaining_free_bytes": 8589934592,
+-    "systemd_memory_bytes": 12884901888,
+-    "systemd_swap_bytes": 0,
+-    "systemd_tasks": 4096,
+-    "systemd_CPU_quota_percent": 200,
+-    "systemd_CPU_period_usec": 100000,
+-    "systemd_runtime_seconds": 7200,
+-    "systemd_stop_seconds": 5,
+-    "worker_final_wall_seconds": 7185,
+-    "outer_observation_seconds": 7220,
+-    "outer_final_seconds": 7250,
+-    "aggregate_service_CPU_seconds_max": 14400,
+-    "launcher_CPU_soft_hard": [
+-      600,
+-      650
+-    ],
+-    "launcher_AS_bytes": 2147483648,
+-    "cargo_jobs": 2,
+-    "target_bytes": 51539607552,
+-    "cargo_home_bytes": 6442450944,
+-    "native_tree_bytes": 4294967296,
+-    "Bazel_cache_bytes": 4294967296,
+-    "resource_tree_bytes": 8589934592,
+-    "evidence_bytes": 536870912,
+-    "complete_native_archive_bytes": 268435456,
+-    "archive_limits_include_raw_member_sum_and_manifest": true,
+-    "raw_panel_bytes": 16777216,
+-    "raw_stream_bytes_each": 16777216,
+-    "typed_stream_bytes_each": 16777216,
+-    "phase_stdout_stderr_each": 33554432,
+-    "original_environment_stdlib_bytes": 201326592,
+-    "stdlib_files_max": 4096,
+-    "capacity_semantics": "Independent caps plus real free-space guards, not reserved capacity. Per-phase maxima are subordinate to the whole worker and workflow deadlines; their sum is not a guarantee all phases can use their maxima.",
+-    "control_stream_default_bytes": 4194304,
+-    "full_tree_stream_bytes_each": 16777216,
+-    "full_tree_commands": [
+-      "source_base_tree",
+-      "compiler_base_tree"
+-    ],
+-    "full_tree_stream_count": 4,
+-    "source_inventory_json_bytes": 16777216,
+-    "tree_listing_cap_evidence": "Two commands, stdout and stderr each16MiB: combined maximum64MiB; other control calls remain4MiB. The original512MiB complete evidence cap includes all these bytes and is not enlarged.",
+-    "combined_B3_budget": "initial_raw+final_raw+complete_manifest<=536870912; actual ZIP<=268435456; initial+final working tree<=4294967296. Complete evidence including the actual product ZIP<=536870912. No compression-ratio assumption.",
+-    "complete_native_raw_plus_manifest_bytes": 536870912
+-  },
+-  "data_preparation": {
+-    "candidate_calls": 0,
+-    "byte_only_panel": true,
+-    "actual_tools_frozen_before_worker": true,
+-    "compiler_full_Git_blob_and_SHA_inventory": true,
+-    "complete_stdlib_namespace_before_after": true,
+-    "known_exclusions": [
+-      "site-packages",
+-      "dist-packages",
+-      "__pycache__",
+-      ".pyc",
+-      ".pyo"
+-    ],
+-    "complete_OS_or_container_attestation_claim": false
+-  },
+-  "custody": {
+-    "native_products": "All initial/current B3 bytes in one archive with raw+manifest512MiB and independently ZIP256MiB; all product and source identities retained.",
+-    "executables": "No application/test executable is invoked. Rust/build/compiler products remain separately attributed.",
+-    "partial": "Always attempt partial actual preparation/B3/call custody within original wall/byte limits, never rerun or regenerate missing returns.",
+-    "artifact_overwrite": false,
+-    "retention_days": 14,
+-    "upload_compression_level": 0,
+-    "Library_after_download": true,
+-    "completed_native_receipt": "Collector rechecks all CRC/SHA/current product paths against the original closed receipt. Invalid or missing completion receipt never suppresses bounded partial custody."
+-  },
+-  "authority": {
+-    "in_job": "Original service Id/Description/InvocationID/MainPID/ExecMainPID and original pidfd plus held original cgroup fd; successful terminal requires both actual empty observations and bounded stop. Empty ControlGroup alone never qualifies.",
+-    "command_children": "Original session leader remains unreaped through two complete procfs group scans; no numeric PGID signals after reap. This alone does not claim escaped-session isolation; the enclosing actual cgroup owns descendants.",
+-    "final": "Original attempt1 push run and exact job conclusion success, every required step success, immutable artifact API size+digest/full readback, in-job saved reader, complete no-FAILURE namespace, and separate post-download authority reader."
++    "pending_qualification": "All9 registration tests,5 exact Rust pure tests and full actual raw/typed panels remain mandatory later; preparation does not waive them.",
++    "source_git_blob": "faa57cc0db48123e1011f1eb47692cd3bbbcfc3a"
+   },
+   "required_GitHub_step_names": [
+     "Record original attempt",
+@@ -307,225 +473,151 @@
+     "Upload original artifact without overwrite",
+     "Require all original preparation and custody steps"
+   ],
+-  "post_download_reader": {
+-    "CPU_soft_hard": [
+-      90,
+-      95
+-    ],
+-    "wall_seconds": 180,
+-    "AS_bytes": 2147483648,
+-    "new_native_calls": 0,
+-    "new_numeric_algorithm_calls": 0,
+-    "raw_API_integer_preservation": "Preserve original tool/API JSON bytes; do not parse u64/nanoseconds through JavaScript Number before writing custody files.",
+-    "mask_contract": "Reset defaults, unblock SIGALRM/SIGXCPU and observe actual mask; elapsed check after create-only result and directory fsync."
+-  },
+-  "nonclaims": [
+-    "Preparation is not application numerical qualification.",
+-    "No test-runner, ACT, forecast, fit, sampling, owner or adoption calls.",
+-    "Formal bootstrap/native compiler work is real and recorded in two complete original reports.",
+-    "UNBOUND inputs cannot execute; root must review actual proposed bytes before a qualification revision."
+-  ],
++  "resources": {
++    "Bazel_cache_bytes": 4294967296,
++    "aggregate_service_CPU_seconds_max": 14400,
++    "archive_limits_include_raw_member_sum_and_manifest": true,
++    "capacity_semantics": "Independent caps plus real free-space guards, not reserved capacity. Per-phase maxima are subordinate to the whole worker and workflow deadlines; their sum is not a guarantee all phases can use their maxima.",
++    "cargo_home_bytes": 6442450944,
++    "cargo_jobs": 2,
++    "combined_B3_budget": "initial_raw+final_raw+complete_manifest<=536870912; actual ZIP<=268435456; initial+final working tree<=4294967296. Complete evidence including the actual product ZIP<=536870912. No compression-ratio assumption.",
++    "complete_native_archive_bytes": 268435456,
++    "complete_native_raw_plus_manifest_bytes": 536870912,
++    "control_stream_default_bytes": 4194304,
++    "evidence_bytes": 536870912,
++    "full_tree_commands": [
++      "source_base_tree",
++      "compiler_base_tree"
++    ],
++    "full_tree_stream_bytes_each": 16777216,
++    "full_tree_stream_count": 4,
++    "initial_free_bytes": 64424509440,
++    "launcher_AS_bytes": 2147483648,
++    "launcher_CPU_soft_hard": [
++      600,
++      650
++    ],
++    "native_tree_bytes": 4294967296,
++    "original_environment_stdlib_bytes": 201326592,
++    "outer_final_seconds": 7250,
++    "outer_observation_seconds": 7220,
++    "phase_stdout_stderr_each": 33554432,
++    "raw_panel_bytes": 16777216,
++    "raw_stream_bytes_each": 16777216,
++    "remaining_free_bytes": 8589934592,
++    "resource_tree_bytes": 8589934592,
++    "source_inventory_json_bytes": 16777216,
++    "stdlib_files_max": 4096,
++    "systemd_CPU_period_usec": 100000,
++    "systemd_CPU_quota_percent": 200,
++    "systemd_memory_bytes": 12884901888,
++    "systemd_runtime_seconds": 7200,
++    "systemd_stop_seconds": 5,
++    "systemd_swap_bytes": 0,
++    "systemd_tasks": 4096,
++    "target_bytes": 51539607552,
++    "tree_listing_cap_evidence": "Two commands, stdout and stderr each16MiB: combined maximum64MiB; other control calls remain4MiB. The original512MiB complete evidence cap includes all these bytes and is not enlarged.",
++    "typed_stream_bytes_each": 16777216,
++    "worker_final_wall_seconds": 7185,
++    "workflow_wall_minutes": 240
++  },
++  "retained_original_preparation_R0": {
++    "B3_Rust_native_calls": 0,
++    "attempt": 1,
++    "conclusion": "failure",
++    "first_refusal": "ordinary complete tracked source",
++    "job_id": 165057221146,
++    "not_retried": true,
++    "original_artifact": {
++      "bytes": 3708607,
++      "sha256": "0b9ab47a3a8415c73ca54a8a0dba4590744f2edfa7aa38969650891e8af87102"
++    },
++    "qualification_accepted": false,
++    "run_id": 53298011884,
++    "trigger_commit": "fdfff2da823549ec86fc0f7765e8daddda47caba"
++  },
++  "revision_from": "Original preparation R0 failed before source overlay/B3/Rust/application calls. Independent R1 adds the sole original f935 source-link guard G; all numerical inputs, A-F controls and limits retained.",
++  "schema": "fee-act.production.preparation-protocol.r0",
++  "scope": "One separately bound preparation-only operation: full B3, scoped fix, repository fmt/Bazel locks, second B3 and clippy, complete source/product custody. No ACT/forecast application or test execution.",
+   "source_candidate_R0": {
++    "bytes": 697870,
++    "files": 23,
+     "git_blob": "095b02d7e6dd90dce74ed092c0882b721d0efab8",
+-    "bytes": 697870,
+     "sha256": "29dedbf5ae6dda0900e2b29a1fb88ecdb0f5971f340ac382671a97fd6e695d78",
++    "unique_paths": 23
++  },
++  "source_candidate_R1": {
++    "bytes": 698297,
++    "compile": 0,
+     "files": 23,
++    "fmt": 0,
++    "git_blob": "b8c52f81566628334e097d14663595c301f5981d",
++    "native": 0,
++    "only_changed_candidate": "codex-rs/hepta-neuron/src/lib.rs",
++    "production_parent_commit": "f9357e12607725ac29e957b7dc683a20b9009025",
++    "sha256": "9b9e966af47af8bac9ed7a1c947552db1159af81fed3ef8b7aefb6f2d9e14a02",
++    "unchanged_candidate_files": 22,
+     "unique_paths": 23
+   },
+-  "rejected_unexecuted_source_draft": {
+-    "git_blob": "ec90a700373b1e9a8511f1de6e5552d0ba13b171",
+-    "bytes": 704527,
+-    "sha256": "2ec5914fc0ceea5cf7e782ee5aed8920607f1ddf35fdea37e755e5c20b21c742",
+-    "rows": 24,
+-    "unique_paths": 23,
+-    "candidate_executions": 0,
+-    "reason": "Original R0 already scoped Gaussian tests. The mistaken proposed revision appended a duplicate path and is rejected; no candidate bytes promoted."
+-  },
+-  "source_path_contract": "Reject duplicate or noncanonical row paths before row-to-dictionary conversion or any overlay write. Canonical R0 already contains owned.GAUSSIAN_MODULES-scoped Gaussian fixture and the complete three-module ACT test.",
+-  "operation_mode": "preparation-only",
+-  "revision_from": "unexecuted control R0; canonical numerical/source candidate R0 unchanged",
+-  "control_revisions": {
+-    "A": "Independent preparation-only mode; actual formatted bytes require root review and a later bound qualification capsule.",
+-    "B": "Only source_base_tree/compiler_base_tree exact full git ls-tree argv allow16MiB per stream; all other control calls retain4MiB.",
+-    "C": "A complete native archive requires matching verified receipt/full CRC/SHA/current files, never pathname existence. Preserve unclosed complete zip and attempt distinct partial within original limits.",
+-    "D": "Post-download reader resets/unblocks SIGALRM and SIGXCPU, observes mask, and checks wall after result/fsync.",
+-    "E": "Only stop_original may recognize the same original failed terminal for cleanup; success qualification predicate unchanged. Preserve invocation, original leader exit and held cgroup empty/removed proof. Shared frozen helper805779ef.",
+-    "F": "Two preparation B3 raw+manifest512MiB, ZIP256MiB, total evidence512MiB and working native tree4GiB; qualification single B3 raw256MiB unchanged. Actual read+write checks use separate raw/archive caps."
+-  },
+-  "reference_qualification_not_executed": {
+-    "raw_panel": {
+-      "calls": 8633,
+-      "success": 8591,
+-      "Core_refusal": 39,
+-      "ABI_extent": 2,
+-      "ABI_alias": 1,
+-      "unchanged_Core_rows": 8630,
+-      "unchanged_coherent_alias": 1,
+-      "changed_only_ABI_extent_ordinals": [
+-        8630,
+-        8631
+-      ],
+-      "old_extent": 97,
+-      "new_extent": 1048576,
+-      "over_extent_length": 1048577,
+-      "extent_tail_byte": 92,
+-      "redzone_bytes_each": 32,
+-      "redzone_byte": 199,
+-      "empty_loan_live_dummy_byte": 93,
+-      "alias": {
+-        "one_shared_allocation_bytes": 104,
+-        "source_offset": 0,
+-        "source_length": 32,
+-        "output_offset": 8,
+-        "output_length": 96,
+-        "distinct_empty_work_allocation": true
+-      },
+-      "expected_uncertain_returns": 0,
+-      "all_live_before_after_bytes_retained": true,
+-      "actual_intent_and_return_fsynced_before_assert": true
+-    },
+-    "typed_panel": {
+-      "ACT_calls": 40,
+-      "forecast_calls": 3,
+-      "records": 43,
+-      "saved_ACT_requests": 25,
+-      "causal_chain_ACT_requests": 15,
+-      "forecast_cursors": [
+-        0,
+-        1,
+-        64
+-      ],
+-      "forecast_probability_bits_hex": [
+-        "3fe0000000000000",
+-        "3fdaaaaaaaaaaaac",
+-        "3f9f0ff4d35661c3"
+-      ],
+-      "full_model_bytes": 1712,
+-      "full_frame_bytes": 17584,
+-      "purpose": "DeterministicReplay",
+-      "all_ACT_reply_bytes": 96,
+-      "actual_forecast_reply_bytes": 8,
+-      "known_forecast_failure_limitation": "The existing method does not return its failed local output buffer; a failed result records null, never fabricated output.",
+-      "owner_calls": 0
+-    },
+-    "total_application_calls": 8676,
+-    "pure_test_names": [
+-      "fee_aware_act::tests::saved_replies_keep_all_bytes_and_exact_brackets",
+-      "fee_aware_act::tests::unsupported_words_fees_headers_and_lengths_are_rejected_without_clamping",
+-      "fee_aware_act::tests::reply_binding_bracket_mode_and_full_certificate_are_retained",
+-      "fee_aware_act::tests::forecast_provenance_binds_full_identity_even_with_identical_input_bytes",
+-      "fee_aware_act_native::tests::injected_return_statuses_keep_uncertainty_domain_and_abi_distinct"
+-    ],
+-    "registration_tests": {
+-      "original_Gaussian_scoped_in_canonical_R0": 4,
+-      "new_ACT_and_combined_routes": 5
+-    }
+-  },
+-  "ACT_application_calls": 0,
+-  "forecast_application_calls": 0,
+-  "test_runner_invocations": 0,
+-  "preparation_phase_names": [
+-    "preparation_B3_initial",
+-    "preparation_fix",
+-    "preparation_fmt",
+-    "preparation_bazel_update",
+-    "preparation_fmt_check",
+-    "preparation_bazel_check",
+-    "preparation_B3_final",
+-    "preparation_clippy",
+-    "preparation_saved_reader"
+-  ],
+-  "preparation_source_custody": {
+-    "all_parent_and_final_inventory_json_cap": 16777216,
+-    "changed_file_bytes": 16777216,
+-    "all_changed_source_bytes_per_revision": 67108864,
+-    "mutable_before_json_cap": 134217728,
+-    "patch_bytes": 16777216,
+-    "revision_snapshots": [
+-      "after_fix",
+-      "after_fmt",
+-      "after_locks"
+-    ],
+-    "proposed_source_count": [
+-      23,
+-      24,
+-      25
+-    ],
+-    "changed_locks_do_not_silently_expand_qualification": true,
+-    "full_before_after_text_and_modes": true,
+-    "failure_snapshot": "After an actual command fails, attempt full original changed-source custody within the same remaining wall/byte limits; no tool retries and no promotion."
++  "source_candidate_revision": "canonical23-R0-exact-three-way-f935-R1",
++  "source_link_policy": {
++    "allowed_compiler_links": 0,
++    "follow_targets": false,
++    "gitlinks_allowed": 0,
++    "held_identity_fields": [
++      "dev",
++      "ino",
++      "mode",
++      "nlink",
++      "uid",
++      "gid",
++      "size",
++      "mtime_ns",
++      "ctime_ns"
++    ],
++    "links_mutable": false,
++    "old_original_checkout_link_identity_observed": false,
++    "ordinary_modes": {
++      "100644": 58102,
++      "100755": 104
++    },
++    "original_tree_entries": 58207,
++    "reader_scope": "base, all after_fix/after_fmt/after_locks revisions, final inventory; the same exact saved link row in both readers",
++    "source_links": [
++      {
++        "bytes": 7,
++        "git_blob": "d24842f3cdcf2e447f9a7a26fa387ad63f5c4b91",
++        "kind": "blob",
++        "literal_hex": "434f5059494e47",
++        "mode": "120000",
++        "path": "codex-rs/vendor/bubblewrap/LICENSE",
++        "sha256": "400d38e5cfee181230373a8b02d38f50271a5bf62c62410382efddb8e8b19e22"
++      }
++    ],
++    "source_revision": "f9357e12607725ac29e957b7dc683a20b9009025"
+   },
+   "source_parent_binding": {
+-    "historical_parents": 15,
+-    "source_paths": 23,
+-    "new_path_collision_checks": 8,
+-    "canonical_source_git": "095b02d7e6dd90dce74ed092c0882b721d0efab8",
+-    "review_required": true,
+-    "review_file": "inputs/SOURCE_REBASE_REVIEW.json",
+-    "actual_parent_images_saved": true,
+-    "base_sha_only_rebind_rejected": true,
+     "actual_parent_images": {
+       "bytes": 547964,
+       "sha256": "94aedba0f8b1314c54759b89e173dea7bd47fbc4750fcdba64026e1572424f95"
+     },
++    "actual_parent_images_saved": true,
++    "base_sha_only_rebind_rejected": true,
++    "canonical_source_git": "095b02d7e6dd90dce74ed092c0882b721d0efab8",
+     "final_guard_includes_Git_executable_mode": true,
+-    "trigger_parent_commit": "0294711298298ee0b8916fffa9efc39633e600d2",
++    "historical_parents": 15,
++    "new_path_collision_checks": 8,
+     "production_parent_commit": "f9357e12607725ac29e957b7dc683a20b9009025",
+-    "production_parent_tree": "5ed8d3e28c275e4c5eafe3f0d786552c7adccc37"
+-  },
+-  "source_candidate_R1": {
+-    "bytes": 698297,
+-    "sha256": "9b9e966af47af8bac9ed7a1c947552db1159af81fed3ef8b7aefb6f2d9e14a02",
+-    "git_blob": "b8c52f81566628334e097d14663595c301f5981d",
+-    "files": 23,
+-    "unique_paths": 23,
+-    "production_parent_commit": "f9357e12607725ac29e957b7dc683a20b9009025",
+-    "unchanged_candidate_files": 22,
+-    "only_changed_candidate": "codex-rs/hepta-neuron/src/lib.rs",
+-    "fmt": 0,
+-    "compile": 0,
+-    "native": 0
+-  },
+-  "historical_B3_budget": {
+-    "raw_files": 2368,
+-    "single_raw_bytes": 253917751,
+-    "two_raw_bytes": 507835502,
+-    "derived_manifest_bytes": 659169,
+-    "two_raw_plus_manifest": 508494671,
+-    "headroom_under_512MiB": 28376241,
+-    "future_194_product_size_observed": false,
+-    "new_build_calls": 0
+-  },
+-  "control_reuse": {
+-    "exact_original_functions": 33,
+-    "custody": 14,
+-    "retained_service": 10,
+-    "held_commands": 9,
+-    "modified_original_functions": [
+-      "custody.run_control",
+-      "retained_service.identity",
+-      "retained_service.stop_original"
+-    ],
+-    "new_cleanup_helper": "original_failed_terminal",
+-    "shared_E_helper_git": "805779ef241f6c5ed6813c327c27970ec53c8e81",
+-    "success_predicate_AST_unchanged": true
+-  },
+-  "authoring_checks": {
+-    "A_D": {
+-      "actual_exit_code": 0,
+-      "checks": 94,
+-      "ordinary_file_and_explicit_injection_only": true
+-    },
+-    "E_F": {
+-      "actual_exit_code": 0,
+-      "checks": 93,
+-      "ordinary_file_and_explicit_injection_only": true,
+-      "real_services": 0,
+-      "real_cgroups": 0
+-    },
+-    "all_prior_test_author_failures_retained": true,
+-    "compiler": 0,
+-    "application_native": 0
+-  },
+-  "publication_gate": "This exact activatable preparation-only binding is for root final static review and one CAS push only. No execution has occurred while constructing this capsule."
++    "production_parent_tree": "5ed8d3e28c275e4c5eafe3f0d786552c7adccc37",
++    "review_file": "inputs/SOURCE_REBASE_REVIEW.json",
++    "review_required": true,
++    "source_paths": 23,
++    "trigger_parent_commit": "db55fb912fe1f300531ed2af961c67f3a486325d"
++  },
++  "source_path_contract": "Reject duplicate or noncanonical row paths before row-to-dictionary conversion or any overlay write. Canonical R0 already contains owned.GAUSSIAN_MODULES-scoped Gaussian fixture and the complete three-module ACT test.",
++  "status": "bound-source-preparation-pending-root-publication",
++  "test_runner_invocations": 0,
++  "total_application_calls": 0,
++  "training_or_fit_calls": 0,
++  "warmups": 0
+ }
+--- original_r0/README_PREPARATION_R1_ZH.md
++++ preparation_r1/README_PREPARATION_R1_ZH.md
+@@ -0,0 +1,13 @@
++# ACT preparation-only R1：源链接保管修复后的独立准备
++
++本封套准备实际生产源码和两次正式 B3 产品。它不是 ACT 数值资格结果，尚未运行；原 R0 的完整失败以及机械 R1 失败、机械 R2 单次 40 项通过分别保留。
++
++生产母本 f9357e12607725ac29e957b7dc683a20b9009025，tree 5ed8d3e28c275e4c5eafe3f0d786552c7adccc37。23 unique 的三方 overlay 为 b8c52f81566628334e097d14663595c301f5981d，完整 SHA256 9b9e966af47af8bac9ed7a1c947552db1159af81fed3ef8b7aefb6f2d9e14a02；保留 failure49 生产母本，22 候选逐字不变。workflow 的触发父与这份生产母本是不同身份，精确值见 BINDING.json；不把较新主线生产代码覆盖进本次历史母本。
++
++唯一 marker 为 [ACT-PRODUCTION-PREPARATION-R1-ONCE]。入口仅接受 main push / attempt1 / qualification job、完整 manifest、全部精确提交路径和明确 trigger parent。主审最后审定并 CAS 后才能触发，不手动 dispatch/rerun。G 的 Linux 源链接 guard 必须实际通过；其他文件、数值输入、阶段、资源、错误清理与成功验收门保持原样。
++
++实际顺序仍是完整 B3 → scoped fix → 全仓 fmt → Bazel lock update → fmt check → Bazel lock check → 最终完整 B3 → scoped clippy → 保存件 reader。ACT/forecast 应用调用 0，测试 runner 0；bootstrap/compiler 执行按两个原报告单列。最终格式化源码、Git mode、锁与完整 diff 都须保管，并经主审才能绑定后继正式资格。
++
++只有原服务和 cgroup 的完整成功终态、全部阶段、原文件/环境前后核对、保存件 reader、Actions 原 run/job/steps 与完整 artifact 共同通过才接受 preparation。collector 仍拒绝任何本轮 FAILURE 文件，历史拒绝投影特意使用 REJECTION 文件名，未放宽拒绝规则。两 B3 raw+manifest 512 MiB、ZIP 256 MiB、全 evidence 512 MiB、工作 native 树 4 GiB 相互独立，不假定压缩率。
++
++本目录中 README_PREPARATION_R0_ZH.md、CONTROL_REVISION_SCOPE_R1_ZH.md 与原 reference/ 明确保留历史文字。当前操作身份和最新 G 条件以本 README、CONTROL_SOURCE_LINK_REVISION_G_R1_ZH.md、PROTOCOL.json、BINDING.json 和 manifest 为准。checks/G_* 保存已经结束的文件系统机械回归，workflow 不重复执行它们。
+--- original_r0/REUSED_CONTROL_FRAGMENTS_R2.json
++++ preparation_r1/REUSED_CONTROL_FRAGMENTS_R2.json
+@@ -0,0 +1,555 @@
++{
++  "G_functional_changes": {
++    "five_new_helpers": [
++      "source_object_identity",
++      "source_symlink_pin",
++      "source_member_pin",
++      "source_namespace",
++      "source_link_rows"
++    ],
++    "separate_operational_literal": "qualification_common.load_capsule preparation-only work prefix r0 -> r1",
++    "six_modified_existing_functions": [
++      "qualification_common.tracked_inventory",
++      "qualification_common.recheck_inventory",
++      "preparation_common.source_names",
++      "preparation_common.capture_revision",
++      "read_preparation.main",
++      "verify_download.verify_preparation_archive"
++    ]
++  },
++  "all_numerical_and_harness_inputs_byte_identical": true,
++  "all_resources_and_phase_limits_unchanged": true,
++  "basis": "exact64 original R0 capsule from original failed run53298011884",
++  "candidate_or_controller_execution": 0,
++  "files": [
++    {
++      "after": {
++        "bytes": 2713,
++        "sha256": "0c89865a6af28e3c7058e9048375d4794820ef07a4042f468ddb6654a854226a"
++      },
++      "before": {
++        "bytes": 2713,
++        "sha256": "0c89865a6af28e3c7058e9048375d4794820ef07a4042f468ddb6654a854226a"
++      },
++      "function_AST_changed": [],
++      "function_AST_identical": [
++        "require"
++      ],
++      "function_added": [],
++      "function_removed": [],
++      "function_text_identical": [
++        "require"
++      ],
++      "path": "controls/bazel_entry.py",
++      "whole_file_byte_identical": true
++    },
++    {
++      "after": {
++        "bytes": 4525,
++        "sha256": "a1fb71a85463315eee971ef40441fc0159edeeef7e0d140aeddd9a611aa8f741"
++      },
++      "before": {
++        "bytes": 4525,
++        "sha256": "a1fb71a85463315eee971ef40441fc0159edeeef7e0d140aeddd9a611aa8f741"
++      },
++      "function_AST_changed": [],
++      "function_AST_identical": [
++        "main"
++      ],
++      "function_added": [],
++      "function_removed": [],
++      "function_text_identical": [
++        "main"
++      ],
++      "path": "controls/collect.py",
++      "whole_file_byte_identical": true
++    },
++    {
++      "after": {
++        "bytes": 8657,
++        "sha256": "97eb5875e1907e355e16704f70b07aa7e0a67c623c452af13803b4e7e8425a46"
++      },
++      "before": {
++        "bytes": 8657,
++        "sha256": "97eb5875e1907e355e16704f70b07aa7e0a67c623c452af13803b4e7e8425a46"
++      },
++      "function_AST_changed": [],
++      "function_AST_identical": [
++        "check_namespace",
++        "control_stream_bound",
++        "encode",
++        "fsync_dir",
++        "namespace",
++        "need",
++        "pidfd_ready",
++        "pin",
++        "read",
++        "read_kernel",
++        "relative",
++        "run_control",
++        "save",
++        "signature",
++        "strict",
++        "write_new"
++      ],
++      "function_added": [],
++      "function_removed": [],
++      "function_text_identical": [
++        "check_namespace",
++        "control_stream_bound",
++        "encode",
++        "fsync_dir",
++        "namespace",
++        "need",
++        "pidfd_ready",
++        "pin",
++        "read",
++        "read_kernel",
++        "relative",
++        "run_control",
++        "save",
++        "signature",
++        "strict",
++        "write_new"
++      ],
++      "path": "controls/custody.py",
++      "whole_file_byte_identical": true
++    },
++    {
++      "after": {
++        "bytes": 4341,
++        "sha256": "66282a2d288d6784dda20a6c886d26036f1492c82dd67c888e839fdf79e5fdd3"
++      },
++      "before": {
++        "bytes": 4341,
++        "sha256": "66282a2d288d6784dda20a6c886d26036f1492c82dd67c888e839fdf79e5fdd3"
++      },
++      "function_AST_changed": [],
++      "function_AST_identical": [
++        "main",
++        "strict"
++      ],
++      "function_added": [],
++      "function_removed": [],
++      "function_text_identical": [
++        "main",
++        "strict"
++      ],
++      "path": "controls/entry.py",
++      "whole_file_byte_identical": true
++    },
++    {
++      "after": {
++        "bytes": 10128,
++        "sha256": "e95b1a157f5fd52cc0d9c818150f1c6bd2033bfc945352b507b52133749ff63a"
++      },
++      "before": {
++        "bytes": 10128,
++        "sha256": "e95b1a157f5fd52cc0d9c818150f1c6bd2033bfc945352b507b52133749ff63a"
++      },
++      "function_AST_changed": [],
++      "function_AST_identical": [
++        "cleanup_original",
++        "exited_without_reap",
++        "group_snapshot",
++        "monitor",
++        "observer_alarm",
++        "process_stat",
++        "read",
++        "reap_only_after_observed_empty",
++        "require",
++        "run",
++        "save",
++        "sha",
++        "signal_original_group",
++        "summary_matches"
++      ],
++      "function_added": [],
++      "function_removed": [],
++      "function_text_identical": [
++        "cleanup_original",
++        "exited_without_reap",
++        "group_snapshot",
++        "monitor",
++        "observer_alarm",
++        "process_stat",
++        "read",
++        "reap_only_after_observed_empty",
++        "require",
++        "run",
++        "save",
++        "sha",
++        "signal_original_group",
++        "summary_matches"
++      ],
++      "path": "controls/held_commands.py",
++      "whole_file_byte_identical": true
++    },
++    {
++      "after": {
++        "bytes": 8264,
++        "sha256": "27b0cc736f7b5c5986ddd8be2a9edbf71fa56b42bbd50688a3f456ea0f719ba1"
++      },
++      "before": {
++        "bytes": 8264,
++        "sha256": "27b0cc736f7b5c5986ddd8be2a9edbf71fa56b42bbd50688a3f456ea0f719ba1"
++      },
++      "function_AST_changed": [],
++      "function_AST_identical": [
++        "main"
++      ],
++      "function_added": [],
++      "function_removed": [],
++      "function_text_identical": [
++        "main"
++      ],
++      "path": "controls/launch.py",
++      "whole_file_byte_identical": true
++    },
++    {
++      "after": {
++        "bytes": 5180,
++        "sha256": "5c92862441d5225dcbcbed37fc34f76dbd6c9b8d75a436ed0c0b9b168562c917"
++      },
++      "before": {
++        "bytes": 5180,
++        "sha256": "5c92862441d5225dcbcbed37fc34f76dbd6c9b8d75a436ed0c0b9b168562c917"
++      },
++      "function_AST_changed": [],
++      "function_AST_identical": [
++        "original_records",
++        "owned",
++        "prepare",
++        "record_bytes",
++        "split_records"
++      ],
++      "function_added": [],
++      "function_removed": [],
++      "function_text_identical": [
++        "original_records",
++        "owned",
++        "prepare",
++        "record_bytes",
++        "split_records"
++      ],
++      "path": "controls/panel_codec.py",
++      "whole_file_byte_identical": true
++    },
++    {
++      "after": {
++        "bytes": 8453,
++        "sha256": "b4853b4629f5379c38dea8089feaeb7345cffbb21ada9fc6d97d60a7e90101f1"
++      },
++      "before": {
++        "bytes": 8855,
++        "sha256": "9399c642e73b741c3ca769e645c656bb9474328bdccbd93eb6f89029098672a1"
++      },
++      "function_AST_changed": [
++        "capture_revision",
++        "source_names"
++      ],
++      "function_AST_identical": [
++        "actual_inventory",
++        "formal_binding",
++        "mutable_start",
++        "proposed_inputs"
++      ],
++      "function_added": [],
++      "function_removed": [],
++      "function_text_identical": [
++        "actual_inventory",
++        "formal_binding",
++        "mutable_start",
++        "proposed_inputs"
++      ],
++      "path": "controls/preparation_common.py",
++      "whole_file_byte_identical": false
++    },
++    {
++      "after": {
++        "bytes": 11662,
++        "sha256": "fb4e06a722d4babe5ebaecd803b26bb92e967f62f7fbd137f7fbfdfe5edb0a66"
++      },
++      "before": {
++        "bytes": 11662,
++        "sha256": "fb4e06a722d4babe5ebaecd803b26bb92e967f62f7fbd137f7fbfdfe5edb0a66"
++      },
++      "function_AST_changed": [],
++      "function_AST_identical": [
++        "main"
++      ],
++      "function_added": [],
++      "function_removed": [],
++      "function_text_identical": [
++        "main"
++      ],
++      "path": "controls/preparation_worker.py",
++      "whole_file_byte_identical": true
++    },
++    {
++      "after": {
++        "bytes": 13783,
++        "sha256": "51106ed81eb33b45b91a44476f12b94c48a3b8e194ae5d026e5ddefedd2c1fb6"
++      },
++      "before": {
++        "bytes": 13783,
++        "sha256": "51106ed81eb33b45b91a44476f12b94c48a3b8e194ae5d026e5ddefedd2c1fb6"
++      },
++      "function_AST_changed": [],
++      "function_AST_identical": [
++        "audit_environment",
++        "environment",
++        "preflight",
++        "stdlib_inventory",
++        "work_for"
++      ],
++      "function_added": [],
++      "function_removed": [],
++      "function_text_identical": [
++        "audit_environment",
++        "environment",
++        "preflight",
++        "stdlib_inventory",
++        "work_for"
++      ],
++      "path": "controls/prepare.py",
++      "whole_file_byte_identical": true
++    },
++    {
++      "after": {
++        "bytes": 21399,
++        "sha256": "17732b0b9e8d89908588297067e4c9180e8b6b04dfc61f76fa1261db500b93db"
++      },
++      "before": {
++        "bytes": 15373,
++        "sha256": "1250d2e37aae3ce55efb27df3344cacaab3a1649e551d87c164b88ebe74889d8"
++      },
++      "function_AST_changed": [
++        "load_capsule",
++        "recheck_inventory",
++        "tracked_inventory"
++      ],
++      "function_AST_identical": [
++        "actions",
++        "control",
++        "product_inventory",
++        "seal_tree",
++        "stream_pin",
++        "tool_inventory",
++        "tree_size",
++        "unique_source_rows",
++        "verified_native_custody",
++        "verify_tools"
++      ],
++      "function_added": [
++        "source_link_rows",
++        "source_member_pin",
++        "source_namespace",
++        "source_object_identity",
++        "source_symlink_pin"
++      ],
++      "function_removed": [],
++      "function_text_identical": [
++        "actions",
++        "control",
++        "product_inventory",
++        "seal_tree",
++        "stream_pin",
++        "tool_inventory",
++        "tree_size",
++        "unique_source_rows",
++        "verified_native_custody",
++        "verify_tools"
++      ],
++      "path": "controls/qualification_common.py",
++      "whole_file_byte_identical": false
++    },
++    {
++      "after": {
++        "bytes": 13413,
++        "sha256": "8ad668ea5c1c7bd3bd2b99bc443bfffa1b464c37986dc1e531b8eb199ce212c2"
++      },
++      "before": {
++        "bytes": 13019,
++        "sha256": "8a6a82109a29ce326fae3f4e8236e9615edf265edad55e1ff578c47af1a3a537"
++      },
++      "function_AST_changed": [
++        "main"
++      ],
++      "function_AST_identical": [],
++      "function_added": [],
++      "function_removed": [],
++      "function_text_identical": [],
++      "path": "controls/read_preparation.py",
++      "whole_file_byte_identical": false
++    },
++    {
++      "after": {
++        "bytes": 10253,
++        "sha256": "151562a55778360ffc7c4e5da7dbc8154b4cce2513f07ee6121ce4082ec69c42"
++      },
++      "before": {
++        "bytes": 10253,
++        "sha256": "151562a55778360ffc7c4e5da7dbc8154b4cce2513f07ee6121ce4082ec69c42"
++      },
++      "function_AST_changed": [],
++      "function_AST_identical": [
++        "audit_raw",
++        "audit_typed",
++        "decode_intent",
++        "decode_return",
++        "expected_owned",
++        "main"
++      ],
++      "function_added": [],
++      "function_removed": [],
++      "function_text_identical": [
++        "audit_raw",
++        "audit_typed",
++        "decode_intent",
++        "decode_return",
++        "expected_owned",
++        "main"
++      ],
++      "path": "controls/read_saved.py",
++      "whole_file_byte_identical": true
++    },
++    {
++      "after": {
++        "bytes": 14510,
++        "sha256": "e6e7bf72c484b7ee950d2e888650f90053b74789d32bf87be13095fb2d4c7c4b"
++      },
++      "before": {
++        "bytes": 14510,
++        "sha256": "e6e7bf72c484b7ee950d2e888650f90053b74789d32bf87be13095fb2d4c7c4b"
++      },
++      "function_AST_changed": [],
++      "function_AST_identical": [
++        "capture_original_cgroup",
++        "command",
++        "directory_info",
++        "directory_key",
++        "group_events",
++        "group_limits",
++        "group_root",
++        "identity",
++        "original_failed_terminal",
++        "show",
++        "stop_original",
++        "tool",
++        "usec"
++      ],
++      "function_added": [],
++      "function_removed": [],
++      "function_text_identical": [
++        "capture_original_cgroup",
++        "command",
++        "directory_info",
++        "directory_key",
++        "group_events",
++        "group_limits",
++        "group_root",
++        "identity",
++        "original_failed_terminal",
++        "show",
++        "stop_original",
++        "tool",
++        "usec"
++      ],
++      "path": "controls/retained_service.py",
++      "whole_file_byte_identical": true
++    },
++    {
++      "after": {
++        "bytes": 4085,
++        "sha256": "24e25c95abe1dc6d951539f79c264dc69502d764e2d55b4e1988c7766191cbd5"
++      },
++      "before": {
++        "bytes": 4085,
++        "sha256": "24e25c95abe1dc6d951539f79c264dc69502d764e2d55b4e1988c7766191cbd5"
++      },
++      "function_AST_changed": [],
++      "function_AST_identical": [
++        "audit",
++        "image_pin"
++      ],
++      "function_added": [],
++      "function_removed": [],
++      "function_text_identical": [
++        "audit",
++        "image_pin"
++      ],
++      "path": "controls/source_rebase.py",
++      "whole_file_byte_identical": true
++    },
++    {
++      "after": {
++        "bytes": 1139,
++        "sha256": "effa6e1934bf3fdba14ee3098b8ab78a471dbabe94d0de47e12a0488493865ca"
++      },
++      "before": {
++        "bytes": 1139,
++        "sha256": "effa6e1934bf3fdba14ee3098b8ab78a471dbabe94d0de47e12a0488493865ca"
++      },
++      "function_AST_changed": [],
++      "function_AST_identical": [
++        "main"
++      ],
++      "function_added": [],
++      "function_removed": [],
++      "function_text_identical": [
++        "main"
++      ],
++      "path": "controls/stage_entry.py",
++      "whole_file_byte_identical": true
++    },
++    {
++      "after": {
++        "bytes": 16169,
++        "sha256": "d67f030e97821ae1e316cf13ad20389998f63b21026a53cc53523b784ee03ce6"
++      },
++      "before": {
++        "bytes": 15644,
++        "sha256": "315c1fd0d2e6df3704f0452137b4dff6d5b61659e9cf78c2b39d236282b25a5e"
++      },
++      "function_AST_changed": [
++        "verify_preparation_archive"
++      ],
++      "function_AST_identical": [
++        "load_zip",
++        "main"
++      ],
++      "function_added": [],
++      "function_removed": [],
++      "function_text_identical": [
++        "load_zip",
++        "main"
++      ],
++      "path": "controls/verify_download.py",
++      "whole_file_byte_identical": false
++    },
++    {
++      "after": {
++        "bytes": 16975,
++        "sha256": "f84ce0ba5fc1358608e08e8dfcc9e8405cce328a3591a2294b70f1a1d4088ffd"
++      },
++      "before": {
++        "bytes": 16975,
++        "sha256": "f84ce0ba5fc1358608e08e8dfcc9e8405cce328a3591a2294b70f1a1d4088ffd"
++      },
++      "function_AST_changed": [],
++      "function_AST_identical": [
++        "main"
++      ],
++      "function_added": [],
++      "function_removed": [],
++      "function_text_identical": [
++        "main"
++      ],
++      "path": "controls/worker.py",
++      "whole_file_byte_identical": true
++    }
++  ],
++  "schema": "hepta.act-preparation.controller-source-delta.r1",
++  "static_only": true
++}
+--- original_r0/checks/G_MECHANICAL_CLOSED_R2.json
++++ preparation_r1/checks/G_MECHANICAL_CLOSED_R2.json
+@@ -0,0 +1 @@
++{"candidate_calls":0,"case_count":40,"files":{"RESULT_R2.json":{"bytes":10949,"sha256":"5ffe796c9617f739051b6914f8c33af6bfaa24a34ce5e54e7b4959ff56646eab"},"cases/00.json":{"bytes":228,"sha256":"335157a10a5edf0059314e66fb46b6f3f864d8289124174e498cec27a2a922b1"},"cases/01.json":{"bytes":202,"sha256":"6f3adccd83bd2b5c65e7b0ab2171e25751c6f8b51f51ba7d085b1f6a49f7e00b"},"cases/02.json":{"bytes":404,"sha256":"eb6184c4db7ca8a3ea320c2441c5ea1644c777204f4a4f273b679567fd983384"},"cases/03.json":{"bytes":290,"sha256":"4c2e0b41bef6d80ebcd904a55a0dce0f3bd58219bbedfe49e1339756a0db08aa"},"cases/04.json":{"bytes":223,"sha256":"83bd1516ef227478abf88ca6ba260be02d8b85b4e87a8fbd5e0444c66498a316"},"cases/05.json":{"bytes":223,"sha256":"37f9fff64e2ba00c091043ab8a3d9e1028ad55aa86896f280eeee65920e4d11d"},"cases/06.json":{"bytes":227,"sha256":"698a721e9cbb4e9bab11446a183ad5aecb30a440876eeb8dccd2d9a1d188d964"},"cases/07.json":{"bytes":215,"sha256":"91404d893144151f7590b6484dfee4b98971643e45068e085015b3fb4cd36a41"},"cases/08.json":{"bytes":280,"sha256":"4099e6ac0de2971ebdea98a385935a90bcbd280bec6f551d52347ef10a5f8d9e"},"cases/09.json":{"bytes":226,"sha256":"edf105bc9b863fd2b1a2916fcaefdf6923c3092de96f351d49cd6e4895064075"},"cases/10.json":{"bytes":213,"sha256":"fd56ff1b9f9514e44dc865b5fa323151a5439c29fbda8983517d3b76deb9df2f"},"cases/11.json":{"bytes":219,"sha256":"67c99ce1e3163a2b31d430bf989d32f4b6a4ca83959609f9bdc7f3063ae65d8c"},"cases/12.json":{"bytes":216,"sha256":"10392e0d4f7102a8939ffc059dd832e9df7c8193c8919db1b4dcf1abafbd6183"},"cases/13.json":{"bytes":224,"sha256":"b83d80f628ac08c82a5b167e832a16c5095cb46aa9c1fdccb3cce50aeda6a183"},"cases/14.json":{"bytes":215,"sha256":"fedab27560379caa678fa04197866457959e1edf1a2a6ae58e4cc6d5bcf3933f"},"cases/15.json":{"bytes":289,"sha256":"1473629deb91d75b31e898669c21b4bc3323acedb8212257cfd5a9a39f23dfbd"},"cases/16.json":{"bytes":308,"sha256":"6f0e3e75a52bb7429a76b04893fe59f30720bea849f73b1fc49de6aa04d3bceb"},"cases/17.json":{"bytes":291,"sha256":"0a5261ddc026ae154f0221b4a54402ee685f9410e6638b3acc8b74e8487725b7"},"cases/18.json":{"bytes":231,"sha256":"e59a3caa9330f72ae60ed4d5f839718666656236da5bbb94633e621961382822"},"cases/19.json":{"bytes":207,"sha256":"59012d6d94f1d437c545e24bfbf8e90cd640cc2c3be61d9bda3be89d38727e27"},"cases/20.json":{"bytes":211,"sha256":"557af4b1045c9832bf119407de7e0b401eec903dfda713e81384465055549adb"},"cases/21.json":{"bytes":234,"sha256":"a6e2cdf1f317e8586aaafb6da907d48d7f9e9364e8071c04b668eb2aafc44488"},"cases/22.json":{"bytes":210,"sha256":"55407edc652d522e2440a6aed40d35846152fbca9fb5eb0aa60cb24962a7e583"},"cases/23.json":{"bytes":219,"sha256":"a7e300b97eeca24dbceb848a180e0a8ee24d395a08bb999d83ccee0bb49978c2"},"cases/24.json":{"bytes":291,"sha256":"127f8f64eee891ea3097bd0d69dd1c4d70e1a0941b72eda9b8cbe5c45e3176c4"},"cases/25.json":{"bytes":263,"sha256":"55b99a711f014bfd93ce3fce533cb15ea99f9cbe0f4776b1e7647401bdb968e1"},"cases/26.json":{"bytes":213,"sha256":"7797d6e3ff300c0c333af4728479e439abe99e52a3ac4c6a4da31572bbd12bad"},"cases/27.json":{"bytes":214,"sha256":"3fb0695bb5689c599e39b0c54a7337c8a1831092fb15175b1fb3c71650587311"},"cases/28.json":{"bytes":213,"sha256":"ba095e239496f39c457f9d3b76e3f056be71552d2a3f4e4fe81b33fe4f7d8548"},"cases/29.json":{"bytes":236,"sha256":"6429e0f3ede2173d68e31335fb6d22b30488eeb4fd07bc65a0059b43c1c476d1"},"cases/30.json":{"bytes":237,"sha256":"15711fecb02201c220f2b40f8716e2750003756ee61322cd90a068dbef6673d8"},"cases/31.json":{"bytes":217,"sha256":"779e1f2455c88c9bd937523bbb8cb326157ab9825fa589aa5a04252712801409"},"cases/32.json":{"bytes":222,"sha256":"f1116780891129a9a99a66a4d5dde029370a913888d5136304b9eebd283b1835"},"cases/33.json":{"bytes":260,"sha256":"f4840e8e5b9533bb90b79eabb0050761f7a5eb651a890fd95d0fd6778afe542d"},"cases/34.json":{"bytes":262,"sha256":"7777975390b44baf0762dd9f0fc39cf566592653a4d85278771916270b3f6287"},"cases/35.json":{"bytes":230,"sha256":"8bcf2336579f48664180ecc480883690188ff629e8a239f66b610ae1a0045eb7"},"cases/36.json":{"bytes":213,"sha256":"c4de24f9292854ea90e3dc11a50b6e2e37b6eb3b9e3482a557305fd83ddf2d22"},"cases/37.json":{"bytes":215,"sha256":"c525f3528205153f6352f397633c03b078c38010d613a5d471afe6df9ebbd4e4"},"cases/38.json":{"bytes":211,"sha256":"570bc08dabd4f0981007fac5544cc78f408cb69fe7e02a14e51235b8f001ec3a"},"cases/39.json":{"bytes":300,"sha256":"6e19c76d211d08ffe2796f9c7d32483a4b812692512934070460d17145adff46"}},"protocol":{"bytes":5755,"sha256":"c16e1fcbe79953dabe819319333085b6cf5e8b733adb301e8c32dfc26a1a4c69"},"schema":"hepta.act-source-link.mechanical-closure.r2"}
+--- original_r0/checks/G_MECHANICAL_LAYERS_R2.json
++++ preparation_r1/checks/G_MECHANICAL_LAYERS_R2.json
+@@ -0,0 +1,38 @@
++{
++  "mechanical_R1": {
++    "completed_cases": 7,
++    "entered_next_case": 7,
++    "failure": "NameError: rows absent from the extracted intermediate guard fixture environment",
++    "included_in_R2_pass_count": false,
++    "original_exit_code": 1,
++    "retained_original_failure_bytes": 3069,
++    "retained_original_failure_sha256": "73ef36e17fe8b530e1b3b162f76aa02fcc597f9c1e1ab2bc7a3062c892909733"
++  },
++  "mechanical_R2": {
++    "Git_B3_Rust_native_model_service_calls": 0,
++    "all_41_closed_members_hashed": true,
++    "explicit_checks": 116891,
++    "fixture_directories": 37,
++    "four_production_sources_unchanged": true,
++    "full_result_bytes": 10949,
++    "full_result_sha256": "5ffe796c9617f739051b6914f8c33af6bfaa24a34ce5e54e7b4959ff56646eab",
++    "limits_unchanged": true,
++    "original_exit_code": 0,
++    "passed_cases": 40,
++    "script_elapsed_seconds": 0.5731902569968952,
++    "stderr_bytes": 0,
++    "tool_reported_wall_seconds": 0.639993446
++  },
++  "new_CI_or_scientific_dispatch": 0,
++  "new_production_qualification": false,
++  "original_CI_R0": {
++    "B3_Rust_native_calls": 0,
++    "conclusion": "failure",
++    "qualification_accepted": false,
++    "run": 53298011884
++  },
++  "production_repair_source_revision": "r1",
++  "schema": "hepta.act-preparation.source-link.mechanical-layered-summary.r2",
++  "scope": "one R2 ordinary-filesystem regression, saved original tree and exact added guard AST only; no full CI reader or build invocation",
++  "source_index_git_blob": "9579a3e8a5e8e34ba115f0073c99f09faaeaeecc"
++}
+--- original_r0/checks/G_MECHANICAL_R1_R2_FUNCTIONAL.patch
++++ preparation_r1/checks/G_MECHANICAL_R1_R2_FUNCTIONAL.patch
+@@ -0,0 +1,10 @@
++--- mechanical-r1/verify.py
+++++ mechanical-r2/verify.py
++@@ -181,6 +181,7 @@
++         node=calls["every intermediate source revision retains the original link object"]
++         for label in ("after_fix","after_fmt","after_locks"):
++             env["revision"]=records["preparation/"+label+".inventory.json"]
+++            env["rows"]=env["revision"]["files"]
++             exec(compile(ast.Module(body=[node],type_ignores=[]),"<frozen-read-preparation-intermediate-link-guard>","exec"),env)
++         tree=ast.parse((root/"source/verify_download.py").read_text())
++         function=next(n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name=="verify_preparation_archive")
+--- original_r0/checks/G_MECHANICAL_READBACK_R2.json
++++ preparation_r1/checks/G_MECHANICAL_READBACK_R2.json
+@@ -0,0 +1,15 @@
++{
++  "FAILURE_absent": true,
++  "all_41_closed_members_SHA_equal": true,
++  "all_case_records_equal_result": true,
++  "cases": 40,
++  "new_candidate_or_control_execution": 0,
++  "original_exit_code": 0,
++  "result": {
++    "bytes": 10949,
++    "sha256": "5ffe796c9617f739051b6914f8c33af6bfaa24a34ce5e54e7b4959ff56646eab"
++  },
++  "schema": "hepta.act-source-link.original-r2-readback",
++  "source_before_after_equal": true,
++  "stderr_bytes": 0
++}
+--- original_r0/checks/G_MECHANICAL_RESULT_R2.json
++++ preparation_r1/checks/G_MECHANICAL_RESULT_R2.json
+@@ -0,0 +1 @@
++{"B3_Rust_native_model_calls":0,"actual_Git_processes":0,"actual_services_or_cgroups":0,"cases":[{"elapsed_seconds":0.2843333310011076,"expected":"accept","name":"original_saved_tree_modes","observed":"accept","ordinal":0,"passed":true,"value":{"entries":58207,"gitlinks":0,"modes":{"100644":58102,"100755":104,"120000":1}}},{"elapsed_seconds":0.00019957499171141535,"expected":"accept","name":"original_link_literal_git_object","observed":"accept","ordinal":1,"passed":true,"value":{"bytes":7,"literal_hex":"434f5059494e47"}},{"elapsed_seconds":0.002845529990736395,"expected":"accept","name":"held_link_reads_literal_not_target","observed":"accept","ordinal":2,"passed":true,"value":{"all_opens_nofollow":true,"literal_hex":"434f5059494e47","original_link_identity":{"ctime_ns":1798897286791579435,"dev":39,"gid":1000,"ino":31192,"mode":41471,"mtime_ns":1798897286791579435,"nlink":1,"size":7,"uid":1000},"target_opened":false}},{"elapsed_seconds":0.0035243530001025647,"expected":"accept","name":"complete_fixture_inventory_and_recheck","observed":"accept","ordinal":3,"passed":true,"value":{"files":4,"inventory_sha256":"91add5e9974a82e4c25567fa2a2f9156834d0a9b26aab5460ddee163de444c1e","qualification_overlays":{}}},{"elapsed_seconds":0.008750979002797976,"expected":"accept","name":"snapshot_after_fix_label_only","observed":"accept","ordinal":4,"passed":true,"value":{"changes":0,"label_only_no_formatter":"after_fix","source_files":4}},{"elapsed_seconds":0.001606280988198705,"expected":"accept","name":"snapshot_after_fmt_label_only","observed":"accept","ordinal":5,"passed":true,"value":{"changes":0,"label_only_no_formatter":"after_fmt","source_files":4}},{"elapsed_seconds":0.011376285008736886,"expected":"accept","name":"snapshot_after_locks_label_only","observed":"accept","ordinal":6,"passed":true,"value":{"changes":0,"label_only_no_formatter":"after_locks","source_files":4}},{"elapsed_seconds":0.027934298996115103,"expected":"accept","name":"both_saved_reader_link_guards","observed":"accept","ordinal":7,"passed":true,"value":{"full_readers_run":false,"in_job_and_external_guards":true}},{"elapsed_seconds":0.003135559003567323,"expected":"accept","name":"compiler_fixture_without_link","observed":"accept","ordinal":8,"passed":true,"value":{"files":2,"inventory_sha256":"bd60f8d6e138321fcc035527a237e9dfcce9eda1fc7c1bf0d5da95bf4e64bc8b","qualification_overlays":{}}},{"elapsed_seconds":0.0016131320007843897,"error":"fixed source/compiler inventory revision","error_type":"ValueError","expected":"reject","name":"reject_wrong_inventory_revision","observed":"reject","ordinal":9,"passed":true},{"elapsed_seconds":0.0004979749937774613,"error":"explicit original tracked symlink","error_type":"ValueError","expected":"reject","name":"reject_unknown_link_name","observed":"reject","ordinal":10,"passed":true},{"elapsed_seconds":0.00045402000250760466,"error":"exact original Git symlink literal","error_type":"ValueError","expected":"reject","name":"reject_absolute_link_literal","observed":"reject","ordinal":11,"passed":true},{"elapsed_seconds":0.0024095520057016984,"error":"exact original Git symlink literal","error_type":"ValueError","expected":"reject","name":"reject_parent_link_literal","observed":"reject","ordinal":12,"passed":true},{"elapsed_seconds":0.0009437739936402068,"error":"exact original Git symlink literal","error_type":"ValueError","expected":"reject","name":"reject_changed_same_length_literal","observed":"reject","ordinal":13,"passed":true},{"elapsed_seconds":0.0017273400007979944,"error":"exact original Git symlink literal","error_type":"ValueError","expected":"reject","name":"reject_extra_literal_byte","observed":"reject","ordinal":14,"passed":true},{"elapsed_seconds":0.0019383819890208542,"error":"tracked source mode, full bytes and retained link identity before/after codex-rs/vendor/bubblewrap/LICENSE","error_type":"ValueError","expected":"reject","name":"reject_link_as_regular_file","observed":"reject","ordinal":15,"passed":true},{"elapsed_seconds":0.0005803870008094236,"error":"[Errno 2] No such file or directory: '<mechanical-root>/attempt_r2/fixtures/case_15/source/codex-rs/vendor/bubblewrap/LICENSE'","error_type":"FileNotFoundError","expected":"reject","name":"reject_missing_link","observed":"reject","ordinal":16,"passed":true},{"elapsed_seconds":0.0010256749956170097,"error":"tracked source mode, full bytes and retained link identity before/after codex-rs/vendor/bubblewrap/LICENSE","error_type":"ValueError","expected":"reject","name":"reject_same_literal_new_inode","observed":"reject","ordinal":17,"passed":true},{"elapsed_seconds":0.0010350179945817217,"error":"stable held and named symlink after read","error_type":"ValueError","expected":"reject","name":"reject_replacement_during_held_read","observed":"reject","ordinal":18,"passed":true},{"elapsed_seconds":0.000531354991835542,"error":"ordinary source-link ancestor","error_type":"ValueError","expected":"reject","name":"reject_symlink_ancestor","observed":"reject","ordinal":19,"passed":true},{"elapsed_seconds":0.0004166449944023043,"error":"ordinary source-link ancestor","error_type":"ValueError","expected":"reject","name":"reject_symlink_source_root","observed":"reject","ordinal":20,"passed":true},{"elapsed_seconds":0.000481620998471044,"error":"connected original source-link ancestors","error_type":"ValueError","expected":"reject","name":"reject_ancestor_replacement_during_read","observed":"reject","ordinal":21,"passed":true},{"elapsed_seconds":0.0014154090022202581,"error":"ordinary source directory","error_type":"ValueError","expected":"reject","name":"reject_unknown_directory_link","observed":"reject","ordinal":22,"passed":true},{"elapsed_seconds":0.005728497009840794,"error":"complete unchanged source namespace","error_type":"ValueError","expected":"reject","name":"reject_untracked_regular_file","observed":"reject","ordinal":23,"passed":true},{"elapsed_seconds":0.0017395079921698198,"error":"tracked source mode, full bytes and retained link identity before/after codex-rs/vendor/bubblewrap/COPYING","error_type":"ValueError","expected":"reject","name":"reject_changed_regular_target","observed":"reject","ordinal":24,"passed":true},{"elapsed_seconds":0.0020048000005772337,"error":"tracked source mode, full bytes and retained link identity before/after app.txt","error_type":"ValueError","expected":"reject","name":"reject_execution_mode_change","observed":"reject","ordinal":25,"passed":true},{"elapsed_seconds":0.005150173004949465,"error":"complete tracked blobs; no gitlink","error_type":"ValueError","expected":"reject","name":"reject_gitlink_tree_mode","observed":"reject","ordinal":26,"passed":true},{"elapsed_seconds":0.0017918950034072623,"error":"complete tracked blobs; no gitlink","error_type":"ValueError","expected":"reject","name":"reject_nonblob_tree_kind","observed":"reject","ordinal":27,"passed":true},{"elapsed_seconds":0.0047849140100879595,"error":"unique full tracked inventory","error_type":"ValueError","expected":"reject","name":"reject_duplicate_tracked_row","observed":"reject","ordinal":28,"passed":true},{"elapsed_seconds":0.0031953559955582023,"error":"exact one source symlink and no compiler symlink","error_type":"ValueError","expected":"reject","name":"reject_missing_required_link_row","observed":"reject","ordinal":29,"passed":true},{"elapsed_seconds":0.0025682109990157187,"error":"exact one source symlink and no compiler symlink","error_type":"ValueError","expected":"reject","name":"reject_link_in_compiler_inventory","observed":"reject","ordinal":30,"passed":true},{"elapsed_seconds":0.0007365269993897527,"error":"complete saved source-link literal","error_type":"ValueError","expected":"reject","name":"reject_saved_literal_change","observed":"reject","ordinal":31,"passed":true},{"elapsed_seconds":0.0008233949920395389,"error":"complete original nofollow link identity","error_type":"ValueError","expected":"reject","name":"reject_saved_identity_bool","observed":"reject","ordinal":32,"passed":true},{"elapsed_seconds":0.0110607779934071,"error":"same complete original source symlink before overlay and after preparation","error_type":"ValueError","expected":"reject","name":"reject_final_link_identity_change","observed":"reject","ordinal":33,"passed":true},{"elapsed_seconds":0.010867624005186372,"error":"every intermediate source revision retains the original link object","error_type":"ValueError","expected":"reject","name":"reject_intermediate_link_identity_change","observed":"reject","ordinal":34,"passed":true},{"elapsed_seconds":0.0006502299947896972,"error":"ordinary tracked source or explicit original link","error_type":"ValueError","expected":"reject","name":"reject_fifo_source_member","observed":"reject","ordinal":35,"passed":true},{"elapsed_seconds":0.0008637949940748513,"error":"nonordinary file","error_type":"ValueError","expected":"reject","name":"ordinary_product_guard_still_rejects_link","observed":"reject","ordinal":36,"passed":true},{"elapsed_seconds":0.0006499899900518358,"error":"ordinary budget file","error_type":"ValueError","expected":"reject","name":"ordinary_tree_budget_still_rejects_link","observed":"reject","ordinal":37,"passed":true},{"elapsed_seconds":0.016172539995750412,"expected":"accept","name":"unchanged_regular_custody_function_bytes","observed":"accept","ordinal":38,"passed":true,"value":{"custody.py":4,"qualification_common.py":5}},{"elapsed_seconds":0.00043376100074965507,"expected":"accept","name":"ordinary_file_pin_stays_exact","observed":"accept","ordinal":39,"passed":true,"value":{"bytes":41,"git_blob":"4d046a54241f8c8318199f30c7c552cd5087894b","sha256":"1f6549ebddb1da5432d5fa30e348ea8b11eaf4d2850021d0d33b445b9b3b3e11"}}],"control_stubs":[[{"cap":4194304,"words":["rev-parse","HEAD"]},{"cap":16777216,"words":["ls-tree","-r","-z","f9357e12607725ac29e957b7dc683a20b9009025"]},{"cap":4194304,"words":["status","--porcelain","--untracked-files=all"]}],[{"cap":4194304,"words":["rev-parse","HEAD"]},{"cap":16777216,"words":["ls-tree","-r","-z","dc7c2d68440cc030426054e19665b6f20a85290a"]},{"cap":4194304,"words":["status","--porcelain","--untracked-files=all"]}],[{"cap":4194304,"words":["rev-parse","HEAD"]},{"cap":16777216,"words":["ls-tree","-r","-z","f9357e12607725ac29e957b7dc683a20b9009025"]}],[{"cap":4194304,"words":["rev-parse","HEAD"]},{"cap":16777216,"words":["ls-tree","-r","-z","f9357e12607725ac29e957b7dc683a20b9009025"]}],[{"cap":4194304,"words":["rev-parse","HEAD"]},{"cap":16777216,"words":["ls-tree","-r","-z","f9357e12607725ac29e957b7dc683a20b9009025"]}]],"elapsed_seconds":0.5731902569968952,"explicit_checks":116891,"fixture_count":37,"original_failed_run_repeated":false,"passed_cases":40,"reader_AST_scope":"only exact added link-guard statements, not complete saved readers","schema":"hepta.act-preparation.source-link.mechanical-result.r2","scope":"saved original tree plus ordinary filesystem and explicit injected control stubs","status":"passed"}
+--- original_r0/checks/G_SOURCE_DIFF_R0_R1.patch
++++ preparation_r1/checks/G_SOURCE_DIFF_R0_R1.patch
+@@ -0,0 +1,241 @@
++--- original-r0/preparation_common.py
+++++ link-repair-r1/preparation_common.py
++@@ -7,16 +7,7 @@
++ import qualification_common as Q
++ 
++ def source_names(source):
++-    names=set()
++-    for here,dirs,files in os.walk(source,followlinks=False):
++-        if Path(here)==source:dirs[:]=[d for d in dirs if d!=".git"]
++-        for name in dirs:
++-            C.need(stat.S_ISDIR((Path(here)/name).lstat().st_mode),"ordinary source directory")
++-        for name in files:
++-            p=Path(here)/name
++-            C.need(stat.S_ISREG(p.lstat().st_mode),"ordinary source member")
++-            names.add(p.relative_to(source).as_posix())
++-            C.need(len(names)<=75002,"complete source namespace count")
+++    names,_=Q.source_namespace(source)
++     return names
++ 
++ def mutable_start(source,overlay,harnesses):
++@@ -51,10 +42,12 @@
++     for name in sorted(expected):
++         C.need(time.monotonic()<deadline,"bounded original source snapshot deadline")
++         path=source/name
++-        p=Q.stream_pin(path,256*C.MiB,True);total+=p["bytes"]
+++        p=Q.source_member_pin(source,name);total+=p["bytes"]
++         C.need(total<=2*C.GiB,"same complete source byte ceiling")
++-        row={"path":name,"mode":"100755" if path.stat().st_mode&0o111 else "100644",**p}
+++        row={"path":name,**p}
++         rows.append(row);before=expected[name]
+++        if row["mode"]=="120000" or before["mode"]=="120000":
+++            C.need(row==before,"immutable tracked symlink literal and original object")
++         if any(row[k]!=before[k] for k in ("mode","bytes","sha256","git_blob")):
++             raw=C.read(path,16*C.MiB);changed_bytes+=len(raw)
++             C.need(changed_bytes<=64*C.MiB,"complete changed-source custody cap")
++--- original-r0/qualification_common.py
+++++ link-repair-r1/qualification_common.py
++@@ -14,6 +14,112 @@
++ OFFICIAL="dc7c2d68440cc030426054e19665b6f20a85290a"
++ CORE={"bytes":79438,"sha256":"243e6b8e156c09d95667b3de11500d7ba73d576188a126145e80e0d069ceb174"}
++ BOOTSTRAP="515c38463d19e40c88f136b70386902d5dfc9b6cc7ca8ddd2f18bee7a702aa3a"
+++SOURCE_REVISION="f9357e12607725ac29e957b7dc683a20b9009025"
+++# The sole 120000 entry in the original complete f935 Git tree.  These are
+++# the bytes of the link itself, never bytes read through its target.
+++SOURCE_SYMLINKS={"codex-rs/vendor/bubblewrap/LICENSE":{
+++    "literal_hex":"434f5059494e47","bytes":7,
+++    "sha256":"400d38e5cfee181230373a8b02d38f50271a5bf62c62410382efddb8e8b19e22",
+++    "git_blob":"d24842f3cdcf2e447f9a7a26fa387ad63f5c4b91"}}
+++
+++def source_object_identity(st):
+++    return {k:getattr(st,"st_"+k) for k in
+++            ("dev","ino","mode","nlink","uid","gid","size","mtime_ns","ctime_ns")}
+++
+++def source_symlink_pin(source,name):
+++    """Linux O_PATH|O_NOFOLLOW reads only the held, explicitly allowed link."""
+++    source=Path(source);relative=C.relative(name)
+++    C.need(name in SOURCE_SYMLINKS,"explicit original tracked symlink")
+++    C.need(source.is_absolute() and source.anchor=="/" and ".." not in source.parts,
+++           "absolute original source root")
+++    C.need(hasattr(os,"O_PATH"),"Linux held symlink descriptor support")
+++    wanted=SOURCE_SYMLINKS[name]
+++    flags=os.O_PATH|os.O_DIRECTORY|os.O_NOFOLLOW|os.O_CLOEXEC
+++    descriptors=[];chain=[]
+++    try:
+++        current=os.open("/",flags);descriptors.append(current)
+++        for part in source.parts[1:]+relative.parts[:-1]:
+++            before=os.stat(part,dir_fd=current,follow_symlinks=False)
+++            C.need(stat.S_ISDIR(before.st_mode),"ordinary source-link ancestor")
+++            child=os.open(part,flags,dir_fd=current);descriptors.append(child)
+++            key=(before.st_dev,before.st_ino,before.st_mode)
+++            held=os.fstat(child)
+++            C.need((held.st_dev,held.st_ino,held.st_mode)==key,"held original source-link ancestor")
+++            chain.append((current,part,child,key));current=child
+++        leaf=relative.name
+++        before=os.stat(leaf,dir_fd=current,follow_symlinks=False)
+++        C.need(stat.S_ISLNK(before.st_mode) and 0<before.st_size<=4096,
+++               "bounded original symlink object")
+++        identity=source_object_identity(before)
+++        fd=os.open(leaf,os.O_PATH|os.O_NOFOLLOW|os.O_CLOEXEC,dir_fd=current)
+++        descriptors.append(fd)
+++        C.need(source_object_identity(os.fstat(fd))==identity,"opened original symlink object")
+++        raw=os.readlink(b"",dir_fd=fd)
+++        C.need(type(raw) is bytes and len(raw)==before.st_size,"exact held link literal length")
+++        pin={"bytes":len(raw),"sha256":hashlib.sha256(raw).hexdigest(),
+++             "git_blob":hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest(),
+++             "literal_hex":raw.hex()}
+++        C.need(pin==wanted,"exact original Git symlink literal")
+++        C.need(source_object_identity(os.fstat(fd))==identity and
+++               source_object_identity(os.stat(leaf,dir_fd=current,follow_symlinks=False))==identity,
+++               "stable held and named symlink after read")
+++        for parent,part,child,key in chain:
+++            held=os.fstat(child);named=os.stat(part,dir_fd=parent,follow_symlinks=False)
+++            C.need((held.st_dev,held.st_ino,held.st_mode)==key==
+++                   (named.st_dev,named.st_ino,named.st_mode),"connected original source-link ancestors")
+++        return {"mode":"120000",**pin,"symlink_identity":identity}
+++    finally:
+++        for fd in reversed(descriptors):os.close(fd)
+++
+++def source_member_pin(source,name):
+++    """Ordinary source bytes keep their old guard; one link has its own guard."""
+++    source=Path(source);path=source/C.relative(name);before=path.lstat()
+++    if stat.S_ISLNK(before.st_mode):return source_symlink_pin(source,name)
+++    C.need(stat.S_ISREG(before.st_mode),"ordinary tracked source or explicit original link")
+++    pin=stream_pin(path,256*C.MiB,True)
+++    C.need(source_object_identity(path.lstat())==source_object_identity(before),
+++           "stable ordinary source object and mode")
+++    return {"mode":"100755" if before.st_mode&0o111 else "100644",**pin}
+++
+++def source_namespace(source):
+++    source=Path(source);C.need(stat.S_ISDIR(source.lstat().st_mode),"ordinary source root")
+++    observed=set();links={}
+++    for here,dirs,files in os.walk(source,followlinks=False):
+++        if Path(here)==source:dirs[:]=[d for d in dirs if d!=".git"]
+++        for name in dirs:C.need(stat.S_ISDIR((Path(here)/name).lstat().st_mode),"ordinary source directory")
+++        for name in files:
+++            p=Path(here)/name;relative=p.relative_to(source).as_posix();st=p.lstat()
+++            if stat.S_ISLNK(st.st_mode):
+++                links[relative]={"path":relative,**source_symlink_pin(source,relative)}
+++            else:C.need(stat.S_ISREG(st.st_mode),"ordinary source member")
+++            observed.add(relative);C.need(len(observed)<=75002,"complete source namespace count")
+++    return observed,links
+++
+++def source_link_rows(inventory):
+++    """Validate saved link literals without following or reopening any source."""
+++    revision=inventory["revision"]
+++    C.need(revision in (SOURCE_REVISION,OFFICIAL),"fixed source/compiler inventory revision")
+++    rows=inventory["files"];C.need(len(rows)==len({r["path"] for r in rows}),"unique source inventory rows")
+++    links={}
+++    for row in rows:
+++        name=row["path"];C.relative(name)
+++        C.need(row["mode"] in ("100644","100755","120000"),"tracked Git blob mode; no gitlink")
+++        if row["mode"]!="120000":continue
+++        C.need(name in SOURCE_SYMLINKS and set(row)==
+++               {"path","mode","bytes","sha256","git_blob","literal_hex","symlink_identity"},
+++               "exact saved original source-link schema")
+++        C.need({k:row[k] for k in SOURCE_SYMLINKS[name]}==SOURCE_SYMLINKS[name],
+++               "complete saved source-link literal")
+++        identity=row["symlink_identity"]
+++        C.need(type(identity) is dict and set(identity)==
+++               {"dev","ino","mode","nlink","uid","gid","size","mtime_ns","ctime_ns"} and
+++               all(type(v) is int for v in identity.values()) and
+++               stat.S_ISLNK(identity["mode"]) and identity["size"]==row["bytes"] and
+++               identity["nlink"]>0,"complete original nofollow link identity")
+++        links[name]=row
+++    wanted=set(SOURCE_SYMLINKS) if revision==SOURCE_REVISION else set()
+++    C.need(set(links)==wanted,"exact one source symlink and no compiler symlink")
+++    return links
++ 
++ def stream_pin(path,cap,git_blob=False,fsync=False):
++     path=Path(path); before=path.lstat()
++@@ -115,40 +221,36 @@
++     C.need(label in ("source_base","compiler_base"),"only two frozen full-tree inventories")
++     listing,_=control([git,"-C",source,"ls-tree","-r","-z",revision],root,label+"_tree",
++                       cap=16*C.MiB,env=env)
+++    C.need(revision==(SOURCE_REVISION if label=="source_base" else OFFICIAL),"fixed inventory source policy")
++     rows=[]; total=0
++     for part in listing.split(b"\0"):
++         if not part:continue
++         meta,name=part.split(b"\t",1);mode,kind,blob=meta.decode().split();name=name.decode()
++-        C.need(mode in ("100644","100755") and kind=="blob","ordinary complete tracked source")
++-        path=source/C.relative(name);p=stream_pin(path,256*C.MiB,True)
++-        C.need(p["git_blob"]==blob,"exact tracked Git blob "+name)
+++        C.need(mode in ("100644","100755","120000") and kind=="blob","complete tracked blobs; no gitlink")
+++        p=source_member_pin(source,name)
+++        C.need(p["mode"]==mode and p["git_blob"]==blob,"exact tracked Git mode and blob "+name)
++         total+=p["bytes"];C.need(len(rows)<75000 and total<=2*C.GiB,"tracked source bound")
++-        rows.append({"path":name,"mode":mode,**p})
+++        rows.append({"path":name,**p})
++     C.need(rows and len({r["path"] for r in rows})==len(rows),"unique full tracked inventory")
+++    inventory={"revision":revision,"files":rows,"bytes":total};source_link_rows(inventory)
++     status,_=control([git,"-C",source,"status","--porcelain","--untracked-files=all"],root,
++         label+"_status",env=env)
++     C.need(status==b"","clean immutable checkout before control overlays")
++-    return {"revision":revision,"files":rows,"bytes":total}
+++    return inventory
++ 
++ def recheck_inventory(source,inventory,overlays=None):
++-    source=Path(source); expected={r["path"] for r in inventory["files"]}
+++    source=Path(source);expected_links=source_link_rows(inventory)
+++    expected={r["path"] for r in inventory["files"]}
++     for r in inventory["files"]:
++-        C.need(("100755" if (source/r["path"]).lstat().st_mode&0o111 else "100644")==r["mode"],
++-               "tracked source execution mode before/after "+r["path"])
++-        C.need(stream_pin(source/r["path"],256*C.MiB,True)==
++-               {k:r[k] for k in ("bytes","sha256","git_blob")},"tracked source before/after "+r["path"])
+++        C.need({"path":r["path"],**source_member_pin(source,r["path"])}==r,
+++               "tracked source mode, full bytes and retained link identity before/after "+r["path"])
++     overlays=overlays or {}
++     for name,pin in overlays.items():
++         C.need(name not in expected and stream_pin(source/C.relative(name),C.MiB)==pin,
++                "declared qualification-only overlay")
++         expected.add(name)
++-    observed=set()
++-    for here,dirs,files in os.walk(source,followlinks=False):
++-        if Path(here)==source:dirs[:]=[d for d in dirs if d!=".git"]
++-        for name in dirs:C.need(stat.S_ISDIR((Path(here)/name).lstat().st_mode),"ordinary source directory")
++-        for name in files:
++-            p=Path(here)/name;C.need(stat.S_ISREG(p.lstat().st_mode),"ordinary source member")
++-            observed.add(p.relative_to(source).as_posix())
+++    observed,observed_links=source_namespace(source)
+++    C.need(observed_links==expected_links,"complete retained source-link objects")
++     C.need(observed==expected,"complete unchanged source namespace")
++     return {"files":len(expected),"inventory_sha256":C.pin(C.encode(inventory))["sha256"],
++             "qualification_overlays":overlays}
++--- original-r0/read_preparation.py
+++++ link-repair-r1/read_preparation.py
++@@ -23,6 +23,9 @@
++     initial=read("SOURCE_FINAL_INVENTORY.json")
++     base=read("SOURCE_BASE_INVENTORY.json")
++     final=read("preparation/FINAL_SOURCE_INVENTORY.json")
+++    base_links=Q.source_link_rows(base)
+++    C.need(Q.source_link_rows(initial)==Q.source_link_rows(final)==base_links,
+++           "same complete original source symlink before overlay and after preparation")
++     mutable=read("preparation/MUTABLE_BEFORE.json",128*C.MiB)
++     harness_before=read("HARNESS_OVERLAYS.json")
++     harness_after=read("preparation/FINAL_HARNESS_PINS.json")
++@@ -111,6 +114,8 @@
++         C.need(revision["label"]==label and revision["base_revision"]==initial["revision"],
++                "original preparation stage revision")
++         rows=revision["files"];by_name={r["path"]:r for r in rows}
+++        C.need(Q.source_link_rows({"revision":revision["base_revision"],"files":rows})==base_links,
+++               "every intermediate source revision retains the original link object")
++         C.need(len(rows)==len(by_name) and set(by_name)==set(all_before) and
++                revision["bytes"]==sum(r["bytes"] for r in rows),"complete intermediate inventory")
++         observed_changes={n for n in by_name if any(by_name[n][k]!=all_before[n][k]
++--- original-r0/verify_download.py
+++++ link-repair-r1/verify_download.py
++@@ -63,6 +63,13 @@
++             ("PREPARED_INPUTS_BEFORE.json","PREPARED_INPUTS_AFTER.json")):
++         C.need(j(left)==j(right),"complete unchanged "+left)
++     initial=j("SOURCE_FINAL_INVENTORY.json");final=j("preparation/FINAL_SOURCE_INVENTORY.json")
+++    base_links=Q.source_link_rows(j("SOURCE_BASE_INVENTORY.json"))
+++    C.need(Q.source_link_rows(initial)==Q.source_link_rows(final)==base_links,
+++           "saved source link literal and identity retained from original checkout")
+++    for label in ("after_fix","after_fmt","after_locks"):
+++        revision=j("preparation/"+label+".inventory.json")
+++        C.need(Q.source_link_rows({"revision":revision["base_revision"],"files":revision["files"]})==base_links,
+++               "every saved intermediate source link identity")
++     C.need(j("SOURCE_BEFORE.json")["inventory_sha256"]==C.pin(C.encode(initial))["sha256"] and
++            j("SOURCE_AFTER.json")["inventory_sha256"]==C.pin(C.encode(final))["sha256"],
++            "original before and formatted final source guards")
+--- original_r0/checks/G_SOURCE_IDENTITY_AND_AST_R1.json
++++ preparation_r1/checks/G_SOURCE_IDENTITY_AND_AST_R1.json
+@@ -0,0 +1,142 @@
++{
++  "files": [
++    {
++      "bytes": 8657,
++      "changed": false,
++      "git_blob": "d4660f6137bae2b55fc07ec9c0cce758f98988c5",
++      "original_bytes": 8657,
++      "original_sha256": "97eb5875e1907e355e16704f70b07aa7e0a67c623c452af13803b4e7e8425a46",
++      "path": "custody.py",
++      "sha256": "97eb5875e1907e355e16704f70b07aa7e0a67c623c452af13803b4e7e8425a46"
++    },
++    {
++      "bytes": 8453,
++      "changed": true,
++      "git_blob": "d96d42cf6afdda97fd9038a121fdce482f7a0dd5",
++      "original_bytes": 8855,
++      "original_sha256": "9399c642e73b741c3ca769e645c656bb9474328bdccbd93eb6f89029098672a1",
++      "path": "preparation_common.py",
++      "sha256": "b4853b4629f5379c38dea8089feaeb7345cffbb21ada9fc6d97d60a7e90101f1"
++    },
++    {
++      "bytes": 21399,
++      "changed": true,
++      "git_blob": "9fb96e30b833b070c8444dd145260fdedbe9f7a8",
++      "original_bytes": 15373,
++      "original_sha256": "1250d2e37aae3ce55efb27df3344cacaab3a1649e551d87c164b88ebe74889d8",
++      "path": "qualification_common.py",
++      "sha256": "c0e71ef8344a74ef1423f5d83466e1ecadc551902f9610ec4c60d72ba9afb430"
++    },
++    {
++      "bytes": 13413,
++      "changed": true,
++      "git_blob": "348f4381d888fe862f62a6d6b87f84002a111724",
++      "original_bytes": 13019,
++      "original_sha256": "8a6a82109a29ce326fae3f4e8236e9615edf265edad55e1ff578c47af1a3a537",
++      "path": "read_preparation.py",
++      "sha256": "8ad668ea5c1c7bd3bd2b99bc443bfffa1b464c37986dc1e531b8eb199ce212c2"
++    },
++    {
++      "bytes": 16169,
++      "changed": true,
++      "git_blob": "b0f7fd1bf0ed2fb9cdf96a0affd5a4a7e89cc1f5",
++      "original_bytes": 15644,
++      "original_sha256": "315c1fd0d2e6df3704f0452137b4dff6d5b61659e9cf78c2b39d236282b25a5e",
++      "path": "verify_download.py",
++      "sha256": "d67f030e97821ae1e316cf13ad20389998f63b21026a53cc53523b784ee03ce6"
++    }
++  ],
++  "functions": [
++    {
++      "AST_changed": [],
++      "AST_unchanged": [
++        "check_namespace",
++        "control_stream_bound",
++        "encode",
++        "fsync_dir",
++        "namespace",
++        "need",
++        "pidfd_ready",
++        "pin",
++        "read",
++        "read_kernel",
++        "relative",
++        "run_control",
++        "save",
++        "signature",
++        "strict",
++        "write_new"
++      ],
++      "file": "custody.py",
++      "new": [],
++      "removed": []
++    },
++    {
++      "AST_changed": [
++        "capture_revision",
++        "source_names"
++      ],
++      "AST_unchanged": [
++        "actual_inventory",
++        "formal_binding",
++        "mutable_start",
++        "proposed_inputs"
++      ],
++      "file": "preparation_common.py",
++      "new": [],
++      "removed": []
++    },
++    {
++      "AST_changed": [
++        "recheck_inventory",
++        "tracked_inventory"
++      ],
++      "AST_unchanged": [
++        "actions",
++        "control",
++        "load_capsule",
++        "product_inventory",
++        "seal_tree",
++        "stream_pin",
++        "tool_inventory",
++        "tree_size",
++        "unique_source_rows",
++        "verified_native_custody",
++        "verify_tools"
++      ],
++      "file": "qualification_common.py",
++      "new": [
++        "source_link_rows",
++        "source_member_pin",
++        "source_namespace",
++        "source_object_identity",
++        "source_symlink_pin"
++      ],
++      "removed": []
++    },
++    {
++      "AST_changed": [
++        "main"
++      ],
++      "AST_unchanged": [],
++      "file": "read_preparation.py",
++      "new": [],
++      "removed": []
++    },
++    {
++      "AST_changed": [
++        "verify_preparation_archive"
++      ],
++      "AST_unchanged": [
++        "load_zip",
++        "main"
++      ],
++      "file": "verify_download.py",
++      "new": [],
++      "removed": []
++    }
++  ],
++  "official_compile_Rust_B3_native_or_model_calls": 0,
++  "schema": "hepta.act-preparation.source-link.repair-static.r1",
++  "scope": "AST-only; no control helper imported or called"
++}
+--- original_r0/checks/G_VERIFY_SOURCE_LINK_R2.py
++++ preparation_r1/checks/G_VERIFY_SOURCE_LINK_R2.py
+@@ -0,0 +1,418 @@
++"""One bounded ordinary-filesystem regression; no Git/compiler/native dispatch."""
++import ast
++import copy
++import hashlib
++import json
++import os
++from pathlib import Path
++import resource
++import signal
++import stat
++import sys
++import time
++import traceback
++import zipfile
++
++EXPECTED_NAMES=(
++    "original_saved_tree_modes", "original_link_literal_git_object",
++    "held_link_reads_literal_not_target", "complete_fixture_inventory_and_recheck",
++    "snapshot_after_fix_label_only", "snapshot_after_fmt_label_only", "snapshot_after_locks_label_only",
++    "both_saved_reader_link_guards", "compiler_fixture_without_link",
++    "reject_wrong_inventory_revision", "reject_unknown_link_name", "reject_absolute_link_literal",
++    "reject_parent_link_literal", "reject_changed_same_length_literal", "reject_extra_literal_byte",
++    "reject_link_as_regular_file", "reject_missing_link", "reject_same_literal_new_inode",
++    "reject_replacement_during_held_read", "reject_symlink_ancestor", "reject_symlink_source_root",
++    "reject_ancestor_replacement_during_read", "reject_unknown_directory_link",
++    "reject_untracked_regular_file", "reject_changed_regular_target", "reject_execution_mode_change",
++    "reject_gitlink_tree_mode", "reject_nonblob_tree_kind", "reject_duplicate_tracked_row",
++    "reject_missing_required_link_row", "reject_link_in_compiler_inventory",
++    "reject_saved_literal_change", "reject_saved_identity_bool", "reject_final_link_identity_change",
++    "reject_intermediate_link_identity_change", "reject_fifo_source_member",
++    "ordinary_product_guard_still_rejects_link", "ordinary_tree_budget_still_rejects_link",
++    "unchanged_regular_custody_function_bytes", "ordinary_file_pin_stays_exact",
++)
++CHECKS=0
++
++def need(value,message):
++    global CHECKS
++    CHECKS+=1
++    if not value:raise AssertionError(message)
++
++def pin(raw):
++    return {"bytes":len(raw),"sha256":hashlib.sha256(raw).hexdigest()}
++
++def read_exact(path,limit):
++    st=path.lstat();need(stat.S_ISREG(st.st_mode) and st.st_size<=limit,"bounded frozen ordinary input")
++    fd=os.open(path,os.O_RDONLY|os.O_NOFOLLOW|os.O_CLOEXEC)
++    def key(s):return (s.st_dev,s.st_ino,s.st_mode,s.st_size,s.st_mtime_ns,s.st_ctime_ns)
++    with os.fdopen(fd,"rb") as f:
++        need(key(os.fstat(f.fileno()))==key(st),"original input fd")
++        raw=f.read(limit+1)
++        need(len(raw)==st.st_size and key(os.fstat(f.fileno()))==key(st),"stable full input EOF")
++    need(key(path.lstat())==key(st),"same input path after read")
++    return raw
++
++def save(path,value):
++    raw=(json.dumps(value,ensure_ascii=False,sort_keys=True,separators=(",",":"))+"\n").encode()
++    need(len(raw)<=16<<20,"bounded mechanical output")
++    path.parent.mkdir(parents=True,exist_ok=True)
++    fd=os.open(path,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW|os.O_CLOEXEC,0o600)
++    with os.fdopen(fd,"wb") as f:f.write(raw);f.flush();os.fsync(f.fileno())
++    return pin(raw)
++
++class OSProxy:
++    def __init__(self,**overrides):self.overrides=overrides
++    def __getattr__(self,name):return self.overrides.get(name,getattr(os,name))
++
++def main(root,protocol_sha):
++    start=time.monotonic()
++    resource.setrlimit(resource.RLIMIT_CPU,(10,12))
++    resource.setrlimit(resource.RLIMIT_AS,(512<<20,512<<20))
++    resource.setrlimit(resource.RLIMIT_FSIZE,(32<<20,32<<20))
++    resource.setrlimit(resource.RLIMIT_CORE,(0,0))
++    signal.signal(signal.SIGALRM,signal.SIG_DFL);signal.signal(signal.SIGXCPU,signal.SIG_DFL)
++    signal.pthread_sigmask(signal.SIG_UNBLOCK,{signal.SIGALRM,signal.SIGXCPU})
++    need(not ({signal.SIGALRM,signal.SIGXCPU}&signal.pthread_sigmask(signal.SIG_BLOCK,set())),"unblocked actual timers")
++    signal.alarm(20)
++    root=Path(root);need(root.is_absolute(),"explicit absolute mechanical root")
++    protocol_raw=read_exact(root/"MECHANICAL_PROTOCOL_R2.json",1<<20)
++    need(pin(protocol_raw)["sha256"]==protocol_sha,"frozen mechanical protocol")
++    protocol=json.loads(protocol_raw)
++    need(protocol["expected_case_names"]==list(EXPECTED_NAMES),"frozen exact forty-case sequence")
++    for name,wanted in protocol["input_files"].items():
++        need(pin(read_exact(root/name,16<<20))==wanted,"frozen input "+name)
++    need({p.name for p in (root/"source").iterdir()}==
++         {name.split("/",1)[1] for name in protocol["input_files"] if name.startswith("source/")},
++         "complete exact control-module namespace before import")
++    need(sys.version==protocol["runtime"]["python_version"] and
++         os.uname().sysname==protocol["runtime"]["system"] and
++         os.uname().machine==protocol["runtime"]["machine"],"actual frozen ordinary-filesystem runtime")
++    need(str(Path(sys.executable).resolve())==protocol["runtime"]["python_path"] and
++         pin(read_exact(Path(protocol["runtime"]["python_path"]),16<<20))==protocol["runtime"]["python_pin"],
++         "original interpreter bytes")
++    attempt=root/"attempt_r2";attempt.mkdir(exist_ok=False)
++    save(attempt/"INTENT.json",{"protocol":pin(protocol_raw),"pid":os.getpid(),
++         "mode":"ordinary-filesystem-and-saved-bytes-only","expected_cases":40,
++         "Git_processes":0,"B3_Rust_native_model_calls":0,"retry":0})
++    sys.path.insert(0,str(root/"source"))
++    import custody as C
++    import qualification_common as Q
++    import preparation_common as P
++    core=read_exact(root/"evidence/ORIGINAL_CORE.bin",1<<20)
++    need(pin(core)==Q.CORE,"original Core bytes used as inert fixture only")
++    LINK="codex-rs/vendor/bubblewrap/LICENSE"
++    target=Path(LINK).with_name("COPYING").as_posix()
++    literal=b"COPYING"
++    rows=[];fixture_counter=0;control_stubs=[]
++
++    def object_identity(st):
++        return {k:getattr(st,"st_"+k) for k in
++                ("dev","ino","mode","nlink","uid","gid","size","mtime_ns","ctime_ns")}
++
++    def reference_row(source,name):
++        path=source/name;st=path.lstat()
++        if stat.S_ISLNK(st.st_mode):
++            raw=os.readlink(os.fsencode(path))
++            extra={"mode":"120000","literal_hex":raw.hex(),"symlink_identity":object_identity(st)}
++        else:
++            need(stat.S_ISREG(st.st_mode),"ordinary reference fixture member")
++            raw=path.read_bytes();extra={"mode":"100755" if st.st_mode&0o111 else "100644"}
++        return {"path":name,**extra,**pin(raw),
++                "git_blob":hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()}
++
++    def fixture(compiler=False):
++        nonlocal fixture_counter
++        fixture_counter+=1
++        directory=attempt/"fixtures"/("case_%02d"%fixture_counter);source=directory/"source"
++        source.mkdir(parents=True,exist_ok=False)
++        files={"app.txt":b"fixture application text; never executed\n",
++               "hia/fee_aware_act.hepta":core}
++        if not compiler:files[target]=b"independent ordinary license fixture\n"
++        for name,raw in files.items():
++            p=source/name;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(raw)
++        os.chmod(source/"app.txt",0o755)
++        if not compiler:(source/LINK).symlink_to(literal.decode())
++        names=sorted(set(files)|({LINK} if not compiler else set()))
++        member_rows=[reference_row(source,n) for n in names]
++        inv={"revision":Q.OFFICIAL if compiler else Q.SOURCE_REVISION,
++             "files":member_rows,"bytes":sum(x["bytes"] for x in member_rows)}
++        return source,inv,directory
++
++    def stub_inventory(source,inventory,listing=None,compiler=False):
++        if listing is None:
++            listing=b"".join((r["mode"]+" blob "+r["git_blob"]+"\t"+r["path"]).encode()+b"\0"
++                             for r in inventory["files"])
++        original=Q.control;calls=[]
++        def stub(argv,directory,label,seconds=30,cap=4*C.MiB,env=None):
++            words=[str(v) for v in argv];calls.append({"words":words[3:],"cap":cap})
++            need(words[:3]==["MECHANICAL_GIT_STUB_NOT_EXECUTED","-C",str(source)],"explicit inert Git stub")
++            if words[3:]==["rev-parse","HEAD"]:return (inventory["revision"]+"\n").encode(),b""
++            if words[3:]==["ls-tree","-r","-z",inventory["revision"]]:
++                need(cap==16*C.MiB,"original source-list cap unchanged");return listing,b""
++            if words[3:]==["status","--porcelain","--untracked-files=all"]:return b"",b""
++            raise AssertionError("unexpected control call")
++        Q.control=stub
++        try:return Q.tracked_inventory(source,inventory["revision"],source.parent,
++                    "compiler_base" if compiler else "source_base","MECHANICAL_GIT_STUB_NOT_EXECUTED",{})
++        finally:Q.control=original;control_stubs.append(calls)
++
++    def saved_records(inv):
++        return {"SOURCE_BASE_INVENTORY.json":copy.deepcopy(inv),"SOURCE_FINAL_INVENTORY.json":copy.deepcopy(inv),
++                "preparation/FINAL_SOURCE_INVENTORY.json":copy.deepcopy(inv),
++                **{"preparation/"+label+".inventory.json":{"base_revision":inv["revision"],
++                   "files":copy.deepcopy(inv["files"])} for label in ("after_fix","after_fmt","after_locks")}}
++
++    def run_saved_guards(records):
++        # Execute only the exact newly added saved-link AST statements. The
++        # complete readers, compiler, native paths and their main() never run.
++        source=(root/"source/read_preparation.py").read_text();tree=ast.parse(source)
++        function=next(n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name=="main")
++        assignment=[n for n in ast.walk(function) if isinstance(n,ast.Assign) and
++                    any(isinstance(t,ast.Name) and t.id=="base_links" for t in n.targets)]
++        messages={"same complete original source symlink before overlay and after preparation",
++                  "every intermediate source revision retains the original link object"}
++        calls={n.value.args[-1].value:n for n in ast.walk(function) if isinstance(n,ast.Expr)
++               and isinstance(n.value,ast.Call) and n.value.args and isinstance(n.value.args[-1],ast.Constant)
++               and n.value.args[-1].value in messages}
++        need(len(assignment)==1 and set(calls)==messages,"exact in-job saved-link guard AST")
++        env={"Q":Q,"C":C,"base":records["SOURCE_BASE_INVENTORY.json"],
++             "initial":records["SOURCE_FINAL_INVENTORY.json"],"final":records["preparation/FINAL_SOURCE_INVENTORY.json"]}
++        exec(compile(ast.Module(body=assignment+[calls["same complete original source symlink before overlay and after preparation"]],type_ignores=[]),"<frozen-read-preparation-link-guards>","exec"),env)
++        node=calls["every intermediate source revision retains the original link object"]
++        for label in ("after_fix","after_fmt","after_locks"):
++            env["revision"]=records["preparation/"+label+".inventory.json"]
++            env["rows"]=env["revision"]["files"]
++            exec(compile(ast.Module(body=[node],type_ignores=[]),"<frozen-read-preparation-intermediate-link-guard>","exec"),env)
++        tree=ast.parse((root/"source/verify_download.py").read_text())
++        function=next(n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name=="verify_preparation_archive")
++        assignment=[n for n in function.body if isinstance(n,ast.Assign) and
++                    any(isinstance(t,ast.Name) and t.id=="base_links" for t in n.targets)]
++        call=[n for n in function.body if isinstance(n,ast.Expr) and isinstance(n.value,ast.Call)
++              and n.value.args and isinstance(n.value.args[-1],ast.Constant) and
++              n.value.args[-1].value=="saved source link literal and identity retained from original checkout"]
++        loop=[n for n in function.body if isinstance(n,ast.For) and isinstance(n.target,ast.Name)
++              and n.target.id=="label"]
++        need(len(assignment)==len(call)==len(loop)==1,"exact external saved-link guard AST")
++        env={"Q":Q,"C":C,"j":lambda n:records[n],"initial":records["SOURCE_FINAL_INVENTORY.json"],
++             "final":records["preparation/FINAL_SOURCE_INVENTORY.json"]}
++        exec(compile(ast.Module(body=assignment+call+loop,type_ignores=[]),"<frozen-external-saved-link-guards>","exec"),env)
++        return {"in_job_and_external_guards":True,"full_readers_run":False}
++
++    def run_case(name,fn,exception=None,message=None):
++        need(name==EXPECTED_NAMES[len(rows)],"exact case ordinal")
++        fds_before=set(os.listdir("/proc/self/fd"));began=time.monotonic()
++        result={"ordinal":len(rows),"name":name,"expected":"reject" if exception else "accept"}
++        try:
++            value=fn()
++            need(exception is None,"expected rejection did not occur: "+name)
++            result["observed"]="accept";result["value"]=value
++        except BaseException as error:
++            if exception is None or not isinstance(error,exception):raise
++            need(message is None or message in str(error),"specific rejection reason: "+name)
++            result.update(observed="reject",error_type=type(error).__name__,
++                          error=str(error).replace(str(root),"<mechanical-root>"))
++        need(set(os.listdir("/proc/self/fd"))==fds_before,"all original mechanical descriptors closed")
++        result.update(passed=True,elapsed_seconds=time.monotonic()-began)
++        rows.append(result);save(attempt/"cases"/("%02d.json"%result["ordinal"]),result)
++
++    def original_tree():
++        raw=read_exact(root/"evidence/ORIGINAL_SOURCE_BASE_TREE.bin",16<<20)
++        modes={};names=set();links=[]
++        for part in raw.split(b"\0"):
++            if not part:continue
++            meta,name=part.split(b"\t",1);mode,kind,blob=meta.decode().split();name=name.decode()
++            need(name not in names,"unique original saved path");names.add(name)
++            modes[mode]=modes.get(mode,0)+1
++            need(kind=="blob" and len(blob)==40,"actual original saved blob entry")
++            if mode not in ("100644","100755"):links.append({"path":name,"mode":mode,"git_blob":blob})
++        need(modes=={"100644":58102,"100755":104,"120000":1} and len(names)==58207,"original full tree mode count")
++        need(links==[{"path":LINK,"mode":"120000","git_blob":Q.SOURCE_SYMLINKS[LINK]["git_blob"]}],"only original Git symlink")
++        return {"entries":len(names),"modes":modes,"gitlinks":0}
++
++    def original_literal():
++        raw=read_exact(root/"evidence/ORIGINAL_LINK_LITERAL.bin",4096)
++        need(raw==literal and {**pin(raw),"git_blob":hashlib.sha1(b"blob 7\0"+raw).hexdigest(),
++              "literal_hex":raw.hex()}==Q.SOURCE_SYMLINKS[LINK],"independent original literal hash")
++        return {"literal_hex":raw.hex(),"bytes":len(raw)}
++
++    def held_literal():
++        source,inv,_=fixture();opened=[];original=Q.os
++        def traced_open(path,flags,*a,**kw):
++            opened.append({"path":os.fsdecode(path),"flags":flags});return os.open(path,flags,*a,**kw)
++        Q.os=OSProxy(open=traced_open)
++        try:actual=Q.source_symlink_pin(source,LINK)
++        finally:Q.os=original
++        expected=next(x for x in inv["files"] if x["path"]==LINK)
++        need({"path":LINK,**actual}==expected,"held read exact independent lstat/literal reference")
++        need(all(x["flags"]&os.O_NOFOLLOW and x["flags"]&os.O_PATH for x in opened),"every open is O_PATH NOFOLLOW")
++        need(all(x["path"]!="COPYING" for x in opened),"target never opened")
++        return {"literal_hex":actual["literal_hex"],"all_opens_nofollow":True,"target_opened":False,
++                "original_link_identity":actual["symlink_identity"]}
++
++    def full_fixture():
++        source,inv,_=fixture();actual=stub_inventory(source,inv)
++        need(actual==inv,"new complete fixture inventory equals independent reference")
++        review=Q.recheck_inventory(source,actual)
++        need(P.source_names(source)=={x["path"] for x in inv["files"]},"preparation source namespace")
++        return review
++
++    def snapshot(label):
++        source,inv,directory=fixture();revision=P.capture_revision(source,inv,{},
++          {"allowed_paths":[],"files":{}},directory/"observations",label,start+19)
++        need(revision["files"]==inv["files"] and revision["changes"]==[],"complete snapshot preserves original link")
++        return {"label_only_no_formatter":label,"source_files":len(inv["files"]),"changes":0}
++
++    def compiler_ok():
++        source,inv,_=fixture(True);actual=stub_inventory(source,inv,compiler=True)
++        need(actual==inv,"ordinary compiler fixture unchanged");return Q.recheck_inventory(source,inv)
++
++    def link_mutation(kind):
++        source,inv,_=fixture();path=source/LINK
++        if kind=="unknown":
++            (source/"extra-link").symlink_to("COPYING");return Q.source_member_pin(source,"extra-link")
++        if kind in ("absolute","parent","case","extra"):
++            path.unlink();path.symlink_to({"absolute":"/COPYING","parent":"../COPYING","case":"copying","extra":"COPYING\n"}[kind])
++            return Q.source_symlink_pin(source,LINK)
++        if kind=="regular":path.unlink();path.write_bytes(literal)
++        elif kind=="missing":path.unlink()
++        elif kind=="new_inode":
++            fd=os.open(path,os.O_PATH|os.O_NOFOLLOW)
++            try:path.unlink();path.symlink_to("COPYING");return Q.recheck_inventory(source,inv)
++            finally:os.close(fd)
++        elif kind=="fifo":path.unlink();os.mkfifo(path)
++        return Q.recheck_inventory(source,inv)
++
++    def during_read(ancestor=False):
++        source,inv,_=fixture();path=source/LINK;old=Q.os;called=[]
++        def replace(path_arg,*a,**kw):
++            raw=os.readlink(path_arg,*a,**kw);called.append(True)
++            if ancestor:
++                parent=path.parent;parent.rename(parent.with_name("old-held-bubblewrap"))
++                parent.mkdir();path.symlink_to("COPYING")
++            else:path.unlink();path.symlink_to("COPYING")
++            return raw
++        Q.os=OSProxy(readlink=replace)
++        try:return Q.source_symlink_pin(source,LINK)
++        finally:Q.os=old;need(len(called)==1,"single controlled real mutation during held read")
++
++    def ancestor_link(root_alias=False):
++        source,inv,directory=fixture()
++        if root_alias:
++            alias=directory/"root-link";alias.symlink_to(source,target_is_directory=True)
++            return Q.source_symlink_pin(alias,LINK)
++        parent=(source/LINK).parent;held=parent.with_name("retained-original")
++        parent.rename(held);parent.symlink_to(held.name,target_is_directory=True)
++        return Q.source_symlink_pin(source,LINK)
++
++    def namespace_change(kind):
++        source,inv,_=fixture()
++        if kind=="dirlink":(source/"directory-link").symlink_to("hia",target_is_directory=True)
++        elif kind=="extra":(source/"untracked.txt").write_bytes(b"extra\n")
++        elif kind=="target":(source/target).write_bytes(b"changed independent target\n")
++        elif kind=="mode":os.chmod(source/"app.txt",0o644)
++        return Q.recheck_inventory(source,inv)
++
++    def bad_listing(kind):
++        source,inv,_=fixture();data=b"".join((r["mode"]+" blob "+r["git_blob"]+"\t"+r["path"]).encode()+b"\0" for r in inv["files"])
++        if kind=="gitlink":data=b"160000 commit "+b"0"*40+b"\tsubmodule\0"
++        elif kind=="tree":data=b"040000 tree "+b"0"*40+b"\tdirectory\0"
++        elif kind=="duplicate":data+=data.split(b"\0")[0]+b"\0"
++        return stub_inventory(source,inv,data)
++
++    def bad_saved(kind):
++        _,inv,_=fixture();records=saved_records(inv)
++        if kind=="revision":inv["revision"]="0"*40;return Q.source_link_rows(inv)
++        if kind=="missing":inv["files"]=[r for r in inv["files"] if r["path"]!=LINK];return Q.source_link_rows(inv)
++        if kind=="compiler":inv["revision"]=Q.OFFICIAL;return Q.source_link_rows(inv)
++        row=next(r for r in inv["files"] if r["path"]==LINK)
++        if kind=="literal":row["literal_hex"]="00";return Q.source_link_rows(inv)
++        if kind=="bool":row["symlink_identity"]["ino"]=True;return Q.source_link_rows(inv)
++        name="preparation/FINAL_SOURCE_INVENTORY.json" if kind=="final" else "preparation/after_fmt.inventory.json"
++        changed=next(r for r in records[name]["files"] if r["path"]==LINK)
++        changed["symlink_identity"]["ino"]+=1
++        return run_saved_guards(records)
++
++    def unchanged_functions():
++        counts={}
++        for file,names in (("qualification_common.py",("stream_pin","tree_size","seal_tree","product_inventory","verified_native_custody")),
++                           ("custody.py",("read","namespace","run_control","signature"))):
++            def functions(path):
++                raw=path.read_text();lines=raw.splitlines(True)
++                return {n.name:"".join(lines[n.lineno-1:n.end_lineno]) for n in ast.parse(raw).body if isinstance(n,ast.FunctionDef)}
++            old=functions(root/"base"/file);new=functions(root/"source"/file)
++            need(all(old[n]==new[n] for n in names),"unchanged complete ordinary custody function bytes")
++            counts[file]=len(names)
++        return counts
++
++    try:
++        run_case(EXPECTED_NAMES[0],original_tree)
++        run_case(EXPECTED_NAMES[1],original_literal)
++        run_case(EXPECTED_NAMES[2],held_literal)
++        run_case(EXPECTED_NAMES[3],full_fixture)
++        for ordinal,label in ((4,"after_fix"),(5,"after_fmt"),(6,"after_locks")):
++            run_case(EXPECTED_NAMES[ordinal],lambda label=label:snapshot(label))
++        run_case(EXPECTED_NAMES[7],lambda:run_saved_guards(saved_records(fixture()[1])))
++        run_case(EXPECTED_NAMES[8],compiler_ok)
++        run_case(EXPECTED_NAMES[9],lambda:bad_saved("revision"),ValueError,"fixed source/compiler")
++        run_case(EXPECTED_NAMES[10],lambda:link_mutation("unknown"),ValueError,"explicit original")
++        for ordinal,kind in ((11,"absolute"),(12,"parent"),(13,"case"),(14,"extra")):
++            run_case(EXPECTED_NAMES[ordinal],lambda kind=kind:link_mutation(kind),ValueError,"exact original Git symlink literal")
++        run_case(EXPECTED_NAMES[15],lambda:link_mutation("regular"),ValueError,"tracked source mode")
++        run_case(EXPECTED_NAMES[16],lambda:link_mutation("missing"),FileNotFoundError)
++        run_case(EXPECTED_NAMES[17],lambda:link_mutation("new_inode"),ValueError,"tracked source mode")
++        run_case(EXPECTED_NAMES[18],during_read,ValueError,"stable held and named symlink")
++        run_case(EXPECTED_NAMES[19],ancestor_link,ValueError,"ordinary source-link ancestor")
++        run_case(EXPECTED_NAMES[20],lambda:ancestor_link(True),ValueError,"ordinary source-link ancestor")
++        run_case(EXPECTED_NAMES[21],lambda:during_read(True),ValueError,"connected original source-link ancestors")
++        for ordinal,kind,message in ((22,"dirlink","ordinary source directory"),(23,"extra","complete unchanged source namespace"),
++                                    (24,"target","tracked source mode"),(25,"mode","tracked source mode")):
++            run_case(EXPECTED_NAMES[ordinal],lambda kind=kind:namespace_change(kind),ValueError,message)
++        run_case(EXPECTED_NAMES[26],lambda:bad_listing("gitlink"),ValueError,"complete tracked blobs")
++        run_case(EXPECTED_NAMES[27],lambda:bad_listing("tree"),ValueError,"complete tracked blobs")
++        run_case(EXPECTED_NAMES[28],lambda:bad_listing("duplicate"),ValueError,"unique full tracked inventory")
++        for ordinal,kind,message in ((29,"missing","exact one source symlink"),(30,"compiler","exact one source symlink"),
++                                    (31,"literal","complete saved source-link literal"),(32,"bool","complete original nofollow"),
++                                    (33,"final","same complete original source symlink"),(34,"intermediate","every intermediate source revision")):
++            run_case(EXPECTED_NAMES[ordinal],lambda kind=kind:bad_saved(kind),ValueError,message)
++        run_case(EXPECTED_NAMES[35],lambda:link_mutation("fifo"),ValueError,"ordinary tracked source")
++        run_case(EXPECTED_NAMES[36],lambda:Q.product_inventory(fixture()[0]),ValueError,"nonordinary file")
++        run_case(EXPECTED_NAMES[37],lambda:Q.tree_size(fixture()[0],16<<20),ValueError,"ordinary budget file")
++        run_case(EXPECTED_NAMES[38],unchanged_functions)
++        def ordinary_pin():
++            source,_,_=fixture(True);raw=(source/"app.txt").read_bytes()
++            got=Q.stream_pin(source/"app.txt",1<<20,True)
++            need(got=={**pin(raw),"git_blob":hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()},"ordinary original full bytes")
++            return got
++        run_case(EXPECTED_NAMES[39],ordinary_pin)
++        need([r["name"] for r in rows]==list(EXPECTED_NAMES) and len(rows)==40,"all frozen cases exactly once")
++        for name,wanted in protocol["input_files"].items():
++            need(pin(read_exact(root/name,16<<20))==wanted,"original input after mechanical work "+name)
++        result={"schema":"hepta.act-preparation.source-link.mechanical-result.r2","status":"passed",
++                "cases":rows,"passed_cases":len(rows),"explicit_checks":CHECKS,"fixture_count":fixture_counter,
++                "control_stubs":control_stubs,"actual_Git_processes":0,"actual_services_or_cgroups":0,
++                "B3_Rust_native_model_calls":0,"original_failed_run_repeated":False,
++                "scope":"saved original tree plus ordinary filesystem and explicit injected control stubs",
++                "reader_AST_scope":"only exact added link-guard statements, not complete saved readers",
++                "elapsed_seconds":time.monotonic()-start}
++        result_pin=save(attempt/"RESULT_R2.json",result)
++        need(time.monotonic()-start<19,"bounded final mechanical wall")
++        files={"RESULT_R2.json":result_pin}
++        for p in sorted((attempt/"cases").iterdir()):files[p.relative_to(attempt).as_posix()]=pin(read_exact(p,1<<20))
++        closed=save(attempt/"CLOSED_R2.json",{"schema":"hepta.act-source-link.mechanical-closure.r2",
++                    "files":files,"case_count":40,"protocol":pin(protocol_raw),"candidate_calls":0})
++        for directory in (attempt/"cases",attempt):
++            fd=os.open(directory,os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW)
++            try:os.fsync(fd)
++            finally:os.close(fd)
++        need(time.monotonic()-start<20,"post-fsync complete mechanical wall")
++        print(json.dumps({"status":"passed","cases":40,"result":result_pin,"closed":closed,
++                          "official_Rust_native_calls":0},sort_keys=True),flush=True)
++    except BaseException as error:
++        save(attempt/"FAILURE_R2.json",{"status":"failed","completed_cases":rows,"checks":CHECKS,
++             "error_type":type(error).__name__,"error":str(error),"traceback":traceback.format_exc(),
++             "elapsed_seconds":time.monotonic()-start,"official_Rust_native_calls":0})
++        raise
++
++if __name__=="__main__":
++    if len(sys.argv)!=3:raise ValueError("frozen root and protocol SHA required")
++    main(sys.argv[1],sys.argv[2])
+--- original_r0/controls/preparation_common.py
++++ preparation_r1/controls/preparation_common.py
+@@ -7,16 +7,7 @@
+ import qualification_common as Q
+ 
+ def source_names(source):
+-    names=set()
+-    for here,dirs,files in os.walk(source,followlinks=False):
+-        if Path(here)==source:dirs[:]=[d for d in dirs if d!=".git"]
+-        for name in dirs:
+-            C.need(stat.S_ISDIR((Path(here)/name).lstat().st_mode),"ordinary source directory")
+-        for name in files:
+-            p=Path(here)/name
+-            C.need(stat.S_ISREG(p.lstat().st_mode),"ordinary source member")
+-            names.add(p.relative_to(source).as_posix())
+-            C.need(len(names)<=75002,"complete source namespace count")
++    names,_=Q.source_namespace(source)
+     return names
+ 
+ def mutable_start(source,overlay,harnesses):
+@@ -51,10 +42,12 @@
+     for name in sorted(expected):
+         C.need(time.monotonic()<deadline,"bounded original source snapshot deadline")
+         path=source/name
+-        p=Q.stream_pin(path,256*C.MiB,True);total+=p["bytes"]
++        p=Q.source_member_pin(source,name);total+=p["bytes"]
+         C.need(total<=2*C.GiB,"same complete source byte ceiling")
+-        row={"path":name,"mode":"100755" if path.stat().st_mode&0o111 else "100644",**p}
++        row={"path":name,**p}
+         rows.append(row);before=expected[name]
++        if row["mode"]=="120000" or before["mode"]=="120000":
++            C.need(row==before,"immutable tracked symlink literal and original object")
+         if any(row[k]!=before[k] for k in ("mode","bytes","sha256","git_blob")):
+             raw=C.read(path,16*C.MiB);changed_bytes+=len(raw)
+             C.need(changed_bytes<=64*C.MiB,"complete changed-source custody cap")
+--- original_r0/controls/qualification_common.py
++++ preparation_r1/controls/qualification_common.py
+@@ -14,6 +14,112 @@
+ OFFICIAL="dc7c2d68440cc030426054e19665b6f20a85290a"
+ CORE={"bytes":79438,"sha256":"243e6b8e156c09d95667b3de11500d7ba73d576188a126145e80e0d069ceb174"}
+ BOOTSTRAP="515c38463d19e40c88f136b70386902d5dfc9b6cc7ca8ddd2f18bee7a702aa3a"
++SOURCE_REVISION="f9357e12607725ac29e957b7dc683a20b9009025"
++# The sole 120000 entry in the original complete f935 Git tree.  These are
++# the bytes of the link itself, never bytes read through its target.
++SOURCE_SYMLINKS={"codex-rs/vendor/bubblewrap/LICENSE":{
++    "literal_hex":"434f5059494e47","bytes":7,
++    "sha256":"400d38e5cfee181230373a8b02d38f50271a5bf62c62410382efddb8e8b19e22",
++    "git_blob":"d24842f3cdcf2e447f9a7a26fa387ad63f5c4b91"}}
++
++def source_object_identity(st):
++    return {k:getattr(st,"st_"+k) for k in
++            ("dev","ino","mode","nlink","uid","gid","size","mtime_ns","ctime_ns")}
++
++def source_symlink_pin(source,name):
++    """Linux O_PATH|O_NOFOLLOW reads only the held, explicitly allowed link."""
++    source=Path(source);relative=C.relative(name)
++    C.need(name in SOURCE_SYMLINKS,"explicit original tracked symlink")
++    C.need(source.is_absolute() and source.anchor=="/" and ".." not in source.parts,
++           "absolute original source root")
++    C.need(hasattr(os,"O_PATH"),"Linux held symlink descriptor support")
++    wanted=SOURCE_SYMLINKS[name]
++    flags=os.O_PATH|os.O_DIRECTORY|os.O_NOFOLLOW|os.O_CLOEXEC
++    descriptors=[];chain=[]
++    try:
++        current=os.open("/",flags);descriptors.append(current)
++        for part in source.parts[1:]+relative.parts[:-1]:
++            before=os.stat(part,dir_fd=current,follow_symlinks=False)
++            C.need(stat.S_ISDIR(before.st_mode),"ordinary source-link ancestor")
++            child=os.open(part,flags,dir_fd=current);descriptors.append(child)
++            key=(before.st_dev,before.st_ino,before.st_mode)
++            held=os.fstat(child)
++            C.need((held.st_dev,held.st_ino,held.st_mode)==key,"held original source-link ancestor")
++            chain.append((current,part,child,key));current=child
++        leaf=relative.name
++        before=os.stat(leaf,dir_fd=current,follow_symlinks=False)
++        C.need(stat.S_ISLNK(before.st_mode) and 0<before.st_size<=4096,
++               "bounded original symlink object")
++        identity=source_object_identity(before)
++        fd=os.open(leaf,os.O_PATH|os.O_NOFOLLOW|os.O_CLOEXEC,dir_fd=current)
++        descriptors.append(fd)
++        C.need(source_object_identity(os.fstat(fd))==identity,"opened original symlink object")
++        raw=os.readlink(b"",dir_fd=fd)
++        C.need(type(raw) is bytes and len(raw)==before.st_size,"exact held link literal length")
++        pin={"bytes":len(raw),"sha256":hashlib.sha256(raw).hexdigest(),
++             "git_blob":hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest(),
++             "literal_hex":raw.hex()}
++        C.need(pin==wanted,"exact original Git symlink literal")
++        C.need(source_object_identity(os.fstat(fd))==identity and
++               source_object_identity(os.stat(leaf,dir_fd=current,follow_symlinks=False))==identity,
++               "stable held and named symlink after read")
++        for parent,part,child,key in chain:
++            held=os.fstat(child);named=os.stat(part,dir_fd=parent,follow_symlinks=False)
++            C.need((held.st_dev,held.st_ino,held.st_mode)==key==
++                   (named.st_dev,named.st_ino,named.st_mode),"connected original source-link ancestors")
++        return {"mode":"120000",**pin,"symlink_identity":identity}
++    finally:
++        for fd in reversed(descriptors):os.close(fd)
++
++def source_member_pin(source,name):
++    """Ordinary source bytes keep their old guard; one link has its own guard."""
++    source=Path(source);path=source/C.relative(name);before=path.lstat()
++    if stat.S_ISLNK(before.st_mode):return source_symlink_pin(source,name)
++    C.need(stat.S_ISREG(before.st_mode),"ordinary tracked source or explicit original link")
++    pin=stream_pin(path,256*C.MiB,True)
++    C.need(source_object_identity(path.lstat())==source_object_identity(before),
++           "stable ordinary source object and mode")
++    return {"mode":"100755" if before.st_mode&0o111 else "100644",**pin}
++
++def source_namespace(source):
++    source=Path(source);C.need(stat.S_ISDIR(source.lstat().st_mode),"ordinary source root")
++    observed=set();links={}
++    for here,dirs,files in os.walk(source,followlinks=False):
++        if Path(here)==source:dirs[:]=[d for d in dirs if d!=".git"]
++        for name in dirs:C.need(stat.S_ISDIR((Path(here)/name).lstat().st_mode),"ordinary source directory")
++        for name in files:
++            p=Path(here)/name;relative=p.relative_to(source).as_posix();st=p.lstat()
++            if stat.S_ISLNK(st.st_mode):
++                links[relative]={"path":relative,**source_symlink_pin(source,relative)}
++            else:C.need(stat.S_ISREG(st.st_mode),"ordinary source member")
++            observed.add(relative);C.need(len(observed)<=75002,"complete source namespace count")
++    return observed,links
++
++def source_link_rows(inventory):
++    """Validate saved link literals without following or reopening any source."""
++    revision=inventory["revision"]
++    C.need(revision in (SOURCE_REVISION,OFFICIAL),"fixed source/compiler inventory revision")
++    rows=inventory["files"];C.need(len(rows)==len({r["path"] for r in rows}),"unique source inventory rows")
++    links={}
++    for row in rows:
++        name=row["path"];C.relative(name)
++        C.need(row["mode"] in ("100644","100755","120000"),"tracked Git blob mode; no gitlink")
++        if row["mode"]!="120000":continue
++        C.need(name in SOURCE_SYMLINKS and set(row)==
++               {"path","mode","bytes","sha256","git_blob","literal_hex","symlink_identity"},
++               "exact saved original source-link schema")
++        C.need({k:row[k] for k in SOURCE_SYMLINKS[name]}==SOURCE_SYMLINKS[name],
++               "complete saved source-link literal")
++        identity=row["symlink_identity"]
++        C.need(type(identity) is dict and set(identity)==
++               {"dev","ino","mode","nlink","uid","gid","size","mtime_ns","ctime_ns"} and
++               all(type(v) is int for v in identity.values()) and
++               stat.S_ISLNK(identity["mode"]) and identity["size"]==row["bytes"] and
++               identity["nlink"]>0,"complete original nofollow link identity")
++        links[name]=row
++    wanted=set(SOURCE_SYMLINKS) if revision==SOURCE_REVISION else set()
++    C.need(set(links)==wanted,"exact one source symlink and no compiler symlink")
++    return links
+ 
+ def stream_pin(path,cap,git_blob=False,fsync=False):
+     path=Path(path); before=path.lstat()
+@@ -74,7 +180,7 @@
+     C.need(protocol.get("operation_mode") in ("qualification","preparation-only") and
+            binding.get("operation_mode")==protocol["operation_mode"],"exact separately reviewed operation")
+     prefixes={"qualification":"hepta-fee-act-production-r1",
+-              "preparation-only":"hepta-fee-act-production-preparation-r0"}
++              "preparation-only":"hepta-fee-act-production-preparation-r1"}
+     C.need(binding.get("work_prefix")==prefixes[protocol["operation_mode"]],"explicit independent work identity")
+     C.need(binding.get("artifact_prefix")==binding["work_prefix"].removeprefix("hepta-"),
+            "same artifact operation identity")
+@@ -115,40 +221,36 @@
+     C.need(label in ("source_base","compiler_base"),"only two frozen full-tree inventories")
+     listing,_=control([git,"-C",source,"ls-tree","-r","-z",revision],root,label+"_tree",
+                       cap=16*C.MiB,env=env)
++    C.need(revision==(SOURCE_REVISION if label=="source_base" else OFFICIAL),"fixed inventory source policy")
+     rows=[]; total=0
+     for part in listing.split(b"\0"):
+         if not part:continue
+         meta,name=part.split(b"\t",1);mode,kind,blob=meta.decode().split();name=name.decode()
+-        C.need(mode in ("100644","100755") and kind=="blob","ordinary complete tracked source")
+-        path=source/C.relative(name);p=stream_pin(path,256*C.MiB,True)
+-        C.need(p["git_blob"]==blob,"exact tracked Git blob "+name)
++        C.need(mode in ("100644","100755","120000") and kind=="blob","complete tracked blobs; no gitlink")
++        p=source_member_pin(source,name)
++        C.need(p["mode"]==mode and p["git_blob"]==blob,"exact tracked Git mode and blob "+name)
+         total+=p["bytes"];C.need(len(rows)<75000 and total<=2*C.GiB,"tracked source bound")
+-        rows.append({"path":name,"mode":mode,**p})
++        rows.append({"path":name,**p})
+     C.need(rows and len({r["path"] for r in rows})==len(rows),"unique full tracked inventory")
++    inventory={"revision":revision,"files":rows,"bytes":total};source_link_rows(inventory)
+     status,_=control([git,"-C",source,"status","--porcelain","--untracked-files=all"],root,
+         label+"_status",env=env)
+     C.need(status==b"","clean immutable checkout before control overlays")
+-    return {"revision":revision,"files":rows,"bytes":total}
++    return inventory
+ 
+ def recheck_inventory(source,inventory,overlays=None):
+-    source=Path(source); expected={r["path"] for r in inventory["files"]}
++    source=Path(source);expected_links=source_link_rows(inventory)
++    expected={r["path"] for r in inventory["files"]}
+     for r in inventory["files"]:
+-        C.need(("100755" if (source/r["path"]).lstat().st_mode&0o111 else "100644")==r["mode"],
+-               "tracked source execution mode before/after "+r["path"])
+-        C.need(stream_pin(source/r["path"],256*C.MiB,True)==
+-               {k:r[k] for k in ("bytes","sha256","git_blob")},"tracked source before/after "+r["path"])
++        C.need({"path":r["path"],**source_member_pin(source,r["path"])}==r,
++               "tracked source mode, full bytes and retained link identity before/after "+r["path"])
+     overlays=overlays or {}
+     for name,pin in overlays.items():
+         C.need(name not in expected and stream_pin(source/C.relative(name),C.MiB)==pin,
+                "declared qualification-only overlay")
+         expected.add(name)
+-    observed=set()
+-    for here,dirs,files in os.walk(source,followlinks=False):
+-        if Path(here)==source:dirs[:]=[d for d in dirs if d!=".git"]
+-        for name in dirs:C.need(stat.S_ISDIR((Path(here)/name).lstat().st_mode),"ordinary source directory")
+-        for name in files:
+-            p=Path(here)/name;C.need(stat.S_ISREG(p.lstat().st_mode),"ordinary source member")
+-            observed.add(p.relative_to(source).as_posix())
++    observed,observed_links=source_namespace(source)
++    C.need(observed_links==expected_links,"complete retained source-link objects")
+     C.need(observed==expected,"complete unchanged source namespace")
+     return {"files":len(expected),"inventory_sha256":C.pin(C.encode(inventory))["sha256"],
+             "qualification_overlays":overlays}
+--- original_r0/controls/read_preparation.py
++++ preparation_r1/controls/read_preparation.py
+@@ -23,6 +23,9 @@
+     initial=read("SOURCE_FINAL_INVENTORY.json")
+     base=read("SOURCE_BASE_INVENTORY.json")
+     final=read("preparation/FINAL_SOURCE_INVENTORY.json")
++    base_links=Q.source_link_rows(base)
++    C.need(Q.source_link_rows(initial)==Q.source_link_rows(final)==base_links,
++           "same complete original source symlink before overlay and after preparation")
+     mutable=read("preparation/MUTABLE_BEFORE.json",128*C.MiB)
+     harness_before=read("HARNESS_OVERLAYS.json")
+     harness_after=read("preparation/FINAL_HARNESS_PINS.json")
+@@ -111,6 +114,8 @@
+         C.need(revision["label"]==label and revision["base_revision"]==initial["revision"],
+                "original preparation stage revision")
+         rows=revision["files"];by_name={r["path"]:r for r in rows}
++        C.need(Q.source_link_rows({"revision":revision["base_revision"],"files":rows})==base_links,
++               "every intermediate source revision retains the original link object")
+         C.need(len(rows)==len(by_name) and set(by_name)==set(all_before) and
+                revision["bytes"]==sum(r["bytes"] for r in rows),"complete intermediate inventory")
+         observed_changes={n for n in by_name if any(by_name[n][k]!=all_before[n][k]
+--- original_r0/controls/verify_download.py
++++ preparation_r1/controls/verify_download.py
+@@ -63,6 +63,13 @@
+             ("PREPARED_INPUTS_BEFORE.json","PREPARED_INPUTS_AFTER.json")):
+         C.need(j(left)==j(right),"complete unchanged "+left)
+     initial=j("SOURCE_FINAL_INVENTORY.json");final=j("preparation/FINAL_SOURCE_INVENTORY.json")
++    base_links=Q.source_link_rows(j("SOURCE_BASE_INVENTORY.json"))
++    C.need(Q.source_link_rows(initial)==Q.source_link_rows(final)==base_links,
++           "saved source link literal and identity retained from original checkout")
++    for label in ("after_fix","after_fmt","after_locks"):
++        revision=j("preparation/"+label+".inventory.json")
++        C.need(Q.source_link_rows({"revision":revision["base_revision"],"files":revision["files"]})==base_links,
++               "every saved intermediate source link identity")
+     C.need(j("SOURCE_BEFORE.json")["inventory_sha256"]==C.pin(C.encode(initial))["sha256"] and
+            j("SOURCE_AFTER.json")["inventory_sha256"]==C.pin(C.encode(final))["sha256"],
+            "original before and formatted final source guards")
+--- original_r0/reference/PREPARATION_R0_REJECTION_SUMMARY.json
++++ preparation_r1/reference/PREPARATION_R0_REJECTION_SUMMARY.json
+@@ -0,0 +1,109 @@
++{
++  "actual_work": {
++    "ACT_application_calls": 0,
++    "B3_builds": 0,
++    "Bazel_lock_phases": 0,
++    "Rust_builds": 0,
++    "Rust_tests": 0,
++    "candidate_overlay_applications": 0,
++    "fix": 0,
++    "fmt": 0,
++    "forecast_application_calls": 0,
++    "formal_saved_reader_entered": false,
++    "formal_worker_entered": false,
++    "model_or_RNG_calls": 0,
++    "readonly_git_commands_completed": 6
++  },
++  "custody": {
++    "actual_failure_marker_files": [],
++    "complete_private_library_saved": true,
++    "first_exception_preserved_in_original_job_log": true,
++    "frozen_capsule_payloads_hashed": 64,
++    "inner": {
++      "bytes": 3701396,
++      "sha256": "0bfa8ccc21d8dac1f3884d0b8cae47ef558b3bf206fa478e1b28146c85c76a79"
++    },
++    "inner_members": 93,
++    "inner_payloads_hashed": 92,
++    "original_collector_accepted": false,
++    "original_collector_custody_error": null,
++    "outer": {
++      "bytes": 3708607,
++      "sha256": "0b9ab47a3a8415c73ca54a8a0dba4590744f2edfa7aa38969650891e8af87102"
++    },
++    "outer_artifact_id": 18467425290,
++    "outer_members": 6
++  },
++  "earliest_failure": {
++    "candidate_overlay_applied": false,
++    "exception": "ValueError: ordinary complete tracked source",
++    "file": "controls/qualification_common.py",
++    "function": "tracked_inventory",
++    "original_accepted_modes": [
++      "100644",
++      "100755"
++    ],
++    "original_line": 122,
++    "rejected_kind": "blob",
++    "rejected_mode": "120000",
++    "stage": "Bind complete source and prepare byte-only panel"
++  },
++  "execution": {
++    "automatic_retry": 0,
++    "job_id": 165057221146,
++    "operation_mode": "preparation-only",
++    "original_conclusion": "failure",
++    "qualification_accepted": false,
++    "run_attempt": 1,
++    "source_parent": "f9357e12607725ac29e957b7dc683a20b9009025",
++    "trigger_commit": "fdfff2da823549ec86fc0f7765e8daddda47caba",
++    "workflow_run_id": 53298011884
++  },
++  "independent_custody_review": {
++    "R0": {
++      "candidate_calls": 0,
++      "exit_code": 1,
++      "failure": "reader mistakenly treated the capsule files mapping as a sequence of rows",
++      "original_record_retained": true
++    },
++    "R1": {
++      "candidate_calls": 0,
++      "custody_review_passed": true,
++      "elapsed_seconds": 1.0605217039992567,
++      "exit_code": 0,
++      "qualification_passed": false,
++      "result_bytes": 905,
++      "result_sha256": "d23c363e01163333978fdc5edaa935db73ff7259d1acfe79d0d68011a3a0fabb",
++      "scope": "original archive identities, CRC, complete manifests, original control receipts, and saved tree bytes only"
++    }
++  },
++  "original_source_tree": {
++    "entries": 58207,
++    "exceptional_entry": {
++      "checkout_lstat_or_readlink_captured": false,
++      "git_blob": "d24842f3cdcf2e447f9a7a26fa387ad63f5c4b91",
++      "kind": "blob",
++      "literal_bytes": 7,
++      "literal_hex": "434f5059494e47",
++      "literal_sha256": "400d38e5cfee181230373a8b02d38f50271a5bf62c62410382efddb8e8b19e22",
++      "literal_source": "independently fetched immutable Git blob",
++      "mode": "120000",
++      "path": "codex-rs/vendor/bubblewrap/LICENSE"
++    },
++    "gitlinks": 0,
++    "ls_tree_raw_bytes": 9031132,
++    "ls_tree_sha256": "fc0c9675d948efd57b62410732c398e601dd601c04b713505a11e6bd3fc183b0",
++    "mode_counts": {
++      "100644": 58102,
++      "100755": 104,
++      "120000": 1
++    }
++  },
++  "schema": "hepta.fee-act.production-preparation.original-failure.public.r0",
++  "scope": {
++    "does_not_accept_preparation_or_ACT_qualification": true,
++    "does_not_claim_checkout_link_inode_observation": true,
++    "does_not_inherit_current_dcf_tree_counts": true,
++    "symlink_repair_is_separate_unexecuted_revision": true
++  }
++}
+--- original_r0/reference/PREPARATION_R0_REJECTION_ZH.md
++++ preparation_r1/reference/PREPARATION_R0_REJECTION_ZH.md
+@@ -0,0 +1,33 @@
++# ACT 生产准备 R0：原始失败与完整保管
++
++## 1. 结论
++
++这次 preparation-only 原任务失败，**准备资格和 ACT 生产资格均不接受**。触发提交为 `fdfff2da823549ec86fc0f7765e8daddda47caba`，原 Actions run 为 `53298011884`、attempt 1。最早错误发生在完整源码清单读取阶段，候选覆盖尚未应用；B3、Rust 构建与测试、fix、fmt、Bazel 锁阶段及 ACT/forecast 应用调用均为 0。没有重跑这个身份。
++
++原始 artifact 已完整保管到私密 Library，并完成独立保存件复核。**保管闭合不改变原失败结论。**
++
++## 2. 最早拒绝与准确源码类型
++
++原 `controls/qualification_common.py` 的 `tracked_inventory` 第 122 行仅接受 `100644`、`100755` 的 blob。原完整 `git ls-tree -r -z` 有 58,207 条：58,102 个普通文件、104 个可执行文件、一个 `120000` 符号链接，零个 `160000` gitlink。它在该合法符号链接处抛出 `ValueError: ordinary complete tracked source`。
++
++唯一例外为 `codex-rs/vendor/bubblewrap/LICENSE`，Git blob 为 `d24842f3cdcf2e447f9a7a26fa387ad63f5c4b91`。随后从不可变 Git 对象独立读回的 blob 恰为 7 字节 `COPYING`，无末尾换行；SHA256 为 `400d38e5cfee181230373a8b02d38f50271a5bf62c62410382efddb8e8b19e22`。原树清单为 9,031,132 字节，SHA256 为 `fc0c9675d948efd57b62410732c398e601dd601c04b713505a11e6bd3fc183b0`。
++
++这里验证了原 Git 类型及链接文字，**原 checkout 的 lstat/readlink 和 inode 身份没有在拒绝前被记录**，因此不把后来的 Git 读取称作原运行中的文件系统观察。该统计属于原 f935 源码树，不使用后来生产提交的文件数量替换它。
++
++## 3. 已发生工作与未进入的阶段
++
++原日志与六份控制回执证明六条只读 Git 命令均已完成、退出码为 0，原进程已回收。候选覆盖在完整清单之后才会执行，本次没有到达该代码。后续正式 worker、独立正式 reader 和所有编译、格式、测试、应用阶段均未进入。没有新模型数据、拟合、随机样本或 owner 写入。
++
++collector 的成功资格判定仍为 false，故其退出失败；其保管分支实际成功生成完整闭合失败归档，`custody_error` 为 null。原 evidence 没有伪造的 `FAILURE.json`：最早异常保存在完整原 Actions job log。缺少 worker/outer/reader 成功件正是本次前置失败的真实范围。
++
++## 4. 两层原件与独立复核
++
++外层 GitHub artifact 为 3,708,607 字节，SHA256 `0b9ab47a3a8415c73ca54a8a0dba4590744f2edfa7aa38969650891e8af87102`，共 6 个成员。其中原 `CLOSED_RAW.zip` 为 3,701,396 字节，SHA256 `0bfa8ccc21d8dac1f3884d0b8cae47ef558b3bf206fa478e1b28146c85c76a79`，共 93 个成员、92 个带 manifest 哈希的 payload。独立读者核对了全部 CRC、92 份 payload 的 SHA256、64 份冻结 capsule 原件、六个原控制回执及完整树清单。
++
++第一次独立保管读者 R0 在读取 capsule 文件映射时使用了错误的数据结构假设，实际 exit 1；原失败、源码和最小差异均保留。R1 仅改为按实际 mapping 迭代并使用新的结果身份，随后实际 exit 0，耗时 1.0605217039992567 秒。R1 的 905 字节结果 SHA256 为 `d23c363e01163333978fdc5edaa935db73ff7259d1acfe79d0d68011a3a0fabb`，明确写入 `custody_review_passed=true` 和 `qualification_passed=false`。两次都只读保存件，候选执行为 0。
++
++## 5. 后续修订边界
++
++后续修订将另立身份，保存符号链接自身的 mode、完整文字及不跟随链接的读取身份，并对源码前后清单与完整命名空间使用一致规则。不会跳过这个源码成员、把链接目标当作链接内容，或泛化为接受未知 gitlink。原成功资格谓词、候选源码、面板、数值阈值及资源预算不因这份失败报告而变更。
++
++本报告只公布原失败事实及保存件复核；新的修订尚未成为本次原运行的组成部分，也没有产生新的生产资格。
+--- .github/workflows/hepta-fee-act-production-preparation-r0.yml
++++ .github/workflows/hepta-fee-act-production-preparation-r1.yml
+@@ -4,23 +4,23 @@
+   push:
+     branches: [main]
+     paths:
+-      - .github/workflows/hepta-fee-act-production-preparation-r0.yml
++      - .github/workflows/hepta-fee-act-production-preparation-r1.yml
+       - research/cell_system_review_20261231/fee_act_production_preparation_r0/**
+ 
+ permissions:
+   contents: read
+ concurrency:
+-  group: fee-act-production-preparation-r0-${{ github.sha }}
++  group: fee-act-production-preparation-r1-${{ github.sha }}
+   cancel-in-progress: false
+ 
+ jobs:
+   qualification:
+-    if: github.run_attempt == 1 && contains(github.event.head_commit.message, '[ACT-PRODUCTION-PREPARATION-R0-ONCE]')
++    if: github.run_attempt == 1 && contains(github.event.head_commit.message, '[ACT-PRODUCTION-PREPARATION-R1-ONCE]')
+     runs-on: ubuntu-24.04
+     timeout-minutes: 240
+     env:
+       CAPSULE_REL: research/cell_system_review_20261231/fee_act_production_preparation_r0
+-      CAPSULE_SHA256: 9b37b68e15403c5aaed9e93039c3a3cd8f5e0568c44fe76160eaf8e2ce0c6cb8
++      CAPSULE_SHA256: 71f89a4d3e772297d1d193616b379047f4bf2cb4b7cccc5aae50d938e5721707
+       PYTHONDONTWRITEBYTECODE: "1"
+       GIT_OPTIONAL_LOCKS: "0"
+     steps:
+@@ -32,7 +32,7 @@
+           python3 -I -S -B - <<'PY'
+           import json,os
+           from pathlib import Path
+-          root=Path(os.environ['RUNNER_TEMP'])/('hepta-fee-act-production-preparation-r0-'+os.environ['GITHUB_RUN_ID']+'-1-bootstrap')
++          root=Path(os.environ['RUNNER_TEMP'])/('hepta-fee-act-production-preparation-r1-'+os.environ['GITHUB_RUN_ID']+'-1-bootstrap')
+           root.mkdir(mode=0o700)
+           with (root/'START.json').open('x') as f:
+               json.dump({k:os.environ[k] for k in ('GITHUB_SHA','GITHUB_RUN_ID','GITHUB_RUN_ATTEMPT','GITHUB_REPOSITORY')},f,sort_keys=True)
+@@ -50,7 +50,7 @@
+           sparse-checkout-cone-mode: false
+           sparse-checkout: |
+             /research/cell_system_review_20261231/fee_act_production_preparation_r0/
+-            /.github/workflows/hepta-fee-act-production-preparation-r0.yml
++            /.github/workflows/hepta-fee-act-production-preparation-r1.yml
+ 
+       - name: Reject every unbound production parent
+         id: binding
+@@ -85,7 +85,7 @@
+         run: |
+           set -euo pipefail
+           python3 -B source/.github/scripts/hepta_runner_disk.py --phase prepare \
+-            --output "$RUNNER_TEMP/hepta-fee-act-production-preparation-r0-$GITHUB_RUN_ID-1-bootstrap/DISK_PREPARE.json"
++            --output "$RUNNER_TEMP/hepta-fee-act-production-preparation-r1-$GITHUB_RUN_ID-1-bootstrap/DISK_PREPARE.json"
+ 
+       - name: Bind complete source and prepare byte-only panel
+         id: preflight
+@@ -196,7 +196,7 @@
+           python3 -I -S -B - <<'PY'
+           import json,os
+           from pathlib import Path
+-          root=Path(os.environ['RUNNER_TEMP'])/('hepta-fee-act-production-preparation-r0-'+os.environ['GITHUB_RUN_ID']+'-1-bootstrap')
++          root=Path(os.environ['RUNNER_TEMP'])/('hepta-fee-act-production-preparation-r1-'+os.environ['GITHUB_RUN_ID']+'-1-bootstrap')
+           root.mkdir(exist_ok=True,mode=0o700)
+           with (root/'STATUS_BEFORE_UPLOAD.json').open('x') as f:
+               json.dump({'status':os.environ['OBSERVED_STATUS'],'run':os.environ['GITHUB_RUN_ID'],
+@@ -211,10 +211,10 @@
+         timeout-minutes: 10
+         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+         with:
+-          name: fee-act-production-preparation-r0-${{ github.sha }}-${{ github.run_id }}-1
++          name: fee-act-production-preparation-r1-${{ github.sha }}-${{ github.run_id }}-1
+           path: |
+-            ${{ runner.temp }}/hepta-fee-act-production-preparation-r0-${{ github.run_id }}-1-bootstrap/
+-            ${{ runner.temp }}/hepta-fee-act-production-preparation-r0-${{ github.run_id }}-1-artifact/
++            ${{ runner.temp }}/hepta-fee-act-production-preparation-r1-${{ github.run_id }}-1-bootstrap/
++            ${{ runner.temp }}/hepta-fee-act-production-preparation-r1-${{ github.run_id }}-1-artifact/
+           overwrite: false
+           include-hidden-files: false
+           compression-level: 0

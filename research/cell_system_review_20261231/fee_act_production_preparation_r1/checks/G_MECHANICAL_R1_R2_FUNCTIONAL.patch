@@ -1,0 +1,10 @@
+--- mechanical-r1/verify.py
++++ mechanical-r2/verify.py
+@@ -181,6 +181,7 @@
+         node=calls["every intermediate source revision retains the original link object"]
+         for label in ("after_fix","after_fmt","after_locks"):
+             env["revision"]=records["preparation/"+label+".inventory.json"]
++            env["rows"]=env["revision"]["files"]
+             exec(compile(ast.Module(body=[node],type_ignores=[]),"<frozen-read-preparation-intermediate-link-guard>","exec"),env)
+         tree=ast.parse((root/"source/verify_download.py").read_text())
+         function=next(n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name=="verify_preparation_archive")

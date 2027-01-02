@@ -1,0 +1,285 @@
+{
+  "ABI": {
+    "common_extent": 21073,
+    "full_ELF_exports": [
+      "add64",
+      "f0",
+      "gm_history_valid",
+      "gm_sum_valid",
+      "gm_term",
+      "gp_div_normal",
+      "mish_log32_shrjam_r46_v1",
+      "mul64",
+      "multiply_high",
+      "pack64",
+      "shrjam"
+    ],
+    "full_owned_buffers": true,
+    "implicit_scalar_exports": [
+      "add64",
+      "gm_history_valid",
+      "gm_sum_valid",
+      "gm_term",
+      "gp_div_normal",
+      "mish_log32_shrjam_r46_v1",
+      "mul64",
+      "multiply_high",
+      "pack64",
+      "shrjam"
+    ],
+    "raw_pointer_alias_cases": 3,
+    "redzones_each": 32,
+    "sole_borrowed_export": "f0",
+    "valid_input_bytes": 21072,
+    "valid_output_bytes": 17648,
+    "valid_work_bytes": 0
+  },
+  "B3_qualification": false,
+  "R3_failure_original": {
+    "artifact_bytes": 31660167,
+    "artifact_id": 18470455336,
+    "artifact_sha256": "0a04c4e99a698e9a0f7eee2724f99a78811fc0a816a439d7d438229d3e6fa817",
+    "attempt": 1,
+    "build_emit_compile_native": 0,
+    "commit": "1123f069fb3cdad4713ba4300fa17ca32bd7518b",
+    "first_failure": "compile_stage scalar_entrypoints empty assertion",
+    "job_id": 165085002050,
+    "official_entered_returned": {
+      "assemble_program": 1,
+      "verify_program": 1
+    },
+    "original_scope_closed_not_inferred": true,
+    "run_id": 53306869636,
+    "secondary_failure": "held success-terminal check after compile exit1"
+  },
+  "VM_calls": 0,
+  "accepted_reference_archive": {
+    "bytes": 9002077,
+    "sha256": "8f3c808950bc463b85822795880208beec1f29e8fe06e721b57977dc96938590"
+  },
+  "accepted_reference_binding": {
+    "bytes": 749,
+    "sha256": "64566f13b8abb234a2f8e0353e42b74dbb1ccae5855a013cb22b9ca4a80d8e67"
+  },
+  "accepted_reference_result": {
+    "bytes": 681,
+    "sha256": "25fe145a99738e7d82fadf08c09a262f1622523297ac8eb3590f66dbf6d6606c"
+  },
+  "attempt": 1,
+  "capsule": "research/cell_system_review_20261231/gaussian_prior_native78_github_r1",
+  "compile_expectations": {
+    "bytes": 3820564,
+    "entry_contract": {
+      "API_sequence": "verify_emit_guarded_compile",
+      "ELF_exports": [
+        "add64",
+        "f0",
+        "gm_history_valid",
+        "gm_sum_valid",
+        "gm_term",
+        "gp_div_normal",
+        "mish_log32_shrjam_r46_v1",
+        "mul64",
+        "multiply_high",
+        "pack64",
+        "shrjam"
+      ],
+      "borrowed_exports": [
+        [
+          "f0",
+          21073
+        ]
+      ],
+      "parent_death_guard": true,
+      "scalar_exports": [
+        "add64",
+        "gm_history_valid",
+        "gm_sum_valid",
+        "gm_term",
+        "gp_div_normal",
+        "mish_log32_shrjam_r46_v1",
+        "mul64",
+        "multiply_high",
+        "pack64",
+        "shrjam"
+      ]
+    },
+    "expected_call_counts": {
+      "assemble_program": 1,
+      "build_program_machine": 0,
+      "compile_program_machine": 1,
+      "emit_program_machine": 2,
+      "verify_program": 6
+    },
+    "files": 250,
+    "formal_B3": false,
+    "hosted_direct_only": true,
+    "repository": "TrillionniumFoundation/Hepta",
+    "revision": "dc7c2d68440cc030426054e19665b6f20a85290a"
+  },
+  "compiler_calls_actual_so_far": 0,
+  "counts": {
+    "ABI": 12,
+    "ABI_refusals": 12,
+    "Core_refusals": 38,
+    "adjacency": 2,
+    "repeat": 13,
+    "standard": 51,
+    "success": 28,
+    "total": 78
+  },
+  "data_transport": {
+    "action": "actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+    "action_warning_not_an_acceptance": true,
+    "artifact_id_recorded_origin": 18464952305,
+    "artifact_name": "gaussian-prior-reference-r2-0294711298298ee0b8916fffa9efc39633e600d2-53295324661-1",
+    "copy_and_source_full_readback": true,
+    "credential_scope": "standard read-only Actions download only; not logged or passed to science",
+    "exact_inner_ZIP_bytes_preserved": true,
+    "expanded_bytes_cap": 33554432,
+    "hard_member_set_length_SHA256_CRC32_check": true,
+    "member_inventory": {
+      "bytes": 102737,
+      "sha256": "df090df5ff9c716ff4cad6d884533cbabc9c80ee65f1c950661f4c2964039572"
+    },
+    "new_input_directory_pattern": "RUNNER_TEMP/hepta-gaussian-prior-native-r4-<original_run_id>-1-input",
+    "original_expanded_bytes": 15401880,
+    "original_member_count": 406,
+    "outer_compressed_ZIP_bytes_redownloaded": false,
+    "run_id": 53295324661,
+    "step_timeout_seconds": 120
+  },
+  "declared_scope": "hosted-direct finite 78-call numeric qualification only; all reference/failed reader originals preserved",
+  "event": "main push",
+  "extra_control_limits": {
+    "collection_AS_bytes": 536870912,
+    "collection_CPU": [
+      30,
+      35
+    ],
+    "controller_AS_bytes": 1073741824,
+    "controller_CPU": [
+      45,
+      50
+    ],
+    "preparation_AS_bytes": 1073741824,
+    "preparation_CPU": [
+      20,
+      25
+    ],
+    "saved_reader_AS_bytes": 536870912,
+    "saved_reader_CPU": [
+      30,
+      35
+    ],
+    "saved_reader_outer_kill_after_seconds": 3,
+    "saved_reader_outer_timeout_seconds": 70,
+    "stage_ZIP_file_cap_bytes": 69206016,
+    "workflow_total_seconds": 1200
+  },
+  "model_use_or_install_permission": false,
+  "native_calls_actual_so_far": 0,
+  "no_overlap_or_retry": true,
+  "operation_key_pattern": "hepta-prior-native-r4-<original_run_id>-1",
+  "original_independent_saved_review": {
+    "bytes": 4352,
+    "sha256": "88a30a045e598bd0869dfd91ccf7ff512c46ebd5ca17d07683eda0f7149e10b1"
+  },
+  "original_outer_archive": {
+    "bytes": 15523206,
+    "sha256": "22c16a3f79bfe423191abd162e06d667c58d18dbb813438347119cfcad26888d"
+  },
+  "original_reference": {
+    "artifact_id": 18464952305,
+    "commit": "0294711298298ee0b8916fffa9efc39633e600d2",
+    "job_id": 165048725609,
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "run_attempt": 1,
+    "run_id": 53295324661
+  },
+  "owner_operations": 0,
+  "phase": "native",
+  "predecessor": "R3 failed after assemble1/verify1; no build/emit/compile/native occurred.",
+  "reference_calls_new": 0,
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "required_commit_marker": "[PRIOR-NATIVE-R4-ONCE]",
+  "resources": {
+    "TasksMax": 64,
+    "aggregate_artifact_bytes": 201326592,
+    "collection_wall": 60,
+    "cpu_quota_percent": 100,
+    "free_bytes_before_any_stage": 1073741824,
+    "native_controller_wall": 590,
+    "prepare_wall": 90,
+    "reference_controller_wall": 290,
+    "saved_reader_wall": 60,
+    "service_stop_seconds": 5,
+    "swap": 0
+  },
+  "schema": "hepta.gaussian-prior-native78.continuation-protocol.r4",
+  "source_preservation": {
+    "R3_original_control_plan": {
+      "bytes": 2556,
+      "sha256": "db22944a81a0b7c10a59c8d5dfd2f6cb82a0bf632afffd38a3b2b4296ddac5e3"
+    },
+    "R3_original_manifest": {
+      "bytes": 7548,
+      "sha256": "d0cc3b5d476de6a682d431bb6940feb52e12339af28e9ff8975de7e285dce911"
+    },
+    "all_51_expected_cases_reused_from_original": true,
+    "all_prototype_files_byte_identical": true,
+    "control_plan_changes": "Only compiler expected_call_counts and entry_contract; stages/resources/counts unchanged.",
+    "no_reference_oracle_materialization_call": true,
+    "original_core": {
+      "bytes": 62809,
+      "sha256": "6f6b4d84bd01bfda69a81ae510f16760b555b2dd39d61cce921502df711053c4"
+    },
+    "original_manifest": {
+      "bytes": 6769,
+      "sha256": "81f950d5b3d93a7097747437878ec6924f1f199e72581fb2274ee07b79feafe6"
+    },
+    "original_plan": {
+      "bytes": 2556,
+      "sha256": "db22944a81a0b7c10a59c8d5dfd2f6cb82a0bf632afffd38a3b2b4296ddac5e3"
+    },
+    "saved_reader_changes": "R3 no-recompute reader retained; only full scalar/borrowed/ELF/link contract and build-call zero updated."
+  },
+  "stage_order": [
+    "original artifact download",
+    "full transport acceptance + compiler source and environment freeze",
+    "original compile service",
+    "strict compile terminal/group closure + exact ELF handoff",
+    "one native service / 78 ordered calls",
+    "native saved-record reader without reference evaluation",
+    "complete or partial artifact custody",
+    "external original run/job/artifact verification"
+  ],
+  "stages": {
+    "compile": {
+      "address_space_bytes": 2147483648,
+      "cgroup_memory_bytes": 2147483648,
+      "cpu_soft_hard_seconds": [
+        180,
+        190
+      ],
+      "entry": "source/compile_stage.py",
+      "max_artifact_bytes": 67108864,
+      "outer_timeout_seconds": 315,
+      "wall_trigger_seconds": 300
+    },
+    "native": {
+      "address_space_bytes": 536870912,
+      "cgroup_memory_bytes": 2147483648,
+      "cpu_soft_hard_seconds": [
+        60,
+        65
+      ],
+      "entry": "source/native_stage.py",
+      "max_artifact_bytes": 67108864,
+      "outer_timeout_seconds": 120,
+      "wall_trigger_seconds": 90
+    }
+  },
+  "status": "frozen_candidate_unexecuted",
+  "workflow": ".github/workflows/hepta-gaussian-prior-native-r4.yml"
+}

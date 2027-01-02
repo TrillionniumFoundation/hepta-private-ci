@@ -1,0 +1,20 @@
+--- retained-rebinder-r1.py
++++ path-corrected-rebinder-r1.py
+@@ -14,7 +14,7 @@
+ import zipfile
+ 
+ MANIFEST_SHA='71f89a4d3e772297d1d193616b379047f4bf2cb4b7cccc5aae50d938e5721707'
+-WORKFLOW_SHA='81de9de7bd5beda302e9c1550917eb952e3e196f95b5e97e9ad64f3a2e9c4979'
++WORKFLOW_SHA='7b9ec4c576a3ad7b382954368fed6ae827e06e480d094fd2c03333b7b5787d98'
+ PREFIX='research/cell_system_review_20261231/fee_act_production_preparation_r1'
+ WORKFLOW='.github/workflows/hepta-fee-act-production-preparation-r1.yml'
+ 
+@@ -82,6 +82,8 @@
+     original={name:read(capsule/canonical_path(name)) for name in old_manifest['files']}
+     need(all(pin(raw)==old_manifest['files'][name] for name,raw in original.items()),'all77 original payloads exact')
+     old_workflow=read(frozen/'workflow.yml');need(pin(old_workflow)['sha256']==WORKFLOW_SHA,'exact reviewed R1 workflow')
++    need(old_workflow.count(PREFIX.encode())==3 and b'fee_act_production_preparation_r0' not in old_workflow,
++         'three exact new capsule namespace references in workflow')
+     changed_raw=read(args.changed_paths,2<<20);changed=strict(changed_raw)
+     need(type(changed) is list and len(changed)==len(set(changed)) and 79<=len(changed)<=2000,'complete unique reviewed publication path list')
+     changed=[canonical_path(n) for n in changed]

@@ -1,0 +1,29 @@
+--- retained-unexecuted-r1/workflow.yml
++++ path-corrected-r1/workflow.yml
+@@ -5,7 +5,7 @@
+     branches: [main]
+     paths:
+       - .github/workflows/hepta-fee-act-production-preparation-r1.yml
+-      - research/cell_system_review_20261231/fee_act_production_preparation_r0/**
++      - research/cell_system_review_20261231/fee_act_production_preparation_r1/**
+ 
+ permissions:
+   contents: read
+@@ -19,7 +19,7 @@
+     runs-on: ubuntu-24.04
+     timeout-minutes: 240
+     env:
+-      CAPSULE_REL: research/cell_system_review_20261231/fee_act_production_preparation_r0
++      CAPSULE_REL: research/cell_system_review_20261231/fee_act_production_preparation_r1
+       CAPSULE_SHA256: 71f89a4d3e772297d1d193616b379047f4bf2cb4b7cccc5aae50d938e5721707
+       PYTHONDONTWRITEBYTECODE: "1"
+       GIT_OPTIONAL_LOCKS: "0"
+@@ -49,7 +49,7 @@
+           persist-credentials: false
+           sparse-checkout-cone-mode: false
+           sparse-checkout: |
+-            /research/cell_system_review_20261231/fee_act_production_preparation_r0/
++            /research/cell_system_review_20261231/fee_act_production_preparation_r1/
+             /.github/workflows/hepta-fee-act-production-preparation-r1.yml
+ 
+       - name: Reject every unbound production parent

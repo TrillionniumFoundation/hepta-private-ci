@@ -1,0 +1,142 @@
+{
+  "files": [
+    {
+      "bytes": 8657,
+      "changed": false,
+      "git_blob": "d4660f6137bae2b55fc07ec9c0cce758f98988c5",
+      "original_bytes": 8657,
+      "original_sha256": "97eb5875e1907e355e16704f70b07aa7e0a67c623c452af13803b4e7e8425a46",
+      "path": "custody.py",
+      "sha256": "97eb5875e1907e355e16704f70b07aa7e0a67c623c452af13803b4e7e8425a46"
+    },
+    {
+      "bytes": 8453,
+      "changed": true,
+      "git_blob": "d96d42cf6afdda97fd9038a121fdce482f7a0dd5",
+      "original_bytes": 8855,
+      "original_sha256": "9399c642e73b741c3ca769e645c656bb9474328bdccbd93eb6f89029098672a1",
+      "path": "preparation_common.py",
+      "sha256": "b4853b4629f5379c38dea8089feaeb7345cffbb21ada9fc6d97d60a7e90101f1"
+    },
+    {
+      "bytes": 21399,
+      "changed": true,
+      "git_blob": "9fb96e30b833b070c8444dd145260fdedbe9f7a8",
+      "original_bytes": 15373,
+      "original_sha256": "1250d2e37aae3ce55efb27df3344cacaab3a1649e551d87c164b88ebe74889d8",
+      "path": "qualification_common.py",
+      "sha256": "c0e71ef8344a74ef1423f5d83466e1ecadc551902f9610ec4c60d72ba9afb430"
+    },
+    {
+      "bytes": 13413,
+      "changed": true,
+      "git_blob": "348f4381d888fe862f62a6d6b87f84002a111724",
+      "original_bytes": 13019,
+      "original_sha256": "8a6a82109a29ce326fae3f4e8236e9615edf265edad55e1ff578c47af1a3a537",
+      "path": "read_preparation.py",
+      "sha256": "8ad668ea5c1c7bd3bd2b99bc443bfffa1b464c37986dc1e531b8eb199ce212c2"
+    },
+    {
+      "bytes": 16169,
+      "changed": true,
+      "git_blob": "b0f7fd1bf0ed2fb9cdf96a0affd5a4a7e89cc1f5",
+      "original_bytes": 15644,
+      "original_sha256": "315c1fd0d2e6df3704f0452137b4dff6d5b61659e9cf78c2b39d236282b25a5e",
+      "path": "verify_download.py",
+      "sha256": "d67f030e97821ae1e316cf13ad20389998f63b21026a53cc53523b784ee03ce6"
+    }
+  ],
+  "functions": [
+    {
+      "AST_changed": [],
+      "AST_unchanged": [
+        "check_namespace",
+        "control_stream_bound",
+        "encode",
+        "fsync_dir",
+        "namespace",
+        "need",
+        "pidfd_ready",
+        "pin",
+        "read",
+        "read_kernel",
+        "relative",
+        "run_control",
+        "save",
+        "signature",
+        "strict",
+        "write_new"
+      ],
+      "file": "custody.py",
+      "new": [],
+      "removed": []
+    },
+    {
+      "AST_changed": [
+        "capture_revision",
+        "source_names"
+      ],
+      "AST_unchanged": [
+        "actual_inventory",
+        "formal_binding",
+        "mutable_start",
+        "proposed_inputs"
+      ],
+      "file": "preparation_common.py",
+      "new": [],
+      "removed": []
+    },
+    {
+      "AST_changed": [
+        "recheck_inventory",
+        "tracked_inventory"
+      ],
+      "AST_unchanged": [
+        "actions",
+        "control",
+        "load_capsule",
+        "product_inventory",
+        "seal_tree",
+        "stream_pin",
+        "tool_inventory",
+        "tree_size",
+        "unique_source_rows",
+        "verified_native_custody",
+        "verify_tools"
+      ],
+      "file": "qualification_common.py",
+      "new": [
+        "source_link_rows",
+        "source_member_pin",
+        "source_namespace",
+        "source_object_identity",
+        "source_symlink_pin"
+      ],
+      "removed": []
+    },
+    {
+      "AST_changed": [
+        "main"
+      ],
+      "AST_unchanged": [],
+      "file": "read_preparation.py",
+      "new": [],
+      "removed": []
+    },
+    {
+      "AST_changed": [
+        "verify_preparation_archive"
+      ],
+      "AST_unchanged": [
+        "load_zip",
+        "main"
+      ],
+      "file": "verify_download.py",
+      "new": [],
+      "removed": []
+    }
+  ],
+  "official_compile_Rust_B3_native_or_model_calls": 0,
+  "schema": "hepta.act-preparation.source-link.repair-static.r1",
+  "scope": "AST-only; no control helper imported or called"
+}

@@ -1,0 +1,787 @@
+{
+  "CI_dispatches": 0,
+  "capsule_manifest": {
+    "bytes": 11888,
+    "git_blob": "c649e66fe1ddbd5f186439ab651e8d2ade64ab78",
+    "sha256": "7601894248d8ab5520b986257fca911e6484bc4ad0b609532538e5ced5429401"
+  },
+  "capsule_prefix": "research/cell_system_review_20261231/fee_act_production_preparation_r1",
+  "complete_combined_commit_paths": [
+    ".github/workflows/artifact-selection17-gate-r1.yml",
+    ".github/workflows/hepta-fee-act-production-preparation-r1.yml",
+    "research/cell_system_review_20261231/CURRENT_CELL_SYSTEM_STATUS_ZH.md",
+    "research/cell_system_review_20261231/PUBLICATION_MANIFEST_R67.json",
+    "research/cell_system_review_20261231/ROOT_HCSN_INCREMENT_R4_ZH.md",
+    "research/cell_system_review_20261231/artifact_selection17_github_r1/CONTROL_R0_TO_R1.patch",
+    "research/cell_system_review_20261231/artifact_selection17_github_r1/DELIVERY_MANIFEST.json",
+    "research/cell_system_review_20261231/artifact_selection17_github_r1/EXPECTED_TESTS.json",
+    "research/cell_system_review_20261231/artifact_selection17_github_r1/PROTOCOL.json",
+    "research/cell_system_review_20261231/artifact_selection17_github_r1/R0_INPUT_TO_R1_INPUT_SOURCE.patch",
+    "research/cell_system_review_20261231/artifact_selection17_github_r1/SOURCE_CAPSULE.json",
+    "research/cell_system_review_20261231/artifact_selection17_github_r1/artifact-selection17-gate-r1.yml",
+    "research/cell_system_review_20261231/artifact_selection17_github_r1/launch_ci.py",
+    "research/cell_system_review_20261231/artifact_selection17_github_r1/prepare_ci.py",
+    "research/cell_system_review_20261231/artifact_selection17_github_r1/qualify_ci.py",
+    "research/cell_system_review_20261231/artifact_selection17_github_r1/source_guard.py",
+    "research/cell_system_review_20261231/artifact_selection17_github_r1_audit/CONTROL_REVIEW_R1_ZH.md",
+    "research/cell_system_review_20261231/artifact_selection17_github_r1_audit/EXECUTION_BINDING_R1.json",
+    "research/cell_system_review_20261231/artifact_selection17_github_r1_audit/FINAL_STATIC_PREFLIGHT_R1.json",
+    "research/cell_system_review_20261231/artifact_selection17_github_r1_audit/PUBLICATION_INDEX_R1.json",
+    "research/cell_system_review_20261231/fee_act_preparation_r1_review/DELIVERY_R1.json",
+    "research/cell_system_review_20261231/fee_act_preparation_r1_review/EXPECTED_COMBINED_COMMIT_PATHS.json",
+    "research/cell_system_review_20261231/fee_act_preparation_r1_review/PRE_REBIND_CONTROL_DELTA_R1.patch",
+    "research/cell_system_review_20261231/fee_act_preparation_r1_review/PRE_REBIND_FULL_DELTA_R1.patch",
+    "research/cell_system_review_20261231/fee_act_preparation_r1_review/PRE_REBIND_STATIC_R1.json",
+    "research/cell_system_review_20261231/fee_act_preparation_r1_review/PUBLICATION_BINDING_ONLY.patch",
+    "research/cell_system_review_20261231/fee_act_preparation_r1_review/PUBLICATION_BINDING_STATIC_READBACK_R1.json",
+    "research/cell_system_review_20261231/fee_act_preparation_r1_review/REBINDER_PATH_GUARD_R1.patch",
+    "research/cell_system_review_20261231/fee_act_preparation_r1_review/WORKFLOW_PATH_ONLY_R1.patch",
+    "research/cell_system_review_20261231/fee_act_preparation_r1_review/WORKFLOW_PATH_STATIC_READBACK_R1.json",
+    "research/cell_system_review_20261231/fee_act_preparation_r1_review/rebind_publication_r1.py",
+    "research/cell_system_review_20261231/fee_act_production_preparation_r1/BINDING.json",
+    "research/cell_system_review_20261231/fee_act_production_preparation_r1/CAPSULE_MANIFEST.json",
+    "research/cell_system_review_20261231/fee_act_production_preparation_r1/CONTROL_REVISION_SCOPE_R1_ZH.md",
+    "research/cell_system_review_20261231/fee_act_production_preparation_r1/CONTROL_SOURCE_LINK_REVISION_G_R1_ZH.md",
+    "research/cell_system_review_20261231/fee_act_production_preparation_r1/PROTOCOL.json",
+    "research/cell_system_review_20261231/fee_act_production_preparation_r1/README_PREPARATION_R0_ZH.md",
+    "research/cell_system_review_20261231/fee_act_production_preparation_r1/README_PREPARATION_R1_ZH.md",
+    "research/cell_system_review_20261231/fee_act_production_preparation_r1/REUSED_CONTROL_FRAGMENTS_R1.json",
+    "research/cell_system_review_20261231/fee_act_production_preparation_r1/REUSED_CONTROL_FRAGMENTS_R2.json",
+    "research/cell_system_review_20261231/fee_act_production_preparation_r1/SOURCE_REVIEW_CORRECTION_R0.json",
+    "research/cell_system_review_20261231/fee_act_production_preparation_r1/checks/AD_MECHANICAL_RESULT_R2.json",
+    "research/cell_system_review_20261231/fee_act_production_preparation_r1/checks/B3_RAW_BUDGET_DECISION_F_R0.json",
+    "research/cell_system_review_20261231/fee_act_production_preparation_r1/checks/B3_RAW_BUDGET_ORIGINAL_READOUT_R0.json",
+    "research/cell_system_review_20261231/fee_act_production_preparation_r1/checks/EF_MECHANICAL_RESULT_R1.json",
+    "research/cell_system_review_20261231/fee_act_production_preparation_r1/checks/EF_TEST_R0_R1.patch",
+    "research/cell_system_review_20261231/fee_act_production_preparation_r1/checks/G_MECHANICAL_CLOSED_R2.json",
+    "research/cell_system_review_20261231/fee_act_production_preparation_r1/checks/G_MECHANICAL_LAYERS_R2.json",
+    "research/cell_system_review_20261231/fee_act_production_preparation_r1/checks/G_MECHANICAL_R1_R2_FUNCTIONAL.patch",
+    "research/cell_system_review_20261231/fee_act_production_preparation_r1/checks/G_MECHANICAL_READBACK_R2.json",
+    "research/cell_system_review_20261231/fee_act_production_preparation_r1/checks/G_MECHANICAL_RESULT_R2.json",
+    "research/cell_system_review_20261231/fee_act_production_preparation_r1/checks/G_SOURCE_DIFF_R0_R1.patch",
+    "research/cell_system_review_20261231/fee_act_production_preparation_r1/checks/G_SOURCE_IDENTITY_AND_AST_R1.json",
+    "research/cell_system_review_20261231/fee_act_production_preparation_r1/checks/G_VERIFY_SOURCE_LINK_R2.py",
+    "research/cell_system_review_20261231/fee_act_production_preparation_r1/checks/MECHANICAL_REJECTION_HISTORY_R0.json",
+    "research/cell_system_review_20261231/fee_act_production_preparation_r1/checks/MECHANICAL_SCOPE_R1_ZH.md",
+    "research/cell_system_review_20261231/fee_act_production_preparation_r1/checks/ORIGINAL_B3_PRODUCT_ROWS_R0.json",
+    "research/cell_system_review_20261231/fee_act_production_preparation_r1/checks/check_EF_r1.py",
+    "research/cell_system_review_20261231/fee_act_production_preparation_r1/checks/check_control_revision_r2.py",
+    "research/cell_system_review_20261231/fee_act_production_preparation_r1/checks/read_original_B3_budget_r0.py",
+    "research/cell_system_review_20261231/fee_act_production_preparation_r1/controls/bazel_entry.py",
+    "research/cell_system_review_20261231/fee_act_production_preparation_r1/controls/collect.py",
+    "research/cell_system_review_20261231/fee_act_production_preparation_r1/controls/custody.py",
+    "research/cell_system_review_20261231/fee_act_production_preparation_r1/controls/entry.py",
+    "research/cell_system_review_20261231/fee_act_production_preparation_r1/controls/held_commands.py",
+    "research/cell_system_review_20261231/fee_act_production_preparation_r1/controls/launch.py",
+    "research/cell_system_review_20261231/fee_act_production_preparation_r1/controls/panel_codec.py",
+    "research/cell_system_review_20261231/fee_act_production_preparation_r1/controls/preparation_common.py",
+    "research/cell_system_review_20261231/fee_act_production_preparation_r1/controls/preparation_worker.py",
+    "research/cell_system_review_20261231/fee_act_production_preparation_r1/controls/prepare.py",
+    "research/cell_system_review_20261231/fee_act_production_preparation_r1/controls/qualification_common.py",
+    "research/cell_system_review_20261231/fee_act_production_preparation_r1/controls/read_preparation.py",
+    "research/cell_system_review_20261231/fee_act_production_preparation_r1/controls/read_saved.py",
+    "research/cell_system_review_20261231/fee_act_production_preparation_r1/controls/retained_service.py",
+    "research/cell_system_review_20261231/fee_act_production_preparation_r1/controls/source_rebase.py",
+    "research/cell_system_review_20261231/fee_act_production_preparation_r1/controls/stage_entry.py",
+    "research/cell_system_review_20261231/fee_act_production_preparation_r1/controls/verify_download.py",
+    "research/cell_system_review_20261231/fee_act_production_preparation_r1/controls/worker.py",
+    "research/cell_system_review_20261231/fee_act_production_preparation_r1/harness/fee_act_raw_r0.rs",
+    "research/cell_system_review_20261231/fee_act_production_preparation_r1/harness/fee_act_typed_r0.rs",
+    "research/cell_system_review_20261231/fee_act_production_preparation_r1/inputs/MATHEMATICAL_EXPECTATIONS_R2.zip",
+    "research/cell_system_review_20261231/fee_act_production_preparation_r1/inputs/SOURCE_OVERLAY.json",
+    "research/cell_system_review_20261231/fee_act_production_preparation_r1/inputs/SOURCE_REBASE_REVIEW.json",
+    "research/cell_system_review_20261231/fee_act_production_preparation_r1/inputs/captured_examples.json",
+    "research/cell_system_review_20261231/fee_act_production_preparation_r1/inputs/model.bin",
+    "research/cell_system_review_20261231/fee_act_production_preparation_r1/inputs/native_seed.bin",
+    "research/cell_system_review_20261231/fee_act_production_preparation_r1/inputs/native_t1.bin",
+    "research/cell_system_review_20261231/fee_act_production_preparation_r1/inputs/native_t64.bin",
+    "research/cell_system_review_20261231/fee_act_production_preparation_r1/reference/ACTUAL_PARENTS_F935_R0.json",
+    "research/cell_system_review_20261231/fee_act_production_preparation_r1/reference/ACT_CANDIDATE_R0_TO_REBASED_R1.patch",
+    "research/cell_system_review_20261231/fee_act_production_preparation_r1/reference/ACT_SOURCE_REBASE_RESULT_R1.json",
+    "research/cell_system_review_20261231/fee_act_production_preparation_r1/reference/CANONICAL_SOURCE_CAPSULE_R0.json",
+    "research/cell_system_review_20261231/fee_act_production_preparation_r1/reference/FORMAL_QUALIFICATION_UNBOUND_BINDING_R1.json",
+    "research/cell_system_review_20261231/fee_act_production_preparation_r1/reference/FORMAL_QUALIFICATION_UNBOUND_PROTOCOL_R1.json",
+    "research/cell_system_review_20261231/fee_act_production_preparation_r1/reference/FORMAL_QUALIFICATION_WORKFLOW_R1.yml.disabled",
+    "research/cell_system_review_20261231/fee_act_production_preparation_r1/reference/NEW_PATH_ABSENCE_R0.json",
+    "research/cell_system_review_20261231/fee_act_production_preparation_r1/reference/OLD_TO_F935_PARENT_DELTA_R0.patch",
+    "research/cell_system_review_20261231/fee_act_production_preparation_r1/reference/ORIGINAL_AGENTS.md",
+    "research/cell_system_review_20261231/fee_act_production_preparation_r1/reference/ORIGINAL_OWNER49_BAZEL_ENTRY.py",
+    "research/cell_system_review_20261231/fee_act_production_preparation_r1/reference/ORIGINAL_OWNER49_QUALIFIER.py",
+    "research/cell_system_review_20261231/fee_act_production_preparation_r1/reference/ORIGINAL_R3_CUSTODY.py",
+    "research/cell_system_review_20261231/fee_act_production_preparation_r1/reference/ORIGINAL_R3_RETAINED_SERVICE.py",
+    "research/cell_system_review_20261231/fee_act_production_preparation_r1/reference/PREBINDING_CHECKLIST_R0.json",
+    "research/cell_system_review_20261231/fee_act_production_preparation_r1/reference/PREPARATION_R0_REJECTION_SUMMARY.json",
+    "research/cell_system_review_20261231/fee_act_production_preparation_r1/reference/PREPARATION_R0_REJECTION_ZH.md",
+    "research/cell_system_review_20261231/fee_act_production_preparation_r1/reference/README_UNBOUND_QUALIFICATION_ZH.md",
+    "research/cell_system_review_20261231/fee_act_production_preparation_r1/reference/REUSED_CONTROL_FRAGMENTS_R0.json",
+    "research/cell_system_review_20261231/fee_act_production_preparation_r1/reference/SHARED_CLEANUP_E.py",
+    "research/cell_system_review_20261231/fee_act_production_preparation_r1/reference/SOURCE_PARENT_IMAGES_R0.json",
+    "research/cell_system_review_20261231/gaussian_prior_worker_gap_r0/AUDIT_FACTS_R0.json",
+    "research/cell_system_review_20261231/gaussian_prior_worker_gap_r0/PRIOR_WORKER_CURRENT_USE_GAP_R0_ZH.md",
+    "research/cell_system_review_20261231/gaussian_prior_worker_gap_r0/SOURCE_INDEX_R0.json",
+    "research/cell_system_review_20261231/successor_control_review_r67/CAPTURE_MECHANICAL_RESULT_R0.json",
+    "research/cell_system_review_20261231/successor_control_review_r67/RESET_RECOVERY_NOTE_R0_ZH.md",
+    "research/cell_system_review_20261231/successor_control_review_r67/ROOT_SUCCESSOR_CHECKER_R0_R1.patch",
+    "research/cell_system_review_20261231/successor_control_review_r67/ROOT_SUCCESSOR_CONTROL_REVIEW_R1.json",
+    "research/cell_system_review_20261231/successor_control_review_r67/ROOT_SUCCESSOR_CONTROL_REVIEW_ZH.md",
+    "research/cell_system_review_20261231/successor_control_review_r67/check_mutation_capture_r0.py",
+    "research/cell_system_review_20261231/successor_control_review_r67/verify_reviewed_successors_r0.py",
+    "research/cell_system_review_20261231/successor_control_review_r67/verify_reviewed_successors_r1.py"
+  ],
+  "files": [
+    {
+      "bytes": 10035,
+      "encoding": "utf-8",
+      "git_blob": "2d58df1c42be9e60d12a71f73dbe3dc09557a50b",
+      "mode": "100644",
+      "path": ".github/workflows/hepta-fee-act-production-preparation-r1.yml",
+      "sha256": "ae2c76b5fd36fa6423158c31bbc08ff77d9ea62011139258c9ba1d5dae76da93"
+    },
+    {
+      "bytes": 14519,
+      "encoding": "utf-8",
+      "git_blob": "99cab849e292ef564da0f1bbb9cb5ad9dbfdfe21",
+      "mode": "100644",
+      "path": "research/cell_system_review_20261231/fee_act_production_preparation_r1/BINDING.json",
+      "sha256": "acee114957a0a0ac52c02ed102389156232f2fe1b5db4f3264c064c3f326c56e"
+    },
+    {
+      "bytes": 11888,
+      "encoding": "utf-8",
+      "git_blob": "c649e66fe1ddbd5f186439ab651e8d2ade64ab78",
+      "mode": "100644",
+      "path": "research/cell_system_review_20261231/fee_act_production_preparation_r1/CAPSULE_MANIFEST.json",
+      "sha256": "7601894248d8ab5520b986257fca911e6484bc4ad0b609532538e5ced5429401"
+    },
+    {
+      "bytes": 8908,
+      "encoding": "utf-8",
+      "git_blob": "0581f166baf0e624f5868e48ab66301f4687cd30",
+      "mode": "100644",
+      "path": "research/cell_system_review_20261231/fee_act_production_preparation_r1/CONTROL_REVISION_SCOPE_R1_ZH.md",
+      "sha256": "36ad767195ea901a6f3ed0393ecae4a3c705d479bf0195db2c96c38aad4b2dfe"
+    },
+    {
+      "bytes": 4045,
+      "encoding": "utf-8",
+      "git_blob": "52f11eccabf07fcb35ed39c7546fc82f5ba58233",
+      "mode": "100644",
+      "path": "research/cell_system_review_20261231/fee_act_production_preparation_r1/CONTROL_SOURCE_LINK_REVISION_G_R1_ZH.md",
+      "sha256": "66395ee7b9eccca85ee9b19a1ee03f0068c5307ec318a0f864169f60fbca640b"
+    },
+    {
+      "bytes": 24964,
+      "encoding": "utf-8",
+      "git_blob": "ae7089c6912346cc101b015e6da54b662e6fa444",
+      "mode": "100644",
+      "path": "research/cell_system_review_20261231/fee_act_production_preparation_r1/PROTOCOL.json",
+      "sha256": "30de94c59b6dcef4bf19d1ef728189427453453c05464b26f818a78ecd65d8ed"
+    },
+    {
+      "bytes": 2587,
+      "encoding": "utf-8",
+      "git_blob": "094eef3b2db337e89db1bed5de5764610aa31a4e",
+      "mode": "100644",
+      "path": "research/cell_system_review_20261231/fee_act_production_preparation_r1/README_PREPARATION_R0_ZH.md",
+      "sha256": "a54c1106aaaf2c331cc9cd795819fa6d7e5a5ddeecae7e407f62f646bc18993d"
+    },
+    {
+      "bytes": 2339,
+      "encoding": "utf-8",
+      "git_blob": "f5761f59ca537312daaa0d3c61891598dd70bd63",
+      "mode": "100644",
+      "path": "research/cell_system_review_20261231/fee_act_production_preparation_r1/README_PREPARATION_R1_ZH.md",
+      "sha256": "0ad2fbde689a92e8d13a93356061ecd0ba32200ef55d31fd5262c4ee3a9b3cb0"
+    },
+    {
+      "bytes": 15808,
+      "encoding": "utf-8",
+      "git_blob": "198790b6f38317af01275c38a102e85a37108a5c",
+      "mode": "100644",
+      "path": "research/cell_system_review_20261231/fee_act_production_preparation_r1/REUSED_CONTROL_FRAGMENTS_R1.json",
+      "sha256": "b187ad844ea425b3b4fcf98ab28aa679c99141bde5a7fe1a428f341ad8f4e15d"
+    },
+    {
+      "bytes": 14875,
+      "encoding": "utf-8",
+      "git_blob": "eb4fafb9dd073b4fba3ed2ea5a51f181bf8b8b45",
+      "mode": "100644",
+      "path": "research/cell_system_review_20261231/fee_act_production_preparation_r1/REUSED_CONTROL_FRAGMENTS_R2.json",
+      "sha256": "b8a75141bc0e791e051bae769bd339a2baa08d123d3cb94701f61b2364030625"
+    },
+    {
+      "bytes": 1935,
+      "encoding": "utf-8",
+      "git_blob": "f2d70956bcf1ce5bcb70c34acf4f8dbab7ccd747",
+      "mode": "100644",
+      "path": "research/cell_system_review_20261231/fee_act_production_preparation_r1/SOURCE_REVIEW_CORRECTION_R0.json",
+      "sha256": "18c4c0765cc1555bb18a366254a589eacefd7d143ea581ace13fa132f896e71e"
+    },
+    {
+      "bytes": 8307,
+      "encoding": "utf-8",
+      "git_blob": "4acbecce6f927fd42459c49043c9040bcdf22582",
+      "mode": "100644",
+      "path": "research/cell_system_review_20261231/fee_act_production_preparation_r1/checks/AD_MECHANICAL_RESULT_R2.json",
+      "sha256": "e8b3e23a6cbfe946eeb30002b89463aef680ff78cc680d3c48ba7cc4d63fd6df"
+    },
+    {
+      "bytes": 1149,
+      "encoding": "utf-8",
+      "git_blob": "b8ea849e20e0afd6753fe63a32bafa7f13a3e80d",
+      "mode": "100644",
+      "path": "research/cell_system_review_20261231/fee_act_production_preparation_r1/checks/B3_RAW_BUDGET_DECISION_F_R0.json",
+      "sha256": "470ddad6e5407d6da8a00a7df39e46d2cf47f00213eb42901eb793adbfd567c2"
+    },
+    {
+      "bytes": 1870,
+      "encoding": "utf-8",
+      "git_blob": "9a96d9b3768b9be712797d32d1d1e3f36b0abe45",
+      "mode": "100644",
+      "path": "research/cell_system_review_20261231/fee_act_production_preparation_r1/checks/B3_RAW_BUDGET_ORIGINAL_READOUT_R0.json",
+      "sha256": "aa602487614f327eff66fef99de676796f131bd63a5da96a0a9f400d745913a2"
+    },
+    {
+      "bytes": 16539,
+      "encoding": "utf-8",
+      "git_blob": "eec649838b843c7c0e9f7dd160960c74fd9ffea1",
+      "mode": "100644",
+      "path": "research/cell_system_review_20261231/fee_act_production_preparation_r1/checks/EF_MECHANICAL_RESULT_R1.json",
+      "sha256": "b84f2c0bf84f6b94e6d50841eb1458f3b6f73d2337c71c22cfbb815c1e3f78a1"
+    },
+    {
+      "bytes": 658,
+      "encoding": "utf-8",
+      "git_blob": "d138bfd1dcb301090ca2228779fd388b5bff8ab7",
+      "mode": "100644",
+      "path": "research/cell_system_review_20261231/fee_act_production_preparation_r1/checks/EF_TEST_R0_R1.patch",
+      "sha256": "76c303b32dc664a7537e24830cc24badff03adf0be87a036a5607a252f1393bd"
+    },
+    {
+      "bytes": 4554,
+      "encoding": "utf-8",
+      "git_blob": "165c7a89dd4676f31d20e4c5f92ddd501d53ccc3",
+      "mode": "100644",
+      "path": "research/cell_system_review_20261231/fee_act_production_preparation_r1/checks/G_MECHANICAL_CLOSED_R2.json",
+      "sha256": "46a37af9a4da6ff0b6ef8dfa1cc7466fbce4be3c4ace48f7222913b575cbafd3"
+    },
+    {
+      "bytes": 1521,
+      "encoding": "utf-8",
+      "git_blob": "c2512997e3fbcab8d05fad00a95ab7a6689312e6",
+      "mode": "100644",
+      "path": "research/cell_system_review_20261231/fee_act_production_preparation_r1/checks/G_MECHANICAL_LAYERS_R2.json",
+      "sha256": "c0f6f7ee7d86aa4cfbd14a871019fc6e732b7a4a9457fbee39224d86b1129c03"
+    },
+    {
+      "bytes": 679,
+      "encoding": "utf-8",
+      "git_blob": "ee0d5239820b9d7996cfd26102880d000559c302",
+      "mode": "100644",
+      "path": "research/cell_system_review_20261231/fee_act_production_preparation_r1/checks/G_MECHANICAL_R1_R2_FUNCTIONAL.patch",
+      "sha256": "d3fb708aab5acbd79850cdd7a97cb0273753783a13cad66fac250fdf196c360c"
+    },
+    {
+      "bytes": 434,
+      "encoding": "utf-8",
+      "git_blob": "cdd6ade4d472c420c6c35c9bbecaa2bbc9d972e4",
+      "mode": "100644",
+      "path": "research/cell_system_review_20261231/fee_act_production_preparation_r1/checks/G_MECHANICAL_READBACK_R2.json",
+      "sha256": "fa1a088b9a632102dac6652020792daf86e0da3d6c824c30db0e32c6aff9e1b6"
+    },
+    {
+      "bytes": 10949,
+      "encoding": "utf-8",
+      "git_blob": "4360217c991a8895e2272ae092489d84383332e3",
+      "mode": "100644",
+      "path": "research/cell_system_review_20261231/fee_act_production_preparation_r1/checks/G_MECHANICAL_RESULT_R2.json",
+      "sha256": "5ffe796c9617f739051b6914f8c33af6bfaa24a34ce5e54e7b4959ff56646eab"
+    },
+    {
+      "bytes": 14495,
+      "encoding": "utf-8",
+      "git_blob": "e9721f47a687d48207d2c213a31f80e3c6fabf07",
+      "mode": "100644",
+      "path": "research/cell_system_review_20261231/fee_act_production_preparation_r1/checks/G_SOURCE_DIFF_R0_R1.patch",
+      "sha256": "5b5fb1c1bb260b1a7555ac05c6fb9c09e3ae30cc7d59642a6cac18def9adf1e1"
+    },
+    {
+      "bytes": 3837,
+      "encoding": "utf-8",
+      "git_blob": "6a9bd2c9de72c0c7138b415beaf8227a554326a4",
+      "mode": "100644",
+      "path": "research/cell_system_review_20261231/fee_act_production_preparation_r1/checks/G_SOURCE_IDENTITY_AND_AST_R1.json",
+      "sha256": "beebe52a4d753980b43f86e4bbada2ea42ce559ce110630c360f612cfa41af29"
+    },
+    {
+      "bytes": 26751,
+      "encoding": "utf-8",
+      "git_blob": "e1999572a9ebd13e96999ccd027d9e9e92bf5d68",
+      "mode": "100644",
+      "path": "research/cell_system_review_20261231/fee_act_production_preparation_r1/checks/G_VERIFY_SOURCE_LINK_R2.py",
+      "sha256": "8cd528e0b4b252a35be553228330d01e46e821d8e0dd5cc56fec388b9d57f381"
+    },
+    {
+      "bytes": 1310,
+      "encoding": "utf-8",
+      "git_blob": "4301a8a486bc1de13874f762b9477cd58920944f",
+      "mode": "100644",
+      "path": "research/cell_system_review_20261231/fee_act_production_preparation_r1/checks/MECHANICAL_REJECTION_HISTORY_R0.json",
+      "sha256": "603a2eb591c6db0ae0082dc3c0d9f85d58cc80eae9ca5c839927c205d2d788f2"
+    },
+    {
+      "bytes": 1588,
+      "encoding": "utf-8",
+      "git_blob": "83e370dae0a321fe70cd7ca5178498539893d5d2",
+      "mode": "100644",
+      "path": "research/cell_system_review_20261231/fee_act_production_preparation_r1/checks/MECHANICAL_SCOPE_R1_ZH.md",
+      "sha256": "4473e0d44c53a1f9a3da54ab3b6d2e0a86e06615ccf2bfb2859027980686bd16"
+    },
+    {
+      "bytes": 391154,
+      "encoding": "utf-8",
+      "git_blob": "fb424e01f762e3c196ea9de4568902942721d37b",
+      "mode": "100644",
+      "path": "research/cell_system_review_20261231/fee_act_production_preparation_r1/checks/ORIGINAL_B3_PRODUCT_ROWS_R0.json",
+      "sha256": "72d2bd00e7f211f9eec6205b8077cb778251b3123ff9407213192e5aef6f0db4"
+    },
+    {
+      "bytes": 16457,
+      "encoding": "utf-8",
+      "git_blob": "264444f0ea67af5db9cf49a990fb20919fba171b",
+      "mode": "100644",
+      "path": "research/cell_system_review_20261231/fee_act_production_preparation_r1/checks/check_EF_r1.py",
+      "sha256": "1b35bc496c35c6432725d61e74d6bbdfb05734ab1c8b897cbbe3f8c84a37bb19"
+    },
+    {
+      "bytes": 7077,
+      "encoding": "utf-8",
+      "git_blob": "5bc45e3018d57e025e1c7553cfa0cd63391e81c2",
+      "mode": "100644",
+      "path": "research/cell_system_review_20261231/fee_act_production_preparation_r1/checks/check_control_revision_r2.py",
+      "sha256": "45807107924ccda73b06bafdf2107738079be6101bb09d7282d2d5f68743d5d7"
+    },
+    {
+      "bytes": 4597,
+      "encoding": "utf-8",
+      "git_blob": "410ddac3296d44c5f124599e9846b7627a146f6a",
+      "mode": "100644",
+      "path": "research/cell_system_review_20261231/fee_act_production_preparation_r1/checks/read_original_B3_budget_r0.py",
+      "sha256": "c89a7edd3143eb7864769c6c141305d79f35e9c5a7f2ee964a9a6e6e00de0c15"
+    },
+    {
+      "bytes": 2713,
+      "encoding": "utf-8",
+      "git_blob": "8d109b9b4f7d0f4799130c16989fd84737496724",
+      "mode": "100644",
+      "path": "research/cell_system_review_20261231/fee_act_production_preparation_r1/controls/bazel_entry.py",
+      "sha256": "0c89865a6af28e3c7058e9048375d4794820ef07a4042f468ddb6654a854226a"
+    },
+    {
+      "bytes": 4525,
+      "encoding": "utf-8",
+      "git_blob": "69de3d86a55deca62a8889ff29ea3dd5babb15fd",
+      "mode": "100644",
+      "path": "research/cell_system_review_20261231/fee_act_production_preparation_r1/controls/collect.py",
+      "sha256": "a1fb71a85463315eee971ef40441fc0159edeeef7e0d140aeddd9a611aa8f741"
+    },
+    {
+      "bytes": 8657,
+      "encoding": "utf-8",
+      "git_blob": "d4660f6137bae2b55fc07ec9c0cce758f98988c5",
+      "mode": "100644",
+      "path": "research/cell_system_review_20261231/fee_act_production_preparation_r1/controls/custody.py",
+      "sha256": "97eb5875e1907e355e16704f70b07aa7e0a67c623c452af13803b4e7e8425a46"
+    },
+    {
+      "bytes": 4341,
+      "encoding": "utf-8",
+      "git_blob": "7042b2895210e94285a7a4ab29f0eff9f02fbe60",
+      "mode": "100644",
+      "path": "research/cell_system_review_20261231/fee_act_production_preparation_r1/controls/entry.py",
+      "sha256": "66282a2d288d6784dda20a6c886d26036f1492c82dd67c888e839fdf79e5fdd3"
+    },
+    {
+      "bytes": 10128,
+      "encoding": "utf-8",
+      "git_blob": "e030d942b15cda3e3ecfb5b5a653461636df5ca0",
+      "mode": "100644",
+      "path": "research/cell_system_review_20261231/fee_act_production_preparation_r1/controls/held_commands.py",
+      "sha256": "e95b1a157f5fd52cc0d9c818150f1c6bd2033bfc945352b507b52133749ff63a"
+    },
+    {
+      "bytes": 8264,
+      "encoding": "utf-8",
+      "git_blob": "ab2c7f1cafb9622f04d57fffaca915aaef6bde3e",
+      "mode": "100644",
+      "path": "research/cell_system_review_20261231/fee_act_production_preparation_r1/controls/launch.py",
+      "sha256": "27b0cc736f7b5c5986ddd8be2a9edbf71fa56b42bbd50688a3f456ea0f719ba1"
+    },
+    {
+      "bytes": 5180,
+      "encoding": "utf-8",
+      "git_blob": "bbe5cc136f500f11a9ac1b6426bce3ea09f49982",
+      "mode": "100644",
+      "path": "research/cell_system_review_20261231/fee_act_production_preparation_r1/controls/panel_codec.py",
+      "sha256": "5c92862441d5225dcbcbed37fc34f76dbd6c9b8d75a436ed0c0b9b168562c917"
+    },
+    {
+      "bytes": 8453,
+      "encoding": "utf-8",
+      "git_blob": "d96d42cf6afdda97fd9038a121fdce482f7a0dd5",
+      "mode": "100644",
+      "path": "research/cell_system_review_20261231/fee_act_production_preparation_r1/controls/preparation_common.py",
+      "sha256": "b4853b4629f5379c38dea8089feaeb7345cffbb21ada9fc6d97d60a7e90101f1"
+    },
+    {
+      "bytes": 11662,
+      "encoding": "utf-8",
+      "git_blob": "d527c33f6f2ec1f381437612a3a35dc0fb85ea37",
+      "mode": "100644",
+      "path": "research/cell_system_review_20261231/fee_act_production_preparation_r1/controls/preparation_worker.py",
+      "sha256": "fb4e06a722d4babe5ebaecd803b26bb92e967f62f7fbd137f7fbfdfe5edb0a66"
+    },
+    {
+      "bytes": 13783,
+      "encoding": "utf-8",
+      "git_blob": "d1862f8e6566575221f2a77e08883a203b20c828",
+      "mode": "100644",
+      "path": "research/cell_system_review_20261231/fee_act_production_preparation_r1/controls/prepare.py",
+      "sha256": "51106ed81eb33b45b91a44476f12b94c48a3b8e194ae5d026e5ddefedd2c1fb6"
+    },
+    {
+      "bytes": 21399,
+      "encoding": "utf-8",
+      "git_blob": "4b20a4997796d949b9071d9759cb2263a5d8edf1",
+      "mode": "100644",
+      "path": "research/cell_system_review_20261231/fee_act_production_preparation_r1/controls/qualification_common.py",
+      "sha256": "17732b0b9e8d89908588297067e4c9180e8b6b04dfc61f76fa1261db500b93db"
+    },
+    {
+      "bytes": 13413,
+      "encoding": "utf-8",
+      "git_blob": "348f4381d888fe862f62a6d6b87f84002a111724",
+      "mode": "100644",
+      "path": "research/cell_system_review_20261231/fee_act_production_preparation_r1/controls/read_preparation.py",
+      "sha256": "8ad668ea5c1c7bd3bd2b99bc443bfffa1b464c37986dc1e531b8eb199ce212c2"
+    },
+    {
+      "bytes": 10253,
+      "encoding": "utf-8",
+      "git_blob": "cc2e32d7c560f5a4a5bfc7ae6654c64c572e4832",
+      "mode": "100644",
+      "path": "research/cell_system_review_20261231/fee_act_production_preparation_r1/controls/read_saved.py",
+      "sha256": "151562a55778360ffc7c4e5da7dbc8154b4cce2513f07ee6121ce4082ec69c42"
+    },
+    {
+      "bytes": 14510,
+      "encoding": "utf-8",
+      "git_blob": "5268a843bc383bb23661d74e5e458a551763b0bb",
+      "mode": "100644",
+      "path": "research/cell_system_review_20261231/fee_act_production_preparation_r1/controls/retained_service.py",
+      "sha256": "e6e7bf72c484b7ee950d2e888650f90053b74789d32bf87be13095fb2d4c7c4b"
+    },
+    {
+      "bytes": 4085,
+      "encoding": "utf-8",
+      "git_blob": "c351cf8042748b864f0d7fe80207348c777b5fda",
+      "mode": "100644",
+      "path": "research/cell_system_review_20261231/fee_act_production_preparation_r1/controls/source_rebase.py",
+      "sha256": "24e25c95abe1dc6d951539f79c264dc69502d764e2d55b4e1988c7766191cbd5"
+    },
+    {
+      "bytes": 1139,
+      "encoding": "utf-8",
+      "git_blob": "7b401065fb49e609984275187059228a371e3b2f",
+      "mode": "100644",
+      "path": "research/cell_system_review_20261231/fee_act_production_preparation_r1/controls/stage_entry.py",
+      "sha256": "effa6e1934bf3fdba14ee3098b8ab78a471dbabe94d0de47e12a0488493865ca"
+    },
+    {
+      "bytes": 16169,
+      "encoding": "utf-8",
+      "git_blob": "b0f7fd1bf0ed2fb9cdf96a0affd5a4a7e89cc1f5",
+      "mode": "100644",
+      "path": "research/cell_system_review_20261231/fee_act_production_preparation_r1/controls/verify_download.py",
+      "sha256": "d67f030e97821ae1e316cf13ad20389998f63b21026a53cc53523b784ee03ce6"
+    },
+    {
+      "bytes": 16975,
+      "encoding": "utf-8",
+      "git_blob": "e21d8a48ea3557657f1ca38e5c6861666d8efb52",
+      "mode": "100644",
+      "path": "research/cell_system_review_20261231/fee_act_production_preparation_r1/controls/worker.py",
+      "sha256": "f84ce0ba5fc1358608e08e8dfcc9e8405cce328a3591a2294b70f1a1d4088ffd"
+    },
+    {
+      "bytes": 7377,
+      "encoding": "utf-8",
+      "git_blob": "77d9e85f343e77aea46f3e148152c9f3721c7cbc",
+      "mode": "100644",
+      "path": "research/cell_system_review_20261231/fee_act_production_preparation_r1/harness/fee_act_raw_r0.rs",
+      "sha256": "c1b281b5afb9843673e720b0964a31373fbdbc9f7a94faa1f2baaa3093408839"
+    },
+    {
+      "bytes": 7417,
+      "encoding": "utf-8",
+      "git_blob": "fe56d9e1a591c329fb7878c5dac42c97f65d100d",
+      "mode": "100644",
+      "path": "research/cell_system_review_20261231/fee_act_production_preparation_r1/harness/fee_act_typed_r0.rs",
+      "sha256": "b232080cb975ddf0419830a14421cfd2f32501ac0aa56b460e5b19e0c152634c"
+    },
+    {
+      "bytes": 951996,
+      "encoding": "base64",
+      "git_blob": "274c05656fa18a2d9fce0270658fc914264366ba",
+      "mode": "100644",
+      "path": "research/cell_system_review_20261231/fee_act_production_preparation_r1/inputs/MATHEMATICAL_EXPECTATIONS_R2.zip",
+      "sha256": "06cbb97cfd985a7cfab9cac7dcb951d8abcf5c10cda5eebc97d1cdd3f9822215"
+    },
+    {
+      "bytes": 698297,
+      "encoding": "utf-8",
+      "git_blob": "b8c52f81566628334e097d14663595c301f5981d",
+      "mode": "100644",
+      "path": "research/cell_system_review_20261231/fee_act_production_preparation_r1/inputs/SOURCE_OVERLAY.json",
+      "sha256": "9b9e966af47af8bac9ed7a1c947552db1159af81fed3ef8b7aefb6f2d9e14a02"
+    },
+    {
+      "bytes": 22706,
+      "encoding": "utf-8",
+      "git_blob": "fb26a643d74b98e2fd53bfb912759a138b7d7051",
+      "mode": "100644",
+      "path": "research/cell_system_review_20261231/fee_act_production_preparation_r1/inputs/SOURCE_REBASE_REVIEW.json",
+      "sha256": "5daf4ee16134a1180624acd2fbffdf82fc3d8ddc1eb560c7610cf2581b41516c"
+    },
+    {
+      "bytes": 17616,
+      "encoding": "utf-8",
+      "git_blob": "06da39a5fc24da0e37915099206623295d8b05e1",
+      "mode": "100644",
+      "path": "research/cell_system_review_20261231/fee_act_production_preparation_r1/inputs/captured_examples.json",
+      "sha256": "2fc71bee9264c79bb552e67bcc4ec8a726fd4f08f705fc309938f9acbb840031"
+    },
+    {
+      "bytes": 1712,
+      "encoding": "base64",
+      "git_blob": "ee654f4d0ab071fda1925f762a987d242ba570b2",
+      "mode": "100644",
+      "path": "research/cell_system_review_20261231/fee_act_production_preparation_r1/inputs/model.bin",
+      "sha256": "49527fd80942777109b922a5168c85e4375a3e8a1cf5a543ea0aaece2c643525"
+    },
+    {
+      "bytes": 17584,
+      "encoding": "base64",
+      "git_blob": "b29028ab0e0ec6fb7565cc638a3aa3ed2b0e2366",
+      "mode": "100644",
+      "path": "research/cell_system_review_20261231/fee_act_production_preparation_r1/inputs/native_seed.bin",
+      "sha256": "606fa06fb33cdf953bcff0238e98ec66e38973c9cfc60b28994a03410dfac2c5"
+    },
+    {
+      "bytes": 17584,
+      "encoding": "base64",
+      "git_blob": "97fbb6d518d28109aed5458f4aecc06fbaf3efef",
+      "mode": "100644",
+      "path": "research/cell_system_review_20261231/fee_act_production_preparation_r1/inputs/native_t1.bin",
+      "sha256": "dbf6c2beb9416588cb523520899bdf4b83472e71dc224ac6219a28f5d1fd03ea"
+    },
+    {
+      "bytes": 17584,
+      "encoding": "base64",
+      "git_blob": "c98ae56b2c228a73589a67bbcb4fc4b5a5086a57",
+      "mode": "100644",
+      "path": "research/cell_system_review_20261231/fee_act_production_preparation_r1/inputs/native_t64.bin",
+      "sha256": "3923d900f7626364c021d68177c63d68b6a275f02a42be6e9869ab01cc5bf273"
+    },
+    {
+      "bytes": 547964,
+      "encoding": "utf-8",
+      "git_blob": "d3e81faa8b43f0072235a2810c6bbcf0a29ea868",
+      "mode": "100644",
+      "path": "research/cell_system_review_20261231/fee_act_production_preparation_r1/reference/ACTUAL_PARENTS_F935_R0.json",
+      "sha256": "94aedba0f8b1314c54759b89e173dea7bd47fbc4750fcdba64026e1572424f95"
+    },
+    {
+      "bytes": 1485,
+      "encoding": "utf-8",
+      "git_blob": "5ec305bb1a0c3f40fa83c69b06156002893a4145",
+      "mode": "100644",
+      "path": "research/cell_system_review_20261231/fee_act_production_preparation_r1/reference/ACT_CANDIDATE_R0_TO_REBASED_R1.patch",
+      "sha256": "caa066dcf245c9062e37a78dbaf70028acd17dbcbc1e277d47b180b2e94cda97"
+    },
+    {
+      "bytes": 12072,
+      "encoding": "utf-8",
+      "git_blob": "c0f70dbdd88bd9ddb3652a4a62107053ac4a2998",
+      "mode": "100644",
+      "path": "research/cell_system_review_20261231/fee_act_production_preparation_r1/reference/ACT_SOURCE_REBASE_RESULT_R1.json",
+      "sha256": "71c13a81b2a64da702fbf99f81654be863153db53ad185fc9cc5cf58f26fa528"
+    },
+    {
+      "bytes": 697870,
+      "encoding": "utf-8",
+      "git_blob": "095b02d7e6dd90dce74ed092c0882b721d0efab8",
+      "mode": "100644",
+      "path": "research/cell_system_review_20261231/fee_act_production_preparation_r1/reference/CANONICAL_SOURCE_CAPSULE_R0.json",
+      "sha256": "29dedbf5ae6dda0900e2b29a1fb88ecdb0f5971f340ac382671a97fd6e695d78"
+    },
+    {
+      "bytes": 1486,
+      "encoding": "utf-8",
+      "git_blob": "63d9927203b8c818df6398bf8bbb69c248ab6dd4",
+      "mode": "100644",
+      "path": "research/cell_system_review_20261231/fee_act_production_preparation_r1/reference/FORMAL_QUALIFICATION_UNBOUND_BINDING_R1.json",
+      "sha256": "552e45d68d5e21e67e47bfdf1094b98632a889aacdfa1a220a92d372e709d536"
+    },
+    {
+      "bytes": 20214,
+      "encoding": "utf-8",
+      "git_blob": "df3f0a2db4c136186ad52574d884e98d7cf027ec",
+      "mode": "100644",
+      "path": "research/cell_system_review_20261231/fee_act_production_preparation_r1/reference/FORMAL_QUALIFICATION_UNBOUND_PROTOCOL_R1.json",
+      "sha256": "70cb9ab092740b3cb7056be4c2105aa50b0776a531266be562c4d658f78f5ede"
+    },
+    {
+      "bytes": 9908,
+      "encoding": "utf-8",
+      "git_blob": "f4c11e58b9d4701e54a6b880cc560ec7a5304f0a",
+      "mode": "100644",
+      "path": "research/cell_system_review_20261231/fee_act_production_preparation_r1/reference/FORMAL_QUALIFICATION_WORKFLOW_R1.yml.disabled",
+      "sha256": "ff96aed4d65b8e73851b6941eda02090c7fe31d6ab064363bb8ef771308c2bfc"
+    },
+    {
+      "bytes": 1748,
+      "encoding": "utf-8",
+      "git_blob": "79f9d939bb62698c2c088a92d8e5519dc4ebd1db",
+      "mode": "100644",
+      "path": "research/cell_system_review_20261231/fee_act_production_preparation_r1/reference/NEW_PATH_ABSENCE_R0.json",
+      "sha256": "7e753877fef8d0307a9c7d53d8fb65881d782b4d899e1ee48697b54875a74808"
+    },
+    {
+      "bytes": 1484,
+      "encoding": "utf-8",
+      "git_blob": "a0f8424fb988cbfe441d84c58b66e536984ba1ea",
+      "mode": "100644",
+      "path": "research/cell_system_review_20261231/fee_act_production_preparation_r1/reference/OLD_TO_F935_PARENT_DELTA_R0.patch",
+      "sha256": "fcbc3a3c4ecf6089e6ea24db3f6b6d1b3554dafdcb49319331a6c4d5bbee0ceb"
+    },
+    {
+      "bytes": 22519,
+      "encoding": "utf-8",
+      "git_blob": "faa57cc0db48123e1011f1eb47692cd3bbbcfc3a",
+      "mode": "100644",
+      "path": "research/cell_system_review_20261231/fee_act_production_preparation_r1/reference/ORIGINAL_AGENTS.md",
+      "sha256": "c3f80e8386eb170b00af1e21de40d770c4941e464915687e728e2d14a7e79480"
+    },
+    {
+      "bytes": 2730,
+      "encoding": "utf-8",
+      "git_blob": "bf907d9ec093a157916107c2e98016baff742bd7",
+      "mode": "100644",
+      "path": "research/cell_system_review_20261231/fee_act_production_preparation_r1/reference/ORIGINAL_OWNER49_BAZEL_ENTRY.py",
+      "sha256": "f026e3b0960b07569407fdebcba9757c90ae5d9b3d7e42be31dbfd57b71bf1b6"
+    },
+    {
+      "bytes": 40293,
+      "encoding": "utf-8",
+      "git_blob": "b822878ff6257790ae754a18a494bc87f9d8a929",
+      "mode": "100644",
+      "path": "research/cell_system_review_20261231/fee_act_production_preparation_r1/reference/ORIGINAL_OWNER49_QUALIFIER.py",
+      "sha256": "da96b56dee41098e44062fde16a6b23ed18bc69e6d29f77e854557040abaeec5"
+    },
+    {
+      "bytes": 12121,
+      "encoding": "utf-8",
+      "git_blob": "32881254789739542119229a9a269962ca1e4a1d",
+      "mode": "100644",
+      "path": "research/cell_system_review_20261231/fee_act_production_preparation_r1/reference/ORIGINAL_R3_CUSTODY.py",
+      "sha256": "2c427c858af50874a2dd0d1b28b8cb47559396ec8b8809f3e045fcf543e056ae"
+    },
+    {
+      "bytes": 27774,
+      "encoding": "utf-8",
+      "git_blob": "2e0472dd2450a00726d1904c6b53736742c92c62",
+      "mode": "100644",
+      "path": "research/cell_system_review_20261231/fee_act_production_preparation_r1/reference/ORIGINAL_R3_RETAINED_SERVICE.py",
+      "sha256": "726abe54a432a7fa7fccf4d82fd1b39416e5206dfddf2dc909c4e604c77c4206"
+    },
+    {
+      "bytes": 1179,
+      "encoding": "utf-8",
+      "git_blob": "b458207be886ec2e632117ae1ee912c0bf0036ca",
+      "mode": "100644",
+      "path": "research/cell_system_review_20261231/fee_act_production_preparation_r1/reference/PREBINDING_CHECKLIST_R0.json",
+      "sha256": "ff9625955b63c2ac0dddfafe2a624655ffe6069b307b015b2c92753505f81768"
+    },
+    {
+      "bytes": 3653,
+      "encoding": "utf-8",
+      "git_blob": "cd101587e35d8ac615027d8851eb6393a730f376",
+      "mode": "100644",
+      "path": "research/cell_system_review_20261231/fee_act_production_preparation_r1/reference/PREPARATION_R0_REJECTION_SUMMARY.json",
+      "sha256": "971e20029102ce07859dd88acedea098b2960c7fe2ad8dc87a908141845881c8"
+    },
+    {
+      "bytes": 4015,
+      "encoding": "utf-8",
+      "git_blob": "7c3fdea3ad8536ede3eabb0fbddd6e8beed697f5",
+      "mode": "100644",
+      "path": "research/cell_system_review_20261231/fee_act_production_preparation_r1/reference/PREPARATION_R0_REJECTION_ZH.md",
+      "sha256": "399e97b42be31121eb841bd5c8e26b77b1221059a1fc16e7644e55de9fdc4e06"
+    },
+    {
+      "bytes": 9090,
+      "encoding": "utf-8",
+      "git_blob": "430438a1d097e7876b1168a87439f3c654a2555c",
+      "mode": "100644",
+      "path": "research/cell_system_review_20261231/fee_act_production_preparation_r1/reference/README_UNBOUND_QUALIFICATION_ZH.md",
+      "sha256": "c7163119e71c6a723edf0077513122fc323a94669b4b1869b36147c65679fdd4"
+    },
+    {
+      "bytes": 10289,
+      "encoding": "utf-8",
+      "git_blob": "99025e667aa47a259b104f60066052a8d3b2e891",
+      "mode": "100644",
+      "path": "research/cell_system_review_20261231/fee_act_production_preparation_r1/reference/REUSED_CONTROL_FRAGMENTS_R0.json",
+      "sha256": "1bdee1d83c83327c783ac7988054f535f0850d8b2f38910418979aa967cf2e3c"
+    },
+    {
+      "bytes": 22683,
+      "encoding": "utf-8",
+      "git_blob": "805779ef241f6c5ed6813c327c27970ec53c8e81",
+      "mode": "100644",
+      "path": "research/cell_system_review_20261231/fee_act_production_preparation_r1/reference/SHARED_CLEANUP_E.py",
+      "sha256": "daccf364d408b7238422584e3b1e2d4a2461b42f284ef12d279b4c8d1fac104b"
+    },
+    {
+      "bytes": 547396,
+      "encoding": "utf-8",
+      "git_blob": "d3a708816e5dfd581a3015237e383a268c15dbdc",
+      "mode": "100644",
+      "path": "research/cell_system_review_20261231/fee_act_production_preparation_r1/reference/SOURCE_PARENT_IMAGES_R0.json",
+      "sha256": "59945585f510191afebc1a24d5015c11bbfffab087e51af6a3258521f9494e64"
+    }
+  ],
+  "marker": "[ACT-PRODUCTION-PREPARATION-R1-ONCE]",
+  "publication_binding_static_readback": {
+    "bytes": 5736,
+    "git_blob": "b54853acbb69a850c1d96331236fb38dfdee8afc",
+    "sha256": "749e7b419e7d9992c5716308fec344a3e9a1825f81cad1f3dcc51e70e9917034"
+  },
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "schema": "hepta.act-production-preparation.delivery.r1",
+  "source_or_limits_changes": 0,
+  "status": "publication-rebound-awaiting-root-exact-CAS",
+  "transport": {
+    "bytes": 5225351,
+    "git_blob": "bac8161715b456c6a5046e34209f17d85a8e0d41",
+    "sha256": "21a20b020143f282629194c0644ee2834239fc6ce5544be520c059d690a888de"
+  },
+  "trigger_parent_commit": "33b3d2757b91f142b76acc3d07b2e3d780238778",
+  "workflow": {
+    "bytes": 10035,
+    "git_blob": "2d58df1c42be9e60d12a71f73dbe3dc09557a50b",
+    "sha256": "ae2c76b5fd36fa6423158c31bbc08ff77d9ea62011139258c9ba1d5dae76da93"
+  },
+  "workflow_path": ".github/workflows/hepta-fee-act-production-preparation-r1.yml"
+}

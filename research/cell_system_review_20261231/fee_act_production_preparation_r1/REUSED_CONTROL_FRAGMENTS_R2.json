@@ -1,0 +1,555 @@
+{
+  "G_functional_changes": {
+    "five_new_helpers": [
+      "source_object_identity",
+      "source_symlink_pin",
+      "source_member_pin",
+      "source_namespace",
+      "source_link_rows"
+    ],
+    "separate_operational_literal": "qualification_common.load_capsule preparation-only work prefix r0 -> r1",
+    "six_modified_existing_functions": [
+      "qualification_common.tracked_inventory",
+      "qualification_common.recheck_inventory",
+      "preparation_common.source_names",
+      "preparation_common.capture_revision",
+      "read_preparation.main",
+      "verify_download.verify_preparation_archive"
+    ]
+  },
+  "all_numerical_and_harness_inputs_byte_identical": true,
+  "all_resources_and_phase_limits_unchanged": true,
+  "basis": "exact64 original R0 capsule from original failed run53298011884",
+  "candidate_or_controller_execution": 0,
+  "files": [
+    {
+      "after": {
+        "bytes": 2713,
+        "sha256": "0c89865a6af28e3c7058e9048375d4794820ef07a4042f468ddb6654a854226a"
+      },
+      "before": {
+        "bytes": 2713,
+        "sha256": "0c89865a6af28e3c7058e9048375d4794820ef07a4042f468ddb6654a854226a"
+      },
+      "function_AST_changed": [],
+      "function_AST_identical": [
+        "require"
+      ],
+      "function_added": [],
+      "function_removed": [],
+      "function_text_identical": [
+        "require"
+      ],
+      "path": "controls/bazel_entry.py",
+      "whole_file_byte_identical": true
+    },
+    {
+      "after": {
+        "bytes": 4525,
+        "sha256": "a1fb71a85463315eee971ef40441fc0159edeeef7e0d140aeddd9a611aa8f741"
+      },
+      "before": {
+        "bytes": 4525,
+        "sha256": "a1fb71a85463315eee971ef40441fc0159edeeef7e0d140aeddd9a611aa8f741"
+      },
+      "function_AST_changed": [],
+      "function_AST_identical": [
+        "main"
+      ],
+      "function_added": [],
+      "function_removed": [],
+      "function_text_identical": [
+        "main"
+      ],
+      "path": "controls/collect.py",
+      "whole_file_byte_identical": true
+    },
+    {
+      "after": {
+        "bytes": 8657,
+        "sha256": "97eb5875e1907e355e16704f70b07aa7e0a67c623c452af13803b4e7e8425a46"
+      },
+      "before": {
+        "bytes": 8657,
+        "sha256": "97eb5875e1907e355e16704f70b07aa7e0a67c623c452af13803b4e7e8425a46"
+      },
+      "function_AST_changed": [],
+      "function_AST_identical": [
+        "check_namespace",
+        "control_stream_bound",
+        "encode",
+        "fsync_dir",
+        "namespace",
+        "need",
+        "pidfd_ready",
+        "pin",
+        "read",
+        "read_kernel",
+        "relative",
+        "run_control",
+        "save",
+        "signature",
+        "strict",
+        "write_new"
+      ],
+      "function_added": [],
+      "function_removed": [],
+      "function_text_identical": [
+        "check_namespace",
+        "control_stream_bound",
+        "encode",
+        "fsync_dir",
+        "namespace",
+        "need",
+        "pidfd_ready",
+        "pin",
+        "read",
+        "read_kernel",
+        "relative",
+        "run_control",
+        "save",
+        "signature",
+        "strict",
+        "write_new"
+      ],
+      "path": "controls/custody.py",
+      "whole_file_byte_identical": true
+    },
+    {
+      "after": {
+        "bytes": 4341,
+        "sha256": "66282a2d288d6784dda20a6c886d26036f1492c82dd67c888e839fdf79e5fdd3"
+      },
+      "before": {
+        "bytes": 4341,
+        "sha256": "66282a2d288d6784dda20a6c886d26036f1492c82dd67c888e839fdf79e5fdd3"
+      },
+      "function_AST_changed": [],
+      "function_AST_identical": [
+        "main",
+        "strict"
+      ],
+      "function_added": [],
+      "function_removed": [],
+      "function_text_identical": [
+        "main",
+        "strict"
+      ],
+      "path": "controls/entry.py",
+      "whole_file_byte_identical": true
+    },
+    {
+      "after": {
+        "bytes": 10128,
+        "sha256": "e95b1a157f5fd52cc0d9c818150f1c6bd2033bfc945352b507b52133749ff63a"
+      },
+      "before": {
+        "bytes": 10128,
+        "sha256": "e95b1a157f5fd52cc0d9c818150f1c6bd2033bfc945352b507b52133749ff63a"
+      },
+      "function_AST_changed": [],
+      "function_AST_identical": [
+        "cleanup_original",
+        "exited_without_reap",
+        "group_snapshot",
+        "monitor",
+        "observer_alarm",
+        "process_stat",
+        "read",
+        "reap_only_after_observed_empty",
+        "require",
+        "run",
+        "save",
+        "sha",
+        "signal_original_group",
+        "summary_matches"
+      ],
+      "function_added": [],
+      "function_removed": [],
+      "function_text_identical": [
+        "cleanup_original",
+        "exited_without_reap",
+        "group_snapshot",
+        "monitor",
+        "observer_alarm",
+        "process_stat",
+        "read",
+        "reap_only_after_observed_empty",
+        "require",
+        "run",
+        "save",
+        "sha",
+        "signal_original_group",
+        "summary_matches"
+      ],
+      "path": "controls/held_commands.py",
+      "whole_file_byte_identical": true
+    },
+    {
+      "after": {
+        "bytes": 8264,
+        "sha256": "27b0cc736f7b5c5986ddd8be2a9edbf71fa56b42bbd50688a3f456ea0f719ba1"
+      },
+      "before": {
+        "bytes": 8264,
+        "sha256": "27b0cc736f7b5c5986ddd8be2a9edbf71fa56b42bbd50688a3f456ea0f719ba1"
+      },
+      "function_AST_changed": [],
+      "function_AST_identical": [
+        "main"
+      ],
+      "function_added": [],
+      "function_removed": [],
+      "function_text_identical": [
+        "main"
+      ],
+      "path": "controls/launch.py",
+      "whole_file_byte_identical": true
+    },
+    {
+      "after": {
+        "bytes": 5180,
+        "sha256": "5c92862441d5225dcbcbed37fc34f76dbd6c9b8d75a436ed0c0b9b168562c917"
+      },
+      "before": {
+        "bytes": 5180,
+        "sha256": "5c92862441d5225dcbcbed37fc34f76dbd6c9b8d75a436ed0c0b9b168562c917"
+      },
+      "function_AST_changed": [],
+      "function_AST_identical": [
+        "original_records",
+        "owned",
+        "prepare",
+        "record_bytes",
+        "split_records"
+      ],
+      "function_added": [],
+      "function_removed": [],
+      "function_text_identical": [
+        "original_records",
+        "owned",
+        "prepare",
+        "record_bytes",
+        "split_records"
+      ],
+      "path": "controls/panel_codec.py",
+      "whole_file_byte_identical": true
+    },
+    {
+      "after": {
+        "bytes": 8453,
+        "sha256": "b4853b4629f5379c38dea8089feaeb7345cffbb21ada9fc6d97d60a7e90101f1"
+      },
+      "before": {
+        "bytes": 8855,
+        "sha256": "9399c642e73b741c3ca769e645c656bb9474328bdccbd93eb6f89029098672a1"
+      },
+      "function_AST_changed": [
+        "capture_revision",
+        "source_names"
+      ],
+      "function_AST_identical": [
+        "actual_inventory",
+        "formal_binding",
+        "mutable_start",
+        "proposed_inputs"
+      ],
+      "function_added": [],
+      "function_removed": [],
+      "function_text_identical": [
+        "actual_inventory",
+        "formal_binding",
+        "mutable_start",
+        "proposed_inputs"
+      ],
+      "path": "controls/preparation_common.py",
+      "whole_file_byte_identical": false
+    },
+    {
+      "after": {
+        "bytes": 11662,
+        "sha256": "fb4e06a722d4babe5ebaecd803b26bb92e967f62f7fbd137f7fbfdfe5edb0a66"
+      },
+      "before": {
+        "bytes": 11662,
+        "sha256": "fb4e06a722d4babe5ebaecd803b26bb92e967f62f7fbd137f7fbfdfe5edb0a66"
+      },
+      "function_AST_changed": [],
+      "function_AST_identical": [
+        "main"
+      ],
+      "function_added": [],
+      "function_removed": [],
+      "function_text_identical": [
+        "main"
+      ],
+      "path": "controls/preparation_worker.py",
+      "whole_file_byte_identical": true
+    },
+    {
+      "after": {
+        "bytes": 13783,
+        "sha256": "51106ed81eb33b45b91a44476f12b94c48a3b8e194ae5d026e5ddefedd2c1fb6"
+      },
+      "before": {
+        "bytes": 13783,
+        "sha256": "51106ed81eb33b45b91a44476f12b94c48a3b8e194ae5d026e5ddefedd2c1fb6"
+      },
+      "function_AST_changed": [],
+      "function_AST_identical": [
+        "audit_environment",
+        "environment",
+        "preflight",
+        "stdlib_inventory",
+        "work_for"
+      ],
+      "function_added": [],
+      "function_removed": [],
+      "function_text_identical": [
+        "audit_environment",
+        "environment",
+        "preflight",
+        "stdlib_inventory",
+        "work_for"
+      ],
+      "path": "controls/prepare.py",
+      "whole_file_byte_identical": true
+    },
+    {
+      "after": {
+        "bytes": 21399,
+        "sha256": "17732b0b9e8d89908588297067e4c9180e8b6b04dfc61f76fa1261db500b93db"
+      },
+      "before": {
+        "bytes": 15373,
+        "sha256": "1250d2e37aae3ce55efb27df3344cacaab3a1649e551d87c164b88ebe74889d8"
+      },
+      "function_AST_changed": [
+        "load_capsule",
+        "recheck_inventory",
+        "tracked_inventory"
+      ],
+      "function_AST_identical": [
+        "actions",
+        "control",
+        "product_inventory",
+        "seal_tree",
+        "stream_pin",
+        "tool_inventory",
+        "tree_size",
+        "unique_source_rows",
+        "verified_native_custody",
+        "verify_tools"
+      ],
+      "function_added": [
+        "source_link_rows",
+        "source_member_pin",
+        "source_namespace",
+        "source_object_identity",
+        "source_symlink_pin"
+      ],
+      "function_removed": [],
+      "function_text_identical": [
+        "actions",
+        "control",
+        "product_inventory",
+        "seal_tree",
+        "stream_pin",
+        "tool_inventory",
+        "tree_size",
+        "unique_source_rows",
+        "verified_native_custody",
+        "verify_tools"
+      ],
+      "path": "controls/qualification_common.py",
+      "whole_file_byte_identical": false
+    },
+    {
+      "after": {
+        "bytes": 13413,
+        "sha256": "8ad668ea5c1c7bd3bd2b99bc443bfffa1b464c37986dc1e531b8eb199ce212c2"
+      },
+      "before": {
+        "bytes": 13019,
+        "sha256": "8a6a82109a29ce326fae3f4e8236e9615edf265edad55e1ff578c47af1a3a537"
+      },
+      "function_AST_changed": [
+        "main"
+      ],
+      "function_AST_identical": [],
+      "function_added": [],
+      "function_removed": [],
+      "function_text_identical": [],
+      "path": "controls/read_preparation.py",
+      "whole_file_byte_identical": false
+    },
+    {
+      "after": {
+        "bytes": 10253,
+        "sha256": "151562a55778360ffc7c4e5da7dbc8154b4cce2513f07ee6121ce4082ec69c42"
+      },
+      "before": {
+        "bytes": 10253,
+        "sha256": "151562a55778360ffc7c4e5da7dbc8154b4cce2513f07ee6121ce4082ec69c42"
+      },
+      "function_AST_changed": [],
+      "function_AST_identical": [
+        "audit_raw",
+        "audit_typed",
+        "decode_intent",
+        "decode_return",
+        "expected_owned",
+        "main"
+      ],
+      "function_added": [],
+      "function_removed": [],
+      "function_text_identical": [
+        "audit_raw",
+        "audit_typed",
+        "decode_intent",
+        "decode_return",
+        "expected_owned",
+        "main"
+      ],
+      "path": "controls/read_saved.py",
+      "whole_file_byte_identical": true
+    },
+    {
+      "after": {
+        "bytes": 14510,
+        "sha256": "e6e7bf72c484b7ee950d2e888650f90053b74789d32bf87be13095fb2d4c7c4b"
+      },
+      "before": {
+        "bytes": 14510,
+        "sha256": "e6e7bf72c484b7ee950d2e888650f90053b74789d32bf87be13095fb2d4c7c4b"
+      },
+      "function_AST_changed": [],
+      "function_AST_identical": [
+        "capture_original_cgroup",
+        "command",
+        "directory_info",
+        "directory_key",
+        "group_events",
+        "group_limits",
+        "group_root",
+        "identity",
+        "original_failed_terminal",
+        "show",
+        "stop_original",
+        "tool",
+        "usec"
+      ],
+      "function_added": [],
+      "function_removed": [],
+      "function_text_identical": [
+        "capture_original_cgroup",
+        "command",
+        "directory_info",
+        "directory_key",
+        "group_events",
+        "group_limits",
+        "group_root",
+        "identity",
+        "original_failed_terminal",
+        "show",
+        "stop_original",
+        "tool",
+        "usec"
+      ],
+      "path": "controls/retained_service.py",
+      "whole_file_byte_identical": true
+    },
+    {
+      "after": {
+        "bytes": 4085,
+        "sha256": "24e25c95abe1dc6d951539f79c264dc69502d764e2d55b4e1988c7766191cbd5"
+      },
+      "before": {
+        "bytes": 4085,
+        "sha256": "24e25c95abe1dc6d951539f79c264dc69502d764e2d55b4e1988c7766191cbd5"
+      },
+      "function_AST_changed": [],
+      "function_AST_identical": [
+        "audit",
+        "image_pin"
+      ],
+      "function_added": [],
+      "function_removed": [],
+      "function_text_identical": [
+        "audit",
+        "image_pin"
+      ],
+      "path": "controls/source_rebase.py",
+      "whole_file_byte_identical": true
+    },
+    {
+      "after": {
+        "bytes": 1139,
+        "sha256": "effa6e1934bf3fdba14ee3098b8ab78a471dbabe94d0de47e12a0488493865ca"
+      },
+      "before": {
+        "bytes": 1139,
+        "sha256": "effa6e1934bf3fdba14ee3098b8ab78a471dbabe94d0de47e12a0488493865ca"
+      },
+      "function_AST_changed": [],
+      "function_AST_identical": [
+        "main"
+      ],
+      "function_added": [],
+      "function_removed": [],
+      "function_text_identical": [
+        "main"
+      ],
+      "path": "controls/stage_entry.py",
+      "whole_file_byte_identical": true
+    },
+    {
+      "after": {
+        "bytes": 16169,
+        "sha256": "d67f030e97821ae1e316cf13ad20389998f63b21026a53cc53523b784ee03ce6"
+      },
+      "before": {
+        "bytes": 15644,
+        "sha256": "315c1fd0d2e6df3704f0452137b4dff6d5b61659e9cf78c2b39d236282b25a5e"
+      },
+      "function_AST_changed": [
+        "verify_preparation_archive"
+      ],
+      "function_AST_identical": [
+        "load_zip",
+        "main"
+      ],
+      "function_added": [],
+      "function_removed": [],
+      "function_text_identical": [
+        "load_zip",
+        "main"
+      ],
+      "path": "controls/verify_download.py",
+      "whole_file_byte_identical": false
+    },
+    {
+      "after": {
+        "bytes": 16975,
+        "sha256": "f84ce0ba5fc1358608e08e8dfcc9e8405cce328a3591a2294b70f1a1d4088ffd"
+      },
+      "before": {
+        "bytes": 16975,
+        "sha256": "f84ce0ba5fc1358608e08e8dfcc9e8405cce328a3591a2294b70f1a1d4088ffd"
+      },
+      "function_AST_changed": [],
+      "function_AST_identical": [
+        "main"
+      ],
+      "function_added": [],
+      "function_removed": [],
+      "function_text_identical": [
+        "main"
+      ],
+      "path": "controls/worker.py",
+      "whole_file_byte_identical": true
+    }
+  ],
+  "schema": "hepta.act-preparation.controller-source-delta.r1",
+  "static_only": true
+}

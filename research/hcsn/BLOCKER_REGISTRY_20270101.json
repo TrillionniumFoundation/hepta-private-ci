@@ -3,7 +3,7 @@
   "registry_label": "20270101",
   "timezone": "America/New_York",
   "repository": "TrillionniumFoundation/hepta-private-ci",
-  "as_of_read_main_commit": "56d7be57950f247f11f6acd432ed72382296673b",
+  "as_of_read_main_commit": "5e6f052a4b649ed3e9326a2f02ba79b0a034264b",
   "purpose": "Scoped research navigation; not runtime dispatcher or all-proofs audit.",
   "snapshot": {
     "baseline": "8774b736d7b4a78eee98dd594f6e3f24c14e17d9",
@@ -3119,6 +3119,103 @@
           "sha256": "65ea437c2fdda2a27bc253a48c16d7c7fd13bdd3d1c7f83ccde97fc77a88de9e"
         }
       }
+    },
+    {
+      "id": "CONTROL.event_hold_stopping_time_v1",
+      "status": "closed_within_fixed_scope",
+      "title": "Known-parameter finite prepaid event-hold implementation and original Colab custody",
+      "canonical_entry": "../../tools/hcsn/stateful_linear_operator_20261231_r19/bounded_risk_admission_20270102/runs/event_colab_v1/RESULT_ZH.md",
+      "publication_commit": "5e6f052a4b649ed3e9326a2f02ba79b0a034264b",
+      "closed_scope": "固定已知参数、根预算与时域；准备时预付最大终点，早/零时长关闭不退款、有限非重叠段、精确QP和实际binary64扣款。外部停止时刻与物理执行语义为定理前提。",
+      "actual": {
+        "backend": "HeptaRuntime routed Colab CPU",
+        "scientific_entries": 1,
+        "assertions": 3380,
+        "passed_assertions": 3380,
+        "saved_record_checks": 3658,
+        "saved_record_scientific_replays": 0,
+        "successful_constructors": 17,
+        "constructor_attempts": 48,
+        "prepare_attempts": 84,
+        "successful_prepares": 54,
+        "close_attempts": 71,
+        "successful_closes": 54,
+        "ordinary_rejections": 78,
+        "complete_transition_records": 108,
+        "legacy_compatibility_records": 18,
+        "zero_duration_closes": 9,
+        "positive_prepaid_zero_duration_closes": 7,
+        "wall_seconds": 2.3099328370000194,
+        "cpu_seconds": 2.2643381870000003,
+        "peak_rss_kib": 26340,
+        "physical_execution_observed": false,
+        "actual_stopping_time_observations": 0,
+        "owner_writes": 0,
+        "source_before_after_unchanged": true
+      },
+      "source_freeze_sha256": "2b073296424ce026f588064f9aee2a49d7d3a4fb0557aa3ffd9072300904d4d7",
+      "original_artifact": {
+        "path": "tools/hcsn/stateful_linear_operator_20261231_r19/bounded_risk_admission_20270102/runs/event_colab_v1/HCSN_EVENT_HOLD_V1_RESULTS.zip",
+        "bytes": 142215,
+        "sha256": "a3288b345bbf84747beaf7c0d4b90b8c90009bd7f8c5ff147af7be95f266e77e",
+        "git_blob": "d773c37be6193c8ebd9c7d7fb747d6144f3590bf"
+      },
+      "resource_closure": {
+        "collected": true,
+        "owned_runtime_release_confirmed": true,
+        "owned_kernel_release_confirmed": true,
+        "release_submissions": 1,
+        "original_source_directory_removed": true,
+        "removed_owned_regular_files": 2,
+        "independent_path_absence_confirmed": true,
+        "other_tasks_touched": false,
+        "historical_unknowns_replayed": false
+      },
+      "evidence": [
+        {
+          "path": "tools/hcsn/stateful_linear_operator_20261231_r19/bounded_risk_admission_20270102/runs/event_colab_v1/SUMMARY.json",
+          "git_blob": "4329ebbd2f2b242e1b8d1d922c3e9866e300d9b4"
+        },
+        {
+          "path": "tools/hcsn/stateful_linear_operator_20261231_r19/bounded_risk_admission_20270102/runs/event_colab_v1/READBACK_VERIFICATION.json",
+          "git_blob": "613d1979bc734268ba14420cff4ebf69819d3500"
+        },
+        {
+          "path": "tools/hcsn/stateful_linear_operator_20261231_r19/bounded_risk_admission_20270102/runs/event_colab_v1/PUBLIC_RESOURCE_CLOSURE.json",
+          "git_blob": "f3ac05b5b7e7cc4d69c986833e4a3c290b3e0a06"
+        },
+        {
+          "path": "tools/hcsn/stateful_linear_operator_20261231_r19/bounded_risk_admission_20270102/runs/event_colab_v1/PUBLIC_PUBLISH_MAP.json",
+          "git_blob": "c078749653980dc07925f2a352b23a705c831245"
+        }
+      ],
+      "private_originals": {
+        "filename": "HCSN_Event_Hold_V1_Runtime_Receipts_20270102_4ef88.private.zip",
+        "bytes": 766722,
+        "sha256": "a5b9ab542b48699e1ac2fb320e1986afa020463f97da5ec7055dbc14ff035c31",
+        "location": "Library"
+      },
+      "pre_execution_snapshot_at_33b3d275": {
+        "id": "CONTROL.event_hold_stopping_time_v1",
+        "status": "independent_protocol_frozen_execution_prepared_no_result_yet",
+        "parent_blockers": [
+          "B7"
+        ],
+        "candidate_bytes": 7590,
+        "candidate_sha256": "675503ee90f20dbd68ec80876672a6c68c5e7d41c70bd0f312c6b8f21d523f66",
+        "new_scientific_executions": 0,
+        "scope": "已知固定参数、最大终点预付、停止时刻早/零close不退款、有限非重叠保持和+U空档。实际观察与owner仍未接通。",
+        "next_concrete_action_and_exit": "冻结独立状态模型和协议，验证pending/atomic rejection/深层复制/精确扣款/原固定保持兼容；依实际运行结果登记，不提前继承302检查。",
+        "does_not_close_parent_blockers": true,
+        "theory_publication_commit": "0eadedc41a7a19a2dab9c54875ac99007e93f59b",
+        "source_freeze_sha256": "2b073296424ce026f588064f9aee2a49d7d3a4fb0557aa3ffd9072300904d4d7"
+      },
+      "not_closed": [
+        "Accurate physical observation, actual stopping-time measurability, gating and +U execution",
+        "Posterior-weighted control and general partial observation",
+        "Actual owner, NDU costs, task benefit and general adapted optimality"
+      ],
+      "does_not_close_parent_blockers": true
     }
   ],
   "blockers": [
@@ -3289,8 +3386,8 @@
       "status": "open",
       "priority": 2,
       "area": "shared_budget_clock_ndu",
-      "current_gap": "完整原J常值优化已达五个预定全域误差目标：四组降费、高费组保持+U；原保持投影高费反例保留。事件触发保持、共享隐藏漂移后验、一般适应最优反馈、真实WAIT/观察/失败/回滚费用、J/V与NDU、owner及任务仍开放。",
-      "next_concrete_action_and_exit": "完成停止时刻预付账本和共享静态漂移独立参考资格；随后连接真实forecast→保持→ACT→owner/effect链，按原费用与观察合同检验收益和恢复。",
+      "current_gap": "完整原J常值优化五个预定全域误差目标已达成；已知参数事件保持另经Colab3380检查和3658保存原件核验，原高费反例保留。共享隐藏漂移后验、一般适应最优反馈、真实WAIT/观察/失败/回滚费用、J/V与NDU、owner及任务仍开放。",
+      "next_concrete_action_and_exit": "完成共享静态漂移观察独立参考与后验预算组合资格；随后连接真实forecast→保持→ACT→owner/effect链，按原费用与观察合同检验收益和恢复。",
       "closed_subscopes": [
         "B7.fixed_dual_feedback_v1",
         "NDU.full_cost_acceptance_hia_r0",
@@ -3301,7 +3398,8 @@
         "CONTROL.bounded_risk_admission_v1",
         "CONTROL.continuous_hold_budget_v2",
         "CONTROL.constant_original_cost_v1",
-        "CONTROL.constant_policy_original_J_optimizer_v1"
+        "CONTROL.constant_policy_original_J_optimizer_v1",
+        "CONTROL.event_hold_stopping_time_v1"
       ],
       "historical_snapshot_entry": {
         "path": "research/ndu_portfolio_continuation_20261229/hcsn_clock_ndu_interface_v2/ROOT_INTERFACE_V2_ZH.md",
@@ -3346,7 +3444,8 @@
         "github_originals_confirmed": true
       },
       "previous_gap_at_142afe5d": "固定小图反馈、连续单 Cell V4 和本地及独立 pocket4 森林预算面板 V5 各有有限资格。连续单 Cell 固定风险上界已降至 .3243182328966097≤.35，旧 V2 宽界仍保留；森林资格不提供多 Cell 连续风险证明。同风险微小 J 收益、多 Cell 联合真实消费/WAIT、共同实际费用、有符号 J/V 与 NDU Q32、生产 owner/pending/receipt 和采用仍未闭合。",
-      "previous_gap_at_db55fb91": "原 fixed-dual、单Cell连续V4、森林V5之后，新增有界多Cell最小风险、固定网格连续保持预算和常数动作完整原费用。保持策略的四个同原ε对照三降一升，未构成同实际风险或全方位收益。一般最优反馈、部分观察实际适应性、真实WAIT/观察/失败/回滚费用、J/V与NDU Q32、生产owner和任务采用仍开放。"
+      "previous_gap_at_db55fb91": "原 fixed-dual、单Cell连续V4、森林V5之后，新增有界多Cell最小风险、固定网格连续保持预算和常数动作完整原费用。保持策略的四个同原ε对照三降一升，未构成同实际风险或全方位收益。一般最优反馈、部分观察实际适应性、真实WAIT/观察/失败/回滚费用、J/V与NDU Q32、生产owner和任务采用仍开放。",
+      "previous_gap_at_33b3d275": "完整原J常值优化已达五个预定全域误差目标：四组降费、高费组保持+U；原保持投影高费反例保留。事件触发保持、共享隐藏漂移后验、一般适应最优反馈、真实WAIT/观察/失败/回滚费用、J/V与NDU、owner及任务仍开放。"
     },
     {
       "id": "B8",
@@ -3482,7 +3581,7 @@
   "all_project_blockers_closed": false,
   "all_proofs_semantically_audited": false,
   "twenty_hours_completed_claimed": false,
-  "consolidation_policy": "README仍是唯一当前入口，机器台账保存精确来源，人读表总结退出条件。db55fb91的44个闭合包对象保持，新加常值原J优化与PRED结构合同2个限定范围；优化器原未运行快照保存在其后继包内。失败、UNKNOWN、冻结依赖、wire/profile和原不利结果均保留。",
+  "consolidation_policy": "README仍是唯一当前入口，机器台账保存精确来源，人读表总结退出条件。33b3d275的46个闭合包对象保持，新增已知参数事件保持与其原Colab资源闭合限定范围；原未运行快照保存在后继包内。失败、UNKNOWN、冻结依赖、wire/profile和原不利结果均保留。",
   "in_progress_work_packages": [
     {
       "id": "B2.full_state_kernel_v2",
@@ -3618,23 +3717,8 @@
       "current_scope_note": "以上 status、qualification_passed、next action 及 latest_execution 是原 V2 的历史事实；V4 已在固定单 Cell/全观测/单事件范围给出连续风险可行证据。原 V2 不重写为通过，其他范围与同风险微小增益仍未关闭。"
     },
     {
-      "id": "CONTROL.event_hold_stopping_time_v1",
-      "status": "independent_protocol_frozen_execution_prepared_no_result_yet",
-      "parent_blockers": [
-        "B7"
-      ],
-      "candidate_bytes": 7590,
-      "candidate_sha256": "675503ee90f20dbd68ec80876672a6c68c5e7d41c70bd0f312c6b8f21d523f66",
-      "new_scientific_executions": 0,
-      "scope": "已知固定参数、最大终点预付、停止时刻早/零close不退款、有限非重叠保持和+U空档。实际观察与owner仍未接通。",
-      "next_concrete_action_and_exit": "冻结独立状态模型和协议，验证pending/atomic rejection/深层复制/精确扣款/原固定保持兼容；依实际运行结果登记，不提前继承302检查。",
-      "does_not_close_parent_blockers": true,
-      "theory_publication_commit": "0eadedc41a7a19a2dab9c54875ac99007e93f59b",
-      "source_freeze_sha256": "2b073296424ce026f588064f9aee2a49d7d3a4fb0557aa3ffd9072300904d4d7"
-    },
-    {
       "id": "CONTROL.shared_static_drift_observation_v1",
-      "status": "theory_reviewed_implementation_and_independent_protocol_in_progress",
+      "status": "independent_protocol_frozen_colab_execution_submitted_result_pending",
       "parent_blockers": [
         "B1",
         "B4",
@@ -3642,12 +3726,35 @@
       ],
       "theory_git_blob": "2bec8b96b3eb07ee023b5097e51d05410a59f33a",
       "source_provenance_git_blob": "fff9cfa607ba9b1fea97b001013f8a3ecf4e0063",
-      "new_scientific_executions": 0,
+      "new_scientific_executions": null,
       "scope": "共同静态隐藏漂移、其他物理相同；完整首达/reset观察后验、含cross-term的分离生成元、共同+U混合最小风险和后验预付条件期望预算。",
       "counterexample": "以段首后验按相关随机实际时长退款可低估风险；反例保留。",
       "next_concrete_action_and_exit": "最小观察/后验模块与独立killed-density/首达参考先冻结，后唯一有限数值资格；准确观察、实际执行及一般噪声过滤另验。",
       "does_not_close_parent_blockers": true,
-      "theory_publication_commit": "0eadedc41a7a19a2dab9c54875ac99007e93f59b"
+      "theory_publication_commit": "0eadedc41a7a19a2dab9c54875ac99007e93f59b",
+      "source_freeze_sha256": "6d768eb6559a035e61aaf26d227ebbcc479f8d86e65c9a51347d3b879b30acda",
+      "frozen_source_count": 17,
+      "execution_submission_count": 1,
+      "scientific_result_confirmed": false,
+      "scope_note": "The original execution request is submitted. Scientific entry and result are not yet confirmed in this registry snapshot.",
+      "pre_execution_snapshot_at_33b3d275": {
+        "id": "CONTROL.shared_static_drift_observation_v1",
+        "status": "theory_reviewed_implementation_and_independent_protocol_in_progress",
+        "parent_blockers": [
+          "B1",
+          "B4",
+          "B7"
+        ],
+        "theory_git_blob": "2bec8b96b3eb07ee023b5097e51d05410a59f33a",
+        "source_provenance_git_blob": "fff9cfa607ba9b1fea97b001013f8a3ecf4e0063",
+        "new_scientific_executions": 0,
+        "scope": "共同静态隐藏漂移、其他物理相同；完整首达/reset观察后验、含cross-term的分离生成元、共同+U混合最小风险和后验预付条件期望预算。",
+        "counterexample": "以段首后验按相关随机实际时长退款可低估风险；反例保留。",
+        "next_concrete_action_and_exit": "最小观察/后验模块与独立killed-density/首达参考先冻结，后唯一有限数值资格；准确观察、实际执行及一般噪声过滤另验。",
+        "does_not_close_parent_blockers": true,
+        "theory_publication_commit": "0eadedc41a7a19a2dab9c54875ac99007e93f59b"
+      },
+      "confirmed_scientific_results": 0
     },
     {
       "id": "CONTROL.posterior_bound_hold_consumer_v1",
@@ -3678,7 +3785,7 @@
   ],
   "resource_diagnostics_20270102": {
     "scope": "ROG original upload errno122 root cause",
-    "status": "root_cause_observed_cloud_upload_not_recovered",
+    "status": "original_tmp_quota_unchanged_new_documented_home_source_colab_request_completed",
     "tmp_filesystem": "tmpfs with usrquota",
     "current_uid_block_hardlimit_bytes": 52695576576,
     "current_uid_block_softlimit_bytes": 52695576576,
@@ -3691,13 +3798,38 @@
     "quota_modified": false,
     "old_unknown_replayed": false,
     "original_upload_history_still_unknown": true,
-    "new_cloud_scientific_executions": 0,
+    "new_cloud_scientific_executions": 1,
     "private_originals": {
       "library_filename": "HCSN_ROG_Quota_Diagnosis_20270102_4ef88.private.zip",
       "bytes": 13319,
       "sha256": "732858294c9f4dfb24c865ed9cd4bef3fc7805160f5009e105fb4250783cf5c5"
     },
     "existing_runtime_route_allows_home_source_input": true,
-    "new_colab_request": "Separate frozen event-hold request being prepared through the current supported route; no scientific result yet."
+    "new_colab_request": "A separate frozen event-hold Colab request completed with 3380 assertions, collected originals and confirmed owned resource release. Original historical UNKNOWN operations remain unresolved.",
+    "pre_event_snapshot_at_33b3d275": {
+      "scope": "ROG original upload errno122 root cause",
+      "status": "root_cause_observed_cloud_upload_not_recovered",
+      "tmp_filesystem": "tmpfs with usrquota",
+      "current_uid_block_hardlimit_bytes": 52695576576,
+      "current_uid_block_softlimit_bytes": 52695576576,
+      "current_uid_current_space_bytes": 52695576576,
+      "current_uid_remaining_bytes": 0,
+      "whole_tmp_free_gb_display": 13.17,
+      "home_ext4_free_gb_display": 271,
+      "read_only_diagnostic_jobs": 4,
+      "files_deleted": 0,
+      "quota_modified": false,
+      "old_unknown_replayed": false,
+      "original_upload_history_still_unknown": true,
+      "new_cloud_scientific_executions": 0,
+      "private_originals": {
+        "library_filename": "HCSN_ROG_Quota_Diagnosis_20270102_4ef88.private.zip",
+        "bytes": 13319,
+        "sha256": "732858294c9f4dfb24c865ed9cd4bef3fc7805160f5009e105fb4250783cf5c5"
+      },
+      "existing_runtime_route_allows_home_source_input": true,
+      "new_colab_request": "Separate frozen event-hold request being prepared through the current supported route; no scientific result yet."
+    },
+    "new_colab_scope": "CONTROL.event_hold_stopping_time_v1"
   }
 }

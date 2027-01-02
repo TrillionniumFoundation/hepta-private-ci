@@ -1,0 +1,356 @@
+{
+  "checkpoint_tensor_words_cast": 68592,
+  "cross_environment_bitwise_prediction_claimed": false,
+  "elapsed_seconds": 3.719210890999875,
+  "environment": {
+    "actual_rlimits": {
+      "AS": [
+        17179869184,
+        17179869184
+      ],
+      "CORE": [
+        0,
+        0
+      ],
+      "CPU": [
+        550,
+        560
+      ],
+      "DATA": [
+        -1,
+        -1
+      ],
+      "FSIZE": [
+        4194304,
+        4194304
+      ],
+      "NOFILE": [
+        64,
+        64
+      ],
+      "NPROC": [
+        -1,
+        -1
+      ]
+    },
+    "affinity": [
+      0
+    ],
+    "distribution_records": {
+      "Jinja2": {
+        "record_sha256": "4551b3fb657b85a9f01e961c0f8a235da65d758149b619400211964b3ac02bdc",
+        "version": "3.1.6"
+      },
+      "MarkupSafe": {
+        "record_sha256": "c00aea66bcba50b57a09ac3aac1e95d00326c3165115dab5f2d1e4aa7f9efd7c",
+        "version": "3.0.4"
+      },
+      "filelock": {
+        "record_sha256": "d51b0cc6caf04d0882dfb76f138fd66f73dff389d6197af6f79242acf01e8b92",
+        "version": "4.6.1"
+      },
+      "fsspec": {
+        "record_sha256": "49d74c7ad21b7267b1843b7e95c11bc559cf91a9790f14eaa62071304e137e9a",
+        "version": "2026.6.0"
+      },
+      "mpmath": {
+        "record_sha256": "09cbd04e87d0c5ab64aab08291b31883e4ea27e8d2c640710e0beb1995e86b9b",
+        "version": "1.3.0"
+      },
+      "networkx": {
+        "record_sha256": "0403c7ac1516dc6dc03a4f0d8256c3b5d333c5721e6ab116c9f2b37fdeb6eb30",
+        "version": "3.7"
+      },
+      "numpy": {
+        "record_sha256": "20c373787d3eb7b5ed388a657ba815c38422033040fc204ea2363e0e9d04abea",
+        "version": "2.4.6"
+      },
+      "setuptools": {
+        "record_sha256": "03f770e022ed5af62052917e3441590b97d7f58ee66e514c343861cc38866d47",
+        "version": "84.2.1"
+      },
+      "sympy": {
+        "record_sha256": "a97f0958392c4e9c63c517d96da08bacd1e7614bf141a3de9a7a2b15a272a5d1",
+        "version": "1.14.0"
+      },
+      "torch": {
+        "record_sha256": "cdd46a03f32c890051a03a1d2c2c516d3c0cd2aa7c7db545e45d68d1aa8c535d",
+        "version": "2.14.1+cpu"
+      },
+      "typing_extensions": {
+        "record_sha256": "9e07fea845cac76293d927afa7157a14ecba39b318bc8af236b8de530b7656c1",
+        "version": "4.16.0"
+      }
+    },
+    "euid": 0,
+    "free_disk_bytes": 115548409856,
+    "gpu_initialized": false,
+    "interop_threads": 1,
+    "numpy": "2.4.6",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "process_status": {
+      "CapEff": "00000000a82c25fb",
+      "CapPrm": "00000000a82c25fb",
+      "NoNewPrivs": "0",
+      "Threads": "1",
+      "VmPeak": "631504 kB",
+      "VmRSS": "242608 kB",
+      "VmSize": "622784 kB"
+    },
+    "python": "3.13.18",
+    "python_executable": "/usr/bin/python3",
+    "python_full": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+    "torch": "2.14.1+cpu",
+    "torch_configuration": "PyTorch built with:\n  - GCC 13.3\n  - C++ Version: 202002\n  - Intel(R) oneAPI Math Kernel Library Version 2024.2-Product Build 20240605 for Intel(R) 64 architecture applications\n  - Intel(R) MKL-DNN v3.12.0 (Git Hash 80afa71049cd69a3df32adcccb623b12cd7baa22)\n  - OpenMP 201511 (a.k.a. OpenMP 4.5)\n  - LAPACK is enabled (usually provided by MKL)\n  - NNPACK is enabled\n  - CPU capability usage: AVX2\n  - Build settings: BLAS_INFO=mkl, BUILD_TYPE=Release, COMMIT_SHA=5c4886908584029761b579af026dcfb627c84070, CUDA_FLAGS= -DLIBCUDACXX_ENABLE_SIMPLIFIED_COMPLEX_OPERATIONS -Xfatbin -compress-all  -Wno-deprecated-gpu-targets --expt-extended-lambda -DCUB_WRAPPED_NAMESPACE=at_cuda_detail -DDISABLE_CUSPARSE_DEPRECATED -DCUDA_HAS_FP16=1 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -DC10_NODEPRECATED, CXX_COMPILER=/opt/rh/gcc-toolset-13/root/usr/bin/c++, CXX_FLAGS= -fvisibility-inlines-hidden -DUSE_PTHREADPOOL -DNDEBUG -DUSE_KINETO -DUSE_FBGEMM -DUSE_PYTORCH_QNNPACK -DSYMBOLICATE_MOBILE_DEBUG_HANDLE -O2 -fPIC -DC10_NODEPRECATED -Wall -Wextra -Werror=return-type -Werror=non-virtual-dtor -Werror=range-loop-construct -Werror=bool-operation -Wnarrowing -Wno-missing-field-initializers -Wno-unknown-pragmas -Wno-unused-parameter -Wno-strict-overflow -Wno-strict-aliasing -Wno-stringop-overflow -Wsuggest-override -Wno-psabi -Wno-error=old-style-cast -faligned-new -Wno-maybe-uninitialized -fno-math-errno -fno-trapping-math -Werror=format -Wno-dangling-reference -Wno-error=dangling-reference -Wno-stringop-overflow, LAPACK_INFO=mkl, PERF_WITH_AVX=1, PERF_WITH_AVX2=1, TORCH_VERSION=2.14.1, USE_CUDA=0, USE_CUDNN=OFF, USE_CUSPARSELT=OFF, USE_GFLAGS=OFF, USE_GLOG=OFF, USE_GLOO=ON, USE_HIPSPARSELT=OFF, USE_MKL=ON, USE_MKLDNN=ON, USE_MPI=OFF, USE_NCCL=OFF, USE_NNPACK=ON, USE_OPENMP=ON, USE_ROCM=OFF, USE_ROCM_KERNEL_ASSERT=OFF, USE_XCCL=OFF, USE_XPU=OFF, \n",
+    "torch_cuda_build": null,
+    "torch_threads": 1,
+    "uid": 0
+  },
+  "final_process_status": {
+    "CapEff": "00000000a82c25fb",
+    "CapPrm": "00000000a82c25fb",
+    "NoNewPrivs": "0",
+    "Threads": "1",
+    "VmPeak": "631504 kB",
+    "VmRSS": "242672 kB",
+    "VmSize": "622784 kB"
+  },
+  "image_tensor_count": 22,
+  "image_tensor_identities": {
+    "image.decoder.0.bias": {
+      "device": "cpu",
+      "dtype": "torch.float64",
+      "sha256": "50363aec11f5a1b976a87b2932494b086a8d89f470bbcf2c8a7e8989f76df31b",
+      "shape": [
+        64
+      ]
+    },
+    "image.decoder.0.weight": {
+      "device": "cpu",
+      "dtype": "torch.float64",
+      "sha256": "48aa123b0b57b8e01d1fa3a0b0517d8f405d1ca1d7b911142479ef0b4b25803c",
+      "shape": [
+        64,
+        128
+      ]
+    },
+    "image.decoder.2.bias": {
+      "device": "cpu",
+      "dtype": "torch.float64",
+      "sha256": "b9d2799c408baf11d7fc5a30053ff578e613388c3d9e06e3396220e5013fc80b",
+      "shape": [
+        784
+      ]
+    },
+    "image.decoder.2.weight": {
+      "device": "cpu",
+      "dtype": "torch.float64",
+      "sha256": "e005018210abc5135a3afa0b5ecc55f98175873b0aee6b259b598a0ad5b05136",
+      "shape": [
+        784,
+        64
+      ]
+    },
+    "image.stem.blocks.0.drive.bias": {
+      "device": "cpu",
+      "dtype": "torch.float64",
+      "sha256": "1f429986e275b62d4d2659f0f52f2ef8ed70818d0fd6de0bc46f063de62efc14",
+      "shape": [
+        32
+      ]
+    },
+    "image.stem.blocks.0.drive.weight": {
+      "device": "cpu",
+      "dtype": "torch.float64",
+      "sha256": "b3e5b7995c1c9ca3977a271e0a07353778500ef8f852bec47e6db4abbc667d59",
+      "shape": [
+        32,
+        32
+      ]
+    },
+    "image.stem.blocks.0.gate.bias": {
+      "device": "cpu",
+      "dtype": "torch.float64",
+      "sha256": "688c8983082f329694dba7e4c2e0fe23cb8fe1c5836705e79fd7259412642a72",
+      "shape": [
+        32
+      ]
+    },
+    "image.stem.blocks.0.gate.weight": {
+      "device": "cpu",
+      "dtype": "torch.float64",
+      "sha256": "a0dfe8ff35cded95781bfa79d798aefbc29a9bf7eae6533ab59b1ed7495aaea6",
+      "shape": [
+        32,
+        32
+      ]
+    },
+    "image.stem.blocks.0.out.bias": {
+      "device": "cpu",
+      "dtype": "torch.float64",
+      "sha256": "b959eeb9acddea45609bd3c14e4ef37092069ca47f5896d4263341ec24b5c54d",
+      "shape": [
+        32
+      ]
+    },
+    "image.stem.blocks.0.out.weight": {
+      "device": "cpu",
+      "dtype": "torch.float64",
+      "sha256": "103d8c6e23fc0e8b2b35d8eb16d1a6f7aef1d63810903c265c7547107cc3f740",
+      "shape": [
+        32,
+        32
+      ]
+    },
+    "image.stem.blocks.0.time.bias": {
+      "device": "cpu",
+      "dtype": "torch.float64",
+      "sha256": "7ad417021d25df07a819547708678b59d2c19c0fc8c76862fa499044cdc82794",
+      "shape": [
+        32
+      ]
+    },
+    "image.stem.blocks.0.time.weight": {
+      "device": "cpu",
+      "dtype": "torch.float64",
+      "sha256": "d47cf71e02b2e04fb6ef9906dad9fb9e569b1d51aa02c461362e9c8a263efdb0",
+      "shape": [
+        32,
+        32
+      ]
+    },
+    "image.stem.blocks.1.drive.bias": {
+      "device": "cpu",
+      "dtype": "torch.float64",
+      "sha256": "fd60c83eefb544c590640e901cddebe47b1c9552a17a0df305f244c0a6a4f117",
+      "shape": [
+        32
+      ]
+    },
+    "image.stem.blocks.1.drive.weight": {
+      "device": "cpu",
+      "dtype": "torch.float64",
+      "sha256": "9e0e2d9f2f9f57d86d3d4993c087d708a0a228a9b892ea2fd40779a28190adb6",
+      "shape": [
+        32,
+        32
+      ]
+    },
+    "image.stem.blocks.1.gate.bias": {
+      "device": "cpu",
+      "dtype": "torch.float64",
+      "sha256": "4fcfc6cefd0a9d1e4f3c7f981e61c8a8eba1446f7babf957a71f79bf61bc5eca",
+      "shape": [
+        32
+      ]
+    },
+    "image.stem.blocks.1.gate.weight": {
+      "device": "cpu",
+      "dtype": "torch.float64",
+      "sha256": "4d12d60d95564b98ac4d5b0529f9425b7ae90815db652b1a3ae4c2a2da5301ed",
+      "shape": [
+        32,
+        32
+      ]
+    },
+    "image.stem.blocks.1.out.bias": {
+      "device": "cpu",
+      "dtype": "torch.float64",
+      "sha256": "efdafdf070d54114798119ddfb1d2e174fad058de89eab595c8a0b71869c21b7",
+      "shape": [
+        32
+      ]
+    },
+    "image.stem.blocks.1.out.weight": {
+      "device": "cpu",
+      "dtype": "torch.float64",
+      "sha256": "9b1f5fa1490afce5988953c237ae0dc146de8551852f8c057ada9f86fbecd4cc",
+      "shape": [
+        32,
+        32
+      ]
+    },
+    "image.stem.blocks.1.time.bias": {
+      "device": "cpu",
+      "dtype": "torch.float64",
+      "sha256": "f9328ee10f5ef11f6b2e3980ee6615e197010bc0525d85729021d643bfb8fc76",
+      "shape": [
+        32
+      ]
+    },
+    "image.stem.blocks.1.time.weight": {
+      "device": "cpu",
+      "dtype": "torch.float64",
+      "sha256": "a6a5d11cc83f45429f6dd205201730b167bd760055bc735da38ec79c37b4057e",
+      "shape": [
+        32,
+        32
+      ]
+    },
+    "image.stem.input_projection.bias": {
+      "device": "cpu",
+      "dtype": "torch.float64",
+      "sha256": "0432c65236b25d1e858f93d2513bc7204ba1b41914994a669f7a74d4bd71d117",
+      "shape": [
+        32
+      ]
+    },
+    "image.stem.input_projection.weight": {
+      "device": "cpu",
+      "dtype": "torch.float64",
+      "sha256": "1c870a0fa6e4d8eb111a92e6cdd227a8cc932110220ab9e0e2ff71d5ea33b917",
+      "shape": [
+        32,
+        28
+      ]
+    }
+  },
+  "input_identities_after": {
+    "INPUT_MANIFEST.json": {
+      "bytes": 90792,
+      "sha256": "c17e123ebb9951eeb019404fb664f20fda1a2b249a90a6d388ffe68f5b29013b"
+    },
+    "image.config.json": {
+      "bytes": 1267,
+      "sha256": "15e1ea37abf65fdcc5bbb32b3e5d9a0fcb989b5845bf4f97e950f5932520c6d9"
+    },
+    "image.pt": {
+      "bytes": 282357,
+      "sha256": "d15731bcec16ef98f802b2a0f996966b5b7064917d1a5113c723ac5710c73185"
+    },
+    "image.train.u8": {
+      "bytes": 50176,
+      "sha256": "d247b7888d2ec3e48dc395f27ac4ee6427e13dbf5bd98e29d7e22c308b198248"
+    }
+  },
+  "input_identities_before": {
+    "INPUT_MANIFEST.json": {
+      "bytes": 90792,
+      "sha256": "c17e123ebb9951eeb019404fb664f20fda1a2b249a90a6d388ffe68f5b29013b"
+    },
+    "image.config.json": {
+      "bytes": 1267,
+      "sha256": "15e1ea37abf65fdcc5bbb32b3e5d9a0fcb989b5845bf4f97e950f5932520c6d9"
+    },
+    "image.pt": {
+      "bytes": 282357,
+      "sha256": "d15731bcec16ef98f802b2a0f996966b5b7064917d1a5113c723ac5710c73185"
+    },
+    "image.train.u8": {
+      "bytes": 50176,
+      "sha256": "d247b7888d2ec3e48dc395f27ac4ee6427e13dbf5bd98e29d7e22c308b198248"
+    }
+  },
+  "loss_evaluations": 0,
+  "model_constructions": 0,
+  "model_forwards": 0,
+  "ndu_roots": 0,
+  "original_tuple_equal": false,
+  "phase": "complete",
+  "producer_imported_without_model_construction": true,
+  "request_id": "ndu-image-law-import-probe-288d085a-20270102-v2",
+  "resource_scope": "inherited private CPU600 child limits; this probe adds 60-second alarm; no cgroup or aggregate hard limit claimed",
+  "schema": "hepta.image-law-import-only-probe-result.v1",
+  "speech_checkpoint_reads": 0,
+  "success": true
+}

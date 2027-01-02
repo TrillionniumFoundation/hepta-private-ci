@@ -37,6 +37,11 @@ use crate::decide_with_signed_longitudinal_evidence_v3;
 use crate::future_window_signing_payload_v1;
 use crate::longitudinal_evaluation_signing_payload_v3;
 
+#[path = "self_evolution_artifact.rs"]
+mod artifact_binding;
+pub use artifact_binding::ArtifactBoundSelfEvolutionSelectionV1;
+pub use artifact_binding::bind_self_evolution_artifacts_v1;
+
 const MAX_DATASET_RECORDS: u32 = 1_000_000;
 
 #[derive(Clone, Debug, Eq, PartialEq)]

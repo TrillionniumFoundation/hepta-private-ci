@@ -1,0 +1,33 @@
+--- 40ee/certificate.py
++++ v2/certificate.py
+@@ -158,18 +158,20 @@
+                 k, alpha = picked
+                 df, dm = alpha * gl / 2, 2 * ar * alpha
+                 du = df / AH
+-                checks = {
+-                    "dyadic_and_largest":alpha.numerator == 1 and
++                checks = {}
++                predicates = (
++                    ("dyadic_and_largest", lambda: alpha.numerator == 1 and
+                         alpha.denominator == 1 << k and 0 <= k <= 1074 and
+-                        0 < alpha <= cap < 2 * alpha,
+-                    "all_three_caps":alpha <= 1 and L_BOUND * alpha <= gl and alpha <= 2 * ar,
+-                    "F_remainder":alpha * gl - L_BOUND * alpha * alpha / 2 >= df > 0,
+-                    "mean_MSE_remainder":4 * ar * alpha - alpha * alpha >= dm > 0,
+-                    "inverse_transfer":du * AH == df and AH > LAM >= 0,
+-                    "monotone_support":0 <= 4 * BETA <= 1 and Q_BOUND == F(1, 2)}
+-                for name, ok in checks.items():
++                        0 < alpha <= cap < 2 * alpha),
++                    ("all_three_caps", lambda: alpha <= 1 and L_BOUND * alpha <= gl and alpha <= 2 * ar),
++                    ("F_remainder", lambda: alpha * gl - L_BOUND * alpha * alpha / 2 >= df > 0),
++                    ("mean_MSE_remainder", lambda: 4 * ar * alpha - alpha * alpha >= dm > 0),
++                    ("inverse_transfer", lambda: du * AH == df and AH > LAM >= 0),
++                    ("monotone_support", lambda: 0 <= 4 * BETA <= 1 and Q_BOUND == F(1, 2)))
++                for name, predicate in predicates:
+                     inc(work, "step_checks")
+-                    require(ok, "finite-step check: " + name)
++                    checks[name] = predicate()
++                    require(checks[name], "finite-step check: " + name)
+                 case.update(status="CERTIFIED_IDEAL_OOF_DUAL_RETENTION_STEP",
+                     alpha=alpha, dyadic_exponent=-k, delta_F_lower=df,
+                     delta_U_lower=du, mean_speech_OOF_MSE_decrease_lower=dm,

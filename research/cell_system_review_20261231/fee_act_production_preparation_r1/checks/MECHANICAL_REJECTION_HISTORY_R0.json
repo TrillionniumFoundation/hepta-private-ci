@@ -1,0 +1,42 @@
+{
+  "AD_first": {
+    "cause": "Small fixture requested a 256MiB read under 256MiB AS. Fixed test-only fixture archive cap1MiB; production control unchanged.",
+    "completed_checks": 39,
+    "exit_code": 1,
+    "failure": {
+      "bytes": 3431,
+      "sha256": "45eb6fa69886bef6efa7b8af9e93bcb0a7485a13dc9e214d94b089eba27a0f53"
+    }
+  },
+  "AD_next": {
+    "checks": 94,
+    "exit_code": 0,
+    "result": {
+      "bytes": 8307,
+      "sha256": "e8b3e23a6cbfe946eeb30002b89463aef680ff78cc680d3c48ba7cc4d63fd6df"
+    }
+  },
+  "EF_first": {
+    "cause": "Regression AST function extraction omitted inventory final LF. Only comparison adds final LF; all18 controls unchanged.",
+    "completed_checks": 6,
+    "exit_code": 1,
+    "failure": {
+      "bytes": 4794,
+      "sha256": "682ccbbff1a60f948325af6b89dd3f2f04cb864651429409edfe555059312178"
+    }
+  },
+  "EF_next": {
+    "checks": 93,
+    "exit_code": 0,
+    "result": {
+      "bytes": 16539,
+      "sha256": "b84f2c0bf84f6b94e6d50841eb1458f3b6f73d2337c71c22cfbb815c1e3f78a1"
+    }
+  },
+  "application_native": 0,
+  "compiler": 0,
+  "is_full_private_failure_trace": false,
+  "private_original_requests_tools_and_trace_retained": true,
+  "real_service_cgroup_pidfd_qualification": false,
+  "schema": "fee-act.production.mechanical-rejection-projection.r0"
+}

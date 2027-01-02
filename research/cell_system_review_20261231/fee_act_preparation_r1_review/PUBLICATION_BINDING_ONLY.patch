@@ -1,0 +1,116 @@
+--- reviewed-r1/PROTOCOL.json
++++ publication-binding/PROTOCOL.json
+@@ -612,7 +612,7 @@
+     "review_file": "inputs/SOURCE_REBASE_REVIEW.json",
+     "review_required": true,
+     "source_paths": 23,
+-    "trigger_parent_commit": "db55fb912fe1f300531ed2af961c67f3a486325d"
++    "trigger_parent_commit": "33b3d2757b91f142b76acc3d07b2e3d780238778"
+   },
+   "source_path_contract": "Reject duplicate or noncanonical row paths before row-to-dictionary conversion or any overlay write. Canonical R0 already contains owned.GAUSSIAN_MODULES-scoped Gaussian fixture and the complete three-module ACT test.",
+   "status": "bound-source-preparation-pending-root-publication",
+--- reviewed-r1/BINDING.json
++++ publication-binding/BINDING.json
+@@ -13,7 +13,7 @@
+   "production_parent_tree": "5ed8d3e28c275e4c5eafe3f0d786552c7adccc37",
+   "protocol": {
+     "bytes": 24964,
+-    "sha256": "8559d0adba35a17333345c830b963011a54eb1b958bb5ca4b92475513a16e2a5"
++    "sha256": "30de94c59b6dcef4bf19d1ef728189427453453c05464b26f818a78ecd65d8ed"
+   },
+   "reason": "Independent R1 preparation-only identity following retained original R0 preflight failure. Exact f93523 overlay, reviewed G source guard and completed R2 ordinary-filesystem regression; no numerical/resource changes. Root final exact binding review and sole CAS publication required; no R1 CI execution yet.",
+   "schema": "fee-act.production.preparation-binding.r0",
+@@ -26,7 +26,37 @@
+     "sha256": "d47b11e4dbf3a9a4b4fb6851ba225e93a836b3c797bbd5cf14b25821d1ade04e"
+   },
+   "trigger_changed_paths": [
++    ".github/workflows/artifact-selection17-gate-r1.yml",
+     ".github/workflows/hepta-fee-act-production-preparation-r1.yml",
++    "research/cell_system_review_20261231/CURRENT_CELL_SYSTEM_STATUS_ZH.md",
++    "research/cell_system_review_20261231/PUBLICATION_MANIFEST_R67.json",
++    "research/cell_system_review_20261231/ROOT_HCSN_INCREMENT_R4_ZH.md",
++    "research/cell_system_review_20261231/artifact_selection17_github_r1/CONTROL_R0_TO_R1.patch",
++    "research/cell_system_review_20261231/artifact_selection17_github_r1/DELIVERY_MANIFEST.json",
++    "research/cell_system_review_20261231/artifact_selection17_github_r1/EXPECTED_TESTS.json",
++    "research/cell_system_review_20261231/artifact_selection17_github_r1/PROTOCOL.json",
++    "research/cell_system_review_20261231/artifact_selection17_github_r1/R0_INPUT_TO_R1_INPUT_SOURCE.patch",
++    "research/cell_system_review_20261231/artifact_selection17_github_r1/SOURCE_CAPSULE.json",
++    "research/cell_system_review_20261231/artifact_selection17_github_r1/artifact-selection17-gate-r1.yml",
++    "research/cell_system_review_20261231/artifact_selection17_github_r1/launch_ci.py",
++    "research/cell_system_review_20261231/artifact_selection17_github_r1/prepare_ci.py",
++    "research/cell_system_review_20261231/artifact_selection17_github_r1/qualify_ci.py",
++    "research/cell_system_review_20261231/artifact_selection17_github_r1/source_guard.py",
++    "research/cell_system_review_20261231/artifact_selection17_github_r1_audit/CONTROL_REVIEW_R1_ZH.md",
++    "research/cell_system_review_20261231/artifact_selection17_github_r1_audit/EXECUTION_BINDING_R1.json",
++    "research/cell_system_review_20261231/artifact_selection17_github_r1_audit/FINAL_STATIC_PREFLIGHT_R1.json",
++    "research/cell_system_review_20261231/artifact_selection17_github_r1_audit/PUBLICATION_INDEX_R1.json",
++    "research/cell_system_review_20261231/fee_act_preparation_r1_review/DELIVERY_R1.json",
++    "research/cell_system_review_20261231/fee_act_preparation_r1_review/EXPECTED_COMBINED_COMMIT_PATHS.json",
++    "research/cell_system_review_20261231/fee_act_preparation_r1_review/PRE_REBIND_CONTROL_DELTA_R1.patch",
++    "research/cell_system_review_20261231/fee_act_preparation_r1_review/PRE_REBIND_FULL_DELTA_R1.patch",
++    "research/cell_system_review_20261231/fee_act_preparation_r1_review/PRE_REBIND_STATIC_R1.json",
++    "research/cell_system_review_20261231/fee_act_preparation_r1_review/PUBLICATION_BINDING_ONLY.patch",
++    "research/cell_system_review_20261231/fee_act_preparation_r1_review/PUBLICATION_BINDING_STATIC_READBACK_R1.json",
++    "research/cell_system_review_20261231/fee_act_preparation_r1_review/REBINDER_PATH_GUARD_R1.patch",
++    "research/cell_system_review_20261231/fee_act_preparation_r1_review/WORKFLOW_PATH_ONLY_R1.patch",
++    "research/cell_system_review_20261231/fee_act_preparation_r1_review/WORKFLOW_PATH_STATIC_READBACK_R1.json",
++    "research/cell_system_review_20261231/fee_act_preparation_r1_review/rebind_publication_r1.py",
+     "research/cell_system_review_20261231/fee_act_production_preparation_r1/BINDING.json",
+     "research/cell_system_review_20261231/fee_act_production_preparation_r1/CAPSULE_MANIFEST.json",
+     "research/cell_system_review_20261231/fee_act_production_preparation_r1/CONTROL_REVISION_SCOPE_R1_ZH.md",
+@@ -104,9 +134,20 @@
+     "research/cell_system_review_20261231/fee_act_production_preparation_r1/reference/README_UNBOUND_QUALIFICATION_ZH.md",
+     "research/cell_system_review_20261231/fee_act_production_preparation_r1/reference/REUSED_CONTROL_FRAGMENTS_R0.json",
+     "research/cell_system_review_20261231/fee_act_production_preparation_r1/reference/SHARED_CLEANUP_E.py",
+-    "research/cell_system_review_20261231/fee_act_production_preparation_r1/reference/SOURCE_PARENT_IMAGES_R0.json"
++    "research/cell_system_review_20261231/fee_act_production_preparation_r1/reference/SOURCE_PARENT_IMAGES_R0.json",
++    "research/cell_system_review_20261231/gaussian_prior_worker_gap_r0/AUDIT_FACTS_R0.json",
++    "research/cell_system_review_20261231/gaussian_prior_worker_gap_r0/PRIOR_WORKER_CURRENT_USE_GAP_R0_ZH.md",
++    "research/cell_system_review_20261231/gaussian_prior_worker_gap_r0/SOURCE_INDEX_R0.json",
++    "research/cell_system_review_20261231/successor_control_review_r67/CAPTURE_MECHANICAL_RESULT_R0.json",
++    "research/cell_system_review_20261231/successor_control_review_r67/RESET_RECOVERY_NOTE_R0_ZH.md",
++    "research/cell_system_review_20261231/successor_control_review_r67/ROOT_SUCCESSOR_CHECKER_R0_R1.patch",
++    "research/cell_system_review_20261231/successor_control_review_r67/ROOT_SUCCESSOR_CONTROL_REVIEW_R1.json",
++    "research/cell_system_review_20261231/successor_control_review_r67/ROOT_SUCCESSOR_CONTROL_REVIEW_ZH.md",
++    "research/cell_system_review_20261231/successor_control_review_r67/check_mutation_capture_r0.py",
++    "research/cell_system_review_20261231/successor_control_review_r67/verify_reviewed_successors_r0.py",
++    "research/cell_system_review_20261231/successor_control_review_r67/verify_reviewed_successors_r1.py"
+   ],
+-  "trigger_parent_commit": "db55fb912fe1f300531ed2af961c67f3a486325d",
++  "trigger_parent_commit": "33b3d2757b91f142b76acc3d07b2e3d780238778",
+   "work_prefix": "hepta-fee-act-production-preparation-r1",
+   "workflow_path": ".github/workflows/hepta-fee-act-production-preparation-r1.yml"
+ }
+--- reviewed-r1/CAPSULE_MANIFEST.json
++++ publication-binding/CAPSULE_MANIFEST.json
+@@ -1,8 +1,8 @@
+ {
+   "files": {
+     "BINDING.json": {
+-      "bytes": 10455,
+-      "sha256": "a936d7a3f54d93d7c67609edb21add882539ef5c2ed65ef54caebae309585170"
++      "bytes": 14519,
++      "sha256": "acee114957a0a0ac52c02ed102389156232f2fe1b5db4f3264c064c3f326c56e"
+     },
+     "CONTROL_REVISION_SCOPE_R1_ZH.md": {
+       "bytes": 8908,
+@@ -14,7 +14,7 @@
+     },
+     "PROTOCOL.json": {
+       "bytes": 24964,
+-      "sha256": "8559d0adba35a17333345c830b963011a54eb1b958bb5ca4b92475513a16e2a5"
++      "sha256": "30de94c59b6dcef4bf19d1ef728189427453453c05464b26f818a78ecd65d8ed"
+     },
+     "README_PREPARATION_R0_ZH.md": {
+       "bytes": 2587,
+--- reviewed-r1/workflow.yml
++++ publication-binding/workflow.yml
+@@ -20,7 +20,7 @@
+     timeout-minutes: 240
+     env:
+       CAPSULE_REL: research/cell_system_review_20261231/fee_act_production_preparation_r1
+-      CAPSULE_SHA256: 71f89a4d3e772297d1d193616b379047f4bf2cb4b7cccc5aae50d938e5721707
++      CAPSULE_SHA256: 7601894248d8ab5520b986257fca911e6484bc4ad0b609532538e5ced5429401
+       PYTHONDONTWRITEBYTECODE: "1"
+       GIT_OPTIONAL_LOCKS: "0"
+     steps:

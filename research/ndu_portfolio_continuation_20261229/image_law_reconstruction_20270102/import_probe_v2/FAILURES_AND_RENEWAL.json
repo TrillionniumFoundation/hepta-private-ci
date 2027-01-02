@@ -1,0 +1,51 @@
+{
+  "schema": "hepta.image-probe-preparation-history.v1",
+  "original_request": "ndu-image-law-import-probe-288d085a-20270102-v1",
+  "new_request": "ndu-image-law-import-probe-288d085a-20270102-v2",
+  "entries": [
+    {
+      "phase": "old_preliminary_source_pin",
+      "job": "1a2d5f12af5-2493-1395",
+      "exit_code": 1,
+      "model_calls": 0
+    },
+    {
+      "phase": "correct_source_missing_old_input_location",
+      "job": "1a2d5f36f99-2493-13b7",
+      "exit_code": 1,
+      "model_calls": 0
+    },
+    {
+      "phase": "reserved_artifact_names",
+      "job": "1a2d5fa2410-2493-1423",
+      "exit_code": 2,
+      "error": "PRIVATE_INPUT_ATTESTATION_NAME_RESERVED"
+    },
+    {
+      "phase": "valid_v1_plan_expired_without_effects",
+      "plan_job": "1a2d5fbb56b-2493-1434",
+      "claim_job": "1a2d6cc9211-2493-235a",
+      "state": "EXPIRED",
+      "effects": {},
+      "provider_allocations": 0,
+      "imports": 0,
+      "model_calls": 0
+    },
+    {
+      "phase": "v2_local_intent_write",
+      "valid_receipt": false,
+      "bytes": 0,
+      "cause": "ENOSPC",
+      "old_zero_byte_file_retained": true
+    },
+    {
+      "phase": "bounded_inventory",
+      "error": "durable inventory source row bound exceeded",
+      "resolution": "Exact same process_start request/idempotency key reconciled under the normal tool contract and parent authorization; reused=false established the first execute."
+    }
+  ],
+  "only_probe_source_change_v1_to_v2": "request_id suffix 1 -> 2",
+  "source_inputs_unchanged_otherwise": true,
+  "old_leases_and_history_not_modified": true,
+  "preparation_failures_not_model_results": true
+}

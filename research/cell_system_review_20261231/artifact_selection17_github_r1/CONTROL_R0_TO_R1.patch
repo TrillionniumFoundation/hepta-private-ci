@@ -1,0 +1,479 @@
+--- r0/PROTOCOL.json
++++ r1/PROTOCOL.json
+@@ -1,10 +1,10 @@
+ {
+   "acceptance": [
+     "Full control review and first original push identity before dispatch; no automatic retries.",
+-    "Complete fixed source, two exact parents, two absent additions and all four candidate byte identities.",
++    "Complete fixed source, three exact parents, two absent additions and all five candidate byte identities.",
+     "All thirteen exact commands finish with full original streams and terminal state.",
+-    "Only four overlays may change during fmt/fix; retain complete differences and final bytes.",
+-    "Seventeen exact non-ignored test identities occur once in listing and JUnit with matching PASS summary.",
++    "Only the five explicit paths may change during fmt/fix. Retain a complete bounded observed source snapshot and unexpected-change bytes before scope refusal; never install a rejected snapshot as the expected source.",
++    "Twenty exact non-ignored test identities occur once in listing and JUnit: all original seventeen plus all three baseline structural comparison tests.",
+     "Fully archive the same test ELF before use and verify after. Library identities remain a separate stage.",
+     "Outer zero, RESULT, no FAILURE/CUSTODY_FAILURE, original cgroup closure and full artifact custody are required.",
+     "Fixture results do not imply numerical, model, owner or real holdout qualification. Review final fmt/fix before promotion."
+@@ -13,7 +13,8 @@
+     "codex-rs/hepta-intelligence-eval/src/lib.rs",
+     "codex-rs/hepta-intelligence-eval/src/self_evolution_artifact.rs",
+     "codex-rs/hepta-intelligence-eval/src/self_evolution_artifact_tests.rs",
+-    "codex-rs/hepta-intelligence-eval/src/self_evolution_selection.rs"
++    "codex-rs/hepta-intelligence-eval/src/self_evolution_selection.rs",
++    "codex-rs/hepta-intelligence-eval/src/structural_comparison_tests.rs"
+   ],
+   "commands": {
+     "build_library": {
+@@ -83,7 +84,7 @@
+         "--no-default-features",
+         "--lib",
+         "-E",
+-        "test(=self_evolution_selection::artifact_binding::tests::exact_artifact_join_preserves_the_original_selection_and_both_policy_identities) | test(=self_evolution_selection::artifact_binding::tests::valid_selector_signatures_cannot_replace_the_evaluated_artifact_binding) | test(=self_evolution_selection::artifact_binding::tests::changing_runtime_adapter_bytes_or_order_requires_the_original_new_plan) | test(=self_evolution_selection::artifact_binding::tests::artifact_binding_keeps_the_original_expiry_and_monotonic_admission_checks) | test(=self_evolution_selection::artifact_binding::tests::qualification_scope_cannot_be_joined_as_longitudinal_adoption_evidence) | test(=self_evolution_selection::tests::signing_payload_binds_predecessor_candidate_and_longitudinal_policy) | test(=self_evolution_selection::tests::selector_and_rollback_are_opaque_independent_admissions) | test(=self_evolution_selection::tests::receipt_rejects_generation_rewind_and_baseline_drift) | test(=product_runner::tests::artifact_tests::artifact_preflight_rejects_changed_bytes_generation_runtime_adapter_and_order_without_consumption) | test(=product_runner::tests::artifact_tests::artifact_response_mismatch_keeps_durable_consumption_and_rejects_rebinding_after_recovery) | test(=product_runner::tests::artifact_tests::artifact_binding_changes_the_original_frozen_plan_and_preserves_exact_plan_replay) | test(=product_runner::tests::artifact_tests::artifact_payload_rejects_empty_oversized_and_zero_semantics) | test(=product_runner::tests::artifact_tests::artifact_comparison_uses_original_signed_qualification_and_committed_sink) | test(=closure::tests::longitudinal_time_tests::self_evolution_time_tests::one_unix_sample_preserves_microsecond_phase_and_boundary) | test(=closure::tests::longitudinal_time_tests::self_evolution_time_tests::native_dataset_and_microsecond_evidence_admit_without_rescaling) | test(=closure::tests::longitudinal_time_tests::self_evolution_time_tests::dataset_expiry_and_signed_receipt_bytes_keep_the_millisecond_domain) | test(=closure::tests::longitudinal_time_tests::self_evolution_time_tests::observed_windows_and_observer_signatures_cannot_use_milliseconds)"
++        "test(=self_evolution_selection::artifact_binding::tests::exact_artifact_join_preserves_the_original_selection_and_both_policy_identities) | test(=self_evolution_selection::artifact_binding::tests::valid_selector_signatures_cannot_replace_the_evaluated_artifact_binding) | test(=self_evolution_selection::artifact_binding::tests::changing_runtime_adapter_bytes_or_order_requires_the_original_new_plan) | test(=self_evolution_selection::artifact_binding::tests::artifact_binding_keeps_the_original_expiry_and_monotonic_admission_checks) | test(=self_evolution_selection::artifact_binding::tests::qualification_scope_cannot_be_joined_as_longitudinal_adoption_evidence) | test(=self_evolution_selection::tests::signing_payload_binds_predecessor_candidate_and_longitudinal_policy) | test(=self_evolution_selection::tests::selector_and_rollback_are_opaque_independent_admissions) | test(=self_evolution_selection::tests::receipt_rejects_generation_rewind_and_baseline_drift) | test(=product_runner::tests::artifact_tests::artifact_preflight_rejects_changed_bytes_generation_runtime_adapter_and_order_without_consumption) | test(=product_runner::tests::artifact_tests::artifact_response_mismatch_keeps_durable_consumption_and_rejects_rebinding_after_recovery) | test(=product_runner::tests::artifact_tests::artifact_binding_changes_the_original_frozen_plan_and_preserves_exact_plan_replay) | test(=product_runner::tests::artifact_tests::artifact_payload_rejects_empty_oversized_and_zero_semantics) | test(=product_runner::tests::artifact_tests::artifact_comparison_uses_original_signed_qualification_and_committed_sink) | test(=closure::tests::longitudinal_time_tests::self_evolution_time_tests::one_unix_sample_preserves_microsecond_phase_and_boundary) | test(=closure::tests::longitudinal_time_tests::self_evolution_time_tests::native_dataset_and_microsecond_evidence_admit_without_rescaling) | test(=closure::tests::longitudinal_time_tests::self_evolution_time_tests::dataset_expiry_and_signed_receipt_bytes_keep_the_millisecond_domain) | test(=closure::tests::longitudinal_time_tests::self_evolution_time_tests::observed_windows_and_observer_signatures_cannot_use_milliseconds) | test(=structural_comparison::tests::matched_compute_and_ablation_are_strict) | test(=structural_comparison::tests::frozen_plan_future_window_and_observations_are_signed) | test(=structural_comparison::tests::independent_signatures_bind_the_same_structural_design_and_later_observation)"
+       ],
+       "timeout_seconds": 1200
+     },
+@@ -156,23 +157,35 @@
+         "--success-output",
+         "immediate",
+         "-E",
+-        "test(=self_evolution_selection::artifact_binding::tests::exact_artifact_join_preserves_the_original_selection_and_both_policy_identities) | test(=self_evolution_selection::artifact_binding::tests::valid_selector_signatures_cannot_replace_the_evaluated_artifact_binding) | test(=self_evolution_selection::artifact_binding::tests::changing_runtime_adapter_bytes_or_order_requires_the_original_new_plan) | test(=self_evolution_selection::artifact_binding::tests::artifact_binding_keeps_the_original_expiry_and_monotonic_admission_checks) | test(=self_evolution_selection::artifact_binding::tests::qualification_scope_cannot_be_joined_as_longitudinal_adoption_evidence) | test(=self_evolution_selection::tests::signing_payload_binds_predecessor_candidate_and_longitudinal_policy) | test(=self_evolution_selection::tests::selector_and_rollback_are_opaque_independent_admissions) | test(=self_evolution_selection::tests::receipt_rejects_generation_rewind_and_baseline_drift) | test(=product_runner::tests::artifact_tests::artifact_preflight_rejects_changed_bytes_generation_runtime_adapter_and_order_without_consumption) | test(=product_runner::tests::artifact_tests::artifact_response_mismatch_keeps_durable_consumption_and_rejects_rebinding_after_recovery) | test(=product_runner::tests::artifact_tests::artifact_binding_changes_the_original_frozen_plan_and_preserves_exact_plan_replay) | test(=product_runner::tests::artifact_tests::artifact_payload_rejects_empty_oversized_and_zero_semantics) | test(=product_runner::tests::artifact_tests::artifact_comparison_uses_original_signed_qualification_and_committed_sink) | test(=closure::tests::longitudinal_time_tests::self_evolution_time_tests::one_unix_sample_preserves_microsecond_phase_and_boundary) | test(=closure::tests::longitudinal_time_tests::self_evolution_time_tests::native_dataset_and_microsecond_evidence_admit_without_rescaling) | test(=closure::tests::longitudinal_time_tests::self_evolution_time_tests::dataset_expiry_and_signed_receipt_bytes_keep_the_millisecond_domain) | test(=closure::tests::longitudinal_time_tests::self_evolution_time_tests::observed_windows_and_observer_signatures_cannot_use_milliseconds)"
++        "test(=self_evolution_selection::artifact_binding::tests::exact_artifact_join_preserves_the_original_selection_and_both_policy_identities) | test(=self_evolution_selection::artifact_binding::tests::valid_selector_signatures_cannot_replace_the_evaluated_artifact_binding) | test(=self_evolution_selection::artifact_binding::tests::changing_runtime_adapter_bytes_or_order_requires_the_original_new_plan) | test(=self_evolution_selection::artifact_binding::tests::artifact_binding_keeps_the_original_expiry_and_monotonic_admission_checks) | test(=self_evolution_selection::artifact_binding::tests::qualification_scope_cannot_be_joined_as_longitudinal_adoption_evidence) | test(=self_evolution_selection::tests::signing_payload_binds_predecessor_candidate_and_longitudinal_policy) | test(=self_evolution_selection::tests::selector_and_rollback_are_opaque_independent_admissions) | test(=self_evolution_selection::tests::receipt_rejects_generation_rewind_and_baseline_drift) | test(=product_runner::tests::artifact_tests::artifact_preflight_rejects_changed_bytes_generation_runtime_adapter_and_order_without_consumption) | test(=product_runner::tests::artifact_tests::artifact_response_mismatch_keeps_durable_consumption_and_rejects_rebinding_after_recovery) | test(=product_runner::tests::artifact_tests::artifact_binding_changes_the_original_frozen_plan_and_preserves_exact_plan_replay) | test(=product_runner::tests::artifact_tests::artifact_payload_rejects_empty_oversized_and_zero_semantics) | test(=product_runner::tests::artifact_tests::artifact_comparison_uses_original_signed_qualification_and_committed_sink) | test(=closure::tests::longitudinal_time_tests::self_evolution_time_tests::one_unix_sample_preserves_microsecond_phase_and_boundary) | test(=closure::tests::longitudinal_time_tests::self_evolution_time_tests::native_dataset_and_microsecond_evidence_admit_without_rescaling) | test(=closure::tests::longitudinal_time_tests::self_evolution_time_tests::dataset_expiry_and_signed_receipt_bytes_keep_the_millisecond_domain) | test(=closure::tests::longitudinal_time_tests::self_evolution_time_tests::observed_windows_and_observer_signatures_cannot_use_milliseconds) | test(=structural_comparison::tests::matched_compute_and_ablation_are_strict) | test(=structural_comparison::tests::frozen_plan_future_window_and_observations_are_signed) | test(=structural_comparison::tests::independent_signatures_bind_the_same_structural_design_and_later_observation)"
+       ],
+       "timeout_seconds": 300
+     }
+   },
+   "fixed_codex_tree": "ba2c908a3895ad835326007b50756eba099f0f2f",
+   "fixed_source_commit": "dcf5832b31b24b0d8463a5d5b29901f5515d0f44",
+-  "full_original_parents": 2,
+-  "initial_overlay_count": 4,
++  "full_original_parents": 3,
++  "initial_overlay_count": 5,
+   "new_paths": 2,
+-  "qualification_key": "a77714-artifact-selection17-github-r0",
++  "original_r0_preservation": {
++    "exact_post_fix_modified_bytes_available": false,
++    "exact_reported_fix_bytes_reconstructed": false,
++    "fmt_initial_source_sha256": "c31f23ebb9a2e605b1ef9e9f05b1772cf26258a6e116be3e625201fa683aaa53",
++    "known_reported_fix_count": 2,
++    "new_task_not_retry_of_original_identity": true,
++    "outer_exit_code": 1,
++    "reason": "A non-overlay baseline file changed; the strict inventory rejected before saving a post-fix snapshot.",
++    "scoped_fix_exit_code": 0,
++    "source_archive_sha256": "bfd1047e3b608c6147ece40cefeb7c95be3187d82fc99ea249ad014a7ee2d70f",
++    "tests_executed": 0
++  },
++  "qualification_key": "a77714-artifact-selection17-github-r1",
+   "registration": {
+     "no_Bazel_lock_update_trigger": "No manifest, dependency, feature or lock change. Existing Rust glob includes both new files; no new include_str/include_bytes data.",
+     "no_Cargo_or_HIA_registration_change": true,
+     "rust_private_modules_and_public_reexports_compiled": true
+   },
+-  "required_selected_count": 17,
++  "required_selected_count": 20,
+   "required_tests": [
+     {
+       "binary_id": "codex-hepta-intelligence-eval",
+@@ -258,6 +271,21 @@
+       "binary_id": "codex-hepta-intelligence-eval",
+       "group": "original_time_units",
+       "name": "closure::tests::longitudinal_time_tests::self_evolution_time_tests::observed_windows_and_observer_signatures_cannot_use_milliseconds"
++    },
++    {
++      "binary_id": "codex-hepta-intelligence-eval",
++      "group": "baseline_structural_fix_regressions",
++      "name": "structural_comparison::tests::matched_compute_and_ablation_are_strict"
++    },
++    {
++      "binary_id": "codex-hepta-intelligence-eval",
++      "group": "baseline_structural_fix_regressions",
++      "name": "structural_comparison::tests::frozen_plan_future_window_and_observations_are_signed"
++    },
++    {
++      "binary_id": "codex-hepta-intelligence-eval",
++      "group": "baseline_structural_fix_regressions",
++      "name": "structural_comparison::tests::independent_signatures_bind_the_same_structural_design_and_later_observation"
+     }
+   ],
+   "resources": {
+@@ -278,7 +306,7 @@
+     "total_evidence_max_bytes": 536870912,
+     "wall_trigger_seconds": 7185
+   },
+-  "schema": "hepta.artifact-selection17.github-protocol.r0",
++  "schema": "hepta.artifact-selection17.github-protocol.r1",
+   "scope": {
+     "business_adoption": 0,
+     "default_free_eval_library_build": true,
+@@ -290,28 +318,35 @@
+     "new_worker_dispatch": 0,
+     "original_artifact_provider_regressions": 5,
+     "original_selector_regressions": 3,
++    "original_structural_comparison_regressions": 3,
+     "original_time_unit_regressions": 4,
+     "real_longitudinal_outcomes": 0,
+-    "selected_total": 17
+-  },
+-  "source_capsule_sha256": "99894aa3f65fc03195846d524d1f85bf862421cb79e4eb6f1fd67890e46c23e4",
++    "selected_total": 20
++  },
++  "source_capsule_sha256": "51f07bb84cef4edcfa05134ad1c321fc7e72f6538e90b402345275c33af746a3",
+   "source_mutations": {
+     "all_other_tracked_and_unignored_paths_immutable": true,
+     "allowed": [
+       "codex-rs/hepta-intelligence-eval/src/lib.rs",
+       "codex-rs/hepta-intelligence-eval/src/self_evolution_artifact.rs",
+       "codex-rs/hepta-intelligence-eval/src/self_evolution_artifact_tests.rs",
+-      "codex-rs/hepta-intelligence-eval/src/self_evolution_selection.rs"
++      "codex-rs/hepta-intelligence-eval/src/self_evolution_selection.rs",
++      "codex-rs/hepta-intelligence-eval/src/structural_comparison_tests.rs"
+     ],
++    "capture_before_scope_refusal": true,
+     "locks_unchanged": true,
++    "mode_changes_rejected": true,
+     "phases": [
+       "fmt_initial",
+       "scoped_fix",
+       "fmt_final"
+     ],
+-    "semantic_changes_require_separate_root_review_before_promotion": true
+-  },
+-  "source_parent_requirement": "Complete fixed dcf checkout; two exact before files and two absent additions. No production promotion before actual formatted qualification is reviewed.",
++    "rejected_snapshot_never_becomes_expected": true,
++    "semantic_changes_require_separate_root_review_before_promotion": true,
++    "unexpected_source_capture_payload_max_bytes": 8388608,
++    "unexpected_source_capture_requires_complete_bytes": true
++  },
++  "source_parent_requirement": "Complete fixed dcf checkout; three exact before files and two absent additions. Original four candidate input bytes equal the actual R0 fmt_initial capsule. The fifth input is the unchanged fixed structural comparison test source; no R0 post-fix bytes are reconstructed.",
+   "status": "frozen_for_root_review_and_single_execution",
+   "tools": {
+     "dotslash": "0.5.9",
+--- r0/EXPECTED_TESTS.json
++++ r1/EXPECTED_TESTS.json
+@@ -1,10 +1,12 @@
+ {
++  "scope": "Original seventeen exact tests plus all three original tests in the one newly admitted baseline mutation file.",
+   "source_pins": [
+     {
+-      "bytes": 12472,
++      "bytes": 13524,
+       "module": "self_evolution_selection::artifact_binding::tests",
+-      "sha256": "13d9c17728a91ea6fb7fc5292ff2e9ee8f5fbd51884f8384cde44d5cda917280",
++      "sha256": "9d7de64b79bff02f41402cf73eb54f0adacbfc77c3500380a4811e14b883bb5c",
+       "source_filename": "self_evolution_artifact_tests.rs",
++      "source_stage": "actual R0 fmt_initial saved bytes, unchanged in R1 input",
+       "tests": 5
+     },
+     {
+@@ -27,6 +29,14 @@
+       "sha256": "efe6ba1e0f98b76c4251d3dfd78b1adc43f859adc884a2106b9223617835da83",
+       "source_filename": "self_evolution_time_tests.rs",
+       "tests": 4
++    },
++    {
++      "bytes": 7439,
++      "module": "structural_comparison::tests",
++      "sha256": "a9b4b078ea932c927f13efc85ea996f2e6bd3afc29dca483ab21224bf9489737",
++      "source_filename": "structural_comparison_tests.rs",
++      "source_stage": "fixed dcf preimage; R1 actual fix/fmt outputs must be archived before acceptance",
++      "tests": 3
+     }
+   ],
+   "tests": [
+@@ -114,6 +124,21 @@
+       "binary_id": "codex-hepta-intelligence-eval",
+       "group": "original_time_units",
+       "name": "closure::tests::longitudinal_time_tests::self_evolution_time_tests::observed_windows_and_observer_signatures_cannot_use_milliseconds"
++    },
++    {
++      "binary_id": "codex-hepta-intelligence-eval",
++      "group": "baseline_structural_fix_regressions",
++      "name": "structural_comparison::tests::matched_compute_and_ablation_are_strict"
++    },
++    {
++      "binary_id": "codex-hepta-intelligence-eval",
++      "group": "baseline_structural_fix_regressions",
++      "name": "structural_comparison::tests::frozen_plan_future_window_and_observations_are_signed"
++    },
++    {
++      "binary_id": "codex-hepta-intelligence-eval",
++      "group": "baseline_structural_fix_regressions",
++      "name": "structural_comparison::tests::independent_signatures_bind_the_same_structural_design_and_later_observation"
+     }
+   ]
+ }
+--- r0/prepare_ci.py
++++ r1/prepare_ci.py
+@@ -1,4 +1,4 @@
+-"""Materialize one reviewed four-file artifact-selection candidate; no candidate execution."""
++"""Materialize one reviewed five-file artifact-selection candidate; no candidate execution."""
+ import os
+ from pathlib import Path
+ import platform
+--- r0/qualify_ci.py
++++ r1/qualify_ci.py
+@@ -1,5 +1,6 @@
+-"""Independent four-source artifact-selection Rust structural gate."""
++"""Independent five-source artifact-selection gate: original seventeen plus three regressions."""
+ import hashlib
++import base64
+ import difflib
+ import zipfile
+ import json
+@@ -374,16 +375,38 @@
+     global EXPECTED, MUTABLE_TEXT
+     capsule = guard.strict_json(read(PACKAGE / 'SOURCE_CAPSULE.json', 4 * MIB))
+     allowed = {row['path'] for row in capsule['files']}
+-    require(allowed == set(PLAN['allowed_overlay_paths']) and len(allowed) == 4, 'exact four mutable sources')
++    require(allowed == set(PLAN['allowed_overlay_paths']) and len(allowed) == 5, 'exact five mutable sources')
+     prior = {row['path']: row for row in EXPECTED}
+-    flexible = {path: ({'mode': row['mode']} if path in allowed else row) for path, row in prior.items()}
+-    rows = guard.inventory(WORK, flexible)
++    # Observe the complete same source namespace before enforcing the mutation
++    # policy. This does not accept new files, non-regular inputs or over-budget
++    # source. source_check remains strict before and after every accepted phase.
++    rows = guard.inventory(WORK, {path: {} for path in prior})
+     after = {row['path']: row for row in rows}
+     changed = [path for path in sorted(prior) if prior[path] != after[path]]
+-    require(set(changed) <= allowed, 'fmt/fix escaped the frozen four-source scope')
+-    deltas, patch, next_text, files = [], [], {}, []
+-    for path in sorted(allowed):
+-        raw = read(WORK / path, 8 * MIB)
++    escaped = sorted(set(changed) - allowed)
++    changed_modes = [path for path in sorted(prior) if prior[path]['mode'] != after[path]['mode']]
++    # The complete identity observation survives even if the bounded content
++    # capture below must refuse an excessive unexpected change.
++    save(label + '.complete-source.json', rows)
++    save(label + '.observed-mutation.json', {
++        'label': label, 'changed_paths': [{'path': path, 'before': prior[path], 'after': after[path]}
++                                          for path in changed],
++        'out_of_scope_paths': escaped, 'mode_changed_paths': changed_modes,
++        'accepted': False, 'expected_source_updated': False})
++    capture_paths = sorted(allowed | set(escaped))
++    require(sum(after[path]['bytes'] for path in capture_paths) <= 8 * MIB,
++            'bounded full mutation payload; observed identities already saved')
++    deltas, patch, next_text, files, unexpected = [], [], {}, [], []
++    for path in capture_paths:
++        target = WORK / path
++        raw = os.readlink(target).encode() if after[path]['mode'] == '120000' else read(target, 8 * MIB)
++        require(len(raw) == after[path]['bytes'] and sha(raw) == after[path]['sha256']
++                and guard.blob(raw) == after[path]['git_blob']
++                and guard.file_row(WORK, path) == after[path], 'observed source stable through capture')
++        if path not in allowed:
++            unexpected.append({'path': path, 'before': prior[path], 'after': after[path],
++                               'content_encoding': 'base64', 'content': base64.b64encode(raw).decode()})
++            continue
+         require(path in MUTABLE_TEXT, 'original mutation preimage')
+         next_text[path] = raw
+         if path in changed:
+@@ -393,20 +416,26 @@
+         files.append({**after[path], 'content': raw.decode()})
+     diff = ''.join(patch).encode()
+     require(len(diff) <= 8 * MIB, 'bounded complete original source diff')
+-    state = {'schema': 'hepta.artifact-selection17.formatted-source.r0', 'stage': label,
++    state = {'schema': 'hepta.artifact-selection17.formatted-source.r1', 'stage': label,
+              'fixed_source_commit': PLAN['fixed_source_commit'],
+              'input_capsule_sha256': PLAN['source_capsule_sha256'],
+-             'files': files, 'original_two_before_files': capsule['before_files'],
+-             'changed_paths_this_phase': deltas}
++             'files': files, 'original_three_before_files': capsule['before_files'],
++             'changed_paths_this_phase': deltas, 'out_of_scope_paths': escaped,
++             'mode_changed_paths': changed_modes, 'scope_accepted': not escaped and not changed_modes}
+     encoded = (json.dumps(state, sort_keys=True, indent=2) + '\n').encode()
+     require(len(encoded) <= 8 * MIB, 'bounded complete formatted capsule')
+     save(label + '.source.patch', diff)
+     save(label + '.source-capsule.json', encoded)
+-    save(label + '.complete-source.json', rows)
++    save(label + '.unexpected-source-capture.json', {'files': unexpected,
++         'complete': True, 'raw_payload_bytes': sum(after[path]['bytes'] for path in escaped),
++         'not_authorized_mutations': True})
+     report = {'label': label, 'changed_paths': deltas, 'final_overlay_paths': sorted(allowed),
+               'source_file_count': len(rows), 'capsule_sha256': sha(encoded), 'capsule_bytes': len(encoded),
+-              'patch_sha256': sha(diff), 'patch_bytes': len(diff)}
++              'patch_sha256': sha(diff), 'patch_bytes': len(diff),
++              'out_of_scope_paths': escaped, 'mode_changed_paths': changed_modes,
++              'scope_accepted': not escaped and not changed_modes}
+     save(label + '.mutation.json', report)
++    require(not escaped and not changed_modes, 'fmt/fix escaped the frozen five-source or original mode scope')
+     EXPECTED, MUTABLE_TEXT = rows, next_text
+     FORMATTED_STATES.append(report)
+     monitor(force=True)
+@@ -417,7 +446,7 @@
+     raw = read(ROOT / 'list_selected.stdout', 32 * MIB)
+     data = guard.strict_json(raw)
+     expected = {(row['binary_id'], row['name']) for row in PLAN['required_tests']}
+-    require(len(expected) == 17, 'seventeen distinct exact test identities')
++    require(len(expected) == 20, 'twenty distinct exact test identities')
+     require(set(data['rust-suites']) == {'codex-hepta-intelligence-eval'}, 'one Eval library suite')
+     suite = data['rust-suites']['codex-hepta-intelligence-eval']
+     require(suite['binary-id'] == 'codex-hepta-intelligence-eval' and suite['kind'] == 'lib'
+@@ -437,13 +466,13 @@
+             cases.append(item)
+         else:
+             excluded.append(item)
+-    require({(r['binary_id'], r['name']) for r in cases} == expected and len(cases) == 17,
+-            'all seventeen exact tests discovered once')
++    require({(r['binary_id'], r['name']) for r in cases} == expected and len(cases) == 20,
++            'all twenty exact tests discovered once')
+     require(data['test-count'] == len(cases) + len(ignored) + len(excluded), 'complete library inventory')
+     value = {'cases': sorted(cases, key=lambda r: (r['binary_id'], r['name'])),
+              'ignored_by_nextest': ignored, 'excluded_by_expression': excluded,
+              'summary_skipped_count': len(ignored) + len(excluded),
+-             'complete_inventory_count': data['test-count'], 'selected_count': 17,
++             'complete_inventory_count': data['test-count'], 'selected_count': 20,
+              'products': products, 'listing_sha256': sha(raw), 'listing_bytes': len(raw),
+              'not_test_execution': True}
+     save('list_selected.inventory.private.json', value)
+@@ -535,15 +564,15 @@
+             'first attempt, offline Cargo qualification')
+     require(os.environ.get('EXPECTED_CONTROL_SHA') == os.environ['GITHUB_SHA']
+             and os.environ.get('QUALIFICATION_KEY') == PLAN['qualification_key'], 'original control identity')
+-    require(sha(read(PACKAGE / 'SOURCE_CAPSULE.json', 4 * MIB)) == PLAN['source_capsule_sha256'], 'exact four-source capsule')
++    require(sha(read(PACKAGE / 'SOURCE_CAPSULE.json', 4 * MIB)) == PLAN['source_capsule_sha256'], 'exact five-source capsule')
+     require(not ROOT.exists(), 'create-only artifact-selection17 evidence')
+     ROOT.mkdir(mode=0o700)
+     save('INTENT.json', {'protocol_sha256': sha(read(PACKAGE / 'PROTOCOL.json', MIB)),
+          'runner_sha256': sha(read(Path(__file__), MIB)), 'commit': os.environ['GITHUB_SHA'],
+          'run_id': os.environ['GITHUB_RUN_ID'], 'attempt': os.environ['GITHUB_RUN_ATTEMPT'],
+          'qualification_key': PLAN['qualification_key'], 'source': PLAN['fixed_source_commit'],
+-         'scope': 'four-source artifact-plan selection join; five new and twelve original regression tests; no HIA or worker calls'})
+-    require(len(PLAN['allowed_overlay_paths']) == 4, 'exact source scope')
++         'scope': 'five-source artifact-plan selection join; five new and fifteen original regression tests; no HIA or worker calls'})
++    require(len(PLAN['allowed_overlay_paths']) == 5, 'exact source scope')
+     MUTABLE_TEXT = {path: read(WORK / path, 8 * MIB) for path in PLAN['allowed_overlay_paths']}
+     source_check('PRE')
+     verify_tools()
+@@ -579,7 +608,7 @@
+     previous = previous_junit_identity()
+     code = execute('selected_tests')
+     result = collect_tests('selected_tests', inventory, code, previous)
+-    require(result['accepted'], 'seventeen exact structural tests/JUnit/log acceptance')
++    require(result['accepted'], 'twenty exact structural tests/JUnit/log acceptance')
+     verify_products(products)
+     source_check('FINAL')
+     verify_tools()
+@@ -587,9 +616,9 @@
+     source_check('CUSTODY')
+     monitor(force=True)
+     save('CALLS.json', CALLS)
+-    save('RESULT.json', {'schema': 'hepta.artifact-selection17.github-result.r0', 'status': 'passed',
+-         'fixed_source_commit': PLAN['fixed_source_commit'], 'initial_overlay_count': 4,
+-         'required_selected_tests': 17, 'actual_selected_passes': result['passed_case_count'],
++    save('RESULT.json', {'schema': 'hepta.artifact-selection17.github-result.r1', 'status': 'passed',
++         'fixed_source_commit': PLAN['fixed_source_commit'], 'initial_overlay_count': 5,
++         'required_selected_tests': 20, 'actual_selected_passes': result['passed_case_count'],
+          'actual_complete_library_inventory': inventory['complete_inventory_count'],
+          'formatted_states': FORMATTED_STATES, 'tests': TEST_RESULTS,
+          'ordinary_library_build_stage_products': library_products,
+--- r0/source_guard.py
++++ r1/source_guard.py
+@@ -124,7 +124,7 @@
+     raw = read(capsule_file, 4 * 1024**2)
+     require(sha(raw) == plan['source_capsule_sha256'], 'frozen capsule digest')
+     capsule = strict_json(raw)
+-    require(capsule['schema'] == 'hepta.artifact-selection17.source.r0', 'artifact-selection17 capsule schema')
++    require(capsule['schema'] == 'hepta.artifact-selection17.source.r1', 'artifact-selection17 capsule schema')
+     require(capsule['base_revision'] == plan['fixed_source_commit'], 'fixed reviewed baseline')
+     require(git(base, 'rev-parse', 'HEAD').decode().strip() == plan['fixed_source_commit'], 'fixed checkout commit')
+     require(git(base, 'rev-parse', 'HEAD:codex-rs').decode().strip() == plan['fixed_codex_tree'], 'fixed Rust tree')
+@@ -142,10 +142,10 @@
+         require(len(data) == row['bytes'] and sha(data) == row['sha256'] and blob(data) == row['git_blob'],
+                 'complete parent bytes')
+         parents[path] = {k: row[k] for k in ('bytes', 'sha256', 'git_blob')}
+-    require(len(parents) == 2, 'two exact parent files')
++    require(len(parents) == 3, 'three exact parent files')
+     paths = [row['path'] for row in capsule['files']]
+-    require(paths == sorted(set(paths)) == plan['allowed_overlay_paths'] and len(paths) == 4,
+-            'four exact final source paths')
++    require(paths == sorted(set(paths)) == plan['allowed_overlay_paths'] and len(paths) == 5,
++            'five exact final source paths')
+     require(set(parents) <= set(paths), 'complete parent namespace')
+     for row in capsule['files']:
+         path = canonical_path(base, row['path'])
+@@ -173,9 +173,9 @@
+     after = inventory(base, expected)
+     save(output / 'SOURCE_EXPECTED.json', after)
+     save(output / 'SOURCE_BINDING.json', {
+-        'schema': 'hepta.artifact-selection17.github-source-binding.r0', 'capsule_sha256': sha(raw),
++        'schema': 'hepta.artifact-selection17.github-source-binding.r1', 'capsule_sha256': sha(raw),
+         'fixed_commit': plan['fixed_source_commit'], 'fixed_codex_tree': plan['fixed_codex_tree'],
+-        'source_file_count': len(after), 'initial_overlay_count': 4, 'full_parent_count': 2,
++        'source_file_count': len(after), 'initial_overlay_count': 5, 'full_parent_count': 3,
+         'source_bytes': sum(row['bytes'] for row in after), 'all_unlisted_tracked_paths_preserved': True,
+         'Rust_builds': 0, 'tests': 0, 'HIA_compile_VM_native': 0})
+     return after
+--- r0/artifact-selection17-gate-r0.yml
++++ r1/artifact-selection17-gate-r1.yml
+@@ -1,11 +1,11 @@
+-name: Artifact selection four-source seventeen structural tests R0
++name: Artifact selection five-source twenty structural tests R1
+ 
+ "on":
+   push:
+     branches: [main]
+     paths:
+-      - ".github/workflows/artifact-selection17-gate-r0.yml"
+-      - "research/cell_system_review_20261231/artifact_selection17_github_r0/**"
++      - ".github/workflows/artifact-selection17-gate-r1.yml"
++      - "research/cell_system_review_20261231/artifact_selection17_github_r1/**"
+   workflow_dispatch:
+     inputs:
+       expected_control_sha:
+@@ -22,20 +22,20 @@
+ 
+ jobs:
+   fixed-source:
+-    if: github.run_attempt == 1 && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[ARTIFACT-SELECTION17-R0-ONCE]'))
++    if: github.run_attempt == 1 && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[ARTIFACT-SELECTION17-R1-ONCE]'))
+     runs-on: ubuntu-24.04
+     timeout-minutes: 240
+     env:
+       PYTHONDONTWRITEBYTECODE: "1"
+       EXPECTED_CONTROL_SHA: ${{ github.event_name == 'push' && github.sha || inputs.expected_control_sha }}
+-      QUALIFICATION_KEY: a77714-artifact-selection17-github-r0
++      QUALIFICATION_KEY: a77714-artifact-selection17-github-r1
+       GIT_OPTIONAL_LOCKS: "0"
+       CARGO_BUILD_JOBS: "2"
+       CARGO_PROFILE_DEV_DEBUG: "0"
+       CARGO_PROFILE_TEST_DEBUG: "0"
+       CARGO_INCREMENTAL: "0"
+       RUSTUP_TOOLCHAIN: "1.96.0"
+-      CAPSULE_REL: research/cell_system_review_20261231/artifact_selection17_github_r0
++      CAPSULE_REL: research/cell_system_review_20261231/artifact_selection17_github_r1
+     steps:
+       - name: Create distinct CI evidence identity
+         shell: bash
+@@ -56,8 +56,8 @@
+           persist-credentials: false
+           sparse-checkout-cone-mode: false
+           sparse-checkout: |
+-            /research/cell_system_review_20261231/artifact_selection17_github_r0/
+-            /.github/workflows/artifact-selection17-gate-r0.yml
++            /research/cell_system_review_20261231/artifact_selection17_github_r1/
++            /.github/workflows/artifact-selection17-gate-r1.yml
+ 
+       - name: Checkout complete fixed production baseline
+         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+@@ -79,10 +79,10 @@
+         run: |
+           set -euo pipefail
+           test "$(git -C control rev-parse HEAD)" = "$GITHUB_SHA"
+-          cmp "control/.github/workflows/artifact-selection17-gate-r0.yml" \
+-            "control/$CAPSULE_REL/artifact-selection17-gate-r0.yml"
++          cmp "control/.github/workflows/artifact-selection17-gate-r1.yml" \
++            "control/$CAPSULE_REL/artifact-selection17-gate-r1.yml"
+           python3 -B "control/$CAPSULE_REL/prepare_ci.py" "$GITHUB_WORKSPACE/source"
+-          cp "control/.github/workflows/artifact-selection17-gate-r0.yml" \
++          cp "control/.github/workflows/artifact-selection17-gate-r1.yml" \
+             "$RUNNER_TEMP/artifact-selection17-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT/evidence/EXECUTED_WORKFLOW.yml"
+ 
+       - name: Install exact Rust release and components
+@@ -149,7 +149,7 @@
+               'lock_sha256':hashlib.sha256(lock).hexdigest(), 'tests':0}, sort_keys=True)+'\n')
+           PY
+ 
+-      - name: Execute bounded format, Eval library and required 17 structural tests
++      - name: Execute bounded format, Eval library and required 20 structural tests
+         timeout-minutes: 122
+         run: python3 -B "control/$CAPSULE_REL/launch_ci.py"
+ 

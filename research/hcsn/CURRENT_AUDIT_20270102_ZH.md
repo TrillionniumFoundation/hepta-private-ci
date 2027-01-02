@@ -1,6 +1,6 @@
 # HCSN 当前增量审计（2027-01-02）
 
-本次入口以固定 main 56d7be57950f247f11f6acd432ed72382296673b 为依据。[此前 db55fb91 审计](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/db55fb912fe1f300531ed2af961c67f3a486325d/research/hcsn/CURRENT_AUDIT_20270102_ZH.md)保留当时状态。当前能力集中在 [README](README_ZH.md)，剩余差距在 [机器台账](BLOCKER_REGISTRY_20270101.json) 与 [摘要](BLOCKER_REGISTRY_20270101_ZH.md)。
+本次入口以固定 main 5e6f052a4b649ed3e9326a2f02ba79b0a034264b 为依据。[此前 db55fb91 审计](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/db55fb912fe1f300531ed2af961c67f3a486325d/research/hcsn/CURRENT_AUDIT_20270102_ZH.md)保留当时状态。当前能力集中在 [README](README_ZH.md)，剩余差距在 [机器台账](BLOCKER_REGISTRY_20270101.json) 与 [摘要](BLOCKER_REGISTRY_20270101_ZH.md)。
 
 ## 已有原件支持的最新结果
 
@@ -8,6 +8,7 @@
 | --- | --- | --- |
 | 有界风险 | pocket4 单次 1,514 检查，22 风险、40 QP、11 原语、15 拒绝 | 独立扩散、固定 reset、正确定不应期、非负资源下 +U 最小风险；实际跨 Cell 动作可适应 |
 | 固定网格保持 | 本地 V2 302 检查；保存原件独立核验另 430 项，新科学 0 | 全状态解析梯度积分和不可补充余额；实际 binary64 扣款 |
+| 有限事件保持 | Colab 单次 3,380 检查；保存原件独立回读 3,658 项，54 准备/54 关闭/78 拒绝 | 固定已知参数、最大终点预付不退款；实际事件/动作/owner 尚未观测 |
 | 完整原 J | pocket4 单次 1,213 检查；11 费用案含 128 Cell、4 对照、200 位密度积分参考 | 保留真实活动时钟、signed count/pair 费用及历史 |
 | 常值原 J 优化 | pocket4 单次 22,674 检查、28 optimizer 调用、15 独立密度参考；另 4,959 保存原件核验 | 完整原常值动作盒，五个预定 gap 全达成；四个严格改善、一个保留 +U |
 | 联合计数后验 | pocket4 单次 295,265 检查，189 短帧、24 长帧、61,422 独立隐路径核验、378 原 State.step | 精确 Beta 联合后验研究消费者；新业务 owner 写入 0 |
@@ -46,16 +47,16 @@ R0 因两个测试导入遗漏编译失败、测试数 0；R1 增加显式导入
 
 ## 后继推导与执行合同
 
-[停止时刻预付保持](../../tools/hcsn/stateful_linear_operator_20261231_r19/bounded_risk_admission_20270102/theory/EVENT_HOLD_STOPPING_TIME_ZH.md)在段首支付到最大终点；实际观察事件可提前结束，零时长或早结束均不退款，段外 +U、有限非重叠段保证原根风险。候选与独立状态模型正在资格，尚无新科学结果。
+[停止时刻预付保持](../../tools/hcsn/stateful_linear_operator_20261231_r19/bounded_risk_admission_20270102/theory/EVENT_HOLD_STOPPING_TIME_ZH.md)在段首支付到最大终点；实际观察事件可提前结束，零时长或早结束均不退款，段外 +U、有限非重叠段保证原根风险。原 Colab 单次 3,380 检查已完成，另 3,658 保存原件回读不调用候选或数值原语。9 次 API 零时长关闭中 7 次保留正预付，有限名额也不归还。[Colab 原结果](../../tools/hcsn/stateful_linear_operator_20261231_r19/bounded_risk_admission_20270102/runs/event_colab_v1/RESULT_ZH.md)同时保留数值原语信任边界及外部停止时刻/执行语义前提。
 
-[共享静态漂移](../../tools/hcsn/stateful_linear_operator_20261231_r19/bounded_risk_admission_20270102/theory/STATIC_DRIFT_OBSERVATION_ZH.md)推导完整首达/reset 观察后验、包含交叉项的分离生成元、共同 +U 的混合最小风险。后验加权收费是条件期望界；共享环境应混合完整联合律，不能相乘混合边际。段首后验乘相关随机实际长度的退款有严格反例。独立参考使用 killed image density/首达密度，候选科学执行尚未开始。后验与保持组合消费者另在静审：根混合风险、保存动作、完整观察窗口与预付账本绑定，0 执行/0 owner。
+[共享静态漂移](../../tools/hcsn/stateful_linear_operator_20261231_r19/bounded_risk_admission_20270102/theory/STATIC_DRIFT_OBSERVATION_ZH.md)推导完整首达/reset 观察后验、包含交叉项的分离生成元、共同 +U 的混合最小风险。后验加权收费是条件期望界；共享环境应混合完整联合律，不能相乘混合边际。段首后验乘相关随机实际长度的退款有严格反例。独立参考使用 killed image density/首达密度，17 份受测源已冻结，独立 Colab 请求已提交，原科学结果尚待回取确认。后验与保持组合消费者另在静审：根混合风险、保存动作、完整观察窗口与预付账本绑定，0 执行/0 owner。
 
 ## 资源、覆盖与整合
 
-本轮优先核查 Colab/Kaggle。ROG 的 errno122 已查明：/tmp 为启用 usrquota 的 tmpfs，当前用户硬/软字节配额和实际占用均为 52,695,576,576B，剩余 0；整个 tmpfs 仍有约 13.17GB 空闲。/home ext4 约 271GB 可用。这是当前 UID /tmp 配额实证，不等同云上传恢复；未改配额、未删除共享文件、未重放旧 UNKNOWN。四次只读诊断和旧错误原件已保存 Library。Kaggle 刷新 401 未冒称修复。已完成新数值资格实际在 pocket4 CPU，Rust 在 ai395。当前路由已核支持本任务主目录内的绝对源码路径；新的停止保持 Colab 请求按该既有合同准备，尚无科学结果。
+本轮优先核查 Colab/Kaggle。ROG 的 errno122 已查明：/tmp 为启用 usrquota 的 tmpfs，当前用户硬/软字节配额和实际占用均为 52,695,576,576B，剩余 0；整个 tmpfs 仍有约 13.17GB 空闲。/home ext4 约 271GB 可用。这是当前 UID /tmp 配额实证，不等同云上传恢复；未改配额、未删除共享文件、未重放旧 UNKNOWN。四次只读诊断和旧错误原件已保存 Library。Kaggle 刷新 401 未冒称修复。此前风险/费用/优化数值资格在 pocket4 CPU，Rust 在 ai395；本次停止保持已通过 HeptaRuntime 当前允许的主目录绝对源码路径，在新建独占 Colab CPU 执行并完整回取。科学墙钟 2.309932837 秒，CPU 2.264338187 秒；每进程 CPU/AS/FSIZE 限额前后读回一致。原 runtime/kernel 已释放，源准备目录仅两个自有文件精确清理并独立确认不存在。原 /tmp 配额和历史 UNKNOWN 均不改写。
 
 旧上传退休栅栏只限制未来执行，历史业务结果仍 UNKNOWN。原 evaluate、旧 allocate、PRED512 和完整物理核 11/15 原件及未确认释放继续保留。只有本任务归属且原件已保全的临时目录才清理。
 
 此前 41 可见仓索引、固定 207 模块进度、后续 217 模块分区和 1,308 目录身份保留各自时点，不等于所有仓/分支/证明的语义验收。db55fb91 的 44 个闭合包对象不变，本次增加两个限定包，原优化器待运行快照保存在后继记录内。234 组同 blob 的 12,034,659 逻辑额外字节不计物理回收。
 
-最新优化提交 899bc2d6 的 27 文件、PRED 提交 1fe68251 的 9 文件、两新理论 0eadedc4 的 4 文件和 HIA 后继 56d7be57 的 7 文件已逐件固定提交读回一致。总入口维护与理论静审不另计科学。全部 blocker、全部证明、20 小时和设备/foundation 采用均未提前声明完成；并发工作继续按真实差距推进。
+最新优化提交 899bc2d6 的 27 文件、PRED 提交 1fe68251 的 9 文件、两新理论 0eadedc4 的 4 文件、HIA 后继 56d7be57 的 7 文件和事件保持 5e6f052a 的 21 路径已固定提交读回一致。事件保持提交保留并发 ACT/artifact 的 d1a7deae 父提交。总入口维护与理论静审不另计科学。全部 blocker、全部证明、20 小时和设备/foundation 采用均未提前声明完成；并发工作继续按真实差距推进。

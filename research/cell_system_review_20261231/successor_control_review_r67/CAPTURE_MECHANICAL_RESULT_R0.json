@@ -1,0 +1,116 @@
+{
+  "actual_Git_Rust_fmt_Clippy_native_model_CI_calls": 0,
+  "actual_resource_limits": {
+    "0": [
+      20,
+      25
+    ],
+    "1": [
+      16777216,
+      16777216
+    ],
+    "9": [
+      536870912,
+      536870912
+    ]
+  },
+  "case_count": 9,
+  "cases": [
+    {
+      "actual": "accept",
+      "case": "unchanged",
+      "error": null,
+      "expected": "accept",
+      "explicit_git_stub_calls": 3,
+      "passed": true
+    },
+    {
+      "actual": "accept",
+      "case": "allowed_fifth_file",
+      "error": null,
+      "expected": "accept",
+      "explicit_git_stub_calls": 3,
+      "passed": true
+    },
+    {
+      "actual": "reject",
+      "case": "unexpected_existing_text",
+      "error": "fmt/fix escaped the frozen five-source or original mode scope",
+      "expected": "reject",
+      "explicit_git_stub_calls": 2,
+      "passed": true
+    },
+    {
+      "actual": "reject",
+      "case": "allowed_mode_change",
+      "error": "fmt/fix escaped the frozen five-source or original mode scope",
+      "expected": "reject",
+      "explicit_git_stub_calls": 2,
+      "passed": true
+    },
+    {
+      "actual": "reject",
+      "case": "unexpected_symlink_literal",
+      "error": "fmt/fix escaped the frozen five-source or original mode scope",
+      "expected": "reject",
+      "explicit_git_stub_calls": 2,
+      "passed": true
+    },
+    {
+      "actual": "reject",
+      "case": "unexpected_binary_bytes",
+      "error": "fmt/fix escaped the frozen five-source or original mode scope",
+      "expected": "reject",
+      "explicit_git_stub_calls": 2,
+      "passed": true
+    },
+    {
+      "actual": "reject",
+      "case": "payload_over_8MiB",
+      "error": "bounded full mutation payload; observed identities already saved",
+      "expected": "reject",
+      "explicit_git_stub_calls": 2,
+      "passed": true
+    },
+    {
+      "actual": "reject",
+      "case": "source_changed_during_capture",
+      "error": "observed source stable through capture",
+      "expected": "reject",
+      "explicit_git_stub_calls": 2,
+      "passed": true
+    },
+    {
+      "actual": "reject",
+      "case": "untracked_namespace",
+      "error": "unexpected new source",
+      "expected": "reject",
+      "explicit_git_stub_calls": 2,
+      "passed": true
+    }
+  ],
+  "checks": 95,
+  "elapsed_seconds": 0.8743513749941485,
+  "full_qualifier_executions": 0,
+  "schema": "hepta.artifact-selection20.capture-helper.mechanical.r0",
+  "scope": "exact extracted capture helper and nine original file/JSON helpers; ordinary files and explicit ls-files stub",
+  "source_pins": {
+    "PROTOCOL.json": {
+      "bytes": 17981,
+      "sha256": "7e54674bf4a2a951091c9479e74357f8fb563d974b43486cced6b7adc71dd520"
+    },
+    "SOURCE_CAPSULE.json": {
+      "bytes": 126388,
+      "sha256": "51f07bb84cef4edcfa05134ad1c321fc7e72f6538e90b402345275c33af746a3"
+    },
+    "qualify_ci.py": {
+      "bytes": 32743,
+      "sha256": "5f3e852e3f727d7f747ad9e1caae8a1d4bfb1742120fb39164b1d18e8a568fb1"
+    },
+    "source_guard.py": {
+      "bytes": 7839,
+      "sha256": "956d82d49af49863db15dc75cc5e3b6bc556a68c1bd9cca1b2d9dcafd8bf0305"
+    }
+  },
+  "status": "passed"
+}
