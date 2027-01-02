@@ -141,6 +141,10 @@ impl LearningArtifactOwnerHost {
     ) -> Result<(), ArtifactOwnerHostError> {
         let writer = self.require_current_writer(now)?;
         let intent = transaction.intent();
+        intent
+            .admission
+            .validated_manifest
+            .compatibility_manifest()?;
         if intent.admission.validated_manifest.manifest.producer_id != writer.producer_id
             || intent.admission.withdrawal_scope_digest
                 != self.verifier.trust.withdrawal_scope_digest
@@ -177,6 +181,10 @@ impl LearningArtifactOwnerHost {
     ) -> Result<PftSidecarDurabilityV1, ArtifactOwnerHostError> {
         let writer = self.require_current_writer(now)?;
         let intent = transaction.intent();
+        intent
+            .admission
+            .validated_manifest
+            .compatibility_manifest()?;
         let recovery = self
             .recover_publication(&intent.operation_id)?
             .ok_or(ArtifactOwnerHostError::CheckpointMissing)?;

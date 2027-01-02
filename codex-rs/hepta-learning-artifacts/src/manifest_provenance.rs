@@ -37,24 +37,29 @@ pub(crate) fn envelope_from_canonical_preimage(
 }
 
 impl ValidatedArtifactManifestV2 {
-    pub(crate) fn compatibility_manifest(&self) -> ArtifactManifest {
+    /// Preserve every parent when crossing the single-parent V1 registry boundary.
+    /// Rich V2 manifests may retain multiple parents, but V1 cannot represent them.
+    pub(crate) fn compatibility_manifest(
+        &self,
+    ) -> Result<ArtifactManifest, ArtifactOwnerHostError> {
         let value = &self.manifest;
-        ArtifactManifest {
+        let predecessor_id = match value.predecessor_ids.as_slice() {
+            [] => None,
+            [parent] => Some(parent.clone()),
+            _ => return Err(ArtifactOwnerHostError::UnsupportedCompatibilityLineage),
+        };
+        Ok(ArtifactManifest {
             artifact_id: value.artifact_id.clone(),
             kind: value.kind,
             generation: value.generation,
-            predecessor_id: if value.predecessor_ids.len() == 1 {
-                value.predecessor_ids.first().cloned()
-            } else {
-                None
-            },
+            predecessor_id,
             content_digest: value.bytes_digest,
             objective_digest: value.objective_class_digest,
             support_digest: self.manifest_digest,
             producer_id: value.producer_id.clone(),
             compatibility_digest: value.compatibility_digest,
             encoded_size_bytes: value.encoded_size_bytes,
-        }
+        })
     }
 }
 
@@ -151,7 +156,7 @@ pub(crate) fn decode(
     let created_at = value.created_at;
     let checked = validate_artifact_manifest_v2(value, created_at).map_err(|_| invalid())?;
     if !cursor.0.is_empty()
-        || checked.compatibility_manifest() != *expected
+        || checked.compatibility_manifest()? != *expected
         || encode(&checked)? != bytes
     {
         return Err(invalid());

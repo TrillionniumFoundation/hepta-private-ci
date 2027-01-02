@@ -193,23 +193,9 @@ impl LearningArtifactOwnerService {
         {
             return Err(LiveArtifactDatasetErrorV1::DatasetMismatch);
         }
-        let v2 = &validated.manifest;
-        let compatibility = ArtifactManifest {
-            artifact_id: v2.artifact_id.clone(),
-            kind: v2.kind,
-            generation: v2.generation,
-            predecessor_id: if v2.predecessor_ids.len() == 1 {
-                v2.predecessor_ids.first().cloned()
-            } else {
-                None
-            },
-            content_digest: v2.bytes_digest,
-            objective_digest: v2.objective_class_digest,
-            support_digest: validated.manifest_digest,
-            producer_id: v2.producer_id.clone(),
-            compatibility_digest: v2.compatibility_digest,
-            encoded_size_bytes: v2.encoded_size_bytes,
-        };
+        let compatibility = validated
+            .compatibility_manifest()
+            .map_err(LiveArtifactDatasetErrorV1::Authority)?;
         let current = self
             .anchored_current_registry_view(now)
             .map_err(LiveArtifactDatasetErrorV1::Owner)?;
