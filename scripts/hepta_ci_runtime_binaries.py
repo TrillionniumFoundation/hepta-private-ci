@@ -199,7 +199,10 @@ def test_environment(artifacts, packages, inherited):
         name = artifact["target"]
         for key in {name, name.replace("-", "_")}:
             environment[f"CARGO_BIN_EXE_{key}"] = str(path)
-        if name == "codex" and "codex-hepta-infer-worker-host" in packages:
+        if name == "codex" and (
+            "codex-hepta-infer-worker-host" in packages
+            or "codex-hepta-agentd" in packages
+        ):
             environment["HEPTA_COGNITIVE_TEST_CODEX_EXE"] = str(path)
         if name == "hepta-infer-worker" and "codex-hepta-agentd" in packages:
             environment["HEPTA_TEST_LATTICE_WORKER_EXE"] = str(path)

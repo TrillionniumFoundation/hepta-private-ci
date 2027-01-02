@@ -1182,6 +1182,31 @@ class RuntimeBinaryTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "changed after building"):
             self.runtime.test_environment(artifacts, ["codex-hepta-agentd"], inherited)
 
+
+    def test_agentd_codex_binding_replaces_unverified_override_and_rechecks_bytes(self):
+        plan = self.runtime.binary_plan(["codex-hepta-agentd"])
+        with (
+            patch.object(subprocess, "run", side_effect=self.native),
+            contextlib.redirect_stdout(io.StringIO()),
+        ):
+            artifacts = self.runtime.build_binaries(self.root / "codex-rs", plan)
+        codex = next(a for a in artifacts if a["target"] == "codex")
+        inherited = {
+            "HEPTA_COGNITIVE_TEST_CODEX_EXE": "/unverified/codex",
+            "CARGO_BIN_EXE_codex": "/unverified/codex",
+            "UNRELATED": "retained",
+        }
+        environment = self.runtime.test_environment(
+            artifacts, ["codex-hepta-agentd"], inherited
+        )
+        for name in ("HEPTA_COGNITIVE_TEST_CODEX_EXE", "CARGO_BIN_EXE_codex"):
+            self.assertEqual(environment[name], codex["path"])
+            self.assertEqual(inherited[name], "/unverified/codex")
+        self.assertEqual(environment["UNRELATED"], "retained")
+        Path(codex["path"]).write_bytes(b"changed after build")
+        with self.assertRaisesRegex(ValueError, "changed after building"):
+            self.runtime.test_environment(artifacts, ["codex-hepta-agentd"], inherited)
+
     def test_environment_binds_hashed_build_output_and_rechecks_changes(self):
         plan = self.runtime.binary_plan(["codex-hepta-infer-worker-host"])
         with (
