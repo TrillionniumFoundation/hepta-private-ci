@@ -1,0 +1,15 @@
+{
+  "schema": "hepta.ndu-empirical-cost-envelope.peer-review.v1",
+  "reviewer": "repository_audit_v3",
+  "status": "PAPER_REVIEW_ACCEPTED",
+  "conditions": [
+    "Empirical variance uses denominator n; beta >= 0, delta > 0, beta*(U-L) <= 1.",
+    "Intervals simultaneously cover all n original attempts; probabilistic coverage needs its own combined failure budget.",
+    "K and policies are frozen before evaluation; the statistical event is on the true samples, not necessarily iid endpoints.",
+    "The max-upper minus selected-lower bound compares the same complete evaluated K.",
+    "Taking the minimum with an oracle-transfer bound requires their joint event.",
+    "Computed endpoints must use outward numerical enclosures; D=0 is exact."
+  ],
+  "scientific_calls": 0,
+  "proof_source_commit": "872b871757c5e0f5925d24f9c7c82ffb38fa71e7"
+}
