@@ -1,0 +1,65 @@
+{
+  "schema": "hepta.fixed-n1-independent-host-contract.v1",
+  "passed": true,
+  "phone_calls": 0,
+  "source": {
+    "path": "/home/qq/hepta-razr-7981e29f-production035-r1/recovery-r1/current034-r3/verification-r1/N1RecoveryProofReplay.java",
+    "bytes": 2886,
+    "sha256": "d90b5d6f362d20784259fd98bcdee4e6988b2a066a0fc68d7b1c2c4e9bb34643"
+  },
+  "commands": [
+    {
+      "label": "compile",
+      "argv": [
+        "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/toolchain/jdk/bin/java",
+        "-m",
+        "jdk.compiler/com.sun.tools.javac.Main",
+        "--release",
+        "8",
+        "-encoding",
+        "UTF-8",
+        "-implicit:none",
+        "-proc:none",
+        "-sourcepath",
+        "/home/qq/hepta-razr-7981e29f-production035-r1/recovery-r1/current034-r3/empty-source",
+        "-classpath",
+        "/home/qq/hepta-razr-7981e29f-production035-r1/recovery-r1/current034-r3/continuation-classes.jar:/home/qq/hepta-razr-7981e29f-unified034-r1/build-r1/hepta-034-classes.jar:/home/qq/hepta-razr-final-e20-20261229/app-candidate013/deps/compiler/android.jar",
+        "-d",
+        "/home/qq/hepta-razr-7981e29f-production035-r1/recovery-r1/current034-r3/verification-r1/classes",
+        "/home/qq/hepta-razr-7981e29f-production035-r1/recovery-r1/current034-r3/verification-r1/N1RecoveryProofReplay.java"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "label": "proof-replay",
+      "argv": [
+        "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/toolchain/jdk/bin/java",
+        "-cp",
+        "/home/qq/hepta-razr-7981e29f-production035-r1/recovery-r1/current034-r3/verification-r1/classes:/home/qq/hepta-razr-7981e29f-production035-r1/recovery-r1/current034-r3/continuation-classes.jar:/home/qq/hepta-razr-7981e29f-unified034-r1/build-r1/hepta-034-classes.jar:/home/qq/hepta-razr-final-e20-20261229/app-candidate013/qualification-final-r3/runtime/aosp-android16-json.jar:/home/qq/hepta-razr-final-e20-20261229/app-candidate013/deps/compiler/android.jar",
+        "org.trillionnium.hepta.background.N1RecoveryProofReplay",
+        "/home/qq/hepta-razr-7981e29f-production035-r1/recovery-r1/current034-r3/actual-r1",
+        "/home/qq/hepta-razr-7981e29f-unified034-r1/n1-readonly-diagnostic-r3/run-r1"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"schema\":\"hepta.n1-completed-original-contract-replay.v1\",\"passed\":true,\"task_id\":\"172b8cd90b3f45079a4ee307a19b426f\",\"generation\":\"07ad343b-5470-4d4c-93b7-46497d3f92bf\",\"original_expiry_elapsed_ms\":993152736,\"retirement_elapsed_ms\":1000796396,\"proof_deadline_elapsed_ms\":1000803749,\"phone_calls\":0}\n",
+      "stderr": ""
+    }
+  ],
+  "contract_replay": {
+    "schema": "hepta.n1-completed-original-contract-replay.v1",
+    "passed": true,
+    "task_id": "172b8cd90b3f45079a4ee307a19b426f",
+    "generation": "07ad343b-5470-4d4c-93b7-46497d3f92bf",
+    "original_expiry_elapsed_ms": 993152736,
+    "retirement_elapsed_ms": 1000796396,
+    "proof_deadline_elapsed_ms": 1000803749,
+    "phone_calls": 0
+  },
+  "binding": {
+    "path": "/home/qq/hepta-razr-7981e29f-production035-r1/recovery-r1/current034-r3/verification-r1/BINDING.json",
+    "bytes": 9908,
+    "sha256": "da7738736d24f45249523513aaf75532f250cdd363378b9d77625d1fbab4f8c0"
+  }
+}
