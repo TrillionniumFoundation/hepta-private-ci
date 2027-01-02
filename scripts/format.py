@@ -291,6 +291,17 @@ def rust_file_command(
         ),
         None,
     )
+    # The object validator is shared with the hia-native build script and tests.
+    # Format it in that real crate's context, including its inherited edition.
+    shared_owner = manifest is None and Path(path) == Path("hia/cargo_owned_object.rs")
+    if shared_owner:
+        manifest = REPO_ROOT / "codex-rs/utils/hia-native/Cargo.toml"
+        if not manifest.is_file() or not manifest.resolve().is_relative_to(
+            REPO_ROOT.resolve()
+        ):
+            raise ValueError(
+                "shared HIA Rust owner manifest missing or outside repository"
+            )
     edition = "2021"
     if manifest is not None and editions is not None and manifest in editions:
         edition = editions[manifest]
@@ -353,6 +364,21 @@ def rust_file_command(
         "--config",
         "imports_granularity=Item,skip_children=true",
     ]
+    if shared_owner:
+        configuration = next(
+            (
+                parent / name
+                for parent in manifest.parents
+                if parent.is_relative_to(REPO_ROOT)
+                for name in (".rustfmt.toml", "rustfmt.toml")
+                if (parent / name).is_file()
+            ),
+            None,
+        )
+        if configuration is not None:
+            if not configuration.resolve().is_relative_to(REPO_ROOT.resolve()):
+                raise ValueError("Rust configuration escapes repository")
+            args.extend(("--config-path", str(configuration)))
     if check:
         args.append("--check")
     source = (REPO_ROOT / path).resolve()
