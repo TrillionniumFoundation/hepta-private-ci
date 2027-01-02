@@ -60,6 +60,13 @@ prefix (including longer-fork rejection), exact manifest and ancestor
 eligibility before invoking the read-only consumer. It does not reread or
 retrain the immutable payload.
 
+The first accepted CURRENT view also pins its authority trust digest. A later
+view authenticated under a different trust configuration fails with
+`FrontierMismatch`, even when its registry receipt and payload are identical.
+The host must explicitly admit a new consumer to change trust configuration.
+A revocation appended under the same trust still fails the lineage eligibility
+check and closes the cached consumer.
+
 Every failed refresh closes that consumer permanently. Restoring an old snapshot
 cannot revive it: explicit admission of a new consumer is required. The host
 still owns latest-view discovery, publication/use serialization, body generation
