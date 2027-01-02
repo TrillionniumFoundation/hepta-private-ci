@@ -68,6 +68,42 @@ impl Signing {
         writer.rotate_trust(&self.root, distribution, now)?;
         Ok(())
     }
+    /// Opt-in fixture authority for the original signed withdrawal operation.
+    /// Default fixtures and all product trust remain unchanged.
+    pub(crate) fn authorize_unlearning_for_qualification(
+        &mut self,
+        writer: &mut LedgerWriter,
+        now: u64,
+    ) -> TestResult<()> {
+        let mut distribution = self.distribution.clone();
+        distribution.distribution.generation += 1;
+        distribution.distribution.effective_at = now;
+        distribution.issued_at = now;
+        distribution
+            .distribution
+            .trust
+            .signers
+            .iter_mut()
+            .find(|signer| signer.roles.contains(&LearningEvidenceRoleV1::Evaluator))
+            .ok_or("fixture Evaluator missing")?
+            .roles
+            .push(LearningEvidenceRoleV1::UnlearningAuthority);
+        distribution.signature = SigningKey::from_bytes(&[99; 32])
+            .sign(&distribution.signing_bytes()?)
+            .to_bytes();
+        let activated = activate_learning_trust(
+            &self.root,
+            distribution.clone(),
+            Some(&self.activated_trust),
+            now,
+        )?;
+        writer.rotate_trust(&self.root, distribution.clone(), now)?;
+        self.verifier = Arc::new(activated.verifier().clone());
+        self.activated_trust = activated;
+        self.distribution = distribution;
+        Ok(())
+    }
+
     pub fn sign(
         &self,
         role: LearningEvidenceRoleV1,
@@ -85,7 +121,7 @@ impl Signing {
         let index = match role {
             LearningEvidenceRoleV1::Generator => 0,
             LearningEvidenceRoleV1::Observer => 1,
-            LearningEvidenceRoleV1::Evaluator => 2,
+            LearningEvidenceRoleV1::Evaluator | LearningEvidenceRoleV1::UnlearningAuthority => 2,
             LearningEvidenceRoleV1::CreditAllocator if self.keys.len() == 4 => 3,
             _ => return Err("unsupported test role".into()),
         };

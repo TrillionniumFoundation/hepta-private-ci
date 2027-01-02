@@ -390,3 +390,6 @@ pub(crate) use capture::Capture;
 
 #[path = "cross_owner_terminal_relation_tests.rs"]
 mod cross_owner_relation;
+
+#[path = "shared_terminal_scalar_export_tests.rs"]
+mod scalar_export;
