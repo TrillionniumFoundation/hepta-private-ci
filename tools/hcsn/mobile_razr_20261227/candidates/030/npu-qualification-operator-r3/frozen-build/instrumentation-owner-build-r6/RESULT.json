@@ -1,0 +1,1985 @@
+{
+  "actual_installed_baseline_pins": true,
+  "actual_ndk_jni_header": {
+    "bytes": 52236,
+    "path": "/home/qq/hepta-razr-daf91a-20261231/release022/continuation028-api31-sdk-r1/sysroot/usr/include/jni.h",
+    "sha256": "5df9074457c041b372f2c68ff646d6e8600cd673a223885e8df21c44c94ec667"
+  },
+  "android_executed": false,
+  "apk_built": false,
+  "apk_installed": false,
+  "automatic_cleanup_retry": false,
+  "business_state_committed": false,
+  "commands": [
+    {
+      "argv": [
+        "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/toolchain/jdk/bin/java",
+        "-m",
+        "jdk.compiler/com.sun.tools.javac.Main",
+        "-encoding",
+        "UTF-8",
+        "--release",
+        "8",
+        "-Xlint:all",
+        "-Werror",
+        "-implicit:none",
+        "-proc:none",
+        "-sourcepath",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/empty-sourcepath",
+        "-classpath",
+        "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/deps/compiler/android.jar",
+        "-h",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/headers",
+        "-d",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/classes",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-r6/java/org/trillionnium/hepta/npuqualification/NumericProbeNative.java",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-r6/java/org/trillionnium/hepta/npuqualification/NumericQualification.java"
+      ],
+      "elapsed_ns": 396371325,
+      "exit_code": 0,
+      "label": "compile-instrumentation-java",
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/compile-instrumentation-java.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/compile-instrumentation-java.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/home/qq/hepta-razr-final-e20-20261229/npu-toolchain-r2/android-toolchain/android-ndk-r26c/toolchains/llvm/prebuilt/linux-x86_64/bin/clang-17",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-r6",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/headers",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/runner",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/source",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1",
+        "-I",
+        "/home/qq/hepta-razr-daf91a-20261231/release022/continuation028-native-api31-build-r1/source",
+        "--target=aarch64-none-linux-android31",
+        "--sysroot=/home/qq/hepta-razr-daf91a-20261231/release022/continuation028-api31-sdk-r1/sysroot",
+        "-resource-dir=/home/qq/hepta-razr-daf91a-20261231/release022/hexagon-toolchain-r1/official-subset/android-ndk-r26c/toolchains/llvm/prebuilt/linux-x86_64/lib/clang/17",
+        "-std=c11",
+        "-O2",
+        "-fno-fast-math",
+        "-ffp-contract=off",
+        "-fPIC",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/source",
+        "-I",
+        "/home/qq/hepta-razr-daf91a-20261231/release022/hexagon-toolchain-r1/official-subset/qairt/2.37.0.250724/include/QNN",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Wno-misleading-indentation",
+        "-fPIC",
+        "-fvisibility=hidden",
+        "-c",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/runner/lsq_model.c",
+        "-o",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/lsq_model.c.o"
+      ],
+      "elapsed_ns": 57654949,
+      "exit_code": 0,
+      "label": "common-lsq_model.c",
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/common-lsq_model.c.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/common-lsq_model.c.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/home/qq/hepta-razr-final-e20-20261229/npu-toolchain-r2/android-toolchain/android-ndk-r26c/toolchains/llvm/prebuilt/linux-x86_64/bin/clang-17",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-r6",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/headers",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/runner",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/source",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1",
+        "-I",
+        "/home/qq/hepta-razr-daf91a-20261231/release022/continuation028-native-api31-build-r1/source",
+        "--target=aarch64-none-linux-android31",
+        "--sysroot=/home/qq/hepta-razr-daf91a-20261231/release022/continuation028-api31-sdk-r1/sysroot",
+        "-resource-dir=/home/qq/hepta-razr-daf91a-20261231/release022/hexagon-toolchain-r1/official-subset/android-ndk-r26c/toolchains/llvm/prebuilt/linux-x86_64/lib/clang/17",
+        "-std=c11",
+        "-O2",
+        "-fno-fast-math",
+        "-ffp-contract=off",
+        "-fPIC",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/source",
+        "-I",
+        "/home/qq/hepta-razr-daf91a-20261231/release022/hexagon-toolchain-r1/official-subset/qairt/2.37.0.250724/include/QNN",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Wno-misleading-indentation",
+        "-fPIC",
+        "-fvisibility=hidden",
+        "-c",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/source/lsq_precision.c",
+        "-o",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/lsq_precision.c.o"
+      ],
+      "elapsed_ns": 10772615,
+      "exit_code": 0,
+      "label": "common-lsq_precision.c",
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/common-lsq_precision.c.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/common-lsq_precision.c.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/home/qq/hepta-razr-final-e20-20261229/npu-toolchain-r2/android-toolchain/android-ndk-r26c/toolchains/llvm/prebuilt/linux-x86_64/bin/clang-17",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-r6",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/headers",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/runner",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/source",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1",
+        "-I",
+        "/home/qq/hepta-razr-daf91a-20261231/release022/continuation028-native-api31-build-r1/source",
+        "--target=aarch64-none-linux-android31",
+        "--sysroot=/home/qq/hepta-razr-daf91a-20261231/release022/continuation028-api31-sdk-r1/sysroot",
+        "-resource-dir=/home/qq/hepta-razr-daf91a-20261231/release022/hexagon-toolchain-r1/official-subset/android-ndk-r26c/toolchains/llvm/prebuilt/linux-x86_64/lib/clang/17",
+        "-std=c11",
+        "-O2",
+        "-fno-fast-math",
+        "-ffp-contract=off",
+        "-fPIC",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/source",
+        "-I",
+        "/home/qq/hepta-razr-daf91a-20261231/release022/hexagon-toolchain-r1/official-subset/qairt/2.37.0.250724/include/QNN",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Wno-misleading-indentation",
+        "-fPIC",
+        "-fvisibility=hidden",
+        "-c",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/source/htpa_scope.c",
+        "-o",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/htpa_scope.c.o"
+      ],
+      "elapsed_ns": 18995482,
+      "exit_code": 0,
+      "label": "common-htpa_scope.c",
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/common-htpa_scope.c.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/common-htpa_scope.c.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/home/qq/hepta-razr-final-e20-20261229/npu-toolchain-r2/android-toolchain/android-ndk-r26c/toolchains/llvm/prebuilt/linux-x86_64/bin/clang-17",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-r6",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/headers",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/runner",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/source",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1",
+        "-I",
+        "/home/qq/hepta-razr-daf91a-20261231/release022/continuation028-native-api31-build-r1/source",
+        "--target=aarch64-none-linux-android31",
+        "--sysroot=/home/qq/hepta-razr-daf91a-20261231/release022/continuation028-api31-sdk-r1/sysroot",
+        "-resource-dir=/home/qq/hepta-razr-daf91a-20261231/release022/hexagon-toolchain-r1/official-subset/android-ndk-r26c/toolchains/llvm/prebuilt/linux-x86_64/lib/clang/17",
+        "-std=c11",
+        "-O2",
+        "-fno-fast-math",
+        "-ffp-contract=off",
+        "-fPIC",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/source",
+        "-I",
+        "/home/qq/hepta-razr-daf91a-20261231/release022/hexagon-toolchain-r1/official-subset/qairt/2.37.0.250724/include/QNN",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Wno-misleading-indentation",
+        "-fPIC",
+        "-fvisibility=hidden",
+        "-c",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/runner/probe_integrity.c",
+        "-o",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/probe_integrity.c.o"
+      ],
+      "elapsed_ns": 40012620,
+      "exit_code": 0,
+      "label": "common-probe_integrity.c",
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/common-probe_integrity.c.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/common-probe_integrity.c.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/home/qq/hepta-razr-final-e20-20261229/npu-toolchain-r2/android-toolchain/android-ndk-r26c/toolchains/llvm/prebuilt/linux-x86_64/bin/clang-17",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-r6",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/headers",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/runner",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/source",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1",
+        "-I",
+        "/home/qq/hepta-razr-daf91a-20261231/release022/continuation028-native-api31-build-r1/source",
+        "--target=aarch64-none-linux-android31",
+        "--sysroot=/home/qq/hepta-razr-daf91a-20261231/release022/continuation028-api31-sdk-r1/sysroot",
+        "-resource-dir=/home/qq/hepta-razr-daf91a-20261231/release022/hexagon-toolchain-r1/official-subset/android-ndk-r26c/toolchains/llvm/prebuilt/linux-x86_64/lib/clang/17",
+        "-std=c11",
+        "-O2",
+        "-fno-fast-math",
+        "-ffp-contract=off",
+        "-fPIC",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/source",
+        "-I",
+        "/home/qq/hepta-razr-daf91a-20261231/release022/hexagon-toolchain-r1/official-subset/qairt/2.37.0.250724/include/QNN",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Wno-misleading-indentation",
+        "-fPIC",
+        "-fvisibility=hidden",
+        "-c",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/runner/probe_reference.c",
+        "-o",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/probe_reference.c.o"
+      ],
+      "elapsed_ns": 35852188,
+      "exit_code": 0,
+      "label": "common-probe_reference.c",
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/common-probe_reference.c.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/common-probe_reference.c.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/home/qq/hepta-razr-final-e20-20261229/npu-toolchain-r2/android-toolchain/android-ndk-r26c/toolchains/llvm/prebuilt/linux-x86_64/bin/clang-17",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-r6",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/headers",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/runner",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/source",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1",
+        "-I",
+        "/home/qq/hepta-razr-daf91a-20261231/release022/continuation028-native-api31-build-r1/source",
+        "--target=aarch64-none-linux-android31",
+        "--sysroot=/home/qq/hepta-razr-daf91a-20261231/release022/continuation028-api31-sdk-r1/sysroot",
+        "-resource-dir=/home/qq/hepta-razr-daf91a-20261231/release022/hexagon-toolchain-r1/official-subset/android-ndk-r26c/toolchains/llvm/prebuilt/linux-x86_64/lib/clang/17",
+        "-std=c11",
+        "-O2",
+        "-fno-fast-math",
+        "-ffp-contract=off",
+        "-fPIC",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/source",
+        "-I",
+        "/home/qq/hepta-razr-daf91a-20261231/release022/hexagon-toolchain-r1/official-subset/qairt/2.37.0.250724/include/QNN",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Wno-misleading-indentation",
+        "-fPIC",
+        "-fvisibility=hidden",
+        "-c",
+        "/home/qq/hepta-razr-daf91a-20261231/release022/continuation028-native-api31-build-r1/source/lsq_parameters.c",
+        "-o",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/lsq_parameters.c.o"
+      ],
+      "elapsed_ns": 33828411,
+      "exit_code": 0,
+      "label": "common-lsq_parameters.c",
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/common-lsq_parameters.c.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/common-lsq_parameters.c.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/home/qq/hepta-razr-final-e20-20261229/npu-toolchain-r2/android-toolchain/android-ndk-r26c/toolchains/llvm/prebuilt/linux-x86_64/bin/clang-17",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-r6",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/headers",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/runner",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/source",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1",
+        "-I",
+        "/home/qq/hepta-razr-daf91a-20261231/release022/continuation028-native-api31-build-r1/source",
+        "--target=aarch64-none-linux-android31",
+        "--sysroot=/home/qq/hepta-razr-daf91a-20261231/release022/continuation028-api31-sdk-r1/sysroot",
+        "-resource-dir=/home/qq/hepta-razr-daf91a-20261231/release022/hexagon-toolchain-r1/official-subset/android-ndk-r26c/toolchains/llvm/prebuilt/linux-x86_64/lib/clang/17",
+        "-std=c11",
+        "-O2",
+        "-fno-fast-math",
+        "-ffp-contract=off",
+        "-fPIC",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/source",
+        "-I",
+        "/home/qq/hepta-razr-daf91a-20261231/release022/hexagon-toolchain-r1/official-subset/qairt/2.37.0.250724/include/QNN",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Wno-misleading-indentation",
+        "-fPIC",
+        "-fvisibility=hidden",
+        "-c",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-r6/cleanup_progress.c",
+        "-o",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/cleanup_progress.c.o"
+      ],
+      "elapsed_ns": 14155454,
+      "exit_code": 0,
+      "label": "common-cleanup_progress.c",
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/common-cleanup_progress.c.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/common-cleanup_progress.c.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/cc",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Wno-misleading-indentation",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-pthread",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-r6/cleanup_progress.c",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-r6/test_cleanup_progress.c",
+        "-o",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/test_cleanup_progress"
+      ],
+      "elapsed_ns": 77190791,
+      "exit_code": 0,
+      "label": "host-cleanup-progress-compile",
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/host-cleanup-progress-compile.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/host-cleanup-progress-compile.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/test_cleanup_progress"
+      ],
+      "elapsed_ns": 671686,
+      "exit_code": 0,
+      "label": "host-cleanup-progress-run",
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/host-cleanup-progress-run.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 97,
+        "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/host-cleanup-progress-run.stdout",
+        "sha256": "29e638e14c402428bc859abb914f8655006a6ba872c616279a993ce1fd5217e6"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/cc",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Wno-misleading-indentation",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-pthread",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/old11",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-r6",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/headers",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/runner",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/source",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1",
+        "-I",
+        "/home/qq/hepta-razr-daf91a-20261231/release022/continuation028-native-api31-build-r1/source",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/source",
+        "-I",
+        "/home/qq/hepta-razr-daf91a-20261231/release022/hexagon-toolchain-r1/official-subset/qairt/2.37.0.250724/include/QNN",
+        "-DPROBE_BASELINE=1",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-r6/test_control_retry.c",
+        "-Wl,--gc-sections",
+        "-lm",
+        "-o",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/old11/test_control_retry"
+      ],
+      "elapsed_ns": 214105949,
+      "exit_code": 0,
+      "label": "old11-host-control-retry-compile",
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/old11-host-control-retry-compile.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/old11-host-control-retry-compile.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/old11/test_control_retry"
+      ],
+      "elapsed_ns": 852959,
+      "exit_code": 0,
+      "label": "old11-host-control-retry-run",
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/old11-host-control-retry-run.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 98,
+        "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/old11-host-control-retry-run.stdout",
+        "sha256": "ccb51710b01de8f3409ea7d259a3509abf79b1b816adf2570dc7b7ba9226c43d"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/cc",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Wno-misleading-indentation",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-pthread",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/old11",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-r6",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/headers",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/runner",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/source",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1",
+        "-I",
+        "/home/qq/hepta-razr-daf91a-20261231/release022/continuation028-native-api31-build-r1/source",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/source",
+        "-I",
+        "/home/qq/hepta-razr-daf91a-20261231/release022/hexagon-toolchain-r1/official-subset/qairt/2.37.0.250724/include/QNN",
+        "-DPROBE_BASELINE=1",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-r6/test_runtime_retry.c",
+        "-Wl,--gc-sections",
+        "-ldl",
+        "-lm",
+        "-o",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/old11/test_runtime_retry"
+      ],
+      "elapsed_ns": 89003339,
+      "exit_code": 0,
+      "label": "host-runtime-retry-compile",
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/host-runtime-retry-compile.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/host-runtime-retry-compile.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/old11/test_runtime_retry"
+      ],
+      "elapsed_ns": 674356,
+      "exit_code": 0,
+      "label": "host-runtime-retry-run",
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/host-runtime-retry-run.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 131,
+        "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/host-runtime-retry-run.stdout",
+        "sha256": "bfd0f3c1473f7287bd821d191c21c6ddeb6330c753d546a88ba3847429c7eee9"
+      }
+    },
+    {
+      "argv": [
+        "/home/qq/hepta-razr-final-e20-20261229/npu-toolchain-r2/android-toolchain/android-ndk-r26c/toolchains/llvm/prebuilt/linux-x86_64/bin/clang-17",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/old11",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-r6",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/headers",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/runner",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/source",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1",
+        "-I",
+        "/home/qq/hepta-razr-daf91a-20261231/release022/continuation028-native-api31-build-r1/source",
+        "--target=aarch64-none-linux-android31",
+        "--sysroot=/home/qq/hepta-razr-daf91a-20261231/release022/continuation028-api31-sdk-r1/sysroot",
+        "-resource-dir=/home/qq/hepta-razr-daf91a-20261231/release022/hexagon-toolchain-r1/official-subset/android-ndk-r26c/toolchains/llvm/prebuilt/linux-x86_64/lib/clang/17",
+        "-std=c11",
+        "-O2",
+        "-fno-fast-math",
+        "-ffp-contract=off",
+        "-fPIC",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/source",
+        "-I",
+        "/home/qq/hepta-razr-daf91a-20261231/release022/hexagon-toolchain-r1/official-subset/qairt/2.37.0.250724/include/QNN",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Wno-misleading-indentation",
+        "-fPIC",
+        "-fvisibility=hidden",
+        "-DPROBE_BASELINE=1",
+        "-c",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/old11/lsq_qnn_bank.c",
+        "-o",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/old11/lsq_qnn_bank.c.o"
+      ],
+      "elapsed_ns": 86953333,
+      "exit_code": 0,
+      "label": "old11-lsq_qnn_bank.c",
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/old11-lsq_qnn_bank.c.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/old11-lsq_qnn_bank.c.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/home/qq/hepta-razr-final-e20-20261229/npu-toolchain-r2/android-toolchain/android-ndk-r26c/toolchains/llvm/prebuilt/linux-x86_64/bin/clang-17",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/old11",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-r6",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/headers",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/runner",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/source",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1",
+        "-I",
+        "/home/qq/hepta-razr-daf91a-20261231/release022/continuation028-native-api31-build-r1/source",
+        "--target=aarch64-none-linux-android31",
+        "--sysroot=/home/qq/hepta-razr-daf91a-20261231/release022/continuation028-api31-sdk-r1/sysroot",
+        "-resource-dir=/home/qq/hepta-razr-daf91a-20261231/release022/hexagon-toolchain-r1/official-subset/android-ndk-r26c/toolchains/llvm/prebuilt/linux-x86_64/lib/clang/17",
+        "-std=c11",
+        "-O2",
+        "-fno-fast-math",
+        "-ffp-contract=off",
+        "-fPIC",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/source",
+        "-I",
+        "/home/qq/hepta-razr-daf91a-20261231/release022/hexagon-toolchain-r1/official-subset/qairt/2.37.0.250724/include/QNN",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Wno-misleading-indentation",
+        "-fPIC",
+        "-fvisibility=hidden",
+        "-DPROBE_BASELINE=1",
+        "-c",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/runner/lsq_output_guard.c",
+        "-o",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/old11/lsq_output_guard.c.o"
+      ],
+      "elapsed_ns": 15522805,
+      "exit_code": 0,
+      "label": "old11-lsq_output_guard.c",
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/old11-lsq_output_guard.c.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/old11-lsq_output_guard.c.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/home/qq/hepta-razr-final-e20-20261229/npu-toolchain-r2/android-toolchain/android-ndk-r26c/toolchains/llvm/prebuilt/linux-x86_64/bin/clang-17",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/old11",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-r6",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/headers",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/runner",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/source",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1",
+        "-I",
+        "/home/qq/hepta-razr-daf91a-20261231/release022/continuation028-native-api31-build-r1/source",
+        "--target=aarch64-none-linux-android31",
+        "--sysroot=/home/qq/hepta-razr-daf91a-20261231/release022/continuation028-api31-sdk-r1/sysroot",
+        "-resource-dir=/home/qq/hepta-razr-daf91a-20261231/release022/hexagon-toolchain-r1/official-subset/android-ndk-r26c/toolchains/llvm/prebuilt/linux-x86_64/lib/clang/17",
+        "-std=c11",
+        "-O2",
+        "-fno-fast-math",
+        "-ffp-contract=off",
+        "-fPIC",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/source",
+        "-I",
+        "/home/qq/hepta-razr-daf91a-20261231/release022/hexagon-toolchain-r1/official-subset/qairt/2.37.0.250724/include/QNN",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Wno-misleading-indentation",
+        "-fPIC",
+        "-fvisibility=hidden",
+        "-DPROBE_BASELINE=1",
+        "-c",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-r6/probe_runtime.c",
+        "-o",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/old11/probe_runtime.c.o"
+      ],
+      "elapsed_ns": 52707167,
+      "exit_code": 0,
+      "label": "old11-probe_runtime.c",
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/old11-probe_runtime.c.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/old11-probe_runtime.c.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/home/qq/hepta-razr-final-e20-20261229/npu-toolchain-r2/android-toolchain/android-ndk-r26c/toolchains/llvm/prebuilt/linux-x86_64/bin/clang-17",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/old11",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-r6",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/headers",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/runner",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/source",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1",
+        "-I",
+        "/home/qq/hepta-razr-daf91a-20261231/release022/continuation028-native-api31-build-r1/source",
+        "--target=aarch64-none-linux-android31",
+        "--sysroot=/home/qq/hepta-razr-daf91a-20261231/release022/continuation028-api31-sdk-r1/sysroot",
+        "-resource-dir=/home/qq/hepta-razr-daf91a-20261231/release022/hexagon-toolchain-r1/official-subset/android-ndk-r26c/toolchains/llvm/prebuilt/linux-x86_64/lib/clang/17",
+        "-std=c11",
+        "-O2",
+        "-fno-fast-math",
+        "-ffp-contract=off",
+        "-fPIC",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/source",
+        "-I",
+        "/home/qq/hepta-razr-daf91a-20261231/release022/hexagon-toolchain-r1/official-subset/qairt/2.37.0.250724/include/QNN",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Wno-misleading-indentation",
+        "-fPIC",
+        "-fvisibility=hidden",
+        "-DPROBE_BASELINE=1",
+        "-c",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-r6/qualified_instrumentation.c",
+        "-o",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/old11/qualified_instrumentation.c.o"
+      ],
+      "elapsed_ns": 96288429,
+      "exit_code": 0,
+      "label": "old11-qualified_instrumentation.c",
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/old11-qualified_instrumentation.c.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/old11-qualified_instrumentation.c.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/home/qq/hepta-razr-final-e20-20261229/npu-toolchain-r2/android-toolchain/android-ndk-r26c/toolchains/llvm/prebuilt/linux-x86_64/bin/clang-17",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/old11",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-r6",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/headers",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/runner",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/source",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1",
+        "-I",
+        "/home/qq/hepta-razr-daf91a-20261231/release022/continuation028-native-api31-build-r1/source",
+        "--target=aarch64-none-linux-android31",
+        "--sysroot=/home/qq/hepta-razr-daf91a-20261231/release022/continuation028-api31-sdk-r1/sysroot",
+        "-resource-dir=/home/qq/hepta-razr-daf91a-20261231/release022/hexagon-toolchain-r1/official-subset/android-ndk-r26c/toolchains/llvm/prebuilt/linux-x86_64/lib/clang/17",
+        "-std=c11",
+        "-O2",
+        "-fno-fast-math",
+        "-ffp-contract=off",
+        "-fPIC",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/source",
+        "-I",
+        "/home/qq/hepta-razr-daf91a-20261231/release022/hexagon-toolchain-r1/official-subset/qairt/2.37.0.250724/include/QNN",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Wno-misleading-indentation",
+        "-fPIC",
+        "-fvisibility=hidden",
+        "-DPROBE_BASELINE=1",
+        "-c",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-r6/instrumentation_jni.c",
+        "-o",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/old11/instrumentation_jni.c.o"
+      ],
+      "elapsed_ns": 36886582,
+      "exit_code": 0,
+      "label": "old11-instrumentation_jni.c",
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/old11-instrumentation_jni.c.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/old11-instrumentation_jni.c.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/home/qq/hepta-razr-final-e20-20261229/npu-toolchain-r2/android-toolchain/android-ndk-r26c/toolchains/llvm/prebuilt/linux-x86_64/bin/clang-17",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/old11",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-r6",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/headers",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/runner",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/source",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1",
+        "-I",
+        "/home/qq/hepta-razr-daf91a-20261231/release022/continuation028-native-api31-build-r1/source",
+        "--target=aarch64-none-linux-android31",
+        "--sysroot=/home/qq/hepta-razr-daf91a-20261231/release022/continuation028-api31-sdk-r1/sysroot",
+        "-resource-dir=/home/qq/hepta-razr-daf91a-20261231/release022/hexagon-toolchain-r1/official-subset/android-ndk-r26c/toolchains/llvm/prebuilt/linux-x86_64/lib/clang/17",
+        "-std=c11",
+        "-O2",
+        "-fno-fast-math",
+        "-ffp-contract=off",
+        "-fPIC",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/source",
+        "-I",
+        "/home/qq/hepta-razr-daf91a-20261231/release022/hexagon-toolchain-r1/official-subset/qairt/2.37.0.250724/include/QNN",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Wno-misleading-indentation",
+        "-fPIC",
+        "-fvisibility=hidden",
+        "-DPROBE_BASELINE=1",
+        "--ld-path=/home/qq/hepta-razr-final-e20-20261229/npu-toolchain-r2/android-toolchain/android-ndk-r26c/toolchains/llvm/prebuilt/linux-x86_64/bin/ld.lld",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/lsq_model.c.o",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/lsq_precision.c.o",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/htpa_scope.c.o",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/probe_integrity.c.o",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/probe_reference.c.o",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/lsq_parameters.c.o",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/cleanup_progress.c.o",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/old11/lsq_qnn_bank.c.o",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/old11/lsq_output_guard.c.o",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/old11/probe_runtime.c.o",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/old11/qualified_instrumentation.c.o",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/old11/instrumentation_jni.c.o",
+        "-shared",
+        "-Wl,--no-undefined",
+        "-Wl,--version-script=/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/old11/jni-exports.map",
+        "-Wl,-soname,libhepta_old11_instrumentation_probe.so",
+        "-Wl,-z,relro,-z,now,-z,noexecstack",
+        "-Wl,-z,max-page-size=16384,-z,common-page-size=16384",
+        "-ldl",
+        "-lm",
+        "-pthread",
+        "-o",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/old11/libhepta_old11_instrumentation_probe.so"
+      ],
+      "elapsed_ns": 92003622,
+      "exit_code": 0,
+      "label": "old11-link",
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/old11-link.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/old11-link.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/llvm-nm",
+        "--dynamic",
+        "--defined-only",
+        "--extern-only",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/old11/libhepta_old11_instrumentation_probe.so"
+      ],
+      "elapsed_ns": 13617934,
+      "exit_code": 0,
+      "label": "old11-jni-export-audit",
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/old11-jni-export-audit.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 294,
+        "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/old11-jni-export-audit.stdout",
+        "sha256": "3aed77e4e8716833b732a72715e448cf0123315bec8b230c864fbe3529180ffa"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/cc",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Wno-misleading-indentation",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-pthread",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/grouped6",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-r6",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/headers",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/runner",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/source",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1",
+        "-I",
+        "/home/qq/hepta-razr-daf91a-20261231/release022/continuation028-native-api31-build-r1/source",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/source",
+        "-I",
+        "/home/qq/hepta-razr-daf91a-20261231/release022/hexagon-toolchain-r1/official-subset/qairt/2.37.0.250724/include/QNN",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-r6/test_control_retry.c",
+        "-Wl,--gc-sections",
+        "-lm",
+        "-o",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/grouped6/test_control_retry"
+      ],
+      "elapsed_ns": 245500087,
+      "exit_code": 0,
+      "label": "grouped6-host-control-retry-compile",
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/grouped6-host-control-retry-compile.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/grouped6-host-control-retry-compile.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/grouped6/test_control_retry"
+      ],
+      "elapsed_ns": 841470,
+      "exit_code": 0,
+      "label": "grouped6-host-control-retry-run",
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/grouped6-host-control-retry-run.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 98,
+        "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/grouped6-host-control-retry-run.stdout",
+        "sha256": "ccb51710b01de8f3409ea7d259a3509abf79b1b816adf2570dc7b7ba9226c43d"
+      }
+    },
+    {
+      "argv": [
+        "/home/qq/hepta-razr-final-e20-20261229/npu-toolchain-r2/android-toolchain/android-ndk-r26c/toolchains/llvm/prebuilt/linux-x86_64/bin/clang-17",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/grouped6",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-r6",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/headers",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/runner",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/source",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1",
+        "-I",
+        "/home/qq/hepta-razr-daf91a-20261231/release022/continuation028-native-api31-build-r1/source",
+        "--target=aarch64-none-linux-android31",
+        "--sysroot=/home/qq/hepta-razr-daf91a-20261231/release022/continuation028-api31-sdk-r1/sysroot",
+        "-resource-dir=/home/qq/hepta-razr-daf91a-20261231/release022/hexagon-toolchain-r1/official-subset/android-ndk-r26c/toolchains/llvm/prebuilt/linux-x86_64/lib/clang/17",
+        "-std=c11",
+        "-O2",
+        "-fno-fast-math",
+        "-ffp-contract=off",
+        "-fPIC",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/source",
+        "-I",
+        "/home/qq/hepta-razr-daf91a-20261231/release022/hexagon-toolchain-r1/official-subset/qairt/2.37.0.250724/include/QNN",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Wno-misleading-indentation",
+        "-fPIC",
+        "-fvisibility=hidden",
+        "-c",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/grouped6/hgq_bank.c",
+        "-o",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/grouped6/hgq_bank.c.o"
+      ],
+      "elapsed_ns": 104224256,
+      "exit_code": 0,
+      "label": "grouped6-hgq_bank.c",
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/grouped6-hgq_bank.c.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/grouped6-hgq_bank.c.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/home/qq/hepta-razr-final-e20-20261229/npu-toolchain-r2/android-toolchain/android-ndk-r26c/toolchains/llvm/prebuilt/linux-x86_64/bin/clang-17",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/grouped6",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-r6",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/headers",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/runner",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/source",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1",
+        "-I",
+        "/home/qq/hepta-razr-daf91a-20261231/release022/continuation028-native-api31-build-r1/source",
+        "--target=aarch64-none-linux-android31",
+        "--sysroot=/home/qq/hepta-razr-daf91a-20261231/release022/continuation028-api31-sdk-r1/sysroot",
+        "-resource-dir=/home/qq/hepta-razr-daf91a-20261231/release022/hexagon-toolchain-r1/official-subset/android-ndk-r26c/toolchains/llvm/prebuilt/linux-x86_64/lib/clang/17",
+        "-std=c11",
+        "-O2",
+        "-fno-fast-math",
+        "-ffp-contract=off",
+        "-fPIC",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/source",
+        "-I",
+        "/home/qq/hepta-razr-daf91a-20261231/release022/hexagon-toolchain-r1/official-subset/qairt/2.37.0.250724/include/QNN",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Wno-misleading-indentation",
+        "-fPIC",
+        "-fvisibility=hidden",
+        "-c",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/source/hgq_output_guard.c",
+        "-o",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/grouped6/hgq_output_guard.c.o"
+      ],
+      "elapsed_ns": 17560542,
+      "exit_code": 0,
+      "label": "grouped6-hgq_output_guard.c",
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/grouped6-hgq_output_guard.c.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/grouped6-hgq_output_guard.c.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/home/qq/hepta-razr-final-e20-20261229/npu-toolchain-r2/android-toolchain/android-ndk-r26c/toolchains/llvm/prebuilt/linux-x86_64/bin/clang-17",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/grouped6",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-r6",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/headers",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/runner",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/source",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1",
+        "-I",
+        "/home/qq/hepta-razr-daf91a-20261231/release022/continuation028-native-api31-build-r1/source",
+        "--target=aarch64-none-linux-android31",
+        "--sysroot=/home/qq/hepta-razr-daf91a-20261231/release022/continuation028-api31-sdk-r1/sysroot",
+        "-resource-dir=/home/qq/hepta-razr-daf91a-20261231/release022/hexagon-toolchain-r1/official-subset/android-ndk-r26c/toolchains/llvm/prebuilt/linux-x86_64/lib/clang/17",
+        "-std=c11",
+        "-O2",
+        "-fno-fast-math",
+        "-ffp-contract=off",
+        "-fPIC",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/source",
+        "-I",
+        "/home/qq/hepta-razr-daf91a-20261231/release022/hexagon-toolchain-r1/official-subset/qairt/2.37.0.250724/include/QNN",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Wno-misleading-indentation",
+        "-fPIC",
+        "-fvisibility=hidden",
+        "-c",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/source/grouped_dense.c",
+        "-o",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/grouped6/grouped_dense.c.o"
+      ],
+      "elapsed_ns": 32991581,
+      "exit_code": 0,
+      "label": "grouped6-grouped_dense.c",
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/grouped6-grouped_dense.c.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/grouped6-grouped_dense.c.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/home/qq/hepta-razr-final-e20-20261229/npu-toolchain-r2/android-toolchain/android-ndk-r26c/toolchains/llvm/prebuilt/linux-x86_64/bin/clang-17",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/grouped6",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-r6",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/headers",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/runner",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/source",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1",
+        "-I",
+        "/home/qq/hepta-razr-daf91a-20261231/release022/continuation028-native-api31-build-r1/source",
+        "--target=aarch64-none-linux-android31",
+        "--sysroot=/home/qq/hepta-razr-daf91a-20261231/release022/continuation028-api31-sdk-r1/sysroot",
+        "-resource-dir=/home/qq/hepta-razr-daf91a-20261231/release022/hexagon-toolchain-r1/official-subset/android-ndk-r26c/toolchains/llvm/prebuilt/linux-x86_64/lib/clang/17",
+        "-std=c11",
+        "-O2",
+        "-fno-fast-math",
+        "-ffp-contract=off",
+        "-fPIC",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/source",
+        "-I",
+        "/home/qq/hepta-razr-daf91a-20261231/release022/hexagon-toolchain-r1/official-subset/qairt/2.37.0.250724/include/QNN",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Wno-misleading-indentation",
+        "-fPIC",
+        "-fvisibility=hidden",
+        "-c",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-r6/probe_runtime.c",
+        "-o",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/grouped6/probe_runtime.c.o"
+      ],
+      "elapsed_ns": 55239146,
+      "exit_code": 0,
+      "label": "grouped6-probe_runtime.c",
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/grouped6-probe_runtime.c.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/grouped6-probe_runtime.c.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/home/qq/hepta-razr-final-e20-20261229/npu-toolchain-r2/android-toolchain/android-ndk-r26c/toolchains/llvm/prebuilt/linux-x86_64/bin/clang-17",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/grouped6",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-r6",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/headers",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/runner",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/source",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1",
+        "-I",
+        "/home/qq/hepta-razr-daf91a-20261231/release022/continuation028-native-api31-build-r1/source",
+        "--target=aarch64-none-linux-android31",
+        "--sysroot=/home/qq/hepta-razr-daf91a-20261231/release022/continuation028-api31-sdk-r1/sysroot",
+        "-resource-dir=/home/qq/hepta-razr-daf91a-20261231/release022/hexagon-toolchain-r1/official-subset/android-ndk-r26c/toolchains/llvm/prebuilt/linux-x86_64/lib/clang/17",
+        "-std=c11",
+        "-O2",
+        "-fno-fast-math",
+        "-ffp-contract=off",
+        "-fPIC",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/source",
+        "-I",
+        "/home/qq/hepta-razr-daf91a-20261231/release022/hexagon-toolchain-r1/official-subset/qairt/2.37.0.250724/include/QNN",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Wno-misleading-indentation",
+        "-fPIC",
+        "-fvisibility=hidden",
+        "-c",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-r6/qualified_instrumentation.c",
+        "-o",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/grouped6/qualified_instrumentation.c.o"
+      ],
+      "elapsed_ns": 106089749,
+      "exit_code": 0,
+      "label": "grouped6-qualified_instrumentation.c",
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/grouped6-qualified_instrumentation.c.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/grouped6-qualified_instrumentation.c.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/home/qq/hepta-razr-final-e20-20261229/npu-toolchain-r2/android-toolchain/android-ndk-r26c/toolchains/llvm/prebuilt/linux-x86_64/bin/clang-17",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/grouped6",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-r6",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/headers",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/runner",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/source",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1",
+        "-I",
+        "/home/qq/hepta-razr-daf91a-20261231/release022/continuation028-native-api31-build-r1/source",
+        "--target=aarch64-none-linux-android31",
+        "--sysroot=/home/qq/hepta-razr-daf91a-20261231/release022/continuation028-api31-sdk-r1/sysroot",
+        "-resource-dir=/home/qq/hepta-razr-daf91a-20261231/release022/hexagon-toolchain-r1/official-subset/android-ndk-r26c/toolchains/llvm/prebuilt/linux-x86_64/lib/clang/17",
+        "-std=c11",
+        "-O2",
+        "-fno-fast-math",
+        "-ffp-contract=off",
+        "-fPIC",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/source",
+        "-I",
+        "/home/qq/hepta-razr-daf91a-20261231/release022/hexagon-toolchain-r1/official-subset/qairt/2.37.0.250724/include/QNN",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Wno-misleading-indentation",
+        "-fPIC",
+        "-fvisibility=hidden",
+        "-c",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-r6/instrumentation_jni.c",
+        "-o",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/grouped6/instrumentation_jni.c.o"
+      ],
+      "elapsed_ns": 35238931,
+      "exit_code": 0,
+      "label": "grouped6-instrumentation_jni.c",
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/grouped6-instrumentation_jni.c.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/grouped6-instrumentation_jni.c.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/home/qq/hepta-razr-final-e20-20261229/npu-toolchain-r2/android-toolchain/android-ndk-r26c/toolchains/llvm/prebuilt/linux-x86_64/bin/clang-17",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/grouped6",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-r6",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/headers",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/runner",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/source",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1",
+        "-I",
+        "/home/qq/hepta-razr-daf91a-20261231/release022/continuation028-native-api31-build-r1/source",
+        "--target=aarch64-none-linux-android31",
+        "--sysroot=/home/qq/hepta-razr-daf91a-20261231/release022/continuation028-api31-sdk-r1/sysroot",
+        "-resource-dir=/home/qq/hepta-razr-daf91a-20261231/release022/hexagon-toolchain-r1/official-subset/android-ndk-r26c/toolchains/llvm/prebuilt/linux-x86_64/lib/clang/17",
+        "-std=c11",
+        "-O2",
+        "-fno-fast-math",
+        "-ffp-contract=off",
+        "-fPIC",
+        "-I",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/source",
+        "-I",
+        "/home/qq/hepta-razr-daf91a-20261231/release022/hexagon-toolchain-r1/official-subset/qairt/2.37.0.250724/include/QNN",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Wno-misleading-indentation",
+        "-fPIC",
+        "-fvisibility=hidden",
+        "--ld-path=/home/qq/hepta-razr-final-e20-20261229/npu-toolchain-r2/android-toolchain/android-ndk-r26c/toolchains/llvm/prebuilt/linux-x86_64/bin/ld.lld",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/lsq_model.c.o",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/lsq_precision.c.o",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/htpa_scope.c.o",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/probe_integrity.c.o",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/probe_reference.c.o",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/lsq_parameters.c.o",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/cleanup_progress.c.o",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/grouped6/hgq_bank.c.o",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/grouped6/hgq_output_guard.c.o",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/grouped6/grouped_dense.c.o",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/grouped6/probe_runtime.c.o",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/grouped6/qualified_instrumentation.c.o",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/grouped6/instrumentation_jni.c.o",
+        "-shared",
+        "-Wl,--no-undefined",
+        "-Wl,--version-script=/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/grouped6/jni-exports.map",
+        "-Wl,-soname,libhepta_grouped6_instrumentation_probe.so",
+        "-Wl,-z,relro,-z,now,-z,noexecstack",
+        "-Wl,-z,max-page-size=16384,-z,common-page-size=16384",
+        "-ldl",
+        "-lm",
+        "-pthread",
+        "-o",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/grouped6/libhepta_grouped6_instrumentation_probe.so"
+      ],
+      "elapsed_ns": 14542740,
+      "exit_code": 0,
+      "label": "grouped6-link",
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/grouped6-link.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/grouped6-link.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/llvm-nm",
+        "--dynamic",
+        "--defined-only",
+        "--extern-only",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/grouped6/libhepta_grouped6_instrumentation_probe.so"
+      ],
+      "elapsed_ns": 8098880,
+      "exit_code": 0,
+      "label": "grouped6-jni-export-audit",
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/grouped6-jni-export-audit.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 303,
+        "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/grouped6-jni-export-audit.stdout",
+        "sha256": "e5db476afb8fa8f87c2ec28a9183f334809cfbe4dac1841ea52e5c5c60ba1619"
+      }
+    }
+  ],
+  "device_operations": 0,
+  "error": null,
+  "hardware_qualification_not_executed": true,
+  "hmx_executed": false,
+  "htp_executed": false,
+  "input_actions": 0,
+  "inputs": [
+    {
+      "bytes": 34278,
+      "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/actual-r3/RESULT.json",
+      "sha256": "caebbaa1b800a674e29300809893db5129a45bc641bb07d84156a8f50e2cc514"
+    },
+    {
+      "bytes": 43488,
+      "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/runner-build-r1/RESULT.json",
+      "sha256": "957f42b6c375863656945e01487fceaac65a00e1c0068e87c800c1e4d1c79cc7"
+    },
+    {
+      "bytes": 69824,
+      "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/production-build-r2/RESULT.json",
+      "sha256": "37aacdf274bc80fdc57efad2d030067ca257d5c115e8184aeba83e05a43e9547"
+    },
+    {
+      "bytes": 33299,
+      "path": "/home/qq/hepta-razr-daf91a-20261231/release022/hexagon-toolchain-r1/official-subset/qairt/2.37.0.250724/include/QNN/QnnOpDef.h",
+      "sha256": "71769d84c090b92713342fcb4edaa2b4175739b9b46bd9b7e32568ad1df00fd1"
+    },
+    {
+      "bytes": 16672,
+      "path": "/home/qq/hepta-razr-daf91a-20261231/release022/hexagon-toolchain-r1/official-subset/qairt/2.37.0.250724/include/QNN/HTP/QnnHtpGraph.h",
+      "sha256": "a07d96c9c1283a9c016041d4e7468153e562d16ab1fc59f485fabd44931e90ae"
+    },
+    {
+      "bytes": 30548,
+      "path": "/home/qq/hepta-razr-daf91a-20261231/release022/hexagon-toolchain-r1/official-subset/qairt/2.37.0.250724/include/QNN/QnnInterface.h",
+      "sha256": "5a45a07c5700efb39db6070bdea0c1c37e48c34a8d3a3de9623fb1b6bca58460"
+    },
+    {
+      "bytes": 51096,
+      "path": "/home/qq/hepta-razr-daf91a-20261231/release022/hexagon-toolchain-r1/official-subset/qairt/2.37.0.250724/include/QNN/QnnTypes.h",
+      "sha256": "424b6dbad8f7c3a002e6b6f1fa6244b35ba1dbe5183964dc825bfe571476cd77"
+    },
+    {
+      "bytes": 699,
+      "path": "/home/qq/hepta-razr-daf91a-20261231/release022/hexagon-toolchain-r1/official-subset/qairt/2.37.0.250724/include/QNN/QnnSdkBuildId.h",
+      "sha256": "e4dbb7a5c39221921d256cbb62591a22e1a131a61d570e0cd4108d8036faf7b4"
+    },
+    {
+      "bytes": 167622832,
+      "path": "/home/qq/hepta-razr-daf91a-20261231/release022/hexagon-toolchain-r1/official-subset/Hexagon_SDK/6.4.0.2/tools/HEXAGON_Tools/19.0.04/Tools/bin/clang-19",
+      "sha256": "e9117b76564e0c1d2cff53858201da5f88c47eabc8432f084f88f86c447221be"
+    },
+    {
+      "bytes": 142227128,
+      "path": "/home/qq/hepta-razr-final-e20-20261229/npu-toolchain-r2/android-toolchain/android-ndk-r26c/toolchains/llvm/prebuilt/linux-x86_64/bin/clang-17",
+      "sha256": "f3efa06beda3d4c46863f1bb37e6e563a5c39760f9ea5a311be7eeed05a6d095"
+    },
+    {
+      "bytes": 1305304,
+      "path": "/usr/bin/x86_64-linux-gnu-gcc-15",
+      "sha256": "b5f1b773a7c733738352000c92a077dc5852a1a2fc6d836b1e411be1e9ec5f88"
+    },
+    {
+      "bytes": 1225016,
+      "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/actual-r1/dsp/libHeptaGroupedFp32Htp.so",
+      "sha256": "bf6ba431c1e0dd446c51992e663dc4d7ff4b65c8913ce5a3dadaa5c5038cba37"
+    },
+    {
+      "bytes": 251248,
+      "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/actual-r2/libHeptaGroupedFp32Prepare.so",
+      "sha256": "6a8b33950f8891fc40c7c93a817b49aa236f4e00572c358fb9388775f37481c4"
+    },
+    {
+      "bytes": 199984,
+      "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/actual-r2/libHeptaGroupedBank.so",
+      "sha256": "84a756b4f03fae65ba6f3a2a56ee9236dd62e5f73623702600089cceba8db538"
+    },
+    {
+      "bytes": 4495,
+      "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/source/grouped_dense.c",
+      "sha256": "2dbb52440abe480b26326ec8462c2fd938acbaad00a7de632983046ef7b9b99c"
+    },
+    {
+      "bytes": 1316,
+      "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/source/grouped_dense.h",
+      "sha256": "8e0bdfc19e6b546f8d8a13baec168247927f26b324ec3045ffe587a38b6c3fb6"
+    },
+    {
+      "bytes": 25882,
+      "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/source/hgq_bank.c",
+      "sha256": "e4201171d0d572095cd49bb2a730d55b47e4977d58fe766ca483219ad1779c9a"
+    },
+    {
+      "bytes": 3768,
+      "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/source/hgq_bank.h",
+      "sha256": "2e7dbaba79aea289015d579a439a05f1e7d4ab7e91b4e3c6bdda31960830854a"
+    },
+    {
+      "bytes": 1047,
+      "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/source/hgq_output_guard.c",
+      "sha256": "55b1ad83ff2632f30d7272865abeb0b8b23eb9557037c3fbfe378f5ecdcb138d"
+    },
+    {
+      "bytes": 380,
+      "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/source/hgq_output_guard.h",
+      "sha256": "3bb95fde318ec7e813609a0f4a602158209e966a6a5362bce4beac19fa7fa57c"
+    },
+    {
+      "bytes": 2053,
+      "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/source/htpa_scope.c",
+      "sha256": "edd2babfdab481f1678060ba7018e6f2dd6db464fb58c8f9b2300c48f6ecebfd"
+    },
+    {
+      "bytes": 549,
+      "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/source/htpa_scope.h",
+      "sha256": "6247bcb6351b45682c6b85eaf9a5cf2f9961046f0c5df02dd33362327afb53f8"
+    },
+    {
+      "bytes": 1329,
+      "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/source/lsq_half.h",
+      "sha256": "7cd1cf7118b269b96cb08fdac6468df327a04370e8ab76809d61a434517d8680"
+    },
+    {
+      "bytes": 2637,
+      "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/source/lsq_model.h",
+      "sha256": "a56223ef85d618f8a2f7def11547a2de14aad739370ce7bde4b95126c8c8cda7"
+    },
+    {
+      "bytes": 714,
+      "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/source/lsq_precision.c",
+      "sha256": "38885a774bb0c9592f7285ba22943662367a99f1a37e551f5979fdaad2ca063c"
+    },
+    {
+      "bytes": 3223,
+      "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/runner/SOURCE-INPUTS.json",
+      "sha256": "96371faa61fb10a8c907ea7f6ea763cae5ce1154cbebcb656810e86f1315bc4b"
+    },
+    {
+      "bytes": 6660,
+      "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/runner/lsq_model.c",
+      "sha256": "a17a5510e4d108b4374376cb2e1a68244c7feb9392f2ef5b6d5bece79993327d"
+    },
+    {
+      "bytes": 1044,
+      "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/runner/lsq_output_guard.c",
+      "sha256": "c9861d98973f1b42c38f536fdb5eb681ed5d8d88eb01a3a6b347febf51189022"
+    },
+    {
+      "bytes": 380,
+      "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/runner/lsq_output_guard.h",
+      "sha256": "62dbe9eb6203ff055ebbb0d9e0f95bc8fa6a0833f4c6f5c0621b883d7ddef095"
+    },
+    {
+      "bytes": 22379,
+      "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/runner/lsq_qnn_bank.c",
+      "sha256": "6b973789f1888bab9accf97412c6864896e9c4f350ef400b3f6af57c9ff137d2"
+    },
+    {
+      "bytes": 3019,
+      "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/runner/lsq_qnn_bank.h",
+      "sha256": "23cc433e74196699fe2fab40d3e423d21f67b074b7d0da734fb728cca4333959"
+    },
+    {
+      "bytes": 4725,
+      "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/runner/probe_integrity.c",
+      "sha256": "02499e787404e2f84092947165e7905d81961650a8b21855401d8fe77276ed16"
+    },
+    {
+      "bytes": 753,
+      "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/runner/probe_integrity.h",
+      "sha256": "0e934742796578824a21638c04babfcb770d5eb27e6037eca06bed293a622eaf"
+    },
+    {
+      "bytes": 4130,
+      "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/runner/probe_reference.c",
+      "sha256": "9979a9ed57064ef268d4678759cc87c8f835e64335ad46e908acd765685ff2d9"
+    },
+    {
+      "bytes": 1020,
+      "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/runner/probe_reference.h",
+      "sha256": "536447e7098ddce0ff25fe823ee57d6fc4adf8a72346e9cc15efbaeafb62cee8"
+    },
+    {
+      "bytes": 10530,
+      "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/runner/probe_runtime.c",
+      "sha256": "a50ce3e9f443f8fca230cc79d1c4e0de05b872e44248212996552ed963f0aad9"
+    },
+    {
+      "bytes": 1053,
+      "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/runner/probe_runtime.h",
+      "sha256": "6aa13d0accc4277a3e5259cbeae921d7327152a4ff7b8ddd5dfd49481f049d9e"
+    },
+    {
+      "bytes": 26898,
+      "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/runner/qualified_probe.c",
+      "sha256": "7e878a36593bd51a691678a861d5c811cafc70854f2a8d605d999fefa9279aeb"
+    },
+    {
+      "bytes": 886,
+      "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/runner_bank.h",
+      "sha256": "a637465320076a8c072f3f87f8d845cf648e576793b4ee6e75ba030deefc882e"
+    },
+    {
+      "bytes": 910429,
+      "path": "/home/qq/hepta-razr-daf91a-20261231/release022/continuation028-native-api31-build-r1/source/lsq_parameters.c",
+      "sha256": "992716785fa42f8787f1024ead421831a74d609e99621ae72e51ca7bce7dfd6c"
+    },
+    {
+      "bytes": 16320,
+      "path": "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/toolchain/jdk/bin/java",
+      "sha256": "c561f8faf179d99738edff775993c5363f9d5166778831fef7d362c7936dd70f"
+    },
+    {
+      "bytes": 27768026,
+      "path": "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/deps/compiler/android.jar",
+      "sha256": "d9eb9da824d9e247a352f570f01e1169e725b2954bca9e283a71786c59b59f9a"
+    },
+    {
+      "bytes": 52236,
+      "path": "/home/qq/hepta-razr-daf91a-20261231/release022/continuation028-api31-sdk-r1/sysroot/usr/include/jni.h",
+      "sha256": "5df9074457c041b372f2c68ff646d6e8600cd673a223885e8df21c44c94ec667"
+    },
+    {
+      "bytes": 9364,
+      "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-build-r1/RESULT.json",
+      "sha256": "4faecb51cd839f29e0980d2647f98a84eba60b28b422fd1ece8ae71ea002a765"
+    },
+    {
+      "bytes": 12837,
+      "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-build-r2/RESULT.json",
+      "sha256": "86129e05bc4fe1f25983aeb967bc14b9f2f3c93e2be13477a87ab3bf0fe3dfd1"
+    },
+    {
+      "bytes": 792,
+      "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-r6/AndroidManifest.xml",
+      "sha256": "4121e8f57348b526bd7d9eaf2b7c6a4a8ae2128c3f851e28e8561f5f64d7ae29"
+    },
+    {
+      "bytes": 712,
+      "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-r6/BUILD-LAUNCH.json",
+      "sha256": "5a05d93dfec8e59c841318a7a470b8d6b81d2b51be12573ebc4fa441dd75d445"
+    },
+    {
+      "bytes": 1983,
+      "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-r6/LOCAL-BASELINE-SOURCES.json",
+      "sha256": "a877cc571d953c9b5382ea04e2c55a1bc908bde5341909ba5e3dcb300a036283"
+    },
+    {
+      "bytes": 4025,
+      "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-r6/OWNER-PROTOCOL.md",
+      "sha256": "af1e3ad4e2487d7a642c0233e902a0a1c00879354b7b62a71d75c4887ec9322f"
+    },
+    {
+      "bytes": 3016,
+      "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-r6/SOURCE-MANIFEST.json",
+      "sha256": "43d0b050068024b38b80b88727b3d9c71c5cc71dc0eb0ab533b03c1246d40b85"
+    },
+    {
+      "bytes": 17056,
+      "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-r6/build_instrumentation.py",
+      "sha256": "31d2d3ce1cf5e9726423452aa9f1711dfdcffc7fb3225c7d744b49981cc7db0f"
+    },
+    {
+      "bytes": 8795,
+      "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-r6/cleanup-suite-delta.patch",
+      "sha256": "bdf704253d783b5706f36cea816e1406fa64a40fe58d623a41c0a7235249891e"
+    },
+    {
+      "bytes": 1526,
+      "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-r6/cleanup_progress.c",
+      "sha256": "28f25232df1de202a235ba30aa8e9a60b8e039ebd7936a2b7653b586787e9bf7"
+    },
+    {
+      "bytes": 905,
+      "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-r6/cleanup_progress.h",
+      "sha256": "bcd7c20a56148178524f46ad3c609ed388025caef82358bc1daca940e71517bb"
+    },
+    {
+      "bytes": 6803,
+      "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-r6/instrumentation_jni.c",
+      "sha256": "be2236424a8fcf4b436d98d76be73ed25de37ca7ebadc62291cdbaf09929e2e5"
+    },
+    {
+      "bytes": 431,
+      "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-r6/instrumentation_support.h",
+      "sha256": "3dcf799f5e34d7c4db8f5789ac6f0523cc359a169832afd4edb8471a175a3b6c"
+    },
+    {
+      "bytes": 514,
+      "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-r6/java/org/trillionnium/hepta/npuqualification/NumericProbeNative.java",
+      "sha256": "78342dcbb18b39696010c584d0ab6c443314109239bdca5d07e180be8c73ed99"
+    },
+    {
+      "bytes": 20233,
+      "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-r6/java/org/trillionnium/hepta/npuqualification/NumericQualification.java",
+      "sha256": "efa57eb3d1d524afb8b61362fa0269d0aaed6f7f870011facb7582a6282f24d5"
+    },
+    {
+      "bytes": 2124,
+      "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-r6/patch_cleanup_control.py",
+      "sha256": "93c730cd13399126221ec28cd9adce512b7eed59c5856eb5744d3944446117ff"
+    },
+    {
+      "bytes": 10603,
+      "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-r6/probe_runtime.c",
+      "sha256": "563064204eb2f867d152fb1fa9678e5c629a66220d651cf5d05ccd5941676446"
+    },
+    {
+      "bytes": 27582,
+      "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-r6/qualified_instrumentation.c",
+      "sha256": "37e5136a9d1951d36b15f598749038645a9f30911dc4d3201b1cc1873abe36c7"
+    },
+    {
+      "bytes": 5387,
+      "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-r6/recovery_adapter.inc",
+      "sha256": "ee7abd977e1d344bdf0eb8304f140b5f64e213531f672dee9a30fdeafa6978c4"
+    },
+    {
+      "bytes": 3065,
+      "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-r6/test_cleanup_progress.c",
+      "sha256": "156f6805d77879b32b46fa05e73c0e19e931121b1726e1f6a64dcacc1ebb5482"
+    },
+    {
+      "bytes": 2182,
+      "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-r6/test_control_retry.c",
+      "sha256": "d655327fff0aac912a63f46371cc72d92c3cd58a4676ca649cc137275e4717d1"
+    },
+    {
+      "bytes": 1943,
+      "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-r6/test_runtime_retry.c",
+      "sha256": "e758bcd8e26eece1886bfc7b826d6ee2640a2db79189f575aeec0cc07d021361"
+    },
+    {
+      "bytes": 10552,
+      "path": "/home/qq/hepta-razr-daf91a-20261231/release022/continuation028-native-api31-build-r1/source/probe_runtime.c",
+      "sha256": "77c3aa39647b11cef11342ab1cec42d9c27da9216c5e888a50ba0e0cbe87e2fb"
+    },
+    {
+      "bytes": 10604,
+      "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-r2/probe_runtime.c",
+      "sha256": "79e381ed913fc7ad9331cdb6b92dc5bca73833abc0c387a1d087e8ac28ae5b4a"
+    },
+    {
+      "bytes": 249,
+      "path": "/home/qq/hepta-razr-daf91a-20261231/release022/continuation028-native-api31-build-r1/source/custom_package_pins.h",
+      "sha256": "c70774b022948190ef65fa0132541f64daee5afc0e8eb1b32ae61b49da4cabe1"
+    },
+    {
+      "bytes": 1305304,
+      "path": "/usr/bin/cc",
+      "sha256": "b5f1b773a7c733738352000c92a077dc5852a1a2fc6d836b1e411be1e9ec5f88"
+    },
+    {
+      "bytes": 141168,
+      "path": "/usr/bin/llvm-nm",
+      "sha256": "b7b34e58c3c5c37bd9abe58d8bb9269f6bbe0a2ec6a16f8827315e90b9229ebd"
+    },
+    {
+      "bytes": 22379,
+      "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/runner/lsq_qnn_bank.c",
+      "sha256": "6b973789f1888bab9accf97412c6864896e9c4f350ef400b3f6af57c9ff137d2"
+    },
+    {
+      "bytes": 25882,
+      "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/source/hgq_bank.c",
+      "sha256": "e4201171d0d572095cd49bb2a730d55b47e4977d58fe766ca483219ad1779c9a"
+    }
+  ],
+  "java_target_major": 52,
+  "loader_adaptation": {
+    "bytes": 1733,
+    "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/LOADER-ADAPTATION-CHECK.json",
+    "sha256": "0f793750a9d5f29e7673496074cf6e5399fdc82e909248f5445cfdc4f81780af"
+  },
+  "maximum_explicit_cleanup_requests": 32,
+  "namespace_or_selinux_policy_changed": false,
+  "numerical_equations_and_tolerances_unchanged": true,
+  "original_deadlines_retained": true,
+  "original_failed_numeric_result_preserved": true,
+  "outputs": [
+    {
+      "bytes": 249384,
+      "custom_dsp": {
+        "bytes": 1220984,
+        "sha256": "84bcbaad66a2f390e4ef5f8bb889ae3c538691696d11a06ff293b16b04a9a9d2"
+      },
+      "custom_prepare": {
+        "bytes": 249792,
+        "sha256": "c50f671416f3f66873365708facfde9264786ee8a23739a87c6e783066b3897f"
+      },
+      "jni_exports": [
+        "Java_org_trillionnium_hepta_npuqualification_NumericProbeNative_cleanupStateOld11",
+        "Java_org_trillionnium_hepta_npuqualification_NumericProbeNative_retryCleanupOld11",
+        "Java_org_trillionnium_hepta_npuqualification_NumericProbeNative_runOld11"
+      ],
+      "load_segment_alignment": [
+        16384,
+        16384,
+        16384,
+        16384
+      ],
+      "mode": "old11",
+      "package_pins": {
+        "bytes": 408,
+        "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/old11/custom_package_pins.h",
+        "sha256": "ed7c9bbcb0f49dc954177b9c614eda7e1726210fc56e703967dcdd43084b3516"
+      },
+      "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/old11/libhepta_old11_instrumentation_probe.so",
+      "sha256": "16da751d17ed40d60cddb6a3c0c3d7413e6447598d599c3d4a21871e26255cf3"
+    },
+    {
+      "bytes": 256224,
+      "custom_dsp": {
+        "bytes": 1225016,
+        "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/actual-r1/dsp/libHeptaGroupedFp32Htp.so",
+        "sha256": "bf6ba431c1e0dd446c51992e663dc4d7ff4b65c8913ce5a3dadaa5c5038cba37"
+      },
+      "custom_prepare": {
+        "bytes": 251248,
+        "load_segment_alignment": [
+          16384,
+          16384,
+          16384,
+          16384
+        ],
+        "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/actual-r2/libHeptaGroupedFp32Prepare.so",
+        "sha256": "6a8b33950f8891fc40c7c93a817b49aa236f4e00572c358fb9388775f37481c4"
+      },
+      "jni_exports": [
+        "Java_org_trillionnium_hepta_npuqualification_NumericProbeNative_cleanupStateGrouped6",
+        "Java_org_trillionnium_hepta_npuqualification_NumericProbeNative_retryCleanupGrouped6",
+        "Java_org_trillionnium_hepta_npuqualification_NumericProbeNative_runGrouped6"
+      ],
+      "load_segment_alignment": [
+        16384,
+        16384,
+        16384,
+        16384
+      ],
+      "mode": "grouped6",
+      "package_pins": {
+        "bytes": 429,
+        "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/grouped6/custom_package_pins.h",
+        "sha256": "dbec4741531f6973c8ba0cf5030df78b472bcd87e35b95b4f8742fa3da628207"
+      },
+      "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/grouped6/libhepta_grouped6_instrumentation_probe.so",
+      "sha256": "8954473d5002031d5f90f7298e9ce9c5a31cd44b3d6a18fdaf74a5b7e95eb8a7"
+    },
+    {
+      "bytes": 10350,
+      "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/hepta-numeric-instrumentation.jar",
+      "sha256": "f475b96565ec152e6711441ee418ff0f74beb6bedeb548ffc5bb7ddff05b9a63"
+    },
+    {
+      "bytes": 792,
+      "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-r6/AndroidManifest.xml",
+      "sha256": "4121e8f57348b526bd7d9eaf2b7c6a4a8ae2128c3f851e28e8561f5f64d7ae29"
+    },
+    {
+      "bytes": 13805,
+      "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/numeric-suite-adaptation.patch",
+      "sha256": "c5153c783594d4f80f76ed74965cf0c799af608909ea8efe6ed64fe7f953655f"
+    }
+  ],
+  "passed": true,
+  "preserved_failed_build": {
+    "bytes": 9364,
+    "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-build-r1/RESULT.json",
+    "sha256": "4faecb51cd839f29e0980d2647f98a84eba60b28b422fd1ece8ae71ea002a765"
+  },
+  "preserved_failed_build_r2": {
+    "bytes": 12837,
+    "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-build-r2/RESULT.json",
+    "sha256": "86129e05bc4fe1f25983aeb967bc14b9f2f3c93e2be13477a87ab3bf0fe3dfd1"
+  },
+  "qualification_only_control_cleanup_changes": [
+    {
+      "original": {
+        "bytes": 22379,
+        "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/runner/lsq_qnn_bank.c",
+        "sha256": "6b973789f1888bab9accf97412c6864896e9c4f350ef400b3f6af57c9ff137d2"
+      },
+      "patch": {
+        "bytes": 1415,
+        "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/old11/lsq_qnn_bank.cleanup.patch",
+        "sha256": "17b8e779ec06f6c3ac3a06cdd3fb3fe97f78abd0c0f6b321c2c32ea0b1505bf5"
+      },
+      "private_copy": {
+        "bytes": 22755,
+        "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/old11/lsq_qnn_bank.c",
+        "sha256": "5b0bd1bf5636a76dc1a59bf3af4b9344bed52783e5bba14fb8337aeb81510945"
+      }
+    },
+    {
+      "original": {
+        "bytes": 25882,
+        "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/source/hgq_bank.c",
+        "sha256": "e4201171d0d572095cd49bb2a730d55b47e4977d58fe766ca483219ad1779c9a"
+      },
+      "patch": {
+        "bytes": 1409,
+        "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/grouped6/hgq_bank.cleanup.patch",
+        "sha256": "dfaac0c4cee452e11846655230378545841150b500c9ae40f78a8d87ff9b256b"
+      },
+      "private_copy": {
+        "bytes": 26258,
+        "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-build-r6/grouped6/hgq_bank.c",
+        "sha256": "b2ed286d601f789f1c10df7c2e9fc207b7b3b7f8f46e13355f8c140d49edf97d"
+      }
+    }
+  ],
+  "same_original_worker_cleanup_retries": true,
+  "schema": "hepta.numeric-instrumentation-build.v1",
+  "six_vendor_sdk_pins_unchanged": true,
+  "target_package": "org.trillionnium.hepta.local",
+  "test_package": "org.trillionnium.hepta.npuqualification",
+  "ui_components": 0,
+  "version_code": 3,
+  "version_name": "npu-qualification-r3"
+}

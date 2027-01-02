@@ -1,0 +1,32 @@
+{
+  "consumer": {
+    "path": "/home/qq/hepta-razr-d1b5e200-controller030-r1/runtime/controller/ordinary_explicit_readonly.py",
+    "bytes": 98293,
+    "sha256": "0372346dcae938940c3fc1a146074f75d62a25a738a7e7feccc0eb824ecb1fc3"
+  },
+  "readonly_file": "files/explicit-profile-choice.v2.json",
+  "general_file": "files/general-app-choice.v1.json",
+  "distinct_stores": true,
+  "readable_source_excerpts": [
+    {
+      "start_line": 20,
+      "end_line": 27,
+      "text": "BUTTON = '\u67e5\u770b\u6240\u9009\u5e94\u7528\u540e\u53f0\u9996\u9875'\nPKG = 'org.trillionnium.hepta.local'\nOWNER_UID = 10481\nUSER_ID = 10\nJOURNAL = 'files/explicit-readonly.active.v2.json'\nPREFERENCE = 'files/explicit-profile-choice.v2.json'\nTASK_ROOT = 'files/explicit-readonly-v2'\nTASK_FILES = {'RESULT.json':196608, 'final-journal.json':196608,"
+    },
+    {
+      "start_line": 212,
+      "end_line": 226,
+      "text": "def preference(raw):\n    value = strict_json(raw, 32768)\n    keys(value, 'schema capability choice_wire target_wire target_sha256')\n    need(value['schema'] == 'hepta.explicit-profile-preference.v2'\n         and value['capability'] == 'readonly_home.v1', 'ordinary explicit selection required')\n    target = target_identity(value['target_wire'])\n    need(value['target_sha256'] == target['target_sha256'], 'target digest differs')\n    reader = Wire(value['choice_wire'])\n    choice = profile_prefix(reader, 'hepta.explicit-profile-choice.v2')\n    label = reader.text()\n    reader.end()\n    need(0 < len(label.encode('utf-16-be')) // 2 <= 200\n         and not any(ord(c) < 32 or ord(c) == 127 for c in label), 'choice label differs')\n    need(all(choice[k] == target[k] for k in choice), 'choice/installation mismatch')\n    return dict(target, choice_wire=value['choice_wire'], label=label, preference_sha256=sha(raw))"
+    },
+    {
+      "start_line": 1310,
+      "end_line": 1316,
+      "text": "    raw,pref_meta = read_private(phone,PREFERENCE,directory,'selection.json',api)\n    selected = require_selected_target(preference(raw), state)\n    names,names_ref = list_tasks(phone,directory,'baseline-task-names',api)\n    clock = device_clock(phone,directory,'prepared',api)\n    result = dict(identity,selection=selected,baseline_tasks=names,boot_count=clock['boot_count'],\n                  prepared_elapsed_ms=clock['elapsed_ms'],clock=clock,\n                  selection_ref=pref_meta['file'],baseline_ref=names_ref,"
+    },
+    {
+      "start_line": 1327,
+      "end_line": 1330,
+      "text": "    need(final['selection'] == prepared['selection']\n         and final['selection_ref']['sha256'] == prepared['selection_ref']['sha256']\n         and final['baseline_tasks'] == prepared['baseline_tasks']\n         and final['boot_count'] == prepared['boot_count'], 'saved selection or original task baseline changed')"
+    }
+  ]
+}

@@ -1,0 +1,162 @@
+{
+  "actual_Binder_fixture": true,
+  "check_names": [
+    "actual root fixture accessibility-after.stdout",
+    "actual root fixture services-after-0.stdout",
+    "actual active Binder qualified",
+    "settings alone are not binding proof",
+    "historical ConnectionRecord list rejected",
+    "actual mutation anchor hasBound=true",
+    "negative Binder hasBound=true",
+    "actual mutation anchor received=true",
+    "negative Binder received=true",
+    "actual mutation anchor binder=android.os.BinderProxy@c589f78",
+    "negative Binder binder=android.os.BinderProxy@c589f78",
+    "actual mutation anchor /u0a481}",
+    "negative Binder /u0a481}",
+    "actual mutation anchor :system/1000}",
+    "negative Binder :system/1000}",
+    "actual mutation anchor permission=android.permission.BIND_ACCESSIBILITY_SERVICE",
+    "negative Binder permission=android.permission.BIND_ACCESSIBILITY_SERVICE",
+    "manager mutation anchor",
+    "Hepta transitional Binding",
+    "manager mutation anchor",
+    "Hepta transitional Crashed",
+    "new PID remains valid",
+    "append only original Hepta preserving Moto raw alias",
+    "already enabled requires no write",
+    "known cleanup permits restore after numeric failure",
+    "real Java-only exclusion permits original restoration",
+    "restore refuses original_instrumentation_finished false",
+    "restore refuses original_instrumentation_process_absent false",
+    "restore refuses native_cleanup_known false",
+    "other service/global state 0:enabled_accessibility_services null",
+    "other service/global state 0:enabled_accessibility_services com.motorola.actioncore/.screenhelper.TalkBackService:other.pkg/.Service",
+    "other service/global state 10:enabled_accessibility_services other.pkg/.Service",
+    "other service/global state 0:accessibility_enabled 0",
+    "other actual service binding removed",
+    "enabled list without actual Binder fails final gate",
+    "absent path allowed",
+    "existing file not absent",
+    "existing file refused",
+    "existing directory not absent",
+    "directory refused",
+    "broken symlink not absent",
+    "broken symlink refused",
+    "live symlink refused",
+    "PermissionError is not absence",
+    "PermissionError refuses admission",
+    "OSError is not absence",
+    "OSError refuses admission",
+    "input unchanged operator_common.py",
+    "input unchanged accessibility_contract.py",
+    "input unchanged accessibility-after.stdout",
+    "input unchanged services-after-0.stdout"
+  ],
+  "checks": 51,
+  "expected_refusals": 17,
+  "inputs": [
+    {
+      "bytes": 6829,
+      "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-operator-source-r2/operator_common.py",
+      "sha256": "307ebf04a427b4ff8766240306cc14f53af9935aec1b77a88eaaa805316283a0"
+    },
+    {
+      "bytes": 8063,
+      "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-operator-source-r2/accessibility_contract.py",
+      "sha256": "ae9816ae57ad1b9e9f63c35fdb4fd356a0b90c38d84614f5959621ee5a2d8dde"
+    },
+    {
+      "bytes": 15244,
+      "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-operator-source-r2/actual-a11y-fixture/accessibility-after.stdout",
+      "sha256": "1e31f5e7fbf90b284dd4b7c068d38f9fcc42bf69f8577795ffe66808cbd272fd"
+    },
+    {
+      "bytes": 35541,
+      "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-operator-source-r2/actual-a11y-fixture/services-after-0.stdout",
+      "sha256": "91ae79c9c32618184119c405e01ae9cb715b1402a7a6610fecdb845c0886cdde"
+    }
+  ],
+  "passed": true,
+  "phone_operations": 0,
+  "refusals": [
+    {
+      "name": "restore refuses original_instrumentation_finished false",
+      "type": "RuntimeError"
+    },
+    {
+      "name": "restore refuses original_instrumentation_process_absent false",
+      "type": "RuntimeError"
+    },
+    {
+      "name": "restore refuses native_cleanup_known false",
+      "type": "RuntimeError"
+    },
+    {
+      "name": "other service/global state 0:enabled_accessibility_services null",
+      "type": "RuntimeError"
+    },
+    {
+      "name": "other service/global state 0:enabled_accessibility_services com.motorola.actioncore/.screenhelper.TalkBackService:other.pkg/.Service",
+      "type": "RuntimeError"
+    },
+    {
+      "name": "other service/global state 10:enabled_accessibility_services other.pkg/.Service",
+      "type": "RuntimeError"
+    },
+    {
+      "name": "other service/global state 0:accessibility_enabled 0",
+      "type": "RuntimeError"
+    },
+    {
+      "name": "other actual service binding removed",
+      "type": "RuntimeError"
+    },
+    {
+      "name": "enabled list without actual Binder fails final gate",
+      "type": "RuntimeError"
+    },
+    {
+      "name": "existing file refused",
+      "type": "RuntimeError"
+    },
+    {
+      "name": "directory refused",
+      "type": "RuntimeError"
+    },
+    {
+      "name": "broken symlink refused",
+      "type": "RuntimeError"
+    },
+    {
+      "name": "live symlink refused",
+      "type": "RuntimeError"
+    },
+    {
+      "name": "PermissionError is not absence",
+      "type": "PermissionError"
+    },
+    {
+      "name": "PermissionError refuses admission",
+      "type": "PermissionError"
+    },
+    {
+      "name": "OSError is not absence",
+      "type": "OSError"
+    },
+    {
+      "name": "OSError refuses admission",
+      "type": "OSError"
+    }
+  ],
+  "restore_plan_only_no_writer_execution": true,
+  "schema": "hepta.test-v3-service-and-latch-host-qualification.v1",
+  "settings_and_latches_are_synthetic": true,
+  "shared_source_files_modified": false,
+  "subprocesses_started": 0,
+  "test_source": {
+    "bytes": 7208,
+    "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-operator-source-r2/test_service_and_latch.py",
+    "sha256": "aa82f48c85708ee742d6f766f968ce490a0125837dd27959b4baf78fd0f9de95"
+  }
+}

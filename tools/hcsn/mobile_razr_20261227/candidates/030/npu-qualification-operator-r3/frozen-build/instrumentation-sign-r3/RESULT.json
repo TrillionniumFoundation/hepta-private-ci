@@ -1,0 +1,233 @@
+{
+  "actual_device_execution_qualified": false,
+  "actual_signed_apk": {
+    "bytes": 541276,
+    "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-sign-r3/hepta-npu-qualification-r3.apk",
+    "sha256": "430a807ad913436c714d6af52b8a59f10882df5258074cc4577f6181e895d1f1"
+  },
+  "automatic_retry": false,
+  "certificate_sha256": "202d00f853589c753069189086e0c76cb308d11745c33e70200985e4de3129d5",
+  "commands": [
+    {
+      "argv": [
+        "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/toolchain/android-14/zipalign",
+        "-c",
+        "-p",
+        "4",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-apk-r4/hepta-npu-qualification-r3-unsigned.apk"
+      ],
+      "credential_values_exported": false,
+      "elapsed_seconds": 0.006074347002140712,
+      "label": "unsigned-alignment",
+      "network_disabled": true,
+      "returncode": 0,
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "timed_out": false,
+      "timeout_seconds": 120
+    },
+    {
+      "argv": [
+        "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/toolchain/android-14/aapt2",
+        "dump",
+        "badging",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-apk-r4/hepta-npu-qualification-r3-unsigned.apk"
+      ],
+      "credential_values_exported": false,
+      "elapsed_seconds": 0.0051740909984800965,
+      "label": "unsigned-badging",
+      "network_disabled": true,
+      "returncode": 0,
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 662,
+      "stdout_sha256": "1b46918c54825f796beb940c58e902bac7a4f92233c2f85fb1c351c7c1722dd5",
+      "timed_out": false,
+      "timeout_seconds": 120
+    },
+    {
+      "argv": [
+        "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/toolchain/android-14/aapt2",
+        "dump",
+        "xmltree",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-apk-r4/hepta-npu-qualification-r3-unsigned.apk",
+        "--file",
+        "AndroidManifest.xml"
+      ],
+      "credential_values_exported": false,
+      "elapsed_seconds": 0.005855014998815022,
+      "label": "unsigned-manifest-tree",
+      "network_disabled": true,
+      "returncode": 0,
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 2074,
+      "stdout_sha256": "6619f34d52f996c049307e37274195a13871941fbbce731cd14a5a0e1e2196b1",
+      "timed_out": false,
+      "timeout_seconds": 120
+    },
+    {
+      "argv": [
+        "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/toolchain/android-14/aapt2",
+        "dump",
+        "permissions",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-apk-r4/hepta-npu-qualification-r3-unsigned.apk"
+      ],
+      "credential_values_exported": false,
+      "elapsed_seconds": 0.00509855400014203,
+      "label": "unsigned-permissions",
+      "network_disabled": true,
+      "returncode": 0,
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 49,
+      "stdout_sha256": "08063e10ec9d3c3ca468d38b8945abf4d16bff15b8dfdb89cc25f0fb2b97a9d9",
+      "timed_out": false,
+      "timeout_seconds": 120
+    },
+    {
+      "argv": [
+        "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/toolchain/jdk/bin/keytool",
+        "-exportcert",
+        "-alias",
+        "hepta-local-debug",
+        "-keystore",
+        "/home/qq/hepta-private-signing-root31de-20261129-r1/hepta-local-debug.jks",
+        "-storepass:env",
+        "HEPTA_NPU_TEST_APK_PASSWORD"
+      ],
+      "credential_values_exported": false,
+      "elapsed_seconds": 0.1308158120009466,
+      "label": "key-certificate",
+      "network_disabled": true,
+      "returncode": 0,
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 1073,
+      "stdout_sha256": "202d00f853589c753069189086e0c76cb308d11745c33e70200985e4de3129d5",
+      "timed_out": false,
+      "timeout_seconds": 120
+    },
+    {
+      "argv": [
+        "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/toolchain/jdk/bin/java",
+        "-cp",
+        "/home/qq/hepta-razr-final-e20-20261229/release568766013-r1/tools/apksigner.jar",
+        "com.android.apksigner.ApkSignerTool",
+        "sign",
+        "--ks",
+        "/home/qq/hepta-private-signing-root31de-20261129-r1/hepta-local-debug.jks",
+        "--ks-key-alias",
+        "hepta-local-debug",
+        "--ks-pass",
+        "env:HEPTA_NPU_TEST_APK_PASSWORD",
+        "--key-pass",
+        "env:HEPTA_NPU_TEST_APK_PASSWORD",
+        "--min-sdk-version",
+        "31",
+        "--v1-signing-enabled",
+        "true",
+        "--v2-signing-enabled",
+        "true",
+        "--v3-signing-enabled",
+        "true",
+        "--v4-signing-enabled",
+        "false",
+        "--out",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-sign-r3/hepta-npu-qualification-r3.apk",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-apk-r4/hepta-npu-qualification-r3-unsigned.apk"
+      ],
+      "credential_values_exported": false,
+      "elapsed_seconds": 0.18564931800210616,
+      "label": "sign-once",
+      "network_disabled": true,
+      "returncode": 0,
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "timed_out": false,
+      "timeout_seconds": 120
+    },
+    {
+      "argv": [
+        "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/toolchain/jdk/bin/java",
+        "-cp",
+        "/home/qq/hepta-razr-final-e20-20261229/release568766013-r1/tools/apksigner.jar",
+        "com.android.apksigner.ApkSignerTool",
+        "verify",
+        "--verbose",
+        "--print-certs",
+        "--min-sdk-version",
+        "31",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-sign-r3/hepta-npu-qualification-r3.apk"
+      ],
+      "credential_values_exported": false,
+      "elapsed_seconds": 0.08427619699796196,
+      "label": "signed-certificate",
+      "network_disabled": true,
+      "returncode": 0,
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_text": "",
+      "stdout_bytes": 969,
+      "stdout_sha256": "b659b045920b36231d53cc2391b47a753401c5a91f8088862c8a47c405563b53",
+      "stdout_text": "Verifies\nVerified using v1 scheme (JAR signing): false\nVerified using v2 scheme (APK Signature Scheme v2): false\nVerified using v3 scheme (APK Signature Scheme v3): true\nVerified using v3.1 scheme (APK Signature Scheme v3.1): false\nVerified using v4 scheme (APK Signature Scheme v4): false\nVerified for SourceStamp: false\nNumber of signers: 1\nSigner #1 certificate DN: CN=Hepta Local Debug, O=Local Development, C=CN\nSigner #1 certificate SHA-256 digest: 202d00f853589c753069189086e0c76cb308d11745c33e70200985e4de3129d5\nSigner #1 certificate SHA-1 digest: 12f227a57f382b9e76aa502974345ac83d5f4867\nSigner #1 certificate MD5 digest: 71bb96ec5401cfa5f7bc40b88aebe2e3\nSigner #1 key algorithm: RSA\nSigner #1 key size (bits): 3072\nSigner #1 public key SHA-256 digest: 0b24a73944cc9d9de4a234298ab0731471c3fe8be4809be0f9dc5dc7180ebb7d\nSigner #1 public key SHA-1 digest: f7099b40f6737044d3eb94cf98b288ae54e3139b\nSigner #1 public key MD5 digest: 24d1cb746b1b7a5f2d0523f05a90430b\n",
+      "timed_out": false,
+      "timeout_seconds": 120
+    },
+    {
+      "argv": [
+        "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/toolchain/android-14/zipalign",
+        "-c",
+        "-p",
+        "4",
+        "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-sign-r3/hepta-npu-qualification-r3.apk"
+      ],
+      "credential_values_exported": false,
+      "elapsed_seconds": 0.005115483996632975,
+      "label": "signed-alignment",
+      "network_disabled": true,
+      "returncode": 0,
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "timed_out": false,
+      "timeout_seconds": 120
+    }
+  ],
+  "credential_values_exported": false,
+  "finished_unix_ns": 1798845626532996864,
+  "input": {
+    "bytes": 4276,
+    "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/INSTRUMENTATION-SIGNING-INPUT-r3.json",
+    "sha256": "d3d0e1dc53e49b4c70a522a84481239c7d27339f7e21de950ac25749f67ea300"
+  },
+  "instrumentation_class": "org.trillionnium.hepta.npuqualification.NumericQualification",
+  "original_payload_unchanged": true,
+  "passed": true,
+  "phone_operations": 0,
+  "product": "org.trillionnium.hepta.npuqualification",
+  "schema": "hepta.npu.instrumentation-signed-apk.v1",
+  "signature_verification": {
+    "apk_sha256": "430a807ad913436c714d6af52b8a59f10882df5258074cc4577f6181e895d1f1",
+    "exit_code": 0,
+    "stderr": "",
+    "stdout": "Verifies\nVerified using v1 scheme (JAR signing): false\nVerified using v2 scheme (APK Signature Scheme v2): false\nVerified using v3 scheme (APK Signature Scheme v3): true\nVerified using v3.1 scheme (APK Signature Scheme v3.1): false\nVerified using v4 scheme (APK Signature Scheme v4): false\nVerified for SourceStamp: false\nNumber of signers: 1\nSigner #1 certificate DN: CN=Hepta Local Debug, O=Local Development, C=CN\nSigner #1 certificate SHA-256 digest: 202d00f853589c753069189086e0c76cb308d11745c33e70200985e4de3129d5\nSigner #1 certificate SHA-1 digest: 12f227a57f382b9e76aa502974345ac83d5f4867\nSigner #1 certificate MD5 digest: 71bb96ec5401cfa5f7bc40b88aebe2e3\nSigner #1 key algorithm: RSA\nSigner #1 key size (bits): 3072\nSigner #1 public key SHA-256 digest: 0b24a73944cc9d9de4a234298ab0731471c3fe8be4809be0f9dc5dc7180ebb7d\nSigner #1 public key SHA-1 digest: f7099b40f6737044d3eb94cf98b288ae54e3139b\nSigner #1 public key MD5 digest: 24d1cb746b1b7a5f2d0523f05a90430b\n",
+    "timed_out": false,
+    "tool": {
+      "bytes": 1034092,
+      "path": "/home/qq/hepta-razr-final-e20-20261229/release568766013-r1/tools/apksigner.jar",
+      "sha256": "eefdd6aed9db9fb849e4c98a50d8741e19d1b674ba6547220bcb9c3ed152123a"
+    }
+  },
+  "signed": true,
+  "signer_invocations": 1,
+  "source_recipe_executed": false,
+  "target_package": "org.trillionnium.hepta.local",
+  "version_code": 3,
+  "version_name": "npu-qualification-r3"
+}
