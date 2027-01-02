@@ -118,6 +118,20 @@ CURRENT_SOURCE_CAPSULE_DIGEST = (
     "2c04fba9cfa5c6926d5ac87c1815751a5a9c6829788ab507b8772cac17cbfe02"
 )
 CURRENT_SOURCE_CAPSULE_COMMIT = "ff52f085d221f648186fbedeae70999da33e1626"
+CURRENT_RESEARCH_MATERIAL_PATH = "scripts/codespell_research_material_review.json"
+CURRENT_RESEARCH_MATERIAL_DIGEST = (
+    "e059eeb282030711c1c613169c68687124cf0f212e3dbd9939ccb1a834c66d58"
+)
+CURRENT_RESEARCH_MATERIAL_COMMIT = "e34e5450409b619517357aac60f146b11001a20c"
+CURRENT_RESEARCH_MATERIAL_TREE = "363d90582fe6cdd17d8a5d3fd8406ad75ecb30be"
+CURRENT_RESEARCH_FROZEN_COMMENT_PATH = "research/ndu_portfolio_continuation_20261229/content_conditional_control_20270101/implementation_r5/rog_first_execution_wrapper_20270101/collect_evidence.py"
+CURRENT_RESEARCH_FROZEN_COMMENT_DIAGNOSTICS = [
+    {
+        "line": 111,
+        "diagnostic_sha256": "1e64d2b429a5f42b7ba291efeaed7afb1ef91ab359255d1880963578b18bcf19",
+        "count": 1,
+    }
+]
 CURRENT_CONFIG_PATHS = {".codespellrc", ".codespellignore", ".codespell-exclude-lines"}
 CURRENT_REVIEW_BASES = {
     "preserved binary evidence",
@@ -764,6 +778,63 @@ def verify_reviewed_findings(findings, expected, frozen_expected):
     )
 
 
+def load_research_material_review(data, expected_digest):
+    """Bind later research materials without changing any earlier review."""
+    if hashlib.sha256(data).hexdigest() != expected_digest:
+        raise ValueError("research material review changed")
+    review = json.loads(data)
+    prior = {
+        "historical_ledger": LEDGER_DIGEST,
+        "current": CURRENT_REVIEW_DIGEST,
+        "supplement": CURRENT_SUPPLEMENT_DIGEST,
+        "integration": CURRENT_INTEGRATION_DIGEST,
+        "main_sync": CURRENT_MAIN_SYNC_DIGEST,
+        "main_continuation": CURRENT_MAIN_CONTINUATION_DIGEST,
+        "source_capsule": CURRENT_SOURCE_CAPSULE_DIGEST,
+    }
+    if (
+        review.get("source_commit") != CURRENT_RESEARCH_MATERIAL_COMMIT
+        or review.get("source_tree") != CURRENT_RESEARCH_MATERIAL_TREE
+        or review.get("prior_reviews") != prior
+        or review.get("observed_scan")
+        != {
+            "stdout_sha256": "5b4855218bfc434a441c102db9e01b60603e9097c603af11802df3c6fc236088",
+            "stderr_sha256": "c5ac644e1740fa0027295814d9765e65df6e5ab79e39804c5522b6a359192c72",
+            "previous_diagnostics": 875,
+            "observed_diagnostics": 1348,
+            "previous_warnings": 16,
+            "observed_warnings": 17,
+        }
+        or any(
+            not isinstance(entry.get("review_note"), str)
+            or not entry["review_note"].strip()
+            for entry in review["entries"]
+        )
+    ):
+        raise ValueError("research material source, prior reviews or context changed")
+    frozen_comment = [
+        entry
+        for entry in review["entries"]
+        if entry.get("review_basis") == "preserved frozen execution comment"
+    ]
+    if (
+        len(frozen_comment) != 1
+        or frozen_comment[0]["path"] != CURRENT_RESEARCH_FROZEN_COMMENT_PATH
+        or frozen_comment[0]["blob"] != "c27930e6ac1c891e11750f9321e2b5d238429947"
+        or frozen_comment[0]["diagnostics"]
+        != CURRENT_RESEARCH_FROZEN_COMMENT_DIAGNOSTICS
+    ):
+        raise ValueError("frozen wrapper comment review scope changed")
+    return _load_current_scan_review(
+        data,
+        expected_digest,
+        "task-authorized-research-material-scan-review",
+        (28, 473, 1),
+        CURRENT_REVIEW_BASES
+        | {"source code identifier", "preserved frozen execution comment"},
+    )
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.parse_args()
@@ -827,6 +898,14 @@ def main():
         capsule_blob = actual_blob(root, CURRENT_SOURCE_CAPSULE_PATH)
         current_files, current_expected, current_warnings = combine_current_reviews(
             (current_files, current_expected, current_warnings), capsule
+        )
+        material_path = root / CURRENT_RESEARCH_MATERIAL_PATH
+        material = load_research_material_review(
+            material_path.read_bytes(), CURRENT_RESEARCH_MATERIAL_DIGEST
+        )
+        material_blob = actual_blob(root, CURRENT_RESEARCH_MATERIAL_PATH)
+        current_files, current_expected, current_warnings = combine_current_reviews(
+            (current_files, current_expected, current_warnings), material
         )
         if sys.version_info < (3, 11):
             raise ValueError("the scanner requires Python with built-in TOML support")
@@ -915,6 +994,8 @@ def main():
             raise ValueError("main continuation review changed during scan")
         if actual_blob(root, CURRENT_SOURCE_CAPSULE_PATH) != capsule_blob:
             raise ValueError("fixed source capsule review changed during scan")
+        if actual_blob(root, CURRENT_RESEARCH_MATERIAL_PATH) != material_blob:
+            raise ValueError("research material review changed during scan")
         verify_files(root, files)
         verify_files(root, current_files)
         load_ledger(ledger_path.read_bytes(), LEDGER_DIGEST)
@@ -931,6 +1012,9 @@ def main():
         load_source_capsule_review(
             capsule_path.read_bytes(), CURRENT_SOURCE_CAPSULE_DIGEST
         )
+        load_research_material_review(
+            material_path.read_bytes(), CURRENT_RESEARCH_MATERIAL_DIGEST
+        )
         verify_frozen_bindings(root, addendum)
         verify_findings(findings, current_expected)
         print(
@@ -946,6 +1030,8 @@ def main():
             "diagnostics in the explicitly bound shared source are counted once. "
             "The separate fixed source capsule review adds exactly 1 diagnostic "
             "and no encoding warnings. "
+            "The separate research material review adds exactly 473 diagnostics "
+            "and 1 encoding warning in 28 exact source files. "
             "All configuration, exact-line "
             "exclusions and evidence remain bound to their reviewed bytes. "
             "No additional spelling diagnostic was accepted."
