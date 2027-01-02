@@ -1,0 +1,29 @@
+{
+  "schema": "hepta.hia.source-reader.independent-static-review.v1",
+  "candidate": "9290469c11139259bc32e7552d161c23b23f4931",
+  "science_basis": "47054355a2590f50ec247c13a787afa886d7c58c",
+  "decision": "No definite blocking defect found in this read-only review.",
+  "input_lock_exactly_matches_independent_197": true,
+  "original_source_and_reader_commands_unchanged": true,
+  "wrapper_members_full_byte_verified": 5,
+  "source_tests_executed": 0,
+  "reader_tests_executed": 0,
+  "native_calls": 0,
+  "checks": [
+    "Both workflow and runner require PR 8951 synchronize from the fixed before head, same repository, and attempt 1.",
+    "The checkout uses the actual PR head; the runner verifies the expected head and full tracked index/worktree identity before either group.",
+    "Source inputs are nonduplicate fixed paths with complete byte length, SHA256 and Git blob checks.",
+    "The protocol binds the normalized 197-source lock; five wrapper members are independently compared with the freeze roster.",
+    "Both original commands run once in separate processes; positive exact counts, distinct verbose cases, all-ok statuses and an unqualified OK summary are required.",
+    "A failed completed first group does not silently discard the independent second group; no retries are scheduled.",
+    "Full tracked source snapshots, status and binary worktree diff are collected after execution; mutation or collection failure rejects qualification.",
+    "Evidence is create-only outside checkout and uploaded under always(); no required gate is modified.",
+    "runner.temp is used only in the supported upload step context, while the execution output path uses shell RUNNER_TEMP.",
+    "Only repository/standard-library source controls and byte-parser fixtures are scheduled. Old native results are not transferred."
+  ],
+  "limits": [
+    "No unit tests, mock executions or original qualification were run during this review.",
+    "The final aggregated PR head remains to be checked by the root owner and the hosted job.",
+    "Timeout or hard process termination may leave partial logs instead of a completed RESULT; such a run cannot be accepted."
+  ]
+}
