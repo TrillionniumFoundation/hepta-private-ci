@@ -64,7 +64,12 @@ def snapshot(root, output, label):
                 raise RuntimeError(f"missing tracked file: {relative}")
             raw = path.read_bytes()
         rows.append(
-            {"path": relative, "mode": mode, "indexed_blob": indexed_blob, **identity(raw)}
+            {
+                "path": relative,
+                "mode": mode,
+                "indexed_blob": indexed_blob,
+                **identity(raw),
+            }
         )
     document = {
         "head": git(root, "rev-parse", "HEAD").decode().strip(),
@@ -86,9 +91,8 @@ def snapshot(root, output, label):
         "manifest": identity(raw),
         "compressed_manifest": identity(compressed),
         "status": identity(status),
-        "clean": not status and all(
-            row["git_blob"] == row["indexed_blob"] for row in rows
-        ),
+        "clean": not status
+        and all(row["git_blob"] == row["indexed_blob"] for row in rows),
     }
 
 
@@ -104,7 +108,11 @@ def run_group(root, output, group, environment):
     with (directory / "stdout.txt").open("xb") as stdout:
         with (directory / "stderr.txt").open("xb") as stderr:
             result = subprocess.run(
-                command, cwd=root, env=environment, stdout=stdout, stderr=stderr,
+                command,
+                cwd=root,
+                env=environment,
+                stdout=stdout,
+                stderr=stderr,
                 check=False,
             )
     elapsed = time.monotonic_ns() - started
@@ -141,10 +149,16 @@ def run_group(root, output, group, environment):
         and re.search(r"(?m)^(FAILED|OK \()", text) is None
     )
     record = {
-        "name": group["name"], "argv": command, "expected_tests": expected,
-        "exit_code": result.returncode, "elapsed_ns": elapsed, "tests_run": count,
-        "reported_cases": cases, "passed": passed,
-        "stdout": identity(raw_out), "stderr": identity(raw_err),
+        "name": group["name"],
+        "argv": command,
+        "expected_tests": expected,
+        "exit_code": result.returncode,
+        "elapsed_ns": elapsed,
+        "tests_run": count,
+        "reported_cases": cases,
+        "passed": passed,
+        "stdout": identity(raw_out),
+        "stderr": identity(raw_err),
         "verification": "Exact unittest summary, unique verbose cases, all ok, exit zero",
     }
     write_json(directory / "RESULT.json", record)
@@ -163,13 +177,19 @@ def main():
     output.mkdir(parents=True, exist_ok=False)
     record = {
         "schema": "hepta.hia.source-reader.hosted.v1",
-        "passed": False, "groups": [], "tests_requested": 86,
-        "native_compilation_scheduled": False, "native_library_execution_scheduled": False,
-        "source_qualification_only": True, "full_native_qualification": False,
+        "passed": False,
+        "groups": [],
+        "tests_requested": 86,
+        "native_compilation_scheduled": False,
+        "native_library_execution_scheduled": False,
+        "source_qualification_only": True,
+        "full_native_qualification": False,
     }
     try:
         if sys.flags.optimize or sys.version_info < (3, 12):
-            raise RuntimeError("Python 3.12 or newer with active assertions is required")
+            raise RuntimeError(
+                "Python 3.12 or newer with active assertions is required"
+            )
         event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_bytes())
         pull = event["pull_request"]
         if (
@@ -183,15 +203,21 @@ def main():
         ):
             raise RuntimeError("event is not the frozen first source qualification")
         record["event"] = {
-            "number": event["number"], "action": event["action"],
-            "before": event["before"], "head": pull["head"]["sha"],
-            "run_id": os.environ["GITHUB_RUN_ID"], "run_attempt": 1,
+            "number": event["number"],
+            "action": event["action"],
+            "before": event["before"],
+            "head": pull["head"]["sha"],
+            "run_id": os.environ["GITHUB_RUN_ID"],
+            "run_attempt": 1,
             "repository": os.environ["GITHUB_REPOSITORY"],
         }
         record["python"] = {
-            "executable": sys.executable, "version": sys.version,
+            "executable": sys.executable,
+            "version": sys.version,
             "platform": platform.platform(),
-            "executable_identity": identity(Path(sys.executable).resolve().read_bytes()),
+            "executable_identity": identity(
+                Path(sys.executable).resolve().read_bytes()
+            ),
         }
         git_executable = shutil.which("git")
         if git_executable is None:
@@ -199,10 +225,13 @@ def main():
         record["git"] = {
             "version": git(root, "--version").decode().strip(),
             "executable": git_executable,
-            "executable_identity": identity(Path(git_executable).resolve().read_bytes()),
+            "executable_identity": identity(
+                Path(git_executable).resolve().read_bytes()
+            ),
         }
         record["runner_image"] = {
-            key: os.environ.get(key) for key in ("ImageOS", "ImageVersion", "RUNNER_OS", "RUNNER_ARCH")
+            key: os.environ.get(key)
+            for key in ("ImageOS", "ImageVersion", "RUNNER_OS", "RUNNER_ARCH")
         }
         plan_path = Path(__file__).with_name("PROTOCOL.json")
         raw_plan = plan_path.read_bytes()
@@ -210,7 +239,10 @@ def main():
         record["protocol"] = identity(raw_plan)
         if plan["schema"] != "hepta.hia.source-reader.protocol.v1":
             raise RuntimeError("unexpected protocol schema")
-        if [group["name"] for group in plan["groups"]] != ["source_controls", "reader_parser"]:
+        if [group["name"] for group in plan["groups"]] != [
+            "source_controls",
+            "reader_parser",
+        ]:
             raise RuntimeError("unexpected test groups")
         if [group["expected_tests"] for group in plan["groups"]] != [81, 5]:
             raise RuntimeError("unexpected test counts")
@@ -234,7 +266,11 @@ def main():
         for item in inputs:
             relative = item["path"]
             parsed = Path(relative)
-            if parsed.is_absolute() or ".." in parsed.parts or parsed.as_posix() != relative:
+            if (
+                parsed.is_absolute()
+                or ".." in parsed.parts
+                or parsed.as_posix() != relative
+            ):
                 raise RuntimeError("invalid locked source path")
             path = root / relative
             expected = {key: item[key] for key in ("bytes", "sha256", "git_blob")}
@@ -242,7 +278,10 @@ def main():
                 raise RuntimeError(f"source input changed: {relative}")
         record["verified_input_count"] = len(inputs)
         record["before"] = snapshot(root, output, "before")
-        if record["before"]["head"] != args.expected_head or not record["before"]["clean"]:
+        if (
+            record["before"]["head"] != args.expected_head
+            or not record["before"]["clean"]
+        ):
             raise RuntimeError("checkout does not match the clean requested head")
         environment = os.environ.copy()
         if environment.get("PYTHONOPTIMIZE"):
@@ -263,7 +302,9 @@ def main():
     finally:
         try:
             record["after"] = snapshot(root, output, "after")
-            (output / "worktree.diff").write_bytes(git(root, "diff", "--binary", "HEAD"))
+            (output / "worktree.diff").write_bytes(
+                git(root, "diff", "--binary", "HEAD")
+            )
             same = (
                 "before" in record
                 and record["before"] == record["after"]
@@ -277,17 +318,26 @@ def main():
         write_json(output / "RESULT.json", record)
         inventory = [
             {"path": path.relative_to(output).as_posix(), **identity(path.read_bytes())}
-            for path in sorted(output.rglob("*")) if path.is_file()
+            for path in sorted(output.rglob("*"))
+            if path.is_file()
         ]
         write_json(output / "ARTIFACTS.json", inventory)
-    print(json.dumps({
-        "passed": record["passed"], "head": args.expected_head,
-        "groups": [
-            {key: group[key] for key in ("name", "exit_code", "tests_run", "passed")}
-            for group in record["groups"]
-        ],
-        "source_unchanged": record.get("source_unchanged", False),
-    }))
+    print(
+        json.dumps(
+            {
+                "passed": record["passed"],
+                "head": args.expected_head,
+                "groups": [
+                    {
+                        key: group[key]
+                        for key in ("name", "exit_code", "tests_run", "passed")
+                    }
+                    for group in record["groups"]
+                ],
+                "source_unchanged": record.get("source_unchanged", False),
+            }
+        )
+    )
     return 0 if record["passed"] else 1
 
 
