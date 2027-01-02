@@ -1,0 +1,21 @@
+{
+  "schema": "hepta.pft.append-heat-cell.first-run.v1",
+  "declared_before_first_digits_edit_execution": true,
+  "historical_results_known": "Earlier probability mixture and same-gate softmax train/test scores were known when this method and protocol were designed.",
+  "parent": "Saved same_gates_softmax.npz from the previous strong-baseline run; no refitting",
+  "parent_sha256": "17863d297eff50497f128143fed46594bacd4092ea6638ef3d4d5845025487f6",
+  "frozen_split_sha256": "96fd374d610fe583b67dd76c5f95d68771933feb4d67f9719262c1d2fe4896a3",
+  "features": "Original 64 digit pixels/16 and original eight training centers",
+  "continuous_parent": "Reevaluate ideal Gaussian gates at variance2 using the saved coefficients; separately report difference from the original Q24 parent",
+  "edit_rows": "First20 training rows in frozen train order misclassified by the continuous parent; use all if fewer",
+  "protected_rows": "First16 training rows per true class, excluding edit rows, in frozen train order",
+  "target": "For each edit row, Euclidean projection of its parent logits onto target-vs-all-rivals margin>=1",
+  "new_cells": "Gaussian numerator kernels at protected and edit coordinates; fixed original denominator H0; variance2",
+  "solve": "Unregularized Cholesky solves of KPP and its edit Schur complement; max condition2=1e10; refuse duplicate coordinates or unsupported numerics",
+  "comparison": "One joint batch solve, one two-block sequential conditional solve using the same target logits; no hyperparameter search",
+  "saved_forms": "Float64 and Float32 payloads, both read back before scoring; Float32 evaluation accumulates in Float64 and is explicitly not an all-F32 runtime",
+  "measurements": ["edit margin and target success", "protected logit/probability residual", "held-out test accuracy and NLL", "unprotected training changes", "new and lost test correct predictions", "matrix conditions", "RKHS numerator norm", "central-vs-sequential residual", "payload bytes", "wall and CPU time"],
+  "promotion": "Research artifact only; no production pointer update or automatic replacement based on this test set",
+  "execution": "Run once in a new directory; exclusive mkdir; every failure is retained; no automatic scientific retry",
+  "claim_scope": "Direct finite-anchor logit editing in a fixed heat reference field, not recovery of an unknown LLM or uniform semantic preservation"
+}
