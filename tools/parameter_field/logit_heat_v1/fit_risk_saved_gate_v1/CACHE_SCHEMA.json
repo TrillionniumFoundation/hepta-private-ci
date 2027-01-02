@@ -1,0 +1,219 @@
+{
+  "schema": "hepta.fit-risk-cache-schema.v1",
+  "scope": "Input specification only. This agent has not extracted a real cache or run real optimization.",
+  "files": [
+    "CACHE_ARRAYS.npz",
+    "CACHE_METADATA.json"
+  ],
+  "dimensions": {
+    "vocabulary": 50304,
+    "hidden": 128,
+    "protected": 32,
+    "edits": 8,
+    "active": 16,
+    "fit_rows": 256,
+    "fit_articles": 128
+  },
+  "arrays": {
+    "active_columns": {
+      "dtype": "<i8",
+      "shape": [
+        16
+      ],
+      "rule": "strictly increasing global IDs"
+    },
+    "protected_hidden": {
+      "dtype": "<f8",
+      "shape": [
+        32,
+        128
+      ],
+      "rule": "exact F64 promotion of original captured F32"
+    },
+    "edit_hidden": {
+      "dtype": "<f8",
+      "shape": [
+        8,
+        128
+      ],
+      "rule": "exact F64 promotion of original captured F32"
+    },
+    "fit_hidden": {
+      "dtype": "<f8",
+      "shape": [
+        256,
+        128
+      ],
+      "rule": "exact F64 promotion of original captured F32"
+    },
+    "anchor_gram": {
+      "dtype": "<f8",
+      "shape": [
+        40,
+        40
+      ],
+      "rule": "unchanged original Gram.npy; P then E"
+    },
+    "variance": {
+      "dtype": "<f8",
+      "shape": [
+        1
+      ],
+      "rule": "unchanged first-run F64 variance; positive finite"
+    },
+    "fit_labels": {
+      "dtype": "<i8",
+      "shape": [
+        256
+      ]
+    },
+    "fit_article_index": {
+      "dtype": "<i8",
+      "shape": [
+        256
+      ],
+      "rule": "128 unique article IDs with two rows each"
+    },
+    "fit_source_article_index": {
+      "dtype": "<i8",
+      "shape": [
+        128
+      ],
+      "rule": "Original 128 source article identities; row identity is source_article_index[article_index]. Preserve the original array bytes."
+    },
+    "fit_parent_active_logits": {
+      "dtype": "<f8",
+      "shape": [
+        256,
+        16
+      ]
+    },
+    "fit_parent_logsumexp_outside": {
+      "dtype": "<f8",
+      "shape": [
+        256
+      ],
+      "rule": "direct stable LSE over all inactive columns"
+    },
+    "fit_parent_logsumexp_all": {
+      "dtype": "<f8",
+      "shape": [
+        256
+      ],
+      "rule": "independent full 50304-column LSE for consistency"
+    },
+    "fit_parent_label_logits": {
+      "dtype": "<f8",
+      "shape": [
+        256
+      ]
+    },
+    "edit_target_ids": {
+      "dtype": "<i8",
+      "shape": [
+        8
+      ],
+      "rule": "unchanged requested token IDs"
+    },
+    "edit_parent_active_logits": {
+      "dtype": "<f8",
+      "shape": [
+        8,
+        16
+      ]
+    },
+    "edit_parent_target_logits": {
+      "dtype": "<f8",
+      "shape": [
+        8
+      ]
+    },
+    "edit_outside_rival_max": {
+      "dtype": "<f8",
+      "shape": [
+        8
+      ],
+      "rule": "exclude target; only inactive columns"
+    },
+    "edit_outside_rival_id": {
+      "dtype": "<i8",
+      "shape": [
+        8
+      ],
+      "rule": "minimum global ID among tied outside maxima; exclude target"
+    },
+    "initial_D": {
+      "dtype": "<f8",
+      "shape": [
+        8,
+        16
+      ],
+      "rule": "unchanged last eight rows of first-run RHS"
+    }
+  },
+  "metadata_required": [
+    "schema",
+    "parent_model_revision",
+    "parent_f32_raw_sha256",
+    "parent_file_sha256",
+    "original_result_sha256",
+    "original_protocol_sha256",
+    "original_candidate_manifest_sha256",
+    "original_fit_npz_sha256",
+    "original_anchor_npz_sha256",
+    "original_gram_file_sha256",
+    "original_rhs_file_sha256",
+    "source_files_sha256",
+    "numpy_version",
+    "endpoint_dtype",
+    "single_thread_profile",
+    "fit_parent_full_stream_sha256",
+    "edit_parent_full_stream_sha256",
+    "expected_first_run_parent_stream_hashes",
+    "array_records",
+    "cache_npz_sha256",
+    "cache_extraction_wall_seconds",
+    "cache_extraction_cpu_seconds",
+    "cache_input_bytes",
+    "no_diagnostic_access",
+    "fits"
+  ],
+  "extraction": {
+    "head_calls": 17,
+    "fit_batches": 16,
+    "target_batches": 1,
+    "fit_rows_per_batch": 16,
+    "forbidden": "No diagnostic rows/labels/cache and no optimizer invocation.",
+    "identity": "Both complete parent streams must equal first-run saved_f64 fit/target streams; preserve original row/article order."
+  },
+  "solver": {
+    "coordinates": "S_E=L L^T, U=L^-1 D, fit features K_P(F,E)L^-T",
+    "objective": "0.5||U||_F^2",
+    "variables": {
+      "U": 128,
+      "tau": 1,
+      "article_slacks": 128,
+      "total": 257
+    },
+    "method": "scipy.optimize.minimize SLSQP, all analytic Jacobians",
+    "initialization": "Original initial_D only; tau0=32nd-largest fit article change; z0=max(change-tau0,0)",
+    "target_margin": 1.000001,
+    "article_cvar_limit": -1e-06,
+    "maxiter": 300,
+    "ftol": 1e-10,
+    "max_joint_evaluations": 5000,
+    "soft_wall_seconds": 180,
+    "threads": 1,
+    "normalizer_consistency_atol": 5e-10,
+    "acceptance": "solver.success and independent recomputed full target margin>=1, fit top-quarter CVaR<=0. Numerical only; saved-byte/F32 verification remains separate.",
+    "failure": "Preserve nonconvergence/budget/last values; no automatic retry, restart or retuning; not proof of infeasibility."
+  },
+  "roles": {
+    "fit": "Becomes training/selection data in a new request.",
+    "old_diagnostic": "Already observed; excluded from this cache and candidate choice."
+  },
+  "metadata_definitions": {
+    "array_records": "Dictionary keyed by array name, each value {shape,dtype,raw_sha256}.",
+    "cache_input_bytes": "Bytes of CACHE_ARRAYS.npz only; metadata bytes reported separately, and full job source/input byte accounting is a separate runtime requirement."
+  }
+}

@@ -1,0 +1,141 @@
+{
+  "schema": "hepta.pythia-constant-heat.protocol.v2",
+  "declaration": "Recovered before any head load, real-anchor Gram solve or scientific evaluation. Earlier unsubmitted draft was lost after environment reconnect; decisions unchanged, added read-only direction diagnostics before final source freeze.",
+  "supersedes_lost_draft_protocol_sha256": "9d1334facac5e5518c3cb28104194052dff57f98b0c801f5cac4ba9b153bfe48",
+  "task": "pft-continuation-80a60-pythia-heat-cell-v2",
+  "inputs": {
+    "input/NULLSPACE.npz": {
+      "bytes": 118651,
+      "sha256": "955a68cb1daf01d943cd6a62e0d59b7a86a2e4f1188d23fc2bf2bda6301547bb"
+    },
+    "input/FIT_OBSERVATIONS.npz": {
+      "bytes": 160724,
+      "sha256": "6736c076f4118d962f46e909a4f07de3e4d257af6c2dbbec095d7cb662c0b7d7"
+    },
+    "input/OBSERVED_INPUTS.npz": {
+      "bytes": 78637,
+      "sha256": "fc093b4fbbe164edde474c7959c3a604335ce5c40bcffd9e31885f0fe89ae214"
+    }
+  },
+  "parent": {
+    "model": "EleutherAI/pythia-14m",
+    "revision": "cf967c0a9a04383db6f7b1108d86b2962634b4ac",
+    "url": "https://huggingface.co/EleutherAI/pythia-14m/resolve/cf967c0a9a04383db6f7b1108d86b2962634b4ac/model.safetensors",
+    "file_bytes": 28143920,
+    "file_sha256": "116a02532db461f91386a5b20f942ff2c8d4de7341e21b55caafc3d7b25f49a1",
+    "tensor_key": "embed_out.weight",
+    "head_shape": [
+      50304,
+      128
+    ],
+    "raw_f32_sha256": "c462f2f38e71d0502104e52dfe9e51313b3d049e4801149f6105468941be1ed6",
+    "head_bias": false,
+    "load": "one public pinned download into bounded memory or explicitly supplied existing read-only F32 NPY of same exact raw hash; no modified model upload"
+  },
+  "construction": {
+    "denominator": "H0=1 constant",
+    "base_logits": "x @ unchanged parent_head.T",
+    "centers": "32 fixed protection rows followed by 8 fixed target rows",
+    "variance": "median squared Euclidean distance of all 780 unordered distinct anchor pairs / 2; geometry only",
+    "target_tokens": [
+      380,
+      4498,
+      369,
+      4439,
+      347,
+      253,
+      10720,
+      285
+    ],
+    "target_projection": "full vocabulary Euclidean projection onto target logit margin >= 1, using sort-and-pool closed form",
+    "margin": 1.0,
+    "rhs": "zero protected rows, desired projected-logit changes at target rows; store exact union of nonzero columns",
+    "solve": "one joint symmetric 40x40 Gaussian Gram, Cholesky and two solves, no ridge",
+    "maximum_condition_2": 1000000000000.0,
+    "candidate_count": 1,
+    "parameter_search": false
+  },
+  "replay_modes": [
+    {
+      "name": "saved_f64",
+      "saved_dtype": "<f8",
+      "arithmetic": "float64"
+    },
+    {
+      "name": "saved_f32",
+      "saved_dtype": "<f4",
+      "arithmetic": "float32"
+    },
+    {
+      "name": "saved_f32_f64_accumulation",
+      "saved_dtype": "<f4",
+      "arithmetic": "float64"
+    }
+  ],
+  "panels": {
+    "target": {
+      "rows": 8,
+      "labels": "fixed requested token IDs",
+      "selection_usage": "construction"
+    },
+    "protection": {
+      "rows": 32,
+      "labels": null,
+      "selection_usage": "construction; no invented NLL labels"
+    },
+    "old_fit": {
+      "rows": 256,
+      "articles": 128,
+      "selection_usage": "evaluation only, no fitting to these labels"
+    },
+    "old_diagnostic": {
+      "rows": 128,
+      "articles": 64,
+      "selection_usage": "already observed R17 holdout, diagnostic replay only; not fresh; no selection or tuning"
+    }
+  },
+  "checks": {
+    "f64_max_protected_logit_change": 1e-08,
+    "f64_max_target_residual": 1e-08,
+    "f64_min_target_margin": 0.99999999,
+    "f32_max_protected_logit_change": 0.0002,
+    "f32_min_target_margin": 0.9998,
+    "protected_argmax_changes": 0,
+    "parent_bytes_unchanged": true,
+    "saved_bytes_reload": true
+  },
+  "diagnostics": {
+    "full_vocabulary": 50304,
+    "nll": "stable F64 log-softmax of actual F32/F64 endpoint logits",
+    "kl": "parent to candidate, full vocabulary; retain tiny negative rounding values rather than silently clipping",
+    "article_risk": "two positions per article; mean change and worst-quarter article CVaR; old <=0 NLL/CVaR and <=0.01 mean KL gates reported only",
+    "direction": "per row sum(parent_probs * actual_endpoint_delta), label delta and Fprime(0)=their difference; no selection",
+    "cost": "wall/CPU/RSS, parent download/admission, one solve, full-vocab base head, kernel, sparse residual matmul, addition, metric costs separately"
+  },
+  "saving": {
+    "schema": "hepta.constant-heat.sparse-residual.v1",
+    "coefficient_columns_per_file": 1024,
+    "max_output_file_bytes": 3145728,
+    "actual_readback_dtypes": [
+      "<f8",
+      "<f4"
+    ],
+    "no_full_parent_saved": true
+  },
+  "runtime": {
+    "priority": "HeptaRuntime Colab CPU",
+    "one_cpu": true,
+    "science_wall_seconds": 450,
+    "public_download_attempts": 1,
+    "public_download_socket_timeout_seconds": 120,
+    "science_submissions": 1,
+    "dependencies": [
+      "numpy",
+      "threadpoolctl"
+    ],
+    "install_dependencies": false,
+    "new_output_under": "Path.cwd()",
+    "on_failure": "preserve all evidence and declared metrics; no search, changed candidate or automatic rerun"
+  },
+  "scope": "Real fixed Pythia output head and previously captured hidden rows, appended Gaussian residual; not full-backbone execution, new autoregressive generation, fresh holdout, LLM pretraining, physical distributed speedup, HIA execution or a certified floating-point/PDE residual result."
+}
