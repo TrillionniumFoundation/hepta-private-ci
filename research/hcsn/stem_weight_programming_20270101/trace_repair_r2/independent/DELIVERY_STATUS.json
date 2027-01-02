@@ -1,0 +1,46 @@
+{
+  "schema": "hepta.rsi.finite-oracle.delivery-status.v2",
+  "baseline": "ff7a0dc462821bdfc168728f29168cc189846fab",
+  "source_files_from_exact_pre_disconnect_cache": true,
+  "ref_updated_by_this_agent": false,
+  "controls": {
+    "execution_observed": true,
+    "child_exit_code": 0,
+    "cases_passed": 14,
+    "full_result_file_cached": false,
+    "export": "TOOL_CONTROLS_EXECUTION_RECEIPT.json",
+    "export_kind": "tool response preserved from actual subprocess wrapper; not the missing RESULT.json file"
+  },
+  "failure_projection": {
+    "execution_observed": true,
+    "exit_code": 0,
+    "selected_source_lines": [
+      79,
+      80,
+      81,
+      82,
+      83,
+      84
+    ],
+    "export": "TOOL_EVIDENCE_EXECUTION_RECEIPT.json",
+    "export_kind": "complete observed positive JSON and identities in tool response; not claimed recovered RESULT.json file"
+  },
+  "candidate_python_qualification": {
+    "executed": false
+  },
+  "composition": {
+    "protocol_defined": true,
+    "draft_sources_written": true,
+    "source_freeze_completed": false,
+    "executed": false,
+    "reason": "exec-server transport disconnected; ROG owner stopped"
+  },
+  "failures": {
+    "numerical_controls": 0,
+    "projection_audit": 0,
+    "workspace_enospc_create_attempts": 5,
+    "github_read_transport_closed": 2,
+    "exec_server_disconnect": true
+  },
+  "scope": "No new application, live owner migration, production adoption, or global RSI closure."
+}
