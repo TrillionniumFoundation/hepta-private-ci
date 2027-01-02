@@ -1,0 +1,44 @@
+{
+  "schema": "ndu.sequence-cell-source.v1",
+  "status": "SOURCE_ONLY",
+  "public_solver": "sequence_cell_control.solve_sequence_cells(problem, tolerance, fresh_journal, max_cells=127)",
+  "qualification_entry": "qualify_sequence_cells.qualify(fresh_report)",
+  "qualification_plan": {
+    "new_calls": 7,
+    "returns": 7,
+    "tolerance_met": 5,
+    "mean_optimal": 1,
+    "cell_budget_limit": 1,
+    "completed_cells": 8,
+    "completed_inner_oracles": 9,
+    "checked_calls": 937,
+    "square_root_calls": 0,
+    "complete_policy_enumerations": 0
+  },
+  "immutable_dependencies": {
+    "finite_terminal_control.py": {
+      "bytes": 17505,
+      "sha256": "9e7061985d7877b0fcbe4c476b379992276378b1a6d0162bbe4581a14f9eb044"
+    },
+    "information_partition.py": {
+      "bytes": 4804,
+      "sha256": "719f83ea9448352e5e91b963cfecc78956cfc0b3bc0ef69d2d5c672d64e88fc1"
+    }
+  },
+  "proof_packet": {
+    "git_blob": "41fa8d5a6f3d7cf1fdc6f11be5d6aff28e3bcc93",
+    "bytes": 209591,
+    "sha256": "1ec8596cb20b83d89f8a01371caad94665c194410b4499e4a3aebba487c72729"
+  },
+  "actual": {
+    "candidate_imports": 0,
+    "candidate_calls": 0,
+    "qualification_calls": 0,
+    "model_calls": 0,
+    "h_calls": 0,
+    "ordinary_ref_mutations": 0
+  },
+  "physical_owner": null,
+  "physical_freeze": null,
+  "note": "Counts are source-level planned expectations. No solver or qualification has been run. Full caller-owned journals must be retained; an owner must independently freeze serialization and physical budgets."
+}
