@@ -21,6 +21,13 @@ hia-native = [
     "codex-hepta-infer-core/hia-native",
 ]
 
+# Pure local Gaussian computation, isolated from the original business owner.
+gaussian-pairwise-worker = [
+    "codex-hepta-neuron/gaussian-pairwise-native",
+    "tokio/process",
+    "tokio/sync",
+]
+
 [lib]
 name = "codex_hepta_infer_worker_host"
 path = "src/lib.rs"

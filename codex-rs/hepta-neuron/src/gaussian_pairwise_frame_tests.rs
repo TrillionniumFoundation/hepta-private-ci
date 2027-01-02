@@ -129,3 +129,72 @@ fn terminal_state_does_not_create_a_next_step_or_forecast() {
         Err(GaussianPairwiseFrameErrorV1::Binding)
     );
 }
+
+#[test]
+fn complete_transport_round_trips_original_seed_and_step_requests() {
+    let seed = GaussianPairwiseFrameV1::decode_numeric(SEED).unwrap();
+    let seed_request = GaussianPairwiseRequestV1::seed(MODEL, seed.generation()).unwrap();
+    assert_eq!(
+        GaussianPairwiseRequestV1::decode_transport(seed_request.as_bytes()),
+        Ok(seed_request)
+    );
+    for observation in [
+        GaussianPairwiseObservationV1::Negative,
+        GaussianPairwiseObservationV1::Positive,
+    ] {
+        let request = GaussianPairwiseRequestV1::step(MODEL, &seed, observation).unwrap();
+        assert_eq!(
+            GaussianPairwiseRequestV1::decode_transport(request.as_bytes()),
+            Ok(request)
+        );
+    }
+}
+
+#[test]
+fn transport_rejects_partial_reserved_or_rebound_controls() {
+    let seed = GaussianPairwiseFrameV1::decode_numeric(SEED).unwrap();
+    let request =
+        GaussianPairwiseRequestV1::step(MODEL, &seed, GaussianPairwiseObservationV1::Negative)
+            .unwrap();
+    assert_eq!(
+        GaussianPairwiseRequestV1::decode_transport(
+            &request.as_bytes()[..request.as_bytes().len() - 1]
+        ),
+        Err(GaussianPairwiseFrameErrorV1::Length)
+    );
+    for offset in [
+        0,
+        24,
+        1744,
+        1744 + 16,
+        1744 + 32,
+        1744 + 40,
+        1744 + 48,
+        1744 + 80,
+        1744 + 112,
+    ] {
+        let mut changed = request.as_bytes().to_vec();
+        changed[offset] ^= 1;
+        assert!(
+            GaussianPairwiseRequestV1::decode_transport(&changed).is_err(),
+            "offset {offset}"
+        );
+    }
+    let mut changed = request.as_bytes().to_vec();
+    changed[1744 + 24..1744 + 32].copy_from_slice(&2_u64.to_le_bytes());
+    assert_eq!(
+        GaussianPairwiseRequestV1::decode_transport(&changed),
+        Err(GaussianPairwiseFrameErrorV1::Header)
+    );
+}
+
+#[test]
+fn transport_does_not_turn_terminal_history_into_a_new_step() {
+    let terminal = GaussianPairwiseFrameV1::decode_numeric(LAST).unwrap();
+    let mut bytes = request(MODEL, 1, 64, 0, terminal.generation(), terminal.sequence()).unwrap();
+    bytes.extend_from_slice(LAST);
+    assert_eq!(
+        GaussianPairwiseRequestV1::decode_transport(&bytes),
+        Err(GaussianPairwiseFrameErrorV1::Exhausted)
+    );
+}

@@ -25,6 +25,33 @@ mod lattice;
 mod stopping;
 
 fn main() -> anyhow::Result<()> {
+    let arguments = std::env::args().skip(1).collect::<Vec<_>>();
+    if arguments
+        .windows(2)
+        .any(|pair| pair[0] == "--profile" && pair[1] == "gaussian-pairwise-frame-v1")
+    {
+        let invocation = cli::parse(arguments).map_err(anyhow::Error::from_boxed)?;
+        #[cfg(all(
+            feature = "gaussian-pairwise-worker",
+            target_os = "linux",
+            target_arch = "x86_64",
+            target_env = "gnu"
+        ))]
+        if let cli::Invocation::GaussianPairwise(purpose) = invocation {
+            use codex_hepta_neuron::GaussianPairwiseLocalPurposeV1;
+            let purpose = match purpose {
+                cli::GaussianLocalPurpose::FreshTransition => {
+                    GaussianPairwiseLocalPurposeV1::FreshTransition
+                }
+                cli::GaussianLocalPurpose::DeterministicReplay => {
+                    GaussianPairwiseLocalPurposeV1::DeterministicReplay
+                }
+            };
+            return codex_hepta_infer_worker_host::run_gaussian_pairwise_worker_stdio_v1(purpose);
+        }
+        let _ = invocation;
+        anyhow::bail!("Gaussian worker profile is unavailable in this build");
+    }
     codex_arg0::arg0_dispatch_or_else(|paths| async move {
         run(paths).await.map_err(anyhow::Error::from_boxed)
     })
@@ -39,6 +66,9 @@ async fn run(
                 "hepta-infer-worker --profile native-app-server --agentd-socket PATH --agent-id ID --generation N --model MODEL --journal PATH --request-id ID --maximum-in-flight N --final-use-authority-config ABSOLUTE_JSON [--intelligence-run-id ID --intelligence-revision N --intelligence-context-digest HEX --intelligence-envelope-digest HEX] [--context-query TEXT] [--timeout-ms N] [--shared-learning-config ABSOLUTE_JSON --shared-learning-config-digest HEX]\nAlternative numerical profile: --profile hcsn-lattice-query --query-config ABSOLUTE_JSON --query-config-digest HEX --state 0..8. Requires an already registered DatasetIndependent head and returns exact read-only advice.\nTwo-payload profile: --profile hcsn-stopping-comparison --query-config ABSOLUTE_JSON --query-config-digest HEX. Both registered payloads must share the exact c=1/64 objective; this returns mathematical advice only.\nDirect parameter publication: --profile hcsn-authored-publication --publication-config ABSOLUTE_JSON --publication-config-digest HEX. Requires the original Generator Decision/ACK and external signed CURRENT. Use hcsn-authored-publication-history with a historical descriptor for read-only ACK lookup; neither profile grants selection or task effects.\nReads one prompt from stdin; an independent final-use authority must sign the exact turn/start binding before model dispatch.\n--context-query and --intelligence-* are mutually exclusive until the owner provides a combined final-use port."
             );
             return Ok(());
+        }
+        cli::Invocation::GaussianPairwise(_) => {
+            return Err("Gaussian profile must enter before owner startup".into());
         }
         cli::Invocation::Run(options) => *options,
         cli::Invocation::Lattice(options) => return lattice::run(paths, options).await,

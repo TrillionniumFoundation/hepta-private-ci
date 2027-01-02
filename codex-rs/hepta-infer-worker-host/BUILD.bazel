@@ -11,6 +11,9 @@ codex_rust_crate(
         "hepta-infer-worker": ["//codex-rs/hepta-neuron:fixtures/hcsn-lattice-stopping-v1.json"],
     },
     compile_data = [
+        "//codex-rs/hepta-neuron:fixtures/gaussian_pairwise_v1/model.bin",
+        "//codex-rs/hepta-neuron:fixtures/gaussian_pairwise_v1/native_seed.bin",
+        "//codex-rs/hepta-neuron:fixtures/gaussian_pairwise_v1/native_t1.bin",
         "src/cell_sequence_input_v1.rs",
         "src/cell_sequence_reader_v1.rs",
         "src/model_worker_sequence_v3.rs",

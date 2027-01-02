@@ -50,7 +50,7 @@ where
         assert_eq!(written as usize, REPLY_BYTES, "native affine reply extent");
         assert_eq!(word(&reply, 0), 1, "native affine schema");
         assert_eq!(word(&reply, 8), width as u64, "native affine count");
-        let value = i64::from_le_bytes(reply[24..32].try_into().expect("eight reply bytes"));
+        let value = i64::from_le_bytes(word_bytes(&reply, 24));
         match word(&reply, 16) {
             0 => {
                 assert!(
@@ -77,7 +77,13 @@ where
 }
 
 fn word(reply: &[u8; REPLY_BYTES], at: usize) -> u64 {
-    u64::from_le_bytes(reply[at..at + 8].try_into().expect("eight reply bytes"))
+    u64::from_le_bytes(word_bytes(reply, at))
+}
+
+fn word_bytes(reply: &[u8; REPLY_BYTES], at: usize) -> [u8; 8] {
+    let mut bytes = [0_u8; 8];
+    bytes.copy_from_slice(&reply[at..at + 8]);
+    bytes
 }
 
 #[cfg(test)]

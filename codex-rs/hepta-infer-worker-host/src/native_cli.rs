@@ -9,10 +9,17 @@ type Result<T> = std::result::Result<T, Box<dyn StdError + Send + Sync>>;
 #[derive(Debug, Eq, PartialEq)]
 pub(super) enum Invocation {
     Help,
+    GaussianPairwise(GaussianLocalPurpose),
     Run(Box<NativeCliOptions>),
     Lattice(LatticeCliOptions),
     StoppingComparison(StoppingComparisonCliOptions),
     Authored(AuthoredCliOptions),
+}
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub(super) enum GaussianLocalPurpose {
+    FreshTransition,
+    DeterministicReplay,
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
@@ -73,6 +80,24 @@ pub(super) struct IntelligenceCliOptions {
 
 pub(super) fn parse(arguments: impl IntoIterator<Item = String>) -> Result<Invocation> {
     let arguments = arguments.into_iter().collect::<Vec<_>>();
+    if arguments
+        .windows(2)
+        .any(|p| p[0] == "--profile" && p[1] == "gaussian-pairwise-frame-v1")
+    {
+        if arguments.len() != 4
+            || arguments[0] != "--profile"
+            || arguments[1] != "gaussian-pairwise-frame-v1"
+            || arguments[2] != "--local-purpose"
+        {
+            return Err("Gaussian worker requires only its exact profile and local purpose".into());
+        }
+        let purpose = match arguments[3].as_str() {
+            "fresh-transition" => GaussianLocalPurpose::FreshTransition,
+            "deterministic-replay" => GaussianLocalPurpose::DeterministicReplay,
+            _ => return Err("invalid Gaussian local purpose".into()),
+        };
+        return Ok(Invocation::GaussianPairwise(purpose));
+    }
     if arguments.windows(2).any(|p| {
         p[0] == "--profile"
             && matches!(
@@ -302,3 +327,7 @@ fn parse_authored(arguments: Vec<String>) -> Result<Invocation> {
 #[cfg(test)]
 #[path = "native_cli_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "native_cli_gaussian_tests.rs"]
+mod gaussian_tests;

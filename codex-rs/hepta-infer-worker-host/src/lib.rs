@@ -7,6 +7,56 @@
 
 #![forbid(unsafe_code)]
 
+#[cfg(all(
+    feature = "gaussian-pairwise-worker",
+    target_os = "linux",
+    target_arch = "x86_64",
+    target_env = "gnu"
+))]
+mod gaussian_pairwise_stdio;
+#[cfg(all(
+    feature = "gaussian-pairwise-worker",
+    target_os = "linux",
+    target_arch = "x86_64",
+    target_env = "gnu"
+))]
+mod gaussian_pairwise_worker;
+#[cfg(all(
+    feature = "gaussian-pairwise-worker",
+    target_os = "linux",
+    target_arch = "x86_64",
+    target_env = "gnu"
+))]
+pub use gaussian_pairwise_stdio::run_gaussian_pairwise_worker_stdio_v1;
+#[cfg(all(
+    feature = "gaussian-pairwise-worker",
+    target_os = "linux",
+    target_arch = "x86_64",
+    target_env = "gnu"
+))]
+pub use gaussian_pairwise_worker::GaussianPairwiseWorkerAttemptV1;
+#[cfg(all(
+    feature = "gaussian-pairwise-worker",
+    target_os = "linux",
+    target_arch = "x86_64",
+    target_env = "gnu"
+))]
+pub use gaussian_pairwise_worker::GaussianPairwiseWorkerErrorV1;
+#[cfg(all(
+    feature = "gaussian-pairwise-worker",
+    target_os = "linux",
+    target_arch = "x86_64",
+    target_env = "gnu"
+))]
+pub use gaussian_pairwise_worker::GaussianPairwiseWorkerObservationV1;
+#[cfg(all(
+    feature = "gaussian-pairwise-worker",
+    target_os = "linux",
+    target_arch = "x86_64",
+    target_env = "gnu"
+))]
+pub use gaussian_pairwise_worker::GaussianPairwiseWorkerV1;
+
 /// Logical shared encoder and private head residency accounting.
 pub mod composition;
 

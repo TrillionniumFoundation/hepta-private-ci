@@ -161,6 +161,37 @@ impl fmt::Debug for GaussianPairwiseRequestV1 {
 }
 
 impl GaussianPairwiseRequestV1 {
+    /// Largest complete packed request accepted by the isolated worker.
+    pub const MAX_TRANSPORT_BYTES: usize = STATE_OFFSET + GAUSSIAN_PAIRWISE_FRAME_BYTES_V1;
+
+    /// Reconstruct a bounded request from untrusted transport bytes, then check
+    /// every original byte. This grants no model, history or owner authority.
+    pub fn decode_transport(bytes: &[u8]) -> Result<Self, GaussianPairwiseFrameErrorV1> {
+        use GaussianPairwiseFrameErrorV1 as Error;
+        if bytes.len() != STATE_OFFSET && bytes.len() != Self::MAX_TRANSPORT_BYTES {
+            return Err(Error::Length);
+        }
+        let model = &bytes[HEADER_BYTES..HEADER_BYTES + MODEL_BYTES];
+        let control = HEADER_BYTES + MODEL_BYTES;
+        let request = match (word(bytes, 16), bytes.len()) {
+            (0, STATE_OFFSET) => Self::seed(model, word(bytes, control + 32))?,
+            (1, Self::MAX_TRANSPORT_BYTES) => {
+                let previous = GaussianPairwiseFrameV1::decode_numeric(&bytes[STATE_OFFSET..])?;
+                let observation = match word(bytes, control + 24) {
+                    0 => GaussianPairwiseObservationV1::Negative,
+                    1 => GaussianPairwiseObservationV1::Positive,
+                    _ => return Err(Error::Header),
+                };
+                Self::step(model, &previous, observation)?
+            }
+            _ => return Err(Error::Header),
+        };
+        if request.as_bytes() != bytes {
+            return Err(Error::Binding);
+        }
+        Ok(request)
+    }
+
     /// The caller must authenticate the complete model and rule bytes upstream.
     pub fn seed(model: &[u8], generation: u64) -> Result<Self, GaussianPairwiseFrameErrorV1> {
         let bytes = request(
