@@ -1,0 +1,164 @@
+{
+  "schema": "hepta.research.temporal-v2.r1-identity-reproduction.v1",
+  "baseline_file": "../temporal_v2_credit_r0/temporal_v2_credit.py",
+  "baseline_sha256": "07a3d51ce8ed30cba07831c1288e6ca20fbf7dc2473d2316467e1368b2ae9883",
+  "cases": [
+    {
+      "case": "time_bool",
+      "raw_dataclass_equal": true,
+      "original_subject": "acf617804eec1e395f0b0d7637a307afa3f2bdb91ba2e82b96405dfc4766fb70",
+      "modified_subject": "45eb47c685403128bb32f400200cacb24e2aa35d36305b893940f26787d79707",
+      "comparison_returned": {
+        "schema": "hepta.research.temporal-v2.finite-edit.v1",
+        "action_subject_digest": "45eb47c685403128bb32f400200cacb24e2aa35d36305b893940f26787d79707",
+        "baseline_config_digest": "eccd4dabd15868b15a77f5ea249f7386650f8bb00f5b605183d31f4992b07670",
+        "baseline_tau": 3,
+        "candidate_tau": 2,
+        "actual_response_q24": [
+          0,
+          0
+        ],
+        "shadow_response_hint_q24": [
+          {
+            "numerator": "0",
+            "denominator": "1"
+          },
+          {
+            "numerator": "0",
+            "denominator": "1"
+          }
+        ],
+        "response_error_bound_q24": [
+          {
+            "numerator": "0",
+            "denominator": "1"
+          },
+          {
+            "numerator": "0",
+            "denominator": "1"
+          }
+        ],
+        "baseline_loss": {
+          "numerator": "0",
+          "denominator": "1"
+        },
+        "candidate_loss": {
+          "numerator": "0",
+          "denominator": "1"
+        },
+        "observed_loss_reduction": {
+          "numerator": "0",
+          "denominator": "1"
+        },
+        "improves_observed_squared_error": false,
+        "owner_adoption": false,
+        "future_net_benefit": null
+      }
+    },
+    {
+      "case": "time_float",
+      "raw_dataclass_equal": true,
+      "original_subject": "acf617804eec1e395f0b0d7637a307afa3f2bdb91ba2e82b96405dfc4766fb70",
+      "modified_subject": "67161f0aecf5bcd903a095e70fdfe621a3c31b268bfbcef42c954fd2e8911f17",
+      "comparison_returned": {
+        "schema": "hepta.research.temporal-v2.finite-edit.v1",
+        "action_subject_digest": "67161f0aecf5bcd903a095e70fdfe621a3c31b268bfbcef42c954fd2e8911f17",
+        "baseline_config_digest": "eccd4dabd15868b15a77f5ea249f7386650f8bb00f5b605183d31f4992b07670",
+        "baseline_tau": 3,
+        "candidate_tau": 2,
+        "actual_response_q24": [
+          0,
+          0
+        ],
+        "shadow_response_hint_q24": [
+          {
+            "numerator": "0",
+            "denominator": "1"
+          },
+          {
+            "numerator": "0",
+            "denominator": "1"
+          }
+        ],
+        "response_error_bound_q24": [
+          {
+            "numerator": "0",
+            "denominator": "1"
+          },
+          {
+            "numerator": "0",
+            "denominator": "1"
+          }
+        ],
+        "baseline_loss": {
+          "numerator": "0",
+          "denominator": "1"
+        },
+        "candidate_loss": {
+          "numerator": "0",
+          "denominator": "1"
+        },
+        "observed_loss_reduction": {
+          "numerator": "0",
+          "denominator": "1"
+        },
+        "improves_observed_squared_error": false,
+        "owner_adoption": false,
+        "future_net_benefit": null
+      }
+    },
+    {
+      "case": "output_bool",
+      "raw_dataclass_equal": true,
+      "original_subject": "acf617804eec1e395f0b0d7637a307afa3f2bdb91ba2e82b96405dfc4766fb70",
+      "modified_subject": "51c787f4a0ebb60bbc8a694062005b273d572a4eee6ae571284a776844120f32",
+      "comparison_returned": {
+        "schema": "hepta.research.temporal-v2.finite-edit.v1",
+        "action_subject_digest": "51c787f4a0ebb60bbc8a694062005b273d572a4eee6ae571284a776844120f32",
+        "baseline_config_digest": "eccd4dabd15868b15a77f5ea249f7386650f8bb00f5b605183d31f4992b07670",
+        "baseline_tau": 3,
+        "candidate_tau": 2,
+        "actual_response_q24": [
+          0,
+          0
+        ],
+        "shadow_response_hint_q24": [
+          {
+            "numerator": "0",
+            "denominator": "1"
+          },
+          {
+            "numerator": "0",
+            "denominator": "1"
+          }
+        ],
+        "response_error_bound_q24": [
+          {
+            "numerator": "0",
+            "denominator": "1"
+          },
+          {
+            "numerator": "0",
+            "denominator": "1"
+          }
+        ],
+        "baseline_loss": {
+          "numerator": "0",
+          "denominator": "1"
+        },
+        "candidate_loss": {
+          "numerator": "0",
+          "denominator": "1"
+        },
+        "observed_loss_reduction": {
+          "numerator": "0",
+          "denominator": "1"
+        },
+        "improves_observed_squared_error": false,
+        "owner_adoption": false,
+        "future_net_benefit": null
+      }
+    }
+  ],
+  "scope": "Three finite reference-API consistency reproductions, not an owner authentication or adoption test. No full R1 numerical panel rerun."
+}
