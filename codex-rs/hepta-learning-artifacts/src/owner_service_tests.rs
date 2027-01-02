@@ -326,28 +326,54 @@ fn owner_service_durable_drain_survives_reopen_and_exact_retry() {
 #[cfg(unix)]
 #[test]
 fn owner_service_invalid_durable_drain_does_not_acknowledge_or_reopen() {
-    let directory = artifact_test_dir();
-    let config = configuration(&directory);
-    let mut service = LearningArtifactOwnerService::open(config.clone()).fixture("service");
-    let marker = directory.path().join("writer/DRAIN.v1");
-    fs::write(&marker, b"incomplete drain record").fixture("write incomplete marker");
+    use std::os::unix::fs::PermissionsExt;
 
-    assert!(matches!(
-        service.begin_drain_durable(),
-        Err(LearningArtifactOwnerServiceError::Host(
-            ArtifactOwnerHostError::IdentityConflict
-        ))
-    ));
-    assert!(service.status(20).draining);
-    assert!(!service.status(20).ready);
-    drop(service);
+    for mode in [0o600, 0o644] {
+        let directory = artifact_test_dir();
+        let config = configuration(&directory);
+        let mut service = LearningArtifactOwnerService::open(config.clone()).fixture("service");
+        let marker = directory.path().join("writer/DRAIN.v1");
+        fs::write(&marker, b"incomplete drain record").fixture("write incomplete marker");
+        // Isolate malformed content from the earlier owner-file permission
+        // boundary. The caller's umask must not choose which case we exercise.
+        fs::set_permissions(&marker, fs::Permissions::from_mode(mode))
+            .fixture("set exact marker permissions");
+        let expected_error = |error: &LearningArtifactOwnerServiceError| {
+            matches!(
+                (mode, error),
+                (
+                    0o600,
+                    LearningArtifactOwnerServiceError::Host(
+                        ArtifactOwnerHostError::IdentityConflict
+                    )
+                ) | (
+                    0o644,
+                    LearningArtifactOwnerServiceError::Host(ArtifactOwnerHostError::PathBoundary)
+                )
+            )
+        };
 
-    assert!(matches!(
-        LearningArtifactOwnerService::open(config),
-        Err(LearningArtifactOwnerServiceError::Host(
-            ArtifactOwnerHostError::IdentityConflict
-        ))
-    ));
+        let result = service.begin_drain_durable();
+        assert!(
+            matches!(&result, Err(error) if expected_error(error)),
+            "unexpected drain result for mode {mode:o}: {result:?}"
+        );
+        assert!(service.status(20).draining);
+        assert!(!service.status(20).ready);
+        drop(service);
+
+        match LearningArtifactOwnerService::open(config) {
+            Err(error) => assert!(
+                expected_error(&error),
+                "unexpected reopen error for mode {mode:o}: {error:?}"
+            ),
+            Ok(_) => panic!("invalid drain marker reopened for mode {mode:o}"),
+        }
+        assert_eq!(
+            fs::read(&marker).fixture("retained invalid marker"),
+            b"incomplete drain record"
+        );
+    }
 }
 
 #[test]

@@ -291,6 +291,17 @@ def rust_file_command(
         ),
         None,
     )
+    # This module lives outside Cargo's tree but is imported by hia-native.
+    # Use that crate's edition, configuration and pinned rustup toolchain.
+    shared_context = (
+        REPO_ROOT / "codex-rs/utils/hia-native"
+        if Path(path).as_posix() == "hia/cargo_owned_object.rs"
+        else None
+    )
+    if shared_context is not None:
+        manifest = shared_context / "Cargo.toml"
+        if not manifest.is_file():
+            raise ValueError(f"owning Rust crate missing for {path}: {manifest}")
     edition = "2021"
     if manifest is not None and editions is not None and manifest in editions:
         edition = editions[manifest]
@@ -353,6 +364,19 @@ def rust_file_command(
         "--config",
         "imports_granularity=Item,skip_children=true",
     ]
+    if shared_context is not None:
+        configuration = next(
+            (
+                directory / name
+                for directory in (shared_context, *shared_context.parents)
+                if directory.is_relative_to(REPO_ROOT)
+                for name in (".rustfmt.toml", "rustfmt.toml")
+                if (directory / name).is_file()
+            ),
+            None,
+        )
+        if configuration is not None:
+            args.extend(("--config-path", str(configuration)))
     if check:
         args.append("--check")
     source = (REPO_ROOT / path).resolve()

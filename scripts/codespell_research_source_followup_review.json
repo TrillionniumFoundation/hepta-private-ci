@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "review_state": "task-authorized-research-source-followup",
+  "prior_review_sha256": "e059eeb282030711c1c613169c68687124cf0f212e3dbd9939ccb1a834c66d58",
+  "source_commit": "2606acfd6b0a7e99e33a888316bd999efaf89c85",
+  "source_tree": "7cf4bb1f9652cab5feb16f4a47c236df9d8600a5",
+  "scanner_version": "2.4.3",
+  "scan_arguments": [
+    "-I",
+    "-B",
+    "-m",
+    "codespell_lib",
+    "--count",
+    "--ignore-words",
+    ".codespellignore",
+    "--skip",
+    "./.git,./qualification/memory-cell-v6/evidence/v6-evidence.tar.xz.part035,./qualification/memory-cell-v6/native/evidence/fixture/cells/objects/0fd8928d6215dccda4a789cd4324625b05939e51923d3f8d84c37e705317bf32,./qualification/memory-cell-v6/native/evidence/fixture/cells/objects/b62a4134a9028ef33b6a06959a4d4aed149806bafcc1f42ffeca699e06398704",
+    "research/ndu_portfolio_continuation_20261229/RESEARCH_CONTINUITY_ZH.md"
+  ],
+  "configuration": {
+    ".codespell-exclude-lines": "d9601b19f4cf19fbe1990f71727eb4e68948e6ff",
+    ".codespellignore": "f9df6d14f1031619e19ed04b4418236e5769a64f",
+    ".codespellrc": "93e11ad4de5e6101c298abea6cb424a162414eac"
+  },
+  "configuration_sha256": {
+    ".codespellrc": "cf106408c226153db5c848949e8be1989e7f9a62dc1a3f9a7cfb752f8c0f418e",
+    ".codespellignore": "f9f6383f6f15cfb48c2b230afbcec3126f3dae48baf4b04977b981282431187b",
+    ".codespell-exclude-lines": "05fb8cafd7cba1b9d8b19111b81dd4a0f1a4eeeaa2eef01cceea59a53b4520b5"
+  },
+  "observed_scans": {
+    "reviewed": {
+      "source_commit": "e34e5450409b619517357aac60f146b11001a20c",
+      "source_sha256": "ed063f2ae4520647f077cf158582648860ff92fc6deb2ed82e3c23e34a8be0d5",
+      "stdout_sha256": "18cd1addf3c87021187bb32091a8b58c98ca95f0df5e98a97ecc8d7a0cb94127",
+      "stderr_sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "exit_code": 65,
+      "diagnostics": 1,
+      "warnings": 0
+    },
+    "integration": {
+      "source_commit": "5975c961b735f0afa367419cdc89da46b8eb79b9",
+      "source_sha256": "ad8256715569a0b2e28f7012d2c662ddb365860586a644ac4c31ead36e382f63",
+      "stdout_sha256": "b44a56c56e7a8c7c3d59154fd3eb8e0e8bf56edd48b674eec225cece07642776",
+      "stderr_sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "exit_code": 65,
+      "diagnostics": 1,
+      "warnings": 0
+    }
+  },
+  "transition": {
+    "path": "research/ndu_portfolio_continuation_20261229/RESEARCH_CONTINUITY_ZH.md",
+    "old_blob": "155ab3cefab3106cb9c53409e729bbb65d4144f6",
+    "new_blob": "3b3a9daf5657ac6feec13655e239fcb7c28bd8e6",
+    "old_line": 41,
+    "new_line": 46,
+    "diagnostic_sha256": "c103e8acc9f58c867a139b990a7f2cc3a6377841783d09f8e0f28dbbdad2f1e2",
+    "count": 1
+  },
+  "review_note": "Complete old and new documents were scanned with the same pinned scanner and configuration. The only finding is on the unchanged published author URL line, which moves from line 41 to line 46. The current file is identical at the stated main source and the observed integration source. This review records spelling source identity; it does not validate research claims or grant runtime authority.",
+  "qualification_granted": false
+}

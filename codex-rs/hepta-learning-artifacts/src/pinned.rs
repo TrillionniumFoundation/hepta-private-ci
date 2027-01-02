@@ -66,7 +66,7 @@ impl fmt::Debug for LoadedPinnedCandidate {
 pub enum PinnedCandidateLoadError {
     /// The pinned artifact is absent or any manifest field differs.
     PinMismatch,
-    /// A current view changed scope, rolled back, or forked accepted history.
+    /// A current view changed scope or authority, rolled back, or forked accepted history.
     FrontierMismatch,
     /// Current lineage is quarantined or revoked.
     Ineligible,
@@ -200,11 +200,15 @@ impl fmt::Debug for VerifiedCurrentRegistryViewV1 {
 /// registry views. This is not selection authority. A trusted artifact CURRENT
 /// service must issue a verified view before *each* use.
 ///
+/// The first accepted CURRENT view pins the authority trust configuration.
+/// Changing that configuration requires explicit admission of a new consumer.
+///
 /// Any refresh failure permanently closes this consumer, including I/O errors.
 /// The host must explicitly reload; an old backup cannot revive the cache.
 #[derive(Debug)]
 pub struct RevalidatingCandidate {
     candidate: LoadedPinnedCandidate,
+    trust_digest: Option<Digest32>,
     unavailable: bool,
 }
 
@@ -213,6 +217,7 @@ impl RevalidatingCandidate {
     pub const fn new(candidate: LoadedPinnedCandidate) -> Self {
         Self {
             candidate,
+            trust_digest: None,
             unavailable: false,
         }
     }
@@ -232,6 +237,17 @@ impl RevalidatingCandidate {
         current: VerifiedCurrentRegistryViewV1,
         consume: impl FnOnce(&[u8]) -> T,
     ) -> Result<T, PinnedCandidateLoadError> {
+        if self.unavailable {
+            return Err(PinnedCandidateLoadError::Unavailable);
+        }
+        if self
+            .trust_digest
+            .is_some_and(|trust_digest| trust_digest != current.trust_digest)
+        {
+            self.unavailable = true;
+            return Err(PinnedCandidateLoadError::FrontierMismatch);
+        }
+        self.trust_digest = Some(current.trust_digest);
         self.with_verified_registry(current.receipt, current.registry, consume)
     }
 
