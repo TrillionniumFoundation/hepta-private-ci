@@ -1,0 +1,47 @@
+{
+  "schema": "pft.held152-recursive-rpc-summary-snapshot-fix.v1",
+  "status": "SOURCE_ONLY_NOT_EXECUTED",
+  "reason": "A mutable recursive prefix was aliased by the summary request. Original wire and durable done captured the correct prefix, while the later summary contained appended outputs.",
+  "original": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "commit": "f4a17f21f3e15e78a4615f1b7f215337ad687aee",
+    "source_blob": "41b0219499c1367fc6397f9923587021e1395f00",
+    "bytes": 20446,
+    "sha256": "db3f353dc8d6163544eadcfe52aaecb1fa099ac0d32fc481a8f1d3aa2ba5d4ff"
+  },
+  "candidate": {
+    "path": "run_held_fixture152.py",
+    "bytes": 20452,
+    "sha256": "e89a75ffbf41800967bfecee5b0835aa92d441f1cc95467b9c5d26f4cf212be6"
+  },
+  "literal": {
+    "old": "\"generation\":\"2\", \"role\":role, \"input_ids\":ids,",
+    "replacement": "\"generation\":\"2\", \"role\":role, \"input_ids\":list(ids),",
+    "occurrences": 1
+  },
+  "scope": {
+    "model_or_native_execution": 0,
+    "controls_executed": 0,
+    "existing_scientific_source_modified": false,
+    "original_results_modified": false,
+    "thresholds_modified": false,
+    "additional_forward_calls": 0,
+    "request_semantics_at_submission_unchanged": true,
+    "summary_request_prefix_snapshot_independent": true
+  },
+  "known_affected_original_rpc_ordinals": [
+    142,
+    143,
+    144,
+    145,
+    146,
+    147,
+    148,
+    149,
+    150,
+    151,
+    152,
+    153
+  ],
+  "acceptance": "Root review before any new production use. This source-only fix is not needed to regenerate or replace the current authoritative request stream or outputs."
+}

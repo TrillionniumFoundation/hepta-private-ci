@@ -1,0 +1,172 @@
+{
+  "actual_status_from_original": "completed_passed",
+  "checks_by_scope": {
+    "archive": 4,
+    "archive_member": 2534,
+    "budget": 153,
+    "bytes": 3,
+    "cost": 1,
+    "counts": 2,
+    "forward": 1827,
+    "historical": 1,
+    "input_asset": 7,
+    "known_metadata_defect": 13,
+    "load": 9,
+    "native": 707,
+    "phase": 21,
+    "protection": 193,
+    "raw": 6,
+    "raw_chunk": 362,
+    "raw_file": 362,
+    "raw_ref": 1738,
+    "recursive": 32,
+    "rpc": 613,
+    "scope": 9,
+    "seal": 8,
+    "seal_probe_custody": 152,
+    "source": 8,
+    "state": 609,
+    "state_field": 34656,
+    "teacher": 13,
+    "terminal": 6,
+    "wire": 187
+  },
+  "checks_passed": 44236,
+  "checks_total": 44236,
+  "current_run_attempt": 1,
+  "old_run_53226904043_unchanged": true,
+  "original_summary_defect_count": 12,
+  "review_result": {
+    "bytes": 6160645,
+    "sha256": "0ba97ecd4d3b5a83145b653e130caaa1b983831732239d5f96e51fb91f423dc1"
+  },
+  "reviewer_process": {
+    "cpu_ns_to_encoding": 3072679668,
+    "peak_rss_kib": 79900,
+    "wall_ns_to_encoding": 3618993506
+  },
+  "schema": "pft.held152-r3.saved-byte-summary.v1",
+  "status": "saved_record_verified_with_summary_alias_defect",
+  "summary": {
+    "actions_owner_prefix": {
+      "excludes_imports_final_write_and_setup_python_action": true,
+      "peak_rss_kib": 78588,
+      "system_seconds": 6.83467,
+      "user_seconds": 8.827364,
+      "wall_seconds": 116.834649044
+    },
+    "actual_status": "completed_passed",
+    "audit_scope": "Full file/hash/CRC custody, JSON/schema/identity and raw-byte equalities only. No numeric F32 decoding, margin recomputation, model forward, ELF helper, new route, training or weight construction.",
+    "commit": "f4a17f21f3e15e78a4615f1b7f215337ad687aee",
+    "compared_logit_bytes_per_pair": 201216,
+    "cost_nesting": "The helper is included in worker wait4, which is included in held_model phase wait4. Do not add these nested values to the seven direct-phase total.",
+    "counts": {
+      "field_validated": 88,
+      "helper_spawn_attempts": 1,
+      "model_attempted": 152,
+      "model_returned": 152,
+      "model_validated": 152,
+      "native_replies_validated": 88,
+      "parent_counterfactual_validated": 64,
+      "positions_attempted": 2032,
+      "positions_validated": 2032
+    },
+    "cpu_scope_correction": "Actions RUSAGE_SELF is cumulative and includes imports. Its main wall prefix begins after imports. The old excludes_imports label is not a valid qualification of cumulative self CPU.",
+    "generation_authority": "Local durable Runtime Dispatcher done only; external authority and cross-host lease remain false.",
+    "helper_ctypes_ns_sum": "3720666",
+    "helper_frames_per_direction": 90,
+    "helper_wait4_cpu_seconds_decimal": "0.36953099999999997",
+    "helper_wait4_peak_rss_kib": 669836,
+    "historical_equal_counts": {
+      "hidden_hash_equal": 12,
+      "logits_hash_equal": 12,
+      "parent_hidden_hash_equal": 64,
+      "parent_logits_hash_equal": 64
+    },
+    "native_reply_records": 88,
+    "numeric_claim_limit": "Margins, finite values and argmax are original saved producer observations; this audit checks their exact integer records, thresholds and cross-record binding, not a fresh numerical evaluation.",
+    "original_job": 164840596169,
+    "original_run": 53230001514,
+    "owner_prefix_cpu_seconds": 2.783300022,
+    "owner_prefix_wall_seconds": 91.08033735900005,
+    "phases": [
+      {
+        "name": "A",
+        "peak_rss_kib": 32256,
+        "wait4_cpu_seconds_decimal": "0.938088",
+        "wall_through_cleanup_seconds": 5.589725245999944
+      },
+      {
+        "name": "B",
+        "peak_rss_kib": 46440,
+        "wait4_cpu_seconds_decimal": "5.3925769999999995",
+        "wall_through_cleanup_seconds": 7.785503611999957
+      },
+      {
+        "name": "venv",
+        "peak_rss_kib": 19080,
+        "wait4_cpu_seconds_decimal": "0.048382999999999995",
+        "wall_through_cleanup_seconds": 0.14103287399996134
+      },
+      {
+        "name": "install",
+        "peak_rss_kib": 75384,
+        "wait4_cpu_seconds_decimal": "7.082075",
+        "wall_through_cleanup_seconds": 8.035807631000011
+      },
+      {
+        "name": "pip_check",
+        "peak_rss_kib": 37176,
+        "wait4_cpu_seconds_decimal": "0.804261",
+        "wall_through_cleanup_seconds": 0.9739837690000286
+      },
+      {
+        "name": "installed",
+        "peak_rss_kib": 32696,
+        "wait4_cpu_seconds_decimal": "1.653237",
+        "wall_through_cleanup_seconds": 1.9530297539999992
+      },
+      {
+        "name": "held_model",
+        "peak_rss_kib": 677356,
+        "wait4_cpu_seconds_decimal": "72.274754",
+        "wall_through_cleanup_seconds": 91.23546114699991
+      }
+    ],
+    "protection_complete_byte_equal_pairs": 64,
+    "reported_teacher_margins_units_2pow_minus149": [
+      "724893317780667580562123024973672867818373120",
+      "724893998345401422439049951722887731354796032",
+      "724952526912511823854765652155365995487166464",
+      "724876984227055375515876782992516142944223232",
+      "724896720604336789946757658719747185500487680",
+      "724959332559850242624034919647514630851395584",
+      "724904887381142892469880779710325547937562624",
+      "724913054157948994993003900700903910374637568",
+      "724956610300914875116327212650655176705703936",
+      "724889914956998371177488391227598550136258560",
+      "724899442863272157454465365716606639646179328",
+      "724957971430382558870181066149084903778549760"
+    ],
+    "rpc_records": 155,
+    "scientific_files": 2534,
+    "scientific_gates": {
+      "all_returns_restore76": true,
+      "final_durable_seal": true,
+      "four_live_recursive_eos": true,
+      "positive_full_workload": true,
+      "protection64_argmax": true,
+      "protection64_complete_parent_bytes": true,
+      "protection64_difference_le_1_over5000": true,
+      "protection64_parent_route": true,
+      "teacher12_margin_ge1": true
+    },
+    "scientific_raw_bytes": 42164241,
+    "seven_phase_wait4_cpu_seconds_decimal": "88.193374999999999495",
+    "state_field_comparisons": 34656,
+    "state_observations_in_probes": 456,
+    "whole_worker_wait4_cpu_seconds_decimal": "69.423670",
+    "whole_worker_wait4_peak_rss_kib": 677356
+  },
+  "unexpected_failures": []
+}

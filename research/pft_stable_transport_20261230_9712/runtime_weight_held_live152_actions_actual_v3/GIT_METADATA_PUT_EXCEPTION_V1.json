@@ -1,0 +1,44 @@
+{
+  "schema": "pft.held152-r3.git-metadata-put-exception.v1",
+  "original_logical_path": "metadata/RUN_TERMINAL_TOOL.json",
+  "original_bytes": 31100,
+  "original_sha256": "eb175fcbbd4cbffb9dae69c02bbf7afa9628994f7272bb9a75a702233e252ec4",
+  "expected_canonical_git_blob": "575677197f0b5fbf6221ec9192740d47294e37e5",
+  "first_put_original_response": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action failed"
+      }
+    ],
+    "structuredContent": {
+      "error": "Action failed",
+      "error_code": "UNKNOWN"
+    },
+    "isError": true
+  },
+  "one_read_only_reconciliation_original_response": {
+    "content": [
+      {
+        "type": "text",
+        "text": "GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/git/blobs#get-a-blob\",\"status\":\"404\"}"
+      }
+    ],
+    "structuredContent": {
+      "error": "GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/git/blobs#get-a-blob\",\"status\":\"404\"}",
+      "error_code": "NOT_FOUND",
+      "error_data": {
+        "message": "Not Found",
+        "documentation_url": "https://docs.github.com/rest/git/blobs#get-a-blob",
+        "status": "404"
+      }
+    },
+    "isError": true
+  },
+  "canonical_blob_write_retried": false,
+  "canonical_blob_full_get_confirmed": false,
+  "full_original_retained_in_library": true,
+  "alternative_lossless_envelope": "git_recovery/RUN_TERMINAL_TOOL.original.json.base64.txt",
+  "decode": "Strict standard base64 of file after stripping its one final newline. Then require original bytes and SHA256. No bytes of original JSON are changed.",
+  "scientific_or_actions_reexecution": false
+}

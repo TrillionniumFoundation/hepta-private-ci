@@ -1,0 +1,9 @@
+--- frozen_v2/run_held_fixture152.py
++++ source_only_r1/run_held_fixture152.py
+@@ -175,5 +175,5 @@
+              "FIXED_MODEL_BUDGET")
+         value, rpc_row = rpc("probe", {"timeout_ms":120000, "inputs":{
+-            "generation":"2", "role":role, "input_ids":ids,
++            "generation":"2", "role":role, "input_ids":list(ids),
+             "tokenizer_sha256":a["assets_pins"]["tokenizer.json"]["sha256"]}})
+         counts["model_returned"] += 1
