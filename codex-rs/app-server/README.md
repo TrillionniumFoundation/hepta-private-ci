@@ -1992,6 +1992,8 @@ Use `skills/extraRoots/set` to replace additional standalone skill roots for the
 { "id": 26, "result": {} }
 ```
 
+`skills/config/write` targets the selected user configuration file, including an active profile-v2 file. When no separate user file is selected, it targets `$CODEX_HOME/config.toml`.
+
 To enable or disable a skill by absolute path:
 
 ```json

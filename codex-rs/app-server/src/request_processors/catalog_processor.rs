@@ -661,7 +661,7 @@ impl CatalogRequestProcessor {
             }
         };
         let edits = vec![edit];
-        ConfigEditsBuilder::new(&self.config.codex_home)
+        ConfigEditsBuilder::for_config(self.config.as_ref())
             .with_edits(edits)
             .apply()
             .await

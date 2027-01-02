@@ -89,6 +89,9 @@ mod selected_environment;
 mod server_diagnostics;
 #[cfg(not(target_os = "windows"))]
 mod session_end;
+#[cfg(debug_assertions)]
+#[path = "skills_config_profile_tests.rs"]
+mod skills_config_profile;
 mod skills_list;
 mod sleep;
 mod thread_archive;
