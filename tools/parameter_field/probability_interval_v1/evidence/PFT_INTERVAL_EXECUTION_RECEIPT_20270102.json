@@ -1,0 +1,306 @@
+{
+  "schema": "pft.interval.execution-provenance.v1",
+  "execution_backend": "HeptaRuntime operator host rog CPU",
+  "actual_cloud_execution": false,
+  "source_wrapper_sha256": "9a6c41789a3586c57bf6b27da4bfa7a2c943f5d0cb1de44dd5915ca7d0eb930f",
+  "frozen_source_commit": "fac37981d0b2b8cdcd62683fc758b10f6161a954",
+  "frozen_wrapper_commit": "17db486830ac613141e1ad1bfdd431fd3972403e",
+  "cloud_plan_request_id": "pft-interval-colab-20270102-05110-v1",
+  "cloud_plan_outcome": "NO_READY_ACCOUNT / EXISTING_RUNTIME_REQUIRES_EXPLICIT_BINDING",
+  "cloud_original_request_inspection": "REQUEST_NOT_FOUND before fallback execution",
+  "fallback_job_id": "1a2d53e9ebd-2493-60d",
+  "fallback_idempotency_key": "pft-interval-rog-fallback-20270102-05110-v1",
+  "predispatch_rejection": {
+    "executable": "python3",
+    "reason": "absolute executable path required",
+    "process_admitted": false
+  },
+  "actual_executable": "/usr/bin/python3",
+  "first_functional_execution": true,
+  "provider_account_rotated": false,
+  "original_colab_named_wrapper_retained_without_relabeling": true,
+  "original_results": [
+    {
+      "name": "PFT_INTERVAL_COLAB_RESULT_V1.json",
+      "bytes": 11236,
+      "sha256": "7e1c4783db7364b34e67ba32b78d252b3bff12407c209c0b123d9dd7afd34eb8"
+    },
+    {
+      "name": "INTERVAL_ACCEPTANCE_CHECKS.json",
+      "bytes": 9609,
+      "sha256": "89f15775256a848b729fc4b5caf3021cb061036a0c964f1bd769c7c5ed76542d"
+    }
+  ],
+  "actual_functional_result": {
+    "cpu_seconds_including_profile_and_import": 0.014894847999999999,
+    "errors": 0,
+    "failures": 0,
+    "fit_calls": 0,
+    "observations": {
+      "exact_counts": {
+        "all_input_normalized_probability_floor": {
+          "denominator": "2",
+          "numerator": "1"
+        },
+        "columns": 2,
+        "conditional_nll_gain_lower": {
+          "denominator": "170141183460469231731687303715884105728",
+          "numerator": "68986313345450186732775020948158169853"
+        },
+        "conditional_nonincrease_lower_bound_nonnegative": true,
+        "count_error_charge_upper": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "count_origin_verified": false,
+        "declared_count_error_established_by_this_function": false,
+        "declared_count_l1_error": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "directed_dyadic_precision_bits": 128,
+        "fit_calls": 0,
+        "floating_gate_or_native_execution_verified": false,
+        "log_calls": 3,
+        "max_input_bits": 512,
+        "max_pairs": 256,
+        "normalized_count_total": {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        "normalizer_charge_lower": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "normalizer_charge_upper": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "qr_calls": 0,
+        "rows": 1,
+        "schema": "pft.probability.bounded-rational-acceptance.v1",
+        "scope": "ideal common nonnegative normalized gates and the declared true-count L1 bound",
+        "series_terms": 32,
+        "series_terms_evaluated": 96,
+        "surrogate_gain_lower": {
+          "denominator": "170141183460469231731687303715884105728",
+          "numerator": "68986313345450186732775020948158169853"
+        },
+        "svd_calls": 0
+      },
+      "log_intervals": [
+        {
+          "input": "1",
+          "width": "0"
+        },
+        {
+          "input": "1099511627776",
+          "width": "1429385/10633823966279326983230456482242756608"
+        },
+        {
+          "input": "1/1099511627776",
+          "width": "1429385/10633823966279326983230456482242756608"
+        },
+        {
+          "input": "3/2",
+          "width": "33/340282366920938463463374607431768211456"
+        },
+        {
+          "input": "7/5",
+          "width": "33/340282366920938463463374607431768211456"
+        }
+      ],
+      "multibasis_zero_label_column": {
+        "all_input_normalized_probability_floor": {
+          "denominator": "4",
+          "numerator": "3"
+        },
+        "columns": 3,
+        "conditional_nll_gain_lower": {
+          "denominator": "340282366920938463463374607431768211456",
+          "numerator": "20039745078143726396577970514239095377"
+        },
+        "conditional_nonincrease_lower_bound_nonnegative": true,
+        "count_error_charge_upper": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "count_origin_verified": false,
+        "declared_count_error_established_by_this_function": false,
+        "declared_count_l1_error": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "directed_dyadic_precision_bits": 128,
+        "fit_calls": 0,
+        "floating_gate_or_native_execution_verified": false,
+        "log_calls": 7,
+        "max_input_bits": 512,
+        "max_pairs": 256,
+        "normalized_count_total": {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        "normalizer_charge_lower": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "normalizer_charge_upper": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "qr_calls": 0,
+        "rows": 2,
+        "schema": "pft.probability.bounded-rational-acceptance.v1",
+        "scope": "ideal common nonnegative normalized gates and the declared true-count L1 bound",
+        "series_terms": 32,
+        "series_terms_evaluated": 224,
+        "surrogate_gain_lower": {
+          "denominator": "340282366920938463463374607431768211456",
+          "numerator": "20039745078143726396577970514239095377"
+        },
+        "svd_calls": 0
+      },
+      "nonunit_rows": {
+        "all_input_normalized_probability_floor": {
+          "denominator": "25",
+          "numerator": "12"
+        },
+        "columns": 2,
+        "conditional_nll_gain_lower": {
+          "denominator": "21267647932558653966460912964485513216",
+          "numerator": "6920969041811789667671042375170104047"
+        },
+        "conditional_nonincrease_lower_bound_nonnegative": true,
+        "count_error_charge_upper": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "count_origin_verified": false,
+        "declared_count_error_established_by_this_function": false,
+        "declared_count_l1_error": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "directed_dyadic_precision_bits": 128,
+        "fit_calls": 0,
+        "floating_gate_or_native_execution_verified": false,
+        "log_calls": 5,
+        "max_input_bits": 512,
+        "max_pairs": 256,
+        "normalized_count_total": {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        "normalizer_charge_lower": {
+          "denominator": "340282366920938463463374607431768211456",
+          "numerator": "27237122021911738782813363893594674921"
+        },
+        "normalizer_charge_upper": {
+          "denominator": "170141183460469231731687303715884105728",
+          "numerator": "13618561010955869391406681946797337477"
+        },
+        "qr_calls": 0,
+        "rows": 2,
+        "schema": "pft.probability.bounded-rational-acceptance.v1",
+        "scope": "ideal common nonnegative normalized gates and the declared true-count L1 bound",
+        "series_terms": 32,
+        "series_terms_evaluated": 160,
+        "surrogate_gain_lower": {
+          "denominator": "170141183460469231731687303715884105728",
+          "numerator": "68986313345450186732775020948158169853"
+        },
+        "svd_calls": 0
+      },
+      "opposite_label_counts_with_l1_two": {
+        "all_input_normalized_probability_floor": {
+          "denominator": "2",
+          "numerator": "1"
+        },
+        "columns": 2,
+        "conditional_nll_gain_lower": {
+          "denominator": "170141183460469231731687303715884105728",
+          "numerator": "-166879449880063107405169121815996318801"
+        },
+        "conditional_nonincrease_lower_bound_nonnegative": false,
+        "count_error_charge_upper": {
+          "denominator": "85070591730234615865843651857942052864",
+          "numerator": "117932881612756647068972071382077244327"
+        },
+        "count_origin_verified": false,
+        "declared_count_error_established_by_this_function": false,
+        "declared_count_l1_error": {
+          "denominator": "1",
+          "numerator": "2"
+        },
+        "directed_dyadic_precision_bits": 128,
+        "fit_calls": 0,
+        "floating_gate_or_native_execution_verified": false,
+        "log_calls": 3,
+        "max_input_bits": 512,
+        "max_pairs": 256,
+        "normalized_count_total": {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        "normalizer_charge_lower": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "normalizer_charge_upper": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "qr_calls": 0,
+        "rows": 1,
+        "schema": "pft.probability.bounded-rational-acceptance.v1",
+        "scope": "ideal common nonnegative normalized gates and the declared true-count L1 bound",
+        "series_terms": 32,
+        "series_terms_evaluated": 96,
+        "surrogate_gain_lower": {
+          "denominator": "170141183460469231731687303715884105728",
+          "numerator": "68986313345450186732775020948158169853"
+        },
+        "svd_calls": 0
+      }
+    },
+    "peak_rss_bytes": 23306240,
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+    "profiled_actual_function_calls": {
+      "<genexpr>": 147,
+      "<module>": 1,
+      "_bounded_sum": 17,
+      "_ceil_units": 829,
+      "_floor_units": 814,
+      "_fraction": 88,
+      "_log_units": 24,
+      "_matrix": 31,
+      "_positive_series_units": 25,
+      "_rational_record": 32,
+      "check_update": 13,
+      "log_interval": 6
+    },
+    "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+    "quality_dataset_reads": 0,
+    "raw_unittest_output": "test_01_log_intervals (test_probability_interval_acceptance.IntervalAcceptanceTests.test_01_log_intervals) ... ok\ntest_02_true_count_improvement (test_probability_interval_acceptance.IntervalAcceptanceTests.test_02_true_count_improvement) ... ok\ntest_03_untrusted_count_error (test_probability_interval_acceptance.IntervalAcceptanceTests.test_03_untrusted_count_error) ... ok\ntest_04_stored_rows_and_global_normalization (test_probability_interval_acceptance.IntervalAcceptanceTests.test_04_stored_rows_and_global_normalization) ... ok\ntest_05_multibasis_and_rejections (test_probability_interval_acceptance.IntervalAcceptanceTests.test_05_multibasis_and_rejections) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.008s\n\nOK\n",
+    "schema": "pft.interval.functional-checks.v1",
+    "scope": "synthetic functional verification; no generalization or native floating claim",
+    "source_commit": "ed73484ab4e69cf79a1397a5acebd7ce9570600c",
+    "source_sha256": {
+      "INTERVAL_ACCEPTANCE_SPEC_V1.md": "3e1de37d2f2157f159e96fd17d441c6cf935777cdf76fc0266a6ef8fc2526077",
+      "probability_interval_acceptance.py": "15ad7b27cfd70838770e2fe47c38624948d0c035b7ca2eb452f4b5903c3e33ba",
+      "test_probability_interval_acceptance.py": "39a7e235468221d888195203d12c0b8ab7e17b6a7f17a91d25833c3fe6deb3c2"
+    },
+    "status": "passed",
+    "tests_run": 5,
+    "traceback": null,
+    "update_calls": {
+      "attempted": 13,
+      "rejected": 9,
+      "returned": 4
+    },
+    "wall_seconds_including_profile_and_import": 0.024952203006250784
+  },
+  "route_note": "The wrapper and artifact retain their frozen colab names; the observed execution was on the ROG operator host, not Google Colab.",
+  "no_data_or_model_quality_evaluation": true
+}
