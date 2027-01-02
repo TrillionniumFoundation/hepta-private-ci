@@ -76,6 +76,17 @@ pub enum SharedTerminalRuntimeRequestV1 {
         run_id: StableId,
         host_attempt_id: String,
     },
+    /// Opt-in typed operation capture; history and unknown ACKs are refused.
+    PrepareNativeTypedRetrievalTerminal {
+        policy_id: Sha256Digest,
+        observation: Box<super::NativeTerminalObservationV1>,
+        decision: Box<super::NativeTerminalDecisionV1>,
+        input: Box<super::NativeTypedRetrievalInputV3>,
+    },
+    CommitNativeTypedRetrievalTerminal {
+        prepared: Box<super::PreparedNativeTypedRetrievalCaptureV3>,
+        signed: Box<super::SignedNativeTerminalOutcomeV1>,
+    },
     PrepareNativeRetrievalTerminal {
         policy_id: Sha256Digest,
         observation: Box<super::NativeTerminalObservationV1>,
@@ -250,6 +261,7 @@ pub enum SharedTerminalRuntimeRequestV1 {
 pub enum SharedTerminalRuntimeReplyV1 {
     CanonicalProviderOutputPrepared(Box<super::PreparedCanonicalProviderOutputCaptureV1>),
     CanonicalProviderOutputRecovery(Box<super::CanonicalProviderOutputRecoveryV1>),
+    NativeTypedRetrievalTerminalPrepared(Box<super::PreparedNativeTypedRetrievalCaptureV3>),
     NativeRetrievalTerminalPrepared(Box<super::PreparedNativeRetrievalTerminalCaptureV2>),
     AuthoredStoppingPublication(Box<super::HcsnAuthoredStoppingReceiptV1>),
     HistoricalAuthoredStoppingPublication(Option<Box<super::HcsnAuthoredStoppingReceiptV1>>),
@@ -420,6 +432,11 @@ impl SharedTerminalRuntimeHandleV1 {
             decision,
             ..
         }
+        | SharedTerminalRuntimeRequestV1::PrepareNativeTypedRetrievalTerminal {
+            observation,
+            decision,
+            ..
+        }
         | SharedTerminalRuntimeRequestV1::PrepareNativeRetrievalTerminal {
             observation,
             decision,
@@ -432,6 +449,14 @@ impl SharedTerminalRuntimeHandleV1 {
                     "native Decision candidate bounds",
                 ));
             }
+        }
+        if let SharedTerminalRuntimeRequestV1::PrepareNativeTypedRetrievalTerminal {
+            observation,
+            input,
+            ..
+        } = &request
+        {
+            input.validate(observation)?;
         }
         if let SharedTerminalRuntimeRequestV1::PrepareNativeRetrievalTerminal {
             observation,

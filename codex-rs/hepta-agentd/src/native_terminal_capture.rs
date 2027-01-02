@@ -8,6 +8,7 @@ use std::sync::Arc;
 
 use codex_hepta_contracts::Sha256Digest;
 use codex_hepta_learning_ledger::AppendReceipt;
+use codex_hepta_learning_ledger::AuthenticatedOutcomeV1;
 use codex_hepta_learning_ledger::HistoricalAppendStateV1;
 use codex_hepta_learning_ledger::LearningEvidenceRoleV1;
 use codex_hepta_learning_ledger::LedgerWriter;
@@ -84,6 +85,27 @@ impl SharedTerminalRuntimeOwnerV1 {
         state: &AgentdState,
         cancellation: &CancellationToken,
     ) -> Result<AppendReceipt, Error> {
+        self.commit_native_terminal_relation(
+            prepared,
+            signed,
+            state,
+            cancellation,
+            native_terminal_outcome_relation_payload_v1,
+        )
+        .await
+    }
+
+    async fn commit_native_terminal_relation(
+        &self,
+        prepared: PreparedNativeTerminalCaptureV1,
+        signed: SignedNativeTerminalOutcomeV1,
+        state: &AgentdState,
+        cancellation: &CancellationToken,
+        relation_payload: impl FnOnce(
+            &NativeTerminalCaptureBindingV1,
+            &AuthenticatedOutcomeV1,
+        ) -> Result<Vec<u8>, Error>,
+    ) -> Result<AppendReceipt, Error> {
         if !Arc::ptr_eq(&prepared.owner, &self.identity) {
             return Err(Error::Binding("native capture runtime owner"));
         }
@@ -116,8 +138,7 @@ impl SharedTerminalRuntimeOwnerV1 {
                     if current != prepared.binding {
                         return Err(Error::Binding("native capture source/run changed"));
                     }
-                    let payload =
-                        native_terminal_outcome_relation_payload_v1(&current, &signed.outcome)?;
+                    let payload = relation_payload(&current, &signed.outcome)?;
                     // Both signatures are checked using the same live owner's trust.
                     // Sample after Memory I/O, writer acquisition and witness reads.
                     let now = SharedTerminalClockV1::NativeMilliseconds.now()?;
