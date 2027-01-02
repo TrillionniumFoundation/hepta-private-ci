@@ -1204,6 +1204,170 @@ class FixedSourceCapsuleReviewTests(unittest.TestCase):
                 gate.combine_current_reviews(self.prior, (files, *self.review[1:]))
 
 
+class FirstFullScanReviewTests(unittest.TestCase):
+    def data(self):
+        return Path(__file__).with_name("codespell_first_full_scan_review.json").read_bytes()
+
+    def changed(self, value):
+        data = json.dumps(value).encode()
+        return gate.load_first_full_scan_review(data, hashlib.sha256(data).hexdigest())
+
+    def prior(self):
+        root = Path(__file__).resolve().parents[1]
+        def read(path, loader, digest):
+            return loader((root / path).read_bytes(), digest)
+        current = read(gate.CURRENT_REVIEW_PATH, gate.load_current_review, gate.CURRENT_REVIEW_DIGEST)
+        for path, loader, digest in (
+            (gate.CURRENT_SUPPLEMENT_PATH, gate.load_current_supplement, gate.CURRENT_SUPPLEMENT_DIGEST),
+            (gate.CURRENT_INTEGRATION_PATH, gate.load_integration_review, gate.CURRENT_INTEGRATION_DIGEST),
+        ):
+            current = gate.combine_current_reviews(current, read(path, loader, digest))
+        current = gate.combine_main_sync_review(current, read(
+            gate.CURRENT_MAIN_SYNC_PATH, gate.load_main_sync_review, gate.CURRENT_MAIN_SYNC_DIGEST
+        ))
+        for path, loader, digest in (
+            (gate.CURRENT_MAIN_CONTINUATION_PATH, gate.load_main_continuation_review, gate.CURRENT_MAIN_CONTINUATION_DIGEST),
+            (gate.CURRENT_SOURCE_CAPSULE_PATH, gate.load_source_capsule_review, gate.CURRENT_SOURCE_CAPSULE_DIGEST),
+        ):
+            current = gate.combine_current_reviews(current, read(path, loader, digest))
+        return current
+
+    def test_new_review_preserves_complete_prior_counters(self):
+        extra = gate.load_first_full_scan_review(self.data(), gate.FIRST_FULL_SCAN_DIGEST)
+        files, expected, warnings = extra
+        self.assertEqual(len(files), 21)
+        self.assertEqual(len(expected), 124)
+        self.assertEqual(sum(expected.values()), 137)
+        self.assertEqual(warnings, Counter())
+        authority = gate.FROZEN_TECHNICAL_SOURCE
+        self.assertEqual(files[authority["freeze_path"]], authority["freeze_blob"])
+        prior = self.prior()
+        before = prior[1].copy()
+        self.assertEqual(sum(before.values()), 875)
+        combined = gate.combine_current_reviews(prior, extra)
+        self.assertEqual(prior[1], before)
+        self.assertEqual(combined[1] - before, expected)
+        self.assertEqual(before - combined[1], Counter())
+        self.assertEqual(sum(combined[1].values()), 1012)
+        self.assertEqual(combined[2], prior[2])
+        self.assertEqual(sum(combined[2].values()), 16)
+        root = Path(__file__).resolve().parents[1]
+        _, historical, _ = gate.load_ledger(
+            (root / "scripts/codespell_evidence_ledger.json").read_bytes(), gate.LEDGER_DIGEST
+        )
+        _, _, frozen = gate.load_frozen_addendum(
+            (root / gate.ADDENDUM_PATH).read_bytes(), gate.ADDENDUM_DIGEST
+        )
+        self.assertEqual(sum(historical.values()), 220)
+        self.assertEqual(sum(frozen.values()), 4)
+
+    def test_review_seal_rejects_any_changed_blob_or_multiplicity(self):
+        for path, value in (
+            (("entries", 0, "blob"), "0" * 40),
+            (("entries", 0, "diagnostics", 0, "count"), 2),
+        ):
+            review = json.loads(self.data())
+            target = review
+            for key in path[:-1]:
+                target = target[key]
+            target[path[-1]] = value
+            with self.subTest(path=path), self.assertRaisesRegex(ValueError, "review changed"):
+                gate.load_first_full_scan_review(json.dumps(review).encode(), gate.FIRST_FULL_SCAN_DIGEST)
+
+    def test_review_rejects_wrong_scan_scope_and_authority_even_if_resealed(self):
+        for path, value in (
+            (("schema",), True),
+            (("source_commit",), "0" * 40),
+            (("prior_source_capsule_sha256",), "0" * 64),
+            (("prior_current_diagnostics",), 874),
+            (("scan_identity", "job_id"), 1),
+            (("scan_identity", "attempt"), True),
+            (("technical_original", "freeze_blob"), "0" * 40),
+            (("technical_original", "freeze_path"), "../outside"),
+            (("entries", 0, "review_note"), ""),
+            (("entries", 0, "diagnostics", 0, "line"), 0),
+            (("entries", 0, "diagnostics", 0, "count"), True),
+            (("entries", 0, "diagnostics", 0, "count"), 2),
+        ):
+            review = json.loads(self.data())
+            target = review
+            for key in path[:-1]:
+                target = target[key]
+            target[path[-1]] = value
+            with self.subTest(path=path), self.assertRaises(ValueError):
+                self.changed(review)
+        for change in ("duplicate", "configuration", "warning"):
+            review = json.loads(self.data())
+            if change == "duplicate":
+                review["entries"].append(review["entries"][0])
+            elif change == "configuration":
+                del review["configuration"][".codespellrc"]
+            else:
+                review["existing_encoding_warnings"] = [{
+                    "path": "unexpected.bin", "blob": "0" * 40,
+                    "from_encoding": "utf-8", "to_encoding": "iso-8859-1", "count": 1,
+                }]
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                self.changed(review)
+
+    def test_frozen_technical_wording_is_one_exact_occurrence(self):
+        for change in ("path", "blob", "line", "digest", "count", "second"):
+            review = json.loads(self.data())
+            entry = next(item for item in review["entries"]
+                         if item["review_basis"] == "preserved frozen technical wording")
+            if change == "path":
+                entry["path"] = "other.py"
+            elif change == "blob":
+                entry["blob"] = "0" * 40
+            elif change == "line":
+                entry["diagnostics"][0]["line"] += 1
+            elif change == "digest":
+                entry["diagnostics"][0]["diagnostic_sha256"] = "0" * 64
+            elif change == "count":
+                entry["diagnostics"][0]["count"] = 2
+            else:
+                review["entries"][0]["review_basis"] = "preserved frozen technical wording"
+            with self.subTest(change=change), self.assertRaisesRegex(ValueError, "exact scope"):
+                self.changed(review)
+
+    def test_frozen_member_and_manifest_reject_byte_and_binding_changes(self):
+        original_root = Path(__file__).resolve().parents[1]
+        authority = gate.FROZEN_TECHNICAL_SOURCE
+        paths = (authority["path"], authority["freeze_path"])
+        originals = {path: (original_root / path).read_bytes() for path in paths}
+        bindings = {authority["path"]: authority["blob"], authority["freeze_path"]: authority["freeze_blob"]}
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp).resolve()
+            for path, data in originals.items():
+                target = root / path
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(data)
+            subprocess.run(["git", "init", "-q"], cwd=root, check=True)
+            subprocess.run(["git", "add", "."], cwd=root, check=True)
+            gate.verify_files(root, bindings)
+            gate.verify_frozen_technical_source(root)
+            for path, data in originals.items():
+                with self.subTest(path=path):
+                    (root / path).write_bytes(data + b"\n")
+                    with self.assertRaises(ValueError):
+                        gate.verify_files(root, bindings)
+                    subprocess.run(["git", "add", "--", path], cwd=root, check=True)
+                    with self.assertRaises(ValueError):
+                        gate.verify_files(root, bindings)
+                    (root / path).write_bytes(data)
+                    subprocess.run(["git", "add", "--", path], cwd=root, check=True)
+                    gate.verify_files(root, bindings)
+            (root / authority["path"]).write_bytes(originals[authority["path"]] + b"\n")
+            with self.assertRaisesRegex(ValueError, "frozen member"):
+                gate.verify_frozen_technical_source(root)
+            (root / authority["path"]).write_bytes(originals[authority["path"]])
+            manifest = json.loads(originals[authority["freeze_path"]])
+            manifest["files"][authority["freeze_member"]]["sha256"] = "0" * 64
+            (root / authority["freeze_path"]).write_text(json.dumps(manifest))
+            with self.assertRaisesRegex(ValueError, "frozen member"):
+                gate.verify_frozen_technical_source(root)
+
+
 class HistoricalReplayTests(unittest.TestCase):
     @staticmethod
     def blob(data):
