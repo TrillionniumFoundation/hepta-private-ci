@@ -115,6 +115,8 @@ def direct_utility_route(repo, workspace, consumer, owner, row):
 
 # BEGIN EXACT GAUSSIAN OWNED CONSUMER ROUTE
 GAUSSIAN_OWNED_ROUTE = "gaussian-pairwise-owned-opt-in-v1"
+# Exact reviewed source; artifact admission remains independent.
+GAUSSIAN_OWNED_BUILD_SHA256 = "0355721f475f9ad7778b1ef8362a78c9f1943a0c7ff61d15d1a233de4cbb95af"
 GAUSSIAN_CONSUMER = {
     "package": "codex-hepta-neuron",
     "path": "codex-rs/hepta-neuron",
@@ -157,15 +159,21 @@ def gaussian_owned_route(repo, workspace, consumer, owner, row):
                     bridge=True, source_feature=consumer["feature"])
     require(bridge["features"][consumer["link_feature"]] == ["hia-native"],
             "Gaussian bridge feature must enable exactly native linking")
-    build = (bridge_root / "build.rs").read_text()
-    declaration = ('#[cfg(feature = "gaussian-pairwise-frame")]\n'
-                   'mod gaussian_owned {\n'
+    build_path = bridge_root / "build.rs"
+    require(build_path.is_file() and not build_path.is_symlink(),
+            "Gaussian bridge build must be a regular file")
+    build_raw = build_path.read_bytes()
+    require(hashlib.sha256(build_raw).hexdigest() == GAUSSIAN_OWNED_BUILD_SHA256,
+            "Gaussian bridge build differs from the reviewed fixed helper closure")
+    build = build_raw.decode("utf-8")
+    declaration = ('mod gaussian_owned {\n'
                    '    include!("../../../hia/cargo_owned_build.rs");\n'
                    '}\n')
-    call = ('    #[cfg(feature = "gaussian-pairwise-frame")]\n'
-            '    gaussian_owned::link_owned_native("gaussian_pairwise_frame");\n')
+    call = ('    if cfg!(feature = "gaussian-pairwise-frame") {\n'
+            '        gaussian_owned::link_owned_native("gaussian_pairwise_frame");\n'
+            '    }\n')
     require(build.count(declaration) == build.count(call) == 1,
-            "Gaussian bridge lacks its exact cfg, owned helper include or call")
+            "Gaussian bridge lacks its exact unconditional helper and cfg-gated call")
     helper = repo / "hia/cargo_owned_build.rs"
     require(helper.is_file() and not helper.is_symlink()
             and (bridge_root / "../../../hia/cargo_owned_build.rs").resolve(strict=True)

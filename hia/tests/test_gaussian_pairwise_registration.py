@@ -397,7 +397,7 @@ class GaussianRegistrationControls(unittest.TestCase):
                 else:
                     text = build.read_text()
                     if mode == "wrong-cfg":
-                        text = text.replace('#[cfg(feature = "gaussian-pairwise-frame")]', '#[cfg(feature = "hia-native")]')
+                        text = text.replace('cfg!(feature = "gaussian-pairwise-frame")', 'cfg!(feature = "hia-native")')
                     elif mode == "wrong-include":
                         text = text.replace('include!("../../../hia/cargo_owned_build.rs");', 'include!("../../../hia/cargo_build.rs");')
                     elif mode == "wrong-call":
