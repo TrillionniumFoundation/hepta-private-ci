@@ -120,19 +120,31 @@ impl HostSkillsService {
         bundled_skills_enabled: bool,
         restriction_product: Option<Product>,
     ) -> Self {
-        let service = Self {
-            codex_home,
-            restriction_product,
-            extra_roots: RwLock::new(Vec::new()),
-            cache_by_config: RwLock::new(HashMap::new()),
-            root_scan_slots: Arc::new(Semaphore::new(MAX_CONCURRENT_ROOT_SCANS)),
-        };
+        let service = Self::new_for_async_loading(codex_home, restriction_product);
         // The cache is shared by every process using this CODEX_HOME. Disabled services filter
         // system roots when loading rather than mutating shared state.
         if bundled_skills_enabled {
             service.ensure_system_skills_installed();
         }
         service
+    }
+
+    /// Creates a service without synchronously installing bundled skills.
+    ///
+    /// Async snapshot and watcher-root requests await installation using their effective
+    /// config before scanning system roots. Synchronous callers that need eager installation
+    /// can keep using `new` or `new_with_restriction_product`.
+    pub fn new_for_async_loading(
+        codex_home: AbsolutePathBuf,
+        restriction_product: Option<Product>,
+    ) -> Self {
+        Self {
+            codex_home,
+            restriction_product,
+            extra_roots: RwLock::new(Vec::new()),
+            cache_by_config: RwLock::new(HashMap::new()),
+            root_scan_slots: Arc::new(Semaphore::new(MAX_CONCURRENT_ROOT_SCANS)),
+        }
     }
 
     /// Creates a request-local view without changing persistent plugin snapshots.
@@ -217,7 +229,7 @@ impl HostSkillsService {
     ) -> Vec<HostSkillRoot> {
         let bundled_skills_enabled = bundled_skills_enabled_from_stack(&input.config_layer_stack);
         if bundled_skills_enabled {
-            self.ensure_system_skills_installed();
+            self.ensure_system_skills_installed_async().await;
         }
         let mut roots = resolve_skill_roots(
             fs,
@@ -242,7 +254,7 @@ impl HostSkillsService {
     ) -> HostSkillsSnapshot {
         let bundled_skills_enabled = bundled_skills_enabled_from_stack(&input.config_layer_stack);
         if bundled_skills_enabled {
-            self.ensure_system_skills_installed();
+            self.ensure_system_skills_installed_async().await;
         }
         let use_config_cache = fs.is_some();
 
@@ -391,6 +403,20 @@ impl HostSkillsService {
             tracing::error!("failed to install system skills: {err}");
         }
     }
+
+    async fn ensure_system_skills_installed_async(&self) {
+        let codex_home = self.codex_home.clone();
+        match tokio::task::spawn_blocking(move || install_system_skills(&codex_home)).await {
+            Ok(Ok(())) => {}
+            Ok(Err(err)) => tracing::error!("failed to install system skills: {err}"),
+            Err(err) => {
+                if err.is_panic() {
+                    std::panic::resume_unwind(err.into_panic());
+                }
+                tracing::error!("system skills installation task was cancelled: {err}");
+            }
+        }
+    }
 }
 
 impl SkillRootLoader<PluginSkillRoot> for HostSkillsService {
@@ -489,3 +515,7 @@ mod tests;
 #[cfg(test)]
 #[path = "host_service_invalidation_tests.rs"]
 mod invalidation_tests;
+
+#[cfg(test)]
+#[path = "host_service_installation_tests.rs"]
+mod installation_tests;

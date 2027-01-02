@@ -689,9 +689,10 @@ impl ThreadManager {
         let codex_home = config.codex_home.clone();
         let restriction_product = session_source.restriction_product();
         let (thread_created_tx, _) = broadcast::channel(THREAD_CREATED_CHANNEL_CAPACITY);
-        let skills_service = Arc::new(HostSkillsService::new_with_restriction_product(
+        // Skill requests await bundled installation before scanning system roots.
+        // Constructing the manager must not wait on a cross-process filesystem lock.
+        let skills_service = Arc::new(HostSkillsService::new_for_async_loading(
             codex_home.clone(),
-            config.bundled_skills_enabled(),
             restriction_product,
         ));
         let plugins_manager = Arc::new(PluginsManager::new_with_options(

@@ -57,6 +57,7 @@ const SYSTEM_SKILLS_DIR: Dir = include_dir::include_dir!("$CARGO_MANIFEST_DIR/sr
 const SYSTEM_SKILLS_DIR_NAME: &str = ".system";
 const SKILLS_DIR_NAME: &str = "skills";
 const SYSTEM_SKILLS_MARKER_FILENAME: &str = ".codex-system-skills.marker";
+const SYSTEM_SKILLS_LOCK_FILENAME: &str = ".codex-system-skills.lock";
 const SYSTEM_SKILLS_MARKER_SALT: &str = "v1";
 
 /// Returns the on-disk cache location for embedded system skills from an absolute CODEX_HOME.
@@ -73,7 +74,8 @@ pub fn system_cache_root_dir(codex_home: &AbsolutePathBuf) -> AbsolutePathBuf {
 ///
 /// To avoid doing unnecessary work on every startup, a marker file is written
 /// with a fingerprint of the embedded directory. When the marker matches, the
-/// install is skipped.
+/// install is skipped. Installers that need to rewrite the cache serialize through
+/// a shared file lock and recheck the marker after acquiring it.
 pub fn install_system_skills(codex_home: &AbsolutePathBuf) -> Result<(), SystemSkillsError> {
     let skills_root_dir = codex_home.join(SKILLS_DIR_NAME);
     fs::create_dir_all(skills_root_dir.as_path())
@@ -83,6 +85,36 @@ pub fn install_system_skills(codex_home: &AbsolutePathBuf) -> Result<(), SystemS
 
     let marker_path = dest_system.join(SYSTEM_SKILLS_MARKER_FILENAME);
     let expected_fingerprint = embedded_system_skills_fingerprint();
+    if dest_system.as_path().is_dir()
+        && read_marker(&marker_path).is_ok_and(|marker| marker == expected_fingerprint)
+    {
+        return Ok(());
+    }
+
+    // Keep this lock outside the directory that installation replaces. Never
+    // unlink it: other installers may already hold an open handle to this file.
+    let install_lock = fs::File::options()
+        .read(true)
+        .write(true)
+        .create(true)
+        .truncate(false)
+        .open(skills_root_dir.join(SYSTEM_SKILLS_LOCK_FILENAME).as_path())
+        .map_err(|source| SystemSkillsError::io("open system skills install lock", source))?;
+    match install_lock.try_lock() {
+        Ok(()) => {}
+        Err(fs::TryLockError::WouldBlock) => {
+            #[cfg(test)]
+            system_skills_install_tests::notify_lock_contention(codex_home);
+            install_lock
+                .lock()
+                .map_err(|source| SystemSkillsError::io("lock system skills install", source))?;
+        }
+        Err(fs::TryLockError::Error(source)) => {
+            return Err(SystemSkillsError::io("lock system skills install", source));
+        }
+    }
+
+    // A previous installer may have completed after our initial marker check.
     if dest_system.as_path().is_dir()
         && read_marker(&marker_path).is_ok_and(|marker| marker == expected_fingerprint)
     {
@@ -212,3 +244,7 @@ mod tests {
         );
     }
 }
+
+#[cfg(test)]
+#[path = "system_skills_install_tests.rs"]
+mod system_skills_install_tests;
