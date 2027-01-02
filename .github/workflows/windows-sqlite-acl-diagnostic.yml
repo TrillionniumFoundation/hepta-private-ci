@@ -10,8 +10,8 @@ jobs:
   diagnostic:
     if: >-
       github.repository == 'TrillionniumFoundation/hepta-private-ci' &&
-      github.event.pull_request.number == 8950 &&
-      github.event.before == 'ae3c33d6757e115062c6fdccddef3f37efc34c3b' &&
+      github.event.pull_request.number == 8951 &&
+      github.event.before == '703718b8808df99c9e36f888d806ea12d1e6aa20' &&
       github.event.pull_request.head.repo.full_name == github.repository &&
       github.run_attempt == 1
     runs-on: windows-latest
@@ -30,8 +30,8 @@ jobs:
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
-          $diagnosticOutput = Join-Path $env:RUNNER_TEMP 'sqlite-acl-pr8950-attempt1'
-          $eventReceipt = Join-Path $env:RUNNER_TEMP 'sqlite-acl-pr8950-event.json'
+          $diagnosticOutput = Join-Path $env:RUNNER_TEMP 'sqlite-acl-pr8951-attempt1'
+          $eventReceipt = Join-Path $env:RUNNER_TEMP 'sqlite-acl-pr8951-event.json'
           "DIAGNOSTIC_OUTPUT=$diagnosticOutput" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
           "EVENT_RECEIPT=$eventReceipt" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
           $event = Get-Content -LiteralPath $env:GITHUB_EVENT_PATH -Raw | ConvertFrom-Json
