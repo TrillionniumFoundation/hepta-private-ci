@@ -1,0 +1,58 @@
+{
+  "schema": "hepta.hia.current_bindings.independent_source_review.v1",
+  "reviewer": "hepta_resume",
+  "ref": "142afe5d3e953cdae01d5d0717ed2838a6ac5a1e",
+  "source_review_only": true,
+  "refresh_commands_run_by_reviewer": 0,
+  "native_commands_run_by_reviewer": 0,
+  "result": "NO_SOURCE_BLOCKER_FOUND_FOR_EXISTING_REFRESH_WORKFLOW",
+  "findings": [
+    "The Python contract retains all 54 current source paths; only existing bytes/sha256/git_blob identities may change.",
+    "The complete frozen proposal and two original test identities remain unchanged; independent tests pin both original SHA256 constants.",
+    "The reviewed contract has current package admission, namespaced execution, public-owner qualification, formal ABI and whole-product qualification false. Historical qualification transfer is false. noncurrent equality preserves those fields.",
+    "Python consumer admission still checks each actual source, real package owner and proposal entry points, both manifest encoding calls and selected module.",
+    "The dependency DAG uses candidate bytes for derived inputs, exact inverse reconstruction of frozen originals, physical input rechecks, post-write current-row verification and original four-contract checks.",
+    "The original four-contract helper requires SOURCE_ONLY and no historical qualification transfer; original HIA bytes, ABI identity and native gate obligations remain bound.",
+    "The generated report explicitly states native_qualification_executed=false."
+  ],
+  "workflow_limits": [
+    "Review and retain every changed path/current field and all affected inverse projections, not only one build.py descriptor.",
+    "Use a fresh evidence directory and retain preimages. Sequential os.replace calls are not a multi-file atomic transaction; interruption cannot be called successful publication.",
+    "Complete all post-observed/current-row/original-projection/original-four checks before committing the concrete candidate.",
+    "Keep the controlled Python invocation non-optimized; the DAG/original guards use assertions. Existing -B -E -s invocation is suitable.",
+    "Preserve all false qualification flags. Orchestration tests do not establish native ABI, public-owner or model-adoption qualification.",
+    "This review reads source and declared contracts; the peer's actual check/write/test evidence must establish the resulting candidate identities."
+  ],
+  "sources": [
+    {
+      "path": "tools/refresh_hia_union_current_bindings_v2.py",
+      "git_blob": "3d2e0a1b424d69d8c8e7dece55229d96d95877ee",
+      "sha256": "cd9fd7a23ba28520508961374e064f05159a5560ac497fa704a1ef34343b0f07",
+      "bytes": 15751
+    },
+    {
+      "path": "hia/tests/test_current_sources_contract_refresh.py",
+      "git_blob": "9dbf6f8f1a35758ffd9f7b3b8e1cce51dc72ebc9",
+      "sha256": "6cc509736738240334bc3edbed3dcca9b8879cc9f3815ce8164c4bf0e3d2b44e",
+      "bytes": 6290
+    },
+    {
+      "path": "hia/python_consumer_manifest.py",
+      "git_blob": "8121494de3f1b3cafd623ebf4c4053f0e6a7c0fa",
+      "sha256": "d963e0d544fc9862cef962c0876bc8982b8849fd1f12560ace548b6bdf5f4c01",
+      "bytes": 5482
+    },
+    {
+      "path": "hia/external_system_manifest_encoding.buffer_contract.json",
+      "git_blob": "575f50e6b5647d3d19efd686ad9aa5c121beb477",
+      "sha256": "a221ed4cee4b50cbb45ff139f590e904a4bc11b9c4624b25d1f3c8341056a708",
+      "bytes": 26125
+    },
+    {
+      "path": "hia/tests/refresh_qualification_contracts.py",
+      "git_blob": "942df871a89b4d50dff8b99ea144301947c47e25",
+      "sha256": "5e2174a9f937b320fa0a9afacec1f4a294003c9d82eacd6357bdf98f84d7668e",
+      "bytes": 7904
+    }
+  ]
+}

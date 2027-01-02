@@ -1,0 +1,1375 @@
+{
+  "schema": "hepta.hia.ci.evidence_archives.v1",
+  "original_archive_sha256": "1b3d3e86c6c30587282cc587058109d775614a1b0e533a67ddbf146879ae1a61",
+  "raw_evidence_manifest_sha256": "b3ddaaa08a4d307dd154cb0c8574354706680100630f3836617c8fb74a9ffa16",
+  "file_count": 646,
+  "unique_complete_member_mapping": true,
+  "archives": [
+    {
+      "path": "raw_evidence/baseline_001.tar.gz",
+      "group": "baseline_001",
+      "bytes": 31329,
+      "sha256": "b12305daa4d80fac9a195cb9758cb4fb0616a91695c8aa7b83f7496fd526a94d",
+      "members": [
+        "baseline_001/HIA_CURRENT_BINDINGS_SOURCE_ORIGINALS_001.json.gz",
+        "baseline_001/HIA_CURRENT_BINDINGS_SOURCE_REVIEW_001.json",
+        "baseline_001/RECEIPT.json",
+        "baseline_001/SOURCE54_BEFORE.json",
+        "baseline_001/STEPS.json",
+        "baseline_001/check.stderr",
+        "baseline_001/check.stdout",
+        "baseline_001/validation_matrix.stderr",
+        "baseline_001/validation_matrix.stdout"
+      ],
+      "raw_bytes": 69966
+    },
+    {
+      "path": "raw_evidence/baseline_001/check.tar.gz",
+      "group": "baseline_001/check",
+      "bytes": 27848,
+      "sha256": "15a6bacccd0bc7b54de2059c9ab33b18175baea68d3a5774772a68d0a23e00a1",
+      "members": [
+        "baseline_001/check/current-bindings-dag-refresh.json"
+      ],
+      "raw_bytes": 406510
+    },
+    {
+      "path": "raw_evidence/dependency_selection_001.tar.gz",
+      "group": "dependency_selection_001",
+      "bytes": 16430,
+      "sha256": "72347b955b3fb11c2291f0ae0fe1bb16d72b0eba7f97913649652e179307dcef",
+      "members": [
+        "dependency_selection_001/EXACT_PATHS.json",
+        "dependency_selection_001/RESULT.json",
+        "dependency_selection_001/stderr.log",
+        "dependency_selection_001/stdout.log"
+      ],
+      "raw_bytes": 174017
+    },
+    {
+      "path": "raw_evidence/final_candidate_001.tar.gz",
+      "group": "final_candidate_001",
+      "bytes": 379,
+      "sha256": "4892a92e5761fa1323ff2f14c472c902bf67e79ca55a3731083f26da796d71c6",
+      "members": [
+        "final_candidate_001/FMT_RECEIPT.json",
+        "final_candidate_001/fmt.stderr",
+        "final_candidate_001/fmt.stdout"
+      ],
+      "raw_bytes": 306
+    },
+    {
+      "path": "raw_evidence/final_candidate_002.tar.gz",
+      "group": "final_candidate_002",
+      "bytes": 41793,
+      "sha256": "c75e55a998dbc8609ebf3259834bc742ee6cf9eb0c779e72cff1d1dc0e9198c6",
+      "members": [
+        "final_candidate_002/CANDIDATE.patch",
+        "final_candidate_002/CANDIDATE_MANIFEST.json",
+        "final_candidate_002/FORMATTER_OWNER.patch",
+        "final_candidate_002/POST_TOOLING_CHECK.json",
+        "final_candidate_002/post_tooling_check.stderr",
+        "final_candidate_002/post_tooling_check.stdout"
+      ],
+      "raw_bytes": 380383
+    },
+    {
+      "path": "raw_evidence/final_candidate_002/candidate/hia/control_contracts.tar.gz",
+      "group": "final_candidate_002/candidate/hia/control_contracts",
+      "bytes": 286155,
+      "sha256": "b98d027fb30753d52759b8eaf41a259a2fb6da0bf7e0f7c35a9285cf9ace4f2f",
+      "members": [
+        "final_candidate_002/candidate/hia/control_candidate_digest.buffer_contract.json",
+        "final_candidate_002/candidate/hia/control_cart.buffer_contract.json",
+        "final_candidate_002/candidate/hia/control_collect_snapshot.buffer_contract.json",
+        "final_candidate_002/candidate/hia/control_finalize.buffer_contract.json",
+        "final_candidate_002/candidate/hia/control_grant_request_digest.buffer_contract.json",
+        "final_candidate_002/candidate/hia/control_grant_requests.buffer_contract.json",
+        "final_candidate_002/candidate/hia/control_journal_anchor.buffer_contract.json",
+        "final_candidate_002/candidate/hia/control_ndu_binding.buffer_contract.json",
+        "final_candidate_002/candidate/hia/control_ndu_evaluation_digest.buffer_contract.json",
+        "final_candidate_002/candidate/hia/control_owner_set_digest.buffer_contract.json",
+        "final_candidate_002/candidate/hia/control_plan_receipt_digest.buffer_contract.json",
+        "final_candidate_002/candidate/hia/control_planner_journal.buffer_contract.json",
+        "final_candidate_002/candidate/hia/control_prepare_plan.buffer_contract.json",
+        "final_candidate_002/candidate/hia/control_prepared_plan_digest.buffer_contract.json",
+        "final_candidate_002/candidate/hia/control_snapshot_digest.buffer_contract.json",
+        "final_candidate_002/candidate/hia/control_state_apply.buffer_contract.json"
+      ],
+      "raw_bytes": 1024675
+    },
+    {
+      "path": "raw_evidence/final_candidate_002/candidate/hia/other_inputs.tar.gz",
+      "group": "final_candidate_002/candidate/hia/other_inputs",
+      "bytes": 237795,
+      "sha256": "d48efb26f86a03dc0a64eb48579296c0862b221bbedacc62585936a45625ffcc",
+      "members": [
+        "final_candidate_002/candidate/hia/agent_run_context.buffer_contract.json",
+        "final_candidate_002/candidate/hia/agent_run_transition.buffer_contract.json",
+        "final_candidate_002/candidate/hia/agentd_intuition_parity.buffer_contract.json",
+        "final_candidate_002/candidate/hia/binary64_affine.buffer_contract.json",
+        "final_candidate_002/candidate/hia/cargo_owned_object.rs",
+        "final_candidate_002/candidate/hia/cognitive_learned_order.buffer_contract.json",
+        "final_candidate_002/candidate/hia/compact_loss_accounting.buffer_contract.json",
+        "final_candidate_002/candidate/hia/example_validation.buffer_contract.json",
+        "final_candidate_002/candidate/hia/external_system_manifest_encoding.buffer_contract.json",
+        "final_candidate_002/candidate/hia/fleet_lease.buffer_contract.json",
+        "final_candidate_002/candidate/hia/joint_action_table_owner.buffer_contract.json",
+        "final_candidate_002/candidate/hia/knowledge_support_normalize.buffer_contract.json",
+        "final_candidate_002/candidate/hia/memory_compact_replay.buffer_contract.json",
+        "final_candidate_002/candidate/hia/memory_engram_active_confidence.buffer_contract.json",
+        "final_candidate_002/candidate/hia/memory_engram_confidence.buffer_contract.json",
+        "final_candidate_002/candidate/hia/memory_engram_path_compare.buffer_contract.json",
+        "final_candidate_002/candidate/hia/memory_engram_resource_budget.buffer_contract.json",
+        "final_candidate_002/candidate/hia/memory_engram_sparse_select.buffer_contract.json",
+        "final_candidate_002/candidate/hia/memory_projection_canonicalize.buffer_contract.json",
+        "final_candidate_002/candidate/hia/memory_projection_digest.buffer_contract.json",
+        "final_candidate_002/candidate/hia/model_cache_freshness.buffer_contract.json",
+        "final_candidate_002/candidate/hia/model_metadata_lookup.buffer_contract.json",
+        "final_candidate_002/candidate/hia/ndu_aggregation.buffer_contract.json",
+        "final_candidate_002/candidate/hia/ndu_candidate_admission.buffer_contract.json",
+        "final_candidate_002/candidate/hia/ndu_coefficient_profile.buffer_contract.json",
+        "final_candidate_002/candidate/hia/neuron_temporal_trace.buffer_contract.json",
+        "final_candidate_002/candidate/hia/operations_owner_handoff.buffer_contract.json",
+        "final_candidate_002/candidate/hia/production_authority_validation.buffer_contract.json",
+        "final_candidate_002/candidate/hia/production_cognitive_receipt_validation.buffer_contract.json",
+        "final_candidate_002/candidate/hia/production_final_use_dispatch_binding.buffer_contract.json",
+        "final_candidate_002/candidate/hia/production_lease_head.buffer_contract.json",
+        "final_candidate_002/candidate/hia/production_queued_receipt_binding.buffer_contract.json",
+        "final_candidate_002/candidate/hia/production_reconciliation_batch.buffer_contract.json",
+        "final_candidate_002/candidate/hia/prompt_local_shadow.buffer_contract.json",
+        "final_candidate_002/candidate/hia/prompt_local_shadow_encoding.buffer_contract.json",
+        "final_candidate_002/candidate/hia/prompt_portfolio_step.buffer_contract.json",
+        "final_candidate_002/candidate/hia/sqlite_reconcile_transaction.buffer_contract.json",
+        "final_candidate_002/candidate/hia/tabular_cell_bounds.buffer_contract.json",
+        "final_candidate_002/candidate/hia/tabular_grid_lookup.buffer_contract.json",
+        "final_candidate_002/candidate/hia/tabular_statistics.buffer_contract.json",
+        "final_candidate_002/candidate/hia/timestamp_arithmetic.buffer_contract.json",
+        "final_candidate_002/candidate/hia/timestamp_calendar.buffer_contract.json",
+        "final_candidate_002/candidate/hia/timestamp_deadline.buffer_contract.json",
+        "final_candidate_002/candidate/hia/timestamp_epoch.buffer_contract.json",
+        "final_candidate_002/candidate/hia/timestamp_format.buffer_contract.json",
+        "final_candidate_002/candidate/hia/timestamp_validation.buffer_contract.json",
+        "final_candidate_002/candidate/hia/world_model_probabilities.buffer_contract.json"
+      ],
+      "raw_bytes": 897892
+    },
+    {
+      "path": "raw_evidence/final_candidate_002/candidate/hia/tests/fixtures/model_metadata_lookup.tar.gz",
+      "group": "final_candidate_002/candidate/hia/tests/fixtures/model_metadata_lookup",
+      "bytes": 24892,
+      "sha256": "c042cafc667f88c0f7e64a6b296de8254af29c0aa350600301170f4f542637fc",
+      "members": [
+        "final_candidate_002/candidate/hia/tests/fixtures/model_metadata_lookup/default_projection.json"
+      ],
+      "raw_bytes": 184522
+    },
+    {
+      "path": "raw_evidence/final_candidate_002/candidate/hia/tests/fixtures/timestamp_arithmetic.tar.gz",
+      "group": "final_candidate_002/candidate/hia/tests/fixtures/timestamp_arithmetic",
+      "bytes": 27363,
+      "sha256": "2543382f0d86b77a5a5f90bf0f7754d2d8bdf10a2e045f80f1c431475337ddf1",
+      "members": [
+        "final_candidate_002/candidate/hia/tests/fixtures/timestamp_arithmetic/default_projection.json"
+      ],
+      "raw_bytes": 198414
+    },
+    {
+      "path": "raw_evidence/final_candidate_002/candidate/hia/tests/fixtures/timestamp_calendar.tar.gz",
+      "group": "final_candidate_002/candidate/hia/tests/fixtures/timestamp_calendar",
+      "bytes": 27494,
+      "sha256": "81a6155f6c4ffc1d134a55e61ef48b65458520bfb7d0bef91b1e6afe4c27f3d2",
+      "members": [
+        "final_candidate_002/candidate/hia/tests/fixtures/timestamp_calendar/default_projection.json"
+      ],
+      "raw_bytes": 198412
+    },
+    {
+      "path": "raw_evidence/final_candidate_002/candidate/hia/tests/fixtures/timestamp_deadline.tar.gz",
+      "group": "final_candidate_002/candidate/hia/tests/fixtures/timestamp_deadline",
+      "bytes": 24413,
+      "sha256": "856c66fd67c4726800e37d92edaf6cc6e8e2533947acd44fb855b391404919ee",
+      "members": [
+        "final_candidate_002/candidate/hia/tests/fixtures/timestamp_deadline/default_projection.json"
+      ],
+      "raw_bytes": 182026
+    },
+    {
+      "path": "raw_evidence/final_candidate_002/candidate/hia/tests/fixtures/timestamp_epoch.tar.gz",
+      "group": "final_candidate_002/candidate/hia/tests/fixtures/timestamp_epoch",
+      "bytes": 27360,
+      "sha256": "6b21fb17bbe199785286e99bdc166037574ae420f97c369c55c2ff10a61a6b8f",
+      "members": [
+        "final_candidate_002/candidate/hia/tests/fixtures/timestamp_epoch/default_projection.json"
+      ],
+      "raw_bytes": 198409
+    },
+    {
+      "path": "raw_evidence/final_candidate_002/candidate/hia/tests/fixtures/timestamp_format.tar.gz",
+      "group": "final_candidate_002/candidate/hia/tests/fixtures/timestamp_format",
+      "bytes": 27494,
+      "sha256": "66a548986dd8b081acbc7a51152e698b2ac4c4323ac8a2bd14769eee60900cf4",
+      "members": [
+        "final_candidate_002/candidate/hia/tests/fixtures/timestamp_format/default_projection.json"
+      ],
+      "raw_bytes": 198410
+    },
+    {
+      "path": "raw_evidence/final_candidate_002/candidate/hia/tests/fixtures/timestamp_validation.tar.gz",
+      "group": "final_candidate_002/candidate/hia/tests/fixtures/timestamp_validation",
+      "bytes": 24280,
+      "sha256": "200a5e45d2e42968b74cbbf9bc4d6fb33cc1975fff6179bd4b161ecfdb28632a",
+      "members": [
+        "final_candidate_002/candidate/hia/tests/fixtures/timestamp_validation/default_projection.json"
+      ],
+      "raw_bytes": 180796
+    },
+    {
+      "path": "raw_evidence/final_candidate_002/candidate/scripts.tar.gz",
+      "group": "final_candidate_002/candidate/scripts",
+      "bytes": 18040,
+      "sha256": "295e7d4f24e1c81b5f509b872c349398eb4f3fb583f5b63f7e8f203c3c0f37b6",
+      "members": [
+        "final_candidate_002/candidate/scripts/format.py",
+        "final_candidate_002/candidate/scripts/test_hepta_format_scope.py"
+      ],
+      "raw_bytes": 86301
+    },
+    {
+      "path": "raw_evidence/final_candidate_002/post_tooling_check.tar.gz",
+      "group": "final_candidate_002/post_tooling_check",
+      "bytes": 21186,
+      "sha256": "c67058bfbc361ca525fa630608401edafc2f03f040fe7beccddf09e5398c24d6",
+      "members": [
+        "final_candidate_002/post_tooling_check/current-bindings-dag-refresh.json",
+        "final_candidate_002/post_tooling_check/example_validation-original-projection.json",
+        "final_candidate_002/post_tooling_check/model_metadata_lookup-original-projection.json",
+        "final_candidate_002/post_tooling_check/timestamp_arithmetic-original-projection.json",
+        "final_candidate_002/post_tooling_check/timestamp_calendar-original-projection.json",
+        "final_candidate_002/post_tooling_check/timestamp_deadline-original-projection.json",
+        "final_candidate_002/post_tooling_check/timestamp_epoch-original-projection.json",
+        "final_candidate_002/post_tooling_check/timestamp_format-original-projection.json",
+        "final_candidate_002/post_tooling_check/timestamp_validation-original-projection.json"
+      ],
+      "raw_bytes": 184324
+    },
+    {
+      "path": "raw_evidence/formatter_config_priority_001.tar.gz",
+      "group": "formatter_config_priority_001",
+      "bytes": 1152,
+      "sha256": "5ff03332bc63df79c8ff69336fe8e55248354f3c08b777d1093c08d38412e9df",
+      "members": [
+        "formatter_config_priority_001/.rustfmt.toml",
+        "formatter_config_priority_001/input.rs",
+        "formatter_config_priority_001/rustfmt.toml",
+        "formatter_config_priority_001/stderr",
+        "formatter_config_priority_001/stdout"
+      ],
+      "raw_bytes": 2250
+    },
+    {
+      "path": "raw_evidence/formatter_revision_001.tar.gz",
+      "group": "formatter_revision_001",
+      "bytes": 21429,
+      "sha256": "0e944f90d8c0612d4dd5d8554926c19d45d01acbc78495efd32f63c258b81eda",
+      "members": [
+        "formatter_revision_001/RED_RECEIPT.json",
+        "formatter_revision_001/format.before.py",
+        "formatter_revision_001/red.stderr",
+        "formatter_revision_001/red.stdout",
+        "formatter_revision_001/test.before.py",
+        "formatter_revision_001/test.candidate.py"
+      ],
+      "raw_bytes": 120723
+    },
+    {
+      "path": "raw_evidence/formatter_revision_002.tar.gz",
+      "group": "formatter_revision_002",
+      "bytes": 21536,
+      "sha256": "92ea33305aa165300576c5ccea9e0973ed70ebfec2a6603f1124408c592a2c7a",
+      "members": [
+        "formatter_revision_002/RECEIPT.json",
+        "formatter_revision_002/format.py",
+        "formatter_revision_002/old_scoped_fmt_object.rs",
+        "formatter_revision_002/scope.stderr",
+        "formatter_revision_002/scope.stdout",
+        "formatter_revision_002/test_hepta_format_scope.py"
+      ],
+      "raw_bytes": 101805
+    },
+    {
+      "path": "raw_evidence/old_binding_comparison_001.tar.gz",
+      "group": "old_binding_comparison_001",
+      "bytes": 3920,
+      "sha256": "019bbcad07539f76b36bf54cafe1eaf6d91ac01abb00d115687789b31a001837",
+      "members": [
+        "old_binding_comparison_001/RESULT.json",
+        "old_binding_comparison_001/build.py.diff",
+        "old_binding_comparison_001/consumer_manifest.py.diff",
+        "old_binding_comparison_001/joint_module_roles.json.diff",
+        "old_binding_comparison_001/toolchain.json.diff"
+      ],
+      "raw_bytes": 12240
+    },
+    {
+      "path": "raw_evidence/old_binding_comparison_001/old/hia.tar.gz",
+      "group": "old_binding_comparison_001/old/hia",
+      "bytes": 74300,
+      "sha256": "e3301c608a1b07de9a44285a342862e24e232b05f185cdb4f7fa6609a7deb6e2",
+      "members": [
+        "old_binding_comparison_001/old/hia/build.py",
+        "old_binding_comparison_001/old/hia/consumer_manifest.py",
+        "old_binding_comparison_001/old/hia/joint_module_roles.json",
+        "old_binding_comparison_001/old/hia/toolchain.json"
+      ],
+      "raw_bytes": 387488
+    },
+    {
+      "path": "raw_evidence/original_observations_001.tar.gz",
+      "group": "original_observations_001",
+      "bytes": 79759,
+      "sha256": "79a4b70c7feeb5a9248d1b5230578f1e93585ef908d066d071689a28874e0d27",
+      "members": [
+        "original_observations_001/BUILD_SOURCE_CHANGE.diff",
+        "original_observations_001/MANIFEST.json",
+        "original_observations_001/github_job_165047356989.log",
+        "original_observations_001/github_job_165047357000.log",
+        "original_observations_001/historical_bound_build.py",
+        "original_observations_001/source54_packet0.json",
+        "original_observations_001/source54_packet1.json",
+        "original_observations_001/source54_packet2.json"
+      ],
+      "raw_bytes": 478195
+    },
+    {
+      "path": "raw_evidence/original_observations_001/fixed_main.tar.gz",
+      "group": "original_observations_001/fixed_main",
+      "bytes": 9269,
+      "sha256": "ef1e1875ae8bed06a6dbaa04966c59bdc08277b68ef8da3c6a6238e81f10676c",
+      "members": [
+        "original_observations_001/fixed_main/AGENTS.md"
+      ],
+      "raw_bytes": 22519
+    },
+    {
+      "path": "raw_evidence/original_observations_001/fixed_main/hia.tar.gz",
+      "group": "original_observations_001/fixed_main/hia",
+      "bytes": 22830,
+      "sha256": "0df930abe93ebe1fa1b579e593cccaf70aefc82bf5843404e30c1969d4b5e147",
+      "members": [
+        "original_observations_001/fixed_main/hia/build.py",
+        "original_observations_001/fixed_main/hia/external_system_manifest_encoding.buffer_contract.json",
+        "original_observations_001/fixed_main/hia/external_system_manifest_encoding.selection.json",
+        "original_observations_001/fixed_main/hia/python_consumer_manifest.py"
+      ],
+      "raw_bytes": 82579
+    },
+    {
+      "path": "raw_evidence/original_observations_001/fixed_main/hia/tests.tar.gz",
+      "group": "original_observations_001/fixed_main/hia/tests",
+      "bytes": 18937,
+      "sha256": "558bd95391fe323f83074c6622836ccca40b375e1b21b1ba3d8bcb8ca890e1dd",
+      "members": [
+        "original_observations_001/fixed_main/hia/tests/test_current_sources_contract_refresh.py",
+        "original_observations_001/fixed_main/hia/tests/test_validation_matrix.py"
+      ],
+      "raw_bytes": 104058
+    },
+    {
+      "path": "raw_evidence/original_observations_001/fixed_main/tools.tar.gz",
+      "group": "original_observations_001/fixed_main/tools",
+      "bytes": 4639,
+      "sha256": "14ca9e5b759b78946d9cf4b59219f9feea493b9ce45b72fa4afac5e5cf4e6cec",
+      "members": [
+        "original_observations_001/fixed_main/tools/refresh_hia_union_current_bindings_v2.py"
+      ],
+      "raw_bytes": 15751
+    },
+    {
+      "path": "raw_evidence/original_observations_001/github_current_sources/hia.tar.gz",
+      "group": "original_observations_001/github_current_sources/hia",
+      "bytes": 166796,
+      "sha256": "521c070a615582af34164f0d2577c2518558636a9b4e46424a3be11941554c5d",
+      "members": [
+        "original_observations_001/github_current_sources/hia/BUILD.bazel",
+        "original_observations_001/github_current_sources/hia/ascii_json_fragment.hepta",
+        "original_observations_001/github_current_sources/hia/build.py",
+        "original_observations_001/github_current_sources/hia/consumer_manifest.py",
+        "original_observations_001/github_current_sources/hia/external_system_manifest_encoding.hepta",
+        "original_observations_001/github_current_sources/hia/external_system_manifest_encoding.selection.json",
+        "original_observations_001/github_current_sources/hia/fd_archive.py",
+        "original_observations_001/github_current_sources/hia/fd_build.py",
+        "original_observations_001/github_current_sources/hia/joint_module_roles.json",
+        "original_observations_001/github_current_sources/hia/native_archive_backend.py",
+        "original_observations_001/github_current_sources/hia/native_elf_naming_backend.py",
+        "original_observations_001/github_current_sources/hia/native_elf_remainders_backend.py",
+        "original_observations_001/github_current_sources/hia/native_elf_shared_backend.py",
+        "original_observations_001/github_current_sources/hia/native_elf_shared_fd.py",
+        "original_observations_001/github_current_sources/hia/native_fd_link_receipt_backend.py",
+        "original_observations_001/github_current_sources/hia/native_link_receipt_backend.py",
+        "original_observations_001/github_current_sources/hia/native_producer_budget.py",
+        "original_observations_001/github_current_sources/hia/native_source_batches.py",
+        "original_observations_001/github_current_sources/hia/native_source_layout_backend.py",
+        "original_observations_001/github_current_sources/hia/native_source_layout_batches.py",
+        "original_observations_001/github_current_sources/hia/native_source_producer.py",
+        "original_observations_001/github_current_sources/hia/native_source_startup.py",
+        "original_observations_001/github_current_sources/hia/native_source_transport_admission.py",
+        "original_observations_001/github_current_sources/hia/python_consumer_manifest.py",
+        "original_observations_001/github_current_sources/hia/toolchain.json",
+        "original_observations_001/github_current_sources/hia/validate.py"
+      ],
+      "raw_bytes": 889664
+    },
+    {
+      "path": "raw_evidence/original_observations_001/github_current_sources/hia/fixtures/external_system_manifest_encoding.tar.gz",
+      "group": "original_observations_001/github_current_sources/hia/fixtures/external_system_manifest_encoding",
+      "bytes": 3672,
+      "sha256": "7bfbfb7e7940b51fe8f87726aa6f4bf4c3d48622b4c435e725946d1255ee7023",
+      "members": [
+        "original_observations_001/github_current_sources/hia/fixtures/external_system_manifest_encoding/proposal_original.py"
+      ],
+      "raw_bytes": 11914
+    },
+    {
+      "path": "raw_evidence/original_observations_001/github_current_sources/hia/tests.tar.gz",
+      "group": "original_observations_001/github_current_sources/hia/tests",
+      "bytes": 44524,
+      "sha256": "48b83b0ec56455b9e2e04612e90ab04307917024c52fa00b8e2ce000acbe264b",
+      "members": [
+        "original_observations_001/github_current_sources/hia/tests/external_system_manifest_encoding_cases.py",
+        "original_observations_001/github_current_sources/hia/tests/native_archive_admission.py",
+        "original_observations_001/github_current_sources/hia/tests/native_elf_naming_admission.py",
+        "original_observations_001/github_current_sources/hia/tests/native_elf_remainders_admission.py",
+        "original_observations_001/github_current_sources/hia/tests/native_elf_shared_admission.py",
+        "original_observations_001/github_current_sources/hia/tests/native_elf_shared_fd_admission.py",
+        "original_observations_001/github_current_sources/hia/tests/native_fd_link_receipt_admission.py",
+        "original_observations_001/github_current_sources/hia/tests/native_link_receipt_admission.py",
+        "original_observations_001/github_current_sources/hia/tests/native_producer_admission.py",
+        "original_observations_001/github_current_sources/hia/tests/native_source_layout_admission.py",
+        "original_observations_001/github_current_sources/hia/tests/test_external_system_manifest_encoding_abi.py",
+        "original_observations_001/github_current_sources/hia/tests/test_network_host_abi.py",
+        "original_observations_001/github_current_sources/hia/tests/toolchain_identity.py"
+      ],
+      "raw_bytes": 229997
+    },
+    {
+      "path": "raw_evidence/original_observations_001/github_current_sources/tools/hepta-engineering-control.tar.gz",
+      "group": "original_observations_001/github_current_sources/tools/hepta-engineering-control",
+      "bytes": 6793,
+      "sha256": "d8ece5e16a84176bd71abb56061a46ead32d4417126b2d15bb1d1aed3291bd1d",
+      "members": [
+        "original_observations_001/github_current_sources/tools/hepta-engineering-control/pyproject.toml",
+        "original_observations_001/github_current_sources/tools/hepta-engineering-control/test_assimilation_contracts.py",
+        "original_observations_001/github_current_sources/tools/hepta-engineering-control/test_assimilation_discovery.py",
+        "original_observations_001/github_current_sources/tools/hepta-engineering-control/test_assimilation_manifest_native.py"
+      ],
+      "raw_bytes": 25393
+    },
+    {
+      "path": "raw_evidence/original_observations_001/github_current_sources/tools/hepta-engineering-control/assimilation.tar.gz",
+      "group": "original_observations_001/github_current_sources/tools/hepta-engineering-control/assimilation",
+      "bytes": 221,
+      "sha256": "4fc9e72f19c357b5b23b5c950de7e650f700bf2aed945128f172fb2d8a37195f",
+      "members": [
+        "original_observations_001/github_current_sources/tools/hepta-engineering-control/assimilation/__init__.py"
+      ],
+      "raw_bytes": 0
+    },
+    {
+      "path": "raw_evidence/original_observations_001/github_current_sources/tools/hepta-engineering-control/assimilation/contracts.tar.gz",
+      "group": "original_observations_001/github_current_sources/tools/hepta-engineering-control/assimilation/contracts",
+      "bytes": 8660,
+      "sha256": "8c733bf38e489e91c85b94e69989c305df0003099b6ab7d69815d6adf4a7b203",
+      "members": [
+        "original_observations_001/github_current_sources/tools/hepta-engineering-control/assimilation/contracts/__init__.py",
+        "original_observations_001/github_current_sources/tools/hepta-engineering-control/assimilation/contracts/_manifest_encoding_checks.py",
+        "original_observations_001/github_current_sources/tools/hepta-engineering-control/assimilation/contracts/_manifest_native.py",
+        "original_observations_001/github_current_sources/tools/hepta-engineering-control/assimilation/contracts/_manifest_wire.py",
+        "original_observations_001/github_current_sources/tools/hepta-engineering-control/assimilation/contracts/proposal.py"
+      ],
+      "raw_bytes": 31004
+    },
+    {
+      "path": "raw_evidence/original_observations_001/github_current_sources/tools/hepta-engineering-control/assimilation/discovery.tar.gz",
+      "group": "original_observations_001/github_current_sources/tools/hepta-engineering-control/assimilation/discovery",
+      "bytes": 8004,
+      "sha256": "81b4a4204487ff9e24f3d1bef56c2fd0595cb971f870ce8adb05b0c806b5c308",
+      "members": [
+        "original_observations_001/github_current_sources/tools/hepta-engineering-control/assimilation/discovery/__init__.py",
+        "original_observations_001/github_current_sources/tools/hepta-engineering-control/assimilation/discovery/cli.py",
+        "original_observations_001/github_current_sources/tools/hepta-engineering-control/assimilation/discovery/parsers.py",
+        "original_observations_001/github_current_sources/tools/hepta-engineering-control/assimilation/discovery/reader.py"
+      ],
+      "raw_bytes": 27608
+    },
+    {
+      "path": "raw_evidence/publication_preflight_001.tar.gz",
+      "group": "publication_preflight_001",
+      "bytes": 6428,
+      "sha256": "d85602e8cd3e0e3d7eb1e4a593ee2906e7cf182182fdbd56032f8b50eb140d18",
+      "members": [
+        "publication_preflight_001/HOOKS_BEFORE.json",
+        "publication_preflight_001/LATEST_MAIN_RELATION.json",
+        "publication_preflight_001/TYPE_AWARE_NONCURRENT_AUDIT.json"
+      ],
+      "raw_bytes": 32171
+    },
+    {
+      "path": "raw_evidence/refresh_001.tar.gz",
+      "group": "refresh_001",
+      "bytes": 6354,
+      "sha256": "7b1e246cff5980a06d491c0556960fdbe686c53ae5504dc57556396b6ff97a5e",
+      "members": [
+        "refresh_001/STEPS.json",
+        "refresh_001/baseline_workflow_only.stderr",
+        "refresh_001/baseline_workflow_only.stdout",
+        "refresh_001/branch.stderr",
+        "refresh_001/branch.stdout",
+        "refresh_001/cargo_owned_object.before.rs",
+        "refresh_001/cargo_owned_object.proposed.rs",
+        "refresh_001/derive_check.stderr",
+        "refresh_001/derive_check.stdout",
+        "refresh_001/derive_write.stderr",
+        "refresh_001/derive_write.stdout",
+        "refresh_001/restore_exact_workflow.stderr",
+        "refresh_001/restore_exact_workflow.stdout",
+        "refresh_001/validation_matrix.stderr",
+        "refresh_001/validation_matrix.stdout"
+      ],
+      "raw_bytes": 35174
+    },
+    {
+      "path": "raw_evidence/refresh_001/check.tar.gz",
+      "group": "refresh_001/check",
+      "bytes": 21167,
+      "sha256": "33a505e2d36b77a97763ed115c448e3344c7447c803c7e1dc7d21b4e5b84790c",
+      "members": [
+        "refresh_001/check/current-bindings-dag-refresh.json",
+        "refresh_001/check/example_validation-original-projection.json",
+        "refresh_001/check/model_metadata_lookup-original-projection.json",
+        "refresh_001/check/timestamp_arithmetic-original-projection.json",
+        "refresh_001/check/timestamp_calendar-original-projection.json",
+        "refresh_001/check/timestamp_deadline-original-projection.json",
+        "refresh_001/check/timestamp_epoch-original-projection.json",
+        "refresh_001/check/timestamp_format-original-projection.json",
+        "refresh_001/check/timestamp_validation-original-projection.json"
+      ],
+      "raw_bytes": 184324
+    },
+    {
+      "path": "raw_evidence/refresh_001/write.tar.gz",
+      "group": "refresh_001/write",
+      "bytes": 44088,
+      "sha256": "28e76ec6b6977fb462ce4682051b22db8b6b1765820730bf1e5eb91d15e57adc",
+      "members": [
+        "refresh_001/write/current-bindings-dag-refresh.json",
+        "refresh_001/write/example_validation-original-projection.json",
+        "refresh_001/write/model_metadata_lookup-original-projection.json",
+        "refresh_001/write/timestamp_arithmetic-original-projection.json",
+        "refresh_001/write/timestamp_calendar-original-projection.json",
+        "refresh_001/write/timestamp_deadline-original-projection.json",
+        "refresh_001/write/timestamp_epoch-original-projection.json",
+        "refresh_001/write/timestamp_format-original-projection.json",
+        "refresh_001/write/timestamp_validation-original-projection.json"
+      ],
+      "raw_bytes": 568320
+    },
+    {
+      "path": "raw_evidence/refresh_001/write/preimages/hia/control_contracts.tar.gz",
+      "group": "refresh_001/write/preimages/hia/control_contracts",
+      "bytes": 286293,
+      "sha256": "39ada361391f94b25061f93002bbab56768c348ef57f4dd6ee69145e0f71e9c5",
+      "members": [
+        "refresh_001/write/preimages/hia/control_candidate_digest.buffer_contract.json",
+        "refresh_001/write/preimages/hia/control_cart.buffer_contract.json",
+        "refresh_001/write/preimages/hia/control_collect_snapshot.buffer_contract.json",
+        "refresh_001/write/preimages/hia/control_finalize.buffer_contract.json",
+        "refresh_001/write/preimages/hia/control_grant_request_digest.buffer_contract.json",
+        "refresh_001/write/preimages/hia/control_grant_requests.buffer_contract.json",
+        "refresh_001/write/preimages/hia/control_journal_anchor.buffer_contract.json",
+        "refresh_001/write/preimages/hia/control_ndu_binding.buffer_contract.json",
+        "refresh_001/write/preimages/hia/control_ndu_evaluation_digest.buffer_contract.json",
+        "refresh_001/write/preimages/hia/control_owner_set_digest.buffer_contract.json",
+        "refresh_001/write/preimages/hia/control_plan_receipt_digest.buffer_contract.json",
+        "refresh_001/write/preimages/hia/control_planner_journal.buffer_contract.json",
+        "refresh_001/write/preimages/hia/control_prepare_plan.buffer_contract.json",
+        "refresh_001/write/preimages/hia/control_prepared_plan_digest.buffer_contract.json",
+        "refresh_001/write/preimages/hia/control_snapshot_digest.buffer_contract.json",
+        "refresh_001/write/preimages/hia/control_state_apply.buffer_contract.json"
+      ],
+      "raw_bytes": 1024675
+    },
+    {
+      "path": "raw_evidence/refresh_001/write/preimages/hia/other_inputs.tar.gz",
+      "group": "refresh_001/write/preimages/hia/other_inputs",
+      "bytes": 234989,
+      "sha256": "9928fc1b721fece8421a0723279ee0e9fca4c204123cb8a16070b5a1bb00e4ec",
+      "members": [
+        "refresh_001/write/preimages/hia/agent_run_context.buffer_contract.json",
+        "refresh_001/write/preimages/hia/agent_run_transition.buffer_contract.json",
+        "refresh_001/write/preimages/hia/agentd_intuition_parity.buffer_contract.json",
+        "refresh_001/write/preimages/hia/binary64_affine.buffer_contract.json",
+        "refresh_001/write/preimages/hia/cognitive_learned_order.buffer_contract.json",
+        "refresh_001/write/preimages/hia/compact_loss_accounting.buffer_contract.json",
+        "refresh_001/write/preimages/hia/example_validation.buffer_contract.json",
+        "refresh_001/write/preimages/hia/external_system_manifest_encoding.buffer_contract.json",
+        "refresh_001/write/preimages/hia/fleet_lease.buffer_contract.json",
+        "refresh_001/write/preimages/hia/joint_action_table_owner.buffer_contract.json",
+        "refresh_001/write/preimages/hia/knowledge_support_normalize.buffer_contract.json",
+        "refresh_001/write/preimages/hia/memory_compact_replay.buffer_contract.json",
+        "refresh_001/write/preimages/hia/memory_engram_active_confidence.buffer_contract.json",
+        "refresh_001/write/preimages/hia/memory_engram_confidence.buffer_contract.json",
+        "refresh_001/write/preimages/hia/memory_engram_path_compare.buffer_contract.json",
+        "refresh_001/write/preimages/hia/memory_engram_resource_budget.buffer_contract.json",
+        "refresh_001/write/preimages/hia/memory_engram_sparse_select.buffer_contract.json",
+        "refresh_001/write/preimages/hia/memory_projection_canonicalize.buffer_contract.json",
+        "refresh_001/write/preimages/hia/memory_projection_digest.buffer_contract.json",
+        "refresh_001/write/preimages/hia/model_cache_freshness.buffer_contract.json",
+        "refresh_001/write/preimages/hia/model_metadata_lookup.buffer_contract.json",
+        "refresh_001/write/preimages/hia/ndu_aggregation.buffer_contract.json",
+        "refresh_001/write/preimages/hia/ndu_candidate_admission.buffer_contract.json",
+        "refresh_001/write/preimages/hia/ndu_coefficient_profile.buffer_contract.json",
+        "refresh_001/write/preimages/hia/neuron_temporal_trace.buffer_contract.json",
+        "refresh_001/write/preimages/hia/operations_owner_handoff.buffer_contract.json",
+        "refresh_001/write/preimages/hia/production_authority_validation.buffer_contract.json",
+        "refresh_001/write/preimages/hia/production_cognitive_receipt_validation.buffer_contract.json",
+        "refresh_001/write/preimages/hia/production_final_use_dispatch_binding.buffer_contract.json",
+        "refresh_001/write/preimages/hia/production_lease_head.buffer_contract.json",
+        "refresh_001/write/preimages/hia/production_queued_receipt_binding.buffer_contract.json",
+        "refresh_001/write/preimages/hia/production_reconciliation_batch.buffer_contract.json",
+        "refresh_001/write/preimages/hia/prompt_local_shadow.buffer_contract.json",
+        "refresh_001/write/preimages/hia/prompt_local_shadow_encoding.buffer_contract.json",
+        "refresh_001/write/preimages/hia/prompt_portfolio_step.buffer_contract.json",
+        "refresh_001/write/preimages/hia/sqlite_reconcile_transaction.buffer_contract.json",
+        "refresh_001/write/preimages/hia/tabular_cell_bounds.buffer_contract.json",
+        "refresh_001/write/preimages/hia/tabular_grid_lookup.buffer_contract.json",
+        "refresh_001/write/preimages/hia/tabular_statistics.buffer_contract.json",
+        "refresh_001/write/preimages/hia/timestamp_arithmetic.buffer_contract.json",
+        "refresh_001/write/preimages/hia/timestamp_calendar.buffer_contract.json",
+        "refresh_001/write/preimages/hia/timestamp_deadline.buffer_contract.json",
+        "refresh_001/write/preimages/hia/timestamp_epoch.buffer_contract.json",
+        "refresh_001/write/preimages/hia/timestamp_format.buffer_contract.json",
+        "refresh_001/write/preimages/hia/timestamp_validation.buffer_contract.json",
+        "refresh_001/write/preimages/hia/world_model_probabilities.buffer_contract.json"
+      ],
+      "raw_bytes": 889526
+    },
+    {
+      "path": "raw_evidence/refresh_001/write/preimages/hia/tests/fixtures/model_metadata_lookup.tar.gz",
+      "group": "refresh_001/write/preimages/hia/tests/fixtures/model_metadata_lookup",
+      "bytes": 24758,
+      "sha256": "f75386db6475befae14fb564772b84a00a2f9026eb0be087dffaecd51df60a4f",
+      "members": [
+        "refresh_001/write/preimages/hia/tests/fixtures/model_metadata_lookup/default_projection.json"
+      ],
+      "raw_bytes": 183105
+    },
+    {
+      "path": "raw_evidence/refresh_001/write/preimages/hia/tests/fixtures/timestamp_arithmetic.tar.gz",
+      "group": "refresh_001/write/preimages/hia/tests/fixtures/timestamp_arithmetic",
+      "bytes": 27254,
+      "sha256": "8c44454f0b13916ac543a5a8d684566c5fa536e871fbfa3681c209d1b901c29f",
+      "members": [
+        "refresh_001/write/preimages/hia/tests/fixtures/timestamp_arithmetic/default_projection.json"
+      ],
+      "raw_bytes": 197324
+    },
+    {
+      "path": "raw_evidence/refresh_001/write/preimages/hia/tests/fixtures/timestamp_calendar.tar.gz",
+      "group": "refresh_001/write/preimages/hia/tests/fixtures/timestamp_calendar",
+      "bytes": 27386,
+      "sha256": "58cca5f3760856f2723d11f6093778eccaae402fe12b1ee43ee7344c09502228",
+      "members": [
+        "refresh_001/write/preimages/hia/tests/fixtures/timestamp_calendar/default_projection.json"
+      ],
+      "raw_bytes": 197322
+    },
+    {
+      "path": "raw_evidence/refresh_001/write/preimages/hia/tests/fixtures/timestamp_deadline.tar.gz",
+      "group": "refresh_001/write/preimages/hia/tests/fixtures/timestamp_deadline",
+      "bytes": 24282,
+      "sha256": "b0e4367479260160861e554e308209e0c2f03f52fb9bba2191bcede3740178ef",
+      "members": [
+        "refresh_001/write/preimages/hia/tests/fixtures/timestamp_deadline/default_projection.json"
+      ],
+      "raw_bytes": 180609
+    },
+    {
+      "path": "raw_evidence/refresh_001/write/preimages/hia/tests/fixtures/timestamp_epoch.tar.gz",
+      "group": "refresh_001/write/preimages/hia/tests/fixtures/timestamp_epoch",
+      "bytes": 27256,
+      "sha256": "7fe6071760fce4854d6d644ccff376dda3947085ab72bde4018a0c1989f34f13",
+      "members": [
+        "refresh_001/write/preimages/hia/tests/fixtures/timestamp_epoch/default_projection.json"
+      ],
+      "raw_bytes": 197319
+    },
+    {
+      "path": "raw_evidence/refresh_001/write/preimages/hia/tests/fixtures/timestamp_format.tar.gz",
+      "group": "refresh_001/write/preimages/hia/tests/fixtures/timestamp_format",
+      "bytes": 27384,
+      "sha256": "20032a2b32497718fa53696a9b9868b47c952410deab6c8f8ff8b3113f53a63e",
+      "members": [
+        "refresh_001/write/preimages/hia/tests/fixtures/timestamp_format/default_projection.json"
+      ],
+      "raw_bytes": 197320
+    },
+    {
+      "path": "raw_evidence/refresh_001/write/preimages/hia/tests/fixtures/timestamp_validation.tar.gz",
+      "group": "refresh_001/write/preimages/hia/tests/fixtures/timestamp_validation",
+      "bytes": 24153,
+      "sha256": "c074fc1859bdb08afb723480a060a16ccc21519b7248e1fa8a8f670587007918",
+      "members": [
+        "refresh_001/write/preimages/hia/tests/fixtures/timestamp_validation/default_projection.json"
+      ],
+      "raw_bytes": 179379
+    },
+    {
+      "path": "raw_evidence/resumption_preflight_002.tar.gz",
+      "group": "resumption_preflight_002",
+      "bytes": 3887,
+      "sha256": "fb843cb5cbd6dc6dd65ab37014114beedacf94a55a040d45fcb7a5e7e0fbe5f3",
+      "members": [
+        "resumption_preflight_002/RESULT.json",
+        "resumption_preflight_002/ROOT_SOURCE_REVIEW.json",
+        "resumption_preflight_002/SOURCE_THREE_FILE_DIFF.patch"
+      ],
+      "raw_bytes": 12761
+    },
+    {
+      "path": "raw_evidence/source_commits_001.tar.gz",
+      "group": "source_commits_001",
+      "bytes": 3778,
+      "sha256": "76f40d91889ffedf40c6aedae9d4be9c9252f5bd8f9815f975ac50f79913ddeb",
+      "members": [
+        "source_commits_001/RECEIPT.json",
+        "source_commits_001/add_bindings.stderr",
+        "source_commits_001/add_bindings.stdout",
+        "source_commits_001/add_formatter.stderr",
+        "source_commits_001/add_formatter.stdout",
+        "source_commits_001/branch.stderr",
+        "source_commits_001/branch.stdout",
+        "source_commits_001/changed_before.stderr",
+        "source_commits_001/changed_before.stdout",
+        "source_commits_001/commit_bindings.stderr",
+        "source_commits_001/commit_bindings.stdout",
+        "source_commits_001/commit_formatter.stderr",
+        "source_commits_001/commit_formatter.stdout",
+        "source_commits_001/commit_identity.stderr",
+        "source_commits_001/commit_identity.stdout",
+        "source_commits_001/final_head.stderr",
+        "source_commits_001/final_head.stdout",
+        "source_commits_001/final_tree.stderr",
+        "source_commits_001/final_tree.stdout",
+        "source_commits_001/formatter_head.stderr",
+        "source_commits_001/formatter_head.stdout",
+        "source_commits_001/head_before.stderr",
+        "source_commits_001/head_before.stdout",
+        "source_commits_001/paths_after.stderr",
+        "source_commits_001/paths_after.stdout",
+        "source_commits_001/staged_before.stderr",
+        "source_commits_001/staged_before.stdout",
+        "source_commits_001/status_after.stderr",
+        "source_commits_001/status_after.stdout",
+        "source_commits_001/untracked_before.stderr",
+        "source_commits_001/untracked_before.stdout"
+      ],
+      "raw_bytes": 33693
+    },
+    {
+      "path": "raw_evidence/source_commits_001/committed_blob_verification/hia/control_contracts.tar.gz",
+      "group": "source_commits_001/committed_blob_verification/hia/control_contracts",
+      "bytes": 287038,
+      "sha256": "de3a80ca611cf13086119030a74e86c31bf7d66c9f28b8784fb0184b1b36a820",
+      "members": [
+        "source_commits_001/blob_10.stderr",
+        "source_commits_001/blob_10.stdout",
+        "source_commits_001/blob_11.stderr",
+        "source_commits_001/blob_11.stdout",
+        "source_commits_001/blob_12.stderr",
+        "source_commits_001/blob_12.stdout",
+        "source_commits_001/blob_13.stderr",
+        "source_commits_001/blob_13.stdout",
+        "source_commits_001/blob_14.stderr",
+        "source_commits_001/blob_14.stdout",
+        "source_commits_001/blob_15.stderr",
+        "source_commits_001/blob_15.stdout",
+        "source_commits_001/blob_16.stderr",
+        "source_commits_001/blob_16.stdout",
+        "source_commits_001/blob_17.stderr",
+        "source_commits_001/blob_17.stdout",
+        "source_commits_001/blob_18.stderr",
+        "source_commits_001/blob_18.stdout",
+        "source_commits_001/blob_19.stderr",
+        "source_commits_001/blob_19.stdout",
+        "source_commits_001/blob_20.stderr",
+        "source_commits_001/blob_20.stdout",
+        "source_commits_001/blob_21.stderr",
+        "source_commits_001/blob_21.stdout",
+        "source_commits_001/blob_22.stderr",
+        "source_commits_001/blob_22.stdout",
+        "source_commits_001/blob_7.stderr",
+        "source_commits_001/blob_7.stdout",
+        "source_commits_001/blob_8.stderr",
+        "source_commits_001/blob_8.stdout",
+        "source_commits_001/blob_9.stderr",
+        "source_commits_001/blob_9.stdout"
+      ],
+      "raw_bytes": 1024675
+    },
+    {
+      "path": "raw_evidence/source_commits_001/committed_blob_verification/hia/other_inputs.tar.gz",
+      "group": "source_commits_001/committed_blob_verification/hia/other_inputs",
+      "bytes": 241523,
+      "sha256": "8a4cc64f517cec6db7ed8fbe04b5d02dcbd5db3618a918523fa89ece036478d2",
+      "members": [
+        "source_commits_001/blob_0.stderr",
+        "source_commits_001/blob_0.stdout",
+        "source_commits_001/blob_1.stderr",
+        "source_commits_001/blob_1.stdout",
+        "source_commits_001/blob_2.stderr",
+        "source_commits_001/blob_2.stdout",
+        "source_commits_001/blob_23.stderr",
+        "source_commits_001/blob_23.stdout",
+        "source_commits_001/blob_24.stderr",
+        "source_commits_001/blob_24.stdout",
+        "source_commits_001/blob_25.stderr",
+        "source_commits_001/blob_25.stdout",
+        "source_commits_001/blob_26.stderr",
+        "source_commits_001/blob_26.stdout",
+        "source_commits_001/blob_27.stderr",
+        "source_commits_001/blob_27.stdout",
+        "source_commits_001/blob_28.stderr",
+        "source_commits_001/blob_28.stdout",
+        "source_commits_001/blob_29.stderr",
+        "source_commits_001/blob_29.stdout",
+        "source_commits_001/blob_3.stderr",
+        "source_commits_001/blob_3.stdout",
+        "source_commits_001/blob_30.stderr",
+        "source_commits_001/blob_30.stdout",
+        "source_commits_001/blob_31.stderr",
+        "source_commits_001/blob_31.stdout",
+        "source_commits_001/blob_32.stderr",
+        "source_commits_001/blob_32.stdout",
+        "source_commits_001/blob_33.stderr",
+        "source_commits_001/blob_33.stdout",
+        "source_commits_001/blob_34.stderr",
+        "source_commits_001/blob_34.stdout",
+        "source_commits_001/blob_35.stderr",
+        "source_commits_001/blob_35.stdout",
+        "source_commits_001/blob_36.stderr",
+        "source_commits_001/blob_36.stdout",
+        "source_commits_001/blob_37.stderr",
+        "source_commits_001/blob_37.stdout",
+        "source_commits_001/blob_38.stderr",
+        "source_commits_001/blob_38.stdout",
+        "source_commits_001/blob_39.stderr",
+        "source_commits_001/blob_39.stdout",
+        "source_commits_001/blob_4.stderr",
+        "source_commits_001/blob_4.stdout",
+        "source_commits_001/blob_40.stderr",
+        "source_commits_001/blob_40.stdout",
+        "source_commits_001/blob_41.stderr",
+        "source_commits_001/blob_41.stdout",
+        "source_commits_001/blob_42.stderr",
+        "source_commits_001/blob_42.stdout",
+        "source_commits_001/blob_43.stderr",
+        "source_commits_001/blob_43.stdout",
+        "source_commits_001/blob_44.stderr",
+        "source_commits_001/blob_44.stdout",
+        "source_commits_001/blob_45.stderr",
+        "source_commits_001/blob_45.stdout",
+        "source_commits_001/blob_46.stderr",
+        "source_commits_001/blob_46.stdout",
+        "source_commits_001/blob_47.stderr",
+        "source_commits_001/blob_47.stdout",
+        "source_commits_001/blob_48.stderr",
+        "source_commits_001/blob_48.stdout",
+        "source_commits_001/blob_49.stderr",
+        "source_commits_001/blob_49.stdout",
+        "source_commits_001/blob_5.stderr",
+        "source_commits_001/blob_5.stdout",
+        "source_commits_001/blob_50.stderr",
+        "source_commits_001/blob_50.stdout",
+        "source_commits_001/blob_51.stderr",
+        "source_commits_001/blob_51.stdout",
+        "source_commits_001/blob_52.stderr",
+        "source_commits_001/blob_52.stdout",
+        "source_commits_001/blob_53.stderr",
+        "source_commits_001/blob_53.stdout",
+        "source_commits_001/blob_54.stderr",
+        "source_commits_001/blob_54.stdout",
+        "source_commits_001/blob_55.stderr",
+        "source_commits_001/blob_55.stdout",
+        "source_commits_001/blob_6.stderr",
+        "source_commits_001/blob_6.stdout",
+        "source_commits_001/blob_63.stderr",
+        "source_commits_001/blob_63.stdout",
+        "source_commits_001/blob_64.stderr",
+        "source_commits_001/blob_64.stdout",
+        "source_commits_001/blob_65.stderr",
+        "source_commits_001/blob_65.stdout",
+        "source_commits_001/blob_66.stderr",
+        "source_commits_001/blob_66.stdout",
+        "source_commits_001/blob_67.stderr",
+        "source_commits_001/blob_67.stdout",
+        "source_commits_001/blob_68.stderr",
+        "source_commits_001/blob_68.stdout",
+        "source_commits_001/blob_69.stderr",
+        "source_commits_001/blob_69.stdout"
+      ],
+      "raw_bytes": 897892
+    },
+    {
+      "path": "raw_evidence/source_commits_001/committed_blob_verification/hia/tests/fixtures/model_metadata_lookup.tar.gz",
+      "group": "source_commits_001/committed_blob_verification/hia/tests/fixtures/model_metadata_lookup",
+      "bytes": 24880,
+      "sha256": "99bec05354c3e99cf475b5d66f32a996b617bb487e377adde9cce148a9cc7b34",
+      "members": [
+        "source_commits_001/blob_56.stderr",
+        "source_commits_001/blob_56.stdout"
+      ],
+      "raw_bytes": 184522
+    },
+    {
+      "path": "raw_evidence/source_commits_001/committed_blob_verification/hia/tests/fixtures/timestamp_arithmetic.tar.gz",
+      "group": "source_commits_001/committed_blob_verification/hia/tests/fixtures/timestamp_arithmetic",
+      "bytes": 27354,
+      "sha256": "8e1e32a41770f24804922df7bf502331c3cde470a71ded43ba3a8a62bfaa262f",
+      "members": [
+        "source_commits_001/blob_57.stderr",
+        "source_commits_001/blob_57.stdout"
+      ],
+      "raw_bytes": 198414
+    },
+    {
+      "path": "raw_evidence/source_commits_001/committed_blob_verification/hia/tests/fixtures/timestamp_calendar.tar.gz",
+      "group": "source_commits_001/committed_blob_verification/hia/tests/fixtures/timestamp_calendar",
+      "bytes": 27486,
+      "sha256": "092a9b33554ae4929d46610f711c8959d0b2d6e59140a1d707e54e65a672af03",
+      "members": [
+        "source_commits_001/blob_58.stderr",
+        "source_commits_001/blob_58.stdout"
+      ],
+      "raw_bytes": 198412
+    },
+    {
+      "path": "raw_evidence/source_commits_001/committed_blob_verification/hia/tests/fixtures/timestamp_deadline.tar.gz",
+      "group": "source_commits_001/committed_blob_verification/hia/tests/fixtures/timestamp_deadline",
+      "bytes": 24402,
+      "sha256": "1a6a37077a3243236475ae5520fbad8386203ead34236d57f93c7ed995554a49",
+      "members": [
+        "source_commits_001/blob_59.stderr",
+        "source_commits_001/blob_59.stdout"
+      ],
+      "raw_bytes": 182026
+    },
+    {
+      "path": "raw_evidence/source_commits_001/committed_blob_verification/hia/tests/fixtures/timestamp_epoch.tar.gz",
+      "group": "source_commits_001/committed_blob_verification/hia/tests/fixtures/timestamp_epoch",
+      "bytes": 27351,
+      "sha256": "ac339610d055ea1f9d94048067f46a76e59916e692f0a7b3b96fd724f9804a12",
+      "members": [
+        "source_commits_001/blob_60.stderr",
+        "source_commits_001/blob_60.stdout"
+      ],
+      "raw_bytes": 198409
+    },
+    {
+      "path": "raw_evidence/source_commits_001/committed_blob_verification/hia/tests/fixtures/timestamp_format.tar.gz",
+      "group": "source_commits_001/committed_blob_verification/hia/tests/fixtures/timestamp_format",
+      "bytes": 27485,
+      "sha256": "ccb397ea9e07a40b53de39ae180af7b7e8d5a8ec6aa52e34cf86b8517d7a3d5b",
+      "members": [
+        "source_commits_001/blob_61.stderr",
+        "source_commits_001/blob_61.stdout"
+      ],
+      "raw_bytes": 198410
+    },
+    {
+      "path": "raw_evidence/source_commits_001/committed_blob_verification/hia/tests/fixtures/timestamp_validation.tar.gz",
+      "group": "source_commits_001/committed_blob_verification/hia/tests/fixtures/timestamp_validation",
+      "bytes": 24272,
+      "sha256": "56f6d89650ebc7d7097a3b0f66b55bf277056be1c9112cb8865da2e093fa32d5",
+      "members": [
+        "source_commits_001/blob_62.stderr",
+        "source_commits_001/blob_62.stdout"
+      ],
+      "raw_bytes": 180796
+    },
+    {
+      "path": "raw_evidence/source_commits_001/committed_blob_verification/scripts.tar.gz",
+      "group": "source_commits_001/committed_blob_verification/scripts",
+      "bytes": 18052,
+      "sha256": "0e16d1dfd21c1fd497c8fbbf95b2ea0439036679a275136144db245e4de496d9",
+      "members": [
+        "source_commits_001/blob_70.stderr",
+        "source_commits_001/blob_70.stdout",
+        "source_commits_001/blob_71.stderr",
+        "source_commits_001/blob_71.stdout"
+      ],
+      "raw_bytes": 86301
+    },
+    {
+      "path": "raw_evidence/tooling_002.tar.gz",
+      "group": "tooling_002",
+      "bytes": 5152,
+      "sha256": "ba1d8ea3f4862ed64a276bd2df76e7368588111245d7af888391c07b3a201f98",
+      "members": [
+        "tooling_002/RECEIPT.json",
+        "tooling_002/STEPS.json",
+        "tooling_002/fmt.stderr",
+        "tooling_002/fmt.stdout",
+        "tooling_002/python_fix.stderr",
+        "tooling_002/python_fix.stdout"
+      ],
+      "raw_bytes": 22956
+    },
+    {
+      "path": "raw_evidence/tooling_002/after/hia/control_contracts.tar.gz",
+      "group": "tooling_002/after/hia/control_contracts",
+      "bytes": 286159,
+      "sha256": "8d8b8ca0cb4a9fe6f54e63778c572ecb734014bbb2cc84c191d9779146ef95f8",
+      "members": [
+        "tooling_002/after/hia/control_candidate_digest.buffer_contract.json",
+        "tooling_002/after/hia/control_cart.buffer_contract.json",
+        "tooling_002/after/hia/control_collect_snapshot.buffer_contract.json",
+        "tooling_002/after/hia/control_finalize.buffer_contract.json",
+        "tooling_002/after/hia/control_grant_request_digest.buffer_contract.json",
+        "tooling_002/after/hia/control_grant_requests.buffer_contract.json",
+        "tooling_002/after/hia/control_journal_anchor.buffer_contract.json",
+        "tooling_002/after/hia/control_ndu_binding.buffer_contract.json",
+        "tooling_002/after/hia/control_ndu_evaluation_digest.buffer_contract.json",
+        "tooling_002/after/hia/control_owner_set_digest.buffer_contract.json",
+        "tooling_002/after/hia/control_plan_receipt_digest.buffer_contract.json",
+        "tooling_002/after/hia/control_planner_journal.buffer_contract.json",
+        "tooling_002/after/hia/control_prepare_plan.buffer_contract.json",
+        "tooling_002/after/hia/control_prepared_plan_digest.buffer_contract.json",
+        "tooling_002/after/hia/control_snapshot_digest.buffer_contract.json",
+        "tooling_002/after/hia/control_state_apply.buffer_contract.json"
+      ],
+      "raw_bytes": 1024675
+    },
+    {
+      "path": "raw_evidence/tooling_002/after/hia/other_inputs.tar.gz",
+      "group": "tooling_002/after/hia/other_inputs",
+      "bytes": 237799,
+      "sha256": "1cb22a5d761ff2c09afe1699a32e4eb4c33fdd8cc829c53758dfcb5259976fc3",
+      "members": [
+        "tooling_002/after/hia/agent_run_context.buffer_contract.json",
+        "tooling_002/after/hia/agent_run_transition.buffer_contract.json",
+        "tooling_002/after/hia/agentd_intuition_parity.buffer_contract.json",
+        "tooling_002/after/hia/binary64_affine.buffer_contract.json",
+        "tooling_002/after/hia/cargo_owned_object.rs",
+        "tooling_002/after/hia/cognitive_learned_order.buffer_contract.json",
+        "tooling_002/after/hia/compact_loss_accounting.buffer_contract.json",
+        "tooling_002/after/hia/example_validation.buffer_contract.json",
+        "tooling_002/after/hia/external_system_manifest_encoding.buffer_contract.json",
+        "tooling_002/after/hia/fleet_lease.buffer_contract.json",
+        "tooling_002/after/hia/joint_action_table_owner.buffer_contract.json",
+        "tooling_002/after/hia/knowledge_support_normalize.buffer_contract.json",
+        "tooling_002/after/hia/memory_compact_replay.buffer_contract.json",
+        "tooling_002/after/hia/memory_engram_active_confidence.buffer_contract.json",
+        "tooling_002/after/hia/memory_engram_confidence.buffer_contract.json",
+        "tooling_002/after/hia/memory_engram_path_compare.buffer_contract.json",
+        "tooling_002/after/hia/memory_engram_resource_budget.buffer_contract.json",
+        "tooling_002/after/hia/memory_engram_sparse_select.buffer_contract.json",
+        "tooling_002/after/hia/memory_projection_canonicalize.buffer_contract.json",
+        "tooling_002/after/hia/memory_projection_digest.buffer_contract.json",
+        "tooling_002/after/hia/model_cache_freshness.buffer_contract.json",
+        "tooling_002/after/hia/model_metadata_lookup.buffer_contract.json",
+        "tooling_002/after/hia/ndu_aggregation.buffer_contract.json",
+        "tooling_002/after/hia/ndu_candidate_admission.buffer_contract.json",
+        "tooling_002/after/hia/ndu_coefficient_profile.buffer_contract.json",
+        "tooling_002/after/hia/neuron_temporal_trace.buffer_contract.json",
+        "tooling_002/after/hia/operations_owner_handoff.buffer_contract.json",
+        "tooling_002/after/hia/production_authority_validation.buffer_contract.json",
+        "tooling_002/after/hia/production_cognitive_receipt_validation.buffer_contract.json",
+        "tooling_002/after/hia/production_final_use_dispatch_binding.buffer_contract.json",
+        "tooling_002/after/hia/production_lease_head.buffer_contract.json",
+        "tooling_002/after/hia/production_queued_receipt_binding.buffer_contract.json",
+        "tooling_002/after/hia/production_reconciliation_batch.buffer_contract.json",
+        "tooling_002/after/hia/prompt_local_shadow.buffer_contract.json",
+        "tooling_002/after/hia/prompt_local_shadow_encoding.buffer_contract.json",
+        "tooling_002/after/hia/prompt_portfolio_step.buffer_contract.json",
+        "tooling_002/after/hia/sqlite_reconcile_transaction.buffer_contract.json",
+        "tooling_002/after/hia/tabular_cell_bounds.buffer_contract.json",
+        "tooling_002/after/hia/tabular_grid_lookup.buffer_contract.json",
+        "tooling_002/after/hia/tabular_statistics.buffer_contract.json",
+        "tooling_002/after/hia/timestamp_arithmetic.buffer_contract.json",
+        "tooling_002/after/hia/timestamp_calendar.buffer_contract.json",
+        "tooling_002/after/hia/timestamp_deadline.buffer_contract.json",
+        "tooling_002/after/hia/timestamp_epoch.buffer_contract.json",
+        "tooling_002/after/hia/timestamp_format.buffer_contract.json",
+        "tooling_002/after/hia/timestamp_validation.buffer_contract.json",
+        "tooling_002/after/hia/world_model_probabilities.buffer_contract.json"
+      ],
+      "raw_bytes": 897892
+    },
+    {
+      "path": "raw_evidence/tooling_002/after/hia/tests/fixtures/model_metadata_lookup.tar.gz",
+      "group": "tooling_002/after/hia/tests/fixtures/model_metadata_lookup",
+      "bytes": 24890,
+      "sha256": "88bc9681cc039c113535b21a90555c6dcc17d2e911b3b38c172830b30f190463",
+      "members": [
+        "tooling_002/after/hia/tests/fixtures/model_metadata_lookup/default_projection.json"
+      ],
+      "raw_bytes": 184522
+    },
+    {
+      "path": "raw_evidence/tooling_002/after/hia/tests/fixtures/timestamp_arithmetic.tar.gz",
+      "group": "tooling_002/after/hia/tests/fixtures/timestamp_arithmetic",
+      "bytes": 27361,
+      "sha256": "c8ce62e590b984105df038f0ba2ff5ea7dc190429325908b21cf27278b63a12a",
+      "members": [
+        "tooling_002/after/hia/tests/fixtures/timestamp_arithmetic/default_projection.json"
+      ],
+      "raw_bytes": 198414
+    },
+    {
+      "path": "raw_evidence/tooling_002/after/hia/tests/fixtures/timestamp_calendar.tar.gz",
+      "group": "tooling_002/after/hia/tests/fixtures/timestamp_calendar",
+      "bytes": 27493,
+      "sha256": "8583b841fa0c383fe4675225a0b4bc1fa0ca099e34c702e09e96c5d95c219633",
+      "members": [
+        "tooling_002/after/hia/tests/fixtures/timestamp_calendar/default_projection.json"
+      ],
+      "raw_bytes": 198412
+    },
+    {
+      "path": "raw_evidence/tooling_002/after/hia/tests/fixtures/timestamp_deadline.tar.gz",
+      "group": "tooling_002/after/hia/tests/fixtures/timestamp_deadline",
+      "bytes": 24410,
+      "sha256": "cacf82cca4447169a4f58304345bd14545a027ca4963a2bf1c7e8c8d725daaf5",
+      "members": [
+        "tooling_002/after/hia/tests/fixtures/timestamp_deadline/default_projection.json"
+      ],
+      "raw_bytes": 182026
+    },
+    {
+      "path": "raw_evidence/tooling_002/after/hia/tests/fixtures/timestamp_epoch.tar.gz",
+      "group": "tooling_002/after/hia/tests/fixtures/timestamp_epoch",
+      "bytes": 27358,
+      "sha256": "10872f1cfa9dc62880e9328db62b9a5e5578bf6478063f7aefe21421d6c3e0d0",
+      "members": [
+        "tooling_002/after/hia/tests/fixtures/timestamp_epoch/default_projection.json"
+      ],
+      "raw_bytes": 198409
+    },
+    {
+      "path": "raw_evidence/tooling_002/after/hia/tests/fixtures/timestamp_format.tar.gz",
+      "group": "tooling_002/after/hia/tests/fixtures/timestamp_format",
+      "bytes": 27491,
+      "sha256": "bfab5e6ea7d11747333e6e853b91fef4ba061da61753ab184fe5d9abe9195899",
+      "members": [
+        "tooling_002/after/hia/tests/fixtures/timestamp_format/default_projection.json"
+      ],
+      "raw_bytes": 198410
+    },
+    {
+      "path": "raw_evidence/tooling_002/after/hia/tests/fixtures/timestamp_validation.tar.gz",
+      "group": "tooling_002/after/hia/tests/fixtures/timestamp_validation",
+      "bytes": 24279,
+      "sha256": "2caa51ab61cd71074f35e0f3e12a62c4e6288b0adcb15d4aa15a61c3d15d18a9",
+      "members": [
+        "tooling_002/after/hia/tests/fixtures/timestamp_validation/default_projection.json"
+      ],
+      "raw_bytes": 180796
+    },
+    {
+      "path": "raw_evidence/tooling_002/after/scripts.tar.gz",
+      "group": "tooling_002/after/scripts",
+      "bytes": 18036,
+      "sha256": "d982e8559262c57c98e7f14de2d327b9d945fd180c1186b90295211368c6dc57",
+      "members": [
+        "tooling_002/after/scripts/format.py",
+        "tooling_002/after/scripts/test_hepta_format_scope.py"
+      ],
+      "raw_bytes": 86301
+    },
+    {
+      "path": "raw_evidence/tooling_002/before/hia/control_contracts.tar.gz",
+      "group": "tooling_002/before/hia/control_contracts",
+      "bytes": 286154,
+      "sha256": "c85c915d19e6d5bcd1bfc133e348cda7e57acf80d8371a75fa44df6b4be7d7ec",
+      "members": [
+        "tooling_002/before/hia/control_candidate_digest.buffer_contract.json",
+        "tooling_002/before/hia/control_cart.buffer_contract.json",
+        "tooling_002/before/hia/control_collect_snapshot.buffer_contract.json",
+        "tooling_002/before/hia/control_finalize.buffer_contract.json",
+        "tooling_002/before/hia/control_grant_request_digest.buffer_contract.json",
+        "tooling_002/before/hia/control_grant_requests.buffer_contract.json",
+        "tooling_002/before/hia/control_journal_anchor.buffer_contract.json",
+        "tooling_002/before/hia/control_ndu_binding.buffer_contract.json",
+        "tooling_002/before/hia/control_ndu_evaluation_digest.buffer_contract.json",
+        "tooling_002/before/hia/control_owner_set_digest.buffer_contract.json",
+        "tooling_002/before/hia/control_plan_receipt_digest.buffer_contract.json",
+        "tooling_002/before/hia/control_planner_journal.buffer_contract.json",
+        "tooling_002/before/hia/control_prepare_plan.buffer_contract.json",
+        "tooling_002/before/hia/control_prepared_plan_digest.buffer_contract.json",
+        "tooling_002/before/hia/control_snapshot_digest.buffer_contract.json",
+        "tooling_002/before/hia/control_state_apply.buffer_contract.json"
+      ],
+      "raw_bytes": 1024675
+    },
+    {
+      "path": "raw_evidence/tooling_002/before/hia/other_inputs.tar.gz",
+      "group": "tooling_002/before/hia/other_inputs",
+      "bytes": 237802,
+      "sha256": "c0a8fe03943d552e960f2cae4dcc626b007cb4274dcc8731a87e552672513041",
+      "members": [
+        "tooling_002/before/hia/agent_run_context.buffer_contract.json",
+        "tooling_002/before/hia/agent_run_transition.buffer_contract.json",
+        "tooling_002/before/hia/agentd_intuition_parity.buffer_contract.json",
+        "tooling_002/before/hia/binary64_affine.buffer_contract.json",
+        "tooling_002/before/hia/cargo_owned_object.rs",
+        "tooling_002/before/hia/cognitive_learned_order.buffer_contract.json",
+        "tooling_002/before/hia/compact_loss_accounting.buffer_contract.json",
+        "tooling_002/before/hia/example_validation.buffer_contract.json",
+        "tooling_002/before/hia/external_system_manifest_encoding.buffer_contract.json",
+        "tooling_002/before/hia/fleet_lease.buffer_contract.json",
+        "tooling_002/before/hia/joint_action_table_owner.buffer_contract.json",
+        "tooling_002/before/hia/knowledge_support_normalize.buffer_contract.json",
+        "tooling_002/before/hia/memory_compact_replay.buffer_contract.json",
+        "tooling_002/before/hia/memory_engram_active_confidence.buffer_contract.json",
+        "tooling_002/before/hia/memory_engram_confidence.buffer_contract.json",
+        "tooling_002/before/hia/memory_engram_path_compare.buffer_contract.json",
+        "tooling_002/before/hia/memory_engram_resource_budget.buffer_contract.json",
+        "tooling_002/before/hia/memory_engram_sparse_select.buffer_contract.json",
+        "tooling_002/before/hia/memory_projection_canonicalize.buffer_contract.json",
+        "tooling_002/before/hia/memory_projection_digest.buffer_contract.json",
+        "tooling_002/before/hia/model_cache_freshness.buffer_contract.json",
+        "tooling_002/before/hia/model_metadata_lookup.buffer_contract.json",
+        "tooling_002/before/hia/ndu_aggregation.buffer_contract.json",
+        "tooling_002/before/hia/ndu_candidate_admission.buffer_contract.json",
+        "tooling_002/before/hia/ndu_coefficient_profile.buffer_contract.json",
+        "tooling_002/before/hia/neuron_temporal_trace.buffer_contract.json",
+        "tooling_002/before/hia/operations_owner_handoff.buffer_contract.json",
+        "tooling_002/before/hia/production_authority_validation.buffer_contract.json",
+        "tooling_002/before/hia/production_cognitive_receipt_validation.buffer_contract.json",
+        "tooling_002/before/hia/production_final_use_dispatch_binding.buffer_contract.json",
+        "tooling_002/before/hia/production_lease_head.buffer_contract.json",
+        "tooling_002/before/hia/production_queued_receipt_binding.buffer_contract.json",
+        "tooling_002/before/hia/production_reconciliation_batch.buffer_contract.json",
+        "tooling_002/before/hia/prompt_local_shadow.buffer_contract.json",
+        "tooling_002/before/hia/prompt_local_shadow_encoding.buffer_contract.json",
+        "tooling_002/before/hia/prompt_portfolio_step.buffer_contract.json",
+        "tooling_002/before/hia/sqlite_reconcile_transaction.buffer_contract.json",
+        "tooling_002/before/hia/tabular_cell_bounds.buffer_contract.json",
+        "tooling_002/before/hia/tabular_grid_lookup.buffer_contract.json",
+        "tooling_002/before/hia/tabular_statistics.buffer_contract.json",
+        "tooling_002/before/hia/timestamp_arithmetic.buffer_contract.json",
+        "tooling_002/before/hia/timestamp_calendar.buffer_contract.json",
+        "tooling_002/before/hia/timestamp_deadline.buffer_contract.json",
+        "tooling_002/before/hia/timestamp_epoch.buffer_contract.json",
+        "tooling_002/before/hia/timestamp_format.buffer_contract.json",
+        "tooling_002/before/hia/timestamp_validation.buffer_contract.json",
+        "tooling_002/before/hia/world_model_probabilities.buffer_contract.json"
+      ],
+      "raw_bytes": 897892
+    },
+    {
+      "path": "raw_evidence/tooling_002/before/hia/tests/fixtures/model_metadata_lookup.tar.gz",
+      "group": "tooling_002/before/hia/tests/fixtures/model_metadata_lookup",
+      "bytes": 24891,
+      "sha256": "470d7090515cd7f2e76e2d59bb11d03c93d423ab8754d28d55be590501244277",
+      "members": [
+        "tooling_002/before/hia/tests/fixtures/model_metadata_lookup/default_projection.json"
+      ],
+      "raw_bytes": 184522
+    },
+    {
+      "path": "raw_evidence/tooling_002/before/hia/tests/fixtures/timestamp_arithmetic.tar.gz",
+      "group": "tooling_002/before/hia/tests/fixtures/timestamp_arithmetic",
+      "bytes": 27362,
+      "sha256": "7a50815867c5d997a4773a193a8450979a6e79defea869c3befea85f12a03392",
+      "members": [
+        "tooling_002/before/hia/tests/fixtures/timestamp_arithmetic/default_projection.json"
+      ],
+      "raw_bytes": 198414
+    },
+    {
+      "path": "raw_evidence/tooling_002/before/hia/tests/fixtures/timestamp_calendar.tar.gz",
+      "group": "tooling_002/before/hia/tests/fixtures/timestamp_calendar",
+      "bytes": 27494,
+      "sha256": "541ec7f16ef7fc4abc18fae5e2ecae93baa3f1dfce9a5527a58b758665adf7ef",
+      "members": [
+        "tooling_002/before/hia/tests/fixtures/timestamp_calendar/default_projection.json"
+      ],
+      "raw_bytes": 198412
+    },
+    {
+      "path": "raw_evidence/tooling_002/before/hia/tests/fixtures/timestamp_deadline.tar.gz",
+      "group": "tooling_002/before/hia/tests/fixtures/timestamp_deadline",
+      "bytes": 24411,
+      "sha256": "336a47ff3866a9f7593f9f12abcd77e1bd64cfdeb8c29a15e89cbc9bd025ca0b",
+      "members": [
+        "tooling_002/before/hia/tests/fixtures/timestamp_deadline/default_projection.json"
+      ],
+      "raw_bytes": 182026
+    },
+    {
+      "path": "raw_evidence/tooling_002/before/hia/tests/fixtures/timestamp_epoch.tar.gz",
+      "group": "tooling_002/before/hia/tests/fixtures/timestamp_epoch",
+      "bytes": 27359,
+      "sha256": "ed77c4aab4f41a6fe8ae2e81c2d56fd52495c5d1a2dbf9a9c64b1d5223f1aa87",
+      "members": [
+        "tooling_002/before/hia/tests/fixtures/timestamp_epoch/default_projection.json"
+      ],
+      "raw_bytes": 198409
+    },
+    {
+      "path": "raw_evidence/tooling_002/before/hia/tests/fixtures/timestamp_format.tar.gz",
+      "group": "tooling_002/before/hia/tests/fixtures/timestamp_format",
+      "bytes": 27493,
+      "sha256": "cfc66ecdea41828aa36d30fee5e714baa8e20e2f8f713ab973d0a590e9c386a2",
+      "members": [
+        "tooling_002/before/hia/tests/fixtures/timestamp_format/default_projection.json"
+      ],
+      "raw_bytes": 198410
+    },
+    {
+      "path": "raw_evidence/tooling_002/before/hia/tests/fixtures/timestamp_validation.tar.gz",
+      "group": "tooling_002/before/hia/tests/fixtures/timestamp_validation",
+      "bytes": 24280,
+      "sha256": "1e3de5d3bf56f86f5e7a62e14a72e655aed5ea394dd2d65227814e5b6921de1a",
+      "members": [
+        "tooling_002/before/hia/tests/fixtures/timestamp_validation/default_projection.json"
+      ],
+      "raw_bytes": 180796
+    },
+    {
+      "path": "raw_evidence/tooling_002/before/scripts.tar.gz",
+      "group": "tooling_002/before/scripts",
+      "bytes": 18027,
+      "sha256": "a637e3c0301a85881e2327efa831dad8d595e86de7ed880a1724b8293d786ed5",
+      "members": [
+        "tooling_002/before/scripts/format.py",
+        "tooling_002/before/scripts/test_hepta_format_scope.py"
+      ],
+      "raw_bytes": 86249
+    },
+    {
+      "path": "raw_evidence/validation_002.tar.gz",
+      "group": "validation_002",
+      "bytes": 9126,
+      "sha256": "2df0dfb79a0f92f50c6675a42282bece2c2e3def71d3416885e693c76ec10b15",
+      "members": [
+        "validation_002/RECEIPT.json",
+        "validation_002/SOURCE_BEFORE.json",
+        "validation_002/STEPS.json",
+        "validation_002/current_sources.stderr",
+        "validation_002/current_sources.stdout",
+        "validation_002/diff_check.stderr",
+        "validation_002/diff_check.stdout",
+        "validation_002/original_four.stderr",
+        "validation_002/original_four.stdout",
+        "validation_002/restore_exact_sdk_tests.stderr",
+        "validation_002/restore_exact_sdk_tests.stdout",
+        "validation_002/validation_matrix.stderr",
+        "validation_002/validation_matrix.stdout"
+      ],
+      "raw_bytes": 56802
+    }
+  ]
+}

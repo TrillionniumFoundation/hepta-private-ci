@@ -221,6 +221,54 @@ class FormatterScopeTests(unittest.TestCase):
         self.assertEqual(command.cwd, self.root / "codex-rs/example")
 
     @unittest.skipIf(FMT.tomllib is None, "requires Python TOML reader")
+    def test_shared_hia_object_uses_owner_edition_and_context(self):
+        workspace = self.write(
+            "codex-rs/Cargo.toml", '[workspace.package]\nedition="2024"\n'
+        )
+        self.write(
+            "codex-rs/utils/hia-native/Cargo.toml",
+            '[package]\nname="codex-utils-hia-native"\nedition.workspace=true\n',
+        )
+        configuration = self.write("codex-rs/rustfmt.toml", "max_width = 88\n")
+        source = self.write("hia/cargo_owned_object.rs", "fn selected() {}\n")
+        for edition in ("2024", "2021"):
+            workspace.write_text(f'[workspace.package]\nedition="{edition}"\n')
+            for check in (False, True):
+                with self.subTest(edition=edition, check=check):
+                    command = FMT.rust_file_command(
+                        "hia/cargo_owned_object.rs", check=check
+                    )
+                    self.assertEqual(
+                        command.args[command.args.index("--edition") + 1], edition
+                    )
+                    self.assertEqual(
+                        command.cwd, self.root / "codex-rs/utils/hia-native"
+                    )
+                    self.assertEqual(
+                        command.args[command.args.index("--config-path") + 1],
+                        str(configuration),
+                    )
+                    self.assertEqual(command.args[-1], str(source))
+                    self.assertEqual("--check" in command.args, check)
+
+    def test_shared_hia_object_requires_present_owner_manifest(self):
+        self.write("hia/cargo_owned_object.rs", "fn selected() {}\n")
+        with self.assertRaisesRegex(
+            ValueError, "shared HIA Rust owner manifest missing"
+        ):
+            FMT.rust_file_command("hia/cargo_owned_object.rs", check=True)
+
+    def test_unrelated_external_rust_does_not_inherit_hia_owner(self):
+        self.write(
+            "codex-rs/utils/hia-native/Cargo.toml",
+            '[package]\nname="codex-utils-hia-native"\nedition="2024"\n',
+        )
+        source = self.write("hia/unrelated.rs", "fn unrelated() {}\n")
+        command = FMT.rust_file_command("hia/unrelated.rs", check=True)
+        self.assertEqual(command.args[command.args.index("--edition") + 1], "2021")
+        self.assertEqual(command.cwd, source.parent)
+
+    @unittest.skipIf(FMT.tomllib is None, "requires Python TOML reader")
     def test_rust_batch_reuses_owner_edition_and_next_batch_sees_edits(self):
         workspace = self.write(
             "codex-rs/Cargo.toml", '[workspace.package]\nedition="2024"\n'

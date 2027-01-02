@@ -1,0 +1,24 @@
+{
+  "schema": "hepta.hia.common_ci.root_source_review.v1",
+  "reviewer": "root",
+  "scope": "complete three-file diff plus complete rust_file_command implementation",
+  "patch_path": "resumption_preflight_002/SOURCE_THREE_FILE_DIFF.patch",
+  "patch_sha256": "aa99a7aa36445bee3359a7afb08e94016f8608427390d67ca20e96ec8c4e0de6",
+  "patch_bytes": 6021,
+  "result": "NO_SOURCE_BLOCKER_FOUND",
+  "native_commands_run_by_reviewer": 0,
+  "checks": [
+    "Only the explicit shared hia/cargo_owned_object.rs path without an enclosing original manifest obtains the real hia-native owner.",
+    "Edition is derived by the existing cached/TOML/Cargo path, including inherited workspace editions, not hard-coded to 2024.",
+    "Configuration selection follows the owner ancestor chain and rejects resolved paths outside the repository; the existing owner cwd remains in use.",
+    "Unrelated external Rust files retain their earlier formatting context.",
+    "All three Rust array changes preserve original array elements and expected assertions and change whitespace only.",
+    "New tests exercise inherited editions 2024 and 2021, check/write mode, missing owner rejection and unrelated external file isolation."
+  ],
+  "limits": [
+    "This independent read is not a new formatter/native execution.",
+    "The 69 generated metadata files are covered by the separately retained generator and reverse-projection evidence; this root review did not independently reread every metadata field.",
+    "The source qualification remains tied to the frozen candidate at base142afe and does not assert whole-current-main native qualification."
+  ],
+  "saved_at_utc": "2027-01-02T15:38:33.205002+00:00"
+}

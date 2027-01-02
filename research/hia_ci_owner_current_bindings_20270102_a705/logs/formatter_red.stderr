@@ -1,0 +1,83 @@
+test_shared_hia_object_uses_owner_edition_and_context (__main__.FormatterScopeTests.test_shared_hia_object_uses_owner_edition_and_context) ... 
+  test_shared_hia_object_uses_owner_edition_and_context (__main__.FormatterScopeTests.test_shared_hia_object_uses_owner_edition_and_context) (edition='2024', check=False) ... FAIL
+  test_shared_hia_object_uses_owner_edition_and_context (__main__.FormatterScopeTests.test_shared_hia_object_uses_owner_edition_and_context) (edition='2024', check=True) ... FAIL
+  test_shared_hia_object_uses_owner_edition_and_context (__main__.FormatterScopeTests.test_shared_hia_object_uses_owner_edition_and_context) (edition='2021', check=False) ... FAIL
+  test_shared_hia_object_uses_owner_edition_and_context (__main__.FormatterScopeTests.test_shared_hia_object_uses_owner_edition_and_context) (edition='2021', check=True) ... FAIL
+test_shared_hia_object_requires_present_owner_manifest (__main__.FormatterScopeTests.test_shared_hia_object_requires_present_owner_manifest) ... FAIL
+test_unrelated_external_rust_does_not_inherit_hia_owner (__main__.FormatterScopeTests.test_unrelated_external_rust_does_not_inherit_hia_owner) ... ok
+
+======================================================================
+FAIL: test_shared_hia_object_uses_owner_edition_and_context (__main__.FormatterScopeTests.test_shared_hia_object_uses_owner_edition_and_context) (edition='2024', check=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/qian-qi/work/hepta-hia-ci-a705-20270102/repo_worktree003/scripts/test_hepta_format_scope.py", line 240, in test_shared_hia_object_uses_owner_edition_and_context
+    self.assertEqual(
+    ~~~~~~~~~~~~~~~~^
+        command.args[command.args.index("--edition") + 1], edition
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: '2021' != '2024'
+- 2021
+?    ^
++ 2024
+?    ^
+
+
+======================================================================
+FAIL: test_shared_hia_object_uses_owner_edition_and_context (__main__.FormatterScopeTests.test_shared_hia_object_uses_owner_edition_and_context) (edition='2024', check=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/qian-qi/work/hepta-hia-ci-a705-20270102/repo_worktree003/scripts/test_hepta_format_scope.py", line 240, in test_shared_hia_object_uses_owner_edition_and_context
+    self.assertEqual(
+    ~~~~~~~~~~~~~~~~^
+        command.args[command.args.index("--edition") + 1], edition
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: '2021' != '2024'
+- 2021
+?    ^
++ 2024
+?    ^
+
+
+======================================================================
+FAIL: test_shared_hia_object_uses_owner_edition_and_context (__main__.FormatterScopeTests.test_shared_hia_object_uses_owner_edition_and_context) (edition='2021', check=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/qian-qi/work/hepta-hia-ci-a705-20270102/repo_worktree003/scripts/test_hepta_format_scope.py", line 243, in test_shared_hia_object_uses_owner_edition_and_context
+    self.assertEqual(
+    ~~~~~~~~~~~~~~~~^
+        command.cwd, self.root / "codex-rs/utils/hia-native"
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: Posix[55 chars]matter_revision_001/tmp/tmpmurwtem1/hia') != Posix[55 chars]matter_revision_001/tmp/tmpmurwtem1/codex-rs/utils/hia-native')
+
+======================================================================
+FAIL: test_shared_hia_object_uses_owner_edition_and_context (__main__.FormatterScopeTests.test_shared_hia_object_uses_owner_edition_and_context) (edition='2021', check=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/qian-qi/work/hepta-hia-ci-a705-20270102/repo_worktree003/scripts/test_hepta_format_scope.py", line 243, in test_shared_hia_object_uses_owner_edition_and_context
+    self.assertEqual(
+    ~~~~~~~~~~~~~~~~^
+        command.cwd, self.root / "codex-rs/utils/hia-native"
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: Posix[55 chars]matter_revision_001/tmp/tmpmurwtem1/hia') != Posix[55 chars]matter_revision_001/tmp/tmpmurwtem1/codex-rs/utils/hia-native')
+
+======================================================================
+FAIL: test_shared_hia_object_requires_present_owner_manifest (__main__.FormatterScopeTests.test_shared_hia_object_requires_present_owner_manifest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/qian-qi/work/hepta-hia-ci-a705-20270102/repo_worktree003/scripts/test_hepta_format_scope.py", line 251, in test_shared_hia_object_requires_present_owner_manifest
+    with self.assertRaisesRegex(ValueError, "shared HIA Rust owner manifest missing"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.024s
+
+FAILED (failures=5)

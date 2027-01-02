@@ -3880,7 +3880,7 @@
     },
     "codex-rs/utils/hia-native/Cargo.toml": {
       "original_sha256": "162181122b8882dcc4135e2f274f72277c49f108eee42aca3ce477dec5418c59",
-      "current_sha256": "7b734193c21bb39357c5055ddfc3989f69540b20ffa54bc16c6d59a14f628ea4",
+      "current_sha256": "993ced9fe1e4e61d132f6c53969557f9ee706da64466c57ad0f1b62e439e3201",
       "changes": [
         {
           "current_start": 15,
@@ -3944,15 +3944,16 @@
         },
         {
           "current_start": 142,
-          "current_end": 143,
+          "current_end": 144,
           "current_lines": [
-            "gaussian-pairwise-frame = [\"hia-native\"]\n"
+            "gaussian-pairwise-frame = [\"hia-native\"]\n",
+            "gaussian-pairwise-forecast = [\"hia-native\"]\n"
           ],
           "original_lines": []
         },
         {
-          "current_start": 146,
-          "current_end": 150,
+          "current_start": 147,
+          "current_end": 151,
           "current_lines": [
             "native-turn-capture-state = [\"hia-native\"]\n",
             "knowledge-support-normalize = [\"hia-native\"]\n",
@@ -3965,14 +3966,19 @@
     },
     "codex-rs/utils/hia-native/build.rs": {
       "original_sha256": "39488c115f6af205668c1e7525fc3f3bbe18a904f9d1139f3b78908ac568b1ad",
-      "current_sha256": "364a9d9b8cd5fffa54c05c430f1583147227d3503a12e5560a3f92285d96d2ff",
+      "current_sha256": "f6063e5520c65003f0feb2c7cde6de352808858a203c7fa730a24430a94caf28",
       "changes": [
         {
           "current_start": 5,
-          "current_end": 62,
+          "current_end": 69,
           "current_lines": [
             "#[cfg(feature = \"gaussian-pairwise-frame\")]\n",
             "mod gaussian_owned {\n",
+            "    include!(\"../../../hia/cargo_owned_build.rs\");\n",
+            "}\n",
+            "\n",
+            "#[cfg(feature = \"gaussian-pairwise-forecast\")]\n",
+            "mod gaussian_forecast_owned {\n",
             "    include!(\"../../../hia/cargo_owned_build.rs\");\n",
             "}\n",
             "\n",
@@ -4001,6 +4007,8 @@
             "    }\n",
             "    #[cfg(feature = \"gaussian-pairwise-frame\")]\n",
             "    gaussian_owned::link_owned_native(\"gaussian_pairwise_frame\");\n",
+            "    #[cfg(feature = \"gaussian-pairwise-forecast\")]\n",
+            "    gaussian_forecast_owned::link_owned_native(\"gaussian_pairwise_forecast\");\n",
             "    if std::env::var_os(\"CARGO_FEATURE_NATIVE_TURN_CAPTURE_STATE\").is_some() {\n",
             "        link_native(\"native_turn_capture_state\");\n",
             "    }\n",
@@ -4034,8 +4042,8 @@
           ]
         },
         {
-          "current_start": 110,
-          "current_end": 113,
+          "current_start": 117,
+          "current_end": 120,
           "current_lines": [
             "    }\n",
             "    if std::env::var_os(\"CARGO_FEATURE_NDU_COEFFICIENT_PROFILE\").is_some() {\n",
@@ -4044,8 +4052,8 @@
           "original_lines": []
         },
         {
-          "current_start": 213,
-          "current_end": 222,
+          "current_start": 220,
+          "current_end": 229,
           "current_lines": [
             "    if std::env::var_os(\"CARGO_FEATURE_NEURON_F32_Q24\").is_some() {\n",
             "        link_native(\"neuron_f32_q24\");\n",
@@ -4060,8 +4068,8 @@
           "original_lines": []
         },
         {
-          "current_start": 281,
-          "current_end": 290,
+          "current_start": 288,
+          "current_end": 297,
           "current_lines": [
             "    }\n",
             "    if std::env::var_os(\"CARGO_FEATURE_EVENT_BUFFER_BATCH\").is_some() {\n",
@@ -4076,8 +4084,8 @@
           "original_lines": []
         },
         {
-          "current_start": 444,
-          "current_end": 447,
+          "current_start": 451,
+          "current_end": 454,
           "current_lines": [
             "    if std::env::var_os(\"CARGO_FEATURE_CONTROL_CART\").is_some() {\n",
             "        link_native(\"control_cart\");\n",
@@ -4086,8 +4094,8 @@
           "original_lines": []
         },
         {
-          "current_start": 456,
-          "current_end": 469,
+          "current_start": 463,
+          "current_end": 476,
           "current_lines": [
             "    if std::env::var_os(\"CARGO_FEATURE_ARG0_DISPATCH\").is_some() {\n",
             "        link_native(\"arg0_dispatch\");\n",
@@ -4109,7 +4117,7 @@
     },
     "codex-rs/utils/hia-native/src/lib.rs": {
       "original_sha256": "779b555fb3b893842130875740a763fa0b7834fb65c53d36c3133b4262c7be89",
-      "current_sha256": "09497ce62709175b800b99c79a482c21662ea96965be375503209c1b95643ddf",
+      "current_sha256": "36e0c850e77e0c7156ac2296e195c2cf70d90871b19ca622fbdf07f331344a3c",
       "changes": [
         {
           "current_start": 53,
@@ -4172,16 +4180,17 @@
         },
         {
           "current_start": 177,
-          "current_end": 179,
+          "current_end": 180,
           "current_lines": [
             "    feature = \"neuron-phase-belief\",\n",
-            "    feature = \"gaussian-pairwise-frame\",\n"
+            "    feature = \"gaussian-pairwise-frame\",\n",
+            "    feature = \"gaussian-pairwise-forecast\",\n"
           ],
           "original_lines": []
         },
         {
-          "current_start": 191,
-          "current_end": 196,
+          "current_start": 192,
+          "current_end": 197,
           "current_lines": [
             "\n",
             "#[cfg(feature = \"arg0-dispatch\")]\n",
@@ -4192,8 +4201,8 @@
           "original_lines": []
         },
         {
-          "current_start": 364,
-          "current_end": 389,
+          "current_start": 365,
+          "current_end": 390,
           "current_lines": [
             "#[cfg(feature = \"event-buffer-batch\")]\n",
             "mod event_buffer_batch;\n",
@@ -4224,8 +4233,8 @@
           "original_lines": []
         },
         {
-          "current_start": 514,
-          "current_end": 536,
+          "current_start": 515,
+          "current_end": 537,
           "current_lines": [
             "#[cfg(feature = \"neuron-f32-q24\")]\n",
             "mod neuron_f32_q24;\n",
@@ -4253,19 +4262,26 @@
           "original_lines": []
         },
         {
-          "current_start": 540,
-          "current_end": 544,
+          "current_start": 541,
+          "current_end": 552,
           "current_lines": [
             "#[cfg(feature = \"gaussian-pairwise-frame\")]\n",
             "mod gaussian_pairwise_frame;\n",
             "#[cfg(feature = \"gaussian-pairwise-frame\")]\n",
-            "pub use gaussian_pairwise_frame::gaussian_pairwise_frame;\n"
+            "pub use gaussian_pairwise_frame::gaussian_pairwise_frame;\n",
+            "\n",
+            "#[cfg(feature = \"gaussian-pairwise-forecast\")]\n",
+            "mod gaussian_pairwise_forecast;\n",
+            "#[cfg(feature = \"gaussian-pairwise-forecast\")]\n",
+            "pub use gaussian_pairwise_forecast::GAUSSIAN_PAIRWISE_FORECAST_ARCHIVE_SHA256;\n",
+            "#[cfg(feature = \"gaussian-pairwise-forecast\")]\n",
+            "pub use gaussian_pairwise_forecast::gaussian_pairwise_forecast;\n"
           ],
           "original_lines": []
         },
         {
-          "current_start": 703,
-          "current_end": 708,
+          "current_start": 711,
+          "current_end": 716,
           "current_lines": [
             "\n",
             "#[cfg(feature = \"ndu-coefficient-profile\")]\n",
@@ -4276,8 +4292,8 @@
           "original_lines": []
         },
         {
-          "current_start": 881,
-          "current_end": 886,
+          "current_start": 889,
+          "current_end": 894,
           "current_lines": [
             "#[cfg(feature = \"control-cart\")]\n",
             "mod control_cart;\n",
@@ -4288,8 +4304,8 @@
           "original_lines": []
         },
         {
-          "current_start": 890,
-          "current_end": 967,
+          "current_start": 898,
+          "current_end": 975,
           "current_lines": [
             "\n",
             "#[cfg(feature = \"timestamp-deadline\")]\n",
@@ -4870,7 +4886,7 @@
     },
     "hia/build.py": {
       "original_sha256": "5bde9b00febcc142f8fbcdd37db2e60228bfafe5240e1a0b3fa2d20c7634b79e",
-      "current_sha256": "ec6e355a7ae419e85950e8782e389fa522b68cf453eb23bedeaf6a3011a4af9a",
+      "current_sha256": "35d0b97939b163e83e5faeb58db1b5c38eec5e50143aceec11dcc2224d1ba303",
       "changes": [
         {
           "current_start": 4,
@@ -5191,7 +5207,7 @@
           "current_start": 549,
           "current_end": 550,
           "current_lines": [
-            "            owned = owned_profile and name == owned_backend.MODULE\n"
+            "            owned = owned_profile and name in owned_backend.MODULES\n"
           ],
           "original_lines": []
         },
@@ -5206,14 +5222,17 @@
         },
         {
           "current_start": 570,
-          "current_end": 580,
+          "current_end": 583,
           "current_lines": [
             "                if owned:\n",
             "                    row[\"object_inventory\"] = inspect_owned_object(obj.read_bytes())\n",
             "                    row[\"allocator_profile\"] = owned_profile\n",
-            "                    row[\"allocation_domain\"] = {\"maximum_live_payload_bytes\": 62984,\n",
+            "                    row[\"allocation_domain\"] = ({\"maximum_live_payload_bytes\": 62984,\n",
             "                        \"maximum_seed_allocations\": 3, \"maximum_step_allocations\": 4,\n",
             "                        \"scope\": \"source bound; allocator bookkeeping and call time measured separately\"}\n",
+            "                        if name == owned_backend.MODULE else\n",
+            "                        {\"maximum_live_payload_bytes\": 36720, \"maximum_forecast_allocations\": 3,\n",
+            "                         \"scope\": \"source bound; allocator bookkeeping and call time measured separately\"})\n",
             "                else:\n",
             "                    row[\"object_inventory\"] = (inspect_scalar_object(obj.read_bytes())\n",
             "                                               if profile == \"u64-pair-to-u64-v1\"\n",
@@ -5226,8 +5245,8 @@
           ]
         },
         {
-          "current_start": 582,
-          "current_end": 584,
+          "current_start": 585,
+          "current_end": 587,
           "current_lines": [
             "                               \"-z\", \"relro\", \"-z\", \"now\", \"--build-id=none\", \"--hash-style=gnu\",\n",
             "                               str(obj), *([\"-lc\"] if owned else []), \"-o\", str(library)]\n"
@@ -5237,8 +5256,8 @@
           ]
         },
         {
-          "current_start": 608,
-          "current_end": 610,
+          "current_start": 611,
+          "current_end": 613,
           "current_lines": [
             "                if symbols != {\"defined\": frozenset({public_symbol}),\n",
             "                               \"undefined\": frozenset({\"calloc\", \"free\"}) if owned else frozenset()}:\n"
@@ -5248,8 +5267,8 @@
           ]
         },
         {
-          "current_start": 614,
-          "current_end": 617,
+          "current_start": 617,
+          "current_end": 620,
           "current_lines": [
             "                if owned:\n",
             "                    row[\"named_owned_inventory\"] = owned_backend.inspect_named_object(named_bytes, public_symbol)\n",
@@ -5258,8 +5277,8 @@
           "original_lines": []
         },
         {
-          "current_start": 645,
-          "current_end": 646,
+          "current_start": 648,
+          "current_end": 649,
           "current_lines": [
             "                        *([\"-lc\"] if owned else []), \"-o\", str(named_library),\n"
           ],
@@ -5268,8 +5287,8 @@
           ]
         },
         {
-          "current_start": 659,
-          "current_end": 660,
+          "current_start": 662,
+          "current_end": 663,
           "current_lines": [
             "                    \"defined_symbols\": sorted(symbols[\"defined\"]), \"undefined_symbols\": sorted(symbols[\"undefined\"]),\n"
           ],
@@ -5278,8 +5297,8 @@
           ]
         },
         {
-          "current_start": 681,
-          "current_end": 682,
+          "current_start": 684,
+          "current_end": 685,
           "current_lines": [
             "                naming_builder=naming_engine, shared_builder=shared_engine, module=name)\n"
           ],
@@ -5288,8 +5307,8 @@
           ]
         },
         {
-          "current_start": 692,
-          "current_end": 693,
+          "current_start": 695,
+          "current_end": 696,
           "current_lines": [
             "            record[\"native_elf_shared_receipt_sha256\"] = shared_engine.finish([*lock[\"modules\"], *lock.get(\"platform_components\", [])])\n"
           ],
@@ -5298,8 +5317,8 @@
           ]
         },
         {
-          "current_start": 714,
-          "current_end": 751,
+          "current_start": 717,
+          "current_end": 754,
           "current_lines": [
             "        try:\n",
             "            for name, row in record[\"modules\"].items():\n",
@@ -5380,7 +5399,7 @@
     },
     "hia/toolchain.json": {
       "original_sha256": "23d14cf3c7ecb01b930e45635865bdffc3d18ce2ec4998fca833647f1087c7b6",
-      "current_sha256": "3940ed5b4dd333cb3d005e7fa1a31bc1535e469e990448cdfe390c9fd58a39a6",
+      "current_sha256": "3dc68f59dc03ffe6572e1dbb79791b29f56cca1ea8d8a13285e570f7d61a98a5",
       "changes": [
         {
           "current_start": 173,
@@ -5392,7 +5411,7 @@
         },
         {
           "current_start": 175,
-          "current_end": 200,
+          "current_end": 201,
           "current_lines": [
             "    \"model_cache_freshness\",\n",
             "    \"example_validation\",\n",
@@ -5418,27 +5437,29 @@
             "    \"memory_projection_digest\",\n",
             "    \"memory_projection_canonicalize\",\n",
             "    \"neuron_phase_belief\",\n",
-            "    \"gaussian_pairwise_frame\"\n"
+            "    \"gaussian_pairwise_frame\",\n",
+            "    \"gaussian_pairwise_forecast\"\n"
           ],
           "original_lines": [
             "    \"model_cache_freshness\"\n"
           ]
         },
         {
-          "current_start": 203,
-          "current_end": 206,
+          "current_start": 204,
+          "current_end": 208,
           "current_lines": [
             "    \"prefix_admission\": \"u64-pair-to-u64-v1\",\n",
             "    \"neuron_phase_belief\": \"borrowed-buffers-u32-v1\",\n",
-            "    \"gaussian_pairwise_frame\": \"borrowed-buffers-u32-v1\"\n"
+            "    \"gaussian_pairwise_frame\": \"borrowed-buffers-u32-v1\",\n",
+            "    \"gaussian_pairwise_forecast\": \"borrowed-buffers-u32-v1\"\n"
           ],
           "original_lines": [
             "    \"prefix_admission\": \"u64-pair-to-u64-v1\"\n"
           ]
         },
         {
-          "current_start": 215,
-          "current_end": 222,
+          "current_start": 217,
+          "current_end": 224,
           "current_lines": [
             "    \"control_candidate_digest\": \"candidate-owned-slice-extents-v1\",\n",
             "    \"model_metadata_lookup\": \"model-metadata-owned-slice-extents-v1\",\n",

@@ -1,0 +1,1058 @@
+{
+  "schema": "hepta.hia.ci.source_commits.v1",
+  "started_at_utc": "2027-01-02T15:38:53.009307+00:00",
+  "commands": [
+    {
+      "label": "head_before",
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "stdout_bytes": 41,
+      "stderr_bytes": 0
+    },
+    {
+      "label": "branch",
+      "argv": [
+        "git",
+        "branch",
+        "--show-current"
+      ],
+      "exit_code": 0,
+      "stdout_bytes": 45,
+      "stderr_bytes": 0
+    },
+    {
+      "label": "changed_before",
+      "argv": [
+        "git",
+        "diff",
+        "--name-only",
+        "--no-renames"
+      ],
+      "exit_code": 0,
+      "stdout_bytes": 3557,
+      "stderr_bytes": 0
+    },
+    {
+      "label": "staged_before",
+      "argv": [
+        "git",
+        "diff",
+        "--cached",
+        "--name-only"
+      ],
+      "exit_code": 0,
+      "stdout_bytes": 0,
+      "stderr_bytes": 0
+    },
+    {
+      "label": "untracked_before",
+      "argv": [
+        "git",
+        "ls-files",
+        "--others",
+        "--exclude-standard"
+      ],
+      "exit_code": 0,
+      "stdout_bytes": 0,
+      "stderr_bytes": 0
+    },
+    {
+      "label": "add_formatter",
+      "argv": [
+        "git",
+        "add",
+        "--",
+        "hia/cargo_owned_object.rs",
+        "scripts/format.py",
+        "scripts/test_hepta_format_scope.py"
+      ],
+      "exit_code": 0,
+      "stdout_bytes": 0,
+      "stderr_bytes": 0
+    },
+    {
+      "label": "commit_formatter",
+      "argv": [
+        "git",
+        "commit",
+        "-m",
+        "fix(format): use shared HIA module Cargo owner context"
+      ],
+      "exit_code": 0,
+      "stdout_bytes": 164,
+      "stderr_bytes": 0
+    },
+    {
+      "label": "formatter_head",
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "stdout_bytes": 41,
+      "stderr_bytes": 0
+    },
+    {
+      "label": "add_bindings",
+      "argv": [
+        "git",
+        "add",
+        "--",
+        "hia/agent_run_context.buffer_contract.json",
+        "hia/agent_run_transition.buffer_contract.json",
+        "hia/agentd_intuition_parity.buffer_contract.json",
+        "hia/binary64_affine.buffer_contract.json",
+        "hia/cognitive_learned_order.buffer_contract.json",
+        "hia/compact_loss_accounting.buffer_contract.json",
+        "hia/control_candidate_digest.buffer_contract.json",
+        "hia/control_cart.buffer_contract.json",
+        "hia/control_collect_snapshot.buffer_contract.json",
+        "hia/control_finalize.buffer_contract.json",
+        "hia/control_grant_request_digest.buffer_contract.json",
+        "hia/control_grant_requests.buffer_contract.json",
+        "hia/control_journal_anchor.buffer_contract.json",
+        "hia/control_ndu_binding.buffer_contract.json",
+        "hia/control_ndu_evaluation_digest.buffer_contract.json",
+        "hia/control_owner_set_digest.buffer_contract.json",
+        "hia/control_plan_receipt_digest.buffer_contract.json",
+        "hia/control_planner_journal.buffer_contract.json",
+        "hia/control_prepare_plan.buffer_contract.json",
+        "hia/control_prepared_plan_digest.buffer_contract.json",
+        "hia/control_snapshot_digest.buffer_contract.json",
+        "hia/control_state_apply.buffer_contract.json",
+        "hia/example_validation.buffer_contract.json",
+        "hia/external_system_manifest_encoding.buffer_contract.json",
+        "hia/fleet_lease.buffer_contract.json",
+        "hia/joint_action_table_owner.buffer_contract.json",
+        "hia/knowledge_support_normalize.buffer_contract.json",
+        "hia/memory_compact_replay.buffer_contract.json",
+        "hia/memory_engram_active_confidence.buffer_contract.json",
+        "hia/memory_engram_confidence.buffer_contract.json",
+        "hia/memory_engram_path_compare.buffer_contract.json",
+        "hia/memory_engram_resource_budget.buffer_contract.json",
+        "hia/memory_engram_sparse_select.buffer_contract.json",
+        "hia/memory_projection_canonicalize.buffer_contract.json",
+        "hia/memory_projection_digest.buffer_contract.json",
+        "hia/model_cache_freshness.buffer_contract.json",
+        "hia/model_metadata_lookup.buffer_contract.json",
+        "hia/ndu_aggregation.buffer_contract.json",
+        "hia/ndu_candidate_admission.buffer_contract.json",
+        "hia/ndu_coefficient_profile.buffer_contract.json",
+        "hia/neuron_temporal_trace.buffer_contract.json",
+        "hia/operations_owner_handoff.buffer_contract.json",
+        "hia/production_authority_validation.buffer_contract.json",
+        "hia/production_cognitive_receipt_validation.buffer_contract.json",
+        "hia/production_final_use_dispatch_binding.buffer_contract.json",
+        "hia/production_lease_head.buffer_contract.json",
+        "hia/production_queued_receipt_binding.buffer_contract.json",
+        "hia/production_reconciliation_batch.buffer_contract.json",
+        "hia/prompt_local_shadow.buffer_contract.json",
+        "hia/prompt_local_shadow_encoding.buffer_contract.json",
+        "hia/prompt_portfolio_step.buffer_contract.json",
+        "hia/sqlite_reconcile_transaction.buffer_contract.json",
+        "hia/tabular_cell_bounds.buffer_contract.json",
+        "hia/tabular_grid_lookup.buffer_contract.json",
+        "hia/tabular_statistics.buffer_contract.json",
+        "hia/tests/fixtures/model_metadata_lookup/default_projection.json",
+        "hia/tests/fixtures/timestamp_arithmetic/default_projection.json",
+        "hia/tests/fixtures/timestamp_calendar/default_projection.json",
+        "hia/tests/fixtures/timestamp_deadline/default_projection.json",
+        "hia/tests/fixtures/timestamp_epoch/default_projection.json",
+        "hia/tests/fixtures/timestamp_format/default_projection.json",
+        "hia/tests/fixtures/timestamp_validation/default_projection.json",
+        "hia/timestamp_arithmetic.buffer_contract.json",
+        "hia/timestamp_calendar.buffer_contract.json",
+        "hia/timestamp_deadline.buffer_contract.json",
+        "hia/timestamp_epoch.buffer_contract.json",
+        "hia/timestamp_format.buffer_contract.json",
+        "hia/timestamp_validation.buffer_contract.json",
+        "hia/world_model_probabilities.buffer_contract.json"
+      ],
+      "exit_code": 0,
+      "stdout_bytes": 0,
+      "stderr_bytes": 0
+    },
+    {
+      "label": "commit_bindings",
+      "argv": [
+        "git",
+        "commit",
+        "-m",
+        "fix(hia): refresh current source contract bindings"
+      ],
+      "exit_code": 0,
+      "stdout_bytes": 166,
+      "stderr_bytes": 0
+    },
+    {
+      "label": "final_head",
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "stdout_bytes": 41,
+      "stderr_bytes": 0
+    },
+    {
+      "label": "final_tree",
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD^{tree}"
+      ],
+      "exit_code": 0,
+      "stdout_bytes": 41,
+      "stderr_bytes": 0
+    },
+    {
+      "label": "status_after",
+      "argv": [
+        "git",
+        "status",
+        "--porcelain=v1"
+      ],
+      "exit_code": 0,
+      "stdout_bytes": 0,
+      "stderr_bytes": 0
+    },
+    {
+      "label": "paths_after",
+      "argv": [
+        "git",
+        "diff",
+        "--name-only",
+        "142afe5d3e953cdae01d5d0717ed2838a6ac5a1e",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "stdout_bytes": 3557,
+      "stderr_bytes": 0
+    },
+    {
+      "label": "blob_0",
+      "argv": [
+        "git",
+        "show",
+        "HEAD:hia/agent_run_context.buffer_contract.json"
+      ],
+      "exit_code": 0,
+      "stdout_bytes": 17970,
+      "stderr_bytes": 0
+    },
+    {
+      "label": "blob_1",
+      "argv": [
+        "git",
+        "show",
+        "HEAD:hia/agent_run_transition.buffer_contract.json"
+      ],
+      "exit_code": 0,
+      "stdout_bytes": 9270,
+      "stderr_bytes": 0
+    },
+    {
+      "label": "blob_2",
+      "argv": [
+        "git",
+        "show",
+        "HEAD:hia/agentd_intuition_parity.buffer_contract.json"
+      ],
+      "exit_code": 0,
+      "stdout_bytes": 25413,
+      "stderr_bytes": 0
+    },
+    {
+      "label": "blob_3",
+      "argv": [
+        "git",
+        "show",
+        "HEAD:hia/binary64_affine.buffer_contract.json"
+      ],
+      "exit_code": 0,
+      "stdout_bytes": 11238,
+      "stderr_bytes": 0
+    },
+    {
+      "label": "blob_4",
+      "argv": [
+        "git",
+        "show",
+        "HEAD:hia/cargo_owned_object.rs"
+      ],
+      "exit_code": 0,
+      "stdout_bytes": 8365,
+      "stderr_bytes": 0
+    },
+    {
+      "label": "blob_5",
+      "argv": [
+        "git",
+        "show",
+        "HEAD:hia/cognitive_learned_order.buffer_contract.json"
+      ],
+      "exit_code": 0,
+      "stdout_bytes": 45761,
+      "stderr_bytes": 0
+    },
+    {
+      "label": "blob_6",
+      "argv": [
+        "git",
+        "show",
+        "HEAD:hia/compact_loss_accounting.buffer_contract.json"
+      ],
+      "exit_code": 0,
+      "stdout_bytes": 28495,
+      "stderr_bytes": 0
+    },
+    {
+      "label": "blob_7",
+      "argv": [
+        "git",
+        "show",
+        "HEAD:hia/control_candidate_digest.buffer_contract.json"
+      ],
+      "exit_code": 0,
+      "stdout_bytes": 81477,
+      "stderr_bytes": 0
+    },
+    {
+      "label": "blob_8",
+      "argv": [
+        "git",
+        "show",
+        "HEAD:hia/control_cart.buffer_contract.json"
+      ],
+      "exit_code": 0,
+      "stdout_bytes": 19648,
+      "stderr_bytes": 0
+    },
+    {
+      "label": "blob_9",
+      "argv": [
+        "git",
+        "show",
+        "HEAD:hia/control_collect_snapshot.buffer_contract.json"
+      ],
+      "exit_code": 0,
+      "stdout_bytes": 45163,
+      "stderr_bytes": 0
+    },
+    {
+      "label": "blob_10",
+      "argv": [
+        "git",
+        "show",
+        "HEAD:hia/control_finalize.buffer_contract.json"
+      ],
+      "exit_code": 0,
+      "stdout_bytes": 52112,
+      "stderr_bytes": 0
+    },
+    {
+      "label": "blob_11",
+      "argv": [
+        "git",
+        "show",
+        "HEAD:hia/control_grant_request_digest.buffer_contract.json"
+      ],
+      "exit_code": 0,
+      "stdout_bytes": 76114,
+      "stderr_bytes": 0
+    },
+    {
+      "label": "blob_12",
+      "argv": [
+        "git",
+        "show",
+        "HEAD:hia/control_grant_requests.buffer_contract.json"
+      ],
+      "exit_code": 0,
+      "stdout_bytes": 61623,
+      "stderr_bytes": 0
+    },
+    {
+      "label": "blob_13",
+      "argv": [
+        "git",
+        "show",
+        "HEAD:hia/control_journal_anchor.buffer_contract.json"
+      ],
+      "exit_code": 0,
+      "stdout_bytes": 91991,
+      "stderr_bytes": 0
+    },
+    {
+      "label": "blob_14",
+      "argv": [
+        "git",
+        "show",
+        "HEAD:hia/control_ndu_binding.buffer_contract.json"
+      ],
+      "exit_code": 0,
+      "stdout_bytes": 43101,
+      "stderr_bytes": 0
+    },
+    {
+      "label": "blob_15",
+      "argv": [
+        "git",
+        "show",
+        "HEAD:hia/control_ndu_evaluation_digest.buffer_contract.json"
+      ],
+      "exit_code": 0,
+      "stdout_bytes": 81973,
+      "stderr_bytes": 0
+    },
+    {
+      "label": "blob_16",
+      "argv": [
+        "git",
+        "show",
+        "HEAD:hia/control_owner_set_digest.buffer_contract.json"
+      ],
+      "exit_code": 0,
+      "stdout_bytes": 72822,
+      "stderr_bytes": 0
+    },
+    {
+      "label": "blob_17",
+      "argv": [
+        "git",
+        "show",
+        "HEAD:hia/control_plan_receipt_digest.buffer_contract.json"
+      ],
+      "exit_code": 0,
+      "stdout_bytes": 81245,
+      "stderr_bytes": 0
+    },
+    {
+      "label": "blob_18",
+      "argv": [
+        "git",
+        "show",
+        "HEAD:hia/control_planner_journal.buffer_contract.json"
+      ],
+      "exit_code": 0,
+      "stdout_bytes": 81948,
+      "stderr_bytes": 0
+    },
+    {
+      "label": "blob_19",
+      "argv": [
+        "git",
+        "show",
+        "HEAD:hia/control_prepare_plan.buffer_contract.json"
+      ],
+      "exit_code": 0,
+      "stdout_bytes": 43854,
+      "stderr_bytes": 0
+    },
+    {
+      "label": "blob_20",
+      "argv": [
+        "git",
+        "show",
+        "HEAD:hia/control_prepared_plan_digest.buffer_contract.json"
+      ],
+      "exit_code": 0,
+      "stdout_bytes": 77662,
+      "stderr_bytes": 0
+    },
+    {
+      "label": "blob_21",
+      "argv": [
+        "git",
+        "show",
+        "HEAD:hia/control_snapshot_digest.buffer_contract.json"
+      ],
+      "exit_code": 0,
+      "stdout_bytes": 84474,
+      "stderr_bytes": 0
+    },
+    {
+      "label": "blob_22",
+      "argv": [
+        "git",
+        "show",
+        "HEAD:hia/control_state_apply.buffer_contract.json"
+      ],
+      "exit_code": 0,
+      "stdout_bytes": 29468,
+      "stderr_bytes": 0
+    },
+    {
+      "label": "blob_23",
+      "argv": [
+        "git",
+        "show",
+        "HEAD:hia/example_validation.buffer_contract.json"
+      ],
+      "exit_code": 0,
+      "stdout_bytes": 20694,
+      "stderr_bytes": 0
+    },
+    {
+      "label": "blob_24",
+      "argv": [
+        "git",
+        "show",
+        "HEAD:hia/external_system_manifest_encoding.buffer_contract.json"
+      ],
+      "exit_code": 0,
+      "stdout_bytes": 26125,
+      "stderr_bytes": 0
+    },
+    {
+      "label": "blob_25",
+      "argv": [
+        "git",
+        "show",
+        "HEAD:hia/fleet_lease.buffer_contract.json"
+      ],
+      "exit_code": 0,
+      "stdout_bytes": 14213,
+      "stderr_bytes": 0
+    },
+    {
+      "label": "blob_26",
+      "argv": [
+        "git",
+        "show",
+        "HEAD:hia/joint_action_table_owner.buffer_contract.json"
+      ],
+      "exit_code": 0,
+      "stdout_bytes": 6326,
+      "stderr_bytes": 0
+    },
+    {
+      "label": "blob_27",
+      "argv": [
+        "git",
+        "show",
+        "HEAD:hia/knowledge_support_normalize.buffer_contract.json"
+      ],
+      "exit_code": 0,
+      "stdout_bytes": 13312,
+      "stderr_bytes": 0
+    },
+    {
+      "label": "blob_28",
+      "argv": [
+        "git",
+        "show",
+        "HEAD:hia/memory_compact_replay.buffer_contract.json"
+      ],
+      "exit_code": 0,
+      "stdout_bytes": 9728,
+      "stderr_bytes": 0
+    },
+    {
+      "label": "blob_29",
+      "argv": [
+        "git",
+        "show",
+        "HEAD:hia/memory_engram_active_confidence.buffer_contract.json"
+      ],
+      "exit_code": 0,
+      "stdout_bytes": 11289,
+      "stderr_bytes": 0
+    },
+    {
+      "label": "blob_30",
+      "argv": [
+        "git",
+        "show",
+        "HEAD:hia/memory_engram_confidence.buffer_contract.json"
+      ],
+      "exit_code": 0,
+      "stdout_bytes": 10262,
+      "stderr_bytes": 0
+    },
+    {
+      "label": "blob_31",
+      "argv": [
+        "git",
+        "show",
+        "HEAD:hia/memory_engram_path_compare.buffer_contract.json"
+      ],
+      "exit_code": 0,
+      "stdout_bytes": 15112,
+      "stderr_bytes": 0
+    },
+    {
+      "label": "blob_32",
+      "argv": [
+        "git",
+        "show",
+        "HEAD:hia/memory_engram_resource_budget.buffer_contract.json"
+      ],
+      "exit_code": 0,
+      "stdout_bytes": 14776,
+      "stderr_bytes": 0
+    },
+    {
+      "label": "blob_33",
+      "argv": [
+        "git",
+        "show",
+        "HEAD:hia/memory_engram_sparse_select.buffer_contract.json"
+      ],
+      "exit_code": 0,
+      "stdout_bytes": 10720,
+      "stderr_bytes": 0
+    },
+    {
+      "label": "blob_34",
+      "argv": [
+        "git",
+        "show",
+        "HEAD:hia/memory_projection_canonicalize.buffer_contract.json"
+      ],
+      "exit_code": 0,
+      "stdout_bytes": 25645,
+      "stderr_bytes": 0
+    },
+    {
+      "label": "blob_35",
+      "argv": [
+        "git",
+        "show",
+        "HEAD:hia/memory_projection_digest.buffer_contract.json"
+      ],
+      "exit_code": 0,
+      "stdout_bytes": 41734,
+      "stderr_bytes": 0
+    },
+    {
+      "label": "blob_36",
+      "argv": [
+        "git",
+        "show",
+        "HEAD:hia/model_cache_freshness.buffer_contract.json"
+      ],
+      "exit_code": 0,
+      "stdout_bytes": 40572,
+      "stderr_bytes": 0
+    },
+    {
+      "label": "blob_37",
+      "argv": [
+        "git",
+        "show",
+        "HEAD:hia/model_metadata_lookup.buffer_contract.json"
+      ],
+      "exit_code": 0,
+      "stdout_bytes": 86980,
+      "stderr_bytes": 0
+    },
+    {
+      "label": "blob_38",
+      "argv": [
+        "git",
+        "show",
+        "HEAD:hia/ndu_aggregation.buffer_contract.json"
+      ],
+      "exit_code": 0,
+      "stdout_bytes": 27562,
+      "stderr_bytes": 0
+    },
+    {
+      "label": "blob_39",
+      "argv": [
+        "git",
+        "show",
+        "HEAD:hia/ndu_candidate_admission.buffer_contract.json"
+      ],
+      "exit_code": 0,
+      "stdout_bytes": 10971,
+      "stderr_bytes": 0
+    },
+    {
+      "label": "blob_40",
+      "argv": [
+        "git",
+        "show",
+        "HEAD:hia/ndu_coefficient_profile.buffer_contract.json"
+      ],
+      "exit_code": 0,
+      "stdout_bytes": 19158,
+      "stderr_bytes": 0
+    },
+    {
+      "label": "blob_41",
+      "argv": [
+        "git",
+        "show",
+        "HEAD:hia/neuron_temporal_trace.buffer_contract.json"
+      ],
+      "exit_code": 0,
+      "stdout_bytes": 11304,
+      "stderr_bytes": 0
+    },
+    {
+      "label": "blob_42",
+      "argv": [
+        "git",
+        "show",
+        "HEAD:hia/operations_owner_handoff.buffer_contract.json"
+      ],
+      "exit_code": 0,
+      "stdout_bytes": 11923,
+      "stderr_bytes": 0
+    },
+    {
+      "label": "blob_43",
+      "argv": [
+        "git",
+        "show",
+        "HEAD:hia/production_authority_validation.buffer_contract.json"
+      ],
+      "exit_code": 0,
+      "stdout_bytes": 14249,
+      "stderr_bytes": 0
+    },
+    {
+      "label": "blob_44",
+      "argv": [
+        "git",
+        "show",
+        "HEAD:hia/production_cognitive_receipt_validation.buffer_contract.json"
+      ],
+      "exit_code": 0,
+      "stdout_bytes": 14543,
+      "stderr_bytes": 0
+    },
+    {
+      "label": "blob_45",
+      "argv": [
+        "git",
+        "show",
+        "HEAD:hia/production_final_use_dispatch_binding.buffer_contract.json"
+      ],
+      "exit_code": 0,
+      "stdout_bytes": 11689,
+      "stderr_bytes": 0
+    },
+    {
+      "label": "blob_46",
+      "argv": [
+        "git",
+        "show",
+        "HEAD:hia/production_lease_head.buffer_contract.json"
+      ],
+      "exit_code": 0,
+      "stdout_bytes": 10494,
+      "stderr_bytes": 0
+    },
+    {
+      "label": "blob_47",
+      "argv": [
+        "git",
+        "show",
+        "HEAD:hia/production_queued_receipt_binding.buffer_contract.json"
+      ],
+      "exit_code": 0,
+      "stdout_bytes": 9238,
+      "stderr_bytes": 0
+    },
+    {
+      "label": "blob_48",
+      "argv": [
+        "git",
+        "show",
+        "HEAD:hia/production_reconciliation_batch.buffer_contract.json"
+      ],
+      "exit_code": 0,
+      "stdout_bytes": 19376,
+      "stderr_bytes": 0
+    },
+    {
+      "label": "blob_49",
+      "argv": [
+        "git",
+        "show",
+        "HEAD:hia/prompt_local_shadow.buffer_contract.json"
+      ],
+      "exit_code": 0,
+      "stdout_bytes": 23507,
+      "stderr_bytes": 0
+    },
+    {
+      "label": "blob_50",
+      "argv": [
+        "git",
+        "show",
+        "HEAD:hia/prompt_local_shadow_encoding.buffer_contract.json"
+      ],
+      "exit_code": 0,
+      "stdout_bytes": 27554,
+      "stderr_bytes": 0
+    },
+    {
+      "label": "blob_51",
+      "argv": [
+        "git",
+        "show",
+        "HEAD:hia/prompt_portfolio_step.buffer_contract.json"
+      ],
+      "exit_code": 0,
+      "stdout_bytes": 10678,
+      "stderr_bytes": 0
+    },
+    {
+      "label": "blob_52",
+      "argv": [
+        "git",
+        "show",
+        "HEAD:hia/sqlite_reconcile_transaction.buffer_contract.json"
+      ],
+      "exit_code": 0,
+      "stdout_bytes": 7840,
+      "stderr_bytes": 0
+    },
+    {
+      "label": "blob_53",
+      "argv": [
+        "git",
+        "show",
+        "HEAD:hia/tabular_cell_bounds.buffer_contract.json"
+      ],
+      "exit_code": 0,
+      "stdout_bytes": 7059,
+      "stderr_bytes": 0
+    },
+    {
+      "label": "blob_54",
+      "argv": [
+        "git",
+        "show",
+        "HEAD:hia/tabular_grid_lookup.buffer_contract.json"
+      ],
+      "exit_code": 0,
+      "stdout_bytes": 8466,
+      "stderr_bytes": 0
+    },
+    {
+      "label": "blob_55",
+      "argv": [
+        "git",
+        "show",
+        "HEAD:hia/tabular_statistics.buffer_contract.json"
+      ],
+      "exit_code": 0,
+      "stdout_bytes": 12093,
+      "stderr_bytes": 0
+    },
+    {
+      "label": "blob_56",
+      "argv": [
+        "git",
+        "show",
+        "HEAD:hia/tests/fixtures/model_metadata_lookup/default_projection.json"
+      ],
+      "exit_code": 0,
+      "stdout_bytes": 184522,
+      "stderr_bytes": 0
+    },
+    {
+      "label": "blob_57",
+      "argv": [
+        "git",
+        "show",
+        "HEAD:hia/tests/fixtures/timestamp_arithmetic/default_projection.json"
+      ],
+      "exit_code": 0,
+      "stdout_bytes": 198414,
+      "stderr_bytes": 0
+    },
+    {
+      "label": "blob_58",
+      "argv": [
+        "git",
+        "show",
+        "HEAD:hia/tests/fixtures/timestamp_calendar/default_projection.json"
+      ],
+      "exit_code": 0,
+      "stdout_bytes": 198412,
+      "stderr_bytes": 0
+    },
+    {
+      "label": "blob_59",
+      "argv": [
+        "git",
+        "show",
+        "HEAD:hia/tests/fixtures/timestamp_deadline/default_projection.json"
+      ],
+      "exit_code": 0,
+      "stdout_bytes": 182026,
+      "stderr_bytes": 0
+    },
+    {
+      "label": "blob_60",
+      "argv": [
+        "git",
+        "show",
+        "HEAD:hia/tests/fixtures/timestamp_epoch/default_projection.json"
+      ],
+      "exit_code": 0,
+      "stdout_bytes": 198409,
+      "stderr_bytes": 0
+    },
+    {
+      "label": "blob_61",
+      "argv": [
+        "git",
+        "show",
+        "HEAD:hia/tests/fixtures/timestamp_format/default_projection.json"
+      ],
+      "exit_code": 0,
+      "stdout_bytes": 198410,
+      "stderr_bytes": 0
+    },
+    {
+      "label": "blob_62",
+      "argv": [
+        "git",
+        "show",
+        "HEAD:hia/tests/fixtures/timestamp_validation/default_projection.json"
+      ],
+      "exit_code": 0,
+      "stdout_bytes": 180796,
+      "stderr_bytes": 0
+    },
+    {
+      "label": "blob_63",
+      "argv": [
+        "git",
+        "show",
+        "HEAD:hia/timestamp_arithmetic.buffer_contract.json"
+      ],
+      "exit_code": 0,
+      "stdout_bytes": 24937,
+      "stderr_bytes": 0
+    },
+    {
+      "label": "blob_64",
+      "argv": [
+        "git",
+        "show",
+        "HEAD:hia/timestamp_calendar.buffer_contract.json"
+      ],
+      "exit_code": 0,
+      "stdout_bytes": 21782,
+      "stderr_bytes": 0
+    },
+    {
+      "label": "blob_65",
+      "argv": [
+        "git",
+        "show",
+        "HEAD:hia/timestamp_deadline.buffer_contract.json"
+      ],
+      "exit_code": 0,
+      "stdout_bytes": 23035,
+      "stderr_bytes": 0
+    },
+    {
+      "label": "blob_66",
+      "argv": [
+        "git",
+        "show",
+        "HEAD:hia/timestamp_epoch.buffer_contract.json"
+      ],
+      "exit_code": 0,
+      "stdout_bytes": 25301,
+      "stderr_bytes": 0
+    },
+    {
+      "label": "blob_67",
+      "argv": [
+        "git",
+        "show",
+        "HEAD:hia/timestamp_format.buffer_contract.json"
+      ],
+      "exit_code": 0,
+      "stdout_bytes": 22111,
+      "stderr_bytes": 0
+    },
+    {
+      "label": "blob_68",
+      "argv": [
+        "git",
+        "show",
+        "HEAD:hia/timestamp_validation.buffer_contract.json"
+      ],
+      "exit_code": 0,
+      "stdout_bytes": 20745,
+      "stderr_bytes": 0
+    },
+    {
+      "label": "blob_69",
+      "argv": [
+        "git",
+        "show",
+        "HEAD:hia/world_model_probabilities.buffer_contract.json"
+      ],
+      "exit_code": 0,
+      "stdout_bytes": 8277,
+      "stderr_bytes": 0
+    },
+    {
+      "label": "blob_70",
+      "argv": [
+        "git",
+        "show",
+        "HEAD:scripts/format.py"
+      ],
+      "exit_code": 0,
+      "stdout_bytes": 53759,
+      "stderr_bytes": 0
+    },
+    {
+      "label": "blob_71",
+      "argv": [
+        "git",
+        "show",
+        "HEAD:scripts/test_hepta_format_scope.py"
+      ],
+      "exit_code": 0,
+      "stdout_bytes": 32542,
+      "stderr_bytes": 0
+    },
+    {
+      "label": "commit_identity",
+      "argv": [
+        "git",
+        "log",
+        "-2",
+        "--format=%H%n%P%n%an <%ae>%n%cn <%ce>%n%s"
+      ],
+      "exit_code": 0,
+      "stdout_bytes": 410,
+      "stderr_bytes": 0
+    }
+  ],
+  "tests_run": false,
+  "hooks_bypassed": false,
+  "state": "succeeded",
+  "baseline": "142afe5d3e953cdae01d5d0717ed2838a6ac5a1e",
+  "branch": "fix/hepta-hia-current-bindings-20270102-a705",
+  "formatter_commit": "b25b358fc1579aecad08fea2fded83339c80fbe8",
+  "bindings_commit": "1e0ef397a1b089c39c182200e09e898a68336061",
+  "tree": "34f299c978fe29213cab39cd88b903e8ccba02d6",
+  "source_manifest_sha256": "cad04f3e791bdad2919c602b32a133a2d2082edf0ac33afce872a4068c480765",
+  "exact_frozen_files": 72,
+  "source_files": 3,
+  "metadata_files": 69,
+  "identity": "1e0ef397a1b089c39c182200e09e898a68336061\nb25b358fc1579aecad08fea2fded83339c80fbe8\nTomasrgbsf <tomasbraynt@gmail.com>\nTomasrgbsf <tomasbraynt@gmail.com>\nfix(hia): refresh current source contract bindings\nb25b358fc1579aecad08fea2fded83339c80fbe8\n142afe5d3e953cdae01d5d0717ed2838a6ac5a1e\nTomasrgbsf <tomasbraynt@gmail.com>\nTomasrgbsf <tomasbraynt@gmail.com>\nfix(format): use shared HIA module Cargo owner context\n",
+  "native_qualification_executed": false,
+  "finished_at_utc": "2027-01-02T15:38:54.003221+00:00"
+}

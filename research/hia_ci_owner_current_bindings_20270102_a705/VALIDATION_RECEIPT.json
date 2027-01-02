@@ -1,0 +1,773 @@
+{
+  "head": "142afe5d3e953cdae01d5d0717ed2838a6ac5a1e",
+  "steps": [
+    {
+      "name": "restore_exact_sdk_tests",
+      "argv": [
+        "git",
+        "sparse-checkout",
+        "add",
+        "--stdin"
+      ],
+      "exit_code": 0,
+      "seconds": 1.1518442630767822
+    },
+    {
+      "name": "validation_matrix",
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "-E",
+        "-s",
+        "hia/tests/test_validation_matrix.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "seconds": 4.261525869369507
+    },
+    {
+      "name": "current_sources",
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "-E",
+        "-s",
+        "hia/tests/test_current_sources_contract_refresh.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "seconds": 0.04390072822570801
+    },
+    {
+      "name": "original_four",
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "-E",
+        "-s",
+        "hia/tests/test_qualification_contract_refresh.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "seconds": 0.1066439151763916
+    },
+    {
+      "name": "diff_check",
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "seconds": 0.03376436233520508
+    }
+  ],
+  "source_before": [
+    {
+      "path": "hia/agent_run_context.buffer_contract.json",
+      "bytes": 17970,
+      "sha256": "81fc2ec387687fa469ecdf018172540f407fccd835d6d58cc250daf98f372513"
+    },
+    {
+      "path": "hia/agent_run_transition.buffer_contract.json",
+      "bytes": 9270,
+      "sha256": "214b39ecdfa99b5dd35843603d73b7aae1153d41f0a248eb214cbd1d3e869a44"
+    },
+    {
+      "path": "hia/agentd_intuition_parity.buffer_contract.json",
+      "bytes": 25413,
+      "sha256": "49b313c920e50103095faac497a8676e0d66c13bfee0cd87d31459ece7c37232"
+    },
+    {
+      "path": "hia/binary64_affine.buffer_contract.json",
+      "bytes": 11238,
+      "sha256": "4081d264a87105ffd72e2f7de8fee9c12ce6873b4cdae904d452926eeb8023c0"
+    },
+    {
+      "path": "hia/cargo_owned_object.rs",
+      "bytes": 8365,
+      "sha256": "b7a1826b10b4e2f24261093171571534eebf3b0dc94421a0da04ee35e9c61638"
+    },
+    {
+      "path": "hia/cognitive_learned_order.buffer_contract.json",
+      "bytes": 45761,
+      "sha256": "1d7c0a86f8a0a5034f0e2bfa69a6a23d4415730d158d1d855936480fe5a96911"
+    },
+    {
+      "path": "hia/compact_loss_accounting.buffer_contract.json",
+      "bytes": 28495,
+      "sha256": "f62ffeaf0f1ed2e5c64bbe0aa41185e579e028f38902e3ec0f19c22395468fb5"
+    },
+    {
+      "path": "hia/control_candidate_digest.buffer_contract.json",
+      "bytes": 81477,
+      "sha256": "ee36034e0617c740ff296b05aa016720514f859b3cd7c51599dbb6d24b6a4a22"
+    },
+    {
+      "path": "hia/control_cart.buffer_contract.json",
+      "bytes": 19648,
+      "sha256": "3ecc98d96cdca03ee06376cd8d81ddc8c185b52f487391462fdbe6038a543cb7"
+    },
+    {
+      "path": "hia/control_collect_snapshot.buffer_contract.json",
+      "bytes": 45163,
+      "sha256": "c07403270c449de13d1df8bfb4bd2bd7fa4e2bed1b463a87df6aa844370c6c06"
+    },
+    {
+      "path": "hia/control_finalize.buffer_contract.json",
+      "bytes": 52112,
+      "sha256": "d5d7e4769eb71fc49ee499f7b62455ad5ab0965b97e04b389594edf2f36c8611"
+    },
+    {
+      "path": "hia/control_grant_request_digest.buffer_contract.json",
+      "bytes": 76114,
+      "sha256": "068b9e89525baa4a146941981e245cf908bdb24b7ecda6dc2a67895ae6757658"
+    },
+    {
+      "path": "hia/control_grant_requests.buffer_contract.json",
+      "bytes": 61623,
+      "sha256": "610358229a84a5dee4eccbcfcad5b64724cb93cb99b620e3e82d6a982304a068"
+    },
+    {
+      "path": "hia/control_journal_anchor.buffer_contract.json",
+      "bytes": 91991,
+      "sha256": "86dfc922c09d71950cd5cff5eed5d2003a322419913136e885c8ef51e6c7d7b2"
+    },
+    {
+      "path": "hia/control_ndu_binding.buffer_contract.json",
+      "bytes": 43101,
+      "sha256": "469b8a7dcbbcbcf6bc19aceea418819fdca240574906d5cc1d308623527574e5"
+    },
+    {
+      "path": "hia/control_ndu_evaluation_digest.buffer_contract.json",
+      "bytes": 81973,
+      "sha256": "9c9f2abe3b296369f0375f816e9d0f272d9bfadaa4e22008e99f07df0ca776d5"
+    },
+    {
+      "path": "hia/control_owner_set_digest.buffer_contract.json",
+      "bytes": 72822,
+      "sha256": "22480ee9de57a8d587783284968e0796bcbef51178550beac091f5cc4ceb2a72"
+    },
+    {
+      "path": "hia/control_plan_receipt_digest.buffer_contract.json",
+      "bytes": 81245,
+      "sha256": "1421716371d360318007f91ed64d49fb6d13e9ac115c2132c4c7a7edb2895516"
+    },
+    {
+      "path": "hia/control_planner_journal.buffer_contract.json",
+      "bytes": 81948,
+      "sha256": "804713357469751146aaa06d0842fea8ca8312559da339e2c505cc224d4d8515"
+    },
+    {
+      "path": "hia/control_prepare_plan.buffer_contract.json",
+      "bytes": 43854,
+      "sha256": "e4559d6fe83691e2d5a3398ef647445ea0bda6ebebc1b07a9b3d7c885c941391"
+    },
+    {
+      "path": "hia/control_prepared_plan_digest.buffer_contract.json",
+      "bytes": 77662,
+      "sha256": "d538a2244b44e12bafc5556f1ecf2cb12ea1a7b954101b21faaa2f7fb660fb4e"
+    },
+    {
+      "path": "hia/control_snapshot_digest.buffer_contract.json",
+      "bytes": 84474,
+      "sha256": "b6bd776bf785f6379aea008b7614873145837ca1d38a0ec6807ed8414f942715"
+    },
+    {
+      "path": "hia/control_state_apply.buffer_contract.json",
+      "bytes": 29468,
+      "sha256": "d28b04f9c96ab114e0e6e1353949eaec40bc6a56e6c8a64ff2e3598ad27e43cf"
+    },
+    {
+      "path": "hia/example_validation.buffer_contract.json",
+      "bytes": 20694,
+      "sha256": "141b41f6673da365fca165c151fc2c008193f9e8815d34a29f826a4b90214ea2"
+    },
+    {
+      "path": "hia/external_system_manifest_encoding.buffer_contract.json",
+      "bytes": 26125,
+      "sha256": "c98f110aaacfcf4fab48a6009bb6fcecec2d7c842b8b83a4139e4ab609669389"
+    },
+    {
+      "path": "hia/fleet_lease.buffer_contract.json",
+      "bytes": 14213,
+      "sha256": "1eab4b2fdc90d049fd291169f22bca27521343802bfd28da427ab0414dac346f"
+    },
+    {
+      "path": "hia/joint_action_table_owner.buffer_contract.json",
+      "bytes": 6326,
+      "sha256": "0870890a7acca14b4e70ade12ad86743faf540362b3e8f4e6f4144ba4cf60b28"
+    },
+    {
+      "path": "hia/knowledge_support_normalize.buffer_contract.json",
+      "bytes": 13312,
+      "sha256": "e17fba585b8452fd3d2479162f8cf13683c759327b48f929f7a530086ed67bbb"
+    },
+    {
+      "path": "hia/memory_compact_replay.buffer_contract.json",
+      "bytes": 9728,
+      "sha256": "cfb6b0e3413cfdeda6a13579d1702d45a11a797103c7dfdead9876f82b0c4a0e"
+    },
+    {
+      "path": "hia/memory_engram_active_confidence.buffer_contract.json",
+      "bytes": 11289,
+      "sha256": "fbd6215ebbbf5fe9b740f42057c61a09758b06c842981693a24253b1ce2f1e46"
+    },
+    {
+      "path": "hia/memory_engram_confidence.buffer_contract.json",
+      "bytes": 10262,
+      "sha256": "af40939c3eddd26a857ead0b6402108d68d049cf7522cbed9650b9eeaede5f02"
+    },
+    {
+      "path": "hia/memory_engram_path_compare.buffer_contract.json",
+      "bytes": 15112,
+      "sha256": "a8f1d4faa3ffa89283657a269f7ff9a7f1073f8eb887c032c667278d81430042"
+    },
+    {
+      "path": "hia/memory_engram_resource_budget.buffer_contract.json",
+      "bytes": 14776,
+      "sha256": "3c002c7a6687eb6e56540ffc271b07440e4d219555106572ea1236eb714e4fac"
+    },
+    {
+      "path": "hia/memory_engram_sparse_select.buffer_contract.json",
+      "bytes": 10720,
+      "sha256": "adac4136063704e857df11360ca2f1b6ae9fa9c312454062357f7a83c131ef20"
+    },
+    {
+      "path": "hia/memory_projection_canonicalize.buffer_contract.json",
+      "bytes": 25645,
+      "sha256": "717036402778dcaba3d260d59d8205f97ab3b736929f5167d28b0c20345790a2"
+    },
+    {
+      "path": "hia/memory_projection_digest.buffer_contract.json",
+      "bytes": 41734,
+      "sha256": "d834eee7612e370daa726efa4f8fe248077d51f6a537e4740954f74627ee80fe"
+    },
+    {
+      "path": "hia/model_cache_freshness.buffer_contract.json",
+      "bytes": 40572,
+      "sha256": "58541189088b19a586c0cc7a242c4f0007c3543f7b2afc474bee762dab263269"
+    },
+    {
+      "path": "hia/model_metadata_lookup.buffer_contract.json",
+      "bytes": 86980,
+      "sha256": "3cfb1281c7c82903d6b495b2932e2508c7a19b3f61fab9b9d84e855c199b62ec"
+    },
+    {
+      "path": "hia/ndu_aggregation.buffer_contract.json",
+      "bytes": 27562,
+      "sha256": "4fa4e9a21a9009d016ce678699039531b01b256d5e3cd8cb8346503fac7c291a"
+    },
+    {
+      "path": "hia/ndu_candidate_admission.buffer_contract.json",
+      "bytes": 10971,
+      "sha256": "18a3d272eb2fe63096410c3a4faf156f6f1f653735ff0cc81affd33e46d7022f"
+    },
+    {
+      "path": "hia/ndu_coefficient_profile.buffer_contract.json",
+      "bytes": 19158,
+      "sha256": "d67ea2b2857fb99318345e6de5002149f529f2b6268862a54303c305c473b3a1"
+    },
+    {
+      "path": "hia/neuron_temporal_trace.buffer_contract.json",
+      "bytes": 11304,
+      "sha256": "9328fc0d84d49f89ecdb3f61d697946aecf194d599900389372c6e8a4a4e2cda"
+    },
+    {
+      "path": "hia/operations_owner_handoff.buffer_contract.json",
+      "bytes": 11923,
+      "sha256": "1282829e8d59f45b66fa648d888c7f0eecec02944ae7a10cc22d6e7727988e92"
+    },
+    {
+      "path": "hia/production_authority_validation.buffer_contract.json",
+      "bytes": 14249,
+      "sha256": "408fc90f41ac2a502bfef066476b6af4d694efbd1a120817331d73a46d2d6a12"
+    },
+    {
+      "path": "hia/production_cognitive_receipt_validation.buffer_contract.json",
+      "bytes": 14543,
+      "sha256": "e9fc08c7448f17a081acbcb786705f3b12c7805380cc09093fe7fe342f822500"
+    },
+    {
+      "path": "hia/production_final_use_dispatch_binding.buffer_contract.json",
+      "bytes": 11689,
+      "sha256": "ab20b5c5cb00116f75777fa327401ff77ba8510da209098285f64dc02bdd7bb6"
+    },
+    {
+      "path": "hia/production_lease_head.buffer_contract.json",
+      "bytes": 10494,
+      "sha256": "bab99e89adc0c48d89da60fc23ea3a114b296244b221a961d8017d629b9e726f"
+    },
+    {
+      "path": "hia/production_queued_receipt_binding.buffer_contract.json",
+      "bytes": 9238,
+      "sha256": "cd6f9d54c7d1bd11b3a14192b82f7b4fc63a45cc100a0e0d0ef246c41efc5089"
+    },
+    {
+      "path": "hia/production_reconciliation_batch.buffer_contract.json",
+      "bytes": 19376,
+      "sha256": "f6113aa5f9d2842300b2e0093e6bcfcdb9bdda9b54dcd04606e8dac22d35a896"
+    },
+    {
+      "path": "hia/prompt_local_shadow.buffer_contract.json",
+      "bytes": 23507,
+      "sha256": "2a920d07cf31bd7066da1c09214f99b8d5f3f37f717985e5f51de58e09f4e514"
+    },
+    {
+      "path": "hia/prompt_local_shadow_encoding.buffer_contract.json",
+      "bytes": 27554,
+      "sha256": "678002749d13b9e01be5f4ce7b1c30eac0c7d0218c225f1b2a113c97fa9cb6cf"
+    },
+    {
+      "path": "hia/prompt_portfolio_step.buffer_contract.json",
+      "bytes": 10678,
+      "sha256": "b9170de93f659a110cb15191a39ad631b78663d775d1f6a638d77e9e6859e313"
+    },
+    {
+      "path": "hia/sqlite_reconcile_transaction.buffer_contract.json",
+      "bytes": 7840,
+      "sha256": "6d5eb98ce850b5e59e21d559458b5c2ae81df6202a672feff024a4bbd656520d"
+    },
+    {
+      "path": "hia/tabular_cell_bounds.buffer_contract.json",
+      "bytes": 7059,
+      "sha256": "39f0e8ce3f14f51dc8d8e941bdcd41fc859a5650e056860b8d6e0aa3eda9e5e2"
+    },
+    {
+      "path": "hia/tabular_grid_lookup.buffer_contract.json",
+      "bytes": 8466,
+      "sha256": "f876039d130c62d8dfee79a6597e5649cafce7db1ae06f579b6aa51393acd07e"
+    },
+    {
+      "path": "hia/tabular_statistics.buffer_contract.json",
+      "bytes": 12093,
+      "sha256": "011456afe50a3d5300f5dd15fd840a2afca5c83b32f6a7b64762e5a6d73898f0"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/default_projection.json",
+      "bytes": 184522,
+      "sha256": "21aab02181b74b6b0f49ea10f205a4d24fb5bfa813c97faa13fccd834cc795f8"
+    },
+    {
+      "path": "hia/tests/fixtures/timestamp_arithmetic/default_projection.json",
+      "bytes": 198414,
+      "sha256": "e8201aa2d2029dcde51679e77aebf4aedd3b34a64f203eb28a3dd8286ba3e5b0"
+    },
+    {
+      "path": "hia/tests/fixtures/timestamp_calendar/default_projection.json",
+      "bytes": 198412,
+      "sha256": "5ffe925e563c6345f02fb8cb7725976d2f7201cbe67ac2ae500744575b2dc706"
+    },
+    {
+      "path": "hia/tests/fixtures/timestamp_deadline/default_projection.json",
+      "bytes": 182026,
+      "sha256": "afabf74f1c1dcd1769789602718738d945dd8ca4c807832845ed11d8e3aeb868"
+    },
+    {
+      "path": "hia/tests/fixtures/timestamp_epoch/default_projection.json",
+      "bytes": 198409,
+      "sha256": "207f666f4fde414a91d03de882018c58ffbfc2585ba4c57757c773f30274078d"
+    },
+    {
+      "path": "hia/tests/fixtures/timestamp_format/default_projection.json",
+      "bytes": 198410,
+      "sha256": "108e234739b846d633f36d1afe8899cc4d475810a8f4fa37814e0f6c6d55fbe3"
+    },
+    {
+      "path": "hia/tests/fixtures/timestamp_validation/default_projection.json",
+      "bytes": 180796,
+      "sha256": "0811de37349ffc6daaad431130f07a98e5ce7388f5186ec5502f8155e869e28d"
+    },
+    {
+      "path": "hia/timestamp_arithmetic.buffer_contract.json",
+      "bytes": 24937,
+      "sha256": "d2fff019c5c65d54045a20218f98eb9d566eb7d534a4e56f1d253323abc47fff"
+    },
+    {
+      "path": "hia/timestamp_calendar.buffer_contract.json",
+      "bytes": 21782,
+      "sha256": "89b867ca064148c653142c78f4796d88a8e8ebec9278ef67e737ad60f838fd70"
+    },
+    {
+      "path": "hia/timestamp_deadline.buffer_contract.json",
+      "bytes": 23035,
+      "sha256": "19a2eba29bde3c44cc868f702dcb7acdc05c8d9a914d5486ecd8f44613d05949"
+    },
+    {
+      "path": "hia/timestamp_epoch.buffer_contract.json",
+      "bytes": 25301,
+      "sha256": "e2bb3dcaeaf8b072868bef9b2998e317519b18eae8b48ae7d45bffd1e0f030a1"
+    },
+    {
+      "path": "hia/timestamp_format.buffer_contract.json",
+      "bytes": 22111,
+      "sha256": "2c0f5c5b8e9dca629ab703974a21d52f9e2f9bcbc841a7c086774c2e743437ba"
+    },
+    {
+      "path": "hia/timestamp_validation.buffer_contract.json",
+      "bytes": 20745,
+      "sha256": "7650046b894c6965da64c801191458c6a36ac572aebd06b04b91655b9ce57b87"
+    },
+    {
+      "path": "hia/world_model_probabilities.buffer_contract.json",
+      "bytes": 8277,
+      "sha256": "5ed2f4964aa01c258013e6a6c1262c3fef9542e018acf14e9ec7d6561eca9655"
+    }
+  ],
+  "source_after": [
+    {
+      "path": "hia/agent_run_context.buffer_contract.json",
+      "bytes": 17970,
+      "sha256": "81fc2ec387687fa469ecdf018172540f407fccd835d6d58cc250daf98f372513"
+    },
+    {
+      "path": "hia/agent_run_transition.buffer_contract.json",
+      "bytes": 9270,
+      "sha256": "214b39ecdfa99b5dd35843603d73b7aae1153d41f0a248eb214cbd1d3e869a44"
+    },
+    {
+      "path": "hia/agentd_intuition_parity.buffer_contract.json",
+      "bytes": 25413,
+      "sha256": "49b313c920e50103095faac497a8676e0d66c13bfee0cd87d31459ece7c37232"
+    },
+    {
+      "path": "hia/binary64_affine.buffer_contract.json",
+      "bytes": 11238,
+      "sha256": "4081d264a87105ffd72e2f7de8fee9c12ce6873b4cdae904d452926eeb8023c0"
+    },
+    {
+      "path": "hia/cargo_owned_object.rs",
+      "bytes": 8365,
+      "sha256": "b7a1826b10b4e2f24261093171571534eebf3b0dc94421a0da04ee35e9c61638"
+    },
+    {
+      "path": "hia/cognitive_learned_order.buffer_contract.json",
+      "bytes": 45761,
+      "sha256": "1d7c0a86f8a0a5034f0e2bfa69a6a23d4415730d158d1d855936480fe5a96911"
+    },
+    {
+      "path": "hia/compact_loss_accounting.buffer_contract.json",
+      "bytes": 28495,
+      "sha256": "f62ffeaf0f1ed2e5c64bbe0aa41185e579e028f38902e3ec0f19c22395468fb5"
+    },
+    {
+      "path": "hia/control_candidate_digest.buffer_contract.json",
+      "bytes": 81477,
+      "sha256": "ee36034e0617c740ff296b05aa016720514f859b3cd7c51599dbb6d24b6a4a22"
+    },
+    {
+      "path": "hia/control_cart.buffer_contract.json",
+      "bytes": 19648,
+      "sha256": "3ecc98d96cdca03ee06376cd8d81ddc8c185b52f487391462fdbe6038a543cb7"
+    },
+    {
+      "path": "hia/control_collect_snapshot.buffer_contract.json",
+      "bytes": 45163,
+      "sha256": "c07403270c449de13d1df8bfb4bd2bd7fa4e2bed1b463a87df6aa844370c6c06"
+    },
+    {
+      "path": "hia/control_finalize.buffer_contract.json",
+      "bytes": 52112,
+      "sha256": "d5d7e4769eb71fc49ee499f7b62455ad5ab0965b97e04b389594edf2f36c8611"
+    },
+    {
+      "path": "hia/control_grant_request_digest.buffer_contract.json",
+      "bytes": 76114,
+      "sha256": "068b9e89525baa4a146941981e245cf908bdb24b7ecda6dc2a67895ae6757658"
+    },
+    {
+      "path": "hia/control_grant_requests.buffer_contract.json",
+      "bytes": 61623,
+      "sha256": "610358229a84a5dee4eccbcfcad5b64724cb93cb99b620e3e82d6a982304a068"
+    },
+    {
+      "path": "hia/control_journal_anchor.buffer_contract.json",
+      "bytes": 91991,
+      "sha256": "86dfc922c09d71950cd5cff5eed5d2003a322419913136e885c8ef51e6c7d7b2"
+    },
+    {
+      "path": "hia/control_ndu_binding.buffer_contract.json",
+      "bytes": 43101,
+      "sha256": "469b8a7dcbbcbcf6bc19aceea418819fdca240574906d5cc1d308623527574e5"
+    },
+    {
+      "path": "hia/control_ndu_evaluation_digest.buffer_contract.json",
+      "bytes": 81973,
+      "sha256": "9c9f2abe3b296369f0375f816e9d0f272d9bfadaa4e22008e99f07df0ca776d5"
+    },
+    {
+      "path": "hia/control_owner_set_digest.buffer_contract.json",
+      "bytes": 72822,
+      "sha256": "22480ee9de57a8d587783284968e0796bcbef51178550beac091f5cc4ceb2a72"
+    },
+    {
+      "path": "hia/control_plan_receipt_digest.buffer_contract.json",
+      "bytes": 81245,
+      "sha256": "1421716371d360318007f91ed64d49fb6d13e9ac115c2132c4c7a7edb2895516"
+    },
+    {
+      "path": "hia/control_planner_journal.buffer_contract.json",
+      "bytes": 81948,
+      "sha256": "804713357469751146aaa06d0842fea8ca8312559da339e2c505cc224d4d8515"
+    },
+    {
+      "path": "hia/control_prepare_plan.buffer_contract.json",
+      "bytes": 43854,
+      "sha256": "e4559d6fe83691e2d5a3398ef647445ea0bda6ebebc1b07a9b3d7c885c941391"
+    },
+    {
+      "path": "hia/control_prepared_plan_digest.buffer_contract.json",
+      "bytes": 77662,
+      "sha256": "d538a2244b44e12bafc5556f1ecf2cb12ea1a7b954101b21faaa2f7fb660fb4e"
+    },
+    {
+      "path": "hia/control_snapshot_digest.buffer_contract.json",
+      "bytes": 84474,
+      "sha256": "b6bd776bf785f6379aea008b7614873145837ca1d38a0ec6807ed8414f942715"
+    },
+    {
+      "path": "hia/control_state_apply.buffer_contract.json",
+      "bytes": 29468,
+      "sha256": "d28b04f9c96ab114e0e6e1353949eaec40bc6a56e6c8a64ff2e3598ad27e43cf"
+    },
+    {
+      "path": "hia/example_validation.buffer_contract.json",
+      "bytes": 20694,
+      "sha256": "141b41f6673da365fca165c151fc2c008193f9e8815d34a29f826a4b90214ea2"
+    },
+    {
+      "path": "hia/external_system_manifest_encoding.buffer_contract.json",
+      "bytes": 26125,
+      "sha256": "c98f110aaacfcf4fab48a6009bb6fcecec2d7c842b8b83a4139e4ab609669389"
+    },
+    {
+      "path": "hia/fleet_lease.buffer_contract.json",
+      "bytes": 14213,
+      "sha256": "1eab4b2fdc90d049fd291169f22bca27521343802bfd28da427ab0414dac346f"
+    },
+    {
+      "path": "hia/joint_action_table_owner.buffer_contract.json",
+      "bytes": 6326,
+      "sha256": "0870890a7acca14b4e70ade12ad86743faf540362b3e8f4e6f4144ba4cf60b28"
+    },
+    {
+      "path": "hia/knowledge_support_normalize.buffer_contract.json",
+      "bytes": 13312,
+      "sha256": "e17fba585b8452fd3d2479162f8cf13683c759327b48f929f7a530086ed67bbb"
+    },
+    {
+      "path": "hia/memory_compact_replay.buffer_contract.json",
+      "bytes": 9728,
+      "sha256": "cfb6b0e3413cfdeda6a13579d1702d45a11a797103c7dfdead9876f82b0c4a0e"
+    },
+    {
+      "path": "hia/memory_engram_active_confidence.buffer_contract.json",
+      "bytes": 11289,
+      "sha256": "fbd6215ebbbf5fe9b740f42057c61a09758b06c842981693a24253b1ce2f1e46"
+    },
+    {
+      "path": "hia/memory_engram_confidence.buffer_contract.json",
+      "bytes": 10262,
+      "sha256": "af40939c3eddd26a857ead0b6402108d68d049cf7522cbed9650b9eeaede5f02"
+    },
+    {
+      "path": "hia/memory_engram_path_compare.buffer_contract.json",
+      "bytes": 15112,
+      "sha256": "a8f1d4faa3ffa89283657a269f7ff9a7f1073f8eb887c032c667278d81430042"
+    },
+    {
+      "path": "hia/memory_engram_resource_budget.buffer_contract.json",
+      "bytes": 14776,
+      "sha256": "3c002c7a6687eb6e56540ffc271b07440e4d219555106572ea1236eb714e4fac"
+    },
+    {
+      "path": "hia/memory_engram_sparse_select.buffer_contract.json",
+      "bytes": 10720,
+      "sha256": "adac4136063704e857df11360ca2f1b6ae9fa9c312454062357f7a83c131ef20"
+    },
+    {
+      "path": "hia/memory_projection_canonicalize.buffer_contract.json",
+      "bytes": 25645,
+      "sha256": "717036402778dcaba3d260d59d8205f97ab3b736929f5167d28b0c20345790a2"
+    },
+    {
+      "path": "hia/memory_projection_digest.buffer_contract.json",
+      "bytes": 41734,
+      "sha256": "d834eee7612e370daa726efa4f8fe248077d51f6a537e4740954f74627ee80fe"
+    },
+    {
+      "path": "hia/model_cache_freshness.buffer_contract.json",
+      "bytes": 40572,
+      "sha256": "58541189088b19a586c0cc7a242c4f0007c3543f7b2afc474bee762dab263269"
+    },
+    {
+      "path": "hia/model_metadata_lookup.buffer_contract.json",
+      "bytes": 86980,
+      "sha256": "3cfb1281c7c82903d6b495b2932e2508c7a19b3f61fab9b9d84e855c199b62ec"
+    },
+    {
+      "path": "hia/ndu_aggregation.buffer_contract.json",
+      "bytes": 27562,
+      "sha256": "4fa4e9a21a9009d016ce678699039531b01b256d5e3cd8cb8346503fac7c291a"
+    },
+    {
+      "path": "hia/ndu_candidate_admission.buffer_contract.json",
+      "bytes": 10971,
+      "sha256": "18a3d272eb2fe63096410c3a4faf156f6f1f653735ff0cc81affd33e46d7022f"
+    },
+    {
+      "path": "hia/ndu_coefficient_profile.buffer_contract.json",
+      "bytes": 19158,
+      "sha256": "d67ea2b2857fb99318345e6de5002149f529f2b6268862a54303c305c473b3a1"
+    },
+    {
+      "path": "hia/neuron_temporal_trace.buffer_contract.json",
+      "bytes": 11304,
+      "sha256": "9328fc0d84d49f89ecdb3f61d697946aecf194d599900389372c6e8a4a4e2cda"
+    },
+    {
+      "path": "hia/operations_owner_handoff.buffer_contract.json",
+      "bytes": 11923,
+      "sha256": "1282829e8d59f45b66fa648d888c7f0eecec02944ae7a10cc22d6e7727988e92"
+    },
+    {
+      "path": "hia/production_authority_validation.buffer_contract.json",
+      "bytes": 14249,
+      "sha256": "408fc90f41ac2a502bfef066476b6af4d694efbd1a120817331d73a46d2d6a12"
+    },
+    {
+      "path": "hia/production_cognitive_receipt_validation.buffer_contract.json",
+      "bytes": 14543,
+      "sha256": "e9fc08c7448f17a081acbcb786705f3b12c7805380cc09093fe7fe342f822500"
+    },
+    {
+      "path": "hia/production_final_use_dispatch_binding.buffer_contract.json",
+      "bytes": 11689,
+      "sha256": "ab20b5c5cb00116f75777fa327401ff77ba8510da209098285f64dc02bdd7bb6"
+    },
+    {
+      "path": "hia/production_lease_head.buffer_contract.json",
+      "bytes": 10494,
+      "sha256": "bab99e89adc0c48d89da60fc23ea3a114b296244b221a961d8017d629b9e726f"
+    },
+    {
+      "path": "hia/production_queued_receipt_binding.buffer_contract.json",
+      "bytes": 9238,
+      "sha256": "cd6f9d54c7d1bd11b3a14192b82f7b4fc63a45cc100a0e0d0ef246c41efc5089"
+    },
+    {
+      "path": "hia/production_reconciliation_batch.buffer_contract.json",
+      "bytes": 19376,
+      "sha256": "f6113aa5f9d2842300b2e0093e6bcfcdb9bdda9b54dcd04606e8dac22d35a896"
+    },
+    {
+      "path": "hia/prompt_local_shadow.buffer_contract.json",
+      "bytes": 23507,
+      "sha256": "2a920d07cf31bd7066da1c09214f99b8d5f3f37f717985e5f51de58e09f4e514"
+    },
+    {
+      "path": "hia/prompt_local_shadow_encoding.buffer_contract.json",
+      "bytes": 27554,
+      "sha256": "678002749d13b9e01be5f4ce7b1c30eac0c7d0218c225f1b2a113c97fa9cb6cf"
+    },
+    {
+      "path": "hia/prompt_portfolio_step.buffer_contract.json",
+      "bytes": 10678,
+      "sha256": "b9170de93f659a110cb15191a39ad631b78663d775d1f6a638d77e9e6859e313"
+    },
+    {
+      "path": "hia/sqlite_reconcile_transaction.buffer_contract.json",
+      "bytes": 7840,
+      "sha256": "6d5eb98ce850b5e59e21d559458b5c2ae81df6202a672feff024a4bbd656520d"
+    },
+    {
+      "path": "hia/tabular_cell_bounds.buffer_contract.json",
+      "bytes": 7059,
+      "sha256": "39f0e8ce3f14f51dc8d8e941bdcd41fc859a5650e056860b8d6e0aa3eda9e5e2"
+    },
+    {
+      "path": "hia/tabular_grid_lookup.buffer_contract.json",
+      "bytes": 8466,
+      "sha256": "f876039d130c62d8dfee79a6597e5649cafce7db1ae06f579b6aa51393acd07e"
+    },
+    {
+      "path": "hia/tabular_statistics.buffer_contract.json",
+      "bytes": 12093,
+      "sha256": "011456afe50a3d5300f5dd15fd840a2afca5c83b32f6a7b64762e5a6d73898f0"
+    },
+    {
+      "path": "hia/tests/fixtures/model_metadata_lookup/default_projection.json",
+      "bytes": 184522,
+      "sha256": "21aab02181b74b6b0f49ea10f205a4d24fb5bfa813c97faa13fccd834cc795f8"
+    },
+    {
+      "path": "hia/tests/fixtures/timestamp_arithmetic/default_projection.json",
+      "bytes": 198414,
+      "sha256": "e8201aa2d2029dcde51679e77aebf4aedd3b34a64f203eb28a3dd8286ba3e5b0"
+    },
+    {
+      "path": "hia/tests/fixtures/timestamp_calendar/default_projection.json",
+      "bytes": 198412,
+      "sha256": "5ffe925e563c6345f02fb8cb7725976d2f7201cbe67ac2ae500744575b2dc706"
+    },
+    {
+      "path": "hia/tests/fixtures/timestamp_deadline/default_projection.json",
+      "bytes": 182026,
+      "sha256": "afabf74f1c1dcd1769789602718738d945dd8ca4c807832845ed11d8e3aeb868"
+    },
+    {
+      "path": "hia/tests/fixtures/timestamp_epoch/default_projection.json",
+      "bytes": 198409,
+      "sha256": "207f666f4fde414a91d03de882018c58ffbfc2585ba4c57757c773f30274078d"
+    },
+    {
+      "path": "hia/tests/fixtures/timestamp_format/default_projection.json",
+      "bytes": 198410,
+      "sha256": "108e234739b846d633f36d1afe8899cc4d475810a8f4fa37814e0f6c6d55fbe3"
+    },
+    {
+      "path": "hia/tests/fixtures/timestamp_validation/default_projection.json",
+      "bytes": 180796,
+      "sha256": "0811de37349ffc6daaad431130f07a98e5ce7388f5186ec5502f8155e869e28d"
+    },
+    {
+      "path": "hia/timestamp_arithmetic.buffer_contract.json",
+      "bytes": 24937,
+      "sha256": "d2fff019c5c65d54045a20218f98eb9d566eb7d534a4e56f1d253323abc47fff"
+    },
+    {
+      "path": "hia/timestamp_calendar.buffer_contract.json",
+      "bytes": 21782,
+      "sha256": "89b867ca064148c653142c78f4796d88a8e8ebec9278ef67e737ad60f838fd70"
+    },
+    {
+      "path": "hia/timestamp_deadline.buffer_contract.json",
+      "bytes": 23035,
+      "sha256": "19a2eba29bde3c44cc868f702dcb7acdc05c8d9a914d5486ecd8f44613d05949"
+    },
+    {
+      "path": "hia/timestamp_epoch.buffer_contract.json",
+      "bytes": 25301,
+      "sha256": "e2bb3dcaeaf8b072868bef9b2998e317519b18eae8b48ae7d45bffd1e0f030a1"
+    },
+    {
+      "path": "hia/timestamp_format.buffer_contract.json",
+      "bytes": 22111,
+      "sha256": "2c0f5c5b8e9dca629ab703974a21d52f9e2f9bcbc841a7c086774c2e743437ba"
+    },
+    {
+      "path": "hia/timestamp_validation.buffer_contract.json",
+      "bytes": 20745,
+      "sha256": "7650046b894c6965da64c801191458c6a36ac572aebd06b04b91655b9ce57b87"
+    },
+    {
+      "path": "hia/world_model_probabilities.buffer_contract.json",
+      "bytes": 8277,
+      "sha256": "5ed2f4964aa01c258013e6a6c1262c3fef9542e018acf14e9ec7d6561eca9655"
+    }
+  ],
+  "source_unchanged": true,
+  "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+  "flags": "sys.flags(debug=0, inspect=0, interactive=0, optimize=0, dont_write_bytecode=1, no_user_site=1, no_site=0, ignore_environment=1, verbose=0, bytes_warning=0, quiet=0, hash_randomization=1, isolated=0, dev_mode=False, utf8_mode=0, warn_default_encoding=0, safe_path=False, int_max_str_digits=4300)",
+  "native_qualification_executed": false
+}
