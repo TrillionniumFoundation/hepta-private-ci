@@ -1,0 +1,182 @@
+{
+  "schema": "hepta.g1.cleanup030.host-qualification.v1",
+  "passed": true,
+  "checks": [
+    {
+      "name": "retained actual G1 original refusal links exact driver and captured state",
+      "passed": true
+    },
+    {
+      "name": "all unchanged original owner handoff absence consumers accept actual G1 after exact product correction",
+      "passed": true
+    },
+    {
+      "name": "every other original driver function keeps its exact code bytes",
+      "passed": true
+    },
+    {
+      "name": "actual signed030 original runtime handoff has 30000 ms cap",
+      "passed": true
+    },
+    {
+      "name": "wrong version retains strict 21500 cap",
+      "passed": true
+    },
+    {
+      "name": "wrong version cannot observe G1",
+      "passed": true,
+      "expected_refusal": "G1_CLEANUP030_EXACT_030"
+    },
+    {
+      "name": "wrong APK retains strict 21500 cap",
+      "passed": true
+    },
+    {
+      "name": "wrong APK cannot observe G1",
+      "passed": true,
+      "expected_refusal": "G1_CLEANUP030_EXACT_030"
+    },
+    {
+      "name": "wrong version name retains strict 21500 cap",
+      "passed": true
+    },
+    {
+      "name": "wrong version name cannot observe G1",
+      "passed": true,
+      "expected_refusal": "G1_CLEANUP030_EXACT_030"
+    },
+    {
+      "name": "wrong target user retains strict 21500 cap",
+      "passed": true
+    },
+    {
+      "name": "wrong target user cannot observe G1",
+      "passed": true,
+      "expected_refusal": "G1_CLEANUP030_ORIGINAL_SCOPE"
+    },
+    {
+      "name": "wrong package retains strict 21500 cap",
+      "passed": true
+    },
+    {
+      "name": "wrong package cannot observe G1",
+      "passed": true,
+      "expected_refusal": "G1_CLEANUP030_ORIGINAL_SCOPE"
+    },
+    {
+      "name": "no runtime handoff retains original cap",
+      "passed": true
+    },
+    {
+      "name": "30001 ms rejected",
+      "passed": true,
+      "expected_refusal": "GeneralApp retired-owner permission original interval differs"
+    },
+    {
+      "name": "start/end interval mismatch rejected",
+      "passed": true,
+      "expected_refusal": "GeneralApp retired-owner permission original interval differs"
+    },
+    {
+      "name": "permission owner mismatch rejected",
+      "passed": true,
+      "expected_refusal": "GeneralApp retired-owner permission owner differs"
+    },
+    {
+      "name": "permission original bytes mismatch rejected",
+      "passed": true,
+      "expected_refusal": "GeneralApp retired-owner permission original bytes changed"
+    },
+    {
+      "name": "permission worker pending rejected",
+      "passed": true,
+      "expected_refusal": "GeneralApp retired-owner permission worker not retired"
+    },
+    {
+      "name": "wrong scope rejected",
+      "passed": true,
+      "expected_refusal": "GeneralApp terminal scope differs"
+    },
+    {
+      "name": "false absence receipt rejected",
+      "passed": true,
+      "expected_refusal": "GeneralApp independent recovery has not retired its exact original lease"
+    },
+    {
+      "name": "unretired journal remains unknown",
+      "passed": true,
+      "expected_refusal": "cleanup remains unverified"
+    },
+    {
+      "name": "absence proof target mismatch rejected",
+      "passed": true,
+      "expected_refusal": "GeneralApp terminal target/task/generation differs"
+    },
+    {
+      "name": "absence proof removed rejected",
+      "passed": true,
+      "expected_refusal": "GeneralApp required evidence missing: files/general-app-v1/e6c4b1453d944271846013245f11b551/recovery-6549dffa-3a05-467d-ae7f-ef88635e052d/absence-proof.json"
+    },
+    {
+      "name": "two fresh complete absence samples required without input",
+      "passed": true
+    },
+    {
+      "name": "outer display does not retire HOST session",
+      "passed": true,
+      "expected_refusal": "G1_CLEANUP030_ORIGINAL_OUTER_NOT_ABSENT"
+    },
+    {
+      "name": "outer display never marks partial proof complete",
+      "passed": true
+    },
+    {
+      "name": "outer task does not retire HOST session",
+      "passed": true,
+      "expected_refusal": "G1_CLEANUP030_ORIGINAL_OUTER_NOT_ABSENT"
+    },
+    {
+      "name": "outer task never marks partial proof complete",
+      "passed": true
+    },
+    {
+      "name": "outer process does not retire HOST session",
+      "passed": true,
+      "expected_refusal": "G1_CLEANUP030_ORIGINAL_OUTER_NOT_ABSENT"
+    },
+    {
+      "name": "outer process never marks partial proof complete",
+      "passed": true
+    },
+    {
+      "name": "outer remote does not retire HOST session",
+      "passed": true,
+      "expected_refusal": "G1_CLEANUP030_ORIGINAL_OUTER_NOT_ABSENT"
+    },
+    {
+      "name": "outer remote never marks partial proof complete",
+      "passed": true
+    },
+    {
+      "name": "outer second-sample does not retire HOST session",
+      "passed": true,
+      "expected_refusal": "G1_CLEANUP030_ORIGINAL_OUTER_NOT_ABSENT"
+    },
+    {
+      "name": "outer second-sample never marks partial proof complete",
+      "passed": true
+    },
+    {
+      "name": "outer generation mismatch rejected",
+      "passed": true,
+      "expected_refusal": "G1_CLEANUP030_BOUND_OUTER_GENERATION"
+    }
+  ],
+  "check_count": 37,
+  "expected_refusals": 21,
+  "phone_operations": 0,
+  "actual_original_full_chain_validated": true,
+  "current_phone_absence_verified": false,
+  "business_success": false,
+  "fixture_domain": "HOST_ONLY_NO_PHONE"
+}
