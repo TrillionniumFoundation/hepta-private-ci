@@ -342,6 +342,9 @@ impl CellKernelV1 for ProgramCellConfigV1 {
     }
 }
 
+#[path = "program_cell_clone.rs"]
+mod clone;
+
 #[cfg(test)]
 #[path = "program_cell_tests.rs"]
 mod tests;
