@@ -60,6 +60,7 @@ impl CellAdapterContextV1 {
 pub enum CellRoleAdapterErrorV1 {
     EmptyId(&'static str),
     EmptyDigest(&'static str),
+    InvalidPrediction(&'static str),
     RoleMismatch {
         expected: CellRoleV1,
         actual: CellRoleV1,
