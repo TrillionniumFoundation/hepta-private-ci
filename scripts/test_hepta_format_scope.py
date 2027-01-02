@@ -201,6 +201,168 @@ class FormatterScopeTests(unittest.TestCase):
         self.assertIn("--diff", groups[0].commands[0].args)
         self.assertIn("--check", groups[0].commands[1].args)
 
+    def external_owner(self, name="owner", source="shared/selected.rs"):
+        import json
+
+        selected = self.write(source, "pub fn selected() {}\n")
+        config = self.write(
+            "codex-rs/rustfmt.toml", 'edition = "2024"\nmax_width = 72\n'
+        )
+        manifest = self.root / f"codex-rs/{name}/Cargo.toml"
+        source_value = Path(os.path.relpath(selected, manifest.parent)).as_posix()
+        config_value = Path(os.path.relpath(config, manifest.parent)).as_posix()
+        row = f"{{ path = {json.dumps(source_value)}, config = {json.dumps(config_value)} }}"
+        self.write(
+            manifest.relative_to(self.root),
+            '[package]\nname="owner"\nedition="2024"\n'
+            "[package.metadata.hepta-format]\n"
+            f"external-sources = [{row}]\n",
+        )
+        return manifest, config, selected
+
+    def test_external_owner_preserves_independent_and_package_rules(self):
+        manifest, config, selected = self.external_owner()
+        independent = self.write(
+            "qualification/independent.rs", "pub fn independent() {}\n"
+        )
+        self.write(
+            "qualification/own/Cargo.toml", '[package]\nname="old"\nedition="2018"\n'
+        )
+        own = self.write("qualification/own/src/lib.rs", "pub fn own() {}\n")
+        (group,) = FMT.scoped_formatter_groups(
+            [p.relative_to(self.root).as_posix() for p in (selected, independent, own)],
+            check=True,
+        )
+        by_path = {Path(c.args[-1]): c for c in group.commands}
+        external = by_path[selected]
+        self.assertEqual(external.cwd, manifest.parent)
+        self.assertEqual(external.args[external.args.index("--edition") + 1], "2024")
+        self.assertEqual(
+            external.args[external.args.index("--config-path") + 1], str(config)
+        )
+        self.assertEqual(by_path[independent].cwd, independent.parent)
+        self.assertEqual(
+            by_path[independent].args[by_path[independent].args.index("--edition") + 1],
+            "2021",
+        )
+        self.assertNotIn("--config-path", by_path[independent].args)
+        self.assertEqual(
+            by_path[own].args[by_path[own].args.index("--edition") + 1], "2018"
+        )
+
+    def test_external_owner_reloads_manifest_changes_between_batches(self):
+        manifest, _, selected = self.external_owner()
+        path = selected.relative_to(self.root).as_posix()
+        (before,) = FMT.scoped_formatter_groups([path], check=True)
+        manifest.write_text(
+            manifest.read_text().replace('edition="2024"', 'edition="2021"')
+        )
+        (after,) = FMT.scoped_formatter_groups([path], check=True)
+        self.assertNotEqual(before.commands, after.commands)
+        command = after.commands[0]
+        self.assertEqual(command.args[command.args.index("--edition") + 1], "2021")
+        manifest.unlink()
+        (removed,) = FMT.scoped_formatter_groups([path], check=True)
+        self.assertNotIn("--config-path", removed.commands[0].args)
+
+    def test_external_owner_python310_cargo_fallback_matches_toml_context(self):
+        import json
+
+        manifest, _, selected = self.external_owner()
+        path = selected.relative_to(self.root).as_posix()
+        expected = FMT.rust_file_command(path, check=True)
+        package = {
+            "manifest_path": str(manifest),
+            "edition": "2024",
+            "metadata": {
+                "hepta-format": {
+                    "external-sources": [
+                        {
+                            "path": "../../shared/selected.rs",
+                            "config": "../rustfmt.toml",
+                        }
+                    ]
+                }
+            },
+        }
+        original = subprocess.check_output
+
+        def output(args, **kwargs):
+            if args[0] == "cargo":
+                return json.dumps({"packages": [package]})
+            return original(args, **kwargs)
+
+        with (
+            patch.object(FMT, "tomllib", None),
+            patch.object(FMT.subprocess, "check_output", side_effect=output),
+        ):
+            actual = FMT.rust_file_command(path, check=True)
+        self.assertEqual(actual, expected)
+
+    def test_conflicting_external_owners_fail_before_formatting(self):
+        _, _, selected = self.external_owner()
+        self.external_owner("second")
+        with self.assertRaisesRegex(ValueError, "conflicting external Rust owners"):
+            FMT.scoped_formatter_groups(
+                [selected.relative_to(self.root).as_posix()], check=False
+            )
+
+    def test_external_owner_rejects_repository_escape_and_bad_paths(self):
+        manifest, _, selected = self.external_owner()
+        original = manifest.read_text()
+        for previous, invalid in (
+            ("../../shared/selected.rs", "../../../outside.rs"),
+            ("../rustfmt.toml", "../../../outside.toml"),
+            ("../../shared/selected.rs", "/absolute.rs"),
+            ("../../shared/selected.rs", "C:relative.rs"),
+        ):
+            with self.subTest(invalid=invalid):
+                manifest.write_text(original.replace(previous, invalid))
+                with self.assertRaisesRegex(
+                    ValueError, "escapes repository|relative POSIX path"
+                ):
+                    FMT.scoped_formatter_groups(
+                        [selected.relative_to(self.root).as_posix()], check=False
+                    )
+
+    @unittest.skipIf(os.name == "nt", "POSIX symlink fixture")
+    def test_external_owner_rejects_source_config_and_manifest_symlinks(self):
+        manifest, config, selected = self.external_owner()
+        for path in (selected, config, manifest):
+            with self.subTest(path=path):
+                original = path.read_bytes()
+                target = self.write("alias-target", original.decode())
+                path.unlink()
+                path.symlink_to(target)
+                try:
+                    with self.assertRaisesRegex(ValueError, "symlink"):
+                        FMT.scoped_formatter_groups(
+                            [selected.relative_to(self.root).as_posix()], check=False
+                        )
+                finally:
+                    path.unlink()
+                    path.write_bytes(original)
+
+    @unittest.skipIf(os.name == "nt", "POSIX symlink fixture")
+    def test_external_owner_rejects_an_unregistered_symlink_alias(self):
+        _, _, selected = self.external_owner()
+        alias = selected.with_name("alias.rs")
+        alias.symlink_to(selected)
+        with self.assertRaisesRegex(
+            ValueError, "selected external Rust source crosses a symlink"
+        ):
+            FMT.scoped_formatter_groups(
+                [alias.relative_to(self.root).as_posix()], check=False
+            )
+
+    def test_external_owner_rejects_missing_config_instead_of_using_defaults(self):
+        _, config, selected = self.external_owner()
+        config.unlink()
+        with self.assertRaisesRegex(ValueError, "existing regular file"):
+            FMT.scoped_formatter_groups(
+                [selected.relative_to(self.root).as_posix()], check=False
+            )
+
     def test_rust_uses_own_edition_without_recursively_formatting_neighbors(self):
         self.write("codex-rs/Cargo.toml", '[workspace.package]\nedition = "2024"\n')
         self.write(
