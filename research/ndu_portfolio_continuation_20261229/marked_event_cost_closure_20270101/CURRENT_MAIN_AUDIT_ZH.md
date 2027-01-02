@@ -1,6 +1,6 @@
 # HCSN / NDU 全模态输出组合：当前主线审计增量
 
-固定基线：`8403ecd72bcc57559ac3b1a6cea24184d46dd1c1`。本文是目录清点、主目标相关关键实现语义阅读和历史执行证据核读，不是 55,836 个文件逐行审阅，也不是重新运行所有科学实验、所有测试或所有证明。本次审计新增公开 RESULT 标量的只读投影与诊断，没有新增模型调用、训练、云计算或远端修改。当前主线已有多项独立资格，不能用早期版本的缺项清单替代它；连 CONTROL_ARCHITECTURE V10 也未汇总当前全部实际训练和共同 capture 的新结果。
+固定基线：`8403ecd72bcc57559ac3b1a6cea24184d46dd1c1`。本文是目录清点、主目标相关关键实现语义阅读和历史执行证据核读，不是 55,836 个文件逐行审阅，也不是重新运行所有科学实验、所有测试或所有证明。历史存量核读及公开 RESULT 标量投影本身是只读工作。本轮另外实际执行了独立 v2/v3 训练实验，并将相关代码、证据与说明推送到 GitHub；具体成本、更新与结论见 §7.1、§7.2，不能将只读核对与新科学执行混称。当前主线已有多项独立资格，不能用早期版本的缺项清单替代它；连 CONTROL_ARCHITECTURE V10 也未汇总当前全部实际训练和共同 capture 的新结果。
 
 ## 1. 全仓结构和范围
 
@@ -89,14 +89,18 @@ Original 两臂初始 validation/test 共同 U 为 -0.277654618571 / -0.27743852
 | 联合目标与后继律 | 有限 NDU 区间 primitive、联合行、P256 full graph、真实质量叶草案 | 同一任务的实际内容质量与全成本；真实条件联合后继生产者及校准；避免独立模态分数丢相关性 |
 | 真实动态选择 | H36 FourModalNduJoint；MP1；有限 completion owner | 内容/观测变化真的进入下一选择；共同预算/时钟/身份；接原真实生成 owner，不能另建平行 writer |
 | 连续资源分配 | 有限 CTMC/半 Markov 理论及真实事件核 | 资源控制如何改变事件率/成本/质量；真实 WAIT 与计算事件；随机延迟、失败和 pending 的受控生成元 |
-| 训练 | 真实内容梯度、四臂各六步全 law 更新、Initial54 失败、持久 C 和 E_t+C 资格 | 修复逐模态退化和随机 context 起点问题；联合预测器校准；同信息同物理成本优势与未暴露确认集 |
+| 训练 | 真实内容梯度、原四臂六步负结果、Initial54 失败、E_t+C 资格；本轮 v2 零接受保权重、v3 八次受约束更新 | NDU 相对配对 mean 的增量仍不利；语音仍输静音；联合预测器校准、同信息同物理成本优势与未暴露确认集未建立 |
 | 产品入口 | Agentd runner、provider/trust 注入方法、研究 joint bridge | 标准 main 未安装 invocation provider / evaluation trust；研究 joint bridge 未装普通 dispatch；真实源和授权消费链 |
 
 Agentd 的 `main.rs` 第 309–316 行安装 product runner，但构造器的 evaluation_trust 初始为 None（`intelligence_product_runner.rs` 第 24 行）；signed evaluation 分支第 246–252 行要求 trust。`config.rs` 提供 provider/trust 相关注入，不能说不存在可用 embedding；准确结论是标准入口没有做该注入。`research_joint_portfolio.rs` 第 1–4 行显式标明 opt-in research seam，普通 dispatch 未安装，目标仍为固定 entropic profile。
 
+最新并发增量补读由主线程完成，固定版本为 f50f058de7c228da558f6fa2a7212535b79df624。该版本的 [CELL_FRAMEWORK_SOURCE_AUDIT_20270101_ZH.md](../../cell_system_review_20261231/CELL_FRAMEWORK_SOURCE_AUDIT_20270101_ZH.md) 和 [CURRENT_CELL_SYSTEM_STATUS_ZH.md](../../cell_system_review_20261231/CURRENT_CELL_SYSTEM_STATUS_ZH.md) 第 12 节已经记录 Cell-history→plasticity bootstrap、shared-terminal daemon owner 和 publication-history 恢复。不能泛称 owner 不存在；尚未闭合的是普通任务自动触发、采用、next-use 及全局多模态 NDU 的完整链。这个并发补读不改变本文固定树的清点数字，也不替代其余路径的逐项语义审阅。
+
 ## 4. 原目标可行性边界
 
 将 encoder 输出及其他完整控制状态作为 forward process 初值、动态分配生成事件/计算资源以最大化统一递归 NDU，思想上有清楚的受控过程表述。项目已拥有实现其中多个部件的真实依据。当前证据支持继续接线和验证，不支持宣布已得到全模态 foundation model 的全局最优训练或推理。
+
+这里的“初态”不能只按一个短向量理解。当前 E_t+C 源在 encode_once 后保留整个有序 embedding，并在后续按 cursor 读取；若把 E、mask、C、cursor 与快状态一并纳入初态，它就可写成一次编码后在扩充状态上推进的过程。只看快状态 h 时才仍显得有 E_t 驱动。这种表示没有证明小维充分压缩、内存效率、校准条件律或 NDU 最优调度；当前训练器仍执行固定推进日程。用于未来预测或条件生成时，初态还必须只包含当时可用的输入，不能借完整记忆把未来目标泄漏给控制器。
 
 `CONTROL_ARCHITECTURE_V2_ZH.md` 当前内容已是 V10；其中已区分两种连续极限、半 Markov joint law、affine-clock 顶点最优条件及固定 finite head 的凹性条件。不能再把普通 Merton 的资产收益公式直接搬成“所有模态必须同时有内部最优比例”：调度概率、事件率、最终输出权重和真实物理时间是不同控制变量。对 affine 生成元/费用的固定模型，最优动作可在顶点；非线性生成、学习、不确定性、离散不可分成本又会改变该结论。
 
@@ -122,11 +126,40 @@ B9 的旧 cloud allocate UNKNOWN 是来源/资源归属恢复事项；新 cloud 
 
 ## 7. 一项具体训练改进及实现边界
 
-下一轮优先构造**保持原函数的 E_t+C 残差上下文训练**，复用已经资格的 structured-context 流和真实全 law 训练器。以零 head 开始，使原内容函数和梯度保持；mean/NDU 两臂从相同原 checkpoint、相同 head 字节、相同数据与训练日程出发。保留逐参数 generation fence、完整 128 原子 cotangent、付费候选试探、失败恢复和原模型 hooks。不能把新接线的费用沿用旧 context 常数，需要对真实新路径测量或精确重算。
+本轮最初选定的具体改进是**保持原函数的 E_t+C 残差上下文训练**，复用已经资格的 structured-context 流和真实全 law 训练器。以零 head 开始，使原内容函数和梯度保持；mean/NDU 两臂从相同原 checkpoint、相同 head 字节、相同数据与训练日程出发。保留逐参数 generation fence、完整 128 原子 cotangent、付费候选试探、失败恢复和原模型 hooks。不能把新接线的费用沿用旧 context 常数，需要对真实新路径测量或精确重算。
 
 候选采用明确的逐模态保留合同：整体 NDU 增益之外，每个模态在冻结训练/保留集合上的质量不能越过其预声明 floor，最终单独报告静音、均值图像/语音和原 checkpoint。原任务若允许跨模态交换，这是一份新增受约束目标，不能称原无约束目标的无损修复。质量 floor 必须在新确认集打开前固定；若原 checkpoint 已输简单基线，应报告“尚未达到基线”，不把 floor 自动改成容易通过的数值。
 
 本版本先实现保持原函数与逐模态接受门，保持原效用单位以隔离改动；任务归一化或改变 beta 属于后续独立目标版本。E_t 保留会增加状态/存储，不声称仅靠一个短向量压缩全部输入。以相同预算的 mean/NDU 比较检验风险目标增量，以原模型冻结对照检验保持；新自然运行需要准确的原输入/检查点、实际环境与调用费用，缺项必须明确阻断，不用随机 tensor 验证冒充自然模型训练。
+
+### 7.1 本轮已落地的实现与 v2 真实负结果
+
+[baseline_preserving_training_20270101](../baseline_preserving_training_20270101/README.md) 已实现上述候选：零残差 E_t+C、同初始化四臂、完整同代 train law 重放、固定 train 与 development-validation 逐模态门、模型/优化器回滚、全部试探计费。development-validation 用于接受，test 只在该臂优化结束后读出。新增保留约束是新目标的一部分。初态 validation 输出张量和 train/validation continuation 保留分别核对，不将标量相同混称完整输出等价。
+
+v2 唯一执行源 freeze 为 `fcc783be96f56f9b77e52b22c1038ecabc3aac6c3004d03a9e30ccd514223af1`（34 源、217,834 字节）。实际单次执行 35.047920347 秒，四臂各六候选均被 train 语音保留门拒绝，0 接受，合法状态为 `COMPLETED_NO_ACCEPTABLE_UPDATE`。其中 10 个候选已满足整体目标增益，仍不能绕过逐模态门。最终参数与 buffer 保持初态；没有把拒绝改记为环境失败。
+
+共发生 768 次 B8 预测、64 次模型反向、3,949,461,504 dense MAC、67 次标量根和 8 次标量反向。候选 validation 前向为 0，不能据此宣称该分支已实际验证。四臂共同 validation/test U 均保持 -0.2776546185708927 / -0.2774385248483704；语音仍输零输出基线，最终质量门为 false。原 RESULT（349,880 字节）的 SHA-256 为 `15c2e3ecd21d1c13442f440e083890e2a610fb7dc15158addef2abbcef8750f4`。59 项结果检查和 89 项事件检查覆盖 1,837 条事件、4 ARM、16 EVALUATION、24 次拒绝回滚及源/输入身份；这些检查不增加科学样本。
+
+完整逐臂损失、试探与费用见 [v2 ACTUAL_READOUT_ZH.md](../baseline_preserving_training_20270101/ACTUAL_READOUT_ZH.md)。公开 ZIP 保留 30 个原字节科学成员及 1 个明确标识的环境投影；私有路径原件另留并以 hash 绑定。先解包到本地 actual/，不链接未发布的原始目录。
+
+### 7.2 独立 v3：八次受约束更新，NDU 增量仍不利
+
+实际 mean 方向在零步长的语音 train MSE 导数为负，但 v2 已试最小步长 2^-11 仍过冲；这支持冻结更小步窗的新实验，不能作为曲率上界或 validation 改善保证。v3 独立从原权重开始，每臂最多两次更新、每步九候选 eta=2^(-12-j), j=0..8；门、数据和资源帽保持，未接续 v2，未用 test 选窗。
+
+v3 freeze 为 `1c21825d36cdb94c9f5705b5f00901d298a83433157fe91a962feeefe3807e4b`（34 源、217,833 字节）。实际单次执行 30.657512244 秒，四臂各接受两次更新：共 8 接受、12 试探、8 次候选 validation，后者全部通过。共 832 次 B8 预测、128 次模型反向、4,278,583,296 dense MAC、59 次标量根与 12 次标量反向。各臂第一步接受 2^-12，第二步先拒绝 2^-12 再接受 2^-13；initial floor 固定、current 参考仅随接受更新推进。validation 拒绝分支仍未实际发生。
+
+共同初态 validation/test U 分别为 -0.2776546185708927 / -0.2774385248483704。以下共同 U 均按 beta=0.1 读出，mean 臂训练仍使用 beta=0。
+
+| 臂 | 最终 validation U | 相对初态增益 | 最终 test U | 相对初态增益 |
+|---|---:|---:|---:|---:|
+| original_mean | -0.2776374239557292 | 1.719461516347387e-5 | -0.2774084075425781 | 3.011730579227656e-5 |
+| original_ndu | -0.27763746852073146 | 1.7150050161229835e-5 | -0.2774084146573843 | 3.0110190986087915e-5 |
+| structured_mean | -0.2776307032231671 | 2.3915347725611547e-5 | -0.2773992646337663 | 3.9260214604097676e-5 |
+| structured_ndu | -0.27763075020813177 | 2.3868362760914863e-5 | -0.2773992724176646 | 3.9252430705793984e-5 |
+
+同架构配对 NDU−mean 的共同 U 差仍为负：original 的 validation/test 为 -4.45650022440347e-8 / -7.114806188646128e-9，structured 为 -4.698496469668356e-8 / -7.783898303692638e-9。两模态 validation/test MSE 都较初态改善，但语音仍输零输出基线，四臂最终质量门和 production qualification 仍为 false。structured 的共同 U 较高伴随略差的语音指标及约 7.60645% 额外 dense MAC，不构成跨架构同成本优势。固定已暴露面板上的微小差值不支持统计显著或普遍性结论。
+
+原 RESULT 为 351,453 字节，SHA-256 为 `8e834e6e296a20e58d1dc974d08e54062a23229f9e5eee55e41390d700f692af`；39 项结果检查、61 项事件检查覆盖 2,065 条事件，均是读回而非新增科学运行。逐臂 MSE、配对差、完整公共 ZIP 和运行来源见 [v3 ACTUAL_READOUT_ZH.md](../baseline_preserving_training_20270101/step_window_v3/ACTUAL_READOUT_ZH.md)。v2 零接受、v3 八次受约束更新、NDU 增量不利及最终基线失败全部保留，尚未得到全模态共享语义生成或全局 NDU 优势。
 
 ## 8. 明确已读的关键路径
 
@@ -145,10 +178,11 @@ B9 的旧 cloud allocate UNKNOWN 是来源/资源归属恢复事项；新 cloud 
 | R/natural_inputs/joint_state_v1/frozen_source/joint_state_v1/joint_owner.py；R/natural_inputs/durable_state_v1/durable_owner.py；R/natural_inputs/forward_process_interface_v1/real_adapters.py | 完整共同 owner、持久 outbox/预算、真实三模态 adapter |
 | R/natural_inputs/{four_modal_joint_v1,four_modal_ndu_joint_v1}/README_ZH.md | 全部实际结果及范围；无科学重跑 |
 | R/natural_inputs/{content_ndu_gradient_v1,global_law_gradient_v1,global_ndu_training_round_v1,initial_state_content_qualification_v1,persistent_context_qualification_v1,structured_context_qualification_v1}/README_ZH.md | 真实模型/训练/失败/上下文结果；global training 另直接读取原 RESULT 全部字段并抽取标量 |
-| research/source-snapshots/INDEX.json；原全 law 训练快照的 training_updates.py、training_models.py、training_law.py | 固定 source_commit 82655405824dbd8bd56d55fd86ae0d11ae35d849，完整三源；blob 身份由当前 index 对应 |
+| research/source-snapshots/INDEX.json；原全 law 训练快照的 training_updates.py、training_models.py、training_law.py、training_runner.py、training_evaluate.py、training_passes.py、training_meter.py、training_environment.py、training_data.py、training_evidence.py、training_update_utils.py、training_run_helpers.py、training_experiment.py、qualify_training.py | 固定 source_commit 82655405824dbd8bd56d55fd86ae0d11ae35d849，完整训练和计费调用链；完整 33 源身份恢复并逐文件核对，不将其余依赖一概称语义证明 |
+| R/baseline_preserving_training_20270101 的实现、协议、v2/v3 freeze 与实际原件 | 本轮新增可复核实现、两次独立科学运行及各自只读回执；不将元数据检查计作新增科学样本 |
 | R/natural_inputs/{shared_capture_joint_v1,shared_capture_conditional_selector_v1,shared_capture_three_setup_actual_v1,shared_capture_critic_contract_qualification_v1}/README_ZH.md | 同源请求、负净收益、费用/恢复与元数据资格边界 |
 | R/active_owner_ndu_source_v1/ordinary6_v1/README_ZH.md；R/real_bank_attained_thin_caller_v1/README_ZH.md；R/bank_module_continuity_diagnostic_v1/production_cohort2_data_recovery_v3/README_RECOVERY_ZH.md | 普通测试、未派发阻断、失败科学与原数据恢复的边界 |
 
 ## 9. 复核边界
 
-本文的历史实验数值来自固定仓库 README、structured result 和原件来源记录，未在本次重新运行。公开训练结果的标量诊断另有范围标识，不是第二次训练或 tensor 审计。全仓叶节点清点是完整的，语义阅读集中在主目标控制/模型/owner/入口链，未覆盖全部 codex/hia/tool 模块。关于一般条件律、全参数严格误差、全局端到端最优、自然同任务优势和 20 小时持续运行，没有新增完成声明。
+本文的历史存量实验数值来自固定仓库 README、structured result 和原件来源记录，未在本次重跑。本轮另外新增 v2、v3 各一次独立真实执行，分别保留零接受和八次受约束更新的结果；对这些结果的静态/标量/事件核对不增加科学运行次数，也不是私有 tensor 审计。全仓叶节点清点是完整的，语义阅读集中在主目标控制/模型/owner/入口链，未覆盖全部 codex/hia/tool 模块。关于一般条件律、全参数严格误差、全局端到端最优、自然同任务优势和 20 小时持续运行，没有新增完成声明。
