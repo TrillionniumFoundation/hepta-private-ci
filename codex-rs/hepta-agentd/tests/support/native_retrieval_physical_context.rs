@@ -46,6 +46,45 @@ pub(super) struct Context {
 }
 
 impl Context {
+    /// Explicit test-only training permission; ordinary delivery does not grant it.
+    pub async fn grant_replay(&self) -> TestResult<codex_hepta_memory::SharedExperienceUseV1> {
+        let now = i64::try_from(super::owners::now_ms()? / 1000)?;
+        let grant = codex_hepta_memory::SharedExperienceGrantV1 {
+            memory_id: codex_hepta_memory::StableMemoryId::parse(&self.memory_id)?,
+            memory_revision: self.revision,
+            consumer: codex_hepta_memory::FederationConsumerAccess::new(
+                self.identity.agent_id.clone(),
+                codex_hepta_memory::workspace_binding_digest(&self.identity.workspace),
+            ),
+            purpose: codex_hepta_memory::SharedExperiencePurposeV1::Replay {
+                parameter_scope: "native.terminal".into(),
+                artifact_consumer: self.identity.agent_id.clone(),
+            },
+            expires_at_unix_seconds: now + 3600,
+        };
+        Ok(self
+            .store
+            .grant_shared_experience(
+                &CognitiveAccess::agent_private(self.identity.agent_id.clone()),
+                &grant,
+                /*expected_revision*/ 0,
+            )
+            .await?)
+    }
+
+    pub async fn revoke_replay(
+        &self,
+        source: &codex_hepta_memory::SharedExperienceUseV1,
+    ) -> TestResult<()> {
+        self.store
+            .revoke_shared_experience(
+                &CognitiveAccess::agent_private(self.identity.agent_id.clone()),
+                source,
+            )
+            .await?;
+        Ok(())
+    }
+
     pub async fn seed(store: &CognitiveStore, identity: &AgentdIdentity) -> TestResult<Arc<Self>> {
         let access = CognitiveAccess::agent_private(identity.agent_id.clone());
         let scope = CognitiveScope::AgentPrivate;

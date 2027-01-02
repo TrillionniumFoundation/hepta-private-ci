@@ -44,6 +44,7 @@ pub(super) struct PhysicalHost {
     pub input: NativeRetrievalInputV1,
     pub driver: AppServerModelDriver,
     pub capture: Arc<NativeTurnObservationOwnerV1>,
+    pub signing: Arc<owners::Signing>,
     runtime: tokio::task::JoinHandle<Result<(), AgentdError>>,
     issuer: tokio::task::JoinHandle<TestResult<()>>,
 }
@@ -54,7 +55,10 @@ impl PhysicalHost {
         builder
             .prefix("nret")
             .permissions(Permissions::from_mode(0o700));
-        let root = builder.tempdir_in("/tmp")?;
+        let socket_root = std::env::var_os("HEPTA_TEST_SOCKET_TMPDIR")
+            .map(PathBuf::from)
+            .unwrap_or_else(|| PathBuf::from("/tmp"));
+        let root = builder.tempdir_in(socket_root)?;
         let canonical = root.path().canonicalize()?;
         let fleet_path = canonical.join("fleet");
         let fleet = HeptaFleetRoot::parse(fleet_path.clone())?;
@@ -205,6 +209,7 @@ impl PhysicalHost {
             input,
             driver,
             capture,
+            signing: Arc::new(signing),
             runtime,
             issuer,
         })
