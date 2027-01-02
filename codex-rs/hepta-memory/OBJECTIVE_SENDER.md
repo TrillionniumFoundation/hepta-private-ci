@@ -295,29 +295,33 @@ permit a duplicate send.
 
 ## Schema and upgrade boundary
 
-The canonical SQLx chain retains 23 migrations with their original checksums.
+The canonical SQLx chain retains 24 migrations with their original checksums.
 Objective retention is `0020_objective_sender.sql`; the pre-boundary proof is
 `0018_operation_pre_boundary_rejections.sql`; the insertion guard is
 `0019_kernel_operation_destination_insert_guard.sql`; application retirement
 ACK is `0021_application_retirement_ack.sql`; Notes fence exclusion is
 `0022_notes_fence_exclusion.sql`; federation terminal-revision reserve is
-`0023_federation_terminal_revision.sql`. All 147 required schema objects remain
+`0023_federation_terminal_revision.sql`; immutable pre-boundary proof insertion
+is `0024_pre_boundary_rejection_insert_guard.sql`. All 148 required schema objects remain
 checked against the current oracle
-`4241310d3094a566044eb1a2f45ce17fa589663925d67b41b5d88f8010fff61f`.
+`0fd70bcf8129fd7835f3c0cae94e3c6c472a5ac3545cc80a610bb42fca61ec06`.
 The Evidence migration chain is independent.
 
 The alternative ARM lineage with Objective at version 18 is not installed as
-duplicate active migrations. The explicit `open_with_legacy_transition` entry
+duplicate active migrations. The explicit open_with_legacy_transition entry
 requires an independently authenticated Current and the exact retained
-version/checksum/schema identity. Original prefixes 18–21 keep every original
-ledger row while appending the retained migration 22 and unchanged canonical
-migration 23. Historical reconciled 22 keeps oracle
-`2b8f272f51d99825f6a2e87ec015215017851bb1c1199b54bbc6d44301ca64b1`
-and must supply its exact retained image before appending 23. Completed 23
-resumes only from its authenticated retained image. Missing images, unknown
-lineages, Dirty and Publishing remain closed. Deployment qualification still
-requires the original authority and host contract; renumbering files or rewriting
-`_sqlx_migrations` cannot supply it.
+version/checksum/schema identity. Original prefixes 18-21 keep every original
+ledger row while appending their retained reconciliation migrations and the
+unchanged canonical migration 23, followed by migration 24. Historical
+reconciled 22 and 23 require their exact authenticated retained images before
+advancing. Reconciled 22 retains oracle
+2b8f272f51d99825f6a2e87ec015215017851bb1c1199b54bbc6d44301ca64b1;
+reconciled 23 retains oracle
+4241310d3094a566044eb1a2f45ce17fa589663925d67b41b5d88f8010fff61f.
+Completed 24 resumes only from its authenticated retained image. Missing
+images, unknown lineages, Dirty and Publishing remain closed. Deployment
+qualification still requires the original authority and host contract;
+renumbering files or rewriting the migration ledger cannot supply it.
 
 The original state capture includes all columns and exact TEXT/BLOB bytes of
 both sender tables, and `verify_store` invokes the domain semantic audit. The
@@ -329,7 +333,7 @@ does not migrate an old source; a caller must not fall back to legacy `open`
 after this refusal. An authorized production upgrade and independently
 authenticated new current cut remain an explicit host capability requirement.
 The legacy cognitive record schema version stays at 1, as in the preceding
-migration chain; the full 23-entry migration ledger and exact schema oracle
+migration chain; the full 24-entry migration ledger and exact schema oracle
 identify this layout.
 
 ### Legacy fresh initialization boundary
@@ -427,3 +431,32 @@ may be replaced by a self-signed grant, an echo callback, a UI ledger or an
 admission response with an invented publication sequence. This slice provides
 the real original-owner persistence mechanism and keeps those remaining trust
 requirements explicit.
+
+## Retained Notes and Desktop references
+
+The optional original_notes_thread and original_desktop_thread origin fields
+retain bounded audit metadata in the original immutable binding, record hash
+and independently acknowledged cut. Their absent values remain omitted, so
+old serialized origins and hash inputs are not rewritten. Neither reference
+grants authority or proves that Core executed a call.
+
+The Desktop reference uses organ.desktop.thread-tool.v1 and admits only
+hepta_notes_replace or hepta_calculator_evaluate. It binds the App Server
+session, thread, turn, call, tool and nonzero callback digest. Session IDs are
+bounded at 256 bytes; thread, turn and call IDs at 128 bytes. Simultaneous Notes
+and Desktop references are rejected. The original target, operation, payload
+and typed terminal receipt still determine which effect actually occurred.
+
+The retained_owner_requests method supplies one complete physical read-only cut
+under the existing 1,024-request and 32 MiB bounds. Recovered handles do not
+regain send or cancellation permission. Missing references, ambiguous order
+and absent causal history stay unknown; current application state is not an
+earlier receipt or a new sending right.
+
+The objective_sender_desktop_tests.rs and desktop_turn_writer_tests.rs modules
+retain the versioned reference and shared original-turn ownership regressions,
+including both application orders and a concurrent Notes/Calculator race.
+Agentd callback, signing, human admission and actual product restart remain
+separate composition and execution obligations. The preserved source documents
+and earlier acceptance results are identified in
+[SOURCE1130_HISTORY.md](SOURCE1130_HISTORY.md); they do not qualify this merge.

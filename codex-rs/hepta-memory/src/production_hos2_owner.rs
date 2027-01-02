@@ -62,8 +62,7 @@ impl ProductionDurableWriter {
         self.verify_authority().await?;
         let mut transaction = self
             .store
-            .pool
-            .begin_with("BEGIN IMMEDIATE")
+            .begin_checkpoint_barrier()
             .await
             .map_err(|error| ProductionWriterError::Durability(error.to_string()))?;
         let retained = self
@@ -93,8 +92,7 @@ impl ProductionDurableWriter {
             .map_err(ProductionWriterError::Invalid)?;
         let mut transaction = self
             .store
-            .pool
-            .begin_with("BEGIN IMMEDIATE")
+            .begin_checkpoint_barrier()
             .await
             .map_err(|error| ProductionWriterError::Durability(error.to_string()))?;
         let next = self

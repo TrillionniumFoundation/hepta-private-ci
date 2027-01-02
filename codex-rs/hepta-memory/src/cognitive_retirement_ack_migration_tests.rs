@@ -237,7 +237,7 @@ async fn retirement_migration_preserves_existing_restrict_children_and_immutable
     assert!(orphan.to_string().contains("FOREIGN KEY constraint failed"));
     assert_eq!(retained_rows(&pool).await, rows);
     // Keep the original schema-change assertions scoped to their reviewed
-    // migrations, then require the unchanged current migration 23 to append
+    // migrations, then require unchanged migration 23 and new guard 24 to append
     // without altering any original ledger row, receipt or RESTRICT edge.
     let mut transaction = pool.begin_with("BEGIN IMMEDIATE").await.unwrap();
     MIGRATOR

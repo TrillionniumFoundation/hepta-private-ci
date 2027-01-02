@@ -1336,9 +1336,12 @@ impl LocalLeaseOutbox {
 
             let now = match now_override {
                 Some(now) => now,
-                None => u64::try_from(now_unix_seconds()?).map_err(|_| {
-                    LocalLeaseOutboxError::Clock("clock before Unix epoch".to_string())
-                })?,
+                None => u64::try_from(
+                    self.store
+                        .local_lease_outbox_now_unix_i64()
+                        .map_err(LocalLeaseOutboxError::Clock)?,
+                )
+                .map_err(|_| LocalLeaseOutboxError::Clock("clock before Unix epoch".to_string()))?,
             };
             if now < persisted_binding.lease_expires_at_unix_seconds {
                 return Err(LocalLeaseOutboxError::StaleFence(format!(

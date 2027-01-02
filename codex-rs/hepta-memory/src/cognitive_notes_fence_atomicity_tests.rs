@@ -194,7 +194,7 @@ async fn notes_fence_migration_preserves_v21_ack_rows_restrict_children_and_sche
     assert_eq!(retained_rows(&pool).await, rows);
     assert_no_fence_guard(&pool).await;
     // Keep the original schema-change assertions scoped to their reviewed
-    // migrations, then require the unchanged current migration 23 to append
+    // migrations, then require unchanged migration 23 and new guard 24 to append
     // without altering any original ledger row, receipt or RESTRICT edge.
     let mut transaction = pool.begin_with("BEGIN IMMEDIATE").await.unwrap();
     MIGRATOR

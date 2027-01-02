@@ -50,7 +50,7 @@ impl CognitiveStore {
     /// or resume its already authenticated completed Current after a crash.
     ///
     /// This is not an ordinary-open fallback. Only exact original prefixes
-    /// 18..=21, historical reconciled 22, and completed 23 are admitted.
+    /// 18..=21, historical reconciled 22/23, and completed 24 are admitted.
     /// All source bytes come through retained descriptor-bound copies. Original
     /// migration records keep their versions, descriptions, checksums and data.
     ///
@@ -287,7 +287,7 @@ impl CognitiveStore {
             if legacy_lineage::recognize(&mut transaction)
                 .await
                 .map_err(indeterminate)?
-                != Some(LegacyPrefix::Reconciled23)
+                != Some(LegacyPrefix::Reconciled24)
                 || capture(&mut transaction, layout.agent_id())
                     .await
                     .map_err(indeterminate)?

@@ -43,6 +43,10 @@ mod bootstrap_crash;
 #[path = "cognitive_store_recovery_windows_fixture.rs"]
 mod windows_fixture;
 
+#[cfg(windows)]
+#[path = "cognitive_store_recovery_windows_tests.rs"]
+mod windows;
+
 struct RecoveryVerifier;
 
 impl crate::ProductionAuthorityVerifier for RecoveryVerifier {
@@ -729,38 +733,42 @@ async fn retirement_schema_oracle_rejects_legacy_cut_before_recovery_io() {
     let temp = TempDir::new().expect("temp dir");
     let owner = agent_id(235);
     let (store, _, _) = seeded(&temp, &owner).await;
-    let current = store.recovery_anchor().await.expect("schema23 current cut");
+    let current = store.recovery_anchor().await.expect("schema24 current cut");
     assert_eq!(
         current.schema_digest.as_str(),
-        "4241310d3094a566044eb1a2f45ce17fa589663925d67b41b5d88f8010fff61f"
+        "0fd70bcf8129fd7835f3c0cae94e3c6c472a5ac3545cc80a610bb42fca61ec06"
     );
     // This is a negative lineage input, not an authenticated legacy witness.
     // Only the schema digest is changed; current state/owner/profile stay exact.
-    let mut legacy_schema = current.clone();
-    legacy_schema.schema_digest =
-        Sha256Digest::parse("671f11ffb2885d55c549a33a7aeead91f5ba0daf0301026d9ee7790825e314cb")
-            .expect("the exact original19 schema digest");
     store.close().await;
 
     let owner_layout = layout(&temp, &owner);
     let before = capture_recovery_tree(owner_layout.cognitive_root());
-    let rejected = CognitiveStore::open_with_recovery(
-        &owner_layout,
-        CognitiveRecoveryRequirement::ExactCurrentCut(&legacy_schema),
-        &recovery_authority(&owner),
-        &RecoveryVerifier,
-    )
-    .await;
-    assert!(matches!(
-        rejected,
-        Err(CognitiveRecoveryError::Invalid(reason))
-            if reason == "unsupported cognitive recovery profile or schema"
-    ));
-    assert_eq!(capture_recovery_tree(owner_layout.cognitive_root()), before);
+    for original_schema in [
+        "671f11ffb2885d55c549a33a7aeead91f5ba0daf0301026d9ee7790825e314cb",
+        "4241310d3094a566044eb1a2f45ce17fa589663925d67b41b5d88f8010fff61f",
+    ] {
+        let mut legacy_schema = current.clone();
+        legacy_schema.schema_digest =
+            Sha256Digest::parse(original_schema).expect("exact original19 or original23 schema");
+        let rejected = CognitiveStore::open_with_recovery(
+            &owner_layout,
+            CognitiveRecoveryRequirement::ExactCurrentCut(&legacy_schema),
+            &recovery_authority(&owner),
+            &RecoveryVerifier,
+        )
+        .await;
+        assert!(matches!(
+            rejected,
+            Err(CognitiveRecoveryError::Invalid(reason))
+                if reason == "unsupported cognitive recovery profile or schema"
+        ));
+        assert_eq!(capture_recovery_tree(owner_layout.cognitive_root()), before);
+    }
 
     let reopened = CognitiveStore::open(&owner_layout)
         .await
-        .expect("unchanged schema23 store reopens");
+        .expect("unchanged schema24 store reopens");
     assert_eq!(
         reopened.recovery_anchor().await.expect("same current cut"),
         current

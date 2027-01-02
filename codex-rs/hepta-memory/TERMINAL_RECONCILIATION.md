@@ -8,8 +8,9 @@ table, database, writer or signer is introduced.
 
 ## Retained payload
 
-Observer-only `reconcile_target_batch` and inherited queued-operation dispatch
-write the `production_terminal_observation` namespace, schema version 1. Its
+For destinations without a specialized terminal owner, observer-only
+`reconcile_target_batch` and inherited queued-operation dispatch write the
+`production_terminal_observation` namespace, schema version 1. Its
 payload binds:
 
 - the original lease, operation and destination identity;
@@ -32,6 +33,11 @@ behavior. `Unavailable` leaves the journal unchanged. Existing terminal outcomes
 cannot be overwritten by later observations. The legacy local reconciliation API
 and same-generation direct apply/reject payloads remain readable; a legacy state
 string is not a structured terminal observation.
+
+HOS2, Notes and Calculator retain their typed receipt settlement and retirement
+protocols. A generic observation payload cannot authorize their terminal
+outcomes. HOS2 quarantine remains indeterminate; application receipt validation
+and the original owner fence remain mandatory.
 
 ## Authority and integration boundary
 

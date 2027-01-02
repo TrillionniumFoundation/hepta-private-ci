@@ -41,24 +41,25 @@ predecessor cannot unlock the next D. An independent namespace starts its own
 sequence. `expected_predecessor_sha256` is the existing destination CAS field;
 it is not used as an operation-order dependency.
 
-Migration `0018_operation_pre_boundary_rejections.sql` adds the immutable proof
-table and the expression index over original outbox boot, space and hexadecimal
-sequence fields. All 23 canonical migrations retain their original bytes and
-checksums; the insertion guard is 0019, Objective retention is 0020, retirement
-ACK is 0021, Notes fence exclusion is 0022, and federation terminal-revision
-reserve is `0023_federation_terminal_revision.sql`. All 147 required schema
-objects are checked against the current oracle
-`4241310d3094a566044eb1a2f45ce17fa589663925d67b41b5d88f8010fff61f`.
+Migration 0018_operation_pre_boundary_rejections.sql adds the immutable proof
+table and expression index over the original outbox boot, space and sequence.
+All original canonical migrations 1 through 23 retain their bytes and checksums:
+the destination insertion guard is 19, Objective retention is 20, retirement
+ACK is 21, Notes fence exclusion is 22, and federation terminal reserve is 23.
+Migration 0024_pre_boundary_rejection_insert_guard.sql rejects proof identity collisions before
+SQLite can replace an existing proof. Existing proof rows and foreign-key edges
+remain unchanged. The merged schema has 148 required objects and oracle
+0fd70bcf8129fd7835f3c0cae94e3c6c472a5ac3545cc80a610bb42fca61ec06.
+
 The alternative ARM numbering is not a second active chain.
-`open_with_legacy_transition` requires an independently authenticated Current
-for exact original prefixes 18–21 or a previously reconciled 22. It preserves
-every original ledger row and appends the retained migration 22 and unchanged
-canonical migration 23 as needed. Historical reconciled 22 retains oracle
-`2b8f272f51d99825f6a2e87ec015215017851bb1c1199b54bbc6d44301ca64b1`
-and requires its exact retained image; a missing image cannot fall back to an
-active database. The completed 23 image is retained before publication.
-Host qualification still binds the exact implementation and deployed authority;
-rewriting migration checksums cannot supply that admission.
+The open_with_legacy_transition method requires an independently authenticated
+Current for exact original prefixes 18-21 or historical reconciled 22/23.
+It preserves the original ledger and requires descriptor-bound retained images,
+then appends only the required reconciliation suffix through 24. Historical
+oracle values remain bound to their own retained source images; missing images
+cannot fall back to an active database. Completed 24 is retained before
+publication. Host qualification still binds the exact implementation and
+deployed authority; rewriting migration checksums cannot supply that admission.
 This does not create an automatic production upgrade bypass: the original
 exact-cut recovery entry refuses a store whose schema/migration lineage differs
 from its authenticated current cut. Existing deployments must use their
@@ -345,3 +346,13 @@ adapter does not invent current device state. No default Agentd configuration,
 login path, device manager, workload sandbox or mobile deployment is enabled by
 these changes. Returning a native result, copying the C qualification tag or
 constructing a local receipt does not satisfy production durability.
+
+## Preserved historical source
+
+The original source documents and acceptance records are retained under the
+[source retention boundary](SOURCE1130_HISTORY.md). Their superseded read-only
+SQLite exclusion claim is not the current barrier. The managed implementation
+continues to retain its actual writer exclusion, checkpoint and separately
+acknowledged settlement through the original owner flow. New migration and
+ordering fixtures require an exact current native run; old component counts
+are not reused as a result for this combined source.

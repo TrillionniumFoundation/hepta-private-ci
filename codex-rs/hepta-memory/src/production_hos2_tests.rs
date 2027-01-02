@@ -933,3 +933,6 @@ mod conflict_tests;
 
 #[path = "production_hos2_reauthorization_cursor_tests.rs"]
 mod reauthorization_cursor_tests;
+
+#[path = "production_hos2_proof_tests.rs"]
+mod proof_tests;

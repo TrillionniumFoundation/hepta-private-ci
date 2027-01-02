@@ -57,15 +57,17 @@ static LEGACY_MIGRATOR: LazyLock<Result<Migrator, &'static str>> = LazyLock::new
             /*no_tx*/ false,
         ));
     }
-    // Preserve every original 18..=22 identity and append the unchanged
-    // current terminal-revision migration with its canonical checksum.
-    migrations.push(
-        MIGRATOR
-            .iter()
-            .find(|migration| migration.version == 23)
-            .ok_or("compiled current migration 23 is missing")?
-            .clone(),
-    );
+    // Preserve every original 18..=23 identity and append the proof guard
+    // with its canonical checksum. Neither historical SQL nor ledger rows change.
+    for version in [23, 24] {
+        migrations.push(
+            MIGRATOR
+                .iter()
+                .find(|migration| migration.version == version)
+                .ok_or("compiled current legacy extension migration is missing")?
+                .clone(),
+        );
+    }
     Ok(Migrator::with_migrations(migrations))
 });
 
@@ -77,6 +79,7 @@ pub(super) enum LegacyPrefix {
     Original21,
     Reconciled22,
     Reconciled23,
+    Reconciled24,
 }
 
 impl LegacyPrefix {
@@ -88,17 +91,21 @@ impl LegacyPrefix {
             Self::Original21 => 21,
             Self::Reconciled22 => 22,
             Self::Reconciled23 => 23,
+            Self::Reconciled24 => 24,
         }
     }
 
     pub(super) const fn is_complete(self) -> bool {
-        matches!(self, Self::Reconciled23)
+        matches!(self, Self::Reconciled24)
     }
 
     /// A previously published legacy Current must retain its exact image even
     /// when its historical schema still needs the current append-only migration.
     pub(super) const fn requires_retained_image(self) -> bool {
-        matches!(self, Self::Reconciled22 | Self::Reconciled23)
+        matches!(
+            self,
+            Self::Reconciled22 | Self::Reconciled23 | Self::Reconciled24
+        )
     }
 
     pub(super) const fn schema_digest(self) -> &'static str {
@@ -110,7 +117,10 @@ impl LegacyPrefix {
             Self::Reconciled22 => {
                 "2b8f272f51d99825f6a2e87ec015215017851bb1c1199b54bbc6d44301ca64b1"
             }
-            Self::Reconciled23 => REQUIRED_SCHEMA_ORACLE_SHA256,
+            Self::Reconciled23 => {
+                "4241310d3094a566044eb1a2f45ce17fa589663925d67b41b5d88f8010fff61f"
+            }
+            Self::Reconciled24 => REQUIRED_SCHEMA_ORACLE_SHA256,
         }
     }
 
@@ -122,6 +132,7 @@ impl LegacyPrefix {
             Self::Original21,
             Self::Reconciled22,
             Self::Reconciled23,
+            Self::Reconciled24,
         ]
         .into_iter()
         .find(|prefix| prefix.schema_digest() == digest)
@@ -139,12 +150,16 @@ impl LegacyPrefix {
             Self::Original19 | Self::Original20 | Self::Original21 => {
                 &["cognitive_operation_destination_terminal_no_reinsert"]
             }
-            Self::Reconciled22 | Self::Reconciled23 => &[],
+            Self::Reconciled22 | Self::Reconciled23 | Self::Reconciled24 => &[],
         };
         REQUIRED_SCHEMA_OBJECTS
             .iter()
             .copied()
             .filter(|(name, _)| !absent.contains(name))
+            .filter(|(name, _)| {
+                self.is_complete()
+                    || *name != "cognitive_operation_pre_boundary_rejections_no_replace"
+            })
             .collect()
     }
 
@@ -156,6 +171,7 @@ impl LegacyPrefix {
             21 => Some(Self::Original21),
             22 => Some(Self::Reconciled22),
             23 => Some(Self::Reconciled23),
+            24 => Some(Self::Reconciled24),
             _ => None,
         }
     }
@@ -185,7 +201,7 @@ pub(super) async fn recognize(
     let rows: Vec<Identity> = sqlx::query_as(
         "SELECT version, substr(description, 1, 129), length(CAST(description AS BLOB)),
                 success, substr(checksum, 1, 49), length(checksum), typeof(checksum)
-         FROM _sqlx_migrations ORDER BY version LIMIT 24",
+         FROM _sqlx_migrations ORDER BY version LIMIT 25",
     )
     .fetch_all(&mut *connection)
     .await

@@ -15,8 +15,12 @@ mod cognitive_checkpoint_wire;
 mod cognitive_compact;
 mod cognitive_engram_source;
 mod cognitive_federation;
+// The original source profile was not a product module. Keep its bounded
+// constructor regressions without adding a competing runtime authority path.
 mod cognitive_federation_maintenance;
 mod cognitive_federation_pool;
+#[cfg(test)]
+mod cognitive_federation_profile;
 mod cognitive_intelligence_writer;
 mod cognitive_kg_store;
 mod cognitive_memory_store;

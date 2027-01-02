@@ -759,6 +759,9 @@ async fn retrieve_federated_product(
     };
     let mut candidates = Vec::new();
 
+    #[cfg(test)]
+    let discovery_complete_at = Instant::now();
+
     let attempts = stream::iter(readers)
         .map(|(owner_layout, reader)| async move {
             if elapsed_logical_ms(logical_start_ms, started_at) >= global_deadline_ms {
@@ -807,6 +810,9 @@ async fn retrieve_federated_product(
         .buffer_unordered(host_profile.attempt_concurrency())
         .collect::<Vec<_>>()
         .await;
+
+    #[cfg(test)]
+    let attempts_complete_at = Instant::now();
 
     for attempt in attempts {
         let (result, captured) = match attempt {
@@ -885,6 +891,22 @@ async fn retrieve_federated_product(
     coverage.truncated_items = coverage.truncated_items.saturating_add(
         u32::try_from(before_truncation.saturating_sub(candidates.len())).unwrap_or(u32::MAX),
     );
+
+    // Test-only failure timing retains the source diagnostic without changing
+    // production deadlines, authority checks, scheduling or coverage accounting.
+    #[cfg(test)]
+    if coverage.failed_peers != 0 {
+        eprintln!(
+            "MEM_FEDERATION_PHASES discovery_ms={} attempts_ms={} postprocess_ms={} failed_peers={} deadline_or_cancelled={}",
+            discovery_complete_at.duration_since(started_at).as_millis(),
+            attempts_complete_at
+                .duration_since(discovery_complete_at)
+                .as_millis(),
+            attempts_complete_at.elapsed().as_millis(),
+            coverage.failed_peers,
+            coverage.failures.deadline_or_cancelled
+        );
+    }
 
     Ok((
         FederatedRetrievalBatch {

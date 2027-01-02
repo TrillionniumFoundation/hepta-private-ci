@@ -267,8 +267,11 @@ pub(super) async fn verify_pairing(
             &original.payload_json,
             &cancellation_id,
             &cancellation.payload_json,
-            (&terminal.event_id, &terminal.event_sha256),
-            &receipt,
+            crate::production_notes::NotesFenceTerminalEvent {
+                event_id: &terminal.event_id,
+                event_sha256: &terminal.event_sha256,
+                receipt: &receipt,
+            },
         )
         .map_err(corrupt)?;
     }

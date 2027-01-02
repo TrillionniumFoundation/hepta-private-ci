@@ -681,3 +681,7 @@ mod generation_tests;
 #[cfg(test)]
 #[path = "objective_sender_desktop_tests.rs"]
 mod desktop_tests;
+
+#[cfg(all(test, unix))]
+#[path = "desktop_turn_writer_tests.rs"]
+mod desktop_writer_tests;

@@ -164,7 +164,15 @@ async fn federation_last_active_revision_survives_migration_and_can_terminate() 
     assert_eq!(federation_image(&store.pool).await, before);
     let ledger = ledger_image(&store.pool).await;
     assert_eq!(&ledger[..old_ledger.len()], old_ledger.as_slice());
-    assert_eq!(ledger.last().expect("migration-23 ledger").0, 23);
+    assert_eq!(ledger.last().expect("migration-24 ledger").0, 24);
+    assert_eq!(
+        ledger
+            .iter()
+            .filter(|row| row.0 >= 23)
+            .map(|row| row.0)
+            .collect::<Vec<_>>(),
+        vec![23, 24]
+    );
     let extension: i64 = sqlx::query_scalar(
         "SELECT COUNT(*) FROM sqlite_schema WHERE name = 'federation_unrelated_index'",
     )
@@ -387,6 +395,19 @@ async fn federation_current_migration_22_upgrades_without_rewriting_history_or_o
     let before = federation_image(&legacy.pool).await;
     let before_ledger = ledger_image(&legacy.pool).await;
     let before_schema = unrelated_schema_image(&legacy.pool).await;
+    let mut expected_schema = before_schema.clone();
+    let proof_guard = include_str!("../migrations/0024_pre_boundary_rejection_insert_guard.sql");
+    let definition = &proof_guard[proof_guard
+        .find("CREATE TRIGGER")
+        .expect("compiled proof trigger")..];
+    expected_schema.push((
+        "trigger".to_owned(),
+        "cognitive_operation_pre_boundary_rejections_no_replace".to_owned(),
+        "cognitive_operation_pre_boundary_rejections".to_owned(),
+        Some(definition.trim().trim_end_matches(';').to_owned()),
+    ));
+    expected_schema
+        .sort_by(|left, right| (&left.0, &left.1, &left.2).cmp(&(&right.0, &right.1, &right.2)));
     assert_eq!(
         before_ledger.last().expect("current migration-22 ledger").0,
         22
@@ -397,14 +418,22 @@ async fn federation_current_migration_22_upgrades_without_rewriting_history_or_o
         .await
         .expect("current migration-22 store upgrades normally");
     assert_eq!(federation_image(&store.pool).await, before);
-    assert_eq!(unrelated_schema_image(&store.pool).await, before_schema);
+    assert_eq!(unrelated_schema_image(&store.pool).await, expected_schema);
     let after_ledger = ledger_image(&store.pool).await;
-    assert_eq!(after_ledger.len(), before_ledger.len() + 1);
+    assert_eq!(after_ledger.len(), before_ledger.len() + 2);
     assert_eq!(
         &after_ledger[..before_ledger.len()],
         before_ledger.as_slice()
     );
-    assert_eq!(after_ledger.last().expect("new migration-23 ledger").0, 23);
+    assert_eq!(after_ledger.last().expect("new migration-24 ledger").0, 24);
+    assert_eq!(
+        after_ledger
+            .iter()
+            .skip(before_ledger.len())
+            .map(|row| row.0)
+            .collect::<Vec<_>>(),
+        vec![23, 24]
+    );
     let terminal = store
         .revoke_federated_recall_by_id(&access, renewed.id(), /*revoked_at_unix_seconds*/ 31)
         .await
@@ -431,7 +460,10 @@ async fn federation_current_migration_22_upgrades_without_rewriting_history_or_o
         .expect("current-lineage migrated store reopens");
     assert_eq!(federation_image(&reopened.pool).await, after);
     assert_eq!(ledger_image(&reopened.pool).await, after_ledger);
-    assert_eq!(unrelated_schema_image(&reopened.pool).await, before_schema);
+    assert_eq!(
+        unrelated_schema_image(&reopened.pool).await,
+        expected_schema
+    );
     assert_eq!(
         reopened
             .federation_capability_status(renewed.id())

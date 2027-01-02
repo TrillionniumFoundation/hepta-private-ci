@@ -69,13 +69,15 @@ fn legacy_migrator(extent: LegacyExtent) -> Migrator {
         ));
     }
     if matches!(extent, LegacyExtent::WithCurrentSchema) {
-        migrations.push(
-            MIGRATOR
-                .iter()
-                .find(|migration| migration.version == 23)
-                .unwrap()
-                .clone(),
-        );
+        for version in [23, 24] {
+            migrations.push(
+                MIGRATOR
+                    .iter()
+                    .find(|migration| migration.version == version)
+                    .unwrap()
+                    .clone(),
+            );
+        }
     }
     Migrator::with_migrations(migrations)
 }
@@ -227,7 +229,9 @@ async fn fixture(prefix: i64, suffix: u8) -> (tempfile::TempDir, HeptaAgentLayou
     let owner = agent_id(suffix);
     let layout = layout(&temp, &owner);
     let pool = open_v2_test_pool(&layout).await.unwrap();
-    let extent = if prefix == 22 {
+    let extent = if prefix >= 23 {
+        LegacyExtent::WithCurrentSchema
+    } else if prefix == 22 {
         LegacyExtent::WithDestinationGuard
     } else {
         LegacyExtent::Original
@@ -239,7 +243,7 @@ async fn fixture(prefix: i64, suffix: u8) -> (tempfile::TempDir, HeptaAgentLayou
 
 #[tokio::test]
 async fn original_arm_prefixes_are_rejected_without_rewriting_original_records() {
-    for prefix in 18..=22 {
+    for prefix in 18..=23 {
         let (_temp, layout, pool) = fixture(prefix, /*suffix*/ 240).await;
         if prefix <= 21 {
             assert_eq!(require_exact_original_prefix(&pool).await.unwrap(), prefix);
@@ -247,7 +251,11 @@ async fn original_arm_prefixes_are_rejected_without_rewriting_original_records()
             let mut connection = pool.acquire().await.unwrap();
             assert_eq!(
                 legacy_lineage::recognize(&mut connection).await.unwrap(),
-                Some(legacy_lineage::LegacyPrefix::Reconciled22)
+                Some(if prefix == 22 {
+                    legacy_lineage::LegacyPrefix::Reconciled22
+                } else {
+                    legacy_lineage::LegacyPrefix::Reconciled23
+                })
             );
         }
         let before_ledger = ledger(&pool).await;
@@ -341,6 +349,8 @@ async fn legacy_extension_late_ledger_failure_rolls_back_all_pending_scripts() {
              WHEN NEW.version = 22 BEGIN SELECT RAISE(ABORT, 'legacy transition final ledger fixture'); END;",
             "CREATE TRIGGER legacy_probe_abort_final BEFORE INSERT ON _sqlx_migrations
              WHEN NEW.version = 23 BEGIN SELECT RAISE(ABORT, 'legacy transition final ledger fixture'); END;",
+            "CREATE TRIGGER legacy_probe_abort_final BEFORE INSERT ON _sqlx_migrations
+             WHEN NEW.version = 24 BEGIN SELECT RAISE(ABORT, 'legacy transition final ledger fixture'); END;",
         ] {
             let (_temp, _layout, pool) = fixture(prefix, /*suffix*/ 243).await;
             sqlx::raw_sql(trigger).execute(&pool).await.unwrap();
@@ -452,7 +462,7 @@ async fn legacy_schema_descriptors_from_original_sqlx() {
 
 #[tokio::test]
 async fn production_recognition_is_exact_and_preserves_original_ledgers() {
-    for prefix in 18..=22 {
+    for prefix in 18..=23 {
         let (_temp, layout, pool) = fixture(prefix, 246).await;
         let before = ledger(&pool).await;
         let mut transaction = pool.begin_with("BEGIN IMMEDIATE").await.unwrap();
@@ -502,6 +512,31 @@ async fn completed_original_history_reopens_without_relabeling_any_record() {
             REQUIRED_SCHEMA_ORACLE_SHA256
         );
         store.close().await;
+    }
+}
+
+#[tokio::test]
+async fn completed_legacy_recognition_rejects_changed_or_additional_records_without_mutation() {
+    for mutation in [
+        "UPDATE _sqlx_migrations SET description = 'different history' WHERE version = 24",
+        "UPDATE _sqlx_migrations SET checksum = zeroblob(48) WHERE version = 24",
+        "UPDATE _sqlx_migrations SET success = 0 WHERE version = 24",
+        "INSERT INTO _sqlx_migrations SELECT 25, description, installed_on, success, checksum, execution_time FROM _sqlx_migrations WHERE version = 24",
+    ] {
+        let (_temp, _layout, pool) = fixture(24, 248).await;
+        let mut connection = pool.acquire().await.unwrap();
+        assert_eq!(
+            legacy_lineage::recognize(&mut connection).await.unwrap(),
+            Some(legacy_lineage::LegacyPrefix::Reconciled24)
+        );
+        drop(connection);
+        sqlx::raw_sql(mutation).execute(&pool).await.unwrap();
+        let before = ledger(&pool).await;
+        let mut connection = pool.acquire().await.unwrap();
+        assert!(legacy_lineage::recognize(&mut connection).await.is_err());
+        drop(connection);
+        assert_eq!(ledger(&pool).await, before);
+        pool.close().await;
     }
 }
 

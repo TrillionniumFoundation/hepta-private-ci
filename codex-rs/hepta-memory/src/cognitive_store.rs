@@ -277,9 +277,13 @@ const REQUIRED_SCHEMA_OBJECTS: &[(&str, &str)] = &[
         "cognitive_operation_destination_terminal_disposition_lookup",
         "index",
     ),
+    (
+        "cognitive_operation_pre_boundary_rejections_no_replace",
+        "trigger",
+    ),
 ];
 const REQUIRED_SCHEMA_ORACLE_SHA256: &str =
-    "4241310d3094a566044eb1a2f45ce17fa589663925d67b41b5d88f8010fff61f";
+    "0fd70bcf8129fd7835f3c0cae94e3c6c472a5ac3545cc80a610bb42fca61ec06";
 
 #[derive(Debug, thiserror::Error)]
 pub enum CognitiveStoreError {
@@ -1781,9 +1785,14 @@ pub(crate) fn resolve_active_database_path(root: &Path) -> Result<PathBuf, Cogni
     {
         use std::os::unix::fs::MetadataExt;
         let metadata = fs::metadata(&canonical).map_err(unavailable)?;
-        if !metadata.is_file() || metadata.nlink() != 1 || metadata.mode() & 0o7777 != 0o600 {
+        let owner = rustix::process::geteuid().as_raw();
+        if !metadata.is_file()
+            || metadata.uid() != owner
+            || metadata.nlink() != 1
+            || metadata.mode() & 0o7777 != 0o600
+        {
             return Err(CognitiveStoreError::Corrupt(
-                "active cognitive database is not one private regular file".to_string(),
+                "active cognitive database is not one owner-held private regular file".to_string(),
             ));
         }
     }
@@ -1997,3 +2006,104 @@ mod migration_atomicity_tests;
 #[cfg(test)]
 #[path = "cognitive_legacy_migration_probe_tests.rs"]
 mod legacy_migration_probe_tests;
+
+#[cfg(all(test, unix))]
+fn canonical_database_test_directory() -> std::io::Result<tempfile::TempDir> {
+    // A runner's temporary directory can be spelled through an OS-managed
+    // symlink. Resolve the fixture parent, not the database's security boundary.
+    let parent = std::env::temp_dir().canonicalize()?;
+    tempfile::tempdir_in(parent)
+}
+
+#[cfg(all(test, unix))]
+fn create_private_initial_database(path: &Path) -> Result<(), CognitiveStoreError> {
+    let parent = path
+        .parent()
+        .ok_or_else(|| CognitiveStoreError::Invalid("missing test database parent".to_string()))?;
+    let root = create_private_directory(parent)?;
+    let home = AbsolutePathBuf::try_from(root)
+        .map_err(|error| CognitiveStoreError::Invalid(error.to_string()))?;
+    SqliteConfig::from_sqlite_home(home)
+        .prepare_private_bootstrap_database(path)
+        .map_err(unavailable)
+}
+
+#[cfg(all(test, unix))]
+#[path = "cognitive_initial_database_permissions_tests.rs"]
+mod initial_database_permissions_tests;
+
+#[cfg(all(test, unix))]
+mod additional_initial_database_permissions_tests {
+    use super::*;
+    use std::os::unix::fs::PermissionsExt;
+
+    #[tokio::test]
+    async fn fresh_sqlite_wal_and_shm_inherit_private_main_mode() -> std::io::Result<()> {
+        let directory = canonical_database_test_directory()?;
+        let path = directory.path().join(COGNITIVE_DB_FILENAME);
+        create_private_initial_database(&path).expect("create private main before SQLite");
+        assert_eq!(
+            fs::metadata(&path).expect("main file").permissions().mode() & 0o7777,
+            0o600
+        );
+
+        let sqlite_home =
+            AbsolutePathBuf::try_from(directory.path().to_path_buf()).expect("absolute home");
+        let pool = SqliteConfig::from_sqlite_home(sqlite_home)
+            .open_durable_evidence_pool(&path)
+            .await
+            .expect("open real SQLite WAL pool");
+        sqlx::query("CREATE TABLE wal_mode_probe (value INTEGER NOT NULL)")
+            .execute(&pool)
+            .await
+            .expect("write schema to WAL");
+        sqlx::query("INSERT INTO wal_mode_probe (value) VALUES (1)")
+            .execute(&pool)
+            .await
+            .expect("write row to WAL");
+
+        for suffix in ["-wal", "-shm"] {
+            let mut sidecar_name = path.as_os_str().to_os_string();
+            sidecar_name.push(suffix);
+            let sidecar = PathBuf::from(sidecar_name);
+            assert_eq!(
+                fs::metadata(&sidecar)
+                    .expect("live SQLite sidecar")
+                    .permissions()
+                    .mode()
+                    & 0o7777,
+                0o600,
+                "SQLite {suffix} sidecar must remain private"
+            );
+        }
+        pool.close().await;
+        Ok(())
+    }
+
+    #[test]
+    fn existing_main_is_not_rewritten_by_initial_creation() -> std::io::Result<()> {
+        let directory = canonical_database_test_directory()?;
+        let path = directory.path().join(COGNITIVE_DB_FILENAME);
+        fs::write(&path, b"existing crash evidence").expect("existing file");
+        fs::set_permissions(&path, fs::Permissions::from_mode(0o640))
+            .expect("mark existing permission");
+        assert!(create_private_initial_database(&path).is_err());
+        assert_eq!(
+            fs::read(&path).expect("existing bytes").as_slice(),
+            b"existing crash evidence"
+        );
+        assert_eq!(
+            fs::metadata(&path)
+                .expect("existing metadata")
+                .permissions()
+                .mode()
+                & 0o7777,
+            0o640
+        );
+        Ok(())
+    }
+}
+
+#[cfg(all(test, unix))]
+#[path = "cognitive_database_init_tests.rs"]
+mod database_init_tests;

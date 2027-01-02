@@ -419,6 +419,8 @@ impl Fixture {
             20 => "67e37483d8290390cd8e47d2e0f8aff300cdf0621cb7e71183b354e9dec5747d",
             21 => "9aba39d2c5eebd144332806cd0307fc64bf357003056cd3a955a88884abd9f44",
             22 => legacy_lineage::LegacyPrefix::Reconciled22.schema_digest(),
+            23 => legacy_lineage::LegacyPrefix::Reconciled23.schema_digest(),
+            24 => legacy_lineage::LegacyPrefix::Reconciled24.schema_digest(),
             _ => unreachable!(),
         })
         .unwrap();
@@ -427,7 +429,7 @@ impl Fixture {
             .unwrap();
         transaction.rollback().await.unwrap();
         pool.close().await;
-        if prefix == legacy_lineage::LegacyPrefix::Reconciled22 {
+        if prefix.requires_retained_image() {
             let config = SqliteConfig::from_sqlite_home(
                 AbsolutePathBuf::try_from(layout.cognitive_root().to_path_buf()).unwrap(),
             );
@@ -543,7 +545,7 @@ impl Fixture {
             &after[..self.original_ledger.len()],
             self.original_ledger.as_slice()
         );
-        assert_eq!(after.len(), 23);
+        assert_eq!(after.len(), 24);
         assert_eq!(business(&store.pool).await, self.original_business);
         assert_eq!(local_rows(&store.pool).await, self.original_local_rows);
         assert_eq!(
@@ -603,13 +605,74 @@ async fn legacy_current_transition_preserves_all_four_original_prefixes_and_exac
 }
 
 #[tokio::test]
-async fn legacy_reconciled22_current_appends_23_only_from_exact_retained_image() {
+async fn legacy_reconciled22_current_appends_23_and_24_only_from_exact_retained_image() {
     for missing_image in [false, true] {
         let fixture = Fixture::new(22, LeaseFixture::Active, false).await;
         assert_eq!(fixture.original_ledger.len(), 22);
         assert_eq!(
             fixture.original.head.last_current.schema_digest.as_str(),
             legacy_lineage::LegacyPrefix::Reconciled22.schema_digest()
+        );
+        let image = fixture.layout.cognitive_root().join(format!(
+            ".hepta-legacy-current-{}.sqlite3",
+            fixture.original.head.last_current.state_digest.as_str(),
+        ));
+        let original_image = std::fs::read(&image).unwrap();
+        if missing_image {
+            std::fs::remove_file(&image).unwrap();
+            assert!(fixture.admit(fixture.original.clone(), 7).await.is_err());
+            assert_eq!(
+                fixture
+                    .peer
+                    .mutation_count(CognitiveCheckpointCommand::BeginWrites),
+                0
+            );
+            assert!(
+                !fixture
+                    .layout
+                    .cognitive_root()
+                    .join(COGNITIVE_ACTIVE_DB_POINTER)
+                    .exists()
+            );
+            assert_eq!(
+                fixture.peer.receipt().head.last_current,
+                fixture.original.head.last_current
+            );
+            fixture.assert_source_untouched();
+        } else {
+            let (store, coordinator) = fixture.admit(fixture.original.clone(), 7).await.unwrap();
+            fixture.assert_completed(&store).await;
+            assert_eq!(
+                ledger(&store.pool).await.len(),
+                fixture.original_ledger.len() + 2
+            );
+            assert_eq!(std::fs::read(&image).unwrap(), original_image);
+            assert_eq!(
+                fixture
+                    .peer
+                    .mutation_count(CognitiveCheckpointCommand::PreparePublication),
+                1
+            );
+            assert_eq!(
+                fixture
+                    .peer
+                    .mutation_count(CognitiveCheckpointCommand::CommitPublication),
+                1
+            );
+            drop(coordinator);
+            store.close().await;
+        }
+    }
+}
+
+#[tokio::test]
+async fn legacy_reconciled23_current_appends_24_only_from_exact_retained_image() {
+    for missing_image in [false, true] {
+        let fixture = Fixture::new(23, LeaseFixture::Active, false).await;
+        assert_eq!(fixture.original_ledger.len(), 23);
+        assert_eq!(
+            fixture.original.head.last_current.schema_digest.as_str(),
+            legacy_lineage::LegacyPrefix::Reconciled23.schema_digest()
         );
         let image = fixture.layout.cognitive_root().join(format!(
             ".hepta-legacy-current-{}.sqlite3",

@@ -52,7 +52,7 @@ async fn assert_complete_compiled_ledger(pool: &SqlitePool) {
     let ledger = migration_ledger(pool).await;
     assert_eq!(
         MIGRATOR.migrations.len(),
-        23,
+        24,
         "the reviewed canonical migration set"
     );
     assert_eq!(ledger.len(), MIGRATOR.migrations.len());
@@ -152,6 +152,13 @@ async fn failed_late_migration_preserves_committed_prefix_without_partial_schema
          BEGIN
              SELECT RAISE(ABORT, 'cognitive migration atomicity fixture');
          END;",
+        "CREATE TABLE migration_atomicity_fixture (value TEXT NOT NULL);
+         INSERT INTO migration_atomicity_fixture(value) VALUES ('retained owner data');
+         CREATE TRIGGER migration_atomicity_fail_last
+         BEFORE INSERT ON _sqlx_migrations WHEN NEW.version = 24
+         BEGIN
+             SELECT RAISE(ABORT, 'cognitive migration atomicity fixture');
+         END;",
     ] {
         let temp = tempfile::tempdir().expect("isolated migration rollback fixture");
         let owner = agent_id(/*suffix*/ 232);
@@ -161,7 +168,7 @@ async fn failed_late_migration_preserves_committed_prefix_without_partial_schema
             .expect("real committed version-two store");
         assert_eq!(
             MIGRATOR.iter().last().expect("compiled migrations").version,
-            23
+            24
         );
         // Each selected real script executes before SQLx inserts its ledger row.
         // An actual SQLite trigger aborts that insertion, after all earlier
