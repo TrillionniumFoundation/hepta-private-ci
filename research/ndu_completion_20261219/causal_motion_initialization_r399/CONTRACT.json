@@ -1,0 +1,83 @@
+{
+  "schema": "hepta.causal-ridge-motion.source-only-contract.v1",
+  "status": "SOURCE_ONLY",
+  "source_execution": {
+    "ast_parse": false,
+    "import": false,
+    "numeric_qualification": false,
+    "torch_calls": 0,
+    "model_calls": 0,
+    "forward_calls": 0,
+    "backward_calls": 0,
+    "h_calls": 0
+  },
+  "old_model": {
+    "bytes": 9598,
+    "sha256": "f57824428cd3b5532d38078fe009cd8016ade2dcd8ce4f27876f3a2c7b99246c",
+    "modified": false
+  },
+  "fixed_proposed_domain": {
+    "batch_min": 1,
+    "batch_max": 8,
+    "observed_frames": 4,
+    "future_frames": 4,
+    "channels": 3,
+    "side": 32,
+    "input_dtype": "torch.float32",
+    "arithmetic_dtype": "torch.float64",
+    "device": "cpu",
+    "input_range": [
+      0,
+      1
+    ],
+    "spatial_window": [
+      3,
+      3
+    ],
+    "observed_adjacent_pairs": 3,
+    "gradient": "central differences; both coordinate stencils valid",
+    "row_weights": "uniform over valid RGB/time/spatial rows",
+    "ridge": "1/1024",
+    "max_component_displacement": 1,
+    "unit": "pixels per observed sampling interval"
+  },
+  "fixed_proposed_solver": {
+    "real_arithmetic": "unique strictly convex ridge QP on [-1,1]^2",
+    "candidates_per_pixel": 5,
+    "candidate_order": [
+      "feasible unconstrained point, otherwise zero",
+      "x=-1 edge minimizer",
+      "x=+1 edge minimizer",
+      "y=-1 edge minimizer",
+      "y=+1 edge minimizer"
+    ],
+    "numeric_ties": "first candidate",
+    "rounding_certificate": false
+  },
+  "static_dimension_counts": {
+    "unique_gradient_rows_per_window": 8100,
+    "local_row_contributions_per_window": 72900,
+    "qp_candidates_per_window": 5120,
+    "qp_candidates_batch8": 40960,
+    "stats_unfold_max_elements": 442368,
+    "stats_unfold_float64_bytes": 3538944,
+    "baseline_warps": 4,
+    "overall_rss_or_wall_guarantee": false
+  },
+  "interpretation_limits": [
+    "Past fit RMS is not future error or calibrated confidence.",
+    "Uniform texture returns zero displacement but does not identify true tangential motion.",
+    "Ridge optimality is for the past linearized objective, not future MSE or NDU.",
+    "Future recurrence requires displacement and appearance bounds; past residual alone does not supply them.",
+    "Fixed sampler is no_grad; learned decode must remain differentiable.",
+    "Do not replay old failed global RGB residual, video run, or unknown jobs.",
+    "Root/audit saved STEP100 mixture analysis precedes any need for a new model."
+  ],
+  "prior_artifacts_used": {
+    "result_blob": "87035404a0a2b904c2f5394cc4bb6e0f07780da0",
+    "result_bytes": 148892,
+    "result_sha256": "a9dcacb9b482413627c49876c176b8974b7199621da25e7069ae6d8996cb3dba"
+  },
+  "normal_run_request": null,
+  "ordinary_git_ref_updates": 0
+}
