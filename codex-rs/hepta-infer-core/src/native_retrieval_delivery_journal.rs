@@ -124,6 +124,7 @@ impl NativeRetrievalJournal {
                         reply_digest,
                         preparation_digest,
                         input,
+                        dispatch_revision: current.revision,
                         current,
                     },
                 );

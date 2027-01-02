@@ -9,12 +9,14 @@ use codex_hepta_agentd::NativeRetrievalTerminalUseV1;
 use codex_hepta_agentd::NativeTerminalObservationV1;
 use codex_hepta_agentd::PreparedNativeRetrievalTerminalCaptureV2;
 use codex_hepta_agentd::PreparedNativeTerminalCaptureV1;
+use codex_hepta_agentd::PreparedNativeTypedRetrievalCaptureV3;
 use codex_hepta_agentd::SharedRetrievalOutcomeRelationV1;
 use codex_hepta_agentd::SharedTerminalRuntimeReplyV1 as Reply;
 use codex_hepta_agentd::SharedTerminalRuntimeRequestV1 as Request;
 use codex_hepta_agentd::SignedNativeTerminalOutcomeV1;
 use codex_hepta_agentd::native_retrieval_terminal_capture_payload_v2;
 use codex_hepta_agentd::native_terminal_capture_payload_v1;
+use codex_hepta_agentd::native_typed_retrieval_capture_payload_v3;
 use codex_hepta_infer_core::durable_control::DurableInferenceControl;
 use codex_hepta_infer_core::durable_control::capture::NativeCaptureRequestV1;
 use codex_hepta_infer_core::durable_control::capture::native_capture_record_digest_v1;
@@ -26,8 +28,10 @@ use tokio_util::sync::CancellationToken;
 
 use super::super::observer_wire::NATIVE_OBSERVER_SCHEMA_V1;
 use super::super::observer_wire::NATIVE_RETRIEVAL_OBSERVER_SCHEMA_V2;
+use super::super::observer_wire::NATIVE_TYPED_RETRIEVAL_OBSERVER_SCHEMA_V3;
 use super::super::observer_wire::NativeObserverPayloadV1;
 use super::super::observer_wire::NativeRetrievalObserverPayloadV2;
+use super::super::observer_wire::NativeTypedRetrievalObserverPayloadV3;
 use super::super::observer_wire::VersionedNativeObserverPayload;
 use super::AppServerModelDriver;
 use super::NativeDurableTerminalLearningV1;
@@ -44,6 +48,7 @@ pub(super) enum CaptureProfile {
 pub(super) enum PreparedCapture {
     Ordinary(Box<PreparedNativeTerminalCaptureV1>),
     Retrieval(Box<PreparedNativeRetrievalTerminalCaptureV2>),
+    TypedRetrieval(Box<PreparedNativeTypedRetrievalCaptureV3>),
 }
 
 impl AppServerModelDriver {
@@ -146,6 +151,25 @@ impl PreparedCapture {
                     serde_json::to_string(&payload)?,
                 )
             }
+            Self::TypedRetrieval(prepared) => {
+                let payload = NativeTypedRetrievalObserverPayloadV3 {
+                    schema_version: NATIVE_TYPED_RETRIEVAL_OBSERVER_SCHEMA_V3,
+                    binding_payload: String::from_utf8(native_typed_retrieval_capture_payload_v3(
+                        prepared.binding(),
+                    )?)?,
+                    expected_predecessor: prepared.expected_predecessor().to_string(),
+                    ledger_binding_digest: prepared.ledger_binding_digest().to_string(),
+                    native_record_digest: physical,
+                    observer_endpoint_digest: endpoint.to_string(),
+                    output: output.clone(),
+                };
+                payload.binding()?;
+                (
+                    prepared.ledger_binding_digest(),
+                    prepared.expected_predecessor(),
+                    serde_json::to_string(&payload)?,
+                )
+            }
             Self::Retrieval(prepared) => {
                 let payload = NativeRetrievalObserverPayloadV2 {
                     schema_version: NATIVE_RETRIEVAL_OBSERVER_SCHEMA_V2,
@@ -180,15 +204,28 @@ impl PreparedCapture {
         control: &DurableInferenceControl,
         request_id: &str,
     ) -> Result<()> {
-        let Self::Retrieval(prepared) = self else {
-            return Ok(());
-        };
-        require_current_retrieval_binding(control, request_id, prepared.binding())
+        match self {
+            Self::Ordinary(_) => Ok(()),
+            Self::Retrieval(prepared) => {
+                require_current_retrieval_binding(control, request_id, prepared.binding())
+            }
+            Self::TypedRetrieval(prepared) => {
+                super::typed_retrieval::require_current_typed_binding(
+                    control,
+                    request_id,
+                    prepared.binding(),
+                )
+            }
+        }
     }
 
     pub(super) fn commit_request(self, signed: SignedNativeTerminalOutcomeV1) -> Request {
         match self {
             Self::Ordinary(prepared) => Request::CommitNativeTerminal {
+                prepared,
+                signed: Box::new(signed),
+            },
+            Self::TypedRetrieval(prepared) => Request::CommitNativeTypedRetrievalTerminal {
                 prepared,
                 signed: Box::new(signed),
             },
