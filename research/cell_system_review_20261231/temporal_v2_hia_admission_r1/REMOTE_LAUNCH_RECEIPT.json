@@ -1,0 +1,33 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-c",
+      "python3 - <<'PY'\nimport base64,hashlib,json,os,shutil,subprocess,sys,time,traceback\nfrom datetime import datetime,timezone\nfrom pathlib import Path\nsource=Path('/home/qian-qi/hepta-cell-rsi-d053ce4c7cc7-q61-admission-r1-input.json')\nraw=source.read_bytes()\nassert len(raw)==41718 and hashlib.sha256(raw).hexdigest()=='a8af6dfa03e1073f4545628e6f9ffaeb9e056dd2169991dfa9c9b37cfa158111'\nbundle=json.loads(raw)\nroot=Path('/home/qian-qi/hepta-cell-rsi-d053ce4c7cc7-q61-admission-r1')\nroot.mkdir(mode=0o700)\nfor name,item in bundle['files'].items():\n assert name==Path(name).name\n data=base64.b64decode(item['base64'],validate=True)\n assert len(data)==item['bytes'] and hashlib.sha256(data).hexdigest()==item['sha256']\n path=root/name\n with path.open('xb') as stream: stream.write(data)\n path.chmod(0o600)\nmanifest={name:{'bytes':item['bytes'],'sha256':item['sha256']} for name,item in bundle['files'].items()}\n(root/'INPUT_MANIFEST_R1.json').write_text(json.dumps({'input_package_sha256':hashlib.sha256(raw).hexdigest(),'files':manifest},indent=2,sort_keys=True)+'\\n')\nledger=Path(bundle['original_native_ledger'])\nexpected=bundle['original_native_ledger_sha256']\nrecord={'execution_id':bundle['execution_id'],'started_utc':datetime.now(timezone.utc).isoformat(),'new_hia_calls':0,'new_model_calls':0,'input_package_sha256':hashlib.sha256(raw).hexdigest(),'stages':[],'status':'running'}\nstart=time.perf_counter_ns()\ndef run(label,argv,timeout):\n t=time.perf_counter_ns()\n r=subprocess.run(argv,cwd=root,text=True,capture_output=True,timeout=timeout)\n (root/(label+'.stdout')).write_text(r.stdout)\n (root/(label+'.stderr')).write_text(r.stderr)\n record['stages'].append({'label':label,'argv':argv,'exit_code':r.returncode,'elapsed_ns':time.perf_counter_ns()-t})\n if r.returncode: raise RuntimeError(label+' exited '+str(r.returncode))\n return r.stdout\ntry:\n assert ledger.stat().st_size==948456 and hashlib.sha256(ledger.read_bytes()).hexdigest()==expected\n run('python_readback',[sys.executable,'verify_saved_native.py','--ledger',str(ledger),'--output','RESULT_READBACK_R1.json'],30)\n compiler=shutil.which('rustc')\n if compiler is None:\n  candidate=Path('/home/qian-qi/.cargo/bin/rustc')\n  if candidate.is_file(): compiler=str(candidate)\n if compiler is not None:\n  version=run('rustc_version',[compiler,'--version','--verbose'],20)\n  record['rustc_version']=version\n  run('rustc_build',[compiler,'--edition=2024','-C','overflow-checks=yes','-O','verify_saved_native.rs','-o',str(root/'verify_saved_native')],45)\n  rust_raw=run('rust_readback',[str(root/'verify_saved_native'),str(ledger)],30)\n  rust_result=json.loads(rust_raw)\n  assert rust_result['original_successful_replies_admitted']==4089\n  assert rust_result['original_rejected_calls_not_admitted']==19\n  (root/'RESULT_RUST_READBACK_R1.json').write_text(json.dumps(rust_result,indent=2,sort_keys=True)+'\\n')\n  binary=(root/'verify_saved_native').read_bytes()\n  record['rust_binary']={'bytes':len(binary),'sha256':hashlib.sha256(binary).hexdigest()}\n  record['rust_compiled_and_executed']=True\n else:\n  record['rust_compiled_and_executed']=False\n  record['rust_blocker']='No rustc found at PATH or explicit task host cargo location.'\n assert hashlib.sha256(ledger.read_bytes()).hexdigest()==expected\n for name,item in manifest.items():\n  current=(root/name).read_bytes()\n  assert len(current)==item['bytes'] and hashlib.sha256(current).hexdigest()==item['sha256']\n record['original_ledger_unchanged']=True\n record['input_sources_unchanged']=True\n record['status']='succeeded'\nexcept Exception:\n record['status']='failed'\n record['traceback']=traceback.format_exc()\nfinally:\n record['elapsed_ns']=time.perf_counter_ns()-start\n record['ended_utc']=datetime.now(timezone.utc).isoformat()\n record['original_ledger_sha256']=expected\n (root/'EXECUTION_R1.json').write_text(json.dumps(record,indent=2,sort_keys=True)+'\\n')\n pins={}\n for p in sorted(root.iterdir()):\n  if p.is_file():\n   data=p.read_bytes()\n   pins[p.name]={'bytes':len(data),'sha256':hashlib.sha256(data).hexdigest()}\n (root/'OUTPUT_MANIFEST_R1.json').write_text(json.dumps({'files':pins},indent=2,sort_keys=True)+'\\n')\n print(json.dumps(record,indent=2,sort_keys=True))\nif record['status']!='succeeded': sys.exit(1)\nPY"
+    ],
+    "created_unix_ms": 1798862866868,
+    "cwd": "/home/qian-qi",
+    "env_keys": [],
+    "executable": "/bin/sh",
+    "execution_mode": "operator",
+    "host": "rog",
+    "id": "1a2d49509b3-5600-3fb6",
+    "idempotency_key": "cell-rsi-d053-q61-admission-readback-r1-rog-001-execute",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2d49509b3-5600-3fb6",
+    "request_digest": "9c3ddfe5f624371f505391373b77e3def06089d4d01757b90d6b9ca88c845621",
+    "request_fingerprint": 11258400822266181407,
+    "ssh_target": "rog-ts",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a2d49509b3-5600-3fb6"
+  },
+  "launch": {
+    "backend": "systemd",
+    "launcher_pid": null,
+    "ok": true,
+    "unit": "hepta-runtime-job-1a2d49509b3-5600-3fb6"
+  },
+  "local_record_pending": false,
+  "reused": false
+}

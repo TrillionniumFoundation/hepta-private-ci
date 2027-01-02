@@ -1,0 +1,68 @@
+{
+  "elapsed_ns": 863725253,
+  "ended_utc": "2027-01-02T04:07:56.358321+00:00",
+  "execution_id": "cell-rsi-d053-q61-admission-readback-r1-rog-001",
+  "input_package_sha256": "a8af6dfa03e1073f4545628e6f9ffaeb9e056dd2169991dfa9c9b37cfa158111",
+  "input_sources_unchanged": true,
+  "new_hia_calls": 0,
+  "new_model_calls": 0,
+  "original_ledger_sha256": "2adb0d33aaf031494a2dbde95b9bc617ff737ca902ab26889a1dfb48d6f26822",
+  "original_ledger_unchanged": true,
+  "rust_binary": {
+    "bytes": 4520472,
+    "sha256": "774ed65be51ec95a1fb34a2344320a6ae6a91831c4b7356d05141c98048427af"
+  },
+  "rust_compiled_and_executed": true,
+  "rustc_version": "rustc 1.100.0 (0ef1bc386 2026-11-09)\nbinary: rustc\ncommit-hash: 0ef1bc386059596dada8fb65b50425aab2ea637a\ncommit-date: 2026-11-09\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.0\nLLVM version: 23.1.5\n",
+  "stages": [
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "verify_saved_native.py",
+        "--ledger",
+        "/home/qian-qi/hepta-cell-rsi-d053ce4c7cc7-hia-temporal-r1/execution/native/NATIVE_CALLS.bin",
+        "--output",
+        "RESULT_READBACK_R1.json"
+      ],
+      "elapsed_ns": 201909720,
+      "exit_code": 0,
+      "label": "python_readback"
+    },
+    {
+      "argv": [
+        "/home/qian-qi/.cargo/bin/rustc",
+        "--version",
+        "--verbose"
+      ],
+      "elapsed_ns": 85627940,
+      "exit_code": 0,
+      "label": "rustc_version"
+    },
+    {
+      "argv": [
+        "/home/qian-qi/.cargo/bin/rustc",
+        "--edition=2024",
+        "-C",
+        "overflow-checks=yes",
+        "-O",
+        "verify_saved_native.rs",
+        "-o",
+        "/home/qian-qi/hepta-cell-rsi-d053ce4c7cc7-q61-admission-r1/verify_saved_native"
+      ],
+      "elapsed_ns": 563448332,
+      "exit_code": 0,
+      "label": "rustc_build"
+    },
+    {
+      "argv": [
+        "/home/qian-qi/hepta-cell-rsi-d053ce4c7cc7-q61-admission-r1/verify_saved_native",
+        "/home/qian-qi/hepta-cell-rsi-d053ce4c7cc7-hia-temporal-r1/execution/native/NATIVE_CALLS.bin"
+      ],
+      "elapsed_ns": 2410735,
+      "exit_code": 0,
+      "label": "rust_readback"
+    }
+  ],
+  "started_utc": "2027-01-02T04:07:55.494551+00:00",
+  "status": "succeeded"
+}
