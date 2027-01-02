@@ -1539,9 +1539,9 @@ class ResearchMaterialReviewTests(unittest.TestCase):
         )
         current = gate.apply_research_source_followup(
             self.review,
-            Path(__file__).with_name(
-                Path(gate.CURRENT_RESEARCH_SOURCE_FOLLOWUP_PATH).name
-            ).read_bytes(),
+            Path(__file__)
+            .with_name(Path(gate.CURRENT_RESEARCH_SOURCE_FOLLOWUP_PATH).name)
+            .read_bytes(),
             gate.CURRENT_RESEARCH_SOURCE_FOLLOWUP_DIGEST,
         )
         gate.verify_files(Path(__file__).resolve().parents[1], current[0])
@@ -1660,13 +1660,16 @@ class ResearchMaterialReviewTests(unittest.TestCase):
                 gate.combine_current_reviews(self.prior, altered)
 
 
-
 class ResearchSourceFollowupTests(unittest.TestCase):
     def setUp(self):
         self.root = Path(__file__).resolve().parents[1]
-        self.data = (self.root / gate.CURRENT_RESEARCH_SOURCE_FOLLOWUP_PATH).read_bytes()
+        self.data = (
+            self.root / gate.CURRENT_RESEARCH_SOURCE_FOLLOWUP_PATH
+        ).read_bytes()
         self.document = json.loads(self.data)
-        self.material_data = (self.root / gate.CURRENT_RESEARCH_MATERIAL_PATH).read_bytes()
+        self.material_data = (
+            self.root / gate.CURRENT_RESEARCH_MATERIAL_PATH
+        ).read_bytes()
         self.material = gate.load_research_material_review(
             self.material_data, gate.CURRENT_RESEARCH_MATERIAL_DIGEST
         )
@@ -1682,7 +1685,11 @@ class ResearchSourceFollowupTests(unittest.TestCase):
         return data, hashlib.sha256(data).hexdigest()
 
     def test_only_one_source_and_coordinate_change_without_mutating_prior_review(self):
-        before = (dict(self.material[0]), Counter(self.material[1]), Counter(self.material[2]))
+        before = (
+            dict(self.material[0]),
+            Counter(self.material[1]),
+            Counter(self.material[2]),
+        )
         current = gate.apply_research_source_followup(
             self.material, self.data, gate.CURRENT_RESEARCH_SOURCE_FOLLOWUP_DIGEST
         )
@@ -1723,7 +1730,9 @@ class ResearchSourceFollowupTests(unittest.TestCase):
                 gate.verify_files(root, bound)
 
     def test_only_current_single_finding_is_accepted(self):
-        expected = Counter({k: n for k, n in self.current[1].items() if k[0] == self.path})
+        expected = Counter(
+            {k: n for k, n in self.current[1].items() if k[0] == self.path}
+        )
         finding = (self.path, 46, "b" + "u", "by, be, but, bug, bun, bud, buy, bum")
         gate.verify_findings([finding], expected)
         for actual in (
@@ -1743,9 +1752,17 @@ class ResearchSourceFollowupTests(unittest.TestCase):
         changed_key = (self.path, 42, selected[0][2])
         for altered in (
             self.current,
-            ({p: blob for p, blob in files.items() if p != self.path}, findings, warnings),
+            (
+                {p: blob for p, blob in files.items() if p != self.path},
+                findings,
+                warnings,
+            ),
             ({**files, self.path: "0" * 40}, findings, warnings),
-            (files, Counter({k: n for k, n in findings.items() if k[0] != self.path}), warnings),
+            (
+                files,
+                Counter({k: n for k, n in findings.items() if k[0] != self.path}),
+                warnings,
+            ),
             (files, findings + Counter({changed_key: 1}), warnings),
             (files, findings + Counter({selected[0]: 1}), warnings),
             (files, findings, warnings + Counter({self.path: 1})),
@@ -1758,7 +1775,9 @@ class ResearchSourceFollowupTests(unittest.TestCase):
     def test_followup_seal_and_source_identity_reject_edits(self):
         with self.assertRaises(ValueError):
             gate.apply_research_source_followup(
-                self.material, self.data + b"\n", gate.CURRENT_RESEARCH_SOURCE_FOLLOWUP_DIGEST
+                self.material,
+                self.data + b"\n",
+                gate.CURRENT_RESEARCH_SOURCE_FOLLOWUP_DIGEST,
             )
         edits = [
             lambda d: d.update(schema=True),
@@ -1775,13 +1794,23 @@ class ResearchSourceFollowupTests(unittest.TestCase):
             lambda d: d["configuration_sha256"].update({".codespellrc": "0" * 64}),
         ]
         for side in self.document["observed_scans"]:
-            for field in ("source_commit", "source_sha256", "stdout_sha256", "stderr_sha256"):
-                edits.append(lambda d, side=side, field=field:
-                             d["observed_scans"][side].update({field: "changed"}))
-            edits.append(lambda d, side=side:
-                         d["observed_scans"][side].update(diagnostics=True))
-            edits.append(lambda d, side=side:
-                         d["observed_scans"][side].update(warnings=1))
+            for field in (
+                "source_commit",
+                "source_sha256",
+                "stdout_sha256",
+                "stderr_sha256",
+            ):
+                edits.append(
+                    lambda d, side=side, field=field: d["observed_scans"][side].update(
+                        {field: "changed"}
+                    )
+                )
+            edits.append(
+                lambda d, side=side: d["observed_scans"][side].update(diagnostics=True)
+            )
+            edits.append(
+                lambda d, side=side: d["observed_scans"][side].update(warnings=1)
+            )
         for edit in edits:
             with self.subTest(edit=edit), self.assertRaises(ValueError):
                 gate.apply_research_source_followup(self.material, *self.changed(edit))
@@ -1803,7 +1832,6 @@ class ResearchSourceFollowupTests(unittest.TestCase):
                 gate.apply_research_source_followup(self.material, *self.changed(edit))
 
 
-
 class MainMachineMaterialReviewTests(unittest.TestCase):
     def setUp(self):
         self.root = Path(__file__).resolve().parents[1]
@@ -1813,19 +1841,40 @@ class MainMachineMaterialReviewTests(unittest.TestCase):
             self.data, gate.CURRENT_MAIN_MACHINE_DIGEST
         )
         self.prior = gate.load_current_review(
-            (self.root / gate.CURRENT_REVIEW_PATH).read_bytes(), gate.CURRENT_REVIEW_DIGEST
+            (self.root / gate.CURRENT_REVIEW_PATH).read_bytes(),
+            gate.CURRENT_REVIEW_DIGEST,
         )
         for loader, path, digest, combine in (
-            (gate.load_current_supplement, gate.CURRENT_SUPPLEMENT_PATH,
-             gate.CURRENT_SUPPLEMENT_DIGEST, gate.combine_current_reviews),
-            (gate.load_integration_review, gate.CURRENT_INTEGRATION_PATH,
-             gate.CURRENT_INTEGRATION_DIGEST, gate.combine_current_reviews),
-            (gate.load_main_sync_review, gate.CURRENT_MAIN_SYNC_PATH,
-             gate.CURRENT_MAIN_SYNC_DIGEST, gate.combine_main_sync_review),
-            (gate.load_main_continuation_review, gate.CURRENT_MAIN_CONTINUATION_PATH,
-             gate.CURRENT_MAIN_CONTINUATION_DIGEST, gate.combine_current_reviews),
-            (gate.load_source_capsule_review, gate.CURRENT_SOURCE_CAPSULE_PATH,
-             gate.CURRENT_SOURCE_CAPSULE_DIGEST, gate.combine_current_reviews),
+            (
+                gate.load_current_supplement,
+                gate.CURRENT_SUPPLEMENT_PATH,
+                gate.CURRENT_SUPPLEMENT_DIGEST,
+                gate.combine_current_reviews,
+            ),
+            (
+                gate.load_integration_review,
+                gate.CURRENT_INTEGRATION_PATH,
+                gate.CURRENT_INTEGRATION_DIGEST,
+                gate.combine_current_reviews,
+            ),
+            (
+                gate.load_main_sync_review,
+                gate.CURRENT_MAIN_SYNC_PATH,
+                gate.CURRENT_MAIN_SYNC_DIGEST,
+                gate.combine_main_sync_review,
+            ),
+            (
+                gate.load_main_continuation_review,
+                gate.CURRENT_MAIN_CONTINUATION_PATH,
+                gate.CURRENT_MAIN_CONTINUATION_DIGEST,
+                gate.combine_current_reviews,
+            ),
+            (
+                gate.load_source_capsule_review,
+                gate.CURRENT_SOURCE_CAPSULE_PATH,
+                gate.CURRENT_SOURCE_CAPSULE_DIGEST,
+                gate.combine_current_reviews,
+            ),
         ):
             self.prior = combine(
                 self.prior, loader((self.root / path).read_bytes(), digest)
@@ -1849,7 +1898,9 @@ class MainMachineMaterialReviewTests(unittest.TestCase):
 
     def test_exact_new_material_preserves_all_prior_bindings_and_warnings(self):
         before = (dict(self.prior[0]), Counter(self.prior[1]), Counter(self.prior[2]))
-        files, findings, warnings = gate.combine_current_reviews(self.prior, self.review)
+        files, findings, warnings = gate.combine_current_reviews(
+            self.prior, self.review
+        )
         self.assertEqual(self.prior, before)
         self.assertEqual({p: files[p] for p in before[0]}, before[0])
         self.assertEqual(Counter({k: findings[k] for k in before[1]}), before[1])
@@ -1859,7 +1910,9 @@ class MainMachineMaterialReviewTests(unittest.TestCase):
 
     def test_new_material_seal_and_observed_source_chain_reject_edits(self):
         with self.assertRaises(ValueError):
-            gate.load_main_machine_review(self.data + b"\n", gate.CURRENT_MAIN_MACHINE_DIGEST)
+            gate.load_main_machine_review(
+                self.data + b"\n", gate.CURRENT_MAIN_MACHINE_DIGEST
+            )
         edits = [
             lambda d: d.update(source_commit="0" * 40),
             lambda d: d.update(source_tree="0" * 40),
@@ -1891,7 +1944,9 @@ class MainMachineMaterialReviewTests(unittest.TestCase):
             lambda d: d["entries"][0]["diagnostics"][0].update(line=26),
             lambda d: d["entries"][0]["diagnostics"][0].update(count=2),
             lambda d: d["entries"][0]["diagnostics"][0].update(count=True),
-            lambda d: d["entries"][0]["diagnostics"][0].update(diagnostic_sha256="0" * 64),
+            lambda d: d["entries"][0]["diagnostics"][0].update(
+                diagnostic_sha256="0" * 64
+            ),
         ]
         for edit in edits:
             with self.subTest(edit=edit), self.assertRaises(ValueError):
@@ -1918,10 +1973,15 @@ class MainMachineMaterialReviewTests(unittest.TestCase):
     def test_configuration_warning_and_overlap_changes_are_rejected(self):
         edits = [
             lambda d: d["configuration"].pop(".codespellrc"),
-            lambda d: d["existing_encoding_warnings"].append({
-                "path": d["entries"][0]["path"], "blob": d["entries"][0]["blob"],
-                "from_encoding": "utf-8", "to_encoding": "iso-8859-1", "count": 1,
-            }),
+            lambda d: d["existing_encoding_warnings"].append(
+                {
+                    "path": d["entries"][0]["path"],
+                    "blob": d["entries"][0]["blob"],
+                    "from_encoding": "utf-8",
+                    "to_encoding": "iso-8859-1",
+                    "count": 1,
+                }
+            ),
         ]
         for edit in edits:
             with self.subTest(edit=edit), self.assertRaises(ValueError):

@@ -845,7 +845,6 @@ def load_research_material_review(data, expected_digest):
     )
 
 
-
 def apply_research_source_followup(material, data, expected_digest):
     """Move one reviewed finding to the exact separately reviewed current source."""
     if hashlib.sha256(data).hexdigest() != expected_digest:
@@ -864,10 +863,20 @@ def apply_research_source_followup(material, data, expected_digest):
         "count": 1,
     }
     if (
-        set(review) != {
-            "schema", "review_state", "prior_review_sha256", "source_commit",
-            "source_tree", "scanner_version", "scan_arguments", "configuration",
-            "configuration_sha256", "observed_scans", "transition", "review_note",
+        set(review)
+        != {
+            "schema",
+            "review_state",
+            "prior_review_sha256",
+            "source_commit",
+            "source_tree",
+            "scanner_version",
+            "scan_arguments",
+            "configuration",
+            "configuration_sha256",
+            "observed_scans",
+            "transition",
+            "review_note",
             "qualification_granted",
         }
         or type(review.get("schema")) is not int
@@ -877,21 +886,32 @@ def apply_research_source_followup(material, data, expected_digest):
         or review.get("source_commit") != "2606acfd6b0a7e99e33a888316bd999efaf89c85"
         or review.get("source_tree") != "7cf4bb1f9652cab5feb16f4a47c236df9d8600a5"
         or review.get("scanner_version") != SCANNER_VERSION
-        or review.get("scan_arguments") != [
-            "-I", "-B", "-m", "codespell_lib", "--count", "--ignore-words",
-            ".codespellignore", "--skip", SKIP, path,
+        or review.get("scan_arguments")
+        != [
+            "-I",
+            "-B",
+            "-m",
+            "codespell_lib",
+            "--count",
+            "--ignore-words",
+            ".codespellignore",
+            "--skip",
+            SKIP,
+            path,
         ]
-        or review.get("configuration") != {
-            key: files.get(key) for key in CURRENT_CONFIG_PATHS
-        }
-        or review.get("configuration_sha256") != {
+        or review.get("configuration")
+        != {key: files.get(key) for key in CURRENT_CONFIG_PATHS}
+        or review.get("configuration_sha256")
+        != {
             ".codespellrc": "cf106408c226153db5c848949e8be1989e7f9a62dc1a3f9a7cfb752f8c0f418e",
             ".codespellignore": "f9f6383f6f15cfb48c2b230afbcec3126f3dae48baf4b04977b981282431187b",
             ".codespell-exclude-lines": "05fb8cafd7cba1b9d8b19111b81dd4a0f1a4eeeaa2eef01cceea59a53b4520b5",
         }
         or review.get("transition") != transition
-        or any(type(review["transition"][key]) is not int
-               for key in ("old_line", "new_line", "count"))
+        or any(
+            type(review["transition"][key]) is not int
+            for key in ("old_line", "new_line", "count")
+        )
         or not isinstance(review.get("review_note"), str)
         or not review["review_note"].strip()
         or review.get("qualification_granted") is not False
@@ -916,8 +936,11 @@ def apply_research_source_followup(material, data, expected_digest):
             "diagnostics": 1,
             "warnings": 0,
         },
-    } or any(type(row[key]) is not int for row in review["observed_scans"].values()
-             for key in ("exit_code", "diagnostics", "warnings")):
+    } or any(
+        type(row[key]) is not int
+        for row in review["observed_scans"].values()
+        for key in ("exit_code", "diagnostics", "warnings")
+    ):
         raise ValueError("research source followup observed scan changed")
     old_key = (path, transition["old_line"], diagnostic)
     new_key = (path, transition["new_line"], diagnostic)
@@ -936,7 +959,6 @@ def apply_research_source_followup(material, data, expected_digest):
     return current_files, current_findings, Counter(warnings)
 
 
-
 def load_main_machine_review(data, expected_digest):
     """Keep three reviewed encoded inputs separate from all earlier reviews."""
     if hashlib.sha256(data).hexdigest() != expected_digest:
@@ -945,17 +967,44 @@ def load_main_machine_review(data, expected_digest):
     if (
         review.get("source_commit") != "2606acfd6b0a7e99e33a888316bd999efaf89c85"
         or review.get("source_tree") != "7cf4bb1f9652cab5feb16f4a47c236df9d8600a5"
-        or review.get("prior_reviews") != {
+        or review.get("prior_reviews")
+        != {
             "research_material": CURRENT_RESEARCH_MATERIAL_DIGEST,
             "research_source_followup": CURRENT_RESEARCH_SOURCE_FOLLOWUP_DIGEST,
         }
         or review.get("independent_review_sha256")
         != "c1859876e3b72705a84c2cebf0fe085a62a936c36a63a9a0ba8d579e4826bc8b"
-        or review.get("observed_scan") != {'checker_source_commit': '574c76f3a279f270a40b55cc4411c2755a9f7761', 'checker_source_tree': '5c8b40a75b4ebfec238935d41dcdf2a4262db09b', 'stdout_sha256': '954b0aabb923d50abccd92835818846a05bd3b27de2c81f9eb4f83a2ae647d86', 'stderr_sha256': '454b772a74d14575527a003016bfd18706443e801094092ce493015330defd6e', 'previous_diagnostics': 1348, 'observed_diagnostics': 1351, 'previous_warnings': 17, 'observed_warnings': 17}
+        or review.get("observed_scan")
+        != {
+            "checker_source_commit": "574c76f3a279f270a40b55cc4411c2755a9f7761",
+            "checker_source_tree": "5c8b40a75b4ebfec238935d41dcdf2a4262db09b",
+            "stdout_sha256": "954b0aabb923d50abccd92835818846a05bd3b27de2c81f9eb4f83a2ae647d86",
+            "stderr_sha256": "454b772a74d14575527a003016bfd18706443e801094092ce493015330defd6e",
+            "previous_diagnostics": 1348,
+            "observed_diagnostics": 1351,
+            "previous_warnings": 17,
+            "observed_warnings": 17,
+        }
         or review.get("qualification_granted") is not False
     ):
         raise ValueError("main machine material source or review context changed")
-    bindings = {'research/cell_system_review_20261231/gaussian_prior_native78_github_r0/prototype/FIXTURE_SOURCE_R0.json': ('33d17feadcbfdf93a11709294c05bc6ae0fa18c4', 25, 'ee1f403f42bd7d06b19891225f2721733b8fd687256648480760a7c2d99f1f9a'), 'research/cell_system_review_20261231/gaussian_prior_native78_github_r0_review/PUBLIC_FULL_SOURCE_R3.json': ('2b1cc30b0debb3a0104a590e91e6470ccce0b6f6', 190, 'ee1f403f42bd7d06b19891225f2721733b8fd687256648480760a7c2d99f1f9a'), 'tools/hcsn/stateful_linear_operator_20261231_r19/bounded_risk_admission_20270102/runs/optimizer_pocket4_v1/RUN_FROZEN_V1.py': ('b0952d62d27b5e60ac338d5381444363560b90fd', 21, 'c24778df93ea31d6402fc234c9227ccc80fded0ef0efd28aa14c5b0932588ef2')}
+    bindings = {
+        "research/cell_system_review_20261231/gaussian_prior_native78_github_r0/prototype/FIXTURE_SOURCE_R0.json": (
+            "33d17feadcbfdf93a11709294c05bc6ae0fa18c4",
+            25,
+            "ee1f403f42bd7d06b19891225f2721733b8fd687256648480760a7c2d99f1f9a",
+        ),
+        "research/cell_system_review_20261231/gaussian_prior_native78_github_r0_review/PUBLIC_FULL_SOURCE_R3.json": (
+            "2b1cc30b0debb3a0104a590e91e6470ccce0b6f6",
+            190,
+            "ee1f403f42bd7d06b19891225f2721733b8fd687256648480760a7c2d99f1f9a",
+        ),
+        "tools/hcsn/stateful_linear_operator_20261231_r19/bounded_risk_admission_20270102/runs/optimizer_pocket4_v1/RUN_FROZEN_V1.py": (
+            "b0952d62d27b5e60ac338d5381444363560b90fd",
+            21,
+            "c24778df93ea31d6402fc234c9227ccc80fded0ef0efd28aa14c5b0932588ef2",
+        ),
+    }
     entries = review.get("entries")
     if not isinstance(entries, list) or len(entries) != len(bindings):
         raise ValueError("main machine material file scope changed")
@@ -966,16 +1015,18 @@ def load_main_machine_review(data, expected_digest):
         blob, line, diagnostic = bindings[path]
         if (
             entry.get("blob") != blob
-            or entry.get("diagnostics") != [
-                {"line": line, "diagnostic_sha256": diagnostic, "count": 1}
-            ]
+            or entry.get("diagnostics")
+            != [{"line": line, "diagnostic_sha256": diagnostic, "count": 1}]
             or not isinstance(entry.get("review_note"), str)
             or not entry["review_note"].strip()
         ):
             raise ValueError("main machine material source or diagnostic scope changed")
     return _load_current_scan_review(
-        data, expected_digest, "task-authorized-main-machine-material-review",
-        (3, 3, 0), {"encoded source payload"},
+        data,
+        expected_digest,
+        "task-authorized-main-machine-material-review",
+        (3, 3, 0),
+        {"encoded source payload"},
     )
 
 
@@ -1050,7 +1101,9 @@ def main():
         material_blob = actual_blob(root, CURRENT_RESEARCH_MATERIAL_PATH)
         followup_path = root / CURRENT_RESEARCH_SOURCE_FOLLOWUP_PATH
         material = apply_research_source_followup(
-            material, followup_path.read_bytes(), CURRENT_RESEARCH_SOURCE_FOLLOWUP_DIGEST
+            material,
+            followup_path.read_bytes(),
+            CURRENT_RESEARCH_SOURCE_FOLLOWUP_DIGEST,
         )
         followup_blob = actual_blob(root, CURRENT_RESEARCH_SOURCE_FOLLOWUP_PATH)
         current_files, current_expected, current_warnings = combine_current_reviews(
