@@ -1,0 +1,85 @@
+{
+  "schema": "hepta.integer-video-delivery-root-source-review.v1",
+  "status": "SOURCE_REVIEWED_BULK_UNRUN",
+  "source_packet_blob": "d0e14e1d195a706415b1c393cada1a0d22a690c7",
+  "source_members_verified": 10,
+  "source_literal_roundtrip": true,
+  "source_pin_literal_roundtrip": true,
+  "export_packet_blob": "20da48e43b6b6c95a9f4b81c8749f34d09b223ac",
+  "complete_original_export_members": 29,
+  "private_input_bytes": 7962416,
+  "input_cap_remaining": 426192,
+  "original_export_loader_calls": 1,
+  "original_export_numerical_calls": 0,
+  "root_candidate_imports": 0,
+  "root_kernel_calls": 0,
+  "root_bulk_calls": 0,
+  "root_optimizer_calls": 0,
+  "root_isqrt_calls": 0,
+  "new_root_static_literal_ast_parses": 1,
+  "prior_root_verifier_shape_assertion_failed": true,
+  "prior_read_only_ast_shape_diagnostic": true,
+  "full_transport_and_delivery_source_reviewed": true,
+  "physical_owner_and_request_still_to_freeze": true,
+  "proposed_invocation": {
+    "bulk_execution_authorized_by_this_packet": false,
+    "entry": "integer_video_delivery.run_delivery(input_directory,output_path,fresh_work)",
+    "input_manifest": {
+      "bytes": 3592,
+      "sha256": "efa896259db75ef92448740b7ec5a71fb906925e2a050394975574a780bbf602"
+    },
+    "literal_table": {
+      "bytes": 45814,
+      "sha256": "2fa39e53721ef040836ef45538ef953817486e3766dc2414cf6096e4141e4159"
+    },
+    "module_order": [
+      "integer_fp32_dyadic_mix.py",
+      "integer_video_transport.py",
+      "integer_video_delivery.py"
+    ],
+    "module_pins": {
+      "integer_fp32_dyadic_mix.py": {
+        "bytes": 9853,
+        "sha256": "25109ef7d90697f7b3fbca01860d32ed4998d094f1cb0c14b93513d06d3f037f"
+      },
+      "integer_video_delivery.py": {
+        "bytes": 17350,
+        "sha256": "eb6a8678d4a7ab75b1e36fa2d750f11843340f50d74dd9c73abb8352c9d02525"
+      },
+      "integer_video_transport.py": {
+        "bytes": 18030,
+        "sha256": "6bc0c7b81eaa0981da4cfb6a5738eecc9452e08fc468073b84fe7a079dc259b7"
+      }
+    },
+    "physical_owner_and_request_not_yet_frozen": true,
+    "proposed_caps": {
+      "AS": 536870912,
+      "CPU": [
+        300,
+        330
+      ],
+      "FSIZE": 4194304,
+      "RESULT": 4194304,
+      "owner_envelope": 524288,
+      "single_allowed_CPU": true,
+      "total_wall": 375,
+      "work_encoding_bound": 3522560,
+      "work_wall": 360
+    },
+    "returned_is_work": true,
+    "status": "SOURCE_ONLY",
+    "success_counts": {
+      "aggregation_checked_calls": 5849156,
+      "completed_words": 417792,
+      "isqrt_calls": 1,
+      "kernel_attempts": 417792,
+      "kernel_returns": 417792,
+      "model_calls": 0,
+      "ndu_rational_checked_calls": 149,
+      "optimizer_calls": 0,
+      "raw_bytes": 1671168,
+      "raw_chunks": 102,
+      "windows": 34
+    }
+  }
+}
