@@ -1803,5 +1803,138 @@ class ResearchSourceFollowupTests(unittest.TestCase):
                 gate.apply_research_source_followup(self.material, *self.changed(edit))
 
 
+
+class MainMachineMaterialReviewTests(unittest.TestCase):
+    def setUp(self):
+        self.root = Path(__file__).resolve().parents[1]
+        self.data = (self.root / gate.CURRENT_MAIN_MACHINE_PATH).read_bytes()
+        self.document = json.loads(self.data)
+        self.review = gate.load_main_machine_review(
+            self.data, gate.CURRENT_MAIN_MACHINE_DIGEST
+        )
+        self.prior = gate.load_current_review(
+            (self.root / gate.CURRENT_REVIEW_PATH).read_bytes(), gate.CURRENT_REVIEW_DIGEST
+        )
+        for loader, path, digest, combine in (
+            (gate.load_current_supplement, gate.CURRENT_SUPPLEMENT_PATH,
+             gate.CURRENT_SUPPLEMENT_DIGEST, gate.combine_current_reviews),
+            (gate.load_integration_review, gate.CURRENT_INTEGRATION_PATH,
+             gate.CURRENT_INTEGRATION_DIGEST, gate.combine_current_reviews),
+            (gate.load_main_sync_review, gate.CURRENT_MAIN_SYNC_PATH,
+             gate.CURRENT_MAIN_SYNC_DIGEST, gate.combine_main_sync_review),
+            (gate.load_main_continuation_review, gate.CURRENT_MAIN_CONTINUATION_PATH,
+             gate.CURRENT_MAIN_CONTINUATION_DIGEST, gate.combine_current_reviews),
+            (gate.load_source_capsule_review, gate.CURRENT_SOURCE_CAPSULE_PATH,
+             gate.CURRENT_SOURCE_CAPSULE_DIGEST, gate.combine_current_reviews),
+        ):
+            self.prior = combine(
+                self.prior, loader((self.root / path).read_bytes(), digest)
+            )
+        material = gate.load_research_material_review(
+            (self.root / gate.CURRENT_RESEARCH_MATERIAL_PATH).read_bytes(),
+            gate.CURRENT_RESEARCH_MATERIAL_DIGEST,
+        )
+        material = gate.apply_research_source_followup(
+            material,
+            (self.root / gate.CURRENT_RESEARCH_SOURCE_FOLLOWUP_PATH).read_bytes(),
+            gate.CURRENT_RESEARCH_SOURCE_FOLLOWUP_DIGEST,
+        )
+        self.prior = gate.combine_current_reviews(self.prior, material)
+
+    def changed(self, edit):
+        document = json.loads(self.data)
+        edit(document)
+        data = json.dumps(document, sort_keys=True).encode()
+        return data, hashlib.sha256(data).hexdigest()
+
+    def test_exact_new_material_preserves_all_prior_bindings_and_warnings(self):
+        before = (dict(self.prior[0]), Counter(self.prior[1]), Counter(self.prior[2]))
+        files, findings, warnings = gate.combine_current_reviews(self.prior, self.review)
+        self.assertEqual(self.prior, before)
+        self.assertEqual({p: files[p] for p in before[0]}, before[0])
+        self.assertEqual(Counter({k: findings[k] for k in before[1]}), before[1])
+        self.assertEqual(findings - before[1], self.review[1])
+        self.assertEqual(warnings, before[2])
+        gate.verify_files(self.root, self.review[0])
+
+    def test_new_material_seal_and_observed_source_chain_reject_edits(self):
+        with self.assertRaises(ValueError):
+            gate.load_main_machine_review(self.data + b"\n", gate.CURRENT_MAIN_MACHINE_DIGEST)
+        edits = [
+            lambda d: d.update(source_commit="0" * 40),
+            lambda d: d.update(source_tree="0" * 40),
+            lambda d: d.update(independent_review_sha256="0" * 64),
+            lambda d: d.update(qualification_granted=True),
+            lambda d: d.update(review_state="unreviewed"),
+            lambda d: d.update(scanner_version="0.0.0"),
+            lambda d: d["observed_scan"].update(stdout_sha256="0" * 64),
+            lambda d: d["observed_scan"].update(observed_diagnostics=1352),
+            lambda d: d["observed_scan"].update(observed_warnings=18),
+        ]
+        edits += [
+            lambda d, key=key: d["prior_reviews"].update({key: "0" * 64})
+            for key in self.document["prior_reviews"]
+        ]
+        for edit in edits:
+            with self.subTest(edit=edit), self.assertRaises(ValueError):
+                gate.load_main_machine_review(*self.changed(edit))
+
+    def test_new_material_has_no_extra_path_blob_line_or_diagnostic_scope(self):
+        edits = [
+            lambda d: d["entries"].pop(),
+            lambda d: d["entries"].append(d["entries"][0].copy()),
+            lambda d: d["entries"].__setitem__(1, d["entries"][0].copy()),
+            lambda d: d["entries"][0].update(path="../outside.json"),
+            lambda d: d["entries"][0].update(blob="0" * 40),
+            lambda d: d["entries"][0].update(review_basis="unreviewed"),
+            lambda d: d["entries"][0].update(review_note=" "),
+            lambda d: d["entries"][0]["diagnostics"][0].update(line=26),
+            lambda d: d["entries"][0]["diagnostics"][0].update(count=2),
+            lambda d: d["entries"][0]["diagnostics"][0].update(count=True),
+            lambda d: d["entries"][0]["diagnostics"][0].update(diagnostic_sha256="0" * 64),
+        ]
+        for edit in edits:
+            with self.subTest(edit=edit), self.assertRaises(ValueError):
+                gate.load_main_machine_review(*self.changed(edit))
+
+    def test_only_each_exact_reviewed_finding_is_accepted_once(self):
+        entries = self.document["entries"]
+        findings = [
+            (entries[0]["path"], 25, "U" + "e", "Use, Due"),
+            (entries[1]["path"], 190, "U" + "e", "Use, Due"),
+            (entries[2]["path"], 21, "t" + "n" + "E", "the"),
+        ]
+        gate.verify_findings(findings, self.review[1])
+        for actual in (
+            findings[:-1],
+            findings + [findings[0]],
+            [("elsewhere.json", *findings[0][1:]), *findings[1:]],
+            [(findings[0][0], 26, *findings[0][2:]), *findings[1:]],
+            [(findings[0][0], 25, "changed", findings[0][3]), *findings[1:]],
+        ):
+            with self.subTest(actual=actual), self.assertRaises(ValueError):
+                gate.verify_findings(actual, self.review[1])
+
+    def test_configuration_warning_and_overlap_changes_are_rejected(self):
+        edits = [
+            lambda d: d["configuration"].pop(".codespellrc"),
+            lambda d: d["existing_encoding_warnings"].append({
+                "path": d["entries"][0]["path"], "blob": d["entries"][0]["blob"],
+                "from_encoding": "utf-8", "to_encoding": "iso-8859-1", "count": 1,
+            }),
+        ]
+        for edit in edits:
+            with self.subTest(edit=edit), self.assertRaises(ValueError):
+                gate.load_main_machine_review(*self.changed(edit))
+        files, findings, warnings = self.review
+        for altered in (
+            ({**files, ".codespellrc": "0" * 40}, findings, warnings),
+            (files, findings + self.prior[1], warnings),
+            (files, findings, warnings + self.prior[2]),
+        ):
+            with self.assertRaises(ValueError):
+                gate.combine_current_reviews(self.prior, altered)
+
+
 if __name__ == "__main__":
     unittest.main()

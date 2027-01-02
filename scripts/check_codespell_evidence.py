@@ -130,6 +130,10 @@ CURRENT_RESEARCH_SOURCE_FOLLOWUP_PATH = (
 CURRENT_RESEARCH_SOURCE_FOLLOWUP_DIGEST = (
     "ec18fd629e3ea86dc3b5760b53533a856b74b4114088e777385193ad58bf88e9"
 )
+CURRENT_MAIN_MACHINE_PATH = "scripts/codespell_main_machine_material_review.json"
+CURRENT_MAIN_MACHINE_DIGEST = (
+    "37050488718483eaa155685f21292b7b40c590d60d252b6cc9c55d52c5d05108"
+)
 CURRENT_RESEARCH_FROZEN_COMMENT_PATH = "research/ndu_portfolio_continuation_20261229/content_conditional_control_20270101/implementation_r5/rog_first_execution_wrapper_20270101/collect_evidence.py"
 CURRENT_RESEARCH_FROZEN_COMMENT_DIAGNOSTICS = [
     {
@@ -932,6 +936,49 @@ def apply_research_source_followup(material, data, expected_digest):
     return current_files, current_findings, Counter(warnings)
 
 
+
+def load_main_machine_review(data, expected_digest):
+    """Keep three reviewed encoded inputs separate from all earlier reviews."""
+    if hashlib.sha256(data).hexdigest() != expected_digest:
+        raise ValueError("main machine material review changed")
+    review = json.loads(data)
+    if (
+        review.get("source_commit") != "2606acfd6b0a7e99e33a888316bd999efaf89c85"
+        or review.get("source_tree") != "7cf4bb1f9652cab5feb16f4a47c236df9d8600a5"
+        or review.get("prior_reviews") != {
+            "research_material": CURRENT_RESEARCH_MATERIAL_DIGEST,
+            "research_source_followup": CURRENT_RESEARCH_SOURCE_FOLLOWUP_DIGEST,
+        }
+        or review.get("independent_review_sha256")
+        != "c1859876e3b72705a84c2cebf0fe085a62a936c36a63a9a0ba8d579e4826bc8b"
+        or review.get("observed_scan") != {'checker_source_commit': '574c76f3a279f270a40b55cc4411c2755a9f7761', 'checker_source_tree': '5c8b40a75b4ebfec238935d41dcdf2a4262db09b', 'stdout_sha256': '954b0aabb923d50abccd92835818846a05bd3b27de2c81f9eb4f83a2ae647d86', 'stderr_sha256': '454b772a74d14575527a003016bfd18706443e801094092ce493015330defd6e', 'previous_diagnostics': 1348, 'observed_diagnostics': 1351, 'previous_warnings': 17, 'observed_warnings': 17}
+        or review.get("qualification_granted") is not False
+    ):
+        raise ValueError("main machine material source or review context changed")
+    bindings = {'research/cell_system_review_20261231/gaussian_prior_native78_github_r0/prototype/FIXTURE_SOURCE_R0.json': ('33d17feadcbfdf93a11709294c05bc6ae0fa18c4', 25, 'ee1f403f42bd7d06b19891225f2721733b8fd687256648480760a7c2d99f1f9a'), 'research/cell_system_review_20261231/gaussian_prior_native78_github_r0_review/PUBLIC_FULL_SOURCE_R3.json': ('2b1cc30b0debb3a0104a590e91e6470ccce0b6f6', 190, 'ee1f403f42bd7d06b19891225f2721733b8fd687256648480760a7c2d99f1f9a'), 'tools/hcsn/stateful_linear_operator_20261231_r19/bounded_risk_admission_20270102/runs/optimizer_pocket4_v1/RUN_FROZEN_V1.py': ('b0952d62d27b5e60ac338d5381444363560b90fd', 21, 'c24778df93ea31d6402fc234c9227ccc80fded0ef0efd28aa14c5b0932588ef2')}
+    entries = review.get("entries")
+    if not isinstance(entries, list) or len(entries) != len(bindings):
+        raise ValueError("main machine material file scope changed")
+    for entry in entries:
+        path = entry.get("path")
+        if path not in bindings:
+            raise ValueError("unreviewed main machine material path")
+        blob, line, diagnostic = bindings[path]
+        if (
+            entry.get("blob") != blob
+            or entry.get("diagnostics") != [
+                {"line": line, "diagnostic_sha256": diagnostic, "count": 1}
+            ]
+            or not isinstance(entry.get("review_note"), str)
+            or not entry["review_note"].strip()
+        ):
+            raise ValueError("main machine material source or diagnostic scope changed")
+    return _load_current_scan_review(
+        data, expected_digest, "task-authorized-main-machine-material-review",
+        (3, 3, 0), {"encoded source payload"},
+    )
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.parse_args()
@@ -1008,6 +1055,14 @@ def main():
         followup_blob = actual_blob(root, CURRENT_RESEARCH_SOURCE_FOLLOWUP_PATH)
         current_files, current_expected, current_warnings = combine_current_reviews(
             (current_files, current_expected, current_warnings), material
+        )
+        machine_path = root / CURRENT_MAIN_MACHINE_PATH
+        machine = load_main_machine_review(
+            machine_path.read_bytes(), CURRENT_MAIN_MACHINE_DIGEST
+        )
+        machine_blob = actual_blob(root, CURRENT_MAIN_MACHINE_PATH)
+        current_files, current_expected, current_warnings = combine_current_reviews(
+            (current_files, current_expected, current_warnings), machine
         )
         if sys.version_info < (3, 11):
             raise ValueError("the scanner requires Python with built-in TOML support")
@@ -1100,6 +1155,8 @@ def main():
             raise ValueError("research material review changed during scan")
         if actual_blob(root, CURRENT_RESEARCH_SOURCE_FOLLOWUP_PATH) != followup_blob:
             raise ValueError("research source followup changed during scan")
+        if actual_blob(root, CURRENT_MAIN_MACHINE_PATH) != machine_blob:
+            raise ValueError("main machine material review changed during scan")
         verify_files(root, files)
         verify_files(root, current_files)
         load_ledger(ledger_path.read_bytes(), LEDGER_DIGEST)
@@ -1123,6 +1180,7 @@ def main():
             followup_path.read_bytes(),
             CURRENT_RESEARCH_SOURCE_FOLLOWUP_DIGEST,
         )
+        load_main_machine_review(machine_path.read_bytes(), CURRENT_MAIN_MACHINE_DIGEST)
         verify_frozen_bindings(root, addendum)
         verify_findings(findings, current_expected)
         print(
@@ -1142,6 +1200,8 @@ def main():
             "and 1 encoding warning in 28 exact source files. "
             "A separate source followup moves one unchanged diagnostic to its "
             "exact reviewed current line without adding any findings. "
+            "The separate current main machine material review adds exactly "
+            "3 diagnostics and no encoding warnings in 3 exact source files. "
             "All configuration, exact-line "
             "exclusions and evidence remain bound to their reviewed bytes. "
             "No additional spelling diagnostic was accepted."
