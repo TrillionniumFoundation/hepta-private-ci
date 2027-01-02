@@ -169,6 +169,7 @@ impl<K: CellKernelV1> CellPartitionOwnerV1<K> {
         {
             return Err(CellExecutionError::CommitConflict);
         }
+        self.gaussian_lineage(&admission.input.scope)?;
         if admission.input.monotonic_micros == 0
             || admission.input.monotonic_micros > admission.admitted_at_micros
             || admission.admitted_at_micros >= admission.input.deadline_micros
@@ -362,7 +363,15 @@ impl<K: CellKernelV1> CellPartitionOwnerV1<K> {
             returned: returned.clone(),
             settled_at_micros: now_micros,
         };
-        Ok((receipt, if rejected { None } else { Some(next) }))
+        let checkpoint = if rejected { None } else { Some(next) };
+        super::gaussian_lineage::checked_return(
+            p.gaussian_lineage.as_ref(),
+            admission.snapshot.checkpoint.as_ref(),
+            admission.input.transition,
+            &receipt,
+            checkpoint.as_ref(),
+        )?;
+        Ok((receipt, checkpoint))
     }
 
     pub(crate) fn install_gaussian_return(
@@ -404,10 +413,18 @@ impl<K: CellKernelV1> CellPartitionOwnerV1<K> {
                 return Err(CellExecutionError::InvalidInput);
             }
         }
+        let lineage = super::gaussian_lineage::checked_return(
+            p.gaussian_lineage.as_ref(),
+            admission.snapshot.checkpoint.as_ref(),
+            admission.input.transition,
+            &receipt,
+            checkpoint.as_ref(),
+        )?;
         // No fallible validation after this original partition's publication.
         if let Some(checkpoint) = checkpoint {
             p.snapshot.checkpoint = Some(checkpoint);
         }
+        p.gaussian_lineage = lineage;
         p.snapshot.revision += 1;
         p.gaussian_receipts.push(receipt);
         p.gaussian_pending = None;

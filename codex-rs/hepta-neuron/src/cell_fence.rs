@@ -86,4 +86,5 @@ impl RetainedParentFenceV1 {
 pub(crate) enum RetainedSourceFenceV1 {
     Parent(RetainedParentFenceV1),
     Gaussian(crate::CellGaussianSourceFenceReceiptV1),
+    GaussianLineage(Box<crate::cell_journal::GaussianLineageFenceReceiptV2>),
 }

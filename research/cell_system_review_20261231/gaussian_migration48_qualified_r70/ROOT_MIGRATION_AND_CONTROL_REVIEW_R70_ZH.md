@@ -1,0 +1,30 @@
+# R70：Gaussian 谱系结构晋升与后验控制接面
+
+本版晋升migration48 R1的37个实际生产增量，交付后验控制精确合同，并发布独立ACT环境定位。
+
+## 原始资格与实际源码
+
+原commit6b310df5e36154146468d0ee2351ad34fa7842e6，run53312152658，job165101523880，artifact18472237350，attempt1。17个GitHub步骤、13条内部命令成功；52精确测试为27新增结构例加25兼容例。全库611项另有558过滤与1原有ignored，未计入52通过。完整测试ELF24,080,192B，与执行前封存产物一致。
+
+原ZIP28,738,558B、125成员，SHA256 9e528381f312e18de950ce6843a3f07349dd031d4405c19d53bcb10594f6d53c。子代理独立reader完成1,344,044项结构检查，它们不是新产品测试。根代理全文审读reader，独立核48个末态源与26个原父本。相对先前根审阅的R1输入，唯一新变化为cell_gaussian_lineage_tests.rs的末次state.clone()改为state；其余47源相同。
+
+实际胶囊680,622B，Git666f2e07f826bc6a7e480a03bbf62499ca569343，SHA256 6a526fc88c77892003966b4c9078ffd540cae0ec026e5bf841e4f0a2a75fe503。37增量由15既有修改与22新增组成，11context保留。R0原失败和此前已发生的格式/Clippy变化保持原记录。
+
+## 主线兼容与资格范围
+
+原完整Cargo metadata保守Neuron闭包79包、5本地包。dcf与02c3b793的完整root59项、codex169项树比较表明五个本地依赖、配置/锁和原scripts均同一Git子树；变化的cell-roles/intelligence-eval在闭包外。完整Neuron子树相同，覆盖26父像与22新增路径缺席。根按最新父提交重新核对，expected_sha后移main，保留Selection20五源及并发研究。
+
+本次通过的是原状态/前驱/谱系、计划/payload、持久fence、genesis/readback及拒绝恢复的featureless结构资格。Unissued夹具不发行可写target资格。数值prior迁移、正式194模块、worker22项、可信selection/clock issuer、route和未来任务净收益仍须实际执行。
+
+13原leader均wait/reap，原组在reap前观察为空，outer inactive/dead且cgroup闭合。CPUUsageNSec、MemoryPeak仍为not set，不能把资源限额写为实测值；未证明任意后代逃逸隔离。
+
+## 同步完成的研究与下一执行
+
+[后验反馈合同](../posterior_control_channel_r0/PRED_CTRL_POSTERIOR_CHANNEL_REVIEW_R0_ZH.md)实际通过1080向量、2520坐标和12拒绝。共享二环境后验内域恰缺一个反馈方向，V_p与scaled-Z整体求和后限幅。它改变CTRL Value的类型化通道，无须新增细胞家族。F64/HIA、实际价值场和owner采用另验。
+
+ACT诊断36例/678检查已实际通过。新environment-only工作流保持192MiB/4096守卫，只在同runner家族与明确Python选择下记录新真实触发路径/类型/额度。无APT/V8/Cargo/dc7/B3/模型/owner。新观察不倒填旧失败首因；守卫失败仍失败，原件保管另记。
+
+真实Ledger/Artifact/CURRENT生命周期首门将固定R70前置，测试17 Agentd例及原Selection20全部20例，直接验当前Neuron组合。worker32先执行实际featureless的4CLI门，其余11Frame、3Prior结构、4真实返回依赖正式同源产品。native78 R4原首次任务全部GitHub步骤已报告成功，完整原件及78调用独立验收正在进行；Linux时钟域四源七例与ACT正式准备继续按实际证据推进。
+
+
+提交前9e061d8f又增加三个并发提交：18件NDU紧Q研究材料与PRED最大余数分配修复/证据共29路径。完整compare未截断，唯一生产改动为cell-roles两源，仍在Neuron依赖闭包外；CURRENT未改。三份新结果报告全文读取并保存，合并保留。

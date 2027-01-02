@@ -15,10 +15,26 @@ use crate::cell_types::*;
 mod fence;
 #[path = "cell_owner_gaussian.rs"]
 mod gaussian;
+#[path = "cell_owner_gaussian_lineage.rs"]
+mod gaussian_lineage;
+pub(crate) use gaussian_lineage::GaussianOriginV1;
+pub(crate) use gaussian_lineage::RetainedGaussianLineageV1;
 #[path = "cell_owner_gaussian_failure.rs"]
 mod gaussian_failure;
 #[path = "cell_owner_gaussian_fence.rs"]
 mod gaussian_fence;
+#[path = "cell_owner_gaussian_genesis.rs"]
+mod gaussian_genesis;
+#[path = "cell_owner_gaussian_lineage_fence.rs"]
+mod gaussian_lineage_fence;
+#[path = "cell_owner_gaussian_origin.rs"]
+mod gaussian_origin;
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+enum GaussianWritePostureV1 {
+    Original,
+    UnissuedGenesis,
+}
 
 struct Partition<K: CellKernelV1> {
     snapshot: CellOwnerSnapshotV1<K>,
@@ -28,6 +44,8 @@ struct Partition<K: CellKernelV1> {
     gaussian_receipts: Vec<crate::CellGaussianReceiptV1>,
     gaussian_failures: Vec<crate::CellGaussianFailureReceiptV1>,
     external_gaussian: bool,
+    gaussian_lineage: Option<gaussian_lineage::RetainedGaussianLineageV1>,
+    gaussian_write_posture: GaussianWritePostureV1,
     fence: Option<crate::cell_fence::RetainedSourceFenceV1>,
 }
 
@@ -44,7 +62,16 @@ impl<K: CellKernelV1> CellPartitionOwnerV1<K> {
         &mut self,
         checkpoints: &[K::Checkpoint],
     ) -> Result<(), CellExecutionError> {
-        if checkpoints.len() != self.partitions.len() {
+        self.check_fresh_genesis(checkpoints.len())?;
+        for (partition, checkpoint) in self.partitions.iter_mut().zip(checkpoints) {
+            partition.snapshot.checkpoint = Some(checkpoint.clone());
+            partition.snapshot.revision = 1;
+        }
+        Ok(())
+    }
+
+    fn check_fresh_genesis(&self, checkpoint_count: usize) -> Result<(), CellExecutionError> {
+        if checkpoint_count != self.partitions.len() {
             return Err(CellExecutionError::ScopeMismatch);
         }
         for partition in &self.partitions {
@@ -56,16 +83,14 @@ impl<K: CellKernelV1> CellPartitionOwnerV1<K> {
             }
             if partition.snapshot.revision != 0
                 || partition.snapshot.checkpoint.is_some()
+                || partition.gaussian_lineage.is_some()
+                || partition.gaussian_write_posture != GaussianWritePostureV1::Original
                 || !partition.receipts.is_empty()
                 || !partition.gaussian_receipts.is_empty()
                 || !partition.gaussian_failures.is_empty()
             {
                 return Err(CellExecutionError::CommitConflict);
             }
-        }
-        for (partition, checkpoint) in self.partitions.iter_mut().zip(checkpoints) {
-            partition.snapshot.checkpoint = Some(checkpoint.clone());
-            partition.snapshot.revision = 1;
         }
         Ok(())
     }
@@ -125,6 +150,8 @@ impl<K: CellKernelV1> CellPartitionOwnerV1<K> {
             gaussian_receipts: Vec::new(),
             gaussian_failures: Vec::new(),
             external_gaussian: definition.native.gaussian_worker_binding().is_some(),
+            gaussian_lineage: None,
+            gaussian_write_posture: GaussianWritePostureV1::Original,
             fence: None,
         });
         Ok(())
@@ -356,6 +383,7 @@ impl<K: CellKernelV1> CellPartitionOwnerV1<K> {
         partition.snapshot.writer_epoch = writer_epoch;
         partition.snapshot.revision = revision;
         partition.snapshot.checkpoint = None;
+        partition.gaussian_lineage = None;
         Ok(())
     }
 }
@@ -369,6 +397,9 @@ impl<K: CellKernelV1> CellStateOwnerV1<K> for CellPartitionOwnerV1<K> {
             .ok_or(CellExecutionError::ScopeMismatch)?;
         if partition.fence.is_some() {
             return Err(CellExecutionError::PartitionFenced);
+        }
+        if partition.gaussian_write_posture == GaussianWritePostureV1::UnissuedGenesis {
+            return Err(CellExecutionError::OwnerUnavailable);
         }
         Ok(())
     }

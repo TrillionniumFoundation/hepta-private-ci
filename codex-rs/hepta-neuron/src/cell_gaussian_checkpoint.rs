@@ -14,6 +14,10 @@ use crate::GaussianPairwiseRequestV1;
 use crate::cell_gaussian_kernel::CellGaussianKernelV1;
 use crate::cell_kernel::sealed;
 
+#[path = "cell_gaussian_migration_checkpoint.rs"]
+mod migration;
+pub(crate) use migration::GaussianMigrationCheckpointInputV1;
+
 const MAGIC: &[u8; 8] = b"HPTAGC01";
 const HEADER_BYTES: usize = 216;
 const MODEL_BYTES: usize = 1712;
@@ -48,6 +52,11 @@ impl std::fmt::Debug for CellGaussianCheckpointV1 {
 }
 
 impl CellGaussianCheckpointV1 {
+    /// Internal full-state bytes for the explicit genesis codec; not an import.
+    pub(crate) fn retained_bytes(&self) -> &[u8] {
+        &self.bytes
+    }
+
     pub fn numeric_frame(&self) -> &GaussianPairwiseFrameV1 {
         &self.frame
     }

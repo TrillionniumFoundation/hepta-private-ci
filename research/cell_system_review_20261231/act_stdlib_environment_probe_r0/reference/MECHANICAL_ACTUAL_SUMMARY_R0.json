@@ -1,0 +1,242 @@
+{
+  "accepted_mechanical": true,
+  "actual_original_R1_trigger_reconstructed": false,
+  "cases": 36,
+  "cases_in_order": [
+    {
+      "mode": "real_filesystem",
+      "name": "regular_empty",
+      "ordinal": 0,
+      "passed": true
+    },
+    {
+      "mode": "real_filesystem",
+      "name": "regular_exact_cap",
+      "ordinal": 1,
+      "passed": true
+    },
+    {
+      "mode": "real_filesystem",
+      "name": "regular_git_and_fsync",
+      "ordinal": 2,
+      "passed": true
+    },
+    {
+      "mode": "real_filesystem",
+      "name": "duplicate_roots_and_exclusions",
+      "ordinal": 3,
+      "passed": true
+    },
+    {
+      "mode": "real_filesystem",
+      "name": "file_over_remaining_cap",
+      "ordinal": 4,
+      "passed": true
+    },
+    {
+      "mode": "real_filesystem",
+      "name": "file_symlink_refused",
+      "ordinal": 5,
+      "passed": true
+    },
+    {
+      "mode": "real_filesystem",
+      "name": "file_directory_refused",
+      "ordinal": 6,
+      "passed": true
+    },
+    {
+      "mode": "real_filesystem",
+      "name": "file_fifo_refused",
+      "ordinal": 7,
+      "passed": true
+    },
+    {
+      "mode": "explicit_stat_injection",
+      "name": "negative_size_refused",
+      "ordinal": 8,
+      "passed": true
+    },
+    {
+      "mode": "real_filesystem",
+      "name": "root_relative_refused",
+      "ordinal": 9,
+      "passed": true
+    },
+    {
+      "mode": "real_filesystem",
+      "name": "root_symlink_refused",
+      "ordinal": 10,
+      "passed": true
+    },
+    {
+      "mode": "real_filesystem",
+      "name": "subdirectory_symlink_refused",
+      "ordinal": 11,
+      "passed": true
+    },
+    {
+      "mode": "real_filesystem",
+      "name": "file_lstat_error",
+      "ordinal": 12,
+      "passed": true
+    },
+    {
+      "mode": "explicit_IO_injection",
+      "name": "file_open_error",
+      "ordinal": 13,
+      "passed": true
+    },
+    {
+      "mode": "explicit_stat_injection",
+      "name": "opened_fd_identity_changed",
+      "ordinal": 14,
+      "passed": true
+    },
+    {
+      "mode": "explicit_read_injection",
+      "name": "read_exceeds_declared_EOF",
+      "ordinal": 15,
+      "passed": true
+    },
+    {
+      "mode": "explicit_read_injection",
+      "name": "short_EOF",
+      "ordinal": 16,
+      "passed": true
+    },
+    {
+      "mode": "explicit_stat_injection",
+      "name": "finished_fd_identity_changed",
+      "ordinal": 17,
+      "passed": true
+    },
+    {
+      "mode": "explicit_stat_injection",
+      "name": "path_identity_changed",
+      "ordinal": 18,
+      "passed": true
+    },
+    {
+      "mode": "explicit_IO_injection",
+      "name": "read_IO_error",
+      "ordinal": 19,
+      "passed": true
+    },
+    {
+      "mode": "explicit_IO_injection",
+      "name": "fsync_IO_error",
+      "ordinal": 20,
+      "passed": true
+    },
+    {
+      "mode": "explicit_IO_injection",
+      "name": "final_lstat_IO_error",
+      "ordinal": 21,
+      "passed": true
+    },
+    {
+      "mode": "explicit_IO_injection",
+      "name": "unexpected_read_exception",
+      "ordinal": 22,
+      "passed": true
+    },
+    {
+      "mode": "explicit_walk_injection",
+      "name": "directory_enumeration_error",
+      "ordinal": 23,
+      "passed": true
+    },
+    {
+      "mode": "real_sparse_file",
+      "name": "large_33MiB_inventory_freeze_audit",
+      "ordinal": 24,
+      "passed": true
+    },
+    {
+      "mode": "real_sparse_file",
+      "name": "exact_192MiB_aggregate",
+      "ordinal": 25,
+      "passed": true
+    },
+    {
+      "mode": "real_sparse_file_and_ordered_walk",
+      "name": "aggregate_cap_with_complete_prefix",
+      "ordinal": 26,
+      "passed": true
+    },
+    {
+      "mode": "real_filesystem_and_ordered_walk",
+      "name": "file_count_4097",
+      "ordinal": 27,
+      "passed": true
+    },
+    {
+      "mode": "real_filesystem",
+      "name": "audit_changed_pin",
+      "ordinal": 28,
+      "passed": true
+    },
+    {
+      "mode": "real_filesystem",
+      "name": "audit_missing_path",
+      "ordinal": 29,
+      "passed": true
+    },
+    {
+      "mode": "real_filesystem",
+      "name": "audit_added_path",
+      "ordinal": 30,
+      "passed": true
+    },
+    {
+      "mode": "real_filesystem",
+      "name": "audit_nonregular_path",
+      "ordinal": 31,
+      "passed": true
+    },
+    {
+      "mode": "real_filesystem_and_ordered_walk",
+      "name": "pin_failure_keeps_complete_prefix",
+      "ordinal": 32,
+      "passed": true
+    },
+    {
+      "mode": "real_filesystem",
+      "name": "diagnostic_create_only_refusal",
+      "ordinal": 33,
+      "passed": true
+    },
+    {
+      "mode": "explicit_walk_injection",
+      "name": "directory_lstat_error",
+      "ordinal": 34,
+      "passed": true
+    },
+    {
+      "mode": "real_filesystem",
+      "name": "root_lstat_error",
+      "ordinal": 35,
+      "passed": true
+    }
+  ],
+  "checks_before_closed_write": 676,
+  "checks_before_result_write": 561,
+  "checks_total": 678,
+  "closed_elapsed_seconds": 4.361604776990134,
+  "full_payloads_verified": 112,
+  "members": 113,
+  "native_calls": 0,
+  "official_calls": 0,
+  "ordinary_filesystem_and_explicit_injections_distinguished": true,
+  "original_closed": {
+    "bytes": 120963,
+    "sha256": "c76db664e5b4f074da53c28356fdc8dfa43a3104f24979e2d1d558f8337b7522"
+  },
+  "original_exit_code": 0,
+  "real_CI_runs": 0,
+  "schema": "hepta.act.stdlib-diagnostic.actual-summary.r0",
+  "sole_mechanical_runs": 1,
+  "source_before_equals_after": true,
+  "source_static_only_before_this_run": true
+}

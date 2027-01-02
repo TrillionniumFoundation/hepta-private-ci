@@ -21,7 +21,10 @@ impl<K: CellKernelV1> CellPartitionOwnerV1<K> {
             .find(|partition| &partition.snapshot.scope == scope)
             .map(|partition| match &partition.fence {
                 Some(RetainedSourceFenceV1::Parent(fence)) => Some(fence),
-                Some(RetainedSourceFenceV1::Gaussian(_)) | None => None,
+                Some(
+                    RetainedSourceFenceV1::Gaussian(_) | RetainedSourceFenceV1::GaussianLineage(_),
+                )
+                | None => None,
             })
             .ok_or(CellExecutionError::ScopeMismatch)
     }

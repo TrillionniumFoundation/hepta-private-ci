@@ -1,0 +1,103 @@
+{
+  "artifact_scope": "Full original namespace within cap; no standard library contents copied.",
+  "attempt": 1,
+  "automatic_retries": 0,
+  "execution_enabled": true,
+  "limits": {
+    "AS_bytes": 536870912,
+    "admit_alarm_seconds": 30,
+    "admit_outer_seconds": 40,
+    "all_upload_paths_bytes": 50331648,
+    "collector_alarm_seconds": 45,
+    "collector_outer_seconds": 60,
+    "complete_ZIP_bytes": 16777216,
+    "complete_raw_with_manifest_bytes": 16777216,
+    "each_CPU_soft_hard_seconds": [
+      30,
+      35
+    ],
+    "file_bytes": 16777216,
+    "full_probe_stdout_stderr_each_bytes": 2097152,
+    "minimum_start_free_bytes": 1073741824,
+    "observe_alarm_seconds": 45,
+    "observe_outer_seconds": 60,
+    "outer_kill_after_seconds": 3,
+    "workflow_minutes": 10
+  },
+  "next_preparation_requires_new_root_review": true,
+  "no_adaptive_budget_or_input_changes": true,
+  "observation_fields": [
+    "new Python full version/resolved binary bytes/SHA",
+    "actual runner and image environment",
+    "sysconfig roots",
+    "frozen control source identities",
+    "precise guard error/path/lstat/used_remaining/complete_pinned_prefix",
+    "original stdout/stderr/exit",
+    "full closed bytes/CRC/SHA"
+  ],
+  "old_environment_equivalence_claim": false,
+  "old_original_R1_trigger_known": false,
+  "old_saved_image": {
+    "OS": "Ubuntu 24.04.5",
+    "image": "ubuntu-24.04",
+    "python_binary_SHA_available": false,
+    "runner_agent": "2.338.2",
+    "version": "20261129.29.1"
+  },
+  "operations": {
+    "B3": 0,
+    "Rust": 0,
+    "V8_Cargo_preparation": 0,
+    "admit_Git_commands": 4,
+    "collector_calls_max": 1,
+    "installers": 0,
+    "native": 0,
+    "numerical_candidate_imports": 0,
+    "official_compiler": 0,
+    "owner": 0,
+    "stdlib_inventory_calls_max": 1
+  },
+  "preserve_private": true,
+  "python_resolved_selection": "/usr/bin/python3.12",
+  "required_GitHub_step_names": [
+    "Record original environment-only attempt",
+    "Checkout exact diagnostic capsule",
+    "Admit exact new source and original attempt",
+    "Observe original stdlib guards once",
+    "Preserve complete or rejected original observation",
+    "Record status before upload",
+    "Upload original observation without overwrite",
+    "Preserve actual guard outcome"
+  ],
+  "runner_label": "ubuntu-24.04",
+  "same_reviewed_diagnostic": {
+    "actual_Hosted_environment_observations": 0,
+    "actual_exit_code": 0,
+    "mechanical_cases": 36,
+    "mechanical_checks_total": 678,
+    "raw": {
+      "bytes": 120963,
+      "sha256": "c76db664e5b4f074da53c28356fdc8dfa43a3104f24979e2d1d558f8337b7522"
+    }
+  },
+  "schema": "hepta.act.stdlib-environment-probe.protocol.r0",
+  "scope": "One current Hosted Linux stdlib guard observation; no reexecution of old ACT task.",
+  "status": "bound-pending-root-publication",
+  "stdlib_guard": {
+    "aggregate_bytes": 201326592,
+    "complete_EOF_and_identity": true,
+    "files_max": 4096,
+    "follow_or_skip_unknown": false,
+    "nofollow": true,
+    "ordinary": true,
+    "original_exclusions": [
+      "site-packages",
+      "dist-packages",
+      "__pycache__",
+      ".pyc",
+      ".pyo"
+    ]
+  },
+  "success_interpretation": "Only current inventory guard accepted. Failure remains failed even when original custody complete.",
+  "unbounded_descendant_isolation_claim": false
+}

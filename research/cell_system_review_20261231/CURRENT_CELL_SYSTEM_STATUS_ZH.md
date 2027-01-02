@@ -1,6 +1,6 @@
 # Hepta Cell 系统：当前实现、研究判断与下一闭合点
 
-**会话日期：2026-12-31，America/New_York。** 原执行 UTC 时间完整保留，部分为 2027-01-02。Gaussian 43 件、failure49 的 17 件及 combined19 实际格式末态均已晋升生产，19 件提交为 `dcf5832b31b24b0d8463a5d5b29901f5515d0f44`。prior reference R2 与独立 reader R1 已通过；78 次 native 首次 run `53306869636` 已失败：汇编与 verifier 返回后，scalar-entrypoint 空集合断言拒绝；原计数为机器码编译、链接、native 调用均0。830成员原ZIP已回收并全量CRC/SHA核对。48 源／52 项首次 run `53306869735` 在原scoped_fix退出101：仅测试用重导出被移除，随后lib test E0432；52项测试0。其完整原件和实际partial fix末态已核，新R1仅修复带cfg(test)的重导出并进入独立资格。artifact-selection五源／20项R1（run53310246382）已通过原13命令、20项测试及根独立完整原件验收，实际格式后五源随R69晋升。ACT preparation R1（run53310246420）在完整环境冻结的ordinary/192MiB合取守卫失败，B3/Rust0；collector完整封存但正确拒绝整体资格，原件已保管。native78 R4按固定官方导出与受保护编译API修复，Core/78循环不变，以独立新身份首次执行。selection capture 的九场景机械回归通过，ACT 链接的40场景机械R2通过。近期 HCSN 恒定策略五场景原费用优化、PRED 原 crate／执行器修复及其193模块HIA feature后继分别有新的已发布结果，保留它们的限定范围。历史小节保留当时事实，当前状态以本段与第4节为准。
+**会话日期：2026-12-31，America/New_York。** 固定Gaussian成功/失败owner接线、combined19与Selection20实际五源已晋升。最新migration48 R1原run53312152658的13命令、52精确测试、完整24,080,192B测试ELF和48件末态已独立验收；根核当前依赖子树不变，R70晋升37实际增量，11context保留。它是featureless结构及Unissued File/witness资格，真实prior worker采用另验。native78 R4首次run53314664500的全部GitHub步骤已报告成功，完整原件与78调用独立验收正在进行；R3原导出断言失败保留。ACT preparation R1原环境freeze失败已完整保管；新诊断36例/678检查通过，R70发布一次environment-only定位，原192MiB/4096守卫不变，0B3/编译/模型。PRED→CTRL新增精确有理控制头资格：1080向量、2520坐标、12拒绝，明确V_p与scaled-Z整体组合后限幅。真实Ledger/Artifact/CURRENT生命周期候选14源/19含上下文已冻结，Rust资格正在建立。最新Colab共享静态漂移918项及独立1771项结果、同源QVI成本推导和NDU有号小步的PCM16交付限制已纳入审阅。历史小节保留当时事实；本段、第4节与R70审阅为最新状态。
 
 ## 1. 三个核心判断
 
@@ -291,9 +291,9 @@ PRED的原default-feature crate和实际资格执行器已给出前像一通过�
 | F2 真实科学消费者 | 研究消费者真实闭环通过：revision 0→1 采用→2 回滚，12 个冷启动概率实际改变、回滚后完整输出恢复；两次 exact retry 和回滚后迟到 retry 均保持原回执语义，原件及终态已核 | 这一固定研究消费者链已闭合；原生 CellJournal／HIA owner 的真实采用、不同未来任务与全成本独立净收益仍各自待闭合 |
 | 非 Sparse 学习接面 | 一维 hazard prior 已有 402 native、D5 选择器已有 138 native；完整帧 prior 参考 R0 的 7 案／32 拒绝／148 路径／6 反演检查已实际通过；全历史舍入界R1及1443个合法(cursor,E)常数控制已通过 | typed与source fence在19源组合中的首次Rust资格已通过；继续78-call数值资格、真实参数改动native接面、单目标genesis／route交接及新任务净收益 |
 | Gaussian 当前状态与前驱导出 | 原R0导入失败保留；R1原run53288079198／attempt1已成功，13命令／4选择测试／59,671独立保存件检查完成，实际格式后6源与4父像已核 | 六源及19源组合的固定结构资格均已接受；实际19源末态随本版纳入生产。公开DTO不授予采用权限 |
-| Gaussian prior参考与单目标迁移 | 原 reference R2 与 reader R1 通过；native78首次在scalar-entrypoint合同检查失败，机器码编译/链接/native均0；migration48原R0因测试重导出编译失败，新R1保留原末态只加两行cfg(test)重导出 | R4已核十scalar/十一ELF及受保护官方compile接口，Core/78循环保持；继续原native全缓冲与服务终态、48源R1实际格式末态／ELF／52项；可信selection/clock、冷恢复与原owner交接分别闭合 |
-| 完整产物与选择绑定 | 原R0失败保留；R1原run53310246382的13命令和20项测试通过；131成员、58,634源码清单、完整7,922,800B测试ELF、实际五源末态、outer关闭及上传均独立验收；五源随R69晋升 | 固定结构资格与产物join已闭合；后继真实公共入口的CURRENT/owner生命周期、不同未来任务消费及全成本净收益仍待完成 |
-| ACT正式准备 | 原R0合法链接失败保留；R1原run53310246420前14阶段完成，环境freeze在ordinary/192MiB合取门失败，B3/Rust/应用0；150原payload及77发布输入完整封存，collector无custody错误但资格拒绝 | 独立最小诊断修订保持原守卫与额度；取得真实触发路径/类型/额度后修复，再完成双B3及实际fmt/fix/锁末态，随后正式8676应用调用 |
+| Gaussian prior参考与单目标迁移 | reference R2与reader通过；native78 R3在导出断言失败，R4固定官方受保护API首次运行已报告成功、完整原件验收待完成；migration48 R1原13命令/52精确例及完整125成员原件通过，实际37增量随R70晋升 | 固定谱系结构门闭合；78-call完整缓冲与真实终态、194正式产品、可信selection/clock、数值迁移与原owner采用分别闭合 |
+| 完整产物与选择绑定 | Selection20五源已随R69晋升；后继14候选/19含实际上下文完整冻结，真实FileLedger/holdout/Artifact/CURRENT的10例加7原结构例已编写 | 在R70新Neuron依赖上首次执行17+20精确回归；不同未来任务消费和全成本净收益另验 |
+| ACT正式准备 | 原R1 ordinary/192MiB守卫失败，原件完整；诊断36例/678检查实际通过；R70发布一次同runner家族/明确Python的新环境定位，0重试旧run | 取得真实触发路径/类型/已用与剩余额度，再按消费范围修订正式准备；双B3/fmt/fix/锁及正式8676调用继续闭合 |
 | Linux真实时钟域 | 四源/两父像、七测试已编写；独立源码审阅与文本合成检查通过，Rust0 | host feature构建、七测试、Bazel锁门；新起点同owner/witness绑定；跨boot显式epoch-cut |
 | 长期预测与模型迁移 | T64→T128 精确重投影参考通过，容量随历史增长 | 预算明确的 bounded migration、F64 数值资格、HIA 实现及原 owner 冷恢复 |
 | 端到端自主改进 | 局部算子、存储、原生和集成各有进展 | 不同任务实际消费新字节；扣除全部成本后的独立净收益；多代改进器效率证据 |
@@ -309,6 +309,8 @@ ACT R2 已保管原 artifact 26,980,930 B、123 成员以及内部原 ZIP 22,477
 实施重点为：快 eligibility 与慢参数的双时标；输入与反馈特异的三因子门控；有预算的结构重组；稳定记忆与可塑性分工；异步局部信号与全局 NDU 之间的信用分配。iTDS 的监督和缓慢跟踪反馈条件要在消融中保留，不能改述成任意无梯度权重编辑。
 
 仓内已有可用于设计的反例与推导：错误门控可把 Brier 平均梯度从 +3/10 翻为 −3/10；正概率加权恢复均值但增大方差。Gaussian 完整 joint 的两种状态可以保留相同边缘量，却给出不同下一预测；只存少量矩会丢失决策所需信息。posterior 重新作为 prior 再沿用同历史会重复计证据。上述结果决定实际接口和消融，而非只给 Cell 增添仿生名称。
+
+新增[后验控制通道合同](posterior_control_channel_r0/PRED_CTRL_POSTERIOR_CHANNEL_REVIEW_R0_ZH.md)落实共享隐藏漂移的结构限制：PRED保留共同后验，CTRL Value提供同一受约束价值场的scaled-Z与V_p，ACT执行两项整体限幅并继续受原owner约束。1080个有理向量合同检查已通过，未训练出该价值场。最新共享漂移Colab组件保留37拒绝及2个numeric_domain_unresolved；QVI49状态成本backward仍为静态推导，不能当全网络feedback最优值；原NDU支持宽界的四个极小有号理想步在明确PCM16交付中均归零；新的紧Q采用旧精确Q后放大了四个预声明步长，仍未证明PCM16非零或编码后收益。以上均保留原任务及成本范围。
 
 ## 6. 架构与 HIA 下一顺序
 
@@ -356,3 +358,9 @@ PRED 的独立[HIA193后继报告](https://github.com/TrillionniumFoundation/hep
 [ACT preparation R1原实际失败](fee_act_production_preparation_r1_actual_failure/ACTUAL_FAILURE_R1_ZH.md)保留普通文件/剩余192MiB合取门的不可判别事实，触发path/stat/额度未被旧程序保存。collector完成150原payload封存，failure与custody_error均null，退出1为正确资格拒绝。后继先补拒绝前诊断，不放宽守卫、不倒填原失败。
 
 并发主线三份[FUTURE原输入](../ndu_portfolio_continuation_20261229/content_conditional_control_20270101/video_future_recovery_20270102/ACTUAL_READOUT_ZH.md)现已恢复，合计417,792B且三原SHA全同，输入缺失已闭合，模型/新质量评分0。[Colab image import v2](../ndu_portfolio_continuation_20261229/image_law_reconstruction_20270102/import_probe_v2/README_ZH.md)也已完成并release，四原输入、22张量身份通过；只证明当前环境与数据通路，跨Torch/BLAS前向等价与后继image科学仍待独立结果。根本轮阅读全文，未重新执行其原科学。
+
+## R70：谱系结构与后验控制通道
+
+[本版完整审阅](gaussian_migration48_qualified_r70/ROOT_MIGRATION_AND_CONTROL_REVIEW_R70_ZH.md)记录原52项资格、实际37源晋升、依赖树比较、ACT独立环境定位及生命周期新基线。控制头局部资格与生产结构资格分别登记，端到端自主RSI未据此宣布完成。
+
+发布前主线9e061d8f新增PRED count→Q32最大余数逐项验证，原default与HIA-native各35项通过的报告已读；该生产改动在本次Neuron依赖闭包外并完整保留。新的NDU紧Q四条有限步约1e-9质量下界、38项原件回读亦保持独立范围，未计为模型/交付/净收益闭合。

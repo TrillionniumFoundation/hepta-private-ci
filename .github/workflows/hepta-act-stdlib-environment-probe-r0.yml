@@ -1,0 +1,149 @@
+name: ACT stdlib environment-only probe R0
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/hepta-act-stdlib-environment-probe-r0.yml'
+      - 'research/cell_system_review_20261231/act_stdlib_environment_probe_r0/**'
+permissions:
+  contents: read
+concurrency:
+  group: hepta-act-stdlib-environment-only-r0
+  cancel-in-progress: false
+jobs:
+  observation:
+    if: true && github.run_attempt == 1 && contains(github.event.head_commit.message, '[ACT-STDLIB-PROBE-R0-ONCE]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      CAPSULE_REL: research/cell_system_review_20261231/act_stdlib_environment_probe_r0
+      CAPSULE_SHA256: 0bece1d40c538c4953a2fbeb7ac10c33b44bca98ba20f38a3ca2a23999e07f2c
+      OBSERVATION_PREFIX: hepta-act-stdlib-environment-probe-r0
+      PYTHONDONTWRITEBYTECODE: '1'
+      GIT_OPTIONAL_LOCKS: '0'
+    steps:
+      - name: Record original environment-only attempt
+        id: original
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I -S -B - <<'PY'
+          import json,os
+          from pathlib import Path
+          p=Path(os.environ["RUNNER_TEMP"])/(os.environ["OBSERVATION_PREFIX"]+"-"+os.environ["GITHUB_RUN_ID"]+"-1-bootstrap")
+          p.mkdir(mode=0o700)
+          with (p/"START.json").open("x") as f:
+              json.dump({k:os.environ[k] for k in ("GITHUB_SHA","GITHUB_RUN_ID","GITHUB_RUN_ATTEMPT","GITHUB_REPOSITORY")},f,sort_keys=True)
+              f.write("\n");f.flush();os.fsync(f.fileno())
+          PY
+      - name: Checkout exact diagnostic capsule
+        id: checkout
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.sha }}
+          path: control
+          fetch-depth: 2
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/cell_system_review_20261231/act_stdlib_environment_probe_r0/
+            /.github/workflows/hepta-act-stdlib-environment-probe-r0.yml
+      - name: Admit exact new source and original attempt
+        id: admit
+        shell: bash
+        run: |
+          set -euo pipefail
+          /usr/bin/timeout --signal=TERM --kill-after=3s 40s /usr/bin/python3.12 -I -S -B \
+            "control/$CAPSULE_REL/controls/environment_probe.py" admit \
+            "control/$CAPSULE_REL" "$CAPSULE_SHA256"
+      - name: Observe original stdlib guards once
+        id: observe
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -uo pipefail
+          root="$RUNNER_TEMP/$OBSERVATION_PREFIX-$GITHUB_RUN_ID-1"
+          /usr/bin/timeout --signal=TERM --kill-after=3s 60s /usr/bin/python3.12 -I -S -B \
+            "control/$CAPSULE_REL/controls/environment_probe.py" observe \
+            "control/$CAPSULE_REL" "$CAPSULE_SHA256" > "$root/probe.stdout" 2> "$root/probe.stderr"
+          rc=$?
+          printf '%s\n' "$rc" > "$root/PROBE_EXIT_CODE.txt"
+          exit "$rc"
+      - name: Preserve complete or rejected original observation
+        id: collect
+        if: always() && steps.admit.outcome == 'success'
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -euo pipefail
+          /usr/bin/timeout --signal=TERM --kill-after=3s 60s /usr/bin/python3.12 -I -S -B \
+            "control/$CAPSULE_REL/controls/environment_probe.py" collect \
+            "control/$CAPSULE_REL" "$CAPSULE_SHA256"
+      - name: Record status before upload
+        id: status
+        if: always()
+        shell: bash
+        env:
+          ORIGINAL_OUTCOME: ${{ steps.original.outcome }}
+          CHECKOUT_OUTCOME: ${{ steps.checkout.outcome }}
+          ADMIT_OUTCOME: ${{ steps.admit.outcome }}
+          OBSERVE_OUTCOME: ${{ steps.observe.outcome }}
+          COLLECT_OUTCOME: ${{ steps.collect.outcome }}
+        run: |
+          set -euo pipefail
+          python3 -I -S -B - <<'PY'
+          import json,os,stat
+          from pathlib import Path
+          parent=Path(os.environ["RUNNER_TEMP"])
+          prefix=os.environ["OBSERVATION_PREFIX"]+"-"+os.environ["GITHUB_RUN_ID"]+"-1"
+          total=0
+          for base in (parent/prefix,parent/(prefix+"-bootstrap")):
+              if not base.exists():continue
+              for here,ds,fs in os.walk(base,followlinks=False):
+                  for name in ds:
+                      if not stat.S_ISDIR((Path(here)/name).lstat().st_mode):raise ValueError("nonordinary upload directory")
+                  for name in fs:
+                      info=(Path(here)/name).lstat()
+                      if not stat.S_ISREG(info.st_mode):raise ValueError("nonordinary upload file")
+                      total+=info.st_size
+          if total+65536>48*(1<<20):raise ValueError("bounded original upload namespace")
+          p=parent/(prefix+"-bootstrap")
+          p.mkdir(mode=0o700,exist_ok=True)
+          with (p/"STATUS_BEFORE_UPLOAD.json").open("x") as f:
+              json.dump({k:os.environ[k] for k in ("ORIGINAL_OUTCOME","CHECKOUT_OUTCOME","ADMIT_OUTCOME","OBSERVE_OUTCOME","COLLECT_OUTCOME")},f,sort_keys=True)
+              f.write("\n");f.flush();os.fsync(f.fileno())
+          PY
+      - name: Upload original observation without overwrite
+        id: upload
+        if: always() && steps.status.outcome == 'success'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: act-stdlib-environment-probe-r0-${{ github.sha }}-${{ github.run_id }}-1
+          path: |
+            ${{ runner.temp }}/hepta-act-stdlib-environment-probe-r0-${{ github.run_id }}-1-bootstrap/
+            ${{ runner.temp }}/hepta-act-stdlib-environment-probe-r0-${{ github.run_id }}-1/
+          if-no-files-found: error
+          retention-days: 14
+          overwrite: false
+          compression-level: 0
+          include-hidden-files: true
+      - name: Preserve actual guard outcome
+        if: always()
+        shell: bash
+        env:
+          ORIGINAL_OUTCOME: ${{ steps.original.outcome }}
+          CHECKOUT_OUTCOME: ${{ steps.checkout.outcome }}
+          ADMIT_OUTCOME: ${{ steps.admit.outcome }}
+          OBSERVE_OUTCOME: ${{ steps.observe.outcome }}
+          COLLECT_OUTCOME: ${{ steps.collect.outcome }}
+          STATUS_OUTCOME: ${{ steps.status.outcome }}
+          UPLOAD_OUTCOME: ${{ steps.upload.outcome }}
+        run: |
+          set -euo pipefail
+          test "$ORIGINAL_OUTCOME" = success
+          test "$CHECKOUT_OUTCOME" = success
+          test "$ADMIT_OUTCOME" = success
+          test "$OBSERVE_OUTCOME" = success
+          test "$COLLECT_OUTCOME" = success
+          test "$STATUS_OUTCOME" = success
+          test "$UPLOAD_OUTCOME" = success

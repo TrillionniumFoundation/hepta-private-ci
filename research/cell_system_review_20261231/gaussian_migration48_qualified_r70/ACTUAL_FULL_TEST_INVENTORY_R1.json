@@ -1,0 +1,2453 @@
+{
+  "complete_count": 611,
+  "filtered": [
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell::tests::a_request_valid_receipt_must_still_match_the_entire_frozen_runtime_tuple"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell::tests::actual_over_budget_inference_is_recorded_and_abstains"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell::tests::batch_dispatch_rechecks_queue_age_and_rejects_clock_rollback_after_admission"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell::tests::batch_error_retains_each_admission_and_does_not_repeat_dispatch"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell::tests::batch_routing_digest_cannot_relabel_a_receipt_for_another_cell"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell::tests::batch_scope::one_prepared_transition_per_scope_preserves_independent_batch_and_next_state"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell::tests::competing_prepared_writers_and_frontier_reset_are_fenced"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell::tests::complete_mask_is_checked_and_masked_maximum_cannot_win"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell::tests::complete_native_path_commits_policy_and_state_only_at_owner_boundary"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell::tests::deadlines_and_changed_bundle_reject_before_backend_dispatch"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell::tests::entry_replays_before_encoding_and_new_snapshot_cannot_reidentify_an_operation"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell::tests::incomplete_microbatch_cannot_publish_any_state"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell::tests::inference_control_rejects_receipts_from_a_different_source_or_request"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell::tests::shared_inference_ids_are_partitioned_but_do_not_change_with_owner_revision"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell::tests::shared_microbatch_matches_reordered_outputs_to_isolated_requests"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell::tests::state_and_exact_operation_identity_are_partitioned_by_run"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell::tests::uncertain_commit_reconciles_exact_persisted_decision_without_new_inference"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell::tests::updates_are_next_generation_bounded_candidates_and_do_not_mutate_live_state"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_composite::tests::any_missing_stale_or_bad_width_block_refuses_the_complete_decision"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_composite::tests::artifact_pin_version_shape_and_integer_encoding_are_enforced"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_composite::tests::global_order_controls_negative_ties_and_is_part_of_identity"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_composite::tests::integer_oracle_matches_complete_27_action_vector_and_artifact_roundtrip"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_composite::tests::later_block_overflow_or_uncertainty_never_yields_a_partial_winner"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_composite::tests::semantic_mismatch_and_duplicate_global_actions_are_rejected"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_evidence::tests::binds_head_and_runtime_receipts_into_replayable_evidence"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_evidence::tests::evidence_fences_authority_calibration_and_receipt_integrity"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_evidence::tests::evidence_fences_cell_and_head_binding"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_head::tests::binding_generation_cell_and_width_fences_fail_closed"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_head::tests::each_cell_gets_private_head_outputs_from_one_shared_feature_artifact"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_head::tests::head_definition_is_digest_and_shape_bound"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_head_artifact::tests::artifact_rejects_tampering_shape_profile_identity_and_noncanonical_bytes"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_head_artifact::tests::dense_artifact_cold_load_evaluates_fresh_shared_encoder_inputs"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_inference::tests::any_backend_error_retains_admission_and_duplicate_prepared_work_cannot_execute"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_inference::tests::crossing_deadline_after_decision_also_forces_abstention_at_commit"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_inference::tests::late_recovery_preserves_usage_and_settles_pending_as_abstention"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_inference::tests::missing_and_unsuccessful_readbacks_never_release_the_pending_request"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_inference::tests::native_stage_clocks_cannot_move_before_admission_or_decision"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_inference::tests::output_lost_before_commit_is_recovered_by_reading_the_original_request_only"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_inference::tests::receipt_capacity_is_checked_before_spending_compute"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_inference::tests::timed_inference_borrows_original_features_and_preserves_queue_accounting"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_inference::tests::timed_view_failure_preserves_measured_admission_for_read_only_recovery"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_inference::tests::timed_view_rejects_expired_queue_and_backward_clocks_before_contact"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::acknowledged_rollback_is_rejected_before_any_tail_repair"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::admission_reserves_room_for_its_eventual_atomic_state_commit"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::batch_admission_sync_crossing_deadline_never_dispatches_and_reopens_pending"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::batch_cost_recovery::batch_queue_cost_and_policy_survive_native_errors_and_lost_measurement_ack"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::batch_dispatch_filters_expired_members_and_counts_durable_admission_queue_time"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::export::current_export_keeps_shared_frame_and_partition_identities_across_cold_recovery"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::export::current_witness_is_observed_and_failures_never_repair_or_mutate_the_owner"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::export::historical_receipts_cannot_replace_current_state_before_or_after_a_frontier_reset"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::export::scope_and_operation_keys_cannot_substitute_evidence_or_mutate_retained_values"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::export::uncertain_commit_requires_explicit_recovery_before_exporting_the_original_receipt"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::gaussian::cold_pending_intent_never_authorizes_a_second_dispatch_or_reset"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::gaussian::complete_original_model_and_frame_survive_witnessed_reopen"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::gaussian::different_complete_model_with_same_opaque_tag_cannot_reopen_original_state"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::gaussian::durable_admission_crossing_deadline_returns_no_dispatch_handle"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::gaussian::failure::failed_observe_keeps_full_checkpoint_and_reopens_without_dispatch"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::gaussian::failure::failed_terminal_lost_witness_ack_recovers_exact_cost_without_worker"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::gaussian::failure::failed_terminal_uses_the_original_two_record_capacity_and_blocks_new_admission"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::gaussian::failure::malformed_failure_preserves_original_pending_reserve_and_journal_bytes"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::gaussian::full_native_return_reservation_uses_the_original_shared_record_limit"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::gaussian::gaussian_legacy_model_path_rejects_before_encoding_or_admission"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::gaussian::late_complete_output_keeps_original_checkpoint_and_unknown_cost_fields"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::gaussian::linked_observe_fixture_commits_full_state_and_reopen_derives_the_next_request"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::gaussian::lost_witness_ack_recovers_the_original_full_return_without_dispatch"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::gaussian::mismatched_invocation_or_worker_preserves_complete_owner_and_journal"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::gaussian::ordinary_sparse_partition_rejects_native_domain_before_any_append"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::history::capacity::real_wide_history_exceeds_material_budget_without_poisoning_the_owner"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::history::changed_independent_witness_rejects_history_without_advancing_or_repairing_it"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::history::corrupt_or_incomplete_suffix_is_never_repaired_and_fences_later_append"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::history::eligibility::mixed_sparse_eligibility_unwraps_only_the_original_sparse_state"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::history::eligibility::numerical_checkpoint_digest_cannot_replace_the_original_cell_frame_anchor"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::history::eligibility::plasticity::action_binding_keeps_original_eligibility_after_later_actions_and_cold_reopen"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::history::eligibility::plasticity::old_action_cannot_supply_current_plasticity_after_owner_reset"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::history::eligibility::plasticity::temporal_trace_cannot_enter_the_plasticity_action_source"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::history::eligibility::role_bound_sparse_eligibility_keeps_the_original_definition"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::history::eligibility::sparse_eligibility_keeps_the_action_state_after_new_work_and_cold_reopen"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::history::eligibility::temporal_role_and_mixed_traces_are_never_relabelled_as_sparse_eligibility"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::history::eligibility::witness_drift_refuses_eligibility_without_repair_or_freshness_substitution"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::history::historical_batch_preserves_exact_states_across_partitions_reset_pending_and_reopen"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::history::invalid_history_queries_do_not_poison_or_replace_exact_commit_identity"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::history::unavailable_final_witness_fences_without_a_recovery_cas"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::incomplete_unacknowledged_tail_is_trimmed_after_witness_validation"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::inference_clock::single_admission_sync_rechecks_deadline_clock_and_queue_before_contact"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::inference_clock::single_queue_cost_and_policy_survive_errors_and_lost_measurement_ack"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::inference_clock::single_uncertain_admission_never_contacts_native_or_invents_queue_cost"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::journal_lock_excludes_a_second_owner_before_it_reads_or_repairs"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::kernel_compat::default_sparse_owner_preserves_frozen_journal_bytes"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::kernel_compat::original_sparse_journal_recovers_without_model_dispatch"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::lost_witness_ack_fences_new_work_until_original_log_is_read_back"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::mismatched_admission_cannot_write_unreplayable_history"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::pending_dispatch_survives_reopen_and_recovery_only_reads_original_model_result"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::persisted_frontier_fence_resets_state_and_rejects_prepared_writer"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::phase_belief::mixed::phase_and_sparse_mixed_cold_reopen_preserves_full_typed_state_and_no_redispatch"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::phase_belief::mixed::phase_mixed_table_rejects_state_kind_and_rate_substitution_without_journal_write"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::phase_belief::mixed::recovery_tests::pending_phase_readback_restores_original_age_and_full_state_without_fresh_deadline"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::phase_belief::phase_belief_role_journal_reopens_full_state_and_replays_without_contact"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::phase_belief::phase_belief_wrong_weights_cannot_relabel_or_mutate_original_journal"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::phase_belief::warm_clone::forecast::phase_forecast_differentiates_targets_and_recovers_exact_state"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::phase_belief::warm_clone::forecast::phase_forecast_rechecks_absolute_horizon_before_creating_children"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::phase_belief::warm_clone::forecast::phase_forecast_rejects_mismatches_without_mutating_history"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::phase_belief::warm_clone::forecast::phase_forecast_same_horizon_changes_identity_not_computation"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::phase_belief::warm_clone::phase_clone_preserves_full_state_and_replays_independent_children"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::phase_belief::warm_clone::phase_clone_rejects_incompatible_children_and_retained_source_without_mutation"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::phase_belief::warm_clone::phase_clone_requires_current_committed_source_and_refuses_pending_parent"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::phase_belief::warm_clone::process::phase_clone_full_state_recovers_in_a_fresh_os_process"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::phase_belief::warm_clone::process_tests::phase_parent_and_shadow_children_recover_in_fresh_os_processes"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::phase_pair::exact_clone::phase_pair_clone_preserves_joint_program_and_independent_next_ticks"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::phase_pair::exact_clone::recovery::phase_pair_clone_cold_restore_rejects_wrong_bindings_and_witness_without_writes"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::phase_pair::exact_clone::recovery::phase_pair_clone_rejects_trailing_and_mismatched_nested_program_without_writes"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::phase_pair::exact_clone::rejection::phase_pair_clone_rejects_changed_targets_before_any_child_state"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::phase_pair::exact_clone::rejection::phase_pair_clone_requires_current_source_and_matching_live_witness"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::phase_pair::exact_clone::value::phase_pair_clone_value_rebinds_generation_and_tracks_independent_branches"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::phase_pair::mixed::phase_pair_mixed_interleaving_cold_history_and_readback_match_typed_owners"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::phase_pair::mixed::phase_pair_mixed_six_kernel_dispatch_rejects_all_30_cross_kind_checkpoints"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::phase_pair::mixed::recovery::phase_pair_mixed_changed_table_and_invalid_clock_leave_retained_state_unchanged"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::phase_pair::mixed::recovery::phase_pair_mixed_pending_recovery_preserves_original_state_age_and_deadline"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::phase_pair::mixed::recovery::phase_pair_mixed_rejected_checkpoint_substitution_keeps_pending_commit_atomic"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::phase_pair::mixed::recovery::phase_pair_mixed_single_partition_retained_wire_is_typed_compatible_both_directions"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::phase_pair::phase_pair_owner_changed_law_and_clock_reject_without_writes"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::phase_pair::phase_pair_owner_goals_reopen_and_dedup_share_one_atomic_checkpoint"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::program::edited_numeric_artifact_cannot_relabel_existing_journal"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::program::eligibility::original_program_journal_cannot_supply_sparse_eligibility"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::program::exact_program_owner_reopen_matches_continuous_and_deduplicates_operation"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::program::mixed::mixed_pending_program_readback_reopens_original_state_and_preserves_deadline"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::program::mixed::mixed_program_rejects_checkpoint_substitution_and_changed_table_on_reopen"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::program::mixed::program_and_sparse_cold_reopen_match_their_typed_owners_without_redispatch"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::program::pending_program_readback_uses_original_output_without_redispatch"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::queue_cost::legacy_committed_history_replays_but_all_unmeasured_pending_history_holds"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::queue_cost::unmeasured_admission_reserves_measurement_and_commit_and_measurement_is_bound"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::readback::read_only_handles_reopen_acknowledged_state_and_recheck_the_witness"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::readback::readback_neither_acknowledges_a_complete_suffix_nor_repairs_a_torn_one"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::readback::readback_refuses_a_file_without_acknowledged_history"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::representation::committed_representation_recovers_exact_original_channels_without_inference"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::representation::representation_substitution_is_rejected_before_any_commit_bytes"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::roles::all_17_bindings_commit_and_replay_distinct_requests_and_measurements"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::roles::only_the_named_family_role_combinations_and_exact_input_contracts_join"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::roles::pending_recovery_cannot_change_the_communication_family_or_reissue"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::roles::population::deferred_role_dispatch_keeps_queue_cost_and_rejects_another_cohort"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::roles::population::seven_partitions_share_one_witness_without_sharing_eligibility_or_reissuing"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::roles::wrong_scope_objective_or_changed_definition_cannot_start_work"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::shared_file_recovers_independent_checkpoints_and_exact_policy_receipts"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::temporal::mixed::mixed_rejects_wrong_checkpoint_kind_and_cannot_change_table_on_reopen"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::temporal::mixed::mixed_reopen_preserves_both_trace_histories_and_all_five_sparse_outputs"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::temporal::pending_temporal_admission_recovers_original_output_then_abstains_after_deadline"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::temporal::role_bound_trace_retains_the_real_typed_checkpoint_across_reopen"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::temporal::temporal_clock_rollback_or_mismatched_model_binding_rejects_before_encoding_and_dispatch"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::temporal::temporal_reopen_rejects_sparse_kernel_and_changed_time_width_or_head_without_writes"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::temporal::typed_trace_cold_reopen_replays_without_model_and_next_encoder_consumes_state"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::temporal::v2::cold_reopen_keeps_sub_q24_state_and_matches_an_uninterrupted_owner"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::temporal::v2::mixed::every_mixed_checkpoint_kind_mismatch_is_rejected_without_conversion"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::temporal::v2::mixed::history::mixed_history_keeps_sparse_v1_and_v2_kinds_after_later_commits_and_reopen"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::temporal::v2::mixed::history::v2_history_retains_fractional_state_across_updates_reset_pending_and_reopen"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::temporal::v2::mixed::sparse_v1_and_v2_reopen_in_one_journal_without_changing_checkpoint_kinds"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::temporal::v2::mixed::update::inference_only_mixed_refuses_updates_before_dispatch_and_after_reopen"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::temporal::v2::mixed::update::inference_only_v2_refuses_updates_before_dispatch_and_after_reopen"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::temporal::v2::mixed::update::mixed_update_proposals_preserve_every_partition_and_reopen_without_adoption"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::temporal::v2::mixed::update::role_bound_v2_update_proposals_preserve_seal_generation_and_durable_state"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::temporal::v2::mixed::update::temporal_v2_update_proposals_preserve_fractional_durable_state"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::temporal::v2::role_bound_v2_checkpoint_retains_its_fractional_state_on_reopen"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::temporal::v2::split::actual_source_clock_must_leave_room_for_a_tick_and_its_deadline"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::temporal::v2::split::cold_open_rejects_changed_source_legacy_mode_and_oversized_frame"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::temporal::v2::split::exact_genesis_preserves_reachable_low_bits_and_population_cold_successors"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::temporal::v2::split::faults::complete_unacknowledged_genesis_cold_replays_without_repeating_source_work"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::temporal::v2::split::faults::incomplete_or_corrupted_genesis_and_witness_ahead_never_repair_away_evidence"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::temporal::v2::split::faults::invalid_second_child_is_rejected_before_any_target_or_witness_write"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::temporal::v2::split::faults::legacy_target_is_preserved_and_exact_genesis_retry_keeps_original_receipt"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::temporal::v2::split::faults::migration_is_not_a_decision_but_successor_history_survives_cold_reopen"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::temporal::v2::split::faults::pending_source_cannot_prepare_genesis_or_change_its_durable_history"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::temporal::v2::split::faults::reset_source_uses_dynamic_frontier_and_epoch_with_original_definition_table"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::temporal::v2::split::parent_fence::population::other_partition_pending_capacity_and_later_shared_heads_do_not_change_the_freeze"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::temporal::v2::split::parent_fence::population::population_can_fence_a_genesis_source_and_cold_retry_after_its_sibling_advances"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::temporal::v2::split::parent_fence::process::parent_fence_is_recovered_before_any_new_work_in_a_fresh_os_process"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::temporal::v2::split::process_tests::genesis_and_committed_child_recover_in_a_fresh_os_process"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::temporal::v2::split::retained_checkpoint_bounds_survive_recomputed_checksums"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::temporal::v2::split::typed_readback::split_readback_refuses_unwitnessed_suffix_and_torn_genesis_without_repair"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::temporal::v2::split::typed_readback::split_readback_requires_original_source_targets_identity_and_acknowledged_head"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::temporal::v2::split::typed_readback::split_readback_retains_exact_q61_receipts_and_pending_without_dispatch"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::temporal::v2::split::typed_readback::typed_readback_rejects_split_genesis_without_modifying_retained_state"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::temporal::v2::typed_readback::typed_readback_does_not_acknowledge_or_repair_unwitnessed_tails"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::temporal::v2::typed_readback::typed_readback_keeps_role_binding_and_fractional_state"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::temporal::v2::typed_readback::typed_readback_preserves_the_mixed_checkpoint_variant"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::temporal::v2::typed_readback::typed_readback_retains_v2_fractional_state_and_pending_admission"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::temporal::v2::v1_journal_cannot_reopen_as_v2_even_with_the_same_declared_schema_and_parameters"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::transition::changed_receipt_scope_cannot_change_after_cold_recovery"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::transition::changed_tick_scope_cannot_poison_acknowledged_history"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::transition::incorrect_checkpoint_after_cannot_poison_acknowledged_history"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::transition::incorrect_checkpoint_before_cannot_poison_acknowledged_history"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::transition::incorrect_checkpoint_size_cannot_poison_acknowledged_history"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::transition::out_of_range_confidence_cannot_poison_acknowledged_history"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::transition::out_of_range_ood_cannot_poison_acknowledged_history"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::transition::substituted_checkpoint_cannot_change_after_cold_recovery"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::uncertain_admission_never_dispatches_and_recovery_does_not_assume_no_contact"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_population::tests::duplicate_cells_or_cross_run_agent_principal_table_fail_before_journal_write"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_population::tests::expired_admission_cannot_dispatch_or_invent_missing_queue_measurement"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_population::tests::in_flight_run_uses_old_complete_table_and_new_run_consumes_successor"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_population::tests::reopen_rejects_mixed_or_latest_table_then_resumes_original_without_reexecution"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_population::tests::source_reset_preserves_versions_and_rejects_old_source_before_dispatch"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_population::tests::staged::dropped_staged_token_keeps_missing_cost_pending_and_blocks_reset_or_new_work"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_population::tests::staged::staged_preparation_rejects_changed_cohort_or_frontier_and_expired_dispatch"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_population::tests::staged::staged_real_owner_preserves_exact_sample_and_original_recovery_commit"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_population::tests::uncertain_dispatch_reopens_and_reads_original_receipt_only"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "continuous_time::original_tests::original_interval_decisions_cover_full_u64_timestamps_and_all_substep_modes"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "continuous_time::original_tests::original_mixed_error_precedence_survives_the_feature_boundary"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "continuous_time::original_tests::original_public_batch_and_commit_consumers_keep_the_existing_anchor_and_budget"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "continuous_time::tests::coarse_batch_uses_one_real_anchor_and_commits_only_its_final_state"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "continuous_time::tests::elapsed_time_is_computed_as_integer_before_conversion_to_seconds"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "continuous_time::tests::exhausted_sequence_is_rejected_before_backend_execution"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "continuous_time::tests::identities_and_prediction_horizon_cannot_silently_reuse_old_state"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "continuous_time::tests::invalid_clock_intervals_never_advance_checkpoint"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "continuous_time::tests::invalid_profile_and_empty_backend_state_are_not_admitted"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "continuous_time::tests::population_age_admits_non_grid_intervals_and_preserves_event_budget"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "continuous_time::tests::population_plan_preserves_the_fixed_refractory_grid_and_bounds_work"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "continuous_time::tests::resumed_plan_matches_uninterrupted_plan_and_uses_last_committed_timestamp"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "continuous_time::tests::tampered_plan_checkpoint_and_unsupported_schema_are_rejected"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "deletion::tests::deletion_rebuild_is_fresh_generation_and_never_reuses_state"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "deletion::tests::deletion_rebuild_rejects_skipped_generation_and_missing_deletion"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "f32_q24_input::tests::adjacent_words_on_each_side_of_half_ticks_are_not_ties"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "f32_q24_input::tests::exact_targets_signed_zero_and_normal_shift_boundaries"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "f32_q24_input::tests::finite_values_beyond_eight_are_rejected_before_conversion"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "f32_q24_input::tests::infinities_and_nan_payloads_use_the_nonfinite_error"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "f32_q24_input::tests::signed_half_ticks_choose_the_even_integer"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "f32_q24_input::tests::signed_subnormals_and_small_normals_round_to_zero"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "gaussian_pairwise_forecast::tests::complete_model_and_original_frames_round_trip_as_forecast_requests"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "gaussian_pairwise_forecast::tests::full_mass_change_is_bound_even_when_small_frame_metadata_is_equal"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "gaussian_pairwise_forecast::tests::full_model_change_with_same_tag_cannot_reuse_a_forecast_result"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "gaussian_pairwise_forecast::tests::malformed_or_mismatched_input_is_rejected_before_native_dispatch"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "gaussian_pairwise_forecast::tests::output_is_exact_positive_normal_probability_and_keeps_request_identity"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "gaussian_pairwise_forecast::tests::terminal_cursor_and_maximum_metadata_sequence_are_read_without_increment"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "gaussian_pairwise_frame::tests::complete_capture_identity_changes_even_with_equal_small_metadata"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "gaussian_pairwise_frame::tests::complete_transport_round_trips_original_seed_and_step_requests"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "gaussian_pairwise_frame::tests::malformed_full_frame_is_rejected_before_capture"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "gaussian_pairwise_frame::tests::original_full_frames_round_trip_without_projection"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "gaussian_pairwise_frame::tests::seed_request_and_original_seed_keep_exact_model_and_controls"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "gaussian_pairwise_frame::tests::step_request_binds_all_previous_bytes_and_checks_returned_identity"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "gaussian_pairwise_frame::tests::terminal_state_does_not_create_a_next_step_or_forecast"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "gaussian_pairwise_frame::tests::transport_does_not_turn_terminal_history_into_a_new_step"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "gaussian_pairwise_frame::tests::transport_rejects_partial_reserved_or_rebound_controls"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "hcsn_lattice_stopping::tests::actual_authored_head_preserves_every_exact_state_and_transition"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "hcsn_lattice_stopping::tests::complete_head_identity_and_scientific_contract_reject_substitution"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "hcsn_three_step_stopping::tests::actual_three_step_baseline_preserves_clocked_policy_and_exact_values"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "hcsn_three_step_stopping::tests::stopping_comparison_keeps_one_long_run_objective_and_rejects_changed_cost"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "hcsn_three_step_stopping::tests::three_step_parameters_reject_identity_clock_and_value_substitution"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "head_learning_contract::tests::bounded_rows_reject_duplicates_and_out_of_range_values"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "head_learning_contract::tests::duplicate_unknown_partial_and_out_of_range_actions_are_rejected"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "head_learning_contract::tests::legacy_head_digest_and_bytes_are_unchanged_and_binding_is_checked"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "head_learning_contract::tests::semantic_pins_cannot_be_permuted_or_silently_changed"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "head_learning_contract::tests::swapped_actions_fail_exact_merge_but_explicit_permutation_equals_centralized"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "inference_control::tests::corrupted_or_indeterminate_control_receipt_fails_closed"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "inference_control::tests::inference_control_receipt_maps_to_exact_local_runtime_evidence"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "inference_control::tests::opt_in_borrowed_control_receives_original_feature_buffer"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "inference_control::tests::opted_in_borrowed_backend_still_rejects_tampered_receipt"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "journal::anchor_tests::anchored_reopen_preserves_the_exact_receipt_and_all_bytes"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "journal::anchor_tests::earlier_anchor_accepts_later_complete_frames_and_repairs_only_the_tail"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "journal::anchor_tests::empty_replacement_is_not_initialized_when_history_was_acknowledged"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "journal::anchor_tests::every_partial_acknowledged_frame_is_preserved_as_failure_evidence"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "journal::anchor_tests::exact_chain_leaves_incomplete_predecessor_untouched"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "journal::anchor_tests::exact_chain_repairs_only_the_active_tail_after_verification"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "journal::anchor_tests::fully_rehashed_alternate_history_cannot_satisfy_the_trusted_anchor"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "journal::anchor_tests::lost_complete_acknowledged_frame_is_rejected_without_repair"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "journal::anchor_tests::malformed_anchor_rejects_before_file_mutation"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "journal::anchor_tests::matching_anchor_does_not_hide_corruption_in_a_later_full_frame"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "journal::anchor_tests::wrong_anchor_does_not_truncate_an_unacknowledged_tail"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "journal::segment_tests::missing_acknowledged_successor_frame_is_rejected_without_repair"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "journal::segment_tests::plasticity_anchor_queries_preserve_global_sequence_across_rollover"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "journal::segment_tests::successor_reopen_requires_exact_predecessor_seed_and_acknowledged_suffix"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "journal::segment_tests::successor_segment_preserves_state_and_allows_exact_retry"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "journal::tests::changed_retry_and_stale_compare_and_swap_do_not_mutate_file"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "journal::tests::child_process_commit_and_exit"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "journal::tests::committed_checkpoint_and_receipt_survive_reopen"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "journal::tests::complete_corruption_is_rejected_without_truncation"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "journal::tests::complete_unacknowledged_frame_is_reconciled_on_reopen"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "journal::tests::equal_retry_after_later_commit_does_not_append"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "journal::tests::every_partial_frame_boundary_recovers_only_the_predecessor"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "journal::tests::failed_recovery_releases_acquired_lock_before_journal_exists"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "journal::tests::incomplete_header_and_excess_file_size_are_not_repaired"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "journal::tests::independent_writer_is_fenced_and_lock_releases_on_drop"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "journal::tests::invalid_tick_and_record_cap_do_not_append"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "journal::tests::owner_drop_releases_lock_with_a_transient_duplicate_alive"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "journal::tests::process_exit_without_destructors_releases_lock_and_keeps_committed_frame"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "journal::tests::valid_frame_checksum_cannot_hide_invalid_checkpoint_chain"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "journal::tests::write_error_requires_reopen_and_reconciliation"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "journal::tests::wrong_generation_and_scope_do_not_reinitialize_journal"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "memory_model::tests::actual_memory_port_commits_and_recovers_with_durable_independent_witness"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "memory_model::tests::exact_integer_bits_and_negative_half_rounding"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "memory_model::tests::malformed_shapes_trailing_payload_and_out_of_range_features_are_rejected"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "memory_model::tests::manifest_and_tensor_drift_do_not_bind_to_selected_model"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "memory_model::tests::reference_memory_preserves_the_original_cost_and_abstention_envelope"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "memory_model::tests::reference_memory_soft_envelope_commits_at_and_below_the_actual_backend_cost"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "metrics::recovery_tests::exact_execution_and_intent_predecessor_survive_reopen_without_changing_legacy_completion"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "metrics::recovery_tests::uncertain_real_file_write_fences_execution_readback_until_reopen"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "metrics::recovery_tests::unresolved_or_mismatched_terminal_stays_uncompleted_on_cold_replay"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "metrics::tests::dispatch_intent_survives_reopen_and_accepts_one_matching_terminal_receipt"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "metrics::tests::group_commit_and_reopen_preserve_sequence_chain"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "metrics::tests::partial_tail_is_recovered_but_complete_corruption_is_not"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "metrics::tests::positioned_empty_file_initializes_a_recoverable_metrics_ledger"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "metrics::tests::scope_mismatch_and_competing_writer_fail_closed"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "multimodal_f32_input::tests::byte_count_is_exact_before_decoding"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "multimodal_f32_input::tests::dense_768_square_remains_over_existing_projector_cap"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "multimodal_f32_input::tests::empty_unknown_and_duplicate_modalities_fail_before_driver"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "multimodal_f32_input::tests::invalid_cells_make_no_driver_call_and_bad_output_is_not_retried"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "multimodal_f32_input::tests::missing_slots_use_original_zero_projection_and_appended_mask"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "multimodal_f32_input::tests::named_f32le_reorders_e64_to_manifest_and_calls_one_driver"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "multimodal_f32_input::tests::nonfinite_and_raw_out_of_range_report_exact_word_and_coordinate"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "multimodal_f32_input::tests::permutation_preserves_raw_and_q24_provenance"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "multimodal_f32_input::tests::projector_parameters_and_slot_order_are_bound"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "multimodal_f32_input::tests::signed_zero_aliases_q24_but_keeps_original_f32_provenance"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "multimodal_f32_input::tests::source_model_contract_and_generation_are_bound_before_driver"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "multimodal_f32_input::tests::stem_keeps_truncation_toward_zero_after_rne_input_conversion"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "multimodal_f32_input::tests::target_owner_generation_and_digest_are_bound"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "multimodal_f32_input::tests::tensor_semantics_are_checked_even_when_width_matches"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "multimodal_f32_input::tests::wrong_shape_never_flattens_hidden_or_raw_plus_unit_tensors"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "multimodal_shared_encoder::tests::equal_feature_vectors_keep_distinct_source_provenance"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "multimodal_shared_encoder::tests::generation_and_cell_rejections_happen_before_the_driver"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "multimodal_shared_encoder::tests::returned_output_failure_is_propagated_without_retry"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "multimodal_shared_encoder::tests::stem_mask_and_order_reach_one_driver_and_the_existing_cell_head"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "multimodal_stem::affine_tests::a_multiple_of_two_to_the_sixty_four_is_not_zero"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "multimodal_stem::affine_tests::full_public_stem_keeps_missing_mask_and_all_digests"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "multimodal_stem::affine_tests::later_row_failure_returns_no_partial_vector_and_keeps_inputs"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "multimodal_stem::affine_tests::original_maximum_weight_inventory_remains_admitted"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "multimodal_stem::affine_tests::output_limit_is_checked_after_signed_truncation"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "multimodal_stem::affine_tests::products_are_accumulated_before_one_truncation"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "multimodal_stem::affine_tests::wide_accumulator_preserves_cancellation_in_both_orders"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "multimodal_stem::tests::duplicate_and_unknown_modalities_are_rejected"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "multimodal_stem::tests::ordered_projection_appends_missing_mask_and_provenance"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "multimodal_stem::tests::projector_digest_and_manifest_order_are_bound"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "multimodal_stem::tests::provenance_and_shape_fences_fail_closed"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "multimodal_stem::tests::source_digest_is_independent_of_present_input_order"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "phase_belief_cell::tests::phase_belief_horizon_is_readonly_and_phase_age_changes_future"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "phase_belief_cell::tests::phase_belief_matches_independent_expm_and_preserves_integer_time"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "phase_belief_cell::tests::phase_belief_rejects_bad_weights_clocks_and_corrupt_state"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "phase_belief_cell::tests::phase_belief_valid_extreme_emissions_and_identity_fences"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "phase_pair_gate_value::tests::phase_pair_gate_invalid_artifacts_and_probability_domains_are_rejected"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "phase_pair_gate_value::tests::phase_pair_gate_joint_and_time_advice_match_independent_world"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "phase_pair_gate_value::tests::phase_pair_gate_payoff_edit_changes_loaded_value_without_mutating_pair"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "phase_pair_gate_value::tests::phase_pair_gate_rejects_stale_config_clock_and_altered_advice"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "phase_pair_gate_value::tests::phase_pair_gate_tie_and_roundoff_deadband_abstain"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "phase_pair_program::tests::phase_pair_cross_tick_projection_loses_information_but_same_tick_marginals_match"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "phase_pair_program::tests::phase_pair_fast_mixing_preserves_slow_information"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "phase_pair_program::tests::phase_pair_frontier_and_numeric_edits_reject_without_state_relabeling"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "phase_pair_program::tests::phase_pair_full_joint_matches_independent_generator_and_forecast"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "phase_pair_program::tests::phase_pair_goal_is_causal_nondecaying_and_forecast_is_read_only"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "plasticity::original_tests::original_error_precedence_matches_with_multiple_invalid_fields"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "plasticity::original_tests::original_full_statistics_and_digests_match_mixed_signed_histories"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "plasticity::original_tests::original_maximum_history_dimensions_and_group_projection_match"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "plasticity::original_tests::original_ties_even_and_double_projection_match_all_signs"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "plasticity::real_time_credit::original_tests::full_integer_clock_reward_and_response_match_frozen_original"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "plasticity::real_time_credit::original_tests::full_original_bounded_history_and_dimensions_route_through_shared_engine"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "plasticity::real_time_credit::original_tests::mixed_invalid_inputs_keep_frozen_original_error_priority"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "plasticity::real_time_credit::original_tests::original_clock_validation_precedes_backwards_time_and_all_scalar_work"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "plasticity::real_time_credit::original_tests::original_future_filter_does_not_hide_foreign_clock_and_preserves_digest_fields"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "plasticity::real_time_credit::original_tests::real_time_four_arms_order_and_each_projection_match_original"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "plasticity::real_time_credit::original_tests::zero_microseconds_full_u64_clock_and_original_sequence_binding_survive"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "plasticity::real_time_credit::tests::future_payload_is_excluded_but_foreign_boot_cannot_claim_future"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "plasticity::real_time_credit::tests::independent_clocks_and_proportional_time_units"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "plasticity::real_time_credit::tests::integer_exp_matches_independent_decimal90_round_half_even_vectors"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "plasticity::real_time_credit::tests::real_time_credit_reuses_native_routing_and_clip_order"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "plasticity::real_time_credit::tests::terminal_outcomes_and_full_integer_ranges_are_checked"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "plasticity::temporal_credit::original_tests::frozen_future_feedback_precheck_still_precedes_invalid_contract_and_payload"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "plasticity::temporal_credit::original_tests::original_binary_decay_order_matches_full_temporal_u64_lag_range"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "plasticity::temporal_credit::original_tests::original_canonical_action_feedback_and_group_order_is_unchanged"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "plasticity::temporal_credit::original_tests::original_complete_receipts_and_frozen_digests_match_all_four_arms"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "plasticity::temporal_credit::original_tests::original_empty_expired_and_future_feedback_keep_visibility_counts_and_causal_cut"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "plasticity::temporal_credit::original_tests::original_independent_rounding_stages_and_signed_scalar_division_match"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "plasticity::temporal_credit::original_tests::original_invalid_inputs_keep_mixed_error_precedence"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "plasticity::temporal_credit::original_tests::original_maximum_history_dimensions_and_groups_remain_accepted_together"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "plasticity::temporal_credit::tests::drift_in_model_owner_generation_source_or_checkpoint_fails_closed"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "plasticity::temporal_credit::tests::duplicate_actions_targets_and_receipts_are_refused"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "plasticity::temporal_credit::tests::expired_but_available_feedback_counts_as_observed_without_training_credit"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "plasticity::temporal_credit::tests::expired_lag_cannot_train"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "plasticity::temporal_credit::tests::feedback_order_and_group_order_do_not_affect_digest"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "plasticity::temporal_credit::tests::feedback_preceding_action_is_always_rejected"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "plasticity::temporal_credit::tests::frozen_evaluation_labels_are_never_eligible_for_training"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "plasticity::temporal_credit::tests::frozen_native_prefix_matches_visible_reference_and_canonical_order"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "plasticity::temporal_credit::tests::frozen_native_prefix_no_feedback_is_explicitly_unobserved_and_deny_all"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "plasticity::temporal_credit::tests::frozen_native_prefix_preserves_owner_drift_and_eval_split_refusal"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "plasticity::temporal_credit::tests::frozen_native_prefix_rejects_post_cutoff_receipts_before_returning_candidate"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "plasticity::temporal_credit::tests::future_labels_neither_observe_past_actions_nor_change_frozen_training_digest"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "plasticity::temporal_credit::tests::global_trust_region_is_enforced_after_timed_update"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "plasticity::temporal_credit::tests::input_traces_are_not_mutated_by_shadow_qualification"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "plasticity::temporal_credit::tests::invalid_group_projection_and_modulator_are_rejected"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "plasticity::temporal_credit::tests::no_feedback_is_an_explicit_missing_outcome_not_an_implicit_success"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "plasticity::temporal_credit::tests::partly_missing_feedback_is_counted_not_imputed"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "plasticity::temporal_credit::tests::q24_time_aligned_credit_has_exact_lag_three_and_shuffled_control"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "plasticity::temporal_credit::tests::scalar_projection_is_declared_different_from_matched_shuffled_control"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "plasticity::temporal_credit::tests::stale_action_and_unknown_feedback_are_rejected"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "plasticity::temporal_credit::tests::withheld_future_does_not_change_numerical_candidate"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "plasticity::tests::explicit_group_mapping_applies_positive_and_negative_modulation"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "plasticity::tests::global_l1_trust_region_projects_without_changing_inputs"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "plasticity::tests::implicit_broadcast_and_overweight_rows_are_rejected"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "plasticity::tests::zero_modulator_produces_zero_candidate_delta"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "population_v2::tests::a_projection_cannot_be_reinterpreted_as_inhibition_on_resume"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "population_v2::tests::cell_split_supports_distinct_temporal_and_activation_partitions"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "population_v2::tests::distinct_temporal_and_activation_dimensions_use_population_then_global_competition"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "population_v2::tests::edge_order_does_not_change_parameter_identity_or_execution"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "population_v2::tests::every_activation_requires_a_registered_temporal_projection"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "population_v2::tests::population_partition_must_be_complete_and_non_overlapping"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "population_v2::tests::population_profile_is_deterministic_and_supports_recurrent_successors"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "population_v2::tests::projection_and_inhibition_parameters_have_distinct_identities"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "population_v2::tests::unframed_v2_checkpoint_requires_explicit_migration"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "program_cell::clone::tests::program_clone_preserves_executed_state_and_rebinds_next_tick"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "program_cell::clone::tests::program_clone_rejects_changed_model_generation_and_frontier"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "program_cell::clone::tests::program_clone_rejects_unexecuted_overflowed_and_malformed_source"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "program_cell::tests::actual_steps_cover_set_clear_priority_keep_and_no_match"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "program_cell::tests::frontier_and_numeric_drive_rejection_leave_prior_state_unchanged"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "program_cell::tests::malformed_numeric_wire_is_rejected_instead_of_reinterpreted"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "protocol::tests::canonical_runtime_config_roundtrip_rejects_unknown_fields"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "protocol::tests::canonical_signal_roundtrip_rejects_unknown_fields"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "protocol::tests::canonical_tick_input_roundtrip_rejects_unknown_fields"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "protocol::tests::canonical_tick_receipt_projects_only_registered_resource_fields"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "protocol::tests::checkpoint_is_derived_from_committed_state_and_roundtrips"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "protocol::tests::checkpoint_projection_rejects_another_valid_runtime_binding"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "protocol::tests::checkpoint_publication_rejects_forged_owner_summary"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "qualification::tests::config_ablations_remove_only_the_named_mechanism"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "qualification::tests::eligibility_and_modulator_ablations_are_explicit_and_deterministic"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "qualification::tests::resource_summary_is_invariant_under_permutations_of_tied_samples"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "qualification::tests::resource_summary_rejects_mixed_host_profiles"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "qualification::tests::supplied_resource_samples_have_deterministic_percentiles_without_claiming_authority"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "runtime::tests::binding_tests::binding_record_rejects_valid_changes_across_the_full_runtime_tuple"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "runtime::tests::binding_tests::bootstrap_resumes_only_an_identified_matching_binding_prefix"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "runtime::tests::binding_tests::independent_binding_record_reopens_without_changing_bytes_or_native_identity"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "runtime::tests::binding_tests::recovery_never_repairs_missing_unknown_or_corrupt_binding_records"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "runtime::tests::bound_tests::bootstrap_holds_the_empty_journal_lock_before_binding_record_publication"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "runtime::tests::bound_tests::bound_bootstrap_resumes_identified_record_only_while_journal_and_witness_are_empty"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "runtime::tests::bound_tests::bound_first_commit_reconciliation_uses_independent_intent_without_reexecuting_model"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "runtime::tests::bound_tests::bound_rollover_and_cold_chain_recovery_retain_the_same_runtime_identity"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "runtime::tests::bound_tests::cold_bound_recovery_rejects_encoder_changes_even_with_a_valid_replacement_record"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "runtime::tests::bound_tests::legacy_journal_cannot_be_upgraded_by_bootstrap_or_a_fresh_binding_sidecar"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "runtime::tests::bound_tests::missing_binding_on_cold_recovery_never_creates_a_replacement"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "runtime::tests::bound_tests::witnessed_native_identity_rejects_replaced_kernel_generation_and_width_bindings"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "runtime::tests::calibration_original::actual_runtime_preparation_matches_original_receipts_without_publication"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "runtime::tests::calibration_original::original_calibration_keeps_expiry_arithmetic_and_division_panic_precedence"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "runtime::tests::calibration_original::original_calibration_preserves_integer_saturation_casts_and_all_thresholds"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "runtime::tests::calibration_profile_original_tests::actual_bootstrap_and_recovery_refuse_bad_calibration_before_state_access"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "runtime::tests::calibration_profile_original_tests::calibration_profile_keeps_digest_priority_over_numeric_refusal"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "runtime::tests::calibration_profile_original_tests::calibration_profile_keeps_signed_unsigned_and_pair_boundaries"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "runtime::tests::canonical_runtime_commits_model_bound_calibrated_signal_and_recovers"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "runtime::tests::collapse_or_ood_forces_abstention_without_granting_authority"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "runtime::tests::config_original::actual_bootstrap_validates_numeric_contract_before_journal_and_witness_access"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "runtime::tests::config_original::original_config_error_precedence_keeps_digest_binding_native_and_calibration_order"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "runtime::tests::config_original::original_numeric_contract_keeps_dimension_budget_and_full_width_boundaries"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "runtime::tests::deletion_rebuild_starts_fresh_successor_generation_without_old_state"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "runtime::tests::expired_calibration_advances_state_but_forces_fail_closed_abstention"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "runtime::tests::export_tests::a_previous_valid_tick_cannot_publish_the_current_state"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "runtime::tests::export_tests::canonical_export_rejects_a_forged_nonzero_predecessor"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "runtime::tests::export_tests::changed_or_unavailable_witness_blocks_canonical_export"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "runtime::tests::export_tests::legacy_recovery_cannot_publish_relabelled_canonical_state"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "runtime::tests::export_tests::pending_witness_blocks_export_until_original_tick_reconciles"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "runtime::tests::export_tests::saturation_summary_is_retained_across_rollover_and_cold_recovery"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "runtime::tests::full_neuron_journal_never_invokes_model_again"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "runtime::tests::interrupted_first_publication_requires_the_independent_exact_anchor"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "runtime::tests::invalid_successor_sequence_or_clock_never_reaches_model_port"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "runtime::tests::model_identity_drift_rejects_before_checkpoint_mutation"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "runtime::tests::output_plan::all_envelope_equalities_and_one_unit_overages_match_original_soft_abstention"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "runtime::tests::output_plan::calibrated_abstention_and_error_priority_survive_the_new_plan_boundary"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "runtime::tests::output_plan::complete_output_matches_original_for_every_admitted_width_and_unsigned_limits"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "runtime::tests::output_plan::frozen_output_function_retains_its_original_repository_bytes"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "runtime::tests::prepared_tests::bad_model_receipt_or_changed_witness_cannot_publish_preparation"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "runtime::tests::prepared_tests::dropped_preparation_does_not_publish"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "runtime::tests::prepared_tests::explicit_pending_reconciliation_rejects_changed_input_anchor_and_repeat"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "runtime::tests::prepared_tests::foreign_owner_and_competing_preparation_cannot_advance_state"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "runtime::tests::prepared_tests::full_file_witness_rejects_before_model_and_journal_then_reopens_same_history"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "runtime::tests::prepared_tests::invalid_request_or_witness_is_rejected_before_inference"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "runtime::tests::prepared_tests::prepare_has_no_durable_effect_and_commit_matches_actual_model_preview"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "runtime::tests::prepared_tests::witness_after_commit_retains_existing_exact_input_reconciliation"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "runtime::tests::runtime_rollover_and_chain_recovery_preserve_latest_witness"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "runtime::tests::tick_input_original_tests::actual_runtime_tick_refuses_invalid_input_before_model_and_commit"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "runtime::tests::tick_input_original_tests::tick_input_keeps_original_unsigned_signed_and_optional_boundaries"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "runtime::tests::tick_input_original_tests::tick_input_preserves_invalid_input_before_feature_digest_error"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "runtime::tests::witness_failure_after_commit_reconciles_without_reinvoking_model"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "runtime::tests::witness_preflight_drift_never_invokes_model_or_writes_journal"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "runtime::tests::witness_preflight_partial_cold_chain_never_reexecutes_an_acknowledged_tick"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "runtime::tests::witness_preflight_unavailable_never_invokes_model_or_writes_journal"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "runtime::tests::wrong_journal_context_or_body_never_reaches_model_port"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "shared_encoder::tests::duplicate_cells_and_bad_output_are_rejected_before_sharing"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "shared_encoder::tests::first_repeated_input_and_request_error_precedence_are_preserved"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "shared_encoder::tests::generation_and_digest_fences_fail_closed"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "shared_encoder::tests::maximum_cell_batch_is_shared_once_and_overflow_precedes_duplicates"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "shared_encoder::tests::one_forward_is_shared_by_all_cells"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "shared_encoder::tests::stale_driver_request_or_generation_cannot_be_shared"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "shared_encoder::tests::unordered_cells_preserve_order_and_share_one_feature_allocation"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "sparse::body_scope_tests::reopened_checkpoint_retains_body_scope_and_rejects_before_write"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "sparse::body_scope_tests::successor_rejects_body_scope_drift"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "sparse::cell_preflight_tests::cell_preflight_preserves_legal_successor_readback_and_exact_replay"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "sparse::cell_preflight_tests::cell_preflight_rejects_incompatible_or_exhausted_checkpoint_before_encoding"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "sparse::cell_preflight_tests::cell_preflight_rejects_stale_time_and_objective_before_encoding_or_dispatch"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "sparse::cell_split_tests::candidate_generation_must_be_the_exact_successor"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "sparse::cell_split_tests::exact_partition_projects_every_state_vector_and_binds_parent"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "sparse::cell_split_tests::invalid_parent_checkpoint_is_rejected_and_child_digest_is_detectable"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "sparse::cell_split_tests::overlap_and_gap_are_rejected_before_projection"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "sparse::tests::cell_split_projects_all_state_vectors_and_binds_child_context"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "sparse::tests::cell_split_rejects_duplicate_identity_scope_and_corrupt_parent_checkpoint"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "sparse::tests::cell_split_rejects_overlapping_or_incomplete_state_partitions"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "sparse::tests::changed_config_is_rejected"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "sparse::tests::changed_scope_or_objective_is_rejected"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "sparse::tests::clock_regression_is_rejected"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "sparse::tests::damaged_checkpoint_is_rejected"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "sparse::tests::duplicate_edges_and_row_norm_overflow_are_rejected"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "sparse::tests::edge_order_does_not_change_config_or_output"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "sparse::tests::invalid_dimensions_and_extreme_top_k_fail_without_overflow"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "sparse::tests::invalid_inhibition_is_rejected"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "sparse::tests::lateral_inhibition_changes_winner"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "sparse::tests::long_replay_remains_bounded_and_immutable"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "sparse::tests::missing_digest_invalid_width_and_unbounded_input_are_rejected"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "sparse::tests::production_sparse_width_and_top_k_ratio_are_exact_at_split_boundaries"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "sparse::tests::replay_or_skipped_sequence_is_rejected"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "sparse::tests::saturation_and_eligibility_l1_projection_are_counted"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "sparse::tests::signed_multiply_rounds_half_to_even"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "sparse::tests::silent_input_has_zero_activation_with_nonnegative_thresholds"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "sparse::tests::supplied_numeric_values_are_bound_not_just_caller_digest"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "sparse::tests::tick_is_replay_deterministic_and_inputs_are_immutable"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "sparse::tests::ticks_advance_sequence_without_changing_artifact_generation"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "sparse::tests::tie_uses_canonical_unit_and_homeostasis_is_exact"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "sparse_memory_hold::tests::authenticated_malformed_headers_domain_and_payload_fail_without_receiver_mutation"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "sparse_memory_hold::tests::emissions_use_only_previous_local_input_and_invalid_inputs_leave_state_unchanged"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "sparse_memory_hold::tests::every_allowed_onset_survives_one_lost_event_at_the_actual_packet_receiver"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "sparse_memory_hold::tests::late_payload_is_unavailable_at_the_real_three_tick_deadline_even_with_dense_sends"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "sparse_memory_hold::tests::real_wire_encoding_matches_independent_python_struct_and_hmac"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "sparse_memory_hold::tests::replay_old_sequence_and_different_episode_are_rejected_before_mutation"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "task_head_native::tests::bounded_metadata_rejects_oversized_dimensions_before_tensor_allocation"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "task_head_native::tests::erf_branches_match_high_precision_values_and_preserve_odd_symmetry"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "task_head_native::tests::exact_identity_and_revocation_epoch_are_required_at_use"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "task_head_native::tests::invalid_identity_encodings_and_duplicate_keys_are_not_admitted"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "task_head_native::tests::manifest_pin_payload_hash_and_exact_shape_are_independent_fences"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "task_head_native::tests::missing_required_modalities_return_no_prediction_before_arithmetic"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "task_head_native::tests::nonfinite_parameters_inputs_and_finite_overflow_fail_closed"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "task_head_native::tests::nonzero_gate_gelu_residual_and_temperature_match_independent_torch_values"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "task_head_native::tests::unknown_fields_and_contract_relaxations_are_rejected"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "task_head_native::tests::width_3073_uses_the_final_feature_in_the_learned_nonlinear_path"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "temporal_trace::tests::elapsed_time_changes_retention_and_extreme_intervals_stay_bounded"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "temporal_trace::tests::lineage_config_clock_and_corrupt_state_cannot_be_reused"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "temporal_trace::tests::temporal_steps_match_native_hia_at_clock_and_rounding_boundaries"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "temporal_trace_v2::tests::a_forged_low_bit_with_the_same_q24_projection_is_rejected"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "temporal_trace_v2::tests::config_lineage_sequence_and_clock_changes_are_rejected"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "temporal_trace_v2::tests::invalid_config_and_out_of_bound_states_fail_before_arithmetic"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "temporal_trace_v2::tests::maximum_width_uses_full_precision_accounting_and_extreme_clock_stays_bounded"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "temporal_trace_v2::tests::oracle::signed_rounding_and_extreme_clocks_match_direct_bigint_oracle_vectors"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "temporal_trace_v2::tests::remaining_lsb_dead_zone_has_more_than_one_fixed_state"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "temporal_trace_v2::tests::v1_stays_zero_while_v2_accumulates_and_projects_positive_after_8192_steps"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "temporal_trace_v2::tests::versioned_full_i128_checkpoint_matches_independent_canonical_bytes"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "tests::generation_must_advance"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "tests::model_drift_is_rejected"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "tests::step_is_deterministic_and_authority_free"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "tests::width_drift_is_rejected"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "weight_edit::tests::a_tiny_nonzero_edit_cannot_pass_a_zero_radius"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "weight_edit::tests::a_zero_edit_retains_negative_zero_parameter_words"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "weight_edit::tests::an_absolute_native_output_does_not_trigger_an_fma_rounding_edit"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "weight_edit::tests::conflicting_identical_features_are_unreachable"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "weight_edit::tests::empty_evidence_nonfinite_values_and_excessive_edits_are_rejected"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "weight_edit::tests::first_hit_and_ever_hit_require_a_compatible_declared_decoder"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "weight_edit::tests::jointly_edits_belief_and_continuation_preserving_a_second_input"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "weight_edit::tests::large_finite_features_use_a_scaled_norm"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "weight_edit::tests::near_rank_failure_is_not_reported_as_a_mathematical_impossibility"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "weight_edit::tests::rank_one_edit_has_the_analytic_minimum_norm_and_duplicate_rows_are_harmless"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "weight_edit::tests::source_binding_includes_decoder_temperature_and_encoder_state"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "witness::tests::witness_capacity_and_independent_writer_are_bounded"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "witness::tests::witness_history_survives_reopen_and_fences_stale_cas"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "witness::tests::wrong_scope_generation_and_corruption_never_reinitialize_history"
+    }
+  ],
+  "ignored": [
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "multimodal_f32_input::tests::e64::saved_e64_unit_words_pass_existing_stem_and_one_shared_call_per_packet"
+    }
+  ],
+  "selected": [
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::gaussian::lineage::expired_return_changes_revision_without_replacing_lineage_or_cursor"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::gaussian::lineage::migration_shape_has_distinct_origin_and_legacy_decoder_stays_strict"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::gaussian::lineage::original_seed_and_observe_replay_the_complete_private_lineage"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::gaussian::lineage_fence::faults::lineage_bytes_cannot_replace_replayed_e_root_or_origin_even_with_valid_chain"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::gaussian::lineage_fence::faults::lineage_fence_lost_witness_ack_requires_original_recovery_and_no_reappend"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::gaussian::lineage_fence::lineage_fence_exact_cold_retry_keeps_source_and_record_domains"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::gaussian::lineage_fence::lineage_fence_keeps_original_shared_capacity_and_other_scope_progress"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::gaussian::lineage_fence::pending_and_rejected_observation_revision_cannot_reuse_old_claim"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::gaussian::lineage_fence::unissued_migration_genesis_cannot_use_new_source_fence_as_issuer"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::gaussian::migration_genesis::legacy_and_multitarget_readers_do_not_downgrade_single_gaussian_genesis"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::gaussian::migration_genesis::missing_acknowledged_bytes_and_unwitnessed_tail_are_not_repaired_by_readback"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::gaussian::migration_genesis::returned_lineage_cannot_partially_install_a_migration_genesis"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::gaussian::migration_genesis::target_readback_needs_the_actual_fenced_source_and_exact_identity"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::gaussian::migration_genesis::unissued_genesis_never_becomes_writable_even_through_original_bootstrap"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::gaussian::migration_genesis::unissued_seed_and_t1_genesis_recover_complete_checkpoint_and_lineage"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::gaussian::migration_origin::full_private_replay_comparison_includes_fence_when_checkpoint_does_not_change"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::gaussian::migration_origin::migration_origin_has_same_cursor_parent_and_never_a_return_receipt"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::gaussian::migration_origin::origin_scan_checks_complete_suffix_and_restores_cursor_on_corruption"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::gaussian::migration_origin::origin_v2_preserves_v1_observation_predecessor_and_complete_source"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::gaussian::migration_plan::cold_source_replay_rebuilds_payload_and_rejects_every_changed_extent"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::gaussian::migration_plan::pending_original_work_refuses_plan_without_consuming_it"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::gaussian::migration_plan::unchanged_checkpoint_does_not_hide_a_changed_owner_revision"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::gaussian::migration_plan::unissued_plan_needs_original_durable_fence_and_exact_full_retry"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::gaussian::migration_plan::unissued_target_cannot_change_frontier_epoch_candidates_or_runtime"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::gaussian::prior_source::prior_source_captures_original_full_state_without_writes_and_reopens_identically"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::gaussian::prior_source::prior_source_rejects_identity_candidate_and_pending_conflicts_without_persistence"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::gaussian::source_fence::faults::gaussian_fence_complete_lost_ack_recovers_without_another_record"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::gaussian::source_fence::faults::gaussian_fence_replay_validates_original_source_even_with_a_recomputed_chain"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::gaussian::source_fence::faults::gaussian_fence_torn_tail_recovery_distinguishes_acknowledged_history"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::gaussian::source_fence::gaussian_fence_cold_retry_preserves_full_source_and_blocks_mutation"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::gaussian::source_fence::gaussian_fence_pending_and_noncommitted_receipts_cannot_replace_current_source"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::gaussian::source_fence::gaussian_fence_rechecks_every_expected_source_claim_before_append"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::gaussian::source_fence::gaussian_fence_shared_reservation_and_other_partition_progress_remain_original"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::gaussian::source_pair::source_pair_rejects_advanced_independent_witness_without_cas_or_repair"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::gaussian::source_pair::source_pair_rejects_wrong_identity_definition_pending_and_reset_without_writes"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::gaussian::source_pair::source_pair_replays_corrupt_suffix_restores_cursor_and_fences_without_repair"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::gaussian::source_pair::source_pair_uses_full_predecessor_across_expiry_shared_suffix_and_reopen"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::temporal::v2::split::parent_fence::conflicting_freeze_selections_do_not_append_or_replace_a_fence"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::temporal::v2::split::parent_fence::pending_or_advanced_source_cannot_freeze_an_old_selection"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::temporal::v2::split::parent_fence::witnessed_fence_blocks_new_work_and_old_tokens_before_contact_even_after_reopen"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::temporal::v2::split::parent_fence_faults::complete_fence_recovers_whether_witness_ack_was_applied_or_lost"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::temporal::v2::split::parent_fence_faults::only_unacknowledged_incomplete_fence_tails_can_recover_as_writable"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::temporal::v2::split::parent_fence_faults::replay::complete_rehashed_suffix_cannot_reset_admit_or_repeat_a_fenced_partition"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::temporal::v2::split::parent_fence_faults::replay::rehashed_fence_with_wrong_source_binding_is_rejected_without_repair"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::temporal::v2::split::parent_fence_faults::witnessed_fence_deletion_or_corruption_preserves_evidence_and_fails_closed"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_owner::gaussian_lineage::tests::derived_migration_checks_overflow_without_mutating_retained_state"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_owner::gaussian_lineage::tests::edits_are_derived_and_failed_next_prefix_keeps_original_lineage"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_owner::gaussian_lineage::tests::rollback_is_another_origin_and_same_checkpoint_does_not_reset_edits"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "gaussian_prior_migration::tests::reply_checks_envelope_and_every_unchanged_frame_region"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "gaussian_prior_migration::tests::shape_parser_retains_all_metadata_and_mass_bytes_without_attesting_arithmetic"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "gaussian_prior_migration::tests::source_headers_dynamics_tags_and_numeric_sequence_keep_separate_checks"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "gaussian_prior_migration::tests::transport_keeps_full_models_state_and_independent_clock_generation"
+    }
+  ]
+}
