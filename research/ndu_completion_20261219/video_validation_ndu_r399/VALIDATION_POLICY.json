@@ -1,0 +1,75 @@
+{
+  "schema": "hepta.video-copy-step100-validation-policy.v1",
+  "status": "ROOT_REVIEWED_FROZEN_BEFORE_NEW_TEST",
+  "selection_scope": "validation_only",
+  "objective": {
+    "beta": {
+      "numerator": "1",
+      "denominator": "4"
+    },
+    "delta": {
+      "numerator": "1",
+      "denominator": "1"
+    },
+    "objective_family": "global_terminal_empirical_quality",
+    "payoff": "offset_minus_per_window_MSE",
+    "offset": {
+      "numerator": "-1",
+      "denominator": "4"
+    },
+    "law": "uniform_34_validation_windows_boat17_hockey17"
+  },
+  "curve_result": {
+    "bytes": 286956,
+    "sha256": "9ffc2534b347472c5ea64eb648d3577a837249ad1dbb1a27d1e115417ff07925"
+  },
+  "solver_result": {
+    "bytes": 222678,
+    "sha256": "0ebac3b064678074c90a346d0ac079151b24aeb97fc843e90268a484a4df13b5"
+  },
+  "solver_source": {
+    "bytes": 15163,
+    "sha256": "1e6fb7447d6a4023b3c8abe5604e461f34d2b0733831fad43347dae15d3dd5f7"
+  },
+  "root_review": {
+    "bytes": 6867,
+    "sha256": "5b7189b301d2ccc6586f0a49f218600a40d9eef52f69f48ea1b80b548b0bc43f"
+  },
+  "weight": {
+    "denominator": "2199023255552",
+    "numerator": "263664964253"
+  },
+  "endpoint_checkpoint": {
+    "bytes": 12159,
+    "sha256": "e7bf99021c81d002f0afeab0f29ea730056981a33bb72142189cd28b8f7e8fe1"
+  },
+  "original_experiment_result": {
+    "bytes": 148892,
+    "sha256": "a9dcacb9b482413627c49876c176b8974b7199621da25e7069ae6d8996cb3dba"
+  },
+  "subset": {
+    "bytes": 528164,
+    "sha256": "411fb60aefa6047801adea783b5a24bdb56980abf57eb8b4e32898b04c2e1cdb"
+  },
+  "validation_captures": [
+    "boat",
+    "hockey"
+  ],
+  "validation_windows": 34,
+  "no_test_based_choice": true,
+  "mixing": {
+    "endpoint_dtype": "torch.float32",
+    "weight_conversion": "Python float(Fraction(p,q))",
+    "arithmetic_dtype": "torch.float64",
+    "operations": [
+      "D64=F32.double()-C32.double()",
+      "S64=D64*w64",
+      "M64=C32.double()+S64",
+      "DELIVERED32=M64.float()"
+    ],
+    "fused_or_compiled": false,
+    "clipping": false,
+    "feedback": "FINAL100 raw endpoint feedback only; mix after all four horizons"
+  },
+  "scope": "saved validation finite law; no test or production guarantee"
+}

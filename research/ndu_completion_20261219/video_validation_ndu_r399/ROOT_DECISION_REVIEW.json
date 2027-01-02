@@ -1,0 +1,195 @@
+{
+  "schema": "hepta.video-ndu34-root-decision-review.v1",
+  "status": "ACCEPTED_FOR_FROZEN_POSITIVE_WEIGHT_TEST",
+  "objective_family": "global_terminal_empirical_quality",
+  "H36_recursive_improvement_claimed": false,
+  "source_packet": "ffd65e2724b5425caec947449da4bee8b275a890",
+  "source_freeze": {
+    "bytes": 2919,
+    "sha256": "8854f9ff5960979a27b16fec6756a156616604b541dfa2eaca4712a9f8106439"
+  },
+  "actual_result": {
+    "git_blob": "d8a7de1e0ced314163a6a07630fc4ec87527a94d",
+    "bytes": 222678,
+    "sha256": "0ebac3b064678074c90a346d0ac079151b24aeb97fc843e90268a484a4df13b5"
+  },
+  "result_remote_readback_same": true,
+  "original_files": [
+    {
+      "name": "runtime/MATERIALIZATION.actual.json",
+      "bytes": 1396,
+      "sha256": "73016d57f0ec55b6ecd819702005120fe42255346a8b336a203a0bb02cc596f7"
+    },
+    {
+      "name": "runtime/actual_v1/START.json",
+      "bytes": 1989,
+      "sha256": "02cef8c8aeb8a7bcb81c30b5027a26c42fd0eead0eccab0849f22b7317d866dc"
+    },
+    {
+      "name": "runtime/actual_v1/RESULT.json",
+      "bytes": 222678,
+      "sha256": "0ebac3b064678074c90a346d0ac079151b24aeb97fc843e90268a484a4df13b5"
+    },
+    {
+      "name": "runtime/transport_v1/REQUEST.json",
+      "bytes": 407,
+      "sha256": "0eae5ff1322c01d04db38110f11436d455ab59c23cf6165c8894e65aed8c8f23"
+    },
+    {
+      "name": "runtime/transport_v1/RESULT.json",
+      "bytes": 480,
+      "sha256": "d459fe4180a69cb3047cf20bbbf9f2c95333aa7e2b1a33d3bfe5564c45fb7ad5"
+    },
+    {
+      "name": "runtime/transport_v1/STDOUT.original",
+      "bytes": 363,
+      "sha256": "7bb3310bd2afcc12df89081fdc9ce698fa9ddeca7646cb3aeef29e3b42df4156"
+    },
+    {
+      "name": "runtime/transport_v1/STDERR.original",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "external/REQUEST.json",
+      "bytes": 379,
+      "sha256": "32a1888eb19a615e5641806a8ef680056e7c81f6e75900e5eba5eafefce946a1"
+    },
+    {
+      "name": "external/RESULT.json",
+      "bytes": 525,
+      "sha256": "60baef07a756ee6338ed1ae2d1cc253a3cc59acaf97f2592f4062c46860e9a36"
+    },
+    {
+      "name": "external/STDOUT.original",
+      "bytes": 480,
+      "sha256": "d459fe4180a69cb3047cf20bbbf9f2c95333aa7e2b1a33d3bfe5564c45fb7ad5"
+    },
+    {
+      "name": "external/STDERR.original",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "actual": {
+    "tool_outer_exit": 0,
+    "parent_exit": 0,
+    "child_exit": 0,
+    "complete_stdout_stderr": true,
+    "first_error": null,
+    "secondary_errors": [],
+    "imports_entered": 3,
+    "imports_returned": 3,
+    "kernel_entered": 1,
+    "kernel_returned": 1,
+    "atom_count": 34,
+    "iterations": 40,
+    "precision": 64,
+    "checked_kernel_operations": 2857,
+    "checked_capture_operations": 110,
+    "maximum_fraction_bits": 621,
+    "all_eight_sources_before_use_after_identical": true,
+    "interpreter_before_after_identical": true,
+    "producer_receipt_join_complete": true,
+    "source_calls_model": 0,
+    "test_reads": 0
+  },
+  "independent_saved_decision_check": {
+    "source": {
+      "bytes": 4803,
+      "sha256": "ff395d82f4f4b5712bcbf3f9c4e563549b1a142c6cf4c8bffe3dd5764e0e54ef"
+    },
+    "outer_exit": 0,
+    "stdout": {
+      "bytes": 549,
+      "sha256": "baa51cb533111a2e94ee06f3f00d0d36d9454873d2beba6045163321fcd6c63b"
+    },
+    "result": {
+      "bracket_derivative_signs_checked": 2,
+      "model_calls": 0,
+      "objective_points_checked": 3,
+      "optimizer_calls": 0,
+      "rows": 34,
+      "schema": "hepta.video-ndu34-independent-saved-decision-check.v1",
+      "scope": "same frozen validation law; global empirical quality only",
+      "source_imports": 0,
+      "status": "PASS",
+      "strict_gain_lower": {
+        "denominator": "50883641005312716000179491135850109612340947416252416",
+        "numerator": "772659148231648603143585159516920377107752029553"
+      },
+      "test_reads": 0,
+      "weight": {
+        "denominator": "2199023255552",
+        "numerator": "263664964253"
+      },
+      "weight_binary64_exact": true
+    },
+    "optimizer_calls": 0,
+    "model_calls": 0
+  },
+  "decision": {
+    "COPY_optimal_proven": false,
+    "accepted_weight": {
+      "denominator_hex": "0x20000000000",
+      "numerator_hex": "0x3d63a8129d"
+    },
+    "atom_count": 34,
+    "beta": {
+      "denominator_hex": "0x4",
+      "numerator_hex": "0x1"
+    },
+    "candidate_weight": {
+      "denominator_hex": "0x20000000000",
+      "numerator_hex": "0x3d63a8129d"
+    },
+    "d": {
+      "denominator_hex": "0x1",
+      "numerator_hex": "0x1"
+    },
+    "decision": "POSITIVE_VALIDATION_NDU_IMPROVEMENT",
+    "deployment_claimed": false,
+    "fees_included": false,
+    "machine_mixture_execution_admitted": false,
+    "objective_upper": {
+      "denominator_hex": "0x56b333d405b9d338098000000000000000000000000000000000000000000000000000000000000000000000",
+      "numerator_hex": "-0x15b4f6bf4cbef5bf610c096ac43c24ef18f8fd6e886a9acfbadbfafdb83f91be158cf93ce4348da73f0c3e59"
+    },
+    "optimization_gap_upper_bound": {
+      "denominator_hex": "0x56b333d405b9d338098000000000000000000000000000000000000000000000000000000000000000000000",
+      "numerator_hex": "0x15acccffbaedc9ab8b3779857226c2738ff113ce4cfd3e41ea7306c31bcb7258c0f3c1a7"
+    },
+    "optimizer_interval": [
+      {
+        "denominator_hex": "0x8000000000",
+        "numerator_hex": "0xf58ea04a7"
+      },
+      {
+        "denominator_hex": "0x10000000000",
+        "numerator_hex": "0x1eb1d4094f"
+      }
+    ],
+    "positive_weight_exists": true,
+    "selected_name": "bracket_midpoint",
+    "selection_split": "validation",
+    "source_provenance_admitted": false,
+    "strict_gain_over_COPY_lower": {
+      "denominator_hex": "0x88000000000000000000000000000000000000000000",
+      "numerator_hex": "0x87573c07a4c6cd409517a2532c00c0ac52e60d71"
+    },
+    "strong_concavity_lower": {
+      "denominator_hex": "0x440000000000000000000000",
+      "numerator_hex": "0x1b949967a3774933b88045"
+    },
+    "unique_optimum_proven": true
+  },
+  "review_scope": "One fixed 34-window validation empirical quality law. Reviewed exact mean/variance, support/Gram bounds, three value intervals, bracket endpoint signs, all tangent upper bounds, strict COPY gain, and exact binary64 weight conversion. No fresh population, fees, model deployment, or H36 improvement inferred.",
+  "startup_failure_preserved": {
+    "first_attempt": "Unified exec process creation explicitly rejected; no process/session ID returned",
+    "full_record": {
+      "bytes": 7837,
+      "sha256": "95fa94887039541641db345edfbed3a842465ce79d2770b091bcea9b0af7eb61"
+    },
+    "recovery": "Same frozen bytes materialized after environment loss, one completed numerical call; original transport rejection retained."
+  }
+}
