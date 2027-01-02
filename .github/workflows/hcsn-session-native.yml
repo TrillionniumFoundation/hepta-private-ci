@@ -1,0 +1,65 @@
+name: HCSN native Session integration
+
+on:
+  pull_request:
+    types: [synchronize]
+    paths:
+      - ".github/workflows/hcsn-session-native.yml"
+      - "research/hcsn/stem_weight_programming_20270101/point_native_v2/session_native_v1/**"
+      - "tools/hcsn/program_cell_20261231/object_tasks/session.py"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: native-session-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+
+jobs:
+  first-hosted-session:
+    # One recorded transition of this experimental PR; ordinary CI is unchanged.
+    if: github.run_attempt == 1 && github.event.pull_request.number == 8951 && github.event.before == 'cce60240979b8101f9aafe4dff83be95592b15c2' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      SOURCE_SHA: ${{ github.event.pull_request.head.sha }}
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - name: Checkout the actual reviewed head
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+          path: source
+          persist-credentials: false
+      - name: Prepare the fixed numerical dependency and inspect OS interface
+        run: |
+          python3 -m venv "$RUNNER_TEMP/session-python"
+          "$RUNNER_TEMP/session-python/bin/python" -m pip install --only-binary=:all: --report "$RUNNER_TEMP/session-python-dependencies.json" numpy==2.3.5
+          "$RUNNER_TEMP/session-python/bin/python" -c 'import fcntl, json, platform, sys; print(json.dumps({"python": sys.version, "platform": platform.platform(), "fcntl": fcntl.__file__, "seals": {k: hasattr(fcntl, k) for k in ("F_SEAL_WRITE", "F_SEAL_GROW", "F_SEAL_SHRINK", "F_SEAL_SEAL", "F_ADD_SEALS", "F_GET_SEALS")}}))'
+      - name: Materialize exact original images and frozen Session inputs
+        run: |
+          "$RUNNER_TEMP/session-python/bin/python" -B \
+            "$GITHUB_WORKSPACE/source/research/hcsn/stem_weight_programming_20270101/point_native_v2/session_native_v1/prepare_hosted.py" \
+            --repo "$GITHUB_WORKSPACE/source" --expected-head "$SOURCE_SHA" \
+            --output "$RUNNER_TEMP/native-session-inputs"
+      - name: Execute the frozen eleven-case Session integration once
+        run: |
+          "$RUNNER_TEMP/session-python/bin/python" -B \
+            "$RUNNER_TEMP/native-session-inputs/source/run_session.py" \
+            --source "$RUNNER_TEMP/native-session-inputs/source" \
+            --point-run "$RUNNER_TEMP/native-session-inputs/point-run" \
+            --admission "$RUNNER_TEMP/native-session-inputs/ROOT_ADMISSION.json" \
+            --expected-source-lock aa47fc2d14e3ab1cb65c7a52a10714bdcca96c23c617c85f8742d7a5c2104a00 \
+            --expected-admission 1018174b19b2067314ef2da28cab594584bc31669c33a7004b5d0546cf8f945d \
+            --output "$RUNNER_TEMP/native-session-hosted-attempt1"
+      - name: Preserve success, failure and partial originals
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: native-session-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/native-session-hosted-attempt1/
+            ${{ runner.temp }}/native-session-inputs/MATERIALIZATION.json
+            ${{ runner.temp }}/session-python-dependencies.json
+          if-no-files-found: warn
+          retention-days: 30
