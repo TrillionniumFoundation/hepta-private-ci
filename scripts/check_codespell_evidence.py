@@ -147,6 +147,48 @@ RETAINED_EVIDENCE_PRIOR_REVIEWS = {
     CURRENT_MAIN_CONTINUATION_PATH: CURRENT_MAIN_CONTINUATION_DIGEST,
     CURRENT_SOURCE_CAPSULE_PATH: CURRENT_SOURCE_CAPSULE_DIGEST,
 }
+CURRENT_MERGE_PAYLOAD_PATH = "scripts/codespell_merge_payload_review_20270102.json"
+CURRENT_MERGE_PAYLOAD_DIGEST = (
+    "6d3c40f5b5801220906e49bfffc1ef38dea6b15e520f9394db5ebbd44aed6eaf"
+)
+CURRENT_MERGE_PAYLOAD_COMMIT = "47fdfaeba6d0ded3531f61427654b7a1766bfb77"
+MERGE_PAYLOAD_ENTRY_SOURCES = {
+    (
+        "research/cell_system_review_20261231/"
+        "gaussian_prior_native78_github_r0/prototype/FIXTURE_SOURCE_R0.json"
+    ): "33b3d2757b91f142b76acc3d07b2e3d780238778",
+    (
+        "research/cell_system_review_20261231/"
+        "gaussian_prior_native78_github_r0_review/PUBLIC_FULL_SOURCE_R3.json"
+    ): "33b3d2757b91f142b76acc3d07b2e3d780238778",
+    (
+        "tools/hcsn/stateful_linear_operator_20261231_r19/"
+        "bounded_risk_admission_20270102/runs/optimizer_pocket4_v1/RUN_FROZEN_V1.py"
+    ): "33b3d2757b91f142b76acc3d07b2e3d780238778",
+    (
+        "research/cell_system_review_20261231/"
+        "gaussian_prior_native78_github_r1/prototype/FIXTURE_SOURCE_R0.json"
+    ): "47fdfaeba6d0ded3531f61427654b7a1766bfb77",
+    (
+        "research/cell_system_review_20261231/"
+        "gaussian_prior_native78_r4_review/SOURCE_CAPSULE_R4.json"
+    ): "47fdfaeba6d0ded3531f61427654b7a1766bfb77",
+}
+MERGE_PAYLOAD_PRIOR_REVIEWS = {
+    **RETAINED_EVIDENCE_PRIOR_REVIEWS,
+    CURRENT_RETAINED_EVIDENCE_PATH: CURRENT_RETAINED_EVIDENCE_DIGEST,
+    CURRENT_FROZEN_WRAPPER_PATH: CURRENT_FROZEN_WRAPPER_DIGEST,
+}
+CURRENT_CONTINUITY_REVIEW_PATH = (
+    "scripts/codespell_continuity_source_review_20270102.json"
+)
+CURRENT_CONTINUITY_REVIEW_DIGEST = (
+    "385088d6b42f4022fb2b2ae3f33ce6fecd6b56b3b56f880452b5221ec5be5ddc"
+)
+CURRENT_CONTINUITY_SOURCE_COMMIT = "47fdfaeba6d0ded3531f61427654b7a1766bfb77"
+CONTINUITY_SOURCE_PATH = (
+    "research/ndu_portfolio_continuation_20261229/RESEARCH_CONTINUITY_ZH.md"
+)
 CURRENT_CONFIG_PATHS = {".codespellrc", ".codespellignore", ".codespell-exclude-lines"}
 CURRENT_REVIEW_BASES = {
     "preserved binary evidence",
@@ -652,6 +694,101 @@ def load_retained_evidence_review(data, expected_digest):
     )
 
 
+def load_merge_payload_review(data, expected_digest):
+    """Bind five later encoded carriers without changing published reviews."""
+    if hashlib.sha256(data).hexdigest() != expected_digest:
+        raise ValueError("merge payload review changed")
+    review = json.loads(data)
+    if (
+        review.get("source_commit") != CURRENT_MERGE_PAYLOAD_COMMIT
+        or review.get("prior_reviews") != MERGE_PAYLOAD_PRIOR_REVIEWS
+        or review.get("entry_source_commits") != MERGE_PAYLOAD_ENTRY_SOURCES
+        or {entry["path"] for entry in review["entries"]}
+        != set(MERGE_PAYLOAD_ENTRY_SOURCES)
+        or any(
+            not isinstance(entry.get("review_note"), str)
+            or not entry["review_note"].strip()
+            for entry in review["entries"]
+        )
+    ):
+        raise ValueError("merge payload source or prior review changed")
+    return _load_current_scan_review(
+        data,
+        expected_digest,
+        "task-authorized-merge-payload-review",
+        (5, 5, 0),
+        {"encoded source payload"},
+    )
+
+
+def apply_continuity_source_review(data, expected_digest, current):
+    """Replace one reviewed source identity and its unchanged citation coordinate."""
+    if hashlib.sha256(data).hexdigest() != expected_digest:
+        raise ValueError("current source change review changed")
+    review = json.loads(data)
+    if review.get("source_commit") != CURRENT_CONTINUITY_SOURCE_COMMIT or review.get(
+        "prior_reviews"
+    ) != {
+        **MERGE_PAYLOAD_PRIOR_REVIEWS,
+        CURRENT_MERGE_PAYLOAD_PATH: CURRENT_MERGE_PAYLOAD_DIGEST,
+    }:
+        raise ValueError("current source change or prior reviews changed")
+    reviewed_files, reviewed_expected, reviewed_warnings = _load_current_scan_review(
+        data,
+        expected_digest,
+        "task-authorized-current-source-change-review",
+        (1, 1, 0),
+        {"mathematical identifier or published author address"},
+    )
+    path = CONTINUITY_SOURCE_PATH
+    diagnostic = "c103e8acc9f58c867a139b990a7f2cc3a6377841783d09f8e0f28dbbdad2f1e2"
+    previous = Counter({(path, 41, diagnostic): 1})
+    replacement = Counter({(path, 46, diagnostic): 1})
+    binding = review.get("current_main_changed_source_review")
+    if not isinstance(binding, dict) or not isinstance(
+        binding.get("previous_reviewed_entry"), dict
+    ):
+        raise ValueError("current source change binding is required")
+    entry = binding["previous_reviewed_entry"]
+    current_files, current_expected, current_warnings = current
+    selected = Counter(
+        {key: count for key, count in current_expected.items() if key[0] == path}
+    )
+    if (
+        binding.get("previous_source_commit") != CURRENT_RETAINED_EVIDENCE_COMMIT
+        or binding.get("previous_review_path") != CURRENT_RETAINED_EVIDENCE_PATH
+        or binding.get("previous_review_sha256") != CURRENT_RETAINED_EVIDENCE_DIGEST
+        or binding.get("new_source_commit") != CURRENT_CONTINUITY_SOURCE_COMMIT
+        or binding.get("new_source_blob") != "8254b1a47cec3af0ea7ab1f33a7ea9588ca18eca"
+        or entry.get("path") != path
+        or entry.get("blob") != "155ab3cefab3106cb9c53409e729bbb65d4144f6"
+        or entry.get("diagnostics")
+        != [{"line": 41, "diagnostic_sha256": diagnostic, "count": 1}]
+        or any(
+            type(entry["diagnostics"][0][name]) is not int for name in ("line", "count")
+        )
+        or set(reviewed_files) != CURRENT_CONFIG_PATHS | {path}
+        or reviewed_files.get(path) != "8254b1a47cec3af0ea7ab1f33a7ea9588ca18eca"
+        or current_files.get(path) != entry["blob"]
+        or any(
+            current_files.get(name) != reviewed_files[name]
+            for name in CURRENT_CONFIG_PATHS
+        )
+        or selected != previous
+        or reviewed_expected != replacement
+        or path in current_warnings
+        or reviewed_warnings
+        or not isinstance(review["entries"][0].get("review_note"), str)
+        or not review["entries"][0]["review_note"].strip()
+    ):
+        raise ValueError(
+            "current source change must retain its exact single citation scope"
+        )
+    files = dict(current_files)
+    files[path] = reviewed_files[path]
+    return files, current_expected - previous + replacement, current_warnings.copy()
+
+
 def load_frozen_wrapper_review(data, expected_digest):
     """Keep one original comment bound to its source freeze and qualification."""
     if hashlib.sha256(data).hexdigest() != expected_digest:
@@ -982,6 +1119,24 @@ def main():
         current_files, current_expected, current_warnings = combine_current_reviews(
             (current_files, current_expected, current_warnings), wrapper
         )
+        payload_path = root / CURRENT_MERGE_PAYLOAD_PATH
+        payload_review = load_merge_payload_review(
+            payload_path.read_bytes(), CURRENT_MERGE_PAYLOAD_DIGEST
+        )
+        payload_blob = actual_blob(root, CURRENT_MERGE_PAYLOAD_PATH)
+        current_files, current_expected, current_warnings = combine_current_reviews(
+            (current_files, current_expected, current_warnings), payload_review
+        )
+        continuity_path = root / CURRENT_CONTINUITY_REVIEW_PATH
+        continuity_blob = actual_blob(root, CURRENT_CONTINUITY_REVIEW_PATH)
+        continuity_original = (current_files, current_expected, current_warnings)
+        current_files, current_expected, current_warnings = (
+            apply_continuity_source_review(
+                continuity_path.read_bytes(),
+                CURRENT_CONTINUITY_REVIEW_DIGEST,
+                continuity_original,
+            )
+        )
         if sys.version_info < (3, 11):
             raise ValueError("the scanner requires Python with built-in TOML support")
         scanner = [sys.executable, "-I", "-B", "-m", "codespell_lib"]
@@ -1074,6 +1229,10 @@ def main():
             raise ValueError("retained evidence review changed during scan")
         if actual_blob(root, CURRENT_FROZEN_WRAPPER_PATH) != wrapper_blob:
             raise ValueError("frozen wrapper review changed during scan")
+        if actual_blob(root, CURRENT_MERGE_PAYLOAD_PATH) != payload_blob:
+            raise ValueError("merge payload review changed during scan")
+        if actual_blob(root, CURRENT_CONTINUITY_REVIEW_PATH) != continuity_blob:
+            raise ValueError("current source change review changed during scan")
         verify_files(root, files)
         verify_files(root, current_files)
         load_ledger(ledger_path.read_bytes(), LEDGER_DIGEST)
@@ -1096,6 +1255,14 @@ def main():
         load_frozen_wrapper_review(
             wrapper_path.read_bytes(), CURRENT_FROZEN_WRAPPER_DIGEST
         )
+        load_merge_payload_review(
+            payload_path.read_bytes(), CURRENT_MERGE_PAYLOAD_DIGEST
+        )
+        apply_continuity_source_review(
+            continuity_path.read_bytes(),
+            CURRENT_CONTINUITY_REVIEW_DIGEST,
+            continuity_original,
+        )
         verify_frozen_bindings(root, addendum)
         verify_frozen_wrapper_bindings(root, wrapper_review)
         verify_findings(findings, current_expected)
@@ -1115,6 +1282,10 @@ def main():
             "The separate retained evidence review adds exactly 472 diagnostics "
             "and 1 encoding warning. One original frozen wrapper comment is "
             "separately bound to its source freeze and projection qualification. "
+            "The separate later merge payload review adds exactly 5 diagnostics "
+            "and no encoding warnings. "
+            "One separately reviewed current source retains its single citation "
+            "diagnostic under its exact revised source identity and coordinate. "
             "All configuration, exact-line "
             "exclusions and evidence remain bound to their reviewed bytes. "
             "No additional spelling diagnostic was accepted."

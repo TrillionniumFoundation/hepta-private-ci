@@ -1,0 +1,152 @@
+{
+  "fixed_source_commit": "47fdfaeba6d0ded3531f61427654b7a1766bfb77",
+  "candidate": {
+    "scripts/check_codespell_evidence.py": {
+      "bytes": 57206,
+      "sha256": "e0ae5652aaf9577be99e0af81a77da18107f098c945ba3e06d5410c56825977f",
+      "git_blob": "b15e367c7dbcf75a3693367a5ab48e6172db5275"
+    },
+    "scripts/test_codespell_evidence.py": {
+      "bytes": 102686,
+      "sha256": "d82c146526acd53108a8c1812cf70b81363df837e7190d352fec53bc2eb0ff2f",
+      "git_blob": "09689143bde66d048134b785ce7651609e6b5603"
+    },
+    "scripts/codespell_merge_payload_review_20270102.json": {
+      "bytes": 13070,
+      "sha256": "6d3c40f5b5801220906e49bfffc1ef38dea6b15e520f9394db5ebbd44aed6eaf",
+      "git_blob": "32bb9ea7132bfb7505fe9d674852e02688fee70e"
+    },
+    "scripts/codespell_continuity_source_review_20270102.json": {
+      "bytes": 8902,
+      "sha256": "385088d6b42f4022fb2b2ae3f33ce6fecd6b56b3b56f880452b5221ec5be5ddc",
+      "git_blob": "242ad610390ae2d00b5426a4554b6e1fda58b04b"
+    }
+  },
+  "commands": {
+    "unit_tests": {
+      "command": [
+        "/tmp/hepta-cell-47e68e3d09e0/ci-review/codespell-merge3-20270102/codespell-env/bin/python",
+        "-I",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "scripts",
+        "-p",
+        "test_codespell_evidence.py",
+        "-v"
+      ],
+      "returncode": 0,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "stderr": {
+        "bytes": 15956,
+        "sha256": "8e8a1facc28ce5a44b5f8c341cb58f79ee2ccacd8a2fdea37798cd5ecbffcf21",
+        "git_blob": "4a2181c1f9d5e5c6170feb71ebbd5ebd191f5656"
+      }
+    },
+    "authored_text_scan": {
+      "command": [
+        "/tmp/hepta-cell-47e68e3d09e0/ci-review/codespell-merge3-20270102/codespell-env/bin/python",
+        "-I",
+        "-B",
+        "-m",
+        "codespell_lib",
+        "--count",
+        "--ignore-words",
+        ".codespellignore",
+        "--skip",
+        "./.git,./qualification/memory-cell-v6/evidence/v6-evidence.tar.xz.part035,./qualification/memory-cell-v6/native/evidence/fixture/cells/objects/0fd8928d6215dccda4a789cd4324625b05939e51923d3f8d84c37e705317bf32,./qualification/memory-cell-v6/native/evidence/fixture/cells/objects/b62a4134a9028ef33b6a06959a4d4aed149806bafcc1f42ffeca699e06398704",
+        "scripts/check_codespell_evidence.py",
+        "scripts/test_codespell_evidence.py",
+        "scripts/codespell_merge_payload_review_20270102.json",
+        "scripts/codespell_continuity_source_review_20270102.json"
+      ],
+      "returncode": 0,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "stderr": {
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "git_blob": "573541ac9702dd3969c9bc859d2b91ec1f7e6e56"
+      }
+    },
+    "scoped_formatter": {
+      "returncode": 0,
+      "commands": [
+        [
+          "uv",
+          "run",
+          "--frozen",
+          "--project",
+          "scripts",
+          "ruff",
+          "format",
+          "--check",
+          "./scripts/check_codespell_evidence.py",
+          "./scripts/test_codespell_evidence.py"
+        ]
+      ],
+      "groups": [
+        "Python scripts"
+      ]
+    }
+  },
+  "tests": {
+    "original_published_tests": 73,
+    "all_original_test_asts_preserved": true,
+    "prior_unpublished_candidate_tests": 86,
+    "completed": 89,
+    "changed_from_prior_candidate": [
+      "ContinuitySourceReviewTests.test_exact_source_change_moves_only_its_one_citation",
+      "ContinuitySourceReviewTests.test_only_the_reviewed_current_blob_can_satisfy_the_binding",
+      "MergePayloadReviewTests.test_exact_extension_preserves_all_previous_diagnostics_and_warnings",
+      "MergePayloadReviewTests.test_no_new_encoding_warning_or_scanner_error_is_accepted",
+      "MergePayloadReviewTests.test_observed_diagnostic_coordinates_text_and_multiplicity_are_exact"
+    ],
+    "added_from_prior_candidate": [
+      "ContinuitySourceReviewTests.test_intermediate_unpublished_source_cannot_be_another_target",
+      "MergePayloadReviewTests.test_each_carrier_requires_its_exact_source_commit_and_path",
+      "MergePayloadReviewTests.test_identical_fixture_bytes_at_two_paths_need_two_observations"
+    ],
+    "unchanged_prior_candidate_test_count": 81
+  },
+  "preservation": {
+    "published_review_files": 10,
+    "scanner_configs": 3,
+    "original_gate_functions_except_main": 24,
+    "original_gate_constants": 47,
+    "original_three_carrier_entries_and_origins_preserved": true,
+    "previous_frozen_four_file_candidate_unchanged": true
+  },
+  "current_scope": {
+    "diagnostics": 1353,
+    "encoding_warnings": 17,
+    "five_actual_carrier_findings_match": true,
+    "only_one_continuity_coordinate_moved": true
+  },
+  "actual_git_source_binding_proof": {
+    "all_five_actual_carriers_and_configs_match_index": true,
+    "both_additional_carrier_worktree_and_index_changes_rejected": true,
+    "exact_47f_continuity_passes": true,
+    "original_retained_version_rejected": true,
+    "unpublished_5a7_version_rejected": true,
+    "changed_47f_version_rejected": true
+  },
+  "source_dependency": {
+    "path": "research/ndu_portfolio_continuation_20261229/RESEARCH_CONTINUITY_ZH.md",
+    "required_blob": "8254b1a47cec3af0ea7ab1f33a7ea9588ca18eca",
+    "fixed_base": "47fdfaeba6d0ded3531f61427654b7a1766bfb77",
+    "single_target_only": true
+  },
+  "new_repository_wide_scan_performed": false,
+  "scientific_programs_executed": 0,
+  "github_mutations_performed": 0
+}

@@ -42,6 +42,8 @@ Cell体系可以把感知、记忆、预测、决策、行动及学习变成可�
 
 [发布前增量](PUBLICATION_DELTA_ZH.md)保留02947112的历史状态，并接续完整读取56d7be57的11份记录：19源组合已完成13命令/25测试，实际末态随dcf5832合入生产源码；prior reference R2与独立保存件reader已通过。随后完整取得的两份原归档确认，78-call native在导出接口断言处失败、实际native 0；48源/52测试迁移门在scoped_fix删除测试重导出后编译失败、selected tests 0。[原失败与后继修复核对](GAUSSIAN_FAILURE_RECONCILIATION_ZH.md)保留准确首错、原件身份、清理状态和最小候选。clock4仍待实际构建与七测试。增量不改变固定审计基线。
 
+[主线迁移R1成功原件复核](migration48_success_review_r0/README_ZH.md)随后确认：固定48源、13条原命令、52个选中结构测试全部通过，原重导出修复保持；完整清单611项中只有这52项被选中。自有重复run在排队时取消。有限native78继续沿已有R4原运行接回，本次[排队时点观察](NATIVE78_R4_RUN_OBSERVATION_R0_ZH.md)不算编译或原生成功。更窄的单借用入口[静态备选](native78_export_candidate_r0/INDEPENDENT_REVIEW_ZH.md)已复核，当前不为相同面板另起运行。
+
 ## 3. 七类细胞的真实开发进展
 
 完整逐源证据见[CELL_SOURCE_AUDIT_ZH.md](CELL_SOURCE_AUDIT_ZH.md)。下表既有成绩来自固定仓库记录，本轮未重跑这些历史任务。
@@ -65,6 +67,11 @@ Control有四个主角色，其他六族各一个；Communication可附于七族
 失败也决定研发选择：固定语音rank-8验证失败，四个OOF方向上界均负；增加同域候选不能解除表示/可达编辑面限制。因果belief新面板153/192→156/192，但包含96镜像对；同信息事后Bayes172/192有不同保持约束，必须匹配合同后保留为强基线。全历史点态保护在d≥130378可冻结全部动作，持续学习需要明确的变化预算。
 
 另按固定5a7c2c67完整补读了[NDU与HCSN最新进展](NDU_HCSN_PROGRESS_INCREMENT_ZH.md)的三份来源。已有视频V2实际完成两种模型、两个种子共四次训练；两个HCSN种子均优于复制末帧，并通过输入时序干预和同OS新对象state-only replay，MLP整体误差更低且梯度更新更快。六个测试capture是有限范围，不能把重叠窗口当独立样本。原Copy5也已有四进程、五路native和owner恢复；新可选前缀门的22例仅推进目录归约，单计划成本与新采用仍需实际验证。完整来源与计数见该补充；这些既有成绩不是本轮重新训练或新增native调用。
+
+
+最新固定主线47fdfaeb的[增量复核](LATEST_RESEARCH_INCREMENT_47FD_ZH.md)确认：Selection20实际20项结构测试及五源接线、共享漂移Colab的918项有限资格、三份FUTURE原输入恢复，以及当前Colab image导入通路均已推进。signed OOF的有限步实数改善同时保留明确PCM16合同下全量归零的反例。Gaussian两条后继使用不同初始源状态，须比较原结果和末态后复用，避免重复实验；这些结果不替代真实NextUse和全费用净收益。
+
+[当前LEARN/HIA接面补读](LEARN_HIA_CURRENT_INTERFACE_ZH.md)确认现有时间对齐信用、四时标及原生累计/投影/衰减/加权/响应/到期接口；下一步复用这些算术，补具体内核的真实信用来源和参数产物，连接原Agentd owner及下一不同任务。不能把声明向量或candidate digest直接算作有效学习。
 
 ## 4. 干细胞、充分状态与分化收益
 
@@ -222,3 +229,7 @@ R2两段HIA完成896不同夹具、1792实际原生调用，零不匹配；cross
 另一个继承的Codespell证据源只增加了四行标题说明，导致旧审阅身份失配。本次沿既有changed-source复核程序检查新旧完整源，更新两处证据登记文件；原478行内容及引用行字节未变，63项证据回归检查通过，未改扫描规则或忽略配置。
 
 后续真实完整CI扫描还报告28份保留原件中的473条未登记诊断及一条编码警告。已完成27份原件的逐项类别复核；另将一条冻结自然语言注释与两份既有冻结来源单独严格绑定。四份代码和登记文件已推送，73项回归测试、原28份源的定向实际扫描及两次完整CI输出回读均通过，原件、既有扫描算法及忽略配置不变。[具体说明](CODESPELL_RETAINED_REVIEW_ZH.md)、[原验证摘要](CODESPELL_RETAINED_VALIDATION.json)。隔离checkout展开完整源树的准备超时没有计作通过；新提交的整个PR状态以GitHub实际门禁结果为准。
+
+### 9.2 固定47f同步与后继证据
+
+[后继CI来源复核](CODESPELL_FIXED47F_REVIEW_ZH.md)保留十份已发布review与原配置，对五条编码载体诊断和continuity新身份作精确登记。作者最终候选89项测试通过，根另修正一个成功说明中的计数；新全仓CI仍以真实终态为准。正常合并固定47f前已核全部124个本任务文件保持；[取消记录](DUPLICATE_MIGRATION_CANCELLATION.json)保存未进入步骤的重复任务终态。

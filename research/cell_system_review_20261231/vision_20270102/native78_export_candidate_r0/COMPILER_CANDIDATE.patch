@@ -1,0 +1,171 @@
+--- a/hepta/hia_native_byte_abi.py
++++ b/hepta/hia_native_byte_abi.py
+@@ -14,7 +14,22 @@
+ LOANS = frozenset({"readbuf", "mutbuf"})
+ 
+ 
+-def _reference_normalize_exports(exports, program):
++BORROWED_ONLY_PROFILE = 'hepta.hia.program.direct-linux-x86_64-borrowed-only.v1'
++
++
++def _require_borrowed_only_profile(profile, foreign_exports, structured_bytes, document):
++    if type(profile) is not str or profile != BORROWED_ONLY_PROFILE:
++        raise ValueError("unknown explicit borrowed export profile")
++    if type(foreign_exports) is not tuple or len(foreign_exports) != 1:
++        raise ValueError("borrowed-only profile requires one explicit borrowed entry")
++    if structured_bytes is not None:
++        raise ValueError("borrowed-only profile rejects nominal programs")
++    if (type(document) is not dict or "exports" not in document
++            or type(document["exports"]) is not list or document["exports"] != []):
++        raise ValueError("borrowed-only profile requires an explicit empty scalar list")
++
++
++def _reference_normalize_exports(exports, program, *, borrowed_export_profile=None):
+     """Validate an immutable opt-in manifest; never extend scalar contracts.
+ 
+ Unlike the LLVM acyclic experiment, this profile admits existing verified Core
+@@ -26,11 +41,18 @@
+ 
+     if type(exports) is not tuple or len(exports) > 128:
+         _reject("borrowed-byte exports require a bounded immutable tuple", "E_HIA_BYTE_ABI")
+-    if not exports:
++    if borrowed_export_profile is None and not exports:
+         return ()
+     document = program.as_dict()
+-    if program.structured_bytes is not None or "exports" in document:
+-        _reject("borrowed-byte profile cannot extend a nominal/scalar export contract", "E_HIA_BYTE_ABI")
++    if borrowed_export_profile is None:
++        if program.structured_bytes is not None or "exports" in document:
++            _reject("borrowed-byte profile cannot extend a nominal/scalar export contract", "E_HIA_BYTE_ABI")
++    else:
++        try:
++            _require_borrowed_only_profile(
++                borrowed_export_profile, exports, program.structured_bytes, document)
++        except ValueError as error:
++            _reject(str(error), "E_HIA_BYTE_ABI")
+     functions = {fn["name"]: fn for fn in document["functions"]}
+     names, checked = set(), []
+     for pair in exports:
+@@ -127,9 +149,15 @@
+ 
+ # The exact original policies above remain unselected owners and independent
+ # oracles. An explicit admitted image never falls back after refusal.
+-def normalize_exports(exports, program):
++def normalize_exports(exports, program, *, borrowed_export_profile=None):
+     from .hia_byte_wrapper_selection import selected_byte_wrapper
+     owner = selected_byte_wrapper(globals())
++    if borrowed_export_profile is not None:
++        if owner is not None:
++            from .hia_program_native import _reject
++            _reject("selected byte wrapper has no borrowed-only profile qualification", "E_HIA_BYTE_ABI")
++        return _reference_normalize_exports(
++            exports, program, borrowed_export_profile=borrowed_export_profile)
+     if owner is not None:
+         return owner.invoke('normalize_exports', (exports, program))
+     return _reference_normalize_exports(exports, program)
+--- a/hepta/hia_program_native.py
++++ b/hepta/hia_program_native.py
+@@ -774,7 +774,8 @@
+         _reject(str(exc).split(": ", 1)[-1], "E_HIA_MACHINE_PLAN")
+ 
+ 
+-def emit_program_machine(program, *, target=TARGET, machine_plan=None, foreign_buffer_exports=()):
++def emit_program_machine(program, *, target=TARGET, machine_plan=None, foreign_buffer_exports=(),
++                         borrowed_export_profile=None):
+     """Pin the selected HIA machine byte/state/instruction owners for one emit."""
+     if target != TARGET:
+         _reject("direct machine backend supports only x86_64 Linux", "E_HIA_PROGRAM_TARGET")
+@@ -788,10 +789,12 @@
+     with native_encoding_scope(), native_core_lowering_scope(globals()), native_core_emitter_scope(globals()), native_byte_wrapper_scope(vars(byte_abi)), native_machine_object_scope(vars(elf)):
+         return _emit_program_machine_with_encoding(
+             program, target=target, machine_plan=machine_plan,
+-            foreign_buffer_exports=foreign_buffer_exports)
+-
+-
+-def _emit_program_machine_with_encoding(program, *, target=TARGET, machine_plan=None, foreign_buffer_exports=()):
++            foreign_buffer_exports=foreign_buffer_exports,
++            borrowed_export_profile=borrowed_export_profile)
++
++
++def _emit_program_machine_with_encoding(program, *, target=TARGET, machine_plan=None, foreign_buffer_exports=(),
++                         borrowed_export_profile=None):
+     """Recheck immutable Core and emit deterministic native object bytes."""
+     from .hia_program import VerifiedProgram, verify_program
+     before = _implementation_hash()
+@@ -801,8 +804,9 @@
+     if (checked.canonical_bytes != program.canonical_bytes
+             or checked.input_sha256 != program.input_sha256):
+         _reject("verified program identity changed", "E_HIA_PROGRAM_ORIGIN")
+-    from .hia_native_byte_abi import normalize_exports, PROFILE as BYTE_PROFILE
+-    byte_exports = normalize_exports(foreign_buffer_exports, checked)
++    from .hia_native_byte_abi import normalize_exports, PROFILE as BYTE_PROFILE, BORROWED_ONLY_PROFILE
++    byte_exports = normalize_exports(
++        foreign_buffer_exports, checked, borrowed_export_profile=borrowed_export_profile)
+     plan = None if machine_plan is None else validate_block_layout_plan(checked, machine_plan)
+     plan_hash = None if plan is None else sha256(json.dumps(
+         plan, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")).hexdigest()
+@@ -812,11 +816,15 @@
+     if len(obj) > MAX_ARTIFACT_BYTES:
+         _reject("object exceeds artifact byte budget", "E_HIA_PROGRAM_LIMIT")
+     exports = tuple(sorted(emitter.exports))
++    if borrowed_export_profile is not None and exports != tuple(name for name, _ in byte_exports):
++        _reject("borrowed-only profile emitted unexpected public symbols", "E_HIA_PROGRAM_ABI")
+     _inspect_object(obj, exports)
+     if _implementation_hash() != before:
+         _reject("verifier/emitter changed during generation", "E_HIA_PROGRAM_STALE")
++    export_profile = (BORROWED_ONLY_PROFILE if borrowed_export_profile is not None
++                      else BYTE_PROFILE if byte_exports else PROFILE)
+     return HIAProgramMachine(obj, text, sha256(obj).hexdigest(), checked.sha256,
+-                             before, exports, BYTE_PROFILE if byte_exports else PROFILE, target, checked.input_sha256,
++                             before, exports, export_profile, target, checked.input_sha256,
+                              tuple(emitter.frames), plan_hash, byte_exports)
+ 
+ 
+@@ -915,9 +923,11 @@
+         # inspection and publication must honor the same caller deadline.
+         if deadline is not None:
+             remaining(3600)
++    from .hia_native_byte_abi import BORROWED_ONLY_PROFILE
+     if not isinstance(image, HIAProgramMachine) or image != emit_program_machine(
+             program, target=image.target, machine_plan=machine_plan,
+-            foreign_buffer_exports=image.foreign_buffer_exports):
++            foreign_buffer_exports=image.foreign_buffer_exports,
++            borrowed_export_profile=(image.profile if image.profile == BORROWED_ONLY_PROFILE else None)):
+         _reject("machine image differs from independently reverified Core", "E_HIA_PROGRAM_ORIGIN")
+     check_deadline()
+     if kind not in {"object", "shared"}:
+@@ -1004,7 +1014,9 @@
+             "foreign_buffer_exports": [list(pair) for pair in image.foreign_buffer_exports],
+             "implicit_profitability_optimizer_used": False,
+             "parent_death_guarded_linker": bool(parent_death_guard) if kind == "shared" else False,
+-            "external_abi": ("SysV AMD64 scalar C functions plus explicit synchronous borrowed-byte pointer/length entrypoints"
++            "external_abi": ("SysV AMD64 explicit synchronous borrowed-byte pointer/length entrypoint; no scalar exports"
++                             if image.profile == BORROWED_ONLY_PROFILE else
++                             "SysV AMD64 scalar C functions plus explicit synchronous borrowed-byte pointer/length entrypoints"
+                              if image.foreign_buffer_exports else
+                              "SysV AMD64 scalar C functions; resources and multiple results are internal"),
+             "runtime_assumptions": ["Linux x86-64 LP64 runtime and ordinary C scalar ABI",
+@@ -1025,16 +1037,20 @@
+ 
+ 
+ def build_program_machine(document, output, *, kind="shared", linker="cc", target=TARGET,
+-                          command_log=None, bounded_resource_limits=None, foreign_buffer_exports=()):
++                          command_log=None, bounded_resource_limits=None, foreign_buffer_exports=(),
++                          borrowed_export_profile=None, parent_death_guard=False):
+     from .hia_program import verify_program
+     program = verify_program(document)
+     budget = None
+     if bounded_resource_limits is not None:
+         from .hia_static_budget import qualify_bounded_resources
+         budget = qualify_bounded_resources(program, limits=bounded_resource_limits)
+-    image = emit_program_machine(program, target=target, foreign_buffer_exports=foreign_buffer_exports)
++    image = emit_program_machine(
++        program, target=target, foreign_buffer_exports=foreign_buffer_exports,
++        borrowed_export_profile=borrowed_export_profile)
+     result = compile_program_machine(image, program=program, output=output, kind=kind,
+-                                     linker=linker, command_log=command_log)
++                                     linker=linker, command_log=command_log,
++                                     parent_death_guard=parent_death_guard)
+     if budget is not None:
+         result["bounded_resources"] = budget
+     return result

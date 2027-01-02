@@ -1,0 +1,125 @@
+{
+  "fixed_ref": "47fdfaeba6d0ded3531f61427654b7a1766bfb77",
+  "files": [
+    {
+      "name": "NATIVE78_R4_ROOT_STATIC_REVIEW_R0.json",
+      "bytes": 1668,
+      "sha256": "e42e726b396ce05505475e00d19e94e0d539c6ffba7e655b1d06ed76d69e3ade",
+      "git_blob": "198d891bfd52683605170669d376b0fef5a12916",
+      "repository_path": "research/cell_system_review_20261231/gaussian_prior_native78_r4_review/NATIVE78_R4_ROOT_STATIC_REVIEW_R0.json",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/47fdfaeba6d0ded3531f61427654b7a1766bfb77/research/cell_system_review_20261231/gaussian_prior_native78_r4_review/NATIVE78_R4_ROOT_STATIC_REVIEW_R0.json",
+      "ref": "47fdfaeba6d0ded3531f61427654b7a1766bfb77"
+    },
+    {
+      "name": "NATIVE78_CONTINUATION_R4_ZH.md",
+      "bytes": 7742,
+      "sha256": "d240c146fe009a93f0d63ee98cec3a97d202df70790269150a181a901ab2cce7",
+      "git_blob": "a5c0e75b6ea0ccbd3c66576116d9e575ebecf0f3",
+      "repository_path": "research/cell_system_review_20261231/gaussian_prior_native78_github_r1/NATIVE78_CONTINUATION_R4_ZH.md",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/47fdfaeba6d0ded3531f61427654b7a1766bfb77/research/cell_system_review_20261231/gaussian_prior_native78_github_r1/NATIVE78_CONTINUATION_R4_ZH.md",
+      "ref": "47fdfaeba6d0ded3531f61427654b7a1766bfb77"
+    },
+    {
+      "name": "R3_TO_R4_CONTROL.patch",
+      "bytes": 65571,
+      "sha256": "e6ac4c6770fd011b73f1c4b70caf0fabccc0ffa5d479dade726fdc70293746b7",
+      "git_blob": "8806ed1e292b3e79b3b9e10491316b809893355e",
+      "repository_path": "research/cell_system_review_20261231/gaussian_prior_native78_r4_review/R3_TO_R4_CONTROL.patch",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/47fdfaeba6d0ded3531f61427654b7a1766bfb77/research/cell_system_review_20261231/gaussian_prior_native78_r4_review/R3_TO_R4_CONTROL.patch",
+      "ref": "47fdfaeba6d0ded3531f61427654b7a1766bfb77"
+    },
+    {
+      "name": "compile_stage.py",
+      "bytes": 8025,
+      "sha256": "6f5db2de047727327a21352217bc00925278c395fba7b7be76279abd2d560b37",
+      "git_blob": "79bb3ce4450d7c916596fb56ed144a665eeaadb9",
+      "repository_path": "research/cell_system_review_20261231/gaussian_prior_native78_github_r1/source/compile_stage.py",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/47fdfaeba6d0ded3531f61427654b7a1766bfb77/research/cell_system_review_20261231/gaussian_prior_native78_github_r1/source/compile_stage.py",
+      "ref": "47fdfaeba6d0ded3531f61427654b7a1766bfb77"
+    }
+  ],
+  "static_patch_comparison": {
+    "fixed_ref": "47fdfaeba6d0ded3531f61427654b7a1766bfb77",
+    "original_capsule_files": 51,
+    "r4_capsule_files": 54,
+    "byte_identical_original_paths": 45,
+    "changed_paths": [
+      "CONTROL_MANIFEST_R1.json",
+      "CONTROL_PLAN_R1.json",
+      "ci/ci_common.py",
+      "ci/prepare_actions.py",
+      "source/compile_stage.py",
+      "source/review_saved.py"
+    ],
+    "added_paths": [
+      "NATIVE78_CONTINUATION_R4_ZH.md",
+      "NATIVE78_PROTOCOL_R4.json",
+      "NATIVE78_SOURCE_ORIGIN_R4.json"
+    ],
+    "all_patch_contexts_exact": true,
+    "all_declared_postimage_hashes_match": true,
+    "independently_fetched_compile_and_note_match": true,
+    "resource_stage_scope_and_native_loop_unchanged": true,
+    "declared_constants": {
+      "SCALAR_EXPORTS": [
+        "add64",
+        "gm_history_valid",
+        "gm_sum_valid",
+        "gm_term",
+        "gp_div_normal",
+        "mish_log32_shrjam_r46_v1",
+        "mul64",
+        "multiply_high",
+        "pack64",
+        "shrjam"
+      ],
+      "ELF_EXPORTS": [
+        "add64",
+        "f0",
+        "gm_history_valid",
+        "gm_sum_valid",
+        "gm_term",
+        "gp_div_normal",
+        "mish_log32_shrjam_r46_v1",
+        "mul64",
+        "multiply_high",
+        "pack64",
+        "shrjam"
+      ],
+      "BORROWED_EXPORTS": [
+        [
+          "f0",
+          21073
+        ]
+      ],
+      "EXPECTED_CALLS": {
+        "assemble_program": 1,
+        "build_program_machine": 0,
+        "emit_program_machine": 2,
+        "compile_program_machine": 1,
+        "verify_program": 6
+      }
+    },
+    "new_compiler_or_scientific_calls": 0,
+    "scope": "static byte/hash/AST comparison; not an R4 execution or live Actions audit"
+  },
+  "r4_execution_evidence_in_read_sources": false,
+  "live_actions_run_enumeration_performed": false,
+  "candidate_profile_qualification_superseded": false,
+  "active_finite_native78_route": "mainline_R4_under_its_new_fixed_11_export_contract",
+  "borrowed_only_profile_role": "static_alternative_for_a_future_single_export_requirement",
+  "duplicate_scientific_dispatch_authorized": false,
+  "additional_original_receipt_contract": {
+    "repository": "TrillionniumFoundation/Hepta",
+    "ref": "dc7c2d68440cc030426054e19665b6f20a85290a",
+    "path": "hepta/elf_shared_abi.py",
+    "bytes": 11420,
+    "sha256": "f9afbaa95a3aa5a9163546da42b601d3ac98648d8da68e6122008e381177ed02",
+    "git_blob": "b334960b7d0923f501ccc3f016d781a853dd47d3",
+    "confirmed_fields": [
+      "dynamic_exports sorted list",
+      "source_exports_rechecked True"
+    ],
+    "execution": false
+  }
+}

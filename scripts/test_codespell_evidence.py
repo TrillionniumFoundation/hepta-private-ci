@@ -1820,5 +1820,509 @@ class FrozenWrapperReviewTests(unittest.TestCase):
                 self.load(value)
 
 
+class MergePayloadReviewTests(unittest.TestCase):
+    def data(self):
+        return (
+            Path(__file__)
+            .with_name(Path(gate.CURRENT_MERGE_PAYLOAD_PATH).name)
+            .read_bytes()
+        )
+
+    def load(self, value):
+        raw = json.dumps(value).encode()
+        return gate.load_merge_payload_review(raw, hashlib.sha256(raw).hexdigest())
+
+    def prior(self):
+        current = RetainedEvidenceReviewTests.prior(self)
+        root = Path(__file__).parent
+        retained = gate.load_retained_evidence_review(
+            (root / Path(gate.CURRENT_RETAINED_EVIDENCE_PATH).name).read_bytes(),
+            gate.CURRENT_RETAINED_EVIDENCE_DIGEST,
+        )
+        current = gate.combine_current_reviews(current, retained)
+        _, wrapper = gate.load_frozen_wrapper_review(
+            (root / Path(gate.CURRENT_FROZEN_WRAPPER_PATH).name).read_bytes(),
+            gate.CURRENT_FROZEN_WRAPPER_DIGEST,
+        )
+        return gate.combine_current_reviews(current, wrapper)
+
+    def findings(self):
+        result = []
+        for row in json.loads(self.data())["entries"]:
+            token, suggestion = (
+                ("tn" + "E", "the")
+                if row["path"].endswith(".py")
+                else ("U" + "e", "Use, Due")
+            )
+            result.append(
+                (row["path"], row["diagnostics"][0]["line"], token, suggestion)
+            )
+        return result
+
+    def test_exact_extension_preserves_all_previous_diagnostics_and_warnings(self):
+        prior = self.prior()
+        extra = gate.load_merge_payload_review(
+            self.data(), gate.CURRENT_MERGE_PAYLOAD_DIGEST
+        )
+        current = gate.combine_current_reviews(prior, extra)
+        self.assertEqual((sum(prior[1].values()), sum(prior[2].values())), (1348, 17))
+        self.assertEqual(
+            (sum(current[1].values()), sum(current[2].values())), (1353, 17)
+        )
+        self.assertEqual(current[1] - extra[1], prior[1])
+        self.assertEqual(current[2], prior[2])
+        gate.verify_findings(self.findings(), extra[1])
+        with self.assertRaises(ValueError):
+            gate.verify_findings(self.findings(), prior[1])
+
+    def test_seal_source_prior_reviews_and_encoded_basis_are_required(self):
+        with self.assertRaises(ValueError):
+            gate.load_merge_payload_review(
+                self.data() + b" ", gate.CURRENT_MERGE_PAYLOAD_DIGEST
+            )
+        for change in (
+            "source",
+            "prior",
+            "missing prior",
+            "extra prior",
+            "state",
+            "scanner",
+            "note",
+            "basis",
+        ):
+            value = json.loads(self.data())
+            if change == "source":
+                value["source_commit"] = "0" * 40
+            elif change == "prior":
+                value["prior_reviews"][gate.CURRENT_FROZEN_WRAPPER_PATH] = "0" * 64
+            elif change == "missing prior":
+                value["prior_reviews"].pop(gate.CURRENT_RETAINED_EVIDENCE_PATH)
+            elif change == "extra prior":
+                value["prior_reviews"]["unreviewed.json"] = "0" * 64
+            elif change == "state":
+                value["review_state"] = "proposal"
+            elif change == "scanner":
+                value["scanner_version"] = "0.0.0"
+            elif change == "note":
+                value["entries"][0]["review_note"] = " "
+            else:
+                value["entries"][0]["review_basis"] = "program identifier"
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                self.load(value)
+
+    def test_missing_extra_or_duplicate_files_and_findings_are_rejected(self):
+        for change in (
+            "missing file",
+            "extra file",
+            "duplicate file",
+            "missing diagnostic",
+            "extra count",
+        ):
+            value = json.loads(self.data())
+            if change == "missing file":
+                value["entries"].pop()
+            elif change == "extra file":
+                value["entries"].append(dict(value["entries"][0], path="other.json"))
+            elif change == "duplicate file":
+                value["entries"][1] = value["entries"][0]
+            elif change == "missing diagnostic":
+                value["entries"][0]["diagnostics"].clear()
+            else:
+                value["entries"][0]["diagnostics"][0]["count"] += 1
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                self.load(value)
+
+    def test_observed_diagnostic_coordinates_text_and_multiplicity_are_exact(self):
+        _, expected, _ = gate.load_merge_payload_review(
+            self.data(), gate.CURRENT_MERGE_PAYLOAD_DIGEST
+        )
+        findings = self.findings()
+        for index, (path, line, token, suggestion) in enumerate(findings):
+            rest = findings[:index] + findings[index + 1 :]
+            for changed in (
+                rest,
+                findings + [findings[index]],
+                [(path, line + 1, token, suggestion), *rest],
+                [("other.json", line, token, suggestion), *rest],
+                [(path, line, token.lower(), suggestion), *rest],
+                [(path, line, token, "different suggestion"), *rest],
+            ):
+                with (
+                    self.subTest(path=path, changed=changed),
+                    self.assertRaises(ValueError),
+                ):
+                    gate.verify_findings(changed, expected)
+
+    def test_each_carrier_requires_its_exact_source_commit_and_path(self):
+        for path in gate.MERGE_PAYLOAD_ENTRY_SOURCES:
+            for change in ("source", "missing origin", "renamed path"):
+                value = json.loads(self.data())
+                if change == "source":
+                    value["entry_source_commits"][path] = "0" * 40
+                elif change == "missing origin":
+                    del value["entry_source_commits"][path]
+                else:
+                    row = next(row for row in value["entries"] if row["path"] == path)
+                    row["path"] = "other.json"
+                    value["entry_source_commits"]["other.json"] = value[
+                        "entry_source_commits"
+                    ].pop(path)
+                with (
+                    self.subTest(path=path, change=change),
+                    self.assertRaises(ValueError),
+                ):
+                    self.load(value)
+        value = json.loads(self.data())
+        value["entry_source_commits"]["other.json"] = gate.CURRENT_MERGE_PAYLOAD_COMMIT
+        with self.assertRaises(ValueError):
+            self.load(value)
+
+    def test_identical_fixture_bytes_at_two_paths_need_two_observations(self):
+        value = json.loads(self.data())
+        old, new = value["entries"][0], value["entries"][3]
+        self.assertEqual(old["blob"], new["blob"])
+        self.assertNotEqual(old["path"], new["path"])
+        _, expected, _ = self.load(value)
+        findings = self.findings()
+        self.assertEqual(len(expected), 5)
+        for path in (old["path"], new["path"]):
+            missing = [row for row in findings if row[0] != path]
+            with self.subTest(path=path), self.assertRaises(ValueError):
+                gate.verify_findings(missing, expected)
+        duplicated_old = [
+            (old["path"] if path == new["path"] else path, line, token, suggestion)
+            for path, line, token, suggestion in findings
+        ]
+        with self.assertRaises(ValueError):
+            gate.verify_findings(duplicated_old, expected)
+
+    def test_all_source_and_configuration_bytes_require_the_exact_index(self):
+        value = json.loads(self.data())
+        paths = [row["path"] for row in value["entries"]] + sorted(
+            gate.CURRENT_CONFIG_PATHS
+        )
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp).resolve()
+            subprocess.run(["git", "init", "-q"], cwd=root, check=True)
+            subprocess.run(
+                ["git", "config", "core.autocrlf", "false"], cwd=root, check=True
+            )
+            for path in paths:
+                target = root / path
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(b"Synthetic retained source.\n")
+            subprocess.run(["git", "add", "--", *paths], cwd=root, check=True)
+            for row in value["entries"]:
+                row["blob"] = gate.actual_blob(root, row["path"])
+            value["configuration"] = {
+                path: gate.actual_blob(root, path) for path in gate.CURRENT_CONFIG_PATHS
+            }
+            files, _, _ = self.load(value)
+            gate.verify_files(root, files)
+            for path in paths:
+                target = root / path
+                original = target.read_bytes()
+                target.write_bytes(original + b"Changed.\n")
+                with (
+                    self.subTest(path=path, kind="worktree"),
+                    self.assertRaises(ValueError),
+                ):
+                    gate.verify_files(root, files)
+                subprocess.run(["git", "add", "--", path], cwd=root, check=True)
+                with (
+                    self.subTest(path=path, kind="tracked change"),
+                    self.assertRaises(ValueError),
+                ):
+                    gate.verify_files(root, files)
+                target.write_bytes(original)
+                subprocess.run(["git", "add", "--", path], cwd=root, check=True)
+                gate.verify_files(root, files)
+            subprocess.run(
+                ["git", "rm", "--cached", "-q", "--", paths[0]], cwd=root, check=True
+            )
+            with self.assertRaises(ValueError):
+                gate.verify_files(root, files)
+
+    def test_config_changes_and_overlap_with_prior_sources_are_rejected(self):
+        prior = self.prior()
+        for path in gate.CURRENT_CONFIG_PATHS:
+            value = json.loads(self.data())
+            value["configuration"][path] = "0" * 40
+            extra = self.load(value)
+            with self.subTest(path=path), self.assertRaises(ValueError):
+                gate.combine_current_reviews(prior, extra)
+        value = json.loads(self.data())
+        path = next(path for path in prior[0] if path not in gate.CURRENT_CONFIG_PATHS)
+        value["entries"][0]["path"] = path
+        value["entries"][0]["blob"] = prior[0][path]
+        with self.assertRaises(ValueError):
+            gate.combine_current_reviews(prior, self.load(value))
+
+    def test_no_new_encoding_warning_or_scanner_error_is_accepted(self):
+        value = json.loads(self.data())
+        row = value["entries"][0]
+        value["existing_encoding_warnings"] = [
+            {
+                "path": row["path"],
+                "blob": row["blob"],
+                "from_encoding": "utf-8",
+                "to_encoding": "iso-8859-1",
+                "count": 1,
+            }
+        ]
+        with self.assertRaises(ValueError):
+            self.load(value)
+        _, expected, warnings = gate.load_merge_payload_review(
+            self.data(), gate.CURRENT_MERGE_PAYLOAD_DIGEST
+        )
+        output = "".join(
+            f"./{path}:{line}: {token} ==> {suggestion}\n"
+            for path, line, token, suggestion in self.findings()
+        )
+        gate.verify_findings(gate.parse_output(output, "5\n", 65, warnings), expected)
+        warning = (
+            f'WARNING: Cannot decode file using encoding "utf-8": ./{row["path"]}\n'
+            'WARNING: Trying next encoding "iso-8859-1"\n'
+        )
+        for stderr, status in (
+            (warning + "5\n", 65),
+            (warning * 2 + "5\n", 65),
+            ("scanner error\n5\n", 65),
+            ("6\n", 65),
+            ("5\n", 0),
+        ):
+            with (
+                self.subTest(stderr=stderr, status=status),
+                self.assertRaises(ValueError),
+            ):
+                gate.parse_output(output, stderr, status, warnings)
+
+
+class ContinuitySourceReviewTests(unittest.TestCase):
+    def data(self):
+        return (
+            Path(__file__)
+            .with_name(Path(gate.CURRENT_CONTINUITY_REVIEW_PATH).name)
+            .read_bytes()
+        )
+
+    def prior(self):
+        prior = MergePayloadReviewTests.prior(self)
+        raw = (
+            Path(__file__)
+            .with_name(Path(gate.CURRENT_MERGE_PAYLOAD_PATH).name)
+            .read_bytes()
+        )
+        return gate.combine_current_reviews(
+            prior,
+            gate.load_merge_payload_review(raw, gate.CURRENT_MERGE_PAYLOAD_DIGEST),
+        )
+
+    def apply(self, value, current=None):
+        raw = json.dumps(value).encode()
+        return gate.apply_continuity_source_review(
+            raw,
+            hashlib.sha256(raw).hexdigest(),
+            self.prior() if current is None else current,
+        )
+
+    def test_exact_source_change_moves_only_its_one_citation(self):
+        prior = self.prior()
+        saved = tuple(value.copy() for value in prior)
+        current = gate.apply_continuity_source_review(
+            self.data(), gate.CURRENT_CONTINUITY_REVIEW_DIGEST, prior
+        )
+        path = gate.CONTINUITY_SOURCE_PATH
+        old = Counter({key: value for key, value in prior[1].items() if key[0] == path})
+        new = Counter(
+            {key: value for key, value in current[1].items() if key[0] == path}
+        )
+        self.assertEqual(current[1] - new, prior[1] - old)
+        self.assertEqual(current[2], prior[2])
+        self.assertEqual(prior, saved)
+        self.assertEqual(
+            (sum(current[1].values()), sum(current[2].values())), (1353, 17)
+        )
+        self.assertEqual(
+            {k: v for k, v in current[0].items() if k != path},
+            {k: v for k, v in prior[0].items() if k != path},
+        )
+        suggestion = "by, be, but, bug, bun, bud, buy, bum"
+        gate.verify_findings([(path, 46, "b" + "u", suggestion)], new)
+        with self.assertRaises(ValueError):
+            gate.verify_findings([(path, 41, "b" + "u", suggestion)], new)
+
+    def test_seal_source_and_all_prior_review_identities_are_required(self):
+        with self.assertRaises(ValueError):
+            gate.apply_continuity_source_review(
+                self.data() + b" ", gate.CURRENT_CONTINUITY_REVIEW_DIGEST, self.prior()
+            )
+        for change in (
+            "source",
+            "prior",
+            "state",
+            "scanner",
+            "missing binding",
+            "prior source",
+            "prior record",
+            "new source",
+            "new blob",
+            "old entry blob",
+            "old entry line",
+            "old entry count",
+            "old entry boolean",
+        ):
+            value = json.loads(self.data())
+            binding = value["current_main_changed_source_review"]
+            if change == "source":
+                value["source_commit"] = "0" * 40
+            elif change == "prior":
+                value["prior_reviews"].pop(gate.CURRENT_MERGE_PAYLOAD_PATH)
+            elif change == "state":
+                value["review_state"] = "proposal"
+            elif change == "scanner":
+                value["scanner_version"] = "0.0.0"
+            elif change == "missing binding":
+                value.pop("current_main_changed_source_review")
+            elif change == "prior source":
+                binding["previous_source_commit"] = "0" * 40
+            elif change == "prior record":
+                binding["previous_review_sha256"] = "0" * 64
+            elif change == "new source":
+                binding["new_source_commit"] = "0" * 40
+            elif change == "new blob":
+                binding["new_source_blob"] = "0" * 40
+            elif change == "old entry blob":
+                binding["previous_reviewed_entry"]["blob"] = "0" * 40
+            elif change == "old entry line":
+                binding["previous_reviewed_entry"]["diagnostics"][0]["line"] += 1
+            elif change == "old entry count":
+                binding["previous_reviewed_entry"]["diagnostics"][0]["count"] += 1
+            else:
+                binding["previous_reviewed_entry"]["diagnostics"][0]["count"] = True
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                self.apply(value)
+
+    def test_replacement_source_and_diagnostic_scope_cannot_expand(self):
+        for change in (
+            "old source",
+            "other path",
+            "extra source",
+            "missing source",
+            "line",
+            "count",
+            "token",
+            "basis",
+            "note",
+        ):
+            value = json.loads(self.data())
+            row = value["entries"][0]
+            if change == "old source":
+                row["blob"] = value["current_main_changed_source_review"][
+                    "previous_reviewed_entry"
+                ]["blob"]
+            elif change == "other path":
+                row["path"] = "other.md"
+            elif change == "extra source":
+                value["entries"].append(dict(row, path="other.md"))
+            elif change == "missing source":
+                value["entries"].clear()
+            elif change == "line":
+                row["diagnostics"][0]["line"] += 1
+            elif change == "count":
+                row["diagnostics"][0]["count"] += 1
+            elif change == "token":
+                row["diagnostics"][0]["diagnostic_sha256"] = "0" * 64
+            elif change == "basis":
+                row["review_basis"] = "encoded source payload"
+            else:
+                row["review_note"] = " "
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                self.apply(value)
+
+    def test_wrong_prior_source_or_counter_cannot_be_rebound(self):
+        original = self.prior()
+        path = gate.CONTINUITY_SOURCE_PATH
+        selected = next(key for key in original[1] if key[0] == path)
+        for change in (
+            "blob",
+            "missing diagnostic",
+            "extra count",
+            "extra coordinate",
+            "warning",
+            "already revised",
+        ):
+            current = tuple(value.copy() for value in original)
+            if change == "blob":
+                current[0][path] = "0" * 40
+            elif change == "missing diagnostic":
+                del current[1][selected]
+            elif change == "extra count":
+                current[1][selected] += 1
+            elif change == "extra coordinate":
+                current[1][(path, 42, selected[2])] = 1
+            elif change == "warning":
+                current[2][path] = 1
+            else:
+                current = self.apply(json.loads(self.data()), current)
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                self.apply(json.loads(self.data()), current)
+
+    def test_dictionary_changes_and_new_encoding_warning_are_rejected(self):
+        for path in gate.CURRENT_CONFIG_PATHS:
+            value = json.loads(self.data())
+            value["configuration"][path] = "0" * 40
+            with self.subTest(path=path), self.assertRaises(ValueError):
+                self.apply(value)
+        value = json.loads(self.data())
+        row = value["entries"][0]
+        value["existing_encoding_warnings"] = [
+            {
+                "path": row["path"],
+                "blob": row["blob"],
+                "from_encoding": "utf-8",
+                "to_encoding": "iso-8859-1",
+                "count": 1,
+            }
+        ]
+        with self.assertRaises(ValueError):
+            self.apply(value)
+
+    def test_only_the_reviewed_current_blob_can_satisfy_the_binding(self):
+        from unittest import mock
+
+        current = self.apply(json.loads(self.data()))
+        path = gate.CONTINUITY_SOURCE_PATH
+        selected = {path: current[0][path]}
+        new = "8254b1a47cec3af0ea7ab1f33a7ea9588ca18eca"
+        with mock.patch.object(gate, "actual_blob", return_value=new):
+            gate.verify_files(Path("."), selected)
+        for value in (
+            "155ab3cefab3106cb9c53409e729bbb65d4144f6",
+            "3b3a9daf5657ac6feec13655e239fcb7c28bd8e6",
+            "0" * 40,
+        ):
+            with (
+                self.subTest(blob=value),
+                mock.patch.object(gate, "actual_blob", return_value=value),
+                self.assertRaises(ValueError),
+            ):
+                gate.verify_files(Path("."), selected)
+
+    def test_intermediate_unpublished_source_cannot_be_another_target(self):
+        intermediate = "3b3a9daf5657ac6feec13655e239fcb7c28bd8e6"
+        value = json.loads(self.data())
+        value["entries"][0]["blob"] = intermediate
+        value["current_main_changed_source_review"]["new_source_blob"] = intermediate
+        with self.assertRaises(ValueError):
+            self.apply(value)
+        value["source_commit"] = "5a7c2c67425dd30b5f916b57b8cec56b7e1325c8"
+        value["current_main_changed_source_review"]["new_source_commit"] = value[
+            "source_commit"
+        ]
+        with self.assertRaises(ValueError):
+            self.apply(value)
+
+
 if __name__ == "__main__":
     unittest.main()
