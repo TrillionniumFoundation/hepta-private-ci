@@ -44,40 +44,43 @@ class PythonConsumerSourceRevisionTests(unittest.TestCase):
         row, = [item for item in json.loads(ROLES.read_bytes())["modules"]
                 if item["module"] == PYTHON.MODULE]
         original = json.loads(CONTRACT.read_bytes())
-        revision, = original["source_origin"]["reviewed_source_revisions"]
-        path = revision["path"]
-        original_source = (ROOT / path).read_bytes()
+        revisions = original["source_origin"]["reviewed_source_revisions"]
+        before = {item["path"]: (ROOT / item["path"]).read_bytes() for item in revisions}
+        self.assertEqual(len(original["current_sources"]), 54)
         with tempfile.TemporaryDirectory(prefix="python-cfg-source-") as directory:
             repo = Path(directory)
             for binding in original["current_sources"]:
                 destination = repo / binding["path"]
                 destination.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(ROOT / binding["path"], destination)
-            target = repo / path
             contract = repo / PYTHON.CONTRACT
             contract.parent.mkdir(parents=True, exist_ok=True)
-            for kind in ("append", "truncate", "previous-descriptor", "missing"):
-                with self.subTest(kind=kind):
-                    target.write_bytes(original_source)
-                    document = copy.deepcopy(original)
-                    if kind == "append":
-                        target.write_bytes(original_source + b"\n")
-                    elif kind == "truncate":
-                        target.write_bytes(original_source[:-1])
-                    elif kind == "previous-descriptor":
-                        binding, = [entry for entry in document["current_sources"]
-                                    if entry["path"] == path]
-                        binding.update(revision["previous_identity"])
-                    else:
-                        target.unlink()
-                    contract.write_text(json.dumps(document, indent=2) + "\n")
-                    with self.assertRaises((ValueError, FileNotFoundError)):
-                        PYTHON.python_consumer(repo, row)
-            target.write_bytes(original_source)
+            for revision in revisions:
+                path = revision["path"]
+                original_source = before[path]
+                target = repo / path
+                for kind in ("append", "truncate", "previous-descriptor", "missing"):
+                    with self.subTest(path=path, kind=kind):
+                        target.write_bytes(original_source)
+                        document = copy.deepcopy(original)
+                        if kind == "append":
+                            target.write_bytes(original_source + b"\n")
+                        elif kind == "truncate":
+                            target.write_bytes(original_source[:-1])
+                        elif kind == "previous-descriptor":
+                            binding, = [entry for entry in document["current_sources"]
+                                        if entry["path"] == path]
+                            binding.update(revision["previous_identity"])
+                        else:
+                            target.unlink()
+                        contract.write_text(json.dumps(document, indent=2) + "\n")
+                        with self.assertRaises((ValueError, FileNotFoundError)):
+                            PYTHON.python_consumer(repo, row)
+                target.write_bytes(original_source)
             contract.write_bytes(CONTRACT.read_bytes())
             self.assertEqual(PYTHON.python_consumer(repo, row),
                              PYTHON.python_consumer(ROOT, row))
-        self.assertEqual((ROOT / path).read_bytes(), original_source)
+        self.assertEqual({path: (ROOT / path).read_bytes() for path in before}, before)
 
 
 if __name__ == "__main__":
