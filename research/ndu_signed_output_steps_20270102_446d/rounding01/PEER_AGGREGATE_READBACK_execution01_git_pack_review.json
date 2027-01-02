@@ -1,0 +1,237 @@
+{
+  "schema": "m02.signed-output-rounding-independent-aggregate-readback.v1",
+  "reviewer": "/root/pq_migration/git_pack_review",
+  "status": "receipt_and_aggregate_consistency_passed",
+  "scope": "One independent readback of existing execution/launcher receipts, original streams and source hashes. Four aggregate rational identities and aggregate mean-word differences were checked; no raw coordinate, model, 256-row oracle or quality-error reduction was replayed.",
+  "freeze_sha256": "5faed7424ffab374ce81d79defda08e87b5fc44c30e43e9d4d8f130d91a8f4c3",
+  "evidence_sha256": {
+    "execution01/RESULT.json": "3f62f108974e5b8c0cfb72109f820b6720c987a8dbf9ebdd975f78da4d574508",
+    "launcher01/RESULT.json": "57dcbd7abd08a11d8120e96a479426043b11daa7121dedf4491bb8936d8c85e2",
+    "launcher01/stdout.bin": "655b30407886114f9891b969442cc8ecd8c5ef0feb49511d6c1298e9619ab4ff",
+    "launcher01/stderr.bin": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "FREEZE.json": "5faed7424ffab374ce81d79defda08e87b5fc44c30e43e9d4d8f130d91a8f4c3",
+    "run_rounding_bridge.py": "262dfc117c34d7ca433a3aec4045581cabb676a4d37ff86226608f29fb120892",
+    "ROUNDING_BRIDGE_ZH.md": "458df53222d09064e576874dc4beeccecc3c95ef71a017a1c9a174ce349cf4c3"
+  },
+  "reconciliation": {
+    "launcher_success": true,
+    "execution_success": true,
+    "matching_freeze": true,
+    "four_progress_lines": true,
+    "stdout_work_matches_result": true,
+    "stdout_runtime_matches_result": true,
+    "stderr_empty": true,
+    "no_row_or_coordinate_reductions_performed_by_readback": true
+  },
+  "result_identity_matches_launcher": {
+    "bytes": 171552,
+    "sha256": "3f62f108974e5b8c0cfb72109f820b6720c987a8dbf9ebdd975f78da4d574508"
+  },
+  "recorded_execution": {
+    "exit_code": 0,
+    "timed_out": false,
+    "automatic_retry": false,
+    "outer_wall_limit_seconds": 90,
+    "outer_elapsed_seconds": 3.740620027994737,
+    "inner_runtime": {
+      "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+      "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+      "elapsed_seconds": 3.6092296950082527,
+      "process_cpu_seconds": 3.590824135,
+      "max_rss_platform_units": 39428,
+      "max_rss_units": "KiB on Linux; platform dependent otherwise",
+      "affinity": [
+        0
+      ],
+      "nice": 10,
+      "rlimit_as": [
+        268435456,
+        268435456
+      ],
+      "rlimit_cpu": [
+        40,
+        40
+      ],
+      "cgroup_quota_claimed": false
+    },
+    "work": {
+      "source_words_checked": 1048576,
+      "pcm_words_decoded": 262144,
+      "pcm_padding_checked": 42421,
+      "target_words_verified": 219723,
+      "baseline_integer_square_terms": 219723,
+      "baseline_float_square_terms": 219723,
+      "baseline_float_sum_terms": 219723,
+      "baseline_rows": 64,
+      "scaled_output_words": 878892,
+      "scaled_output_exact": 878892,
+      "candidate_float_residuals": 878892,
+      "candidate_float_squares": 878892,
+      "candidate_float_sum_terms": 878892,
+      "candidate_rows": 256,
+      "saved_polynomial_evaluations": 256,
+      "new_coordinate_dot_products": 0,
+      "new_model_calls": 0,
+      "new_tanh_calls": 0,
+      "new_fits": 0,
+      "new_inverse_roots": 0,
+      "validation_test_numeric_reads": 0,
+      "image_numeric_reads": 0,
+      "model_weights_written": 0,
+      "prediction_arrays_written": 0,
+      "native_mean_reductions": 5,
+      "native_mean_sum_terms": 320,
+      "input_bytes_first_pass": 9405734,
+      "input_bytes_second_pass": 9405734
+    }
+  },
+  "aggregate_ray_checks": [
+    {
+      "index": 0,
+      "ridge": 0.000001,
+      "alpha": {
+        "numerator": "1",
+        "denominator": "1024"
+      },
+      "valid_scaled_outputs": 219723,
+      "exact_scaled_outputs": 219723,
+      "checks": {
+        "positive_lower": true,
+        "error_nonnegative": true,
+        "exact_lower_equals_B_minus_R": true,
+        "R_at_most_B_quarter": true,
+        "conditional_U_times_AH_equals_lower": true,
+        "cost_threshold_times_LIP_equals_lower": true,
+        "exact_mean_drop_matches_two_aggregate_words": true,
+        "exact_mean_drop_positive": true,
+        "actual_subtracted_drop_positive": true,
+        "all_this_run_valid_scalings_reported_exact": true
+      },
+      "display_approximations": {
+        "F_error_bound": "1.7229186137570194e-17",
+        "F_gain_lower": "1.3615557080542091e-09",
+        "speech_mean_MSE_decrease": "8.3012581583025158e-09",
+        "remaining_quality_cost_strict_upper": "9.7253979146729219e-10"
+      }
+    },
+    {
+      "index": 1,
+      "ridge": 0.001,
+      "alpha": {
+        "numerator": "1",
+        "denominator": "1024"
+      },
+      "valid_scaled_outputs": 219723,
+      "exact_scaled_outputs": 219723,
+      "checks": {
+        "positive_lower": true,
+        "error_nonnegative": true,
+        "exact_lower_equals_B_minus_R": true,
+        "R_at_most_B_quarter": true,
+        "conditional_U_times_AH_equals_lower": true,
+        "cost_threshold_times_LIP_equals_lower": true,
+        "exact_mean_drop_matches_two_aggregate_words": true,
+        "exact_mean_drop_positive": true,
+        "actual_subtracted_drop_positive": true,
+        "all_this_run_valid_scalings_reported_exact": true
+      },
+      "display_approximations": {
+        "F_error_bound": "1.6760094651907534e-17",
+        "F_gain_lower": "9.8713484554976394e-10",
+        "speech_mean_MSE_decrease": "6.437052001671828e-09",
+        "remaining_quality_cost_strict_upper": "7.0509631824983143e-10"
+      }
+    },
+    {
+      "index": 2,
+      "ridge": 1,
+      "alpha": {
+        "numerator": "1",
+        "denominator": "1024"
+      },
+      "valid_scaled_outputs": 219723,
+      "exact_scaled_outputs": 219723,
+      "checks": {
+        "positive_lower": true,
+        "error_nonnegative": true,
+        "exact_lower_equals_B_minus_R": true,
+        "R_at_most_B_quarter": true,
+        "conditional_U_times_AH_equals_lower": true,
+        "cost_threshold_times_LIP_equals_lower": true,
+        "exact_mean_drop_matches_two_aggregate_words": true,
+        "exact_mean_drop_positive": true,
+        "actual_subtracted_drop_positive": true,
+        "all_this_run_valid_scalings_reported_exact": true
+      },
+      "display_approximations": {
+        "F_error_bound": "1.632309963226007e-17",
+        "F_gain_lower": "2.2796906931690534e-10",
+        "speech_mean_MSE_decrease": "1.5458277826188582e-09",
+        "remaining_quality_cost_strict_upper": "1.6283504951207524e-10"
+      }
+    },
+    {
+      "index": 3,
+      "ridge": 1000,
+      "alpha": {
+        "numerator": "1",
+        "denominator": "2"
+      },
+      "valid_scaled_outputs": 219723,
+      "exact_scaled_outputs": 219723,
+      "checks": {
+        "positive_lower": true,
+        "error_nonnegative": true,
+        "exact_lower_equals_B_minus_R": true,
+        "R_at_most_B_quarter": true,
+        "conditional_U_times_AH_equals_lower": true,
+        "cost_threshold_times_LIP_equals_lower": true,
+        "exact_mean_drop_matches_two_aggregate_words": true,
+        "exact_mean_drop_positive": true,
+        "actual_subtracted_drop_positive": true,
+        "all_this_run_valid_scalings_reported_exact": true
+      },
+      "display_approximations": {
+        "F_error_bound": "1.7503214448529807e-17",
+        "F_gain_lower": "2.7875397051138745e-10",
+        "speech_mean_MSE_decrease": "1.9622853481005009e-09",
+        "remaining_quality_cost_strict_upper": "1.9910997893670535e-10"
+      }
+    }
+  ],
+  "executor_input_attestation": {
+    "input_identity_before_after_equal": true,
+    "source_identity_before_after_equal": true,
+    "raw_numeric_inputs_independently_reopened_by_reviewer": false,
+    "note": "Current source hashes were independently checked. The numerical-input pre/post identity observations are the pinned executor's recorded attestations, not a second raw-data hash pass by this reviewer."
+  },
+  "qualification": {
+    "fixed_saved_development_data_only": true,
+    "actual_scalar_output_and_quality_execution": true,
+    "uniform_F_bound_for_actual_quality_words": true,
+    "actual_F_scalar_or_H_inverse_executed": false,
+    "torch_or_numpy_reduction_qualified": false,
+    "tensor_weight_mapping_qualified": false,
+    "actual_cost_to_quality_mapping_measured": false,
+    "fresh_cross_source_adoption": false,
+    "production_adoption_authorized": false
+  },
+  "conclusions": [
+    "All four stored aggregate B-R values are strictly positive, obey R<=B/4, and satisfy the stored exact conditional-U and remaining-cost identities.",
+    "The two saved aggregate mean-MSE words reproduce each stated exact positive decrease; the separately saved floating subtraction word is positive.",
+    "The executor reports exact rational signed scaling for 878892 of 878892 valid outputs in this one frozen execution. This is not general hardware or all-operation rounding qualification.",
+    "Uniformity remains over the original admissible fixed image laws for this fixed saved development objective. The positive F quantities are mathematical bounds on the actual quality words; F evaluation and H inverse execution did not occur.",
+    "No tensor mapping, NumPy/Torch reduction, actual added-cost mapping, new-source adoption or production qualification is granted."
+  ],
+  "reviewer_work": {
+    "raw_coordinate_reads": 0,
+    "model_calls": 0,
+    "evaluator_executions": 0,
+    "row_oracle_replays": 0,
+    "quality_error_aggregate_reductions": 0,
+    "aggregate_ray_identity_checks": 4,
+    "source_or_candidate_changes": 0,
+    "existing_result_or_stream_changes": 0,
+    "readback_report_created": true
+  }
+}
