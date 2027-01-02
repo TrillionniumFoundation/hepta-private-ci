@@ -1,0 +1,287 @@
+{
+  "schema": "hepta.logit-heat-quotient.independent-diagnostics.v1",
+  "declared_date": "2027-01-02 America/New_York",
+  "scope": "One predeclared CPU diagnostic run, no training or parameter search. Finite-difference PDE/BSDE checks, direct positive-probability inversion and explicit counterexamples. Numerical observations are not outward-rounded proofs.",
+  "precision_decimal_digits": 90,
+  "output_decimal_digits": 95,
+  "field": {
+    "sigma": "0.6",
+    "terminal_time": "1",
+    "terminal_variance": "0.7",
+    "centers": [
+      [
+        "-1",
+        "-0.4"
+      ],
+      [
+        "-0.1",
+        "1"
+      ],
+      [
+        "0.8",
+        "-0.7"
+      ],
+      [
+        "1.2",
+        "0.6"
+      ]
+    ],
+    "masses": [
+      "1",
+      "1.5",
+      "0.75",
+      "1.25"
+    ],
+    "readout": [
+      [
+        "1.2",
+        "-0.3",
+        "-0.9"
+      ],
+      [
+        "-0.7",
+        "1.1",
+        "-0.4"
+      ],
+      [
+        "0.2",
+        "-0.8",
+        "0.6"
+      ],
+      [
+        "1",
+        "0.4",
+        "-1.4"
+      ]
+    ],
+    "forward_A": [
+      [
+        "0.7",
+        "-0.4",
+        "0.2"
+      ],
+      [
+        "-0.3",
+        "0.5",
+        "0.1"
+      ]
+    ]
+  },
+  "pde": {
+    "times": [
+      "0.2",
+      "0.5",
+      "0.8"
+    ],
+    "points": [
+      [
+        "-0.9",
+        "-0.5"
+      ],
+      [
+        "-0.2",
+        "0.8"
+      ],
+      [
+        "0.3",
+        "0.2"
+      ],
+      [
+        "0.8",
+        "-0.4"
+      ],
+      [
+        "1.1",
+        "0.7"
+      ]
+    ],
+    "fd_steps": [
+      "1/16",
+      "1/32",
+      "1/64",
+      "1/128",
+      "1/256"
+    ],
+    "time_step_equals_spatial_step": true,
+    "reference": "All t derivatives, gradients and Laplacians are central differences of direct heat/softmax values. The expected BSDE uses separate analytic first derivatives only.",
+    "negative_controls": [
+      "omit_softmax_curvature",
+      "reverse_softmax_curvature_sign"
+    ],
+    "acceptance": {
+      "final_max_heat_residual_below": "0.0001",
+      "final_max_logit_pde_residual_below": "0.0001",
+      "final_max_bsde_drift_error_below": "0.0001",
+      "last_order_interval": [
+        "1.7",
+        "2.3"
+      ],
+      "wrong_driver_to_correct_error_ratio_above": "50",
+      "nonzero_curvature_max_above": "0.0001",
+      "mixed_logH_derivative_max_above": "0.001",
+      "forward_field_jacobian_max_above": "0.001"
+    }
+  },
+  "reconstruction": {
+    "time": "0.3",
+    "query_at_centers": true,
+    "observed_positive_probabilities": [
+      [
+        "0.62",
+        "0.25",
+        "0.13"
+      ],
+      [
+        "0.15",
+        "0.7",
+        "0.15"
+      ],
+      [
+        "0.2",
+        "0.18",
+        "0.62"
+      ],
+      [
+        "0.5",
+        "0.3",
+        "0.2"
+      ]
+    ],
+    "absolute_residual_tolerance": "1e-70",
+    "gauge_offsets": [
+      "0.4",
+      "-0.2",
+      "0.3",
+      "0.1"
+    ],
+    "protection_indices": [
+      0,
+      1
+    ],
+    "edit_indices": [
+      2,
+      3
+    ],
+    "edit_centered_logit_deltas": [
+      [
+        "0.3",
+        "-0.1",
+        "-0.2"
+      ],
+      [
+        "-0.15",
+        "0.25",
+        "-0.1"
+      ]
+    ]
+  },
+  "conditioning": {
+    "separations": [
+      "1",
+      "0.1",
+      "0.01",
+      "0.001",
+      "0.0001"
+    ],
+    "variance": "1",
+    "readout": [
+      [
+        "0.4",
+        "-0.4"
+      ],
+      [
+        "-0.4",
+        "0.4"
+      ]
+    ],
+    "probability_noise": "1e-8"
+  },
+  "singularity": {
+    "epsilons": [
+      "0.1",
+      "0.001",
+      "0.000001",
+      "0.000000001"
+    ],
+    "fixed_tangent_z": "0.2",
+    "bounded_logit_gradient": "0.3",
+    "sigma": "0.6"
+  },
+  "capacity": {
+    "gate_count": 2,
+    "classes": 3,
+    "centers": [
+      "-1",
+      "1"
+    ],
+    "instantaneous_variance": "1",
+    "class_locations": [
+      "0.2",
+      "0.5",
+      "0.8"
+    ],
+    "beta": "80",
+    "confidence_threshold": "0.5",
+    "binary_ABA_locations": [
+      "0.2",
+      "0.5",
+      "0.8"
+    ],
+    "binary_ABA_margin": "1"
+  },
+  "objective_probe": {
+    "weights": [
+      "1",
+      "2",
+      "1",
+      "3"
+    ],
+    "class_labels": [
+      0,
+      1,
+      2,
+      0
+    ],
+    "C": "1",
+    "normalization": "F=weighted_mean_NLL+||B||_F^2/(2*C*W)",
+    "direction": [
+      [
+        "0.2",
+        "-0.3",
+        "0.1"
+      ],
+      [
+        "-0.4",
+        "0.15",
+        "0.25"
+      ],
+      [
+        "0.1",
+        "0.2",
+        "-0.3"
+      ],
+      [
+        "-0.1",
+        "0.05",
+        "0.05"
+      ]
+    ],
+    "fd_steps": [
+      "1/100",
+      "1/200",
+      "1/400"
+    ],
+    "final_directional_derivative_error_below": "0.00001",
+    "final_directional_hessian_error_below": "0.00001"
+  },
+  "failure_policy": "Preserve all outcomes and source identities. No change of gates, readout, thresholds or step schedule after first execution; unexpected implementation failure would be separately versioned rather than overwritten.",
+  "claims_excluded": [
+    "arbitrary Transformer weight recovery",
+    "original Gaussian probability mixture unchanged",
+    "global epsilon-optimal training",
+    "global uniqueness without a solution class",
+    "ideal-Gaussian outward interval guarantee",
+    "decentralized speedup",
+    "new digits training result"
+  ]
+}
