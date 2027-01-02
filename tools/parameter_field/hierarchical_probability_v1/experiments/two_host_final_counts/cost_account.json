@@ -1,0 +1,114 @@
+{
+  "schema": "hepta.two-host-digits.end-to-end-cost.v1",
+  "status": "verified",
+  "task": "80a60dcb04f5-distributed-digits-v1",
+  "observed_interval_start_utc": "2027-01-02T12:54:27.156Z",
+  "verified_end_utc": "2027-01-02T13:00:41.257159+00:00",
+  "first_hardware_request_to_verified_seconds": 374.10115909576416,
+  "frozen_protocol_to_verified_seconds": 93.32617592811584,
+  "launch_dispatch_to_collector_verified_seconds": 73.72715902328491,
+  "parallel_launch_call_window_seconds": 13.355000019073486,
+  "parallel_download_call_window_seconds": 2.687000036239624,
+  "launch_dispatch_to_last_artifact_download_seconds": 46.319000005722046,
+  "first_worker_start_to_last_worker_end_seconds_cross_host_UTC": 6.796053886413574,
+  "worker_science_interval_overlap_seconds_cross_host_UTC": 0,
+  "local_collector_process_wall_seconds": 3.64281916199252,
+  "programmatic_preparation_wall_seconds_after_imports": 0.1833525020047091,
+  "scope": {
+    "hardware_to_verified": "includes source/protocol preparation, ENOSPC recovery and orchestration gaps",
+    "launch_to_verified": "includes upload, dispatch, remote work, observation, download and full collector",
+    "roundtrip": "application tool roundtrip, not pure network-transfer time",
+    "cross_host_clock": "host UTC stamps not independently clock-synchronized; local request elapsed is authoritative",
+    "byte_scope": "logical stdin/artifact/tool-text bytes; TCP/TLS/MCP envelope traffic not measured"
+  },
+  "bytes": {
+    "decoded_bundle_per_host": 198754,
+    "decoded_bundle_both_hosts": 397508,
+    "base64_request_stdin_total": 531406,
+    "bootstrap_source_argv_total_utf8": 5796,
+    "raw_count_download_total": 42915,
+    "raw_counts_and_receipts_download_total": 48159,
+    "download_response_text_total": 51442,
+    "duplicate_stdout_download_total": 5480
+  },
+  "hosts": {
+    "rog": {
+      "job_id": "1a2d67be1d3-2493-1dc6",
+      "idempotency_key": "pft-80a60dcb-distributed-digits-v1-rog",
+      "durable_state": "succeeded",
+      "automatic_retry": false,
+      "science_executions": 1,
+      "cpu": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",
+      "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+      "samples": 337,
+      "raw_W": "337",
+      "launch_with_upload_roundtrip_seconds": 6.317,
+      "remote_bootstrap_total_wall_seconds": 0.23489653499564156,
+      "remote_input_prepare_wall_seconds": 0.020559627999318764,
+      "worker_admission_wall_seconds": 0.033654361992375925,
+      "worker_count_wall_seconds": 0.09706999899935909,
+      "worker_count_cpu_seconds": 0.09700523500000001,
+      "worker_total_wall_seconds_after_imports": 0.1315453279967187,
+      "status_roundtrip_seconds": 1.641,
+      "raw_artifact_download_roundtrip_seconds": 2.558,
+      "budgeted_operations_including_admission": 64757,
+      "stdin_bytes": 265701,
+      "raw_count_bytes": 18328,
+      "decoded_bundle_bytes": 198754
+    },
+    "desktop": {
+      "job_id": "1a2d67bf5f9-2493-1dc7",
+      "idempotency_key": "pft-80a60dcb-distributed-digits-v1-desktop",
+      "durable_state": "succeeded",
+      "automatic_retry": false,
+      "science_executions": 1,
+      "cpu": "Intel(R) Xeon(R) CPU E5-2673 v3 @ 2.40GHz",
+      "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+      "samples": 1010,
+      "raw_W": "1010",
+      "launch_with_upload_roundtrip_seconds": 13.355,
+      "remote_bootstrap_total_wall_seconds": 1.5534398419986246,
+      "remote_input_prepare_wall_seconds": 0.034688672007177956,
+      "worker_admission_wall_seconds": 0.16561763601202983,
+      "worker_count_wall_seconds": 1.2052993249963038,
+      "worker_count_cpu_seconds": 1.205290486,
+      "worker_total_wall_seconds_after_imports": 1.3739681290026056,
+      "status_roundtrip_seconds": 1.702,
+      "raw_artifact_download_roundtrip_seconds": 2.687,
+      "budgeted_operations_including_admission": 169650,
+      "stdin_bytes": 265705,
+      "raw_count_bytes": 24587,
+      "decoded_bundle_bytes": 198754
+    }
+  },
+  "claims": {
+    "real_two_host_heterogeneous_CPU_shards": true,
+    "complete_fixed_data_count_aggregation_verified": true,
+    "simultaneous_scientific_execution_demonstrated": false,
+    "end_to_end_speedup_demonstrated": false,
+    "privacy_preserving_decentralization_demonstrated": false,
+    "native_HIA_execution": false
+  },
+  "blockers_observed": [
+    {
+      "item": "shared_workspace_ENOSPC",
+      "resolution": "coordinator-authorized independent /tmp tmpfs; originals retained"
+    },
+    {
+      "item": "first_ROG_hardware_snapshot_connection_closed",
+      "resolution": "read-only retry succeeded; no science retried"
+    },
+    {
+      "item": "dispatch_cost_dominates_subsecond_shard",
+      "status": "open for efficient production execution"
+    },
+    {
+      "item": "unequal_hardware_static_1_to_3_partition",
+      "status": "correctness established; optimal balance unproven"
+    },
+    {
+      "item": "full_dataset_disclosure_and_recomputing_verifier",
+      "status": "privacy/performance requirements remain separate"
+    }
+  ]
+}

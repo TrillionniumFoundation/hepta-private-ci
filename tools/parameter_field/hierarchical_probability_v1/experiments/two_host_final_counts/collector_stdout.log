@@ -1,0 +1,175 @@
+{
+  "schema": "hepta.two-host-digits.collector-verification.v1",
+  "status": "verified",
+  "start_utc": "2027-01-02T13:00:37.898044+00:00",
+  "end_utc": "2027-01-02T13:00:41.241308+00:00",
+  "protocol_sha256": "1d762b980f079c8e1a7a9508d274d736a310e1c3b835db35cbb7655f4f4d204d",
+  "bundle_manifest_sha256": "ab6593e8d757cbca824851f570925bebf2e33a51c9859cf713426ccac5a7dcfe",
+  "parent": "d3514a0c43547b36ee13a1451e62dfd937095d37ef90d95d9be3a30118dcefc0",
+  "dataset": "607df1af5a4c76e61d2f232db68fb690976730e82721191e33e2d2f24fb3c574",
+  "rows": 1347,
+  "raw_weight": "1347",
+  "hosts": {
+    "rog": {
+      "rows": 337,
+      "raw_weight": "337",
+      "hostname": "qian-qi-ROG-Flow-Z13-GZ302EA-GZ302EA",
+      "cpu_model": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",
+      "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+      "budget": {
+        "arithmetic_operations": 64757,
+        "input_bits_limit": 1024,
+        "operation_limit": 2000000,
+        "operation_scope": "Budget.op calls; parsing, control flow, hashing and IO require wall accounting",
+        "peak_value_bits": 331,
+        "profile": "hierarchical-fixed-rational-gates-v1",
+        "temporary_bits_limit": 8194,
+        "value_bits_limit": 4096
+      },
+      "science_cost": {
+        "admission_budget_operations": 11226,
+        "admission_wall_seconds": 0.033654361992375925,
+        "count_budget_operations": 53531,
+        "count_cpu_seconds": 0.09700523500000001,
+        "count_wall_seconds": 0.09706999899935909,
+        "peak_rss_platform_units": 24960,
+        "serialize_and_postcheck_wall_seconds": 0.0008209670049836859,
+        "worker_cpu_seconds_after_imports": 0.134852568,
+        "worker_wall_seconds_after_imports": 0.1315453279967187
+      }
+    },
+    "desktop": {
+      "rows": 1010,
+      "raw_weight": "1010",
+      "hostname": "qian-qi",
+      "cpu_model": "Intel(R) Xeon(R) CPU E5-2673 v3 @ 2.40GHz",
+      "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+      "budget": {
+        "arithmetic_operations": 169650,
+        "input_bits_limit": 1024,
+        "operation_limit": 2000000,
+        "operation_scope": "Budget.op calls; parsing, control flow, hashing and IO require wall accounting",
+        "peak_value_bits": 331,
+        "profile": "hierarchical-fixed-rational-gates-v1",
+        "temporary_bits_limit": 8194,
+        "value_bits_limit": 4096
+      },
+      "science_cost": {
+        "admission_budget_operations": 11226,
+        "admission_wall_seconds": 0.16561763601202983,
+        "count_budget_operations": 158424,
+        "count_cpu_seconds": 1.205290486,
+        "count_wall_seconds": 1.2052993249963038,
+        "peak_rss_platform_units": 23084,
+        "serialize_and_postcheck_wall_seconds": 0.003051167994271964,
+        "worker_cpu_seconds_after_imports": 1.37948957,
+        "worker_wall_seconds_after_imports": 1.3739681290026056
+      }
+    }
+  },
+  "checks": {
+    "same_parent": true,
+    "same_frozen_sources": true,
+    "same_full_dataset": true,
+    "complete_disjoint_coverage": true,
+    "original_training_IDs": true,
+    "raw_W_337_plus_1010_equals_1347": true,
+    "no_average_of_local_means": true,
+    "core_full_recomputation": true,
+    "independent_binary64_path_decode": true,
+    "independent_per_row_count_enclosure": true,
+    "independent_directed_gap_DP": true,
+    "exact_saved_gap_equality": true
+  },
+  "negative_controls": [
+    {
+      "case": "different_parent",
+      "status": "rejected",
+      "reason": "summary identities"
+    },
+    {
+      "case": "duplicate_shard",
+      "status": "rejected",
+      "reason": "exact-once hosts"
+    },
+    {
+      "case": "missing_sample",
+      "status": "rejected",
+      "reason": "assigned exact-once IDs"
+    },
+    {
+      "case": "wrong_raw_W",
+      "status": "rejected",
+      "reason": "same full dataset and original raw W"
+    },
+    {
+      "case": "different_protocol",
+      "status": "rejected",
+      "reason": "frozen source binding"
+    },
+    {
+      "case": "mass_preserving_one_grid_count_tamper",
+      "status": "rejected",
+      "reason": "interval counts disagree with current data"
+    },
+    {
+      "case": "duplicate_JSON_key",
+      "status": "rejected",
+      "reason": "duplicate JSON key"
+    }
+  ],
+  "gap": {
+    "status": "conditional_count_interval_gap",
+    "raw_lower": "5222586315812928572984377932843/39614081257132168796771975168",
+    "raw_upper": "5222586315812928572984377935713/39614081257132168796771975168",
+    "mean_lower": "1740862105270976190994792644281/17786722484452343789750616850432",
+    "mean_upper": "5222586315812928572984377935713/53360167453357031369251850551296",
+    "raw_count_l1_error": "5783/79228162514264337593543950336",
+    "active_internal_nodes": 9,
+    "rounding_precision": 96
+  },
+  "gap_mean_upper_float_display_only": 0.0978742489962775,
+  "epsilon_optimal": true,
+  "downloaded_raw_counts": {
+    "rog": {
+      "raw_bytes": 18328,
+      "sha256": "782ce48168b431ac1c96c8a6b4da2a22b95fc5c3a54d14732c593f0257d27d45"
+    },
+    "desktop": {
+      "raw_bytes": 24587,
+      "sha256": "9f8a2d30f060f906d43cdd10aa47e1bea0ae2a646a546be4f1a5f18e53e84dbd"
+    }
+  },
+  "merged_counts": {
+    "bytes": 21032,
+    "sha256": "caca4e153c2a84c9c6ab423a54dfe983525cc66af76a599f2fba19e27f70f702"
+  },
+  "core_budget": {
+    "profile": "hierarchical-fixed-rational-gates-v1",
+    "arithmetic_operations": 229110,
+    "peak_value_bits": 331,
+    "operation_limit": 2000000,
+    "input_bits_limit": 1024,
+    "value_bits_limit": 4096,
+    "temporary_bits_limit": 8194,
+    "operation_scope": "Budget.op calls; parsing, control flow, hashing and IO require wall accounting"
+  },
+  "cost": {
+    "admission_wall_seconds": 0.379626099995221,
+    "download_admission_and_merge_wall_seconds": 0.04097147300490178,
+    "full_core_recompute_wall_seconds": 1.4529952079901705,
+    "core_gap_wall_seconds": 0.020490203009103425,
+    "independent_oracle_wall_seconds": 0.23722116700082552,
+    "negative_control_wall_seconds": 1.2104234250000445,
+    "collector_wall_seconds_after_imports": 3.343446872997447,
+    "collector_cpu_seconds_after_imports": 3.337210057,
+    "admission_and_merge_operations": 14178,
+    "peak_rss_platform_units": 17408
+  },
+  "limitations": [
+    "Public fixed gates are disclosed to both hosts for shared dataset identity.",
+    "Verifier repeats all counting; this run qualifies correctness and does not prove speedup.",
+    "Heterogeneous CPU/Python execution; not GPU or native HIA.",
+    "Hashes bind retained bytes but are not hostile-host execution attestation."
+  ]
+}
