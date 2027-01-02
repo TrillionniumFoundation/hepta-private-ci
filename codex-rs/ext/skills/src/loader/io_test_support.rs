@@ -42,6 +42,10 @@ pub(crate) struct RecordingFileSystem<'a> {
     pub(super) blocked_walk_root: Option<PathUri>,
     pub(super) blocked_walk_gate: Semaphore,
     pub(super) walk_started: Notify,
+    paused_read_path: Option<PathUri>,
+    paused_read_claimed: AtomicBool,
+    pub(crate) paused_read_finished: Notify,
+    pub(crate) paused_read_gate: Semaphore,
 }
 
 #[derive(Debug, PartialEq, Eq)]
@@ -70,7 +74,20 @@ impl<'a> RecordingFileSystem<'a> {
             blocked_walk_root: None,
             blocked_walk_gate: Semaphore::new(/*permits*/ 0),
             walk_started: Notify::new(),
+            paused_read_path: None,
+            paused_read_claimed: AtomicBool::new(/*v*/ false),
+            paused_read_finished: Notify::new(),
+            paused_read_gate: Semaphore::new(/*permits*/ 0),
         }
+    }
+
+    pub(crate) fn for_paused_first_read(
+        inner: &'a dyn ExecutorFileSystem,
+        path: PathUri,
+    ) -> Self {
+        let mut file_system = Self::new(inner, ManifestMetadataBehavior::Immediate);
+        file_system.paused_read_path = Some(path);
+        file_system
     }
 
     pub(crate) fn for_authorized_read(
@@ -142,7 +159,22 @@ impl ExecutorFileSystem for RecordingFileSystem<'_> {
             self.skill_read_started.store(true, Ordering::Release);
             self.skill_read_started_notify.notify_waiters();
         }
-        self.inner.read_file(path, options, sandbox)
+        let read = self.inner.read_file(path, options, sandbox);
+        if self.paused_read_path.as_ref() == Some(path)
+            && !self.paused_read_claimed.swap(true, Ordering::AcqRel)
+        {
+            return Box::pin(async move {
+                let contents = read.await?;
+                self.paused_read_finished.notify_one();
+                self.paused_read_gate
+                    .acquire()
+                    .await
+                    .expect("paused read gate should remain open")
+                    .forget();
+                Ok(contents)
+            });
+        }
+        read
     }
 
     fn read_file_bounded_authorized<'a>(

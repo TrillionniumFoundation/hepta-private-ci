@@ -76,7 +76,8 @@ pub struct HostSkillsService {
     codex_home: AbsolutePathBuf,
     restriction_product: Option<Product>,
     extra_roots: RwLock<Vec<AbsolutePathBuf>>,
-    cache_by_cwd: RwLock<HashMap<AbsolutePathBuf, HostSkillsSnapshot>>,
+    // Cache only through these cells: invalidation retires an in-flight cell, so its
+    // completion cannot republish an old snapshot into another cache.
     cache_by_config: RwLock<HashMap<ConfigSkillsCacheKey, Arc<OnceCell<HostSkillsSnapshot>>>>,
     // Shared across cwds so root scheduling cannot multiply per-root I/O fanout.
     root_scan_slots: Arc<Semaphore>,
@@ -123,7 +124,6 @@ impl HostSkillsService {
             codex_home,
             restriction_product,
             extra_roots: RwLock::new(Vec::new()),
-            cache_by_cwd: RwLock::new(HashMap::new()),
             cache_by_config: RwLock::new(HashMap::new()),
             root_scan_slots: Arc::new(Semaphore::new(MAX_CONCURRENT_ROOT_SCANS)),
         };
@@ -244,14 +244,7 @@ impl HostSkillsService {
         if bundled_skills_enabled {
             self.ensure_system_skills_installed();
         }
-        let use_cwd_cache = fs.is_some();
-        let cache_snapshot_by_cwd = use_cwd_cache && input.effective_skill_roots.is_empty();
-        if cache_snapshot_by_cwd
-            && !force_reload
-            && let Some(snapshot) = self.cached_snapshot_for_cwd(&input.cwd)
-        {
-            return snapshot;
-        }
+        let use_config_cache = fs.is_some();
 
         let mut roots = resolve_skill_roots(
             fs.clone(),
@@ -265,7 +258,7 @@ impl HostSkillsService {
             roots.retain(|root| root.scope != SkillScope::System);
         }
         let skill_config_rules = skill_config_rules_from_stack(&input.config_layer_stack);
-        let snapshot = if use_cwd_cache {
+        if use_config_cache {
             let cache_key = config_skills_cache_key(
                 &roots,
                 &skill_config_rules,
@@ -285,15 +278,7 @@ impl HostSkillsService {
                 self.build_skill_outcome(input, roots, &skill_config_rules, request_root_snapshots)
                     .await,
             ))
-        };
-        if cache_snapshot_by_cwd {
-            let mut cache = self
-                .cache_by_cwd
-                .write()
-                .unwrap_or_else(std::sync::PoisonError::into_inner);
-            cache.insert(input.cwd.clone(), snapshot.clone());
         }
-        snapshot
     }
 
     async fn snapshot_for_skill_roots(
@@ -365,16 +350,7 @@ impl HostSkillsService {
     }
 
     pub fn clear_cache(&self) {
-        let cleared_cwd = {
-            let mut cache = self
-                .cache_by_cwd
-                .write()
-                .unwrap_or_else(std::sync::PoisonError::into_inner);
-            let cleared = cache.len();
-            cache.clear();
-            cleared
-        };
-        let cleared_config = {
+        let cleared = {
             let mut cache = self
                 .cache_by_config
                 .write()
@@ -383,15 +359,7 @@ impl HostSkillsService {
             cache.clear();
             cleared
         };
-        let cleared = cleared_cwd + cleared_config;
         info!("skills cache cleared ({cleared} entries)");
-    }
-
-    fn cached_snapshot_for_cwd(&self, cwd: &AbsolutePathBuf) -> Option<HostSkillsSnapshot> {
-        match self.cache_by_cwd.read() {
-            Ok(cache) => cache.get(cwd).cloned(),
-            Err(err) => err.into_inner().get(cwd).cloned(),
-        }
     }
 
     fn cached_snapshot_for_config(
@@ -517,3 +485,7 @@ pub(crate) fn config_skill_root_cache_key(root: &HostSkillRoot) -> ConfigSkillRo
 #[cfg(test)]
 #[path = "host_service_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "host_service_invalidation_tests.rs"]
+mod invalidation_tests;
