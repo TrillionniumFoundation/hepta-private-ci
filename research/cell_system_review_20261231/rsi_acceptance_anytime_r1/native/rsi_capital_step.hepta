@@ -1,0 +1,40 @@
+hia-asm.v1 hepta.hia.program.v8 rsi_capital_step
+fn rsi_capital_step(capital:u64,x_offset:u64,delta_offset:u64,bet_index:u64,inverse_alpha:u64) -> (u64) effects(trap) entry(entry)
+block entry(capital:u64,x_offset:u64,delta_offset:u64,bet_index:u64,inverse_alpha:u64)
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  two:u64 = const() {"value":2}
+  three:u64 = const() {"value":3}
+  max_d:u64 = const() {"value":1048576}
+  max_score:u64 = const() {"value":131072}
+  base_shift:u64 = const() {"value":17}
+  cap_scale:u64 = const() {"value":262144}
+  invalid:u64 = const() {"value":4611686018427387904}
+  d_low:bool = compare.ge(inverse_alpha,two)
+  d_high:bool = compare.le(inverse_alpha,max_d)
+  d_ok:bool = bool.and(d_low,d_high)
+  safe_d:u64 = select(d_ok,inverse_alpha,two)
+  cap:u64 = int.mul.checked(safe_d,cap_scale)
+  capital_ok:bool = compare.le(capital,cap)
+  x_ok:bool = compare.le(x_offset,max_score)
+  delta_ok:bool = compare.le(delta_offset,max_score)
+  index_ok:bool = compare.le(bet_index,three)
+  shape_0:bool = bool.and(d_ok,capital_ok)
+  shape_1:bool = bool.and(x_ok,delta_ok)
+  shape_2:bool = bool.and(shape_0,shape_1)
+  valid:bool = bool.and(shape_2,index_ok)
+  safe_capital:u64 = select(valid,capital,zero)
+  safe_x:u64 = select(valid,x_offset,zero)
+  safe_delta:u64 = select(valid,delta_offset,zero)
+  safe_index:u64 = select(valid,bet_index,zero)
+  shift:u64 = int.add.checked(base_shift,safe_index)
+  denominator:u64 = int.shl.checked(one,shift)
+  numerator_head:u64 = int.add.checked(denominator,safe_x)
+  numerator:u64 = int.sub.checked(numerator_head,safe_delta)
+  product:u64 = int.mul.checked(safe_capital,numerator)
+  lower:u64 = int.shr.checked(product,shift)
+  within_cap:bool = compare.le(lower,cap)
+  bounded:u64 = select(within_cap,lower,cap)
+  result:u64 = select(valid,bounded,invalid)
+  ret(result)
+end

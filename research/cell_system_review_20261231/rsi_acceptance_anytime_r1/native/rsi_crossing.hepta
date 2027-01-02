@@ -1,0 +1,38 @@
+hia-asm.v1 hepta.hia.program.v8 rsi_crossing
+fn rsi_crossing(c0:u64,c1:u64,c2:u64,c3:u64,inverse_alpha:u64,already_crossed:u64) -> (u64) effects(trap) entry(entry)
+block entry(c0:u64,c1:u64,c2:u64,c3:u64,inverse_alpha:u64,already_crossed:u64)
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  two:u64 = const() {"value":2}
+  max_d:u64 = const() {"value":1048576}
+  cap_scale:u64 = const() {"value":262144}
+  invalid:u64 = const() {"value":4611686018427387904}
+  d_low:bool = compare.ge(inverse_alpha,two)
+  d_high:bool = compare.le(inverse_alpha,max_d)
+  d_ok:bool = bool.and(d_low,d_high)
+  safe_d:u64 = select(d_ok,inverse_alpha,two)
+  cap:u64 = int.mul.wrap(safe_d,cap_scale)
+  c0_ok:bool = compare.le(c0,cap)
+  c1_ok:bool = compare.le(c1,cap)
+  c2_ok:bool = compare.le(c2,cap)
+  c3_ok:bool = compare.le(c3,cap)
+  flag_ok:bool = compare.le(already_crossed,one)
+  pair_0:bool = bool.and(c0_ok,c1_ok)
+  pair_1:bool = bool.and(c2_ok,c3_ok)
+  capitals_ok:bool = bool.and(pair_0,pair_1)
+  header_ok:bool = bool.and(d_ok,flag_ok)
+  valid:bool = bool.and(capitals_ok,header_ok)
+  v0:u64 = select(valid,c0,zero)
+  v1:u64 = select(valid,c1,zero)
+  v2:u64 = select(valid,c2,zero)
+  v3:u64 = select(valid,c3,zero)
+  sum_0:u64 = int.add.checked(v0,v1)
+  sum_1:u64 = int.add.checked(v2,v3)
+  sum:u64 = int.add.checked(sum_0,sum_1)
+  crossing:bool = compare.ge(sum,cap)
+  crossed:bool = compare.eq(already_crossed,one)
+  sticky:bool = bool.or(crossing,crossed)
+  decision:u64 = select(sticky,one,zero)
+  result:u64 = select(valid,decision,invalid)
+  ret(result)
+end
