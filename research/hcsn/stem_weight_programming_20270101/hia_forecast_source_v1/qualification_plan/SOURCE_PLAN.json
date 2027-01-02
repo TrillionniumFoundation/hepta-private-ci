@@ -1,0 +1,110 @@
+{
+  "schema": "hepta.hia.forecast-source.qualification-plan.v1",
+  "status": "frozen_unexecuted",
+  "authored_base": "2eadb0889d28bdbdb4121770419dedff8b3efcd4",
+  "source_candidate": "96111db3c71bcf8aa056797ef79927b72a317c4c",
+  "execution_aggregate": "47054355a2590f50ec247c13a787afa886d7c58c",
+  "execution_tree": "dcd2abe1254891b52d2fc2b4ed569f16e50fe7e2",
+  "source_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "-v",
+    "test_gaussian_cfg_source_revision",
+    "test_gaussian_cfg_route",
+    "test_gaussian_forecast_registration",
+    "test_python_consumer_source_revision",
+    "test_gaussian_pairwise_registration",
+    "test_neuron_phase_belief_registration",
+    "test_memory_projection_digest_source",
+    "test_memory_projection_digest_composition",
+    "test_validation_matrix.MatrixTests.test_current_complete_matrix_covers_core_both_modes_and_sdk_default",
+    "test_validation_matrix.MatrixTests.test_current_manifest_modes_cover_the_same_union_and_archive_is_explicit"
+  ],
+  "source_selectors": [
+    {
+      "selector": "test_gaussian_cfg_source_revision",
+      "expected_methods": 7
+    },
+    {
+      "selector": "test_gaussian_cfg_route",
+      "expected_methods": 3
+    },
+    {
+      "selector": "test_gaussian_forecast_registration",
+      "expected_methods": 4
+    },
+    {
+      "selector": "test_python_consumer_source_revision",
+      "expected_methods": 2
+    },
+    {
+      "selector": "test_gaussian_pairwise_registration",
+      "expected_methods": 20
+    },
+    {
+      "selector": "test_neuron_phase_belief_registration",
+      "expected_methods": 30
+    },
+    {
+      "selector": "test_memory_projection_digest_source",
+      "expected_methods": 5
+    },
+    {
+      "selector": "test_memory_projection_digest_composition",
+      "expected_methods": 8
+    },
+    {
+      "selector": "test_validation_matrix.MatrixTests.test_current_complete_matrix_covers_core_both_modes_and_sdk_default",
+      "expected_methods": 1
+    },
+    {
+      "selector": "test_validation_matrix.MatrixTests.test_current_manifest_modes_cover_the_same_union_and_archive_is_explicit",
+      "expected_methods": 1
+    }
+  ],
+  "expected_source_tests": 81,
+  "reader_command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "hia/tests",
+    "-p",
+    "test_gaussian_native_reader_contracts.py",
+    "-v"
+  ],
+  "expected_reader_tests": 5,
+  "requirements": {
+    "exit_code": 0,
+    "skipped": 0,
+    "failures": 0,
+    "errors": 0,
+    "expected_failures": 0,
+    "unexpected_successes": 0,
+    "retries": 0
+  },
+  "environment": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONPATH": [
+      "<repo>/hia",
+      "<repo>/hia/tests"
+    ],
+    "python_optimize": 0
+  },
+  "platform": "Linux; Python 3.12; Git; standard library and frozen repository modules",
+  "hosted_guard": {
+    "pull_request": 8951,
+    "action": "synchronize",
+    "before": "703718b8808df99c9e36f888d806ea12d1e6aa20",
+    "run_attempt": 1
+  },
+  "whole_product_qualified": false,
+  "historical_qualification_transferred": false,
+  "native_qualification_transferred": false,
+  "source_tests_executed": 0,
+  "native_calls": 0
+}
