@@ -1,0 +1,19 @@
+{
+  "schema": "hepta.pythia-ar.runtime-admission.v1",
+  "runtime_versions": {
+    "numpy": "2.4.6",
+    "torch": "2.14.1+cpu",
+    "transformers": "5.24.1",
+    "tokenizers": "0.23.3",
+    "safetensors": "0.8.0",
+    "huggingface-hub": "1.33.0",
+    "pyarrow": "23.0.1"
+  },
+  "python_major_minor": [
+    3,
+    13
+  ],
+  "scope": "pre-existing runtime versions checked before reading new corpus rows or loading model; no package installs in runner",
+  "backbone_pins": "PROTOCOL.json.model.files",
+  "difference_from_saved_head": "old actual head construction NumPy1.26.4; full backbone validation uses originally reported R17 NumPy2.4.6 and records resulting hidden/cell arithmetic differences"
+}

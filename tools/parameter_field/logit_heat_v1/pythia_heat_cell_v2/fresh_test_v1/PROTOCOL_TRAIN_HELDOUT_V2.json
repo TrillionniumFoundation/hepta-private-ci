@@ -1,0 +1,98 @@
+{
+  "schema": "hepta.pythia-train-origin-held-out.protocol.v2",
+  "declared_utc": "2027-01-02T16:41:43.782779+00:00",
+  "stage": "selection/evaluation rules frozen before any new article/label acquisition; actual risk source/candidate binding must be frozen separately before acquisition",
+  "dataset": {
+    "name": "Salesforce/wikitext",
+    "config": "wikitext-2-raw-v1",
+    "revision": "b08601e04326c79dfdd32d625aee71d232d685c3",
+    "split": "train",
+    "url": "https://huggingface.co/datasets/Salesforce/wikitext/resolve/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-2-raw-v1/train-00000-of-00001.parquet",
+    "sha256": "e83889baabc497075506f91975be5fac0d45c5290b6b20582c8cd1e853d0c9f7",
+    "max_bytes": 16777216,
+    "parquet_text_column": "text",
+    "parser": "unchanged data_model_r17.articles; concatenate original top-level article row groups",
+    "tokenizer_json_sha256": "870f4e2baa6b683221fa52004d5d6f40ab8c9d31961617304b78c910c2c3caf2",
+    "exact_bytes": 6357543
+  },
+  "selection": {
+    "order": "original source article order, first 32 eligible distinct articles",
+    "eligible": "at least129 pinned-tokenizer tokens and no exact old article/prefix64/prefix128/tokens129 hash overlap; no duplicate selected article/prefix64",
+    "articles": 32,
+    "positions": [
+      63,
+      127
+    ],
+    "rows": 64,
+    "prefixes": "first128 token input; labels at64 and128",
+    "exclusions_sha256": "219d25cfbe5870b8cfd9cc27b3bb5bbb8884663a72d9f183f7ed786d79e3dc50",
+    "on_insufficient": "fail with trace, do not adjust count or redraw",
+    "before_model": "persist roster/tokens129/selection hashes as immutable files before first model call",
+    "selection_uses_quality": false,
+    "eligibility_input_reads": "may only begin after immutable original/risk candidate binding and root risk protocol/gate receipt have been committed",
+    "tokenization_limits": {
+      "maximum_total_output_tokens": 4000000,
+      "maximum_article_utf8_bytes": 16777216
+    }
+  },
+  "model": {
+    "revision": "cf967c0a9a04383db6f7b1108d86b2962634b4ac",
+    "safetensors_sha256": "116a02532db461f91386a5b20f942ff2c8d4de7341e21b55caafc3d7b25f49a1",
+    "forward": "unchanged original FrozenNativeModel.observe_articles, 4articles by128 tokens per batch, same-call hidden capture, parent weights immutable",
+    "device": "cpu",
+    "dtype": "float32",
+    "eager": true,
+    "torch_threads": 2,
+    "interop_threads": 1,
+    "backbone_calls": 8,
+    "head_calls": 8,
+    "head_rows": 64,
+    "full_model_calls": 0,
+    "backbone_input_tokens": 4096,
+    "head_parameter_writes": 0,
+    "backward_calls": 0
+  },
+  "scoring": {
+    "vocabulary": 50304,
+    "parent": "actual native F32 head logits",
+    "candidate": "same native parent logits plus fixed savedF32 Gaussian residual in F32",
+    "probability_arithmetic": "F64 stable log-softmax of actual endpoints",
+    "metrics": [
+      "parent/candidate NLL and correct counts",
+      "paired row deltaNLL",
+      "parent to candidate KL",
+      "two-row-per-article mean deltaNLL",
+      "empirical worst-quarter article CVaR",
+      "argmax changes",
+      "exact endpoint deltaNLL=KL+direction diagnostic",
+      "actual endpoint magnitude and F32 computation cost"
+    ],
+    "gates": {
+      "mean_nll_change_at_most": 0,
+      "worst_quarter_article_cvar_at_most": 0,
+      "mean_kl_at_most": 0.01
+    },
+    "no_selection_after_scoring": true,
+    "original_and_risk": "both reported at the same immutable32-article roster, no winner selection or subsequent fitting"
+  },
+  "scope": "32 article/64 position panel held out from this edit fitting, drawn from official train split after excluding345 recorded lineage article/prefix64 identities; not official test and not a claim of absence from parent pretraining or unrecorded history; deterministic convenience sample, not population inference or full-corpus perplexity",
+  "nonfresh_excluded": "old256 fit/old128 diagnostic and32protection/8edit anchor material; old quality failures remain part of report",
+  "execution_order": "wait for root unique risk fit/source/gates/saved endpoint closure; then bind all candidates before any new article/label acquisition; select once, score each admitted endpoint once",
+  "scientific_runs": 0,
+  "parent_unexecuted_test_protocol_sha256": "86656b55415a665a7eb9480d21e9c10f0eaed4e7f88e4ad4d831272c54e1524e",
+  "candidates": {
+    "original": {
+      "saved_f32_manifest_sha256": "6d5a7f1a2424390b0b002c9902c82815d6d3c0132706facb09d0f1561cb733e8",
+      "head_result_sha256": "efc7283fabdb0ab121cf1328c1a4c0c0f7a1f6a7ec790244d3f165b88406cd82",
+      "selection": "fixed original first saved F32 cell, no width/margin/coefficient changes or new candidate"
+    },
+    "risk": {
+      "identity_status": "pending separately frozen root risk source/fit receipt/saved byte binding; currently no access to new panel allowed",
+      "admission": "one unique risk candidate, include only if its previously frozen training and saved-F32 gates pass; failure remains in report and does not prevent original candidate evaluation",
+      "test_based_selection": false
+    },
+    "maximum_admitted_candidates": 2,
+    "shared_hidden": "one read-only backbone execution per batch; full-vocabulary normalization separately for each fixed endpoint"
+  },
+  "reason_for_split_change": "recovered pre-R17 exposure metadata already contains48 official-test articles and56 validation articles; availability risk for32 new test articles identified without reading new test content or observing new quality; no smallerN or weakened exclusions"
+}
