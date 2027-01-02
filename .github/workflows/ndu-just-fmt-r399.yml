@@ -257,7 +257,7 @@ jobs:
                   resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
                   need(REPORT["run_attempt"] == "1", "only the original workflow attempt is admitted")
                   git_runtime_config = {"core.packedGitWindowSize": "16m", "core.packedGitLimit": "64m",
-                                        "core.deltaBaseCacheLimit": "16m"}
+                                        "core.deltaBaseCacheLimit": "16m", "core.preloadIndex": "false"}
                   os.environ["GIT_CONFIG_COUNT"] = str(len(git_runtime_config))
                   for index, (key, value) in enumerate(git_runtime_config.items()):
                       os.environ[f"GIT_CONFIG_KEY_{index}"] = key
