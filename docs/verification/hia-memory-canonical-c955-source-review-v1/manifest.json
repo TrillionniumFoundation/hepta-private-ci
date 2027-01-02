@@ -1,0 +1,105 @@
+{
+  "schema": "MemoryCanonicalC955SourceReviewPublicationV1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "publication_parent": "4b57c1453560a66949d45326486d9ef0542af2da",
+  "publication_parent_tree": "a097ae01797ed3bffc01225bb80e885b146ff686",
+  "proposed_topic": "rewrite/hia-memory-canonical190-5ff1fe7-v1",
+  "scope": "Complete standalone source-author review only. Production module, Rust carrier, buffer contract, current-source DAG and qualification workflows are unchanged by this publication.",
+  "exact_inputs": {
+    "before": {
+      "bytes": 347940,
+      "sha256": "683fe6749a92771a882659bfd8048a4519841278cc119d5d3bdb47613b64a6f4"
+    },
+    "after": {
+      "bytes": 347926,
+      "sha256": "c95539f2adbf1c26098d056f1cf0aeea17208037372ce044fcbb13cda78d421a"
+    },
+    "author": {
+      "bytes": 14998,
+      "sha256": "90669d0f2c6a67fb84685fa0f8d07ee8ae3f6f30e251fbcac6c37c7210189169"
+    },
+    "checker": {
+      "bytes": 6822,
+      "sha256": "45a7298052fa3440ca6c0f801b6a55598a40021112b66ae680a78b7fe132e925"
+    }
+  },
+  "original_assembler_evidence": {
+    "compiler_commit": "dc7c2d68440cc030426054e19665b6f20a85290a",
+    "compiler_tree": "4d61e95c141b8bfe27dc668a64954e0be8e26a41",
+    "candidate_functions": 61,
+    "candidate_blocks": 390,
+    "candidate_checked_opcode_count": 8177,
+    "original_opcode_limit": 8192,
+    "archive_filename": "hia-memory190-h43-current-original-assembly-h46-v1.tar.xz",
+    "archive_bytes": 527592,
+    "archive_sha256": "7f1e574fb6c2f96fc61a59f841f50be34190ca98960d2ee67080e2a5fb8a4310",
+    "library_file_id": "libfile_fde3_f-47cb5f78e21881919cb313a7052622cc_8da960a3c0b48191a74898256d846263",
+    "library_version": 0,
+    "retained_terminal": "evidence/original-assembler-observed-terminal.json",
+    "historical_only": true,
+    "new_execution_in_this_publication": false
+  },
+  "independent_source_review": {
+    "library_file_id": "libfile_fde3_f-9a73541d8a80819185ade94e5079ac70_8da960a3c0b48191a74898256d846263",
+    "library_version": 0,
+    "archive_bytes": 334118,
+    "archive_sha256": "babab5edc9dec296894c5ea9639796a92fb4068bf71ddb5c380f24bfba425806",
+    "scope": "Same synchronous invocation; immutable Rust source borrow and two disjoint live mutable borrows. Not arbitrary overlapping/concurrently mutated foreign pointers."
+  },
+  "publication_execution": {
+    "text_author_and_static_flow_only": true,
+    "assembly_executed": false,
+    "vm_executed": false,
+    "native_calls": 0,
+    "rust_tests": 0,
+    "performance_qualified": false,
+    "capacity_qualified": false
+  },
+  "outstanding_original_gates": {
+    "original_compiler_opcode_limit": 8192,
+    "b3": {
+      "wall_seconds": 20,
+      "cpu_seconds": 10,
+      "address_space_bytes": 268435456
+    },
+    "native_resource_admission": {
+      "io_full_avg10_max_percent": 5,
+      "minimum_available_memory_bytes": 2147483648,
+      "minimum_free_disk_bytes": 6442450944
+    },
+    "original_raw_cases": {
+      "stateless": 367,
+      "row_memo": 377,
+      "total_per_export": 744
+    },
+    "complete_frame_boundary_controls": {
+      "cases": 48,
+      "physical_calls": 96
+    },
+    "matched_growth": {
+      "calls": 511,
+      "cpu_seconds": 55,
+      "wall_seconds": 60
+    },
+    "end_to_end_capacity": {
+      "writes": 256,
+      "entities_per_write": 16,
+      "relations_per_write": 128,
+      "query_samples": 20,
+      "reopen_samples": 5,
+      "contention_readers": 4,
+      "contention_rounds": 10,
+      "wall_seconds": 60
+    },
+    "complete_original_rust_and_parent_qualifications_required": true
+  },
+  "preserved_unresolved_history": {
+    "desktop_job_1a2d49e869a_5600_4053": "UNKNOWN; not replayed",
+    "desktop_3f7c": "Resource HOLD; no native calls; not replayed",
+    "h_connector": "Stopped; no replacement SSH owner, credentials or connection changes",
+    "original_h42_capacity": false,
+    "original_4b57_capacity": false,
+    "rejected_8MiB_extension_reintroduced": false
+  },
+  "publication_attempt": "New H48 v2 after executor replacement; original H47 session 76330 terminal UNKNOWN, no observed commit receipt. This is a new source-review object and ordinary nonforce publication."
+}

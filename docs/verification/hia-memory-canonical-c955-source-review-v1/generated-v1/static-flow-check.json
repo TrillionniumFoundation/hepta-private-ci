@@ -1,0 +1,63 @@
+{
+  "all_buffer_argument_origins_single_valued": true,
+  "assembly_executed": false,
+  "blocks_that_can_reach_miss": [
+    "admit",
+    "begin",
+    "compare",
+    "counts",
+    "entry",
+    "lookup",
+    "maybe",
+    "miss",
+    "next",
+    "shape",
+    "total"
+  ],
+  "callee_transitive_read_only_closure_before_continuation": [
+    "whole_admit",
+    "whole_shape",
+    "record_shape",
+    "whole_key_equal"
+  ],
+  "capacity_qualified": false,
+  "changed_original_functions": [
+    "canonical_graph",
+    "whole_graph"
+  ],
+  "executed_hia": false,
+  "mutable_intrinsics_on_paths_to_miss": [
+    {
+      "block": "miss",
+      "line": "_ = buffer.store.u64.le(v248,v261,v259)",
+      "target_origin": [
+        "WORKSPACE"
+      ]
+    }
+  ],
+  "native_calls": 0,
+  "performance_qualified": false,
+  "python": {
+    "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "version": "3.12.16"
+  },
+  "rust_tests": 0,
+  "schema": "H43SameCallShapeContinuationStaticFlowCheckV1",
+  "shape_begin_miss_use_same_source_output_workspace": true,
+  "source_after": {
+    "bytes": 347926,
+    "sha256": "c95539f2adbf1c26098d056f1cf0aeea17208037372ce044fcbb13cda78d421a"
+  },
+  "source_before": {
+    "bytes": 347940,
+    "sha256": "683fe6749a92771a882659bfd8048a4519841278cc119d5d3bdb47613b64a6f4"
+  },
+  "source_immutability_condition": "The original Rust carrier keeps the same immutable source borrow alive alongside two disjoint mutable borrows for one synchronous ABI invocation. This is not an equivalence claim for unsupported aliasing or concurrent writes by a foreign caller.",
+  "textual_instruction_lines": {
+    "before": 8565,
+    "candidate": 8567,
+    "delta": 2,
+    "is_original_assembler_result": false
+  },
+  "unchanged_original_functions": 58
+}

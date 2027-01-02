@@ -1,0 +1,44 @@
+{
+  "schema": "MemoryC955ReplacementHostTextOnlyReproductionH48V1",
+  "python": "3.12.16",
+  "records": [
+    {
+      "name": "text-author",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-I",
+        "-B",
+        "/home/agent/hia-memory-c955-source-publication-h48-v2/package/author.py",
+        "--input",
+        "/home/agent/hia-memory-c955-source-publication-h48-v2/package/inputs/h42-before.hepta",
+        "--output",
+        "/home/agent/hia-memory-c955-source-publication-h48-v2/package/generated-v1"
+      ],
+      "returncode": 0,
+      "seconds": 0.2627589000039734,
+      "stdout_sha256": "8c3d94f98f73331ef5e71204dad65d8d0dca61135ef13d76146147c8d51e3968",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "static-flow",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-I",
+        "-B",
+        "/home/agent/hia-memory-c955-source-publication-h48-v2/package/static_flow_check.py"
+      ],
+      "returncode": 0,
+      "seconds": 0.1748469479935011,
+      "stdout_sha256": "ed690b082fc32df3809bb5dd1e23e2fa42252b1c6cb56598dbd2f0e41857c938",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "all_exact_source_and_inverse_equal": true,
+  "original_314_qualification_repeated": false,
+  "assembly_executed": false,
+  "vm_executed": false,
+  "native_calls": 0,
+  "rust_tests": 0,
+  "performance_qualified": false,
+  "capacity_qualified": false
+}
