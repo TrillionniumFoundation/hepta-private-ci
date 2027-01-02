@@ -1,0 +1,87 @@
+{
+  "schema": "hepta.recovery035.candidate-build-and-host-replay.v1",
+  "passed": true,
+  "commands": [
+    {
+      "label": "compile-candidate-r1",
+      "exit_code": 0,
+      "argv": [
+        "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/toolchain/jdk/bin/java",
+        "-m",
+        "jdk.compiler/com.sun.tools.javac.Main",
+        "-encoding",
+        "UTF-8",
+        "--release",
+        "8",
+        "-Xlint:all",
+        "-implicit:none",
+        "-proc:none",
+        "-sourcepath",
+        "/home/qq/hepta-razr-7981e29f-production035-r1/recovery-r1/empty-source",
+        "-classpath",
+        "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/deps/compiler/android.jar:/home/qq/hepta-razr-7981e29f-unified034-r1/build-r1/hepta-034-classes.jar",
+        "-d",
+        "/home/qq/hepta-razr-7981e29f-production035-r1/recovery-r1/candidate-build",
+        "/home/qq/hepta-razr-7981e29f-production035-r1/recovery-r1/source/org/trillionnium/hepta/background/GeneralAppNeverEffectiveOrigin.java",
+        "/home/qq/hepta-razr-7981e29f-production035-r1/recovery-r1/source/org/trillionnium/hepta/background/GeneralAppHcsnPreNativeEvidence.java",
+        "/home/qq/hepta-razr-7981e29f-production035-r1/recovery-r1/source/org/trillionnium/hepta/local/GeneralAppRecoveryClient.java",
+        "/home/qq/hepta-razr-7981e29f-production035-r1/recovery-r1/source/org/trillionnium/hepta/background/GeneralAppRecoveryMain.java"
+      ],
+      "stdout": "",
+      "stderr": "/home/qq/hepta-razr-7981e29f-production035-r1/recovery-r1/source/org/trillionnium/hepta/local/GeneralAppRecoveryClient.java:214: warning: [try] explicit call to close() on an auto-closeable resource\n                if(!done.get())try{socket.close();}catch(Exception ignored){}\n                                         ^\n/home/qq/hepta-razr-7981e29f-production035-r1/recovery-r1/source/org/trillionnium/hepta/background/GeneralAppRecoveryMain.java:50: warning: [deprecation] prepareMainLooper() in Looper has been deprecated\n            if(Looper.getMainLooper()==null)Looper.prepareMainLooper();Object thread=Class.forName(\"android.app.ActivityThread\").getMethod(\"systemMain\").invoke(null);\n                                                  ^\n2 warnings\n"
+    },
+    {
+      "label": "compile-replay-r1",
+      "exit_code": 0,
+      "argv": [
+        "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/toolchain/jdk/bin/java",
+        "-m",
+        "jdk.compiler/com.sun.tools.javac.Main",
+        "-encoding",
+        "UTF-8",
+        "--release",
+        "8",
+        "-Xlint:all",
+        "-implicit:none",
+        "-proc:none",
+        "-sourcepath",
+        "/home/qq/hepta-razr-7981e29f-production035-r1/recovery-r1/empty-source",
+        "-classpath",
+        "/home/qq/hepta-razr-7981e29f-production035-r1/recovery-r1/candidate-build:/home/qq/hepta-razr-final-e20-20261229/app-candidate013/deps/compiler/android.jar:/home/qq/hepta-razr-7981e29f-unified034-r1/build-r1/hepta-034-classes.jar",
+        "-d",
+        "/home/qq/hepta-razr-7981e29f-production035-r1/recovery-r1/test-build",
+        "/home/qq/hepta-razr-7981e29f-production035-r1/recovery-r1/tests/Recovery035Replay.java"
+      ],
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "label": "actual-n1-replay-r1",
+      "exit_code": 0,
+      "argv": [
+        "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/toolchain/jdk/bin/java",
+        "-cp",
+        "/home/qq/hepta-razr-7981e29f-production035-r1/recovery-r1/test-build:/home/qq/hepta-razr-7981e29f-production035-r1/recovery-r1/candidate-build:/home/qq/hepta-razr-final-e20-20261229/app-candidate013/qualification-final-r3/runtime/aosp-android16-json.jar:/home/qq/hepta-razr-7981e29f-unified034-r1/build-r1/hepta-034-classes.jar:/home/qq/hepta-razr-final-e20-20261229/app-candidate013/deps/compiler/android.jar",
+        "org.trillionnium.hepta.background.Recovery035Replay",
+        "/home/qq/hepta-razr-7981e29f-production035-r1/recovery-r1/fixtures"
+      ],
+      "stdout": "{\"schema\":\"hepta.recovery035.actual-n1-host-replay.v1\",\"passed\":true,\"actual_n1_origin_accepted\":true,\"actual_n1_origin_sha256\":\"4b57d5b5379e4a2f965366ba221a9711a07fea8cade05b706e0800bca484857d\",\"synthetic_legacy_contract_accepted\":true,\"changed_original_reread_rejected\":true,\"negative_cases\":[{\"name\":\"unknown_slot_release_despite_valid_raw\",\"rejected\":true,\"error\":\"NOT_RECOGNIZED\"},{\"name\":\"receipt_invalid_despite_valid_raw\",\"rejected\":true,\"error\":\"NOT_RECOGNIZED\"},{\"name\":\"native_initialization_attempted_consistent_hashes\",\"rejected\":true,\"error\":\"GENERAL_NEVER_EFFECTIVE_FLAG_initialization_attempted\"},{\"name\":\"native_holder_present_consistent_hashes\",\"rejected\":true,\"error\":\"GENERAL_JSON_FIELDS\"},{\"name\":\"native_ready_consistent_hashes\",\"rejected\":true,\"error\":\"GENERAL_NEVER_EFFECTIVE_FLAG_ready_observed\"},{\"name\":\"runtime_generation_mismatch_consistent_hashes\",\"rejected\":true,\"error\":\"GENERAL_HCSN_PRE_NATIVE_FIELD_runtime_generation\"},{\"name\":\"cleanup_earlier_than_original_close\",\"rejected\":true,\"error\":\"GENERAL_HCSN_PRE_NATIVE_CLEANUP_CLOCK\"},{\"name\":\"runtime_binding_present_consistent_hashes\",\"rejected\":true,\"error\":\"GENERAL_NEVER_EFFECTIVE_UNEXPECTED_EFFECT_runtime_binding_sha256\"},{\"name\":\"changed_config_consistent_hashes\",\"rejected\":true,\"error\":\"GENERAL_HCSN_PRE_NATIVE_FIELD_compute\"},{\"name\":\"cancellation_worker_not_drained\",\"rejected\":true,\"error\":\"GENERAL_NEVER_EFFECTIVE_FLAG_cancellation_worker_drained\"},{\"name\":\"visual_capture_not_drained\",\"rejected\":true,\"error\":\"GENERAL_NEVER_EFFECTIVE_FLAG_visual_capture_drained\"},{\"name\":\"model_round_before_native_open\",\"rejected\":true,\"error\":\"GENERAL_NEVER_EFFECTIVE_TASK_EFFECT\"},{\"name\":\"different_checked_failure_consistent_broker_hashes\",\"rejected\":true,\"error\":\"NOT_RECOGNIZED\"},{\"name\":\"wrong_cause_consistent_broker_hashes\",\"rejected\":true,\"error\":\"GENERAL_NEVER_EFFECTIVE_PREFLIGHT_PHASE\"},{\"name\":\"surface_adapter_entered_consistent_broker_hashes\",\"rejected\":true,\"error\":\"GENERAL_NEVER_EFFECTIVE_FLAG_adapter_entered\"},{\"name\":\"wrong_frame_consistent_broker_hashes\",\"rejected\":true,\"error\":\"NOT_RECOGNIZED\"}],\"phone_calls\":0,\"current_absence_proved\":false,\"historical_business_success_claimed\":false}\n",
+      "stderr": ""
+    },
+    {
+      "label": "baseline-n1-replay-r1",
+      "exit_code": 0,
+      "argv": [
+        "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/toolchain/jdk/bin/java",
+        "-cp",
+        "/home/qq/hepta-razr-7981e29f-production035-r1/recovery-r1/test-build:/home/qq/hepta-razr-7981e29f-production035-r1/recovery-r1/baseline-build:/home/qq/hepta-razr-7981e29f-production035-r1/recovery-r1/candidate-build:/home/qq/hepta-razr-final-e20-20261229/app-candidate013/qualification-final-r3/runtime/aosp-android16-json.jar:/home/qq/hepta-razr-7981e29f-unified034-r1/build-r1/hepta-034-classes.jar:/home/qq/hepta-razr-final-e20-20261229/app-candidate013/deps/compiler/android.jar",
+        "org.trillionnium.hepta.background.Recovery035Replay",
+        "/home/qq/hepta-razr-7981e29f-production035-r1/recovery-r1/fixtures",
+        "baseline"
+      ],
+      "stdout": "{\"baseline_actual_n1_rejected\":true,\"synthetic_legacy_contract_accepted\":true}\n",
+      "stderr": ""
+    }
+  ],
+  "phone_calls": 0
+}
