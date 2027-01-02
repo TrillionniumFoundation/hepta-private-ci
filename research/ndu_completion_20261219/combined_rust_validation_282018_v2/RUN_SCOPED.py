@@ -187,7 +187,7 @@ def main():
                 "/usr/bin/systemd-run", "--system", "--scope", "--no-ask-password",
                 "--expand-environment=no", "--slice=system.slice", "--unit=" + unit,
                 "--property=MemoryMax=" + str(cfg["limits"]["physical_memory_bytes"]),
-                "--property=MemorySwapMax=0", "--property=MemoryOOMGroup=no",
+                "--property=MemorySwapMax=0", "--property=OOMPolicy=continue",
                 "--property=RuntimeMaxSec=" + str(runtime),
                 "--property=TimeoutStopSec=5", "--property=KillSignal=SIGKILL",
                 "/usr/bin/setpriv", "--reuid=" + str(uid), "--regid=" + str(gid)]

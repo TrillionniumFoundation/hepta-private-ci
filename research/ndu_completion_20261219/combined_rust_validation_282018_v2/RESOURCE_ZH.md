@@ -1,6 +1,6 @@
-# Combined CI 资源与生命周期 V2
+# Combined CI 资源与生命周期：V3 启动修复
 
-状态：SOURCE_ONLY。仅源码构造、九份 AST 和保存字节核对完成；新 controller、scope、Rust、CI 均未启动。原 run 53298679718 与 MCP run 53302934492 不重派或改判。
+状态：V2 run 53312068853 因 systemd-run 拒绝 MemoryOOMGroup=no 而失败，owner/TEST/FIX/FMT 均未进入；完整原件保留。V3 将该属性换为 systemd v255 支持的 OOMPolicy=continue，原 memory.oom.group==0 的实际读取断言仍执行。此修复写入时 V3 尚未派发，原 run 不重派或改判。
 
 ## 固定目标
 
@@ -24,7 +24,7 @@ Owner和继承子孙共享scope；本合同不证明有管理权限的恶意进�
 
 ## 唯一scope和前置拒绝
 
-名字为ndu-combined-rust-final327-v2-<run>-1.scope，只接attempt1；先核unit和cgroup均不存在。正常StartTransientUnit使用fail语义。
+名字为ndu-combined-rust-final327-v3-<run>-1.scope，只接attempt1；先核unit和cgroup均不存在。正常StartTransientUnit使用fail语义。
 外层核完整config/wrapper/owner/helpers。要求原用户非root、无NDU_MEMORY_*或SUDO_*预置；保存原UID/GID/补充组及完整exported环境的键集合和SHA（仅排除shell "_"），不保存环境值。
 sudo仅用于正常scope建立。setpriv恢复相同real/effective/saved UID/GID和补充组；env恢复正常身份/PATH和原INVOCATION_ID状态。owner再次实读实际身份、原环境摘要、精确/proc/self/cgroup membership、目录ancestry及实际内存限额。
 任一不符，在任何git/build/TEST验证命令前拒绝。此前仍会源码读取、Python定义加载、scope创建尝试和证据目录写入；“0验证命令”不表示“0 OS调用”。
@@ -52,3 +52,9 @@ Scope未确认释放则失败；原RuntimeMaxSec/停止动作和GitHub仍是后�
 
 Combined原四项V8 reserve失败保留。MCP原30/30 TEST通过、missing-JUnit controller失败及FIX/FMT未进入也保留。
 新JUnit路径仅用于后继，不倒填旧XML。本次没有实际cgroup/CI接受结论；root须最终审阅并独立绑定唯一source parent/marker。
+
+## V3 修复依据
+
+systemd v255 src/shared/bus-unit-util.c 的 scope property parser 显式支持 OOMPolicy，src/core/dbus-scope.c 的 transient setter 接受它。scope 手册说明 continue 保持该 unit 运行并记录单进程 OOM。此处不依赖未校验的默认策略：owner 在任何验证命令前实读 memory.max=8589934592、memory.swap.max=0、memory.oom.group=0；不满足即保留失败。运行身份、各阶段命令、工具版本、8GiB cgroup 与 4TiB 虚拟地址上限均未修改。
+
+该配置用于新的唯一 operation/marker/scope/Cargo target；schema.v2 和既有 source_directory/workflow_path 是协议及文件路径，不表示复用原运行。V2 完整九成员 artifact 已存 Library，未将它替换为 V3 结果。

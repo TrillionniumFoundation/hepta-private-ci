@@ -1,0 +1,77 @@
+{
+  "actual_memory_helper_sha256": "1d9a6deeea371e3ecee617e3b31689be21618f343c6ccbf41e306ce2e17ce85a",
+  "change": "MemoryOOMGroup=no -> OOMPolicy=continue; memory.oom.group==0 remains read and checked by original owner",
+  "config_after_sha256": "b299183b3f9490c4b8f4667d1adce0b6b1952ab692c34317481f72b367aad885",
+  "config_before_sha256": "0a073d4167ce906c77c57c5a1bd379937a110de6f82a2d8433cd73cfe110c11d",
+  "documentation": [
+    "https://www.freedesktop.org/software/systemd/man/255/systemd.scope.html",
+    "https://docs.kernel.org/6.6/admin-guide/cgroup-v2.html"
+  ],
+  "failed_original": {
+    "artifact": 18472118719,
+    "bytes": 9418,
+    "job": 165101267279,
+    "library_file_id": "libfile_fde3_f-8c79adf8d1548191853c974c3bee0148_8da960a3c0b48191a74898256d846263",
+    "run": 53312068853,
+    "sha256": "6b039e9d3edb60887698eb12eeb7d5f442f48708c3cae5060b0f8066878aefb2"
+  },
+  "failed_run_phase_entry": {
+    "FIX": false,
+    "FMT": false,
+    "TEST": false,
+    "owner": false
+  },
+  "failure_stderr": {
+    "bytes": 38,
+    "sha256": "192a853857c634fcacc6d0e2ca8ac820a98281a2f93fb37555f11d77fb5bda8c",
+    "text": "Unknown assignment: MemoryOOMGroup=no\n"
+  },
+  "marker_path": "research/ndu_completion_20261219/combined_rust_validation_282018_v2/LAUNCH_282018_v3.json",
+  "new_controller_or_rust_execution": false,
+  "operation_id": "ndu-combined-rust-final327-282018-v3",
+  "parent": "812b53bceb25324421ef9a19e702e41c4b3d8c5e",
+  "schema": "hepta.combined-rust-v3.scope-property-review.v1",
+  "scope": "Source correction and exact saved-byte joins; actual CI acceptance requires the new run originals. Earlier and later production heads do not inherit test success.",
+  "source_directory": "research/ndu_completion_20261219/combined_rust_validation_282018_v2",
+  "status": "SOURCE_REVIEW_ONLY_NEW_RUN_UNSTARTED",
+  "systemd_source_git_blobs": {
+    "scope": "78196a1a08c90cbf19289e3d6fa7b5831f2c1808",
+    "unit_util": "4ee9706847d93231d1dc3fefd56b26d7f1d9a8fe"
+  },
+  "systemd_source_tag": "v255",
+  "tested_source": {
+    "commit": "327f19471198b397e19b570641631da5f84334bd",
+    "tree": "920e857d961965f8370e0632006b6edd30bd968f"
+  },
+  "unchanged_contract_fields": [
+    "base_commit",
+    "base_tree",
+    "branch_binding",
+    "build_inputs",
+    "changes",
+    "format_all_paths",
+    "format_base",
+    "format_base_tree",
+    "format_rust_paths",
+    "helpers",
+    "limits",
+    "nextest_junit",
+    "observations",
+    "patch_packet_blob",
+    "phases",
+    "postprocess",
+    "prerequisites",
+    "proposed_branch",
+    "repair_commits",
+    "repository",
+    "schema",
+    "source_directory",
+    "status",
+    "tool_versions",
+    "workflow_path"
+  ],
+  "workflow_after_sha256": "9116b9431a05566d7910040192969b9f574db93d76a74fcb78f679f56e95ea90",
+  "workflow_before_sha256": "2a99a7ae033c9e3bb18dc08158403c551fcadf66d62579d8cfea2bf6f5d06e49",
+  "wrapper_after_sha256": "c2f22007b5f9a292c0f53a2165d67cd6d1ce31e356e8049d2ff4632dae9ba9f9",
+  "wrapper_before_sha256": "c2caf013ed2356c79ec4166fe4e0b524d26fd55dfce2b6068aa9f6b9dcbdb58b"
+}

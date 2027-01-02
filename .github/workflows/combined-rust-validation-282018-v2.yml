@@ -1,14 +1,14 @@
-name: Combined Rust validation 282018 v2
+name: Combined Rust validation 282018 v3
 on:
   push:
     branches:
       - research/ndu-production-binding-282018-r399-v1
     paths:
-      - research/ndu_completion_20261219/combined_rust_validation_282018_v2/LAUNCH_282018_v2.json
+      - research/ndu_completion_20261219/combined_rust_validation_282018_v2/LAUNCH_282018_v3.json
 permissions:
   contents: read
 concurrency:
-  group: combined-rust-final327-282018-v2
+  group: combined-rust-final327-282018-v3
   cancel-in-progress: false
 jobs:
   validate:
@@ -59,7 +59,7 @@ jobs:
           run = os.environ["GITHUB_RUN_ID"]
           if not run.isdecimal() or os.environ["GITHUB_RUN_ATTEMPT"] != "1":
               raise RuntimeError("only the first unique marker run is admitted")
-          target = Path(os.environ["RUNNER_TEMP"]) / ("combined-rust-target-v2-" + run + "-1")
+          target = Path(os.environ["RUNNER_TEMP"]) / ("combined-rust-target-v3-" + run + "-1")
           if target.exists() or target.is_symlink():
               raise RuntimeError("private target already exists")
           with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as output:
@@ -94,9 +94,9 @@ jobs:
             --checkout "$GITHUB_WORKSPACE/validation" \
             --out "$RUNNER_TEMP/combined-rust-evidence-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" \
             --config "$GITHUB_WORKSPACE/control/research/ndu_completion_20261219/combined_rust_validation_282018_v2/CONTROL_CONFIG.json" \
-            --config-sha256 0a073d4167ce906c77c57c5a1bd379937a110de6f82a2d8433cd73cfe110c11d \
+            --config-sha256 b299183b3f9490c4b8f4667d1adce0b6b1952ab692c34317481f72b367aad885 \
             --source-sha256 2109a75172df62eac58891b83507b38dce420c85eae0308c2c621233176c9ec0 \
-            --wrapper-sha256 c2caf013ed2356c79ec4166fe4e0b524d26fd55dfce2b6068aa9f6b9dcbdb58b
+            --wrapper-sha256 c2f22007b5f9a292c0f53a2165d67cd6d1ce31e356e8049d2ff4632dae9ba9f9
       - name: Preserve all retained prefixes and original results
         if: ${{ always() }}
         uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f
