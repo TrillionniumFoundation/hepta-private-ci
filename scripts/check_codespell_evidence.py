@@ -36,7 +36,11 @@ HISTORICAL_REPLAY = {
             HISTORICAL_REPLAY_PREFIX + "/19fca2fe7e490e1f214404d8c849fb681f1ee210/"
             "CONTROL_ARCHITECTURE_V2_ZH.md.bin"
         ),
-        "current_blob": "6452bea856c55a30274e5a892cb93016dac359a6",
+        "reviewed_source": (
+            HISTORICAL_REPLAY_PREFIX + "/6452bea856c55a30274e5a892cb93016dac359a6/"
+            "CONTROL_ARCHITECTURE_V2_ZH.md.bin"
+        ),
+        "current_blob": "5172f8a3cec386f4934b0e9f1544101cb5cf1699",
     },
     "experiments/multimodal_output_portfolio/dirichlet_joint_20261228/THEORY_ZH.md": {
         "source": (
@@ -74,8 +78,8 @@ HISTORICAL_REPLAY = {
         "current_blob": "baded297d01098ee1a20430c31430a1f6f55bd8f",
     },
 }
-# This sealed main-ledger review moved one historical diagnostic to the
-# reviewed current source. Its prior source remains independently immutable.
+# This sealed main-ledger review moved one historical diagnostic to a reviewed
+# generation. Keep both historical generations separate from the live source.
 REVIEWED_CURRENT_HISTORICAL_SOURCES = {
     "research/ndu_portfolio_continuation_20261229/CONTROL_ARCHITECTURE_V2_ZH.md": {
         "ledger_digest": (
@@ -83,6 +87,7 @@ REVIEWED_CURRENT_HISTORICAL_SOURCES = {
         ),
         "prior_blob": "19fca2fe7e490e1f214404d8c849fb681f1ee210",
         "current_blob": "6452bea856c55a30274e5a892cb93016dac359a6",
+        "live_blob": "5172f8a3cec386f4934b0e9f1544101cb5cf1699",
     }
 }
 CURRENT_REVIEW_PATH = "scripts/codespell_current_scan_review.json"
@@ -647,21 +652,24 @@ def historical_replay_plan(files, overrides=None):
         if not isinstance(blob, str) or not HEX40.fullmatch(blob):
             raise ValueError("invalid historical replay object identity")
         source = path
-        replay_current = False
         if path in overrides:
             entry = overrides[path]
-            if not isinstance(entry, dict) or set(entry) != {"source", "current_blob"}:
+            review = REVIEWED_CURRENT_HISTORICAL_SOURCES.get(path)
+            fields = {"source", "current_blob"}
+            if review is not None:
+                fields.add("reviewed_source")
+            if not isinstance(entry, dict) or set(entry) != fields:
                 raise ValueError("invalid historical replay mapping")
             source = canonical_path(entry["source"])
             archive_blob = blob
-            review = REVIEWED_CURRENT_HISTORICAL_SOURCES.get(path)
-            if review is not None and blob == review["current_blob"]:
+            if review is not None:
                 if LEDGER_DIGEST != review["ledger_digest"]:
                     raise ValueError(
                         "current historical source lacks its sealed review"
                     )
+                if blob not in {review["prior_blob"], review["current_blob"]}:
+                    raise ValueError("unreviewed historical source generation")
                 archive_blob = review["prior_blob"]
-                replay_current = True
             required = f"{HISTORICAL_REPLAY_PREFIX}/{archive_blob}/{PurePosixPath(path).name}.bin"
             current = entry["current_blob"]
             if (
@@ -670,19 +678,32 @@ def historical_replay_plan(files, overrides=None):
                 or not isinstance(current, str)
                 or not HEX40.fullmatch(current)
                 or current == archive_blob
-                or (replay_current and current != blob)
+                or (review is not None and current != review["live_blob"])
             ):
                 raise ValueError("invalid historical replay source or current identity")
             bindings[source] = archive_blob
             bindings[path] = current
-        if source in reserved_sources:
-            raise ValueError("historical replay sources must not alias")
-        reserved_sources.add(source)
-        if replay_current:
-            source = path
-            if source in reserved_sources:
+            retained = [source]
+            if review is not None:
+                reviewed_source = canonical_path(entry["reviewed_source"])
+                reviewed_blob = review["current_blob"]
+                required = f"{HISTORICAL_REPLAY_PREFIX}/{reviewed_blob}/{PurePosixPath(path).name}.bin"
+                if (
+                    reviewed_source != required
+                    or reviewed_source in files
+                    or reviewed_source == source
+                ):
+                    raise ValueError("invalid reviewed historical replay source")
+                bindings[reviewed_source] = reviewed_blob
+                retained.append(reviewed_source)
+                if blob == reviewed_blob:
+                    source = reviewed_source
+        else:
+            retained = [source]
+        for retained_source in retained:
+            if retained_source in reserved_sources:
                 raise ValueError("historical replay sources must not alias")
-            reserved_sources.add(source)
+            reserved_sources.add(retained_source)
         sources[path] = source
     return sources, bindings
 
