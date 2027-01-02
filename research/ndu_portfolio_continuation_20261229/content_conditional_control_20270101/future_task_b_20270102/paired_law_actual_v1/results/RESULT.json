@@ -1,0 +1,696 @@
+{
+  "actual_media_read": false,
+  "actual_qualification_inferred_from_metadata": false,
+  "authenticates_real_future_bank": false,
+  "checks": [
+    {
+      "name": "exact_21_train_order",
+      "passed": true
+    },
+    {
+      "name": "raw_ten_loss_words_preserved",
+      "passed": true
+    },
+    {
+      "name": "same_cell_whole_capture_exclusion",
+      "passed": true
+    },
+    {
+      "name": "public_report_has_no_loss_atoms",
+      "passed": true
+    },
+    {
+      "name": "private_witness_is_bounded_not_full_bank_authentication",
+      "passed": true
+    },
+    {
+      "name": "paired_terminal:absent_absent_video0",
+      "passed": true
+    },
+    {
+      "name": "paired_terminal:absent_learned_video1",
+      "passed": true
+    },
+    {
+      "name": "paired_terminal:absent_learned_video2",
+      "passed": true
+    },
+    {
+      "name": "paired_terminal:absent_learned_video3",
+      "passed": true
+    },
+    {
+      "name": "paired_terminal:absent_learned_video4",
+      "passed": true
+    },
+    {
+      "name": "paired_terminal:absent_persistence_video1",
+      "passed": true
+    },
+    {
+      "name": "paired_terminal:absent_persistence_video2",
+      "passed": true
+    },
+    {
+      "name": "paired_terminal:absent_persistence_video3",
+      "passed": true
+    },
+    {
+      "name": "paired_terminal:absent_persistence_video4",
+      "passed": true
+    },
+    {
+      "name": "paired_terminal:learned_absent_video0",
+      "passed": true
+    },
+    {
+      "name": "paired_terminal:learned_learned_video1",
+      "passed": true
+    },
+    {
+      "name": "paired_terminal:learned_learned_video2",
+      "passed": true
+    },
+    {
+      "name": "paired_terminal:learned_learned_video3",
+      "passed": true
+    },
+    {
+      "name": "paired_terminal:learned_learned_video4",
+      "passed": true
+    },
+    {
+      "name": "paired_terminal:learned_persistence_video1",
+      "passed": true
+    },
+    {
+      "name": "paired_terminal:learned_persistence_video2",
+      "passed": true
+    },
+    {
+      "name": "paired_terminal:learned_persistence_video3",
+      "passed": true
+    },
+    {
+      "name": "paired_terminal:learned_persistence_video4",
+      "passed": true
+    },
+    {
+      "name": "paired_terminal:persistence_absent_video0",
+      "passed": true
+    },
+    {
+      "name": "paired_terminal:persistence_learned_video1",
+      "passed": true
+    },
+    {
+      "name": "paired_terminal:persistence_learned_video2",
+      "passed": true
+    },
+    {
+      "name": "paired_terminal:persistence_learned_video3",
+      "passed": true
+    },
+    {
+      "name": "paired_terminal:persistence_learned_video4",
+      "passed": true
+    },
+    {
+      "name": "paired_terminal:persistence_persistence_video1",
+      "passed": true
+    },
+    {
+      "name": "paired_terminal:persistence_persistence_video2",
+      "passed": true
+    },
+    {
+      "name": "paired_terminal:persistence_persistence_video3",
+      "passed": true
+    },
+    {
+      "name": "paired_terminal:persistence_persistence_video4",
+      "passed": true
+    },
+    {
+      "error": "empty train cell after whole-capture self-exclusion",
+      "error_type": "UnsupportedCondition",
+      "name": "singleton_cell_empty_after_exclusion",
+      "passed": true
+    },
+    {
+      "error": "query capture has wrong past bytes or integer features",
+      "error_type": "ValueError",
+      "name": "query_past_association",
+      "passed": true
+    },
+    {
+      "error": "query capture has wrong past bytes or integer features",
+      "error_type": "ValueError",
+      "name": "query_feature_association",
+      "passed": true
+    },
+    {
+      "error": "future law model family binding",
+      "error_type": "ValueError",
+      "name": "query_model_association",
+      "passed": true
+    },
+    {
+      "error": "legacy image-point bank is incompatible",
+      "error_type": "ValueError",
+      "name": "legacy_bank_schema",
+      "passed": true
+    },
+    {
+      "error": "exact original 21 train captures; never silently filter heldout",
+      "error_type": "ValueError",
+      "name": "missing_train_capture",
+      "passed": true
+    },
+    {
+      "error": "exact train order without duplication or split leakage",
+      "error_type": "ValueError",
+      "name": "duplicate_train_capture",
+      "passed": true
+    },
+    {
+      "error": "complete original train capture/window",
+      "error_type": "ValueError",
+      "name": "heldout_row_forbidden",
+      "passed": true
+    },
+    {
+      "error": "bounded finite pixel MSE",
+      "error_type": "ValueError",
+      "name": "nan_loss",
+      "passed": true
+    },
+    {
+      "error": "bounded finite pixel MSE",
+      "error_type": "ValueError",
+      "name": "infinite_loss",
+      "passed": true
+    },
+    {
+      "error": "bounded finite pixel MSE",
+      "error_type": "ValueError",
+      "name": "negative_loss",
+      "passed": true
+    },
+    {
+      "error": "bounded finite pixel MSE",
+      "error_type": "ValueError",
+      "name": "loss_over_one",
+      "passed": true
+    },
+    {
+      "error": "both complete counterfactual modes: loss_bits",
+      "error_type": "ValueError",
+      "name": "missing_mode",
+      "passed": true
+    },
+    {
+      "error": "last-frame sum",
+      "error_type": "ValueError",
+      "name": "bool_integer_feature",
+      "passed": true
+    },
+    {
+      "error": "paired bank provenance: score_rule_digest",
+      "error_type": "ValueError",
+      "name": "wrong_score_rule",
+      "passed": true
+    },
+    {
+      "error": "future target clock",
+      "error_type": "ValueError",
+      "name": "image_targets_frame3",
+      "passed": true
+    },
+    {
+      "error": "paired same-capture four future frames",
+      "error_type": "ValueError",
+      "name": "different_future_capture",
+      "passed": true
+    },
+    {
+      "error": "capture/model/output pairing",
+      "error_type": "ValueError",
+      "name": "different_execution_capture",
+      "passed": true
+    },
+    {
+      "error": "score terminal matches the original five loss words",
+      "error_type": "ValueError",
+      "name": "inconsistent_score_terminal",
+      "passed": true
+    },
+    {
+      "error": "complete emitted bytes",
+      "error_type": "ValueError",
+      "name": "partial_full_output",
+      "passed": true
+    },
+    {
+      "name": "downward_noninteger_floor",
+      "passed": true
+    },
+    {
+      "name": "positive_subnormal_not_dropped",
+      "passed": true
+    },
+    {
+      "error": "Task B six-group scope is separate from earlier three-call qualification",
+      "error_type": "ValueError",
+      "name": "old_three_call_scope",
+      "passed": true
+    },
+    {
+      "name": "six_fixed_partitions_cover_all_27",
+      "passed": true
+    },
+    {
+      "name": "paired_graph_all_nodes_actions_outcomes",
+      "passed": true
+    },
+    {
+      "name": "distinct_fourth_bind_and_inputs",
+      "passed": true
+    },
+    {
+      "error": "exact feasible catalog partition",
+      "error_type": "ValueError",
+      "name": "graph_wrong_catalog_partition",
+      "passed": true
+    },
+    {
+      "name": "maximum_21_capture_105_leaf_width",
+      "passed": true
+    },
+    {
+      "error": "every feasible plan group was accepted",
+      "error_type": "ValueError",
+      "name": "cannot_finish_missing_native_groups",
+      "passed": true
+    },
+    {
+      "name": "missing_groups_poison_whole_selection",
+      "passed": true
+    },
+    {
+      "error": "all groups in order, exactly once",
+      "error_type": "ValueError",
+      "name": "native_group_reordering",
+      "passed": true
+    },
+    {
+      "name": "reordering_poison_whole_selection",
+      "passed": true
+    },
+    {
+      "error": "record HEPTA_STOCHASTIC_FINITE_NDU_RESULT_V1",
+      "error_type": "ValueError",
+      "name": "malformed_native_raw",
+      "passed": true
+    },
+    {
+      "name": "malformed_raw_poison_whole_selection",
+      "passed": true
+    },
+    {
+      "error": "native group failed; whole paid selection is poisoned",
+      "error_type": "RuntimeError",
+      "name": "external_native_failure",
+      "passed": true
+    },
+    {
+      "name": "external_failure_poison_no_zero_cost_fabrication",
+      "passed": true
+    },
+    {
+      "error": "query still unchanged",
+      "error_type": "ValueError",
+      "name": "query_mutation_after_prepare",
+      "passed": true
+    },
+    {
+      "name": "mutated_query_poison_whole_selection",
+      "passed": true
+    },
+    {
+      "name": "no_successful_native_result_or_numeric_selection",
+      "passed": true
+    },
+    {
+      "name": "actual_fixed_profile_monotone_invariant_box",
+      "passed": true
+    },
+    {
+      "name": "bounded_semantic_work",
+      "passed": true
+    }
+  ],
+  "complete_true_conditioning_claim": false,
+  "elapsed_seconds_including_identity": 0.7564001639984781,
+  "environment": {
+    "affinity": [
+      0
+    ],
+    "byteorder": "little",
+    "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "per_process_as": [
+      536870912,
+      536870912
+    ],
+    "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+    "total_memory_enforcement": "rlimit is not cgroup"
+  },
+  "exact_original_media_read": false,
+  "fixture_receipts_are_synthetic": true,
+  "forbidden_effect_attempts": 0,
+  "forbidden_import_attempts": 0,
+  "inverse_roots": 0,
+  "model_calls": 0,
+  "native_calls": 0,
+  "no_automatic_retry": true,
+  "normalization_table_built_once_on_module_import": true,
+  "owner_calls": 0,
+  "paired_terminal_cases": 27,
+  "passed": true,
+  "requested_freeze_sha256": "7c09d45e8135fca4b65e0d22881f8503282f15798b2cca0295c2ff187890591a",
+  "schema": "hepta.paired-future-law-structure-result.v1",
+  "scoring_calls": 0,
+  "source_after": [
+    {
+      "bytes": 7800,
+      "path": "PAIRED_FUTURE_LAW_CONTRACT_ZH.md",
+      "sha256": "d4c91b1d2c7889b2d7996442771e5134259e7e35fd4c2f358d8f2b8a757b0d4b"
+    },
+    {
+      "bytes": 3893,
+      "path": "QUALIFICATION_PROTOCOL_ZH.md",
+      "sha256": "ea93ca6101bddc1d8ff5567e866616041ff845df6076a5c25532741b3279174c"
+    },
+    {
+      "bytes": 5036,
+      "path": "SOURCE_BINDINGS.json",
+      "sha256": "3a3be8b594ffb925a59ee1f519d1fbd60ef568339d64b56cb579a046b99e18f9"
+    },
+    {
+      "bytes": 10718,
+      "path": "qualification_checks.py",
+      "sha256": "49d33a6b2134be557eb0a47e38cb69e2cea60bdbc02204e8683c5062dc16da13"
+    },
+    {
+      "bytes": 4829,
+      "path": "qualification_fixtures.py",
+      "sha256": "8710fda1114c6d5f48cb85e3b7ab34de6d86be55038c5568927cdc4f1c317498"
+    },
+    {
+      "bytes": 6336,
+      "path": "qualify_structure.py",
+      "sha256": "204df7f355b46d5fd6bc09b2ab23e38240a1d280b3cb93fa8c877cacb4ea05a2"
+    },
+    {
+      "bytes": 91,
+      "path": "shared_capture_conditional_data_v1/__init__.py",
+      "sha256": "f410e712bfc8af9d019477fec1504919a0d0f2d4ed375e71a2c462c183b97e30"
+    },
+    {
+      "bytes": 7072,
+      "path": "shared_capture_conditional_data_v1/bank_contract.py",
+      "sha256": "c4a98dede956e318f91f5ef1021b225c882fc3b686ae8baeb3bca9413d3c8c12"
+    },
+    {
+      "bytes": 68,
+      "path": "shared_capture_conditional_selector_v1/__init__.py",
+      "sha256": "5f0454291d3f40c3605e8817326de645f869aece03640cc96e25a54d1b635bf6"
+    },
+    {
+      "bytes": 3603,
+      "path": "shared_capture_conditional_selector_v1/conditional_graph.py",
+      "sha256": "25b4428ee7e205f27644651a321d23c535b0988f5b9807489d68620abc0af814"
+    },
+    {
+      "bytes": 5392,
+      "path": "shared_capture_conditional_selector_v1/conditional_law.py",
+      "sha256": "b409f216a25d31524cebee39ddd6e626e56271301c103cf7750cd26bb9bbc41a"
+    },
+    {
+      "bytes": 7096,
+      "path": "shared_capture_conditional_selector_v1/conditional_values.py",
+      "sha256": "6525b0bf89e544b0cc7dab98748846ee0fed27fa1f3aa68a4c75121a1f5b95d3"
+    },
+    {
+      "bytes": 6143,
+      "path": "shared_capture_conditional_selector_v1/portfolio_catalog.py",
+      "sha256": "a943a34a6451c0b7bdc53d6fd80fdbe24c358759c90c5f2805716da9f99b4d66"
+    },
+    {
+      "bytes": 7204,
+      "path": "shared_capture_conditional_selector_v1/return_contract.py",
+      "sha256": "d8a6cd3e6695cdcb01eebb0aae8f9820950206027f6acf507d895a16cf04dd69"
+    },
+    {
+      "bytes": 69,
+      "path": "shared_capture_joint_v1/__init__.py",
+      "sha256": "8f4a74671d312382f3981befc85397d69d08c75273997fcdebe2f1243978c994"
+    },
+    {
+      "bytes": 8816,
+      "path": "shared_capture_joint_v1/capture_contract.py",
+      "sha256": "89d0b3672804cb60756f89bdfd9296153f114290e3043255315ffd5979f6b23f"
+    },
+    {
+      "bytes": 4704,
+      "path": "shared_capture_joint_v1/context_contract.py",
+      "sha256": "57be4bb1fac10c56fd02a0fdc0f0d6605dbca3cae37076eca9dfdaa16e78b532"
+    },
+    {
+      "bytes": 7229,
+      "path": "shared_capture_joint_v1/prepare_capture_inputs.py",
+      "sha256": "db9ba2820335ff73ca4539779039f6016942885576a6571826088c6264f49231"
+    },
+    {
+      "bytes": 81,
+      "path": "shared_future_portfolio_v1/__init__.py",
+      "sha256": "f4f11a04937ed011b2daa70ad0086a9ae948475c84dd950815900369e72876cb"
+    },
+    {
+      "bytes": 7034,
+      "path": "shared_future_portfolio_v1/future_bank.py",
+      "sha256": "c39df8ef4eb896430d79fef1e5d3aea841861b576f06ea1867a091f2152056b3"
+    },
+    {
+      "bytes": 5637,
+      "path": "shared_future_portfolio_v1/future_catalog.py",
+      "sha256": "3ddf8bf7208e7d14a2cab4d79857e9796ea8a2c961977b9cae3d88958cfb9890"
+    },
+    {
+      "bytes": 2626,
+      "path": "shared_future_portfolio_v1/future_contract.py",
+      "sha256": "f8c229314afae21e8f65219f1bd2e117c0183b735ebfaccd6fa22ccf1729d94a"
+    },
+    {
+      "bytes": 4766,
+      "path": "shared_future_portfolio_v1/future_graph.py",
+      "sha256": "f389ae70e10ad9bf55bc55513f9c689f47b880a8122a0b66d0d7131cf830de1b"
+    },
+    {
+      "bytes": 8950,
+      "path": "shared_future_portfolio_v1/future_law.py",
+      "sha256": "d8fabe09623f500178ac5bdd39bd9837844a911ff08fc19a2bf84ef2d514ea53"
+    },
+    {
+      "bytes": 3893,
+      "path": "shared_future_portfolio_v1/future_native_contract.py",
+      "sha256": "62cb34d235130cf4aaf58ee82f2ac56aca71528c284beebb9a004b2706cfca1e"
+    },
+    {
+      "bytes": 7233,
+      "path": "shared_future_portfolio_v1/future_pairing.py",
+      "sha256": "43c3dbfbcf0fe85b0d645a24800023171632e180406a55b730478e1890cf5db1"
+    },
+    {
+      "bytes": 10681,
+      "path": "shared_future_portfolio_v1/future_selector.py",
+      "sha256": "6feeaaf1b22d3d44b618c762d46709358ee5a502adf87285fbc4160747816662"
+    }
+  ],
+  "source_before": [
+    {
+      "bytes": 7800,
+      "path": "PAIRED_FUTURE_LAW_CONTRACT_ZH.md",
+      "sha256": "d4c91b1d2c7889b2d7996442771e5134259e7e35fd4c2f358d8f2b8a757b0d4b"
+    },
+    {
+      "bytes": 3893,
+      "path": "QUALIFICATION_PROTOCOL_ZH.md",
+      "sha256": "ea93ca6101bddc1d8ff5567e866616041ff845df6076a5c25532741b3279174c"
+    },
+    {
+      "bytes": 5036,
+      "path": "SOURCE_BINDINGS.json",
+      "sha256": "3a3be8b594ffb925a59ee1f519d1fbd60ef568339d64b56cb579a046b99e18f9"
+    },
+    {
+      "bytes": 10718,
+      "path": "qualification_checks.py",
+      "sha256": "49d33a6b2134be557eb0a47e38cb69e2cea60bdbc02204e8683c5062dc16da13"
+    },
+    {
+      "bytes": 4829,
+      "path": "qualification_fixtures.py",
+      "sha256": "8710fda1114c6d5f48cb85e3b7ab34de6d86be55038c5568927cdc4f1c317498"
+    },
+    {
+      "bytes": 6336,
+      "path": "qualify_structure.py",
+      "sha256": "204df7f355b46d5fd6bc09b2ab23e38240a1d280b3cb93fa8c877cacb4ea05a2"
+    },
+    {
+      "bytes": 91,
+      "path": "shared_capture_conditional_data_v1/__init__.py",
+      "sha256": "f410e712bfc8af9d019477fec1504919a0d0f2d4ed375e71a2c462c183b97e30"
+    },
+    {
+      "bytes": 7072,
+      "path": "shared_capture_conditional_data_v1/bank_contract.py",
+      "sha256": "c4a98dede956e318f91f5ef1021b225c882fc3b686ae8baeb3bca9413d3c8c12"
+    },
+    {
+      "bytes": 68,
+      "path": "shared_capture_conditional_selector_v1/__init__.py",
+      "sha256": "5f0454291d3f40c3605e8817326de645f869aece03640cc96e25a54d1b635bf6"
+    },
+    {
+      "bytes": 3603,
+      "path": "shared_capture_conditional_selector_v1/conditional_graph.py",
+      "sha256": "25b4428ee7e205f27644651a321d23c535b0988f5b9807489d68620abc0af814"
+    },
+    {
+      "bytes": 5392,
+      "path": "shared_capture_conditional_selector_v1/conditional_law.py",
+      "sha256": "b409f216a25d31524cebee39ddd6e626e56271301c103cf7750cd26bb9bbc41a"
+    },
+    {
+      "bytes": 7096,
+      "path": "shared_capture_conditional_selector_v1/conditional_values.py",
+      "sha256": "6525b0bf89e544b0cc7dab98748846ee0fed27fa1f3aa68a4c75121a1f5b95d3"
+    },
+    {
+      "bytes": 6143,
+      "path": "shared_capture_conditional_selector_v1/portfolio_catalog.py",
+      "sha256": "a943a34a6451c0b7bdc53d6fd80fdbe24c358759c90c5f2805716da9f99b4d66"
+    },
+    {
+      "bytes": 7204,
+      "path": "shared_capture_conditional_selector_v1/return_contract.py",
+      "sha256": "d8a6cd3e6695cdcb01eebb0aae8f9820950206027f6acf507d895a16cf04dd69"
+    },
+    {
+      "bytes": 69,
+      "path": "shared_capture_joint_v1/__init__.py",
+      "sha256": "8f4a74671d312382f3981befc85397d69d08c75273997fcdebe2f1243978c994"
+    },
+    {
+      "bytes": 8816,
+      "path": "shared_capture_joint_v1/capture_contract.py",
+      "sha256": "89d0b3672804cb60756f89bdfd9296153f114290e3043255315ffd5979f6b23f"
+    },
+    {
+      "bytes": 4704,
+      "path": "shared_capture_joint_v1/context_contract.py",
+      "sha256": "57be4bb1fac10c56fd02a0fdc0f0d6605dbca3cae37076eca9dfdaa16e78b532"
+    },
+    {
+      "bytes": 7229,
+      "path": "shared_capture_joint_v1/prepare_capture_inputs.py",
+      "sha256": "db9ba2820335ff73ca4539779039f6016942885576a6571826088c6264f49231"
+    },
+    {
+      "bytes": 81,
+      "path": "shared_future_portfolio_v1/__init__.py",
+      "sha256": "f4f11a04937ed011b2daa70ad0086a9ae948475c84dd950815900369e72876cb"
+    },
+    {
+      "bytes": 7034,
+      "path": "shared_future_portfolio_v1/future_bank.py",
+      "sha256": "c39df8ef4eb896430d79fef1e5d3aea841861b576f06ea1867a091f2152056b3"
+    },
+    {
+      "bytes": 5637,
+      "path": "shared_future_portfolio_v1/future_catalog.py",
+      "sha256": "3ddf8bf7208e7d14a2cab4d79857e9796ea8a2c961977b9cae3d88958cfb9890"
+    },
+    {
+      "bytes": 2626,
+      "path": "shared_future_portfolio_v1/future_contract.py",
+      "sha256": "f8c229314afae21e8f65219f1bd2e117c0183b735ebfaccd6fa22ccf1729d94a"
+    },
+    {
+      "bytes": 4766,
+      "path": "shared_future_portfolio_v1/future_graph.py",
+      "sha256": "f389ae70e10ad9bf55bc55513f9c689f47b880a8122a0b66d0d7131cf830de1b"
+    },
+    {
+      "bytes": 8950,
+      "path": "shared_future_portfolio_v1/future_law.py",
+      "sha256": "d8fabe09623f500178ac5bdd39bd9837844a911ff08fc19a2bf84ef2d514ea53"
+    },
+    {
+      "bytes": 3893,
+      "path": "shared_future_portfolio_v1/future_native_contract.py",
+      "sha256": "62cb34d235130cf4aaf58ee82f2ac56aca71528c284beebb9a004b2706cfca1e"
+    },
+    {
+      "bytes": 7233,
+      "path": "shared_future_portfolio_v1/future_pairing.py",
+      "sha256": "43c3dbfbcf0fe85b0d645a24800023171632e180406a55b730478e1890cf5db1"
+    },
+    {
+      "bytes": 10681,
+      "path": "shared_future_portfolio_v1/future_selector.py",
+      "sha256": "6feeaaf1b22d3d44b618c762d46709358ee5a502adf87285fbc4160747816662"
+    }
+  ],
+  "successful_finish_path_awaits_authenticated_native_qualification": true,
+  "successful_native_results_used": 0,
+  "synthetic_cases": 73,
+  "tensor_calls": 0,
+  "work": {
+    "bank_assembly_attempts": 1,
+    "bank_assembly_completed": 1,
+    "bank_validations_attempted": 16,
+    "bank_validations_completed": 5,
+    "catalog_builds": 115,
+    "condition_attempts": 13,
+    "condition_completed": 9,
+    "graph_attempts": 32,
+    "graph_completed": 31,
+    "law_validations_attempted": 9,
+    "law_validations_completed": 9,
+    "loss_words_attempted": 2394,
+    "loss_words_completed": 2390,
+    "pairing_attempts": 26,
+    "pairing_completed": 21,
+    "private_witness_calls": 1,
+    "row_validations_attempted": 154,
+    "row_validations_completed": 147,
+    "support_row_checks": 228,
+    "terminal_atoms_attempted": 1089,
+    "terminal_atoms_completed": 1089,
+    "terminal_calls_attempted": 169,
+    "terminal_calls_completed": 169
+  },
+  "work_caps": {
+    "bank_validations_attempted": 32,
+    "catalog_builds": 256,
+    "condition_attempts": 32,
+    "graph_attempts": 64,
+    "loss_words_attempted": 16384,
+    "row_validations_attempted": 1024,
+    "terminal_atoms_attempted": 4096,
+    "terminal_calls_attempted": 256
+  }
+}
