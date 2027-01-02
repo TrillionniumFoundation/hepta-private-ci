@@ -1,0 +1,164 @@
+{
+  "ABI_contract": {
+    "actual_B1_heldout_episodes": 0,
+    "actual_B1_independent_episodes": 1,
+    "automatic_weight_or_state_exchange_allowed": false,
+    "full_weight_edit_request_refused_for_missing_independent_heldout": true,
+    "leased_phone": "neutral32 input / 316 F64 state / 28x71 head",
+    "legacy_gpu": "32 input / 64 F32 state / 28x33 head"
+  },
+  "all_original_numeric_and_cleanup_gates_preserved": true,
+  "benchmark_repetitions": 1,
+  "comparison": {
+    "bytes": 8012,
+    "category": "final-comparison",
+    "member": "blobs/6fe123692ad06aa98dbb61a957a0989a2bc12865185f81115e104415ff0700fb",
+    "original_path": "/home/qq/hepta-razr-7981e29f-npu-grouped-r1/ACTUAL-OLD11-GROUPED6-FULL.json",
+    "sha256": "6fe123692ad06aa98dbb61a957a0989a2bc12865185f81115e104415ff0700fb"
+  },
+  "completed_leg_records_separate_numeric_deadline_and_service_recovery": true,
+  "date": "2027-01-02",
+  "device": {
+    "android_major": 16,
+    "app_uid": 10481,
+    "boot_id": "bb5a93d4-42c9-4b5c-98fa-b56646967ade",
+    "serial": "ZY22LS7WZT",
+    "soc": "SM8750"
+  },
+  "different_scalar_bits": 0,
+  "events_per_full_leg": 1344,
+  "external_dependencies_intentionally_not_copied": [
+    "QNN/NDK/JDK SDKs",
+    "main/test APKs",
+    "vendor and custom DSP libraries",
+    "existing staged model/reference fixtures",
+    "unrelated original census raw dumps"
+  ],
+  "foundation_model_training_executed": false,
+  "graph_execute_calls": {
+    "grouped6": 8071,
+    "old11": 14796
+  },
+  "hardware_precision_measurement_claim": false,
+  "hmx_execution_claim": false,
+  "initial_smoke_native_passed_but_outer_service_failed": true,
+  "latest_old11_smoke_service_state": "original canonical Moto+Hepta set restored with current Moto short alias retained",
+  "main_apk_sha256": "7b12bdeb85afb65175d817ae82ad7d62e8986b5562f7be5f2f943a2102721905",
+  "metadata_mismatches": 0,
+  "native_profile": "QNN237-HTP-custom-scalar-FP32",
+  "new_external_model_used": false,
+  "observed_single_pair_timings": {
+    "affine_check_ns": {
+      "grouped6_ns": 3975886,
+      "old11_ns": 3993125,
+      "old11_over_grouped6": 1.0043358889062715
+    },
+    "bank_graph_build_ns": {
+      "grouped6_ns": 130858281,
+      "old11_ns": 171261354,
+      "old11_over_grouped6": 1.3087544226566754
+    },
+    "cleanup_ns": {
+      "grouped6_ns": 211809062,
+      "old11_ns": 287766614,
+      "old11_over_grouped6": 1.3586133250521641
+    },
+    "identity_and_reference_ns": {
+      "grouped6_ns": 53612656,
+      "old11_ns": 58662344,
+      "old11_over_grouped6": 1.0941883573162277
+    },
+    "runtime_load_ns": {
+      "grouped6_ns": 1094318125,
+      "old11_ns": 1177372291,
+      "old11_over_grouped6": 1.0758958150309355
+    },
+    "steady_state_events_ns": {
+      "grouped6_ns": 29246521467,
+      "old11_ns": 45982830186,
+      "old11_over_grouped6": 1.5722495489894153
+    },
+    "steady_state_graph_execute_wall_ns": {
+      "grouped6_ns": 29020186285,
+      "old11_ns": 45667153983,
+      "old11_over_grouped6": 1.5736340743823727
+    },
+    "steady_state_logical_wrapper_ns": {
+      "grouped6_ns": 29182731015,
+      "old11_ns": 45918541118,
+      "old11_over_grouped6": 1.5734833417200655
+    },
+    "steady_state_p50_ns": {
+      "grouped6_ns": 21755625,
+      "old11_ns": 34207344,
+      "old11_over_grouped6": 1.5723448073774025
+    },
+    "steady_state_p95_ns": {
+      "grouped6_ns": 21855208,
+      "old11_ns": 34337031,
+      "old11_over_grouped6": 1.5711143540706636
+    },
+    "warmup_event_ns": {
+      "grouped6_ns": 22084218,
+      "old11_ns": 34526302,
+      "old11_over_grouped6": 1.5633925548099552
+    }
+  },
+  "original_duplicate_Moto_raw_alias_restored": false,
+  "original_false_results_preserved": true,
+  "original_instrumentation_dump_subcommand_was_unsupported": true,
+  "original_run_refs": {
+    "grouped6-full": {
+      "bytes": 223896,
+      "category": "actual-run-result",
+      "member": "blobs/6fb70f35f0c9be40920ea1fe9eb3c9c300ad3d73f5dcdf35ce2f7716de3beba6",
+      "original_path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/numeric032-7981e29f-grouped6-full-r1/RESULT.json",
+      "sha256": "6fb70f35f0c9be40920ea1fe9eb3c9c300ad3d73f5dcdf35ce2f7716de3beba6"
+    },
+    "grouped6-smoke": {
+      "bytes": 224420,
+      "category": "actual-run-result",
+      "member": "blobs/da4cc06f9e7fccd4a930cb56c2e764ba2a77c82956bbd37600f31ecae0a45485",
+      "original_path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/numeric032-7981e29f-grouped6-smoke-r1/RESULT.json",
+      "sha256": "da4cc06f9e7fccd4a930cb56c2e764ba2a77c82956bbd37600f31ecae0a45485"
+    },
+    "old11-full": {
+      "bytes": 226848,
+      "category": "actual-run-result",
+      "member": "blobs/8a8a75e66deb0aaf4a857c6e1e928bae401aade38650bc43b336627419db3701",
+      "original_path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/numeric032-7981e29f-old11-full-r1/RESULT.json",
+      "sha256": "8a8a75e66deb0aaf4a857c6e1e928bae401aade38650bc43b336627419db3701"
+    },
+    "old11-smoke-completed-after-add": {
+      "bytes": 137694,
+      "category": "actual-run-result",
+      "member": "blobs/6f9d6ebfa20de290b3c0ffa6b8c7bd968783dd84c549078ddbffd6e443055acc",
+      "original_path": "/home/qq/hepta-razr-7981e29f-npu-grouped-r1/completed-old11-smoke-service-add-r1/RESULT.json",
+      "sha256": "6f9d6ebfa20de290b3c0ffa6b8c7bd968783dd84c549078ddbffd6e443055acc"
+    },
+    "old11-smoke-original-false": {
+      "bytes": 143222,
+      "category": "actual-run-result",
+      "member": "blobs/78f592a4c5d8ff29d8713753cddd8586d02c62f5b23f8b3a9d0a64bb34cb16af",
+      "original_path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/numeric032-7981e29f-old11-smoke-r1/RESULT.json",
+      "sha256": "78f592a4c5d8ff29d8713753cddd8586d02c62f5b23f8b3a9d0a64bb34cb16af"
+    },
+    "service-reset-readonly-refusal": {
+      "bytes": 65884,
+      "category": "actual-run-result",
+      "member": "blobs/a8083afec42cf7fa535d697bfcc9b2ed4c33afc80fe2f26e661f362e9f2c1f49",
+      "original_path": "/home/qq/hepta-razr-7981e29f-npu-grouped-r1/completed-old11-smoke-service-r1/RESULT.json",
+      "sha256": "a8083afec42cf7fa535d697bfcc9b2ed4c33afc80fe2f26e661f362e9f2c1f49"
+    }
+  },
+  "pair_tolerance_violations": 0,
+  "paired_scalars": 595392,
+  "passed": true,
+  "phone_operations_by_bundle_builder": 0,
+  "positive_exit_proof": "completed AM receipt plus strict actual original-PID absence",
+  "production_grouped6_business_integration_claim": false,
+  "schema": "hepta.razr.grouped6-final-publication.v1",
+  "scope": "HOST-orchestrated actual Android ordinary-App instrumentation numerical qualification",
+  "statistical_speedup_claim": false,
+  "test_apk_sha256": "430a807ad913436c714d6af52b8a59f10882df5258074cc4577f6181e895d1f1"
+}
