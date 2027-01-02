@@ -1,0 +1,128 @@
+{
+  "schema": "hepta.hcsn.effective-clock.execution-summary.v1",
+  "frozen_source_and_protocol": "e419e09531cce2d705d3f4b2e0954aa10a66a834",
+  "independent_static_review": "1fa38c0256935748ec0dff7c8610de95ebd6dd85",
+  "execution": {
+    "started_utc": "2027-01-02T09:11:56.669114+00:00",
+    "finished_utc": "2027-01-02T09:11:57.466253+00:00",
+    "exit_code": 0,
+    "elapsed_ns": 797137169,
+    "attempt": 1
+  },
+  "result": {
+    "schema": "hepta.hcsn.effective-clock.result.v1",
+    "status": "passed",
+    "native_calls": 0,
+    "gpu_calls": 0,
+    "owner_adoptions": 0,
+    "normal_exact_real_separation_100_digits": "0.1839397205857211607977618850807304337229055655158839172539184008487307478724499016785736371729598218",
+    "normal_max_decimal_error": "6.2143768363941815838609414803825535827460815991512692521275500983214263628270401782E-18",
+    "step_attempts": 4,
+    "step_returns": 4,
+    "checks": 49,
+    "started_unix_ns": 1798881116828386300,
+    "finished_unix_ns": 1798881117349860900,
+    "cases": [
+      {
+        "case": "tiny_low",
+        "elapsed_hex": "0x1.0000000000000p-60",
+        "decay_hex": "0x1.0000000000000p+0",
+        "gain_hex": "0x1.0000000000000p-60",
+        "before_clock_hex": "0x1.0000000000000p+0",
+        "after_clock_hex": "0x1.0000000000000p+0",
+        "before_memory_hex": "0x1.0000000000000p-2",
+        "after_memory_hex": [
+          "0x1.0000000000000p-2",
+          "0x1.0000000000000p-2",
+          "0x1.0000000000000p-2",
+          "0x1.0000000000000p-2"
+        ],
+        "memory_bytes_unchanged": true,
+        "memory_outputs_hex": [
+          "-0x1.0000000000000p-1",
+          "-0x1.0000000000000p-1",
+          "-0x1.0000000000000p-1",
+          "-0x1.0000000000000p-1"
+        ]
+      },
+      {
+        "case": "tiny_high",
+        "elapsed_hex": "0x1.0000000000000p-60",
+        "decay_hex": "0x1.0000000000000p+0",
+        "gain_hex": "0x1.0000000000000p-60",
+        "before_clock_hex": "0x1.0000000000000p+0",
+        "after_clock_hex": "0x1.0000000000000p+0",
+        "before_memory_hex": "0x1.8000000000000p-1",
+        "after_memory_hex": [
+          "0x1.8000000000000p-1",
+          "0x1.8000000000000p-1",
+          "0x1.8000000000000p-1",
+          "0x1.8000000000000p-1"
+        ],
+        "memory_bytes_unchanged": true,
+        "memory_outputs_hex": [
+          "0x1.0000000000000p-1",
+          "0x1.0000000000000p-1",
+          "0x1.0000000000000p-1",
+          "0x1.0000000000000p-1"
+        ]
+      },
+      {
+        "case": "normal_low",
+        "elapsed_hex": "0x1.0000000000000p+0",
+        "decay_hex": "0x1.78b56362cef38p-2",
+        "gain_hex": "0x1.43a54e4e98864p-1",
+        "before_clock_hex": "0x1.0000000000000p+0",
+        "after_clock_hex": "0x1.0000000000000p+1",
+        "before_memory_hex": "0x1.0000000000000p-2",
+        "after_memory_hex": [
+          "0x1.7055b6df92a0cp-2",
+          "0x1.7055b6df92a0cp-2",
+          "0x1.7055b6df92a0cp-2",
+          "0x1.7055b6df92a0cp-2"
+        ],
+        "memory_bytes_unchanged": false,
+        "memory_outputs_hex": [
+          "-0x1.1f549240dabe8p-2",
+          "-0x1.1f549240dabe8p-2",
+          "-0x1.1f549240dabe8p-2",
+          "-0x1.1f549240dabe8p-2"
+        ]
+      },
+      {
+        "case": "normal_high",
+        "elapsed_hex": "0x1.0000000000000p+0",
+        "decay_hex": "0x1.78b56362cef38p-2",
+        "gain_hex": "0x1.43a54e4e98864p-1",
+        "before_clock_hex": "0x1.0000000000000p+0",
+        "after_clock_hex": "0x1.0000000000000p+1",
+        "before_memory_hex": "0x1.8000000000000p-1",
+        "after_memory_hex": [
+          "0x1.165834487d0d4p-1",
+          "0x1.165834487d0d4p-1",
+          "0x1.165834487d0d4p-1",
+          "0x1.165834487d0d4p-1"
+        ],
+        "memory_bytes_unchanged": false,
+        "memory_outputs_hex": [
+          "0x1.65834487d0d40p-4",
+          "0x1.65834487d0d40p-4",
+          "0x1.65834487d0d40p-4",
+          "0x1.65834487d0d40p-4"
+        ]
+      }
+    ],
+    "sources_unchanged": true,
+    "controls_unchanged": true,
+    "scope": "Four original Stem.step calls for local finite-precision behavior. No long trajectory, performance measurement or task-success inference."
+  },
+  "original_archive": {
+    "bytes": 40684,
+    "sha256": "1027c3ff8c0ff5306bfa7b193a9ac6a2a39d2de03d3e2f4f9849c63d5ee050f0",
+    "git_blob": "6a9815d2539d9ffc24d740c5314b350639360fa3"
+  },
+  "members": 39,
+  "source_files": 13,
+  "scope": "One first four-call diagnostic on two explicitly admissible numerical initial states, not a task distribution, full native qualification or long-run benchmark.",
+  "new_production_source_changes": 0
+}
