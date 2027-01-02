@@ -1,0 +1,104 @@
+{
+  "schema": "hepta.fixed-gate-logit-newton.protocol.v1",
+  "task": "pft-continuation-80a60-logit-newton-v1",
+  "declaration": "Declared before any digits fit by this implementation, after observing earlier PFT and sklearn results.",
+  "data": {
+    "file": "input/frozen_data.npz",
+    "sha256": "96fd374d610fe583b67dd76c5f95d68771933feb4d67f9719262c1d2fe4896a3",
+    "train_rows": 1347,
+    "test_rows": 450,
+    "K": 8,
+    "V": 10,
+    "gate_bits": 24,
+    "weights": "integer one",
+    "features": "unchanged original Q24 gates; no encoder, centers or feature fitting",
+    "test_usage": "only final saved-model evaluation after both paths; no stopping, tuning or refit based on test"
+  },
+  "objective": {
+    "model": "softmax(Phi @ B), B shape (K,V)",
+    "centering": "subtract each B row's class mean; no independent intercept",
+    "expression": "raw_NLL/W + lambda*sum(B^2)/2",
+    "C": 1,
+    "lambda": "1/(C*W)",
+    "reason": "matches original sklearn 1.8.0 C=1 L2 multinomial no-intercept objective",
+    "arithmetic": "ordinary binary64 stable log-softmax; no rational-budget or interval transcendental certificate"
+  },
+  "solver": {
+    "method": "analytic full-Hessian damped Newton with Cholesky solve",
+    "initialization": "zero",
+    "gradient_frobenius_tolerance": 1e-9,
+    "max_updates": 40,
+    "armijo": 0.0001,
+    "backtrack_factor": 0.5,
+    "max_line_search_trials": 31,
+    "max_science_wall_seconds": 450,
+    "threadpool_threads": 1,
+    "centering_after_step": true,
+    "on_failure": "record explicit terminal status, trace, warnings and available parameters; no changed algorithm or scientific retry"
+  },
+  "execution_paths": [
+    {
+      "name": "central",
+      "partitions": [
+        [
+          0,
+          1347
+        ]
+      ]
+    },
+    {
+      "name": "logical_shards",
+      "partitions": [
+        [
+          0,
+          337
+        ],
+        [
+          337,
+          1347
+        ]
+      ]
+    }
+  ],
+  "execution_order": "central then logical_shards, each from zero, one solver run each within one science submission",
+  "aggregation": "raw W, weighted NLL, gradient, full Hessian or HVP at same parameter bytes; sum then divide by common W, add L2 exactly once",
+  "wire": {
+    "encoding": "canonical JSON header plus little-endian float64 arrays",
+    "identities": "protocol, dataset, original sample IDs, exact B bytes, mode, optional direction bytes",
+    "coverage": "check declared disjoint shard rows once and raw W; reject mismatched parent/data/mode/direction/coverage",
+    "accounting": "actual in-process serialized request/reply bytes and one-time shard input bytes, encode/decode wall; zero measured physical network bytes"
+  },
+  "predeclared_checks": {
+    "tiny": "independent per-sample oracle, finite differences, HVP, L2/gauge, unequal weights, scalar optimum and malformed-statistic rejection",
+    "central_shard_objective_atol": 1e-11,
+    "central_shard_B_atol": 1e-7,
+    "central_shard_probability_atol": 1e-8,
+    "central_shard_correct_counts": "equal",
+    "baseline_objective_atol": 1e-8,
+    "baseline_probability_atol": 0.00002,
+    "baseline_correct_counts": "report actual differences, never tune",
+    "final_HVP_direction": "sin(1..80)",
+    "saving": "binary64 save/reload then recompute objective, gradients, probabilities, predictions",
+    "freeze": "source/input/protocol hashes before submission and at completion"
+  },
+  "reference": {
+    "coefficients": "reference/strong_baselines/first_run/same_gates_softmax.npz",
+    "sha256": "17863d297eff50497f128143fed46594bacd4092ea6638ef3d4d5845025487f6",
+    "fits": 0,
+    "previous_test_correct": {
+      "probability_mixture": 266,
+      "same_gates_sklearn": 347,
+      "pixels_sklearn": 436
+    },
+    "rows": 450
+  },
+  "outputs": [
+    "all iterations and line-search trials",
+    "regularized train objective, NLL, gradient norms, numerical strong-convexity residual bound",
+    "saved B and final train/test metrics",
+    "central/shard and historical parameter comparisons",
+    "wall/CPU/RSS, evaluation counters, exact serialized byte counts, source manifest and failures"
+  ],
+  "runtime": "one HeptaRuntime Colab CPU submission after local tiny tests; numpy and threadpoolctl required, versions recorded; no dependency installs or hidden retry",
+  "scope": "two logical shards in one CPU process, not measured multi-host speedup/privacy; an audited multinomial-logit implementation on frozen small data, not a new loss, no-gradient algorithm, probability-mixture objective, LLM training, HIA execution or floating-point proof"
+}

@@ -1,0 +1,38 @@
+{
+  "schema": "hepta.fixed-digits-strong-baseline-protocol.v1",
+  "declared_before_this_followup_run": true,
+  "relation_to_initial_run": "Added after the hierarchical first run; does not change its original protocol, models or results.",
+  "dataset": "sklearn.datasets.load_digits all 10 classes; frozen original train_ids/test_ids and labels",
+  "experiment_frozen_data_sha256": "96fd374d610fe583b67dd76c5f95d68771933feb4d67f9719262c1d2fe4896a3",
+  "models": [
+    {
+      "name": "same_gates_softmax",
+      "features": "original Q24 gate integers / 2^24, 8 columns",
+      "fit_intercept": false
+    },
+    {
+      "name": "pixels_softmax",
+      "features": "original 64 pixels / 16",
+      "fit_intercept": true
+    }
+  ],
+  "solver": "LogisticRegression lbfgs",
+  "C": 1,
+  "l1_ratio": 0,
+  "tolerance": 1e-8,
+  "max_iterations": 1000,
+  "class_weight": null,
+  "warm_start": false,
+  "threadpool_threads": 1,
+  "fits_per_model": 1,
+  "hyperparameter_search": false,
+  "metrics": [
+    "train/test unregularized mean NLL",
+    "train/test accuracy",
+    "fit wall and CPU",
+    "iteration count",
+    "saved-weight probability readback error"
+  ],
+  "stopping": "one fit per declared model; preserve warnings, failure or maximum-iteration outcome; no retry/tuning",
+  "scope": "Two extra discriminative baselines; their constraints and arithmetic differ from the verified hierarchical solver."
+}
