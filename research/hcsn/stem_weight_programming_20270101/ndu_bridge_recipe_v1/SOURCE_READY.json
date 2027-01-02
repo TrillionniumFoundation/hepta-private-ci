@@ -1,0 +1,63 @@
+{
+  "schema": "hepta.hia.ndu.recipe-source-ready.v1",
+  "baseline": "0fcb844d1ecc84c1e65a1cbf356f7e2a772c7171",
+  "workflow_commit": "0910a29b6f8e9e8f6a680557f98a54fcab89d934",
+  "source": {
+    "path": ".github/workflows/hia-ndu-bridge.yml",
+    "before_git_blob": "6f897bb7f128c5a9fdb754d92b077b9778a525b1",
+    "after_git_blob": "051de05bedc0903e07f2e6baac388b76358e6430",
+    "bytes": 16643,
+    "sha256": "30cee8341fa63281e89022ab125fb2e895911c473c65a17d9a96f1849a75ba56"
+  },
+  "preimages": [
+    {
+      "path": "AGENTS.md",
+      "git_blob": "faa57cc0db48123e1011f1eb47692cd3bbbcfc3a"
+    },
+    {
+      "path": ".github/workflows/hia-ndu-bridge.yml",
+      "git_blob": "6f897bb7f128c5a9fdb754d92b077b9778a525b1"
+    },
+    {
+      "path": "hia/build.py",
+      "git_blob": "d21ceb616a1c69807e9ee187c73e7481fbf954bc"
+    },
+    {
+      "path": "hia/toolchain.json",
+      "git_blob": "4f0d8143b0959a814787e739a120dfd2a6dc352b"
+    },
+    {
+      "path": "hia/owned_allocator_backend.py",
+      "git_blob": "8e0fb4387f125154170a6af1b4d877d7b755422c"
+    },
+    {
+      "path": "hia/cargo_owned_build.rs",
+      "git_blob": "e91242f634e9e7d545854517f400ca4451b881be"
+    },
+    {
+      "path": "hia/tests/test_network_host_abi.py",
+      "git_blob": "2a095f40cdce8cb67cff67915f90ab2eded7e0a3"
+    },
+    {
+      "path": "hia/tests/test_current_build_admission.py",
+      "git_blob": "fc1140a195cd3a1eb1b373db9fa7b170e6f15214"
+    }
+  ],
+  "additional_control_helper": {
+    "path": "hia/tests/unified_diff_abi/admission.py",
+    "git_blob": "d022b2ff83ae1f28983ecc660982189b4ffe1eff"
+  },
+  "locked_build_modules": 192,
+  "locked_platform_components": [
+    "fd_transfer",
+    "fd_sync"
+  ],
+  "selected_recipe": "native-selfhost with explicit GNU postprocessing",
+  "algorithm_and_allocator_checks_changed": false,
+  "trigger_and_permissions_changed": false,
+  "original_protocol_feature_and_transport_checks_changed": false,
+  "native_build_executed": false,
+  "rust_protocol_tests_executed": false,
+  "only_local_verification": "YAML parse, five embedded Python syntax parses, two bash -n checks, unaffected-step byte-equivalent data comparison",
+  "required_next_execution": "A normal PR event on the reviewed candidate; no manual rerun of the original failure."
+}
