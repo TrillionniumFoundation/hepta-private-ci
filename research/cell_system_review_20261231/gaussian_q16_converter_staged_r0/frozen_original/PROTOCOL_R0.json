@@ -1,0 +1,207 @@
+{
+  "acceptance": [
+    "actual complete ABI enter and return counts match the frozen full panel",
+    "all standard 416-byte records and 11 special records retained and independently checked",
+    "all success buffers exactly match independent Fraction reference",
+    "all refusal backing and all source/redzone bytes remain unchanged",
+    "actual outer and child exit 0, no FAILURE, original process closure",
+    "exact frozen source/tool/environment identities before and after",
+    "closed archive every member SHA and CRC verified under the original resource limits"
+  ],
+  "closed_inner_members": 16,
+  "core_schema": "hepta.hia.program.v9",
+  "failure_rule": "Retain partial original frontier; do not shrink the panel, raise budgets or retry after an execution failure or UNKNOWN.",
+  "inner_saved_reader": {
+    "claim": "Only closed inner saved records; must additionally inspect original provider/outer/child terminal, process-group closure and full environment before/after.",
+    "imports_candidate_or_official_tools": false,
+    "independent_complete_family_and_special_enumeration": true,
+    "native_or_VM_calls": 0,
+    "path": "verify_saved_records.py",
+    "whole_STANDARD_RECORDS_exact_bytes_and_SHA": true
+  },
+  "inputs": {
+    "BINARY_RECORD_FORMAT_R0.md": {
+      "bytes": 3178,
+      "sha256": "b54cd71c0e5c51ded314d3071768f6c85da0448c2141d48542ba1e0f33ab0ad2"
+    },
+    "PROOF_AND_SCOPE_R0_ZH.md": {
+      "bytes": 3991,
+      "sha256": "034e2a4c5d0a84791fff36261381b785fdde4ccb744498976f4fbb416ce8c6ca"
+    },
+    "QUALIFICATION_PLAN_R0.json": {
+      "bytes": 3860,
+      "sha256": "a7aa3a5752d99604997844118f753ebc64b9daeb497b66d92babac80f220b77c"
+    },
+    "SOURCE_CONSTRUCTION_R0.json": {
+      "bytes": 47472,
+      "sha256": "f79a675b35ef8215da3cf6441b366264bee0827f58672497c08da31d4b00839a"
+    },
+    "gaussian_probability_q16.hepta": {
+      "bytes": 9074,
+      "sha256": "829fdaa18ac7ab935cf98e4027f75272f46ca5e108160081eb3ba931fc4481df"
+    },
+    "generate_hia.py": {
+      "bytes": 5716,
+      "sha256": "b97e02ab83a3b1e53ebfe916cfdaddaf3d973e0111a6c06539d1dbf997e38c59"
+    },
+    "qualification_cases.py": {
+      "bytes": 2974,
+      "sha256": "f9275f9e528e24340b7f2e88beed551357bcb7484b00ed797026a9f93c7f4b75"
+    },
+    "qualify_stream.py": {
+      "bytes": 19372,
+      "sha256": "c31fc4b9f7690046da6e5430d6df1aa7034feb4d05affed20ebe6ef7202e096b"
+    },
+    "reference.py": {
+      "bytes": 2907,
+      "sha256": "d34f4ed1c6401c5ae42c2f4599463f16a759a3f9e65e261bf9cf27647019e3e2"
+    },
+    "reference_sources/source_builder.py": {
+      "bytes": 5579,
+      "sha256": "8515ac9a9fc005288499aa02856c053844db219c950900931210674d63690c3f"
+    },
+    "verify_saved_records.py": {
+      "bytes": 22107,
+      "sha256": "29579b2a484e5a29d80dbf4b030fec7dcc1ccacdeac1ca80a9b6f9e09da679bc"
+    }
+  },
+  "native_contract": {
+    "abi_alias": 4,
+    "abi_extent": 1,
+    "common_extent_applies_to_every_loan": true,
+    "core_bad_input": 4294967295,
+    "core_success": 128,
+    "core_unit_refusal": 4294967294,
+    "exports": [
+      "f0"
+    ],
+    "foreign_buffer_exports": [
+      [
+        "f0",
+        128
+      ]
+    ],
+    "logical_lengths": [
+      80,
+      128,
+      64
+    ],
+    "native_return": "u64: ABI status in high 32 bits, Core u32 result in low 32 bits",
+    "profile": "hepta.hia.program.direct-linux-x86_64-borrowed-bytes.v1"
+  },
+  "native_record_contract": {
+    "ABI_calls_are_not_all_Core_entries": true,
+    "Core_entries": 395578,
+    "durable_batch_intents": 387,
+    "fixed_record_bytes": 416,
+    "hard_fault_frontier": "A batch intent can cover entered but not durably saved calls. Preserve the unresolved frontier and never redispatch it; no missing record means zero-call claim.",
+    "maximum_started_batch_records": 1024,
+    "pre_Core_refusals": 6,
+    "record_origin": "Actual native memory after every invocation, never assembled from expected output. All native allocation backing is read before each call.",
+    "reference": "Independent signed Fraction RNE(K*(2p-1)); the saved reader separately uses signed floor/remainder RNE. No floating point arithmetic in either expected-value path.",
+    "special_records": 11,
+    "special_snapshot_bytes_maximum": 131072,
+    "standard_record_file_bytes": 164558368,
+    "standard_records": 395573,
+    "timing": "Each elapsed_ns encloses the actual ctypes call; Python reference computation, buffer construction and serialization are outside this interval. Phase and whole-process cost remain separate."
+  },
+  "official_interface_inputs": {
+    "hia_agent_assembly.py": {
+      "bytes": 15306,
+      "sha256": "629e7699588becbb290f50e300d89bc480a900d3ae22889ec66fec8458736790"
+    },
+    "hia_native_byte_abi.py": {
+      "bytes": 6602,
+      "sha256": "65393efd9d0fee950b45e06976f07c917e77843ad6ba151e39f20c763e54be39"
+    },
+    "hia_opcodes.py": {
+      "bytes": 21931,
+      "sha256": "529e955982e6db362cd8d9f73543aed28e5fb8c0dbb107364e3eb919987fd58f"
+    },
+    "hia_program.py": {
+      "bytes": 45270,
+      "sha256": "7406078ff8a1d1b0d2e5981cefb6124858b846fcaa2ffb6701e02f0cb340f363"
+    },
+    "hia_program_native.py": {
+      "bytes": 53423,
+      "sha256": "5bac6e889e87b82a1b5169908357e4fe582b3bdd76e8cae0f6bde70db3211066"
+    }
+  },
+  "official_toolchain_reference": {
+    "byte_abi_blob_in_Hepta": "1c5e935b9544f824b1f589c36d34c8bf8a3aadce",
+    "byte_abi_sha256": "65393efd9d0fee950b45e06976f07c917e77843ad6ba151e39f20c763e54be39",
+    "commit": "dc7c2d68440cc030426054e19665b6f20a85290a",
+    "full_materialization_and_environment_binding_required_before_execution": true,
+    "repository": "TrillionniumFoundation/Hepta",
+    "source_builder_blob_in_private_ci": "1f42885a271f8623b88f4cf8b7534e7eed6757de",
+    "source_builder_sha256": "8515ac9a9fc005288499aa02856c053844db219c950900931210674d63690c3f"
+  },
+  "outer_requirements": {
+    "entire_immutable_compiler_checkout_before_after": true,
+    "exact_request_and_input_bytes_require_root_review_before_start": true,
+    "final_artifact_including_outer_receipts_cap_bytes": 33554432,
+    "five_interface_pins_alone_are_not_complete_toolchain_guard": true,
+    "limits_applied_in_disposable_process_only": true,
+    "no_unknown_automatic_retry": true,
+    "official_source_dependency_runtime_linker_and_stdlib_closure_before_after": true,
+    "original_leader_held_until_group_cleanup_and_final_wait": true
+  },
+  "planned_counts": {
+    "ABI_invocations": 395584,
+    "ABI_refusals_before_Core": 6,
+    "Core_domain_or_length_refusals": 31,
+    "Core_successes": 393529,
+    "Core_unit_refusals": 2018,
+    "assemble_program": 1,
+    "bounded_linker_processes": 2,
+    "business_adoptions": 0,
+    "compile_program_machine": 1,
+    "emit_program_machine_including_original_compile_validation": 2,
+    "fit_calls": 0,
+    "half_grid_neighbor_records": 393216,
+    "official_VM_cases": 0,
+    "random_samples": 0,
+    "service_constructions": 0,
+    "special_records": 11,
+    "standard_records": 395573
+  },
+  "planned_limits": {
+    "CPU_soft_hard_seconds": [
+      500,
+      510
+    ],
+    "JSON_sidecars_aggregate_bytes": 8388608,
+    "address_space_bytes": 1073741824,
+    "automatic_retries": 0,
+    "closed_ZIP_bytes": 32505856,
+    "command_logs_each_bytes": 4194304,
+    "core_dump_bytes": 0,
+    "file_size_bytes": 184549376,
+    "free_workspace_reserve_bytes": 536870912,
+    "limits_only_in_disposable_child_never_persistent_notebook_kernel": true,
+    "main_trigger_seconds": 540,
+    "native_phase_trigger_seconds": 360,
+    "outer_seconds": 590,
+    "provider_artifact_bytes": 33554432,
+    "provider_seconds": 600,
+    "raw_evidence_bytes": 234881024,
+    "special_record_bytes": 131072
+  },
+  "profile": "gaussian-probability-bits-q16-r0",
+  "public_scope": [
+    "Exact integer conversion of an already supplied binary64 probability bit string",
+    "All half-grid neighboring representable inputs plus explicit endpoint, header, length and alias cases",
+    "No claim that the probability originated from an authenticated model or current observed task",
+    "No candidate/model training, owner adoption, task dispatch, net-gain or sample-independence qualification"
+  ],
+  "schema": "hepta.gaussian-probability-q16.execution.r0",
+  "source_graph_bound_is_runtime_VM_measurement": false,
+  "source_graph_path_bound": 198,
+  "source_inventory": {
+    "blocks": 11,
+    "functions": 2,
+    "operations_with_terminators": 204
+  },
+  "source_module": "gaussian_probability_q16_r0",
+  "status": "frozen_inner_qualification_waiting_for_materialized_outer_review"
+}
