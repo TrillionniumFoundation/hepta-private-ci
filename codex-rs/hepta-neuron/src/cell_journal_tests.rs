@@ -43,6 +43,9 @@ mod program;
 #[path = "cell_phase_belief_journal_tests.rs"]
 mod phase_belief;
 
+#[path = "cell_phase_pair_journal_tests.rs"]
+mod phase_pair;
+
 static NEXT: AtomicU64 = AtomicU64::new(0);
 
 struct Fixture(PathBuf);
