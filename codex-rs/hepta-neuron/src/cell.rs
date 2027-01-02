@@ -57,6 +57,11 @@ pub(crate) fn prepare_from_snapshot<K: CellKernelV1>(
     now_micros: u64,
     mode: CellPreparationModeV1,
 ) -> Result<PreparedCellStepV1<K>, CellExecutionError> {
+    if definition.native.gaussian_worker_binding().is_some() {
+        // Full Gaussian state is admitted through the journal's owned-worker path.
+        // Reject before encoding or creating a legacy external-model request.
+        return Err(CellExecutionError::IncompatibleBundle);
+    }
     let definition_digest = definition.semantic_digest()?;
     if input.scope.cell_id != definition.cell_id || input.scope.principal_digest.is_zero() {
         return Err(CellExecutionError::ScopeMismatch);

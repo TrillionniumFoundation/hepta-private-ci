@@ -37,6 +37,9 @@ mod temporal;
 #[path = "cell_kernel_compat_tests.rs"]
 mod kernel_compat;
 
+#[path = "cell_gaussian_journal_tests.rs"]
+mod gaussian;
+
 #[path = "cell_program_journal_tests.rs"]
 mod program;
 

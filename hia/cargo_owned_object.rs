@@ -28,7 +28,10 @@ fn string_at(strings: &[u8], offset: usize) -> &[u8] {
 
 /// Return the admitted text only after checking every section, symbol and relocation.
 pub(crate) fn text<'a>(data: &'a [u8], symbol: &str) -> &'a [u8] {
-    assert_eq!(symbol, "codex_hia_gaussian_pairwise_frame");
+    assert!(matches!(
+        symbol,
+        "codex_hia_gaussian_pairwise_frame" | "codex_hia_gaussian_pairwise_forecast"
+    ));
     assert!(
         data.len() >= 64
             && data[..16] == *b"\x7fELF\x02\x01\x01\x00\x00\x00\x00\x00\x00\x00\x00\x00"

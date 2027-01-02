@@ -29,7 +29,7 @@ impl<K: CellKernelV1> CellPartitionOwnerV1<K> {
         frame_anchor: JournalAnchor,
     ) -> Result<(), CellExecutionError> {
         self.require_writable(scope)?;
-        if self.pending_inference(scope)?.is_some() {
+        if self.pending_inference(scope)?.is_some() || self.pending_gaussian(scope)?.is_some() {
             return Err(CellExecutionError::InferencePending);
         }
         let snapshot = self.snapshot(scope)?;

@@ -39,13 +39,20 @@ use process::collect;
 use process::command;
 use process::observation;
 
+#[path = "gaussian_pairwise_cell_port.rs"]
+mod cell_port;
+use cell_port::CellCompletedBinding;
+use cell_port::CellInvocationContext;
+pub use cell_port::GaussianPairwiseCellPortV1;
+pub use cell_port::GaussianPairwiseCellProcessReadbackV1;
+
 const PROFILE: &str = "gaussian-pairwise-frame-v1";
 const MAX_BINARY_BYTES: u64 = 512 * 1024 * 1024;
 const MAX_WALL: Duration = Duration::from_secs(5);
 const CLEANUP_WALL: Duration = Duration::from_secs(2);
 
 /// A failed local attempt never authorizes a retry, model call or checkpoint.
-#[derive(Debug)]
+#[derive(Clone, Debug)]
 pub enum GaussianPairwiseWorkerErrorV1 {
     Cancelled,
     Deadline,
@@ -58,7 +65,7 @@ pub enum GaussianPairwiseWorkerErrorV1 {
 }
 
 /// Measured process facts and total local wall time, not CPU or billing authority.
-#[derive(Debug)]
+#[derive(Clone, Debug)]
 pub struct GaussianPairwiseWorkerObservationV1 {
     pub purpose: GaussianPairwiseLocalPurposeV1,
     pub executable_digest: Digest32,
@@ -77,11 +84,35 @@ pub struct GaussianPairwiseWorkerObservationV1 {
     pub stderr: Vec<u8>,
 }
 
-/// Complete output and its original process observation; not an owner receipt.
+/// Complete normal IO captured from the original Child. Its private fields can
+/// only be populated after EOF, successful wait and complete request binding.
+/// The time is the host's observation of complete normal IO, not child exit time.
+/// This fact alone grants no owner, deadline, model-adoption or action authority.
+#[derive(Debug)]
+pub struct GaussianPairwiseWorkerNormalReturnV1 {
+    frame: GaussianPairwiseFrameV1,
+    observed_at: Instant,
+}
+
+impl GaussianPairwiseWorkerNormalReturnV1 {
+    pub fn frame(&self) -> &GaussianPairwiseFrameV1 {
+        &self.frame
+    }
+
+    pub fn observed_at(&self) -> Instant {
+        self.observed_at
+    }
+}
+
+/// Delivery and original process facts. A normal return remains available even
+/// if cancellation/deadline subsequently denies delivery. The two bounded frame
+/// copies cost at most 35,168 bytes; they are not additional native executions.
 #[derive(Debug)]
 pub struct GaussianPairwiseWorkerAttemptV1 {
     observation: GaussianPairwiseWorkerObservationV1,
     result: Result<GaussianPairwiseFrameV1, GaussianPairwiseWorkerErrorV1>,
+    normal_return: Option<GaussianPairwiseWorkerNormalReturnV1>,
+    cell_binding: Option<CellCompletedBinding>,
 }
 
 impl GaussianPairwiseWorkerAttemptV1 {
@@ -96,6 +127,13 @@ impl GaussianPairwiseWorkerAttemptV1 {
     pub fn into_frame(self) -> Result<GaussianPairwiseFrameV1, GaussianPairwiseWorkerErrorV1> {
         self.result
     }
+
+    /// Read the actual complete normal return even when delivery was denied.
+    /// Absence is not a no-contact or retry proof. Owners must separately check
+    /// the original invocation, full input, cancellation and current deadline.
+    pub fn normal_return(&self) -> Option<&GaussianPairwiseWorkerNormalReturnV1> {
+        self.normal_return.as_ref()
+    }
 }
 
 struct Prepared {
@@ -106,6 +144,8 @@ struct Prepared {
     completion: Mutex<Completion>,
     #[cfg(test)]
     dispatch_test_events: Option<Arc<DispatchTestEvents>>,
+    #[cfg(test)]
+    return_test_events: Option<Arc<ReturnTestEvents>>,
 }
 
 #[cfg(test)]
@@ -116,6 +156,15 @@ struct DispatchTestEvents {
     stored: tokio::sync::Notify,
     child_pid: std::sync::atomic::AtomicU32,
     spawn_count: std::sync::atomic::AtomicUsize,
+}
+
+#[cfg(test)]
+#[derive(Default)]
+struct ReturnTestEvents {
+    captured: tokio::sync::Notify,
+    resume_publication: tokio::sync::Notify,
+    stored: tokio::sync::Notify,
+    captured_count: std::sync::atomic::AtomicUsize,
 }
 
 enum Completion {
@@ -188,6 +237,8 @@ impl GaussianPairwiseWorkerV1 {
                 completion: Mutex::new(Completion::Ready),
                 #[cfg(test)]
                 dispatch_test_events: None,
+                #[cfg(test)]
+                return_test_events: None,
             }),
         })
     }
@@ -246,6 +297,8 @@ impl GaussianPairwiseWorkerV1 {
                     *self.prepared.completion.lock().await = Completion::Unresolved;
                     GaussianPairwiseWorkerAttemptV1 {
                         observation: fallback,
+                        normal_return: None,
+                        cell_binding: None,
                         result: Err(GaussianPairwiseWorkerErrorV1::Task(
                             "original completion is missing".into(),
                         )),
@@ -260,19 +313,40 @@ impl GaussianPairwiseWorkerV1 {
                         ..fallback
                     },
                     result: Err(GaussianPairwiseWorkerErrorV1::Task(error.to_string())),
+                    normal_return: None,
+                    cell_binding: None,
                 }
             }
         };
-        if attempt.result.is_ok() {
-            if cancellation.is_cancelled() {
-                attempt.result = Err(GaussianPairwiseWorkerErrorV1::Cancelled);
-            } else if Instant::now() >= deadline {
-                attempt.result = Err(GaussianPairwiseWorkerErrorV1::Deadline);
-            }
-        }
+        deny_late_delivery(&mut attempt, deadline, cancellation);
         attempt.observation.elapsed_nanos = started.elapsed().as_nanos();
         attempt
     }
+}
+
+fn deny_late_delivery(
+    attempt: &mut GaussianPairwiseWorkerAttemptV1,
+    deadline: Instant,
+    cancellation: &CancellationToken,
+) {
+    if attempt.result.is_ok() {
+        if cancellation.is_cancelled() {
+            attempt.result = Err(GaussianPairwiseWorkerErrorV1::Cancelled);
+        } else if Instant::now() >= deadline {
+            attempt.result = Err(GaussianPairwiseWorkerErrorV1::Deadline);
+        }
+    }
+}
+
+struct OwnedWork {
+    prepared: Arc<Prepared>,
+    request: GaussianPairwiseRequestV1,
+    purpose: GaussianPairwiseLocalPurposeV1,
+    started: Instant,
+    deadline: Instant,
+    cancellation: CancellationToken,
+    command: Command,
+    cell: Option<CellInvocationContext>,
 }
 
 async fn perform(
@@ -282,12 +356,38 @@ async fn perform(
     started: Instant,
     deadline: Instant,
     cancellation: CancellationToken,
-    mut command: Command,
+    command: Command,
 ) -> Delivery {
+    perform_owned(OwnedWork {
+        prepared,
+        request,
+        purpose,
+        started,
+        deadline,
+        cancellation,
+        command,
+        cell: None,
+    })
+    .await
+}
+
+async fn perform_owned(work: OwnedWork) -> Delivery {
     use GaussianPairwiseWorkerErrorV1 as Error;
+    let OwnedWork {
+        prepared,
+        request,
+        purpose,
+        started,
+        deadline,
+        cancellation,
+        mut command,
+        cell,
+    } = work;
     let mut attempt = GaussianPairwiseWorkerAttemptV1 {
         observation: observation(&request, purpose, prepared.digest),
         result: Err(Error::Cancelled),
+        normal_return: None,
+        cell_binding: None,
     };
     let guard = tokio::select! {
         biased;
@@ -355,12 +455,37 @@ async fn perform(
             Err(error) => attempt.result = Err(Error::Io(error.to_string())),
         }
     }
+    #[cfg(test)]
+    if let Some(events) = &prepared.return_test_events
+        && attempt.normal_return.is_some()
+    {
+        events
+            .captured_count
+            .fetch_add(1, std::sync::atomic::Ordering::SeqCst);
+        events.captured.notify_one();
+        events.resume_publication.notified().await;
+    }
+    // Recheck delivery after complete capture without discarding the observed
+    // frame. This also applies when execute's public future was dropped.
+    deny_late_delivery(&mut attempt, deadline, &cancellation);
     attempt.observation.elapsed_nanos = started.elapsed().as_nanos();
+    if let Some(context) = cell {
+        attempt.cell_binding = Some(CellCompletedBinding {
+            invocation_digest: context.invocation_digest,
+            archive_digest: context.archive_digest,
+            completed_at_micros: context.clock.now_micros(),
+            cancellation: context.cancellation,
+        });
+    }
     // Keep the serial permit through publication. A dropped waiter cannot let
     // another invocation overwrite a completed observation or dispatch twice.
     *prepared.completion.lock().await = Completion::Complete(Box::new(attempt));
     #[cfg(test)]
     if let Some(events) = &prepared.dispatch_test_events {
+        events.stored.notify_one();
+    }
+    #[cfg(test)]
+    if let Some(events) = &prepared.return_test_events {
         events.stored.notify_one();
     }
     Delivery::Stored

@@ -177,6 +177,7 @@ impl Error for NativeAbiError {}
     feature = "binary64-affine",
     feature = "neuron-phase-belief",
     feature = "gaussian-pairwise-frame",
+    feature = "gaussian-pairwise-forecast",
     feature = "memory-cell-q12",
     feature = "supervisor-restart",
     feature = "supervisor-lifecycle",
@@ -542,6 +543,13 @@ pub use binary64_affine::binary64_affine;
 mod gaussian_pairwise_frame;
 #[cfg(feature = "gaussian-pairwise-frame")]
 pub use gaussian_pairwise_frame::gaussian_pairwise_frame;
+
+#[cfg(feature = "gaussian-pairwise-forecast")]
+mod gaussian_pairwise_forecast;
+#[cfg(feature = "gaussian-pairwise-forecast")]
+pub use gaussian_pairwise_forecast::GAUSSIAN_PAIRWISE_FORECAST_ARCHIVE_SHA256;
+#[cfg(feature = "gaussian-pairwise-forecast")]
+pub use gaussian_pairwise_forecast::gaussian_pairwise_forecast;
 
 #[cfg(feature = "inference-admission")]
 mod inference_admission;

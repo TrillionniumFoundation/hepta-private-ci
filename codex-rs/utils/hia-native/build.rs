@@ -8,6 +8,11 @@ mod gaussian_owned {
     include!("../../../hia/cargo_owned_build.rs");
 }
 
+#[cfg(feature = "gaussian-pairwise-forecast")]
+mod gaussian_forecast_owned {
+    include!("../../../hia/cargo_owned_build.rs");
+}
+
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     if std::env::var_os("CARGO_FEATURE_NEURON_PHASE_BELIEF").is_some() {
         link_native("neuron_phase_belief");
@@ -33,6 +38,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     }
     #[cfg(feature = "gaussian-pairwise-frame")]
     gaussian_owned::link_owned_native("gaussian_pairwise_frame");
+    #[cfg(feature = "gaussian-pairwise-forecast")]
+    gaussian_forecast_owned::link_owned_native("gaussian_pairwise_forecast");
     if std::env::var_os("CARGO_FEATURE_NATIVE_TURN_CAPTURE_STATE").is_some() {
         link_native("native_turn_capture_state");
     }

@@ -34,6 +34,20 @@ pub use gaussian_pairwise_stdio::run_gaussian_pairwise_worker_stdio_v1;
     target_arch = "x86_64",
     target_env = "gnu"
 ))]
+pub use gaussian_pairwise_worker::GaussianPairwiseCellPortV1;
+#[cfg(all(
+    feature = "gaussian-pairwise-worker",
+    target_os = "linux",
+    target_arch = "x86_64",
+    target_env = "gnu"
+))]
+pub use gaussian_pairwise_worker::GaussianPairwiseCellProcessReadbackV1;
+#[cfg(all(
+    feature = "gaussian-pairwise-worker",
+    target_os = "linux",
+    target_arch = "x86_64",
+    target_env = "gnu"
+))]
 pub use gaussian_pairwise_worker::GaussianPairwiseWorkerAttemptV1;
 #[cfg(all(
     feature = "gaussian-pairwise-worker",
@@ -42,6 +56,13 @@ pub use gaussian_pairwise_worker::GaussianPairwiseWorkerAttemptV1;
     target_env = "gnu"
 ))]
 pub use gaussian_pairwise_worker::GaussianPairwiseWorkerErrorV1;
+#[cfg(all(
+    feature = "gaussian-pairwise-worker",
+    target_os = "linux",
+    target_arch = "x86_64",
+    target_env = "gnu"
+))]
+pub use gaussian_pairwise_worker::GaussianPairwiseWorkerNormalReturnV1;
 #[cfg(all(
     feature = "gaussian-pairwise-worker",
     target_os = "linux",
