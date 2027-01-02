@@ -1,0 +1,62 @@
+{
+  "schema": "hepta.codespell.post-test-format.v1",
+  "head_before": "23cdc787b1e17e3c3566d6f343c2692159392406",
+  "command": [
+    "/tmp/rsi_ruff_26aed_v1/bin/ruff",
+    "format",
+    "--no-cache",
+    "scripts/check_codespell_evidence.py",
+    "scripts/test_codespell_evidence.py"
+  ],
+  "version": "ruff 0.15.13",
+  "formatter": {
+    "bytes": 27849024,
+    "sha256": "e7fe044c1215edf671c497dc77312d329237f827e50ecfcb7266a662a110dc97",
+    "git_blob": "1db0f023847da272a86443be57d3e518a31bb54a"
+  },
+  "exit_code": 0,
+  "elapsed_seconds": 0.058827040003961883,
+  "files": {
+    "scripts/check_codespell_evidence.py": {
+      "before": {
+        "bytes": 48266,
+        "sha256": "78cdf22c226ffc9d78fd26f6cc55297d72a8c4825d91708965ca5591fb4653cf",
+        "git_blob": "16a6dc1077adebb8581631b457938148e377a5ed"
+      },
+      "after": {
+        "bytes": 48326,
+        "sha256": "52225bb5bb3eb13ec209a4ba761bdb178ba207c3253009a16fa4858482488cc8",
+        "git_blob": "84033ed63cd997f287b00f9d078d0ceae9447664"
+      },
+      "ast_equal": true
+    },
+    "scripts/test_codespell_evidence.py": {
+      "before": {
+        "bytes": 80765,
+        "sha256": "e4ee0f6c6095889cfd650b0a6b699d4ba890297e8d244bba9f1b6d1b7df4b499",
+        "git_blob": "06c0e2964e53abe463a1c8205ab1f50ffd572437"
+      },
+      "after": {
+        "bytes": 81793,
+        "sha256": "fcaba03a489ed859d703456fa2e8d946a5f31a5dc50e6b489c3667c52ace02f2",
+        "git_blob": "059f4770bad47d71a8b80d0f36bacc9c5177ef88"
+      },
+      "ast_equal": true
+    },
+    "scripts/pyproject.toml": {
+      "before": {
+        "bytes": 177,
+        "sha256": "0b6799e50e7d0e58834615ccd885e23a78acd7b89f43f37b315cdb355cd05fc0",
+        "git_blob": "4340b6b78e83971e0032a7c90852f02791d3acbf"
+      },
+      "after": {
+        "bytes": 177,
+        "sha256": "0b6799e50e7d0e58834615ccd885e23a78acd7b89f43f37b315cdb355cd05fc0",
+        "git_blob": "4340b6b78e83971e0032a7c90852f02791d3acbf"
+      },
+      "ast_equal": true
+    }
+  },
+  "tests_run": 0,
+  "source_functionality_changed": false
+}
