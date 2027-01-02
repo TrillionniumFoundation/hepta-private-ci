@@ -1,0 +1,68 @@
+{
+  "artifact_sha256": "196130bc02985c9e0a95122c3e5ec5c5a010d216ef4e96ef2c477e35bbe78b12",
+  "authority": "one successful locked-source build independently checked by run.py",
+  "build_sha256": "e6f0ef6ea2b6cd4d6773437cf0be73fae1496267f5e70ac33f165f63c6c9ad39",
+  "captured_build_process": {
+    "argv": [
+      "/home/runner/work/_temp/point-python/bin/python",
+      "-B",
+      "-m",
+      "tools.hcsn.program_cell_20261231.object_tasks.hia_point_build",
+      "--compiler",
+      "/home/runner/work/hepta-private-ci/hepta-private-ci/compiler",
+      "--kernel",
+      "/home/runner/work/hepta-private-ci/hepta-private-ci/source/hia/binary64_affine.hepta",
+      "--output",
+      "/home/runner/work/_temp/point-native-qualification/build"
+    ],
+    "cwd": "/home/runner/work/hepta-private-ci/hepta-private-ci/source",
+    "elapsed_ns": 1166823153,
+    "exit_code": 0,
+    "name": "build",
+    "pid": 2466,
+    "started_utc": "2027-01-02T05:44:20.260563+00:00",
+    "status": "completed",
+    "streams": {
+      "build.stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "build.stdout": {
+        "bytes": 213,
+        "sha256": "337a91901999d0dc232ba6a5dee5fb6ef9f940454d461a7d6a01491303bbd3d8"
+      }
+    },
+    "timeout_seconds": 180
+  },
+  "checked_core_sha256": "b6d7ff43735adfca8053f4f7f46cb7ff456d10448e97f767c06851fa506582dc",
+  "compiler_commit": "dc7c2d68440cc030426054e19665b6f20a85290a",
+  "compiler_tree": "4d61e95c141b8bfe27dc668a64954e0be8e26a41",
+  "inputs_sha256": "1c47ac7edfc56937396e2b99961b78bc11cce765bc31bf20e5f35e42460eb010",
+  "native_qualification_completed": false,
+  "recipe": {
+    "abi": "borrowed-bytes-u64-status-upper32-core-u32-lower32",
+    "compiler_commit": "dc7c2d68440cc030426054e19665b6f20a85290a",
+    "compiler_repository": "TrillionniumFoundation/Hepta",
+    "consumer_sources": {
+      "hia_point.py": "281a01dd76d65bb7405e0b12f87f74e0f1fc9b2767cb94391d263a08ad0d2aa5",
+      "hia_point_build.py": "8536d0efe087470a02f72416f39b19e10a18f6d286ede5310abb5efe917d8872",
+      "numeric.py": "e3994c2d358685c922520b721c6e8ce4944f5a3501270920898fc8128d87bf52",
+      "objects.py": "44a32ad8ca5be3598c0a99ac83df1df5b8019a085303bb0f6afaa27b33400089",
+      "policy.py": "f001f73aee087e063902e24d5b499dd90c64b7ebcfc4c983daf7da0bfa794095"
+    },
+    "foreign_buffer_exports": [
+      [
+        "f0",
+        1048576
+      ]
+    ],
+    "kernel_bytes": 35002,
+    "kernel_sha256": "c0f554877f0d6acb229963bf36430932620aa115714245c3ecdecc137c8e5460",
+    "schema": "hepta.object-task.hia-point-binary64.v1",
+    "source_module": "binary64_affine",
+    "symbol": "f0",
+    "target": "x86_64-unknown-linux-gnu"
+  },
+  "schema": "hepta.object-point.independent-build-admission.v1",
+  "source_sha": "cce60240979b8101f9aafe4dff83be95592b15c2"
+}

@@ -214,6 +214,25 @@ class Owner:
             self._create_session(new_session, row[0], active["epoch"], active["model"], state,
                                  origin=source_session)
 
+    def continue_mixture_with_active(self, source_session, new_session, *, expected_epoch):
+        """Publish an exact observation-profile transport without replaying inputs."""
+        from .mixture_transport import transport_mixture_state
+
+        if type(expected_epoch) is not int or expected_epoch < 0:
+            raise ValueError("nonnegative integer target epoch required")
+        with self.transaction():
+            row, parent, state = self._session(source_session)
+            active = self.active(row[0])
+            if active["epoch"] != expected_epoch:
+                raise ValueError("stale mixture transport epoch")
+            target = self._model(active["model"])
+            transported = transport_mixture_state(parent, target, state)
+            self._create_session(new_session, row[0], active["epoch"], target.identity,
+                                 transported, origin=source_session)
+        return dict(model=target.identity, epoch=active["epoch"],
+                    source_session=source_session, cursor=transported.cursor,
+                    replayed_events=0, transport="exact-mixture-state")
+
     def _timeline(self, session, until, depth=0):
         if depth > 64 or until > 100000:
             raise ValueError("prefix replay budget exceeded")

@@ -264,10 +264,12 @@ class SourceAdmission(unittest.TestCase):
         rows = cls.contract["qualification_inputs"]
         assert type(rows) is list and len(rows) == len(CURRENT_INPUTS)
         assert {row["path"] for row in rows} == set(CURRENT_INPUTS)
+        revision = module_at("memory_cfg_source_revision",
+                             ROOT / "hia/gaussian_cfg_source_revision.py")
         for row in rows:
             assert type(row) is dict and set(row) == {"path", "bytes", "sha256", "git_blob"}
             assert type(row["bytes"]) is int and row["bytes"] >= 0
-            exact(row, (ROOT / row["path"]).read_bytes())
+            exact(row, revision.project(row["path"], (ROOT / row["path"]).read_bytes()))
         cls.composition = module_at(
             "memory_projection_digest_composition",
             ROOT / "hia/memory_projection_digest_composition.py",

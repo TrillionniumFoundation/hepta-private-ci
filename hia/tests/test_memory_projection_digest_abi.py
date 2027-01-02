@@ -96,6 +96,13 @@ def track(report, path):
 
 
 def source_rows(report, rows):
+    revision_path = ROOT / "hia/gaussian_cfg_source_revision.py"
+    track(report, revision_path)
+    track(report, revision_path.with_suffix(".json"))
+    spec = importlib.util.spec_from_file_location("memory_abi_cfg_revision", revision_path)
+    assert spec is not None and spec.loader is not None
+    revision = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(revision)
     assert type(rows) is list and len(rows) == len(CURRENT_INPUTS)
     assert all(type(row) is dict and set(row) == {"path", "bytes", "sha256", "git_blob"}
                and type(row["bytes"]) is int and row["bytes"] >= 0 for row in rows)
@@ -106,7 +113,11 @@ def source_rows(report, rows):
         path = (ROOT / relative).resolve(strict=True)
         assert path.is_relative_to(ROOT)
         actual = track(report, path)
-        assert all(actual[key] == expected[key] for key in ("bytes", "sha256", "git_blob")), relative
+        raw = path.read_bytes()
+        assert revision.identity(raw) == {
+            key: actual[key] for key in ("bytes", "sha256", "git_blob")}
+        previous = revision.identity(revision.project(expected["path"], raw))
+        assert all(previous[key] == expected[key] for key in ("bytes", "sha256", "git_blob")), relative
 
 
 def run_logged(argv, directory, label, timeout):

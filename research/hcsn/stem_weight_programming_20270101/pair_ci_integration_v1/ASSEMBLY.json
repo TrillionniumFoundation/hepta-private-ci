@@ -1,0 +1,434 @@
+{
+  "schema": "hepta.pair-ci.integration-source.v1",
+  "status": "assembled_unreferenced_not_compiled_not_tested",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "pull_request": 8949,
+  "branch": "hcsn/rsi-pair-population-v2-26aed",
+  "expected_branch_preimage": "d7fdbfecb8c5cab85e46136fc4cfe6f10e56aaac",
+  "initial_main_observation": "91c360607c06b196e1c60646db7da779e5eb439a",
+  "main_snapshot": "07e5265b02853da34c97aed44e2bdeeb85c1831d",
+  "main_tree": "17d914d6d72c75010b1a3452fdd61b3d8d52a991",
+  "merge_commit": "d7f8935a02bacc6760ef425946c9abb8e1ee91f8",
+  "merge_tree": "f76fef4dcd3fbf6d2dd2b289a6ee6a4f5b76f55d",
+  "ordered_merge_parents": [
+    "d7fdbfecb8c5cab85e46136fc4cfe6f10e56aaac",
+    "07e5265b02853da34c97aed44e2bdeeb85c1831d",
+    "d434d8b3bb4d68e5220aa3c72877a531699c96c0",
+    "6ca8a94f12a7c0fdf97e6c4ed92b0e3e275631b6"
+  ],
+  "checked_main_advance": {
+    "commit": "07e5265b02853da34c97aed44e2bdeeb85c1831d",
+    "changed_paths": [
+      ".github/workflows/hepta-neuron-cell-ndu-focused.yml"
+    ],
+    "overlap_with_owned_paths": false,
+    "preserved": true
+  },
+  "source_checks": {
+    "pair_preimages_all_twelve_match": true,
+    "current_main_codex_tree": "bc6bfdf1f5be91ebd688dc77a025228402d74afb",
+    "pair_base_codex_tree": "bc6bfdf1f5be91ebd688dc77a025228402d74afb",
+    "pair_codex_tree": "2bedc8c05122a5ed0bde46b262635df08273bcea",
+    "merged_codex_tree": "30732a3ca0104bf6b3bb098b158948b005148889",
+    "full_tree_delta": {
+      "entries": 13460,
+      "truncated": false,
+      "only_pair_delta": [
+        {
+          "path": "utils/hia-native/build.rs",
+          "before": "a041ef0d393a3e96349ee65e218a8b1599eaea73",
+          "after": "63ac0a85988b72f34306eb5b92348e781801d2e3",
+          "before_mode": "100644",
+          "after_mode": "100644"
+        }
+      ],
+      "pair_12_exact": true
+    },
+    "whole_tree_readback": {
+      "git_compare_file_count": 44,
+      "expanded_path_count": 45,
+      "expected_path_count": 45,
+      "errors": [],
+      "preserved_all_unlisted_main_paths": true,
+      "exact_origin_blobs": true,
+      "merge_base": "07e5265b02853da34c97aed44e2bdeeb85c1831d"
+    },
+    "pair_evidence_original_files": 15,
+    "cfg_repair_evidence_original_files": 6,
+    "pair_workflow_blob": "9b04e8e5a72a54b7771eee4585e60c49808d4081",
+    "provenance_unchanged_blob": "b91f13e275c120e6731acce997d251f32f06f8ba",
+    "source_modes_preserved": true,
+    "point_zip_allowlist_entry_in_selected_main": false,
+    "allowlist_merge": "selected main exactly matches maintenance preimage; import reviewed five-line Pair suffix"
+  },
+  "execution": {
+    "candidate_compilations": 0,
+    "candidate_tests": 0,
+    "workflow_dispatches": 0,
+    "ref_updates": 0,
+    "scientific_source_rewrites": 0
+  },
+  "owned_path_count": 45,
+  "owned_paths": [
+    {
+      "path": ".github/workflows/hepta-pair-population-qualification.yml",
+      "before_blob": null,
+      "after_blob": "9b04e8e5a72a54b7771eee4585e60c49808d4081",
+      "origin_commit": "d7fdbfecb8c5cab85e46136fc4cfe6f10e56aaac",
+      "group": "pair_gate",
+      "mode": "100644"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_kernel.rs",
+      "before_blob": "5d239066eeda1727b42aad6e16896346dd39e1e0",
+      "after_blob": "11ad0048427959b4f522ca451bb23ba825a2c4d2",
+      "origin_commit": "d7fdbfecb8c5cab85e46136fc4cfe6f10e56aaac",
+      "group": "pair_source",
+      "mode": "100644"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_mixed.rs",
+      "before_blob": "f434d9719819c7bba63255862f402e715ca9f2ec",
+      "after_blob": "88d83642257f184527e1c0e1d35a5a55130c9eac",
+      "origin_commit": "d7fdbfecb8c5cab85e46136fc4cfe6f10e56aaac",
+      "group": "pair_source",
+      "mode": "100644"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_phase_pair_clone_tests.rs",
+      "before_blob": "67b96ea89648d43667879c5d22274f0f89d7c41b",
+      "after_blob": "b4b87677cf0abb2def2bda2e3452c3b3b2d19e4f",
+      "origin_commit": "d7fdbfecb8c5cab85e46136fc4cfe6f10e56aaac",
+      "group": "pair_source",
+      "mode": "100644"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_phase_pair_mixed_journal_tests.rs",
+      "before_blob": "32ed6e2c94350f05e902676f0ea1a1ebbdd12b8d",
+      "after_blob": "a27ed7b4f8c53c4ae031be5787996b0e4b3959f6",
+      "origin_commit": "d7fdbfecb8c5cab85e46136fc4cfe6f10e56aaac",
+      "group": "pair_source",
+      "mode": "100644"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_population.rs",
+      "before_blob": "2b870983d3c3daf2e9b497ada0faf9fa161d833a",
+      "after_blob": "b8eaf40c47c3c4153aed2a2b7e988336b338be20",
+      "origin_commit": "d7fdbfecb8c5cab85e46136fc4cfe6f10e56aaac",
+      "group": "pair_source",
+      "mode": "100644"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_population_pair_clone_rejection_tests.rs",
+      "before_blob": null,
+      "after_blob": "01a6d4911505691bbbbb69280a12ebf0fdf2edca",
+      "origin_commit": "d7fdbfecb8c5cab85e46136fc4cfe6f10e56aaac",
+      "group": "pair_source",
+      "mode": "100644"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_population_pair_clone_tests.rs",
+      "before_blob": null,
+      "after_blob": "6afb4a785248042d2c0f333f2bd740f1a0b773d3",
+      "origin_commit": "d7fdbfecb8c5cab85e46136fc4cfe6f10e56aaac",
+      "group": "pair_source",
+      "mode": "100644"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_population_pair_genesis.rs",
+      "before_blob": null,
+      "after_blob": "39a9d750a3f53374e0f693f6eb5b09f5362f16fe",
+      "origin_commit": "d7fdbfecb8c5cab85e46136fc4cfe6f10e56aaac",
+      "group": "pair_source",
+      "mode": "100644"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_population_pair_value.rs",
+      "before_blob": null,
+      "after_blob": "e75748f60f87f288442ba3baac32bea6c14cb5f1",
+      "origin_commit": "d7fdbfecb8c5cab85e46136fc4cfe6f10e56aaac",
+      "group": "pair_source",
+      "mode": "100644"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_population_pair_value_recovery_tests.rs",
+      "before_blob": null,
+      "after_blob": "eb8a651ce53b9e13023fce2035cf8161ade9860c",
+      "origin_commit": "d7fdbfecb8c5cab85e46136fc4cfe6f10e56aaac",
+      "group": "pair_source",
+      "mode": "100644"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_population_pair_value_tests.rs",
+      "before_blob": null,
+      "after_blob": "344d6c7e2aa0665f59258b8e36e2ff728631d282",
+      "origin_commit": "d7fdbfecb8c5cab85e46136fc4cfe6f10e56aaac",
+      "group": "pair_source",
+      "mode": "100644"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/phase_pair_program.rs",
+      "before_blob": "9f9f462637ab8276817445d548f665b25d2a80be",
+      "after_blob": "bec2c590031093014815a14da40891924f95ab64",
+      "origin_commit": "d7fdbfecb8c5cab85e46136fc4cfe6f10e56aaac",
+      "group": "pair_source",
+      "mode": "100644"
+    },
+    {
+      "path": "qualification/hcsn-pair-population-v2/README.md",
+      "before_blob": null,
+      "after_blob": "45f6d459d118499ee4efc6cfe9c613f9dd5adade",
+      "origin_commit": "d7fdbfecb8c5cab85e46136fc4cfe6f10e56aaac",
+      "group": "pair_gate",
+      "mode": "100644"
+    },
+    {
+      "path": "qualification/hcsn-pair-population-v2/inputs.json",
+      "before_blob": null,
+      "after_blob": "293c41aacb4aa2511b77964d8724335373857434",
+      "origin_commit": "d7fdbfecb8c5cab85e46136fc4cfe6f10e56aaac",
+      "group": "pair_gate",
+      "mode": "100644"
+    },
+    {
+      "path": "qualification/hcsn-pair-population-v2/run.py",
+      "before_blob": null,
+      "after_blob": "587dc90f73f6f1a89ecf619713f2fa1f32ad32a5",
+      "origin_commit": "d7fdbfecb8c5cab85e46136fc4cfe6f10e56aaac",
+      "group": "pair_gate",
+      "mode": "100644"
+    },
+    {
+      "path": "research/hcsn/stem_weight_programming_20270101/pair_population_v2/FINAL_FROM_BASE.diff",
+      "before_blob": null,
+      "after_blob": "a5e51b7d58cde7c1b1f06a8bc9bc168570b3046c",
+      "origin_commit": "d7fdbfecb8c5cab85e46136fc4cfe6f10e56aaac",
+      "group": "pair_evidence",
+      "mode": "100644"
+    },
+    {
+      "path": "research/hcsn/stem_weight_programming_20270101/pair_population_v2/FINAL_SOURCE_MANIFEST.json",
+      "before_blob": null,
+      "after_blob": "a6e8bddf3885154aabb388ceef1a2a64430fb788",
+      "origin_commit": "d7fdbfecb8c5cab85e46136fc4cfe6f10e56aaac",
+      "group": "pair_evidence",
+      "mode": "100644"
+    },
+    {
+      "path": "research/hcsn/stem_weight_programming_20270101/pair_population_v2/FIX_COMMAND.json",
+      "before_blob": null,
+      "after_blob": "b41878e5844a8f5c264d1582fe88b1ff4d807285",
+      "origin_commit": "d7fdbfecb8c5cab85e46136fc4cfe6f10e56aaac",
+      "group": "pair_evidence",
+      "mode": "100644"
+    },
+    {
+      "path": "research/hcsn/stem_weight_programming_20270101/pair_population_v2/FMT_COMMAND.json",
+      "before_blob": null,
+      "after_blob": "af863951793102524aae81977588547de47af4a1",
+      "origin_commit": "d7fdbfecb8c5cab85e46136fc4cfe6f10e56aaac",
+      "group": "pair_evidence",
+      "mode": "100644"
+    },
+    {
+      "path": "research/hcsn/stem_weight_programming_20270101/pair_population_v2/ORIGINAL_SOURCE_READY_UNTESTED.json",
+      "before_blob": null,
+      "after_blob": "dec191cd2648a1c84426d3de430e090cb85dd8e3",
+      "origin_commit": "d7fdbfecb8c5cab85e46136fc4cfe6f10e56aaac",
+      "group": "pair_evidence",
+      "mode": "100644"
+    },
+    {
+      "path": "research/hcsn/stem_weight_programming_20270101/pair_population_v2/PACKAGE_COMMAND.json",
+      "before_blob": null,
+      "after_blob": "7176ccf3957f4c6bec123975da68963fb92c41ed",
+      "origin_commit": "d7fdbfecb8c5cab85e46136fc4cfe6f10e56aaac",
+      "group": "pair_evidence",
+      "mode": "100644"
+    },
+    {
+      "path": "research/hcsn/stem_weight_programming_20270101/pair_population_v2/POST_TEST_FIX_FMT.diff",
+      "before_blob": null,
+      "after_blob": "055971936d906e4c2a700c879b6895e17ed13fd9",
+      "origin_commit": "d7fdbfecb8c5cab85e46136fc4cfe6f10e56aaac",
+      "group": "pair_evidence",
+      "mode": "100644"
+    },
+    {
+      "path": "research/hcsn/stem_weight_programming_20270101/pair_population_v2/QUALIFICATION.json",
+      "before_blob": null,
+      "after_blob": "a7b6bca5441b8790b1e2dea0e277e4552e20c842",
+      "origin_commit": "d7fdbfecb8c5cab85e46136fc4cfe6f10e56aaac",
+      "group": "pair_evidence",
+      "mode": "100644"
+    },
+    {
+      "path": "research/hcsn/stem_weight_programming_20270101/pair_population_v2/QUALIFICATION_ZH.md",
+      "before_blob": null,
+      "after_blob": "db24d18b7faaac1b0f8b5c0fe549ebd5adb98d6a",
+      "origin_commit": "d7fdbfecb8c5cab85e46136fc4cfe6f10e56aaac",
+      "group": "pair_evidence",
+      "mode": "100644"
+    },
+    {
+      "path": "research/hcsn/stem_weight_programming_20270101/pair_population_v2/RAW_SUMMARY.json",
+      "before_blob": null,
+      "after_blob": "69f6c828c2eb30abc228852fedad378e36aa2059",
+      "origin_commit": "d7fdbfecb8c5cab85e46136fc4cfe6f10e56aaac",
+      "group": "pair_evidence",
+      "mode": "100644"
+    },
+    {
+      "path": "research/hcsn/stem_weight_programming_20270101/pair_population_v2/TARGETED_COMMAND.json",
+      "before_blob": null,
+      "after_blob": "5ac717ce9dd187230a1594fb92995d2cef1972d4",
+      "origin_commit": "d7fdbfecb8c5cab85e46136fc4cfe6f10e56aaac",
+      "group": "pair_evidence",
+      "mode": "100644"
+    },
+    {
+      "path": "research/hcsn/stem_weight_programming_20270101/pair_population_v2/TESTED_FROM_BASE.diff",
+      "before_blob": null,
+      "after_blob": "278d70eb89c3d9c417930643179add97f5b30690",
+      "origin_commit": "d7fdbfecb8c5cab85e46136fc4cfe6f10e56aaac",
+      "group": "pair_evidence",
+      "mode": "100644"
+    },
+    {
+      "path": "research/hcsn/stem_weight_programming_20270101/pair_population_v2/TESTED_SOURCE_MANIFEST.json",
+      "before_blob": null,
+      "after_blob": "7bbc687f2eae709907331b679e1b1a3744119dad",
+      "origin_commit": "d7fdbfecb8c5cab85e46136fc4cfe6f10e56aaac",
+      "group": "pair_evidence",
+      "mode": "100644"
+    },
+    {
+      "path": "research/hcsn/stem_weight_programming_20270101/pair_population_v2/TOOL_VERSIONS.json",
+      "before_blob": null,
+      "after_blob": "08b31af2b6b76b7dbd1cef09cc53e1382fd0a536",
+      "origin_commit": "d7fdbfecb8c5cab85e46136fc4cfe6f10e56aaac",
+      "group": "pair_evidence",
+      "mode": "100644"
+    },
+    {
+      "path": "research/hcsn/stem_weight_programming_20270101/pair_population_v2/qualification_53251113773_attempt1.zip",
+      "before_blob": null,
+      "after_blob": "755320b900fe22a101a2252ea4d55ff49c89c401",
+      "origin_commit": "d7fdbfecb8c5cab85e46136fc4cfe6f10e56aaac",
+      "group": "pair_evidence",
+      "mode": "100644"
+    },
+    {
+      "path": ".github/blob-size-allowlist.txt",
+      "before_blob": "1d9a84b913da67084d0fa58a2ecb01c1da0c7835",
+      "after_blob": "0d62b3b9b9cfc9653ef83e7e52aae30890360c44",
+      "origin_commit": "6ca8a94f12a7c0fdf97e6c4ed92b0e3e275631b6",
+      "group": "reviewed_maintenance",
+      "mode": "100644"
+    },
+    {
+      "path": "hia/cargo_owned_object.rs",
+      "before_blob": "39ebf4e721d21b9c3b459a6b74664064bc5cc7a9",
+      "after_blob": "ae1a5318bc0e4a6f5b2f24a81c4b61cd3fbe7fc2",
+      "origin_commit": "6ca8a94f12a7c0fdf97e6c4ed92b0e3e275631b6",
+      "group": "reviewed_maintenance",
+      "mode": "100644"
+    },
+    {
+      "path": "research/cell_system_review_20261231/CELL_FRAMEWORK_SOURCE_AUDIT_20270101_ZH.md",
+      "before_blob": "5515dc03a673220dc4dce2e69e34764d8b839ab1",
+      "after_blob": "751fa41da73b90c8a5e40265e1f3c6fb93e3a818",
+      "origin_commit": "6ca8a94f12a7c0fdf97e6c4ed92b0e3e275631b6",
+      "group": "reviewed_maintenance",
+      "mode": "100644"
+    },
+    {
+      "path": "research/cell_system_review_20261231/CELL_RSI_AUDIT_AND_ROADMAP_20270101_ZH.md",
+      "before_blob": "e093d66d3f93c4b463dbcaa075f3e8022b1f4f71",
+      "after_blob": null,
+      "origin_commit": "6ca8a94f12a7c0fdf97e6c4ed92b0e3e275631b6",
+      "group": "reviewed_maintenance_rename",
+      "mode": "100644"
+    },
+    {
+      "path": "research/cell_system_review_20261231/CELL_RSI_RESEARCH_AUDIT_20270101_ZH.md",
+      "before_blob": null,
+      "after_blob": "e093d66d3f93c4b463dbcaa075f3e8022b1f4f71",
+      "origin_commit": "6ca8a94f12a7c0fdf97e6c4ed92b0e3e275631b6",
+      "group": "reviewed_maintenance",
+      "mode": "100644"
+    },
+    {
+      "path": "research/cell_system_review_20261231/CURRENT_CELL_SYSTEM_STATUS_ZH.md",
+      "before_blob": "97d5ca159704b53520f08e09413f30e5335eba09",
+      "after_blob": "91d80d2e55e45c3093f5ee5a9ea406713358f274",
+      "origin_commit": "6ca8a94f12a7c0fdf97e6c4ed92b0e3e275631b6",
+      "group": "reviewed_maintenance",
+      "mode": "100644"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/build.rs",
+      "before_blob": "a041ef0d393a3e96349ee65e218a8b1599eaea73",
+      "after_blob": "63ac0a85988b72f34306eb5b92348e781801d2e3",
+      "origin_commit": "d434d8b3bb4d68e5220aa3c72877a531699c96c0",
+      "group": "cfg_repair_source",
+      "mode": "100644"
+    },
+    {
+      "path": "hia/tests/test_target_provenance.py",
+      "before_blob": "d09254073eb75cc1a4e8b2f013284d15d6cd3dd3",
+      "after_blob": "8777cfbb53595ccb46a778e8351fea2dfd21c984",
+      "origin_commit": "d434d8b3bb4d68e5220aa3c72877a531699c96c0",
+      "group": "cfg_repair_source",
+      "mode": "100644"
+    },
+    {
+      "path": "research/hcsn/stem_weight_programming_20270101/hia_cfg_closure_repair_v1/FIRST_FAILURE_MANIFEST.json",
+      "before_blob": null,
+      "after_blob": "b1760cf655575202f3bcd6bc0a21ef98ee2aa495",
+      "origin_commit": "d434d8b3bb4d68e5220aa3c72877a531699c96c0",
+      "group": "cfg_repair_evidence",
+      "mode": "100644"
+    },
+    {
+      "path": "research/hcsn/stem_weight_programming_20270101/hia_cfg_closure_repair_v1/PROTOCOL_ZH.md",
+      "before_blob": null,
+      "after_blob": "14a25bcabd428da9e2ef6b921b33f3247a4400c3",
+      "origin_commit": "d434d8b3bb4d68e5220aa3c72877a531699c96c0",
+      "group": "cfg_repair_evidence",
+      "mode": "100644"
+    },
+    {
+      "path": "research/hcsn/stem_weight_programming_20270101/hia_cfg_closure_repair_v1/SOURCE_READBACK.json",
+      "before_blob": null,
+      "after_blob": "5231a818b729d722479cae043d8fb824677434db",
+      "origin_commit": "d434d8b3bb4d68e5220aa3c72877a531699c96c0",
+      "group": "cfg_repair_evidence",
+      "mode": "100644"
+    },
+    {
+      "path": "research/hcsn/stem_weight_programming_20270101/hia_cfg_closure_repair_v1/SOURCE_READY.json",
+      "before_blob": null,
+      "after_blob": "d4e51ec640edc83ecc20cc2111cef74bfb7b5f76",
+      "origin_commit": "d434d8b3bb4d68e5220aa3c72877a531699c96c0",
+      "group": "cfg_repair_evidence",
+      "mode": "100644"
+    },
+    {
+      "path": "research/hcsn/stem_weight_programming_20270101/hia_cfg_closure_repair_v1/candidate.patch",
+      "before_blob": null,
+      "after_blob": "1e05df6ceccc05bd11317ed61c8f09bcf456868c",
+      "origin_commit": "d434d8b3bb4d68e5220aa3c72877a531699c96c0",
+      "group": "cfg_repair_evidence",
+      "mode": "100644"
+    },
+    {
+      "path": "research/hcsn/stem_weight_programming_20270101/hia_cfg_closure_repair_v1/first_failure_logs.tar.gz",
+      "before_blob": null,
+      "after_blob": "7d9fe5a23024405dca1d40733e953eabd98039e7",
+      "origin_commit": "d434d8b3bb4d68e5220aa3c72877a531699c96c0",
+      "group": "cfg_repair_evidence",
+      "mode": "100644"
+    }
+  ]
+}

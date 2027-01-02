@@ -1,0 +1,46 @@
+{
+  "schema": "hepta.codespell.other-gate-failure-preservation.v1",
+  "entries": [
+    {
+      "path": "53259156778_164935141898_attempt1.log.gz",
+      "run_id": 53259156778,
+      "job_id": 164935141898,
+      "head": "23cdc787b1e17e3c3566d6f343c2692159392406",
+      "raw_bytes": 212045,
+      "raw_sha256": "8dc200ef8430ece5fb3a25d13d66903aa32bfa8358666f1deb385688bc33d74e",
+      "gzip_bytes": 28136,
+      "gzip_sha256": "013227e75fb14bc4e0835841b5e44b81687cbde51aa3bf59d41b311bfe8895b4",
+      "git_blob": "86014ba15d4294b5250b15a678f0089490cb284f"
+    },
+    {
+      "path": "53259156778_164935141941_attempt1.log.gz",
+      "run_id": 53259156778,
+      "job_id": 164935141941,
+      "head": "23cdc787b1e17e3c3566d6f343c2692159392406",
+      "raw_bytes": 34338,
+      "raw_sha256": "26addc9e3e1aa1e12e4705e924d40869dda1724e72d06dfc564ff2ad4107f221",
+      "gzip_bytes": 8036,
+      "gzip_sha256": "9df44c32d0f5b7b141719138f13b2ad14dceaa5ac479016b641701a0a381d990",
+      "git_blob": "111621d88647cc5cfeb9bbf58761caa67ad3f6a0"
+    }
+  ],
+  "execution": [
+    {
+      "job_id": 164935141898,
+      "actual_checkout": "3029d2f33e1c0ccf78016b3b1c409d6d0b287a35",
+      "base": "7793fef9df928a396c66a1069e90c6e85d68b4f3",
+      "finding": "Pinned Ruff formatting of the two changed Python files; prior Rust owned helper formatting"
+    },
+    {
+      "job_id": 164935141941,
+      "initial_checkout": "23cdc787b1e17e3c3566d6f343c2692159392406",
+      "actual_synthetic_merge": "67be47de4b017f57c3d54e4ef6c1ba08e8174239",
+      "declared_base": "3bbac8992ff765e9b13e9871f9a4895c5028babf",
+      "finding": "Existing research filename contains versioned-development-plan pattern"
+    }
+  ],
+  "source_repair_commit": "c7095db549763bfd5efe8afa370e2f788fdf8e08",
+  "existing_related_maintenance": "6ca8a94f12a7c0fdf97e6c4ed92b0e3e275631b6",
+  "new_test_execution": false,
+  "required_gate_bypass": false
+}

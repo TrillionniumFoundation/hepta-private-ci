@@ -7,6 +7,7 @@ from pathlib import Path
 import subprocess
 import tempfile
 import unittest
+from unittest.mock import patch
 
 import check_codespell_evidence as gate
 
@@ -1203,6 +1204,225 @@ class FixedSourceCapsuleReviewTests(unittest.TestCase):
                 gate.combine_current_reviews(self.prior, (files, *self.review[1:]))
 
 
+class FirstFullScanReviewTests(unittest.TestCase):
+    def data(self):
+        return (
+            Path(__file__)
+            .with_name("codespell_first_full_scan_review.json")
+            .read_bytes()
+        )
+
+    def changed(self, value):
+        data = json.dumps(value).encode()
+        return gate.load_first_full_scan_review(data, hashlib.sha256(data).hexdigest())
+
+    def prior(self):
+        root = Path(__file__).resolve().parents[1]
+
+        def read(path, loader, digest):
+            return loader((root / path).read_bytes(), digest)
+
+        current = read(
+            gate.CURRENT_REVIEW_PATH,
+            gate.load_current_review,
+            gate.CURRENT_REVIEW_DIGEST,
+        )
+        for path, loader, digest in (
+            (
+                gate.CURRENT_SUPPLEMENT_PATH,
+                gate.load_current_supplement,
+                gate.CURRENT_SUPPLEMENT_DIGEST,
+            ),
+            (
+                gate.CURRENT_INTEGRATION_PATH,
+                gate.load_integration_review,
+                gate.CURRENT_INTEGRATION_DIGEST,
+            ),
+        ):
+            current = gate.combine_current_reviews(current, read(path, loader, digest))
+        current = gate.combine_main_sync_review(
+            current,
+            read(
+                gate.CURRENT_MAIN_SYNC_PATH,
+                gate.load_main_sync_review,
+                gate.CURRENT_MAIN_SYNC_DIGEST,
+            ),
+        )
+        for path, loader, digest in (
+            (
+                gate.CURRENT_MAIN_CONTINUATION_PATH,
+                gate.load_main_continuation_review,
+                gate.CURRENT_MAIN_CONTINUATION_DIGEST,
+            ),
+            (
+                gate.CURRENT_SOURCE_CAPSULE_PATH,
+                gate.load_source_capsule_review,
+                gate.CURRENT_SOURCE_CAPSULE_DIGEST,
+            ),
+        ):
+            current = gate.combine_current_reviews(current, read(path, loader, digest))
+        return current
+
+    def test_new_review_preserves_complete_prior_counters(self):
+        extra = gate.load_first_full_scan_review(
+            self.data(), gate.FIRST_FULL_SCAN_DIGEST
+        )
+        files, expected, warnings = extra
+        self.assertEqual(len(files), 21)
+        self.assertEqual(len(expected), 124)
+        self.assertEqual(sum(expected.values()), 137)
+        self.assertEqual(warnings, Counter())
+        authority = gate.FROZEN_TECHNICAL_SOURCE
+        self.assertEqual(files[authority["freeze_path"]], authority["freeze_blob"])
+        prior = self.prior()
+        before = prior[1].copy()
+        self.assertEqual(sum(before.values()), 875)
+        combined = gate.combine_current_reviews(prior, extra)
+        self.assertEqual(prior[1], before)
+        self.assertEqual(combined[1] - before, expected)
+        self.assertEqual(before - combined[1], Counter())
+        self.assertEqual(sum(combined[1].values()), 1012)
+        self.assertEqual(combined[2], prior[2])
+        self.assertEqual(sum(combined[2].values()), 16)
+        root = Path(__file__).resolve().parents[1]
+        _, historical, _ = gate.load_ledger(
+            (root / "scripts/codespell_evidence_ledger.json").read_bytes(),
+            gate.LEDGER_DIGEST,
+        )
+        _, _, frozen = gate.load_frozen_addendum(
+            (root / gate.ADDENDUM_PATH).read_bytes(), gate.ADDENDUM_DIGEST
+        )
+        self.assertEqual(sum(historical.values()), 220)
+        self.assertEqual(sum(frozen.values()), 4)
+
+    def test_review_seal_rejects_any_changed_blob_or_multiplicity(self):
+        for path, value in (
+            (("entries", 0, "blob"), "0" * 40),
+            (("entries", 0, "diagnostics", 0, "count"), 2),
+        ):
+            review = json.loads(self.data())
+            target = review
+            for key in path[:-1]:
+                target = target[key]
+            target[path[-1]] = value
+            with (
+                self.subTest(path=path),
+                self.assertRaisesRegex(ValueError, "review changed"),
+            ):
+                gate.load_first_full_scan_review(
+                    json.dumps(review).encode(), gate.FIRST_FULL_SCAN_DIGEST
+                )
+
+    def test_review_rejects_wrong_scan_scope_and_authority_even_if_resealed(self):
+        for path, value in (
+            (("schema",), True),
+            (("source_commit",), "0" * 40),
+            (("prior_source_capsule_sha256",), "0" * 64),
+            (("prior_current_diagnostics",), 874),
+            (("scan_identity", "job_id"), 1),
+            (("scan_identity", "attempt"), True),
+            (("technical_original", "freeze_blob"), "0" * 40),
+            (("technical_original", "freeze_path"), "../outside"),
+            (("entries", 0, "review_note"), ""),
+            (("entries", 0, "diagnostics", 0, "line"), 0),
+            (("entries", 0, "diagnostics", 0, "count"), True),
+            (("entries", 0, "diagnostics", 0, "count"), 2),
+        ):
+            review = json.loads(self.data())
+            target = review
+            for key in path[:-1]:
+                target = target[key]
+            target[path[-1]] = value
+            with self.subTest(path=path), self.assertRaises(ValueError):
+                self.changed(review)
+        for change in ("duplicate", "configuration", "warning"):
+            review = json.loads(self.data())
+            if change == "duplicate":
+                review["entries"].append(review["entries"][0])
+            elif change == "configuration":
+                del review["configuration"][".codespellrc"]
+            else:
+                review["existing_encoding_warnings"] = [
+                    {
+                        "path": "unexpected.bin",
+                        "blob": "0" * 40,
+                        "from_encoding": "utf-8",
+                        "to_encoding": "iso-8859-1",
+                        "count": 1,
+                    }
+                ]
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                self.changed(review)
+
+    def test_frozen_technical_wording_is_one_exact_occurrence(self):
+        for change in ("path", "blob", "line", "digest", "count", "second"):
+            review = json.loads(self.data())
+            entry = next(
+                item
+                for item in review["entries"]
+                if item["review_basis"] == "preserved frozen technical wording"
+            )
+            if change == "path":
+                entry["path"] = "other.py"
+            elif change == "blob":
+                entry["blob"] = "0" * 40
+            elif change == "line":
+                entry["diagnostics"][0]["line"] += 1
+            elif change == "digest":
+                entry["diagnostics"][0]["diagnostic_sha256"] = "0" * 64
+            elif change == "count":
+                entry["diagnostics"][0]["count"] = 2
+            else:
+                review["entries"][0]["review_basis"] = (
+                    "preserved frozen technical wording"
+                )
+            with (
+                self.subTest(change=change),
+                self.assertRaisesRegex(ValueError, "exact scope"),
+            ):
+                self.changed(review)
+
+    def test_frozen_member_and_manifest_reject_byte_and_binding_changes(self):
+        original_root = Path(__file__).resolve().parents[1]
+        authority = gate.FROZEN_TECHNICAL_SOURCE
+        paths = (authority["path"], authority["freeze_path"])
+        originals = {path: (original_root / path).read_bytes() for path in paths}
+        bindings = {
+            authority["path"]: authority["blob"],
+            authority["freeze_path"]: authority["freeze_blob"],
+        }
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp).resolve()
+            for path, data in originals.items():
+                target = root / path
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(data)
+            subprocess.run(["git", "init", "-q"], cwd=root, check=True)
+            subprocess.run(["git", "add", "."], cwd=root, check=True)
+            gate.verify_files(root, bindings)
+            gate.verify_frozen_technical_source(root)
+            for path, data in originals.items():
+                with self.subTest(path=path):
+                    (root / path).write_bytes(data + b"\n")
+                    with self.assertRaises(ValueError):
+                        gate.verify_files(root, bindings)
+                    subprocess.run(["git", "add", "--", path], cwd=root, check=True)
+                    with self.assertRaises(ValueError):
+                        gate.verify_files(root, bindings)
+                    (root / path).write_bytes(data)
+                    subprocess.run(["git", "add", "--", path], cwd=root, check=True)
+                    gate.verify_files(root, bindings)
+            (root / authority["path"]).write_bytes(originals[authority["path"]] + b"\n")
+            with self.assertRaisesRegex(ValueError, "frozen member"):
+                gate.verify_frozen_technical_source(root)
+            (root / authority["path"]).write_bytes(originals[authority["path"]])
+            manifest = json.loads(originals[authority["freeze_path"]])
+            manifest["files"][authority["freeze_member"]]["sha256"] = "0" * 64
+            (root / authority["freeze_path"]).write_text(json.dumps(manifest))
+            with self.assertRaisesRegex(ValueError, "frozen member"):
+                gate.verify_frozen_technical_source(root)
+
+
 class HistoricalReplayTests(unittest.TestCase):
     @staticmethod
     def blob(data):
@@ -1223,6 +1443,32 @@ class HistoricalReplayTests(unittest.TestCase):
         files = {path: old_blob}
         overrides = {path: {"source": source, "current_blob": self.blob(current)}}
         return path, source, old, current, files, overrides
+
+    def sealed_fixture(self, root):
+        path, source, old, current, files, overrides = self.fixture(root)
+        reviewed = b"Second reviewed generation.\r\nPreserved line.\r\n"
+        reviewed_blob = self.blob(reviewed)
+        reviewed_source = f"{gate.HISTORICAL_REPLAY_PREFIX}/{reviewed_blob}/live.md.bin"
+        target = root / reviewed_source
+        target.parent.mkdir(parents=True)
+        target.write_bytes(reviewed)
+        subprocess.run(
+            ["git", "config", "core.autocrlf", "false"], cwd=root, check=True
+        )
+        subprocess.run(["git", "add", "--", reviewed_source], cwd=root, check=True)
+        entry = {**overrides[path], "reviewed_source": reviewed_source}
+        review = {
+            "ledger_digest": gate.LEDGER_DIGEST,
+            "prior_blob": files[path],
+            "current_blob": reviewed_blob,
+            "live_blob": self.blob(current),
+        }
+        return (
+            path,
+            {path: current, source: old, reviewed_source: reviewed},
+            entry,
+            review,
+        )
 
     def test_original_ledger_and_both_source_generations_remain_bound(self):
         with tempfile.TemporaryDirectory() as temp:
@@ -1245,11 +1491,13 @@ class HistoricalReplayTests(unittest.TestCase):
         old_blob = binding["prior_entry"]["blob"]
         current_blob = binding["new_source_blob"]
         entry = gate.HISTORICAL_REPLAY[path]
+        live_blob = gate.REVIEWED_CURRENT_HISTORICAL_SOURCES[path]["live_blob"]
         self.assertEqual(files[path], current_blob)
         sources, bindings = gate.historical_replay_plan(files)
-        self.assertEqual(sources[path], path)
-        self.assertEqual(bindings[path], current_blob)
+        self.assertEqual(sources[path], entry["reviewed_source"])
+        self.assertEqual(bindings[path], live_blob)
         self.assertEqual(bindings[entry["source"]], old_blob)
+        self.assertEqual(bindings[entry["reviewed_source"]], current_blob)
         digest = binding["diagnostic_sha256"]
         selected = Counter(
             {key: count for key, count in expected.items() if key[0] == path}
@@ -1258,6 +1506,7 @@ class HistoricalReplayTests(unittest.TestCase):
         self.assertNotIn((path, binding["old_line"], digest), expected)
         for other, override in gate.HISTORICAL_REPLAY.items():
             if other != path:
+                self.assertEqual(set(override), {"source", "current_blob"})
                 self.assertEqual(sources[other], override["source"])
                 with self.subTest(path=other), self.assertRaises(ValueError):
                     gate.historical_replay_plan(
@@ -1267,29 +1516,120 @@ class HistoricalReplayTests(unittest.TestCase):
             {path: old_blob}, {path: entry}
         )
         self.assertEqual(old_sources, {path: entry["source"]})
-        self.assertEqual(old_bindings, {path: current_blob, entry["source"]: old_blob})
+        self.assertEqual(
+            old_bindings,
+            {
+                path: live_blob,
+                entry["source"]: old_blob,
+                entry["reviewed_source"]: current_blob,
+            },
+        )
         original_digest = gate.LEDGER_DIGEST
         try:
             gate.LEDGER_DIGEST = ledger["current_main_changed_source_review"][
                 "previous_ledger_sha256"
             ]
-            with self.assertRaisesRegex(ValueError, "lacks its sealed review"):
-                gate.historical_replay_plan({path: current_blob}, {path: entry})
+            for blob in (old_blob, current_blob):
+                with (
+                    self.subTest(blob=blob),
+                    self.assertRaisesRegex(ValueError, "lacks its sealed review"),
+                ):
+                    gate.historical_replay_plan({path: blob}, {path: entry})
         finally:
             gate.LEDGER_DIGEST = original_digest
+        for blob in (live_blob, "0" * 40):
+            with self.subTest(blob=blob), self.assertRaises(ValueError):
+                gate.historical_replay_plan({path: blob}, {path: entry})
         for changed in (
             {**entry, "current_blob": old_blob},
+            {**entry, "current_blob": current_blob},
             {**entry, "current_blob": "0" * 40},
             {**entry, "source": entry["source"].replace(old_blob, current_blob)},
+            {**entry, "reviewed_source": entry["source"]},
+            {**entry, "reviewed_source": path},
+            {**entry, "reviewed_source": "../outside"},
+            {**entry, "reviewed_source": "/outside"},
+            {**entry, "reviewed_source": entry["reviewed_source"] + "/../other"},
+            {key: value for key, value in entry.items() if key != "reviewed_source"},
+            {**entry, "skip": True},
         ):
             with self.subTest(changed=changed), self.assertRaises(ValueError):
                 gate.historical_replay_plan({path: current_blob}, {path: changed})
         other = "unreviewed/" + Path(path).name
-        with self.assertRaisesRegex(ValueError, "must not alias"):
-            gate.historical_replay_plan(
-                {path: current_blob, other: old_blob},
-                {path: entry, other: dict(entry)},
-            )
+        for source, blob in (
+            (entry["source"], old_blob),
+            (entry["reviewed_source"], current_blob),
+        ):
+            with (
+                self.subTest(source=source),
+                self.assertRaisesRegex(ValueError, "must not alias"),
+            ):
+                gate.historical_replay_plan(
+                    {path: current_blob, other: blob},
+                    {
+                        path: entry,
+                        other: {"source": source, "current_blob": live_blob},
+                    },
+                )
+
+    def test_three_generations_reject_staged_and_unstaged_changes(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp).resolve()
+            path, originals, entry, review = self.sealed_fixture(root)
+            expected = {name: self.blob(data) for name, data in originals.items()}
+            with patch.dict(gate.REVIEWED_CURRENT_HISTORICAL_SOURCES, {path: review}):
+                for blob in (review["prior_blob"], review["current_blob"]):
+                    _, bindings = gate.historical_replay_plan(
+                        {path: blob}, {path: entry}
+                    )
+                    self.assertEqual(bindings, expected)
+                    gate.verify_files(root, bindings)
+                    for name, original in originals.items():
+                        with self.subTest(ledger=blob, path=name):
+                            (root / name).write_bytes(original + b"changed\n")
+                            with self.assertRaises(ValueError):
+                                gate.verify_files(root, bindings)
+                            subprocess.run(
+                                ["git", "add", "--", name], cwd=root, check=True
+                            )
+                            with self.assertRaises(ValueError):
+                                gate.verify_files(root, bindings)
+                            (root / name).write_bytes(original)
+                            subprocess.run(
+                                ["git", "add", "--", name], cwd=root, check=True
+                            )
+                            gate.verify_files(root, bindings)
+
+    def test_both_archives_replay_exact_bytes_and_recheck_during_copy(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp).resolve()
+            path, originals, entry, review = self.sealed_fixture(root)
+            with patch.dict(gate.REVIEWED_CURRENT_HISTORICAL_SOURCES, {path: review}):
+                for key in ("source", "reviewed_source"):
+                    source = entry[key]
+                    original = originals[source]
+                    files = {path: self.blob(original)}
+                    sources, bindings = gate.historical_replay_plan(
+                        files, {path: entry}
+                    )
+                    self.assertEqual(sources, {path: source})
+                    gate.verify_files(root, bindings)
+                    destination = root / key
+                    gate.materialize_historical_replay(
+                        root, destination, files, sources
+                    )
+                    self.assertEqual((destination / path).read_bytes(), original)
+                    self.assertEqual(
+                        {name: (root / name).read_bytes() for name in originals},
+                        originals,
+                    )
+                    self.assertFalse((destination / source).exists())
+                    (root / source).write_bytes(original + b"changed\n")
+                    with self.assertRaisesRegex(ValueError, "source bytes changed"):
+                        gate.materialize_historical_replay(
+                            root, root / (key + "_changed"), files, sources
+                        )
+                    (root / source).write_bytes(original)
 
     def test_staged_and_unstaged_changes_to_either_generation_fail(self):
         with tempfile.TemporaryDirectory() as temp:
@@ -1399,7 +1739,12 @@ class HistoricalReplayTests(unittest.TestCase):
 
     def test_archive_bytes_survive_automatic_line_ending_conversion(self):
         attributes = Path(__file__).resolve().parents[1] / ".gitattributes"
-        sources = [entry["source"] for entry in gate.HISTORICAL_REPLAY.values()]
+        sources = [
+            entry[key]
+            for entry in gate.HISTORICAL_REPLAY.values()
+            for key in ("source", "reviewed_source")
+            if key in entry
+        ]
         self.assertEqual(len(sources), len(set(sources)))
         for source in sources:
             with self.subTest(source=source), tempfile.TemporaryDirectory() as temp:
