@@ -137,7 +137,7 @@ FIRST_FULL_SCAN_IDENTITY = {
     "historical_diagnostics": 224,
     "current_diagnostics": 1012,
     "unexpected": 137,
-    "missing_or_stale": 0
+    "missing_or_stale": 0,
 }
 FROZEN_TECHNICAL_SOURCE = {
     "path": "research/ndu_portfolio_continuation_20261229/content_conditional_control_20270101/implementation_r5/rog_first_execution_wrapper_20270101/collect_evidence.py",
@@ -146,7 +146,7 @@ FROZEN_TECHNICAL_SOURCE = {
     "sha256": "f28b74ffb6898489aeb6e394e9473da639e55bbb1552fb7d814c6e3cb2a5ea53",
     "freeze_path": "research/ndu_portfolio_continuation_20261229/content_conditional_control_20270101/implementation_r5/rog_first_execution_wrapper_20270101/WRAPPER_FREEZE.json",
     "freeze_blob": "d6ce935a4820894c30e78119450ff293106b1907",
-    "freeze_member": "collect_evidence.py"
+    "freeze_member": "collect_evidence.py",
 }
 FROZEN_TECHNICAL_DIAGNOSTIC = {
     "line": 111,
@@ -436,7 +436,10 @@ def load_first_full_scan_review(data, expected_digest):
         or type(review.get("prior_current_diagnostics")) is not int
         or review["prior_current_diagnostics"] != 875
         or scan != FIRST_FULL_SCAN_IDENTITY
-        or any(type(scan[key]) is not type(value) for key, value in FIRST_FULL_SCAN_IDENTITY.items())
+        or any(
+            type(scan[key]) is not type(value)
+            for key, value in FIRST_FULL_SCAN_IDENTITY.items()
+        )
         or review.get("technical_original") != FROZEN_TECHNICAL_SOURCE
         or not isinstance(entries, list)
         or any(
@@ -489,7 +492,10 @@ def verify_frozen_technical_source(root):
     ):
         raise ValueError("technical source frozen member identity changed")
     raw = (root / authority["path"]).read_bytes()
-    if len(raw) != expected["bytes"] or hashlib.sha256(raw).hexdigest() != expected["sha256"]:
+    if (
+        len(raw) != expected["bytes"]
+        or hashlib.sha256(raw).hexdigest() != expected["sha256"]
+    ):
         raise ValueError("technical source no longer matches its frozen member")
 
 
