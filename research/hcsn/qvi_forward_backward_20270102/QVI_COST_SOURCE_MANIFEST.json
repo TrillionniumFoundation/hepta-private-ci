@@ -1,0 +1,215 @@
+{
+  "schema": "hepta.hcsn.qvi.cost-backward.static-source-manifest.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "baseline_commit": "33b3d2757b91f142b76acc3d07b2e3d780238778",
+  "documentation_supplement_commit": "5a7c2c67425dd30b5f916b57b8cec56b7e1325c8",
+  "report": {
+    "file": "QVI_DISCRETE_COST_BACKWARD_ZH.md",
+    "git_blob": "08973b57db4d1d87261a27aa7b57799d72b8208c",
+    "sha256": "d258cf33b816a9d8d4ff49ff6956ddaca4d94e33ddd022231bfffb951e46c8ea",
+    "utf8_bytes": 28130
+  },
+  "prior_report": {
+    "file": "QVI_FORWARD_BACKWARD_AUDIT_ZH.md",
+    "git_blob": "bc327c81e5cfa123521d5f9b1ff066f90c4fe29b",
+    "source_manifest_blob": "6c23c2a632beb59ab7a233b483e81f087c8768e0",
+    "unchanged": true
+  },
+  "execution": {
+    "science_runs": 0,
+    "rust_tests": 0,
+    "new_remote_jobs": 0,
+    "production_source_changes": 0,
+    "owner_writes": 0,
+    "branch_or_main_writes": 0,
+    "r2_probability_repair": "prepared; 0 tests; execution not resumed"
+  },
+  "coverage": {
+    "sources": 15,
+    "newly_read_full_text": 13,
+    "newly_read_selected": 1,
+    "previously_full_qvi_reread": 1,
+    "total_fetched_source_bytes": 201645,
+    "scope": "Source-level cost provenance and finite-state algebra only; no global history/proof or all-caller audit."
+  },
+  "derived_results": [
+    "Same frozen legal b/v trajectory: explicit 49-state column-stochastic law and its exact finite-horizon cost backward.",
+    "Legacy age Risk has no additive waiting source; an explicitly identified compatible continuous hit-paid interpretation differs from the existing fixed-H temporal waiting-source contract.",
+    "Nominal real-constant age0/B3 strict Jensen residual at b=-1/4; classification feature remains unchanged.",
+    "Terminal escape omission and domain-continuation budgets conditional on separately bounded readouts/costs.",
+    "FIFO-only minimum repeat interval 9 steps; original B3 corridor strengthens it to 12; arbitrary first event >=1, original reset first event >=4.",
+    "Bounded per-event finite-horizon tail and backward residual budgets.",
+    "Frozen path duality does not establish all-law feedback Bellman, control optimality, logits error, calibrated output law or production adoption."
+  ],
+  "numeric_scope": "Equations interpret declared source constants as real values; no new binary64 evaluation, outward arithmetic certificate or execution receipt.",
+  "reused_existing_work": [
+    "Original fixed-grid complete JVP/VJP and reverse derivation",
+    "Existing invariant-domain/constant-boundary/continuous-gradient documentation",
+    "Existing reflected stationary Call verification and separately defined Risk source",
+    "Existing fixed-H temporal waiting-source value and physical clock",
+    "Existing NDU/Rust interface audit and saved NDU delta; no duplicated owner or probability-revision implementation"
+  ],
+  "indirect_references_not_independently_reproved": [
+    {
+      "commit": "c3a090dc05ece8a6c821cd9fc39fd489ec33d38b",
+      "path": "research/hcsn_continuous_boundary/mathematics/fv_adjoint/FULL_FEEDBACK_ADJOINT.md",
+      "git_blob": "be13a038f3870872cb129fe81e6052426a19bfcf",
+      "scope": "Existence and stated dependency chain noted from CONTINUUM_AND_TRAINABILITY.md; this source was not directly reread here."
+    },
+    {
+      "commit": "06bd3a6b356f5027329b050ea0a1c2a24da4f2c6",
+      "scope": "The 38-file NDU interface audit reports this underlying source baseline; those 38 sources were not all reread by this continuation."
+    }
+  ],
+  "history_notes": [
+    "Initial larger report-write request was canceled before dispatch and left no artifact; initial two report files and their final matching blobs were subsequently created.",
+    "Cost report original blob b0c708aeb995296674e356503c5641baabd90f52 was superseded only to fix three Markdown reference-link spellings; formulas and conclusions unchanged.",
+    "An attempted delete-and-add operation targeting the same local cost-report path was rejected by apply_patch before modification; the three reference spellings were then applied as a normal update.",
+    "Only file creation, hashing, source reading and report blob preservation were performed; none of these are science/test executions.",
+    "Report cc049626d806fba45bcb7cdfb63f8ac37894616f and manifest 2299377985aa27b4d7b38eecee079d4dc371cc70 are preserved predecessors. The final report explicitly defines the full terminal vector in the age counterexample, defines event Tail as expected cost before applying a probability factor, and adds the unbounded-continuous-Call/tail-moment limitation. No scientific result was changed.",
+    "A context mismatch while applying those report wording clarifications was rejected before modification; the expected local Git hash was checked, then the report update was applied and its final Git/SHA256 identities verified."
+  ],
+  "sources": [
+    {
+      "path": "codex-rs/hepta-neuron/src/hcsn_qvi.rs",
+      "commit": "33b3d2757b91f142b76acc3d07b2e3d780238778",
+      "git_blob": "2494aed61430e9b3b712dd669d8b1e8de253cc67",
+      "utf8_bytes": 18313,
+      "lines": 541,
+      "read_scope": "full text in initial audit; law_step/phase_observations directly reread for this derivation",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/33b3d2757b91f142b76acc3d07b2e3d780238778/codex-rs/hepta-neuron/src/hcsn_qvi.rs"
+    },
+    {
+      "path": "tools/hcsn/qvi_sensitivity_20261221/CONTINUUM_AND_TRAINABILITY.md",
+      "commit": "33b3d2757b91f142b76acc3d07b2e3d780238778",
+      "git_blob": "a9ff0be0e4783233d733f5e3a69de434a98c1ac5",
+      "utf8_bytes": 25732,
+      "lines": 518,
+      "read_scope": "full text",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/33b3d2757b91f142b76acc3d07b2e3d780238778/tools/hcsn/qvi_sensitivity_20261221/CONTINUUM_AND_TRAINABILITY.md"
+    },
+    {
+      "path": "tools/hcsn/qvi_sensitivity_20261221/REVERSE_DERIVATION.md",
+      "commit": "33b3d2757b91f142b76acc3d07b2e3d780238778",
+      "git_blob": "5a5e5d7b5a533517eb4bfc381b48165fe67834b4",
+      "utf8_bytes": 4218,
+      "lines": 110,
+      "read_scope": "full text",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/33b3d2757b91f142b76acc3d07b2e3d780238778/tools/hcsn/qvi_sensitivity_20261221/REVERSE_DERIVATION.md"
+    },
+    {
+      "path": "tools/hcsn/qvi_sensitivity_20261221/DERIVATION_REVIEW.md",
+      "commit": "33b3d2757b91f142b76acc3d07b2e3d780238778",
+      "git_blob": "b3c8b40194c0b07d809b9822987d12739fc689fa",
+      "utf8_bytes": 14415,
+      "lines": 261,
+      "read_scope": "full text",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/33b3d2757b91f142b76acc3d07b2e3d780238778/tools/hcsn/qvi_sensitivity_20261221/DERIVATION_REVIEW.md"
+    },
+    {
+      "path": "research/hcsn_audit_20261221/REFLECTING_UPPER_PROFILE.md",
+      "commit": "33b3d2757b91f142b76acc3d07b2e3d780238778",
+      "git_blob": "485f2a89d3cc0f73ace9505c73a3f10566bc35bb",
+      "utf8_bytes": 15707,
+      "lines": 447,
+      "read_scope": "full text",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/33b3d2757b91f142b76acc3d07b2e3d780238778/research/hcsn_audit_20261221/REFLECTING_UPPER_PROFILE.md"
+    },
+    {
+      "path": "tools/hcsn/reflected_boundary_20261221/README.md",
+      "commit": "33b3d2757b91f142b76acc3d07b2e3d780238778",
+      "git_blob": "5268e4d5f74050592386c262c5fc58c1c1de38e5",
+      "utf8_bytes": 8591,
+      "lines": 159,
+      "read_scope": "full text",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/33b3d2757b91f142b76acc3d07b2e3d780238778/tools/hcsn/reflected_boundary_20261221/README.md"
+    },
+    {
+      "path": "tools/hcsn/reflected_network_20261221/STATIONARY_VERIFICATION.md",
+      "commit": "33b3d2757b91f142b76acc3d07b2e3d780238778",
+      "git_blob": "de40037a9ebff0cc26dc003469ae026d3343b4fb",
+      "utf8_bytes": 10444,
+      "lines": 316,
+      "read_scope": "full text",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/33b3d2757b91f142b76acc3d07b2e3d780238778/tools/hcsn/reflected_network_20261221/STATIONARY_VERIFICATION.md"
+    },
+    {
+      "path": "research/hcsn_audit_20261221/HIA_LOWERING_CONTRACT.md",
+      "commit": "33b3d2757b91f142b76acc3d07b2e3d780238778",
+      "git_blob": "5e05ee532d7c2df2584e36e143354df8da1db0ba",
+      "utf8_bytes": 8103,
+      "lines": 116,
+      "read_scope": "full text",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/33b3d2757b91f142b76acc3d07b2e3d780238778/research/hcsn_audit_20261221/HIA_LOWERING_CONTRACT.md"
+    },
+    {
+      "path": "research/hcsn_audit_20261221/HCSN_Repository_Audit_20261221_ZH.md",
+      "commit": "33b3d2757b91f142b76acc3d07b2e3d780238778",
+      "git_blob": "74ab6cb4477932ba3ab8c2948b07b50e23e060c2",
+      "utf8_bytes": 9592,
+      "lines": 109,
+      "read_scope": "full text",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/33b3d2757b91f142b76acc3d07b2e3d780238778/research/hcsn_audit_20261221/HCSN_Repository_Audit_20261221_ZH.md"
+    },
+    {
+      "path": "tools/hcsn/reflected_boundary_20261221/PROTOCOL.json",
+      "commit": "33b3d2757b91f142b76acc3d07b2e3d780238778",
+      "git_blob": "5aaefab846a2b91d15a62271a403455ef04619cf",
+      "utf8_bytes": 6149,
+      "lines": 80,
+      "read_scope": "full text",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/33b3d2757b91f142b76acc3d07b2e3d780238778/tools/hcsn/reflected_boundary_20261221/PROTOCOL.json"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/RESEARCH_DELTA_20270102_288D085A_ZH.md",
+      "commit": "5a7c2c67425dd30b5f916b57b8cec56b7e1325c8",
+      "git_blob": "973b38e0dc0843d106c28b465084f19f588e5666",
+      "utf8_bytes": 8894,
+      "lines": 66,
+      "read_scope": "full text",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/5a7c2c67425dd30b5f916b57b8cec56b7e1325c8/research/ndu_portfolio_continuation_20261229/RESEARCH_DELTA_20270102_288D085A_ZH.md"
+    },
+    {
+      "path": "research/ndu_portfolio_continuation_20261229/rust_ndu_neuron_active_interface_audit_v1/RUST_NDU_NEURON_ACTIVE_INTERFACE_AUDIT_V1_ZH.md",
+      "commit": "5a7c2c67425dd30b5f916b57b8cec56b7e1325c8",
+      "git_blob": "b0d11e6e5f9ccc77dbf068bf24074e865b1c011c",
+      "utf8_bytes": 26621,
+      "lines": 158,
+      "read_scope": "full text",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/5a7c2c67425dd30b5f916b57b8cec56b7e1325c8/research/ndu_portfolio_continuation_20261229/rust_ndu_neuron_active_interface_audit_v1/RUST_NDU_NEURON_ACTIVE_INTERFACE_AUDIT_V1_ZH.md"
+    },
+    {
+      "path": "tools/hcsn/fixed_upper_temporal_20261222/THEORY.md",
+      "commit": "33b3d2757b91f142b76acc3d07b2e3d780238778",
+      "git_blob": "9d0beaf416544c863a75b53ecf9dd614effe05a6",
+      "utf8_bytes": 18385,
+      "lines": 433,
+      "read_scope": "full text",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/33b3d2757b91f142b76acc3d07b2e3d780238778/tools/hcsn/fixed_upper_temporal_20261222/THEORY.md"
+    },
+    {
+      "path": "tools/hcsn/fixed_upper_cost_20261222/README.md",
+      "commit": "33b3d2757b91f142b76acc3d07b2e3d780238778",
+      "git_blob": "da17f6ef199e681909656680795c687bd1f9ca0b",
+      "utf8_bytes": 10989,
+      "lines": 202,
+      "read_scope": "full text",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/33b3d2757b91f142b76acc3d07b2e3d780238778/tools/hcsn/fixed_upper_cost_20261222/README.md"
+    },
+    {
+      "path": "tools/hcsn/fixed_upper_cost_20261222/fixed_upper.py",
+      "commit": "33b3d2757b91f142b76acc3d07b2e3d780238778",
+      "git_blob": "5bf7710aacd8a42a5ee3d44dfb6fcbd3dcc8c67f",
+      "utf8_bytes": 15492,
+      "lines": 344,
+      "read_scope": "selected Risk cost and derivative implementation, lines 293–344; no full module review",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/33b3d2757b91f142b76acc3d07b2e3d780238778/tools/hcsn/fixed_upper_cost_20261222/fixed_upper.py"
+    }
+  ],
+  "static_math_review": {
+    "reviewer": "parent agent /root",
+    "scope": "Independently confirmed original B3 minimum active index 3, FIFO 8 plus 4 active steps, and the 80-step at-most-7 event bound. Required finite-readout/same-chain qualification and continuous Call tail-moment caveat.",
+    "execution": false,
+    "full_report_independent_verification": false
+  }
+}
