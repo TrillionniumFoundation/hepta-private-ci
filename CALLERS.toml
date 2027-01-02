@@ -15,6 +15,7 @@ required_boundary_ids = [
   "agentd_production_operation_runtime",
   "learning_artifact_owner_bootstrap",
   "learning_artifact_owner_restart",
+  "learning_artifact_owner_withdrawal_registry",
   "learning_artifact_verified_current_view",
   "provider_effect_coordinator",
   "http_provider_effect_adapter",
@@ -114,16 +115,26 @@ id = "learning_artifact_owner_bootstrap"
 symbol = "LearningArtifactOwnerHost::open"
 definition_path = "codex-rs/hepta-learning-artifacts/src/owner_host.rs"
 definition_markers = ["pub struct LearningArtifactOwnerHost", "pub fn open", "SignedArtifactWriterLeaseV1"]
-product_callers = ["codex-rs/hepta-learning-artifacts/src/owner_service.rs"]
-caller_markers = ["LearningArtifactOwnerHost::open", "LearningArtifactOwnerService"]
+# Compatibility entry retained; current product service uses the withdrawal-aware entry.
+product_callers = []
+caller_markers = []
 
 [[boundary]]
 id = "learning_artifact_owner_restart"
 symbol = "LearningArtifactOwnerHost::open_with_required_current_head"
 definition_path = "codex-rs/hepta-learning-artifacts/src/owner_host.rs"
 definition_markers = ["pub fn open_with_required_current_head", "CurrentHeadRollback", "required_current_head"]
+# Compatibility entry retained; current product service uses the withdrawal-aware entry.
+product_callers = []
+caller_markers = []
+
+[[boundary]]
+id = "learning_artifact_owner_withdrawal_registry"
+symbol = "LearningArtifactOwnerHost::open_with_withdrawal_registry"
+definition_path = "codex-rs/hepta-learning-artifacts/src/owner_withdrawal_frontier_store.rs"
+definition_markers = ["pub(crate) fn open_with_withdrawal_registry", "Self::open_internal", "host.discover_current_head(now)?", "host.recover_withdrawal_frontier(withdrawals, binding, now)?"]
 product_callers = ["codex-rs/hepta-learning-artifacts/src/owner_service.rs"]
-caller_markers = ["LearningArtifactOwnerHost::open_with_required_current_head", "LearningArtifactOwnerService"]
+caller_markers = ["LearningArtifactOwnerHost::open_with_withdrawal_registry", "config.required_current_head.clone()", "&config.withdrawal_registry", "config.storage_binding"]
 
 [[boundary]]
 id = "learning_artifact_verified_current_view"
@@ -486,7 +497,7 @@ forbidden = ["ProductionAuthorityToken::from_verified_bytes", "SigningKey::from_
 
 [[protected_file]]
 path = "codex-rs/hepta-learning-artifacts/src/owner_service.rs"
-required = ["LearningArtifactOwnerHost::open", "LearningArtifactOwnerHost::open_with_required_current_head", "recover_current_registry", "current_registry_view", "recovery_required_operations"]
+required = ["LearningArtifactOwnerHost::open_with_withdrawal_registry", "config.required_current_head.clone()", "&config.withdrawal_registry", "config.storage_binding", "recover_current_registry", "current_registry_view", "recovery_required_operations"]
 forbidden = ["permit_all", "AllowVerifier", "AuthorityPosture::ALLOW_ALL"]
 
 [[protected_file]]
