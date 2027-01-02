@@ -271,29 +271,66 @@ class DefaultProjectionTests(unittest.TestCase):
             path = root / name
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_bytes(raw)
-        return root, original
+        fixture = root / "projection-fixture"
+        fixture.mkdir()
+        files = {}
+        for name in ("codex-rs/Cargo.lock", "codex-rs/Cargo.toml"):
+            current_lines = current[name].decode().splitlines(keepends=True)
+            files[name] = dict(
+                original_sha256=hashlib.sha256(original[name]).hexdigest(),
+                current_sha256=hashlib.sha256(current[name]).hexdigest(),
+                changes=[dict(current_start=0, current_end=len(current_lines),
+                              current_lines=current_lines,
+                              original_lines=original[name].decode().splitlines(keepends=True))],
+            )
+        (fixture / "default_projection.json").write_text(json.dumps(dict(
+            schema="codex.hia.example-validation-workspace-projection.v1",
+            reference_manifest_sha256=oracle.ORIGINAL_MANIFEST_SHA256,
+            files=files,
+        )))
+        return root, original, fixture
 
-    def test_only_two_workspace_files_may_differ_and_remain_pending(self):
-        root, original = self.fixture()
+    def test_workspace_inverse_restores_both_files_and_keeps_dependencies_pending(self):
+        root, original, fixture = self.fixture()
         report = {}
-        with mock.patch.object(oracle, "ROOT", root):
+        with mock.patch.object(oracle, "ROOT", root), mock.patch.object(oracle, "FIXTURE", fixture):
             oracle.default_projection(report, original)
         projection = report["default_full_file_projection"]
         self.assertEqual((projection["files"], projection["source_files"]), (31, 29))
         self.assertTrue(projection["all_original_source_files_equal"])
-        self.assertFalse(projection["all_original_files_equal"])
+        self.assertTrue(projection["all_original_files_equal"])
         self.assertTrue(projection["workspace_dependency_comparison_pending"])
         self.assertEqual(set(projection["workspace_metadata"]), {"codex-rs/Cargo.toml", "codex-rs/Cargo.lock"})
         self.assertTrue(all(not row["current_equals_frozen"] for row in projection["workspace_metadata"].values()))
 
     def test_changed_default_source_and_missing_frozen_row_are_rejected(self):
         for mutation in ("body", "row"):
-            root, original = self.fixture()
+            root, original, fixture = self.fixture()
             if mutation == "body":
                 (root / "fixture-source-0.rs").write_bytes(b"unauthorized source change\n")
             else:
                 original.pop("fixture-source-0.rs")
-            with mock.patch.object(oracle, "ROOT", root), self.subTest(mutation=mutation), self.assertRaises(AssertionError):
+            with (mock.patch.object(oracle, "ROOT", root),
+                  mock.patch.object(oracle, "FIXTURE", fixture),
+                  self.subTest(mutation=mutation), self.assertRaises(AssertionError)):
+                oracle.default_projection({}, original)
+
+    def test_workspace_inverse_rejects_changed_identity_and_wrong_original(self):
+        for mutation in ("current_bytes", "inverse_body", "original_digest"):
+            root, original, fixture = self.fixture()
+            projection_path = fixture / "default_projection.json"
+            document = json.loads(projection_path.read_bytes())
+            row = document["files"]["codex-rs/Cargo.lock"]
+            if mutation == "current_bytes":
+                (root / "codex-rs/Cargo.lock").write_bytes(b"changed current lock fixture\n")
+            elif mutation == "inverse_body":
+                row["changes"][0]["original_lines"] = ["wrong frozen lock fixture\n"]
+            else:
+                row["original_sha256"] = "0" * 64
+            projection_path.write_text(json.dumps(document))
+            with (mock.patch.object(oracle, "ROOT", root),
+                  mock.patch.object(oracle, "FIXTURE", fixture),
+                  self.subTest(mutation=mutation), self.assertRaises(AssertionError)):
                 oracle.default_projection({}, original)
 
 
