@@ -1,0 +1,81 @@
+{
+  "schema": "hepta.original379.r2.transport-plan.v1",
+  "source_tree": "737f0360e7e8015210ec6e7d5e54a9c22af0de2b",
+  "source_zip": {
+    "bytes": 125084,
+    "path": "/dev/shm/bd719729_wsp/native379_generation_r2_source_v1/delivery_preparation/SOURCE_PACKAGE.zip",
+    "sha256": "8e613be4cb6889449f082ef10546d454b5a6751c2afa1896ca958f039fedd895"
+  },
+  "compressed_payload": {
+    "path": "/home/qian-qi/HeptaRuntimeTasks/wsp-original379-u2432-bd719729-v2.SOURCE_TRANSPORT.json.zlib",
+    "bytes": 103331,
+    "sha256": "ac38ea9235ee28f2b93076f631f57edef7664461ec3f87160d7ff432bb4c46a7",
+    "base64_file": "SOURCE_TRANSPORT.json.zlib.b64.txt"
+  },
+  "uncompressed": {
+    "bytes": 635542,
+    "sha256": "48d39687ecead9e299242ccaf03b28792ae362eb6c99f1cf02a2e60b0d7b7d3f"
+  },
+  "stages": [
+    {
+      "kind": "Root-only file byte preposition",
+      "path": "/home/qian-qi/HeptaRuntimeTasks/wsp-original379-u2432-bd719729-v2.SOURCE_TRANSPORT.json.zlib",
+      "create_only": true,
+      "expected_existing": false,
+      "execute_code": false
+    },
+    {
+      "kind": "Root-only source stage",
+      "request": "SOURCE_STAGE_REQUEST.root_only.json",
+      "new_key": "wsp-bd719729-original379-u2432-stage-v2",
+      "source_files": 43,
+      "source_bytes": 579163,
+      "Python_AST_only": 7,
+      "Node_author_SDK_VM_native": 0
+    },
+    {
+      "kind": "Root create-only independent review and actual admission",
+      "generation_admission_default": false,
+      "science": false,
+      "paths": [
+        "/home/qian-qi/HeptaRuntimeTasks/wsp-original379-u2432-bd719729-v2/INDEPENDENT_SOURCE_REVIEW.json",
+        "/home/qian-qi/HeptaRuntimeTasks/wsp-original379-u2432-bd719729-v2/GENERATION_ADMISSION.json"
+      ]
+    },
+    {
+      "kind": "Root-only generation after new review/admission",
+      "request_template": "GENERATION_REQUEST.template.json",
+      "new_key": "wsp-bd719729-original379-u2432-generate-v2",
+      "automatic_retry": false,
+      "author_attempts": 1,
+      "SDK_VM_native": 0
+    }
+  ],
+  "old_v1_namespace_writes": 0,
+  "old_v1_status": "timed_out exit124 remains unchanged",
+  "source_stage_limits": {
+    "work_checkpoint_s": 24,
+    "alarm_direct_exit_s": 25,
+    "H_wall_s": 30,
+    "CPU_soft_hard": [
+      10,
+      12
+    ],
+    "AS_and_cgroup_bytes": 268435456,
+    "cpu_cores": 1
+  },
+  "generation_limits": {
+    "Node_work_checkpoint_s": 10,
+    "H_complete_wall_s": 20,
+    "CPU_soft_hard": [
+      15,
+      16
+    ],
+    "cgroup_bytes": 268435456,
+    "cpu_cores": 1
+  },
+  "no_dispatch_this_preparation": true,
+  "actual_generation_admission": false,
+  "never_repeat_on_unknown": true,
+  "no_root_ref_mutation": true
+}

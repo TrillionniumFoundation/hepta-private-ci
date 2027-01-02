@@ -1,0 +1,1295 @@
+﻿2027-01-02T09:54:55.9552886Z Current runner version: '2.338.2'
+2027-01-02T09:54:55.9603758Z ##[group]Runner Image Provisioner
+2027-01-02T09:54:55.9604455Z Hosted Compute Agent
+2027-01-02T09:54:55.9605096Z Version: 20261111.635
+2027-01-02T09:54:55.9605686Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2027-01-02T09:54:55.9606334Z Build Date: 2026-11-11T01:49:01Z
+2027-01-02T09:54:55.9606939Z Worker ID: {444944ab-a3ac-4314-9ac1-c9c0d1e6017c}
+2027-01-02T09:54:55.9607538Z Region: eastus2
+2027-01-02T09:54:55.9608087Z Cloud: Azure
+2027-01-02T09:54:55.9608759Z ##[endgroup]
+2027-01-02T09:54:55.9611178Z ##[group]Operating System
+2027-01-02T09:54:55.9611950Z Ubuntu
+2027-01-02T09:54:55.9612557Z 24.04.5
+2027-01-02T09:54:55.9613259Z LTS
+2027-01-02T09:54:55.9613909Z ##[endgroup]
+2027-01-02T09:54:55.9614525Z ##[group]Runner Image
+2027-01-02T09:54:55.9615118Z Image: ubuntu-24.04
+2027-01-02T09:54:55.9615612Z Version: 20261129.29.1
+2027-01-02T09:54:55.9616708Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2027-01-02T09:54:55.9617952Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2027-01-02T09:54:55.9618985Z ##[endgroup]
+2027-01-02T09:54:55.9619929Z ##[group]GITHUB_TOKEN Permissions
+2027-01-02T09:54:55.9621760Z Contents: read
+2027-01-02T09:54:55.9622342Z Metadata: read
+2027-01-02T09:54:55.9622880Z ##[endgroup]
+2027-01-02T09:54:55.9624632Z Secret source: Actions
+2027-01-02T09:54:55.9625473Z Cache mode: write
+2027-01-02T09:54:55.9626112Z Prepare workflow directory
+2027-01-02T09:54:55.9962487Z Prepare all required actions
+2027-01-02T09:54:56.0019723Z Getting action download info
+2027-01-02T09:54:56.3322749Z Download action repository 'actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd' (SHA:de0fac2e4500dabe0009e67214ff5f5447ce83dd)
+2027-01-02T09:54:57.0468275Z Download action repository 'dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489' (SHA:d86e0fa8f147d6539442c26a61ebba8becc19489)
+2027-01-02T09:54:57.1346233Z Download action repository 'taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532' (SHA:44c6d64aa62cd779e873306675c7a58e86d6d532)
+2027-01-02T09:54:57.3058137Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2027-01-02T09:54:57.6216899Z Complete job name: Test original NDU protocol and executable identity
+2027-01-02T09:54:57.7257933Z ##[group]Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+2027-01-02T09:54:57.7259611Z with:
+2027-01-02T09:54:57.7260332Z   ref: 29289bb07b4e9609dda88c419b6aabdbf523c941
+2027-01-02T09:54:57.7261261Z   persist-credentials: false
+2027-01-02T09:54:57.7262018Z   path: source
+2027-01-02T09:54:57.7262799Z   repository: TrillionniumFoundation/hepta-private-ci
+2027-01-02T09:54:57.7269618Z   token: ***
+2027-01-02T09:54:57.7270284Z   ssh-strict: true
+2027-01-02T09:54:57.7270952Z   ssh-user: git
+2027-01-02T09:54:57.7271619Z   clean: true
+2027-01-02T09:54:57.7272311Z   sparse-checkout-cone-mode: true
+2027-01-02T09:54:57.7273164Z   fetch-depth: 1
+2027-01-02T09:54:57.7273831Z   fetch-tags: false
+2027-01-02T09:54:57.7274517Z   show-progress: true
+2027-01-02T09:54:57.7275201Z   lfs: false
+2027-01-02T09:54:57.7275825Z   submodules: false
+2027-01-02T09:54:57.7276502Z   set-safe-directory: true
+2027-01-02T09:54:57.7277429Z env:
+2027-01-02T09:54:57.7278067Z   PYTHONDONTWRITEBYTECODE: 1
+2027-01-02T09:54:57.7279029Z ##[endgroup]
+2027-01-02T09:54:57.9512641Z Syncing repository: TrillionniumFoundation/hepta-private-ci
+2027-01-02T09:54:57.9515985Z ##[group]Getting Git version info
+2027-01-02T09:54:57.9517777Z Working directory is '/home/runner/work/hepta-private-ci/hepta-private-ci/source'
+2027-01-02T09:54:57.9520435Z [command]/usr/bin/git version
+2027-01-02T09:54:57.9596175Z git version 2.56.1
+2027-01-02T09:54:57.9622994Z ##[endgroup]
+2027-01-02T09:54:57.9640821Z Temporarily overriding HOME='/home/runner/work/_temp/6d028def-7e36-41ba-8a06-9e1b7b0c876f' before making global git config changes
+2027-01-02T09:54:57.9644471Z Adding repository directory to the temporary git global config as a safe directory
+2027-01-02T09:54:57.9647600Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/hepta-private-ci/hepta-private-ci/source
+2027-01-02T09:54:57.9704685Z ##[group]Initializing the repository
+2027-01-02T09:54:57.9713301Z [command]/usr/bin/git init /home/runner/work/hepta-private-ci/hepta-private-ci/source
+2027-01-02T09:54:57.9985984Z hint: Using 'master' as the name for the initial branch. This default branch name
+2027-01-02T09:54:57.9988910Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2027-01-02T09:54:57.9993022Z hint: to use in all of your new repositories, which will suppress this warning,
+2027-01-02T09:54:57.9995172Z hint: call:
+2027-01-02T09:54:57.9996353Z hint:
+2027-01-02T09:54:57.9997798Z hint: 	git config --global init.defaultBranch <name>
+2027-01-02T09:54:57.9999691Z hint:
+2027-01-02T09:54:58.0001269Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2027-01-02T09:54:58.0003897Z hint: 'development'. The just-created branch can be renamed via this command:
+2027-01-02T09:54:58.0007121Z hint:
+2027-01-02T09:54:58.0008377Z hint: 	git branch -m <name>
+2027-01-02T09:54:58.0009915Z hint:
+2027-01-02T09:54:58.0011685Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2027-01-02T09:54:58.0014959Z Initialized empty Git repository in /home/runner/work/hepta-private-ci/hepta-private-ci/source/.git/
+2027-01-02T09:54:58.0024336Z [command]/usr/bin/git remote add origin https://github.com/TrillionniumFoundation/hepta-private-ci
+2027-01-02T09:54:58.0072059Z ##[endgroup]
+2027-01-02T09:54:58.0073828Z ##[group]Disabling automatic garbage collection
+2027-01-02T09:54:58.0075575Z [command]/usr/bin/git config --local gc.auto 0
+2027-01-02T09:54:58.0111048Z ##[endgroup]
+2027-01-02T09:54:58.0112465Z ##[group]Setting up auth
+2027-01-02T09:54:58.0113294Z Removing SSH command configuration
+2027-01-02T09:54:58.0118533Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2027-01-02T09:54:58.0184074Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2027-01-02T09:54:58.0558934Z Removing HTTP extra header
+2027-01-02T09:54:58.0565793Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2027-01-02T09:54:58.0604426Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2027-01-02T09:54:58.0814993Z Removing includeIf entries pointing to credentials config files
+2027-01-02T09:54:58.0820858Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2027-01-02T09:54:58.0862525Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2027-01-02T09:54:58.1087739Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-cabef80f-f9f3-4987-8c8c-51ca04b6ede5.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2027-01-02T09:54:58.1134785Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/source/.git.path /home/runner/work/_temp/git-credentials-cabef80f-f9f3-4987-8c8c-51ca04b6ede5.config
+2027-01-02T09:54:58.1176126Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/source/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-cabef80f-f9f3-4987-8c8c-51ca04b6ede5.config
+2027-01-02T09:54:58.1215907Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/source/.git.path /github/runner_temp/git-credentials-cabef80f-f9f3-4987-8c8c-51ca04b6ede5.config
+2027-01-02T09:54:58.1253529Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/source/.git/worktrees/*.path /github/runner_temp/git-credentials-cabef80f-f9f3-4987-8c8c-51ca04b6ede5.config
+2027-01-02T09:54:58.1289218Z ##[endgroup]
+2027-01-02T09:54:58.1291061Z ##[group]Fetching the repository
+2027-01-02T09:54:58.1296974Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 29289bb07b4e9609dda88c419b6aabdbf523c941
+2027-01-02T09:55:29.8687388Z From https://github.com/TrillionniumFoundation/hepta-private-ci
+2027-01-02T09:55:29.8688179Z  * branch              29289bb07b4e9609dda88c419b6aabdbf523c941 -> FETCH_HEAD
+2027-01-02T09:55:29.8702959Z [command]/usr/bin/git rev-parse --verify --quiet 29289bb07b4e9609dda88c419b6aabdbf523c941^{object}
+2027-01-02T09:55:29.8738164Z 29289bb07b4e9609dda88c419b6aabdbf523c941
+2027-01-02T09:55:29.8742714Z ##[endgroup]
+2027-01-02T09:55:29.8743276Z ##[group]Determining the checkout info
+2027-01-02T09:55:29.8743967Z ##[endgroup]
+2027-01-02T09:55:29.8748052Z [command]/usr/bin/git sparse-checkout disable
+2027-01-02T09:55:29.8808227Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2027-01-02T09:55:29.8844679Z ##[group]Checking out the ref
+2027-01-02T09:55:29.8848726Z [command]/usr/bin/git checkout --progress --force 29289bb07b4e9609dda88c419b6aabdbf523c941
+2027-01-02T09:55:31.0341754Z Updating files:  28% (16530/58855)
+2027-01-02T09:55:31.0720684Z Updating files:  29% (17068/58855)
+2027-01-02T09:55:31.1182524Z Updating files:  30% (17657/58855)
+2027-01-02T09:55:31.1762315Z Updating files:  31% (18246/58855)
+2027-01-02T09:55:31.2301072Z Updating files:  32% (18834/58855)
+2027-01-02T09:55:31.3038936Z Updating files:  33% (19423/58855)
+2027-01-02T09:55:31.3784438Z Updating files:  34% (20011/58855)
+2027-01-02T09:55:31.5059313Z Updating files:  35% (20600/58855)
+2027-01-02T09:55:31.5654723Z Updating files:  36% (21188/58855)
+2027-01-02T09:55:31.6349510Z Updating files:  37% (21777/58855)
+2027-01-02T09:55:31.7162068Z Updating files:  38% (22365/58855)
+2027-01-02T09:55:31.7789287Z Updating files:  39% (22954/58855)
+2027-01-02T09:55:31.8170317Z Updating files:  40% (23542/58855)
+2027-01-02T09:55:31.8826717Z Updating files:  41% (24131/58855)
+2027-01-02T09:55:31.9373352Z Updating files:  42% (24720/58855)
+2027-01-02T09:55:31.9403290Z Updating files:  43% (25308/58855)
+2027-01-02T09:55:31.9747158Z Updating files:  43% (25355/58855)
+2027-01-02T09:55:32.0607369Z Updating files:  44% (25897/58855)
+2027-01-02T09:55:32.2051871Z Updating files:  45% (26485/58855)
+2027-01-02T09:55:32.2688901Z Updating files:  46% (27074/58855)
+2027-01-02T09:55:32.3376891Z Updating files:  47% (27662/58855)
+2027-01-02T09:55:32.3989131Z Updating files:  48% (28251/58855)
+2027-01-02T09:55:32.4374152Z Updating files:  49% (28839/58855)
+2027-01-02T09:55:32.4783468Z Updating files:  50% (29428/58855)
+2027-01-02T09:55:32.5645679Z Updating files:  51% (30017/58855)
+2027-01-02T09:55:32.6098469Z Updating files:  52% (30605/58855)
+2027-01-02T09:55:32.6743727Z Updating files:  53% (31194/58855)
+2027-01-02T09:55:32.7232993Z Updating files:  54% (31782/58855)
+2027-01-02T09:55:32.7893922Z Updating files:  55% (32371/58855)
+2027-01-02T09:55:32.8331000Z Updating files:  56% (32959/58855)
+2027-01-02T09:55:32.8741561Z Updating files:  57% (33548/58855)
+2027-01-02T09:55:32.9139825Z Updating files:  58% (34136/58855)
+2027-01-02T09:55:32.9404425Z Updating files:  59% (34725/58855)
+2027-01-02T09:55:32.9481980Z Updating files:  59% (35206/58855)
+2027-01-02T09:55:32.9908328Z Updating files:  60% (35313/58855)
+2027-01-02T09:55:33.0322539Z Updating files:  61% (35902/58855)
+2027-01-02T09:55:33.0903167Z Updating files:  62% (36491/58855)
+2027-01-02T09:55:33.1400427Z Updating files:  63% (37079/58855)
+2027-01-02T09:55:33.1907256Z Updating files:  64% (37668/58855)
+2027-01-02T09:55:33.2416612Z Updating files:  65% (38256/58855)
+2027-01-02T09:55:33.3140433Z Updating files:  66% (38845/58855)
+2027-01-02T09:55:33.3558967Z Updating files:  67% (39433/58855)
+2027-01-02T09:55:33.3866396Z Updating files:  68% (40022/58855)
+2027-01-02T09:55:33.5132694Z Updating files:  69% (40610/58855)
+2027-01-02T09:55:33.5674828Z Updating files:  70% (41199/58855)
+2027-01-02T09:55:33.5944029Z Updating files:  71% (41788/58855)
+2027-01-02T09:55:33.6371351Z Updating files:  72% (42376/58855)
+2027-01-02T09:55:33.8762363Z Updating files:  73% (42965/58855)
+2027-01-02T09:55:33.9147878Z Updating files:  74% (43553/58855)
+2027-01-02T09:55:33.9403159Z Updating files:  75% (44142/58855)
+2027-01-02T09:55:33.9536476Z Updating files:  75% (44486/58855)
+2027-01-02T09:55:33.9854675Z Updating files:  76% (44730/58855)
+2027-01-02T09:55:34.0229515Z Updating files:  77% (45319/58855)
+2027-01-02T09:55:34.0627211Z Updating files:  78% (45907/58855)
+2027-01-02T09:55:34.0996073Z Updating files:  79% (46496/58855)
+2027-01-02T09:55:34.1363674Z Updating files:  80% (47084/58855)
+2027-01-02T09:55:34.1701296Z Updating files:  81% (47673/58855)
+2027-01-02T09:55:34.2056615Z Updating files:  82% (48262/58855)
+2027-01-02T09:55:34.2410706Z Updating files:  83% (48850/58855)
+2027-01-02T09:55:34.2708264Z Updating files:  84% (49439/58855)
+2027-01-02T09:55:34.3049230Z Updating files:  85% (50027/58855)
+2027-01-02T09:55:34.3407857Z Updating files:  86% (50616/58855)
+2027-01-02T09:55:34.3737747Z Updating files:  87% (51204/58855)
+2027-01-02T09:55:34.4092704Z Updating files:  88% (51793/58855)
+2027-01-02T09:55:34.4462983Z Updating files:  89% (52381/58855)
+2027-01-02T09:55:34.4975845Z Updating files:  90% (52970/58855)
+2027-01-02T09:55:34.5887589Z Updating files:  91% (53559/58855)
+2027-01-02T09:55:34.6582703Z Updating files:  92% (54147/58855)
+2027-01-02T09:55:34.7344446Z Updating files:  93% (54736/58855)
+2027-01-02T09:55:34.7956014Z Updating files:  94% (55324/58855)
+2027-01-02T09:55:35.9537750Z Updating files:  95% (55913/58855)
+2027-01-02T09:55:35.9810378Z Updating files:  95% (56131/58855)
+2027-01-02T09:55:36.0167156Z Updating files:  96% (56501/58855)
+2027-01-02T09:55:36.1618261Z Updating files:  97% (57090/58855)
+2027-01-02T09:55:36.2950980Z Updating files:  98% (57678/58855)
+2027-01-02T09:55:36.3910087Z Updating files:  99% (58267/58855)
+2027-01-02T09:55:36.3910476Z Updating files: 100% (58855/58855)
+2027-01-02T09:55:36.3910771Z Updating files: 100% (58855/58855), done.
+2027-01-02T09:55:36.4552728Z Note: switching to '29289bb07b4e9609dda88c419b6aabdbf523c941'.
+2027-01-02T09:55:36.4553053Z 
+2027-01-02T09:55:36.4553693Z You are in 'detached HEAD' state. You can look around, make experimental
+2027-01-02T09:55:36.4556752Z changes and commit them, and you can discard any commits you make in this
+2027-01-02T09:55:36.4557661Z state without impacting any branches by switching back to a branch.
+2027-01-02T09:55:36.4558427Z 
+2027-01-02T09:55:36.4558940Z If you want to create a new branch to retain commits you create, you may
+2027-01-02T09:55:36.4559737Z do so (now or later) by using -c with the switch command. Example:
+2027-01-02T09:55:36.4560083Z 
+2027-01-02T09:55:36.4560200Z   git switch -c <new-branch-name>
+2027-01-02T09:55:36.4560411Z 
+2027-01-02T09:55:36.4560528Z Or undo this operation with:
+2027-01-02T09:55:36.4560735Z 
+2027-01-02T09:55:36.4560836Z   git switch -
+2027-01-02T09:55:36.4560972Z 
+2027-01-02T09:55:36.4561224Z Turn off this advice by setting config variable advice.detachedHead to false
+2027-01-02T09:55:36.4561567Z 
+2027-01-02T09:55:36.4561842Z HEAD is now at 29289bb0 Merge pinned main and repair WSP native NDU CI integration
+2027-01-02T09:55:36.4727872Z ##[endgroup]
+2027-01-02T09:55:36.4775754Z [command]/usr/bin/git log -1 --format=%H
+2027-01-02T09:55:36.4810576Z 29289bb07b4e9609dda88c419b6aabdbf523c941
+2027-01-02T09:55:36.4820435Z ##[group]Removing auth
+2027-01-02T09:55:36.4820930Z Removing SSH command configuration
+2027-01-02T09:55:36.4823729Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2027-01-02T09:55:36.4863350Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2027-01-02T09:55:36.5175573Z Removing HTTP extra header
+2027-01-02T09:55:36.5180910Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2027-01-02T09:55:36.5221082Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2027-01-02T09:55:36.5532184Z Removing includeIf entries pointing to credentials config files
+2027-01-02T09:55:36.5536106Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2027-01-02T09:55:36.5568904Z includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/source/.git.path
+2027-01-02T09:55:36.5569650Z includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/source/.git/worktrees/*.path
+2027-01-02T09:55:36.5570087Z includeif.gitdir:/github/workspace/source/.git.path
+2027-01-02T09:55:36.5570420Z includeif.gitdir:/github/workspace/source/.git/worktrees/*.path
+2027-01-02T09:55:36.5578752Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/source/.git.path
+2027-01-02T09:55:36.5606861Z /home/runner/work/_temp/git-credentials-cabef80f-f9f3-4987-8c8c-51ca04b6ede5.config
+2027-01-02T09:55:36.5617304Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/source/.git.path /home/runner/work/_temp/git-credentials-cabef80f-f9f3-4987-8c8c-51ca04b6ede5.config
+2027-01-02T09:55:36.6474621Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/source/.git/worktrees/*.path
+2027-01-02T09:55:36.6511575Z /home/runner/work/_temp/git-credentials-cabef80f-f9f3-4987-8c8c-51ca04b6ede5.config
+2027-01-02T09:55:36.6520269Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/source/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-cabef80f-f9f3-4987-8c8c-51ca04b6ede5.config
+2027-01-02T09:55:36.6564527Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/source/.git.path
+2027-01-02T09:55:36.6593578Z /github/runner_temp/git-credentials-cabef80f-f9f3-4987-8c8c-51ca04b6ede5.config
+2027-01-02T09:55:36.6610932Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/source/.git.path /github/runner_temp/git-credentials-cabef80f-f9f3-4987-8c8c-51ca04b6ede5.config
+2027-01-02T09:55:36.6816533Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/source/.git/worktrees/*.path
+2027-01-02T09:55:36.6847871Z /github/runner_temp/git-credentials-cabef80f-f9f3-4987-8c8c-51ca04b6ede5.config
+2027-01-02T09:55:36.6854698Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/source/.git/worktrees/*.path /github/runner_temp/git-credentials-cabef80f-f9f3-4987-8c8c-51ca04b6ede5.config
+2027-01-02T09:55:36.6916262Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2027-01-02T09:55:36.7232492Z Removing credentials config '/home/runner/work/_temp/git-credentials-cabef80f-f9f3-4987-8c8c-51ca04b6ede5.config'
+2027-01-02T09:55:36.7241772Z ##[endgroup]
+2027-01-02T09:55:36.8568458Z ##[group]Run python3 -B - <<'PY'
+2027-01-02T09:55:36.8569016Z [36;1mpython3 -B - <<'PY'[0m
+2027-01-02T09:55:36.8569241Z [36;1mimport json, os, re, tomllib[0m
+2027-01-02T09:55:36.8569474Z [36;1mfrom pathlib import Path[0m
+2027-01-02T09:55:36.8569759Z [36;1mlock = json.loads(Path("hia/toolchain.json").read_text())[0m
+2027-01-02T09:55:36.8570242Z [36;1mmatch = re.fullmatch(r"https://github.com/([^/]+/[^/]+)", lock["repository"])[0m
+2027-01-02T09:55:36.8570658Z [36;1mif not match or not re.fullmatch(r"[0-9a-f]{40}", lock["revision"]):[0m
+2027-01-02T09:55:36.8571028Z [36;1m    raise ValueError("expected an exact GitHub compiler revision")[0m
+2027-01-02T09:55:36.8571476Z [36;1mrust = tomllib.loads(Path("codex-rs/rust-toolchain.toml").read_text())["toolchain"]["channel"][0m
+2027-01-02T09:55:36.8572112Z [36;1mwith open(os.environ["GITHUB_OUTPUT"], "a") as output:[0m
+2027-01-02T09:55:36.8572504Z [36;1m    print("repository=" + match[1].removesuffix(".git"), file=output)[0m
+2027-01-02T09:55:36.8572848Z [36;1m    print("revision=" + lock["revision"], file=output)[0m
+2027-01-02T09:55:36.8573123Z [36;1m    print("rust=" + rust, file=output)[0m
+2027-01-02T09:55:36.8573342Z [36;1mPY[0m
+2027-01-02T09:55:36.8613744Z shell: /usr/bin/bash -e {0}
+2027-01-02T09:55:36.8613966Z env:
+2027-01-02T09:55:36.8614159Z   PYTHONDONTWRITEBYTECODE: 1
+2027-01-02T09:55:36.8614384Z ##[endgroup]
+2027-01-02T09:55:37.1953894Z ##[group]Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+2027-01-02T09:55:37.1954208Z with:
+2027-01-02T09:55:37.1954389Z   repository: TrillionniumFoundation/Hepta
+2027-01-02T09:55:37.1954638Z   ref: dc7c2d68440cc030426054e19665b6f20a85290a
+2027-01-02T09:55:37.1954870Z   path: compiler
+2027-01-02T09:55:37.1955048Z   persist-credentials: false
+2027-01-02T09:55:37.1957097Z   token: ***
+2027-01-02T09:55:37.1957271Z   ssh-strict: true
+2027-01-02T09:55:37.1957447Z   ssh-user: git
+2027-01-02T09:55:37.1957614Z   clean: true
+2027-01-02T09:55:37.1957791Z   sparse-checkout-cone-mode: true
+2027-01-02T09:55:37.1958010Z   fetch-depth: 1
+2027-01-02T09:55:37.1958179Z   fetch-tags: false
+2027-01-02T09:55:37.1958350Z   show-progress: true
+2027-01-02T09:55:37.1958524Z   lfs: false
+2027-01-02T09:55:37.1958802Z   submodules: false
+2027-01-02T09:55:37.1958975Z   set-safe-directory: true
+2027-01-02T09:55:37.1959158Z env:
+2027-01-02T09:55:37.1959320Z   PYTHONDONTWRITEBYTECODE: 1
+2027-01-02T09:55:37.1959573Z ##[endgroup]
+2027-01-02T09:55:37.2717278Z Syncing repository: TrillionniumFoundation/Hepta
+2027-01-02T09:55:37.2730437Z ##[group]Getting Git version info
+2027-01-02T09:55:37.2730997Z Working directory is '/home/runner/work/hepta-private-ci/hepta-private-ci/compiler'
+2027-01-02T09:55:37.2760801Z [command]/usr/bin/git version
+2027-01-02T09:55:37.2802036Z git version 2.56.1
+2027-01-02T09:55:37.2826449Z ##[endgroup]
+2027-01-02T09:55:37.2832524Z Temporarily overriding HOME='/home/runner/work/_temp/f48777ee-0c15-463a-b923-3d56757e6823' before making global git config changes
+2027-01-02T09:55:37.2833651Z Adding repository directory to the temporary git global config as a safe directory
+2027-01-02T09:55:37.2836764Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/hepta-private-ci/hepta-private-ci/compiler
+2027-01-02T09:55:37.4211344Z ##[group]Initializing the repository
+2027-01-02T09:55:37.4218069Z [command]/usr/bin/git init /home/runner/work/hepta-private-ci/hepta-private-ci/compiler
+2027-01-02T09:55:37.4289932Z hint: Using 'master' as the name for the initial branch. This default branch name
+2027-01-02T09:55:37.4319751Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2027-01-02T09:55:37.4329516Z hint: to use in all of your new repositories, which will suppress this warning,
+2027-01-02T09:55:37.4339266Z hint: call:
+2027-01-02T09:55:37.4339462Z hint:
+2027-01-02T09:55:37.4339691Z hint: 	git config --global init.defaultBranch <name>
+2027-01-02T09:55:37.4339939Z hint:
+2027-01-02T09:55:37.4340172Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2027-01-02T09:55:37.4340552Z hint: 'development'. The just-created branch can be renamed via this command:
+2027-01-02T09:55:37.4340848Z hint:
+2027-01-02T09:55:37.4341009Z hint: 	git branch -m <name>
+2027-01-02T09:55:37.4341194Z hint:
+2027-01-02T09:55:37.4341451Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2027-01-02T09:55:37.4341952Z Initialized empty Git repository in /home/runner/work/hepta-private-ci/hepta-private-ci/compiler/.git/
+2027-01-02T09:55:37.4342862Z [command]/usr/bin/git remote add origin https://github.com/TrillionniumFoundation/Hepta
+2027-01-02T09:55:37.4416580Z ##[endgroup]
+2027-01-02T09:55:37.4416919Z ##[group]Disabling automatic garbage collection
+2027-01-02T09:55:37.4423572Z [command]/usr/bin/git config --local gc.auto 0
+2027-01-02T09:55:37.4470210Z ##[endgroup]
+2027-01-02T09:55:37.4470514Z ##[group]Setting up auth
+2027-01-02T09:55:37.4471954Z Removing SSH command configuration
+2027-01-02T09:55:37.4479888Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2027-01-02T09:55:37.4525214Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2027-01-02T09:55:37.4800823Z Removing HTTP extra header
+2027-01-02T09:55:37.4809197Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2027-01-02T09:55:37.4854107Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2027-01-02T09:55:37.5089437Z Removing includeIf entries pointing to credentials config files
+2027-01-02T09:55:37.5091498Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2027-01-02T09:55:37.5138426Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2027-01-02T09:55:37.5385687Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-c4b5fa13-9879-4d0f-9512-d65dec5c89f9.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2027-01-02T09:55:37.5464471Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/compiler/.git.path /home/runner/work/_temp/git-credentials-c4b5fa13-9879-4d0f-9512-d65dec5c89f9.config
+2027-01-02T09:55:37.5530888Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/compiler/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-c4b5fa13-9879-4d0f-9512-d65dec5c89f9.config
+2027-01-02T09:55:37.5601390Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/compiler/.git.path /github/runner_temp/git-credentials-c4b5fa13-9879-4d0f-9512-d65dec5c89f9.config
+2027-01-02T09:55:37.5707293Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/compiler/.git/worktrees/*.path /github/runner_temp/git-credentials-c4b5fa13-9879-4d0f-9512-d65dec5c89f9.config
+2027-01-02T09:55:37.5762808Z ##[endgroup]
+2027-01-02T09:55:37.5763269Z ##[group]Fetching the repository
+2027-01-02T09:55:37.5771001Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin dc7c2d68440cc030426054e19665b6f20a85290a
+2027-01-02T09:55:40.6934147Z From https://github.com/TrillionniumFoundation/Hepta
+2027-01-02T09:55:40.6934551Z  * branch            dc7c2d68440cc030426054e19665b6f20a85290a -> FETCH_HEAD
+2027-01-02T09:55:40.6944213Z [command]/usr/bin/git rev-parse --verify --quiet dc7c2d68440cc030426054e19665b6f20a85290a^{object}
+2027-01-02T09:55:40.6977248Z dc7c2d68440cc030426054e19665b6f20a85290a
+2027-01-02T09:55:40.6981700Z ##[endgroup]
+2027-01-02T09:55:40.6982139Z ##[group]Determining the checkout info
+2027-01-02T09:55:40.6982645Z ##[endgroup]
+2027-01-02T09:55:40.6986621Z [command]/usr/bin/git sparse-checkout disable
+2027-01-02T09:55:40.7033892Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2027-01-02T09:55:40.7069650Z ##[group]Checking out the ref
+2027-01-02T09:55:40.7073861Z [command]/usr/bin/git checkout --progress --force dc7c2d68440cc030426054e19665b6f20a85290a
+2027-01-02T09:55:41.0459415Z Note: switching to 'dc7c2d68440cc030426054e19665b6f20a85290a'.
+2027-01-02T09:55:41.0459772Z 
+2027-01-02T09:55:41.0460208Z You are in 'detached HEAD' state. You can look around, make experimental
+2027-01-02T09:55:41.0460797Z changes and commit them, and you can discard any commits you make in this
+2027-01-02T09:55:41.0461305Z state without impacting any branches by switching back to a branch.
+2027-01-02T09:55:41.0461516Z 
+2027-01-02T09:55:41.0461671Z If you want to create a new branch to retain commits you create, you may
+2027-01-02T09:55:41.0462285Z do so (now or later) by using -c with the switch command. Example:
+2027-01-02T09:55:41.0462483Z 
+2027-01-02T09:55:41.0462571Z   git switch -c <new-branch-name>
+2027-01-02T09:55:41.0462713Z 
+2027-01-02T09:55:41.0462794Z Or undo this operation with:
+2027-01-02T09:55:41.0462928Z 
+2027-01-02T09:55:41.0463011Z   git switch -
+2027-01-02T09:55:41.0463111Z 
+2027-01-02T09:55:41.0463284Z Turn off this advice by setting config variable advice.detachedHead to false
+2027-01-02T09:55:41.0463509Z 
+2027-01-02T09:55:41.0463894Z HEAD is now at dc7c2d6 Merge validated HIA module compiler, installed worker and explicit workspace development
+2027-01-02T09:55:41.0482534Z ##[endgroup]
+2027-01-02T09:55:41.0529530Z [command]/usr/bin/git log -1 --format=%H
+2027-01-02T09:55:41.0562076Z dc7c2d68440cc030426054e19665b6f20a85290a
+2027-01-02T09:55:41.0570873Z ##[group]Removing auth
+2027-01-02T09:55:41.0571182Z Removing SSH command configuration
+2027-01-02T09:55:41.0574312Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2027-01-02T09:55:41.0613268Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2027-01-02T09:55:41.0830500Z Removing HTTP extra header
+2027-01-02T09:55:41.0834644Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2027-01-02T09:55:41.0875275Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2027-01-02T09:55:41.1094710Z Removing includeIf entries pointing to credentials config files
+2027-01-02T09:55:41.1098376Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2027-01-02T09:55:41.1129543Z includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/compiler/.git.path
+2027-01-02T09:55:41.1130744Z includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/compiler/.git/worktrees/*.path
+2027-01-02T09:55:41.1131789Z includeif.gitdir:/github/workspace/compiler/.git.path
+2027-01-02T09:55:41.1132515Z includeif.gitdir:/github/workspace/compiler/.git/worktrees/*.path
+2027-01-02T09:55:41.1140131Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/compiler/.git.path
+2027-01-02T09:55:41.1174228Z /home/runner/work/_temp/git-credentials-c4b5fa13-9879-4d0f-9512-d65dec5c89f9.config
+2027-01-02T09:55:41.1183559Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/compiler/.git.path /home/runner/work/_temp/git-credentials-c4b5fa13-9879-4d0f-9512-d65dec5c89f9.config
+2027-01-02T09:55:41.1228143Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/compiler/.git/worktrees/*.path
+2027-01-02T09:55:41.1258220Z /home/runner/work/_temp/git-credentials-c4b5fa13-9879-4d0f-9512-d65dec5c89f9.config
+2027-01-02T09:55:41.1268755Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/compiler/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-c4b5fa13-9879-4d0f-9512-d65dec5c89f9.config
+2027-01-02T09:55:41.1409917Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/compiler/.git.path
+2027-01-02T09:55:41.1457393Z /github/runner_temp/git-credentials-c4b5fa13-9879-4d0f-9512-d65dec5c89f9.config
+2027-01-02T09:55:41.1465148Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/compiler/.git.path /github/runner_temp/git-credentials-c4b5fa13-9879-4d0f-9512-d65dec5c89f9.config
+2027-01-02T09:55:41.1507203Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/compiler/.git/worktrees/*.path
+2027-01-02T09:55:41.1537524Z /github/runner_temp/git-credentials-c4b5fa13-9879-4d0f-9512-d65dec5c89f9.config
+2027-01-02T09:55:41.1547597Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/compiler/.git/worktrees/*.path /github/runner_temp/git-credentials-c4b5fa13-9879-4d0f-9512-d65dec5c89f9.config
+2027-01-02T09:55:41.1589224Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2027-01-02T09:55:41.1805120Z Removing credentials config '/home/runner/work/_temp/git-credentials-c4b5fa13-9879-4d0f-9512-d65dec5c89f9.config'
+2027-01-02T09:55:41.1814635Z ##[endgroup]
+2027-01-02T09:55:41.2051968Z ##[warning]Unexpected input(s) 'toolchain', valid inputs are ['targets', 'target', 'components']
+2027-01-02T09:55:41.2064061Z ##[group]Run dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489
+2027-01-02T09:55:41.2064374Z with:
+2027-01-02T09:55:41.2064543Z   toolchain: 1.96.0
+2027-01-02T09:55:41.2064713Z env:
+2027-01-02T09:55:41.2064898Z   PYTHONDONTWRITEBYTECODE: 1
+2027-01-02T09:55:41.2065101Z ##[endgroup]
+2027-01-02T09:55:41.2117120Z ##[start-action display=Parse toolchain version;id=__dtolnay_rust-toolchain.parse]
+2027-01-02T09:55:41.2157416Z ##[group]Run if [[ -z $toolchain ]]; then
+2027-01-02T09:55:41.2157711Z [36;1mif [[ -z $toolchain ]]; then[0m
+2027-01-02T09:55:41.2158119Z [36;1m  # GitHub does not enforce `required: true` inputs itself. https://github.com/actions/runner/issues/1070[0m
+2027-01-02T09:55:41.2158556Z [36;1m  echo "'toolchain' is a required input" >&2[0m
+2027-01-02T09:55:41.2158938Z [36;1m  exit 1[0m
+2027-01-02T09:55:41.2159275Z [36;1melif [[ $toolchain =~ ^stable' '[0-9]+' '(year|month|week|day)s?' 'ago$ ]]; then[0m
+2027-01-02T09:55:41.2159598Z [36;1m  if [[ Linux == macOS ]]; then[0m
+2027-01-02T09:55:41.2160020Z [36;1m    echo "toolchain=1.$((($(date -v-$(sed 's/stable \([0-9]*\) \(.\).*/\1\2/' <<< $toolchain) +%s)/60/60/24-16569)/7/6))" >> $GITHUB_OUTPUT[0m
+2027-01-02T09:55:41.2160437Z [36;1m  else[0m
+2027-01-02T09:55:41.2160777Z [36;1m    echo "toolchain=1.$((($(date --date "${toolchain#stable }" +%s)/60/60/24-16569)/7/6))" >> $GITHUB_OUTPUT[0m
+2027-01-02T09:55:41.2161125Z [36;1m  fi[0m
+2027-01-02T09:55:41.2161376Z [36;1melif [[ $toolchain =~ ^stable' 'minus' '[0-9]+' 'releases?$ ]]; then[0m
+2027-01-02T09:55:41.2161782Z [36;1m  echo "toolchain=1.$((($(date +%s)/60/60/24-16569)/7/6-${toolchain//[^0-9]/}))" >> $GITHUB_OUTPUT[0m
+2027-01-02T09:55:41.2162134Z [36;1melif [[ $toolchain =~ ^1\.[0-9]+$ ]]; then[0m
+2027-01-02T09:55:41.2162533Z [36;1m  echo "toolchain=1.$((i=${toolchain#1.}, c=($(date +%s)/60/60/24-16569)/7/6, i+9*i*(10*i<=c)+90*i*(100*i<=c)))" >> $GITHUB_OUTPUT[0m
+2027-01-02T09:55:41.2162900Z [36;1melse[0m
+2027-01-02T09:55:41.2163065Z [36;1m  delimiter=EOF[0m
+2027-01-02T09:55:41.2163310Z [36;1m  while [[ $toolchain == *$delimiter* ]]; do delimiter+=_; done[0m
+2027-01-02T09:55:41.2163705Z [36;1m  printf 'toolchain<<%s\n%s\n%s\n' "$delimiter" "$toolchain" "$delimiter" >> $GITHUB_OUTPUT[0m
+2027-01-02T09:55:41.2164022Z [36;1mfi[0m
+2027-01-02T09:55:41.2202018Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2027-01-02T09:55:41.2202304Z env:
+2027-01-02T09:55:41.2202482Z   PYTHONDONTWRITEBYTECODE: 1
+2027-01-02T09:55:41.2202685Z   toolchain: 1.96.0
+2027-01-02T09:55:41.2202856Z ##[endgroup]
+2027-01-02T09:55:41.2272325Z ##[end-action id=__dtolnay_rust-toolchain.parse;outcome=success;conclusion=success;duration_ms=15]
+2027-01-02T09:55:41.2274529Z ##[start-action display=Set $CARGO_HOME;id=__dtolnay_rust-toolchain.__run]
+2027-01-02T09:55:41.2301090Z ##[group]Run echo CARGO_HOME=${CARGO_HOME:-"$HOME/.cargo"} >> $GITHUB_ENV
+2027-01-02T09:55:41.2301477Z [36;1mecho CARGO_HOME=${CARGO_HOME:-"$HOME/.cargo"} >> $GITHUB_ENV[0m
+2027-01-02T09:55:41.2337846Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2027-01-02T09:55:41.2338118Z env:
+2027-01-02T09:55:41.2338293Z   PYTHONDONTWRITEBYTECODE: 1
+2027-01-02T09:55:41.2338493Z ##[endgroup]
+2027-01-02T09:55:41.2402930Z ##[end-action id=__dtolnay_rust-toolchain.__run;outcome=success;conclusion=success;duration_ms=12]
+2027-01-02T09:55:41.2405188Z ##[start-action display=Install rustup if needed;id=__dtolnay_rust-toolchain.__run_2]
+2027-01-02T09:55:41.2429651Z ##[group]Run if ! command -v rustup &>/dev/null; then
+2027-01-02T09:55:41.2429956Z [36;1mif ! command -v rustup &>/dev/null; then[0m
+2027-01-02T09:55:41.2430536Z [36;1m  curl --proto '=https' --tlsv1.2 --retry 10 --retry-connrefused --location --silent --show-error --fail https://sh.rustup.rs | sh -s -- --default-toolchain none -y[0m
+2027-01-02T09:55:41.2431304Z [36;1m  echo "$CARGO_HOME/bin" >> $GITHUB_PATH[0m
+2027-01-02T09:55:41.2431543Z [36;1mfi[0m
+2027-01-02T09:55:41.2467777Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2027-01-02T09:55:41.2468045Z env:
+2027-01-02T09:55:41.2468216Z   PYTHONDONTWRITEBYTECODE: 1
+2027-01-02T09:55:41.2468422Z   CARGO_HOME: /home/runner/.cargo
+2027-01-02T09:55:41.2468771Z ##[endgroup]
+2027-01-02T09:55:41.2531826Z ##[end-action id=__dtolnay_rust-toolchain.__run_2;outcome=success;conclusion=success;duration_ms=12]
+2027-01-02T09:55:41.2533928Z ##[start-action display=Install rustup if needed on windows;id=__dtolnay_rust-toolchain.__run_3]
+2027-01-02T09:55:41.2541334Z ##[end-action id=__dtolnay_rust-toolchain.__run_3;outcome=skipped;conclusion=skipped;duration_ms=0]
+2027-01-02T09:55:41.2551779Z ##[start-action display=rustup toolchain install 1.96.0;id=__dtolnay_rust-toolchain.__run_4]
+2027-01-02T09:55:41.2588216Z ##[group]Run set -f  # split targets and components on commas and whitespace, without glob expansion
+2027-01-02T09:55:41.2589023Z [36;1mset -f  # split targets and components on commas and whitespace, without glob expansion[0m
+2027-01-02T09:55:41.2589371Z [36;1mflags=()[0m
+2027-01-02T09:55:41.2589619Z [36;1mfor t in ${targets//,/ }; do flags+=(--target "$t"); done[0m
+2027-01-02T09:55:41.2589945Z [36;1mfor c in ${components//,/ }; do flags+=(--component "$c"); done[0m
+2027-01-02T09:55:41.2590338Z [36;1mif [[ $toolchain == nightly && -n $components ]]; then flags+=(--allow-downgrade); fi[0m
+2027-01-02T09:55:41.2590683Z [36;1mlog=$(mktemp)[0m
+2027-01-02T09:55:41.2590880Z [36;1mtrap 'rm -f "$log"' EXIT[0m
+2027-01-02T09:55:41.2591095Z [36;1mfor attempt in 1 2 3 4 5; do[0m
+2027-01-02T09:55:41.2591617Z [36;1m  if rustup toolchain install "$toolchain" "${flags[@]}" --profile minimal --no-self-update --force-non-host 2>&1 | tee "$log"; then[0m
+2027-01-02T09:55:41.2592059Z [36;1m    break[0m
+2027-01-02T09:55:41.2592236Z [36;1m  else[0m
+2027-01-02T09:55:41.2592398Z [36;1m    status=$?[0m
+2027-01-02T09:55:41.2592572Z [36;1m  fi[0m
+2027-01-02T09:55:41.2592826Z [36;1m  if [[ $attempt == 5 ]] || ! grep -Fq 'checksum failed for ' "$log" \[0m
+2027-01-02T09:55:41.2593374Z [36;1m      || ! grep -Fq 'this is likely due to an ongoing update of the official release server' "$log"; then[0m
+2027-01-02T09:55:41.2593774Z [36;1m    exit "$status"[0m
+2027-01-02T09:55:41.2593977Z [36;1m  fi[0m
+2027-01-02T09:55:41.2594264Z [36;1m  echo "Retrying rustup toolchain install in 30 seconds (retry $attempt of 4)" >&2[0m
+2027-01-02T09:55:41.2594601Z [36;1m  sleep 30[0m
+2027-01-02T09:55:41.2594771Z [36;1mdone[0m
+2027-01-02T09:55:41.2632451Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2027-01-02T09:55:41.2632739Z env:
+2027-01-02T09:55:41.2632925Z   PYTHONDONTWRITEBYTECODE: 1
+2027-01-02T09:55:41.2633134Z   CARGO_HOME: /home/runner/.cargo
+2027-01-02T09:55:41.2633332Z   toolchain: 1.96.0
+2027-01-02T09:55:41.2633496Z   targets: 
+2027-01-02T09:55:41.2633651Z   components: 
+2027-01-02T09:55:41.2633856Z   RUSTUP_PERMIT_COPY_RENAME: 1
+2027-01-02T09:55:41.2634065Z ##[endgroup]
+2027-01-02T09:55:41.3607791Z info: syncing channel updates for 1.96.0-x86_64-unknown-linux-gnu
+2027-01-02T09:55:41.9524052Z info: latest update on 2026-05-28 for version 1.96.0 (ac68faa20 2026-05-25)
+2027-01-02T09:55:41.9524491Z info: downloading 3 components
+2027-01-02T09:55:49.6448152Z 
+2027-01-02T09:55:49.6521619Z   1.96.0-x86_64-unknown-linux-gnu installed - rustc 1.96.0 (ac68faa20 2026-05-25)
+2027-01-02T09:55:49.6522532Z 
+2027-01-02T09:55:49.6832522Z ##[end-action id=__dtolnay_rust-toolchain.__run_4;outcome=success;conclusion=success;duration_ms=8427]
+2027-01-02T09:55:49.6838192Z ##[start-action display=rustup default 1.96.0;id=__dtolnay_rust-toolchain.__run_5]
+2027-01-02T09:55:49.6881270Z ##[group]Run rustup default "$toolchain" --force-non-host
+2027-01-02T09:55:49.6881607Z [36;1mrustup default "$toolchain" --force-non-host[0m
+2027-01-02T09:55:49.6918526Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2027-01-02T09:55:49.6918935Z env:
+2027-01-02T09:55:49.6919323Z   PYTHONDONTWRITEBYTECODE: 1
+2027-01-02T09:55:49.6919534Z   CARGO_HOME: /home/runner/.cargo
+2027-01-02T09:55:49.6919739Z   toolchain: 1.96.0
+2027-01-02T09:55:49.6919912Z ##[endgroup]
+2027-01-02T09:55:49.7022018Z info: using existing install for 1.96.0-x86_64-unknown-linux-gnu
+2027-01-02T09:55:49.7127668Z info: default toolchain set to 1.96.0-x86_64-unknown-linux-gnu
+2027-01-02T09:55:49.7127943Z 
+2027-01-02T09:55:49.7196720Z   1.96.0-x86_64-unknown-linux-gnu unchanged - rustc 1.96.0 (ac68faa20 2026-05-25)
+2027-01-02T09:55:49.7197126Z 
+2027-01-02T09:55:49.7215563Z ##[end-action id=__dtolnay_rust-toolchain.__run_5;outcome=success;conclusion=success;duration_ms=37]
+2027-01-02T09:55:49.7218932Z ##[start-action display=Create cachekey;id=__dtolnay_rust-toolchain.rustc-version]
+2027-01-02T09:55:49.7264368Z ##[group]Run DATE=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-date: \(20[0-9][0-9]\)-\([01][0-9]\)-\([0-3][0-9]\)$/\1\2\3/p')
+2027-01-02T09:55:49.7265406Z [36;1mDATE=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-date: \(20[0-9][0-9]\)-\([01][0-9]\)-\([0-3][0-9]\)$/\1\2\3/p')[0m
+2027-01-02T09:55:49.7266203Z [36;1mHASH=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-hash: //p')[0m
+2027-01-02T09:55:49.7266666Z [36;1mecho "cachekey=$(echo $DATE$HASH | head -c12)" >> $GITHUB_OUTPUT[0m
+2027-01-02T09:55:49.7303909Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2027-01-02T09:55:49.7304198Z env:
+2027-01-02T09:55:49.7304368Z   PYTHONDONTWRITEBYTECODE: 1
+2027-01-02T09:55:49.7304585Z   CARGO_HOME: /home/runner/.cargo
+2027-01-02T09:55:49.7304794Z   toolchain: 1.96.0
+2027-01-02T09:55:49.7304958Z ##[endgroup]
+2027-01-02T09:55:49.7666615Z ##[end-action id=__dtolnay_rust-toolchain.rustc-version;outcome=success;conclusion=success;duration_ms=44]
+2027-01-02T09:55:49.7668977Z ##[start-action display=Disable incremental compilation;id=__dtolnay_rust-toolchain.__run_6]
+2027-01-02T09:55:49.7702427Z ##[group]Run if [ -z "${CARGO_INCREMENTAL+set}" ]; then
+2027-01-02T09:55:49.7702764Z [36;1mif [ -z "${CARGO_INCREMENTAL+set}" ]; then[0m
+2027-01-02T09:55:49.7703030Z [36;1m  echo CARGO_INCREMENTAL=0 >> $GITHUB_ENV[0m
+2027-01-02T09:55:49.7703259Z [36;1mfi[0m
+2027-01-02T09:55:49.7742053Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2027-01-02T09:55:49.7742347Z env:
+2027-01-02T09:55:49.7742520Z   PYTHONDONTWRITEBYTECODE: 1
+2027-01-02T09:55:49.7742752Z   CARGO_HOME: /home/runner/.cargo
+2027-01-02T09:55:49.7742958Z ##[endgroup]
+2027-01-02T09:55:49.7864203Z ##[end-action id=__dtolnay_rust-toolchain.__run_6;outcome=success;conclusion=success;duration_ms=19]
+2027-01-02T09:55:49.7866178Z ##[start-action display=Enable colors in Cargo output;id=__dtolnay_rust-toolchain.__run_7]
+2027-01-02T09:55:49.7913000Z ##[group]Run if [ -z "${CARGO_TERM_COLOR+set}" ]; then
+2027-01-02T09:55:49.7913309Z [36;1mif [ -z "${CARGO_TERM_COLOR+set}" ]; then[0m
+2027-01-02T09:55:49.7913576Z [36;1m  echo CARGO_TERM_COLOR=always >> $GITHUB_ENV[0m
+2027-01-02T09:55:49.7913828Z [36;1mfi[0m
+2027-01-02T09:55:49.7952100Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2027-01-02T09:55:49.7952386Z env:
+2027-01-02T09:55:49.7952597Z   PYTHONDONTWRITEBYTECODE: 1
+2027-01-02T09:55:49.7952813Z   CARGO_HOME: /home/runner/.cargo
+2027-01-02T09:55:49.7953028Z   CARGO_INCREMENTAL: 0
+2027-01-02T09:55:49.7953206Z ##[endgroup]
+2027-01-02T09:55:49.8398130Z ##[end-action id=__dtolnay_rust-toolchain.__run_7;outcome=success;conclusion=success;duration_ms=53]
+2027-01-02T09:55:49.8401686Z ##[start-action display=Enable Cargo sparse registry;id=__dtolnay_rust-toolchain.__run_8]
+2027-01-02T09:55:49.8442298Z ##[group]Run # implemented in 1.66, stabilized in 1.68, made default in 1.70
+2027-01-02T09:55:49.8442706Z [36;1m# implemented in 1.66, stabilized in 1.68, made default in 1.70[0m
+2027-01-02T09:55:49.8443267Z [36;1mif [ -z "${CARGO_REGISTRIES_CRATES_IO_PROTOCOL+set}" -o -f "/home/runner/work/_temp"/.implicit_cargo_registries_crates_io_protocol ]; then[0m
+2027-01-02T09:55:49.8444030Z [36;1m  if rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.6[89]\.'; then[0m
+2027-01-02T09:55:49.8444494Z [36;1m    touch "/home/runner/work/_temp"/.implicit_cargo_registries_crates_io_protocol || true[0m
+2027-01-02T09:55:49.8444902Z [36;1m    echo CARGO_REGISTRIES_CRATES_IO_PROTOCOL=sparse >> $GITHUB_ENV[0m
+2027-01-02T09:55:49.8445295Z [36;1m  elif rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.6[67]\.'; then[0m
+2027-01-02T09:55:49.8445739Z [36;1m    touch "/home/runner/work/_temp"/.implicit_cargo_registries_crates_io_protocol || true[0m
+2027-01-02T09:55:49.8446127Z [36;1m    echo CARGO_REGISTRIES_CRATES_IO_PROTOCOL=git >> $GITHUB_ENV[0m
+2027-01-02T09:55:49.8446398Z [36;1m  fi[0m
+2027-01-02T09:55:49.8446554Z [36;1mfi[0m
+2027-01-02T09:55:49.8484668Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2027-01-02T09:55:49.8484946Z env:
+2027-01-02T09:55:49.8485121Z   PYTHONDONTWRITEBYTECODE: 1
+2027-01-02T09:55:49.8485339Z   CARGO_HOME: /home/runner/.cargo
+2027-01-02T09:55:49.8485560Z   CARGO_INCREMENTAL: 0
+2027-01-02T09:55:49.8485760Z   CARGO_TERM_COLOR: always
+2027-01-02T09:55:49.8485938Z   toolchain: 1.96.0
+2027-01-02T09:55:49.8486106Z ##[endgroup]
+2027-01-02T09:55:49.8850877Z ##[end-action id=__dtolnay_rust-toolchain.__run_8;outcome=success;conclusion=success;duration_ms=44]
+2027-01-02T09:55:49.8855161Z ##[start-action display=Work around spurious network errors in curl 8.0;id=__dtolnay_rust-toolchain.__run_9]
+2027-01-02T09:55:49.8891722Z ##[group]Run # https://rust-lang.zulipchat.com/#narrow/stream/246057-t-cargo/topic/timeout.20investigation
+2027-01-02T09:55:49.8892329Z [36;1m# https://rust-lang.zulipchat.com/#narrow/stream/246057-t-cargo/topic/timeout.20investigation[0m
+2027-01-02T09:55:49.8892815Z [36;1mif rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.7[01]\.'; then[0m
+2027-01-02T09:55:49.8893180Z [36;1m  echo CARGO_HTTP_MULTIPLEXING=false >> $GITHUB_ENV[0m
+2027-01-02T09:55:49.8893426Z [36;1mfi[0m
+2027-01-02T09:55:49.8931265Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2027-01-02T09:55:49.8931550Z env:
+2027-01-02T09:55:49.8931728Z   PYTHONDONTWRITEBYTECODE: 1
+2027-01-02T09:55:49.8931935Z   CARGO_HOME: /home/runner/.cargo
+2027-01-02T09:55:49.8932139Z   CARGO_INCREMENTAL: 0
+2027-01-02T09:55:49.8932322Z   CARGO_TERM_COLOR: always
+2027-01-02T09:55:49.8932511Z   toolchain: 1.96.0
+2027-01-02T09:55:49.8932679Z ##[endgroup]
+2027-01-02T09:55:49.9121893Z ##[end-action id=__dtolnay_rust-toolchain.__run_9;outcome=success;conclusion=success;duration_ms=26]
+2027-01-02T09:55:49.9127796Z ##[start-action display=rustc +1.96.0 --version --verbose;id=__dtolnay_rust-toolchain.__run_10]
+2027-01-02T09:55:49.9752761Z ##[group]Run rustc +"$toolchain" --version --verbose
+2027-01-02T09:55:49.9753162Z [36;1mrustc +"$toolchain" --version --verbose[0m
+2027-01-02T09:55:49.9790640Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2027-01-02T09:55:49.9790911Z env:
+2027-01-02T09:55:49.9791084Z   PYTHONDONTWRITEBYTECODE: 1
+2027-01-02T09:55:49.9791313Z   CARGO_HOME: /home/runner/.cargo
+2027-01-02T09:55:49.9791530Z   CARGO_INCREMENTAL: 0
+2027-01-02T09:55:49.9791712Z   CARGO_TERM_COLOR: always
+2027-01-02T09:55:49.9791890Z   toolchain: 1.96.0
+2027-01-02T09:55:49.9792052Z ##[endgroup]
+2027-01-02T09:55:49.9980552Z rustc 1.96.0 (ac68faa20 2026-05-25)
+2027-01-02T09:55:49.9980957Z binary: rustc
+2027-01-02T09:55:49.9981264Z commit-hash: ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96
+2027-01-02T09:55:49.9982074Z commit-date: 2026-05-25
+2027-01-02T09:55:49.9982266Z host: x86_64-unknown-linux-gnu
+2027-01-02T09:55:49.9982456Z release: 1.96.0
+2027-01-02T09:55:49.9982617Z LLVM version: 22.1.2
+2027-01-02T09:55:49.9996179Z ##[end-action id=__dtolnay_rust-toolchain.__run_10;outcome=success;conclusion=success;duration_ms=86]
+2027-01-02T09:55:50.0093267Z ##[group]Run taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532
+2027-01-02T09:55:50.0093587Z with:
+2027-01-02T09:55:50.0093758Z   tool: just@1.51.0,nextest@0.9.154
+2027-01-02T09:55:50.0093965Z   checksum: true
+2027-01-02T09:55:50.0094139Z   fallback: cargo-binstall
+2027-01-02T09:55:50.0094324Z env:
+2027-01-02T09:55:50.0094492Z   PYTHONDONTWRITEBYTECODE: 1
+2027-01-02T09:55:50.0094698Z   CARGO_HOME: /home/runner/.cargo
+2027-01-02T09:55:50.0094897Z   CARGO_INCREMENTAL: 0
+2027-01-02T09:55:50.0095079Z   CARGO_TERM_COLOR: always
+2027-01-02T09:55:50.0095267Z ##[endgroup]
+2027-01-02T09:55:50.0099328Z ##[start-action display=Run set -eu;id=__taiki-e_install-action.__run]
+2027-01-02T09:55:50.0120653Z ##[group]Run set -eu
+2027-01-02T09:55:50.0120868Z [36;1mset -eu[0m
+2027-01-02T09:55:50.0121059Z [36;1mif ! command -v bash >/dev/null; then[0m
+2027-01-02T09:55:50.0121335Z [36;1m  if grep -Eq '^ID=alpine' /etc/os-release; then[0m
+2027-01-02T09:55:50.0121724Z [36;1m    printf '::group::Install packages required for install-action (bash)\n'[0m
+2027-01-02T09:55:50.0122071Z [36;1m    # NB: sync with apk_install in main.sh[0m
+2027-01-02T09:55:50.0122312Z [36;1m    if command -v sudo >/dev/null; then[0m
+2027-01-02T09:55:50.0122553Z [36;1m      sudo apk --no-cache add bash[0m
+2027-01-02T09:55:50.0122804Z [36;1m    elif command -v doas >/dev/null; then[0m
+2027-01-02T09:55:50.0123039Z [36;1m      doas apk --no-cache add bash[0m
+2027-01-02T09:55:50.0123244Z [36;1m    else[0m
+2027-01-02T09:55:50.0123420Z [36;1m      apk --no-cache add bash[0m
+2027-01-02T09:55:50.0123627Z [36;1m    fi[0m
+2027-01-02T09:55:50.0123813Z [36;1m    printf '::endgroup::\n'[0m
+2027-01-02T09:55:50.0124009Z [36;1m  else[0m
+2027-01-02T09:55:50.0124212Z [36;1m    printf '::error::install-action requires bash\n'[0m
+2027-01-02T09:55:50.0124455Z [36;1m    exit 1[0m
+2027-01-02T09:55:50.0124619Z [36;1m  fi[0m
+2027-01-02T09:55:50.0124779Z [36;1mfi[0m
+2027-01-02T09:55:50.0147859Z shell: /usr/bin/sh -e {0}
+2027-01-02T09:55:50.0148057Z env:
+2027-01-02T09:55:50.0148232Z   PYTHONDONTWRITEBYTECODE: 1
+2027-01-02T09:55:50.0148443Z   CARGO_HOME: /home/runner/.cargo
+2027-01-02T09:55:50.0148806Z   CARGO_INCREMENTAL: 0
+2027-01-02T09:55:50.0149026Z   CARGO_TERM_COLOR: always
+2027-01-02T09:55:50.0149206Z ##[endgroup]
+2027-01-02T09:55:50.0237986Z ##[end-action id=__taiki-e_install-action.__run;outcome=success;conclusion=success;duration_ms=13]
+2027-01-02T09:55:50.0242489Z ##[start-action display=Run bash --noprofile --norc "${GITHUB_ACTION_PATH:?}/main.sh";id=__taiki-e_install-action.__run_2]
+2027-01-02T09:55:50.0260994Z ##[group]Run bash --noprofile --norc "${GITHUB_ACTION_PATH:?}/main.sh"
+2027-01-02T09:55:50.0261390Z [36;1mbash --noprofile --norc "${GITHUB_ACTION_PATH:?}/main.sh"[0m
+2027-01-02T09:55:50.0296905Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2027-01-02T09:55:50.0297176Z env:
+2027-01-02T09:55:50.0297349Z   PYTHONDONTWRITEBYTECODE: 1
+2027-01-02T09:55:50.0297582Z   CARGO_HOME: /home/runner/.cargo
+2027-01-02T09:55:50.0297793Z   CARGO_INCREMENTAL: 0
+2027-01-02T09:55:50.0297973Z   CARGO_TERM_COLOR: always
+2027-01-02T09:55:50.0298168Z   INPUT_TOOL: just@1.51.0,nextest@0.9.154
+2027-01-02T09:55:50.0298382Z   INPUT_CHECKSUM: true
+2027-01-02T09:55:50.0298565Z   INPUT_FALLBACK: cargo-binstall
+2027-01-02T09:55:50.0301090Z   DEFAULT_GITHUB_TOKEN: ***
+2027-01-02T09:55:50.0301418Z   ACTION_USER_AGENT: taiki-e/install-action (44c6d64aa62cd779e873306675c7a58e86d6d532)
+2027-01-02T09:55:50.0301739Z ##[endgroup]
+2027-01-02T09:55:50.0549858Z info: host platform: x86_64_linux
+2027-01-02T09:55:50.0634741Z ##[warning]just@1.51.0 for 'x86_64_linux' is not supported; fallback to cargo-binstall
+2027-01-02T09:55:50.0694982Z ##[warning]cargo-nextest@0.9.154 for 'x86_64_linux' is not supported; fallback to cargo-binstall
+2027-01-02T09:55:50.0695776Z info: install-action does not support just@1.51.0,cargo-nextest@0.9.154; fallback to cargo-binstall
+2027-01-02T09:55:50.0733436Z info: installing cargo-binstall@latest (1.15.11)
+2027-01-02T09:55:50.1040437Z info: downloading https://github.com/cargo-bins/cargo-binstall/releases/download/v1.15.11/cargo-binstall-x86_64-unknown-linux-musl.tgz
+2027-01-02T09:55:50.3056682Z info: verifying sha256 checksum for cargo-binstall-x86_64-unknown-linux-musl.tgz
+2027-01-02T09:55:50.4192788Z info: cargo-binstall installed at /home/runner/.cargo/bin/cargo-binstall
+2027-01-02T09:55:50.4195396Z + cargo-binstall binstall -V
+2027-01-02T09:55:50.4205196Z 1.15.11
+2027-01-02T09:55:50.4322783Z  INFO resolve: Resolving package: 'just@=1.51.0'
+2027-01-02T09:55:50.4323299Z  INFO resolve: Resolving package: 'cargo-nextest@=0.9.154'
+2027-01-02T09:55:52.1283187Z  WARN The package cargo-nextest v0.9.154 (x86_64-unknown-linux-gnu) has been downloaded from github.com
+2027-01-02T09:55:52.1283923Z  INFO This will install the following binaries:
+2027-01-02T09:55:52.1284393Z  INFO   - cargo-nextest => /home/runner/.cargo/bin/cargo-nextest
+2027-01-02T09:55:52.1285031Z  WARN The package just v1.51.0 (x86_64-unknown-linux-musl) has been downloaded from github.com
+2027-01-02T09:55:52.1285584Z  INFO This will install the following binaries:
+2027-01-02T09:55:52.1285970Z  INFO   - just => /home/runner/.cargo/bin/just
+2027-01-02T09:55:52.1286311Z  INFO Installing binaries...
+2027-01-02T09:55:52.1286622Z  INFO Installing binaries...
+2027-01-02T09:55:52.1299059Z  INFO Done in 1.708018847s
+2027-01-02T09:55:52.1316801Z ##[end-action id=__taiki-e_install-action.__run_2;outcome=success;conclusion=success;duration_ms=2107]
+2027-01-02T09:55:52.1346146Z ##[group]Run sudo apt-get update
+2027-01-02T09:55:52.1346397Z [36;1msudo apt-get update[0m
+2027-01-02T09:55:52.1346685Z [36;1msudo apt-get install -y build-essential binutils pkg-config[0m
+2027-01-02T09:55:52.1383720Z shell: /usr/bin/bash -e {0}
+2027-01-02T09:55:52.1383934Z env:
+2027-01-02T09:55:52.1384115Z   PYTHONDONTWRITEBYTECODE: 1
+2027-01-02T09:55:52.1384327Z   CARGO_HOME: /home/runner/.cargo
+2027-01-02T09:55:52.1384535Z   CARGO_INCREMENTAL: 0
+2027-01-02T09:55:52.1384712Z   CARGO_TERM_COLOR: always
+2027-01-02T09:55:52.1384898Z ##[endgroup]
+2027-01-02T09:55:52.2092294Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+2027-01-02T09:55:52.2382945Z Hit:2 http://azure.archive.ubuntu.com/ubuntu noble InRelease
+2027-01-02T09:55:52.2384043Z Get:6 https://packages.microsoft.com/ubuntu/24.04/prod noble InRelease [3600 B]
+2027-01-02T09:55:52.2392320Z Get:3 http://azure.archive.ubuntu.com/ubuntu noble-updates InRelease [126 kB]
+2027-01-02T09:55:52.2425016Z Get:4 http://azure.archive.ubuntu.com/ubuntu noble-backports InRelease [126 kB]
+2027-01-02T09:55:52.2444394Z Get:5 http://azure.archive.ubuntu.com/ubuntu noble-security InRelease [126 kB]
+2027-01-02T09:55:52.3547565Z Get:7 https://packages.microsoft.com/ubuntu/24.04/prod noble/main arm64 Packages [962 kB]
+2027-01-02T09:55:52.3710484Z Get:8 https://packages.microsoft.com/ubuntu/24.04/prod noble/main amd64 Packages [1040 kB]
+2027-01-02T09:55:52.3790015Z Get:9 https://packages.microsoft.com/ubuntu/24.04/prod noble/main armhf Packages [12.7 kB]
+2027-01-02T09:55:52.3941199Z Get:10 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages [1598 kB]
+2027-01-02T09:55:52.4002908Z Get:11 http://azure.archive.ubuntu.com/ubuntu noble-updates/main Translation-en [336 kB]
+2027-01-02T09:55:52.4020598Z Get:12 http://azure.archive.ubuntu.com/ubuntu noble-updates/universe amd64 Packages [1762 kB]
+2027-01-02T09:55:52.4102337Z Get:13 http://azure.archive.ubuntu.com/ubuntu noble-updates/universe Translation-en [366 kB]
+2027-01-02T09:55:52.4112687Z Get:14 http://azure.archive.ubuntu.com/ubuntu noble-updates/restricted amd64 Packages [2153 kB]
+2027-01-02T09:55:52.4193760Z Get:15 http://azure.archive.ubuntu.com/ubuntu noble-updates/restricted Translation-en [488 kB]
+2027-01-02T09:55:52.4213149Z Get:16 http://azure.archive.ubuntu.com/ubuntu noble-updates/multiverse amd64 Packages [50.9 kB]
+2027-01-02T09:55:52.4220416Z Get:17 http://azure.archive.ubuntu.com/ubuntu noble-updates/multiverse Translation-en [15.2 kB]
+2027-01-02T09:55:52.4509709Z Get:18 http://azure.archive.ubuntu.com/ubuntu noble-backports/main amd64 Packages [64.9 kB]
+2027-01-02T09:55:52.4510880Z Get:19 http://azure.archive.ubuntu.com/ubuntu noble-backports/universe amd64 Packages [34.8 kB]
+2027-01-02T09:55:52.5393907Z Get:20 http://azure.archive.ubuntu.com/ubuntu noble-security/main amd64 Packages [1350 kB]
+2027-01-02T09:55:52.5447607Z Get:21 http://azure.archive.ubuntu.com/ubuntu noble-security/main Translation-en [265 kB]
+2027-01-02T09:55:52.5461218Z Get:22 http://azure.archive.ubuntu.com/ubuntu noble-security/universe amd64 Packages [1300 kB]
+2027-01-02T09:55:52.5510282Z Get:23 http://azure.archive.ubuntu.com/ubuntu noble-security/universe Translation-en [278 kB]
+2027-01-02T09:55:52.5524676Z Get:24 http://azure.archive.ubuntu.com/ubuntu noble-security/restricted amd64 Packages [2043 kB]
+2027-01-02T09:55:52.5600496Z Get:25 http://azure.archive.ubuntu.com/ubuntu noble-security/restricted Translation-en [467 kB]
+2027-01-02T09:55:52.5619332Z Get:26 http://azure.archive.ubuntu.com/ubuntu noble-security/multiverse amd64 Packages [46.0 kB]
+2027-01-02T09:55:52.5626070Z Get:27 http://azure.archive.ubuntu.com/ubuntu noble-security/multiverse Translation-en [13.3 kB]
+2027-01-02T09:55:57.4156705Z Fetched 15.0 MB in 1s (12.3 MB/s)
+2027-01-02T09:55:58.8655329Z Reading package lists...
+2027-01-02T09:55:58.8999272Z Reading package lists...
+2027-01-02T09:55:59.2533887Z Building dependency tree...
+2027-01-02T09:55:59.2540552Z Reading state information...
+2027-01-02T09:55:59.3938066Z pkg-config is already the newest version (1.8.1-2build1).
+2027-01-02T09:55:59.3938881Z The following additional packages will be installed:
+2027-01-02T09:55:59.3939438Z   binutils-common binutils-x86-64-linux-gnu libbinutils libctf-nobfd0 libctf0
+2027-01-02T09:55:59.3944983Z   libgprofng0 libsframe1
+2027-01-02T09:55:59.3949337Z Suggested packages:
+2027-01-02T09:55:59.3949599Z   binutils-doc gprofng-gui
+2027-01-02T09:55:59.4142383Z The following NEW packages will be installed:
+2027-01-02T09:55:59.4148095Z   build-essential
+2027-01-02T09:55:59.4150806Z The following packages will be upgraded:
+2027-01-02T09:55:59.4152010Z   binutils binutils-common binutils-x86-64-linux-gnu libbinutils libctf-nobfd0
+2027-01-02T09:55:59.4156054Z   libctf0 libgprofng0 libsframe1
+2027-01-02T09:55:59.4320383Z 8 upgraded, 1 newly installed, 0 to remove and 251 not upgraded.
+2027-01-02T09:55:59.4320850Z Need to get 4364 kB of archives.
+2027-01-02T09:55:59.4321261Z After this operation, 17.4 kB of additional disk space will be used.
+2027-01-02T09:55:59.4321787Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+2027-01-02T09:55:59.4549047Z Get:2 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 libgprofng0 amd64 2.42-4ubuntu2.12 [849 kB]
+2027-01-02T09:55:59.4877747Z Get:3 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 libctf0 amd64 2.42-4ubuntu2.12 [94.5 kB]
+2027-01-02T09:55:59.4923420Z Get:4 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 libctf-nobfd0 amd64 2.42-4ubuntu2.12 [98.9 kB]
+2027-01-02T09:55:59.4960230Z Get:5 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 binutils-x86-64-linux-gnu amd64 2.42-4ubuntu2.12 [2463 kB]
+2027-01-02T09:55:59.5828738Z Get:6 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 libbinutils amd64 2.42-4ubuntu2.12 [578 kB]
+2027-01-02T09:55:59.6123527Z Get:7 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 binutils amd64 2.42-4ubuntu2.12 [18.1 kB]
+2027-01-02T09:55:59.6135777Z Get:8 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 binutils-common amd64 2.42-4ubuntu2.12 [241 kB]
+2027-01-02T09:55:59.6224872Z Get:9 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 libsframe1 amd64 2.42-4ubuntu2.12 [16.6 kB]
+2027-01-02T09:55:59.6238768Z Get:10 http://azure.archive.ubuntu.com/ubuntu noble/main amd64 build-essential amd64 12.10ubuntu1 [4928 B]
+2027-01-02T09:55:59.8607996Z Fetched 4364 kB in 0s (21.5 MB/s)
+2027-01-02T09:55:59.9475368Z (Reading database ... 
+2027-01-02T09:55:59.9475828Z (Reading database ... 5%
+2027-01-02T09:55:59.9476199Z (Reading database ... 10%
+2027-01-02T09:55:59.9476533Z (Reading database ... 15%
+2027-01-02T09:55:59.9476825Z (Reading database ... 20%
+2027-01-02T09:55:59.9477213Z (Reading database ... 25%
+2027-01-02T09:55:59.9477590Z (Reading database ... 30%
+2027-01-02T09:55:59.9477951Z (Reading database ... 35%
+2027-01-02T09:55:59.9478235Z (Reading database ... 40%
+2027-01-02T09:55:59.9478511Z (Reading database ... 45%
+2027-01-02T09:55:59.9478999Z (Reading database ... 50%
+2027-01-02T09:55:59.9523885Z (Reading database ... 55%
+2027-01-02T09:56:00.0506526Z (Reading database ... 60%
+2027-01-02T09:56:00.1617431Z (Reading database ... 65%
+2027-01-02T09:56:00.3505197Z (Reading database ... 70%
+2027-01-02T09:56:00.7094554Z (Reading database ... 75%
+2027-01-02T09:56:01.0120864Z (Reading database ... 80%
+2027-01-02T09:56:01.1526009Z (Reading database ... 85%
+2027-01-02T09:56:01.3126490Z (Reading database ... 90%
+2027-01-02T09:56:01.4648463Z (Reading database ... 95%
+2027-01-02T09:56:01.4648993Z (Reading database ... 100%
+2027-01-02T09:56:01.4649278Z (Reading database ... 217194 files and directories currently installed.)
+2027-01-02T09:56:01.4693286Z Preparing to unpack .../0-libgprofng0_2.42-4ubuntu2.12_amd64.deb ...
+2027-01-02T09:56:01.4813912Z Unpacking libgprofng0:amd64 (2.42-4ubuntu2.12) over (2.42-4ubuntu2.11) ...
+2027-01-02T09:56:01.5448835Z Preparing to unpack .../1-libctf0_2.42-4ubuntu2.12_amd64.deb ...
+2027-01-02T09:56:01.5682636Z Unpacking libctf0:amd64 (2.42-4ubuntu2.12) over (2.42-4ubuntu2.11) ...
+2027-01-02T09:56:01.6050404Z Preparing to unpack .../2-libctf-nobfd0_2.42-4ubuntu2.12_amd64.deb ...
+2027-01-02T09:56:01.6082053Z Unpacking libctf-nobfd0:amd64 (2.42-4ubuntu2.12) over (2.42-4ubuntu2.11) ...
+2027-01-02T09:56:01.6447009Z Preparing to unpack .../3-binutils-x86-64-linux-gnu_2.42-4ubuntu2.12_amd64.deb ...
+2027-01-02T09:56:01.6492266Z Unpacking binutils-x86-64-linux-gnu (2.42-4ubuntu2.12) over (2.42-4ubuntu2.11) ...
+2027-01-02T09:56:01.7849234Z Preparing to unpack .../4-libbinutils_2.42-4ubuntu2.12_amd64.deb ...
+2027-01-02T09:56:01.7993742Z Unpacking libbinutils:amd64 (2.42-4ubuntu2.12) over (2.42-4ubuntu2.11) ...
+2027-01-02T09:56:01.8488501Z Preparing to unpack .../5-binutils_2.42-4ubuntu2.12_amd64.deb ...
+2027-01-02T09:56:01.8505547Z Unpacking binutils (2.42-4ubuntu2.12) over (2.42-4ubuntu2.11) ...
+2027-01-02T09:56:01.8913046Z Preparing to unpack .../6-binutils-common_2.42-4ubuntu2.12_amd64.deb ...
+2027-01-02T09:56:01.8930867Z Unpacking binutils-common:amd64 (2.42-4ubuntu2.12) over (2.42-4ubuntu2.11) ...
+2027-01-02T09:56:01.9404282Z Preparing to unpack .../7-libsframe1_2.42-4ubuntu2.12_amd64.deb ...
+2027-01-02T09:56:01.9422281Z Unpacking libsframe1:amd64 (2.42-4ubuntu2.12) over (2.42-4ubuntu2.11) ...
+2027-01-02T09:56:01.9641367Z Selecting previously unselected package build-essential.
+2027-01-02T09:56:01.9773562Z Preparing to unpack .../8-build-essential_12.10ubuntu1_amd64.deb ...
+2027-01-02T09:56:01.9780587Z Unpacking build-essential (12.10ubuntu1) ...
+2027-01-02T09:56:02.0254675Z Setting up binutils-common:amd64 (2.42-4ubuntu2.12) ...
+2027-01-02T09:56:02.0327920Z Setting up libctf-nobfd0:amd64 (2.42-4ubuntu2.12) ...
+2027-01-02T09:56:02.0341844Z Setting up libsframe1:amd64 (2.42-4ubuntu2.12) ...
+2027-01-02T09:56:02.0357123Z Setting up build-essential (12.10ubuntu1) ...
+2027-01-02T09:56:02.0370493Z Setting up libbinutils:amd64 (2.42-4ubuntu2.12) ...
+2027-01-02T09:56:02.0386364Z Setting up libctf0:amd64 (2.42-4ubuntu2.12) ...
+2027-01-02T09:56:02.0401185Z Setting up libgprofng0:amd64 (2.42-4ubuntu2.12) ...
+2027-01-02T09:56:02.0421900Z Setting up binutils-x86-64-linux-gnu (2.42-4ubuntu2.12) ...
+2027-01-02T09:56:02.0436998Z Setting up binutils (2.42-4ubuntu2.12) ...
+2027-01-02T09:56:02.0456307Z Processing triggers for libc-bin (2.39-0ubuntu8.12) ...
+2027-01-02T09:56:02.2675103Z Processing triggers for man-db (2.12.0-4build2) ...
+2027-01-02T09:56:02.2694304Z Not building database; man-db/auto-update is not 'true'.
+2027-01-02T09:56:02.8490775Z 
+2027-01-02T09:56:02.8491345Z Running kernel seems to be up-to-date.
+2027-01-02T09:56:02.8491652Z 
+2027-01-02T09:56:02.8491790Z No services need to be restarted.
+2027-01-02T09:56:02.8492004Z 
+2027-01-02T09:56:02.8492115Z No containers need to be restarted.
+2027-01-02T09:56:02.8492335Z 
+2027-01-02T09:56:02.8492481Z No user sessions are running outdated binaries.
+2027-01-02T09:56:02.8492743Z 
+2027-01-02T09:56:02.8492975Z No VM guests are running outdated hypervisor (qemu) binaries on this host.
+2027-01-02T09:56:04.3613636Z ##[group]Run python3 -B -m unittest discover -s hia/tests \
+2027-01-02T09:56:04.3614024Z [36;1mpython3 -B -m unittest discover -s hia/tests \[0m
+2027-01-02T09:56:04.3614304Z [36;1m  -p test_ndu_bridge_selfhost_custody.py[0m
+2027-01-02T09:56:04.3651499Z shell: /usr/bin/bash -e {0}
+2027-01-02T09:56:04.3651793Z env:
+2027-01-02T09:56:04.3652004Z   PYTHONDONTWRITEBYTECODE: 1
+2027-01-02T09:56:04.3652284Z   CARGO_HOME: /home/runner/.cargo
+2027-01-02T09:56:04.3652506Z   CARGO_INCREMENTAL: 0
+2027-01-02T09:56:04.3652680Z   CARGO_TERM_COLOR: always
+2027-01-02T09:56:04.3652866Z ##[endgroup]
+2027-01-02T09:56:04.6134515Z ..................
+2027-01-02T09:56:04.6134889Z ----------------------------------------------------------------------
+2027-01-02T09:56:04.6135265Z Ran 18 tests in 0.157s
+2027-01-02T09:56:04.6135416Z 
+2027-01-02T09:56:04.6135499Z OK
+2027-01-02T09:56:04.6376180Z ##[group]Run set -euo pipefail
+2027-01-02T09:56:04.6376448Z [36;1mset -euo pipefail[0m
+2027-01-02T09:56:04.6376718Z [36;1m# The locked allocator profile admits this default route only.[0m
+2027-01-02T09:56:04.6377106Z [36;1m# No selected source CLI, archive, ELF or layout selector is requested.[0m
+2027-01-02T09:56:04.6377415Z [36;1mpython3 -B hia/build.py \[0m
+2027-01-02T09:56:04.6377685Z [36;1m  --hepta-root "$GITHUB_WORKSPACE/compiler" \[0m
+2027-01-02T09:56:04.6377967Z [36;1m  --output "$RUNNER_TEMP/hia-ndu-native" \[0m
+2027-01-02T09:56:04.6378250Z [36;1m  2>&1 | tee "$RUNNER_TEMP/hia-ndu-native-build.log"[0m
+2027-01-02T09:56:04.6378543Z [36;1mpython3 -B hia/ndu_bridge_selfhost_custody.py \[0m
+2027-01-02T09:56:04.6379122Z [36;1m  --hepta-root "$GITHUB_WORKSPACE/compiler" \[0m
+2027-01-02T09:56:04.6379391Z [36;1m  --artifacts "$RUNNER_TEMP/hia-ndu-native" \[0m
+2027-01-02T09:56:04.6379654Z [36;1m  --output "$RUNNER_TEMP/hia-ndu-custody" \[0m
+2027-01-02T09:56:04.6379968Z [36;1m  2>&1 | tee "$RUNNER_TEMP/hia-ndu-native-custody.log"[0m
+2027-01-02T09:56:04.6380322Z [36;1mecho "CODEX_HIA_NATIVE_LIB_DIR=$RUNNER_TEMP/hia-ndu-native" >> "$GITHUB_ENV"[0m
+2027-01-02T09:56:04.6417278Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2027-01-02T09:56:04.6417545Z env:
+2027-01-02T09:56:04.6417715Z   PYTHONDONTWRITEBYTECODE: 1
+2027-01-02T09:56:04.6417941Z   CARGO_HOME: /home/runner/.cargo
+2027-01-02T09:56:04.6418144Z   CARGO_INCREMENTAL: 0
+2027-01-02T09:56:04.6418320Z   CARGO_TERM_COLOR: always
+2027-01-02T09:56:04.6418499Z ##[endgroup]
+2027-01-02T09:56:41.2660842Z {"status": "built", "build_mode": "native-selfhost", "report": "/home/runner/work/_temp/hia-ndu-native/build.json", "modules": ["seek_sequence", "utf8_boundaries", "utf8_prefix", "metric_tag", "markdown_location", "ascii_json_fragment", "truncate", "token_budget", "source_file", "file_update", "parser", "patch_effects", "unified_diff", "patch_summary", "patch_application", "patch_standalone", "uuid_find", "template_parse", "template_render", "template_index", "uuid_matches", "template_parser", "prefix_match", "prefix_admission", "policy_summary", "network_domains", "allowed_prefixes", "command_dispatch", "network_host", "output_lines", "output_item_budget", "format_env_display", "citation_stream_parser", "proposed_plan_parser", "fuzzy_match", "utf8_stream", "inline_hidden_tag", "assistant_text", "stream_text_helpers", "output_text_helpers", "responses_dispatch", "responses_stream_state", "responses_websocket_state", "request_retry", "wire_negotiation", "wire_frame", "types_fixed", "types_identity", "wire_digest", "operations_lease_snapshot", "objective_feasibility", "cognitive_revision", "operations_claim_transition", "cognitive_retrieval_rank", "context_selection", "cognitive_context_delivery", "context_v1_selection", "ndu_pareto", "numeric_rescale", "supervisor_restart", "ndu_fixed", "app_thread_status", "operations_terminal_transition", "neuron_sparse", "exec_noise_framing", "automation_interval_math", "learning_ledger_event", "learning_ledger_envelope", "learning_ledger_append", "memory_outcome_transition", "ndu_scalarization", "memory_cell_q12", "memory_cell_q12_dot", "memory_cell_q12_clip", "memory_cell_q12_logits", "memory_claim_transition", "agent_run_deadline", "prompt_lifecycle_revision", "agent_run_transition", "learning_ledger_retrieval", "neuron_plasticity", "artifact_registry_decision", "neuron_temporal_credit", "neuron_interval_plan", "neuron_calibration", "cognitive_context_lease", "neuron_runtime_config", "neuron_output_plan", "neuron_calibration_profile", "neuron_tick_input", "inference_admission", "inference_journal_budget", "native_reserve_admission", "native_dispatch_admission", "native_event_admission", "native_observation_admission", "knowledge_query_rules", "ndu_recursive", "memory_recall_decision", "objective_timestamp", "cognitive_revalidation", "cognitive_learned_order", "tabular_statistics", "tabular_cell_bounds", "ndu_preference", "ndu_aggregation", "artifact_lifecycle", "ledger_validation", "memory_candidate_admission", "memory_engram_resource_budget", "memory_engram_sparse_select", "tabular_grid_lookup", "intuition_calibrated", "intuition_admission", "prompt_portfolio_step", "context_text_framing", "memory_engram_confidence", "binary64_affine", "prompt_request_admission", "prompt_portfolio_selection", "intuition_selection", "intuition_assignment", "intuition_distribution", "intuition_request_admission", "agent_run_context", "memory_engram_active_confidence", "memory_engram_path_compare", "sqlite_reconcile_transaction", "memory_compact_replay", "production_lease_head", "production_queued_receipt_binding", "production_final_use_dispatch_binding", "operations_owner_handoff", "production_reconciliation_batch", "production_authority_validation", "production_cognitive_receipt_validation", "ndu_candidate_admission", "agent_run_start_cancel", "compact_capacity", "compact_retention", "supervisor_lifecycle", "memory_engram_expansion", "prompt_local_shadow", "prompt_local_shadow_encoding", "federation_terminal_plan", "objective_compile_plan", "intuition_encoding", "control_prepare_plan", "control_ndu_binding", "intuition_profile_encoding", "control_finalize", "control_collect_snapshot", "control_grant_requests", "compact_loss_accounting", "fleet_lease", "control_state_apply", "control_owner_set_digest", "control_grant_request_digest", "control_prepared_plan_digest", "control_ndu_evaluation_digest", "control_snapshot_digest", "control_plan_receipt_digest", "control_candidate_digest", "control_planner_journal", "control_journal_anchor", "control_cart", "neuron_temporal_trace", "model_cache_freshness", "example_validation", "timestamp_deadline", "model_metadata_lookup", "timestamp_validation", "neuron_f32_q24", "neuron_f32le_q24", "timestamp_arithmetic", "timestamp_epoch", "timestamp_format", "timestamp_calendar", "event_buffer_batch", "agentd_intuition_parity", "arg0_dispatch", "joint_action_table_owner", "neuron_multimodal_affine", "world_model_probabilities", "native_turn_capture_state", "external_system_manifest_encoding", "ndu_coefficient_profile", "knowledge_support_normalize", "memory_projection_digest", "memory_projection_canonicalize", "neuron_phase_belief", "gaussian_pairwise_frame", "gaussian_pairwise_forecast"]}
+2027-01-02T09:56:42.0483676Z {"status": "captured", "report": "/home/runner/work/_temp/hia-ndu-custody/custody.json", "whole_native_delivery_qualified": false}
+2027-01-02T09:56:42.0589004Z ##[group]Run echo "CARGO_TARGET_DIR=$RUNNER_TEMP/hia-ndu-target" >> "$GITHUB_ENV"
+2027-01-02T09:56:42.0589492Z [36;1mecho "CARGO_TARGET_DIR=$RUNNER_TEMP/hia-ndu-target" >> "$GITHUB_ENV"[0m
+2027-01-02T09:56:42.0589803Z [36;1mpython3 - <<'PY'[0m
+2027-01-02T09:56:42.0590009Z [36;1mfrom hashlib import sha256[0m
+2027-01-02T09:56:42.0590223Z [36;1mimport json[0m
+2027-01-02T09:56:42.0590393Z [36;1mimport os[0m
+2027-01-02T09:56:42.0590567Z [36;1mfrom pathlib import Path[0m
+2027-01-02T09:56:42.0590773Z [36;1mimport subprocess[0m
+2027-01-02T09:56:42.0590961Z [36;1mroot = Path.cwd()[0m
+2027-01-02T09:56:42.0591257Z [36;1mnative = [root / "codex-rs/Cargo.toml", root / "codex-rs/rust-toolchain.toml"][0m
+2027-01-02T09:56:42.0591676Z [36;1mfor name in ("hepta-ndu", "hepta-types", "hepta-contracts", "utils/hia-native"):[0m
+2027-01-02T09:56:42.0592022Z [36;1m    crate = root / "codex-rs" / name[0m
+2027-01-02T09:56:42.0592270Z [36;1m    native.append(crate / "Cargo.toml")[0m
+2027-01-02T09:56:42.0592584Z [36;1m    native.extend((crate / "src").rglob("*.rs"))[0m
+2027-01-02T09:56:42.0592840Z [36;1m    if (crate / "build.rs").is_file():[0m
+2027-01-02T09:56:42.0593083Z [36;1m        native.append(crate / "build.rs")[0m
+2027-01-02T09:56:42.0593370Z [36;1mnative.extend(path for path in (root / "hia").iterdir()[0m
+2027-01-02T09:56:42.0593728Z [36;1m              if path.is_file() and path.suffix in {".hepta", ".json", ".py", ".rs"})[0m
+2027-01-02T09:56:42.0594099Z [36;1mnative.extend(root / name for name in subprocess.check_output([0m
+2027-01-02T09:56:42.0594459Z [36;1m    ["git", "ls-files", "--", "codex-rs/third_party/getrandom-0.2.17"],[0m
+2027-01-02T09:56:42.0594745Z [36;1m    text=True).splitlines())[0m
+2027-01-02T09:56:42.0594974Z [36;1mbridge = root / "tools/hia-ndu-bridge"[0m
+2027-01-02T09:56:42.0595319Z [36;1mwrapper = [bridge / "Cargo.toml", bridge / "Cargo.lock", *(bridge / "src").rglob("*.rs")][0m
+2027-01-02T09:56:42.0595646Z [36;1minventories = {}[0m
+2027-01-02T09:56:42.0595898Z [36;1mfor name, paths in (("source", native), ("bridge", wrapper)):[0m
+2027-01-02T09:56:42.0596272Z [36;1m    inventory = {str(path.relative_to(root)): sha256(path.read_bytes()).hexdigest()[0m
+2027-01-02T09:56:42.0596609Z [36;1m                 for path in sorted(set(paths))}[0m
+2027-01-02T09:56:42.0596861Z [36;1m    inventories[name] = inventory[0m
+2027-01-02T09:56:42.0597074Z [36;1menvironment = {[0m
+2027-01-02T09:56:42.0597414Z [36;1m    "HEPTA_NDU_SOURCE_COMMIT": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),[0m
+2027-01-02T09:56:42.0597903Z [36;1m    "HEPTA_NDU_RUSTC": subprocess.check_output(["rustc", "--version"], text=True).strip(),[0m
+2027-01-02T09:56:42.0598235Z [36;1m}[0m
+2027-01-02T09:56:42.0598433Z [36;1mfor name, inventory in inventories.items():[0m
+2027-01-02T09:56:42.0599078Z [36;1m    value = sha256(json.dumps(inventory, sort_keys=True, separators=(",", ":")).encode()).hexdigest()[0m
+2027-01-02T09:56:42.0599517Z [36;1m    environment["HEPTA_NDU_" + name.upper() + "_DIGEST"] = value[0m
+2027-01-02T09:56:42.0599837Z [36;1mwith open(os.environ["GITHUB_ENV"], "a") as output:[0m
+2027-01-02T09:56:42.0600112Z [36;1m    for key, value in environment.items():[0m
+2027-01-02T09:56:42.0600364Z [36;1m        output.write(key + "=" + value + "\n")[0m
+2027-01-02T09:56:42.0600614Z [36;1mfor inventory in inventories.values():[0m
+2027-01-02T09:56:42.0600867Z [36;1m    for name, expected in inventory.items():[0m
+2027-01-02T09:56:42.0601194Z [36;1m        raw = subprocess.check_output(["git", "cat-file", "blob", "HEAD:" + name])[0m
+2027-01-02T09:56:42.0601521Z [36;1m        if sha256(raw).hexdigest() != expected:[0m
+2027-01-02T09:56:42.0601872Z [36;1m            raise ValueError("compiler source differs from its pinned Git blob: " + name)[0m
+2027-01-02T09:56:42.0602254Z [36;1martifacts = Path(os.environ["CODEX_HIA_NATIVE_LIB_DIR"])[0m
+2027-01-02T09:56:42.0602526Z [36;1martifact_inventory = {[0m
+2027-01-02T09:56:42.0603085Z [36;1m    str(path.relative_to(artifacts)): sha256(path.read_bytes()).hexdigest()[0m
+2027-01-02T09:56:42.0603451Z [36;1m    for path in sorted(artifacts.rglob("*")) if path.is_file()}[0m
+2027-01-02T09:56:42.0603803Z [36;1mevidence = {"environment": environment, "inventories": inventories,[0m
+2027-01-02T09:56:42.0604131Z [36;1m            "native_artifacts": artifact_inventory,[0m
+2027-01-02T09:56:42.0604451Z [36;1m            "host_transport": "rust", "whole_ndu_owner_rewritten": False}[0m
+2027-01-02T09:56:42.0604894Z [36;1mPath(os.environ["RUNNER_TEMP"], "hia-ndu-source.json").write_text(json.dumps(evidence, indent=2) + "\n")[0m
+2027-01-02T09:56:42.0605260Z [36;1mPY[0m
+2027-01-02T09:56:42.0641736Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2027-01-02T09:56:42.0641995Z env:
+2027-01-02T09:56:42.0642160Z   PYTHONDONTWRITEBYTECODE: 1
+2027-01-02T09:56:42.0642365Z   CARGO_HOME: /home/runner/.cargo
+2027-01-02T09:56:42.0642569Z   CARGO_INCREMENTAL: 0
+2027-01-02T09:56:42.0642763Z   CARGO_TERM_COLOR: always
+2027-01-02T09:56:42.0643005Z   CODEX_HIA_NATIVE_LIB_DIR: /home/runner/work/_temp/hia-ndu-native
+2027-01-02T09:56:42.0643273Z ##[endgroup]
+2027-01-02T09:56:43.8200015Z ##[group]Run cargo metadata --manifest-path tools/hia-ndu-bridge/Cargo.toml --locked \
+2027-01-02T09:56:43.8200516Z [36;1mcargo metadata --manifest-path tools/hia-ndu-bridge/Cargo.toml --locked \[0m
+2027-01-02T09:56:43.8200909Z [36;1m  --format-version 1 > "$RUNNER_TEMP/hia-ndu-cargo-metadata.json"[0m
+2027-01-02T09:56:43.8201246Z [36;1mpython3 -B - <<'PY'[0m
+2027-01-02T09:56:43.8201474Z [36;1mimport json, os[0m
+2027-01-02T09:56:43.8201681Z [36;1mfrom pathlib import Path[0m
+2027-01-02T09:56:43.8202043Z [36;1mmetadata = json.loads(Path(os.environ["RUNNER_TEMP"], "hia-ndu-cargo-metadata.json").read_bytes())[0m
+2027-01-02T09:56:43.8202516Z [36;1mpackages = {row["id"]: row["name"] for row in metadata["packages"]}[0m
+2027-01-02T09:56:43.8202988Z [36;1mfeatures = {packages[row["id"]]: set(row["features"]) for row in metadata["resolve"]["nodes"]}[0m
+2027-01-02T09:56:43.8203414Z [36;1mfor package in ("codex-hepta-ndu", "codex-hepta-types",[0m
+2027-01-02T09:56:43.8203801Z [36;1m                "codex-hepta-bellman-operator", "codex-hepta-neuron"):[0m
+2027-01-02T09:56:43.8204122Z [36;1m    if "hia-native" not in features[package]:[0m
+2027-01-02T09:56:43.8204446Z [36;1m        raise ValueError("bridge omitted native owner feature: " + package)[0m
+2027-01-02T09:56:43.8204839Z [36;1m# Owner hia-native features explicitly require the coefficient profile,[0m
+2027-01-02T09:56:43.8205295Z [36;1m# multimodal affine, phase belief, joint-action table and world-model probability modules.[0m
+2027-01-02T09:56:43.8205643Z [36;1mexpected = {[0m
+2027-01-02T09:56:43.8205922Z [36;1m    "binary64-affine", "default", "hia-native", "joint-action-table-owner",[0m
+2027-01-02T09:56:43.8206299Z [36;1m    "memory-cell-q12", "ndu-aggregation", "ndu-candidate-admission",[0m
+2027-01-02T09:56:43.8206675Z [36;1m    "ndu-coefficient-profile", "ndu-pareto", "ndu-preference",[0m
+2027-01-02T09:56:43.8207027Z [36;1m    "ndu-recursive", "ndu-scalarization", "neuron-calibration",[0m
+2027-01-02T09:56:43.8207390Z [36;1m    "neuron-calibration-profile", "neuron-f32-q24", "neuron-f32le-q24",[0m
+2027-01-02T09:56:43.8207783Z [36;1m    "neuron-interval-plan", "neuron-multimodal-affine", "neuron-output-plan",[0m
+2027-01-02T09:56:43.8208201Z [36;1m    "neuron-phase-belief", "neuron-plasticity", "neuron-runtime-config",[0m
+2027-01-02T09:56:43.8208514Z [36;1m    "neuron-sparse",[0m
+2027-01-02T09:56:43.8209013Z [36;1m    "neuron-temporal-credit", "neuron-temporal-trace", "neuron-tick-input",[0m
+2027-01-02T09:56:43.8209404Z [36;1m    "numeric-rescale", "tabular-cell-bounds", "tabular-grid-lookup",[0m
+2027-01-02T09:56:43.8209752Z [36;1m    "tabular-statistics", "types-fixed", "types-identity",[0m
+2027-01-02T09:56:43.8210035Z [36;1m    "world-model-probabilities",[0m
+2027-01-02T09:56:43.8210262Z [36;1m}[0m
+2027-01-02T09:56:43.8210627Z [36;1mactual = features["codex-utils-hia-native"][0m
+2027-01-02T09:56:43.8210894Z [36;1mif actual != expected:[0m
+2027-01-02T09:56:43.8211129Z [36;1m    raise ValueError([0m
+2027-01-02T09:56:43.8211404Z [36;1m        "bridge native module closure changed and requires review: "[0m
+2027-01-02T09:56:43.8211730Z [36;1m        + json.dumps({"missing": sorted(expected - actual),[0m
+2027-01-02T09:56:43.8212060Z [36;1m                      "unexpected": sorted(actual - expected)}, sort_keys=True)[0m
+2027-01-02T09:56:43.8212338Z [36;1m    )[0m
+2027-01-02T09:56:43.8212492Z [36;1mPY[0m
+2027-01-02T09:56:43.8249111Z shell: /usr/bin/bash -e {0}
+2027-01-02T09:56:43.8249310Z env:
+2027-01-02T09:56:43.8249478Z   PYTHONDONTWRITEBYTECODE: 1
+2027-01-02T09:56:43.8249687Z   CARGO_HOME: /home/runner/.cargo
+2027-01-02T09:56:43.8249899Z   CARGO_INCREMENTAL: 0
+2027-01-02T09:56:43.8250082Z   CARGO_TERM_COLOR: always
+2027-01-02T09:56:43.8250341Z   CODEX_HIA_NATIVE_LIB_DIR: /home/runner/work/_temp/hia-ndu-native
+2027-01-02T09:56:43.8250672Z   CARGO_TARGET_DIR: /home/runner/work/_temp/hia-ndu-target
+2027-01-02T09:56:43.8251146Z   HEPTA_NDU_SOURCE_COMMIT: 29289bb07b4e9609dda88c419b6aabdbf523c941
+2027-01-02T09:56:43.8251453Z   HEPTA_NDU_RUSTC: rustc 1.96.0 (ac68faa20 2026-05-25)
+2027-01-02T09:56:43.8251816Z   HEPTA_NDU_SOURCE_DIGEST: bbc73edb39243c98c15c3a5c9ea277386a70cf52fd916a9b31a90d4de3141a94
+2027-01-02T09:56:43.8252273Z   HEPTA_NDU_BRIDGE_DIGEST: 53a3b583cf595075bdc0f123352bae3228a06d0f3bac6b669483c4f125908e2b
+2027-01-02T09:56:43.8252598Z ##[endgroup]
+2027-01-02T09:56:43.8701986Z [1m[92m    Updating[0m crates.io index
+2027-01-02T09:56:44.0483000Z [1m[92m Downloading[0m crates ...
+2027-01-02T09:56:44.1209854Z [1m[92m  Downloaded[0m crypto-common v0.2.2
+2027-01-02T09:56:44.1240753Z [1m[92m  Downloaded[0m cc v1.2.55
+2027-01-02T09:56:44.1269427Z [1m[92m  Downloaded[0m dirs v6.0.0
+2027-01-02T09:56:44.1284292Z [1m[92m  Downloaded[0m dyn-clone v1.0.20
+2027-01-02T09:56:44.1301894Z [1m[92m  Downloaded[0m curve25519-dalek-derive v0.1.1
+2027-01-02T09:56:44.1312819Z [1m[92m  Downloaded[0m dirs-sys v0.5.0
+2027-01-02T09:56:44.1325123Z [1m[92m  Downloaded[0m errno v0.3.14
+2027-01-02T09:56:44.1341628Z [1m[92m  Downloaded[0m digest v0.10.7
+2027-01-02T09:56:44.1366377Z [1m[92m  Downloaded[0m thiserror-impl v2.0.21
+2027-01-02T09:56:44.1387676Z [1m[92m  Downloaded[0m semver v1.0.27
+2027-01-02T09:56:44.1417087Z [1m[92m  Downloaded[0m windows-targets v0.48.5
+2027-01-02T09:56:44.1429970Z [1m[92m  Downloaded[0m schemars_derive v0.8.22
+2027-01-02T09:56:44.1450661Z [1m[92m  Downloaded[0m zmij v1.0.19
+2027-01-02T09:56:44.1477573Z [1m[92m  Downloaded[0m wasi v0.11.1+wasi-snapshot-preview1
+2027-01-02T09:56:44.1494199Z [1m[92m  Downloaded[0m thiserror v2.0.21
+2027-01-02T09:56:44.1562950Z [1m[92m  Downloaded[0m zeroize v1.9.2
+2027-01-02T09:56:44.1588283Z [1m[92m  Downloaded[0m wit-bindgen v0.51.0
+2027-01-02T09:56:44.1626299Z [1m[92m  Downloaded[0m serde v1.0.229
+2027-01-02T09:56:44.1661405Z [1m[92m  Downloaded[0m typenum v1.20.0
+2027-01-02T09:56:44.1705692Z [1m[92m  Downloaded[0m der v0.8.2
+2027-01-02T09:56:44.1762052Z [1m[92m  Downloaded[0m wasip2 v1.0.2+wasi-0.2.9
+2027-01-02T09:56:44.1798972Z [1m[92m  Downloaded[0m serde_json v1.0.157
+2027-01-02T09:56:44.1866939Z [1m[92m  Downloaded[0m memchr v2.8.1
+2027-01-02T09:56:44.1917171Z [1m[92m  Downloaded[0m ed25519-dalek v3.0.0
+2027-01-02T09:56:44.1948759Z [1m[92m  Downloaded[0m ts-rs v11.1.0
+2027-01-02T09:56:44.2001886Z [1m[92m  Downloaded[0m sha2 v0.11.3
+2027-01-02T09:56:44.2048889Z [1m[92m  Downloaded[0m serde_derive v1.0.229
+2027-01-02T09:56:44.2085635Z [1m[92m  Downloaded[0m schemars v0.8.22
+2027-01-02T09:56:44.2194424Z [1m[92m  Downloaded[0m r-efi v5.3.0
+2027-01-02T09:56:44.2240198Z [1m[92m  Downloaded[0m syn v3.0.3
+2027-01-02T09:56:44.2331390Z [1m[92m  Downloaded[0m curve25519-dalek v5.1.0
+2027-01-02T09:56:44.2418055Z [1m[92m  Downloaded[0m syn v2.0.117
+2027-01-02T09:56:44.2511169Z [1m[92m  Downloaded[0m proc-macro2 v1.0.106
+2027-01-02T09:56:44.2538073Z [1m[92m  Downloaded[0m pkcs8 v0.11.0
+2027-01-02T09:56:44.2567706Z [1m[92m  Downloaded[0m windows_x86_64_gnullvm v0.52.6
+2027-01-02T09:56:44.2644771Z [1m[92m  Downloaded[0m windows_aarch64_gnullvm v0.48.5
+2027-01-02T09:56:44.2715102Z [1m[92m  Downloaded[0m windows_x86_64_gnullvm v0.48.5
+2027-01-02T09:56:44.2783185Z [1m[92m  Downloaded[0m windows_i686_gnullvm v0.52.6
+2027-01-02T09:56:44.2860536Z [1m[92m  Downloaded[0m windows_aarch64_gnullvm v0.52.6
+2027-01-02T09:56:44.2934513Z [1m[92m  Downloaded[0m rustix v1.1.6
+2027-01-02T09:56:44.3158242Z [1m[92m  Downloaded[0m once_cell v1.21.4
+2027-01-02T09:56:44.3193622Z [1m[92m  Downloaded[0m getrandom v0.3.4
+2027-01-02T09:56:44.3223931Z [1m[92m  Downloaded[0m fiat-crypto v0.3.0
+2027-01-02T09:56:44.3321493Z [1m[92m  Downloaded[0m unicode-ident v1.0.22
+2027-01-02T09:56:44.3345602Z [1m[92m  Downloaded[0m serde_core v1.0.229
+2027-01-02T09:56:44.3372254Z [1m[92m  Downloaded[0m termcolor v1.4.1
+2027-01-02T09:56:44.3385784Z [1m[92m  Downloaded[0m tempfile v3.27.0
+2027-01-02T09:56:44.3408557Z [1m[92m  Downloaded[0m spki v0.8.1
+2027-01-02T09:56:44.3430716Z [1m[92m  Downloaded[0m const-oid v0.10.2
+2027-01-02T09:56:44.3452969Z [1m[92m  Downloaded[0m redox_users v0.5.2
+2027-01-02T09:56:44.3467752Z [1m[92m  Downloaded[0m hybrid-array v0.4.15
+2027-01-02T09:56:44.3490595Z [1m[92m  Downloaded[0m hmac v0.12.1
+2027-01-02T09:56:44.3509203Z [1m[92m  Downloaded[0m generic-array v0.14.7
+2027-01-02T09:56:44.3524633Z [1m[92m  Downloaded[0m windows-targets v0.52.6
+2027-01-02T09:56:44.3534108Z [1m[92m  Downloaded[0m windows_aarch64_msvc v0.48.5
+2027-01-02T09:56:44.3636861Z [1m[92m  Downloaded[0m windows_x86_64_gnu v0.48.5
+2027-01-02T09:56:44.3790845Z [1m[92m  Downloaded[0m windows_x86_64_msvc v0.52.6
+2027-01-02T09:56:44.3892932Z [1m[92m  Downloaded[0m windows_x86_64_msvc v0.48.5
+2027-01-02T09:56:44.3991854Z [1m[92m  Downloaded[0m windows_i686_msvc v0.48.5
+2027-01-02T09:56:44.4093215Z [1m[92m  Downloaded[0m windows_i686_gnu v0.48.5
+2027-01-02T09:56:44.4253752Z [1m[92m  Downloaded[0m windows_x86_64_gnu v0.52.6
+2027-01-02T09:56:44.4410384Z [1m[92m  Downloaded[0m windows_i686_msvc v0.52.6
+2027-01-02T09:56:44.4517966Z [1m[92m  Downloaded[0m windows_i686_gnu v0.52.6
+2027-01-02T09:56:44.4683801Z [1m[92m  Downloaded[0m windows_aarch64_msvc v0.52.6
+2027-01-02T09:56:44.4787727Z [1m[92m  Downloaded[0m libc v0.2.192
+2027-01-02T09:56:44.5180810Z [1m[92m  Downloaded[0m ts-rs-macros v11.1.0
+2027-01-02T09:56:44.5194951Z [1m[92m  Downloaded[0m subtle v2.6.1
+2027-01-02T09:56:44.5205806Z [1m[92m  Downloaded[0m sha2-asm v0.6.4
+2027-01-02T09:56:44.5216948Z [1m[92m  Downloaded[0m serde_derive_internals v0.29.1
+2027-01-02T09:56:44.5231320Z [1m[92m  Downloaded[0m quote v1.0.45
+2027-01-02T09:56:44.5253372Z [1m[92m  Downloaded[0m winapi-util v0.1.11
+2027-01-02T09:56:44.5269439Z [1m[92m  Downloaded[0m version_check v0.9.5
+2027-01-02T09:56:44.5281727Z [1m[92m  Downloaded[0m signature v3.0.0
+2027-01-02T09:56:44.5293282Z [1m[92m  Downloaded[0m option-ext v0.2.0
+2027-01-02T09:56:44.5300844Z [1m[92m  Downloaded[0m itoa v1.0.17
+2027-01-02T09:56:44.5313287Z [1m[92m  Downloaded[0m digest v0.11.3
+2027-01-02T09:56:44.5333979Z [1m[92m  Downloaded[0m bitflags v2.13.2
+2027-01-02T09:56:44.5372031Z [1m[92m  Downloaded[0m rustc_version v0.4.1
+2027-01-02T09:56:44.5383304Z [1m[92m  Downloaded[0m shlex v1.3.0
+2027-01-02T09:56:44.5393710Z [1m[92m  Downloaded[0m sha2 v0.10.9
+2027-01-02T09:56:44.5414871Z [1m[92m  Downloaded[0m libredox v0.1.12
+2027-01-02T09:56:44.5421965Z [1m[92m  Downloaded[0m find-msvc-tools v0.1.9
+2027-01-02T09:56:44.5435412Z [1m[92m  Downloaded[0m fastrand v2.5.0
+2027-01-02T09:56:44.5446921Z [1m[92m  Downloaded[0m ed25519 v3.0.0
+2027-01-02T09:56:44.5461336Z [1m[92m  Downloaded[0m base64ct v1.8.3
+2027-01-02T09:56:44.5483864Z [1m[92m  Downloaded[0m dunce v1.0.5
+2027-01-02T09:56:44.5491675Z [1m[92m  Downloaded[0m cpufeatures v0.2.17
+2027-01-02T09:56:44.5503350Z [1m[92m  Downloaded[0m cfg-if v1.0.4
+2027-01-02T09:56:44.5515513Z [1m[92m  Downloaded[0m cpufeatures v0.3.0
+2027-01-02T09:56:44.5527548Z [1m[92m  Downloaded[0m crypto-common v0.1.7
+2027-01-02T09:56:44.5535277Z [1m[92m  Downloaded[0m block-buffer v0.12.0
+2027-01-02T09:56:44.5545583Z [1m[92m  Downloaded[0m block-buffer v0.10.4
+2027-01-02T09:56:44.5625231Z [1m[92m  Downloaded[0m windows-sys v0.59.0
+2027-01-02T09:56:44.6126403Z [1m[92m  Downloaded[0m windows-sys v0.52.0
+2027-01-02T09:56:44.6652769Z [1m[92m  Downloaded[0m windows-sys v0.48.0
+2027-01-02T09:56:44.7289054Z [1m[92m  Downloaded[0m linux-raw-sys v0.12.1
+2027-01-02T09:56:44.8681008Z ##[group]Run set -euo pipefail
+2027-01-02T09:56:44.8681260Z [36;1mset -euo pipefail[0m
+2027-01-02T09:56:44.8681597Z [36;1mjust test --manifest-path "$GITHUB_WORKSPACE/source/tools/hia-ndu-bridge/Cargo.toml" \[0m
+2027-01-02T09:56:44.8682052Z [36;1m  -p hepta-hia-ndu-bridge --profile default --release --locked \[0m
+2027-01-02T09:56:44.8682426Z [36;1m  2>&1 | tee "$RUNNER_TEMP/hia-ndu-tests.log"[0m
+2027-01-02T09:56:44.8718973Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2027-01-02T09:56:44.8719249Z env:
+2027-01-02T09:56:44.8719423Z   PYTHONDONTWRITEBYTECODE: 1
+2027-01-02T09:56:44.8719636Z   CARGO_HOME: /home/runner/.cargo
+2027-01-02T09:56:44.8719841Z   CARGO_INCREMENTAL: 0
+2027-01-02T09:56:44.8720022Z   CARGO_TERM_COLOR: always
+2027-01-02T09:56:44.8720280Z   CODEX_HIA_NATIVE_LIB_DIR: /home/runner/work/_temp/hia-ndu-native
+2027-01-02T09:56:44.8720595Z   CARGO_TARGET_DIR: /home/runner/work/_temp/hia-ndu-target
+2027-01-02T09:56:44.8720950Z   HEPTA_NDU_SOURCE_COMMIT: 29289bb07b4e9609dda88c419b6aabdbf523c941
+2027-01-02T09:56:44.8721250Z   HEPTA_NDU_RUSTC: rustc 1.96.0 (ac68faa20 2026-05-25)
+2027-01-02T09:56:44.8721616Z   HEPTA_NDU_SOURCE_DIGEST: bbc73edb39243c98c15c3a5c9ea277386a70cf52fd916a9b31a90d4de3141a94
+2027-01-02T09:56:44.8722081Z   HEPTA_NDU_BRIDGE_DIGEST: 53a3b583cf595075bdc0f123352bae3228a06d0f3bac6b669483c4f125908e2b
+2027-01-02T09:56:44.8722426Z ##[endgroup]
+2027-01-02T09:56:44.8810971Z RUST_MIN_STACK=8388608 NEXTEST_PROFILE=local python3 ../scripts/run-nextest.py "$@"
+2027-01-02T09:56:44.9855978Z info: syncing channel updates for 1.96.0-x86_64-unknown-linux-gnu
+2027-01-02T09:56:45.1047324Z info: latest update on 2026-05-28 for version 1.96.0 (ac68faa20 2026-05-25)
+2027-01-02T09:56:45.1158751Z info: downloading 3 components
+2027-01-02T09:56:46.7287536Z [1m[92m   Compiling[0m typenum v1.20.0
+2027-01-02T09:56:46.7288090Z [1m[92m   Compiling[0m version_check v0.9.5
+2027-01-02T09:56:46.7289240Z [1m[92m   Compiling[0m proc-macro2 v1.0.106
+2027-01-02T09:56:46.7289595Z [1m[92m   Compiling[0m unicode-ident v1.0.22
+2027-01-02T09:56:46.7840049Z [1m[92m   Compiling[0m quote v1.0.45
+2027-01-02T09:56:46.9014233Z [1m[92m   Compiling[0m generic-array v0.14.7
+2027-01-02T09:56:46.9170180Z [1m[92m   Compiling[0m shlex v1.3.0
+2027-01-02T09:56:46.9801542Z [1m[92m   Compiling[0m subtle v2.6.1
+2027-01-02T09:56:47.0150446Z [1m[92m   Compiling[0m find-msvc-tools v0.1.9
+2027-01-02T09:56:47.0562289Z [1m[92m   Compiling[0m zeroize v1.9.2
+2027-01-02T09:56:47.1482484Z [1m[92m   Compiling[0m cc v1.2.55
+2027-01-02T09:56:47.1525909Z [1m[92m   Compiling[0m cfg-if v1.0.4
+2027-01-02T09:56:47.1723058Z [1m[92m   Compiling[0m const-oid v0.10.2
+2027-01-02T09:56:47.4397880Z [1m[92m   Compiling[0m semver v1.0.27
+2027-01-02T09:56:47.4770559Z [1m[92m   Compiling[0m der v0.8.2
+2027-01-02T09:56:47.6436623Z [1m[92m   Compiling[0m hybrid-array v0.4.15
+2027-01-02T09:56:48.0460730Z [1m[92m   Compiling[0m crypto-common v0.1.7
+2027-01-02T09:56:48.0880392Z [1m[92m   Compiling[0m block-buffer v0.10.4
+2027-01-02T09:56:48.1280203Z [1m[92m   Compiling[0m block-buffer v0.12.0
+2027-01-02T09:56:48.1510626Z [1m[92m   Compiling[0m digest v0.10.7
+2027-01-02T09:56:48.2156434Z [1m[92m   Compiling[0m crypto-common v0.2.2
+2027-01-02T09:56:48.2683940Z [1m[92m   Compiling[0m sha2-asm v0.6.4
+2027-01-02T09:56:48.2939875Z [1m[92m   Compiling[0m rustc_version v0.4.1
+2027-01-02T09:56:48.4480617Z [1m[92m   Compiling[0m serde_core v1.0.229
+2027-01-02T09:56:48.5798559Z [1m[92m   Compiling[0m curve25519-dalek v5.1.0
+2027-01-02T09:56:48.6818050Z [1m[92m   Compiling[0m spki v0.8.1
+2027-01-02T09:56:48.6859597Z [1m[92m   Compiling[0m syn v2.0.117
+2027-01-02T09:56:48.8311249Z [1m[92m   Compiling[0m digest v0.11.3
+2027-01-02T09:56:48.9250839Z [1m[92m   Compiling[0m codex-utils-hia-native v0.0.0 (/home/runner/work/hepta-private-ci/hepta-private-ci/source/codex-rs/utils/hia-native)
+2027-01-02T09:56:49.1070143Z [1m[92m   Compiling[0m cpufeatures v0.2.17
+2027-01-02T09:56:49.1356030Z [1m[92m   Compiling[0m zmij v1.0.19
+2027-01-02T09:56:49.2007865Z [1m[92m   Compiling[0m cpufeatures v0.3.0
+2027-01-02T09:56:49.2300155Z [1m[92m   Compiling[0m sha2 v0.10.9
+2027-01-02T09:56:49.2720307Z [1m[92m   Compiling[0m pkcs8 v0.11.0
+2027-01-02T09:56:50.1722710Z [1m[92m   Compiling[0m syn v3.0.3
+2027-01-02T09:56:51.7310084Z [1m[92m   Compiling[0m signature v3.0.0
+2027-01-02T09:56:51.7862166Z [1m[92m   Compiling[0m serde_json v1.0.157
+2027-01-02T09:56:51.8330121Z [1m[92m   Compiling[0m curve25519-dalek-derive v0.1.1
+2027-01-02T09:56:51.8870385Z [1m[92m   Compiling[0m serde v1.0.229
+2027-01-02T09:56:52.0349988Z [1m[92m   Compiling[0m ed25519 v3.0.0
+2027-01-02T09:56:52.1220415Z [1m[92m   Compiling[0m serde_derive v1.0.229
+2027-01-02T09:56:52.9760708Z [1m[92m   Compiling[0m sha2 v0.11.3
+2027-01-02T09:56:53.8192451Z [1m[92m   Compiling[0m memchr v2.8.1
+2027-01-02T09:56:54.0924832Z [1m[92m   Compiling[0m itoa v1.0.17
+2027-01-02T09:56:54.5220008Z [1m[92m   Compiling[0m ed25519-dalek v3.0.0
+2027-01-02T09:56:54.8847929Z [1m[92m   Compiling[0m rustix v1.1.6
+2027-01-02T09:56:54.9940222Z [1m[92m   Compiling[0m bitflags v2.13.2
+2027-01-02T09:56:55.0840136Z [1m[92m   Compiling[0m linux-raw-sys v0.12.1
+2027-01-02T09:56:55.1870503Z [1m[92m   Compiling[0m hmac v0.12.1
+2027-01-02T09:56:58.0834795Z [1m[92m   Compiling[0m codex-hepta-contracts v0.0.0 (/home/runner/work/hepta-private-ci/hepta-private-ci/source/codex-rs/hepta-contracts)
+2027-01-02T09:57:00.2431785Z [1m[92m   Compiling[0m codex-hepta-types v0.0.0 (/home/runner/work/hepta-private-ci/hepta-private-ci/source/codex-rs/hepta-types)
+2027-01-02T09:57:01.0028556Z [1m[92m   Compiling[0m codex-hepta-cognitive-types v0.0.0 (/home/runner/work/hepta-private-ci/hepta-private-ci/source/codex-rs/hepta-cognitive-types)
+2027-01-02T09:57:01.0030291Z [1m[92m   Compiling[0m codex-hepta-intuition v0.0.0 (/home/runner/work/hepta-private-ci/hepta-private-ci/source/codex-rs/hepta-intuition)
+2027-01-02T09:57:03.2037002Z [1m[92m   Compiling[0m codex-hepta-memory-retrieval v0.0.0 (/home/runner/work/hepta-private-ci/hepta-private-ci/source/codex-rs/hepta-memory-retrieval)
+2027-01-02T09:57:03.2040470Z [1m[92m   Compiling[0m codex-hepta-infer-core v0.0.0 (/home/runner/work/hepta-private-ci/hepta-private-ci/source/codex-rs/hepta-infer-core)
+2027-01-02T09:57:06.8060905Z [1m[92m   Compiling[0m codex-hepta-learning-ledger v0.0.0 (/home/runner/work/hepta-private-ci/hepta-private-ci/source/codex-rs/hepta-learning-ledger)
+2027-01-02T09:57:10.4051273Z [1m[92m   Compiling[0m codex-hepta-bellman-operator v0.0.0 (/home/runner/work/hepta-private-ci/hepta-private-ci/source/codex-rs/hepta-bellman-operator)
+2027-01-02T09:57:12.6081862Z [1m[92m   Compiling[0m codex-hepta-neuron v0.0.0 (/home/runner/work/hepta-private-ci/hepta-private-ci/source/codex-rs/hepta-neuron)
+2027-01-02T09:57:18.2159689Z [1m[92m   Compiling[0m codex-hepta-ndu v0.0.0 (/home/runner/work/hepta-private-ci/hepta-private-ci/source/codex-rs/hepta-ndu)
+2027-01-02T09:57:29.3220703Z [1m[92m   Compiling[0m hepta-hia-ndu-bridge v0.1.0 (/home/runner/work/hepta-private-ci/hepta-private-ci/source/tools/hia-ndu-bridge)
+2027-01-02T09:57:34.8388577Z [1m[92m    Finished[0m `release` profile [optimized] target(s) in 48.22s
+2027-01-02T09:57:34.8537550Z ────────────
+2027-01-02T09:57:34.8545926Z [32;1m Nextest run[0m ID [1macc136f8-cb83-43b6-a7b8-08547784d162[0m with nextest profile: [1mdefault[0m
+2027-01-02T09:57:34.8546679Z [32;1m    Starting[0m [1m10[0m tests across [1m1[0m binary
+2027-01-02T09:57:34.8605193Z [32;1m        PASS[0m [   0.005s] ( 1/10) [35;1mhepta-hia-ndu-bridge::bin/hepta-hia-ndu-bridge[0m [36mtests[0m[36m::[0m[34;1mmissing_evidence_duplicate_events_and_unknown_fields_fail_closed[0m
+2027-01-02T09:57:34.8607056Z [32;1m        PASS[0m [   0.005s] ( 2/10) [35;1mhepta-hia-ndu-bridge::bin/hepta-hia-ndu-bridge[0m [36mtests[0m[36m::[0m[34;1mexact_request_snapshot_and_objective_bind_native_receipt_identity[0m
+2027-01-02T09:57:34.8609828Z [32;1m        PASS[0m [   0.006s] ( 3/10) [35;1mhepta-hia-ndu-bridge::bin/hepta-hia-ndu-bridge[0m [36mtests[0m[36m::[0m[34;1mabstention_and_equal_frontiers_remain_explicit_without_arbitrary_authority[0m
+2027-01-02T09:57:34.8611811Z [32;1m        PASS[0m [   0.006s] ( 4/10) [35;1mhepta-hia-ndu-bridge::bin/hepta-hia-ndu-bridge[0m [36mtests[0m[36m::[0m[34;1mmandatory_zero_abstain_guards_negative_only_plans[0m
+2027-01-02T09:57:34.8650593Z [32;1m        PASS[0m [   0.005s] ( 5/10) [35;1mhepta-hia-ndu-bridge::bin/hepta-hia-ndu-bridge[0m [36mtests[0m[36m::[0m[34;1mstream_preserves_native_results_and_exact_request_identity[0m
+2027-01-02T09:57:34.8662704Z [32;1m        PASS[0m [   0.006s] ( 6/10) [35;1mhepta-hia-ndu-bridge::bin/hepta-hia-ndu-bridge[0m [36mtests[0m[36m::[0m[34;1mnative_feasibility_rejects_hard_resource_and_risk_violations_before_value[0m
+2027-01-02T09:57:34.8664418Z [32;1m        PASS[0m [   0.007s] ( 7/10) [35;1mhepta-hia-ndu-bridge::bin/hepta-hia-ndu-bridge[0m [36mtests[0m[36m::[0m[34;1moriginal_recursive_utility_keeps_later_value_and_refusal_cost[0m
+2027-01-02T09:57:34.8719397Z [32;1m        PASS[0m [   0.007s] ( 8/10) [35;1mhepta-hia-ndu-bridge::bin/hepta-hia-ndu-bridge[0m [36mtests[0m[36m::[0m[34;1mstream_refuses_partial_oversized_and_invalid_frames_without_a_later_result[0m
+2027-01-02T09:57:34.8830718Z [32;1m        PASS[0m [   0.023s] ( 9/10) [35;1mhepta-hia-ndu-bridge::bin/hepta-hia-ndu-bridge[0m [36mtests[0m[36m::[0m[34;1mstream_closes_at_256_without_waiting_for_producer_eof[0m
+2027-01-02T09:57:34.8879366Z [32;1m        PASS[0m [   0.022s] (10/10) [35;1mhepta-hia-ndu-bridge::bin/hepta-hia-ndu-bridge[0m [36mtests[0m[36m::[0m[34;1mstream_request_limit_is_a_hard_stop[0m
+2027-01-02T09:57:34.8880237Z ────────────
+2027-01-02T09:57:34.8880738Z [32;1m     Summary[0m [   0.034s] [1m10[0m tests run: [1m10[0m [32;1mpassed[0m, [1m0[0m [33;1mskipped[0m
+2027-01-02T09:57:34.8998557Z ##[group]Run set -euo pipefail
+2027-01-02T09:57:34.8999057Z [36;1mset -euo pipefail[0m
+2027-01-02T09:57:34.8999393Z [36;1mcargo build --manifest-path tools/hia-ndu-bridge/Cargo.toml --release --locked[0m
+2027-01-02T09:57:34.8999749Z [36;1mpython3 - <<'PY'[0m
+2027-01-02T09:57:34.8999961Z [36;1mfrom hashlib import sha256[0m
+2027-01-02T09:57:34.9000198Z [36;1mimport json[0m
+2027-01-02T09:57:34.9000377Z [36;1mimport os[0m
+2027-01-02T09:57:34.9000563Z [36;1mfrom pathlib import Path[0m
+2027-01-02T09:57:34.9000774Z [36;1mimport subprocess[0m
+2027-01-02T09:57:34.9001076Z [36;1mbinary = Path(os.environ["CARGO_TARGET_DIR"], "release/hepta-hia-ndu-bridge")[0m
+2027-01-02T09:57:34.9001503Z [36;1midentity = json.loads(subprocess.check_output([str(binary), "--identity"]))[0m
+2027-01-02T09:57:34.9001909Z [36;1mfor field in ("source_commit", "source_digest", "bridge_digest", "rustc"):[0m
+2027-01-02T09:57:34.9002357Z [36;1m    assert identity[field] == os.environ["HEPTA_NDU_" + field.upper()][0m
+2027-01-02T09:57:34.9002711Z [36;1massert identity["execution_backend"] == "hia-native"[0m
+2027-01-02T09:57:34.9003006Z [36;1massert identity["host_transport"] == "rust"[0m
+2027-01-02T09:57:34.9003291Z [36;1massert identity["whole_ndu_owner_rewritten"] is False[0m
+2027-01-02T09:57:34.9003674Z [36;1msource = json.loads(Path(os.environ["RUNNER_TEMP"], "hia-ndu-source.json").read_bytes())[0m
+2027-01-02T09:57:34.9004234Z [36;1mfor inventory in source["inventories"].values():[0m
+2027-01-02T09:57:34.9004523Z [36;1m    for name, expected in inventory.items():[0m
+2027-01-02T09:57:34.9004823Z [36;1m        if sha256(Path(name).read_bytes()).hexdigest() != expected:[0m
+2027-01-02T09:57:34.9005194Z [36;1m            raise ValueError("compiler source changed during the build: " + name)[0m
+2027-01-02T09:57:34.9005553Z [36;1mnative = Path(os.environ["CODEX_HIA_NATIVE_LIB_DIR"])[0m
+2027-01-02T09:57:34.9005909Z [36;1mafter = {str(path.relative_to(native)): sha256(path.read_bytes()).hexdigest()[0m
+2027-01-02T09:57:34.9006279Z [36;1m         for path in sorted(native.rglob("*")) if path.is_file()}[0m
+2027-01-02T09:57:34.9006571Z [36;1mif after != source["native_artifacts"]:[0m
+2027-01-02T09:57:34.9006895Z [36;1m    raise ValueError("native artifacts changed during bridge compilation")[0m
+2027-01-02T09:57:34.9007201Z [36;1mrequest = {[0m
+2027-01-02T09:57:34.9007473Z [36;1m    "schema": "hepta.hia.ndu.request.v1", "objective_digest": "1" * 64,[0m
+2027-01-02T09:57:34.9007803Z [36;1m    "snapshot_digest": "2" * 64, "generation": 1,[0m
+2027-01-02T09:57:34.9008127Z [36;1m    "utility_unit": "fixture-points", "resource_unit": "microseconds",[0m
+2027-01-02T09:57:34.9008504Z [36;1m    "risk_unit": "probability", "resource_budget_q32": 0, "risk_ceiling_q32": 0,[0m
+2027-01-02T09:57:34.9009044Z [36;1m    "candidates": [{[0m
+2027-01-02T09:57:34.9009316Z [36;1m        "id": "abstain", "verified": True, "verification_digest": "3" * 64,[0m
+2027-01-02T09:57:34.9009688Z [36;1m        "support_digest": "4" * 64, "resource_cost_q32": 0, "risk_q32": 0,[0m
+2027-01-02T09:57:34.9010000Z [36;1m        "uncertainty_q32": 0, "terminal_q32": 0,[0m
+2027-01-02T09:57:34.9010308Z [36;1m        "events": [{"event_digest": "5" * 64, "preference_digest": "1" * 64,[0m
+2027-01-02T09:57:34.9010626Z [36;1m                    "instant_q32": 0, "discount_q32": 1 << 32}],[0m
+2027-01-02T09:57:34.9010875Z [36;1m    }],[0m
+2027-01-02T09:57:34.9011037Z [36;1m}[0m
+2027-01-02T09:57:34.9011301Z [36;1mpayload = json.dumps(request, sort_keys=True, separators=(",", ":")).encode()[0m
+2027-01-02T09:57:34.9011722Z [36;1mresponse = json.loads(subprocess.check_output([str(binary)], input=payload))[0m
+2027-01-02T09:57:34.9012106Z [36;1massert response["request_digest"] == sha256(payload).hexdigest()[0m
+2027-01-02T09:57:34.9012411Z [36;1massert response["identity"] == identity[0m
+2027-01-02T09:57:34.9012693Z [36;1massert response["advisory_candidate_id"] == "abstain"[0m
+2027-01-02T09:57:34.9013220Z [36;1massert response["authority"] == "DENY_ALL" and response["safety_certificate"] is False[0m
+2027-01-02T09:57:34.9013708Z [36;1mevidence = {"identity": identity, "binary_sha256": sha256(binary.read_bytes()).hexdigest(),[0m
+2027-01-02T09:57:34.9014085Z [36;1m            "request": request, "response": response,[0m
+2027-01-02T09:57:34.9014378Z [36;1m            "native_artifacts": source["native_artifacts"],[0m
+2027-01-02T09:57:34.9014666Z [36;1m            "source_inventory": source["inventories"],[0m
+2027-01-02T09:57:34.9014932Z [36;1m            "whole_ndu_owner_rewritten": False}[0m
+2027-01-02T09:57:34.9015348Z [36;1mPath(os.environ["RUNNER_TEMP"], "hia-ndu-transport.json").write_text(json.dumps(evidence, indent=2) + "\n")[0m
+2027-01-02T09:57:34.9015722Z [36;1mPY[0m
+2027-01-02T09:57:34.9053587Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2027-01-02T09:57:34.9053870Z env:
+2027-01-02T09:57:34.9054053Z   PYTHONDONTWRITEBYTECODE: 1
+2027-01-02T09:57:34.9054277Z   CARGO_HOME: /home/runner/.cargo
+2027-01-02T09:57:34.9054482Z   CARGO_INCREMENTAL: 0
+2027-01-02T09:57:34.9054662Z   CARGO_TERM_COLOR: always
+2027-01-02T09:57:34.9054928Z   CODEX_HIA_NATIVE_LIB_DIR: /home/runner/work/_temp/hia-ndu-native
+2027-01-02T09:57:34.9055245Z   CARGO_TARGET_DIR: /home/runner/work/_temp/hia-ndu-target
+2027-01-02T09:57:34.9055555Z   HEPTA_NDU_SOURCE_COMMIT: 29289bb07b4e9609dda88c419b6aabdbf523c941
+2027-01-02T09:57:34.9056043Z   HEPTA_NDU_RUSTC: rustc 1.96.0 (ac68faa20 2026-05-25)
+2027-01-02T09:57:34.9056413Z   HEPTA_NDU_SOURCE_DIGEST: bbc73edb39243c98c15c3a5c9ea277386a70cf52fd916a9b31a90d4de3141a94
+2027-01-02T09:57:34.9056880Z   HEPTA_NDU_BRIDGE_DIGEST: 53a3b583cf595075bdc0f123352bae3228a06d0f3bac6b669483c4f125908e2b
+2027-01-02T09:57:34.9057230Z ##[endgroup]
+2027-01-02T09:57:34.9674274Z [1m[92m   Compiling[0m hepta-hia-ndu-bridge v0.1.0 (/home/runner/work/hepta-private-ci/hepta-private-ci/source/tools/hia-ndu-bridge)
+2027-01-02T09:57:39.1438912Z [1m[92m    Finished[0m `release` profile [optimized] target(s) in 4.22s
+2027-01-02T09:57:39.4754527Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2027-01-02T09:57:39.4754872Z with:
+2027-01-02T09:57:39.4755049Z   name: hia-ndu-bridge-53279497834-1
+2027-01-02T09:57:39.4755572Z   path: /home/runner/work/_temp/hia-ndu-*.json
+/home/runner/work/_temp/hia-ndu-*.log
+/home/runner/work/_temp/hia-ndu-native/**
+/home/runner/work/_temp/hia-ndu-custody/**
+
+2027-01-02T09:57:39.4756124Z   if-no-files-found: error
+2027-01-02T09:57:39.4756321Z   compression-level: 6
+2027-01-02T09:57:39.4756502Z   overwrite: false
+2027-01-02T09:57:39.4756679Z   include-hidden-files: false
+2027-01-02T09:57:39.4756871Z env:
+2027-01-02T09:57:39.4757034Z   PYTHONDONTWRITEBYTECODE: 1
+2027-01-02T09:57:39.4757244Z   CARGO_HOME: /home/runner/.cargo
+2027-01-02T09:57:39.4757451Z   CARGO_INCREMENTAL: 0
+2027-01-02T09:57:39.4757629Z   CARGO_TERM_COLOR: always
+2027-01-02T09:57:39.4757885Z   CODEX_HIA_NATIVE_LIB_DIR: /home/runner/work/_temp/hia-ndu-native
+2027-01-02T09:57:39.4758237Z   CARGO_TARGET_DIR: /home/runner/work/_temp/hia-ndu-target
+2027-01-02T09:57:39.4758548Z   HEPTA_NDU_SOURCE_COMMIT: 29289bb07b4e9609dda88c419b6aabdbf523c941
+2027-01-02T09:57:39.4759117Z   HEPTA_NDU_RUSTC: rustc 1.96.0 (ac68faa20 2026-05-25)
+2027-01-02T09:57:39.4759475Z   HEPTA_NDU_SOURCE_DIGEST: bbc73edb39243c98c15c3a5c9ea277386a70cf52fd916a9b31a90d4de3141a94
+2027-01-02T09:57:39.4759936Z   HEPTA_NDU_BRIDGE_DIGEST: 53a3b583cf595075bdc0f123352bae3228a06d0f3bac6b669483c4f125908e2b
+2027-01-02T09:57:39.4760262Z ##[endgroup]
+2027-01-02T09:57:39.6094991Z (node:6148) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2027-01-02T09:57:39.6095665Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2027-01-02T09:57:39.8261240Z With the provided path, there will be 2377 files uploaded
+2027-01-02T09:57:39.8265544Z Artifact name is valid!
+2027-01-02T09:57:39.8266164Z Root directory input is valid!
+2027-01-02T09:57:40.0694617Z Beginning upload of artifact content to blob storage
+2027-01-02T09:57:42.0346615Z (node:6148) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2027-01-02T09:57:42.2126511Z Uploaded bytes 8388608
+2027-01-02T09:57:43.1044006Z Uploaded bytes 11628846
+2027-01-02T09:57:43.1193566Z Finished uploading artifact content to blob storage!
+2027-01-02T09:57:43.1195790Z SHA256 digest of uploaded artifact zip is 52edd7ab46b100f37cc424d075a55b767179ab96fa59b0c52d881ac47af177a5
+2027-01-02T09:57:43.1197700Z Finalizing artifact upload
+2027-01-02T09:57:43.4414179Z Artifact hia-ndu-bridge-53279497834-1.zip successfully finalized. Artifact ID 18458809189
+2027-01-02T09:57:43.4415170Z Artifact hia-ndu-bridge-53279497834-1 has been successfully uploaded! Final size is 11628846 bytes. Artifact ID is 18458809189
+2027-01-02T09:57:43.4422308Z Artifact download URL: https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/53279497834/artifacts/18458809189
+2027-01-02T09:57:43.4695465Z ##[group]Run set -euo pipefail
+2027-01-02T09:57:43.4695734Z [36;1mset -euo pipefail[0m
+2027-01-02T09:57:43.4696075Z [36;1mstatus="$(git status --porcelain=v1 --untracked-files=normal --ignore-submodules=none)"[0m
+2027-01-02T09:57:43.4696432Z [36;1mif [[ -n "$status" ]]; then[0m
+2027-01-02T09:57:43.4696948Z [36;1m  echo "::error::CI job left tracked changes or untracked files in the repository worktree"[0m
+2027-01-02T09:57:43.4697306Z [36;1m  printf '%s\n' "$status"[0m
+2027-01-02T09:57:43.4697512Z [36;1m  exit 1[0m
+2027-01-02T09:57:43.4697674Z [36;1mfi[0m
+2027-01-02T09:57:43.4733917Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2027-01-02T09:57:43.4734198Z env:
+2027-01-02T09:57:43.4734373Z   PYTHONDONTWRITEBYTECODE: 1
+2027-01-02T09:57:43.4734585Z   CARGO_HOME: /home/runner/.cargo
+2027-01-02T09:57:43.4734796Z   CARGO_INCREMENTAL: 0
+2027-01-02T09:57:43.4734982Z   CARGO_TERM_COLOR: always
+2027-01-02T09:57:43.4735358Z   CODEX_HIA_NATIVE_LIB_DIR: /home/runner/work/_temp/hia-ndu-native
+2027-01-02T09:57:43.4735690Z   CARGO_TARGET_DIR: /home/runner/work/_temp/hia-ndu-target
+2027-01-02T09:57:43.4736019Z   HEPTA_NDU_SOURCE_COMMIT: 29289bb07b4e9609dda88c419b6aabdbf523c941
+2027-01-02T09:57:43.4736330Z   HEPTA_NDU_RUSTC: rustc 1.96.0 (ac68faa20 2026-05-25)
+2027-01-02T09:57:43.4736712Z   HEPTA_NDU_SOURCE_DIGEST: bbc73edb39243c98c15c3a5c9ea277386a70cf52fd916a9b31a90d4de3141a94
+2027-01-02T09:57:43.4737181Z   HEPTA_NDU_BRIDGE_DIGEST: 53a3b583cf595075bdc0f123352bae3228a06d0f3bac6b669483c4f125908e2b
+2027-01-02T09:57:43.4737515Z ##[endgroup]
+2027-01-02T09:57:44.1299247Z Post job cleanup.
+2027-01-02T09:57:44.2048343Z [command]/usr/bin/git version
+2027-01-02T09:57:44.2089063Z git version 2.56.1
+2027-01-02T09:57:44.2127597Z Temporarily overriding HOME='/home/runner/work/_temp/b0eace92-52f3-4551-8d24-0940944facf1' before making global git config changes
+2027-01-02T09:57:44.2128764Z Adding repository directory to the temporary git global config as a safe directory
+2027-01-02T09:57:44.2131258Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/hepta-private-ci/hepta-private-ci/compiler
+2027-01-02T09:57:44.2162915Z Removing SSH command configuration
+2027-01-02T09:57:44.2169413Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2027-01-02T09:57:44.2203946Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2027-01-02T09:57:44.2463114Z Removing HTTP extra header
+2027-01-02T09:57:44.2468962Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2027-01-02T09:57:44.2503537Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2027-01-02T09:57:44.2735873Z Removing includeIf entries pointing to credentials config files
+2027-01-02T09:57:44.2745694Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2027-01-02T09:57:44.2795024Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2027-01-02T09:57:44.3166277Z Post job cleanup.
+2027-01-02T09:57:44.3928003Z [command]/usr/bin/git version
+2027-01-02T09:57:44.3968208Z git version 2.56.1
+2027-01-02T09:57:44.4002776Z Temporarily overriding HOME='/home/runner/work/_temp/07bc31c4-aa9d-4289-8498-5c157a976f52' before making global git config changes
+2027-01-02T09:57:44.4003719Z Adding repository directory to the temporary git global config as a safe directory
+2027-01-02T09:57:44.4009218Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/hepta-private-ci/hepta-private-ci/source
+2027-01-02T09:57:44.4043837Z Removing SSH command configuration
+2027-01-02T09:57:44.4050629Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2027-01-02T09:57:44.4084769Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2027-01-02T09:57:44.4430579Z Removing HTTP extra header
+2027-01-02T09:57:44.4439531Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2027-01-02T09:57:44.4482162Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2027-01-02T09:57:44.4826883Z Removing includeIf entries pointing to credentials config files
+2027-01-02T09:57:44.4833995Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2027-01-02T09:57:44.4876714Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2027-01-02T09:57:44.5341431Z Cleaning up orphan processes
+2027-01-02T09:57:44.5635669Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

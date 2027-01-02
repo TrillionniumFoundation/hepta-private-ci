@@ -1,0 +1,101 @@
+{
+  "Core": {
+    "bytes": 449248,
+    "sha256": "671d8b2aa779b0eb3e794e567949a519250e72071a8b6568374c57a5f9bae4c8"
+  },
+  "Core_verifier_calls": 0,
+  "SDK_calls": 0,
+  "SDK_fuel_and_21_cases_unchanged": true,
+  "VM_calls": 0,
+  "actual_Core_blocks_crosschecked": [
+    "zero_words/entry",
+    "zero_words/loop",
+    "zero_words/write",
+    "zero_words/done",
+    "get32/entry",
+    "put32/entry",
+    "mul2432_u64/entry",
+    "mul2432_u64/loop",
+    "mul2432_u64/step",
+    "mul2432_u64/write",
+    "mul2432_u64/done",
+    "mul2432_u64/overflow",
+    "shl2432/entry",
+    "shl2432/init",
+    "shl2432/loop",
+    "shl2432/digit",
+    "shl2432/lo_bound",
+    "shl2432/lo_write",
+    "shl2432/hi_check",
+    "shl2432/hi_bound",
+    "shl2432/hi_write",
+    "shl2432/next",
+    "shl2432/finish",
+    "shl2432/bad",
+    "shl2432/overflow",
+    "protected_row2432/entry",
+    "protected_row2432/margin",
+    "protected_row2432/columns",
+    "protected_row2432/column",
+    "protected_row2432/accumulate",
+    "protected_row2432/next",
+    "protected_row2432/finish",
+    "protected_row2432/complete",
+    "protected_row2432/unsupported",
+    "protected_row2432/failure",
+    "guard379_field_u2432_v1/entry",
+    "guard379_field_u2432_v1/header",
+    "guard379_field_u2432_v1/initialize",
+    "guard379_field_u2432_v1/structured",
+    "guard379_field_u2432_v1/rows",
+    "guard379_field_u2432_v1/row_header",
+    "guard379_field_u2432_v1/row",
+    "guard379_field_u2432_v1/record",
+    "guard379_field_u2432_v1/next",
+    "guard379_field_u2432_v1/budget",
+    "guard379_field_u2432_v1/budget_record",
+    "guard379_field_u2432_v1/complete",
+    "guard379_field_u2432_v1/format",
+    "guard379_field_u2432_v1/unsupported",
+    "guard379_field_u2432_v1/failure"
+  ],
+  "compiler_calls": 0,
+  "control_flow_review": [
+    "borrowed buffer SDK route hardcodes steps=10000000; reference passes steps into _Machine",
+    "invoke charges one function entry, every operation and every terminator",
+    "complete successful field iterates354 rows; each row unconditionally zeros456 words, executes4 full mul loops and2 shl loops",
+    "each successful shl iterates76 digits and executes get32 each; only those get32 internals charged in this lower bound",
+    "nonzero unsupported/overflow return is not a successful full-field qualification"
+  ],
+  "exact_counts": {
+    "fixed_SDK_fuel": 10000000,
+    "get32": 16,
+    "mul76": 5489,
+    "partial_row_lower_bound": 28955,
+    "partial_whole_field_lower_bound": 10250070,
+    "put32": 23,
+    "rows": 354,
+    "zero456": 4567
+  },
+  "full_VM_qualification_admitted": false,
+  "lower_bound_exceeds_limit": true,
+  "native_calls": 0,
+  "new_source_optimization_authorized": true,
+  "no_overlap_in_lower_bound": true,
+  "schema": "hepta.wsp.native379.root-static-fuel-review.v1",
+  "scope": "Independent source/static Core review, not VM execution",
+  "source_hashes": {
+    "buffers": {
+      "bytes": 8823,
+      "sha256": "e71239529e0900c2efed0cbeecfacb308690de2b46bdcef4f7b122d3bf5695b3"
+    },
+    "runtime": {
+      "bytes": 30899,
+      "sha256": "db118314608168799a0d2c1210cec04ba38981a329e8da6cf4debcd07b267aa0"
+    },
+    "service": {
+      "bytes": 243296,
+      "sha256": "14f626182dc44715b00cb706a48e9ece25ab54d93c146916ebbaf6988928c621"
+    }
+  }
+}

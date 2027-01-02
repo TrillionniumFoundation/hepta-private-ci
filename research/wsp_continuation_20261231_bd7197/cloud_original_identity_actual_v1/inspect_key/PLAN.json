@@ -1,0 +1,104 @@
+{
+  "schema": "hepta.cloud-original-identity.inspect-key-plan.v1",
+  "scientific_execution_admitted": false,
+  "root_dispatch_only": true,
+  "original_request_id": "wsp-bd719729-primary12-ewma-private-colab-v1",
+  "original_account": "tomas",
+  "original_adapter_job_id": "9d599ea5-e960-48d2-8b46-53256978143f",
+  "provider_key": "hc-e02ac717f81280f73a7e2c845b31961e5177fcd6",
+  "argv": [
+    "/home/qian-qi/.local/bin/hepta-colab-account",
+    "tomas",
+    "--provision-key",
+    "hc-e02ac717f81280f73a7e2c845b31961e5177fcd6",
+    "run",
+    "inspect-key",
+    "--key",
+    "hc-e02ac717f81280f73a7e2c845b31961e5177fcd6"
+  ],
+  "outer_timeout_seconds": 60,
+  "automatic_retry": false,
+  "reason": "Observe the original adapter ledger key, including cancel_requested_at, without Engine construction or run/status/submit/execute.",
+  "expected": {
+    "idempotency_key": "hc-e02ac717f81280f73a7e2c845b31961e5177fcd6",
+    "profile_hash": "256f100ad98ab36a6d240a494daf6998bbed7f2cc986aa2adf7b294dd73ca61b",
+    "job_id": "9d599ea5-e960-48d2-8b46-53256978143f",
+    "code_sha256": "24a8f0ed747a078256af18a4f1e219578b668a23324fa66d55c869b75c1a48b0",
+    "payload_sha256": "424775d714051251bdfdbdc25b32500df7859143138a6378ce1ca234b4c2a6ef",
+    "wall_seconds": 60,
+    "submit_attempts": 1,
+    "runner_matches_current": true
+  },
+  "save_full_output_private": true,
+  "public_projection_fields": [
+    "found",
+    "ledger_present",
+    "absence_verified",
+    "idempotency_key",
+    "profile_hash",
+    "job.job_id",
+    "job.state",
+    "job.submit_attempts",
+    "job.dispatched_at",
+    "job.cancel_requested_at",
+    "job.error_code",
+    "job.cloud_execution_stopped",
+    "request.code_sha256",
+    "request.runner_sha256",
+    "request.runner_matches_current",
+    "request.wall_seconds",
+    "request.artifacts",
+    "request.private_inputs"
+  ],
+  "forbidden_new_actions": [
+    "plan",
+    "allocate",
+    "bind",
+    "submit",
+    "run",
+    "cancel",
+    "release",
+    "reset",
+    "new-key",
+    "account-rotation"
+  ],
+  "side_effect_scope": "Adapter jobs ledger opened mode=ro/query_only with explicit transaction. Launcher performs normal local configuration/journal-lock handling; do not claim whole host filesystem unchanged. No provider/network client construction in inspect-key branch.",
+  "decision": "Identity mismatch, missing/malformed ledger or unverified runner => stop with original UNKNOWN preserved. Found matching original row => retain pending cancellation as value, not missing-as-false; next status is separately reviewed original-job observation with possible delivery of pre-existing cancellation.",
+  "source_pins": {
+    "base": {
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "blob": "ec78af931218877be94cad23dfe62d6d4b09f9c2",
+      "functions": [
+        "Launcher.call",
+        "Router.colab_args",
+        "Router.inspect_submit_key"
+      ]
+    },
+    "dispatcher": {
+      "blob": "2d6dff76298f8144f76119b706351a6a00d03cd9",
+      "functions": [
+        "_parse",
+        "_ledger_runner",
+        "make_plan"
+      ]
+    },
+    "launcher": {
+      "blob": "734749457a7e5154df0cf685a5f4f0db98c591f4",
+      "functions": [
+        "scoped_profile",
+        "main"
+      ]
+    },
+    "adapter": {
+      "blob": "1daaf57262d0d6551577737b726188a9bbba6a18",
+      "functions": [
+        "read_only_ledger",
+        "inspect_submission_key",
+        "public_job",
+        "main"
+      ]
+    }
+  },
+  "fresh_wrapper_and_runtime_manifest_binding": "Root independently read exact installed v24 pins before DB v2; dispatcher resolves retained original runner rather than bypassing it.",
+  "provenance": "Exact original identity values transcribed from Root's completed DB v2 observation; this subagent made zero H calls."
+}

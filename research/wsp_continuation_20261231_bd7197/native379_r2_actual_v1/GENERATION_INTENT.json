@@ -1,0 +1,75 @@
+{
+  "schema": "hepta.original379.raw-ieee-u2432.generation-intent.v1",
+  "revision": 2,
+  "execution_identity": "wsp-bd719729-original379-u2432-generate-v2",
+  "source_freeze": {
+    "path": "/home/qian-qi/HeptaRuntimeTasks/wsp-original379-u2432-bd719729-v2/SOURCE_FREEZE.json",
+    "bytes": 11495,
+    "sha256": "62693f9b6806a74d7a4873a3449d768da4bf5f9cb6e94d04160310cd9d73b4c6"
+  },
+  "source_review": {
+    "path": "/home/qian-qi/HeptaRuntimeTasks/wsp-original379-u2432-bd719729-v2/INDEPENDENT_SOURCE_REVIEW.json",
+    "bytes": 10626,
+    "sha256": "82797e8e51cfd518ec7a7da64f9112a21d351e44c49d0c8598acba375f7e937e"
+  },
+  "admission": {
+    "path": "/home/qian-qi/HeptaRuntimeTasks/wsp-original379-u2432-bd719729-v2/GENERATION_ADMISSION.json",
+    "bytes": 1875,
+    "sha256": "053e6a7e00a999b88c45eb0e7cf3a524d20231141c565459de3ff949c7e60468"
+  },
+  "node": {
+    "path": "/usr/bin/node",
+    "bytes": 124827920,
+    "sha256": "fde6a4bf8d0562f7751d1a2d6cb9b417c4cfe107bbcb0aa3e9a24e125e348f48",
+    "version": "v22.23.3"
+  },
+  "node_before": {
+    "phase": "before",
+    "bytes": 124827920,
+    "sha256": "fde6a4bf8d0562f7751d1a2d6cb9b417c4cfe107bbcb0aa3e9a24e125e348f48",
+    "chunks": 1905,
+    "buffer_bytes": 65536,
+    "fd_name_identity": "66306:17188954:124827920:1790150208000000000:1790465431623814712",
+    "held_same_fd": true
+  },
+  "author": {
+    "path": "/home/qian-qi/HeptaRuntimeTasks/wsp-original379-u2432-bd719729-v2/source/author_guard379.js",
+    "git_blob": "ce5df517ad20b47e12e1d4046c4333dc9e8c9b59",
+    "bytes": 23453,
+    "sha256": "74068740177f8d3b0b6e0c491441cc0118316ca3a9d1f007bea21ee3a4537c75"
+  },
+  "old_core": {
+    "path": "/home/qian-qi/HeptaRuntimeTasks/wsp-original379-u2432-bd719729-v2/upstream/original_ndu.core.json",
+    "git_blob": "84a2081b01a2148afb46fb0fbed3aa7e59961653",
+    "bytes": 292299,
+    "sha256": "bf363eb7326bf4539264d692232a25ea76f539b378c01e14a0cf4adbf0850b49"
+  },
+  "expected_saved_v1_core": {
+    "bytes": 449248,
+    "sha256": "671d8b2aa779b0eb3e794e567949a519250e72071a8b6568374c57a5f9bae4c8"
+  },
+  "actual_cgroup": {
+    "path": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a2d5d85cdd-2493-1208.service",
+    "cpu_max": [
+      "100000",
+      "100000"
+    ],
+    "memory_max": "268435456",
+    "nice": 15
+  },
+  "expected_author_calls": 1,
+  "SDK_calls": 0,
+  "VM_calls": 0,
+  "native_calls": 0,
+  "automatic_retry": false,
+  "trace_contract": {
+    "stream": "stdout",
+    "maximum_lines": 128,
+    "maximum_bytes": 65536,
+    "clock": "process.hrtime.bigint",
+    "cpu": "process.cpuUsage; since generation_process",
+    "synchronous_stdio": true,
+    "external_durable_custody_required": true
+  },
+  "old_v1_status": "timed_out_exit124; no generation result; not upgraded by byte equality"
+}

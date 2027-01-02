@@ -1,0 +1,48 @@
+{
+  "schema": "hepta.original379.generation-r2.source-delta.v1",
+  "changed_runtime_sources": [
+    "source/generate_core_once.mjs"
+  ],
+  "added_runtime_sources": [
+    "source/launch_generation_once.py"
+  ],
+  "mathematical_author_and_input_Core_byte_changes": 0,
+  "generated_Core_expected": {
+    "bytes": 449248,
+    "sha256": "671d8b2aa779b0eb3e794e567949a519250e72071a8b6568374c57a5f9bae4c8"
+  },
+  "preserved_math_check_block_sha256": "229814241e001daa2e4ca2dc2da86469050ef5edb83b9a29b5487abccac3beb2",
+  "additions": [
+    "new namespace and explicit revision2 admission",
+    "64KiB streaming whole Node hashes with one held FD for Node before/after",
+    "per-operation bounded monotonic and CPU prefix observations",
+    "exact saved v1 Core serialized bytes gate",
+    "source read named/FD stability checks",
+    "streaming preexec bounds and same PID exec launcher"
+  ],
+  "unchanged_limits": {
+    "generation_outer_s": 20,
+    "Node_work_checkpoint_s": 10,
+    "author_timeout_max_ms": 8000,
+    "CPU": [
+      15,
+      16
+    ],
+    "cgroup_memory_bytes": 268435456,
+    "cpu_cores": 1,
+    "nice_min": 15,
+    "Node_old_heap_MiB": 128
+  },
+  "history_retained": true,
+  "old_failure_upgraded": false,
+  "cause_proven": false,
+  "this_preparation_executed": {
+    "Node": 0,
+    "author": 0,
+    "Core_generation": 0,
+    "HIA_compile": 0,
+    "HIA_VM": 0,
+    "HIA_native": 0,
+    "H": 0
+  }
+}

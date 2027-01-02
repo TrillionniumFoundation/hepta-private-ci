@@ -1,0 +1,96 @@
+{
+  "schema": "hepta.cloud-original-identity.source-basis.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "historical_installed_capture_tree": "bcc41762b829ea6d45790c12d9008582b2e5294b",
+  "current_installation_reobserved": false,
+  "sources": [
+    {
+      "name": "wrapper",
+      "path": "/home/qian-qi/.local/bin/hepta-compute",
+      "blob": "a03a45ce6f67da0b2e66af2466c1da0ddd6dc272",
+      "bytes": 470,
+      "sha256": "26bb41693eac8fafa188d1eb737efb6bedc63b1a3b9e11af7e43ce4f95a73dd8"
+    },
+    {
+      "name": "bootstrap",
+      "path": "/home/qian-qi/.hepta-kaggle-adoption-releases/v24-cpu600-current-contract-282018-v2/bootstrap_fixed.py",
+      "blob": "4b8708a96d6754d6faa9dffc63e0a0ab7a433cd4",
+      "bytes": 4618,
+      "sha256": "da2aa3d65a4c3c34670bb8e4eb13b42923549e913d301e08a008f91e5eba27f0"
+    },
+    {
+      "name": "router_base",
+      "path": "/home/qian-qi/.hepta-kaggle-adoption-releases/v24-cpu600-current-contract-282018-v2/hepta_compute_base.py",
+      "blob": "ec78af931218877be94cad23dfe62d6d4b09f9c2",
+      "bytes": 144607,
+      "sha256": "63ec061e19a68196d5fa691f6f81b85565a27551aaf1a5bf987bacc4e8da902f"
+    },
+    {
+      "name": "adoption",
+      "path": "/home/qian-qi/.hepta-kaggle-adoption-releases/v24-cpu600-current-contract-282018-v2/hepta_compute_adoption.py",
+      "blob": "84e1356a890c1178541cbd1ec5cc9fe95b8e6e78",
+      "bytes": 27808,
+      "sha256": "577806530f4428a47b3fd2e6349cbfc2584a4951ec94e4228d194c260e15de2d"
+    },
+    {
+      "name": "runtime_manifest",
+      "path": "/home/qian-qi/.hepta-kaggle-adoption-releases/v24-cpu600-current-contract-282018-v2/runtime-files.json",
+      "blob": "707a1959eaecc0990d79e43b2fb89ee5a6941b69",
+      "bytes": 2488,
+      "sha256": "21d2c184032ea4965f89985304641ca4000d762bbed182b12fcd11e6ffdda2b5"
+    }
+  ],
+  "functions_read": [
+    "Store.__init__",
+    "Store.connection",
+    "Store.get",
+    "Store.save",
+    "Router.effect",
+    "Router.inspect",
+    "Router.observe_locked",
+    "Router.inspect_submit_key",
+    "Router.retire_absent_locked",
+    "Router.cleanup_unstarted",
+    "Router.release_after_colab_collection"
+  ],
+  "findings": [
+    {
+      "operation": "Store construction/connection",
+      "effect": "creates controller directories/table and sets WAL/FULL; excluded from the proposed observer"
+    },
+    {
+      "operation": "Router.inspect",
+      "effect": "can reconcile observations or retire absence and writes bookkeeping; not a pure file/DB read"
+    },
+    {
+      "operation": "Kaggle observe_locked",
+      "effect": "started/unknown submit enters batch resume; a status response can also enter resume",
+      "resume_implementation_reviewed": false,
+      "no_new_scientific_dispatch_proved": false
+    },
+    {
+      "operation": "Colab observe_locked",
+      "effect": "uses original provision key and adapter job for status, or original-key manager reconcile/inspect-key; then saves receipt/state",
+      "underlying_provider_status_and_manager_implementation_reviewed": false
+    },
+    {
+      "operation": "release_after_colab_collection(observe_only=True)",
+      "effect": "may call manage reconcile and finish collection bookkeeping; not equated to no possible state changes"
+    },
+    {
+      "operation": "Router.effect",
+      "effect": "confirmed prior effect returns saved receipt; an unconfirmed prior effect raises; a fresh effect writes intent before provider call",
+      "not_a_universal_replay_guarantee": true
+    }
+  ],
+  "sqlite_primary_docs": [
+    {
+      "url": "https://sqlite.org/wal.html",
+      "fact": "A WAL read transaction uses a stable end mark. The WAL is part of persistent database state. Read-only WAL opening has sidecar/immutability conditions."
+    },
+    {
+      "url": "https://sqlite.org/uri.html",
+      "fact": "mode=ro selects read-only opening; immutable=1 skips locking/change detection and is unsuitable for a database that may change."
+    }
+  ]
+}

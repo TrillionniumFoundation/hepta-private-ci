@@ -1,0 +1,4682 @@
+{
+  "schema": "hepta.original379.static-vm-fuel-evidence.v1",
+  "core": {
+    "blob": "f639256ac57c064268362f8798e5070fe464d56a",
+    "bytes": 449248,
+    "sha256": "671d8b2aa779b0eb3e794e567949a519250e72071a8b6568374c57a5f9bae4c8"
+  },
+  "source_only": true,
+  "target_calls": 0,
+  "functions": [
+    {
+      "name": "zero_words",
+      "params": [
+        {
+          "name": "v1",
+          "type": "mutbuf"
+        },
+        {
+          "name": "v2",
+          "type": "usize"
+        },
+        {
+          "name": "v3",
+          "type": "usize"
+        }
+      ],
+      "blocks": [
+        {
+          "id": "entry",
+          "ops": 1,
+          "term": {
+            "op": "jump",
+            "target": "loop",
+            "args": [
+              "v1",
+              "v2",
+              "v3",
+              "v4"
+            ]
+          },
+          "calls": [],
+          "constants": [
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v4",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 0
+              }
+            }
+          ]
+        },
+        {
+          "id": "loop",
+          "ops": 1,
+          "term": {
+            "op": "branch",
+            "cond": "v9",
+            "then": {
+              "target": "write",
+              "args": [
+                "v5",
+                "v6",
+                "v7",
+                "v8"
+              ]
+            },
+            "else": {
+              "target": "done",
+              "args": []
+            }
+          },
+          "calls": [],
+          "constants": []
+        },
+        {
+          "id": "write",
+          "ops": 7,
+          "term": {
+            "op": "jump",
+            "target": "loop",
+            "args": [
+              "v10",
+              "v11",
+              "v12",
+              "v19"
+            ]
+          },
+          "calls": [],
+          "constants": [
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v14",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 8
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v17",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "value": 0
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v18",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "done",
+          "ops": 1,
+          "term": {
+            "op": "ret",
+            "values": [
+              "v20"
+            ]
+          },
+          "calls": [],
+          "constants": [
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v20",
+                  "type": "u32"
+                }
+              ],
+              "attrs": {
+                "value": 0
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "get32",
+      "params": [
+        {
+          "name": "v1",
+          "type": "mutbuf"
+        },
+        {
+          "name": "v2",
+          "type": "usize"
+        },
+        {
+          "name": "v3",
+          "type": "usize"
+        }
+      ],
+      "blocks": [
+        {
+          "id": "entry",
+          "ops": 14,
+          "term": {
+            "op": "ret",
+            "values": [
+              "v17"
+            ]
+          },
+          "calls": [],
+          "constants": [
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v4",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 1
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v6",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 8
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v9",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 1
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v11",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 32
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v16",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "value": 4294967295
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "put32",
+      "params": [
+        {
+          "name": "v1",
+          "type": "mutbuf"
+        },
+        {
+          "name": "v2",
+          "type": "usize"
+        },
+        {
+          "name": "v3",
+          "type": "usize"
+        },
+        {
+          "name": "v4",
+          "type": "u64"
+        }
+      ],
+      "blocks": [
+        {
+          "id": "entry",
+          "ops": 21,
+          "term": {
+            "op": "ret",
+            "values": [
+              "v24"
+            ]
+          },
+          "calls": [],
+          "constants": [
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v5",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 1
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v7",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 8
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v10",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 1
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v12",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 32
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v15",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "value": 1
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v17",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "value": 4294967295
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v24",
+                  "type": "u32"
+                }
+              ],
+              "attrs": {
+                "value": 0
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "mul2432_u64",
+      "params": [
+        {
+          "name": "v1",
+          "type": "mutbuf"
+        },
+        {
+          "name": "v2",
+          "type": "usize"
+        },
+        {
+          "name": "v3",
+          "type": "u64"
+        }
+      ],
+      "blocks": [
+        {
+          "id": "entry",
+          "ops": 6,
+          "term": {
+            "op": "jump",
+            "target": "loop",
+            "args": [
+              "v1",
+              "v2",
+              "v5",
+              "v7",
+              "v8",
+              "v9"
+            ]
+          },
+          "calls": [],
+          "constants": [
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v4",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "value": 4294967295
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v6",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "value": 32
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v8",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 0
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v9",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "value": 0
+              }
+            }
+          ]
+        },
+        {
+          "id": "loop",
+          "ops": 2,
+          "term": {
+            "op": "branch",
+            "cond": "v17",
+            "then": {
+              "target": "step",
+              "args": [
+                "v10",
+                "v11",
+                "v12",
+                "v13",
+                "v14",
+                "v15"
+              ]
+            },
+            "else": {
+              "target": "done",
+              "args": [
+                "v15"
+              ]
+            }
+          },
+          "calls": [],
+          "constants": [
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v16",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 76
+              }
+            }
+          ]
+        },
+        {
+          "id": "step",
+          "ops": 22,
+          "term": {
+            "op": "branch",
+            "cond": "v45",
+            "then": {
+              "target": "write",
+              "args": [
+                "v18",
+                "v19",
+                "v20",
+                "v21",
+                "v22",
+                "v42",
+                "v43",
+                "v41"
+              ]
+            },
+            "else": {
+              "target": "overflow",
+              "args": []
+            }
+          },
+          "calls": [
+            {
+              "op": "call",
+              "args": [
+                "v18",
+                "v19",
+                "v22"
+              ],
+              "out": [
+                {
+                  "name": "v24",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "function": "get32"
+              }
+            }
+          ],
+          "constants": [
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v25",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "value": 4294967295
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v26",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "value": 32
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v44",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "value": 4294967296
+              }
+            }
+          ]
+        },
+        {
+          "id": "write",
+          "ops": 6,
+          "term": {
+            "op": "jump",
+            "target": "loop",
+            "args": [
+              "v46",
+              "v47",
+              "v48",
+              "v49",
+              "v59",
+              "v56"
+            ]
+          },
+          "calls": [
+            {
+              "op": "call",
+              "args": [
+                "v46",
+                "v47",
+                "v50",
+                "v51"
+              ],
+              "out": [
+                {
+                  "name": "v57",
+                  "type": "u32"
+                }
+              ],
+              "attrs": {
+                "function": "put32"
+              }
+            }
+          ],
+          "constants": [
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v54",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "value": 4294967296
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v58",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "done",
+          "ops": 5,
+          "term": {
+            "op": "ret",
+            "values": [
+              "v65"
+            ]
+          },
+          "calls": [],
+          "constants": [
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v61",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "value": 0
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v63",
+                  "type": "u32"
+                }
+              ],
+              "attrs": {
+                "value": 0
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v64",
+                  "type": "u32"
+                }
+              ],
+              "attrs": {
+                "value": 3
+              }
+            }
+          ]
+        },
+        {
+          "id": "overflow",
+          "ops": 1,
+          "term": {
+            "op": "ret",
+            "values": [
+              "v66"
+            ]
+          },
+          "calls": [],
+          "constants": [
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v66",
+                  "type": "u32"
+                }
+              ],
+              "attrs": {
+                "value": 3
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "shl2432",
+      "params": [
+        {
+          "name": "v1",
+          "type": "mutbuf"
+        },
+        {
+          "name": "v2",
+          "type": "usize"
+        },
+        {
+          "name": "v3",
+          "type": "u64"
+        }
+      ],
+      "blocks": [
+        {
+          "id": "entry",
+          "ops": 5,
+          "term": {
+            "op": "branch",
+            "cond": "v8",
+            "then": {
+              "target": "init",
+              "args": [
+                "v1",
+                "v2",
+                "v3"
+              ]
+            },
+            "else": {
+              "target": "bad",
+              "args": []
+            }
+          },
+          "calls": [],
+          "constants": [
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v4",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "value": 2298
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v6",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 3168
+              }
+            }
+          ]
+        },
+        {
+          "id": "init",
+          "ops": 9,
+          "term": {
+            "op": "jump",
+            "target": "loop",
+            "args": [
+              "v9",
+              "v10",
+              "v17",
+              "v19",
+              "v20"
+            ]
+          },
+          "calls": [
+            {
+              "op": "call",
+              "args": [
+                "v9",
+                "v12",
+                "v13"
+              ],
+              "out": [
+                {
+                  "name": "v14",
+                  "type": "u32"
+                }
+              ],
+              "attrs": {
+                "function": "zero_words"
+              }
+            }
+          ],
+          "constants": [
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v12",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 3168
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v13",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 38
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v15",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "value": 5
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v18",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "value": 31
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v20",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 0
+              }
+            }
+          ]
+        },
+        {
+          "id": "loop",
+          "ops": 2,
+          "term": {
+            "op": "branch",
+            "cond": "v27",
+            "then": {
+              "target": "digit",
+              "args": [
+                "v21",
+                "v22",
+                "v23",
+                "v24",
+                "v25"
+              ]
+            },
+            "else": {
+              "target": "finish",
+              "args": [
+                "v21",
+                "v22"
+              ]
+            }
+          },
+          "calls": [],
+          "constants": [
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v26",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 76
+              }
+            }
+          ]
+        },
+        {
+          "id": "digit",
+          "ops": 10,
+          "term": {
+            "op": "branch",
+            "cond": "v42",
+            "then": {
+              "target": "hi_check",
+              "args": [
+                "v28",
+                "v29",
+                "v30",
+                "v31",
+                "v32",
+                "v40",
+                "v39"
+              ]
+            },
+            "else": {
+              "target": "lo_bound",
+              "args": [
+                "v28",
+                "v29",
+                "v30",
+                "v31",
+                "v32",
+                "v40",
+                "v36",
+                "v39"
+              ]
+            }
+          },
+          "calls": [
+            {
+              "op": "call",
+              "args": [
+                "v28",
+                "v29",
+                "v32"
+              ],
+              "out": [
+                {
+                  "name": "v33",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "function": "get32"
+              }
+            }
+          ],
+          "constants": [
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v35",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "value": 4294967295
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v37",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "value": 32
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v41",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "value": 0
+              }
+            }
+          ]
+        },
+        {
+          "id": "lo_bound",
+          "ops": 2,
+          "term": {
+            "op": "branch",
+            "cond": "v52",
+            "then": {
+              "target": "lo_write",
+              "args": [
+                "v43",
+                "v44",
+                "v45",
+                "v46",
+                "v47",
+                "v48",
+                "v49",
+                "v50"
+              ]
+            },
+            "else": {
+              "target": "overflow",
+              "args": []
+            }
+          },
+          "calls": [],
+          "constants": [
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v51",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 76
+              }
+            }
+          ]
+        },
+        {
+          "id": "lo_write",
+          "ops": 5,
+          "term": {
+            "op": "jump",
+            "target": "hi_check",
+            "args": [
+              "v53",
+              "v54",
+              "v55",
+              "v56",
+              "v57",
+              "v58",
+              "v60"
+            ]
+          },
+          "calls": [
+            {
+              "op": "call",
+              "args": [
+                "v53",
+                "v61",
+                "v58"
+              ],
+              "out": [
+                {
+                  "name": "v62",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "function": "get32"
+              }
+            },
+            {
+              "op": "call",
+              "args": [
+                "v53",
+                "v63",
+                "v58",
+                "v64"
+              ],
+              "out": [
+                {
+                  "name": "v65",
+                  "type": "u32"
+                }
+              ],
+              "attrs": {
+                "function": "put32"
+              }
+            }
+          ],
+          "constants": [
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v61",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 3168
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v63",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 3168
+              }
+            }
+          ]
+        },
+        {
+          "id": "hi_check",
+          "ops": 2,
+          "term": {
+            "op": "branch",
+            "cond": "v74",
+            "then": {
+              "target": "next",
+              "args": [
+                "v66",
+                "v67",
+                "v68",
+                "v69",
+                "v70"
+              ]
+            },
+            "else": {
+              "target": "hi_bound",
+              "args": [
+                "v66",
+                "v67",
+                "v68",
+                "v69",
+                "v70",
+                "v71",
+                "v72"
+              ]
+            }
+          },
+          "calls": [],
+          "constants": [
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v73",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "value": 0
+              }
+            }
+          ]
+        },
+        {
+          "id": "hi_bound",
+          "ops": 4,
+          "term": {
+            "op": "branch",
+            "cond": "v85",
+            "then": {
+              "target": "hi_write",
+              "args": [
+                "v75",
+                "v76",
+                "v77",
+                "v78",
+                "v79",
+                "v83",
+                "v81"
+              ]
+            },
+            "else": {
+              "target": "overflow",
+              "args": []
+            }
+          },
+          "calls": [],
+          "constants": [
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v82",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 1
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v84",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 76
+              }
+            }
+          ]
+        },
+        {
+          "id": "hi_write",
+          "ops": 5,
+          "term": {
+            "op": "jump",
+            "target": "next",
+            "args": [
+              "v86",
+              "v87",
+              "v88",
+              "v89",
+              "v90"
+            ]
+          },
+          "calls": [
+            {
+              "op": "call",
+              "args": [
+                "v86",
+                "v93",
+                "v91"
+              ],
+              "out": [
+                {
+                  "name": "v94",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "function": "get32"
+              }
+            },
+            {
+              "op": "call",
+              "args": [
+                "v86",
+                "v95",
+                "v91",
+                "v96"
+              ],
+              "out": [
+                {
+                  "name": "v97",
+                  "type": "u32"
+                }
+              ],
+              "attrs": {
+                "function": "put32"
+              }
+            }
+          ],
+          "constants": [
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v93",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 3168
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v95",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 3168
+              }
+            }
+          ]
+        },
+        {
+          "id": "next",
+          "ops": 2,
+          "term": {
+            "op": "jump",
+            "target": "loop",
+            "args": [
+              "v98",
+              "v99",
+              "v100",
+              "v101",
+              "v104"
+            ]
+          },
+          "calls": [],
+          "constants": [
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v103",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "finish",
+          "ops": 2,
+          "term": {
+            "op": "ret",
+            "values": [
+              "v108"
+            ]
+          },
+          "calls": [
+            {
+              "op": "call",
+              "args": [
+                "v105",
+                "v106",
+                "v107"
+              ],
+              "out": [
+                {
+                  "name": "v108",
+                  "type": "u32"
+                }
+              ],
+              "attrs": {
+                "function": "copy2432"
+              }
+            }
+          ],
+          "constants": [
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v107",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 3168
+              }
+            }
+          ]
+        },
+        {
+          "id": "bad",
+          "ops": 1,
+          "term": {
+            "op": "ret",
+            "values": [
+              "v109"
+            ]
+          },
+          "calls": [],
+          "constants": [
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v109",
+                  "type": "u32"
+                }
+              ],
+              "attrs": {
+                "value": 2
+              }
+            }
+          ]
+        },
+        {
+          "id": "overflow",
+          "ops": 1,
+          "term": {
+            "op": "ret",
+            "values": [
+              "v110"
+            ]
+          },
+          "calls": [],
+          "constants": [
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v110",
+                  "type": "u32"
+                }
+              ],
+              "attrs": {
+                "value": 3
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "protected_row2432",
+      "params": [
+        {
+          "name": "v1",
+          "type": "readbuf"
+        },
+        {
+          "name": "v2",
+          "type": "mutbuf"
+        },
+        {
+          "name": "v3",
+          "type": "usize"
+        }
+      ],
+      "blocks": [
+        {
+          "id": "entry",
+          "ops": 17,
+          "term": {
+            "op": "branch",
+            "cond": "v20",
+            "then": {
+              "target": "margin",
+              "args": [
+                "v1",
+                "v2",
+                "v3"
+              ]
+            },
+            "else": {
+              "target": "unsupported",
+              "args": []
+            }
+          },
+          "calls": [
+            {
+              "op": "call",
+              "args": [
+                "v2",
+                "v4",
+                "v5"
+              ],
+              "out": [
+                {
+                  "name": "v6",
+                  "type": "u32"
+                }
+              ],
+              "attrs": {
+                "function": "zero_words"
+              }
+            },
+            {
+              "op": "call",
+              "args": [
+                "v9",
+                "v2",
+                "v10",
+                "v11"
+              ],
+              "out": [
+                {
+                  "name": "v12",
+                  "type": "u32"
+                }
+              ],
+              "attrs": {
+                "function": "decode64"
+              }
+            }
+          ],
+          "constants": [
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v4",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 128
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v5",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 456
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v7",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 384
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v10",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 3848
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v11",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "value": 1
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v13",
+                  "type": "u32"
+                }
+              ],
+              "attrs": {
+                "value": 0
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v15",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 392
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v18",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "value": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "margin",
+          "ops": 18,
+          "term": {
+            "op": "branch",
+            "cond": "v40",
+            "then": {
+              "target": "columns",
+              "args": [
+                "v21",
+                "v22",
+                "v23",
+                "v41"
+              ]
+            },
+            "else": {
+              "target": "failure",
+              "args": [
+                "v38"
+              ]
+            }
+          },
+          "calls": [
+            {
+              "op": "call",
+              "args": [
+                "v22",
+                "v28",
+                "v27"
+              ],
+              "out": [
+                {
+                  "name": "v29",
+                  "type": "u32"
+                }
+              ],
+              "attrs": {
+                "function": "set2432"
+              }
+            },
+            {
+              "op": "call",
+              "args": [
+                "v22",
+                "v36",
+                "v35"
+              ],
+              "out": [
+                {
+                  "name": "v37",
+                  "type": "u32"
+                }
+              ],
+              "attrs": {
+                "function": "shl2432"
+              }
+            }
+          ],
+          "constants": [
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v24",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 3848
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v25",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 8
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v28",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 1040
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v30",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 3848
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v31",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 16
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v34",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "value": 149
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v36",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 1040
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v39",
+                  "type": "u32"
+                }
+              ],
+              "attrs": {
+                "value": 0
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v41",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 0
+              }
+            }
+          ]
+        },
+        {
+          "id": "columns",
+          "ops": 2,
+          "term": {
+            "op": "branch",
+            "cond": "v47",
+            "then": {
+              "target": "column",
+              "args": [
+                "v42",
+                "v43",
+                "v44",
+                "v45"
+              ]
+            },
+            "else": {
+              "target": "finish",
+              "args": [
+                "v43"
+              ]
+            }
+          },
+          "calls": [],
+          "constants": [
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v46",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 48
+              }
+            }
+          ]
+        },
+        {
+          "id": "column",
+          "ops": 46,
+          "term": {
+            "op": "branch",
+            "cond": "v97",
+            "then": {
+              "target": "accumulate",
+              "args": [
+                "v48",
+                "v49",
+                "v50",
+                "v51"
+              ]
+            },
+            "else": {
+              "target": "unsupported",
+              "args": []
+            }
+          },
+          "calls": [
+            {
+              "op": "call",
+              "args": [
+                "v55",
+                "v49",
+                "v70",
+                "v71"
+              ],
+              "out": [
+                {
+                  "name": "v72",
+                  "type": "u32"
+                }
+              ],
+              "attrs": {
+                "function": "decode64"
+              }
+            },
+            {
+              "op": "call",
+              "args": [
+                "v48",
+                "v73",
+                "v51"
+              ],
+              "out": [
+                {
+                  "name": "v74",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "function": "load_word32"
+              }
+            },
+            {
+              "op": "call",
+              "args": [
+                "v74",
+                "v49",
+                "v75"
+              ],
+              "out": [
+                {
+                  "name": "v76",
+                  "type": "u32"
+                }
+              ],
+              "attrs": {
+                "function": "decode32"
+              }
+            },
+            {
+              "op": "call",
+              "args": [
+                "v48",
+                "v80",
+                "v79"
+              ],
+              "out": [
+                {
+                  "name": "v81",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "function": "load_word32"
+              }
+            },
+            {
+              "op": "call",
+              "args": [
+                "v81",
+                "v49",
+                "v82"
+              ],
+              "out": [
+                {
+                  "name": "v83",
+                  "type": "u32"
+                }
+              ],
+              "attrs": {
+                "function": "decode32"
+              }
+            }
+          ],
+          "constants": [
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v52",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 8
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v56",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "value": 52
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v58",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "value": 2047
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v60",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "value": 4503599627370495
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v62",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "value": 1023
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v64",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "value": 1023
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v66",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "value": 9007
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v70",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 3776
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v71",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "value": 0
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v73",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 64
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v75",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 3800
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v78",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 48
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v80",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 64
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v82",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 3824
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v85",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 24
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v87",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 3776
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v88",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 0
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v91",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "value": 0
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v94",
+                  "type": "u32"
+                }
+              ],
+              "attrs": {
+                "value": 0
+              }
+            }
+          ]
+        },
+        {
+          "id": "accumulate",
+          "ops": 17,
+          "term": {
+            "op": "branch",
+            "cond": "v118",
+            "then": {
+              "target": "next",
+              "args": [
+                "v98",
+                "v99",
+                "v100",
+                "v101"
+              ]
+            },
+            "else": {
+              "target": "failure",
+              "args": [
+                "v116"
+              ]
+            }
+          },
+          "calls": [
+            {
+              "op": "call",
+              "args": [
+                "v99",
+                "v105",
+                "v106",
+                "v111"
+              ],
+              "out": [
+                {
+                  "name": "v112",
+                  "type": "u32"
+                }
+              ],
+              "attrs": {
+                "function": "accumulate_product2432"
+              }
+            },
+            {
+              "op": "call",
+              "args": [
+                "v99",
+                "v113",
+                "v114",
+                "v104"
+              ],
+              "out": [
+                {
+                  "name": "v115",
+                  "type": "u32"
+                }
+              ],
+              "attrs": {
+                "function": "accumulate_product2432"
+              }
+            }
+          ],
+          "constants": [
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v102",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 392
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v105",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 3776
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v106",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 3800
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v107",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "value": 1
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v109",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "value": 0
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v110",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "value": 1
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v113",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 3776
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v114",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 3824
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v117",
+                  "type": "u32"
+                }
+              ],
+              "attrs": {
+                "value": 0
+              }
+            }
+          ]
+        },
+        {
+          "id": "next",
+          "ops": 2,
+          "term": {
+            "op": "jump",
+            "target": "columns",
+            "args": [
+              "v119",
+              "v120",
+              "v121",
+              "v124"
+            ]
+          },
+          "calls": [],
+          "constants": [
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v123",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "finish",
+          "ops": 57,
+          "term": {
+            "op": "branch",
+            "cond": "v182",
+            "then": {
+              "target": "complete",
+              "args": [
+                "v125"
+              ]
+            },
+            "else": {
+              "target": "failure",
+              "args": [
+                "v180"
+              ]
+            }
+          },
+          "calls": [
+            {
+              "op": "call",
+              "args": [
+                "v125",
+                "v126",
+                "v127"
+              ],
+              "out": [
+                {
+                  "name": "v128",
+                  "type": "u32"
+                }
+              ],
+              "attrs": {
+                "function": "copy2432"
+              }
+            },
+            {
+              "op": "call",
+              "args": [
+                "v125",
+                "v129",
+                "v130"
+              ],
+              "out": [
+                {
+                  "name": "v131",
+                  "type": "u32"
+                }
+              ],
+              "attrs": {
+                "function": "add2432"
+              }
+            },
+            {
+              "op": "call",
+              "args": [
+                "v125",
+                "v133",
+                "v134"
+              ],
+              "out": [
+                {
+                  "name": "v135",
+                  "type": "u32"
+                }
+              ],
+              "attrs": {
+                "function": "add2432"
+              }
+            },
+            {
+              "op": "call",
+              "args": [
+                "v125",
+                "v137",
+                "v138"
+              ],
+              "out": [
+                {
+                  "name": "v139",
+                  "type": "u32"
+                }
+              ],
+              "attrs": {
+                "function": "copy2432"
+              }
+            },
+            {
+              "op": "call",
+              "args": [
+                "v125",
+                "v142",
+                "v141"
+              ],
+              "out": [
+                {
+                  "name": "v143",
+                  "type": "u32"
+                }
+              ],
+              "attrs": {
+                "function": "mul2432_u64"
+              }
+            },
+            {
+              "op": "call",
+              "args": [
+                "v125",
+                "v145",
+                "v146"
+              ],
+              "out": [
+                {
+                  "name": "v147",
+                  "type": "u32"
+                }
+              ],
+              "attrs": {
+                "function": "copy2432"
+              }
+            },
+            {
+              "op": "call",
+              "args": [
+                "v125",
+                "v150",
+                "v149"
+              ],
+              "out": [
+                {
+                  "name": "v151",
+                  "type": "u32"
+                }
+              ],
+              "attrs": {
+                "function": "mul2432_u64"
+              }
+            },
+            {
+              "op": "call",
+              "args": [
+                "v125",
+                "v153",
+                "v154"
+              ],
+              "out": [
+                {
+                  "name": "v155",
+                  "type": "u32"
+                }
+              ],
+              "attrs": {
+                "function": "copy2432"
+              }
+            },
+            {
+              "op": "call",
+              "args": [
+                "v125",
+                "v158",
+                "v157"
+              ],
+              "out": [
+                {
+                  "name": "v159",
+                  "type": "u32"
+                }
+              ],
+              "attrs": {
+                "function": "mul2432_u64"
+              }
+            },
+            {
+              "op": "call",
+              "args": [
+                "v125",
+                "v161",
+                "v162"
+              ],
+              "out": [
+                {
+                  "name": "v163",
+                  "type": "u32"
+                }
+              ],
+              "attrs": {
+                "function": "add2432"
+              }
+            },
+            {
+              "op": "call",
+              "args": [
+                "v125",
+                "v166",
+                "v165"
+              ],
+              "out": [
+                {
+                  "name": "v167",
+                  "type": "u32"
+                }
+              ],
+              "attrs": {
+                "function": "set2432"
+              }
+            },
+            {
+              "op": "call",
+              "args": [
+                "v125",
+                "v170",
+                "v169"
+              ],
+              "out": [
+                {
+                  "name": "v171",
+                  "type": "u32"
+                }
+              ],
+              "attrs": {
+                "function": "mul2432_u64"
+              }
+            },
+            {
+              "op": "call",
+              "args": [
+                "v125",
+                "v174",
+                "v173"
+              ],
+              "out": [
+                {
+                  "name": "v175",
+                  "type": "u32"
+                }
+              ],
+              "attrs": {
+                "function": "shl2432"
+              }
+            },
+            {
+              "op": "call",
+              "args": [
+                "v125",
+                "v177",
+                "v178"
+              ],
+              "out": [
+                {
+                  "name": "v179",
+                  "type": "u32"
+                }
+              ],
+              "attrs": {
+                "function": "add2432"
+              }
+            }
+          ],
+          "constants": [
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v126",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 736
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v127",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 128
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v129",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 736
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v130",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 432
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v133",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 432
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v134",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 1040
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v137",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 1648
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v138",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 128
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v141",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "value": 9007199254740893
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v142",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 1648
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v145",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 1952
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v146",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 432
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v149",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "value": 9007199254740893
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v150",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 1952
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v153",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 1344
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v154",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 736
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v157",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "value": 99
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v158",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 1344
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v161",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 1952
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v162",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 1344
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v165",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "value": 9007199254740893
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v166",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 2256
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v169",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "value": 196
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v170",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 2256
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v173",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "value": 149
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v174",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 2256
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v177",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 1952
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v178",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 2256
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v181",
+                  "type": "u32"
+                }
+              ],
+              "attrs": {
+                "value": 0
+              }
+            }
+          ]
+        },
+        {
+          "id": "complete",
+          "ops": 11,
+          "term": {
+            "op": "ret",
+            "values": [
+              "v193"
+            ]
+          },
+          "calls": [
+            {
+              "op": "call",
+              "args": [
+                "v183",
+                "v184",
+                "v185"
+              ],
+              "out": [
+                {
+                  "name": "v186",
+                  "type": "u32"
+                }
+              ],
+              "attrs": {
+                "function": "cmp2432"
+              }
+            }
+          ],
+          "constants": [
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v184",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 1648
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v185",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 1952
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v187",
+                  "type": "u32"
+                }
+              ],
+              "attrs": {
+                "value": 1
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v189",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "value": 1
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v190",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "value": 0
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v192",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 104
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v193",
+                  "type": "u32"
+                }
+              ],
+              "attrs": {
+                "value": 0
+              }
+            }
+          ]
+        },
+        {
+          "id": "unsupported",
+          "ops": 1,
+          "term": {
+            "op": "ret",
+            "values": [
+              "v194"
+            ]
+          },
+          "calls": [],
+          "constants": [
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v194",
+                  "type": "u32"
+                }
+              ],
+              "attrs": {
+                "value": 2
+              }
+            }
+          ]
+        },
+        {
+          "id": "failure",
+          "ops": 0,
+          "term": {
+            "op": "ret",
+            "values": [
+              "v195"
+            ]
+          },
+          "calls": [],
+          "constants": []
+        }
+      ]
+    },
+    {
+      "name": "guard379_field_u2432_v1",
+      "params": [
+        {
+          "name": "v1",
+          "type": "readbuf"
+        },
+        {
+          "name": "v2",
+          "type": "mutbuf"
+        }
+      ],
+      "blocks": [
+        {
+          "id": "entry",
+          "ops": 7,
+          "term": {
+            "op": "branch",
+            "cond": "v9",
+            "then": {
+              "target": "header",
+              "args": [
+                "v1",
+                "v2"
+              ]
+            },
+            "else": {
+              "target": "format",
+              "args": []
+            }
+          },
+          "calls": [],
+          "constants": [
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v4",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 148864
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v7",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 231296
+              }
+            }
+          ]
+        },
+        {
+          "id": "header",
+          "ops": 39,
+          "term": {
+            "op": "branch",
+            "cond": "v50",
+            "then": {
+              "target": "initialize",
+              "args": [
+                "v10",
+                "v11"
+              ]
+            },
+            "else": {
+              "target": "format",
+              "args": []
+            }
+          },
+          "calls": [],
+          "constants": [
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v12",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 0
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v14",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "value": 827798343
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v16",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 8
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v18",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "value": 1
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v21",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 16
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v23",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "value": 48
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v26",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 24
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v28",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "value": 354
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v31",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 32
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v33",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "value": 379
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v36",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 40
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v38",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "value": 1223
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v41",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 48
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v43",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "value": 148864
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v46",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 56
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v48",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "value": 0
+              }
+            }
+          ]
+        },
+        {
+          "id": "initialize",
+          "ops": 24,
+          "term": {
+            "op": "branch",
+            "cond": "v70",
+            "then": {
+              "target": "structured",
+              "args": [
+                "v51",
+                "v52"
+              ]
+            },
+            "else": {
+              "target": "failure",
+              "args": [
+                "v68"
+              ]
+            }
+          },
+          "calls": [
+            {
+              "op": "call",
+              "args": [
+                "v52",
+                "v53",
+                "v54"
+              ],
+              "out": [
+                {
+                  "name": "v55",
+                  "type": "u32"
+                }
+              ],
+              "attrs": {
+                "function": "zero_words"
+              }
+            },
+            {
+              "op": "call",
+              "args": [
+                "v51"
+              ],
+              "out": [
+                {
+                  "name": "v68",
+                  "type": "u32"
+                }
+              ],
+              "attrs": {
+                "function": "field_structure379"
+              }
+            }
+          ],
+          "constants": [
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v53",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 0
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v54",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 28912
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v56",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "value": 827274055
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v57",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 0
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v58",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "value": 1
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v59",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 8
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v60",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "value": 379
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v61",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 16
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v62",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "value": 1
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v63",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 32
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v64",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "value": 1223
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v65",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 72
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v66",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "value": 354
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v67",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 88
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v69",
+                  "type": "u32"
+                }
+              ],
+              "attrs": {
+                "value": 0
+              }
+            }
+          ]
+        },
+        {
+          "id": "structured",
+          "ops": 7,
+          "term": {
+            "op": "jump",
+            "target": "rows",
+            "args": [
+              "v71",
+              "v72",
+              "v77"
+            ]
+          },
+          "calls": [],
+          "constants": [
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v73",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "value": 24
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v74",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 64
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v75",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "value": 1
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v76",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 96
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v77",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 0
+              }
+            }
+          ]
+        },
+        {
+          "id": "rows",
+          "ops": 2,
+          "term": {
+            "op": "branch",
+            "cond": "v82",
+            "then": {
+              "target": "row_header",
+              "args": [
+                "v78",
+                "v79",
+                "v80"
+              ]
+            },
+            "else": {
+              "target": "budget",
+              "args": [
+                "v78",
+                "v79"
+              ]
+            }
+          },
+          "calls": [],
+          "constants": [
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v81",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 354
+              }
+            }
+          ]
+        },
+        {
+          "id": "row_header",
+          "ops": 15,
+          "term": {
+            "op": "branch",
+            "cond": "v100",
+            "then": {
+              "target": "row",
+              "args": [
+                "v83",
+                "v84",
+                "v85",
+                "v89"
+              ]
+            },
+            "else": {
+              "target": "unsupported",
+              "args": []
+            }
+          },
+          "calls": [],
+          "constants": [
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v86",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 416
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v88",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 1600
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v91",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 400
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v95",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 408
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v98",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "value": 0
+              }
+            }
+          ]
+        },
+        {
+          "id": "row",
+          "ops": 3,
+          "term": {
+            "op": "branch",
+            "cond": "v107",
+            "then": {
+              "target": "record",
+              "args": [
+                "v101",
+                "v102",
+                "v103"
+              ]
+            },
+            "else": {
+              "target": "failure",
+              "args": [
+                "v105"
+              ]
+            }
+          },
+          "calls": [
+            {
+              "op": "call",
+              "args": [
+                "v101",
+                "v102",
+                "v104"
+              ],
+              "out": [
+                {
+                  "name": "v105",
+                  "type": "u32"
+                }
+              ],
+              "attrs": {
+                "function": "protected_row2432"
+              }
+            }
+          ],
+          "constants": [
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v106",
+                  "type": "u32"
+                }
+              ],
+              "attrs": {
+                "value": 0
+              }
+            }
+          ]
+        },
+        {
+          "id": "record",
+          "ops": 9,
+          "term": {
+            "op": "branch",
+            "cond": "v119",
+            "then": {
+              "target": "next",
+              "args": [
+                "v108",
+                "v109",
+                "v110"
+              ]
+            },
+            "else": {
+              "target": "failure",
+              "args": [
+                "v117"
+              ]
+            }
+          },
+          "calls": [
+            {
+              "op": "call",
+              "args": [
+                "v109",
+                "v114",
+                "v115",
+                "v116"
+              ],
+              "out": [
+                {
+                  "name": "v117",
+                  "type": "u32"
+                }
+              ],
+              "attrs": {
+                "function": "save_comparison2432"
+              }
+            }
+          ],
+          "constants": [
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v111",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 640
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v113",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 4096
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v116",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "value": 0
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v118",
+                  "type": "u32"
+                }
+              ],
+              "attrs": {
+                "value": 0
+              }
+            }
+          ]
+        },
+        {
+          "id": "next",
+          "ops": 17,
+          "term": {
+            "op": "jump",
+            "target": "rows",
+            "args": [
+              "v120",
+              "v121",
+              "v124"
+            ]
+          },
+          "calls": [],
+          "constants": [
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v123",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 1
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v125",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 104
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v128",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 40
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v129",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 48
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v132",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 48
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v133",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 32
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v136",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 32
+              }
+            }
+          ]
+        },
+        {
+          "id": "budget",
+          "ops": 3,
+          "term": {
+            "op": "branch",
+            "cond": "v141",
+            "then": {
+              "target": "budget_record",
+              "args": [
+                "v138"
+              ]
+            },
+            "else": {
+              "target": "failure",
+              "args": [
+                "v139"
+              ]
+            }
+          },
+          "calls": [
+            {
+              "op": "call",
+              "args": [
+                "v137",
+                "v138"
+              ],
+              "out": [
+                {
+                  "name": "v139",
+                  "type": "u32"
+                }
+              ],
+              "attrs": {
+                "function": "parent_budget2432"
+              }
+            }
+          ],
+          "constants": [
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v140",
+                  "type": "u32"
+                }
+              ],
+              "attrs": {
+                "value": 0
+              }
+            }
+          ]
+        },
+        {
+          "id": "budget_record",
+          "ops": 6,
+          "term": {
+            "op": "branch",
+            "cond": "v148",
+            "then": {
+              "target": "complete",
+              "args": [
+                "v142"
+              ]
+            },
+            "else": {
+              "target": "failure",
+              "args": [
+                "v146"
+              ]
+            }
+          },
+          "calls": [
+            {
+              "op": "call",
+              "args": [
+                "v142",
+                "v143",
+                "v144",
+                "v145"
+              ],
+              "out": [
+                {
+                  "name": "v146",
+                  "type": "u32"
+                }
+              ],
+              "attrs": {
+                "function": "save_comparison2432"
+              }
+            }
+          ],
+          "constants": [
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v143",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 230656
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v144",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "value": 354
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v145",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "value": 1
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v147",
+                  "type": "u32"
+                }
+              ],
+              "attrs": {
+                "value": 0
+              }
+            }
+          ]
+        },
+        {
+          "id": "complete",
+          "ops": 22,
+          "term": {
+            "op": "ret",
+            "values": [
+              "v166"
+            ]
+          },
+          "calls": [
+            {
+              "op": "call",
+              "args": [
+                "v149",
+                "v159",
+                "v160"
+              ],
+              "out": [
+                {
+                  "name": "v161",
+                  "type": "u32"
+                }
+              ],
+              "attrs": {
+                "function": "zero_words"
+              }
+            }
+          ],
+          "constants": [
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v150",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 104
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v152",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 56
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v153",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 32
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v156",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 32
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v157",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "value": 379
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v158",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 80
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v159",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 128
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v160",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 496
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v162",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "value": 0
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v163",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 104
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v164",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "value": 1
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v165",
+                  "type": "usize"
+                }
+              ],
+              "attrs": {
+                "value": 24
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v166",
+                  "type": "u32"
+                }
+              ],
+              "attrs": {
+                "value": 0
+              }
+            }
+          ]
+        },
+        {
+          "id": "format",
+          "ops": 1,
+          "term": {
+            "op": "ret",
+            "values": [
+              "v167"
+            ]
+          },
+          "calls": [],
+          "constants": [
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v167",
+                  "type": "u32"
+                }
+              ],
+              "attrs": {
+                "value": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "unsupported",
+          "ops": 1,
+          "term": {
+            "op": "ret",
+            "values": [
+              "v168"
+            ]
+          },
+          "calls": [],
+          "constants": [
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "v168",
+                  "type": "u32"
+                }
+              ],
+              "attrs": {
+                "value": 2
+              }
+            }
+          ]
+        },
+        {
+          "id": "failure",
+          "ops": 0,
+          "term": {
+            "op": "ret",
+            "values": [
+              "v169"
+            ]
+          },
+          "calls": [],
+          "constants": []
+        }
+      ]
+    }
+  ],
+  "arithmetic": {
+    "get32": 16,
+    "put32": 23,
+    "zero456": 4567,
+    "mul76_success": 5489,
+    "row_unconditional_lower_bound": 28955,
+    "rows": 354,
+    "whole_field_lower_bound": 10250070,
+    "official_single_call_fuel": 10000000,
+    "excess": 250070
+  },
+  "interpretation": "Block/operation counts extracted from saved JSON only; no Core/author/VM/reference invoked. Lower bound assumes successful completion of all rows; failures earlier are not success. Hia confirmed integer totals only, not full tick-source re-review."
+}

@@ -3,7 +3,9 @@ include!("../../../hia/cargo_fd_build.rs");
 include!("../../../hia/cargo_sqlite_durable_session_v6.rs");
 include!("../../../hia/cargo_sqlite_owned_resource_v7.rs");
 
-#[cfg(feature = "gaussian-pairwise-frame")]
+// Keep the literal helper closure in dep-info in every feature mode.
+// Native admission and link effects remain feature-gated at the call site.
+#[allow(dead_code)]
 mod gaussian_owned {
     include!("../../../hia/cargo_owned_build.rs");
 }

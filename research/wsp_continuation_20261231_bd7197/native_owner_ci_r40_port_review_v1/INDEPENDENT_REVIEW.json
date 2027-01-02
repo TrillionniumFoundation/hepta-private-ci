@@ -1,0 +1,172 @@
+{
+  "schema": "hepta.native-owner-ci.r40-independent-review.v1",
+  "review_pass": true,
+  "source_eligible": true,
+  "baseline_commit": "29289bb07b4e9609dda88c419b6aabdbf523c941",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "patch_tree": "2443e5fb573b4b39c571b241e37fb4120055a439",
+  "patch_files": [
+    {
+      "path": "codex-rs/utils/hia-native/build.rs",
+      "old": {
+        "path": "codex-rs/utils/hia-native/build.rs",
+        "blob": "8d799e37fc92b2823fc8239435abb660b1f860a3",
+        "bytes": 20089,
+        "sha256": "f6063e5520c65003f0feb2c7cde6de352808858a203c7fa730a24430a94caf28",
+        "ref": "29289bb07b4e9609dda88c419b6aabdbf523c941"
+      },
+      "new": {
+        "blob": "e9ba1f60564cda19de7f42beeabd71484180d74a",
+        "bytes": 20211,
+        "sha256": "d4448074e5a92116dfa33572ea8ced29dfa34968df6692e9e971295e9451b71f"
+      }
+    },
+    {
+      "path": "hia/tests/test_target_provenance.py",
+      "old": {
+        "path": "hia/tests/test_target_provenance.py",
+        "blob": "d09254073eb75cc1a4e8b2f013284d15d6cd3dd3",
+        "bytes": 31749,
+        "sha256": "504b6f23c56f07bb863c7aff49e91879e5837007f580977b617e0b811e62b6cc",
+        "ref": "29289bb07b4e9609dda88c419b6aabdbf523c941"
+      },
+      "new": {
+        "blob": "e0ddb163e548963a7a5d18de37fff07fdbe6c6ec",
+        "bytes": 32335,
+        "sha256": "02f0088f5af37bc2664656032397600fb20ad58eca29f90b0b180d452c9483cd"
+      }
+    }
+  ],
+  "findings": [
+    {
+      "code": "OLD_FULL_LEAF_IS_NOT_R40_PATCH",
+      "status": "resolved_by_rebase",
+      "details": "The original Hia build.rs candidate is based on a507 and omits R40's forecast declaration/call. It must not replace the R40 leaf. New build e9ba1f60564cda19de7f42beeabd71484180d74a changes only the frame-module attribute/comment block."
+    },
+    {
+      "code": "LITERAL_CLOSURE_WITH_FEATURE_OFF",
+      "status": "source_supported",
+      "details": "Pinned helper_closures recursively requires literal includes independently of cfg. Keeping gaussian_owned compiled supplies the same cargo_owned_build.rs and cargo_owned_object.rs physical file closure in feature-off configurations. Actual rustc dep-info verification remains an unexecuted CI obligation here."
+    },
+    {
+      "code": "NO_NATIVE_AUTHORITY_EXPANSION",
+      "status": "pass",
+      "details": "The full fn main suffix is byte-identical; both frame/forecast calls retain their exact cfg. Both helpers, allocator profile/owned receipts/ELF/link/producer checks, Cargo feature dependencies, provenance gate and workflow are unchanged. #[allow(dead_code)] suppresses unused declarations only; no function is invoked by module inclusion."
+    },
+    {
+      "code": "NEGATIVE_TESTS_RETAIN_REQUIRED_CLOSURE",
+      "status": "pass",
+      "details": "Existing current-build test still compiles and consumes actual rustc dep-info when CI runs it. Both owned helper file_records are required. Removing each actual dependency must raise from provenance.products; dep-info restores in finally. Original v7 missing-helper/failed ACTIVE claim is retained."
+    }
+  ],
+  "feature_matrix": [
+    {
+      "features": "neither owned feature",
+      "compiled_owned_modules": [
+        "gaussian_owned"
+      ],
+      "owned_calls": []
+    },
+    {
+      "features": "frame only",
+      "compiled_owned_modules": [
+        "gaussian_owned"
+      ],
+      "owned_calls": [
+        "gaussian_pairwise_frame"
+      ]
+    },
+    {
+      "features": "forecast only",
+      "compiled_owned_modules": [
+        "gaussian_owned",
+        "gaussian_forecast_owned"
+      ],
+      "owned_calls": [
+        "gaussian_pairwise_forecast"
+      ]
+    },
+    {
+      "features": "frame and forecast",
+      "compiled_owned_modules": [
+        "gaussian_owned",
+        "gaussian_forecast_owned"
+      ],
+      "owned_calls": [
+        "gaussian_pairwise_frame",
+        "gaussian_pairwise_forecast"
+      ]
+    }
+  ],
+  "unchanged_gate_identity": {
+    "path": "hia/target_provenance.py",
+    "blob": "b91f13e275c120e6731acce997d251f32f06f8ba",
+    "bytes": 30686,
+    "sha256": "233d9ccdcd5364a94004a5a7c8da1f22e34b314ba2567e1ccd36672d5749c039",
+    "ref": "29289bb07b4e9609dda88c419b6aabdbf523c941"
+  },
+  "unchanged_helpers": [
+    {
+      "path": "hia/cargo_owned_build.rs",
+      "blob": "400ae3afae2f3d2d05e124fa4a0cf9c4bb484e69",
+      "bytes": 7268,
+      "sha256": "cdc3a0b3295a45c1fe9547b0123c616dc0e419e35e8d18a84c7bb1c7cbe2f0e6",
+      "ref": "29289bb07b4e9609dda88c419b6aabdbf523c941"
+    },
+    {
+      "path": "hia/cargo_owned_object.rs",
+      "blob": "f47645f9a0e07fde90c0637322da86ce437a3b8a",
+      "bytes": 8365,
+      "sha256": "b7a1826b10b4e2f24261093171571534eebf3b0dc94421a0da04ee35e9c61638",
+      "ref": "29289bb07b4e9609dda88c419b6aabdbf523c941"
+    }
+  ],
+  "actual_metadata": {
+    "result": {
+      "bytes": 2979,
+      "sha256": "c4abe31c86a8f334422026652900d6bea7df530680a70dcfc6cfc74f0c056e9a"
+    },
+    "records": {
+      "bytes": 16632,
+      "sha256": "6cba844027181744e5467ee21fbdf920f25e13b9be99d90fb604fd4172911228"
+    },
+    "exit_code": 0,
+    "source_files": 25,
+    "literal_closure_files": 18,
+    "gate_cases": 11,
+    "returns": 1,
+    "expected_rejections": 10,
+    "unchanged_other_test_methods": 24,
+    "full_main_byte_identical": true,
+    "source_before_after_identical": true,
+    "tool_chunk": "878592",
+    "compiler_calls": 0,
+    "native_calls": 0,
+    "H_calls": 0
+  },
+  "execution_scope": {
+    "actual_25_case_rustc_regression": false,
+    "full_workflow": false,
+    "rustc": false,
+    "cargo": false,
+    "native": false,
+    "scientific_execution_admitted": false,
+    "remote_refs_written": false
+  },
+  "limitations": [
+    "Synthetic .d strings exercise the exact unchanged Python gate but are not observations produced by rustc.",
+    "The author diagnosis identifies a static cfg/literal-closure mismatch; this review does not reconstruct missing temporary dep-info from the failed CI jobs.",
+    "After Root applies the two exact leaves to R40, the original workflow and complete compiler regression must run; this report is not their successful result.",
+    "The patch preserves the complete R40 forecast implementation. Applying the original old-based whole build.rs would lose it and is rejected."
+  ],
+  "original_hia_patch": {
+    "tree": "77a604cea8285adfe7d672ea88b620a19643f861",
+    "delivery_tree": "99ea72a117177feb068da5c4385c7780b57ad50c",
+    "diagnosis_blob": "844aa870626058ac592f124e0c6c4468173daf47",
+    "old_based_build_blob": "76a89b4a49216235ad94340d08355d990c923c3d"
+  },
+  "derived_diff": {
+    "bytes": 1843,
+    "sha256": "328ead234f04745809b35071f947d80d6208fab13dc0ae01a3eb018e64f5cb5d"
+  }
+}
