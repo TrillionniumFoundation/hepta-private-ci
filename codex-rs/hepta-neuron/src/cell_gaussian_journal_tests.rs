@@ -604,5 +604,20 @@ fn linked_observe_fixture_commits_full_state_and_reopen_derives_the_next_request
 #[path = "cell_gaussian_failure_tests.rs"]
 mod failure;
 
+#[path = "cell_gaussian_lineage_journal_tests.rs"]
+mod lineage;
+
 #[path = "cell_gaussian_source_fence_tests.rs"]
 mod source_fence;
+
+#[path = "cell_gaussian_migration_plan_tests.rs"]
+mod migration_plan;
+
+#[path = "cell_gaussian_genesis_tests.rs"]
+mod migration_genesis;
+
+#[path = "cell_gaussian_origin_tests.rs"]
+mod migration_origin;
+
+#[path = "cell_gaussian_lineage_fence_tests.rs"]
+mod lineage_fence;

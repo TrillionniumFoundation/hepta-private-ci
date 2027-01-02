@@ -1,0 +1,23 @@
+# 根审阅与独立测试范围
+
+本次将原成功 run 53312152658 的实际末态机械安装到 ec94583e 的后继，不重新生成模型、reply 或 source capsule。根完整审阅了 G0–G4 的29个生产文件差异与新增模块，独立审阅者另完整读8个测试文件（73,212字节）并与发布清单核对。未发现阻止按原受测字节晋升的新增问题。
+
+## 测试实际覆盖
+
+7个新增测试文件包含27个结构测试：lineage6项、plan/payload5项、genesis6项、origin4项、lineage fence6项。旧cell_gaussian_journal_tests.rs只新增5个模块接线，原11项及helper保持。原52项执行另含既有兼容性测试，不能描述为8文件新执行52项；本次审阅新增测试运行0。
+
+迁移计划测试中的target_and_reply明确生成synthetic shape reply，不执行prior arithmetic。first_return_fixture重绑定既有fixture的nonce并核其余数值字节不变，不是新worker回执。genesis测试使用真实临时File和FileAnchorWitnessStore；私有bootstrap后的writable仍实际返回OwnerUnavailable。checked和FixtureValue遇错panic，没有吞错默认成功。
+
+returned_lineage_cannot_partially_install_a_migration_genesis在拒绝安装后检查原空owner仍可写，同时核snapshot未变、lineage为None。这不是迁移目标获得可写权限。
+
+## 两处精确边界
+
+lineage_fence_lost_witness_ack_requires_original_recovery_and_no_reappend所用FailOnce在调用真实inner CAS前返回Unavailable。它覆盖journal frame已经写入而witness CAS未成功／未确认时的原恢复和不重复追加。它没有独立注入“inner CAS成功后返回ACK丢失”的故障点。
+
+名称含every changed extent的payload测试定向修改四个位置并追加尾字节；不将它表述为逐字节穷举。源码和原始结果保持，解释按实际注入点与断言限定。
+
+## 晋升与资格
+
+37份目标源码在原配置Codespell2.4.3定向扫描中exit0。原13条命令/52项的Linux featureless library资格由相同完整Neuron树、实际依赖和构建配置承接；现行CALLERS、CI账本与required checks需要本分支实际集成结果。
+
+完整末态一次落地保持原测试对象，不构造未测试的中间组合。UnissuedGenesis、只读origin、source fence与表示误差计数保持各自权限，不发放clock/selection/worker或可写激活权限。native78、实际参数学习、下一任务采用、全费用收益及多代RSI均不由这次源码安装推出。

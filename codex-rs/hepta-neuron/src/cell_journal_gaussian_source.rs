@@ -76,6 +76,7 @@ impl<W: AnchorWitnessStore> CellOwnerJournalV1<W, CellGaussianKernelV1> {
             return Err(CellExecutionError::InferencePending);
         }
         let live = self.owner.snapshot(scope)?;
+        let live_lineage = self.owner.gaussian_lineage(scope)?.cloned();
         let spec = &self.specs[self.partition_index(scope)?];
         if live.definition_digest != spec.definition.semantic_digest()? {
             return Err(CellExecutionError::IncompatibleBundle);
@@ -217,6 +218,7 @@ impl<W: AnchorWitnessStore> CellOwnerJournalV1<W, CellGaussianKernelV1> {
             }
             if head != Some(expected_head)
                 || owner.snapshot(scope)? != live
+                || owner.gaussian_lineage(scope)? != live_lineage.as_ref()
                 || owner.pending_inference(scope)?.is_some()
                 || owner.pending_gaussian(scope)?.is_some()
             {

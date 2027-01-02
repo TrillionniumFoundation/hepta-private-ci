@@ -44,6 +44,9 @@ Cell体系可以把感知、记忆、预测、决策、行动及学习变成可�
 
 [主线迁移R1成功原件复核](migration48_success_review_r0/README_ZH.md)随后确认：固定48源、13条原命令、52个选中结构测试全部通过，原重导出修复保持；完整清单611项中只有这52项被选中。自有重复run在排队时取消。有限native78继续沿已有R4原运行接回，本次[排队时点观察](NATIVE78_R4_RUN_OBSERVATION_R0_ZH.md)不算编译或原生成功。更窄的单借用入口[静态备选](native78_export_candidate_r0/INDEPENDENT_REVIEW_ZH.md)已复核，当前不为相同面板另起运行。
 
+
+[实测迁移源码晋升](migration48_promotion_review_r0/REVIEW_ZH.md)进一步核对了固定feature ec94583e的完整Neuron及实际依赖树。37个mutable文件（15替换、22新增）按原实测末态安装到生产源码路径，11个immutable保持；预期src/crate树分别为00931c3956d86f2ab497c52deda1699297828eb7和26c35805bb68ed547970e2636bf1a29bd541899e。完整37项一次机械晋升保留原13命令/52例的实际源码身份，未制造未经测试的中间组合。新增的是lineage、source-owned plan/payload、unissued genesis只读恢复和origin/fence接线；UnissuedGenesis仍拒绝可写owner，不扩大原Linux featureless结构资格。当前CALLERS和CI修订继续由实际集成门禁验证。
+
 ## 3. 七类细胞的真实开发进展
 
 完整逐源证据见[CELL_SOURCE_AUDIT_ZH.md](CELL_SOURCE_AUDIT_ZH.md)。下表既有成绩来自固定仓库记录，本轮未重跑这些历史任务。
@@ -197,7 +200,7 @@ R2两段HIA完成896不同夹具、1792实际原生调用，零不匹配；cross
 
 | 优先级 | 工作 | 通过条件 |
 | --- | --- | --- |
-| P0 | 接续Gaussian prior78 native、48源迁移与ACT唯一主线 | 非平凡prior质量变化、完整joint、原typed caller/owner冷恢复和拒绝；不重复已通过的19源结构门 |
+| P0 | 接续Gaussian prior78 native、迁移后的采用接口与ACT主线 | 非平凡prior质量变化、完整joint、原typed caller/owner冷恢复和拒绝；不重复已通过的19源结构门 |
 | P0 | outcome→kernel-specific credit→参数 | 原行动状态、正确参数维度、内容改变；错位/置乱反馈对照 |
 | P0 | 监测接入原比较/预算owner | 冻结候选/参考/任务块/费用/轮次/K；同一结果占原位置；临时状态全部合法才原子写入 |
 | P0 | NextUse | 新run冷读新字节、产生行为和独立效果；回退不重复外部作用 |

@@ -131,7 +131,8 @@ impl<W: AnchorWitnessStore> CellOwnerJournalV1<W, Kernel> {
                 GenesisReceipt::Pair(receipt) => Some(receipt.clone()),
                 GenesisReceipt::Temporal(_)
                 | GenesisReceipt::Phase(_)
-                | GenesisReceipt::Forecast(_) => None,
+                | GenesisReceipt::Forecast(_)
+                | GenesisReceipt::GaussianUnissued(_) => None,
             })
             .ok_or(CellExecutionError::OperationConflict)
     }

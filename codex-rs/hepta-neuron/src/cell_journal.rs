@@ -54,6 +54,12 @@ pub use readback::CellOwnerJournalReadbackV1;
 
 #[path = "cell_journal_gaussian.rs"]
 mod gaussian;
+#[path = "cell_journal_gaussian_genesis.rs"]
+mod gaussian_genesis;
+#[path = "cell_journal_gaussian_migration.rs"]
+mod gaussian_migration;
+#[path = "cell_journal_gaussian_origin.rs"]
+mod gaussian_origin;
 #[path = "cell_journal_gaussian_prior.rs"]
 mod gaussian_prior;
 pub use gaussian_prior::CellGaussianPriorSourceV1;
@@ -88,6 +94,10 @@ mod fence_codec;
 mod gaussian_fence;
 #[path = "cell_journal_gaussian_fence_codec.rs"]
 mod gaussian_fence_codec;
+#[path = "cell_journal_gaussian_lineage_fence.rs"]
+mod gaussian_lineage_fence;
+pub(crate) use gaussian_lineage_fence::GaussianLineageFenceReceiptV2;
+pub(crate) use gaussian_lineage_fence::GaussianLineageFenceRequestV2;
 
 const MAGIC: &[u8; 8] = b"HPTACJ03";
 const HEADER_BYTES: usize = 40;
@@ -465,13 +475,16 @@ fn apply_frame<K: CellKernelV1>(
         if payload != genesis.payload {
             return Err(CellExecutionError::JournalCorrupt);
         }
-        return owner.install_genesis(&genesis.checkpoints);
+        return genesis.install(owner);
     }
     if payload.first() == Some(&fence_codec::TAG) {
         return fence_codec::apply_record(payload, specs, owner, frame);
     }
     if payload.first() == Some(&gaussian_fence_codec::TAG) {
         return gaussian_fence_codec::apply_record(payload, specs, owner, frame);
+    }
+    if payload.first() == Some(&gaussian_lineage_fence::TAG) {
+        return gaussian_lineage_fence::apply_record(payload, specs, owner, frame);
     }
     apply_record(payload, specs, owner)
 }

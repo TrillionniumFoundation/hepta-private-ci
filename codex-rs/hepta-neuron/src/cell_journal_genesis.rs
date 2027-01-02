@@ -17,6 +17,7 @@ pub(super) enum GenesisReceipt {
     Phase(CellPhaseCloneReceiptV1),
     Pair(CellPhasePairCloneReceiptV1),
     Forecast(CellPhaseForecastReceiptV1),
+    GaussianUnissued(super::gaussian_migration::UnissuedGaussianMigrationReceiptV1),
 }
 
 impl GenesisReceipt {
@@ -26,6 +27,7 @@ impl GenesisReceipt {
             Self::Phase(receipt) => receipt.genesis_digest,
             Self::Pair(receipt) => receipt.genesis_digest,
             Self::Forecast(receipt) => receipt.lineage.genesis_digest,
+            Self::GaussianUnissued(receipt) => receipt.identity(),
         }
     }
 }
@@ -34,6 +36,23 @@ pub(super) struct JournalGenesis<K: CellKernelV1> {
     pub(super) payload: Vec<u8>,
     pub(super) checkpoints: Vec<K::Checkpoint>,
     pub(super) receipt: GenesisReceipt,
+}
+
+impl<K: CellKernelV1> JournalGenesis<K> {
+    pub(super) fn install(
+        &self,
+        owner: &mut CellPartitionOwnerV1<K>,
+    ) -> Result<(), CellExecutionError> {
+        match &self.receipt {
+            GenesisReceipt::GaussianUnissued(receipt) => {
+                owner.install_unissued_gaussian_genesis(&self.checkpoints, receipt.lineage())
+            }
+            GenesisReceipt::Temporal(_)
+            | GenesisReceipt::Phase(_)
+            | GenesisReceipt::Pair(_)
+            | GenesisReceipt::Forecast(_) => owner.install_genesis(&self.checkpoints),
+        }
+    }
 }
 
 pub(super) fn header<K: CellKernelV1>(
@@ -170,7 +189,8 @@ impl<W: AnchorWitnessStore> CellOwnerJournalV1<W, TemporalTraceConfigV2> {
                 GenesisReceipt::Temporal(receipt) => Some(receipt.clone()),
                 GenesisReceipt::Phase(_)
                 | GenesisReceipt::Pair(_)
-                | GenesisReceipt::Forecast(_) => None,
+                | GenesisReceipt::Forecast(_)
+                | GenesisReceipt::GaussianUnissued(_) => None,
             })
             .ok_or(CellExecutionError::OperationConflict)
     }

@@ -25,6 +25,9 @@ use crate::TemporalTraceConfigV2;
 use crate::cell_owner::CellPartitionOwnerV1;
 use crate::journal_lock::LockedFile;
 
+#[path = "cell_gaussian_genesis_readback.rs"]
+mod gaussian_genesis;
+
 /// An immutable observation of the state at the original witness's head.
 /// Neither the view nor returned data authorizes inference or mutation.
 /// Replay uses the original typed kernel and defaults to the legacy Sparse
@@ -187,7 +190,8 @@ impl<W: AnchorWitnessStore> CellOwnerJournalReadbackV1<W, TemporalTraceConfigV2>
                 genesis::GenesisReceipt::Temporal(receipt) => Some(receipt.clone()),
                 genesis::GenesisReceipt::Phase(_)
                 | genesis::GenesisReceipt::Forecast(_)
-                | genesis::GenesisReceipt::Pair(_) => None,
+                | genesis::GenesisReceipt::Pair(_)
+                | genesis::GenesisReceipt::GaussianUnissued(_) => None,
             })
             .ok_or(CellExecutionError::OperationConflict)
     }

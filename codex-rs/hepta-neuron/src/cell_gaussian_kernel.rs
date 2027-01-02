@@ -86,6 +86,18 @@ impl CellGaussianKernelV1 {
         Digest32::of_bytes(&bytes)
     }
 
+    /// Content compatibility only; no arithmetic, clock or adoption authority.
+    pub(crate) fn check_prior_successor(&self, target: &Self) -> Result<(), CellExecutionError> {
+        if self.generation.get().checked_add(1) != Some(target.generation.get())
+            || self.normalization != target.normalization
+            || self.runtime != target.runtime
+            || self.worker != target.worker
+        {
+            return Err(CellExecutionError::IncompatibleBundle);
+        }
+        Ok(())
+    }
+
     pub(crate) fn model(&self) -> &[u8] {
         &self.model
     }
