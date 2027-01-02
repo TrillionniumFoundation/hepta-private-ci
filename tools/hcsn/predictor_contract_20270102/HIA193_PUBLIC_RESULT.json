@@ -1,0 +1,449 @@
+{
+  "schema": "hepta.b4.predictor-hia193-public-result.v1",
+  "derived_from_original_results": true,
+  "raw_argv_private": true,
+  "fixed_tested_head": "79e7114083ea185227c98df70ecda2505b87f0f9",
+  "published_patch_commit": "1fe6825160733003c27d63f6248a0a9cd7b8050c",
+  "qualification": "Rust HIA feature in actual original producer, role adapter and qualification executor; no durable owner writes or business results",
+  "jobs": {
+    "compiler_recovery": {
+      "id": "1a2d6ae13f3-2493-21ba",
+      "request_digest": "41dbbb13d9d4bdde698bf277de6e903bdf9b8d415fd11d651ef03fa40d69a5bd"
+    },
+    "build": {
+      "id": "1a2d6afe2f7-2493-21dd",
+      "request_digest": "d8b460621e5dfd14be7c7fcbb8419a777da62222f48d199feaadee359f16994a"
+    },
+    "regression": {
+      "id": "1a2d6b1757f-2493-21fd",
+      "request_digest": "288673b30007a05da2c921f24386c98c6d0789b8c965d4e5b62a88937ac49842"
+    }
+  },
+  "build_result": {
+    "automatic_retries": 0,
+    "bootstrap_generations": [
+      {
+        "generation": null,
+        "produced_sha256": "515c38463d19e40c88f136b70386902d5dfc9b6cc7ca8ddd2f18bee7a702aa3a"
+      },
+      {
+        "generation": null,
+        "produced_sha256": "515c38463d19e40c88f136b70386902d5dfc9b6cc7ca8ddd2f18bee7a702aa3a"
+      },
+      {
+        "generation": null,
+        "produced_sha256": "515c38463d19e40c88f136b70386902d5dfc9b6cc7ca8ddd2f18bee7a702aa3a"
+      }
+    ],
+    "build.stderr.log": {
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "build.stdout.log": {
+      "bytes": 4740,
+      "git_blob": "5d9bdb62b6cf9aa519d60e990334176212c474af",
+      "sha256": "54c9fa3d5446e82051d5efda22e940b307028a49d746f30b0d6b3a2fcdb6887e"
+    },
+    "build_exit_code": 0,
+    "build_report": {
+      "bytes": 1156041,
+      "git_blob": "a6a7a0be4b4fd1a17d5deb83f7752b8dd39e7d65",
+      "sha256": "a8ba953c10e1a3b8c1416db3d5460c7c9ce797628749867c1a8f792e24eec43b"
+    },
+    "child_limits": {
+      "address_space_bytes": 6442450944,
+      "cpu_seconds": 600,
+      "file_size_bytes": 536870912,
+      "wall_seconds": 840
+    },
+    "compiler_sha256": "515c38463d19e40c88f136b70386902d5dfc9b6cc7ca8ddd2f18bee7a702aa3a",
+    "driver": {
+      "bytes": 7852,
+      "git_blob": "a02522a20d0974aed8f1f320d19d222f9a1cb245",
+      "sha256": "50cc149bab02005c82ace63ae255c411c0ffef1154e882527ac5ba736bdc5af1"
+    },
+    "elapsed_seconds": 20.868785429003765,
+    "module_count": 193,
+    "platform_component_count": 2,
+    "qualification": "toolchain build only; Rust HIA producer/adapter/executor run is separate",
+    "schema": "hepta.b4.predictor-hia-build.v1",
+    "source_before_equals_after": true,
+    "status": "passed",
+    "stderr": {
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 4740,
+      "git_blob": "5d9bdb62b6cf9aa519d60e990334176212c474af",
+      "sha256": "54c9fa3d5446e82051d5efda22e940b307028a49d746f30b0d6b3a2fcdb6887e"
+    }
+  },
+  "regression": {
+    "automatic_retries": 0,
+    "child_limits": {
+      "address_space_bytes": 6442450944,
+      "cpu_seconds": 600,
+      "file_size_bytes": 536870912
+    },
+    "fixed_head": "79e7114083ea185227c98df70ecda2505b87f0f9",
+    "result": {
+      "backend": "Rust HIA feature",
+      "business_outcomes": 0,
+      "durable_owner_writes": 0,
+      "executor": {
+        "binary": {
+          "bytes": 52782992,
+          "git_blob": "099ed15667bcbab7e3f64437d0e5c2c22b639277",
+          "sha256": "76ee2f17f0bf82456518f0bcc71821a44673aa2d5d3fa58a0f9e99e5e63eb98c"
+        },
+        "crates": {
+          "codex_hepta_bellman_operator": {
+            "bytes": 12129400,
+            "git_blob": "52e8e4105a674f203b604da77cc1c8f1d3ebe350",
+            "sha256": "6f899ba0b451df034e79afec0a04b066186bf4deb10a91204f3df479d9ce49bc"
+          },
+          "codex_hepta_cell_roles": {
+            "bytes": 927092,
+            "git_blob": "ba496d7b3adbe06f000b866d2868f1ebf1a4f699",
+            "sha256": "2b72c2a75724af548402ea074cc302b48842ef88e8ffd6d7d87d391945fd7e23"
+          },
+          "codex_hepta_learning_artifacts": {
+            "bytes": 23649634,
+            "git_blob": "e943a9e9b7423321afb198da4adb76813629ff61",
+            "sha256": "6a2366fbc04f60cf31b8f496ec41ddc5484bd38413d1513c36d1ccc23d0c601c"
+          },
+          "codex_hepta_types": {
+            "bytes": 6557100,
+            "git_blob": "af26dcae0238e595856c5ba13bda3ba57994e426",
+            "sha256": "2b4cb897453fe309cba2235d91147cfc232b73607065b927da748c89ac10d1a1"
+          }
+        },
+        "result": {
+          "business_outcomes": 0,
+          "consumed_executor_rejected": 1,
+          "durable_owner_writes": 0,
+          "invalid_accepted": 0,
+          "invalid_cases": [
+            "synthetic_marker",
+            "outcome_above_domain",
+            "outcome_below_domain",
+            "zero_count",
+            "duplicate_next_state",
+            "missing_probability_mass",
+            "excess_probability_mass"
+          ],
+          "invalid_rejected": 7,
+          "mode": "patched",
+          "schema": "hepta.b4.predictor-executor-regression.v1",
+          "valid_accepted": 1
+        }
+      },
+      "failed": 0,
+      "passed": 28,
+      "skipped": 0,
+      "source_before_equals_after": true,
+      "test_cases": [
+        {
+          "class": "codex-hepta-cell-roles",
+          "failed": false,
+          "name": "decision::tests::decision_adapter_binds_policy_propensity_and_successor_state",
+          "skipped": false
+        },
+        {
+          "class": "codex-hepta-cell-roles",
+          "failed": false,
+          "name": "decision::tests::authenticated_path_requires_nonzero_evidence_and_binds_it",
+          "skipped": false
+        },
+        {
+          "class": "codex-hepta-cell-roles",
+          "failed": false,
+          "name": "learned_runtime::tests::predictor_runtime_binds_exact_state_bytes_to_projected_step",
+          "skipped": false
+        },
+        {
+          "class": "codex-hepta-cell-roles",
+          "failed": false,
+          "name": "decision::tests::stale_completeness_or_state_is_rejected",
+          "skipped": false
+        },
+        {
+          "class": "codex-hepta-cell-roles",
+          "failed": false,
+          "name": "learned_runtime::tests::runtime_bridge_rejects_empty_state_before_invoking_adapter",
+          "skipped": false
+        },
+        {
+          "class": "codex-hepta-cell-roles",
+          "failed": false,
+          "name": "predictor::tests::predictor_accepts_real_owner_output_on_state_bridge",
+          "skipped": false
+        },
+        {
+          "class": "codex-hepta-cell-roles",
+          "failed": false,
+          "name": "predictor::tests::predictor_rejects_changed_synthetic_marker_on_state_bridge",
+          "skipped": false
+        },
+        {
+          "class": "codex-hepta-cell-roles",
+          "failed": false,
+          "name": "predictor::tests::predictor_rejects_duplicate_next_state_on_state_bridge",
+          "skipped": false
+        },
+        {
+          "class": "codex-hepta-cell-roles",
+          "failed": false,
+          "name": "predictor::tests::predictor_rejects_excess_probability_mass_on_state_bridge",
+          "skipped": false
+        },
+        {
+          "class": "codex-hepta-cell-roles",
+          "failed": false,
+          "name": "predictor::tests::predictor_rejects_missing_probability_mass_on_state_bridge",
+          "skipped": false
+        },
+        {
+          "class": "codex-hepta-cell-roles",
+          "failed": false,
+          "name": "predictor::tests::predictor_rejects_outcome_above_owner_domain_on_state_bridge",
+          "skipped": false
+        },
+        {
+          "class": "codex-hepta-cell-roles",
+          "failed": false,
+          "name": "predictor::tests::predictor_rejects_outcome_below_owner_domain_on_state_bridge",
+          "skipped": false
+        },
+        {
+          "class": "codex-hepta-cell-roles",
+          "failed": false,
+          "name": "predictor::tests::predictor_rejects_zero_branch_count_on_state_bridge",
+          "skipped": false
+        },
+        {
+          "class": "codex-hepta-cell-roles",
+          "failed": false,
+          "name": "role_qualification::tests::all_qualification_entrypoints_revalidate_public_configuration",
+          "skipped": false
+        },
+        {
+          "class": "codex-hepta-cell-roles",
+          "failed": false,
+          "name": "role_qualification::tests::evidence_digest_rejects_step_scope_and_capability_substitution",
+          "skipped": false
+        },
+        {
+          "class": "codex-hepta-cell-roles",
+          "failed": false,
+          "name": "role_qualification::tests::harness_joins_owner_artifact_step_metrics_fault_and_evaluator",
+          "skipped": false
+        },
+        {
+          "class": "codex-hepta-cell-roles",
+          "failed": false,
+          "name": "role_qualification::tests::harness_rejects_a_different_fault_than_requested",
+          "skipped": false
+        },
+        {
+          "class": "codex-hepta-cell-roles",
+          "failed": false,
+          "name": "role_qualification::tests::harness_rejects_objective_and_evaluation_profile_mismatch",
+          "skipped": false
+        },
+        {
+          "class": "codex-hepta-cell-roles",
+          "failed": false,
+          "name": "role_qualification::tests::harness_rejects_step_scope_and_capability_substitution",
+          "skipped": false
+        },
+        {
+          "class": "codex-hepta-cell-roles",
+          "failed": false,
+          "name": "role_qualification::tests::harness_rejects_owner_definition_mismatch",
+          "skipped": false
+        },
+        {
+          "class": "codex-hepta-cell-roles",
+          "failed": false,
+          "name": "role_qualification::tests::typed_independent_evaluator_path_binds_pre_evaluator_evidence",
+          "skipped": false
+        },
+        {
+          "class": "codex-hepta-cell-roles",
+          "failed": false,
+          "name": "role_qualification::tests::target_host_origin_does_not_create_acceptance_flag",
+          "skipped": false
+        },
+        {
+          "class": "codex-hepta-cell-roles",
+          "failed": false,
+          "name": "role_qualification::tests::typed_independent_evaluator_rejects_self_evaluation",
+          "skipped": false
+        },
+        {
+          "class": "codex-hepta-cell-roles",
+          "failed": false,
+          "name": "tests::context_rejects_wrong_role_and_missing_evidence",
+          "skipped": false
+        },
+        {
+          "class": "codex-hepta-cell-roles",
+          "failed": false,
+          "name": "tests::evaluator_maps_real_owner_selection_and_binds_selected_candidate",
+          "skipped": false
+        },
+        {
+          "class": "codex-hepta-cell-roles",
+          "failed": false,
+          "name": "tests::evaluator_maps_real_owner_slow_path_without_granting_authority",
+          "skipped": false
+        },
+        {
+          "class": "codex-hepta-cell-roles",
+          "failed": false,
+          "name": "tests::role_schema_and_owner_mappings_are_deterministic",
+          "skipped": false
+        },
+        {
+          "class": "codex-hepta-cell-roles",
+          "failed": false,
+          "name": "tests::step_receipt_is_authority_free",
+          "skipped": false
+        }
+      ],
+      "test_count": 28
+    },
+    "run_label": "hia_r1",
+    "schema": "hepta.b4.predictor-contract-run.v1",
+    "stage": "hia",
+    "status": "passed",
+    "commands": [
+      {
+        "elapsed_seconds": 16.786237332999008,
+        "label": "crate_tests",
+        "returncode": 0,
+        "stderr": {
+          "bytes": 13806,
+          "git_blob": "fd4407b0704cb03bbcb8db558bcc9c1ebd3a1b07",
+          "sha256": "6dbedd2304f425d5be6da552dcaa0eb28bc5ce4705c3734b6a4a022f53aa13b0"
+        },
+        "stdout": {
+          "bytes": 0,
+          "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "elapsed_seconds": 18.392357283009915,
+        "label": "executor_dependencies",
+        "returncode": 0,
+        "stderr": {
+          "bytes": 2978,
+          "git_blob": "ca932ca0aed3d165eca3b6a92f2f96950bad5cb4",
+          "sha256": "dfb2b45c533623b05b0b2bc6187551deff4e1613316636006dc8cba6ba0bd813"
+        },
+        "stdout": {
+          "bytes": 75069,
+          "git_blob": "7bfdcb7053adebfb1cf26a9100e506a3a6d71d28",
+          "sha256": "5b5e6abf3cd95e50088ee7165bc11a95e33df0fd3ec963075057a3340a6a9be6"
+        }
+      },
+      {
+        "elapsed_seconds": 0.19351549301063642,
+        "label": "executor_compile",
+        "returncode": 0,
+        "stderr": {
+          "bytes": 0,
+          "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 0,
+          "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "elapsed_seconds": 0.003665272000944242,
+        "label": "executor_run",
+        "returncode": 0,
+        "stderr": {
+          "bytes": 0,
+          "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 383,
+          "git_blob": "b5d461279ff0d58c68de0e8631dc0f8b9c304107",
+          "sha256": "f4f2b30c034e6c6fd34d8c74c15ab00fd3516eef075b0c6b27f49019996cb216"
+        }
+      }
+    ]
+  },
+  "compiler_recovery": {
+    "clean_including_untracked": true,
+    "compiler_inventory": {
+      "bytes": 981744,
+      "git_blob": "f5f9822e49711305d56af4a8a37cd7dd43eb0129",
+      "sha256": "942224e18434f00301519c33ea35b5a30847e0cfb39bc2bcc1c3b84a77e37b53"
+    },
+    "full_git_fsck_strict_passed": true,
+    "github_tree": "4d61e95c141b8bfe27dc668a64954e0be8e26a41",
+    "new_git_checkout_from_original_objects": true,
+    "object_input_identities": [
+      {
+        "bytes": 41,
+        "git_blob": "2476165cbf19a3e8420074f0b66cffd0b25b75d7",
+        "path": "HEAD",
+        "sha256": "cf21550162fea5dd71393dcbffd3ecaca36a5999b5a68143a2ba78f805a51c02"
+      },
+      {
+        "bytes": 103832,
+        "git_blob": "200ff514a090657d1dd011fb852d2cbc363299f6",
+        "path": "objects/pack/pack-4e863cd7ab46a7b3e27d656da40c47b43fc7f875.idx",
+        "sha256": "2ed349863b2f125b5e9b305ce4ef7c8107dfe13bbcb92e7b44b2e8b7b6c99e2b"
+      },
+      {
+        "bytes": 34362225,
+        "git_blob": "4396cddb3f5970540a85c8fd12197c7573eed9a8",
+        "path": "objects/pack/pack-4e863cd7ab46a7b3e27d656da40c47b43fc7f875.pack",
+        "sha256": "da6deb570bbc2745ff693fd84b2918f6f8db4b50a0894bb9ab0b5570f6c9a8a5"
+      },
+      {
+        "bytes": 14732,
+        "git_blob": "d2174241eccee94ad2629e79a9cbb51be0ff0b6c",
+        "path": "objects/pack/pack-4e863cd7ab46a7b3e27d656da40c47b43fc7f875.rev",
+        "sha256": "87db918157efabcc9220115dfb1559d5a0ea8cb0e92a81cdf67c8b7909b0e78f"
+      },
+      {
+        "bytes": 41,
+        "git_blob": "2476165cbf19a3e8420074f0b66cffd0b25b75d7",
+        "path": "shallow",
+        "sha256": "cf21550162fea5dd71393dcbffd3ecaca36a5999b5a68143a2ba78f805a51c02"
+      }
+    ],
+    "physical_files_verified": 3546,
+    "revision": "dc7c2d68440cc030426054e19665b6f20a85290a",
+    "schema": "hepta.b4.hia-compiler-object-recovery.v1",
+    "source_git_metadata_repaired": false,
+    "source_original_object_bytes_unchanged": true,
+    "status": "passed"
+  },
+  "claims": {
+    "hia193_toolchain_built": true,
+    "predictor_and_actual_executor_hia_feature_passed": true,
+    "all_193_modules_functionally_qualified": false,
+    "crate_passed": 28,
+    "crate_failed": 0,
+    "crate_skipped": 0,
+    "invalid_inputs_rejected": 7,
+    "durable_owner_writes": 0,
+    "business_outcomes": 0,
+    "b4_global_closed": false,
+    "probability_count_consistency_validated": false
+  }
+}
