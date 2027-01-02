@@ -1,0 +1,69 @@
+{
+  "schema": "hepta.hcsn.q77.fp32-consumer.protocol.v1",
+  "status": "FROZEN_CANDIDATE_BEFORE_QUALIFICATION",
+  "private_ci_audit_base": "7e675161a3c9c8c3b7985389c7c63d41de622323",
+  "papers_source_ref": "bb64bd300ab3303ab83162deaedb4625b0d9425a",
+  "source_parent_sha256": "53a6d90aed6aceca8b24a690330bc03b2a8bf217e13b84e7818d942df98972be",
+  "witness_sha256": "7e3f80e21acf499013afad6f20e40f37f251190354df1045b17615e13b51a0e5",
+  "scientific_change": "A new readout implementation of the fixed P3 77-coefficient polynomial. No fitting, optimization, rescaling, feature deletion, changed labels or relaxed b.",
+  "representation": "11 unsigned features then all 66 products h_i*h_j in lexicographic i<=j order; labels applied only to qualification scores.",
+  "source_cases": {
+    "rows": 639,
+    "order": "target episode0, original637-correct ascending, COLD",
+    "target_rhs": 0.020001,
+    "other_rhs": 0.0001,
+    "extra_guard": 0
+  },
+  "profiles": {
+    "single_word": "One binary32 word per coefficient and input coordinate; products and left-to-right accumulation in binary32.",
+    "two_word": "Each original binary64 coefficient/input encoded hi=RN32(x),lo=RN32(x-hi). F64 subtraction is an explicit ingress conversion; every operation within the native readout is binary32. Two-sum / split-product / renormalized pair operations; final score is rounded once to one binary32 word.",
+    "original_core": "Unchanged F32-parameter/F64-state and feature producer; not an all-FP32 model. Final 28-channel interface stays F64, with the six updated values exactly representable in F32."
+  },
+  "arithmetic": {
+    "platform": "Linux x86_64 little endian; NumPy2.3.5; record Python/SciPy/compiler versions",
+    "compiler_flags": [
+      "-std=c11",
+      "-O2",
+      "-shared",
+      "-fPIC",
+      "-fno-fast-math",
+      "-ffp-contract=off",
+      "-fexcess-precision=standard"
+    ],
+    "rounding": "nearest; subnormal arithmetic supported; no FMA contraction",
+    "rows_per_call_max": 50000,
+    "input_absolute_max": 16,
+    "coefficient_hi_absolute_max": 1048576
+  },
+  "immutable_parent_bridge": "New QuadraticStem wraps the unchanged Stem.step with its original schema/runtime/payload guards. Same next_state object and features are returned; only PRED8/9, CTRL12/13, ACT20/21 are replaced by (-score/2,+score/2). Parent anti-symmetry and pair identity are required.",
+  "qualification": {
+    "exact_reference": "Fraction evaluation of the original dyadic F64 h and original P3 coefficients with unrounded monomials.",
+    "direct_cast_diagnostics": "Separately test exact-real arithmetic using single-F32 coefficients, and exact original coefficients using single-F32 inputs. Failing rows do not prove every possible F32 polynomial is infeasible.",
+    "independent_arithmetic": "Software binary32 operations implemented with standard-library struct; every one of 639 rows must match native final-score bits for both profiles.",
+    "strict_gate": "Every candidate signed score >= the exact original stored F64 b, with no tolerance.",
+    "precision_gate": "For each of 639 rows require exact absolute score error <= one quarter of that row's exact P3 signed slack. Fraction comparison, not rounded display ratio.",
+    "operational_gate": "target>=.02; all original637 and COLD signed scores>0",
+    "retention_gate": "Original COLD65 and other767*65 actual-parent PRED-margin RMSE each<=.01. Target nonterminal64 reported separately. All failures retained independently of terminal/precision qualification.",
+    "finite_input_scope": "These checks qualify the fixed finite inputs, not a global error bound for arbitrary admissible features.",
+    "input_recovery": "Use the exact original generator/order. Recovered768 trajectory INPUTS.npz must equal frozen SHA256 5e84a9af37e05a9c4f82db3b493798d19d674758ff18d3a46296260466300b7e before any replay step.",
+    "full_producer_replay": "768*65 plus COLD65=49985 calls. Compare all49985 feature rows byte-for-byte with original stored features; compare49984 actual parent teacher rows plus separate target native margin; compare every native candidate output with frozen-feature candidate output; retain full new/parent outputs and state arrays.",
+    "counters": "Track producer step attempts, successful producer returns and saved consumer receipts; no new LP/QP/training.",
+    "failure_policy": "Do not alter inputs, coefficients, thresholds, runtime guards or compiler floating rules after a failure. Retain partial records and publish a separately identified revision if a true implementation defect is repaired."
+  },
+  "scope": {
+    "all_panels_previously_exposed": true,
+    "independent_heldout_gain": "not_evaluated",
+    "event_retention_pass_is_separate": true,
+    "one_word_storage_qualification_is_separate": true,
+    "live_adoption": false,
+    "HIA_or_device_adoption": false
+  },
+  "resource_scope": "Small CPU-only deterministic qualification. Full producer replay is a finite existing-panel replay, not retraining. Prefer Colab/Kaggle; GitHub Actions is the authorized fallback while HeptaRuntime is unavailable.",
+  "pre_execution_state": {
+    "new_model_steps": 0,
+    "new_LP_calls": 0,
+    "new_QP_calls": 0,
+    "new_training_calls": 0,
+    "local_host": "offline while implementation was authored"
+  }
+}
