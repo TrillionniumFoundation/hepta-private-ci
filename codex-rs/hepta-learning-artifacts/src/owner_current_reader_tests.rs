@@ -13,7 +13,11 @@ use super::*;
 use ed25519_dalek::Signer;
 use pretty_assertions::assert_eq;
 
+use crate::PinnedCandidateLoadError;
+use crate::PinnedCandidateSpec;
+use crate::RevalidatingCandidate;
 use crate::admit_manifest_at_withdrawal_head_v3;
+use crate::load_pinned_candidate;
 use crate::test_support::FixtureError;
 use crate::test_support::FixtureValue;
 use crate::test_support::artifact_test_dir;
@@ -118,6 +122,99 @@ fn store_files(root: &Path) -> BTreeMap<PathBuf, Vec<u8>> {
         }
     }
     files
+}
+
+fn cached_candidate(root: &Path, current: VerifiedCurrentRegistryViewV1) -> RevalidatingCandidate {
+    let manifest = current
+        .registry()
+        .manifest(&id("candidate"))
+        .fixture("registered candidate")
+        .clone();
+    let receipt = current.receipt();
+    let snapshot = root.join("registries").join(format!(
+        "{}-{}.snapshot",
+        receipt.head_digest, receipt.file_digest
+    ));
+    let payload = root.join("payloads").join(format!(
+        "{}-{}.bin",
+        manifest.artifact_id, manifest.content_digest
+    ));
+    let loaded = load_pinned_candidate(
+        open_owner_file(&snapshot).fixture("original snapshot"),
+        open_owner_file(&payload).fixture("original payload"),
+        PinnedCandidateSpec {
+            registry_receipt: receipt,
+            manifest,
+        },
+    )
+    .fixture("exact pinned candidate");
+    let mut cached = RevalidatingCandidate::new(loaded);
+    assert_eq!(
+        cached
+            .with_current(current, <[u8]>::to_vec)
+            .fixture("first authenticated use"),
+        b"payload"
+    );
+    cached
+}
+
+#[test]
+fn cached_consumer_binds_first_authenticated_trust_and_closes_on_change() {
+    let directory = artifact_test_dir();
+    let root = directory.path();
+    let key = signer();
+    let withdrawals = DatasetWithdrawalRegistry::new_scoped(withdrawal_scope());
+    let scope = withdrawals.scope_digest().fixture("scope");
+    let now = 20;
+    let owner = LearningArtifactOwnerHost::open(root, trust(&key, scope), lease(&key, scope), now)
+        .fixture("original owner");
+    let mut registry = ArtifactRegistry::new();
+    let head = publish_next(
+        &owner,
+        &withdrawals,
+        &mut registry,
+        "candidate",
+        /*generation*/ 1,
+        now,
+    );
+    let reader =
+        ArtifactOwnerCurrentReaderV1::open_existing(root, trust(&key, scope), head.clone(), now)
+            .fixture("original reader");
+    let mut changed_trust = trust(&key, scope);
+    changed_trust.head_signers[0].maximum_authority_epoch += 1;
+    let changed_reader =
+        ArtifactOwnerCurrentReaderV1::open_existing(root, changed_trust, head, now)
+            .fixture("separately admitted reader");
+    let original = reader
+        .current_registry_view(now)
+        .fixture("original CURRENT");
+    let changed = changed_reader
+        .current_registry_view(now)
+        .fixture("valid CURRENT under another trust configuration");
+    assert_eq!(original.receipt(), changed.receipt());
+    assert_ne!(original.trust_digest(), changed.trust_digest());
+    let mut cached = cached_candidate(root, original);
+    assert_eq!(
+        cached.with_current(changed, |_| panic!("different trust reached the consumer")),
+        Err::<(), _>(PinnedCandidateLoadError::FrontierMismatch)
+    );
+    assert_eq!(
+        cached.with_current(
+            reader
+                .current_registry_view(now)
+                .fixture("original CURRENT again"),
+            |_| panic!("old trust revived a closed consumer")
+        ),
+        Err::<(), _>(PinnedCandidateLoadError::Unavailable)
+    );
+    // A new host-admitted consumer can explicitly adopt the new trust; the
+    // already loaded consumer cannot switch its authority implicitly.
+    cached_candidate(
+        root,
+        changed_reader
+            .current_registry_view(now)
+            .fixture("explicit reload"),
+    );
 }
 
 #[test]
@@ -437,6 +534,10 @@ fn current_reader_tracks_revocation_across_reopen_without_writing() {
     let reader = open_reader();
     let initial = reader.current_registry_view(now).fixture("first view");
     assert_eq!(initial.signed_head(), &first);
+    let mut cached = cached_candidate(
+        root,
+        reader.current_registry_view(now).fixture("cache admission"),
+    );
     let (second, receipt) = install_revoked_successor(&owner, &registry, &first, now);
     drop(owner);
     let stored = || {
@@ -450,20 +551,34 @@ fn current_reader_tracks_revocation_across_reopen_without_writing() {
         files
     };
     let before = stored();
+    let mut consumption = Vec::new();
     for client in [reader, open_reader()] {
         let view = client
             .current_registry_view(now)
             .fixture("revoked successor");
         assert_eq!(view.signed_head(), &second);
         assert_eq!(view.receipt(), receipt);
+        assert_eq!(view.trust_digest(), initial.trust_digest());
         assert_eq!(
             view.registry().state(&candidate),
             Some(crate::ArtifactState::Revoked)
         );
+        consumption.push(cached.with_current(view, |_| panic!("revoked candidate consumed")));
     }
+    assert_eq!(
+        consumption,
+        vec![
+            Err::<(), _>(PinnedCandidateLoadError::Ineligible),
+            Err(PinnedCandidateLoadError::Unavailable),
+        ]
+    );
     assert_eq!(
         initial.registry().state(&candidate),
         Some(crate::ArtifactState::Candidate)
+    );
+    assert_eq!(
+        cached.with_current(initial, |_| panic!("retained view revived the consumer")),
+        Err::<(), _>(PinnedCandidateLoadError::Unavailable)
     );
     assert_eq!(stored(), before);
 }
