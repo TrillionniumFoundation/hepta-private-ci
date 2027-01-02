@@ -56,7 +56,7 @@ HCSN 当前采用完整首达、reset、确定不应期、活动/年龄状态、
 
 详细历史见[原完整审计](audit_fbsde_20270101_ee51/AUDIT_ZH.md)、[207 模块进度](audit_fbsde_20270101_ee51/MODULE_PROGRESS_207_ZH.md)、[57 研究线](audit_fbsde_20270101_ee51/research_overview/DIRECTORY_OVERVIEW_57_ZH.md)、[70 提交差量](audit_fbsde_20270101_ee51/continuation_20270101/delta_1ed086/AUDIT_DELTA_ZH.md)与[十模块语义补审](audit_increment_20270102/HCSN_New_Module_Semantic_Review_20270102_ZH.md)。
 
-[整合记录](CONSOLIDATION_ZH.md)与[同 blob 清单](DUPLICATE_BLOBS.json)集中维护来源。先前47个闭合工作包保持原对象，本次新增共享静态漂移和后验保持组合，共49个限定范围；不是49个独立实验。活动实现复用原 count potential、物理核与状态类型；冻结算术、不同 wire/profile、独立参考和失败原件保留。234 组同 blob 对应的逻辑额外字节不计为物理空间回收。
+[整合记录](CONSOLIDATION_ZH.md)与[同 blob 清单](DUPLICATE_BLOBS.json)集中维护来源。此前49个闭合对象保持原值，新增QVI固定路径成本资格，共50个限定范围；范围与检查重叠，不计为50个独立实验。活动实现复用原 count potential、物理核与状态类型；冻结算术、不同 wire/profile、独立参考和失败原件保留。234 组同 blob 对应的逻辑额外字节不计为物理空间回收。
 
 旧云请求 UNKNOWN、缺失原件、未确认释放和未通过的任务保持继续列入台账。当前不声明全部 blocker、全部证明语义审计或持续 20 小时工作完成。
 
@@ -64,8 +64,8 @@ HCSN 当前采用完整首达、reset、确定不应期、活动/年龄状态、
 
 共享静态漂移在Colab完成918/918检查，独立原件回读1771项，两个数值域未分辨保留；后验保持组合另一次执行4383/4383、原件回读5383/5383，九主配置、44完整窗口、90成功操作和58拒绝。V1回读遗漏等待索引的原失败保留，V2仅修复原件索引，科学及阈值不变。两次原件全部回收，自有资源释放和源码清理均确认。
 
-[部分观察接口](partial_observation_fbsde_20270102/README_ZH.md)已落实匹配障碍和局部P/Q/Z伴随；[QVI成本审阅](qvi_forward_backward_20270102/README_ZH.md)区分原前向、参数反向和49状态条件费用转置。全局首达法向、解耦场适定及一般解析解仍开放。后继共同环境原J优化必须先混合环境内联合律，并分别验证精确posterior、显式robust目标与all-p不劣；当前新优化科学为0。
+[部分观察接口](partial_observation_fbsde_20270102/README_ZH.md)已落实匹配障碍和局部P/Q/Z伴随；[QVI成本审阅](qvi_forward_backward_20270102/README_ZH.md)区分原前向、参数反向和49状态条件费用转置。全局首达法向、解耦场适定及一般解析解仍开放。后继共同环境原J优化必须先混合环境内联合律，并分别验证精确posterior、显式robust目标与all-p不劣；29份源已冻结，驱动和独立checker正在终审；新优化科学为0。
 
-[全可访问分支清点](branch_inventory_20270102/README_ZH.md)完成41仓库、165页、13706分支及286固定head比较。262响应可能受300文件上限影响，不能据此宣称全语义合并。Pair旧分支有587个neuron PASS含七项Pair，但广泛CI仍失败；当前最小三阶段候选保留主线三个Gaussian方法，新整合测试正在准备。
+[全可访问分支清点](branch_inventory_20270102/README_ZH.md)完成41仓库、165页、13706分支及286固定head比较。262响应可能受300文件上限影响，不能据此宣称全语义合并。Pair旧分支587个neuron PASS含七项Pair及广泛CI失败历史保留。三阶段候选在909389上完成77次正例执行、34个去重用例和1次预期前像失败，13源经fix/fmt后字节不变；[原结果](pair_population_integration_20270102/FUNCTIONAL_RESULTS_909389.json)绑定该上下文。当前主线另有15个修改和22个新增neuron源，新上下文65次限定资格正在准备，候选尚未合入。
 
-统一台账现49个限定闭合范围，旧47个对象保持原值；范围和检查会重叠，不计49个独立实验。实际观察、物理动作、业务owner和任务收益仍按原退出条件验证。PRED R2自动审核拦截后保持中止，0测试，不重派。QVI格式化成功后的首次链接资源失败保留，有限资格尚未执行。
+统一台账现50个限定闭合范围，此前49个对象保持原值；范围与检查重叠，不计为50个独立实验。实际观察、动作、业务owner和收益仍按原退出条件验证。PRED R2保持自动审核中止、0测试、不重派。QVI单次Colab已通过734原生、1090独立参考及3873保存核验，发布27d671a8、24路径回读一致。首次链接失败保留；云已释放，两处清理及独立不存在回读已由[后继资源回执](../../tools/hcsn/qvi_cost_backward_20270102/runs/colab_r1/PUBLIC_RESOURCE_CLOSURE_V2.json)闭合，历史两个MCP准入原回复缺失保留。

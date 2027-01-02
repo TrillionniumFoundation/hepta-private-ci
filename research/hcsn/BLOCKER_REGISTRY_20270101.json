@@ -3,7 +3,7 @@
   "registry_label": "20270101",
   "timezone": "America/New_York",
   "repository": "TrillionniumFoundation/hepta-private-ci",
-  "as_of_read_main_commit": "33222377a647a4617432b6755c421788bf1a5ab9",
+  "as_of_read_main_commit": "27d671a82052fd2d30c3c901cbf18006ad17e54d",
   "purpose": "Scoped research navigation; not runtime dispatcher or all-proofs audit.",
   "snapshot": {
     "baseline": "8774b736d7b4a78eee98dd594f6e3f24c14e17d9",
@@ -558,6 +558,12 @@
         ]
       ],
       "index_update_science": 0
+    },
+    "qvi_cost_qualification_20270102": {
+      "publication_commit": "27d671a82052fd2d30c3c901cbf18006ad17e54d",
+      "verified_paths": 24,
+      "original_qvi_unchanged": true,
+      "all_branch_semantics_complete": false
     }
   },
   "method_decision": {
@@ -3487,6 +3493,150 @@
           "sha256": "9784578f46761b26a53371b87882370266f5b2a5de5c868c10d55c0be14c8de9"
         }
       ]
+    },
+    {
+      "id": "B2.qvi_frozen_path_cost_v1",
+      "status": "closed_within_fixed_scope",
+      "parent_blockers": [
+        "B2",
+        "B7"
+      ],
+      "canonical_entry": "qvi_forward_backward_20270102/README_ZH.md",
+      "primal_blob": "2494aed61430e9b3b712dd669d8b1e8de253cc67",
+      "publication_commit": "27d671a82052fd2d30c3c901cbf18006ad17e54d",
+      "actual": {
+        "all_blockers_closed": false,
+        "artifact": {
+          "bytes": 236523,
+          "git_blob": "adca5dd1195c8c104bcb1cb30dac9ea7fa6ac1d9",
+          "sha256": "11ce8ce1b29f9d1c0693a9e813220bb5b807fc9f6b542f3f06014bd24e4f381d"
+        },
+        "backend": "HeptaRuntime Colab CPU",
+        "cloud_execution_stopped": true,
+        "cloud_submit_attempts": 1,
+        "collected_state": "COLLECTED",
+        "complete_cell_updates": 51928,
+        "feedback_bellman_solves": 0,
+        "full_source_archive_members": 13,
+        "kernel_submissions": 1,
+        "native_checks": 734,
+        "native_failed": 0,
+        "native_law_attempts": 6493,
+        "native_law_successes": 6491,
+        "original_count_pair_J_improvement_claimed": false,
+        "original_sources_unchanged": true,
+        "owner_writes": 0,
+        "parameter_gradients": 0,
+        "phase_observation_calls": 49,
+        "physical_observations": 0,
+        "preparation_wall_seconds": 33.96153408100008,
+        "reference_checks": 1090,
+        "reference_failed": 0,
+        "release_attempts": 1,
+        "resources": {
+          "aggregate_scientific_cpu_cgroup": false,
+          "cumulative_child_peak_rss_kib": 166876,
+          "cumulative_rss_scope": "includes compilation; not per-stage peak",
+          "directory_quota_claimed": false,
+          "native_limits_recorded_before_exec_only": true,
+          "observed_task_directory_peak_bytes": 582438827,
+          "profile": "public-ml-600s-work1g-art32m-v1",
+          "profile_limits": {
+            "max_artifact_bytes": 33554432,
+            "max_output_bytes": 8388608,
+            "max_wall_seconds": 600,
+            "max_work_file_bytes": 1073741824
+          },
+          "reference_limits_recorded_before_and_after": true,
+          "scientific_per_file_bytes": 67108864,
+          "scientific_process_address_space_bytes": 536870912,
+          "scientific_process_cpu_seconds": 120
+        },
+        "router_execution_claimed_at": "2027-01-02T15:59:55.400156+00:00",
+        "runtime_allocations": 1,
+        "runtime_release_phase": "released",
+        "runtime_released_at": "2027-01-02T16:05:21.461929+00:00",
+        "saved_record_checks": 3873,
+        "saved_record_failed": 0,
+        "saved_record_reexecutions": 0,
+        "schema": "hcsn-qvi-cost-public-execution-v1",
+        "science_cpu_seconds": 1.678567,
+        "science_wall_seconds": 1.7937144399998033,
+        "scientific_runs": 1,
+        "scientific_source_count": 5,
+        "source_freeze_sha256": "5e883807c810e63993e3cde32a0632ee722c8498cf8c9938765f0c94b1232875",
+        "stages": {
+          "compile": {
+            "child_cpu_seconds": 0.671154,
+            "child_peak_rss_kib_cumulative_across_preceding_stages": 166876,
+            "cpu_measurement": "RUSAGE_CHILDREN difference; no concurrent child in this wrapper",
+            "exit_code": 0,
+            "limits_verified": true,
+            "native_exec_attempted": false,
+            "reference_runpy_attempted": false,
+            "timed_out": false,
+            "wall_seconds": 0.683400236000125,
+            "work_exceeded": false
+          },
+          "native": {
+            "child_cpu_seconds": 0.8672689999999998,
+            "child_peak_rss_kib_cumulative_across_preceding_stages": 166876,
+            "cpu_measurement": "RUSAGE_CHILDREN difference; no concurrent child in this wrapper",
+            "exit_code": 0,
+            "limits_verified": true,
+            "native_exec_attempted": true,
+            "reference_runpy_attempted": false,
+            "timed_out": false,
+            "wall_seconds": 0.8872869329998139,
+            "work_exceeded": false
+          },
+          "reference": {
+            "child_cpu_seconds": 0.8112980000000001,
+            "child_peak_rss_kib_cumulative_across_preceding_stages": 166876,
+            "cpu_measurement": "RUSAGE_CHILDREN difference; no concurrent child in this wrapper",
+            "exit_code": 0,
+            "limits_verified": true,
+            "native_exec_attempted": false,
+            "reference_runpy_attempted": true,
+            "timed_out": false,
+            "wall_seconds": 0.8373747659998116,
+            "work_exceeded": false
+          }
+        },
+        "wrapper_sha256": "499e4275bf6cd4e7ede652eb24f27ee755509d66d1ff9fb7c37f857434d5f107",
+        "wrapper_wall_seconds_before_archive": 35.79677551499981,
+        "owned_cleanup_terminal_success": true,
+        "independent_directory_absence_observations": 2,
+        "private_originals_library_saved": true
+      },
+      "closed_scope": "固定边界/速度路径下，49状态离散转移的单Cell有限时域运行、入口、终端费用前后向配对。",
+      "not_closed": [
+        "反馈Bellman和参数梯度",
+        "域外续值和全域误差",
+        "原count/pair J最优控制及真实owner收益"
+      ],
+      "pre_execution_snapshot": {
+        "id": "B2.qvi_frozen_path_cost_v1",
+        "status": "format_complete_first_link_failed_resource_preparation",
+        "parent_blockers": [
+          "B2",
+          "B7"
+        ],
+        "canonical_entry": "qvi_forward_backward_20270102/README_ZH.md",
+        "primal_blob": "2494aed61430e9b3b712dd669d8b1e8de253cc67",
+        "author_freeze_blob": "9b908d04c08fed5fb03096b1d69356fc5b8af0f7",
+        "planned_native_checks": 734,
+        "planned_independent_checks": 1090,
+        "confirmed_science_executions": 0,
+        "scope": "49状态冻结路径成本转置，显式费用和逃逸；不是参数梯度或全反馈Bellman。",
+        "first_compile_history": "Rust1.96 frontend completed; lld system_error resource unavailable; no qualification executed.",
+        "does_not_close_parent_blockers": true
+      },
+      "public_manifest_blob": "d96c1327cd900f2fca71bb82406db7216d195524",
+      "resource_closure_blob": "fb93cb7ad912a9815ea2ef3883d6bd441ea058c2",
+      "does_not_close_parent_blockers": true,
+      "previous_resource_closure_blob": "f6b5b16aad1aa242798df25a7738bf51594d9dcf",
+      "historical_receipt_gap": "Two exact original MCP admission replies were lost before persistence; durable execution, collected outputs, release, source identities and available raw records are retained. Missing replies were not reconstructed."
     }
   ],
   "blockers": [
@@ -3518,7 +3668,7 @@
       "status": "open_beyond_fixed_reference",
       "priority": 1,
       "area": "full_state_distribution",
-      "current_gap": "固定反馈与三面板完整物理核分别取得有限科学结果；后者原件完整回收及资源终态未确认。一般域误差、参数切换与消费者依赖仍需验收。",
+      "current_gap": "QVI固定路径成本734原生、1090独立参考、3873保存核验通过；反馈、参数梯度与域外续值仍开放。旧完整物理核三面板的完整原件及资源终态仍未确认。",
       "next_concrete_action_and_exit": "不重复已闭合两反例充新能力；固定目标与预算，另验未覆盖域的完整年龄/受控质量、反馈组合及参数切换误差，历史Scheduled/reference和旧资格不自动继承。",
       "closed_subscopes": [
         "B2.constant_clock_v4",
@@ -3530,7 +3680,8 @@
         "B2.initial_release_scheduled_v1",
         "B2.initial_release_core_v1",
         "B2.exact_elapsed_core_entropy_v1",
-        "B7.fixed_dual_feedback_v1"
+        "B7.fixed_dual_feedback_v1",
+        "B2.qvi_frozen_path_cost_v1"
       ],
       "historical_snapshot_entry": {
         "path": "tools/hcsn/stateful_linear_operator_20261231_r19/EXACT_TRANSIENT_KERNEL_ZH.md",
@@ -3677,7 +3828,8 @@
         "CONTROL.constant_policy_original_J_optimizer_v1",
         "CONTROL.event_hold_stopping_time_v1",
         "CONTROL.shared_static_drift_observation_v1",
-        "CONTROL.posterior_bound_hold_consumer_v1"
+        "CONTROL.posterior_bound_hold_consumer_v1",
+        "B2.qvi_frozen_path_cost_v1"
       ],
       "historical_snapshot_entry": {
         "path": "research/ndu_portfolio_continuation_20261229/hcsn_clock_ndu_interface_v2/ROOT_INTERFACE_V2_ZH.md",
@@ -3860,7 +4012,7 @@
   "all_project_blockers_closed": false,
   "all_proofs_semantically_audited": false,
   "twenty_hours_completed_claimed": false,
-  "consolidation_policy": "README仍是唯一当前入口，机器台账保存精确来源，人读表总结退出条件。33b3d275的46个闭合包对象保持，新增已知参数事件保持与其原Colab资源闭合限定范围；原未运行快照保存在后继包内。失败、UNKNOWN、冻结依赖、wire/profile和原不利结果均保留。",
+  "consolidation_policy": "README、机器台账和人读表为唯一活动入口。此前49个闭合对象逐字段保留，新增QVI固定路径成本资格；原链接失败与准备快照保存。Pair旧909与新增主线依赖资格分别记账。失败、UNKNOWN、冻结依赖、wire/profile、独立参考和原不利结果均保留。",
   "in_progress_work_packages": [
     {
       "id": "B2.full_state_kernel_v2",
@@ -3996,25 +4148,8 @@
       "current_scope_note": "以上 status、qualification_passed、next action 及 latest_execution 是原 V2 的历史事实；V4 已在固定单 Cell/全观测/单事件范围给出连续风险可行证据。原 V2 不重写为通过，其他范围与同风险微小增益仍未关闭。"
     },
     {
-      "id": "B2.qvi_frozen_path_cost_v1",
-      "status": "format_complete_first_link_failed_resource_preparation",
-      "parent_blockers": [
-        "B2",
-        "B7"
-      ],
-      "canonical_entry": "qvi_forward_backward_20270102/README_ZH.md",
-      "primal_blob": "2494aed61430e9b3b712dd669d8b1e8de253cc67",
-      "author_freeze_blob": "9b908d04c08fed5fb03096b1d69356fc5b8af0f7",
-      "planned_native_checks": 734,
-      "planned_independent_checks": 1090,
-      "confirmed_science_executions": 0,
-      "scope": "49状态冻结路径成本转置，显式费用和逃逸；不是参数梯度或全反馈Bellman。",
-      "first_compile_history": "Rust1.96 frontend completed; lld system_error resource unavailable; no qualification executed.",
-      "does_not_close_parent_blockers": true
-    },
-    {
       "id": "B12.pair_population_main_integration_v1",
-      "status": "three_stage_static_review_complete_test_preparation",
+      "status": "fixed909_functional_pass_current_dependency_qualification_preparation",
       "parent_blockers": [
         "B4",
         "B6",
@@ -4044,24 +4179,96 @@
       ],
       "unique_paths": 13,
       "gaussian_methods_preserved": 3,
-      "new_tests": 0,
+      "new_tests": 77,
       "old_branch_passes": {
         "neuron": 587,
         "pair": 7,
         "current_merged_bytes_qualified": false
       },
-      "does_not_close_parent_blockers": true
+      "does_not_close_parent_blockers": true,
+      "pre_execution_snapshot": {
+        "id": "B12.pair_population_main_integration_v1",
+        "status": "three_stage_static_review_complete_test_preparation",
+        "parent_blockers": [
+          "B4",
+          "B6",
+          "B12"
+        ],
+        "branch_head": "0fcb844d1ecc84c1e65a1cbf356f7e2a772c7171",
+        "main_preimages_rechecked": "909389cbf88945e123493b0a9ba6c4f2a61a6e8e",
+        "review_blob": "8c9dc707f2bae80ea5b9d8bcaa658babb86d103d",
+        "source_payload_blob": "7716781b38ae56bcd4002c26784d583b8c14f8bc",
+        "stage_index_blob": "82e4e9e6d769dee772ca28ef78135da474afc586",
+        "stages": [
+          {
+            "id": "fixture",
+            "paths": 1,
+            "lines": 15
+          },
+          {
+            "id": "value",
+            "paths": 8,
+            "lines": 494
+          },
+          {
+            "id": "clone",
+            "paths": 5,
+            "lines": 459
+          }
+        ],
+        "unique_paths": 13,
+        "gaussian_methods_preserved": 3,
+        "new_tests": 0,
+        "old_branch_passes": {
+          "neuron": 587,
+          "pair": 7,
+          "current_merged_bytes_qualified": false
+        },
+        "does_not_close_parent_blockers": true
+      },
+      "unique_positive_test_names": 34,
+      "expected_preimage_failures": 1,
+      "final_source_equal_to_tested": true,
+      "public_results_blob": "756ca14d8b09c7665d616acc9796e18f3fe00f11",
+      "private_originals_library_saved": true,
+      "current_context": {
+        "head": "ded47b19ee23d654666015497285ca2ff4c19cb0",
+        "neuron_tree": "26c35805bb68ed547970e2636bf1a29bd541899e",
+        "modified_sources": 15,
+        "added_sources": 22,
+        "target_preimages_match": 13,
+        "indirect_dependency": "hepta-learning-artifacts -> hepta-cell-roles -> hepta-neuron",
+        "planned_positive_test_executions": 65,
+        "confirmed_tests": 0,
+        "candidate_source_published": false
+      }
     },
     {
       "id": "CONTROL.shared_environment_constant_original_J_v1",
-      "status": "theory_and_static_review_complete_implementation_protocol_preparation",
+      "status": "29_sources_frozen_independent_driver_checker_review_pending",
       "parent_blockers": [
         "B7"
       ],
       "theory_blob": "441f788ba25abc7a205c024a19268004fa6e5a5e",
       "new_scientific_executions": 0,
       "scope": "共同确定常值动作；精确posterior期望J、区间posterior最坏J与all-p不劣分别声明。",
-      "does_not_close_parent_blockers": true
+      "does_not_close_parent_blockers": true,
+      "pre_freeze_snapshot": {
+        "id": "CONTROL.shared_environment_constant_original_J_v1",
+        "status": "theory_and_static_review_complete_implementation_protocol_preparation",
+        "parent_blockers": [
+          "B7"
+        ],
+        "theory_blob": "441f788ba25abc7a205c024a19268004fa6e5a5e",
+        "new_scientific_executions": 0,
+        "scope": "共同确定常值动作；精确posterior期望J、区间posterior最坏J与all-p不劣分别声明。",
+        "does_not_close_parent_blockers": true
+      },
+      "source_freeze_blob": "b54d63bfd3ed824a3d8282ead83fddc0eabf6e8d",
+      "frozen_sources": 29,
+      "driver_blob": "03c4da63dca6a5330e9f423df7eceb857f03adb0",
+      "checker_blob": "28bfb37ba73b8c8be35df3f58da76a38e07c9584",
+      "scientific_executions": 0
     }
   ],
   "mathematical_extensions": [
