@@ -1,0 +1,69 @@
+--- root-reviewed-ef3b1aed/run_image_atoms.py
++++ frozen/run_image_atoms.py
+@@ -96,6 +96,9 @@
+         observed[str(rel)] = identity(read_exact(repo/rel, row, work, "source_bytes_read"))
+     if len(seen) != freeze["file_count"] or sum(x["bytes"] for x in observed.values()) != freeze["total_bytes"]:
+         raise ValueError("complete frozen source roster")
++    paths=list(repo.rglob("*"))
++    if any(p.is_symlink() for p in paths) or {p.relative_to(repo).as_posix() for p in paths if p.is_file()}!=seen|{"SOURCE_FREEZE.json"}:
++        raise ValueError("exact source namespace")
+     return observed
+ 
+ 
+@@ -189,7 +192,10 @@
+     integer_work=fresh_work(); files={}; result=dict(schema="hepta.image-law-reconstruction-result.v1",
+         success=False, phase="source", production_activation_authorized=False,
+         historical_e470_memory_recovered=False, cross_environment_forward_identity_claimed=False,
+-        source_freeze_sha256=args.freeze_sha256, request_id="ndu-image-law-reconstruction-288d085a-20270102-v1")
++        source_freeze_sha256=args.freeze_sha256, request_id="ndu-image-law-reconstruction-288d085a-20270102-v1",
++        work_counting_scope="Named algorithm operations and explicit audit-read bytes; interpreter/native-loader I/O and Fraction internals are measured by whole-run resource usage, not counted as instructions.",
++        post_operation_counters_are_completed_lower_bounds_on_failure=True,
++        unrecorded_inflight_work_assumed_zero=False)
+     write(output/"EVENTS.jsonl",b""); sequence=0; binding=None; model=None; freeze=None
+     def event(kind,detail):
+         nonlocal sequence
+@@ -251,17 +257,21 @@
+         target=x.detach().clone()
+         if not bool(((x>=0)&(x<=1)).all()):raise ValueError("normalized pixel support")
+         work["normalized_pixel_values"]=50176
++        def data_words(value):return hashlib.sha256(value.detach().contiguous().reshape(-1).view(torch.uint8).numpy().tobytes()).hexdigest()
++        normalized=dict(source=data_words(x),target=data_words(target),shape=[64,28,28],dtype="torch.float64",device="cpu")
++        result["normalized_input_identities_before"]=normalized
+         prediction=[]; torch_residual=[]; torch_square=[]; torch_loss=[]
+         result["phase"]="forward"
+         with torch.no_grad():
+             for first in range(0,64,8):
+                 guard();work["model_batches_attempted"]+=1;work["dense_macs_charged"]+=8*312832
+                 event("model.begin",dict(first_row=first,rows=8,trace=False))
+-                out=model(x[first:first+8])["reconstruction"]
++                model_output=model(x[first:first+8])
++                work["model_batches_completed"]+=1;work["model_rows_completed"]+=8
++                out=model_output["reconstruction"]
+                 if (out.dtype!=torch.float64 or out.device.type!="cpu" or tuple(out.shape)!=(8,28,28)
+                     or not bool(torch.isfinite(out).all()) or not bool(((out>=0)&(out<=1)).all())):
+                     raise ValueError("bounded actual image output")
+-                work["model_batches_completed"]+=1;work["model_rows_completed"]+=8
+                 prediction.append(out.detach().numpy().copy());event("model.end",dict(first_row=first,rows=8))
+                 work["torch_pixel_terms_attempted"]+=8*784
+                 delta=out-target[first:first+8];square=delta.square();loss=square.reshape(8,-1).mean(1)
+@@ -301,6 +311,9 @@
+             or integer_work["binary64_word_decodes_completed"]!=100608):raise ValueError("fixed complete work")
+         if parameter_identity(model,torch)!=before or not torch.equal(torch.get_rng_state(),rng):
+             raise ValueError("model or RNG changed during observation")
++        if dict(source=data_words(x),target=data_words(target),shape=[64,28,28],dtype="torch.float64",device="cpu")!=normalized:
++            raise ValueError("normalized input content changed")
++        result["normalized_input_identities_after"]=normalized
+         result["parameter_identities_after"]=before
+         guard();result["success"]=True;result["phase"]="complete"
+     except BaseException as error:
+@@ -325,6 +338,10 @@
+         with (output/"PRIVATE_ARRAYS.zip").open("rb") as stream:os.fsync(stream.fileno())
+         result["private_archive"]=identity((output/"PRIVATE_ARRAYS.zip").read_bytes())
+         if result["private_archive"]["bytes"]>4*1024**2:raise ValueError("bounded private archive")
++        result.update(elapsed_seconds=time.monotonic()-started,final_process_status=process_status(),
++            resource_usage=dict(user_cpu_seconds=resource.getrusage(resource.RUSAGE_SELF).ru_utime,
++                system_cpu_seconds=resource.getrusage(resource.RUSAGE_SELF).ru_stime,
++                maxrss_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss))
+         document(output/"RESULT.json",result)
+         print(json.dumps(dict(schema=result["schema"],success=result["success"],phase=result["phase"],
+                               work=work,elapsed_seconds=result["elapsed_seconds"]),sort_keys=True),flush=True)
