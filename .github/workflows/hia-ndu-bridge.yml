@@ -85,25 +85,45 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y build-essential binutils pkg-config
+      - name: Bind the explicit closed native build profile
+        run: |
+          python3 -B hia/tests/test_build_profiles.py
+          python3 -B hia/build_profiles.py prepare --repo "$PWD" \
+            --profile native-closed-v1 --output "$RUNNER_TEMP/hia-ndu-profile" \
+            > "$RUNNER_TEMP/hia-ndu-profile.json"
+          python3 -B - <<'PY'
+          import json, os
+          from pathlib import Path
+          temporary = Path(os.environ["RUNNER_TEMP"])
+          report = json.loads((temporary / "hia-ndu-profile.json").read_bytes())
+          if (report["profile"] != "native-closed-v1"
+                  or report["module_count"] != 191
+                  or report["excluded_modules"] != ["gaussian_pairwise_frame"]
+                  or report["whole_native_delivery_qualified"] is not False):
+              raise ValueError("unexpected NDU native build domain")
+          with open(os.environ["GITHUB_ENV"], "a") as output:
+              print("CODEX_HIA_TOOLCHAIN_JSON=" + str(temporary / "hia-ndu-profile/hia/toolchain.json"), file=output)
+              print("HIA_NDU_PROFILE_SHA256=" + report["manifest_sha256"], file=output)
+          PY
       - name: Prepare the pinned native source CLI from cold sources
         run: |
-          python3 -B hia/native_source_preparation.py \
+          python3 -B "$RUNNER_TEMP/hia-ndu-profile/hia/native_source_preparation.py" \
             --hepta-root "$GITHUB_WORKSPACE/compiler" \
             --output "$RUNNER_TEMP/hia-ndu-preparation"
       - name: Build and admit the current HIA native artifacts
         run: |
-          python3 -B hia/build.py \
+          python3 -B "$RUNNER_TEMP/hia-ndu-profile/hia/build.py" \
             --hepta-root "$GITHUB_WORKSPACE/compiler" \
             --output "$RUNNER_TEMP/hia-ndu-native" \
             --native-source-producer "$RUNNER_TEMP/hia-ndu-preparation/selection.json" \
-            --native-source-layout hia/native_source_layout.selection.json \
-            --native-archive hia/native_archive.selection.json \
-            --native-elf-naming hia/native_elf_naming.selection.json \
-            --native-elf-shared hia/native_elf_shared.selection.json
+            --native-source-layout "$RUNNER_TEMP/hia-ndu-profile/hia/native_source_layout.selection.json" \
+            --native-archive "$RUNNER_TEMP/hia-ndu-profile/hia/native_archive.selection.json" \
+            --native-elf-naming "$RUNNER_TEMP/hia-ndu-profile/hia/native_elf_naming.selection.json" \
+            --native-elf-shared "$RUNNER_TEMP/hia-ndu-profile/hia/native_elf_shared.selection.json"
           python3 -B - <<'PY'
           import json, os, sys
           from pathlib import Path
-          sys.path.insert(0, str(Path("hia").resolve()))
+          sys.path.insert(0, str(Path(os.environ["RUNNER_TEMP"]) / "hia-ndu-profile/hia"))
           import native_source_preparation as preparation
           temporary = Path(os.environ["RUNNER_TEMP"])
           compiler = Path(os.environ["GITHUB_WORKSPACE"]) / "compiler"
@@ -116,6 +136,11 @@ jobs:
           with open(os.environ["GITHUB_ENV"], "a") as output:
               print("CODEX_HIA_NATIVE_LIB_DIR=" + str(native), file=output)
           PY
+          python3 -B hia/build_profiles.py verify --repo "$PWD" \
+            --profile native-closed-v1 --output "$RUNNER_TEMP/hia-ndu-profile" \
+            --expect-manifest-sha256 "$HIA_NDU_PROFILE_SHA256" \
+            --artifacts "$RUNNER_TEMP/hia-ndu-native" \
+            > "$RUNNER_TEMP/hia-ndu-profile-after-build.json"
       - name: Bind actual source and compiler identity
         shell: bash
         run: |
@@ -127,7 +152,9 @@ jobs:
           from pathlib import Path
           import subprocess
           root = Path.cwd()
-          native = [root / "codex-rs/Cargo.toml", root / "codex-rs/rust-toolchain.toml"]
+          native = [root / "codex-rs/Cargo.toml", root / "codex-rs/rust-toolchain.toml",
+                    root / ".github/workflows/hia-ndu-bridge.yml",
+                    root / "hia/tests/test_build_profiles.py"]
           for name in ("hepta-ndu", "hepta-types", "hepta-contracts", "utils/hia-native"):
               crate = root / "codex-rs" / name
               native.append(crate / "Cargo.toml")
@@ -165,8 +192,20 @@ jobs:
           artifact_inventory = {
               str(path.relative_to(artifacts)): sha256(path.read_bytes()).hexdigest()
               for path in sorted(artifacts.rglob("*")) if path.is_file()}
+          profile = json.loads(Path(os.environ["RUNNER_TEMP"], "hia-ndu-profile/source-profile.json").read_bytes())
+          native_profile = {
+              "profile": profile["profile"],
+              "manifest_sha256": os.environ["HIA_NDU_PROFILE_SHA256"],
+              "source_commit": profile["source"]["commit"],
+              "source_toolchain": profile["source_toolchain"],
+              "selected_toolchain": profile["selected_toolchain"],
+              "excluded_modules": profile["excluded_modules"],
+              "whole_native_delivery_qualified": False,
+          }
+          if native_profile["source_commit"] != environment["HEPTA_NDU_SOURCE_COMMIT"]:
+              raise ValueError("profile and executable source identities differ")
           evidence = {"environment": environment, "inventories": inventories,
-                      "native_artifacts": artifact_inventory,
+                      "native_artifacts": artifact_inventory, "native_profile": native_profile,
                       "host_transport": "rust", "whole_ndu_owner_rewritten": False}
           Path(os.environ["RUNNER_TEMP"], "hia-ndu-source.json").write_text(json.dumps(evidence, indent=2) + "\n")
           PY
@@ -266,9 +305,15 @@ jobs:
                       "request": request, "response": response,
                       "native_artifacts": source["native_artifacts"],
                       "source_inventory": source["inventories"],
+                      "native_profile": source["native_profile"],
                       "whole_ndu_owner_rewritten": False}
           Path(os.environ["RUNNER_TEMP"], "hia-ndu-transport.json").write_text(json.dumps(evidence, indent=2) + "\n")
           PY
+          python3 -B hia/build_profiles.py verify --repo "$PWD" \
+            --profile native-closed-v1 --output "$RUNNER_TEMP/hia-ndu-profile" \
+            --expect-manifest-sha256 "$HIA_NDU_PROFILE_SHA256" \
+            --artifacts "$RUNNER_TEMP/hia-ndu-native" \
+            > "$RUNNER_TEMP/hia-ndu-profile-after-tests.json"
       - name: Retain actual source, tests and transport evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -280,6 +325,8 @@ jobs:
             ${{ runner.temp }}/hia-ndu-preparation/**
             ${{ runner.temp }}/hia-ndu-native/**
             ${{ runner.temp }}/hia-ndu-custody/**
+            ${{ runner.temp }}/hia-ndu-profile/source-profile.json
+            ${{ runner.temp }}/hia-ndu-profile/hia/toolchain.json
           if-no-files-found: error
       - name: Check the worktree remains clean
         if: always()
