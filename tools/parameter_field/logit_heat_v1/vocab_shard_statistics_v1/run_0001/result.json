@@ -1,0 +1,2450 @@
+{
+  "cpu_seconds": 0.17360673599999998,
+  "environment": {
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]"
+  },
+  "finished_utc": "2027-01-02T16:11:50.982044+00:00",
+  "frozen_git_commit": "8b0b463aa65320b4ffcf5187f368b1f259f533df",
+  "frozen_manifest_sha256": "19a594cddb9e7375a9b9f3aef1ce5a5e2db50f9a6f9b55449bc21d017a1a8b19",
+  "frozen_source_unchanged": true,
+  "physical_jobs_executed": 0,
+  "protocol_sha256": "56f8205c7d47b37697ed2cdf73f95e52323eae2de723e8f3545f8ccd24e9c783",
+  "real_model_loads": 0,
+  "schema": "hepta.vocab-shard.synthetic-result.v1",
+  "scientific_execution_index": 1,
+  "soft_wall_limit_exceeded": false,
+  "soft_wall_limit_seconds": 60,
+  "status": "passed_all_declared_synthetic_checks",
+  "suite": {
+    "failed": 0,
+    "group_count": 14,
+    "groups": [
+      {
+        "cpu_seconds": 0.02177179800000001,
+        "name": "f64_equal_partition",
+        "observation": {
+          "candidate_endpoint_bytes_hex": "00000000000033c000000000000004c0000000000000e03f0000000000000040000000000000d03f00000000000018c0000000000000d0bf0000000000000840000000000000124000000000000030c0000000000000f83f000000000000d03f000000000000004000000000000026c0000000000000d03f000000000000004000000000000008c0000000000000f0bf0000000000001c40000000000000144000000000000008400000000000001ec0000000000000f0bf000000000000d03f00000000004058c00000000000c056c000000000008053c00000000000a051c00000000000804dc000000000000049c00000000000c043c00000000000003fc000000000000032c000000000000022c0000000000000d0bf000000000000d03f",
+          "manifest": {
+            "arithmetic_profile": "actual-endpoint-bytes-and-canonical-fsum-v1",
+            "candidate_id": "d4b57afff2becc3373760623064be9c0cfd1732b1c48dcf5cf51f752d7bafbb8",
+            "endpoint_dtype": "<f8",
+            "hidden_id": "68ecd8faa066bdc35f431d323b73ef3d1ddbd299981c5c481d2586e39212a53e",
+            "labels": [
+              0,
+              8,
+              10
+            ],
+            "parent_id": "c276bd26c0ad9c195d37419bede98ebf9ff44c174237109d175b58f1ccff3fc2",
+            "partition": [
+              {
+                "columns": [
+                  0,
+                  1,
+                  2
+                ],
+                "shard_id": 0
+              },
+              {
+                "columns": [
+                  3,
+                  4,
+                  5
+                ],
+                "shard_id": 1
+              },
+              {
+                "columns": [
+                  6,
+                  7,
+                  8
+                ],
+                "shard_id": 2
+              },
+              {
+                "columns": [
+                  9,
+                  10,
+                  11
+                ],
+                "shard_id": 3
+              }
+            ],
+            "row_ids": [
+              100,
+              101,
+              102
+            ],
+            "schema": "hepta.vocab-shard.manifest.v1",
+            "vocabulary_size": 12
+          },
+          "merged": {
+            "canonical_shard_order": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "endpoint_dtype": "<f8",
+            "manifest_sha256": "990ebf1de8b03a34860eac54b2bd6855c8d78f826fba8bca953f02c99e4e2a73",
+            "rounding": "binary64 math.exp/math.log and signed math.fsum; no clipping; not outward bounds",
+            "rows": [
+              {
+                "candidate_argmax": 8,
+                "candidate_label_logit": -19.0,
+                "candidate_logz": 4.8446086523042595,
+                "candidate_nll": 23.84460865230426,
+                "candidate_rival_logit": 4.5,
+                "candidate_rival_token": 8,
+                "candidate_target_margin": -23.5,
+                "direction_at_zero": -1.2355538375764459,
+                "kl_parent_candidate": 0.25296351475562695,
+                "label": 0,
+                "label_delta": 1.0,
+                "nll_change": -0.982590322820819,
+                "parent_argmax": 7,
+                "parent_expected_delta": -0.23555383757644596,
+                "parent_label_logit": -20.0,
+                "parent_logz": 4.827198975125079,
+                "parent_nll": 24.82719897512508,
+                "parent_rival_logit": 4.0,
+                "parent_rival_token": 7,
+                "parent_target_margin": -24.0,
+                "row_id": 100
+              },
+              {
+                "candidate_argmax": 6,
+                "candidate_label_logit": 3.0,
+                "candidate_logz": 7.157162214995381,
+                "candidate_nll": 4.157162214995381,
+                "candidate_rival_logit": 7.0,
+                "candidate_rival_token": 6,
+                "candidate_target_margin": -4.0,
+                "direction_at_zero": -4.171092350850645,
+                "kl_parent_candidate": 0.5321559904470954,
+                "label": 8,
+                "label_delta": 5.0,
+                "nll_change": -3.63893636040355,
+                "parent_argmax": 6,
+                "parent_expected_delta": 0.8289076491493548,
+                "parent_label_logit": -2.0,
+                "parent_logz": 5.796098575398931,
+                "parent_nll": 7.796098575398931,
+                "parent_rival_logit": 5.0,
+                "parent_rival_token": 6,
+                "parent_target_margin": -7.0,
+                "row_id": 101
+              },
+              {
+                "candidate_argmax": 11,
+                "candidate_label_logit": -0.25,
+                "candidate_logz": 0.72413681536793,
+                "candidate_nll": 0.97413681536793,
+                "candidate_rival_logit": 0.25,
+                "candidate_rival_token": 11,
+                "candidate_target_margin": -0.5,
+                "direction_at_zero": 0.4010528056215554,
+                "kl_parent_candidate": 0.1861821680417025,
+                "label": 10,
+                "label_delta": -0.25,
+                "nll_change": 0.5872349736632578,
+                "parent_argmax": 10,
+                "parent_expected_delta": 0.15105280562155537,
+                "parent_label_logit": 0.0,
+                "parent_logz": 0.38690184170467207,
+                "parent_nll": 0.38690184170467207,
+                "parent_rival_logit": -0.75,
+                "parent_rival_token": 11,
+                "parent_target_margin": 0.75,
+                "row_id": 102
+              }
+            ],
+            "schema": "hepta.vocab-shard.merged.v1",
+            "vocabulary_size": 12,
+            "work": {
+              "merge_exp_calls": 24,
+              "merge_signed_moment_products": 12,
+              "worker_endpoint_scalars_read": 72,
+              "worker_exp_calls": 72,
+              "worker_signed_moment_products": 36
+            }
+          },
+          "oracle_comparison": {
+            "absolute_tolerance": "1E-11",
+            "comparisons": 60,
+            "decimal_precision": 100,
+            "maximum_absolute_error": "3.03351902955770936795960063168697597118379018323230896618066227461513253648770249299E-16",
+            "oracle": "full-column probabilities and direct sum p*log(p/q), no shard statistics"
+          },
+          "parent_endpoint_bytes_hex": "00000000000034c000000000000004c0000000000000f03f000000000000f03f000000000000d03f00000000000020c000000000000000000000000000001040000000000000104000000000000030c00000000000000040000000000000e8bf000000000000084000000000000028c00000000000000000000000000000004000000000000010c0000000000000f03f0000000000001440000000000000144000000000000000c000000000000020c0000000000000f0bf000000000000e8bf00000000000059c000000000008056c000000000000054c000000000008051c00000000000004ec000000000000049c000000000000044c00000000000003ec000000000000034c000000000000024c00000000000000000000000000000e8bf",
+          "worker_statistics": [
+            {
+              "arithmetic_profile": "actual-endpoint-bytes-and-canonical-fsum-v1",
+              "candidate_endpoint_sha256": "5d41a326fb7f349177cf7fe1fb0953cb890bf8fd4dea54a55de0fb7101b9966c",
+              "candidate_id": "d4b57afff2becc3373760623064be9c0cfd1732b1c48dcf5cf51f752d7bafbb8",
+              "columns": [
+                0,
+                1,
+                2
+              ],
+              "endpoint_dtype": "<f8",
+              "hidden_id": "68ecd8faa066bdc35f431d323b73ef3d1ddbd299981c5c481d2586e39212a53e",
+              "manifest_sha256": "990ebf1de8b03a34860eac54b2bd6855c8d78f826fba8bca953f02c99e4e2a73",
+              "parent_endpoint_sha256": "d7d2f8c8688a9e7bf8df59cf39a2930c894afaac25eb34be0508acaf02c2e7c2",
+              "parent_id": "c276bd26c0ad9c195d37419bede98ebf9ff44c174237109d175b58f1ccff3fc2",
+              "row_ids": [
+                100,
+                101,
+                102
+              ],
+              "rows": [
+                {
+                  "candidate": {
+                    "argmax": 2,
+                    "maximum": 0.5,
+                    "scaled_sum": 1.0497870717661317
+                  },
+                  "candidate_rival": {
+                    "token": 2,
+                    "value": 0.5
+                  },
+                  "label": {
+                    "candidate": -19.0,
+                    "parent": -20.0,
+                    "token": 0
+                  },
+                  "parent": {
+                    "argmax": 2,
+                    "maximum": 1.0,
+                    "scaled_sum": 1.0301973841805745
+                  },
+                  "parent_rival": {
+                    "token": 2,
+                    "value": 1.0
+                  },
+                  "parent_scaled_delta_sum": -0.49999999924174393,
+                  "row_id": 100
+                },
+                {
+                  "candidate": {
+                    "argmax": 0,
+                    "maximum": 2.0,
+                    "scaled_sum": 1.173776203779852
+                  },
+                  "candidate_rival": {
+                    "token": 0,
+                    "value": 2.0
+                  },
+                  "label": null,
+                  "parent": {
+                    "argmax": 0,
+                    "maximum": 3.0,
+                    "scaled_sum": 1.0497873742701844
+                  },
+                  "parent_rival": {
+                    "token": 0,
+                    "value": 3.0
+                  },
+                  "parent_scaled_delta_sum": -0.9875529270057135,
+                  "row_id": 101
+                },
+                {
+                  "candidate": {
+                    "argmax": 2,
+                    "maximum": -78.0,
+                    "scaled_sum": 1.0000022659322034
+                  },
+                  "candidate_rival": {
+                    "token": 2,
+                    "value": -78.0
+                  },
+                  "label": null,
+                  "parent": {
+                    "argmax": 2,
+                    "maximum": -80.0,
+                    "scaled_sum": 1.0000454019909162
+                  },
+                  "parent_rival": {
+                    "token": 2,
+                    "value": -80.0
+                  },
+                  "parent_scaled_delta_sum": 1.9999546062536984,
+                  "row_id": 102
+                }
+              ],
+              "schema": "hepta.vocab-shard.statistics.v1",
+              "shard_id": 0,
+              "work": {
+                "columns": 3,
+                "endpoint_scalars_read": 18,
+                "exp_calls": 18,
+                "rows": 3,
+                "signed_moment_products": 9
+              }
+            },
+            {
+              "arithmetic_profile": "actual-endpoint-bytes-and-canonical-fsum-v1",
+              "candidate_endpoint_sha256": "3e62ec9d8884c89b68fcb1930f5bfdb22c81c18b60b44ee4329493aca9fcdc20",
+              "candidate_id": "d4b57afff2becc3373760623064be9c0cfd1732b1c48dcf5cf51f752d7bafbb8",
+              "columns": [
+                3,
+                4,
+                5
+              ],
+              "endpoint_dtype": "<f8",
+              "hidden_id": "68ecd8faa066bdc35f431d323b73ef3d1ddbd299981c5c481d2586e39212a53e",
+              "manifest_sha256": "990ebf1de8b03a34860eac54b2bd6855c8d78f826fba8bca953f02c99e4e2a73",
+              "parent_endpoint_sha256": "a27bdf5e78ab33bb1a1784c228d92e334f1e5de25f845bf0cabd6ab456a8e748",
+              "parent_id": "c276bd26c0ad9c195d37419bede98ebf9ff44c174237109d175b58f1ccff3fc2",
+              "row_ids": [
+                100,
+                101,
+                102
+              ],
+              "rows": [
+                {
+                  "candidate": {
+                    "argmax": 3,
+                    "maximum": 2.0,
+                    "scaled_sum": 1.1741094060783477
+                  },
+                  "candidate_rival": {
+                    "token": 3,
+                    "value": 2.0
+                  },
+                  "label": null,
+                  "parent": {
+                    "argmax": 3,
+                    "maximum": 1.0,
+                    "scaled_sum": 1.4724899625451013
+                  },
+                  "parent_rival": {
+                    "token": 3,
+                    "value": 1.0
+                  },
+                  "parent_scaled_delta_sum": 1.0002468196081733,
+                  "row_id": 100
+                },
+                {
+                  "candidate": {
+                    "argmax": 3,
+                    "maximum": 2.0,
+                    "scaled_sum": 1.0565250153669494
+                  },
+                  "candidate_rival": {
+                    "token": 3,
+                    "value": 2.0
+                  },
+                  "label": null,
+                  "parent": {
+                    "argmax": 3,
+                    "maximum": 2.0,
+                    "scaled_sum": 1.3703581933481086
+                  },
+                  "parent_rival": {
+                    "token": 3,
+                    "value": 2.0
+                  },
+                  "parent_scaled_delta_sum": -0.7332801301662183,
+                  "row_id": 101
+                },
+                {
+                  "candidate": {
+                    "argmax": 5,
+                    "maximum": -50.0,
+                    "scaled_sum": 1.0001234110542396
+                  },
+                  "candidate_rival": {
+                    "token": 5,
+                    "value": -50.0
+                  },
+                  "label": null,
+                  "parent": {
+                    "argmax": 5,
+                    "maximum": -50.0,
+                    "scaled_sum": 1.0000454019909162
+                  },
+                  "parent_rival": {
+                    "token": 5,
+                    "value": -50.0
+                  },
+                  "parent_scaled_delta_sum": 4.5398899185673634e-05,
+                  "row_id": 102
+                }
+              ],
+              "schema": "hepta.vocab-shard.statistics.v1",
+              "shard_id": 1,
+              "work": {
+                "columns": 3,
+                "endpoint_scalars_read": 18,
+                "exp_calls": 18,
+                "rows": 3,
+                "signed_moment_products": 9
+              }
+            },
+            {
+              "arithmetic_profile": "actual-endpoint-bytes-and-canonical-fsum-v1",
+              "candidate_endpoint_sha256": "6845b9e7e7b81d6c8278a4bbe0344277be079df5931e90a6c2cc85ee87fac783",
+              "candidate_id": "d4b57afff2becc3373760623064be9c0cfd1732b1c48dcf5cf51f752d7bafbb8",
+              "columns": [
+                6,
+                7,
+                8
+              ],
+              "endpoint_dtype": "<f8",
+              "hidden_id": "68ecd8faa066bdc35f431d323b73ef3d1ddbd299981c5c481d2586e39212a53e",
+              "manifest_sha256": "990ebf1de8b03a34860eac54b2bd6855c8d78f826fba8bca953f02c99e4e2a73",
+              "parent_endpoint_sha256": "b32371acd417e0e95577ca5a3f245d0847f0d8321e47272b4a868f87f60e92d3",
+              "parent_id": "c276bd26c0ad9c195d37419bede98ebf9ff44c174237109d175b58f1ccff3fc2",
+              "row_ids": [
+                100,
+                101,
+                102
+              ],
+              "rows": [
+                {
+                  "candidate": {
+                    "argmax": 8,
+                    "maximum": 4.5,
+                    "scaled_sum": 1.2317818553515505
+                  },
+                  "candidate_rival": {
+                    "token": 8,
+                    "value": 4.5
+                  },
+                  "label": null,
+                  "parent": {
+                    "argmax": 7,
+                    "maximum": 4.0,
+                    "scaled_sum": 2.018315638888734
+                  },
+                  "parent_rival": {
+                    "token": 7,
+                    "value": 4.0
+                  },
+                  "parent_scaled_delta_sum": -0.5045789097221836,
+                  "row_id": 100
+                },
+                {
+                  "candidate": {
+                    "argmax": 6,
+                    "maximum": 7.0,
+                    "scaled_sum": 1.1536509221253468
+                  },
+                  "candidate_rival": {
+                    "token": 6,
+                    "value": 7.0
+                  },
+                  "label": {
+                    "candidate": 3.0,
+                    "parent": -2.0,
+                    "token": 8
+                  },
+                  "parent": {
+                    "argmax": 6,
+                    "maximum": 5.0,
+                    "scaled_sum": 2.0009118819655547
+                  },
+                  "parent_rival": {
+                    "token": 6,
+                    "value": 5.0
+                  },
+                  "parent_scaled_delta_sum": 2.0045594098277726,
+                  "row_id": 101
+                },
+                {
+                  "candidate": {
+                    "argmax": 8,
+                    "maximum": -18.0,
+                    "scaled_sum": 1.0000022607893124
+                  },
+                  "candidate_rival": {
+                    "token": 8,
+                    "value": -18.0
+                  },
+                  "label": null,
+                  "parent": {
+                    "argmax": 8,
+                    "maximum": -20.0,
+                    "scaled_sum": 1.0000454019909162
+                  },
+                  "parent_rival": {
+                    "token": 8,
+                    "value": -20.0
+                  },
+                  "parent_scaled_delta_sum": 1.9999546011008142,
+                  "row_id": 102
+                }
+              ],
+              "schema": "hepta.vocab-shard.statistics.v1",
+              "shard_id": 2,
+              "work": {
+                "columns": 3,
+                "endpoint_scalars_read": 18,
+                "exp_calls": 18,
+                "rows": 3,
+                "signed_moment_products": 9
+              }
+            },
+            {
+              "arithmetic_profile": "actual-endpoint-bytes-and-canonical-fsum-v1",
+              "candidate_endpoint_sha256": "42e34a87c112577d82dafeba0d7210de31199df91a91ce3ddf25b71bd20d6a52",
+              "candidate_id": "d4b57afff2becc3373760623064be9c0cfd1732b1c48dcf5cf51f752d7bafbb8",
+              "columns": [
+                9,
+                10,
+                11
+              ],
+              "endpoint_dtype": "<f8",
+              "hidden_id": "68ecd8faa066bdc35f431d323b73ef3d1ddbd299981c5c481d2586e39212a53e",
+              "manifest_sha256": "990ebf1de8b03a34860eac54b2bd6855c8d78f826fba8bca953f02c99e4e2a73",
+              "parent_endpoint_sha256": "0c50dc5e3e9ecf53e73cc26afffcb56540cf71d4056d6985d901af14f5ae0519",
+              "parent_id": "c276bd26c0ad9c195d37419bede98ebf9ff44c174237109d175b58f1ccff3fc2",
+              "row_ids": [
+                100,
+                101,
+                102
+              ],
+              "rows": [
+                {
+                  "candidate": {
+                    "argmax": 10,
+                    "maximum": 1.5,
+                    "scaled_sum": 1.2865048219701816
+                  },
+                  "candidate_rival": {
+                    "token": 10,
+                    "value": 1.5
+                  },
+                  "label": null,
+                  "parent": {
+                    "argmax": 10,
+                    "maximum": 2.0,
+                    "scaled_sum": 1.0639278764366873
+                  },
+                  "parent_rival": {
+                    "token": 10,
+                    "value": 2.0
+                  },
+                  "parent_scaled_delta_sum": -0.43607213879329243,
+                  "row_id": 100
+                },
+                {
+                  "candidate": {
+                    "argmax": 11,
+                    "maximum": 0.25,
+                    "scaled_sum": 1.2869355394007658
+                  },
+                  "candidate_rival": {
+                    "token": 11,
+                    "value": 0.25
+                  },
+                  "label": null,
+                  "parent": {
+                    "argmax": 11,
+                    "maximum": -0.75,
+                    "scaled_sum": 1.7795109574602475
+                  },
+                  "parent_rival": {
+                    "token": 11,
+                    "value": -0.75
+                  },
+                  "parent_scaled_delta_sum": 1.0003550871944213,
+                  "row_id": 101
+                },
+                {
+                  "candidate": {
+                    "argmax": 11,
+                    "maximum": 0.25,
+                    "scaled_sum": 1.606626771364695
+                  },
+                  "candidate_rival": {
+                    "token": 11,
+                    "value": 0.25
+                  },
+                  "label": {
+                    "candidate": -0.25,
+                    "parent": 0.0,
+                    "token": 10
+                  },
+                  "parent": {
+                    "argmax": 10,
+                    "maximum": 0.0,
+                    "scaled_sum": 1.472411952670777
+                  },
+                  "parent_rival": {
+                    "token": 11,
+                    "value": -0.75
+                  },
+                  "parent_scaled_delta_sum": 0.22241195267077718,
+                  "row_id": 102
+                }
+              ],
+              "schema": "hepta.vocab-shard.statistics.v1",
+              "shard_id": 3,
+              "work": {
+                "columns": 3,
+                "endpoint_scalars_read": 18,
+                "exp_calls": 18,
+                "rows": 3,
+                "signed_moment_products": 9
+              }
+            }
+          ]
+        },
+        "status": "passed",
+        "wall_seconds": 0.022580195000045933
+      },
+      {
+        "cpu_seconds": 0.020551846000000012,
+        "name": "f32_unequal_partition",
+        "observation": {
+          "candidate_endpoint_bytes_hex": "000098c1000020c00000003f000000400000803e0000c0c0000080be0000404000009040000080c10000c03f00000040000030c10000803e00000040000040c0000080bf0000e0400000a040000040400000f0c0000080bf0000c2c20000b6c200009cc200008dc200006cc2000048c200001ec20000f8c1000090c1000010c1000080be",
+          "manifest": {
+            "arithmetic_profile": "actual-endpoint-bytes-and-canonical-fsum-v1",
+            "candidate_id": "353a6df4a239664ba0e112f66010df1a669275e6f5a71fd47171dd3bd8c26531",
+            "endpoint_dtype": "<f4",
+            "hidden_id": "68ecd8faa066bdc35f431d323b73ef3d1ddbd299981c5c481d2586e39212a53e",
+            "labels": [
+              0,
+              8,
+              10
+            ],
+            "parent_id": "7bfa538e0f23ca0c02a5bba11f98a28ac412ffd8b13bdf2092159b8c2fbca9c0",
+            "partition": [
+              {
+                "columns": [
+                  0
+                ],
+                "shard_id": 0
+              },
+              {
+                "columns": [
+                  2,
+                  5,
+                  7
+                ],
+                "shard_id": 1
+              },
+              {
+                "columns": [
+                  1,
+                  3,
+                  4,
+                  6,
+                  8,
+                  9,
+                  10
+                ],
+                "shard_id": 2
+              }
+            ],
+            "row_ids": [
+              100,
+              101,
+              102
+            ],
+            "schema": "hepta.vocab-shard.manifest.v1",
+            "vocabulary_size": 11
+          },
+          "merged": {
+            "canonical_shard_order": [
+              0,
+              1,
+              2
+            ],
+            "endpoint_dtype": "<f4",
+            "manifest_sha256": "a18cb35b3ee57174d8e11aa6f851e805288186f507ab098c4230fb5bf1cf92ae",
+            "rounding": "binary64 math.exp/math.log and signed math.fsum; no clipping; not outward bounds",
+            "rows": [
+              {
+                "candidate_argmax": 8,
+                "candidate_label_logit": -19.0,
+                "candidate_logz": 4.834451063188729,
+                "candidate_nll": 23.83445106318873,
+                "candidate_rival_logit": 4.5,
+                "candidate_rival_token": 8,
+                "candidate_target_margin": -23.5,
+                "direction_at_zero": -1.2402458704941506,
+                "kl_parent_candidate": 0.2512882801413802,
+                "label": 0,
+                "label_delta": 1.0,
+                "nll_change": -0.9889575903527703,
+                "parent_argmax": 7,
+                "parent_expected_delta": -0.24024587049415053,
+                "parent_label_logit": -20.0,
+                "parent_logz": 4.8234086535415,
+                "parent_nll": 24.8234086535415,
+                "parent_rival_logit": 4.0,
+                "parent_rival_token": 7,
+                "parent_target_margin": -24.0,
+                "row_id": 100
+              },
+              {
+                "candidate_argmax": 6,
+                "candidate_label_logit": 3.0,
+                "candidate_logz": 7.156161120827903,
+                "candidate_nll": 4.156161120827903,
+                "candidate_rival_logit": 7.0,
+                "candidate_rival_token": 6,
+                "candidate_target_margin": -4.0,
+                "direction_at_zero": -4.171338342334131,
+                "kl_parent_candidate": 0.532837625361084,
+                "label": 8,
+                "label_delta": 5.0,
+                "nll_change": -3.638500716973047,
+                "parent_argmax": 6,
+                "parent_expected_delta": 0.8286616576658692,
+                "parent_label_logit": -2.0,
+                "parent_logz": 5.79466183780095,
+                "parent_nll": 7.79466183780095,
+                "parent_rival_logit": 5.0,
+                "parent_rival_token": 6,
+                "parent_target_margin": -7.0,
+                "row_id": 101
+              },
+              {
+                "candidate_argmax": 10,
+                "candidate_label_logit": -0.25,
+                "candidate_logz": -0.24984153167592713,
+                "candidate_nll": 0.0001584683240728746,
+                "candidate_rival_logit": -9.0,
+                "candidate_rival_token": 9,
+                "candidate_target_margin": 8.75,
+                "direction_at_zero": 5.675197307603019e-05,
+                "kl_parent_candidate": 5.631539062636581e-05,
+                "label": 10,
+                "label_delta": -0.25,
+                "nll_change": 0.000113067363702396,
+                "parent_argmax": 10,
+                "parent_expected_delta": -0.24994324802692397,
+                "parent_label_logit": 0.0,
+                "parent_logz": 4.540096037046513e-05,
+                "parent_nll": 4.540096037046513e-05,
+                "parent_rival_logit": -10.0,
+                "parent_rival_token": 9,
+                "parent_target_margin": 10.0,
+                "row_id": 102
+              }
+            ],
+            "schema": "hepta.vocab-shard.merged.v1",
+            "vocabulary_size": 11,
+            "work": {
+              "merge_exp_calls": 18,
+              "merge_signed_moment_products": 9,
+              "worker_endpoint_scalars_read": 66,
+              "worker_exp_calls": 66,
+              "worker_signed_moment_products": 33
+            }
+          },
+          "oracle_comparison": {
+            "absolute_tolerance": "1E-11",
+            "comparisons": 60,
+            "decimal_precision": 100,
+            "maximum_absolute_error": "1.12623202437703169416406108652237849314701179446281610089986432791539661000306352062E-15",
+            "oracle": "full-column probabilities and direct sum p*log(p/q), no shard statistics"
+          },
+          "parent_endpoint_bytes_hex": "0000a0c1000020c00000803f0000803f0000803e000000c1000000000000804000008040000080c10000004000004040000040c10000000000000040000080c00000803f0000a0400000a040000000c0000000c1000080bf0000c8c20000b4c20000a0c200008cc2000070c2000048c2000020c20000f0c10000a0c1000020c100000000",
+          "worker_statistics": [
+            {
+              "arithmetic_profile": "actual-endpoint-bytes-and-canonical-fsum-v1",
+              "candidate_endpoint_sha256": "4c549d92f0477554b12a76cf9bcfe3c6ef6adf559a213d7083201dfdbfd03f2c",
+              "candidate_id": "353a6df4a239664ba0e112f66010df1a669275e6f5a71fd47171dd3bd8c26531",
+              "columns": [
+                0
+              ],
+              "endpoint_dtype": "<f4",
+              "hidden_id": "68ecd8faa066bdc35f431d323b73ef3d1ddbd299981c5c481d2586e39212a53e",
+              "manifest_sha256": "a18cb35b3ee57174d8e11aa6f851e805288186f507ab098c4230fb5bf1cf92ae",
+              "parent_endpoint_sha256": "622dbd431dec548fd29c98f677b2e63c8d1b16ceedc85fcdb6ba6e4f7f78dd1d",
+              "parent_id": "7bfa538e0f23ca0c02a5bba11f98a28ac412ffd8b13bdf2092159b8c2fbca9c0",
+              "row_ids": [
+                100,
+                101,
+                102
+              ],
+              "rows": [
+                {
+                  "candidate": {
+                    "argmax": 0,
+                    "maximum": -19.0,
+                    "scaled_sum": 1.0
+                  },
+                  "candidate_rival": null,
+                  "label": {
+                    "candidate": -19.0,
+                    "parent": -20.0,
+                    "token": 0
+                  },
+                  "parent": {
+                    "argmax": 0,
+                    "maximum": -20.0,
+                    "scaled_sum": 1.0
+                  },
+                  "parent_rival": null,
+                  "parent_scaled_delta_sum": 1.0,
+                  "row_id": 100
+                },
+                {
+                  "candidate": {
+                    "argmax": 0,
+                    "maximum": 2.0,
+                    "scaled_sum": 1.0
+                  },
+                  "candidate_rival": {
+                    "token": 0,
+                    "value": 2.0
+                  },
+                  "label": null,
+                  "parent": {
+                    "argmax": 0,
+                    "maximum": 3.0,
+                    "scaled_sum": 1.0
+                  },
+                  "parent_rival": {
+                    "token": 0,
+                    "value": 3.0
+                  },
+                  "parent_scaled_delta_sum": -1.0,
+                  "row_id": 101
+                },
+                {
+                  "candidate": {
+                    "argmax": 0,
+                    "maximum": -97.0,
+                    "scaled_sum": 1.0
+                  },
+                  "candidate_rival": {
+                    "token": 0,
+                    "value": -97.0
+                  },
+                  "label": null,
+                  "parent": {
+                    "argmax": 0,
+                    "maximum": -100.0,
+                    "scaled_sum": 1.0
+                  },
+                  "parent_rival": {
+                    "token": 0,
+                    "value": -100.0
+                  },
+                  "parent_scaled_delta_sum": 3.0,
+                  "row_id": 102
+                }
+              ],
+              "schema": "hepta.vocab-shard.statistics.v1",
+              "shard_id": 0,
+              "work": {
+                "columns": 1,
+                "endpoint_scalars_read": 6,
+                "exp_calls": 6,
+                "rows": 3,
+                "signed_moment_products": 3
+              }
+            },
+            {
+              "arithmetic_profile": "actual-endpoint-bytes-and-canonical-fsum-v1",
+              "candidate_endpoint_sha256": "af74dc37689449d6df5f109177d3dc357632ed899f7170b93bd213d32a08fdfe",
+              "candidate_id": "353a6df4a239664ba0e112f66010df1a669275e6f5a71fd47171dd3bd8c26531",
+              "columns": [
+                2,
+                5,
+                7
+              ],
+              "endpoint_dtype": "<f4",
+              "hidden_id": "68ecd8faa066bdc35f431d323b73ef3d1ddbd299981c5c481d2586e39212a53e",
+              "manifest_sha256": "a18cb35b3ee57174d8e11aa6f851e805288186f507ab098c4230fb5bf1cf92ae",
+              "parent_endpoint_sha256": "6451fe5df47663b1c90c8948b9f767bca6deabd91abae5314ef4824e396a1012",
+              "parent_id": "7bfa538e0f23ca0c02a5bba11f98a28ac412ffd8b13bdf2092159b8c2fbca9c0",
+              "row_ids": [
+                100,
+                101,
+                102
+              ],
+              "rows": [
+                {
+                  "candidate": {
+                    "argmax": 7,
+                    "maximum": 3.0,
+                    "scaled_sum": 1.0822084084279855
+                  },
+                  "candidate_rival": {
+                    "token": 7,
+                    "value": 3.0
+                  },
+                  "label": null,
+                  "parent": {
+                    "argmax": 7,
+                    "maximum": 4.0,
+                    "scaled_sum": 1.0497932125802172
+                  },
+                  "parent_rival": {
+                    "token": 7,
+                    "value": 4.0
+                  },
+                  "parent_scaled_delta_sum": -1.0248812457592253,
+                  "row_id": 100
+                },
+                {
+                  "candidate": {
+                    "argmax": 7,
+                    "maximum": 5.0,
+                    "scaled_sum": 1.011130447379787
+                  },
+                  "candidate_rival": {
+                    "token": 7,
+                    "value": 5.0
+                  },
+                  "label": null,
+                  "parent": {
+                    "argmax": 7,
+                    "maximum": 5.0,
+                    "scaled_sum": 1.0250535858878196
+                  },
+                  "parent_rival": {
+                    "token": 7,
+                    "value": 5.0
+                  },
+                  "parent_scaled_delta_sum": -0.03494679102769699,
+                  "row_id": 101
+                },
+                {
+                  "candidate": {
+                    "argmax": 7,
+                    "maximum": -31.0,
+                    "scaled_sum": 1.0000000056027964
+                  },
+                  "candidate_rival": {
+                    "token": 7,
+                    "value": -31.0
+                  },
+                  "label": null,
+                  "parent": {
+                    "argmax": 7,
+                    "maximum": -30.0,
+                    "scaled_sum": 1.0000000020611537
+                  },
+                  "parent_rival": {
+                    "token": 7,
+                    "value": -30.0
+                  },
+                  "parent_scaled_delta_sum": -1.0,
+                  "row_id": 102
+                }
+              ],
+              "schema": "hepta.vocab-shard.statistics.v1",
+              "shard_id": 1,
+              "work": {
+                "columns": 3,
+                "endpoint_scalars_read": 18,
+                "exp_calls": 18,
+                "rows": 3,
+                "signed_moment_products": 9
+              }
+            },
+            {
+              "arithmetic_profile": "actual-endpoint-bytes-and-canonical-fsum-v1",
+              "candidate_endpoint_sha256": "76d39753bf6b93409db0ac8dd3692883bd915fc648a1d931f3f9668d0e334bb9",
+              "candidate_id": "353a6df4a239664ba0e112f66010df1a669275e6f5a71fd47171dd3bd8c26531",
+              "columns": [
+                1,
+                3,
+                4,
+                6,
+                8,
+                9,
+                10
+              ],
+              "endpoint_dtype": "<f4",
+              "hidden_id": "68ecd8faa066bdc35f431d323b73ef3d1ddbd299981c5c481d2586e39212a53e",
+              "manifest_sha256": "a18cb35b3ee57174d8e11aa6f851e805288186f507ab098c4230fb5bf1cf92ae",
+              "parent_endpoint_sha256": "5c87c990eede18229303a9255a9212a7ee63bb99ae36a048b2c7756cce0ff26e",
+              "parent_id": "7bfa538e0f23ca0c02a5bba11f98a28ac412ffd8b13bdf2092159b8c2fbca9c0",
+              "row_ids": [
+                100,
+                101,
+                102
+              ],
+              "rows": [
+                {
+                  "candidate": {
+                    "argmax": 8,
+                    "maximum": 4.5,
+                    "scaled_sum": 1.15569987931959
+                  },
+                  "candidate_rival": {
+                    "token": 8,
+                    "value": 4.5
+                  },
+                  "label": null,
+                  "parent": {
+                    "argmax": 8,
+                    "maximum": 4.0,
+                    "scaled_sum": 1.228459177603351
+                  },
+                  "parent_rival": {
+                    "token": 8,
+                    "value": 4.0
+                  },
+                  "parent_scaled_delta_sum": 0.47754051702737405,
+                  "row_id": 100
+                },
+                {
+                  "candidate": {
+                    "argmax": 6,
+                    "maximum": 7.0,
+                    "scaled_sum": 1.025434968023127
+                  },
+                  "candidate_rival": {
+                    "token": 6,
+                    "value": 7.0
+                  },
+                  "label": {
+                    "candidate": 3.0,
+                    "parent": -2.0,
+                    "token": 8
+                  },
+                  "parent": {
+                    "argmax": 6,
+                    "maximum": 5.0,
+                    "scaled_sum": 1.0533034140429556
+                  },
+                  "parent_rival": {
+                    "token": 6,
+                    "value": 5.0
+                  },
+                  "parent_scaled_delta_sum": 2.00468399119594,
+                  "row_id": 101
+                },
+                {
+                  "candidate": {
+                    "argmax": 10,
+                    "maximum": -0.25,
+                    "scaled_sum": 1.0001584808807968
+                  },
+                  "candidate_rival": {
+                    "token": 9,
+                    "value": -9.0
+                  },
+                  "label": {
+                    "candidate": -0.25,
+                    "parent": 0.0,
+                    "token": 10
+                  },
+                  "parent": {
+                    "argmax": 10,
+                    "maximum": 0.0,
+                    "scaled_sum": 1.0000454019909162
+                  },
+                  "parent_rival": {
+                    "token": 9,
+                    "value": -10.0
+                  },
+                  "parent_scaled_delta_sum": -0.24995459594793026,
+                  "row_id": 102
+                }
+              ],
+              "schema": "hepta.vocab-shard.statistics.v1",
+              "shard_id": 2,
+              "work": {
+                "columns": 7,
+                "endpoint_scalars_read": 42,
+                "exp_calls": 42,
+                "rows": 3,
+                "signed_moment_products": 21
+              }
+            }
+          ]
+        },
+        "status": "passed",
+        "wall_seconds": 0.02074050100054592
+      },
+      {
+        "cpu_seconds": 0.011502244999999994,
+        "name": "cross_shard_ties",
+        "observation": {
+          "candidate_endpoint_bytes_hex": "000000000000f03f000000000000f03f0000000000000000000000000000104000000000000010400000000000001040",
+          "manifest": {
+            "arithmetic_profile": "actual-endpoint-bytes-and-canonical-fsum-v1",
+            "candidate_id": "47a131c2e1c0df9493d26f65cc2bb138f5835748d7eb0ef97bd09c1cf22724bf",
+            "endpoint_dtype": "<f8",
+            "hidden_id": "6c51f21bc8a2e95f3d884a05e4d0dd666d82b36fade6039cd0db012c3d24dcf1",
+            "labels": [
+              4
+            ],
+            "parent_id": "c146df2b547aecc097aee0beba4a0d5ef727e04c458c86f11a6f009f05f501d3",
+            "partition": [
+              {
+                "columns": [
+                  0,
+                  3
+                ],
+                "shard_id": 0
+              },
+              {
+                "columns": [
+                  1,
+                  4
+                ],
+                "shard_id": 1
+              },
+              {
+                "columns": [
+                  2,
+                  5
+                ],
+                "shard_id": 2
+              }
+            ],
+            "row_ids": [
+              100
+            ],
+            "schema": "hepta.vocab-shard.manifest.v1",
+            "vocabulary_size": 6
+          },
+          "merged": {
+            "canonical_shard_order": [
+              0,
+              1,
+              2
+            ],
+            "endpoint_dtype": "<f8",
+            "manifest_sha256": "5d1638c774b0c4517efc73c1ac81fff97e1a2345a05a11ff34d499f2b57ec8fb",
+            "rounding": "binary64 math.exp/math.log and signed math.fsum; no clipping; not outward bounds",
+            "rows": [
+              {
+                "candidate_argmax": 3,
+                "candidate_label_logit": 4.0,
+                "candidate_logz": 5.137156419024342,
+                "candidate_nll": 1.1371564190243424,
+                "candidate_rival_logit": 4.0,
+                "candidate_rival_token": 3,
+                "candidate_target_margin": 0.0,
+                "direction_at_zero": -1.9072324778868102,
+                "kl_parent_candidate": 1.8837849843829946,
+                "label": 4,
+                "label_delta": -1.0,
+                "nll_change": -0.023447493503815586,
+                "parent_argmax": 0,
+                "parent_expected_delta": -2.90723247788681,
+                "parent_label_logit": 5.0,
+                "parent_logz": 6.160603912528158,
+                "parent_nll": 1.160603912528158,
+                "parent_rival_logit": 5.0,
+                "parent_rival_token": 0,
+                "parent_target_margin": 0.0,
+                "row_id": 100
+              }
+            ],
+            "schema": "hepta.vocab-shard.merged.v1",
+            "vocabulary_size": 6,
+            "work": {
+              "merge_exp_calls": 6,
+              "merge_signed_moment_products": 3,
+              "worker_endpoint_scalars_read": 12,
+              "worker_exp_calls": 12,
+              "worker_signed_moment_products": 6
+            }
+          },
+          "oracle_comparison": {
+            "absolute_tolerance": "1E-11",
+            "comparisons": 20,
+            "decimal_precision": 100,
+            "maximum_absolute_error": "4.81583098644484321484297429989970258844724148180611719001153618826235399833220207539E-16",
+            "oracle": "full-column probabilities and direct sum p*log(p/q), no shard statistics"
+          },
+          "parent_endpoint_bytes_hex": "000000000000144000000000000014400000000000000840000000000000000000000000000014400000000000000040",
+          "worker_statistics": [
+            {
+              "arithmetic_profile": "actual-endpoint-bytes-and-canonical-fsum-v1",
+              "candidate_endpoint_sha256": "61333f2fb3305d797c8979e7930a25f4d5c37377bcf5ef016254e3472fbc4b6c",
+              "candidate_id": "47a131c2e1c0df9493d26f65cc2bb138f5835748d7eb0ef97bd09c1cf22724bf",
+              "columns": [
+                0,
+                3
+              ],
+              "endpoint_dtype": "<f8",
+              "hidden_id": "6c51f21bc8a2e95f3d884a05e4d0dd666d82b36fade6039cd0db012c3d24dcf1",
+              "manifest_sha256": "5d1638c774b0c4517efc73c1ac81fff97e1a2345a05a11ff34d499f2b57ec8fb",
+              "parent_endpoint_sha256": "1cee94368510ac075569ee51da842a19c90aff03300bcbc756ff5cfc9beadb2a",
+              "parent_id": "c146df2b547aecc097aee0beba4a0d5ef727e04c458c86f11a6f009f05f501d3",
+              "row_ids": [
+                100
+              ],
+              "rows": [
+                {
+                  "candidate": {
+                    "argmax": 3,
+                    "maximum": 4.0,
+                    "scaled_sum": 1.0497870683678638
+                  },
+                  "candidate_rival": {
+                    "token": 3,
+                    "value": 4.0
+                  },
+                  "label": null,
+                  "parent": {
+                    "argmax": 0,
+                    "maximum": 5.0,
+                    "scaled_sum": 1.0067379469990854
+                  },
+                  "parent_rival": {
+                    "token": 0,
+                    "value": 5.0
+                  },
+                  "parent_scaled_delta_sum": -3.973048212003658,
+                  "row_id": 100
+                }
+              ],
+              "schema": "hepta.vocab-shard.statistics.v1",
+              "shard_id": 0,
+              "work": {
+                "columns": 2,
+                "endpoint_scalars_read": 4,
+                "exp_calls": 4,
+                "rows": 1,
+                "signed_moment_products": 2
+              }
+            },
+            {
+              "arithmetic_profile": "actual-endpoint-bytes-and-canonical-fsum-v1",
+              "candidate_endpoint_sha256": "61333f2fb3305d797c8979e7930a25f4d5c37377bcf5ef016254e3472fbc4b6c",
+              "candidate_id": "47a131c2e1c0df9493d26f65cc2bb138f5835748d7eb0ef97bd09c1cf22724bf",
+              "columns": [
+                1,
+                4
+              ],
+              "endpoint_dtype": "<f8",
+              "hidden_id": "6c51f21bc8a2e95f3d884a05e4d0dd666d82b36fade6039cd0db012c3d24dcf1",
+              "manifest_sha256": "5d1638c774b0c4517efc73c1ac81fff97e1a2345a05a11ff34d499f2b57ec8fb",
+              "parent_endpoint_sha256": "50f862ecafeed1139e872ba840f6746c8741694dff1e3f6478bef009a1a4e350",
+              "parent_id": "c146df2b547aecc097aee0beba4a0d5ef727e04c458c86f11a6f009f05f501d3",
+              "row_ids": [
+                100
+              ],
+              "rows": [
+                {
+                  "candidate": {
+                    "argmax": 4,
+                    "maximum": 4.0,
+                    "scaled_sum": 1.0497870683678638
+                  },
+                  "candidate_rival": {
+                    "token": 1,
+                    "value": 1.0
+                  },
+                  "label": {
+                    "candidate": 4.0,
+                    "parent": 5.0,
+                    "token": 4
+                  },
+                  "parent": {
+                    "argmax": 1,
+                    "maximum": 5.0,
+                    "scaled_sum": 2.0
+                  },
+                  "parent_rival": {
+                    "token": 1,
+                    "value": 5.0
+                  },
+                  "parent_scaled_delta_sum": -5.0,
+                  "row_id": 100
+                }
+              ],
+              "schema": "hepta.vocab-shard.statistics.v1",
+              "shard_id": 1,
+              "work": {
+                "columns": 2,
+                "endpoint_scalars_read": 4,
+                "exp_calls": 4,
+                "rows": 1,
+                "signed_moment_products": 2
+              }
+            },
+            {
+              "arithmetic_profile": "actual-endpoint-bytes-and-canonical-fsum-v1",
+              "candidate_endpoint_sha256": "be4b0657519c5344e2777459e347d495622f55f283448a89075f8a0c521d6279",
+              "candidate_id": "47a131c2e1c0df9493d26f65cc2bb138f5835748d7eb0ef97bd09c1cf22724bf",
+              "columns": [
+                2,
+                5
+              ],
+              "endpoint_dtype": "<f8",
+              "hidden_id": "6c51f21bc8a2e95f3d884a05e4d0dd666d82b36fade6039cd0db012c3d24dcf1",
+              "manifest_sha256": "5d1638c774b0c4517efc73c1ac81fff97e1a2345a05a11ff34d499f2b57ec8fb",
+              "parent_endpoint_sha256": "821daf72547e3f9d53b1032686f5a145ebebe0131a03a8cc1afd5fb403ad6870",
+              "parent_id": "c146df2b547aecc097aee0beba4a0d5ef727e04c458c86f11a6f009f05f501d3",
+              "row_ids": [
+                100
+              ],
+              "rows": [
+                {
+                  "candidate": {
+                    "argmax": 5,
+                    "maximum": 4.0,
+                    "scaled_sum": 1.0183156388887342
+                  },
+                  "candidate_rival": {
+                    "token": 5,
+                    "value": 4.0
+                  },
+                  "label": null,
+                  "parent": {
+                    "argmax": 2,
+                    "maximum": 3.0,
+                    "scaled_sum": 1.3678794411714423
+                  },
+                  "parent_rival": {
+                    "token": 2,
+                    "value": 3.0
+                  },
+                  "parent_scaled_delta_sum": -2.2642411176571153,
+                  "row_id": 100
+                }
+              ],
+              "schema": "hepta.vocab-shard.statistics.v1",
+              "shard_id": 2,
+              "work": {
+                "columns": 2,
+                "endpoint_scalars_read": 4,
+                "exp_calls": 4,
+                "rows": 1,
+                "signed_moment_products": 2
+              }
+            }
+          ]
+        },
+        "status": "passed",
+        "wall_seconds": 0.011490416000015102
+      },
+      {
+        "cpu_seconds": 0.014111498,
+        "name": "unlabelled_protection",
+        "observation": {
+          "candidate_endpoint_bytes_hex": "00000000000033c000000000000004c0000000000000e03f0000000000000040000000000000d03f00000000000018c0000000000000d0bf0000000000000840000000000000124000000000000030c0000000000000f83f000000000000004000000000000026c0000000000000d03f000000000000004000000000000008c0000000000000f0bf0000000000001c40000000000000144000000000000008400000000000001ec0000000000000f0bf00000000004058c00000000000c056c000000000008053c00000000000a051c00000000000804dc000000000000049c00000000000c043c00000000000003fc000000000000032c000000000000022c0000000000000d0bf",
+          "manifest": {
+            "arithmetic_profile": "actual-endpoint-bytes-and-canonical-fsum-v1",
+            "candidate_id": "9c4dcedf47fc389a8c0bb0902f36bc491483c08c552d322ae57c0f2213e8ebd6",
+            "endpoint_dtype": "<f8",
+            "hidden_id": "68ecd8faa066bdc35f431d323b73ef3d1ddbd299981c5c481d2586e39212a53e",
+            "labels": null,
+            "parent_id": "051103fa170ba10a32a02a17b3f593a9819c537a2ac1814da282326286db4bc3",
+            "partition": [
+              {
+                "columns": [
+                  0
+                ],
+                "shard_id": 0
+              },
+              {
+                "columns": [
+                  2,
+                  5,
+                  7
+                ],
+                "shard_id": 1
+              },
+              {
+                "columns": [
+                  1,
+                  3,
+                  4,
+                  6,
+                  8,
+                  9,
+                  10
+                ],
+                "shard_id": 2
+              }
+            ],
+            "row_ids": [
+              100,
+              101,
+              102
+            ],
+            "schema": "hepta.vocab-shard.manifest.v1",
+            "vocabulary_size": 11
+          },
+          "merged": {
+            "canonical_shard_order": [
+              0,
+              1,
+              2
+            ],
+            "endpoint_dtype": "<f8",
+            "manifest_sha256": "ef777393e44a8cb4a4eda1fb6612efe8e0031a55544bcbd988101f735666de80",
+            "rounding": "binary64 math.exp/math.log and signed math.fsum; no clipping; not outward bounds",
+            "rows": [
+              {
+                "candidate_argmax": 8,
+                "candidate_logz": 4.834451063188729,
+                "kl_parent_candidate": 0.2512882801413802,
+                "parent_argmax": 7,
+                "parent_expected_delta": -0.24024587049415053,
+                "parent_logz": 4.8234086535415,
+                "row_id": 100
+              },
+              {
+                "candidate_argmax": 6,
+                "candidate_logz": 7.156161120827903,
+                "kl_parent_candidate": 0.532837625361084,
+                "parent_argmax": 6,
+                "parent_expected_delta": 0.8286616576658692,
+                "parent_logz": 5.79466183780095,
+                "row_id": 101
+              },
+              {
+                "candidate_argmax": 10,
+                "candidate_logz": -0.24984153167592713,
+                "kl_parent_candidate": 5.631539062636581e-05,
+                "parent_argmax": 10,
+                "parent_expected_delta": -0.24994324802692397,
+                "parent_logz": 4.540096037046513e-05,
+                "row_id": 102
+              }
+            ],
+            "schema": "hepta.vocab-shard.merged.v1",
+            "vocabulary_size": 11,
+            "work": {
+              "merge_exp_calls": 18,
+              "merge_signed_moment_products": 9,
+              "worker_endpoint_scalars_read": 66,
+              "worker_exp_calls": 66,
+              "worker_signed_moment_products": 33
+            }
+          },
+          "oracle_comparison": {
+            "absolute_tolerance": "1E-11",
+            "comparisons": 18,
+            "decimal_precision": 100,
+            "maximum_absolute_error": "2.38053604676906461825155752049722243147011794462816100899864327915396610003063520616E-16",
+            "oracle": "full-column probabilities and direct sum p*log(p/q), no shard statistics"
+          },
+          "parent_endpoint_bytes_hex": "00000000000034c000000000000004c0000000000000f03f000000000000f03f000000000000d03f00000000000020c000000000000000000000000000001040000000000000104000000000000030c00000000000000040000000000000084000000000000028c00000000000000000000000000000004000000000000010c0000000000000f03f0000000000001440000000000000144000000000000000c000000000000020c0000000000000f0bf00000000000059c000000000008056c000000000000054c000000000008051c00000000000004ec000000000000049c000000000000044c00000000000003ec000000000000034c000000000000024c00000000000000000",
+          "worker_statistics": [
+            {
+              "arithmetic_profile": "actual-endpoint-bytes-and-canonical-fsum-v1",
+              "candidate_endpoint_sha256": "dcc49b62b86ddc8ee53754e5bd290cb9e99715998af1b72f572cad06a897ce16",
+              "candidate_id": "9c4dcedf47fc389a8c0bb0902f36bc491483c08c552d322ae57c0f2213e8ebd6",
+              "columns": [
+                0
+              ],
+              "endpoint_dtype": "<f8",
+              "hidden_id": "68ecd8faa066bdc35f431d323b73ef3d1ddbd299981c5c481d2586e39212a53e",
+              "manifest_sha256": "ef777393e44a8cb4a4eda1fb6612efe8e0031a55544bcbd988101f735666de80",
+              "parent_endpoint_sha256": "0517f60247f6d4ff07433c1ea436245435f616685242a2696167069d473617af",
+              "parent_id": "051103fa170ba10a32a02a17b3f593a9819c537a2ac1814da282326286db4bc3",
+              "row_ids": [
+                100,
+                101,
+                102
+              ],
+              "rows": [
+                {
+                  "candidate": {
+                    "argmax": 0,
+                    "maximum": -19.0,
+                    "scaled_sum": 1.0
+                  },
+                  "candidate_rival": null,
+                  "label": null,
+                  "parent": {
+                    "argmax": 0,
+                    "maximum": -20.0,
+                    "scaled_sum": 1.0
+                  },
+                  "parent_rival": null,
+                  "parent_scaled_delta_sum": 1.0,
+                  "row_id": 100
+                },
+                {
+                  "candidate": {
+                    "argmax": 0,
+                    "maximum": 2.0,
+                    "scaled_sum": 1.0
+                  },
+                  "candidate_rival": null,
+                  "label": null,
+                  "parent": {
+                    "argmax": 0,
+                    "maximum": 3.0,
+                    "scaled_sum": 1.0
+                  },
+                  "parent_rival": null,
+                  "parent_scaled_delta_sum": -1.0,
+                  "row_id": 101
+                },
+                {
+                  "candidate": {
+                    "argmax": 0,
+                    "maximum": -97.0,
+                    "scaled_sum": 1.0
+                  },
+                  "candidate_rival": null,
+                  "label": null,
+                  "parent": {
+                    "argmax": 0,
+                    "maximum": -100.0,
+                    "scaled_sum": 1.0
+                  },
+                  "parent_rival": null,
+                  "parent_scaled_delta_sum": 3.0,
+                  "row_id": 102
+                }
+              ],
+              "schema": "hepta.vocab-shard.statistics.v1",
+              "shard_id": 0,
+              "work": {
+                "columns": 1,
+                "endpoint_scalars_read": 6,
+                "exp_calls": 6,
+                "rows": 3,
+                "signed_moment_products": 3
+              }
+            },
+            {
+              "arithmetic_profile": "actual-endpoint-bytes-and-canonical-fsum-v1",
+              "candidate_endpoint_sha256": "8d33bfc9789bd86da8a36f59daaaa8be6195b40ebf79404244565936c24f035a",
+              "candidate_id": "9c4dcedf47fc389a8c0bb0902f36bc491483c08c552d322ae57c0f2213e8ebd6",
+              "columns": [
+                2,
+                5,
+                7
+              ],
+              "endpoint_dtype": "<f8",
+              "hidden_id": "68ecd8faa066bdc35f431d323b73ef3d1ddbd299981c5c481d2586e39212a53e",
+              "manifest_sha256": "ef777393e44a8cb4a4eda1fb6612efe8e0031a55544bcbd988101f735666de80",
+              "parent_endpoint_sha256": "b9505c8dea22c10e7e988452c082761e1b28a6561ed61c35d9ddf3a4ff19999b",
+              "parent_id": "051103fa170ba10a32a02a17b3f593a9819c537a2ac1814da282326286db4bc3",
+              "row_ids": [
+                100,
+                101,
+                102
+              ],
+              "rows": [
+                {
+                  "candidate": {
+                    "argmax": 7,
+                    "maximum": 3.0,
+                    "scaled_sum": 1.0822084084279855
+                  },
+                  "candidate_rival": null,
+                  "label": null,
+                  "parent": {
+                    "argmax": 7,
+                    "maximum": 4.0,
+                    "scaled_sum": 1.0497932125802172
+                  },
+                  "parent_rival": null,
+                  "parent_scaled_delta_sum": -1.0248812457592253,
+                  "row_id": 100
+                },
+                {
+                  "candidate": {
+                    "argmax": 7,
+                    "maximum": 5.0,
+                    "scaled_sum": 1.011130447379787
+                  },
+                  "candidate_rival": null,
+                  "label": null,
+                  "parent": {
+                    "argmax": 7,
+                    "maximum": 5.0,
+                    "scaled_sum": 1.0250535858878196
+                  },
+                  "parent_rival": null,
+                  "parent_scaled_delta_sum": -0.03494679102769699,
+                  "row_id": 101
+                },
+                {
+                  "candidate": {
+                    "argmax": 7,
+                    "maximum": -31.0,
+                    "scaled_sum": 1.0000000056027964
+                  },
+                  "candidate_rival": null,
+                  "label": null,
+                  "parent": {
+                    "argmax": 7,
+                    "maximum": -30.0,
+                    "scaled_sum": 1.0000000020611537
+                  },
+                  "parent_rival": null,
+                  "parent_scaled_delta_sum": -1.0,
+                  "row_id": 102
+                }
+              ],
+              "schema": "hepta.vocab-shard.statistics.v1",
+              "shard_id": 1,
+              "work": {
+                "columns": 3,
+                "endpoint_scalars_read": 18,
+                "exp_calls": 18,
+                "rows": 3,
+                "signed_moment_products": 9
+              }
+            },
+            {
+              "arithmetic_profile": "actual-endpoint-bytes-and-canonical-fsum-v1",
+              "candidate_endpoint_sha256": "a355764fdfa9c5c4a9d98641627b0b29c4037f9eb13f031227fa6368fb7cd5d0",
+              "candidate_id": "9c4dcedf47fc389a8c0bb0902f36bc491483c08c552d322ae57c0f2213e8ebd6",
+              "columns": [
+                1,
+                3,
+                4,
+                6,
+                8,
+                9,
+                10
+              ],
+              "endpoint_dtype": "<f8",
+              "hidden_id": "68ecd8faa066bdc35f431d323b73ef3d1ddbd299981c5c481d2586e39212a53e",
+              "manifest_sha256": "ef777393e44a8cb4a4eda1fb6612efe8e0031a55544bcbd988101f735666de80",
+              "parent_endpoint_sha256": "24cb8a9c2f7f8a8db3cd5b2cf1ec0031fd89ed983a1a433c6ba8898f41d5810f",
+              "parent_id": "051103fa170ba10a32a02a17b3f593a9819c537a2ac1814da282326286db4bc3",
+              "row_ids": [
+                100,
+                101,
+                102
+              ],
+              "rows": [
+                {
+                  "candidate": {
+                    "argmax": 8,
+                    "maximum": 4.5,
+                    "scaled_sum": 1.15569987931959
+                  },
+                  "candidate_rival": null,
+                  "label": null,
+                  "parent": {
+                    "argmax": 8,
+                    "maximum": 4.0,
+                    "scaled_sum": 1.228459177603351
+                  },
+                  "parent_rival": null,
+                  "parent_scaled_delta_sum": 0.47754051702737405,
+                  "row_id": 100
+                },
+                {
+                  "candidate": {
+                    "argmax": 6,
+                    "maximum": 7.0,
+                    "scaled_sum": 1.025434968023127
+                  },
+                  "candidate_rival": null,
+                  "label": null,
+                  "parent": {
+                    "argmax": 6,
+                    "maximum": 5.0,
+                    "scaled_sum": 1.0533034140429556
+                  },
+                  "parent_rival": null,
+                  "parent_scaled_delta_sum": 2.00468399119594,
+                  "row_id": 101
+                },
+                {
+                  "candidate": {
+                    "argmax": 10,
+                    "maximum": -0.25,
+                    "scaled_sum": 1.0001584808807968
+                  },
+                  "candidate_rival": null,
+                  "label": null,
+                  "parent": {
+                    "argmax": 10,
+                    "maximum": 0.0,
+                    "scaled_sum": 1.0000454019909162
+                  },
+                  "parent_rival": null,
+                  "parent_scaled_delta_sum": -0.24995459594793026,
+                  "row_id": 102
+                }
+              ],
+              "schema": "hepta.vocab-shard.statistics.v1",
+              "shard_id": 2,
+              "work": {
+                "columns": 7,
+                "endpoint_scalars_read": 42,
+                "exp_calls": 42,
+                "rows": 3,
+                "signed_moment_products": 21
+              }
+            }
+          ]
+        },
+        "status": "passed",
+        "wall_seconds": 0.014104170011705719
+      },
+      {
+        "cpu_seconds": 0.007122774999999998,
+        "name": "shifted_extreme_logits",
+        "observation": {
+          "candidate_endpoint_bytes_hex": "1050c347604fc34700c079c400e079c4404fc347f0237449e2237449cc237449e02374c9f02374c9",
+          "manifest": {
+            "arithmetic_profile": "actual-endpoint-bytes-and-canonical-fsum-v1",
+            "candidate_id": "a3a02ef7c4a16d451df72a48a7785d40d0537cbf58517d6b514a28effa378aef",
+            "endpoint_dtype": "<f4",
+            "hidden_id": "6b16cf5ada7fa82f37b3cc2bb2c1d5c6cd41b981ebe85907b9c9889a1d61ba29",
+            "labels": [
+              1,
+              3
+            ],
+            "parent_id": "7c7759c674b5dd5d1a0370778d23cd59304acd4ff47c5816f3252162036af6a2",
+            "partition": [
+              {
+                "columns": [
+                  0
+                ],
+                "shard_id": 0
+              },
+              {
+                "columns": [
+                  1,
+                  2
+                ],
+                "shard_id": 1
+              },
+              {
+                "columns": [
+                  3,
+                  4
+                ],
+                "shard_id": 2
+              }
+            ],
+            "row_ids": [
+              100,
+              101
+            ],
+            "schema": "hepta.vocab-shard.manifest.v1",
+            "vocabulary_size": 5
+          },
+          "merged": {
+            "canonical_shard_order": [
+              0,
+              1,
+              2
+            ],
+            "endpoint_dtype": "<f4",
+            "manifest_sha256": "02b56b3ac7f47822ae0008b1319007441c6de78d1f5bb2fa7f64471ccefa9e02",
+            "rounding": "binary64 math.exp/math.log and signed math.fsum; no clipping; not outward bounds",
+            "rows": [
+              {
+                "candidate_argmax": 0,
+                "candidate_label_logit": 99998.75,
+                "candidate_logz": 100000.49639200448,
+                "candidate_nll": 1.7463920044829138,
+                "candidate_rival_logit": 100000.125,
+                "candidate_rival_token": 0,
+                "candidate_target_margin": -1.375,
+                "direction_at_zero": 0.3169882882933436,
+                "kl_parent_candidate": 0.021797751746505917,
+                "label": 1,
+                "label_delta": -0.25,
+                "nll_change": 0.33878604003984947,
+                "parent_argmax": 0,
+                "parent_expected_delta": 0.06698828829334355,
+                "parent_label_logit": 99999.0,
+                "parent_logz": 100000.40760596444,
+                "parent_nll": 1.4076059644430643,
+                "parent_rival_logit": 100000.0,
+                "parent_rival_token": 0,
+                "parent_target_margin": -1.0,
+                "row_id": 100
+              },
+              {
+                "candidate_argmax": 0,
+                "candidate_label_logit": -999998.0,
+                "candidate_logz": 999999.42019689,
+                "candidate_nll": 1999997.42019689,
+                "candidate_rival_logit": 999999.0,
+                "candidate_rival_token": 0,
+                "candidate_target_margin": -1999997.0,
+                "direction_at_zero": -0.9919165844107454,
+                "kl_parent_candidate": 0.004507509969215598,
+                "label": 3,
+                "label_delta": 1.0,
+                "nll_change": -0.9874090744415298,
+                "parent_argmax": 0,
+                "parent_expected_delta": 0.008083415589254591,
+                "parent_label_logit": -999999.0,
+                "parent_logz": 999999.4076059645,
+                "parent_nll": 1999998.4076059645,
+                "parent_rival_logit": 999999.0,
+                "parent_rival_token": 0,
+                "parent_target_margin": -1999998.0,
+                "row_id": 101
+              }
+            ],
+            "schema": "hepta.vocab-shard.merged.v1",
+            "vocabulary_size": 5,
+            "work": {
+              "merge_exp_calls": 12,
+              "merge_signed_moment_products": 6,
+              "worker_endpoint_scalars_read": 20,
+              "worker_exp_calls": 20,
+              "worker_signed_moment_products": 10
+            }
+          },
+          "oracle_comparison": {
+            "absolute_tolerance": "5E-10",
+            "comparisons": 40,
+            "decimal_precision": 100,
+            "maximum_absolute_error": "1.72054920864237274746348502031554942269764892545523146527969159780582856908773013740E-10",
+            "oracle": "full-column probabilities and direct sum p*log(p/q), no shard statistics"
+          },
+          "parent_endpoint_bytes_hex": "0050c347804fc34700007ac400c079c4004fc347f0237449e0237449d0237449f02374c9e02374c9",
+          "worker_statistics": [
+            {
+              "arithmetic_profile": "actual-endpoint-bytes-and-canonical-fsum-v1",
+              "candidate_endpoint_sha256": "52dee021ff61ecfa888dd67acb4201eb460002e110f297d702f34e8ffdcd31d9",
+              "candidate_id": "a3a02ef7c4a16d451df72a48a7785d40d0537cbf58517d6b514a28effa378aef",
+              "columns": [
+                0
+              ],
+              "endpoint_dtype": "<f4",
+              "hidden_id": "6b16cf5ada7fa82f37b3cc2bb2c1d5c6cd41b981ebe85907b9c9889a1d61ba29",
+              "manifest_sha256": "02b56b3ac7f47822ae0008b1319007441c6de78d1f5bb2fa7f64471ccefa9e02",
+              "parent_endpoint_sha256": "47fa17941b48baf190397edc82c6363aa6ab7ae47ca28b80db9d9b7e9fa399c8",
+              "parent_id": "7c7759c674b5dd5d1a0370778d23cd59304acd4ff47c5816f3252162036af6a2",
+              "row_ids": [
+                100,
+                101
+              ],
+              "rows": [
+                {
+                  "candidate": {
+                    "argmax": 0,
+                    "maximum": 100000.125,
+                    "scaled_sum": 1.0
+                  },
+                  "candidate_rival": {
+                    "token": 0,
+                    "value": 100000.125
+                  },
+                  "label": null,
+                  "parent": {
+                    "argmax": 0,
+                    "maximum": 100000.0,
+                    "scaled_sum": 1.0
+                  },
+                  "parent_rival": {
+                    "token": 0,
+                    "value": 100000.0
+                  },
+                  "parent_scaled_delta_sum": 0.125,
+                  "row_id": 100
+                },
+                {
+                  "candidate": {
+                    "argmax": 0,
+                    "maximum": 999999.0,
+                    "scaled_sum": 1.0
+                  },
+                  "candidate_rival": {
+                    "token": 0,
+                    "value": 999999.0
+                  },
+                  "label": null,
+                  "parent": {
+                    "argmax": 0,
+                    "maximum": 999999.0,
+                    "scaled_sum": 1.0
+                  },
+                  "parent_rival": {
+                    "token": 0,
+                    "value": 999999.0
+                  },
+                  "parent_scaled_delta_sum": 0.0,
+                  "row_id": 101
+                }
+              ],
+              "schema": "hepta.vocab-shard.statistics.v1",
+              "shard_id": 0,
+              "work": {
+                "columns": 1,
+                "endpoint_scalars_read": 4,
+                "exp_calls": 4,
+                "rows": 2,
+                "signed_moment_products": 2
+              }
+            },
+            {
+              "arithmetic_profile": "actual-endpoint-bytes-and-canonical-fsum-v1",
+              "candidate_endpoint_sha256": "72a9b65b6c4e7c267755d11541342ef259d55444fb9614afc236562de51659c0",
+              "candidate_id": "a3a02ef7c4a16d451df72a48a7785d40d0537cbf58517d6b514a28effa378aef",
+              "columns": [
+                1,
+                2
+              ],
+              "endpoint_dtype": "<f4",
+              "hidden_id": "6b16cf5ada7fa82f37b3cc2bb2c1d5c6cd41b981ebe85907b9c9889a1d61ba29",
+              "manifest_sha256": "02b56b3ac7f47822ae0008b1319007441c6de78d1f5bb2fa7f64471ccefa9e02",
+              "parent_endpoint_sha256": "0baebc9533fed6d5fb5af6b35ca9b9112837692a32c1df2df8593e064770e892",
+              "parent_id": "7c7759c674b5dd5d1a0370778d23cd59304acd4ff47c5816f3252162036af6a2",
+              "row_ids": [
+                100,
+                101
+              ],
+              "rows": [
+                {
+                  "candidate": {
+                    "argmax": 1,
+                    "maximum": 99998.75,
+                    "scaled_sum": 1.0
+                  },
+                  "candidate_rival": {
+                    "token": 2,
+                    "value": -999.0
+                  },
+                  "label": {
+                    "candidate": 99998.75,
+                    "parent": 99999.0,
+                    "token": 1
+                  },
+                  "parent": {
+                    "argmax": 1,
+                    "maximum": 99999.0,
+                    "scaled_sum": 1.0
+                  },
+                  "parent_rival": {
+                    "token": 2,
+                    "value": -1000.0
+                  },
+                  "parent_scaled_delta_sum": -0.25,
+                  "row_id": 100
+                },
+                {
+                  "candidate": {
+                    "argmax": 1,
+                    "maximum": 999998.125,
+                    "scaled_sum": 1.2528395958047465
+                  },
+                  "candidate_rival": {
+                    "token": 1,
+                    "value": 999998.125
+                  },
+                  "label": null,
+                  "parent": {
+                    "argmax": 1,
+                    "maximum": 999998.0,
+                    "scaled_sum": 1.3678794411714423
+                  },
+                  "parent_rival": {
+                    "token": 1,
+                    "value": 999998.0
+                  },
+                  "parent_scaled_delta_sum": 0.033030139707139416,
+                  "row_id": 101
+                }
+              ],
+              "schema": "hepta.vocab-shard.statistics.v1",
+              "shard_id": 1,
+              "work": {
+                "columns": 2,
+                "endpoint_scalars_read": 8,
+                "exp_calls": 8,
+                "rows": 2,
+                "signed_moment_products": 4
+              }
+            },
+            {
+              "arithmetic_profile": "actual-endpoint-bytes-and-canonical-fsum-v1",
+              "candidate_endpoint_sha256": "c38c6cde5b9e862a8a1457594169b26090a831d2776cf9df257d9fb4baf1dd27",
+              "candidate_id": "a3a02ef7c4a16d451df72a48a7785d40d0537cbf58517d6b514a28effa378aef",
+              "columns": [
+                3,
+                4
+              ],
+              "endpoint_dtype": "<f4",
+              "hidden_id": "6b16cf5ada7fa82f37b3cc2bb2c1d5c6cd41b981ebe85907b9c9889a1d61ba29",
+              "manifest_sha256": "02b56b3ac7f47822ae0008b1319007441c6de78d1f5bb2fa7f64471ccefa9e02",
+              "parent_endpoint_sha256": "42fe83562aeb66da89a379dc0ae51053c22899950aa35cca60c211ca226c435e",
+              "parent_id": "7c7759c674b5dd5d1a0370778d23cd59304acd4ff47c5816f3252162036af6a2",
+              "row_ids": [
+                100,
+                101
+              ],
+              "rows": [
+                {
+                  "candidate": {
+                    "argmax": 4,
+                    "maximum": 99998.5,
+                    "scaled_sum": 1.0
+                  },
+                  "candidate_rival": {
+                    "token": 4,
+                    "value": 99998.5
+                  },
+                  "label": null,
+                  "parent": {
+                    "argmax": 4,
+                    "maximum": 99998.0,
+                    "scaled_sum": 1.0
+                  },
+                  "parent_rival": {
+                    "token": 4,
+                    "value": 99998.0
+                  },
+                  "parent_scaled_delta_sum": 0.5,
+                  "row_id": 100
+                },
+                {
+                  "candidate": {
+                    "argmax": 3,
+                    "maximum": -999998.0,
+                    "scaled_sum": 1.3678794411714423
+                  },
+                  "candidate_rival": {
+                    "token": 4,
+                    "value": -999999.0
+                  },
+                  "label": {
+                    "candidate": -999998.0,
+                    "parent": -999999.0,
+                    "token": 3
+                  },
+                  "parent": {
+                    "argmax": 4,
+                    "maximum": -999998.0,
+                    "scaled_sum": 1.3678794411714423
+                  },
+                  "parent_rival": {
+                    "token": 4,
+                    "value": -999998.0
+                  },
+                  "parent_scaled_delta_sum": -0.6321205588285577,
+                  "row_id": 101
+                }
+              ],
+              "schema": "hepta.vocab-shard.statistics.v1",
+              "shard_id": 2,
+              "work": {
+                "columns": 2,
+                "endpoint_scalars_read": 8,
+                "exp_calls": 8,
+                "rows": 2,
+                "signed_moment_products": 4
+              }
+            }
+          ]
+        },
+        "status": "passed",
+        "wall_seconds": 0.007114200008800253
+      },
+      {
+        "cpu_seconds": 0.002948840000000008,
+        "name": "arrival_permutation",
+        "observation": {
+          "canonical_json_identical": true,
+          "permutations": 6
+        },
+        "status": "passed",
+        "wall_seconds": 0.0029446070111589506
+      },
+      {
+        "cpu_seconds": 0.0011122779999999943,
+        "name": "missing_and_duplicate_messages",
+        "observation": {
+          "duplicate": {
+            "reason": "duplicate shard message",
+            "rejected": true
+          },
+          "missing": {
+            "reason": "exact shard count",
+            "rejected": true
+          }
+        },
+        "status": "passed",
+        "wall_seconds": 0.0011075310030719265
+      },
+      {
+        "cpu_seconds": 0.002438814999999983,
+        "name": "stale_identity_bindings",
+        "observation": {
+          "candidate_id": {
+            "reason": "stale or mismatched candidate_id",
+            "rejected": true
+          },
+          "hidden_id": {
+            "reason": "stale or mismatched hidden_id",
+            "rejected": true
+          },
+          "parent_id": {
+            "reason": "stale or mismatched parent_id",
+            "rejected": true
+          },
+          "stale_whole_manifest": {
+            "reason": "manifest identity",
+            "rejected": true
+          }
+        },
+        "status": "passed",
+        "wall_seconds": 0.002434245005133562
+      },
+      {
+        "cpu_seconds": 0.00349731200000003,
+        "name": "dtype_and_row_binding",
+        "observation": {
+          "byte_length": {
+            "reason": "exact endpoint byte length",
+            "rejected": true
+          },
+          "dtype": {
+            "reason": "stale or mismatched endpoint_dtype",
+            "rejected": true
+          },
+          "rows": {
+            "reason": "stale or mismatched row_ids",
+            "rejected": true
+          }
+        },
+        "status": "passed",
+        "wall_seconds": 0.0034931749978568405
+      },
+      {
+        "cpu_seconds": 0.0005555230000000022,
+        "name": "missing_and_overlapping_columns",
+        "observation": {
+          "actual_message_columns": {
+            "reason": "message column coverage",
+            "rejected": true
+          },
+          "missing_manifest_column": {
+            "reason": "exact full-vocabulary partition; no missing or duplicate columns",
+            "rejected": true
+          },
+          "overlap_manifest_column": {
+            "reason": "exact full-vocabulary partition; no missing or duplicate columns",
+            "rejected": true
+          }
+        },
+        "status": "passed",
+        "wall_seconds": 0.0005544470041058958
+      },
+      {
+        "cpu_seconds": 0.0006187169999999909,
+        "name": "label_owner_integrity",
+        "observation": {
+          "missing_owner": {
+            "reason": "unique label owner missing",
+            "rejected": true
+          },
+          "non_owner_claim": {
+            "reason": "non-owner supplied label",
+            "rejected": true
+          }
+        },
+        "status": "passed",
+        "wall_seconds": 0.0006177400064188987
+      },
+      {
+        "cpu_seconds": 0.0005161349999999731,
+        "name": "empty_nonfinite_bounded_domain",
+        "observation": {
+          "empty_shard": {
+            "reason": "nonempty bounded shard columns",
+            "rejected": true
+          },
+          "logit_domain": {
+            "reason": "finite endpoints within declared numerical range",
+            "rejected": true
+          },
+          "nan": {
+            "reason": "finite endpoints within declared numerical range",
+            "rejected": true
+          },
+          "negative_infinity": {
+            "reason": "finite endpoints within declared numerical range",
+            "rejected": true
+          },
+          "positive_infinity": {
+            "reason": "finite endpoints within declared numerical range",
+            "rejected": true
+          },
+          "row_cap": {
+            "reason": "bounded nonempty rows",
+            "rejected": true
+          },
+          "vocabulary_cap": {
+            "reason": "bounded vocabulary >= 2",
+            "rejected": true
+          },
+          "vocabulary_one": {
+            "reason": "bounded vocabulary >= 2",
+            "rejected": true
+          }
+        },
+        "status": "passed",
+        "wall_seconds": 0.0005150889919605106
+      },
+      {
+        "cpu_seconds": 0.00296730700000003,
+        "name": "unequal_local_kl_negative_control",
+        "observation": {
+          "candidate_endpoint_bytes_hex": "00000000000010400000000000000000000000000000000000000000000000000000000000000000",
+          "manifest": {
+            "arithmetic_profile": "actual-endpoint-bytes-and-canonical-fsum-v1",
+            "candidate_id": "cc3a312c054fb71281a4ac31f952f0df7fa6ceb4b43d3ff11cae1318797b75ff",
+            "endpoint_dtype": "<f8",
+            "hidden_id": "4eaf576c7c487743878f84309dda5ca18b8ba3963d2e9fa062a174a3e43992a0",
+            "labels": [
+              0
+            ],
+            "parent_id": "a6a718f4390634214b9998375e4bffaa3e0c87c71d143fe6b6ae267e98f49bb1",
+            "partition": [
+              {
+                "columns": [
+                  0
+                ],
+                "shard_id": 0
+              },
+              {
+                "columns": [
+                  1,
+                  2,
+                  3,
+                  4
+                ],
+                "shard_id": 1
+              }
+            ],
+            "row_ids": [
+              100
+            ],
+            "schema": "hepta.vocab-shard.manifest.v1",
+            "vocabulary_size": 5
+          },
+          "merged": {
+            "canonical_shard_order": [
+              0,
+              1
+            ],
+            "endpoint_dtype": "<f8",
+            "manifest_sha256": "efb71208c045c0292dfedf1291b88884278fdd1fd2159a4354cdf810ee63f914",
+            "rounding": "binary64 math.exp/math.log and signed math.fsum; no clipping; not outward bounds",
+            "rows": [
+              {
+                "candidate_argmax": 0,
+                "candidate_label_logit": 4.0,
+                "candidate_logz": 4.070703126684374,
+                "candidate_nll": 0.07070312668437406,
+                "candidate_rival_logit": 0.0,
+                "candidate_rival_token": 1,
+                "candidate_target_margin": 4.0,
+                "direction_at_zero": -3.2,
+                "kl_parent_candidate": 1.6612652142502735,
+                "label": 0,
+                "label_delta": 4.0,
+                "nll_change": -1.5387347857497264,
+                "parent_argmax": 0,
+                "parent_expected_delta": 0.8,
+                "parent_label_logit": 0.0,
+                "parent_logz": 1.6094379124341003,
+                "parent_nll": 1.6094379124341003,
+                "parent_rival_logit": 0.0,
+                "parent_rival_token": 1,
+                "parent_target_margin": 0.0,
+                "row_id": 100
+              }
+            ],
+            "schema": "hepta.vocab-shard.merged.v1",
+            "vocabulary_size": 5,
+            "work": {
+              "merge_exp_calls": 4,
+              "merge_signed_moment_products": 2,
+              "worker_endpoint_scalars_read": 10,
+              "worker_exp_calls": 10,
+              "worker_signed_moment_products": 5
+            }
+          },
+          "negative_control": {
+            "full_vocabulary_kl": 1.6612652142502735,
+            "local_kl": [
+              0.0,
+              0.0
+            ],
+            "naive_mean_local_kl": 0.0,
+            "required_gap": 1.5,
+            "shard_widths": [
+              1,
+              4
+            ]
+          },
+          "oracle_comparison": {
+            "absolute_tolerance": "1E-11",
+            "comparisons": 20,
+            "decimal_precision": 100,
+            "maximum_absolute_error": "1.7763568394002504646778106689453125E-16",
+            "oracle": "full-column probabilities and direct sum p*log(p/q), no shard statistics"
+          },
+          "parent_endpoint_bytes_hex": "00000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "worker_statistics": [
+            {
+              "arithmetic_profile": "actual-endpoint-bytes-and-canonical-fsum-v1",
+              "candidate_endpoint_sha256": "400c52dd5bd0047d64c0582af027b387a7938a64283d0d4f727331140cb6462c",
+              "candidate_id": "cc3a312c054fb71281a4ac31f952f0df7fa6ceb4b43d3ff11cae1318797b75ff",
+              "columns": [
+                0
+              ],
+              "endpoint_dtype": "<f8",
+              "hidden_id": "4eaf576c7c487743878f84309dda5ca18b8ba3963d2e9fa062a174a3e43992a0",
+              "manifest_sha256": "efb71208c045c0292dfedf1291b88884278fdd1fd2159a4354cdf810ee63f914",
+              "parent_endpoint_sha256": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+              "parent_id": "a6a718f4390634214b9998375e4bffaa3e0c87c71d143fe6b6ae267e98f49bb1",
+              "row_ids": [
+                100
+              ],
+              "rows": [
+                {
+                  "candidate": {
+                    "argmax": 0,
+                    "maximum": 4.0,
+                    "scaled_sum": 1.0
+                  },
+                  "candidate_rival": null,
+                  "label": {
+                    "candidate": 4.0,
+                    "parent": 0.0,
+                    "token": 0
+                  },
+                  "parent": {
+                    "argmax": 0,
+                    "maximum": 0.0,
+                    "scaled_sum": 1.0
+                  },
+                  "parent_rival": null,
+                  "parent_scaled_delta_sum": 4.0,
+                  "row_id": 100
+                }
+              ],
+              "schema": "hepta.vocab-shard.statistics.v1",
+              "shard_id": 0,
+              "work": {
+                "columns": 1,
+                "endpoint_scalars_read": 2,
+                "exp_calls": 2,
+                "rows": 1,
+                "signed_moment_products": 1
+              }
+            },
+            {
+              "arithmetic_profile": "actual-endpoint-bytes-and-canonical-fsum-v1",
+              "candidate_endpoint_sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925",
+              "candidate_id": "cc3a312c054fb71281a4ac31f952f0df7fa6ceb4b43d3ff11cae1318797b75ff",
+              "columns": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "endpoint_dtype": "<f8",
+              "hidden_id": "4eaf576c7c487743878f84309dda5ca18b8ba3963d2e9fa062a174a3e43992a0",
+              "manifest_sha256": "efb71208c045c0292dfedf1291b88884278fdd1fd2159a4354cdf810ee63f914",
+              "parent_endpoint_sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925",
+              "parent_id": "a6a718f4390634214b9998375e4bffaa3e0c87c71d143fe6b6ae267e98f49bb1",
+              "row_ids": [
+                100
+              ],
+              "rows": [
+                {
+                  "candidate": {
+                    "argmax": 1,
+                    "maximum": 0.0,
+                    "scaled_sum": 4.0
+                  },
+                  "candidate_rival": {
+                    "token": 1,
+                    "value": 0.0
+                  },
+                  "label": null,
+                  "parent": {
+                    "argmax": 1,
+                    "maximum": 0.0,
+                    "scaled_sum": 4.0
+                  },
+                  "parent_rival": {
+                    "token": 1,
+                    "value": 0.0
+                  },
+                  "parent_scaled_delta_sum": 0.0,
+                  "row_id": 100
+                }
+              ],
+              "schema": "hepta.vocab-shard.statistics.v1",
+              "shard_id": 1,
+              "work": {
+                "columns": 4,
+                "endpoint_scalars_read": 8,
+                "exp_calls": 8,
+                "rows": 1,
+                "signed_moment_products": 4
+              }
+            }
+          ]
+        },
+        "status": "passed",
+        "wall_seconds": 0.002962573998956941
+      },
+      {
+        "cpu_seconds": 0.003888292999999987,
+        "name": "whole_job_payload_caps",
+        "observation": {
+          "file_cap": {
+            "reason": "per-file 4 MiB input cap",
+            "rejected": true
+          },
+          "planned_head_accounting": {
+            "actual_physical_jobs_executed": 0,
+            "dense_40_row_f32_residual_bytes_per_shard": 2012160,
+            "dense_residual_already_exceeds_remaining": true,
+            "formal_worker_jobs": 4,
+            "head_raw_per_job_bytes": 6438912,
+            "head_raw_total_bytes": 25755648,
+            "physical_payload_admission": "not attempted; metadata/header estimates do not replace actual file accounting",
+            "planned_head_two_npy_bytes_per_job": 6439168,
+            "planned_npy_header_bytes_per_file": 128,
+            "raw_bytes_per_half_file": 3219456,
+            "remaining_job_input_bytes_after_head": 1949440
+          },
+          "tiny_payload": {
+            "files": [
+              {
+                "bytes": 2,
+                "path": "extra-input.json",
+                "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+              },
+              {
+                "bytes": 32,
+                "path": "hidden.bin",
+                "sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925"
+              },
+              {
+                "bytes": 17,
+                "path": "source.py",
+                "sha256": "b2c70bba7bf0ef43959341e03b923efd23fed1a0b3ed1895736736d88a5b39b0"
+              }
+            ],
+            "input_bytes": 51,
+            "max_file_bytes": 4194304,
+            "max_job_input_bytes": 8388608,
+            "scope": "one dedicated local payload directory; runtime envelope and authorization remain separate"
+          },
+          "whole_job_cap": {
+            "reason": "whole-job 8 MiB input cap",
+            "rejected": true
+          }
+        },
+        "status": "passed",
+        "wall_seconds": 0.003894107008818537
+      }
+    ],
+    "passed": 14,
+    "physical_jobs_executed": 0,
+    "real_hidden_captures_loaded": 0,
+    "real_model_loads": 0,
+    "training_performed": false
+  },
+  "training_performed": false,
+  "wall_seconds": 0.18579690800106619
+}
