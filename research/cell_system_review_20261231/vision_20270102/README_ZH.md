@@ -40,7 +40,7 @@ Cell体系可以把感知、记忆、预测、决策、行动及学习变成可�
 
 主树逻辑文件约1.519GB：research34,118文件/906.8MB，codex-rs12,287/128.9MB，hia3,905/108.5MB，tools5,554/325.8MB。非空同blob重复组3511个，逻辑额外字节158,614,159；冻结参考和独立研究可能依赖这些身份，不能直接当作可回收空间或删除依据。
 
-[发布前增量](PUBLICATION_DELTA_ZH.md)另读02947112的当前状态：source-pair R1已通过、19源组合启动、prior reference失败及R2修订分别保留；这不改变固定审计基线。
+[发布前增量](PUBLICATION_DELTA_ZH.md)保留02947112的历史状态，并接续完整读取56d7be57的11份记录：19源组合已完成13命令/25测试，实际末态随dcf5832合入生产源码；prior reference R2与独立保存件reader已通过。78-call native与48源/52测试迁移门尚无本快照执行结果，clock4仍待实际构建与七测试。增量不改变固定审计基线。
 
 ## 3. 七类细胞的真实开发进展
 
@@ -59,6 +59,8 @@ Cell体系可以把感知、记忆、预测、决策、行动及学习变成可�
 Control有四个主角色，其他六族各一个；Communication可附于七族，合计11角色、17个family–role准入组合。这不代表17个已训练模型，也不表示所有内核都能经同一角色包装执行。Mixed有Sparse、Temporal、TemporalV2、Program、PhaseBelief、PhasePairProgram六标签；Gaussian已有独立异步CellGaussianKernelV1 owner，同步step拒绝不代表缺少实现，但其bind_role当前明确拒绝，仍需沿异步owner补齐metric/decision adapter。Gaussian checkpoint19,512B包含2178 posterior words及1712B模型；PhasePairProgram保留16项joint和程序状态。
 
 应复用的成果包括Current120固定B1/B2/B3及192+2模块、Gaussian owner193+2、46次forecast native、10,009次概率保持、4,095次含费保持、ACT R3的8,633次调用、F2真实研究采用/冷读/撤回、hazard-prior402次与D5选择器138次native。这些有限资格尚未组成自然任务多代净改进证据。
+
+发布前主线增量已经推进Gaussian的source-pair、typed codec与source fence组合结构门，以及51条prior reference记录的数值与保存件资格；不能继续把这两项写成尚未启动。HCSN当前入口另有多Cell有界风险1,514项、完整原J的1,213项和联合后验295,265项检查。它们保留各自模型与执行身份，后验仍属研究消费者；四组保持投影的完整J对比并非全部改善。当前开发重点继续是原生参数变化、有效迁移、真实时钟、可写owner和下一任务净收益，详见上述增量。
 
 失败也决定研发选择：固定语音rank-8验证失败，四个OOF方向上界均负；增加同域候选不能解除表示/可达编辑面限制。因果belief新面板153/192→156/192，但包含96镜像对；同信息事后Bayes172/192有不同保持约束，必须匹配合同后保留为强基线。全历史点态保护在d≥130378可冻结全部动作，持续学习需要明确的变化预算。
 
@@ -186,7 +188,7 @@ R2两段HIA完成896不同夹具、1792实际原生调用，零不匹配；cross
 
 | 优先级 | 工作 | 通过条件 |
 | --- | --- | --- |
-| P0 | 接续Gaussian prior/ACT唯一主线 | 非平凡prior质量变化、完整joint、原typed caller/owner冷恢复和拒绝 |
+| P0 | 接续Gaussian prior78 native、48源迁移与ACT唯一主线 | 非平凡prior质量变化、完整joint、原typed caller/owner冷恢复和拒绝；不重复已通过的19源结构门 |
 | P0 | outcome→kernel-specific credit→参数 | 原行动状态、正确参数维度、内容改变；错位/置乱反馈对照 |
 | P0 | 监测接入原比较/预算owner | 冻结候选/参考/任务块/费用/轮次/K；同一结果占原位置；临时状态全部合法才原子写入 |
 | P0 | NextUse | 新run冷读新字节、产生行为和独立效果；回退不重复外部作用 |
