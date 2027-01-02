@@ -1,0 +1,160 @@
+{
+  "actual_control_operation_count": 15,
+  "actual_control_operation_quotes": {
+    "dense_macs": 14506368,
+    "fold_calls": 2,
+    "fold_dense_macs": 4718592,
+    "head_calls": 1,
+    "head_dense_macs": 4726784,
+    "head_rows": 16,
+    "pca_calls": 4,
+    "pca_dense_macs": 827392,
+    "ridge_dense_macs": 4233600,
+    "ridge_solves": 8
+  },
+  "actual_control_operations_completed": 15,
+  "actual_ndu_roots": 0,
+  "affinity": [
+    0
+  ],
+  "budget_quote_check_executed_quoted_science": false,
+  "checks": [
+    {
+      "name": "held_rows_cannot_change_train_preprocessing",
+      "passed": true
+    },
+    {
+      "name": "held_targets_cannot_change_train_coefficients",
+      "passed": true
+    },
+    {
+      "name": "paired_folded_prediction_finite_shape",
+      "passed": true
+    },
+    {
+      "name": "folded_dimensions_unchanged",
+      "passed": true
+    },
+    {
+      "name": "folded_reduced_logit_consistency",
+      "passed": true
+    },
+    {
+      "name": "folded_reduced_output_consistency",
+      "passed": true
+    },
+    {
+      "name": "empty_tail_mask_unique_regularized_solution",
+      "passed": true
+    },
+    {
+      "name": "ridge_residual_guard_observed",
+      "passed": true
+    },
+    {
+      "name": "pca_reconstruction_guard_observed",
+      "passed": true
+    },
+    {
+      "name": "pca_orthogonality_guard_observed",
+      "passed": true
+    },
+    {
+      "name": "nonfinite_hidden_rejected",
+      "passed": true
+    },
+    {
+      "name": "nonfinite_rejection_before_svd",
+      "passed": true
+    },
+    {
+      "name": "zero_rank_rejected_without_rank_fallback",
+      "passed": true
+    },
+    {
+      "name": "rank_boundary_tie_rejected",
+      "passed": true
+    },
+    {
+      "name": "unknown_ridge_rejected",
+      "passed": true
+    },
+    {
+      "name": "duplicate_training_row_rejected",
+      "passed": true
+    },
+    {
+      "name": "invalid_valid_length_rejected",
+      "passed": true
+    },
+    {
+      "name": "mutated_fitted_head_rejected",
+      "passed": true
+    },
+    {
+      "name": "actual_speaker_fold_sizes",
+      "passed": true
+    },
+    {
+      "name": "held_fold_exact_cover",
+      "passed": true
+    },
+    {
+      "name": "within_block_speaker_mismatch_rejected",
+      "passed": true
+    },
+    {
+      "name": "actual_cross_split_speaker_overlap_rejected",
+      "passed": true
+    },
+    {
+      "name": "lambda_exact_tie_uses_ascending_value",
+      "passed": true
+    },
+    {
+      "name": "lambda_uses_only_training_oof_ndu",
+      "passed": true
+    },
+    {
+      "name": "nonfinite_oof_value_rejected",
+      "passed": true
+    },
+    {
+      "name": "all_independent_worst_case_quotes_equal_caps",
+      "passed": true
+    },
+    {
+      "name": "all_actual_control_operations_closed",
+      "passed": true
+    }
+  ],
+  "elapsed_seconds": 0.471577326010447,
+  "error": null,
+  "incomplete_control_operations": 0,
+  "natural_model_calls": 0,
+  "natural_science_qualification_inherited": false,
+  "natural_training_calls": 0,
+  "numpy": "2.3.5",
+  "passed": true,
+  "private_inputs_read": false,
+  "python": "3.12.16",
+  "schema": "hepta.speech-speakerfold-rank8-synthetic-qualification.v1",
+  "sources": {
+    "qualify_rank8.py": {
+      "bytes": 10709,
+      "sha256": "67c36f687abd00b2c47c64ea5f554bdb0d38dd9827fe8cac51ba7bedb5a06919"
+    },
+    "rank8_math.py": {
+      "bytes": 13639,
+      "sha256": "e2fc7e66d9f7fc3a88d6b1ea8582371bafef9d1164342811b71d61d61493ca57"
+    },
+    "rank8_runtime.py": {
+      "bytes": 12210,
+      "sha256": "9999ed5d9a9e9359b0ee334f9c1a2cca929098d751da323534107fb5848afccc"
+    },
+    "run_rank8.py": {
+      "bytes": 25098,
+      "sha256": "4d3537d074197b23b3bd4eff975f121ae858f3464d73c2de61720c48122bc175"
+    }
+  }
+}
