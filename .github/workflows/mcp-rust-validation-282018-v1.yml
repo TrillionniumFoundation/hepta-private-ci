@@ -1,0 +1,108 @@
+name: MCP Rust validation 282018 v1
+on:
+  push:
+    branches:
+      - research/ndu-production-binding-282018-r399-v1
+    paths:
+      - research/ndu_completion_20261219/mcp_rust_validation_282018_v1/LAUNCH_282018_v1.json
+permissions:
+  contents: read
+concurrency:
+  group: mcp-rust-f7c5-282018-v1
+  cancel-in-progress: false
+jobs:
+  validate:
+    if: ${{ github.event_name == 'push' && github.run_attempt == 1 }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    env:
+      CARGO_BUILD_JOBS: "2"
+      CARGO_NET_GIT_FETCH_WITH_CLI: "true"
+    steps:
+      - name: Start the bounded work clock
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import os, time
+          with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as target:
+              target.write("VALIDATION_JOB_START_MONOTONIC_NS=" + str(time.monotonic_ns()) + "\n")
+          PY
+      - name: Read the exact control and marker commit
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.sha }}
+          path: control
+          fetch-depth: 2
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            .github/workflows/mcp-rust-validation-282018-v1.yml
+            research/ndu_completion_20261219/mcp_rust_validation_282018_v1
+      - name: Check out the complete final production source
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: f7c5e634e53093a3ef98ea9855291c8f8da553fa
+          path: validation
+          fetch-depth: 2
+          persist-credentials: false
+          submodules: false
+      - name: Normal repository CI setup
+        uses: ./validation/.github/actions/setup-ci
+      - name: Use a new task-owned Cargo target
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+          run = os.environ["GITHUB_RUN_ID"]
+          if not run.isdecimal() or os.environ["GITHUB_RUN_ATTEMPT"] != "1":
+              raise RuntimeError("only the first unique marker run is admitted")
+          target = Path(os.environ["RUNNER_TEMP"]) / ("mcp-rust-target-" + run + "-1")
+          if target.exists() or target.is_symlink():
+              raise RuntimeError("private target already exists")
+          with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as output:
+              output.write("CARGO_TARGET_DIR=" + str(target) + "\n")
+              output.write("CODEX_REPO_ROOT=" + str(Path(os.environ["GITHUB_WORKSPACE"]) / "validation") + "\n")
+          PY
+      - name: Normal Linux build and sandbox dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update -y
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends build-essential pkg-config libcap-dev bubblewrap
+      - name: Fixed source Rust toolchain
+        uses: dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489
+        with:
+          toolchain: 1.96.0
+          components: clippy,rustfmt,rust-src
+      - name: Pinned normal nextest version
+        uses: taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532
+        with:
+          tool: nextest@0.9.111
+      - name: Original paired V8 archive and binding verification
+        uses: ./validation/.github/actions/setup-rusty-v8
+        with:
+          target: x86_64-unknown-linux-gnu
+      - name: Scoped MCP TEST, then scoped FIX and normal FMT
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -B "$GITHUB_WORKSPACE/control/research/ndu_completion_20261219/mcp_rust_validation_282018_v1/RUN_VALIDATION.py" \
+            --control "$GITHUB_WORKSPACE/control" \
+            --checkout "$GITHUB_WORKSPACE/validation" \
+            --out "$RUNNER_TEMP/mcp-rust-evidence-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" \
+            --config "$GITHUB_WORKSPACE/control/research/ndu_completion_20261219/mcp_rust_validation_282018_v1/CONTROL_CONFIG.json" \
+            --config-sha256 2b14b705965718c4baad230a7ca1e9b6fe1fff717e2065ce54f51110eeae39e9 \
+            --source-sha256 873614cfdee6254b0914e2c5fdcda122519ad875e6d3e88364d67b3a6ed28b09
+      - name: Preserve all retained prefixes and original results
+        if: ${{ always() }}
+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f
+        with:
+          name: mcp-rust-f7c5-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/mcp-rust-evidence-${{ github.run_id }}-${{ github.run_attempt }}/
+          if-no-files-found: error
+          include-hidden-files: true
+          retention-days: 30
+          compression-level: 6
