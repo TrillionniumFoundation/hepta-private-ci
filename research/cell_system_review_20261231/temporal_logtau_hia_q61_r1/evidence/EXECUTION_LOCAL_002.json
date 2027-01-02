@@ -1,0 +1,139 @@
+{
+  "colab_or_kaggle_request": false,
+  "elapsed_ns": 16260054967,
+  "execution_id": "cell-rsi-d053-logtau-q61-r1-local-002",
+  "execution_site": "ChatGPT workspace Linux x86_64",
+  "input_sources": [
+    {
+      "bytes": 20168,
+      "path": "kernel/temporal_logtau_q61.hepta",
+      "sha256": "a91fc1dbac9e1494430e27bb4350d1cf1402af201cc717bf0a2a38858e64b814"
+    },
+    {
+      "bytes": 58929,
+      "path": "reference/COMPILER_SOURCE_EXPORT.json",
+      "sha256": "74a36d3cf34f2d25ad818f57432fc5a71eecb6141fa08944fdb946fefc9949fd"
+    },
+    {
+      "bytes": 6638,
+      "path": "reference/toolchain.json",
+      "sha256": "3940ed5b4dd333cb3d005e7fa1a31bc1535e469e990448cdfe390c9fd58a39a6"
+    },
+    {
+      "bytes": 7309,
+      "path": "runner/build_native.py",
+      "sha256": "16b4955fdc1e786a9b91ba572fa17de148002f67519449900b8e16cff2a8d35c"
+    },
+    {
+      "bytes": 5696,
+      "path": "runner/execute_all.py",
+      "sha256": "9adef25e53ea80ee38fc096ed91b8e9d61e1b0dbc48fced91e3743ffe47039e9"
+    },
+    {
+      "bytes": 5015,
+      "path": "runner/native_kernel.py",
+      "sha256": "a5ea61da96a26c204a321a44fe64b5ddbb4aa1315188ec99cf888e79e79adbfe"
+    },
+    {
+      "bytes": 11846,
+      "path": "runner/verify_native.py",
+      "sha256": "f597d148f894aa4e61f7bff027e09f11d81d7aa4fe6473e5044931a74d023c81"
+    },
+    {
+      "bytes": 3954,
+      "path": "runner/verify_official.py",
+      "sha256": "bc788c6fe651ecb02918ebf69b77e17ac94925a71b6b55e17736639bc0342fbd"
+    }
+  ],
+  "input_sources_verified_before_and_after": true,
+  "main_native_calls": 4697,
+  "model_calls": 0,
+  "new_independent_task_samples": 0,
+  "original_observer_native_calls": 10,
+  "planned_main_native_calls": 4697,
+  "planned_original_observer_native_calls": 10,
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "process_id": 2,
+  "production_owner_adoptions": 0,
+  "python_executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+  "replay_of_prior_unknown_job": false,
+  "schema": "hepta.research.temporal-logtau-q61.execution.v1",
+  "stages": [
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-I",
+        "-S",
+        "-B",
+        "/tmp/hepta-cell-rsi-d053-logtau-r1/runner/build_native.py",
+        "--hepta-root",
+        "/tmp/hepta-cell-rsi-d053-logtau-r1/compiler_source",
+        "--source-export",
+        "/tmp/hepta-cell-rsi-d053-logtau-r1/reference/COMPILER_SOURCE_EXPORT.json",
+        "--toolchain",
+        "/tmp/hepta-cell-rsi-d053-logtau-r1/reference/toolchain.json",
+        "--kernel",
+        "/tmp/hepta-cell-rsi-d053-logtau-r1/kernel/temporal_logtau_q61.hepta",
+        "--output",
+        "/tmp/hepta-cell-rsi-d053-logtau-r1/execution-local-002/build",
+        "--execution-id",
+        "cell-rsi-d053-logtau-q61-r1-local-002",
+        "--execution-site",
+        "ChatGPT workspace Linux x86_64"
+      ],
+      "elapsed_ns": 13796303356,
+      "exit_code": 0,
+      "name": "build",
+      "status": "passed",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "56d92cfd6799bfcbb3162b37f98ce5c8eca56437f149a6eb373585e7f6b35cd7",
+      "timeout_seconds": 180
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-I",
+        "-S",
+        "-B",
+        "/tmp/hepta-cell-rsi-d053-logtau-r1/runner/verify_native.py",
+        "--build",
+        "/tmp/hepta-cell-rsi-d053-logtau-r1/execution-local-002/build",
+        "--output",
+        "/tmp/hepta-cell-rsi-d053-logtau-r1/execution-local-002/native",
+        "--execution-id",
+        "cell-rsi-d053-logtau-q61-r1-local-002"
+      ],
+      "elapsed_ns": 1177851715,
+      "exit_code": 0,
+      "name": "native",
+      "status": "passed",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e8bf586937a2d3dd6f2feabe8f59d742efe2a6b5cd10f5cf087c3737ec5d5bdd",
+      "timeout_seconds": 60
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-I",
+        "-S",
+        "-B",
+        "/tmp/hepta-cell-rsi-d053-logtau-r1/runner/verify_official.py",
+        "--hepta-root",
+        "/tmp/hepta-cell-rsi-d053-logtau-r1/compiler_source",
+        "--build",
+        "/tmp/hepta-cell-rsi-d053-logtau-r1/execution-local-002/build",
+        "--output",
+        "/tmp/hepta-cell-rsi-d053-logtau-r1/execution-local-002/original_observer"
+      ],
+      "elapsed_ns": 1275999509,
+      "exit_code": 0,
+      "name": "original_observer",
+      "status": "passed",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "5f7764dbf37c444617d1479aafd54e005160102c571c9b920558f516b8d0c32a",
+      "timeout_seconds": 60
+    }
+  ],
+  "status": "passed",
+  "wire_version": 4
+}
