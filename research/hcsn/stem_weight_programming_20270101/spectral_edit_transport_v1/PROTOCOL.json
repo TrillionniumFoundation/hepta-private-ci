@@ -1,0 +1,118 @@
+{
+  "schema": "hepta.spectral-edit.finite-protocol.v1",
+  "theory_commit": "7c323269693ff72f36ae3edab38835699d0b57e0",
+  "source_commit": "5db032e2308b1904bcbb4a3d7dff91daf459a08b",
+  "source_lock_sha256": "5bab4e9700e685cd54a71ea6cd9ec0df1970afeb2213401731249f3a99da3b2e",
+  "original_model_sha256": "886f48b9295c16763c3c0e8caa8dd3df5caf86171bf16a3cfc2c595787d9f9b1",
+  "parent_constructor": "original Stem.direct('smoke', backend='numpy')",
+  "profiles": [
+    {
+      "name": "unchanged",
+      "rate_operation": "none",
+      "reverse_mix": false,
+      "last_weight_increment_power": null
+    },
+    {
+      "name": "rates_up",
+      "rate_operation": "multiply",
+      "reverse_mix": false,
+      "last_weight_increment_power": null
+    },
+    {
+      "name": "rates_down",
+      "rate_operation": "divide",
+      "reverse_mix": false,
+      "last_weight_increment_power": null
+    },
+    {
+      "name": "mix_reverse",
+      "rate_operation": "none",
+      "reverse_mix": true,
+      "last_weight_increment_power": null
+    },
+    {
+      "name": "rate_mix_residual",
+      "rate_operation": "multiply",
+      "reverse_mix": true,
+      "last_weight_increment_power": -42
+    }
+  ],
+  "rate_factor": 1.3,
+  "combined_profile_note": "Before execution, declare an increment of 2^-42 in the last reversed stored F64 weight in the combined profile, to exercise the nonzero normalization-residual term within the original constructor tolerance.",
+  "elapsed": [
+    0,
+    0.25,
+    1,
+    8
+  ],
+  "memory_levels": [
+    0,
+    0.5,
+    1
+  ],
+  "inputs": [
+    -1,
+    -0.75,
+    -0.5,
+    -0.25,
+    0.25,
+    0.5,
+    0.75,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "zeta": 1e-12,
+  "tolerance": 5e-12,
+  "expected_pair_cases": 60,
+  "expected_forward_calls": 128,
+  "counterexample": {
+    "width": 4,
+    "layers": 1,
+    "input_dim": 32,
+    "dt_min": 0.05,
+    "dt_max": 1,
+    "rms_eps": 0.000001,
+    "initial_boundary": 0.5,
+    "initial_ready": 0.5,
+    "external_elapsed_per_event": 1,
+    "rate": "log(2)",
+    "mixture_weight": 1,
+    "parent_core": "all zero except input_projection.weight[0,0]=blocks.0.out.weight[0,0]=1",
+    "readout": "28x11 zeros except [0,0]=[1,4]=1",
+    "child_single_edit": "blocks.0.time.weight[0,0]:0->1",
+    "histories": "H0=(0,0); H1=(e0,0), each from its own original initial state"
+  },
+  "rational_control": "Fraction recurrence: decay 1/2 gives 3/16 for both histories; decay 1/4 gives 7/128 and 13/128.",
+  "bounds": "Actual original Step states and outputs against (1),(4),(5). Evaluate (2) and its maximizing time from stored rates. Weight deltas and signed sum use exact Fractions of stored F64 before diagnostic conversion.",
+  "interpretation": "Finite F64 diagnostics with declared absolute tolerance, not certified outward rounding, a global empirical bound, task-benefit evidence, or Owner adoption.",
+  "original_call_count_scope": "120 paired-panel Stem.step calls plus 8 complete counterexample calls. Rational/envelope arithmetic does not count as forward calls.",
+  "failure_policy": "Create-only output, full call start/end/error traces, no implicit retry or retuning.",
+  "retained_files": "Actual model.dumps NPZ, complete state values/byte encodings, inputs, budgets, source before/after, actual counts, environment, exceptions.",
+  "old_result_reused": false,
+  "gpu_native_application_execution": false,
+  "owner_adoption": false
+}
+
