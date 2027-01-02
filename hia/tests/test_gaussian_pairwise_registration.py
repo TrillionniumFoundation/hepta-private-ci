@@ -120,7 +120,8 @@ class GaussianRegistrationControls(unittest.TestCase):
         self.assertEqual(len(API.GAUSSIAN_SOURCE_LAYER["sources"]), 13)
         self.assertEqual(len(API.GAUSSIAN_SOURCE_LAYER["current_source_inputs"]), 27)
         for row in EXPECTED_FILES:
-            API.exact(row["after"], (ROOT / row["path"]).read_bytes())
+            API.exact(row["after"], API.project_reviewed_cfg_source(
+                row["path"], (ROOT / row["path"]).read_bytes()))
         self.assertEqual(len(self.lock["modules"]), 192)
         self.assertEqual(self.roles["modules"][-1], API.GAUSSIAN_ROLE)
 
@@ -257,7 +258,7 @@ class GaussianRegistrationControls(unittest.TestCase):
     def test_thirteen_full_source_inverses_preserve_the_exact_predecessors(self):
         for row in API.GAUSSIAN_SOURCE_LAYER["sources"]:
             raw = (ROOT / row["path"]).read_bytes()
-            API.exact(row["current_identity"], raw)
+            API.exact(row["current_identity"], API.project_reviewed_cfg_source(row["path"], raw))
             old = API.project_gaussian_source(row["path"], raw)
             API.exact(row["previous_identity"], old)
             self.assertNotEqual(raw, old)

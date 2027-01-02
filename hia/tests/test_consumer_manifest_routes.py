@@ -20,6 +20,7 @@ from consumer_manifest import select_consumers
 import validate
 import test_hia_bridge_feature_routes as bridge_features
 from test_gaussian_cfg_route import GaussianCfgRouteTests
+from test_gaussian_cfg_source_revision import GaussianCfgSourceRevisionTests
 
 
 class ConsumerRouteTests(unittest.TestCase):

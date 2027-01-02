@@ -66,7 +66,10 @@ GAUSSIAN_REGISTRATION_OPERATIONS = json.loads('[{"occurrences": 1, "previous_tex
 
 
 def inverse_gaussian_helper(raw):
-    assert type(raw) is str and pin(raw.encode()) == GAUSSIAN_HELPER_AFTER
+    assert type(raw) is str
+    raw = API.project_reviewed_cfg_source(
+        "hia/memory_projection_digest_composition.py", raw.encode()).decode()
+    assert pin(raw.encode()) == GAUSSIAN_HELPER_AFTER
     begin = "\n# BEGIN EXACT GAUSSIAN192 REGISTRATION\n"
     end = "# END EXACT GAUSSIAN192 REGISTRATION\n\n"
     assert raw.count(begin) == raw.count(end) == 1
@@ -100,6 +103,8 @@ def inverse_gaussian_composition_control(raw):
 def inverse_gaussian_controls(raw):
     assert type(raw) is str
     assert pin(raw.encode()) == pin(Path(__file__).read_bytes())
+    raw = API.project_reviewed_cfg_source(
+        "hia/tests/test_neuron_phase_belief_registration.py", raw.encode()).decode()
     begin = "\n# BEGIN EXACT GAUSSIAN192 ORIGINAL CONTROL INVERSES\n"
     end = "# END EXACT GAUSSIAN192 ORIGINAL CONTROL INVERSES\n\n"
     assert raw.count(begin) == raw.count(end) == 1
@@ -192,8 +197,11 @@ def inverse_main3d7_helper(raw):
     return raw
 
 
-def inverse_main3d7_digest_control(raw):
+def inverse_main3d7_digest_control(raw, path="hia/tests/test_memory_projection_digest_source.py"):
     assert type(raw) is str
+    assert path in ("hia/tests/test_memory_projection_digest_source.py",
+                    "hia/tests/test_memory_projection_digest_abi.py")
+    raw = API.project_reviewed_cfg_source(path, raw.encode()).decode()
     observed = pin(raw.encode())
     if observed == MAIN3D7_ABI_UNCHANGED:
         return raw
@@ -285,8 +293,8 @@ def inverse_phase_owner_helper(raw):
     return raw
 
 
-def inverse_phase_owner_input_lines(raw):
-    raw = inverse_main3d7_digest_control(raw)
+def inverse_phase_owner_input_lines(raw, path):
+    raw = inverse_main3d7_digest_control(raw, path)
     assert type(raw) is str
     for line in PHASE_OWNER_ADDED_INPUT_LINES:
         assert raw.count(line) == 1
@@ -484,7 +492,7 @@ class PhaseRegistrationTests(unittest.TestCase):
         self.assertEqual(pin(raw.replace(SETUP, "", 1).encode()), ORIGINAL_SOURCES[path])
         path = "hia/tests/test_memory_projection_digest_source.py"
         raw = (ROOT / path).read_text()
-        raw = inverse_phase_owner_input_lines(raw)
+        raw = inverse_phase_owner_input_lines(raw, path)
         for line in ADDED_INPUT_LINES:
             self.assertEqual(raw.count(line), 1)
             raw = raw.replace(line, "", 1)
@@ -499,7 +507,7 @@ class PhaseRegistrationTests(unittest.TestCase):
         self.assertEqual(names.count("hia/tests/test_neuron_phase_belief_registration.py"), 1)
         for name in ("hia/neuron_phase_belief.hepta", "hia/tests/test_neuron_phase_belief_registration.py"):
             row, = [item for item in rows if item["path"] == name]
-            API.exact(row, (ROOT / name).read_bytes())
+            API.exact(row, API.project_reviewed_cfg_source(name, (ROOT / name).read_bytes()))
 
     def test_retained_source_registration_transfers_no_production_qualification(self):
         role = self.roles["modules"][-1]
@@ -526,7 +534,7 @@ class PhaseRegistrationTests(unittest.TestCase):
             30729, "f329c092770692a47595dcf4cc9d961d7a04d89884d661f1e6aad33bf0888c8c"))
         path = ROOT / "hia/tests/test_memory_projection_digest_abi.py"
         raw = path.read_text()
-        raw = inverse_phase_owner_input_lines(raw)
+        raw = inverse_phase_owner_input_lines(raw, path.relative_to(ROOT).as_posix())
         for line in ADDED_INPUT_LINES:
             self.assertEqual(raw.count(line), 1)
             raw = raw.replace(line, "", 1)
@@ -758,7 +766,8 @@ class PhaseRegistrationTests(unittest.TestCase):
         self.assertEqual(len(added), 14)
         self.assertTrue({item["path"] for item in API.PHASE_CONSUMER_SOURCE_FILES} <= set(names))
         for item in rows:
-            API.exact(item, (ROOT / item["path"]).read_bytes())
+            API.exact(item, API.project_reviewed_cfg_source(
+                item["path"], (ROOT / item["path"]).read_bytes()))
         remaining = [item for item in rows if item["path"] not in added]
         self.assertEqual([item["path"] for item in remaining],
                          [item["path"] for item in PHASE_OWNER_PREVIOUS_CURRENT_ROWS])
@@ -773,7 +782,8 @@ class PhaseRegistrationTests(unittest.TestCase):
                  (17732, "b54a0a5b1f16369113d315440773c5ce2bc6133dcaf9d5cc5b63f5c8520450f7")),
                 ("hia/tests/test_memory_projection_digest_abi.py",
                  (14262, "8ac2ba5416cd5a71964e829747fe572e94f6ffe065f26b2d4a55d686a6649754"))):
-            self.assertEqual(pin(inverse_phase_owner_input_lines((ROOT / relative).read_text()).encode()), expected)
+            self.assertEqual(pin(inverse_phase_owner_input_lines(
+                (ROOT / relative).read_text(), relative).encode()), expected)
 
     def test_phase_owner_original_seventeen_controls_and_helper_have_full_inverses(self):
         self.assertEqual(pin(inverse_phase_owner_test(Path(__file__).read_text()).encode()),
