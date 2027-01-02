@@ -1,0 +1,552 @@
+{
+  "schema": "hepta.real-fixed-recovery.review-byte-closure.v1",
+  "source_tree": "f85aacc3d8224b982cd6ea0309928ccab760d9bb",
+  "files": [
+    {
+      "path": "source/fixed_field_recovery.py",
+      "bytes": 19435,
+      "sha256": "02fa2213959daedfacdd7b0cbb620cc4bfc05dc438af630207d38f378f072660",
+      "blob": "1a623ab88113c9b51bba29a2b8837ba6a6883273"
+    },
+    {
+      "path": "source/bounded_io.py",
+      "bytes": 9707,
+      "sha256": "fe1a47ec0c318fe5a859b99e8514394838d7d701be6d28f5c54a88b4479b7170",
+      "blob": "3ff91ff6ba301c450583b71d53834bb5e82aeff7"
+    },
+    {
+      "path": "source/exact_affine_planner.py",
+      "bytes": 9505,
+      "sha256": "102a7d48531e72ee3f6ad4a7b3f632c5f89bc8faa2a41f5e098e02b1ca33475e",
+      "blob": "5f9f222788922cf8634d35c2d08cb8fcf924fd09"
+    },
+    {
+      "path": "source/quantized_anchor_path.py",
+      "bytes": 6733,
+      "sha256": "e589a51637ce43c8f9347377a347eb2f31f2d21a8c1d17bba0b94bc9c3d04431",
+      "blob": "52f600f880e2314364b840f03a48e24f70e1dd12"
+    },
+    {
+      "path": "source/run_once.py",
+      "bytes": 27833,
+      "sha256": "7a29eb2bdd7b3ed941297e4e20bf20173940826314a3f7ef9e6ebddbbc0024f7",
+      "blob": "bd325b5dbe2a3b61b7f146626691204b94f30780"
+    },
+    {
+      "path": "source/prepare_environment.py",
+      "bytes": 10427,
+      "sha256": "0002b8f5d5a197c35dfd9de02a1a824e41a779ad2e78b5f12bbf3bac148d0053",
+      "blob": "567cfe20581ab41f8f4649233c842595472cf498"
+    },
+    {
+      "path": "INPUT_BINDINGS.json",
+      "bytes": 1153,
+      "sha256": "3b321a3859f19d2fbb8f57371f4830e922f5e0ccd23595a1cbf010b0007d5f98",
+      "blob": "013caa91e9f86a70e048998f5dba4b362dafd996"
+    },
+    {
+      "path": "PROTOCOL.json",
+      "bytes": 3593,
+      "sha256": "778bb12e813918c0d0bb13091f81fa60d52f218b7185cdd70d569201c6128167",
+      "blob": "72af4ad0d5d62793a83609ec921e693add215b41"
+    },
+    {
+      "path": "README_ZH.md",
+      "bytes": 1305,
+      "sha256": "f1e10922b80b4e714fbe72531f229f3b057d1bf224f41a38ef84626c5c1595f6",
+      "blob": "75f871538d5ed51de2c2fd574f68e389c0f0c2d0"
+    },
+    {
+      "path": "SOURCE_DIFFERENCE.json",
+      "bytes": 1248,
+      "sha256": "9146b3ed7f3907aea6a07fa820d26fa7da86d9ed3872c471eb55024d7ee61c6a",
+      "blob": "cee74c682d04fc3c75640483b57487b344a748a7"
+    },
+    {
+      "path": "templates/INDEPENDENT_SOURCE_REVIEW.template.json",
+      "bytes": 323,
+      "sha256": "020236f8563ee027a28ed4f96d4ea2270d0c5cd2f14d99048b4d50b58f37063b",
+      "blob": "446cc0a4a029c723d8c9e47a05574de273f08d53"
+    },
+    {
+      "path": "templates/ROOT_ADMISSION.template.json",
+      "bytes": 1001,
+      "sha256": "f99d8721f663465f825179617f6a855453ee21425573c316e0e765113eb11d3e",
+      "blob": "b3f3b474973012bfcc43594ef3ffa1182e751543"
+    },
+    {
+      "path": "templates/EXTERNAL_LIMIT_BINDING.template.json",
+      "bytes": 653,
+      "sha256": "8c6cb717c4ceee02db5d12f605738d7bde3831e8e31ce62fbce7fd792bceb1c7",
+      "blob": "8c95b288d6bfffc089d8457b424efb8513d0e665"
+    },
+    {
+      "path": "ROOT_COMMANDS.json",
+      "bytes": 960,
+      "sha256": "7e44b12b2ee9ceaaef8941caf411be6a9635f09dac749b651ecb85f7dd7280c4",
+      "blob": "c28487e3975a89018e0545376836cc440030136b"
+    },
+    {
+      "path": "history/DRAFT1.fixed_field_recovery.py.txt",
+      "bytes": 19133,
+      "sha256": "786f5f2c8c5dd49a07730a5774b04092e0b1e641c897a9ec2907338ee34e2a31",
+      "blob": "bf4a370d97c7ad6504dbfb1f0dbddde97b10ae65"
+    },
+    {
+      "path": "history/DRAFT1.run_once.py.txt",
+      "bytes": 27833,
+      "sha256": "5f40420da20eb075e8dc82c7ec48930ab696623ef4946a419e95d1e461c655da",
+      "blob": "7facd40bdc47afaed418b5309e9409d9210251b3"
+    },
+    {
+      "path": "history/DRAFT1.SOURCE_FREEZE.json",
+      "bytes": 2481,
+      "sha256": "8a005043c44b3fcb92fe59d667d76fdf796282e84d24cb6ea84d9e0c7997f6b7",
+      "blob": "6190011004d177e4943cd5c3bf931f8e421afed6"
+    },
+    {
+      "path": "history/DRAFT1.LOCAL_SOURCE_VALIDATION.json",
+      "bytes": 449,
+      "sha256": "8571503f3e03c6a422cef04ee17df1acd2d21659d329167fe38a9fa9b2e6441d",
+      "blob": "5fd4427fe7587bbd4c689e702ff7d8b4694a21bb"
+    },
+    {
+      "path": "SOURCE_FREEZE.json",
+      "bytes": 3171,
+      "sha256": "f2023368be8443d6396b961c898eea7099f9be5edfa39b31733af7d4369e0b55",
+      "blob": "7adc1372b5979373a071a862442f3d9a817c3b08"
+    },
+    {
+      "path": "LOCAL_SOURCE_VALIDATION.json",
+      "bytes": 448,
+      "sha256": "51128976927b86791a0bb29c60ff4df6185b181bbf8f1b9c46c77f8fce711635",
+      "blob": "d357899b7562e31a36670514f7ec3a4c1d8924b9"
+    }
+  ],
+  "manifest": {
+    "bytes": 4855,
+    "sha256": "ff3522e5d95aae2517b683ed79d6900cfae2659f34c04cb6a61c55e5c1a8cf67"
+  },
+  "source_freeze_bindings_checked": 18,
+  "owner_line_diff": [
+    {
+      "new": 2,
+      "add": "\"\"\"New fixed-tau field recovery owner; original run history remains incomplete.\"\"\""
+    },
+    {
+      "old": 2,
+      "del": "\"\"\"Single dedicated owner: two saved-field anchor paths, no automatic dispatch.\"\"\""
+    },
+    {
+      "new": 27,
+      "add": "EXPECTED_ROOT=Path(\"/dev/shm/bd719729_wsp/real_anchor_fixed_recovery_v1\")"
+    },
+    {
+      "old": 27,
+      "del": "EXPECTED_ROOT=Path(\"/dev/shm/bd719729_wsp/real_anchor_f32_v1\")"
+    },
+    {
+      "new": 29,
+      "add": "EXECUTION_ID=\"wsp-bd719729-real-two-field-fixed-recovery-v1\""
+    },
+    {
+      "new": 30,
+      "add": "TARGET_PINS={\"bounded_io.py\":\"fe1a47ec0c318fe5a859b99e8514394838d7d701be6d28f5c54a88b4479b7170\",\"exact_affine_planner.py\":\"102a7d48531e72ee3f6ad4a7b3f632c5f89bc8faa2a41f5e098e02b1ca33475e\",\"quantized_anchor_path.py\":\"e589a51637ce43c8f9347377a347eb2f31f2d21a8c1d17bba0b94bc9c3d04431\",\"fixed_field_recovery.py\":\"02fa2213959daedfacdd7b0cbb620cc4bfc05dc438af630207d38f378f072660\"}"
+    },
+    {
+      "old": 29,
+      "del": "EXECUTION_ID=\"wsp-bd719729-real-two-field-anchor-f32-once-v1\""
+    },
+    {
+      "old": 30,
+      "del": "TARGET_PINS={\"bounded_io.py\":\"fe1a47ec0c318fe5a859b99e8514394838d7d701be6d28f5c54a88b4479b7170\",\"exact_affine_planner.py\":\"102a7d48531e72ee3f6ad4a7b3f632c5f89bc8faa2a41f5e098e02b1ca33475e\",\"quantized_anchor_path.py\":\"e589a51637ce43c8f9347377a347eb2f31f2d21a8c1d17bba0b94bc9c3d04431\",\"real_field_anchor.py\":\"3f526a2eae7215392ad3381c2a4d71986c741434cb3f61c412832634f3556110\"}"
+    },
+    {
+      "new": 145,
+      "add": "    need(freeze[\"schema\"]==\"hepta.real-anchor-fixed-recovery.source-freeze.v1\" and"
+    },
+    {
+      "old": 145,
+      "del": "    need(freeze[\"schema\"]==\"hepta.real-anchor-f32.source-freeze.v1\" and"
+    },
+    {
+      "new": 186,
+      "add": "    need(type(env) is dict and env[\"schema\"]==\"hepta.real-anchor-fixed-recovery.environment.v1\""
+    },
+    {
+      "old": 186,
+      "del": "    need(type(env) is dict and env[\"schema\"]==\"hepta.real-anchor-f32.environment.v1\""
+    },
+    {
+      "new": 267,
+      "add": "    r=MODULES[\"fixed_field_recovery\"][0]"
+    },
+    {
+      "old": 267,
+      "del": "    r=MODULES[\"real_field_anchor\"][0]"
+    },
+    {
+      "new": 271,
+      "add": "         r.B is b and r.inspect_decoded is q.inspect_decoded and"
+    },
+    {
+      "new": 272,
+      "add": "         r.nearest_even_half_word is a.nearest_even_half_word and"
+    },
+    {
+      "new": 273,
+      "add": "         r.nonnegative_f32_value is a.nonnegative_f32_value,"
+    },
+    {
+      "old": 271,
+      "del": "         r.B is b and r.bounded_anchor_path is q.bounded_anchor_path,"
+    },
+    {
+      "new": 279,
+      "add": "    need(spec[\"schema\"]==\"hepta.real-anchor-fixed-recovery.input-bindings.v1\" and"
+    },
+    {
+      "old": 277,
+      "del": "    need(spec[\"schema\"]==\"hepta.real-anchor-f32.input-bindings.v1\" and"
+    },
+    {
+      "new": 282,
+      "add": "    need(type(ds) is dict and set(ds)=={\"stage_a\",\"hcsn_projection\",\"ewma_projection\",\"old_result\"},"
+    },
+    {
+      "new": 283,
+      "add": "         \"EXACT_FOUR_INPUT_ROLES\")"
+    },
+    {
+      "old": 280,
+      "del": "    need(type(ds) is dict and set(ds)=={\"stage_a\",\"hcsn_projection\",\"ewma_projection\"},"
+    },
+    {
+      "old": 281,
+      "del": "         \"EXACT_THREE_INPUT_ROLES\")"
+    },
+    {
+      "new": 287,
+      "add": "      \"ewma_projection\":(345482,\"a1502a9cc892188be0bcdd559fb65c648244922cd91d87c301a520cf75be798d\"),"
+    },
+    {
+      "new": 288,
+      "add": "      \"old_result\":(8512,\"3eaf328366c6a4037565be1b527d65fcca39d0934548d226be54d96b37b02de7\")}"
+    },
+    {
+      "old": 285,
+      "del": "      \"ewma_projection\":(345482,\"a1502a9cc892188be0bcdd559fb65c648244922cd91d87c301a520cf75be798d\")}"
+    },
+    {
+      "new": 326,
+      "add": "    need(a[\"schema\"]==\"hepta.real-anchor-fixed-recovery.root-admission.v1\" and"
+    },
+    {
+      "old": 323,
+      "del": "    need(a[\"schema\"]==\"hepta.real-anchor-f32.root-admission.v1\" and"
+    },
+    {
+      "new": 328,
+      "add": "         a[\"scope\"]==\"TWO_OLD_HASH_BOUND_FIELDS_FIXED_TAU_HALF_ONLY\",\"ADMISSION_SCOPE\")"
+    },
+    {
+      "old": 325,
+      "del": "         a[\"scope\"]==\"TWO_FIXED_SAVED_FIELDS_MAX64_ANCHOR_PATH_ONLY\",\"ADMISSION_SCOPE\")"
+    },
+    {
+      "new": 340,
+      "add": "    need(review[\"schema\"]==\"hepta.real-anchor-fixed-recovery.source-review.v1\" and"
+    },
+    {
+      "old": 337,
+      "del": "    need(review[\"schema\"]==\"hepta.real-anchor-f32.source-review.v1\" and"
+    },
+    {
+      "new": 344,
+      "add": "         review[\"recovery_source_sha256\"]==TARGET_PINS[\"fixed_field_recovery.py\"],"
+    },
+    {
+      "old": 341,
+      "del": "         review[\"real_field_source_sha256\"]==TARGET_PINS[\"real_field_anchor.py\"],"
+    },
+    {
+      "new": 347,
+      "add": "    need(outer[\"schema\"]==\"hepta.real-anchor-fixed-recovery.external-limit.v1\" and"
+    },
+    {
+      "old": 344,
+      "del": "    need(outer[\"schema\"]==\"hepta.real-anchor-f32.external-limit.v1\" and"
+    },
+    {
+      "new": 369,
+      "add": "        \"schema\":\"hepta.real-anchor-fixed-recovery.intent.v1\",\"execution_id\":EXECUTION_ID,"
+    },
+    {
+      "old": 366,
+      "del": "        \"schema\":\"hepta.real-anchor-f32.intent.v1\",\"execution_id\":EXECUTION_ID,"
+    },
+    {
+      "new": 383,
+      "add": "                      (\"ewma_projection\",\"PROJECTION_EWMA_INPUT.private.json\"),"
+    },
+    {
+      "new": 384,
+      "add": "                      (\"old_result\",\"RETAINED_ORIGINAL_RESULT.private.json\")):"
+    },
+    {
+      "old": 380,
+      "del": "                      (\"ewma_projection\",\"PROJECTION_EWMA_INPUT.private.json\")):"
+    },
+    {
+      "new": 390,
+      "add": "    science=load_definitions(\"source/fixed_field_recovery.py\",\"fixed_field_recovery\")"
+    },
+    {
+      "old": 386,
+      "del": "    science=load_definitions(\"source/real_field_anchor.py\",\"real_field_anchor\")"
+    },
+    {
+      "new": 396,
+      "add": "        \"schema\":\"hepta.real-anchor-fixed-recovery.run-intent.v1\",\"execution_id\":EXECUTION_ID,"
+    },
+    {
+      "old": 392,
+      "del": "        \"schema\":\"hepta.real-anchor-f32.run-intent.v1\",\"execution_id\":EXECUTION_ID,"
+    },
+    {
+      "new": 398,
+      "add": "        \"exact_function\":\"fixed_field_recovery.run\",\"fixed_recoveries\":2,"
+    },
+    {
+      "new": 399,
+      "add": "        \"fixed_tau\":{\"numerator\":\"1\",\"denominator\":\"2\"},\"maximum_rounding_calls\":24,"
+    },
+    {
+      "new": 400,
+      "add": "        \"anchor_path_calls\":0,\"projection_calls\":0,"
+    },
+    {
+      "old": 394,
+      "del": "        \"exact_function\":\"real_field_anchor.run\",\"maximum_anchor_calls\":2,"
+    },
+    {
+      "old": 395,
+      "del": "        \"max_trials_each_including_fallback\":64,"
+    },
+    {
+      "new": 403,
+      "add": "                       {\"hcsn\":raw[\"hcsn_projection\"],\"ewma\":raw[\"ewma_projection\"]},raw[\"old_result\"],write_bytes)"
+    },
+    {
+      "old": 398,
+      "del": "                       {\"hcsn\":raw[\"hcsn_projection\"],\"ewma\":raw[\"ewma_projection\"]},write_bytes)"
+    },
+    {
+      "new": 406,
+      "add": "    expected={\"fixed_recoveries_completed\":2,\"fixed_nearest_even_attempts\":24,"
+    },
+    {
+      "new": 407,
+      "add": "       \"fixed_nearest_even_returns\":24,\"fixed_decoded_check_attempts\":2,\"fixed_decoded_check_returns\":2,"
+    },
+    {
+      "old": 401,
+      "del": "    expected={\"actual_anchor_path_calls_attempted\":2,\"actual_anchor_path_calls_returned\":2,"
+    },
+    {
+      "new": 418,
+      "add": "    need(answer[\"schema\"]==\"hepta.real-two-field-fixed-recovery.actual.v1\" and"
+    },
+    {
+      "old": 412,
+      "del": "    need(answer[\"schema\"]==\"hepta.real-two-field-quantized-anchor.actual.v1\" and"
+    },
+    {
+      "new": 421,
+      "add": "         answer[\"new_complete_field_bytes_match_old_hashes\"] is True and"
+    },
+    {
+      "new": 422,
+      "add": "         answer[\"old_runtime_records_recreated\"] is False and"
+    },
+    {
+      "new": 423,
+      "add": "         answer[\"anchor_path_calls\"]==answer[\"projection_calls\"]==answer[\"new_candidates_selected\"]==0 and"
+    },
+    {
+      "old": 415,
+      "del": "         answer[\"quality_improvement_claimed\"] is False and"
+    },
+    {
+      "new": 427,
+      "add": "        need(result[\"fixed_tau\"].numerator==1 and result[\"fixed_tau\"].denominator==2 and"
+    },
+    {
+      "new": 428,
+      "add": "             result[\"rounded_halfword_calls\"]==12 and result[\"path_search_calls\"]==0 and"
+    },
+    {
+      "new": 429,
+      "add": "             result[\"original_field_hashes_matched\"] is True and"
+    },
+    {
+      "new": 430,
+      "add": "             result[\"old_runtime_records_recovered\"] is False and"
+    },
+    {
+      "old": 419,
+      "del": "        n=result[\"path_trials\"]"
+    },
+    {
+      "old": 420,
+      "del": "        need(type(n) is int and 1<=n<=64 and result[\"decoded_checks\"]==n+2 and"
+    },
+    {
+      "old": 421,
+      "del": "             0<=result[\"nearest_even_calls\"]<=756 and"
+    },
+    {
+      "old": 422,
+      "del": "             0<=result[\"binary_search_comparisons\"]<=31*result[\"nearest_even_calls\"] and"
+    },
+    {
+      "new": 433,
+      "add": "             \"FIXED_TAU_RECOVERED_BYTES_AND_NEW_CHECK_SCOPE\")"
+    },
+    {
+      "new": 434,
+      "add": "    need(0<=SCIENCE_COUNTS[\"fixed_binary_search_comparisons\"]<=744,"
+    },
+    {
+      "new": 435,
+      "add": "         \"BOUNDED_FIXED_ROUNDING_COMPARISONS\")"
+    },
+    {
+      "old": 425,
+      "del": "             \"RETURNED_OBJECT_SCOPE_AND_COUNTS\")"
+    },
+    {
+      "new": 447,
+      "add": "        \"schema\":\"hepta.real-anchor-fixed-recovery.owner-result.v1\",\"execution_id\":EXECUTION_ID,"
+    },
+    {
+      "new": 448,
+      "add": "        \"status\":\"TWO_FIXED_RECOVERIES_COMPLETED_PENDING_EXTERNAL_EXIT\","
+    },
+    {
+      "old": 437,
+      "del": "        \"schema\":\"hepta.real-anchor-f32.owner-result.v1\",\"execution_id\":EXECUTION_ID,"
+    },
+    {
+      "old": 438,
+      "del": "        \"status\":\"TWO_SAVED_FIELDS_COMPLETED_PENDING_EXTERNAL_EXIT\","
+    },
+    {
+      "new": 463,
+      "add": "        \"schema\":\"hepta.real-anchor-fixed-recovery.artifacts.v1\",\"execution_id\":EXECUTION_ID,"
+    },
+    {
+      "old": 453,
+      "del": "        \"schema\":\"hepta.real-anchor-f32.artifacts.v1\",\"execution_id\":EXECUTION_ID,"
+    },
+    {
+      "new": 468,
+      "add": "        \"schema\":\"hepta.real-anchor-fixed-recovery.internal-terminal.v1\",\"execution_id\":EXECUTION_ID,"
+    },
+    {
+      "old": 458,
+      "del": "        \"schema\":\"hepta.real-anchor-f32.internal-terminal.v1\",\"execution_id\":EXECUTION_ID,"
+    },
+    {
+      "new": 490,
+      "add": "    detail={\"schema\":\"hepta.real-anchor-fixed-recovery.failure.v1\",\"execution_id\":EXECUTION_ID,"
+    },
+    {
+      "old": 480,
+      "del": "    detail={\"schema\":\"hepta.real-anchor-f32.failure.v1\",\"execution_id\":EXECUTION_ID,"
+    },
+    {
+      "new": 496,
+      "add": "        \"unreturned_recovery_internal_counts\":\"UNKNOWN, bounded by frozen function scope; not reported zero\","
+    },
+    {
+      "old": 486,
+      "del": "        \"unreturned_path_internal_counts\":\"UNKNOWN, bounded by frozen function scope; not reported zero\","
+    }
+  ],
+  "metadata_line_diff": [
+    {
+      "new": 2,
+      "add": "\"\"\"Metadata only: four original input byte identities plus source and runtime."
+    },
+    {
+      "old": 2,
+      "del": "\"\"\"Metadata only: three input byte identities plus source and runtime."
+    },
+    {
+      "new": 25,
+      "add": "EXPECTED_ROOT=Path(\"/dev/shm/bd719729_wsp/real_anchor_fixed_recovery_v1\")"
+    },
+    {
+      "old": 25,
+      "del": "EXPECTED_ROOT=Path(\"/dev/shm/bd719729_wsp/real_anchor_f32_v1\")"
+    },
+    {
+      "new": 27,
+      "add": "EXECUTION_ID=\"wsp-bd719729-real-two-field-fixed-recovery-v1\""
+    },
+    {
+      "old": 27,
+      "del": "EXECUTION_ID=\"wsp-bd719729-real-two-field-anchor-f32-once-v1\""
+    },
+    {
+      "new": 117,
+      "add": "    need(freeze[\"schema\"]==\"hepta.real-anchor-fixed-recovery.source-freeze.v1\" and"
+    },
+    {
+      "old": 117,
+      "del": "    need(freeze[\"schema\"]==\"hepta.real-anchor-f32.source-freeze.v1\" and"
+    },
+    {
+      "new": 134,
+      "add": "    need(bindings[\"schema\"]==\"hepta.real-anchor-fixed-recovery.input-bindings.v1\" and"
+    },
+    {
+      "old": 134,
+      "del": "    need(bindings[\"schema\"]==\"hepta.real-anchor-f32.input-bindings.v1\" and"
+    },
+    {
+      "new": 138,
+      "add": "         {\"stage_a\",\"hcsn_projection\",\"ewma_projection\",\"old_result\"},\"FOUR_INPUTS\")"
+    },
+    {
+      "old": 138,
+      "del": "         {\"stage_a\",\"hcsn_projection\",\"ewma_projection\"},\"THREE_INPUTS\")"
+    },
+    {
+      "new": 160,
+      "add": "    env={\"schema\":\"hepta.real-anchor-fixed-recovery.environment.v1\","
+    },
+    {
+      "old": 160,
+      "del": "    env={\"schema\":\"hepta.real-anchor-f32.environment.v1\","
+    },
+    {
+      "new": 178,
+      "add": "        \"schema\":\"hepta.real-anchor-fixed-recovery.metadata-result.v1\","
+    },
+    {
+      "old": 178,
+      "del": "        \"schema\":\"hepta.real-anchor-f32.metadata-result.v1\","
+    },
+    {
+      "new": 186,
+      "add": "        \"verified_input_files\":4,\"input_bytes\":sum(x[\"bytes\"] for x in before_inputs.values()),"
+    },
+    {
+      "old": 186,
+      "del": "        \"verified_input_files\":3,\"input_bytes\":sum(x[\"bytes\"] for x in before_inputs.values()),"
+    }
+  ],
+  "target_source_executed": false
+}

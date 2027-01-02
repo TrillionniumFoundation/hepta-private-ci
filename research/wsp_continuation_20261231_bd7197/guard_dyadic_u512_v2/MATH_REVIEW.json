@@ -1,0 +1,64 @@
+{
+  "schema": "hepta.guard48-dyadic-u512.math-review.v1",
+  "review_pass": true,
+  "scientific_execution_admitted": false,
+  "theorem": {
+    "path": "guard_dyadic_u512_v2/THEOREM_ZH.md",
+    "bytes": 5803,
+    "sha256": "c87cd2a5e61b3360520b33ce3202695ccee64f5439c42b5bd04dec584383c6eb"
+  },
+  "previous_theorem": {
+    "bytes": 5516,
+    "sha256": "16ef1de546eb9aa71b6b1e4efeccc62732497e90a986c8cd5c36c6b2a88ba7f8",
+    "preserved": true
+  },
+  "findings": [
+    [
+      "Integer threshold",
+      "PASS",
+      "Multiplication by positive D*2^K gives integer N. Exact original inequality is N>=ceil(196D*2^(K-1074)). K<=1013 implies 0<right-real<1 and threshold1. In particular N=0 must fail."
+    ],
+    [
+      "Grid construction",
+      "PASS",
+      "Canonical finite IEEE words define exact dyadics. A common exponent from the nonzero product terms and mu is sufficient; it need not be minimal. Zero terms may be represented with exponent0. No observed data qualification is inferred."
+    ],
+    [
+      "Unsigned split",
+      "PASS",
+      "Split s*h*w1 and -s*h*w0 into P,Q>=0. V=P+Q. With mu on the same grid, D*P_i>=D*(Q+mu)_i+99V_i+1 is equivalent to the original bound, with no signed overflow or dropped tiny."
+    ],
+    [
+      "u512 width",
+      "PASS",
+      "Under |h|<=2,|w|<=2^16,mu<=2^16 and K<=432, each nonnegative limb quantity and final comparison side is <2^511. The fixed K=432 grid is also valid whenever the selected term exponents are <=432."
+    ],
+    [
+      "Original parent budget",
+      "PASS_AFTER_R2",
+      "Strict positive original RMS and exact columnwise centering of current and parent fields are necessary for the physical two-row cost to equal the original difference-vector metric. R2 adds these conditions. Kc<=432 and amplitude caps give scaled cost<2^472 and exact comparison to4*2^Kc."
+    ],
+    [
+      "Machine scope",
+      "PASS_CONDITIONAL",
+      "This establishes exact integer decisions under the bound input domain, not actual feature-domain qualification, actual observed F64-dot enclosure, HIA compiler correctness, all-network safety, or NDU/PnL improvement."
+    ],
+    [
+      "Outside-domain handling",
+      "REQUIRED",
+      "If the original words fail the grid/amplitude domain, return NOT_SUPPORTED. Do not round them and then relabel a negative/ambiguous result as failure of the exact original guard. Conservative rounding can provide sufficient positive certificates under a separate contract, but not identical feasible-set decisions."
+    ]
+  ],
+  "actions": {
+    "source_reads": true,
+    "target_imports": 0,
+    "mathematical_function_execution": 0,
+    "private_inputs_decoded": 0,
+    "H_processes": 0,
+    "Core_generation": 0,
+    "SDK": 0,
+    "VM": 0,
+    "native": 0,
+    "Git_refs": 0
+  }
+}

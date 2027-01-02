@@ -1,0 +1,75 @@
+--- history/real_field_anchor.original.py
++++ source/real_field_anchor.py
+@@ -1,4 +1,6 @@
+-"""Two saved fields, original 354 guards each; no model, label or RNG use."""
++"""Two saved fields, all original guards; no model/RNG or label selection.
++Mixed existing TRAIN JSON labels are lexically decoded and never used to choose.
++"""
+ from fractions import Fraction as Q
+ import hashlib
+ import io
+@@ -111,6 +113,9 @@
+ def materialize_and_check(state, result, persist):
+     words = list(state["words"])
+     selected = result["selected_half_words"]
++    B.require(type(selected) is tuple and len(selected) == 12
++              and all(type(w) is int and 0 <= w <= 0x7f7fffff for w in selected),
++              "EXACT_SELECTED_FINITE_HALF_WORDS")
+     for k, word in enumerate(selected):
+         # Preserve exact old signs of zero whenever this component is unchanged.
+         if word != state["half_words"][k]:
+@@ -121,6 +126,11 @@
+     if selected == state["half_words"]:
+         B.require(payload == state["current"], "NO_EDIT_IS_BYTE_EXACT_ORIGINAL")
+     _, values = B.finite_words(payload, 32, "selected_full_field_word_decodes")
++    B.require(all(values[j] == -values[j + 48] for j in range(48))
++              and all((values[24 + 2*k], values[25 + 2*k], values[72 + 2*k], values[73 + 2*k])
++                      == (-values[72 + 2*k], values[72 + 2*k], values[72 + 2*k], -values[72 + 2*k])
++                      and values[72 + 2*k] >= 0 for k in range(12)),
++              "MATERIALIZED_CENTERED_NONNEGATIVE_FOUR_WORD_TEMPLATE")
+     diff = tuple(values[j + 48] - values[j] for j in range(48))
+     rows = []
+     for row, guard in zip(state["rows"], state["guards"]):
+@@ -153,7 +163,12 @@
+             info = zipfile.ZipInfo(name, date_time=(1980, 1, 1, 0, 0, 0))
+             info.external_attr = 0o100600 << 16
+             z.writestr(info, candidate_npy if name == state["npy_name"] else raw)
+-    persist(rep + "_SELECTED_FIELDS.npz", npz.getvalue())
++    npz_raw = npz.getvalue()
++    reread = B.zip_members(npz_raw, 64, 4 * B.MIB, flat=True)
++    B.require(set(reread) == set(state["npz_members"])
++              and all(raw == (candidate_npy if name == state["npy_name"] else state["npz_members"][name])
++                      for name, raw in reread.items()), "SAVED_NPZ_ALL_MEMBER_BYTES")
++    persist(rep + "_SELECTED_FIELDS.npz", npz_raw)
+     persist(rep + "_SELECTED_FULL48_GUARDS.private.json", B.wire({"representation": state["rep"], "rows": rows,
+             "physical_mother_cost": physical_cost, "actual_F64_consumer_checked": False}))
+     B.count("new_saved_full_field_payloads")
+@@ -186,8 +201,18 @@
+             "target_half_values": targets, "alpha": alpha, "gamma": gamma, "original_a": state["a"],
+             "guards": state["guards"], "old_cost": state["old_cost"], "costs": state["costs"], "max_trials": 64}))
+         B.count("actual_anchor_path_calls_attempted")
++        persist(rep.upper() + "_PATH_INTENT.private.json", B.wire({
++            "representation": rep, "boundary_attempt": B.COUNTS["actual_anchor_path_calls_attempted"],
++            "max_trials_including_original_fallback": 64,
++            "raw_return_required": True, "automatic_retry": False,
++            "counts_before_call": dict(B.COUNTS)}))
+         path = bounded_anchor_path(state["half_words"], targets, state["guards"], state["old_cost"], state["costs"], 64)
+         B.count("actual_anchor_path_calls_returned")
++        persist(rep.upper() + "_PATH_RETURN.private.json", B.wire({
++            "representation": rep, "status": path["status"],
++            "records_in_returned_object": len(path["records"]),
++            "counts_after_return": dict(B.COUNTS),
++            "full_return_object_next_file": rep.upper() + "_ANCHOR_PATH.private.json"}))
+         persist(rep.upper() + "_ANCHOR_PATH.private.json", B.wire(path))
+         material = materialize_and_check(state, path, persist)
+         results[rep] = {"status": path["status"], "selected_tau": path["selected_tau"], "path_trials": len(path["records"]),
+@@ -199,6 +224,8 @@
+             "train_json_expanded_bytes": expanded_bytes, "original_manifest_reserialized_digest_not_raw_identity": manifest_reserialized,
+             "selection_scope": "First feasible fixed dyadic toward saved continuous attenuation point; not a global F32 or NDU optimum",
+             "original_42_fixture_or_two_parameter_projection_calls": 0, "new_label_selection_calls": 0,
+-            "new_models_or_backprop_or_RNG_calls": 0, "actual_F64_consumer_checked": False,
++            "new_models_or_backprop_or_RNG_calls": 0,
++            "existing_mixed_TRAIN_label_fields_lexically_decoded_not_used": 384,
++            "actual_F64_consumer_checked": False,
+             "quality_improvement_claimed": False, "fresh_holdout_claimed": False,
+             "production_adoptions": 0, "live_trades": 0}

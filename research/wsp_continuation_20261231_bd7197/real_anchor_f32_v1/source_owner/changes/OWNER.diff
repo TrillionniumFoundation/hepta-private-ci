@@ -1,0 +1,638 @@
+--- history/fixed18_run_once.original.py
++++ source/run_once.py
+@@ -1,23 +1,21 @@
+ #!/usr/bin/env python3
+-"""Dedicated-process owner for exactly 18 frozen anchor fixtures; no dispatch on import."""
++"""Single dedicated owner: two saved-field anchor paths, no automatic dispatch."""
+ import os
+ import sys
+ import time
+ import signal
+ import resource
+-
+ START_MONOTONIC=time.monotonic()
+ def terminate_now(signum,frame):
+     os._exit(124 if signum==signal.SIGALRM else 152)
+ signal.signal(signal.SIGALRM,terminate_now)
+ signal.signal(signal.SIGXCPU,terminate_now)
+-resource.setrlimit(resource.RLIMIT_CPU,(5,6))
+-resource.setrlimit(resource.RLIMIT_AS,(268435456,268435456))
+-resource.setrlimit(resource.RLIMIT_FSIZE,(1048576,1048576))
++resource.setrlimit(resource.RLIMIT_CPU,(20,21))
++resource.setrlimit(resource.RLIMIT_AS,(536870912,536870912))
++resource.setrlimit(resource.RLIMIT_FSIZE,(4194304,4194304))
+ resource.setrlimit(resource.RLIMIT_CORE,(0,0))
+ INITIAL_SIGNAL_MASK=signal.pthread_sigmask(signal.SIG_UNBLOCK,{signal.SIGALRM,signal.SIGXCPU})
+-signal.setitimer(signal.ITIMER_REAL,8.0)
+-
++signal.setitimer(signal.ITIMER_REAL,30.0)
+ import hashlib
+ import importlib
+ import json
+@@ -25,46 +23,34 @@
+ import traceback
+ import types
+ from pathlib import Path
+-
+ ROOT=Path(__file__).resolve().parent.parent
+-EXPECTED_ROOT=Path("/dev/shm/bd719729_wsp/quantized_anchor_fixed18_local_v1")
++EXPECTED_ROOT=Path("/dev/shm/bd719729_wsp/real_anchor_f32_v1")
+ OUT=ROOT/"actual_once"
+-EXECUTION_ID="wsp-bd719729-quantized-anchor-fixed18-local-v1"
+-FIXTURE_FREEZE_SHA="f1d34b1412615345286ad98b6197e0c2013ba8c495b68d112d7587394b1ff190"
+-ORIGINAL_FREEZE_SHA="6bb2db26d75daa4c2f85ac7894d7fab67e713ace5612265aef607d27cd0954e8"
+-CASE_JSON_SHA="345b6c717592bc30b3d3cb11ffda4e5840d2f1b2f878e9f0a4049699f3b11366"
+-FIXTURE_MODULE_SHA="ea22f2b733f8195b51846e626fe2e8bd00d5a615cba5fa62a8ac6bc26eeddbba"
+-AFFINE_SHA="102a7d48531e72ee3f6ad4a7b3f632c5f89bc8faa2a41f5e098e02b1ca33475e"
+-ANCHOR_SHA="e589a51637ce43c8f9347377a347eb2f31f2d21a8c1d17bba0b94bc9c3d04431"
+-CASE_IDS=("R01","R02","R03","R04","R05","R06","R07","R08","D01","D02",
+-          "A01","A02","A03","A04","A05","A06","A07","A08")
++EXECUTION_ID="wsp-bd719729-real-two-field-anchor-f32-once-v1"
++TARGET_PINS={"bounded_io.py":"fe1a47ec0c318fe5a859b99e8514394838d7d701be6d28f5c54a88b4479b7170","exact_affine_planner.py":"102a7d48531e72ee3f6ad4a7b3f632c5f89bc8faa2a41f5e098e02b1ca33475e","quantized_anchor_path.py":"e589a51637ce43c8f9347377a347eb2f31f2d21a8c1d17bba0b94bc9c3d04431","real_field_anchor.py":"3f526a2eae7215392ad3381c2a4d71986c741434cb3f61c412832634f3556110"}
+ RUNTIME_MODULES=("fractions","decimal","numbers","math","json","json.decoder",
+-                 "json.encoder","hashlib","os","pathlib","signal","resource",
+-                 "importlib.util","types","stat","traceback","_decimal","_hashlib","_json")
+-OUTPUT_LIMIT=2097152
+-RECORD_LIMIT=1048576
+-FILE_LIMIT=65536
++ "json.encoder","hashlib","os","pathlib","signal","resource","importlib.util","types",
++ "stat","traceback","_decimal","_hashlib","_json","io","struct","_struct","ast",
++ "zipfile","gzip","zlib","bz2","lzma","_bz2","_lzma","_compression",
++ "encodings.cp437","encodings.utf_8","encodings.ascii")
++OUTPUT_LIMIT=16777216
++FILE_LIMIT=4194304
++FINAL_RESERVED_BYTES=262144
+ IO={"explicit_read_bytes":0,"explicit_write_bytes":0,
+-    "scope":"this runner's explicit byte helpers only; import internals excluded"}
+-COUNTS=None
++    "scope":"runner byte helpers only; import internals excluded"}
+ SOURCE_LOAD_COUNTS={"compile_started":0,"compile_completed":0,"exec_started":0,"exec_completed":0}
+ OWNED=False
+-JOURNAL=None
+-JOURNAL_BYTES=0
+-JOURNAL_ROWS=0
+ FROZEN={}
+ MODULES={}
+-FIXTURE_BOUNDARY={"entry_attempts":0,"entry_completed":0,"last_emitted_counts":None}
+-OBSERVED={"case_records":0,"checked_returns":0,"expected_rejections":0,
+-          "direct_round_returns":0,"path_returns":0,"returned_path_candidate_records":0,
+-          "returned_path_nearest_calls":0,"returned_path_decoded_checks":0,
+-          "binary_search_comparisons_from_returned_objects":0}
++WRITTEN={}
++SCIENCE_BOUNDARY={"entry_attempts":0,"entry_returns":0}
++SCIENCE_COUNTS=None
+ 
+ def need(condition,message):
+     if not condition: raise ValueError(message)
+ 
+ def deadline():
+-    need(time.monotonic()-START_MONOTONIC<8.0,"WALL_TRIGGER_REACHED")
++    need(time.monotonic()-START_MONOTONIC<30.0,"WALL_TRIGGER_REACHED")
+ 
+ def cpu_seconds():
+     return time.process_time()  # from process creation, not START_MONOTONIC
+@@ -126,50 +112,56 @@
+     try: os.fsync(fd)
+     finally: os.close(fd)
+ 
+-def write_new(name,value,cap=FILE_LIMIT):
+-    need(OWNED and Path(name).name==name,"OUTPUT_OWNERSHIP")
+-    data=data_json(value)
+-    need(len(data)<=cap,"OUTPUT_FILE_CAP")
++def write_bytes(name,raw,reserved=False):
++    need(OWNED and type(name) is str and Path(name).name==name and
++         name not in WRITTEN,"CREATE_ONLY_OWNED_OUTPUT")
++    need(type(raw) is bytes and len(raw)<=FILE_LIMIT,"OUTPUT_FILE_CAP")
++    ceiling=OUTPUT_LIMIT if reserved else OUTPUT_LIMIT-FINAL_RESERVED_BYTES
++    need(sum(d["bytes"] for d in WRITTEN.values())+len(raw)<=ceiling,
++         "OUTPUT_TREE_RESERVED_CAP")
+     fd=os.open(str(OUT/name),os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_CLOEXEC|os.O_NOFOLLOW,0o600)
+     try:
+-        view=memoryview(data)
++        view=memoryview(raw)
+         while view:
+-            n=os.write(fd,view); need(n>0,"SHORT_WRITE"); view=view[n:]
++            n=os.write(fd,view);need(n>0,"SHORT_WRITE");view=view[n:]
+             IO["explicit_write_bytes"]+=n
+         os.fsync(fd)
+-    finally: os.close(fd)
++    finally:os.close(fd)
+     fsync_dir(OUT)
+-    return {"path":name,"bytes":len(data),"sha256":hashlib.sha256(data).hexdigest()}
++    got=file_hash(OUT/name,FILE_LIMIT)
++    need(got["bytes"]==len(raw) and got["sha256"]==hashlib.sha256(raw).hexdigest(),
++         "DURABLE_OUTPUT_READBACK")
++    d={"path":name,"bytes":got["bytes"],"sha256":got["sha256"]}
++    WRITTEN[name]=d
++    return d
++
++def write_new(name,value,reserved=False):
++    return write_bytes(name,data_json(value),reserved)
+ 
+ def verify_source_freeze(wanted_sha):
+-    desc,raw=file_hash(ROOT/"SOURCE_FREEZE.json",32768,True)
++    desc,raw=file_hash(ROOT/"SOURCE_FREEZE.json",65536,True)
+     need(desc["sha256"]==wanted_sha,"SOURCE_FREEZE_SHA")
+     freeze=parse(raw)
+-    need(freeze["schema"]=="hepta.quantized-anchor.fixed18-owner-source-freeze.v1" and
++    need(freeze["schema"]=="hepta.real-anchor-f32.source-freeze.v1" and
+          freeze["execution_id"]==EXECUTION_ID,"SOURCE_FREEZE_IDENTITY")
+     files=freeze["files"]
+     need(type(files) is list and 1<=len(files)<=40,"SOURCE_FILE_COUNT")
+-    seen=set(); total=0; observed=[]
++    seen=set();total=0;observed=[]
+     for d in files:
+-        need(type(d) is dict and set(d)=={"path","bytes","sha256"},"SOURCE_DESCRIPTOR")
++        need(type(d) is dict and set(d)=={"path","bytes","sha256"} and
++             type(d["bytes"]) is int and 0<=d["bytes"]<=262144,"SOURCE_DESCRIPTOR")
+         p=Path(d["path"])
+         need(not p.is_absolute() and ".." not in p.parts and "." not in p.parts and
+              str(p)==d["path"] and str(p) not in seen,"SOURCE_RELATIVE_PATH")
+-        seen.add(str(p)); total+=d["bytes"]
+-        need(total<=1048576,"SOURCE_TOTAL_BYTE_CAP")
++        seen.add(str(p));total+=d["bytes"];need(total<=1048576,"SOURCE_TOTAL")
+         got=file_hash(ROOT/p,262144)
+         need(got["bytes"]==d["bytes"] and got["sha256"]==d["sha256"],"SOURCE_BYTE_IDENTITY")
+         observed.append({"path":str(p),"bytes":got["bytes"],"sha256":got["sha256"]})
+-    required={"upstream/FIXTURE_SOURCE_FREEZE.json":FIXTURE_FREEZE_SHA,
+-              "upstream/reviewed_originals/SOURCE_FREEZE.json":ORIGINAL_FREEZE_SHA,
+-              "upstream/FIXED_CASES.json":CASE_JSON_SHA,
+-              "upstream/fixture_source/fixed_anchor_cases.py":FIXTURE_MODULE_SHA,
+-              "upstream/reviewed_originals/source/exact_affine_planner.py":AFFINE_SHA,
+-              "upstream/reviewed_originals/source/quantized_anchor_path.py":ANCHOR_SHA}
+-    for p,sha in required.items():
+-        need(any(d["path"]==p and d["sha256"]==sha for d in files),"ORIGINAL_INPUT_PIN")
+-    for p in ("source/run_once.py","source/prepare_environment.py"):
+-        need(p in seen,"EXECUTION_SOURCE_CLOSURE")
++    for p,sha in TARGET_PINS.items():
++        need(any(d["path"]=="source/"+p and d["sha256"]==sha for d in files),
++             "FIXED_TARGET_SOURCE_PIN")
++    need({"source/run_once.py","source/prepare_environment.py","INPUT_BINDINGS.json",
++          "PROTOCOL.json"}<=seen,"CONTROL_SOURCE_CLOSURE")
+     return freeze,observed
+ 
+ def runtime_observation():
+@@ -191,7 +183,7 @@
+             "modules":modules}
+ 
+ def verify_environment(env):
+-    need(type(env) is dict and env["schema"]=="hepta.quantized-anchor.fixed18-owner-environment.v1"
++    need(type(env) is dict and env["schema"]=="hepta.real-anchor-f32.environment.v1"
+          and env["execution_id"]==EXECUTION_ID,"ENVIRONMENT_SCHEMA")
+     need(sys.flags.isolated==1 and sys.flags.dont_write_bytecode==1 and
+          sys.flags.optimize==0,"REQUIRED_PYTHON_FLAGS")
+@@ -221,7 +213,7 @@
+             "key_binding_scope":"listed interpreter/module files; not a complete OS/libc dependency closure"}
+ 
+ def install_limited_audit():
+-    blocked=("numpy","torch","tensorflow","jax","random","secrets","socket","_socket",
++    blocked=("numpy","torch","scipy","sympy","pandas","tensorflow","jax","random","secrets","socket","_socket",
+              "ssl","requests","urllib.request","http","subprocess","multiprocessing","ctypes")
+     def forbidden(name):
+         return any(name==p or name.startswith(p+".") for p in blocked)
+@@ -271,64 +263,68 @@
+              "LOADED_MODULE_IDENTITY_CHANGED")
+     a=MODULES["exact_affine_planner"][0]
+     q=MODULES["quantized_anchor_path"][0]
++    b=MODULES["bounded_io"][0]
++    r=MODULES["real_field_anchor"][0]
+     need(q.nearest_even_half_word is a.nearest_even_half_word and
+          q.nonnegative_f32_value is a.nonnegative_f32_value and
+-         q.MAX_F32_WORD==a.MAX_F32_WORD,"ORIGINAL_IMPORT_BINDING")
+-
+-def verify_original_package():
+-    _,raw=read_frozen("upstream/FIXTURE_SOURCE_FREEZE.json",32768)
+-    fixture=parse(raw)
+-    need(fixture["schema"]=="hepta.quantized-anchor.fixed18-source-freeze.v1" and
+-         fixture["file_count"]==11 and len(fixture["files"])==11 and
+-         fixture["fixed_case_count"]==18 and fixture["expected_direct_returns"]==13 and
+-         fixture["expected_rejections"]==5,"ORIGINAL_FIXTURE_FREEZE")
+-    for row in fixture["files"]:
+-        relative="upstream/"+row["path"]
+-        need(relative in FROZEN and row["bytes"]==FROZEN[relative]["bytes"] and
+-             row["sha256"]==FROZEN[relative]["sha256"],"ORIGINAL_FREEZE_CLOSURE")
+-    _,raw=read_frozen("upstream/review/INDEPENDENT_SOURCE_REVIEW.json",16384)
+-    review=parse(raw)
+-    need(review["schema"]=="hepta.quantized-anchor.independent-source-review.v1" and
+-         review["review_pass"] is True and review["scientific_execution_admitted"] is False
+-         and review["source_freeze_sha256"]==ORIGINAL_FREEZE_SHA,"ORIGINAL_PEER_REVIEW")
+-    _,raw=read_frozen("upstream/FIXED_CASES.json",16384)
+-    spec=parse(raw,math_only=True)
+-    need(spec["schema"]=="hepta.quantized-anchor.fixed-hand-cases.v1" and
+-         spec["case_count"]==18 and tuple(x["id"] for x in spec["cases"])==CASE_IDS and
+-         spec["actual_observations"] is None and spec["scientific_execution_admitted"] is False,
+-         "FIXED_HAND_SPEC")
+-    return spec
+-
++         q.MAX_F32_WORD==a.MAX_F32_WORD and
++         r.B is b and r.bounded_anchor_path is q.bounded_anchor_path,
++         "ALL_ORIGINAL_IMPORT_LINKS")
++
++def input_descriptors():
++    _,raw=read_frozen("INPUT_BINDINGS.json")
++    spec=parse(raw)
++    need(spec["schema"]=="hepta.real-anchor-f32.input-bindings.v1" and
++         spec["execution_id"]==EXECUTION_ID,"INPUT_BINDING_SCOPE")
++    ds=spec["inputs"]
++    need(type(ds) is dict and set(ds)=={"stage_a","hcsn_projection","ewma_projection"},
++         "EXACT_THREE_INPUT_ROLES")
++    expected={
++      "stage_a":(748086,"6c747e1ead028d99149c8f07c973f98a334c51864f9c63efcbbf62f9bc74935e"),
++      "hcsn_projection":(345757,"977272215e4e6e36668d7eab4ad9bf88b50d1b2002cb9ff6d0651436a308c03a"),
++      "ewma_projection":(345482,"a1502a9cc892188be0bcdd559fb65c648244922cd91d87c301a520cf75be798d")}
++    paths=set()
++    for role,d in ds.items():
++        need(type(d) is dict and set(d)=={"path","bytes","sha256"} and
++             type(d["path"]) is str and Path(d["path"]).is_absolute() and
++             d["path"] not in paths and (d["bytes"],d["sha256"])==expected[role],
++             "EXACT_INPUT_DESCRIPTOR")
++        paths.add(d["path"])
++    return ds
++
++def verify_inputs(descriptors,content=False):
++    return {role:match_descriptor(d,FILE_LIMIT,content) for role,d in descriptors.items()}
+ 
+ def inventory():
+-    rows=[]; total=0
+-    with os.scandir(OUT) as it:
+-        for item in it:
+-            need(len(rows)<8 and item.name==Path(item.name).name,"OUTPUT_NAMESPACE_CAP")
++    rows=[];total=0
++    with os.scandir(OUT) as entries:
++        for item in entries:
++            need(len(rows)<40 and item.name==Path(item.name).name,"OUTPUT_NAMESPACE_CAP")
+             info=item.stat(follow_symlinks=False)
+-            need(stat.S_ISREG(info.st_mode),"OUTPUT_NOT_REGULAR")
+-            limit=RECORD_LIMIT if item.name=="RECORDS.jsonl" else FILE_LIMIT
+-            need(info.st_size<=limit,"OUTPUT_MEMBER_BYTE_CAP")
+-            total+=info.st_size; rows.append({"path":item.name,"bytes":info.st_size})
+-    need(total<=OUTPUT_LIMIT,"OUTPUT_TREE_BYTE_CAP")
++            need(stat.S_ISREG(info.st_mode) and info.st_size<=FILE_LIMIT,"OUTPUT_MEMBER_CAP")
++            total+=info.st_size
++            rows.append({"path":item.name,"bytes":info.st_size})
++    need(total<=OUTPUT_LIMIT,"FINAL_COMPLETE_OUTPUT_CAP")
+     return {"files":sorted(rows,key=lambda x:x["path"]),"total_bytes":total,
+-            "scope":"bounded lstat inventory; does not claim a self-containing hash manifest"}
++            "scope":"Entire actual_once, including manifest and terminal"}
+ 
+ def admission(argument):
+     need(type(argument) is str and len(argument)==64 and
+          all(x in "0123456789abcdef" for x in argument),"ADMISSION_SHA_ARGUMENT")
+-    need(ROOT==EXPECTED_ROOT and ROOT.is_dir() and ROOT.resolve()==ROOT,"NEW_DEV_SHM_SOURCE_ROOT")
++    need(ROOT==EXPECTED_ROOT and ROOT.is_dir() and ROOT.resolve()==ROOT,"NEW_SOURCE_ROOT")
+     d,raw=file_hash(ROOT/"ROOT_ADMISSION.json",65536,True)
+     need(d["sha256"]==argument,"ROOT_ADMISSION_BYTES")
+     a=parse(raw)
+     wanted={"schema","execution_id","source_root","scope","source_freeze_sha256",
+             "independent_review","environment","external_limit_binding",
+-            "component_execution_admitted","production_adoption_admitted","no_replay"}
++            "parameter_execution_admitted","consumer_execution_admitted",
++            "production_adoption_admitted","no_replay"}
+     need(type(a) is dict and set(a)==wanted,"ADMISSION_FIELDS")
+-    need(a["schema"]=="hepta.quantized-anchor.fixed18-owner-root-admission.v1" and
++    need(a["schema"]=="hepta.real-anchor-f32.root-admission.v1" and
+          a["execution_id"]==EXECUTION_ID and a["source_root"]==str(ROOT) and
+-         a["scope"]=="FIXED_18_ANCHOR_CASE_COMPONENT_ONLY","ADMISSION_SCOPE")
+-    need(a["component_execution_admitted"] is True and
++         a["scope"]=="TWO_FIXED_SAVED_FIELDS_MAX64_ANCHOR_PATH_ONLY","ADMISSION_SCOPE")
++    need(a["parameter_execution_admitted"] is True and
++         a["consumer_execution_admitted"] is False and
+          a["production_adoption_admitted"] is False and a["no_replay"] is True,
+          "ROOT_NOT_ADMITTED")
+     loaded={}
+@@ -338,20 +334,17 @@
+         need(a[key]["path"]==str(ROOT/name),"CONTROL_PATH_IDENTITY")
+         loaded[key]=parse(match_descriptor(a[key],65536,True))
+     review=loaded["independent_review"]
+-    need(review["schema"]=="hepta.quantized-anchor.fixed18-owner-source-review.v1" and
++    need(review["schema"]=="hepta.real-anchor-f32.source-review.v1" and
+          review["review_pass"] is True and review["owner_source_eligible"] is True
+-         and review["scientific_execution_admitted"] is False
+-         and review["production_adoption_admitted"] is False,"INDEPENDENT_SOURCE_REVIEW")
+-    need(review["source_freeze_sha256"]==a["source_freeze_sha256"] and
+-         review["original_fixture_freeze_sha256"]==FIXTURE_FREEZE_SHA and
+-          review["fixed_cases_sha256"]==CASE_JSON_SHA and
+-          review["fixture_module_sha256"]==FIXTURE_MODULE_SHA,"REVIEW_SOURCE_BINDINGS")
++         and review["scientific_execution_admitted"] is False and
++         review["source_freeze_sha256"]==a["source_freeze_sha256"] and
++         review["real_field_source_sha256"]==TARGET_PINS["real_field_anchor.py"],
++         "INDEPENDENT_SOURCE_REVIEW")
+     outer=loaded["external_limit_binding"]
+-    need(outer["schema"]=="hepta.quantized-anchor.fixed18-owner-external-limit.v1" and
+-         outer["execution_id"]==EXECUTION_ID and outer["source_root"]==str(ROOT),
+-         "EXTERNAL_LIMIT_IDENTITY")
+-    need(type(outer["independent_wall_limit_seconds"]) is int and
+-         outer["independent_wall_limit_seconds"]==10 and
++    need(outer["schema"]=="hepta.real-anchor-f32.external-limit.v1" and
++         outer["execution_id"]==EXECUTION_ID and outer["source_root"]==str(ROOT) and
++         type(outer["independent_wall_limit_seconds"]) is int and
++         outer["independent_wall_limit_seconds"]==40 and
+          outer["applies_from"]=="TARGET_PROCESS_CREATION_THROUGH_EXIT" and
+          outer["local_outer_reviewed_by_root"] is True and
+          outer["raw_actual_once_collection_required"] is True and
+@@ -360,186 +353,149 @@
+     match_descriptor(outer["plan_or_outer_contract_evidence"],262144)
+     return a,loaded,d
+ 
+-def emit(record):
+-    global JOURNAL_BYTES,JOURNAL_ROWS
+-    need(JOURNAL is not None and JOURNAL_ROWS<18,"JOURNAL_NOT_OPEN_OR_CASE_CAP")
+-    need(type(record) is dict and record.get("id")==CASE_IDS[JOURNAL_ROWS],
+-         "FIXED_EMIT_ORDER")
+-    row={"sequence":JOURNAL_ROWS+1,**record}
+-    data=(json.dumps(row,sort_keys=True,separators=(",",":"),
+-                     ensure_ascii=True,allow_nan=False)+"\n").encode("ascii")
+-    need(len(data)<=65536 and JOURNAL_BYTES+len(data)<=RECORD_LIMIT,"RECORD_BUDGET")
+-    view=memoryview(data)
+-    while view:
+-        n=os.write(JOURNAL,view); need(n>0,"JOURNAL_SHORT_WRITE"); view=view[n:]
+-        IO["explicit_write_bytes"]+=n
+-    os.fsync(JOURNAL)
+-    JOURNAL_BYTES+=len(data); JOURNAL_ROWS+=1
+-    FIXTURE_BOUNDARY["last_emitted_counts"]=dict(record["counts"])
+-    OBSERVED["case_records"]+=1
+-    if record["status"]=="CHECKED_RETURN":
+-        OBSERVED["checked_returns"]+=1
+-        result=record["actual_result"]
+-        if record["id"].startswith("R"):
+-            OBSERVED["direct_round_returns"]+=1
+-            OBSERVED["binary_search_comparisons_from_returned_objects"]+=result["binary_search_comparisons"]
+-        else:
+-            need(record["id"].startswith("A"),"RETURNED_CASE_GROUP")
+-            OBSERVED["path_returns"]+=1
+-            OBSERVED["returned_path_candidate_records"]+=len(result["records"])
+-            OBSERVED["returned_path_nearest_calls"]+=result["nearest_even_calls"]
+-            OBSERVED["returned_path_decoded_checks"]+=result["decoded_checks"]
+-            OBSERVED["binary_search_comparisons_from_returned_objects"]+=result["binary_search_comparisons"]
+-    elif record["status"]=="EXPECTED_REJECTION":
+-        OBSERVED["expected_rejections"]+=1
+-    else:
+-        need(record["status"]=="FIXTURE_CHECK_FAILED","EMIT_STATUS")
+-
+-
+ def main(argument):
+-    global OWNED,JOURNAL,COUNTS,FROZEN
++    global OWNED,FROZEN,SCIENCE_COUNTS
+     a,loaded,admission_descriptor=admission(argument)
+     freeze,before_source=verify_source_freeze(a["source_freeze_sha256"])
+     FROZEN={x["path"]:x for x in before_source}
+     before_runtime=verify_environment(loaded["environment"])
+-    spec=verify_original_package()
+-    os.mkdir(OUT,0o700)
+-    OWNED=True
+-    fsync_dir(ROOT)
++    descriptors=input_descriptors()
++    raw=verify_inputs(descriptors,True)
++    os.mkdir(OUT,0o700);OWNED=True;fsync_dir(ROOT)
+     intent=write_new("INTENT.json",{
+-        "schema":"hepta.quantized-anchor.fixed18-owner-intent.v1","execution_id":EXECUTION_ID,
++        "schema":"hepta.real-anchor-f32.intent.v1","execution_id":EXECUTION_ID,
+         "root_admission":admission_descriptor,"source_freeze_sha256":a["source_freeze_sha256"],
+-        "original_fixture_freeze_sha256":FIXTURE_FREEZE_SHA,"fixed_cases_sha256":CASE_JSON_SHA,
+-        "counts_state":"NO_TARGET_MODULE_LOADED_OR_CASE_CALLED",
++        "input_bindings":descriptors,"counts_state":"NO_TARGET_MODULE_LOADED",
+         "initial_signal_mask":sorted(int(x) for x in INITIAL_SIGNAL_MASK),
+-        "limits":{"wall_alarm_trigger_seconds":8,"independent_outer_wall_seconds":10,
+-                  "cpu_soft_hard_seconds":[5,6],"address_space_bytes":268435456,
+-                  "individual_file_bytes":1048576,"output_tree_bytes":OUTPUT_LIMIT,
+-                  "record_file_bytes":RECORD_LIMIT,"record_line_bytes":65536,
+-                  "case_records":18,"one_process":True,"one_cpu_affinity":True},
+-        "counter_scope":"Fixture direct starts/returns/errors; reported path inner counts are not full decoder instrumentation.",
+-        "external_truth":"Root-bound outer contract must be independently enforced; actual exit remains external.",
++        "limits":{"CPython_alarm_trigger_seconds":30,"work_stop_seconds":27,
++                  "independent_outer_seconds":40,"cpu_soft_hard":[20,21],
++                  "address_space_bytes":536870912,"individual_file_bytes":FILE_LIMIT,
++                  "complete_output_tree_bytes":OUTPUT_LIMIT,"one_process":True,
++                  "one_CPU_affinity":True,"runtime_file_read_cap_bytes":33554432},
++        "actual_external_exit_zero_required":True,"automatic_retry":False,
+         "production_adoption_admitted":False})
++    write_new("INPUTS_BEFORE.private.json",descriptors)
++    for role,name in (("stage_a","ORIGINAL_STAGE_A.private.zip"),
++                      ("hcsn_projection","PROJECTION_HCSN_INPUT.private.json"),
++                      ("ewma_projection","PROJECTION_EWMA_INPUT.private.json")):
++        write_bytes(name,raw[role])
+     install_limited_audit()
+-    affine=load_definitions("upstream/reviewed_originals/source/exact_affine_planner.py",
+-                            "exact_affine_planner")
+-    anchor=load_definitions("upstream/reviewed_originals/source/quantized_anchor_path.py",
+-                            "quantized_anchor_path")
+-    fixture=load_definitions("upstream/fixture_source/fixed_anchor_cases.py",
+-                             "fixed_anchor_cases")
++    b=load_definitions("source/bounded_io.py","bounded_io")
++    affine=load_definitions("source/exact_affine_planner.py","exact_affine_planner")
++    anchor=load_definitions("source/quantized_anchor_path.py","quantized_anchor_path")
++    science=load_definitions("source/real_field_anchor.py","real_field_anchor")
+     verify_module_links()
+-    JOURNAL=os.open(str(OUT/"RECORDS.jsonl"),
+-        os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_CLOEXEC|os.O_NOFOLLOW,0o600)
+-    FIXTURE_BOUNDARY["entry_attempts"]+=1
+-    COUNTS=fixture.execute_fixed_cases(affine,anchor,emit)
+-    FIXTURE_BOUNDARY["entry_completed"]+=1
+-    os.fsync(JOURNAL); os.close(JOURNAL); JOURNAL=None
+-    fsync_dir(OUT)
+-    need(COUNTS=={"cases_started":18,"cases_completed":18,"returned":13,
+-                 "expected_rejections":5,"case_records_persisted":18},"FIXTURE_FINAL_COUNTS")
+-    need(JOURNAL_ROWS==18 and FIXTURE_BOUNDARY["entry_attempts"]==1 and
+-         FIXTURE_BOUNDARY["entry_completed"]==1,"ONE_COMPONENT_CALL_AND_18_RECORDS")
+-    expected_observed={"case_records":18,"checked_returns":13,"expected_rejections":5,
+-        "direct_round_returns":7,"path_returns":6,"returned_path_candidate_records":10,
+-        "returned_path_nearest_calls":96,"returned_path_decoded_checks":22}
+-    need(all(OBSERVED[k]==v for k,v in expected_observed.items()) and
+-         0<OBSERVED["binary_search_comparisons_from_returned_objects"]<=3193,
+-         "OBSERVED_RETURNED_COUNT_BOUNDS")
++    need(b.COUNTS=={} and b.WORK_DEADLINE is None,"FRESH_SCIENCE_MODULE_STATE")
++    b.WORK_DEADLINE=START_MONOTONIC+27.0
++    SCIENCE_BOUNDARY["entry_attempts"]+=1
++    write_new("RUN_INTENT.json",{
++        "schema":"hepta.real-anchor-f32.run-intent.v1","execution_id":EXECUTION_ID,
++        "boundary_attempts":dict(SCIENCE_BOUNDARY),"source_load_counts":dict(SOURCE_LOAD_COUNTS),
++        "exact_function":"real_field_anchor.run","maximum_anchor_calls":2,
++        "max_trials_each_including_fallback":64,
++        "scope":"Boundary intent precedes actual function entry; not a success record."})
++    answer=science.run(raw["stage_a"],
++                       {"hcsn":raw["hcsn_projection"],"ewma":raw["ewma_projection"]},write_bytes)
++    SCIENCE_BOUNDARY["entry_returns"]+=1
++    SCIENCE_COUNTS=dict(b.COUNTS)
++    expected={"actual_anchor_path_calls_attempted":2,"actual_anchor_path_calls_returned":2,
++       "new_twelve_dimensional_protected_rows":708,"new_guard_coefficients":8496,
++       "selected_independent_full48_rows":708,
++       "selected_independent_full48_margin_products":33984,
++       "selected_independent_full48_scale_products":33984,"new_saved_full_field_payloads":2,
++       "new_q_feature_decodes_for_12D_guards":9216,"new_RMS_decodes":96,
++       "new_current_field_decodes":192,"new_parent_field_decodes":192,
++       "new_protected_feature_decodes":16992,"selected_full_field_word_decodes":192,
++       "mixed_TRAIN_JSON_rows_decoded":384,"mixed_label_fields_lexically_decoded_not_used":384,
++       "mixed_latent_fields_lexically_decoded_not_used":384,"npy_headers_checked":7}
++    need(all(SCIENCE_COUNTS.get(k)==v for k,v in expected.items()),"EXACT_COMPLETED_CONTROL_FLOW_COUNTS")
++    need(answer["schema"]=="hepta.real-two-field-quantized-anchor.actual.v1" and
++         set(answer["representations"])=={"hcsn","ewma"} and
++         answer["actual_F64_consumer_checked"] is False and
++         answer["quality_improvement_claimed"] is False and
++         answer["production_adoptions"]==answer["live_trades"]==0,
++         "RESTRICTED_SCIENCE_RETURN")
++    for result in answer["representations"].values():
++        n=result["path_trials"]
++        need(type(n) is int and 1<=n<=64 and result["decoded_checks"]==n+2 and
++             0<=result["nearest_even_calls"]<=756 and
++             0<=result["binary_search_comparisons"]<=31*result["nearest_even_calls"] and
++             result["materialized"]["all_354_full48_guards_pass"] is True and
++             result["materialized"]["all_original_48_old_words_unchanged"] is True,
++             "RETURNED_OBJECT_SCOPE_AND_COUNTS")
+     verify_module_links()
+     _,after_source=verify_source_freeze(a["source_freeze_sha256"])
+     after_runtime=verify_environment(loaded["environment"])
+-    need(before_source==after_source and before_runtime==after_runtime,"POST_IDENTITY_MISMATCH")
+-    need(SOURCE_LOAD_COUNTS=={"compile_started":3,"compile_completed":3,
+-        "exec_started":3,"exec_completed":3},"EXPLICIT_DEFINITION_LOAD_COUNTS")
+-    records=file_hash(OUT/"RECORDS.jsonl",RECORD_LIMIT); records["path"]="RECORDS.jsonl"
+-    result=write_new("RESULT.json",{
+-        "schema":"hepta.quantized-anchor.fixed18-owner-result.v1",
+-        "status":"FIXED_18_CASES_COMPLETED_PENDING_EXTERNAL_EXIT","execution_id":EXECUTION_ID,
++    after_inputs=verify_inputs(descriptors)
++    need(before_source==after_source and before_runtime==after_runtime and
++         after_inputs==descriptors,"POST_INPUT_SOURCE_RUNTIME_IDENTITY")
++    write_new("INPUTS_AFTER.private.json",after_inputs)
++    need(SCIENCE_BOUNDARY=={"entry_attempts":1,"entry_returns":1} and
++         SOURCE_LOAD_COUNTS=={"compile_started":4,"compile_completed":4,
++                             "exec_started":4,"exec_completed":4},"ONE_CALL_FOUR_SOURCE_LOADS")
++    result=write_bytes("RESULT.private.json",b.wire({
++        "schema":"hepta.real-anchor-f32.owner-result.v1","execution_id":EXECUTION_ID,
++        "status":"TWO_SAVED_FIELDS_COMPLETED_PENDING_EXTERNAL_EXIT",
++        "science":answer,"science_boundary":dict(SCIENCE_BOUNDARY),
+         "source_freeze_sha256":a["source_freeze_sha256"],
+-        "original_fixture_freeze_sha256":FIXTURE_FREEZE_SHA,"fixed_cases_sha256":CASE_JSON_SHA,
+-        "fixture_counts":COUNTS,"fixture_entry_boundary":dict(FIXTURE_BOUNDARY),
+-        "observed_returned_object_counts":dict(OBSERVED),
+-        "source_load_counts":dict(SOURCE_LOAD_COUNTS),
+-        "source_load_scope":"Explicit compile/exec of three frozen definition modules; entry/stdlib loading excluded.",
+-        "module_bindings":[{"module":n,"path":str(ROOT/r),"bytes":d["bytes"],"sha256":d["sha256"]}
+-                           for n,(m,r,d) in MODULES.items()],
+-        "source_and_listed_runtime_key_bytes_unchanged":True,
++        "source_load_counts":dict(SOURCE_LOAD_COUNTS),"input_descriptors":descriptors,
++        "source_input_and_listed_runtime_bytes_unchanged":True,
+         "runtime_binding_scope":before_runtime["key_binding_scope"],
+-        "source_file_count":len(before_source),"listed_runtime_key_count":len(before_runtime["runtime_key_files"]),
+-        "records":records,
+-        "static_only_counts":{"nearest_attempts_including_direct":104,
+-             "nearest_returns_including_direct":103,
+-             "decoded_checks_including_two_rejected_paths":25,
+-             "scope":"Derived from fixed source paths; rejected-path internal calls are not separately instrumented."},
+-        "not_instrumented":["All decoder calls","Fraction internal operations and peak integer width"],
+-        "explicit_io_prefix":dict(IO),"cpu_seconds_from_process_start_prefix":cpu_seconds(),
+-        "wall_seconds_from_first_monotonic_prefix":time.monotonic()-START_MONOTONIC,
+-        "candidate_materializations":0,"SDK_VM_HIA_native_model_forward_gradient_RNG_calls":0,
+-        "actual_F64_consumer_checked":False,"quality_improvement_claimed":False,
+-        "production_adoption_admitted":False,"authoritative_external_exit_zero_required":True})
+-    members=[intent,records,result]
+-    for member in members:
+-        observed=file_hash(OUT/member["path"],RECORD_LIMIT)
+-        need(observed["bytes"]==member["bytes"] and observed["sha256"]==member["sha256"],
+-             "OUTPUT_READBACK_IDENTITY")
+-    manifest=write_new("ARTIFACT_MANIFEST.json",{
+-        "schema":"hepta.quantized-anchor.fixed18-owner-artifacts.v1","execution_id":EXECUTION_ID,
+-        "members":members,"exclusions":"Manifest and later terminal require external byte binding.",
+-        "failure_collection":"Always collect entire raw actual_once, stdout/stderr and authoritative exit."})
+-    deadline(); need(cpu_seconds()<5.0,"SUCCESS_CPU_LIMIT")
+-    terminal=write_new("TERMINAL.json",{
+-        "schema":"hepta.quantized-anchor.fixed18-owner-terminal.v1",
+-        "status":"WORKER_COMPLETION_RECORDED_PENDING_EXTERNAL_EXIT","execution_id":EXECUTION_ID,
+-        "result":result,"artifact_manifest":manifest,"records_durable":JOURNAL_ROWS,
+-        "cases_completed":18,"cpu_seconds_from_process_start_prefix":cpu_seconds(),
+-        "wall_seconds_from_first_monotonic_prefix":time.monotonic()-START_MONOTONIC,
+-        "production_adoption_admitted":False})
+-    final_inventory=inventory()
+-    need({x["path"] for x in final_inventory["files"]}==
+-         {"INTENT.json","RECORDS.jsonl","RESULT.json","ARTIFACT_MANIFEST.json","TERMINAL.json"},
+-         "SUCCESS_OUTPUT_NAMESPACE")
+-    fsync_dir(OUT); fsync_dir(ROOT)
+-    deadline(); need(cpu_seconds()<5.0,"FINAL_SUCCESS_CPU_LIMIT")
++        "source_file_count":len(before_source),
++        "listed_runtime_key_count":len(before_runtime["runtime_key_files"]),
++        "completed_counts_scope":"Named complete helper loops and returned objects only; not every Fraction/decoder internal operation.",
++        "module_import_constant_setup_counted_in_source_loads":True,
++        "cpu_seconds_process_start_prefix":cpu_seconds(),
++        "wall_seconds_first_monotonic_prefix":time.monotonic()-START_MONOTONIC,
++        "explicit_io_prefix":dict(IO),"actual_external_exit_zero_required":True}),True)
++    members=[WRITTEN[n] for n in sorted(WRITTEN)]
++    manifest=write_new("ARTIFACT_MANIFEST.private.json",{
++        "schema":"hepta.real-anchor-f32.artifacts.v1","execution_id":EXECUTION_ID,
++        "members":members,"exclusions":"Manifest and later terminal bound by outer custody.",
++        "failure_collection":"Entire raw actual_once plus stdout/stderr and external terminal; never only RESULT."},True)
++    deadline();need(cpu_seconds()<20.0,"SUCCESS_CPU_LIMIT")
++    terminal=write_new("TERMINAL.private.json",{
++        "schema":"hepta.real-anchor-f32.internal-terminal.v1","execution_id":EXECUTION_ID,
++        "status":"COMPLETION_RECORDED_PENDING_EXTERNAL_EXIT","result":result,
++        "artifact_manifest":manifest,"science_boundary":dict(SCIENCE_BOUNDARY),
++        "cpu_seconds_process_start_prefix":cpu_seconds(),
++        "wall_seconds_first_monotonic_prefix":time.monotonic()-START_MONOTONIC,
++        "production_adoption_admitted":False},True)
++    final=inventory()
++    need({x["path"] for x in final["files"]}==set(WRITTEN),"ALL_FINAL_OUTPUTS_ACCOUNTED")
++    fsync_dir(OUT);fsync_dir(ROOT)
++    deadline();need(cpu_seconds()<20.0,"FINAL_SUCCESS_CPU_LIMIT")
+     output=data_json({"execution_id":EXECUTION_ID,"worker_exit_intended":0,
+-        "result":result,"terminal":terminal,"inventory":final_inventory,
++        "result":result,"terminal":terminal,"inventory":final,
+         "explicit_io_final_prefix":dict(IO),"authoritative_external_exit_still_required":True})
+-    need(len(output)<=4096,"STDOUT_CAP")
++    need(len(output)<=8192,"STDOUT_CAP")
+     view=memoryview(output)
+     while view:
+-        n=os.write(1,view); need(n>0,"STDOUT_SHORT_WRITE"); view=view[n:]
++        n=os.write(1,view);need(n>0,"STDOUT_SHORT_WRITE");view=view[n:]
+     return 0
+ 
+-
+ def failure(error):
+-    global JOURNAL
+-    detail={"schema":"hepta.quantized-anchor.fixed18-owner-failure.v1","execution_id":EXECUTION_ID,
+-            "exception_type":type(error).__name__,"message":str(error)[:2048],
+-            "traceback":traceback.format_exc()[-12000:],
+-            "counts":COUNTS,"source_load_counts":dict(SOURCE_LOAD_COUNTS),
+-             "fixture_entry_boundary":dict(FIXTURE_BOUNDARY),"observed_returned_prefix":dict(OBSERVED),
+-            "journal_durable_rows":JOURNAL_ROWS,
+-            "journal_durable_bytes":JOURNAL_BYTES,"explicit_io_prefix":dict(IO),
+-            "counts_scope":"boundary starts may precede actual function entry; completed/durable counters are lower bounds after interruption",
+-            "cpu_seconds_from_process_start_prefix":cpu_seconds(),
+-            "wall_seconds_from_first_monotonic_prefix":time.monotonic()-START_MONOTONIC,
+-            "no_retry":True,"earlier_result_or_terminal_does_not_override_external_failure":True,
+-            "production_adoption_admitted":False}
+-    if JOURNAL is not None:
+-        try: os.fsync(JOURNAL)
+-        except OSError: pass
+-        try: os.close(JOURNAL)
+-        except OSError: pass
+-        JOURNAL=None
+-    failure_descriptor=None
++    b=MODULES.get("bounded_io")
++    math_counts=dict(b[0].COUNTS) if b is not None else None
++    detail={"schema":"hepta.real-anchor-f32.failure.v1","execution_id":EXECUTION_ID,
++        "exception_type":type(error).__name__,"message":str(error)[:2048],
++        "traceback":traceback.format_exc()[-12000:],
++        "science_entry_boundary":dict(SCIENCE_BOUNDARY),
++        "source_load_counts":dict(SOURCE_LOAD_COUNTS),
++        "completed_science_counts_lower_bound":math_counts,
++        "unreturned_path_internal_counts":"UNKNOWN, bounded by frozen function scope; not reported zero",
++        "durably_recorded_files":dict(WRITTEN),"explicit_io_prefix":dict(IO),
++        "cpu_seconds_process_start_prefix":cpu_seconds(),
++        "wall_seconds_first_monotonic_prefix":time.monotonic()-START_MONOTONIC,
++        "no_retry":True,"earlier_result_or_terminal_does_not_override_external_failure":True}
++    d=None
+     if OWNED:
+-        try: failure_descriptor=write_new("FAILURE.json",detail)
+-        except BaseException: pass
+-    summary=data_json({"execution_id":EXECUTION_ID,"worker_exit_intended":1,
+-                       "error_type":type(error).__name__,"error":str(error)[:1024],
+-                       "failure_descriptor":failure_descriptor,
+-                       "raw_prefix_must_be_collected":True})
+-    try: os.write(2,summary)
+-    except OSError: pass
++        try:d=write_new("FAILURE.private.json",detail,True)
++        except BaseException:pass
++    try:os.write(2,data_json({"execution_id":EXECUTION_ID,"worker_exit_intended":1,
++            "error_type":type(error).__name__,"error":str(error)[:1024],
++            "failure":d,"all_raw_prefix_must_be_collected":True}))
++    except OSError:pass
+     return 1
+ 
+ if __name__=="__main__":

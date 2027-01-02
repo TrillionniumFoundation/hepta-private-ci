@@ -1,3 +1,11 @@
+# WSP 连续研究工作区 — 当前 R29
+
+最新进度见 [CURRENT_RESULTS_20270101_ZH.md](CURRENT_RESULTS_20270101_ZH.md) 与 [CURRENT_EVIDENCE_STATUS.json](CURRENT_EVIDENCE_STATUS.json)。本轮包含真实固定权重恢复、PRIMARY12 首轮失败完整保全、ALTER 正常 Colab 与同目标梯度对照、标量 NDU 20 项独审、混合法则/log-payoff 数学 R2 和原生 raw-word48 源审。全部任务级 blocker 尚未闭合；生产采用和实盘交易均为 0。
+
+完整私有原件保存在各 CUSTODY_RECEIPT.json 指向的 Library；新固定恢复不补造旧运行缺失记录。完整文件索引见 ARTIFACT_MANIFEST.json。
+
+## 先前目录说明（保留）
+
 # Weight-Space Programming：当前入口
 
 当前增量 **R28**：83 项正常 Colab 与独审完成、24 项规划界与18项F32锚点组件实际通过，真实两个二维投影完成。新增12维硬约束规划和混合律NDU推导继续审查。以 [CURRENT_RESULTS_20270101_ZH.md](CURRENT_RESULTS_20270101_ZH.md) 和 [CURRENT_EVIDENCE_STATUS.json](CURRENT_EVIDENCE_STATUS.json) 为当前口径，原失败及历史快照保留。

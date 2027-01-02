@@ -1,0 +1,34 @@
+{
+  "schema": "hepta.guard48-dyadic-u512.author-self-review.v1",
+  "independent_review": false,
+  "execution_admitted": false,
+  "reviewed": [
+    "all19 proposed functions:9 exact inherited function objects+10 new",
+    "signed product split and cmp0/1/2 semantics",
+    "all scalar shifts bounded0..63, logical512shift<=432",
+    "input/output exact shape and byte offsets",
+    "F32/F64 zero,normal,subnormal,NaN/Inf/amplitude refusal",
+    "actual per-term domain and noncentered/RMS refusal",
+    "status0 needs completed1; unsupported differs from math_pass0",
+    "budget originalparent and 2*r*abs(w1-p1)",
+    "formal byteABI alias wrapper and packed return",
+    "512-case cap requiring2x355 subjects"
+  ],
+  "not_done": [
+    "author invocation/Core generation",
+    "officialCore type/CFG/effects verification",
+    "compiler/link/encoding check",
+    "independent exact oracle execution",
+    "actual708 row domain binding",
+    "actual buffers/leases/native outputs",
+    "time or physicalresource qualification"
+  ],
+  "author_source_identity_key": "SOURCE_BINDINGS.json:new_sources.author_guard48",
+  "known_limits": [
+    "No global4096-bit rational scalar coverage",
+    "Stronger common-grid check may reject an exactly representable cancelled input as unsupported",
+    "Bounded-feature native math does not validate actual F64 dot implementation",
+    "Wider-limb alternatives are sufficient theoretical widths, not implemented backends",
+    "Node syntax check does not verify Core semantic validity"
+  ]
+}

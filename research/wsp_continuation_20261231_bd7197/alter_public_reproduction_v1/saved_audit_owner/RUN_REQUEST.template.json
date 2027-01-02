@@ -1,0 +1,33 @@
+{
+  "schema": "hepta.root-owned-h-request-template.v1",
+  "not_ready_for_dispatch": true,
+  "root_must_create_true_admission_after_source_review_and_metadata": true,
+  "tool": "h_process_start",
+  "args": {
+    "host": "rog",
+    "executable": "/home/qian-qi/.local/share/ndu-natural-residual-env-recovery-ca8ebade3ce1-v3/venv/bin/python",
+    "args": [
+      "-I",
+      "-B",
+      "/home/qian-qi/HeptaRuntimeTasks/wsp-alter-saved-audit-bd719729-v1/audit_saved_once.py",
+      "--admission-sha256",
+      "ROOT_TO_FILL_ACTUAL_ADMISSION_SHA256"
+    ],
+    "cwd": "/home/qian-qi/HeptaRuntimeTasks/wsp-alter-saved-audit-bd719729-v1",
+    "env": {
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "idempotency_key": "bd719729-alter-saved-arithmetic-once-v1",
+    "timeout_seconds": 35,
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 805306368,
+    "nice": 15
+  },
+  "failure_collection": {
+    "root": "/home/qian-qi/HeptaRuntimeTasks/wsp-alter-saved-audit-bd719729-v1/actual_once",
+    "include_all_regular_files_and_partial_RECORDS": true,
+    "require_exit_zero_and_terminal_to_claim_pass": true,
+    "retry": false
+  },
+  "original_scientific_executions": 0
+}

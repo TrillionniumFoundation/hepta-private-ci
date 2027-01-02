@@ -1,3 +1,61 @@
+# Hepta Neuron / HeptaTrader 权重空间研究：R29 持续工作记录
+
+**更新：2027-01-01 19:20（America/New_York），对应 2027-01-02 00:20:37 UTC。本轮继续执行推导、真实权重恢复与正常 Colab 实验。全部 blocker 尚未闭合；没有把后台运行或单个长实验计作完成连续 20 小时研究。**
+
+## 实际候选权重已恢复，原消费链验证继续推进
+
+新的固定恢复任务实际退出 0。它使用原两参数投影和已固定的 τ=1/2，执行 24 次 nearest-even 参数量化。两组 payload、NPY、NPZ 共六个文件的哈希全部与原结果一致；每组 354 条完整 48 维约束通过，总计 708 条；两项相对原母模型的预算检查通过。每组改动 48 个 F32 字，原有旧特征的 48 个权重字不变。没有重新选择 τ、调用评分器或生成新样本。[实际结果](real_anchor_fixed_recovery_v1/actual/actual_once/RESULT.private.json)、[外层退出](real_anchor_fixed_recovery_v1/actual/science_outer/OBSERVATION.json)。
+
+新运行完整 57 件已保全：Real_Anchor_Fixed_Tau_Recovery_Complete_v1.private.zip，1,260,818 B，SHA256 5231eb815d3ad679d9e576adca26812ffa1c75f19679dfc3dc9664ff4feae5b4，逐件索引、CRC、Library 保存均成功。[保存回执](real_anchor_fixed_recovery_v1/actual/CUSTODY_RECEIPT.json)。
+
+原运行虽曾真实成功，但本地执行容器重置导致 26 个原始实际文件及 ENVIRONMENT 全文丢失；原 RESULT、TERMINAL、stdio 与外部工具回执保留。此次新任务恢复可逐字验证的参数并产生新检查记录，不能恢复旧运行时记录，不能把原运行改记为完整保全。[原保全范围](real_anchor_f32_v1/retained_original_reads/PRESERVATION_SCOPE.json)。
+
+原 F64 C.score 后续实验源已冻结：每种表示比较 parent、current、mixed_sign_control、recovered 四种字段，预计 5,632 次原评分；核对原有六种字段 1,920 项已存评分的逐位一致性。任何差异将保存，不放宽误差后冒称原字一致。TRAIN 的 354/30 分区与既有 64 条已暴露流分别报告。该评分没有已定义的概率校准映射，不能虚构 Brier；mixed_sign_control 也不能冒充 BP。实际消费、同一 48D 域的 BP 对照和新未见数据仍待完成。
+
+## PRIMARY12 首轮：两项 HCSN 返回，完整保留容量失败
+
+正常 HeptaRuntime Colab 私有 60 秒路径完成 plan、execute、inspect、collect，自有运行时确认释放。原科学子任务失败，保存 223 条原始记录；HCSN L1/L2 两项返回由 owner 检查的 KKT 结果。EWMA 输入、域与独立构造均返回，但下一条大型诊断记录触及 2,621,440 B journal 上限（另留 65,536 B 失败空间），EWMA 求解入口尚未进入。
+
+失败包完整 29 件、1,592,042 B，SHA256 d91afbe430736aefd9d98c46ded79d2717832da2e1e4884a200edc813b292f93，28 个索引原件逐件验证并保存 Library。后续仅补 EWMA 两项，使用新身份、原数学源码、每项 64 轮及原资源上限；不重跑 HCSN 或 20 项固定 checker。[失败摘要](primary12_private_colab_v1/first_actual_observation/normal_outputs/PRIMARY12_SUMMARY.json)、[原 stderr](primary12_private_colab_v1/first_actual_observation/normal_outputs/stderr.log)、[完整保存](primary12_private_colab_v1/first_actual_observation/CUSTODY_RECEIPT.json)。
+
+原任务不能改称四项成功，容量失败也不能推断数学问题不可行。HCSN 保存件仍需独立核验。12D 二次目标是物理后验加权 L2² 的一半，解释成本时须补因子 2，不能把尚未计算的旧 24 维常数默认为已包含的完整字段成本。
+
+## ALTER 作者公开算子与梯度对照已实际运行
+
+固定作者树 770e482888011db216801645a3971f4627831254，八个 MIT 文件保持原字。原 minimal ridge 示例执行一次：seed 0、输入 24、输出 16、rank 4、新样本 40、保护样本 200。原 P1/P2/GE/family 检查通过。随后在同一个 s1 二次目标、同一初始化下，各执行 256 步 dense GD 与固定 B 的 A-GD，共 512 次明确梯度更新。
+
+| 同一个二次目标 | J |
+| --- | ---: |
+| 初始参数 | 411.5628648754296 |
+| 闭式直接编辑 | 0.7052909052168512 |
+| dense GD，256 步 | 0.8231131985746583 |
+| fixed-B A-GD，256 步 | 0.9989170019114042 |
+
+固定算子实验中闭式编辑得到更低目标。原例子包含多次求解，不能将总时间当作单次编辑时间；这里没有等 FLOP、等时间或完整模型质量优势的结论。结果不能替代 HeptaTrader 实际收益、跨状态泛化或完整 GPT/REA 复现。80 件完整包已在 Library；独立保存件审计源已准备，尚待独审和实际执行。[实际结果](alter_public_reproduction_v1/actual/RESULT.json)、[正常链路](alter_public_reproduction_v1/actual/NORMAL_OBSERVATION.json)、[保存回执](alter_public_reproduction_v1/CUSTODY_RECEIPT.json)。
+
+## NDU 混合法则、支付优化与原生保护的新增进展
+
+混合概率法则下，固定支付的均值仿射、方差含负二次项。本研究 NDU 关于混合系数的二阶导数非负，因此最大值在端点，最小值可能在内部。已有反例：两个端点相对基准均正，内部最小值仍为负。因此端点 gain 检查不能保证全区间增益。
+
+数学 R2 给出精确极值结构、差值保守下界与完整覆盖法，修正交易摩擦 κ≥0 的条件。固定概率而改变支付时，NDU 对支付向量凹；因果 log-payoff、成本 epigraph 与 NDU 的有限指数锥/SOC 表示还需要支付序单调性等条件。现有充分条件 β(b−a)≤1，不能无条件松弛支付等式，否则可能用人为降低代理支付抬高目标。实际全支付、费用、β/Δ、概率法则和策略类仍待绑定。[R2 推导](ndu_mixture_log_bridge_v2/reviewed_originals/THEOREM_ZH.md)、[有理数参考源](ndu_mixture_log_bridge_v2/reference_component/source/mixed_law_ndu.py)。18 项新手工边界用例尚未执行。
+
+另有标量仿射 NDU 固定 20 项实际完成并通过独立保存件审计：17 返回、3 拒绝，包含 14 个最大化返回、3 个最大化拒绝及 3 个根式返回；123 次二分、142 次导数符号、172 次 F32 解码、8 次目标比较。它验证有限优化分支，不代表真实交易全 NDU 已接入。[20 项实际原件](scalar_affine_ndu_fixed20_v1/actual)。
+
+新的 raw-word48 HIA 源及 ABI 已通过独立静态审查。数学 R2 把严格正 slack 化为 D·Pi≥D·Qi+99·Vi+1，D=2^53−99；零分子必须拒绝。在声明的幅度和 dyadic 网格 K≤432 域内可用 u512 精确实现。原生源负责 raw F32/F64 解码、有限值、符号和边界检查。新 Core 尚未生成，尚未编译/执行 VM/native，也未对真实 708 行完成原生资格。此前 joined587 install/restore 与完整范数执行仍有效，但不能充当新算子的执行证据。[新源](guard_dyadic_u512_v2)、[独审](guard_dyadic_u512_v2/independent_source_review)。
+
+## 当前尚未闭合的任务级环节
+
+1. 原消费链实际收益、同一 48D 表示/数据/预算的 BP 对照、新未见 cohort；旧 64 流已暴露。
+2. 首轮 HCSN 独立保存件 KKT 核验、EWMA 两项补做、其后的量化与消费检查。
+3. 完整路径费用、First-Passage/Reset、真正 Call/Put 动作、风险法则与 Continuation Q/NDU 消费。
+4. 新 raw-word48 原生资格、完整 planner、参数编辑/消费验证/失败回滚的整条链。
+5. Pocket v9/v11 保持原观察时间：窗口等待、零新报价及服务重启；尚无新合格数据，不能用旧暴露集替代。
+6. ALTER 公开算子已实际执行；完整 GPT/REA 隐藏会话和 checkpoint 仍不可得。
+
+以下保留 R28 原文供追溯；当前状态以以上 R29 及 CURRENT_EVIDENCE_STATUS.json 为准。
+
+---
+
 # 本轮连续研究结果与当前阻塞项（2027-01-01）
 
 ## R28：83 项正常 Colab 完成，真实二维边界与 F32 回退组件取得实际结果

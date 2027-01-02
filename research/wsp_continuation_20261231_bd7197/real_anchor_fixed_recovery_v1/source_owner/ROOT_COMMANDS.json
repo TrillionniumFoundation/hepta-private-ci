@@ -1,0 +1,35 @@
+{
+  "schema": "hepta.real-anchor-fixed-recovery.root-only-commands.v1",
+  "scientific_execution_admitted": false,
+  "metadata": {
+    "argv": [
+      "ROOT_SELECTED_PYTHON",
+      "-I",
+      "-B",
+      "/dev/shm/bd719729_wsp/real_anchor_fixed_recovery_v1/source/prepare_environment.py",
+      "SOURCE_FREEZE_SHA256"
+    ],
+    "must_preserve_terminal": true,
+    "external_wall_seconds": 12,
+    "source_imports": 0,
+    "input_numeric_decode": 0
+  },
+  "science": {
+    "argv": [
+      "ROOT_SELECTED_PYTHON",
+      "-I",
+      "-B",
+      "/dev/shm/bd719729_wsp/real_anchor_fixed_recovery_v1/source/run_once.py",
+      "ROOT_ADMISSION_SHA256"
+    ],
+    "external_wall_seconds": 40,
+    "outer_separately_reviewed_by_Root": true,
+    "oneCPU": true,
+    "Root_solo": true
+  },
+  "after": {
+    "archive_entire_actual_once": true,
+    "original_external_response_and_stdio_required": true,
+    "complete_private_Library_custody_before_consumer": true
+  }
+}

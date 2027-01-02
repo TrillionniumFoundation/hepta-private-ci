@@ -1,0 +1,102 @@
+{
+  "schema": "hepta.guard48-dyadic-u512.next-stage-plan.v1",
+  "status": "SOURCE_ONLY_EXECUTION_FALSE",
+  "scientific_execution_admitted": false,
+  "actual_domain_qualified": false,
+  "stages": [
+    {
+      "name": "source_generation",
+      "permission": false,
+      "author_calls_planned": 1,
+      "private_array_decodes": 0,
+      "SDK": 0,
+      "Core_verifier": 0,
+      "VM": 0,
+      "native": 0,
+      "requirements": [
+        "Independent review of author/ABI/proof",
+        "New owner/runtime/source freeze",
+        "Exact original Core SHA before author call",
+        "Canonical first nine helper objects equal pinned original",
+        "Generated Core stats/hash and absent exports key",
+        "Create-only namespace; retain partial failures"
+      ]
+    },
+    {
+      "name": "boundary_qualification",
+      "permission": false,
+      "planned_cases": null,
+      "requirements": [
+        "Freeze exact oracle and raw expectations before execution",
+        "Signed zero, subnormal/grid failures, centering, amplitude, N=0/N>=1, budget boundary, alias refusal",
+        "Official parser/verifier/compiler/encoding identities",
+        "Fresh runtime/budget/leases; no reuse of released or UNKNOWN identity",
+        "No automatic retry or expanded domain"
+      ]
+    },
+    {
+      "name": "actual_domain_binding",
+      "permission": false,
+      "logical_rows": 708,
+      "logical_parent_budgets": 2,
+      "requirements": [
+        "354 original row identities/sign/mu for each representation",
+        "Original h/field/parent/RMS encoded bytes",
+        "No regenerated features/labels/model/score/training",
+        "Original parent and old24 words preserved",
+        "Unsupported does not mean mathematically infeasible",
+        "Original observed F64 roundoff certificate retained separately"
+      ]
+    },
+    {
+      "name": "whole_actual_comparison_if_approved",
+      "permission": false,
+      "subjects": 2,
+      "cases_per_subject": 355,
+      "contract_case_maximum": 512,
+      "workload_schema": "hepta.hia.agent.workload.v2",
+      "warmup_iterations": 0,
+      "repetitions": 1,
+      "same_artifact_roles": 2,
+      "expected_if_complete": {
+        "compile": 4,
+        "VM_batches": 4,
+        "VM_case_calls": 1420,
+        "native_batches": 4,
+        "native_case_calls": 1420
+      },
+      "requirements": [
+        "Two355-case subjects, not one710-case workload",
+        "No subset inference of actual domain",
+        "Actual complete output/input/source identity",
+        "Any lease-only decision scope separate from evaluate counts"
+      ]
+    }
+  ],
+  "workload_exports": [
+    {
+      "function": "guard48_row_dyadic_u512_v1",
+      "max_buffer_bytes": 1024
+    },
+    {
+      "function": "guard48_parent_budget_u512_v1",
+      "max_buffer_bytes": 1184
+    }
+  ],
+  "authority": {
+    "caller_boolean": false,
+    "host_integer_coefficients_as_raw_weights": false,
+    "Python_as_native": false,
+    "fixtures_as_full_refinement": false,
+    "production": false,
+    "UNKNOWN_replayed": false,
+    "installed_selfhost_override": false,
+    "profile_limits_increased": false
+  },
+  "resources": {
+    "actual_wall_limit": null,
+    "actual_CPU_limit": null,
+    "actual_memory_limit": null,
+    "reason": "No new task admitted. Static loop bounds do not establish actual elapsed time. Runtime/complete generated Core precede a concrete request."
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "schema": "hepta.alter-public-ridge-gd256.protocol.v1",
+  "execution_id": "wsp-bd719729-alter-public-ridge-gd256-v1",
+  "source_state": "FROZEN_BEFORE_EXECUTION",
+  "author_repository": "lzrbit/ALTER",
+  "observed_author_tree": "770e482888011db216801645a3971f4627831254",
+  "license": "MIT; original LICENSE included",
+  "author_example": "examples/minimal_ridge.py, unchanged, exactly once",
+  "author_source_files": 8,
+  "data": {
+    "kind": "author random synthetic matrices",
+    "seed": 0,
+    "dimensions": {"input": 24, "output": 16, "rank": 4, "new_rows": 40, "guard_rows": 200},
+    "random_source_unchanged": true,
+    "random_call_counts_instrumented": false,
+    "private_checkpoint": false,
+    "fresh_market_holdout": false
+  },
+  "author_checks": [
+    "P1: closed form equals dense quadratic minimizer, leaves B unchanged and preserves rank",
+    "P2: guard energy nonincreasing and regularized fidelity cost nondecreasing along 41-point s path",
+    "GE: generalized eigendecomposition agrees with direct solves",
+    "O4 and RegMean family identities; AlphaEdit output recorded by original example"
+  ],
+  "gradient_controls": {
+    "same_objective": "T_new(W) + T_guard(W) + mu * ||W||_F^2; s=1 and original author mu",
+    "controls": ["A-only gradient with fixed original B", "dense delta-W gradient"],
+    "initialization": "original A, respectively original B*A",
+    "steps_each": 256,
+    "step_sizes": "1/(2 lambda_max(B^T B) lambda_max(M)), respectively 1/(2 lambda_max(M))",
+    "history_every_steps": 16,
+    "exact_objective_float64_gradients": true,
+    "autograd_or_full_model_training": false,
+    "equal_flop_or_equal_wall_comparison": false,
+    "metric": "same fixed quadratic loss, not downstream VLA or trading reward"
+  },
+  "limits": {
+    "normal_provider": "HeptaRuntime colab",
+    "provider_timeout_seconds": 90,
+    "profile": "public-ml-600s-work1g-art32m-v1",
+    "source_envelope_bytes": 262144,
+    "child_processes": 1,
+    "worker_native_threads": 1,
+    "worker_cpu_soft_hard_seconds": [30,31],
+    "worker_AS_bytes": 1073741824,
+    "worker_alarm_seconds": 40,
+    "parent_child_wait_seconds": 44,
+    "kill_reap_allowance_seconds": 5,
+    "wrapper_alarm_seconds": 85,
+    "total_artifacts_bytes": 33554432,
+    "automatic_retry": false
+  },
+  "custody": {
+    "original_source_and_license": true,
+    "raw_author_stdout_stderr": true,
+    "runtime_versions_and_listed_library_hashes": true,
+    "all_actual_arrays_and_gradient_histories": true,
+    "all_failure_prefix_files": true,
+    "child_exit_and_provider_terminal_separate": true,
+    "normal_release_receipts_required": true,
+    "hard_wrapper_kill_may_prevent_archive_completion": true
+  },
+  "production_adoptions": 0,
+  "full_REA_or_ALTER_agent_session_reproduction": false
+}

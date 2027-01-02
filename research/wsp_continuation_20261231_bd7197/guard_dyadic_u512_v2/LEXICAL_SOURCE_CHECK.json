@@ -1,0 +1,41 @@
+{
+  "schema": "hepta.guard48-dyadic-u512.lexical-source-check.v1",
+  "passed": true,
+  "author": {
+    "bytes": 19660,
+    "sha256": "89c8365897aa6ab575d2a4e119924d217ea42de0c4801959cc4068e00b7512c3"
+  },
+  "old_author": {
+    "bytes": 16122,
+    "sha256": "a2a7ab5ef6969a7af067635f7629aa6a4397633d5dc4bbbeb7ae91d128176f6e"
+  },
+  "builder_original_text_identical": true,
+  "new_function_names": [
+    "normalise_dyadic",
+    "decode_f64_bounded",
+    "decode_f32_bounded",
+    "load_f32_word",
+    "shl512_bounded",
+    "centered_pair",
+    "accumulate_signed_product",
+    "guard48_row_dyadic_u512_v1",
+    "accumulate_parent_cost",
+    "guard48_parent_budget_u512_v1"
+  ],
+  "total_proposed_functions": 19,
+  "source_core_generated": false,
+  "Core_parser_called": false,
+  "check_kind": "String/regex and raw-byte metadata only; author not invoked",
+  "actual_case_count_limit_source": {
+    "path": "hepta/hia_agent_contract.py",
+    "schema": "hepta.hia.agent.workload.v2",
+    "maxItems": 512
+  },
+  "borrowed_buffer_limits": {
+    "path": "hepta/hia_native_byte_abi.py",
+    "MAX_EXTENT": 1048576,
+    "MAX_RANGES": 8,
+    "alias_checked_before_Core": true
+  },
+  "new_runtime_eligibility": false
+}

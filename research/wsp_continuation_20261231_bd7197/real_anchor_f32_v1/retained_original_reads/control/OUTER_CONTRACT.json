@@ -1,0 +1,39 @@
+{
+  "schema": "hepta.real-anchor-f32.root-outer-contract.v1",
+  "execution_id": "wsp-bd719729-real-two-field-anchor-f32-once-v1",
+  "source_root": "/dev/shm/bd719729_wsp/real_anchor_f32_v1",
+  "dispatcher": "Root",
+  "metadata": {
+    "outer": [
+      "/usr/bin/timeout",
+      "--signal=KILL",
+      "10s"
+    ],
+    "target": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+      "-I",
+      "-B",
+      "/dev/shm/bd719729_wsp/real_anchor_f32_v1/source/prepare_environment.py",
+      "a3126affbff24cbafad4bffd7d07f9a0897196cac658dbec42cfb3f2b2fed5ef"
+    ]
+  },
+  "science": {
+    "outer": [
+      "/usr/bin/timeout",
+      "--signal=KILL",
+      "40s"
+    ],
+    "target": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+      "-I",
+      "-B",
+      "/dev/shm/bd719729_wsp/real_anchor_f32_v1/source/run_once.py",
+      "ROOT_ADMISSION_SHA256_SET_AFTER_ACTUAL_METADATA"
+    ]
+  },
+  "outer_scope": "GNU timeout signal KILL from child process creation through exit; actual tool terminal retained separately",
+  "stdio_each_max_bytes": 16384,
+  "preserve_all_raw_prefix": true,
+  "automatic_retry": false,
+  "production_adoption": false
+}

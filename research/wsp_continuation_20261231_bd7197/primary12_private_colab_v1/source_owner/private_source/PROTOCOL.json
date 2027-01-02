@@ -1,0 +1,247 @@
+{
+  "schema": "hepta.primary12-private.protocol.v1",
+  "execution_id": "wsp-bd719729-primary12-private-colab-v1",
+  "status": "FROZEN_SOURCE_PREPARATION_ONLY_PENDING_PEER_REVIEW_ROOT_ADMISSION_AND_NORMAL_PLAN",
+  "scope": "ORIGINAL_TRAIN_FOUR_BOUNDED_PROTECTED_PROPOSALS",
+  "provenance": {
+    "original_zip": {
+      "bytes": 748086,
+      "sha256": "6c747e1ead028d99149c8f07c973f98a334c51864f9c63efcbbf62f9bc74935e"
+    },
+    "original_12D_source_tree": "f6d68212cfdf055af4186e47aeda35afc07f8576",
+    "original_12D_review_tree": "2a748a3a260e7c23e8f3b9ec466d5a5f9e9bc196",
+    "original_12D_review_sha256": "06f4ac0f1ba5563733ff0780faff3718b2fb08a58417e0e13ca741e8c939456a",
+    "original_12D_source_freeze_sha256": "a2596da4b42515ec6660b027f41029d3823ee6c613fcf76c025593acbfecd26e"
+  },
+  "data_scope": {
+    "original_TRAIN_rows": 384,
+    "protected_rows_per_representation": 354,
+    "representations": [
+      "hcsn",
+      "ewma"
+    ],
+    "mixed_TRAIN_JSON_full_parse": true,
+    "labels_and_latents_lexically_decoded_but_not_used_for_objective": true,
+    "original_constraints_and_stored_features_only": true,
+    "original_exposed64_used": false,
+    "new_holdout_rows": 0,
+    "new_samples": 0,
+    "new_labels": 0,
+    "old42_fixtures_reexecuted": 0,
+    "old18_anchor_cases_reexecuted": 0,
+    "old_two_dimensional_elimination_calls": 0
+  },
+  "physical_scope": {
+    "current_start": "Original current 12 effective nonnegative coefficients a0 from exact current F32 field",
+    "budget_anchor": "Original zero-q parent; never rebased to current",
+    "old24_physical_words_per_representation": 48,
+    "old24_words_fixed": true,
+    "new_physical_F32_words_written": 0,
+    "rounding_calls": 0,
+    "continuous_domain_rows": 379,
+    "domain_partition": {
+      "nonnegative": 12,
+      "original_parent_weighted_L1_budget": 1,
+      "original_protected": 354,
+      "finite_F32_halfword_hull": 12
+    },
+    "original_budget": 4,
+    "actual_F64_readout_or_NDU_verified": false
+  },
+  "fixed_plan": [
+    {
+      "ordinal": 1,
+      "representation": "hcsn",
+      "objective": "MIN_ORIGINAL_POSTERIOR_L1"
+    },
+    {
+      "ordinal": 2,
+      "representation": "hcsn",
+      "objective": "MIN_PARENT_POSTERIOR_WEIGHTED_L2"
+    },
+    {
+      "ordinal": 3,
+      "representation": "ewma",
+      "objective": "MIN_ORIGINAL_POSTERIOR_L1"
+    },
+    {
+      "ordinal": 4,
+      "representation": "ewma",
+      "objective": "MIN_PARENT_POSTERIOR_WEIGHTED_L2"
+    }
+  ],
+  "proposer": {
+    "implementation": "Byte-identical exact_active_set.py/propose_events",
+    "maximum_calls": 4,
+    "maximum_iterations_each": 64,
+    "maximum_square_system_dimension": 24,
+    "maximum_working_rows": 12,
+    "maximum_square_system_attempts_complete_scope": 256,
+    "input_rational_bit_cap": 32768,
+    "intermediate_rational_bit_cap": 1048576,
+    "journal_before_resume": true,
+    "automatic_retry": false,
+    "limit_or_degeneracy_is_not_infeasibility": true,
+    "guaranteed_optimum_within_budget": false,
+    "independent_KKT_required_for_each_optimality_claim": true,
+    "all_original_constraints_and_budget_retained": true
+  },
+  "independent_checks": {
+    "fixture_cases": 20,
+    "fixture_KKT_cases": 16,
+    "fixture_constant_axis_cases": 4,
+    "fixture_expected_returns": 8,
+    "fixture_expected_ValueError_rejections": 12,
+    "fixture_solver_calls": 0,
+    "fixture_phase_separate_from_private_input_numeric_decode": true,
+    "physical_construction_checks": 2,
+    "construction_rows_each": 379,
+    "actual_constant_axis_checks": 2,
+    "actual_axis_support_names": [
+      "protected_24020009",
+      "protected_24020015"
+    ],
+    "actual_KKT_checks_maximum": 4
+  },
+  "objective_units": {
+    "LP": "Original posterior parent weighted L1; add fixed old24 weighted L1 for whole field",
+    "QP_objective_value": "HALF_PHYSICAL_POSTERIOR_WEIGHTED_L2_SQUARED",
+    "physical_posterior_weighted_L2_squared": "2 * independently_checked.objective_value",
+    "whole_field_L2_squared": "fixed_old24_weighted_L2_squared + 2*objective_value",
+    "whole_field_L2_constant_computed": false,
+    "no_quality_objective_claim": true
+  },
+  "completed_scope_counts": {
+    "frozen_module_compile_and_exec_each": 9,
+    "archive_adapters": 1,
+    "representation_adapters": 2,
+    "domain_builders": 2,
+    "independent_construction_checks": 2,
+    "actual_axis_checks": 2,
+    "proposal_generators": 4,
+    "proposal_terminals": 4,
+    "actual_KKT_returns_range": [
+      0,
+      4
+    ],
+    "original_archive_members_crc": 30,
+    "original_input_member_hashes": 9,
+    "NPZ_containers": 5,
+    "npy_headers": 11,
+    "mixed_TRAIN_JSON_rows": 384,
+    "stored_q_F64_values": 9216,
+    "protected_old24_F64_values": 16992,
+    "RMS_F64_values": 96,
+    "required_margin_F64_values": 708,
+    "protected_rows_adapted": 708,
+    "builder_F32_decodes_from_successful_returns": 384,
+    "independent_F32_decodes_from_successful_returns": 384,
+    "model": 0,
+    "filter": 0,
+    "score": 0,
+    "explicit_task_RNG": 0,
+    "new_samples": 0,
+    "physical_candidate_fields": 0
+  },
+  "counting_limits": {
+    "plans_are_not_actual_counts": true,
+    "unreturned_function_internal_work": "UNKNOWN within declared bounds, never zero",
+    "successful_boundary_return_counts_are_lower_bounds_on_failure": true,
+    "helper_total_scalar_operations_not_exhaustively_counted": true,
+    "proposal_events_preserve_internal_counts": true,
+    "startup_RNG_not_exhaustively_instrumented": true,
+    "ordinary_function_compile_is_counted_separately_from_execution": true
+  },
+  "resources": {
+    "normal_route": "Existing Colab --colab-private-inputs-v1",
+    "normal_timeout_seconds": 60,
+    "normal_profile_name": "private-cpu-process-60-v1",
+    "source_bytes_cap": 262144,
+    "normal_private_inputs_maximum": 16,
+    "actual_private_inputs": 15,
+    "private_input_individual_bytes_cap": 4194304,
+    "private_input_total_bytes_cap": 8388608,
+    "normal_single_CPU": true,
+    "normal_nice_minimum": 15,
+    "normal_CPU_soft_hard": [
+      45,
+      46
+    ],
+    "normal_AS_bytes": 1073741824,
+    "owner_CPU_soft_hard": [
+      38,
+      40
+    ],
+    "owner_AS_bytes": 268435456,
+    "owner_work_stop_seconds": 40,
+    "owner_CPython_alarm_trigger_seconds": 45,
+    "owner_OS_hard_wall_claim": false,
+    "provider_independent_wall_contract_required": true,
+    "per_file_bytes": 4194304,
+    "raw_prefix_bytes_cap": 2621440,
+    "raw_prefix_final_reserve": 65536,
+    "combined_task_artifacts_bytes_cap": 4194304,
+    "archive_expanded_bytes_cap": 8388608,
+    "archive_member_count_cap": 32,
+    "metadata_CPU_soft_hard": [
+      10,
+      12
+    ],
+    "metadata_AS_bytes": 268435456,
+    "metadata_alarm_seconds": 25,
+    "metadata_H_outer_seconds": 30
+  },
+  "runtime": {
+    "python_path": "/usr/bin/python3.13",
+    "python_bytes": 6536120,
+    "python_sha256": "dc9c6efba6e3583b8a2570140928b5278d8d39858dfcfe3792ca39daba7e045f",
+    "python_version": [
+      3,
+      13,
+      18
+    ],
+    "little_endian": true,
+    "optimize": 0,
+    "numpy_or_other_model_packages": false,
+    "normal_before_attestation_required": true,
+    "normal_after_attestation_collected_separately": true,
+    "entire_runtime_image_identity_claimed": false
+  },
+  "private_route": {
+    "entry_source_outside_private_manifest": true,
+    "original_ZIP_not_embedded_in_source": true,
+    "actual_private_manifest_schema": "hepta-private-input-manifest-v1",
+    "license_name": "UserAuthorizedPrivateResearch",
+    "is_private": true,
+    "Root_preplan_account_selection_required": true,
+    "automatic_account_rotation": false,
+    "after_plan_rebinding": false,
+    "profile_changes": false,
+    "normal_collect_before_owned_release": true,
+    "missing_archive_does_not_erase_raw_prefix": true,
+    "no_outcome_resource_released_field_assumption": true
+  },
+  "outputs": {
+    "raw_prefix": "PRIMARY12_RECORDS.private.jsonl",
+    "archive": "PRIMARY12_COMPLETE.private.zip",
+    "summary": "PRIMARY12_SUMMARY.json",
+    "unique_analysis_object": "The RESULT event payload.analysis in the hash-chained/fsynced raw journal, also preserved verbatim at actual/PRIMARY12_RECORDS.private.jsonl in the ZIP",
+    "all_original_private_inputs_and_entry_in_archive": true,
+    "public_only_sanitized_aggregates_and_hashes": true,
+    "full_private_rows_points_and_capability_refs_not_public": true
+  },
+  "failure": {
+    "namespace_create_only": true,
+    "one_actual_execution": true,
+    "all_four_plan_entries_present_even_not_attempted": true,
+    "hard_exit_keeps_fsynced_prefix": true,
+    "ordinary_failure_journal_best_effort_within_deadline": true,
+    "missing_or_partial_final_zip_is_failed_custody_not_success": true,
+    "normal_provider_terminal_is_authoritative": true,
+    "external_failure_overrides_earlier_internal_success_record": true,
+    "incomplete_proposal_is_not_infeasible": true,
+    "never_retry_or_raise_budget": true
+  },
+  "scientific_execution_admitted": false,
+  "production_adoption": false
+}
