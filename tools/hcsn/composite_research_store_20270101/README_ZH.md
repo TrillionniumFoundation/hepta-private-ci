@@ -1,6 +1,6 @@
 # 安全组合研究工件的采用、冷消费与回滚
 
-这里实现独立的 Linux 单机研究 store。它用真实父模型、真实两 cell 安全组合及原有 12 条无标签历史完成了机械验证。成功事务目前使用明确的测试夹具，没有把测试采用登记成科学采用。生产模型、原单模型 `NoUpdate` 和冻结的新质量实验均未改动。
+这里实现独立的 Linux 单机研究 store。它先完成隔离测试夹具的机械验证，随后使用真正通过预冻结新面板的科学 FINAL，在新的 qualified_research store 中完成采用、三个独立进程冷消费、回滚及迟到精确重试。两条验证分别记账。生产模型和原单模型 `NoUpdate` 均未改动。
 
 模块复用 `PhaseContextOwner`、固定 C4 消费者、gate V2 和安全输出规则。它没有实现 NDU 的三动作原生接口，也没有接入 Rust HeptaCell daemon 或分布式事务。NDU 已有真实 ordinary Cell 研究 store；这里借鉴其中父版本核对、外部评价绑定、cooperative flock、fsync 和冷重开合同，采用不同的工件与状态 schema。
 
@@ -54,6 +54,16 @@ owner token 的 legacy `model_id` 在此桥接中明确承载 bundle 身份；�
 
 机械验证完成后，共享 executor 离线导致首次 README 写入失败。恢复后确认 README 当时没有创建；胶囊、STORE_PROTOCOL、MECHANICAL_RESULTS 原 SHA 均匹配，未重跑任何科学数据。记录保存在 `failures/OFFLINE_README_WRITE.json`。
 
+## 已完成的真实科学资格采用
+
+固定实现 `989b92190e24bc7c2e5e39f52b6a432310139325` 已实际消费完整的 `OfflineCompositeAccepted` FINAL。科学面板是预冻结的新12,000条C4 episode，主方法14门通过；FINAL SHA256为 `e01af9b05f36c21908cf47d62d6fc71b131988e539fa347b10f01469ae0ddc2b`。它与原机械fixture使用不同store，原NoUpdate仍保留。
+
+真实集成程序执行8个CLI阶段、55项检查，全部返回0，实际7.487872613秒。三个冷消费进程分别在父状态、科学采用后的safe状态、回滚父状态重开工件并重放同一组12条无标签历史。模型调用为48 initial、1136 observe、48 forecast，安全层12次；没有新增独立样本、解析标签或重新评分。父模型回滚前后输出逐值一致。
+
+最终store处于revision2、父bundle活动。回滚后迟到的同操作精确重试只返回历史采用回执，未再次激活候选。原test_only store、旧NoUpdate和19件科学运行原件的字节均未改变。独立只读审查另有16项核对通过。
+
+该结果闭合本地单机研究store的真实资格、冷消费和回滚路径；多机一致性、生产部署、原生HIA消费和断电持久性不由本次验证覆盖。新的证据概览见 `VALIDATION_STATUS.json`。完整原件在私有研究归档的 `composite_research_store/qualified_integration_v1/`，真实结果SHA256为 `7c946c9dcc8a68a3a55dfdc041497b700b5c0d8ba74088d97a84de33ed77d592`。
+
 ## 固定身份与运行
 
 - STORE_PROTOCOL：`a1e5bf782f9bd58a0b4e29e25ae0ce04a1957ac13cbad62b115faed1ecde8cc1`。
@@ -61,7 +71,7 @@ owner token 的 legacy `model_id` 在此桥接中明确承载 bundle 身份；�
 - safe bundle：`04ef0ffb9cecb1471841195e897ab80e3604734ffda646b12b60844fe3d6a40c`。
 - MECHANICAL_RESULTS：`ee2f3f07048bd2d478bd5db6fff733534d8db8cca1147d7c3489a049f68f6ebe`。
 
-`python mechanical_verify.py` 要求输出目录尚不存在；不能覆盖本轮原件重跑。实际研究入口为 `store_cli.py create/snapshot/apply/replay`，操作由 `ResearchStore.request` 构造。真实云端接受证据回收后须在新的 qualified_research store 中接入，不能复用测试 store 或先造假科学接受文件。原全局单模型 NoUpdate 保留。
+`python mechanical_verify.py` 要求输出目录尚不存在；不能覆盖本轮原件重跑。实际研究入口为 `store_cli.py create/snapshot/apply/replay`，操作由 `ResearchStore.request` 构造。本轮科学证据实际来自本地 executor 的新独立质量面板，已接入新的 qualified_research store；没有复用测试 store，也没有伪造科学接受文件。原全局单模型 NoUpdate 保留。
 
 新增实现分为 bundle_io、qualification、research_store、cold_consumer 和 store_cli；冻结与机械验证程序独立。每个新源码少于 250 行，可分批审阅。这里是 Python 研究适配器，未执行 Rust 编译或原生 daemon 集成验证。
 
