@@ -1,0 +1,37 @@
+{
+  "actual_qualification_run_id": null,
+  "actual_rust_or_gate_execution": false,
+  "checks": [
+    "source_guard.py: byte-identical to original",
+    "qualify_ci.py: byte-identical to original",
+    "prepare_ci.py: only one resource-identity string differs",
+    "launch_ci.py: only one resource-identity string differs",
+    "protocol unchanged: allowed_overlay_paths",
+    "protocol unchanged: commands",
+    "protocol unchanged: fixed_codex_tree",
+    "protocol unchanged: fixed_production_root_tree",
+    "protocol unchanged: fixed_source_commit",
+    "protocol unchanged: full_original_parents",
+    "protocol unchanged: immutable_context_paths",
+    "protocol unchanged: initial_overlay_count",
+    "protocol unchanged: new_paths",
+    "protocol unchanged: required_selected_count",
+    "protocol unchanged: required_tests",
+    "protocol unchanged: resources",
+    "protocol unchanged: scope",
+    "protocol unchanged: source_mutations",
+    "protocol unchanged: acceptance",
+    "all 13 workflow steps are structurally unchanged after reversing only identity strings"
+  ],
+  "github_or_cloud_mutations": 0,
+  "not_claimed": [
+    "GitHub server validation or event dispatch",
+    "full runtime source checkout admission",
+    "Rust compilation or tests",
+    "acceptance or production promotion"
+  ],
+  "python_ast_parse": "passed without imports",
+  "schema": "hepta.gaussian.migration48.reexport.preparation-checks.r1",
+  "status": "passed_static_only",
+  "yaml_parse": "passed"
+}

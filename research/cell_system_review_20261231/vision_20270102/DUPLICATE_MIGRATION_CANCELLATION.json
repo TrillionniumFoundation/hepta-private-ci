@@ -1,0 +1,55 @@
+{
+  "schema": "hepta.cell.research.duplicate-qualification-cancellation.v1",
+  "cancelled_run": 53315664685,
+  "cancelled_job": 165112540925,
+  "control_commit": "e5be67b15161cfa6edf8d7c1959c5696e5a1e011",
+  "original_state": {
+    "run_status": "queued",
+    "job_status": "queued",
+    "steps": null
+  },
+  "final_state": {
+    "run_status": "completed",
+    "run_conclusion": "cancelled",
+    "job_status": "completed",
+    "job_conclusion": "cancelled",
+    "steps": null
+  },
+  "cancel_command": [
+    "gh",
+    "run",
+    "cancel",
+    "53315664685",
+    "--repo",
+    "https://github.com/TrillionniumFoundation/hepta-private-ci"
+  ],
+  "successful_cancel_control_job": "1a2d6fdd2d1-2493-25eb",
+  "configured_host": "mac",
+  "successful_command_output": "✓ Request to cancel workflow 53315664685 submitted.\n",
+  "preparation_attempts": [
+    {
+      "environment": "local",
+      "result": "GitHub CLI not authenticated",
+      "exit_code": 4,
+      "cancel_sent": false
+    },
+    {
+      "environment": "rog",
+      "result": "GitHub CLI unavailable",
+      "control_job": "1a2d6fcc0bd-2493-25d9",
+      "cancel_sent": false
+    }
+  ],
+  "accepted_source_for_independent_review": {
+    "run": 53312152658,
+    "job": 165101523880,
+    "control_commit": "6b310df5e36154146468d0ee2351ad34fa7842e6",
+    "artifact": 18472237350
+  },
+  "same_required_commands_tests_resources": true,
+  "same_initial_source_capsule": false,
+  "initial_difference_scope": "Four existing partial rustfix edits; repaired re-export has identical final identity.",
+  "cancelled_execution_is_scientific_failure": false,
+  "queued_job_has_no_recorded_steps": true,
+  "original_controls_and_failure_evidence_preserved": true
+}

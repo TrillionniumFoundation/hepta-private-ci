@@ -1,0 +1,136 @@
+{
+  "schema": "hepta.native78.independent-static-review.v1",
+  "status": "static_candidate_consistent_not_compiled_or_qualified",
+  "candidate_manifest": {
+    "bytes": 2656,
+    "sha256": "eb628839d56591b13e67efa36b14dd55628f92ead5720700b510efb4a5254ce7",
+    "git_blob": "62dc2f8f3888022ccfeda0814c0e4205c092582a"
+  },
+  "checked_delivery_manifest": {
+    "bytes": 2077,
+    "sha256": "19c749644199fad025fed87336c42ea713aa55ba7118c2dbf95b6afbdab5d2a8",
+    "git_blob": "d8641526c272179441467f9d248ebae8e46d8254"
+  },
+  "checked_delivery_payloads": 12,
+  "patches": [
+    {
+      "name": "COMPILER_CANDIDATE.patch",
+      "bytes": 10003,
+      "sha256": "0cd5e8b7530fcd1b4d53ebe3a2e0dd964527eb2e975af4fc8ff8e0ba92daafe2",
+      "git_blob": "16165332adda957b1988d40fe7ae6b51869390e6"
+    },
+    {
+      "name": "CONTROL_CANDIDATE.patch",
+      "bytes": 3807,
+      "sha256": "5ee1bd8a358083af64e403b56647ab42eb455ddbbc0e97a5287a39f5bdedabe1",
+      "git_blob": "0925b69419277f77083ecfd82e886dfdfeff0159"
+    }
+  ],
+  "exact_patch_hunks": 13,
+  "all_original_and_postimage_identities_match": true,
+  "source_postimages": [
+    {
+      "group": "compiler",
+      "path": "hepta/hia_native_byte_abi.py",
+      "base_commit": "dc7c2d68440cc030426054e19665b6f20a85290a",
+      "original": {
+        "bytes": 6602,
+        "sha256": "65393efd9d0fee950b45e06976f07c917e77843ad6ba151e39f20c763e54be39",
+        "git_blob": "1c5e935b9544f824b1f589c36d34c8bf8a3aadce"
+      },
+      "candidate": {
+        "bytes": 8168,
+        "sha256": "8bcd6e7c9189f3fe21e5672ecb4cef8ef0f9071019e9fa31f4a7170705e47de9",
+        "git_blob": "b4563c5c103992b0aa6c48b505e1f180b070f823"
+      }
+    },
+    {
+      "group": "compiler",
+      "path": "hepta/hia_program_native.py",
+      "base_commit": "dc7c2d68440cc030426054e19665b6f20a85290a",
+      "original": {
+        "bytes": 53423,
+        "sha256": "5bac6e889e87b82a1b5169908357e4fe582b3bdd76e8cae0f6bde70db3211066",
+        "git_blob": "21d8e71df98315ed5a9e33170db78ba23dbb6eed"
+      },
+      "candidate": {
+        "bytes": 54582,
+        "sha256": "047fda2ebd6854b7717a495b4dff8681adcaa80872f43e2a361bcd840f7d7f31",
+        "git_blob": "84ecf436f40db3b9d2240a436f478354a6879a2f"
+      }
+    },
+    {
+      "group": "control",
+      "path": "research/cell_system_review_20261231/gaussian_prior_native78_github_r0/source/compile_stage.py",
+      "base_commit": "1123f069fb3cdad4713ba4300fa17ca32bd7518b",
+      "original": {
+        "bytes": 5895,
+        "sha256": "d979f817f1ca3a0bc2d8f53949917eb2ea8efe994b7340063c39678c5a1c6daa",
+        "git_blob": "9f12ad698a0f3fdab429e8e2fffaa51e458c2401"
+      },
+      "candidate": {
+        "bytes": 7858,
+        "sha256": "6f51a5eb8292ccf7dc62714c51d3bb187efb691e393edd95255a7c3bfed882c4",
+        "git_blob": "e85d75dd6b19acd4e6cb592609a0d554d9850f8a"
+      }
+    }
+  ],
+  "unchanged_ast_definitions": [
+    "_run_logged",
+    "_Emitter",
+    "HIAProgramMachine",
+    "_implementation_hash"
+  ],
+  "legacy_pair_and_signature_validation_tail_unchanged": true,
+  "parent_death_guard_kwonly_default_false": true,
+  "build_forwards_unmodified_guard_to_compile": true,
+  "control_explicitly_requests_guard_true": true,
+  "original_control_process_guard_assertion_unchanged": true,
+  "compile_input_derivation": {
+    "original": {
+      "bytes": 62809,
+      "sha256": "6f6b4d84bd01bfda69a81ae510f16760b555b2dd39d61cce921502df711053c4",
+      "git_blob": "44e83c6b1d1ce78e4edf05e9810537a7901f6cf3"
+    },
+    "derived": {
+      "bytes": 62819,
+      "sha256": "5b7920e7bf32bd77e583c2fe2e0ad6a93a26f131723a6844901bc22f6f2c8d9d",
+      "git_blob": "ec9e0df5675a0436c58e52545e52692ca53bfb41"
+    },
+    "insertion": "exports() followed by LF after exact header"
+  },
+  "derived_input_public_export_contract_changed": true,
+  "scientific_source_body_preserved": true,
+  "new_compiler_or_scientific_calls": {
+    "assemble": 0,
+    "build": 0,
+    "emit": 0,
+    "compile": 0,
+    "vm": 0,
+    "native": 0
+  },
+  "author_pure_check_results_not_rerun": true,
+  "r4_fixed_reference": "47fdfaeba6d0ded3531f61427654b7a1766bfb77",
+  "active_route": "R4_existing_compiler_fixed_11_ELF_exports_pending_actual_qualification_evidence",
+  "single_export_profile_role": "static_alternative_not_a_prerequisite_for_R4",
+  "limitations": [
+    "No compiler import, assembly, linking, native loading, qualification or live R4 Actions enumeration was performed by this review.",
+    "Default-path behavioral compatibility is a static conclusion; changed compiler source identities do not preserve old artifact qualifications.",
+    "R4 eleven-symbol qualification cannot certify a future one-symbol ELF contract."
+  ],
+  "directly_read_R4_sources": [
+    {
+      "name": "R4_compile_stage.py",
+      "bytes": 8025,
+      "sha256": "6f5db2de047727327a21352217bc00925278c395fba7b7be76279abd2d560b37",
+      "git_blob": "79bb3ce4450d7c916596fb56ed144a665eeaadb9"
+    },
+    {
+      "name": "R4_ROOT_STATIC_REVIEW.json",
+      "bytes": 1668,
+      "sha256": "e42e726b396ce05505475e00d19e94e0d539c6ffba7e655b1d06ed76d69e3ade",
+      "git_blob": "198d891bfd52683605170669d376b0fef5a12916"
+    }
+  ],
+  "R4_full_54_file_control_reconstruction_independently_repeated": false
+}

@@ -1,0 +1,57 @@
+{
+  "status": "original_failure_bindings_verified",
+  "original_run_id": 53306869636,
+  "original_job_id": 165085002050,
+  "attempt": 1,
+  "control_commit": "1123f069fb3cdad4713ba4300fa17ca32bd7518b",
+  "original_archive_sha256": "0a04c4e99a698e9a0f7eee2724f99a78811fc0a816a439d7d438229d3e6fa817",
+  "artifact_manifest_payloads_verified": 827,
+  "published_capsule_files_including_manifest": 51,
+  "frozen_inputs_verified": 52,
+  "official_compiler_files_verified": 250,
+  "original_control_commands_verified": 7,
+  "actual_compiler_calls": {
+    "VM_function_entries": 0,
+    "assemble_program_entered": 1,
+    "assemble_program_return_event": 1,
+    "build_program_machine_entered": 0,
+    "build_program_machine_return_event": 0,
+    "compile_program_machine_entered": 0,
+    "compile_program_machine_return_event": 0,
+    "emit_program_machine_entered": 0,
+    "emit_program_machine_return_event": 0,
+    "native_loader_entries": 0,
+    "verify_program_entered": 1,
+    "verify_program_return_event": 1
+  },
+  "actual_link_commands": 0,
+  "actual_native_stage_or_calls": 0,
+  "original_first_failure": {
+    "message": "only explicit borrowed export",
+    "stage": "compile",
+    "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/_temp/hepta-gaussian-prior-native-r3-53306869636-1/frozen/source/compile_stage.py\", line 107, in <module>\n    main()\n  File \"/home/runner/work/_temp/hepta-gaussian-prior-native-r3-53306869636-1/frozen/source/compile_stage.py\", line 71, in main\n    C.need(program.scalar_entrypoints == frozenset(), \"only explicit borrowed export\")\n  File \"/home/runner/work/_temp/hepta-gaussian-prior-native-r3-53306869636-1/frozen/source/native_common.py\", line 38, in need\n    raise ValueError(message)\nValueError: only explicit borrowed export\n",
+    "type": "ValueError",
+    "wall_seconds": 2.732912657
+  },
+  "original_failure_cleanup": {
+    "main_pidfd_exited": true,
+    "bound_original_cgroup_empty": true,
+    "held_original_cgroup_mode": "removed_held_original",
+    "stop_returncode": 0,
+    "systemd_scope_closed": true,
+    "stop_terminal_class": "retained_failure",
+    "whole_qualification_succeeded": false
+  },
+  "absent_success_artifacts": [
+    "control/COMPILE_HANDOFF.private.json",
+    "control/IN_JOB_CLOSURE.json",
+    "stages/compile/CLOSED.json",
+    "stages/compile/raw/RESULT.json",
+    "stages/compile/raw/PRIOR_MIGRATION.so",
+    "stages/compile/partial_raw/CANONICAL_CORE.json"
+  ],
+  "original_numeric_result_or_ELF_created": false,
+  "new_scientific_execution": 0,
+  "archive_member_code_executed": 0,
+  "nested_original_reference_numerics_recomputed": 0
+}

@@ -1,0 +1,84 @@
+[
+  {
+    "id": "g0",
+    "title": "Journal 模块与回放入口",
+    "production_paths": [
+      "codex-rs/hepta-neuron/src/cell_journal.rs"
+    ],
+    "test_paths": [
+      "codex-rs/hepta-neuron/src/cell_gaussian_journal_tests.rs"
+    ],
+    "notes": "共享装配入口；接入四个功能组，不作为独立中间版本。"
+  },
+  {
+    "id": "g1",
+    "title": "原观察 lineage 推导及 owner 回放一致性",
+    "production_paths": [
+      "codex-rs/hepta-neuron/src/cell_owner.rs",
+      "codex-rs/hepta-neuron/src/cell_owner_gaussian.rs",
+      "codex-rs/hepta-neuron/src/cell_owner_gaussian_lineage.rs",
+      "codex-rs/hepta-neuron/src/cell_journal_gaussian_source.rs"
+    ],
+    "test_paths": [
+      "codex-rs/hepta-neuron/src/cell_gaussian_lineage_tests.rs",
+      "codex-rs/hepta-neuron/src/cell_gaussian_lineage_journal_tests.rs"
+    ],
+    "notes": "lineage_journal 的第三个测试依赖 g2 的 migration checkpoint；cell_owner 同时持有 g3 的 unissued posture 与 g4 fence 状态。"
+  },
+  {
+    "id": "g2",
+    "title": "迁移 checkpoint 与 source-owned plan/payload",
+    "production_paths": [
+      "codex-rs/hepta-neuron/src/cell_gaussian_checkpoint.rs",
+      "codex-rs/hepta-neuron/src/cell_gaussian_kernel.rs",
+      "codex-rs/hepta-neuron/src/cell_gaussian_migration_checkpoint.rs",
+      "codex-rs/hepta-neuron/src/cell_gaussian_migration_plan.rs",
+      "codex-rs/hepta-neuron/src/cell_gaussian_migration_payload.rs",
+      "codex-rs/hepta-neuron/src/cell_journal_gaussian_migration.rs"
+    ],
+    "test_paths": [
+      "codex-rs/hepta-neuron/src/cell_gaussian_migration_plan_tests.rs"
+    ],
+    "notes": "复用不可变 gaussian_prior_migration.rs、prior source 和原 source fence；plan/payload 保持 unissued，g3/g4 消费其精确内容。"
+  },
+  {
+    "id": "g3",
+    "title": "Unissued genesis、只读恢复及旧 codec 分支隔离",
+    "production_paths": [
+      "codex-rs/hepta-neuron/src/cell_journal_gaussian_genesis.rs",
+      "codex-rs/hepta-neuron/src/cell_owner_gaussian_genesis.rs",
+      "codex-rs/hepta-neuron/src/cell_gaussian_genesis_readback.rs",
+      "codex-rs/hepta-neuron/src/cell_journal_genesis.rs",
+      "codex-rs/hepta-neuron/src/cell_journal_readback.rs",
+      "codex-rs/hepta-neuron/src/cell_journal_pair_clone.rs",
+      "codex-rs/hepta-neuron/src/cell_journal_phase_clone.rs",
+      "codex-rs/hepta-neuron/src/cell_journal_phase_forecast.rs"
+    ],
+    "test_paths": [
+      "codex-rs/hepta-neuron/src/cell_gaussian_genesis_tests.rs"
+    ],
+    "notes": "依赖 g1 lineage、g2 payload，以及 g0 replay dispatch；原 phase/pair/forecast reader 对新增分支返回 None，不把 unissued 变为 writable。"
+  },
+  {
+    "id": "g4",
+    "title": "完整 origin 观察与 lineage fence 故障恢复",
+    "production_paths": [
+      "codex-rs/hepta-neuron/src/cell_gaussian_origin_view.rs",
+      "codex-rs/hepta-neuron/src/cell_journal_gaussian_origin.rs",
+      "codex-rs/hepta-neuron/src/cell_owner_gaussian_origin.rs",
+      "codex-rs/hepta-neuron/src/cell_gaussian_lineage_fence_types.rs",
+      "codex-rs/hepta-neuron/src/cell_journal_gaussian_lineage_fence.rs",
+      "codex-rs/hepta-neuron/src/cell_journal_gaussian_lineage_fence_codec.rs",
+      "codex-rs/hepta-neuron/src/cell_owner_gaussian_lineage_fence.rs",
+      "codex-rs/hepta-neuron/src/cell_fence.rs",
+      "codex-rs/hepta-neuron/src/cell_owner_fence.rs",
+      "codex-rs/hepta-neuron/src/cell_owner_gaussian_fence.rs"
+    ],
+    "test_paths": [
+      "codex-rs/hepta-neuron/src/cell_gaussian_origin_tests.rs",
+      "codex-rs/hepta-neuron/src/cell_gaussian_lineage_fence_tests.rs",
+      "codex-rs/hepta-neuron/src/cell_gaussian_lineage_fence_fault_tests.rs"
+    ],
+    "notes": "依赖 g1 完整私有 lineage、g3 genesis/origin 及 g0 原文件回放；旧 parent/Gaussian fence 的枚举分支仍明确区分。"
+  }
+]

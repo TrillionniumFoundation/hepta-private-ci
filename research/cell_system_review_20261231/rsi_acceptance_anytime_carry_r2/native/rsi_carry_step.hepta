@@ -1,0 +1,46 @@
+hia-asm.v1 hepta.hia.program.v8 rsi_carry_step
+fn rsi_carry_step(state:u64,x_offset:u64,delta_offset:u64,bet_index:u64,inverse_alpha:u64) -> (u64) effects(trap) entry(entry)
+block entry(state:u64,x_offset:u64,delta_offset:u64,bet_index:u64,inverse_alpha:u64)
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  two:u64 = const() {"value":2}
+  three:u64 = const() {"value":3}
+  max_d:u64 = const() {"value":1048576}
+  max_score:u64 = const() {"value":131072}
+  base_shift:u64 = const() {"value":17}
+  cap_scale:u64 = const() {"value":262144}
+  invalid:u64 = const() {"value":4611686018427387904}
+  d_low:bool = compare.ge(inverse_alpha,two)
+  d_high:bool = compare.le(inverse_alpha,max_d)
+  d_ok:bool = bool.and(d_low,d_high)
+  index_ok:bool = compare.le(bet_index,three)
+  safe_d:u64 = select(d_ok,inverse_alpha,two)
+  safe_index:u64 = select(index_ok,bet_index,zero)
+  shift:u64 = int.add.checked(base_shift,safe_index)
+  denominator:u64 = int.shl.checked(one,shift)
+  cap:u64 = int.mul.checked(safe_d,cap_scale)
+  cap_state:u64 = int.shl.checked(cap,shift)
+  state_ok:bool = compare.le(state,cap_state)
+  x_ok:bool = compare.le(x_offset,max_score)
+  delta_ok:bool = compare.le(delta_offset,max_score)
+  header_ok:bool = bool.and(d_ok,index_ok)
+  score_ok:bool = bool.and(x_ok,delta_ok)
+  shape_ok:bool = bool.and(header_ok,score_ok)
+  valid:bool = bool.and(shape_ok,state_ok)
+  safe_state:u64 = select(valid,state,zero)
+  safe_x:u64 = select(valid,x_offset,zero)
+  safe_delta:u64 = select(valid,delta_offset,zero)
+  numerator_head:u64 = int.add.checked(denominator,safe_x)
+  numerator:u64 = int.sub.checked(numerator_head,safe_delta)
+  high:u64 = int.shr.checked(safe_state,shift)
+  rounded:u64 = int.shl.checked(high,shift)
+  remainder:u64 = int.sub.checked(safe_state,rounded)
+  high_product:u64 = int.mul.checked(high,numerator)
+  remainder_product:u64 = int.mul.checked(remainder,numerator)
+  low_quotient:u64 = int.shr.checked(remainder_product,shift)
+  next:u64 = int.add.checked(high_product,low_quotient)
+  within_cap:bool = compare.le(next,cap_state)
+  bounded:u64 = select(within_cap,next,cap_state)
+  result:u64 = select(valid,bounded,invalid)
+  ret(result)
+end

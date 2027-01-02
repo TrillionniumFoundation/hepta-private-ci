@@ -1,0 +1,159 @@
+{
+  "schema": "hepta.native78.candidate-execution-verification.v1",
+  "candidate_status": "review_only_not_qualified",
+  "python_executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+  "python_version": "3.12.16",
+  "original_run": {
+    "run_id": 53306869636,
+    "attempt": 1,
+    "job_id": 165085002050,
+    "artifact_id": 18470455336,
+    "control_commit": "1123f069fb3cdad4713ba4300fa17ca32bd7518b",
+    "source": "ORIGINAL_FAILURE_SUMMARY.json"
+  },
+  "candidate_check_executions": [
+    {
+      "revision": "initial_before_guard_forwarding",
+      "checks": 67,
+      "exit_code": 0,
+      "result": "PURE_CHECK_RESULT_R0.json",
+      "identities": [
+        {
+          "name": "profile_contract.py",
+          "bytes": 1699,
+          "sha256": "b1c9b97b63be84156080b580c04885e0a42b4ddc329940c2d31ef1378c87e722"
+        },
+        {
+          "name": "build_candidate.py",
+          "bytes": 13070,
+          "sha256": "f103c0edd935c4d1d34e09225e461e94c23d469082b274029cab5bdeef61dd73"
+        },
+        {
+          "name": "test_profile_contract.py",
+          "bytes": 10180,
+          "sha256": "7693f9cfd8be108da1f915c01eabbba01146a55d2ff068ba1560683d86ff6305"
+        },
+        {
+          "name": "PURE_CHECK_RESULT.json",
+          "bytes": 3513,
+          "sha256": "3f4b8e4ff2babd35fa134a45dec65c4bd6028110b2e31d30d0ffd2e8a7a6b7fd"
+        },
+        {
+          "name": "COMPILER_CANDIDATE.patch",
+          "bytes": 9757,
+          "sha256": "89d70511961f0e800a8872749a68055fa6d091951ef930073da999476454fbfc"
+        },
+        {
+          "name": "CONTROL_CANDIDATE.patch",
+          "bytes": 3782,
+          "sha256": "04590e5282601c119c86128842b9fd298f1549a96c2550b38c96f27c08600ad9"
+        },
+        {
+          "name": "CANDIDATE_MANIFEST.json",
+          "bytes": 2656,
+          "sha256": "e9d7caaaf28f096e4c281f0f0205e4fb80cbe89a5c03a6745e52ee13060235e3"
+        }
+      ]
+    },
+    {
+      "revision": "after_independent_guard_forwarding_finding",
+      "checks": 71,
+      "exit_code": 0,
+      "result": "PURE_CHECK_RESULT.json",
+      "identities": [
+        {
+          "name": "profile_contract.py",
+          "bytes": 1699,
+          "sha256": "b1c9b97b63be84156080b580c04885e0a42b4ddc329940c2d31ef1378c87e722"
+        },
+        {
+          "name": "build_candidate.py",
+          "bytes": 13401,
+          "sha256": "abda0381692c150e55f7811cb49dd995db4199844147e7a089baed58d36edd69"
+        },
+        {
+          "name": "test_profile_contract.py",
+          "bytes": 11303,
+          "sha256": "c2fe61e908d246c3859cd6de77a95a56374b80e2b15c390b83bbb161a6afb905"
+        },
+        {
+          "name": "PURE_CHECK_RESULT.json",
+          "bytes": 3714,
+          "sha256": "5ffb9d60d12dc505887008e8d45bc477ed0978f42a2311932a172768a621cc98"
+        },
+        {
+          "name": "COMPILER_CANDIDATE.patch",
+          "bytes": 10003,
+          "sha256": "0cd5e8b7530fcd1b4d53ebe3a2e0dd964527eb2e975af4fc8ff8e0ba92daafe2"
+        },
+        {
+          "name": "CONTROL_CANDIDATE.patch",
+          "bytes": 3807,
+          "sha256": "5ee1bd8a358083af64e403b56647ab42eb455ddbbc0e97a5287a39f5bdedabe1"
+        },
+        {
+          "name": "CANDIDATE_MANIFEST.json",
+          "bytes": 2656,
+          "sha256": "eb628839d56591b13e67efa36b14dd55628f92ead5720700b510efb4a5254ce7"
+        }
+      ]
+    }
+  ],
+  "candidate_check_execution_count": 2,
+  "candidate_text_generation_count": 2,
+  "independent_finding": {
+    "reviewer": "neuroscience",
+    "fact": "build did not expose or forward parent_death_guard while control required recorded guard",
+    "fix": "default-False forwarding plus explicit True in candidate control; original guard assertion retained",
+    "new_compile_or_guard_execution": false
+  },
+  "archive_binding_reader_history": {
+    "r0_exit_code": 1,
+    "r0_reason": "exact frozen-directory set omitted separately pinned runtime environment",
+    "r1_exit_code": 0,
+    "fix": "bind only the declared original environment and verify bytes/hash; no original archive change"
+  },
+  "new_original_or_candidate_compiler_execution": {
+    "assemble": 0,
+    "verify": 0,
+    "build": 0,
+    "emit": 0,
+    "compile": 0,
+    "vm": 0,
+    "native": 0,
+    "link": 0,
+    "workflow_dispatch": 0
+  },
+  "publication_or_production_mutation": false,
+  "codespell": {
+    "version": "2.4.3",
+    "module": "codespell_lib",
+    "configuration": {
+      "name": ".codespellrc",
+      "bytes": 1492,
+      "sha256": "cf106408c226153db5c848949e8be1989e7f9a62dc1a3f9a7cfb752f8c0f418e"
+    },
+    "original_excluded_lines": {
+      "name": ".codespell-exclude-lines",
+      "bytes": 182661,
+      "sha256": "05fb8cafd7cba1b9d8b19111b81dd4a0f1a4eeeaa2eef01cceea59a53b4520b5"
+    },
+    "candidate_diagnostics": 0,
+    "exit_code": 0,
+    "new_ignores_or_exceptions": false,
+    "setup_note": "two incorrect module probes used codespell rather than codespell_lib and exited 1; actual codespell_lib version and scan exited 0"
+  },
+  "formatting": {
+    "just_available": false,
+    "fallback": "existing scripts/format.py scoped_formatter_groups on only this candidate directory",
+    "owning_formatter_groups": [],
+    "scope_resolution_exit_code": 0,
+    "frozen_or_production_sources_reformatted": false
+  },
+  "limits": [
+    "pure new helper executions plus source AST checks only",
+    "no whole compiler import or execution",
+    "common original ABI checks preserved statically, not claimed as a new executable compiler qualification",
+    "no generated native artifact or numerical science result"
+  ]
+}

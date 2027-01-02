@@ -1,0 +1,10 @@
+--- a/codex-rs/hepta-neuron/src/cell_journal_gaussian_origin.rs
++++ b/codex-rs/hepta-neuron/src/cell_journal_gaussian_origin.rs
+@@ -32,6 +32,7 @@
+ mod view;
+ pub(crate) use view::GaussianOriginObservationV2;
+ pub(crate) use view::GaussianOriginViewV2;
++#[cfg(test)]
+ pub(crate) use view::GaussianPredecessorObservationV2;
+ pub(crate) use view::GaussianRetainedStateV2;
+ 

@@ -1,0 +1,66 @@
+--- a/research/cell_system_review_20261231/gaussian_prior_native78_github_r0/source/compile_stage.py
++++ b/research/cell_system_review_20261231/gaussian_prior_native78_github_r0/source/compile_stage.py
+@@ -21,6 +21,21 @@
+ import stage_runtime as S
+ 
+ COUNTS = {}
++BORROWED_ONLY_PROFILE = 'hepta.hia.program.direct-linux-x86_64-borrowed-only.v1'
++CORE_SOURCE_SHA256 = '6f6b4d84bd01bfda69a81ae510f16760b555b2dd39d61cce921502df711053c4'
++CORE_SOURCE_BYTES = 62809
++CORE_HEADER = b'hia-asm.v1 hepta.hia.program.v9 gaussian_prior_migration_words_r0\n'
++
++
++def _close_scalar_exports_source(source):
++    if type(source) is not bytes:
++        raise ValueError("the pinned original Core source must be bytes")
++    if (len(source) != CORE_SOURCE_BYTES
++            or hashlib.sha256(source).hexdigest() != CORE_SOURCE_SHA256):
++        raise ValueError("the original scientific Core source identity changed")
++    if not source.startswith(CORE_HEADER):
++        raise ValueError("the original Core header changed")
++    return CORE_HEADER + b"exports()\n" + source[len(CORE_HEADER):]
+ 
+ 
+ def main():
+@@ -60,7 +75,17 @@
+     sys.setprofile(profile)
+     try:
+         source = C.read_regular(root / "prototype/gaussian_prior_migration_words_r0.hepta")
+-        program = assembly.assemble_program(source)
++        compile_source = _close_scalar_exports_source(source)
++        C.write_new(output / "COMPILE_INPUT.hepta", compile_source)
++        C.save(output / "COMPILE_INPUT_DERIVATION.json", {
++            "schema": "hepta.native78.borrowed-only-compile-input.v1",
++            "original": {"bytes": len(source), "sha256": hashlib.sha256(source).hexdigest()},
++            "derived": {"bytes": len(compile_source), "sha256": hashlib.sha256(compile_source).hexdigest()},
++            "operation": "insert one exports() directive after the pinned header",
++            "borrowed_export_profile": BORROWED_ONLY_PROFILE,
++            "foreign_buffer_exports": [["f0", 21073]],
++            "old_profile_qualification_reused": False})
++        program = assembly.assemble_program(compile_source)
+         document = program.as_dict()
+         graph = {"functions": len(document["functions"]),
+                  "blocks": sum(len(f["blocks"]) for f in document["functions"]),
+@@ -68,14 +93,20 @@
+                                             for f in document["functions"] for b in f["blocks"])}
+         C.need(graph == {"functions": 27, "blocks": 170, "ops_and_terminators": 1234},
+                "self-source counts plus one terminator per block")
+-        C.need(program.scalar_entrypoints == frozenset(), "only explicit borrowed export")
++        C.need(document.get("exports") == [] and program.scalar_entrypoints == frozenset(),
++               "explicitly empty scalar exports; only the named borrowed export")
+         C.write_new(output / "CANONICAL_CORE.json", program.canonical_bytes)
+         C.save(output / "CORE_REPORT.json", program.report())
+         artifact = output / "PRIOR_MIGRATION.so"
+         receipt = native.build_program_machine(
+             program, artifact, kind="shared", linker=protocol["linker"]["path"],
+-            command_log=commands, foreign_buffer_exports=(("f0", 21073),))
++            command_log=commands, foreign_buffer_exports=(("f0", 21073),),
++            borrowed_export_profile=BORROWED_ONLY_PROFILE, parent_death_guard=True)
+         C.save(output / "BUILD_RECEIPT.private.json", receipt)
++        C.need(receipt.get("profile") == BORROWED_ONLY_PROFILE and
++               receipt.get("exports") == ["f0"] and
++               receipt.get("foreign_buffer_exports") == [["f0", 21073]],
++               "the new receipt preserves the exact single borrowed export")
+     finally:
+         sys.setprofile(None)
+         C.save(output / "COMPILER_CALLS.json", COUNTS)

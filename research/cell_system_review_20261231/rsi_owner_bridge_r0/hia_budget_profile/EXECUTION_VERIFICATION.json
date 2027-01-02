@@ -1,0 +1,139 @@
+{
+  "actual_native_calls": 722,
+  "author_saved_native_observation_verifier_runs": 1,
+  "codespell_exemptions_added": 0,
+  "evaluation_requests": 2,
+  "final_reference_check_result": {
+    "admitted_pairs": 3225,
+    "adoptions": 0,
+    "all_1024_count_frontiers_checked": true,
+    "allocated_budget": 0,
+    "certificate_rejects_same_host_invalid_inputs": true,
+    "distinct_u64_pairs_checked": 5366,
+    "floor_and_clamp_counterexamples_confirmed": true,
+    "host_type_or_outside_u64_rejections": 10,
+    "native_workload_cases": 361,
+    "owner_writes": 0,
+    "rejected_pairs": 2141,
+    "schema": "hepta.rsi-budget-profile.exact-reference-check.v1",
+    "sources": {
+      "check_reference.py": {
+        "bytes": 3464,
+        "sha256": "8baddb7f7b2555727eee67c9b408f42b2d48cb528bc4d61b936ff5b7c5978a9a"
+      },
+      "make_workload.py": {
+        "bytes": 2222,
+        "sha256": "1019e49a93719f9dee9d88e664d5e1d42991821a8f30f6bd2a7e8ffdba49a337"
+      },
+      "reference.py": {
+        "bytes": 1440,
+        "sha256": "bf38051012c6698873553cdacd6eee49850b1829d4445bb41d9e9f6ab4496586"
+      },
+      "rsi_budget_inverse_alpha.hepta": {
+        "bytes": 1339,
+        "sha256": "6bc2fbc38421e995059095fbcb888fd2dbaf33f24fa225e8b30f4c7606d6a75b"
+      }
+    },
+    "status": "passed",
+    "task_episodes": 0,
+    "whole_102400000_pair_domain_exhausted": false
+  },
+  "first_reference_check_result": {
+    "admitted_pairs": 3225,
+    "adoptions": 0,
+    "all_1024_count_frontiers_checked": true,
+    "allocated_budget": 0,
+    "distinct_u64_pairs_checked": 5366,
+    "floor_and_clamp_counterexamples_confirmed": true,
+    "host_type_or_outside_u64_rejections": 10,
+    "native_workload_cases": 361,
+    "owner_writes": 0,
+    "rejected_pairs": 2141,
+    "schema": "hepta.rsi-budget-profile.exact-reference-check.v1",
+    "sources": {
+      "check_reference.py": {
+        "bytes": 3302,
+        "sha256": "613927fa76892fdf5a38a3c20abc898f9c1e21614a78181ae7f5be2eb441c165"
+      },
+      "make_workload.py": {
+        "bytes": 2222,
+        "sha256": "1019e49a93719f9dee9d88e664d5e1d42991821a8f30f6bd2a7e8ffdba49a337"
+      },
+      "reference.py": {
+        "bytes": 1367,
+        "sha256": "cd0ae568eb7e0b933cf281d1315a01d27a3640fc406a49c27f30e864d3fa9531"
+      },
+      "rsi_budget_inverse_alpha.hepta": {
+        "bytes": 1339,
+        "sha256": "6bc2fbc38421e995059095fbcb888fd2dbaf33f24fa225e8b30f4c7606d6a75b"
+      }
+    },
+    "status": "passed",
+    "task_episodes": 0,
+    "whole_102400000_pair_domain_exhausted": false
+  },
+  "frozen_hia_and_workload_unchanged": true,
+  "full_reference_checker_runs": 2,
+  "github_mutations_by_author": 0,
+  "helper_revision": {
+    "current_certificate_rejections_confirmed": true,
+    "current_reference": {
+      "bytes": 1440,
+      "git_blob": "3dc724f5af57870c168736b85e5cb95f5c515272",
+      "sha256": "bf38051012c6698873553cdacd6eee49850b1829d4445bb41d9e9f6ab4496586"
+    },
+    "discovery": "range_certificate accepted a Python Boolean while inverse_alpha rejected it",
+    "host_invalid_cases": 10,
+    "main_inverse_alpha_ast_unchanged": true,
+    "old_reference": {
+      "bytes": 1367,
+      "git_blob": "bacc36d7c2c4425df61125be1c949d324c05779a",
+      "sha256": "cd0ae568eb7e0b933cf281d1315a01d27a3640fc406a49c27f30e864d3fa9531"
+    },
+    "revision_before_successful_native_evaluation": true,
+    "workload_regeneration_byte_equal": true
+  },
+  "independent_review_is_separate": true,
+  "native_reruns_for_helper_change": 0,
+  "original_owner_bridge_files_modified": 0,
+  "preparation_attempts": [
+    {
+      "context_sha256": "8490eb44008861a58241f28101311779d8d39076c82248fff33b814b620c41bf",
+      "core_sha256": "ebd673c741e4407bd5fc35622e2564e66c6fb915a4a7b61c6e6a7b472a35fc87",
+      "error": {
+        "code": "E_HIA_BUDGET",
+        "details_artifact": null,
+        "message": "context total wall budget has expired",
+        "phase": "context",
+        "retry_action": "correct_input"
+      },
+      "max_native_wall_ms": 30000,
+      "max_total_wall_ms": 120000,
+      "native_calls": 0,
+      "native_sha256": "ca97ad8e28631381f59f95b76ee04d492bf8f7ec587426ab844bb2efe3214a78",
+      "source_sha256": "6bc2fbc38421e995059095fbcb888fd2dbaf33f24fa225e8b30f4c7606d6a75b",
+      "status": "rejected_before_native",
+      "worker_report_sha256": "7bf61e209feb0ea2f9899d61181f6fdb530a49d431538015d9ec4c89f81a0afd",
+      "workload_sha256": "8b71b6bff9f5aceb80a786653b8f73c37b7cceba86dc13376acc024cb7abab19"
+    },
+    {
+      "context_sha256": "b17d81eb0fd3019b0693cda375185c3f626aa2d7badf98d0950305540105362a",
+      "core_sha256": "ebd673c741e4407bd5fc35622e2564e66c6fb915a4a7b61c6e6a7b472a35fc87",
+      "evaluation_receipt_sha256": "2ca2dacf53ee62d8baa2ccf52313befbbc3f9e5173c0ca1494ae9b77a0344f13",
+      "max_native_wall_ms": 30000,
+      "max_total_wall_ms": 1800000,
+      "native_calls": 722,
+      "native_sha256": "ca97ad8e28631381f59f95b76ee04d492bf8f7ec587426ab844bb2efe3214a78",
+      "source_sha256": "6bc2fbc38421e995059095fbcb888fd2dbaf33f24fa225e8b30f4c7606d6a75b",
+      "status": "completed",
+      "worker_report_sha256": "c6c3c81cbad51fa3d49727b103c4740b00072f259e99e7e2e05ae647b75953fa",
+      "workload_sha256": "8b71b6bff9f5aceb80a786653b8f73c37b7cceba86dc13376acc024cb7abab19"
+    }
+  ],
+  "production_owner_writes": 0,
+  "r1_or_r2_files_modified": 0,
+  "requests_entering_native": 1,
+  "same_core_and_elf_across_contexts": true,
+  "schema": "hepta.rsi-budget-profile.execution-verification.v1",
+  "scientific_model_training": 0
+}
