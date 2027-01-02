@@ -1,0 +1,61 @@
+name: HCSN native Workflow integration
+
+on:
+  pull_request:
+    types: [synchronize]
+    paths:
+      - ".github/workflows/hcsn-workflow-native.yml"
+      - "research/hcsn/stem_weight_programming_20270101/point_native_v2/workflow_native_v1/**"
+      - "tools/hcsn/program_cell_20261231/object_tasks/workflow_owner.py"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: native-workflow-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+
+jobs:
+  first-native-workflow:
+    if: github.run_attempt == 1 && github.event.pull_request.number == 8951 && github.event.before == '76fdc5d74812604c9e919e0ac6b3080fe56bbcee' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      SOURCE_SHA: ${{ github.event.pull_request.head.sha }}
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - name: Checkout the actual reviewed head
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+          path: source
+          persist-credentials: false
+      - name: Prepare the fixed numerical dependency and inspect OS interface
+        run: |
+          python3 -m venv "$RUNNER_TEMP/workflow-python"
+          "$RUNNER_TEMP/workflow-python/bin/python" -m pip install --only-binary=:all: --report "$RUNNER_TEMP/workflow-python-dependencies.json" numpy==2.3.5
+          "$RUNNER_TEMP/workflow-python/bin/python" -c 'import fcntl, json, platform, sys; print(json.dumps({"python": sys.version, "platform": platform.platform(), "fcntl": getattr(fcntl, "__file__", None), "seals": {k: hasattr(fcntl, k) for k in ("F_SEAL_WRITE", "F_SEAL_GROW", "F_SEAL_SHRINK", "F_SEAL_SEAL", "F_ADD_SEALS", "F_GET_SEALS")}}))'
+      - name: Materialize the original packages without running old qualification
+        run: |
+          "$RUNNER_TEMP/workflow-python/bin/python" -B \
+            "$GITHUB_WORKSPACE/source/research/hcsn/stem_weight_programming_20270101/point_native_v2/session_native_v1/prepare_hosted.py" \
+            --repo "$GITHUB_WORKSPACE/source" --expected-head "$SOURCE_SHA" \
+            --output "$RUNNER_TEMP/native-workflow-inputs"
+      - name: Execute the frozen nine-case Workflow qualification once
+        run: |
+          "$RUNNER_TEMP/workflow-python/bin/python" -B \
+            "$GITHUB_WORKSPACE/source/research/hcsn/stem_weight_programming_20270101/point_native_v2/workflow_native_v1/run_workflow.py" \
+            --repo "$GITHUB_WORKSPACE/source" --expected-head "$SOURCE_SHA" \
+            --prepared "$RUNNER_TEMP/native-workflow-inputs" \
+            --output "$RUNNER_TEMP/native-workflow-hosted-attempt1"
+      - name: Preserve success, failure and partial originals
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: native-workflow-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/native-workflow-hosted-attempt1/
+            ${{ runner.temp }}/native-workflow-inputs/MATERIALIZATION.json
+            ${{ runner.temp }}/workflow-python-dependencies.json
+          if-no-files-found: warn
+          retention-days: 30

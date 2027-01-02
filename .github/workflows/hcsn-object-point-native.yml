@@ -1,0 +1,71 @@
+name: HCSN object point native qualification
+
+on:
+  pull_request:
+    types: [opened]
+    paths:
+      - "tools/hcsn/program_cell_20261231/**"
+      - "tools/hcsn/foundation_20261227/**"
+      - "hia/binary64_affine.hepta"
+      - "research/hcsn/stem_weight_programming_20270101/point_native_v2/**"
+      - ".github/workflows/hcsn-object-point-native.yml"
+  workflow_dispatch:
+    inputs:
+      source_commit:
+        description: Exact reviewed private-ci source commit
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: point-native-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: false
+
+jobs:
+  one-shot-qualification:
+    if: github.run_attempt == 1 && (github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      SOURCE_SHA: ${{ github.event.pull_request.head.sha || inputs.source_commit }}
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - name: Checkout actual reviewed head, never the PR merge commit
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+          path: source
+          persist-credentials: false
+      - name: Checkout exact original compiler
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          repository: TrillionniumFoundation/Hepta
+          ref: dc7c2d68440cc030426054e19665b6f20a85290a
+          path: compiler
+          persist-credentials: false
+          # A private compiler repository needs a separate read-only token.
+          token: "${{ secrets.HEPTA_READ_TOKEN || github.token }}"
+      - name: Prepare explicit model-reader dependency
+        run: |
+          python3 -m venv "$RUNNER_TEMP/point-python"
+          "$RUNNER_TEMP/point-python/bin/python" -m pip install --only-binary=:all: --report "$RUNNER_TEMP/point-python-dependencies.json" numpy==2.3.5
+      - name: Build once, freeze independent admission, qualify in a cold process
+        run: |
+          "$RUNNER_TEMP/point-python/bin/python" -B \
+            "$GITHUB_WORKSPACE/source/research/hcsn/stem_weight_programming_20270101/point_native_v2/run.py" \
+            --repo "$GITHUB_WORKSPACE/source" --source-sha "$SOURCE_SHA" \
+            --compiler "$GITHUB_WORKSPACE/compiler" \
+            --execution-id "$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" \
+            --output "$RUNNER_TEMP/point-native-qualification"
+      - name: Retain first success, failure and partial artifacts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: point-native-qualification-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/point-native-qualification/
+            ${{ runner.temp }}/point-python-dependencies.json
+          if-no-files-found: warn
+          retention-days: 30

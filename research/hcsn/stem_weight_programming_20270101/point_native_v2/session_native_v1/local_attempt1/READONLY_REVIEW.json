@@ -1,0 +1,67 @@
+{
+  "schema": "hepta.native-session.local-attempt1-readonly-review.v1",
+  "review_status": "originals_consistent",
+  "qualification_status": "failed",
+  "scope": "read original bytes, validate captured identities/counts/tracebacks; no model, reference, compiler or native entry execution",
+  "source_commit": "53bfbd38253a982918297f9bdb3ee144f1447875",
+  "attempt": "local_attempt1",
+  "original_file_count": 13,
+  "original_manifest_records": 12,
+  "source_inputs": 23,
+  "point_inputs": 22,
+  "before_after_equal": [
+    "INPUTS",
+    "POINT",
+    "AUTHORITY"
+  ],
+  "source_lock_sha256": "aa47fc2d14e3ab1cb65c7a52a10714bdcca96c23c617c85f8742d7a5c2104a00",
+  "root_admission_sha256": "1018174b19b2067314ef2da28cab594584bc31669c33a7004b5d0546cf8f945d",
+  "runner_sha256": "9250de5e63233de89f79f0c9c555c0a772113264be619a26642cd5de7a4f7199",
+  "qualifier_sha256": "1a9c5cc108d1051b260e7da83170735c847f7e08965391bff3b35e97ff2dc749",
+  "point_runtime_sha256": "281a01dd76d65bb7405e0b12f87f74e0f1fc9b2767cb94391d263a08ad0d2aa5",
+  "environment": {
+    "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "numpy": "2.3.5"
+  },
+  "process": {
+    "pid": 6,
+    "exit_code": 1,
+    "status": "completed",
+    "timed_out": false,
+    "started_utc": "2027-01-02T05:55:31.873897+00:00",
+    "elapsed_ns": 1079121893
+  },
+  "recorded_result": {
+    "tests": 11,
+    "errors": 11,
+    "assertion_failures": 0,
+    "skipped": 0,
+    "counts": {
+      "program_calls": 0,
+      "point_transport_calls": 0,
+      "injected_point_returns": 0,
+      "actual_point_ffi_returns": 0
+    },
+    "trace_bytes": 0
+  },
+  "common_error": "AttributeError: module 'fcntl' has no attribute 'F_SEAL_WRITE'",
+  "error_location": "hia_point.py:115, inside _image, reading fcntl.F_SEAL_WRITE before seal installation and point ctypes.CDLL",
+  "source_interpretation": "NativeIntegerCell construction may load its library but does not call program_step; point failure occurs before Session construction and before f0 loading/calls. Counts refer to program_step/f0 entries, not dynamic-loader internals.",
+  "first_error_traceback": "Traceback (most recent call last):\n  File \"/tmp/rsi_session_candidate_26aed_v1/qualify_session.py\", line 85, in test_01_parent_verified\n    native, numeric, integer, point = create()\n                                      ^^^^^^^^\n  File \"/tmp/rsi_session_candidate_26aed_v1/qualify_session.py\", line 49, in create\n    point = point_head(index)\n            ^^^^^^^^^^^^^^^^^\n  File \"/tmp/rsi_session_candidate_26aed_v1/qualify_session.py\", line 43, in point_head\n    return NativePointHead(args.point, models[index],\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/rsi_session_candidate_26aed_v1/runtime/tools/hcsn/program_cell_20261231/object_tasks/hia_point.py\", line 175, in __init__\n    library = _image(image)\n              ^^^^^^^^^^^^^\n  File \"/tmp/rsi_session_candidate_26aed_v1/runtime/tools/hcsn/program_cell_20261231/object_tasks/hia_point.py\", line 115, in _image\n    seals = (fcntl.F_SEAL_WRITE | fcntl.F_SEAL_GROW\n             ^^^^^^^^^^^^^^^^^^\nAttributeError: module 'fcntl' has no attribute 'F_SEAL_WRITE'\n",
+  "archive": {
+    "name": "SESSION_LOCAL_ATTEMPT1.tar.gz",
+    "bytes": 5825,
+    "sha256": "f309c30c628458c53666461837403734f9def1e80ea3b5020ba1df9b2fa414ae",
+    "tar_bytes": 71680,
+    "tar_sha256": "b2120b8e0240f4bcd5e970feb2236dfdd8fde8988251b0d0038a47d9bb1bc6d5",
+    "format": "sorted USTAR regular files, mode0644, uid/gid/mtime0, empty owner/group; gzip level9, mtime0, empty filename"
+  },
+  "limits": [
+    "No evidence that the eleven Session behaviors ran to completion.",
+    "No general claim about all Python 3.12.16 builds; this interpreter's fcntl object lacked the named constant.",
+    "The earlier point CI qualification remains separate and unchanged.",
+    "No source edits, sealing relaxation, replacement constants or retry occurred during this review.",
+    "A later hosted execution must have a distinct execution identity; it cannot replace this local first failure."
+  ]
+}

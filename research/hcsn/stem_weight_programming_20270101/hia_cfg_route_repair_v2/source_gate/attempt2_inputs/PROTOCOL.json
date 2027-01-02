@@ -1,0 +1,37 @@
+{
+  "schema": "hepta.hia-cfg-source-gate.protocol.v2",
+  "source_commit": "cbc0a94e61f07e8952b44ca5f5262fb2b3c1b098",
+  "source_tree": "89d6d5d2b41cdfed1ac8f5ca8041f566f03cd27f",
+  "commands": [
+    [
+      "python",
+      "-I",
+      "-B",
+      "hia/tests/test_consumer_manifest_routes.py"
+    ],
+    [
+      "python",
+      "-I",
+      "-B",
+      "hia/tests/test_validation_matrix.py"
+    ],
+    [
+      "python",
+      "-I",
+      "-B",
+      "hia/tests/test_gaussian_pairwise_registration.py"
+    ]
+  ],
+  "timeout_seconds_per_command": 120,
+  "execution": "One create-only attempt per frozen command, full stdout/stderr and exit; no native compile or shared-library execution. Actual input hashes before and after. A missing materialized input is a failed attempt, not an automatic pass.",
+  "gate_success": "All three previously unentered command exit statuses zero. Combine only with the actual predecessor 30/5/8 passes; no native qualification.",
+  "runtime_expected": "No compiler invocation. Existing process-cleanup controls may launch disposable Python fixture children.",
+  "retry": "No retry within this attempt. Preserve failure before changing source or closure.",
+  "current_status": "attempt2 protocol frozen before any attempt2 command invocation",
+  "predecessor": {
+    "commit": "123bbbd78f858fe68ffe6c5fc2d5a0cde8873c65",
+    "archive_sha256": "958f19288513e227feee49b39d6a0590ba36514778bde498106027cb167d15f8",
+    "outcome": "First three commands stopped at missing fixed source imports before unittest; remaining source commands passed 30, 5, 8 tests and are not repeated."
+  },
+  "closure_change": "Add 33 exact cbc0a94 source files for the three imported oracle packages and patch application modules; all original 964 bytes and test implementations unchanged."
+}

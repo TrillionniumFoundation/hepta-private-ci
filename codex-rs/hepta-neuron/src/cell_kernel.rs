@@ -44,6 +44,14 @@ pub trait CellCheckpointV1: sealed::Checkpoint + Clone + Debug + Eq {
     fn into_sparse_checkpoint(self) -> Result<SparseCheckpoint, CellExecutionError> {
         Err(CellExecutionError::IncompatibleBundle)
     }
+
+    /// Borrow only an actual Pair checkpoint, including through mixed dispatch.
+    /// This performs no conversion and establishes no owner freshness.
+    fn as_phase_pair_checkpoint(
+        &self,
+    ) -> Result<&crate::PhasePairProgramCheckpointV1, CellExecutionError> {
+        Err(CellExecutionError::IncompatibleBundle)
+    }
 }
 
 /// The lineage and clock checked before dispatching an external model request.

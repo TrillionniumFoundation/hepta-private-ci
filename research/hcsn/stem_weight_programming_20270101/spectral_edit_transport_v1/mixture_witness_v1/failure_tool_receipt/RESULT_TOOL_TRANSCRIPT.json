@@ -1,0 +1,24 @@
+{
+  "schema": "hepta.spectral-mixture-witness.v1",
+  "cases": [],
+  "exception": {
+    "type": "ValueError",
+    "message": "positive normalized memory profile required",
+    "traceback": "Traceback (most recent call last):\n  File \"/tmp/rsi_mixture_witness_26aed_v1/qualify_mixture.py\", line 85, in main\n    child = q.clone_profile(module.Stem, parent, parent.rates, weights)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/rsi_spectral_26aed_v1/qualify.py\", line 107, in clone_profile\n    return stem(parent.config, parent.core, parent.readout, rates, weights,\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/rsi_spectral_26aed_v1/runtime/tools/hcsn/leased_stem_20261230/model.py\", line 111, in __init__\n    raise ValueError(\"positive normalized memory profile required\")\nValueError: positive normalized memory profile required\n"
+  },
+  "checks": [
+    {
+      "name": "unchanged_inputs",
+      "passed": true
+    }
+  ],
+  "models": {},
+  "original_forwards_started": 0,
+  "original_forwards_completed": 0,
+  "prior_128_forward_run_repeated": false,
+  "owner_adoption": false,
+  "native_execution": false,
+  "gpu_execution": false,
+  "certified_floating_point_bound": false,
+  "passed": false
+}

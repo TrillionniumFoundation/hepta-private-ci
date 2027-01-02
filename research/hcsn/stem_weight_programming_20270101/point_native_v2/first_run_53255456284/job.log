@@ -1,0 +1,460 @@
+﻿2027-01-02T05:43:40.1806585Z Current runner version: '2.338.2'
+2027-01-02T05:43:40.1839154Z ##[group]Runner Image Provisioner
+2027-01-02T05:43:40.1840217Z Hosted Compute Agent
+2027-01-02T05:43:40.1841084Z Version: 20261111.635
+2027-01-02T05:43:40.1841986Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2027-01-02T05:43:40.1842935Z Build Date: 2026-11-11T01:49:01Z
+2027-01-02T05:43:40.1843824Z Worker ID: {958abc82-0c6c-4d3f-96f3-7bb0671d87a6}
+2027-01-02T05:43:40.1844707Z Region: centralus
+2027-01-02T05:43:40.1845388Z Cloud: Azure
+2027-01-02T05:43:40.1846123Z ##[endgroup]
+2027-01-02T05:43:40.1847901Z ##[group]Operating System
+2027-01-02T05:43:40.1848637Z Ubuntu
+2027-01-02T05:43:40.1849393Z 24.04.5
+2027-01-02T05:43:40.1850027Z LTS
+2027-01-02T05:43:40.1851012Z ##[endgroup]
+2027-01-02T05:43:40.1851762Z ##[group]Runner Image
+2027-01-02T05:43:40.1852475Z Image: ubuntu-24.04
+2027-01-02T05:43:40.1853262Z Version: 20261129.29.1
+2027-01-02T05:43:40.1854909Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2027-01-02T05:43:40.1857003Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2027-01-02T05:43:40.1858193Z ##[endgroup]
+2027-01-02T05:43:40.1859612Z ##[group]GITHUB_TOKEN Permissions
+2027-01-02T05:43:40.1861936Z Contents: read
+2027-01-02T05:43:40.1862764Z Metadata: read
+2027-01-02T05:43:40.1863431Z ##[endgroup]
+2027-01-02T05:43:40.1865989Z Secret source: Actions
+2027-01-02T05:43:40.1867192Z Cache mode: write
+2027-01-02T05:43:40.1868151Z Prepare workflow directory
+2027-01-02T05:43:40.2403975Z Prepare all required actions
+2027-01-02T05:43:40.2485026Z Getting action download info
+2027-01-02T05:43:40.6019780Z Download action repository 'actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd' (SHA:de0fac2e4500dabe0009e67214ff5f5447ce83dd)
+2027-01-02T05:43:40.7655625Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2027-01-02T05:43:41.0120243Z Complete job name: one-shot-qualification
+2027-01-02T05:43:41.0805353Z ##[group]Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+2027-01-02T05:43:41.0806245Z with:
+2027-01-02T05:43:41.0806664Z   ref: cce60240979b8101f9aafe4dff83be95592b15c2
+2027-01-02T05:43:41.0807160Z   path: source
+2027-01-02T05:43:41.0807552Z   persist-credentials: false
+2027-01-02T05:43:41.0808059Z   repository: TrillionniumFoundation/hepta-private-ci
+2027-01-02T05:43:41.0811576Z   token: ***
+2027-01-02T05:43:41.0811955Z   ssh-strict: true
+2027-01-02T05:43:41.0812336Z   ssh-user: git
+2027-01-02T05:43:41.0812700Z   clean: true
+2027-01-02T05:43:41.0813091Z   sparse-checkout-cone-mode: true
+2027-01-02T05:43:41.0813547Z   fetch-depth: 1
+2027-01-02T05:43:41.0813937Z   fetch-tags: false
+2027-01-02T05:43:41.0814339Z   show-progress: true
+2027-01-02T05:43:41.0814727Z   lfs: false
+2027-01-02T05:43:41.0815083Z   submodules: false
+2027-01-02T05:43:41.0815476Z   set-safe-directory: true
+2027-01-02T05:43:41.0816107Z env:
+2027-01-02T05:43:41.0816604Z   SOURCE_SHA: cce60240979b8101f9aafe4dff83be95592b15c2
+2027-01-02T05:43:41.0817159Z   PYTHONDONTWRITEBYTECODE: 1
+2027-01-02T05:43:41.0817580Z ##[endgroup]
+2027-01-02T05:43:41.2773673Z Syncing repository: TrillionniumFoundation/hepta-private-ci
+2027-01-02T05:43:41.2776078Z ##[group]Getting Git version info
+2027-01-02T05:43:41.2777026Z Working directory is '/home/runner/work/hepta-private-ci/hepta-private-ci/source'
+2027-01-02T05:43:41.2778254Z [command]/usr/bin/git version
+2027-01-02T05:43:41.2828143Z git version 2.56.1
+2027-01-02T05:43:41.2849862Z ##[endgroup]
+2027-01-02T05:43:41.2863153Z Temporarily overriding HOME='/home/runner/work/_temp/a83e1902-8309-4e2b-9ad6-8972903300b9' before making global git config changes
+2027-01-02T05:43:41.2868067Z Adding repository directory to the temporary git global config as a safe directory
+2027-01-02T05:43:41.2869678Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/hepta-private-ci/hepta-private-ci/source
+2027-01-02T05:43:41.2915396Z ##[group]Initializing the repository
+2027-01-02T05:43:41.2921632Z [command]/usr/bin/git init /home/runner/work/hepta-private-ci/hepta-private-ci/source
+2027-01-02T05:43:41.3006766Z hint: Using 'master' as the name for the initial branch. This default branch name
+2027-01-02T05:43:41.3008572Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2027-01-02T05:43:41.3010195Z hint: to use in all of your new repositories, which will suppress this warning,
+2027-01-02T05:43:41.3011620Z hint: call:
+2027-01-02T05:43:41.3012361Z hint:
+2027-01-02T05:43:41.3013266Z hint: 	git config --global init.defaultBranch <name>
+2027-01-02T05:43:41.3014334Z hint:
+2027-01-02T05:43:41.3015289Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2027-01-02T05:43:41.3016753Z hint: 'development'. The just-created branch can be renamed via this command:
+2027-01-02T05:43:41.3017986Z hint:
+2027-01-02T05:43:41.3018725Z hint: 	git branch -m <name>
+2027-01-02T05:43:41.3020526Z hint:
+2027-01-02T05:43:41.3021716Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2027-01-02T05:43:41.3023756Z Initialized empty Git repository in /home/runner/work/hepta-private-ci/hepta-private-ci/source/.git/
+2027-01-02T05:43:41.3025733Z [command]/usr/bin/git remote add origin https://github.com/TrillionniumFoundation/hepta-private-ci
+2027-01-02T05:43:41.3080940Z ##[endgroup]
+2027-01-02T05:43:41.3082510Z ##[group]Disabling automatic garbage collection
+2027-01-02T05:43:41.3083887Z [command]/usr/bin/git config --local gc.auto 0
+2027-01-02T05:43:41.3122231Z ##[endgroup]
+2027-01-02T05:43:41.3123279Z ##[group]Setting up auth
+2027-01-02T05:43:41.3124059Z Removing SSH command configuration
+2027-01-02T05:43:41.3129181Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2027-01-02T05:43:41.3168022Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2027-01-02T05:43:41.3500192Z Removing HTTP extra header
+2027-01-02T05:43:41.3506846Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2027-01-02T05:43:41.3552687Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2027-01-02T05:43:41.3810149Z Removing includeIf entries pointing to credentials config files
+2027-01-02T05:43:41.3816526Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2027-01-02T05:43:41.3856253Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2027-01-02T05:43:41.4067542Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-375d8400-1f8c-4c0c-9dec-6fede6ea2975.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2027-01-02T05:43:41.4111433Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/source/.git.path /home/runner/work/_temp/git-credentials-375d8400-1f8c-4c0c-9dec-6fede6ea2975.config
+2027-01-02T05:43:41.4148088Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/source/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-375d8400-1f8c-4c0c-9dec-6fede6ea2975.config
+2027-01-02T05:43:41.4187208Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/source/.git.path /github/runner_temp/git-credentials-375d8400-1f8c-4c0c-9dec-6fede6ea2975.config
+2027-01-02T05:43:41.4221708Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/source/.git/worktrees/*.path /github/runner_temp/git-credentials-375d8400-1f8c-4c0c-9dec-6fede6ea2975.config
+2027-01-02T05:43:41.4256226Z ##[endgroup]
+2027-01-02T05:43:41.4257009Z ##[group]Fetching the repository
+2027-01-02T05:43:41.4263947Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin cce60240979b8101f9aafe4dff83be95592b15c2
+2027-01-02T05:44:03.8289043Z From https://github.com/TrillionniumFoundation/hepta-private-ci
+2027-01-02T05:44:03.8289856Z  * branch              cce60240979b8101f9aafe4dff83be95592b15c2 -> FETCH_HEAD
+2027-01-02T05:44:03.8299730Z [command]/usr/bin/git rev-parse --verify --quiet cce60240979b8101f9aafe4dff83be95592b15c2^{object}
+2027-01-02T05:44:03.8334245Z cce60240979b8101f9aafe4dff83be95592b15c2
+2027-01-02T05:44:03.8338088Z ##[endgroup]
+2027-01-02T05:44:03.8338581Z ##[group]Determining the checkout info
+2027-01-02T05:44:03.8339180Z ##[endgroup]
+2027-01-02T05:44:03.8343248Z [command]/usr/bin/git sparse-checkout disable
+2027-01-02T05:44:03.8840934Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2027-01-02T05:44:03.8879318Z ##[group]Checking out the ref
+2027-01-02T05:44:03.8883031Z [command]/usr/bin/git checkout --progress --force cce60240979b8101f9aafe4dff83be95592b15c2
+2027-01-02T05:44:04.9608766Z Updating files:  28% (16462/56886)
+2027-01-02T05:44:05.0246789Z Updating files:  29% (16497/56886)
+2027-01-02T05:44:05.0636292Z Updating files:  30% (17066/56886)
+2027-01-02T05:44:05.1049145Z Updating files:  31% (17635/56886)
+2027-01-02T05:44:05.1615875Z Updating files:  32% (18204/56886)
+2027-01-02T05:44:05.2128634Z Updating files:  33% (18773/56886)
+2027-01-02T05:44:05.2738725Z Updating files:  34% (19342/56886)
+2027-01-02T05:44:05.3269697Z Updating files:  35% (19911/56886)
+2027-01-02T05:44:05.4283733Z Updating files:  36% (20479/56886)
+2027-01-02T05:44:05.5117256Z Updating files:  37% (21048/56886)
+2027-01-02T05:44:05.5741971Z Updating files:  38% (21617/56886)
+2027-01-02T05:44:05.6606225Z Updating files:  39% (22186/56886)
+2027-01-02T05:44:05.6904397Z Updating files:  40% (22755/56886)
+2027-01-02T05:44:05.7475169Z Updating files:  41% (23324/56886)
+2027-01-02T05:44:05.8048015Z Updating files:  42% (23893/56886)
+2027-01-02T05:44:05.8436359Z Updating files:  43% (24461/56886)
+2027-01-02T05:44:05.8891104Z Updating files:  44% (25030/56886)
+2027-01-02T05:44:05.9409149Z Updating files:  45% (25599/56886)
+2027-01-02T05:44:05.9539393Z Updating files:  45% (25960/56886)
+2027-01-02T05:44:06.0159494Z Updating files:  46% (26168/56886)
+2027-01-02T05:44:06.0769928Z Updating files:  47% (26737/56886)
+2027-01-02T05:44:06.1321157Z Updating files:  48% (27306/56886)
+2027-01-02T05:44:06.1818394Z Updating files:  49% (27875/56886)
+2027-01-02T05:44:06.2242506Z Updating files:  50% (28443/56886)
+2027-01-02T05:44:06.2770784Z Updating files:  51% (29012/56886)
+2027-01-02T05:44:06.3496169Z Updating files:  52% (29581/56886)
+2027-01-02T05:44:06.4048476Z Updating files:  53% (30150/56886)
+2027-01-02T05:44:06.4546843Z Updating files:  54% (30719/56886)
+2027-01-02T05:44:06.5059093Z Updating files:  55% (31288/56886)
+2027-01-02T05:44:06.5775881Z Updating files:  56% (31857/56886)
+2027-01-02T05:44:06.6169135Z Updating files:  57% (32426/56886)
+2027-01-02T05:44:06.6550179Z Updating files:  58% (32994/56886)
+2027-01-02T05:44:06.6919687Z Updating files:  59% (33563/56886)
+2027-01-02T05:44:06.7259843Z Updating files:  60% (34132/56886)
+2027-01-02T05:44:06.7651594Z Updating files:  61% (34701/56886)
+2027-01-02T05:44:06.8042211Z Updating files:  62% (35270/56886)
+2027-01-02T05:44:06.8606034Z Updating files:  63% (35839/56886)
+2027-01-02T05:44:06.9080238Z Updating files:  64% (36408/56886)
+2027-01-02T05:44:06.9408676Z Updating files:  65% (36976/56886)
+2027-01-02T05:44:06.9548070Z Updating files:  65% (37382/56886)
+2027-01-02T05:44:07.0048400Z Updating files:  66% (37545/56886)
+2027-01-02T05:44:07.0762681Z Updating files:  67% (38114/56886)
+2027-01-02T05:44:07.1333711Z Updating files:  68% (38683/56886)
+2027-01-02T05:44:07.1649931Z Updating files:  69% (39252/56886)
+2027-01-02T05:44:07.2947235Z Updating files:  70% (39821/56886)
+2027-01-02T05:44:07.3306565Z Updating files:  71% (40390/56886)
+2027-01-02T05:44:07.3723269Z Updating files:  72% (40958/56886)
+2027-01-02T05:44:07.4066794Z Updating files:  73% (41527/56886)
+2027-01-02T05:44:07.4457983Z Updating files:  74% (42096/56886)
+2027-01-02T05:44:07.6845609Z Updating files:  75% (42665/56886)
+2027-01-02T05:44:07.7273348Z Updating files:  76% (43234/56886)
+2027-01-02T05:44:07.7593546Z Updating files:  77% (43803/56886)
+2027-01-02T05:44:07.7918727Z Updating files:  78% (44372/56886)
+2027-01-02T05:44:07.8301092Z Updating files:  79% (44940/56886)
+2027-01-02T05:44:07.8663448Z Updating files:  80% (45509/56886)
+2027-01-02T05:44:07.9040188Z Updating files:  81% (46078/56886)
+2027-01-02T05:44:07.9374945Z Updating files:  82% (46647/56886)
+2027-01-02T05:44:07.9407023Z Updating files:  83% (47216/56886)
+2027-01-02T05:44:07.9687295Z Updating files:  83% (47281/56886)
+2027-01-02T05:44:08.0001820Z Updating files:  84% (47785/56886)
+2027-01-02T05:44:08.0337651Z Updating files:  85% (48354/56886)
+2027-01-02T05:44:08.0690837Z Updating files:  86% (48922/56886)
+2027-01-02T05:44:08.1003577Z Updating files:  87% (49491/56886)
+2027-01-02T05:44:08.1308508Z Updating files:  88% (50060/56886)
+2027-01-02T05:44:08.1708096Z Updating files:  89% (50629/56886)
+2027-01-02T05:44:08.2080450Z Updating files:  90% (51198/56886)
+2027-01-02T05:44:08.2985866Z Updating files:  91% (51767/56886)
+2027-01-02T05:44:08.3623446Z Updating files:  92% (52336/56886)
+2027-01-02T05:44:08.4369207Z Updating files:  93% (52904/56886)
+2027-01-02T05:44:08.4972672Z Updating files:  94% (53473/56886)
+2027-01-02T05:44:08.5458763Z Updating files:  95% (54042/56886)
+2027-01-02T05:44:08.5820533Z Updating files:  96% (54611/56886)
+2027-01-02T05:44:08.6853462Z Updating files:  97% (55180/56886)
+2027-01-02T05:44:08.8458345Z Updating files:  98% (55749/56886)
+2027-01-02T05:44:09.1862104Z Updating files:  99% (56318/56886)
+2027-01-02T05:44:09.2896597Z Updating files:  99% (56773/56886)
+2027-01-02T05:44:09.2897011Z Updating files: 100% (56886/56886)
+2027-01-02T05:44:09.2897298Z Updating files: 100% (56886/56886), done.
+2027-01-02T05:44:09.3476280Z Note: switching to 'cce60240979b8101f9aafe4dff83be95592b15c2'.
+2027-01-02T05:44:09.3476954Z 
+2027-01-02T05:44:09.3477814Z You are in 'detached HEAD' state. You can look around, make experimental
+2027-01-02T05:44:09.3478589Z changes and commit them, and you can discard any commits you make in this
+2027-01-02T05:44:09.3479368Z state without impacting any branches by switching back to a branch.
+2027-01-02T05:44:09.3479894Z 
+2027-01-02T05:44:09.3480124Z If you want to create a new branch to retain commits you create, you may
+2027-01-02T05:44:09.3480734Z do so (now or later) by using -c with the switch command. Example:
+2027-01-02T05:44:09.3481153Z 
+2027-01-02T05:44:09.3481276Z   git switch -c <new-branch-name>
+2027-01-02T05:44:09.3481453Z 
+2027-01-02T05:44:09.3481566Z Or undo this operation with:
+2027-01-02T05:44:09.3481733Z 
+2027-01-02T05:44:09.3481837Z   git switch -
+2027-01-02T05:44:09.3481966Z 
+2027-01-02T05:44:09.3482194Z Turn off this advice by setting config variable advice.detachedHead to false
+2027-01-02T05:44:09.3482515Z 
+2027-01-02T05:44:09.3482855Z HEAD is now at cce60240 Prepare one-shot point build admission and hosted qualification entry; no execution
+2027-01-02T05:44:09.3644250Z ##[endgroup]
+2027-01-02T05:44:09.3692239Z [command]/usr/bin/git log -1 --format=%H
+2027-01-02T05:44:09.3723621Z cce60240979b8101f9aafe4dff83be95592b15c2
+2027-01-02T05:44:09.3732762Z ##[group]Removing auth
+2027-01-02T05:44:09.3733119Z Removing SSH command configuration
+2027-01-02T05:44:09.3736913Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2027-01-02T05:44:09.3774904Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2027-01-02T05:44:09.4101306Z Removing HTTP extra header
+2027-01-02T05:44:09.4105862Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2027-01-02T05:44:09.4148456Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2027-01-02T05:44:09.4465157Z Removing includeIf entries pointing to credentials config files
+2027-01-02T05:44:09.4470065Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2027-01-02T05:44:09.4505071Z includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/source/.git.path
+2027-01-02T05:44:09.4505830Z includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/source/.git/worktrees/*.path
+2027-01-02T05:44:09.4506436Z includeif.gitdir:/github/workspace/source/.git.path
+2027-01-02T05:44:09.4506933Z includeif.gitdir:/github/workspace/source/.git/worktrees/*.path
+2027-01-02T05:44:09.4513999Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/source/.git.path
+2027-01-02T05:44:09.4543537Z /home/runner/work/_temp/git-credentials-375d8400-1f8c-4c0c-9dec-6fede6ea2975.config
+2027-01-02T05:44:09.4554405Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/source/.git.path /home/runner/work/_temp/git-credentials-375d8400-1f8c-4c0c-9dec-6fede6ea2975.config
+2027-01-02T05:44:09.4643392Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/source/.git/worktrees/*.path
+2027-01-02T05:44:09.4673696Z /home/runner/work/_temp/git-credentials-375d8400-1f8c-4c0c-9dec-6fede6ea2975.config
+2027-01-02T05:44:09.4683082Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/source/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-375d8400-1f8c-4c0c-9dec-6fede6ea2975.config
+2027-01-02T05:44:09.4724276Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/source/.git.path
+2027-01-02T05:44:09.4751322Z /github/runner_temp/git-credentials-375d8400-1f8c-4c0c-9dec-6fede6ea2975.config
+2027-01-02T05:44:09.4763263Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/source/.git.path /github/runner_temp/git-credentials-375d8400-1f8c-4c0c-9dec-6fede6ea2975.config
+2027-01-02T05:44:09.4803897Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/source/.git/worktrees/*.path
+2027-01-02T05:44:09.4831638Z /github/runner_temp/git-credentials-375d8400-1f8c-4c0c-9dec-6fede6ea2975.config
+2027-01-02T05:44:09.4837592Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/source/.git/worktrees/*.path /github/runner_temp/git-credentials-375d8400-1f8c-4c0c-9dec-6fede6ea2975.config
+2027-01-02T05:44:09.4882241Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2027-01-02T05:44:09.5193965Z Removing credentials config '/home/runner/work/_temp/git-credentials-375d8400-1f8c-4c0c-9dec-6fede6ea2975.config'
+2027-01-02T05:44:09.5203817Z ##[endgroup]
+2027-01-02T05:44:09.5469515Z ##[group]Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+2027-01-02T05:44:09.5469842Z with:
+2027-01-02T05:44:09.5470033Z   repository: TrillionniumFoundation/Hepta
+2027-01-02T05:44:09.5470546Z   ref: dc7c2d68440cc030426054e19665b6f20a85290a
+2027-01-02T05:44:09.5470894Z   path: compiler
+2027-01-02T05:44:09.5471166Z   persist-credentials: false
+2027-01-02T05:44:09.5474630Z   token: ***
+2027-01-02T05:44:09.5474895Z   ssh-strict: true
+2027-01-02T05:44:09.5475159Z   ssh-user: git
+2027-01-02T05:44:09.5475400Z   clean: true
+2027-01-02T05:44:09.5475668Z   sparse-checkout-cone-mode: true
+2027-01-02T05:44:09.5475956Z   fetch-depth: 1
+2027-01-02T05:44:09.5476130Z   fetch-tags: false
+2027-01-02T05:44:09.5476310Z   show-progress: true
+2027-01-02T05:44:09.5476489Z   lfs: false
+2027-01-02T05:44:09.5476648Z   submodules: false
+2027-01-02T05:44:09.5476824Z   set-safe-directory: true
+2027-01-02T05:44:09.5477018Z env:
+2027-01-02T05:44:09.5477263Z   SOURCE_SHA: cce60240979b8101f9aafe4dff83be95592b15c2
+2027-01-02T05:44:09.5477711Z   PYTHONDONTWRITEBYTECODE: 1
+2027-01-02T05:44:09.5477922Z ##[endgroup]
+2027-01-02T05:44:09.6196548Z Syncing repository: TrillionniumFoundation/Hepta
+2027-01-02T05:44:09.6205993Z ##[group]Getting Git version info
+2027-01-02T05:44:09.6207673Z Working directory is '/home/runner/work/hepta-private-ci/hepta-private-ci/compiler'
+2027-01-02T05:44:09.6238198Z [command]/usr/bin/git version
+2027-01-02T05:44:09.6281886Z git version 2.56.1
+2027-01-02T05:44:09.6297122Z ##[endgroup]
+2027-01-02T05:44:09.6308911Z Temporarily overriding HOME='/home/runner/work/_temp/d12f8064-f51b-4d5e-aca5-856ff3cd2774' before making global git config changes
+2027-01-02T05:44:09.6310045Z Adding repository directory to the temporary git global config as a safe directory
+2027-01-02T05:44:09.6312934Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/hepta-private-ci/hepta-private-ci/compiler
+2027-01-02T05:44:09.6391787Z ##[group]Initializing the repository
+2027-01-02T05:44:09.6392847Z [command]/usr/bin/git init /home/runner/work/hepta-private-ci/hepta-private-ci/compiler
+2027-01-02T05:44:09.6462082Z hint: Using 'master' as the name for the initial branch. This default branch name
+2027-01-02T05:44:09.6462795Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2027-01-02T05:44:09.6463364Z hint: to use in all of your new repositories, which will suppress this warning,
+2027-01-02T05:44:09.6463844Z hint: call:
+2027-01-02T05:44:09.6464088Z hint:
+2027-01-02T05:44:09.6464391Z hint: 	git config --global init.defaultBranch <name>
+2027-01-02T05:44:09.6464742Z hint:
+2027-01-02T05:44:09.6465098Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2027-01-02T05:44:09.6465687Z hint: 'development'. The just-created branch can be renamed via this command:
+2027-01-02T05:44:09.6466134Z hint:
+2027-01-02T05:44:09.6466528Z hint: 	git branch -m <name>
+2027-01-02T05:44:09.6466797Z hint:
+2027-01-02T05:44:09.6467255Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2027-01-02T05:44:09.6468159Z Initialized empty Git repository in /home/runner/work/hepta-private-ci/hepta-private-ci/compiler/.git/
+2027-01-02T05:44:09.6473161Z [command]/usr/bin/git remote add origin https://github.com/TrillionniumFoundation/Hepta
+2027-01-02T05:44:09.6524675Z ##[endgroup]
+2027-01-02T05:44:09.6525048Z ##[group]Disabling automatic garbage collection
+2027-01-02T05:44:09.6529274Z [command]/usr/bin/git config --local gc.auto 0
+2027-01-02T05:44:09.6585143Z ##[endgroup]
+2027-01-02T05:44:09.6585658Z ##[group]Setting up auth
+2027-01-02T05:44:09.6586238Z Removing SSH command configuration
+2027-01-02T05:44:09.6593584Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2027-01-02T05:44:09.6648867Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2027-01-02T05:44:09.6916004Z Removing HTTP extra header
+2027-01-02T05:44:09.6923780Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2027-01-02T05:44:09.6959220Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2027-01-02T05:44:09.7190049Z Removing includeIf entries pointing to credentials config files
+2027-01-02T05:44:09.7196610Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2027-01-02T05:44:09.7235837Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2027-01-02T05:44:09.7455712Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-b068773c-5c4e-43c2-8df6-518afbae1349.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2027-01-02T05:44:09.7503494Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/compiler/.git.path /home/runner/work/_temp/git-credentials-b068773c-5c4e-43c2-8df6-518afbae1349.config
+2027-01-02T05:44:09.7583457Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/compiler/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-b068773c-5c4e-43c2-8df6-518afbae1349.config
+2027-01-02T05:44:09.7623237Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/compiler/.git.path /github/runner_temp/git-credentials-b068773c-5c4e-43c2-8df6-518afbae1349.config
+2027-01-02T05:44:09.7662232Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/compiler/.git/worktrees/*.path /github/runner_temp/git-credentials-b068773c-5c4e-43c2-8df6-518afbae1349.config
+2027-01-02T05:44:09.7719625Z ##[endgroup]
+2027-01-02T05:44:09.7720051Z ##[group]Fetching the repository
+2027-01-02T05:44:09.7727949Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin dc7c2d68440cc030426054e19665b6f20a85290a
+2027-01-02T05:44:12.9966262Z From https://github.com/TrillionniumFoundation/Hepta
+2027-01-02T05:44:12.9967020Z  * branch            dc7c2d68440cc030426054e19665b6f20a85290a -> FETCH_HEAD
+2027-01-02T05:44:12.9977127Z [command]/usr/bin/git rev-parse --verify --quiet dc7c2d68440cc030426054e19665b6f20a85290a^{object}
+2027-01-02T05:44:13.0008959Z dc7c2d68440cc030426054e19665b6f20a85290a
+2027-01-02T05:44:13.0013964Z ##[endgroup]
+2027-01-02T05:44:13.0014347Z ##[group]Determining the checkout info
+2027-01-02T05:44:13.0014991Z ##[endgroup]
+2027-01-02T05:44:13.0019929Z [command]/usr/bin/git sparse-checkout disable
+2027-01-02T05:44:13.0084620Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2027-01-02T05:44:13.0119993Z ##[group]Checking out the ref
+2027-01-02T05:44:13.0123612Z [command]/usr/bin/git checkout --progress --force dc7c2d68440cc030426054e19665b6f20a85290a
+2027-01-02T05:44:13.3620067Z Note: switching to 'dc7c2d68440cc030426054e19665b6f20a85290a'.
+2027-01-02T05:44:13.3620905Z 
+2027-01-02T05:44:13.3621337Z You are in 'detached HEAD' state. You can look around, make experimental
+2027-01-02T05:44:13.3622083Z changes and commit them, and you can discard any commits you make in this
+2027-01-02T05:44:13.3622821Z state without impacting any branches by switching back to a branch.
+2027-01-02T05:44:13.3623308Z 
+2027-01-02T05:44:13.3623671Z If you want to create a new branch to retain commits you create, you may
+2027-01-02T05:44:13.3624347Z do so (now or later) by using -c with the switch command. Example:
+2027-01-02T05:44:13.3624787Z 
+2027-01-02T05:44:13.3625041Z   git switch -c <new-branch-name>
+2027-01-02T05:44:13.3625389Z 
+2027-01-02T05:44:13.3625634Z Or undo this operation with:
+2027-01-02T05:44:13.3625967Z 
+2027-01-02T05:44:13.3626202Z   git switch -
+2027-01-02T05:44:13.3626598Z 
+2027-01-02T05:44:13.3626976Z Turn off this advice by setting config variable advice.detachedHead to false
+2027-01-02T05:44:13.3627742Z 
+2027-01-02T05:44:13.3628272Z HEAD is now at dc7c2d6 Merge validated HIA module compiler, installed worker and explicit workspace development
+2027-01-02T05:44:13.3645845Z ##[endgroup]
+2027-01-02T05:44:13.3694709Z [command]/usr/bin/git log -1 --format=%H
+2027-01-02T05:44:13.3725070Z dc7c2d68440cc030426054e19665b6f20a85290a
+2027-01-02T05:44:13.3733046Z ##[group]Removing auth
+2027-01-02T05:44:13.3733374Z Removing SSH command configuration
+2027-01-02T05:44:13.3736016Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2027-01-02T05:44:13.3771645Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2027-01-02T05:44:13.3984687Z Removing HTTP extra header
+2027-01-02T05:44:13.3988696Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2027-01-02T05:44:13.4025938Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2027-01-02T05:44:13.4236261Z Removing includeIf entries pointing to credentials config files
+2027-01-02T05:44:13.4239519Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2027-01-02T05:44:13.4268966Z includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/compiler/.git.path
+2027-01-02T05:44:13.4270258Z includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/compiler/.git/worktrees/*.path
+2027-01-02T05:44:13.4270921Z includeif.gitdir:/github/workspace/compiler/.git.path
+2027-01-02T05:44:13.4271278Z includeif.gitdir:/github/workspace/compiler/.git/worktrees/*.path
+2027-01-02T05:44:13.4282979Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/compiler/.git.path
+2027-01-02T05:44:13.4311264Z /home/runner/work/_temp/git-credentials-b068773c-5c4e-43c2-8df6-518afbae1349.config
+2027-01-02T05:44:13.4321339Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/compiler/.git.path /home/runner/work/_temp/git-credentials-b068773c-5c4e-43c2-8df6-518afbae1349.config
+2027-01-02T05:44:13.4838814Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/compiler/.git/worktrees/*.path
+2027-01-02T05:44:13.4872168Z /home/runner/work/_temp/git-credentials-b068773c-5c4e-43c2-8df6-518afbae1349.config
+2027-01-02T05:44:13.4881870Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/compiler/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-b068773c-5c4e-43c2-8df6-518afbae1349.config
+2027-01-02T05:44:13.5481928Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/compiler/.git.path
+2027-01-02T05:44:13.5513924Z /github/runner_temp/git-credentials-b068773c-5c4e-43c2-8df6-518afbae1349.config
+2027-01-02T05:44:13.5522162Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/compiler/.git.path /github/runner_temp/git-credentials-b068773c-5c4e-43c2-8df6-518afbae1349.config
+2027-01-02T05:44:13.5643563Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/compiler/.git/worktrees/*.path
+2027-01-02T05:44:13.5672635Z /github/runner_temp/git-credentials-b068773c-5c4e-43c2-8df6-518afbae1349.config
+2027-01-02T05:44:13.5678695Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/compiler/.git/worktrees/*.path /github/runner_temp/git-credentials-b068773c-5c4e-43c2-8df6-518afbae1349.config
+2027-01-02T05:44:13.5903832Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2027-01-02T05:44:13.6127004Z Removing credentials config '/home/runner/work/_temp/git-credentials-b068773c-5c4e-43c2-8df6-518afbae1349.config'
+2027-01-02T05:44:13.6135852Z ##[endgroup]
+2027-01-02T05:44:13.6269091Z ##[group]Run python3 -m venv "$RUNNER_TEMP/point-python"
+2027-01-02T05:44:13.6269505Z [36;1mpython3 -m venv "$RUNNER_TEMP/point-python"[0m
+2027-01-02T05:44:13.6270094Z [36;1m"$RUNNER_TEMP/point-python/bin/python" -m pip install --only-binary=:all: --report "$RUNNER_TEMP/point-python-dependencies.json" numpy==2.3.5[0m
+2027-01-02T05:44:13.6315230Z shell: /usr/bin/bash -e {0}
+2027-01-02T05:44:13.6315449Z env:
+2027-01-02T05:44:13.6315662Z   SOURCE_SHA: cce60240979b8101f9aafe4dff83be95592b15c2
+2027-01-02T05:44:13.6315947Z   PYTHONDONTWRITEBYTECODE: 1
+2027-01-02T05:44:13.6316171Z ##[endgroup]
+2027-01-02T05:44:17.6656455Z Collecting numpy==2.3.5
+2027-01-02T05:44:17.7203428Z   Downloading numpy-2.3.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (62 kB)
+2027-01-02T05:44:17.7507548Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 62.1/62.1 kB 1.8 MB/s eta 0:00:00
+2027-01-02T05:44:17.7725791Z Downloading numpy-2.3.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (16.6 MB)
+2027-01-02T05:44:17.9868336Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.6/16.6 MB 69.1 MB/s eta 0:00:00
+2027-01-02T05:44:18.0231467Z Installing collected packages: numpy
+2027-01-02T05:44:19.4620898Z Successfully installed numpy-2.3.5
+2027-01-02T05:44:19.5571963Z ##[group]Run "$RUNNER_TEMP/point-python/bin/python" -B \
+2027-01-02T05:44:19.5572336Z [36;1m"$RUNNER_TEMP/point-python/bin/python" -B \[0m
+2027-01-02T05:44:19.5572769Z [36;1m  "$GITHUB_WORKSPACE/source/research/hcsn/stem_weight_programming_20270101/point_native_v2/run.py" \[0m
+2027-01-02T05:44:19.5573285Z [36;1m  --repo "$GITHUB_WORKSPACE/source" --source-sha "$SOURCE_SHA" \[0m
+2027-01-02T05:44:19.5573618Z [36;1m  --compiler "$GITHUB_WORKSPACE/compiler" \[0m
+2027-01-02T05:44:19.5573922Z [36;1m  --execution-id "$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" \[0m
+2027-01-02T05:44:19.5574245Z [36;1m  --output "$RUNNER_TEMP/point-native-qualification"[0m
+2027-01-02T05:44:19.5612335Z shell: /usr/bin/bash -e {0}
+2027-01-02T05:44:19.5612562Z env:
+2027-01-02T05:44:19.5612780Z   SOURCE_SHA: cce60240979b8101f9aafe4dff83be95592b15c2
+2027-01-02T05:44:19.5613059Z   PYTHONDONTWRITEBYTECODE: 1
+2027-01-02T05:44:19.5613265Z ##[endgroup]
+2027-01-02T05:44:24.4322210Z {"admission_sha256": "70f5eb9a3ce515197ef84915047be4c4192b3f9b38f6a4f723d69e70b79b839c", "application_runs": 0, "automatic_retries": 0, "build_artifact_sha256": "196130bc02985c9e0a95122c3e5ec5c5a010d216ef4e96ef2c477e35bbe78b12", "elapsed_ns": 4805313833, "execution": {"event": "pull_request", "event_sha256": "64d2a26dd1473b2bbfb4ec7fbd2fca3864a4fe8664b7fc38a9ae6cfda5c29253", "run_attempt": "1", "run_id": "53255456284", "site": "GitHub Actions"}, "execution_id": "53255456284-1", "numpy": "2.3.5", "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]", "qualification_result_sha256": "2a763a5f6abdefaa73f120c4d99c81309e2ca4c827137048f845a45b60b0da6f", "schema": "hepta.object-point.one-shot-run.v1", "source_sha": "cce60240979b8101f9aafe4dff83be95592b15c2", "status": "passed", "totals": {"adapter_ffi_calls": 9432, "invalid_geometry": 90, "invalid_python_types": 27, "loader_refusals": 6, "raw_abi_calls": 13, "valid_points": 4716, "wrong_model_refusals": 18}}
+2027-01-02T05:44:24.4504432Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2027-01-02T05:44:24.4504783Z with:
+2027-01-02T05:44:24.4504993Z   name: point-native-qualification-53255456284-1
+2027-01-02T05:44:24.4505467Z   path: /home/runner/work/_temp/point-native-qualification/
+/home/runner/work/_temp/point-python-dependencies.json
+
+2027-01-02T05:44:24.4505896Z   if-no-files-found: warn
+2027-01-02T05:44:24.4506095Z   retention-days: 30
+2027-01-02T05:44:24.4506282Z   compression-level: 6
+2027-01-02T05:44:24.4506470Z   overwrite: false
+2027-01-02T05:44:24.4506656Z   include-hidden-files: false
+2027-01-02T05:44:24.4506861Z env:
+2027-01-02T05:44:24.4507067Z   SOURCE_SHA: cce60240979b8101f9aafe4dff83be95592b15c2
+2027-01-02T05:44:24.4507324Z   PYTHONDONTWRITEBYTECODE: 1
+2027-01-02T05:44:24.4507541Z ##[endgroup]
+2027-01-02T05:44:24.5925421Z (node:2646) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2027-01-02T05:44:24.5926181Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2027-01-02T05:44:24.6053804Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2027-01-02T05:44:24.6055991Z The least common ancestor is /home/runner/work/_temp. This will be the root directory of the artifact
+2027-01-02T05:44:24.6056622Z With the provided path, there will be 47 files uploaded
+2027-01-02T05:44:24.6061657Z Artifact name is valid!
+2027-01-02T05:44:24.6061957Z Root directory input is valid!
+2027-01-02T05:44:24.8646429Z Beginning upload of artifact content to blob storage
+2027-01-02T05:44:24.9757611Z (node:2646) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2027-01-02T05:44:25.2533238Z Uploaded bytes 628124
+2027-01-02T05:44:25.2920155Z Finished uploading artifact content to blob storage!
+2027-01-02T05:44:25.2921130Z SHA256 digest of uploaded artifact zip is 0a12fcba74981358198566966c60295f77857e49d668c7ecb4bb68ec2679d6ab
+2027-01-02T05:44:25.2922272Z Finalizing artifact upload
+2027-01-02T05:44:25.6086814Z Artifact point-native-qualification-53255456284-1.zip successfully finalized. Artifact ID 18449060590
+2027-01-02T05:44:25.6087935Z Artifact point-native-qualification-53255456284-1 has been successfully uploaded! Final size is 628124 bytes. Artifact ID is 18449060590
+2027-01-02T05:44:25.6093006Z Artifact download URL: https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/53255456284/artifacts/18449060590
+2027-01-02T05:44:25.6286316Z Post job cleanup.
+2027-01-02T05:44:25.7021034Z [command]/usr/bin/git version
+2027-01-02T05:44:25.7046336Z git version 2.56.1
+2027-01-02T05:44:25.7079150Z Temporarily overriding HOME='/home/runner/work/_temp/f30f7a84-1d4e-428e-bc76-5ec807a8d8c7' before making global git config changes
+2027-01-02T05:44:25.7080234Z Adding repository directory to the temporary git global config as a safe directory
+2027-01-02T05:44:25.7083720Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/hepta-private-ci/hepta-private-ci/compiler
+2027-01-02T05:44:25.7122255Z Removing SSH command configuration
+2027-01-02T05:44:25.7124859Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2027-01-02T05:44:25.7159851Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2027-01-02T05:44:25.7399232Z Removing HTTP extra header
+2027-01-02T05:44:25.7411317Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2027-01-02T05:44:25.7453136Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2027-01-02T05:44:25.7683977Z Removing includeIf entries pointing to credentials config files
+2027-01-02T05:44:25.7693135Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2027-01-02T05:44:25.7770687Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2027-01-02T05:44:25.8148833Z Post job cleanup.
+2027-01-02T05:44:25.8921345Z [command]/usr/bin/git version
+2027-01-02T05:44:25.8943975Z git version 2.56.1
+2027-01-02T05:44:25.8982366Z Temporarily overriding HOME='/home/runner/work/_temp/a8247825-6ddb-40ba-8fa3-b77e2c6a2569' before making global git config changes
+2027-01-02T05:44:25.8983364Z Adding repository directory to the temporary git global config as a safe directory
+2027-01-02T05:44:25.8988333Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/hepta-private-ci/hepta-private-ci/source
+2027-01-02T05:44:25.9024843Z Removing SSH command configuration
+2027-01-02T05:44:25.9032011Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2027-01-02T05:44:25.9066622Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2027-01-02T05:44:25.9430824Z Removing HTTP extra header
+2027-01-02T05:44:25.9437038Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2027-01-02T05:44:25.9479066Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2027-01-02T05:44:25.9823278Z Removing includeIf entries pointing to credentials config files
+2027-01-02T05:44:25.9829967Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2027-01-02T05:44:25.9874004Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2027-01-02T05:44:26.0331607Z Cleaning up orphan processes
+2027-01-02T05:44:26.0692230Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

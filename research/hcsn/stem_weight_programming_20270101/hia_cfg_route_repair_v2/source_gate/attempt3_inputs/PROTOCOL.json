@@ -1,0 +1,40 @@
+{
+  "schema": "hepta.hia-cfg-source-gate.protocol.v3",
+  "source_commit": "d48cd2fd8882f81776483978b5e06a5a5db78ed4",
+  "source_tree": "a466e27a663294edc0677a6fc4fa56b8b504b21b",
+  "commands": [
+    [
+      "python",
+      "-I",
+      "-B",
+      "hia/tests/test_consumer_manifest_routes.py",
+      "PythonConsumerSourceRevisionTests"
+    ],
+    [
+      "python",
+      "-I",
+      "-B",
+      "hia/tests/test_validation_matrix.py",
+      "MatrixTests.test_current_complete_matrix_covers_core_both_modes_and_sdk_default",
+      "MatrixTests.test_current_manifest_modes_cover_the_same_union_and_archive_is_explicit"
+    ],
+    [
+      "python",
+      "-I",
+      "-B",
+      "hia/tests/test_gaussian_pairwise_registration.py",
+      "GaussianRegistrationControls.test_actual_independent_optional_route_and_both_complete_commands"
+    ]
+  ],
+  "timeout_seconds_per_command": 120,
+  "predecessor": {
+    "commit": "c396467123b111bf109374bacaa02330f144f59e",
+    "archive_sha256": "74628019335c520b661386196615ec4e78572a631f6a9886db6e2efb889bc4f7",
+    "outcome": "Consumer 42 passed; Matrix 2 errors among 57 and Gaussian 1 error among 20 from one stale Python current-source descriptor. Earlier Phase30/Memory5/composition8 passed."
+  },
+  "source_change": "One reviewed Python route current source descriptor plus provenance note; two new test methods registered in the existing source entry. No validator, ABI, selector, HIA or native arithmetic changes.",
+  "execution": "One create-only attempt, full stdout/stderr, actual input identities before/after. Only the two new controls and three previously failed methods; no repeat of passed methods.",
+  "gate_success": "All three commands exit zero with actual 2/2/1 unittest counts. No claim of a complete final-tree suite execution or transferred native qualification.",
+  "retry": "No retry inside this attempt. Preserve every failure before changes.",
+  "current_status": "source and protocol frozen before execution"
+}

@@ -85,37 +85,68 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y build-essential binutils pkg-config
-      - name: Prepare the pinned native source CLI from cold sources
+      - name: Build and admit the locked native selfhost artifacts
+        shell: bash
         run: |
-          python3 -B hia/native_source_preparation.py \
-            --hepta-root "$GITHUB_WORKSPACE/compiler" \
-            --output "$RUNNER_TEMP/hia-ndu-preparation"
-      - name: Build and admit the current HIA native artifacts
-        run: |
+          set -euo pipefail
+          # The complete lock includes Gaussian's explicit allocator profile.
+          # It uses native B1/B2/B3 compilation and checked GNU postprocessing.
           python3 -B hia/build.py \
             --hepta-root "$GITHUB_WORKSPACE/compiler" \
             --output "$RUNNER_TEMP/hia-ndu-native" \
-            --native-source-producer "$RUNNER_TEMP/hia-ndu-preparation/selection.json" \
-            --native-source-layout hia/native_source_layout.selection.json \
-            --native-archive hia/native_archive.selection.json \
-            --native-elf-naming hia/native_elf_naming.selection.json \
-            --native-elf-shared hia/native_elf_shared.selection.json
+            2>&1 | tee "$RUNNER_TEMP/hia-ndu-native-build.log"
           python3 -B - <<'PY'
-          import json, os, sys
+          import hashlib, json, os, sys
           from pathlib import Path
-          sys.path.insert(0, str(Path("hia").resolve()))
-          import native_source_preparation as preparation
+          hia = Path("hia").resolve()
+          sys.path[:0] = [str(hia), str(hia / "tests")]
+          from native_archive_backend import LEGACY as ARCHIVE
+          from native_elf_naming_backend import LEGACY as NAMING
+          from native_elf_shared_backend import LEGACY as SHARED
+          from test_network_host_abi import native_inputs
           temporary = Path(os.environ["RUNNER_TEMP"])
-          compiler = Path(os.environ["GITHUB_WORKSPACE"]) / "compiler"
-          prepared = temporary / "hia-ndu-preparation"
           native = temporary / "hia-ndu-native"
-          report, _ = preparation.capture(
-              prepared, prepared / "selection.json", compiler, native,
-              temporary / "hia-ndu-custody")
-          (temporary / "hia-ndu-native-custody.json").write_text(json.dumps(report, indent=2) + "\n")
+          raw = (native / "build.json").read_bytes()
+          build = json.loads(raw)
+          report = {
+              "schema": "hepta.hia.ndu.native-selfhost-custody.v1",
+              "status": "checking",
+              "native_source_cli_selected": False,
+              "whole_native_delivery_qualified": False,
+          }
+          try:
+              expected = {
+                  "build_mode": "native-selfhost",
+                  "archive_backend": ARCHIVE,
+                  "object_naming": NAMING,
+                  "shared_linking": SHARED,
+              }
+              if any(build.get(key) != value for key, value in expected.items()):
+                  raise ValueError("bridge requires the explicit native-selfhost GNU profile")
+              native_inputs(
+                  native / "network_host.so", hia / "network_host.hepta",
+                  "current-locked", report)
+              if report["inputs"][str(native / "build.json")] != hashlib.sha256(raw).hexdigest():
+                  raise ValueError("native build report changed during admission")
+              for filename, expected_digest in report["inputs"].items():
+                  if hashlib.sha256(Path(filename).read_bytes()).hexdigest() != expected_digest:
+                      raise ValueError("native input changed during custody: " + filename)
+              report["postprocessing"] = expected
+              report["status"] = "passed"
+          finally:
+              (temporary / "hia-ndu-native-custody.json").write_text(
+                  json.dumps(report, indent=2) + "\n")
           with open(os.environ["GITHUB_ENV"], "a") as output:
               print("CODEX_HIA_NATIVE_LIB_DIR=" + str(native), file=output)
           PY
+      - name: Check complete current build admission and original refusal controls
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -B hia/tests/test_current_build_admission.py \
+            --artifacts "$RUNNER_TEMP/hia-ndu-native" \
+            --report "$RUNNER_TEMP/hia-ndu-build-admission.json" \
+            2>&1 | tee "$RUNNER_TEMP/hia-ndu-build-admission.log"
       - name: Bind actual source and compiler identity
         shell: bash
         run: |
@@ -277,9 +308,7 @@ jobs:
           path: |
             ${{ runner.temp }}/hia-ndu-*.json
             ${{ runner.temp }}/hia-ndu-*.log
-            ${{ runner.temp }}/hia-ndu-preparation/**
             ${{ runner.temp }}/hia-ndu-native/**
-            ${{ runner.temp }}/hia-ndu-custody/**
           if-no-files-found: error
       - name: Check the worktree remains clean
         if: always()

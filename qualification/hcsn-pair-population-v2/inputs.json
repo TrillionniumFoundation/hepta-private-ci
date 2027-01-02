@@ -1,0 +1,86 @@
+{
+  "schema": "hepta.pair-population.hosted-qualification.v1",
+  "base_commit": "9243a9d427004f99cf7dbb26723aa75b328fa148",
+  "source_baseline": "ff7a0dc462821bdfc168728f29168cc189846fab",
+  "files": {
+    "codex-rs/hepta-neuron/src/cell_kernel.rs": {
+      "bytes": 5480,
+      "sha256": "6c4d90274d7a2252a195e89313f83713cf15e614f228ceb90adc243e48571d68"
+    },
+    "codex-rs/hepta-neuron/src/cell_mixed.rs": {
+      "bytes": 12534,
+      "sha256": "b081c6d3da4ed54ff421fd383d91f18113200a867fdd09c339f8cc009b05a650"
+    },
+    "codex-rs/hepta-neuron/src/cell_phase_pair_clone_tests.rs": {
+      "bytes": 13480,
+      "sha256": "93e00434e243297c5c7ff8736c743387707f5e38da3c14ee332f5c9f17dea75d"
+    },
+    "codex-rs/hepta-neuron/src/cell_phase_pair_mixed_journal_tests.rs": {
+      "bytes": 19145,
+      "sha256": "ee064e30eebaa375a040302782da3afbdc611ed557d99aef3da88987ad3b1f07"
+    },
+    "codex-rs/hepta-neuron/src/cell_population_pair_clone_rejection_tests.rs": {
+      "bytes": 4527,
+      "sha256": "7552ad95459d248dc8c3b8ba79d13b3a0b60fa49c4d10e46c72dad202167b895"
+    },
+    "codex-rs/hepta-neuron/src/cell_population_pair_clone_tests.rs": {
+      "bytes": 6065,
+      "sha256": "361372b3c9b8e7fb2df961ff434d50f726ccf591d298f4dfa6f16e2765815c55"
+    },
+    "codex-rs/hepta-neuron/src/cell_population_pair_genesis.rs": {
+      "bytes": 3316,
+      "sha256": "6cf1afe06679d1f1740e705fe2ca7cd8c0964779adce6055cc432d6186cd14a2"
+    },
+    "codex-rs/hepta-neuron/src/cell_population_pair_value_recovery_tests.rs": {
+      "bytes": 8140,
+      "sha256": "7cde574b1e880a052d37db35a5b7df75a6ec9fcea2a86e8214a11afeec1d281a"
+    },
+    "codex-rs/hepta-neuron/src/cell_population_pair_value_tests.rs": {
+      "bytes": 5875,
+      "sha256": "855e200a2e73aa4f99fa70493ec795639e4c1782ea39c639e96cb1ea0f2162dd"
+    },
+    "codex-rs/hepta-neuron/src/cell_population_pair_value.rs": {
+      "bytes": 2540,
+      "sha256": "1918008aa4662ef0c287ec9011e4612c3e8cdc95f3db462dedbab085457fd8ff"
+    },
+    "codex-rs/hepta-neuron/src/cell_population.rs": {
+      "bytes": 11748,
+      "sha256": "8b14964ac48d93aac68e27f94172f3b1ba6d369fbb7891cf31e4eabf307e1c5f"
+    },
+    "codex-rs/hepta-neuron/src/phase_pair_program.rs": {
+      "bytes": 12792,
+      "sha256": "c827b5efdf1360abf60716ca03b44c7a8d21a5c5c3d1cb556568d61fda1a1e3b"
+    }
+  },
+  "expected_targeted_tests": [
+    "phase_pair_population_value_reads_original_commit_peer_progress_and_cold_reopen",
+    "phase_pair_population_value_role_mixed_contexts_reject_cross_partition_advice",
+    "phase_pair_population_value_pending_recovery_retains_cost_and_invalidates_old_state",
+    "phase_pair_population_value_rejects_wrong_identity_head_clock_tampering_and_reset",
+    "phase_pair_population_value_checks_current_independent_witness_on_every_read",
+    "phase_pair_population_clone_advances_branches_reads_value_and_reopens_exactly",
+    "phase_pair_population_clone_refuses_pending_wrong_source_and_wrong_cold_witness"
+  ],
+  "support_files": [
+    "AGENTS.md",
+    "justfile",
+    ".github/actions/setup-ci/action.yml",
+    "codex-rs/rust-toolchain.toml",
+    "codex-rs/Cargo.toml",
+    "codex-rs/Cargo.lock",
+    "codex-rs/.config/nextest.toml",
+    "codex-rs/hepta-neuron/Cargo.toml",
+    "codex-rs/hepta-neuron/BUILD.bazel",
+    "codex-rs/hepta-neuron/fixtures/phase_pair_numeric_v1.json",
+    "codex-rs/hepta-neuron/fixtures/phase_pair_program_selector_v1.json",
+    "codex-rs/hepta-neuron/fixtures/phase_pair_gate_value_v1.json",
+    "scripts/hepta_ci_exec.py",
+    "scripts/run-nextest.py",
+    "scripts/format.py",
+    "scripts/hepta_ci_history.py",
+    "qualification/hcsn-pair-population-v2/run.py",
+    "qualification/hcsn-pair-population-v2/inputs.json",
+    "qualification/hcsn-pair-population-v2/README.md",
+    ".github/workflows/hepta-pair-population-qualification.yml"
+  ]
+}

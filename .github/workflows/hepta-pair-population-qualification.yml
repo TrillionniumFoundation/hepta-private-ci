@@ -1,0 +1,72 @@
+name: Pair population scoped qualification
+
+on:
+  pull_request:
+    types: [opened]
+    paths:
+      - ".github/workflows/hepta-pair-population-qualification.yml"
+      - "qualification/hcsn-pair-population-v2/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pair-population-${{ github.event.pull_request.head.sha || github.sha }}
+  cancel-in-progress: false
+
+env:
+  SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+  BASE_SHA: 9243a9d427004f99cf7dbb26723aa75b328fa148
+  PYTHONDONTWRITEBYTECODE: "1"
+  CARGO_BUILD_JOBS: "2"
+  CARGO_INCREMENTAL: "0"
+  CARGO_PROFILE_DEV_DEBUG: "0"
+  CARGO_PROFILE_TEST_DEBUG: "0"
+
+jobs:
+  qualify:
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - name: Checkout exact source
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Retain initial identity and qualification protocol
+        shell: bash
+        run: |
+          set -euo pipefail
+          PAIR_OUT="$RUNNER_TEMP/pair-population-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          printf 'PAIR_OUT=%s\n' "$PAIR_OUT" >> "$GITHUB_ENV"
+          mkdir -p "$PAIR_OUT/protocol"
+          git show --no-patch --format=fuller HEAD > "$PAIR_OUT/checkout.txt"
+          cp qualification/hcsn-pair-population-v2/* "$PAIR_OUT/protocol/"
+          cp .github/workflows/hepta-pair-population-qualification.yml "$PAIR_OUT/protocol/"
+      - name: Fetch the exact formatting baseline
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/hepta_ci_history.py --with-blobs --commit "$BASE_SHA"
+      - uses: ./.github/actions/setup-ci
+      - uses: dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489
+        with:
+          toolchain: "1.96.0"
+          components: clippy,rustfmt
+      - uses: taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532
+        with:
+          tool: nextest@0.9.103
+      - name: Test once, then retain scoped fix and format results
+        run: >-
+          python3 -B qualification/hcsn-pair-population-v2/run.py
+          --source "$SOURCE_SHA" --output "$PAIR_OUT"
+      - name: Retain full command logs, evidence and final source
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: pair-population-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/pair-population-${{ github.run_id }}-${{ github.run_attempt }}/
+          if-no-files-found: error
+          retention-days: 30

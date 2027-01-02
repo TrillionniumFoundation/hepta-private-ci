@@ -1,0 +1,26 @@
+{
+  "schema": "hepta.hia-cfg-source-gate.protocol.v4",
+  "source_commit": "fdeedd1e00a88a1e1aae9b0ba10bdfa2d98d613c",
+  "source_tree": "2295075172a661fd971ce374c4ec2cf676f82344",
+  "commands": [
+    [
+      "python",
+      "-I",
+      "-B",
+      "hia/tests/test_consumer_manifest_routes.py",
+      "GaussianCfgSourceRevisionTests.test_twelve_complete_images_and_unchanged_unknown_paths",
+      "GaussianCfgSourceRevisionTests.test_memory_receipt_tracks_actual_bytes_before_historical_comparison"
+    ]
+  ],
+  "timeout_seconds_per_command": 120,
+  "predecessor": {
+    "commit": "188b88bb56091a7f3ec79028c0a8d8d701b964a6",
+    "archive_sha256": "fbe55beb1fd19e2d7a6c8c83ed7272014052d0d1ab1b317f7f6eaa85f284718b",
+    "outcome": "Five new or previously failing Python source methods passed; not repeated."
+  },
+  "source_change": "Exact 44bb Windows BUILD export successor and its complete source inverse; helper only replaces the new exact manifest hash.",
+  "execution": "One create-only attempt of two existing affected source methods; no native compile, ABI execution, numerical forward, full-suite rerun or source modifications.",
+  "gate_success": "Command exits zero with actual two tests. Full twelve source identities, tamper rejection and 64 actual Memory input hashes are exercised. No native qualification or claim that final main has passed.",
+  "retry": "No retry in this attempt; preserve first failure.",
+  "current_status": "frozen before invocation"
+}

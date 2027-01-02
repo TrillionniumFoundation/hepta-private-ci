@@ -161,6 +161,10 @@ impl PhasePairProgramCheckpointV1 {
 impl sealed::Checkpoint for PhasePairProgramCheckpointV1 {}
 
 impl CellCheckpointV1 for PhasePairProgramCheckpointV1 {
+    fn as_phase_pair_checkpoint(&self) -> Result<&Self, CellExecutionError> {
+        Ok(self)
+    }
+
     fn digest(&self) -> Digest32 {
         self.digest
     }

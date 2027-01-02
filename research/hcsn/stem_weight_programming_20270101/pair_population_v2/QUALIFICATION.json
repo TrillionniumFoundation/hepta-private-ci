@@ -1,0 +1,81 @@
+{
+  "schema": "hepta.pair-population.qualification.v2",
+  "run_id": 53251113773,
+  "job_id": 164908393777,
+  "attempt": 1,
+  "event": "pull_request",
+  "pr": 8949,
+  "qualified_source": {
+    "commit": "98a1542106a0aa3492ce0259bce11abb43a2bdd5",
+    "dirty": false,
+    "parents": [
+      "245ee089e9db010c12b0323c81d7ea0fe097ebba"
+    ],
+    "tree": "5d9dce2ed9275b773d8b70d4a43dfec1e9c44252"
+  },
+  "package_source_unchanged": true,
+  "original_source_freeze": {
+    "bytes": 9555,
+    "sha256": "d7de301929c34a7609f96235802b6dbfd6cd3cdaf64c4d307bb1a14d1645d4d3",
+    "source_baseline": "ff7a0dc462821bdfc168728f29168cc189846fab",
+    "object_chain_base": "9243a9d427004f99cf7dbb26723aa75b328fa148"
+  },
+  "input_protocol_sha256": "f96f550e6a2fab7da8e82539a8261119991b2a0b98b802817851e799895783ee",
+  "targeted": {
+    "passed": 7,
+    "failed": 0,
+    "skipped": 581,
+    "exit_code": 0,
+    "log_bytes": 172378,
+    "log_sha256": "42f1fa1b86c91eb5160ad2efda455eb96bf7579851a54b264d8749451d5d3d30"
+  },
+  "package": {
+    "passed": 587,
+    "failed": 0,
+    "skipped": 1,
+    "exit_code": 0,
+    "log_bytes": 404621,
+    "log_sha256": "3bfa8bd7c87d7ae7ec88e202ff8cb3e01762a07c3794406d338d6c7789d76893"
+  },
+  "counts_are_not_additive": true,
+  "package_skip": {
+    "name": "multimodal_f32_input::tests::e64::saved_e64_unit_words_pass_existing_stem_and_one_shared_call_per_packet",
+    "reason": "requires the original E64 private ZIP fixture and its accepted whole SHA256",
+    "source_path": "codex-rs/hepta-neuron/src/multimodal_f32_e64_tests.rs",
+    "source_git_blob": "4d3d5a2f3943b19dfd6df5853cfae5b84c83aae3"
+  },
+  "retries": 0,
+  "fix_exit_code": 0,
+  "fmt_exit_code": 0,
+  "final_bytes_tested": false,
+  "tests_after_fix_fmt": false,
+  "formatted_source_commit": "f0ebcef272150064cd82cec63cfba8fb4fe10e8f",
+  "formatted_source_tree": "f05459ce1425ab974cb78ffef0118e085c219acc",
+  "event_scope_commit": "67c947f284cac543c30e90db3cb3c580d8bb479e",
+  "event_scope_tree": "1ad515fe7b0b9fd5b269cb50b51bcea546614d31",
+  "format_change": {
+    "files": 6,
+    "additions": 342,
+    "deletions": 104,
+    "changed_lines": 446,
+    "production": "formatting and trailing commas only",
+    "test_only_fix": "remove the clone of an input not used again"
+  },
+  "optional_junit_retained": false,
+  "artifact": {
+    "id": 18446683995,
+    "name": "pair-population-53251113773-1",
+    "bytes": 2351443,
+    "sha256": "4f25ad6d041d6e80b68496d2dcd8ce3815444aa0a559edddba4136ff22efb91c",
+    "git_blob": "755320b900fe22a101a2252ea4d55ff49c89c401",
+    "entries": 175,
+    "unpacked_bytes": 3889463,
+    "path": "qualification_53251113773_attempt1.zip"
+  },
+  "boundaries": [
+    "source-head default neuron package, not prospective-merge qualification",
+    "no HIA feature gate or device execution",
+    "later source heads do not inherit the qualified head's green status",
+    "the package regression count includes the seven targeted tests and existing tests"
+  ]
+}

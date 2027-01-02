@@ -1,0 +1,268 @@
+{
+  "counts": {
+    "actual_point_ffi_returns": 23,
+    "actual_program_ffi_returns": 36,
+    "injected_point_returns": 1,
+    "injected_program_returns": 1,
+    "point_transport_calls": 24,
+    "program_transport_calls": 37
+  },
+  "errors": [],
+  "github_records": {
+    "bytes": 10345,
+    "sha256": "ee3a3c5f6d8a34dd1c67455cad7438de447fe65b78b03c2c70e2892cccb2f53a"
+  },
+  "groups": {
+    "AUTHORITY": {
+      "after": {
+        "bytes": 392,
+        "sha256": "e35e816fc13af164080d3c074f536f01550a0ec13a2eef2c958b0cacf49326ba"
+      },
+      "before": {
+        "bytes": 392,
+        "sha256": "e35e816fc13af164080d3c074f536f01550a0ec13a2eef2c958b0cacf49326ba"
+      },
+      "byte_equal": true
+    },
+    "LEGACY_INPUTS": {
+      "after": {
+        "bytes": 3742,
+        "sha256": "d5ece0e6e32c28705380d2dda2871be41dd3e30c53de4921474a96f765acf42b"
+      },
+      "before": {
+        "bytes": 3742,
+        "sha256": "d5ece0e6e32c28705380d2dda2871be41dd3e30c53de4921474a96f765acf42b"
+      },
+      "byte_equal": true
+    },
+    "LEGACY_RUNTIME": {
+      "after": {
+        "bytes": 2387,
+        "sha256": "ac7882e2bf248cd6eb45847189945fc899f4553ba6d1b6dec0d2df5373bf070d"
+      },
+      "before": {
+        "bytes": 2387,
+        "sha256": "ac7882e2bf248cd6eb45847189945fc899f4553ba6d1b6dec0d2df5373bf070d"
+      },
+      "byte_equal": true
+    },
+    "NEW_SOURCE": {
+      "after": {
+        "bytes": 6752,
+        "sha256": "56249bab3ce119831b458a3b8b2b26b59ce28261f66935b89fabf284052e1dcb"
+      },
+      "before": {
+        "bytes": 6752,
+        "sha256": "56249bab3ce119831b458a3b8b2b26b59ce28261f66935b89fabf284052e1dcb"
+      },
+      "byte_equal": true
+    },
+    "POINT": {
+      "after": {
+        "bytes": 3113,
+        "sha256": "c0bd3efca96585d0cb66a5c7b8662638695862125d7b66ab084767b177b871a9"
+      },
+      "before": {
+        "bytes": 3113,
+        "sha256": "c0bd3efca96585d0cb66a5c7b8662638695862125d7b66ab084767b177b871a9"
+      },
+      "byte_equal": true
+    },
+    "REPOSITORY": {
+      "after": {
+        "bytes": 311,
+        "sha256": "6b9935022b98b770936979c85e9cc95bc57782d8d628618b8f7614d41974eca9"
+      },
+      "before": {
+        "bytes": 311,
+        "sha256": "6b9935022b98b770936979c85e9cc95bc57782d8d628618b8f7614d41974eca9"
+      },
+      "byte_equal": true
+    },
+    "RUNTIME": {
+      "after": {
+        "bytes": 2643,
+        "sha256": "d03ca6ce958db1492b063a9fafd9a43ec24596287452a4d9f8439fff61f2a68f"
+      },
+      "before": {
+        "bytes": 2643,
+        "sha256": "d03ca6ce958db1492b063a9fafd9a43ec24596287452a4d9f8439fff61f2a68f"
+      },
+      "byte_equal": true
+    }
+  },
+  "job_id": 164949611771,
+  "manifest_files": 31,
+  "materialization": {
+    "builds": 0,
+    "integer_archive_sha256": "1d5ab28192dbdea8555e5a1c81fb50c15c9dffb6fe8fef13b80515684d4d7bac",
+    "native_calls": 0,
+    "point_archive_sha256": "0a12fcba74981358198566966c60295f77857e49d668c7ecb4bb68ec2679d6ab",
+    "point_files": 22,
+    "root_admission_sha256": "1018174b19b2067314ef2da28cab594584bc31669c33a7004b5d0546cf8f945d",
+    "schema": "hepta.native-session.hosted-materialization.v1",
+    "source_files": 23,
+    "source_head": "f4b0be763390e7db7b066b75e85a13afbf5b29df",
+    "source_lock_sha256": "aa47fc2d14e3ab1cb65c7a52a10714bdcca96c23c617c85f8742d7a5c2104a00",
+    "source_tree": "6e39afef568c79c3a9080fcf83169181331de333"
+  },
+  "per_case": [
+    {
+      "delta": {
+        "actual_point_ffi_returns": 4,
+        "actual_program_ffi_returns": 6,
+        "injected_point_returns": 0,
+        "injected_program_returns": 0,
+        "point_transport_calls": 4,
+        "program_transport_calls": 6
+      },
+      "test": "__main__.main.<locals>.Cases.test_01_parent_child_handoff"
+    },
+    {
+      "delta": {
+        "actual_point_ffi_returns": 6,
+        "actual_program_ffi_returns": 8,
+        "injected_point_returns": 0,
+        "injected_program_returns": 0,
+        "point_transport_calls": 6,
+        "program_transport_calls": 8
+      },
+      "test": "__main__.main.<locals>.Cases.test_02_recovery_shared_budget_no_refill"
+    },
+    {
+      "delta": {
+        "actual_point_ffi_returns": 2,
+        "actual_program_ffi_returns": 3,
+        "injected_point_returns": 0,
+        "injected_program_returns": 0,
+        "point_transport_calls": 2,
+        "program_transport_calls": 3
+      },
+      "test": "__main__.main.<locals>.Cases.test_03_infeasible_does_not_open_future"
+    },
+    {
+      "delta": {
+        "actual_point_ffi_returns": 0,
+        "actual_program_ffi_returns": 0,
+        "injected_point_returns": 0,
+        "injected_program_returns": 0,
+        "point_transport_calls": 0,
+        "program_transport_calls": 0
+      },
+      "test": "__main__.main.<locals>.Cases.test_04_future_binding_rejected_before_any_start"
+    },
+    {
+      "delta": {
+        "actual_point_ffi_returns": 2,
+        "actual_program_ffi_returns": 4,
+        "injected_point_returns": 0,
+        "injected_program_returns": 0,
+        "point_transport_calls": 2,
+        "program_transport_calls": 4
+      },
+      "test": "__main__.main.<locals>.Cases.test_05_pending_uncertain_retains_original"
+    },
+    {
+      "delta": {
+        "actual_point_ffi_returns": 4,
+        "actual_program_ffi_returns": 4,
+        "injected_point_returns": 0,
+        "injected_program_returns": 0,
+        "point_transport_calls": 4,
+        "program_transport_calls": 4
+      },
+      "test": "__main__.main.<locals>.Cases.test_06_pending_expiry_keeps_handle_without_point"
+    },
+    {
+      "delta": {
+        "actual_point_ffi_returns": 0,
+        "actual_program_ffi_returns": 2,
+        "injected_point_returns": 0,
+        "injected_program_returns": 0,
+        "point_transport_calls": 0,
+        "program_transport_calls": 2
+      },
+      "test": "__main__.main.<locals>.Cases.test_07_invalid_clock_frame_before_ffi"
+    },
+    {
+      "delta": {
+        "actual_point_ffi_returns": 1,
+        "actual_program_ffi_returns": 2,
+        "injected_point_returns": 1,
+        "injected_program_returns": 0,
+        "point_transport_calls": 2,
+        "program_transport_calls": 2
+      },
+      "test": "__main__.main.<locals>.Cases.test_08_second_axis_failure_keeps_snapshot_charges_calls"
+    },
+    {
+      "delta": {
+        "actual_point_ffi_returns": 4,
+        "actual_program_ffi_returns": 7,
+        "injected_point_returns": 0,
+        "injected_program_returns": 1,
+        "point_transport_calls": 4,
+        "program_transport_calls": 8
+      },
+      "test": "__main__.main.<locals>.Cases.test_09_next_start_failure_keeps_pending_allows_retry"
+    }
+  ],
+  "process": {
+    "argv": [
+      "/home/runner/work/_temp/workflow-python/bin/python",
+      "-B",
+      "/home/runner/work/hepta-private-ci/hepta-private-ci/source/research/hcsn/stem_weight_programming_20270101/point_native_v2/workflow_native_v1/qualify_workflow.py",
+      "--runtime",
+      "/home/runner/work/_temp/native-workflow-hosted-attempt1/runtime",
+      "--point",
+      "/home/runner/work/_temp/native-workflow-inputs/point-run/build",
+      "--admission",
+      "/home/runner/work/_temp/native-workflow-inputs/point-run/ADMISSION.json",
+      "--integer-parent",
+      "/home/runner/work/_temp/native-workflow-inputs/source/integer/object_0",
+      "--integer-child",
+      "/home/runner/work/_temp/native-workflow-inputs/source/integer/object_1",
+      "--parent",
+      "/home/runner/work/_temp/native-workflow-inputs/source/inputs/strict_parent.json",
+      "--child",
+      "/home/runner/work/_temp/native-workflow-inputs/source/inputs/recovery_child.json",
+      "--protocol",
+      "/home/runner/work/hepta-private-ci/hepta-private-ci/source/research/hcsn/stem_weight_programming_20270101/point_native_v2/workflow_native_v1/QUALIFICATION_PROTOCOL.json",
+      "--output",
+      "/home/runner/work/_temp/native-workflow-hosted-attempt1/qualification"
+    ],
+    "cwd": "/home/runner/work/_temp/native-workflow-hosted-attempt1",
+    "elapsed_ns": 264816836,
+    "exit_code": 0,
+    "pid": 2287,
+    "python_environment": {
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHOME": null,
+      "PYTHONNOUSERSITE": "1",
+      "PYTHONPATH": null
+    },
+    "started_utc": "2027-01-02T07:12:26.125693+00:00",
+    "status": "completed",
+    "timed_out": false,
+    "timeout_seconds": 60
+  },
+  "result": {
+    "bytes": 1304,
+    "sha256": "80f4eae9d63e90a0cfd794373a19d0e6803c88ac08fa93063dd42fa6792f1569"
+  },
+  "run_attempt": 1,
+  "run_id": 53264133625,
+  "runner_elapsed_ns": 728703588,
+  "schema": "hepta.native-workflow.original-readback.v1",
+  "scope": "9 finite frozen Workflow cases; existing images reused; 2 injected returns excluded from real FFI; Python owner; no device, recompile, cross-process recovery or general RSI claim",
+  "source_head": "f4b0be763390e7db7b066b75e85a13afbf5b29df",
+  "source_tree": "6e39afef568c79c3a9080fcf83169181331de333",
+  "status": "passed",
+  "test_seconds": 0.07633912100000373,
+  "tests": 9,
+  "trace_records": 46,
+  "zip": {
+    "bytes": 72482,
+    "sha256": "0c440865a1f41e301f8c686fdf225a2a40fdfd31ab498af303ed80f30264c5cd"
+  }
+}

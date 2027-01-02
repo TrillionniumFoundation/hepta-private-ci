@@ -1,0 +1,124 @@
+{
+  "schema": "hepta.root.original-readback.v1",
+  "operation": "read existing evidence only; no model imports, forward calls, test reruns or new qualification",
+  "native": {
+    "evidence_commit": "7611b894a564bd1c969460907e9b769b29ec61fc",
+    "actual_head": "f4b0be763390e7db7b066b75e85a13afbf5b29df",
+    "actual_tree": "6e39afef568c79c3a9080fcf83169181331de333",
+    "run_id": 53264133625,
+    "run_attempt": 1,
+    "artifact_id": 18452471750,
+    "artifact_members": 34,
+    "manifest_files_checked": 31,
+    "before_after_groups": [
+      "AUTHORITY",
+      "LEGACY_INPUTS",
+      "LEGACY_RUNTIME",
+      "NEW_SOURCE",
+      "POINT",
+      "REPOSITORY",
+      "RUNTIME"
+    ],
+    "repository_inputs": 32,
+    "legacy_inputs": 23,
+    "point_inputs": 22,
+    "runtime_sources_checked": 11,
+    "trace_rows": 46,
+    "tests": 9,
+    "counts": {
+      "actual_point_ffi_returns": 23,
+      "actual_program_ffi_returns": 36,
+      "injected_point_returns": 1,
+      "injected_program_returns": 1,
+      "point_transport_calls": 24,
+      "program_transport_calls": 37
+    },
+    "process": {
+      "argv": [
+        "/home/runner/work/_temp/workflow-python/bin/python",
+        "-B",
+        "/home/runner/work/hepta-private-ci/hepta-private-ci/source/research/hcsn/stem_weight_programming_20270101/point_native_v2/workflow_native_v1/qualify_workflow.py",
+        "--runtime",
+        "/home/runner/work/_temp/native-workflow-hosted-attempt1/runtime",
+        "--point",
+        "/home/runner/work/_temp/native-workflow-inputs/point-run/build",
+        "--admission",
+        "/home/runner/work/_temp/native-workflow-inputs/point-run/ADMISSION.json",
+        "--integer-parent",
+        "/home/runner/work/_temp/native-workflow-inputs/source/integer/object_0",
+        "--integer-child",
+        "/home/runner/work/_temp/native-workflow-inputs/source/integer/object_1",
+        "--parent",
+        "/home/runner/work/_temp/native-workflow-inputs/source/inputs/strict_parent.json",
+        "--child",
+        "/home/runner/work/_temp/native-workflow-inputs/source/inputs/recovery_child.json",
+        "--protocol",
+        "/home/runner/work/hepta-private-ci/hepta-private-ci/source/research/hcsn/stem_weight_programming_20270101/point_native_v2/workflow_native_v1/QUALIFICATION_PROTOCOL.json",
+        "--output",
+        "/home/runner/work/_temp/native-workflow-hosted-attempt1/qualification"
+      ],
+      "cwd": "/home/runner/work/_temp/native-workflow-hosted-attempt1",
+      "elapsed_ns": 264816836,
+      "exit_code": 0,
+      "pid": 2287,
+      "python_environment": {
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONHOME": null,
+        "PYTHONNOUSERSITE": "1",
+        "PYTHONPATH": null
+      },
+      "started_utc": "2027-01-02T07:12:26.125693+00:00",
+      "status": "completed",
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    "result_identity": {
+      "bytes": 1304,
+      "sha256": "80f4eae9d63e90a0cfd794373a19d0e6803c88ac08fa93063dd42fa6792f1569"
+    },
+    "trace_identity": {
+      "bytes": 53734,
+      "sha256": "150dec8cd31b45e8dd81066738dbd7749c915a240f8ee1d9c93cb45e98cda6c0"
+    }
+  },
+  "compute": {
+    "tested_commit": "8529dd84be33ebec9711d938ce7d1264e15345b9",
+    "evidence_commit": "d7d27d867ecd4dfff7f037ebe0027ad8f1827796",
+    "artifact_members": 27,
+    "source_files_checked": 15,
+    "tests": 7,
+    "numeric_forwards": 19,
+    "python_dual_axis_point_readouts": 5,
+    "fault_injections": 4,
+    "reservations": 18,
+    "reserved_neural_calls": 35,
+    "reservation_by_kind": {
+      "construct": 7,
+      "observe": 6,
+      "feedback": 5
+    },
+    "budget_errors": [
+      "stale or mismatched frontier",
+      "compute consumer is closed; no task resume",
+      "budget exhausted",
+      "compute consumer is closed; no task resume",
+      "compute consumer is closed; no task resume",
+      "compute consumer is closed; no task resume",
+      "operation limit exceeded",
+      "operation limit exceeded",
+      "compute consumer is already bound"
+    ],
+    "source_before_after_equal": true,
+    "sqlite_snapshot_retained": false,
+    "result_identity": {
+      "bytes": 42504,
+      "sha256": "c8cadd9798b65c21cdae410c7588b8f74c118e7cff451bba19ce63a2f4eff523"
+    }
+  },
+  "boundaries": [
+    "native source is the pre-budget Workflow; compute budget evidence is numeric, not combined native",
+    "compute final formatting changes are reviewed separately; no test rerun after formatting",
+    "SQLite transaction effects are asserted by tests; no independent raw SQLite snapshot was retained",
+    "no device, GPU, new native compilation, cross-process workflow recovery or general RSI qualification"
+  ]
+}
