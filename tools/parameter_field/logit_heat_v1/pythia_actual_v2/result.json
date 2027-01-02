@@ -1,0 +1,844 @@
+{
+  "autoregressive_generations": 0,
+  "backbone_executions": 0,
+  "candidate_constructions": 1,
+  "checks": {
+    "existing_parent_file_unchanged": true,
+    "f32_protected_argmax": true,
+    "f32_protected_logits": true,
+    "f32_target_margin": true,
+    "f64_protected_argmax": true,
+    "f64_protected_logits": true,
+    "f64_target_interpolation": true,
+    "f64_target_margin": true,
+    "frozen_source_inputs_unchanged": true,
+    "parent_raw_bytes_unchanged": true
+  },
+  "completed_utc": "2027-01-02T16:03:52.855207+00:00",
+  "construction": {
+    "active_columns": 16,
+    "cholesky_calls": 1,
+    "coefficient_frobenius_norm": 16.288369155412724,
+    "condition_2": 114.32905958841805,
+    "condition_limit": 1000000000000.0,
+    "max_abs_solve_residual": 1.6653345369377348e-15,
+    "maximum_eigenvalue": 16.049362064373778,
+    "maximum_pair_squared_distance": 31444.974404640103,
+    "minimum_eigenvalue": 0.14037867644631302,
+    "minimum_pair_squared_distance": 3183.2415887056136,
+    "numpy_solve_calls": 2,
+    "projected_change_norm_per_target": [
+      0.8785315837430984,
+      0.6203493308761734,
+      0.0,
+      0.4011671612042185,
+      1.6093503909119298,
+      1.5752414773506316,
+      4.181735773323572,
+      2.662210974076927
+    ],
+    "rkhs_column_norm_squared": [
+      1.7692458642936884,
+      3.5800469730368336,
+      2.5934188787317094,
+      7.085451685291346,
+      0.3829290499983829,
+      2.5934188787317094,
+      0.9845649727479584,
+      0.31581161613874903,
+      0.9845649727479584,
+      2.9503354445650936,
+      0.10486794531595711,
+      0.18788318948849284,
+      0.18788318948849284,
+      6.381281062190525,
+      7.792272901324725,
+      40.9513631745555
+    ],
+    "stored_coefficient_scalars": 640,
+    "unordered_pairs": 780,
+    "variance": 7069.882458601007
+  },
+  "construction_wall_seconds": 0.1298375490005128,
+  "cost": {
+    "artifact_bytes_before_result": 328603,
+    "cpu_after_imports_seconds": 17.223876433,
+    "module_start_through_pre_result_seconds": 17.460114621004323,
+    "peak_rss_linux_kib": 206832,
+    "scope": "admission, pinned head retrieval, single construction, both saves/readbacks, all three declared replays and metrics; excludes cloud router and archive collection",
+    "wall_after_imports_seconds": 17.266443941000034
+  },
+  "environment": {
+    "numpy": "1.26.4",
+    "platform": "Linux-7.0.0-56-generic-x86_64-with-glibc2.39",
+    "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+    "threadpoolctl": "3.6.0",
+    "threadpools": []
+  },
+  "extra_anchor_residual_compute": {
+    "kernel_dtype": "float64",
+    "kernel_wall_seconds": 0.00022885200451128185,
+    "residual_dtype": "float64",
+    "residual_matmul_wall_seconds": 2.043000131379813e-05
+  },
+  "frozen_manifest_sha256": "bdf6e5b6f8ffc01ff256b0690f38be54372c68ab902e9411b5ea4c4a079ff937",
+  "input_admission": {
+    "anchors_exact_f32": true,
+    "diagnostic_is_fresh_holdout": false,
+    "diagnostic_unique_source_articles": 64,
+    "fit_unique_source_articles": 128,
+    "source_article_overlap": []
+  },
+  "oversized_artifacts_before_result": [],
+  "parent_load": {
+    "cpu_seconds": 0.29505960099999995,
+    "file_bytes": 25755776,
+    "file_sha256": "4e3d9bf6407fad37fef7625c45dfde8969bbfc7416330c3096f9eaf993d8e79f",
+    "method": "explicit_existing_readonly_npy",
+    "path": "/tmp/pft-245b-r17-parent-recovery-v1/recovered/PARENT_HEAD.npy",
+    "raw_f32_sha256": "c462f2f38e71d0502104e52dfe9e51313b3d049e4801149f6105468941be1ed6",
+    "wall_seconds": 0.29532136701163836
+  },
+  "parent_raw_bytes_unchanged_finally": true,
+  "parent_raw_sha256_after": "c462f2f38e71d0502104e52dfe9e51313b3d049e4801149f6105468941be1ed6",
+  "protocol": {
+    "checks": {
+      "f32_max_protected_logit_change": 0.0002,
+      "f32_min_target_margin": 0.9998,
+      "f64_max_protected_logit_change": 1e-08,
+      "f64_max_target_residual": 1e-08,
+      "f64_min_target_margin": 0.99999999,
+      "parent_bytes_unchanged": true,
+      "protected_argmax_changes": 0,
+      "saved_bytes_reload": true
+    },
+    "construction": {
+      "base_logits": "x @ unchanged parent_head.T",
+      "candidate_count": 1,
+      "centers": "32 fixed protection rows followed by 8 fixed target rows",
+      "denominator": "H0=1 constant",
+      "margin": 1.0,
+      "maximum_condition_2": 1000000000000.0,
+      "parameter_search": false,
+      "rhs": "zero protected rows, desired projected-logit changes at target rows; store exact union of nonzero columns",
+      "solve": "one joint symmetric 40x40 Gaussian Gram, Cholesky and two solves, no ridge",
+      "target_projection": "full vocabulary Euclidean projection onto target logit margin >= 1, using sort-and-pool closed form",
+      "target_tokens": [
+        380,
+        4498,
+        369,
+        4439,
+        347,
+        253,
+        10720,
+        285
+      ],
+      "variance": "median squared Euclidean distance of all 780 unordered distinct anchor pairs / 2; geometry only"
+    },
+    "declaration": "Recovered before any head load, real-anchor Gram solve or scientific evaluation. Earlier unsubmitted draft was lost after environment reconnect; decisions unchanged, added read-only direction diagnostics before final source freeze.",
+    "diagnostics": {
+      "article_risk": "two positions per article; mean change and worst-quarter article CVaR; old <=0 NLL/CVaR and <=0.01 mean KL gates reported only",
+      "cost": "wall/CPU/RSS, parent download/admission, one solve, full-vocab base head, kernel, sparse residual matmul, addition, metric costs separately",
+      "direction": "per row sum(parent_probs * actual_endpoint_delta), label delta and Fprime(0)=their difference; no selection",
+      "full_vocabulary": 50304,
+      "kl": "parent to candidate, full vocabulary; retain tiny negative rounding values rather than silently clipping",
+      "nll": "stable F64 log-softmax of actual F32/F64 endpoint logits"
+    },
+    "inputs": {
+      "input/FIT_OBSERVATIONS.npz": {
+        "bytes": 160724,
+        "sha256": "6736c076f4118d962f46e909a4f07de3e4d257af6c2dbbec095d7cb662c0b7d7"
+      },
+      "input/NULLSPACE.npz": {
+        "bytes": 118651,
+        "sha256": "955a68cb1daf01d943cd6a62e0d59b7a86a2e4f1188d23fc2bf2bda6301547bb"
+      },
+      "input/OBSERVED_INPUTS.npz": {
+        "bytes": 78637,
+        "sha256": "fc093b4fbbe164edde474c7959c3a604335ce5c40bcffd9e31885f0fe89ae214"
+      }
+    },
+    "panels": {
+      "old_diagnostic": {
+        "articles": 64,
+        "rows": 128,
+        "selection_usage": "already observed R17 holdout, diagnostic replay only; not fresh; no selection or tuning"
+      },
+      "old_fit": {
+        "articles": 128,
+        "rows": 256,
+        "selection_usage": "evaluation only, no fitting to these labels"
+      },
+      "protection": {
+        "labels": null,
+        "rows": 32,
+        "selection_usage": "construction; no invented NLL labels"
+      },
+      "target": {
+        "labels": "fixed requested token IDs",
+        "rows": 8,
+        "selection_usage": "construction"
+      }
+    },
+    "parent": {
+      "file_bytes": 28143920,
+      "file_sha256": "116a02532db461f91386a5b20f942ff2c8d4de7341e21b55caafc3d7b25f49a1",
+      "head_bias": false,
+      "head_shape": [
+        50304,
+        128
+      ],
+      "load": "one public pinned download into bounded memory or explicitly supplied existing read-only F32 NPY of same exact raw hash; no modified model upload",
+      "model": "EleutherAI/pythia-14m",
+      "raw_f32_sha256": "c462f2f38e71d0502104e52dfe9e51313b3d049e4801149f6105468941be1ed6",
+      "revision": "cf967c0a9a04383db6f7b1108d86b2962634b4ac",
+      "tensor_key": "embed_out.weight",
+      "url": "https://huggingface.co/EleutherAI/pythia-14m/resolve/cf967c0a9a04383db6f7b1108d86b2962634b4ac/model.safetensors"
+    },
+    "replay_modes": [
+      {
+        "arithmetic": "float64",
+        "name": "saved_f64",
+        "saved_dtype": "<f8"
+      },
+      {
+        "arithmetic": "float32",
+        "name": "saved_f32",
+        "saved_dtype": "<f4"
+      },
+      {
+        "arithmetic": "float64",
+        "name": "saved_f32_f64_accumulation",
+        "saved_dtype": "<f4"
+      }
+    ],
+    "runtime": {
+      "dependencies": [
+        "numpy",
+        "threadpoolctl"
+      ],
+      "install_dependencies": false,
+      "new_output_under": "Path.cwd()",
+      "on_failure": "preserve all evidence and declared metrics; no search, changed candidate or automatic rerun",
+      "one_cpu": true,
+      "priority": "HeptaRuntime Colab CPU",
+      "public_download_attempts": 1,
+      "public_download_socket_timeout_seconds": 120,
+      "science_submissions": 1,
+      "science_wall_seconds": 450
+    },
+    "saving": {
+      "actual_readback_dtypes": [
+        "<f8",
+        "<f4"
+      ],
+      "coefficient_columns_per_file": 1024,
+      "max_output_file_bytes": 3145728,
+      "no_full_parent_saved": true,
+      "schema": "hepta.constant-heat.sparse-residual.v1"
+    },
+    "schema": "hepta.pythia-constant-heat.protocol.v2",
+    "scope": "Real fixed Pythia output head and previously captured hidden rows, appended Gaussian residual; not full-backbone execution, new autoregressive generation, fresh holdout, LLM pretraining, physical distributed speedup, HIA execution or a certified floating-point/PDE residual result.",
+    "supersedes_lost_draft_protocol_sha256": "9d1334facac5e5518c3cb28104194052dff57f98b0c801f5cac4ba9b153bfe48",
+    "task": "pft-continuation-80a60-pythia-heat-cell-v2"
+  },
+  "protocol_sha256": "47a03ce2547473d98777fed25fa28b9a4105e3e9eaf83081c795647d6f0e874f",
+  "replays": {
+    "saved_f32": {
+      "old_diagnostic": {
+        "argmax_changes": 2,
+        "arithmetic_dtype": "<f4",
+        "articles": 64,
+        "candidate_correct": 30,
+        "candidate_mean_nll": 5.26445925264307,
+        "candidate_min_target_margin": -14.631573677062988,
+        "cost": {
+          "addition_wall_seconds": 0.007252344032167457,
+          "head_calls": 8,
+          "head_conversion_wall_seconds": 3.0800001695752144e-06,
+          "head_matmul_wall_seconds": 0.8425723989930702,
+          "kernel_wall_seconds": 0.003380637979716994,
+          "metrics_wall_seconds": 0.40399955700559076,
+          "raw_hidden_rows": 128,
+          "residual_matmul_wall_seconds": 0.00015620100020896643,
+          "scope": "cached-hidden output replay including full head, residual, metrics and streaming hashes; no backbone execution",
+          "total_cpu_seconds": 1.4184747029999993,
+          "total_wall_seconds": 1.419253172003664
+        },
+        "diagnostic_old_quality_gates": {
+          "article_cvar_not_increased": false,
+          "mean_kl_at_most_0_01": true,
+          "mean_nll_not_increased": false
+        },
+        "full_vocabulary_endpoint_raw_bytes": 51511296,
+        "hash_layout": "consecutive row-major batch bytes in declared endpoint dtype, no file headers",
+        "max_abs_logit_change": 0.7927398681640625,
+        "max_logit_change_range": 1.3500289916992188,
+        "maximum_row_kl": 0.0908150761363309,
+        "mean_kl_parent_candidate": 0.001789842296110543,
+        "mean_nll_change": 0.006091994457667818,
+        "mean_nll_directional_derivative_at_zero": 0.004302152161557253,
+        "mean_parent_expected_logit_change": -0.0029256039214543743,
+        "minimum_row_kl_including_roundoff": 2.1151658684452606e-10,
+        "parent_correct": 31,
+        "parent_mean_nll": 5.258367258185403,
+        "parent_min_target_margin": -14.631573677062988,
+        "per_row_file": "saved_f32/metrics/old_diagnostic_rows.npz",
+        "per_row_file_sha256": "c42ffc0809b1a41d112442922866deece1970213dcc7b38dc052d12db6bb4abf",
+        "rows": 128,
+        "rows_with_positive_nll_direction": 68,
+        "saved_coefficient_dtype": "<f4",
+        "scalar_logsumexp_max_abs_difference": 0.0,
+        "streamed_logit_hashes": {
+          "candidate_logits": "abbedfc8b650f570672c712e62d664ef26eecaaabe20fe26bd675afff6df8c31",
+          "parent_logits": "a77acc8de7e0e4a6cf732a216d0cdcaf139e9350337b6f1bda51748795e9bfb7",
+          "raw_sparse_residual": "c5fa67c75444fa6580dfa1bdcec44b484626425057dbc88c41180c655d5cfda5"
+        },
+        "vocabulary": 50304,
+        "worst_quarter_article_cvar_nll_change": 0.0422061112346076
+      },
+      "old_fit": {
+        "argmax_changes": 3,
+        "arithmetic_dtype": "<f4",
+        "articles": 128,
+        "candidate_correct": 53,
+        "candidate_mean_nll": 5.1189477038359925,
+        "candidate_min_target_margin": -13.152477979660034,
+        "cost": {
+          "addition_wall_seconds": 0.013338924982235767,
+          "head_calls": 16,
+          "head_conversion_wall_seconds": 3.129011020064354e-06,
+          "head_matmul_wall_seconds": 1.6747148529684637,
+          "kernel_wall_seconds": 0.006485133999376558,
+          "metrics_wall_seconds": 0.7345854949962813,
+          "raw_hidden_rows": 256,
+          "residual_matmul_wall_seconds": 0.000322150022839196,
+          "scope": "cached-hidden output replay including full head, residual, metrics and streaming hashes; no backbone execution",
+          "total_cpu_seconds": 2.749562579999999,
+          "total_wall_seconds": 2.7530755909974687
+        },
+        "diagnostic_old_quality_gates": {
+          "article_cvar_not_increased": false,
+          "mean_kl_at_most_0_01": true,
+          "mean_nll_not_increased": false
+        },
+        "full_vocabulary_endpoint_raw_bytes": 103022592,
+        "hash_layout": "consecutive row-major batch bytes in declared endpoint dtype, no file headers",
+        "max_abs_logit_change": 1.4668374061584473,
+        "max_logit_change_range": 1.8668670654296875,
+        "maximum_row_kl": 0.028202674170236388,
+        "mean_kl_parent_candidate": 0.0010905512568415597,
+        "mean_nll_change": 0.0010170625018921966,
+        "mean_nll_directional_derivative_at_zero": -7.348875494935325e-05,
+        "mean_parent_expected_logit_change": 1.0103034057833398e-05,
+        "minimum_row_kl_including_roundoff": 1.1510235529822592e-09,
+        "parent_correct": 53,
+        "parent_mean_nll": 5.1179306413341,
+        "parent_min_target_margin": -13.152477979660034,
+        "per_row_file": "saved_f32/metrics/old_fit_rows.npz",
+        "per_row_file_sha256": "5651b574cbeae5a779d5c531707d9d35f51bee1da19f8c6d2ea5d60f74e27fd2",
+        "rows": 256,
+        "rows_with_positive_nll_direction": 150,
+        "saved_coefficient_dtype": "<f4",
+        "scalar_logsumexp_max_abs_difference": 3.552713678800501e-15,
+        "streamed_logit_hashes": {
+          "candidate_logits": "029b9b4edce33f87a61a96e695216b039a31ca2e7ef345d84b694c3f4dfa0074",
+          "parent_logits": "874a7c017908178930a8b1571a0035ce6876e3cc7cfca9951f118b1343ab3e81",
+          "raw_sparse_residual": "7329f0abeb66b2b65e1d613cf54a52e2dd6f97a4ce0cf0e000053b2bd97ba14b"
+        },
+        "vocabulary": 50304,
+        "worst_quarter_article_cvar_nll_change": 0.032210800111732205
+      },
+      "protection": {
+        "argmax_changes": 0,
+        "arithmetic_dtype": "<f4",
+        "cost": {
+          "addition_wall_seconds": 0.0014979539846535772,
+          "head_calls": 2,
+          "head_conversion_wall_seconds": 3.6609999369829893e-06,
+          "head_matmul_wall_seconds": 0.20600096401176415,
+          "kernel_wall_seconds": 0.0007375980057986453,
+          "metrics_wall_seconds": 0.15543163599795662,
+          "raw_hidden_rows": 32,
+          "residual_matmul_wall_seconds": 3.855899558402598e-05,
+          "scope": "cached-hidden output replay including full head, residual, metrics and streaming hashes; no backbone execution",
+          "total_cpu_seconds": 0.4015547539999993,
+          "total_wall_seconds": 0.40321227299864404
+        },
+        "full_vocabulary_endpoint_raw_bytes": 12877824,
+        "hash_layout": "consecutive row-major batch bytes in declared endpoint dtype, no file headers",
+        "max_abs_logit_change": 9.5367431640625e-07,
+        "max_logit_change_range": 1.430511474609375e-06,
+        "maximum_row_kl": 5.304405030829573e-16,
+        "mean_kl_parent_candidate": 1.8379714218163003e-17,
+        "mean_parent_expected_logit_change": -2.221931465583146e-11,
+        "minimum_row_kl_including_roundoff": -4.1573217331617063e-16,
+        "per_row_file": "saved_f32/metrics/protection_rows.npz",
+        "per_row_file_sha256": "6144ec3cccbf68333099c31f2ffe59fb489bdab3554a7e845b93e4a1a04e6e11",
+        "rows": 32,
+        "saved_coefficient_dtype": "<f4",
+        "scalar_logsumexp_max_abs_difference": 1.7763568394002505e-15,
+        "streamed_logit_hashes": {
+          "candidate_logits": "fd6e86abc0eaec96c10472cbf572b58639f97c78c35d2460f5f89c0695b0bdfc",
+          "parent_logits": "e628edb8b604082876f31ec63f62cd725c39f04c7b9b47bc471fe62c0167bd93",
+          "raw_sparse_residual": "84e19ac21489b720b3942f0d4536264e066ab548c0ffc9a75c47993095a97f19"
+        },
+        "vocabulary": 50304
+      },
+      "target": {
+        "argmax_changes": 5,
+        "arithmetic_dtype": "<f4",
+        "candidate_correct": 8,
+        "candidate_mean_nll": 1.3947848858027447,
+        "candidate_min_target_margin": 0.9999961853027344,
+        "cost": {
+          "addition_wall_seconds": 0.0011464010021882132,
+          "head_calls": 1,
+          "head_conversion_wall_seconds": 3.6749988794326782e-06,
+          "head_matmul_wall_seconds": 0.05489110600319691,
+          "kernel_wall_seconds": 0.0005512380012078211,
+          "metrics_wall_seconds": 0.09439031200599857,
+          "raw_hidden_rows": 8,
+          "residual_matmul_wall_seconds": 1.7797996406443417e-05,
+          "scope": "cached-hidden output replay including full head, residual, metrics and streaming hashes; no backbone execution",
+          "total_cpu_seconds": 0.16191343800000002,
+          "total_wall_seconds": 0.1622724430053495
+        },
+        "full_vocabulary_endpoint_raw_bytes": 3219456,
+        "hash_layout": "consecutive row-major batch bytes in declared endpoint dtype, no file headers",
+        "max_abs_logit_change": 3.7295799255371094,
+        "max_logit_change_range": 4.951464653015137,
+        "maximum_row_kl": 0.6365142500113063,
+        "mean_kl_parent_candidate": 0.17290279685543228,
+        "mean_nll_change": -1.1990166709965133,
+        "mean_nll_directional_derivative_at_zero": -1.3719194678519457,
+        "mean_parent_expected_logit_change": -0.2036935834143847,
+        "minimum_row_kl_including_roundoff": -3.7035642359529124e-17,
+        "parent_correct": 3,
+        "parent_mean_nll": 2.5938015567992583,
+        "parent_min_target_margin": -3.951462745666504,
+        "per_row_file": "saved_f32/metrics/target_rows.npz",
+        "per_row_file_sha256": "31d14bc1f8c6dc3e45a789aa1790d4b315f55cfbd80a27ecd13d12f35f059e6a",
+        "rows": 8,
+        "rows_with_positive_nll_direction": 0,
+        "saved_coefficient_dtype": "<f4",
+        "scalar_logsumexp_max_abs_difference": 0.0,
+        "streamed_logit_hashes": {
+          "candidate_logits": "826d3be4285de7f60acbf651e4403dbec1a3f01b71539deff74ab51af00e45ce",
+          "parent_logits": "ab0d5ea8d93fe3880ed2da71449671ca660aa864d07e10e9cee0e46b582ed75e",
+          "raw_sparse_residual": "a2cbb0d47ec486663be3b7885897ba0f92799e4c709e78f5adcc8a6dcd0b401a"
+        },
+        "vocabulary": 50304
+      }
+    },
+    "saved_f32_f64_accumulation": {
+      "old_diagnostic": {
+        "argmax_changes": 2,
+        "arithmetic_dtype": "<f8",
+        "articles": 64,
+        "candidate_correct": 30,
+        "candidate_mean_nll": 5.264459137415688,
+        "candidate_min_target_margin": -14.631575801195645,
+        "cost": {
+          "addition_wall_seconds": 0.008933885983424261,
+          "head_calls": 8,
+          "head_conversion_wall_seconds": 0.01683637799578719,
+          "head_matmul_wall_seconds": 0.9604936600080691,
+          "kernel_wall_seconds": 0.004822943999897689,
+          "metrics_wall_seconds": 0.4006615950347623,
+          "raw_hidden_rows": 128,
+          "residual_matmul_wall_seconds": 0.00018353998893871903,
+          "scope": "cached-hidden output replay including full head, residual, metrics and streaming hashes; no backbone execution",
+          "total_cpu_seconds": 1.7201953970000012,
+          "total_wall_seconds": 1.722412061993964
+        },
+        "diagnostic_old_quality_gates": {
+          "article_cvar_not_increased": false,
+          "mean_kl_at_most_0_01": true,
+          "mean_nll_not_increased": false
+        },
+        "full_vocabulary_endpoint_raw_bytes": 103022592,
+        "hash_layout": "consecutive row-major batch bytes in declared endpoint dtype, no file headers",
+        "max_abs_logit_change": 0.7927401444912867,
+        "max_logit_change_range": 1.3500293405936752,
+        "maximum_row_kl": 0.09081521050601882,
+        "mean_kl_parent_candidate": 0.0017898426602083162,
+        "mean_nll_change": 0.006091989953926498,
+        "mean_nll_directional_derivative_at_zero": 0.004302147293718168,
+        "mean_parent_expected_logit_change": -0.0029256178791858952,
+        "minimum_row_kl_including_roundoff": 2.1151677961711685e-10,
+        "parent_correct": 31,
+        "parent_mean_nll": 5.258367147461761,
+        "parent_min_target_margin": -14.631575801195645,
+        "per_row_file": "saved_f32_f64_accumulation/old_diagnostic_rows.npz",
+        "per_row_file_sha256": "0d95ed5173df5634abe333d959bff5b58e36bbac4fe19009493ee5811f044ae6",
+        "rows": 128,
+        "rows_with_positive_nll_direction": 68,
+        "saved_coefficient_dtype": "<f4",
+        "scalar_logsumexp_max_abs_difference": 0.0,
+        "streamed_logit_hashes": {
+          "candidate_logits": "310967db77b22aa015adba6f14e6a64633cdf20b8fc8ebc1247000f6f226cfd8",
+          "parent_logits": "6484ba7c7a4ef0f3c1f35d4810a5362cbb556fa6d47effc30e0317ae59426af4",
+          "raw_sparse_residual": "23714c883ec10745c5a582ce46b507dc2328915da5d52cf6151a193a9338062d"
+        },
+        "vocabulary": 50304,
+        "worst_quarter_article_cvar_nll_change": 0.042206081314585725
+      },
+      "old_fit": {
+        "argmax_changes": 3,
+        "arithmetic_dtype": "<f8",
+        "articles": 128,
+        "candidate_correct": 53,
+        "candidate_mean_nll": 5.118947704159815,
+        "candidate_min_target_margin": -13.152475945123157,
+        "cost": {
+          "addition_wall_seconds": 0.016199589023017325,
+          "head_calls": 16,
+          "head_conversion_wall_seconds": 0.016959579006652348,
+          "head_matmul_wall_seconds": 1.9146876910090214,
+          "kernel_wall_seconds": 0.009130813967203721,
+          "metrics_wall_seconds": 0.7375016119913198,
+          "raw_hidden_rows": 256,
+          "residual_matmul_wall_seconds": 0.00036728403938468546,
+          "scope": "cached-hidden output replay including full head, residual, metrics and streaming hashes; no backbone execution",
+          "total_cpu_seconds": 3.344866154,
+          "total_wall_seconds": 3.3503173060016707
+        },
+        "diagnostic_old_quality_gates": {
+          "article_cvar_not_increased": false,
+          "mean_kl_at_most_0_01": true,
+          "mean_nll_not_increased": false
+        },
+        "full_vocabulary_endpoint_raw_bytes": 206045184,
+        "hash_layout": "consecutive row-major batch bytes in declared endpoint dtype, no file headers",
+        "max_abs_logit_change": 1.4668369633776184,
+        "max_logit_change_range": 1.86686654018642,
+        "maximum_row_kl": 0.028202618062221577,
+        "mean_kl_parent_candidate": 0.0010905514677068623,
+        "mean_nll_change": 0.0010170575071630785,
+        "mean_nll_directional_derivative_at_zero": -7.349396054378093e-05,
+        "mean_parent_expected_logit_change": 1.0109312681632547e-05,
+        "minimum_row_kl_including_roundoff": 1.151058838061727e-09,
+        "parent_correct": 53,
+        "parent_mean_nll": 5.117930646652653,
+        "parent_min_target_margin": -13.152475945123157,
+        "per_row_file": "saved_f32_f64_accumulation/old_fit_rows.npz",
+        "per_row_file_sha256": "0e569a2263505912e9a93bfe07a2a9359f64bdf663c4ec1718d81c71de89f74d",
+        "rows": 256,
+        "rows_with_positive_nll_direction": 150,
+        "saved_coefficient_dtype": "<f4",
+        "scalar_logsumexp_max_abs_difference": 3.552713678800501e-15,
+        "streamed_logit_hashes": {
+          "candidate_logits": "b9f446902ee75221b36b4e3e6ea3d95116d9741ad1bc4a0a0b420afde6ceb06e",
+          "parent_logits": "7c3bb818c911bdf13e4bcf6f955212e91121ebca9a3a6ccd3ed5fc1d156912bf",
+          "raw_sparse_residual": "c98af57cb8e70cb2adf8605496474243136691a97f27c53f47555b29f8dc4f34"
+        },
+        "vocabulary": 50304,
+        "worst_quarter_article_cvar_nll_change": 0.03221079103536721
+      },
+      "protection": {
+        "argmax_changes": 0,
+        "arithmetic_dtype": "<f8",
+        "cost": {
+          "addition_wall_seconds": 0.0018498669960536063,
+          "head_calls": 2,
+          "head_conversion_wall_seconds": 0.017088516004150733,
+          "head_matmul_wall_seconds": 0.23814776200742926,
+          "kernel_wall_seconds": 0.0010722029983298853,
+          "metrics_wall_seconds": 0.15289982700778637,
+          "raw_hidden_rows": 32,
+          "residual_matmul_wall_seconds": 4.627599264495075e-05,
+          "scope": "cached-hidden output replay including full head, residual, metrics and streaming hashes; no backbone execution",
+          "total_cpu_seconds": 0.4949873070000006,
+          "total_wall_seconds": 0.495359502005158
+        },
+        "full_vocabulary_endpoint_raw_bytes": 25755648,
+        "hash_layout": "consecutive row-major batch bytes in declared endpoint dtype, no file headers",
+        "max_abs_logit_change": 2.3739838628245025e-07,
+        "max_logit_change_range": 3.731926154770804e-07,
+        "maximum_row_kl": 8.114211010121763e-16,
+        "mean_kl_parent_candidate": -4.0399671913482957e-17,
+        "mean_parent_expected_logit_change": -2.0589886227357715e-09,
+        "minimum_row_kl_including_roundoff": -1.0635394024899835e-15,
+        "per_row_file": "saved_f32_f64_accumulation/protection_rows.npz",
+        "per_row_file_sha256": "cb9113dd08faccb618457d3a94f775670e96db489b8736d72d0aeb6aed4126f2",
+        "rows": 32,
+        "saved_coefficient_dtype": "<f4",
+        "scalar_logsumexp_max_abs_difference": 0.0,
+        "streamed_logit_hashes": {
+          "candidate_logits": "ff377deaef0640d6f7bc2be76e14e50cea36a5f034f6d98d7d5028450382d97f",
+          "parent_logits": "0c4d423734c7f3f83a1ac393f747ab99c807d90253246a4ac7e3d8ecc5fb77b0",
+          "raw_sparse_residual": "ddb10b49756596b8efbe092be0e2fded3a1cc45bc2d207f36058cb1661450a66"
+        },
+        "vocabulary": 50304
+      },
+      "target": {
+        "argmax_changes": 5,
+        "arithmetic_dtype": "<f8",
+        "candidate_correct": 8,
+        "candidate_mean_nll": 1.3947842703196325,
+        "candidate_min_target_margin": 0.9999995574850686,
+        "cost": {
+          "addition_wall_seconds": 0.0022127289994386956,
+          "head_calls": 1,
+          "head_conversion_wall_seconds": 0.01686314599646721,
+          "head_matmul_wall_seconds": 0.06770374999905471,
+          "kernel_wall_seconds": 0.0006560129986610264,
+          "metrics_wall_seconds": 0.09331872100301553,
+          "raw_hidden_rows": 8,
+          "residual_matmul_wall_seconds": 1.8575010471977293e-05,
+          "scope": "cached-hidden output replay including full head, residual, metrics and streaming hashes; no backbone execution",
+          "total_cpu_seconds": 0.20197229200000066,
+          "total_wall_seconds": 0.2026087090052897
+        },
+        "full_vocabulary_endpoint_raw_bytes": 6438912,
+        "hash_layout": "consecutive row-major batch bytes in declared endpoint dtype, no file headers",
+        "max_abs_logit_change": 3.729579874332117,
+        "max_logit_change_range": 4.9514638292796604,
+        "maximum_row_kl": 0.6365147024989075,
+        "mean_kl_parent_candidate": 0.17290289994857527,
+        "mean_nll_change": -1.199016327010506,
+        "mean_nll_directional_derivative_at_zero": -1.3719192269590816,
+        "mean_parent_expected_logit_change": -0.2036933728574847,
+        "minimum_row_kl_including_roundoff": -1.7975231087768762e-16,
+        "parent_correct": 3,
+        "parent_mean_nll": 2.593800597330139,
+        "parent_min_target_margin": -3.951464271794592,
+        "per_row_file": "saved_f32_f64_accumulation/target_rows.npz",
+        "per_row_file_sha256": "e087c08280a6a0d4c962793d964dde83eff6e82add6c70e4f058e2006c45e6bd",
+        "rows": 8,
+        "rows_with_positive_nll_direction": 0,
+        "saved_coefficient_dtype": "<f4",
+        "scalar_logsumexp_max_abs_difference": 0.0,
+        "streamed_logit_hashes": {
+          "candidate_logits": "ed59e83cd48b1e6839b2b2c5c160fe5f5aaad420126b6bc7a1fa7b4290f3dbe9",
+          "parent_logits": "089b1b7107f80327ee7b00aeaeb7c082713e66c010571fb8cb9faa47889b9b31",
+          "raw_sparse_residual": "a99eb79c0ca48b069c245f1876ea871dac20b03487b38220a539bb53cee5b547"
+        },
+        "vocabulary": 50304
+      }
+    },
+    "saved_f64": {
+      "old_diagnostic": {
+        "argmax_changes": 2,
+        "arithmetic_dtype": "<f8",
+        "articles": 64,
+        "candidate_correct": 30,
+        "candidate_mean_nll": 5.264459136219974,
+        "candidate_min_target_margin": -14.631575801195645,
+        "cost": {
+          "addition_wall_seconds": 0.008858550994773395,
+          "head_calls": 8,
+          "head_conversion_wall_seconds": 0.016925591000472195,
+          "head_matmul_wall_seconds": 0.9649089830054436,
+          "kernel_wall_seconds": 0.004944801010424271,
+          "metrics_wall_seconds": 0.40711183699022513,
+          "raw_hidden_rows": 128,
+          "residual_matmul_wall_seconds": 0.0001683519803918898,
+          "scope": "cached-hidden output replay including full head, residual, metrics and streaming hashes; no backbone execution",
+          "total_cpu_seconds": 1.7353720619999997,
+          "total_wall_seconds": 1.737536425003782
+        },
+        "diagnostic_old_quality_gates": {
+          "article_cvar_not_increased": false,
+          "mean_kl_at_most_0_01": true,
+          "mean_nll_not_increased": false
+        },
+        "full_vocabulary_endpoint_raw_bytes": 103022592,
+        "hash_layout": "consecutive row-major batch bytes in declared endpoint dtype, no file headers",
+        "max_abs_logit_change": 0.7927401492491022,
+        "max_logit_change_range": 1.3500292972103818,
+        "maximum_row_kl": 0.09081520333484162,
+        "mean_kl_parent_candidate": 0.001789842445772049,
+        "mean_nll_change": 0.00609198875821359,
+        "mean_nll_directional_derivative_at_zero": 0.00430214631244153,
+        "mean_parent_expected_logit_change": -0.002925616139458959,
+        "minimum_row_kl_including_roundoff": 2.115168340028461e-10,
+        "parent_correct": 31,
+        "parent_mean_nll": 5.258367147461761,
+        "parent_min_target_margin": -14.631575801195645,
+        "per_row_file": "saved_f64/metrics/old_diagnostic_rows.npz",
+        "per_row_file_sha256": "2ec42f2b7cb3ad90ac7fa72d44f6544b8619e25113df1cc659c1a55ba6a2a2f2",
+        "rows": 128,
+        "rows_with_positive_nll_direction": 68,
+        "saved_coefficient_dtype": "<f8",
+        "scalar_logsumexp_max_abs_difference": 0.0,
+        "streamed_logit_hashes": {
+          "candidate_logits": "eeac0355a0578bc1d12dd508d2c92a4bfab0cedb884f7ff462b1739093746ddc",
+          "parent_logits": "6484ba7c7a4ef0f3c1f35d4810a5362cbb556fa6d47effc30e0317ae59426af4",
+          "raw_sparse_residual": "fe59c34d487f9ff547c4cf66df51151f938280317835759c1a250dc459f58d39"
+        },
+        "vocabulary": 50304,
+        "worst_quarter_article_cvar_nll_change": 0.04220607499901889
+      },
+      "old_fit": {
+        "argmax_changes": 3,
+        "arithmetic_dtype": "<f8",
+        "articles": 128,
+        "candidate_correct": 53,
+        "candidate_mean_nll": 5.118947703290129,
+        "candidate_min_target_margin": -13.152475945123157,
+        "cost": {
+          "addition_wall_seconds": 0.015993694003554992,
+          "head_calls": 16,
+          "head_conversion_wall_seconds": 0.017664387996774167,
+          "head_matmul_wall_seconds": 1.9389897280343575,
+          "kernel_wall_seconds": 0.009247088979464024,
+          "metrics_wall_seconds": 0.7324732899869559,
+          "raw_hidden_rows": 256,
+          "residual_matmul_wall_seconds": 0.00032658099371474236,
+          "scope": "cached-hidden output replay including full head, residual, metrics and streaming hashes; no backbone execution",
+          "total_cpu_seconds": 3.367436171,
+          "total_wall_seconds": 3.372216165997088
+        },
+        "diagnostic_old_quality_gates": {
+          "article_cvar_not_increased": false,
+          "mean_kl_at_most_0_01": true,
+          "mean_nll_not_increased": false
+        },
+        "full_vocabulary_endpoint_raw_bytes": 206045184,
+        "hash_layout": "consecutive row-major batch bytes in declared endpoint dtype, no file headers",
+        "max_abs_logit_change": 1.4668372046686624,
+        "max_logit_change_range": 1.8668668870543748,
+        "maximum_row_kl": 0.028202615566644586,
+        "mean_kl_parent_candidate": 0.0010905513771483724,
+        "mean_nll_change": 0.0010170566374766382,
+        "mean_nll_directional_derivative_at_zero": -7.34947396717118e-05,
+        "mean_parent_expected_logit_change": 1.0110826177493195e-05,
+        "minimum_row_kl_including_roundoff": 1.1510598679637832e-09,
+        "parent_correct": 53,
+        "parent_mean_nll": 5.117930646652653,
+        "parent_min_target_margin": -13.152475945123157,
+        "per_row_file": "saved_f64/metrics/old_fit_rows.npz",
+        "per_row_file_sha256": "ac4dde6cf40e2fd2fd27009c8028fdbc85d587440465a4e0cece00ef3c947715",
+        "rows": 256,
+        "rows_with_positive_nll_direction": 150,
+        "saved_coefficient_dtype": "<f8",
+        "scalar_logsumexp_max_abs_difference": 3.552713678800501e-15,
+        "streamed_logit_hashes": {
+          "candidate_logits": "3ed04dce3645d8748002c343e652976e7c4bc0256cf8b670ec5e2651b50360c7",
+          "parent_logits": "7c3bb818c911bdf13e4bcf6f955212e91121ebca9a3a6ccd3ed5fc1d156912bf",
+          "raw_sparse_residual": "cd6664e891fffbe702dc0a5dcb656c48b11b6cfa8d62026ccd863876c0179841"
+        },
+        "vocabulary": 50304,
+        "worst_quarter_article_cvar_nll_change": 0.03221078661091875
+      },
+      "protection": {
+        "argmax_changes": 0,
+        "arithmetic_dtype": "<f8",
+        "cost": {
+          "addition_wall_seconds": 0.0018222629878437147,
+          "head_calls": 2,
+          "head_conversion_wall_seconds": 0.017442003008909523,
+          "head_matmul_wall_seconds": 0.23901951198058669,
+          "kernel_wall_seconds": 0.0010633649944793433,
+          "metrics_wall_seconds": 0.152550382015761,
+          "raw_hidden_rows": 32,
+          "residual_matmul_wall_seconds": 4.082299710717052e-05,
+          "scope": "cached-hidden output replay including full head, residual, metrics and streaming hashes; no backbone execution",
+          "total_cpu_seconds": 0.49672832600000005,
+          "total_wall_seconds": 0.4970808969956124
+        },
+        "full_vocabulary_endpoint_raw_bytes": 25755648,
+        "hash_layout": "consecutive row-major batch bytes in declared endpoint dtype, no file headers",
+        "max_abs_logit_change": 2.6645352591003757e-15,
+        "max_logit_change_range": 3.552713678800501e-15,
+        "maximum_row_kl": 4.437384088222204e-19,
+        "mean_kl_parent_candidate": -2.4405825644970877e-20,
+        "mean_parent_expected_logit_change": 7.45434445460278e-21,
+        "minimum_row_kl_including_roundoff": -5.259329392836924e-19,
+        "per_row_file": "saved_f64/metrics/protection_rows.npz",
+        "per_row_file_sha256": "1829758b75d02875c2c9cf39f71699fbce6f46cd4177aa62a0a0292093b87dd1",
+        "rows": 32,
+        "saved_coefficient_dtype": "<f8",
+        "scalar_logsumexp_max_abs_difference": 0.0,
+        "streamed_logit_hashes": {
+          "candidate_logits": "1e43b0fd7aacd13016a42f0db82c3d1710852e5401aeeb942e24f9315a70be1e",
+          "parent_logits": "0c4d423734c7f3f83a1ac393f747ab99c807d90253246a4ac7e3d8ecc5fb77b0",
+          "raw_sparse_residual": "4fb021d007192025aa0185ea7fdf4ac491f30c19df155fe0e991ac4d6e054e2b"
+        },
+        "vocabulary": 50304
+      },
+      "target": {
+        "argmax_changes": 5,
+        "arithmetic_dtype": "<f8",
+        "candidate_correct": 8,
+        "candidate_mean_nll": 1.394784249444673,
+        "candidate_min_target_margin": 1.0,
+        "cost": {
+          "addition_wall_seconds": 0.0007980369991855696,
+          "head_calls": 1,
+          "head_conversion_wall_seconds": 0.01752374599163886,
+          "head_matmul_wall_seconds": 0.06942102400353178,
+          "kernel_wall_seconds": 0.00031674699857831,
+          "metrics_wall_seconds": 0.08730396200553514,
+          "raw_hidden_rows": 8,
+          "residual_matmul_wall_seconds": 1.6691003111191094e-05,
+          "scope": "cached-hidden output replay including full head, residual, metrics and streaming hashes; no backbone execution",
+          "total_cpu_seconds": 0.19572990300000004,
+          "total_wall_seconds": 0.1960767160053365
+        },
+        "full_vocabulary_endpoint_raw_bytes": 6438912,
+        "hash_layout": "consecutive row-major batch bytes in declared endpoint dtype, no file headers",
+        "max_abs_logit_change": 3.729580193345212,
+        "max_logit_change_range": 4.951464271794594,
+        "maximum_row_kl": 0.6365146797115206,
+        "mean_kl_parent_candidate": 0.1729028901435044,
+        "mean_nll_change": -1.1990163478854658,
+        "mean_nll_directional_derivative_at_zero": -1.3719192380289702,
+        "mean_parent_expected_logit_change": -0.20369336461254728,
+        "minimum_row_kl_including_roundoff": 0.0,
+        "parent_correct": 3,
+        "parent_mean_nll": 2.593800597330139,
+        "parent_min_target_margin": -3.951464271794592,
+        "per_row_file": "saved_f64/metrics/target_rows.npz",
+        "per_row_file_sha256": "9f0e52ea7294ddde4451465123ab2390540057e378facd859f76a1a3a6cd36bf",
+        "rows": 8,
+        "rows_with_positive_nll_direction": 1,
+        "saved_coefficient_dtype": "<f8",
+        "scalar_logsumexp_max_abs_difference": 0.0,
+        "streamed_logit_hashes": {
+          "candidate_logits": "52c0bb9758b24db5506744ebbdf48852aa0d7b91ea58ab20240c6a3c8285a3db",
+          "parent_logits": "089b1b7107f80327ee7b00aeaeb7c082713e66c010571fb8cb9faa47889b9b31",
+          "raw_sparse_residual": "253223dcf9c7655abd7019606c72214bcd2eb8d24dc98e81cd05edd571c39ae1"
+        },
+        "vocabulary": 50304
+      }
+    }
+  },
+  "rhs_blocks": [
+    {
+      "end": 16,
+      "file": "RHS_000000.npy",
+      "sha256": "c600a28265a26c7c40ddaf19a39537a62bb43120f8df34b9f3a2ed7d66538e6d",
+      "start": 0
+    }
+  ],
+  "saved_binding": {
+    "denominator": "constant_one",
+    "head_shape": [
+      50304,
+      128
+    ],
+    "parent_f32_raw_sha256": "c462f2f38e71d0502104e52dfe9e51313b3d049e4801149f6105468941be1ed6",
+    "protocol": "47a03ce2547473d98777fed25fa28b9a4105e3e9eaf83081c795647d6f0e874f",
+    "source_manifest": "bdf6e5b6f8ffc01ff256b0690f38be54372c68ab902e9411b5ea4c4a079ff937"
+  },
+  "saved_f32_storage": {
+    "all_saved_arrays_read_back": true,
+    "bytes": 25168,
+    "coefficient_max_abs_rounding": 4.593846671951951e-07,
+    "manifest_sha256": "6d5a7f1a2424390b0b002c9902c82815d6d3c0132706facb09d0f1561cb733e8"
+  },
+  "saved_f64_storage": {
+    "all_saved_arrays_read_back": true,
+    "bytes": 48212,
+    "coefficient_max_abs_rounding": 0.0,
+    "manifest_sha256": "1d94d730402e34cd030bd393584ee16a52493bac93e0d40a0d06046682c8a454"
+  },
+  "saved_f64_target_max_abs_interpolation_residual": 1.7763568394002505e-15,
+  "schema": "hepta.pythia-constant-heat.result.v2",
+  "started_utc": "2027-01-02T16:03:35.593249+00:00",
+  "status": "completed_one_declared_candidate",
+  "warnings": []
+}
