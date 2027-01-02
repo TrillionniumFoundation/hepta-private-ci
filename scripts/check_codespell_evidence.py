@@ -139,6 +139,24 @@ FIRST_FULL_SCAN_IDENTITY = {
     "unexpected": 137,
     "missing_or_stale": 0,
 }
+CURRENT_AGGREGATE_PATH = "scripts/codespell_aggregate_scan_review.json"
+CURRENT_AGGREGATE_DIGEST = (
+    "113a940225bcb2761204240bc0e9b02a364619076ea44bbe623de1fb4f8e6aba"
+)
+CURRENT_AGGREGATE_COMMIT = "64750e79652f310ac1511a7db04e8a90f96bc269"
+CURRENT_AGGREGATE_IDENTITY = {
+    "run_id": 53268590948,
+    "job_id": 164964813124,
+    "attempt": 1,
+    "source_commit": CURRENT_AGGREGATE_COMMIT,
+    "head_commit": "703718b8808df99c9e36f888d806ea12d1e6aa20",
+    "raw_log_bytes": 293191,
+    "raw_log_sha256": "7587bb1286f49be103aab382232d2cfec9e6ee5fbef7a4d209e3502b71577e7e",
+    "current_diagnostics": 1255,
+    "prior_diagnostics": 1012,
+    "additional_diagnostics": 243,
+    "additional_encoding_warnings": 1,
+}
 FROZEN_TECHNICAL_SOURCE = {
     "path": "research/ndu_portfolio_continuation_20261229/content_conditional_control_20270101/implementation_r5/rog_first_execution_wrapper_20270101/collect_evidence.py",
     "blob": "c27930e6ac1c891e11750f9321e2b5d238429947",
@@ -479,6 +497,37 @@ def load_first_full_scan_review(data, expected_digest):
         raise ValueError("technical source authority overlaps reviewed diagnostics")
     files[freeze_path] = FROZEN_TECHNICAL_SOURCE["freeze_blob"]
     return files, expected, warnings
+
+
+def load_aggregate_review(data, expected_digest):
+    """Bind four later original evidence files to the observed complete scan."""
+    if hashlib.sha256(data).hexdigest() != expected_digest:
+        raise ValueError("aggregate scan review changed")
+    review = json.loads(data)
+    scan = review.get("scan_identity")
+    if (
+        review.get("source_commit") != CURRENT_AGGREGATE_COMMIT
+        or review.get("prior_first_full_scan_sha256") != FIRST_FULL_SCAN_DIGEST
+        or scan != CURRENT_AGGREGATE_IDENTITY
+        or any(
+            type(scan[key]) is not type(value)
+            for key, value in CURRENT_AGGREGATE_IDENTITY.items()
+        )
+        or not isinstance(review.get("entries"), list)
+        or any(
+            not isinstance(entry.get("review_note"), str)
+            or not entry["review_note"].strip()
+            for entry in review["entries"]
+        )
+    ):
+        raise ValueError("aggregate source, observed scan or prior review changed")
+    return _load_current_scan_review(
+        data,
+        expected_digest,
+        "task-authorized-aggregate-scan-review",
+        (4, 243, 1),
+        CURRENT_REVIEW_BASES,
+    )
 
 
 def verify_frozen_technical_source(root):
@@ -964,6 +1013,14 @@ def main():
         current_files, current_expected, current_warnings = combine_current_reviews(
             (current_files, current_expected, current_warnings), first_scan
         )
+        aggregate_path = root / CURRENT_AGGREGATE_PATH
+        aggregate = load_aggregate_review(
+            aggregate_path.read_bytes(), CURRENT_AGGREGATE_DIGEST
+        )
+        aggregate_blob = actual_blob(root, CURRENT_AGGREGATE_PATH)
+        current_files, current_expected, current_warnings = combine_current_reviews(
+            (current_files, current_expected, current_warnings), aggregate
+        )
         if sys.version_info < (3, 11):
             raise ValueError("the scanner requires Python with built-in TOML support")
         scanner = [sys.executable, "-I", "-B", "-m", "codespell_lib"]
@@ -1054,6 +1111,8 @@ def main():
             raise ValueError("fixed source capsule review changed during scan")
         if actual_blob(root, FIRST_FULL_SCAN_PATH) != first_scan_blob:
             raise ValueError("first full scan review changed during scan")
+        if actual_blob(root, CURRENT_AGGREGATE_PATH) != aggregate_blob:
+            raise ValueError("aggregate scan review changed during scan")
         verify_files(root, files)
         verify_files(root, current_files)
         verify_frozen_technical_source(root)
@@ -1074,6 +1133,7 @@ def main():
         load_first_full_scan_review(
             first_scan_path.read_bytes(), FIRST_FULL_SCAN_DIGEST
         )
+        load_aggregate_review(aggregate_path.read_bytes(), CURRENT_AGGREGATE_DIGEST)
         verify_frozen_bindings(root, addendum)
         verify_findings(findings, current_expected)
         print(
@@ -1092,6 +1152,8 @@ def main():
             "The first complete scan review adds exactly 137 diagnostics across "
             "17 files and no encoding warnings; its single frozen technical "
             "original remains bound to the exact wrapper member. "
+            "The later aggregate scan adds exactly 243 diagnostics across "
+            "4 unchanged evidence files and 1 encoding warning. "
             "All configuration, exact-line "
             "exclusions and evidence remain bound to their reviewed bytes. "
             "No additional spelling diagnostic was accepted."
