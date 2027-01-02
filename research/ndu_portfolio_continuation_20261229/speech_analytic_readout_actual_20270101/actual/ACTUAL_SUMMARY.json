@@ -1,0 +1,135 @@
+{
+  "actual_candidate_accepted": true,
+  "baselines": {
+    "test": {
+      "original_summary": {
+        "common_ndu": -0.2774385248483705,
+        "speech_mse": 0.0002303421473925313
+      },
+      "silence_summary": {
+        "common_ndu": -0.2774219673406991,
+        "speech_mse": 0.0001626565077991375
+      }
+    },
+    "train": {
+      "original_summary": {
+        "common_ndu": -0.27971150055182703,
+        "speech_mse": 0.004946989110510143
+      },
+      "silence_summary": {
+        "common_ndu": -0.27970727488485514,
+        "speech_mse": 0.004929705529560645
+      }
+    },
+    "validation": {
+      "original_summary": {
+        "common_ndu": -0.2776546185708927,
+        "speech_mse": 0.00037239308774690354
+      },
+      "silence_summary": {
+        "common_ndu": -0.2776385009710258,
+        "speech_mse": 0.00030650454992974256
+      }
+    }
+  },
+  "candidates": [
+    {
+      "name": "original",
+      "train_common_ndu": -0.27971150055182703,
+      "train_mse": 0.004946989110510143,
+      "train_retained": false,
+      "validation_common_ndu": -0.2776546185708927,
+      "validation_mse": 0.00037239308774690354,
+      "validation_retained": false
+    },
+    {
+      "name": "silence",
+      "train_common_ndu": -0.27970727488485514,
+      "train_mse": 0.004929705529560645,
+      "train_retained": true,
+      "validation_common_ndu": -0.2776385009710258,
+      "validation_mse": 0.00030650454992974256,
+      "validation_retained": true
+    },
+    {
+      "name": "ridge_1e-06",
+      "train_common_ndu": -0.27852657547865134,
+      "train_mse": 0.00010333086636458238,
+      "train_retained": true,
+      "validation_common_ndu": -0.2826503395261606,
+      "validation_mse": 0.020782352832209118,
+      "validation_retained": false
+    },
+    {
+      "name": "ridge_0.001",
+      "train_common_ndu": -0.2787863420803395,
+      "train_mse": 0.0011653100392877498,
+      "train_retained": true,
+      "validation_common_ndu": -0.27802281594861544,
+      "validation_mse": 0.00187750239868702,
+      "validation_retained": false
+    },
+    {
+      "name": "ridge_1.0",
+      "train_common_ndu": -0.27937816355448764,
+      "train_mse": 0.0035844927894084166,
+      "train_retained": true,
+      "validation_common_ndu": -0.27766503809139964,
+      "validation_mse": 0.0004149877044504971,
+      "validation_retained": false
+    },
+    {
+      "name": "ridge_1000.0",
+      "train_common_ndu": -0.27970234262296834,
+      "train_mse": 0.004909553382970309,
+      "train_retained": true,
+      "validation_common_ndu": -0.2776385050199719,
+      "validation_mse": 0.0003065211010918178,
+      "validation_retained": false
+    }
+  ],
+  "complete_tree_quiescent": true,
+  "dense_mac_scope_excludes_scalar_solves_nonlinearities_io": true,
+  "event_count": 518,
+  "execution_wrapper_freeze_sha256": "2c5a7769ac9c3eb0f477f00ddf8e71f8edba2283d2e59fe002e6fb7585ee3db8",
+  "functional_completion": true,
+  "gain_fit": {
+    "cross_B": 2.8829931545004354e-05,
+    "fitted_training_mse": 0.004918614967023227,
+    "gain": 0.38468917347601905,
+    "original_training_mse": 0.004946989110510143,
+    "quadratic_A": 7.494344403950732e-05,
+    "silence_C": 0.004929705529560645,
+    "uncentered_alignment": 0.04743143876498727
+  },
+  "gain_split_mse": {
+    "test": 0.00017261966181909212,
+    "train": 0.004918614967023227,
+    "validation": 0.00031602104211598235
+  },
+  "observed_peak_aggregate_rss_bytes": 368762880,
+  "production_adoption_authorized": false,
+  "rollback": false,
+  "rss_is_observed_not_cgroup_hard_limit": true,
+  "rss_sample_count": 326,
+  "schema": "hepta.actual-analytic-speech-readout-summary.v1",
+  "scientific_seconds": 19.02776595899195,
+  "scientific_source_freeze_sha256": "9915839bf3ce1bb8ac491863471ef4de5962fa853928d27b72334f088e941474",
+  "selected": "silence",
+  "single_scientific_run": true,
+  "source_input_wrapper_identity_before_equals_after": true,
+  "speech_development_mse_below_silence": false,
+  "total_declared_dense_macs": 736849152,
+  "work": {
+    "backward_calls": 0,
+    "folded_bias_dense_macs_attempted": 1048576,
+    "head_dense_macs_attempted": 134217728,
+    "head_rows_attempted": 512,
+    "model_batches_attempted": 72,
+    "model_batches_completed": 72,
+    "model_forward_dense_macs_attempted": 415531008,
+    "ridge_dense_products_macs_attempted": 186051840,
+    "ridge_solves_attempted": 180,
+    "ridge_solves_completed": 180
+  }
+}

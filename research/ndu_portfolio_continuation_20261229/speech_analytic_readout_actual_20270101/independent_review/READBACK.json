@@ -1,0 +1,258 @@
+{
+  "actual_accepted": true,
+  "candidates": [
+    {
+      "name": "original",
+      "train": {
+        "ceiling": 0.004929705529560645,
+        "common_u": -0.27971150055182703,
+        "mse_minus_ceiling": 1.728358094949846e-05,
+        "retained": false,
+        "speech_mse": 0.004946989110510143,
+        "tolerance": 2.985941105912129e-12
+      },
+      "validation": {
+        "ceiling": 0.00030650454992974256,
+        "common_u": -0.2776546185708927,
+        "mse_minus_ceiling": 6.588853781716098e-05,
+        "retained": false,
+        "speech_mse": 0.00037239308774690354,
+        "tolerance": 2.0613009099859483e-12
+      }
+    },
+    {
+      "name": "silence",
+      "train": {
+        "ceiling": 0.004929705529560645,
+        "common_u": -0.27970727488485514,
+        "mse_minus_ceiling": 0.0,
+        "retained": true,
+        "speech_mse": 0.004929705529560645,
+        "tolerance": 2.985941105912129e-12
+      },
+      "validation": {
+        "ceiling": 0.00030650454992974256,
+        "common_u": -0.2776385009710258,
+        "mse_minus_ceiling": 0.0,
+        "retained": true,
+        "speech_mse": 0.00030650454992974256,
+        "tolerance": 2.0613009099859483e-12
+      }
+    },
+    {
+      "name": "ridge_1e-06",
+      "train": {
+        "ceiling": 0.004929705529560645,
+        "common_u": -0.27852657547865134,
+        "mse_minus_ceiling": -0.004826374663196063,
+        "retained": true,
+        "speech_mse": 0.00010333086636458238,
+        "tolerance": 2.985941105912129e-12
+      },
+      "validation": {
+        "ceiling": 0.00030650454992974256,
+        "common_u": -0.2826503395261606,
+        "mse_minus_ceiling": 0.020475848282279375,
+        "retained": false,
+        "speech_mse": 0.020782352832209118,
+        "tolerance": 2.0613009099859483e-12
+      }
+    },
+    {
+      "name": "ridge_0.001",
+      "train": {
+        "ceiling": 0.004929705529560645,
+        "common_u": -0.2787863420803395,
+        "mse_minus_ceiling": -0.003764395490272895,
+        "retained": true,
+        "speech_mse": 0.0011653100392877498,
+        "tolerance": 2.985941105912129e-12
+      },
+      "validation": {
+        "ceiling": 0.00030650454992974256,
+        "common_u": -0.27802281594861544,
+        "mse_minus_ceiling": 0.0015709978487572775,
+        "retained": false,
+        "speech_mse": 0.00187750239868702,
+        "tolerance": 2.0613009099859483e-12
+      }
+    },
+    {
+      "name": "ridge_1.0",
+      "train": {
+        "ceiling": 0.004929705529560645,
+        "common_u": -0.27937816355448764,
+        "mse_minus_ceiling": -0.0013452127401522283,
+        "retained": true,
+        "speech_mse": 0.0035844927894084166,
+        "tolerance": 2.985941105912129e-12
+      },
+      "validation": {
+        "ceiling": 0.00030650454992974256,
+        "common_u": -0.27766503809139964,
+        "mse_minus_ceiling": 0.00010848315452075452,
+        "retained": false,
+        "speech_mse": 0.0004149877044504971,
+        "tolerance": 2.0613009099859483e-12
+      }
+    },
+    {
+      "name": "ridge_1000.0",
+      "train": {
+        "ceiling": 0.004929705529560645,
+        "common_u": -0.27970234262296834,
+        "mse_minus_ceiling": -2.0152146590336067e-05,
+        "retained": true,
+        "speech_mse": 0.004909553382970309,
+        "tolerance": 2.985941105912129e-12
+      },
+      "validation": {
+        "ceiling": 0.00030650454992974256,
+        "common_u": -0.2776385050199719,
+        "mse_minus_ceiling": 1.655116207521616e-08,
+        "retained": false,
+        "speech_mse": 0.0003065211010918178,
+        "tolerance": 2.0613009099859483e-12
+      }
+    }
+  ],
+  "changed_parameter_names": [
+    "speech.decoder.2.bias",
+    "speech.decoder.2.weight"
+  ],
+  "cost_scope": "Forward dense products and explicitly counted ridge products; excludes solve/SVD, bias, elementwise, I/O and overhead from MAC totals; wall time includes the whole science run.",
+  "event_count": 518,
+  "event_counts": {
+    "head.begin": 8,
+    "model.begin": 72,
+    "model.end": 72,
+    "ridge.fold.begin": 4,
+    "ridge.solve.begin": 180,
+    "ridge.solve.end": 180,
+    "run.completed": 1,
+    "selection.committed": 1
+  },
+  "first_test_sequence": 437,
+  "model_batch_groups": [
+    {
+      "batches": 8,
+      "kind": "image",
+      "phase": "original",
+      "split": "train"
+    },
+    {
+      "batches": 8,
+      "kind": "speech",
+      "phase": "original",
+      "split": "train"
+    },
+    {
+      "batches": 8,
+      "kind": "image",
+      "phase": "original",
+      "split": "validation"
+    },
+    {
+      "batches": 8,
+      "kind": "speech",
+      "phase": "original",
+      "split": "validation"
+    },
+    {
+      "batches": 8,
+      "kind": "image",
+      "phase": "original",
+      "split": "test"
+    },
+    {
+      "batches": 8,
+      "kind": "speech",
+      "phase": "original",
+      "split": "test"
+    },
+    {
+      "batches": 8,
+      "kind": "speech",
+      "phase": "selected_actual_weights",
+      "split": "train"
+    },
+    {
+      "batches": 8,
+      "kind": "speech",
+      "phase": "selected_actual_weights",
+      "split": "validation"
+    },
+    {
+      "batches": 8,
+      "kind": "speech",
+      "phase": "selected_actual_weights",
+      "split": "test"
+    }
+  ],
+  "new_fit_calls": 0,
+  "new_inverse_solves": 0,
+  "new_model_calls": 0,
+  "non_silent_quality_gain_demonstrated": false,
+  "originals": {
+    "EVENTS.jsonl": {
+      "bytes": 91061,
+      "sha256": "675902f63125b1de36583b8ace317b43e168bf3a3ebf19eb1cda1042cfa19119"
+    },
+    "RESULT.json": {
+      "bytes": 96803,
+      "sha256": "4eb63840a948599b3a21c4b7487c323cb40a97ca54d00763c74a62cfc9b5fd58"
+    },
+    "SELECTION.json": {
+      "bytes": 31035,
+      "sha256": "5e1270e4395a43c32a22e755e32a2e1a10b8300963852341c75ddaadb4df477a"
+    }
+  },
+  "passed": true,
+  "private_checkpoint_not_read": true,
+  "rollback": false,
+  "schema": "hepta.speech-readout-independent-readback.v1",
+  "selected": "silence",
+  "selection_sequence": 436,
+  "source_freeze_sha256": "9915839bf3ce1bb8ac491863471ef4de5962fa853928d27b72334f088e941474",
+  "splits": {
+    "test": {
+      "common_u_increase": 1.6557507671377536e-05,
+      "final_common_u": -0.2774219673406991,
+      "final_full_summary_equals_silence": true,
+      "final_speech_mse": 0.0001626565077991375,
+      "original_common_u": -0.2774385248483705,
+      "original_speech_mse": 0.0002303421473925313,
+      "speech_mse_reduction": 6.768563959339382e-05
+    },
+    "train": {
+      "common_u_increase": 4.225666971890973e-06,
+      "final_common_u": -0.27970727488485514,
+      "final_full_summary_equals_silence": true,
+      "final_speech_mse": 0.004929705529560645,
+      "original_common_u": -0.27971150055182703,
+      "original_speech_mse": 0.004946989110510143,
+      "speech_mse_reduction": 1.728358094949846e-05
+    },
+    "validation": {
+      "common_u_increase": 1.6117599866860566e-05,
+      "final_common_u": -0.2776385009710258,
+      "final_full_summary_equals_silence": true,
+      "final_speech_mse": 0.00030650454992974256,
+      "original_common_u": -0.2776546185708927,
+      "original_speech_mse": 0.00037239308774690354,
+      "speech_mse_reduction": 6.588853781716098e-05
+    }
+  },
+  "work_recomputed_from_events": {
+    "backward_calls": 0,
+    "folded_bias_dense_macs_attempted": 1048576,
+    "head_dense_macs_attempted": 134217728,
+    "head_rows_attempted": 512,
+    "model_batches_attempted": 72,
+    "model_batches_completed": 72,
+    "model_forward_dense_macs_attempted": 415531008,
+    "ridge_dense_products_macs_attempted": 186051840,
+    "ridge_solves_attempted": 180,
+    "ridge_solves_completed": 180
+  }
+}
