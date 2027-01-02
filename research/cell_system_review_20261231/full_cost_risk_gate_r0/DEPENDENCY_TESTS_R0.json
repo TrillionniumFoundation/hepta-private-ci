@@ -1,0 +1,62 @@
+[
+  {
+    "command": [
+      "python3",
+      "-B",
+      "check_rational_log_interval.py"
+    ],
+    "elapsed_seconds": 0.31582239500130527,
+    "exit_code": 0,
+    "original_source_unchanged": true,
+    "result": {
+      "bytes": 24815,
+      "sha256": "e06db1796b6532a747b4f65a44e2d652e9e84ca8e9b2d87c7b0e0575d0c8f950"
+    },
+    "source_sha256": {
+      "LOG_INTERVAL_PROTOCOL_R0.json": "96ac371b1a0d1da0dbf44c381a5ad08e68494251eb7951de5bf2480de60b1167",
+      "check_rational_log_interval.py": "eaa25b15d5a20ed9e08989a59fda28809cb2f87afc2983f7a50e2804b14a12c0",
+      "rational_log_interval.py": "cdd0b93eb5d0cc1bd161433d7118321284650897f0800aa1f3eff69f1937b9d4"
+    },
+    "test": "log"
+  },
+  {
+    "command": [
+      "python3",
+      "-B",
+      "verify_gate.py",
+      "RESULT.json"
+    ],
+    "elapsed_seconds": 0.16080872699967586,
+    "exit_code": 0,
+    "original_source_unchanged": true,
+    "result": {
+      "bytes": 97079,
+      "sha256": "ce14574f48a542ef6a28d55249ff7d8d2d4436c7d928142211c455266809879c"
+    },
+    "source_sha256": {
+      "mistake_gate_exact.py": "4aa62693e57c9af48aca0ea27ec7fa6b0b00f2d7ed1ea686efec8e89035f9240",
+      "verify_gate.py": "d237791744e24ab13618069cff3ed03c7155ff54fdd713a1114f4c2ae6c6a443"
+    },
+    "test": "plasticity"
+  },
+  {
+    "command": [
+      "python3",
+      "-B",
+      "verify_exact_control.py",
+      "RESULT.json"
+    ],
+    "elapsed_seconds": 0.7749000589974457,
+    "exit_code": 0,
+    "original_source_unchanged": true,
+    "result": {
+      "bytes": 159144,
+      "sha256": "53d81af87fe78dacde2749c6ccd79807e2e0ecaa81b3616567b769a6875cf2cd"
+    },
+    "source_sha256": {
+      "exact_control.py": "9c0e869b7e9868f2e2064d58b36d8a15f3c0bc08a04c2aac8247f72a02bb70db",
+      "verify_exact_control.py": "7090f893734e09fa63f171a1c393b01ab0b7aface65c34b5a2ab76a3366685aa"
+    },
+    "test": "control"
+  }
+]
