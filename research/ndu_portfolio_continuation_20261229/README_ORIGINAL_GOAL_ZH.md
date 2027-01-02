@@ -6,6 +6,8 @@
 
 本轮基线做过 **56,534 路径的全仓树级盘点**，没有完成全分支、全部历史归档的逐行审计。针对固定提交 00b776 的当前 Rust 调用链，完整枚举/读取 hepta-neuron/src 与 hepta-ndu/src 的 **166 份非测试源文件（113+53）**，关键 Cell/kernel/owner/journal/evaluator 另作逐函数审阅。这证明当前接口事实，不能替代实际调用资格：现役 Cell 仍按校准、预算和 activation 选择；相关全局/递归 generation solver 尚未接进该选择路径。
 
+2027-01-02 的[实际方向与目录归约更新](RESEARCH_DELTA_20270102_288D085A_ZH.md)汇总原 fullfit、四个 OOF 输出、Copy5 裁剪和原视频 V2 的不同证据；下文按对应合同更新，不把一次局部执行等同于整个目标。
+
 ## 2. 原始架构应怎样精确定义
 
 初始已知输入 x 可以包含文字、声音、图像和视频。encoder 产生内容记忆 C、初始隐状态 z0；推理状态还应包含已生成前缀、读取指针、剩余预算、时间、pending/receipt、模型版本及合法观测。HCSN/Hepta Neuron/Cell 承担状态演化、候选控制和输出；全局控制器选择模态、计算深度、生成器、继续/停止和资源分配。
@@ -54,6 +56,8 @@ Merton 的可用类比是“状态、条件随机转移、资源配置、跨期�
 
 [R5 原冻结](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/637c3b70f703058baa67514f387014019e4c2fab)的科学任务现已实际完成：17/17原输入恢复，原请求和预算下完成27逆根、30神经调用及输出后的slot1崩溃恢复，训练更新为零。[后续执行与跨仓原件](R5_EXECUTION_CROSS_REPOSITORY_UPDATE_20270102_E789_ZH.md)保留全部身份、成本和功能范围。witness仍保留初次完整合法bank校验的来源链；本次完成没有把它升级为子集对全库的独立认证。
 
+[原 Copy5 执行复用审计](content_conditional_control_20270101/copy_catalog_20270101/existing_copy5_audit/REUSE_AND_DELTA_AUDIT_ZH.md)已独立核对 243 项，覆盖正常执行、已提交前缀恢复和计费失败；已有 native、真实工厂、owner 与输出，不再以新草稿替代这些完成件。新[可选前缀门实际结果](content_conditional_control_20270101/copy_catalog_20270101/optional_prefix_gate_v1/ACTUAL_READOUT_ZH.md)完成 22 个预声明案例，在原十 atom law 上以四条严格有理 margin 将 Copy5 进一步归约到 copy_video4；门失败保留旧五路，旧来源/覆盖失配则拒绝。此次 0 模型/native/owner/逆解，单计划 native、全成本和新 owner 接线分别待实际资格。
+
 ## 5. 全局组合最优与模型能力训练是两件相连的事
 
 固定节点参数、只改变后继得分时，单层 \(U=H^{-1}(\Phi_\beta)\) 的 argmax 与 \(\Phi_\beta\) 相同，且 \(\nabla U=\nabla\Phi_\beta/H'(U)\)。若更新再乘 H'，rho/lambda 在该方向中消去。因此单层 scalar loss 的“神经效用”命名不能证明已经训练了跨期生成控制。
@@ -71,6 +75,8 @@ Merton 的可用类比是“状态、条件随机转移、资源配置、跨期�
 之后因果 belief 加局部记忆的另一固定版本已产生[实际正结果及本轮原件读回](hcsn_progress_readback_20270101/CAUSAL_BELIEF_ACTUAL_AUDIT_ZH.md)：原 768 条 637→643，新 pairs512..543 的 192 条 153→156，0 回退。它使用预给三族生成律的六状态 Bayes 和两条旧有监督轨迹记忆；新面板未命中记忆球，有限改善发生在其外的 Bayes 一致分支。旧 pairs384..415 的 150→148 失败保留，两批样本不同，不能写成 148→156。原件明确 full_model_FP32、device_or_HIA_qualified 和 live_adopted 均为 false；收益未外推到全模态任务或未知 law。
 
 并行 HCSN 的 [Colab V3 原件](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/78af6c81eb56cdc490f812f20d49975697a5cc0a)表明优先云资源确实有实际执行：398 项 helper 检查通过，连续包围 panel 在约 120 秒 CPU 后以 SIGKILL 结束，保存了 1,368/2,584 个 cell、18/34 段及 9/17 块，最终风险区间未产生。接近 CPU 上限是回执支持的解释，不能写成已取得独立内核终止原因。全部已产原件保全；该未完成 panel 与本轮已完成的离散链资格属于不同范围。
+
+V3 未完成记录继续保留。后续[连续反馈 V4 与当前 HCSN 审计](../hcsn/CURRENT_AUDIT_20270102_ZH.md)已有固定单 Cell 的完整 2,584 格包络，风险上界约 0.32432，低于 0.35 门；森林预算 V5 另有 2,110 项检查及独立远端运行。它们分别资格化指定反馈和有限预算问题，多 Cell、部分观测、真实内容收益与端侧采用仍按各自接口推进。
 
 ## 6. 为什么当前反馈可能不改变动作，下一种候选是什么
 
@@ -123,10 +129,12 @@ HIA 有用的角色是把动作、资源、观察、提交、恢复和执行回�
 
 在同一冻结 hidden 上令 W(w)=Σw_kW_k、b(w)=Σw_kb_k，并将训练 logits 约束在既有 tanh 平方损失凸域内，原固定经验 NDU 的 argmax 等于相应凹 F 的 argmax。固定 image atoms 仍进入共同均值、方差和边际权重；不能删除它们后继续称为原共同目标。候选可以由低维浮点方法提出，再用真实梯度包围及线性上界核验指定域内的最优差，最后合成一个实际末层。[完整合同](content_conditional_control_20270101/theory/FROZEN_HEAD_CONVEX_NDU_CONTRACT_ZH.md)给出原参数、mask、slab、误差、成本和失效条件。
 
-rank8 的 hidden/来源/参数已保留，固定 image 逐行 loss 尚缺本次独立原件；旧 reconstruction 凸域诊断只使用历史 VAL/TEST 缓存，不能补作当前 TRAIN 的输入。新找到的历史训练事件包含原 image atoms，其参数已匹配，输入、行序及归约误差仍在核验，暂不代换 e470 目标。当前先推进零头方向的可否证检查及合法 image 统计绑定。实际 speech 输入是 signed PCM 和有序帧，经过 64→32 每帧映射、HCSN 末状态和 hidden64；没有先转为幅度谱。结构存在压缩，但未证明此次失败由相位或符号丢失导致。
+历史 Torch 图像 atoms 的 44 个初始参数、原输入及行序身份已对齐，仍需闭合 Torch 与后续 NumPy 的归约误差桥；不能把旧 atoms 直接替代 e470 未单独保存的原 image atoms。本轮已恢复最小图像输入，并继续通过 HeptaRuntime 的 Colab 进行独立环境与原 producer 资格。实际 speech 输入为 signed PCM 和有序帧，经 64→32 每帧映射、HCSN 末状态和 hidden64；当前证据未把失败归因于相位或符号丢失。
+
+[fullfit 精确方向实际](content_conditional_control_20270101/frozen_head_direction_stdlib_20270102/actual_local_v2/)已完成原输出/权重整数点积与 45 项独立检查；image 支持 [-4,0] 下方向严格正，但 α=1 仍是原 validation 已拒绝的同一 fullfit 头。[四个 OOF 输出的实际结果](content_conditional_control_20270101/oof_output_portfolio_20270102/actual_v1/RESULT.json)则给出四个严格负方向；[独立读回](content_conditional_control_20270101/oof_output_portfolio_20270102/independent_readback/v3/INDEPENDENT_READBACK.json)81 项通过，当前聚合 256 行、连同两个保留失败共 320 行，没有重跑模型或原点积。结合[输出组合凹性](content_conditional_control_20270101/oof_output_portfolio_20270102/OUTPUT_PORTFOLIO_CONCAVITY_ZH.md)，零输出是该四输出非负 simplex 的唯一全局最优。下一有限步任务改变为有号输出族，预先固定方向、步长与验收下界；它仍须实际执行误差、PCM 量化与新独立任务证据，不能作为未见泛化结果。
 [聚焦 CI 原件与读回](cell_global_ndu_interface_20270101/focused_ci_20270101/README_ZH.md) 已发布：实际 [run 53258012931](https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/53258012931) 编译固定源码 `ac39908cc18c1528bc5f0b4978985f01f1593f58`，32 个指定 Cell 和 5 个 NDU identity 测试全部通过，0 重试；原 candidate/workspace/lock/source-policy、Clippy 与 Neuron 格式门全部通过。24 个原 artifact 成员、10 对执行记录/日志和精确测试名称均经独立只读核验。首次 run 53256122657 在检出全部分支/标签历史时超时，0 Rust 测试；修复为完整工作树和固定源码/直接父提交的 depth-2 检出后取得上述成功。它仍只资格化固定源码的聚焦范围，不覆盖全仓、反向消费者、HIA 原生或全局 generation solver 接线。
 
-其他 Cell 研究新增了含费用 ACT 的逐结果保持投影及独立 profile 启动检查，分别有其有限验证。[当前材料](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/91c360607c06b196e1c60646db7da779e5eb439a) 的 ACT 参考验证包含 225 组区间、2,025 条投影记录与 12 项非法输入拒绝；其原始计数不并入本轮 NDU 实验。固定模型中的逐路径退化预算不等于正收益，也不自动解决策略改变转移后的反事实比较；profile 的精确重试修复不自动补齐 F2 完整原件绑定。
+其他 Cell 研究新增了含费用 ACT 的逐结果保持投影及独立 profile 启动检查，分别有其有限验证。[当前材料](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/91c360607c06b196e1c60646db7da779e5eb439a) 的 ACT 参考验证包含 225 组区间、2,025 条投影记录与 12 项非法输入拒绝；其原始计数不并入本轮 NDU 实验。固定模型中的逐路径退化预算不等于正收益，也不自动解决策略改变转移后的反事实比较；profile 的精确重试修复不自动补齐 F2 完整原件绑定。后续 [F2 真实研究消费者](../cell_system_review_20261231/composite_real_v2_binding_r0/F2_REAL_V2_QUALIFICATION_ZH.md)已实际绑定 18 件完整原产物并完成采用、历史重试、撤回和三个进程冷读；该范围为 qualified_research，新增独立样本、训练和 HIA 调用仍为 0。
 
 ## 9. 闭合范围与仍开放的工作
 
@@ -135,9 +143,9 @@ rank8 的 hidden/来源/参数已保留，固定 image 逐行 loss 尚缺本次�
 | 审计 | 树级盘点；166 源当前调用链 | 全分支/历史逐行覆盖；实际全局接线 |
 | NDU 数学 | 有限递推、域/费用/时钟、支配与误差 | 真实同 context 条件律与动态反馈校准 |
 | 控制执行 | R4与R5实际owner/生成及输出前后恢复均有原件 | 同一新任务的质量、条件law与生产采用 |
-| 选择效率 | 九根实际等值和净费用收益 | 新非链式目录真实收益；生产采用 |
+| 选择效率 | 九根实际等值；原 Copy15→Copy5 执行复用；新 Copy5→单路的 22 例有理门 | 单计划 native 实测、host 证明定价、新非链式目录收益与生产采用 |
 | 模型训练与微分 | 平台区；v2 旧反例修复；固定策略整链区间传播；最优分支 8 例；有限完整策略实现 5 例；根上下文 4 例 | 真实模型轨迹的端到端训练、无限/大规模策略与全模态独立质量证据 |
-| 本轮解析语音读出 | 14 份输入恢复；原 ridge 和 rank8 各唯一实际执行；2218 项 rank8 独审 | 直接真实 NDU 编辑的数据绑定；优于 silence 的内容能力；新的独立质量证据 |
+| 本轮解析语音读出 | 原 ridge/rank8 实际与 2218 项独审；fullfit 正方向及 45 项读回；OOF 四负方向及 81 项读回；指定非负域零组合唯一最优 | 有号有限步与真实输出桥、紧 image 算术绑定、可交付内容收益及新的独立质量证据 |
 | HIA/Cell | 可复用快照接口；advisory 合同；固定源码实际 32+5 测试通过 | 全局 solver 的真实 Cell/owner 接线、全成本和新模型资格 |
 
 后续推进应保留每一项的源、数据、费用、信息时钟和失败状态；优先完成已冻结资格，再取得真实配对条件证据、形成非支配候选，并把完整微分接到真实模型轨迹。当前不能宣称全模态模型完成、所有 blocker 闭合，或仅凭这些回执证明已连续运行了某个指定时长。

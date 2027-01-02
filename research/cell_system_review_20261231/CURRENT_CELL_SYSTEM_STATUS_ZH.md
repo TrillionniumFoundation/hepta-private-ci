@@ -112,6 +112,8 @@ Gaussian 连续历史保管了原 seed→64 次实际状态传递，每一步使
 
 后续[真实 NDU 末层合同](../ndu_portfolio_continuation_20261229/content_conditional_control_20270101/theory/FROZEN_HEAD_CONVEX_NDU_CONTRACT_ZH.md)把兼容头限定在同一冻结表示上，用原 tanh 输出和 MSE 直接定义低维凸域，最后折回一个真实末层。该理论存在可核的最优差界。新审计已从旧 Torch 原件恢复 192 个图像 atom，并对齐 44 个初始参数、输入及来源身份；但后续 NumPy 执行的归约次序不同，语音 train／val／test 分别有 22／26／28 个 binary64 字不同，不能用旧执行的精确 atom 替代新执行未保存的 atom。图像的紧算术桥、新优化、真实参数折回误差与验证收益仍待闭合。最新 [binary64 头缩放控制](../ndu_portfolio_continuation_20261229/content_conditional_control_20270101/float64_head_execution_bridge_20270101/ACTUAL_READBACK_ZH.md)已在 25 个合成控制上通过，含 24 次整数 word 缩放／拒绝及一个 α=1 既有 fullfit 身份分支；没有读取真实参数、模型执行或新增候选。该局部算术结果不改变原 rank-8 的验证拒绝，也未闭合 Torch／BLAS／tanh 与真实头的执行误差。系数按实际 `F64(1.02)` 绑定，不把它与精确实数 `1+F64(.02)` 混同。
 
+后续原[OOF 独立读回](../ndu_portfolio_continuation_20261229/content_conditional_control_20270101/oof_output_portfolio_20270102/independent_readback/v3/INDEPENDENT_READBACK.json)已完成 81 项，保留两次元数据断言失败及累计 320 个保存行聚合；0 新模型、点积、求根或 holdout 读取。四个原方向严格负，结合凹性得到指定非负输出组合域中的零点唯一最优。下一有号输出任务需预声明有限步、执行与量化误差，不能继续只在该非负域调比重。
+
 ### 3.9 先对齐任务，再衡量新能力
 
 最新[复制任务审计](../ndu_portfolio_continuation_20261229/content_conditional_control_20270101/image_atoms_recovery_and_task_audit_20270101/COPY_TASK_ALIGNMENT_ZH.md)确认，旧 image／speech 的 target 是已给输入的 clone；合法直接复制在这些目标上可达到零 MSE，不能据此证明压缩或未来生成能力。已保管的 known-image-copy 加 video 原执行有四个请求：图像 MSE 为 0，视频输出与 full route 完全相同；该原批次成本为 37,936,960 ticks，对照 full route 为 43,445,280 ticks。四个 NDU 选择器的净差都落后于最佳合法 copy，原十项目录却没有纳入该合法动作。因此须先修正可行动作集合与同根费用合同。
@@ -169,7 +171,7 @@ Gaussian 连续历史保管了原 seed→64 次实际状态传递，每一步使
 
 真实rank-8 train ray为正但旧fullfit已被验证集拒绝。新的OOF一次实际计算已完成，四个保存post-tanh输出方向的上界全部严格负。Root只读核了完整原RESULT的精确分数与合同；结合已审凹性，可推出固定四输出非负simplex中的零组合唯一最优。这是限定表示／数据／费用的数学推论，原science自身没有宣称全局最优，也没有新模型或采用。继续在这一固定组合域内调参不能解除端到端收益阻断。
 
-Copy5原三进程实际执行与native work55,810保持；新的可选前缀门已实际通过22固定案例，并保管single/fallback图布局。单计划native、live adapter完整接线和host证明定价仍待实际；不得按候选数缩放旧native成本。
+Copy5原三进程实际执行与native work55,810保持；新的[可选前缀门](../ndu_portfolio_continuation_20261229/content_conditional_control_20270101/copy_catalog_20270101/optional_prefix_gate_v1/ACTUAL_READOUT_ZH.md)已实际通过22固定案例，原件和两份保存件读回已提交。四个严格 margin 合成十四条覆盖边；single/fallback图布局与原来源分别绑定。单计划native、live adapter完整接线和host证明定价仍待实际；不得按候选数缩放旧native成本。
 
 ### 3.17 Gaussian prior：七源 typed 捕获与78-call执行方案
 
