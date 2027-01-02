@@ -1,42 +1,61 @@
 # HCSN 当前增量审计（2027-01-02）
 
-本次五份入口前像来自main `142afe5d3e953cdae01d5d0717ed2838a6ac5a1e`。[此前完整审计说明](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/142afe5d3e953cdae01d5d0717ed2838a6ac5a1e/research/hcsn/CURRENT_AUDIT_20270102_ZH.md)保留旧时点覆盖；当前能力与来源集中在[README](README_ZH.md)，剩余差距见[机器台账](BLOCKER_REGISTRY_20270101.json)和[摘要](BLOCKER_REGISTRY_20270101_ZH.md)。
+本次入口以固定 main 56d7be57950f247f11f6acd432ed72382296673b 为依据。[此前 db55fb91 审计](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/db55fb912fe1f300531ed2af961c67f3a486325d/research/hcsn/CURRENT_AUDIT_20270102_ZH.md)保留当时状态。当前能力集中在 [README](README_ZH.md)，剩余差距在 [机器台账](BLOCKER_REGISTRY_20270101.json) 与 [摘要](BLOCKER_REGISTRY_20270101_ZH.md)。
 
-## 已有原件支持的新增结论
+## 已有原件支持的最新结果
 
-| 范围 | 实际证据 | 限制 |
+| 范围 | 实际证据 | 有效范围 |
 | --- | --- | --- |
-| 多Cell有界风险 | 独立pocket4单次1,514检查，22风险、40QP、11原语、15拒绝 | 常数+U最小风险的定理限定独立扩散、固定reset、正的确定不应期和非负资源；点态QP不自动证明保持反馈 |
-| 连续保持预算 | 本地V2单次302检查；另430保存原件/恒等式核验，新增科学0 | 固定网格、适应保持动作与不可补充余额；事件触发重分段及实际owner另验 |
-| 完整原J | 独立pocket4单次1,213检查，11原语、11费用案例（含128Cell）、4对照、11拒绝，200位独立密度积分 | 实际活动时钟及原signed count/pair potential；未接入外部观察/WAIT/失败/回滚费用 |
-| 完整帧联合后验 | 独立pocket4单次295,265检查，189短帧、24长帧、61,422独立隐路径核验、378原State.step | Beta研究消费者；新native调用和业务owner写入0 |
-| B6后继原件 | 294 payload、134受测源、14相关当前源码身份核对；原18失败/54必需项在后继R1各恰好通过一次 | 保存证据审阅，新Rust命令0；当前整个main门不继承 |
-| 森林原GitHub运行 | V4/V5完整ZIP回收，各52回读检查；原科学分别1,977/2,110通过 | 新科学0；原V4下溢反例与V5修复身份均保留 |
+| 有界风险 | pocket4 单次 1,514 检查，22 风险、40 QP、11 原语、15 拒绝 | 独立扩散、固定 reset、正确定不应期、非负资源下 +U 最小风险；实际跨 Cell 动作可适应 |
+| 固定网格保持 | 本地 V2 302 检查；保存原件独立核验另 430 项，新科学 0 | 全状态解析梯度积分和不可补充余额；实际 binary64 扣款 |
+| 完整原 J | pocket4 单次 1,213 检查；11 费用案含 128 Cell、4 对照、200 位密度积分参考 | 保留真实活动时钟、signed count/pair 费用及历史 |
+| 常值原 J 优化 | pocket4 单次 22,674 检查、28 optimizer 调用、15 独立密度参考；另 4,959 保存原件核验 | 完整原常值动作盒，五个预定 gap 全达成；四个严格改善、一个保留 +U |
+| 联合计数后验 | pocket4 单次 295,265 检查，189 短帧、24 长帧、61,422 独立隐路径核验、378 原 State.step | 精确 Beta 联合后验研究消费者；新业务 owner 写入 0 |
+| PRED 结构合同 | ai395 原 Rust 默认特性：baseline 1 过/7 败，patched 整个相关 crate 28 过/0 败/0 跳过；实际执行器非法 7 拒绝 | 16,473 固定工程输入核对，原执行器沿用；native HIA、持久 owner、业务结果未在此资格内 |
+| PRED HIA 后继 | 真正 pinned compiler 3,546 文件核源，当前 193 模块/2 平台构建，HIA feature 28/28、实际执行器七非法拒绝 | 四源与 R1 一致；440 原件/2,368 产物身份保管，不等于全部模块功能测试 |
+| B6 后继原件 | 原 18 失败/54 必需项逐身份在 Current134 R1 通过；294 payload、134 受测源、14 相关当前源核对 | 保存证据审阅，新 Rust 命令 0；后继 R1 2,383/12 与 R2 原 12 项通过保持分开 |
+| 森林原 GitHub | V4/V5 原归档各 52 回读检查；原科学 1,977/2,110 通过 | 原 queued 状态、V4 下溢反例及 V5 修复分开留档 |
 
-[风险、保持及费用规范目录](../../tools/hcsn/stateful_linear_operator_20261231_r19/bounded_risk_admission_20270102/README_ZH.md)、[后验与B6审阅](../cell_system_review_20261231/count_posterior_consumer_20270102/REVIEW_ZH.md)、[森林原归档](../../tools/hcsn/stateful_linear_operator_20261231_r19/forest_budget_20270102/github_originals_20270102/README_ZH.md)保存详细来源。三次独立新科学分别约0.438、4.486和33.414秒；具体面板时间不代表持续研究时长，断言不等于训练样本。
+[风险/保持/费用入口](../../tools/hcsn/stateful_linear_operator_20261231_r19/bounded_risk_admission_20270102/README_ZH.md)、[优化完整原件](../../tools/hcsn/stateful_linear_operator_20261231_r19/bounded_risk_admission_20270102/runs/optimizer_pocket4_v1/RUN_RESULT_ZH.md)、[PRED 修复](../../tools/hcsn/predictor_contract_20270102/REPORT.md)、[联合后验及 B6](../cell_system_review_20261231/count_posterior_consumer_20270102/REVIEW_ZH.md)保存详细来源。断言、保存原件核验、执行器调用与独立任务样本分别计数。
 
-## 费用反例与方法改进
+## 完整原费用：保留反例并直接改进目标
 
-原四配置、费用、历史和epsilon保持。相对+U，保持投影的原J差分别为：moderate -0.0133168624884913、high-fee +0.4647692385225543、pair -0.0043143595126310、multireset -0.146154299265286。两边实际风险不同，不能宣称同实际风险或全方位收益。[原对照](../../tools/hcsn/stateful_linear_operator_20261231_r19/bounded_risk_admission_20270102/runs/constant_cost_pocket4_v1/results/HOLD_COMPARISONS.json)原样保留。
+原四组保持投影相对 +U 的 J 差仍为 moderate −0.0133168624884913、high-fee +0.4647692385225543、pair −0.0043143595126310、multireset −0.146154299265286。[原对照](../../tools/hcsn/stateful_linear_operator_20261231_r19/bounded_risk_admission_20270102/runs/constant_cost_pocket4_v1/results/HOLD_COMPARISONS.json)不改写。
 
-后继优化器直接最小化完整J：解析动作盒下界、严格风险排除、完整分割覆盖、未决域保留、实际binary64候选重算。只有原风险上界满足且新J上界不超过旧J下界才接纳。独立检查器和12源协议已冻结，本入口快照不提前宣称科学或全部目标gap通过。常数策略最优性也只相对于该家族。
+后继常值优化器使用解析动作盒下界、严格风险排除、全分割覆盖和未决叶保留。候选按实际 binary64 重算，只有新风险上界满足且新 J 上界不超过旧 J 下界才接纳。独立检查器核完整叶覆盖、精确扣款/界、来源和最优性误差；不调用候选的盒下界来验证自身。
 
-## 历史状态的后继关系
+| 案例 | 原/声明 ε | +U 的 J | 选取动作的 J | 实际 gap（约） | 预定门 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| moderate | .35 | .3402412297 | .1777622234 | .00005351754 | .0001 |
+| high-fee | .35 | 27.7502810683 | 27.7502810683 | .00008226399 | .0001 |
+| pair | .1 | .6955387626 | .4982239448 | .00477431019 | .005 |
+| multireset | .8 | 1.1609841175 | .3245139744 | .00499150436 | .005 |
+| active-age | .8，首次协议声明 | .5814721817 | −.0716491568 | .00942124667 | .01 |
 
-森林原V4/V5分别于09:37:07Z、10:04:35Z完成。此前queued是历史观测，新原件明确后续完成；V4有限通过与后来的极小dual下溢同时保留。回读V1 helper的相对分母问题保留并按原helper修正，原科学未变。
+表内十进制用于展示，实际门由原件精确区间判断。前四案沿用原 ε；第五案此前只有费用合同，其风险上限在新协议首次声明。signed 原 J 的负值保留，不能当金融利润。266 个最终 frontier 叶继续保存，达到误差目标不等于把每个叶删为 closed。
 
-原B6仍为797中779过/18败、54必需中40过/14败、capture未开始。后继Current134 R1为2,383过/12败，R2只重验该12项并通过。18与54集合重叠，不相加；不拼成单轮2,395全过。
+高费组另有 [解析严格单调证明](../../tools/hcsn/stateful_linear_operator_20261231_r19/bounded_risk_admission_20270102/theory/SINGLE_EVENT_COST_MONOTONICITY_ZH.md)：整个原动作域的 J′≤−1805303/7436000<0，故 +U 是该配置唯一常值最优动作。证明与六项有理算术核验没有重新调用优化器或密度求积。一般适应策略及真实任务成本不因此闭合。
 
-保持V1参考在精确常数1上产生1+3.5564e-161，候选[1,1]正确；V2只修参考，不改候选或放宽门。原早期本地文件因重置丢失的状态保留，不重造；后继独立运行各有自己的原件。旧双字全事件失败、终端投影新192的150→148、causal belief的有限通过和已暴露输入均继续保留。
+## 已落代码的 PRED 缺陷
 
-## 架构、资源与覆盖
+原生产者合同要求 synthetic 标记、outcome 在原 Q32 域、正计数、唯一 next-state 和精确总概率。原 adapter/执行器接受了七类违反合同的输入。两生产文件修复后，相关 crate 28 项全部通过；原实际执行器接纳合法输出、拒绝七类非法输出和已消费重放。状态后继样例明确为 fixture，持久业务写入与业务结果均为零。
 
-可解FBSDE继续用于明确匹配合同的控制层。首达/reset/年龄、完整联合belief和真实费用保留；约束、部分观察和实际保持分别验证。Beta后验、PCT1和四相位journal的模型不同，不能互换继承生产资格。真实PRED合同修复正独立实现验证。
+R0 因两个测试导入遗漏编译失败、测试数 0；R1 增加显式导入后复现原缺陷。被发现的旧 JUnit 在材料门被拒绝并保存，未当新运行。86 个源/日志原件和完整控制回执已保存 Library；公开派生结果省去主机命令路径，但保留测试名称、退出码及原件身份。二进制仅保留 hash，未声称保管二进制字节。
 
-本轮优先核查Colab/Kaggle，但ROG上传遭配额错误、Kaggle刷新401，新科学实际在pocket4 CPU。一次原上传请求的未来执行已设退休栅栏，历史执行/业务结果仍UNKNOWN；原evaluate及旧allocate UNKNOWN也不关闭。只清理有本任务归属且原件已保全的目录；私有回执存Library。
+逐分支 count/probability 一致性、训练数据及 estimate 来源还需进一步处理。[当前 193 模块 HIA 后继](../../tools/hcsn/predictor_contract_20270102/HIA193_REPORT.md)已经以真实固定编译器完成构建及独立 28/28、实际执行器资格，源码前后相等。三代 bootstrap 输出均匹配原 lock；原 Git 对象恢复、源码身份、构建与回归各有原件。旧 R1 默认后端报告不重写。
 
-此前41可见仓索引、固定207模块进度、后续217模块分区和1,308目录身份保留各自时点。本次是具名证明、源/参考、实际接口与原件审阅，不是全仓全分支语义重审。原39包身份保留，38对象逐字段不变，森林新增后继观测；新增5个限定包并更新B4/B6/B7。失败、UNKNOWN和未完整回收字段保留。
+## 后继推导与执行合同
 
-活动实现复用原count potential和物理核；冻结副本、不同wire/profile和独立参考保持来源。234组同blob的12,034,659逻辑额外字节不计物理回收。详见[整合记录](CONSOLIDATION_ZH.md)。
+[停止时刻预付保持](../../tools/hcsn/stateful_linear_operator_20261231_r19/bounded_risk_admission_20270102/theory/EVENT_HOLD_STOPPING_TIME_ZH.md)在段首支付到最大终点；实际观察事件可提前结束，零时长或早结束均不退款，段外 +U、有限非重叠段保证原根风险。候选与独立状态模型正在资格，尚无新科学结果。
 
-已发布增量c056a4ee、5118d052、79e71140、2f4d393b、142afe5d；25个保持/风险文件、24个后验文件、26个费用文件和10个森林原件文件已分别在固定提交回读一致。本次索引维护科学0，全部blocker、全仓证明、20小时和真实任务采用不提前标为完成。
+[共享静态漂移](../../tools/hcsn/stateful_linear_operator_20261231_r19/bounded_risk_admission_20270102/theory/STATIC_DRIFT_OBSERVATION_ZH.md)推导完整首达/reset 观察后验、包含交叉项的分离生成元、共同 +U 的混合最小风险。后验加权收费是条件期望界；共享环境应混合完整联合律，不能相乘混合边际。段首后验乘相关随机实际长度的退款有严格反例。独立参考使用 killed image density/首达密度，候选科学执行尚未开始。后验与保持组合消费者另在静审：根混合风险、保存动作、完整观察窗口与预付账本绑定，0 执行/0 owner。
+
+## 资源、覆盖与整合
+
+本轮优先核查 Colab/Kaggle。ROG 的 errno122 已查明：/tmp 为启用 usrquota 的 tmpfs，当前用户硬/软字节配额和实际占用均为 52,695,576,576B，剩余 0；整个 tmpfs 仍有约 13.17GB 空闲。/home ext4 约 271GB 可用。这是当前 UID /tmp 配额实证，不等同云上传恢复；未改配额、未删除共享文件、未重放旧 UNKNOWN。四次只读诊断和旧错误原件已保存 Library。Kaggle 刷新 401 未冒称修复。已完成新数值资格实际在 pocket4 CPU，Rust 在 ai395。当前路由已核支持本任务主目录内的绝对源码路径；新的停止保持 Colab 请求按该既有合同准备，尚无科学结果。
+
+旧上传退休栅栏只限制未来执行，历史业务结果仍 UNKNOWN。原 evaluate、旧 allocate、PRED512 和完整物理核 11/15 原件及未确认释放继续保留。只有本任务归属且原件已保全的临时目录才清理。
+
+此前 41 可见仓索引、固定 207 模块进度、后续 217 模块分区和 1,308 目录身份保留各自时点，不等于所有仓/分支/证明的语义验收。db55fb91 的 44 个闭合包对象不变，本次增加两个限定包，原优化器待运行快照保存在后继记录内。234 组同 blob 的 12,034,659 逻辑额外字节不计物理回收。
+
+最新优化提交 899bc2d6 的 27 文件、PRED 提交 1fe68251 的 9 文件、两新理论 0eadedc4 的 4 文件和 HIA 后继 56d7be57 的 7 文件已逐件固定提交读回一致。总入口维护与理论静审不另计科学。全部 blocker、全部证明、20 小时和设备/foundation 采用均未提前声明完成；并发工作继续按真实差距推进。
