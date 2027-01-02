@@ -16,6 +16,9 @@ mod rejection;
 #[path = "cell_phase_pair_clone_recovery_tests.rs"]
 mod recovery;
 
+#[path = "cell_phase_pair_clone_value_tests.rs"]
+mod value;
+
 fn source_spec() -> Spec {
     let definition = pair_definition(NUMERIC);
     let (mut role, metrics) = super::super::roles::describe(&definition, CellRoleV1::Predictor);
