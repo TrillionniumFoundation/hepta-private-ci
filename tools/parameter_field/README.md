@@ -76,3 +76,33 @@ For fixed features and several requested target margins, use the bounded
 weight displacement while preserving a supplied feature subspace. The solver
 reports numerical convergence and actual stored-weight gates separately;
 full model execution and retention evaluation remain explicit caller tasks.
+
+## Affine energy under feature transport
+
+For a quadratic editing cost in old feature coordinates, use
+[affine metric transport](METRIC_TRANSPORT_ZH.md). The API preserves the
+penalty factor, its right-hand side and the orthogonal residual when applying
+a known coordinate map. It supports rectangular maps and priors outside the
+map's range, and reports numerical rank and stationarity. The accompanying
+perturbation bound requires externally established full-panel drift bounds.
+
+## Random terminal observations
+
+For repeated binary outputs from the declared phase HCSN family, use
+[endpoint counts and phase contraction](ENDPOINT_COUNTS.md). The APIs merge
+compatible observation counts and return rational outer parameter regions
+with a fixed-budget coverage statement. Sampling cost, unique F32 recovery
+and task acceptance remain separately measured quantities.
+
+## From parameter regions to future loss
+
+For the declared C4 phase family, [population risk bounds](PHASE_RISK_BOUND.md)
+convert a jointly covered parameter region into a conditional bound on future
+expected excess log loss. The bound uses a common initial distribution and an
+exogenous observation schedule; it does not certify per-history error, tail
+risk, finite filter arithmetic, or production acceptance.
+
+
+## Direct minimax F32 selection
+
+`kl_minimax_f32.py` chooses actual storage values minimizing the maximum endpoint KL inside an exact parameter interval. The ordered-F32 search uses rational sign and objective bounds, with explicit unresolved states. See `KL_MINIMAX_F32.md` for the proof and predictive-risk scope; `test_kl_minimax_f32.py` checks six independent regression cases.

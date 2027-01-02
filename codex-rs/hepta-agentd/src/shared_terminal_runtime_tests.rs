@@ -376,13 +376,17 @@ async fn native_config_rejects_a_different_writer_with_identical_trust() {
 }
 
 #[path = "shared_terminal_runtime_training_tests.rs"]
-mod training;
+pub(crate) mod training;
 
 #[path = "shared_terminal_runtime_historical_tests.rs"]
 mod historical;
 
+#[path = "shared_terminal_runtime_credit_conservation_tests.rs"]
+mod credit;
+
 #[path = "native_terminal_capture_tests.rs"]
 mod capture;
+pub(crate) use capture::Capture;
 
 #[path = "cross_owner_terminal_relation_tests.rs"]
 mod cross_owner_relation;

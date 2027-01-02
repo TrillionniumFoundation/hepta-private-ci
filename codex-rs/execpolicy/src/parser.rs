@@ -32,8 +32,18 @@ use crate::rule::PatternToken;
 use crate::rule::PrefixPattern;
 use crate::rule::PrefixRule;
 use crate::rule::RuleRef;
+#[cfg(not(feature = "hia-native"))]
 use crate::rule::validate_match_examples;
+#[cfg(not(feature = "hia-native"))]
 use crate::rule::validate_not_match_examples;
+
+#[cfg(feature = "hia-native")]
+#[path = "hia_native_example_validation.rs"]
+mod hia_native_example_validation;
+
+#[cfg(test)]
+#[path = "example_validation_tests.rs"]
+mod example_validation_tests;
 
 pub struct PolicyParser {
     builder: RefCell<PolicyBuilder>,
@@ -130,6 +140,12 @@ impl PolicyBuilder {
             });
     }
 
+    #[cfg(feature = "hia-native")]
+    fn validate_pending_examples_from(&self, start: usize) -> Result<()> {
+        hia_native_example_validation::validate_pending_examples_from(self, start)
+    }
+
+    #[cfg(not(feature = "hia-native"))]
     fn validate_pending_examples_from(&self, start: usize) -> Result<()> {
         for validation in &self.pending_example_validations[start..] {
             let mut rules_by_program = MultiMap::new();

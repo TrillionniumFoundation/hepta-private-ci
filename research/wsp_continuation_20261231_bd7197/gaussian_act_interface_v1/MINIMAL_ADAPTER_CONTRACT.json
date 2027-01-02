@@ -1,0 +1,74 @@
+{
+  "schema": "hepta.gaussian-act.minimal-adapter-proposal.v1",
+  "implementation_status": "PROPOSED_NOT_IMPLEMENTED_NOT_EXECUTED",
+  "scientific_execution_admitted": false,
+  "production_adoption": false,
+  "source_locations": [
+    "codex-rs/hepta-neuron/src/gaussian_pairwise_frame.rs",
+    "codex-rs/hepta-neuron/src/gaussian_pairwise_native.rs",
+    "codex-rs/hepta-neuron/src/phase_pair_gate_value.rs",
+    "tools/hcsn/fee_aware_act_r1/source/fee_aware_act.hepta"
+  ],
+  "request_semantics": "ReadOnlyNextObservationForecast; exact t0 no hazard, t>0 one hazard; no Step/epoch/sequence/reset advancement",
+  "bindings": [
+    "full 1712-byte model",
+    "full 17584-byte state",
+    "model recipe and shrink word",
+    "program selection",
+    "owner scope",
+    "epoch and sequence",
+    "cursor",
+    "clock/frontier",
+    "next-observation purpose",
+    "native artifact and actual environment",
+    "fee numerator and its unit",
+    "payoff law and target horizon",
+    "remaining budget and continuation/reset state when applicable"
+  ],
+  "forecast_bytes": 8,
+  "act": {
+    "input_bytes": 32,
+    "output_bytes": 96,
+    "work_bytes": 0,
+    "input_magic": "FEEINR01",
+    "output_magic": "FEEOUTR1",
+    "probability_bits_min": "3f80000000000000",
+    "probability_bits_max": "3fefc00000000000",
+    "fees_over_10000": [
+      0,
+      1,
+      5,
+      10,
+      50
+    ],
+    "domain_failure": "refuse; no clipping",
+    "interval_failure": "uncertain; no old-RNE fallback"
+  },
+  "q16_converter_note": "Existing D5 header depth <=4 is not causal t64 identity. No fake depth or bypass. Fee ACT consumes full probability word directly.",
+  "effect_gate": "Revalidate every original identity and current frontier at next use; an advice is not a capability or order.",
+  "necessary_new_evidence": [
+    "official wider ACT parse/verify/compile/VM/native qualification",
+    "full buffer, rejection and owner lifecycle evidence",
+    "actual forecast-to-ACT byte chain",
+    "exact target law, fees and units",
+    "authoritative next-use owner/effect receipt",
+    "attributed complete costs and independent task outcome"
+  ],
+  "unknown_must_remain_unknown": [
+    "future task law",
+    "general t64 source-RNE accuracy",
+    "actual widened ACT machine qualification",
+    "full financial fee model",
+    "all noncontract costs",
+    "production adoption"
+  ],
+  "target_execution_counts": {
+    "model": 0,
+    "actor": 0,
+    "RNG": 0,
+    "score": 0,
+    "SDK": 0,
+    "VM": 0,
+    "native": 0
+  }
+}

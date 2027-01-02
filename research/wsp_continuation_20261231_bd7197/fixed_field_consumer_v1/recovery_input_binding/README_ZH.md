@@ -1,9 +1,0 @@
-# 固定消费者：真实恢复输入绑定补充
-
-新恢复已完成，原两384B字段哈希与旧目标一致。本补充只读取既有RESULT与Root外层回执，并对字段原字作哈希；没有解码或重新计算字段。
-
-现有consumer主树6b858c1481cd27520bc3060c6df3aa58f72cc387及freeze874d1f15a072d21e07568f92303e430154b20b7f792cc547d698b14f8bc25dfe保持原字。新RESULT的schema/status与原读取契约相同；Root外层是hepta.root.direct-bounded-observation.v1，实际child_exit_code=0、child_reaped=true、timed_out=false，876B原件SHA见绑定JSON。原契约由Root最终审查精确绑定两份回执并确认真实外层成功，未假设它是H/provider终态，因此不需改科学源。
-
-LOCAL_INPUT_ORIGINS是当前本地文件来源，不冒充ROG输入路径。Root需以create-only原字传输四个恢复小文件并填写实际ROG路径，之后仍走原source/input/runtime检查与独立源审。此补充不授予评分执行。
-
-旧成功的26个原actual文件及ENV失存事实不改；新恢复不补造旧运行记录。5632固定原C.score读取、384TRAIN的354/30拆分、64已暴露流、1920旧原字parity及匹配48维BP缺口均保持未执行待核。本补充不产生新质量或金融收益结论。

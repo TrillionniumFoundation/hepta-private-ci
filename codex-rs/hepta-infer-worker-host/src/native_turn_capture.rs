@@ -4,7 +4,6 @@
 //! Only the live run path can create these process-local values; replayed journal
 //! JSON cannot. The owner must separately authorize every later sharing/use.
 
-use std::collections::BTreeMap;
 use std::io::Write;
 use std::sync::Arc;
 use std::sync::Mutex;
@@ -26,6 +25,14 @@ use super::NativeWorkerConfig;
 use super::Result;
 
 const MAX_RECORD_BYTES: usize = 2 * 1024 * 1024;
+
+#[cfg(feature = "hia-native")]
+#[path = "native_turn_capture_state.rs"]
+mod capture_state;
+#[cfg(not(feature = "hia-native"))]
+#[path = "native_turn_capture_state_rust.rs"]
+mod capture_state;
+use capture_state::CapturedTurns;
 
 #[derive(Clone, Copy, Debug)]
 pub struct NativeTurnCaptureCapacityV1 {
@@ -89,15 +96,7 @@ pub struct NativeTurnObservationOwnerV1 {
     agent_id: AgentId,
     generation: u64,
     model: String,
-    capacity: NativeTurnCaptureCapacityV1,
     state: Mutex<CapturedTurns>,
-}
-
-#[derive(Default)]
-struct CapturedTurns {
-    rows: BTreeMap<String, NativeObservedTurnV1>,
-    bytes: usize,
-    capacity_refusals: u64,
 }
 
 /// Retains the already-existing payload and observed event until durable settle.
@@ -108,6 +107,30 @@ pub(super) struct PendingNativeTurn {
     pub(super) event: RemoteAppServerObservedEvent,
 }
 
+struct CapturedTurnCandidate<'a> {
+    request_id: &'a str,
+    owner: &'a AgentId,
+    generation: u64,
+    pending: PendingNativeTurn,
+    terminal: &'a [u8],
+    output: &'a [u8],
+    digest: Digest32,
+}
+
+impl CapturedTurnCandidate<'_> {
+    fn into_value(self) -> NativeObservedTurnV1 {
+        NativeObservedTurnV1 {
+            owner: self.owner.clone(),
+            generation: self.generation,
+            binding: self.pending.binding.intent,
+            request_payload: Arc::from(self.pending.payload.into_boxed_slice()),
+            terminal_payload: Arc::from(self.terminal),
+            output_payload: Arc::from(self.output),
+            digest: self.digest,
+        }
+    }
+}
+
 impl NativeTurnObservationOwnerV1 {
     pub fn new(
         agent_id: AgentId,
@@ -115,20 +138,15 @@ impl NativeTurnObservationOwnerV1 {
         model: String,
         capacity: NativeTurnCaptureCapacityV1,
     ) -> Result<Self> {
-        if generation == 0
-            || model.is_empty()
-            || model.len() > 256
-            || !(1..=256).contains(&capacity.maximum_records)
-            || !(1..=16 * 1024 * 1024).contains(&capacity.maximum_payload_bytes)
-        {
+        if generation == 0 || model.is_empty() || model.len() > 256 {
             return Err("invalid native turn capture identity/capacity".into());
         }
+        let state = CapturedTurns::new(capacity)?;
         Ok(Self {
             agent_id,
             generation,
             model,
-            capacity,
-            state: Mutex::new(CapturedTurns::default()),
+            state: Mutex::new(state),
         })
     }
 
@@ -143,31 +161,22 @@ impl NativeTurnObservationOwnerV1 {
     }
 
     pub fn capacity_refusals(&self) -> Result<u64> {
-        Ok(self
-            .state
+        self.state
             .lock()
             .map_err(|_| "native turn capture owner poisoned")?
-            .capacity_refusals)
+            .capacity_refusals()
     }
     pub fn get(&self, request_id: &str) -> Result<Option<NativeObservedTurnV1>> {
-        Ok(self
-            .state
+        self.state
             .lock()
             .map_err(|_| "native turn capture owner poisoned")?
-            .rows
             .get(request_id)
-            .cloned())
     }
     pub fn take(&self, request_id: &str) -> Result<Option<NativeObservedTurnV1>> {
-        let mut state = self
-            .state
+        self.state
             .lock()
-            .map_err(|_| "native turn capture owner poisoned")?;
-        let value = state.rows.remove(request_id);
-        if let Some(value) = &value {
-            state.bytes -= value.bytes();
-        }
-        Ok(value)
+            .map_err(|_| "native turn capture owner poisoned")?
+            .take(request_id)
     }
 
     // Called only by the live native run owner, after its original durable
@@ -209,16 +218,12 @@ impl NativeTurnObservationOwnerV1 {
             .state
             .lock()
             .map_err(|_| "native turn capture owner poisoned")?;
-        let remaining = self.capacity.maximum_payload_bytes - state.bytes;
-        if state.rows.len() >= self.capacity.maximum_records
-            || pending.payload.len() > remaining.min(MAX_RECORD_BYTES)
-        {
-            state.capacity_refusals = state.capacity_refusals.saturating_add(1);
+        let Some(maximum) = state.capture_budget(pending.payload.len())? else {
             return Ok(());
-        }
+        };
         let mut encoded = BoundedPayload {
             bytes: Vec::new(),
-            maximum: remaining.min(MAX_RECORD_BYTES) - pending.payload.len(),
+            maximum,
             exceeded: false,
         };
         let terminal_result = serde_json::to_writer(&mut encoded, completed);
@@ -229,7 +234,7 @@ impl NativeTurnObservationOwnerV1 {
             terminal_result
         };
         if encoded.exceeded {
-            state.capacity_refusals = state.capacity_refusals.saturating_add(1);
+            state.refuse()?;
             return Ok(());
         }
         output_result?;
@@ -255,28 +260,15 @@ impl NativeTurnObservationOwnerV1 {
             Digest32::of_bytes(terminal).as_array(),
             Digest32::of_bytes(observed_output).as_array(),
         ]);
-        if let Some(previous) = state.rows.get(request_id) {
-            if previous.digest != digest
-                || previous.request_payload() != pending.payload
-                || previous.terminal_payload() != terminal
-                || previous.output_payload() != observed_output
-            {
-                return Err("native capture changed request replay".into());
-            }
-            return Ok(());
-        }
-        let value = NativeObservedTurnV1 {
-            owner: self.agent_id.clone(),
+        state.commit(CapturedTurnCandidate {
+            request_id,
+            owner: &self.agent_id,
             generation: self.generation,
-            binding: pending.binding.intent,
-            request_payload: Arc::from(pending.payload.into_boxed_slice()),
-            terminal_payload: Arc::from(terminal),
-            output_payload: Arc::from(observed_output),
+            pending,
+            terminal,
+            output: observed_output,
             digest,
-        };
-        state.bytes += value.bytes();
-        state.rows.insert(request_id.to_string(), value);
-        Ok(())
+        })
     }
 }
 

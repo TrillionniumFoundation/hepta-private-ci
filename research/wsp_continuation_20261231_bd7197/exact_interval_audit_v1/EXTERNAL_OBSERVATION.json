@@ -1,0 +1,24 @@
+{
+  "schema": "hepta.exact-interval.saved-audit-external-observation.v1",
+  "execution_id": "wsp-bd719729-hcsn-exact-interval-saved-audit-v1",
+  "environment": "Codex local executor",
+  "request": {
+    "cmd": "'/usr/bin/timeout' '--signal=TERM' '--kill-after=1s' '35s' '/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3' '-I' '-B' '/dev/shm/bd719729_wsp/exact_interval_saved_independent_audit_v1/audit_saved.py' '39a17656d940fdfcdf9e22f07e9aba342be8c8e729c4903678d70fc771baad26'",
+    "workdir": "/dev/shm/bd719729_wsp/exact_interval_saved_independent_audit_v1",
+    "yield_time_ms": 1000,
+    "max_output_tokens": 2500
+  },
+  "original_tool_return": {
+    "chunk_id": "f3daca",
+    "wall_time_seconds": 0.900684001,
+    "exit_code": 0,
+    "original_token_count": 64,
+    "output": "{\"status\": \"SAVED_ONLY_AUDIT_COMPLETED\", \"result\": {\"path\": \"RESULT.public.json\", \"bytes\": 8340, \"sha256\": \"d45feed9a543a79897035d6f01333df2281ccf92ee64a86bd5e1ba14a34ff4c6\"}, \"records\": 720, \"intervals\": 1408, \"cached_actions\": 2112, \"dot_replays\": 0}\n"
+  },
+  "followup_returns": [],
+  "exit_code": 0,
+  "timeout_observed": false,
+  "repeated_dispatches": 0,
+  "tool_object_not_network_wire": true,
+  "tool_wait_wall_not_independent_process_measurement": true
+}

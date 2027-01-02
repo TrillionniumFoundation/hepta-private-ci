@@ -1,0 +1,154 @@
+{
+  "schema": "hepta.hcsn.r18.positive-reference-protocol.v2",
+  "upstream_commit": "b648eab6a6f50d3cd557733480c1595c17cb6bdb",
+  "purpose": "finite-panel numerical qualification of the positive physical resolvent",
+  "cases": [
+    [
+      0.5,
+      0.32,
+      1.0,
+      1.0,
+      0.0,
+      0.85,
+      0.2,
+      0.5
+    ],
+    [
+      0.5,
+      0.32,
+      1.0,
+      1.0,
+      0.6,
+      0.85,
+      0.2,
+      0.5
+    ],
+    [
+      0.5,
+      0.32,
+      1.0,
+      1.0,
+      -0.6,
+      0.85,
+      0.2,
+      0.5
+    ],
+    [
+      0.5,
+      0.32,
+      1.0,
+      1.0,
+      0.95,
+      0.85,
+      0.2,
+      0.05
+    ],
+    [
+      0.5,
+      0.32,
+      1.0,
+      1.0,
+      -0.95,
+      0.85,
+      0.2,
+      0.05
+    ],
+    [
+      0.5,
+      0.32,
+      1.0,
+      1.0,
+      0.4,
+      0.85,
+      0.2,
+      2.0
+    ],
+    [
+      0.5,
+      0.32,
+      1.0,
+      1.0,
+      -0.4,
+      0.85,
+      0.2,
+      2.0
+    ],
+    [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      0.3,
+      1.0,
+      0.3,
+      0.75
+    ],
+    [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      -0.3,
+      1.0,
+      0.3,
+      0.75
+    ]
+  ],
+  "case_fields": [
+    "beta",
+    "diffusion",
+    "alpha",
+    "scale",
+    "theta",
+    "reset",
+    "refractory",
+    "q"
+  ],
+  "active_sources": [
+    0.05,
+    0.25,
+    0.85,
+    1.5
+  ],
+  "kernel_targets": [
+    0.01,
+    0.2,
+    0.85,
+    1.5,
+    3.0
+  ],
+  "thresholds": {
+    "relative_mass": 1e-08,
+    "relative_killed_mass": 1e-08,
+    "boundary_flux_absolute": 1e-07,
+    "independent_bvp_absolute": 1e-07,
+    "zero_clock_kernel_absolute": 1e-10,
+    "large_distance_kernel_absolute": 1e-10,
+    "large_distance_relative_mass": 1e-08
+  },
+  "integration": "dimensionless positive reduction of order in width<=4 panels with exponential truncation bound; kernel readout integrated in dimensionless distances from source",
+  "independent_reference": "second-order BVP without 0F1; theta=0 exponential Green function",
+  "scope": "floating-point named finite panel; no uniform interval bound, state projection, deterministic-time propagation, HIA or task-quality claim",
+  "runtime_adopted": false,
+  "revision_reason": "Independent review found an endpoint layer missed by v1 quadrature on long intervals; v2 fixes dimensionless integration and adds disclosed regression cases.",
+  "large_distance_parameters": [
+    0.5,
+    0.3,
+    1.0,
+    1.0,
+    0.0,
+    1.0,
+    0.2,
+    0.8
+  ],
+  "large_distances": [
+    10.0,
+    10000.0,
+    100000.0
+  ],
+  "large_target_offsets": [
+    -1.0,
+    0.0,
+    1.0
+  ]
+}

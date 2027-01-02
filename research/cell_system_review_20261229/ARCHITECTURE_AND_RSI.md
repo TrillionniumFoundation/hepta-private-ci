@@ -119,7 +119,7 @@ E_x(k)\le\eta^k E_x(0)+\frac{1-\eta^k}{1-\eta}(\beta M+\epsilon).
 
 新增主线的有限非线性 NDU 求解器已经提供一个明确参考：固定一维周期状态、三个动作及有界时间网格；转移非负、实际噪声协方差可逆、隐式根唯一且 Z 通道满足单调门时，有限 Bellman 归纳覆盖全部非预见历史策略。固定源的 ROG 资格和本轮独立只读复核见 [NDU_MAIN_INCREMENT.md](validation/NDU_MAIN_INCREMENT.md)。其根预算不覆盖全部浮点舍入、连续离散化或学习近似误差；进入 Cell 图时应将这些误差项分别加入。
 
-下面给出数值状态误差影响动作的一个条件性桥梁。对有限动作集合，设真实分数为 `Q(s,a)`，实现分数为 `Qhat(shat,a)`。假设在明确的状态域内，每个动作的 Q 对状态具有共同的无穷范数 Lipschitz 常数 L，且实现近似满足统一误差 δ。若 `||shat-s||_inf <= epsilon`，则三角不等式直接给出
+下面给出数值状态误差影响动作的一个条件性桥梁。对有限动作集合，设真实分数为 `Q(s,a)`，实现分数为 \(\widehat Q(\widehat s,a)\)。假设在明确的状态域内，每个动作的 Q 对状态具有共同的无穷范数 Lipschitz 常数 L，且实现近似满足统一误差 δ。若 \(\|\widehat s-s\|_\infty \le \epsilon\)，则三角不等式直接给出
 
 \[
 \max_a|\widehat Q(\widehat s,a)-Q(s,a)|\le E:=\delta+L\epsilon.

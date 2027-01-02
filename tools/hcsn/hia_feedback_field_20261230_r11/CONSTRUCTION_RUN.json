@@ -1,0 +1,105 @@
+{
+  "schema": "hepta.hcsn.feedback.construction-run.v1",
+  "source_commit": "4284d3f6d5516a73e86e5d87f23f03bdf9c87520",
+  "manifest_commit": "551d2da08db091d40d488aa0a7815e5a207f7191",
+  "manifest_sha256": "2088f28f274df1416680635193464d6bd23b7a5dc943f02c475930b1576d764b",
+  "field_sha256": "46ec4550742de460dd28689e6c20b4f00cb79047e107956005bd9dfc71d195f6",
+  "request_id": "hcsn-hia-feedback-r11-20261230-v1-construct",
+  "provider": "HeptaRuntime ROG fallback CPU",
+  "job_id": "1a2cc6b79c1-13a23-4c71",
+  "durable_status": {
+    "state": "succeeded",
+    "exit_code": 0,
+    "output_complete": true,
+    "output_durable": true,
+    "terminal_publication_confirmed": true,
+    "timed_out": false
+  },
+  "scientific_submissions": 1,
+  "cloud_scientific_submissions": 0,
+  "cloud_pre_submit_attempts": [
+    {
+      "provider": "colab",
+      "request_id": "hcsn-hia-feedback-r11-20261230-v1-construct-colab",
+      "status": "rejected_before_scientific_submit",
+      "code": "COLAB_SOURCE_LIMIT_EXCEEDED",
+      "source_bytes": 1703106,
+      "source_sha256": "cceab8abf79dd4fc59a685b9ad09c98f6433263277383afdf092d622a19edd07"
+    },
+    {
+      "provider": "kaggle",
+      "request_id": "hcsn-hia-feedback-r11-20261230-v1-construct-kaggle",
+      "status": "rejected_before_scientific_submit",
+      "code": "NO_READY_ACCOUNT",
+      "http_status": 401,
+      "provider_refresh_effect_unknown": true,
+      "source_bytes": 1703107,
+      "source_sha256": "04db471046005fc4d07c47d52761d4105ecf5860b475fc5b2f56864bc496377e"
+    }
+  ],
+  "transport_only_calls": 2,
+  "transport_only_scientific_calls": 0,
+  "original_archive": {
+    "filename": "HIA_FEEDBACK_CONSTRUCT.zip",
+    "bytes": 1458671,
+    "sha256": "c1f7d25d46a8de366e4c554d32de527f937078dc435f44f39d8e483e4793a2f6",
+    "retained_on_original_runtime": true,
+    "complete_github_transfer": true,
+    "git_blob_sha1": "f80aabfa2b49af419dfcf94724f48f856bc821fc",
+    "members": 37,
+    "all_member_hashes_verified": true
+  },
+  "original_files": [
+    {
+      "name": "CONSTRUCTION_RESULTS.json",
+      "bytes": 2982,
+      "sha256": "c6c0d7ab32156971e59afe74a4cd860d94a4fcf4ce6590b7aa93d4d1627e83c0"
+    },
+    {
+      "name": "FINAL_EXECUTION_RECEIPT.json",
+      "bytes": 495,
+      "sha256": "d04458f8a2d131f6678d9c037a37ec44e584826b00267176a7f0d303f638d86b"
+    },
+    {
+      "name": "WORKER_TERMINAL.json",
+      "bytes": 804,
+      "sha256": "ad8f6a7ebe3b1e989600bf73f8eb96b95e760f92a1fa52a92c16b980c07b793d"
+    },
+    {
+      "name": "RESOURCE_HANDSHAKE.json",
+      "bytes": 2248,
+      "sha256": "7199bb632aae7b0e2b92dd12efd03a7feaf90b85c764459f7827eb2eb1c8f59c"
+    }
+  ],
+  "table": {
+    "bytes": 26456,
+    "sha256": "0484458246041cad1c2c7fbbe680ff47264cc5cf394b2ff1d61111673ee95bfd",
+    "git_blob_sha1": "ac260928a0c9ba32f897d97322c82f5d70256841",
+    "public_transfer": "Exact table bytes recovered from original WORKLOAD readbuf bytes_hex and independently hashed; no reconstruction."
+  },
+  "limits": {
+    "one_cpu": true,
+    "outer_seconds": 90,
+    "science_seconds": 60,
+    "parent_address_bytes": 134217728,
+    "worker_address_bytes": 402653184,
+    "system_memory_max_bytes": 536870912
+  },
+  "cost": {
+    "construction_calls": 1,
+    "independent_checks": 1,
+    "workload_integer_reference_evaluations": 1,
+    "new_financial_calls": 0,
+    "new_ode_calls": 0,
+    "new_lp_calls": 0,
+    "native_calls": 0,
+    "worker_scientific_seconds": 1.5546857040026225,
+    "elapsed_including_archive_seconds": 1.8740510369825643
+  },
+  "resource_terminal": {
+    "worker_reaped": true,
+    "owned_descendants_reaped": true,
+    "cloud_allocation_created": false
+  },
+  "followup": "HIA source registration UNKNOWN; no context/candidate or native panel has been submitted."
+}

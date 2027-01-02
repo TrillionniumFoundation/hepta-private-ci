@@ -6,6 +6,9 @@ use std::io::Read;
 use std::io::Write;
 use std::str::FromStr;
 
+#[path = "modality_portfolio_joint_protocol.rs"]
+mod joint_protocol;
+
 use crate::modality_portfolio::ActionV1;
 use crate::modality_portfolio::ActionValueV1;
 use crate::modality_portfolio::ConfigV1;
@@ -175,6 +178,25 @@ fn command(current: &mut Option<SessionV1>, fields: &[&str]) -> Result<String, P
     }
 }
 
+/// The wire transport and typed Encoder share the original joint evaluator.
+pub(crate) fn joint_command_v1(
+    current: &mut Option<SessionV1>,
+    fields: &[&str],
+) -> Result<String, String> {
+    joint_protocol::command(current, fields).map_err(|error| error.to_string())
+}
+
+/// Typed Encoder caller uses exactly the original joint wire/evaluator.
+pub(crate) fn choose_joint_from_encoder_v1(
+    owner: &mut SessionV1,
+    fields: &[&str],
+) -> Result<String, String> {
+    let mut current = Some(owner.clone());
+    let reply = joint_command_v1(&mut current, fields)?;
+    *owner = current.ok_or_else(|| "joint evaluator lost owner".to_string())?;
+    Ok(reply)
+}
+
 /// Every bounded TSV request receives an OK/ERR response. Only complete,
 /// acknowledged sessions finish successfully; the bridge never executes kernels.
 pub fn run(mut input: impl BufRead, mut output: impl Write) -> io::Result<()> {
@@ -194,7 +216,12 @@ pub fn run(mut input: impl BufRead, mut output: impl Write) -> io::Result<()> {
             .trim_end_matches(['\r', '\n'])
             .split('\t')
             .collect::<Vec<_>>();
-        let result = match command(&mut current, &fields) {
+        let reply = if fields.get(/*index*/ 1) == Some(&"JOINT_CHOOSE_V1") {
+            joint_command_v1(&mut current, &fields)
+        } else {
+            command(&mut current, &fields).map_err(|error| error.to_string())
+        };
+        let result = match reply {
             Ok(result) => result,
             Err(error) => format!("MP1\tERR\t{error}"),
         };

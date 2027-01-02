@@ -1,0 +1,35 @@
+{
+  "schema": "approximate_inner_gap.author_scope.v1",
+  "status": "SOURCE_ONLY_UNEXECUTED",
+  "namespace": "approximate_inner_gap_v1",
+  "author": "general_ndu_solver",
+  "operations": "K<=4; exact Fraction input numerator/denominator<=512bit; arithmetic temporary/result<=8192bit; 128 logical-step cap; successful maximum114; cooperative5s; record<=4MiB.",
+  "scope": {
+    "derives_real_law": false,
+    "derives_gradient": false,
+    "verifies_calibration": false,
+    "authenticates_labels": false,
+    "execution_permission": "DENY_ALL",
+    "physical_cost": null,
+    "calibration_coverage": null
+  },
+  "validation": {
+    "manual_source_and_algebra": true,
+    "metadata_only_hash_and_string_readback": true,
+    "python_ast": 0,
+    "imports": 0,
+    "fixtures": 0,
+    "candidate_calls": 0,
+    "reference_calls": 0,
+    "provider_calls": 0,
+    "git_ref_changes": 0
+  },
+  "instructions": {
+    "root_agents_blob": "faa57cc0db48123e1011f1eb47692cd3bbbcfc3a",
+    "research_agents": "404 observed",
+    "continuation_agents": "404 observed",
+    "no_future_import": true,
+    "formatter_or_tests": "not run; this task explicitly forbids execution"
+  },
+  "qualification_status": "Separate fixed finite qualification source is pending; this core freeze does not assert an actual run."
+}

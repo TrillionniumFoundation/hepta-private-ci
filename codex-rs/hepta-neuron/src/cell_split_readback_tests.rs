@@ -225,7 +225,7 @@ fn split_readback_refuses_unwitnessed_suffix_and_torn_genesis_without_repair() {
     ));
     let acknowledged = checked(writer.witness.current());
     let path = fixture.0.join("split-readback");
-    let first_frame = checked(fs::read(&path));
+    let first_frame = journal_bytes(&mut writer);
     commit(
         &mut writer,
         &targets[0].definition,
@@ -260,7 +260,7 @@ fn split_readback_refuses_unwitnessed_suffix_and_torn_genesis_without_repair() {
 
 #[test]
 fn split_readback_requires_original_source_targets_identity_and_acknowledged_head() {
-    let source = Source::new();
+    let mut source = Source::new();
     let children = children();
     let targets: Vec<_> = children
         .iter()
@@ -343,7 +343,7 @@ fn split_readback_requires_original_source_targets_identity_and_acknowledged_hea
     assert_eq!(checked(fs::read(fixture.0.join("witness"))), witness_bytes);
     let source_head = checked(source.journal.witness.current());
     let ordinary_path = source.fixture.0.join("source");
-    let ordinary_bytes = checked(fs::read(&ordinary_path));
+    let ordinary_bytes = journal_bytes(&mut source.journal);
     let source_spec = source.spec.clone();
     drop(source.journal);
     assert!(matches!(

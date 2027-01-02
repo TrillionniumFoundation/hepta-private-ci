@@ -1,0 +1,51 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "plan",
+      "--provider",
+      "colab",
+      "--account",
+      "qiqian",
+      "--accelerator",
+      "cpu",
+      "--timeout",
+      "360",
+      "--json",
+      "--request-id",
+      "hcsn-state-generator-r5-20261230-v1",
+      "--source",
+      "/home/qian-qi/work/hcsn-audit-3c210f35677b/ctmc_r5_runner_v4/cloud_payload.py",
+      "--artifact",
+      "CTMC_CLOUD_RESULTS.zip",
+      "--artifact",
+      "CTMC_CLOUD_RECEIPT.json",
+      "--colab-resource-profile",
+      "public-ml-600s-work1g-art32m-v1"
+    ],
+    "created_unix_ms": 1798723098082,
+    "cwd": null,
+    "env_keys": [],
+    "executable": "/home/qian-qi/.local/bin/hepta-compute",
+    "execution_mode": "operator",
+    "host": "rog",
+    "id": "1a2cc4055e2-13a23-495e",
+    "idempotency_key": "hcsn-ctmc-r5-colab-plan-20261230-v1",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2cc4055e2-13a23-495e",
+    "request_digest": "34ead6a940b88ebe41735826e8a5427df26cd117fb54a6287ec619dd680eda5f",
+    "request_fingerprint": 3813096056946200254,
+    "ssh_target": "rog-ts",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a2cc4055e2-13a23-495e"
+  },
+  "launch": {
+    "backend": "systemd",
+    "launcher_pid": null,
+    "ok": true,
+    "unit": "hepta-runtime-job-1a2cc4055e2-13a23-495e"
+  },
+  "local_record_pending": false,
+  "reused": false
+}

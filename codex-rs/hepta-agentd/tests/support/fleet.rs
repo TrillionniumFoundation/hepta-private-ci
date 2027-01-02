@@ -40,6 +40,7 @@ pub(crate) struct AgentFixture {
 
 pub(crate) struct FleetHarness {
     _temp: tempfile::TempDir,
+    _short_fleet: Option<tempfile::TempDir>,
     root: PathBuf,
     fleet_root: HeptaFleetRoot,
     pub(crate) registry: FleetRegistry,
@@ -50,14 +51,45 @@ pub(crate) struct FleetHarness {
 }
 
 impl FleetHarness {
+    // Individual integration binaries use different constructors from this shared fixture.
+    #[allow(dead_code)]
     pub(crate) fn new() -> Result<Self> {
+        Self::with_socket_budget(None)
+    }
+
+    pub(crate) fn with_socket_budget(agent: Option<&AgentId>) -> Result<Self> {
         // Keep macOS socket paths below SUN_LEN without shortening agent identities.
         #[cfg(target_os = "macos")]
         let temp = tempfile::tempdir_in("/tmp")?;
         #[cfg(not(target_os = "macos"))]
         let temp = tempfile::tempdir()?;
         let root = temp.path().canonicalize()?;
-        let fleet_root = HeptaFleetRoot::parse(root.join("fleet"))?;
+        let mut fleet_root = HeptaFleetRoot::parse(root.join("fleet"))?;
+        let mut short_fleet = None;
+        if let Some(id) = agent {
+            use std::os::unix::net::SocketAddr;
+
+            let fits = |base: &HeptaFleetRoot| {
+                let layout = base.layout();
+                let agent = layout.agent(id);
+                [
+                    layout.supervisor_socket(),
+                    agent.agentd_control_socket(),
+                    agent.app_server_socket(),
+                    agent.matrixd_control_socket(),
+                ]
+                .iter()
+                .all(|path| SocketAddr::from_pathname(path).is_ok())
+            };
+            if !fits(&fleet_root) {
+                // Agentd derives control and app sockets from the canonical
+                // registry root. Keep the independent workspace in its place.
+                let private = private_socket_temp(&root)?;
+                fleet_root = HeptaFleetRoot::parse(private.path().canonicalize()?.join("fleet"))?;
+                ensure!(fits(&fleet_root), "short Fleet socket paths do not fit");
+                short_fleet = Some(private);
+            }
+        }
         let registry = FleetRegistry::initialize(fleet_root.clone())?;
         let mut config = SupervisorConfig::local_default();
         config.health_timeout = READY_TIMEOUT;
@@ -73,6 +105,7 @@ impl FleetHarness {
         );
         Ok(Self {
             _temp: temp,
+            _short_fleet: short_fleet,
             root,
             fleet_root,
             registry,
@@ -134,6 +167,39 @@ impl FleetHarness {
     pub(crate) fn start(&mut self, agent: &AgentFixture) -> Result<()> {
         let binary = agentd_binary()?;
         let command = AgentCommand::new(binary, Vec::new())?;
+        self.start_command(agent, command)
+    }
+
+    pub(crate) fn start_command(
+        &mut self,
+        agent: &AgentFixture,
+        command: AgentCommand,
+    ) -> Result<()> {
+        self.supervisor
+            .start(&agent.agent_id, command, Instant::now())?;
+        self.started = true;
+        Ok(())
+    }
+
+    #[allow(dead_code)]
+    pub(crate) fn start_with_production_writer_bootstrap(
+        &mut self,
+        agent: &AgentFixture,
+        descriptor: &Path,
+        signer: &str,
+        verifying_key_hex: &str,
+    ) -> Result<()> {
+        let command = AgentCommand::new(
+            agentd_binary()?,
+            vec![
+                "--production-writer-bootstrap-file".into(),
+                descriptor.as_os_str().to_owned(),
+                "--production-writer-authority-signer".into(),
+                signer.into(),
+                "--production-writer-authority-verifying-key".into(),
+                verifying_key_hex.into(),
+            ],
+        )?;
         self.supervisor
             .start(&agent.agent_id, command, Instant::now())?;
         self.started = true;
@@ -361,7 +427,10 @@ impl FleetHarness {
     }
 }
 
-fn readiness_diagnostics(snapshot: Option<&AgentSupervisorSnapshot>, last_health: &str) -> String {
+pub(crate) fn readiness_diagnostics(
+    snapshot: Option<&AgentSupervisorSnapshot>,
+    last_health: &str,
+) -> String {
     let Some(snapshot) = snapshot else {
         return format!("supervisor snapshot missing; last_health={last_health}");
     };
@@ -401,6 +470,38 @@ fn readiness_diagnostics(snapshot: Option<&AgentSupervisorSnapshot>, last_health
         snapshot.runtime_generation,
         snapshot.release_change_pending,
     )
+}
+
+pub(crate) fn private_socket_temp(owner: &Path) -> Result<tempfile::TempDir> {
+    use std::os::unix::fs::MetadataExt;
+    use std::os::unix::fs::PermissionsExt;
+
+    // The registry derives each agent address from its canonical Fleet root.
+    // Keep the fixture on its original volume, including on tmpfs builders.
+    let original = std::fs::metadata(owner)?;
+    let mut selected = None;
+    for base in ["/var/tmp", "/dev/shm", "/tmp"] {
+        let Ok(info) = std::fs::metadata(base) else {
+            continue;
+        };
+        if info.is_dir() && info.dev() == original.dev() {
+            selected = Some(base);
+            break;
+        }
+    }
+    let base = selected.ok_or_else(|| anyhow::anyhow!("no short temporary root on this volume"))?;
+    let temp = tempfile::Builder::new()
+        .permissions(std::fs::Permissions::from_mode(0o700))
+        .tempdir_in(base)?;
+    let meta = std::fs::symlink_metadata(temp.path())?;
+    ensure!(
+        meta.is_dir()
+            && meta.uid() == original.uid()
+            && meta.dev() == original.dev()
+            && meta.mode() & 0o777 == 0o700,
+        "expected an owner-private socket fixture"
+    );
+    Ok(temp)
 }
 
 pub(crate) fn agentd_binary() -> Result<PathBuf> {

@@ -1,0 +1,329 @@
+{
+  "schema": "hepta.gamma95.root-actual-review.v1",
+  "status": "ACCEPTED_FINITE_GAMMA_HISTORY_CONTROL_ORIGINAL_RUN",
+  "client_review_date": "2027-01-01",
+  "review_scope": "Original-byte and exact-integer result verification; no model or solver imports and no scientific re-execution",
+  "binding": {
+    "source95_packet": "84dbf5b5b27e9d32d44dad80de9519850cefc9ec",
+    "source_ROOT_acceptance": "c0e98c6e3d0055def26e8ada93117b75344a0e36",
+    "RUN_blob": "d441efdfd25bb01e49ccab5dae3b32a408dc6f84",
+    "RUN_sha256": "13c64a2804465804658966040646eadcd90cbe0610be6bbcfd2e0ffb4b4b4e05",
+    "authorization_blob": "28a4830ffb36162f3b3508a962d38f1625424c0b",
+    "terminal_blob": "4935ac7d19a2351f0ee60d4892d6d6673d7d1106",
+    "safe_handoff_blob": "8a72ec5ba91fb43073a19bb84df8427cff16becc",
+    "data_only_reader_report_blob": "e33aa0a27e78a1868bdd8aa69c96485e26757aa9"
+  },
+  "actual_execution": {
+    "job_host": "rog",
+    "job_id": "1a2d172c77e-5600-cdd",
+    "request_id": "ndu-gamma-history-ordinary-ca8ebade3ce1-v1",
+    "state": "succeeded",
+    "exit_code": 0,
+    "all_route_start_attempts": 1,
+    "automatic_retries": 0,
+    "scientific_seconds": 72.8404747780005,
+    "launcher_seconds": 73.46678150799562,
+    "ordinary_methods_passed": [
+      "test_complete_history_control_and_independent_reference",
+      "test_frozen_weights_and_canonical_path_rejections",
+      "test_invalid_work_never_calls_snapshot",
+      "test_local_return_survives_atomic_late_deadline",
+      "test_reference_rejects_unknown_policy_before_count_terms",
+      "test_zero_budget_and_persistent_deadline"
+    ],
+    "scientific_timeout": false,
+    "complete_tree_quiescent": true,
+    "outer_stdout_bytes": 1318,
+    "outer_stderr_bytes": 0,
+    "unittest_stderr_bytes": 897
+  },
+  "originals": {
+    "archive_bytes": 1718746,
+    "archive_sha256": "4712220d96ed253a0f3e026d2d25c380badb9f32027647219729e50ccd4cc844",
+    "archive_members": 131,
+    "manifest_original_members": 130,
+    "original_bytes_excluding_manifest": 9921368,
+    "manifest_bytes": 19618,
+    "expanded_bytes_including_manifest": 9940986,
+    "all_131_members_CRC_read_by_ROOT": true,
+    "all_130_manifest_original_bytes_sha_by_ROOT": true,
+    "all_101_source_RUN_bytes_SHA_and_Git_pins_checked_by_ROOT": true,
+    "source_before_after_byte_equal": true,
+    "candidate_and_reference_return_seals_match": true,
+    "full_log_bytes_retained": true,
+    "all_27_original_delivery_chunk_hashes_and_full_archive_hash_previously_checked_by_ROOT": true,
+    "both_original_fileinfo_versions_agree_previously_checked_by_ROOT": true,
+    "collection_one_clock_elapsed_ms": 229852,
+    "collection_clock_reset": false,
+    "all_five_Library_objects_original_versions_and_xattr_receipts_previously_checked_by_ROOT": true
+  },
+  "finite_problem": {
+    "history_nodes": 73,
+    "retained_states": 91,
+    "candidate_action_backups": 182,
+    "reference_optimal_action_backups": 182,
+    "reference_selected_observation_backups": 36,
+    "probability_rows": 109,
+    "root_selected": "OBS_2_1",
+    "selected_action_counts": {
+      "OBS_2_1": 7,
+      "STOP_MINUS": 46,
+      "STOP_PLUS": 20
+    },
+    "candidate_root_interval": {
+      "integer_endpoints": [
+        "-5630721592945540352368094731649484385486568142185669697241181797226606684894",
+        "-5630721592933474656876720117632141314213053082540753179955221545913566457313"
+      ],
+      "denominator": "115792089237316195423570985008687907853269984665640564039457584007913129639936",
+      "decimal_display": [
+        "-0.0486278607634875768101055434870791556285984717388",
+        "-0.0486278607633833754301075892316866065017345545020"
+      ]
+    },
+    "reference_optimal_root_interval": {
+      "integer_endpoints": [
+        "-651993017160135552339881102121021730395584767211229311610520788838492973253935618199030006890042903909215813833626183080114917000142578034653939525222400",
+        "-651993017160135552339881102121021730237976742425651394761404628437918518033616661117168220218249730292232926747637340634457851980602915471427427563995136"
+      ],
+      "denominator": "13407807929942597099574024998205846127479365820592393377723561443721764030073546976801874298166903427690031858186486050853753882811946569946433649006084096",
+      "decimal_display": [
+        "-0.0486278607634355433811179878193648936341426846267",
+        "-0.0486278607634355433811179878193648936223877411185"
+      ]
+    },
+    "reference_selected_policy_root_interval": {
+      "integer_endpoints": [
+        "-651993017160135552339881102121021730395584767211229311610520788838492973253935618199030006890042903909215813833626183080114917000142578034653939525222400",
+        "-651993017160135552339881102121021730237976742425651394761404628437918518033616661117168220218249730292232926747637340634457851980602915471427427563995136"
+      ],
+      "denominator": "13407807929942597099574024998205846127479365820592393377723561443721764030073546976801874298166903427690031858186486050853753882811946569946433649006084096",
+      "decimal_display": [
+        "-0.0486278607634355433811179878193648936341426846267",
+        "-0.0486278607634355433811179878193648936223877411185"
+      ]
+    },
+    "candidate_global_root_gap": {
+      "integer_numerator": "12065695491374614017343071273515059644916517285960251313040227581",
+      "denominator": "115792089237316195423570985008687907853269984665640564039457584007913129639936",
+      "decimal_display": "1.04201379997954255392549126863917236848797190638E-13",
+      "strict_upper_bound": "1043 / 10^16"
+    },
+    "root_unique_action_margin_lower": {
+      "integer_endpoints": [
+        "1330686233821598264329071001239820330529762825965561400463441581017286794218",
+        "1330686233821598264329071001239820330529762825965561400463441581017286794218"
+      ],
+      "denominator": "115792089237316195423570985008687907853269984665640564039457584007913129639936",
+      "decimal_display": [
+        "0.0114920306092271405731013574234847348957615913668",
+        "0.0114920306092271405731013574234847348957615913668"
+      ]
+    },
+    "root_gain_over_best_immediate_STOP_lower": {
+      "integer_endpoints": [
+        "8652137635064951410299052175417879887334767788706882773924787105952622860375",
+        "8652137635064951410299052175417879887334767788706882773924787105952622860375"
+      ],
+      "denominator": "115792089237316195423570985008687907853269984665640564039457584007913129639936",
+      "decimal_display": [
+        "0.0747213189782971466499624432227499411089813977889",
+        "0.0747213189782971466499624432227499411089813977889"
+      ]
+    },
+    "root_action_intervals": [
+      {
+        "action_id": "STOP_MINUS",
+        "fee": [
+          "0",
+          "1"
+        ],
+        "interval": {
+          "integer_endpoints": [
+            "-14282859228013466893674803551970706783397201761046881496505894222323060747071",
+            "-14282859228010491762667146907067364272821335930892552471165968903179229545269"
+          ],
+          "denominator": "115792089237316195423570985008687907853269984665640564039457584007913129639936",
+          "decimal_display": [
+            "-0.123349179741810417192923597475913637793173454671",
+            "-0.123349179741784723460067986709829096737579869528"
+          ]
+        }
+      },
+      {
+        "action_id": "STOP_PLUS",
+        "fee": [
+          "0",
+          "1"
+        ],
+        "interval": {
+          "integer_endpoints": [
+            "-58169568286622576574543546642768934210647357733785785667811546251228583057105",
+            "-58169568286619601443535889997865591700071491903621743485591369050263822193796"
+          ],
+          "denominator": "115792089237316195423570985008687907853269984665640564039457584007913129639936",
+          "decimal_display": [
+            "-0.502362196500348926051868473821405117229130865503",
+            "-0.502362196500323232319012863055320576173537280359"
+          ]
+        }
+      },
+      {
+        "action_id": "OBS_0_1",
+        "fee": [
+          "1",
+          "256"
+        ],
+        "interval": {
+          "integer_endpoints": [
+            "-7583919772614024096924794275553069346300603996475973044689166370605366652677",
+            "-7583919772595963967691935555037517918910070963228758084867633594692245585774"
+          ],
+          "denominator": "115792089237316195423570985008687907853269984665640564039457584007913129639936",
+          "decimal_display": [
+            "-0.0654960094646082455197588588294286595213506207495",
+            "-0.0654960094644522751995771023924148944515265316839"
+          ]
+        }
+      },
+      {
+        "action_id": "OBS_0_4",
+        "fee": [
+          "1",
+          "64"
+        ],
+        "interval": {
+          "integer_endpoints": [
+            "-8914715641545859639934450381551017249484181329481318016233906906716630556686",
+            "-8914715641502531941414455767120420926802988346415839464122609555365469796772"
+          ],
+          "denominator": "115792089237316195423570985008687907853269984665640564039457584007913129639936",
+          "decimal_display": [
+            "-0.0769889869011269515920371727748019934955183000688",
+            "-0.0769889869007527662845141831786315546202843766455"
+          ]
+        }
+      },
+      {
+        "action_id": "OBS_2_1",
+        "fee": [
+          "5",
+          "256"
+        ],
+        "interval": {
+          "integer_endpoints": [
+            "-5630721592945540352368094731649484385486568142185669697241181797226606684894",
+            "-5630721592933474656876720117632141314213053082540753179955221545913566457313"
+          ],
+          "denominator": "115792089237316195423570985008687907853269984665640564039457584007913129639936",
+          "decimal_display": [
+            "-0.0486278607634875768101055434870791556285984717388",
+            "-0.0486278607633833754301075892316866065017345545020"
+          ]
+        }
+      },
+      {
+        "action_id": "OBS_2_4",
+        "fee": [
+          "1",
+          "32"
+        ],
+        "interval": {
+          "integer_endpoints": [
+            "-6961407826793742795043645108258777381625942566559997332195399370225276627274",
+            "-6961407826767138616697165732889304716016330968151231097704623378243893479112"
+          ],
+          "denominator": "115792089237316195423570985008687907853269984665640564039457584007913129639936",
+          "decimal_display": [
+            "-0.0601198913729444755516768906087434168045692611407",
+            "-0.0601198913727147173832069009105638905243600631057"
+          ]
+        }
+      }
+    ],
+    "all_73_reference_selected_policy_and_optimum_enclosed": true,
+    "original_relation_checks": 118458,
+    "original_observation_lower_relations": 36,
+    "objective_scope": "new fixed finite problem; original unit h; physical ticks only in Gamma kernel",
+    "objective_words": {
+      "M": "4022000000000000",
+      "beta": "3fb999999999999a",
+      "delta": "3ff0000000000000",
+      "lambda": "3f747ae147ae147b",
+      "rate": "3fa0000000000000",
+      "rho": "3f947ae147ae147b"
+    }
+  },
+  "observed_work": {
+    "candidate_counts": {
+      "initial": 1,
+      "inverse_reserved": 182,
+      "model_construction": 1,
+      "observe_delta_zero": 72,
+      "predict_positive": 18,
+      "summarize": 73
+    },
+    "candidate_attempted": 79661904,
+    "candidate_reserved": 79661904,
+    "candidate_elapsed_ns_at_reservations": 3005757849,
+    "reference_attempted": 99411328,
+    "reference_reserved": 99411328,
+    "reference_elapsed_ns_at_reservations": 69431200411,
+    "separate_each_limit": 100000000,
+    "candidate_internal_positive_predict": 18,
+    "candidate_internal_zero_predict": "72 implied by completed observe sequence; not separately instrumented on failed paths",
+    "outer_public_call_counts": {
+      "candidate_admission_refusals": 6,
+      "candidate_backups": 182,
+      "candidate_complete_numeric": 1,
+      "candidate_public": 7,
+      "old_optimize": 0,
+      "original_Gamma_states": 91,
+      "provider_inside_science": 0,
+      "reference_backups": 218,
+      "reference_complete_numeric": 1,
+      "reference_pre_count_refusal": 1,
+      "reference_public": 2,
+      "synthetic_capture_boundary": 1,
+      "training": 0
+    },
+    "outer_public_call_counts_status": "SOURCE_PLANNED_NOT_UPGRADED_TO_ACTUAL_CALL_TRACE"
+  },
+  "methodological_limits": [
+    "Fixed finite known-law problem with at most two observations, finite actions and Gamma cap 24.",
+    "Original NDU uses unit step h; physical tick 1/8 appears only in Gamma dynamics. Continuous-time NDU consistency requires separately versioned scaling.",
+    "natural_calibration_error is null; finite numerical enclosure does not establish natural-data law, calibration, general foundation-model quality or end-to-end multimodal benefit.",
+    "Sensor fees are declared utility tariffs; physical host, transport, retention and planning costs are not measured net utility.",
+    "Original candidate/reference files retain PROVISIONAL_BEFORE_FINAL_DEADLINE tags. Acceptance uses completed matching seals, successful ordinary tests, whole-process zero exit and retained outer authority.",
+    "Original output census is sampled and is not a continuous filesystem quota."
+  ],
+  "post_execution_data_reader_failures_retained": [
+    {
+      "chunk_id": "6aea02",
+      "exit_code": 1,
+      "cause": "Extra LF in local carrier copy; exact Git text reconstructed to a separate file."
+    },
+    {
+      "chunk_id": "7b812f",
+      "exit_code": 1,
+      "cause": "Manifest-exclusive original_bytes compared with manifest-inclusive expansion; accounting corrected without changing original science."
+    }
+  ],
+  "ROOT_local_metadata_reads": [
+    {
+      "chunk_id": "008ab9",
+      "exit_code": 0,
+      "output_truncated": true,
+      "scope": "Structural view only; complete numerical extraction follows."
+    },
+    {
+      "chunk_id": "4bc9e0",
+      "exit_code": 0,
+      "output_truncated": false,
+      "scope": "Exact original interval relations and decimal displays."
+    }
+  ],
+  "scientific_reexecutions_by_ROOT": 0,
+  "model_imports_by_ROOT": 0,
+  "Git_ref_mutations_by_ROOT": 0
+}

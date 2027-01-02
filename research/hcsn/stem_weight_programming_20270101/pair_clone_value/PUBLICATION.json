@@ -1,0 +1,355 @@
+{
+  "final_commit": "eb5e0863f4049e45f4e8072bb5865e10d8480bc4",
+  "commits": [
+    {
+      "stage": "A_program_clone_support",
+      "parent": "38d2d0709b4ec52dda4a4b69e94ef05a4931cf49",
+      "tree": "63376686a915405c073eabc48de1f33098cb92dc",
+      "commit": "ced72dc6315ebe88aa2ec4079ac0e00b55ce6eed",
+      "files": [
+        {
+          "path": "codex-rs/hepta-neuron/src/program_cell.rs",
+          "blob": "c94d7e219df4ca5354c9f0808a54210c4f51f746"
+        },
+        {
+          "path": "codex-rs/hepta-neuron/src/program_cell_clone.rs",
+          "blob": "b2986e5dbd0a83910781109521d4f8a20a6560ff"
+        },
+        {
+          "path": "codex-rs/hepta-neuron/src/program_cell_clone_tests.rs",
+          "blob": "0f72b5e7e75a01d0c751f76c5fc430139891317c"
+        }
+      ],
+      "changed_lines": 317
+    },
+    {
+      "stage": "B_pair_clone_genesis",
+      "parent": "ced72dc6315ebe88aa2ec4079ac0e00b55ce6eed",
+      "tree": "c6cd6ad95a47bb62f7d6b99ecb2bc358d7bc9e94",
+      "commit": "4f21628eac05f3a8b09b7f79c685f3eff9019c0b",
+      "files": [
+        {
+          "path": "codex-rs/hepta-neuron/src/phase_pair_program.rs",
+          "blob": "4b920de95f6792d9e81d2e585b1f6c20e284e519"
+        },
+        {
+          "path": "codex-rs/hepta-neuron/src/phase_pair_clone.rs",
+          "blob": "740ad0261190ff81bf949ce58007546943a8c3b2"
+        }
+      ],
+      "changed_lines": 378
+    },
+    {
+      "stage": "C_owner_genesis_binding",
+      "parent": "4f21628eac05f3a8b09b7f79c685f3eff9019c0b",
+      "tree": "132fc3bd96d22d3a4a447300b336d41b406b9d52",
+      "commit": "816859d8a015e3c658d2581600a38f6c605f6b39",
+      "files": [
+        {
+          "path": "codex-rs/hepta-neuron/src/lib.rs",
+          "blob": "9ebbe29751c4df8779887219be384c239b2716a8"
+        },
+        {
+          "path": "codex-rs/hepta-neuron/src/cell_journal.rs",
+          "blob": "c3fe51fdf0ef271f8a496b84064a15fcf1bd737f"
+        },
+        {
+          "path": "codex-rs/hepta-neuron/src/cell_journal_genesis.rs",
+          "blob": "accca6f6e2add8628b596ddaa3c2ae194e339c4f"
+        },
+        {
+          "path": "codex-rs/hepta-neuron/src/cell_journal_phase_clone.rs",
+          "blob": "54e6b00c06fe4cb429e32df2e17c8a59a3f1f2ca"
+        },
+        {
+          "path": "codex-rs/hepta-neuron/src/cell_journal_phase_forecast.rs",
+          "blob": "159aaad8011e5569914bb0c9fcc2ed9d88db9f54"
+        },
+        {
+          "path": "codex-rs/hepta-neuron/src/cell_journal_readback.rs",
+          "blob": "8ea991aa7b7efda8f443e53888866faa3dda8435"
+        },
+        {
+          "path": "codex-rs/hepta-neuron/src/cell_journal_pair_clone.rs",
+          "blob": "94e0f1f59adce2bdcc0eae8137768a63cce3a9ee"
+        }
+      ],
+      "changed_lines": 161
+    },
+    {
+      "stage": "D_pair_clone_continuity_tests",
+      "parent": "816859d8a015e3c658d2581600a38f6c605f6b39",
+      "tree": "6c3ae9a02cdd660d46d5381c18a487f61e0bc27f",
+      "commit": "af580ec0ad0a00e36853e30c24e9029e49bb64d3",
+      "files": [
+        {
+          "path": "codex-rs/hepta-neuron/src/cell_phase_pair_journal_tests.rs",
+          "blob": "70449c37f92549d3c0e95431f95c98ce5e19dafa"
+        },
+        {
+          "path": "codex-rs/hepta-neuron/src/cell_phase_pair_clone_tests.rs",
+          "blob": "49aa2f37eb495e127f88e8fce1695743895b31c6"
+        }
+      ],
+      "changed_lines": 423
+    },
+    {
+      "stage": "E_pair_clone_source_refusal_tests",
+      "parent": "af580ec0ad0a00e36853e30c24e9029e49bb64d3",
+      "tree": "e0907a61df84b1e10aa12e919d4ad8f3d56410e7",
+      "commit": "f0e8a3475a4a2d85fb44a77338c8b615eb3ae888",
+      "files": [
+        {
+          "path": "codex-rs/hepta-neuron/src/cell_phase_pair_clone_tests.rs",
+          "blob": "881f5c2399997e3a88be2b822b27246bc081dbb9"
+        },
+        {
+          "path": "codex-rs/hepta-neuron/src/cell_phase_pair_clone_rejection_tests.rs",
+          "blob": "b478c1aa149c31f8127b90d995900ab688e3e179"
+        }
+      ],
+      "changed_lines": 319
+    },
+    {
+      "stage": "F_pair_clone_cold_recovery_tests",
+      "parent": "f0e8a3475a4a2d85fb44a77338c8b615eb3ae888",
+      "tree": "31aa6d3437ad2fc7f9d99f99e8fb8bd75d0d13a7",
+      "commit": "d36c586ef27689b4458da64ac2283c4d28101ce0",
+      "files": [
+        {
+          "path": "codex-rs/hepta-neuron/src/cell_phase_pair_clone_tests.rs",
+          "blob": "445c67a4487d4ec087abbc07e4e814c0dd2a18ce"
+        },
+        {
+          "path": "codex-rs/hepta-neuron/src/cell_phase_pair_clone_recovery_tests.rs",
+          "blob": "c97d55bbdd6d1860225860c91e33b9ded625708f"
+        }
+      ],
+      "changed_lines": 288
+    },
+    {
+      "stage": "V1_pair_value_production",
+      "parent": "d36c586ef27689b4458da64ac2283c4d28101ce0",
+      "tree": "26a999b9edd758a386ed8fcf15c62f21f71b5a75",
+      "commit": "328c56a5f3d3046109908c4737b56ee435419b10",
+      "files": [
+        {
+          "path": "codex-rs/hepta-neuron/BUILD.bazel",
+          "blob": "d7331578c19b4d3ab8a5d646b5a4309987f256ed"
+        },
+        {
+          "path": "codex-rs/hepta-neuron/fixtures/phase_pair_gate_value_v1.json",
+          "blob": "003454b8dc4298f4a67587026b5bb47a48387666"
+        },
+        {
+          "path": "codex-rs/hepta-neuron/src/phase_pair_program.rs",
+          "blob": "9f9f462637ab8276817445d548f665b25d2a80be"
+        },
+        {
+          "path": "codex-rs/hepta-neuron/src/lib.rs",
+          "blob": "01d7637a528aa268484d70d1714c9035c9690a9c"
+        },
+        {
+          "path": "research/hcsn/stem_weight_programming_20270101/PAIR_GATE_VALUE_ZH.md",
+          "blob": "c499c1b42c1fc6c3ad3de7ebcc569f1ebefd7f58"
+        },
+        {
+          "path": "codex-rs/hepta-neuron/src/phase_pair_gate_value.rs",
+          "blob": "cdb059d19749735240289e4a5d6d9c62ce72342d"
+        }
+      ],
+      "changed_lines": 315
+    },
+    {
+      "stage": "V2_pair_value_tests",
+      "parent": "328c56a5f3d3046109908c4737b56ee435419b10",
+      "tree": "53ba6c642658bef2bd83f139226df37718223d65",
+      "commit": "881881d43eca9a76a65e5c6ee70a6030624120bc",
+      "files": [
+        {
+          "path": "codex-rs/hepta-neuron/src/phase_pair_gate_value.rs",
+          "blob": "0798099f8af04f84009fb0b89400de5ca8808b86"
+        },
+        {
+          "path": "codex-rs/hepta-neuron/src/phase_pair_gate_value_tests.rs",
+          "blob": "f243d5456352699577f88f7dbfa5f50eb05e06e4"
+        }
+      ],
+      "changed_lines": 350
+    },
+    {
+      "stage": "G_clone_value_interaction_test",
+      "parent": "881881d43eca9a76a65e5c6ee70a6030624120bc",
+      "tree": "77ccedf7011af65cf80f12c05b6f9ff82da1d0dc",
+      "commit": "eb5e0863f4049e45f4e8072bb5865e10d8480bc4",
+      "files": [
+        {
+          "path": "codex-rs/hepta-neuron/src/cell_phase_pair_clone_tests.rs",
+          "blob": "67b96ea89648d43667879c5d22274f0f89d7c41b"
+        },
+        {
+          "path": "codex-rs/hepta-neuron/src/cell_phase_pair_clone_value_tests.rs",
+          "blob": "0a6501e05955bfaa2785afd864fe2ff2e74c9c24"
+        }
+      ],
+      "changed_lines": 179
+    }
+  ],
+  "readback": [
+    {
+      "path": "codex-rs/hepta-neuron/BUILD.bazel",
+      "blob": "d7331578c19b4d3ab8a5d646b5a4309987f256ed",
+      "blob_equal": true,
+      "content_equal": true,
+      "error": false
+    },
+    {
+      "path": "codex-rs/hepta-neuron/fixtures/phase_pair_gate_value_v1.json",
+      "blob": "003454b8dc4298f4a67587026b5bb47a48387666",
+      "blob_equal": true,
+      "content_equal": true,
+      "error": false
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_journal.rs",
+      "blob": "c3fe51fdf0ef271f8a496b84064a15fcf1bd737f",
+      "blob_equal": true,
+      "content_equal": true,
+      "error": false
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_journal_genesis.rs",
+      "blob": "accca6f6e2add8628b596ddaa3c2ae194e339c4f",
+      "blob_equal": true,
+      "content_equal": true,
+      "error": false
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_journal_pair_clone.rs",
+      "blob": "94e0f1f59adce2bdcc0eae8137768a63cce3a9ee",
+      "blob_equal": true,
+      "content_equal": true,
+      "error": false
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_journal_phase_clone.rs",
+      "blob": "54e6b00c06fe4cb429e32df2e17c8a59a3f1f2ca",
+      "blob_equal": true,
+      "content_equal": true,
+      "error": false
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_journal_phase_forecast.rs",
+      "blob": "159aaad8011e5569914bb0c9fcc2ed9d88db9f54",
+      "blob_equal": true,
+      "content_equal": true,
+      "error": false
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_journal_readback.rs",
+      "blob": "8ea991aa7b7efda8f443e53888866faa3dda8435",
+      "blob_equal": true,
+      "content_equal": true,
+      "error": false
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_phase_pair_clone_recovery_tests.rs",
+      "blob": "c97d55bbdd6d1860225860c91e33b9ded625708f",
+      "blob_equal": true,
+      "content_equal": true,
+      "error": false
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_phase_pair_clone_rejection_tests.rs",
+      "blob": "b478c1aa149c31f8127b90d995900ab688e3e179",
+      "blob_equal": true,
+      "content_equal": true,
+      "error": false
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_phase_pair_clone_tests.rs",
+      "blob": "67b96ea89648d43667879c5d22274f0f89d7c41b",
+      "blob_equal": true,
+      "content_equal": true,
+      "error": false
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_phase_pair_clone_value_tests.rs",
+      "blob": "0a6501e05955bfaa2785afd864fe2ff2e74c9c24",
+      "blob_equal": true,
+      "content_equal": true,
+      "error": false
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_phase_pair_journal_tests.rs",
+      "blob": "70449c37f92549d3c0e95431f95c98ce5e19dafa",
+      "blob_equal": true,
+      "content_equal": true,
+      "error": false
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/lib.rs",
+      "blob": "01d7637a528aa268484d70d1714c9035c9690a9c",
+      "blob_equal": true,
+      "content_equal": true,
+      "error": false
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/phase_pair_clone.rs",
+      "blob": "740ad0261190ff81bf949ce58007546943a8c3b2",
+      "blob_equal": true,
+      "content_equal": true,
+      "error": false
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/phase_pair_gate_value.rs",
+      "blob": "0798099f8af04f84009fb0b89400de5ca8808b86",
+      "blob_equal": true,
+      "content_equal": true,
+      "error": false
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/phase_pair_gate_value_tests.rs",
+      "blob": "f243d5456352699577f88f7dbfa5f50eb05e06e4",
+      "blob_equal": true,
+      "content_equal": true,
+      "error": false
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/phase_pair_program.rs",
+      "blob": "9f9f462637ab8276817445d548f665b25d2a80be",
+      "blob_equal": true,
+      "content_equal": true,
+      "error": false
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/program_cell.rs",
+      "blob": "c94d7e219df4ca5354c9f0808a54210c4f51f746",
+      "blob_equal": true,
+      "content_equal": true,
+      "error": false
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/program_cell_clone.rs",
+      "blob": "b2986e5dbd0a83910781109521d4f8a20a6560ff",
+      "blob_equal": true,
+      "content_equal": true,
+      "error": false
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/program_cell_clone_tests.rs",
+      "blob": "0f72b5e7e75a01d0c751f76c5fc430139891317c",
+      "blob_equal": true,
+      "content_equal": true,
+      "error": false
+    },
+    {
+      "path": "research/hcsn/stem_weight_programming_20270101/PAIR_GATE_VALUE_ZH.md",
+      "blob": "c499c1b42c1fc6c3ad3de7ebcc569f1ebefd7f58",
+      "blob_equal": true,
+      "content_equal": true,
+      "error": false
+    }
+  ],
+  "tested_source_identity": "7601852ffaa19250863856a5d1fe7617b9b66fe9201d6aeec4d107455b089f5c"
+}

@@ -47,6 +47,7 @@ pub use canonical::suspend_after_ndu;
 pub use canonical::validate_current_snapshot;
 
 mod cell_circuit_route;
+mod cell_composite_current;
 mod evaluated_shadow;
 mod ndu_stochastic_admission;
 mod neuron_observation;
@@ -57,6 +58,10 @@ pub use cell_circuit_route::CellCircuitBranchV1;
 pub use cell_circuit_route::CellCircuitDecisionV1;
 pub use cell_circuit_route::CellCircuitRouteErrorV1;
 pub use cell_circuit_route::CellCircuitRoutePolicyV1;
+pub use cell_composite_current::CellCompositeCurrentErrorV1;
+pub use cell_composite_current::CellCompositeLoadRequestV1;
+pub use cell_composite_current::CellCompositeReadReceiptV1;
+pub use cell_composite_current::SelectedCellCompositeV1;
 pub use evaluated_shadow::EvaluatedShadowError;
 pub use evaluated_shadow::EvaluatedShadowReceiptV1;
 pub use evaluated_shadow::EvaluatedShadowRequestV1;
@@ -165,6 +170,7 @@ mod ndu_snapshot;
 mod pipeline_v2;
 mod pipeline_v3;
 mod prompt_delivery;
+mod prompt_delivery_text;
 
 pub use ndu_snapshot::NduSnapshotRefError;
 pub use ndu_snapshot::NduSnapshotRefV1;
@@ -180,6 +186,7 @@ pub use prompt_delivery::PromptRegistryCompilationErrorV2;
 pub use prompt_delivery::PromptRegistryCompilationRequestV2;
 pub use prompt_delivery::PromptRegistryCompiledContextV2;
 pub use prompt_delivery::compile_prompt_registry_v2;
+pub use prompt_delivery_text::compile_prompt_registry_text_v3;
 
 mod pipeline;
 

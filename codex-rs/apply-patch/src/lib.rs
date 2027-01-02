@@ -1,36 +1,81 @@
 mod file_update;
+// BEGIN HIA PATCH APPLICATION ROUTING v1: native-module
+#[cfg(feature = "hia-native")]
+mod hia_native_patch_application;
+#[cfg(feature = "hia-native")]
+use hia_native_patch_application::apply_hunks_with_options;
+#[cfg(feature = "hia-native")]
+pub use hia_native_patch_application::apply_patch_with_options;
+// END HIA PATCH APPLICATION ROUTING v1: native-module
+#[cfg(feature = "hia-native")]
+mod hia_native_patch_effects;
+#[cfg(feature = "hia-native")]
+mod hia_native_patch_summary;
+#[cfg(feature = "hia-native")]
+use hia_native_patch_effects::apply_hunks_to_files;
+#[cfg(feature = "hia-native")]
+pub use hia_native_patch_summary::print_summary;
+#[cfg(feature = "hia-native")]
+mod hia_native;
+#[cfg(feature = "hia-native")]
+mod hia_native_file_update;
+#[cfg(feature = "hia-native")]
+mod hia_native_parser;
+#[cfg(feature = "hia-native")]
+mod hia_native_streaming_parser;
+#[cfg(feature = "hia-native")]
+mod hia_native_text_file;
+#[cfg(feature = "hia-native")]
+mod hia_native_unified_diff;
+#[cfg(feature = "hia-native")]
+mod hia_native_unified_diff_policy;
 mod invocation;
 mod parser;
 mod seek_sequence;
+// BEGIN HIA PATCH STANDALONE ROUTING v1: native-module-path
+#[cfg_attr(feature = "hia-native", path = "hia_native_patch_standalone.rs")]
+// END HIA PATCH STANDALONE ROUTING v1: native-module-path
 mod standalone_executable;
 mod streaming_parser;
 mod text_file;
 
 use std::collections::HashMap;
+#[cfg(not(feature = "hia-native"))]
 use std::io;
 use std::path::PathBuf;
 
+#[cfg(not(feature = "hia-native"))]
 use anyhow::Context;
 use anyhow::Result;
+#[cfg(not(feature = "hia-native"))]
 use codex_exec_server::CreateDirectoryOptions;
 use codex_exec_server::ExecutorFileSystem;
 use codex_exec_server::FileSystemSandboxContext;
+#[cfg(not(feature = "hia-native"))]
 use codex_exec_server::GetMetadataOptions;
+#[cfg(not(feature = "hia-native"))]
 use codex_exec_server::ReadFileOptions;
+#[cfg(not(feature = "hia-native"))]
 use codex_exec_server::RemoveOptions;
+#[cfg(not(feature = "hia-native"))]
 use codex_exec_server::WriteFileOptions;
 use codex_utils_path_uri::PathUri;
 use codex_utils_path_uri::PathUriParseError;
 pub use parser::Hunk;
 pub use parser::ParseError;
+// BEGIN HIA PATCH APPLICATION ROUTING v1: legacy-parse-error-import
+#[cfg(not(feature = "hia-native"))]
+// END HIA PATCH APPLICATION ROUTING v1: legacy-parse-error-import
 use parser::ParseError::*;
 pub use parser::UpdateFileChunk;
 pub use parser::parse_patch;
 pub use streaming_parser::StreamingPatchParser;
 use thiserror::Error;
 
+#[cfg(not(feature = "hia-native"))]
 use file_update::AppliedPatch;
 pub use file_update::ApplyPatchFileUpdate;
+#[cfg(not(feature = "hia-native"))]
 use file_update::derive_new_contents_from_chunks;
 pub use file_update::unified_diff_from_chunks;
 pub use file_update::unified_diff_from_chunks_with_context;
@@ -86,8 +131,16 @@ impl Default for ApplyPatchOptions {
     }
 }
 
+// BEGIN HIA PATCH STANDALONE ROUTING v1: native-environment-export
+#[cfg(feature = "hia-native")]
+#[doc(hidden)]
+pub use standalone_executable::apply_patch_file_update_mode_from_env;
+// END HIA PATCH STANDALONE ROUTING v1: native-environment-export
 /// Reads the update mode selected for an arg0-dispatched `apply_patch` process.
 #[doc(hidden)]
+// BEGIN HIA PATCH STANDALONE ROUTING v1: legacy-environment-function
+#[cfg(not(feature = "hia-native"))]
+// END HIA PATCH STANDALONE ROUTING v1: legacy-environment-function
 pub fn apply_patch_file_update_mode_from_env() -> ApplyPatchFileUpdateMode {
     match std::env::var(CODEX_APPLY_PATCH_PRESERVE_LINE_ENDINGS_ENV_VAR).as_deref() {
         Ok("1") => ApplyPatchFileUpdateMode::PreserveLineEndings,
@@ -112,6 +165,19 @@ pub enum ApplyPatchError {
         "patch detected without explicit call to apply_patch. Rerun as [\"apply_patch\", \"<patch>\"]"
     )]
     ImplicitInvocation,
+}
+
+impl ApplyPatchError {
+    /// Returns the original filesystem error kind when the patch failed on I/O.
+    pub fn io_error_kind(&self) -> Option<io::ErrorKind> {
+        match self {
+            Self::IoError(error) => Some(error.source.kind()),
+            Self::ParseError(_)
+            | Self::ComputeReplacements(_)
+            | Self::PathUri(_)
+            | Self::ImplicitInvocation => None,
+        }
+    }
 }
 
 impl From<std::io::Error> for ApplyPatchError {
@@ -358,6 +424,9 @@ pub async fn apply_patch(
 
 /// Applies the patch using the selected options and prints the result
 /// to stdout/stderr.
+// BEGIN HIA PATCH APPLICATION ROUTING v1: legacy-patch-function
+#[cfg(not(feature = "hia-native"))]
+// END HIA PATCH APPLICATION ROUTING v1: legacy-patch-function
 pub async fn apply_patch_with_options(
     patch: &str,
     options: ApplyPatchOptions,
@@ -420,6 +489,9 @@ pub async fn apply_hunks(
 
 /// Applies hunks using the selected file-update mode and continues to update
 /// stdout/stderr.
+// BEGIN HIA PATCH APPLICATION ROUTING v1: legacy-hunks-function
+#[cfg(not(feature = "hia-native"))]
+// END HIA PATCH APPLICATION ROUTING v1: legacy-hunks-function
 async fn apply_hunks_with_options(
     hunks: &[Hunk],
     options: ApplyPatchOptions,
@@ -439,16 +511,23 @@ async fn apply_hunks_with_options(
         }
         Err(error) => {
             let msg = error.to_string();
-            writeln!(stderr, "{msg}").map_err(|error| {
-                ApplyPatchFailure::new(ApplyPatchError::from(error), delta.clone())
-            })?;
-            let error = if let Some(io) = error.downcast_ref::<std::io::Error>() {
-                ApplyPatchError::from(io)
+            // Preserve the existing write-failure prefix used by sandbox denial detection.
+            // Other error messages retain their historical formatting and classification.
+            if msg.starts_with("Failed to write file ") {
+                writeln!(stderr, "{error:#}")
             } else {
-                ApplyPatchError::IoError(IoError {
-                    context: msg,
-                    source: std::io::Error::other(error),
-                })
+                writeln!(stderr, "{msg}")
+            }
+            .map_err(|error| ApplyPatchFailure::new(ApplyPatchError::from(error), delta.clone()))?;
+            let error = match error.downcast::<ApplyPatchError>() {
+                Ok(error) => error,
+                Err(error) => match error.downcast::<io::Error>() {
+                    Ok(error) => ApplyPatchError::from(error),
+                    Err(error) => ApplyPatchError::IoError(IoError {
+                        context: msg,
+                        source: io::Error::other(error),
+                    }),
+                },
             };
             Err(ApplyPatchFailure::new(error, delta))
         }
@@ -467,6 +546,7 @@ pub struct AffectedPaths {
 
 /// Apply the hunks to the filesystem, returning which files were added, modified, or deleted.
 /// Returns an error if the patch could not be applied.
+#[cfg(not(feature = "hia-native"))]
 async fn apply_hunks_to_files(
     hunks: &[Hunk],
     options: ApplyPatchOptions,
@@ -725,6 +805,7 @@ async fn apply_hunks_to_files(
     })
 }
 
+#[cfg(not(feature = "hia-native"))]
 async fn ensure_not_directory(
     path: &PathUri,
     fs: &dyn ExecutorFileSystem,
@@ -743,6 +824,7 @@ async fn ensure_not_directory(
     Ok(())
 }
 
+#[cfg(not(feature = "hia-native"))]
 async fn remove_failure_was_side_effect_free(
     path: &PathUri,
     expected_content: Option<&str>,
@@ -759,6 +841,7 @@ async fn remove_failure_was_side_effect_free(
     }
 }
 
+#[cfg(not(feature = "hia-native"))]
 async fn read_optional_file_text_for_delta(
     path: &PathUri,
     fs: &dyn ExecutorFileSystem,
@@ -780,6 +863,7 @@ async fn read_optional_file_text_for_delta(
     }
 }
 
+#[cfg(not(feature = "hia-native"))]
 async fn note_existing_path_delta_support(
     path: &PathUri,
     fs: &dyn ExecutorFileSystem,
@@ -798,6 +882,7 @@ async fn note_existing_path_delta_support(
     }
 }
 
+#[cfg(not(feature = "hia-native"))]
 async fn write_file_with_missing_parent_retry(
     fs: &dyn ExecutorFileSystem,
     path: &PathUri,
@@ -859,6 +944,7 @@ async fn write_file_with_missing_parent_retry(
 
 /// Print the summary of changes in git-style format.
 /// Write a summary of changes to the given writer.
+#[cfg(not(feature = "hia-native"))]
 pub fn print_summary(
     affected: &AffectedPaths,
     out: &mut impl std::io::Write,
@@ -875,6 +961,10 @@ pub fn print_summary(
     }
     Ok(())
 }
+
+#[cfg(test)]
+#[path = "error_output_tests.rs"]
+mod error_output_tests;
 
 #[cfg(test)]
 mod tests {

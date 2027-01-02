@@ -11,25 +11,48 @@
 mod ack_only_nonce;
 #[cfg(feature = "qualification-ack-only-recovery")]
 mod ack_only_recovery;
+#[cfg(feature = "hia-native")]
+mod append_transition_native;
 mod causal_v2;
 mod checkpoint;
+#[cfg(feature = "hia-native")]
+mod codec_transport;
 mod dataset_receipt_v3;
 mod durable;
+#[cfg(not(feature = "hia-native"))]
 mod durable_codec;
+#[cfg(feature = "hia-native")]
+#[path = "durable_codec_native.rs"]
+mod durable_codec;
+mod durable_io;
 mod durable_lock;
 mod error;
+mod input_reservation;
+#[cfg(test)]
+#[path = "input_reservation_tests.rs"]
+mod input_reservation_tests;
 mod journal;
 mod ledger;
 mod model;
 mod production;
 mod protocol;
+mod reserved_decision;
 mod retrieval_assignment;
+#[cfg(feature = "hia-native")]
+mod retrieval_validation_native;
 mod run_start;
 mod segment_codec;
 mod segments;
 mod shadow;
 mod signed_evidence;
 mod trust_distribution;
+#[cfg(feature = "hia-native")]
+mod validation_native;
+#[cfg(all(test, feature = "hia-native"))]
+#[path = "validation_native_recovery_tests.rs"]
+mod validation_native_recovery_tests;
+#[cfg(all(test, feature = "hia-native"))]
+mod validation_native_test_support;
 mod witness;
 
 #[cfg(feature = "qualification-ack-only-recovery")]
@@ -85,6 +108,8 @@ pub use durable::LedgerAnchor;
 pub use durable::LedgerRecovery;
 pub use durable::inspect_ledger;
 pub use error::LedgerError;
+pub use input_reservation::AuthenticatedInputReservationRecordV1;
+pub use input_reservation::InputReservationContextV1;
 pub use journal::DurableLearningJournal;
 pub use ledger::LearningLedger;
 pub use model::AppendDisposition;
@@ -110,11 +135,20 @@ pub use model::UnlearningLineageEventV1;
 pub use production::DatasetFreezePlanV2;
 pub use production::HistoricalAppendReceiptV1;
 pub use production::HistoricalAppendStateV1;
+pub use production::HistoricalRetrievalDatasetLineageV1;
 pub use production::LedgerWriter;
+pub use production::MAX_RETRIEVAL_DATASET_HISTORY_BYTES_V1;
 pub use production::ProductionDecisionV2;
 pub use production::ProductionLedgerError;
+pub use production::RetrievalDatasetLineageReceiptV1;
+pub use production::RetrievalDatasetRecordV1;
+pub use production::RetrievalDatasetSourceV1;
+pub use production::RetrievalOutcomeRelationRequestV1;
 pub use production::UnlearningLineageReceiptV1;
 pub use production::UnlearningLineageRequestV1;
+pub use production::VerifiedRetrievalAssignmentV1;
+pub use production::VerifiedRetrievalDatasetLineageV1;
+pub use production::VerifiedRetrievalOutcomeRelationV1;
 pub use production::candidate_ids_digest_v2;
 pub use production::candidate_order_digest_v2;
 pub use production::credit_batch_signing_payload_v2;
@@ -145,6 +179,18 @@ pub use protocol::encode_dataset_snapshot_v1;
 pub use protocol::encode_learning_decision_v1;
 pub use protocol::encode_learning_episode_v1;
 pub use protocol::encode_outcome_receipt_v1;
+
+// Authenticated reservations and the Decision profile that binds to them.
+pub use production::FreshAcknowledgedInputReservationV1;
+pub use production::InputReservationAppendOutcomeV1;
+pub use production::ProductionInputReservationV1;
+pub use production::ProductionReservedDecisionV3;
+pub use production::input_reservation_signing_payload_v1;
+pub use production::reserved_decision_signing_payload_v3;
+pub use reserved_decision::AuthenticatedDecisionRecordV3;
+pub use reserved_decision::DecisionReservationBindingV1;
+pub use reserved_decision::input_reservation_context_digest_v1;
+
 pub use retrieval_assignment::RetrievalAssignmentBridgeError;
 pub use retrieval_assignment::retrieval_assignment_event;
 pub use retrieval_assignment::retrieval_assignment_event_with_delivery;

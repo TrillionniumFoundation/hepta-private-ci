@@ -1,0 +1,82 @@
+{
+  "request_id": "hcsn-rate-variability-r11-20261231-v1",
+  "manifest_sha256": "d772fad8df7e9509a22dc7492d59057d549f84dfa3c5a38df2f21df76cae11f4",
+  "parent_limit_bytes": 268435456,
+  "worker_limit_bytes": 805306368,
+  "total_address_limit_bytes": 1073741824,
+  "parent": {
+    "identity": {
+      "pid": 1205186,
+      "pgid": 1205186,
+      "start_ticks": 21733558
+    },
+    "memory": {
+      "VmPeak_bytes": 55570432,
+      "VmSize_bytes": 44490752,
+      "VmRSS_bytes": 31264768,
+      "ru_maxrss_bytes": 40837120
+    },
+    "rlimit_as": [
+      268435456,
+      268435456
+    ],
+    "rlimit_cpu": [
+      61,
+      66
+    ],
+    "rlimit_fsize": [
+      67108864,
+      67108864
+    ],
+    "thread_affinities": {
+      "1205186": [
+        0
+      ]
+    }
+  },
+  "worker": {
+    "request_id": "hcsn-rate-variability-r11-20261231-v1",
+    "stage": "awaiting_parent_gate",
+    "identity": {
+      "pid": 1205249,
+      "pgid": 1205249,
+      "start_ticks": 21733572
+    },
+    "parent_pid": 1205186,
+    "thread_affinities": {
+      "1205249": [
+        0
+      ]
+    },
+    "rlimit_as": [
+      805306368,
+      805306368
+    ],
+    "memory": {
+      "VmPeak_bytes": 39288832,
+      "VmSize_bytes": 39288832,
+      "VmRSS_bytes": 25706496,
+      "ru_maxrss_bytes": 40837120
+    },
+    "numeric_dependencies": [],
+    "numeric_library_imported_before_gate": false,
+    "rlimit_cpu": [
+      200,
+      210
+    ],
+    "rlimit_fsize": [
+      67108864,
+      67108864
+    ],
+    "manifest_sha256": "d772fad8df7e9509a22dc7492d59057d549f84dfa3c5a38df2f21df76cae11f4",
+    "verified_file_count": 11,
+    "parent_death_signal": "SIGTERM",
+    "parent_death_signal_number": 15,
+    "rounding_mode": 0,
+    "scientific_module_imported": false
+  },
+  "logical_cpu": 0,
+  "worker_start_monotonic": 217335.721872467,
+  "worker_deadline_monotonic": 217575.721872467,
+  "worker_wall_limit_seconds": 240
+}

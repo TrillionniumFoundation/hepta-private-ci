@@ -1,0 +1,275 @@
+{
+  "schema": "hepta.tv24.runtime-binding-template.v2",
+  "status": "SOURCE_ONLY_REQUIRES_ROOT_REVIEW_AND_ONE_CONCRETE_RUN",
+  "canonical_root": "research/ndu_portfolio_continuation_20261229/exact_tv_robust_joint_law_qualification24_v2",
+  "source_generation": "a30785d1d907b075e2bdcd2af7c41d8111414e5fa0fba52f0fdb54369c9d48d3",
+  "active_source_files": [
+    {
+      "path": "qualification_tv24_v1/PROTOCOL_V1_ZH.md",
+      "git_blob": "a8e0fc53f14f94194f9c50e56c6a78a6d173bd6b",
+      "bytes": 9350,
+      "sha256": "a4d4244d064f9b2fbcb4b6bcbc5841257818eb90a9cf67f664419cbcf8337890"
+    },
+    {
+      "path": "qualification_tv24_v1/qualify_tv24.py",
+      "git_blob": "ac5f66f6c83310218a91a70f6cccb7342efc13d1",
+      "bytes": 14452,
+      "sha256": "87d9e6005f40c4640aa96dadcd5e6b72a35ff00b39f343daff8c9b155fbe08b8"
+    },
+    {
+      "path": "qualification_tv24_v1/tv24_candidates.py",
+      "git_blob": "f673474ea9f4cc5f9019d15addf65ecf35affa33",
+      "bytes": 10569,
+      "sha256": "51f7e01050a3e69341e856dcc93ba6dd9d154e13fb80916aa0da9ee080c4d27c"
+    },
+    {
+      "path": "qualification_tv24_v1/tv24_fixtures.py",
+      "git_blob": "f9802d6111df1459c73cb2afb4a42c54b09ae06a",
+      "bytes": 3107,
+      "sha256": "1d6353c25bc5aa98b78e2824c968e7b187e9e8f261439d687b466c811a79321c"
+    },
+    {
+      "path": "qualification_tv24_v1/tv24_records.py",
+      "git_blob": "590202348180eeb4b4e93759e2e761bcf0f6adda",
+      "bytes": 14136,
+      "sha256": "8b3e3e6adc167b3441651eb2bc4bec7a0de1c9776111585826815f424fd0c538"
+    },
+    {
+      "path": "qualification_tv24_v1/tv24_references.py",
+      "git_blob": "2a4fd4dd122dde124807a29e514c8aa6efdb3530",
+      "bytes": 8036,
+      "sha256": "3b3886876290e5d20853480bc4441d240ddcb30ef1e26de5311d1d423b6fa3bd"
+    },
+    {
+      "path": "qualification_tv24_v1/tv24_transport_reference.py",
+      "git_blob": "118b00a3492e620e6afadf657eaa3e61184fec24",
+      "bytes": 4207,
+      "sha256": "075052fda6af39054f9b5086bd597cd42d7994506c400b1ac9f237e190c93fc0"
+    },
+    {
+      "path": "qualification_tv24_v1/tv24_vertex_reference.py",
+      "git_blob": "79fb053a9826dec751431d385193641530df2bba",
+      "bytes": 8355,
+      "sha256": "c774423b50274a1bf010f0afb3c901762b7f0ea0bdc42fcf34bab1b3bf845c3c"
+    },
+    {
+      "path": "science_repo/tv_robust_joint_law_v1/__init__.py",
+      "git_blob": "6edcb7ad295944b3326ef12faf8b5092683cd35c",
+      "bytes": 135,
+      "sha256": "a923e1dd1252ead3562d279b1cf03258b12e5fc462671f3e443ba0bc8a1c8312"
+    },
+    {
+      "path": "science_repo/tv_robust_joint_law_v1/exact_law.py",
+      "git_blob": "97f1e433d607ab66fda066e86c6a6fedc57e8e29",
+      "bytes": 10513,
+      "sha256": "4615c5cdb644c78191c72cbd2ac54503dcfc1cdde94b799c988be53e5900ce53"
+    }
+  ],
+  "production_pin": "97f1e433d607ab66fda066e86c6a6fedc57e8e29",
+  "production_root_peer": "8333c52115ed3bbd2129b535587b8603a6f71057",
+  "production_review_does_not_accept_new_qualification_sources": true,
+  "new_qualification_peer": null,
+  "actual_run": null,
+  "runtime_must_bind": {
+    "host": null,
+    "interpreter_absolute_path": null,
+    "interpreter_identity": null,
+    "fresh_materialized_source_root": null,
+    "fresh_absolute_output_directory": null,
+    "supervisor_source_identity": null,
+    "concrete_one_shot_request": null,
+    "actual_pid": null,
+    "actual_exit": null,
+    "same_call_complete_retention_archive": null
+  },
+  "preferred_compute": "按用户优先级选择 heptaruntime 的 Colab / Kaggle CPU；可用性与实际 route 由 Runtime 从现有能力和收据绑定，本文不猜 host 或调用任何 provider。",
+  "logical_invocation": {
+    "entry": "qualification_tv24_v1/qualify_tv24.py",
+    "arguments": [
+      {
+        "flag": "--out",
+        "value_from": "fresh_absolute_output_directory"
+      },
+      {
+        "flag": "--expected-source-generation",
+        "value": "a30785d1d907b075e2bdcd2af7c41d8111414e5fa0fba52f0fdb54369c9d48d3"
+      }
+    ],
+    "interpreter_no_bytecode_required": true,
+    "linux_required": true,
+    "third_party_packages": []
+  },
+  "resource_limits": {
+    "requested_cpus": 1,
+    "scientific_wall_seconds": 30,
+    "outer_wall_seconds": 60,
+    "rlimit_cpu_seconds_at_most": 60,
+    "rlimit_as_bytes_at_most": 536870912,
+    "result_bytes_total": 8388608,
+    "result_files_total": 128,
+    "failure_reserve_bytes": 1048576,
+    "stdout_bytes": 1048576,
+    "stderr_bytes": 1048576
+  },
+  "science": {
+    "fixed_candidate_public_calls": 24,
+    "positive": 10,
+    "rejected": 14,
+    "reference_public_calls": 10,
+    "vertex_reference_calls": 9,
+    "transport_reference_calls": 1,
+    "active_sets": 2501,
+    "vertex_batches": 45,
+    "transport_moves": 510,
+    "candidate_checkpoint_cap": 7344,
+    "reference_checkpoint_count": 10534,
+    "expected_data_derived_science_not_tunable": true,
+    "models": 0,
+    "native_solvers": 0,
+    "training_updates": 0,
+    "natural_inputs": 0,
+    "provider_calls_in_current_source_work": 0
+  },
+  "output_whitelist": {
+    "candidate_files": [
+      "P01_INTENT.json",
+      "P01_OUTCOME.json",
+      "P02_INTENT.json",
+      "P02_OUTCOME.json",
+      "P03_INTENT.json",
+      "P03_OUTCOME.json",
+      "P04_INTENT.json",
+      "P04_OUTCOME.json",
+      "P05_INTENT.json",
+      "P05_OUTCOME.json",
+      "P06_INTENT.json",
+      "P06_OUTCOME.json",
+      "P07_INTENT.json",
+      "P07_OUTCOME.json",
+      "P08_INTENT.json",
+      "P08_OUTCOME.json",
+      "P09_INTENT.json",
+      "P09_OUTCOME.json",
+      "P10_INTENT.json",
+      "P10_OUTCOME.json",
+      "R01_INTENT.json",
+      "R01_OUTCOME.json",
+      "R02_INTENT.json",
+      "R02_OUTCOME.json",
+      "R03_INTENT.json",
+      "R03_OUTCOME.json",
+      "R04_INTENT.json",
+      "R04_OUTCOME.json",
+      "R05_INTENT.json",
+      "R05_OUTCOME.json",
+      "R06_INTENT.json",
+      "R06_OUTCOME.json",
+      "R07_INTENT.json",
+      "R07_OUTCOME.json",
+      "R08_INTENT.json",
+      "R08_OUTCOME.json",
+      "R09_INTENT.json",
+      "R09_OUTCOME.json",
+      "R10_INTENT.json",
+      "R10_OUTCOME.json",
+      "R11_INTENT.json",
+      "R11_OUTCOME.json",
+      "R12_INTENT.json",
+      "R12_OUTCOME.json",
+      "R13_INTENT.json",
+      "R13_OUTCOME.json",
+      "R14_INTENT.json",
+      "R14_OUTCOME.json"
+    ],
+    "reference_files": [
+      "P01_REFERENCE_INTENT.json",
+      "P01_REFERENCE_OUTCOME.json",
+      "P02_REFERENCE_INTENT.json",
+      "P02_REFERENCE_OUTCOME.json",
+      "P03_REFERENCE_INTENT.json",
+      "P03_REFERENCE_OUTCOME.json",
+      "P04_REFERENCE_INTENT.json",
+      "P04_REFERENCE_OUTCOME.json",
+      "P05_REFERENCE_INTENT.json",
+      "P05_REFERENCE_OUTCOME.json",
+      "P06_REFERENCE_INTENT.json",
+      "P06_REFERENCE_OUTCOME.json",
+      "P07_REFERENCE_INTENT.json",
+      "P07_REFERENCE_OUTCOME.json",
+      "P08_REFERENCE_INTENT.json",
+      "P08_REFERENCE_OUTCOME.json",
+      "P09_REFERENCE_INTENT.json",
+      "P09_REFERENCE_OUTCOME.json",
+      "P10_REFERENCE_INTENT.json",
+      "P10_REFERENCE_OUTCOME.json"
+    ],
+    "batch_counts": {
+      "P01": 1,
+      "P02": 1,
+      "P03": 1,
+      "P04": 1,
+      "P05": 13,
+      "P06": 13,
+      "P07": 13,
+      "P08": 1,
+      "P09": 1
+    },
+    "batch_pattern": "Pxx_VERTICES_nn.json; exactly the per-case counts above, ordinal from zero",
+    "fixed_files": [
+      "SOURCE_BEFORE.json",
+      "ENVIRONMENT.json",
+      "FIXTURE_SPECIFICATIONS.json",
+      "CANDIDATE_SEAL.json",
+      "REFERENCE_SUMMARY.json",
+      "SOURCE_AFTER.json",
+      "QUALIFICATION.json",
+      "ORIGINALS.json",
+      "COMPLETE.json"
+    ],
+    "failure_only": [
+      "SOURCE_AFTER_FAILURE.json",
+      "FAILED.json"
+    ],
+    "unknown_files": "fail outer acceptance; retain and report, do not silently publish or delete"
+  },
+  "acceptance": [
+    "24 fixed candidate calls: 10 returned, 14 expected errors and all full originals",
+    "All 48 candidate originals and candidate seal read back before importing independent references",
+    "10 references, all 2501 complete active-set records, all 510 full transport records",
+    "exact source generation and complete source text before/after unchanged",
+    "all recorded numeric/exception/partial values preserved in exact type-aware JSON",
+    "real exit zero, COMPLETE and full outer inventory, no FAILED",
+    "source, logs and full results archived and read back in the same actual invocation"
+  ],
+  "failure_rules": [
+    "no automatic retry, replacement case, new scientific key, or cap increase",
+    "actual deadline ends all further science; only bounded one-time termination remains",
+    "preserve primary, secondary and actual partial; absence or prefix is not a success",
+    "if prior invocation outcome is unavailable, preserve UNKNOWN and use existing Runtime controls; this source task adds no reconciliation authority"
+  ],
+  "scope_exclusions": [
+    "natural calibration",
+    "future drift",
+    "coupled-row global robustness",
+    "old 32-bit consumer compatibility",
+    "numeric inverse-h enclosure",
+    "natural model benefit"
+  ],
+  "current_execution": {
+    "ast": 0,
+    "imports": 0,
+    "fixture_instantiations": 0,
+    "candidate_calls": 0,
+    "reference_calls": 0,
+    "model_calls": 0,
+    "remote_compute_calls": 0,
+    "git_ref_writes": 0
+  },
+  "root_review_followup": {
+    "scope": "ROOT read all seven modules and required one shared deadline check after successful stdout flush",
+    "old_entry_git": "c7865aa51fa6f6e98e21efd8f3ccf088272f3897",
+    "corrected_entry_git": "ac5f66f6c83310218a91a70f6cccb7342efc13d1",
+    "change": "single clock.check() after print(..., flush=True), before return 0",
+    "root_delta_acceptance_pending": true
+  }
+}

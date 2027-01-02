@@ -1,0 +1,564 @@
+{
+  "asynchronous_production_execution": false,
+  "case_count": 8,
+  "certified_outward_interval": false,
+  "elapsed_seconds": 5.349440277001122,
+  "fixed_cases": [
+    {
+      "atoms": [
+        {
+          "count": 1,
+          "duration": 1,
+          "fee": "0",
+          "receipt": "short",
+          "terminal": "0"
+        },
+        {
+          "count": 1,
+          "duration": 2,
+          "fee": "0",
+          "receipt": "long",
+          "terminal": "-1"
+        }
+      ],
+      "beta": ".25",
+      "deltas": [
+        "1",
+        "1"
+      ],
+      "lam": "0",
+      "name": "radical_anchor",
+      "rho": "1",
+      "setup": "0",
+      "tail": [
+        "0",
+        "0"
+      ],
+      "waiting": [
+        "0",
+        "0"
+      ]
+    },
+    {
+      "atoms": [
+        {
+          "count": 2,
+          "duration": 1,
+          "fee": ".03",
+          "receipt": "short",
+          "terminal": "-.2"
+        },
+        {
+          "count": 3,
+          "duration": 2,
+          "fee": ".08",
+          "receipt": "slow",
+          "terminal": "-.5"
+        },
+        {
+          "count": 3,
+          "duration": 3,
+          "fee": ".15",
+          "receipt": "charged_failure",
+          "terminal": "-1.2"
+        }
+      ],
+      "beta": ".1",
+      "deltas": [
+        ".25",
+        ".75",
+        "1.5"
+      ],
+      "lam": ".05",
+      "name": "three_times_joint_fees",
+      "rho": ".2",
+      "setup": ".01",
+      "tail": [
+        ".005",
+        ".005",
+        ".005"
+      ],
+      "waiting": [
+        ".02",
+        ".03",
+        ".04"
+      ]
+    },
+    {
+      "atoms": [
+        {
+          "count": 3,
+          "duration": 1,
+          "fee": ".02",
+          "receipt": "A",
+          "terminal": "-.2"
+        },
+        {
+          "count": 1,
+          "duration": 1,
+          "fee": ".02",
+          "receipt": "A",
+          "terminal": "-.8"
+        },
+        {
+          "count": 2,
+          "duration": 2,
+          "fee": ".04",
+          "receipt": "B",
+          "terminal": "-.4"
+        },
+        {
+          "count": 2,
+          "duration": 2,
+          "fee": ".04",
+          "receipt": "B",
+          "terminal": "-.9"
+        },
+        {
+          "count": 3,
+          "duration": 3,
+          "fee": ".06",
+          "receipt": "C",
+          "terminal": "-.1"
+        },
+        {
+          "count": 5,
+          "duration": 3,
+          "fee": ".06",
+          "receipt": "C",
+          "terminal": "-1.1"
+        }
+      ],
+      "beta": ".1",
+      "deltas": [
+        "1",
+        ".5",
+        ".25"
+      ],
+      "lam": ".005",
+      "name": "hidden_future_shared_receipt",
+      "rho": ".02",
+      "setup": ".03",
+      "tail": [
+        ".004",
+        ".004",
+        ".004"
+      ],
+      "waiting": [
+        ".01",
+        ".02",
+        ".03"
+      ]
+    },
+    {
+      "atoms": [
+        {
+          "count": 1,
+          "duration": 1,
+          "fee": ".01",
+          "receipt": "early",
+          "terminal": "-.4"
+        },
+        {
+          "count": 3,
+          "duration": 4,
+          "fee": ".05",
+          "receipt": "late",
+          "terminal": "-.9"
+        }
+      ],
+      "beta": ".25",
+      "deltas": [
+        ".25",
+        ".25",
+        ".25",
+        ".25"
+      ],
+      "lam": ".1",
+      "name": "zero_middle_completion_mass",
+      "rho": ".3",
+      "setup": ".01",
+      "tail": [
+        ".002",
+        ".002",
+        ".002",
+        ".002"
+      ],
+      "waiting": [
+        ".01",
+        ".02",
+        ".01",
+        ".02"
+      ]
+    },
+    {
+      "atoms": [
+        {
+          "count": 1,
+          "duration": 2,
+          "fee": "0",
+          "receipt": "A",
+          "terminal": "-.1"
+        },
+        {
+          "count": 1,
+          "duration": 2,
+          "fee": "0",
+          "receipt": "A",
+          "terminal": "-.8"
+        },
+        {
+          "count": 1,
+          "duration": 2,
+          "fee": ".05",
+          "receipt": "B",
+          "terminal": "-.2"
+        },
+        {
+          "count": 1,
+          "duration": 2,
+          "fee": ".05",
+          "receipt": "B",
+          "terminal": "-.4"
+        }
+      ],
+      "beta": ".2",
+      "deltas": [
+        ".5",
+        "1",
+        ".25",
+        ".75"
+      ],
+      "lam": ".03",
+      "name": "same_time_content_receipt",
+      "rho": ".15",
+      "setup": ".02",
+      "tail": [
+        ".003",
+        ".003",
+        ".003",
+        ".003"
+      ],
+      "waiting": [
+        ".01",
+        ".01",
+        ".01",
+        ".01"
+      ]
+    },
+    {
+      "atoms": [
+        {
+          "count": 1,
+          "duration": 1,
+          "fee": ".02",
+          "receipt": "same",
+          "terminal": "-1"
+        },
+        {
+          "count": 3,
+          "duration": 1,
+          "fee": ".02",
+          "receipt": "same",
+          "terminal": "-.1"
+        }
+      ],
+      "beta": ".1",
+      "deltas": [
+        "1",
+        "1",
+        "1"
+      ],
+      "lam": ".04",
+      "name": "all_return_early_hidden_future",
+      "rho": ".2",
+      "setup": ".01",
+      "tail": [
+        ".005",
+        ".005",
+        ".005"
+      ],
+      "waiting": [
+        ".01",
+        ".01",
+        ".01"
+      ]
+    },
+    {
+      "atoms": [
+        {
+          "count": 2,
+          "duration": 1,
+          "fee": ".03",
+          "receipt": "short",
+          "terminal": "-.2"
+        },
+        {
+          "count": 3,
+          "duration": 2,
+          "fee": ".08",
+          "receipt": "slow",
+          "terminal": "-.5"
+        },
+        {
+          "count": 3,
+          "duration": 3,
+          "fee": ".15",
+          "receipt": "charged_failure",
+          "terminal": "-1.2"
+        }
+      ],
+      "beta": "0",
+      "deltas": [
+        ".25",
+        ".75",
+        "1.5"
+      ],
+      "lam": "0",
+      "name": "risk_neutral_fee_anchor",
+      "rho": ".2",
+      "setup": ".01",
+      "tail": [
+        ".005",
+        ".005",
+        ".005"
+      ],
+      "waiting": [
+        ".02",
+        ".03",
+        ".04"
+      ]
+    },
+    {
+      "atoms": [
+        {
+          "count": 1,
+          "duration": 4,
+          "fee": ".05",
+          "receipt": "one",
+          "terminal": "-1"
+        }
+      ],
+      "beta": ".4",
+      "deltas": [
+        ".25",
+        ".5",
+        ".75",
+        "1"
+      ],
+      "lam": ".05",
+      "name": "deterministic_last_receipt",
+      "rho": ".2",
+      "setup": ".01",
+      "tail": [
+        ".002",
+        ".002",
+        ".002",
+        ".002"
+      ],
+      "waiting": [
+        ".01",
+        ".01",
+        ".01",
+        ".01"
+      ]
+    }
+  ],
+  "native_calls": 0,
+  "neural_calls": 0,
+  "owner_operations": 0,
+  "precision_decimal_digits": 80,
+  "python": "3.12.16",
+  "results": [
+    {
+      "absolute_difference": "0E-80",
+      "anchors": {
+        "delayed_information": "-0.13237712429686842801278667714785238235751932373786017888346553891907877892618140",
+        "different_objective_flat": "-0.12694555463432967663645666344699284784794988455026791837301851216449609221955276",
+        "radical": "-0.12884705080055189218191905799918990703584997579292563857495729915921732332305068",
+        "radical_difference": "0E-80"
+      },
+      "complete_tree": "-0.12884705080055189218191905799918990703584997579292563857495729915921732332305068",
+      "elimination": "-0.12884705080055189218191905799918990703584997579292563857495729915921732332305068",
+      "elimination_work": {
+        "h": 6,
+        "inverse": 3,
+        "phi": 3,
+        "terms": 4
+      },
+      "hidden_future_receipt_groups": 0,
+      "maximum_scalar_residual": "1E-80",
+      "name": "radical_anchor",
+      "passed": true,
+      "tree_work": {
+        "h": 6,
+        "inverse": 3,
+        "phi": 3,
+        "terms": 4
+      }
+    },
+    {
+      "absolute_difference": "0E-79",
+      "anchors": {},
+      "complete_tree": "-0.5894851995719724710900211645689944937778612105537873279166085220219752149699690",
+      "elimination": "-0.5894851995719724710900211645689944937778612105537873279166085220219752149699690",
+      "elimination_work": {
+        "h": 1548,
+        "inverse": 6,
+        "phi": 6,
+        "terms": 8
+      },
+      "hidden_future_receipt_groups": 0,
+      "maximum_scalar_residual": "6.99E-78",
+      "name": "three_times_joint_fees",
+      "passed": true,
+      "tree_work": {
+        "h": 1548,
+        "inverse": 6,
+        "phi": 6,
+        "terms": 8
+      }
+    },
+    {
+      "absolute_difference": "0E-80",
+      "anchors": {},
+      "complete_tree": "-0.71694395997040600935986043664983400456111263660509266812358391812580925283032875",
+      "elimination": "-0.71694395997040600935986043664983400456111263660509266812358391812580925283032875",
+      "elimination_work": {
+        "h": 1548,
+        "inverse": 6,
+        "phi": 6,
+        "terms": 11
+      },
+      "hidden_future_receipt_groups": 2,
+      "maximum_scalar_residual": "5.20E-78",
+      "name": "hidden_future_shared_receipt",
+      "passed": true,
+      "tree_work": {
+        "h": 1548,
+        "inverse": 6,
+        "phi": 6,
+        "terms": 11
+      }
+    },
+    {
+      "absolute_difference": "0E-79",
+      "anchors": {},
+      "complete_tree": "-0.6872254661964686628274277558728928814128970649640734257774750363002098997526006",
+      "elimination": "-0.6872254661964686628274277558728928814128970649640734257774750363002098997526006",
+      "elimination_work": {
+        "h": 1806,
+        "inverse": 7,
+        "phi": 7,
+        "terms": 8
+      },
+      "hidden_future_receipt_groups": 0,
+      "maximum_scalar_residual": "4.73E-78",
+      "name": "zero_middle_completion_mass",
+      "passed": true,
+      "tree_work": {
+        "h": 1806,
+        "inverse": 7,
+        "phi": 7,
+        "terms": 8
+      }
+    },
+    {
+      "absolute_difference": "0E-80",
+      "anchors": {},
+      "complete_tree": "-0.33147461997789467420840034728739103230615063977095054745425937570110121393564348",
+      "elimination": "-0.33147461997789467420840034728739103230615063977095054745425937570110121393564348",
+      "elimination_work": {
+        "h": 1548,
+        "inverse": 6,
+        "phi": 6,
+        "terms": 9
+      },
+      "hidden_future_receipt_groups": 2,
+      "maximum_scalar_residual": "4.26E-78",
+      "name": "same_time_content_receipt",
+      "passed": true,
+      "tree_work": {
+        "h": 1548,
+        "inverse": 6,
+        "phi": 6,
+        "terms": 9
+      }
+    },
+    {
+      "absolute_difference": "0E-80",
+      "anchors": {},
+      "complete_tree": "-0.23463290694250403925903458852696399954611853366249810573174386715967765757372950",
+      "elimination": "-0.23463290694250403925903458852696399954611853366249810573174386715967765757372950",
+      "elimination_work": {
+        "h": 774,
+        "inverse": 3,
+        "phi": 3,
+        "terms": 4
+      },
+      "hidden_future_receipt_groups": 1,
+      "maximum_scalar_residual": "1.87E-78",
+      "name": "all_return_early_hidden_future",
+      "passed": true,
+      "tree_work": {
+        "h": 774,
+        "inverse": 3,
+        "phi": 3,
+        "terms": 4
+      }
+    },
+    {
+      "absolute_difference": "0E-80",
+      "anchors": {
+        "direct_difference": "1E-80",
+        "direct_path_sum": "-0.56557572861920688007644529383659818442427138079311992355470616340181557572861921"
+      },
+      "complete_tree": "-0.56557572861920688007644529383659818442427138079311992355470616340181557572861922",
+      "elimination": "-0.56557572861920688007644529383659818442427138079311992355470616340181557572861922",
+      "elimination_work": {
+        "h": 12,
+        "inverse": 6,
+        "phi": 6,
+        "terms": 8
+      },
+      "hidden_future_receipt_groups": 0,
+      "maximum_scalar_residual": "0",
+      "name": "risk_neutral_fee_anchor",
+      "passed": true,
+      "tree_work": {
+        "h": 12,
+        "inverse": 6,
+        "phi": 6,
+        "terms": 8
+      }
+    },
+    {
+      "absolute_difference": "0E-79",
+      "anchors": {},
+      "complete_tree": "-0.7280975784601392731914530442103357812650352236566652948814495018247628371622745",
+      "elimination": "-0.7280975784601392731914530442103357812650352236566652948814495018247628371622745",
+      "elimination_work": {
+        "h": 1032,
+        "inverse": 4,
+        "phi": 4,
+        "terms": 4
+      },
+      "hidden_future_receipt_groups": 0,
+      "maximum_scalar_residual": "5.4E-78",
+      "name": "deterministic_last_receipt",
+      "passed": true,
+      "tree_work": {
+        "h": 1032,
+        "inverse": 4,
+        "phi": 4,
+        "terms": 4
+      }
+    }
+  ],
+  "schema": "hepta.pending-observer-tree-decimal-diagnostic.v1",
+  "scope": "Finite observer-tree construction versus exact pending reduction; not a natural conditional-law or asynchronous owner qualification.",
+  "shared_scalar_arithmetic": true,
+  "source_sha256": "5815b0e511dd28e2f07bf8e08325337b46fa8cecdaa5578dc15513900eb7a481",
+  "status": "PASSED",
+  "tolerance": "1E-55"
+}

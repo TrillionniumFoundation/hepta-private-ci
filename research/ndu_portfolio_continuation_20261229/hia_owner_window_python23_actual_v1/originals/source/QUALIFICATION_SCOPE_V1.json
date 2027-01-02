@@ -1,0 +1,262 @@
+{
+  "schema": "hepta.hia.evaluate-owner-window.qualification-scope.v1",
+  "status": "SOURCE_ONLY_NOT_QUALIFIED_NOT_DEPLOYED",
+  "bases": {
+    "Hepta": "f9d9ed74298cf323c15df3371d5f89642c371c27",
+    "hepta-runtime": "9af04654e504c6b8a7887eff1b2e27c5378aa547"
+  },
+  "ordinary": {
+    "methods": 27,
+    "files": [
+      {
+        "path": "tests/test_hia_evaluation_window.py",
+        "git_blob": "3d9b2257d977a731f0aad68f64ac458ebecf7ee2",
+        "bytes": 6165,
+        "sha256": "22dabefb1820b72c2cb280ef4ca9fbeed204b16b00634cbae8bc15678932e483",
+        "repository": "TrillionniumFoundation/Hepta",
+        "methods": [
+          "test_sampling_delay_and_wall_rollback_do_not_renew_the_bound",
+          "test_forward_wall_expiry_and_rebinding_are_rejected",
+          "test_original_environment_is_required_and_strict",
+          "test_cleanup_reserve_prevents_another_batch",
+          "test_primary_survives_failed_error_retention",
+          "test_late_artifact_reference_is_retained_without_success",
+          "test_final_flush_after_deadline_is_not_success",
+          "test_report_cap_and_partial_write_fail_before_success"
+        ]
+      },
+      {
+        "path": "tests/test_hia_evaluation_progress.py",
+        "git_blob": "e31a6b8c97808c099bb5c8f0c9bf12793d4f5219",
+        "bytes": 6946,
+        "sha256": "16e9e7a117409c639e61a77465b560a3610cf768b30c18f769ebe6cd755f45f7",
+        "repository": "TrillionniumFoundation/Hepta",
+        "methods": [
+          "test_intent_and_return_keep_original_case_and_warmup_indices",
+          "test_unreturned_intent_stays_pending_and_cannot_be_skipped",
+          "test_shared_reservation_is_not_refunded_or_reused",
+          "test_cap_rejects_before_a_batch_object_can_enter",
+          "test_descriptor_close_cannot_replace_the_original_error",
+          "test_binding_and_expired_entry_are_rejected_without_return",
+          "test_completed_artifact_reference_is_copied_and_closed"
+        ]
+      },
+      {
+        "path": "tests/test_hia_evaluation_runner_bound.py",
+        "git_blob": "2b3377929191c01c9a65e3af44b3534e3231172f",
+        "bytes": 5760,
+        "sha256": "6ca19719ad7203c3a720acb10f68d222487d74a858c5de98499f18afed3e106e",
+        "repository": "TrillionniumFoundation/Hepta",
+        "methods": [
+          "test_absolute_parent_cap_is_not_renewed_during_preparation",
+          "test_final_validation_late_return_is_budget_exceeded",
+          "test_child_progress_uses_final_original_native_budget_minimum",
+          "test_cleanup_error_does_not_replace_original_communicate_timeout"
+        ]
+      },
+      {
+        "path": "src/mcp/runtime/jobs_evaluation_deadline_tests.py",
+        "git_blob": "90788ee9aaddcde88cb4aa93c2441b2f3c2b3725",
+        "bytes": 3981,
+        "sha256": "64459ff3ef1118435643835411f4c642eadd33c2e510ec9e316e32aae5fe87db",
+        "repository": "TrillionniumFoundation/hepta-runtime",
+        "methods": [
+          "test_original_host_prespawn_bound_overwrites_untrusted_environment",
+          "test_bound_is_conservative_at_upper_float_rounding_boundary",
+          "test_invalid_duration_or_clock_never_publishes_a_deadline",
+          "test_selected_owner_is_not_relabelled_and_nonopted_call_is_unchanged"
+        ]
+      },
+      {
+        "path": "src/mcp/hia_evaluation_window_provider_tests.rs",
+        "git_blob": "643d32cbe2f59c9e302b6f4192e1b236a2018fae",
+        "bytes": 4059,
+        "sha256": "1c6d75e3c335c51dbef30fec24087320ad7d47d2156ad83a0fe0755bd6bed06b",
+        "repository": "TrillionniumFoundation/hepta-runtime",
+        "methods": [
+          "omitted_selection_preserves_profile_shape_and_evaluate_argv",
+          "explicit_linux_selection_changes_profile_but_not_owner_key_or_resources",
+          "non_linux_and_selected_worker_release_are_not_admitted",
+          "unknown_profile_spelling_cannot_silently_select_a_fallback"
+        ]
+      }
+    ],
+    "actual_executed": 0,
+    "scope": "Clock, original serde/config, real pipe, and explicit fake-Popen failure seams. No VM, native entry, provider, model or physical process owner.",
+    "entry_scope": [
+      "Original Python unittest loader for three Hepta files (19 methods).",
+      "Original Python unittest file loader for Runtime owner helper file (4); not automatically discovered by Cargo.",
+      "Existing Rust hia_provider::evaluation_window_tests module (4)."
+    ],
+    "extra_scientific_runner": false
+  },
+  "original_regression_inputs": {
+    "Hepta": [
+      {
+        "path": "tests/test_hia_agent_runner_deadline.py",
+        "git_blob": "7aac8c0b400f6deeb326370e154bc5413290a40e"
+      },
+      {
+        "path": "tests/test_hia_agent_runner_storage.py",
+        "git_blob": "82a35a084c6569d1dc0be173b30d1de7bd50c089"
+      },
+      {
+        "path": "tests/test_hia_agent_execution_request_binding.py",
+        "git_blob": "7f4ce3f88e98f2301254c22cce7ef886c27e4072"
+      },
+      {
+        "path": "tests/test_hia_agent_runner_sealed.py",
+        "git_blob": "b2fa3c20286a81f0292133ddc14a65758f0de4aa"
+      },
+      {
+        "path": "tests/test_hia_execution_budget_native.py",
+        "git_blob": "453a181848dca3a024851ff0305b82bf502482a7"
+      }
+    ],
+    "hepta-runtime": [
+      {
+        "path": "src/mcp/runtime/jobs_retirement_tests.rs",
+        "git_blob": "4d79cbcf91acfef1c377963335cffbef06de085b"
+      },
+      {
+        "path": "src/mcp/runtime/jobs_output_durability_tests.rs",
+        "git_blob": "387e4e0fe60d33284b058afde76dea2ec3b3d3ae"
+      },
+      {
+        "path": "src/mcp/runtime/jobs_owner_metadata_tests.rs",
+        "git_blob": "50c060070f2e0d31382b376045b92574c30379a2"
+      },
+      {
+        "path": "src/mcp/runtime/jobs_start_io_tests.rs",
+        "git_blob": "70788050e30cefabe4741674172cb5596ff9cbab"
+      },
+      {
+        "path": "src/mcp/runtime/hia_release_terminal_profile_tests.rs",
+        "git_blob": "9c321fddf4dfcfbba35ca5cdc12e7f4b1986f49b"
+      },
+      {
+        "path": "src/mcp/runtime/hia_worker_connected_sources_tests.rs",
+        "git_blob": "c1d012393ee8bb4e320778557dd4c7db5a21fe4a"
+      },
+      {
+        "path": "src/mcp/hia_provider_tests.rs",
+        "git_blob": "5c270a5f4d343ddb347a599a295ecaced5d0cdd3"
+      }
+    ],
+    "automatic_execution_authorized": false,
+    "contains_real_VM_native_or_launch_cases": "Some existing inputs require their original separate bounded authorization. Listing is not execution permission."
+  },
+  "retirement": {
+    "source_bundle_git_blob": "ab0bbd82fbd017946d0ff628f9fb4f81cd7b291e",
+    "nine_exact_inputs": [
+      {
+        "key": "capture",
+        "path": "src/mcp/runtime/hia_release_ledger_transport.py",
+        "git_blob": "a9fe1e2955a51de8897e06d67fa1cd2ba54514dd",
+        "bytes": 11067,
+        "sha256": "dcdb1bf1af5724426a72ef769392b8519365d6811efda12341cfbf0c8db059f7",
+        "unchanged": true
+      },
+      {
+        "key": "custody",
+        "path": "src/mcp/runtime/hia_worker_terminal_custody.py",
+        "git_blob": "5e30250ad93278574a2b24c88b768224d4e77a3f",
+        "bytes": 33004,
+        "sha256": "02c9924c3bf0f427d510a5347c7db7d0639e471f094b8f60397bd03a1e157f28",
+        "unchanged": true
+      },
+      {
+        "key": "directory",
+        "path": "derived/UNCHANGED_PRIVATE_DIRECTORY_CODE.py",
+        "bytes": 4671,
+        "sha256": "0444e9700e0bb9e44b8cd1e1b904e27a78c6b1f7008924e4080b99ebc7e81964",
+        "lines": 97,
+        "derived_from_jobs": "1d03e68fb4eac2e9e4ffc91fbb46a2364a73a8be",
+        "unchanged": true
+      },
+      {
+        "key": "native",
+        "path": "src/mcp/runtime/hia_worker_terminal_native.py",
+        "git_blob": "d320aa640e99e2bd8e5d8d3f379810ef614a67ee",
+        "bytes": 12986,
+        "sha256": "4fb64b1c487c91d8e4082db9ce06f08f4a563703a2e09d60e0d495057de9511e",
+        "unchanged": true
+      },
+      {
+        "key": "protocol",
+        "path": "hia/authoring/worker_terminal_failure_v1/protocol.py",
+        "git_blob": "6c927814aeb912a94f5c134ea1de8f93868d89a6",
+        "bytes": 18478,
+        "sha256": "20f18fe40a498df63e2581f737c7bbc37055d67c60bbbcc78bd8c4f2569db251",
+        "unchanged": true
+      },
+      {
+        "key": "start",
+        "path": "derived/BEFORE_START_CODE.py",
+        "bytes": 53371,
+        "sha256": "62836c4de2095ee9e0a42ff8dd8c21b6547807c6f9bea1bd22ec8b3dc2c535a2",
+        "lines": 1072,
+        "derived_from_jobs": "1d03e68fb4eac2e9e4ffc91fbb46a2364a73a8be",
+        "unchanged": false
+      },
+      {
+        "key": "terminal",
+        "path": "src/mcp/runtime/hia_release_terminal.py",
+        "git_blob": "e987ab70a1b67566136b2158514fbf06e2ac1842",
+        "bytes": 21607,
+        "sha256": "8c4ac37d7b18b53d1b84fb5dc9ec9b444e2bb4919c3ef858267f269b144acd78",
+        "unchanged": true
+      },
+      {
+        "key": "worker_entry",
+        "path": "src/mcp/runtime/hia_worker_entry.py",
+        "git_blob": "549871c85e4c5bccdee2046bc5c6a68e2a6e08f3",
+        "bytes": 47483,
+        "sha256": "8001508ae7a09753e8061a014d5efba80867c453fbb4b61e91590a054a0a41de",
+        "unchanged": true
+      },
+      {
+        "key": "worker_terminal",
+        "path": "src/mcp/runtime/hia_worker_terminal.py",
+        "git_blob": "4a54e40be3cbc5dbab997899950b26d2feaf1e51",
+        "bytes": 17537,
+        "sha256": "a86957f5c0e77ffd80cd461bd5f134d7e817a4a8262b20dbb58e7042728f4444",
+        "unchanged": true
+      }
+    ],
+    "original_CURRENT_START_SHA256": "62836c4de2095ee9e0a42ff8dd8c21b6547807c6f9bea1bd22ec8b3dc2c535a2",
+    "original_CURRENT_CLOSURE_SHA256": "5dab2fadc1183f55ee1156faf89618cf0c20575bb331e6bca40c115d26901bed",
+    "new_START_SHA256": "0bd9197b3ebf185364b42fe4c84f7c0b1685caf865ff3c38fb57539fd5828f52",
+    "new_START_bytes": 55196,
+    "old_pin_constants_changed": false,
+    "old_PASS_reused": false,
+    "known_expected_old_gate_failure": "validate_retirement_compiled_sources must reject the modified START_CODE; the current-qualified-closure test is not passed by this source.",
+    "new_complete_closure_qualification": "PENDING original exact nine-source qualification; no new passing pin invented",
+    "minimal_existing_entries": [
+      "retirement_pins_complete_current_compiled_closure_without_inventing_job_provenance",
+      "retirement_recovered_real_controls_and_current_launcher_compatibility"
+    ],
+    "historical_sources_and_qualifications_preserved": true
+  },
+  "unchanged_native_budget_source": {
+    "path": "hepta/hia_execution_budget.py",
+    "git_blob": "55ac17d65078d0f8b5dd2def50cfa79f90822134",
+    "bytes": 3051,
+    "sha256": "c80e104b6b45dff989ba13c1ac523c0c780de7d23ce32e28c199cf627adf8ae4"
+  },
+  "admin_opt_in": "evaluation_window_profile=linux-original-owner-window-v1; no existing configuration changed",
+  "real_installed_worker_identity_bound": false,
+  "source_inventory_changes_require_new_binding": true,
+  "serial2_replayed": false,
+  "serial2_VM_native_counts": "UNKNOWN",
+  "all_new_execution": {
+    "AST": 0,
+    "import": 0,
+    "ordinary": 0,
+    "reference": 0,
+    "native": 0,
+    "provider": 0,
+    "deployment": 0,
+    "refs": 0
+  }
+}

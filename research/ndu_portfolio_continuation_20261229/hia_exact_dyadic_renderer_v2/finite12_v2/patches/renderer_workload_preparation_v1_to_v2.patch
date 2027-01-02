@@ -1,0 +1,81 @@
+--- a/source/renderer_workload_preparation.py
++++ b/source/renderer_workload_preparation.py
+@@ -55,11 +55,26 @@
+     if (type(partial) is not dict or partial or not callable(retain)
+             or not callable(checkpoint)):
+         raise ValueError("fresh partial and existing Runtime callbacks required")
+-    start_wall, start_cpu = time.monotonic_ns(), time.process_time_ns()
+     partial.update(stage="entry", originals={}, records={}, pending=None,
+                    data_bytes=0, checkpoint_attempts=0, retention_attempts=0,
+                    retention_returns=0, oracle_work=new_work(), case_progress=None, fixture_progress=None,
++                   actual_hia_calls=0, actual_native_calls=0, completed=False,
++                   primary_exception=None, primary_traceback=None,
++                   secondary_exceptions=[], secondary_diagnostic_lost=False,
++                   provisional=None)
++    start_wall, start_cpu = None, None
++
++    def remember_secondary(stage, error):
++        try:
++            partial["secondary_exceptions"].append({
++                "stage": stage, "exception": error,
++                "traceback": error.__traceback__,
++            })
++        except BaseException:
++            try:
++                partial["secondary_diagnostic_lost"] = True
++            except BaseException:
++                pass
+-                   actual_hia_calls=0, actual_native_calls=0, completed=False)
+ 
+     def check():
+         partial["checkpoint_attempts"] += 1
+@@ -88,6 +103,8 @@
+         return record
+ 
+     try:
++        start_wall = time.monotonic_ns()
++        start_cpu = time.process_time_ns()
+         check()
+         cases, summaries = [], []
+         for index, name in enumerate(NAMES):
+@@ -174,15 +191,31 @@
+             "expected_bytes_are_actual_native_capture": False,
+         }
+         receipt_record = save("PREPARATION.json", _json(receipt))
++        result = {"workload": workload_record, "objective": objective_record,
++                  "cost_policy": cost_record, "receipt": receipt_record}
++        partial.update(stage="last_deadline", preparation_receipt=receipt_record,
++                       provisional=result,
++                       wall_ns_before_final_checkpoint=str(time.monotonic_ns() - start_wall),
++                       cpu_ns_before_final_checkpoint=str(time.process_time_ns() - start_cpu))
+-        partial["stage"] = "last_deadline"
+         check()
++        partial.update(stage="prepared", completed=True)
++        return result
+-        partial.update(stage="prepared", completed=True, preparation_receipt=receipt_record,
+-                       wall_ns_through_return=str(time.monotonic_ns() - start_wall),
+-                       cpu_ns_through_return=str(time.process_time_ns() - start_cpu))
+-        return {"workload": workload_record, "objective": objective_record,
+-                "cost_policy": cost_record, "receipt": receipt_record}
+     except BaseException as primary:
++        # Diagnostic work must never replace the original exception or traceback.
++        try:
++            try:
++                partial["primary_exception"] = primary
++                partial["primary_traceback"] = primary.__traceback__
++                partial["completed"] = False
++            except BaseException as error:
++                remember_secondary("primary_capture", error)
++            for name, clock, origin in (
++                    ("wall_ns_through_failure", time.monotonic_ns, start_wall),
++                    ("cpu_ns_through_failure", time.process_time_ns, start_cpu)):
++                try:
++                    partial[name] = None if origin is None else str(clock() - origin)
++                except BaseException as error:
++                    remember_secondary(name, error)
++        except BaseException as error:
++            remember_secondary("failure_diagnostics", error)
+-        partial.update(primary_exception=primary, completed=False,
+-                       wall_ns_through_failure=str(time.monotonic_ns() - start_wall),
+-                       cpu_ns_through_failure=str(time.process_time_ns() - start_cpu))
+         raise

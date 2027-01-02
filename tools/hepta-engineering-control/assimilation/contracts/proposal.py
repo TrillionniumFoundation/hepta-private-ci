@@ -70,6 +70,60 @@ def build_assimilation_proposal(
     observed_at: str,
     evidence: dict[str, bytes],
 ) -> AssimilationProposalBundle:
+    """Build the unchanged Python baseline from exact discovery/evidence bytes."""
+    return _build_assimilation_proposal(
+        candidate,
+        system_id=system_id,
+        proposal_id=proposal_id,
+        objective_digest=objective_digest,
+        owner_identity=owner_identity,
+        observed_at=observed_at,
+        evidence=evidence,
+        _encode_manifest=_encode,
+    )
+
+
+def build_assimilation_proposal_native(
+    candidate: DiscoveryCandidate,
+    *,
+    system_id: str,
+    proposal_id: str,
+    objective_digest: str,
+    owner_identity: str,
+    observed_at: str,
+    evidence: dict[str, bytes],
+    native_package,
+) -> AssimilationProposalBundle:
+    """Use admitted HIA manifest encoding; native failure returns no proposal."""
+    from ._manifest_encoding_checks import NativeManifestError
+    from ._manifest_native import manifest_encoder
+
+    try:
+        return _build_assimilation_proposal(
+            candidate,
+            system_id=system_id,
+            proposal_id=proposal_id,
+            objective_digest=objective_digest,
+            owner_identity=owner_identity,
+            observed_at=observed_at,
+            evidence=evidence,
+            _encode_manifest=manifest_encoder(native_package),
+        )
+    except NativeManifestError:
+        raise ProposalError("native_manifest_boundary") from None
+
+
+def _build_assimilation_proposal(
+    candidate: DiscoveryCandidate,
+    *,
+    system_id: str,
+    proposal_id: str,
+    objective_digest: str,
+    owner_identity: str,
+    observed_at: str,
+    evidence: dict[str, bytes],
+    _encode_manifest,
+) -> AssimilationProposalBundle:
     """Build a proposed sensor-bus adapter from exact discovery/evidence bytes.
 
     Evidence values are retained owner-source artifacts, not caller-supplied
@@ -188,7 +242,7 @@ def build_assimilation_proposal(
         }
         # Bind the identity projection before the graph. The graph's back-link
         # must not demand a cryptographic fixed point with serviceGraphDigest.
-        identity_digest = _digest(IDENTITY_DOMAIN + _encode(manifest_identity))
+        identity_digest = _digest(IDENTITY_DOMAIN + _encode_manifest(manifest_identity))
         nodes = [
             {
                 "nodeId": unit["name"],
@@ -252,7 +306,7 @@ def build_assimilation_proposal(
         if len(_encode(graph)) > 524_288:
             raise ProposalError("service_graph_limit")
         manifest = {**manifest_identity, "serviceGraphDigest": graph_digest}
-        manifest_digest = _digest(_encode(manifest))
+        manifest_digest = _digest(_encode_manifest(manifest))
         proposal = {
             "proposalId": proposal_id,
             "systemManifestDigest": manifest_digest,
@@ -301,3 +355,4 @@ def build_assimilation_proposal(
         raise
     except (KeyError, TypeError, ValueError, RecursionError):
         raise ProposalError("malformed_discovery") from None
+

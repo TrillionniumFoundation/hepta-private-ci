@@ -1,0 +1,113 @@
+--- baseline/hepta_colab.py
++++ patched/hepta_colab.py
+@@ -29,6 +29,7 @@
+ import stage_phase_receipts as phase_receipts
+ import resource_profiles as resources
+ import stage_upload_diagnostics as upload_diagnostics
++import stage_readback_diagnostics as readback_diagnostics
+ 
+ TERMINAL = frozenset({"succeeded", "failed", "cancelled", "timed_out"})
+ ACTIVE = frozenset({"queued", "dispatched", "running", "cancel_requested", "unknown"})
+@@ -1104,27 +1105,29 @@
+         max_wire = 2 * self.profile.max_artifact_bytes + 1048576
+         class BoundedContents(ContentsClient):
+             def _request(self, method, path, params=None, json_data=None):
+-                quoted = quote(path.strip("/"), safe="/")
+-                url = f"{self.base_url}/api/contents/{quoted}"
+-                query = {"authuser": "0", "colab-runtime-proxy-token": self.token}
+-                query.update(params or {})
+-                with requests.request(method, url, params=query, json=json_data,
+-                                      timeout=(10, 30), stream=True, allow_redirects=False) as response:
+-                    if response.status_code == 404:
+-                        missing = FileNotFoundError("remote_file_missing")
+-                        missing.hepta_http_status = 404
+-                        raise missing
+-                    if not 200 <= response.status_code < 300:
+-                        rejected = IntegrityError("contents_non_success_response")
+-                        rejected.hepta_http_status = response.status_code
+-                        raise rejected
+-                    chunks, size = [], 0
+-                    for chunk in response.iter_content(65536):
+-                        size += len(chunk)
+-                        if size > max_wire:
+-                            raise IntegrityError("remote_response_too_large")
+-                        chunks.append(chunk)
+-                    return json.loads(b"".join(chunks)) if method != "DELETE" else None
++                with readback_diagnostics.operation('contents_request', path):
++                    quoted = quote(path.strip("/"), safe="/")
++                    url = f"{self.base_url}/api/contents/{quoted}"
++                    query = {"authuser": "0", "colab-runtime-proxy-token": self.token}
++                    query.update(params or {})
++                    with requests.request(method, url, params=query, json=json_data,
++                                          timeout=(10, 30), stream=True, allow_redirects=False) as response:
++                        readback_diagnostics.http_status(method, path, response.status_code)
++                        if response.status_code == 404:
++                            missing = FileNotFoundError("remote_file_missing")
++                            missing.hepta_http_status = 404
++                            raise missing
++                        if not 200 <= response.status_code < 300:
++                            rejected = IntegrityError("contents_non_success_response")
++                            rejected.hepta_http_status = response.status_code
++                            raise rejected
++                        chunks, size = [], 0
++                        for chunk in response.iter_content(65536):
++                            size += len(chunk)
++                            if size > max_wire:
++                                raise IntegrityError("remote_response_too_large")
++                            chunks.append(chunk)
++                        return json.loads(b"".join(chunks)) if method != "DELETE" else None
+         return BoundedContents(session)
+ 
+     def execute(self, job, code_wrapper, output_hook):
+@@ -1139,12 +1142,19 @@
+             output_hook=output_hook, timeout=job["wall_seconds"] + 90)
+ 
+     def read_bytes(self, remote_path):
+-        with tempfile.TemporaryDirectory(prefix="hepta-colab-read-") as tmp:
+-            target = Path(tmp) / "content.bin"
+-            self.contents.download(remote_path, str(target))
+-            if target.stat().st_size > self.profile.max_artifact_bytes:
+-                raise IntegrityError("remote_file_too_large")
+-            return target.read_bytes()
++        with readback_diagnostics.operation('temporary_directory_create', remote_path):
++            directory = tempfile.TemporaryDirectory(prefix="hepta-colab-read-")
++        with readback_diagnostics.operation('temporary_directory_scope', remote_path):
++            with directory as tmp:
++                target = Path(tmp) / "content.bin"
++                with readback_diagnostics.operation('download_to_local', remote_path):
++                    self.contents.download(remote_path, str(target))
++                with readback_diagnostics.operation('local_stat', remote_path):
++                    observed_size = target.stat().st_size
++                if observed_size > self.profile.max_artifact_bytes:
++                    raise IntegrityError("remote_file_too_large")
++                with readback_diagnostics.operation('local_read', remote_path):
++                    return target.read_bytes()
+ 
+     def write_bytes(self, remote_path, data):
+         if len(data) > 65536:
+@@ -1180,6 +1190,7 @@
+         # This remains the bounded authenticated Contents request path, never
+         # a code payload or the separate 64 KiB control-message API.
+         chunk_bytes = 1 << 18
++        put_returns = 0
+         for offset in range(0, len(data), chunk_bytes):
+             file_model = {
+                 'name': 'inputs.zip', 'path': destination, 'type': 'file',
+@@ -1200,10 +1211,14 @@
+                         pass  # Observation never replaces the original exception.
+                     raise
+             phase_receipts.invoke('archive_put', put_once)
++            put_returns += 1
+         def verify_readback():
+-            observed = self.read_bytes(destination)
+-            private.require(len(observed) == len(data) and sha256(observed) == sha256(data),
+-                            'PRIVATE_UPLOAD_READBACK_MISMATCH')
++            with readback_diagnostics.capture(
++                    phase_receipts._CURRENT.get(), payload, destination,
++                    put_returns=put_returns, chunk_bytes=chunk_bytes):
++                observed = self.read_bytes(destination)
++                private.require(len(observed) == len(data) and sha256(observed) == sha256(data),
++                                'PRIVATE_UPLOAD_READBACK_MISMATCH')
+         phase_receipts.invoke('archive_readback_verify', verify_readback)
+ 
+     def close(self):

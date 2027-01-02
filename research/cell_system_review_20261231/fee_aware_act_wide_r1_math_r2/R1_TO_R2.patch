@@ -1,0 +1,150 @@
+--- R1/prepare_expected_suffix_r1.py
++++ R2/prepare_expected_suffix_r2.py
+@@ -238,7 +238,7 @@
+             os.fsync(handle.fileno())
+         rows.append({"path": p.name, "bytes": len(raw), "sha256": digest(raw)})
+         payloads[p.name] = raw
++    closed = canonical({"schema": "fee-act.expected-suffix-closure.r2", "files": rows})
+-    closed = canonical({"schema": "fee-act.expected-suffix-closure.r1", "files": rows})
+     put("CLOSED.json", closed)
+     with zipfile.ZipFile(OUT/"EXPECTED_SUFFIX_RAW.zip", "x",
+                          compression=zipfile.ZIP_DEFLATED, compresslevel=9) as archive:
+@@ -398,6 +398,30 @@
+             "scope": "Exact saved-source, original-byte, counter and certificate binding only."}
+ 
+ 
++
++def bind_actual_foreign_alias_layout(cases):
++    """One realizable allocation for the declared source/output alias case."""
++    need(len(cases) == 8633, "complete fixed panel before ABI-layout binding")
++    original = cases[8632]
++    need(original["ordinal"] == 8632 and original["group"] == "abi_alias"
++         and original["requirement"] == "abi_refusal"
++         and original["layout"] == "source_output_overlap"
++         and original["origin"] == {"source_offset": 0, "output_offset": 8},
++         "the sole frozen actual-alias case")
++    source, output = original["source"], original["output_before"]
++    need(len(source) == 32 and len(output) == 96 and original["workspace_before"] == b"",
++         "exact alias allocation lengths")
++    coherent_output = source[8:32]+output[24:]
++    shared = source+coherent_output[24:]
++    need(len(shared) == 104 and shared[:32] == source and shared[8:104] == coherent_output,
++         "both before loans are slices of one real 104-byte allocation")
++    changed = dict(original)
++    changed["output_before"] = coherent_output
++    changed["origin"] = {**original["origin"], "shared_allocation_bytes": 104,
++                         "shared_before_hex": shared.hex()}
++    return cases[:8632]+[changed]
++
++
+ def main():
+     global OUT
+     resource.setrlimit(resource.RLIMIT_CPU, (45, 50))
+@@ -419,7 +443,7 @@
+     protocol_raw = read_regular(root/"PROTOCOL.json", 65536)
+     need(digest(protocol_raw) == args.protocol_sha256, "exact request protocol binding")
+     protocol = strict(protocol_raw)
++    need(protocol["schema"] == "fee-act.wide-r1.expected-suffix-protocol.r2",
+-    need(protocol["schema"] == "fee-act.wide-r1.expected-suffix-protocol.r1",
+          "preparation scope")
+     record("INTENT.json", {"protocol_sha256": digest(protocol_raw),
+                           "scope": "one 197-row suffix only; original R0 timeout and all actual costs retained"})
+@@ -435,7 +459,7 @@
+                    protocol["files"]["inputs/ADJACENT_ROBUSTNESS_R0.original.json"])
+     forecasts = pin(root/"inputs/FORECAST_THREE_ORIGINALS_R0.json",
+                     protocol["files"]["inputs/FORECAST_THREE_ORIGINALS_R0.json"])
++    cases = bind_actual_foreign_alias_layout(panel.build(adjacent, forecasts))
+-    cases = panel.build(adjacent, forecasts)
+     prefix = authenticate_original_prefix(root, protocol, cases)
+     record("ORIGINAL_PREFIX_BINDING.private.json", prefix)
+     retained_helpers = strict(pin(root/"prefix/INTERNAL_COMPONENT_CHECKS_R0.json",
+@@ -457,9 +481,12 @@
+             groups[case["group"]] = groups.get(case["group"], 0)+1
+             if requirement == "abi_refusal":
+                 CALLS["abi_only_rows"] += 1
++                need(case["group"] in ("abi_extent", "abi_alias"), "declared ABI-only class")
++                abi_status = 1 if case["group"] == "abi_extent" else 4
++                code, after, work = abi_status << 32, case["output_before"], case["workspace_before"]
+-                code, after, work = 1, case["output_before"], case["workspace_before"]
+                 certificate = {"ordinal": case["ordinal"], "scope": "ABI-only refusal; no Core reference call",
++                               "return_code": code, "abi_status": abi_status, "core_entered": False,
++                               "native_return_u64_hex": format(code, "016x")}
+-                               "return_code": 1}
+             else:
+                 buffers = (case["source"], case["output_before"], case["workspace_before"])
+                 CALLS["bigint_evaluate_entered"] += 1
+@@ -523,7 +550,7 @@
+     record("INPUT_AFTER.private.json", after)
+     need(after == before, "all mathematical sources and original inputs unchanged")
+     record("ENVIRONMENT_AFTER.private.json", environment(root, protocol))
++    result = {"schema": "fee-act.expected-suffix-result.r2", "status": "complete",
+-    result = {"schema": "fee-act.expected-suffix-result.r1", "status": "complete",
+               "retained_original_exit_code": 1, "suffix_ordinal_range": [8436, 8633],
+               "original_complete_prefix_rows": 8436, "full_panel_native_calls": 0,
+               "original_calls": prefix["original_failure"]["calls"],
+@@ -550,7 +577,7 @@
+     try:
+         main()
+     except BaseException as exc:
++        failure = {"schema": "fee-act.expected-suffix-failure.r2",
+-        failure = {"schema": "fee-act.expected-suffix-failure.r1",
+                    "type": type(exc).__name__, "message": str(exc),
+                    "traceback": traceback.format_exc(), "calls": CALLS,
+                    "independent_counts": LOG_COUNTS, "elapsed_seconds": time.monotonic()-START}
+--- R1/merge_saved_prefix_suffix_r1.py
++++ R2/merge_saved_prefix_suffix_r2.py
+@@ -29,10 +29,10 @@
+  with p.open('xb') as f:f.write(b);f.flush();os.fsync(f.fileno())
+ def run():
+  inp=ROOT/'inputs';out=inp/'attempt_r0';protocol_raw=read(inp/'PROTOCOL.json',65536);protocol=strict(protocol_raw)
++ terminal=strict(read(ROOT/'ORIGINAL_EXEC_TERMINAL_R2.private.json',65536))
+- terminal=strict(read(ROOT/'ORIGINAL_EXEC_TERMINAL_R1.private.json',65536))
+  need(terminal['exit_code']==0 and 'session_id' not in terminal,'actual suffix terminal 0')
++ stderr=read(ROOT/'CONTROL_STDERR_R2.private.txt',1048576);need(stderr==b'','original suffix stderr empty')
++ stdout=strict(read(ROOT/'CONTROL_STDOUT_R2.private.txt',65536))
+- stderr=read(ROOT/'CONTROL_STDERR_R1.private.txt',1048576);need(stderr==b'','original suffix stderr empty')
+- stdout=strict(read(ROOT/'CONTROL_STDOUT_R1.private.txt',65536))
+  need(stdout['status']=='complete' and stdout['cases']==197 and stdout['prefix_rows']==8436,'original suffix stdout')
+  need(not (out/'FAILURE.json').exists(),'no suffix failure')
+  rawzip=read(out/'EXPECTED_SUFFIX_RAW.zip',34<<20)
+@@ -95,23 +95,34 @@
+    modes[str(mode)]=modes.get(str(mode),0)+1
+    if group=='saved_rational':need(chosen==certificate['stored_action']==case['origin']['stored_action'],'all 8525 original actions')
+   else:
++   need(code in (1<<32,4<<32,0xffffffff,0xfffffffd) and oa==ob,'all refusals retain output')
++   if code in (1<<32,4<<32):
++    abi_status=1 if group=='abi_extent' else 4
++    need(group in ('abi_extent','abi_alias') and code==abi_status<<32
++         and certificate['abi_status']==abi_status and certificate['core_entered'] is False
++         and certificate['native_return_u64_hex']==format(code,'016x'),'exact official packed ABI refusal')
++    if group=='abi_alias':
++     shared=bytes.fromhex(case['origin']['shared_before_hex'])
++     need(case['origin']['source_offset']==0 and case['origin']['output_offset']==8
++          and case['origin']['shared_allocation_bytes']==len(shared)==104
++          and shared[:32]==source and shared[8:104]==ob,'realizable shared before allocation')
+-   need(code in (1,0xffffffff,0xfffffffd) and oa==ob,'all refusals retain output')
+    if code==0xfffffffd:
+     need(case['requirement']=='numeric' and group not in ('saved_rational','original_forecast'),'only declared optional uncertainty')
+     fine=tuple(int(x) for x in certificate['independent_gain_q128']);coarse=tuple(int(x) for x in certificate['candidate_gain_q128'])
+     need(coarse[0]<=fine[0]<=fine[1]<=coarse[1] and coarse[0]<=0<=coarse[1],'all original uncertainty intervals')
+     uncertain.append(ordinal)
+  need(groups=={'saved_rational':8525,'original_forecast':15,'domain_neighbors':30,'deadzone_neighbors':19,'signed_brackets':12,'bad_probability':14,'bad_fee':5,'bad_header':3,'core_length':7,'abi_extent':2,'abi_alias':1},'entire original fixed panel')
++ need(codes.get(str(1<<32),0)==2 and codes.get(str(4<<32),0)==1
++      and codes.get(str(0xffffffff),0)==39 and len(uncertain)<=51,'all exact packed rejection classifications')
+- need(codes.get('1',0)==3 and codes.get(str(0xffffffff),0)==39 and len(uncertain)<=51,'all rejection classifications')
+  cumulative={k:old_failure['calls'][k]+calls[k] for k in calls}
+  need(cumulative['bigint_evaluate_entered']==cumulative['bigint_evaluate_completed']==8631 and cumulative['limb_evaluate_entered']==8631 and cumulative['limb_evaluate_completed']==8630,'extra interrupted-case costs retained')
+  need(cumulative['numeric_certificates']==8591 and cumulative['internal_component_checks']==32,'all records distinct from actual cost')
++ destination=ROOT/'merged_custody_r2';destination.mkdir(mode=0o700)
++ report={'schema':'fee-act.expected-prefix-suffix-merge.r2','status':'complete_expected_bytes_from_two_original_stages','checks':CHECKS,'original_R0_exit_code':1,'new_suffix_R2_exit_code':0,'not_a_single_green_attempt':True,'prefix_rows':8436,'suffix_rows':197,'complete_rows':8633,'groups':groups,'return_classifications':codes,'successful_modes':modes,'uncertain_ordinals':uncertain,'actual_cumulative_reference_calls':cumulative,'original_independent_counts':old_failure['independent_counts'],'new_independent_counts':result['independent_counts'],'future_native_calls_planned':8633,'native_calls':0,'candidate_calls_this_merge':0,'prefix_original_runtime_after_record_present':False,'prefix_original_input_custody_after_present':True,'original_suffix_archive':stdout['archive'],'merged_expected':{'bytes':len(merged_expected),'sha256':sha(merged_expected)},'merged_certificates':{'bytes':len(merged_certificates),'sha256':sha(merged_certificates)},'scope':'Complete fixed expected bytes; independent exact-byte merge and certificate binding, no new arithmetic or native qualification.'}
++ payload={'MERGED_EXPECTED_CASES_R2.jsonl':merged_expected,'MERGED_INDEPENDENT_CERTIFICATES_R2.jsonl':merged_certificates,'MERGE_REVIEW_RESULT_R2.json':js(report)}
+- destination=ROOT/'merged_custody_r1';destination.mkdir(mode=0o700)
+- report={'schema':'fee-act.expected-prefix-suffix-merge.r1','status':'complete_expected_bytes_from_two_original_stages','checks':CHECKS,'original_R0_exit_code':1,'new_suffix_R1_exit_code':0,'not_a_single_green_attempt':True,'prefix_rows':8436,'suffix_rows':197,'complete_rows':8633,'groups':groups,'return_classifications':codes,'successful_modes':modes,'uncertain_ordinals':uncertain,'actual_cumulative_reference_calls':cumulative,'original_independent_counts':old_failure['independent_counts'],'new_independent_counts':result['independent_counts'],'future_native_calls_planned':8633,'native_calls':0,'candidate_calls_this_merge':0,'prefix_original_runtime_after_record_present':False,'prefix_original_input_custody_after_present':True,'original_suffix_archive':stdout['archive'],'merged_expected':{'bytes':len(merged_expected),'sha256':sha(merged_expected)},'merged_certificates':{'bytes':len(merged_certificates),'sha256':sha(merged_certificates)},'scope':'Complete fixed expected bytes; independent exact-byte merge and certificate binding, no new arithmetic or native qualification.'}
+- payload={'MERGED_EXPECTED_CASES_R1.jsonl':merged_expected,'MERGED_INDEPENDENT_CERTIFICATES_R1.jsonl':merged_certificates,'MERGE_REVIEW_RESULT_R1.json':js(report)}
+  for name,b in payload.items():put(destination/name,b)
+  manifest=js({'files':[{'path':name,'bytes':len(b),'sha256':sha(b)} for name,b in sorted(payload.items())],'native_calls':0})
++ path=destination/'MERGED_EXPECTATIONS_R2.zip'
+- path=destination/'MERGED_EXPECTATIONS_R1.zip'
+  with zipfile.ZipFile(path,'x',zipfile.ZIP_DEFLATED,compresslevel=9) as z:
+   for name,b in payload.items():z.writestr(name,b)
+   z.writestr('MANIFEST.json',manifest)

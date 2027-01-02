@@ -1,0 +1,438 @@
+diff --git a/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/h36_p256_table_graph_v1/__init__.py b/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/h36_p256_table_graph_v1/__init__.py
+new file mode 100644
+--- /dev/null
++++ b/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/h36_p256_table_graph_v1/__init__.py
+@@ -0,0 +1,10 @@
++"""Read-only table backend; the old graph entry and dispatch are unchanged."""
++from .contract import TableGraphEvidence
++
++__all__ = ("TableGraphEvidence", "evaluate_graph")
++
++
++def evaluate_graph(controller, *, expected_source_generation, work, trace):
++    from .producer import evaluate_graph as run
++    return run(controller, expected_source_generation=expected_source_generation,
++               work=work, trace=trace)
+diff --git a/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/h36_p256_table_graph_v1/contract.py b/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/h36_p256_table_graph_v1/contract.py
+new file mode 100644
+--- /dev/null
++++ b/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/h36_p256_table_graph_v1/contract.py
+@@ -0,0 +1,44 @@
++"""Private fixed-table data and the explicit offline result."""
++from dataclasses import dataclass
++
++PUBLIC_N = 32
++MAX_H1_CALLS = 33
++MAX_QUERIES = 45848
++PAIR_BYTES = 66
++QUERY_BYTES = 3 * 1024 * 1024
++MAX_INDEX_BYTES = 65536
++
++
++@dataclass(frozen=True)
++class Grid:
++    n: int
++    shift: int
++    step: int
++    lower: tuple
++    upper: tuple
++    error: int
++    eta: int
++    max_jump: int
++    raw: bytes
++    digest: str
++    calls_digest: str
++
++
++@dataclass(frozen=True)
++class TableGraphEvidence:
++    snapshot: object
++    source_generation: str
++    table_digest: str
++    grid_n: int
++    value: object
++    current_actions: tuple
++    current_policy: object
++    graph_policy_digest: str
++    originals: tuple
++    work_snapshot: dict
++    execution_permission: str = "DENY_ALL"
++    purpose: str = "OFFLINE_REPLAY_SUPERVISION_ONLY"
++    actual_owner_policy_feasibility_proved: bool = False
++    true_policy_regret: object = None
++    natural_calibration_error: object = None
++    full_online_net_value: object = None
+diff --git a/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/h36_p256_table_graph_v1/grid.py b/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/h36_p256_table_graph_v1/grid.py
+new file mode 100644
+--- /dev/null
++++ b/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/h36_p256_table_graph_v1/grid.py
+@@ -0,0 +1,96 @@
++"""Finite derived table, including every original returned h1 enclosure."""
++from finite_census_interval_v2 import interval_fixed as f
++from h36_p256_fixed_family_v1.numerics import _profile
++from h36_p256_fixed_family_v1.selection import need, digest, encode, sha
++from .contract import Grid
++from .h1_nodes import one_node, complete_calls
++
++MAX_TABLE_BYTES = 65536
++INITIAL_GRAPH_GENERATION = "976f80d30bbcec7e7c803e2a39b7925ad0f02d7cc33128416d44613075885124"
++
++
++def build_grid(n, source_generation, m):
++    """Internal N1..N32; the public producer selects exactly N32 once."""
++    need("grid_build" not in m.p, "NO_TABLE_RETRY_OR_REPLACEMENT")
++    build = dict(calls=[], raw_nodes=[], in_progress=None, solve_attempts=0,
++        solve_returns=0, calls_raw=None, calls_digest=None, prepared=None,
++        derived=None, provisional=None, returned=False)
++    m.p["grid_build"] = build
++    try:
++        def prepare():
++            _profile()
++            digest(source_generation)
++            need(type(n) is int and n in (1, 2, 4, 8, 16, 32), "BOUNDED_DYADIC_GRID")
++            need(f.RHO.lo == f.RHO.hi == 4*f.LAMBDA.lo
++                 and f.SCALE//256 < f.LAMBDA.lo == f.LAMBDA.hi < f.SCALE//128
++                 and f.RATE.lo == f.RATE.hi == f.SCALE//32,
++                 "EXACT_SHARED_INVERSE_PROFILE")
++            shift = 251-(n.bit_length()-1)
++            step = 129 << shift
++            xs = tuple(-(129*f.SCALE//32)+i*step for i in range(n+1))
++            need(xs[-1] == 0 and len(xs) <= 33, "FINITE_EXACT_GRID_AXIS")
++            prepared = dict(n=n, shift=shift, step=step, xs=xs)
++            build["prepared"] = prepared
++            return prepared
++        prepared = m.step("grid_derive", 4096, prepare)
++        for index, x in enumerate(prepared["xs"]):
++            one_node(index, x, m)
++        complete_calls(m)
++
++        def derive():
++            need(len(build["raw_nodes"]) == n+1
++                 and build["solve_attempts"] == build["solve_returns"] == n+1,
++                 "ALL_DISTINCT_H1_NODES_RETURNED")
++            raw = build["raw_nodes"]
++            lower, upper = [], [0]*(n+1)
++            for value in raw:
++                lower.append(max(lower[-1], value.lo) if lower else value.lo)
++            for index in range(n, -1, -1):
++                upper[index] = min(upper[index+1], raw[index].hi) if index < n else raw[index].hi
++            need(all(-4*f.SCALE <= lo <= hi <= 0 for lo, hi in zip(lower, upper))
++                 and all(lower[i] <= lower[i+1] and upper[i] <= upper[i+1]
++                         for i in range(n)), "MONOTONE_NODE_ENCLOSURES")
++            eta = max(hi-lo for lo, hi in zip(lower, upper))
++            jump = max(lower[i+1]-lower[i] for i in range(n))
++            need(eta <= 1 << 128 and 0 <= jump < prepared["step"],
++                 "RETURNED_NODE_WIDTH_AND_SLOPE")
++            p, a, step = f.LAMBDA.lo, f.SCALE+3*f.LAMBDA.lo, prepared["step"]
++            need(0 < p < 1 << 249 and 0 < a < 1 << 257
++                 and 0 < step < 1 << 259, "BEFORE_CURVATURE_PRODUCT_BITS")
++            numerator, denominator = p*step*step*f.SCALE, 8*a*a*a
++            need(numerator < 1 << 1024 and denominator < 1 << 774,
++                 "CURVATURE_RATIONAL_BITS")
++            error = (numerator+denominator-1)//denominator
++            need(0 <= error < f.SCALE, "FINITE_CURVATURE_RAW_BOUND")
++            out = dict(lower=tuple(lower), upper=tuple(upper), eta=eta,
++                       max_jump=jump, error=error)
++            build["derived"] = out
++            return out
++        derived = m.step("grid_derive", 4096, derive)
++
++        def record():
++            raw = encode(dict(schema="hepta.h36-shared-inverse-table.v1",
++                source_generation=source_generation,
++                initial_graph_generation=INITIAL_GRAPH_GENERATION,
++                profile_words=f.PROFILE_WORDS, denominator_bits=f.BITS, n=n,
++                shift=prepared["shift"], step_raw=prepared["step"],
++                rhs_raw=prepared["xs"],
++                original_nodes=[[v.lo, v.hi] for v in build["raw_nodes"]],
++                lower=derived["lower"], upper=derived["upper"],
++                curvature_error_raw=derived["error"], eta_raw=derived["eta"],
++                max_jump_raw=derived["max_jump"], slope_denominator=prepared["step"],
++                original_h1_calls_digest=build["calls_digest"],
++                physical_owner_actions=0, purpose="NUMERICAL_INVERSE_TABLE_ONLY"),
++                MAX_TABLE_BYTES)
++            out = Grid(n, prepared["shift"], prepared["step"], derived["lower"],
++                derived["upper"], derived["error"], derived["eta"],
++                derived["max_jump"], raw, sha(raw), build["calls_digest"])
++            build["provisional"] = out
++            return out
++        out = m.step("inverse_record", 2*MAX_TABLE_BYTES, record)
++        build["returned"] = True
++        m.p["grid"] = out
++        return out
++    except BaseException as error:
++        m.failed(error)
++        raise
+diff --git a/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/h36_p256_table_graph_v1/h1_nodes.py b/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/h36_p256_table_graph_v1/h1_nodes.py
+new file mode 100644
+--- /dev/null
++++ b/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/h36_p256_table_graph_v1/h1_nodes.py
+@@ -0,0 +1,112 @@
++"""Real original h1 calls; their numerical fees never become owner actions."""
++from dataclasses import asdict
++from finite_census_interval_v2 import interval_fixed as f
++from causal_information_tree_v1 import tree_contract as c, tree_solver as solver
++from h36_p256_fixed_family_v1.numerics import (
++    _atomic, _counters, _counter_gate, ONE_SLOT_RESERVATION)
++from h36_p256_fixed_family_v1.selection import need, encode, sha
++from .contract import MAX_H1_CALLS
++
++MAX_RECORD = 6144
++MAX_CALLS_BYTES = 262144
++
++
++def one_node(index, x, m):
++    build = m.p["grid_build"]
++    need(len(build["calls"]) < MAX_H1_CALLS, "FINITE_H1_ATTEMPTS")
++    record = dict(grid_index=index, rhs_raw=x, input=None, solution=None,
++        before=None, after=None, delta=None, reservation=ONE_SLOT_RESERVATION,
++        local_returned=False, outer_completed=False, primary=None,
++        primary_traceback=None, secondary=[], raw=None)
++    build["calls"].append(record)
++    build["in_progress"] = record
++
++    def prepare():
++        need(type(index) is int and 0 <= index < MAX_H1_CALLS
++             and type(x) is int and x.bit_length() <= 4096
++             and -(129*f.SCALE//32) <= x <= 0, "NUMERICAL_GRID_INPUT")
++        terminal = f.Interval(max(x, -4*f.SCALE), max(x, -4*f.SCALE))
++        fee_units = max(0, -4*f.SCALE-x)
++        fee = f.Interval(fee_units, fee_units)
++        need(-4*f.SCALE <= terminal.lo == terminal.hi <= 0
++             and 0 <= fee.lo == fee.hi <= f.RATE.lo
++             and terminal.lo-fee.lo == x, "UNCROPPED_H1_INPUT")
++        problem = c.Problem(1, (c.Node(None, (c.Action("grid_"+str(index),
++            fee, True, (c.Branch(1, 1, 1),)),)), c.Node(terminal, ())))
++        record["input"] = problem
++        return problem
++
++    def invoke(argument):
++        record["before"] = _counters()
++        _counter_gate(record["before"])
++        m.work.check()
++        build["solve_attempts"] += 1
++        try:
++            solution = solver.solve(argument)
++            record["solution"], record["local_returned"] = solution, True
++            build["solve_returns"] += 1
++            return solution
++        except BaseException as error:
++            record["primary"], record["primary_traceback"] = error, error.__traceback__
++            raise
++        finally:
++            try:
++                record["after"] = _counters()
++                _counter_gate(record["after"])
++                need(all(record["after"][k] >= v for k, v in record["before"].items()),
++                     "COUNTERS_RESET_OR_CORRUPTED")
++                record["delta"] = {k:record["after"][k]-v
++                                   for k, v in record["before"].items()}
++            except BaseException as secondary:
++                if record["primary"] is None:
++                    record["primary"], record["primary_traceback"] = (
++                        secondary, secondary.__traceback__)
++                    raise
++                record["secondary"].append((secondary, secondary.__traceback__))
++
++    try:
++        m.work.take("h36_p256.slot_record", 256)
++        problem = m.step("h1_input", 64, prepare, (index, x))
++        solution = _atomic(m.work, record, invoke, problem)
++        record["outer_completed"] = True
++        need(type(solution) is solver.Solution and len(solution.nodes) == 2
++             and solution.policy == (0, None)
++             and solution.nodes[1].value == problem.nodes[1].terminal
++             and solution.nodes[0].action_values == (solution.nodes[0].value,),
++             "ORIGINAL_H1_RESULT")
++        value = solution.nodes[0].value
++        need(type(value) is f.Interval and -4*f.SCALE <= value.lo <= value.hi <= 0,
++             "WHOLE_H1_RETURN_DOMAIN")
++        def retain():
++            raw = encode(dict(grid_index=index, rhs_raw=x,
++                input=asdict(problem), solution=asdict(solution),
++                before=record["before"], after=record["after"], delta=record["delta"],
++                reservation=ONE_SLOT_RESERVATION, local_returned=True,
++                outer_completed=True, purpose="NUMERICAL_INVERSE_NODE_ONLY",
++                physical_owner_action=False), MAX_RECORD)
++            record["raw"] = raw
++            return raw
++        m.step("h1_record", MAX_RECORD, retain)
++        build["raw_nodes"].append(value)
++        build["in_progress"] = None
++        return value
++    except BaseException as error:
++        if record["primary"] is None:
++            record["primary"], record["primary_traceback"] = error, error.__traceback__
++        m.failed(error)
++        raise
++
++
++def complete_calls(m):
++    build = m.p["grid_build"]
++    def record():
++        need(all(r["raw"] is not None and r["primary"] is None
++                 and r["local_returned"] and r["outer_completed"]
++                 for r in build["calls"]), "COMPLETE_H1_CALLS_ONLY")
++        raw = (b'{"calls":[' + b",".join(r["raw"] for r in build["calls"])
++            + b'],"physical_owner_actions":0,'
++            + b'"schema":"hepta.h36-shared-table-h1-calls.v1"}')
++        need(len(raw) <= MAX_CALLS_BYTES, "H1_ORIGINALS_CAP")
++        build["calls_raw"], build["calls_digest"] = raw, sha(raw)
++        return raw
++    return m.step("h1_records", 2*MAX_CALLS_BYTES, record)
+diff --git a/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/h36_p256_table_graph_v1/meter.py b/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/h36_p256_table_graph_v1/meter.py
+new file mode 100644
+--- /dev/null
++++ b/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/h36_p256_table_graph_v1/meter.py
+@@ -0,0 +1,67 @@
++"""The inherited Work with closed stages, exact reservations and late prefixes."""
++from h36_p256_fixed_family_v1.common import begin, entry, fail
++from h36_p256_fixed_family_v1.selection import need
++from h36_p256_full_graph_v1.meter import COSTS, OPS, STAGES as OLD_STAGES
++
++MAX_STEPS = 260000
++STAGES = OLD_STAGES | frozenset((
++    "h1_input", "h1_record", "h1_records", "grid_derive", "inverse_record",
++    "table_query", "query_index", "policy_size", "chunk_size", "query_bytes",
++    "index_bytes", "manifest_size", "table_scope", "counter_check",
++    "retention_metadata"))
++PARTIAL = frozenset(OPS) | frozenset(("table_query",))
++
++
++class Meter:
++    def __init__(self, work, progress, inputs):
++        begin(work, progress, inputs)
++        self.work, self.p = work, progress
++        progress.update(steps_attempted=0, steps_completed=0,
++            operation_attempts={}, operation_returns={}, last_operation=None,
++            numeric_provisional=None, numeric_returned=False,
++            partial_operations=[], query_values=[], query_indices=[],
++            query_pending=None, query_attempts=0, query_returns=0)
++        try:
++            entry(work, progress)
++            self.step("entry", 65536, lambda: None)
++        except BaseException as error:
++            fail(progress, error)
++            raise
++
++    def step(self, kind, units, function, arguments=()):
++        need(kind in STAGES or kind in OPS, "CLOSED_TABLE_WORK_KIND")
++        need(type(units) is int and 0 < units <= 32*1024*1024,
++             "BOUNDED_POSITIVE_RESERVATION")
++        p, work = self.p, self.work
++        need(p["steps_attempted"] < MAX_STEPS, "TABLE_GRAPH_STEP_CAP")
++        p["steps_attempted"] += 1
++        p["operation_attempts"][kind] = p["operation_attempts"].get(kind, 0) + 1
++        record = dict(kind=kind, arguments=arguments, value=None, returned=False)
++        p["last_operation"] = record
++        if kind in PARTIAL:
++            need(len(p["partial_operations"]) < 16, "PARTIAL_OPERATION_CAP")
++            p["partial_operations"].append(record)
++        try:
++            work.check()
++            work.take("h36_table_graph." + kind, units)
++            value = function()
++            record["value"], record["returned"] = value, True
++            p["steps_completed"] += 1
++            p["operation_returns"][kind] = p["operation_returns"].get(kind, 0) + 1
++            work.check()
++            return value
++        except BaseException as error:
++            self.failed(error)
++            raise
++
++    def group(self, name):
++        need(type(name) is str and 1 <= len(name) <= 48, "BOUNDED_OPERATION_GROUP")
++        self.p["operation_group"] = name
++        self.p["partial_operations"] = []
++
++    def call(self, kind, *arguments):
++        need(kind in OPS, "FIXED_PRIMITIVE")
++        return self.step(kind, COSTS[kind], lambda: OPS[kind](*arguments), arguments)
++
++    def failed(self, error):
++        fail(self.p, error)
+diff --git a/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/h36_p256_table_graph_v1/query.py b/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/h36_p256_table_graph_v1/query.py
+new file mode 100644
+--- /dev/null
++++ b/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/h36_p256_table_graph_v1/query.py
+@@ -0,0 +1,79 @@
++"""Private P256 table query; public entries never accept a caller-built table."""
++from finite_census_interval_v2 import interval_fixed as f
++from h36_p256_fixed_family_v1.selection import need
++from .contract import Grid, MAX_QUERIES
++
++
++def divide129(z, shift):
++    need(type(z) is int and 0 <= z < 1 << 517
++         and type(shift) is int and 246 <= shift <= 251,
++         "BOUNDED_SHIFT129_INPUT")
++    quotient, high_remainder = divmod(z >> shift, 129)
++    remainder = high_remainder != 0 or (z & ((1 << shift)-1)) != 0
++    return quotient, remainder
++
++
++def _endpoint(x, grid, upper, pending):
++    offset = x+129*f.SCALE//32
++    index, unused = divide129(offset, grid.shift)
++    if index == grid.n:
++        index, r = grid.n-1, grid.step
++    else:
++        r = offset-index*grid.step
++    need(0 <= index < grid.n and 0 <= r <= grid.step, "EXACT_QUERY_CELL")
++    rows = grid.upper if upper else grid.lower
++    left, right = rows[index:index+2]
++    need(type(left) is int and type(right) is int
++         and left.bit_length() <= 4096 and right.bit_length() <= 4096
++         and -4*f.SCALE <= left <= right <= 0, "MONOTONE_CELL_ENDPOINTS")
++    difference = right-left
++    need(r < 8*f.SCALE and difference <= 4*f.SCALE, "BEFORE_QUERY_PRODUCT")
++    product = r*difference
++    need(product < 1 << 517, "QUERY_PRODUCT_BITS")
++    quotient, remainder = divide129(product, grid.shift)
++    out = left+quotient+(int(remainder)+grid.error if upper else 0)
++    pending["endpoints"].append(dict(upper=upper, cell=index, offset=r,
++        product=product, quotient=quotient, discarded_nonzero=remainder,
++        raw_result=out))
++    return out
++
++
++def enclose(rhs, grid, m):
++    """One conditional interval request; all local returns survive a late check."""
++    p = m.p
++    need(len(p["query_values"]) < MAX_QUERIES, "FINITE_QUERY_PREFIX")
++    pending = dict(rhs=rhs, table=grid, endpoints=[], value=None,
++        local_returned=False, outer_completed=False, ordinal=len(p["query_values"]))
++    p["query_pending"] = pending
++    p["query_attempts"] += 1
++    m.group("shared_inverse_query")
++
++    def compute():
++        need(type(grid) is Grid and type(grid.n) is int
++             and grid.n in (1, 2, 4, 8, 16, 32)
++             and type(grid.shift) is int and grid.shift == 251-(grid.n.bit_length()-1)
++             and type(grid.step) is int and grid.step == 129 << grid.shift
++             and type(grid.lower) is tuple and type(grid.upper) is tuple
++             and len(grid.lower) == len(grid.upper) == grid.n+1,
++             "INTERNAL_FROZEN_GRID_SHAPE")
++        need(type(grid.error) is int and 0 <= grid.error < f.SCALE,
++             "FINITE_QUERY_CURVATURE")
++        need(type(rhs) is f.Interval
++             and type(rhs.lo) is int and type(rhs.hi) is int
++             and rhs.lo.bit_length() <= 4096 and rhs.hi.bit_length() <= 4096
++             and -(129*f.SCALE//32) <= rhs.lo <= rhs.hi <= 0,
++             "UNCROPPED_COMPLETE_QUERY_RHS")
++        lower = _endpoint(rhs.lo, grid, False, pending)
++        upper = _endpoint(rhs.hi, grid, True, pending)
++        value = f.Interval(max(-4*f.SCALE, lower), min(0, upper))
++        pending["value"], pending["local_returned"] = value, True
++        p["query_values"].append(value)
++        p["query_returns"] += 1
++        return value
++    try:
++        value = m.step("table_query", 128, compute, (rhs, grid.digest if type(grid) is Grid else None))
++        pending["outer_completed"] = True
++        return value
++    except BaseException as error:
++        m.failed(error)
++        raise

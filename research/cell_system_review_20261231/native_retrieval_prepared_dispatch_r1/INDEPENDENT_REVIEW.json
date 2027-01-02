@@ -1,0 +1,148 @@
+{
+  "schema": "hepta.native-retrieval.prepared-dispatch-core.independent-review.v1",
+  "revision": "N2b.2 Core R1",
+  "status": "source_review_no_new_mandatory_change_found",
+  "transport": {
+    "blob": "23865d8f5db14c6c41b2100a9325797c23b13c33",
+    "sha256": "0cfe7f942857d5c940c64703e303e550519534e4fc588a5fa0c9ca9016e64e63"
+  },
+  "source_index": [
+    {
+      "path": "codex-rs/hepta-infer-core/src/durable_control.rs",
+      "git_blob": "39a2fbefe943d47b049e9054d5c84c6094193711",
+      "bytes": 33696,
+      "sha256": "1305592d01c4be41d05433ef94c3d3e85928e9a4e67223e54839df8b91886c18",
+      "before_sha256": "ee71698d90102da58acdaf82da455c233ba9e702ceefe27d0b061b6c5773fc2b"
+    },
+    {
+      "path": "codex-rs/hepta-infer-core/src/native_control.rs",
+      "git_blob": "5e535691c0e41cfb4b79e2eec02a903655df27ec",
+      "bytes": 35182,
+      "sha256": "3ea4a8bf29de6ed90230fa1e95866d321fba1f5399020471dc79351be41be43a",
+      "before_sha256": "c0749a7e9336876724ccc20875b7cb3c04cfb5ab281c4d60544b36c8ed10091d"
+    },
+    {
+      "path": "codex-rs/hepta-infer-core/src/native_retrieval_admission.rs",
+      "git_blob": "a28863ba5f010cca5e7e1b72787b93a8c1001058",
+      "bytes": 11113,
+      "sha256": "c2ab95345fc931a68c4b19c3f81d0bb7551e23882cd9b6c664874e5d93c8a643",
+      "before_sha256": "100087da7042b808382fe25a6aaa439adccec633fb402a71e75e76665bcc537e"
+    },
+    {
+      "path": "codex-rs/hepta-infer-core/src/native_retrieval_delivery.rs",
+      "git_blob": "063412ae2f940f62a3f74a2f8cb958aac0dff07f",
+      "bytes": 7767,
+      "sha256": "f60eab47d3dac6a7aff97dd3c3c224f8803abb430c752da4bb211e9249ad17d9",
+      "before_sha256": null
+    },
+    {
+      "path": "codex-rs/hepta-infer-core/src/native_retrieval_delivery_binding.rs",
+      "git_blob": "688c0eed5ea903880d52b76152f0c9a674b0023a",
+      "bytes": 8466,
+      "sha256": "965a96c2abe2f04d0b826fd2d99c15fd18e123c1d2b38b5a1f968208beaad9cf",
+      "before_sha256": null
+    },
+    {
+      "path": "codex-rs/hepta-infer-core/src/native_retrieval_delivery_journal.rs",
+      "git_blob": "7660313e3a0a2d9a2797e26ee6a5479b900f86e1",
+      "bytes": 5515,
+      "sha256": "36d1030813b2be010cfeae5282c9551e19d5341499156c40e0ef864eb42eb1e0",
+      "before_sha256": null
+    },
+    {
+      "path": "codex-rs/hepta-infer-core/src/native_retrieval_delivery_lifecycle.rs",
+      "git_blob": "f6de09f83041625b64e34e50d98e7a951f99e2f0",
+      "bytes": 3673,
+      "sha256": "b8eda12e1b0c0df1483095ddc61c10036fe1f478677d1bfe7f6890c1b85c8980",
+      "before_sha256": null
+    },
+    {
+      "path": "codex-rs/hepta-infer-core/src/native_retrieval_delivery_test_support.rs",
+      "git_blob": "0cbc2ba7769f3dd794c1ba283c20309ae3cd7f79",
+      "bytes": 5669,
+      "sha256": "0aec88c5f4ce607f8565b42322c8e45fec0e6d62041472e2a4c26ce0c47c030d",
+      "before_sha256": null
+    },
+    {
+      "path": "codex-rs/hepta-infer-core/src/native_retrieval_delivery_tests.rs",
+      "git_blob": "d7558a395fbde31d3c7e6cf63815212320eca068",
+      "bytes": 17889,
+      "sha256": "7ed64be3e3c06f4ff6212e9b90079c5f08a154e48dd5ff89efeb13d5e21b7b2e",
+      "before_sha256": null
+    },
+    {
+      "path": "codex-rs/hepta-infer-core/src/native_retrieval_delivery_types.rs",
+      "git_blob": "346653ab47a4b7a1c5ee72caa8e175c4b937d538",
+      "bytes": 2952,
+      "sha256": "6000787c6dcfeb3df99ffb6e366e349f28400ab81ca335941f33766bd3fb0b76",
+      "before_sha256": null
+    }
+  ],
+  "original_references": {
+    "transport": "485048a203fc9cb3c6cee35804dd927e4387eb6c",
+    "reply_receipt": "ec3a180f28b18ba5105d8bc37ea1cb5e54a7b018",
+    "exchange": "df336758ed94064cecea94d45508786282b3f4d9",
+    "native_control_tests": "dd6b0558909c9e773f4c708897cccb9eb20040b2"
+  },
+  "performed": {
+    "new_delivery_modules_and_nine_tests": "read in full",
+    "parent_interfaces_and_original_native_transition_validator": "compared relevant complete functions",
+    "original_exchange_and_reply_receipt": "read in full",
+    "candidate_hash_checks": 10,
+    "parent_before_hash_checks": 3,
+    "literal_patch": {
+      "files": 10,
+      "hunks": 17,
+      "all_exact": true,
+      "implementation": "independent JavaScript text application; not git apply"
+    },
+    "Rust": 0,
+    "git_apply": 0,
+    "rustfmt": 0,
+    "model": 0,
+    "provider": 0,
+    "running_workspaces_modified": false
+  },
+  "findings": [
+    {
+      "id": "live-custody",
+      "text": "Preparation borrows the existing non-Clone Reply receipt. Its original validator checks owner Arc identity, exact intent, sequence/kind, complete bounded request/reply bytes and digests. Only Initial custody may prepare. History, another owner and a reopened owner do not recreate that receipt."
+    },
+    {
+      "id": "single-writer",
+      "text": "Prepare checks byte correspondence, applies the original native Dispatch in cloned candidate state, then appends/fsyncs one dedicated event before installing state or returning Fresh. A persistence failure poisons the original owner. The caller retains the borrowed original Reply receipt; no second writer is created."
+    },
+    {
+      "id": "one-shot-proof",
+      "text": "SendProof has private fields, no Clone/Deserialize/public constructor, and binds the live Arc, preparation digest and original native revision. Consume and Abort take it by value. Drop, a scope error, Existing retry and cold replay cannot reissue it. Another request's progress does not replace the original record by the latest global head."
+    },
+    {
+      "id": "native-state-machine",
+      "text": "Dedicated transitions delegate to the unchanged native validator. Every prepared projection must equal the original native request/dispatch/record. Ordinary native-v1 replay rejects IDs already assigned to this dedicated profile; the existing public native commit guard remains. Observed terminal rules, cancellation normalization and unknown usage remain unchanged."
+    },
+    {
+      "id": "bounded-before-allocation",
+      "text": "R1 applies borrowed lifecycle bounds before request_id allocation, Observe transition.clone and shared serde encoding. Identity/model/output/reason/digest limits agree with original accepted native states; empty turn retains original unknown semantics. This limits allocations made by this module, not caller-side String construction."
+    },
+    {
+      "id": "shared-capacity",
+      "text": "Every unresolved prepared execution reserves one original 8MiB terminal row. Capture, neuron and retrieval reservations are combined with checked arithmetic and the original 64MiB journal bound. Unknown observations and cancellation retain that reservation. Only original accepted release rules free the local native slot; None usage is not changed to zero and no fee refund is introduced."
+    },
+    {
+      "id": "replay-and-poison",
+      "text": "Original replay bounds each line before deserialization and verifies dedicated events against retained initial exchange bytes. Cold reopen rebuilds observable facts with a fresh Arc, never a send proof. The original append path fences on a partial write or sync failure; recovery does not infer an unsent effect from missing live proof."
+    },
+    {
+      "id": "types-and-tests",
+      "text": "Nested module paths, ancestor visibility, re-exports, derives and borrowed state ending before mutation were reviewed. Fixed native_control_tests has no direct NativeJournal/replay call. Nine tests use real journal files and close/reopen, with explicitly synthetic reply/Context custody. The read-only-file fault is a real write failure; it is not an injected fsync failure. No specific static type, borrow or test-wiring blocker was found in this scope."
+    }
+  ],
+  "boundaries": [
+    "Nine tests remain authored and uncompiled. No compiler, rustfmt, git apply, model or provider execution was performed by this review.",
+    "The whole accepted caller set and all crate call sites still require actual full crate compilation and regression. This is a bounded source review.",
+    "The physical native_app_server send consumer, original absolute deadline, parent cancellation, current Agentd/Memory/FinalUse authority and signed decision-to-retrieval relation remain separate work.",
+    "A cloneable prepared record is observation. The host must place proof consumption at its one physical send boundary; this module alone does not constrain arbitrary external send APIs.",
+    "This candidate is not part of the running 57-source gate. Merge minimally over formatted parents using the exact frozen before identities.",
+    "The oversized-input test checks unchanged bytes, facts and capacity. Preallocation order was inspected in source; no allocator instrumentation was executed."
+  ]
+}

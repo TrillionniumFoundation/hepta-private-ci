@@ -47,6 +47,10 @@ use super::support::decision;
 use super::support::digest;
 use super::support::id;
 
+#[cfg(target_os = "linux")]
+#[path = "shared_terminal_chain_transport_tests.rs"]
+mod chain_transport;
+
 #[tokio::test]
 async fn native_original_sink_to_bound_training_publication_load_and_current_use() {
     let mut fixture = Fixture::new(WitnessMode::Writable).await;
@@ -285,12 +289,23 @@ async fn native_original_sink_to_bound_training_publication_load_and_current_use
         candidate.artifact().artifact_id,
         Digest32::of_bytes(&encode_tabular_payload_v1(candidate.artifact()).expect("payload"))
     ));
+    let payload_file = File::open(payload).expect("payload");
+    #[cfg(target_os = "linux")]
+    let (payload_file, chain_transport) =
+        chain_transport::payload(payload_file, &candidate, &request, &acknowledged)
+            .await
+            .expect("explicit Chain payload transport");
+    #[cfg(not(target_os = "linux"))]
+    assert!(
+        std::env::var_os("HEPTA_TEST_CHAIN_CELL_HELPER").is_none(),
+        "the explicitly requested Chain sealed descriptor helper requires Linux"
+    );
     let Reply::Loaded(model) = fixture
         .handle
         .call(Request::Load {
             publication: published,
             snapshot: File::open(snapshot).expect("snapshot"),
-            payload: File::open(payload).expect("payload"),
+            payload: payload_file,
         })
         .await
         .expect("owner-pinned native load")
@@ -314,6 +329,12 @@ async fn native_original_sink_to_bound_training_publication_load_and_current_use
         prediction.authority,
         codex_hepta_types::AuthorityPosture::DENY_ALL
     );
+    #[cfg(target_os = "linux")]
+    if let Some(transport) = chain_transport {
+        transport
+            .acknowledge_load_and_prediction()
+            .expect("Chain helper acknowledged real owner load and prediction");
+    }
     let mut other = Fixture::new(WitnessMode::Writable).await;
     other.state.mark_app_server_ready().expect("other ready");
     let other_task = other.start();
@@ -392,10 +413,25 @@ async fn native_original_sink_to_bound_training_publication_load_and_current_use
 
 // Independent fixture head authority computes the declared genesis projection.
 // The real service must verify this request against its own durable registry.
-fn publication_request(
+pub(crate) fn publication_request(
     candidate: &SharedTerminalCandidateV1,
     now: u64,
 ) -> artifacts::LearningArtifactPublishRequestV1 {
+    publication_request_until(candidate, now, now + 10_000)
+}
+
+// A cold-recovery fixture may use the original signed credentials' common
+// deadline. The caller supplies that fixed bound before publication; no
+// credential or stored head is renewed while recovering its original bytes.
+pub(super) fn publication_request_until(
+    candidate: &SharedTerminalCandidateV1,
+    now: u64,
+    expires_at: u64,
+) -> artifacts::LearningArtifactPublishRequestV1 {
+    assert!(
+        now < expires_at,
+        "original fixture credentials must still be current"
+    );
     let artifact = candidate.artifact();
     let payload = encode_tabular_payload_v1(artifact).expect("payload");
     let withdrawals =
@@ -434,7 +470,7 @@ fn publication_request(
             normalization_digest: digest("q32-units"),
             producer_id: artifact.producer_id.clone(),
             created_at: now,
-            expires_at: now + 10_000,
+            expires_at,
         },
         now,
     )
@@ -484,7 +520,7 @@ fn publication_request(
             signer_id: id("native-artifact-authority"),
             signing_key_digest: Digest32::of_bytes(&key.verifying_key().to_bytes()),
             issued_at: now,
-            expires_at: now + 10_000,
+            expires_at,
         },
         signature: [0; 64],
     };

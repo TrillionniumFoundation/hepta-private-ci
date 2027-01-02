@@ -1,0 +1,2396 @@
+[
+  {
+    "label": "main_300_passive",
+    "result": {
+      "policy_kind": "passive",
+      "dual": 1.2,
+      "penalized_value": 0.7122473471196226,
+      "original_value": 0.054788257470740176,
+      "risk": 0.5478825747074018,
+      "energy": 0.0,
+      "start_action": 0.0,
+      "action_min": 0.0,
+      "action_max": 0.0,
+      "howard_iterations": 0,
+      "maximum_hjb_residual": 0.0,
+      "maximum_value_decomposition_error": 8.881784197001252e-16,
+      "grid": {
+        "extent": 9,
+        "space_steps": 300,
+        "time_steps": 300
+      },
+      "problem": {
+        "beta": 0.2,
+        "diffusion": 0.5,
+        "horizon": 0.75,
+        "refractory": 1,
+        "start": 0.6,
+        "temperature": 0.8,
+        "hit_cost": 0.1,
+        "bound": 1
+      },
+      "traces": [
+        {
+          "step": 1,
+          "remaining": 0.0025,
+          "value": 1.0482733338370497e-07,
+          "risk": 8.063641029515768e-08,
+          "energy": 0.0
+        },
+        {
+          "step": 75,
+          "remaining": 0.1875,
+          "value": 0.24320994432030654,
+          "risk": 0.1870845725540818,
+          "energy": 0.0
+        },
+        {
+          "step": 150,
+          "remaining": 0.375,
+          "value": 0.478284425344572,
+          "risk": 0.3679110964189013,
+          "energy": 0.0
+        },
+        {
+          "step": 300,
+          "remaining": 0.75,
+          "value": 0.7122473471196226,
+          "risk": 0.5478825747074018,
+          "energy": 0.0
+        }
+      ]
+    },
+    "forward": {
+      "hit": 0.5478825747073941,
+      "upper_boundary_mass": 1.9898648453108573e-21,
+      "surviving_mass": 0.45211742529248405,
+      "energy": 0.0,
+      "original_value": 0.05478825747073941,
+      "penalized_value": 0.7122473471196124,
+      "maximum_mass_error": 1.219024881038422e-13,
+      "risk_difference": -7.66053886991358e-15,
+      "energy_difference": 0.0,
+      "objective_difference": -7.632783294297951e-16
+    }
+  },
+  {
+    "label": "main_300_maximum",
+    "result": {
+      "policy_kind": "maximum",
+      "dual": 1.2,
+      "penalized_value": 0.6138814237597342,
+      "original_value": 0.2767733233512313,
+      "risk": 0.28092341700708623,
+      "energy": 0.2486809816505227,
+      "start_action": 1.0,
+      "action_min": 1.0,
+      "action_max": 1.0,
+      "howard_iterations": 0,
+      "maximum_hjb_residual": 0.0,
+      "maximum_value_decomposition_error": 6.217248937900877e-15,
+      "grid": {
+        "extent": 9,
+        "space_steps": 300,
+        "time_steps": 300
+      },
+      "problem": {
+        "beta": 0.2,
+        "diffusion": 0.5,
+        "horizon": 0.75,
+        "refractory": 1,
+        "start": 0.6,
+        "temperature": 0.8,
+        "hit_cost": 0.1,
+        "bound": 1
+      },
+      "traces": [
+        {
+          "step": 1,
+          "remaining": 0.0025,
+          "value": 0.0010000662505037347,
+          "risk": 5.1001157609697493e-08,
+          "energy": 0.000999999948998842
+        },
+        {
+          "step": 75,
+          "remaining": 0.1875,
+          "value": 0.2053946929075179,
+          "risk": 0.102582757825175,
+          "energy": 0.07203710773479054
+        },
+        {
+          "step": 150,
+          "remaining": 0.375,
+          "value": 0.3897944468871787,
+          "risk": 0.19565509789855653,
+          "energy": 0.1354428196190551
+        },
+        {
+          "step": 300,
+          "remaining": 0.75,
+          "value": 0.6138814237597342,
+          "risk": 0.28092341700708623,
+          "energy": 0.2486809816505227
+        }
+      ]
+    },
+    "forward": {
+      "hit": 0.28092341700708595,
+      "upper_boundary_mass": 1.1945589740730018e-17,
+      "surviving_mass": 0.7190765829928446,
+      "energy": 0.24868098165052238,
+      "original_value": 0.27677332335123095,
+      "penalized_value": 0.6138814237597341,
+      "maximum_mass_error": 6.94999613415348e-14,
+      "risk_difference": -2.7755575615628914e-16,
+      "energy_difference": -3.0531133177191805e-16,
+      "objective_difference": -3.3306690738754696e-16
+    }
+  },
+  {
+    "label": "main_300_clipped_free",
+    "result": {
+      "policy_kind": "clipped_free",
+      "dual": 1.2,
+      "penalized_value": 0.5094031851749908,
+      "original_value": 0.1342700520186363,
+      "risk": 0.3126109442969623,
+      "energy": 0.10300895758894005,
+      "start_action": 1.0,
+      "action_min": -0.0,
+      "action_max": 1.0,
+      "howard_iterations": 0,
+      "maximum_hjb_residual": 0.0,
+      "maximum_value_decomposition_error": 1.1102230246251565e-15,
+      "grid": {
+        "extent": 9,
+        "space_steps": 300,
+        "time_steps": 300
+      },
+      "problem": {
+        "beta": 0.2,
+        "diffusion": 0.5,
+        "horizon": 0.75,
+        "refractory": 1,
+        "start": 0.6,
+        "temperature": 0.8,
+        "hit_cost": 0.1,
+        "bound": 1
+      },
+      "traces": [
+        {
+          "step": 1,
+          "remaining": 0.0025,
+          "value": 9.700967465500481e-08,
+          "risk": 7.38171345576097e-08,
+          "energy": 1.047399730112216e-09
+        },
+        {
+          "step": 75,
+          "remaining": 0.1875,
+          "value": 0.17052231370006699,
+          "risk": 0.11428673924678134,
+          "energy": 0.021949552679251264
+        },
+        {
+          "step": 150,
+          "remaining": 0.375,
+          "value": 0.33313436352250925,
+          "risk": 0.21439123764292806,
+          "energy": 0.0544257545867027
+        },
+        {
+          "step": 300,
+          "remaining": 0.75,
+          "value": 0.5094031851749908,
+          "risk": 0.3126109442969623,
+          "energy": 0.10300895758894005
+        }
+      ]
+    },
+    "forward": {
+      "hit": 0.3126109442969622,
+      "upper_boundary_mass": 3.578518273182666e-21,
+      "surviving_mass": 0.6873890557030102,
+      "energy": 0.10300895758893995,
+      "original_value": 0.13427005201863618,
+      "penalized_value": 0.5094031851749907,
+      "maximum_mass_error": 2.7533531010703882e-14,
+      "risk_difference": -1.1102230246251565e-16,
+      "energy_difference": -9.71445146547012e-17,
+      "objective_difference": -1.1102230246251565e-16
+    }
+  },
+  {
+    "label": "main_300_optimal",
+    "result": {
+      "policy_kind": "optimal",
+      "dual": 1.2,
+      "penalized_value": 0.5088524147466885,
+      "original_value": 0.1407181784184476,
+      "risk": 0.3067785302735342,
+      "energy": 0.1100403253910942,
+      "start_action": 1.0,
+      "action_min": 6.0593523540826866e-105,
+      "action_max": 1.0,
+      "howard_iterations": 605,
+      "maximum_hjb_residual": 5.4907717483843044e-08,
+      "maximum_value_decomposition_error": 1.3322676295501878e-15,
+      "grid": {
+        "extent": 9,
+        "space_steps": 300,
+        "time_steps": 300
+      },
+      "problem": {
+        "beta": 0.2,
+        "diffusion": 0.5,
+        "horizon": 0.75,
+        "refractory": 1,
+        "start": 0.6,
+        "temperature": 0.8,
+        "hit_cost": 0.1,
+        "bound": 1
+      },
+      "traces": [
+        {
+          "step": 1,
+          "remaining": 0.0025,
+          "value": 9.533640032306917e-08,
+          "risk": 7.132725057841105e-08,
+          "energy": 2.610974571134851e-09
+        },
+        {
+          "step": 75,
+          "remaining": 0.1875,
+          "value": 0.16995093339612716,
+          "risk": 0.11075554580339714,
+          "energy": 0.025968723851710823
+        },
+        {
+          "step": 150,
+          "remaining": 0.375,
+          "value": 0.3324781815452292,
+          "risk": 0.20931668210635848,
+          "energy": 0.0603664948069631
+        },
+        {
+          "step": 300,
+          "remaining": 0.75,
+          "value": 0.5088524147466885,
+          "risk": 0.3067785302735342,
+          "energy": 0.1100403253910942
+        }
+      ]
+    },
+    "forward": {
+      "hit": 0.306778530273534,
+      "upper_boundary_mass": 3.746127192115623e-21,
+      "surviving_mass": 0.6932214697264386,
+      "energy": 0.11004032539109425,
+      "original_value": 0.14071817841844764,
+      "penalized_value": 0.5088524147466884,
+      "maximum_mass_error": 2.731148640577885e-14,
+      "risk_difference": -1.6653345369377348e-16,
+      "energy_difference": 5.551115123125783e-17,
+      "objective_difference": 2.7755575615628914e-17
+    }
+  },
+  {
+    "label": "main_300_clipped_limit",
+    "result": {
+      "policy_kind": "clipped_limit",
+      "dual": 1.2,
+      "penalized_value": 0.510110931652183,
+      "original_value": 0.1513979607461291,
+      "risk": 0.2989274757550454,
+      "energy": 0.12150521317062457,
+      "start_action": 1.0,
+      "action_min": -0.0,
+      "action_max": 1.0,
+      "howard_iterations": 0,
+      "maximum_hjb_residual": 0.0,
+      "maximum_value_decomposition_error": 1.7763568394002505e-15,
+      "grid": {
+        "extent": 9,
+        "space_steps": 300,
+        "time_steps": 300
+      },
+      "problem": {
+        "beta": 0.2,
+        "diffusion": 0.5,
+        "horizon": 0.75,
+        "refractory": 1,
+        "start": 0.6,
+        "temperature": 0.8,
+        "hit_cost": 0.1,
+        "bound": 1
+      },
+      "traces": [
+        {
+          "step": 1,
+          "remaining": 0.0025,
+          "value": 9.679246156084928e-08,
+          "risk": 7.344131237557971e-08,
+          "energy": 1.3187554725956117e-09
+        },
+        {
+          "step": 75,
+          "remaining": 0.1875,
+          "value": 0.17001119603013587,
+          "risk": 0.11041245042710351,
+          "energy": 0.026475010474901393
+        },
+        {
+          "step": 150,
+          "remaining": 0.375,
+          "value": 0.3327152867300919,
+          "risk": 0.2071602562949045,
+          "energy": 0.06340695354671598
+        },
+        {
+          "step": 300,
+          "remaining": 0.75,
+          "value": 0.510110931652183,
+          "risk": 0.2989274757550454,
+          "energy": 0.12150521317062457
+        }
+      ]
+    },
+    "forward": {
+      "hit": 0.2989274757550451,
+      "upper_boundary_mass": 4.151720191683673e-21,
+      "surviving_mass": 0.7010725242449208,
+      "energy": 0.1215052131706244,
+      "original_value": 0.1513979607461289,
+      "penalized_value": 0.510110931652183,
+      "maximum_mass_error": 3.4083846855992306e-14,
+      "risk_difference": -3.3306690738754696e-16,
+      "energy_difference": -1.6653345369377348e-16,
+      "objective_difference": -1.942890293094024e-16
+    }
+  },
+  {
+    "label": "main_600_passive",
+    "result": {
+      "policy_kind": "passive",
+      "dual": 1.2,
+      "penalized_value": 0.7118876625958128,
+      "original_value": 0.054760589430447204,
+      "risk": 0.547605894304472,
+      "energy": 0.0,
+      "start_action": 0.0,
+      "action_min": 0.0,
+      "action_max": 0.0,
+      "howard_iterations": 0,
+      "maximum_hjb_residual": 0.0,
+      "maximum_value_decomposition_error": 1.3322676295501878e-15,
+      "grid": {
+        "extent": 9,
+        "space_steps": 600,
+        "time_steps": 600
+      },
+      "problem": {
+        "beta": 0.2,
+        "diffusion": 0.5,
+        "horizon": 0.75,
+        "refractory": 1,
+        "start": 0.6,
+        "temperature": 0.8,
+        "hit_cost": 0.1,
+        "bound": 1
+      },
+      "traces": [
+        {
+          "step": 1,
+          "remaining": 0.00125,
+          "value": 8.090309269907046e-11,
+          "risk": 6.223314823005418e-11,
+          "energy": 0.0
+        },
+        {
+          "step": 150,
+          "remaining": 0.1875,
+          "value": 0.2428396793111568,
+          "risk": 0.18679975331627444,
+          "energy": 0.0
+        },
+        {
+          "step": 300,
+          "remaining": 0.375,
+          "value": 0.47800135923318965,
+          "risk": 0.36769335325629976,
+          "energy": 0.0
+        },
+        {
+          "step": 600,
+          "remaining": 0.75,
+          "value": 0.7118876625958128,
+          "risk": 0.547605894304472,
+          "energy": 0.0
+        }
+      ]
+    },
+    "forward": {
+      "hit": 0.5476058943044804,
+      "upper_boundary_mass": 3.5990145630375313e-22,
+      "surviving_mass": 0.45239410569567584,
+      "energy": 0.0,
+      "original_value": 0.05476058943044804,
+      "penalized_value": 0.7118876625958245,
+      "maximum_mass_error": 1.5631940186722204e-13,
+      "risk_difference": 8.326672684688674e-15,
+      "energy_difference": 0.0,
+      "objective_difference": 8.326672684688674e-16
+    }
+  },
+  {
+    "label": "main_600_maximum",
+    "result": {
+      "policy_kind": "maximum",
+      "dual": 1.2,
+      "penalized_value": 0.6104463721242454,
+      "original_value": 0.2772266321378089,
+      "risk": 0.27768311665536904,
+      "energy": 0.249458320472272,
+      "start_action": 1.0,
+      "action_min": 1.0,
+      "action_max": 1.0,
+      "howard_iterations": 0,
+      "maximum_hjb_residual": 0.0,
+      "maximum_value_decomposition_error": 1.8318679906315083e-14,
+      "grid": {
+        "extent": 9,
+        "space_steps": 600,
+        "time_steps": 600
+      },
+      "problem": {
+        "beta": 0.2,
+        "diffusion": 0.5,
+        "horizon": 0.75,
+        "refractory": 1,
+        "start": 0.6,
+        "temperature": 0.8,
+        "hit_cost": 0.1,
+        "bound": 1
+      },
+      "traces": [
+        {
+          "step": 1,
+          "remaining": 0.00125,
+          "value": 0.0005000000492168485,
+          "risk": 3.787368090965236e-11,
+          "energy": 0.0004999999999810634
+        },
+        {
+          "step": 150,
+          "remaining": 0.1875,
+          "value": 0.20306336638874317,
+          "risk": 0.10070430423578339,
+          "energy": 0.07214777088222502
+        },
+        {
+          "step": 300,
+          "remaining": 0.375,
+          "value": 0.3866700039241761,
+          "risk": 0.19301549706215743,
+          "energy": 0.13574985774337278
+        },
+        {
+          "step": 600,
+          "remaining": 0.75,
+          "value": 0.6104463721242454,
+          "risk": 0.27768311665536904,
+          "energy": 0.249458320472272
+        }
+      ]
+    },
+    "forward": {
+      "hit": 0.27768311665537715,
+      "upper_boundary_mass": 1.7182606380404176e-18,
+      "surviving_mass": 0.7223168833449037,
+      "energy": 0.24945832047228714,
+      "original_value": 0.27722663213782484,
+      "penalized_value": 0.6104463721242774,
+      "maximum_mass_error": 2.808864252301646e-13,
+      "risk_difference": 8.104628079763643e-15,
+      "energy_difference": 1.5126788710517758e-14,
+      "objective_difference": 1.5931700403370996e-14
+    }
+  },
+  {
+    "label": "main_600_clipped_free",
+    "result": {
+      "policy_kind": "clipped_free",
+      "dual": 1.2,
+      "penalized_value": 0.5062623069889278,
+      "original_value": 0.13454342792513507,
+      "risk": 0.30976573255316453,
+      "energy": 0.10356685466981862,
+      "start_action": 1.0,
+      "action_min": -0.0,
+      "action_max": 1.0,
+      "howard_iterations": 0,
+      "maximum_hjb_residual": 0.0,
+      "maximum_value_decomposition_error": 6.439293542825908e-15,
+      "grid": {
+        "extent": 9,
+        "space_steps": 600,
+        "time_steps": 600
+      },
+      "problem": {
+        "beta": 0.2,
+        "diffusion": 0.5,
+        "horizon": 0.75,
+        "refractory": 1,
+        "start": 0.6,
+        "temperature": 0.8,
+        "hit_cost": 0.1,
+        "bound": 1
+      },
+      "traces": [
+        {
+          "step": 1,
+          "remaining": 0.00125,
+          "value": 7.584787430877456e-11,
+          "risk": 5.7935676809474315e-11,
+          "energy": 5.31494456457961e-13
+        },
+        {
+          "step": 150,
+          "remaining": 0.1875,
+          "value": 0.16841374955988755,
+          "risk": 0.11267166120647824,
+          "energy": 0.02194058999146599
+        },
+        {
+          "step": 300,
+          "remaining": 0.375,
+          "value": 0.3303215268628728,
+          "risk": 0.21208820918867938,
+          "energy": 0.05460685491759104
+        },
+        {
+          "step": 600,
+          "remaining": 0.75,
+          "value": 0.5062623069889278,
+          "risk": 0.30976573255316453,
+          "energy": 0.10356685466981862
+        }
+      ]
+    },
+    "forward": {
+      "hit": 0.3097657325531673,
+      "upper_boundary_mass": 6.43627649633481e-22,
+      "surviving_mass": 0.6902342674468595,
+      "energy": 0.10356685466981952,
+      "original_value": 0.13454342792513624,
+      "penalized_value": 0.5062623069889369,
+      "maximum_mass_error": 2.886579864025407e-14,
+      "risk_difference": 2.7755575615628914e-15,
+      "energy_difference": 9.020562075079397e-16,
+      "objective_difference": 1.1657341758564144e-15
+    }
+  },
+  {
+    "label": "main_600_optimal",
+    "result": {
+      "policy_kind": "optimal",
+      "dual": 1.2,
+      "penalized_value": 0.5056054509108313,
+      "original_value": 0.14168878214665565,
+      "risk": 0.30326389063681736,
+      "energy": 0.11136239308297391,
+      "start_action": 1.0,
+      "action_min": 1.3745923962816695e-151,
+      "action_max": 1.0,
+      "howard_iterations": 1205,
+      "maximum_hjb_residual": 3.445113438971248e-08,
+      "maximum_value_decomposition_error": 7.105427357601002e-15,
+      "grid": {
+        "extent": 9,
+        "space_steps": 600,
+        "time_steps": 600
+      },
+      "problem": {
+        "beta": 0.2,
+        "diffusion": 0.5,
+        "horizon": 0.75,
+        "refractory": 1,
+        "start": 0.6,
+        "temperature": 0.8,
+        "hit_cost": 0.1,
+        "bound": 1
+      },
+      "traces": [
+        {
+          "step": 1,
+          "remaining": 0.00125,
+          "value": 7.484983047030978e-11,
+          "risk": 5.642144723779911e-11,
+          "energy": 1.5019490611708665e-12
+        },
+        {
+          "step": 150,
+          "remaining": 0.1875,
+          "value": 0.16770592775157736,
+          "risk": 0.10864551728634711,
+          "energy": 0.026466755279326338
+        },
+        {
+          "step": 300,
+          "remaining": 0.375,
+          "value": 0.329528105476577,
+          "risk": 0.20642465628625717,
+          "energy": 0.06117605230444424
+        },
+        {
+          "step": 600,
+          "remaining": 0.75,
+          "value": 0.5056054509108313,
+          "risk": 0.30326389063681736,
+          "energy": 0.11136239308297391
+        }
+      ]
+    },
+    "forward": {
+      "hit": 0.3032638906368211,
+      "upper_boundary_mass": 6.739460501978569e-22,
+      "surviving_mass": 0.6967361093632148,
+      "energy": 0.11136239308297528,
+      "original_value": 0.1416887821466574,
+      "penalized_value": 0.5056054509108426,
+      "maximum_mass_error": 3.885780586188048e-14,
+      "risk_difference": 3.7192471324942744e-15,
+      "energy_difference": 1.3739009929736312e-15,
+      "objective_difference": 1.7486012637846216e-15
+    }
+  },
+  {
+    "label": "main_600_clipped_limit",
+    "result": {
+      "policy_kind": "clipped_limit",
+      "dual": 1.2,
+      "penalized_value": 0.5067576150438953,
+      "original_value": 0.15172239833120404,
+      "risk": 0.2958626805939131,
+      "energy": 0.12213613027181272,
+      "start_action": 1.0,
+      "action_min": -0.0,
+      "action_max": 1.0,
+      "howard_iterations": 0,
+      "maximum_hjb_residual": 0.0,
+      "maximum_value_decomposition_error": 6.106226635438361e-15,
+      "grid": {
+        "extent": 9,
+        "space_steps": 600,
+        "time_steps": 600
+      },
+      "problem": {
+        "beta": 0.2,
+        "diffusion": 0.5,
+        "horizon": 0.75,
+        "refractory": 1,
+        "start": 0.6,
+        "temperature": 0.8,
+        "hit_cost": 0.1,
+        "bound": 1
+      },
+      "traces": [
+        {
+          "step": 1,
+          "remaining": 0.00125,
+          "value": 7.573718162621862e-11,
+          "risk": 5.7769832147351406e-11,
+          "energy": 6.36399834661794e-13
+        },
+        {
+          "step": 150,
+          "remaining": 0.1875,
+          "value": 0.16774593741605656,
+          "risk": 0.10868370035078061,
+          "energy": 0.026457126960042092
+        },
+        {
+          "step": 300,
+          "remaining": 0.375,
+          "value": 0.3297128557167374,
+          "risk": 0.20469351790536047,
+          "energy": 0.06361128243977014
+        },
+        {
+          "step": 600,
+          "remaining": 0.75,
+          "value": 0.5067576150438953,
+          "risk": 0.2958626805939131,
+          "energy": 0.12213613027181272
+        }
+      ]
+    },
+    "forward": {
+      "hit": 0.2958626805939198,
+      "upper_boundary_mass": 7.428492614700903e-22,
+      "surviving_mass": 0.70413731940615,
+      "energy": 0.12213613027181536,
+      "original_value": 0.15172239833120735,
+      "penalized_value": 0.506757615043911,
+      "maximum_mass_error": 6.972200594645983e-14,
+      "risk_difference": 6.716849298982197e-15,
+      "energy_difference": 2.6367796834847468e-15,
+      "objective_difference": 3.3029134982598407e-15
+    }
+  },
+  {
+    "label": "main_1200_passive",
+    "result": {
+      "policy_kind": "passive",
+      "dual": 1.2,
+      "penalized_value": 0.7117031782547167,
+      "original_value": 0.05474639832728593,
+      "risk": 0.5474639832728593,
+      "energy": 0.0,
+      "start_action": 0.0,
+      "action_min": 0.0,
+      "action_max": 0.0,
+      "howard_iterations": 0,
+      "maximum_hjb_residual": 0.0,
+      "maximum_value_decomposition_error": 1.7763568394002505e-15,
+      "grid": {
+        "extent": 9,
+        "space_steps": 1200,
+        "time_steps": 1200
+      },
+      "problem": {
+        "beta": 0.2,
+        "diffusion": 0.5,
+        "horizon": 0.75,
+        "refractory": 1,
+        "start": 0.6,
+        "temperature": 0.8,
+        "hit_cost": 0.1,
+        "bound": 1
+      },
+      "traces": [
+        {
+          "step": 1,
+          "remaining": 0.000625,
+          "value": 3.504408044132066e-15,
+          "risk": 2.695698495486204e-15,
+          "energy": 0.0
+        },
+        {
+          "step": 300,
+          "remaining": 0.1875,
+          "value": 0.2426766897277776,
+          "risk": 0.186674376713675,
+          "energy": 0.0
+        },
+        {
+          "step": 600,
+          "remaining": 0.375,
+          "value": 0.4778576222743759,
+          "risk": 0.36758278636490427,
+          "energy": 0.0
+        },
+        {
+          "step": 1200,
+          "remaining": 0.75,
+          "value": 0.7117031782547167,
+          "risk": 0.5474639832728593,
+          "energy": 0.0
+        }
+      ]
+    },
+    "forward": {
+      "hit": 0.547463983272888,
+      "upper_boundary_mass": 1.444688151769347e-22,
+      "surviving_mass": 0.4525360167257687,
+      "energy": 0.0,
+      "original_value": 0.05474639832728881,
+      "penalized_value": 0.7117031782547544,
+      "maximum_mass_error": 1.3432588374939769e-12,
+      "risk_difference": 2.8754776337791554e-14,
+      "energy_difference": 0.0,
+      "objective_difference": 2.8796409701214998e-15
+    }
+  },
+  {
+    "label": "main_1200_maximum",
+    "result": {
+      "policy_kind": "maximum",
+      "dual": 1.2,
+      "penalized_value": 0.6086986000511673,
+      "original_value": 0.2774534879283742,
+      "risk": 0.27603759343566986,
+      "energy": 0.2498497285848072,
+      "start_action": 1.0,
+      "action_min": 1.0,
+      "action_max": 1.0,
+      "howard_iterations": 0,
+      "maximum_hjb_residual": 0.0,
+      "maximum_value_decomposition_error": 5.967448757360216e-14,
+      "grid": {
+        "extent": 9,
+        "space_steps": 1200,
+        "time_steps": 1200
+      },
+      "problem": {
+        "beta": 0.2,
+        "diffusion": 0.5,
+        "horizon": 0.75,
+        "refractory": 1,
+        "start": 0.6,
+        "temperature": 0.8,
+        "hit_cost": 0.1,
+        "bound": 1
+      },
+      "traces": [
+        {
+          "step": 1,
+          "remaining": 0.000625,
+          "value": 0.00025000000000207007,
+          "risk": 1.5930136853753863e-15,
+          "energy": 0.0002499999999999992
+        },
+        {
+          "step": 300,
+          "remaining": 0.1875,
+          "value": 0.20189187971726294,
+          "risk": 0.0997617470681055,
+          "energy": 0.07220160852872676
+        },
+        {
+          "step": 600,
+          "remaining": 0.375,
+          "value": 0.38508217559483165,
+          "risk": 0.1916764715897321,
+          "energy": 0.13590276252818456
+        },
+        {
+          "step": 1200,
+          "remaining": 0.75,
+          "value": 0.6086986000511673,
+          "risk": 0.27603759343566986,
+          "energy": 0.2498497285848072
+        }
+      ]
+    },
+    "forward": {
+      "hit": 0.27603759343555484,
+      "upper_boundary_mass": 6.014431753534117e-19,
+      "surviving_mass": 0.7239624065615481,
+      "energy": 0.24984972858465496,
+      "original_value": 0.27745348792821045,
+      "penalized_value": 0.6086986000508763,
+      "maximum_mass_error": 2.8970159604568835e-12,
+      "risk_difference": -1.1501910535116622e-13,
+      "energy_difference": -1.522393322517246e-13,
+      "objective_difference": -1.637578961322106e-13
+    }
+  },
+  {
+    "label": "main_1200_clipped_free",
+    "result": {
+      "policy_kind": "clipped_free",
+      "dual": 1.2,
+      "penalized_value": 0.5046739134748132,
+      "original_value": 0.13468880703171823,
+      "risk": 0.3083209220359171,
+      "energy": 0.10385671482812653,
+      "start_action": 1.0,
+      "action_min": -0.0,
+      "action_max": 1.0,
+      "howard_iterations": 0,
+      "maximum_hjb_residual": 0.0,
+      "maximum_value_decomposition_error": 6.994405055138486e-15,
+      "grid": {
+        "extent": 9,
+        "space_steps": 1200,
+        "time_steps": 1200
+      },
+      "problem": {
+        "beta": 0.2,
+        "diffusion": 0.5,
+        "horizon": 0.75,
+        "refractory": 1,
+        "start": 0.6,
+        "temperature": 0.8,
+        "hit_cost": 0.1,
+        "bound": 1
+      },
+      "traces": [
+        {
+          "step": 1,
+          "remaining": 0.000625,
+          "value": 3.3277273634071753e-15,
+          "risk": 2.5485074054414613e-15,
+          "energy": 1.466773633327721e-17
+        },
+        {
+          "step": 300,
+          "remaining": 0.1875,
+          "value": 0.1673736436711748,
+          "risk": 0.11187772069308491,
+          "energy": 0.02193260677016516
+        },
+        {
+          "step": 600,
+          "remaining": 0.375,
+          "value": 0.32890604328381223,
+          "risk": 0.21092660804560273,
+          "energy": 0.0547014528245317
+        },
+        {
+          "step": 1200,
+          "remaining": 0.75,
+          "value": 0.5046739134748132,
+          "risk": 0.3083209220359171,
+          "energy": 0.10385671482812653
+        }
+      ]
+    },
+    "forward": {
+      "hit": 0.30832092203584416,
+      "upper_boundary_mass": 2.5762346284388458e-22,
+      "surviving_mass": 0.6916790779633755,
+      "energy": 0.10385671482811029,
+      "original_value": 0.13468880703169472,
+      "penalized_value": 0.5046739134747077,
+      "maximum_mass_error": 7.803757640090225e-13,
+      "risk_difference": -7.294165271787278e-14,
+      "energy_difference": -1.6237011735142914e-14,
+      "objective_difference": -2.350897254643769e-14
+    }
+  },
+  {
+    "label": "main_1200_optimal",
+    "result": {
+      "policy_kind": "optimal",
+      "dual": 1.2,
+      "penalized_value": 0.5039550138849256,
+      "original_value": 0.14217300871268593,
+      "risk": 0.30148500431020453,
+      "energy": 0.11202450828166546,
+      "start_action": 1.0,
+      "action_min": 5.9758894435228805e-217,
+      "action_max": 1.0,
+      "howard_iterations": 1968,
+      "maximum_hjb_residual": 6.19999733775245e-08,
+      "maximum_value_decomposition_error": 7.105427357601002e-15,
+      "grid": {
+        "extent": 9,
+        "space_steps": 1200,
+        "time_steps": 1200
+      },
+      "problem": {
+        "beta": 0.2,
+        "diffusion": 0.5,
+        "horizon": 0.75,
+        "refractory": 1,
+        "start": 0.6,
+        "temperature": 0.8,
+        "hit_cost": 0.1,
+        "bound": 1
+      },
+      "traces": [
+        {
+          "step": 1,
+          "remaining": 0.000625,
+          "value": 3.2909943374388383e-15,
+          "risk": 2.4927612588234334e-15,
+          "energy": 5.040470096837154e-17
+        },
+        {
+          "step": 300,
+          "remaining": 0.1875,
+          "value": 0.16658107729592259,
+          "risk": 0.10758795547665083,
+          "energy": 0.026716735176277373
+        },
+        {
+          "step": 600,
+          "remaining": 0.375,
+          "value": 0.3280315555037863,
+          "risk": 0.20496219544266528,
+          "energy": 0.061580701428324836
+        },
+        {
+          "step": 1200,
+          "remaining": 0.75,
+          "value": 0.5039550138849256,
+          "risk": 0.30148500431020453,
+          "energy": 0.11202450828166546
+        }
+      ]
+    },
+    "forward": {
+      "hit": 0.30148500431012426,
+      "upper_boundary_mass": 2.6963204227396183e-22,
+      "surviving_mass": 0.6985149956890019,
+      "energy": 0.11202450828164442,
+      "original_value": 0.14217300871265687,
+      "penalized_value": 0.5039550138848059,
+      "maximum_mass_error": 8.738565426824607e-13,
+      "risk_difference": -8.026912468039882e-14,
+      "energy_difference": -2.1038726316646716e-14,
+      "objective_difference": -2.906008766956347e-14
+    }
+  },
+  {
+    "label": "main_1200_clipped_limit",
+    "result": {
+      "policy_kind": "clipped_limit",
+      "dual": 1.2,
+      "penalized_value": 0.5050601959561009,
+      "original_value": 0.15188757423753155,
+      "risk": 0.2943105180988147,
+      "energy": 0.12245652242765007,
+      "start_action": 1.0,
+      "action_min": -0.0,
+      "action_max": 1.0,
+      "howard_iterations": 0,
+      "maximum_hjb_residual": 0.0,
+      "maximum_value_decomposition_error": 9.103828801926284e-15,
+      "grid": {
+        "extent": 9,
+        "space_steps": 1200,
+        "time_steps": 1200
+      },
+      "problem": {
+        "beta": 0.2,
+        "diffusion": 0.5,
+        "horizon": 0.75,
+        "refractory": 1,
+        "start": 0.6,
+        "temperature": 0.8,
+        "hit_cost": 0.1,
+        "bound": 1
+      },
+      "traces": [
+        {
+          "step": 1,
+          "remaining": 0.000625,
+          "value": 3.3238470745661327e-15,
+          "risk": 2.543914244062794e-15,
+          "energy": 1.6758557284500547e-17
+        },
+        {
+          "step": 300,
+          "remaining": 0.1875,
+          "value": 0.16662235994574157,
+          "risk": 0.10782591043584044,
+          "energy": 0.02644867637914975
+        },
+        {
+          "step": 600,
+          "remaining": 0.375,
+          "value": 0.3281989641006754,
+          "risk": 0.20344839522820646,
+          "energy": 0.06371605030401047
+        },
+        {
+          "step": 1200,
+          "remaining": 0.75,
+          "value": 0.5050601959561009,
+          "risk": 0.2943105180988147,
+          "energy": 0.12245652242765007
+        }
+      ]
+    },
+    "forward": {
+      "hit": 0.29431051809871506,
+      "upper_boundary_mass": 2.9640295425447375e-22,
+      "surviving_mass": 0.7056894819001458,
+      "energy": 0.12245652242761841,
+      "original_value": 0.15188757423748991,
+      "penalized_value": 0.505060195955948,
+      "maximum_mass_error": 1.1390888232654106e-12,
+      "risk_difference": -9.96425164601078e-14,
+      "energy_difference": -3.1655233989624776e-14,
+      "objective_difference": -4.163336342344337e-14
+    }
+  },
+  {
+    "label": "outward_clipped_free",
+    "result": {
+      "policy_kind": "clipped_free",
+      "dual": 0.9,
+      "penalized_value": 0.2570278435555045,
+      "original_value": 0.08488319236637434,
+      "risk": 0.1912718346545881,
+      "energy": 0.03706523370272731,
+      "start_action": 0.6960151558689234,
+      "action_min": 0.0,
+      "action_max": 0.7,
+      "howard_iterations": 0,
+      "maximum_hjb_residual": 0.0,
+      "maximum_value_decomposition_error": 1.5543122344752192e-15,
+      "grid": {
+        "extent": 9,
+        "space_steps": 300,
+        "time_steps": 300
+      },
+      "problem": {
+        "beta": -0.3,
+        "diffusion": 0.3,
+        "horizon": 0.5,
+        "refractory": 0.5,
+        "start": 0.45,
+        "temperature": 0.6,
+        "hit_cost": 0.25,
+        "bound": 0.7
+      },
+      "traces": [
+        {
+          "step": 1,
+          "remaining": 0.0016666666666666668,
+          "value": 6.521862654586098e-09,
+          "risk": 5.648573542059583e-09,
+          "energy": 2.6003081217577635e-11
+        },
+        {
+          "step": 75,
+          "remaining": 0.125,
+          "value": 0.07002739124155391,
+          "risk": 0.05582585747751519,
+          "energy": 0.00582765514241139
+        },
+        {
+          "step": 150,
+          "remaining": 0.25,
+          "value": 0.15922493266498655,
+          "risk": 0.1229263662707865,
+          "energy": 0.01785961145358175
+        },
+        {
+          "step": 300,
+          "remaining": 0.5,
+          "value": 0.2570278435555045,
+          "risk": 0.1912718346545881,
+          "energy": 0.03706523370272731
+        }
+      ]
+    },
+    "forward": {
+      "hit": 0.19127183465458822,
+      "upper_boundary_mass": 8.354389914806934e-44,
+      "surviving_mass": 0.808728165345395,
+      "energy": 0.0370652337027274,
+      "original_value": 0.08488319236637445,
+      "penalized_value": 0.25702784355550384,
+      "maximum_mass_error": 1.6764367671839864e-14,
+      "risk_difference": 1.1102230246251565e-16,
+      "energy_difference": 9.020562075079397e-17,
+      "objective_difference": 1.1102230246251565e-16
+    }
+  },
+  {
+    "label": "outward_optimal",
+    "result": {
+      "policy_kind": "optimal",
+      "dual": 0.9,
+      "penalized_value": 0.2559464941387912,
+      "original_value": 0.08964772599553264,
+      "risk": 0.18477640904806408,
+      "energy": 0.04345362373351661,
+      "start_action": 0.7,
+      "action_min": 2.6139885984312066e-163,
+      "action_max": 0.7,
+      "howard_iterations": 604,
+      "maximum_hjb_residual": 3.9484707947679e-08,
+      "maximum_value_decomposition_error": 1.2212453270876722e-15,
+      "grid": {
+        "extent": 9,
+        "space_steps": 300,
+        "time_steps": 300
+      },
+      "problem": {
+        "beta": -0.3,
+        "diffusion": 0.3,
+        "horizon": 0.5,
+        "refractory": 0.5,
+        "start": 0.45,
+        "temperature": 0.6,
+        "hit_cost": 0.25,
+        "bound": 0.7
+      },
+      "traces": [
+        {
+          "step": 1,
+          "remaining": 0.0016666666666666668,
+          "value": 6.4886031189349015e-09,
+          "risk": 5.573091100608993e-09,
+          "energy": 7.954835323455889e-11
+        },
+        {
+          "step": 75,
+          "remaining": 0.125,
+          "value": 0.06955016415690815,
+          "risk": 0.05354475251658861,
+          "energy": 0.007973698762831148
+        },
+        {
+          "step": 150,
+          "remaining": 0.25,
+          "value": 0.15835077501937475,
+          "risk": 0.11842289003585446,
+          "energy": 0.02216445147814183
+        },
+        {
+          "step": 300,
+          "remaining": 0.5,
+          "value": 0.2559464941387912,
+          "risk": 0.18477640904806408,
+          "energy": 0.04345362373351661
+        }
+      ]
+    },
+    "forward": {
+      "hit": 0.18477640904806397,
+      "upper_boundary_mass": 9.111437196301148e-44,
+      "surviving_mass": 0.8152235909519134,
+      "energy": 0.04345362373351678,
+      "original_value": 0.08964772599553278,
+      "penalized_value": 0.25594649413879034,
+      "maximum_mass_error": 2.2648549702353193e-14,
+      "risk_difference": -1.1102230246251565e-16,
+      "energy_difference": 1.6653345369377348e-16,
+      "objective_difference": 1.3877787807814457e-16
+    }
+  },
+  {
+    "label": "beta_above_action_box_clipped_free",
+    "result": {
+      "policy_kind": "clipped_free",
+      "dual": 0.8,
+      "penalized_value": 0.45209833228811575,
+      "original_value": 0.019231308023052708,
+      "risk": 0.5410837803313288,
+      "energy": 0.019231308023052708,
+      "start_action": 0.4,
+      "action_min": -0.0,
+      "action_max": 0.4,
+      "howard_iterations": 0,
+      "maximum_hjb_residual": 0.0,
+      "maximum_value_decomposition_error": 1.9984014443252818e-15,
+      "grid": {
+        "extent": 9,
+        "space_steps": 300,
+        "time_steps": 300
+      },
+      "problem": {
+        "beta": 1.4,
+        "diffusion": 0.4,
+        "horizon": 0.4,
+        "refractory": 0.5,
+        "start": 0.6,
+        "temperature": 0.8,
+        "hit_cost": 0,
+        "bound": 0.4
+      },
+      "traces": [
+        {
+          "step": 1,
+          "remaining": 0.0013333333333333335,
+          "value": 8.490926087470371e-11,
+          "risk": 1.0587627112410697e-10,
+          "energy": 2.08243975418133e-13
+        },
+        {
+          "step": 75,
+          "remaining": 0.10000000000000002,
+          "value": 0.06460406644022465,
+          "risk": 0.07723009275943117,
+          "energy": 0.0028199922326796953
+        },
+        {
+          "step": 150,
+          "remaining": 0.20000000000000004,
+          "value": 0.2257736314700253,
+          "risk": 0.2703131250285298,
+          "energy": 0.00952313144720157
+        },
+        {
+          "step": 300,
+          "remaining": 0.4000000000000001,
+          "value": 0.45209833228811575,
+          "risk": 0.5410837803313288,
+          "energy": 0.019231308023052708
+        }
+      ]
+    },
+    "forward": {
+      "hit": 0.5410837803313295,
+      "upper_boundary_mass": 3.6354235602369794e-47,
+      "surviving_mass": 0.4589162196687348,
+      "energy": 0.019231308023052597,
+      "original_value": 0.019231308023052597,
+      "penalized_value": 0.45209833228811624,
+      "maximum_mass_error": 6.439293542825908e-14,
+      "risk_difference": 7.771561172376096e-16,
+      "energy_difference": -1.1102230246251565e-16,
+      "objective_difference": -1.1102230246251565e-16
+    }
+  },
+  {
+    "label": "beta_above_action_box_optimal",
+    "result": {
+      "policy_kind": "optimal",
+      "dual": 0.8,
+      "penalized_value": 0.4519403175132467,
+      "original_value": 0.019911330757117606,
+      "risk": 0.5400362334451612,
+      "energy": 0.019911330757117606,
+      "start_action": 0.4,
+      "action_min": 9.480671545729169e-148,
+      "action_max": 0.4,
+      "howard_iterations": 603,
+      "maximum_hjb_residual": 6.491328585767064e-09,
+      "maximum_value_decomposition_error": 2.4424906541753444e-15,
+      "grid": {
+        "extent": 9,
+        "space_steps": 300,
+        "time_steps": 300
+      },
+      "problem": {
+        "beta": 1.4,
+        "diffusion": 0.4,
+        "horizon": 0.4,
+        "refractory": 0.5,
+        "start": 0.6,
+        "temperature": 0.8,
+        "hit_cost": 0,
+        "bound": 0.4
+      },
+      "traces": [
+        {
+          "step": 1,
+          "remaining": 0.0013333333333333335,
+          "value": 8.304895528958909e-11,
+          "risk": 1.0202064260754646e-10,
+          "energy": 1.4324412035519317e-12
+        },
+        {
+          "step": 75,
+          "remaining": 0.10000000000000002,
+          "value": 0.06433610918573394,
+          "risk": 0.07582968987322769,
+          "energy": 0.00367235728715174
+        },
+        {
+          "step": 150,
+          "remaining": 0.20000000000000004,
+          "value": 0.22554799036277406,
+          "risk": 0.26903179585284087,
+          "energy": 0.010322553680501431
+        },
+        {
+          "step": 300,
+          "remaining": 0.4000000000000001,
+          "value": 0.4519403175132467,
+          "risk": 0.5400362334451612,
+          "energy": 0.019911330757117606
+        }
+      ]
+    },
+    "forward": {
+      "hit": 0.5400362334451617,
+      "upper_boundary_mass": 3.734076144672399e-47,
+      "surviving_mass": 0.4599637665549063,
+      "energy": 0.01991133075711749,
+      "original_value": 0.01991133075711749,
+      "penalized_value": 0.45194031751324687,
+      "maximum_mass_error": 6.794564910705958e-14,
+      "risk_difference": 5.551115123125783e-16,
+      "energy_difference": -1.1449174941446927e-16,
+      "objective_difference": -1.1449174941446927e-16
+    }
+  },
+  {
+    "label": "beta_below_action_box_clipped_free",
+    "result": {
+      "policy_kind": "clipped_free",
+      "dual": 0.7,
+      "penalized_value": 0.13721850527622234,
+      "original_value": 0.02378116088987081,
+      "risk": 0.16205334912335903,
+      "energy": 0.007575825977534909,
+      "start_action": 0.3,
+      "action_min": 0.0,
+      "action_max": 0.3,
+      "howard_iterations": 0,
+      "maximum_hjb_residual": 0.0,
+      "maximum_value_decomposition_error": 5.551115123125783e-16,
+      "grid": {
+        "extent": 9,
+        "space_steps": 300,
+        "time_steps": 300
+      },
+      "problem": {
+        "beta": -1.2,
+        "diffusion": 0.5,
+        "horizon": 0.8,
+        "refractory": 1,
+        "start": 0.6,
+        "temperature": 0.8,
+        "hit_cost": 0.1,
+        "bound": 0.3
+      },
+      "traces": [
+        {
+          "step": 1,
+          "remaining": 0.002666666666666667,
+          "value": 5.630248134398933e-08,
+          "risk": 7.019896259083036e-08,
+          "energy": 1.4331127132504332e-10
+        },
+        {
+          "step": 75,
+          "remaining": 0.20000000000000004,
+          "value": 0.05918038742641319,
+          "risk": 0.07127008383076693,
+          "energy": 0.002164320361799651
+        },
+        {
+          "step": 150,
+          "remaining": 0.4000000000000001,
+          "value": 0.10327446582431664,
+          "risk": 0.12330675472447389,
+          "energy": 0.00462906204473744
+        },
+        {
+          "step": 300,
+          "remaining": 0.8000000000000002,
+          "value": 0.13721850527622234,
+          "risk": 0.16205334912335903,
+          "energy": 0.007575825977534909
+        }
+      ]
+    },
+    "forward": {
+      "hit": 0.16205334912335914,
+      "upper_boundary_mass": 4.395138144030288e-15,
+      "surviving_mass": 0.8379466508766276,
+      "energy": 0.007575825977534913,
+      "original_value": 0.023781160889870825,
+      "penalized_value": 0.1372185052762222,
+      "maximum_mass_error": 8.881784197001252e-15,
+      "risk_difference": 1.1102230246251565e-16,
+      "energy_difference": 3.469446951953614e-18,
+      "objective_difference": 1.3877787807814457e-17
+    }
+  },
+  {
+    "label": "beta_below_action_box_optimal",
+    "result": {
+      "policy_kind": "optimal",
+      "dual": 0.7,
+      "penalized_value": 0.13709663773532726,
+      "original_value": 0.02458379740919992,
+      "risk": 0.16073262903732458,
+      "energy": 0.008510534505467461,
+      "start_action": 0.3,
+      "action_min": 4.144399275555086e-106,
+      "action_max": 0.3,
+      "howard_iterations": 504,
+      "maximum_hjb_residual": 5.177672790512844e-08,
+      "maximum_value_decomposition_error": 6.661338147750939e-16,
+      "grid": {
+        "extent": 9,
+        "space_steps": 300,
+        "time_steps": 300
+      },
+      "problem": {
+        "beta": -1.2,
+        "diffusion": 0.5,
+        "horizon": 0.8,
+        "refractory": 1,
+        "start": 0.6,
+        "temperature": 0.8,
+        "hit_cost": 0.1,
+        "bound": 0.3
+      },
+      "traces": [
+        {
+          "step": 1,
+          "remaining": 0.002666666666666667,
+          "value": 5.6144852063044024e-08,
+          "risk": 6.968926809653285e-08,
+          "energy": 3.934375858177565e-10
+        },
+        {
+          "step": 75,
+          "remaining": 0.20000000000000004,
+          "value": 0.05912557704882431,
+          "risk": 0.07075412489673323,
+          "energy": 0.002522277131437756
+        },
+        {
+          "step": 150,
+          "remaining": 0.4000000000000001,
+          "value": 0.1031899043296726,
+          "risk": 0.12246436334749637,
+          "energy": 0.005218413651675419
+        },
+        {
+          "step": 300,
+          "remaining": 0.8000000000000002,
+          "value": 0.13709663773532726,
+          "risk": 0.16073262903732458,
+          "energy": 0.008510534505467461
+        }
+      ]
+    },
+    "forward": {
+      "hit": 0.16073262903732463,
+      "upper_boundary_mass": 4.4821036498405855e-15,
+      "surviving_mass": 0.839267370962665,
+      "energy": 0.008510534505467468,
+      "original_value": 0.024583797409199935,
+      "penalized_value": 0.13709663773532718,
+      "maximum_mass_error": 5.88418203051333e-15,
+      "risk_difference": 5.551115123125783e-17,
+      "energy_difference": 6.938893903907228e-18,
+      "objective_difference": 1.3877787807814457e-17
+    }
+  },
+  {
+    "label": "zero_bound_clipped_free",
+    "result": {
+      "policy_kind": "clipped_free",
+      "dual": 1.2,
+      "penalized_value": 0.7122473471196226,
+      "original_value": 0.054788257470740176,
+      "risk": 0.5478825747074018,
+      "energy": 0.0,
+      "start_action": 0.0,
+      "action_min": 0.0,
+      "action_max": 0.0,
+      "howard_iterations": 0,
+      "maximum_hjb_residual": 0.0,
+      "maximum_value_decomposition_error": 8.881784197001252e-16,
+      "grid": {
+        "extent": 9,
+        "space_steps": 300,
+        "time_steps": 300
+      },
+      "problem": {
+        "beta": 0.2,
+        "diffusion": 0.5,
+        "horizon": 0.75,
+        "refractory": 1,
+        "start": 0.6,
+        "temperature": 0.8,
+        "hit_cost": 0.1,
+        "bound": 0
+      },
+      "traces": [
+        {
+          "step": 1,
+          "remaining": 0.0025,
+          "value": 1.0482733338370497e-07,
+          "risk": 8.063641029515768e-08,
+          "energy": 0.0
+        },
+        {
+          "step": 75,
+          "remaining": 0.1875,
+          "value": 0.24320994432030654,
+          "risk": 0.1870845725540818,
+          "energy": 0.0
+        },
+        {
+          "step": 150,
+          "remaining": 0.375,
+          "value": 0.478284425344572,
+          "risk": 0.3679110964189013,
+          "energy": 0.0
+        },
+        {
+          "step": 300,
+          "remaining": 0.75,
+          "value": 0.7122473471196226,
+          "risk": 0.5478825747074018,
+          "energy": 0.0
+        }
+      ]
+    },
+    "forward": {
+      "hit": 0.5478825747073941,
+      "upper_boundary_mass": 1.9898648453108573e-21,
+      "surviving_mass": 0.45211742529248405,
+      "energy": 0.0,
+      "original_value": 0.05478825747073941,
+      "penalized_value": 0.7122473471196124,
+      "maximum_mass_error": 1.219024881038422e-13,
+      "risk_difference": -7.66053886991358e-15,
+      "energy_difference": 0.0,
+      "objective_difference": -7.632783294297951e-16
+    }
+  },
+  {
+    "label": "zero_bound_optimal",
+    "result": {
+      "policy_kind": "optimal",
+      "dual": 1.2,
+      "penalized_value": 0.7122473471196226,
+      "original_value": 0.054788257470740176,
+      "risk": 0.5478825747074018,
+      "energy": 0.0,
+      "start_action": 0.0,
+      "action_min": 0.0,
+      "action_max": 0.0,
+      "howard_iterations": 300,
+      "maximum_hjb_residual": 6.963318810448982e-13,
+      "maximum_value_decomposition_error": 8.881784197001252e-16,
+      "grid": {
+        "extent": 9,
+        "space_steps": 300,
+        "time_steps": 300
+      },
+      "problem": {
+        "beta": 0.2,
+        "diffusion": 0.5,
+        "horizon": 0.75,
+        "refractory": 1,
+        "start": 0.6,
+        "temperature": 0.8,
+        "hit_cost": 0.1,
+        "bound": 0
+      },
+      "traces": [
+        {
+          "step": 1,
+          "remaining": 0.0025,
+          "value": 1.0482733338370497e-07,
+          "risk": 8.063641029515768e-08,
+          "energy": 0.0
+        },
+        {
+          "step": 75,
+          "remaining": 0.1875,
+          "value": 0.24320994432030654,
+          "risk": 0.1870845725540818,
+          "energy": 0.0
+        },
+        {
+          "step": 150,
+          "remaining": 0.375,
+          "value": 0.478284425344572,
+          "risk": 0.3679110964189013,
+          "energy": 0.0
+        },
+        {
+          "step": 300,
+          "remaining": 0.75,
+          "value": 0.7122473471196226,
+          "risk": 0.5478825747074018,
+          "energy": 0.0
+        }
+      ]
+    },
+    "forward": {
+      "hit": 0.5478825747073941,
+      "upper_boundary_mass": 1.9898648453108573e-21,
+      "surviving_mass": 0.45211742529248405,
+      "energy": 0.0,
+      "original_value": 0.05478825747073941,
+      "penalized_value": 0.7122473471196124,
+      "maximum_mass_error": 1.219024881038422e-13,
+      "risk_difference": -7.66053886991358e-15,
+      "energy_difference": 0.0,
+      "objective_difference": -7.632783294297951e-16
+    }
+  },
+  {
+    "label": "same_risk_optimal",
+    "result": {
+      "policy_kind": "optimal",
+      "dual": 0.6412239074707033,
+      "penalized_value": 0.3261901883777409,
+      "original_value": 0.10176187962710703,
+      "risk": 0.349999908200379,
+      "energy": 0.06676188880706913,
+      "start_action": 0.6316947951454377,
+      "action_min": 7.926943629810767e-152,
+      "action_max": 1.0,
+      "howard_iterations": 1204,
+      "maximum_hjb_residual": 4.679911658200808e-08,
+      "maximum_value_decomposition_error": 1.9984014443252818e-15,
+      "grid": {
+        "extent": 9,
+        "space_steps": 600,
+        "time_steps": 600
+      },
+      "problem": {
+        "beta": 0.2,
+        "diffusion": 0.5,
+        "horizon": 0.75,
+        "refractory": 1,
+        "start": 0.6,
+        "temperature": 0.8,
+        "hit_cost": 0.1,
+        "bound": 1
+      },
+      "traces": [
+        {
+          "step": 1,
+          "remaining": 0.00125,
+          "value": 4.3164704176449216e-11,
+          "risk": 5.7082443417236996e-11,
+          "energy": 8.538324187495058e-13
+        },
+        {
+          "step": 150,
+          "remaining": 0.1875,
+          "value": 0.10481316274246846,
+          "risk": 0.11808782133911756,
+          "energy": 0.017283646384785543
+        },
+        {
+          "step": 300,
+          "remaining": 0.375,
+          "value": 0.20951627917567955,
+          "risk": 0.227850121470711,
+          "energy": 0.040628321821485076
+        },
+        {
+          "step": 600,
+          "remaining": 0.75,
+          "value": 0.3261901883777409,
+          "risk": 0.349999908200379,
+          "energy": 0.06676188880706913
+        }
+      ]
+    },
+    "forward": {
+      "hit": 0.34999990820037774,
+      "upper_boundary_mass": 5.376602473383135e-22,
+      "surviving_mass": 0.6500000917995953,
+      "energy": 0.06676188880706903,
+      "original_value": 0.10176187962710681,
+      "penalized_value": 0.3261901883777405,
+      "maximum_mass_error": 2.7977620220553945e-14,
+      "risk_difference": -1.27675647831893e-15,
+      "energy_difference": -9.71445146547012e-17,
+      "objective_difference": -2.220446049250313e-16
+    }
+  },
+  {
+    "label": "fit_history_optimal",
+    "history": [
+      {
+        "dual": 0.0,
+        "risk": 0.5162557716999543,
+        "objective": 0.053191703893891176
+      },
+      {
+        "dual": 0.8,
+        "risk": 0.3292516055334455,
+        "objective": 0.11659478903693463
+      },
+      {
+        "dual": 0.4,
+        "risk": 0.40144903874029614,
+        "objective": 0.07542967902203976
+      },
+      {
+        "dual": 0.6000000000000001,
+        "risk": 0.3570512785337052,
+        "objective": 0.09738849378380399
+      },
+      {
+        "dual": 0.7000000000000001,
+        "risk": 0.3412520723139185,
+        "objective": 0.10762128866985707
+      },
+      {
+        "dual": 0.6500000000000001,
+        "risk": 0.3486015314204488,
+        "objective": 0.10266466378692385
+      },
+      {
+        "dual": 0.6250000000000001,
+        "risk": 0.3526791911188038,
+        "objective": 0.10006576512110979
+      },
+      {
+        "dual": 0.6375000000000002,
+        "risk": 0.3506036814162067,
+        "objective": 0.10137585195136081
+      },
+      {
+        "dual": 0.6437500000000002,
+        "risk": 0.34959392970990244,
+        "objective": 0.10202271492584616
+      },
+      {
+        "dual": 0.6406250000000002,
+        "risk": 0.3500965824705735,
+        "objective": 0.10169991872769107
+      },
+      {
+        "dual": 0.6421875000000001,
+        "risk": 0.3498447073258095,
+        "objective": 0.10186147288678624
+      },
+      {
+        "dual": 0.6414062500000002,
+        "risk": 0.34997050752185155,
+        "objective": 0.10178073472662277
+      },
+      {
+        "dual": 0.6410156250000002,
+        "risk": 0.3500335074784457,
+        "objective": 0.10174033846476635
+      },
+      {
+        "dual": 0.6412109375000001,
+        "risk": 0.3500019999194458,
+        "objective": 0.10176053838031016
+      },
+      {
+        "dual": 0.6413085937500002,
+        "risk": 0.3499862518837763,
+        "objective": 0.1017706369626184
+      },
+      {
+        "dual": 0.6412597656250001,
+        "risk": 0.3499941254864603,
+        "objective": 0.10176558774544622
+      },
+      {
+        "dual": 0.6412353515625001,
+        "risk": 0.3499980626469858,
+        "objective": 0.10176306305070407
+      },
+      {
+        "dual": 0.6412231445312502,
+        "risk": 0.35000003123748863,
+        "objective": 0.10176180073281271
+      },
+      {
+        "dual": 0.6412292480468751,
+        "risk": 0.34999904694137074,
+        "objective": 0.1017624318893102
+      },
+      {
+        "dual": 0.6412261962890626,
+        "risk": 0.34999953908921255,
+        "objective": 0.10176211631044912
+      },
+      {
+        "dual": 0.6412246704101564,
+        "risk": 0.34999978516329594,
+        "objective": 0.10176195852147779
+      },
+      {
+        "dual": 0.6412239074707033,
+        "risk": 0.349999908200379,
+        "objective": 0.10176187962710703
+      }
+    ]
+  },
+  {
+    "label": "same_risk_clipped_free",
+    "result": {
+      "policy_kind": "clipped_free",
+      "dual": 0.640232849121094,
+      "penalized_value": 0.3258702247392278,
+      "original_value": 0.10178882410379442,
+      "risk": 0.3499998491846382,
+      "energy": 0.0667888391853306,
+      "start_action": 0.6369895528752579,
+      "action_min": -0.0,
+      "action_max": 1.0,
+      "howard_iterations": 0,
+      "maximum_hjb_residual": 0.0,
+      "maximum_value_decomposition_error": 2.3314683517128287e-15,
+      "grid": {
+        "extent": 9,
+        "space_steps": 600,
+        "time_steps": 600
+      },
+      "problem": {
+        "beta": 0.2,
+        "diffusion": 0.5,
+        "horizon": 0.75,
+        "refractory": 1,
+        "start": 0.6,
+        "temperature": 0.8,
+        "hit_cost": 0.1,
+        "bound": 1
+      },
+      "traces": [
+        {
+          "step": 1,
+          "remaining": 0.00125,
+          "value": 4.347093739682326e-11,
+          "risk": 5.811934791441885e-11,
+          "energy": 4.4908690107284693e-13
+        },
+        {
+          "step": 150,
+          "remaining": 0.1875,
+          "value": 0.10474295582408195,
+          "risk": 0.11953906312117053,
+          "energy": 0.01625621454863164
+        },
+        {
+          "step": 300,
+          "remaining": 0.375,
+          "value": 0.20932619075413944,
+          "risk": 0.2293176332743159,
+          "energy": 0.03957774572178663
+        },
+        {
+          "step": 600,
+          "remaining": 0.75,
+          "value": 0.3258702247392278,
+          "risk": 0.3499998491846382,
+          "energy": 0.0667888391853306
+        }
+      ]
+    },
+    "forward": {
+      "hit": 0.349999849184637,
+      "upper_boundary_mass": 5.353764141468456e-22,
+      "surviving_mass": 0.6500001508153376,
+      "energy": 0.06678883918533045,
+      "original_value": 0.10178882410379414,
+      "penalized_value": 0.3258702247392275,
+      "maximum_mass_error": 2.8199664825478976e-14,
+      "risk_difference": -1.2212453270876722e-15,
+      "energy_difference": -1.5265566588595902e-16,
+      "objective_difference": -2.7755575615628914e-16
+    }
+  },
+  {
+    "label": "fit_history_clipped_free",
+    "history": [
+      {
+        "dual": 0.0,
+        "risk": 0.5163949030339322,
+        "objective": 0.05319232929566096
+      },
+      {
+        "dual": 0.8,
+        "risk": 0.3310669827911201,
+        "objective": 0.11522026161736301
+      },
+      {
+        "dual": 0.4,
+        "risk": 0.4002414975606755,
+        "objective": 0.07591965198778125
+      },
+      {
+        "dual": 0.6000000000000001,
+        "risk": 0.35650149748903215,
+        "objective": 0.09773945587277275
+      },
+      {
+        "dual": 0.7000000000000001,
+        "risk": 0.3417728002237024,
+        "objective": 0.10729648288262109
+      },
+      {
+        "dual": 0.6500000000000001,
+        "risk": 0.34854378135703346,
+        "objective": 0.10273088411464448
+      },
+      {
+        "dual": 0.6250000000000001,
+        "risk": 0.3523630663722737,
+        "objective": 0.100287886920857
+      },
+      {
+        "dual": 0.6375000000000002,
+        "risk": 0.3504155845638714,
+        "objective": 0.10152229367524776
+      },
+      {
+        "dual": 0.6437500000000002,
+        "risk": 0.34946994015736427,
+        "objective": 0.10213011564672861
+      },
+      {
+        "dual": 0.6406250000000002,
+        "risk": 0.3499404790771566,
+        "objective": 0.10182697436126939
+      },
+      {
+        "dual": 0.6390625000000002,
+        "risk": 0.35017745692553554,
+        "objective": 0.10167482732550212
+      },
+      {
+        "dual": 0.6398437500000003,
+        "risk": 0.35005882774941954,
+        "objective": 0.10175094715581198
+      },
+      {
+        "dual": 0.6402343750000002,
+        "risk": 0.34999961805756213,
+        "objective": 0.1017889725795228
+      },
+      {
+        "dual": 0.6400390625000003,
+        "risk": 0.3500292123332733,
+        "objective": 0.10176996395057514
+      },
+      {
+        "dual": 0.6401367187500002,
+        "risk": 0.35001441285060514,
+        "objective": 0.10177946909152186
+      },
+      {
+        "dual": 0.6401855468750002,
+        "risk": 0.35000701473404233,
+        "objective": 0.10178422112962743
+      },
+      {
+        "dual": 0.6402099609375003,
+        "risk": 0.3500033163398669,
+        "objective": 0.10178659684687137
+      },
+      {
+        "dual": 0.6402221679687503,
+        "risk": 0.3500014671679468,
+        "objective": 0.10178778472224811
+      },
+      {
+        "dual": 0.6402282714843752,
+        "risk": 0.3500005425873991,
+        "objective": 0.10178837866464835
+      },
+      {
+        "dual": 0.6402313232421877,
+        "risk": 0.35000008031193974,
+        "objective": 0.10178867562826231
+      },
+      {
+        "dual": 0.640232849121094,
+        "risk": 0.3499998491846382,
+        "objective": 0.10178882410379442
+      }
+    ]
+  },
+  {
+    "label": "tight_budget_optimal",
+    "result": {
+      "policy_kind": "optimal",
+      "dual": 1.8876953125,
+      "penalized_value": 0.7086314529251012,
+      "original_value": 0.16120168276758473,
+      "risk": 0.28999900912638593,
+      "energy": 0.13220178185494613,
+      "start_action": 1.0,
+      "action_min": 2.0836010599187944e-151,
+      "action_max": 1.0,
+      "howard_iterations": 1205,
+      "maximum_hjb_residual": 5.1201159756431025e-08,
+      "maximum_value_decomposition_error": 7.993605777301127e-15,
+      "grid": {
+        "extent": 9,
+        "space_steps": 600,
+        "time_steps": 600
+      },
+      "problem": {
+        "beta": 0.2,
+        "diffusion": 0.5,
+        "horizon": 0.75,
+        "refractory": 1,
+        "start": 0.6,
+        "temperature": 0.8,
+        "hit_cost": 0.1,
+        "bound": 1
+      },
+      "traces": [
+        {
+          "step": 1,
+          "remaining": 0.00125,
+          "value": 1.1345619488792635e-10,
+          "risk": 5.590815470400549e-11,
+          "energy": 2.327817852249832e-12
+        },
+        {
+          "step": 150,
+          "remaining": 0.1875,
+          "value": 0.24082620605828814,
+          "risk": 0.10474514018806497,
+          "energy": 0.03262478189931655
+        },
+        {
+          "step": 300,
+          "remaining": 0.375,
+          "value": 0.46869340044432173,
+          "risk": 0.19966298021227266,
+          "energy": 0.07182423059660965
+        },
+        {
+          "step": 600,
+          "remaining": 0.75,
+          "value": 0.7086314529251012,
+          "risk": 0.28999900912638593,
+          "energy": 0.13220178185494613
+        }
+      ]
+    },
+    "forward": {
+      "hit": 0.2899990091263929,
+      "upper_boundary_mass": 7.942080149866707e-22,
+      "surviving_mass": 0.7100009908736904,
+      "energy": 0.13220178185494952,
+      "original_value": 0.1612016827675888,
+      "penalized_value": 0.7086314529251255,
+      "maximum_mass_error": 8.43769498715119e-14,
+      "risk_difference": 6.994405055138486e-15,
+      "energy_difference": 3.3861802251067274e-15,
+      "objective_difference": 4.08006961549745e-15
+    }
+  },
+  {
+    "label": "tight_budget_fit",
+    "history": [
+      {
+        "dual": 0.0,
+        "risk": 0.5162557716999543,
+        "objective": 0.053191703893891176
+      },
+      {
+        "dual": 0.8,
+        "risk": 0.3292516055334455,
+        "objective": 0.11659478903693463
+      },
+      {
+        "dual": 1.6,
+        "risk": 0.2936298672140245,
+        "objective": 0.15490943926444758
+      },
+      {
+        "dual": 3.2,
+        "risk": 0.28329685890570705,
+        "objective": 0.1772586253209737
+      },
+      {
+        "dual": 2.4000000000000004,
+        "risk": 0.28624565519666734,
+        "objective": 0.16914668758732573
+      },
+      {
+        "dual": 2.0,
+        "risk": 0.28895477313289014,
+        "objective": 0.16323000256847656
+      },
+      {
+        "dual": 1.8,
+        "risk": 0.2909392679671996,
+        "objective": 0.15946887310539823
+      },
+      {
+        "dual": 1.9,
+        "risk": 0.2898764013454162,
+        "objective": 0.16143388091677113
+      },
+      {
+        "dual": 1.85,
+        "risk": 0.29038838709797626,
+        "objective": 0.16047405753550928
+      },
+      {
+        "dual": 1.875,
+        "risk": 0.2901279012557973,
+        "objective": 0.16095919434126368
+      },
+      {
+        "dual": 1.8875,
+        "risk": 0.29000097364648686,
+        "objective": 0.16119797454298707
+      },
+      {
+        "dual": 1.8937499999999998,
+        "risk": 0.28993838752592577,
+        "objective": 0.16131630115915363
+      },
+      {
+        "dual": 1.890625,
+        "risk": 0.28996960897866614,
+        "objective": 0.1612572243400523
+      },
+      {
+        "dual": 1.8890625,
+        "risk": 0.28998527357266995,
+        "objective": 0.1612276207008498
+      },
+      {
+        "dual": 1.88828125,
+        "risk": 0.2899931178834952,
+        "objective": 0.16121280536799187
+      },
+      {
+        "dual": 1.8878906249999998,
+        "risk": 0.28999704470171167,
+        "objective": 0.16120539119573757
+      },
+      {
+        "dual": 1.8876953125,
+        "risk": 0.28999900912638593,
+        "objective": 0.16120168276758473
+      }
+    ]
+  },
+  {
+    "label": "clipped_max_declared_dual",
+    "result": {
+      "policy_kind": "clipped_free",
+      "dual": 20.0,
+      "penalized_value": 6.068976010219268,
+      "original_value": 0.15172239833041942,
+      "risk": 0.2958626805944425,
+      "energy": 0.12213613027097518,
+      "start_action": 1.0,
+      "action_min": -0.0,
+      "action_max": 1.0,
+      "howard_iterations": 0,
+      "maximum_hjb_residual": 0.0,
+      "maximum_value_decomposition_error": 3.730349362740526e-14,
+      "grid": {
+        "extent": 9,
+        "space_steps": 600,
+        "time_steps": 600
+      },
+      "problem": {
+        "beta": 0.2,
+        "diffusion": 0.5,
+        "horizon": 0.75,
+        "refractory": 1,
+        "start": 0.6,
+        "temperature": 0.8,
+        "hit_cost": 0.1,
+        "bound": 1
+      },
+      "traces": [
+        {
+          "step": 1,
+          "remaining": 0.00125,
+          "value": 1.161810025996624e-09,
+          "risk": 5.776983214736169e-11,
+          "energy": 6.363998346545362e-13
+        },
+        {
+          "step": 150,
+          "remaining": 0.1875,
+          "value": 2.2109995040142576,
+          "risk": 0.10868370035096805,
+          "energy": 0.026457126959798176
+        },
+        {
+          "step": 300,
+          "remaining": 0.375,
+          "value": 4.1779509923431695,
+          "risk": 0.20469351790566293,
+          "energy": 0.06361128243934247
+        },
+        {
+          "step": 600,
+          "remaining": 0.75,
+          "value": 6.068976010219268,
+          "risk": 0.2958626805944425,
+          "energy": 0.12213613027097518
+        }
+      ]
+    },
+    "forward": {
+      "hit": 0.29586268059444853,
+      "upper_boundary_mass": 7.428492614646748e-22,
+      "surviving_mass": 0.7041373194056211,
+      "energy": 0.1221361302709778,
+      "original_value": 0.15172239833042267,
+      "penalized_value": 6.068976010219393,
+      "maximum_mass_error": 7.038813976123492e-14,
+      "risk_difference": 6.050715484207103e-15,
+      "energy_difference": 2.6229018956769323e-15,
+      "objective_difference": 3.247402347028583e-15
+    }
+  },
+  {
+    "label": "clipped_limit_grid",
+    "result": {
+      "policy_kind": "clipped_limit",
+      "dual": 0.0,
+      "penalized_value": 0.15172239833120388,
+      "original_value": 0.15172239833120404,
+      "risk": 0.2958626805939131,
+      "energy": 0.12213613027181272,
+      "start_action": 1.0,
+      "action_min": -0.0,
+      "action_max": 1.0,
+      "howard_iterations": 0,
+      "maximum_hjb_residual": 0.0,
+      "maximum_value_decomposition_error": 2.498001805406602e-16,
+      "grid": {
+        "extent": 9,
+        "space_steps": 600,
+        "time_steps": 600
+      },
+      "problem": {
+        "beta": 0.2,
+        "diffusion": 0.5,
+        "horizon": 0.75,
+        "refractory": 1,
+        "start": 0.6,
+        "temperature": 0.8,
+        "hit_cost": 0.1,
+        "bound": 1
+      },
+      "traces": [
+        {
+          "step": 1,
+          "remaining": 0.00125,
+          "value": 6.413383049396934e-12,
+          "risk": 5.7769832147351406e-11,
+          "energy": 6.36399834661794e-13
+        },
+        {
+          "step": 150,
+          "remaining": 0.1875,
+          "value": 0.037325496995120146,
+          "risk": 0.10868370035078061,
+          "energy": 0.026457126960042092
+        },
+        {
+          "step": 300,
+          "remaining": 0.375,
+          "value": 0.08408063423030622,
+          "risk": 0.20469351790536047,
+          "energy": 0.06361128243977014
+        },
+        {
+          "step": 600,
+          "remaining": 0.75,
+          "value": 0.15172239833120388,
+          "risk": 0.2958626805939131,
+          "energy": 0.12213613027181272
+        }
+      ]
+    },
+    "forward": {
+      "hit": 0.2958626805939198,
+      "upper_boundary_mass": 7.428492614700903e-22,
+      "surviving_mass": 0.70413731940615,
+      "energy": 0.12213613027181536,
+      "original_value": 0.15172239833120735,
+      "penalized_value": 0.15172239833120735,
+      "maximum_mass_error": 6.972200594645983e-14,
+      "risk_difference": 6.716849298982197e-15,
+      "energy_difference": 2.6367796834847468e-15,
+      "objective_difference": 3.3029134982598407e-15
+    }
+  },
+  {
+    "label": "tight_budget_comparison",
+    "bounded_grid_risk": 0.28999900912638593,
+    "clipped_limit_grid_risk": 0.2958626805939131,
+    "exact_floor": "0.27437477315901099846935819885923770052153511914608875917268790044835358592803092",
+    "mathematical_gap_theorem_is_separate": true
+  }
+]

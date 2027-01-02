@@ -1,0 +1,116 @@
+{
+  "schema": "ndu.root-gradient-independent-delta-review.v2",
+  "reviewer": "/root/general_ndu_solver",
+  "author": "/root",
+  "status": "PASS_MATHEMATICS_WITH_DECLARED_SCOPE",
+  "original": {
+    "git_blob": "2f003b190659b70f038cbe48cb7b714e1ec2ac71",
+    "computed_git_blob": "2f003b190659b70f038cbe48cb7b714e1ec2ac71",
+    "bytes": 8008,
+    "sha256": "c1d134c26de021963c7259570dba248293261981a6d0560477f3bdab82878dbb",
+    "lines": 140
+  },
+  "revised": {
+    "name": "paper_v2",
+    "blob": "e8ddc40c8a7b73ddd2bfdd39e4f98c2a864379b7",
+    "bytes": 9221,
+    "sha256": "ff1f8cec274114af99b5b2a5d02ad353293c319f5fff8f4c8a3b4d0de4f30fee",
+    "lines": 143
+  },
+  "preserved_v1_review": {
+    "blob": "cc0ceeee050ffcecf65e43546cadc31beb8261ea",
+    "bytes": 9520,
+    "sha256": "b6be9d9507a4740ab4336441bed9eab3ea940b081f04de3af920cd5855645ce8"
+  },
+  "preserved_v1_identity": {
+    "blob": "57ac4fa018d0dbb2b928d53123aac316b3c441ae",
+    "bytes": 10169,
+    "sha256": "dffd9744c7e7edeab96383e292c7b10a34d3a95758787d35ad0c54ecd9228304"
+  },
+  "conclusion": "V1完整30项公式与范围核查保留；V2两项限定均闭合，无剩余必修。17个展示公式块逐字相同，完整V2由V1三处唯一替换加准确修订尾段重建相等。当前结论仅是固定完整联合律/同一paid face上值与有号梯度表示误差的条件数学接受。",
+  "checks": [
+    {
+      "id": "D01",
+      "status": "PASS",
+      "detail": "V2全文Git读取并独立核UTF8/Git/SHA：9221字节、9219字符、143行。作者先前报字符数，不将9219冒作UTF8字节。"
+    },
+    {
+      "id": "D02",
+      "status": "PASS",
+      "detail": "V1 paper保持原blob，V1评审及矩形逐行反例也完整保留；不回写历史为通过。"
+    },
+    {
+      "id": "D03",
+      "status": "PASS",
+      "detail": "仅版本标签、可微前提、P0限定、V1记录四块变化，精确重建等于新原文。"
+    },
+    {
+      "id": "D04",
+      "status": "PASS",
+      "detail": "17个展示数学块完全相同；式(1)–(10)、K_M/Q_M、费用范围、C与参数条件未变。"
+    },
+    {
+      "id": "D05",
+      "status": "PASS",
+      "detail": "R2闭合：两套表示使用同一点/固定face坐标上的可微性，或同坐标ambient可微扩展；下游gap使用同一约定。"
+    },
+    {
+      "id": "D06",
+      "status": "PASS",
+      "detail": "新bounded polynomial leaf具有ambient扩展，固定p/c隐式备份平滑，因此新增前提与已审叶族相容，而非假设未证明的任意网络可微。"
+    },
+    {
+      "id": "D07",
+      "status": "PASS",
+      "detail": "R1闭合：rowwise最坏选择不自动保证完整P0，但同点共同可行并全图冻结的collection可用，矩形集合明确包含在内。"
+    },
+    {
+      "id": "D08",
+      "status": "PASS",
+      "detail": "共同参数不兼容、随着w重选和value/gradient拼不同law仍被正确排除；没有把robust inf的梯度与固定P0梯度混同。"
+    },
+    {
+      "id": "D09",
+      "status": "PASS",
+      "detail": "V1反例现被正确允许：冻结两条(0,1)行给V_P0=(w−1)/4；对它的修改不涉及新候选或参数。"
+    },
+    {
+      "id": "D10",
+      "status": "PASS",
+      "detail": "非等深仍逐节点递推，同深H闭式条件未放松；zero mass、G同时约束两表示、fixed unit-step范围仍完整。"
+    },
+    {
+      "id": "D11",
+      "status": "PASS",
+      "detail": "Minkowski扩张后接Gap22须保有效robust L、同P0 U0、U0−L和位宽/值域门；没有通过本稿自动实现consumer。"
+    },
+    {
+      "id": "D12",
+      "status": "PASS",
+      "detail": "未知physical law/producer/fee/calibration误差仍未知；已在law-set或numerical interval覆盖的量不重复计数。"
+    }
+  ],
+  "formula_reuse": {
+    "v1_pass_checks": 30,
+    "v2_delta_pass_checks": 12,
+    "no_new_formula_evaluation": true
+  },
+  "integration_scope": [
+    "固定p、固定与w无关的确定fee、同一完整DAG与对应axes、共同目标参数、可靠e/d/e_c/τ/G。",
+    "点律之间的完整TV不能由边际TV代替；节点law对w的导数、随机费用进入风险及参数变更需另界。",
+    "输入表示的未知真误差不以0代替；绝对数值包围和模型误差必须分账。",
+    "此接受不授权实际根求值、模型、测试、provider执行、HIA工作或全神经参数训练。"
+  ],
+  "execution": {
+    "candidate": 0,
+    "reference": 0,
+    "fixture": 0,
+    "model": 0,
+    "numerical_experiment": 0,
+    "ast": 0,
+    "tests": 0,
+    "provider": 0,
+    "git_ref_write": 0
+  },
+  "next": "以既有interval固定核/Work与bounded leaf设计独立signed fixed-P0 evaluator；旧log API和旧域保持。"
+}

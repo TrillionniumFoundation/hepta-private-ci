@@ -38,13 +38,19 @@ def consume(request_path, output):
             raise ValueError("cold request dimensions")
         if len(directories) != len(artifacts) or sum(map(len, sequences)) > 100_000:
             raise ValueError("cold request lengths")
-        for name, expected in request["runtime_sources"].items():
-            if Path(name).name != name or not name.endswith(".py"):
-                raise ValueError("invalid runtime source name")
-            source_hashes[name] = hashlib.sha256(Path(__file__).with_name(name).read_bytes()).hexdigest()
-            if source_hashes[name] != expected:
-                raise ValueError("runtime source identity mismatch")
+        use_native = any(directory is not None for directory in directories)
+        if use_native and any(type(directory) is not str or not directory for directory in directories):
+            raise ValueError("native directories must cover every artifact; no mixed fallback")
+        runtime_names = {"numeric.py", "cold_consumer.py"}
+        if use_native:
+            runtime_names.add("object_tasks/hia_integer.py")
+        if type(request["runtime_sources"]) is not dict or set(request["runtime_sources"]) != runtime_names:
+            raise ValueError("exact runtime source allowlist required")
+        source_hashes = {name: hashlib.sha256((Path(__file__).parent / name).read_bytes()).hexdigest()
+                         for name in sorted(runtime_names)}
         receipt["runtime_sources"] = source_hashes
+        if source_hashes != request["runtime_sources"]:
+            raise ValueError("runtime source identity mismatch")
         weights, identities = [], []
         for artifact, directory in zip(artifacts, directories):
             if set(artifact) != {"file", "sha256"} or Path(artifact["file"]).name != artifact["file"]:
@@ -61,8 +67,8 @@ def consume(request_path, output):
             if directory is None:
                 native.append(None)
             else:
-                from .hia_specialized import NativeSpecializedCell
-                native.append(NativeSpecializedCell(Path(directory)))
+                from .object_tasks.hia_integer import NativeIntegerCell
+                native.append(NativeIntegerCell(Path(directory)))
         receipt["artifact_sha256"] = identities
         with gzip.open(output / "TRAJECTORIES.jsonl.gz", "xt", encoding="utf-8") as stream:
             for sequence_index, events in enumerate(sequences):
@@ -88,6 +94,11 @@ def consume(request_path, output):
                         stream.write(json.dumps(row, separators=(",", ":")) + "\n")
                         rows += 1
                     stream.flush()
+        receipt["runtime_sources_after"] = {
+            name: hashlib.sha256((Path(__file__).parent / name).read_bytes()).hexdigest()
+            for name in sorted(runtime_names)}
+        if receipt["runtime_sources_after"] != source_hashes:
+            raise ValueError("runtime source changed during replay")
         receipt["status"] = "passed"
     except BaseException as error:
         receipt.update(status="failed", error_type=type(error).__name__, message=str(error))

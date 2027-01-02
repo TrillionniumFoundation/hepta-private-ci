@@ -1,0 +1,210 @@
+{
+  "schema": "hepta.pred-count.compile-only-public-result.v1",
+  "revision": "R1",
+  "status": "passed_compile_only",
+  "scope": "Exact Core v9 candidate official parse, whole-program checker admission and two same-implementation compiler emissions. No VM, native execution, numerical correctness, active application owner, adoption or tmpfs crash persistence is qualified.",
+  "hepta_pin": "4959d90065628ef211531e7272e74d4f980d11b3",
+  "candidate_source": {
+    "git_blob": "52dc8f809d41212661585834121233205d527056",
+    "bytes": 22122,
+    "sha256": "b3da15970b67cb2f9ca1ef05503cfc59a2e2fb9768e0c1bd39a5a92f9a9c83a4"
+  },
+  "canonical_core": {
+    "bytes": 55568,
+    "sha256": "bcd4d1fddae6153427e2e1a615d929a1faa089f091f714f376c8247234c38974"
+  },
+  "new_image": {
+    "bytes": 38720,
+    "sha256": "7871056c5f0d6e5b8fac35232dd7e160582c04daa6348b47328d16473c9deb20",
+    "format": "x86_64 little-endian ELF shared image",
+    "native_execution_observed": false
+  },
+  "runner": {
+    "git_blob": "e349e7261246dfb17718ac174f77e03db00568e2",
+    "bytes": 32989,
+    "sha256": "1d6d37126a0351b719ecd28b052fa769cefd2ea7b1d5fbf4451311a2a71c8cd3"
+  },
+  "public_protocol": {
+    "git_blob": "1a38a0d7d9cd08abb85592315c81d6f3715f445d",
+    "bytes": 20908,
+    "sha256": "3e37e1de2d926c6d9923c4c245588cea42f256ee740d752ac9a404dddf67ceb3"
+  },
+  "private_manifest_sha256": "47a643446462dd1fe2086019fada4aa14dd31c996d7271e5d057e3c37c3583f4",
+  "execution_envelope_sha256": "0eae21a347452d456513636d20a811d27964cbcca53cf15f06c682356c21d83c",
+  "installation": {
+    "backend_sha256": "5446ab62b956d27670654321afffeedb9d973990ec44dc1453ab16be7b40728c",
+    "catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+    "worker_sha256": "a3745b9c1d5814fe0b4511d46a3390560c9a42a7e7fb98d1fcdd8d510240a7cc"
+  },
+  "actual_counts": {
+    "service_constructions": 1,
+    "official_candidate_parse": 1,
+    "core_verifications": 1,
+    "explicit_emit": 1,
+    "encoding_reemissions": 1,
+    "compiler_emissions": 2,
+    "CoreVM_calls": 0,
+    "native_calls": 0,
+    "hia_evaluate_calls": 0,
+    "hia_adopt_calls": 0,
+    "slot_owner_constructions": 0,
+    "model_queries": 0,
+    "interface_workload_executions": 0
+  },
+  "original_terminal": {
+    "state": "succeeded",
+    "exit_code": 0,
+    "output_complete": true,
+    "output_durable": true,
+    "terminal_publication_confirmed": true,
+    "automatic_retry": false,
+    "timed_out": false,
+    "stderr_bytes": 0,
+    "absence_of_failure": "Read-only terminal listing and collector both observed no RUN_FAILURE.private.json or FAILED_CAPTURE.zip."
+  },
+  "actual_methods": {
+    "hia_describe": 1,
+    "hia_read": 7,
+    "hia_artifact": 4,
+    "hia_context": 1,
+    "hia_candidate": 1,
+    "hia_verify": 2,
+    "hia_emit": 1
+  },
+  "official_claims": [
+    {
+      "claim": "core_admission",
+      "status": "proved",
+      "verification_receipt_sha256": "7c153cbe3f6947293f5e54fd2a19612b6fdaa661f176c0141d271f7edb6f4916",
+      "evidence_sha256": "b756cf63398de2ce204c47e97d3413b3bca7b6508d4bf9a23c2dbfdb9387c0f0",
+      "execution_authority_granted": false,
+      "scope": "Exact canonical Core admitted by the installed whole-program checker; no machine-checked checker or whole-language soundness theorem."
+    },
+    {
+      "claim": "encoding_check",
+      "status": "proved",
+      "verification_receipt_sha256": "39b1738bb5b260cb34164acd24a1a70c49f06d85091c7574ade0bf8536c52acd",
+      "evidence_sha256": "7c0f9820c52ff3145876a263fe883b706c2680ff0d45958f66c66049b5f40757",
+      "execution_authority_granted": false,
+      "scope": "Complete reemission and linkage by the same implementation matches retained native bytes and closed ABI inventory; no independent ISA refinement or executed behavior."
+    }
+  ],
+  "storage": {
+    "original_service_initialization_unchanged": true,
+    "capture_device": "separate tmpfs",
+    "durable_intent_and_tool_journal": true,
+    "temporary_state_restart_qualified": false,
+    "closed_capture": {
+      "all_member_bytes_read_back": true,
+      "bytes": 510345,
+      "file": "CLOSED_CAPTURE.zip",
+      "hashed_members": 79,
+      "members": 80,
+      "sha256": "b43751b77ce4028a013223aa37fe2e38a17d4cf7a68c61f254100a14282dae84",
+      "successful_service_close": true,
+      "temporary_state_restart_qualification": false
+    },
+    "closure": {
+      "journal_close_attempted": true,
+      "journal_closed": true,
+      "owner_constructed": false,
+      "service_close_attempted": true,
+      "service_close_returned": true,
+      "service_constructed": true
+    }
+  },
+  "time_and_resources": {
+    "elapsed_before_result_seconds": 2.0025046939990716,
+    "job_creation_to_terminal_publication_seconds": 2.885,
+    "process_cpu_seconds": {
+      "user": 1.425834,
+      "system": 0.21667
+    },
+    "reaped_child_cpu_seconds": {
+      "user": 0.30158799999999997,
+      "system": 0.06704299999999999
+    },
+    "resource_observations": {
+      "lowest_durable_free": 29432651776,
+      "lowest_temporary_free": 63977750528,
+      "max_durable_bytes": 757767,
+      "max_temporary_bytes": 4060872
+    },
+    "time_scope": "Elapsed field precedes RESULT publication; creation-to-terminal includes scheduler/publication overhead, not exact process-only wall.",
+    "bounds": "150-second monitored termination trigger, 180-second supervisor; CPU/AS are per-process."
+  },
+  "private_custody": {
+    "archive": {
+      "file": "PRED_COUNT_BUILD_R1_PRIVATE.zip",
+      "bytes": 1530461,
+      "sha256": "5fa801bb8c4e988e8d295fd0c8e9209d7bfa4c202cd18ffd456d4dc1e7c321cd"
+    },
+    "members": 117,
+    "hashed_members": 116,
+    "CRC_verified": true,
+    "all_bytes_read_back": true,
+    "collector_outer_exit_code": 0,
+    "collector_new_HIA_imports": 0,
+    "collector_new_compiler_emissions": 0,
+    "collector_new_CoreVM_calls": 0,
+    "collector_new_native_calls": 0,
+    "original_small_files": [
+      {
+        "file": "RUN_RESULT.private.json",
+        "bytes": 19919,
+        "sha256": "93bf41e18c6c712b22cc5ee290fc254bb00b38f74c39c80dbb68e3a6ab3054cc"
+      },
+      {
+        "file": "CLOSED.json",
+        "bytes": 169,
+        "sha256": "5ee33080f9fc1b0e69e26ad5202b40236a072ad45d0ce20212f9ab065f237f1e"
+      },
+      {
+        "file": "stdout.txt",
+        "bytes": 177,
+        "sha256": "da4518741b8b4b6ee111c0fead85e6fb2d38adee199cb94526d01b926a8c1cab"
+      },
+      {
+        "file": "stderr.txt",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "file": "RECONCILIATION.private.json",
+        "bytes": 1215,
+        "sha256": "fb6c327cba6bf5062c7220d3183d3a06a32ab03f0749d019845a325728a94746"
+      },
+      {
+        "file": "COLLECTION_RECEIPT.private.json",
+        "bytes": 562,
+        "sha256": "4d4badc18e78dc9ac9afa4940a79a4fd5d54ed6f8581375b50174093e7125f27"
+      }
+    ]
+  },
+  "guards": {
+    "compiler_source_files": 6341,
+    "compiler_source_bytes": 213797314,
+    "compiler_inventory_sha256": "2c2d1c8587d60a0c23d95341a07eeac3eba5448057fc6f5cb4d146650d839b80",
+    "python_dependency_entries": 1072,
+    "present_files": 1025,
+    "expected_absent_cache_paths": 47,
+    "python_dependency_inventory_sha256": "1698b1ffe593e56e9f38b76fd115a0270970b3929973c7825996b6128071bae1",
+    "scope": "Original runner checked exact frozen compiler and declared dependencies before and after; not all OS/stdlib code or optional features.",
+    "cache_free_source_lookup": true
+  },
+  "previous_r0": {
+    "status": "retained_failed_initialization",
+    "public_result_git_blob": "d3dc7c81295164822e021cf5d1fcbfac55484836",
+    "observed_wall_trigger_seconds": 155.89170601300066,
+    "official_candidate_parse": 0,
+    "compiler_emissions": 0,
+    "CoreVM_calls": 0,
+    "native_calls": 0,
+    "scope": "Fresh durable SQLite profile registration reached unchanged wall trigger before service construction returned. R1 is a new reviewed tmpfs envelope; R0 is neither overwritten nor reclassified."
+  },
+  "remaining": [
+    "Eight positive full-frame fixtures and rejection panel have not executed through this image.",
+    "Evaluate buffer digests alone are not full returned-frame readback.",
+    "No observation history/current application owner, Beta integration/normalization, Agentd or RSI qualification follows."
+  ]
+}

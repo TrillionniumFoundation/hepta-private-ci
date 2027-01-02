@@ -1,0 +1,107 @@
+use crate::{Cursor, Result, blob, invalid, word};
+use super::transport::{Request, WORKSPACE, zeroed};
+use super::super::{PlannerJournalHeadV1, PlannerJournalKindV1, PlannerJournalV1};
+use codex_hepta_types::Digest32;
+
+fn request(state: &PlannerJournalV1, mode: u64, kind: PlannerJournalKindV1,
+    identity: Digest32, payload: Digest32, query: PlannerJournalHeadV1, wire: &[u8]) -> Result<Request> {
+    Ok(match mode {
+        0 => Request::reopen(wire),
+        1 => Request::append(state.entries(), kind, identity, payload),
+        2 => Request::export(state.entries()),
+        3 => Request::query(state.entries(), query),
+        _ => return Err(invalid("unknown capture request mode").into()),
+    })
+}
+
+fn capture(request: &Request) -> Result<Vec<u8>> {
+    let source_before = request.bytes.clone();
+    let mut output = zeroed(request.capacity);
+    let mut workspace = [0; WORKSPACE];
+    let written = codex_utils_hia_native::control_planner_journal(
+        &request.bytes, &mut output, &mut workspace)?;
+    assert_eq!(source_before, request.bytes);
+    assert!(super::admission::admit(request, &output, &workspace, written).is_ok());
+    let mut result = Vec::new();
+    for value in [1, request.mode as u64, request.records as u64,
+                  request.capacity as u64, u64::from(written)] {
+        word(&mut result, value);
+    }
+    blob(&mut result, &request.bytes);
+    blob(&mut result, &output);
+    blob(&mut result, &workspace);
+    Ok(result)
+}
+
+fn xor(bytes: &mut [u8], cursor: &mut Cursor<'_>) -> Result<()> {
+    let offset = usize::try_from(cursor.word()?)?;
+    let value = cursor.take(1)?[0];
+    *bytes.get_mut(offset).ok_or_else(|| invalid("admission XOR extent"))? ^= value;
+    Ok(())
+}
+
+fn truncate(bytes: &mut Vec<u8>, cursor: &mut Cursor<'_>) -> Result<()> {
+    let length = usize::try_from(cursor.word()?)?;
+    if length > bytes.len() { return Err(invalid("admission truncate extent").into()); }
+    bytes.truncate(length);
+    Ok(())
+}
+
+fn overwrite(bytes: &mut [u8], cursor: &mut Cursor<'_>) -> Result<()> {
+    let offset = usize::try_from(cursor.word()?)?;
+    let raw = cursor.blob()?;
+    let end = offset.checked_add(raw.len()).ok_or_else(|| invalid("admission overwrite overflow"))?;
+    bytes.get_mut(offset..end).ok_or_else(|| invalid("admission overwrite extent"))?.copy_from_slice(raw);
+    Ok(())
+}
+
+fn admit(request: &Request, bytes: &[u8]) -> Result<Vec<u8>> {
+    let mut cursor = Cursor { remaining: bytes };
+    let mut captured = Cursor { remaining: cursor.blob()? };
+    assert_eq!(captured.word()?, 1);
+    assert_eq!(captured.word()?, request.mode as u64);
+    assert_eq!(captured.word()?, request.records as u64);
+    assert_eq!(captured.word()?, request.capacity as u64);
+    let original_written = u32::try_from(captured.word()?)?;
+    assert_eq!(captured.blob()?, request.bytes.as_slice());
+    let original_output = captured.blob()?;
+    let original_workspace = captured.blob()?;
+    captured.finish()?;
+    assert!(super::admission::admit(request, original_output, original_workspace, original_written).is_ok());
+    let count = cursor.word()?;
+    let mut result = Vec::new();
+    for _ in 0..count {
+        let mut output = original_output.to_vec();
+        let mut workspace = original_workspace.to_vec();
+        let mut written = original_written;
+        let operations = cursor.word()?;
+        for _ in 0..operations {
+            match cursor.word()? {
+                0 => xor(&mut output, &mut cursor)?,
+                1 => xor(&mut workspace, &mut cursor)?,
+                2 => written = u32::try_from(cursor.word()?)?,
+                3 => truncate(&mut output, &mut cursor)?,
+                4 => truncate(&mut workspace, &mut cursor)?,
+                5 => output.extend_from_slice(cursor.blob()?),
+                6 => workspace.extend_from_slice(cursor.blob()?),
+                7 => overwrite(&mut output, &mut cursor)?,
+                8 => overwrite(&mut workspace, &mut cursor)?,
+                _ => return Err(invalid("unknown admission mutation").into()),
+            }
+        }
+        result.push(u8::from(super::admission::admit(request, &output, &workspace, written).is_ok()));
+    }
+    cursor.finish()?;
+    Ok(result)
+}
+
+pub(crate) fn run(state: &PlannerJournalV1, mode: u64, kind: PlannerJournalKindV1,
+    identity: Digest32, payload: Digest32, query: PlannerJournalHeadV1, wire: &[u8],
+    operation: u8, mutations: &[u8]) -> Result<Vec<u8>> {
+    let request = request(state, mode, kind, identity, payload, query, wire)?;
+    match operation {
+        1 => capture(&request),
+        2 => admit(&request, mutations),
+        _ => Err(invalid("unknown admission driver operation").into()),
+    }
+}

@@ -2,8 +2,10 @@
 """Format repository sources or check that they are already formatted."""
 
 import argparse
+import hashlib
 import os
 import shlex
+import stat
 import subprocess
 import sys
 import json
@@ -18,6 +20,10 @@ from pathlib import Path
 
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
+
+
+def is_buildifier_input(path: Path | str) -> bool:
+    return is_bazel_source(path)
 
 
 @dataclass(frozen=True)
@@ -54,6 +60,24 @@ def rust_formatter_group(*, check: bool) -> FormatterGroup:
     return FormatterGroup("Rust", (command,))
 
 
+def is_bazel_source(path: Path | str) -> bool:
+    """Select Starlark inputs while preserving records, logs and prose."""
+    path = Path(path)
+    name = path.name
+    if path.suffix.lower() in {".json", ".log"}:
+        return False
+    return (
+        name in {"BUILD", "WORKSPACE", "MODULE.bazel"}
+        or name.endswith((".BUILD.bazel", ".MODULE.bazel", ".bzl", ".sky"))
+        or ".bzl." in name
+        or ".sky." in name
+        or (
+            name.startswith(("BUILD.", "WORKSPACE."))
+            and name.endswith((".bazel", ".bzl", ".sky", ".generated"))
+        )
+    )
+
+
 def buildifier_formatter_group(
     *, check: bool, paths: list[str] | None = None
 ) -> FormatterGroup:
@@ -65,19 +89,16 @@ def buildifier_formatter_group(
             cwd=REPO_ROOT,
         ).split(b"\0")
     )
+    format_paths = {os.fsdecode(path) for path in repository_files if path}
+    retained = retained_temporal_reference_paths(
+        format_paths
+    ) | retained_ndu_research_reference_paths(format_paths)
     buildifier_files: list[str] = []
     for encoded_path in repository_files:
         if not encoded_path:
             continue
         path = Path(os.fsdecode(encoded_path))
-        name = path.name
-        if (
-            name in {"BUILD", "WORKSPACE", "MODULE.bazel"}
-            or name.startswith(("BUILD.", "WORKSPACE."))
-            or name.endswith((".BUILD.bazel", ".MODULE.bazel", ".bzl", ".sky"))
-            or ".bzl." in name
-            or ".sky." in name
-        ):
+        if path.as_posix() not in retained and is_buildifier_input(path):
             buildifier_files.append(path.as_posix())
     buildifier_files.sort()
 
@@ -371,6 +392,754 @@ def formatting_configuration_changed(path: str, base: str | None = None) -> bool
     return previous != current
 
 
+def format_managed_lookup_drivers(
+    document: dict, directory: Path, names: set[str]
+) -> None:
+    """Admit v3 frozen originals while leaving its four authored drivers in scope."""
+    drivers = document.get("driver_sources")
+    if (
+        not isinstance(drivers, list)
+        or len(drivers) != len(names)
+        or any(
+            not isinstance(row, dict)
+            or set(row) != {"path", "bytes", "sha256"}
+            or not isinstance(row["path"], str)
+            or type(row["bytes"]) is not int
+            or row["bytes"] <= 0
+            or not isinstance(row["sha256"], str)
+            or len(row["sha256"]) != 64
+            or any(character not in "0123456789abcdef" for character in row["sha256"])
+            for row in drivers
+        )
+        or {row["path"] for row in drivers} != names
+    ):
+        raise ValueError("invalid retained Rust reference driver inventory")
+
+    # V3 explicitly permits rebinding only the authored drivers' byte count and
+    # SHA256 after normal formatting. Pin every other manifest field, including
+    # exact original Git identities, historical evidence and derived fragments.
+    immutable = {
+        **document,
+        "driver_sources": [{"path": row["path"]} for row in drivers],
+    }
+    canonical = json.dumps(
+        immutable, sort_keys=True, separators=(",", ":"), ensure_ascii=False
+    ).encode()
+    if hashlib.sha256(canonical).hexdigest() != (
+        "141a585edf21212684d771afe11d89ba6a617994aada4985d0ef731fc5e1618b"
+    ):
+        raise ValueError("retained Rust reference immutable authority differs")
+
+    for row in drivers:
+        source = REPO_ROOT / directory / row["path"]
+        if (
+            source.is_symlink()
+            or not source.is_file()
+            or not source.resolve().is_relative_to(REPO_ROOT.resolve())
+        ):
+            raise ValueError("invalid retained Rust reference driver path")
+
+    frozen = [
+        (Path(row["fixture"]), row)
+        for row in document["retained_original_source_files"]
+    ]
+    gates = [(directory / row["path"], row) for row in document["files"]]
+    for relative, row in [*frozen, *gates]:
+        source = REPO_ROOT / relative
+        if (
+            relative.is_absolute()
+            or ".." in relative.parts
+            or source.is_symlink()
+            or not source.is_file()
+            or not source.resolve().is_relative_to(REPO_ROOT.resolve())
+        ):
+            raise ValueError("invalid retained Rust reference source path")
+        raw = source.read_bytes()
+        blob = hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest()
+        if (
+            len(raw) != row["bytes"]
+            or hashlib.sha256(raw).hexdigest() != row["sha256"]
+            or ("git_blob" in row and blob != row["git_blob"])
+        ):
+            raise ValueError(f"retained Rust reference drift: {relative}")
+
+
+def retained_rust_reference_paths(paths: set[str]) -> set[str]:
+    """Keep byte-pinned lookup oracles unchanged, without exempting their directory."""
+    directory = Path("hia/tests/fixtures/tabular_grid_lookup")
+    names = {
+        "fixture.rs",
+        "lookup_common.rs",
+        "original_lookup.rs",
+        "original_types.rs",
+    }
+    selected = paths & {(directory / name).as_posix() for name in names}
+    if not selected:
+        return set()
+
+    manifest = REPO_ROOT / directory / "original-reference.json"
+    try:
+        document = json.loads(manifest.read_bytes())
+        if isinstance(document, dict) and document.get("schema") == (
+            "codex.hia.tabular-grid.original-rust-reference.v3"
+        ):
+            format_managed_lookup_drivers(document, directory, names)
+            return set()
+        if (
+            not isinstance(document, dict)
+            or document.get("schema")
+            != "codex.hia.tabular-grid.original-rust-reference.v1"
+            or not isinstance(document.get("files"), list)
+        ):
+            raise ValueError("invalid retained Rust reference manifest")
+        rows = {}
+        for row in document["files"]:
+            if not isinstance(row, dict) or not isinstance(row.get("path"), str):
+                raise ValueError("invalid retained Rust reference entry")
+            name = row["path"]
+            if Path(name).suffix != ".rs":
+                continue
+            if name not in names or name in rows:
+                raise ValueError("unexpected retained Rust reference entry")
+            rows[name] = row
+        if set(rows) != names:
+            raise ValueError("incomplete retained Rust reference manifest")
+        for path in sorted(selected):
+            source = REPO_ROOT / path
+            if not source.resolve().is_relative_to(REPO_ROOT.resolve()):
+                raise ValueError(f"Rust format input escapes repository: {path!r}")
+            data = source.read_bytes()
+            row = rows[source.name]
+            if (
+                type(row.get("bytes")) is not int
+                or len(data) != row["bytes"]
+                or hashlib.sha256(data).hexdigest() != row.get("sha256")
+            ):
+                raise ValueError(f"retained Rust reference drift: {path}")
+    except (OSError, json.JSONDecodeError) as error:
+        raise ValueError(f"cannot read retained Rust reference: {manifest}") from error
+    return selected
+
+
+def retained_intuition_rust_reference_paths(paths: set[str]) -> set[str]:
+    """Preserve the six pinned originals; authored framing stays format input."""
+    directory = Path("hia/tests/fixtures/intuition_calibrated")
+    originals = {
+        "calibrated": "codex-rs/hepta-intuition/src/calibrated.rs",
+        "intuition_lib": "codex-rs/hepta-intuition/src/lib.rs",
+        "types_bounded": "codex-rs/hepta-types/src/bounded.rs",
+        "types_digest": "codex-rs/hepta-types/src/digest.rs",
+        "types_fixed": "codex-rs/hepta-types/src/fixed.rs",
+        "types_identity": "codex-rs/hepta-types/src/identity.rs",
+    }
+    expected = {key: (directory / f"{key}_original.rs").as_posix() for key in originals}
+    selected = paths & set(expected.values())
+    if not selected:
+        return set()
+
+    manifest = REPO_ROOT / directory / "manifest.json"
+    try:
+        document = json.loads(manifest.read_bytes())
+        if (
+            not isinstance(document, dict)
+            or document.get("schema") != "codex.hia.intuition-calibrated-original.v1"
+            or document.get("revision") != "c9aecced79779485e57883d3e967137e7a887612"
+            or not isinstance(document.get("files"), dict)
+            or set(document["files"]) != set(originals)
+        ):
+            raise ValueError("invalid retained Intuition Rust reference manifest")
+        for key, path in expected.items():
+            row = document["files"][key]
+            if (
+                not isinstance(row, dict)
+                or row.get("path") != path
+                or row.get("original_path") != originals[key]
+            ):
+                raise ValueError("unexpected retained Intuition Rust reference entry")
+            source = REPO_ROOT / path
+            if not source.resolve().is_relative_to(REPO_ROOT.resolve()):
+                raise ValueError(f"Rust format input escapes repository: {path!r}")
+            data = source.read_bytes()
+            git_blob = hashlib.sha1(
+                b"blob " + str(len(data)).encode("ascii") + b"\0" + data
+            ).hexdigest()
+            if (
+                type(row.get("bytes")) is not int
+                or len(data) != row["bytes"]
+                or hashlib.sha256(data).hexdigest() != row.get("sha256")
+                or git_blob != row.get("git_blob")
+            ):
+                raise ValueError(f"retained Intuition Rust reference drift: {path}")
+    except (OSError, json.JSONDecodeError) as error:
+        raise ValueError(
+            f"cannot read retained Intuition Rust reference: {manifest}"
+        ) from error
+    return selected
+
+
+def retained_temporal_reference_paths(paths: set[str]) -> set[str]:
+    """Admit the complete pinned original before preserving its selected bytes."""
+    directory = Path("hia/tests/fixtures/neuron_temporal_trace")
+    originals = directory / "originals"
+    if not any(Path(path).is_relative_to(originals) for path in paths):
+        return set()
+
+    manifest = REPO_ROOT / directory / "manifest.json"
+    try:
+        raw = manifest.read_bytes()
+        if (
+            hashlib.sha256(raw).hexdigest()
+            != "5f0ce80bbe23d139ebc4b7084b90e33859a8fed97e5e601de070b74549dda69f"
+        ):
+            raise ValueError("retained Temporal reference manifest changed")
+        document = json.loads(raw)
+        if (
+            document.get("schema") != "codex.hia.neuron-temporal-trace-original.v1"
+            or document.get("revision") != "f7d5b6812f6352d71eb7e9fb9420356a25bba6ca"
+            or document.get("tree") != "8aa7c99c9796573bbdc9956a82708999cf3f8d33"
+            or document.get("file_count") != 303
+            or not isinstance(document.get("files"), dict)
+            or len(document["files"]) != 303
+        ):
+            raise ValueError("invalid retained Temporal reference manifest")
+        retained = set()
+        for relative, row in document["files"].items():
+            original = Path(relative)
+            if original.is_absolute() or ".." in original.parts:
+                raise ValueError("invalid retained Temporal reference path")
+            expected = (originals / original).as_posix()
+            fields = {"bytes", "fixture_path", "git_blob", "git_mode", "sha256"}
+            if not relative.startswith("codex-rs/third_party/getrandom-0.2.17/"):
+                fields |= {"source_path", "mode"}
+            if (
+                set(row) != fields
+                or row.get("source_path", relative) != relative
+                or row.get("fixture_path") != expected
+            ):
+                raise ValueError("unexpected retained Temporal reference entry")
+            source = REPO_ROOT / expected
+            if (
+                source.is_symlink()
+                or any(
+                    parent.is_symlink()
+                    for parent in source.parents
+                    if parent.is_relative_to(REPO_ROOT)
+                )
+                or not source.resolve().is_relative_to(REPO_ROOT.resolve())
+            ):
+                raise ValueError(f"retained Temporal reference symlink: {expected}")
+            before = source.stat()
+            if (
+                not stat.S_ISREG(before.st_mode)
+                or before.st_nlink != 1
+                or row.get("git_mode") not in ("100644", "100755")
+                or stat.S_IMODE(before.st_mode) != (int(row["git_mode"], 8) & 0o777)
+                or ("mode" in row and row["mode"] != stat.S_IMODE(before.st_mode))
+            ):
+                raise ValueError(f"retained Temporal reference mode: {expected}")
+            data = source.read_bytes()
+            after = source.stat()
+            fields = (
+                "st_dev",
+                "st_ino",
+                "st_mode",
+                "st_nlink",
+                "st_size",
+                "st_mtime_ns",
+                "st_ctime_ns",
+            )
+            if any(getattr(before, name) != getattr(after, name) for name in fields):
+                raise ValueError(
+                    f"retained Temporal reference changed while read: {expected}"
+                )
+            git_blob = hashlib.sha1(
+                b"blob " + str(len(data)).encode("ascii") + b"\0" + data
+            ).hexdigest()
+            if (
+                type(row.get("bytes")) is not int
+                or len(data) != row["bytes"]
+                or hashlib.sha256(data).hexdigest() != row.get("sha256")
+                or git_blob != row.get("git_blob")
+            ):
+                raise ValueError(f"retained Temporal reference drift: {expected}")
+            retained.add(expected)
+    except (OSError, json.JSONDecodeError) as error:
+        raise ValueError(
+            f"cannot read retained Temporal reference: {manifest}"
+        ) from error
+    return paths & retained
+
+
+def retained_ndu_research_reference_paths(paths: set[str]) -> set[str]:
+    """Preserve registered historical inputs after validating their complete freezes."""
+    root = Path("research/ndu_portfolio_continuation_20261229")
+    old_names = {
+        "basis/runtime/research_count_confidence_tests.rs",
+        "basis/runtime/research_time_uniform_confidence.rs",
+        "basis/runtime/research_time_uniform_confidence_tests.rs",
+        "source/research_drift_ledger.rs",
+        "source/research_drift_ledger_tests.rs",
+    }
+    freezes = (
+        (
+            "controlled_drift_ledger_v1",
+            "SOURCE_FREEZE_V1.json",
+            "payload_count",
+            "hepta.controlled-drift-ledger.source-freeze.v1",
+            "6f50987dab9f754eae9a131b68be80a1e97d8c25c67d300b3e607c6d7a0b4103",
+            24,
+            old_names,
+        ),
+        (
+            "restart_family_source_v1",
+            "SOURCE_FREEZE_V1.json",
+            "payload_count",
+            "hepta.restart-family.source-freeze.v1",
+            "55bbd720448140232b9bc08fe86046bd1229ccf84cdc5be2c0783756ebdd485d",
+            29,
+            {"basis/old_ledger/" + name for name in old_names}
+            | {
+                "source/research_restart_family.rs",
+                "source/research_restart_family_ops.rs",
+                "source/research_restart_family_tests.rs",
+                "source/research_restart_family_boundaries_tests.rs",
+            },
+        ),
+        (
+            "calibrated_history_d2_source_v1",
+            "SOURCE_FREEZE_V1.json",
+            "payload_count",
+            "hepta.research.calibrated-history.source-freeze.v1",
+            "3f2e5736d5aa25e9d470ef5127549819c8a4edf90d2ad374a04fd6e43a3edc35",
+            36,
+            {
+                "basis/main/moment_ndu.rs",
+                "basis/main/moment_ndu_enclosure.rs",
+                "basis/main/moment_ndu_interval.rs",
+                "basis/main/moment_ndu_range_v2.rs",
+                "basis/main/research_moment_graph.rs",
+                "basis/main/research_moment_graph_input.rs",
+                "basis/main/research_moment_history_types.rs",
+                "basis/main/work_control.rs",
+                "basis/occupancy/after/lib.rs",
+                "basis/occupancy/after/research_moment_graph.rs",
+                "basis/occupancy/after/research_weighted_occupancy.rs",
+                "basis/occupancy/after/research_weighted_occupancy_binding.rs",
+                "basis/occupancy/after/research_weighted_occupancy_core.rs",
+                "basis/occupancy/basis/BUILD.bazel",
+                "basis/occupancy/basis/stochastic_finite_ndu.rs",
+                "basis/occupancy/basis/types_digest.rs",
+                "overlay/codex-rs/hepta-bellman-operator/src/research_calibrated_history.rs",
+                "overlay/codex-rs/hepta-bellman-operator/src/research_calibrated_history_enumerate.rs",
+                "overlay/codex-rs/hepta-bellman-operator/src/research_calibrated_history_input.rs",
+                "overlay/codex-rs/hepta-bellman-operator/src/research_calibrated_history_numeric.rs",
+                "overlay/codex-rs/hepta-bellman-operator/src/research_calibrated_history_test_fixtures.rs",
+                "overlay/codex-rs/hepta-bellman-operator/src/research_calibrated_history_tests.rs",
+            },
+        ),
+        (
+            "weighted_occupancy_kernel_source_v1",
+            "FREEZE_V1.json",
+            "member_count_excluding_this_freeze",
+            "hepta.occupancy.d2.source-freeze.v1",
+            "609278dcb875fb9eaf5703af65498de8bf6453b390c2eeb9e2c1d11cec07618f",
+            31,
+            {
+                "after/lib.rs",
+                "after/research_moment_graph.rs",
+                "after/research_weighted_occupancy.rs",
+                "after/research_weighted_occupancy_binding.rs",
+                "after/research_weighted_occupancy_core.rs",
+                "after/research_weighted_occupancy_tests.rs",
+                "basis/BUILD.bazel",
+                "basis/moment_ndu.rs",
+                "basis/neuron_cell_kernel.rs",
+                "basis/neuron_cell_types.rs",
+                "basis/neuron_inference_control.rs",
+                "basis/research_moment_graph_input.rs",
+                "basis/research_moment_history_types.rs",
+                "basis/stochastic_finite_ndu.rs",
+                "basis/types_digest.rs",
+                "basis/work_control.rs",
+                "before/lib.rs",
+                "before/research_moment_graph.rs",
+            },
+        ),
+        (
+            "hia_process_record_observe_source_v1",
+            "ROOT_PUBLICATION_HANDOFF_V1.json",
+            "payload_files",
+            "hepta.process-record-observe.root-source-preparation-handoff.v1",
+            "76f2810e3cb8f8f31976ffa391bbbe8d47cf3e6e8ff8a7aeb9b3d4fe60a9e797",
+            34,
+            {
+                "integrated/after/src/mcp/runtime/jobs.rs",
+                "integrated/after/src/mcp/runtime/jobs_inventory_source.rs",
+                "integrated/after/src/mcp/server.rs",
+                "integrated/after/src/mcp/server_tests.rs",
+                "integrated/before/src/mcp/runtime/jobs.rs",
+                "integrated/before/src/mcp/runtime/jobs_inventory_source.rs",
+                "integrated/before/src/mcp/server.rs",
+                "integrated/before/src/mcp/server_tests.rs",
+                "source_packet/source/src/mcp/runtime/jobs_record_observe.rs",
+                "source_packet/source/src/mcp/runtime/jobs_record_observe_tests.rs",
+                "source_packet/source/src/mcp/server_process_record_observe_tests.rs",
+            },
+        ),
+        (
+            "terminal_kernel_coherence_source_v1",
+            "PUBLICATION_HANDOFF_V1.json",
+            "payload_count",
+            "hepta.source.publication_handoff.v1",
+            "3f3b0ff5616171f1265b1bd8fd476089817e5fb341f221f8dcec22c31484744d",
+            24,
+            {
+                "after/codex-rs/hepta-bellman-operator/src/lib.rs",
+                "before/codex-rs/hepta-bellman-operator/src/lib.rs",
+                "overlay/codex-rs/hepta-bellman-operator/src/research_terminal_kernel.rs",
+                "overlay/codex-rs/hepta-bellman-operator/src/research_terminal_kernel_check.rs",
+                "overlay/codex-rs/hepta-bellman-operator/src/research_terminal_kernel_driver.rs",
+                "overlay/codex-rs/hepta-bellman-operator/src/research_terminal_kernel_test_fixtures.rs",
+                "overlay/codex-rs/hepta-bellman-operator/src/research_terminal_kernel_tests.rs",
+            },
+        ),
+        (
+            "time_uniform_confidence_actual_v1",
+            "PUBLICATION_INDEX_V1.json",
+            "files_excluding_this_index",
+            "hepta.frozen-actual-publication-index.v1",
+            "5e1f37bd1900e1ee1e5edc84602037917184cbe9dd88e3cb85d658816fc8e857",
+            114,
+            {
+                "format_originals/formatted/codex-rs/hepta-bellman-operator/src/lib.rs",
+                "format_originals/formatted/codex-rs/hepta-bellman-operator/src/research_count_confidence.rs",
+                "format_originals/formatted/codex-rs/hepta-bellman-operator/src/research_count_confidence_tests.rs",
+                "format_originals/formatted/codex-rs/hepta-bellman-operator/src/research_time_uniform_confidence.rs",
+                "format_originals/formatted/codex-rs/hepta-bellman-operator/src/research_time_uniform_confidence_tests.rs",
+                "frozen_source_v2/basis/fixed_n/source/research_count_confidence.rs",
+                "frozen_source_v2/basis/fixed_n/source/research_count_confidence_tests.rs",
+                "frozen_source_v2/source/research_time_uniform_confidence.rs",
+                "frozen_source_v2/source/research_time_uniform_confidence_tests.rs",
+            },
+        ),
+    )
+    retained = set()
+    for directory, manifest_name, count_field, schema, digest, count, names in freezes:
+        directory = root / directory
+        selected = paths & {(directory / name).as_posix() for name in names}
+        if not selected:
+            continue
+        manifest = REPO_ROOT / directory / manifest_name
+        try:
+            raw = manifest.read_bytes()
+            if hashlib.sha256(raw).hexdigest() != digest:
+                raise ValueError(f"retained NDU research manifest changed: {manifest}")
+            document = json.loads(raw)
+            if (
+                document.get("schema") != schema
+                or document.get(count_field) != count
+                or len(document.get("files", ())) != count
+            ):
+                raise ValueError("invalid retained NDU research freeze")
+            rows = {row["path"]: row for row in document["files"]}
+            if len(rows) != count or not names <= rows.keys():
+                raise ValueError("incomplete retained NDU research inventory")
+            # Validate every original payload, including unselected dependencies
+            # and review inputs. Rebinding the manifest cannot authorize drift.
+            for relative, row in rows.items():
+                original = Path(relative)
+                source = REPO_ROOT / directory / original
+                if (
+                    original.is_absolute()
+                    or ".." in original.parts
+                    or source.is_symlink()
+                    or any(
+                        parent.is_symlink()
+                        for parent in source.parents
+                        if parent.is_relative_to(REPO_ROOT)
+                    )
+                    or not source.resolve().is_relative_to(REPO_ROOT.resolve())
+                ):
+                    raise ValueError(f"retained NDU research symlink/path: {source}")
+                before = source.stat()
+                if not stat.S_ISREG(before.st_mode) or before.st_nlink != 1:
+                    raise ValueError(f"retained NDU research file kind: {source}")
+                data = source.read_bytes()
+                after = source.stat()
+                fields = (
+                    "st_dev",
+                    "st_ino",
+                    "st_mode",
+                    "st_nlink",
+                    "st_size",
+                    "st_mtime_ns",
+                    "st_ctime_ns",
+                )
+                if any(
+                    getattr(before, field) != getattr(after, field) for field in fields
+                ):
+                    raise ValueError(
+                        f"retained NDU research changed while read: {source}"
+                    )
+                blob = hashlib.sha1(
+                    b"blob " + str(len(data)).encode("ascii") + b"\0" + data
+                ).hexdigest()
+                if (
+                    type(row.get("bytes")) is not int
+                    or len(data) != row["bytes"]
+                    or hashlib.sha256(data).hexdigest() != row.get("sha256")
+                    or ("git_blob" in row and blob != row["git_blob"])
+                ):
+                    raise ValueError(f"retained NDU research drift: {source}")
+            retained.update(selected)
+        except (OSError, json.JSONDecodeError) as error:
+            raise ValueError(
+                f"cannot read retained NDU research: {manifest}"
+            ) from error
+    return retained
+
+
+def retained_recorded_replay_reference_paths(paths: set[str]) -> set[str]:
+    """Keep only declared historical replay inputs after validating every payload."""
+    q32 = Path(
+        "research/ndu_portfolio_continuation_20261229/"
+        "ordinary_leaf_q32_actual_v1/actual_originals/q32_bridge/source"
+    )
+    runtime = Path("tools/hcsn/hia_feedback_field_20261230_r11/runtime_recovery")
+    formatted_names = {
+        "src/mcp/runtime/jobs.rs",
+        "src/mcp/runtime/jobs_inventory_source.rs",
+        "src/mcp/runtime/jobs_record_observe.rs",
+        "src/mcp/runtime/jobs_record_observe_tests.rs",
+        "src/mcp/server.rs",
+        "src/mcp/server_tests.rs",
+        "src/mcp/server_process_record_observe_tests.rs",
+    }
+    hex_names = {
+        "src/mcp/runtime/jobs_record_observe.rs",
+        "src/mcp/runtime/jobs_record_observe_tests.rs",
+    }
+    cell_review = Path("research/cell_system_review_20261231")
+    mixed = cell_review / "mixed_kernel_r1"
+    targeted = cell_review / "native_readiness_targeted_3p2_r1"
+    mixed_names = {
+        "source/cell_mixed.rs",
+        "source/cell_phase_belief_journal_tests.rs",
+        "source/cell_phase_mixed_journal_tests.rs",
+        "source/cell_phase_mixed_recovery_tests.rs",
+        "source/cell_program_journal_tests.rs",
+        "source/cell_program_mixed_journal_tests.rs",
+        "source/cell_temporal_v2_mixed_tests.rs",
+        "source/cell_typed_readback_tests.rs",
+    }
+    catalogs = (
+        (
+            q32,
+            q32 / "SOURCE_FREEZE_V1.json",
+            7446,
+            "7185ea15f60a9a6b16729459a77efe8b7cdbae47d4ac73c10061a891599f82df",
+            "hepta.p256-mp1-q32.source-freeze.v1",
+            "members",
+            21,
+            {
+                "basis/rust/research_ndu_portfolio_before_runtime_fmt.rs",
+                "basis/rust/wsp_fixed.rs",
+            },
+        ),
+        (
+            runtime / "formatted_source",
+            runtime / "FORMATTED_SOURCE_MANIFEST.json",
+            4272,
+            "3b7f18950ee28eadd45d618f73a156e18c25eaabf82bc287e9bfe325d93184e1",
+            "hepta.hcsn.observer.formatted-source-manifest.v1",
+            "formatted",
+            7,
+            formatted_names,
+        ),
+        (
+            runtime,
+            runtime / "HEXFIX_REVISION.json",
+            2116,
+            "f57f998250057165149fcca454aebdb9313563244d48f498ec0f67958244ba7d",
+            "hepta.hcsn.observer.hex-compatibility-revision.v1",
+            "hex",
+            5,
+            {"hexfix_source/" + name for name in hex_names} | {"hex_format_check.rs"},
+        ),
+        (
+            runtime / "qualification_pocket4_a2ddeab4_failed",
+            runtime / "qualification_pocket4_a2ddeab4_failed/PUBLICATION_MANIFEST.json",
+            7083,
+            "1525ff057212fe5e29afbeaaa81782cfce7c04724361965e1938f5041407267d",
+            "hepta.hcsn.observer.hexfix-failure-publication.v1",
+            "public",
+            15,
+            {"hex_format_check.rs"},
+        ),
+        (
+            mixed,
+            mixed / "FORMATTED_SOURCE_CANDIDATE.json",
+            4960,
+            "a32841e0eaa59af68237dc9b0979a0e1bd1d5c4a6087f10d2d29a8aa0ba4f728",
+            "hepta.cell-mixed.formatted-source-candidate.v1",
+            "mixed_review",
+            8,
+            mixed_names,
+        ),
+        (
+            targeted,
+            targeted / "TARGETED_3P2_R1_FIXTURE_SOURCE_MANIFEST.json",
+            1006,
+            "785252ab8a530b97a5e807d35598978b2d02afb92240667f1d701f7a708ab694",
+            "hepta.native-readiness.targeted-3p2.fixture-source.v1",
+            "targeted_fixture",
+            3,
+            {
+                "shared_terminal_runtime_test_support.before.rs",
+                "shared_terminal_runtime_test_support.candidate.rs",
+            },
+        ),
+    )
+
+    def signature(info):
+        return (
+            info.st_dev,
+            info.st_ino,
+            info.st_mode,
+            info.st_uid,
+            info.st_gid,
+            info.st_nlink,
+            info.st_size,
+            info.st_mtime_ns,
+            info.st_ctime_ns,
+        )
+
+    def read(relative: Path, size: int) -> bytes:
+        source = REPO_ROOT / relative
+        if (
+            relative.is_absolute()
+            or ".." in relative.parts
+            or "\\" in relative.as_posix()
+            or source.is_symlink()
+            or any(
+                parent.is_symlink()
+                for parent in source.parents
+                if parent.is_relative_to(REPO_ROOT)
+            )
+            or not source.resolve().is_relative_to(REPO_ROOT.resolve())
+        ):
+            raise ValueError(f"recorded replay symlink/path: {source}")
+        before = source.lstat()
+        if not stat.S_ISREG(before.st_mode) or before.st_nlink != 1:
+            raise ValueError(f"recorded replay file kind: {source}")
+        if type(size) is not int or before.st_size != size:
+            raise ValueError(f"recorded replay drift: {source}")
+        flags = os.O_RDONLY
+        for name in ("O_CLOEXEC", "O_NOFOLLOW", "O_NONBLOCK"):
+            flags |= getattr(os, name, 0)
+        with os.fdopen(os.open(source, flags), "rb") as stream:
+            if signature(os.fstat(stream.fileno())) != signature(before):
+                raise ValueError(f"recorded replay changed before reading: {source}")
+            data = stream.read(size + 1)
+            after = os.fstat(stream.fileno())
+        if signature(after) != signature(before) or signature(
+            source.lstat()
+        ) != signature(before):
+            raise ValueError(f"recorded replay changed while reading: {source}")
+        if len(data) != size:
+            raise ValueError(f"recorded replay drift: {source}")
+        return data
+
+    retained = set()
+    for directory, manifest, size, pin, schema, layout, count, names in catalogs:
+        selected = paths & {(directory / name).as_posix() for name in names}
+        if not selected:
+            continue
+        try:
+            raw = read(manifest, size)
+            if hashlib.sha256(raw).hexdigest() != pin:
+                raise ValueError(f"recorded replay manifest changed: {manifest}")
+            document = json.loads(raw)
+            if document.get("schema") != schema:
+                raise ValueError(f"invalid recorded replay manifest: {manifest}")
+            if layout == "members":
+                members = document["members"]
+                rows = {row["path"]: row for row in members}
+                if document["members_count"] != count or len(members) != count:
+                    raise ValueError("incomplete recorded replay members")
+            elif layout == "formatted":
+                rows = document["files"]
+                if (
+                    set(rows) != formatted_names
+                    or document["source_identity_recheck"]["source_files"] != rows
+                ):
+                    raise ValueError("incomplete recorded formatted source")
+            elif layout == "hex":
+                changes = document["changes"]
+                if set(changes) != hex_names:
+                    raise ValueError("incomplete recorded hex revision")
+                rows = {
+                    "hexfix_source/" + name: row["after"]
+                    for name, row in changes.items()
+                }
+                rows.update(
+                    ("formatted_source/" + name, row["before"])
+                    for name, row in changes.items()
+                )
+                rows["hex_format_check.rs"] = document["standard_library_format_check"]
+            elif layout == "mixed_review":
+                members = document["files"]
+                rows = {
+                    Path(row["publication_path"]).relative_to(directory).as_posix(): row
+                    for row in members
+                }
+                if (
+                    len(members) != count
+                    or set(rows) != mixed_names
+                    or document["source_qualification"][
+                        "candidate_rust_compilation_completed"
+                    ]
+                    is not False
+                    or document["source_qualification"]["clippy_completed"] is not False
+                ):
+                    raise ValueError("incomplete recorded mixed review source")
+            elif layout == "targeted_fixture":
+                if (
+                    document["path"]
+                    != "codex-rs/hepta-agentd/src/shared_terminal_runtime_test_support.rs"
+                    or document["current_main_qualification"] is not False
+                    or document["production_change"] is not False
+                ):
+                    raise ValueError("invalid recorded targeted fixture source")
+                rows = {
+                    "shared_terminal_runtime_test_support.before.rs": document[
+                        "before"
+                    ],
+                    "shared_terminal_runtime_test_support.candidate.rs": document[
+                        "candidate"
+                    ],
+                    "READINESS_FIX_R0.patch": document["patch"],
+                }
+            else:
+                rows = document["public_member_hashes"]
+            if len(rows) != count or not names <= rows.keys():
+                raise ValueError("incomplete recorded replay inventory")
+            for relative, row in rows.items():
+                data = read(directory / relative, row["bytes"])
+                blob = hashlib.sha1(
+                    b"blob " + str(len(data)).encode("ascii") + b"\0" + data
+                ).hexdigest()
+                if (
+                    hashlib.sha256(data).hexdigest() != row["sha256"]
+                    or blob != row["git_blob"]
+                ):
+                    raise ValueError(f"recorded replay drift: {directory / relative}")
+            retained.update(selected)
+        except (OSError, KeyError, TypeError, json.JSONDecodeError) as error:
+            raise ValueError(f"cannot read recorded replay: {manifest}") from error
+    return retained
+
+
 def rust_configuration_scope(paths: list[str]) -> list[str]:
     """Expand changed Rust configuration to its subtree, never unrelated crates.
 
@@ -401,12 +1170,21 @@ def rust_configuration_scope(paths: list[str]) -> list[str]:
                 raise ValueError(f"Rust format input escapes repository: {value!r}")
             if target.is_file():
                 selected.add(value)
-    return sorted(selected)
+    return sorted(
+        selected
+        - retained_rust_reference_paths(selected)
+        - retained_intuition_rust_reference_paths(selected)
+        - retained_temporal_reference_paths(selected)
+        - retained_ndu_research_reference_paths(selected)
+        - retained_recorded_replay_reference_paths(selected)
+    )
 
 
 def scoped_formatter_groups(
     paths: list[str], *, check: bool, base: str | None = None
 ) -> tuple[FormatterGroup, ...]:
+    retained = retained_temporal_reference_paths(set(paths))
+    paths = [path for path in paths if path not in retained]
     groups = []
     if "justfile" in paths:
         groups.append(just_formatter_group(check=check))
@@ -423,15 +1201,9 @@ def scoped_formatter_groups(
                 ),
             )
         )
-    build = [
-        path
-        for path in paths
-        if Path(path).name in {"BUILD", "WORKSPACE", "MODULE.bazel"}
-        or Path(path).name.startswith(("BUILD.", "WORKSPACE."))
-        or path.endswith((".BUILD.bazel", ".MODULE.bazel", ".bzl", ".sky"))
-        or ".bzl." in Path(path).name
-        or ".sky." in Path(path).name
-    ]
+    build = [path for path in paths if is_buildifier_input(path)]
+    frozen_builds = retained_ndu_research_reference_paths(set(build))
+    build = [path for path in build if path not in frozen_builds]
     if build:
         groups.append(buildifier_formatter_group(check=check, paths=build))
     for roots, factory in (

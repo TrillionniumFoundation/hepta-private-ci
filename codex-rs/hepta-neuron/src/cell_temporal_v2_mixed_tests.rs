@@ -56,7 +56,13 @@ impl CellInputEncoderV1<CellMixedKernelV1> for VersionEncoders {
         if query.encoder_digest == d("trace-v1-input") {
             let checkpoint = match query.checkpoint {
                 Some(CellMixedCheckpointV1::Temporal(value)) => Some(value.as_ref()),
-                Some(CellMixedCheckpointV1::Sparse(_) | CellMixedCheckpointV1::TemporalV2(_)) => {
+                Some(
+                    CellMixedCheckpointV1::Sparse(_)
+                    | CellMixedCheckpointV1::TemporalV2(_)
+                    | CellMixedCheckpointV1::Program(_)
+                    | CellMixedCheckpointV1::PhaseBelief(_)
+                    | CellMixedCheckpointV1::PhasePairProgram(_),
+                ) => {
                     return Err(CellExecutionError::StateTransitionRejected);
                 }
                 None => None,
@@ -71,7 +77,13 @@ impl CellInputEncoderV1<CellMixedKernelV1> for VersionEncoders {
         } else if query.encoder_digest == d("trace-v2-input") {
             let checkpoint = match query.checkpoint {
                 Some(CellMixedCheckpointV1::TemporalV2(value)) => Some(value.as_ref()),
-                Some(CellMixedCheckpointV1::Sparse(_) | CellMixedCheckpointV1::Temporal(_)) => {
+                Some(
+                    CellMixedCheckpointV1::Sparse(_)
+                    | CellMixedCheckpointV1::Temporal(_)
+                    | CellMixedCheckpointV1::Program(_)
+                    | CellMixedCheckpointV1::PhaseBelief(_)
+                    | CellMixedCheckpointV1::PhasePairProgram(_),
+                ) => {
                     return Err(CellExecutionError::StateTransitionRejected);
                 }
                 None => None,
@@ -86,7 +98,13 @@ impl CellInputEncoderV1<CellMixedKernelV1> for VersionEncoders {
         } else if query.encoder_digest == d("encoder") {
             let checkpoint = match query.checkpoint {
                 Some(CellMixedCheckpointV1::Sparse(value)) => Some(value.as_ref()),
-                Some(CellMixedCheckpointV1::Temporal(_) | CellMixedCheckpointV1::TemporalV2(_)) => {
+                Some(
+                    CellMixedCheckpointV1::Temporal(_)
+                    | CellMixedCheckpointV1::TemporalV2(_)
+                    | CellMixedCheckpointV1::Program(_)
+                    | CellMixedCheckpointV1::PhaseBelief(_)
+                    | CellMixedCheckpointV1::PhasePairProgram(_),
+                ) => {
                     return Err(CellExecutionError::StateTransitionRejected);
                 }
                 None => None,
@@ -182,7 +200,7 @@ fn sparse_v1_and_v2_reopen_in_one_journal_without_changing_checkpoint_kinds() {
     };
     assert!(state.trace_q61()[0] > 0);
     assert_eq!(state.trace_q24().collect::<Vec<_>>(), vec![0, 0]);
-    let bytes = checked(std::fs::read(fixture.0.join("mixed-versions")));
+    let bytes = journal_bytes(&mut owner);
     drop(owner);
     let mut owner = open_versions(&fixture, table.clone());
     let restored: Vec<_> = table
@@ -190,10 +208,7 @@ fn sparse_v1_and_v2_reopen_in_one_journal_without_changing_checkpoint_kinds() {
         .map(|spec| checked(owner.snapshot(&spec.scope)))
         .collect();
     assert_eq!(restored, snapshots);
-    assert_eq!(
-        checked(std::fs::read(fixture.0.join("mixed-versions"))),
-        bytes
-    );
+    assert_eq!(journal_bytes(&mut owner), bytes);
     assert_eq!(
         (
             model.trace.calls,

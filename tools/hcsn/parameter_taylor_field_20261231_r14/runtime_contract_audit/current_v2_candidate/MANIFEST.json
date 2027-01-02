@@ -1,0 +1,331 @@
+{
+  "schema": "hepta.hcsn.r14.current-source-recovery-candidate.v2",
+  "deployed": false,
+  "executed": false,
+  "scientific_replay": false,
+  "inputs": {
+    "cpu600_stage_contract_v1.py": {
+      "bytes": 28121,
+      "sha256": "bfc2c8f54264fffe4b149a21e5d490dfa1590f1a6125920d694ceaf0c2f2aa6a"
+    },
+    "cpu600_stage_io_v1.py": {
+      "bytes": 26459,
+      "sha256": "bb3b5e505dc34bca5560a61be0337b8eaa1d927dc385460658be6ade22a547c8"
+    },
+    "cpu600_stage_backend_v1.py": {
+      "bytes": 7513,
+      "sha256": "9ce2d209756498747fae265d7b0cc94f88b05648fc4382757a744e35d47ce845"
+    },
+    "cpu600_stage_control_v1.py": {
+      "bytes": 15812,
+      "sha256": "f69f62bc17b50f27cf8bc6c59d68c67a694f080404f8310f6f23943ff6cfa245"
+    },
+    "cpu600_stage_router_v1.py": {
+      "bytes": 12714,
+      "sha256": "e27dd3f6904b9edfd1b323bd0db01bd2c579b27095787cc9ea3235aa800947ca"
+    },
+    "hepta_compute_base.py": {
+      "bytes": 144607,
+      "sha256": "63ec061e19a68196d5fa691f6f81b85565a27551aaf1a5bf987bacc4e8da902f"
+    },
+    "hepta_compute_adoption.py": {
+      "bytes": 27808,
+      "sha256": "577806530f4428a47b3fd2e6349cbfc2584a4951ec94e4228d194c260e15de2d"
+    },
+    "manage_colab.py": {
+      "bytes": 80372,
+      "sha256": "1235eeaae7e373d1fef49b3ce977853757b953842d4a1d5d8312ee3cf36c1964"
+    }
+  },
+  "outputs": {
+    "cpu600_stage_current_contract_v2.py": {
+      "bytes": 28207,
+      "sha256": "70d58b117fb4ae05d2bac83ace03eda1689dc03ba8bc4780c6deacd79420c09c"
+    },
+    "cpu600_stage_current_io_v2.py": {
+      "bytes": 26467,
+      "sha256": "f487f08e01504052df82f0b033c80e10117824b19713606dca848727f96c19a8"
+    },
+    "cpu600_stage_current_backend_v2.py": {
+      "bytes": 7521,
+      "sha256": "4be567833245291755264b9c24c0b0037123dffec3513f7fc993bec8659a016b"
+    },
+    "cpu600_stage_current_control_v2.py": {
+      "bytes": 15909,
+      "sha256": "2e24217d1791b8106fa52766a2c378e728c12b08f73e8090e3af07fe583fb20f"
+    },
+    "cpu600_stage_current_router_v2.py": {
+      "bytes": 12812,
+      "sha256": "c8f8378de6824ed1c492b293962349223273fbd5912a165dc2e605a2e6995499"
+    },
+    "hepta_compute_base.py": {
+      "bytes": 146060,
+      "sha256": "9dc94660cb4a2b2a572bcba75f8b9541e3992bcc012322b8f769a21cbee332b5"
+    },
+    "hepta_compute_adoption.py": {
+      "bytes": 28200,
+      "sha256": "3d6a73c16a8127d126a5cdd04ea14dcb895c36eb088744a33bafba34cd314db7"
+    },
+    "manage_colab.py": {
+      "bytes": 81398,
+      "sha256": "5a792ac7d28c7c69a83cf820fe9403d743825195de9ac9e1763243759692b3a0"
+    }
+  },
+  "transforms": [
+    {
+      "output": "cpu600_stage_current_contract_v2.py",
+      "from": "\"cpu600_stage_close_v1\"",
+      "to": "\"cpu600_stage_close_current_v2\"",
+      "count": 2
+    },
+    {
+      "output": "cpu600_stage_current_contract_v2.py",
+      "from": "\"CLOSED_CPU600_PRE_SCIENCE\"",
+      "to": "\"CLOSED_CPU600_PRE_SCIENCE_CURRENT_V2\"",
+      "count": 1
+    },
+    {
+      "output": "cpu600_stage_current_contract_v2.py",
+      "from": "\"hepta-colab-cpu600-stage-close-v1\"",
+      "to": "\"hepta-colab-cpu600-stage-close-current-v2\"",
+      "count": 1
+    },
+    {
+      "output": "cpu600_stage_current_contract_v2.py",
+      "from": "\"88cd82b7cf72fe78644b87246a14e0b123224358f9d6f53a560eb3fef0d9a00c\"",
+      "to": "\"491247ea4b3c57d1df63227badc12176eb8567ad290e10d3a829e2b06fe44756\"",
+      "count": 1
+    },
+    {
+      "output": "cpu600_stage_current_contract_v2.py",
+      "from": "\"80b94654b31fb659a1468f4ffa634ce31f99f13308275684da6c0ed74fa37171\"",
+      "to": "\"2943b41378097ca035410fd9d60b1f8e9b565ab390236b19e0af86ce4fa766b3\"",
+      "count": 1
+    },
+    {
+      "output": "cpu600_stage_current_contract_v2.py",
+      "from": "need(type(record) is dict and not record.get(\"adoption\")",
+      "to": "need(type(record) is dict and not record.get(\"adoption\")\n         and \"cpu600_stage_close_v1\" not in record",
+      "count": 1
+    },
+    {
+      "output": "cpu600_stage_current_io_v2.py",
+      "from": "cpu600_stage_contract_v1",
+      "to": "cpu600_stage_current_contract_v2",
+      "count": 1
+    },
+    {
+      "output": "cpu600_stage_current_backend_v2.py",
+      "from": "cpu600_stage_contract_v1",
+      "to": "cpu600_stage_current_contract_v2",
+      "count": 1
+    },
+    {
+      "output": "cpu600_stage_current_control_v2.py",
+      "from": "cpu600_stage_contract_v1",
+      "to": "cpu600_stage_current_contract_v2",
+      "count": 2
+    },
+    {
+      "output": "cpu600_stage_current_control_v2.py",
+      "from": "cpu600_stage_io_v1",
+      "to": "cpu600_stage_current_io_v2",
+      "count": 2
+    },
+    {
+      "output": "cpu600_stage_current_control_v2.py",
+      "from": "cpu600_stage_backend_v1",
+      "to": "cpu600_stage_current_backend_v2",
+      "count": 2
+    },
+    {
+      "output": "cpu600_stage_current_control_v2.py",
+      "from": "cpu600_stage_control_v1",
+      "to": "cpu600_stage_current_control_v2",
+      "count": 1
+    },
+    {
+      "output": "cpu600_stage_current_control_v2.py",
+      "from": "\"stage-plan-cpu600-close\"",
+      "to": "\"stage-plan-cpu600-close-current-v2\"",
+      "count": 1
+    },
+    {
+      "output": "cpu600_stage_current_control_v2.py",
+      "from": "\"stage-close-cpu600\"",
+      "to": "\"stage-close-cpu600-current-v2\"",
+      "count": 1
+    },
+    {
+      "output": "cpu600_stage_current_control_v2.py",
+      "from": "\"stage-inspect-cpu600-close\"",
+      "to": "\"stage-inspect-cpu600-close-current-v2\"",
+      "count": 1
+    },
+    {
+      "output": "cpu600_stage_current_control_v2.py",
+      "from": "\"cpu600-stage-close-v1\"",
+      "to": "\"cpu600-stage-close-current-v2\"",
+      "count": 1
+    },
+    {
+      "output": "cpu600_stage_current_router_v2.py",
+      "from": "cpu600_stage_contract_v1",
+      "to": "cpu600_stage_current_contract_v2",
+      "count": 1
+    },
+    {
+      "output": "cpu600_stage_current_router_v2.py",
+      "from": "cpu600_stage_io_v1",
+      "to": "cpu600_stage_current_io_v2",
+      "count": 1
+    },
+    {
+      "output": "cpu600_stage_current_router_v2.py",
+      "from": "\"plan-close-private-stage-cpu600\"",
+      "to": "\"plan-close-private-stage-cpu600-current-v2\"",
+      "count": 1
+    },
+    {
+      "output": "cpu600_stage_current_router_v2.py",
+      "from": "\"close-private-stage-cpu600\"",
+      "to": "\"close-private-stage-cpu600-current-v2\"",
+      "count": 1
+    },
+    {
+      "output": "cpu600_stage_current_router_v2.py",
+      "from": "\"inspect-close-private-stage-cpu600\"",
+      "to": "\"inspect-close-private-stage-cpu600-current-v2\"",
+      "count": 1
+    },
+    {
+      "output": "cpu600_stage_current_router_v2.py",
+      "from": "\"stage-plan-cpu600-close\"",
+      "to": "\"stage-plan-cpu600-close-current-v2\"",
+      "count": 1
+    },
+    {
+      "output": "cpu600_stage_current_router_v2.py",
+      "from": "\"stage-close-cpu600\"",
+      "to": "\"stage-close-cpu600-current-v2\"",
+      "count": 1
+    },
+    {
+      "output": "cpu600_stage_current_router_v2.py",
+      "from": "\"stage-inspect-cpu600-close\"",
+      "to": "\"stage-inspect-cpu600-close-current-v2\"",
+      "count": 1
+    },
+    {
+      "output": "cpu600_stage_current_router_v2.py",
+      "from": "\"cpu600-close-v1\"",
+      "to": "\"cpu600-close-current-v2\"",
+      "count": 2
+    },
+    {
+      "output": "hepta_compute_base.py",
+      "from": "\"CLOSED_CPU600_PRE_SCIENCE\"}",
+      "to": "\"CLOSED_CPU600_PRE_SCIENCE\", \"CLOSED_CPU600_PRE_SCIENCE_CURRENT_V2\"}",
+      "count": 1
+    },
+    {
+      "output": "hepta_compute_base.py",
+      "from": "    def cpu600_stage_close(self, command, request_id, expected_plan=None):\n        from cpu600_stage_router_v1 import operate\n        return operate(self, command, request_id, expected_plan)",
+      "to": "    def cpu600_stage_close(self, command, request_id, expected_plan=None):\n        if command in (\"plan-close-private-stage-cpu600-current-v2\",\n                       \"close-private-stage-cpu600-current-v2\",\n                       \"inspect-close-private-stage-cpu600-current-v2\"):\n            from cpu600_stage_current_router_v2 import operate\n        else:\n            from cpu600_stage_router_v1 import operate\n        return operate(self, command, request_id, expected_plan)",
+      "count": 1
+    },
+    {
+      "output": "hepta_compute_base.py",
+      "from": "        if \"cpu600_stage_close_v1\" in record:\n            from cpu600_stage_contract_v1 import retained_normal\n            retained_normal(record)\n            return False",
+      "to": "        if \"cpu600_stage_close_current_v2\" in record:\n            from cpu600_stage_current_contract_v2 import retained_normal\n            retained_normal(record)\n            return False\n        if \"cpu600_stage_close_v1\" in record:\n            from cpu600_stage_contract_v1 import retained_normal\n            retained_normal(record)\n            return False",
+      "count": 1
+    },
+    {
+      "output": "hepta_compute_base.py",
+      "from": "            if \"cpu600_stage_close_v1\" in record:\n                from cpu600_stage_contract_v1 import retained_normal\n                return retained_normal(record)",
+      "to": "            if \"cpu600_stage_close_current_v2\" in record:\n                from cpu600_stage_current_contract_v2 import retained_normal\n                return retained_normal(record)\n            if \"cpu600_stage_close_v1\" in record:\n                from cpu600_stage_contract_v1 import retained_normal\n                return retained_normal(record)",
+      "count": 3
+    },
+    {
+      "output": "hepta_compute_base.py",
+      "from": "(\"plan-close-private-stage-cpu600\", \"close-private-stage-cpu600\", \"inspect-close-private-stage-cpu600\")",
+      "to": "(\"plan-close-private-stage-cpu600\", \"close-private-stage-cpu600\", \"inspect-close-private-stage-cpu600\",\n                 \"plan-close-private-stage-cpu600-current-v2\", \"close-private-stage-cpu600-current-v2\",\n                 \"inspect-close-private-stage-cpu600-current-v2\")",
+      "count": 2
+    },
+    {
+      "output": "hepta_compute_base.py",
+      "from": "if name != \"plan-close-private-stage-cpu600\":",
+      "to": "if name not in (\"plan-close-private-stage-cpu600\", \"plan-close-private-stage-cpu600-current-v2\"):",
+      "count": 1
+    },
+    {
+      "output": "hepta_compute_adoption.py",
+      "from": "(\"plan-close-private-stage-cpu600\", \"close-private-stage-cpu600\", \"inspect-close-private-stage-cpu600\")",
+      "to": "(\"plan-close-private-stage-cpu600\", \"close-private-stage-cpu600\", \"inspect-close-private-stage-cpu600\",\n                 \"plan-close-private-stage-cpu600-current-v2\", \"close-private-stage-cpu600-current-v2\",\n                 \"inspect-close-private-stage-cpu600-current-v2\")",
+      "count": 2
+    },
+    {
+      "output": "hepta_compute_adoption.py",
+      "from": "if name != \"plan-close-private-stage-cpu600\":",
+      "to": "if name not in (\"plan-close-private-stage-cpu600\", \"plan-close-private-stage-cpu600-current-v2\"):",
+      "count": 1
+    },
+    {
+      "output": "manage_colab.py",
+      "from": "def public_record(record):\n    if record.get(\"phase\") == \"cpu600_stage_close_v1\":",
+      "to": "def public_record(record):\n    if record.get(\"phase\") == \"cpu600_stage_close_current_v2\":\n        from cpu600_stage_current_contract_v2 import public_manager\n        return public_manager(record)\n    if record.get(\"phase\") == \"cpu600_stage_close_v1\":",
+      "count": 1
+    },
+    {
+      "output": "manage_colab.py",
+      "from": "        if record.get(\"phase\") == \"cpu600_stage_close_v1\":\n            from cpu600_stage_contract_v1 import retained_manager\n            retained_manager(record)",
+      "to": "        if record.get(\"phase\") == \"cpu600_stage_close_current_v2\":\n            from cpu600_stage_current_contract_v2 import retained_manager\n            retained_manager(record)\n        if record.get(\"phase\") == \"cpu600_stage_close_v1\":\n            from cpu600_stage_contract_v1 import retained_manager\n            retained_manager(record)",
+      "count": 1
+    },
+    {
+      "output": "manage_colab.py",
+      "from": "        if record.get(\"phase\") == \"cpu600_stage_close_v1\":\n            return public_record(record)",
+      "to": "        if record.get(\"phase\") == \"cpu600_stage_close_current_v2\":\n            return public_record(record)\n        if record.get(\"phase\") == \"cpu600_stage_close_v1\":\n            return public_record(record)",
+      "count": 1
+    },
+    {
+      "output": "manage_colab.py",
+      "from": "            if record.get(\"phase\") == \"cpu600_stage_close_v1\":\n                return public_record(record)",
+      "to": "            if record.get(\"phase\") == \"cpu600_stage_close_current_v2\":\n                return public_record(record)\n            if record.get(\"phase\") == \"cpu600_stage_close_v1\":\n                return public_record(record)",
+      "count": 1
+    },
+    {
+      "output": "manage_colab.py",
+      "from": "for name in (\"stage-plan-cpu600-close\", \"stage-close-cpu600\", \"stage-inspect-cpu600-close\"):",
+      "to": "for name in (\"stage-plan-cpu600-close\", \"stage-close-cpu600\", \"stage-inspect-cpu600-close\",\n                 \"stage-plan-cpu600-close-current-v2\", \"stage-close-cpu600-current-v2\",\n                 \"stage-inspect-cpu600-close-current-v2\"):",
+      "count": 1
+    },
+    {
+      "output": "manage_colab.py",
+      "from": "if name != \"stage-plan-cpu600-close\":",
+      "to": "if name not in (\"stage-plan-cpu600-close\", \"stage-plan-cpu600-close-current-v2\"):",
+      "count": 1
+    },
+    {
+      "output": "manage_colab.py",
+      "from": "    if args.command in (\"stage-plan-cpu600-close\", \"stage-close-cpu600\", \"stage-inspect-cpu600-close\"):\n        from cpu600_stage_control_v1 import cli",
+      "to": "    if args.command in (\"stage-plan-cpu600-close-current-v2\", \"stage-close-cpu600-current-v2\",\n                        \"stage-inspect-cpu600-close-current-v2\"):\n        from cpu600_stage_current_control_v2 import cli\n        return cli(sys.modules[__name__], args)\n    if args.command in (\"stage-plan-cpu600-close\", \"stage-close-cpu600\", \"stage-inspect-cpu600-close\"):\n        from cpu600_stage_control_v1 import cli",
+      "count": 1
+    }
+  ],
+  "original_old_contract_unchanged": true,
+  "original_registry_unchanged": true,
+  "original_observation_allowlist_unchanged": true,
+  "live_configuration_written": false,
+  "original_for_output": {
+    "cpu600_stage_current_contract_v2.py": "cpu600_stage_contract_v1.py",
+    "cpu600_stage_current_io_v2.py": "cpu600_stage_io_v1.py",
+    "cpu600_stage_current_backend_v2.py": "cpu600_stage_backend_v1.py",
+    "cpu600_stage_current_control_v2.py": "cpu600_stage_control_v1.py",
+    "cpu600_stage_current_router_v2.py": "cpu600_stage_router_v1.py",
+    "hepta_compute_base.py": "hepta_compute_base.py",
+    "hepta_compute_adoption.py": "hepta_compute_adoption.py",
+    "manage_colab.py": "manage_colab.py"
+  },
+  "scope": "uninstalled source candidate; no live registry/config/launcher changes; no maintenance execution"
+}

@@ -1,0 +1,60 @@
+{
+  "schema": "hepta.same12.final-source-review.v5",
+  "execution_id": "wsp-bd719729-same12-matched-execution-v5-typing-alias-r1",
+  "review_pass": true,
+  "source_freeze_sha256": "7bf5bc5de8cb0689b41675d4969d0b4ded0df39abc81f496013e1aa5ce2b9d92",
+  "entry_source_sha256": "065d842a0b76acaa77200366e449f4573b1a01576a25ad5d9719b5c3b07ba9bc",
+  "source_tree": "fb7f82fef010ce8788957558a5fa5253ee550946",
+  "independent_reviews": [
+    {
+      "reviewer": "Root",
+      "prior_full_27_module_review_blob": "0cf12174193b65b135c73ec129bb0d9411c0bf43",
+      "prior_review_sha256": "cafe4b20a3aa1664cc1aa51873f31be0c69ffb8bdd7f9ad5cdc97151707be5d1",
+      "unchanged_scientific_and_owner_modules": 25,
+      "control_change": "Logical execution identity only; confirmed exact text replacement",
+      "runtime_change": "Strict two-class aliases tied to the exact separately observed CPython typing.py, owner and registered object identities, class descriptors, metaclass, MRO, export list and object identities; provenance retained in runtime origins; all unknown-origin and scientific-library rejection paths unchanged",
+      "runtime_source_bytes": 9113,
+      "runtime_source_sha256": "94169ce03942b81e7514790ad9fc14b6c6f5fc47f82b8588fed8af5a06244d83",
+      "root_actual_typing_source_observation": {
+        "initial_tool_chunk": "7d5782",
+        "terminal_tool_chunk": "8ad86d",
+        "python": "3.12.16",
+        "typing_bytes": 118836,
+        "typing_sha256": "be92d60fb8382bb29ead21c128825d7c96d0e8c915b44f840791e49f5a8d554c"
+      },
+      "frozen_file_bindings_independently_verified": 42,
+      "full_source_review_scope_preserved": true
+    }
+  ],
+  "unchanged_math": {
+    "dimensions": 12,
+    "TRAIN": 384,
+    "protected": 354,
+    "rows": 379,
+    "lambda": "1/256",
+    "direct_qp_limit": 64,
+    "BP_reverse_graph_steps": 128,
+    "BP_exact_projections": 128,
+    "fixture_cases": 9,
+    "max_F32_trials_per_arm": 64,
+    "shared_objective": true,
+    "gradient_update_from_actual_reverse_graph": true,
+    "closed_form_gradient_only_diagnostic": true
+  },
+  "failure_history": {
+    "original_failure_tree": "07107c18e7707cf327a8602b79b6acd2020b0c1b",
+    "outer_tool_wrapper_exit_code": 0,
+    "metadata_child_exit_code": 1,
+    "science_calls": 0,
+    "original_bytes_preserved": true
+  },
+  "metadata_execution_eligible": true,
+  "metadata_pass_observed": false,
+  "scientific_execution_admitted": false,
+  "scientific_execution_performed": 0,
+  "limitations": [
+    "The runtime classifier is source provenance, not a full in-memory or operating-system integrity proof.",
+    "A fresh metadata pass and Root-bound runtime/input/request bytes remain required.",
+    "No strongest-BP, equal-total-compute, fresh holdout, NDU, native HIA, or production conclusion follows from this review."
+  ]
+}

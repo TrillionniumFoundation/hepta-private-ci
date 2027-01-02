@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/f64_residual32_v2_readonly_recovery_source_v2/READ_COLLECTED.py", line 277, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/f64_residual32_v2_readonly_recovery_source_v2/READ_COLLECTED.py", line 272, in main
+    failure.raise_first()
+  File "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/f64_residual32_v2_readonly_recovery_source_v2/actions_io.py", line 65, in raise_first
+    raise self.primary.with_traceback(self.tb)
+  File "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/f64_residual32_v2_readonly_recovery_source_v2/READ_COLLECTED.py", line 254, in main
+    result = inspect(args, checkpoint, opened)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/f64_residual32_v2_readonly_recovery_source_v2/READ_COLLECTED.py", line 194, in inspect
+    require(all(members == item["members"] and bound == item["prewrite_archive_bound_bytes"]
+  File "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/f64_residual32_v2_readonly_recovery_source_v2/transport_binding.py", line 21, in require
+    raise ValueError(code)
+ValueError: ARCHIVE_PARTITION

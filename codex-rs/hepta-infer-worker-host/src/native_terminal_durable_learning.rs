@@ -1,4 +1,4 @@
-//! Durable optional capture and read-only cold reconciliation.
+//! Durable optional capture and cold reconciliation.
 //!
 //! A journal request is synced before Observer submission; complete returned
 //! signature bytes are synced before the original owner receives Commit.
@@ -7,20 +7,15 @@
 use std::time::Duration;
 
 use codex_hepta_agentd::NativeTerminalDecisionV1;
-use codex_hepta_agentd::PreparedNativeTerminalCaptureV1;
 use codex_hepta_agentd::SharedTerminalRuntimeHandleV1;
 use codex_hepta_agentd::SharedTerminalRuntimeRecoveryV1;
 use codex_hepta_agentd::SharedTerminalRuntimeReplyV1;
 use codex_hepta_agentd::SharedTerminalRuntimeRequestV1;
 use codex_hepta_agentd::SignedNativeTerminalOutcomeV1;
-use codex_hepta_agentd::native_terminal_capture_payload_v1;
-use codex_hepta_agentd::native_terminal_outcome_relation_payload_v1;
 use codex_hepta_contracts::Sha256Digest;
 use codex_hepta_infer_core::durable_control::DurableInferenceControl;
 use codex_hepta_infer_core::durable_control::capture::NativeCaptureRecordV1;
 use codex_hepta_infer_core::durable_control::capture::NativeCaptureRequestV1;
-use codex_hepta_infer_core::durable_control::capture::native_capture_record_digest_v1;
-use codex_hepta_infer_core::durable_control::capture::native_capture_request_v1;
 use codex_hepta_types::Digest32;
 use tokio::time::Instant;
 use tokio::time::timeout_at;
@@ -35,15 +30,26 @@ use super::observer_wire::NATIVE_OBSERVER_SCHEMA_V1;
 use super::observer_wire::NativeObserverPayloadV1;
 use super::observer_wire::NativeObserverResponseStateV1;
 use super::observer_wire::NativeObserverResponseV1;
+use super::observer_wire::VersionedNativeObserverPayload;
+
+#[path = "native_retrieval_durable_learning.rs"]
+mod retrieval;
+use retrieval::CaptureProfile;
+use retrieval::PreparedCapture;
+
+#[path = "native_terminal_capture_recovery.rs"]
+mod recovery;
+pub use recovery::NativeDurableCaptureRecoveryV1;
+
+#[path = "native_terminal_saved_history.rs"]
+mod saved_history;
 
 /// Existing trusted runtime/source/Decision plus a concrete protected Observer
 /// endpoint. No configuration field supplies a private key or new trust root.
 pub struct NativeDurableTerminalLearningV1 {
-    runtime: SharedTerminalRuntimeHandleV1,
+    recovery: NativeDurableCaptureRecoveryV1,
     policy_id: Sha256Digest,
     decision: NativeTerminalDecisionV1,
-    observer: UnixNativeTerminalObserverV1,
-    timeout: Duration,
 }
 
 impl NativeDurableTerminalLearningV1 {
@@ -54,137 +60,26 @@ impl NativeDurableTerminalLearningV1 {
         observer: UnixNativeTerminalObserverV1,
         timeout: Duration,
     ) -> Result<Self> {
-        if timeout.is_zero() || timeout > Duration::from_secs(30) {
-            return Err("durable capture timeout must be positive and at most 30 seconds".into());
-        }
+        let recovery = NativeDurableCaptureRecoveryV1::new(runtime, observer, timeout)?;
         Ok(Self {
-            runtime,
+            recovery,
             policy_id,
             decision,
-            observer,
-            timeout,
         })
     }
 
-    /// Cold-safe entry point requiring neither a driver nor a preparation token.
-    /// It queries only the journaled attempt and exact historical signed append.
-    /// NoReceiptObserved is not proof that an in-flight append will not commit.
+    /// Reconcile an existing attempt through the same reconciliation-only path.
+    /// Cold callers can construct `NativeDurableCaptureRecoveryV1` directly
+    /// without restoring a current source policy or signed Decision.
     pub async fn reconcile_capture(
         &self,
         control: &mut DurableInferenceControl,
         request_id: &str,
         cancellation: &CancellationToken,
     ) -> NativeDurableCaptureV1 {
-        let record = match control.native_capture_record(request_id) {
-            Ok(Some(record)) => record.clone(),
-            Ok(None) => return no_attempt("no durable capture attempt exists"),
-            Err(error) => return journal_unavailable(None, error.to_string()),
-        };
-        let attempt_id = record.request.attempt_id.clone();
-        match self
-            .reconcile(control, record, Instant::now() + self.timeout, cancellation)
+        self.recovery
+            .reconcile_capture(control, request_id, cancellation)
             .await
-        {
-            Ok(value) => value,
-            Err(error) => match control.native_capture_record(request_id) {
-                Ok(Some(record)) if record.response.is_some() => stored(record, &error.to_string()),
-                Ok(Some(record)) => pending(record, &error.to_string()),
-                Ok(None) => journal_unavailable(Some(attempt_id), error.to_string()),
-                Err(journal) => {
-                    journal_unavailable(Some(attempt_id), format!("{error}; journal: {journal}"))
-                }
-            },
-        }
-    }
-
-    async fn reconcile(
-        &self,
-        control: &mut DurableInferenceControl,
-        mut record: NativeCaptureRecordV1,
-        deadline: Instant,
-        cancellation: &CancellationToken,
-    ) -> Result<NativeDurableCaptureV1> {
-        validate_request(&record.request, &self.observer)?;
-        if record.response.is_none() {
-            let response = self
-                .observer
-                .query(&record.request, deadline, cancellation)
-                .await?;
-            match response.decoded.result {
-                NativeObserverResponseStateV1::Pending => {
-                    return Ok(pending(&record, "Observer has no final signed response"));
-                }
-                NativeObserverResponseStateV1::Refused { reason } => {
-                    return Ok(pending(&record, &format!("Observer refused: {reason}")));
-                }
-                NativeObserverResponseStateV1::Signed { .. } => {
-                    record = match control.record_native_capture_response(
-                        &record.request.native_request_id,
-                        &record.request.attempt_id,
-                        &record.request.request_digest,
-                        response.exact_json,
-                    ) {
-                        Ok(record) => record,
-                        Err(error) => {
-                            return Ok(journal_unavailable(
-                                Some(record.request.attempt_id.clone()),
-                                error.to_string(),
-                            ));
-                        }
-                    };
-                }
-            }
-        }
-        let signed = signed_response(&record, &self.observer)?;
-        let history = self
-            .runtime
-            .call(SharedTerminalRuntimeRequestV1::HistoricalOutcome {
-                predecessor: record.request.expected_predecessor.parse()?,
-                outcome: Box::new(signed.outcome),
-                evidence: Box::new(signed.outcome_evidence),
-            });
-        let reply = tokio::select! {
-            biased;
-            _ = cancellation.cancelled() => return Ok(stored(&record, "historical receipt query cancelled")),
-            result = timeout_at(deadline, history) => result.map_err(|_| "historical receipt query timed out")?,
-        };
-        let expected_ledger: Digest32 = record.request.ledger_binding_digest.parse()?;
-        match reply {
-            Ok(SharedTerminalRuntimeReplyV1::HistoricalAppend(Some(receipt))) => {
-                if receipt.ledger_binding_digest != expected_ledger {
-                    return Err("historical receipt came from another ledger owner".into());
-                }
-                Ok(NativeDurableCaptureV1::HistoricalOutcomeReceipt {
-                    attempt_id: record.request.attempt_id,
-                    recovery: Box::new(SharedTerminalRuntimeRecoveryV1::HistoricalAppend(*receipt)),
-                })
-            }
-            Ok(SharedTerminalRuntimeReplyV1::HistoricalAppend(None)) => {
-                Ok(NativeDurableCaptureV1::NoReceiptObserved {
-                    attempt_id: record.request.attempt_id,
-                })
-            }
-            Ok(_) => Err("unexpected historical receipt reply".into()),
-            Err(error) => {
-                if let Some(SharedTerminalRuntimeRecoveryV1::HistoricalAppend(receipt)) =
-                    error.recovery()
-                {
-                    if receipt.ledger_binding_digest != expected_ledger {
-                        return Err(
-                            "recovered historical receipt came from another ledger owner".into(),
-                        );
-                    }
-                    Ok(NativeDurableCaptureV1::HistoricalOutcomeReceipt {
-                        attempt_id: record.request.attempt_id,
-                        recovery: Box::new(SharedTerminalRuntimeRecoveryV1::HistoricalAppend(
-                            receipt,
-                        )),
-                    })
-                } else {
-                    Ok(stored(&record, &error.to_string()))
-                }
-            }
-        }
     }
 }
 
@@ -194,6 +89,7 @@ pub struct NativeDurableLearningRunOutputV1 {
 }
 
 /// These statuses never upgrade the physical model result or grant current use.
+#[derive(Debug)]
 pub enum NativeDurableCaptureV1 {
     NoAttempt {
         reason: String,
@@ -238,6 +134,44 @@ impl AppServerModelDriver {
         learning: Option<&NativeDurableTerminalLearningV1>,
         cancellation: &CancellationToken,
     ) -> Result<NativeDurableLearningRunOutputV1> {
+        self.run_with_durable_capture_profile(
+            control,
+            request,
+            learning,
+            cancellation,
+            CaptureProfile::Ordinary,
+        )
+        .await
+    }
+
+    /// Explicit opt-in retrieval relation. A serving ACK without a separate
+    /// owner-recorded Started/terminal never enters this capture profile.
+    /// Existing attempts use read-only reconciliation, not another submission.
+    pub async fn run_intelligence_with_retrieval_durable_learning(
+        &self,
+        control: &mut DurableInferenceControl,
+        request: NativeIntelligenceLearningRunV1,
+        learning: Option<&NativeDurableTerminalLearningV1>,
+        cancellation: &CancellationToken,
+    ) -> Result<NativeDurableLearningRunOutputV1> {
+        self.run_with_durable_capture_profile(
+            control,
+            request,
+            learning,
+            cancellation,
+            CaptureProfile::Retrieval,
+        )
+        .await
+    }
+
+    async fn run_with_durable_capture_profile(
+        &self,
+        control: &mut DurableInferenceControl,
+        request: NativeIntelligenceLearningRunV1,
+        learning: Option<&NativeDurableTerminalLearningV1>,
+        cancellation: &CancellationToken,
+        profile: CaptureProfile,
+    ) -> Result<NativeDurableLearningRunOutputV1> {
         let request_id = request.admission.request_id.clone();
         let intelligence = request.intelligence;
         let output = self
@@ -259,7 +193,23 @@ impl AppServerModelDriver {
         // A resumed terminal uses the existing attempt. It never re-prepares,
         // resubmits to the Observer, or retries the ledger append.
         match control.native_capture_record(&request_id) {
-            Ok(Some(_)) => {
+            Ok(Some(record)) => {
+                // A retrieval caller must not mistake an older v1 capture for
+                // a v2 relation. Preserve the existing attempt without resend.
+                if matches!(profile, CaptureProfile::Retrieval)
+                    && !matches!(
+                        VersionedNativeObserverPayload::decode(&record.request.request_json),
+                        Ok(VersionedNativeObserverPayload::Retrieval(_))
+                    )
+                {
+                    let reason = "existing attempt is not a retrieval v2 capture";
+                    let capture = if record.response.is_some() {
+                        stored(record, reason)
+                    } else {
+                        pending(record, reason)
+                    };
+                    return Ok(NativeDurableLearningRunOutputV1 { output, capture });
+                }
                 let capture = learning
                     .reconcile_capture(control, &request_id, cancellation)
                     .await;
@@ -269,28 +219,26 @@ impl AppServerModelDriver {
             Err(error) => {
                 return Ok(NativeDurableLearningRunOutputV1 {
                     output,
-                    capture: journal_unavailable(None, error.to_string()),
+                    capture: journal_unavailable(/*attempt_id*/ None, error.to_string()),
                 });
             }
         }
         let capture = match self.capture_observation(control, &request_id, &intelligence, &output) {
             Err(error) => no_attempt(error.to_string()),
             Ok(observation) => {
-                let deadline = Instant::now() + learning.timeout;
-                let call =
-                    learning
-                        .runtime
-                        .call(SharedTerminalRuntimeRequestV1::PrepareNativeTerminal {
-                            policy_id: learning.policy_id.clone(),
-                            observation: Box::new(observation),
-                            decision: Box::new(learning.decision.clone()),
-                        });
+                let deadline = Instant::now() + learning.recovery.timeout;
+                let call = self.prepare_durable_capture(
+                    control,
+                    &request_id,
+                    observation,
+                    learning,
+                    profile,
+                );
                 let prepared = tokio::select! {
                     biased;
                     _ = cancellation.cancelled() => Err("capture cancelled before request journal".into()),
                     result = timeout_at(deadline, call) => match result {
-                        Ok(Ok(SharedTerminalRuntimeReplyV1::NativeTerminalPrepared(value))) => Ok(value),
-                        Ok(Ok(_)) => Err("unexpected capture preparation reply".into()),
+                        Ok(Ok(value)) => Ok(value),
                         Ok(Err(error)) => Err(error.to_string()),
                         Err(_) => Err("capture preparation timed out".into()),
                     },
@@ -321,7 +269,7 @@ async fn capture_prepared(
     request_id: &str,
     output: &NativeRunOutput,
     learning: &NativeDurableTerminalLearningV1,
-    prepared: Box<PreparedNativeTerminalCaptureV1>,
+    prepared: PreparedCapture,
     deadline: Instant,
     cancellation: &CancellationToken,
 ) -> NativeDurableCaptureV1 {
@@ -329,26 +277,7 @@ async fn capture_prepared(
         if cancellation.is_cancelled() || Instant::now() >= deadline {
             return Err("capture cancelled before request journal".into());
         }
-        let native = control
-            .native_record(request_id)
-            .ok_or("missing physical record")?;
-        let payload = NativeObserverPayloadV1 {
-            schema_version: NATIVE_OBSERVER_SCHEMA_V1,
-            binding_bytes: native_terminal_capture_payload_v1(prepared.binding())?,
-            expected_predecessor: prepared.expected_predecessor().to_string(),
-            ledger_binding_digest: prepared.ledger_binding_digest().to_string(),
-            native_record_digest: native_capture_record_digest_v1(native)?.to_string(),
-            observer_endpoint_digest: learning.observer.endpoint_digest().to_string(),
-            output: output.clone(),
-        };
-        payload.binding()?;
-        Ok(native_capture_request_v1(
-            native,
-            prepared.ledger_binding_digest(),
-            learning.observer.endpoint_digest(),
-            prepared.expected_predecessor(),
-            serde_json::to_string(&payload)?,
-        )?)
+        prepared.journal_request(control, request_id, output, learning)
     };
     let request = match prepare_record() {
         Ok(request) => request,
@@ -360,6 +289,7 @@ async fn capture_prepared(
         Err(error) => return journal_unavailable(Some(attempt_id), error.to_string()),
     };
     let response = match learning
+        .recovery
         .observer
         .submit(&record.request, deadline, cancellation)
         .await
@@ -390,19 +320,20 @@ async fn capture_prepared(
             );
         }
     };
-    let signed = match signed_response(&record, &learning.observer) {
+    let signed = match signed_response(&record, &learning.recovery.observer) {
         Ok(signed) => signed,
         Err(error) => return stored(&record, &error.to_string()),
     };
     if cancellation.is_cancelled() || Instant::now() >= deadline {
         return stored(&record, "capture cancelled after storing signed intent");
     }
+    if let Err(error) = prepared.require_current_native(control, request_id) {
+        return stored(&record, &error.to_string());
+    }
     let commit = learning
+        .recovery
         .runtime
-        .call(SharedTerminalRuntimeRequestV1::CommitNativeTerminal {
-            prepared,
-            signed: Box::new(signed),
-        });
+        .call(prepared.commit_request(signed));
     let reply = tokio::select! {
         biased;
         _ = cancellation.cancelled() => return stored(&record, "append reply cancelled; query exact history"),
@@ -434,18 +365,8 @@ fn validate_request(
     request: &NativeCaptureRequestV1,
     observer: &UnixNativeTerminalObserverV1,
 ) -> Result<()> {
-    let payload: NativeObserverPayloadV1 = serde_json::from_str(&request.request_json)?;
-    let binding = payload.binding()?;
-    if payload.expected_predecessor != request.expected_predecessor
-        || payload.ledger_binding_digest != request.ledger_binding_digest
-        || payload.native_record_digest != request.native_record_digest
-        || payload.observer_endpoint_digest != request.observer_endpoint_digest
-        || observer.endpoint_digest().to_string() != request.observer_endpoint_digest
-        || binding.observation.operation_id.as_str() != request.native_request_id
-    {
-        return Err("durable Observer request bindings differ".into());
-    }
-    Ok(())
+    VersionedNativeObserverPayload::decode(&request.request_json)?
+        .validate_request(request, &observer.endpoint_digest().to_string())
 }
 
 fn signed_response(
@@ -468,9 +389,8 @@ fn signed_response(
         return Err("stored response is not a signed intent".into());
     };
     let signed = (*signed).into_signed()?;
-    let payload: NativeObserverPayloadV1 = serde_json::from_str(&record.request.request_json)?;
-    let relation =
-        native_terminal_outcome_relation_payload_v1(&payload.binding()?, &signed.outcome)?;
+    let relation = VersionedNativeObserverPayload::decode(&record.request.request_json)?
+        .relation_payload(&signed)?;
     if signed.outcome.observer.principal_id != *observer.principal_id()
         || signed.outcome_evidence.principal_id != *observer.principal_id()
         || signed.relation_evidence.principal_id != *observer.principal_id()

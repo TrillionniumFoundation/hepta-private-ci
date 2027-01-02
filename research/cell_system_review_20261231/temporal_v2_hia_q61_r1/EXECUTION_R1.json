@@ -1,0 +1,97 @@
+{
+  "cloud_request_replay": false,
+  "elapsed_ns": 3249631610,
+  "execution_id": "cell-rsi-d053-hia-temporal-r1-rog-001",
+  "execution_site": "configured h operator host rog",
+  "input_manifest_sha256": "ad6d4bac9ded004a0e1e5036c8b5127d583bbf109cd4d03c65a3c1c1a2240bc8",
+  "input_manifest_verified_before_and_after": true,
+  "new_execution_after_r0_evidence_loss": true,
+  "new_independent_task_samples": 0,
+  "platform": {
+    "machine": "x86_64",
+    "python_version": "3.14.4",
+    "system": "Linux"
+  },
+  "production_owner_adoptions": 0,
+  "remote_execution": true,
+  "replacement_for_lost_execution": false,
+  "schema": "hepta.research.temporal-q61.execution.r1",
+  "stages": [
+    {
+      "command": [
+        "/usr/bin/python3",
+        "-I",
+        "-S",
+        "-B",
+        "/home/qian-qi/hepta-cell-rsi-d053ce4c7cc7-hia-temporal-r1/runner/build_native.py",
+        "--hepta-root",
+        "/home/qian-qi/hepta-cell-rsi-d053ce4c7cc7-hia-temporal-r1/compiler_source",
+        "--source-export",
+        "/home/qian-qi/hepta-cell-rsi-d053ce4c7cc7-hia-temporal-r1/COMPILER_SOURCE_EXPORT.json",
+        "--toolchain",
+        "/home/qian-qi/hepta-cell-rsi-d053ce4c7cc7-hia-temporal-r1/reference/toolchain.json",
+        "--kernel",
+        "/home/qian-qi/hepta-cell-rsi-d053ce4c7cc7-hia-temporal-r1/kernel/temporal_q61_scalar.hepta",
+        "--output",
+        "/home/qian-qi/hepta-cell-rsi-d053ce4c7cc7-hia-temporal-r1/execution/build",
+        "--execution-id",
+        "cell-rsi-d053-hia-temporal-r1-rog-001",
+        "--execution-site",
+        "configured h operator host rog",
+        "--remote-execution"
+      ],
+      "elapsed_ns": 2820287202,
+      "exit_code": 0,
+      "name": "build",
+      "status": "passed",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "68a067b816ae701b89d27b832de86a6b4cd312eb23e9ab6cb9067cd8e003c339",
+      "timeout_seconds": 180
+    },
+    {
+      "command": [
+        "/usr/bin/python3",
+        "-I",
+        "-S",
+        "-B",
+        "/home/qian-qi/hepta-cell-rsi-d053ce4c7cc7-hia-temporal-r1/runner/verify_native.py",
+        "--build",
+        "/home/qian-qi/hepta-cell-rsi-d053ce4c7cc7-hia-temporal-r1/execution/build",
+        "--retained-r2",
+        "/home/qian-qi/hepta-cell-rsi-d053ce4c7cc7-hia-temporal-r1/reference/RESULT_R2.json",
+        "--output",
+        "/home/qian-qi/hepta-cell-rsi-d053ce4c7cc7-hia-temporal-r1/execution/native"
+      ],
+      "elapsed_ns": 115262983,
+      "exit_code": 0,
+      "name": "native",
+      "status": "passed",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "2025c8b34352411c22c88d000b6cad5c3255409418053e8fd4ff7a50989b1d89",
+      "timeout_seconds": 30
+    },
+    {
+      "command": [
+        "/usr/bin/python3",
+        "-I",
+        "-S",
+        "-B",
+        "/home/qian-qi/hepta-cell-rsi-d053ce4c7cc7-hia-temporal-r1/runner/verify_official.py",
+        "--hepta-root",
+        "/home/qian-qi/hepta-cell-rsi-d053ce4c7cc7-hia-temporal-r1/compiler_source",
+        "--build",
+        "/home/qian-qi/hepta-cell-rsi-d053ce4c7cc7-hia-temporal-r1/execution/build",
+        "--output",
+        "/home/qian-qi/hepta-cell-rsi-d053ce4c7cc7-hia-temporal-r1/execution/original_observer"
+      ],
+      "elapsed_ns": 265590714,
+      "exit_code": 0,
+      "name": "original_observer",
+      "status": "passed",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "5f7764dbf37c444617d1479aafd54e005160102c571c9b920558f516b8d0c32a",
+      "timeout_seconds": 60
+    }
+  ],
+  "status": "passed"
+}

@@ -1,0 +1,219 @@
+//! Actual safe-bridge caller harness draft. Build only after the reviewed feature
+//! registration is applied in a new candidate; no raw FFI substitute is permitted.
+include!("original_selection.rs");
+mod wire;
+#[path = "../source/codex-rs/hepta-prompt-optimizer/src/native_portfolio_selection.rs"]
+mod adapter;
+
+use std::io::{self, Read, Write};
+
+fn call(case: wire::Case) -> Result<PromptPortfolioReceipt, Error> {
+    let reference = optimize_with_factor_graph_constraints(
+        case.request.clone(), &case.conflicts, &case.substitutes);
+    let prevalidation_failed = validate_request(&case.request).is_err();
+    let mut calls = 0_usize;
+    let scope = if case.conflicts.is_empty() && case.substitutes.is_empty() {
+        adapter::PublicScope::Unconstrained
+    } else {
+        adapter::PublicScope::ValidatedFactorProjection
+    };
+    let actual = adapter::execute_public(case.request, &case.conflicts, &case.substitutes,
+        scope, |source, output, work| {
+            calls += 1;
+            codex_utils_hia_native::prompt_portfolio_selection(source, output, work)
+                .map_err(|error| format!("{error:?}"))
+        }).expect("actual safe borrowed bridge");
+    assert_eq!(actual, reference, "complete typed Result/receipt differs");
+    if prevalidation_failed {
+        assert_eq!(calls, 0, "request error must precede any HIA selection call");
+    } else {
+        assert!(calls >= 1);
+    }
+    actual
+}
+
+fn get64(raw: &[u8], at: usize) -> u64 {
+    u64::from_le_bytes(raw[at..at + 8].try_into().unwrap())
+}
+fn put64(raw: &mut [u8], at: usize, value: u64) {
+    raw[at..at + 8].copy_from_slice(&value.to_le_bytes());
+}
+fn put32(raw: &mut [u8], at: usize, value: u32) {
+    raw[at..at + 4].copy_from_slice(&value.to_le_bytes());
+}
+
+#[derive(Clone, Copy, Debug)]
+enum Fault {
+    NativeError, ReturnedLength, UnknownPhase, EarlyTerminal, OutputEcho,
+    WorkspaceEcho, FactorReadonly, NextSequence, UnknownDomainError,
+    NonProgressingEdges, DuplicateDecision, OutOfRangeDecision, UnknownDisposition,
+    SelectedIndex, SelectedCount, GainOutOfRange, TotalCostOverflow, ReservedStatistics,
+}
+impl Fault {
+    fn op(self) -> u64 {
+        match self {
+            Self::NonProgressingEdges => 1,
+            Self::DuplicateDecision | Self::OutOfRangeDecision
+                | Self::UnknownDisposition | Self::SelectedIndex | Self::SelectedCount
+                | Self::GainOutOfRange | Self::TotalCostOverflow
+                | Self::ReservedStatistics => 2,
+            _ => 0,
+        }
+    }
+}
+
+/// Corrupt only returned owned buffers after an actual safe-bridge call.
+/// No frame is supplied to a durable owner and no external record exists.
+fn reject_fault(case: &wire::Case, fault: Fault) {
+    assert!(optimize_with_factor_graph_constraints(
+        case.request.clone(), &case.conflicts, &case.substitutes).is_ok());
+    let request_before = case.request.clone();
+    let conflicts_before = case.conflicts.clone();
+    let substitutes_before = case.substitutes.clone();
+    let n = case.request.candidates.len();
+    assert!(n >= 2);
+    let selected_at = 256 + 8 * n;
+    let statistics_at = selected_at + 4 * n.min(128);
+    let public_scope = if case.conflicts.is_empty() && case.substitutes.is_empty() {
+        adapter::PublicScope::Unconstrained
+    } else {
+        adapter::PublicScope::ValidatedFactorProjection
+    };
+    let mut injected = false;
+    let mut calls = 0_usize;
+    let mut calls_at_injection = 0_usize;
+    let result = adapter::execute_public(case.request.clone(),
+        &case.conflicts, &case.substitutes, public_scope,
+        |source, output, work| {
+            calls += 1;
+            assert!(!injected, "adapter continued after a corrupted result");
+            let op = get64(source, 8);
+            if op == fault.op() && matches!(fault, Fault::NativeError) {
+                injected = true;
+                calls_at_injection = calls;
+                return Err("injected caller transport failure".to_owned());
+            }
+            let returned = codex_utils_hia_native::prompt_portfolio_selection(
+                source, output, work).map_err(|error| format!("{error:?}"))?;
+            if op != fault.op() { return Ok(returned); }
+            assert_eq!(returned as usize, output.len());
+            assert_eq!(get64(output, 8), if op == 2 { 2 } else { 1 });
+            injected = true;
+            calls_at_injection = calls;
+            match fault {
+                Fault::NativeError => unreachable!(),
+                Fault::ReturnedLength => return Ok(returned - 1),
+                Fault::UnknownPhase => { put64(output, 8, 4); put64(work, 88, 4); }
+                Fault::EarlyTerminal => { put64(output, 8, 2); put64(work, 88, 2); }
+                Fault::OutputEcho => output[96] ^= 1,
+                Fault::WorkspaceEcho => work[96] ^= 1,
+                Fault::FactorReadonly => work[544 + 8] ^= 1,
+                Fault::NextSequence => {
+                    let wrong = get64(output, 80) + 1;
+                    put64(output, 80, wrong); put64(work, 80, wrong);
+                }
+                Fault::UnknownDomainError => {
+                    put64(output, 8, 3); put64(work, 88, 3); put64(output, 16, 6);
+                }
+                Fault::NonProgressingEdges => {
+                    let stale = get64(source, 56);
+                    put64(output, 56, stale); put64(work, 56, stale);
+                }
+                Fault::DuplicateDecision => {
+                    let duplicate = u32::from_le_bytes(output[256..260].try_into().unwrap());
+                    put32(output, 264, duplicate);
+                }
+                Fault::OutOfRangeDecision => put32(output, 256, n as u32),
+                Fault::UnknownDisposition => put32(output, 260, 8),
+                Fault::SelectedIndex => {
+                    assert!(get64(output, 88) > 0);
+                    put32(output, selected_at, n as u32);
+                }
+                Fault::SelectedCount => put64(output, 88, n.min(128) as u64 + 1),
+                Fault::GainOutOfRange => put64(output, statistics_at + 8, 1_u64 << 63),
+                Fault::TotalCostOverflow => put64(output, statistics_at, u64::MAX),
+                Fault::ReservedStatistics => put64(output, statistics_at + 48, 1),
+            }
+            Ok(returned)
+        });
+    assert!(injected, "fixture never reached {fault:?}");
+    assert_eq!(calls, calls_at_injection);
+    match fault {
+        Fault::NativeError => assert_eq!(result, Err(adapter::FrameError::Native(
+            "injected caller transport failure".to_owned()))),
+        _ => assert_eq!(result, Err(adapter::FrameError::BufferContract)),
+    }
+    assert_eq!(case.request, request_before);
+    assert_eq!(case.conflicts, conflicts_before);
+    assert_eq!(case.substitutes, substitutes_before);
+    eprintln!("caller_fault_passed={fault:?};callbacks={calls};receipt_returned=false");
+}
+
+fn plain_faults(case: &wire::Case) {
+    for fault in [
+        Fault::NativeError, Fault::ReturnedLength, Fault::UnknownPhase, Fault::EarlyTerminal,
+        Fault::OutputEcho, Fault::WorkspaceEcho, Fault::FactorReadonly, Fault::NextSequence,
+        Fault::UnknownDomainError, Fault::DuplicateDecision, Fault::OutOfRangeDecision,
+        Fault::UnknownDisposition, Fault::SelectedIndex, Fault::SelectedCount,
+        Fault::GainOutOfRange, Fault::TotalCostOverflow, Fault::ReservedStatistics,
+    ] { reject_fault(case, fault); }
+}
+
+fn bridge_capacity_guards() {
+    let oversized = vec![0_u8; 1_048_577];
+    assert!(matches!(
+        codex_utils_hia_native::prompt_portfolio_selection(&oversized, &mut [], &mut []),
+        Err(codex_utils_hia_native::NativeAbiError::BufferTooLarge { actual: 1_048_577, .. })
+    ));
+    let mut oversized_output = vec![0_u8; 1_048_577];
+    assert!(matches!(
+        codex_utils_hia_native::prompt_portfolio_selection(&[], &mut oversized_output, &mut []),
+        Err(codex_utils_hia_native::NativeAbiError::BufferTooLarge { actual: 1_048_577, .. })
+    ));
+    let mut oversized_work = vec![0_u8; 1_048_577];
+    assert!(matches!(
+        codex_utils_hia_native::prompt_portfolio_selection(&[], &mut [], &mut oversized_work),
+        Err(codex_utils_hia_native::NativeAbiError::BufferTooLarge { actual: 1_048_577, .. })
+    ));
+    assert!(oversized_output.iter().all(|byte| *byte == 0));
+    assert!(oversized_work.iter().all(|byte| *byte == 0));
+    eprintln!("safe_bridge_capacity_guards_passed=3");
+}
+
+fn main() {
+    let mut input = io::stdin().lock();
+    let mut output = io::BufWriter::new(io::stdout().lock());
+    let mut plain_faults_done = false;
+    let mut edge_fault_done = false;
+    loop {
+        let mut prefix = [0_u8; 8];
+        match input.read(&mut prefix[..1]) {
+            Ok(0) => break, Ok(1) => (), Ok(_) => unreachable!(),
+            Err(error) => panic!("caller input: {error}"),
+        }
+        input.read_exact(&mut prefix[1..]).expect("caller prefix");
+        let length = usize::try_from(u64::from_le_bytes(prefix)).expect("caller usize");
+        assert!(length <= 80 * 1024 * 1024, "fixture transport ceiling");
+        let mut raw = vec![0; length];
+        input.read_exact(&mut raw).expect("caller input");
+        let case = wire::decode(&raw);
+        if !plain_faults_done && case.request.candidates.len() >= 2
+            && case.conflicts.is_empty() && case.substitutes.is_empty()
+            && optimize_with_factor_graph_constraints(
+                case.request.clone(), &case.conflicts, &case.substitutes).is_ok()
+        {
+            plain_faults(&case);
+            plain_faults_done = true;
+        }
+        if !edge_fault_done && case.conflicts.len() + case.substitutes.len() > 3_072 {
+            reject_fault(&case, Fault::NonProgressingEdges);
+            edge_fault_done = true;
+        }
+        let result = wire::encode(call(case));
+        output.write_all(&(result.len() as u64).to_le_bytes()).unwrap();
+        output.write_all(&result).unwrap();
+        output.flush().unwrap();
+    }
+    assert!(plain_faults_done && edge_fault_done, "required caller fault fixtures were absent");
+    bridge_capacity_guards();
+}

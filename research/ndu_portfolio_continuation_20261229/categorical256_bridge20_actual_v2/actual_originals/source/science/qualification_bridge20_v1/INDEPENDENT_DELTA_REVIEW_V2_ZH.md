@@ -1,0 +1,47 @@
+# bridge20 V2 窄差分独立审阅
+
+审阅者restart_ledger；driver／protocol作者ROOT。结论：PASS_SOURCE_WITH_RUNTIME_SCOPE。R1/R2在本次准入合同内闭合，R3/R4以准确计量范围闭合。该结论是源码审查，不是20例已经执行。审阅者0 AST、候选导入、fixture构造、候选调用、独立参考调用、模型、provider或Git refs。
+
+## 固定身份与不变项
+
+新driver：2e9af1b1225a572586836727631f3d06c3c6625c，12318 B，SHA256 e2f3a540709f9149ae28c30a15f1af49c4c4244b204b26df3bac0c432b458a55。
+新protocol：41c7ad0d34c4c4d7e9de862b123c01c5efd2cf7a，8358 B，SHA256 8f566860c5f8edf968a096e39bb9c0e1fa5c1c58578c023f034eceb27c398665。
+两份全文已从Git读取；原candidate727e4bca7d197a1a0bc148cc08e41ea8d9e689b1、fixtures2608fc5ee529a5889e296060e02a1f05c6c41a31、referencebc6be0642671e21cffeea4d4aa141962ece47677逐字不变。M9 production generation仍为6e2aea74bd9626bbfc3e81141e424d96deaf630ad01f756bf40ce2ceba188cf4。
+
+原V1 driver、protocol、freeze完整保存在history_v1，原六件packet d1e226bcb0badce30fc5248dc1ae73263f1b9002仍保留。新协议在活动布局名为PROTOCOL_V2.md；入口路径不变。source-only差分包含全部before/after，driver patch465行，protocol patch108行，不执行补丁或Python。
+
+## R1：实际截止后的待留存原件
+
+candidate调用前先安装PENDING_ORIGINAL，包含完整输入、record、live work字典及callback计数对象，再增加CALLS。返回或异常后record补入work快照和callback计数。真实RunDeadline明确重新抛给外层终结，不能继续后续candidate；它与固定的InjectedCheckpointStop分开，故原R10/R11仍按原20例运行并保存。
+
+diagnostic同样在进入独立参考前安装pending。真实全局期限触发后也直接终结。此前candidate原件均已落盘及封存，reference只读原件，不重新调用candidate。
+
+终结不恢复科学循环。仅在该path从未进入WRITE_ATTEMPTS时，对pending record做一次deadline=False的有限保存；不重新打开已有或部分尝试过的path。FAILED.json还包含整个pending对象，因此即使单独保存失败，仍保留这份内存证据供失败报告。callback以及partial work不会因采用失败而置零。
+
+15秒科学期限没有被延长；终结使用原外层30秒窗口。所有外层停止及真实退出仍须留存，不能依赖内层无法强制结束的I/O作为硬期限保证。
+
+## R2：写入、关闭与容量
+
+save先为完整意图bytes及一个文件槽预留，再open xb。write返回长度受检；write、flush、fsync、close分别更新阶段。主I/O异常保持原tuple／traceback；后续close异常进入secondary列表，不能替换正常可记录路径上的最早I/O错误。secondary列表最多16项，溢出另计。
+
+失败尝试仍占用完整预留，不退款；phase、intended身份、closed状态、可观察的prefix长度保留。prefix明确不是最终文件字节，也不证明没有后续flush影响；最终原件以外层任务结束后的完整归档为准。
+
+普通写入限制为总4MiB减512KiB、总64槽减1，故FAILED预留仍在原总预算中。单文件仍≤512KiB。部分／失败尝试也纳入WRITE_ATTEMPTS和RESERVED_BYTES；不会因SAVED只含完成文件而漏算已尝试写入。不能写FAILED时完整pending与失败信息转stderr，返回1；OS无法提供持久写入时，源码不宣称保证生成FAILED原件，实际外层stderr/退出是必要依据。
+
+正常流程仍44个文件，失败可另加FAILED。终结无候选、参考、求根、模型或重试调用；失败原件不会为满足容量而截断。SOURCE或artifact的物理完整性、最终容量和任务树结束由Runtime的具体监督／归档回执裁定。
+
+## R3/R4：计量单位
+
+协议现在明确maximum_integer_bits只量测_bound()入参。它不是程序所有整数分配的实测峰值；1<<1074的共同分母会有1075bit而未被该仪器统计。全部合法完整行的整数运算长度≤1099bit是独立数学上界，来源为Z_i≤2^1074、S≤256·2^1074及4096(3840Z_i+S)≤2^1098。
+
+1793明确是merge pair排序决策数，不是所有Python比较原语。八pass、2048赋值、完整行289个callback及低标签tie规则均不变。reference对这个被监测计量范围的检查仍有意义；不得把它外推为实际CPU、位复杂度或原生性能。
+
+## 数值资格、调用和通过界限
+
+固定20候选调用仍为8正向+12拒绝；全部candidate原件封存后才加载独立reference，每份原件在自己的diagnostic前核bytes/SHA。8个精确参考行不调用candidate。原case输入、数值阈值、1/4096 floor、2^24分母、错误界和DENY_ALL均未改。
+
+实际成功必须同时满足真实退出0、20个固定原件、全部独立检查、terminal以及没有占优的FAILED。SUMMARY／打印行属于前缀观测；末次写入后check可转FAILED并返回1，不能据早先成功字段认定通过。
+
+M9数学与数值源的独立报告552cd5c9ab43fc8e04da3c0c953db254abc0f61f和完整身份报告80389776d02eef86a209dcbd62661e4110a80816作为本包依据。原V1 findings c1bc11739250850fe22fb86e2ca86808417c51e9保留，不能倒写成V1已闭合。
+
+本次只完成SOURCE准入。Runtime仍需固定实际解释器／环境、source-before/after、CPU1／AS512MiB机制、15/30秒、完整输出含stderr、非空包含式归档和原件审查。它不构成M9求解器full256实际资格，不产生自然模型质量、校准或NDU净收益结论。

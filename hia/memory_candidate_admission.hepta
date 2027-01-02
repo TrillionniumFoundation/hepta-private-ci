@@ -1,0 +1,100 @@
+hia-asm.v1 hepta.hia.program.v9 codex_memory_candidate_admission
+fn f0(entry_s:readbuf,entry_o:mutbuf,entry_w:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(entry_s:readbuf,entry_o:mutbuf,entry_w:mutbuf)
+  entry_length:usize = buffer.len(entry_s)
+  entry_minimum:usize = const() {"value":32}
+  entry_valid:bool = compare.ge(entry_length,entry_minimum)
+  branch entry_valid header(entry_s,entry_o,entry_length) invalid()
+block header(header_s:readbuf,header_o:mutbuf,header_length:usize)
+  header_version_at:usize = const() {"value":0}
+  header_version:u64 = buffer.load.u64.le(header_s,header_version_at)
+  header_count_at:usize = const() {"value":8}
+  header_count:u64 = buffer.load.u64.le(header_s,header_count_at)
+  header_one:u64 = const() {"value":1}
+  header_limit:u64 = const() {"value":512}
+  header_version_ok:bool = compare.eq(header_version,header_one)
+  header_count_ok:bool = compare.le(header_count,header_limit)
+  header_valid:bool = bool.and(header_version_ok,header_count_ok)
+  branch header_valid extent(header_s,header_o,header_length,header_count) invalid()
+block extent(extent_s:readbuf,extent_o:mutbuf,extent_length:usize,extent_count:u64)
+  extent_header:u64 = const() {"value":32}
+  extent_stride:u64 = const() {"value":16}
+  extent_payload:u64 = int.mul.checked(extent_count,extent_stride)
+  extent_expected:u64 = int.add.checked(extent_header,extent_payload)
+  extent_expected_size:usize = int.cast(extent_expected) {"mode":"checked"}
+  extent_valid:bool = compare.eq(extent_length,extent_expected_size)
+  branch extent_valid capacity(extent_s,extent_o,extent_count) invalid()
+block capacity(capacity_s:readbuf,capacity_o:mutbuf,capacity_count:u64)
+  capacity_header:u64 = const() {"value":32}
+  capacity_stride:u64 = const() {"value":8}
+  capacity_payload:u64 = int.mul.checked(capacity_count,capacity_stride)
+  capacity_need:u64 = int.add.checked(capacity_header,capacity_payload)
+  capacity_need_size:usize = int.cast(capacity_need) {"mode":"checked"}
+  capacity_available:usize = buffer.len(capacity_o)
+  capacity_valid:bool = compare.ge(capacity_available,capacity_need_size)
+  branch capacity_valid start(capacity_s,capacity_o,capacity_count) short()
+block start(start_s:readbuf,start_o:mutbuf,start_count:u64)
+  start_floor_at:usize = const() {"value":16}
+  start_floor:u64 = buffer.load.u64.le(start_s,start_floor_at)
+  start_ood_limit_at:usize = const() {"value":24}
+  start_ood_limit:u64 = buffer.load.u64.le(start_s,start_ood_limit_at)
+  start_sign:u64 = const() {"value":9223372036854775808}
+  start_floor_key:u64 = bit.xor(start_floor,start_sign)
+  start_zero:u64 = const() {"value":0}
+  jump loop(start_s,start_o,start_count,start_zero,start_floor_key,start_ood_limit,start_zero,start_zero)
+block loop(loop_s:readbuf,loop_o:mutbuf,loop_count:u64,loop_index:u64,loop_floor_key:u64,loop_ood_limit:u64,loop_score_count:u64,loop_risk_count:u64)
+  loop_done:bool = compare.eq(loop_index,loop_count)
+  branch loop_done finish(loop_o,loop_count,loop_score_count,loop_risk_count) row(loop_s,loop_o,loop_count,loop_index,loop_floor_key,loop_ood_limit,loop_score_count,loop_risk_count)
+block row(row_s:readbuf,row_o:mutbuf,row_count:u64,row_index:u64,row_floor_key:u64,row_ood_limit:u64,row_score_count:u64,row_risk_count:u64)
+  row_header:u64 = const() {"value":32}
+  row_sixteen:u64 = const() {"value":16}
+  row_eight:u64 = const() {"value":8}
+  row_one:u64 = const() {"value":1}
+  row_zero:u64 = const() {"value":0}
+  row_three:u64 = const() {"value":3}
+  row_sign:u64 = const() {"value":9223372036854775808}
+  row_position:u64 = int.mul.checked(row_index,row_sixteen)
+  row_score_at64:u64 = int.add.checked(row_header,row_position)
+  row_ood_at64:u64 = int.add.checked(row_score_at64,row_eight)
+  row_score_at:usize = int.cast(row_score_at64) {"mode":"checked"}
+  row_ood_at:usize = int.cast(row_ood_at64) {"mode":"checked"}
+  row_score:u64 = buffer.load.u64.le(row_s,row_score_at)
+  row_ood:u64 = buffer.load.u64.le(row_s,row_ood_at)
+  row_score_key:u64 = bit.xor(row_score,row_sign)
+  row_score_ok:bool = compare.ge(row_score_key,row_floor_key)
+  row_ood_ok:bool = compare.le(row_ood,row_ood_limit)
+  row_risk_ok:bool = bool.and(row_score_ok,row_ood_ok)
+  row_score_increment:u64 = select(row_score_ok,row_one,row_zero)
+  row_risk_increment:u64 = select(row_risk_ok,row_one,row_zero)
+  row_tag:u64 = select(row_risk_ok,row_three,row_score_increment)
+  row_output_position:u64 = int.mul.checked(row_index,row_eight)
+  row_output_at64:u64 = int.add.checked(row_header,row_output_position)
+  row_output_at:usize = int.cast(row_output_at64) {"mode":"checked"}
+  _ = buffer.store.u64.le(row_o,row_output_at,row_tag)
+  row_next_index:u64 = int.add.checked(row_index,row_one)
+  row_next_score_count:u64 = int.add.checked(row_score_count,row_score_increment)
+  row_next_risk_count:u64 = int.add.checked(row_risk_count,row_risk_increment)
+  jump loop(row_s,row_o,row_count,row_next_index,row_floor_key,row_ood_limit,row_next_score_count,row_next_risk_count)
+block finish(finish_o:mutbuf,finish_count:u64,finish_score_count:u64,finish_risk_count:u64)
+  finish_version:u64 = const() {"value":1}
+  finish_at_0:usize = const() {"value":0}
+  _ = buffer.store.u64.le(finish_o,finish_at_0,finish_version)
+  finish_at_8:usize = const() {"value":8}
+  _ = buffer.store.u64.le(finish_o,finish_at_8,finish_count)
+  finish_at_16:usize = const() {"value":16}
+  _ = buffer.store.u64.le(finish_o,finish_at_16,finish_score_count)
+  finish_at_24:usize = const() {"value":24}
+  _ = buffer.store.u64.le(finish_o,finish_at_24,finish_risk_count)
+  finish_stride:u64 = const() {"value":8}
+  finish_header:u64 = const() {"value":32}
+  finish_payload:u64 = int.mul.checked(finish_count,finish_stride)
+  finish_written64:u64 = int.add.checked(finish_header,finish_payload)
+  finish_written:u32 = int.cast(finish_written64) {"mode":"checked"}
+  ret(finish_written)
+block invalid()
+  invalid_status:u32 = const() {"value":4294967295}
+  ret(invalid_status)
+block short()
+  short_status:u32 = const() {"value":4294967294}
+  ret(short_status)
+end

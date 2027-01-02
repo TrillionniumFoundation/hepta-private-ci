@@ -19,9 +19,9 @@ use crate::ArtifactKind;
 use crate::limits::MAX_DURABLE_ARTIFACT_RECORDS;
 
 const MAX_ARTIFACT_BYTES: u64 = 64 * 1024 * 1024;
-const MAX_DATASET_INPUTS: usize = 64;
-const MAX_LINEAGE_DIGESTS: usize = 1_024;
-const MAX_PREDECESSORS: usize = 64;
+pub(crate) const MAX_DATASET_INPUTS: usize = 64;
+pub(crate) const MAX_LINEAGE_DIGESTS: usize = 1_024;
+pub(crate) const MAX_PREDECESSORS: usize = 64;
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub enum ProvenanceModeV1 {
@@ -485,7 +485,7 @@ pub enum ArtifactLifecycleStateV1 {
 }
 
 impl ArtifactLifecycleStateV1 {
-    const fn tag(self) -> u8 {
+    pub(crate) const fn tag(self) -> u8 {
         match self {
             Self::Proposed => 0,
             Self::Trained => 1,
@@ -527,20 +527,25 @@ pub fn validate_artifact_lifecycle_transition(
     if event.authority_epoch == 0 || event.occurred_at == 0 {
         return Err(ArtifactClosureError::InvalidLifecycleAuthority);
     }
-    if event.actor_id == *producer_id
-        && matches!(
-            event.next_state,
-            ArtifactLifecycleStateV1::Evaluated
-                | ArtifactLifecycleStateV1::OperatorAccepted
-                | ArtifactLifecycleStateV1::Selected
-                | ArtifactLifecycleStateV1::Quarantined
-                | ArtifactLifecycleStateV1::Revoked
-        )
+    #[cfg(feature = "hia-native")]
+    crate::transition_native::lifecycle(producer_id, event)?;
+    #[cfg(not(feature = "hia-native"))]
     {
-        return Err(ArtifactClosureError::ProducerSelfDecision);
-    }
-    if !allowed_transition(event.prior_state, event.next_state) {
-        return Err(ArtifactClosureError::InvalidLifecycleTransition);
+        if event.actor_id == *producer_id
+            && matches!(
+                event.next_state,
+                ArtifactLifecycleStateV1::Evaluated
+                    | ArtifactLifecycleStateV1::OperatorAccepted
+                    | ArtifactLifecycleStateV1::Selected
+                    | ArtifactLifecycleStateV1::Quarantined
+                    | ArtifactLifecycleStateV1::Revoked
+            )
+        {
+            return Err(ArtifactClosureError::ProducerSelfDecision);
+        }
+        if !allowed_transition(event.prior_state, event.next_state) {
+            return Err(ArtifactClosureError::InvalidLifecycleTransition);
+        }
     }
 
     let mut bytes = b"hepta.learning-artifacts.lifecycle-event.v1".to_vec();
@@ -556,6 +561,7 @@ pub fn validate_artifact_lifecycle_transition(
     Ok(Digest32::of_bytes(&bytes))
 }
 
+#[cfg(any(not(feature = "hia-native"), test))]
 const fn allowed_transition(
     prior: ArtifactLifecycleStateV1,
     next: ArtifactLifecycleStateV1,
@@ -645,6 +651,12 @@ impl StdError for ArtifactClosureError {}
 fn digest_manifest(
     manifest: &LearningArtifactManifestV2,
 ) -> Result<Digest32, ArtifactClosureError> {
+    Ok(Digest32::of_bytes(&canonical_manifest_bytes(manifest)?))
+}
+
+pub(crate) fn canonical_manifest_bytes(
+    manifest: &LearningArtifactManifestV2,
+) -> Result<Vec<u8>, ArtifactClosureError> {
     let mut bytes = b"hepta.learning-artifacts.manifest.v2".to_vec();
     push_id(&mut bytes, &manifest.artifact_id);
     bytes.push(manifest.kind.tag());
@@ -670,7 +682,7 @@ fn digest_manifest(
     push_id(&mut bytes, &manifest.producer_id);
     bytes.extend_from_slice(&manifest.created_at.to_be_bytes());
     bytes.extend_from_slice(&manifest.expires_at.to_be_bytes());
-    Ok(Digest32::of_bytes(&bytes))
+    Ok(bytes)
 }
 
 fn validate_withdrawal_notice(
@@ -817,3 +829,7 @@ fn push_id(bytes: &mut Vec<u8>, value: &StableId) {
 #[cfg(test)]
 #[path = "closure_v2_tests.rs"]
 mod tests;
+
+#[cfg(all(test, feature = "hia-native"))]
+#[path = "lifecycle_native_tests.rs"]
+mod lifecycle_native_tests;

@@ -1,0 +1,174 @@
+--- a/hia/cargo_owned_build.rs
++++ b/hia/cargo_owned_build.rs
+@@ -77,7 +77,7 @@
+         assert_eq!(get(key), expected, "allocator receipt {key}");
+     }
+     let lock = hia_checked(&root.join("toolchain.json"), get("toolchain_lock_sha256"));
+-    let lock = std::str::from_utf8(&lock).expect("toolchain JSON UTF8");
++    let lock = std::str::from_utf8(&lock).unwrap_or_else(|_| panic!("toolchain JSON UTF8"));
+     for (key, expected) in [
+         ("revision", get("revision")),
+         ("target", get("target")),
+@@ -101,7 +101,7 @@
+         hia_checked(&root.join(path), get(field));
+     }
+     let report = hia_checked(&dir.join("build.json"), get("build_report_sha256"));
+-    let report = std::str::from_utf8(&report).expect("build JSON UTF8");
++    let report = std::str::from_utf8(&report).unwrap_or_else(|_| panic!("build JSON UTF8"));
+     for (key, expected) in [
+         ("schema", "\"codex.hia.native-build.v1\""),
+         ("status", "\"built\""),
+@@ -167,13 +167,14 @@
+         "owned v1 has its own canonical receipt"
+     );
+     hia_admit_link_receipt(&root, &dir, report, &link, &receipt_bytes);
+-    let out =
+-        std::path::PathBuf::from(std::env::var_os("OUT_DIR").expect("Cargo output directory"));
+-    std::fs::create_dir_all(&out).expect("create Cargo output directory");
++    let out = std::path::PathBuf::from(
++        std::env::var_os("OUT_DIR").unwrap_or_else(|| panic!("Cargo output directory")),
++    );
++    std::fs::create_dir_all(&out).unwrap_or_else(|_| panic!("create Cargo output directory"));
+     let staged = out.join(&archive_name);
+-    std::fs::write(&staged, &archive).expect("stage checked allocator archive");
++    std::fs::write(&staged, &archive).unwrap_or_else(|_| panic!("stage checked allocator archive"));
+     assert_eq!(
+-        std::fs::read(&staged).expect("read staged allocator archive"),
++        std::fs::read(&staged).unwrap_or_else(|_| panic!("read staged allocator archive")),
+         archive
+     );
+     println!("cargo:rustc-link-search=native={}", out.display());
+--- a/hia/cargo_owned_object.rs
++++ b/hia/cargo_owned_object.rs
+@@ -2,21 +2,27 @@
+ // This is not a relaxation of cargo_build.rs's closed six-section profile.
+ 
+ fn word(data: &[u8], at: usize, width: usize) -> usize {
+-    let end = at.checked_add(width).expect("ELF word overflow");
+-    let bytes = data.get(at..end).expect("truncated ELF word");
++    let end = at
++        .checked_add(width)
++        .unwrap_or_else(|| panic!("ELF word overflow"));
++    let bytes = data
++        .get(at..end)
++        .unwrap_or_else(|| panic!("truncated ELF word"));
+     let mut value = 0_u64;
+     for (index, byte) in bytes.iter().enumerate() {
+         value |= u64::from(*byte) << (8 * index);
+     }
+-    usize::try_from(value).expect("ELF value exceeds address width")
++    usize::try_from(value).unwrap_or_else(|_| panic!("ELF value exceeds address width"))
+ }
+ 
+ fn string_at(strings: &[u8], offset: usize) -> &[u8] {
+-    let tail = strings.get(offset..).expect("ELF string offset");
++    let tail = strings
++        .get(offset..)
++        .unwrap_or_else(|| panic!("ELF string offset"));
+     let end = tail
+         .iter()
+         .position(|byte| *byte == 0)
+-        .expect("ELF string terminator");
++        .unwrap_or_else(|| panic!("ELF string terminator"));
+     &tail[..end]
+ }
+ 
+@@ -44,7 +50,7 @@
+     }
+     let table = word(data, 40, 8);
+     let names = word(data, 62, 2);
+-    assert!((1..7).contains(&names) && table % 8 == 0);
++    assert!((1..7).contains(&names) && table.is_multiple_of(8));
+     assert_eq!(
+         table.checked_add(7 * 64),
+         Some(data.len()),
+@@ -69,7 +75,9 @@
+     assert_eq!(sections[0], [0; 10], "allocator null section");
+     let mut occupied = Vec::new();
+     for row in &sections[1..] {
+-        let end = row[4].checked_add(row[5]).expect("ELF section overflow");
++        let end = row[4]
++            .checked_add(row[5])
++            .unwrap_or_else(|| panic!("ELF section overflow"));
+         assert!(
+             row[3] == 0 && row[4] >= 64 && end <= table,
+             "allocator section bounds"
+@@ -112,7 +120,11 @@
+             .collect::<std::collections::BTreeSet<_>>(),
+         expected
+     );
+-    let get = |name: &[u8]| *inventory.get(name).expect("required ELF section");
++    let get = |name: &[u8]| {
++        *inventory
++            .get(name)
++            .unwrap_or_else(|| panic!("required ELF section"))
++    };
+     let (text_index, text) = get(b".text");
+     let (symbol_index, symbols) = get(b".symtab");
+     let (string_index, strings) = get(b".strtab");
+--- a/codex-rs/utils/hia-native/src/owned_allocator_object_tests.rs
++++ b/codex-rs/utils/hia-native/src/owned_allocator_object_tests.rs
+@@ -4,22 +4,35 @@
+ mod admission;
+ 
+ fn original() -> Vec<u8> {
+-    let directory = std::env::var_os("CODEX_HIA_NATIVE_LIB_DIR")
+-        .expect("explicit native qualification requires its original artifact directory");
++    let directory = std::env::var_os("CODEX_HIA_NATIVE_LIB_DIR").unwrap_or_else(|| {
++        panic!("explicit native qualification requires its original artifact directory")
++    });
+     std::fs::read(std::path::PathBuf::from(directory).join("gaussian_pairwise_frame.namespaced.o"))
+-        .expect("read exact source-built allocator object")
++        .unwrap_or_else(|_| panic!("read exact source-built allocator object"))
+ }
+ 
+ fn section(data: &[u8], kind: u32) -> (usize, usize) {
+-    let table = u64::from_le_bytes(data[40..48].try_into().expect("section table")) as usize;
++    let table = u64::from_le_bytes(
++        data[40..48]
++            .try_into()
++            .unwrap_or_else(|_| panic!("section table")),
++    ) as usize;
+     for index in 1..7 {
+         let at = table + 64 * index;
+-        if u32::from_le_bytes(data[at + 4..at + 8].try_into().expect("section type")) == kind {
+-            let offset =
+-                u64::from_le_bytes(data[at + 24..at + 32].try_into().expect("section offset"));
++        if u32::from_le_bytes(
++            data[at + 4..at + 8]
++                .try_into()
++                .unwrap_or_else(|_| panic!("section type")),
++        ) == kind
++        {
++            let offset = u64::from_le_bytes(
++                data[at + 24..at + 32]
++                    .try_into()
++                    .unwrap_or_else(|_| panic!("section offset")),
++            );
+             return (
+                 at,
+-                usize::try_from(offset).expect("section fits address width"),
++                usize::try_from(offset).unwrap_or_else(|_| panic!("section fits address width")),
+             );
+         }
+     }
+@@ -94,7 +107,7 @@
+                 .expect("section size"),
+         );
+         if kind == 1 && size == 0 {
+-            changed = data.clone();
++            changed = data;
+             changed[header + 8..header + 16].copy_from_slice(&4_u64.to_le_bytes());
+             assert!(std::panic::catch_unwind(|| admission::text(&changed, symbol)).is_err());
+             return;
+--- a/codex-rs/hepta-neuron/src/gaussian_pairwise_native_tests.rs
++++ b/codex-rs/hepta-neuron/src/gaussian_pairwise_native_tests.rs
+@@ -80,7 +80,7 @@
+     let mut reserved = valid.as_bytes().to_vec();
+     reserved[24] = 1;
+     let mut invalid_number = valid.as_bytes().to_vec();
+-    invalid_number[96..104].copy_from_slice(&0x7ff8_0000_0000_0000_u64.to_le_bytes());
++    invalid_number[160..168].copy_from_slice(&0x7ff8_0000_0000_0000_u64.to_le_bytes());
+     let mut terminal = valid.as_bytes().to_vec();
+     terminal[16..24].copy_from_slice(&1_u64.to_le_bytes());
+     terminal[CONTROL + 16..CONTROL + 24].copy_from_slice(&64_u64.to_le_bytes());

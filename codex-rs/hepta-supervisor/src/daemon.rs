@@ -290,7 +290,13 @@ impl SupervisordServer {
             let state = Arc::clone(&self.state);
             tokio::spawn(async move {
                 let _permit = permit;
-                let _ = timeout(IO_TIMEOUT, serve_connection(stream, state)).await;
+                match timeout(IO_TIMEOUT, serve_connection(stream, state)).await {
+                    Ok(Ok(())) => {}
+                    Ok(Err(error)) => eprintln!("supervisord control connection failed: {error}"),
+                    Err(_) => {
+                        eprintln!("supervisord control connection timed out after {IO_TIMEOUT:?}")
+                    }
+                }
             });
         }
     }
@@ -370,9 +376,10 @@ async fn write_response(
         .map_err(|error| SupervisorError::Invalid(format!("encode control response: {error}")))?;
     bytes.push(b'\n');
     if bytes.len() as u64 > MAX_SUPERVISORD_CONTROL_FRAME_BYTES {
-        return Err(SupervisorError::Invalid(
-            "supervisord response exceeded frame bound".to_string(),
-        ));
+        let response_bytes = bytes.len();
+        return Err(SupervisorError::Invalid(format!(
+            "supervisord response exceeded frame bound: response_bytes={response_bytes}, max_bytes={MAX_SUPERVISORD_CONTROL_FRAME_BYTES}"
+        )));
     }
     writer.write_all(&bytes).await?;
     writer.shutdown().await?;
@@ -1377,6 +1384,7 @@ mod tests {
     use codex_hepta_fleet::ResourceBudget;
     use codex_hepta_fleet::WorkspaceBinding;
     use codex_hepta_paths::HeptaFleetRoot;
+    use pretty_assertions::assert_eq;
 
     use super::*;
     use crate::MatrixSupervisorSnapshot;
@@ -1610,6 +1618,17 @@ mod tests {
                 /*mutation_started*/ false,
             ),
         ];
+        // The signed handler passes mutation_started=false; the typed error
+        // must still preserve the indeterminate wire classification.
+        assert_eq!(
+            cases.last(),
+            Some(&SupervisordPayload::Error {
+                code: "operation_indeterminate".to_string(),
+                message: "signed operation outcome is indeterminate; refresh before retry"
+                    .to_string(),
+                actual: None,
+            }),
+        );
         let allowed = [
             "unknown_agent",
             "invalid_transition",

@@ -1,0 +1,83 @@
+{
+  "schema": "hepta.multimodal-m9.source-candidate.v2",
+  "status": "SOURCE_ONLY_PENDING_INDEPENDENT_REVIEW",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "canonical_root": "research/ndu_portfolio_continuation_20261229/fixed_law_multimodal_optimizer_v2",
+  "source_freeze": {
+    "path": "SOURCE_FREEZE_V2.json",
+    "git_blob": "86e5e45791c039c4fa44e5e9fac36db4179b8aed",
+    "bytes": 7996,
+    "sha256": "52f828dce842a4dc868fb674cbe252721d7c5a7eefec11e526b67122d343b645"
+  },
+  "generation_sha256": "e72fb277530b9d2e31f636eaf10e4d20ffd17e3a478dd0f2847910ecb42e0944",
+  "active_namespace": "fixed_law_multimodal_optimizer_v2",
+  "implementation": "Complete paired-scenario modality scores with fixed eta, shared model-bundle weights and unchanged M9 recursive interval backup/full paid-face gap.",
+  "public_functions": [
+    "optimize",
+    "evaluate_at"
+  ],
+  "source_delta_files": [
+    "contract.py",
+    "evaluation.py",
+    "optimizer.py",
+    "__init__.py"
+  ],
+  "inherited_runtime_files": 5,
+  "active_runtime_files": 9,
+  "method": {
+    "path": "METHOD_MULTIMODAL_LEAF_V2_ZH.md",
+    "git_blob": "35846b25f27a1ab4525ad221158757f6ccabd27f",
+    "bytes": 9826,
+    "sha256": "9efb73f5da32bf4486a0a80e57d3a8d882f0a96fd4c023be98c3d053e4a45687"
+  },
+  "bounds": {
+    "path": "SOURCE_BOUNDS_V2.md",
+    "git_blob": "d974ec1a121f18a66eb2bf2323ba167c69bb8a6a",
+    "bytes": 6625,
+    "sha256": "bb7ff26a9efc64d9cb69d51c1942cf79dac1023845c6ecdd38f16b09cb4d3497"
+  },
+  "fixed_qualification_design": {
+    "public_calls": 20,
+    "positive": 10,
+    "rejection": 10,
+    "evaluate_at": 17,
+    "optimize": 3,
+    "max_completed_distinct_points": 11,
+    "max_internal_backups": 5,
+    "fixture": {
+      "path": "qualification_design/multimodal_fixtures_v2.py",
+      "git_blob": "23a0ae9d8eefb26b5bccf89604486d1004b4ee77",
+      "bytes": 6277,
+      "sha256": "52c314ae8d2f8942eebd1e122fa0b4f2c0354d20f3a31cc65e47f126afa9070f"
+    },
+    "complete_harness": false,
+    "actual_calls": 0
+  },
+  "semantics": {
+    "joint_scenarios": "Declared paired law, not a product inferred from marginal laws.",
+    "eta": "External nonnegative frozen utilities with sum<=1; not optimized.",
+    "costs": "Fixed paid support fees, including its zero-weight called models.",
+    "missing_modalities": "Rejected; complete axes/predictions required even for zero eta.",
+    "box": "[-9,0] at all recursive nodes.",
+    "natural_calibration": null,
+    "physical_cost": null
+  },
+  "scope_limitations": [
+    "Original18-file source is retained without mutation.",
+    "No actual encoder, checkpoint, media, learned law, natural calibration or neural training is claimed.",
+    "Max8 evaluations does not exhaust all15 nonempty K4 supports; unvisited faces keep conservative upper0.",
+    "Source reservations are not host-cost measurements.",
+    "Independent review and a complete bounded qualification harness remain required."
+  ],
+  "execution_permission": "DENY_ALL",
+  "execution": {
+    "AST": 0,
+    "imports": 0,
+    "fixtures": 0,
+    "candidate": 0,
+    "reference": 0,
+    "models": 0,
+    "provider": 0,
+    "git_refs": 0
+  }
+}

@@ -74,6 +74,15 @@ jobs:
       NEXTEST_ARCHIVE_FILE: nextest-${{ inputs.artifact_id }}.tar.zst
       TEST_HELPERS_ARTIFACT: nextest-test-helpers-${{ inputs.artifact_id }}
     steps:
+      - name: Enable Windows Git long paths
+        if: runner.os == 'Windows'
+        shell: pwsh
+        working-directory: ${{ runner.temp }}
+        run: |
+          "GIT_CONFIG_COUNT=1" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          "GIT_CONFIG_KEY_0=core.longpaths" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          "GIT_CONFIG_VALUE_0=true" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
           persist-credentials: false
@@ -173,6 +182,14 @@ jobs:
         with:
           target: ${{ inputs.target }}
 
+      - name: Limit macOS archive intermediate debug data
+        if: ${{ runner.os == 'macOS' && inputs.profile == 'ci-test' }}
+        shell: bash
+        run: |
+          # The ci-test profile already strips debug info from the final test binaries.
+          # Avoid accumulating that data in intermediate objects on the archive runner.
+          echo "CARGO_PROFILE_CI_TEST_DEBUG=none" >> "$GITHUB_ENV"
+
       - name: Build nextest archive
         shell: bash
         run: |
@@ -184,7 +201,7 @@ jobs:
             archive_zstd_level=9
             df -Pk "${CARGO_TARGET_DIR}" "${RUNNER_TEMP}" || true
           fi
-          cargo nextest archive \
+          cargo nextest archive --locked \
             --target "${CODEX_CI_TARGET}" \
             --cargo-profile "${CODEX_CI_PROFILE}" \
             --timings \
@@ -209,14 +226,14 @@ jobs:
           mkdir -p "${helper_dir}"
 
           if [[ "${RUNNER_OS}" == "Linux" ]]; then
-            cargo build \
+            cargo build --locked \
               --target "${CODEX_CI_TARGET}" \
               --profile "${CODEX_CI_PROFILE}" \
               -p codex-linux-sandbox \
               --bin codex-linux-sandbox
             cp "${CARGO_TARGET_DIR}/${CODEX_CI_TARGET}/${CODEX_CI_PROFILE}/codex-linux-sandbox" "${helper_dir}/"
           else
-            cargo build \
+            cargo build --locked \
               --target "${CODEX_CI_TARGET}" \
               --profile "${CODEX_CI_PROFILE}" \
               -p codex-windows-sandbox \
@@ -310,6 +327,15 @@ jobs:
       matrix:
         shard: [1, 2, 3, 4]
     steps:
+      - name: Enable Windows Git long paths
+        if: runner.os == 'Windows'
+        shell: pwsh
+        working-directory: ${{ runner.temp }}
+        run: |
+          "GIT_CONFIG_COUNT=1" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          "GIT_CONFIG_KEY_0=core.longpaths" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          "GIT_CONFIG_VALUE_0=true" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
           persist-credentials: false

@@ -1,0 +1,120 @@
+name: Phase process frozen V2 qualification
+
+"on":
+  push:
+    branches: [main]
+    paths: [.github/workflows/phase-process-frozen-v2-20270101.yml]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: phase-process-frozen-v2-${{ github.sha }}
+  cancel-in-progress: false
+
+jobs:
+  phase-process:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    env:
+      RUSTUP_TOOLCHAIN: "1.96.0"
+      CARGO_BUILD_JOBS: "2"
+      CARGO_PROFILE_DEV_DEBUG: "0"
+      CARGO_PROFILE_TEST_DEBUG: "0"
+      CARGO_INCREMENTAL: "0"
+      CARGO_NET_GIT_FETCH_WITH_CLI: "true"
+      CAPSULE_REL: research/hcsn/20270101_phase_type_stem/phase_process_ci_v2
+      PUBLISHER_SHA: ${{ github.sha }}
+    steps:
+      - name: Initialize bounded evidence directory
+        shell: bash
+        run: |
+          set -euo pipefail
+          EVIDENCE="$RUNNER_TEMP/phase-process-evidence"
+          printf 'EVIDENCE=%s\nCARGO_TARGET_DIR=%s\n' "$EVIDENCE" "$RUNNER_TEMP/phase-process-target" >> "$GITHUB_ENV"
+          mkdir -p "$EVIDENCE"
+          printf '{"publisher":"%s","baseline":"d10cb2a86fcf6ee10514ae9a62abb18f582a4bf9","status":"started"}\n' "$PUBLISHER_SHA" > "$EVIDENCE/START.json"
+      - name: Checkout exact published capsule
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.sha }}
+          path: capsule
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            research/hcsn/20270101_phase_type_stem/phase_process_ci_v2
+            .github/workflows
+      - name: Checkout frozen production baseline
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: d10cb2a86fcf6ee10514ae9a62abb18f582a4bf9
+          path: base
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            codex-rs
+            scripts
+            hia/tests/fixtures
+      - name: Verify and stage exact V2 test bytes
+        shell: bash
+        run: |
+          set -euo pipefail
+          driver="$GITHUB_WORKSPACE/capsule/$CAPSULE_REL/qualify_ci.py"
+          printf '%s  %s\n' 5d242f884d85905da8f336677cba016f07e1db5acffd7bbc694f594d92ba35b7 "$driver" | sha256sum -c -
+          cp "$GITHUB_WORKSPACE/capsule/.github/workflows/phase-process-frozen-v2-20270101.yml" "$EVIDENCE/executed_workflow.yml"
+          cp "$GITHUB_WORKSPACE/capsule/$CAPSULE_REL/README_ZH.md" "$EVIDENCE/PROTOCOL_ZH.md"
+          python3 "$driver" prepare "$GITHUB_WORKSPACE/base" "$EVIDENCE" "$PUBLISHER_SHA"
+      - name: Install pinned public CPU toolchain
+        timeout-minutes: 35
+        shell: bash
+        run: |
+          set -euo pipefail
+          exec > >(tee "$EVIDENCE/setup.stdout.log") 2> >(tee "$EVIDENCE/setup.stderr.log" >&2)
+          trap 'code=$?; printf "{\"exit_code\":%s}\n" "$code" > "$EVIDENCE/setup.receipt.json"' EXIT
+          cc --version
+          rustup toolchain install 1.96.0 --profile minimal --component clippy,rustfmt,rust-src
+          env -u CARGO_TARGET_DIR cargo install --locked --version 1.51.0 just --root "$RUNNER_TEMP/phase-process-tools"
+          env -u CARGO_TARGET_DIR cargo install --locked --version 0.9.103 cargo-nextest --root "$RUNNER_TEMP/phase-process-tools"
+          export PATH="$RUNNER_TEMP/phase-process-tools/bin:$PATH"
+          printf '%s\n' "$RUNNER_TEMP/phase-process-tools/bin" >> "$GITHUB_PATH"
+          {
+            uname -a
+            cc --version
+            git --version
+            python3 --version
+            rustc --version --verbose
+            cargo --version
+            cargo clippy --version
+            rustfmt --version
+            just --version
+            cargo nextest --version
+            sha256sum "$RUNNER_TEMP/phase-process-tools/bin/just" "$RUNNER_TEMP/phase-process-tools/bin/cargo-nextest"
+            df -h "$GITHUB_WORKSPACE" "$RUNNER_TEMP"
+            printf 'CARGO_BUILD_JOBS=2\nCARGO_PROFILE_DEV_DEBUG=0\nCARGO_PROFILE_TEST_DEBUG=0\nCARGO_INCREMENTAL=0\n'
+          } > "$EVIDENCE/runtime.txt"
+      - name: Run targeted process and complete neuron crate gates
+        timeout-minutes: 80
+        shell: bash
+        run: |
+          python3 "$GITHUB_WORKSPACE/capsule/$CAPSULE_REL/qualify_ci.py" qualify "$GITHUB_WORKSPACE/base" "$EVIDENCE" "$PUBLISHER_SHA"
+      - name: Apply project fix and changed-file fmt after successful tests
+        timeout-minutes: 20
+        shell: bash
+        run: |
+          python3 "$GITHUB_WORKSPACE/capsule/$CAPSULE_REL/qualify_ci.py" format "$GITHUB_WORKSPACE/base" "$EVIDENCE" "$PUBLISHER_SHA"
+      - name: Record final job status without claiming absent results
+        if: always()
+        shell: bash
+        env:
+          JOB_STATUS: ${{ job.status }}
+        run: |
+          printf '{"job_status_before_upload":"%s","run_id":"%s","run_attempt":"%s"}\n' "$JOB_STATUS" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" > "$EVIDENCE/JOB_STATUS.json"
+      - name: Upload source identities and complete command logs
+        if: always()
+        timeout-minutes: 10
+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f
+        with:
+          name: phase-process-v2-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/phase-process-evidence
+          if-no-files-found: error
+          retention-days: 7

@@ -1,0 +1,72 @@
+{
+  "schema": "ndu.predictive_compression.exact_text_deltas.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "v1_to_v2": {
+    "source": "84d738edbb092149e402f429b7898d74ccfdf610",
+    "target": "ab893b6f5ac64bfe514dcbd59ed9dac84c29b17a",
+    "changes": [
+      {
+        "name": "title",
+        "before": "# NDU 预测状态压缩：encoder、HCSN 状态与可迁移策略误差界 V1",
+        "after": "# NDU 预测状态压缩：encoder、HCSN 状态与可迁移策略误差界 V2"
+      },
+      {
+        "name": "action_map",
+        "before": "精细状态 \\(x\\) 在动作 \\(a\\) 后服从 \\(K_k(dx'|x,a)\\)，抽象模型服从 \\(\\bar K_k(dz'|\\psi_k(x),a)\\)。两边有完全相同的可行动作，或存在保持可行性的一一动作对应；预算、owner 状态和动作可用性需要一起保留。假设对所有相关状态与所有可行动作都有",
+        "after": "精细状态 \\(x\\) 的动作集合为 \\(A_k(x)\\)，抽象状态 \\(z=\\psi_k(x)\\) 的动作集合为 \\(\\bar A_k(z)\\)。给定可测、可执行的双射\n\\[\n\\iota_{k,x}:\\bar A_k(\\psi_k(x))\\longrightarrow A_k(x).\n\\]\n相同动作标签的情形取恒等映射。双射保持实际可行性；预算、owner 状态和动作可用性需要一起保留。真系统转移为 \\(K_k(dx'|x,\\iota_{k,x}(\\bar a))\\)，抽象转移为 \\(\\bar K_k(dz'|\\psi_k(x),\\bar a)\\)。假设对所有相关状态与所有 \\(\\bar a\\in\\bar A_k(\\psi_k(x))\\) 都有"
+      },
+      {
+        "name": "kernel_and_fee",
+        "before": "\\mathrm{TV}\\!\\left((\\psi_{k+1})_\\#K_k(\\cdot|x,a),\n                 \\bar K_k(\\cdot|\\psi_k(x),a)\\right)\\le\\delta_k,\n\\]\n\\[\n|\\kappa_k(x,a)-\\bar\\kappa_k(\\psi_k(x),a)|\\le\\epsilon^\\kappa_k,\\qquad",
+        "after": "\\mathrm{TV}\\!\\left((\\psi_{k+1})_\\#K_k(\\cdot|x,\\iota_{k,x}(\\bar a)),\n                 \\bar K_k(\\cdot|\\psi_k(x),\\bar a)\\right)\\le\\delta_k,\n\\]\n\\[\n|\\kappa_k(x,\\iota_{k,x}(\\bar a))-\\bar\\kappa_k(\\psi_k(x),\\bar a)|\\le\\epsilon^\\kappa_k,\\qquad"
+      },
+      {
+        "name": "bellman_index",
+        "before": " \\max_{a\\in A_k(x)}\n \\{\\Phi_{K_k(\\cdot|x,a)}(V_{k+1})-\\kappa_k(x,a)\\}\\right],",
+        "after": " \\max_{\\bar a\\in\\bar A_k(\\psi_k(x))}\n \\{\\Phi_{K_k(\\cdot|x,\\iota_{k,x}(\\bar a))}(V_{k+1})\n     -\\kappa_k(x,\\iota_{k,x}(\\bar a))\\}\\right],"
+      },
+      {
+        "name": "policy_lift",
+        "before": "提升为 \\(\\pi_k(x)=\\bar\\pi_k(\\psi_k(x))\\) 后",
+        "after": "提升为 \\(\\pi_k(x)=\\iota_{k,x}(\\bar\\pi_k(\\psi_k(x)))\\) 后"
+      },
+      {
+        "name": "coverage_in_proof",
+        "before": "对动作取最大不会扩大共同误差界，再用 \\(H^{-1}\\) 的 \\(1/m_k\\) 界",
+        "after": "双射保证抽象动作索引覆盖精细状态的全部可行动作；对动作取最大不会扩大共同误差界，再用 \\(H^{-1}\\) 的 \\(1/m_k\\) 界"
+      },
+      {
+        "name": "version_history",
+        "before": "Gamma95 ROOT 实际结果核验：Git blob 766f20b2eb5021a29308b77367449f19be5a8d3e。\n",
+        "after": "Gamma95 ROOT 实际结果核验：Git blob 766f20b2eb5021a29308b77367449f19be5a8d3e。\n\n版本说明：V2 仅将非恒等动作对应显写为可测、可执行双射，并同步替换预测核、费用、Bellman 最大号和策略提升公式。V1 的共同动作标签情形及全部常数保持；原 V1 blob 84d738edbb092149e402f429b7898d74ccfdf610 保留。\n"
+      }
+    ],
+    "all_old_occurrences": 1,
+    "full_reconstruction_exact": true
+  },
+  "v2_to_v3": {
+    "source": "ab893b6f5ac64bfe514dcbd59ed9dac84c29b17a",
+    "target": "b581c9888a03f3c214d04c5f992f372cd0db669a",
+    "changes": [
+      {
+        "name": "title",
+        "before": "# NDU 预测状态压缩：encoder、HCSN 状态与可迁移策略误差界 V2",
+        "after": "# NDU 预测状态压缩：encoder、HCSN 状态与可迁移策略误差界 V3"
+      },
+      {
+        "name": "sufficient_scaling_conditions",
+        "before": "若步长统一为 \\(h=T/N\\)，且 \\(m_h=1+O(h)>0\\)，这些乘积在固定 \\(T\\) 下有常数上界。此时预测律误差 \\(\\delta_h\\) 的总贡献一般是 \\(O(\\delta_h/h)\\)。要使该项随 \\(h\\to0\\) 消失，需 \\(\\delta_h=o(h)\\)；若要与一阶时间离散化误差同阶，可要求 \\(\\delta_h=O(h^2)\\)。这与先前时间尺度推导中每步求解误差的累计方式一致，不能只减小求解器容差而保持模型单步误差固定。",
+        "after": "若步长统一为 \\(h=T/N\\)，且 \\(m_h=1+O(h)>0\\)，这些乘积在固定 \\(T\\) 下有常数上界。此时 (9) 对预测律误差项给出 \\(O(\\delta_h/h)\\) 的统一最坏上界。使这一上界随 \\(h\\to0\\) 消失的充分条件是 \\(\\delta_h=o(h)\\)；使其与一阶时间离散化误差同阶的充分条件是 \\(\\delta_h=O(h^2)\\)。存在额外误差抵消结构时，这些局部阶数不一定必要。仅减小数值求解器容差而固定模型单步误差，不能从 (9) 得到消失的模型误差保证。"
+      },
+      {
+        "name": "version_history",
+        "before": "版本说明：V2 仅将非恒等动作对应显写为可测、可执行双射，并同步替换预测核、费用、Bellman 最大号和策略提升公式。V1 的共同动作标签情形及全部常数保持；原 V1 blob 84d738edbb092149e402f429b7898d74ccfdf610 保留。\n",
+        "after": "版本说明：V2 仅将非恒等动作对应显写为可测、可执行双射，并同步替换预测核、费用、Bellman 最大号和策略提升公式。V1 的共同动作标签情形及全部常数保持；原 V1 blob 84d738edbb092149e402f429b7898d74ccfdf610 保留。\n\n版本说明：V3 仅澄清第 4 节时间缩放条件是由 (9) 提供的统一最坏上界的充分条件；不主张它们排除额外误差抵消。V2 blob ab893b6f5ac64bfe514dcbd59ed9dac84c29b17a 保留。\n"
+      }
+    ],
+    "all_old_occurrences": 1,
+    "full_reconstruction_exact": true
+  },
+  "author_sources_changed": false,
+  "scientific_calls": 0
+}

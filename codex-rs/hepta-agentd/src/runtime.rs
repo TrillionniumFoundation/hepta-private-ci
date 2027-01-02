@@ -35,13 +35,24 @@ const RUN_RECONCILE_GRACE: Duration = Duration::from_secs(2);
 
 const TASK_SHUTDOWN_GRACE: Duration = Duration::from_secs(3);
 
-pub async fn run(
+pub async fn run(config: AgentdConfig, arg0_paths: Arg0DispatchPaths) -> Result<(), AgentdError> {
+    run_until_shutdown(config, arg0_paths, shutdown_signal()).await
+}
+
+/// Embedded hosts supply an explicit stop signal; every exit still uses the
+/// original drain and task supervision. Stopping is not an effect receipt.
+pub async fn run_until_shutdown<S>(
     mut config: AgentdConfig,
     arg0_paths: Arg0DispatchPaths,
-) -> Result<(), AgentdError> {
+    shutdown: S,
+) -> Result<(), AgentdError>
+where
+    S: Future<Output = Result<(), AgentdError>> + Send,
+{
     let production_operations = config.take_production_operations();
     let plasticity_bootstrap = config.take_plasticity_runtime_bootstrap();
-    let shared_terminal_runtime = config.take_shared_terminal_runtime();
+    let mut shared_terminal_runtime = config.take_shared_terminal_runtime();
+    let shared_terminal_process = config.take_shared_terminal_process_bootstrap();
     let trust_file = config
         .authbus_trust_file()
         .map(std::path::Path::to_path_buf);
@@ -81,6 +92,9 @@ pub async fn run(
     let intelligence_product = config.intelligence_product_runner();
     let intelligence_invocation = config.intelligence_invocation_provider();
     let objective_input_owner = config.objective_input_owner();
+    let objective_memory_input_host = config.objective_memory_input_host();
+    let objective_turn_owner = config.objective_turn_owner();
+    let objective_memory_turn_route = config.objective_memory_turn_route();
     let (identity, registry, writer_lock) = config.into_parts();
     let _writer_lock = writer_lock;
     let federation_owner_layouts = registry
@@ -122,6 +136,35 @@ pub async fn run(
         owner.require_identity(&identity)?;
         state.objective_input_owner.set(owner).map_err(|_| {
             AgentdError::Invalid("objective input owner already attached".to_string())
+        })?;
+    }
+    if let Some(host) = objective_memory_input_host {
+        host.require_available().map_err(|error| {
+            AgentdError::Invalid(format!("{}: {}", error.reason_code(), error.detail(),))
+        })?;
+        state.objective_memory_input_host.set(host).map_err(|_| {
+            AgentdError::Invalid("Objective Memory input host already configured".to_string())
+        })?;
+    }
+    if let Some(owner) = objective_turn_owner {
+        if state.objective_memory_input_host.get() != Some(&owner.memory_input_host()) {
+            return Err(AgentdError::Invalid(
+                "Objective turn route differs from original Memory input host".to_string(),
+            ));
+        }
+        state.objective_turn_owner.set(owner).map_err(|_| {
+            AgentdError::Invalid("Objective turn route already attached".to_string())
+        })?;
+    }
+    if let Some(route) = objective_memory_turn_route {
+        let owner = state.objective_turn_owner.get().ok_or_else(|| {
+            AgentdError::Invalid(
+                "canonical Memory turn requires the original App Server owner".to_owned(),
+            )
+        })?;
+        route.require_host(owner)?;
+        state.objective_memory_turn_route.set(route).map_err(|_| {
+            AgentdError::Invalid("canonical Memory turn route already attached".to_owned())
         })?;
     }
     if let Some(current) = retrieval_context {
@@ -180,7 +223,8 @@ pub async fn run(
             &state,
             current_generation,
             crate::authbus_ingress::now_ms()?,
-        )?;
+        )
+        .await?;
         state
             .objective_runtime
             .set(host)
@@ -209,6 +253,17 @@ pub async fn run(
     if let Some(store) = cognitive_runtime.available_store() {
         state.attach_cognitive_store(Arc::clone(store))?;
     }
+    if let Some(bootstrap) = shared_terminal_process {
+        let source = cognitive_runtime
+            .available_store()
+            .cloned()
+            .ok_or_else(|| {
+                AgentdError::Invalid(
+                    "shared process requires the runtime's live Memory owner".into(),
+                )
+            })?;
+        shared_terminal_runtime = Some(bootstrap.compose(source, &identity)?);
+    }
     let production_operations = match production_operations {
         Some(operations) => {
             let recovered_host = production_writer_host.as_ref().ok_or_else(|| {
@@ -223,6 +278,11 @@ pub async fn run(
         }
         None => None,
     };
+    if let Some(host) = production_writer_host.as_ref() {
+        state.production_writer.set(Arc::clone(host)).map_err(|_| {
+            AgentdError::Protocol("production writer already attached to control".to_string())
+        })?;
+    }
     let cognitive_runtime = attach_federation_after_generation_fence(
         &state,
         cognitive_runtime,
@@ -322,7 +382,7 @@ pub async fn run(
     }
     tasks
         .run_until(async move {
-            shutdown_signal().await?;
+            shutdown.await?;
             // Keep control and owner reconciliation alive throughout drain.
             drain_runtime(state).await
         })
@@ -430,7 +490,7 @@ async fn run_production_operation_reconciler(
     loop {
         // Reconcile immediately after startup/restart, then at a bounded
         // cadence. Agentd never dispatches from this recovery loop.
-        host.reconcile(256).await?;
+        host.reconcile(/*limit*/ 256).await?;
         tokio::select! {
             _ = cancellation.cancelled() => return Ok(()),
             _ = tokio::time::sleep(interval) => {}
@@ -467,7 +527,8 @@ async fn monitor_runtime(
                             &state,
                             state.current_generation()?,
                             crate::authbus_ingress::now_ms()?,
-                        )?;
+                        )
+                        .await?;
                     }
                     app_server_ready = true;
                 }

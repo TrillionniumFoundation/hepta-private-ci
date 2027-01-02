@@ -163,7 +163,7 @@ fn frontmatter_end(rest: &str) -> Option<(usize, usize)> {
 fn parse_frontmatter(
     raw_frontmatter: &str,
 ) -> (BTreeMap<String, FrontmatterValue>, Option<String>) {
-    let mapping = match codex_utils_yaml::scalar_mapping(raw_frontmatter) {
+    let mapping = match codex_utils_yaml::scalar_mapping_untrusted(raw_frontmatter) {
         Ok(parsed) => parsed,
         Err(err) => return (BTreeMap::new(), Some(err.to_string())),
     };
@@ -180,12 +180,22 @@ fn parse_frontmatter(
         if key.is_empty() {
             continue;
         }
-        frontmatter.insert(
-            key.to_string(),
-            value
-                .map(FrontmatterValue::Scalar)
-                .unwrap_or(FrontmatterValue::Other),
-        );
+        // Distinct YAML keys can become the same application key after trim.
+        // Reject the whole document rather than choose a name or permission.
+        if frontmatter
+            .insert(
+                key.to_string(),
+                value
+                    .map(FrontmatterValue::Scalar)
+                    .unwrap_or(FrontmatterValue::Other),
+            )
+            .is_some()
+        {
+            return (
+                BTreeMap::new(),
+                Some(format!("duplicate normalized frontmatter key: {key}")),
+            );
+        }
     }
 
     (frontmatter, None)
@@ -303,3 +313,11 @@ impl FrontmatterValue {
         }
     }
 }
+
+#[cfg(test)]
+#[path = "subagents_yaml_tests.rs"]
+mod safe_yaml_parser_migration_tests;
+
+#[cfg(test)]
+#[path = "subagents_tests.rs"]
+mod tests;

@@ -1,0 +1,234 @@
+{
+  "schema": "hcsn.final_entry_consistency_review.v1",
+  "review_date_client": "2027-01-01",
+  "mode": "read_only_no_scientific_execution",
+  "roots_under": "/tmp/hcsn-ee51/repo",
+  "reviewed_snapshot": [
+    {
+      "path": "research/hcsn/README_ZH.md",
+      "bytes": 10898,
+      "sha256": "241b13f06b2c9fe51e4e629df10ab2ae5ae7f2abd7058b1491287c6c6de203f2",
+      "git_blob": "2043a0026cfce17d0af1112110e43e41a52e44b5"
+    },
+    {
+      "path": "research/hcsn/BLOCKER_REGISTRY_20270101_ZH.md",
+      "bytes": 9159,
+      "sha256": "f39be591f9a6973cf6a392c833db795c847b93d0de239436871f125b7c57dcd7",
+      "git_blob": "9e549c36204dfdf9ca5157f0b54783483e0cba3d"
+    },
+    {
+      "path": "research/hcsn/BLOCKER_REGISTRY_20270101.json",
+      "bytes": 110895,
+      "sha256": "cdd4c13c384127de9fd5fce7de3a5728fe88f711d5e8f54f0224b47890019cca",
+      "git_blob": "354cfae8385772d743fda3aa8705a81bb3109831"
+    },
+    {
+      "path": "research/hcsn/audit_fbsde_20270101_ee51/AUDIT_ZH.md",
+      "bytes": 28464,
+      "sha256": "51d10fdcf18a1dfecefdd80e10cfbf5b0795a3c61d232bc58f57232739b463bc",
+      "git_blob": "dd778b8fbb3beb84aef9eb7bda08ab34a5abf7e2"
+    },
+    {
+      "path": "tools/hcsn/stateful_linear_operator_20261231_r19/fixed_budget_feedback_20270101/ACTUATOR_CONSTRAINT_EXTENSION_ZH.md",
+      "bytes": 5147,
+      "sha256": "096e61564057a187a86db770e1a581537ca5a3cd62b28e5164fd5a509deedb66",
+      "git_blob": "5d2ac7aefaee114dbbc6e9dd402212be6e4c3954"
+    },
+    {
+      "path": "research/hcsn/audit_fbsde_20270101_ee51/ACTUATOR_PROOF_PUBLISH_RECEIPT.json",
+      "bytes": 587,
+      "sha256": "780e59dc459f1cd4313eb843eae0815fa88fec56f1f38d2f3865f79afed3296c",
+      "git_blob": "49b72e1cf33fb7bc40f351e72a774723fd76083c"
+    }
+  ],
+  "read_scope": {
+    "markdown": "README_ZH.md、BLOCKER_REGISTRY_20270101_ZH.md、AUDIT_ZH.md 与 ACTUATOR_CONSTRAINT_EXTENSION_ZH.md 全文读取；不复验其全部历史数学证明。",
+    "machine_registry": "完整解析 JSON，核验当前覆盖、状态、计数、保管、发布身份字段，并对原 28 个 closed_work_packages 逐对象规范化比较。",
+    "links": "三个根 Markdown 共 86 处相对链接；按本地文件、固定树、已发布回执或精确目标身份读取核验路径。不是最新 main 全树复查。",
+    "mutation": "未改根稿、未跑科学、未调用云运行或释放。"
+  },
+  "decision": "one_required_correction_class_in_two_json_locations",
+  "required_corrections": [
+    {
+      "severity": "must_correct_before_four_entry_publication",
+      "issue": "B2 与 B7 的 current_fixed_dual_feedback_increment 保留已过期的待资格状态",
+      "file": "research/hcsn/BLOCKER_REGISTRY_20270101.json",
+      "json_paths": [
+        "blockers[id=\"B2\"].current_fixed_dual_feedback_increment",
+        "blockers[id=\"B7\"].current_fixed_dual_feedback_increment"
+      ],
+      "observed": {
+        "status": "implementation_pending_independent_qualification",
+        "evidence_counts": null
+      },
+      "contradicting_current_evidence": [
+        "method_decision.current_execution_increment.status=qualified_fixed_scope_local_and_colab",
+        "closed_work_packages[id=\"B7.fixed_dual_feedback_v1\"] 的本地与 Colab 已通过记录",
+        "B2/B7.current_gap 与三个 Markdown 根入口均已记为已资格"
+      ],
+      "correction": "优先改成 canonical work-package reference，避免重复可漂移快照；如保留展开对象，将 status、source/evidence commit 与 evidence_counts 同步到 B7.fixed_dual_feedback_v1。保留 does_not_close_parent_blocker=true。",
+      "related_wording": "同两对象 remaining_after_this_scope 需区分已完成的三案例全状态核科学检查与仍未闭合的完整原件回收、资源终态、未测及一般域；不可把整个 full-state numerics 仍表述为从未执行，也不可据三案例关闭父级 B2/B7。"
+    }
+  ],
+  "passed_checks": {
+    "original_28_preservation": {
+      "original_count": 28,
+      "current_count": 31,
+      "missing": [],
+      "changed_original": [],
+      "added": [
+        "PHASE_BELIEF.hia_owner_v5_saved_review",
+        "B7.fixed_dual_feedback_v1",
+        "NDU.full_cost_acceptance_hia_r0"
+      ],
+      "original_blocker_ids": [
+        "B1",
+        "B2",
+        "B3",
+        "B4",
+        "B5",
+        "B6",
+        "B7",
+        "B8",
+        "B9",
+        "B10",
+        "B11",
+        "B12"
+      ],
+      "current_blocker_ids": [
+        "B1",
+        "B2",
+        "B3",
+        "B4",
+        "B5",
+        "B6",
+        "B7",
+        "B8",
+        "B9",
+        "B10",
+        "B11",
+        "B12"
+      ]
+    },
+    "original_28_source": {
+      "commit": "8403ecd72bcc57559ac3b1a6cea24184d46dd1c1",
+      "path": "research/hcsn/BLOCKER_REGISTRY_20270101.json",
+      "blob": "b714d8f4502ef576a04fc8853705fac6ea80fb9d",
+      "comparison": "所有原 28 对象规范化后逐项相等；不止比较 ID。"
+    },
+    "scope_55": {
+      "preserved_original_report_modules": 152,
+      "new_limited_main_entry_modules": 55,
+      "primary_sources": 55,
+      "primary_bytes": 475011,
+      "cached_references": 12,
+      "total_sources": 67,
+      "total_bytes": 527010,
+      "no_full_207_scientific_review_claim": true,
+      "no_new_scientific_execution": true
+    },
+    "kernel_science_and_custody": {
+      "checks": 44273,
+      "candidate_entries_successful": 14735,
+      "physical_kernel_cases": 3,
+      "declared_artifacts": 15,
+      "recovered_declared_artifacts": 11,
+      "public_scientific_artifacts": 9,
+      "private_attestations": 2,
+      "separately_counted_logs": 2,
+      "unrecovered": "三份云端源码返回件与一份主 NPZ；发送前原 10 输入的恢复不冒充云端下载。",
+      "missing_main_npz": {
+        "bytes": 858900,
+        "sha256": "d8f063290c09d12b3bf7e4e6b7dd59561a0e481c4846a35fd54c5458f474fbff"
+      },
+      "runtime_terminal_observation": "FIXED_RUNTIME_NOT_FOUND",
+      "release_called_by_this_task": false,
+      "release_receipt": false,
+      "recovered_local_v1_v2_original_arrays_logs_postprocessing": false,
+      "distinct_first_feedback_request_complete_and_released": true
+    },
+    "phase_raw_archive": {
+      "original_raw_archive_recovered": false,
+      "current_delivery_contains_original_raw_archive": false,
+      "expected_bytes": 1083210,
+      "expected_sha256": "52cbaeda9164c1f038e487c7e7ff0551e8fdb51a1862a96c7ac30343c4a52db1",
+      "retained": "历史原件审阅与成员身份记录；5/559/14、retry 0 与跨门 578 重复计数边界已区分。",
+      "integrated_main_qualification_claim": false
+    },
+    "publication_commits": [
+      {
+        "receipt": "SOURCE_PUBLISH_RECEIPT.json",
+        "commit": "5b068d1927e00699835ff7c5f02a4642e3a96445",
+        "expected": "5b068d1927e00699835ff7c5f02a4642e3a96445",
+        "match": true
+      },
+      {
+        "receipt": "EVIDENCE_PUBLICATION.json",
+        "commit": "710693ab5068235c173ab28067524fb4b0407d13",
+        "expected": "710693ab5068235c173ab28067524fb4b0407d13",
+        "match": true
+      },
+      {
+        "receipt": "KERNEL_SOURCE_PUBLISH_RECEIPT.json",
+        "commit": "b892c6542b3b52fc780efdcdfb300feb9aa6862b",
+        "expected": "b892c6542b3b52fc780efdcdfb300feb9aa6862b",
+        "match": true
+      },
+      {
+        "receipt": "KERNEL_EVIDENCE_PUBLISH_RECEIPT.json",
+        "commit": "64bea0bc04ed9ac7e9bc4aa38a39e076159bac0e",
+        "expected": "64bea0bc04ed9ac7e9bc4aa38a39e076159bac0e",
+        "match": true
+      },
+      {
+        "receipt": "RESEARCH_METADATA_PUBLISH_RECEIPT.json",
+        "commit": "b16af72e22148822ae4956c71bf6e508e480de83",
+        "expected": "b16af72e22148822ae4956c71bf6e508e480de83",
+        "match": true
+      },
+      {
+        "receipt": "CORE_PROGRESS_PUBLISH_RECEIPT.json",
+        "commit": "38d2d0709b4ec52dda4a4b69e94ef05a4931cf49",
+        "expected": "38d2d0709b4ec52dda4a4b69e94ef05a4931cf49",
+        "match": true
+      },
+      {
+        "receipt": "ACTUATOR_PROOF_PUBLISH_RECEIPT.json",
+        "commit": "a609fb859425294f779d9d59c55dfb981f75f4e1",
+        "expected": "a609fb859425294f779d9d59c55dfb981f75f4e1",
+        "match": true
+      }
+    ],
+    "actuator": {
+      "receipt_commit": "a609fb859425294f779d9d59c55dfb981f75f4e1",
+      "local_blob": "5d2ac7aefaee114dbbc6e9dd402212be6e4c3954",
+      "receipt_blob_match": true,
+      "mathematical_scope": "约束值函数投影、Cole–Hopf 残差、惩罚/原业务目标差异与有限条件验证边界相互一致；未将裁剪自由反馈、有限点可行或 round9 驱动界冒充全域受约束资格。",
+      "new_science_claim": false
+    },
+    "relative_links": {
+      "occurrences": 86,
+      "status_counts": {
+        "local_file": 32,
+        "new_pinned_link_target_fetch_identity_only": 4,
+        "published_receipt_named_blob": 3,
+        "fixed8403_complete_tools_tree": 15,
+        "fixed1533030_complete_research_tree": 31,
+        "consumer_identity_receipt": 1
+      },
+      "unresolved": [],
+      "changed_since_snapshot": [],
+      "scope_limit": "恢复后的稀疏本地 checkout 不包含所有链接目标；目标存在性由所列固定树/发布回执/身份读取支撑，不等于最新 main 全树验证。"
+    }
+  },
+  "optional_clarity": [
+    {
+      "location": "README 的 205 份来源说明与 AUDIT 的原 152 模块段落",
+      "suggestion": "如要进一步防止速读误解，可补“原 152 模块报告审阅包”，但现有上下文已把新 55 主入口读集单列，不构成 207 科学全审的误称。"
+    }
+  ],
+  "files": {
+    "link_resolution": "/tmp/hcsn-ee51/final_consistency_review/LINK_RESOLUTION.json"
+  },
+  "recovery": "本对象与完整审阅快照已保存 functions.store；磁盘仅为便于父级合并的副本。"
+}

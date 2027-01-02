@@ -1,0 +1,158 @@
+{
+  "version": "scheduled-clock-independent-reference-v1",
+  "status": "frozen_before_first_numerical_execution",
+  "api": "independent_clock_reference.run_reference(case, order)",
+  "cases_file": "CASES.json",
+  "cases_sha256": "8df6308c807f05c7cd86c133c9db1d42f284ec1af7838ebea9688fc8e07a5941",
+  "case_count": 25,
+  "reference_calls": {
+    "r19_constant": {
+      "cases": 17,
+      "orders": [
+        96
+      ],
+      "actual_quadrature_order": null
+    },
+    "legendre": {
+      "cases": 7,
+      "orders": [
+        48,
+        96
+      ]
+    },
+    "exact_atoms": {
+      "cases": 1,
+      "orders": [
+        96
+      ],
+      "actual_quadrature_order": null
+    },
+    "total": 32
+  },
+  "positive_length_integral_cases": [
+    "two_event_fast_then_slow",
+    "two_event_slow_then_fast",
+    "three_event_piecewise"
+  ],
+  "gates": {
+    "scaled_absolute_tolerance": 2e-08,
+    "formula": "abs(value-reference)/(1+abs(reference)) <= tolerance",
+    "reference_48_96": true,
+    "candidate_vs_reference_96_or_closed_form": true,
+    "mass_sum_vs_one": true,
+    "structural_fields_exact": [
+      "id",
+      "complete_event_bound",
+      "atoms",
+      "tail number/order",
+      "density target/order",
+      "event number/time/order"
+    ],
+    "require_finite_outputs": true
+  },
+  "limits_per_reference_law": {
+    "max_events": 8,
+    "max_quadrature_nodes": 1000000,
+    "max_event_cache_entries": 200000,
+    "on_exhaustion": "raise; do not truncate"
+  },
+  "quadrature": {
+    "family": "Gauss-Legendre",
+    "orders": [
+      48,
+      96
+    ],
+    "per_segment_map": "u=l+(r-l)*sin(pi*(xi+1)/4)^2",
+    "splits": "relative clock breakpoints shifted by integer h; sigma+j*h; event window kink L-h",
+    "adaptive": false,
+    "mass_clipping": false,
+    "probability_renormalization": false,
+    "rigorous_outward_error_bound": false
+  },
+  "event_density_order": "number outer, targets.event_times inner",
+  "event_time_semantics": "elapsed from original case.start with the original initial state; no state reinitialization at query time",
+  "atoms_shape": [
+    {
+      "kind": "active OR refractory",
+      "coordinate": "float",
+      "mass": 1.0
+    }
+  ],
+  "constant_reference": {
+    "module": "r19_transient_reference",
+    "sha256": "06c42cb344ffdb3e682c413ce5abf0943c6682006170e14b42abdbe3fe4a3363",
+    "model": "ConstantClockModel(beta,diffusion,1/rho,reset,refractory)",
+    "law": "TransientLaw(model,kind,coordinate,time,max_terms=8)",
+    "methods": [
+      "active_mass",
+      "age_mass",
+      "active_density",
+      "age_density",
+      "count_tail",
+      "count_moments"
+    ],
+    "event_density": "passage_density(model,x_star+(n-1)*a,t-sigma-(n-1)*h) on positive support",
+    "counter_scope": "adapter public calls only, not R19 internal arithmetic"
+  },
+  "independence": {
+    "candidate_source_read": false,
+    "candidate_imported": false,
+    "candidate_calls_in_oracle": false,
+    "shared_equations": [
+      "finite renewal density",
+      "active killed-kernel renewal",
+      "Fubini event-window probability"
+    ],
+    "nonconstant_kernels": "separate math.erfc/exp/expm1 implementation",
+    "constant_branch": "unchanged frozen R19 v4 full Gaussian finite sum",
+    "constant_candidate_shared_dependency": "same frozen R19 bytes can serve both; not independent primitive arithmetic",
+    "qualification_scope": "deterministic positive piecewise clocks only; no feedback or R17 state-dependent closure"
+  },
+  "mechanism_checks": [
+    {
+      "cases": [
+        "equal_total_clock_existing_age_flat",
+        "equal_total_clock_existing_age_shaped"
+      ],
+      "total_operational_time": [
+        0.75,
+        0.75
+      ],
+      "first_activity_operational_time": [
+        0.25,
+        0.5
+      ],
+      "assertion": "(shaped tail1 - flat tail1)/(1+abs(flat tail1)) > tolerance"
+    },
+    {
+      "case": "large_start_existing_age_exact",
+      "expected_atoms": [
+        {
+          "kind": "refractory",
+          "coordinate": 3.0,
+          "mass": 1.0
+        }
+      ],
+      "does_not_alone_detect_active_absolute_end_bug": true
+    },
+    {
+      "case": "large_start_active_constant",
+      "total_operational_time": 3.0,
+      "tail1_formula": "G_1(3) at beta=0,D=1"
+    },
+    {
+      "case": "large_start_active_internal_break",
+      "relative_breakpoint": 2.0,
+      "total_operational_time": 4.0,
+      "tail1_formula": "G_1(4) at beta=0,D=1"
+    },
+    {
+      "case": "nonzero_absolute_start_suffix",
+      "absolute_start": 0.5,
+      "duration": 1.0,
+      "expected_total_operational_time": 1.25
+    }
+  ],
+  "failure_policy": "retain complete frozen source/input/environment/raw prefix and every exception; no post-result gate relaxation or case deletion; revisions receive a new version",
+  "preparation_validation": "AST/JSON/bytes only; no module import, numerical kernel, reference evaluation, or scientific run"
+}

@@ -1,0 +1,425 @@
+{
+  "schema": "hepta.gamma-history-control.design-contract.v1",
+  "status": "SOURCE_ONLY_DESIGN_NOT_IMPLEMENTED_OR_EXECUTED",
+  "namespace": "gamma_history_control_v1",
+  "source_snapshot": "41c783c2aa3fee85108c9000074717891b89826a",
+  "original_gamma": {
+    "model_blob": "086e29f9f2e8e348a93a7fe2db5ec6f400f7d085",
+    "protocol_blob": "fef45301b9ef443d8194eca25a678e24d45c2349",
+    "weights_blob": "ce4905ff9c57903e49d0b5f3189cba054efd65b2",
+    "weights_bytes": 477,
+    "weights_sha256": "e26f498a27904255cc8f620e459def05095633b28cb6f008e7c8e434be853b9b",
+    "shape": 2,
+    "rate_per_second": 2,
+    "rate_in_tick_units": 16,
+    "ticks_per_second": 8,
+    "count_cap": 24,
+    "initial_phase": [
+      [
+        "1",
+        "4"
+      ],
+      [
+        "1",
+        "4"
+      ],
+      [
+        "1",
+        "4"
+      ],
+      [
+        "1",
+        "4"
+      ]
+    ],
+    "old_cap_and_protocol_unchanged": true,
+    "rate_constant_within_problem": true,
+    "likelihood_depends_only_on_current_phase": true
+  },
+  "history": {
+    "maximum_observations": 2,
+    "sensors": [
+      0,
+      2
+    ],
+    "durations_ticks": [
+      1,
+      4
+    ],
+    "observations": [
+      -1,
+      1
+    ],
+    "decision_histories_by_depth": [
+      1,
+      8,
+      64
+    ],
+    "decision_histories": 73,
+    "predicted_unobserved_states": 18,
+    "returned_states": 91,
+    "complete_visible_history_required": true,
+    "physical_model_and_unit_objective_clocks_distinct": true,
+    "absolute_clock_or_count_in_terminal": false
+  },
+  "objective": {
+    "family": "original_moment_NDU_unit_h_new_finite_history_problem",
+    "interval_blob": "7d7bf149a0492c24849bdfc3a28a302202d7a437",
+    "elementary_blob": "93b1fec5081d5a3f045ec24a180ab40dde261b9e",
+    "arithmetic_blob": "2c01e690377be3a1c3eb104b18a66fda74d09bd1",
+    "binary_phi_blob": "9c129fb4539b2fa2296596a12266810f8cb750c0",
+    "work_blob": "2f6327145a601bc3cdc58f3e7b1fd7d99ebf7830",
+    "words": {
+      "delta": "3ff0000000000000",
+      "rho": "3f947ae147ae147b",
+      "lambda": "3f747ae147ae147b",
+      "beta": "3fb999999999999a",
+      "M": "4022000000000000",
+      "rate": "3fa0000000000000"
+    },
+    "exact_word_interpretation": true,
+    "stop_plus_by_phase": [
+      [
+        "0",
+        "1"
+      ],
+      [
+        "0",
+        "1"
+      ],
+      [
+        "-1",
+        "1"
+      ],
+      [
+        "-1",
+        "1"
+      ]
+    ],
+    "stop_minus_by_phase": [
+      [
+        "-1",
+        "4"
+      ],
+      [
+        "-1",
+        "4"
+      ],
+      [
+        "0",
+        "1"
+      ],
+      [
+        "0",
+        "1"
+      ]
+    ],
+    "stop_fee": [
+      "0",
+      "1"
+    ],
+    "observation_fee": "d/256 + (1/64 if sensor==2 else 0)",
+    "stop_uses_latent_two_point_law_before_risk": true,
+    "stop_has_one_final_unit_inverse": true,
+    "actual_sensor_or_monetary_fee": null,
+    "action_order": [
+      "STOP_MINUS",
+      "STOP_PLUS",
+      "OBS_0_1",
+      "OBS_0_4",
+      "OBS_2_1",
+      "OBS_2_4"
+    ],
+    "terminal_action_count": 2,
+    "nonterminal_action_count": 6,
+    "stage_lower_by_remaining_observations": [
+      [
+        "-1",
+        "1"
+      ],
+      [
+        "-33",
+        "32"
+      ],
+      [
+        "-17",
+        "16"
+      ]
+    ],
+    "common_box": [
+      "-9",
+      "0"
+    ],
+    "rhs_must_pass_original_inverse_image_gate_before_any_intersection": true,
+    "raw_output_endpoints_preserved_before_stage_box_intersection": true
+  },
+  "candidate_api": {
+    "signature": "solve_fixed(weights_path, *, work, trace) -> HistoryControlResult",
+    "fixed_profile_not_caller_mutable": true,
+    "work": "exact original M9 control.Work; caller-owned; never internally recreated",
+    "trace": "fresh empty dict; caller captures invalid arguments before entry",
+    "inputs_to_validate": [
+      "canonical frozen 477-byte weights input identity",
+      "exact original Work type and actual persistent deadline",
+      "fresh trace",
+      "frozen original source/word bindings"
+    ],
+    "phases": [
+      "complete fixed profile admission",
+      "construct all 73 histories and retain all 91 returned Gamma states",
+      "derive each binary probability enclosure from retained evidence",
+      "182 full action backups in reverse visible-history order",
+      "store complete policy, all action intervals and provisional result",
+      "last same-Work check then outer-completed flag"
+    ],
+    "binary_bridge": "new strict two-axis Fraction path; no fake JointLogLeaf and no change to old 32-bit Problem admission",
+    "fraction_input_bits": 3072,
+    "original_integer_gate_bits": 4096,
+    "inverse_capture": "same Work.atomic at original 200000 reservation, capture original e.inverse return before its final counter/deadline observation",
+    "required_result_fields": [
+      "problem_id",
+      "gamma_model_id",
+      "original_weights_identity",
+      "original_objective_words",
+      "full_ordered_histories",
+      "raw_state_index",
+      "probability_rows",
+      "182_action_records",
+      "73_selected_action_ids",
+      "73_L_and_U_pairs",
+      "root_gap",
+      "entry_units_before",
+      "work_before",
+      "work_after",
+      "original_library_counter_deltas",
+      "provisional",
+      "outer_completed",
+      "primary_and_secondary_diagnostics"
+    ],
+    "action_record_fields": [
+      "history_id",
+      "action_id",
+      "both_child_ids_or_stop_scores",
+      "fee_exact",
+      "evidence_interval_refs",
+      "probability_lo_hi",
+      "nominal_q",
+      "tau",
+      "C_K9_tau_exact",
+      "raw_rhs",
+      "raw_inverse_return",
+      "raw_outer_interval",
+      "stage_box_interval",
+      "chosen_child_policy_ids",
+      "attempted",
+      "local_returned",
+      "outer_completed"
+    ]
+  },
+  "candidate_planned_calls": {
+    "model_construction": 1,
+    "initial": 1,
+    "predict_positive": 18,
+    "observe_delta_zero": 72,
+    "predict_zero_internal_to_observe": 72,
+    "summarize": 73,
+    "stop_backups": 146,
+    "observation_backups": 36,
+    "original_public_inverse_calls": 182,
+    "original_inverse_endpoint_calls_max": 364,
+    "old_optimize_calls": 0,
+    "training_calls": 0,
+    "provider_calls": 0,
+    "adaptive_cap_expansions": 0
+  },
+  "independent_reference": {
+    "root_note_blob": "3f22adcb56e1ac50eaf72f50adc98d68e2ac9f95",
+    "generators": "column convention Q=S-I; S maps phase i to i+1 mod 4",
+    "starting_phase": [
+      [
+        "1",
+        "4"
+      ],
+      [
+        "1",
+        "4"
+      ],
+      [
+        "1",
+        "4"
+      ],
+      [
+        "1",
+        "4"
+      ]
+    ],
+    "full_transition": "256*(16I-dQ)^(-2), computed as a finite exact Fraction formula",
+    "accepts_candidate_numeric_values_or_error_bounds": false,
+    "allowed_candidate_input": "73 legal pure action IDs, only after all candidate originals have been sealed",
+    "exact_probability_inputs": "only original weights bytes, fixed Gamma parameters, complete history labels and fixed objective",
+    "full_exact_state_reference": true,
+    "full_exact_probability_reference": true,
+    "count_term_maximum": 105004,
+    "canonical_exact_probability_bits": 512,
+    "raw_comparison_integer_bits": 4096,
+    "grid_bits": 512,
+    "cosh_max_power": 128,
+    "cosh_terms_including_zero": 65,
+    "cosh_positive_remainder_upper": "2^-359",
+    "atanh_terms": 256,
+    "log_positive_remainder_upper": "2^-373",
+    "root_domain": [
+      "-2",
+      "0"
+    ],
+    "root_bisection_cap_per_endpoint": 128,
+    "maximum_h_evaluations": 55808,
+    "optimal_action_backups": 182,
+    "selected_child_policy_observation_backups": 36,
+    "total_backup_calls": 218,
+    "old_gamma_model_calls": 0,
+    "old_nb_kernel_calls": 0,
+    "old_P256_inverse_calls": 0,
+    "quadrature_calls": 0,
+    "finite_difference_calls": 0,
+    "first_duration_invariant_required": true,
+    "count_array_duration_invariance_forbidden": true,
+    "third_observation_prior_kernel_reuse_forbidden": true
+  },
+  "reference_comparison": {
+    "required": [
+      "every saved F64 coefficient encloses its direct exact value",
+      "exact D and C lie in their saved bounds",
+      "all 91 full evidences and conditioned tails recorded",
+      "full binary branch probabilities sum exactly to one in the reference",
+      "all full true probabilities lie in candidate row enclosures",
+      "candidate action intervals contain the independent optimal-Q reference intervals",
+      "candidate policy lower is no greater than the independent complete-policy reference lower",
+      "candidate global upper is no less than the independent optimal reference upper",
+      "root integer gap equals stored U-L",
+      "same-sensor first-duration reference continuations agree"
+    ],
+    "overlap_alone_is_not_pass": true,
+    "inseparable_status": "INCONCLUSIVE",
+    "no_precision_cap_or_profile_retry": true,
+    "strict_observation_gain_preasserted": false,
+    "natural_calibration_error": null
+  },
+  "planned_reservations": {
+    "candidate_limit": 100000000,
+    "candidate_max_seconds": 300,
+    "candidate_component_subtotal": 69900000,
+    "candidate_components": [
+      [
+        "model_and_initial",
+        1,
+        1000000
+      ],
+      [
+        "positive_predict",
+        18,
+        1000000
+      ],
+      [
+        "observe_zero",
+        72,
+        100000
+      ],
+      [
+        "summarize",
+        73,
+        100000
+      ],
+      [
+        "original_inverse",
+        182,
+        200000
+      ]
+    ],
+    "candidate_thin_work": "must be proved from final source within remaining 30100000; not yet a completed source bound",
+    "reference_limit": 100000000,
+    "reference_max_seconds": 300,
+    "reference_components": [
+      [
+        "h_point_reservation",
+        55808,
+        1536
+      ],
+      [
+        "backup_outer_reservation",
+        218,
+        4096
+      ],
+      [
+        "direct_count_term",
+        105004,
+        32
+      ],
+      [
+        "other_admission_control",
+        1,
+        1048576
+      ],
+      [
+        "reference_record_bytes",
+        1,
+        8388608
+      ]
+    ],
+    "reference_component_subtotal": 99411328,
+    "component_bounds_status": "DESIGN_OBLIGATIONS_FOR_FINAL_SOURCE_NOT_OBSERVED_WORK",
+    "candidate_and_reference_phase_budgets_distinct": true,
+    "reference_cannot_resume_failed_candidate_with_fresh_budget": true,
+    "total_wall_and_outer_retention_binding": "to be fixed before actual execution; no RUN authorization in this package"
+  },
+  "retention": {
+    "raw_state_numeric_bytes": 149240,
+    "raw_state_numeric_layout": "91 * (one u64 ticks + 204 original F64 words); model_id/history/dtype/shape index separate",
+    "original_array_bytes_and_scalar_words_preserved": true,
+    "candidate_values_sealed_before_reference": true,
+    "no_scalar_per_policy_file_explosion": true,
+    "old_private_temporary_nb_arrays_not_claimed_recovered": true,
+    "required_failure_prefix": [
+      "original entry arguments",
+      "all returned states",
+      "all returned law rows",
+      "each original inverse local return before a late failure",
+      "complete work/counter prefix",
+      "first exception and traceback",
+      "separate secondary failures",
+      "provisional versus outer-completed flags"
+    ],
+    "complete_file_list_and_serialized_byte_caps": "must close with concrete source before Runtime binding"
+  },
+  "implementation_groups": [
+    "fixed profile and strict finite data types",
+    "Gamma state-tree construction and binary evidence bridge",
+    "binary M9 backup and complete policy DP",
+    "independent exact probability/count reference",
+    "independent P512 elementary/root/DP reference",
+    "sealed original-byte and interval relation reader"
+  ],
+  "execution": {
+    "candidate": 0,
+    "reference": 0,
+    "fixture": 0,
+    "model": 0,
+    "AST": 0,
+    "tests": 0,
+    "provider": 0,
+    "refs": 0
+  },
+  "remaining_scope": [
+    "source-level fee counts and late-failure capture implementation",
+    "complete artifact-name/cap ledger",
+    "concrete finite ordinary/API failure plan",
+    "Runtime environment and actual RUN binding",
+    "physical sensor/true prior/real owner and natural calibration remain outside"
+  ],
+  "environment_assumptions": [
+    "IEEE binary64 round-to-nearest and gradual underflow as required by original model",
+    "Runtime-pinned original NumPy/source/weights and one isolated numeric thread",
+    "No f/e counter resets or concurrent candidate/reference calls",
+    "Complete candidate original bytes sealed before independent reference begins"
+  ]
+}

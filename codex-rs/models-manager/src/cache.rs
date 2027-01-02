@@ -78,6 +78,7 @@ pub struct ModelsCacheEntry {
 
 impl ModelsCacheEntry {
     /// Returns `true` when the cache entry has not exceeded the configured TTL.
+    #[cfg(not(feature = "hia-native"))]
     fn is_fresh(&self, ttl: Duration) -> bool {
         if ttl.is_zero() {
             return false;
@@ -87,6 +88,11 @@ impl ModelsCacheEntry {
         };
         let age = codex_utils_time::Timestamp::now().signed_duration_since(self.fetched_at);
         age <= ttl_duration
+    }
+
+    #[cfg(feature = "hia-native")]
+    fn is_fresh(&self, ttl: Duration) -> bool {
+        crate::hia_native_model_cache_freshness::is_fresh(self.fetched_at, ttl)
     }
 }
 

@@ -1,0 +1,57 @@
+{
+  "schema": "hcsn-partial-observation-theory-publication-v1",
+  "date": "2027-01-01",
+  "canonical_theory": "THEORY_ZH.md",
+  "current_sha256": "f4bb797bf18a3b09edbdaae9b4db3b3ca9b5a3c0d3bdb6a63fc3945293357ad1",
+  "scientific_executions": 0,
+  "review_method": "Full independent symbolic review and two exact-delta reviews; no candidate, numerical, training, device or owner execution.",
+  "scope": [
+    "Fixed uncontrollable parameter marginal and observation-adapted controls",
+    "Counterexample from reweighting the uncontrollable prior",
+    "Same-HCSN counterexample with equal partition functions but unavailable hidden cost mode",
+    "Two-drift innovation filter and failed matching in augmented state",
+    "Valid finite-action posterior expected-cost optimization under an already declared KL objective"
+  ],
+  "reviews": [
+    {
+      "path": "INDEPENDENT_V1_REVIEW_ZH.md",
+      "sha256": "932c5e8d6c218a83d05df0b7fb443a5962474edfeab72274c732642e02cdf915"
+    },
+    {
+      "path": "INDEPENDENT_V2_DELTA_REVIEW_ZH.md",
+      "sha256": "46a838806704f82101c1b2effe081228e68379a9f4a17c7634096a9e5cc80cf8"
+    },
+    {
+      "path": "INDEPENDENT_V3_DELTA_REVIEW_ZH.md",
+      "sha256": "50f87be02d84dc0cd65e4dd0d2ade33186d7824bc50332998a7a4a6a5f1778d7"
+    }
+  ],
+  "original_drafts_archive": {
+    "path": "ORIGINAL_DRAFTS_20270101.tar.gz",
+    "bytes": 5373,
+    "sha256": "66c8436f4d1f39f893af5c9342410125460945880ff60aa796eaf9dff38efcc3",
+    "members": [
+      {
+        "path": "v1/PARTIAL_OBSERVATION_MATCHING_ZH.md",
+        "bytes": 6849,
+        "sha256": "71cc57ccaf1eab30ba20fd366618423c293b903bf49ebbde5f3a0c46e50a0933"
+      },
+      {
+        "path": "v2/PARTIAL_OBSERVATION_MATCHING_ZH.md",
+        "bytes": 8259,
+        "sha256": "a93e0d8ba8e1d4f113b49d37ecb994b465ff659d83fac2b33d663a0100f7aa7d"
+      },
+      {
+        "path": "v2/PREEXECUTION_THEORY_DELTA.patch",
+        "bytes": 2048,
+        "sha256": "05a318f87dc16d73fc60653a4ac63862bfe8e9e1c0f1b47f525b55b243d81378"
+      },
+      {
+        "path": "v3/CLARIFICATION_DELTA.patch",
+        "bytes": 2190,
+        "sha256": "c700370ac1d93dccaf17c85c54993417fc2427a53ba9f8dd229a5c825be91028"
+      }
+    ]
+  },
+  "current_status": "Independent mathematical review complete in the stated models. Numerical integration, calibrated observations and production adoption remain separate."
+}

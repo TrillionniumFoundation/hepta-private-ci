@@ -1,0 +1,228 @@
+{
+  "schema": "hepta.phase4.boundary-to-f32.cold-consumer.protocol.v2",
+  "date": "2027-01-01 America/New_York",
+  "source_commit": "565e0daa7b861b4f1d2f731a4bc57c58f8fe5570",
+  "paper_source_commit": "43ed79bbe0299652693ba5534cb5cfc0d2bc062e",
+  "model_blob": "1359527c40dabc4d2aab06b4dd2d1ff5e726154f",
+  "independent_parameter_dimension": 4,
+  "stored_f32_parameters": 25,
+  "parameter_boxes": {
+    "rate": [
+      0.5,
+      1.5
+    ],
+    "coarse": [
+      0.6,
+      0.7
+    ],
+    "medium": [
+      0.75,
+      0.85
+    ],
+    "precise": [
+      0.875,
+      0.96875
+    ]
+  },
+  "teacher_generation": {
+    "seed": 202701010601,
+    "denominator": 1024,
+    "inclusive_integer_ranges": {
+      "rate": [
+        512,
+        1536
+      ],
+      "coarse": [
+        615,
+        716
+      ],
+      "medium": [
+        768,
+        870
+      ],
+      "precise": [
+        896,
+        992
+      ]
+    },
+    "not_supplied_to_solver": true
+  },
+  "observation_contract": {
+    "kind": "ordinary_forecast_probability_plus",
+    "initial_state": "uniform fresh per sensor",
+    "single_observation": 1,
+    "observation_elapsed": 0.0,
+    "tau": 0.5,
+    "absolute_probability_error_budget": "2e-13",
+    "functional_tolerance": 2e-11,
+    "anchor_sensor": "precise",
+    "full_hidden_probabilities_supplied_to_solver": false,
+    "node_queries": {
+      "A": [
+        [
+          "coarse_0",
+          "coarse",
+          0.0,
+          "fit"
+        ],
+        [
+          "medium_0",
+          "medium",
+          0.0,
+          "fit"
+        ],
+        [
+          "precise_1",
+          "precise",
+          0.5,
+          "fit"
+        ]
+      ],
+      "B": [
+        [
+          "precise_0",
+          "precise",
+          0.0,
+          "fit"
+        ],
+        [
+          "precise_2",
+          "precise",
+          1.0,
+          "fit"
+        ],
+        [
+          "precise_3",
+          "precise",
+          1.5,
+          "validation"
+        ]
+      ]
+    },
+    "fit_query_ids": [
+      "coarse_0",
+      "medium_0",
+      "precise_0",
+      "precise_1",
+      "precise_2"
+    ],
+    "validation_query_ids": [
+      "precise_3"
+    ]
+  },
+  "task_protocol": {
+    "episodes_per_group_per_node_per_law": 2000,
+    "nodes": [
+      "A",
+      "B"
+    ],
+    "laws": [
+      "target",
+      "retention"
+    ],
+    "events_per_episode": 32,
+    "missing_probability": 0.25,
+    "score_clip": 1e-12,
+    "group_order": [
+      "frequent",
+      "irregular",
+      "longer_horizon"
+    ],
+    "groups": {
+      "frequent": {
+        "spacings": [
+          0.03,
+          0.07,
+          0.15,
+          0.3,
+          0.6
+        ],
+        "delays": [
+          0.05,
+          0.2,
+          0.5
+        ]
+      },
+      "irregular": {
+        "spacings": [
+          0.03,
+          0.15,
+          0.4,
+          0.9,
+          1.7,
+          3.0
+        ],
+        "delays": [
+          0.05,
+          0.4,
+          0.8
+        ]
+      },
+      "longer_horizon": {
+        "spacings": [
+          0.05,
+          0.1,
+          0.2,
+          0.4,
+          0.8
+        ],
+        "delays": [
+          0.3,
+          0.7,
+          1.2
+        ]
+      }
+    },
+    "seeds": {
+      "A": {
+        "retention": [
+          2027014101,
+          2027014102,
+          2027014103
+        ]
+      },
+      "B": {
+        "target": [
+          2027013101,
+          2027013102,
+          2027013103
+        ]
+      }
+    },
+    "candidate_selection_from_task_results": false,
+    "new_known_law_episodes_total": 12000,
+    "historical_panels_reused": false,
+    "laws_by_node": {
+      "A": [
+        "retention"
+      ],
+      "B": [
+        "target"
+      ]
+    }
+  },
+  "acceptance": {
+    "require_single_f32_rounding_cell_for_every_parameter": true,
+    "require_raw_model_roundtrip": true,
+    "require_original_cosine_phase_and_unused_q3": true,
+    "oracle_trace_tolerance": 2e-11,
+    "failed_candidate_disposition": "NoUpdate",
+    "live_deployment_mutations": false,
+    "global_adoption_requires_both_task_quality_panels": true,
+    "law_oracle_mismatch_is_diagnostic_only": true
+  },
+  "scope": "Exact probability access to known finite HCSN family; not labels-only or generic LLM identification; reference CPU, no native HIA.",
+  "metric_solver_usage": "No quadratic proxy is substituted for the exact nonlinear inverse; metric remains available for genuine readout subproblems.",
+  "orchestration": "A produces three forecasts; one Colab B consumes A observations, produces its queries, solves and cold-evaluates target law; A consumes returned candidate on retention law.",
+  "task_quality_policy": {
+    "status": "New empirical research acceptance policy, frozen before teacher or labels; not an inherited benchmark threshold or simultaneous confidence guarantee",
+    "target_pooled_mean_nll_gain_must_exceed": 0.0,
+    "target_each_group_mean_nll_regression_max": 0.002,
+    "retention_each_group_mean_nll_regression_max": 0.001,
+    "tail_fraction": 0.05,
+    "tail_definition": "Within each group, independently for each method, mean of ceil(n * tail_fraction) largest terminal per-episode clipped natural-log losses. One terminal label per independent episode. Equal episode weights; groups have equal size.",
+    "retention_each_group_tail_nll_regression_max": 0.005,
+    "paired_95pct_intervals": "Descriptive only; reported, not used as a simultaneous acceptance guarantee",
+    "threshold_rationale": "Fixed small empirical deterioration budgets in nats per episode; numerical 2e-11 tolerance is separate. No adjustment after task outcomes."
+  }
+}

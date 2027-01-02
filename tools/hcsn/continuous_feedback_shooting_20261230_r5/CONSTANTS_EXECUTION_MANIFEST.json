@@ -1,0 +1,120 @@
+{
+  "schema": "hcsn.positive_shooting.constants.execution_manifest.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "request_id": "hcsn-shooting-constants-20261230-v1",
+  "science_commit": "22d8988d0e3186328a0d6f5919c100c4e7e69e35",
+  "core_commit": "4881eeaceb3f0e005b526cd348b41f744e76892a",
+  "mpmath_version": "1.3.0",
+  "files": [
+    {
+      "path": "tools/hcsn/continuous_feedback_shooting_20261230_r5/__init__.py",
+      "bytes": 74,
+      "sha256": "4494ed704d15894453b5fde68dd7fbebd87c812701878a5beeef94d7a3dfe4d6",
+      "git_blob": "36e402efc0a626c68b10f45bc8a8c2d65fd6fa12"
+    },
+    {
+      "path": "tools/hcsn/continuous_feedback_shooting_20261230_r5/core.py",
+      "bytes": 11009,
+      "sha256": "2e6a16d3f010b821b8bdeb5af568edcdc0bf2d7af7ce64d519b67daac24201f6",
+      "git_blob": "9f923a60ffa27a8377080fe7e2fd28ea3eeb3bcd"
+    },
+    {
+      "path": "tools/hcsn/continuous_feedback_shooting_20261230_r5/THEORY_ZH.md",
+      "bytes": 10427,
+      "sha256": "ddc072be328566eb8a6e081b49c22c30930ecfa525e4b4c7fe408e8743094bbf",
+      "git_blob": "035078240187592ac7628bd0e5365dab7fecc89b"
+    },
+    {
+      "path": "tools/hcsn/continuous_feedback_shooting_20261230_r5/STATUS.json",
+      "bytes": 931,
+      "sha256": "c32a242deba800009c74d8255f2db6e8e77e1f3c018697d5af66fca46cf9a19e",
+      "git_blob": "d9ef72b3beda54189b2b6679239927dafb570284"
+    },
+    {
+      "path": "tools/hcsn/continuous_feedback_shooting_20261230_r5/qualify_constants.py",
+      "bytes": 12335,
+      "sha256": "dfdee3e45cf0aeb9137409223e90500b02303c1efda1b3a2104639db939ff805",
+      "git_blob": "4351cc49cc55de61a036877fbe1ea2a33b82a639"
+    },
+    {
+      "path": "tools/hcsn/continuous_feedback_shooting_20261230_r5/CONSTANTS_PROTOCOL_ZH.md",
+      "bytes": 3639,
+      "sha256": "47aadb6db2a14f7aa1302d87120f21dbfaf4462db448b5336af818613b626c7c",
+      "git_blob": "752b0d5ec323e4922c3d46088ab8996d350ecf80"
+    },
+    {
+      "path": "tools/hcsn/continuous_feedback_shooting_20261230_r5/CONSTANTS_SOURCE_MANIFEST.json",
+      "bytes": 772,
+      "sha256": "210eab2f4431c087dc1a4406a04f6512e299ccee111720c834301584447ff573",
+      "git_blob": "732f50d87a6f7df9e0c05aa6be384e7187fbdc2c"
+    },
+    {
+      "path": "tools/hcsn/continuous_feedback_shooting_20261230_r5/run_constants_isolated.py",
+      "bytes": 23419,
+      "sha256": "5200729ce7a873749794fc77cc8c77c6d3ca75f73413d3542b749a897c965b7f",
+      "git_blob": "ee103644ca2cf660a426aa190def4152e38e6ef7"
+    },
+    {
+      "path": "tools/hcsn/continuous_feedback_shooting_20261230_r5/build_constants_payload.py",
+      "bytes": 6095,
+      "sha256": "edc73d7467a9817138074c4a09088291539086c41c7701e721c6826466e7ffe8",
+      "git_blob": "92a8f1136f3fb6f964b1cc18c4917b9cb47b3aa8"
+    },
+    {
+      "path": "tools/hcsn/continuous_feedback_shooting_20261230_r5/CONSTANTS_EXECUTION_ZH.md",
+      "bytes": 6560,
+      "sha256": "f9237bc45318f272b7ec1758969d9649867e73ec7d3f0cd4eecda70d4a738493",
+      "git_blob": "f0186be10d1e9f85671bf8fd24033bf71426206b"
+    }
+  ],
+  "resources": {
+    "logical_cpus": 1,
+    "all_parent_and_worker_threads_same_cpu": true,
+    "worker_address_space_bytes": 536870912,
+    "worker_cpu_soft_seconds": 200,
+    "worker_cpu_hard_seconds": 210,
+    "worker_file_bytes": 67108864,
+    "parent_minimum_address_space_bytes": 268435456,
+    "parent_maximum_address_space_bytes": 4294967296,
+    "parent_formula": "max(256MiB, ceil(actual VmSize/64MiB)*64MiB + 64MiB)",
+    "enforced_total": "actual parent B + 512MiB; 768MiB only when parent B is 256MiB",
+    "maximum_total_address_space_bytes": 4831838208,
+    "shared_science_budget_seconds": 180,
+    "science_child_outer_wall_seconds": 240,
+    "worker_ready_seconds": 30,
+    "cleanup_term_seconds": 3,
+    "cleanup_kill_seconds": 10,
+    "proposed_provider_request_seconds": 360,
+    "archive_limit_bytes": 33554432,
+    "resource_profile": "public-ml-600s-work1g-art32m-v1",
+    "profile_work1g_meaning": "work-file allowance, not RAM"
+  },
+  "execution": {
+    "default_action": "inspect",
+    "automatic_retries": 0,
+    "source_downloads": 0,
+    "dependency_installs": 0,
+    "scientific_executions_at_freeze": 0,
+    "financial_calls": 0,
+    "internal_scientific_identity": "qualifier UUID4 preserved and bound to outer request by worker/summary/final receipt",
+    "numeric_library_policy": "no mpmath import before child gates and qualifier limits",
+    "archive_name": "SHOOTING_CONSTANTS_R5_V1.zip",
+    "entry_module": "tools.hcsn.continuous_feedback_shooting_20261230_r5.qualify_constants",
+    "terminal_validation": "bounded SUMMARY and FINAL_RECEIPT; all full raw files stream-verified by bytes and SHA256",
+    "provider_release_requires": "separate authoritative collect/release receipt",
+    "review_gate": "root review before the unique scientific execution"
+  },
+  "static_review": {
+    "core_and_theory_commit": "4881eeaceb3f0e005b526cd348b41f744e76892a",
+    "qualifier_commit": "22d8988d0e3186328a0d6f5919c100c4e7e69e35",
+    "ast_tool_chunk_id": "ab5802",
+    "scope": "read-only proof/code audit plus AST and bytes; no scientific execution"
+  },
+  "expected": {
+    "constant_cases": 3,
+    "steps": 384,
+    "valid_queries": 14,
+    "invalid_query_attempts": 6,
+    "closed_reference_calls": 12
+  }
+}

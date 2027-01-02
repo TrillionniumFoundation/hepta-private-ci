@@ -5,6 +5,7 @@ use codex_hepta_types::FixedQ32;
 use codex_hepta_types::StableId;
 
 use crate::ActionClass;
+#[cfg(not(feature = "hia-native"))]
 use crate::CompileDisposition;
 use crate::ConfirmationPolicy;
 use crate::Constraint;
@@ -15,6 +16,10 @@ use crate::ObjectiveFunction;
 use crate::SoftPreference;
 use crate::SuccessPredicate;
 use crate::model::ObjectiveSourceEnvelope;
+
+#[cfg(feature = "hia-native")]
+#[path = "compiler_plan_native.rs"]
+mod native_plan;
 
 const MAX_CONSTRAINTS: usize = 256;
 const MAX_SUCCESS_PREDICATES: usize = 128;
@@ -43,28 +48,40 @@ pub(crate) fn compile_with_published_conflict(
 ) -> Result<Result<ObjectiveCompileReceipt, ObjectiveConflictReceipt>, ObjectiveError> {
     validate_source(&source)?;
 
-    source.constraints.sort_by(constraint_order);
-    source.success_predicates.sort_by(predicate_order);
-    source.allowed_actions.sort_by(action_order);
-    source.forbidden_actions.sort();
-    source.forbidden_actions.dedup();
-    source.soft_preferences.sort_by(preference_order);
+    #[cfg(feature = "hia-native")]
+    let plan = native_plan::canonicalize(&mut source)?;
+    #[cfg(not(feature = "hia-native"))]
+    {
+        source.constraints.sort_by(constraint_order);
+        source.success_predicates.sort_by(predicate_order);
+        source.allowed_actions.sort_by(action_order);
+        source.forbidden_actions.sort();
+        source.forbidden_actions.dedup();
+        source.soft_preferences.sort_by(preference_order);
+    }
 
     if let Some(conflicting_ids) = crate::scalar_adapter::scalar_conflict(&source)? {
         return Ok(Err(conflict_receipt(&source, conflicting_ids)));
     }
 
+    #[cfg(not(feature = "hia-native"))]
     let forbidden: BTreeSet<_> = source.forbidden_actions.iter().cloned().collect();
     // Each allowed/forbidden overlap is independently sufficient to prove that
     // the requested action set is inconsistent. Because allowed actions were
     // canonically sorted above, selecting the first overlap produces a stable
     // inclusion-minimal singleton rather than publishing every independent
     // overlap as one non-minimal conflict core.
+    #[cfg(not(feature = "hia-native"))]
     let mut overlaps = source
         .allowed_actions
         .iter()
         .filter(|action| forbidden.contains(&action.id))
         .map(|action| action.id.clone());
+    #[cfg(feature = "hia-native")]
+    let mut overlaps = plan
+        .overlap_positions
+        .iter()
+        .map(|&position| source.allowed_actions[position].id.clone());
     if let Some(first) = overlaps.next() {
         let minimal = conflict_receipt(&source, vec![first.clone()]);
         if let Some(published) = published_conflict_digest
@@ -82,21 +99,39 @@ pub(crate) fn compile_with_published_conflict(
     }
 
     let removed_action_ids = Vec::new();
-    let mut legal_actions = std::mem::take(&mut source.allowed_actions);
-    let abstain = abstain_id()?;
-    if !legal_actions.iter().any(|action| action.id == abstain) {
-        legal_actions.push(ActionClass {
-            id: abstain.clone(),
-            confirmation: ConfirmationPolicy::NotRequired,
-        });
-    }
-    legal_actions.sort_by(action_order);
-    validate_count("compiled legal actions", legal_actions.len(), MAX_ACTIONS)?;
+    #[cfg(not(feature = "hia-native"))]
+    let (legal_actions, disposition) = {
+        let mut legal_actions = std::mem::take(&mut source.allowed_actions);
+        let abstain = abstain_id()?;
+        if !legal_actions.iter().any(|action| action.id == abstain) {
+            legal_actions.push(ActionClass {
+                id: abstain.clone(),
+                confirmation: ConfirmationPolicy::NotRequired,
+            });
+        }
+        legal_actions.sort_by(action_order);
+        validate_count("compiled legal actions", legal_actions.len(), MAX_ACTIONS)?;
 
-    let disposition = if legal_actions.len() == 1 && legal_actions[0].id == abstain {
-        CompileDisposition::ExplicitAbstain
-    } else {
-        CompileDisposition::Compiled
+        let disposition = if legal_actions.len() == 1 && legal_actions[0].id == abstain {
+            CompileDisposition::ExplicitAbstain
+        } else {
+            CompileDisposition::Compiled
+        };
+        (legal_actions, disposition)
+    };
+    #[cfg(feature = "hia-native")]
+    let (legal_actions, disposition) = {
+        let mut legal_actions = std::mem::take(&mut source.allowed_actions);
+        if plan.insert_abstain {
+            legal_actions.insert(
+                plan.abstain_position,
+                ActionClass {
+                    id: abstain_id()?,
+                    confirmation: ConfirmationPolicy::NotRequired,
+                },
+            );
+        }
+        (legal_actions, plan.disposition)
     };
     let hard_constraint_digest = digest_constraints(&source.constraints);
     let semantic_digest = digest_objective(&source, &legal_actions, hard_constraint_digest);
@@ -447,18 +482,22 @@ fn push_len(bytes: &mut Vec<u8>, value: usize) {
     bytes.extend_from_slice(&converted.to_be_bytes());
 }
 
+#[cfg(not(feature = "hia-native"))]
 fn constraint_order(left: &Constraint, right: &Constraint) -> std::cmp::Ordering {
     (left.class, &left.axis, &left.id).cmp(&(right.class, &right.axis, &right.id))
 }
 
+#[cfg(not(feature = "hia-native"))]
 fn predicate_order(left: &SuccessPredicate, right: &SuccessPredicate) -> std::cmp::Ordering {
     (&left.axis, &left.id).cmp(&(&right.axis, &right.id))
 }
 
+#[cfg(not(feature = "hia-native"))]
 fn action_order(left: &ActionClass, right: &ActionClass) -> std::cmp::Ordering {
     left.id.cmp(&right.id)
 }
 
+#[cfg(not(feature = "hia-native"))]
 fn preference_order(left: &SoftPreference, right: &SoftPreference) -> std::cmp::Ordering {
     left.dimension.cmp(&right.dimension)
 }

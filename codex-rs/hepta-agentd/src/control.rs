@@ -11,6 +11,7 @@ use tokio::io::AsyncReadExt;
 use tokio::io::AsyncWriteExt;
 use tokio::io::BufReader;
 use tokio::sync::Semaphore;
+use tokio::task::JoinSet;
 use tokio::time::timeout;
 use tokio_util::sync::CancellationToken;
 
@@ -31,6 +32,8 @@ const OVERLOAD_WRITE_TIMEOUT: Duration = Duration::from_millis(50);
 pub(crate) struct AgentdControlServer {
     listener: UnixListener,
     socket_path: PathBuf,
+    #[cfg(unix)]
+    socket_identity: (u64, u64),
     state: Arc<AgentdState>,
     cancellation: CancellationToken,
     connections: Arc<Semaphore>,
@@ -46,21 +49,59 @@ impl AgentdControlServer {
         let listener = UnixListener::bind(&socket_path)
             .await
             .map_err(|error| io_context("bind agentd control socket", &socket_path, error))?;
-        set_owner_only(&socket_path).await?;
-        Ok(Self {
+        #[cfg(unix)]
+        let socket_identity = control_socket_identity(&socket_path)
+            .map_err(|error| {
+                io_context("identify bound agentd control socket", &socket_path, error)
+            })?
+            .ok_or_else(|| {
+                AgentdError::Protocol("bound control path is not a socket".to_string())
+            })?;
+        let server = Self {
             listener,
             socket_path,
+            #[cfg(unix)]
+            socket_identity,
             state,
             cancellation,
             connections: Arc::new(Semaphore::new(CONNECTION_CAPACITY)),
-        })
+        };
+        set_owner_only(&server.socket_path).await?;
+        #[cfg(unix)]
+        if control_socket_identity(&server.socket_path).map_err(|error| {
+            io_context(
+                "recheck bound agentd control socket",
+                &server.socket_path,
+                error,
+            )
+        })? != Some(socket_identity)
+        {
+            return Err(AgentdError::Protocol(
+                "bound control socket changed during permission setup".to_string(),
+            ));
+        }
+        Ok(server)
     }
 
     pub(crate) async fn run(mut self) -> Result<(), AgentdError> {
-        loop {
+        let mut handlers = JoinSet::new();
+        let mut result = loop {
             let stream = tokio::select! {
-                _ = self.cancellation.cancelled() => return Ok(()),
-                accepted = self.listener.accept() => accepted?,
+                biased;
+                _ = self.cancellation.cancelled() => break Ok(()),
+                completion = handlers.join_next(), if !handlers.is_empty() => {
+                    if matches!(completion, Some(Err(_))) {
+                        eprintln!("Agentd control connection ended: task_join_failed");
+                        break Err(AgentdError::Protocol(
+                            "agentd control connection task failed".to_string(),
+                        ));
+                    }
+                    continue;
+                }
+                accepted = self.listener.accept() => match accepted {
+                    Ok(stream) => stream,
+                    Err(error) => break Err(AgentdError::from(error)),
+                },
             };
             // Socket path permissions protect rendezvous, but same-UID peers
             // still need a kernel-authenticated identity check before they can
@@ -80,16 +121,54 @@ impl AgentdControlServer {
                 continue;
             };
             let state = Arc::clone(&self.state);
-            tokio::spawn(async move {
+            handlers.spawn(async move {
                 let _permit = permit;
-                let _ = timeout(IO_TIMEOUT, serve_connection(stream, state)).await;
+                match timeout(IO_TIMEOUT, serve_connection(stream, state)).await {
+                    Ok(Ok(())) => {}
+                    Ok(Err(_)) => {
+                        eprintln!("Agentd control connection ended: handler_error");
+                    }
+                    Err(_) => {
+                        eprintln!("Agentd control connection ended: envelope_deadline_exceeded");
+                    }
+                }
             });
+        };
+        // Stop accepting before collecting the connections already admitted.
+        // Each still has its original two-second envelope; cancellation neither
+        // resets that deadline nor aborts a handler with an unknown effect.
+        // Collecting a task releases its state/writer references. It does not
+        // acknowledge an external effect or a durable owner's retirement.
+        while let Some(completion) = handlers.join_next().await {
+            if completion.is_err() {
+                eprintln!("Agentd control connection ended: task_join_failed");
+                if result.is_ok() {
+                    result = Err(AgentdError::Protocol(
+                        "agentd control connection task failed".to_string(),
+                    ));
+                }
+            }
         }
+        result
     }
 }
 
 impl Drop for AgentdControlServer {
     fn drop(&mut self) {
+        // Cleanup is scoped to the original rendezvous in the private directory.
+        #[cfg(unix)]
+        match control_socket_identity(&self.socket_path) {
+            Ok(Some(identity)) if identity == self.socket_identity => {}
+            Ok(_) => return,
+            Err(error) if error.kind() == ErrorKind::NotFound => return,
+            Err(error) => {
+                eprintln!(
+                    "failed to inspect owned agentd control socket {}: {error}",
+                    self.socket_path.display()
+                );
+                return;
+            }
+        }
         if let Err(error) = std::fs::remove_file(&self.socket_path)
             && error.kind() != ErrorKind::NotFound
         {
@@ -99,6 +178,18 @@ impl Drop for AgentdControlServer {
             );
         }
     }
+}
+
+#[cfg(unix)]
+fn control_socket_identity(path: &Path) -> std::io::Result<Option<(u64, u64)>> {
+    use std::os::unix::fs::FileTypeExt;
+    use std::os::unix::fs::MetadataExt;
+
+    let metadata = std::fs::symlink_metadata(path)?;
+    Ok(metadata
+        .file_type()
+        .is_socket()
+        .then_some((metadata.dev(), metadata.ino())))
 }
 
 async fn serve_connection(stream: UnixStream, state: Arc<AgentdState>) -> Result<(), AgentdError> {
@@ -122,7 +213,11 @@ async fn serve_connection(stream: UnixStream, state: Arc<AgentdState>) -> Result
         )
     } else {
         match state
-            .response(request.request_id, request.spawn_generation, request.method)
+            .response_with_memory_request(
+                request.request_id,
+                request.spawn_generation,
+                request.method,
+            )
             .await
         {
             Ok(response) => response,
@@ -138,6 +233,8 @@ async fn serve_connection(stream: UnixStream, state: Arc<AgentdState>) -> Result
     let mut bytes = serde_json::to_vec(&response)?;
     bytes.push(b'\n');
     if bytes.len() as u64 > MAX_CONTROL_FRAME_BYTES {
+        let count = bytes.len();
+        eprintln!("Agentd control response rejected: oversized; bytes={count}");
         return Err(AgentdError::Protocol(
             "agentd control response exceeded frame bound".to_string(),
         ));
@@ -260,6 +357,23 @@ fn ensure_control_peer(stream: &UnixStream) -> Result<(), AgentdError> {
 #[cfg(all(test, unix))]
 mod tests {
     use super::*;
+    use pretty_assertions::assert_eq;
+
+    #[tokio::test]
+    async fn control_socket_identity_matches_the_bound_path_after_permission_setup()
+    -> anyhow::Result<()> {
+        let temp = tempfile::tempdir()?;
+        let socket = temp.path().join("control.sock");
+        let unrelated = temp.path().join("state");
+        std::fs::write(&unrelated, b"state")?;
+        let _listener = UnixListener::bind(&socket).await?;
+        let identity = control_socket_identity(&socket)?;
+        assert!(identity.is_some());
+        set_owner_only(&socket).await?;
+        assert_eq!(control_socket_identity(&socket)?, identity);
+        assert_eq!(control_socket_identity(&unrelated)?, None);
+        Ok(())
+    }
 
     #[tokio::test]
     async fn control_peer_check_runs_before_control_frames() {
@@ -296,3 +410,7 @@ mod tests {
         );
     }
 }
+
+#[cfg(all(test, unix))]
+#[path = "control_connection_shutdown_tests.rs"]
+mod connection_shutdown_tests;

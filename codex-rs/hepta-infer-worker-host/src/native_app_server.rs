@@ -41,6 +41,7 @@ use codex_hepta_agentd::AgentRunPhase;
 use codex_hepta_agentd::AgentdClient;
 use codex_hepta_agentd::AgentdError;
 use codex_hepta_agentd::COGNITIVE_CONTEXT_REVALIDATION_CAPABILITY;
+use codex_hepta_agentd::COGNITIVE_RETRIEVAL_OWNER_SELECTOR_CAPABILITY;
 use codex_hepta_agentd::HealthSnapshot;
 use codex_hepta_agentd::MAX_COGNITIVE_CONTEXT_BYTES;
 use codex_hepta_codex_adapter::APP_SERVER_V2_PROTOCOL_ID;
@@ -75,12 +76,19 @@ use codex_utils_absolute_path::AbsolutePathBuf;
 mod capture;
 #[path = "native_run_control.rs"]
 mod control;
+#[path = "native_output.rs"]
+mod native_output;
 pub use capture::NativeObservedTurnV1;
 pub use capture::NativeTurnCaptureCapacityV1;
 pub use capture::NativeTurnObservationOwnerV1;
 use capture::PendingNativeTurn;
 pub use control::NativeAdmission;
 pub use control::NativeIntelligenceRunBinding;
+use native_output::AgentMessageOutput;
+
+#[path = "native_retrieval_selector.rs"]
+mod retrieval_selector;
+pub use retrieval_selector::NativeRetrievalRelationV1;
 
 #[path = "native_terminal_learning.rs"]
 mod learning;
@@ -92,19 +100,32 @@ pub use learning::NativeTerminalObserverV1;
 #[path = "native_terminal_observer_wire.rs"]
 mod observer_wire;
 pub use observer_wire::NATIVE_OBSERVER_SCHEMA_V1;
+pub use observer_wire::NATIVE_RETRIEVAL_OBSERVER_SCHEMA_V2;
 pub use observer_wire::NativeObserverOperationV1;
 pub use observer_wire::NativeObserverPayloadV1;
 pub use observer_wire::NativeObserverRequestV1;
 pub use observer_wire::NativeObserverResponseStateV1;
 pub use observer_wire::NativeObserverResponseV1;
+pub use observer_wire::NativeRetrievalObserverPayloadV2;
 
 #[path = "native_terminal_observer_transport.rs"]
 mod observer_transport;
 pub use observer_transport::UnixNativeObserverConfigV1;
 pub use observer_transport::UnixNativeTerminalObserverV1;
 
+#[cfg(unix)]
+#[path = "native_terminal_observer_server.rs"]
+mod observer_server;
+#[cfg(unix)]
+pub use observer_server::NativeObservedOutcomeAuthorityV1;
+#[cfg(unix)]
+pub use observer_server::NativeObserverAttemptStorageV1;
+#[cfg(unix)]
+pub use observer_server::UnixNativeTerminalObserverServerV1;
+
 #[path = "native_terminal_durable_learning.rs"]
 mod durable_learning;
+pub use durable_learning::NativeDurableCaptureRecoveryV1;
 pub use durable_learning::NativeDurableCaptureV1;
 pub use durable_learning::NativeDurableLearningRunOutputV1;
 pub use durable_learning::NativeDurableTerminalLearningV1;
@@ -156,18 +177,22 @@ static FINAL_REVALIDATION_TEST_HOOK: std::sync::OnceLock<
 
 #[cfg(test)]
 fn install_final_revalidation_test_hook(hook: std::sync::Arc<FinalRevalidationTestHook>) {
+    use crate::tests::FixtureValue as _;
+
     *FINAL_REVALIDATION_TEST_HOOK
         .get_or_init(|| std::sync::Mutex::new(None))
         .lock()
-        .expect("final revalidation test hook lock") = Some(hook);
+        .fixture_value("final revalidation test hook lock") = Some(hook);
 }
 
 #[cfg(test)]
 async fn pause_before_final_revalidation_for_test() {
+    use crate::tests::FixtureValue as _;
+
     let hook = FINAL_REVALIDATION_TEST_HOOK
         .get_or_init(|| std::sync::Mutex::new(None))
         .lock()
-        .expect("final revalidation test hook lock")
+        .fixture_value("final revalidation test hook lock")
         .take();
     if let Some(hook) = hook {
         hook.reached.notify_one();
@@ -208,6 +233,15 @@ pub struct AppServerModelDriver {
 struct CodexTurnBinding {
     intent: CodexOperationIntent,
     turn_id: StableId,
+}
+
+/// Inputs for one native execution attempt, without changing its admission authority.
+struct NativeRunRequest<'a> {
+    request_id: &'a str,
+    prompt: String,
+    context_query: Option<String>,
+    intelligence: Option<&'a NativeIntelligenceRunBinding>,
+    cancellation: &'a CancellationToken,
 }
 
 impl AppServerModelDriver {
@@ -485,13 +519,16 @@ impl AppServerModelDriver {
     async fn run_once(
         &self,
         control: &mut DurableInferenceControl,
-        request_id: &str,
-        prompt: String,
-        context_query: Option<String>,
-        intelligence: Option<&NativeIntelligenceRunBinding>,
-        cancellation: &CancellationToken,
+        request: NativeRunRequest<'_>,
         pending_capture: &mut Option<PendingNativeTurn>,
     ) -> Result<NativeRunOutput> {
+        let NativeRunRequest {
+            request_id,
+            prompt,
+            context_query,
+            intelligence,
+            cancellation,
+        } = request;
         if prompt.is_empty() || prompt.len() > MAX_PROMPT_BYTES {
             return Err("prompt must contain 1..32768 bytes".into());
         }
@@ -507,7 +544,7 @@ impl AppServerModelDriver {
         if !health.ready || health.fenced {
             return Err("Agent is not ready".into());
         }
-        if context_query.is_some() {
+        let supports_owner_selector = if context_query.is_some() {
             let capabilities = owner.capabilities().await?;
             let supports_revalidation = capabilities.capabilities.iter().any(|capability| {
                 capability.id == COGNITIVE_CONTEXT_REVALIDATION_CAPABILITY && capability.major == 1
@@ -517,7 +554,13 @@ impl AppServerModelDriver {
                     "owning Agent does not support final-use cognitive revalidation".into(),
                 );
             }
-        }
+            capabilities.capabilities.iter().any(|capability| {
+                capability.id == COGNITIVE_RETRIEVAL_OWNER_SELECTOR_CAPABILITY
+                    && capability.major == 1
+            })
+        } else {
+            false
+        };
         let intelligence_handoff = match intelligence {
             Some(binding) => Some(require_intelligence_handoff(&owner, binding).await?),
             None => None,
@@ -786,6 +829,27 @@ impl AppServerModelDriver {
             pause_before_final_revalidation_for_test().await;
         }
         if let Some(snapshot) = context.as_ref() {
+            if supports_owner_selector
+                && let Err(error) = retrieval_selector::retain_acknowledged_selector(
+                    &owner,
+                    control,
+                    &pre_effect_abort,
+                    snapshot,
+                )
+                .await
+            {
+                let reason: String = format!("retrieval ACK retention failed: {error}")
+                    .chars()
+                    .take(1024)
+                    .collect();
+                let stopped = control.abort_native_before_effect(pre_effect_abort, reason);
+                let _ = timeout(RPC_TIMEOUT, client.shutdown()).await;
+                stopped?;
+                return Err(error);
+            }
+            // Retaining a selector adds journal I/O. Reacquire the original
+            // owner/lease/readiness fences after that I/O. The shared publication
+            // reuses the original receipt and never appends another assignment.
             let revalidated = match owner.revalidate_cognitive_context(snapshot).await {
                 Ok(revalidated) => revalidated,
                 Err(error) => {
@@ -971,10 +1035,14 @@ impl AppServerModelDriver {
                 binding.intent.deadline_ms,
                 monotonic_deadline.saturating_duration_since(now),
             );
+        let mut messages = AgentMessageOutput::default();
         let result = self
             .observe(
                 &mut client,
-                &mut output,
+                NativeOutputObservation {
+                    output: &mut output,
+                    messages: &mut messages,
+                },
                 deadline,
                 cancellation,
                 Some(&owner),
@@ -1013,7 +1081,10 @@ impl AppServerModelDriver {
             let _ = self
                 .observe(
                     &mut client,
-                    &mut output,
+                    NativeOutputObservation {
+                        output: &mut output,
+                        messages: &mut messages,
+                    },
                     Instant::now() + INTERRUPT_GRACE,
                     &grace,
                     /*owner*/ None,
@@ -1082,12 +1153,13 @@ impl AppServerModelDriver {
     async fn observe(
         &self,
         client: &mut RemoteAppServerClient,
-        output: &mut NativeRunOutput,
+        observation: NativeOutputObservation<'_>,
         deadline: Instant,
         cancellation: &CancellationToken,
         owner: Option<&AgentdClient>,
         binding: &CodexTurnBinding,
     ) -> std::result::Result<Option<RemoteAppServerObservedEvent>, String> {
+        let NativeOutputObservation { output, messages } = observation;
         let mut health_tick = tokio::time::interval(Duration::from_millis(500));
         loop {
             let event = tokio::select! {
@@ -1104,7 +1176,7 @@ impl AppServerModelDriver {
             };
             match event.event() {
                 AppServerEvent::ServerNotification(_) => {
-                    if observe_event(output, &event, binding)? {
+                    if observe_event(output, messages, &event, binding)? {
                         return Ok(self.observation_owner.as_ref().map(|_| event));
                     }
                 }
@@ -1341,7 +1413,7 @@ async fn reconcile_intelligence_start_unknown(
                 binding.run_id.clone(),
                 revision,
                 AgentRunPhase::Indeterminate,
-                false,
+                /*terminal_observed*/ false,
             )
             .await
     {
@@ -1516,23 +1588,22 @@ async fn interrupt(client: &mut RemoteAppServerClient, output: &NativeRunOutput)
     .await;
 }
 
+struct NativeOutputObservation<'a> {
+    output: &'a mut NativeRunOutput,
+    messages: &'a mut AgentMessageOutput,
+}
+
 fn observe_event(
     output: &mut NativeRunOutput,
+    messages: &mut AgentMessageOutput,
     observed: &RemoteAppServerObservedEvent,
     binding: &CodexTurnBinding,
 ) -> std::result::Result<bool, String> {
     let AppServerEvent::ServerNotification(notification) = observed.event() else {
         return Ok(false);
     };
+    messages.observe(notification, output)?;
     match notification.as_ref() {
-        ServerNotification::AgentMessageDelta(delta)
-            if delta.thread_id == output.thread_id && delta.turn_id == output.turn_id =>
-        {
-            if delta.delta.len() > MAX_OUTPUT_BYTES.saturating_sub(output.output.len()) {
-                return Err("output byte limit exceeded".to_string());
-            }
-            output.output.push_str(&delta.delta);
-        }
         ServerNotification::ThreadTokenUsageUpdated(usage)
             if usage.thread_id == output.thread_id && usage.turn_id == output.turn_id =>
         {
@@ -1552,30 +1623,27 @@ fn observe_event(
             let receipt = adapt_observed_event(&binding.intent, &binding.turn_id, observed)
                 .map_err(|error| format!("invalid App Server terminal witness: {error}"))?
                 .ok_or_else(|| "turn/completed did not produce terminal receipt".to_string())?;
-            let physical_boundary = match receipt.status {
+            let (status, physical_boundary) = match receipt.status {
                 AdapterStatus::Succeeded => {
-                    output.status = NativeRunStatus::Completed;
-                    NativeBoundaryStatus::Succeeded
+                    (NativeRunStatus::Completed, NativeBoundaryStatus::Succeeded)
                 }
-                AdapterStatus::Failed => {
-                    output.status = NativeRunStatus::Failed;
-                    NativeBoundaryStatus::Failed
-                }
-                AdapterStatus::Interrupted => {
-                    output.status = NativeRunStatus::Interrupted;
-                    NativeBoundaryStatus::Interrupted
-                }
+                AdapterStatus::Failed => (NativeRunStatus::Failed, NativeBoundaryStatus::Failed),
+                AdapterStatus::Interrupted => (
+                    NativeRunStatus::Interrupted,
+                    NativeBoundaryStatus::Interrupted,
+                ),
                 _ => return Err("nonterminal adapter status for turn/completed".to_string()),
             };
+            let correlation_digest = receipt
+                .correlation_digest
+                .ok_or_else(|| "terminal receipt omitted correlation digest".to_string())?
+                .to_string();
+            messages.complete_turn(&completed.turn.items, output)?;
+            output.status = status;
             if output.boundary_status == NativeBoundaryStatus::Indeterminate {
                 output.boundary_status = physical_boundary;
             }
-            output.codex_terminal_correlation_digest = Some(
-                receipt
-                    .correlation_digest
-                    .ok_or_else(|| "terminal receipt omitted correlation digest".to_string())?
-                    .to_string(),
-            );
+            output.codex_terminal_correlation_digest = Some(correlation_digest);
             if let Some(error) = &completed.turn.error {
                 output.stop_reason = Some(error.message.chars().take(1024).collect());
             }
@@ -1591,3 +1659,7 @@ fn observe_event(
 #[cfg(test)]
 #[path = "native_app_server_tests.rs"]
 mod tests;
+
+#[cfg(all(test, unix))]
+#[path = "native_retrieval_learning_tests.rs"]
+mod retrieval_learning_tests;

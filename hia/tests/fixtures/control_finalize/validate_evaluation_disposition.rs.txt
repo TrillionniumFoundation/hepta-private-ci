@@ -1,0 +1,31 @@
+fn validate_evaluation_disposition(
+    disposition: PlanningEvaluationDispositionV1,
+    advisory: Option<&StableId>,
+    pareto: &[StableId],
+) -> Result<(), PlannerError> {
+    let abstain = stable_id("abstain")?;
+    match disposition {
+        PlanningEvaluationDispositionV1::InfeasibleExplicitAbstain
+            if advisory == Some(&abstain) && pareto == [abstain] =>
+        {
+            Ok(())
+        }
+        PlanningEvaluationDispositionV1::UniqueParetoRecommendation
+            if pareto.len() == 1 && advisory == pareto.first() =>
+        {
+            Ok(())
+        }
+        PlanningEvaluationDispositionV1::ScalarizedRecommendation
+            if advisory.is_some() && advisory.is_some_and(|value| pareto.contains(value)) =>
+        {
+            Ok(())
+        }
+        PlanningEvaluationDispositionV1::ParetoSetRequiresSlowPath
+        | PlanningEvaluationDispositionV1::ScalarizationTieRequiresSlowPath
+            if advisory.is_none() && !pareto.is_empty() =>
+        {
+            Ok(())
+        }
+        _ => Err(PlannerError::EvaluationDispositionMismatch),
+    }
+}

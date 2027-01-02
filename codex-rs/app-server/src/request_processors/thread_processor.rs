@@ -1523,8 +1523,10 @@ impl ThreadRequestProcessor {
         }
     }
 
-    pub(crate) async fn clear_all_thread_listeners(&self) {
-        self.thread_state_manager.clear_all_listeners().await;
+    pub(crate) async fn clear_all_thread_listeners(
+        &self,
+    ) -> std::result::Result<(), tokio::sync::watch::error::RecvError> {
+        self.thread_state_manager.clear_all_listeners().await
     }
 
     pub(crate) async fn shutdown_threads(&self) {
@@ -5785,7 +5787,7 @@ fn thread_backwards_cursor_for_sort_key(
         SortDirection::Asc => timestamp.checked_add(TimeDuration::milliseconds(1))?,
         SortDirection::Desc => timestamp.checked_sub(TimeDuration::milliseconds(1))?,
     };
-    Some(timestamp.to_rfc3339_opts(SecondsFormat::Millis, true))
+    Some(timestamp.to_rfc3339_opts(SecondsFormat::Millis, /*use_z*/ true))
 }
 
 struct ThreadTurnsPage {
@@ -6339,12 +6341,12 @@ fn summary_from_stored_thread(
         timestamp: Some(
             thread
                 .created_at
-                .to_rfc3339_opts(SecondsFormat::Millis, true),
+                .to_rfc3339_opts(SecondsFormat::Millis, /*use_z*/ true),
         ),
         updated_at: Some(
             thread
                 .updated_at
-                .to_rfc3339_opts(SecondsFormat::Millis, true),
+                .to_rfc3339_opts(SecondsFormat::Millis, /*use_z*/ true),
         ),
         model_provider: if thread.model_provider.is_empty() {
             fallback_provider.to_string()

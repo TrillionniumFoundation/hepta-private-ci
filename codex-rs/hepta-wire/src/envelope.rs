@@ -5,10 +5,15 @@ use codex_hepta_types::Digest32;
 use codex_hepta_types::Generation;
 use codex_hepta_types::StableId;
 
+use crate::frame::FrameHeader;
+#[cfg(feature = "hia-native")]
+use crate::hia_native_frame as native;
+
 const MAGIC: [u8; 4] = *b"HPTA";
 const WIRE_VERSION: u16 = 1;
 const HEADER_FIXED_BYTES: usize = 4 + 2 + 2 + 2 + 8 + 32 + 4;
 pub const MAX_WIRE_PAYLOAD_BYTES: usize = 1_048_576;
+#[cfg(any(not(feature = "hia-native"), test))]
 const MAX_ID_BYTES: usize = 128;
 
 /// One immutable, content-bound module message.
@@ -79,45 +84,15 @@ impl WireEnvelope {
     }
 
     pub fn decode(encoded: &[u8]) -> Result<Self, WireError> {
-        if encoded.len() < HEADER_FIXED_BYTES {
-            return Err(WireError::Truncated);
-        }
-        if encoded[..4] != MAGIC {
-            return Err(WireError::Magic);
-        }
-        let version = read_u16(encoded, /*start*/ 4)?;
-        if version != WIRE_VERSION {
-            return Err(WireError::Version(version));
-        }
-        let schema_length = usize::from(read_u16(encoded, /*start*/ 6)?);
-        let producer_length = usize::from(read_u16(encoded, /*start*/ 8)?);
-        if !(1..=MAX_ID_BYTES).contains(&schema_length)
-            || !(1..=MAX_ID_BYTES).contains(&producer_length)
-        {
-            return Err(WireError::IdentityLength);
-        }
-        let generation =
-            Generation::new(read_u64(encoded, /*start*/ 10)?).map_err(|_| WireError::Generation)?;
-        let digest_start = 18;
-        let digest_end = digest_start + 32;
-        let mut digest = [0; 32];
-        digest.copy_from_slice(&encoded[digest_start..digest_end]);
-        let payload_length = usize::try_from(read_u32(encoded, digest_end)?)
-            .map_err(|_| WireError::PayloadLength)?;
-        validate_payload_length(payload_length)?;
+        let FrameHeader {
+            schema_end,
+            producer_end,
+            payload_end,
+            generation,
+        } = frame_header(encoded)?;
+        let mut digest = [0_u8; 32];
+        digest.copy_from_slice(&encoded[18..50]);
         let body_start = HEADER_FIXED_BYTES;
-        let schema_end = body_start
-            .checked_add(schema_length)
-            .ok_or(WireError::PayloadLength)?;
-        let producer_end = schema_end
-            .checked_add(producer_length)
-            .ok_or(WireError::PayloadLength)?;
-        let payload_end = producer_end
-            .checked_add(payload_length)
-            .ok_or(WireError::PayloadLength)?;
-        if payload_end != encoded.len() {
-            return Err(WireError::LengthMismatch);
-        }
         let schema = std::str::from_utf8(&encoded[body_start..schema_end])
             .map_err(|_| WireError::IdentityEncoding)
             .and_then(parse_id)?;
@@ -140,8 +115,67 @@ impl WireEnvelope {
     }
 }
 
+fn frame_header(encoded: &[u8]) -> Result<FrameHeader, WireError> {
+    #[cfg(feature = "hia-native")]
+    {
+        native::v1_frame_header(encoded)
+    }
+    #[cfg(not(feature = "hia-native"))]
+    {
+        reference_frame_header(encoded)
+    }
+}
+
+#[cfg(any(not(feature = "hia-native"), test))]
+pub(crate) fn reference_frame_header(encoded: &[u8]) -> Result<FrameHeader, WireError> {
+    if encoded.len() < HEADER_FIXED_BYTES {
+        return Err(WireError::Truncated);
+    }
+    if encoded[..4] != MAGIC {
+        return Err(WireError::Magic);
+    }
+    let version = read_u16(encoded, /*start*/ 4)?;
+    if version != WIRE_VERSION {
+        return Err(WireError::Version(version));
+    }
+    let schema_length = usize::from(read_u16(encoded, /*start*/ 6)?);
+    let producer_length = usize::from(read_u16(encoded, /*start*/ 8)?);
+    if !(1..=MAX_ID_BYTES).contains(&schema_length)
+        || !(1..=MAX_ID_BYTES).contains(&producer_length)
+    {
+        return Err(WireError::IdentityLength);
+    }
+    let generation =
+        Generation::new(read_u64(encoded, /*start*/ 10)?).map_err(|_| WireError::Generation)?;
+    let payload_length =
+        usize::try_from(read_u32(encoded, /*start*/ 50)?).map_err(|_| WireError::PayloadLength)?;
+    validate_payload_length(payload_length)?;
+    let body_start = HEADER_FIXED_BYTES;
+    let schema_end = body_start
+        .checked_add(schema_length)
+        .ok_or(WireError::PayloadLength)?;
+    let producer_end = schema_end
+        .checked_add(producer_length)
+        .ok_or(WireError::PayloadLength)?;
+    let payload_end = producer_end
+        .checked_add(payload_length)
+        .ok_or(WireError::PayloadLength)?;
+    if payload_end != encoded.len() {
+        return Err(WireError::LengthMismatch);
+    }
+    Ok(FrameHeader {
+        schema_end,
+        producer_end,
+        payload_end,
+        generation,
+    })
+}
+
 fn parse_id(value: &str) -> Result<StableId, WireError> {
-    StableId::new(value).map_err(|_| WireError::IdentityEncoding)
+    StableId::new(value).map_err(|error| match error {
+        codex_hepta_types::IdentityError::NativeBoundary => WireError::NativeBoundary,
+        _ => WireError::IdentityEncoding,
+    })
 }
 
 fn validate_payload_length(length: usize) -> Result<(), WireError> {
@@ -151,6 +185,7 @@ fn validate_payload_length(length: usize) -> Result<(), WireError> {
     Ok(())
 }
 
+#[cfg(any(not(feature = "hia-native"), test))]
 fn read_u16(bytes: &[u8], start: usize) -> Result<u16, WireError> {
     let end = start.checked_add(2).ok_or(WireError::Truncated)?;
     let raw: [u8; 2] = bytes
@@ -161,6 +196,7 @@ fn read_u16(bytes: &[u8], start: usize) -> Result<u16, WireError> {
     Ok(u16::from_be_bytes(raw))
 }
 
+#[cfg(any(not(feature = "hia-native"), test))]
 fn read_u32(bytes: &[u8], start: usize) -> Result<u32, WireError> {
     let end = start.checked_add(4).ok_or(WireError::Truncated)?;
     let raw: [u8; 4] = bytes
@@ -171,6 +207,7 @@ fn read_u32(bytes: &[u8], start: usize) -> Result<u32, WireError> {
     Ok(u32::from_be_bytes(raw))
 }
 
+#[cfg(any(not(feature = "hia-native"), test))]
 fn read_u64(bytes: &[u8], start: usize) -> Result<u64, WireError> {
     let end = start.checked_add(8).ok_or(WireError::Truncated)?;
     let raw: [u8; 8] = bytes
@@ -191,6 +228,8 @@ pub enum WireError {
     Generation,
     PayloadLength,
     LengthMismatch,
+    /// The native header or identity boundary failed before admission.
+    NativeBoundary,
     DigestMismatch {
         expected: Digest32,
         observed: Digest32,
@@ -208,6 +247,7 @@ impl fmt::Display for WireError {
             Self::Generation => formatter.write_str("wire generation must be non-zero"),
             Self::PayloadLength => formatter.write_str("wire payload length is outside bounds"),
             Self::LengthMismatch => formatter.write_str("wire envelope length mismatch"),
+            Self::NativeBoundary => formatter.write_str("native wire frame boundary failure"),
             Self::DigestMismatch { expected, observed } => {
                 write!(
                     formatter,

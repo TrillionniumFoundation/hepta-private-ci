@@ -1,0 +1,54 @@
+{
+  "schema": "hepta.current19.saved-record-reader.actual.v1",
+  "reader": {
+    "path": "verify_current19_saved_records.py",
+    "bytes": 8451,
+    "sha256": "bac59cce7295b985fcdc1dafb758e011b87c21fa4c8cc761115d3fa4da3c8f09"
+  },
+  "original_command_exit_code": 0,
+  "reader_command_observed_wall_seconds": 1.890783565,
+  "scope": "Read-only verification of preserved original records; no project imports, builds, tests, worker launches or native calls.",
+  "result": {
+    "actual_source_sha256": "688e3364c49fdbabd64edade3dea2e932753c08333ee34c973ed535343add292",
+    "archive_bytes": 2660211,
+    "archive_sha256": "55f405bf6bfc38ce101b6ae56198e6bf9eb9025bcda1c3ba1b53e6e9001d86d8",
+    "business_owner_recovery_qualified": false,
+    "cases": 19,
+    "checks": 148,
+    "elapsed_before_original_result_seconds": 776.1390143239987,
+    "format_changed_files": [
+      "codex-rs/hepta-infer-worker-host/src/gaussian_pairwise_worker.rs",
+      "codex-rs/hepta-infer-worker-host/src/gaussian_pairwise_worker_tests.rs"
+    ],
+    "members": 57,
+    "original_command_elapsed_seconds": {
+      "cargo_version": 0.20018054099637084,
+      "cc_version": 0.20014697199803777,
+      "fault_fixture_build": 0.20054878199880477,
+      "fmt_after_fix": 0.4002929150010459,
+      "fmt_check": 0.40030958499846747,
+      "locked_offline_metadata": 1.0028955390007468,
+      "nextest_version": 0.2002137289964594,
+      "rustc_version": 0.20019103000231553,
+      "scoped_fix": 32.46603307899932,
+      "strict_scoped_clippy": 152.03155096800037,
+      "worker_build": 319.33819352700084,
+      "worker_tests": 253.60074413300026
+    },
+    "original_source_sha256": "f2765dbd09fe8ec029b3a6f7ceba8a0bc21843c786d5dce533eecb427e12d1cc",
+    "original_summary_empty_because_line_prefix_had_indentation": true,
+    "outside_selection_not_executed": 819,
+    "payloads_verified": 56,
+    "public_drop_scope": "after original Child spawn, before stdin write",
+    "retries": 0,
+    "saved_child_observations": 8,
+    "saved_observation_lines": 6,
+    "selected_failures": 0,
+    "selected_skips": 0,
+    "source_files": 14,
+    "status": "saved_original_records_verified",
+    "test_command_elapsed_seconds": 253.60074413300026,
+    "test_reported_seconds": 1.825,
+    "verification_new_builds_tests_workers_native": 0
+  }
+}

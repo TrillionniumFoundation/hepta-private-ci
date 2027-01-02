@@ -4,8 +4,8 @@
 use super::*;
 use pretty_assertions::assert_eq;
 
-#[path = "historical_credit_tests.rs"]
-mod historical_credit_tests;
+#[path = "input_reservation_writer_tests.rs"]
+mod input_reservation_writer_tests;
 
 struct Episode {
     decision: ProductionDecisionV2,
@@ -50,12 +50,15 @@ fn append_episode(writer: &mut LedgerWriter) -> Episode {
 }
 
 fn reopen(fixture: &Fixture, readonly_witness: bool) -> LedgerWriter {
-    let file = if readonly_witness {
-        must(File::open(fixture.root.join("witness")))
-    } else {
-        fixture.file("witness")
-    };
-    let witness = must(LedgerWitnessStore::recover(file, binding()));
+    let mut witness = must(LedgerWitnessStore::recover(
+        fixture.file("witness"),
+        binding(),
+    ));
+    if readonly_witness {
+        // Recovery must synchronize the owner before read-only historical use.
+        // A real read-only handle still refuses any later attempted append.
+        witness.use_append_file_for_test(must(File::open(fixture.root.join("witness"))));
+    }
     let frontier = must(witness.frontier());
     let ledger = must(DurableLedger::recover(
         fixture.file("ledger"),
@@ -413,6 +416,15 @@ fn poisoned_witness_is_unreadable_and_reopen_keeps_last_commit_unacknowledged() 
     let before = persistent_state(&mut writer);
     assert_eq!(must(writer.witness_frontier()).anchor.sequence, 1);
     assert_eq!(must(writer.snapshot()).records().len(), 2);
+    let plan = DatasetFreezePlanV2 {
+        snapshot_id: id("wait-for-witness"),
+        objective_digest: writer.verifier().objective_digest(),
+        inclusion_policy_digest: digest("policy"),
+    };
+    assert!(matches!(
+        writer.freeze_dataset(plan, &outcome_evidence, 50),
+        Err(ProductionLedgerError::WitnessLag)
+    ));
     assert_eq!(
         must(writer.historical_decision_receipt(Digest32::ZERO, &decision, &evidence)),
         Some(expected_history(
@@ -562,3 +574,6 @@ fn source_withdrawal_and_signer_revocation_preserve_only_exact_historical_facts(
     assert!(writer.read_dataset_records(&dataset, 75).is_err());
     assert_eq!(persistent_state(&mut writer), before);
 }
+
+#[path = "historical_credit_tests.rs"]
+mod historical_credit_tests;

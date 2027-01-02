@@ -22,6 +22,20 @@ def _obligations(rows):
     return tuple(Obligation(row.state, row.event, row.next_state, row.output, row.name) for row in rows)
 
 
+def _source_identity(include_native):
+    root = Path(__file__).parent
+    paths = [path for path in sorted(root.glob("*"))
+             if path.is_file() and path.suffix in (".py", ".md")]
+    if include_native:
+        paths.append(root / "object_tasks/hia_integer.py")
+    result = {}
+    for path in paths:
+        raw = path.read_bytes()
+        result[path.relative_to(root).as_posix()] = dict(
+            bytes=len(raw), sha256=hashlib.sha256(raw).hexdigest())
+    return result
+
+
 def construct_variants(output, check):
     source = source_program("parent")
     compilation = compile_program(source)
@@ -91,11 +105,7 @@ def main(output, source_commit, native_builds=None, construct_only=False):
                 calls["numeric_forward_entries"] += 1
             elif frame.f_code is step_reference.__code__:
                 calls["symbolic_step_entries"] += 1
-    sources = {}
-    for path in sorted(Path(__file__).parent.glob("*")):
-        if path.is_file() and path.suffix in (".py", ".md"):
-            raw = path.read_bytes()
-            sources[path.name] = dict(bytes=len(raw), sha256=hashlib.sha256(raw).hexdigest())
+    sources = _source_identity(native_builds is not None)
     write_json(output / "SOURCE_IDENTITY.json", dict(source_commit=source_commit, files=sources))
     write_json(output / "EXECUTION_START.json", dict(started_utc=started, python=sys.version,
         platform=platform.platform(), source_commit=source_commit,
@@ -105,21 +115,19 @@ def main(output, source_commit, native_builds=None, construct_only=False):
     try:
         variants = construct_variants(output, check)
         if native_builds is not None:
-            from .hia_specialized import NativeSpecializedCell
+            from .object_tasks.hia_integer import NativeIntegerCell
             directories = json.loads(Path(native_builds).read_text())
-            if set(directories) != set(variants):
+            if (type(directories) is not dict or set(directories) != set(variants)
+                    or any(type(path) is not str or not path for path in directories.values())):
                 raise ValueError("native build map must cover all four variants")
-            native = {name: NativeSpecializedCell(Path(directory)) for name, directory in directories.items()}
+            native = {name: NativeIntegerCell(Path(directory)) for name, directory in directories.items()}
         exhaustive, partitions, cold = None, None, None
         if not construct_only:
             exhaustive, _ = domain_panel(variants, output, check, native, calls)
             partitions, _ = trajectory_panel(variants, output, check, native, calls)
             from .cold_validation import cold_validate
             cold = cold_validate(variants, output, check, native_builds)
-        post_sources = {path.name: dict(bytes=len(path.read_bytes()),
-            sha256=hashlib.sha256(path.read_bytes()).hexdigest())
-            for path in sorted(Path(__file__).parent.glob("*"))
-            if path.is_file() and path.suffix in (".py", ".md")}
+        post_sources = _source_identity(native_builds is not None)
         check("source_stable_during_execution", sources == post_sources)
         write_json(output / "SOURCE_IDENTITY_AFTER.json", dict(source_commit=source_commit, files=post_sources))
         report = dict(started_utc=started, finished_utc=datetime.now(timezone.utc).isoformat(),

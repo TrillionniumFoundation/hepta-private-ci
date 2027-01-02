@@ -1,0 +1,34 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-B",
+      "-c",
+      "import base64,hashlib,json,os,resource,time,zipfile\nfrom fractions import Fraction as Q\nfrom decimal import Decimal,localcontext\nfrom pathlib import Path\nfrom uuid import uuid4\nstarted=time.monotonic();os.sched_setaffinity(0,{2})\nresource.setrlimit(resource.RLIMIT_AS,(192*1024**2,192*1024**2))\nbase=Path('/home/qian-qi/work/hcsn-audit-3c210f35677b/hcsn-ctmc-local-time-r10-20261231-v1')\nout=base/'archive_transfer_v1';out.mkdir(mode=0o700,exist_ok=False);(out/'parts').mkdir()\nrecord={'execution_id':str(uuid4()),'status':'started','new_core_calls':0,\n 'saved_comparisons':0,'files':[],'parts':[]}\ndef sha(b):return hashlib.sha256(b).hexdigest()\ndef write(name,obj):\n text=json.dumps(obj,indent=2,sort_keys=True)+'\\n';(out/name).write_text(text);return text\ndef approximate(q):\n with localcontext() as c:\n  c.prec=24;return str(Decimal(q.numerator)/Decimal(q.denominator))\ntry:\n raw=(base/'science'/'RESULTS.json').read_bytes();zb=(base/'R10_LOCAL_TIME_V1.zip').read_bytes()\n assert len(raw)==3738658 and sha(raw)=='961301cf881eb132a0588cf6a1481eac84b77ac68d96ffa0db95facf498e4221'\n assert len(zb)==1550624 and sha(zb)=='6cb666a648a1dd10781f02e716b2b408ff81b67f82150a1c1a03f41724b3a158'\n obj=json.loads(raw);wrap=json.loads((base/'WRAPPER_STATUS.json').read_bytes())\n assert obj['acceptance'] is True and wrap['acceptance'] is True\n rows=[]\n for row in obj['rows']:\n  for ch in row['channels']:\n   record['saved_comparisons']+=2*len(ch['cells'])\n   worst=max(ch['cells'],key=lambda a:Q(a['local_total_upper']))\n   old=max(ch['cells'],key=lambda a:Q(a['original_total_upper']))\n   assert Q(worst['local_total_upper'])==Q(ch['maximum_local_total_upper'])\n   assert worst['index']==ch['worst_cell_index']\n   rows.append({'name':row['name'],'mu':row['mu'],'delta':row['delta'],\n    'channel':ch['channel'],'passing_cells':ch['passing_cells'],'cells':len(ch['cells']),\n    'original_channel_gate':row['original_channel_gates'][ch['channel']],\n    'maximum_new_upper_exact':ch['maximum_local_total_upper'],\n    'maximum_new_upper_approximate':approximate(Q(ch['maximum_local_total_upper'])),\n    'maximum_original_upper_exact':old['original_total_upper'],\n    'maximum_original_upper_approximate':approximate(Q(old['original_total_upper'])),\n    'new_worst_cell':worst,'original_worst_cell_index':old['index'],\n    'original_worst_cell':old})\n compact={'schema':'hepta.hcsn.r10.six-channel-decomposition.v1','execution_id':obj['execution_id'],\n  'source_sha256':sha(raw),'source_bytes':len(raw),'acceptance':obj['acceptance'],\n  'rows':rows,'science_seconds':obj['science_seconds'],'budget':obj['budget'],\n  'note':'Exact copied stored endpoints; decimal renderings are descriptive, not new qualification or intervals.'}\n compact.pop('budget')\n compact['actual_counts']=obj['budget']['counts'];compact['actual_failures']=obj['budget']['failures']\n write('SIX_CHANNEL_DECOMPOSITION.json',compact)\n with zipfile.ZipFile(base/'R10_LOCAL_TIME_V1.zip') as z:\n  assert z.namelist()==[x['path'] for x in wrap['archive']['members']]\n  for m in wrap['archive']['members']:\n   b=z.read(m['path']);assert len(b)==m['bytes'] and sha(b)==m['sha256']\n record['zip_members_checked']=len(wrap['archive']['members'])\n for label,data,text in [('raw',raw,raw.decode('ascii')),('zip',zb,base64.b64encode(zb).decode('ascii'))]:\n  entry={'label':label,'bytes':len(data),'sha256':sha(data),\n    'git_blob':hashlib.sha1(b'blob '+str(len(data)).encode()+b'\\0'+data).hexdigest(),\n    'transport_characters':len(text),'parts':[]}\n  for i,pos in enumerate(range(0,len(text),49152)):\n   name='parts/%s_%03d.txt'%(label,i);b=text[pos:pos+49152].encode()\n   with (out/name).open('xb') as f:f.write(b);f.flush();os.fsync(f.fileno())\n   part={'path':str(out/name),'name':name,'bytes':len(b),'sha256':sha(b)}\n   entry['parts'].append(part);record['parts'].append(part)\n  record['files'].append(entry)\n assert sha((base/'science'/'RESULTS.json').read_bytes())==sha(raw)\n assert sha((base/'R10_LOCAL_TIME_V1.zip').read_bytes())==sha(zb)\n record.update(status='completed',elapsed_seconds=time.monotonic()-started,\n   source_input_unchanged=True,affinity=sorted(os.sched_getaffinity(0)),\n   address_space_limit=list(resource.getrlimit(resource.RLIMIT_AS)))\nexcept BaseException as error:\n record.update(status='failed',error=repr(error),elapsed_seconds=time.monotonic()-started)\n raise\nfinally:\n write('TRANSFER_RECEIPT.json',record)\n print(json.dumps({k:v for k,v in record.items() if k!='parts'},sort_keys=True),flush=True)\n"
+    ],
+    "created_unix_ms": 1798746040484,
+    "cwd": "/home/qian-qi/work/hcsn-audit-3c210f35677b",
+    "env_keys": [],
+    "executable": "/usr/bin/python3",
+    "execution_mode": "operator",
+    "host": "rog",
+    "id": "1a2cd9e68a4-13a23-578f",
+    "idempotency_key": "hcsn-r10-saved-archive-transfer-20261231-v1",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2cd9e68a4-13a23-578f",
+    "request_digest": "8b5fc559412b6107fb98421340e1d5da0f9471bab1341e75c68e510604a54e7f",
+    "request_fingerprint": 10042962681195618567,
+    "ssh_target": "rog-ts",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a2cd9e68a4-13a23-578f"
+  },
+  "launch": {
+    "backend": "systemd",
+    "launcher_pid": null,
+    "ok": true,
+    "unit": "hepta-runtime-job-1a2cd9e68a4-13a23-578f"
+  },
+  "local_record_pending": false,
+  "reused": false
+}

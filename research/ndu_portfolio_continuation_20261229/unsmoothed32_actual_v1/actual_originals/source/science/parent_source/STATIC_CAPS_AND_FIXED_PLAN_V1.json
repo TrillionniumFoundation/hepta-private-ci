@@ -1,0 +1,93 @@
+{
+  "schema": "unsmoothed-head-bridge.static-caps.v1",
+  "status": "PAPER_BOUNDS_NOT_MEASURED",
+  "row_length": {
+    "minimum": 2,
+    "maximum": 256
+  },
+  "maximum_rows": 64,
+  "input_integer_bits": 1099,
+  "row_caps": {
+    "word_decode": 256,
+    "gate": 256,
+    "division": 256,
+    "sort_compare": 1793,
+    "sort_assign": 2048,
+    "sort_pass": 8,
+    "increment": 255,
+    "checkpoint": 289,
+    "source_fraction": 1,
+    "output_fraction": 256
+  },
+  "row_unit_cap": 5418,
+  "batch_caps": {
+    "word_decode": 16384,
+    "gate": 16384,
+    "division": 16384,
+    "sort_compare": 114752,
+    "sort_assign": 131072,
+    "sort_pass": 512,
+    "increment": 16320,
+    "checkpoint": 18498,
+    "source_fraction": 64,
+    "output_fraction": 16384
+  },
+  "batch_unit_cap": 346754,
+  "source_and_output_bounds": {
+    "source_integer": "0 <= Z_i <= 2^1074",
+    "source_sum": "0 < S <= 2^1082",
+    "gate_product": "7168 Z_i < 2^1087",
+    "division_numerator": "B Z_i <= 2^1098",
+    "counter_scope": "charged algorithm groups only; no CPU/physical-cost conversion",
+    "row_record_bytes": 24576,
+    "row_work_bytes": 49152,
+    "batch_combined_input_return_and_work_bytes": 4194304,
+    "actual_peak_bytes": null,
+    "actual_seconds": null
+  },
+  "solver": {
+    "base_packet": "15343c280781bf08739592d83b3dd8b77dabaa5f",
+    "probability_floor": [
+      "585",
+      "4194304"
+    ],
+    "gradient_box_upper": 8192,
+    "max_log_shifts": 13,
+    "models": 4,
+    "modalities": 4,
+    "contexts_per_modality": 4,
+    "maximum_complete_prediction_rows": 64,
+    "maximum_probability_coordinates": 16384,
+    "positive_joint_leaf_term_units": 432,
+    "all_leaves_units": 445772,
+    "internal_units": 51494656,
+    "admission_units": 38945,
+    "conservative_single_point_units": 53000000,
+    "default_reservation": 80000000,
+    "hard_maximum_reservation": 100000000,
+    "existing_root_width_bits": 160,
+    "maximum_evaluations": 8
+  },
+  "fixed_plan": {
+    "candidate_calls": 28,
+    "row_calls": 24,
+    "point_calls": 4,
+    "positive_returns": 10,
+    "expected_rejections": 18,
+    "batch_calls": 0,
+    "exact_row_references": 8,
+    "decimal_point_references": 2,
+    "decimal_roots": 1,
+    "decimal_h_calls": 280,
+    "independent_decimal_tolerance": "1e-40",
+    "outward_proof_from_decimal_tolerance": false,
+    "qualifier_runner_frozen": false,
+    "run_created": false
+  },
+  "unknowns": {
+    "producer_binding": null,
+    "ideal_head_to_f64_error": null,
+    "natural_calibration": null,
+    "measured_planning_fee": null
+  }
+}

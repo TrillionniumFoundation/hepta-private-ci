@@ -1,4 +1,5 @@
 use super::*;
+use crate::cell_test_support::FixtureValue;
 
 use pretty_assertions::assert_eq;
 
@@ -42,7 +43,7 @@ fn cold_bound_recovery_rejects_encoder_changes_even_with_a_valid_replacement_rec
     let (first, anchor, published) = {
         let mut runtime = start(&fixture);
         let first = checked(runtime.tick(&mut model, input(1, Digest32::ZERO)));
-        let anchor = checked(runtime.current_anchor()).expect("committed anchor");
+        let anchor = checked(runtime.current_anchor()).fixture_value("committed anchor");
         let published = checked(runtime.canonical_checkpoint(&first.tick, 10_000));
         (first, anchor, published)
     };
@@ -136,7 +137,7 @@ fn legacy_journal_cannot_be_upgraded_by_bootstrap_or_a_fresh_binding_sidecar() {
             file_witness(&fixture),
         ));
         checked(legacy.tick(&mut model, input(1, Digest32::ZERO)));
-        checked(legacy.current_anchor()).expect("legacy anchor")
+        checked(legacy.current_anchor()).fixture_value("legacy anchor")
     };
     let journal = checked(fs::read(fixture.0.join("journal")));
     let witness = checked(fs::read(fixture.0.join("witness")));
@@ -200,7 +201,7 @@ fn witnessed_native_identity_rejects_replaced_kernel_generation_and_width_bindin
     let anchor = {
         let mut runtime = start(&fixture);
         checked(runtime.tick(&mut model, input(1, Digest32::ZERO)));
-        checked(runtime.current_anchor()).expect("committed anchor")
+        checked(runtime.current_anchor()).fixture_value("committed anchor")
     };
     let journal = checked(fs::read(fixture.0.join("journal")));
     let witness = checked(fs::read(fixture.0.join("witness")));
@@ -332,7 +333,7 @@ fn missing_binding_on_cold_recovery_never_creates_a_replacement() {
     let anchor = {
         let mut runtime = start(&fixture);
         checked(runtime.tick(&mut model, input(1, Digest32::ZERO)));
-        checked(runtime.current_anchor()).expect("committed anchor")
+        checked(runtime.current_anchor()).fixture_value("committed anchor")
     };
     let journal = checked(fs::read(fixture.0.join("journal")));
     let witness = checked(fs::read(fixture.0.join("witness")));
@@ -406,7 +407,7 @@ fn bound_rollover_and_cold_chain_recovery_retain_the_same_runtime_identity() {
             let output = checked(runtime.tick(&mut model, input(sequence, before)));
             before = output.tick.checkpoint_after;
         }
-        checked(runtime.current_anchor()).expect("fourth checkpoint")
+        checked(runtime.current_anchor()).fixture_value("fourth checkpoint")
     };
     let binding = checked(fs::read(fixture.0.join("binding")));
     let mut recovered = checked(NeuronRuntime::recover_bound_chain_root_v2(
@@ -417,7 +418,7 @@ fn bound_rollover_and_cold_chain_recovery_retain_the_same_runtime_identity() {
         prepared(),
         file_witness(&fixture),
     ));
-    let root_anchor = checked(recovered.current_anchor()).expect("root checkpoint");
+    let root_anchor = checked(recovered.current_anchor()).fixture_value("root checkpoint");
     assert_eq!(root_anchor.sequence, 2);
     checked(recovered.recover_next_segment(fixture.named_file("segment-2"), /*max_records*/ 2));
     assert_eq!(checked(recovered.current_anchor()), Some(anchor));
@@ -426,7 +427,7 @@ fn bound_rollover_and_cold_chain_recovery_retain_the_same_runtime_identity() {
     assert_eq!(model.calls, 5);
     assert_eq!(
         checked(recovered.current_anchor())
-            .expect("fifth checkpoint")
+            .fixture_value("fifth checkpoint")
             .sequence,
         5
     );

@@ -1,0 +1,138 @@
+{
+  "schema": "hepta.marked-event-ndu.independent-review.v1",
+  "model_source_sha256": "4af66db894e9af9c3c47990b5cb1c39bb63f9a35b871714b1460a45c4933b453",
+  "review_source_sha256": "7b4c3998dfe8cf86076000c6438763dbc53aa2472e475022f63d40f71845d2ad",
+  "reference": "80-digit Decimal roots and exact dyadic/closed-form expectations",
+  "execution": "local CPU Python standard library",
+  "scope": "declared finite model; not learned or natural-media quality",
+  "checks": {
+    "joint_a_closed_form": true,
+    "joint_b_closed_form": true,
+    "distinct_joint_laws_distinct_value": true,
+    "mean_fee_collapse_not_equivalent": true,
+    "continuous_joint_gap": true,
+    "nonlinear_decimal_joint_a_1.0": true,
+    "nonlinear_decimal_joint_b_1.0": true,
+    "nonlinear_decimal_joint_a_0.25": true,
+    "nonlinear_decimal_joint_b_0.25": true,
+    "nonlinear_decimal_joint_a_0.03125": true,
+    "nonlinear_decimal_joint_b_0.03125": true,
+    "same_state_paid_event_convergence": true,
+    "same_state_first_order_ratio": true,
+    "fixed_policy_joint_fee_sensitivity": true,
+    "coupled_nonlinear_directional_sensitivity": true,
+    "continuous_model_admitted": true,
+    "discrete_stronger_domain_rejected": true,
+    "derived_nonfinite_profile_rejected": true,
+    "nonfinite_sensitivity_rejected": true,
+    "zero_rate_large_fee_continuous": true,
+    "zero_rate_large_fee_zero_direction": true,
+    "zero_rate_nonzero_direction_overflow_rejected": true,
+    "derived_continuous_overflow_rejected": true,
+    "derived_sensitivity_overflow_rejected": true,
+    "boolean_value_rejected": true,
+    "outside_box_value_rejected": true,
+    "source_stable_during_review": true
+  },
+  "passed": true,
+  "same_marginals_joint_laws": {
+    "computed": [
+      -0.53125,
+      -0.5038470508005519
+    ],
+    "closed_form_expected": [
+      -0.53125,
+      -0.5038470508005519
+    ],
+    "mean_fee_collapsed_value": -0.5147542485937369,
+    "continuous_rhs": [
+      0.9296875,
+      0.9921875
+    ]
+  },
+  "nonlinear_decimal_roots": [
+    {
+      "action": "joint_a",
+      "step": 1.0,
+      "decimal_reference": -0.5399497351431958,
+      "computed": -0.5399497351431958,
+      "absolute_error": 0.0
+    },
+    {
+      "action": "joint_b",
+      "step": 1.0,
+      "decimal_reference": -0.5116953456900374,
+      "computed": -0.5116953456900374,
+      "absolute_error": 0.0
+    },
+    {
+      "action": "joint_a",
+      "step": 0.25,
+      "decimal_reference": -0.8212243956235585,
+      "computed": -0.8212243956235586,
+      "absolute_error": 1.1102230246251565e-16
+    },
+    {
+      "action": "joint_b",
+      "step": 0.25,
+      "decimal_reference": -0.8089748338561487,
+      "computed": -0.8089748338561488,
+      "absolute_error": 1.1102230246251565e-16
+    },
+    {
+      "action": "joint_a",
+      "step": 0.03125,
+      "decimal_reference": -0.973385270987455,
+      "computed": -0.973385270987455,
+      "absolute_error": 0.0
+    },
+    {
+      "action": "joint_b",
+      "step": 0.03125,
+      "decimal_reference": -0.9714951299505297,
+      "computed": -0.9714951299505297,
+      "absolute_error": 0.0
+    }
+  ],
+  "same_state_paid_event": {
+    "exact_continuous_value": -0.28860019024478867,
+    "refinements": [
+      {
+        "steps": 16,
+        "value": -0.2901405064947764,
+        "absolute_error": 0.0015403162499877388
+      },
+      {
+        "steps": 32,
+        "value": -0.2893809622715514,
+        "absolute_error": 0.0007807720267627438
+      },
+      {
+        "steps": 64,
+        "value": -0.2889932944322395,
+        "absolute_error": 0.0003931041874508101
+      },
+      {
+        "steps": 128,
+        "value": -0.2887974302241651,
+        "absolute_error": 0.000197239979376429
+      }
+    ]
+  },
+  "sensitivity": {
+    "actual": -0.23876953125,
+    "expected": -0.23876953125
+  },
+  "coupled_directional_sensitivity": {
+    "actual": [
+      -0.2938862241256912,
+      0.060586572949971024,
+      -0.0838091760942479
+    ],
+    "decimal_difference": [
+      -0.29388622412569115,
+      0.060586572949971024,
+      -0.0838091760942479
+    ]
+  }
+}

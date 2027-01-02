@@ -1,0 +1,54 @@
+{
+  "batch_id": "pruned.slot.0",
+  "index": 1,
+  "kind": "video",
+  "original_reader_entered": true,
+  "owner_checked": true,
+  "remaining": {
+    "dense_macs": 1777152,
+    "events": 220,
+    "neural_calls": 9,
+    "output_bytes": 52288
+  },
+  "request_id": "davis:train:bear:w0000",
+  "returned": true,
+  "returned_bytes": 12288,
+  "tickets": [
+    {
+      "action": "dispatch",
+      "cost": {
+        "dense_macs": 0,
+        "events": 0,
+        "neural_calls": 0,
+        "output_bytes": 0
+      },
+      "frontier": {
+        "epoch": 0,
+        "process_id": "controller",
+        "revision": 3,
+        "run_id": "copy-pruned",
+        "state_digest": "a887ccc9b8f486dd87850ec83e98573255f0c117bd7f58dd7af5ab77f98ba899"
+      },
+      "operation_id": "pruned.slot.0:controller"
+    },
+    {
+      "action": "initialize",
+      "cost": {
+        "dense_macs": 729088,
+        "events": 256,
+        "neural_calls": 1,
+        "output_bytes": 0
+      },
+      "frontier": {
+        "epoch": 0,
+        "process_id": "video",
+        "revision": 1,
+        "run_id": "copy-pruned",
+        "state_digest": "afad0c8baa221733c9a57c8d528bf2d95315d572af6b2f69bf5840a53b117495"
+      },
+      "operation_id": "pruned.slot.0:video"
+    }
+  ],
+  "used_operations": 5,
+  "wall_seconds": 0.0038173159991856664
+}

@@ -19,10 +19,7 @@
       "sourceEvidence": [
         {
           "path": "codex-rs/hepta-types/src/bounded.rs",
-          "mustContain": [
-            "pub struct BoundedText",
-            "pub struct BoundedBytes"
-          ]
+          "mustContain": ["pub struct BoundedText", "pub struct BoundedBytes"]
         },
         {
           "path": "codex-rs/hepta-types/src/identity.rs",
@@ -45,9 +42,7 @@
       "negativeTests": [
         {
           "path": "codex-rs/hepta-types/src/identity_tests.rs",
-          "mustContain": [
-            "identity_bounds_and_monotonic_overflow_fail_closed"
-          ]
+          "mustContain": ["identity_bounds_and_monotonic_overflow_fail_closed"]
         }
       ],
       "durability": "none",
@@ -78,9 +73,7 @@
       "positiveTests": [
         {
           "path": "codex-rs/hepta-types/src/identity_tests.rs",
-          "mustContain": [
-            "non_authorizing_posture_is_structurally_deny_only"
-          ]
+          "mustContain": ["non_authorizing_posture_is_structurally_deny_only"]
         }
       ],
       "negativeTests": [
@@ -140,9 +133,7 @@
         },
         {
           "path": "codex-rs/hepta-types/conformance/verify_vectors.py",
-          "mustContain": [
-            "platform.types Python canonical vectors"
-          ]
+          "mustContain": ["platform.types Python canonical vectors"]
         }
       ],
       "negativeTests": [
@@ -155,15 +146,11 @@
         },
         {
           "path": "codex-rs/hepta-types/conformance/verify_rejections.py",
-          "mustContain": [
-            "rejection oracle accepted invalid case"
-          ]
+          "mustContain": ["raw-byte rejection oracle accepted invalid bytes"]
         },
         {
           "path": "codex-rs/hepta-types/conformance/verify_rejections.mjs",
-          "mustContain": [
-            "rejection oracle accepted invalid case"
-          ]
+          "mustContain": ["raw-byte rejection oracle accepted invalid bytes"]
         }
       ],
       "durability": "none",
@@ -225,9 +212,7 @@
         },
         {
           "path": "codex-rs/hepta-types/src/numeric_profile_tests.rs",
-          "mustContain": [
-            "NumericProfileDefinitionError::SemanticMismatch"
-          ]
+          "mustContain": ["NumericProfileDefinitionError::SemanticMismatch"]
         }
       ],
       "durability": "none",
@@ -323,15 +308,11 @@
       "positiveTests": [
         {
           "path": "codex-rs/hepta-types/bindings/verify_generated.py",
-          "mustContain": [
-            "generated Python compatibility: ok"
-          ]
+          "mustContain": ["generated Python compatibility: ok"]
         },
         {
           "path": "codex-rs/hepta-types/bindings/verify_generated.mjs",
-          "mustContain": [
-            "generated JavaScript compatibility: ok"
-          ]
+          "mustContain": ["generated JavaScript compatibility: ok"]
         }
       ],
       "negativeTests": [
@@ -384,17 +365,13 @@
       "positiveTests": [
         {
           "path": "codex-rs/hepta-wire/src/envelope_v2_tests.rs",
-          "mustContain": [
-            "v2_round_trip_and_frozen_bytes_are_exact"
-          ]
+          "mustContain": ["v2_round_trip_and_frozen_bytes_are_exact"]
         }
       ],
       "negativeTests": [
         {
           "path": "codex-rs/hepta-wire/src/envelope_v2_tests.rs",
-          "mustContain": [
-            "metadata_mutation_is_bound_by_v2_digest"
-          ]
+          "mustContain": ["metadata_mutation_is_bound_by_v2_digest"]
         }
       ],
       "durability": "none",
@@ -406,11 +383,7 @@
       "capabilityId": "platform.wire.hptn-negotiation",
       "module": "platform.wire",
       "summary": "explicit HPTN version and capability negotiation with fail-closed pinning",
-      "publicSymbols": [
-        "NegotiationOffer",
-        "WireCapabilities",
-        "negotiate"
-      ],
+      "publicSymbols": ["NegotiationOffer", "WireCapabilities", "negotiate"],
       "sourceEvidence": [
         {
           "path": "codex-rs/hepta-wire/src/version.rs",
@@ -424,9 +397,7 @@
       "positiveTests": [
         {
           "path": "codex-rs/hepta-wire/src/version_tests.rs",
-          "mustContain": [
-            "negotiation_selects_highest_explicit_common_version"
-          ]
+          "mustContain": ["negotiation_selects_highest_explicit_common_version"]
         }
       ],
       "negativeTests": [
@@ -447,11 +418,7 @@
       "capabilityId": "platform.wire.schema-stream-boundary",
       "module": "platform.wire",
       "summary": "schema admission, typed payload codec boundary and bounded streaming decode",
-      "publicSymbols": [
-        "SchemaRegistry",
-        "PayloadCodec",
-        "StreamingDecoder"
-      ],
+      "publicSymbols": ["SchemaRegistry", "PayloadCodec", "StreamingDecoder"],
       "sourceEvidence": [
         {
           "path": "codex-rs/hepta-wire/src/schema.rs",
@@ -473,15 +440,11 @@
       "positiveTests": [
         {
           "path": "codex-rs/hepta-wire/src/schema_tests.rs",
-          "mustContain": [
-            "registered_typed_schema_round_trips_canonically"
-          ]
+          "mustContain": ["registered_typed_schema_round_trips_canonically"]
         },
         {
           "path": "codex-rs/hepta-wire/src/stream_tests.rs",
-          "mustContain": [
-            "one_byte_chunks_do_not_dispatch_until_complete"
-          ]
+          "mustContain": ["one_byte_chunks_do_not_dispatch_until_complete"]
         }
       ],
       "negativeTests": [
@@ -504,335 +467,6 @@
       "receiptStatus": "native_workflow_required"
     },
     {
-      "capabilityId": "kernel.operations.bounded-state-model.v1",
-      "module": "kernel.operations",
-      "summary": "bounded deterministic operation-state reference model",
-      "publicSymbols": [
-        "OperationLedger",
-        "OperationState",
-        "ReferenceAuthorityWitness"
-      ],
-      "sourceEvidence": [
-        {
-          "path": "codex-rs/hepta-operations/src/ledger.rs",
-          "mustContain": [
-            "MAX_MODEL_OPERATION_RECORDS",
-            "pub struct OperationLedger"
-          ]
-        },
-        {
-          "path": "codex-rs/hepta-operations/src/model.rs",
-          "mustContain": [
-            "pub enum OperationState",
-            "ReferenceAuthorityWitness"
-          ]
-        }
-      ],
-      "positiveTests": [
-        {
-          "path": "codex-rs/hepta-operations/src/ledger_tests.rs",
-          "mustContain": [
-            "exact_command_replay_is_idempotent_within_the_reference_model"
-          ]
-        }
-      ],
-      "negativeTests": [
-        {
-          "path": "codex-rs/hepta-operations/src/ledger_tests.rs",
-          "mustContain": [
-            "zero_digests_reject_without_mutation",
-            "reference_ledger_capacity_is_bounded"
-          ]
-        }
-      ],
-      "durability": "sqlite_wal_full_integrated_owner",
-      "activation": "explicit_daemon_runtime_source_composed_external_authority_not_enrolled",
-      "productionCaller": null,
-      "receiptStatus": "native_workflow_required"
-    },
-    {
-      "capabilityId": "kernel.operations.bounded-outbox-model.v1",
-      "module": "kernel.operations",
-      "summary": "bounded in-memory outbox claim and acknowledgement model",
-      "publicSymbols": [
-        "Outbox",
-        "OutboxIntent",
-        "OutboxState"
-      ],
-      "sourceEvidence": [
-        {
-          "path": "codex-rs/hepta-operations/src/outbox.rs",
-          "mustContain": [
-            "MAX_MODEL_OUTBOX_RECORDS",
-            "pub struct Outbox"
-          ]
-        }
-      ],
-      "positiveTests": [
-        {
-          "path": "codex-rs/hepta-operations/src/outbox_tests.rs",
-          "mustContain": [
-            "exact_enqueue_claim_and_ack_replay_are_idempotent"
-          ]
-        }
-      ],
-      "negativeTests": [
-        {
-          "path": "codex-rs/hepta-operations/src/outbox_tests.rs",
-          "mustContain": [
-            "zero_payload_and_acknowledgement_reject_without_mutation",
-            "reference_outbox_capacity_is_bounded"
-          ]
-        }
-      ],
-      "durability": "sqlite_wal_full_integrated_owner",
-      "activation": "explicit_daemon_runtime_source_composed_external_authority_not_enrolled",
-      "productionCaller": null,
-      "receiptStatus": "native_workflow_required"
-    },
-    {
-      "capabilityId": "kernel.operations.fenced-terminal-model.v1",
-      "module": "kernel.operations",
-      "summary": "generation-fenced idempotent terminal observation",
-      "publicSymbols": [
-        "OperationLedger::observe_terminal",
-        "ReconciliationOutcome"
-      ],
-      "sourceEvidence": [
-        {
-          "path": "codex-rs/hepta-operations/src/ledger.rs",
-          "mustContain": [
-            "pub fn observe_terminal",
-            "terminal_matches"
-          ]
-        }
-      ],
-      "positiveTests": [
-        {
-          "path": "codex-rs/hepta-operations/src/ledger_tests.rs",
-          "mustContain": [
-            "indeterminate_requires_current_fence_reconciliation"
-          ]
-        }
-      ],
-      "negativeTests": [
-        {
-          "path": "codex-rs/hepta-operations/src/ledger_tests.rs",
-          "mustContain": [
-            "StaleGeneration",
-            "terminal outcome"
-          ]
-        }
-      ],
-      "durability": "sqlite_wal_full_integrated_owner",
-      "activation": "explicit_daemon_runtime_source_composed_external_authority_not_enrolled",
-      "productionCaller": null,
-      "receiptStatus": "native_workflow_required"
-    },
-    {
-      "capabilityId": "kernel.evidence.governance-history-store.v1",
-      "module": "kernel.evidence",
-      "summary": "governance and historical evidence storage",
-      "publicSymbols": [
-        "HeptaEvidenceStore::append_decision",
-        "HeptaEvidenceStore::append_receipt"
-      ],
-      "sourceEvidence": [
-        {
-          "path": "codex-rs/hepta-evidence/src/store.rs",
-          "mustContain": [
-            "pub async fn append_decision",
-            "pub async fn append_receipt"
-          ]
-        },
-        {
-          "path": "codex-rs/hepta-evidence/src/lib.rs",
-          "mustContain": [
-            "HistoricalEvidenceRecord"
-          ]
-        }
-      ],
-      "positiveTests": [
-        {
-          "path": "codex-rs/hepta-evidence/src/tests.rs",
-          "mustContain": [
-            "append_is_idempotent_and_survives_reopen"
-          ]
-        }
-      ],
-      "negativeTests": [
-        {
-          "path": "codex-rs/hepta-evidence/src/tests.rs",
-          "mustContain": [
-            "conflicting_identity_never_overwrites_evidence",
-            "corrupted_stored_digest_fails_closed"
-          ]
-        }
-      ],
-      "durability": "sqlite_migrations_0001_0012",
-      "activation": "agentd_product_composed_config_gated",
-      "productionCaller": null,
-      "receiptStatus": "native_workflow_required"
-    },
-    {
-      "capabilityId": "kernel.evidence.provider-effect-store.v1",
-      "module": "kernel.evidence",
-      "summary": "provider intent terminal and effect evidence storage",
-      "publicSymbols": [
-        "StoredProviderEffectIntent",
-        "StoredProviderEffectAck",
-        "StoredProviderEffectUncertainty"
-      ],
-      "sourceEvidence": [
-        {
-          "path": "codex-rs/hepta-evidence/src/lib.rs",
-          "mustContain": [
-            "StoredProviderEffectIntent",
-            "StoredProviderEffectAck",
-            "StoredProviderEffectUncertainty"
-          ]
-        }
-      ],
-      "positiveTests": [
-        {
-          "path": "codex-rs/hepta-evidence/src/provider_effect_tests.rs",
-          "mustContain": [
-            "effect_journal_quarantines_unknown_and_reconciles_after_restart"
-          ]
-        }
-      ],
-      "negativeTests": [
-        {
-          "path": "codex-rs/hepta-evidence/src/provider_effect_tests.rs",
-          "mustContain": [
-            "late_dispatch_ack_after_quarantine_requires_status_lookup_source"
-          ]
-        }
-      ],
-      "durability": "sqlite_migrations_0001_0012",
-      "activation": "agentd_product_composed_config_gated",
-      "productionCaller": null,
-      "receiptStatus": "native_workflow_required"
-    },
-    {
-      "capabilityId": "kernel.evidence.migration-integrity.v1",
-      "module": "kernel.evidence",
-      "summary": "schema migration and integrity validation",
-      "publicSymbols": [
-        "HeptaEvidenceStore::open",
-        "HeptaEvidenceStore::open_existing_read_only"
-      ],
-      "sourceEvidence": [
-        {
-          "path": "codex-rs/hepta-evidence/src/store.rs",
-          "mustContain": [
-            "verify_current_migration_ledger",
-            "verify_existing_store",
-            "verify_quick_check"
-          ]
-        }
-      ],
-      "positiveTests": [
-        {
-          "path": "codex-rs/hepta-evidence/src/tests.rs",
-          "mustContain": [
-            "append_is_idempotent_and_survives_reopen"
-          ]
-        }
-      ],
-      "negativeTests": [
-        {
-          "path": "codex-rs/hepta-evidence/src/tests.rs",
-          "mustContain": [
-            "corrupted_stored_digest_fails_closed"
-          ]
-        }
-      ],
-      "durability": "sqlite_migrations_0001_0012",
-      "activation": "agentd_product_composed_config_gated",
-      "productionCaller": null,
-      "receiptStatus": "native_workflow_required"
-    },
-    {
-      "capabilityId": "secrets.heptabao.pinned-kv2-read.v1",
-      "module": "secrets.heptabao",
-      "summary": "pinned-CA HTTPS read of one exact KV-v2 string field",
-      "publicSymbols": [
-        "BaoClient::new",
-        "BaoClient::consume_kv_v2"
-      ],
-      "sourceEvidence": [
-        {
-          "path": "codex-rs/hepta-bao-adapter/src/https_consumer.rs",
-          "mustContain": [
-            "build_pinned_https_direct",
-            "consume_kv_v2",
-            "MAX_RESPONSE_BYTES"
-          ]
-        }
-      ],
-      "positiveTests": [
-        {
-          "path": "codex-rs/hepta-bao-adapter/src/https_consumer_tests.rs",
-          "mustContain": [
-            "real_tls_read_uses_headers_exact_version_and_secret_only_consumer"
-          ]
-        }
-      ],
-      "negativeTests": [
-        {
-          "path": "codex-rs/hepta-bao-adapter/src/https_consumer_tests.rs",
-          "mustContain": [
-            "invalid_signature_and_provider_denial_do_not_release_secret",
-            "untrusted_tls_certificate_fails_before_secret_delivery",
-            "oversized_reply_fails_without_consumer_delivery"
-          ]
-        }
-      ],
-      "durability": "external_authority_plus_local_final_use_state",
-      "activation": "registered_host_composed_not_product_activated",
-      "productionCaller": null,
-      "receiptStatus": "native_workflow_required"
-    },
-    {
-      "capabilityId": "secrets.heptabao.metadata-receipt.v1",
-      "module": "secrets.heptabao",
-      "summary": "metadata-only receipt without raw secret value",
-      "publicSymbols": [
-        "BaoSecretReceipt"
-      ],
-      "sourceEvidence": [
-        {
-          "path": "codex-rs/hepta-bao-adapter/src/https_consumer.rs",
-          "mustContain": [
-            "pub struct BaoSecretReceipt",
-            "secret_sha256",
-            "secret_bytes"
-          ]
-        }
-      ],
-      "positiveTests": [
-        {
-          "path": "codex-rs/hepta-bao-adapter/src/https_consumer_tests.rs",
-          "mustContain": [
-            "real_tls_read_uses_headers_exact_version_and_secret_only_consumer"
-          ]
-        }
-      ],
-      "negativeTests": [
-        {
-          "path": "codex-rs/hepta-bao-adapter/src/https_consumer_tests.rs",
-          "mustContain": [
-            "consumer_failure_after_delivery_is_indeterminate"
-          ]
-        }
-      ],
-      "durability": "external_authority_plus_local_final_use_state",
-      "activation": "registered_host_composed_not_product_activated",
-      "productionCaller": null,
-      "receiptStatus": "native_workflow_required"
-    },
-    {
       "capabilityId": "kernel.authority.signed-final-use.v2",
       "module": "kernel.authority",
       "summary": "independently signed final-use grant verification through canonical claim and delivery entrypoints",
@@ -847,7 +481,7 @@
           "mustContain": [
             "pub fn claim_final_use(",
             "pub fn deliver_final_use",
-            "verify_strict",
+            "#[path = \"final_use_claim.rs\"]",
             "signing_bytes"
           ]
         }
@@ -893,11 +527,7 @@
         },
         {
           "path": "codex-rs/hepta-contracts/src/final_use_store.rs",
-          "mustContain": [
-            "file.sync_all()",
-            "renameat",
-            "used_nonces"
-          ]
+          "mustContain": ["file.sync_all()", "renameat", "used_nonces"]
         }
       ],
       "positiveTests": [
@@ -1056,9 +686,7 @@
       "negativeTests": [
         {
           "path": "codex-rs/hepta-contracts/src/final_use_control.rs",
-          "mustContain": [
-            "forged_revocation_feed_never_updates_authority"
-          ]
+          "mustContain": ["forged_revocation_feed_never_updates_authority"]
         }
       ],
       "durability": "local_fsync_stores_with_host_frontier",
@@ -1070,10 +698,7 @@
       "capabilityId": "kernel.authority.registered-bao-host.v1",
       "module": "kernel.authority",
       "summary": "closed registered Bao consumer host source composition",
-      "publicSymbols": [
-        "BaoFinalUseHost",
-        "RegisteredBaoConsumer"
-      ],
+      "publicSymbols": ["BaoFinalUseHost", "RegisteredBaoConsumer"],
       "sourceEvidence": [
         {
           "path": "codex-rs/hepta-bao-adapter/src/final_use_host.rs",
@@ -1089,9 +714,7 @@
       "positiveTests": [
         {
           "path": "codex-rs/hepta-bao-adapter/src/final_use_host.rs",
-          "mustContain": [
-            "consumer_registry_is_closed_and_unique"
-          ]
+          "mustContain": ["consumer_registry_is_closed_and_unique"]
         }
       ],
       "negativeTests": [
@@ -1177,7 +800,7 @@
             "pub struct FleetAuthorityPort",
             "pub fn issue(",
             ".verify_use(",
-            ".with_verified_use(",
+            "dispatch_authority_lease_with_witness",
             "allocation_binding"
           ]
         },
@@ -1213,123 +836,111 @@
       "receiptStatus": "native_workflow_required"
     },
     {
-      "capabilityId": "secrets.heptabao.canonical-final-use.v2",
-      "module": "secrets.heptabao",
-      "summary": "canonical final-use claim and delivery boundaries",
+      "capabilityId": "kernel.operations.bounded-state-model.v1",
+      "module": "kernel.operations",
+      "summary": "bounded deterministic operation-state reference model",
       "publicSymbols": [
-        "BaoClient::binding",
-        "claim_final_use",
-        "deliver_final_use"
+        "OperationLedger",
+        "OperationState",
+        "ReferenceAuthorityWitness"
       ],
       "sourceEvidence": [
         {
-          "path": "codex-rs/hepta-bao-adapter/src/https_consumer.rs",
+          "path": "codex-rs/hepta-operations/src/ledger.rs",
           "mustContain": [
-            "pub fn binding",
-            "claim_final_use(authority, grant, &binding)",
-            "deliver_final_use(authority, verified, &binding"
+            "MAX_MODEL_OPERATION_RECORDS",
+            "pub struct OperationLedger"
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-operations/src/model.rs",
+          "mustContain": [
+            "pub enum OperationState",
+            "ReferenceAuthorityWitness"
           ]
         }
       ],
       "positiveTests": [
         {
-          "path": "codex-rs/hepta-bao-adapter/src/https_consumer_tests.rs",
+          "path": "codex-rs/hepta-operations/src/ledger_tests.rs",
           "mustContain": [
-            "real_tls_read_uses_headers_exact_version_and_secret_only_consumer"
+            "exact_command_replay_is_idempotent_within_the_reference_model"
           ]
         }
       ],
       "negativeTests": [
         {
-          "path": "codex-rs/hepta-bao-adapter/src/https_consumer_tests.rs",
+          "path": "codex-rs/hepta-operations/src/ledger_tests.rs",
           "mustContain": [
-            "revocation_during_network_wait_prevents_consumer_delivery",
-            "timeout_does_not_retry_or_release_a_secret"
+            "zero_digests_reject_without_mutation",
+            "reference_ledger_capacity_is_bounded"
           ]
         }
       ],
-      "durability": "external_authority_plus_local_final_use_state",
-      "activation": "registered_host_composed_not_product_activated",
+      "durability": "sqlite_wal_full_integrated_owner",
+      "activation": "explicit_daemon_runtime_source_composed_external_authority_not_enrolled",
       "productionCaller": null,
       "receiptStatus": "native_workflow_required"
     },
     {
-      "capabilityId": "secrets.heptabao.registered-consumer.v1",
-      "module": "secrets.heptabao",
-      "summary": "registered signed consumer-id to trusted callback mapping",
-      "publicSymbols": [
-        "BaoFinalUseHost",
-        "RegisteredBaoConsumer"
-      ],
+      "capabilityId": "kernel.operations.bounded-outbox-model.v1",
+      "module": "kernel.operations",
+      "summary": "bounded in-memory outbox claim and acknowledgement model",
+      "publicSymbols": ["Outbox", "OutboxIntent", "OutboxState"],
       "sourceEvidence": [
         {
-          "path": "codex-rs/hepta-bao-adapter/src/final_use_host.rs",
-          "mustContain": [
-            "pub struct BaoFinalUseHost",
-            "pub struct RegisteredBaoConsumer",
-            "consumers: BTreeMap"
-          ]
+          "path": "codex-rs/hepta-operations/src/outbox.rs",
+          "mustContain": ["MAX_MODEL_OUTBOX_RECORDS", "pub struct Outbox"]
         }
       ],
       "positiveTests": [
         {
-          "path": "codex-rs/hepta-bao-adapter/src/final_use_host.rs",
-          "mustContain": [
-            "consumer_registry_is_closed_and_unique"
-          ]
+          "path": "codex-rs/hepta-operations/src/outbox_tests.rs",
+          "mustContain": ["exact_enqueue_claim_and_ack_replay_are_idempotent"]
         }
       ],
       "negativeTests": [
         {
-          "path": "codex-rs/hepta-bao-adapter/tests/final_use_host.rs",
+          "path": "codex-rs/hepta-operations/src/outbox_tests.rs",
           "mustContain": [
-            "unregistered_signed_consumer_is_denied_before_network_dispatch"
+            "zero_payload_and_acknowledgement_reject_without_mutation",
+            "reference_outbox_capacity_is_bounded"
           ]
         }
       ],
-      "durability": "external_authority_plus_local_final_use_state",
-      "activation": "registered_host_composed_not_product_activated",
+      "durability": "sqlite_wal_full_integrated_owner",
+      "activation": "explicit_daemon_runtime_source_composed_external_authority_not_enrolled",
       "productionCaller": null,
       "receiptStatus": "native_workflow_required"
     },
     {
-      "capabilityId": "secrets.heptabao.independent-control.v1",
-      "module": "secrets.heptabao",
-      "summary": "independent approval before dispatch and authenticated revocation ingestion",
+      "capabilityId": "kernel.operations.fenced-terminal-model.v1",
+      "module": "kernel.operations",
+      "summary": "generation-fenced idempotent terminal observation",
       "publicSymbols": [
-        "BaoFinalUseHost::consume_kv_v2",
-        "BaoFinalUseHost::apply_revocation_update"
+        "OperationLedger::observe_terminal",
+        "ReconciliationOutcome"
       ],
       "sourceEvidence": [
         {
-          "path": "codex-rs/hepta-bao-adapter/src/final_use_host.rs",
-          "mustContain": [
-            "approval_verifier",
-            ".verify(grant, approval)",
-            "apply_revocation_update",
-            "revocation_verifier"
-          ]
+          "path": "codex-rs/hepta-operations/src/ledger.rs",
+          "mustContain": ["pub fn observe_terminal", "terminal_matches"]
         }
       ],
       "positiveTests": [
         {
-          "path": "codex-rs/hepta-contracts/src/final_use_control.rs",
-          "mustContain": [
-            "independent_approval_binds_exact_grant_semantics",
-            "signed_revocation_feed_is_authenticated_and_monotonic"
-          ]
+          "path": "codex-rs/hepta-operations/src/ledger_tests.rs",
+          "mustContain": ["indeterminate_requires_current_fence_reconciliation"]
         }
       ],
       "negativeTests": [
         {
-          "path": "codex-rs/hepta-bao-adapter/tests/final_use_host.rs",
-          "mustContain": [
-            "forged_independent_approval_is_denied_before_network_dispatch"
-          ]
+          "path": "codex-rs/hepta-operations/src/ledger_tests.rs",
+          "mustContain": ["StaleGeneration", "terminal outcome"]
         }
       ],
-      "durability": "external_authority_plus_local_final_use_state",
-      "activation": "registered_host_composed_not_product_activated",
+      "durability": "sqlite_wal_full_integrated_owner",
+      "activation": "explicit_daemon_runtime_source_composed_external_authority_not_enrolled",
       "productionCaller": null,
       "receiptStatus": "native_workflow_required"
     },
@@ -1344,10 +955,7 @@
       "sourceEvidence": [
         {
           "path": "codex-rs/hepta-memory/src/production_writer.rs",
-          "mustContain": [
-            "pub async fn prepare_operation",
-            "OperationIntentV1"
-          ]
+          "mustContain": ["pub async fn prepare_operation", "OperationIntentV1"]
         },
         {
           "path": "codex-rs/hepta-memory/src/local_lease_outbox.rs",
@@ -1369,7 +977,7 @@
           "mustContain": [
             "run_production_operation_reconciler",
             "attach_production_operations",
-            "CompletedRuntimeTask::Operations"
+            "production-operation-reconciler"
           ]
         }
       ],
@@ -1424,17 +1032,14 @@
           "mustContain": [
             "run_production_operation_reconciler",
             "attach_production_operations",
-            "CompletedRuntimeTask::Operations"
+            "production-operation-reconciler"
           ]
         }
       ],
       "positiveTests": [
         {
           "path": "codex-rs/hepta-memory/src/production_writer.rs",
-          "mustContain": [
-            "claim_dispatch_lease",
-            "renew_dispatch_claim"
-          ]
+          "mustContain": ["claim_dispatch_lease", "renew_dispatch_claim"]
         }
       ],
       "negativeTests": [
@@ -1489,7 +1094,7 @@
           "mustContain": [
             "run_production_operation_reconciler",
             "attach_production_operations",
-            "CompletedRuntimeTask::Operations"
+            "production-operation-reconciler"
           ]
         }
       ],
@@ -1534,10 +1139,10 @@
         {
           "path": "codex-rs/hepta-agentd/src/runtime.rs",
           "mustContain": [
-            "AgentdProductionOperationRuntimeConfig::open",
+            "operations.attach",
             "attach_production_operations",
             "run_production_operation_reconciler",
-            "CompletedRuntimeTask::Operations"
+            "production-operation-reconciler"
           ]
         },
         {
@@ -1553,8 +1158,8 @@
         {
           "path": "codex-rs/hepta-agentd/src/runtime_tests.rs",
           "mustContain": [
-            "cleanup_never_polls_the_join_handle_already_consumed_by_select",
-            "operations_task.is_finished()"
+            "drain_runtime_keeps_control_reconciliation_live_until_terminal_observation",
+            "reconciler.await.expect(\"reconciler task\")"
           ]
         }
       ],
@@ -1570,6 +1175,122 @@
       ],
       "durability": "sqlite_wal_full_integrated_owner",
       "activation": "explicit_daemon_runtime_source_composed_external_authority_not_enrolled",
+      "productionCaller": null,
+      "receiptStatus": "native_workflow_required"
+    },
+    {
+      "capabilityId": "kernel.evidence.governance-history-store.v1",
+      "module": "kernel.evidence",
+      "summary": "governance and historical evidence storage",
+      "publicSymbols": [
+        "HeptaEvidenceStore::append_decision",
+        "HeptaEvidenceStore::append_receipt"
+      ],
+      "sourceEvidence": [
+        {
+          "path": "codex-rs/hepta-evidence/src/store.rs",
+          "mustContain": [
+            "pub async fn append_decision",
+            "pub async fn append_receipt"
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-evidence/src/lib.rs",
+          "mustContain": ["HistoricalEvidenceRecord"]
+        }
+      ],
+      "positiveTests": [
+        {
+          "path": "codex-rs/hepta-evidence/src/tests.rs",
+          "mustContain": ["append_is_idempotent_and_survives_reopen"]
+        }
+      ],
+      "negativeTests": [
+        {
+          "path": "codex-rs/hepta-evidence/src/tests.rs",
+          "mustContain": [
+            "conflicting_identity_never_overwrites_evidence",
+            "corrupted_stored_digest_fails_closed"
+          ]
+        }
+      ],
+      "durability": "sqlite_migrations_0001_0012",
+      "activation": "agentd_product_composed_config_gated",
+      "productionCaller": null,
+      "receiptStatus": "native_workflow_required"
+    },
+    {
+      "capabilityId": "kernel.evidence.provider-effect-store.v1",
+      "module": "kernel.evidence",
+      "summary": "provider intent terminal and effect evidence storage",
+      "publicSymbols": [
+        "StoredProviderEffectIntent",
+        "StoredProviderEffectAck",
+        "StoredProviderEffectUncertainty"
+      ],
+      "sourceEvidence": [
+        {
+          "path": "codex-rs/hepta-evidence/src/lib.rs",
+          "mustContain": [
+            "StoredProviderEffectIntent",
+            "StoredProviderEffectAck",
+            "StoredProviderEffectUncertainty"
+          ]
+        }
+      ],
+      "positiveTests": [
+        {
+          "path": "codex-rs/hepta-evidence/src/provider_effect_tests.rs",
+          "mustContain": [
+            "effect_journal_quarantines_unknown_and_reconciles_after_restart"
+          ]
+        }
+      ],
+      "negativeTests": [
+        {
+          "path": "codex-rs/hepta-evidence/src/provider_effect_tests.rs",
+          "mustContain": [
+            "late_dispatch_ack_after_quarantine_requires_status_lookup_source"
+          ]
+        }
+      ],
+      "durability": "sqlite_migrations_0001_0012",
+      "activation": "agentd_product_composed_config_gated",
+      "productionCaller": null,
+      "receiptStatus": "native_workflow_required"
+    },
+    {
+      "capabilityId": "kernel.evidence.migration-integrity.v1",
+      "module": "kernel.evidence",
+      "summary": "schema migration and integrity validation",
+      "publicSymbols": [
+        "HeptaEvidenceStore::open",
+        "HeptaEvidenceStore::open_existing_read_only"
+      ],
+      "sourceEvidence": [
+        {
+          "path": "codex-rs/hepta-evidence/src/store.rs",
+          "mustContain": [
+            "verify_current_migration_ledger",
+            "verify_existing_store",
+            "verify_quick_check"
+          ]
+        }
+      ],
+      "positiveTests": [
+        {
+          "path": "codex-rs/hepta-evidence/src/tests.rs",
+          "mustContain": ["append_is_idempotent_and_survives_reopen"]
+        }
+      ],
+      "negativeTests": [
+        {
+          "path": "codex-rs/hepta-evidence/src/tests.rs",
+          "mustContain": ["corrupted_stored_digest_fails_closed"]
+        }
+      ],
+      "durability": "sqlite_migrations_0001_0012",
+      "activation": "agentd_product_composed_config_gated",
       "productionCaller": null,
       "receiptStatus": "native_workflow_required"
     },
@@ -1596,10 +1317,7 @@
         },
         {
           "path": "codex-rs/hepta-agentd/src/evidence_host.rs",
-          "mustContain": [
-            "EvidenceHost",
-            "kernel_evidence_claims"
-          ]
+          "mustContain": ["EvidenceHost", "kernel_evidence_claims"]
         },
         {
           "path": "codex-rs/hepta-evidence/migrations/0011_qualification_evidence.sql",
@@ -1658,10 +1376,7 @@
       "callerEvidence": [
         {
           "path": "codex-rs/hepta-agentd/src/evidence_host.rs",
-          "mustContain": [
-            "EvidenceHost",
-            "kernel_evidence_claims"
-          ]
+          "mustContain": ["EvidenceHost", "kernel_evidence_claims"]
         }
       ]
     },
@@ -1736,9 +1451,7 @@
       "capabilityId": "auth.authbus.sqlite-replay-admission.v1",
       "module": "auth.authbus",
       "summary": "bounded SQLite replay admission keyed by issuer epoch subject and scope",
-      "publicSymbols": [
-        "HeptaEvidenceStore::admit_authbus_message"
-      ],
+      "publicSymbols": ["HeptaEvidenceStore::admit_authbus_message"],
       "sourceEvidence": [
         {
           "path": "codex-rs/hepta-evidence/src/authbus_store.rs",
@@ -1846,10 +1559,7 @@
             "BTreeMap<ReplayKey, u64>",
             "AuthorityPosture::DENY_ALL"
           ],
-          "mustNotContain": [
-            "pub fn reserve(",
-            "pub fn settle("
-          ]
+          "mustNotContain": ["pub fn reserve(", "pub fn settle("]
         }
       ],
       "positiveTests": [
@@ -1936,10 +1646,7 @@
       "callerEvidence": [
         {
           "path": "codex-rs/hepta-agentd/src/authbus_ingress.rs",
-          "mustContain": [
-            "enqueue_authbus_message",
-            "sync_replay_checkpoint"
-          ]
+          "mustContain": ["enqueue_authbus_message", "sync_replay_checkpoint"]
         },
         {
           "path": "codex-rs/hepta-agentd/tests/authbus_text_product.rs",
@@ -1993,9 +1700,7 @@
         },
         {
           "path": "codex-rs/hepta-authbus/src/trust_store_tests.rs",
-          "mustContain": [
-            "trusted_time_requires_an_active_registered_signer"
-          ]
+          "mustContain": ["trusted_time_requires_an_active_registered_signer"]
         }
       ],
       "negativeTests": [
@@ -2167,7 +1872,7 @@
           "mustContain": [
             "consume_kv_v2_with_authbus",
             "authbus_effect_digest",
-            "mark_dispatch_attempted",
+            "claim_dispatch_attempt",
             "settle_observed"
           ]
         }
@@ -2183,13 +1888,199 @@
       "negativeTests": [
         {
           "path": "codex-rs/hepta-bao-adapter/src/https_consumer_tests.rs",
-          "mustContain": [
-            "authbus_timeout_keeps_quota_held_as_indeterminate"
-          ]
+          "mustContain": ["authbus_timeout_keeps_quota_held_as_indeterminate"]
         }
       ],
       "durability": "sqlite_dual_checkpointed_authbus_owners",
       "activation": "host_composition_required",
+      "productionCaller": null,
+      "receiptStatus": "native_workflow_required"
+    },
+    {
+      "capabilityId": "secrets.heptabao.pinned-kv2-read.v1",
+      "module": "secrets.heptabao",
+      "summary": "pinned-CA HTTPS read of one exact KV-v2 string field",
+      "publicSymbols": ["BaoClient::new", "BaoClient::consume_kv_v2"],
+      "sourceEvidence": [
+        {
+          "path": "codex-rs/hepta-bao-adapter/src/https_consumer.rs",
+          "mustContain": [
+            "build_pinned_https_direct",
+            "consume_kv_v2",
+            "MAX_RESPONSE_BYTES"
+          ]
+        }
+      ],
+      "positiveTests": [
+        {
+          "path": "codex-rs/hepta-bao-adapter/src/https_consumer_tests.rs",
+          "mustContain": [
+            "real_tls_read_uses_headers_exact_version_and_secret_only_consumer"
+          ]
+        }
+      ],
+      "negativeTests": [
+        {
+          "path": "codex-rs/hepta-bao-adapter/src/https_consumer_tests.rs",
+          "mustContain": [
+            "invalid_signature_and_provider_denial_do_not_release_secret",
+            "untrusted_tls_certificate_fails_before_secret_delivery",
+            "oversized_reply_fails_without_consumer_delivery"
+          ]
+        }
+      ],
+      "durability": "external_authority_plus_local_final_use_state",
+      "activation": "registered_host_composed_not_product_activated",
+      "productionCaller": null,
+      "receiptStatus": "native_workflow_required"
+    },
+    {
+      "capabilityId": "secrets.heptabao.canonical-final-use.v2",
+      "module": "secrets.heptabao",
+      "summary": "canonical final-use claim and delivery boundaries",
+      "publicSymbols": [
+        "BaoClient::binding",
+        "claim_final_use",
+        "deliver_final_use"
+      ],
+      "sourceEvidence": [
+        {
+          "path": "codex-rs/hepta-bao-adapter/src/https_consumer.rs",
+          "mustContain": [
+            "pub fn binding",
+            "claim_final_use(authority, grant, &binding)",
+            "deliver_final_use(authority, verified, &binding"
+          ]
+        }
+      ],
+      "positiveTests": [
+        {
+          "path": "codex-rs/hepta-bao-adapter/src/https_consumer_tests.rs",
+          "mustContain": [
+            "real_tls_read_uses_headers_exact_version_and_secret_only_consumer"
+          ]
+        }
+      ],
+      "negativeTests": [
+        {
+          "path": "codex-rs/hepta-bao-adapter/src/https_consumer_tests.rs",
+          "mustContain": [
+            "revocation_during_network_wait_prevents_consumer_delivery",
+            "timeout_does_not_retry_or_release_a_secret"
+          ]
+        }
+      ],
+      "durability": "external_authority_plus_local_final_use_state",
+      "activation": "registered_host_composed_not_product_activated",
+      "productionCaller": null,
+      "receiptStatus": "native_workflow_required"
+    },
+    {
+      "capabilityId": "secrets.heptabao.registered-consumer.v1",
+      "module": "secrets.heptabao",
+      "summary": "registered signed consumer-id to trusted callback mapping",
+      "publicSymbols": ["BaoFinalUseHost", "RegisteredBaoConsumer"],
+      "sourceEvidence": [
+        {
+          "path": "codex-rs/hepta-bao-adapter/src/final_use_host.rs",
+          "mustContain": [
+            "pub struct BaoFinalUseHost",
+            "pub struct RegisteredBaoConsumer",
+            "consumers: BTreeMap"
+          ]
+        }
+      ],
+      "positiveTests": [
+        {
+          "path": "codex-rs/hepta-bao-adapter/src/final_use_host.rs",
+          "mustContain": ["consumer_registry_is_closed_and_unique"]
+        }
+      ],
+      "negativeTests": [
+        {
+          "path": "codex-rs/hepta-bao-adapter/tests/final_use_host.rs",
+          "mustContain": [
+            "unregistered_signed_consumer_is_denied_before_network_dispatch"
+          ]
+        }
+      ],
+      "durability": "external_authority_plus_local_final_use_state",
+      "activation": "registered_host_composed_not_product_activated",
+      "productionCaller": null,
+      "receiptStatus": "native_workflow_required"
+    },
+    {
+      "capabilityId": "secrets.heptabao.independent-control.v1",
+      "module": "secrets.heptabao",
+      "summary": "independent approval before dispatch and authenticated revocation ingestion",
+      "publicSymbols": [
+        "BaoFinalUseHost::consume_kv_v2",
+        "BaoFinalUseHost::apply_revocation_update"
+      ],
+      "sourceEvidence": [
+        {
+          "path": "codex-rs/hepta-bao-adapter/src/final_use_host.rs",
+          "mustContain": [
+            "approval_verifier",
+            ".verify(grant, approval)",
+            "apply_revocation_update",
+            "revocation_verifier"
+          ]
+        }
+      ],
+      "positiveTests": [
+        {
+          "path": "codex-rs/hepta-contracts/src/final_use_control.rs",
+          "mustContain": [
+            "independent_approval_binds_exact_grant_semantics",
+            "signed_revocation_feed_is_authenticated_and_monotonic"
+          ]
+        }
+      ],
+      "negativeTests": [
+        {
+          "path": "codex-rs/hepta-bao-adapter/tests/final_use_host.rs",
+          "mustContain": [
+            "forged_independent_approval_is_denied_before_network_dispatch"
+          ]
+        }
+      ],
+      "durability": "external_authority_plus_local_final_use_state",
+      "activation": "registered_host_composed_not_product_activated",
+      "productionCaller": null,
+      "receiptStatus": "native_workflow_required"
+    },
+    {
+      "capabilityId": "secrets.heptabao.metadata-receipt.v1",
+      "module": "secrets.heptabao",
+      "summary": "metadata-only receipt without raw secret value",
+      "publicSymbols": ["BaoSecretReceipt"],
+      "sourceEvidence": [
+        {
+          "path": "codex-rs/hepta-bao-adapter/src/https_consumer.rs",
+          "mustContain": [
+            "pub struct BaoSecretReceipt",
+            "secret_sha256",
+            "secret_bytes"
+          ]
+        }
+      ],
+      "positiveTests": [
+        {
+          "path": "codex-rs/hepta-bao-adapter/src/https_consumer_tests.rs",
+          "mustContain": [
+            "real_tls_read_uses_headers_exact_version_and_secret_only_consumer"
+          ]
+        }
+      ],
+      "negativeTests": [
+        {
+          "path": "codex-rs/hepta-bao-adapter/src/https_consumer_tests.rs",
+          "mustContain": ["consumer_failure_after_delivery_is_indeterminate"]
+        }
+      ],
+      "durability": "external_authority_plus_local_final_use_state",
+      "activation": "registered_host_composed_not_product_activated",
       "productionCaller": null,
       "receiptStatus": "native_workflow_required"
     }

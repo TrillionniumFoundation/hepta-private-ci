@@ -1,0 +1,30 @@
+{
+  "schema": "ndu.natural46.enospc-correction.v1",
+  "prior_record_git_blob": "10cc4b787866e73831e00dcfc4ea25aed057a818",
+  "correction": "The original structured INVALID_ARGUMENT label hid a concrete ENOSPC stderr. This note preserves the original record and corrects its interpretation.",
+  "authorization_install_error": "remote helper on rog-ts failed with 1\nstdout:\n\nstderr:\nOSError: [Errno 28] No space left on device",
+  "authorization_file_info": "FileNotFoundError: [Errno 2] No such file or directory: 'EXECUTION_AUTHORIZATION_V1.json'",
+  "metadata_job": {
+    "host": "rog",
+    "job_id": "1a2cd252019-13a23-52b8",
+    "idempotency_key": "ndu-natural46-auth-install-observe-ca8ebade3ce1-v1",
+    "observed_state": "launch_unknown",
+    "later_observation": "FileNotFoundError: [Errno 2] No such file or directory: '1a2cd252019-13a23-52b8'",
+    "not_replayed": true
+  },
+  "new_read_only_owned_cache_listing": {
+    "path": "ssh://rog-ts/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution",
+    "error": "remote helper on rog-ts failed with 255\nstdout:\n\nstderr:\nmux_client_request_session: session request failed: Session open refused by peer\r\nmm_receive_fd: recvmsg: expected received 1 got 0\r\nproxy dialer did not pass back a connection",
+    "interpretation": "No directory listing or current free-space quantity was returned."
+  },
+  "claims": {
+    "auth_exists": false,
+    "auth_absence_is_observed_not_history_of_no_effect": true,
+    "metadata_execution_still_unknown": true,
+    "natural_scientific_submissions": 0,
+    "scientific_key_never_called": true,
+    "no_cache_deleted": true,
+    "no_current_mount_or_free_bytes_inferred": true,
+    "no_other_owner_process_or_assignment_touched": true
+  }
+}

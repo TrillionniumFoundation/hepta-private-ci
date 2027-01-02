@@ -1,0 +1,46 @@
+{
+  "schema": "hcsn-full-state-kernel-local-retention-v1",
+  "event": "Execution host restarted; ephemeral /tmp contents were lost before full local kernel results were published.",
+  "scientific_reexecution_to_replace_originals": false,
+  "v2_ten_inputs": {
+    "exact_bytes_recovered": true,
+    "source": "Pre-run transport archive retained in session memory and on the original operator host",
+    "source_freeze_sha256": "bf0cd400df2052f7a0a0c61fb9c67d7fcdfe6ad148786d6d9cb6ce39c6ed14bb",
+    "post_run_git_archival_commit": "b892c6542b3b52fc780efdcdfb300feb9aa6862b",
+    "is_cloud_output_download": false
+  },
+  "local_v1": {
+    "original_execution_files_recovered": false,
+    "observed_status_before_restart": "failed",
+    "provenance_of_following_fields": "Summary read from FULL_STATE_KERNEL_QUALIFICATION_ZH.md before restart; not the original RESULT, protocol, failure log or arrays",
+    "candidate_calls_reported": 14623,
+    "candidate_calls_reported_successful": 14623,
+    "case": "exact_release_atom",
+    "quadrature_order": 20,
+    "integrated_risk_reported": 0.24366711285690304,
+    "root_risk_reported": 0.24367549734589825,
+    "predeclared_tolerance_reported": 0.000002
+  },
+  "local_v2": {
+    "original_execution_files_recovered": false,
+    "observed_status_before_restart": "passed",
+    "provenance_of_following_fields": "Previously observed local summary; not a reconstructed original result file",
+    "checks_reported": 44273,
+    "candidate_calls_reported": 14735,
+    "candidate_calls_reported_successful": 14735,
+    "scientific_cpu_seconds_reported": 22.45385,
+    "native_executions": 0,
+    "owner_writes": 0
+  },
+  "historical_saved_array_postprocess": {
+    "original_script_and_result_recovered": false,
+    "new_execution_count": 0,
+    "claim": "No fabricated original arrays or reconstructed historical result is supplied."
+  },
+  "cloud_execution": {
+    "identity": "Separate original execution of the exact V2 inputs",
+    "result_location": "results/colab/RESULT.json",
+    "recovery_and_release_location": "results/colab/COLAB_KERNEL_RECEIPT_REDACTED.json",
+    "replaces_missing_local_originals": false
+  }
+}

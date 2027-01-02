@@ -1,0 +1,38 @@
+{
+  "schema": "hepta.hcsn.r14.root-core-editor-review.v1",
+  "source_ref": "89cebbd23d693acbcca8746e85d1d1e50ccca4b2",
+  "scope": "Full jet_core.py and multi_target_edit.py source read; static mathematical review only",
+  "files": [
+    {
+      "path": "jet_core.py",
+      "bytes": 20550,
+      "sha256": "29895a9825680da3dc35aad3e7b4b6132c493bce864a7f22db6f5b2f49272476"
+    },
+    {
+      "path": "multi_target_edit.py",
+      "bytes": 16349,
+      "sha256": "68938abe918a3ac1c7958706a4a3618da01ee38f0e39649c158b9b0074aaa86b"
+    }
+  ],
+  "outcome": "No mathematical implementation blocker found",
+  "verified": [
+    "rho/D shift B-198 and W quadratic shift B-383",
+    "recurrence denominator (n+1)*2**(B+W-192) with signed nearest-even integer rounding",
+    "complete residual degrees 0..64 and physical residual recovery by 2**W",
+    "initial tail quantization L1 and zero endpoint jump",
+    "triangular error kernel uses separate seven-component joint L1 norms",
+    "reverse coordinate readout over original x in [0,a]",
+    "factory field and successful solution identities",
+    "five fixed targets and interval-qualified bisection without unresolved-overlap branch choice",
+    "actual F64/F32 c and s byte readback and original endpoint tolerances",
+    "thirty fields globally accepted only after all gates and source-stage qualification"
+  ],
+  "implementation_notes": [
+    "Raw residual_abs_upper_units represent Q192 bounds for panel width times physical residual coefficients; physical_residual_l1 restores the width factor",
+    "Qualifier constant controls should not add unaccounted CORE.query calls to the shared moment-query budget",
+    "On budget failure, retain computed row prefixes as well as admitted completion counters"
+  ],
+  "new_ODE_solves": 0,
+  "new_parameter_fields": 0,
+  "final_qualifier_and_execution_pending": true
+}

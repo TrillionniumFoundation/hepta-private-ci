@@ -5,6 +5,9 @@ use std::cell::Cell;
 const FILE: &str = "eligibility";
 const Q24: i64 = 1 << 24;
 
+#[path = "cell_journal_plasticity_tests.rs"]
+mod plasticity;
+
 struct FeatureEncoder(Cell<usize>);
 
 impl<K: CellKernelV1> CellInputEncoderV1<K> for FeatureEncoder {
@@ -136,8 +139,8 @@ fn exercise<K: CellKernelV1>(definition: CellDefinitionV1<K>) {
     );
     checked(journal.file.seek(SeekFrom::Start(7)));
     let before = (
-        checked(fs::read(fixture.0.join(FILE))),
-        checked(fs::read(fixture.0.join("witness"))),
+        journal_bytes(&mut journal),
+        checked(journal.witness.snapshot_bytes()),
         checked(journal.snapshot(&scope("run1"))),
         checked(journal.pending_inference(&scope("run1"))),
         checked(journal.file.stream_position()),
@@ -165,8 +168,8 @@ fn exercise<K: CellKernelV1>(definition: CellDefinitionV1<K>) {
     }
     assert_eq!(
         (
-            checked(fs::read(fixture.0.join(FILE))),
-            checked(fs::read(fixture.0.join("witness"))),
+            journal_bytes(&mut journal),
+            checked(journal.witness.snapshot_bytes()),
             checked(journal.snapshot(&scope("run1"))),
             checked(journal.pending_inference(&scope("run1"))),
             checked(journal.file.stream_position()),
@@ -250,8 +253,8 @@ fn rejects_state_as_eligibility<K: CellKernelV1>(definition: CellDefinitionV1<K>
         input("run1"),
     );
     let (query, source) = capture_typed(&journal, &receipt);
-    let bytes = checked(fs::read(fixture.0.join(FILE)));
-    let witness = checked(fs::read(fixture.0.join("witness")));
+    let bytes = journal_bytes(&mut journal);
+    let witness = checked(journal.witness.snapshot_bytes());
     assert_eq!(
         journal.witnessed_sparse_eligibility_history(&[query]),
         Err(CellExecutionError::IncompatibleBundle)
@@ -261,8 +264,8 @@ fn rejects_state_as_eligibility<K: CellKernelV1>(definition: CellDefinitionV1<K>
         checked(journal.snapshot(&receipt.scope)),
         source.partition_snapshot
     );
-    assert_eq!(checked(fs::read(fixture.0.join(FILE))), bytes);
-    assert_eq!(checked(fs::read(fixture.0.join("witness"))), witness);
+    assert_eq!(journal_bytes(&mut journal), bytes);
+    assert_eq!(checked(journal.witness.snapshot_bytes()), witness);
     assert_eq!((encoder.0.get(), model.executions, model.reads), (1, 1, 0));
 }
 

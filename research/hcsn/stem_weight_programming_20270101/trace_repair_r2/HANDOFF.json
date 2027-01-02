@@ -1,0 +1,81 @@
+{
+  "artifact_paths": {
+    "candidate": "candidate_attempt1/CANDIDATE.model.json",
+    "contract": "development_inputs/DEVELOPMENT_CONTRACT.json",
+    "evidence": "development_inputs/DEVELOPMENT_EVIDENCE.json",
+    "parent": "candidate_attempt1/PARENT.model.json"
+  },
+  "base_commit": "ff7a0dc462821bdfc168728f29168cc189846fab",
+  "candidate_freeze_sha256": "e027eaf49271e07e49da4541798fbdf3ede79bb975199c840f3b0eb2338bc375",
+  "claims": {
+    "finite_discrete_optimization": true,
+    "finite_local_constraint_edit": true,
+    "gradient_training": false,
+    "new_application_experiment": false,
+    "open_rsi": false,
+    "production_adoption": false
+  },
+  "development": {
+    "errors": 0,
+    "failures": 0,
+    "formal_holdout": false,
+    "tests": 15
+  },
+  "independent_review": "delegated to rsi_continue_math_v2; not used to select weights",
+  "materialization": {
+    "application_runs": 0,
+    "calls": {
+      "authored_model": 0,
+      "constraint_solver": 1,
+      "legacy_differentiation": 0,
+      "numeric_forward": 578,
+      "source_compiler": 0
+    },
+    "candidate_sha256": "5da40d819cb8bbd9f6c68818f4b673bee73263fa3aa98710aef2ae0c0a9daf1c",
+    "changed_coordinates": 4,
+    "elapsed_seconds": 0.5590365000098245,
+    "entrywise_l1": 4,
+    "holdout_runs": 0,
+    "native_runs": 0,
+    "parent_unchanged": true,
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "production_adoption": false,
+    "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+    "schema": "hepta.object-task.trace-repair.build.v1",
+    "source_unchanged": true
+  },
+  "model_ids": {
+    "child_model_id": "7f58ed4945b8af3109c4686b288eb0bdc89c607a3447e036479ca20c7d7831b8",
+    "child_program_id": "a1beb89dbf2d0acfc0dfa13cc629f6dba55d3ff13b7021dd8bfb2363457118c7",
+    "parent_model_id": "8b12c3dc79d214c5808aaaf57540290de61658dc7a21ce506850a64bd56ef628",
+    "parent_program_id": "63d53011833bf6a1aeae94078f6a479861e9b768bebe511b2ed3269de64dae0c",
+    "point_sha256": "759f44066bf75923e2b3124a3c3203ae16c046a7370b03efa2def3fe891f8081"
+  },
+  "phases": [
+    {
+      "lines": 254,
+      "name": "finite_boundary_and_failure_projection",
+      "new_source_files": [
+        "tools/hcsn/program_cell_20261231/object_tasks/trace_repair/boundary.py",
+        "tools/hcsn/program_cell_20261231/object_tasks/trace_repair/evidence.py"
+      ]
+    },
+    {
+      "lines": 295,
+      "name": "bound_materialization_and_development_checks",
+      "new_source_files": [
+        "tools/hcsn/program_cell_20261231/object_tasks/trace_repair/build.py",
+        "tools/hcsn/program_cell_20261231/object_tasks/trace_repair/test_trace_repair.py"
+      ]
+    }
+  ],
+  "remote_backup": {
+    "automatic_retry": false,
+    "job_id": "1a2d4a87a9f-5600-407a",
+    "launch_outcome": "unknown",
+    "status_error": "direct SSH owner stopped; no automatic replacement"
+  },
+  "schema": "hepta.object-task.trace-repair.handoff.v1",
+  "source_lock_sha256": "47115d8426aa42a04fdc4cb8662c68f916a20a2ad7ffa1fefc0f58bfeb21a856",
+  "stage_validation": "Only final complete combination was tested; intermediate stages were not independently qualified."
+}

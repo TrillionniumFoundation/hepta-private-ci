@@ -1,0 +1,243 @@
+{
+  "schema": "hepta.two-moment.stitched.source-bounds.v1",
+  "status": "SOURCE_ONLY_NOT_EXECUTED",
+  "domains": {
+    "catalog_axis_max": 4096,
+    "catalog_combination_max_not_allocated": 16777216,
+    "identifier_ascii_max": 96,
+    "observation_denominator": "16777216",
+    "maximum_count": "1099511627776",
+    "maximum_event_id": "18446744073709551615",
+    "alpha_numerator_and_denominator_bits": 64,
+    "required_context_identities": [
+      "task_id",
+      "encoder_id",
+      "model_id",
+      "objective_id"
+    ]
+  },
+  "integer_bounds": {
+    "u_inclusive_endpoint_bits": 25,
+    "N_inclusive_endpoint_bits": 41,
+    "S1_inclusive_endpoint_bits": 65,
+    "S2_inclusive_endpoint_bits": 89,
+    "consistency_products_inclusive_endpoint_bits": 129,
+    "ell_target_bits": 101,
+    "ell_left_bits": 102,
+    "ell_max": 101,
+    "isqrt_argument_bits": 58,
+    "q_strict_upper_power": 29,
+    "Dj_inclusive_endpoint_bits": 45,
+    "raw_radius_numerator_strict_upper_power": 99,
+    "raw_radius_denominator_strict_upper_power": 116,
+    "interval_common_denominator_strict_upper_power": 204,
+    "unclipped_interval_sum_numerator_strict_upper_power": 205,
+    "scope": "explicit exact arithmetic expressions; not a measurement of stdlib or hash implementation internals"
+  },
+  "valid_call_limits": {
+    "freeze_epoch": {
+      "checkpoint_calls": 8194,
+      "catalog_entries": 8192,
+      "hash_constructions": 1,
+      "hash_update_calls": 16408,
+      "hash_bytes_submitted_upper": 820400,
+      "hash_finalizations": 1,
+      "nominal_objects_created": 1
+    },
+    "empty_state": {
+      "checkpoint_calls": 4,
+      "state_checks": 1
+    },
+    "import_statistics": {
+      "checkpoint_calls": 4,
+      "state_checks": 1
+    },
+    "append_observation": {
+      "checkpoint_calls": 6,
+      "state_checks": 2,
+      "local_append_arithmetic_completed": 1,
+      "nominal_objects_created": 1
+    },
+    "enclose_nonempty": {
+      "checkpoint_calls": 107,
+      "state_checks": 1,
+      "ell_doublings": 101,
+      "integer_isqrt_calls": 1,
+      "explicit_Fraction_calls": 6,
+      "Fraction_add_attempts": 2,
+      "Fraction_sub_attempts": 2,
+      "nominal_objects_created": 1
+    },
+    "enclose_empty": {
+      "checkpoint_calls": 4,
+      "state_checks": 1,
+      "integer_isqrt_calls": 0,
+      "explicit_Fraction_calls": 0,
+      "nominal_objects_created": 1
+    }
+  },
+  "record_limits": {
+    "format": "json.dumps(record, ensure_ascii=True, separators=(\",\",\":\"))",
+    "epoch_bytes": 2097152,
+    "state_bytes": 4096,
+    "bounds_bytes": 8192,
+    "owned_work_bytes": 16384,
+    "epoch_name_reservation": 1597440,
+    "epoch_other_reservation": 2048,
+    "excludes": [
+      "caller-added fields",
+      "arbitrary JSON whitespace",
+      "callback exception strings or tracebacks",
+      "untrusted private-object mutation",
+      "caller input allocated before entry"
+    ]
+  },
+  "allocation_scope": "O(R+J) for one frozen catalog with at most8192 identities; one State and Bounds contain fixed fields and references, not historical arrays or R*J storage; no hidden registry",
+  "external_obligations": [
+    "real stream and predictable visit proof",
+    "pre-data frozen function proof",
+    "cross-epoch and fork alpha ledger",
+    "future drift",
+    "quantization/child/fee propagation",
+    "shared caller deadline and cumulative work",
+    "complete actual retention"
+  ],
+  "static_integer_checks": [
+    {
+      "name": "u_endpoint_25_bits",
+      "pass": true
+    },
+    {
+      "name": "N_endpoint_41_bits",
+      "pass": true
+    },
+    {
+      "name": "S1_endpoint_65_bits",
+      "pass": true
+    },
+    {
+      "name": "S2_endpoint_89_bits",
+      "pass": true
+    },
+    {
+      "name": "moment_consistency_endpoint_129_bits",
+      "pass": true
+    },
+    {
+      "name": "target_formula",
+      "pass": true
+    },
+    {
+      "name": "target_101_bits",
+      "pass": true
+    },
+    {
+      "name": "first_reaching_left_needs_102_bits",
+      "pass": true
+    },
+    {
+      "name": "q_strict_bound_by_29D",
+      "pass": true
+    },
+    {
+      "name": "Dj_endpoint_45_bits",
+      "pass": true
+    },
+    {
+      "name": "radius_numerator_bound_99_bits",
+      "pass": true
+    },
+    {
+      "name": "radius_denominator_bound_116_bits",
+      "pass": true
+    },
+    {
+      "name": "full_epoch_json_reservation_below_2MiB",
+      "pass": true
+    }
+  ],
+  "planned_unittest_groups": [
+    {
+      "group": "empty_unknown",
+      "public_calls": 3,
+      "success": 3,
+      "domain_rejections": 0,
+      "checkpoint_failures": 0,
+      "isqrt_attempts": 0
+    },
+    {
+      "group": "append_and_atomic_rejection",
+      "public_calls": 9,
+      "success": 4,
+      "domain_rejections": 5,
+      "checkpoint_failures": 0,
+      "isqrt_attempts": 0
+    },
+    {
+      "group": "import_not_realizability",
+      "public_calls": 3,
+      "success": 3,
+      "domain_rejections": 0,
+      "checkpoint_failures": 0,
+      "isqrt_attempts": 0
+    },
+    {
+      "group": "invalid_statistics_and_epoch",
+      "public_calls": 13,
+      "success": 3,
+      "domain_rejections": 10,
+      "checkpoint_failures": 0,
+      "isqrt_attempts": 0
+    },
+    {
+      "group": "odd_anchor_even_neighbor",
+      "public_calls": 5,
+      "success": 5,
+      "domain_rejections": 0,
+      "checkpoint_failures": 0,
+      "isqrt_attempts": 2
+    },
+    {
+      "group": "maximum_widths",
+      "public_calls": 4,
+      "success": 3,
+      "domain_rejections": 1,
+      "checkpoint_failures": 0,
+      "isqrt_attempts": 1
+    },
+    {
+      "group": "checkpoint_prefix_and_final",
+      "public_calls": 4,
+      "success": 2,
+      "domain_rejections": 0,
+      "checkpoint_failures": 2,
+      "isqrt_attempts": 1
+    },
+    {
+      "group": "catalog_admission_context_identity",
+      "public_calls": 10,
+      "success": 2,
+      "domain_rejections": 8,
+      "checkpoint_failures": 0,
+      "isqrt_attempts": 0
+    }
+  ],
+  "planned_unittest_totals": {
+    "public_calls": 51,
+    "success": 25,
+    "domain_rejections": 24,
+    "checkpoint_failures": 2,
+    "isqrt_attempts": 4
+  },
+  "author_executions": {
+    "AST": 0,
+    "imports": 0,
+    "unittest": 0,
+    "candidate": 0,
+    "reference": 0,
+    "isqrt": 0,
+    "models": 0,
+    "compute_provider": 0,
+    "git_refs": 0
+  }
+}

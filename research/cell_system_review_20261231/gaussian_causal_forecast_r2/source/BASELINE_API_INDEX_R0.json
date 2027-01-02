@@ -1,0 +1,45 @@
+{
+  "schema": "gaussian-causal-forecast.baseline-api-index.r0",
+  "commit": "8403ecd72bcc57559ac3b1a6cea24184d46dd1c1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "gaussian_core_sha256": "522c41deeb3846e587ccc004b846cc3a1fcbfd97d794b6d45b45146002c564f4",
+  "additional_read_index": [
+    {
+      "path": "AGENTS.md",
+      "git_blob": "faa57cc0db48123e1011f1eb47692cd3bbbcfc3a",
+      "complete_text_fetched": true,
+      "review_scope": "complete registration/source document or scoped Gaussian API inspection"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/lib.rs",
+      "git_blob": "9e1e9206e78e1c649453090f94995e58b2869a34",
+      "complete_text_fetched": true,
+      "review_scope": "complete registration/source document or scoped Gaussian API inspection"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/lib.rs",
+      "git_blob": "8124ace1a61a5a86b37e13da9e404b9fc036c312",
+      "complete_text_fetched": true,
+      "review_scope": "complete registration/source document or scoped Gaussian API inspection"
+    },
+    {
+      "path": "hia/build.py",
+      "git_blob": "d21ceb616a1c69807e9ee187c73e7481fbf954bc",
+      "complete_text_fetched": true,
+      "review_scope": "Gaussian allocator/module registration and fixed entry path; no claim of full build-driver audit"
+    },
+    {
+      "path": "hia/toolchain.json",
+      "git_blob": "4f0d8143b0959a814787e739a120dfd2a6dc352b",
+      "complete_text_fetched": true,
+      "review_scope": "complete registration/source document or scoped Gaussian API inspection"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/borrowed.rs",
+      "git_blob": "2f93b71eaea6ed258360c0963553820531b8998a",
+      "complete_text_fetched": true,
+      "review_scope": "full borrowed ABI; non-overlap is a Rust safety precondition, not raw-pointer alias detection"
+    }
+  ],
+  "scope": "Only the fixed Gaussian path was concluded to expose seed/step without a next-forecast entry. Phase forecast remains a separate model."
+}

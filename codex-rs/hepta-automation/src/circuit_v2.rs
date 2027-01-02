@@ -382,7 +382,7 @@ impl CircuitDefinitionV2 {
             source.route_policy_digest.clone(),
             source.parameter_bundle_digest.clone(),
             source.resource_profile_digest.clone(),
-            1,
+            /*max_rounds*/ 1,
             u32::try_from(source.nodes.len())
                 .unwrap_or(u32::MAX)
                 .saturating_mul(32)
@@ -1230,6 +1230,9 @@ impl AutomationStore {
                 "terminal Circuit V2 run cannot be claimed".into(),
             ));
         }
+        if now_ms < run.updated_at_ms {
+            return Err(TaskFlowError::StaleFence);
+        }
         run.fleet_lease.validate_at(now_ms)?;
 
         let active_lease = run.lease_expires_at_ms.is_some_and(|value| value > now_ms);
@@ -1269,6 +1272,9 @@ impl AutomationStore {
             return Ok(None);
         };
         let mut activation = circuit_activation_from_row(&activation_row)?;
+        if now_ms < activation.updated_at_ms {
+            return Err(TaskFlowError::StaleFence);
+        }
         sqlx::query(
             "UPDATE circuit_v2_activations
              SET state = 'claimed', updated_at_ms = ?
@@ -1362,8 +1368,12 @@ impl AutomationStore {
             ));
         }
         // An exact durable completion is a read-only replay. New writes still
-        // require a live run and both leases after the replay check above.
-        if run.state.terminal() || run.lease_expires_at_ms.is_none_or(|value| value <= now_ms) {
+        // require nondecreasing owner time, a live run and both leases.
+        if now_ms < run.updated_at_ms
+            || now_ms < activation.updated_at_ms
+            || run.state.terminal()
+            || run.lease_expires_at_ms.is_none_or(|value| value <= now_ms)
+        {
             return Err(TaskFlowError::StaleFence);
         }
         run.fleet_lease.validate_at(now_ms)?;
@@ -1797,33 +1807,34 @@ mod tests {
     use super::*;
     use crate::CircuitEdgeV1;
     use crate::CircuitNodeV1;
+    use crate::NeuralCircuitCandidateParamsV1;
 
     fn digest(label: &str) -> Sha256Digest {
         Sha256Digest::for_bytes(label.as_bytes())
     }
 
     fn v1() -> NeuralCircuitCandidateV1 {
-        NeuralCircuitCandidateV1::new(
-            "compat",
-            1,
-            None,
-            "observe",
-            vec![
+        NeuralCircuitCandidateV1::new(NeuralCircuitCandidateParamsV1 {
+            circuit_id: "compat".to_string(),
+            version: 1,
+            predecessor_digest: None,
+            entry_node: "observe".to_string(),
+            nodes: vec![
                 CircuitNodeV1::new("observe", CircuitNodeRoleV1::Observe),
                 CircuitNodeV1::new("decide", CircuitNodeRoleV1::Decide),
                 CircuitNodeV1::new("success", CircuitNodeRoleV1::ExitSuccess),
                 CircuitNodeV1::new("failure", CircuitNodeRoleV1::ExitFailure),
             ],
-            vec![
+            edges: vec![
                 CircuitEdgeV1::new("observe", "decide"),
                 CircuitEdgeV1::new("decide", "success"),
                 CircuitEdgeV1::new("decide", "failure"),
             ],
-            vec![],
-            digest("route"),
-            digest("parameters"),
-            digest("resources"),
-        )
+            capability_set: vec![],
+            route_policy_digest: digest("route"),
+            parameter_bundle_digest: digest("parameters"),
+            resource_profile_digest: digest("resources"),
+        })
         .expect("V1")
     }
 

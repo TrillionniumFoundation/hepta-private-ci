@@ -105,7 +105,7 @@ index bbe1495..6673518 100644
          }) + select({
              ":should_add_rdynamic": ["-rdynamic"],
              "//conditions:default": [],
-@@ -459,6 +488,11 @@
+@@ -459,6 +488,15 @@
  def _mksnapshot(ctx):
      prefix = ctx.attr.prefix
      suffix = ctx.attr.suffix
@@ -113,11 +113,15 @@ index bbe1495..6673518 100644
 +    # snapshot generator must match the target ABI and run on the Windows
 +    # runner. Action strategies only choose where an action runs; they cannot
 +    # change this executable from the exec to the target configuration.
-+    tool = ctx.executable.target_tool if ctx.attr.target_os == "win" else ctx.executable.tool
++    # Native canaries may also use the target generator so its V8 libraries
++    # share the archive's configuration instead of compiling a second copy.
++    # Callers must verify the target OS, architecture, and ABI run on the host.
++    use_target_tool = ctx.attr.target_os == "win" or ctx.attr.use_target_tool
++    tool = ctx.executable.target_tool if use_target_tool else ctx.executable.tool
      outs = [
          ctx.actions.declare_file(prefix + "/snapshot" + suffix + ".cc"),
          ctx.actions.declare_file(prefix + "/embedded" + suffix + ".S"),
-@@ -477,6 +511,6 @@
+@@ -477,6 +515,6 @@
              outs[1].path,
          ] + ctx.attr.args,
 -        executable = ctx.executable.tool,
@@ -125,7 +129,7 @@ index bbe1495..6673518 100644
          progress_message = "Running mksnapshot",
      )
      return [DefaultInfo(files = depset(outs))]
-@@ -491,6 +525,12 @@
+@@ -491,6 +529,13 @@
              executable = True,
              cfg = "exec",
          ),
@@ -136,21 +140,30 @@ index bbe1495..6673518 100644
 +            cfg = "target",
 +        ),
          "target_os": attr.string(mandatory = True),
++        "use_target_tool": attr.bool(default = False),
          "prefix": attr.string(mandatory = True),
          "suffix": attr.string(mandatory = True),
-@@ -504,6 +544,7 @@
+@@ -504,6 +549,11 @@
          args = args,
          prefix = "noicu",
          tool = ":noicu/mksnapshot" + suffix,
 +        target_tool = ":noicu/mksnapshot" + suffix,
++        use_target_tool = select({
++            "@v8//:is_v8_use_target_mksnapshot": True,
++            "//conditions:default": False,
++        }),
          suffix = suffix,
          target_os = select({
              "@v8//bazel/config:is_macos": "mac",
-@@ -516,6 +557,7 @@
+@@ -516,6 +566,11 @@
          args = args,
          prefix = "icu",
          tool = ":icu/mksnapshot" + suffix,
 +        target_tool = ":icu/mksnapshot" + suffix,
++        use_target_tool = select({
++            "@v8//:is_v8_use_target_mksnapshot": True,
++            "//conditions:default": False,
++        }),
          suffix = suffix,
          target_os = select({
              "@v8//bazel/config:is_macos": "mac",
@@ -158,7 +171,7 @@ diff --git a/orig/v8-15.0.245.2/BUILD.bazel b/mod/v8-15.0.245.2/BUILD.bazel
 index b432f86..28c567b 100644
 --- a/orig/v8-15.0.245.2/BUILD.bazel
 +++ b/mod/v8-15.0.245.2/BUILD.bazel
-@@ -148,6 +148,10 @@ v8_flag(name = "v8_enable_trace_maps")
+@@ -148,6 +148,12 @@ v8_flag(name = "v8_enable_trace_maps")
  
  v8_flag(name = "v8_enable_v8_checks")
  
@@ -166,10 +179,12 @@ index b432f86..28c567b 100644
 +
 +v8_flag(name = "v8_use_rusty_v8_custom_libcxx")
 +
++v8_flag(name = "v8_use_target_mksnapshot")
++
  v8_flag(name = "v8_enable_verify_csa")
  
  v8_flag(name = "v8_enable_verify_heap")
-@@ -313,7 +317,7 @@ v8_int(
+@@ -313,7 +319,7 @@ v8_int(
  # If no explicit value for v8_enable_pointer_compression, we set it to 'none'.
  v8_string(
      name = "v8_enable_pointer_compression",
@@ -178,7 +193,7 @@ index b432f86..28c567b 100644
  )
  
  # Default setting for v8_enable_pointer_compression.
-@@ -513,6 +517,7 @@ v8_config(
+@@ -513,6 +519,7 @@ v8_config(
          "v8_enable_slow_dchecks": "ENABLE_SLOW_DCHECKS",
          "v8_enable_runtime_call_stats": "V8_RUNTIME_CALL_STATS",
          "v8_enable_snapshot_native_code_counters": "V8_SNAPSHOT_NATIVE_CODE_COUNTERS",
@@ -186,7 +201,7 @@ index b432f86..28c567b 100644
          "v8_enable_trace_maps": "V8_TRACE_MAPS",
          "v8_enable_turbofan": "V8_ENABLE_TURBOFAN",
          "v8_enable_v8_checks": "V8_ENABLE_CHECKS",
-@@ -4125,28 +4130,14 @@ filegroup(
+@@ -4125,28 +4132,14 @@ filegroup(
      }),
  )
  
@@ -221,7 +236,7 @@ index b432f86..28c567b 100644
  )
  
  filegroup(
-@@ -4441,6 +4432,20 @@ genrule(
+@@ -4441,6 +4434,20 @@ genrule(
      srcs = [
          "include/js_protocol.pdl",
          "src/inspector/inspector_protocol_config.json",
@@ -242,7 +257,7 @@ index b432f86..28c567b 100644
      ],
      outs = [
          "include/inspector/Debugger.h",
-@@ -4462,15 +4467,19 @@ genrule(
+@@ -4462,15 +4469,19 @@ genrule(
          "src/inspector/protocol/Schema.cpp",
          "src/inspector/protocol/Schema.h",
      ],
@@ -266,7 +281,7 @@ index b432f86..28c567b 100644
      ],
  )
  
-@@ -4484,6 +4493,35 @@ filegroup(
+@@ -4484,6 +4495,35 @@ filegroup(
      ],
  )
  
@@ -302,7 +317,7 @@ index b432f86..28c567b 100644
  filegroup(
      name = "d8_files",
      srcs = [
-@@ -4576,12 +4614,10 @@ cc_library(
+@@ -4576,12 +4616,10 @@ cc_library(
      strip_include_prefix = "noicu",
  )
 -
@@ -321,7 +336,7 @@ index b432f86..28c567b 100644
 +
  v8_library(
      name = "v8_libbase",
-@@ -4603,16 +4641,9 @@ cc_library(
+@@ -4603,16 +4643,9 @@ cc_library(
      ],
  )
  
@@ -341,7 +356,7 @@ index b432f86..28c567b 100644
  )
  
  v8_library(
-@@ -4629,7 +4660,7 @@ v8_library(
+@@ -4629,7 +4662,7 @@ v8_library(
      copts = ["-Wno-implicit-fallthrough"],
      icu_deps = [
          ":icu/generated_torque_definitions_headers",
@@ -350,7 +365,7 @@ index b432f86..28c567b 100644
      ],
      icu_srcs = [
          ":generated_regexp_special_case",
-@@ -4644,7 +4675,7 @@ v8_library(
+@@ -4644,7 +4677,7 @@ v8_library(
      ],
      deps = [
          ":lib_dragonbox",
@@ -359,7 +374,7 @@ index b432f86..28c567b 100644
          ":lib_fp16",
          ":simdutf",
          ":v8_libbase",
-@@ -4700,6 +4731,7 @@ alias(
+@@ -4700,6 +4733,7 @@ alias(
  alias(
      name = "core_lib_icu",
      actual = "icu/v8",
@@ -367,7 +382,7 @@ index b432f86..28c567b 100644
  )
  
  v8_library(
-@@ -4751,7 +4783,7 @@ v8_binary(
+@@ -4751,7 +4785,7 @@ v8_binary(
      ],
      deps = [
          ":v8_libbase",
@@ -376,7 +391,7 @@ index b432f86..28c567b 100644
      ],
  )
  
-@@ -4791,9 +4823,20 @@ v8_binary(
+@@ -4791,9 +4825,20 @@ v8_binary(
          ":icu/generated_torque_initializers",
          ":icu/v8_initializers_files",
      ],

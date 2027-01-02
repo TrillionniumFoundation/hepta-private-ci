@@ -1,0 +1,82 @@
+{
+  "schema": "hepta.phase-belief-rust-public-result.v1",
+  "base_commit": "80601ec0b78f20a5d7840229eb6505c131a1ab12",
+  "command": [
+    "just",
+    "test",
+    "-p",
+    "codex-hepta-neuron"
+  ],
+  "exit_code": 0,
+  "run_id": "fb18a72a-e402-402e-b663-383bc6f10b2a",
+  "executed": 503,
+  "passed": 503,
+  "failed": 0,
+  "skipped": 1,
+  "binaries": 8,
+  "new_test_pass_lines": [
+    "PASS [   0.004s] ( 54/503) codex-hepta-neuron cell_journal::tests::phase_belief::phase_belief_role_journal_reopens_full_state_and_replays_without_contact",
+    "PASS [   0.005s] ( 58/503) codex-hepta-neuron cell_journal::tests::phase_belief::phase_belief_wrong_weights_cannot_relabel_or_mutate_original_journal",
+    "PASS [   0.004s] (261/503) codex-hepta-neuron phase_belief_cell::tests::phase_belief_valid_extreme_emissions_and_identity_fences",
+    "PASS [   0.004s] (262/503) codex-hepta-neuron phase_belief_cell::tests::phase_belief_horizon_is_readonly_and_phase_age_changes_future",
+    "PASS [   0.005s] (264/503) codex-hepta-neuron phase_belief_cell::tests::phase_belief_matches_independent_expm_and_preserves_integer_time",
+    "PASS [   0.006s] (265/503) codex-hepta-neuron phase_belief_cell::tests::phase_belief_rejects_bad_weights_clocks_and_corrupt_state"
+  ],
+  "fix_fmt_state": "dispatch_tool_returned_non_json_error; remote outcome being reconciled, no repeat requested",
+  "source_commits": [
+    "a0c800c10be4444dca265019bdc410e7b1b2d00d",
+    "e367716b6b1edc02d3670bcdc9f52dfe51c1003d"
+  ],
+  "source_equals_tested_manifest": true,
+  "status": "project_tests_passed_format_reconciliation_pending",
+  "default_skipped_test": {
+    "function": "saved_e64_unit_words_pass_existing_stem_and_one_shared_call_per_packet",
+    "source": "codex-rs/hepta-neuron/src/multimodal_f32_e64_tests.rs",
+    "source_git_blob": "4d3d5a2f3943b19dfd6df5853cfae5b84c83aae3",
+    "reason": "requires the original E64 private ZIP fixture and its accepted whole SHA256",
+    "phase_test": false,
+    "reason_source": "fixed original source ignore attribute; nextest log reports one skipped test"
+  },
+  "elapsed_seconds": 15.565889689001779,
+  "nextest_summary_seconds": 6.893,
+  "weights": {
+    "file": "codex-rs/hepta-neuron/fixtures/phase_belief_numeric_v1.json",
+    "stored_f32_elements": 17,
+    "sensors": 2,
+    "rate": 1.25,
+    "fixed_horizon_micros": 300000,
+    "sha256": "238dbd13f52faa94295f53cbb07bba3754614f5d297903badf8b01ee503ebf4a",
+    "inherits_python_task_scores": false
+  },
+  "scope": {
+    "same_process_real_file_owner_reopen": true,
+    "checkpoint_complete_p4_f64_bits": true,
+    "cj03_persists_raw_p4": false,
+    "cj03_replays_frozen_tick_and_receipt_to_reconstruct_p4": true,
+    "new_os_process_reopen": false,
+    "external_model_redispatch_on_committed_operation_replay": false,
+    "fixture_transport": true,
+    "fixture_calibration": true,
+    "daemon_admission": false,
+    "phase_clone": false,
+    "phase_pending_inference_readback_test": false,
+    "hia_execution_in_rust_profile": false,
+    "rsi": false
+  },
+  "logs": [
+    {
+      "original_name": "crate_v2.stdout.log",
+      "original_sha256": "349b8e832fd53c9f56db20324c7333045ee6d4359860daad6770e69195fa320a",
+      "public_name": "crate_v2.stdout.public.log",
+      "public_sha256": "5759dd79812433a6b5ef2b37d0225c78d233d1db1b104f5da1b503b9b39d4995",
+      "normalization": "replace absolute owned checkout and just executable path; all test outcomes and timing retained"
+    },
+    {
+      "original_name": "crate_v2.stderr.log",
+      "original_sha256": "8037281d7c2293f7c030f63aae69296c0e475622894077fd3463605d2bc09611",
+      "public_name": "crate_v2.stderr.public.log",
+      "public_sha256": "b1860918ca32d258ccacd2ba1e11afe7c38eadbb602bc43b8bf9347690b87cc2",
+      "normalization": "replace absolute owned checkout and just executable path; all test outcomes and timing retained"
+    }
+  ]
+}

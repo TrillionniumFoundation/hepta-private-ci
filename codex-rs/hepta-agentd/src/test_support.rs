@@ -54,6 +54,76 @@ pub type TestResult<T> = Result<T, Box<dyn StdError + Send + Sync>>;
 const READY_TIMEOUT: Duration = Duration::from_secs(10);
 const EVENT_CAPACITY: usize = 32;
 
+const STARTUP_CLEANUP_TIMEOUT: Duration = Duration::from_secs(/*secs*/ 1);
+
+#[derive(Debug)]
+enum StartupTaskOutcome {
+    NoHandle,
+    Finished,
+    WorkerError(String),
+    Cancelled,
+    JoinFailed(String),
+    TimedOut,
+}
+
+impl std::fmt::Display for StartupTaskOutcome {
+    fn fmt(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        match self {
+            Self::NoHandle => formatter.write_str("no retained handle"),
+            Self::Finished => formatter.write_str("finished"),
+            Self::WorkerError(error) => write!(formatter, "worker returned error: {error}"),
+            Self::Cancelled => formatter.write_str("cancellation observed"),
+            Self::JoinFailed(error) => write!(formatter, "join failed: {error}"),
+            Self::TimedOut => formatter.write_str("termination unobserved at cleanup deadline"),
+        }
+    }
+}
+
+#[derive(Debug)]
+struct StartupFailure {
+    cause: Box<dyn StdError + Send + Sync>,
+    control: StartupTaskOutcome,
+    app_server: StartupTaskOutcome,
+}
+
+impl std::fmt::Display for StartupFailure {
+    fn fmt(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(
+            formatter,
+            "{}; startup cleanup: control={}, app_server={}",
+            self.cause, self.control, self.app_server,
+        )
+    }
+}
+
+impl StdError for StartupFailure {
+    fn source(&self) -> Option<&(dyn StdError + 'static)> {
+        Some(self.cause.as_ref())
+    }
+}
+
+async fn observe_startup_task<E: std::fmt::Display>(
+    task: &mut Option<JoinHandle<Result<(), E>>>,
+    deadline: tokio::time::Instant,
+) -> StartupTaskOutcome {
+    let Some(handle) = task.as_mut() else {
+        return StartupTaskOutcome::NoHandle;
+    };
+    let result = match tokio::time::timeout_at(deadline, handle).await {
+        Ok(result) => result,
+        // Keep the handle in its owner for the Drop fallback. An elapsed
+        // deadline is not evidence that the task has reached a terminal state.
+        Err(_) => return StartupTaskOutcome::TimedOut,
+    };
+    drop(task.take());
+    match result {
+        Ok(Ok(())) => StartupTaskOutcome::Finished,
+        Ok(Err(error)) => StartupTaskOutcome::WorkerError(error.to_string()),
+        Err(error) if error.is_cancelled() => StartupTaskOutcome::Cancelled,
+        Err(error) => StartupTaskOutcome::JoinFailed(error.to_string()),
+    }
+}
+
 #[derive(Clone, Debug)]
 pub struct SeededMemory {
     memory_id: StableMemoryId,
@@ -61,11 +131,22 @@ pub struct SeededMemory {
     expected_revision: u64,
 }
 
+impl SeededMemory {
+    pub fn memory_id(&self) -> &StableMemoryId {
+        &self.memory_id
+    }
+
+    pub fn revision(&self) -> u64 {
+        self.expected_revision
+    }
+}
+
 pub struct CognitiveTestHost {
     _root: PathBuf,
     agent_id: AgentId,
     layout: HeptaAgentLayout,
     store: Arc<CognitiveStore>,
+    state: Arc<AgentdState>,
     cancellation: CancellationToken,
     control_task: Option<JoinHandle<Result<(), crate::AgentdError>>>,
     app_server_task: Option<JoinHandle<std::io::Result<()>>>,
@@ -102,7 +183,11 @@ impl CognitiveTestHost {
         let manifest =
             AgentManifest::new(agent_id.clone(), binding, ResourceBudget::local_default())?;
         let record = registry.register(manifest)?;
-        registry.compare_and_transition(&agent_id, 0, AgentLifecycle::Starting)?;
+        registry.compare_and_transition(
+            &agent_id,
+            /*expected_generation*/ 0,
+            AgentLifecycle::Starting,
+        )?;
         std::fs::create_dir_all(record.layout.home_root())?;
         std::fs::create_dir_all(record.layout.run_root())?;
         write_model_config(record.layout.home_root(), model, provider_base_url)?;
@@ -126,7 +211,11 @@ impl CognitiveTestHost {
         )?);
         let store = Arc::new(CognitiveStore::open(&identity.layout).await?);
         state.attach_cognitive_store(Arc::clone(&store))?;
-        registry.compare_and_transition(&agent_id, 1, AgentLifecycle::Running)?;
+        registry.compare_and_transition(
+            &agent_id,
+            /*expected_generation*/ 1,
+            AgentLifecycle::Running,
+        )?;
         state.refresh_generation()?;
         // Match the production runtime startup contract: the control server
         // must not open admission before the cognitive owner is attached and
@@ -138,61 +227,81 @@ impl CognitiveTestHost {
             AbsolutePathBuf::from_absolute_path(identity.home_root.clone())?,
         )?;
 
-        let cancellation = CancellationToken::new();
-        let control = AgentdControlServer::bind(
-            identity.control_socket.clone(),
-            Arc::clone(&state),
-            cancellation.clone(),
-        )
-        .await?;
-        let control_task = tokio::spawn(control.run());
-        let app_server_task = tokio::spawn(run_app_server(
-            identity.clone(),
-            Arg0DispatchPaths {
-                codex_self_exe: Some(executable),
-                ..Arg0DispatchPaths::default()
-            },
-            CognitiveRuntime::Available(Arc::clone(&store)),
-            Arc::clone(&state),
-            /*production_writer_host*/ None,
-        ));
-
-        let deadline = Instant::now() + READY_TIMEOUT;
-        while !identity.app_server_socket.exists() {
-            if app_server_task.is_finished() {
-                let outcome = app_server_task.await?;
-                return Err(
-                    format!("Agentd test App Server exited before readiness: {outcome:?}").into(),
-                );
-            }
-            if Instant::now() >= deadline {
-                return Err("timed out waiting for Agentd test App Server socket".into());
-            }
-            tokio::time::sleep(Duration::from_millis(10)).await;
-        }
-        state.mark_app_server_ready()?;
-
-        let client = AgentdClient::new(identity.control_socket.clone(), agent_id.clone(), 1)?;
-        let deadline = Instant::now() + READY_TIMEOUT;
-        loop {
-            match client.health().await {
-                Ok(health) if health.ready => break,
-                _ if Instant::now() >= deadline => {
-                    return Err("timed out waiting for Agentd test control readiness".into());
-                }
-                _ => tokio::time::sleep(Duration::from_millis(10)).await,
-            }
-        }
-
-        Ok(Self {
+        // Establish ownership before the first task is spawned. Every early
+        // error and cancellation of this future then has the same Drop fallback.
+        let mut host = Self {
             _root: root,
-            agent_id,
-            layout: identity.layout,
+            agent_id: agent_id.clone(),
+            layout: identity.layout.clone(),
             store,
-            cancellation,
-            control_task: Some(control_task),
-            app_server_task: Some(app_server_task),
-        })
+            state: Arc::clone(&state),
+            cancellation: CancellationToken::new(),
+            control_task: None,
+            app_server_task: None,
+        };
+        let startup: TestResult<()> = async {
+            let control = AgentdControlServer::bind(
+                identity.control_socket.clone(),
+                Arc::clone(&state),
+                host.cancellation.clone(),
+            )
+            .await?;
+            host.control_task = Some(tokio::spawn(control.run()));
+            host.app_server_task = Some(tokio::spawn(run_app_server(
+                identity.clone(),
+                Arg0DispatchPaths {
+                    codex_self_exe: Some(executable),
+                    ..Arg0DispatchPaths::default()
+                },
+                CognitiveRuntime::Available(Arc::clone(&host.store)),
+                Arc::clone(&state),
+                /*production_writer_host*/ None,
+            )));
+
+            let deadline = Instant::now() + READY_TIMEOUT;
+            while !identity.app_server_socket.exists() {
+                if host
+                    .app_server_task
+                    .as_ref()
+                    .is_some_and(tokio::task::JoinHandle::is_finished)
+                {
+                    let outcome = host
+                        .app_server_task
+                        .take()
+                        .ok_or("registered App Server task is missing")?
+                        .await?;
+                    return Err(format!(
+                        "Agentd test App Server exited before readiness: {outcome:?}"
+                    )
+                    .into());
+                }
+                if Instant::now() >= deadline {
+                    return Err("timed out waiting for Agentd test App Server socket".into());
+                }
+                tokio::time::sleep(Duration::from_millis(/*millis*/ 10)).await;
+            }
+            state.mark_app_server_ready()?;
+
+            let client = AgentdClient::new(
+                identity.control_socket.clone(),
+                agent_id.clone(),
+                /*spawn_generation*/ 1,
+            )?;
+            let deadline = Instant::now() + READY_TIMEOUT;
+            loop {
+                match client.health().await {
+                    Ok(health) if health.ready => break,
+                    _ if Instant::now() >= deadline => {
+                        return Err("timed out waiting for Agentd test control readiness".into());
+                    }
+                    _ => tokio::time::sleep(Duration::from_millis(/*millis*/ 10)).await,
+                }
+            }
+            Ok(())
+        }
+        .await;
+        host.finish_startup(startup).await?;
+        Ok(host)
     }
 
     pub fn agent_id(&self) -> &AgentId {
@@ -201,6 +310,46 @@ impl CognitiveTestHost {
 
     pub fn control_socket(&self) -> &Path {
         self.layout.agentd_control_socket()
+    }
+
+    /// Read this fixture's real owner cut for a generation-bound retrieval profile.
+    pub async fn retrieval_owner_snapshot(
+        &self,
+    ) -> TestResult<codex_hepta_memory::DurableCognitiveSnapshot> {
+        Ok(self
+            .store
+            .lane_c_snapshot(
+                &CognitiveAccess::agent_private(self.agent_id.clone()),
+                &CognitiveScope::AgentPrivate,
+                now_seconds()?,
+            )
+            .await?)
+    }
+
+    /// Enroll one explicit current profile and durable learning owner in this
+    /// temporary test host. Requests still use the ordinary control socket.
+    pub fn attach_retrieval_learning(
+        &mut self,
+        current: Arc<dyn crate::CurrentMemoryRetrievalContext>,
+        sink: Arc<crate::CognitiveRetrievalLearningSink>,
+    ) -> TestResult<()> {
+        if self.state.cognitive_retrieval_context.get().is_some()
+            || self.state.cognitive_retrieval_learning.get().is_some()
+        {
+            return Err("retrieval learning fixture already enrolled".into());
+        }
+        current
+            .current(&self.agent_id, /*body_generation*/ 1)?
+            .validate()?;
+        self.state
+            .cognitive_retrieval_context
+            .set(current)
+            .map_err(|_| "retrieval context already enrolled")?;
+        self.state
+            .cognitive_retrieval_learning
+            .set(sink)
+            .map_err(|_| "retrieval learning writer already enrolled")?;
+        Ok(())
     }
 
     pub async fn seed_verified_memory(
@@ -288,10 +437,37 @@ impl CognitiveTestHost {
         Ok(())
     }
 
+    async fn finish_startup(&mut self, startup: TestResult<()>) -> TestResult<()> {
+        let Err(cause) = startup else {
+            return Ok(());
+        };
+        self.request_stop();
+        // One shared observation budget; two tasks do not each get a new wait.
+        // Resource fields remain owned by self throughout this explicit cleanup.
+        let deadline = tokio::time::Instant::now() + STARTUP_CLEANUP_TIMEOUT;
+        let control = observe_startup_task(&mut self.control_task, deadline).await;
+        let app_server = observe_startup_task(&mut self.app_server_task, deadline).await;
+        Err(Box::new(StartupFailure {
+            cause,
+            control,
+            app_server,
+        }))
+    }
+
+    fn request_stop(&self) {
+        self.cancellation.cancel();
+        if let Some(task) = self.control_task.as_ref() {
+            task.abort();
+        }
+        if let Some(task) = self.app_server_task.as_ref() {
+            task.abort();
+        }
+    }
+
     pub async fn shutdown(mut self) {
         self.cancellation.cancel();
         if let Some(task) = self.control_task.take() {
-            task.abort();
+            // Let admitted connections settle under their existing envelopes.
             let _ = task.await;
         }
         if let Some(task) = self.app_server_task.take() {
@@ -303,13 +479,7 @@ impl CognitiveTestHost {
 
 impl Drop for CognitiveTestHost {
     fn drop(&mut self) {
-        self.cancellation.cancel();
-        if let Some(task) = self.control_task.as_ref() {
-            task.abort();
-        }
-        if let Some(task) = self.app_server_task.as_ref() {
-            task.abort();
-        }
+        self.request_stop();
     }
 }
 
@@ -349,3 +519,7 @@ fn now_seconds() -> TestResult<i64> {
     let seconds = SystemTime::now().duration_since(UNIX_EPOCH)?.as_secs();
     Ok(i64::try_from(seconds)?)
 }
+
+#[cfg(test)]
+#[path = "test_support_startup_tests.rs"]
+mod startup_tests;

@@ -1,0 +1,134 @@
+{
+  "complete_episode_logit_curvature": [
+    "-58",
+    "8649"
+  ],
+  "complete_episode_nll_curvature": [
+    "100",
+    "33489"
+  ],
+  "conditional_nll_curvature": [
+    "-284501",
+    "5659641"
+  ],
+  "counts": {
+    "HIA_or_native_calls": 0,
+    "component_evidence_checks": 126,
+    "curvature_counterexamples": 2,
+    "doublecount_boundary_fits": 2,
+    "exhaustive_grid_objectives": 2070,
+    "hidden_paths_including_seed": 1366,
+    "histories": 63,
+    "new_observations": 0,
+    "owner_adoptions": 0,
+    "q24_closed_form_or_boundary_fits": 5,
+    "rejected_inputs": 10,
+    "small_grid_fits": 38
+  },
+  "cpu_seconds": 0.25936628400000006,
+  "full_result": {
+    "archive": "HAZARD_EXACT_FIT_FULL_ORIGINAL_R0.zip",
+    "bytes": 579493,
+    "member": "RESULT_R0.json",
+    "sha256": "1648524f626fe45fc0c44616abc8a8b7153fe1860c05c5851fdaa48e73897a48"
+  },
+  "inputs_after": {
+    "THEORY_AND_HIA_PLAN_ZH.md": {
+      "bytes": 6667,
+      "sha256": "0fbd82810c1db404f5beb05a0c2bd74069f25b7086828993ae2ac8ab0ef62f90"
+    },
+    "exact_count_history.py": {
+      "bytes": 5832,
+      "sha256": "1338d5ae3bcecb627e523b0a3ebf9748077f97141bf9a6f94467c4dcdc398cc4"
+    },
+    "execute_once.py": {
+      "bytes": 5118,
+      "sha256": "fc5972d31b23db0fd7392de51823e60932289ce606e10a87944ec3cad9f243b4"
+    },
+    "mixture_fit.py": {
+      "bytes": 3636,
+      "sha256": "bc65618e57a0290e5aa9da5d4019ee4abb87277811b15723e9ab11dfc16f37a3"
+    },
+    "path_evidence.py": {
+      "bytes": 1294,
+      "sha256": "481e631079c76a65be30ffae8f5dc1d5cfeef6befac432d56bd4c39cf0689242"
+    },
+    "verify_once.py": {
+      "bytes": 10269,
+      "sha256": "a85db8f7f14fd39cbf37dc030e9281eb3fcadc72ad1336830b0325d2f8c1749e"
+    }
+  },
+  "inputs_before": {
+    "THEORY_AND_HIA_PLAN_ZH.md": {
+      "bytes": 6667,
+      "sha256": "0fbd82810c1db404f5beb05a0c2bd74069f25b7086828993ae2ac8ab0ef62f90"
+    },
+    "exact_count_history.py": {
+      "bytes": 5832,
+      "sha256": "1338d5ae3bcecb627e523b0a3ebf9748077f97141bf9a6f94467c4dcdc398cc4"
+    },
+    "execute_once.py": {
+      "bytes": 5118,
+      "sha256": "fc5972d31b23db0fd7392de51823e60932289ce606e10a87944ec3cad9f243b4"
+    },
+    "mixture_fit.py": {
+      "bytes": 3636,
+      "sha256": "bc65618e57a0290e5aa9da5d4019ee4abb87277811b15723e9ab11dfc16f37a3"
+    },
+    "path_evidence.py": {
+      "bytes": 1294,
+      "sha256": "481e631079c76a65be30ffae8f5dc1d5cfeef6befac432d56bd4c39cf0689242"
+    },
+    "verify_once.py": {
+      "bytes": 10269,
+      "sha256": "a85db8f7f14fd39cbf37dc030e9281eb3fcadc72ad1336830b0325d2f8c1749e"
+    }
+  },
+  "q24_fits": [
+    {
+      "analytic_root": [
+        "1",
+        "2"
+      ],
+      "label": "interior_half",
+      "reason": "bracket_and_compare",
+      "sign_queries": 25,
+      "word": 8388608
+    },
+    {
+      "analytic_root": [
+        "137",
+        "235"
+      ],
+      "label": "interior_off_grid",
+      "reason": "bracket_and_compare",
+      "sign_queries": 25,
+      "word": 9780760
+    },
+    {
+      "analytic_root": null,
+      "label": "low_boundary",
+      "reason": "lower_boundary",
+      "sign_queries": 1,
+      "word": 4194304
+    },
+    {
+      "analytic_root": null,
+      "label": "high_boundary",
+      "reason": "upper_boundary",
+      "sign_queries": 2,
+      "word": 12582912
+    },
+    {
+      "analytic_root": null,
+      "label": "flat",
+      "reason": "uninformative_keep_incumbent",
+      "sign_queries": 0,
+      "word": 4194321
+    }
+  ],
+  "schema": "hepta.hazard-prior.exact-grid-fit.r0",
+  "scope": "fixed algebraic fixtures; no empirical training set or task-gain claim",
+  "status": "passed",
+  "wall_seconds": 0.26049309900008666
+}

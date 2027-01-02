@@ -3,12 +3,14 @@
 from __future__ import annotations
 
 import contextlib
+import errno
 import importlib.util
 import io
 import json
 import subprocess
 import sys
 import tempfile
+import time
 import tomllib
 import unittest
 from pathlib import Path
@@ -21,12 +23,55 @@ sys.modules[spec.name] = ci
 spec.loader.exec_module(ci)
 
 
+def cleanup_git_fixture_with_bounded_retry(temp: tempfile.TemporaryDirectory) -> None:
+    """Retry only a transient nonempty Git directory during fixture teardown.
+
+    Git/runner filesystem activity can briefly race with TemporaryDirectory's
+    recursive removal after *all synchronous Git operations have returned*.
+    Preserve real test failure and do not silently ignore permanent cleanup
+    errors: the final cleanup attempt or a different errno must still raise.
+    """
+    for attempt in range(7):
+        try:
+            temp.cleanup()
+        except OSError as exc:
+            if exc.errno != errno.ENOTEMPTY or attempt == 6:
+                raise
+            time.sleep(min(0.02 * 2**attempt, 0.25))
+        else:
+            return
+
+
 class SelectionTests(unittest.TestCase):
     def setUp(self):
         self.graph = ci.Graph(
             {f"codex-rs/{n}": n for n in ("leaf", "owner", "host", "unrelated")},
             frozenset({("leaf", "owner", False), ("owner", "host", False)}),
         )
+
+    def test_git_fixture_cleanup_retries_only_enotempty(self):
+        class FlakyFixture:
+            def __init__(self, fail_errno, until):
+                self.attempts = 0
+                self.fail_errno = fail_errno
+                self.until = until
+
+            def cleanup(self):
+                self.attempts += 1
+                if self.attempts <= self.until:
+                    raise OSError(self.fail_errno, "test fixture cleanup failure")
+
+        transient = FlakyFixture(errno.ENOTEMPTY, 2)
+        cleanup_git_fixture_with_bounded_retry(transient)
+        self.assertEqual(transient.attempts, 3)
+        permanent = FlakyFixture(errno.EACCES, 1)
+        with self.assertRaises(OSError):
+            cleanup_git_fixture_with_bounded_retry(permanent)
+        self.assertEqual(permanent.attempts, 1)
+        persistent = FlakyFixture(errno.ENOTEMPTY, 7)
+        with self.assertRaises(OSError):
+            cleanup_git_fixture_with_bounded_retry(persistent)
+        self.assertEqual(persistent.attempts, 7)
 
     def test_reverse_transitive_closure_not_all_packages(self):
         result = ci.select_packages(
@@ -144,7 +189,7 @@ class ModulePathTests(unittest.TestCase):
 class GitGraphTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
-        self.addCleanup(self.temp.cleanup)
+        self.addCleanup(cleanup_git_fixture_with_bounded_retry, self.temp)
         self.root = Path(self.temp.name)
         self.git("init", "-q")
         # These tests create many short-lived repositories; Git's opportunistic
@@ -253,7 +298,7 @@ renamed = { package = "leaf", path = "leaf" }
 class DocumentInputTests(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
-        self.addCleanup(self.tmp.cleanup)
+        self.addCleanup(cleanup_git_fixture_with_bounded_retry, self.tmp)
         self.root = Path(self.tmp.name)
         self.git("init", "-q")
         # These tests create many short-lived repositories; Git's opportunistic
@@ -441,6 +486,22 @@ class DocumentInputTests(unittest.TestCase):
 
 
 class ExecutionShardTests(unittest.TestCase):
+    def test_shard_indices_require_exact_integers(self):
+        selected = {"packages": ["a", "b"], "full_workspace": False}
+        for index, count in (
+            (True, 4),
+            (False, 4),
+            (0, True),
+            (0, False),
+            (0.0, 4),
+            (0, 2.0),
+            ("0", 4),
+            (0, "4"),
+        ):
+            with self.subTest(index=index, count=count):
+                with self.assertRaises(ValueError):
+                    ci.execution_shard(selected, index, count)
+
     def test_shards_run_every_selected_package_once(self):
         packages = [f"package-{index:03d}" for index in range(137)]
         selected = {"packages": packages, "full_workspace": False}
@@ -482,6 +543,112 @@ class ExecutionShardTests(unittest.TestCase):
             with self.subTest(packages=packages):
                 with self.assertRaises(ValueError):
                     ci.execution_shard({**selected, "packages": packages}, 0, 4)
+
+    def test_v8_sandbox_feature_matches_verified_native_artifact(self):
+        for full_workspace in (False, True):
+            with self.subTest(full_workspace=full_workspace):
+                selected = {
+                    "packages": ["codex-core", "codex-v8-poc"],
+                    "full_workspace": full_workspace,
+                }
+                packages = (
+                    ["--workspace"]
+                    if full_workspace
+                    else ["-p", "codex-core", "-p", "codex-v8-poc"]
+                )
+                features = ["--features", "codex-v8-poc/sandbox"]
+                self.assertEqual(
+                    ci.execution_command(selected, "test"),
+                    ["just", "test", "--locked", *packages, *features],
+                )
+                self.assertEqual(
+                    ci.execution_command(selected, "clippy"),
+                    [
+                        "cargo",
+                        "clippy",
+                        "--locked",
+                        *packages,
+                        *features,
+                        "--all-targets",
+                        "--",
+                        "-D",
+                        "clippy::correctness",
+                    ],
+                )
+                self.assertEqual(
+                    ci.execution_command(selected, "fmt"),
+                    [
+                        "cargo",
+                        "fmt",
+                        *(["--all"] if full_workspace else packages),
+                        "--",
+                        "--check",
+                    ],
+                )
+                self.assertIsNone(ci.execution_command(selected, "plan"))
+                self.assertEqual(selected["packages"], ["codex-core", "codex-v8-poc"])
+
+    def test_v8_feature_follows_its_shard_without_changing_package_coverage(self):
+        packages = ["codex-core", "codex-v8-poc", "other", "unrelated"]
+        selected = {"packages": packages, "full_workspace": False}
+        shards = [ci.execution_shard(selected, index, 4) for index in range(4)]
+        actual = []
+        for shard in shards:
+            with self.subTest(shard=shard["index"]):
+                scoped = {**selected, "packages": shard["packages"]}
+                command = ci.execution_command(scoped, "test")
+                self.assertEqual(command[:3], ["just", "test", "--locked"])
+                assigned = [
+                    command[index + 1]
+                    for index, argument in enumerate(command)
+                    if argument == "-p"
+                ]
+                self.assertEqual(assigned, shard["packages"])
+                actual.extend(assigned)
+                self.assertEqual("--features" in command, "codex-v8-poc" in assigned)
+                if "codex-v8-poc" in assigned:
+                    self.assertEqual(
+                        command[-2:], ["--features", "codex-v8-poc/sandbox"]
+                    )
+                else:
+                    self.assertEqual(
+                        command, ["just", "test", "--locked", "-p", assigned[0]]
+                    )
+                self.assertNotIn("--features", ci.execution_command(scoped, "fmt"))
+        self.assertEqual(sorted(actual), packages)
+        self.assertEqual(len({shard["coverage_digest"] for shard in shards}), 1)
+
+    def test_full_workspace_v8_feature_keeps_one_intact_execution(self):
+        selected = {
+            "packages": ["codex-core", "codex-v8-poc"],
+            "full_workspace": True,
+        }
+        commands = [
+            ci.execution_command(
+                {
+                    **selected,
+                    "packages": ci.execution_shard(selected, index, 4)["packages"],
+                },
+                "test",
+            )
+            for index in range(4)
+        ]
+        self.assertEqual(
+            commands,
+            [
+                [
+                    "just",
+                    "test",
+                    "--locked",
+                    "--workspace",
+                    "--features",
+                    "codex-v8-poc/sandbox",
+                ],
+                None,
+                None,
+                None,
+            ],
+        )
 
 
 class RuntimeBinaryTests(unittest.TestCase):
@@ -746,6 +913,100 @@ class RuntimeBinaryTests(unittest.TestCase):
                 self.assertEqual(status, expected)
                 self.assertNotIn("runtime_binary_artifacts", result)
                 self.assertFalse(any(cmd[:2] == ["just", "test"] for cmd in self.calls))
+
+    def test_dirty_preparation_preserves_build_failure_and_stops_success(self):
+        self.select("codex-rmcp-client")
+        original_native = self.native
+        source = "codex-rs/rmcp-client/src/lib.rs"
+
+        def native(command, **kwargs):
+            result = original_native(command, **kwargs)
+            if command[:2] == ["cargo", "build"]:
+                self.fixture.write(source, "// fixture changed during preparation\n")
+            return result
+
+        for code, expected in ((23, 23), (-9, 137), (0, 1)):
+            with self.subTest(code=code):
+                self.fixture.write(source, "// selected change\n")
+                self.build_code = code
+                errors = io.StringIO()
+                with (
+                    patch.object(self, "native", side_effect=native),
+                    contextlib.redirect_stderr(errors),
+                ):
+                    status, result = self.dispatch()
+                self.assertEqual(
+                    (
+                        status,
+                        any(cmd[:2] == ["just", "test"] for cmd in self.calls),
+                        "runtime_binary_artifacts" in result,
+                    ),
+                    (expected, False, False),
+                )
+                diagnostic = json.loads(errors.getvalue().splitlines()[-1])
+                self.assertEqual(
+                    (
+                        diagnostic["kind"],
+                        diagnostic["source_unchanged"],
+                        diagnostic["preparation_failed"],
+                    ),
+                    ("runtime_binary_source_check", False, code != 0),
+                )
+
+    def test_preparation_dispatch_error_stops_suite(self):
+        self.select("codex-rmcp-client")
+        original_native = self.native
+
+        def native(command, **kwargs):
+            if command[:2] == ["cargo", "build"]:
+                raise OSError(errno.EACCES, "fixture compiler dispatch denied")
+            return original_native(command, **kwargs)
+
+        errors = io.StringIO()
+        with (
+            patch.object(self, "native", side_effect=native),
+            contextlib.redirect_stderr(errors),
+        ):
+            status, result = self.dispatch()
+        self.assertEqual(status, 2)
+        self.assertNotIn("runtime_binary_artifacts", result)
+        self.assertFalse(any(cmd[:2] == ["just", "test"] for cmd in self.calls))
+        diagnostic = json.loads(errors.getvalue())
+        self.assertEqual(
+            (diagnostic["kind"], diagnostic["status"], diagnostic["exit_code"]),
+            ("runtime_binary_preparation", "failed", 2),
+        )
+
+    def test_source_check_io_failure_cannot_start_suite_or_mask_build_failure(self):
+        self.select("codex-rmcp-client")
+        original_git = ci.git
+        for code, expected in ((0, 2), (23, 23)):
+            with self.subTest(code=code):
+                self.build_code = code
+                checks = 0
+
+                def git(root, *args):
+                    nonlocal checks
+                    if args[:3] == ("diff", "--no-ext-diff", "--quiet"):
+                        checks += 1
+                        if checks == 2:
+                            raise OSError(errno.EACCES, "fixture source check denied")
+                    return original_git(root, *args)
+
+                errors = io.StringIO()
+                with (
+                    patch.object(ci, "git", side_effect=git),
+                    contextlib.redirect_stderr(errors),
+                ):
+                    status, result = self.dispatch()
+                self.assertEqual(status, expected)
+                self.assertNotIn("runtime_binary_artifacts", result)
+                self.assertFalse(any(cmd[:2] == ["just", "test"] for cmd in self.calls))
+                diagnostic = json.loads(errors.getvalue().splitlines()[-1])
+                self.assertEqual(
+                    (diagnostic["source_unchanged"], diagnostic["preparation_failed"]),
+                    (None, code != 0),
+                )
 
     def test_recorded_builds_keep_separate_records_and_the_original_test_command(self):
         self.select("codex-core")

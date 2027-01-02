@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "review_state": "task-authorized-fixed-source-capsule-review",
+  "review_date": "2027-01-01",
+  "review_timezone": "America/New_York",
+  "source_commit": "ff52f085d221f648186fbedeae70999da33e1626",
+  "scanner_version": "2.4.3",
+  "prior_main_continuation_sha256": "3a21fe7404b12bba54ef82ef115d61d27c48484d1cf70bbf68e5288dcd5e1626",
+  "review_method": "The fixed main scan adds exactly one diagnostic to the existing 874 reviewed occurrences, with none missing. The finding is inside a Base64 fixture payload, not prose. Strict decoding of all 24 capsule records matches every recorded length and SHA256. This review certifies lexical context and byte identity only; it does not assess or execute the preserved source or fixtures.",
+  "configuration": {
+    ".codespell-exclude-lines": "d9601b19f4cf19fbe1990f71727eb4e68948e6ff",
+    ".codespellignore": "f9df6d14f1031619e19ed04b4418236e5769a64f",
+    ".codespellrc": "93e11ad4de5e6101c298abea6cb424a162414eac"
+  },
+  "entries": [
+    {
+      "path": "research/cell_system_review_20261231/gaussian_owned_allocator_r3/FIXED_BASE_SOURCE_CAPSULE_R3.json",
+      "blob": "79783c373e26c63c95600c0d42188a1e2b3d3ba5",
+      "review_basis": "encoded source payload",
+      "review_note": "Line 29 is the content_base64 field for codex-rs/hepta-neuron/fixtures/gaussian_pairwise_v1/native_t1.bin. Its 17584 decoded bytes match SHA256 dbf6c2beb9416588cb523520899bdf4b83472e71dc224ac6219a28f5d1fd03ea. The capsule, fixture, existing reviews and scanner configuration remain unchanged.",
+      "diagnostics": [
+        {
+          "line": 29,
+          "diagnostic_sha256": "ee1f403f42bd7d06b19891225f2721733b8fd687256648480760a7c2d99f1f9a",
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "existing_encoding_warnings": []
+}

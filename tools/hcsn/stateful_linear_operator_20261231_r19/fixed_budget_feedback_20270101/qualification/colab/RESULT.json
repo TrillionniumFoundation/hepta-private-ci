@@ -1,0 +1,234 @@
+{
+  "status": "passed",
+  "positive_panel_cases": 25,
+  "fits": [
+    {
+      "epsilon": 0.08,
+      "dual": 2.0057551157070406,
+      "binding": true,
+      "risk": 0.08000000000000002
+    },
+    {
+      "epsilon": 1e-08,
+      "dual": 14.788422074573573,
+      "binding": true,
+      "risk": 9.999999999999954e-09
+    },
+    {
+      "epsilon": 0.9,
+      "dual": 0.0,
+      "binding": false,
+      "risk": 0.5162060361934229
+    }
+  ],
+  "tower": {
+    "split_time": 0.25,
+    "active_integral_upper": 5.0,
+    "controlled_active_tail_bound": "4.9822725565196482189829298581e-19",
+    "root_risk": "0.192297034808089233659246853672",
+    "orders": [
+      {
+        "order": 48,
+        "mass": "1.00000000000029919330170561495",
+        "expected_risk": "0.192297034808391530606311377458"
+      },
+      {
+        "order": 96,
+        "mass": "1.00000000000000390282892668995",
+        "expected_risk": "0.19229703480808966053812150798"
+      }
+    ],
+    "sampled_paths": 0
+  },
+  "rejections": [
+    {
+      "group": "shape",
+      "label": "missing_field",
+      "exception": "ValueError",
+      "message": "exact root problem fields required"
+    },
+    {
+      "group": "scalar",
+      "label": "bool_dual",
+      "exception": "ValueError",
+      "message": "fixed dual must be a finite real scalar"
+    },
+    {
+      "group": "scalar",
+      "label": "nan_dual",
+      "exception": "ValueError",
+      "message": "fixed dual must be finite"
+    },
+    {
+      "group": "dual",
+      "label": "negative_dual",
+      "exception": "ValueError",
+      "message": "fixed dual must be nonnegative"
+    },
+    {
+      "group": "temperature",
+      "label": "zero_temperature",
+      "exception": "ValueError",
+      "message": "positive normal temperature required"
+    },
+    {
+      "group": "elapsed",
+      "label": "elapsed_-0.1",
+      "exception": "ValueError",
+      "message": "elapsed time must remain inside the fixed root window"
+    },
+    {
+      "group": "elapsed",
+      "label": "elapsed_1.0",
+      "exception": "ValueError",
+      "message": "elapsed time must remain inside the fixed root window"
+    },
+    {
+      "group": "time_precision",
+      "label": "nonrepresentable_remaining",
+      "exception": "ArithmeticError",
+      "message": "exact remaining duration is outside the scalar time interface"
+    },
+    {
+      "group": "initial_state",
+      "label": "changed_at_zero",
+      "exception": "ValueError",
+      "message": "time-zero conditional state must equal the root state"
+    },
+    {
+      "group": "history",
+      "label": "invalid_increment_True",
+      "exception": "ValueError",
+      "message": "history increment exceeds the elapsed-time event bound"
+    },
+    {
+      "group": "history",
+      "label": "invalid_increment_2",
+      "exception": "ValueError",
+      "message": "history increment exceeds the elapsed-time event bound"
+    },
+    {
+      "group": "phase",
+      "label": "future_hit_time",
+      "exception": "ValueError",
+      "message": "new refractory age violates the physical hit-time bound"
+    },
+    {
+      "group": "refractory_clock",
+      "label": "event_before_initial_release",
+      "exception": "ValueError",
+      "message": "history increment exceeds the elapsed-time event bound"
+    },
+    {
+      "group": "work_budget",
+      "label": "joint_budget_one",
+      "exception": "ValueError",
+      "message": "complete root count grid exceeds the declared budget"
+    },
+    {
+      "group": "cost_span",
+      "label": "cost_span_limit",
+      "exception": "ValueError",
+      "message": "root-wide cost span plus fixed dual exceeds the numerical domain"
+    },
+    {
+      "group": "initial_fit",
+      "label": "epsilon_0.0",
+      "exception": "ValueError",
+      "message": "finite positive-tilt fitting requires 0 < violation_limit < 1"
+    },
+    {
+      "group": "initial_fit",
+      "label": "epsilon_1.0",
+      "exception": "ValueError",
+      "message": "finite positive-tilt fitting requires 0 < violation_limit < 1"
+    },
+    {
+      "group": "initial_fit",
+      "label": "unavoidable_root_overflow",
+      "exception": "ValueError",
+      "message": "root overflow is unavoidable in the equivalent path-law class"
+    }
+  ],
+  "schema": "hcsn-fixed-feedback-qualification-v1",
+  "checks": 2129,
+  "max_normalized_error": 1.511484735322619e-05,
+  "worst_check": {
+    "label": "tower48/risk",
+    "error": "3.0229694706452378597e-13",
+    "allowed": "2.0000000000000000418e-8"
+  },
+  "actual_calls": {
+    "candidate_attempts": 335,
+    "candidate_successes": 320,
+    "candidate_errors": 15,
+    "mp_reference_calls": 28,
+    "initial_fit_calls": 6,
+    "initial_fit_successes": 3,
+    "initial_fit_errors": 3,
+    "tower_candidate_calls": 288
+  },
+  "actual_candidate_work": {
+    "root_cost_rows": 828,
+    "joint_rows": 677,
+    "cavity_terms": 1229,
+    "tail_derivative_rows": 198,
+    "time_steps": 0,
+    "sampled_paths": 0,
+    "dual_reoptimizations": 0,
+    "owner_writes": 0
+  },
+  "source_freeze": {
+    "schema": "hcsn-fixed-feedback-six-source-v1",
+    "files": [
+      {
+        "name": "fixed_budget_feedback.py",
+        "sha256": "e75cd4c0891d7c54b4720b02388dc25b0941f1e89bab33e17bc96311d9a6bbbe",
+        "bytes": 19932
+      },
+      {
+        "name": "count_potential.py",
+        "sha256": "42c5a7ad242649a1b4cc212bdef1f7585820af180d078e17cdb73e4631165546",
+        "bytes": 4331
+      },
+      {
+        "name": "entropy_control.py",
+        "sha256": "241a63496ae962724be3568aacfdb91ad10b4e9782b610c2f9ea3157e13b7abb",
+        "bytes": 9528
+      },
+      {
+        "name": "transient_reference.py",
+        "sha256": "8cb1147c18e9562ee0926792226d8d9431e9d97091b32af4bdda6809f5544888",
+        "bytes": 10417
+      },
+      {
+        "name": "independent_reference.py",
+        "sha256": "efaa57354c39ea68e7645b136fc41948a65b4838818afc93a95db3e23583d40e",
+        "bytes": 5861
+      },
+      {
+        "name": "qualify_feedback.py",
+        "sha256": "f813ae5b225d43677a88448574a6e692d862d0dffc7a1dba16e02f683bece75c",
+        "bytes": 18482
+      }
+    ]
+  },
+  "elapsed_seconds": 1.4997074604034424,
+  "environment": {
+    "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "mpmath": "1.3.0",
+    "numpy": "2.4.6",
+    "scipy": "1.16.3"
+  },
+  "scope": {
+    "reference_decimal_digits": 75,
+    "maximum_cells": 4,
+    "maximum_joint_rows": 4096,
+    "sampled_paths": 0,
+    "owner_writes": 0,
+    "native_hia_executions": 0,
+    "device_executions": 0,
+    "claim": "finite numerical panel and deterministic one-event tower only"
+  }
+}

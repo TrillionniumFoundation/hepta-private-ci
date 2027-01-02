@@ -1,0 +1,4606 @@
+{
+  "HIA_native_calls": 0,
+  "checks": [
+    {
+      "name": "current-error-only gate reverses the expected Brier gradient",
+      "passed": true
+    },
+    {
+      "name": "calibrated optimum is not stationary for the current-error-only gate",
+      "passed": true
+    },
+    {
+      "name": "fresh-label expected one-step risks retain bias and variance",
+      "passed": true
+    },
+    {
+      "name": "positive-propensity correction preserves mean and changes update count",
+      "passed": true
+    },
+    {
+      "name": "unbiased sparse gradient can worsen loss at the same learning rate",
+      "passed": true
+    },
+    {
+      "name": "separately chosen finite step controls this example variance",
+      "passed": true
+    },
+    {
+      "name": "all 120 exact conditional laws satisfy mean variance and fresh-risk identities",
+      "passed": true
+    },
+    {
+      "name": "zero propensity cannot recover a discarded nonzero gradient",
+      "passed": true
+    },
+    {
+      "name": "clipping after inverse-propensity weighting changes its expectation",
+      "passed": true
+    },
+    {
+      "name": "context-specific heads require an explicit cost advantage",
+      "passed": true
+    }
+  ],
+  "clipped_mean": {
+    "denominator": "2",
+    "numerator": "1"
+  },
+  "exact_grid_cases": 120,
+  "example": {
+    "baseline_risk": {
+      "denominator": "100",
+      "numerator": "21"
+    },
+    "current_error_only": {
+      "expected_selected_updates": {
+        "denominator": "4",
+        "numerator": "1"
+      },
+      "mean": {
+        "denominator": "10",
+        "numerator": "-3"
+      },
+      "second": {
+        "denominator": "25",
+        "numerator": "9"
+      },
+      "variance": {
+        "denominator": "100",
+        "numerator": "27"
+      }
+    },
+    "full": {
+      "expected_selected_updates": {
+        "denominator": "1",
+        "numerator": "1"
+      },
+      "mean": {
+        "denominator": "10",
+        "numerator": "3"
+      },
+      "second": {
+        "denominator": "25",
+        "numerator": "21"
+      },
+      "variance": {
+        "denominator": "4",
+        "numerator": "3"
+      }
+    },
+    "high_rate": {
+      "denominator": "10",
+      "numerator": "1"
+    },
+    "importance_weighted": {
+      "expected_selected_updates": {
+        "denominator": "16",
+        "numerator": "7"
+      },
+      "mean": {
+        "denominator": "10",
+        "numerator": "3"
+      },
+      "second": {
+        "denominator": "25",
+        "numerator": "57"
+      },
+      "variance": {
+        "denominator": "100",
+        "numerator": "219"
+      }
+    },
+    "low_rate": {
+      "denominator": "50",
+      "numerator": "1"
+    },
+    "original_laws": {
+      "error_only": [
+        {
+          "gradient": {
+            "denominator": "1",
+            "numerator": "0"
+          },
+          "label": 0,
+          "probability": {
+            "denominator": "4",
+            "numerator": "3"
+          },
+          "selected": false
+        },
+        {
+          "gradient": {
+            "denominator": "5",
+            "numerator": "-6"
+          },
+          "label": 1,
+          "probability": {
+            "denominator": "4",
+            "numerator": "1"
+          },
+          "selected": true
+        }
+      ],
+      "full": [
+        {
+          "gradient": {
+            "denominator": "5",
+            "numerator": "4"
+          },
+          "label": 0,
+          "probability": {
+            "denominator": "4",
+            "numerator": "3"
+          },
+          "selected": true
+        },
+        {
+          "gradient": {
+            "denominator": "5",
+            "numerator": "-6"
+          },
+          "label": 1,
+          "probability": {
+            "denominator": "4",
+            "numerator": "1"
+          },
+          "selected": true
+        }
+      ],
+      "weighted": [
+        {
+          "gradient": {
+            "denominator": "5",
+            "numerator": "16"
+          },
+          "label": 0,
+          "probability": {
+            "denominator": "16",
+            "numerator": "3"
+          },
+          "selected": true
+        },
+        {
+          "gradient": {
+            "denominator": "1",
+            "numerator": "0"
+          },
+          "label": 0,
+          "probability": {
+            "denominator": "16",
+            "numerator": "9"
+          },
+          "selected": false
+        },
+        {
+          "gradient": {
+            "denominator": "5",
+            "numerator": "-6"
+          },
+          "label": 1,
+          "probability": {
+            "denominator": "4",
+            "numerator": "1"
+          },
+          "selected": true
+        }
+      ]
+    },
+    "p": {
+      "denominator": "4",
+      "numerator": "1"
+    },
+    "q": {
+      "denominator": "5",
+      "numerator": "2"
+    }
+  },
+  "external_paper_reproduced": false,
+  "grid": [
+    {
+      "correct_inclusion": {
+        "denominator": "8",
+        "numerator": "1"
+      },
+      "moments": {
+        "expected_selected_updates": {
+          "denominator": "10",
+          "numerator": "3"
+        },
+        "mean": {
+          "denominator": "5",
+          "numerator": "-1"
+        },
+        "second": {
+          "denominator": "125",
+          "numerator": "113"
+        },
+        "variance": {
+          "denominator": "125",
+          "numerator": "108"
+        }
+      },
+      "p": {
+        "denominator": "5",
+        "numerator": "1"
+      },
+      "post_update_risk": {
+        "denominator": "1250000",
+        "numerator": "212113"
+      },
+      "q": {
+        "denominator": "10",
+        "numerator": "1"
+      }
+    },
+    {
+      "correct_inclusion": {
+        "denominator": "4",
+        "numerator": "1"
+      },
+      "moments": {
+        "expected_selected_updates": {
+          "denominator": "5",
+          "numerator": "2"
+        },
+        "mean": {
+          "denominator": "5",
+          "numerator": "-1"
+        },
+        "second": {
+          "denominator": "125",
+          "numerator": "97"
+        },
+        "variance": {
+          "denominator": "125",
+          "numerator": "92"
+        }
+      },
+      "p": {
+        "denominator": "5",
+        "numerator": "1"
+      },
+      "post_update_risk": {
+        "denominator": "1250000",
+        "numerator": "212097"
+      },
+      "q": {
+        "denominator": "10",
+        "numerator": "1"
+      }
+    },
+    {
+      "correct_inclusion": {
+        "denominator": "2",
+        "numerator": "1"
+      },
+      "moments": {
+        "expected_selected_updates": {
+          "denominator": "5",
+          "numerator": "3"
+        },
+        "mean": {
+          "denominator": "5",
+          "numerator": "-1"
+        },
+        "second": {
+          "denominator": "125",
+          "numerator": "89"
+        },
+        "variance": {
+          "denominator": "125",
+          "numerator": "84"
+        }
+      },
+      "p": {
+        "denominator": "5",
+        "numerator": "1"
+      },
+      "post_update_risk": {
+        "denominator": "1250000",
+        "numerator": "212089"
+      },
+      "q": {
+        "denominator": "10",
+        "numerator": "1"
+      }
+    },
+    {
+      "correct_inclusion": {
+        "denominator": "1",
+        "numerator": "1"
+      },
+      "moments": {
+        "expected_selected_updates": {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        "mean": {
+          "denominator": "5",
+          "numerator": "-1"
+        },
+        "second": {
+          "denominator": "25",
+          "numerator": "17"
+        },
+        "variance": {
+          "denominator": "25",
+          "numerator": "16"
+        }
+      },
+      "p": {
+        "denominator": "5",
+        "numerator": "1"
+      },
+      "post_update_risk": {
+        "denominator": "250000",
+        "numerator": "42417"
+      },
+      "q": {
+        "denominator": "10",
+        "numerator": "1"
+      }
+    },
+    {
+      "correct_inclusion": {
+        "denominator": "8",
+        "numerator": "1"
+      },
+      "moments": {
+        "expected_selected_updates": {
+          "denominator": "10",
+          "numerator": "3"
+        },
+        "mean": {
+          "denominator": "10",
+          "numerator": "1"
+        },
+        "second": {
+          "denominator": "20",
+          "numerator": "41"
+        },
+        "variance": {
+          "denominator": "25",
+          "numerator": "51"
+        }
+      },
+      "p": {
+        "denominator": "5",
+        "numerator": "1"
+      },
+      "post_update_risk": {
+        "denominator": "200000",
+        "numerator": "32521"
+      },
+      "q": {
+        "denominator": "4",
+        "numerator": "1"
+      }
+    },
+    {
+      "correct_inclusion": {
+        "denominator": "4",
+        "numerator": "1"
+      },
+      "moments": {
+        "expected_selected_updates": {
+          "denominator": "5",
+          "numerator": "2"
+        },
+        "mean": {
+          "denominator": "10",
+          "numerator": "1"
+        },
+        "second": {
+          "denominator": "4",
+          "numerator": "5"
+        },
+        "variance": {
+          "denominator": "25",
+          "numerator": "31"
+        }
+      },
+      "p": {
+        "denominator": "5",
+        "numerator": "1"
+      },
+      "post_update_risk": {
+        "denominator": "40000",
+        "numerator": "6501"
+      },
+      "q": {
+        "denominator": "4",
+        "numerator": "1"
+      }
+    },
+    {
+      "correct_inclusion": {
+        "denominator": "2",
+        "numerator": "1"
+      },
+      "moments": {
+        "expected_selected_updates": {
+          "denominator": "5",
+          "numerator": "3"
+        },
+        "mean": {
+          "denominator": "10",
+          "numerator": "1"
+        },
+        "second": {
+          "denominator": "20",
+          "numerator": "17"
+        },
+        "variance": {
+          "denominator": "25",
+          "numerator": "21"
+        }
+      },
+      "p": {
+        "denominator": "5",
+        "numerator": "1"
+      },
+      "post_update_risk": {
+        "denominator": "200000",
+        "numerator": "32497"
+      },
+      "q": {
+        "denominator": "4",
+        "numerator": "1"
+      }
+    },
+    {
+      "correct_inclusion": {
+        "denominator": "1",
+        "numerator": "1"
+      },
+      "moments": {
+        "expected_selected_updates": {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        "mean": {
+          "denominator": "10",
+          "numerator": "1"
+        },
+        "second": {
+          "denominator": "20",
+          "numerator": "13"
+        },
+        "variance": {
+          "denominator": "25",
+          "numerator": "16"
+        }
+      },
+      "p": {
+        "denominator": "5",
+        "numerator": "1"
+      },
+      "post_update_risk": {
+        "denominator": "200000",
+        "numerator": "32493"
+      },
+      "q": {
+        "denominator": "4",
+        "numerator": "1"
+      }
+    },
+    {
+      "correct_inclusion": {
+        "denominator": "8",
+        "numerator": "1"
+      },
+      "moments": {
+        "expected_selected_updates": {
+          "denominator": "10",
+          "numerator": "3"
+        },
+        "mean": {
+          "denominator": "5",
+          "numerator": "2"
+        },
+        "second": {
+          "denominator": "125",
+          "numerator": "548"
+        },
+        "variance": {
+          "denominator": "125",
+          "numerator": "528"
+        }
+      },
+      "p": {
+        "denominator": "5",
+        "numerator": "1"
+      },
+      "post_update_risk": {
+        "denominator": "312500",
+        "numerator": "62137"
+      },
+      "q": {
+        "denominator": "5",
+        "numerator": "2"
+      }
+    },
+    {
+      "correct_inclusion": {
+        "denominator": "4",
+        "numerator": "1"
+      },
+      "moments": {
+        "expected_selected_updates": {
+          "denominator": "5",
+          "numerator": "2"
+        },
+        "mean": {
+          "denominator": "5",
+          "numerator": "2"
+        },
+        "second": {
+          "denominator": "125",
+          "numerator": "292"
+        },
+        "variance": {
+          "denominator": "125",
+          "numerator": "272"
+        }
+      },
+      "p": {
+        "denominator": "5",
+        "numerator": "1"
+      },
+      "post_update_risk": {
+        "denominator": "312500",
+        "numerator": "62073"
+      },
+      "q": {
+        "denominator": "5",
+        "numerator": "2"
+      }
+    },
+    {
+      "correct_inclusion": {
+        "denominator": "2",
+        "numerator": "1"
+      },
+      "moments": {
+        "expected_selected_updates": {
+          "denominator": "5",
+          "numerator": "3"
+        },
+        "mean": {
+          "denominator": "5",
+          "numerator": "2"
+        },
+        "second": {
+          "denominator": "125",
+          "numerator": "164"
+        },
+        "variance": {
+          "denominator": "125",
+          "numerator": "144"
+        }
+      },
+      "p": {
+        "denominator": "5",
+        "numerator": "1"
+      },
+      "post_update_risk": {
+        "denominator": "312500",
+        "numerator": "62041"
+      },
+      "q": {
+        "denominator": "5",
+        "numerator": "2"
+      }
+    },
+    {
+      "correct_inclusion": {
+        "denominator": "1",
+        "numerator": "1"
+      },
+      "moments": {
+        "expected_selected_updates": {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        "mean": {
+          "denominator": "5",
+          "numerator": "2"
+        },
+        "second": {
+          "denominator": "5",
+          "numerator": "4"
+        },
+        "variance": {
+          "denominator": "25",
+          "numerator": "16"
+        }
+      },
+      "p": {
+        "denominator": "5",
+        "numerator": "1"
+      },
+      "post_update_risk": {
+        "denominator": "12500",
+        "numerator": "2481"
+      },
+      "q": {
+        "denominator": "5",
+        "numerator": "2"
+      }
+    },
+    {
+      "correct_inclusion": {
+        "denominator": "8",
+        "numerator": "1"
+      },
+      "moments": {
+        "expected_selected_updates": {
+          "denominator": "40",
+          "numerator": "33"
+        },
+        "mean": {
+          "denominator": "5",
+          "numerator": "4"
+        },
+        "second": {
+          "denominator": "125",
+          "numerator": "272"
+        },
+        "variance": {
+          "denominator": "125",
+          "numerator": "192"
+        }
+      },
+      "p": {
+        "denominator": "5",
+        "numerator": "1"
+      },
+      "post_update_risk": {
+        "denominator": "78125",
+        "numerator": "24517"
+      },
+      "q": {
+        "denominator": "5",
+        "numerator": "3"
+      }
+    },
+    {
+      "correct_inclusion": {
+        "denominator": "4",
+        "numerator": "1"
+      },
+      "moments": {
+        "expected_selected_updates": {
+          "denominator": "20",
+          "numerator": "17"
+        },
+        "mean": {
+          "denominator": "5",
+          "numerator": "4"
+        },
+        "second": {
+          "denominator": "125",
+          "numerator": "208"
+        },
+        "variance": {
+          "denominator": "125",
+          "numerator": "128"
+        }
+      },
+      "p": {
+        "denominator": "5",
+        "numerator": "1"
+      },
+      "post_update_risk": {
+        "denominator": "78125",
+        "numerator": "24513"
+      },
+      "q": {
+        "denominator": "5",
+        "numerator": "3"
+      }
+    },
+    {
+      "correct_inclusion": {
+        "denominator": "2",
+        "numerator": "1"
+      },
+      "moments": {
+        "expected_selected_updates": {
+          "denominator": "10",
+          "numerator": "9"
+        },
+        "mean": {
+          "denominator": "5",
+          "numerator": "4"
+        },
+        "second": {
+          "denominator": "125",
+          "numerator": "176"
+        },
+        "variance": {
+          "denominator": "125",
+          "numerator": "96"
+        }
+      },
+      "p": {
+        "denominator": "5",
+        "numerator": "1"
+      },
+      "post_update_risk": {
+        "denominator": "78125",
+        "numerator": "24511"
+      },
+      "q": {
+        "denominator": "5",
+        "numerator": "3"
+      }
+    },
+    {
+      "correct_inclusion": {
+        "denominator": "1",
+        "numerator": "1"
+      },
+      "moments": {
+        "expected_selected_updates": {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        "mean": {
+          "denominator": "5",
+          "numerator": "4"
+        },
+        "second": {
+          "denominator": "25",
+          "numerator": "32"
+        },
+        "variance": {
+          "denominator": "25",
+          "numerator": "16"
+        }
+      },
+      "p": {
+        "denominator": "5",
+        "numerator": "1"
+      },
+      "post_update_risk": {
+        "denominator": "15625",
+        "numerator": "4902"
+      },
+      "q": {
+        "denominator": "5",
+        "numerator": "3"
+      }
+    },
+    {
+      "correct_inclusion": {
+        "denominator": "8",
+        "numerator": "1"
+      },
+      "moments": {
+        "expected_selected_updates": {
+          "denominator": "40",
+          "numerator": "33"
+        },
+        "mean": {
+          "denominator": "10",
+          "numerator": "11"
+        },
+        "second": {
+          "denominator": "5",
+          "numerator": "11"
+        },
+        "variance": {
+          "denominator": "100",
+          "numerator": "99"
+        }
+      },
+      "p": {
+        "denominator": "5",
+        "numerator": "1"
+      },
+      "post_update_risk": {
+        "denominator": "50000",
+        "numerator": "22531"
+      },
+      "q": {
+        "denominator": "4",
+        "numerator": "3"
+      }
+    },
+    {
+      "correct_inclusion": {
+        "denominator": "4",
+        "numerator": "1"
+      },
+      "moments": {
+        "expected_selected_updates": {
+          "denominator": "20",
+          "numerator": "17"
+        },
+        "mean": {
+          "denominator": "10",
+          "numerator": "11"
+        },
+        "second": {
+          "denominator": "1",
+          "numerator": "2"
+        },
+        "variance": {
+          "denominator": "100",
+          "numerator": "79"
+        }
+      },
+      "p": {
+        "denominator": "5",
+        "numerator": "1"
+      },
+      "post_update_risk": {
+        "denominator": "5000",
+        "numerator": "2253"
+      },
+      "q": {
+        "denominator": "4",
+        "numerator": "3"
+      }
+    },
+    {
+      "correct_inclusion": {
+        "denominator": "2",
+        "numerator": "1"
+      },
+      "moments": {
+        "expected_selected_updates": {
+          "denominator": "10",
+          "numerator": "9"
+        },
+        "mean": {
+          "denominator": "10",
+          "numerator": "11"
+        },
+        "second": {
+          "denominator": "10",
+          "numerator": "19"
+        },
+        "variance": {
+          "denominator": "100",
+          "numerator": "69"
+        }
+      },
+      "p": {
+        "denominator": "5",
+        "numerator": "1"
+      },
+      "post_update_risk": {
+        "denominator": "100000",
+        "numerator": "45059"
+      },
+      "q": {
+        "denominator": "4",
+        "numerator": "3"
+      }
+    },
+    {
+      "correct_inclusion": {
+        "denominator": "1",
+        "numerator": "1"
+      },
+      "moments": {
+        "expected_selected_updates": {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        "mean": {
+          "denominator": "10",
+          "numerator": "11"
+        },
+        "second": {
+          "denominator": "20",
+          "numerator": "37"
+        },
+        "variance": {
+          "denominator": "25",
+          "numerator": "16"
+        }
+      },
+      "p": {
+        "denominator": "5",
+        "numerator": "1"
+      },
+      "post_update_risk": {
+        "denominator": "200000",
+        "numerator": "90117"
+      },
+      "q": {
+        "denominator": "4",
+        "numerator": "3"
+      }
+    },
+    {
+      "correct_inclusion": {
+        "denominator": "8",
+        "numerator": "1"
+      },
+      "moments": {
+        "expected_selected_updates": {
+          "denominator": "40",
+          "numerator": "33"
+        },
+        "mean": {
+          "denominator": "5",
+          "numerator": "7"
+        },
+        "second": {
+          "denominator": "125",
+          "numerator": "332"
+        },
+        "variance": {
+          "denominator": "125",
+          "numerator": "87"
+        }
+      },
+      "p": {
+        "denominator": "5",
+        "numerator": "1"
+      },
+      "post_update_risk": {
+        "denominator": "312500",
+        "numerator": "197083"
+      },
+      "q": {
+        "denominator": "10",
+        "numerator": "9"
+      }
+    },
+    {
+      "correct_inclusion": {
+        "denominator": "4",
+        "numerator": "1"
+      },
+      "moments": {
+        "expected_selected_updates": {
+          "denominator": "20",
+          "numerator": "17"
+        },
+        "mean": {
+          "denominator": "5",
+          "numerator": "7"
+        },
+        "second": {
+          "denominator": "125",
+          "numerator": "328"
+        },
+        "variance": {
+          "denominator": "125",
+          "numerator": "83"
+        }
+      },
+      "p": {
+        "denominator": "5",
+        "numerator": "1"
+      },
+      "post_update_risk": {
+        "denominator": "156250",
+        "numerator": "98541"
+      },
+      "q": {
+        "denominator": "10",
+        "numerator": "9"
+      }
+    },
+    {
+      "correct_inclusion": {
+        "denominator": "2",
+        "numerator": "1"
+      },
+      "moments": {
+        "expected_selected_updates": {
+          "denominator": "10",
+          "numerator": "9"
+        },
+        "mean": {
+          "denominator": "5",
+          "numerator": "7"
+        },
+        "second": {
+          "denominator": "125",
+          "numerator": "326"
+        },
+        "variance": {
+          "denominator": "125",
+          "numerator": "81"
+        }
+      },
+      "p": {
+        "denominator": "5",
+        "numerator": "1"
+      },
+      "post_update_risk": {
+        "denominator": "625000",
+        "numerator": "394163"
+      },
+      "q": {
+        "denominator": "10",
+        "numerator": "9"
+      }
+    },
+    {
+      "correct_inclusion": {
+        "denominator": "1",
+        "numerator": "1"
+      },
+      "moments": {
+        "expected_selected_updates": {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        "mean": {
+          "denominator": "5",
+          "numerator": "7"
+        },
+        "second": {
+          "denominator": "5",
+          "numerator": "13"
+        },
+        "variance": {
+          "denominator": "25",
+          "numerator": "16"
+        }
+      },
+      "p": {
+        "denominator": "5",
+        "numerator": "1"
+      },
+      "post_update_risk": {
+        "denominator": "50000",
+        "numerator": "31533"
+      },
+      "q": {
+        "denominator": "10",
+        "numerator": "9"
+      }
+    },
+    {
+      "correct_inclusion": {
+        "denominator": "8",
+        "numerator": "1"
+      },
+      "moments": {
+        "expected_selected_updates": {
+          "denominator": "32",
+          "numerator": "11"
+        },
+        "mean": {
+          "denominator": "10",
+          "numerator": "-3"
+        },
+        "second": {
+          "denominator": "20",
+          "numerator": "21"
+        },
+        "variance": {
+          "denominator": "25",
+          "numerator": "24"
+        }
+      },
+      "p": {
+        "denominator": "4",
+        "numerator": "1"
+      },
+      "post_update_risk": {
+        "denominator": "200000",
+        "numerator": "41841"
+      },
+      "q": {
+        "denominator": "10",
+        "numerator": "1"
+      }
+    },
+    {
+      "correct_inclusion": {
+        "denominator": "4",
+        "numerator": "1"
+      },
+      "moments": {
+        "expected_selected_updates": {
+          "denominator": "16",
+          "numerator": "7"
+        },
+        "mean": {
+          "denominator": "10",
+          "numerator": "-3"
+        },
+        "second": {
+          "denominator": "100",
+          "numerator": "93"
+        },
+        "variance": {
+          "denominator": "25",
+          "numerator": "21"
+        }
+      },
+      "p": {
+        "denominator": "4",
+        "numerator": "1"
+      },
+      "post_update_risk": {
+        "denominator": "1000000",
+        "numerator": "209193"
+      },
+      "q": {
+        "denominator": "10",
+        "numerator": "1"
+      }
+    },
+    {
+      "correct_inclusion": {
+        "denominator": "2",
+        "numerator": "1"
+      },
+      "moments": {
+        "expected_selected_updates": {
+          "denominator": "8",
+          "numerator": "5"
+        },
+        "mean": {
+          "denominator": "10",
+          "numerator": "-3"
+        },
+        "second": {
+          "denominator": "100",
+          "numerator": "87"
+        },
+        "variance": {
+          "denominator": "50",
+          "numerator": "39"
+        }
+      },
+      "p": {
+        "denominator": "4",
+        "numerator": "1"
+      },
+      "post_update_risk": {
+        "denominator": "1000000",
+        "numerator": "209187"
+      },
+      "q": {
+        "denominator": "10",
+        "numerator": "1"
+      }
+    },
+    {
+      "correct_inclusion": {
+        "denominator": "1",
+        "numerator": "1"
+      },
+      "moments": {
+        "expected_selected_updates": {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        "mean": {
+          "denominator": "10",
+          "numerator": "-3"
+        },
+        "second": {
+          "denominator": "25",
+          "numerator": "21"
+        },
+        "variance": {
+          "denominator": "4",
+          "numerator": "3"
+        }
+      },
+      "p": {
+        "denominator": "4",
+        "numerator": "1"
+      },
+      "post_update_risk": {
+        "denominator": "31250",
+        "numerator": "6537"
+      },
+      "q": {
+        "denominator": "10",
+        "numerator": "1"
+      }
+    },
+    {
+      "correct_inclusion": {
+        "denominator": "8",
+        "numerator": "1"
+      },
+      "moments": {
+        "expected_selected_updates": {
+          "denominator": "32",
+          "numerator": "11"
+        },
+        "mean": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "second": {
+          "denominator": "16",
+          "numerator": "33"
+        },
+        "variance": {
+          "denominator": "16",
+          "numerator": "33"
+        }
+      },
+      "p": {
+        "denominator": "4",
+        "numerator": "1"
+      },
+      "post_update_risk": {
+        "denominator": "160000",
+        "numerator": "30033"
+      },
+      "q": {
+        "denominator": "4",
+        "numerator": "1"
+      }
+    },
+    {
+      "correct_inclusion": {
+        "denominator": "4",
+        "numerator": "1"
+      },
+      "moments": {
+        "expected_selected_updates": {
+          "denominator": "16",
+          "numerator": "7"
+        },
+        "mean": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "second": {
+          "denominator": "16",
+          "numerator": "21"
+        },
+        "variance": {
+          "denominator": "16",
+          "numerator": "21"
+        }
+      },
+      "p": {
+        "denominator": "4",
+        "numerator": "1"
+      },
+      "post_update_risk": {
+        "denominator": "160000",
+        "numerator": "30021"
+      },
+      "q": {
+        "denominator": "4",
+        "numerator": "1"
+      }
+    },
+    {
+      "correct_inclusion": {
+        "denominator": "2",
+        "numerator": "1"
+      },
+      "moments": {
+        "expected_selected_updates": {
+          "denominator": "8",
+          "numerator": "5"
+        },
+        "mean": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "second": {
+          "denominator": "16",
+          "numerator": "15"
+        },
+        "variance": {
+          "denominator": "16",
+          "numerator": "15"
+        }
+      },
+      "p": {
+        "denominator": "4",
+        "numerator": "1"
+      },
+      "post_update_risk": {
+        "denominator": "32000",
+        "numerator": "6003"
+      },
+      "q": {
+        "denominator": "4",
+        "numerator": "1"
+      }
+    },
+    {
+      "correct_inclusion": {
+        "denominator": "1",
+        "numerator": "1"
+      },
+      "moments": {
+        "expected_selected_updates": {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        "mean": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "second": {
+          "denominator": "4",
+          "numerator": "3"
+        },
+        "variance": {
+          "denominator": "4",
+          "numerator": "3"
+        }
+      },
+      "p": {
+        "denominator": "4",
+        "numerator": "1"
+      },
+      "post_update_risk": {
+        "denominator": "40000",
+        "numerator": "7503"
+      },
+      "q": {
+        "denominator": "4",
+        "numerator": "1"
+      }
+    },
+    {
+      "correct_inclusion": {
+        "denominator": "8",
+        "numerator": "1"
+      },
+      "moments": {
+        "expected_selected_updates": {
+          "denominator": "32",
+          "numerator": "11"
+        },
+        "mean": {
+          "denominator": "10",
+          "numerator": "3"
+        },
+        "second": {
+          "denominator": "5",
+          "numerator": "21"
+        },
+        "variance": {
+          "denominator": "100",
+          "numerator": "411"
+        }
+      },
+      "p": {
+        "denominator": "4",
+        "numerator": "1"
+      },
+      "post_update_risk": {
+        "denominator": "12500",
+        "numerator": "2619"
+      },
+      "q": {
+        "denominator": "5",
+        "numerator": "2"
+      }
+    },
+    {
+      "correct_inclusion": {
+        "denominator": "4",
+        "numerator": "1"
+      },
+      "moments": {
+        "expected_selected_updates": {
+          "denominator": "16",
+          "numerator": "7"
+        },
+        "mean": {
+          "denominator": "10",
+          "numerator": "3"
+        },
+        "second": {
+          "denominator": "25",
+          "numerator": "57"
+        },
+        "variance": {
+          "denominator": "100",
+          "numerator": "219"
+        }
+      },
+      "p": {
+        "denominator": "4",
+        "numerator": "1"
+      },
+      "post_update_risk": {
+        "denominator": "62500",
+        "numerator": "13083"
+      },
+      "q": {
+        "denominator": "5",
+        "numerator": "2"
+      }
+    },
+    {
+      "correct_inclusion": {
+        "denominator": "2",
+        "numerator": "1"
+      },
+      "moments": {
+        "expected_selected_updates": {
+          "denominator": "8",
+          "numerator": "5"
+        },
+        "mean": {
+          "denominator": "10",
+          "numerator": "3"
+        },
+        "second": {
+          "denominator": "25",
+          "numerator": "33"
+        },
+        "variance": {
+          "denominator": "100",
+          "numerator": "123"
+        }
+      },
+      "p": {
+        "denominator": "4",
+        "numerator": "1"
+      },
+      "post_update_risk": {
+        "denominator": "62500",
+        "numerator": "13077"
+      },
+      "q": {
+        "denominator": "5",
+        "numerator": "2"
+      }
+    },
+    {
+      "correct_inclusion": {
+        "denominator": "1",
+        "numerator": "1"
+      },
+      "moments": {
+        "expected_selected_updates": {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        "mean": {
+          "denominator": "10",
+          "numerator": "3"
+        },
+        "second": {
+          "denominator": "25",
+          "numerator": "21"
+        },
+        "variance": {
+          "denominator": "4",
+          "numerator": "3"
+        }
+      },
+      "p": {
+        "denominator": "4",
+        "numerator": "1"
+      },
+      "post_update_risk": {
+        "denominator": "31250",
+        "numerator": "6537"
+      },
+      "q": {
+        "denominator": "5",
+        "numerator": "2"
+      }
+    },
+    {
+      "correct_inclusion": {
+        "denominator": "8",
+        "numerator": "1"
+      },
+      "moments": {
+        "expected_selected_updates": {
+          "denominator": "32",
+          "numerator": "25"
+        },
+        "mean": {
+          "denominator": "10",
+          "numerator": "7"
+        },
+        "second": {
+          "denominator": "25",
+          "numerator": "59"
+        },
+        "variance": {
+          "denominator": "100",
+          "numerator": "187"
+        }
+      },
+      "p": {
+        "denominator": "4",
+        "numerator": "1"
+      },
+      "post_update_risk": {
+        "denominator": "125000",
+        "numerator": "38167"
+      },
+      "q": {
+        "denominator": "5",
+        "numerator": "3"
+      }
+    },
+    {
+      "correct_inclusion": {
+        "denominator": "4",
+        "numerator": "1"
+      },
+      "moments": {
+        "expected_selected_updates": {
+          "denominator": "16",
+          "numerator": "13"
+        },
+        "mean": {
+          "denominator": "10",
+          "numerator": "7"
+        },
+        "second": {
+          "denominator": "25",
+          "numerator": "43"
+        },
+        "variance": {
+          "denominator": "100",
+          "numerator": "123"
+        }
+      },
+      "p": {
+        "denominator": "4",
+        "numerator": "1"
+      },
+      "post_update_risk": {
+        "denominator": "125000",
+        "numerator": "38159"
+      },
+      "q": {
+        "denominator": "5",
+        "numerator": "3"
+      }
+    },
+    {
+      "correct_inclusion": {
+        "denominator": "2",
+        "numerator": "1"
+      },
+      "moments": {
+        "expected_selected_updates": {
+          "denominator": "8",
+          "numerator": "7"
+        },
+        "mean": {
+          "denominator": "10",
+          "numerator": "7"
+        },
+        "second": {
+          "denominator": "5",
+          "numerator": "7"
+        },
+        "variance": {
+          "denominator": "100",
+          "numerator": "91"
+        }
+      },
+      "p": {
+        "denominator": "4",
+        "numerator": "1"
+      },
+      "post_update_risk": {
+        "denominator": "25000",
+        "numerator": "7631"
+      },
+      "q": {
+        "denominator": "5",
+        "numerator": "3"
+      }
+    },
+    {
+      "correct_inclusion": {
+        "denominator": "1",
+        "numerator": "1"
+      },
+      "moments": {
+        "expected_selected_updates": {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        "mean": {
+          "denominator": "10",
+          "numerator": "7"
+        },
+        "second": {
+          "denominator": "25",
+          "numerator": "31"
+        },
+        "variance": {
+          "denominator": "4",
+          "numerator": "3"
+        }
+      },
+      "p": {
+        "denominator": "4",
+        "numerator": "1"
+      },
+      "post_update_risk": {
+        "denominator": "125000",
+        "numerator": "38153"
+      },
+      "q": {
+        "denominator": "5",
+        "numerator": "3"
+      }
+    },
+    {
+      "correct_inclusion": {
+        "denominator": "8",
+        "numerator": "1"
+      },
+      "moments": {
+        "expected_selected_updates": {
+          "denominator": "32",
+          "numerator": "25"
+        },
+        "mean": {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        "second": {
+          "denominator": "16",
+          "numerator": "35"
+        },
+        "variance": {
+          "denominator": "16",
+          "numerator": "19"
+        }
+      },
+      "p": {
+        "denominator": "4",
+        "numerator": "1"
+      },
+      "post_update_risk": {
+        "denominator": "32000",
+        "numerator": "13687"
+      },
+      "q": {
+        "denominator": "4",
+        "numerator": "3"
+      }
+    },
+    {
+      "correct_inclusion": {
+        "denominator": "4",
+        "numerator": "1"
+      },
+      "moments": {
+        "expected_selected_updates": {
+          "denominator": "16",
+          "numerator": "13"
+        },
+        "mean": {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        "second": {
+          "denominator": "16",
+          "numerator": "31"
+        },
+        "variance": {
+          "denominator": "16",
+          "numerator": "15"
+        }
+      },
+      "p": {
+        "denominator": "4",
+        "numerator": "1"
+      },
+      "post_update_risk": {
+        "denominator": "160000",
+        "numerator": "68431"
+      },
+      "q": {
+        "denominator": "4",
+        "numerator": "3"
+      }
+    },
+    {
+      "correct_inclusion": {
+        "denominator": "2",
+        "numerator": "1"
+      },
+      "moments": {
+        "expected_selected_updates": {
+          "denominator": "8",
+          "numerator": "7"
+        },
+        "mean": {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        "second": {
+          "denominator": "16",
+          "numerator": "29"
+        },
+        "variance": {
+          "denominator": "16",
+          "numerator": "13"
+        }
+      },
+      "p": {
+        "denominator": "4",
+        "numerator": "1"
+      },
+      "post_update_risk": {
+        "denominator": "160000",
+        "numerator": "68429"
+      },
+      "q": {
+        "denominator": "4",
+        "numerator": "3"
+      }
+    },
+    {
+      "correct_inclusion": {
+        "denominator": "1",
+        "numerator": "1"
+      },
+      "moments": {
+        "expected_selected_updates": {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        "mean": {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        "second": {
+          "denominator": "4",
+          "numerator": "7"
+        },
+        "variance": {
+          "denominator": "4",
+          "numerator": "3"
+        }
+      },
+      "p": {
+        "denominator": "4",
+        "numerator": "1"
+      },
+      "post_update_risk": {
+        "denominator": "40000",
+        "numerator": "17107"
+      },
+      "q": {
+        "denominator": "4",
+        "numerator": "3"
+      }
+    },
+    {
+      "correct_inclusion": {
+        "denominator": "8",
+        "numerator": "1"
+      },
+      "moments": {
+        "expected_selected_updates": {
+          "denominator": "32",
+          "numerator": "25"
+        },
+        "mean": {
+          "denominator": "10",
+          "numerator": "13"
+        },
+        "second": {
+          "denominator": "100",
+          "numerator": "251"
+        },
+        "variance": {
+          "denominator": "50",
+          "numerator": "41"
+        }
+      },
+      "p": {
+        "denominator": "4",
+        "numerator": "1"
+      },
+      "post_update_risk": {
+        "denominator": "1000000",
+        "numerator": "593351"
+      },
+      "q": {
+        "denominator": "10",
+        "numerator": "9"
+      }
+    },
+    {
+      "correct_inclusion": {
+        "denominator": "4",
+        "numerator": "1"
+      },
+      "moments": {
+        "expected_selected_updates": {
+          "denominator": "16",
+          "numerator": "13"
+        },
+        "mean": {
+          "denominator": "10",
+          "numerator": "13"
+        },
+        "second": {
+          "denominator": "100",
+          "numerator": "247"
+        },
+        "variance": {
+          "denominator": "50",
+          "numerator": "39"
+        }
+      },
+      "p": {
+        "denominator": "4",
+        "numerator": "1"
+      },
+      "post_update_risk": {
+        "denominator": "1000000",
+        "numerator": "593347"
+      },
+      "q": {
+        "denominator": "10",
+        "numerator": "9"
+      }
+    },
+    {
+      "correct_inclusion": {
+        "denominator": "2",
+        "numerator": "1"
+      },
+      "moments": {
+        "expected_selected_updates": {
+          "denominator": "8",
+          "numerator": "7"
+        },
+        "mean": {
+          "denominator": "10",
+          "numerator": "13"
+        },
+        "second": {
+          "denominator": "20",
+          "numerator": "49"
+        },
+        "variance": {
+          "denominator": "25",
+          "numerator": "19"
+        }
+      },
+      "p": {
+        "denominator": "4",
+        "numerator": "1"
+      },
+      "post_update_risk": {
+        "denominator": "200000",
+        "numerator": "118669"
+      },
+      "q": {
+        "denominator": "10",
+        "numerator": "9"
+      }
+    },
+    {
+      "correct_inclusion": {
+        "denominator": "1",
+        "numerator": "1"
+      },
+      "moments": {
+        "expected_selected_updates": {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        "mean": {
+          "denominator": "10",
+          "numerator": "13"
+        },
+        "second": {
+          "denominator": "25",
+          "numerator": "61"
+        },
+        "variance": {
+          "denominator": "4",
+          "numerator": "3"
+        }
+      },
+      "p": {
+        "denominator": "4",
+        "numerator": "1"
+      },
+      "post_update_risk": {
+        "denominator": "15625",
+        "numerator": "9271"
+      },
+      "q": {
+        "denominator": "10",
+        "numerator": "9"
+      }
+    },
+    {
+      "correct_inclusion": {
+        "denominator": "8",
+        "numerator": "1"
+      },
+      "moments": {
+        "expected_selected_updates": {
+          "denominator": "16",
+          "numerator": "9"
+        },
+        "mean": {
+          "denominator": "5",
+          "numerator": "-4"
+        },
+        "second": {
+          "denominator": "50",
+          "numerator": "89"
+        },
+        "variance": {
+          "denominator": "50",
+          "numerator": "57"
+        }
+      },
+      "p": {
+        "denominator": "2",
+        "numerator": "1"
+      },
+      "post_update_risk": {
+        "denominator": "500000",
+        "numerator": "201889"
+      },
+      "q": {
+        "denominator": "10",
+        "numerator": "1"
+      }
+    },
+    {
+      "correct_inclusion": {
+        "denominator": "4",
+        "numerator": "1"
+      },
+      "moments": {
+        "expected_selected_updates": {
+          "denominator": "8",
+          "numerator": "5"
+        },
+        "mean": {
+          "denominator": "5",
+          "numerator": "-4"
+        },
+        "second": {
+          "denominator": "10",
+          "numerator": "17"
+        },
+        "variance": {
+          "denominator": "50",
+          "numerator": "53"
+        }
+      },
+      "p": {
+        "denominator": "2",
+        "numerator": "1"
+      },
+      "post_update_risk": {
+        "denominator": "100000",
+        "numerator": "40377"
+      },
+      "q": {
+        "denominator": "10",
+        "numerator": "1"
+      }
+    },
+    {
+      "correct_inclusion": {
+        "denominator": "2",
+        "numerator": "1"
+      },
+      "moments": {
+        "expected_selected_updates": {
+          "denominator": "4",
+          "numerator": "3"
+        },
+        "mean": {
+          "denominator": "5",
+          "numerator": "-4"
+        },
+        "second": {
+          "denominator": "50",
+          "numerator": "83"
+        },
+        "variance": {
+          "denominator": "50",
+          "numerator": "51"
+        }
+      },
+      "p": {
+        "denominator": "2",
+        "numerator": "1"
+      },
+      "post_update_risk": {
+        "denominator": "500000",
+        "numerator": "201883"
+      },
+      "q": {
+        "denominator": "10",
+        "numerator": "1"
+      }
+    },
+    {
+      "correct_inclusion": {
+        "denominator": "1",
+        "numerator": "1"
+      },
+      "moments": {
+        "expected_selected_updates": {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        "mean": {
+          "denominator": "5",
+          "numerator": "-4"
+        },
+        "second": {
+          "denominator": "25",
+          "numerator": "41"
+        },
+        "variance": {
+          "denominator": "1",
+          "numerator": "1"
+        }
+      },
+      "p": {
+        "denominator": "2",
+        "numerator": "1"
+      },
+      "post_update_risk": {
+        "denominator": "250000",
+        "numerator": "100941"
+      },
+      "q": {
+        "denominator": "10",
+        "numerator": "1"
+      }
+    },
+    {
+      "correct_inclusion": {
+        "denominator": "8",
+        "numerator": "1"
+      },
+      "moments": {
+        "expected_selected_updates": {
+          "denominator": "16",
+          "numerator": "9"
+        },
+        "mean": {
+          "denominator": "2",
+          "numerator": "-1"
+        },
+        "second": {
+          "denominator": "8",
+          "numerator": "17"
+        },
+        "variance": {
+          "denominator": "8",
+          "numerator": "15"
+        }
+      },
+      "p": {
+        "denominator": "2",
+        "numerator": "1"
+      },
+      "post_update_risk": {
+        "denominator": "80000",
+        "numerator": "24817"
+      },
+      "q": {
+        "denominator": "4",
+        "numerator": "1"
+      }
+    },
+    {
+      "correct_inclusion": {
+        "denominator": "4",
+        "numerator": "1"
+      },
+      "moments": {
+        "expected_selected_updates": {
+          "denominator": "8",
+          "numerator": "5"
+        },
+        "mean": {
+          "denominator": "2",
+          "numerator": "-1"
+        },
+        "second": {
+          "denominator": "8",
+          "numerator": "13"
+        },
+        "variance": {
+          "denominator": "8",
+          "numerator": "11"
+        }
+      },
+      "p": {
+        "denominator": "2",
+        "numerator": "1"
+      },
+      "post_update_risk": {
+        "denominator": "80000",
+        "numerator": "24813"
+      },
+      "q": {
+        "denominator": "4",
+        "numerator": "1"
+      }
+    },
+    {
+      "correct_inclusion": {
+        "denominator": "2",
+        "numerator": "1"
+      },
+      "moments": {
+        "expected_selected_updates": {
+          "denominator": "4",
+          "numerator": "3"
+        },
+        "mean": {
+          "denominator": "2",
+          "numerator": "-1"
+        },
+        "second": {
+          "denominator": "8",
+          "numerator": "11"
+        },
+        "variance": {
+          "denominator": "8",
+          "numerator": "9"
+        }
+      },
+      "p": {
+        "denominator": "2",
+        "numerator": "1"
+      },
+      "post_update_risk": {
+        "denominator": "80000",
+        "numerator": "24811"
+      },
+      "q": {
+        "denominator": "4",
+        "numerator": "1"
+      }
+    },
+    {
+      "correct_inclusion": {
+        "denominator": "1",
+        "numerator": "1"
+      },
+      "moments": {
+        "expected_selected_updates": {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        "mean": {
+          "denominator": "2",
+          "numerator": "-1"
+        },
+        "second": {
+          "denominator": "4",
+          "numerator": "5"
+        },
+        "variance": {
+          "denominator": "1",
+          "numerator": "1"
+        }
+      },
+      "p": {
+        "denominator": "2",
+        "numerator": "1"
+      },
+      "post_update_risk": {
+        "denominator": "8000",
+        "numerator": "2481"
+      },
+      "q": {
+        "denominator": "4",
+        "numerator": "1"
+      }
+    },
+    {
+      "correct_inclusion": {
+        "denominator": "8",
+        "numerator": "1"
+      },
+      "moments": {
+        "expected_selected_updates": {
+          "denominator": "16",
+          "numerator": "9"
+        },
+        "mean": {
+          "denominator": "5",
+          "numerator": "-1"
+        },
+        "second": {
+          "denominator": "25",
+          "numerator": "82"
+        },
+        "variance": {
+          "denominator": "25",
+          "numerator": "81"
+        }
+      },
+      "p": {
+        "denominator": "2",
+        "numerator": "1"
+      },
+      "post_update_risk": {
+        "denominator": "125000",
+        "numerator": "32491"
+      },
+      "q": {
+        "denominator": "5",
+        "numerator": "2"
+      }
+    },
+    {
+      "correct_inclusion": {
+        "denominator": "4",
+        "numerator": "1"
+      },
+      "moments": {
+        "expected_selected_updates": {
+          "denominator": "8",
+          "numerator": "5"
+        },
+        "mean": {
+          "denominator": "5",
+          "numerator": "-1"
+        },
+        "second": {
+          "denominator": "1",
+          "numerator": "2"
+        },
+        "variance": {
+          "denominator": "25",
+          "numerator": "49"
+        }
+      },
+      "p": {
+        "denominator": "2",
+        "numerator": "1"
+      },
+      "post_update_risk": {
+        "denominator": "5000",
+        "numerator": "1299"
+      },
+      "q": {
+        "denominator": "5",
+        "numerator": "2"
+      }
+    },
+    {
+      "correct_inclusion": {
+        "denominator": "2",
+        "numerator": "1"
+      },
+      "moments": {
+        "expected_selected_updates": {
+          "denominator": "4",
+          "numerator": "3"
+        },
+        "mean": {
+          "denominator": "5",
+          "numerator": "-1"
+        },
+        "second": {
+          "denominator": "25",
+          "numerator": "34"
+        },
+        "variance": {
+          "denominator": "25",
+          "numerator": "33"
+        }
+      },
+      "p": {
+        "denominator": "2",
+        "numerator": "1"
+      },
+      "post_update_risk": {
+        "denominator": "125000",
+        "numerator": "32467"
+      },
+      "q": {
+        "denominator": "5",
+        "numerator": "2"
+      }
+    },
+    {
+      "correct_inclusion": {
+        "denominator": "1",
+        "numerator": "1"
+      },
+      "moments": {
+        "expected_selected_updates": {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        "mean": {
+          "denominator": "5",
+          "numerator": "-1"
+        },
+        "second": {
+          "denominator": "25",
+          "numerator": "26"
+        },
+        "variance": {
+          "denominator": "1",
+          "numerator": "1"
+        }
+      },
+      "p": {
+        "denominator": "2",
+        "numerator": "1"
+      },
+      "post_update_risk": {
+        "denominator": "125000",
+        "numerator": "32463"
+      },
+      "q": {
+        "denominator": "5",
+        "numerator": "2"
+      }
+    },
+    {
+      "correct_inclusion": {
+        "denominator": "8",
+        "numerator": "1"
+      },
+      "moments": {
+        "expected_selected_updates": {
+          "denominator": "16",
+          "numerator": "9"
+        },
+        "mean": {
+          "denominator": "5",
+          "numerator": "1"
+        },
+        "second": {
+          "denominator": "25",
+          "numerator": "82"
+        },
+        "variance": {
+          "denominator": "25",
+          "numerator": "81"
+        }
+      },
+      "p": {
+        "denominator": "2",
+        "numerator": "1"
+      },
+      "post_update_risk": {
+        "denominator": "125000",
+        "numerator": "32491"
+      },
+      "q": {
+        "denominator": "5",
+        "numerator": "3"
+      }
+    },
+    {
+      "correct_inclusion": {
+        "denominator": "4",
+        "numerator": "1"
+      },
+      "moments": {
+        "expected_selected_updates": {
+          "denominator": "8",
+          "numerator": "5"
+        },
+        "mean": {
+          "denominator": "5",
+          "numerator": "1"
+        },
+        "second": {
+          "denominator": "1",
+          "numerator": "2"
+        },
+        "variance": {
+          "denominator": "25",
+          "numerator": "49"
+        }
+      },
+      "p": {
+        "denominator": "2",
+        "numerator": "1"
+      },
+      "post_update_risk": {
+        "denominator": "5000",
+        "numerator": "1299"
+      },
+      "q": {
+        "denominator": "5",
+        "numerator": "3"
+      }
+    },
+    {
+      "correct_inclusion": {
+        "denominator": "2",
+        "numerator": "1"
+      },
+      "moments": {
+        "expected_selected_updates": {
+          "denominator": "4",
+          "numerator": "3"
+        },
+        "mean": {
+          "denominator": "5",
+          "numerator": "1"
+        },
+        "second": {
+          "denominator": "25",
+          "numerator": "34"
+        },
+        "variance": {
+          "denominator": "25",
+          "numerator": "33"
+        }
+      },
+      "p": {
+        "denominator": "2",
+        "numerator": "1"
+      },
+      "post_update_risk": {
+        "denominator": "125000",
+        "numerator": "32467"
+      },
+      "q": {
+        "denominator": "5",
+        "numerator": "3"
+      }
+    },
+    {
+      "correct_inclusion": {
+        "denominator": "1",
+        "numerator": "1"
+      },
+      "moments": {
+        "expected_selected_updates": {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        "mean": {
+          "denominator": "5",
+          "numerator": "1"
+        },
+        "second": {
+          "denominator": "25",
+          "numerator": "26"
+        },
+        "variance": {
+          "denominator": "1",
+          "numerator": "1"
+        }
+      },
+      "p": {
+        "denominator": "2",
+        "numerator": "1"
+      },
+      "post_update_risk": {
+        "denominator": "125000",
+        "numerator": "32463"
+      },
+      "q": {
+        "denominator": "5",
+        "numerator": "3"
+      }
+    },
+    {
+      "correct_inclusion": {
+        "denominator": "8",
+        "numerator": "1"
+      },
+      "moments": {
+        "expected_selected_updates": {
+          "denominator": "16",
+          "numerator": "9"
+        },
+        "mean": {
+          "denominator": "2",
+          "numerator": "1"
+        },
+        "second": {
+          "denominator": "8",
+          "numerator": "17"
+        },
+        "variance": {
+          "denominator": "8",
+          "numerator": "15"
+        }
+      },
+      "p": {
+        "denominator": "2",
+        "numerator": "1"
+      },
+      "post_update_risk": {
+        "denominator": "80000",
+        "numerator": "24817"
+      },
+      "q": {
+        "denominator": "4",
+        "numerator": "3"
+      }
+    },
+    {
+      "correct_inclusion": {
+        "denominator": "4",
+        "numerator": "1"
+      },
+      "moments": {
+        "expected_selected_updates": {
+          "denominator": "8",
+          "numerator": "5"
+        },
+        "mean": {
+          "denominator": "2",
+          "numerator": "1"
+        },
+        "second": {
+          "denominator": "8",
+          "numerator": "13"
+        },
+        "variance": {
+          "denominator": "8",
+          "numerator": "11"
+        }
+      },
+      "p": {
+        "denominator": "2",
+        "numerator": "1"
+      },
+      "post_update_risk": {
+        "denominator": "80000",
+        "numerator": "24813"
+      },
+      "q": {
+        "denominator": "4",
+        "numerator": "3"
+      }
+    },
+    {
+      "correct_inclusion": {
+        "denominator": "2",
+        "numerator": "1"
+      },
+      "moments": {
+        "expected_selected_updates": {
+          "denominator": "4",
+          "numerator": "3"
+        },
+        "mean": {
+          "denominator": "2",
+          "numerator": "1"
+        },
+        "second": {
+          "denominator": "8",
+          "numerator": "11"
+        },
+        "variance": {
+          "denominator": "8",
+          "numerator": "9"
+        }
+      },
+      "p": {
+        "denominator": "2",
+        "numerator": "1"
+      },
+      "post_update_risk": {
+        "denominator": "80000",
+        "numerator": "24811"
+      },
+      "q": {
+        "denominator": "4",
+        "numerator": "3"
+      }
+    },
+    {
+      "correct_inclusion": {
+        "denominator": "1",
+        "numerator": "1"
+      },
+      "moments": {
+        "expected_selected_updates": {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        "mean": {
+          "denominator": "2",
+          "numerator": "1"
+        },
+        "second": {
+          "denominator": "4",
+          "numerator": "5"
+        },
+        "variance": {
+          "denominator": "1",
+          "numerator": "1"
+        }
+      },
+      "p": {
+        "denominator": "2",
+        "numerator": "1"
+      },
+      "post_update_risk": {
+        "denominator": "8000",
+        "numerator": "2481"
+      },
+      "q": {
+        "denominator": "4",
+        "numerator": "3"
+      }
+    },
+    {
+      "correct_inclusion": {
+        "denominator": "8",
+        "numerator": "1"
+      },
+      "moments": {
+        "expected_selected_updates": {
+          "denominator": "16",
+          "numerator": "9"
+        },
+        "mean": {
+          "denominator": "5",
+          "numerator": "4"
+        },
+        "second": {
+          "denominator": "50",
+          "numerator": "89"
+        },
+        "variance": {
+          "denominator": "50",
+          "numerator": "57"
+        }
+      },
+      "p": {
+        "denominator": "2",
+        "numerator": "1"
+      },
+      "post_update_risk": {
+        "denominator": "500000",
+        "numerator": "201889"
+      },
+      "q": {
+        "denominator": "10",
+        "numerator": "9"
+      }
+    },
+    {
+      "correct_inclusion": {
+        "denominator": "4",
+        "numerator": "1"
+      },
+      "moments": {
+        "expected_selected_updates": {
+          "denominator": "8",
+          "numerator": "5"
+        },
+        "mean": {
+          "denominator": "5",
+          "numerator": "4"
+        },
+        "second": {
+          "denominator": "10",
+          "numerator": "17"
+        },
+        "variance": {
+          "denominator": "50",
+          "numerator": "53"
+        }
+      },
+      "p": {
+        "denominator": "2",
+        "numerator": "1"
+      },
+      "post_update_risk": {
+        "denominator": "100000",
+        "numerator": "40377"
+      },
+      "q": {
+        "denominator": "10",
+        "numerator": "9"
+      }
+    },
+    {
+      "correct_inclusion": {
+        "denominator": "2",
+        "numerator": "1"
+      },
+      "moments": {
+        "expected_selected_updates": {
+          "denominator": "4",
+          "numerator": "3"
+        },
+        "mean": {
+          "denominator": "5",
+          "numerator": "4"
+        },
+        "second": {
+          "denominator": "50",
+          "numerator": "83"
+        },
+        "variance": {
+          "denominator": "50",
+          "numerator": "51"
+        }
+      },
+      "p": {
+        "denominator": "2",
+        "numerator": "1"
+      },
+      "post_update_risk": {
+        "denominator": "500000",
+        "numerator": "201883"
+      },
+      "q": {
+        "denominator": "10",
+        "numerator": "9"
+      }
+    },
+    {
+      "correct_inclusion": {
+        "denominator": "1",
+        "numerator": "1"
+      },
+      "moments": {
+        "expected_selected_updates": {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        "mean": {
+          "denominator": "5",
+          "numerator": "4"
+        },
+        "second": {
+          "denominator": "25",
+          "numerator": "41"
+        },
+        "variance": {
+          "denominator": "1",
+          "numerator": "1"
+        }
+      },
+      "p": {
+        "denominator": "2",
+        "numerator": "1"
+      },
+      "post_update_risk": {
+        "denominator": "250000",
+        "numerator": "100941"
+      },
+      "q": {
+        "denominator": "10",
+        "numerator": "9"
+      }
+    },
+    {
+      "correct_inclusion": {
+        "denominator": "8",
+        "numerator": "1"
+      },
+      "moments": {
+        "expected_selected_updates": {
+          "denominator": "32",
+          "numerator": "25"
+        },
+        "mean": {
+          "denominator": "10",
+          "numerator": "-13"
+        },
+        "second": {
+          "denominator": "100",
+          "numerator": "251"
+        },
+        "variance": {
+          "denominator": "50",
+          "numerator": "41"
+        }
+      },
+      "p": {
+        "denominator": "4",
+        "numerator": "3"
+      },
+      "post_update_risk": {
+        "denominator": "1000000",
+        "numerator": "593351"
+      },
+      "q": {
+        "denominator": "10",
+        "numerator": "1"
+      }
+    },
+    {
+      "correct_inclusion": {
+        "denominator": "4",
+        "numerator": "1"
+      },
+      "moments": {
+        "expected_selected_updates": {
+          "denominator": "16",
+          "numerator": "13"
+        },
+        "mean": {
+          "denominator": "10",
+          "numerator": "-13"
+        },
+        "second": {
+          "denominator": "100",
+          "numerator": "247"
+        },
+        "variance": {
+          "denominator": "50",
+          "numerator": "39"
+        }
+      },
+      "p": {
+        "denominator": "4",
+        "numerator": "3"
+      },
+      "post_update_risk": {
+        "denominator": "1000000",
+        "numerator": "593347"
+      },
+      "q": {
+        "denominator": "10",
+        "numerator": "1"
+      }
+    },
+    {
+      "correct_inclusion": {
+        "denominator": "2",
+        "numerator": "1"
+      },
+      "moments": {
+        "expected_selected_updates": {
+          "denominator": "8",
+          "numerator": "7"
+        },
+        "mean": {
+          "denominator": "10",
+          "numerator": "-13"
+        },
+        "second": {
+          "denominator": "20",
+          "numerator": "49"
+        },
+        "variance": {
+          "denominator": "25",
+          "numerator": "19"
+        }
+      },
+      "p": {
+        "denominator": "4",
+        "numerator": "3"
+      },
+      "post_update_risk": {
+        "denominator": "200000",
+        "numerator": "118669"
+      },
+      "q": {
+        "denominator": "10",
+        "numerator": "1"
+      }
+    },
+    {
+      "correct_inclusion": {
+        "denominator": "1",
+        "numerator": "1"
+      },
+      "moments": {
+        "expected_selected_updates": {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        "mean": {
+          "denominator": "10",
+          "numerator": "-13"
+        },
+        "second": {
+          "denominator": "25",
+          "numerator": "61"
+        },
+        "variance": {
+          "denominator": "4",
+          "numerator": "3"
+        }
+      },
+      "p": {
+        "denominator": "4",
+        "numerator": "3"
+      },
+      "post_update_risk": {
+        "denominator": "15625",
+        "numerator": "9271"
+      },
+      "q": {
+        "denominator": "10",
+        "numerator": "1"
+      }
+    },
+    {
+      "correct_inclusion": {
+        "denominator": "8",
+        "numerator": "1"
+      },
+      "moments": {
+        "expected_selected_updates": {
+          "denominator": "32",
+          "numerator": "25"
+        },
+        "mean": {
+          "denominator": "1",
+          "numerator": "-1"
+        },
+        "second": {
+          "denominator": "16",
+          "numerator": "35"
+        },
+        "variance": {
+          "denominator": "16",
+          "numerator": "19"
+        }
+      },
+      "p": {
+        "denominator": "4",
+        "numerator": "3"
+      },
+      "post_update_risk": {
+        "denominator": "32000",
+        "numerator": "13687"
+      },
+      "q": {
+        "denominator": "4",
+        "numerator": "1"
+      }
+    },
+    {
+      "correct_inclusion": {
+        "denominator": "4",
+        "numerator": "1"
+      },
+      "moments": {
+        "expected_selected_updates": {
+          "denominator": "16",
+          "numerator": "13"
+        },
+        "mean": {
+          "denominator": "1",
+          "numerator": "-1"
+        },
+        "second": {
+          "denominator": "16",
+          "numerator": "31"
+        },
+        "variance": {
+          "denominator": "16",
+          "numerator": "15"
+        }
+      },
+      "p": {
+        "denominator": "4",
+        "numerator": "3"
+      },
+      "post_update_risk": {
+        "denominator": "160000",
+        "numerator": "68431"
+      },
+      "q": {
+        "denominator": "4",
+        "numerator": "1"
+      }
+    },
+    {
+      "correct_inclusion": {
+        "denominator": "2",
+        "numerator": "1"
+      },
+      "moments": {
+        "expected_selected_updates": {
+          "denominator": "8",
+          "numerator": "7"
+        },
+        "mean": {
+          "denominator": "1",
+          "numerator": "-1"
+        },
+        "second": {
+          "denominator": "16",
+          "numerator": "29"
+        },
+        "variance": {
+          "denominator": "16",
+          "numerator": "13"
+        }
+      },
+      "p": {
+        "denominator": "4",
+        "numerator": "3"
+      },
+      "post_update_risk": {
+        "denominator": "160000",
+        "numerator": "68429"
+      },
+      "q": {
+        "denominator": "4",
+        "numerator": "1"
+      }
+    },
+    {
+      "correct_inclusion": {
+        "denominator": "1",
+        "numerator": "1"
+      },
+      "moments": {
+        "expected_selected_updates": {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        "mean": {
+          "denominator": "1",
+          "numerator": "-1"
+        },
+        "second": {
+          "denominator": "4",
+          "numerator": "7"
+        },
+        "variance": {
+          "denominator": "4",
+          "numerator": "3"
+        }
+      },
+      "p": {
+        "denominator": "4",
+        "numerator": "3"
+      },
+      "post_update_risk": {
+        "denominator": "40000",
+        "numerator": "17107"
+      },
+      "q": {
+        "denominator": "4",
+        "numerator": "1"
+      }
+    },
+    {
+      "correct_inclusion": {
+        "denominator": "8",
+        "numerator": "1"
+      },
+      "moments": {
+        "expected_selected_updates": {
+          "denominator": "32",
+          "numerator": "25"
+        },
+        "mean": {
+          "denominator": "10",
+          "numerator": "-7"
+        },
+        "second": {
+          "denominator": "25",
+          "numerator": "59"
+        },
+        "variance": {
+          "denominator": "100",
+          "numerator": "187"
+        }
+      },
+      "p": {
+        "denominator": "4",
+        "numerator": "3"
+      },
+      "post_update_risk": {
+        "denominator": "125000",
+        "numerator": "38167"
+      },
+      "q": {
+        "denominator": "5",
+        "numerator": "2"
+      }
+    },
+    {
+      "correct_inclusion": {
+        "denominator": "4",
+        "numerator": "1"
+      },
+      "moments": {
+        "expected_selected_updates": {
+          "denominator": "16",
+          "numerator": "13"
+        },
+        "mean": {
+          "denominator": "10",
+          "numerator": "-7"
+        },
+        "second": {
+          "denominator": "25",
+          "numerator": "43"
+        },
+        "variance": {
+          "denominator": "100",
+          "numerator": "123"
+        }
+      },
+      "p": {
+        "denominator": "4",
+        "numerator": "3"
+      },
+      "post_update_risk": {
+        "denominator": "125000",
+        "numerator": "38159"
+      },
+      "q": {
+        "denominator": "5",
+        "numerator": "2"
+      }
+    },
+    {
+      "correct_inclusion": {
+        "denominator": "2",
+        "numerator": "1"
+      },
+      "moments": {
+        "expected_selected_updates": {
+          "denominator": "8",
+          "numerator": "7"
+        },
+        "mean": {
+          "denominator": "10",
+          "numerator": "-7"
+        },
+        "second": {
+          "denominator": "5",
+          "numerator": "7"
+        },
+        "variance": {
+          "denominator": "100",
+          "numerator": "91"
+        }
+      },
+      "p": {
+        "denominator": "4",
+        "numerator": "3"
+      },
+      "post_update_risk": {
+        "denominator": "25000",
+        "numerator": "7631"
+      },
+      "q": {
+        "denominator": "5",
+        "numerator": "2"
+      }
+    },
+    {
+      "correct_inclusion": {
+        "denominator": "1",
+        "numerator": "1"
+      },
+      "moments": {
+        "expected_selected_updates": {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        "mean": {
+          "denominator": "10",
+          "numerator": "-7"
+        },
+        "second": {
+          "denominator": "25",
+          "numerator": "31"
+        },
+        "variance": {
+          "denominator": "4",
+          "numerator": "3"
+        }
+      },
+      "p": {
+        "denominator": "4",
+        "numerator": "3"
+      },
+      "post_update_risk": {
+        "denominator": "125000",
+        "numerator": "38153"
+      },
+      "q": {
+        "denominator": "5",
+        "numerator": "2"
+      }
+    },
+    {
+      "correct_inclusion": {
+        "denominator": "8",
+        "numerator": "1"
+      },
+      "moments": {
+        "expected_selected_updates": {
+          "denominator": "32",
+          "numerator": "11"
+        },
+        "mean": {
+          "denominator": "10",
+          "numerator": "-3"
+        },
+        "second": {
+          "denominator": "5",
+          "numerator": "21"
+        },
+        "variance": {
+          "denominator": "100",
+          "numerator": "411"
+        }
+      },
+      "p": {
+        "denominator": "4",
+        "numerator": "3"
+      },
+      "post_update_risk": {
+        "denominator": "12500",
+        "numerator": "2619"
+      },
+      "q": {
+        "denominator": "5",
+        "numerator": "3"
+      }
+    },
+    {
+      "correct_inclusion": {
+        "denominator": "4",
+        "numerator": "1"
+      },
+      "moments": {
+        "expected_selected_updates": {
+          "denominator": "16",
+          "numerator": "7"
+        },
+        "mean": {
+          "denominator": "10",
+          "numerator": "-3"
+        },
+        "second": {
+          "denominator": "25",
+          "numerator": "57"
+        },
+        "variance": {
+          "denominator": "100",
+          "numerator": "219"
+        }
+      },
+      "p": {
+        "denominator": "4",
+        "numerator": "3"
+      },
+      "post_update_risk": {
+        "denominator": "62500",
+        "numerator": "13083"
+      },
+      "q": {
+        "denominator": "5",
+        "numerator": "3"
+      }
+    },
+    {
+      "correct_inclusion": {
+        "denominator": "2",
+        "numerator": "1"
+      },
+      "moments": {
+        "expected_selected_updates": {
+          "denominator": "8",
+          "numerator": "5"
+        },
+        "mean": {
+          "denominator": "10",
+          "numerator": "-3"
+        },
+        "second": {
+          "denominator": "25",
+          "numerator": "33"
+        },
+        "variance": {
+          "denominator": "100",
+          "numerator": "123"
+        }
+      },
+      "p": {
+        "denominator": "4",
+        "numerator": "3"
+      },
+      "post_update_risk": {
+        "denominator": "62500",
+        "numerator": "13077"
+      },
+      "q": {
+        "denominator": "5",
+        "numerator": "3"
+      }
+    },
+    {
+      "correct_inclusion": {
+        "denominator": "1",
+        "numerator": "1"
+      },
+      "moments": {
+        "expected_selected_updates": {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        "mean": {
+          "denominator": "10",
+          "numerator": "-3"
+        },
+        "second": {
+          "denominator": "25",
+          "numerator": "21"
+        },
+        "variance": {
+          "denominator": "4",
+          "numerator": "3"
+        }
+      },
+      "p": {
+        "denominator": "4",
+        "numerator": "3"
+      },
+      "post_update_risk": {
+        "denominator": "31250",
+        "numerator": "6537"
+      },
+      "q": {
+        "denominator": "5",
+        "numerator": "3"
+      }
+    },
+    {
+      "correct_inclusion": {
+        "denominator": "8",
+        "numerator": "1"
+      },
+      "moments": {
+        "expected_selected_updates": {
+          "denominator": "32",
+          "numerator": "11"
+        },
+        "mean": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "second": {
+          "denominator": "16",
+          "numerator": "33"
+        },
+        "variance": {
+          "denominator": "16",
+          "numerator": "33"
+        }
+      },
+      "p": {
+        "denominator": "4",
+        "numerator": "3"
+      },
+      "post_update_risk": {
+        "denominator": "160000",
+        "numerator": "30033"
+      },
+      "q": {
+        "denominator": "4",
+        "numerator": "3"
+      }
+    },
+    {
+      "correct_inclusion": {
+        "denominator": "4",
+        "numerator": "1"
+      },
+      "moments": {
+        "expected_selected_updates": {
+          "denominator": "16",
+          "numerator": "7"
+        },
+        "mean": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "second": {
+          "denominator": "16",
+          "numerator": "21"
+        },
+        "variance": {
+          "denominator": "16",
+          "numerator": "21"
+        }
+      },
+      "p": {
+        "denominator": "4",
+        "numerator": "3"
+      },
+      "post_update_risk": {
+        "denominator": "160000",
+        "numerator": "30021"
+      },
+      "q": {
+        "denominator": "4",
+        "numerator": "3"
+      }
+    },
+    {
+      "correct_inclusion": {
+        "denominator": "2",
+        "numerator": "1"
+      },
+      "moments": {
+        "expected_selected_updates": {
+          "denominator": "8",
+          "numerator": "5"
+        },
+        "mean": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "second": {
+          "denominator": "16",
+          "numerator": "15"
+        },
+        "variance": {
+          "denominator": "16",
+          "numerator": "15"
+        }
+      },
+      "p": {
+        "denominator": "4",
+        "numerator": "3"
+      },
+      "post_update_risk": {
+        "denominator": "32000",
+        "numerator": "6003"
+      },
+      "q": {
+        "denominator": "4",
+        "numerator": "3"
+      }
+    },
+    {
+      "correct_inclusion": {
+        "denominator": "1",
+        "numerator": "1"
+      },
+      "moments": {
+        "expected_selected_updates": {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        "mean": {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        "second": {
+          "denominator": "4",
+          "numerator": "3"
+        },
+        "variance": {
+          "denominator": "4",
+          "numerator": "3"
+        }
+      },
+      "p": {
+        "denominator": "4",
+        "numerator": "3"
+      },
+      "post_update_risk": {
+        "denominator": "40000",
+        "numerator": "7503"
+      },
+      "q": {
+        "denominator": "4",
+        "numerator": "3"
+      }
+    },
+    {
+      "correct_inclusion": {
+        "denominator": "8",
+        "numerator": "1"
+      },
+      "moments": {
+        "expected_selected_updates": {
+          "denominator": "32",
+          "numerator": "11"
+        },
+        "mean": {
+          "denominator": "10",
+          "numerator": "3"
+        },
+        "second": {
+          "denominator": "20",
+          "numerator": "21"
+        },
+        "variance": {
+          "denominator": "25",
+          "numerator": "24"
+        }
+      },
+      "p": {
+        "denominator": "4",
+        "numerator": "3"
+      },
+      "post_update_risk": {
+        "denominator": "200000",
+        "numerator": "41841"
+      },
+      "q": {
+        "denominator": "10",
+        "numerator": "9"
+      }
+    },
+    {
+      "correct_inclusion": {
+        "denominator": "4",
+        "numerator": "1"
+      },
+      "moments": {
+        "expected_selected_updates": {
+          "denominator": "16",
+          "numerator": "7"
+        },
+        "mean": {
+          "denominator": "10",
+          "numerator": "3"
+        },
+        "second": {
+          "denominator": "100",
+          "numerator": "93"
+        },
+        "variance": {
+          "denominator": "25",
+          "numerator": "21"
+        }
+      },
+      "p": {
+        "denominator": "4",
+        "numerator": "3"
+      },
+      "post_update_risk": {
+        "denominator": "1000000",
+        "numerator": "209193"
+      },
+      "q": {
+        "denominator": "10",
+        "numerator": "9"
+      }
+    },
+    {
+      "correct_inclusion": {
+        "denominator": "2",
+        "numerator": "1"
+      },
+      "moments": {
+        "expected_selected_updates": {
+          "denominator": "8",
+          "numerator": "5"
+        },
+        "mean": {
+          "denominator": "10",
+          "numerator": "3"
+        },
+        "second": {
+          "denominator": "100",
+          "numerator": "87"
+        },
+        "variance": {
+          "denominator": "50",
+          "numerator": "39"
+        }
+      },
+      "p": {
+        "denominator": "4",
+        "numerator": "3"
+      },
+      "post_update_risk": {
+        "denominator": "1000000",
+        "numerator": "209187"
+      },
+      "q": {
+        "denominator": "10",
+        "numerator": "9"
+      }
+    },
+    {
+      "correct_inclusion": {
+        "denominator": "1",
+        "numerator": "1"
+      },
+      "moments": {
+        "expected_selected_updates": {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        "mean": {
+          "denominator": "10",
+          "numerator": "3"
+        },
+        "second": {
+          "denominator": "25",
+          "numerator": "21"
+        },
+        "variance": {
+          "denominator": "4",
+          "numerator": "3"
+        }
+      },
+      "p": {
+        "denominator": "4",
+        "numerator": "3"
+      },
+      "post_update_risk": {
+        "denominator": "31250",
+        "numerator": "6537"
+      },
+      "q": {
+        "denominator": "10",
+        "numerator": "9"
+      }
+    },
+    {
+      "correct_inclusion": {
+        "denominator": "8",
+        "numerator": "1"
+      },
+      "moments": {
+        "expected_selected_updates": {
+          "denominator": "40",
+          "numerator": "33"
+        },
+        "mean": {
+          "denominator": "5",
+          "numerator": "-7"
+        },
+        "second": {
+          "denominator": "125",
+          "numerator": "332"
+        },
+        "variance": {
+          "denominator": "125",
+          "numerator": "87"
+        }
+      },
+      "p": {
+        "denominator": "5",
+        "numerator": "4"
+      },
+      "post_update_risk": {
+        "denominator": "312500",
+        "numerator": "197083"
+      },
+      "q": {
+        "denominator": "10",
+        "numerator": "1"
+      }
+    },
+    {
+      "correct_inclusion": {
+        "denominator": "4",
+        "numerator": "1"
+      },
+      "moments": {
+        "expected_selected_updates": {
+          "denominator": "20",
+          "numerator": "17"
+        },
+        "mean": {
+          "denominator": "5",
+          "numerator": "-7"
+        },
+        "second": {
+          "denominator": "125",
+          "numerator": "328"
+        },
+        "variance": {
+          "denominator": "125",
+          "numerator": "83"
+        }
+      },
+      "p": {
+        "denominator": "5",
+        "numerator": "4"
+      },
+      "post_update_risk": {
+        "denominator": "156250",
+        "numerator": "98541"
+      },
+      "q": {
+        "denominator": "10",
+        "numerator": "1"
+      }
+    },
+    {
+      "correct_inclusion": {
+        "denominator": "2",
+        "numerator": "1"
+      },
+      "moments": {
+        "expected_selected_updates": {
+          "denominator": "10",
+          "numerator": "9"
+        },
+        "mean": {
+          "denominator": "5",
+          "numerator": "-7"
+        },
+        "second": {
+          "denominator": "125",
+          "numerator": "326"
+        },
+        "variance": {
+          "denominator": "125",
+          "numerator": "81"
+        }
+      },
+      "p": {
+        "denominator": "5",
+        "numerator": "4"
+      },
+      "post_update_risk": {
+        "denominator": "625000",
+        "numerator": "394163"
+      },
+      "q": {
+        "denominator": "10",
+        "numerator": "1"
+      }
+    },
+    {
+      "correct_inclusion": {
+        "denominator": "1",
+        "numerator": "1"
+      },
+      "moments": {
+        "expected_selected_updates": {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        "mean": {
+          "denominator": "5",
+          "numerator": "-7"
+        },
+        "second": {
+          "denominator": "5",
+          "numerator": "13"
+        },
+        "variance": {
+          "denominator": "25",
+          "numerator": "16"
+        }
+      },
+      "p": {
+        "denominator": "5",
+        "numerator": "4"
+      },
+      "post_update_risk": {
+        "denominator": "50000",
+        "numerator": "31533"
+      },
+      "q": {
+        "denominator": "10",
+        "numerator": "1"
+      }
+    },
+    {
+      "correct_inclusion": {
+        "denominator": "8",
+        "numerator": "1"
+      },
+      "moments": {
+        "expected_selected_updates": {
+          "denominator": "40",
+          "numerator": "33"
+        },
+        "mean": {
+          "denominator": "10",
+          "numerator": "-11"
+        },
+        "second": {
+          "denominator": "5",
+          "numerator": "11"
+        },
+        "variance": {
+          "denominator": "100",
+          "numerator": "99"
+        }
+      },
+      "p": {
+        "denominator": "5",
+        "numerator": "4"
+      },
+      "post_update_risk": {
+        "denominator": "50000",
+        "numerator": "22531"
+      },
+      "q": {
+        "denominator": "4",
+        "numerator": "1"
+      }
+    },
+    {
+      "correct_inclusion": {
+        "denominator": "4",
+        "numerator": "1"
+      },
+      "moments": {
+        "expected_selected_updates": {
+          "denominator": "20",
+          "numerator": "17"
+        },
+        "mean": {
+          "denominator": "10",
+          "numerator": "-11"
+        },
+        "second": {
+          "denominator": "1",
+          "numerator": "2"
+        },
+        "variance": {
+          "denominator": "100",
+          "numerator": "79"
+        }
+      },
+      "p": {
+        "denominator": "5",
+        "numerator": "4"
+      },
+      "post_update_risk": {
+        "denominator": "5000",
+        "numerator": "2253"
+      },
+      "q": {
+        "denominator": "4",
+        "numerator": "1"
+      }
+    },
+    {
+      "correct_inclusion": {
+        "denominator": "2",
+        "numerator": "1"
+      },
+      "moments": {
+        "expected_selected_updates": {
+          "denominator": "10",
+          "numerator": "9"
+        },
+        "mean": {
+          "denominator": "10",
+          "numerator": "-11"
+        },
+        "second": {
+          "denominator": "10",
+          "numerator": "19"
+        },
+        "variance": {
+          "denominator": "100",
+          "numerator": "69"
+        }
+      },
+      "p": {
+        "denominator": "5",
+        "numerator": "4"
+      },
+      "post_update_risk": {
+        "denominator": "100000",
+        "numerator": "45059"
+      },
+      "q": {
+        "denominator": "4",
+        "numerator": "1"
+      }
+    },
+    {
+      "correct_inclusion": {
+        "denominator": "1",
+        "numerator": "1"
+      },
+      "moments": {
+        "expected_selected_updates": {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        "mean": {
+          "denominator": "10",
+          "numerator": "-11"
+        },
+        "second": {
+          "denominator": "20",
+          "numerator": "37"
+        },
+        "variance": {
+          "denominator": "25",
+          "numerator": "16"
+        }
+      },
+      "p": {
+        "denominator": "5",
+        "numerator": "4"
+      },
+      "post_update_risk": {
+        "denominator": "200000",
+        "numerator": "90117"
+      },
+      "q": {
+        "denominator": "4",
+        "numerator": "1"
+      }
+    },
+    {
+      "correct_inclusion": {
+        "denominator": "8",
+        "numerator": "1"
+      },
+      "moments": {
+        "expected_selected_updates": {
+          "denominator": "40",
+          "numerator": "33"
+        },
+        "mean": {
+          "denominator": "5",
+          "numerator": "-4"
+        },
+        "second": {
+          "denominator": "125",
+          "numerator": "272"
+        },
+        "variance": {
+          "denominator": "125",
+          "numerator": "192"
+        }
+      },
+      "p": {
+        "denominator": "5",
+        "numerator": "4"
+      },
+      "post_update_risk": {
+        "denominator": "78125",
+        "numerator": "24517"
+      },
+      "q": {
+        "denominator": "5",
+        "numerator": "2"
+      }
+    },
+    {
+      "correct_inclusion": {
+        "denominator": "4",
+        "numerator": "1"
+      },
+      "moments": {
+        "expected_selected_updates": {
+          "denominator": "20",
+          "numerator": "17"
+        },
+        "mean": {
+          "denominator": "5",
+          "numerator": "-4"
+        },
+        "second": {
+          "denominator": "125",
+          "numerator": "208"
+        },
+        "variance": {
+          "denominator": "125",
+          "numerator": "128"
+        }
+      },
+      "p": {
+        "denominator": "5",
+        "numerator": "4"
+      },
+      "post_update_risk": {
+        "denominator": "78125",
+        "numerator": "24513"
+      },
+      "q": {
+        "denominator": "5",
+        "numerator": "2"
+      }
+    },
+    {
+      "correct_inclusion": {
+        "denominator": "2",
+        "numerator": "1"
+      },
+      "moments": {
+        "expected_selected_updates": {
+          "denominator": "10",
+          "numerator": "9"
+        },
+        "mean": {
+          "denominator": "5",
+          "numerator": "-4"
+        },
+        "second": {
+          "denominator": "125",
+          "numerator": "176"
+        },
+        "variance": {
+          "denominator": "125",
+          "numerator": "96"
+        }
+      },
+      "p": {
+        "denominator": "5",
+        "numerator": "4"
+      },
+      "post_update_risk": {
+        "denominator": "78125",
+        "numerator": "24511"
+      },
+      "q": {
+        "denominator": "5",
+        "numerator": "2"
+      }
+    },
+    {
+      "correct_inclusion": {
+        "denominator": "1",
+        "numerator": "1"
+      },
+      "moments": {
+        "expected_selected_updates": {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        "mean": {
+          "denominator": "5",
+          "numerator": "-4"
+        },
+        "second": {
+          "denominator": "25",
+          "numerator": "32"
+        },
+        "variance": {
+          "denominator": "25",
+          "numerator": "16"
+        }
+      },
+      "p": {
+        "denominator": "5",
+        "numerator": "4"
+      },
+      "post_update_risk": {
+        "denominator": "15625",
+        "numerator": "4902"
+      },
+      "q": {
+        "denominator": "5",
+        "numerator": "2"
+      }
+    },
+    {
+      "correct_inclusion": {
+        "denominator": "8",
+        "numerator": "1"
+      },
+      "moments": {
+        "expected_selected_updates": {
+          "denominator": "10",
+          "numerator": "3"
+        },
+        "mean": {
+          "denominator": "5",
+          "numerator": "-2"
+        },
+        "second": {
+          "denominator": "125",
+          "numerator": "548"
+        },
+        "variance": {
+          "denominator": "125",
+          "numerator": "528"
+        }
+      },
+      "p": {
+        "denominator": "5",
+        "numerator": "4"
+      },
+      "post_update_risk": {
+        "denominator": "312500",
+        "numerator": "62137"
+      },
+      "q": {
+        "denominator": "5",
+        "numerator": "3"
+      }
+    },
+    {
+      "correct_inclusion": {
+        "denominator": "4",
+        "numerator": "1"
+      },
+      "moments": {
+        "expected_selected_updates": {
+          "denominator": "5",
+          "numerator": "2"
+        },
+        "mean": {
+          "denominator": "5",
+          "numerator": "-2"
+        },
+        "second": {
+          "denominator": "125",
+          "numerator": "292"
+        },
+        "variance": {
+          "denominator": "125",
+          "numerator": "272"
+        }
+      },
+      "p": {
+        "denominator": "5",
+        "numerator": "4"
+      },
+      "post_update_risk": {
+        "denominator": "312500",
+        "numerator": "62073"
+      },
+      "q": {
+        "denominator": "5",
+        "numerator": "3"
+      }
+    },
+    {
+      "correct_inclusion": {
+        "denominator": "2",
+        "numerator": "1"
+      },
+      "moments": {
+        "expected_selected_updates": {
+          "denominator": "5",
+          "numerator": "3"
+        },
+        "mean": {
+          "denominator": "5",
+          "numerator": "-2"
+        },
+        "second": {
+          "denominator": "125",
+          "numerator": "164"
+        },
+        "variance": {
+          "denominator": "125",
+          "numerator": "144"
+        }
+      },
+      "p": {
+        "denominator": "5",
+        "numerator": "4"
+      },
+      "post_update_risk": {
+        "denominator": "312500",
+        "numerator": "62041"
+      },
+      "q": {
+        "denominator": "5",
+        "numerator": "3"
+      }
+    },
+    {
+      "correct_inclusion": {
+        "denominator": "1",
+        "numerator": "1"
+      },
+      "moments": {
+        "expected_selected_updates": {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        "mean": {
+          "denominator": "5",
+          "numerator": "-2"
+        },
+        "second": {
+          "denominator": "5",
+          "numerator": "4"
+        },
+        "variance": {
+          "denominator": "25",
+          "numerator": "16"
+        }
+      },
+      "p": {
+        "denominator": "5",
+        "numerator": "4"
+      },
+      "post_update_risk": {
+        "denominator": "12500",
+        "numerator": "2481"
+      },
+      "q": {
+        "denominator": "5",
+        "numerator": "3"
+      }
+    },
+    {
+      "correct_inclusion": {
+        "denominator": "8",
+        "numerator": "1"
+      },
+      "moments": {
+        "expected_selected_updates": {
+          "denominator": "10",
+          "numerator": "3"
+        },
+        "mean": {
+          "denominator": "10",
+          "numerator": "-1"
+        },
+        "second": {
+          "denominator": "20",
+          "numerator": "41"
+        },
+        "variance": {
+          "denominator": "25",
+          "numerator": "51"
+        }
+      },
+      "p": {
+        "denominator": "5",
+        "numerator": "4"
+      },
+      "post_update_risk": {
+        "denominator": "200000",
+        "numerator": "32521"
+      },
+      "q": {
+        "denominator": "4",
+        "numerator": "3"
+      }
+    },
+    {
+      "correct_inclusion": {
+        "denominator": "4",
+        "numerator": "1"
+      },
+      "moments": {
+        "expected_selected_updates": {
+          "denominator": "5",
+          "numerator": "2"
+        },
+        "mean": {
+          "denominator": "10",
+          "numerator": "-1"
+        },
+        "second": {
+          "denominator": "4",
+          "numerator": "5"
+        },
+        "variance": {
+          "denominator": "25",
+          "numerator": "31"
+        }
+      },
+      "p": {
+        "denominator": "5",
+        "numerator": "4"
+      },
+      "post_update_risk": {
+        "denominator": "40000",
+        "numerator": "6501"
+      },
+      "q": {
+        "denominator": "4",
+        "numerator": "3"
+      }
+    },
+    {
+      "correct_inclusion": {
+        "denominator": "2",
+        "numerator": "1"
+      },
+      "moments": {
+        "expected_selected_updates": {
+          "denominator": "5",
+          "numerator": "3"
+        },
+        "mean": {
+          "denominator": "10",
+          "numerator": "-1"
+        },
+        "second": {
+          "denominator": "20",
+          "numerator": "17"
+        },
+        "variance": {
+          "denominator": "25",
+          "numerator": "21"
+        }
+      },
+      "p": {
+        "denominator": "5",
+        "numerator": "4"
+      },
+      "post_update_risk": {
+        "denominator": "200000",
+        "numerator": "32497"
+      },
+      "q": {
+        "denominator": "4",
+        "numerator": "3"
+      }
+    },
+    {
+      "correct_inclusion": {
+        "denominator": "1",
+        "numerator": "1"
+      },
+      "moments": {
+        "expected_selected_updates": {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        "mean": {
+          "denominator": "10",
+          "numerator": "-1"
+        },
+        "second": {
+          "denominator": "20",
+          "numerator": "13"
+        },
+        "variance": {
+          "denominator": "25",
+          "numerator": "16"
+        }
+      },
+      "p": {
+        "denominator": "5",
+        "numerator": "4"
+      },
+      "post_update_risk": {
+        "denominator": "200000",
+        "numerator": "32493"
+      },
+      "q": {
+        "denominator": "4",
+        "numerator": "3"
+      }
+    },
+    {
+      "correct_inclusion": {
+        "denominator": "8",
+        "numerator": "1"
+      },
+      "moments": {
+        "expected_selected_updates": {
+          "denominator": "10",
+          "numerator": "3"
+        },
+        "mean": {
+          "denominator": "5",
+          "numerator": "1"
+        },
+        "second": {
+          "denominator": "125",
+          "numerator": "113"
+        },
+        "variance": {
+          "denominator": "125",
+          "numerator": "108"
+        }
+      },
+      "p": {
+        "denominator": "5",
+        "numerator": "4"
+      },
+      "post_update_risk": {
+        "denominator": "1250000",
+        "numerator": "212113"
+      },
+      "q": {
+        "denominator": "10",
+        "numerator": "9"
+      }
+    },
+    {
+      "correct_inclusion": {
+        "denominator": "4",
+        "numerator": "1"
+      },
+      "moments": {
+        "expected_selected_updates": {
+          "denominator": "5",
+          "numerator": "2"
+        },
+        "mean": {
+          "denominator": "5",
+          "numerator": "1"
+        },
+        "second": {
+          "denominator": "125",
+          "numerator": "97"
+        },
+        "variance": {
+          "denominator": "125",
+          "numerator": "92"
+        }
+      },
+      "p": {
+        "denominator": "5",
+        "numerator": "4"
+      },
+      "post_update_risk": {
+        "denominator": "1250000",
+        "numerator": "212097"
+      },
+      "q": {
+        "denominator": "10",
+        "numerator": "9"
+      }
+    },
+    {
+      "correct_inclusion": {
+        "denominator": "2",
+        "numerator": "1"
+      },
+      "moments": {
+        "expected_selected_updates": {
+          "denominator": "5",
+          "numerator": "3"
+        },
+        "mean": {
+          "denominator": "5",
+          "numerator": "1"
+        },
+        "second": {
+          "denominator": "125",
+          "numerator": "89"
+        },
+        "variance": {
+          "denominator": "125",
+          "numerator": "84"
+        }
+      },
+      "p": {
+        "denominator": "5",
+        "numerator": "4"
+      },
+      "post_update_risk": {
+        "denominator": "1250000",
+        "numerator": "212089"
+      },
+      "q": {
+        "denominator": "10",
+        "numerator": "9"
+      }
+    },
+    {
+      "correct_inclusion": {
+        "denominator": "1",
+        "numerator": "1"
+      },
+      "moments": {
+        "expected_selected_updates": {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        "mean": {
+          "denominator": "5",
+          "numerator": "1"
+        },
+        "second": {
+          "denominator": "25",
+          "numerator": "17"
+        },
+        "variance": {
+          "denominator": "25",
+          "numerator": "16"
+        }
+      },
+      "p": {
+        "denominator": "5",
+        "numerator": "4"
+      },
+      "post_update_risk": {
+        "denominator": "250000",
+        "numerator": "42417"
+      },
+      "q": {
+        "denominator": "10",
+        "numerator": "9"
+      }
+    }
+  ],
+  "model_forward_calls": 0,
+  "owner_adoptions": 0,
+  "random_draws": 0,
+  "schema": "hepta.plasticity-gate.exact-reference.r0",
+  "scientific_samples": 0,
+  "scope": "Finite mathematical counterexamples and conditional inclusion identities only; no deployment or continual-learning benchmark.",
+  "shared_context_values": [
+    {
+      "risk": {
+        "denominator": "1",
+        "numerator": "2"
+      },
+      "theta": {
+        "denominator": "1",
+        "numerator": "-1"
+      }
+    },
+    {
+      "risk": {
+        "denominator": "4",
+        "numerator": "5"
+      },
+      "theta": {
+        "denominator": "2",
+        "numerator": "-1"
+      }
+    },
+    {
+      "risk": {
+        "denominator": "1",
+        "numerator": "1"
+      },
+      "theta": {
+        "denominator": "1",
+        "numerator": "0"
+      }
+    },
+    {
+      "risk": {
+        "denominator": "4",
+        "numerator": "5"
+      },
+      "theta": {
+        "denominator": "2",
+        "numerator": "1"
+      }
+    },
+    {
+      "risk": {
+        "denominator": "1",
+        "numerator": "2"
+      },
+      "theta": {
+        "denominator": "1",
+        "numerator": "1"
+      }
+    }
+  ],
+  "source_sha256": {
+    "mistake_gate_exact.py": "4aa62693e57c9af48aca0ea27ec7fa6b0b00f2d7ed1ea686efec8e89035f9240",
+    "verify_gate.py": "d237791744e24ab13618069cff3ed03c7155ff54fdd713a1114f4c2ae6c6a443"
+  },
+  "status": "passed",
+  "summary_check_count": 10,
+  "wall_seconds_before_result": 0.019047871999646304
+}

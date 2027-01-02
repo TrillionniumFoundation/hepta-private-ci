@@ -17,7 +17,7 @@ use codex_hepta_types::FixedQ32;
 use codex_hepta_types::StableId;
 
 #[path = "credit_canonical.rs"]
-mod credit_canonical;
+pub(crate) mod credit_canonical;
 pub(crate) use credit_canonical::historical_credit_digest;
 
 const MAX_CANDIDATES: u32 = 128;

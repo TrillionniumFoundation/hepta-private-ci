@@ -4,6 +4,9 @@ mod capability_discovery;
 mod capability_discovery_cache;
 mod client;
 mod client_api;
+#[cfg(test)]
+#[path = "client_stdio_fixture_tests.rs"]
+mod client_stdio_fixture;
 mod client_transport;
 mod connection;
 mod environment;
@@ -17,6 +20,8 @@ mod forward;
 mod fs_helper;
 mod fs_helper_main;
 mod fs_sandbox;
+#[cfg(feature = "hia-native-fd")]
+mod hia_native_fd;
 mod local_file_system;
 mod local_process;
 mod network_policy_decisions;

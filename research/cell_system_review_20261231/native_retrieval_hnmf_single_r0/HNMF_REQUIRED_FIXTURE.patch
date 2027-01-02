@@ -1,0 +1,10 @@
+--- a/codex-rs/hepta-agentd/tests/support/native_retrieval_physical_host.rs
++++ b/codex-rs/hepta-agentd/tests/support/native_retrieval_physical_host.rs
+@@ -115,6 +115,7 @@
+         let context = Context::seed(&memory, &identity).await;
+         let provider: Arc<dyn CurrentMemoryRetrievalContext> = context.clone();
+         let config = config
++            .with_cognitive_retrieval_mode(CognitiveRetrievalMode::HnmfRequired)
+             .with_cognitive_retrieval_context(provider)?
+             .with_shared_terminal_process_bootstrap(bootstrap)?
+             .with_shared_terminal_retrieval_learning()?;

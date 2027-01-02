@@ -1,0 +1,176 @@
+{
+  "schema": "hepta.hia-owner-window.root-python23-actual-review.v1",
+  "date": "2027-01-01",
+  "status": "PASS_ORIGINAL_PYTHON23_AND_COMPLETE_DECLARED_DELIVERY",
+  "scope": "23 Python ordinary regression methods on the frozen owner-window source. This accepts that finite Python cohort, not Rust, HIA VM/native, provider or full dependency behavior.",
+  "source_root_acceptance": "8cd92c73b5a62140c810fa3639d593d1fc87c781",
+  "concrete_root_acceptance": "a8f6a8eceed6f631742542af084706d8bc601297",
+  "preparation_blob": "a2f0692ecc81d1be56e64d6859a18a3f4c33e5ca",
+  "actual_handoff_blob": "3d35f1f2aeb86f559646aeab92cf18ca3595e19b",
+  "RUN": {
+    "blob": "e1b65074c07d352996e25909251cc5a7974b13da",
+    "bytes": 29773,
+    "sha256": "169a57fb4adf7596c306e43032b9e61c825704ad7a7a87fc91df1e3b989af29e"
+  },
+  "actual": {
+    "job_id": "1a2d195f9d2-5600-ecb",
+    "host": "rog",
+    "key": "ndu-hia-owner-window-py23-ca8ebade3ce1-v1",
+    "starts": 1,
+    "reused": false,
+    "retry": 0,
+    "authoritative_state": "succeeded",
+    "exit_code": 0,
+    "stdout_bytes": 1320,
+    "stderr_bytes": 0,
+    "durable_complete_untruncated_logs": true,
+    "unittest_seconds": 0.029,
+    "supervised_seconds": 0.12080241800140357,
+    "scientific_seconds_limit": 20,
+    "complete_tree_quiescent": true,
+    "all_reaped": [
+      {
+        "pid": 2165000,
+        "returncode": 0
+      }
+    ],
+    "passed_methods": [
+      "test_absolute_parent_cap_is_not_renewed_during_preparation",
+      "test_binding_and_expired_entry_are_rejected_without_return",
+      "test_bound_is_conservative_at_upper_float_rounding_boundary",
+      "test_cap_rejects_before_a_batch_object_can_enter",
+      "test_child_progress_uses_final_original_native_budget_minimum",
+      "test_cleanup_error_does_not_replace_original_communicate_timeout",
+      "test_cleanup_reserve_prevents_another_batch",
+      "test_completed_artifact_reference_is_copied_and_closed",
+      "test_descriptor_close_cannot_replace_the_original_error",
+      "test_final_flush_after_deadline_is_not_success",
+      "test_final_validation_late_return_is_budget_exceeded",
+      "test_forward_wall_expiry_and_rebinding_are_rejected",
+      "test_intent_and_return_keep_original_case_and_warmup_indices",
+      "test_invalid_duration_or_clock_never_publishes_a_deadline",
+      "test_late_artifact_reference_is_retained_without_success",
+      "test_original_environment_is_required_and_strict",
+      "test_original_host_prespawn_bound_overwrites_untrusted_environment",
+      "test_primary_survives_failed_error_retention",
+      "test_report_cap_and_partial_write_fail_before_success",
+      "test_sampling_delay_and_wall_rollback_do_not_renew_the_bound",
+      "test_selected_owner_is_not_relabelled_and_nonopted_call_is_unchanged",
+      "test_shared_reservation_is_not_refunded_or_reused",
+      "test_unreturned_intent_stays_pending_and_cannot_be_skipped"
+    ]
+  },
+  "root_checks": {
+    "all_10_embedded_actual_text_bytes_sha": true,
+    "original_method_log_matches_RUN_expected_and_terminal_exactly": true,
+    "archive_member_count": 111,
+    "all_110_manifest_members_crc_sha": true,
+    "all_101_RUN_source_bytes_sha_git_exact": true,
+    "source_before_after_byte_equal": true,
+    "full_zip_from_13_raw_binary_responses_exact": true,
+    "raw_start_status_log_and_first_file_info_read": true,
+    "archive_library_id_and_v0_xattrs": true,
+    "source_semantic_review": "Relies on previously completed source review, not a claim to re-audit every dependency semantically here."
+  },
+  "original_archive": {
+    "bytes": 829520,
+    "sha256": "7779eb2105ba35c66c6f5d0a12a6c8ae665d62424df8702c35cbd170194cb580",
+    "git_blob": "2a3230f8d75cb3a4adf2cfb7d4d9af36cf75b56b",
+    "expanded_bytes": 3268074,
+    "bytes_excluding_manifest": 3251468,
+    "manifest_bytes": 16606,
+    "carrier_blob": "b48bf51c7974da446b6da6ce04100a9308fdc6f1"
+  },
+  "retention": {
+    "reader_report_blob": "732df95c8e9460d438cd4a8bf305df0c8346f040",
+    "actual_10_text_blob": "6d913e49e2d90973c6ad0488e3fff6bcb049f292",
+    "raw_private_envelopes": 17,
+    "raw_chunk_responses": 13,
+    "automatic_retries": 0,
+    "maximum_binary_requests": 512,
+    "window_seconds": 900,
+    "terminal_snapshot_elapsed_ms": 87871,
+    "final_handoff_elapsed_ms": 99962,
+    "both_elapsed_snapshots_retained": true,
+    "delivery_blob": "d3763ecba2cd307c69ef83b1cd1cffdf1df937af",
+    "Library": [
+      {
+        "id": "libfile_fde3_f-31a2d60113d88191a4577132e06f9bb4_8da960a3c0b48191a74898256d846263",
+        "version": 0,
+        "bytes": 829520,
+        "name": "HIA23_ORDINARY_ORIGINALS_V1.zip"
+      },
+      {
+        "id": "libfile_fde3_f-1bdc30dbb014819193ae1bde46daea09_8da960a3c0b48191a74898256d846263",
+        "version": 0,
+        "bytes": 5931,
+        "name": "TERMINAL_CARRIER_V1(2).json"
+      },
+      {
+        "id": "libfile_fde3_f-7153ad8bb41c81918295e82582cbba80_8da960a3c0b48191a74898256d846263",
+        "version": 0,
+        "bytes": 1124069,
+        "name": "TOOL_ENVELOPES_PRIVATE_V1(2).json"
+      }
+    ]
+  },
+  "environment": {
+    "python_version": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+    "python_sha256": "e50d468e8b0adfb05733f5b87b3cff34829c4a8c1aea50c865aa8bdfe4bb150f",
+    "affinity": [
+      0
+    ],
+    "AS": [
+      17179869184,
+      17179869184
+    ],
+    "CPU": [
+      20,
+      20
+    ],
+    "FSIZE": [
+      33554432,
+      33554432
+    ],
+    "observed_cgroup_memory_max": "2147483648",
+    "observed_cpu_max": "100000 100000",
+    "scope": "Original entry-time resource and interpreter observations; not a claim about measured full physical cost."
+  },
+  "preserved_original_fields": {
+    "aggregate_memory_bound": null,
+    "host_physical_cost": null,
+    "archive_pending": true,
+    "call_trace_instrumentation_added": false,
+    "planned_call_counts_remain_planned": {
+      "HIA_VM_entries": 0,
+      "HIA_native_entries": 0,
+      "Python_methods": 23,
+      "Rust_tests": 0,
+      "provider_calls": 0,
+      "test_processes": 1
+    }
+  },
+  "prior_failures": {
+    "old_VM_native_timeout": "Earlier x230 job 1a2d0cb508c-5600-347 timeout124 with unknown internal counts remains unchanged; Python23 success does not replace it.",
+    "root_data_reader_failure": "fa020a exit1: missing status/value wrapper handling. Fixed only the data-reader parser; 30a700/0 verifies original responses without scientific replay."
+  },
+  "evidence": {
+    "root_zip_readback": "0f288a/0",
+    "root_raw_response_readback": "30a700/0",
+    "root_private_identity": "c9409e/0",
+    "source_members_unchanged": true
+  },
+  "remaining": [
+    "Four Rust tests and native/provider execution need their own original inputs and bounded actual verification.",
+    "The former finite native evaluation timeout remains unclosed.",
+    "Cross-modal model training quality and physical execution utility are not established by these regressions."
+  ],
+  "root_activity": {
+    "data_only": true,
+    "new_scientific_executions": 0,
+    "model_imports": 0,
+    "AST": 0,
+    "H_calls": 0,
+    "git_ref_updates": 0
+  }
+}

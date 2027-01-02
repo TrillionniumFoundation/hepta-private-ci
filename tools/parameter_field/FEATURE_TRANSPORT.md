@@ -82,6 +82,9 @@ The penalty is isotropic in the **current named feature coordinates**. Under a
 nonorthogonal coordinate transformation, preserving an old metric M requires
 the new metric T.T M T; simply retaining lambda I changes the optimization
 problem. This API does not claim arbitrary metric or optimizer-state transport.
+The separate [affine metric API](METRIC_TRANSPORT_ZH.md) transports the complete
+quadratic penalty, including its right-hand side and constant residual; it can
+be composed with this module's data-summary transport.
 
 ## Validation and execution scope
 

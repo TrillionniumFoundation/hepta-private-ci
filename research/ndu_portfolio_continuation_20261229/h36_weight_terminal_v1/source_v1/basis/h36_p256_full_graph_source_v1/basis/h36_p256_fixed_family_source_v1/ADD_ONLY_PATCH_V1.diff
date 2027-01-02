@@ -1,0 +1,1445 @@
+diff --git a/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/h36_p256_fixed_family_v1/__init__.py b/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/h36_p256_fixed_family_v1/__init__.py
+new file mode 100644
+--- /dev/null
++++ b/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/h36_p256_fixed_family_v1/__init__.py
+@@ -0,0 +1,8 @@
++"""Read-only complete fixed-continuation P256 evidence for the offline I/S owner."""
++from .inherited_work import Work, BudgetStop, OptimizationDeadline
++from .producer import FamilyEvidence, evaluate_family
++
++__all__ = (
++    "Work", "BudgetStop", "OptimizationDeadline",
++    "FamilyEvidence", "evaluate_family",
++)
+diff --git a/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/h36_p256_fixed_family_v1/common.py b/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/h36_p256_fixed_family_v1/common.py
+new file mode 100644
+--- /dev/null
++++ b/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/h36_p256_fixed_family_v1/common.py
+@@ -0,0 +1,52 @@
++"""Caller-owned work and bounded partial records; no work or clock is constructed."""
++from .inherited_work import Work
++from .selection import need, encode
++
++MAX_TRACE_STEPS = 5200
++
++
++def begin(work, trace, inputs):
++    need(type(trace) is dict and not trace, "FRESH_CALLER_TRACE")
++    trace.update(work=work, inputs=inputs, attempted=[], completed=0,
++        last_value=None, provisional=None, returned=False, primary=None,
++        primary_traceback=None, secondary=[])
++
++
++def entry(work, trace):
++    need(isinstance(work, Work), "PINNED_SHARED_M4_WORK_REQUIRED")
++    need(type(work.limit) is int and 0 <= work.limit <= 100000000
++         and type(work.units) is int and 0 <= work.units <= work.limit
++         and all(type(x) is int and 0 <= x < 1 << 63
++                 for x in (work.calls, work.attempted_units, work.started_ns))
++         and type(work.deadline_ns) is int and work.deadline_ns.bit_length() <= 63
++         and type(work.expired) is bool, "ORIGINAL_FINITE_WORK_STATE")
++    need(type(work.secondary) is list and len(work.secondary) <= 16
++         and all(type(x) is str and len(x) <= 128 for x in work.secondary),
++         "ORIGINAL_SECONDARY_TYPE_CAP")
++    need(type(work.by_kind) is dict and len(work.by_kind) <= 256
++         and type(work.library_observed) is dict and len(work.library_observed) <= 16,
++         "BOUNDED_CALLER_WORK_MAPS")
++    for mapping in (work.by_kind, work.library_observed):
++        need(all(type(k) is str and 1 <= len(k) <= 128 and type(v) is int
++                 and 0 <= v < 1 << 63 for k, v in mapping.items()), "WORK_MAP_FIELDS")
++    need(sum(work.by_kind.values()) == work.units, "NONREFUNDABLE_WORK_LEDGER")
++    work.check()
++    trace["work_before"] = work.snapshot()
++    encode(trace["work_before"], 65536)
++    work.check()
++
++
++def step(work, trace, label, function, units=1):
++    need(len(trace["attempted"]) < MAX_TRACE_STEPS, "TRACE_STEP_CAP")
++    trace["attempted"].append(label)
++    work.check()
++    work.take("h36_p256." + label, units)
++    value = function()
++    trace["last_value"] = value
++    trace["completed"] += 1
++    work.check()
++    return value
++
++
++def fail(trace, error):
++    trace["primary"], trace["primary_traceback"] = error, error.__traceback__
+diff --git a/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/h36_p256_fixed_family_v1/graph_input.py b/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/h36_p256_fixed_family_v1/graph_input.py
+new file mode 100644
+--- /dev/null
++++ b/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/h36_p256_fixed_family_v1/graph_input.py
+@@ -0,0 +1,150 @@
++"""Validate the existing complete H36 graph and decode its saved choices only."""
++from four_modal_joint_v1 import four_contract as old
++from .common import step
++from .selection import decode as json_record, digest, encode, integer, need, sha
++from .source_basis import QUALITY_GENERATION, ORIGINAL_BASIS
++
++MAX_GRAPH_BYTES = 524288
++PLAN_RESERVATION = 2200000
++
++
++def _graph(controller, quality, work, trace):
++    graph = controller.graph
++    need(type(graph) is dict and len(graph) == 7 and set(graph) == {"name", "layers", "initial",
++         "nodes", "profile", "counts", "bindings"}, "EXACT_GRAPH_FIELDS")
++    need(graph["name"] == "h36_is_content_offline_replay"
++         and type(graph["layers"]) is int and graph["layers"] == 37
++         and type(graph["initial"]) is int and graph["initial"] == 0,
++         "ORIGINAL_FIXED_H36_GRAPH")
++    need(type(graph["nodes"]) is list and len(graph["nodes"]) == 2478
++         and type(graph["profile"]) is list and len(graph["profile"]) == 6,
++         "GRAPH_NODE_AND_PROFILE_CAP")
++    keys = ("delta", "rho", "lambda_", "beta", "bound", "reward_bound")
++    need(all(type(x) is float for x in graph["profile"])
++         and graph["profile"] == [old.PROFILE[k] for k in keys], "EXACT_H36_PROFILE")
++    from h36_is_quality_replay_v1.quality_contract import terminal_debit_ticks
++    ids, widths, previous = {}, [0] * 37, None
++    trace["graph_nodes_checked"] = 0
++    for index, node in enumerate(graph["nodes"]):
++        def header():
++            nonlocal previous
++            need(type(node) is dict and len(node) == 6 and set(node) == {"id", "layer", "progress",
++                 "terminal", "wait_fee", "actions"}, "GRAPH_NODE_FIELDS")
++            integer(node["id"], index, index, "ORDERED_NODE_ID")
++            need(type(node["progress"]) is list, "PROGRESS_LIST")
++            p = old.progress(node["progress"])
++            layer = integer(node["layer"], 0, 36, "LAYER")
++            key = (layer, p)
++            need(layer == sum(p) and (previous is None or previous < key),
++                 "COMPLETE_SORTED_PROGRESS_AXIS")
++            previous = key
++            ids[p] = index
++            widths[layer] += 1
++            integer(node["terminal"], -4*old.SCALE, 0, "TRUE_GRAPH_TERMINAL")
++            integer(node["wait_fee"], 0, 4*old.SCALE, "TRUE_GRAPH_WAIT_FEE")
++            need(node["terminal"] == -terminal_debit_ticks(p, quality)
++                 and node["wait_fee"] == old.slot_fee(p, "wait"), "EXACT_TERMINAL_AND_WAIT")
++            need(type(node["actions"]) is list and len(node["actions"]) <= 4,
++                 "FINITE_SERVICE_ACTIONS")
++        step(work, trace, "graph_node", header, 64)
++        trace["graph_nodes_checked"] += 1
++    need(type(controller.ids) is dict and len(controller.ids) == 2478
++         and all(type(k) is tuple and len(k) == 4
++                 and all(type(x) is int and 0 <= x <= 32 for x in k)
++                 and type(v) is int and k in ids and v == ids[k]
++                 for k, v in controller.ids.items()), "COMPLETE_ACTUAL_STATE_MAP")
++    services = 0
++    for node in graph["nodes"]:
++        def edges():
++            p = tuple(node["progress"])
++            for edge in node["actions"]:
++                need(type(edge) is dict and len(edge) == 3 and set(edge) == {"label", "fee", "next"}
++                     and type(edge["label"]) is str and 1 <= len(edge["label"]) <= 32
++                     and edge["label"] in old.NEXT_COST,
++                     "FINITE_ORIGINAL_EDGE_FIELDS")
++                integer(edge["fee"], 0, 4*old.SCALE, "TRUE_SERVICE_FEE")
++                integer(edge["next"], 0, 2477, "EXACT_NEXT_NODE")
++            legal = old.ndu_legal_actions(node["layer"], p, old.FULL_PHYSICAL_COST)
++            expected = [dict(label=label, fee=old.slot_fee(p, label), next=ids[after])
++                        for label, after in legal if label != "wait"]
++            need(encode(node["actions"], 4096) == encode(expected, 4096),
++                 "COMPLETE_ORDERED_ORIGINAL_SERVICES")
++            return len(expected)
++        services += step(work, trace, "graph_edges", edges, 48)
++    counts = dict(states=2478, services=7844, tails=2415, edges=10259,
++                  layer_widths=widths)
++    need(type(graph["counts"]) is dict and len(graph["counts"]) == 5
++         and set(graph["counts"]) == set(counts),
++         "GRAPH_COUNT_FIELDS")
++    for key in ("states", "services", "tails", "edges"):
++        integer(graph["counts"][key], counts[key], counts[key], "GRAPH_COUNT_INTEGER")
++    recorded_widths = graph["counts"]["layer_widths"]
++    need(type(recorded_widths) is list and len(recorded_widths) == 37
++         and all(type(x) is int and 0 <= x <= 81 for x in recorded_widths),
++         "BOUNDED_LAYER_WIDTHS")
++    need(services == 7844 and sum(widths[:-1]) == 2415 and max(widths) == 81
++         and recorded_widths == widths, "FULL_GRAPH_COUNTS")
++    return graph, ids
++
++
++def read_inputs(controller, view, work, trace):
++    from four_modal_ndu_joint_v1.qualified_tail_codec import encode as graph_bytes, decode
++    from h36_is_quality_replay_v1.quality_contract import read_evidence
++    control = controller.joint.control
++    need(control["phase"] == "READY" and controller.generation == QUALITY_GENERATION,
++         "EXACT_READY_OFFLINE_CONTROLLER")
++    need(type(control["plan_tsv"]) is str and 0 < len(control["plan_tsv"]) <= 2097152
++         and type(control["setup_json"]) is str and 0 < len(control["setup_json"]) <= 32768,
++         "BOUNDED_SAVED_TEXT")
++    originals = dict(graph=controller.input_raw,
++        plan=control["plan_tsv"].encode("ascii"), quality=controller.quality.raw,
++        objective=controller.objective_raw, setup=control["setup_json"].encode("ascii"))
++    trace["input_originals"] = originals
++    caps = dict(graph=MAX_GRAPH_BYTES, plan=2097152, quality=131072,
++                objective=65536, setup=32768)
++    for name, raw in originals.items():
++        need(type(raw) is bytes and 0 < len(raw) <= caps[name], "ORIGINAL_INPUT_CAP_" + name)
++    need(sha(originals["graph"]) == view["owner_input_digest"] == controller.input_digest
++         and sha(originals["plan"]) == view["owner_plan_digest"]
++         and json_record(originals["objective"], 65536) == controller.objective
++         and sha(originals["objective"]) == view["run"]["objective"],
++         "SAME_OWNER_GRAPH_PLAN_AND_OBJECTIVE")
++    trace["quality_readback"] = {}
++    quality = read_evidence(originals["quality"], work=work, trace=trace["quality_readback"])
++    scope = quality.document()["scope"]
++    need(quality.digest == controller.quality.digest
++         and all(quality.loss(k) == controller.quality.loss(k) for k in ("image", "speech"))
++         and scope["source_generation"] == QUALITY_GENERATION
++         and scope["basis_generation"] == ORIGINAL_BASIS, "EXACT_RECORDED_QUALITY")
++    def history_bytes():
++        rows = control["slot_records"]
++        need(type(rows) is list and len(rows) == view["slot"] <= 35, "COMPLETE_PAST_SLOT_PREFIX")
++        history = []
++        for text in rows:
++            need(type(text) is str and 0 < len(text) <= 16384, "PAST_SLOT_RECORD_CAP")
++            history.append(json_record(text.encode("ascii"), 16384))
++        for key in ("setup_fee_ticks", "slot_fee_ticks", "terminal_debit_ticks"):
++            integer(control[key], 0, 4*old.SCALE, "PAST_CHARGE_TICKS")
++        return encode(dict(slot=view["slot"], setup_fee_ticks=control["setup_fee_ticks"],
++            slot_fee_ticks=control["slot_fee_ticks"],
++            terminal_debit_ticks=control["terminal_debit_ticks"], slot_records=history), 655360)
++    originals["history"] = step(work, trace, "past_cost_history", history_bytes, 655360)
++    graph, ids = _graph(controller, quality, work, trace)
++    bindings = graph["bindings"]
++    need(type(bindings) is list and len(bindings) == 4
++         and bindings[0] == view["model_generation"]
++         and bindings[2] == view["run"]["objective"], "COMPLETE_GRAPH_BINDING")
++    for item in bindings:
++        digest(item)
++    expected_support = old.digest(dict(requests=controller.registry.support(),
++        graph_bindings=bindings, quality_record_digest=quality.digest,
++        source_generation=QUALITY_GENERATION))
++    need(view["bindings"]["controller"]["support_digest"] == expected_support,
++         "ACTUAL_OWNER_GRAPH_SUPPORT")
++    encoded = step(work, trace, "graph_bytes", lambda: graph_bytes(graph), MAX_GRAPH_BYTES)
++    need(encoded == originals["graph"], "ACTUAL_GRAPH_BYTES_CHANGED")
++    plan = step(work, trace, "whole_saved_plan",
++        lambda: decode(originals["plan"], graph, originals["graph"]), PLAN_RESERVATION)
++    need(plan["precision"] and plan["gap"] <= 1e-8, "ORIGINAL_PLAN_ADMISSION")
++    trace["decoded_saved_plan"] = plan
++    return graph, ids, plan, quality, originals
+diff --git a/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/h36_p256_fixed_family_v1/inherited_work.py b/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/h36_p256_fixed_family_v1/inherited_work.py
+new file mode 100644
+--- /dev/null
++++ b/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/h36_p256_fixed_family_v1/inherited_work.py
+@@ -0,0 +1,87 @@
++"""A shared finite reservation budget and persistent cooperative deadline."""
++from time import monotonic_ns
++from finite_census_interval_v2 import interval_fixed as f, elementary as e
++
++MAX_UNITS = 100_000_000
++MAX_SECONDS = 300
++
++
++class BudgetStop(Exception):
++    pass
++
++
++class OptimizationDeadline(TimeoutError):
++    pass
++
++
++class Work:
++    def __init__(self, limit, deadline_ns):
++        if type(limit) is not int or not 0 <= limit <= MAX_UNITS:
++            raise ValueError("bounded integer operation reservation limit required")
++        if type(deadline_ns) is not int or deadline_ns.bit_length() > 63:
++            raise TypeError("bounded integer monotonic deadline required")
++        self.started_ns = monotonic_ns()
++        if deadline_ns - self.started_ns > MAX_SECONDS * 1_000_000_000:
++            raise ValueError("deadline exceeds the supported 300-second horizon")
++        self.limit, self.deadline_ns = limit, deadline_ns
++        self.units = self.attempted_units = self.calls = 0
++        self.expired = False
++        self.by_kind, self.library_observed, self.secondary = {}, {}, []
++
++    def check(self):
++        if self.expired or monotonic_ns() >= self.deadline_ns:
++            self.expired = True
++            raise OptimizationDeadline("persistent optimization deadline")
++
++    def take(self, kind, units=1):
++        self.check()
++        self.calls += 1
++        self.attempted_units += units
++        if self.units + units > self.limit:
++            raise BudgetStop("reservation exhausted before " + kind)
++        self.units += units
++        self.by_kind[kind] = self.by_kind.get(kind, 0) + units
++
++    def _before(self):
++        return {**{"fixed." + k: v for k, v in f.WORK.items()},
++                **{"elementary." + k: v for k, v in e.WORK.items()}}
++
++    def _observe(self, before):
++        after = self._before()
++        if set(before) != set(after):
++            raise ArithmeticError("pinned library work schema changed")
++        for key, value in after.items():
++            if type(value) is not int or value < before[key]:
++                raise ArithmeticError("library counters were reset or corrupted")
++            self.library_observed[key] = self.library_observed.get(key, 0) + value - before[key]
++
++    def atomic(self, kind, reservation, function, argument):
++        self.take(kind, reservation)
++        before = self._before()
++        primary = None
++        try:
++            result = function(argument)
++        except BaseException as exc:
++            primary = exc
++            raise
++        finally:
++            try:
++                self._observe(before)
++                self.check()
++            except BaseException as secondary:
++                if primary is None:
++                    raise
++                try:
++                    if len(self.secondary) < 16:
++                        self.secondary.append(type(secondary).__name__)
++                except BaseException:
++                    pass
++        return result
++
++    def snapshot(self):
++        return dict(reserved_units=self.units, attempted_units=self.attempted_units,
++            reservation_limit=self.limit, metered_entries=self.calls,
++            by_kind=dict(self.by_kind), library_observed=dict(self.library_observed),
++            elapsed_ns=monotonic_ns() - self.started_ns, deadline_ns=self.deadline_ns,
++            expired=self.expired, secondary_types=tuple(self.secondary),
++            counter_scope="single isolated thread; inherited library is not reset")
+diff --git a/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/h36_p256_fixed_family_v1/numerics.py b/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/h36_p256_fixed_family_v1/numerics.py
+new file mode 100644
+--- /dev/null
++++ b/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/h36_p256_fixed_family_v1/numerics.py
+@@ -0,0 +1,193 @@
++"""One original horizon-one tree call per real slot, with retained local returns."""
++from dataclasses import dataclass, asdict
++from finite_census_interval_v2 import interval_fixed as f, elementary as e
++from causal_information_tree_v1 import tree_contract as c, tree_solver as solver
++from four_modal_joint_v1 import four_contract as old
++from .common import begin, entry, step, fail
++from .policy import validate, policy_record
++from .selection import need, encode, sha
++
++ONE_SLOT_RESERVATION = 200064
++MAX_EVIDENCE_BYTES = 524288
++_COUNTER_KEYS = frozenset((
++    "fixed.integer_square_root_calls", "elementary.h_evaluations",
++    "elementary.cosh_series_terms", "elementary.log_series_terms",
++    "elementary.inverse_calls", "elementary.inverse_point_calls",
++    "elementary.inverse_iterations", "tree.solves", "tree.action_backups",
++    "tree.risk_point_calls", "tree.probability_terms"))
++
++
++@dataclass(frozen=True)
++class PolicyValue:
++    source: object
++    value: object
++    terminal_interval: object
++    policy_raw: bytes
++    evidence_raw: bytes
++    calls: tuple
++    work_snapshot: dict
++    execution_permission: str = "DENY_ALL"
++    scope: str = "DECLARED_COMPLETE_FIXED_SUCCESSFUL_CONTINUATION"
++
++
++def _counters():
++    return {**{"fixed." + k: v for k, v in f.WORK.items()},
++            **{"elementary." + k: v for k, v in e.WORK.items()},
++            **{"tree." + k: v for k, v in solver.WORK.items()}}
++
++
++def _counter_gate(values):
++    need(set(values) == _COUNTER_KEYS, "ORIGINAL_COUNTER_SCHEMA")
++    need(all(type(x) is int and 0 <= x < 1 << 63 for x in values.values()),
++         "FINITE_CUMULATIVE_COUNTERS")
++
++
++def _profile():
++    need(f.BITS == 256 and f.SCALE == 1 << 256 and f.DELTA == f.ONE
++         and f.M.lo == f.M.hi == 4 * f.SCALE and c.MAX_HORIZON == 4,
++         "ORIGINAL_M4_PROFILE")
++    expected = ("3ff0000000000000", "3f947ae147ae147b",
++                "3f747ae147ae147b", "3fb999999999999a", "4010000000000000")
++    need(tuple(old.profile_words()[:5]) == expected
++         and tuple(f.PROFILE_WORDS[k] for k in ("delta", "rho", "lambda", "beta", "M"))
++             == expected, "EXACT_OWNER_PARAMETER_WORDS")
++
++
++def _fee(ticks):
++    need(type(ticks) is int and 0 <= ticks <= 4 * old.SCALE, "TRUE_FEE_TICKS")
++    need(ticks * f.SCALE <= old.SCALE * f.RATE.lo, "TRUE_FEE_DOMAIN")
++    value = f.rational(ticks, old.SCALE)
++    need(type(value) is f.Interval and 0 <= value.lo <= value.hi <= f.RATE.lo,
++         "WHOLE_FEE_INTERVAL_IN_DOMAIN")
++    return value
++
++
++def _atomic(work, record, invoke, argument):
++    """Same pinned Work reservation/observe order; retain actual secondary objects."""
++    work.take("h36_p256.original_tree_slot", ONE_SLOT_RESERVATION)
++    before = work._before()
++    primary = None
++    try:
++        return invoke(argument)
++    except BaseException as error:
++        primary = error
++        raise
++    finally:
++        try:
++            work._observe(before)
++            work.check()
++        except BaseException as secondary:
++            record["secondary"].append((secondary, secondary.__traceback__))
++            if primary is None:
++                raise
++            if len(work.secondary) < 16:
++                work.secondary.append(type(secondary).__name__)
++
++
++def _call(row, value, fee, work, trace):
++    trace["slot_in_progress"] = (row, value, fee)
++    work.take("h36_p256.slot_record", 256)
++    problem = c.Problem(1, (c.Node(None, (c.Action("slot_" + str(row.slot),
++        fee, True, (c.Branch(1, 1, 1),)),)), c.Node(value, ())))
++    record = dict(slot=row.slot, input=problem, solution=None, before=None,
++        after=None, delta=None, reservation=ONE_SLOT_RESERVATION,
++        local_returned=False, outer_completed=False, primary=None,
++        primary_traceback=None, secondary=[])
++    trace["calls"].append(record)
++
++    def invoke(argument):
++        record["before"] = _counters()
++        _counter_gate(record["before"])
++        work.check()
++        trace["solve_attempts"] += 1
++        try:
++            solution = solver.solve(argument)
++            record["solution"], record["local_returned"] = solution, True
++            trace["solve_returns"] += 1
++            return solution
++        except BaseException as error:
++            record["primary"], record["primary_traceback"] = error, error.__traceback__
++            raise
++        finally:
++            try:
++                record["after"] = _counters()
++                _counter_gate(record["after"])
++                need(all(record["after"][k] >= v for k, v in record["before"].items()),
++                     "COUNTERS_RESET_OR_CORRUPTED")
++                record["delta"] = {k:record["after"][k]-v
++                                   for k, v in record["before"].items()}
++            except BaseException as secondary:
++                if record["primary"] is None:
++                    record["primary"] = secondary
++                    record["primary_traceback"] = secondary.__traceback__
++                    raise
++                record["secondary"].append((secondary, secondary.__traceback__))
++
++    try:
++        solution = _atomic(work, record, invoke, problem)
++        record["outer_completed"] = True
++        need(type(solution) is solver.Solution and len(solution.nodes) == 2
++             and solution.policy == (0, None)
++             and solution.nodes[1].value == value
++             and solution.nodes[0].action_values == (solution.nodes[0].value,),
++             "ORIGINAL_SINGLE_POLICY_RESULT")
++        out = solution.nodes[0].value
++        need(type(out) is f.Interval and -4*f.SCALE <= out.lo <= out.hi <= 0,
++             "WHOLE_RETURNED_VALUE_DOMAIN")
++        return out
++    except BaseException as error:
++        if record["primary"] is None:
++            record["primary"], record["primary_traceback"] = error, error.__traceback__
++        raise
++
++
++def _record(record):
++    need(record["local_returned"] and record["outer_completed"]
++         and record["primary"] is None, "COMPLETE_LOCAL_RECORD")
++    out = dict(slot=record["slot"], input=asdict(record["input"]),
++        solution=asdict(record["solution"]), before=record["before"],
++        after=record["after"], delta=record["delta"],
++        reservation=record["reservation"], local_returned=True, outer_completed=True)
++    encode(out, 4096)
++    return out
++
++
++def enclose_policy(policy, *, work, trace):
++    begin(work, trace, (policy,))
++    trace.update(calls=[], solve_attempts=0, solve_returns=0,
++                 terminal_interval=None, current_interval=None, slot_in_progress=None)
++    try:
++        entry(work, trace)
++        step(work, trace, "original_profile", _profile, 16)
++        validate(policy, work, trace)
++        terminal = step(work, trace, "exact_terminal",
++            lambda: f.rational(-policy.terminal_ticks, old.SCALE), 10)
++        trace["terminal_interval"] = trace["current_interval"] = terminal
++        need(type(terminal) is f.Interval and -4*f.SCALE <= terminal.lo <= terminal.hi <= 0,
++             "WHOLE_TERMINAL_DOMAIN")
++        for row in reversed(policy.steps):
++            need(len(trace["calls"]) < 36, "ORIGINAL_SOLVE_CALL_CAP")
++            fee = step(work, trace, "exact_slot_fee", lambda: _fee(row.fee_ticks), 10)
++            value = _call(row, trace["current_interval"], fee, work, trace)
++            trace["current_interval"] = value
++            work.check()
++        raw = step(work, trace, "whole_policy_bytes", lambda: policy_record(policy), 32768)
++        def finish():
++            evidence = encode(dict(schema="hepta.h36-is-p256-complete-path-evidence.v1",
++                policy_sha256=sha(raw), terminal=asdict(terminal),
++                calls=[_record(r) for r in trace["calls"]],
++                solve_attempts=trace["solve_attempts"], solve_returns=trace["solve_returns"],
++                work_before=trace["work_before"], work_after=work.snapshot(),
++                actual_counter_scope="original cumulative M4 and tree counters; never reset",
++                new_model_calls=0, new_native_calls=0), MAX_EVIDENCE_BYTES)
++            result = PolicyValue(policy, trace["current_interval"], terminal, raw,
++                evidence, tuple(trace["calls"]), work.snapshot())
++            trace["provisional"] = result
++            return result
++        out = step(work, trace, "policy_return", finish,
++                   MAX_EVIDENCE_BYTES + 4096*len(trace["calls"]))
++        trace["returned"] = True
++        return out
++    except BaseException as error:
++        fail(trace, error)
++        raise
+diff --git a/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/h36_p256_fixed_family_v1/owner_observation.py b/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/h36_p256_fixed_family_v1/owner_observation.py
+new file mode 100644
+--- /dev/null
++++ b/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/h36_p256_fixed_family_v1/owner_observation.py
+@@ -0,0 +1,105 @@
++"""Observe the exact offline I/S owner; no admission, epoch change or dispatch."""
++from dataclasses import asdict
++from .common import entry
++
++from .selection import (VERSION, MAX_RECORD, MAX_SNAPSHOT, Snapshot,
++                        need, sha, encode, read_snapshot, _step)
++
++
++def capture(controller, *, work, trace):
++    """Capture the audited I/S READY boundary using its same caller-owned Work."""
++    from h36_is_quality_replay_v1.quality_controller import OfflineContentController
++    from four_modal_joint_v1 import four_contract as contract
++    from joint_state_v1.joint_owner import JointOwner
++    need(type(trace) is dict and not trace, "FRESH_CALLER_TRACE")
++    trace.update(work=work, attempted=[], validated_rows=[], last_completed=None,
++                 provisional=None, returned=False, primary=None, primary_traceback=None)
++    try:
++        entry(work, trace)
++        need(type(controller) is OfflineContentController
++             and type(controller.joint.owner) is JointOwner
++             and controller.work is work, "EXACT_OFFLINE_OWNER_AND_SAME_WORK")
++        need(all(callable(getattr(work, name, None))
++                 for name in ("take", "check")), "CALLER_WORK_REQUIRED")
++        joint = controller.joint
++        run_id = joint.frontier.run_id
++        before = _step(work, trace, "owner_before", controller.observe)
++        trace["owner_before"] = before
++        need(len(before["processes"]) == 5 and len(before["operations"]) <= 80
++             and len(before["events"]) <= 4096, "OWNER_OBSERVATION_CAP")
++        before_raw = encode(before, MAX_RECORD)
++        storage = _step(work, trace, "storage_before",
++                        lambda: joint.owner.storage_receipt(run_id))
++        trace["storage_before"] = storage
++        control = joint.control
++        need(control["phase"] == "READY" and 0 <= control["slot"] < 36,
++             "READY_DECISION_BOUNDARY")
++        slot = control["slot"]
++        p = contract.progress(control["progress"])
++        tail = control["tail_mode"]
++        legal = contract.ndu_legal_actions(slot, p, contract.FULL_PHYSICAL_COST, tail)
++        actions = []
++        for index, (label, after) in enumerate(legal):
++            def one(label=label, after=after):
++                quote = dict(zip(contract.AXES, contract.NEXT_COST[label]))
++                if label != "wait":
++                    kind, action = label.split(".")
++                    member = joint.members[kind]
++                    need(member.adapter.quote(action, member.payload) == quote,
++                         "ACTUAL_ADAPTER_QUOTE")
++                row = dict(action="TAIL" if label == "wait" else label,
++                    progress_after=list(after), quote=quote,
++                    slot_fee_ticks=contract.slot_fee(p, label),
++                    tail_after=label == "wait",
++                    tail_remaining=36-slot-1 if label == "wait" else 0)
++                trace["validated_rows"].append(row)
++                return row
++            actions.append(_step(work, trace, "quote_" + str(index), one))
++        frontiers = {"controller": asdict(joint.frontier)}
++        bindings = {"controller": asdict(joint.binding)}
++        for kind in contract.KINDS:
++            frontiers[kind] = asdict(joint.members[kind].frontier)
++            bindings[kind] = asdict(joint.members[kind].binding)
++        value = dict(schema=VERSION, source_profile=control["profile"],
++            run=before["run"], frontiers=frontiers, bindings=bindings, storage=storage,
++            slot=slot, progress=list(p), tail_mode=tail,
++            model_generation=controller.registry.generation,
++            resource_digest=controller.registry.resource_digest,
++            request_support_digest=contract.digest(controller.registry.support()),
++            owner_input_digest=controller.input_digest,
++            owner_plan_digest=control["plan_digest"],
++            owner_readback_digest=sha(before_raw), legal_actions=actions)
++        after = _step(work, trace, "owner_after", controller.observe)
++        trace["owner_after"] = after
++        storage_after = _step(work, trace, "storage_after",
++                              lambda: joint.owner.storage_receipt(run_id))
++        trace["storage_after"] = storage_after
++        need(encode(after, MAX_RECORD) == before_raw and storage_after == storage,
++             "OWNER_CHANGED_DURING_OBSERVATION")
++        raw = _step(work, trace, "snapshot_encode", lambda: encode(value, MAX_SNAPSHOT))
++        result = Snapshot(raw, sha(raw))
++        trace["provisional"] = result
++        _step(work, trace, "snapshot_contract", lambda: read_snapshot(result))
++        work.check()
++        trace["returned"] = True
++        return result
++    except BaseException as exc:
++        trace["primary"], trace["primary_traceback"] = exc, exc.__traceback__
++        raise
++
++
++def require_current(controller, snapshot, *, work, trace):
++    """For a new decision only. Historical replay must not call this method."""
++    need(type(trace) is dict and not trace, "FRESH_CALLER_TRACE")
++    trace.update(work=work, source=snapshot, capture={}, returned=False, primary=None, primary_traceback=None)
++    try:
++        work.check()
++        read_snapshot(snapshot)
++        current = capture(controller, work=work, trace=trace["capture"])
++        need(current == snapshot, "STALE_PRE_FRONTIER_OR_OWNER_OBSERVATION")
++        work.check()
++        trace["returned"] = True
++        return current
++    except BaseException as exc:
++        trace["primary"], trace["primary_traceback"] = exc, exc.__traceback__
++        raise
+diff --git a/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/h36_p256_fixed_family_v1/policy.py b/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/h36_p256_fixed_family_v1/policy.py
+new file mode 100644
+--- /dev/null
++++ b/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/h36_p256_fixed_family_v1/policy.py
+@@ -0,0 +1,118 @@
++"""A complete finite deterministic continuation; all original slot charges remain."""
++from dataclasses import dataclass, asdict
++from four_modal_joint_v1 import four_contract as old
++from .selection import digest, encode, integer, need, MAX_POLICY
++from .common import step
++
++POLICY_SCHEMA = "hepta.h36-is-fixed-path.v1"
++
++
++@dataclass(frozen=True)
++class FrozenStep:
++    slot: int
++    before: tuple
++    action: str
++    after: tuple
++    tail_after: bool
++    fee_ticks: int
++    quote: tuple
++
++
++@dataclass(frozen=True)
++class FrozenPolicy:
++    start_slot: int
++    start_progress: tuple
++    start_tail: bool
++    steps: tuple
++    terminal_ticks: int
++    objective_digest: str
++    quality_digest: str
++    snapshot_digest: str
++    plan_digest: str
++
++
++def _progress(value):
++    need(type(value) is tuple, "TUPLE_PROGRESS")
++    return old.progress(value)
++
++
++def validate(policy, work, trace):
++    step(work, trace, "policy_type", lambda: need(type(policy) is FrozenPolicy,
++                                                "FROZEN_POLICY_TYPE"))
++    def header():
++        integer(policy.start_slot, 0, 35, "START_SLOT")
++        _progress(policy.start_progress)
++        need(type(policy.start_tail) is bool, "START_TAIL")
++        need(type(policy.steps) is tuple
++             and len(policy.steps) == 36 - policy.start_slot, "COMPLETE_REMAINING_CLOCK")
++        integer(policy.terminal_ticks, 0, 4 * old.SCALE, "TRUE_TERMINAL_TICKS")
++        for value in (policy.objective_digest, policy.quality_digest,
++                      policy.snapshot_digest, policy.plan_digest):
++            digest(value)
++    step(work, trace, "policy_header", header, 16)
++    progress, tail = policy.start_progress, policy.start_tail
++    for offset, row in enumerate(policy.steps):
++        def one():
++            need(type(row) is FrozenStep, "FROZEN_STEP_TYPE")
++            slot = policy.start_slot + offset
++            integer(row.slot, 0, 35, "STEP_SLOT")
++            need(row.slot == slot and _progress(row.before) == progress,
++                 "STEP_SOURCE_CLOCK")
++            _progress(row.after)
++            need(type(row.action) is str and type(row.tail_after) is bool,
++                 "STEP_ACTION_TYPE")
++            legal = old.ndu_legal_actions(slot, progress, old.FULL_PHYSICAL_COST, tail)
++            need((row.action, row.after) in legal, "REAL_LEGAL_ACTION")
++            need(row.tail_after == (row.action == "wait"), "ABSORBING_TAIL")
++            integer(row.fee_ticks, 0, 4 * old.SCALE, "TRUE_FEE_TICKS")
++            need(row.fee_ticks == old.slot_fee(progress, row.action),
++                 "EXACT_ORIGINAL_FEE")
++            need(type(row.quote) is tuple and len(row.quote) == 4,
++                 "FOUR_AXIS_QUOTE")
++            for value, maximum in zip(row.quote, old.FULL_PHYSICAL_COST):
++                integer(value, 0, maximum, "QUOTE_INTEGER")
++            need(row.quote == old.NEXT_COST[row.action], "ORIGINAL_PHYSICAL_QUOTE")
++            return row.after, row.tail_after
++        progress, tail = step(work, trace, "policy_step", one, 32)
++    need(len(policy.steps) > 0, "NONEMPTY_REMAINING_PATH")
++    return progress
++
++
++def policy_record(policy):
++    return encode(dict(schema=POLICY_SCHEMA, purpose="OFFLINE_REPLAY_SUPERVISION_ONLY",
++        source_authentication=False, stochastic_failures_modeled=False,
++        definition="complete reachable path under the declared frozen successful model",
++        policy=asdict(policy)), MAX_POLICY)
++
++
++def freeze_paths(snapshot, view, graph, ids, plan, quality, work, trace):
++    """Use old choice fields only; no old numerical endpoint is consumed."""
++    from four_modal_ndu_joint_v1.controller_state import choose
++    from h36_is_quality_replay_v1.quality_contract import terminal_debit_ticks
++    start, initial, initial_tail = view["slot"], tuple(view["progress"]), view["tail_mode"]
++    policies = []
++    for legal in view["legal_actions"]:
++        p, tail, rows = initial, initial_tail, []
++        first = "wait" if legal["action"] == "TAIL" else legal["action"]
++        for slot in range(start, 36):
++            def append():
++                nonlocal p, tail
++                if slot == start:
++                    options = old.ndu_legal_actions(slot, p, old.FULL_PHYSICAL_COST, tail)
++                    matches = [after for label, after in options if label == first]
++                    need(len(matches) == 1, "FIRST_ACTION_AVAILABLE")
++                    label, after, next_tail = first, matches[0], first == "wait"
++                else:
++                    label, after, next_tail = choose(graph, ids, plan, slot, p, tail)
++                row = FrozenStep(slot, p, label, after, next_tail,
++                    old.slot_fee(p, label), old.NEXT_COST[label])
++                rows.append(row)
++                p, tail = after, next_tail
++                return row
++            step(work, trace, "freeze_slot", append, 32)
++        result = FrozenPolicy(start, initial, initial_tail, tuple(rows),
++            terminal_debit_ticks(p, quality), view["run"]["objective"],
++            quality.digest, snapshot.digest, view["owner_plan_digest"])
++        step(work, trace, "freeze_policy", lambda: policies.append(result), 8)
++    need(1 <= len(policies) <= 5, "COMPLETE_FIRST_ACTION_FAMILY")
++    return tuple(policies)
+diff --git a/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/h36_p256_fixed_family_v1/producer.py b/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/h36_p256_fixed_family_v1/producer.py
+new file mode 100644
+--- /dev/null
++++ b/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/h36_p256_fixed_family_v1/producer.py
+@@ -0,0 +1,161 @@
++"""Read-only P256 complete continuation family on the exact offline I/S owner."""
++from dataclasses import dataclass
++from four_modal_joint_v1 import four_contract as old
++from .common import begin, entry, step, fail
++from .graph_input import MAX_GRAPH_BYTES, read_inputs
++from .numerics import enclose_policy
++from .owner_observation import capture, require_current
++from .policy import freeze_paths
++from .selection import ActionValue, Target, encode, need, read_snapshot, select, sha
++from .source_basis import verify_sources
++
++MAX_ORIGINAL_BYTES = 8 * 1024 * 1024
++MAX_ORIGINAL_FILES = 24
++
++
++@dataclass(frozen=True)
++class FamilyEvidence:
++    snapshot: object
++    target: object
++    action_values: tuple
++    decision: object
++    originals: tuple
++    source_generation: str
++    work_snapshot: dict
++    execution_permission: str = "DENY_ALL"
++    calibration_error: object = None
++    full_online_net_value: object = None
++
++
++def _retain(trace, name, raw, maximum):
++    trace["pending_original"] = (name, raw)
++    need(type(raw) is bytes and 0 < len(raw) <= maximum, "ORIGINAL_BYTES_CAP_" + name)
++    need(len(trace["originals"]) < MAX_ORIGINAL_FILES
++         and all(key != name for key, _ in trace["originals"]), "UNIQUE_ORIGINAL_SET")
++    need(trace["original_bytes"] + len(raw) <= MAX_ORIGINAL_BYTES, "ORIGINAL_TOTAL_CAP")
++    trace["originals"].append((name, raw))
++    trace["original_bytes"] += len(raw)
++    trace["pending_original"] = None
++
++
++def _target(view, snapshot, policies, values, source, originals):
++    family = dict(schema="hepta.h36-is-explicit-path-family.v1",
++        source_snapshot_digest=snapshot.digest,
++        members=[dict(action=legal["action"], policy_digest=sha(value.policy_raw))
++                 for legal, value in zip(view["legal_actions"], values)])
++    family_digest = sha(encode(family, 65536))
++    law = dict(schema="hepta.h36-is-declared-successful-law.v1",
++        complete_path_family=family_digest, quality_digest=policies[0].quality_digest,
++        condition="same frozen parameters and recorded I/S outputs; every service succeeds",
++        stochastic_failure_calibrated=False, natural_future_law_covered=False)
++    fee = dict(schema="hepta.h36-is-original-fee-clock.v1", scale=old.SCALE,
++        horizon=36, from_slot=view["slot"], profile_words=old.profile_words(),
++        graph_sha256=sha(originals["graph"]), setup_receipt_sha256=sha(originals["setup"]),
++        past_same_owner_cost_history_sha256=sha(originals["history"]),
++        timing="one old slot_fee per actual remaining slot; cleanup/close in terminal once",
++        historical_setup_and_slot_fees_retained=True, historical_fees_redebited=False,
++        recorded_quality_source_cost_rebased=False,
++        extra_host_work_in_original_tariff=False)
++    report = dict(schema="hepta.h36-is-p256-path-value-definition.v1",
++        objective=view["run"]["objective"], quality_digest=policies[0].quality_digest,
++        purpose="OFFLINE_REPLAY_SUPERVISION_ONLY", encoding="integer_over_2_power_256",
++        full_terminal_domain=[-4, 0], actual_remaining_slots=36-view["slot"],
++        original_plan_endpoint_use=False, full_policy_optimum_claim=False)
++    target = Target(view["run"]["objective"], sha(encode(law, 65536)),
++        sha(encode(fee, 65536)), sha(encode(report, 65536)), family_digest, source, 36)
++    return target, dict(family=family, law=law, fee_clock=fee, report=report)
++
++
++def evaluate_family(controller, *, expected_source_generation, work, trace):
++    """Observe and select; never mutate the owner or call a decoder/native runner."""
++    begin(work, trace, (controller, expected_source_generation))
++    trace.update(originals=[], original_bytes=0, pending_original=None,
++        capture_before={}, capture_after={}, policy_traces=[], values=[],
++        solver_attempts=0, solver_returns=0, selection={})
++    try:
++        entry(work, trace)
++        source_before = verify_sources(expected_source_generation, work, trace)
++        _retain(trace, "source_before.json", source_before, 65536)
++        snapshot = step(work, trace, "owner_capture_before",
++            lambda: capture(controller, work=work, trace=trace["capture_before"]), 2*1024*1024)
++        view = step(work, trace, "frozen_snapshot", lambda: read_snapshot(snapshot), 64)
++        trace["snapshot"] = snapshot
++        _retain(trace, "snapshot.json", snapshot.raw, 65536)
++        owner_before = encode(trace["capture_before"]["owner_before"], 524288)
++        _retain(trace, "owner_before.json", owner_before, 524288)
++        graph, ids, plan, quality, originals = read_inputs(controller, view, work, trace)
++        for name, maximum in (("graph", MAX_GRAPH_BYTES), ("plan", 2097152),
++                              ("quality", 131072), ("objective", 65536), ("setup", 32768),
++                              ("history", 655360)):
++            _retain(trace, name + (".tsv" if name in ("graph", "plan") else ".json"),
++                    originals[name], maximum)
++        policies = freeze_paths(snapshot, view, graph, ids, plan, quality, work, trace)
++        trace["policies"] = policies
++        for index, policy in enumerate(policies):
++            local = {}
++            trace["policy_traces"].append(local)
++            try:
++                value = enclose_policy(policy, work=work, trace=local)
++            finally:
++                trace["solver_attempts"] = sum(x.get("solve_attempts", 0)
++                                                for x in trace["policy_traces"])
++                trace["solver_returns"] = sum(x.get("solve_returns", 0)
++                                               for x in trace["policy_traces"])
++            trace["values"].append(value)
++            need(trace["solver_attempts"] <= 180, "FULL_FAMILY_CALL_CAP")
++            _retain(trace, "policy_" + str(index) + ".json", value.policy_raw, 32768)
++            _retain(trace, "numeric_" + str(index) + ".json", value.evidence_raw, 524288)
++            work.check()
++        values = tuple(trace["values"])
++        source_after = verify_sources(expected_source_generation, work, trace)
++        _retain(trace, "source_after.json", source_after, 65536)
++        need(source_after == source_before, "SOURCE_CHANGED_DURING_EVALUATION")
++        step(work, trace, "owner_capture_after",
++            lambda: require_current(controller, snapshot, work=work,
++                trace=trace["capture_after"]), 2*1024*1024)
++        after_capture = trace["capture_after"]["capture"]
++        owner_after = encode(after_capture["owner_after"], 524288)
++        _retain(trace, "owner_after.json", owner_after, 524288)
++        need(owner_after == owner_before and controller.quality.raw == originals["quality"]
++             and controller.objective_raw == originals["objective"]
++             and controller.input_raw == originals["graph"]
++             and controller.joint.control["plan_tsv"].encode("ascii") == originals["plan"],
++             "ORIGINALS_CHANGED_DURING_EVALUATION")
++        target, definitions = step(work, trace, "family_definition",
++            lambda: _target(view, snapshot, policies, values, expected_source_generation, originals),
++            2*1024*1024)
++        rows = step(work, trace, "action_value_rows", lambda: tuple(
++            ActionValue(legal["action"], value.value.lo, value.value.hi,
++                value.policy_raw, sha(value.evidence_raw))
++            for legal, value in zip(view["legal_actions"], values)), 5*524288+65536)
++        def record_bytes():
++            record = dict(schema="hepta.h36-is-p256-fixed-family-producer.v1",
++                definitions=definitions, source_generation=expected_source_generation,
++                source_snapshot_digest=snapshot.digest,
++                originals=[dict(name=name, bytes=len(raw), sha256=sha(raw))
++                           for name, raw in trace["originals"]],
++                actual_original_solve_attempts=trace["solver_attempts"],
++                actual_original_solve_returns=trace["solver_returns"],
++                each_call_reservation=200064, maximum_original_calls=180,
++                new_model_calls=0, new_native_calls=0,
++                actor_information="offline recorded I/S reconstruction targets and outputs",
++                authority="DENY_ALL", full_host_cost=None, full_policy_regret=None,
++                historical_owner_not_migrated=True, storage_admission_proven=False)
++            return encode(record, 65536)
++        producer_raw = step(work, trace, "producer_record", record_bytes,
++                            MAX_ORIGINAL_BYTES+65536)
++        _retain(trace, "producer.json", producer_raw, 65536)
++        decision = step(work, trace, "selection_record", lambda: select(
++            snapshot, target, rows, producer_raw, work=work, trace=trace["selection"]), 1048576)
++        _retain(trace, "decision.json", decision.raw, 524288)
++        def finish():
++            result = FamilyEvidence(snapshot, target, rows, decision, tuple(trace["originals"]),
++                                    expected_source_generation, work.snapshot())
++            trace["provisional"] = result
++            return result
++        result = step(work, trace, "family_return", finish, 64)
++        trace["returned"] = True
++        return result
++    except BaseException as error:
++        fail(trace, error)
++        raise
+diff --git a/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/h36_p256_fixed_family_v1/selection.py b/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/h36_p256_fixed_family_v1/selection.py
+new file mode 100644
+--- /dev/null
++++ b/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/h36_p256_fixed_family_v1/selection.py
+@@ -0,0 +1,284 @@
++"""Explicit I/S offline M4 family records; old v2 and actual dispatch remain unchanged."""
++from dataclasses import dataclass
++import base64
++import hashlib
++import json
++
++VERSION = "hepta.h36-is-p256-fixed-family-selection.v1"
++SCALE = 1 << 256
++MAX_SNAPSHOT = 65_536
++MAX_SOURCE = 65_536
++MAX_POLICY = 32_768
++MAX_RECORD = 524_288
++
++
++def need(condition, code):
++    if not condition:
++        raise ValueError(code)
++
++
++def sha(raw):
++    return hashlib.sha256(raw).hexdigest()
++
++
++def digest(value):
++    need(type(value) is str and len(value) == 64
++         and all(x in "0123456789abcdef" for x in value), "DIGEST")
++    return value
++
++
++def integer(value, low, high, code):
++    need(type(value) is int and low <= value <= high, code)
++    return value
++
++
++def encode(value, limit):
++    raw = json.dumps(value, sort_keys=True, separators=(",", ":"),
++                     ensure_ascii=True, allow_nan=False).encode("ascii")
++    need(len(raw) <= limit, "RECORD_CAP_UNSUPPORTED")
++    return raw
++
++
++def decode(raw, limit):
++    need(type(raw) is bytes and 0 < len(raw) <= limit, "BYTE_CAP")
++    value = json.loads(raw.decode("ascii"))
++    need(encode(value, limit) == raw, "NONCANONICAL_RECORD")
++    return value
++
++
++@dataclass(frozen=True)
++class Snapshot:
++    raw: bytes
++    digest: str
++
++
++@dataclass(frozen=True)
++class ActionValue:
++    action: str
++    lower: int
++    upper: int
++    lower_policy: bytes
++    fixed_continuation_evidence_digest: str
++
++
++@dataclass(frozen=True)
++class Target:
++    objective_digest: str
++    law_digest: str
++    fee_clock_digest: str
++    report_definition_digest: str
++    frozen_continuation_family_digest: str
++    producer_source_digest: str
++    horizon_slots: int
++
++
++@dataclass(frozen=True)
++class Decision:
++    raw: bytes
++    digest: str
++
++
++def read_snapshot(snapshot):
++    from four_modal_joint_v1 import four_contract as contract
++    need(type(snapshot) is Snapshot, "SNAPSHOT_TYPE")
++    need(type(snapshot.raw) is bytes and 0 < len(snapshot.raw) <= MAX_SNAPSHOT
++         and sha(snapshot.raw) == digest(snapshot.digest), "SNAPSHOT_IDENTITY")
++    value = decode(snapshot.raw, MAX_SNAPSHOT)
++    need(set(value) == {"schema", "source_profile", "run", "frontiers",
++         "bindings", "storage", "slot", "progress", "tail_mode",
++         "model_generation", "resource_digest", "request_support_digest",
++         "owner_input_digest", "owner_plan_digest", "owner_readback_digest",
++         "legal_actions"}, "SNAPSHOT_FIELDS")
++    need(value["schema"] == VERSION, "SNAPSHOT_VERSION")
++    integer(value["slot"], 0, 35, "SLOT")
++    need(type(value["tail_mode"]) is bool, "TAIL_TYPE")
++    p = contract.progress(value["progress"])
++    need(value["source_profile"] == "hepta.h36-is-content-offline-replay.v1",
++         "EXACT_OFFLINE_IS_SOURCE_PROFILE")
++    names = ("controller", *contract.KINDS)
++    run = value["run"]
++    need(type(run) is dict and set(run) == {"run_id", "objective", "initial",
++         "remaining", "maximum_operations", "used_operations"}, "RUN_FIELDS")
++    need(type(run["run_id"]) is str and 1 <= len(run["run_id"]) <= 96
++         and all(c in "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_.:-"
++                 for c in run["run_id"]), "RUN_ID")
++    digest(run["objective"])
++    need(type(run["maximum_operations"]) is int and run["maximum_operations"] == 80
++         and type(run["used_operations"]) is int
++         and run["used_operations"] == 1 + value["slot"] + sum(p), "READY_OWNER_OPS")
++    for key, expected in (("initial", contract.FULL_PHYSICAL_COST),
++                          ("remaining", contract.remaining(p, contract.FULL_PHYSICAL_COST))):
++        need(encode(run[key], MAX_SNAPSHOT) ==
++             encode(dict(zip(contract.AXES, expected)), MAX_SNAPSHOT), "OWNER_BALANCE")
++    for name in ("model_generation", "resource_digest", "request_support_digest",
++                 "owner_input_digest", "owner_plan_digest", "owner_readback_digest"):
++        digest(value[name])
++    need(type(value["frontiers"]) is dict and type(value["bindings"]) is dict
++         and set(value["frontiers"]) == set(names)
++         and set(value["bindings"]) == set(names), "ALL_FIVE_MEMBERS")
++    for name in names:
++        frontier, binding = value["frontiers"][name], value["bindings"][name]
++        need(type(frontier) is dict and set(frontier) ==
++             {"run_id", "process_id", "epoch", "revision", "state_digest"},
++             "FRONTIER_FIELDS")
++        need(frontier["run_id"] == run["run_id"] and frontier["process_id"] == name,
++             "FRONTIER_RUN_MEMBER")
++        integer(frontier["epoch"], 0, (1 << 63)-1, "FRONTIER_EPOCH")
++        integer(frontier["revision"], 0, 80, "FRONTIER_REVISION")
++        need(frontier["revision"] == (1+value["slot"] if name == "controller"
++             else p[contract.KINDS.index(name)]), "FRONTIER_PROGRESS")
++        digest(frontier["state_digest"])
++        need(type(binding) is dict and set(binding) ==
++             {"model_generation", "objective_digest", "legal_actions_digest",
++              "support_digest", "resource_profile_digest"}, "BINDING_FIELDS")
++        for item in binding.values():
++            digest(item)
++        need(binding["model_generation"] == value["model_generation"]
++             and binding["objective_digest"] == run["objective"]
++             and binding["resource_profile_digest"] == value["resource_digest"],
++             "COMMON_OWNER_BINDINGS")
++    storage = value["storage"]
++    need(type(storage) is dict and set(storage) == {"maximum_bytes", "retained_bytes",
++         "snapshot_bytes", "unacknowledged_emission_bytes",
++         "physical_database_size_is_not_retained_payload_bytes"}, "STORAGE_FIELDS")
++    for name in ("maximum_bytes", "retained_bytes", "snapshot_bytes",
++                 "unacknowledged_emission_bytes"):
++        integer(storage[name], 0, 64*1024*1024, "STORAGE_INTEGER")
++    need(storage["maximum_bytes"] == 64*1024*1024
++         and storage["retained_bytes"] <= storage["maximum_bytes"]
++         and storage["snapshot_bytes"] + storage["unacknowledged_emission_bytes"] ==
++             storage["retained_bytes"]
++         and storage["physical_database_size_is_not_retained_payload_bytes"] is True,
++         "STORAGE_LEDGER")
++    legal = contract.ndu_legal_actions(value["slot"], p,
++                                      contract.FULL_PHYSICAL_COST, value["tail_mode"])
++    expected = []
++    for label, after in legal:
++        tail = label == "wait"
++        expected.append(dict(action="TAIL" if tail else label,
++            progress_after=list(after), quote=dict(zip(contract.AXES,
++                contract.NEXT_COST[label])), slot_fee_ticks=contract.slot_fee(p, label),
++            tail_after=tail, tail_remaining=36-value["slot"]-1 if tail else 0))
++    need(encode(value["legal_actions"], MAX_SNAPSHOT) == encode(expected, MAX_SNAPSHOT),
++         "COMPLETE_ORDERED_LEGAL_SET")
++    return value
++
++
++def _step(work, trace, kind, function):
++    trace["attempted"].append(kind)
++    work.take("four_selection." + kind)
++    value = function()
++    trace["last_completed"] = kind
++    trace["last_result"] = value
++    work.check()
++    return value
++
++def _pick(snapshot, target, values, producer_record, work, trace):
++    view = _step(work, trace, "snapshot", lambda: read_snapshot(snapshot))
++    need(type(target) is Target, "TARGET_TYPE")
++    need(set(vars(target)) == set(Target.__dataclass_fields__), "TARGET_FIELDS")
++    target_data = {name: digest(value) for name, value in vars(target).items()
++                   if name != "horizon_slots"}
++    need(type(target.horizon_slots) is int and target.horizon_slots == 36,
++         "SAME_FIXED_H36_HORIZON")
++    target_data["horizon_slots"] = target.horizon_slots
++    need(target.objective_digest == view["run"]["objective"],
++         "OBJECTIVE_REBIND_REQUIRED")
++    need(type(values) is tuple and len(values) == len(view["legal_actions"]),
++         "ALL_LEGAL_ACTION_INTERVALS_REQUIRED")
++    need(type(producer_record) is bytes and 0 < len(producer_record) <= MAX_SOURCE,
++         "COMPLETE_PRODUCER_RECORD_REQUIRED")
++    rows = []
++    for position, (value, legal) in enumerate(zip(values, view["legal_actions"])):
++        def one(value=value, legal=legal):
++            need(type(value) is ActionValue and value.action == legal["action"],
++                 "ACTION_ORDER_OR_COVERAGE")
++            lo = integer(value.lower, -4 * SCALE, 0, "P256_LOWER")
++            hi = integer(value.upper, lo, 0, "P256_UPPER")
++            need(type(value.lower_policy) is bytes
++                 and 0 < len(value.lower_policy) <= MAX_POLICY,
++                 "WHOLE_LOWER_POLICY_REQUIRED")
++            row = dict(action=value.action, lower=lo, upper=hi,
++                lower_policy_b64=base64.b64encode(value.lower_policy).decode("ascii"),
++                lower_policy_digest=sha(value.lower_policy),
++                fixed_continuation_evidence_digest=digest(value.fixed_continuation_evidence_digest))
++            trace["validated_rows"].append(row)
++            return row
++        rows.append(_step(work, trace, "action_" + str(position), one))
++    selected = max(range(len(rows)), key=lambda index: rows[index]["lower"])
++    lower, upper = rows[selected]["lower"], max(row["upper"] for row in rows)
++    need(upper >= lower, "REVERSED_COMPLETE_BOUNDS")
++    record = dict(schema=VERSION, source_snapshot=view,
++        source_snapshot_digest=snapshot.digest, target=target_data,
++        interval_encoding="signed_integer_over_2_power_256",
++        bound=4, actions=rows, selected_index=selected,
++        selected_action=rows[selected]["action"],
++        selected_whole_policy_digest=rows[selected]["lower_policy_digest"],
++        selected_policy_lower=lower, frozen_family_upper=upper,
++        conditional_frozen_family_gap=upper-lower,
++        producer_record_b64=base64.b64encode(producer_record).decode("ascii"),
++        producer_record_digest=sha(producer_record),
++        scope="ONE_FROZEN_CONTINUATION_PER_LEGAL_FIRST_ACTION",
++        target_matches_owner_objective=(
++            target.objective_digest == view["run"]["objective"]),
++        execution_permission="DENY_ALL", global_policy_gap=None,
++        physical_regret_bound=None, continuation_from_slot=view["slot"],
++        calibration_error=None, full_host_cost=None,
++        storage_admission_proven=False)
++    raw = _step(work, trace, "encode", lambda: encode(record, MAX_RECORD))
++    result = Decision(raw, sha(raw))
++    trace["provisional"] = result
++    _step(work, trace, "final", lambda: None)
++    return result
++
++
++def select(snapshot, target, values, producer_record, *, work, trace):
++    """Bounds concern the same frozen policy per row, never the full policy optimum."""
++    need(type(trace) is dict and not trace, "FRESH_CALLER_TRACE")
++    trace.update(work=work, attempted=[], validated_rows=[], last_completed=None,
++                 provisional=None, returned=False, primary=None,
++                 primary_traceback=None, inputs=(snapshot, target, values, producer_record))
++    try:
++        need(all(callable(getattr(work, name, None))
++                 for name in ("take", "check")), "CALLER_WORK_REQUIRED")
++        work.check()
++        result = _pick(snapshot, target, values, producer_record, work, trace)
++        trace["returned"] = True
++        return result
++    except BaseException as exc:
++        trace["primary"], trace["primary_traceback"] = exc, exc.__traceback__
++        raise
++
++
++def replay(decision, *, work, trace):
++    """Check one historical record; never substitute a restored management epoch."""
++    need(type(trace) is dict and not trace, "FRESH_CALLER_TRACE")
++    trace.update(work=work, stage="decode", selection={}, returned=False,
++                 primary=None, primary_traceback=None, source=decision)
++    try:
++        work.take("four_selection.replay_decode")
++        need(type(decision) is Decision, "DECISION_TYPE")
++        need(type(decision.raw) is bytes and len(decision.raw) <= MAX_RECORD,
++             "DECISION_CAP")
++        need(sha(decision.raw) == digest(decision.digest), "DECISION_IDENTITY")
++        row = decode(decision.raw, MAX_RECORD)
++        need(row.get("schema") == VERSION and type(row.get("actions")) is list
++             and 1 <= len(row["actions"]) <= 5, "DECISION_VERSION")
++        raw = encode(row["source_snapshot"], MAX_SNAPSHOT)
++        snapshot = Snapshot(raw, row["source_snapshot_digest"])
++        target = Target(**row["target"])
++        values = tuple(ActionValue(item["action"], item["lower"], item["upper"],
++            base64.b64decode(item["lower_policy_b64"], validate=True),
++            item["fixed_continuation_evidence_digest"]) for item in row["actions"])
++        source = base64.b64decode(row["producer_record_b64"], validate=True)
++        trace["stage"] = "selection"
++        result = select(snapshot, target, values, source, work=work,
++                        trace=trace["selection"])
++        need(result == decision, "HISTORICAL_REPLAY_MISMATCH")
++        trace["provisional"] = result
++        work.check()
++        trace["returned"], trace["stage"] = True, "returned"
++        return result
++    except BaseException as exc:
++        trace["primary"], trace["primary_traceback"] = exc, exc.__traceback__
++        raise
+diff --git a/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/h36_p256_fixed_family_v1/source_basis.py b/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/h36_p256_fixed_family_v1/source_basis.py
+new file mode 100644
+--- /dev/null
++++ b/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/h36_p256_fixed_family_v1/source_basis.py
+@@ -0,0 +1,69 @@
++"""Exact loaded-source identities; identity is not calibration or authentication."""
++import importlib
++from pathlib import Path
++from .common import step
++from .selection import digest, encode, need, sha
++
++SOURCE_FILES = ("__init__.py", "common.py", "graph_input.py", "inherited_work.py",
++    "numerics.py", "owner_observation.py", "policy.py", "producer.py",
++    "selection.py", "source_basis.py")
++QUALITY_GENERATION = "83080e8c46ffbc6e43d997aad19ce56a6f492743775fabfc716a3e019d054e66"
++ORIGINAL_BASIS = "7674e60ac5897df5946c856dc40898416af1364bce6006c10b4523050a62c535"
++NUMERIC_PINS = {
++    "causal_information_tree_v1": "951fb8d0ed5307a54735732ff4ab2bc49c3993af623fd2dce451a5268c74aeb5",
++    "causal_information_tree_v1.tree_contract": "0b74ac4a3422f841d1ee8bab09096d8cce34a3259c38f3cf1f631aa7e10b849b",
++    "causal_information_tree_v1.tree_solver": "f0e8a86f1a599b40d201bccf504a2e3884e3c5de87a33743181cac81dc834ed4",
++    "finite_census_interval_v2": "4a9eb6400ec935af0ab3557639ac74c961c74276380644c913256605b6086fbe",
++    "finite_census_interval_v2.interval_fixed": "d68df2c2bf362c7e3bece5b2a5beb6d828573f36b7ca77fb5c89883d521ece05",
++    "finite_census_interval_v2.elementary": "c489e78bc1a1ffe638ce1c78d96e49e8c594f0527ae28811c7871f47872d0c2c",
++}
++
++
++def verify_sources(expected, work, trace):
++    """Two bounded read passes in the producer, without invoking any model."""
++    from h36_is_quality_replay_v1 import quality_basis as original
++    from h36_is_quality_replay_v1.quality_contract import begin, failed
++    digest(expected)
++    passes = trace.setdefault("source_passes", [])
++    need(len(passes) < 2, "SOURCE_PASS_CAP")
++    work.take("h36_p256.source_bytes_reservation", 4*1024*1024)
++    record = dict(files=[], numeric=[], original_trace={}, returned=False)
++    passes.append(record)
++    try:
++        for name in SOURCE_FILES:
++            def local(name=name):
++                raw = original._read(Path(__file__).with_name(name))
++                row = dict(path=name, bytes=len(raw), sha256=sha(raw))
++                record["files"].append(row)
++                return row
++            step(work, trace, "source_local", local, 4)
++        need(sum(x["bytes"] for x in record["files"]) <= 1048576, "SOURCE_TOTAL")
++        for name, pin in NUMERIC_PINS.items():
++            def numeric(name=name, pin=pin):
++                module = importlib.import_module(name)
++                raw = original._read(module.__file__)
++                need(sha(raw) == pin, "FROZEN_NUMERIC_SOURCE_" + name)
++                row = dict(module=name, bytes=len(raw), sha256=pin)
++                record["numeric"].append(row)
++                return row
++            step(work, trace, "source_numeric", numeric, 4)
++        old_trace = record["original_trace"]
++        begin(work, old_trace, ())
++        quality_generation = original.source_generation(work, old_trace)
++        basis_generation = original.verify_basis(work, old_trace)
++        need(quality_generation == QUALITY_GENERATION and basis_generation == ORIGINAL_BASIS,
++             "UNCHANGED_QUALITY_AND_OWNER_IMPLEMENTATION")
++        manifest = dict(schema="hepta.h36-is-p256-family-source.v1",
++            files=record["files"], numeric=record["numeric"],
++            quality_generation=quality_generation, original_basis_generation=basis_generation)
++        raw = encode(manifest, 65536)
++        record["raw"], record["digest"] = raw, sha(raw)
++        need(record["digest"] == expected, "EXACT_CALLER_SOURCE_PIN")
++        work.check()
++        record["returned"] = True
++        return raw
++    except BaseException as error:
++        record["primary"], record["primary_traceback"] = error, error.__traceback__
++        if record["original_trace"]:
++            failed(record["original_trace"], error)
++        raise
+diff --git a/tests/test_complete_paths.py b/tests/test_complete_paths.py
+new file mode 100644
+--- /dev/null
++++ b/tests/test_complete_paths.py
+@@ -0,0 +1,163 @@
++"""Ordinary numeric/retention tests; no owner, Torch, model, native runner or new oracle."""
++import json
++import unittest
++from dataclasses import replace
++from time import monotonic_ns
++
++from causal_information_tree_v1 import tree_contract as tree, tree_solver
++from finite_census_interval_v2 import interval_fixed as fixed
++from four_modal_joint_v1 import four_contract as old
++from h36_p256_fixed_family_v1.inherited_work import Work, BudgetStop, OptimizationDeadline
++from h36_p256_fixed_family_v1.policy import FrozenPolicy, FrozenStep
++from h36_p256_fixed_family_v1.numerics import enclose_policy, _fee, ONE_SLOT_RESERVATION
++
++
++def fresh_work(limit=10000000):
++    return Work(limit, monotonic_ns() + 15000000000)
++
++
++def waiting(slot, progress, tail=False):
++    rows = tuple(FrozenStep(i, progress, "wait", progress, True,
++        old.slot_fee(progress, "wait"), old.NEXT_COST["wait"]) for i in range(slot, 36))
++    return FrozenPolicy(slot, progress, tail, rows, old.terminal_loss(progress),
++                        "1"*64, "2"*64, "3"*64, "4"*64)
++
++
++class StopAtReturn(Work):
++    def __init__(self, trace, stage):
++        super().__init__(10000000, monotonic_ns() + 15000000000)
++        self.trace, self.stage = trace, stage
++        self.marker = OptimizationDeadline("ordinary retained-return checkpoint")
++
++    def check(self):
++        super().check()
++        ready = (self.trace.get("provisional") is not None if self.stage == "final"
++            else bool(self.trace.get("calls")) and self.trace["calls"][-1]["local_returned"])
++        if ready:
++            self.expired = True
++            raise self.marker
++
++
++class CompletePathTests(unittest.TestCase):
++    def test_single_slot_preserves_true_terminal_fee_and_prior_work(self):
++        policy, trace, work = waiting(35, (32, 2, 1, 0)), {}, fresh_work()
++        work.take("earlier.owner.audit", 17)
++        start = tree_solver.WORK["solves"]
++        result = enclose_policy(policy, work=work, trace=trace)
++        self.assertIs(trace["work"], work)
++        self.assertEqual(work.by_kind["earlier.owner.audit"], 17)
++        self.assertEqual(tree_solver.WORK["solves"] - start, 1)
++        self.assertEqual((trace["solve_attempts"], trace["solve_returns"]), (1, 1))
++        self.assertEqual(result.terminal_interval, fixed.rational(-policy.terminal_ticks, old.SCALE))
++        call = trace["calls"][0]
++        self.assertEqual(call["input"].nodes[1].terminal, result.terminal_interval)
++        self.assertEqual(call["input"].nodes[0].actions[0].fee,
++                         fixed.rational(policy.steps[0].fee_ticks, old.SCALE))
++        self.assertEqual(call["delta"]["tree.action_backups"], 1)
++        self.assertEqual(call["delta"]["tree.risk_point_calls"], 2)
++        self.assertEqual(call["delta"]["tree.probability_terms"], 2)
++        self.assertTrue(call["local_returned"] and call["outer_completed"])
++        self.assertTrue(trace["returned"])
++        self.assertLessEqual(-4*fixed.SCALE, result.value.lo)
++        self.assertLessEqual(result.value.lo, result.value.hi)
++        self.assertLessEqual(result.value.hi, 0)
++        saved = json.loads(result.evidence_raw)
++        self.assertEqual(saved["calls"][0]["input"]["nodes"][1]["terminal"],
++                         {"lo":result.terminal_interval.lo, "hi":result.terminal_interval.hi})
++        self.assertEqual(json.loads(result.policy_raw)["policy"]["steps"][0]["slot"], 35)
++
++    def test_two_slots_equal_original_complete_horizon_two_chain(self):
++        policy, trace, work = waiting(34, (32, 2, 0, 0)), {}, fresh_work()
++        start = tree_solver.WORK["solves"]
++        result = enclose_policy(policy, work=work, trace=trace)
++        nodes = tuple(tree.Node(None, (tree.Action("slot_" + str(row.slot),
++            _fee(row.fee_ticks), True, (tree.Branch(i+1, 1, 1),)),))
++            for i, row in enumerate(policy.steps))
++        whole = tree.Problem(2, nodes + (tree.Node(result.terminal_interval, ()),))
++        original = work.atomic("ordinary.original_horizon_two", 2*ONE_SLOT_RESERVATION,
++                               tree_solver.solve, whole)
++        self.assertEqual(original.nodes[0].value, result.value)
++        self.assertEqual(tree_solver.WORK["solves"] - start, 3)
++        self.assertEqual([x["slot"] for x in trace["calls"]], [35, 34])
++        self.assertEqual(trace["calls"][1]["input"].nodes[1].terminal,
++                         trace["calls"][0]["solution"].nodes[0].value)
++
++    def test_existing_tail_uses_real_remaining_slots_not_progress_layer(self):
++        policy, trace = waiting(34, (0, 0, 0, 0), True), {}
++        result = enclose_policy(policy, work=fresh_work(), trace=trace)
++        self.assertEqual(len(result.calls), 2)
++        self.assertEqual([row.slot for row in result.source.steps], [34, 35])
++        self.assertEqual(trace["solve_attempts"], 2)
++        self.assertEqual(result.source.terminal_ticks, old.terminal_loss((0, 0, 0, 0)))
++        self.assertTrue(all(row.action == "wait" for row in result.source.steps))
++
++    def test_invalid_inputs_fail_before_any_original_solve(self):
++        policy = waiting(35, (32, 2, 1, 0))
++        invalid = (
++            replace(policy, terminal_ticks=-1),
++            replace(policy, terminal_ticks=4*old.SCALE+1),
++            replace(policy, terminal_ticks=True),
++            replace(policy, steps=(replace(policy.steps[0], fee_ticks=policy.steps[0].fee_ticks+1),)),
++            replace(policy, steps=(replace(policy.steps[0], slot=True),)),
++            replace(policy, steps=()),
++        )
++        start = tree_solver.WORK["solves"]
++        for item in invalid:
++            with self.subTest(item=item):
++                trace = {}
++                with self.assertRaises(ValueError) as caught:
++                    enclose_policy(item, work=fresh_work(), trace=trace)
++                self.assertIs(trace["primary"], caught.exception)
++                self.assertEqual(trace["solve_attempts"], 0)
++                self.assertFalse(trace["returned"])
++        self.assertEqual(tree_solver.WORK["solves"], start)
++        for ticks in (True, -1, old.SCALE//32+1):
++            with self.assertRaises(ValueError):
++                _fee(ticks)
++
++    def test_budget_failure_retains_input_without_a_false_solve_attempt(self):
++        trace, work = {}, fresh_work(1000)
++        start = tree_solver.WORK["solves"]
++        with self.assertRaises(BudgetStop) as caught:
++            enclose_policy(waiting(35, (32, 2, 1, 0)), work=work, trace=trace)
++        self.assertIs(trace["primary"], caught.exception)
++        self.assertEqual(trace["solve_attempts"], 0)
++        self.assertEqual(tree_solver.WORK["solves"], start)
++        self.assertEqual(len(trace["calls"]), 1)
++        self.assertIs(trace["calls"][0]["primary"], caught.exception)
++        self.assertIsNotNone(trace["calls"][0]["input"])
++        self.assertIsNone(trace["calls"][0]["before"])
++        self.assertGreater(work.attempted_units, work.limit)
++        self.assertGreater(work.units, 0)
++
++    def test_local_return_then_deadline_keeps_solution_and_counter_prefix(self):
++        trace = {}
++        work = StopAtReturn(trace, "local")
++        with self.assertRaises(OptimizationDeadline) as caught:
++            enclose_policy(waiting(35, (32, 2, 1, 0)), work=work, trace=trace)
++        self.assertIs(caught.exception, work.marker)
++        self.assertIs(trace["primary"], work.marker)
++        self.assertEqual((trace["solve_attempts"], trace["solve_returns"]), (1, 1))
++        call = trace["calls"][0]
++        self.assertTrue(call["local_returned"])
++        self.assertFalse(call["outer_completed"])
++        self.assertIsNotNone(call["solution"])
++        self.assertEqual(call["delta"]["tree.solves"], 1)
++        self.assertIs(call["secondary"][0][0], work.marker)
++        self.assertFalse(trace["returned"])
++        self.assertGreaterEqual(work.units, ONE_SLOT_RESERVATION)
++
++    def test_final_checkpoint_keeps_complete_provisional_evidence(self):
++        trace = {}
++        work = StopAtReturn(trace, "final")
++        with self.assertRaises(OptimizationDeadline) as caught:
++            enclose_policy(waiting(35, (32, 2, 1, 0)), work=work, trace=trace)
++        self.assertIs(caught.exception, work.marker)
++        self.assertIs(trace["primary"], work.marker)
++        self.assertIsNotNone(trace["provisional"])
++        self.assertFalse(trace["returned"])
++        self.assertTrue(trace["calls"][0]["outer_completed"])
++        saved = json.loads(trace["provisional"].evidence_raw)
++        self.assertEqual(saved["solve_attempts"], 1)
++        self.assertEqual(saved["solve_returns"], 1)
++        self.assertGreaterEqual(work.units, ONE_SLOT_RESERVATION)

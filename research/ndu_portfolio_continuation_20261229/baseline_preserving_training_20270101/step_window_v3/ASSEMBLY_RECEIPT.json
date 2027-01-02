@@ -1,0 +1,47 @@
+{
+  "schema": "hepta.structured-retention-step-window-candidate.v3",
+  "basis_source_freeze_sha256": "fcc783be96f56f9b77e52b22c1038ecabc3aac6c3004d03a9e30ccd514223af1",
+  "source_freeze": {
+    "bytes": 8696,
+    "sha256": "1c21825d36cdb94c9f5705b5f00901d298a83433157fe91a962feeefe3807e4b"
+  },
+  "source_files": 34,
+  "source_bytes": 217833,
+  "modified_files": [
+    "research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/qualify_training.py",
+    "research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_environment.py",
+    "research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_experiment.py",
+    "research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_runner.py",
+    "research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_updates.py"
+  ],
+  "entry": "research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/qualify_training.py",
+  "freeze_schema": "hepta.structured-retention-training-source-freeze.v3",
+  "result_schema": "hepta.structured-retention-training.v3",
+  "final_quality_field": "structured_ndu_final_quality_gates_passed",
+  "maximum_updates_per_arm": 2,
+  "maximum_trials_per_update": 9,
+  "eta_expression": "2**(-12-j), j=0..8",
+  "eta_maximum": 0.000244140625,
+  "eta_minimum": 9.5367431640625e-07,
+  "worst_case_actual_work": {
+    "prediction_attempts": 2816,
+    "prediction_completed": 2816,
+    "dense_macs": 14481358848,
+    "block_events": 2072576,
+    "output_bytes": 439746560,
+    "model_backward_attempts": 128,
+    "model_backward_completed": 128
+  },
+  "scalar_roots_bound": 119,
+  "scalar_backwards_bound": 12,
+  "original_model_data_initialization_gates_caps_unchanged": true,
+  "test_used_to_choose_step_window": false,
+  "step_window_informed_by_v2_train_direction_and_trial_records": true,
+  "new_experiment_not_v2_retry": true,
+  "no_automatic_scientific_retry": true,
+  "scientific_execution": false,
+  "ast_parse_only": true,
+  "new_model_calls": 0,
+  "input_manifest_sha256": "c17e123ebb9951eeb019404fb664f20fda1a2b249a90a6d388ffe68f5b29013b",
+  "production_adoption_authorized": false
+}

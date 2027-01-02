@@ -1,0 +1,97 @@
+{
+  "scope": "Derived only from retained original small receipts; no new science",
+  "request_id": "hcsn-joint-rate-fano-edit-r12-20261231-v1",
+  "science_execution_id": "99947f99-b094-4346-bdea-aab0cafde4ab",
+  "local_execution_id": "04fb11aa-28fa-49a6-aec5-c01f5270399d",
+  "accepted": false,
+  "cause": "Fixed 180-second scientific budget exhausted during tenth bisection solve",
+  "original_checks": {
+    "source_resource_and_fixed_inputs_preflight": true,
+    "source_identity_before_after": true,
+    "inputs_identity_after": true,
+    "scientific_180_seconds": false
+  },
+  "expected_qualification_gate_count": 14,
+  "unrecorded_gates": "Upstream editor failed; never counted as passed",
+  "counts": {
+    "solves": 10,
+    "steps": 1546,
+    "field_transform_terms": 36267,
+    "coefficient_rounds": 197888,
+    "recurrence_products": 4489584,
+    "residual_products": 7649010,
+    "queries": 9,
+    "observations": 0,
+    "point_attempts": 10,
+    "bisection_points": 10,
+    "stored_format_points": 0,
+    "parameter_write_attempts": 0,
+    "parameter_write_completions": 0,
+    "control_attempts": 10
+  },
+  "constructed_solves": 9,
+  "partial_solve": {
+    "index": 9,
+    "completed_steps": 132,
+    "error": {
+      "type": "TimeoutError",
+      "message": "R12 fixed scientific time limit"
+    }
+  },
+  "counted_steps": 1546,
+  "completed_steps": 1545,
+  "first_rejection": {
+    "operation": "residual_products",
+    "amount": 126,
+    "previous": 7649010,
+    "elapsed": 180.04306661200098
+  },
+  "science_seconds_through_final_checks": 180.57583444299962,
+  "worker_seconds_through_artifacts": 181.00358802700066,
+  "wrapper_seconds_including_archive": 183.075301142002,
+  "local_total_seconds": 183.21515880500374,
+  "worker_returncode": 1,
+  "owned_worker_reaped": true,
+  "worker_creation_unknown": false,
+  "archive": {
+    "bytes": 25399924,
+    "sha256": "b6fc9b5202513d289dfd06df47cbf16d1d6517807ccb13f7913d7b44a0ce291e",
+    "within_32MiB": true,
+    "all_raw_files_retained": true
+  },
+  "archive_transport_complete": false,
+  "resource": {
+    "logical_cpu": 2,
+    "parent_limit_bytes": 268435456,
+    "worker_limit_bytes": 805306368,
+    "total_address_limit_bytes": 1073741824,
+    "worker_maximum_rss_bytes": 43515904,
+    "parent_maximum_rss_bytes": 34971648,
+    "parent_rusage": {
+      "user_seconds": 4.33645,
+      "system_seconds": 0.890498,
+      "maximum_rss_bytes": 34971648
+    },
+    "timer_remaining_seconds": 176.784845
+  },
+  "runtime_adopted": false,
+  "parameter_files_written": 0,
+  "qualified_copies_written": 0,
+  "raw_large_artifacts_pending_transport": [
+    {
+      "path": "/tmp/hcsn-joint-rate-fano-r12-local-20261231-v1/run-hcsn-joint-rate-fano-edit-r12-20261231-v1/science/RESULTS.json",
+      "bytes": 697367,
+      "sha256": "8dc460a3d282e24c58fda83943d8e5e446233a0795ce93f76c26d2db9df5baee"
+    },
+    {
+      "path": "/tmp/hcsn-joint-rate-fano-r12-local-20261231-v1/run-hcsn-joint-rate-fano-edit-r12-20261231-v1/science/edit/EDIT_RESULTS.json",
+      "bytes": 635432,
+      "sha256": "0ce16fa4014223099de5c655c253c797c92645000fb91b180b43fcc835146614"
+    },
+    {
+      "path": "/tmp/hcsn-joint-rate-fano-r12-local-20261231-v1/JOINT_RATE_FANO_R12_V1.zip",
+      "bytes": 25399924,
+      "sha256": "b6fc9b5202513d289dfd06df47cbf16d1d6517807ccb13f7913d7b44a0ce291e"
+    }
+  ]
+}

@@ -1,0 +1,168 @@
+--- a/hepta/hia_agent_runner.py
++++ b/hepta/hia_agent_runner.py
+@@ -26,6 +26,8 @@
+ from .hia_agent_buffers import (PROFILE as BUFFER_PROFILE, buffer_bytes,
+                                buffer_observation, validate_cases)
+ from .hia_native_byte_abi import LOANS
++from .hia_evaluation_progress import EntryProgress, inherited_progress
++from .hia_evaluation_window import MAX_NS, secondary
+ 
+ _CTYPES = {"i8": ctypes.c_int8, "u8": ctypes.c_uint8, "i16": ctypes.c_int16,
+     "u16": ctypes.c_uint16, "i32": ctypes.c_int32, "u32": ctypes.c_uint32,
+@@ -97,7 +99,11 @@
+ def run_native_batch(artifact_bytes, signatures, cases, *, warmup=0, repetitions=1,
+                      timeout_ms=30000, memory_bytes=256 * 1024 * 1024, _mode="native",
+                      foreign_buffer_exports=(), capture_buffers=False, _execution_inputs=None,
+-                     _temporary_root=None):
++                     _temporary_root=None, _deadline_ns=None, _progress=None):
++    if (_deadline_ns is not None or _progress is not None) and _mode not in ("native", "reference"):
++        reject("E_HIA_EXECUTION_PROFILE", "evaluation window v1 covers ordinary Linux native/reference batches only")
++    if _deadline_ns is not None and (type(_deadline_ns) is not int or not 1 <= _deadline_ns <= MAX_NS):
++        reject("E_HIA_EVALUATION_CLOCK", "invalid absolute subprocess cap")
+     if _mode == "macos-arm64-scalar-executable":
+         from .hia_macos_scalar_execution import run_macos_scalar_batch
+         return run_macos_scalar_batch(artifact_bytes, signatures, cases,
+@@ -112,6 +118,12 @@
+                 "started": False, "wall_ns": "0", "returncode": None, "report": None}
+     started = time.monotonic_ns()
+     deadline = started + timeout_ms * 1_000_000
++    if _deadline_ns is not None:
++        deadline = min(deadline, _deadline_ns)
++        if time.monotonic_ns() >= deadline:
++            return {"status": "budget_exceeded", "termination_confirmed": True,
++                    "started": False, "wall_ns": str(time.monotonic_ns() - started),
++                    "returncode": None, "report": None}
+     from .hia_agent_selfhost_execution import ExecutionResultRejected
+     execution = _execution_module(_mode)
+     if _mode == "native" or execution is not None:
+@@ -124,8 +136,8 @@
+     if capture_buffers and len(cases) != 1:
+         reject("E_HIA_BUFFER_CAPTURE", "buffer capture requires one owned synchronous invocation")
+     artifact_hash = sha256(artifact_bytes).hexdigest()
+-    with tempfile.TemporaryDirectory(prefix="hia-agent-run-",
+-                                     dir=_execution_temporary_root(_temporary_root)) as directory:
++    with inherited_progress(_progress, deadline) as progress_wire, tempfile.TemporaryDirectory(
++            prefix="hia-agent-run-", dir=_execution_temporary_root(_temporary_root)) as directory:
+         artifact = Path(directory) / "program.so"
+         with artifact.open("xb") as stream:
+             stream.write(artifact_bytes)
+@@ -154,6 +166,8 @@
+             request.update(execution_inputs=_execution_inputs,
+                 execution_query_directory=str(Path(directory) / "execution-queries"),
+                 execution_deadline_ns=str(deadline))
++        if progress_wire is not None:
++            request["entry_progress"] = progress_wire
+         payload = wire(request)
+         if time.monotonic_ns() >= deadline:
+             # Serialization and snapshot preparation consume the same budget
+@@ -166,7 +180,8 @@
+             str(parent_pid), str(memory_bytes), str(max(1, math.ceil(timeout_ms / 1000))),
+             *([_mode] if _execution_inputs is not None else [])],
+             cwd=Path(__file__).resolve().parent.parent, stdin=subprocess.PIPE,
+-            stdout=subprocess.PIPE, stderr=subprocess.PIPE, start_new_session=True)
++            stdout=subprocess.PIPE, stderr=subprocess.PIPE, start_new_session=True,
++            pass_fds=() if progress_wire is None else (progress_wire["fd"],))
+         timed_out = False
+         try:
+             remaining = (deadline - time.monotonic_ns()) / 1_000_000_000
+@@ -174,19 +189,26 @@
+                 raise subprocess.TimeoutExpired(proc.args, 0)
+             stdout, stderr = proc.communicate(payload, timeout=remaining)
+             timed_out = time.monotonic_ns() >= deadline
+-        except subprocess.TimeoutExpired:
++        except subprocess.TimeoutExpired as primary:
+             timed_out = True
+             try:
+-                os.killpg(proc.pid, signal.SIGKILL)
+-            except ProcessLookupError:
+-                pass
+-            stdout, stderr = proc.communicate(timeout=5)
+-        except BaseException:
++                try:
++                    os.killpg(proc.pid, signal.SIGKILL)
++                except ProcessLookupError:
++                    pass
++                stdout, stderr = proc.communicate(timeout=5)
++            except BaseException as failure:
++                secondary(primary, failure)
++                raise primary
++        except BaseException as primary:
+             try:
+-                os.killpg(proc.pid, signal.SIGKILL)
+-            except ProcessLookupError:
+-                pass
+-            proc.communicate(timeout=5)
++                try:
++                    os.killpg(proc.pid, signal.SIGKILL)
++                except ProcessLookupError:
++                    pass
++                proc.communicate(timeout=5)
++            except BaseException as failure:
++                secondary(primary, failure)
+             raise
+         # A direct Core image has no fork/exec operation. Still require the
+         # owned process group to be absent before claiming terminal completion.
+@@ -281,15 +303,20 @@
+         result["_execution_queries"] = execution_queries
+     if _mode == "scalar-call-loaded-execution":
+         result["_execution_process_output"] = {"stdout": stdout, "stderr": stderr}
++    if _deadline_ns is not None:
++        finished = time.monotonic_ns()
++        result["wall_ns"] = str(finished - started)
++        if finished >= deadline:
++            result["status"] = "budget_exceeded"
+     return result
+ 
+ 
+ def run_reference_batch(program, cases, *, timeout_ms, memory_bytes, foreign_buffer_exports=(),
+-                        _temporary_root=None):
++                        _temporary_root=None, _deadline_ns=None, _progress=None):
+     """Run the existing VM under the same disposable process/deadline owner."""
+     return run_native_batch(program.canonical_bytes, {}, cases, timeout_ms=timeout_ms,
+                             memory_bytes=memory_bytes, _mode="reference", foreign_buffer_exports=foreign_buffer_exports,
+-                            _temporary_root=_temporary_root)
++                            _temporary_root=_temporary_root, _deadline_ns=_deadline_ns, _progress=_progress)
+ 
+ 
+ @contextmanager
+@@ -358,15 +385,25 @@
+     data = stable_read(artifact, 64 * 1024 * 1024)
+     if sha256(data).hexdigest() != request["artifact_sha256"]:
+         return 3
++    progress = None
++    if "entry_progress" in request:
++        if request.get("mode") not in ("reference", "native"):
++            return 2
++        progress = EntryProgress(request["entry_progress"], len(request["cases"]),
++                                 request["warmup"], request["repetitions"])
+     if request.get("mode") == "reference":
+         from .hia_agent_service import _vm_observation
+         from .hia_program import verify_program
+         from .hia_program_tools import decode_json
+         program = verify_program(decode_json(data))
+         observations = []
+-        for case in request["cases"]:
++        for case_index, case in enumerate(request["cases"]):
++            if progress is not None:
++                progress.begin(case_index, 0)
+             observation = _vm_observation(program, case,
+                 foreign_buffer_exports=tuple(map(tuple, request["foreign_buffer_exports"])))
++            if progress is not None:
++                progress.returned()
+             observations.append(observation)
+             if observation["status"] == "budget_exceeded":
+                 break
+@@ -422,9 +459,13 @@
+             for iteration in range(request["warmup"] + request["repetitions"]):
+                 for _index, _typ, initial, mapping in mappings:
+                     mapping[:len(initial)] = initial
++                if progress is not None:
++                    progress.begin(case_index, iteration)
+                 start = time.perf_counter_ns()
+                 value = fn(*arguments)
+                 end = time.perf_counter_ns()
++                if progress is not None:
++                    progress.returned()
+                 abi_status = value >> 32 if borrowed else 0
+                 if borrowed:
+                     value &= 0xffffffff

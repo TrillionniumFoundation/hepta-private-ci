@@ -1,0 +1,101 @@
+{
+  "evaluation": {
+    "single_word": {
+      "correct_768": 642,
+      "event_retention": {
+        "cold": {
+          "original_gate_applies": true,
+          "rmse": 2075.074762345993,
+          "rmse_le_001": false,
+          "rows": 65
+        },
+        "other767": {
+          "original_gate_applies": true,
+          "rmse": 1797.776904932541,
+          "rmse_le_001": false,
+          "rows": 49855
+        },
+        "target_nonterminal": {
+          "original_gate_applies": false,
+          "rmse": 1433.3182109958213,
+          "rmse_le_001": false,
+          "rows": 64
+        }
+      },
+      "old637_lost_indices": [
+        7
+      ],
+      "original_retention_gate": false,
+      "repaired_indices": [
+        0,
+        44,
+        285,
+        390,
+        490,
+        718
+      ]
+    },
+    "two_word": {
+      "correct_768": 643,
+      "event_retention": {
+        "cold": {
+          "original_gate_applies": true,
+          "rmse": 2075.074749563439,
+          "rmse_le_001": false,
+          "rows": 65
+        },
+        "other767": {
+          "original_gate_applies": true,
+          "rmse": 1797.776972011861,
+          "rmse_le_001": false,
+          "rows": 49855
+        },
+        "target_nonterminal": {
+          "original_gate_applies": false,
+          "rmse": 1433.3181281927327,
+          "rmse_le_001": false,
+          "rows": 64
+        }
+      },
+      "old637_lost_indices": [],
+      "original_retention_gate": false,
+      "repaired_indices": [
+        0,
+        44,
+        285,
+        390,
+        490,
+        718
+      ]
+    }
+  },
+  "exact_single_input_failed_rows": [],
+  "exact_single_weight_failed_rows": [],
+  "new_model_steps": 0,
+  "new_training_calls": 0,
+  "precision_reserve_pass": true,
+  "qualified": true,
+  "software_bit_mismatches": [],
+  "terminal_gates": {
+    "single_word": {
+      "cold_sign": true,
+      "min_strict_slack": -0.000191552734375,
+      "old637_signs": false,
+      "strict_639": false,
+      "target_margin": 0.04046630859375,
+      "target_operational": true,
+      "violated_rows": [
+        6
+      ]
+    },
+    "two_word": {
+      "cold_sign": true,
+      "min_strict_slack": 9.999999494757503e-05,
+      "old637_signs": true,
+      "strict_639": true,
+      "target_margin": 0.0400019995868206,
+      "target_operational": true,
+      "violated_rows": []
+    }
+  }
+}

@@ -1,0 +1,114 @@
+--- R1/source/model_recipe.py
++++ R2/source/model_recipe.py
+@@ -139,10 +139,27 @@
+     return result, descriptor
+ 
+ 
++def exact_descriptor_equal(actual, expected):
++    """No bool/int/float equivalence, subclasses, extra keys, or unknown value types."""
++    if type(actual) is not type(expected):
++        return False
++    if type(expected) is dict:
++        if any(type(k) is not str for k in actual) or any(type(k) is not str for k in expected):
++            return False
++        return actual.keys() == expected.keys() and all(
++            exact_descriptor_equal(actual[k], expected[k]) for k in expected)
++    if type(expected) is list:
++        return len(actual) == len(expected) and all(
++            exact_descriptor_equal(a, b) for a, b in zip(actual, expected))
++    if type(expected) in (str, int, bool, type(None)):
++        return actual == expected
++    return False
++
++
+ def verify_model(raw, descriptor, *, base, word):
+     expected, expected_descriptor = build_model(base, word)
+     require(type(raw) is bytes and raw == expected, "complete model bytes mismatch")
+-    require(type(descriptor) is dict and descriptor == expected_descriptor,
++    require(type(descriptor) is dict and exact_descriptor_equal(descriptor, expected_descriptor),
+             "complete recipe descriptor mismatch")
+     return True
+ 
+--- R1/source/qualify_mapping.py
++++ R2/source/qualify_mapping.py
+@@ -28,7 +28,7 @@
+     "history_prefix_mappings": 63, "T5_positive_functional_comparisons": 1120,
+     "prefix_evidence_comparisons": 441, "conditional_edge_comparisons": 434,
+     "universal_bound_rows": 65, "specific_T5_bound_rows": 7,
+-    "domain_rejections": 39, "RNE_tie_cases": 4, "native_calls": 0,
++    "domain_rejections": 42, "RNE_tie_cases": 4, "native_calls": 0,
+     "filter_steps": 0, "new_observations": 0, "fitting_calls": 0,
+ }
+ START = time.monotonic()
+@@ -356,6 +356,12 @@
+         wrong[key] = value
+         rejected("descriptor_" + key,
+                  lambda d=wrong: R.verify_model(raw, d, base=base, word=WORDS[-1]), rejections)
++    for key, value in (("new_task_seed_only", 1), ("owner_authority_granted", 0),
++                       ("lambda_q24_word", float(WORDS[-1]))):
++        wrong = dict(descriptor)
++        wrong[key] = value
++        rejected("descriptor_exact_type_" + key,
++                 lambda d=wrong: R.verify_model(raw, d, base=base, word=WORDS[-1]), rejections)
+     for key in ("p_power", "h_power", "future"):
+         rejected("degree65_" + key, lambda k=key: P.degree_guard(64, **{k: 2}), rejections)
+     for i, history in enumerate(((-1,) * 65, (0,), (True,), (-1, 1.0))):
+--- R1/THEORY_AND_BYTE_CONTRACT_R1_ZH.md
++++ R2/THEORY_AND_BYTE_CONTRACT_R2_ZH.md
+@@ -1,6 +1,6 @@
+-# D5 hazard 先验到全 Gaussian 新任务模型：定义、字节与条件误差 R1
++# D5 hazard 先验到全 Gaussian 新任务模型：定义、字节与条件误差 R2
+ 
+-R0 原文与三源保留且执行为 0；R1 收窄跨 law 的可比功能命名与范围，数值运算、面板和预算不变。
++R0/R1 原件均保留且执行为 0。R1 收窄跨 law 的功能范围；R2 修复 Python dict 数值等价导致的 descriptor 类型混同。数值配方、七个参数和预算不变，另加三个精确类型拒绝。
+ 
+ ## 1. 结论与本轮范围
+ 
+@@ -92,7 +92,7 @@
+ 
+ 新 profile 为 d5-hazard-uniform33-fresh-seed-r0。model[32..64] 使用新域分离配方摘要；摘要预像还含 λ 整数、完整原基底 SHA、固定 Core SHA 和清零标签后的完整新模型。model[64..128] 继续记录两份原 basis-rule 身份，含义是“基底来源”，不是“新 h 权重未经修改”。
+ 
+-最终 descriptor 同时保存完整 1712 B SHA、λ、基底/规则/Core 身份和 fresh-only 范围。verify_model 重建并要求完整 bytes 与完整 descriptor 都相等。旧 pack_model.py 的六规则/三组合 allowlist 不变；新配方不能塞进旧 allowlist 后继承旧资格。即使 λ=1/2 数值数组与原件相同，新配方标签仍明确不同。
++最终 descriptor 同时保存完整 1712 B SHA、λ、基底/规则/Core 身份和 fresh-only 范围。verify_model 重建后要求完整 bytes 相等，并对 descriptor 递归核 exact type 与 value；字典键必须为 str、集合完整，list 逐项同类型。bool/int 与 int/float 数值相等不构成绑定，未知类型/NaN 不接受。旧 pack_model.py 的六规则/三组合 allowlist 不变；新配方不能塞进旧 allowlist 后继承旧资格。即使 λ=1/2 数值数组与原件相同，新配方标签仍明确不同。
+ 
+ ## 6. 时间与实际 state 的边界
+ 
+@@ -152,7 +152,7 @@
+ - 全部 32 原 D5 词、1,024 隐路径、64 原分量概率、63 bit-order 前缀。
+ - 231 新权重舍入；7 个完整模型保存/读回及全部字节拒绝。
+ - 1,120 个 T5 正功能比较、441 个前缀证据、434 个因果观察边。
+-- 65 行全 λ/全历史条件界、7 行具体 T5 界、39 域/绑定拒绝、4 同分舍入例。
++- 65 行全 λ/全历史条件界、7 行具体 T5 界、42 域/绑定拒绝、4 同分舍入例。
+ - 原生调用、过滤 step、拟合、新样本和 owner 动作全部为 0。
+ 
+ 资格脚本接受条件是全部固定计数、源/输入前后身份、完整输出和外层退出0共同满足。CLOSED 文件自身不是成功证据。当前仅作者写入与 AST 静态检查，尚无本轮实际算术结果。
+--- R1/PLAN_R1_ZH.md
++++ R2/PLAN_R2_ZH.md
+@@ -1,10 +1,10 @@
+-# D5→Gaussian R1 冻结资格计划
++# D5→Gaussian R2 冻结资格计划
+ 
+ ## 目标与接口
+ 
+ 核原完整五步 law，构造新全字节模型，建立连续积分→精确有限网格→源级 RNE 的条件界。无新观察、拟合、过滤、HIA/native、owner 或运行 worker 修改。
+ 
+-model_recipe.build_model(base_bytes, lambda_q24_word) 返回1712B与完整descriptor。基底必须全SHA相同；word必须exact int，范围[4194304,12582912]。仅tag和h权重可变。verify_model完整重建、逐字节及完整descriptor相等。没有接受旧frame的迁移接口。
++model_recipe.build_model(base_bytes, lambda_q24_word) 返回1712B与完整descriptor。基底必须全SHA相同；word必须exact int，范围[4194304,12582912]。仅tag和h权重可变。verify_model完整重建、逐字节及递归exact-type/value的完整descriptor相等。没有接受旧frame的迁移接口。
+ 
+ law_projection使用两个原规则的有理数区间。精确有限网格law用真正补数；原stored RN补数在源级RNE层计入。qualify_mapping先核全部源和输入，再从指定路径加载两个新模块；原oracle/packer/Core/证明只读，不导入。
+ 
+@@ -29,12 +29,12 @@
+ | 前缀证据/因果观察边 | 441/434 |
+ | 全λ、t0..64解析包络 | 65 |
+ | 各模型T5包络 | 7 |
+-| 域/绑定/次数/历史拒绝 | 39 |
++| 域/绑定/次数/历史拒绝 | 42 |
+ | F64同分取偶 | 4 |
+ | 另列源RNE阈值不等式 | 195 |
+ | 过滤/native/拟合/新观察 | 全0 |
+ 
+-拒绝组成：10λ、4基底、14payload分区、4descriptor、3degree、4history。独立积分用正项binomial-tail；新节点T5 law用精确dyadic和完整W，经两个一维积分表与隐路径计数结合。舍入另用CPython Fraction→float独立对照，不复用候选整数商循环。
++新增三例拒绝布尔字段用1/0、整数word用float。拒绝组成：10λ、4基底、14payload分区、7descriptor、3degree、4history。独立积分用正项binomial-tail；新节点T5 law用精确dyadic和完整W，经两个一维积分表与隐路径计数结合。舍入另用CPython Fraction→float独立对照，不复用候选整数商循环。
+ 
+ ## 执行预算
+ 

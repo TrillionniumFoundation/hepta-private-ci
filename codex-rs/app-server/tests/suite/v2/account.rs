@@ -53,7 +53,8 @@ use codex_protocol::auth::AuthMode as DomainAuthMode;
 use core_test_support::responses;
 use pretty_assertions::assert_eq;
 use serde_json::json;
-use serial_test::serial;
+use std::fs::File;
+use std::fs::OpenOptions;
 use std::path::Path;
 use std::time::Duration;
 use tempfile::TempDir;
@@ -78,6 +79,36 @@ const WORKSPACE_ID_INITIAL: &str = "123e4567-e89b-42d3-a456-426614174011";
 const WORKSPACE_ID_REFRESHED: &str = "123e4567-e89b-42d3-a456-426614174012";
 const WORKSPACE_ID_DEVICE: &str = "123e4567-e89b-42d3-a456-426614174013";
 const WORKSPACE_ID_STALE: &str = "123e4567-e89b-42d3-a456-426614174014";
+
+// SQLite rejects group-writable homes. Request private permissions at creation
+// so these fixtures work with a developer's umask without changing it globally.
+fn private_codex_home() -> std::io::Result<TempDir> {
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::PermissionsExt;
+
+        tempfile::Builder::new()
+            .permissions(std::fs::Permissions::from_mode(/*mode*/ 0o700))
+            .tempdir()
+    }
+    #[cfg(not(unix))]
+    {
+        TempDir::new()
+    }
+}
+
+// Nextest runs these fixtures in different processes. Hold the lock until
+// the app server drops so another fixture cannot claim its fixed login port.
+fn lock_login_port() -> std::io::Result<File> {
+    let path = std::env::temp_dir().join("codex-app-server-test-login-port.lock");
+    let file = OpenOptions::new()
+        .write(true)
+        .create(true)
+        .truncate(false)
+        .open(path)?;
+    file.lock()?;
+    Ok(file)
+}
 
 // Helper to create a minimal config.toml for the app server
 #[derive(Default)]
@@ -270,7 +301,7 @@ async fn mock_oauth_token(server: &MockServer, id_token: &str) {
 
 #[tokio::test]
 async fn logout_account_removes_auth_and_notifies() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = private_codex_home()?;
     create_config_toml(codex_home.path(), CreateConfigTomlParams::default())?;
 
     login_with_api_key(
@@ -324,7 +355,7 @@ async fn logout_account_removes_auth_and_notifies() -> Result<()> {
 
 #[tokio::test]
 async fn logout_account_succeeds_when_config_reload_fails() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = private_codex_home()?;
     create_config_toml(codex_home.path(), CreateConfigTomlParams::default())?;
     login_with_api_key(
         codex_home.path(),
@@ -360,7 +391,7 @@ async fn logout_account_succeeds_when_config_reload_fails() -> Result<()> {
 
 #[tokio::test]
 async fn startup_enforces_local_auth_requirements_before_cloud_fetch() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = private_codex_home()?;
     let mock_server = MockServer::start().await;
     create_config_toml(
         codex_home.path(),
@@ -405,7 +436,7 @@ async fn startup_enforces_local_auth_requirements_before_cloud_fetch() -> Result
 
 #[tokio::test]
 async fn set_auth_token_updates_account_and_notifies() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = private_codex_home()?;
     let mock_server = MockServer::start().await;
     create_config_toml(
         codex_home.path(),
@@ -490,7 +521,7 @@ async fn set_auth_token_updates_account_and_notifies() -> Result<()> {
 
 #[tokio::test]
 async fn account_read_refresh_token_is_noop_in_external_mode() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = private_codex_home()?;
     create_config_toml(
         codex_home.path(),
         CreateConfigTomlParams {
@@ -599,7 +630,7 @@ async fn mount_disabled_attribution_settings(mock_server: &MockServer) {
 #[tokio::test]
 // 401 response triggers account/chatgptAuthTokens/refresh and retries with new tokens.
 async fn external_auth_refreshes_on_unauthorized() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = private_codex_home()?;
     let mock_server = MockServer::start().await;
     create_config_toml(
         codex_home.path(),
@@ -714,7 +745,7 @@ async fn external_auth_refreshes_on_unauthorized() -> Result<()> {
 #[tokio::test]
 // Client returns JSON-RPC error to refresh; turn fails.
 async fn external_auth_refresh_error_fails_turn() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = private_codex_home()?;
     let mock_server = MockServer::start().await;
     create_config_toml(
         codex_home.path(),
@@ -824,7 +855,7 @@ async fn external_auth_refresh_error_fails_turn() -> Result<()> {
 #[tokio::test]
 // Refresh returns tokens for the wrong workspace; turn fails.
 async fn external_auth_refresh_mismatched_workspace_fails_turn() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = private_codex_home()?;
     let mock_server = MockServer::start().await;
     create_config_toml(
         codex_home.path(),
@@ -941,7 +972,7 @@ async fn external_auth_refresh_mismatched_workspace_fails_turn() -> Result<()> {
 #[tokio::test]
 // Refresh returns a malformed access token; turn fails.
 async fn external_auth_refresh_invalid_access_token_fails_turn() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = private_codex_home()?;
     let mock_server = MockServer::start().await;
     create_config_toml(
         codex_home.path(),
@@ -1050,7 +1081,7 @@ async fn external_auth_refresh_invalid_access_token_fails_turn() -> Result<()> {
 
 #[tokio::test]
 async fn login_account_api_key_succeeds_and_notifies() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = private_codex_home()?;
     create_config_toml(codex_home.path(), CreateConfigTomlParams::default())?;
 
     let mut mcp = TestAppServer::builder()
@@ -1102,7 +1133,7 @@ async fn login_amazon_bedrock_replaces_primary_auth_and_persists_provider(
     credential_type: &str,
 ) -> Result<()> {
     let managed_access_keys = credential_type == "amazonBedrockAccessKeys";
-    let codex_home = TempDir::new()?;
+    let codex_home = private_codex_home()?;
     create_config_toml(codex_home.path(), CreateConfigTomlParams::default())?;
     let config_path = codex_home.path().join("config.toml");
     let original_config = std::fs::read_to_string(&config_path)?;
@@ -1266,7 +1297,7 @@ async fn login_amazon_bedrock_replaces_primary_auth_and_persists_provider(
 #[tokio::test]
 async fn login_amazon_bedrock_rejects_non_bedrock_provider_override_without_changes() -> Result<()>
 {
-    let codex_home = TempDir::new()?;
+    let codex_home = private_codex_home()?;
     create_config_toml(codex_home.path(), CreateConfigTomlParams::default())?;
     login_with_api_key(
         codex_home.path(),
@@ -1328,7 +1359,7 @@ async fn login_amazon_bedrock_access_keys_rejects_overridden_aws_configuration()
         r#"model_providers.amazon-bedrock.aws.profile="other-account""#,
         r#"model_providers.amazon-bedrock.aws.region="eu-west-1""#,
     ] {
-        let codex_home = TempDir::new()?;
+        let codex_home = private_codex_home()?;
         create_config_toml(codex_home.path(), CreateConfigTomlParams::default())?;
         login_with_api_key(
             codex_home.path(),
@@ -1372,7 +1403,7 @@ async fn login_amazon_bedrock_access_keys_rejects_overridden_aws_configuration()
 
 #[tokio::test]
 async fn login_amazon_bedrock_allows_bedrock_provider_override() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = private_codex_home()?;
     create_config_toml(codex_home.path(), CreateConfigTomlParams::default())?;
     let mut expected_config = read_config_toml(codex_home.path())?;
     expected_config
@@ -1437,7 +1468,7 @@ async fn logout_managed_bedrock_restores_default_account(
     model_provider_id: &str,
     model: &str,
 ) -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = private_codex_home()?;
     create_config_toml(codex_home.path(), CreateConfigTomlParams::default())?;
 
     let mut mcp = TestAppServer::builder()
@@ -1527,7 +1558,7 @@ async fn logout_managed_bedrock_restores_default_account(
 #[tokio::test]
 async fn logout_aws_managed_bedrock_clears_provider_and_restores_default_account() -> Result<()> {
     for managed_bedrock_auth in [false, true] {
-        let codex_home = TempDir::new()?;
+        let codex_home = private_codex_home()?;
         create_config_toml(codex_home.path(), aws_managed_bedrock_config())?;
         let config_path = codex_home.path().join("config.toml");
         let config = std::fs::read_to_string(&config_path)?
@@ -1630,7 +1661,7 @@ async fn logout_aws_managed_bedrock_clears_provider_and_restores_default_account
 #[tokio::test]
 async fn logout_managed_bedrock_preserves_changed_provider_without_experimental_api() -> Result<()>
 {
-    let codex_home = TempDir::new()?;
+    let codex_home = private_codex_home()?;
     create_config_toml(codex_home.path(), aws_managed_bedrock_config())?;
     login_with_bedrock_api_key(
         codex_home.path(),
@@ -1696,7 +1727,7 @@ async fn logout_managed_bedrock_preserves_changed_provider_without_experimental_
 
 #[tokio::test]
 async fn managed_bedrock_login_requires_experimental_api() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = private_codex_home()?;
     create_config_toml(codex_home.path(), CreateConfigTomlParams::default())?;
     let mut mcp = TestAppServer::builder()
         .with_codex_home(codex_home.path())
@@ -1736,7 +1767,7 @@ async fn managed_bedrock_login_requires_experimental_api() -> Result<()> {
 
 #[tokio::test]
 async fn login_managed_bedrock_updates_active_bedrock_account() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = private_codex_home()?;
     create_config_toml(codex_home.path(), CreateConfigTomlParams::default())?;
 
     let mut mcp = TestAppServer::builder()
@@ -1779,7 +1810,7 @@ async fn login_managed_bedrock_updates_active_bedrock_account() -> Result<()> {
 
 #[tokio::test]
 async fn login_account_amazon_bedrock_rejects_invalid_credentials_without_changes() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = private_codex_home()?;
     create_config_toml(codex_home.path(), CreateConfigTomlParams::default())?;
 
     let mut mcp = TestAppServer::builder()
@@ -1841,7 +1872,7 @@ async fn login_account_amazon_bedrock_rejects_invalid_credentials_without_change
 
 #[tokio::test]
 async fn login_account_amazon_bedrock_rejected_when_forced_chatgpt() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = private_codex_home()?;
     create_config_toml(
         codex_home.path(),
         CreateConfigTomlParams {
@@ -1874,7 +1905,7 @@ async fn login_account_amazon_bedrock_rejected_when_forced_chatgpt() -> Result<(
 
 #[tokio::test]
 async fn login_account_amazon_bedrock_rejected_with_external_chatgpt_auth() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = private_codex_home()?;
     create_config_toml(codex_home.path(), CreateConfigTomlParams::default())?;
     let access_token = encode_id_token(
         &ChatGptIdTokenClaims::new()
@@ -1928,7 +1959,7 @@ async fn login_account_amazon_bedrock_rejected_with_external_chatgpt_auth() -> R
 
 #[tokio::test]
 async fn login_account_api_key_rejected_when_forced_chatgpt() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = private_codex_home()?;
     create_config_toml(
         codex_home.path(),
         CreateConfigTomlParams {
@@ -1961,7 +1992,7 @@ async fn login_account_api_key_rejected_when_forced_chatgpt() -> Result<()> {
 
 #[tokio::test]
 async fn login_account_chatgpt_rejected_when_forced_api() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = private_codex_home()?;
     create_config_toml(
         codex_home.path(),
         CreateConfigTomlParams {
@@ -1992,7 +2023,7 @@ async fn login_account_chatgpt_rejected_when_forced_api() -> Result<()> {
 
 #[tokio::test]
 async fn login_account_chatgpt_device_code_returns_error_when_disabled() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = private_codex_home()?;
     let mock_server = MockServer::start().await;
     create_config_toml(
         codex_home.path(),
@@ -2048,7 +2079,7 @@ async fn login_account_chatgpt_device_code_returns_error_when_disabled() -> Resu
 
 #[tokio::test]
 async fn login_account_chatgpt_device_code_succeeds_and_notifies() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = private_codex_home()?;
     let mock_server = MockServer::start().await;
     create_config_toml(
         codex_home.path(),
@@ -2128,7 +2159,7 @@ async fn login_account_chatgpt_device_code_succeeds_and_notifies() -> Result<()>
 
 #[tokio::test]
 async fn login_account_chatgpt_device_code_failure_notifies_without_account_update() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = private_codex_home()?;
     let mock_server = MockServer::start().await;
     create_config_toml(
         codex_home.path(),
@@ -2199,7 +2230,7 @@ async fn login_account_chatgpt_device_code_failure_notifies_without_account_upda
 
 #[tokio::test]
 async fn login_account_chatgpt_device_code_can_be_cancelled() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = private_codex_home()?;
     let mock_server = MockServer::start().await;
     create_config_toml(
         codex_home.path(),
@@ -2274,10 +2305,9 @@ async fn login_account_chatgpt_device_code_can_be_cancelled() -> Result<()> {
 }
 
 #[tokio::test]
-// Serialize tests that launch the login server since it binds to a fixed port.
-#[serial(login_port)]
 async fn login_account_chatgpt_start_can_be_cancelled() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let _login_port = lock_login_port()?;
+    let codex_home = private_codex_home()?;
     create_config_toml(codex_home.path(), CreateConfigTomlParams::default())?;
 
     let mut mcp = TestAppServer::builder()
@@ -2334,10 +2364,9 @@ async fn login_account_chatgpt_start_can_be_cancelled() -> Result<()> {
 }
 
 #[tokio::test]
-// Serialize tests that launch the login server since it binds to a fixed port.
-#[serial(login_port)]
 async fn login_account_chatgpt_uses_debug_oauth_overrides() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let _login_port = lock_login_port()?;
+    let codex_home = private_codex_home()?;
     create_config_toml(codex_home.path(), CreateConfigTomlParams::default())?;
 
     let mut mcp = TestAppServer::builder()
@@ -2377,10 +2406,9 @@ async fn login_account_chatgpt_uses_debug_oauth_overrides() -> Result<()> {
 }
 
 #[tokio::test]
-// Serialize tests that launch the login server since it binds to a fixed port.
-#[serial(login_port)]
 async fn login_account_chatgpt_redirects_to_hosted_success_page() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let _login_port = lock_login_port()?;
+    let codex_home = private_codex_home()?;
     create_config_toml(codex_home.path(), CreateConfigTomlParams::default())?;
     let mock_server = MockServer::start().await;
     let id_token = encode_id_token(
@@ -2432,6 +2460,11 @@ async fn login_account_chatgpt_redirects_to_hosted_success_page() -> Result<()> 
 
     let token_redirect_uri = callback_url.clone();
     let mut callback_url = Url::parse(&callback_url)?;
+    assert_eq!(callback_url.scheme(), "http");
+    assert_eq!(callback_url.host_str(), Some("localhost"));
+    // The login listener binds IPv4; keep the advertised URI unchanged for the
+    // OAuth assertion while connecting directly to that listener in the fixture.
+    callback_url.set_host(Some("127.0.0.1"))?;
     let callback_state = format!("{state}.onboarding_entrypoint=life_sciences");
     callback_url
         .query_pairs_mut()
@@ -2478,10 +2511,9 @@ async fn login_account_chatgpt_redirects_to_hosted_success_page() -> Result<()> 
 }
 
 #[tokio::test]
-// Serialize tests that launch the login server since it binds to a fixed port.
-#[serial(login_port)]
 async fn set_auth_token_cancels_active_chatgpt_login() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let _login_port = lock_login_port()?;
+    let codex_home = private_codex_home()?;
     create_config_toml(codex_home.path(), CreateConfigTomlParams::default())?;
 
     let mut mcp = TestAppServer::builder()
@@ -2537,10 +2569,9 @@ async fn set_auth_token_cancels_active_chatgpt_login() -> Result<()> {
 }
 
 #[tokio::test]
-// Serialize tests that launch the login server since it binds to a fixed port.
-#[serial(login_port)]
 async fn login_account_chatgpt_includes_forced_workspace_query_param() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let _login_port = lock_login_port()?;
+    let codex_home = private_codex_home()?;
     create_config_toml(
         codex_home.path(),
         CreateConfigTomlParams {
@@ -2569,10 +2600,9 @@ async fn login_account_chatgpt_includes_forced_workspace_query_param() -> Result
 }
 
 #[tokio::test]
-// Serialize tests that launch the login server since it binds to a fixed port.
-#[serial(login_port)]
 async fn login_account_chatgpt_includes_forced_workspace_allowlist_query_param() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let _login_port = lock_login_port()?;
+    let codex_home = private_codex_home()?;
     create_config_toml(
         codex_home.path(),
         CreateConfigTomlParams {
@@ -2612,7 +2642,7 @@ async fn login_account_chatgpt_includes_forced_workspace_allowlist_query_param()
 
 #[tokio::test]
 async fn get_account_no_auth() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = private_codex_home()?;
     create_config_toml(
         codex_home.path(),
         CreateConfigTomlParams {
@@ -2643,7 +2673,7 @@ async fn get_account_no_auth() -> Result<()> {
 
 #[tokio::test]
 async fn get_account_with_api_key() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = private_codex_home()?;
     create_config_toml(
         codex_home.path(),
         CreateConfigTomlParams {
@@ -2682,7 +2712,7 @@ async fn get_account_with_api_key() -> Result<()> {
 
 #[tokio::test]
 async fn get_account_when_auth_not_required() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = private_codex_home()?;
     create_config_toml(
         codex_home.path(),
         CreateConfigTomlParams {
@@ -2715,7 +2745,7 @@ async fn get_account_when_auth_not_required() -> Result<()> {
 
 #[tokio::test]
 async fn get_account_with_aws_provider() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = private_codex_home()?;
     create_config_toml(
         codex_home.path(),
         CreateConfigTomlParams {
@@ -2757,7 +2787,7 @@ region = "us-west-2"
 
 #[tokio::test]
 async fn get_account_with_user_managed_bedrock_provider() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = private_codex_home()?;
     create_config_toml(
         codex_home.path(),
         CreateConfigTomlParams {
@@ -2795,7 +2825,7 @@ command = "print-token"
 
 #[tokio::test]
 async fn account_reads_use_startup_config_when_config_reload_fails() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = private_codex_home()?;
     create_config_toml(
         codex_home.path(),
         CreateConfigTomlParams {
@@ -2854,7 +2884,7 @@ region = "us-west-2"
 
 #[tokio::test]
 async fn get_account_with_managed_bedrock_provider() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = private_codex_home()?;
     create_config_toml(
         codex_home.path(),
         CreateConfigTomlParams {
@@ -2898,7 +2928,7 @@ async fn get_account_with_managed_bedrock_provider() -> Result<()> {
 
 #[tokio::test]
 async fn get_account_with_chatgpt() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = private_codex_home()?;
     create_config_toml(
         codex_home.path(),
         CreateConfigTomlParams {
@@ -2948,7 +2978,7 @@ async fn get_account_with_chatgpt_plan_variants_returns_plan_type(
     plan_type: &str,
     expected_plan: AccountPlanType,
 ) -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = private_codex_home()?;
     create_config_toml(
         codex_home.path(),
         CreateConfigTomlParams {
@@ -2994,7 +3024,7 @@ async fn get_account_with_chatgpt_plan_variants_returns_plan_type(
 
 #[tokio::test]
 async fn get_account_with_chatgpt_without_email() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = private_codex_home()?;
     create_config_toml(
         codex_home.path(),
         CreateConfigTomlParams {
@@ -3038,7 +3068,7 @@ async fn get_account_with_chatgpt_without_email() -> Result<()> {
 
 #[tokio::test]
 async fn get_account_omits_chatgpt_after_permanent_refresh_failure() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = private_codex_home()?;
     create_config_toml(
         codex_home.path(),
         CreateConfigTomlParams {
@@ -3119,7 +3149,7 @@ async fn get_account_omits_chatgpt_after_permanent_refresh_failure() -> Result<(
 
 #[tokio::test]
 async fn get_account_with_chatgpt_missing_plan_claim_returns_unknown() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = private_codex_home()?;
     create_config_toml(
         codex_home.path(),
         CreateConfigTomlParams {

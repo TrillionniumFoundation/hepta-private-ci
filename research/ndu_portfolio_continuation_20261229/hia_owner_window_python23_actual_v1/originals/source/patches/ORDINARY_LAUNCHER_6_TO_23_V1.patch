@@ -1,0 +1,17 @@
+--- a/RUN_ORDINARY_TESTS.py
++++ b/RUN_ORDINARY_TESTS.py
+@@ -1,4 +1,4 @@
+-"""Run the frozen module-guard unittest module under the reviewed subreaper."""
++"""Run the frozen HIA ordinary 23 methods under the reviewed subreaper."""
+ import time
+ START = time.monotonic()
+ import base64
+@@ -297,7 +297,7 @@
+         seen = [line.split(" ", 1)[0] for line in lines
+                 if line.startswith("test_") and line.endswith(" ... ok")]
+         if (not result["passed"] or seen != sorted(run["test_methods"])
+-                or not any(line.startswith("Ran 6 tests in ") for line in lines)
++                or not any(line.startswith("Ran 23 tests in ") for line in lines)
+                 or not lines or lines[-1] != "OK"):
+             raise ValueError("ORIGINAL_UNITTEST_RESULT")
+         check()

@@ -1,0 +1,85 @@
+{
+  "actual_gate": {
+    "command_elapsed_seconds": 47.5957078140018,
+    "executed": 578,
+    "failed": 0,
+    "junit_skipped": 0,
+    "nextest_skipped": 1,
+    "nextest_test_reported_seconds": 21.4,
+    "outer_elapsed_before_result_seconds": 50.26490836099765,
+    "outer_exit": 0,
+    "passed": 578,
+    "required_passed": 15,
+    "retries": 0,
+    "test_command_exit": 0
+  },
+  "agentd_owner_adoption_qualified": false,
+  "base_commit": "3b7267c608aaf59e5e042518d722d05b912b8384",
+  "current_main_qualification": false,
+  "exact_tested_source_sha256": "f6e956452aab37261510d28f011a1f9e629a79b1e5a798e80384bab882d4d90d",
+  "formal_build": {
+    "fixed_point": true,
+    "modules": 191,
+    "platforms": 2,
+    "report_sha256": "1828d3eeadd5b4a938d5c7e127c7a7f021523924b1b9116c9dd44f538d7f410c",
+    "rust_gate_new_hia_compile_calls": 0
+  },
+  "gaussian_local_calls": {
+    "cost_scope": "wall observations for successful local native calls only; excludes rejected calls, process startup and other tests",
+    "deterministic_replay_successes": 1,
+    "rejection_labels": [
+      "truncated",
+      "reserved",
+      "numeric",
+      "terminal"
+    ],
+    "rejections": 4,
+    "success": 68,
+    "successful_call_wall_nanos_sum": 97089410
+  },
+  "lint_format": {
+    "actual_attempt": "R3",
+    "fmt_check_exit": 0,
+    "fmt_exit": 0,
+    "rerun_in_R4": false,
+    "scoped_fix_exit": 0,
+    "source_identical_to_tested_R4": true
+  },
+  "oom_recovery_qualified": false,
+  "overlay_files": 24,
+  "prior_failures_retained": [
+    {
+      "attempt": "R0",
+      "stage": "fmt input missing original tools/buildifier",
+      "tests_run": 0
+    },
+    {
+      "attempt": "R1",
+      "stage": "fmt Git original object unavailable",
+      "tests_run": 0
+    },
+    {
+      "attempt": "R2",
+      "stage": "offline dependency resolution before candidate compilation",
+      "tests_run": 0
+    },
+    {
+      "attempt": "R3",
+      "stage": "duplicate no-fail-fast rejected before tests; fix/fmt passed",
+      "tests_run": 0
+    }
+  ],
+  "raw_archive": {
+    "all_payloads_verified": true,
+    "bytes": 256741,
+    "members": 12,
+    "sha256": "e213cd449f880c4abc1cb8ef1e9c2f0a731d66de5e3a8743b6f096d70261ac7d"
+  },
+  "schema": "hepta.gaussian-phase.fixed3b-rust-r4.public.v1",
+  "skip": {
+    "changed_or_run": false,
+    "name": "saved_e64_unit_words_pass_existing_stem_and_one_shared_call_per_packet",
+    "reason": "requires the original E64 private ZIP fixture and its accepted whole SHA256",
+    "source": "codex-rs/hepta-neuron/src/multimodal_f32_e64_tests.rs"
+  }
+}

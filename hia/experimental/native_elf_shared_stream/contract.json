@@ -1,0 +1,97 @@
+{
+  "schema": "codex.hia.experimental-native-elf-shared-stream-contract.v2",
+  "profile": "pinned-single-function-or-closed-fd-shared-window-v2",
+  "revision": "dc7c2d68440cc030426054e19665b6f20a85290a",
+  "entry": "f0(readbuf, mutbuf, mutbuf) -> u32",
+  "input": "Complete canonical raw or normalized namespaced one-function ELF, or HIAFDL01 envelope of a raw FD policy or the two unchanged canonical FD adapter/policy objects; bytes beyond the first 1 MiB use the same immutable workspace tail",
+  "output": "Requested window of the complete GNU ld-equivalent ET_DYN; HIA calculates all metadata and every byte",
+  "limits": {
+    "input_buffer_bytes": 1048576,
+    "output_buffer_bytes": 1048576,
+    "workspace_buffer_bytes": 1048576,
+    "raw_object_bytes": 1048576,
+    "source_artifact_bytes": 1049600,
+    "source_tail_bytes": 1024,
+    "total_artifact_derived_upper_bound": 2097152,
+    "symbol_name_bytes": 255
+  },
+  "workspace": {
+    "0": "u64 magic 3544410200133945672",
+    "8": "u64 total object bytes",
+    "16": "u64 requested output offset",
+    "24": "u64 expected total output, or zero for discovery",
+    "32": "u64 response total output",
+    "40": "u64 response bytes written",
+    "48": "reserved zero u64",
+    "56": "reserved zero u64",
+    "64": "144 private scratch bytes",
+    "256": "immutable object tail, at most 1024 bytes",
+    "208": "private logical object base within the unchanged complete input",
+    "216": "private logical object length",
+    "224": "private FD profile 1 transfer or 2 sync",
+    "232": "private adapter object bytes, zero for raw policy",
+    "240": "private policy text bytes",
+    "248": "private adapter text bytes"
+  },
+  "semantics": {
+    "success": "exact window byte count, at most the supplied output capacity",
+    "invalid": 4294967295,
+    "no_space": 4294967294,
+    "refusal": "input/request/tail/output unchanged; private workspace may change",
+    "end_offset": "offset equal to total returns zero with total response",
+    "offset_checks": "offset must not exceed computed total; expected total must match when nonzero",
+    "output_tail": "bytes beyond returned prefix remain unchanged"
+  },
+  "whole_operation_limits": {
+    "cpu_seconds": 10,
+    "wall_seconds": 20,
+    "address_bytes": 268435456,
+    "stack_bytes": 8388608,
+    "file_bytes": 16777216,
+    "descriptors": 32,
+    "core_bytes": 0,
+    "core_dumpable": false,
+    "per_segment_reset": false
+  },
+  "excluded": [
+    "B0 bootstrap and auxiliary shared linkage",
+    "general ELF objects",
+    "general multiobject linkage",
+    "relocations except the one validated internal FD PLT32(-4) call",
+    "unresolved imports",
+    "multiple public exports",
+    "nonempty data/bss or arbitrary sections",
+    "whole CLI or toolchain host exit"
+  ],
+  "canonical_link_flags": [
+    "-m",
+    "elf_x86_64",
+    "-shared",
+    "-z",
+    "defs",
+    "-z",
+    "noexecstack",
+    "-z",
+    "relro",
+    "-z",
+    "now",
+    "--build-id=none",
+    "--hash-style=gnu"
+  ],
+  "hash_style": "gnu",
+  "fd_packet": {
+    "magic": "HIAFDL01",
+    "header": "little-endian 8-byte magic, u64 profile, u64 adapter length, u64 policy length; then exact adapter and policy bytes with no trailing bytes",
+    "raw": "adapter length zero; canonical f0 raw policy",
+    "namespaced": "exact 9-section adapter and canonical matching one-export namespaced policy; one undefined hidden policy symbol resolved to the actual policy entry",
+    "profiles": {
+      "1": "fd_transfer: adapter 1176 bytes, text 307, call offset139",
+      "2": "fd_sync: adapter944 bytes, text87, call offset48"
+    },
+    "layout_owner": "HIA validates complete object extents, section/symbol profiles, exact import/export names, sole relocation and padding; concatenates text, resolves PC-relative call and emits every ET_DYN byte",
+    "hash_style": "both",
+    "named_flags": "-Bsymbolic -z defs -z noexecstack -z relro -z now --build-id=none --hash-style=both",
+    "raw_flags": "-z defs -z noexecstack -z relro -z now --build-id=none --hash-style=both",
+    "python_owner": "bounded copies and exact length-prefix transport only; original 20-second invocation starts before original object custody/packet framing; no ELF parse/patch/emission or fallback in the observer"
+  }
+}

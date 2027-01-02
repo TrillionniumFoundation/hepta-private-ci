@@ -1,0 +1,132 @@
+{
+  "schema": "hepta.structured-retention-v3-comparisons.v1",
+  "source_result_sha256": "8e834e6e296a20e58d1dc974d08e54062a23229f9e5eee55e41390d700f692af",
+  "scope": "Standard-library readback of the one actual fixed panel; no new model execution or significance claim",
+  "retention_reference_chains": [
+    {
+      "arm": "original_mean",
+      "passed": true,
+      "actual_validation_decisions_recomputed": 2,
+      "initial_references_preserved_across_updates": true,
+      "current_references_advance_only_on_commit": true
+    },
+    {
+      "arm": "original_ndu",
+      "passed": true,
+      "actual_validation_decisions_recomputed": 2,
+      "initial_references_preserved_across_updates": true,
+      "current_references_advance_only_on_commit": true
+    },
+    {
+      "arm": "structured_mean",
+      "passed": true,
+      "actual_validation_decisions_recomputed": 2,
+      "initial_references_preserved_across_updates": true,
+      "current_references_advance_only_on_commit": true
+    },
+    {
+      "arm": "structured_ndu",
+      "passed": true,
+      "actual_validation_decisions_recomputed": 2,
+      "initial_references_preserved_across_updates": true,
+      "current_references_advance_only_on_commit": true
+    }
+  ],
+  "all_reference_chains_passed": true,
+  "ndu_vs_paired_mean": [
+    {
+      "architecture": "original",
+      "split": "validation",
+      "ndu_minus_mean_common_U": -4.45650022440347e-08,
+      "ndu_minus_mean_mse": {
+        "image": 9.08956651196613e-08,
+        "speech": 1.8841354355609435e-10
+      },
+      "paired_initial_parameters_equal": true,
+      "paired_actual_work_equal": true
+    },
+    {
+      "architecture": "original",
+      "split": "test",
+      "ndu_minus_mean_common_U": -7.114806188646128e-09,
+      "ndu_minus_mean_mse": {
+        "image": 1.513844498368666e-08,
+        "speech": 1.7335076185924156e-10
+      },
+      "paired_initial_parameters_equal": true,
+      "paired_actual_work_equal": true
+    },
+    {
+      "architecture": "structured",
+      "split": "validation",
+      "ndu_minus_mean_common_U": -4.698496469668356e-08,
+      "ndu_minus_mean_mse": {
+        "image": 9.584237380122484e-08,
+        "speech": 1.7842299735110548e-10
+      },
+      "paired_initial_parameters_equal": true,
+      "paired_actual_work_equal": true
+    },
+    {
+      "architecture": "structured",
+      "split": "test",
+      "ndu_minus_mean_common_U": -7.783898303692638e-09,
+      "ndu_minus_mean_mse": {
+        "image": 1.661788434637046e-08,
+        "speech": 1.6772960006582877e-10
+      },
+      "paired_initial_parameters_equal": true,
+      "paired_actual_work_equal": true
+    }
+  ],
+  "structure_comparisons": [
+    {
+      "objective": "mean",
+      "split": "validation",
+      "structured_minus_original_common_U": 6.720732562137677e-06,
+      "structured_minus_original_mse": {
+        "image": -1.3653615225081572e-05,
+        "speech": 1.0461106247715941e-07
+      },
+      "dense_forward_MAC_ratio": 1.076064489458454,
+      "cross_architecture_same_physical_cost_claim": false
+    },
+    {
+      "objective": "mean",
+      "split": "test",
+      "structured_minus_original_common_U": 9.142908811821115e-06,
+      "structured_minus_original_mse": {
+        "image": -1.8534159367838976e-05,
+        "speech": 8.775124275446091e-08
+      },
+      "dense_forward_MAC_ratio": 1.076064489458454,
+      "cross_architecture_same_physical_cost_claim": false
+    },
+    {
+      "objective": "ndu",
+      "split": "validation",
+      "structured_minus_original_common_U": 6.718312599685028e-06,
+      "structured_minus_original_mse": {
+        "image": -1.3648668516400009e-05,
+        "speech": 1.0460107193095442e-07
+      },
+      "dense_forward_MAC_ratio": 1.076064489458454,
+      "cross_architecture_same_physical_cost_claim": false
+    },
+    {
+      "objective": "ndu",
+      "split": "test",
+      "structured_minus_original_common_U": 9.142239719706069e-06,
+      "structured_minus_original_mse": {
+        "image": -1.8532679928476292e-05,
+        "speech": 8.77456215926675e-08
+      },
+      "dense_forward_MAC_ratio": 1.076064489458454,
+      "cross_architecture_same_physical_cost_claim": false
+    }
+  ],
+  "new_model_calls": 0,
+  "new_training_calls": 0,
+  "new_root_calls": 0,
+  "production_adoption_authorized": false
+}

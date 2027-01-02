@@ -1,0 +1,241 @@
+{
+  "schema": "codex.hia.ndu-coefficient-profile-originals.v1",
+  "source_commit": "da8cdade9b8909c856f143e8bbd063017b95d624",
+  "source_tree": "4dece17fffd9ed79ec61999b8b85f3ba65f0df87",
+  "historical_qualification_transferred": false,
+  "scope": "Exact original coefficient admission function, complete relevant value types and exact digest helper methods. The driver forwards hashing to the original locked standard sha2. This is an extracted-function oracle, not a full workspace or public covariance/conversion admission qualification.",
+  "files": [
+    {
+      "source_path": "codex-rs/hepta-ndu/src/coefficient_profile.rs",
+      "fixture": "original_coefficient_profile.rs.txt",
+      "bytes": 7871,
+      "sha256": "3eeb9d065538d5a385c1b3e55924f352adc6dfab15ac457a417555b4ad81640a",
+      "git_blob": "6643f52aee0c689142323d967f976b76395c7c8b"
+    },
+    {
+      "source_path": "codex-rs/hepta-ndu/src/covariance_profile.rs",
+      "fixture": "original_covariance_profile.rs.txt",
+      "bytes": 3483,
+      "sha256": "ca81bae981a10f60c61c98b4b8a4324f26e88130fde8f1ac4da04188b48fa6fe",
+      "git_blob": "4c288a14e6f1763515a325d9d7bf21deb7a0c12a"
+    },
+    {
+      "source_path": "codex-rs/hepta-ndu/src/z_conversion.rs",
+      "fixture": "original_z_conversion.rs.txt",
+      "bytes": 12441,
+      "sha256": "634634d71ec56da240fb89449705d6334cb3b78fa62a694969f6cc6872a450b1",
+      "git_blob": "23e9ef7089e59b5e7fdeafd1a8a8d26751deebc6"
+    },
+    {
+      "source_path": "codex-rs/hepta-types/src/digest.rs",
+      "fixture": "original_digest.rs.txt",
+      "bytes": 5836,
+      "sha256": "3adc2bc0baca876896efe1214cfd821bab5559db58bb2c278804129f6590e2a6",
+      "git_blob": "42aeca81d0710738d5ca0284a29460fb4b323ca4"
+    },
+    {
+      "source_path": "codex-rs/hepta-ndu/src/coefficient_profile_tests.rs",
+      "fixture": "original_coefficient_profile_tests.rs.txt",
+      "bytes": 5149,
+      "sha256": "3a8fbc5b41cf2b89112ce4f9bdb76e265bdfdc1a0dadb6550a81788d28818475",
+      "git_blob": "274029ed1b0d86e4f3ff172e57db56b6d6d9e8a3"
+    },
+    {
+      "source_path": "codex-rs/hepta-ndu/Cargo.toml",
+      "fixture": "original_ndu_Cargo.toml",
+      "bytes": 1170,
+      "sha256": "c1b0f53959136d564008960c74f7beeae3abd9311bb110d6cb89a662ed5665c3",
+      "git_blob": "8285b0c88f63d629595c7607cacf6b3363824390"
+    },
+    {
+      "source_path": "codex-rs/hepta-types/Cargo.toml",
+      "fixture": "original_types_Cargo.toml",
+      "bytes": 882,
+      "sha256": "f5a2f5d85751585b6b7bcd15ea43ff1a25ee8ad3ad033ad524a9f8751a64bd79",
+      "git_blob": "3950f02ac7451ba56c3a867de0884f6c56e7123b"
+    },
+    {
+      "source_path": "codex-rs/Cargo.toml",
+      "fixture": "original_workspace_Cargo.toml",
+      "bytes": 24979,
+      "sha256": "2be7065f024e5dc1d22d594d0792061329cf2b61d7bd483cb4a0fc70b9da91f6",
+      "git_blob": "725fb4f2439f163bd6bc2a20c7a25ea2348091fb"
+    }
+  ],
+  "slices": [
+    {
+      "fixture": "coefficient_types.rs.txt",
+      "source_path": "codex-rs/hepta-ndu/src/coefficient_profile.rs",
+      "byte_start": 269,
+      "byte_end": 2126,
+      "bytes": 1857,
+      "sha256": "fc98d71716886926f71ac67a542074c2f0e4a660b84c0ebee033b4c6c5b7a22c"
+    },
+    {
+      "fixture": "coefficient_error.rs.txt",
+      "source_path": "codex-rs/hepta-ndu/src/coefficient_profile.rs",
+      "byte_start": 2439,
+      "byte_end": 2606,
+      "bytes": 167,
+      "sha256": "95dacd3cd50ecdea8f2d7cc1c3d35d54592e81afde46f68dce6b4518b7716cb9"
+    },
+    {
+      "fixture": "admit_ndu_coefficient_profile.rs.txt",
+      "source_path": "codex-rs/hepta-ndu/src/coefficient_profile.rs",
+      "byte_start": 3063,
+      "byte_end": 5166,
+      "bytes": 2103,
+      "sha256": "8e13c67b4ebca04425fb3c3682725ad030de09f4a5177f9e292e6217993e91bc"
+    },
+    {
+      "fixture": "covariance_types.rs.txt",
+      "source_path": "codex-rs/hepta-ndu/src/covariance_profile.rs",
+      "byte_start": 152,
+      "byte_end": 1185,
+      "bytes": 1033,
+      "sha256": "15d6fe85dac653f9d23a13e863b1f134ca9d835b78e5bf23040ee609ad2785bd"
+    },
+    {
+      "fixture": "conversion_types.rs.txt",
+      "source_path": "codex-rs/hepta-ndu/src/z_conversion.rs",
+      "byte_start": 502,
+      "byte_end": 1302,
+      "bytes": 800,
+      "sha256": "69031f767c1a8db4b5e2c9abbeb4d2ee4cc3383b13f255946d500b6a6dc8da72"
+    },
+    {
+      "fixture": "digest_type.rs.txt",
+      "source_path": "codex-rs/hepta-types/src/digest.rs",
+      "byte_start": 226,
+      "byte_end": 319,
+      "bytes": 93,
+      "sha256": "8d02e10baa3340cdeab8fdeccb24e2b47a4eafe6ee422f53bf6d3fc749a31420"
+    },
+    {
+      "fixture": "digest_zero.rs.txt",
+      "source_path": "codex-rs/hepta-types/src/digest.rs",
+      "byte_start": 1913,
+      "byte_end": 1956,
+      "bytes": 43,
+      "sha256": "6dffa7849e1157e82a44a2d3b135b2ee0a9ebadcdd9574d4c1e65f7c1d5aa7ea"
+    },
+    {
+      "fixture": "digest_from_array.rs.txt",
+      "source_path": "codex-rs/hepta-types/src/digest.rs",
+      "byte_start": 1956,
+      "byte_end": 2037,
+      "bytes": 81,
+      "sha256": "242042bca99781248221d07dc11575b40c62808638b99db0644ea4648b820e78"
+    },
+    {
+      "fixture": "digest_of_bytes.rs.txt",
+      "source_path": "codex-rs/hepta-types/src/digest.rs",
+      "byte_start": 2038,
+      "byte_end": 2225,
+      "bytes": 187,
+      "sha256": "cb717f8762fd0c336006cf902a9fc0f1023a73df21e880c364444374869031dc"
+    },
+    {
+      "fixture": "digest_as_array.rs.txt",
+      "source_path": "codex-rs/hepta-types/src/digest.rs",
+      "byte_start": 3706,
+      "byte_end": 3776,
+      "bytes": 70,
+      "sha256": "c2985baad985930f80e455bca7cfb6e8ba65d4a6e15d3d906f3d142b3facab28"
+    },
+    {
+      "fixture": "digest_is_zero.rs.txt",
+      "source_path": "codex-rs/hepta-types/src/digest.rs",
+      "byte_start": 3847,
+      "byte_end": 3915,
+      "bytes": 68,
+      "sha256": "8576f007e440ec5787f29865db318e89ba88608fc67497bcca217e96cdef7feb"
+    },
+    {
+      "fixture": "digest_debug.rs.txt",
+      "source_path": "codex-rs/hepta-types/src/digest.rs",
+      "byte_start": 3918,
+      "byte_end": 4143,
+      "bytes": 225,
+      "sha256": "e96aaffa5ade10795fd8857ea32e49ac5440d60bc490b7467a6f309b3e642630"
+    },
+    {
+      "fixture": "digest_display.rs.txt",
+      "source_path": "codex-rs/hepta-types/src/digest.rs",
+      "byte_start": 4144,
+      "byte_end": 4356,
+      "bytes": 212,
+      "sha256": "415318d9da059cc1abbc27f7285e5ede304e469ac042740846ff4e1c14de2d78"
+    }
+  ],
+  "original_cargo_lock": {
+    "source_path": "codex-rs/Cargo.lock",
+    "fixture": "original_Cargo.lock",
+    "source_commit": "da8cdade9b8909c856f143e8bbd063017b95d624",
+    "bytes": 426802,
+    "sha256": "5cb52263d6218626bdc3f8bf55e8a3f91ca1159097e991853c0862c3840c6d80",
+    "git_blob": "fae715f41a4bc6bb3294d1324e257f51f33ad705"
+  },
+  "sha2_packages": [
+    {
+      "name": "sha2",
+      "version": "0.10.9",
+      "checksum": "a7507d819769d01a365ab707794a4084392c824f54a7a6a7862f8c3d0892b283",
+      "source": "registry+https://github.com/rust-lang/crates.io-index"
+    },
+    {
+      "name": "cfg-if",
+      "version": "1.0.4",
+      "checksum": "9330f8b2ff13f34540b44e946ef35111825727b38d33286ef986142615121801",
+      "source": "registry+https://github.com/rust-lang/crates.io-index"
+    },
+    {
+      "name": "cpufeatures",
+      "version": "0.2.17",
+      "checksum": "59ed5838eebb26a2bb2e58f6d5b5316989ae9d08bab10e0e6d103e656d1b0280",
+      "source": "registry+https://github.com/rust-lang/crates.io-index"
+    },
+    {
+      "name": "digest",
+      "version": "0.10.7",
+      "checksum": "9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292",
+      "source": "registry+https://github.com/rust-lang/crates.io-index"
+    },
+    {
+      "name": "crypto-common",
+      "version": "0.1.7",
+      "checksum": "78c8292055d1c1df0cce5d180393dc8cce0abec0a7102adb6c7b1eef6016d60a",
+      "source": "registry+https://github.com/rust-lang/crates.io-index"
+    },
+    {
+      "name": "block-buffer",
+      "version": "0.10.4",
+      "checksum": "3078c7629b62d3f0439517fa394996acacc5cbc91c5a20d8c658e77abd503a71",
+      "source": "registry+https://github.com/rust-lang/crates.io-index"
+    },
+    {
+      "name": "generic-array",
+      "version": "0.14.7",
+      "checksum": "85649ca51fd72272d7821adaf274ad91c288277713d9c18820d8499a7ff69e9a",
+      "source": "registry+https://github.com/rust-lang/crates.io-index"
+    },
+    {
+      "name": "typenum",
+      "version": "1.20.0",
+      "checksum": "40ce102ab67701b8526c123c1bab5cbe42d7040ccfd0f64af1a385808d2f43de",
+      "source": "registry+https://github.com/rust-lang/crates.io-index"
+    },
+    {
+      "name": "version_check",
+      "version": "0.9.5",
+      "checksum": "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a",
+      "source": "registry+https://github.com/rust-lang/crates.io-index"
+    },
+    {
+      "name": "libc",
+      "version": "0.2.192",
+      "checksum": "8cccbe505377e09edd634cc071be482879f2a2c6e8503a71693da34dba924308",
+      "source": "registry+https://github.com/rust-lang/crates.io-index"
+    }
+  ]
+}

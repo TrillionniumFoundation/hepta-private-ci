@@ -1,0 +1,86 @@
+{
+  "acceptance": [
+    "original process exit 0",
+    "durable complete original stdout/stderr",
+    "all exact comparisons pass",
+    "all frozen diagnostic tolerances pass",
+    "RESULT and FINAL_CUSTODY hash/readback complete",
+    "FAILURE.private.json absent",
+    "original archive and source identities unchanged"
+  ],
+  "diagnostic_tolerances": {
+    "decimal_digits": 70,
+    "log_product_absolute": "2e-9",
+    "original_exact_gates_changed": false,
+    "score_absolute": "2e-12",
+    "summary_absolute": "2e-15"
+  },
+  "environment": {
+    "bytes": 16509,
+    "sha256": "bb649732d7752b71087b884b2d130726ff2a40089570b0a43d60347b9b308d1e"
+  },
+  "expected": {
+    "accepted_u32_values": 1990656,
+    "exact_product_files": 192,
+    "exact_score_checks": 1920,
+    "floating_score_checks": 1920,
+    "gate_decisions": 96,
+    "histograms": 288,
+    "policies_checked": 480,
+    "policy_score_blocks": 960,
+    "saved_mle_certificates": 96,
+    "summary_comparisons": 96,
+    "test_episodes": 393216,
+    "train_episodes": 24576,
+    "validation_episodes": 1572864
+  },
+  "limits": {
+    "address_space_bytes": 536870912,
+    "automatic_retries": 0,
+    "cpu_hard_seconds": 65,
+    "cpu_soft_seconds": 60,
+    "main_wall_seconds": 90,
+    "outer_seconds": 120,
+    "output_bytes": 8388608,
+    "output_files": 16
+  },
+  "methods": {
+    "MLE": "saved point and domain neighbors, exact integer likelihood plus concavity and original tie rule; saved query certificate verification only",
+    "gate": "original rowwise reduced integer products, all 192 byte-identical products and all decisions exact",
+    "raw_draws": "original accepted u32 values to pinned integer CDF; no RNG replay",
+    "scores": "Fraction accuracy/Brier and independent Decimal70 logarithms; every policy/replica/split retained",
+    "support": "previously-qualified original support table pinned by SHA; no model/evidence oracle invocation",
+    "temporal_scope": "stored stage labels and hash links, not a new proof of physical phase order or random independence"
+  },
+  "original": {
+    "bytes": 13845682,
+    "file": "LEARNING_RAW_R3.original.zip",
+    "indexed_payloads": 498,
+    "members": 499,
+    "sha256": "8cacf5468c6c2302e65a4a642ed8c987ae6fb3e6c609381e4cc84e6ffff62c4d",
+    "uncompressed_bytes": 15945815
+  },
+  "preserved_R0": "R0 failed before original ZIP open at strict environment guard; original source/request/terminal retained",
+  "reader": {
+    "bytes": 39366,
+    "sha256": "37f218b7f8a9cf28207744ed762078f0edf6d374663a1ddfa0b86b6f8360df80"
+  },
+  "revision": "R1_environment_closure",
+  "revision_changes": [
+    "Add only the actually observed locale.py dependency to the frozen environment",
+    "New create-only output/root and operation identity after definitive R0 terminal failure",
+    "Reader byte-identical; mathematics, data, tolerances and budgets unchanged"
+  ],
+  "schema": "hepta.learning-r3.saved-independent-review.protocol.r0",
+  "scope": {
+    "new_fits": 0,
+    "new_native_calls": 0,
+    "new_scientific_samples": 0,
+    "original_candidate_imports": 0,
+    "original_model_replays": 0,
+    "owner_adoptions": 0,
+    "root_review_required_before_reader_dispatch": true,
+    "source_or_protocol_execution_authority": false
+  },
+  "status": "frozen_for_root_static_review; reader_not_executed"
+}

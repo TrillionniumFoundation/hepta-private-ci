@@ -18,27 +18,29 @@ use codex_hepta_intelligence::ParameterPlasticityProductReceiptV1;
 use codex_hepta_intelligence::ParameterPlasticityProductRequestV1;
 use codex_hepta_intelligence::PlasticityAdmissionEvidenceV1;
 use codex_hepta_intelligence::PlasticityAnchorCommitterV1;
-use codex_hepta_intelligence::propose_authenticated_parameter_plasticity_v1;
-use codex_hepta_learning_artifacts::ArtifactKind;
 use codex_hepta_learning_artifacts::ArtifactRegistry;
 use codex_hepta_learning_ledger::DurableLedger;
 use codex_hepta_learning_ledger::DurableLedgerError;
-use codex_hepta_learning_ledger::LearningEvidenceVerifierV1;
 use codex_hepta_plasticity::DurableRegistryAnchorV1;
 use codex_hepta_plasticity::GeneratedParameterCandidateSetV3;
 use codex_hepta_plasticity::GeneratorCoverageReceiptV1;
 use codex_hepta_plasticity::ParameterGeneratorProfileV3;
 use codex_hepta_plasticity::ParameterPlasticitySignalV3;
 use codex_hepta_plasticity::ProposalWindowV2;
-use codex_hepta_plasticity::verify_generator_coverage_receipt_v1;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::FixedQ32;
 use codex_hepta_types::Generation;
 use codex_hepta_types::StableId;
 
+use crate::AgentdPlasticityProposalContextV1;
 use crate::plasticity_anchor_journal::AdaptiveAnchorJournalErrorV1;
 use crate::plasticity_anchor_journal::AdaptiveAnchorJournalV1;
 use crate::plasticity_anchor_journal::AdaptiveAnchorV1;
+
+#[path = "plasticity_admission_snapshot.rs"]
+mod admission_snapshot;
+pub(crate) use admission_snapshot::propose_agentd_plasticity_from_snapshot_v1;
+pub(crate) use admission_snapshot::resolve_agentd_plasticity_admission_from_snapshot_v1;
 
 const ANCHOR_MAGIC: [u8; 8] = *b"HPTAANC2";
 
@@ -567,7 +569,7 @@ pub fn resolve_agentd_plasticity_owner_evidence_set_v1(
                 input,
                 kind,
                 evidence_digest,
-                None,
+                /*signal*/ None,
                 artifact_registry_head_digest,
                 qualification_evidence_head_digest,
                 now,
@@ -652,114 +654,45 @@ pub fn resolve_agentd_plasticity_admission_v1(
     owner_evidence_policy: &PlasticityOwnerEvidencePolicyV1,
     now: u64,
 ) -> Result<PlasticityAdmissionEvidenceV1, AgentdPlasticityHostErrorV1> {
-    let manifest = artifacts
-        .manifest(&input.baseline_id)
-        .ok_or(AgentdPlasticityHostErrorV1::ArtifactMissing)?;
-    if !artifacts.is_eligible(&input.baseline_id) {
-        return Err(AgentdPlasticityHostErrorV1::ArtifactIneligible);
-    }
-    if !matches!(
-        manifest.kind,
-        ArtifactKind::Parameters | ArtifactKind::Model
-    ) || manifest.content_digest != input.generated.selected_artifact_digest
-        || manifest.objective_digest != input.objective_digest
-        || manifest.generation != input.baseline_generation
-        || input.baseline_generation.next() != Ok(input.candidate_generation)
-    {
-        return Err(AgentdPlasticityHostErrorV1::ArtifactBinding);
-    }
-    let artifact_registry_head_digest = artifacts.snapshot().head_digest;
-    let ledger_snapshot = ledger.snapshot()?;
-    if artifact_registry_head_digest.is_zero() || ledger_snapshot.head_digest.is_zero() {
-        return Err(AgentdPlasticityHostErrorV1::ArtifactBinding);
-    }
-    let owner_evidence_set_digest = resolve_agentd_plasticity_owner_evidence_set_v1(
+    resolve_agentd_plasticity_admission_from_snapshot_v1(
         input,
+        coverage,
+        artifacts,
+        &ledger.snapshot()?,
         owner_evidence_resolver,
         owner_evidence_policy,
-        artifact_registry_head_digest,
-        ledger_snapshot.head_digest,
         now,
-    )?;
-    verify_generator_coverage_receipt_v1(&input.generator_profile, &input.generated, coverage)
-        .map_err(|error| {
-            AgentdPlasticityHostErrorV1::Product(ParameterPlasticityProductErrorV1::Generator(
-                error,
-            ))
-        })?;
-    if coverage.owner_frontier_digest != owner_evidence_set_digest
-        || coverage.selected_artifact_digest != input.generated.selected_artifact_digest
-        || coverage.window != input.generated.window
-        || coverage.mutation_grammar_digest
-            != input
-                .generator_profile
-                .mutation_policy
-                .mutation_grammar_digest
-    {
-        return Err(AgentdPlasticityHostErrorV1::AdmissionDrift);
-    }
-    Ok(PlasticityAdmissionEvidenceV1 {
-        baseline_id: input.baseline_id.clone(),
-        objective_digest: input.objective_digest,
-        selected_artifact_digest: input.generated.selected_artifact_digest,
-        artifact_registry_binding: manifest.compatibility_digest,
-        artifact_registry_head_digest,
-        qualification_evidence_head_digest: ledger_snapshot.head_digest,
-        owner_evidence_set_digest,
-        generator_coverage_digest: coverage.coverage_digest,
-        window: input.generated.window.clone(),
-        baseline_generation: input.baseline_generation,
-        candidate_generation: input.candidate_generation,
-        dataset_digest: input.dataset_digest,
-        update_rule_digest: input.update_rule_digest,
-        modulator_digest: input.modulator_digest,
-        modulator_broadcast_digest: input.modulator_broadcast_digest,
-        eligibility_digest: input.eligibility_digest,
-        generator_digest: input.generated.generator_digest,
-    })
+    )
 }
 
 /// Actual Agentd host callsite. It recomputes owner-store frontiers immediately
 /// before the product adapter runs, so a stale Observer signature cannot be
 /// transplanted across artifact/ledger changes.
 pub fn propose_agentd_plasticity_v1(
-    mut request: ParameterPlasticityProductRequestV1,
-    artifacts: &ArtifactRegistry,
-    ledger: &DurableLedger,
-    owner_evidence_resolver: &dyn PlasticityOwnerEvidenceResolverV1,
-    owner_evidence_policy: &PlasticityOwnerEvidencePolicyV1,
-    verifier: &LearningEvidenceVerifierV1,
-    writer: &mut AnchoredPlasticityWriterV1,
-    anchor_store: &mut AgentdPlasticityAnchorStoreV1,
+    request: ParameterPlasticityProductRequestV1,
+    context: AgentdPlasticityProposalContextV1<'_>,
     now: u64,
 ) -> Result<ParameterPlasticityProductReceiptV1, AgentdPlasticityHostErrorV1> {
-    let resolved = resolve_agentd_plasticity_admission_v1(
-        &AgentdPlasticityAdmissionInputV1 {
-            baseline_id: request.admission.baseline_id.clone(),
-            objective_digest: request.admission.objective_digest,
-            generator_profile: request.generator_profile.clone(),
-            generated: request.generated.clone(),
-            baseline_generation: request.admission.baseline_generation,
-            candidate_generation: request.admission.candidate_generation,
-            dataset_digest: request.admission.dataset_digest,
-            update_rule_digest: request.admission.update_rule_digest,
-            modulator_digest: request.admission.modulator_digest,
-            modulator_broadcast_digest: request.admission.modulator_broadcast_digest,
-            eligibility_digest: request.admission.eligibility_digest,
-        },
-        &request.coverage,
+    let AgentdPlasticityProposalContextV1 {
         artifacts,
         ledger,
         owner_evidence_resolver,
         owner_evidence_policy,
+        verifier,
+        writer,
+        anchor_store,
+    } = context;
+    propose_agentd_plasticity_from_snapshot_v1(
+        request,
+        artifacts,
+        &ledger.snapshot()?,
+        owner_evidence_resolver,
+        owner_evidence_policy,
+        verifier,
+        writer,
+        anchor_store,
         now,
-    )?;
-    if resolved != request.admission {
-        return Err(AgentdPlasticityHostErrorV1::AdmissionDrift);
-    }
-    request.admission = resolved;
-    propose_authenticated_parameter_plasticity_v1(request, verifier, writer, anchor_store, now)
-        .map_err(Into::into)
+    )
 }
 
 pub fn bootstrap_agentd_plasticity_writer_v1(

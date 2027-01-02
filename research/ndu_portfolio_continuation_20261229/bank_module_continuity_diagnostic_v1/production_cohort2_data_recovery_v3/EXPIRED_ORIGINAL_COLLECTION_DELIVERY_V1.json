@@ -1,0 +1,132 @@
+{
+  "schema": "hepta.bank-production.cohort2-data-delivery.v1",
+  "RUN": {
+    "bytes": 134107,
+    "sha256": "6127245bf986ba6ffab26230e3a37f091196c0369cd7152cb2aeb5854c43d8a7",
+    "git_blob": "a91d5a3438150caa8f1ecd9f2ba5d30f17ea723a",
+    "lines": 1
+  },
+  "AUTH": {
+    "bytes": 3208,
+    "sha256": "6e47c44bd961ce866dd47e39495a69965eecfd245482c468db91ba474f04632e",
+    "git_blob": "57746b226aa83d5cecf1a408a9bdc2c9a71a9842",
+    "lines": 47
+  },
+  "orchestration": {
+    "bytes": 21282,
+    "sha256": "a4aac6accc52264ececd924d0dfb3f1097f0c7c603a63205a9213bf84381cb21",
+    "git_blob": "18b267b35ab9ce51ed54abcdf4239865000e221a",
+    "lines": 105
+  },
+  "receiver": {
+    "bytes": 2928,
+    "sha256": "e7372052485a7389d0e8cde5da5b513bd2783f5b260ec666bb260ad7c07b49a7",
+    "git_blob": "2b742f9d0827db8d0eadeab83012bccd2be4cc10",
+    "lines": 67
+  },
+  "reader": {
+    "bytes": 6387,
+    "sha256": "da6348ea0334cc0335d711aaf9a74680d531dd8f9deea36aaec8162dc42ed602",
+    "git_blob": "7fcdd8a047b715fb0b296a9807a9063a84f2e6cc",
+    "lines": 126
+  },
+  "terminal": {
+    "bytes": 5482,
+    "sha256": "ad52958ef1fc070f1eec175fb396e144f8b0271e5f04d916854119436f4b6d55",
+    "git_blob": "0fea08291609cbd6ec7339116fe4907f1e9a8376",
+    "lines": 142
+  },
+  "job": {
+    "host": "rog",
+    "id": "1a2d1aab407-5600-fdc"
+  },
+  "authority": {
+    "state": "failed",
+    "exit_code": 1,
+    "output_complete": true,
+    "output_durable": true,
+    "terminal_publication_confirmed": true,
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "timed_out": false
+  },
+  "scientific_pass": false,
+  "collection": {
+    "start_ms": 1798813987433,
+    "deadline_ms": 1798815787433,
+    "maximum_zip_read_requests": 2048,
+    "max_chunk_bytes": 65536,
+    "max_zip_bytes": 134217728,
+    "requests": 0,
+    "received_bytes": 0,
+    "automatic_read_retries": 0,
+    "complete": false,
+    "raw_ZIP_to_Git": false,
+    "version": "66306:28582989:5007589:1798813957856743153:1798813957856743153",
+    "archive_path": "/home/qian-qi/.local/share/ndu-bank-attained-diagnostic-ca8ebade3ce1-v2/host/BANK_COMPOSITION_ORIGINALS.zip",
+    "bytes_expected": 5007589,
+    "sha256": "ac3631cbb25ee5dec4532ee2e128b50b7c3286f7c53ff1a9ceb8fa0abe8e5de5"
+  },
+  "Library": [
+    {
+      "original_path": "/tmp/ndu-bank-production-collection-ca8ebade3ce1-v2/BANK_PRODUCTION_PRIVATE_ENVELOPES_V1.json",
+      "status": "succeeded",
+      "library_file_id": "libfile_fde3_f-3222cecae65c8191b1e6f988ce144244_8da960a3c0b48191a74898256d846263",
+      "file_name": "BANK_PRODUCTION_PRIVATE_ENVELOPES_V1.json",
+      "path": "/BANK_PRODUCTION_PRIVATE_ENVELOPES_V1.json",
+      "version": 0,
+      "bytes": 21641,
+      "xattrs": [
+        {
+          "name": "user.library-file-version",
+          "value": "0"
+        }
+      ]
+    },
+    {
+      "original_path": "/tmp/ndu-bank-production-collection-ca8ebade3ce1-v2/BANK_PRODUCTION_TERMINAL_V1.json",
+      "status": "succeeded",
+      "library_file_id": "libfile_fde3_f-e3ac4fa483108191b96abd9d8af71eb1_8da960a3c0b48191a74898256d846263",
+      "file_name": "BANK_PRODUCTION_TERMINAL_V1.json",
+      "path": "/BANK_PRODUCTION_TERMINAL_V1.json",
+      "version": 0,
+      "bytes": 5482,
+      "xattrs": [
+        {
+          "name": "user.library-file-version",
+          "value": "0"
+        }
+      ]
+    }
+  ],
+  "private_identity": {
+    "bytes": 21641,
+    "sha256": "55cd1600e35d3f73df076eb9e2d85c814be897f1e51ce42391ff587c0b128360",
+    "git_blob": "559857fda24df6601fd0e66c92dbdee7bbf38609",
+    "lines": 130
+  },
+  "Library_xattrs": {
+    "chunk_id": "2b53dd",
+    "wall_time_seconds": 0.152943078,
+    "exit_code": 0,
+    "original_token_count": 65,
+    "output": "{\"id\": \"libfile_fde3_f-3222cecae65c8191b1e6f988ce144244_8da960a3c0b48191a74898256d846263\", \"version\": 0, \"xattrs_verified\": true}\n{\"id\": \"libfile_fde3_f-e3ac4fa483108191b96abd9d8af71eb1_8da960a3c0b48191a74898256d846263\", \"version\": 0, \"xattrs_verified\": true}\n"
+  },
+  "reader_authority": null,
+  "receiver_authority": null,
+  "reader_error": null,
+  "first_error": {
+    "phase": "ORIGINAL_ZIP_COLLECTION",
+    "type": "Error",
+    "code": "LOCAL_RECEIVER_NOT_READY"
+  },
+  "library_error": null,
+  "finished_ms": 1798814020218,
+  "absolute_retention_deadline_ms": 1798815787433,
+  "within_original_collection_window": true,
+  "delivery_state": "TRANSFER_GAP",
+  "raw_private_bytes_in_Git": false,
+  "all_scientific_retries": 0
+}

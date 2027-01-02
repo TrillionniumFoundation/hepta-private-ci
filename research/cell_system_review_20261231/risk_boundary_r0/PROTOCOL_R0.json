@@ -1,0 +1,249 @@
+{
+  "acceptance": {
+    "all_144_output_bytes_and_46144_work_bytes": true,
+    "all_refusals_unchanged": true,
+    "complete_original_zip_CRC_SHA_and_full_readback": true,
+    "every_sample_uniform_rank_and_observed_word_saved": true,
+    "exact_original_provider_and_outer_exit0": true,
+    "negative_fee_and_no_adoption_results_retained": true,
+    "no_required_count_of_statistical_acceptances": true,
+    "saved_reader_must_replay_every_chunk_and_check_exact_gate_implication": true,
+    "whole_source_environment_before_after": true
+  },
+  "canonical_blocks": 122,
+  "canonical_operations": 1048,
+  "expected_native_counts": {
+    "deterministic_positive": 62,
+    "entered_max": 769,
+    "fresh_validation_max": 672,
+    "refusals": 35,
+    "returned_equals_entered": true
+  },
+  "expected_reference_counts": {
+    "alias_refusal_packets": 1,
+    "deterministic_boundary_cases": 62,
+    "new_observations_in_deterministic_phase": 0,
+    "nonalias_refusal_packets": 34,
+    "owner_adoptions": 0,
+    "positive_cases": 62,
+    "training_fits": 0
+  },
+  "fresh_panel": {
+    "all_partial_streams_saved_before_native_call": true,
+    "candidate_count": 96,
+    "candidate_error_budget": [
+      1,
+      3840
+    ],
+    "checkpoints": [
+      256,
+      512,
+      1024,
+      2048,
+      4096,
+      8192,
+      16384
+    ],
+    "complete_cost_mapping_provided": false,
+    "families": {
+      "half": [
+        1,
+        2
+      ],
+      "quarter": [
+        1,
+        4
+      ],
+      "three_quarters": [
+        3,
+        4
+      ]
+    },
+    "fee_fractions": [
+      [
+        "0",
+        "1"
+      ],
+      [
+        "1",
+        "10000"
+      ],
+      [
+        "1",
+        "2000"
+      ],
+      [
+        "1",
+        "1000"
+      ],
+      [
+        "1",
+        "200"
+      ]
+    ],
+    "first_passing_check_stops_actual_sampling": true,
+    "future_round_budget_rule": "delta_j = 1 / (20 * 2**(j+1)); no reset or historical recalibration",
+    "max_new_episodes": 1572864,
+    "new_training_fits": 0,
+    "numerical_conservative_factor": "1+2^-38",
+    "old_validation_consumed": false,
+    "owner_adoptions": 0,
+    "replicas_per_family": 32,
+    "round_error_budget": [
+      1,
+      40
+    ],
+    "seed_namespace": "hepta.d5.risk-boundary.a77714.r0.fresh96.20261231",
+    "series_error_budget": [
+      1,
+      20
+    ],
+    "series_id": "hepta.d5-risk-boundary.a77714.20261231",
+    "series_round": 0,
+    "threshold": 3840
+  },
+  "hia_functions": [
+    "f0",
+    "sg_validate",
+    "sg_clear",
+    "sg_exact_u64",
+    "sg_append",
+    "sg_ratio",
+    "sg_multiply",
+    "sg_power",
+    "sg_publish",
+    "mish_log32_shrjam_r46_v1",
+    "mul64",
+    "multiply_high",
+    "pack64",
+    "shrjam",
+    "gp_div_normal"
+  ],
+  "inputs": {
+    "FROZEN_CANDIDATES_R0.json": {
+      "bytes": 13533,
+      "sha256": "5b51a26c0e94ca3858b3c89f920f4163f89692e7ada1107735c12c3388f2ada9"
+    },
+    "Q16_VALUE_DIAGNOSTIC_R1_RESULT.json": {
+      "bytes": 1877576,
+      "sha256": "6175f45f0d98df15ee15c54356fb6412835907b9a91af8eda4e7ba4eebc22404"
+    },
+    "REUSED_SOURCE_R0.json": {
+      "bytes": 1231,
+      "sha256": "aa5a7b523eeaa0989865b876f44c41c6086aeebc2996a8e50c4d6dde132f84cb"
+    },
+    "SOURCE_CONSTRUCTION_R0.json": {
+      "bytes": 198607,
+      "sha256": "a131e590e79f8463f6a27bad333e2a12fd13d50fc24517556f7ee97ca64dc701"
+    },
+    "SPEC_AND_PROOF_R0_ZH.md": {
+      "bytes": 7594,
+      "sha256": "a66c6fee401f001f4ba8b8d8669ec6ad4e4c7b3222c30a85e5915e1df07974b2"
+    },
+    "arithmetic_source.hepta.fragment": {
+      "bytes": 13295,
+      "sha256": "8eb08327c5abfd726fffd76b208656763ca1bb52ea02cff93a33fe6d1c565e9f"
+    },
+    "fresh_panel.py": {
+      "bytes": 10439,
+      "sha256": "2a487807c649ebfd0d512ba223164c063c55c1ee726450bfaeb1683f0132b0e7"
+    },
+    "generate_hia.py": {
+      "bytes": 17715,
+      "sha256": "8df5096457d352a03388d2d86c5cdc9734e13a2aaf2ce079d9c876b28a1c9b44"
+    },
+    "hazard_risk_boundary.hepta": {
+      "bytes": 51751,
+      "sha256": "5ab52f86140b040c1c9ac19515c832d9a19f5bee2d0681d5e0c5a95e65c5c2e3"
+    },
+    "qualification_cases.py": {
+      "bytes": 4047,
+      "sha256": "45b9998c19d075a0a724ceca35bfa6975642c23f6fa8f489f43af9cffbf6968b"
+    },
+    "qualify_once.py": {
+      "bytes": 22269,
+      "sha256": "abb6621e6d87e6c91ac0f1993faef99aa5215b7d89990635bf19f60e8b92bc8a"
+    },
+    "reference.py": {
+      "bytes": 6561,
+      "sha256": "60e1da077c5ac3042c7f772d646a9ada35d3ddb17fd336bc21ed9127f2f70ea2"
+    },
+    "source_builder.py": {
+      "bytes": 5579,
+      "sha256": "8515ac9a9fc005288499aa02856c053844db219c950900931210674d63690c3f"
+    }
+  },
+  "limits": {
+    "CPU_soft_hard_per_process": [
+      240,
+      250
+    ],
+    "address_space_bytes": 1073741824,
+    "automatic_retries": 0,
+    "closed_zip_bytes": 33554432,
+    "guarded_child_wall_seconds": 325,
+    "main_wall_seconds": 300,
+    "outer_seconds": 355,
+    "provider_wall_seconds": 360,
+    "raw_output_bytes": 67108864,
+    "raw_output_files": 6500,
+    "single_output_bytes": 16777216
+  },
+  "official_interface_inputs": {
+    "hia_agent_assembly.py": {
+      "bytes": 15306,
+      "sha256": "629e7699588becbb290f50e300d89bc480a900d3ae22889ec66fec8458736790"
+    },
+    "hia_native_byte_abi.py": {
+      "bytes": 6602,
+      "sha256": "65393efd9d0fee950b45e06976f07c917e77843ad6ba151e39f20c763e54be39"
+    },
+    "hia_opcodes.py": {
+      "bytes": 21931,
+      "sha256": "529e955982e6db362cd8d9f73543aed28e5fb8c0dbb107364e3eb919987fd58f"
+    },
+    "hia_program.py": {
+      "bytes": 45270,
+      "sha256": "7406078ff8a1d1b0d2e5981cefb6124858b846fcaa2ffb6701e02f0cb340f363"
+    },
+    "hia_program_native.py": {
+      "bytes": 53423,
+      "sha256": "5bac6e889e87b82a1b5169908357e4fe582b3bdd76e8cae0f6bde70db3211066"
+    }
+  },
+  "schema": "hepta.risk-boundary.qualification.r0",
+  "scope": "Predeclared fresh finite-law risk validation with unchanged candidates, exhaustive saved conditional Q16 values, and explicit refusal of missing full costs/owner evidence.",
+  "status": "frozen_for_static_review_not_executed",
+  "theory": {
+    "PRNG_finite_simulation_not_proof_of_IID": true,
+    "bound_requires_IID_correctly_specified_law": true,
+    "expanded_roundings_max": 32767,
+    "full_cost_net_gain_unqualified": true,
+    "universal_Core_to_machine_refinement_proved": false
+  },
+  "toolchain": {
+    "actual_environment": "Original observed compiler/stdlib/bytecode inventories reused as exact before/after guards; current match is required at execution.",
+    "commit": "dc7c2d68440cc030426054e19665b6f20a85290a",
+    "core_schema": "hepta.hia.program.v9",
+    "foreign_buffer_exports": [
+      [
+        "f0",
+        46144
+      ]
+    ],
+    "machine_exports": [
+      "f0",
+      "gp_div_normal",
+      "mish_log32_shrjam_r46_v1",
+      "mul64",
+      "multiply_high",
+      "pack64",
+      "sg_exact_u64",
+      "shrjam"
+    ],
+    "native_profile": "hepta.hia.program.direct-linux-x86_64-borrowed-bytes.v1",
+    "repository": "TrillionniumFoundation/Hepta",
+    "required_full_checkout_guard": "The separately frozen outer must materialize and hash the entire immutable source/dependency closure before candidate imports. The five interface pins below alone are not a complete toolchain guard.",
+    "target": "Linux x86_64 LP64 little-endian"
+  }
+}

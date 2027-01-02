@@ -1,0 +1,71 @@
+{
+  "schema": "hepta.f64-residual32.handwritten-source-groups.v1",
+  "group_line_limit": 500,
+  "counting": "Each separately authored group includes full listed handwritten file bodies; exact reused supervisor/RUN_TASK and generated identity metadata are labeled separately.",
+  "groups": [
+    {
+      "id": "g1_admission",
+      "files": [
+        "transport_limits.py",
+        "actions_io.py",
+        "transport_binding.py",
+        "science_child.py"
+      ],
+      "lines": 442
+    },
+    {
+      "id": "g2_metadata_checks",
+      "files": [
+        "evidence_view.py",
+        "case_checks.py",
+        "result_checks.py"
+      ],
+      "lines": 417
+    },
+    {
+      "id": "g3_tree_archives",
+      "files": [
+        "transport_driver.py",
+        "archive_io.py"
+      ],
+      "lines": 389
+    },
+    {
+      "id": "g4_collected_reader",
+      "files": [
+        "READ_COLLECTED.py"
+      ],
+      "lines": 276
+    },
+    {
+      "id": "g5_metadata_builder",
+      "files": [
+        "BUILD_BUNDLE.py",
+        "PUBLIC_ENTRY.py.in"
+      ],
+      "lines": 362,
+      "scope": "Historical disabled Colab builder plus current ROG template; actual V2 renderer is a separately frozen authoring group."
+    },
+    {
+      "id": "g6_protocol_capacity",
+      "files": [
+        "CAPACITY_V1_ZH.md",
+        "TRANSPORT_PROTOCOL_V1_ZH.md"
+      ],
+      "lines": 90
+    }
+  ],
+  "exact_reuse": [
+    "completion_supervisor.py",
+    "RUN_TASK.py"
+  ],
+  "generated_metadata": [
+    "PREREQUISITE_PINS_V1.json",
+    "BUILD_CONFIG_TEMPLATE_V1.json",
+    "AUTHORIZATION_BASIS_V1.json",
+    "READBACK_INPUT_CONTRACT_V1.json",
+    "DERIVATION_V1.json",
+    "SOURCE_GROUPS_V1.json"
+  ],
+  "source_revision": "LOGCOSH_INTEGER_V2"
+}

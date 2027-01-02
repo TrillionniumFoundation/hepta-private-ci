@@ -1,0 +1,42 @@
+pub const MAX_FEDERATED_RESULTS_V2: usize = 512;
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum FederatedCompletenessV2 {
+    Complete,
+    Partial,
+    Empty,
+    Indeterminate,
+}
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum FederatedValidityV2 {
+    Valid,
+    StaleGeneration,
+    Revoked,
+    Indeterminate,
+}
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum FederationAuthorityStateV2 {
+    Current,
+    Revoked,
+    StaleGeneration,
+}
+
+const fn completeness_code(value: FederatedCompletenessV2) -> u8 {
+    match value {
+        FederatedCompletenessV2::Complete => 0,
+        FederatedCompletenessV2::Partial => 1,
+        FederatedCompletenessV2::Empty => 2,
+        FederatedCompletenessV2::Indeterminate => 3,
+    }
+}
+
+const fn validity_code(value: FederatedValidityV2) -> u8 {
+    match value {
+        FederatedValidityV2::Valid => 0,
+        FederatedValidityV2::StaleGeneration => 1,
+        FederatedValidityV2::Revoked => 2,
+        FederatedValidityV2::Indeterminate => 3,
+    }
+}

@@ -1,0 +1,267 @@
+{
+  "schema": "hepta.finite-bulk-full-frame.public-result.v1",
+  "status": "passed_exact_frozen_request",
+  "actual": {
+    "compiler_emissions": 2,
+    "reference_cases": 6,
+    "reference_processes": 2,
+    "admission_native_calls": 6,
+    "admission_native_processes": 2,
+    "owned_native_calls": 1,
+    "owned_native_processes": 1,
+    "total_native_calls": 7,
+    "kernel_slot_adoptions": 1,
+    "production_model_adoptions": 0
+  },
+  "original_terminal": {
+    "state": "succeeded",
+    "exit_code": 0,
+    "cancelled": false,
+    "timed_out": false,
+    "automatic_retry": false,
+    "output_complete": true,
+    "output_durable": true,
+    "terminal_publication_confirmed": true
+  },
+  "identity": {
+    "hepta_pin": "4959d90065628ef211531e7272e74d4f980d11b3",
+    "source_base_commit": "d9510860b5238cfa7aab6b9f272104bfba8c4d4d",
+    "profile": "hepta.integer-mass-bellman-bulk-frame.v1",
+    "source": {
+      "bytes": 135837,
+      "sha256": "9ab814164f9dd60b3ca60fd955a2dc97bde4657e8e28ec5547118bfac68e9444"
+    },
+    "image": {
+      "bytes": 150008,
+      "sha256": "e3848ba6d5064a141ab3fbdfd90136dddf9dbc464695c168ae8cbf30bd2959f2"
+    },
+    "canonical_core_sha256": "c4a64fe5e79d1673d200733282f565aae2d650a5291622eced3dbabb5ea5134c",
+    "manifest": {
+      "bytes": 18275,
+      "sha256": "b875a8cee97e8acdfde8644b588961cfca4d3842f900b15414a5e1a1b859bcd3"
+    },
+    "runner": {
+      "bytes": 21518,
+      "sha256": "457316f658d923b2824f568bf8f896d473dc3e757c43aaedaadf387e0767919d"
+    },
+    "private_runtime_envelope": {
+      "bytes": 2336,
+      "sha256": "379bbea98e39de95f080e81df4ad4087a5a21f6c27427aba66d399360943253d"
+    },
+    "protocol": {
+      "bytes": 3432,
+      "sha256": "a6c20d7ee27aa6dad5d6e70214407e217293369bc1e788f1587065ae8131a23f"
+    },
+    "complete_head": {
+      "bytes": 3288,
+      "sha256": "ff2688ceecfaebfc318fe256a49a9411ccfff50a6293064e1b6e3c8a64eef716"
+    },
+    "binding": {
+      "bytes": 1161,
+      "sha256": "d6f7f469dd8c88975403c1fb1eafa6a8bc12ab1c10a38780291c57ab0d36e7c9"
+    },
+    "output": {
+      "bytes": 106136,
+      "sha256": "8316b4980f5bcf6300d5e95d9aca5d3e749f0942f5088221b1416faad49fad21"
+    }
+  },
+  "fixed_query": {
+    "row": 9,
+    "coordinates": [
+      0,
+      3
+    ],
+    "operation": "query",
+    "phase": "ordinary",
+    "hazard": 0,
+    "prune": false,
+    "initial_belief": [
+      1,
+      2
+    ],
+    "p": [
+      3,
+      4
+    ],
+    "cost": [
+      1,
+      64
+    ]
+  },
+  "exact_frame": {
+    "path_nodes": 15,
+    "unique_head_coordinates": 10,
+    "value": [
+      413,
+      512
+    ],
+    "q": [
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        413,
+        512
+      ]
+    ],
+    "action": 2,
+    "all_integer_masses_scales_scores_verified": true,
+    "h0_observe_q": null,
+    "h0_observe_available": false,
+    "counterfactual_q_verified": true,
+    "terminal_and_stop_priority_ties_verified": true,
+    "original_rank_and_children_verified": true,
+    "k_from_frozen_host_map_not_ABI": true,
+    "oracle_only": {
+      "expected_steps": [
+        19,
+        8
+      ],
+      "success_probability": [
+        27,
+        32
+      ]
+    },
+    "oracle_only_not_native_output": true
+  },
+  "original_provenance": {
+    "acquired_generation_and_complete_artifact_ref_matched": true,
+    "buffer_store_kind": "invocation-buffer",
+    "metadata_fields_matched": [
+      "lease",
+      "generation",
+      "artifact",
+      "function",
+      "argument",
+      "termination_confirmed"
+    ],
+    "read_only_inputs_unchanged": true,
+    "owner_completed_invocations": 1,
+    "owner_pending_invocations": 0,
+    "owner_state": "closed",
+    "original_lease_released": true,
+    "service_close_returned": true,
+    "journal_closed": true,
+    "owned_native_termination_confirmed": true,
+    "parent_pid_number_absent_at_collection": true,
+    "no_future_authority_claim": true
+  },
+  "reference": {
+    "step_budget_per_case": 10000000,
+    "normal_static_bound": 7540370,
+    "actual_steps": {
+      "baseline": [
+        6663754,
+        807,
+        2445
+      ],
+      "candidate": [
+        6663754,
+        807,
+        2445
+      ]
+    },
+    "return_codes": [
+      0,
+      10,
+      11
+    ],
+    "all_external_buffer_digests_agree": true,
+    "rejected_outputs_unchanged": true
+  },
+  "resource": {
+    "provider_creation_to_terminal_seconds": 20.542,
+    "wrapper_elapsed_before_result_seconds": 19.82592149300035,
+    "owned_host_invoke_and_decode_elapsed_seconds": 0.2696620710012212,
+    "owned_ffi_only_seconds": null,
+    "parent_cpu": {
+      "maximum_resident_kib": 80804,
+      "system_seconds": 0.320027,
+      "user_seconds": 4.518502
+    },
+    "reaped_children_cpu": {
+      "maximum_resident_kib": 80804,
+      "system_seconds": 0.151854,
+      "user_seconds": 13.975686
+    },
+    "admission_native_runs": [
+      {
+        "measured_calls": 3,
+        "native_ns": "1498170",
+        "role": "baseline",
+        "wall_ns": "78159309"
+      },
+      {
+        "measured_calls": 3,
+        "native_ns": "1486850",
+        "role": "candidate",
+        "wall_ns": "74982438"
+      }
+    ],
+    "native_wall_caps_ms": {
+      "admission_two_roles_shared": 5000,
+      "separate_owned": 5000
+    },
+    "wrapper_trigger_seconds": 620,
+    "supervisor_seconds": 720,
+    "process_tree_cpu_hard_cap_claimed": false,
+    "aggregate_output_hard_quota_claimed": false,
+    "full_search_cost_complete": false,
+    "external_costs_complete": false
+  },
+  "readonly_check": {
+    "checks": 272,
+    "status": "passed",
+    "method": "stdlib fixed-offset integer decode and Fraction comparison of original bytes; no candidate or Hepta import",
+    "native_calls": 0,
+    "VM_cases": 0,
+    "original_execution_repeated": false,
+    "JSON_big_integers_not_roundtripped_through_JavaScript_Number": true,
+    "result": {
+      "bytes": 5512,
+      "checks": 272,
+      "sha256": "9d158dbf6dd59384939d64bef64544550e73acf5a2dec44001560f584a2b9271"
+    },
+    "source": {
+      "bytes": 11886,
+      "sha256": "d3495fe7bfd8fab023e3d79dba8c064f1e38e8865bfb59299b01377055615a14"
+    },
+    "source_git_blob": "e3efb21ea8af5c4e6f6fec67304f7ea62894d3ad"
+  },
+  "private_evidence": {
+    "archive_bytes": 1343620,
+    "archive_sha256": "a04e5e77d36529db02098e625c8e3f59be7209041a2926eadb29f90be129ce77",
+    "members": 162,
+    "member_hashes_verified": 161,
+    "CRC_verified": true,
+    "manifest_sha256": "8d117d36c2a7b50787185f3532942d05611c452ae168b686ebd0281dd5d7227b",
+    "raw_bytes": 13200650,
+    "remote_original_custody_complete": true,
+    "local_download_at_this_summary": "pending: shared executor offline; no Library upload claimed"
+  },
+  "not_qualified": {
+    "whole_native_profile": true,
+    "all_ABI_inputs": true,
+    "H64_domain": true,
+    "physical_observation": true,
+    "Cell_or_Agentd": true,
+    "production_policy_admission": true,
+    "RSI_improvement": true,
+    "independent_compiler_or_ISA_proof": true
+  },
+  "prior_requests": {
+    "cloud_native_calls": 0,
+    "AI395_old_R1_native_calls": 0,
+    "failed_R2_unchanged": true,
+    "prior_numeric_pass_unchanged": true,
+    "old_context_not_reused": true
+  },
+  "model_training_calls": 0,
+  "execution_retries": 0,
+  "privacy": "Raw account paths, host job identities, lease ids and artifact URI ids stay only in private evidence."
+}

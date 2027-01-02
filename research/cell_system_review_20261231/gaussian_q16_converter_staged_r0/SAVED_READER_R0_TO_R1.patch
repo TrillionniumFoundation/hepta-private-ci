@@ -1,0 +1,27 @@
+--- review_specials_stage_r0.py
++++ review_specials_stage_r1.py
+@@ -193,6 +193,15 @@
+ 
+ 
+ def audit_process(archive,outer,binding):
++    intent=decode(archive.read('custody/OUTER_INTENT.private.json'))
++    require(intent['binding_sha256']==BINDING_SHA and intent['input_files']==binding['files']
++            and intent['source_protocol']==binding['source_protocol']
++            and intent['outer_wall_seconds']==590 and intent['operator_runtime_wall_seconds']==600
++            and intent['child_wall_seconds']==565 and intent['per_process_limits'] is True
++            and intent['aggregate_CPU_bound_not_claimed'] is True
++            and intent['operator_runtime_terminal_exit0_required'] is True
++            and intent['automatic_retries']==0 and intent['descendant_escape_isolation_qualified'] is False,
++            "original mandatory outer intent and unchanged finite limits")
+     child=outer['child']
+     require(child['returncode']==0 and child['leader_reaped'] is True
+             and child['original_group_observed_empty'] is True and outer['original_leader_reaped'] is True,
+@@ -300,7 +309,7 @@
+         binding_raw=peek.read('inputs/EXECUTION_BINDING_R0.private.json')
+         require(sha(binding_raw)==BINDING_SHA,"exact frozen stage binding")
+         binding=decode(binding_raw)
+-    custody={'CHILD_INTENT.private.json','CHILD_IDENTITY.private.json','CHILD.stdout','CHILD.stderr',
++    custody={'OUTER_INTENT.private.json','CHILD_INTENT.private.json','CHILD_IDENTITY.private.json','CHILD.stdout','CHILD.stderr',
+         'INPUT_ENVIRONMENT_BEFORE.private.json','INPUT_ENVIRONMENT_AFTER.private.json',
+         'GUARDED_LAUNCHER_RESULT.json','PROCESS_OBSERVATIONS.private.json','OUTER_PHASE_TERMINAL.private.json'}
+     names={'inputs/'+name for name in binding['files']}|{'inputs/EXECUTION_BINDING_R0.private.json',

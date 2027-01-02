@@ -1,0 +1,158 @@
+hia-asm.v1 hepta.hia.program.v9 codex_neuron_multimodal_affine
+fn f0(source:readbuf,output:mutbuf,workspace:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(source:readbuf,output:mutbuf,workspace:mutbuf)
+  length:usize = buffer.len(source)
+  workspace_length:usize = buffer.len(workspace)
+  header_bytes:usize = const() {"value":24}
+  zero_size:usize = const() {"value":0}
+  long_enough:bool = compare.ge(length,header_bytes)
+  empty_workspace:bool = compare.eq(workspace_length,zero_size)
+  shape:bool = bool.and(long_enough,empty_workspace)
+  branch shape header(source,output,length) invalid()
+block header(h_source:readbuf,h_output:mutbuf,h_length:usize)
+  at_schema:usize = const() {"value":0}
+  at_count:usize = const() {"value":8}
+  schema:u64 = buffer.load.u64.le(h_source,at_schema)
+  count:u64 = buffer.load.u64.le(h_source,at_count)
+  one:u64 = const() {"value":1}
+  maximum:u64 = const() {"value":4096}
+  schema_ok:bool = compare.eq(schema,one)
+  minimum_ok:bool = compare.ge(count,one)
+  maximum_ok:bool = compare.le(count,maximum)
+  count_ok:bool = bool.and(minimum_ok,maximum_ok)
+  header_ok:bool = bool.and(schema_ok,count_ok)
+  branch header_ok framing(h_source,h_output,h_length,count) invalid()
+block framing(f_source:readbuf,f_output:mutbuf,f_length:usize,f_count:u64)
+  n:usize = int.cast(f_count) {"mode":"checked"}
+  stride:usize = const() {"value":16}
+  prefix:usize = const() {"value":24}
+  payload:usize = int.mul.checked(n,stride)
+  expected:usize = int.add.checked(prefix,payload)
+  exact:bool = compare.eq(f_length,expected)
+  branch exact capacity(f_source,f_output,n,f_count) invalid()
+block capacity(c_source:readbuf,c_output:mutbuf,c_n:usize,c_count:u64)
+  capacity_size:usize = buffer.len(c_output)
+  required:usize = const() {"value":32}
+  enough:bool = compare.ge(capacity_size,required)
+  branch enough bias(c_source,c_output,c_n,c_count) short()
+block bias(b_source:readbuf,b_output:mutbuf,b_n:usize,b_count:u64)
+  at_bias:usize = const() {"value":16}
+  bias_word:u64 = buffer.load.u64.le(b_source,at_bias)
+  bias_magnitude:u64 = call(bias_word) {"function":"absolute"}
+  limit:u64 = const() {"value":134217728}
+  bias_valid:bool = compare.le(bias_magnitude,limit)
+  branch bias_valid initial(b_source,b_output,b_n,b_count,bias_word,bias_magnitude) invalid()
+block initial(i_source:readbuf,i_output:mutbuf,i_n:usize,i_count:u64,i_bias:u64,i_magnitude:u64)
+  zero:u64 = const() {"value":0}
+  high_bit:u64 = const() {"value":9223372036854775808}
+  all_bits:u64 = const() {"value":18446744073709551615}
+  scale:u64 = const() {"value":16777216}
+  negative:bool = compare.ge(i_bias,high_bit)
+  magnitude:u64 = int.mul.checked(i_magnitude,scale)
+  negated:u64 = int.sub.wrap(zero,magnitude)
+  low:u64 = select(negative,negated,magnitude)
+  high:u64 = select(negative,all_bits,zero)
+  first:usize = const() {"value":0}
+  jump coordinates(i_source,i_output,i_n,i_count,first,low,high)
+block coordinates(l_source:readbuf,l_output:mutbuf,l_n:usize,l_count:u64,l_index:usize,l_low:u64,l_high:u64)
+  more:bool = compare.lt(l_index,l_n)
+  branch more load_pair(l_source,l_output,l_n,l_count,l_index,l_low,l_high) magnitude_result(l_output,l_count,l_low,l_high)
+block load_pair(p_source:readbuf,p_output:mutbuf,p_n:usize,p_count:u64,p_index:usize,p_low:u64,p_high:u64)
+  eight:usize = const() {"value":8}
+  prefix_bytes:usize = const() {"value":24}
+  delta:usize = int.mul.checked(p_index,eight)
+  feature_at:usize = int.add.checked(prefix_bytes,delta)
+  feature_bytes:usize = int.mul.checked(p_n,eight)
+  weight_at:usize = int.add.checked(feature_at,feature_bytes)
+  feature:u64 = buffer.load.u64.le(p_source,feature_at)
+  weight:u64 = buffer.load.u64.le(p_source,weight_at)
+  feature_magnitude:u64 = call(feature) {"function":"absolute"}
+  weight_magnitude:u64 = call(weight) {"function":"absolute"}
+  magnitude_limit:u64 = const() {"value":134217728}
+  feature_valid:bool = compare.le(feature_magnitude,magnitude_limit)
+  weight_valid:bool = compare.le(weight_magnitude,magnitude_limit)
+  pair_valid:bool = bool.and(feature_valid,weight_valid)
+  branch pair_valid product(p_source,p_output,p_n,p_count,p_index,p_low,p_high,feature,weight,feature_magnitude,weight_magnitude) invalid()
+block product(t_source:readbuf,t_output:mutbuf,t_n:usize,t_count:u64,t_index:usize,t_low:u64,t_high:u64,t_feature:u64,t_weight:u64,t_fmag:u64,t_wmag:u64)
+  zero_word:u64 = const() {"value":0}
+  high_bit_word:u64 = const() {"value":9223372036854775808}
+  all_bits_word:u64 = const() {"value":18446744073709551615}
+  one_word:u64 = const() {"value":1}
+  term_magnitude:u64 = int.mul.checked(t_fmag,t_wmag)
+  sign_bits:u64 = bit.xor(t_feature,t_weight)
+  sign_negative:bool = compare.ge(sign_bits,high_bit_word)
+  nonzero:bool = compare.ne(term_magnitude,zero_word)
+  term_negative:bool = bool.and(sign_negative,nonzero)
+  term_negated:u64 = int.sub.wrap(zero_word,term_magnitude)
+  term_low:u64 = select(term_negative,term_negated,term_magnitude)
+  term_high:u64 = select(term_negative,all_bits_word,zero_word)
+  next_low:u64 = int.add.wrap(t_low,term_low)
+  carried:bool = compare.lt(next_low,t_low)
+  carry:u64 = select(carried,one_word,zero_word)
+  partial_high:u64 = int.add.wrap(t_high,term_high)
+  next_high:u64 = int.add.wrap(partial_high,carry)
+  one_index:usize = const() {"value":1}
+  next_index:usize = int.add.checked(t_index,one_index)
+  jump coordinates(t_source,t_output,t_n,t_count,next_index,next_low,next_high)
+block magnitude_result(r_output:mutbuf,r_count:u64,r_low:u64,r_high:u64)
+  r_zero:u64 = const() {"value":0}
+  r_one:u64 = const() {"value":1}
+  r_high_bit:u64 = const() {"value":9223372036854775808}
+  r_negative:bool = compare.ge(r_high,r_high_bit)
+  r_nonzero_low:bool = compare.ne(r_low,r_zero)
+  borrow:u64 = select(r_nonzero_low,r_one,r_zero)
+  negative_low:u64 = int.sub.wrap(r_zero,r_low)
+  negative_high_partial:u64 = int.sub.wrap(r_zero,r_high)
+  negative_high:u64 = int.sub.wrap(negative_high_partial,borrow)
+  abs_low:u64 = select(r_negative,negative_low,r_low)
+  abs_high:u64 = select(r_negative,negative_high,r_high)
+  high_is_zero:bool = compare.eq(abs_high,r_zero)
+  branch high_is_zero rescale(r_output,r_count,r_negative,abs_low) out_of_range(r_output,r_count)
+block rescale(q_output:mutbuf,q_count:u64,q_negative:bool,q_magnitude:u64)
+  shift:u64 = const() {"value":24}
+  q_limit:u64 = const() {"value":134217728}
+  quotient:u64 = int.shr.checked(q_magnitude,shift)
+  in_range:bool = compare.le(quotient,q_limit)
+  branch in_range accepted(q_output,q_count,q_negative,quotient) out_of_range(q_output,q_count)
+block accepted(a_output:mutbuf,a_count:u64,a_negative:bool,a_magnitude:u64)
+  a_zero:u64 = const() {"value":0}
+  a_negated:u64 = int.sub.wrap(a_zero,a_magnitude)
+  a_value:u64 = select(a_negative,a_negated,a_magnitude)
+  _ = call(a_output,a_count,a_zero,a_value) {"function":"reply"}
+  success:u32 = const() {"value":32}
+  ret(success)
+block out_of_range(e_output:mutbuf,e_count:u64)
+  status:u64 = const() {"value":1}
+  value:u64 = const() {"value":0}
+  _ = call(e_output,e_count,status,value) {"function":"reply"}
+  semantic_error:u32 = const() {"value":32}
+  ret(semantic_error)
+block invalid()
+  invalid_code:u32 = const() {"value":4294967295}
+  ret(invalid_code)
+block short()
+  short_code:u32 = const() {"value":4294967294}
+  ret(short_code)
+end
+fn absolute(word:u64) -> (u64) effects() entry(entry)
+block entry(word:u64)
+  zero:u64 = const() {"value":0}
+  high_bit:u64 = const() {"value":9223372036854775808}
+  negative:bool = compare.ge(word,high_bit)
+  negated:u64 = int.sub.wrap(zero,word)
+  magnitude:u64 = select(negative,negated,word)
+  ret(magnitude)
+end
+fn reply(output:mutbuf,count:u64,status:u64,value:u64) -> () effects(write,trap) entry(entry)
+block entry(output:mutbuf,count:u64,status:u64,value:u64)
+  schema:u64 = const() {"value":1}
+  at_schema:usize = const() {"value":0}
+  at_count:usize = const() {"value":8}
+  at_status:usize = const() {"value":16}
+  at_value:usize = const() {"value":24}
+  _ = buffer.store.u64.le(output,at_schema,schema)
+  _ = buffer.store.u64.le(output,at_count,count)
+  _ = buffer.store.u64.le(output,at_status,status)
+  _ = buffer.store.u64.le(output,at_value,value)
+  ret()
+end

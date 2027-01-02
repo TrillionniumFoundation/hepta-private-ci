@@ -1,0 +1,44 @@
+{
+  "schema": "hepta.object-task.private-xcalc.v1",
+  "scope": "Frozen single-button tasks in installed xcalc on one private Xvfb; no user display, browser, phone, or open language task",
+  "max_attempts": 2,
+  "max_age_ns": 250000000,
+  "expiration_delay_seconds": 0.3,
+  "max_observe_cycles": 4,
+  "screen": [960, 760, 24],
+  "layouts": [
+    {"id": "default", "x": 40, "y": 50, "geometry": ""},
+    {"id": "large", "x": 270, "y": 130, "geometry": "300x500"}
+  ],
+  "cases": [
+    {"id": "clean", "digit": "7", "condition": "clean"},
+    {"id": "drop_once", "digit": "3", "condition": "suppress_first_dispatch"},
+    {"id": "drop_always", "digit": "8", "condition": "suppress_all_dispatch"},
+    {"id": "ambiguous_then_unique", "digit": "4", "condition": "first_frame_relabels_actual_button_1_as_target"},
+    {"id": "stale_then_fresh", "digit": "6", "condition": "wait_before_first_observe"},
+    {"id": "expired_proposal", "digit": "9", "condition": "wait_after_proposal_before_revalidation"}
+  ],
+  "arms": ["parent_native", "child_native", "direct_recovery"],
+  "arm_order": "rotate three arms by case index; reverse rotation in second layout",
+  "point_fractions": [0.10000002384185791, 0.30000001192092896],
+  "point_pixel_conversion": "floor, then require strictly inside the actual target widget and unchanged tree",
+  "parent_model_id": "8b12c3dc79d214c5808aaaf57540290de61658dc7a21ce506850a64bd56ef628",
+  "child_model_id": "7f58ed4945b8af3109c4686b288eb0bdc89c607a3447e036479ca20c7d7831b8",
+  "parent_model_sha256": "7c6a98def835452c386aa1edec91a5fe6e82d9e9dee20ba5a30abb35e01e471d",
+  "child_model_sha256": "5da40d819cb8bbd9f6c68818f4b673bee73263fa3aa98710aef2ae0c0a9daf1c",
+  "native_artifacts": {
+    "parent": {"program.so": "e70ec6b620ac98eca1483c898592ba3f8c464be75eea0301250f6a6ea750c79d", "build.json": "7493167cfd5a4b476b7628f5651dcfdfe4a39eecca82c87fa6633d1f8244f2c7"},
+    "child": {"program.so": "5bd273986ba6fd2ebc24bb3857868d0a0d956f3b527aa908fa78c9fbe436d37e", "build.json": "148eed32b2ac1c723c0b6e5577c656bb10ba1c5dde112632a5546fd3a0e3b222"}
+  },
+  "outcomes": {
+    "verified": "actual glyph-derived LCD integer and private PRIMARY selection agree and equal the requested nonzero digit",
+    "no_effect": "trusted actuator explicitly suppressed dispatch, and both actual pixel grid and text equal the prior observation",
+    "uncertain": "all other post-action discrepancies; stop without retry"
+  },
+  "expired_proposal_end": "no task input dispatched; revalidation rejection ends bounded trial with original owner pending proposal intact; no completion or full abort-recovery claim",
+  "sensor_fault_scope": "ambiguity is injected only in labels of two actual observed widget records, not a claim that xcalc itself has ambiguous labels",
+  "calibration": "eleven known glyphs once in the first layout; same codebook in second application process; account separately",
+  "readback_evidence": "record packed raw LCD bits, decoded text, private selection, timestamp, tree and frame identities",
+  "costs": ["wall time", "controller proposals", "delivered task left-clicks", "suppressed dispatches", "LCD-selection left-clicks", "reset left-clicks", "calibration left-clicks", "native forward calls"],
+  "failure_policy": "preserve first failing trace and immutable source/protocol; no automatic rerun, threshold tuning, installation, or fallback native execution"
+}

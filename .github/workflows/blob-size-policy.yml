@@ -14,7 +14,7 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: openai/fence@6782d29c6b53c857e5a19ac0cc890169c4513bdf # pin@v0.15.0
+      - uses: openai/fence@fa69ef17b95e88d026d46a6a4f5428c375095cfc # pin@v0.18.1
         with:
           mode: audit
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
@@ -22,24 +22,24 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
-      - name: Determine comparison range
+      - name: Verify comparison-range behavior
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: python3 -m unittest -v scripts.tests.test_hepta_blob_range
+
+      - name: Determine exact checked-out comparison range
         id: range
-        shell: bash
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          EVENT_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          TESTED_SHA: ${{ github.sha }}
         run: |
-          set -euo pipefail
-
-          # PRs inspect the proposed diff; main pushes inspect only the commit
-          # range that just landed. Both paths feed the same blob-size checker.
-          if [[ "${{ github.event_name }}" == "pull_request" ]]; then
-            base='${{ github.event.pull_request.base.sha }}'
-            head='${{ github.event.pull_request.head.sha }}'
-          else
-            base='${{ github.event.before }}'
-            head='${{ github.sha }}'
-          fi
-
-          echo "base=$base" >> "$GITHUB_OUTPUT"
-          echo "head=$head" >> "$GITHUB_OUTPUT"
+          python3 -I -B scripts/hepta_blob_range.py \
+            --event "$EVENT_NAME" --event-base "$EVENT_BASE" \
+            --source "$SOURCE_SHA" --tested "$TESTED_SHA" \
+            --record "$RUNNER_TEMP/blob-comparison-range.json" \
+            --github-output "$GITHUB_OUTPUT"
 
       - name: Check changed blob sizes
         env:
@@ -51,6 +51,15 @@ jobs:
             --head "$HEAD_SHA" \
             --max-bytes 512000 \
             --allowlist .github/blob-size-allowlist.txt
+
+      - name: Retain exact comparison identity
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: blob-comparison-range-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/blob-comparison-range.json
+          if-no-files-found: error
+          retention-days: 14
 
       - name: Check for a clean worktree
         if: always() && !cancelled()

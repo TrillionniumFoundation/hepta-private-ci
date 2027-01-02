@@ -1,0 +1,227 @@
+{
+  "schema": "hcsn-colab-full-state-kernel-partial-receipt-v1",
+  "candidate_source_commit": "5b068d1927e00699835ff7c5f02a4642e3a96445",
+  "post_run_frozen_source_archival_commit": "b892c6542b3b52fc780efdcdfb300feb9aa6862b",
+  "provider": "colab",
+  "profile": "private-ml-cpu600-as16g-art96m-v1",
+  "private_input_files": 10,
+  "private_input_bytes": 98233,
+  "source_freeze_byte_identical": true,
+  "protocol_byte_identical": true,
+  "scientific_status": "passed",
+  "checks": 44273,
+  "candidate_calls": 14735,
+  "candidate_successes": 14735,
+  "scientific_cpu_seconds": 19.307864817,
+  "total_process_cpu_seconds": 19.831987066,
+  "wall_seconds": 19.479824366000003,
+  "protocol_sha256": "4298274f9d352fd499a1f15d33b017f36d8fa19031cde1f21ac71788ac067a20",
+  "environment": {
+    "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "numpy": "2.4.6",
+    "scipy": "1.16.3",
+    "mpmath": "1.3.0",
+    "longdouble_mantissa": 63
+  },
+  "scope": {
+    "cells": 2,
+    "sampled_paths": 0,
+    "time_steps": 0,
+    "owner_writes": 0,
+    "native_executions": 0,
+    "claim": "Finite full-state kernel quadrature and original-objective composition; no global floating bound or strong-solution proof"
+  },
+  "candidate_work": {
+    "root_cost_rows": 232984,
+    "joint_rows": 103864,
+    "cavity_terms": 156526,
+    "tail_derivative_rows": 48730,
+    "time_steps": 0,
+    "sampled_paths": 0,
+    "dual_reoptimizations": 0,
+    "owner_writes": 0
+  },
+  "router_collect_completed": false,
+  "router_collect_error": "COLAB_ARTIFACT_CONTENT_MISMATCH",
+  "recovery_state": "PARTIAL_VERIFIED",
+  "verified_artifacts": [
+    {
+      "name": "artifacts/CASES.json",
+      "bytes": 2883,
+      "sha256": "e00c9862fa2196180c2b37a09b01054f7439c7615d2d94ea73ef5d93de449a51"
+    },
+    {
+      "name": "artifacts/PROTOCOL.json",
+      "bytes": 5392,
+      "sha256": "4298274f9d352fd499a1f15d33b017f36d8fa19031cde1f21ac71788ac067a20"
+    },
+    {
+      "name": "artifacts/RESULT.json",
+      "bytes": 18883,
+      "sha256": "f95f92298e9df2a92b30c71418b58a3d283dc3c70daaa030f5fece136d46e7ab"
+    },
+    {
+      "name": "artifacts/SOURCE_FREEZE.json",
+      "bytes": 1598,
+      "sha256": "bf0cd400df2052f7a0a0c61fb9c67d7fcdfe6ad148786d6d9cb6ce39c6ed14bb"
+    },
+    {
+      "name": "artifacts/exact_release_atom_PROGRESS.json",
+      "bytes": 3897,
+      "sha256": "dccd915831f4fb0b563830cf52b1fa6305fdce52f9f5577b897f2a4b93a4ad4f"
+    },
+    {
+      "name": "artifacts/exact_release_atom_candidate48.npz",
+      "bytes": 17085,
+      "sha256": "fd081a1bda17cc974ddeef95fd94579487e41d4c8b114e29c345e6ba20bfb3a0"
+    },
+    {
+      "name": "artifacts/hepta-input-attestation.json",
+      "bytes": 2049,
+      "sha256": "abfc4e1d10b9d3d27007c79905c5cbe90393c988d825459d7462968af4e07030"
+    },
+    {
+      "name": "artifacts/hepta-process-resources.json",
+      "bytes": 1080,
+      "sha256": "f001a872d03cc0526358efda6f4a069907071dad2566054396384f1d037c1da0"
+    },
+    {
+      "name": "artifacts/retained_age_atom_zero_weight_PROGRESS.json",
+      "bytes": 4303,
+      "sha256": "4b2c7214ef0bca4d40568a328a6b6ac9cee9bf632032eb39b8d97b4e0ee0976d"
+    },
+    {
+      "name": "artifacts/retained_age_atom_zero_weight_candidate20.npz",
+      "bytes": 15253,
+      "sha256": "ac77b6e6f2c9addca2abca17a9743095f4b145cf691a87067a904371354285c3"
+    },
+    {
+      "name": "artifacts/two_active_multihit_PROGRESS.json",
+      "bytes": 5105,
+      "sha256": "91193c26a121b3d060adde42224503732ad259e1134b8a2627e36c375e5848fd"
+    }
+  ],
+  "cloud_download_gaps": [
+    {
+      "name": "THEORY.md",
+      "bytes": 5616,
+      "sha256": "b63e83c4995a24620a39b86d6b05220c48b6676a6c9503492328df01d427a287",
+      "cloud_bytes_recovered": false,
+      "download_error": "IntegrityError/artifact_content_mismatch",
+      "sent_input_bytes_recovered": true,
+      "sent_input_is_not_a_cloud_download": true
+    },
+    {
+      "name": "kernel_reference.py",
+      "bytes": 7900,
+      "sha256": "8ffe12888044623ee98c8e51d24db0f679113607927b67d802a993f93bb950c8",
+      "cloud_bytes_recovered": false,
+      "download_error": "IntegrityError/artifact_content_mismatch",
+      "sent_input_bytes_recovered": true,
+      "sent_input_is_not_a_cloud_download": true
+    },
+    {
+      "name": "qualify_kernel.py",
+      "bytes": 10774,
+      "sha256": "ae246397e2caaecec125924c35da78aa106f7eb6a051a389fbba608eb2185c71",
+      "cloud_bytes_recovered": false,
+      "download_error": "IntegrityError/artifact_content_mismatch",
+      "sent_input_bytes_recovered": true,
+      "sent_input_is_not_a_cloud_download": true
+    },
+    {
+      "name": "two_active_multihit_candidate20.npz",
+      "bytes": 858900,
+      "sha256": "d8f063290c09d12b3bf7e4e6b7dd59561a0e481c4846a35fd54c5458f474fbff",
+      "cloud_bytes_recovered": false,
+      "download_errors": [
+        "OSError",
+        "FileNotFoundError"
+      ],
+      "sent_input_bytes_recovered": false
+    }
+  ],
+  "runtime_release_attempted_by_this_task": false,
+  "runtime_liveness": "original_fixed_runtime_not_found_on_read_only_reconcile",
+  "cloud_execution_stopped": true,
+  "source_input_restoration_provenance": "Verified pre-run transport archive retained in session memory; distinct from cloud output recovery.",
+  "profile_resource_attestation": {
+    "schema": "hepta-colab-private-process-resource-cpu600-v1",
+    "profile": {
+      "address_space_bytes": 17179869184,
+      "affinity_count": 1,
+      "aggregate_memory_or_CPU_quota_claimed": false,
+      "cgroup_enforced": false,
+      "core_bytes": 0,
+      "cpu_hard_seconds": 560,
+      "cpu_soft_seconds": 550,
+      "file_bytes": 4194304,
+      "name": "private-cpu-process-600-as16g-v1",
+      "nice": 15,
+      "nofile": 64,
+      "scope": "scientific-child-process",
+      "wall_seconds": 600
+    },
+    "actual_rlimits": {
+      "AS": [
+        17179869184,
+        17179869184
+      ],
+      "CORE": [
+        0,
+        0
+      ],
+      "CPU": [
+        550,
+        560
+      ],
+      "FSIZE": [
+        4194304,
+        4194304
+      ],
+      "NOFILE": [
+        64,
+        64
+      ]
+    },
+    "affinity": [
+      0
+    ],
+    "nice": 15,
+    "cgroup_enforced": false,
+    "source_imports_before_limits": false
+  },
+  "logs": {
+    "stdout": {
+      "bytes": 159,
+      "sha256": "917a398913fc1b43de1afeb275f5399063d6a9656b3847ec942a780d16c94e83",
+      "complete": true
+    },
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "complete": true
+    }
+  },
+  "private_receipt_hashes": {
+    "plan": "14f90155d1820587f337df214d718b8d8bb189075302632f5a03ee97372f07a8",
+    "execute": "b883371fda628bc55aa0dfbfdc61e7e412b56bb8dad1ffed1e6f27cee4eb42f7",
+    "inspect": "462d7981d6115c2146be805f1d56d34de2af4b4b13414b55b217a9e3eefc3ac7",
+    "collect": "8a60dd37960e6743e6cfe0a935f56d0cba78f58721b8169dcc5a416393ca42aa",
+    "reconcile_retained_runtime": "8fee2bc264f88864fc882524f0d5f34689ad52c78c1d62511837418023cdc458"
+  },
+  "archive_sha256": "87ae52a26b7f6a4fe0a68caa1d8b0e795c3854429cf9ec747b514f006570ac25",
+  "runtime_reconcile_error": "FIXED_RUNTIME_NOT_FOUND",
+  "runtime_release_confirmed": false,
+  "resource_disposition": "Unknown; original fixed runtime is unavailable to the official reconcile route. No release was requested by this task.",
+  "remaining_recovery_blocker": "The large two_active_multihit_candidate20.npz remains uncollected. Its manifest hash is retained; no local source or rerun output substitutes for it.",
+  "original_request_cache_check": {
+    "cache_exists": true,
+    "regular_private_files_observed": 13,
+    "expected_large_npz_found": false,
+    "read_only": true,
+    "private_tool_capture_sha256": "e57f14455013d53f34f047369608136d52652b722dd509254bacc7f255af14df",
+    "scope": "The configured original request artifact cache; does not claim absence from external backups."
+  }
+}

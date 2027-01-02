@@ -21,12 +21,8 @@
     {
       "module": "platform.types",
       "lane": "A",
-      "declaredRoots": [
-        "codex-rs/hepta-types"
-      ],
-      "workPackages": [
-        "PLATFORM-0-TYPE-BOUNDARY"
-      ],
+      "declaredRoots": ["codex-rs/hepta-types"],
+      "workPackages": ["PLATFORM-0-TYPE-BOUNDARY"],
       "guide": "docs/modules/platform.types/TECHNICAL.md",
       "design": "qualification/module-execution-dossiers/detail/platform.types.md",
       "implementationState": "specified_not_product_evidence",
@@ -46,7 +42,7 @@
           },
           {
             "path": "codex-rs/hepta-types/src/identity.rs",
-            "symbol": "AuthorityPosture::try_from_wire_bytes"
+            "symbol": "try_from_wire_bytes"
           },
           {
             "path": "codex-rs/hepta-types/src/canonical_digest.rs",
@@ -108,12 +104,8 @@
     {
       "module": "platform.wire",
       "lane": "A",
-      "declaredRoots": [
-        "codex-rs/hepta-wire"
-      ],
-      "workPackages": [
-        "P0.7E-DEPENDENCY-INVERSION"
-      ],
+      "declaredRoots": ["codex-rs/hepta-wire"],
+      "workPackages": ["P0.7E-DEPENDENCY-INVERSION"],
       "guide": "docs/modules/platform.wire/TECHNICAL.md",
       "design": "qualification/module-execution-dossiers/detail/platform.wire.md",
       "implementationState": "specified_not_product_evidence",
@@ -173,13 +165,8 @@
     {
       "module": "kernel.authority",
       "lane": "A",
-      "declaredRoots": [
-        "codex-rs/hepta-contracts"
-      ],
-      "workPackages": [
-        "P0.7B-B0-VERIFIED-USE",
-        "P0.7B-B4-CALLSITE-PROOF"
-      ],
+      "declaredRoots": ["codex-rs/hepta-contracts"],
+      "workPackages": ["P0.7B-B0-VERIFIED-USE", "P0.7B-B4-CALLSITE-PROOF"],
       "guide": "docs/modules/kernel.authority/TECHNICAL.md",
       "design": "qualification/module-execution-dossiers/detail/kernel.authority.md",
       "implementationState": "specified_not_product_evidence",
@@ -203,9 +190,7 @@
           }
         ],
         "stateAndRecovery": "open_state_dir owns locked private Unix state; claim verifies Ed25519 and syncs nonce consumption before dispatch, while with_verified_use rechecks live epoch/revocation under the same lock before callback entry. Uncertain persistence fences the handle.",
-        "testFiles": [
-          "codex-rs/hepta-contracts/src/final_use_tests.rs"
-        ],
+        "testFiles": ["codex-rs/hepta-contracts/src/final_use_tests.rs"],
         "runtimeDocuments": [
           "codex-rs/hepta-contracts/FINAL_USE.md",
           "codex-rs/hepta-supervisor/EXTERNAL_AUTHORITY_SIGNER.md"
@@ -218,12 +203,8 @@
     {
       "module": "kernel.operations",
       "lane": "A",
-      "declaredRoots": [
-        "codex-rs/hepta-operations"
-      ],
-      "workPackages": [
-        "P0.7D-FAULT-MATRIX"
-      ],
+      "declaredRoots": ["codex-rs/hepta-operations"],
+      "workPackages": ["P0.7D-FAULT-MATRIX"],
       "guide": "docs/modules/kernel.operations/TECHNICAL.md",
       "design": "qualification/module-execution-dossiers/detail/kernel.operations.md",
       "implementationState": "durable_source_implemented_product_execution_pending",
@@ -243,7 +224,7 @@
           },
           {
             "path": "codex-rs/hepta-memory/src/production_writer.rs",
-            "symbol": "ProductionDurableWriter::prepare_operation"
+            "symbol": "prepare_operation"
           },
           {
             "path": "codex-rs/hepta-memory/src/operation_claims.rs",
@@ -267,7 +248,7 @@
           },
           {
             "path": "codex-rs/hepta-agentd/src/config.rs",
-            "symbol": "AgentdConfig::with_production_operations"
+            "symbol": "with_production_operations"
           },
           {
             "path": "codex-rs/hepta-agentd/src/runtime.rs",
@@ -299,12 +280,8 @@
     {
       "module": "kernel.evidence",
       "lane": "A",
-      "declaredRoots": [
-        "codex-rs/hepta-evidence"
-      ],
-      "workPackages": [
-        "P0.9-EXTERNAL-GATES"
-      ],
+      "declaredRoots": ["codex-rs/hepta-evidence"],
+      "workPackages": ["P0.9-EXTERNAL-GATES"],
       "guide": "docs/modules/kernel.evidence/TECHNICAL.md",
       "design": "qualification/module-execution-dossiers/detail/kernel.evidence.md",
       "implementationState": "specified_not_product_evidence",
@@ -347,9 +324,7 @@
         "codex-rs/hepta-authbus",
         "codex-rs/hepta-authbus-p1-3-qualification"
       ],
-      "workPackages": [
-        "AUTHBUS-P1.3-V12"
-      ],
+      "workPackages": ["AUTHBUS-P1.3-V12"],
       "guide": "docs/modules/auth.authbus/TECHNICAL.md",
       "design": "qualification/module-execution-dossiers/detail/auth.authbus.md",
       "implementationState": "specified_not_product_evidence",
@@ -393,13 +368,8 @@
     {
       "module": "secrets.heptabao",
       "lane": "A",
-      "declaredRoots": [
-        "external/HeptaBao",
-        "codex-rs/hepta-bao-adapter"
-      ],
-      "workPackages": [
-        "HEPTABAO-1-SECRET-BOUNDARY"
-      ],
+      "declaredRoots": ["external/HeptaBao", "codex-rs/hepta-bao-adapter"],
+      "workPackages": ["HEPTABAO-1-SECRET-BOUNDARY"],
       "guide": "docs/modules/secrets.heptabao/TECHNICAL.md",
       "design": "qualification/module-execution-dossiers/detail/secrets.heptabao.md",
       "implementationState": "specified_not_product_evidence",
@@ -427,9 +397,7 @@
           "codex-rs/hepta-bao-adapter/src/https_consumer_tests.rs",
           "codex-rs/hepta-bao-adapter/qa/real_service_smoke.py"
         ],
-        "runtimeDocuments": [
-          "codex-rs/hepta-bao-adapter/README.md"
-        ],
+        "runtimeDocuments": ["codex-rs/hepta-bao-adapter/README.md"],
         "remainingWork": [
           "request_secret_lease, renew and revoke in section 2 are target operations, not implemented adapter APIs. The external HeptaBao service owns its own wider capabilities and must be assessed at its own source pin.",
           "Bind the real registered host consumer; the callback and trust configuration are trusted host inputs. Existing recorded tests are tied to their recorded candidates, not this documentation revision."
@@ -439,9 +407,7 @@
     {
       "module": "runtime.supervisor",
       "lane": "B",
-      "declaredRoots": [
-        "codex-rs/hepta-supervisor"
-      ],
+      "declaredRoots": ["codex-rs/hepta-supervisor"],
       "workPackages": [
         "P0.7A-RUNTIME-BOOTSTRAP",
         "P0.8B-READINESS",
@@ -490,12 +456,8 @@
     {
       "module": "runtime.fleet",
       "lane": "B",
-      "declaredRoots": [
-        "codex-rs/hepta-fleet"
-      ],
-      "workPackages": [
-        "FLEET-1-ALLOCATION-CONTRACT"
-      ],
+      "declaredRoots": ["codex-rs/hepta-fleet"],
+      "workPackages": ["FLEET-1-ALLOCATION-CONTRACT"],
       "guide": "docs/modules/runtime.fleet/TECHNICAL.md",
       "design": "qualification/module-execution-dossiers/detail/runtime.fleet.md",
       "implementationState": "specified_not_product_evidence",
@@ -539,13 +501,8 @@
     {
       "module": "runtime.agentd",
       "lane": "B",
-      "declaredRoots": [
-        "codex-rs/hepta-agentd"
-      ],
-      "workPackages": [
-        "P0.8B-READINESS",
-        "P0.8D-VERTICAL-SLICE"
-      ],
+      "declaredRoots": ["codex-rs/hepta-agentd"],
+      "workPackages": ["P0.8B-READINESS", "P0.8D-VERTICAL-SLICE"],
       "guide": "docs/modules/runtime.agentd/TECHNICAL.md",
       "design": "qualification/module-execution-dossiers/detail/runtime.agentd.md",
       "implementationState": "specified_not_product_evidence",
@@ -593,9 +550,7 @@
         "codex-rs/codex-app-server",
         "codex-rs/hepta-codex-adapter"
       ],
-      "workPackages": [
-        "P0.7B-B1B-MODEL-BOUNDARY"
-      ],
+      "workPackages": ["P0.7B-B1B-MODEL-BOUNDARY"],
       "guide": "docs/modules/runtime.codex/TECHNICAL.md",
       "design": "qualification/module-execution-dossiers/detail/runtime.codex.md",
       "implementationState": "specified_not_product_evidence",
@@ -662,10 +617,7 @@
     {
       "module": "inference.control",
       "lane": "B",
-      "declaredRoots": [
-        "codex-rs/hepta-infer-core",
-        "codex-rs/hepta-inferd"
-      ],
+      "declaredRoots": ["codex-rs/hepta-infer-core", "codex-rs/hepta-inferd"],
       "workPackages": [
         "P0.7B-B1A-PROVIDER-BOUNDARY",
         "INFER-V4-T1",
@@ -699,9 +651,7 @@
           }
         ],
         "stateAndRecovery": "DurableInferenceControl owns one locked, synced journal with additive native-v1 records. A reservation is a local in-flight slot; unknown execution retains capacity, unknown token usage remains None, and replay never dispatches a replacement turn.",
-        "testFiles": [
-          "codex-rs/hepta-infer-core/src/native_control_tests.rs"
-        ],
+        "testFiles": ["codex-rs/hepta-infer-core/src/native_control_tests.rs"],
         "runtimeDocuments": [
           "docs/readiness/LANE_B_NATIVE_HOST.md",
           "docs/modules/inference.control/IMPLEMENTATION_MAP.json"
@@ -714,9 +664,7 @@
     {
       "module": "inference.worker",
       "lane": "B",
-      "declaredRoots": [
-        "codex-rs/hepta-infer-worker-host"
-      ],
+      "declaredRoots": ["codex-rs/hepta-infer-worker-host"],
       "workPackages": [
         "INFER-V4-T4",
         "INFER-V4-T5",
@@ -761,12 +709,8 @@
     {
       "module": "automation.taskflow",
       "lane": "B",
-      "declaredRoots": [
-        "codex-rs/hepta-automation"
-      ],
-      "workPackages": [
-        "TASKFLOW-1-EXECUTION-BOUNDARY"
-      ],
+      "declaredRoots": ["codex-rs/hepta-automation"],
+      "workPackages": ["TASKFLOW-1-EXECUTION-BOUNDARY"],
       "guide": "docs/modules/automation.taskflow/TECHNICAL.md",
       "design": "qualification/module-execution-dossiers/detail/automation.taskflow.md",
       "implementationState": "specified_not_product_evidence",
@@ -822,13 +766,8 @@
     {
       "module": "channel.matrix",
       "lane": "B",
-      "declaredRoots": [
-        "codex-rs/hepta-matrix-sdk",
-        "codex-rs/hepta-matrixd"
-      ],
-      "workPackages": [
-        "MATRIX-1-CHANNEL-BOUNDARY"
-      ],
+      "declaredRoots": ["codex-rs/hepta-matrix-sdk", "codex-rs/hepta-matrixd"],
+      "workPackages": ["MATRIX-1-CHANNEL-BOUNDARY"],
       "guide": "docs/modules/channel.matrix/TECHNICAL.md",
       "design": "qualification/module-execution-dossiers/detail/channel.matrix.md",
       "implementationState": "specified_not_product_evidence",
@@ -847,7 +786,7 @@
             "symbol": "process_event"
           },
           {
-            "path": "codex-rs/hepta-matrixd/src/runtime.rs",
+            "path": "codex-rs/hepta-matrixd/src/runtime/recovery.rs",
             "symbol": "recover_pending"
           },
           {
@@ -872,13 +811,8 @@
     {
       "module": "browser.servo",
       "lane": "B",
-      "declaredRoots": [
-        "apps/hepta-browser",
-        "third_party/servo-patches"
-      ],
-      "workPackages": [
-        "BROWSER-WEB-C1"
-      ],
+      "declaredRoots": ["apps/hepta-browser", "third_party/servo-patches"],
+      "workPackages": ["BROWSER-WEB-C1"],
       "guide": "docs/modules/browser.servo/TECHNICAL.md",
       "design": "qualification/module-execution-dossiers/detail/browser.servo.md",
       "implementationState": "specified_not_product_evidence",
@@ -922,12 +856,8 @@
     {
       "module": "ui.control",
       "lane": "B",
-      "declaredRoots": [
-        "apps/hepta-control-ui"
-      ],
-      "workPackages": [
-        "UI-V5"
-      ],
+      "declaredRoots": ["apps/hepta-control-ui"],
+      "workPackages": ["UI-V5"],
       "guide": "docs/modules/ui.control/TECHNICAL.md",
       "design": "qualification/module-execution-dossiers/detail/ui.control.md",
       "implementationState": "specified_not_product_evidence",
@@ -971,13 +901,8 @@
     {
       "module": "ui.native",
       "lane": "B",
-      "declaredRoots": [
-        "apps/hepta-native"
-      ],
-      "workPackages": [
-        "UI-NATIVE-1-SHELL",
-        "UI-V5"
-      ],
+      "declaredRoots": ["apps/hepta-native"],
+      "workPackages": ["UI-NATIVE-1-SHELL", "UI-V5"],
       "guide": "docs/modules/ui.native/TECHNICAL.md",
       "design": "qualification/module-execution-dossiers/detail/ui.native.md",
       "implementationState": "specified_not_product_evidence",
@@ -1021,12 +946,8 @@
     {
       "module": "cognitive.types",
       "lane": "C",
-      "declaredRoots": [
-        "codex-rs/hepta-cognitive-types"
-      ],
-      "workPackages": [
-        "MEM-0-TYPES"
-      ],
+      "declaredRoots": ["codex-rs/hepta-cognitive-types"],
+      "workPackages": ["MEM-0-TYPES"],
       "guide": "docs/modules/cognitive.types/TECHNICAL.md",
       "design": "qualification/module-execution-dossiers/detail/cognitive.types.md",
       "implementationState": "specified_not_product_evidence",
@@ -1054,9 +975,7 @@
           "codex-rs/hepta-cognitive-types/src/lib_tests.rs",
           "codex-rs/hepta-cognitive-types/src/lane_c_tests.rs"
         ],
-        "runtimeDocuments": [
-          "codex-rs/hepta-memory/LANE_C_SQLITE.md"
-        ],
+        "runtimeDocuments": ["codex-rs/hepta-memory/LANE_C_SQLITE.md"],
         "remainingWork": [
           "Keep native snapshot/contract versions distinct from admitted cross-owner wire formats and bind every generation component to its actual owner."
         ]
@@ -1065,17 +984,12 @@
     {
       "module": "cognitive.store",
       "lane": "C",
-      "declaredRoots": [
-        "codex-rs/hepta-cognitive-store"
-      ],
-      "workPackages": [
-        "MEM-1-STORE",
-        "MEM-8-PRODUCTION-WRITER"
-      ],
+      "declaredRoots": ["codex-rs/hepta-cognitive-store"],
+      "workPackages": ["MEM-1-STORE", "MEM-8-PRODUCTION-WRITER"],
       "guide": "docs/modules/cognitive.store/TECHNICAL.md",
       "design": "qualification/module-execution-dossiers/detail/cognitive.store.md",
       "implementationState": "specified_not_product_evidence",
-      "apiContract": "Canonical module fa\u00e7ade: hepta-cognitive-store::AdmittedCognitiveStoreV2 remains the semantic qualification model; durable product writes use the existing hepta-memory SQLite owner only through a live-verified ProductionDurableWriter that mints the sealed ProductionCognitiveMutationCapability. Agentd carries that capability through normal App Server composition without introducing a replacement database.",
+      "apiContract": "Canonical module façade: hepta-cognitive-store::AdmittedCognitiveStoreV2 remains the semantic qualification model; durable product writes use the existing hepta-memory SQLite owner only through a live-verified ProductionDurableWriter that mints the sealed ProductionCognitiveMutationCapability. Agentd carries that capability through normal App Server composition without introducing a replacement database.",
       "stateAndEncoding": "The semantic V1/V2 ledgers are bounded in-memory models. The physical authoritative owner is hepta-memory::CognitiveStore over cognitive_1.sqlite3. memory_ledger owns Memory/source/tombstone lineage; knowledge_fact_ledger is the memory-revision-bound authoritative fact-set subledger in kg_revision_fact_sets/entities/relations, committed with the owning Memory revision and never given an independent fact writer/head. WAL+FULL writer fencing, exact-cut recovery anchors and the active-generation pointer protect the physical owner.",
       "linearizationAndRecovery": "BEGIN IMMEDIATE/CAS mutations remain single-owner. Production semantic mutation revalidates the retained external verifier immediately before the owner mutation. Writable recovery fences ordinary store handles, copies identity-bound database/WAL/journal descriptors into a private generation, checks exact current-cut equality, schema/integrity and production authority/fence, checkpoints, then publishes the active generation; post-rename publication uncertainty is Indeterminate. Ordinary open is not a production-writer recovery fallback.",
       "algorithmAndBounds": "V2 accepts only Verified admission, reserves hard revision capacity for tombstones, bounds the intent journal and binds image receipts/frontiers to retained history. Semantic pages bind exact generation-vector+sequence. Durable pages keyset-page <=512 heads and reconstruct complete selected ancestry under 16384-revision/65536-citation page budgets while binding global deletion/source/fact/KG state.",
@@ -1106,7 +1020,7 @@
             "symbol": "AgentdProductionWriterHost"
           }
         ],
-        "stateAndRecovery": "The canonical cognitive-store fa\u00e7ade delegates durable ownership to the one existing hepta-memory SQLite owner. Descriptor-bound writable recovery, shared/exclusive open fencing, proof-bound durable paging, live final-use authority revalidation and a sealed semantic mutation capability are source-implemented. Normal Agentd/App Server composition can carry only the minted capability; independent currentness/authority inputs, standalone deployment bootstrap and activation remain external.",
+        "stateAndRecovery": "The canonical cognitive-store façade delegates durable ownership to the one existing hepta-memory SQLite owner. Descriptor-bound writable recovery, shared/exclusive open fencing, proof-bound durable paging, live final-use authority revalidation and a sealed semantic mutation capability are source-implemented. Normal Agentd/App Server composition can carry only the minted capability; independent currentness/authority inputs, standalone deployment bootstrap and activation remain external.",
         "testFiles": [
           "codex-rs/hepta-cognitive-store/src/v2_tests.rs",
           "codex-rs/hepta-memory/src/lane_c_snapshot_tests.rs",
@@ -1130,12 +1044,8 @@
     {
       "module": "cognitive.read",
       "lane": "C",
-      "declaredRoots": [
-        "codex-rs/hepta-cognitive-read"
-      ],
-      "workPackages": [
-        "MEM-READ-1-SNAPSHOT-PORT"
-      ],
+      "declaredRoots": ["codex-rs/hepta-cognitive-read"],
+      "workPackages": ["MEM-READ-1-SNAPSHOT-PORT"],
       "guide": "docs/modules/cognitive.read/TECHNICAL.md",
       "design": "qualification/module-execution-dossiers/detail/cognitive.read.md",
       "implementationState": "source_implemented_product_composed_requires_candidate_evidence",
@@ -1189,12 +1099,8 @@
     {
       "module": "memory.retrieval",
       "lane": "C",
-      "declaredRoots": [
-        "codex-rs/hepta-memory-retrieval"
-      ],
-      "workPackages": [
-        "MEM-2-RETRIEVAL"
-      ],
+      "declaredRoots": ["codex-rs/hepta-memory-retrieval"],
+      "workPackages": ["MEM-2-RETRIEVAL"],
       "guide": "docs/modules/memory.retrieval/TECHNICAL.md",
       "design": "qualification/module-execution-dossiers/detail/memory.retrieval.md",
       "implementationState": "specified_not_product_evidence",
@@ -1258,12 +1164,8 @@
     {
       "module": "memory.federation",
       "lane": "C",
-      "declaredRoots": [
-        "codex-rs/hepta-memory-federation"
-      ],
-      "workPackages": [
-        "MEM-3-FEDERATION"
-      ],
+      "declaredRoots": ["codex-rs/hepta-memory-federation"],
+      "workPackages": ["MEM-3-FEDERATION"],
       "guide": "docs/modules/memory.federation/TECHNICAL.md",
       "design": "qualification/module-execution-dossiers/detail/memory.federation.md",
       "implementationState": "specified_not_product_evidence",
@@ -1287,7 +1189,7 @@
           },
           {
             "path": "codex-rs/hepta-agentd/src/runtime.rs",
-            "symbol": "build_cognitive_runtime"
+            "symbol": "attach_federation_after_generation_fence"
           }
         ],
         "stateAndRecovery": "Canonical V2 verifies exact query-bound remote response digests, observes live capability authority before and after one interruptible transport attempt, clamps evidence lifetime to response/lease/query/live-authority horizons, and preserves explicit product coverage. Agentd composes AvailableFederatedV2 over existing read-only CognitiveStore capability/reader surfaces; Memory-extension product registration requires the V2-only product APIs, which reject the legacy AvailableFederated variant. The module owns no peer registry, remote writer, retry queue or alternate memory store.",
@@ -1308,12 +1210,8 @@
     {
       "module": "knowledge.graph",
       "lane": "C",
-      "declaredRoots": [
-        "codex-rs/hepta-kg"
-      ],
-      "workPackages": [
-        "MEM-4-KG"
-      ],
+      "declaredRoots": ["codex-rs/hepta-kg"],
+      "workPackages": ["MEM-4-KG"],
       "guide": "docs/modules/knowledge.graph/TECHNICAL.md",
       "design": "qualification/module-execution-dossiers/detail/knowledge.graph.md",
       "implementationState": "specified_not_product_evidence",
@@ -1345,9 +1243,7 @@
           "codex-rs/hepta-kg/src/generation_tests.rs",
           "codex-rs/hepta-memory/src/cognitive_kg_store_tests.rs"
         ],
-        "runtimeDocuments": [
-          "codex-rs/hepta-memory/LANE_C_SQLITE.md"
-        ],
+        "runtimeDocuments": ["codex-rs/hepta-memory/LANE_C_SQLITE.md"],
         "remainingWork": [
           "Bind source deltas and generation publication to the existing cognitive SQLite KG owner; qualify restart, current tombstone propagation and real query consumers without introducing a second fact store."
         ]
@@ -1356,12 +1252,8 @@
     {
       "module": "compact.engine",
       "lane": "C",
-      "declaredRoots": [
-        "codex-rs/hepta-compact-engine"
-      ],
-      "workPackages": [
-        "MEM-5-COMPACT"
-      ],
+      "declaredRoots": ["codex-rs/hepta-compact-engine"],
+      "workPackages": ["MEM-5-COMPACT"],
       "guide": "docs/modules/compact.engine/TECHNICAL.md",
       "design": "qualification/module-execution-dossiers/detail/compact.engine.md",
       "implementationState": "specified_not_product_evidence",
@@ -1405,9 +1297,7 @@
     {
       "module": "prompt.registry",
       "lane": "C",
-      "declaredRoots": [
-        "codex-rs/hepta-prompt-registry"
-      ],
+      "declaredRoots": ["codex-rs/hepta-prompt-registry"],
       "workPackages": [
         "PIM-0-PROMPT-INTERVENTION-CONTRACTS",
         "PIM-1-PROMPT-FACTOR-REGISTRY"
@@ -1443,9 +1333,7 @@
           "codex-rs/hepta-prompt-registry/src/v2_tests.rs",
           "codex-rs/hepta-prompt-registry/src/lib_tests.rs"
         ],
-        "runtimeDocuments": [
-          "docs/modules/prompt.registry/TECHNICAL.md"
-        ],
+        "runtimeDocuments": ["docs/modules/prompt.registry/TECHNICAL.md"],
         "remainingWork": [
           "Connect authenticated admission/current revocation and durable owner publication/reopen; digest-only realizations do not prove that a model received their actual instructions."
         ]
@@ -1454,12 +1342,8 @@
     {
       "module": "context.compiler",
       "lane": "C",
-      "declaredRoots": [
-        "codex-rs/hepta-context-compiler"
-      ],
-      "workPackages": [
-        "CTX-1-CONTEXT-COMPILER"
-      ],
+      "declaredRoots": ["codex-rs/hepta-context-compiler"],
+      "workPackages": ["CTX-1-CONTEXT-COMPILER"],
       "guide": "docs/modules/context.compiler/TECHNICAL.md",
       "design": "qualification/module-execution-dossiers/detail/context.compiler.md",
       "implementationState": "specified_not_product_evidence",
@@ -1540,13 +1424,8 @@
     {
       "module": "objective.compiler",
       "lane": "D",
-      "declaredRoots": [
-        "codex-rs/hepta-objective"
-      ],
-      "workPackages": [
-        "OBJ-0-OBJECTIVE-CONTRACTS",
-        "OBJ-1-OBJECTIVE-COMPILER"
-      ],
+      "declaredRoots": ["codex-rs/hepta-objective"],
+      "workPackages": ["OBJ-0-OBJECTIVE-CONTRACTS", "OBJ-1-OBJECTIVE-COMPILER"],
       "guide": "docs/modules/objective.compiler/TECHNICAL.md",
       "design": "qualification/module-execution-dossiers/detail/objective.compiler.md",
       "implementationState": "specified_not_product_evidence",
@@ -1578,7 +1457,7 @@
           },
           {
             "path": "codex-rs/hepta-agentd/src/objective_runtime.rs",
-            "symbol": "ObjectiveRuntimeHost::submit"
+            "symbol": "submit"
           },
           {
             "path": "codex-rs/hepta-intelligence/src/objective_run.rs",
@@ -1614,9 +1493,7 @@
     {
       "module": "utility.ndu",
       "lane": "D",
-      "declaredRoots": [
-        "codex-rs/hepta-ndu"
-      ],
+      "declaredRoots": ["codex-rs/hepta-ndu"],
       "workPackages": [
         "NDU-0-PREFERENCE-UTILITY-CONTRACTS",
         "NDU-1-DETERMINISTIC-UTILITY-BASELINE",
@@ -1666,12 +1543,8 @@
     {
       "module": "control.runtime",
       "lane": "D",
-      "declaredRoots": [
-        "codex-rs/hepta-control-plane"
-      ],
-      "workPackages": [
-        "RCP-1-RUNTIME-CONTROL-PLANE"
-      ],
+      "declaredRoots": ["codex-rs/hepta-control-plane"],
+      "workPackages": ["RCP-1-RUNTIME-CONTROL-PLANE"],
       "guide": "docs/modules/control.runtime/TECHNICAL.md",
       "design": "qualification/module-execution-dossiers/detail/control.runtime.md",
       "implementationState": "specified_not_product_evidence",
@@ -1729,9 +1602,7 @@
     {
       "module": "learning.ledger",
       "lane": "E",
-      "declaredRoots": [
-        "codex-rs/hepta-learning-ledger"
-      ],
+      "declaredRoots": ["codex-rs/hepta-learning-ledger"],
       "workPackages": [
         "LRN-0-CAUSAL-LEARNING-CONTRACTS",
         "LRN-1-DURABLE-EPISODE-LEDGER"
@@ -1775,9 +1646,7 @@
     {
       "module": "learning.operator",
       "lane": "E",
-      "declaredRoots": [
-        "codex-rs/hepta-bellman-operator"
-      ],
+      "declaredRoots": ["codex-rs/hepta-bellman-operator"],
       "workPackages": [
         "HBO-0-BELLMAN-OPERATOR-CONTRACTS",
         "HBO-1-OPERATOR-SENSOR-CORE",
@@ -1827,9 +1696,7 @@
     {
       "module": "learning.eval",
       "lane": "E",
-      "declaredRoots": [
-        "codex-rs/hepta-intelligence-eval"
-      ],
+      "declaredRoots": ["codex-rs/hepta-intelligence-eval"],
       "workPackages": [
         "LRN-2-CAUSAL-EVALUATION",
         "LONG-1-TEMPORAL-HOLDOUT",
@@ -1871,9 +1738,7 @@
     {
       "module": "learning.artifacts",
       "lane": "E",
-      "declaredRoots": [
-        "codex-rs/hepta-learning-artifacts"
-      ],
+      "declaredRoots": ["codex-rs/hepta-learning-artifacts"],
       "workPackages": [
         "ART-1-LEARNING-ARTIFACT-REGISTRY",
         "ART-2-NEXT-SNAPSHOT-RELOAD-ROLLBACK"
@@ -1922,9 +1787,7 @@
     {
       "module": "neuron.runtime",
       "lane": "F",
-      "declaredRoots": [
-        "codex-rs/hepta-neuron"
-      ],
+      "declaredRoots": ["codex-rs/hepta-neuron"],
       "workPackages": [
         "BIO-0-NEURON-INTUITION-CONTRACTS",
         "NEU-1-LOCAL-MODEL-BAKEOFF",
@@ -1946,7 +1809,7 @@
         "entrypoints": [
           {
             "path": "codex-rs/hepta-neuron/src/runtime.rs",
-            "symbol": "NeuronRuntime::tick"
+            "symbol": "tick"
           },
           {
             "path": "codex-rs/hepta-neuron/src/inference_control.rs",
@@ -1974,7 +1837,11 @@
           },
           {
             "path": "codex-rs/hepta-neuron/src/protocol.rs",
-            "symbol": "canonical_runtime_config_v1 / canonical_checkpoint_v1"
+            "symbol": "canonical_runtime_config_v1"
+          },
+          {
+            "path": "codex-rs/hepta-neuron/src/protocol.rs",
+            "symbol": "canonical_checkpoint_v1"
           },
           {
             "path": "codex-rs/hepta-neuron/src/population_v2.rs",
@@ -2015,12 +1882,8 @@
     {
       "module": "intuition.policy",
       "lane": "F",
-      "declaredRoots": [
-        "codex-rs/hepta-intuition"
-      ],
-      "workPackages": [
-        "INT-1-CALIBRATED-INTUITION-POLICY"
-      ],
+      "declaredRoots": ["codex-rs/hepta-intuition"],
+      "workPackages": ["INT-1-CALIBRATED-INTUITION-POLICY"],
       "guide": "docs/modules/intuition.policy/TECHNICAL.md",
       "design": "qualification/module-execution-dossiers/detail/intuition.policy.md",
       "implementationState": "specified_not_product_evidence",
@@ -2044,9 +1907,7 @@
           }
         ],
         "stateAndRecovery": "Pure receipts retain action propensities and explicit abstain/slow-path mass; hard veto, OOD, confidence and risk checks precede selection over the supplied candidate set. Calibration, completeness and provenance are input evidence, not learned here.",
-        "testFiles": [
-          "codex-rs/hepta-intuition/src/calibrated_tests.rs"
-        ],
+        "testFiles": ["codex-rs/hepta-intuition/src/calibrated_tests.rs"],
         "runtimeDocuments": [
           "docs/modules/intuition.policy/TECHNICAL.md",
           "codex-rs/hepta-intelligence/EVALUATED_SHADOW.md"
@@ -2059,12 +1920,8 @@
     {
       "module": "prompt.optimizer",
       "lane": "F",
-      "declaredRoots": [
-        "codex-rs/hepta-prompt-optimizer"
-      ],
-      "workPackages": [
-        "PIM-2-PROMPT-PRICING-PORTFOLIO-SHADOW"
-      ],
+      "declaredRoots": ["codex-rs/hepta-prompt-optimizer"],
+      "workPackages": ["PIM-2-PROMPT-PRICING-PORTFOLIO-SHADOW"],
       "guide": "docs/modules/prompt.optimizer/TECHNICAL.md",
       "design": "qualification/module-execution-dossiers/detail/prompt.optimizer.md",
       "implementationState": "specified_not_product_evidence",
@@ -2092,9 +1949,7 @@
           "codex-rs/hepta-prompt-optimizer/src/local_shadow_tests.rs",
           "codex-rs/hepta-prompt-optimizer/src/lib_tests.rs"
         ],
-        "runtimeDocuments": [
-          "docs/modules/prompt.optimizer/TECHNICAL.md"
-        ],
+        "runtimeDocuments": ["docs/modules/prompt.optimizer/TECHNICAL.md"],
         "remainingWork": [
           "Authenticate registry/graph/ledger inputs, establish causal support and realization-context compatibility, and bind an owner-approved intervention boundary; local scores alone do not qualify activation."
         ]
@@ -2103,9 +1958,7 @@
     {
       "module": "learning.plasticity",
       "lane": "F",
-      "declaredRoots": [
-        "codex-rs/hepta-plasticity"
-      ],
+      "declaredRoots": ["codex-rs/hepta-plasticity"],
       "workPackages": [
         "PLS-1-PARAMETER-PLASTICITY",
         "PLS-2-TOPOLOGY-PROPOSAL",
@@ -2191,9 +2044,7 @@
     {
       "module": "intelligence.control",
       "lane": "F",
-      "declaredRoots": [
-        "codex-rs/hepta-intelligence"
-      ],
+      "declaredRoots": ["codex-rs/hepta-intelligence"],
       "workPackages": [
         "INTELLIGENCE-A0-Q0.63",
         "INT-2-AGENTD-CODEX-COMPOSITION",
@@ -2254,9 +2105,7 @@
     {
       "module": "control.engineering",
       "lane": "G",
-      "declaredRoots": [
-        "tools/hepta-engineering-control"
-      ],
+      "declaredRoots": ["tools/hepta-engineering-control"],
       "workPackages": [
         "ECP-1-ENGINEERING-CONTROL-PLANE",
         "SELF-1-CODE-CANDIDATE-PIPELINE"

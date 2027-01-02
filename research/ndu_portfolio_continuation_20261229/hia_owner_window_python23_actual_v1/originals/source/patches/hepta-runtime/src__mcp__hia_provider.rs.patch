@@ -1,0 +1,64 @@
+--- a/src/mcp/hia_provider.rs
++++ b/src/mcp/hia_provider.rs
+@@ -256,12 +256,22 @@
+ 	}
+ }
+ 
++/// Explicit hosted Linux deadline/progress selection, never a tool argument.
++#[derive(Clone, Copy, Debug, Deserialize, Serialize, PartialEq, Eq)]
++pub enum EvaluationWindowProfile {
++	#[serde(rename = "linux-original-owner-window-v1")]
++	LinuxOriginalOwnerV1,
++}
++
+ #[derive(Clone, Debug, Deserialize, Serialize, PartialEq, Eq)]
+ #[serde(deny_unknown_fields)]
+ pub struct HiaWorkerProfile {
+ 	pub host: String,
+-	/// Explicit ordinary Mac mode, compiler and SDK are operator-only and inseparable.
++	/// Omission keeps the prior profile bytes, argv and workload domain.
+ 	#[serde(default, skip_serializing_if = "Option::is_none")]
++	pub evaluation_window_profile: Option<EvaluationWindowProfile>,
++	/// Explicit ordinary Mac mode, compiler and SDK are operator-only and inseparable.
++	#[serde(default, skip_serializing_if = "Option::is_none")]
+ 	pub execution_mode: Option<OrdinaryExecutionMode>,
+ 	#[serde(default, skip_serializing_if = "Option::is_none")]
+ 	pub macos_clang: Option<String>,
+@@ -433,6 +443,18 @@
+ 	}
+ 	let host = config.host(&profile.host)?;
+ 	let contract = profile_contract(profile)?;
++	if profile.evaluation_window_profile.is_some()
++		&& (host.platform != Platform::Linux
++			|| contract.is_macos_scalar()
++			|| profile.execution_mode.is_some()
++			|| profile.complete_pipeline_source_profile.is_some()
++			|| profile.selfhost_execution_profile.is_some()
++			|| profile.scalar_call_execution_profile.is_some()
++			|| profile.worker_release_manifest.is_some()
++			|| profile.worker_release_sha256.is_some())
++	{
++		bail!("evaluation window v1 requires explicit ordinary hosted Linux without selected execution or Worker release");
++	}
+ 	if contract.is_macos_scalar() {
+ 		macos_scalar::validate_host(config, profile)?;
+ 	}
+@@ -1583,6 +1605,10 @@
+ 				.clone(),
+ 		]);
+ 	}
++	// Explicit operator selection; absence preserves the old input domain.
++	if worker.tool == "hia_evaluate" && profile.evaluation_window_profile.is_some() {
++		args.push("--hia-evaluate-window-v1".into());
++	}
+ 	args.push("--request-json-stdin".into());
+ 	let mut stdin = String::from_utf8(canonical(&serde_json::to_value(worker)?)?)?;
+ 	stdin.push('\n');
+@@ -2876,3 +2902,7 @@
+ #[cfg(test)]
+ #[path = "hia_linux_owned_provider_tests.rs"]
+ mod linux_owned_tests;
++
++#[cfg(test)]
++#[path = "hia_evaluation_window_provider_tests.rs"]
++mod evaluation_window_tests;

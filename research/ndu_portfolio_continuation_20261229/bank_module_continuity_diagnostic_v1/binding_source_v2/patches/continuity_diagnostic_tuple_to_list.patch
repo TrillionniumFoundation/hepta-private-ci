@@ -1,0 +1,11 @@
+--- a/science_repo/real_is_output_bank_optimized_v2/continuity.py
++++ b/science_repo/real_is_output_bank_optimized_v2/continuity.py
+@@ -99,7 +99,7 @@
+     row["path"] = path
+     if (type(version) is tuple and len(version) == 5
+             and all(type(x) is int and x.bit_length() <= 128 for x in version)):
+-        row["version"], row["status"] = version, "observed"
++        row["version"], row["status"] = list(version), "observed"
+     return row
+ 
+ 

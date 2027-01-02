@@ -1,0 +1,394 @@
+{
+  "schema": "hepta.hia.evaluate-owner-window.ordinary27-command-scope.v1",
+  "status": "SOURCE_ONLY_PYTHON_PREPARATION_IN_PROGRESS_RUST_ENVIRONMENT_UNBOUND",
+  "source_packet": "ba1d0781e5ef8861efdaedf81a4847bed4f20693",
+  "canonical_correction": "687360e81ae21d92387bb8a20cbb0225d7663d9e",
+  "source_patch_generation": "269b676720546557d7b53a97d447358fe6a85ae47e784d973e4a003b7256ce5c",
+  "base_repositories": {
+    "Hepta": "f9d9ed74298cf323c15df3371d5f89642c371c27",
+    "hepta-runtime": "9af04654e504c6b8a7887eff1b2e27c5378aa547"
+  },
+  "unique_new_methods": 27,
+  "planned_Python_method_invocations": 23,
+  "planned_Rust_method_invocations_per_feature": 4,
+  "planned_Rust_feature_configurations": 2,
+  "planned_total_method_invocations": 31,
+  "python": {
+    "interpreter_prior_identity": {
+      "path": "/home/qian-qi/.local/share/ndu-natural-residual-env-recovery-ca8ebade3ce1-v3/venv/bin/python",
+      "bytes": 8020928,
+      "sha256": "e50d468e8b0adfb05733f5b87b3cff34829c4a8c1aea50c865aa8bdfe4bb150f"
+    },
+    "prior_not_fresh_authorization": true,
+    "argv_prefix": [
+      "PINNED_PYTHON",
+      "-B",
+      "-I",
+      "-S",
+      "-c"
+    ],
+    "entry": "Existing stdlib unittest via runpy; exact individual IDs sorted by bare method name to preserve original launcher result matching.",
+    "import_roots": [
+      "after/Hepta",
+      "after/hepta-runtime/src/mcp/runtime"
+    ],
+    "methods": [
+      {
+        "module": "tests.test_hia_evaluation_runner_bound",
+        "class": "EvaluationRunnerBoundTests",
+        "method": "test_absolute_parent_cap_is_not_renewed_during_preparation",
+        "id": "tests.test_hia_evaluation_runner_bound.EvaluationRunnerBoundTests.test_absolute_parent_cap_is_not_renewed_during_preparation",
+        "source": "2b3377929191c01c9a65e3af44b3534e3231172f"
+      },
+      {
+        "module": "tests.test_hia_evaluation_progress",
+        "class": "EvaluationProgressTests",
+        "method": "test_binding_and_expired_entry_are_rejected_without_return",
+        "id": "tests.test_hia_evaluation_progress.EvaluationProgressTests.test_binding_and_expired_entry_are_rejected_without_return",
+        "source": "e31a6b8c97808c099bb5c8f0c9bf12793d4f5219"
+      },
+      {
+        "module": "jobs_evaluation_deadline_tests",
+        "class": "EvaluationOwnerDeadlineTests",
+        "method": "test_bound_is_conservative_at_upper_float_rounding_boundary",
+        "id": "jobs_evaluation_deadline_tests.EvaluationOwnerDeadlineTests.test_bound_is_conservative_at_upper_float_rounding_boundary",
+        "source": "90788ee9aaddcde88cb4aa93c2441b2f3c2b3725"
+      },
+      {
+        "module": "tests.test_hia_evaluation_progress",
+        "class": "EvaluationProgressTests",
+        "method": "test_cap_rejects_before_a_batch_object_can_enter",
+        "id": "tests.test_hia_evaluation_progress.EvaluationProgressTests.test_cap_rejects_before_a_batch_object_can_enter",
+        "source": "e31a6b8c97808c099bb5c8f0c9bf12793d4f5219"
+      },
+      {
+        "module": "tests.test_hia_evaluation_runner_bound",
+        "class": "EvaluationRunnerBoundTests",
+        "method": "test_child_progress_uses_final_original_native_budget_minimum",
+        "id": "tests.test_hia_evaluation_runner_bound.EvaluationRunnerBoundTests.test_child_progress_uses_final_original_native_budget_minimum",
+        "source": "2b3377929191c01c9a65e3af44b3534e3231172f"
+      },
+      {
+        "module": "tests.test_hia_evaluation_runner_bound",
+        "class": "EvaluationRunnerBoundTests",
+        "method": "test_cleanup_error_does_not_replace_original_communicate_timeout",
+        "id": "tests.test_hia_evaluation_runner_bound.EvaluationRunnerBoundTests.test_cleanup_error_does_not_replace_original_communicate_timeout",
+        "source": "2b3377929191c01c9a65e3af44b3534e3231172f"
+      },
+      {
+        "module": "tests.test_hia_evaluation_window",
+        "class": "EvaluationWindowTests",
+        "method": "test_cleanup_reserve_prevents_another_batch",
+        "id": "tests.test_hia_evaluation_window.EvaluationWindowTests.test_cleanup_reserve_prevents_another_batch",
+        "source": "3d9b2257d977a731f0aad68f64ac458ebecf7ee2"
+      },
+      {
+        "module": "tests.test_hia_evaluation_progress",
+        "class": "EvaluationProgressTests",
+        "method": "test_completed_artifact_reference_is_copied_and_closed",
+        "id": "tests.test_hia_evaluation_progress.EvaluationProgressTests.test_completed_artifact_reference_is_copied_and_closed",
+        "source": "e31a6b8c97808c099bb5c8f0c9bf12793d4f5219"
+      },
+      {
+        "module": "tests.test_hia_evaluation_progress",
+        "class": "EvaluationProgressTests",
+        "method": "test_descriptor_close_cannot_replace_the_original_error",
+        "id": "tests.test_hia_evaluation_progress.EvaluationProgressTests.test_descriptor_close_cannot_replace_the_original_error",
+        "source": "e31a6b8c97808c099bb5c8f0c9bf12793d4f5219"
+      },
+      {
+        "module": "tests.test_hia_evaluation_window",
+        "class": "EvaluationWindowTests",
+        "method": "test_final_flush_after_deadline_is_not_success",
+        "id": "tests.test_hia_evaluation_window.EvaluationWindowTests.test_final_flush_after_deadline_is_not_success",
+        "source": "3d9b2257d977a731f0aad68f64ac458ebecf7ee2"
+      },
+      {
+        "module": "tests.test_hia_evaluation_runner_bound",
+        "class": "EvaluationRunnerBoundTests",
+        "method": "test_final_validation_late_return_is_budget_exceeded",
+        "id": "tests.test_hia_evaluation_runner_bound.EvaluationRunnerBoundTests.test_final_validation_late_return_is_budget_exceeded",
+        "source": "2b3377929191c01c9a65e3af44b3534e3231172f"
+      },
+      {
+        "module": "tests.test_hia_evaluation_window",
+        "class": "EvaluationWindowTests",
+        "method": "test_forward_wall_expiry_and_rebinding_are_rejected",
+        "id": "tests.test_hia_evaluation_window.EvaluationWindowTests.test_forward_wall_expiry_and_rebinding_are_rejected",
+        "source": "3d9b2257d977a731f0aad68f64ac458ebecf7ee2"
+      },
+      {
+        "module": "tests.test_hia_evaluation_progress",
+        "class": "EvaluationProgressTests",
+        "method": "test_intent_and_return_keep_original_case_and_warmup_indices",
+        "id": "tests.test_hia_evaluation_progress.EvaluationProgressTests.test_intent_and_return_keep_original_case_and_warmup_indices",
+        "source": "e31a6b8c97808c099bb5c8f0c9bf12793d4f5219"
+      },
+      {
+        "module": "jobs_evaluation_deadline_tests",
+        "class": "EvaluationOwnerDeadlineTests",
+        "method": "test_invalid_duration_or_clock_never_publishes_a_deadline",
+        "id": "jobs_evaluation_deadline_tests.EvaluationOwnerDeadlineTests.test_invalid_duration_or_clock_never_publishes_a_deadline",
+        "source": "90788ee9aaddcde88cb4aa93c2441b2f3c2b3725"
+      },
+      {
+        "module": "tests.test_hia_evaluation_window",
+        "class": "EvaluationWindowTests",
+        "method": "test_late_artifact_reference_is_retained_without_success",
+        "id": "tests.test_hia_evaluation_window.EvaluationWindowTests.test_late_artifact_reference_is_retained_without_success",
+        "source": "3d9b2257d977a731f0aad68f64ac458ebecf7ee2"
+      },
+      {
+        "module": "tests.test_hia_evaluation_window",
+        "class": "EvaluationWindowTests",
+        "method": "test_original_environment_is_required_and_strict",
+        "id": "tests.test_hia_evaluation_window.EvaluationWindowTests.test_original_environment_is_required_and_strict",
+        "source": "3d9b2257d977a731f0aad68f64ac458ebecf7ee2"
+      },
+      {
+        "module": "jobs_evaluation_deadline_tests",
+        "class": "EvaluationOwnerDeadlineTests",
+        "method": "test_original_host_prespawn_bound_overwrites_untrusted_environment",
+        "id": "jobs_evaluation_deadline_tests.EvaluationOwnerDeadlineTests.test_original_host_prespawn_bound_overwrites_untrusted_environment",
+        "source": "90788ee9aaddcde88cb4aa93c2441b2f3c2b3725"
+      },
+      {
+        "module": "tests.test_hia_evaluation_window",
+        "class": "EvaluationWindowTests",
+        "method": "test_primary_survives_failed_error_retention",
+        "id": "tests.test_hia_evaluation_window.EvaluationWindowTests.test_primary_survives_failed_error_retention",
+        "source": "3d9b2257d977a731f0aad68f64ac458ebecf7ee2"
+      },
+      {
+        "module": "tests.test_hia_evaluation_window",
+        "class": "EvaluationWindowTests",
+        "method": "test_report_cap_and_partial_write_fail_before_success",
+        "id": "tests.test_hia_evaluation_window.EvaluationWindowTests.test_report_cap_and_partial_write_fail_before_success",
+        "source": "3d9b2257d977a731f0aad68f64ac458ebecf7ee2"
+      },
+      {
+        "module": "tests.test_hia_evaluation_window",
+        "class": "EvaluationWindowTests",
+        "method": "test_sampling_delay_and_wall_rollback_do_not_renew_the_bound",
+        "id": "tests.test_hia_evaluation_window.EvaluationWindowTests.test_sampling_delay_and_wall_rollback_do_not_renew_the_bound",
+        "source": "3d9b2257d977a731f0aad68f64ac458ebecf7ee2"
+      },
+      {
+        "module": "jobs_evaluation_deadline_tests",
+        "class": "EvaluationOwnerDeadlineTests",
+        "method": "test_selected_owner_is_not_relabelled_and_nonopted_call_is_unchanged",
+        "id": "jobs_evaluation_deadline_tests.EvaluationOwnerDeadlineTests.test_selected_owner_is_not_relabelled_and_nonopted_call_is_unchanged",
+        "source": "90788ee9aaddcde88cb4aa93c2441b2f3c2b3725"
+      },
+      {
+        "module": "tests.test_hia_evaluation_progress",
+        "class": "EvaluationProgressTests",
+        "method": "test_shared_reservation_is_not_refunded_or_reused",
+        "id": "tests.test_hia_evaluation_progress.EvaluationProgressTests.test_shared_reservation_is_not_refunded_or_reused",
+        "source": "e31a6b8c97808c099bb5c8f0c9bf12793d4f5219"
+      },
+      {
+        "module": "tests.test_hia_evaluation_progress",
+        "class": "EvaluationProgressTests",
+        "method": "test_unreturned_intent_stays_pending_and_cannot_be_skipped",
+        "id": "tests.test_hia_evaluation_progress.EvaluationProgressTests.test_unreturned_intent_stays_pending_and_cannot_be_skipped",
+        "source": "e31a6b8c97808c099bb5c8f0c9bf12793d4f5219"
+      }
+    ],
+    "deny_inherited_environment_prefixes": [
+      "HEPTA_HIA_"
+    ],
+    "native_selection_values_never_printed": true,
+    "package_dependencies": "stdlib only in this explicit unselected route; real original selfhost import dependencies retained, no fake modules or fallback by omission.",
+    "expected_HIA_VM_native_provider_calls": 0,
+    "original_launcher_parent": "da07148535bf0032ad2426e70e089e79fcf098ea",
+    "supervisor": "4d631fc1e7190986d2f28c96ec6970544e095f9e",
+    "bounds": {
+      "execution_seconds": 20,
+      "cleanup_seconds": 5,
+      "outer_persistent_seconds": 45,
+      "cpu": 0,
+      "cgroup_memory_bytes": 2147483648,
+      "RLIMIT_AS_bytes": 17179869184,
+      "each_stream_bytes": 524288,
+      "expanded_archive_bytes": 33554432,
+      "zip_bytes": 33554432
+    },
+    "runs": 1,
+    "retries": 0
+  },
+  "rust": {
+    "status": "BLOCKED_ON_CONCRETE_ENVIRONMENT_AND_BOUNDED_OWNER_BINDING_NOT_RUN",
+    "toolchain": "1.95.0",
+    "nextest": "0.9.137",
+    "umask_octal": "022",
+    "full_checkout_required": true,
+    "manifest": "5f6d20c4c7db17a529921d0e58a8c2831b13dafc",
+    "lock": "19c470805311f974156071d9b6aa7eb73c38cc63",
+    "build_rs": "35eeb19ef08d24f10ab193a7b144c611c1cf6548",
+    "vendor_ruzstd_required": true,
+    "environment": {
+      "CARGO_INCREMENTAL": "0",
+      "CARGO_BUILD_JOBS": "1"
+    },
+    "native_build_profiles": "absent/unselected only; no modification of installed owner or profile",
+    "commands": [
+      {
+        "stage": "rust_fmt_check",
+        "argv": [
+          "cargo",
+          "+1.95.0",
+          "fmt",
+          "--all",
+          "--",
+          "--check"
+        ],
+        "expected_test_invocations": 0,
+        "mutates_frozen_sources": false
+      },
+      {
+        "stage": "rust_check_all-features",
+        "argv": [
+          "cargo",
+          "+1.95.0",
+          "check",
+          "--locked",
+          "--all-targets",
+          "--all-features"
+        ],
+        "expected_test_invocations": 0
+      },
+      {
+        "stage": "rust_check_no-default-features",
+        "argv": [
+          "cargo",
+          "+1.95.0",
+          "check",
+          "--locked",
+          "--all-targets",
+          "--no-default-features"
+        ],
+        "expected_test_invocations": 0
+      },
+      {
+        "stage": "rust_clippy_all-features",
+        "argv": [
+          "cargo",
+          "+1.95.0",
+          "clippy",
+          "--locked",
+          "--all-targets",
+          "--all-features",
+          "--",
+          "-D",
+          "warnings"
+        ],
+        "expected_test_invocations": 0
+      },
+      {
+        "stage": "rust_clippy_no-default-features",
+        "argv": [
+          "cargo",
+          "+1.95.0",
+          "clippy",
+          "--locked",
+          "--all-targets",
+          "--no-default-features",
+          "--",
+          "-D",
+          "warnings"
+        ],
+        "expected_test_invocations": 0
+      },
+      {
+        "stage": "rust_new_four_all-features",
+        "argv": [
+          "cargo",
+          "+1.95.0",
+          "nextest",
+          "run",
+          "--locked",
+          "--all-targets",
+          "--all-features",
+          "--test-threads",
+          "1",
+          "--retries",
+          "0",
+          "--no-fail-fast",
+          "-E",
+          "test(mcp::hia_provider::evaluation_window_tests::)"
+        ],
+        "expected_test_invocations": 4,
+        "expected_names": [
+          "mcp::hia_provider::evaluation_window_tests::omitted_selection_preserves_profile_shape_and_evaluate_argv",
+          "mcp::hia_provider::evaluation_window_tests::explicit_linux_selection_changes_profile_but_not_owner_key_or_resources",
+          "mcp::hia_provider::evaluation_window_tests::non_linux_and_selected_worker_release_are_not_admitted",
+          "mcp::hia_provider::evaluation_window_tests::unknown_profile_spelling_cannot_silently_select_a_fallback"
+        ]
+      },
+      {
+        "stage": "rust_new_four_no-default-features",
+        "argv": [
+          "cargo",
+          "+1.95.0",
+          "nextest",
+          "run",
+          "--locked",
+          "--all-targets",
+          "--no-default-features",
+          "--test-threads",
+          "1",
+          "--retries",
+          "0",
+          "--no-fail-fast",
+          "-E",
+          "test(mcp::hia_provider::evaluation_window_tests::)"
+        ],
+        "expected_test_invocations": 4,
+        "expected_names": [
+          "mcp::hia_provider::evaluation_window_tests::omitted_selection_preserves_profile_shape_and_evaluate_argv",
+          "mcp::hia_provider::evaluation_window_tests::explicit_linux_selection_changes_profile_but_not_owner_key_or_resources",
+          "mcp::hia_provider::evaluation_window_tests::non_linux_and_selected_worker_release_are_not_admitted",
+          "mcp::hia_provider::evaluation_window_tests::unknown_profile_spelling_cannot_silently_select_a_fallback"
+        ]
+      },
+      {
+        "stage": "rust_release_build",
+        "argv": [
+          "cargo",
+          "+1.95.0",
+          "build",
+          "--locked",
+          "--all-features",
+          "--release",
+          "--bins",
+          "--examples"
+        ],
+        "expected_test_invocations": 0
+      }
+    ],
+    "full_unfiltered_nextest_authorized": false,
+    "expected_new_module_only": true,
+    "original_CI_total_deadline_seconds": 9000,
+    "total_CI_deadline_source": "6187a4791c2a52cc4bddf97913f113319273b22e",
+    "note": "9000 seconds is the original CI full-lane upper bound, not an authorization or resettable per-step allowance. A concrete ROG owner, actual resource caps, full-source binding, common deadline, complete logs and finite retained artifact volume remain to be bound by Runtime before any build/run.",
+    "not_covered_by_original_unittest_launcher": [
+      "Cargo/nextest result format",
+      "cold full-crate build resources",
+      "complete full-Rust checkout capture"
+    ],
+    "local_qualification_entry_not_used": "4944e2d2b6bd70ca1655e4923cff4bf00e12db94 creates two worktrees and unfiltered original suites; not this limited 4-method authority.",
+    "old_retirement_pins_unchanged": true,
+    "old_retirement_full_qualification_not_included": true
+  },
+  "current_execution": {
+    "H": 0,
+    "AST": 0,
+    "import": 0,
+    "ordinary": 0,
+    "compile": 0,
+    "VM": 0,
+    "native": 0,
+    "refs": 0
+  }
+}

@@ -1,0 +1,328 @@
+{
+  "automatic_retry": false,
+  "datasets": [
+    {
+      "id": "flat",
+      "rows": [
+        [
+          [
+            -1
+          ],
+          7
+        ]
+      ]
+    },
+    {
+      "id": "low_boundary",
+      "rows": [
+        [
+          [
+            -1,
+            -1
+          ],
+          4
+        ]
+      ]
+    },
+    {
+      "id": "high_boundary",
+      "rows": [
+        [
+          [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          4
+        ]
+      ]
+    },
+    {
+      "id": "interior_half",
+      "rows": [
+        [
+          [
+            -1,
+            -1
+          ],
+          35
+        ],
+        [
+          [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          61
+        ]
+      ]
+    },
+    {
+      "id": "interior_off_grid",
+      "rows": [
+        [
+          [
+            -1,
+            -1
+          ],
+          34
+        ],
+        [
+          [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          60
+        ]
+      ]
+    },
+    {
+      "id": "short_mixed",
+      "rows": [
+        [
+          [
+            -1,
+            1
+          ],
+          3
+        ],
+        [
+          [
+            -1,
+            -1
+          ],
+          4
+        ]
+      ]
+    },
+    {
+      "id": "four_mixed",
+      "rows": [
+        [
+          [
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          2
+        ],
+        [
+          [
+            -1,
+            1,
+            -1,
+            1
+          ],
+          2
+        ]
+      ]
+    },
+    {
+      "id": "different_lengths",
+      "rows": [
+        [
+          [
+            -1,
+            -1,
+            1
+          ],
+          2
+        ],
+        [
+          [
+            -1,
+            1,
+            1,
+            1
+          ],
+          3
+        ],
+        [
+          [
+            -1,
+            1,
+            -1,
+            -1,
+            1
+          ],
+          1
+        ]
+      ]
+    },
+    {
+      "id": "reflected_fixture",
+      "rows": [
+        [
+          [
+            -1,
+            -1,
+            -1
+          ],
+          1
+        ],
+        [
+          [
+            1,
+            1,
+            1
+          ],
+          1
+        ]
+      ]
+    },
+    {
+      "id": "branch_mixed",
+      "rows": [
+        [
+          [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          7
+        ],
+        [
+          [
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          1
+        ]
+      ]
+    },
+    {
+      "id": "five_mixed",
+      "rows": [
+        [
+          [
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          1
+        ],
+        [
+          [
+            -1,
+            1,
+            -1,
+            1,
+            -1
+          ],
+          7
+        ]
+      ]
+    },
+    {
+      "id": "overlap_objective_counterexample",
+      "rows": [
+        [
+          [
+            -1
+          ],
+          1
+        ],
+        [
+          [
+            -1,
+            -1
+          ],
+          1
+        ],
+        [
+          [
+            -1,
+            -1,
+            -1
+          ],
+          1
+        ],
+        [
+          [
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          1
+        ]
+      ]
+    }
+  ],
+  "do_not_interpret_as": [
+    "training gain",
+    "NDU utility gain",
+    "all-input machine word qualification",
+    "production weight adoption"
+  ],
+  "expected_counts": {
+    "HIA_or_native_calls": 0,
+    "component_evidence_checks": 126,
+    "curvature_counterexamples": 2,
+    "doublecount_boundary_fits": 2,
+    "exhaustive_grid_objectives": 2070,
+    "hidden_paths_including_seed": 1366,
+    "histories": 63,
+    "new_observations": 0,
+    "owner_adoptions": 0,
+    "q24_closed_form_or_boundary_fits": 5,
+    "rejected_inputs": 10,
+    "small_grid_fits": 38
+  },
+  "inputs": {
+    "THEORY_AND_HIA_PLAN_ZH.md": {
+      "bytes": 6667,
+      "sha256": "0fbd82810c1db404f5beb05a0c2bd74069f25b7086828993ae2ac8ab0ef62f90"
+    },
+    "exact_count_history.py": {
+      "bytes": 5832,
+      "sha256": "1338d5ae3bcecb627e523b0a3ebf9748077f97141bf9a6f94467c4dcdc398cc4"
+    },
+    "execute_once.py": {
+      "bytes": 5118,
+      "sha256": "fc5972d31b23db0fd7392de51823e60932289ce606e10a87944ec3cad9f243b4"
+    },
+    "mixture_fit.py": {
+      "bytes": 3636,
+      "sha256": "bc65618e57a0290e5aa9da5d4019ee4abb87277811b15723e9ab11dfc16f37a3"
+    },
+    "path_evidence.py": {
+      "bytes": 1294,
+      "sha256": "481e631079c76a65be30ffae8f5dc1d5cfeef6befac432d56bd4c39cf0689242"
+    },
+    "verify_once.py": {
+      "bytes": 10269,
+      "sha256": "a85db8f7f14fd39cbf37dc030e9281eb3fcadc72ad1336830b0325d2f8c1749e"
+    }
+  },
+  "limits": {
+    "actual_archive_bytes": 33554432,
+    "child_address_bytes": 268435456,
+    "child_cpu_hard_seconds": 35,
+    "child_cpu_soft_seconds": 30,
+    "child_wall_seconds": 40,
+    "payload_bytes": 16777216,
+    "provider_wall_seconds": 60,
+    "single_file_bytes": 8388608
+  },
+  "native_prior_profile_extension": false,
+  "objective": "complete-episode mixture negative log likelihood, lambda coordinate; fixed algebraic fixtures only",
+  "real_independent_episodes": 0,
+  "schema": "hepta.hazard-prior.exact-grid-fit.frozen.r0",
+  "small_grid_bits": [
+    4,
+    6,
+    8
+  ],
+  "status": "prepared_before_first_execution"
+}

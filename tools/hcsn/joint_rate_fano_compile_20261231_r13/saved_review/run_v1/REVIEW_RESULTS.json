@@ -1,0 +1,194 @@
+{
+  "schema": "hepta.hcsn.r13.independent-saved-fraction-review.v1",
+  "request_id": "hcsn-r13-independent-saved-review-20261231-v1",
+  "execution_id": "c1de3a07-e650-4111-978d-8b70c851f067",
+  "accepted": true,
+  "status": "completed",
+  "checks": {
+    "seven_pinned_input_files": true,
+    "original_12_16_15_gates": true,
+    "original_zero_online_calls_and_no_runtime_adoption": true,
+    "same_ideal_field_and_reset": true,
+    "exact_old_box_curvature": true,
+    "unchanged_exact_target": true,
+    "F64_actual_bytes_and_segment": true,
+    "F64_positive_physical_scope": true,
+    "F64_independent_mean_C_inside_saved": true,
+    "F64_independent_observations_inside_saved": true,
+    "F64_exact_stored_error_gate": true,
+    "F32_actual_bytes_and_segment": true,
+    "F32_positive_physical_scope": true,
+    "F32_independent_mean_C_inside_saved": true,
+    "F32_independent_observations_inside_saved": true,
+    "F32_exact_stored_error_gate": true,
+    "actual_four_writes_and_cost_identity": true,
+    "inputs_source_and_review_counts_unchanged": true
+  },
+  "reads": [
+    {
+      "label": "r11",
+      "path": "/workspace/scratch/3c210f35677b/monotone_inverse_domain/run_v1/INPUT_RESULTS.json",
+      "status": "completed",
+      "bytes": 179016,
+      "sha256": "3adad43f9fd0fddd808657c9c45320b4ec0b6b6ef095cc9a9d2b4cdf06f8f3fa"
+    },
+    {
+      "label": "parent",
+      "path": "/workspace/scratch/3c210f35677b/monotone_inverse_domain/run_v1/output/RESULTS.json",
+      "status": "completed",
+      "bytes": 597456,
+      "sha256": "38028d60ff7bf162b5291ac9eeff89909b67d6df3bcf313ef1b6edaa4c27e30d"
+    },
+    {
+      "label": "r13",
+      "path": "/workspace/scratch/3c210f35677b/hcsn-r13-independent-review-local-20261231-v1/R13_RESULTS.json",
+      "status": "completed",
+      "bytes": 37780,
+      "sha256": "5576011c9f705d2ffc8853da3b61955b5c0ec81b7eaebd849f62ac660786a13b"
+    },
+    {
+      "label": "PROPOSED_F64.bin",
+      "path": "/workspace/scratch/3c210f35677b/hcsn-r13-independent-review-local-20261231-v1/fields/PROPOSED_F64.bin",
+      "status": "completed",
+      "bytes": 16,
+      "sha256": "852d902b8605b7815e102d39e2f988ba906aea358bce8d2369a49d069d69083b"
+    },
+    {
+      "label": "QUALIFIED_F64.bin",
+      "path": "/workspace/scratch/3c210f35677b/hcsn-r13-independent-review-local-20261231-v1/fields/QUALIFIED_F64.bin",
+      "status": "completed",
+      "bytes": 16,
+      "sha256": "852d902b8605b7815e102d39e2f988ba906aea358bce8d2369a49d069d69083b"
+    },
+    {
+      "label": "PROPOSED_F32.bin",
+      "path": "/workspace/scratch/3c210f35677b/hcsn-r13-independent-review-local-20261231-v1/fields/PROPOSED_F32.bin",
+      "status": "completed",
+      "bytes": 8,
+      "sha256": "fe67cce0e4d6433e7f2a183c46861b55c4e38fd933081d39a75cfcbec70b34c0"
+    },
+    {
+      "label": "QUALIFIED_F32.bin",
+      "path": "/workspace/scratch/3c210f35677b/hcsn-r13-independent-review-local-20261231-v1/fields/QUALIFIED_F32.bin",
+      "status": "completed",
+      "bytes": 8,
+      "sha256": "fe67cce0e4d6433e7f2a183c46861b55c4e38fd933081d39a75cfcbec70b34c0"
+    }
+  ],
+  "rows": [
+    {
+      "format": "F64",
+      "status": "completed",
+      "exact_arithmetic": true,
+      "stage": "exact_observations_completed",
+      "actual_c": "-1944653033727023/4503599627370496",
+      "actual_clock": "5456732395507739/4503599627370496",
+      "actual_bytes_hex": "bc9025459ba2dbbf1b901184de62f33f",
+      "mean_decimal_outer": [
+        "90000165100783975408013752223/50000000000000000000000000000",
+        "1800003302030369626039066356007/1000000000000000000000000000000"
+      ],
+      "C_decimal_outer": [
+        "864603806614519105589058955297/500000000000000000000000000000",
+        "864603806677981576895061427297/500000000000000000000000000000"
+      ],
+      "rate_decimal_outer": [
+        "209999999999215056096294333291/500000000000000000000000000000",
+        "420000000001569874294123023453/1000000000000000000000000000000"
+      ],
+      "fano_decimal_outer": [
+        "1450902023124509241742111693427/1000000000000000000000000000000",
+        "362725505808248918026131411693/250000000000000000000000000000"
+      ],
+      "exact_rate_error_decimal_upper": "784943903705666709/500000000000000000000000000000",
+      "exact_fano_error_decimal_upper": "10848643892425907007/200000000000000000000000000000",
+      "target_rate": "21/50",
+      "target_C_fraction_sha256": "26d2751c5ed488ba1cd972bc473c3ba9586681bcb69f5271250841a4f3e3b794",
+      "target_F_fraction_sha256": "0d972038a546e724f3151c8543977b77d1fa30622475dd3efd178d28dbb70ba5",
+      "tolerance": "1/1000000000"
+    },
+    {
+      "format": "F32",
+      "status": "completed",
+      "exact_arithmetic": true,
+      "stage": "exact_observations_completed",
+      "actual_c": "-7244397/16777216",
+      "actual_clock": "2540989/2097152",
+      "actual_bytes_hex": "da14ddbef4169b3f",
+      "mean_decimal_outer": [
+        "1800003321035665095843322179473/1000000000000000000000000000000",
+        "28125051891413175288672546711/15625000000000000000000000000"
+      ],
+      "C_decimal_outer": [
+        "1729207593389321200727653371533/1000000000000000000000000000000",
+        "345841526639136032848117478731/200000000000000000000000000000"
+      ],
+      "rate_decimal_outer": [
+        "105000000186447320482309455041/250000000000000000000000000000",
+        "420000000748947853517189259511/1000000000000000000000000000000"
+      ],
+      "fano_decimal_outer": [
+        "1450902006004350663490630436633/1000000000000000000000000000000",
+        "1450902039406116192139166675097/1000000000000000000000000000000"
+      ],
+      "exact_rate_error_decimal_upper": "748947853517189259511/1000000000000000000000000000000",
+      "exact_fano_error_decimal_upper": "536700055910992677347/31250000000000000000000000000",
+      "target_rate": "21/50",
+      "target_C_fraction_sha256": "26d2751c5ed488ba1cd972bc473c3ba9586681bcb69f5271250841a4f3e3b794",
+      "target_F_fraction_sha256": "0d972038a546e724f3151c8543977b77d1fa30622475dd3efd178d28dbb70ba5",
+      "tolerance": "1/10000000"
+    }
+  ],
+  "failures": [],
+  "counts": {
+    "read_attempts": 7,
+    "reads_completed": 7,
+    "postflight_attempts": 7,
+    "postflight_completed": 7,
+    "formats_started": 2,
+    "formats_completed": 2,
+    "exact_mean_intervals": 2,
+    "exact_observation_intervals": 2
+  },
+  "new_ODE_solves": 0,
+  "new_financial_calls": 0,
+  "new_FIELD_evaluations": 0,
+  "new_root_calls": 0,
+  "new_Newton_proposals": 0,
+  "new_clock_proposals": 0,
+  "original_compiler_calls": 0,
+  "parameter_files_written": 0,
+  "runtime_adopted": false,
+  "arithmetic": "Exact Fraction endpoints; decimal outward rounding only for display",
+  "source_sha256_before": "115d361a1f00462dfb5d90effbbb62de9f7940e0844c5bd8b8e06c0afbc63058",
+  "resources": {
+    "affinity": [
+      2
+    ],
+    "address_space_limits": [
+      268435456,
+      268435456
+    ],
+    "inner_seconds": 20,
+    "required_external_wall_seconds": 25,
+    "external_termination_receipt_required": true
+  },
+  "inherited_offline_evidence": {
+    "r11_execution_id": "8a0b0201-0ab9-41a2-a4cb-fc9592e2377a",
+    "r11_solves": 4,
+    "r11_queries": 13,
+    "r11_scientific_seconds": 7.418750707001891,
+    "parent_execution_id": "22e77dcb-6e29-4f6a-9bcf-7b34396f2222",
+    "parent_seconds": 0.09030845999950543,
+    "original_compile_execution_id": "61404fe9-7c6a-42d7-b132-b2ef905ba56d",
+    "original_compile_seconds": 0.09806090698111802,
+    "costs_are_not_added_as_new_review_science": true
+  },
+  "source_sha256_after": "115d361a1f00462dfb5d90effbbb62de9f7940e0844c5bd8b8e06c0afbc63058",
+  "seconds_before_final_write": 0.5576564459988731,
+  "rusage": {
+    "user_seconds": 0.334026,
+    "system_seconds": 0.078459,
+    "maximum_rss_bytes": 16310272
+  }
+}

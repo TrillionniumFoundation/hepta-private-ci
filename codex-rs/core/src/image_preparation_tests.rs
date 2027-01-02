@@ -103,7 +103,26 @@ fn preparation_preserves_small_image_bytes_and_replaces_remote_urls() {
 }
 
 #[test]
-fn detail_policies_apply_the_expected_budgets() {
+fn detail_policies_apply_the_expected_budgets() -> anyhow::Result<()> {
+    use image::ExtendedColorType;
+    use image::ImageEncoder;
+    use image::codecs::png::CompressionType;
+    use image::codecs::png::FilterType;
+    use image::codecs::png::PngEncoder;
+
+    let uniform_png_data_url = |width: u32, height: u32| -> anyhow::Result<String> {
+        let count = usize::try_from(width)? * usize::try_from(height)?;
+        let pixels = [10u8, 20, 30, 255].repeat(count);
+        let mut encoded = Vec::new();
+        PngEncoder::new_with_quality(&mut encoded, CompressionType::Default, FilterType::NoFilter)
+            .write_image(&pixels, width, height, ExtendedColorType::Rgba8)?;
+        Ok(data_url_from_bytes("image/png", &encoded))
+    };
+
+    // Reuse input bytes across the three high-budget detail variants.
+    // These solid fixtures need no adaptive filter; all five resize and decode
+    // passes below still exercise the real production preparation path.
+    let high_image_url = uniform_png_data_url(/*width*/ 2048, /*height*/ 2048)?;
     for (detail, effective_detail, input_dimensions, expected_dimensions) in [
         (
             Some(ImageDetail::High),
@@ -131,7 +150,11 @@ fn detail_policies_apply_the_expected_budgets() {
         ),
         (None, ImageDetailSetting::High, (2048, 2048), (1600, 1600)),
     ] {
-        let (image_url, _) = png_data_url(input_dimensions.0, input_dimensions.1);
+        let image_url = if input_dimensions == (2048, 2048) {
+            high_image_url.clone()
+        } else {
+            uniform_png_data_url(input_dimensions.0, input_dimensions.1)?
+        };
         let mut items = vec![ResponseItem::Message {
             id: None,
             role: "user".to_string(),
@@ -166,6 +189,7 @@ fn detail_policies_apply_the_expected_budgets() {
             }]
         );
     }
+    Ok(())
 }
 
 #[test]

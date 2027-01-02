@@ -109,6 +109,10 @@ pub struct CellRoleKernelV1<K: CellKernelV1> {
 }
 
 impl<K: CellKernelV1> CellRoleKernelV1<K> {
+    pub(crate) fn kernel(&self) -> &K {
+        &self.kernel
+    }
+
     pub fn family(&self) -> CellFamilyV1 {
         self.seal.family
     }

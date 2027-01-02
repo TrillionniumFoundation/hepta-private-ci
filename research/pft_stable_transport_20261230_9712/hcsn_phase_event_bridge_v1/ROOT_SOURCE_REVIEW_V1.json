@@ -1,0 +1,80 @@
+{
+  "schema": "pft.phase-event-bridge.root-source-review.v1",
+  "source_tree": "86b8da0323d444780653741a9f006a36c18da3f5",
+  "source_freeze_sha256": "cb021c58a9aecec0650fc7423fc183dde207cb1e152674bd8a8ddbb33933cc20",
+  "files_full_read": [
+    {
+      "name": "source",
+      "bytes": 16630,
+      "sha256": "e594959e44f7b5dee203e0ec0b4ffdeea56389e5e4001ecc138d268120ed3e04",
+      "full_read": true
+    },
+    {
+      "name": "driver",
+      "bytes": 9121,
+      "sha256": "dc5aac9c5162c8eec48cbfdad4c83e1cea1ea9427888c389ad13f05a4ea5c739",
+      "full_read": true
+    },
+    {
+      "name": "source_lock",
+      "bytes": 5578,
+      "sha256": "9a8c3b90e356334c8f5fe791ad63f5947ad4598dbe772a61b279aeb52841557f",
+      "full_read": true
+    },
+    {
+      "name": "theory",
+      "bytes": 11102,
+      "sha256": "3a01dec209a3e3ca561d504cdb9fea20f292fa5ac9ceb66d0f5da52cddaec5bc",
+      "full_read": true
+    },
+    {
+      "name": "protocol",
+      "bytes": 7099,
+      "sha256": "870291903d6de74af3eb37517f3500dc46224786239014be656893f66428f06e",
+      "full_read": true
+    },
+    {
+      "name": "freeze",
+      "bytes": 2564,
+      "sha256": "cb021c58a9aecec0650fc7423fc183dde207cb1e152674bd8a8ddbb33933cc20",
+      "full_read": true
+    },
+    {
+      "name": "original_feature",
+      "bytes": 2578,
+      "sha256": "045465e951a6630b30b488ac4b47b871445e2bb2caebf95d5daff814bc9c710e",
+      "full_read": true
+    },
+    {
+      "name": "original_flow",
+      "bytes": 10385,
+      "sha256": "942d2365f16b9e818a661e46145481821ae840d2f258c82532239353abfab711",
+      "full_read": true
+    }
+  ],
+  "review_findings": [
+    "Original whole-chart condition is log(V/b) > .01; primitive requires V>b.",
+    "Original financial and Phase4 formula files remain unchanged.",
+    "Fixed-time sensitivity reparameterized by z0 is combined with the full event-time/saltation chain.",
+    "All running, junction-time, state, and direct parameter event cost terms are retained.",
+    "Reverse gradient signs agree with lambda=+gradient and p=-lambda.",
+    "Finite planned numerical gates are not a uniform ODE or floating-point error proof."
+  ],
+  "new_scientific_executions": 0,
+  "source_imports_or_AST_checks": 0,
+  "status": "root and independent full-package source review passed; actual execution pending",
+  "actual_environment": {
+    "runtime_metadata_observed": true,
+    "python": "3.13.5",
+    "numpy": "2.2.4",
+    "scipy": "1.15.3",
+    "local_source_files": 14,
+    "local_source_bytes_verified": true,
+    "scientific_execution": 0
+  },
+  "whole_process_cost": null,
+  "independent_peer_tree": "d8fa7aea780965827d21f508dc22448224871e3e",
+  "independent_source_file_count": 14,
+  "independent_source_bytes": 109758,
+  "peer_full_text_read_by_root": true
+}

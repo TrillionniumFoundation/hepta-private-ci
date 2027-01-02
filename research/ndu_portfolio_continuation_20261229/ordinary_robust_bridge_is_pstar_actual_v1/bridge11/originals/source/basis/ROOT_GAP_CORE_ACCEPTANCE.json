@@ -1,0 +1,103 @@
+{
+  "schema": "hepta.approximate-inner-gap.root-core-acceptance.v1",
+  "status": "CORE_SOURCE_ACCEPTED_QUALIFICATION_PENDING",
+  "packet": "6d19658ca45bbd01aa6d39288140ed7d2321f8a0",
+  "freeze": "70eb4e8f9ce2652dfdd035cd8dde9b4fd123bbf5",
+  "root_metadata_receipt": "4a89c87b25dc4432e7f4a1bf1e7e88cf2213236e",
+  "root_metadata_script": "46dec11587776400fd72d4e575fe862deef49c78",
+  "reviewer": "root",
+  "review": [
+    {
+      "id": "G01",
+      "result": "PASS",
+      "claim": "Read all five active modules and complete API/method. Existing basis theory and independent review are retained verbatim."
+    },
+    {
+      "id": "G02",
+      "result": "PASS",
+      "claim": "The input gate admits exactly bounded canonical Fraction scalars, 1..4-dimensional complete tuples, a feasible epsilon simplex point, ordered same-point gradient boxes and -M<=L<=U0<=0. Scope labels remain declarations."
+    },
+    {
+      "id": "G03",
+      "result": "PASS",
+      "claim": "For each epsilon-simplex vertex, positive directions select upper gradient ends and negative directions lower ends. Each signed product and prefix is retained; no negative term is clipped."
+    },
+    {
+      "id": "G04",
+      "result": "PASS",
+      "claim": "The box support function is convex in the decision point, so the vertex maximum upper-bounds the full simplex. Because the current point is feasible and has support zero, the exact maximum is nonnegative."
+    },
+    {
+      "id": "G05",
+      "result": "PASS",
+      "claim": "The complete feasible P0 need not minimize the inner problem. U_raw=U0+S_G is retained, upper=min(0,U_raw), inner=U0-L and gap=upper-L. This keeps approximate-inner error instead of replacing it with a fixed-model stationarity gap."
+    },
+    {
+      "id": "G06",
+      "result": "PASS",
+      "claim": "The singleton K=1 or epsilon=1/K case has S_G=0 but can conservatively retain a nonzero value-bound gap; it does not assert positive true regret."
+    },
+    {
+      "id": "G07",
+      "result": "PASS",
+      "claim": "Successful operation counts independently derived: admit 1, input 4+3K, mul K^2+2, sub K^2+3, add K^2+K+2, compare K^2+3K+10. Sum 4K^2+7K+22, at most114."
+    },
+    {
+      "id": "G08",
+      "result": "PASS",
+      "claim": "With K<=4, D_all containing epsilon, weights and both gradient-end denominators has at most6656 bits. GCD cancellation before comparisons bounds temporary cross products by7169 bits, with a conservative7170-bit precheck, below8192."
+    },
+    {
+      "id": "G09",
+      "result": "PASS",
+      "claim": "Raw upper/gap arithmetic and final comparison to M fit the stated conservative7172/7684-bit bounds. Admission partial weights fit2050 bits even before the sum-one gate. No zero-cost bit-width or CPU claim is inferred."
+    },
+    {
+      "id": "G10",
+      "result": "PASS",
+      "claim": "Operation budget attempts are recorded before execution. Completed arithmetic is retained before post-checkpoint; callback/clock failures preserve exact partial work and the original primary exception. The final provisional result is not a successful public return if the final checkpoint fails."
+    },
+    {
+      "id": "G11",
+      "result": "PASS",
+      "claim": "Reusing work increments public attempts and refuses without resetting its prior status/trace. The qualification driver must link that refusal to an already counted original call; no hidden fixture call is authorized."
+    },
+    {
+      "id": "G12",
+      "result": "PASS",
+      "claim": "Success record capacity has387 Fraction occurrences at K=4 under the declared actual trace and printable input labels, below512. The observer preserves exact signed hexadecimal fractions and bounded records; original exception messages/tracebacks must be retained separately by the caller."
+    },
+    {
+      "id": "G13",
+      "result": "PASS",
+      "claim": "The five-second clock is cooperative and includes both pre/post hook reads. It is not an interrupt guarantee for a blocking hook; outer execution must retain its own bounded supervisor."
+    },
+    {
+      "id": "G14",
+      "result": "PASS",
+      "claim": "Independent metadata job1a2cd9f0906-13a23-5795 on pocket4 exited0 with durable complete stdout/stderr.16 identities,14 freeze rows,7 reconstructed added files and5 AST parses passed;0 scientific imports/calls."
+    }
+  ],
+  "no_new_source_defects_found": true,
+  "source_publication_authorized": true,
+  "actual_qualification_authorized": false,
+  "pending": [
+    "Independent fixed qualification driver and references",
+    "Concrete once-only execution binding and full actual originals",
+    "Reliability of provided L/U0/gradient boxes and complete P0 feasibility",
+    "Real conditional-law calibration, future drift and actual fees",
+    "Integration with the exact104-bit conditional-law adapter",
+    "Joint encoder/head global optimality and natural task benefit"
+  ],
+  "execution": {
+    "metadata_jobs": 1,
+    "ast_parses": 5,
+    "scientific_imports": 0,
+    "fixture_instantiations": 0,
+    "candidate_calls": 0,
+    "reference_calls": 0,
+    "model_calls": 0,
+    "git_ref_writes": 0
+  },
+  "whole_project_blockers_closed": false
+}

@@ -1134,3 +1134,117 @@ fn substantial_description_shortening_warning_starts_above_threshold() {
         Some(SKILL_DESCRIPTION_TRUNCATED_WARNING.to_string())
     );
 }
+
+#[test]
+fn count_based_metadata_tokens_preserve_full_usize_saturation() {
+    let maximum_tokens = usize::MAX / 4;
+    let cases = [
+        (0, 0),
+        (1, 1),
+        (3, 1),
+        (4, 1),
+        (5, 2),
+        (7, 2),
+        (8, 2),
+        (9, 3),
+        (usize::MAX - 7, maximum_tokens - 1),
+        (usize::MAX - 6, maximum_tokens),
+        (usize::MAX - 3, maximum_tokens),
+        (usize::MAX - 2, maximum_tokens),
+        (usize::MAX - 1, maximum_tokens),
+        (usize::MAX, maximum_tokens),
+    ];
+
+    for (bytes, expected) in cases {
+        assert_eq!(
+            SkillMetadataBudget::Tokens(usize::MAX).cost_from_counts(usize::MAX, bytes),
+            expected,
+            "bytes={bytes}"
+        );
+    }
+}
+
+#[test]
+fn count_based_metadata_costs_keep_bytes_and_characters_distinct() {
+    let cases = [
+        ("", 0, 0),
+        ("a", 1, 1),
+        ("abcd", 4, 1),
+        ("abcde", 5, 2),
+        ("é", 1, 1),
+        ("界", 1, 1),
+        ("💡", 1, 1),
+        ("a💡b界", 4, 3),
+        ("a💡b界\n", 5, 3),
+    ];
+    for (text, chars, tokens) in cases {
+        assert_eq!(text.chars().count(), chars);
+        assert_eq!(
+            SkillMetadataBudget::Tokens(usize::MAX).cost_from_counts(chars, text.len()),
+            tokens,
+            "text={text:?}"
+        );
+        assert_eq!(
+            SkillMetadataBudget::Characters(usize::MAX).cost_from_counts(chars, text.len()),
+            chars,
+            "text={text:?}"
+        );
+    }
+    assert_eq!(
+        SkillMetadataBudget::Characters(usize::MAX).cost_from_counts(usize::MAX, usize::MAX),
+        usize::MAX
+    );
+}
+
+#[test]
+fn counted_description_costs_preserve_multibyte_round_robin_allocation() {
+    let lines = vec![
+        SkillLine {
+            name: "x",
+            description: Cow::Borrowed("a💡b界"),
+            locator: "p".to_string(),
+            locator_kind: "file",
+        },
+        SkillLine {
+            name: "y",
+            description: Cow::Borrowed("a💡b界"),
+            locator: "q".to_string(),
+            locator_kind: "file",
+        },
+    ];
+    for line in &lines {
+        let tokens = DescriptionBudgetLine::new(line, SkillMetadataBudget::Tokens(11));
+        assert_eq!(
+            (tokens.description_char_count, tokens.extra_costs),
+            (4, vec![0, 1, 2, 2, 3])
+        );
+        let chars = DescriptionBudgetLine::new(line, SkillMetadataBudget::Characters(usize::MAX));
+        assert_eq!(
+            (chars.description_char_count, chars.extra_costs),
+            (4, vec![0, 2, 3, 4, 5])
+        );
+    }
+
+    let rendered = render_skill_lines(lines, SkillMetadataBudget::Tokens(11));
+    assert_eq!(
+        (
+            rendered
+                .lines
+                .into_iter()
+                .map(|line| line.line)
+                .collect::<Vec<_>>(),
+            rendered.omitted_count,
+            rendered.truncated_description_chars,
+            rendered.truncated_description_count,
+        ),
+        (
+            vec![
+                "- x: a💡b (file: p)".to_string(),
+                "- y: a (file: q)".to_string()
+            ],
+            0,
+            4,
+            2,
+        )
+    );
+}

@@ -1,0 +1,77 @@
+{
+  "schema": "hepta.finite-bulk.native-interface-independent-static-review.v1",
+  "disposition": "no_blocking_interface_defect_identified_in_reviewed_scope",
+  "execution": {
+    "models": 0,
+    "service_constructions": 0,
+    "compiler_emissions": 0,
+    "CoreVM_cases": 0,
+    "native_invocations": 0,
+    "Python_module_imports": 0
+  },
+  "sources": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "manifest": "aaccf98db1d71122991ecece345da1ca6b92aef8",
+    "original_adapter": "721693298e0ad24c55d3ce30dad78b5fb2edc60a",
+    "bounded_pin_adapter_r1": "f571b500a36eb0a4472c6e645b2907c792b349a7",
+    "admission": "05d2a0b5fb54f9af0c2e0eac71101cfd16a2ee66",
+    "bridge": "7ba4c5c2b28bf1d971f734ed84218de304777714",
+    "transport": "4ce619b83dad76646c0f4879f9263eb54fe530f8",
+    "original_runtime_repository": "TrillionniumFoundation/Hepta",
+    "original_runtime_commit": "4959d90065628ef211531e7272e74d4f980d11b3",
+    "original_runtime_blobs": {
+      "hepta/hia_agent_service.py": "ef2f0824f0dff0f853068f4c3523376396cfcd8a",
+      "hepta/hia_owned_leases.py": "b42082997853be33dac0ab0a6e2b26165e9ae6ca",
+      "hepta/hia_agent_store.py": "b7810563a5fcdeb450832861e38d132fae89e984"
+    }
+  },
+  "reviewed_scope": [
+    "Full text of the four new Python modules; R1 bounded git-pin replacement; relevant original service invocation, artifact store, owned acquire/invoke/close/observe implementations.",
+    "Original runtime blob retrieval first used the wrong repository and returned explicit 404; the three original blobs were then read successfully from TrillionniumFoundation/Hepta. No interface claim uses a missing blob.",
+    "This does not independently re-prove the previously qualified finite-observation mathematics, all CoreVM semantics, runtime source outside the cited relevant methods, or the new outer execution envelope."
+  ],
+  "findings": [
+    {
+      "id": "STORE",
+      "status": "consistent_static",
+      "detail": "The original service retains each captured buffer as kind invocation-buffer with lease, generation, full artifact, function, argument and termination_confirmed metadata. Store.get checks the complete issued artifact reference and requested kind before returning bytes/metadata. The adapter compares these exact metadata fields with the original acquired lease, then validates extent, role, SHA and read-only bytes."
+    },
+    {
+      "id": "OWNER",
+      "status": "consistent_static",
+      "detail": "The original acquire API takes request_id, target_slot, expected_generation and full expected_artifact. The adapter supplies those fields and retains the actual acquisition. Original owned invoke durably records pending before execution, replays only confirmed durable responses, and rejects unresolved requests. The adapter consumes its one-call budget before dispatch and fences every exception instead of automatically replaying."
+    },
+    {
+      "id": "CLOSE",
+      "status": "consistent_static",
+      "detail": "The close plan matches the original expected_acquisitions schema. Normal success requires exactly the kernel acquisition released, no active/blocked leases, and a second read-only observation of the same original owner/binding with no pending invocation. Any failed or incomplete cleanup remains an error. An interrupted constructor before a complete acquisition cannot be presented as successful normal cleanup."
+    },
+    {
+      "id": "ADMISSION",
+      "status": "consistent_static",
+      "detail": "The new context binds the actual unchanged build to three fixed cases; both arms have zero warmups and one repetition. Full retained buffers and reference/native evidence are checked. Baseline equals candidate and unchanged evaluation does not prove optimization benefit. The isolated kernel slot adoption is distinct from production-model adoption."
+    },
+    {
+      "id": "ONE_CALL",
+      "status": "consistent_static",
+      "detail": "The transport requires exact class, fresh sequence, unfenced original owner and exact protocol/workload before invoking. The increment occurs before call-directory creation and native dispatch; a failed attempt exhausts the local budget. Receipt/store failures preserve original evidence and fence the adapter. The outer fixed envelope remains necessary to enforce whole-process resource/termination limits."
+    },
+    {
+      "id": "IMPORTS",
+      "status": "consistent_static",
+      "detail": "The selected Hepta service path and frozen client file identity are checked; the client uses an isolated package alias and does not replace the existing tools.hcsn package. A new constructor rejects preloaded Hepta modules. These are source-level guards, not observed runtime qualification."
+    },
+    {
+      "id": "R1_PIN",
+      "status": "bounded_child_static",
+      "detail": "The R1 pin replaces unbounded check_output with a direct git child, 10-second wait, 16-KiB file-size/read bounds per stream and at most 2 seconds for direct-child reap. It stays in the outer supervisor group. Its timeout branch kills/reaps the direct child only; it does not independently prove that every possible descendant terminated. The separately reviewed outer supervisor must retain that responsibility."
+    },
+    {
+      "id": "MODEL_BOUNDARY",
+      "status": "explicit",
+      "detail": "The finite bridge validates full saved head identity, legal (k,h) row and exact finite-domain representability. An observe operation uses the original head transition and decreases h. The result still does not authenticate real-owner origin/currentness, remaining physical deadline, global parameter-domain equivalence, numerical oracle status, or production adoption."
+    }
+  ],
+  "required_next_step": "Freeze and independently review the complete materialized source/input closure and bounded outer envelope; only a separately authorized actual run can qualify this new profile. Preserve all constructor/invocation/cleanup failures and original receipts.",
+  "note": "No changes to any candidate source, branch, or running Rust job were made."
+}

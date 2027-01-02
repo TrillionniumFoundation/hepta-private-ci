@@ -1,0 +1,87 @@
+{
+  "schema": "hepta.hcsn.finite-time-volterra.independent-static-review.v1",
+  "reviewer": "source_model",
+  "reviewed_commit": "9dd4dc916ebc58fe9bd4ae12ba9c97350d90a412",
+  "review_kind": "independent mathematical derivation and read-only source review",
+  "files": [
+    {
+      "name": "THEORY_ZH.md",
+      "git_blob_sha": "20273809424cc46cb40c334b199d4d4a3a0d5176"
+    },
+    {
+      "name": "rational_budgets.py",
+      "git_blob_sha": "ebe0fb011bff6d8c2398b3f2ce37467907981544"
+    },
+    {
+      "name": "RATIONAL_BUDGETS.json",
+      "git_blob_sha": "311ca91906f2ebe11bb830dbc21507da7eab1571"
+    },
+    {
+      "name": "STATUS.json",
+      "git_blob_sha": "7d14c3718e10a97da5eff70a3290f718727cda06"
+    }
+  ],
+  "rational_source_identity": {
+    "actual": "769e009632f2082eaf846416e31acc11fcc5c58e0a61bfa13a73ad94ecb1d047",
+    "expected": "769e009632f2082eaf846416e31acc11fcc5c58e0a61bfa13a73ad94ecb1d047",
+    "matches": true,
+    "rational_program_imported": false,
+    "rational_program_executed": false
+  },
+  "new_scientific_executions": 0,
+  "rational_program_reruns": 0,
+  "new_heat_kernel_queries": 0,
+  "new_financial_queries": 0,
+  "new_ode_or_quadrature_queries": 0,
+  "saved_rational_execution_id": "164446dd-9707-4e80-918d-1ee17699b05d",
+  "saved_rational_checks_reported": 11,
+  "saved_rational_checks_independently_reexecuted": 0,
+  "conclusion": "No blocking mathematical or source-normalization issue found within the stated fixed-drift finite-window and conditional renewal scope.",
+  "reviewed_obligations": [
+    {
+      "topic": "Killed heat kernel and corner singularity",
+      "finding": "The spatial derivative L1 bound is 1/sqrt(pi*D*t). The incompatible initial/boundary corner is retained; integrable half-order kernels justify the stated mild formula."
+    },
+    {
+      "topic": "Equation (5)",
+      "finding": "The two Gamma terms result from convolution with alpha*t^(-1/2)/Gamma(1/2), alpha=B/sqrt(D); n=0 recovers the stated v0 estimate. No missing sqrt(pi)."
+    },
+    {
+      "topic": "Same-forward state derivative",
+      "finding": "Differentiating each U_j gives K_b^j v0; the retained derivative is exactly that of the same finite Volterra forward sum, subject to separate numerical integration error."
+    },
+    {
+      "topic": "Equation (8) and saved budget code",
+      "finding": "Integrating B*Q_(j-1) yields the stated Gamma((j+3)/2) and Gamma(j/2+1) denominators. Parity recurrence, first omitted index 17, half-integer Gamma lower bounds and weighted tails match N=16."
+    },
+    {
+      "topic": "Noncommuting perturbation telescope",
+      "finding": "The ordered telescoping expansion is valid without commuting K_b and K_c. Scalar norm envelopes give n factors for derivative terms and j factors for U_j, including its outer multiplication by the drift."
+    },
+    {
+      "topic": "Uniform finite-time budgets",
+      "finding": "Omitted and drift-difference terms have nonnegative time powers in the stated index ranges. Their endpoint-T envelopes are valid; the common t^(-1/2) corner term cancels in the drift difference."
+    },
+    {
+      "topic": "Conditional renewal",
+      "finding": "CDF convolution contraction requires nonnegative subprobability measures, or the separately stated finite-TV bound. Six terms give 6*delta0+15*deltaa. A Volterra truncation is not automatically a CDF, and the document retains this condition."
+    },
+    {
+      "topic": "First-upper-hit truncation",
+      "finding": "The coupled regenerative processes agree until their first active upper exit. The future discrepancy is bounded once by the count from L; constant drift -B comparison and its inverse-Gaussian sum justify the finite-time bound."
+    },
+    {
+      "topic": "Exact arithmetic scope",
+      "finding": "The Fraction source gates use rational expressions; floats are only displays. Source SHA matches the saved result identity. The saved 11 checks were read, not rerun."
+    }
+  ],
+  "limitations": [
+    "Static review is not a numerical qualification of a Volterra implementation.",
+    "Heat-kernel evaluation, quadrature and their rounding errors remain separate obligations.",
+    "Positivity, monotonicity and finite total variation of the numerical first-passage measure are not implied by the finite Volterra series.",
+    "State-x sensitivity is not a proof of arbitrary moving-boundary, all-financial-parameter or online network gradients.",
+    "Finite-window event-count truncation does not supply a half-line state-derivative or instantaneous-rate bound.",
+    "Current financial-field premise and any parameter-to-drift interface must be bound to their own actual evidence."
+  ],
+  "all_original_goals_closed": false
+}

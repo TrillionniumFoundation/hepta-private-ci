@@ -1,0 +1,227 @@
+hia-asm.v1 hepta.hia.program.v9 codex_compact_loss_accounting
+fn f0(source:readbuf,output:mutbuf,workspace:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(source:readbuf,output:mutbuf,workspace:mutbuf)
+  source_size:usize = buffer.len(source)
+  work_size:usize = buffer.len(workspace)
+  output_size:usize = buffer.len(output)
+  required:usize = const() {"value":128}
+  maximum:usize = const() {"value":1048576}
+  empty:usize = const() {"value":0}
+  source_ok:bool = compare.eq(source_size,required)
+  work_ok:bool = compare.eq(work_size,empty)
+  output_ok:bool = compare.le(output_size,maximum)
+  extents_a:bool = bool.and(source_ok,work_ok)
+  extents_ok:bool = bool.and(extents_a,output_ok)
+  branch extents_ok header(source,output) invalid()
+block header(h_source:readbuf,h_output:mutbuf)
+  schema_at:usize = const() {"value":0}
+  profile_at:usize = const() {"value":8}
+  schema:u64 = buffer.load.u64.le(h_source,schema_at)
+  profile:u64 = buffer.load.u64.le(h_source,profile_at)
+  one:u64 = const() {"value":1}
+  schema_ok:bool = compare.eq(schema,one)
+  profile_ok:bool = compare.le(profile,one)
+  header_ok:bool = bool.and(schema_ok,profile_ok)
+  branch header_ok kind(h_source,h_output,profile) invalid()
+block kind(k_source:readbuf,k_output:mutbuf,k_profile:u64)
+  durable:u64 = const() {"value":1}
+  is_durable:bool = compare.eq(k_profile,durable)
+  branch is_durable capacity(k_source,k_output) legacy_reserved(k_source,k_output)
+block legacy_reserved(l_source:readbuf,l_output:mutbuf)
+  reserved_at0:usize = const() {"value":80}
+  reserved0:u64 = buffer.load.u64.le(l_source,reserved_at0)
+  reserved_at1:usize = const() {"value":88}
+  reserved1:u64 = buffer.load.u64.le(l_source,reserved_at1)
+  reserved_at2:usize = const() {"value":96}
+  reserved2:u64 = buffer.load.u64.le(l_source,reserved_at2)
+  reserved_at3:usize = const() {"value":104}
+  reserved3:u64 = buffer.load.u64.le(l_source,reserved_at3)
+  reserved_at4:usize = const() {"value":112}
+  reserved4:u64 = buffer.load.u64.le(l_source,reserved_at4)
+  reserved_at5:usize = const() {"value":120}
+  reserved5:u64 = buffer.load.u64.le(l_source,reserved_at5)
+  reserved_join1:u64 = bit.or(reserved0,reserved1)
+  reserved_join2:u64 = bit.or(reserved_join1,reserved2)
+  reserved_join3:u64 = bit.or(reserved_join2,reserved3)
+  reserved_join4:u64 = bit.or(reserved_join3,reserved4)
+  reserved_join5:u64 = bit.or(reserved_join4,reserved5)
+  reserved_zero:u64 = const() {"value":0}
+  reserved_ok:bool = compare.eq(reserved_join5,reserved_zero)
+  branch reserved_ok capacity(l_source,l_output) invalid()
+block capacity(c_source:readbuf,c_output:mutbuf)
+  available:usize = buffer.len(c_output)
+  needed:usize = const() {"value":160}
+  enough:bool = compare.ge(available,needed)
+  branch enough evaluate(c_source,c_output) short()
+block evaluate(e_source:readbuf,e_output:mutbuf)
+  status:u64 = call(e_source) {"function":"decide"}
+  _ = call(e_source,e_output,status) {"function":"reply"}
+  written:u32 = const() {"value":160}
+  ret(written)
+block invalid()
+  invalid_code:u32 = const() {"value":4294967295}
+  ret(invalid_code)
+block short()
+  short_code:u32 = const() {"value":4294967294}
+  ret(short_code)
+end
+fn decide(source:readbuf) -> (u64) effects(read,trap) entry(entry)
+block entry(source:readbuf)
+  entry_left_at:usize = const() {"value":24}
+  entry_left:u64 = buffer.load.u64.le(source,entry_left_at)
+  entry_right_at:usize = const() {"value":48}
+  entry_right:u64 = buffer.load.u64.le(source,entry_right_at)
+  entry_expected_at:usize = const() {"value":16}
+  entry_expected:u64 = buffer.load.u64.le(source,entry_expected_at)
+  entry_sum:u64 = int.add.wrap(entry_left,entry_right)
+  entry_no_overflow:bool = compare.ge(entry_sum,entry_left)
+  entry_equal:bool = compare.eq(entry_sum,entry_expected)
+  entry_ok:bool = bool.and(entry_no_overflow,entry_equal)
+  branch entry_ok retained(source) invalid_accounting()
+block retained(r_source:readbuf)
+  retained_left_at:usize = const() {"value":32}
+  retained_left:u64 = buffer.load.u64.le(r_source,retained_left_at)
+  retained_right_at:usize = const() {"value":40}
+  retained_right:u64 = buffer.load.u64.le(r_source,retained_right_at)
+  retained_expected_at:usize = const() {"value":24}
+  retained_expected:u64 = buffer.load.u64.le(r_source,retained_expected_at)
+  retained_sum:u64 = int.add.wrap(retained_left,retained_right)
+  retained_no_overflow:bool = compare.ge(retained_sum,retained_left)
+  retained_equal:bool = compare.eq(retained_sum,retained_expected)
+  retained_ok:bool = bool.and(retained_no_overflow,retained_equal)
+  branch retained_ok profile(r_source) invalid_accounting()
+block profile(p_source:readbuf)
+  p_at:usize = const() {"value":8}
+  p_kind:u64 = buffer.load.u64.le(p_source,p_at)
+  p_one:u64 = const() {"value":1}
+  p_durable:bool = compare.eq(p_kind,p_one)
+  branch p_durable bytes(p_source) protected(p_source)
+block bytes(b_source:readbuf)
+  bytes_left_at:usize = const() {"value":88}
+  bytes_left:u64 = buffer.load.u64.le(b_source,bytes_left_at)
+  bytes_right_at:usize = const() {"value":96}
+  bytes_right:u64 = buffer.load.u64.le(b_source,bytes_right_at)
+  bytes_expected_at:usize = const() {"value":80}
+  bytes_expected:u64 = buffer.load.u64.le(b_source,bytes_expected_at)
+  bytes_sum:u64 = int.add.wrap(bytes_left,bytes_right)
+  bytes_no_overflow:bool = compare.ge(bytes_sum,bytes_left)
+  bytes_equal:bool = compare.eq(bytes_sum,bytes_expected)
+  bytes_ok:bool = bool.and(bytes_no_overflow,bytes_equal)
+  branch bytes_ok tokens(b_source) invalid_accounting()
+block tokens(t_source:readbuf)
+  tokens_left_at:usize = const() {"value":112}
+  tokens_left:u64 = buffer.load.u64.le(t_source,tokens_left_at)
+  tokens_right_at:usize = const() {"value":120}
+  tokens_right:u64 = buffer.load.u64.le(t_source,tokens_right_at)
+  tokens_expected_at:usize = const() {"value":104}
+  tokens_expected:u64 = buffer.load.u64.le(t_source,tokens_expected_at)
+  tokens_sum:u64 = int.add.wrap(tokens_left,tokens_right)
+  tokens_no_overflow:bool = compare.ge(tokens_sum,tokens_left)
+  tokens_equal:bool = compare.eq(tokens_sum,tokens_expected)
+  tokens_ok:bool = bool.and(tokens_no_overflow,tokens_equal)
+  branch tokens_ok protected(t_source) invalid_accounting()
+block protected(q_source:readbuf)
+  live_at:usize = const() {"value":56}
+  retained_at:usize = const() {"value":64}
+  protected_live:u64 = buffer.load.u64.le(q_source,live_at)
+  protected_retained:u64 = buffer.load.u64.le(q_source,retained_at)
+  equal:bool = compare.eq(protected_live,protected_retained)
+  branch equal protected_sum(q_source,protected_live) protected_lost()
+block protected_sum(s_source:readbuf,s_live:u64)
+  deleted_at:usize = const() {"value":72}
+  source_at:usize = const() {"value":16}
+  deleted:u64 = buffer.load.u64.le(s_source,deleted_at)
+  heads:u64 = buffer.load.u64.le(s_source,source_at)
+  total:u64 = int.add.wrap(s_live,deleted)
+  no_overflow:bool = compare.ge(total,s_live)
+  bounded:bool = compare.le(total,heads)
+  valid:bool = bool.and(no_overflow,bounded)
+  branch valid accepted() protected_lost()
+block invalid_accounting()
+  invalid:u64 = const() {"value":1}
+  ret(invalid)
+block protected_lost()
+  lost:u64 = const() {"value":2}
+  ret(lost)
+block accepted()
+  ok:u64 = const() {"value":0}
+  ret(ok)
+end
+fn reply(source:readbuf,output:mutbuf,status:u64) -> () effects(read,write,trap) entry(entry)
+block entry(source:readbuf,output:mutbuf,status:u64)
+  schema_at:usize = const() {"value":0}
+  status_at:usize = const() {"value":8}
+  schema:u64 = const() {"value":1}
+  _ = buffer.store.u64.le(output,schema_at,schema)
+  _ = buffer.store.u64.le(output,status_at,status)
+  source_at0:usize = const() {"value":0}
+  output_at0:usize = const() {"value":16}
+  word0:u64 = buffer.load.u64.le(source,source_at0)
+  _ = buffer.store.u64.le(output,output_at0,word0)
+  source_at1:usize = const() {"value":8}
+  output_at1:usize = const() {"value":24}
+  word1:u64 = buffer.load.u64.le(source,source_at1)
+  _ = buffer.store.u64.le(output,output_at1,word1)
+  source_at2:usize = const() {"value":16}
+  output_at2:usize = const() {"value":32}
+  word2:u64 = buffer.load.u64.le(source,source_at2)
+  _ = buffer.store.u64.le(output,output_at2,word2)
+  source_at3:usize = const() {"value":24}
+  output_at3:usize = const() {"value":40}
+  word3:u64 = buffer.load.u64.le(source,source_at3)
+  _ = buffer.store.u64.le(output,output_at3,word3)
+  source_at4:usize = const() {"value":32}
+  output_at4:usize = const() {"value":48}
+  word4:u64 = buffer.load.u64.le(source,source_at4)
+  _ = buffer.store.u64.le(output,output_at4,word4)
+  source_at5:usize = const() {"value":40}
+  output_at5:usize = const() {"value":56}
+  word5:u64 = buffer.load.u64.le(source,source_at5)
+  _ = buffer.store.u64.le(output,output_at5,word5)
+  source_at6:usize = const() {"value":48}
+  output_at6:usize = const() {"value":64}
+  word6:u64 = buffer.load.u64.le(source,source_at6)
+  _ = buffer.store.u64.le(output,output_at6,word6)
+  source_at7:usize = const() {"value":56}
+  output_at7:usize = const() {"value":72}
+  word7:u64 = buffer.load.u64.le(source,source_at7)
+  _ = buffer.store.u64.le(output,output_at7,word7)
+  source_at8:usize = const() {"value":64}
+  output_at8:usize = const() {"value":80}
+  word8:u64 = buffer.load.u64.le(source,source_at8)
+  _ = buffer.store.u64.le(output,output_at8,word8)
+  source_at9:usize = const() {"value":72}
+  output_at9:usize = const() {"value":88}
+  word9:u64 = buffer.load.u64.le(source,source_at9)
+  _ = buffer.store.u64.le(output,output_at9,word9)
+  source_at10:usize = const() {"value":80}
+  output_at10:usize = const() {"value":96}
+  word10:u64 = buffer.load.u64.le(source,source_at10)
+  _ = buffer.store.u64.le(output,output_at10,word10)
+  source_at11:usize = const() {"value":88}
+  output_at11:usize = const() {"value":104}
+  word11:u64 = buffer.load.u64.le(source,source_at11)
+  _ = buffer.store.u64.le(output,output_at11,word11)
+  source_at12:usize = const() {"value":96}
+  output_at12:usize = const() {"value":112}
+  word12:u64 = buffer.load.u64.le(source,source_at12)
+  _ = buffer.store.u64.le(output,output_at12,word12)
+  source_at13:usize = const() {"value":104}
+  output_at13:usize = const() {"value":120}
+  word13:u64 = buffer.load.u64.le(source,source_at13)
+  _ = buffer.store.u64.le(output,output_at13,word13)
+  source_at14:usize = const() {"value":112}
+  output_at14:usize = const() {"value":128}
+  word14:u64 = buffer.load.u64.le(source,source_at14)
+  _ = buffer.store.u64.le(output,output_at14,word14)
+  source_at15:usize = const() {"value":120}
+  output_at15:usize = const() {"value":136}
+  word15:u64 = buffer.load.u64.le(source,source_at15)
+  _ = buffer.store.u64.le(output,output_at15,word15)
+  zero:u64 = const() {"value":0}
+  reserved_at0:usize = const() {"value":144}
+  reserved_at1:usize = const() {"value":152}
+  _ = buffer.store.u64.le(output,reserved_at0,zero)
+  _ = buffer.store.u64.le(output,reserved_at1,zero)
+  ret()
+end

@@ -1,0 +1,64 @@
+{
+  "schema": "hepta.entropy-control-input-manifest.v2",
+  "status": "frozen_before_first_numerical_execution",
+  "files": [
+    {
+      "role": "core",
+      "path": "transient_reference.py",
+      "bytes": 9402,
+      "sha256": "06c42cb344ffdb3e682c413ce5abf0943c6682006170e14b42abdbe3fe4a3363"
+    },
+    {
+      "role": "candidate",
+      "path": "entropy_control.py",
+      "bytes": 9549,
+      "sha256": "a3d967fb331c975a9a8f38d8eec6db12da9c5839d4410bcdcd2f88484c8e3594"
+    },
+    {
+      "role": "reference",
+      "path": "independent_entropy_reference.py",
+      "bytes": 8593,
+      "sha256": "daad507d120bb10e0a704f09621d801e8f4cc023e062250a8b732bea88fde6ec"
+    },
+    {
+      "role": "cases",
+      "path": "CASES.json",
+      "bytes": 9228,
+      "sha256": "82d25f80d581193bd01ff758908691b63224ae533eb6576a44c5e318e490e9a4"
+    },
+    {
+      "role": "reference_protocol",
+      "path": "REFERENCE_PROTOCOL.json",
+      "bytes": 7429,
+      "sha256": "db98916f0521690b284c097f1594372ad5688d2c15abb4f3f09abfd2e5a13254"
+    },
+    {
+      "role": "api_schema",
+      "path": "API_SCHEMA.json",
+      "bytes": 3272,
+      "sha256": "f0ae0edeb117f34b505566bdd85aebf2152b213c632dbfc2d741c6373bfd6914"
+    },
+    {
+      "role": "protocol",
+      "path": "QUALIFICATION_PROTOCOL.json",
+      "bytes": 3467,
+      "sha256": "b4df7004b68accb62321b1e660a1b39110baea1b6a30df9e1cbda957b167df70"
+    },
+    {
+      "role": "driver",
+      "path": "qualify_entropy_control.py",
+      "bytes": 20879,
+      "sha256": "0a1378976b504d02d0365a35f654b28e8a4fd899e057e7d0f29214bb9516a003"
+    }
+  ],
+  "scientific_invocations_at_freeze": 0,
+  "qualification_command": "python3 -B qualify_entropy_control.py --manifest INPUT_MANIFEST.json --output-dir scientific_result",
+  "science_wall_limit_seconds": 540,
+  "resource": "local workspace CPU fallback",
+  "static_review_sha256": "05700065346b2fe5a363925a5115cbc06ec2e02ab13a6277c374b5c4743f2521",
+  "immutable_base_32_case_protocol_sha256": "c428ee0195d44d3307220d0ef6b9c2429081aa40a3b21fc5c753dc56176c7bcf",
+  "entrypoint_scope": "34 fixed control cases and 24 refusal checks; excludes separate rate_edit.py proposals",
+  "execution_environment_revision": "v2: local fallback after original HeptaRuntime preflight read/status MCP timeouts; Colab v1 has zero plan/execute/scientific dispatch and is paused.",
+  "predecessor_colab_input_manifest_sha256": "adc39d4d9a6143f091cd7beb47cdb6206d723d894ae3b8c6dc7a37ff8f605d82",
+  "external_process_timeout_seconds": 540
+}

@@ -1,0 +1,181 @@
+{
+  "schema": "hepta.exact-phi-independent-readback.v1",
+  "source_git_blob": "0aab04419a5254750ca266890b7e61474f7a611a",
+  "fixtures_git_blob": "8e3d68b05b3398dbce8e22c1332a98e6bc11f952",
+  "method": "Independent rational square-root enclosure with denominator 10^60; exact square ties detected algebraically. No floating sqrt and no inverse H.",
+  "results": [
+    {
+      "name": "beta0_mean",
+      "independent_order": 1,
+      "expected": 1,
+      "actual": 1,
+      "passed": true,
+      "difference_interval": {
+        "lower": {
+          "n": "1",
+          "d": "1"
+        },
+        "upper": {
+          "n": "1",
+          "d": "1"
+        }
+      }
+    },
+    {
+      "name": "same_variance_mean",
+      "independent_order": -1,
+      "expected": -1,
+      "actual": -1,
+      "passed": true,
+      "difference_interval": {
+        "lower": {
+          "n": "-10000000000000000000000000000000000000000000000000000000000001",
+          "d": "10000000000000000000000000000000000000000000000000000000000000"
+        },
+        "upper": {
+          "n": "-9999999999999999999999999999999999999999999999999999999999999",
+          "d": "10000000000000000000000000000000000000000000000000000000000000"
+        }
+      }
+    },
+    {
+      "name": "higher_variance_no_mean_gain",
+      "independent_order": -1,
+      "expected": -1,
+      "actual": -1,
+      "passed": true,
+      "difference_interval": {
+        "lower": {
+          "n": "-1",
+          "d": "10"
+        },
+        "upper": {
+          "n": "-1",
+          "d": "10"
+        }
+      }
+    },
+    {
+      "name": "exact_square_tie",
+      "independent_order": 0,
+      "expected": 0,
+      "actual": 0,
+      "passed": true,
+      "difference_interval": {
+        "lower": {
+          "n": "0",
+          "d": "1"
+        },
+        "upper": {
+          "n": "0",
+          "d": "1"
+        }
+      }
+    },
+    {
+      "name": "tie_positive_perturbation",
+      "independent_order": 1,
+      "expected": 1,
+      "actual": 1,
+      "passed": true,
+      "difference_interval": {
+        "lower": {
+          "n": "1",
+          "d": "1000000000000"
+        },
+        "upper": {
+          "n": "1",
+          "d": "1000000000000"
+        }
+      }
+    },
+    {
+      "name": "tie_negative_perturbation",
+      "independent_order": -1,
+      "expected": -1,
+      "actual": -1,
+      "passed": true,
+      "difference_interval": {
+        "lower": {
+          "n": "-1",
+          "d": "1000000000000"
+        },
+        "upper": {
+          "n": "-1",
+          "d": "1000000000000"
+        }
+      }
+    },
+    {
+      "name": "nonsquare_below",
+      "independent_order": -1,
+      "expected": -1,
+      "actual": -1,
+      "passed": true,
+      "difference_interval": {
+        "lower": {
+          "n": "-355339059327376220042218105242451964241796884423701829417",
+          "d": "250000000000000000000000000000000000000000000000000000000000"
+        },
+        "upper": {
+          "n": "-14213562373095048801688724209698078569671875376948073176679",
+          "d": "10000000000000000000000000000000000000000000000000000000000000"
+        }
+      }
+    },
+    {
+      "name": "nonsquare_above",
+      "independent_order": 1,
+      "expected": 1,
+      "actual": 1,
+      "passed": true,
+      "difference_interval": {
+        "lower": {
+          "n": "2144660940672623779957781894757548035758203115576298170583",
+          "d": "250000000000000000000000000000000000000000000000000000000000"
+        },
+        "upper": {
+          "n": "85786437626904951198311275790301921430328124623051926823321",
+          "d": "10000000000000000000000000000000000000000000000000000000000000"
+        }
+      }
+    },
+    {
+      "name": "reversed_nonsquare",
+      "independent_order": -1,
+      "expected": -1,
+      "actual": -1,
+      "passed": true,
+      "difference_interval": {
+        "lower": {
+          "n": "-85786437626904951198311275790301921430328124623051926823321",
+          "d": "10000000000000000000000000000000000000000000000000000000000000"
+        },
+        "upper": {
+          "n": "-2144660940672623779957781894757548035758203115576298170583",
+          "d": "250000000000000000000000000000000000000000000000000000000000"
+        }
+      }
+    }
+  ],
+  "passed": true,
+  "neural_calls": 0,
+  "inverse_solves": 0,
+  "private_data_accessed": false,
+  "scope": "Nine previously declared algebra fixtures; no native HIA/owner execution or scientific model result.",
+  "revision": "Only local arithmetic variable renamed; full latest valid/invalid fixtures rerun, rational-enclosure reference retained.",
+  "invalid_fixture_readback": [
+    {
+      "index": 0,
+      "passed": true
+    },
+    {
+      "index": 1,
+      "passed": true
+    },
+    {
+      "index": 2,
+      "passed": true
+    }
+  ]
+}

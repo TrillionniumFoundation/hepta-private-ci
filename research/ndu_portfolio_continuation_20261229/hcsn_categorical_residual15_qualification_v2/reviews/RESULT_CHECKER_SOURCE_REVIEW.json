@@ -1,0 +1,167 @@
+{
+  "schema": "residual15.result-checks.independent-narrow-review.v1",
+  "status": "PASS_SOURCE_WITH_SCOPE",
+  "reviewer": "general_ndu_solver",
+  "target": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "checker_blob": "90a1da30f249403741128fbaa46072c1e72daa05",
+    "checker_bytes": 7540,
+    "checker_sha256": "aef0d87e8669b6aedf7eb44a0490ea10a881a05fff617b27be353c80598e4aa6",
+    "lines": 135,
+    "transport_packet": "8719c4d83ecd46029bf076f79d7593572c1313ff",
+    "original_science_packet": "419213b63e439cf95ffee4486fddf711d5de6447",
+    "run": "389772256ae5da1a090890ab8018cb816d5d6edd"
+  },
+  "full_text_semantic_scope": [
+    "transport/result_checks.py",
+    "transport/actions_io.py",
+    "transport/route_support.py",
+    "transport/transport_limits.py",
+    "source/convex_residual_head.py",
+    "source/qualification_support.py",
+    "source/qualify_residual_head.py",
+    "source/PRE_RUN_PROTOCOL_ZH.md"
+  ],
+  "limited_context_scope": [
+    "BUILD_RUN.py full sys.version field construction and byte identity branches",
+    "LAUNCH_ONCE.py validate-call, quiescence, capacity and final gate context",
+    "Concrete RUN environment and limits fields"
+  ],
+  "checks": [
+    {
+      "id": "C01",
+      "status": "PASS",
+      "conclusion": "Four positive IDs and eleven refusal IDs match literal qualify.run order, including retention_failure, partial_deadline and inference_underflow."
+    },
+    {
+      "id": "C02",
+      "status": "PASS",
+      "conclusion": "QUALIFICATION schema,4/11 counts and successful case order are read from existing originals; no new fit or inference is called."
+    },
+    {
+      "id": "C03",
+      "status": "PASS",
+      "conclusion": "Scientific Python field is full sys.version, not platform.python_version. Concrete RUN389772… stores the same format; route environment_snapshot checks full sys.version."
+    },
+    {
+      "id": "C04",
+      "status": "PASS",
+      "conclusion": "Zero natural/HCSN/feature-producer work and strict-error/calibration/performance unknown fields match unchanged science outputs."
+    },
+    {
+      "id": "C05",
+      "status": "PASS",
+      "conclusion": "SECONDARY_ERRORS successful-path empty list/false flags are required; post-journal/outer failures still require authoritative final zero exit outside this reader."
+    },
+    {
+      "id": "C06",
+      "status": "PASS",
+      "conclusion": "Every CASE RESULT byte identity is linked to the qualification summary and its original cleanup-complete/outcome.passed fields."
+    },
+    {
+      "id": "C07",
+      "status": "PASS",
+      "conclusion": "Final caller-owned work equals each summary work. Integer counters and the dense-call unknown flag are checked without deserializing arrays."
+    },
+    {
+      "id": "C08",
+      "status": "PASS",
+      "conclusion": "Expected special refusals happen after known completed blocks or hooks, not inside a failed matmul; requiring dense_call_failed_partial_work_unknown=False is correct for this fixed successful qualification."
+    },
+    {
+      "id": "C09",
+      "status": "PASS",
+      "conclusion": "events.jsonl exact pin, final LF, number of lines and per-event16KiB/2048 caps agree with Ledger.record."
+    },
+    {
+      "id": "C10",
+      "status": "PASS",
+      "conclusion": "Saved weights are dynamically enumerated as contiguous step_000… with exact original byte/SHA pins; at most129 files per actual fit."
+    },
+    {
+      "id": "C11",
+      "status": "PASS",
+      "conclusion": "For positives, weights=accepted_updates+1 and update_saved event count equals accepted updates; the checkpoint saved before adoption remains part of original failure coverage."
+    },
+    {
+      "id": "C12",
+      "status": "PASS",
+      "conclusion": "Exactly one completed event contains fit.work; this is the snapshot before the separate post-fit probabilities call."
+    },
+    {
+      "id": "C13",
+      "status": "PASS",
+      "conclusion": "The original probability call adds exactly one attempted/completed score block and4 MAC for two rows×one feature×two classes, or8 MAC for redundant_features. No gradient/objective counter is added."
+    },
+    {
+      "id": "C14",
+      "status": "PASS",
+      "conclusion": "Observed final objective<=baseline is a float observation; strict_real_optimality_gap and calibration_error_bound remain null."
+    },
+    {
+      "id": "C15",
+      "status": "PASS",
+      "conclusion": "zero_features_baseline has0 updates; one_update_budget has1 update and ITERATION_BUDGET. No stronger precision or held-out claim is introduced."
+    },
+    {
+      "id": "C16",
+      "status": "PASS",
+      "conclusion": "All refusal codes cross-link both RESULT and summary. Per-case scientific assertions remain those in unchanged qualification, not a new array-level audit."
+    },
+    {
+      "id": "C17",
+      "status": "PASS",
+      "conclusion": "Only binary_unique_optimum and redundant_features have SCALAR_REFERENCE files. The reader preserves80-digit/128-step/null-strict-bound semantics and does not rerun reference arithmetic."
+    },
+    {
+      "id": "C18",
+      "status": "PASS",
+      "conclusion": "All15 Ledger constructors create both the case directory and weights subdirectory before input checks, so the exact directory equality is legitimate even for empty weight folders."
+    },
+    {
+      "id": "C19",
+      "status": "PASS",
+      "conclusion": "Literal expected file set includes Q,SECONDARY,30 case/event files,2 scalar refs and actual saved weights. No extension-only filtering can drop NPY/JSONL."
+    },
+    {
+      "id": "C20",
+      "status": "PASS",
+      "conclusion": "299 is a conservative upper bound, not an exact count or an extra allowed file. A tighter all-success bound is298:264 weight files+30 case/event files+2 references+2 top files. Early stopping reduces it."
+    },
+    {
+      "id": "C21",
+      "status": "PASS",
+      "conclusion": "Inherited actions_io uses this transport's explicit2MiB/16MiB/1024 caps, not oldbelief128 caps; inventory rejects symlinks/specials and includes actual bytes. bounded_read protects primary against close errors."
+    },
+    {
+      "id": "C22",
+      "status": "PASS",
+      "conclusion": "Caller passes ACTUAL/science to validate under failure.attempt after the actual supervision/quiescence path. This narrow review does not replace ROOT's complete driver/source/environment/outer-exit gate."
+    }
+  ],
+  "mandatory_fixes": [],
+  "scope_notes": [
+    "14fit and5probability are statically derived from the unchanged branch manifest; this reviewer did not observe actual calls.",
+    "The reader cross-checks original metadata and byte identities, not scalar optimality, NumPy values or new scientific calculations.",
+    "Individual trial Armijo, injected failure non-adoption, partial-deadline and underflow assertions are executed by the already frozen scientific script; this narrow reader does not independently recompute them.",
+    "Actual passed requires original scientific exit0, ROOT's outer gate and complete retained originals. This source PASS does not authorize launch.",
+    "Local RUN explicitly leaves owned aggregate-cgroup verification false/null; per-process AS is not silently promoted to an aggregate memory guarantee.",
+    "Frozen environment metadata is read only; no fresh installed interpreter/NumPy/BLAS observation was performed by this review."
+  ],
+  "identity_summary": {
+    "packet26_exact": true,
+    "science9_exact": true,
+    "direct_checker_route_RUN_copies_exact": true
+  },
+  "review_execution": {
+    "javascript_metadata_hash_only": true,
+    "python_ast": 0,
+    "imports": 0,
+    "array_deserializations": 0,
+    "fit_calls": 0,
+    "probability_calls": 0,
+    "reference_calls": 0,
+    "provider_calls": 0,
+    "git_ref_changes": 0
+  }
+}

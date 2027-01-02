@@ -1,0 +1,78 @@
+diff --git a/basis/original_selection_v2/selection.py b/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/h36_p256_fixed_family_v1/selection.py
+--- a/basis/original_selection_v2/selection.py
++++ b/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/h36_p256_fixed_family_v1/selection.py
+@@ -1,10 +1,10 @@
++"""Explicit I/S offline M4 family records; old v2 and actual dispatch remain unchanged."""
+-"""Conditional H36 selection records; no admission, dispatch or migration API."""
+ from dataclasses import dataclass
+ import base64
+ import hashlib
+ import json
+ 
++VERSION = "hepta.h36-is-p256-fixed-family-selection.v1"
+-VERSION = "hepta.four-modal-selection-review.v2"
+ SCALE = 1 << 256
+ MAX_SNAPSHOT = 65_536
+ MAX_SOURCE = 65_536
+@@ -93,8 +93,8 @@
+     integer(value["slot"], 0, 35, "SLOT")
+     need(type(value["tail_mode"]) is bool, "TAIL_TYPE")
+     p = contract.progress(value["progress"])
++    need(value["source_profile"] == "hepta.h36-is-content-offline-replay.v1",
++         "EXACT_OFFLINE_IS_SOURCE_PROFILE")
+-    need(value["source_profile"] == "hepta.four-modal-ndu-joint.v1",
+-         "ORIGINAL_SOURCE_PROFILE")
+     names = ("controller", *contract.KINDS)
+     run = value["run"]
+     need(type(run) is dict and set(run) == {"run_id", "objective", "initial",
+@@ -193,7 +193,7 @@
+         def one(value=value, legal=legal):
+             need(type(value) is ActionValue and value.action == legal["action"],
+                  "ACTION_ORDER_OR_COVERAGE")
++            lo = integer(value.lower, -4 * SCALE, 0, "P256_LOWER")
+-            lo = integer(value.lower, -9 * SCALE, 0, "P256_LOWER")
+             hi = integer(value.upper, lo, 0, "P256_UPPER")
+             need(type(value.lower_policy) is bytes
+                  and 0 < len(value.lower_policy) <= MAX_POLICY,
+@@ -211,7 +211,7 @@
+     record = dict(schema=VERSION, source_snapshot=view,
+         source_snapshot_digest=snapshot.digest, target=target_data,
+         interval_encoding="signed_integer_over_2_power_256",
++        bound=4, actions=rows, selected_index=selected,
+-        bound=9, actions=rows, selected_index=selected,
+         selected_action=rows[selected]["action"],
+         selected_whole_policy_digest=rows[selected]["lower_policy_digest"],
+         selected_policy_lower=lower, frozen_family_upper=upper,
+diff --git a/basis/original_selection_v2/owner_observation.py b/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/h36_p256_fixed_family_v1/owner_observation.py
+--- a/basis/original_selection_v2/owner_observation.py
++++ b/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/h36_p256_fixed_family_v1/owner_observation.py
+@@ -1,21 +1,24 @@
++"""Observe the exact offline I/S owner; no admission, epoch change or dispatch."""
+-"""Read the existing H36 owner; this module never submits a batch or changes epochs."""
+ from dataclasses import asdict
++from .common import entry
+ 
+ from .selection import (VERSION, MAX_RECORD, MAX_SNAPSHOT, Snapshot,
+                         need, sha, encode, read_snapshot, _step)
+ 
+ 
+ def capture(controller, *, work, trace):
++    """Capture the audited I/S READY boundary using its same caller-owned Work."""
++    from h36_is_quality_replay_v1.quality_controller import OfflineContentController
+-    """Capture an audited original H36 READY state for a conditional comparison."""
+-    from four_modal_ndu_joint_v1.controller import FourModalNduJoint
+     from four_modal_joint_v1 import four_contract as contract
+     from joint_state_v1.joint_owner import JointOwner
+     need(type(trace) is dict and not trace, "FRESH_CALLER_TRACE")
+     trace.update(work=work, attempted=[], validated_rows=[], last_completed=None,
+                  provisional=None, returned=False, primary=None, primary_traceback=None)
+     try:
++        entry(work, trace)
++        need(type(controller) is OfflineContentController
++             and type(controller.joint.owner) is JointOwner
++             and controller.work is work, "EXACT_OFFLINE_OWNER_AND_SAME_WORK")
+-        need(type(controller) is FourModalNduJoint
+-             and type(controller.joint.owner) is JointOwner, "ORIGINAL_H36_REQUIRED")
+         need(all(callable(getattr(work, name, None))
+                  for name in ("take", "check")), "CALLER_WORK_REQUIRED")
+         joint = controller.joint

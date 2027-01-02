@@ -1,0 +1,60 @@
+{
+  "schema": "hepta.independent-tv-extremal-law-mathematical-identities.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "paper_v1": {
+    "git_blob": "56603b32457421aa5b2deca273f760421ad2fdea",
+    "bytes": 14875,
+    "sha256": "2a305cea62a90c9e930169c4f30420e80d4f6e04e795a64a7aa2096eb2e5261d",
+    "lines": 148
+  },
+  "paper_v2": {
+    "git_blob": "dbaab5de244a51539430be166cd2139d97978fa6",
+    "bytes": 15260,
+    "sha256": "3f79898aca4ad10a17e4c8cf0a167fe61c96b62440e2e237fd631ca6de3b0810",
+    "lines": 148
+  },
+  "observed_source": {
+    "v1_complete_text_read": true,
+    "v2_complete_text_available": true,
+    "all_changed_paragraphs_read": true,
+    "v1_expected_pin_exact": true,
+    "v2_expected_pin_exact": true,
+    "equal_line_counts": true,
+    "changed_lines": [
+      68,
+      88,
+      122
+    ],
+    "exactly_three_replaced_paragraphs": true
+  },
+  "exact_text_delta": [
+    {
+      "line": 68,
+      "v1": "有限准入可取：2<=L<=256，1<=N<=2^40，r分子分母<=64bit，排序值分子分母<=4096bit。D和A*N最多104bit，排序交叉乘积最多8192bit。函数仅比较排序键并计算整数CDF；不对256个异分母值求方差，避免无关分母膨胀。",
+      "v2": "有限准入可取：1<=L<=256，1<=N<=2^40，r分子分母<=64bit，排序值分子分母<=4096bit。D、A*N、中心前缀和最终输出质量最多104bit，排序交叉乘积最多8192bit。字面中间和C_i+A*N可能需要105bit：N=2^40、B=2^64-1、A=B-1、C_i=D时为(2B-1)*N。可以采用105bit以上整数，或先比较A*N>=D-C_i，成立时直接输出D，否则才求C_i+A*N，使实际加法结果仍受D约束。L=1时两端都返回唯一质量D。函数仅比较排序键并计算整数CDF；不对256个异分母值求方差，避免无关分母膨胀。"
+    },
+    {
+      "line": 88,
+      "v1": "冻结encoder、HCSN特征、每个模态的候选预测p_{k,m,c,y}>0、情景图和与组合权重无关的不确定集合。取共享权重w在凸紧集W内，例如w_k>=epsilon、sum w_k=1。完整配对叶效用为",
+      "v2": "冻结encoder、HCSN特征、每个模态的候选预测p_{k,m,c,y}>0、情景图和与组合权重无关的不确定集合。取共享权重w在非空凸紧集W内；对K>=1的epsilon单纯形，显式要求0<=epsilon<=1/K、w_k>=epsilon、sum w_k=1。完整配对叶效用为"
+    },
+    {
+      "line": 122,
+      "v1": "对有限状态的续行或reset图，固定动作或合法的有限逐状态动作集，并使用矩形的状态/动作律集合。定义Bellman算子T：每个状态对后续向量用第1节G、先对其条件律取inf，再按控制定义取有限max。费用不依赖待求的后续值向量，且始终满足闭盒条件。",
+      "v2": "对有限状态的续行或reset图，固定动作或合法、非空的有限逐状态动作集，并使用非空紧矩形的状态/动作律集合。定义Bellman算子T：每个状态对后续向量用第1节G、先对其条件律取inf，再按控制定义取有限max。费用不依赖待求的后续值向量，且始终满足闭盒条件。"
+    }
+  ],
+  "unchanged_sections": "除第68、88、122行三个完整段落外，V1与V2所有正文逐行完全相同，包含全部定理公式、共同参数反例和原范围说明。",
+  "basis_scope": "本轮独立读取两份方法正文。§10所列既有内部依据沿其原身份引用，不声称本轮重新核完所有依据包；外部 Nilim/El Ghaoui 论文未独立获取或验证书目。",
+  "activity": {
+    "metadata_utf8_hash_and_text_comparison_only": true,
+    "python_ast": 0,
+    "candidate_imports": 0,
+    "fixtures": 0,
+    "references": 0,
+    "numeric_solver": 0,
+    "models": 0,
+    "provider": 0,
+    "git_ref_changes": 0
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "schema": "hepta.cell.audit.scoped-test.v1",
+  "stage": "phase2_all_crate",
+  "command": [
+    "just",
+    "test",
+    "--offline",
+    "-p",
+    "codex-hepta-neuron"
+  ],
+  "env": {
+    "RUSTUP_TOOLCHAIN": "1.96.0",
+    "CARGO_BUILD_JOBS": "4",
+    "CARGO_INCREMENTAL": "0"
+  },
+  "started_unix": 1798708675.463244,
+  "finished_unix": 1798708742.515883,
+  "exit_code": 0,
+  "source_install": "PHASE2_INSTALL.json",
+  "scope": "three original crates, projected workspace members and unrelated patch tables",
+  "tested_source_sha256": {
+    "cell_journal_genesis.rs": "9fe508fbca85c744c1ee8b3c365e94c87b39bcf4347f5ea1b603532faec93809",
+    "cell_journal_readback.rs": "f82eae8750aa281336fde158c8fa1eee62e50638b7ee58358eab9d0b33b79a98",
+    "cell_temporal_v2_journal_tests.rs": "ed857fb4eb049b23474c84927a9b1431a768594818dd9096524fe94f0dc1a4a6",
+    "cell_temporal_split_tests.rs": "20cb84756562ae4a4c97f0fc23d82b737f502fa4ee55a9d632ff2abe1734e9b6",
+    "cell_typed_readback_tests.rs": "3369b92717feac4e87879496d7930c75ec8dd0e2b4450e449832eb2d89e06d02",
+    "cell_split_readback_tests.rs": "b2ecc0845ba77f0b291e5bd350fddd624701f38df9280c269167efcd19c55a13"
+  },
+  "post_test_source_sha256": {
+    "cell_journal_genesis.rs": "9fe508fbca85c744c1ee8b3c365e94c87b39bcf4347f5ea1b603532faec93809",
+    "cell_journal_readback.rs": "f82eae8750aa281336fde158c8fa1eee62e50638b7ee58358eab9d0b33b79a98",
+    "cell_temporal_v2_journal_tests.rs": "ed857fb4eb049b23474c84927a9b1431a768594818dd9096524fe94f0dc1a4a6",
+    "cell_temporal_split_tests.rs": "20cb84756562ae4a4c97f0fc23d82b737f502fa4ee55a9d632ff2abe1734e9b6",
+    "cell_typed_readback_tests.rs": "3369b92717feac4e87879496d7930c75ec8dd0e2b4450e449832eb2d89e06d02",
+    "cell_split_readback_tests.rs": "b2ecc0845ba77f0b291e5bd350fddd624701f38df9280c269167efcd19c55a13"
+  },
+  "compiler": "rustc 1.96.0 (ac68faa20 2026-05-25)\nbinary: rustc\ncommit-hash: ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96\ncommit-date: 2026-05-25\nhost: aarch64-apple-darwin\nrelease: 1.96.0\nLLVM version: 22.1.2\n",
+  "tests": 397,
+  "passed": 397,
+  "skipped": 0,
+  "nextest_seconds": 35.773
+}

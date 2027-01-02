@@ -56,6 +56,8 @@ pub(crate) struct PublishedTerminalArtifactV1 {
     receipt: ArtifactPublicationReceiptV1,
     storage_binding: Digest32,
     trust_digest: Digest32,
+    historical_request: Option<LearningArtifactPublishRequestV1>,
+    requires_anchored_owner: bool,
 }
 
 pub(crate) struct LoadedPublishedTerminalV1 {
@@ -63,6 +65,7 @@ pub(crate) struct LoadedPublishedTerminalV1 {
     model: LoadedTabularOperatorV1,
     cache: Option<RevalidatingCandidate>,
     trust_digest: Digest32,
+    requires_anchored_owner: bool,
 }
 
 impl PreparedTerminalPublicationV1 {
@@ -118,6 +121,10 @@ impl PreparedTerminalPublicationV1 {
         })
     }
 
+    pub(crate) fn request(&self) -> &LearningArtifactPublishRequestV1 {
+        &self.request
+    }
+
     pub(crate) fn acknowledged_receipt(
         &self,
         owner: &LearningArtifactOwnerService,
@@ -126,10 +133,43 @@ impl PreparedTerminalPublicationV1 {
     }
 
     pub(crate) fn publish(
-        mut self,
+        self,
         owner: &mut LearningArtifactOwnerService,
         now: u64,
     ) -> Result<PublishedTerminalArtifactV1, SharedTerminalPublicationErrorV1> {
+        self.publish_inner(owner, now, None)
+    }
+
+    pub(crate) fn publish_retaining_history(
+        self,
+        owner: &mut LearningArtifactOwnerService,
+        now: u64,
+    ) -> Result<PublishedTerminalArtifactV1, SharedTerminalPublicationErrorV1> {
+        self.publish_inner(owner, now, Some(now))
+    }
+
+    /// Persisted preparation time is historical material only. The original
+    /// owner receives the fresh publication clock and records its real ACK time.
+    pub(crate) fn publish_with_persisted_history(
+        self,
+        owner: &mut LearningArtifactOwnerService,
+        now: u64,
+        prepared_at: u64,
+    ) -> Result<PublishedTerminalArtifactV1, SharedTerminalPublicationErrorV1> {
+        self.publish_inner(owner, now, Some(prepared_at))
+    }
+
+    fn publish_inner(
+        mut self,
+        owner: &mut LearningArtifactOwnerService,
+        now: u64,
+        historical_at: Option<u64>,
+    ) -> Result<PublishedTerminalArtifactV1, SharedTerminalPublicationErrorV1> {
+        let historical_request = historical_at.map(|prepared_at| {
+            let mut historical = self.request.clone();
+            historical.now = prepared_at;
+            historical
+        });
         self.request.now = now;
         let manifest = self.request.admission.validated_manifest.clone();
         let storage_binding = self.request.signed_current_head.binding;
@@ -141,7 +181,45 @@ impl PreparedTerminalPublicationV1 {
             receipt,
             storage_binding,
             trust_digest,
+            historical_request,
+            requires_anchored_owner: false,
         })
+    }
+
+    /// Recover an original acknowledged publication without calling Publish,
+    /// resume, or repairing any durable owner record. This returns a historical
+    /// publication; only the original Load path can create a usable model.
+    pub(crate) fn recover_acknowledged(
+        self,
+        owner: &LearningArtifactOwnerService,
+        now: u64,
+    ) -> Result<PublishedTerminalArtifactV1, SharedTerminalPublicationErrorV1> {
+        let current = owner.anchored_current_registry_view(now)?;
+        let receipt = owner
+            .acknowledged_publication_receipt(&self.request)?
+            .ok_or(SharedTerminalPublicationErrorV1::Binding(
+                "original publication not acknowledged",
+            ))?;
+        let published = PublishedTerminalArtifactV1 {
+            artifact: self.artifact,
+            manifest: self.request.admission.validated_manifest.clone(),
+            receipt,
+            storage_binding: self.request.signed_current_head.binding,
+            trust_digest: owner.trust_digest(),
+            historical_request: Some(self.request),
+            requires_anchored_owner: true,
+        };
+        published.require_current(&current, now)?;
+        if !current
+            .registry()
+            .is_eligible(&published.manifest.manifest.artifact_id)
+        {
+            return Err(SharedTerminalPublicationErrorV1::Binding(
+                "published artifact not eligible",
+            ));
+        }
+        owner.revalidate_current_registry_view(&current, now)?;
+        Ok(published)
     }
 }
 
@@ -150,13 +228,39 @@ impl PublishedTerminalArtifactV1 {
         &self.receipt
     }
 
-    pub(crate) fn load(
-        self,
-        snapshot: File,
-        payload: File,
-        current: VerifiedCurrentRegistryViewV1,
+    pub(crate) fn historical_request(&self) -> Option<&LearningArtifactPublishRequestV1> {
+        self.historical_request.as_ref()
+    }
+
+    pub(crate) fn requires_anchored_owner(&self) -> bool {
+        self.requires_anchored_owner
+    }
+
+    pub(crate) fn revalidate_anchored_owner(
+        &self,
+        owner: &LearningArtifactOwnerService,
         now: u64,
-    ) -> Result<LoadedPublishedTerminalV1, SharedTerminalPublicationErrorV1> {
+    ) -> Result<(), SharedTerminalPublicationErrorV1> {
+        if self.requires_anchored_owner {
+            let current = owner.anchored_current_registry_view(now)?;
+            self.require_current(&current, now)?;
+            if !current
+                .registry()
+                .is_eligible(&self.manifest.manifest.artifact_id)
+            {
+                return Err(SharedTerminalPublicationErrorV1::Binding(
+                    "published artifact not eligible",
+                ));
+            }
+        }
+        Ok(())
+    }
+
+    fn require_current(
+        &self,
+        current: &VerifiedCurrentRegistryViewV1,
+        now: u64,
+    ) -> Result<ArtifactManifest, SharedTerminalPublicationErrorV1> {
         if current.receipt().binding != self.storage_binding
             || current.trust_digest() != self.trust_digest
         {
@@ -195,6 +299,18 @@ impl PublishedTerminalArtifactV1 {
                 "published registry",
             ));
         }
+        Ok(manifest)
+    }
+
+    pub(crate) fn load(
+        self,
+        snapshot: File,
+        payload: File,
+        current: VerifiedCurrentRegistryViewV1,
+        now: u64,
+    ) -> Result<LoadedPublishedTerminalV1, SharedTerminalPublicationErrorV1> {
+        let manifest = self.require_current(&current, now)?;
+        let value = &self.manifest.manifest;
         let candidate = load_pinned_candidate(
             snapshot,
             payload,
@@ -227,11 +343,43 @@ impl PublishedTerminalArtifactV1 {
             model,
             cache: Some(cache),
             trust_digest,
+            requires_anchored_owner: self.requires_anchored_owner,
         })
     }
 }
 
 impl LoadedPublishedTerminalV1 {
+    pub(crate) fn requires_anchored_owner(&self) -> bool {
+        self.requires_anchored_owner
+    }
+
+    /// A Memory await after loading cannot preserve an earlier CURRENT check.
+    /// Failure consumes the cache rather than retaining a stale usable model.
+    pub(crate) fn revalidate_anchored_owner(
+        &mut self,
+        owner: &LearningArtifactOwnerService,
+        now: u64,
+    ) -> Result<(), SharedTerminalPublicationErrorV1> {
+        if self.requires_anchored_owner {
+            let mut cache = self
+                .cache
+                .take()
+                .ok_or(PinnedCandidateLoadError::Unavailable)?;
+            let current = owner.anchored_current_registry_view(now)?;
+            if current.trust_digest() != self.trust_digest
+                || validate_artifact_manifest_v2(self.manifest.manifest.clone(), now)?
+                    != self.manifest
+            {
+                return Err(SharedTerminalPublicationErrorV1::Binding(
+                    "current publication",
+                ));
+            }
+            cache.with_current(current, |_| ())?;
+            self.cache = Some(cache);
+        }
+        Ok(())
+    }
+
     pub(crate) fn close(&mut self) {
         self.cache = None;
     }

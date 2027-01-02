@@ -44,7 +44,7 @@ n>=1 时，p_i=N_i/n 是经验 law，不能换成平滑 posterior 均值。
 令 ell=log B(N+beta)-log B(beta)，则
 
 \[
-\log E_n(q)=nD(p\Vert q)+\log E_n(p),\qquad
+\log E_n(q)=n\,D(p\Vert q)+\log E_n(p),\qquad
 r_n=\frac{\log(M/\alpha)-\ell+\sum_{N_i>0}N_i\log(N_i/n)}{n}.
 \]
 

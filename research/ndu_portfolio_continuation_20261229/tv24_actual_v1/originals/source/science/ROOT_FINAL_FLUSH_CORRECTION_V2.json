@@ -1,0 +1,74 @@
+{
+  "schema": "hepta.tv24.root-final-flush-correction.v2",
+  "finding": "Final stdout flush could finish after the shared deadline without a post-flush check",
+  "before": {
+    "path": "qualification_tv24_v1/qualify_tv24.py",
+    "git_blob": "c7865aa51fa6f6e98e21efd8f3ccf088272f3897",
+    "bytes": 14430,
+    "sha256": "674b3b588866156e94c55054d66d8f10e255a9ced8ce19b583f7ada65f30839a"
+  },
+  "after": {
+    "path": "qualification_tv24_v1/qualify_tv24.py",
+    "git_blob": "ac5f66f6c83310218a91a70f6cccb7342efc13d1",
+    "bytes": 14452,
+    "sha256": "87d9e6005f40c4640aa96dadcd5e6b72a35ff00b39f343daff8c9b155fbe08b8"
+  },
+  "original_packet": "3d3189404e15f171a8c54de8c4a455803582b33c",
+  "original_generation": "0d4e6575f36125426a27de2a2bc0a742e2da5254bda391d98bc309f89e4a74a8",
+  "corrected_generation": "a30785d1d907b075e2bdcd2af7c41d8111414e5fa0fba52f0fdb54369c9d48d3",
+  "operation": {
+    "insert_before_old_line_1_based": 255,
+    "line": "        clock.check()"
+  },
+  "whole_after_exact": true,
+  "unchanged_active_files": [
+    {
+      "path": "qualification_tv24_v1/PROTOCOL_V1_ZH.md",
+      "git_blob": "a8e0fc53f14f94194f9c50e56c6a78a6d173bd6b",
+      "whole_text_unchanged": true
+    },
+    {
+      "path": "qualification_tv24_v1/tv24_candidates.py",
+      "git_blob": "f673474ea9f4cc5f9019d15addf65ecf35affa33",
+      "whole_text_unchanged": true
+    },
+    {
+      "path": "qualification_tv24_v1/tv24_fixtures.py",
+      "git_blob": "f9802d6111df1459c73cb2afb4a42c54b09ae06a",
+      "whole_text_unchanged": true
+    },
+    {
+      "path": "qualification_tv24_v1/tv24_records.py",
+      "git_blob": "590202348180eeb4b4e93759e2e761bcf0f6adda",
+      "whole_text_unchanged": true
+    },
+    {
+      "path": "qualification_tv24_v1/tv24_references.py",
+      "git_blob": "2a4fd4dd122dde124807a29e514c8aa6efdb3530",
+      "whole_text_unchanged": true
+    },
+    {
+      "path": "qualification_tv24_v1/tv24_transport_reference.py",
+      "git_blob": "118b00a3492e620e6afadf657eaa3e61184fec24",
+      "whole_text_unchanged": true
+    },
+    {
+      "path": "qualification_tv24_v1/tv24_vertex_reference.py",
+      "git_blob": "79fb053a9826dec751431d385193641530df2bba",
+      "whole_text_unchanged": true
+    },
+    {
+      "path": "science_repo/tv_robust_joint_law_v1/__init__.py",
+      "git_blob": "6edcb7ad295944b3326ef12faf8b5092683cd35c",
+      "whole_text_unchanged": true
+    },
+    {
+      "path": "science_repo/tv_robust_joint_law_v1/exact_law.py",
+      "git_blob": "97f1e433d607ab66fda066e86c6a6fedc57e8e29",
+      "whole_text_unchanged": true
+    }
+  ],
+  "same_clock_no_new_budget": true,
+  "public_calls_unchanged": "24 candidate + 10 references",
+  "no_scientific_execution": true
+}

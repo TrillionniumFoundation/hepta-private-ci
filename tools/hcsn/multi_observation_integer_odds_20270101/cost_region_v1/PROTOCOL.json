@@ -1,0 +1,448 @@
+{
+  "schema": "hepta.cost-region-qualification-protocol.v1",
+  "status": "frozen",
+  "scientific_invocations_at_draft": 0,
+  "scope": "Fixed utility and observation law; complete cached-interior Bellman inequalities and exact new-envelope inclusion.",
+  "source_requirements": {
+    "integer_odds.py_sha256": "ebe5b2d5c9a2326a1ce05cd688f89334099a8c0adf53fa246d421981fefe46e0",
+    "cost_region.py_sha256": "a098f9b68a519e72e1388183d7083c9307cedafe58bc4999a1841e303ecc0529",
+    "identity_enforcement": "Driver hashes exact files before importing; cost_region.CORE_SHA256 is only expected metadata.",
+    "manual_reference": "MANUAL_BASELINE_HALFSPACES.json"
+  },
+  "artifact_requirements": [
+    {
+      "role": "baseline",
+      "original_member": "heads/baseline.json",
+      "origin": "actual completed Colab integer-odds qualification output",
+      "sha256": "d011510a50992e82c01555bb29203b512afc589eb632d7dd33e4bf2c9689b0f5"
+    },
+    {
+      "role": "accepted_cost_edit",
+      "original_member": "edits/accepted_cost_edit.json",
+      "origin": "same actual Colab output",
+      "sha256": "1fc94b1efce2dbdfa585c7e5ec227c0dad1c1ed79d40828394ff6a030763162c"
+    },
+    {
+      "role": "new_abstain",
+      "original_member": "edits/new_abstain.json",
+      "origin": "same actual Colab output",
+      "sha256": "2b4702619d8b3fb4aae11caaa956cf8e832ae8d8173fe85c6dbddfd03d64d102"
+    },
+    {
+      "role": "empty_head",
+      "original_member": "heads/high_cost_empty.json",
+      "origin": "same actual Colab output",
+      "sha256": "5006d260538c8a5aa7a99b6d1ab835410b1672eb5d5da02b52cb24507bfc537c"
+    }
+  ],
+  "prior_scientific_result": {
+    "status": "passed",
+    "sha256": "1f6d6819deb0c72f1e23859a80019a78a08a1ad60982835a2cc115ccd41e182d"
+  },
+  "entrypoint": "python -B qualify_cost_region.py --manifest INPUT_MANIFEST.json --output-dir scientific_result",
+  "manifest_contract": {
+    "files_entry": [
+      "role",
+      "path",
+      "bytes",
+      "sha256"
+    ],
+    "required_roles": [
+      "integer_odds",
+      "cost_region",
+      "manual",
+      "protocol",
+      "driver",
+      "baseline",
+      "accepted_cost_edit",
+      "new_abstain",
+      "empty_head"
+    ],
+    "paths": "Relative to manifest directory and contained in that directory; no guessed output path.",
+    "executed_driver": "driver role must resolve to the actual __file__ and match its frozen hash"
+  },
+  "instrumentation": "Replace core.Budget with a factory that returns the unchanged original class and records each instance; record per-call counts including failures. Replace core.solve and core.compile_head with failing sentinels.",
+  "endpoint_edits": [
+    {
+      "name": "first_lower",
+      "costs": [
+        "7/160",
+        "7/50"
+      ],
+      "expected_rows": [
+        {
+          "index": 0,
+          "action": 2,
+          "value": "19/25",
+          "tie": [
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "name": "first_upper",
+      "costs": [
+        "233/2800",
+        "7/50"
+      ],
+      "expected_rows": [
+        {
+          "index": -1,
+          "action": 2,
+          "value": "107/140",
+          "tie": [
+            2,
+            3
+          ]
+        },
+        {
+          "index": 1,
+          "action": 2,
+          "value": "107/140",
+          "tie": [
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "name": "second_lower",
+      "costs": [
+        "2/25",
+        "202/1475"
+      ],
+      "expected_rows": [
+        {
+          "index": -1,
+          "action": 2,
+          "tie": [
+            2,
+            3
+          ]
+        },
+        {
+          "index": 1,
+          "action": 2,
+          "tie": [
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "name": "second_upper",
+      "costs": [
+        "2/25",
+        "14/75"
+      ],
+      "expected_rows": [
+        {
+          "index": -1,
+          "action": 1,
+          "value": "3/4"
+        },
+        {
+          "index": 1,
+          "action": 0,
+          "value": "3/4"
+        },
+        {
+          "index": 0,
+          "action": 3,
+          "value": "107/150"
+        }
+      ]
+    }
+  ],
+  "outside_edits": [
+    {
+      "name": "below_first",
+      "costs": [
+        "43/1000",
+        "7/50"
+      ],
+      "binding_value": "-3/2000",
+      "constraint": "bellman:0:2"
+    },
+    {
+      "name": "above_first",
+      "costs": [
+        "1/12",
+        "7/50"
+      ],
+      "binding_value": "-1/12000",
+      "constraint": "bellman:-1:3"
+    },
+    {
+      "name": "below_second",
+      "costs": [
+        "2/25",
+        "27/200"
+      ],
+      "binding_value": "-23/16000",
+      "constraint": "bellman:-1:3"
+    },
+    {
+      "name": "above_second",
+      "costs": [
+        "2/25",
+        "19/100"
+      ],
+      "binding_value": "-1/800",
+      "constraint": "bellman:-1:1"
+    }
+  ],
+  "additional_sections": [
+    {
+      "name": "closed_singleton",
+      "other_costs": {
+        "1": "12/55"
+      },
+      "expected": {
+        "empty": false,
+        "lower": "3/44",
+        "upper": "3/44",
+        "lower_closed": true,
+        "upper_closed": true,
+        "binding_lower": [
+          "bellman:0:2"
+        ],
+        "binding_upper": [
+          "bellman:-1:1",
+          "bellman:1:0"
+        ],
+        "infeasible_fixed_constraints": []
+      }
+    },
+    {
+      "name": "crossed_bounds_empty",
+      "other_costs": {
+        "1": "1/4"
+      },
+      "expected": {
+        "empty": true,
+        "lower": "5/64",
+        "upper": "9/160",
+        "lower_closed": true,
+        "upper_closed": true,
+        "infeasible_fixed_constraints": []
+      }
+    }
+  ],
+  "envelope_only_negative": {
+    "costs": [
+      "1/29",
+      "28/295"
+    ],
+    "internal_bellman": "all nonnegative",
+    "envelope_residual": "-1/812",
+    "expected_error": "new envelope exceeds cached interior"
+  },
+  "before_execution": [
+    "Verify actual scientific qualification success and artifact provenance independently of a job exit code.",
+    "Bind the exact four received head hashes, protocol, both Python sources, manual reference and qualification driver in a frozen manifest.",
+    "Check baseline raw task, complete I/S/Z/H/M against the published fixed witness before making new regional claims.",
+    "Record execution intent, environment, source hashes and a fresh output directory before any model call.",
+    "Replace core.solve and core.compile_head with recording sentinels that raise if called; do not import or execute the global policy oracle."
+  ],
+  "new_heavy_scientific_calls": {
+    "compile_head": 0,
+    "linear_solve": 0,
+    "policy_evaluation": 0,
+    "cache_generation": 0,
+    "full_policy_reference_systems": 0,
+    "previous_21673_system_panel_repetitions": 0
+  },
+  "checks": [
+    {
+      "name": "complete_baseline_halfspaces",
+      "expected": "Exact equality to all 24 manually derived rows, relations and coefficients; 20 Bellman rows and 5 symbolic witness equalities."
+    },
+    {
+      "name": "exterior_threshold",
+      "expected": "Indices -3,3; beliefs 1/28,27/28; both advantages 1/28."
+    },
+    {
+      "name": "first_cost_maximal_section",
+      "channel": 0,
+      "other_costs": {
+        "1": "7/50"
+      },
+      "lower": "7/160",
+      "upper": "233/2800",
+      "closed": true
+    },
+    {
+      "name": "second_cost_maximal_section",
+      "channel": 1,
+      "other_costs": {
+        "0": "2/25"
+      },
+      "lower": "202/1475",
+      "upper": "14/75",
+      "closed": true
+    },
+    {
+      "name": "same_cached_region_after_accepted_cost_edit",
+      "expected": "All halfspace rows and exterior threshold unchanged; current-cost and head identity fields remain the actual edited-head fields."
+    },
+    {
+      "name": "first_lower_endpoint_edit",
+      "costs": [
+        "7/160",
+        "7/50"
+      ],
+      "expected": "Accepted; center canonical action becomes 2; value is 19/25; original cache and M retained as source witness."
+    },
+    {
+      "name": "first_upper_endpoint_edit",
+      "costs": [
+        "233/2800",
+        "7/50"
+      ],
+      "expected": "Accepted; k=-1,1 have equal channel Q; canonical action remains 2; cache unchanged."
+    },
+    {
+      "name": "second_lower_endpoint_edit",
+      "costs": [
+        "2/25",
+        "202/1475"
+      ],
+      "expected": "Accepted; competing channel equality at k=-1,1; source witness retained."
+    },
+    {
+      "name": "second_upper_endpoint_edit",
+      "costs": [
+        "2/25",
+        "14/75"
+      ],
+      "expected": "Accepted; k=-1,1 canonical actions become terminal; their values are 3/4; source cache retained."
+    },
+    {
+      "name": "below_first_section",
+      "costs": [
+        "43/1000",
+        "7/50"
+      ],
+      "expected_error": "Bellman optimality",
+      "binding_value": "-3/2000",
+      "constraint": "bellman:0:2"
+    },
+    {
+      "name": "above_first_section",
+      "costs": [
+        "1/12",
+        "7/50"
+      ],
+      "expected_error": "Bellman optimality",
+      "binding_value": "-1/12000",
+      "constraint": "bellman:-1:3"
+    },
+    {
+      "name": "below_second_section",
+      "costs": [
+        "2/25",
+        "27/200"
+      ],
+      "expected_error": "Bellman optimality",
+      "binding_value": "-23/16000",
+      "constraint": "bellman:-1:3"
+    },
+    {
+      "name": "above_second_section",
+      "costs": [
+        "2/25",
+        "19/100"
+      ],
+      "expected_error": "Bellman optimality",
+      "binding_value": "-1/800",
+      "constraint": "bellman:-1:1"
+    },
+    {
+      "name": "incompatible_fixed_cost_empty_slice",
+      "channel": 0,
+      "other_costs": {
+        "1": "1/100"
+      },
+      "expected": "Empty, including an infeasible envelope:1 constraint."
+    },
+    {
+      "name": "empty_source_interior",
+      "member": "heads/high_cost_empty.json",
+      "expected_error": "nonempty cached interior required"
+    },
+    {
+      "name": "changed_source_utility",
+      "member": "edits/new_abstain.json",
+      "expected_error": "fixed source utilities required"
+    },
+    {
+      "name": "invalid_channel",
+      "channel": 2,
+      "expected_error": "channel"
+    },
+    {
+      "name": "extra_fixed_channel_key",
+      "channel": 0,
+      "other_costs": {
+        "0": "2/25",
+        "1": "7/50"
+      },
+      "expected_error": "fixed-other-cost keys"
+    },
+    {
+      "name": "nonpositive_fixed_cost",
+      "channel": 0,
+      "other_costs": {
+        "1": "0/1"
+      },
+      "expected_error": "positive fixed costs"
+    },
+    {
+      "name": "regional_arithmetic_budget",
+      "arithmetic_limit_formula": "validated baseline load arithmetic count plus one",
+      "expected_error": "arithmetic budget",
+      "purpose": "The load completes and the regional extension must inherit its arithmetic accounting instead of resetting the budget.",
+      "failure_budget_checks": "Exactly two original Budget instances; first equals baseline load stats; second arithmetic equals limit+1 and inherits the positive cache_admissions count."
+    },
+    {
+      "name": "source_and_state_immutability",
+      "expected": "All four original head bytes, loaded parent rows and parent state unchanged; returned edits have their own complete identity."
+    },
+    {
+      "name": "zero_solver_activity",
+      "expected": "No sentinel call, and every reported solve/policy/cache-generation count is zero."
+    }
+  ],
+  "output_requirements": [
+    "Save complete returned regions, both sections, all endpoint edited heads and actual forward rows before deriving summaries.",
+    "Save every entered call, refusal, arithmetic counter and exception prefix; retain failures without automatic numerical retry.",
+    "Record all frozen input hashes before and after; scientific wall and CPU time must be measured separately from provision/collection.",
+    "If Colab is used, collect full outputs and confirm release of only this request's owned resource."
+  ],
+  "claims": {
+    "fresh_global_policy_optimization": false,
+    "all_possible_policy_cost_feasibility_region": false,
+    "arbitrary_utilities_or_observation_changes": false,
+    "HIA_or_native_owner": false,
+    "same_objective_capability_improvement": false
+  },
+  "independent_static_review": {
+    "core_sha256": "a098f9b68a519e72e1388183d7083c9307cedafe58bc4999a1841e303ecc0529",
+    "reviewed_driver_sha256": "fa03afa3053837bcdc05a0575ba0c3fd4653bef66c7fae7d782731b9df1d771b",
+    "report_sha256": "a32f1bec2cc93414a8566f472b2d157abf449c9b93d35797727469d14be47209",
+    "source_manifest_sha256": "357dbe7377413c74c8931278685be51b673ab0bfa3586314be1fa585c33b2afc",
+    "additional_tests_sha256": "fcb15d635434429606567494950384f652a1ea0150db69b35ebba4260184557d",
+    "result": "no blocking finding; no scientific execution",
+    "post_review_driver_additions": [
+      "closed singleton",
+      "crossed bounds with no fixed-cost violation",
+      "internal Bellman pass with envelope-only refusal"
+    ],
+    "final_driver_sha256": "ac27158e5c8c33b21225fff7d61d1ea740eb798fd9385729181dab7cd69644b8"
+  }
+}

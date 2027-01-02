@@ -1,0 +1,37 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-c",
+      "import os, sys, json\nif 0 not in os.sched_getaffinity(0):\n    raise RuntimeError('ROG CPU0 is unavailable')\nos.sched_setaffinity(0, {0})\nif os.sched_getaffinity(0) != {0}:\n    raise RuntimeError('CPU0 affinity readback failed')\ncommand = [\"/usr/bin/python3\",\"/home/qian-qi/work/hcsn-audit-3c210f35677b/ctmc_signed_r8_source_v1/runner/run_isolated.py\",\"--provider\",\"rog\",\"--input\",\"/home/qian-qi/work/hcsn-audit-3c210f35677b/ctmc_uniform_r7r2_replica_v3/archive_v3/unpacked/science/RESULTS.json\",\"--runner-manifest-sha256\",\"5524e98202ed613ec728974c58c542fcba27837ecca43d6661b554400336d367\",\"--runner-commit\",\"769660241db8c4fc19fcfb671104bb91f375f299\"]\nprint(json.dumps({'stage':'exec_frozen_wrapper','affinity':sorted(os.sched_getaffinity(0)), 'wrapper_argv':command, 'scientific_imports_before_exec':0}), flush=True)\nos.execv(command[0], command)\n"
+    ],
+    "created_unix_ms": 1798739533271,
+    "cwd": "/home/qian-qi/work/hcsn-audit-3c210f35677b/ctmc_signed_r8_source_v1",
+    "env_keys": [
+      "HCSN_EXECUTION_PROVIDER",
+      "PYTHONDONTWRITEBYTECODE",
+      "PYTHONUNBUFFERED"
+    ],
+    "executable": "/usr/bin/python3",
+    "execution_mode": "operator",
+    "host": "rog",
+    "id": "1a2cd3b1dd7-13a23-5380",
+    "idempotency_key": "hcsn-ctmc-signed-time-r8-20261231-v1",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2cd3b1dd7-13a23-5380",
+    "request_digest": "27212a60714833f5cd91608e96d746955ae1a162efd5f2f584200f26fba9c527",
+    "request_fingerprint": 2819581435416425461,
+    "ssh_target": "rog-ts",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a2cd3b1dd7-13a23-5380"
+  },
+  "launch": {
+    "backend": "systemd",
+    "launcher_pid": null,
+    "ok": true,
+    "unit": "hepta-runtime-job-1a2cd3b1dd7-13a23-5380"
+  },
+  "local_record_pending": false,
+  "reused": false
+}

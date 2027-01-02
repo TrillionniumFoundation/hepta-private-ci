@@ -1,0 +1,208 @@
+--- a/research/cell_system_review_20261231/temporal_v2_credit_r0/temporal_v2_credit.py
++++ b/research/cell_system_review_20261231/temporal_v2_credit_r2/temporal_v2_credit.py
+@@ -226,7 +226,26 @@
+     output_q24: tuple
+     tangent_q24_per_micro: tuple
+ 
++    def validate(self):
++        """Require exact schema types before Python numeric equality or JSON."""
++        if type(self) is not ActionCredit:
++            raise ValueError("action credit type")
++        for name in ("prefix_digest", "config_digest", "binding_digest"):
++            digest(getattr(self, name), name)
++        integer(self.sequence, 1, U64_MAX, "credit sequence")
++        integer(self.monotonic_micros, 1, U64_MAX, "credit time")
++        if (type(self.output_q24) is not tuple
++                or not 1 <= len(self.output_q24) <= 256
++                or type(self.tangent_q24_per_micro) is not tuple
++                or len(self.tangent_q24_per_micro) != len(self.output_q24)):
++            raise ValueError("credit vector type/width")
++        for value in self.output_q24:
++            integer(value, -H, H, "credit output")
++        if any(type(value) is not Fraction for value in self.tangent_q24_per_micro):
++            raise ValueError("credit tangent type")
++
+     def subject_digest(self):
++        ActionCredit.validate(self)
+         value = asdict(self)
+         value["tangent_q24_per_micro"] = [
+             [v.numerator, v.denominator] for v in self.tangent_q24_per_micro]
+@@ -258,8 +277,12 @@
+     """
+     run.validate()
+     integer(candidate_tau, 1, MAX_TAU, "candidate tau")
++    ActionCredit.validate(credit)
++    digest(feedback.action_subject_digest, "feedback action subject")
+     original = action_credit(run, credit.sequence)
+-    if credit != original or feedback.action_subject_digest != credit.subject_digest():
++    original_subject = original.subject_digest()
++    if (credit != original or credit.subject_digest() != original_subject
++            or feedback.action_subject_digest != original_subject):
+         raise ValueError("stale or altered action/config/lineage")
+     integer(feedback.available_monotonic_micros, credit.monotonic_micros,
+             U64_MAX, "feedback time")
+@@ -291,7 +314,7 @@
+                         run.config.width * Q ** 2)
+     return {
+         "schema": "hepta.research.temporal-v2.finite-edit.v1",
+-        "action_subject_digest": credit.subject_digest(),
++        "action_subject_digest": original_subject,
+         "baseline_config_digest": credit.config_digest,
+         "baseline_tau": tau,
+         "candidate_tau": candidate_tau,
+--- a/research/cell_system_review_20261231/temporal_v2_credit_r0/verify.py
++++ b/research/cell_system_review_20261231/temporal_v2_credit_r2/verify.py
+@@ -10,6 +10,7 @@
+ import random
+ import time
+ 
++import credit_identity_tests
+ import temporal_v2_credit as tc
+ 
+ 
+@@ -212,6 +213,7 @@
+     result["explicit_examples"] = {"improved": improved, "worsened": worsened,
+                                    "added_action_cost": 1,
+                                    "net_reduction_with_cost": improved["observed_loss_reduction"] - 1}
++    result["identity_regression"] = credit_identity_tests.verify_identity(check)
+ 
+ 
+ def main():
+@@ -236,7 +238,8 @@
+         result["exception"] = repr(exc)
+     result["elapsed_seconds"] = time.perf_counter() - start
+     result["code_sha256"] = {p.name: hashlib.sha256(p.read_bytes()).hexdigest()
+-                             for p in (Path(__file__), Path(tc.__file__))}
++                             for p in (Path(__file__), Path(tc.__file__),
++                                       Path(credit_identity_tests.__file__))}
+     output.write_text(json.dumps(encode(result), indent=2, sort_keys=True) + "\n")
+     print(json.dumps({key: result[key] for key in ("status", "elapsed_seconds", "checks")}, sort_keys=True))
+     if result["status"] != "passed":
+--- /dev/null
++++ b/research/cell_system_review_20261231/temporal_v2_credit_r2/credit_identity_tests.py
+@@ -0,0 +1,125 @@
++"""Regression checks for numerically equal but differently typed action fields."""
++
++from dataclasses import asdict, replace
++from decimal import Decimal
++from fractions import Fraction
++import hashlib
++import json
++
++import temporal_v2_credit as tc
++
++
++class IntSubclass(int):
++    pass
++
++
++class TupleSubclass(tuple):
++    pass
++
++
++class StringSubclass(str):
++    pass
++
++
++class FractionSubclass(Fraction):
++    pass
++
++
++class CreditSubclass(tc.ActionCredit):
++    pass
++
++
++def prior_json_subject(credit):
++    """R1 wire expression, used only to construct a hostile feedback subject."""
++    payload = asdict(credit)
++    payload["tangent_q24_per_micro"] = [
++        [v.numerator, v.denominator] for v in credit.tangent_q24_per_micro]
++    wire = json.dumps(payload, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()
++    return hashlib.sha256(b"hepta.research.temporal-v2.action-credit.v1\0" + wire).hexdigest()
++
++
++def verify_identity(check):
++    label = lambda name: hashlib.sha256(name.encode()).hexdigest()
++    config = tc.TraceConfig(label("identity-model"), label("identity-normalization"), 1, 2, 3)
++    binding = tc.RunBinding(*(label(name) for name in
++                             ("header", "scope", "objective", "body", "runtime", "clock", "run")),
++                            writer_epoch=1)
++    run = tc.FrozenRun(config, binding, (
++        tc.Tick(1, 1, label("input"), label("ndu"), (0, 1), (0, 0)),))
++    original = tc.action_credit(run, 1)
++    original_subject = prior_json_subject(original)
++    valid_feedback = tc.Feedback(original_subject, 1, 0, (0, 1))
++    result = tc.compare_tau_edit(run, replace(original), valid_feedback, 2)
++    check(original.subject_digest() == original_subject, "canonical_original_subject")
++    check(result["action_subject_digest"] == original_subject,
++          "returned_identity_is_recomputed_original")
++
++    cases = []
++    for field in ("sequence", "monotonic_micros"):
++        for name, value in (("bool", True), ("float", 1.0), ("fraction", Fraction(1)),
++                            ("decimal", Decimal(1)), ("int_subclass", IntSubclass(1))):
++            cases.append((field + ":" + name, replace(original, **{field: value})))
++    for name, values in (
++        ("bool_zero", (False, 1)), ("bool_one", (0, True)),
++        ("float_zero", (0.0, 1)), ("float_one", (0, 1.0)),
++        ("fraction", (Fraction(0), 1)), ("int_subclass", (0, IntSubclass(1))),
++    ):
++        cases.append(("output:" + name, replace(original, output_q24=values)))
++    for name, value in (("bool", False), ("int", 0), ("float", 0.0),
++                        ("decimal", Decimal(0)), ("fraction_subclass", FractionSubclass(0))):
++        cases.append(("tangent:" + name,
++                      replace(original, tangent_q24_per_micro=(value, Fraction(0)))))
++    for field in ("prefix_digest", "config_digest", "binding_digest"):
++        cases.append((field + ":str_subclass",
++                      replace(original, **{field: StringSubclass(getattr(original, field))})))
++    for field in ("output_q24", "tangent_q24_per_micro"):
++        for name, values in (("list", list(getattr(original, field))),
++                             ("tuple_subclass", TupleSubclass(getattr(original, field))),
++                             ("empty", ())):
++            cases.append((field + ":" + name, replace(original, **{field: values})))
++    cases.extend([
++        ("time:nan", replace(original, monotonic_micros=float("nan"))),
++        ("time:infinity", replace(original, monotonic_micros=float("inf"))),
++        ("credit:subclass", CreditSubclass(**asdict(original))),
++    ])
++
++    records = []
++    for name, altered in cases:
++        try:
++            presented = prior_json_subject(altered)
++            prior_wire_supported = True
++        except (TypeError, ValueError, AttributeError):
++            presented = original_subject
++            prior_wire_supported = False
++        feedback = replace(valid_feedback, action_subject_digest=presented)
++        failures = []
++        for operation, invoke in (
++            ("subject", lambda: tc.ActionCredit.subject_digest(altered)),
++            ("compare", lambda: tc.compare_tau_edit(run, altered, feedback, 2)),
++        ):
++            try:
++                invoke()
++            except ValueError as exc:
++                check(True, "strict_credit_" + operation + "_refusal")
++                failures.append({"operation": operation, "error": str(exc)})
++            else:
++                check(False, "strict_credit_" + operation + "_refusal")
++        records.append({"case": name, "raw_dataclass_equal": altered == original,
++                        "prior_json_supported": prior_wire_supported,
++                        "presented_subject_differs": presented != original_subject,
++                        "rejections": failures})
++
++    for bad_subject in (StringSubclass(original_subject), bytes.fromhex(original_subject)):
++        try:
++            tc.compare_tau_edit(run, original,
++                                replace(valid_feedback, action_subject_digest=bad_subject), 2)
++        except ValueError:
++            check(True, "strict_feedback_subject_refusal")
++        else:
++            check(False, "strict_feedback_subject_refusal")
++    return {"scope": "Exact action-field schema and original canonical identity only",
++            "original_subject_digest": original_subject,
++            "valid_returned_subject_digest": result["action_subject_digest"],
++            "invalid_credit_cases": records,
++            "numerical_panel_changed": False,
++            "owner_authentication_added": False}

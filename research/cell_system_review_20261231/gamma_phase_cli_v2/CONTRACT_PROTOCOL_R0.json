@@ -1,0 +1,110 @@
+{
+  "schema": "hepta.gamma-phase.cli-contract.protocol.r0",
+  "status_at_freeze": "source_authored_AST_only_fixture_execution_zero",
+  "base_commit": "770c35ce298cc06046ce1b9ce748aa5453f484e0",
+  "original_scientific_commit": "3592f31160b76e54cc8d7ef9636b06363aa2a346",
+  "production_entry": "tools/hcsn/gamma_phase_belief_20270101/qualify_cli_v2.py",
+  "launcher_sha256": "5b92bc7202d94da415d9dd626cadfa07638cd11c8375be370fdca36c32c810da",
+  "fixture_driver_sha256": "6aa4d70f4aa98267373578bb53d9d6d3189f1cab7c95cab35efe84769aecf39e",
+  "preserved_originals": [
+    "model.py",
+    "oracles.py",
+    "qualify.py",
+    "weights_source.json",
+    "THEORY_ZH.md",
+    "PROTOCOL_V1.md",
+    "freeze_manifest_v1.json",
+    "results_v1.json",
+    "records_v1.jsonl",
+    "state_bounds_v1.npz",
+    "run_v1.stdout.log",
+    "run_v1.stderr.log"
+  ],
+  "supported_command": "python3 -I -B qualify_cli_v2.py",
+  "planned_process_cases": 13,
+  "cases": [
+    [
+      "accepted",
+      0
+    ],
+    [
+      "false_gate",
+      1
+    ],
+    [
+      "missing_gate",
+      2
+    ],
+    [
+      "extra_gate",
+      2
+    ],
+    [
+      "integer_one",
+      2
+    ],
+    [
+      "string_true",
+      2
+    ],
+    [
+      "missing_aggregate",
+      2
+    ],
+    [
+      "inconsistent_aggregate",
+      2
+    ],
+    [
+      "duplicate_key",
+      2
+    ],
+    [
+      "nonfinite_constant",
+      2
+    ],
+    [
+      "requires_isolated_mode",
+      2
+    ],
+    [
+      "source_mismatch_before_import",
+      2
+    ],
+    [
+      "original_output_preserved_before_import",
+      2
+    ]
+  ],
+  "fixture_scope": "Synthetic process exit-contract records; no inference, numerical recurrence, oracle or scientific driver execution. Two default-entry refusal cases stop before scientific import.",
+  "requirements": [
+    "Every expected actual return code matches",
+    "Every retained input is byte-identical after child exit",
+    "Hostile cwd/PYTHONPATH modules never imported",
+    "All JSON child receipts report candidate_namespace_loaded=false",
+    "Original seven inputs retain their exact hashes",
+    "Launcher unchanged before and after",
+    "Complete child stdout/stderr and receipts retained",
+    "Exactly thirteen observed subprocess cases",
+    "Outer process exit0 and full RESULT required; RESULT alone is insufficient"
+  ],
+  "budgets": {
+    "per_fixture_wall_seconds": 5,
+    "main_observation_loop_wall_seconds": 60,
+    "final_custody_wall_seconds": 65,
+    "external_timeout_seconds": 75,
+    "external_kill_grace_seconds": 3,
+    "planned_fixture_artifact_bytes_upper": 2097152
+  },
+  "automatic_retries": 0,
+  "new_samples": 0,
+  "scientific_model_calls": 0,
+  "provider_calls": 0,
+  "numerical_thresholds_changed": false,
+  "original_nine_gate_definitions_changed": false,
+  "default_numerical_execution_qualified_by_this_fixture": false,
+  "source_guard_scope": "All six original byte snapshots verified before candidate/oracle execution; explicit module construction bypasses cwd/PYTHONPATH and candidate pyc. Trusted isolated Python/dependency environment remains a separate obligation.",
+  "result_inspection_scope": "--check-saved checks strict JSON/gates and exit status only; it does not authenticate an arbitrary result or its issuer.",
+  "caller_audit_scope": "Fixed-base directory and README read directly; indexed repository searches find README command and qualify schema but are not a proof that every unindexed/external caller was examined.",
+  "documentation_hash_change": "artifact_hashes_v1.json changes only README_ZH.md byte count and SHA256; no original scientific source or result identity changes."
+}

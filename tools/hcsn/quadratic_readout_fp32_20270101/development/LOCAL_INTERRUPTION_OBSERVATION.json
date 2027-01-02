@@ -1,0 +1,52 @@
+{
+  "schema": "hcsn.q77.local-interruption.observation.v1",
+  "source_tree": "7a12ece18b62b8204326f2c2d7245bd8f75e209e",
+  "source_scope": "Original frozen P3 77-coefficient readout and real producer replay",
+  "local_output": "/tmp/hcsn-ee51-cont/quadratic_full_v1",
+  "observed_stdout_last_producer_steps": 65,
+  "full_producer_replay_result": "UNKNOWN_AFTER_HOST_RESET",
+  "original_bytes": "NOT_RECOVERED",
+  "basis": "Exact values transcribed from the already returned FINITE_INPUT_RESULT.json tool output; this file is not the lost original.",
+  "finite_input": {
+    "qualified": true,
+    "precision_reserve_pass": true,
+    "software_bit_mismatches": 0,
+    "single_word": {
+      "strict_639": false,
+      "violated_rows": [
+        6
+      ],
+      "old637_lost_indices": [
+        7
+      ],
+      "correct_768": 642,
+      "target_margin": 0.04046630859375,
+      "min_strict_slack": -0.000191552734375
+    },
+    "two_word": {
+      "strict_639": true,
+      "old637_lost_indices": [],
+      "correct_768": 643,
+      "repaired_indices": [
+        0,
+        44,
+        285,
+        390,
+        490,
+        718
+      ],
+      "target_margin": 0.0400019995868206,
+      "min_strict_slack": 0.00009999999494757503,
+      "event_retention": {
+        "cold_rmse": 2075.074749563439,
+        "other767_rmse": 1797.776972011861,
+        "target_nonterminal_rmse": 1433.3181281927327,
+        "original_gate": false
+      }
+    }
+  },
+  "new_LP": 0,
+  "new_QP": 0,
+  "new_training": 0,
+  "replacement_run_scope": "A subsequent GitHub Actions run is a new execution identity, not recovery of the missing local originals."
+}

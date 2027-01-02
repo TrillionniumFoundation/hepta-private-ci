@@ -1,0 +1,78 @@
+{
+  "schema": "gaussian-forecast.root-static-review.r2",
+  "status": "source_reviewed_pending_fresh_actual_binding_and_execution",
+  "original_r1_packet": {
+    "bytes": 437863,
+    "sha256": "1a6131afd70c990d3ccbde84c16b2c078415f9ce6d8ae6736b345c78d33cfa38",
+    "git_blob": "6d7494331c4d76cee53d53162b1f91bc55ae20e6",
+    "source_files": 36
+  },
+  "read_scope": {
+    "original_source_files_preserved_exactly": 21,
+    "control_modules_read_completely": 7,
+    "independent_saved_reader_modules_read_completely": 2,
+    "execution_protocol_read_completely": true,
+    "fixed_compiler_native_module_git_blob": "21d8e71df98315ed5a9e33170db78ba23dbb6eed"
+  },
+  "r2_active_control": {
+    "path": "control/frozen_io_r1.py",
+    "bytes": 6942,
+    "sha256": "b650d94233c511fcf2022189f1cf3e1f3d0454e30c53597ac50cdeb02563dbfa",
+    "git_blob": "a92efc113521aa6226df0521e10c3d79ce0edaab",
+    "change": "remove unused future annotations import only; remaining full AST equal"
+  },
+  "static_findings": {
+    "future_observation_is_not_an_input": true,
+    "state_is_read_only": true,
+    "t0_does_not_apply_hazard": true,
+    "positive_t_applies_one_hazard_before_emission": true,
+    "t64_forecast_is_not_a_t65_filter_step": true,
+    "model_tag_is_not_full_model_authentication": true,
+    "reference_rejection_classes_are_mapped_to_core_result_not_abi_status": true,
+    "independent_allocations_include_valid_zero_workspace": true,
+    "complete_allocations_are_recorded_before_outcome_checks": true,
+    "held_leader_identity_is_checked_before_reap": true,
+    "original_terminal_is_required_independently_of_output_counts": true,
+    "saved_reader_imports_no_candidate_compiler_or_original_oracle": true,
+    "linked_output_log_hex_fits_existing_single_file_bound": true
+  },
+  "planned_panel": {
+    "calls": 46,
+    "distinct_inputs": 40,
+    "positive": 12,
+    "input_rejections": 33,
+    "numeric_rejections": 1,
+    "real_fixture_states": [0, 1, 64],
+    "additional_synthetic_counterexamples": 3,
+    "abi_status_for_all_calls": 0,
+    "reference_input_rejection_class": 10,
+    "reference_numeric_rejection_class": 11,
+    "core_input_rejection_u32": 4294967295,
+    "core_numeric_rejection_u32": 4294967293
+  },
+  "fixed_bound_checks": {
+    "first_link_stdout_max_bytes": 65536,
+    "first_link_stderr_max_bytes": 65536,
+    "second_link_stdout_max_bytes": 65536,
+    "second_link_stderr_max_bytes": 1048576,
+    "combined_raw_max_bytes": 1245184,
+    "combined_hex_max_bytes": 2490368,
+    "single_json_max_bytes": 3145728,
+    "budget_changes": 0
+  },
+  "actual_new_execution": {
+    "HIA_parse": 0,
+    "compiler": 0,
+    "VM": 0,
+    "native": 0,
+    "reference_arithmetic": 0,
+    "owner_adoption": 0
+  },
+  "unclosed": [
+    "fresh complete actual environment and immutable compiler binding",
+    "one bounded execution and original terminal plus complete outputs",
+    "independent saved-output numerical and memory review",
+    "same-owner typed causal forecast integration",
+    "fee-consistent action, complete costs and next-task deployment evidence"
+  ]
+}

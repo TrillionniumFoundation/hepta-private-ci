@@ -1,0 +1,99 @@
+{
+  "schema": "hepta.hcsn.r15.five-moment-source-model-review.v1",
+  "reviewer": "source_model",
+  "initial_full_source_commit": "79313c58a6dddcc25b03d75fa4f9ce24b2ecb639",
+  "final_reviewed_commit": "bc30591efa8d295a93e47aa710b5625aaf0603f1",
+  "source_path": "tools/hcsn/clock_shape_operator_20261231_r15/financial_v1/five_moment_core.py",
+  "source_bytes": 17311,
+  "source_sha256": "42cca635bb4e142aa03c7cfb0a1ae610a3628131c3ed7b1d77ff2139d1f4e72c",
+  "source_imports": 0,
+  "financial_solves": 0,
+  "field_factory_calls": 0,
+  "source_minimal_revision_exact": true,
+  "ast_receipt": {
+    "affinity": [
+      2
+    ],
+    "ast_only": true,
+    "bytes": 17311,
+    "commit": "bc30591efa8d295a93e47aa710b5625aaf0603f1",
+    "elapsed_seconds": 0.00523865400464274,
+    "field_factory_calls": 0,
+    "five_moment_solves": 0,
+    "minimal_diff_statically_verified": true,
+    "numeric_tests": 0,
+    "path": "tools/hcsn/clock_shape_operator_20261231_r15/financial_v1/five_moment_core.py",
+    "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+    "schema": "hepta.hcsn.r15.source-model-ast.v1",
+    "sha256": "42cca635bb4e142aa03c7cfb0a1ae610a3628131c3ed7b1d77ff2139d1f4e72c",
+    "source_imports": 0
+  },
+  "mathematical_checks": [
+    {
+      "id": "five_physical_rhs",
+      "status": "passed",
+      "detail": "With B=H+192, R0 source is25/8, R1 source25*forcing/2^195, and each W cross source2RiRj/2^384. All shifts into B are nonnegative forH>=192."
+    },
+    {
+      "id": "exact_normalized_recurrence",
+      "status": "passed",
+      "detail": "For width2^-W, nearest(rhs/[(n+1)2^(B+W-192)]) is the normalized Q192 coefficient. No intermediate product rounding."
+    },
+    {
+      "id": "all_residual_orders",
+      "status": "passed",
+      "detail": "n=0..64 includes h*state through52, products through64, forcing through32 and derivative through31. Residual units bound width times physical residual; multiplication by2^W restores physical units."
+    },
+    {
+      "id": "exponential_enclosure",
+      "status": "passed",
+      "detail": "Original Q192 kernel atx/32 and five outward squares encloseexp(-x). Endpoint positivity/domain rejection remains explicit; no host floating special function is substituted."
+    },
+    {
+      "id": "reward_polynomial_remainder",
+      "status": "passed",
+      "detail": "Right-end exponential times width^n/n!, n0..32, matches normalized reverse coordinate. Complete coefficient errors plus e_upper*width^33/33!/(1-width/34) cover the full panel."
+    },
+    {
+      "id": "tail_values",
+      "status": "passed",
+      "detail": "All five constant-tail formulas match the reviewed Green derivation, including2D inW11 and the separately squared exponential interval."
+    },
+    {
+      "id": "initial_and_panel_error",
+      "status": "passed",
+      "detail": "Two R initial component errors and three W errors are accumulated as separate L1 radii. True R L1 bound2/beta_s and EK coupling2*(Btrue+Bnominal) match the vector quadratic map."
+    },
+    {
+      "id": "readout_and_continuity",
+      "status": "passed",
+      "detail": "Physical intersection with[0,17/20] maps to[right-xhi,right-xlo]; exact polynomial antiderivative and cumulative Q192 rounding are each charged once. Exact integer endpoint summation creates zero nominal jump."
+    },
+    {
+      "id": "model_error",
+      "status": "passed",
+      "detail": "eta=2epsilon*delta_g and beta_s=-c0-eta>0 enter mean aeta/beta_s^2 and covariance6Daeta/beta_s^4. Reward truncation is already in physical residual, not double charged as model reward perturbation."
+    },
+    {
+      "id": "slot_counts",
+      "status": "passed",
+      "detail": "Per step h recurrence2310, quadratic recurrence1584, h residual3465, quadratic residual3267; their349-step sum is3708474. R1 source22685 and R0 sources698 are explicitly additional, not hidden in that subtotal."
+    },
+    {
+      "id": "ownership_and_old_solver_scope",
+      "status": "passed",
+      "detail": "Requires registered FIELD factory and owning Budget; old14-state ODE solver is not invoked. Successful moment access requires own registered solution; no acceptance of arbitrary proxy as a solved table."
+    },
+    {
+      "id": "completed_table_failure_prefix",
+      "status": "passed_after_revision",
+      "detail": "The first source could lose the local finished moment table if solve_completed hook failed. Finalbc30591 preattaches the exact same table at progress.solve_computed, then emits it; registry insertion remains after successful hook."
+    }
+  ],
+  "limitations": [
+    "This is full static source review plus one AST/hash execution, not four-ODE qualification, positivity/determinant evidence, target editing or runtime adoption.",
+    "The original financial factory and Green/error-kernel assumptions remain part of the contract; their previous experiments were not repeated.",
+    "Failure hooks, source/resource wrapper, final edit qualifications and actual numerical widths require their separate frozen harness."
+  ],
+  "remaining_mathematical_blockers": []
+}

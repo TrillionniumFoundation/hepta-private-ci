@@ -1,0 +1,191 @@
+{
+  "authority": "Derived exact-integer read of immutable R1 receipts; not another execution",
+  "build": {
+    "build_driver_sha256": "fdf82d9223de1b605d974cfd2b4a3b7f160a9ea49cacf0965560f3d7538058d2",
+    "checked_core_sha256": "2678e7307cd43ef221a0aa5acd8b567017fe5814b5edbd6197e4d26795f29b53",
+    "compiler_revision": "dc7c2d68440cc030426054e19665b6f20a85290a",
+    "elapsed_ns": 2734340413,
+    "fresh_B1_B2_B3_match_locked_bytes": true,
+    "image_bytes": 12931,
+    "image_sha256": "82be307dcdc340bb87dfe2fac80a62aed41b0558aa30dc41b3d4f36c750286d8",
+    "kernel_functions": 13,
+    "kernel_source_sha256": "0d3aad0516afcd6f15dedb3a89029ed5929cf7d1c0f2f41bcf6a3b16b9332362",
+    "object_inventory": {
+      "entry_wrapper_bytes": 78,
+      "exports": [
+        "f0"
+      ],
+      "external_relocations": [],
+      "format": "ELF64-ET_REL",
+      "machine": "EM_X86_64",
+      "nonexecuting_stack_note": true,
+      "object_sha256": "bc76887c18b71c0cb1194bd110233961badfd5c1721f8221687396bfad73f36b",
+      "text_bytes": 12931,
+      "text_offset": 64,
+      "text_sha256": "82be307dcdc340bb87dfe2fac80a62aed41b0558aa30dc41b3d4f36c750286d8",
+      "undefined_symbols": []
+    },
+    "python": {
+      "path": "/usr/bin/python3",
+      "version": "3.14.4"
+    },
+    "status": "passed",
+    "target": "x86_64-unknown-linux-gnu"
+  },
+  "examples": {
+    "improved": {
+      "actual_response_q24": [
+        34411104
+      ],
+      "baseline_tau": 1,
+      "break_even_error_units_per_replay_call": [
+        4301388,
+        1
+      ],
+      "candidate_tau": 2,
+      "case": 0,
+      "error_reduction_q24": 34411104,
+      "scalar_calls": 8
+    },
+    "unchanged": {
+      "actual_response_q24": [
+        0
+      ],
+      "baseline_tau": 1,
+      "break_even_error_units_per_replay_call": [
+        0,
+        1
+      ],
+      "candidate_tau": 1,
+      "case": 0,
+      "error_reduction_q24": 0,
+      "scalar_calls": 8
+    },
+    "worsened": {
+      "actual_response_q24": [
+        82125606,
+        -24413278,
+        -243893089
+      ],
+      "baseline_tau": 7,
+      "break_even_error_units_per_replay_call": [
+        -16919519,
+        24
+      ],
+      "candidate_tau": 86400000000,
+      "case": 1,
+      "error_reduction_q24": -16919519,
+      "scalar_calls": 24
+    }
+  },
+  "execution_id": "cell-rsi-d053-hia-temporal-r1-rog-001",
+  "full_archive_regular_files": 108,
+  "loaded_compiler_source_files": 42,
+  "native": {
+    "arithmetic_cases": {
+      "boundary_cartesian": 900,
+      "deterministic_random": 512,
+      "full_u64_dt_is_raw_arithmetic_scope": true,
+      "genesis": 5,
+      "random_seed": 20270102
+    },
+    "checks": {
+      "complete_native_reply_matches_integer_oracle": 4089,
+      "finite_edit_matches_frozen_r2_response": 78,
+      "invalid_full_prefix_rejected_before_native_calls": 4,
+      "native_source_workspace_and_guards": 4108,
+      "transactional_native_rejection": 19
+    },
+    "division_rounds": 382500,
+    "elapsed_ns": 33503330,
+    "ffi_call_process_cpu_ns": 19959255,
+    "ffi_call_wall_ns": 12539392,
+    "ledger_sha256": "2adb0d33aaf031494a2dbde95b9bc617ff737ca902ab26889a1dfb48d6f26822",
+    "panel_identity": {
+      "finite_edits": 78,
+      "histories": 16,
+      "new_independent_task_samples": 0,
+      "real_production_owner_input_prefixes": 0,
+      "source": "frozen R2 synthetic_panel; same inputs, new native execution"
+    },
+    "physical_native_calls": 4108,
+    "prediction_error_outcomes": {
+      "improved": 32,
+      "unchanged": 23,
+      "worsened": 23
+    },
+    "process_maxrss_kib": 24972,
+    "status": "passed"
+  },
+  "original_observer": {
+    "maximum_original_clock_prefix": {
+      "activation_q24": [
+        -134217728,
+        134217726
+      ],
+      "events": [
+        [
+          1,
+          -134217728
+        ],
+        [
+          18446744073709551615,
+          134217728
+        ]
+      ],
+      "state_q61": [
+        -18446744073709551616,
+        18446743900909552425
+      ],
+      "tau": 86400000000
+    },
+    "physical_native_calls": 10,
+    "quantization_plateau": {
+      "actual_response_q24": 0,
+      "baseline": {
+        "activation_q24": [
+          0,
+          0
+        ],
+        "events": [
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "state_q61": [
+          0,
+          137301651
+        ],
+        "tau": 1000
+      },
+      "candidate": {
+        "activation_q24": [
+          0,
+          0
+        ],
+        "events": [
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "state_q61": [
+          0,
+          137438953
+        ],
+        "tau": 999
+      }
+    },
+    "status": "passed"
+  },
+  "schema": "hepta.research.temporal-q61.derived-summary.r1"
+}

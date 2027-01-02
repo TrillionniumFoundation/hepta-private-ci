@@ -26,8 +26,8 @@ fn original_program_journal_cannot_supply_sparse_eligibility() {
         operation_id: receipt.operation_id.clone(),
         semantic_request_digest: receipt.semantic_request_digest,
     };
-    let bytes = checked(std::fs::read(fixture.0.join(JOURNAL)));
-    let witness = checked(std::fs::read(fixture.0.join("witness")));
+    let bytes = super::super::journal_bytes(&mut journal);
+    let witness = checked(journal.witness.snapshot_bytes());
     assert_eq!(
         journal.witnessed_sparse_eligibility_history(&[query]),
         Err(CellExecutionError::IncompatibleBundle)
@@ -36,8 +36,8 @@ fn original_program_journal_cannot_supply_sparse_eligibility() {
         checked(journal.snapshot(&receipt.scope)),
         observed.partition_snapshot
     );
-    assert_eq!(checked(std::fs::read(fixture.0.join(JOURNAL))), bytes);
-    assert_eq!(checked(std::fs::read(fixture.0.join("witness"))), witness);
+    assert_eq!(super::super::journal_bytes(&mut journal), bytes);
+    assert_eq!(checked(journal.witness.snapshot_bytes()), witness);
     assert_eq!(
         (transport.calls, transport.reads, encoder.0.get()),
         (1, 0, 1)

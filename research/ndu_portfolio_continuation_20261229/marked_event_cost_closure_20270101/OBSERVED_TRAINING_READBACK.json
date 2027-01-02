@@ -1,0 +1,240 @@
+{
+  "schema": "hepta.current-main.training-audit-readback.v1",
+  "main": "8403ecd72bcc57559ac3b1a6cea24184d46dd1c1",
+  "source_path": "research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/actual/results/RESULT.json",
+  "source_sha256": "d0ee406e8cf6815687c17364471b66a2acc812c700e134a5f590fa4dcb9dc080",
+  "readback_scope": "Copied public scalar fields plus standard-library binary64 diagnostics over already-public scalar continuation arrays. No model, tensor deserialization, training, new root, or private data. Diagnostics are not outward-rounded proofs or causal attribution.",
+  "new_model_calls": 0,
+  "new_training_updates": 0,
+  "rows": [
+    {
+      "arm": "original_mean",
+      "accepted_updates": 6,
+      "paired_initialization_exact": true,
+      "actual_work": {
+        "block_events": 482816,
+        "dense_macs": 3249897472,
+        "model_backward_attempts": 96,
+        "model_backward_completed": 96,
+        "output_bytes": 102440960,
+        "prediction_attempts": 656,
+        "prediction_completed": 656
+      },
+      "trials": 25,
+      "splits": {
+        "train": {
+          "common_U": -0.27915248405150095,
+          "image_mse": 0.06622076146329141,
+          "speech_mse": 0.005446499740482969,
+          "variance": 0.001424339357943349,
+          "risk_factor_min": 0.9965944356881523,
+          "risk_factor_max": 1.0137678641190304,
+          "between_modality_mean_variance_fraction": 0.7076849270547709
+        },
+        "test": {
+          "common_U": -0.27712947687622347,
+          "image_mse": 0.0644475517382506,
+          "speech_mse": 0.0007522108317642969,
+          "variance": 0.001413387643519253,
+          "risk_factor_min": 0.9967926792131502,
+          "risk_factor_max": 1.0134420558240649,
+          "between_modality_mean_variance_fraction": 0.7261189548145763
+        },
+        "validation": {
+          "common_U": -0.2775873822391294,
+          "image_mse": 0.06530894420755291,
+          "speech_mse": 0.0008973431063187809,
+          "variance": 0.0014026790108568653,
+          "risk_factor_min": 0.9967435259397747,
+          "risk_factor_max": 1.0113989364612304,
+          "between_modality_mean_variance_fraction": 0.749789320336446
+        }
+      }
+    },
+    {
+      "arm": "original_ndu",
+      "accepted_updates": 6,
+      "paired_initialization_exact": true,
+      "actual_work": {
+        "block_events": 482816,
+        "dense_macs": 3249897472,
+        "model_backward_attempts": 96,
+        "model_backward_completed": 96,
+        "output_bytes": 102440960,
+        "prediction_attempts": 656,
+        "prediction_completed": 656
+      },
+      "trials": 25,
+      "splits": {
+        "train": {
+          "common_U": -0.27915266410169925,
+          "image_mse": 0.06622115195008028,
+          "speech_mse": 0.005446502619066591,
+          "variance": 0.0014240880428764513,
+          "risk_factor_min": 0.9965944159471943,
+          "risk_factor_max": 1.0137625219217965,
+          "between_modality_mean_variance_fraction": 0.7078184888085918
+        },
+        "test": {
+          "common_U": -0.2771299194832766,
+          "image_mse": 0.06444847026694915,
+          "speech_mse": 0.0007522147484893148,
+          "variance": 0.001413199862938112,
+          "risk_factor_min": 0.9967926331677548,
+          "risk_factor_max": 1.013436350384511,
+          "between_modality_mean_variance_fraction": 0.7262362165319216
+        },
+        "validation": {
+          "common_U": -0.27758901955210136,
+          "image_mse": 0.0653122813917075,
+          "speech_mse": 0.0008973471933044434,
+          "variance": 0.00140264357679744,
+          "risk_factor_min": 0.9967433592498169,
+          "risk_factor_max": 1.011398746693464,
+          "between_modality_mean_variance_fraction": 0.7498853746218567
+        }
+      }
+    },
+    {
+      "arm": "context_mean",
+      "accepted_updates": 6,
+      "paired_initialization_exact": true,
+      "actual_work": {
+        "block_events": 317952,
+        "dense_macs": 2302967808,
+        "model_backward_attempts": 96,
+        "model_backward_completed": 96,
+        "output_bytes": 67461120,
+        "prediction_attempts": 432,
+        "prediction_completed": 432
+      },
+      "trials": 11,
+      "splits": {
+        "train": {
+          "common_U": -0.28021239178011426,
+          "image_mse": 0.06810275956985673,
+          "speech_mse": 0.005996031535969502,
+          "variance": 0.0014499410920530615,
+          "risk_factor_min": 0.996503017041953,
+          "risk_factor_max": 1.0129446626826266,
+          "between_modality_mean_variance_fraction": 0.730827564088423
+        },
+        "test": {
+          "common_U": -0.278047655408285,
+          "image_mse": 0.06613037655643728,
+          "speech_mse": 0.0011199199358114587,
+          "variance": 0.0014526115692639412,
+          "risk_factor_min": 0.9966881052498278,
+          "risk_factor_max": 1.0138826195316823,
+          "between_modality_mean_variance_fraction": 0.7399568512613773
+        },
+        "validation": {
+          "common_U": -0.27876764816264277,
+          "image_mse": 0.06753283258191053,
+          "speech_mse": 0.0012507014578009377,
+          "variance": 0.0014424457318136133,
+          "risk_factor_min": 0.9966105450611541,
+          "risk_factor_max": 1.0116080776935652,
+          "between_modality_mean_variance_fraction": 0.7758716721845652
+        }
+      }
+    },
+    {
+      "arm": "context_ndu",
+      "accepted_updates": 6,
+      "paired_initialization_exact": true,
+      "actual_work": {
+        "block_events": 317952,
+        "dense_macs": 2302967808,
+        "model_backward_attempts": 96,
+        "model_backward_completed": 96,
+        "output_bytes": 67461120,
+        "prediction_attempts": 432,
+        "prediction_completed": 432
+      },
+      "trials": 11,
+      "splits": {
+        "train": {
+          "common_U": -0.28021825553062174,
+          "image_mse": 0.0681147489933168,
+          "speech_mse": 0.005995961678530272,
+          "variance": 0.001449856452124361,
+          "risk_factor_min": 0.9965024177800582,
+          "risk_factor_max": 1.0129442252407255,
+          "between_modality_mean_variance_fraction": 0.7311402257471248
+        },
+        "test": {
+          "common_U": -0.2780505511791248,
+          "image_mse": 0.06613627116031015,
+          "speech_mse": 0.0011199513179730553,
+          "variance": 0.0014525037627287575,
+          "risk_factor_min": 0.9966878084919274,
+          "risk_factor_max": 1.0138827293508208,
+          "between_modality_mean_variance_fraction": 0.7401444736360294
+        },
+        "validation": {
+          "common_U": -0.2787770823139518,
+          "image_mse": 0.06755201997599761,
+          "speech_mse": 0.0012507064646441548,
+          "variance": 0.001442747270184906,
+          "risk_factor_min": 0.9966095854272042,
+          "risk_factor_max": 1.011607465291577,
+          "between_modality_mean_variance_fraction": 0.7761544266940348
+        }
+      }
+    }
+  ],
+  "baselines": [
+    {
+      "name": "mean_image_silence",
+      "split": "train",
+      "common_U": -0.290055015667823,
+      "image_mse": 0.0886091337139924,
+      "speech_mse": 0.004929705529560645
+    },
+    {
+      "name": "mean_image_mean_speech",
+      "split": "train",
+      "common_U": -0.29003712391528613,
+      "image_mse": 0.0886091337139924,
+      "speech_mse": 0.004856520916210687
+    },
+    {
+      "name": "mean_image_silence",
+      "split": "validation",
+      "common_U": -0.2897129891889412,
+      "image_mse": 0.09021065468850413,
+      "speech_mse": 0.00030650454992974256
+    },
+    {
+      "name": "mean_image_mean_speech",
+      "split": "validation",
+      "common_U": -0.2897343316626557,
+      "image_mse": 0.09021065468850413,
+      "speech_mse": 0.0003938542480180983
+    },
+    {
+      "name": "mean_image_silence",
+      "split": "test",
+      "common_U": -0.2886947039850407,
+      "image_mse": 0.08820886004834629,
+      "speech_mse": 0.0001626565077991375
+    },
+    {
+      "name": "mean_image_mean_speech",
+      "split": "test",
+      "common_U": -0.2887159214668188,
+      "image_mse": 0.08820886004834629,
+      "speech_mse": 0.0002494866699258588
+    }
+  ],
+  "actual_work": {
+    "block_events": 1601536,
+    "dense_macs": 11105730560,
+    "model_backward_attempts": 384,
+    "model_backward_completed": 384,
+    "output_bytes": 339804160,
+    "prediction_attempts": 2176,
+    "prediction_completed": 2176
+  }
+}

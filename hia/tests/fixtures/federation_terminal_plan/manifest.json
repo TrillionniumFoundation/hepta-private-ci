@@ -1,0 +1,56 @@
+{
+  "schema": "codex.hia.federation-terminal-plan-original.v1",
+  "revision": "bf2a4dcaccf34248cd1da43606d7b14b2b3bf6d4",
+  "tree": "17bea794b8fe9e3c3551036877563f9312558910",
+  "source_path": "codex-rs/hepta-memory-federation/src/v2.rs",
+  "source": {
+    "bytes": 39955,
+    "sha256": "2c4d51ce952e2a213190c713c2e43e252eff512cf24b34ed091292871a4df8d5",
+    "git_blob": "69cd87406922c03a67aa51ae29ab8ac1ee2ccd5f"
+  },
+  "fixture_path": "hia/tests/fixtures/federation_terminal_plan/original_v2.rs.txt",
+  "section_path": "hia/tests/fixtures/federation_terminal_plan/original_terminal_block.rs.txt",
+  "section": {
+    "bytes": 2022,
+    "sha256": "9f777d967b30ae9a6a83d28f33fed936cea4a6c9faf3684b6054348300c8958c",
+    "git_blob": "5be653797eab7afe498a71124f5c932d6680c019"
+  },
+  "expression_path": "hia/tests/fixtures/federation_terminal_plan/original_terminal_expression.rs.txt",
+  "expression": {
+    "bytes": 2297,
+    "sha256": "86b5f137d17545469e4eff30f7c509cf4c171ebfddd77b298196306d530d9402",
+    "git_blob": "2e0623e1e656c188e7ad84485a9131a54c0e547b"
+  },
+  "expiry_path": "hia/tests/fixtures/federation_terminal_plan/original_expiry_expression.rs.txt",
+  "expiry": {
+    "bytes": 217,
+    "sha256": "eb6e72c91ab472a3ce257ba2eefea8fd621461ccca2f0f130356d8d14cd5afb1",
+    "git_blob": "0b850ad943e671607acbea01fa6bef987e010718"
+  },
+  "declarations_path": "hia/tests/fixtures/federation_terminal_plan/original_enum_declarations.rs.txt",
+  "declarations": {
+    "bytes": 1022,
+    "sha256": "56b060e11127b3e343425df3481eb4647495ab2564f3e83e0e84d4d86b66dd1f",
+    "git_blob": "cd260f0ec5125eaf0c9ec32116792d03b9797d23"
+  },
+  "extraction": {
+    "start": "            let stale_generation = response.generation_vector_digest",
+    "end": "            FederatedResultV2 {",
+    "enum_names": [
+      "FederatedCompletenessV2",
+      "FederatedValidityV2",
+      "FederationAuthorityStateV2"
+    ],
+    "encoding_functions": [
+      "completeness_code",
+      "validity_code"
+    ]
+  },
+  "scaffolding": "The expression adds only braces and an output tuple around the exact original terminal block and expiry expression. The standalone driver supplies the original fields read by these expressions and ordered integer record identities; it implements no validity, retention, completeness or expiry decisions. Typed consumer tests also execute this expression with actual production types. Original public V2 owner tests remain unchanged and run separately.",
+  "original_tests": {
+    "path": "codex-rs/hepta-memory-federation/src/v2_tests.rs",
+    "bytes": 35036,
+    "sha256": "e09c564d4e18d59bc8d47feb643e7e909a749b60fd5b06baedde689ff36773d4",
+    "git_blob": "58a6b45bc4608a02aca28fb90f5539658b124cbf"
+  }
+}

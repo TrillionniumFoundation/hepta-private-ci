@@ -1,0 +1,119 @@
+{
+  "schema": "hepta.hcsn.r13.saved-compiler-source.v1",
+  "request_id": "hcsn-joint-rate-fano-compile-r13-20261231-v1",
+  "source_files": {
+    "compile_saved.py": {
+      "bytes": 23034,
+      "sha256": "a9182c384bebf980fc2b79b5f621dd40123b1b9bd867ab2c61f17e6b73a76a68"
+    },
+    "run_isolated.py": {
+      "bytes": 15634,
+      "sha256": "3467ee296b68c2a51281207481047f115699a2f59a885a0dd48be4e2e846014f"
+    },
+    "THEORY_ZH.md": {
+      "bytes": 3963,
+      "sha256": "8e026735609bffaf873d274d705b500b7603c567721e39f487cbe895268f6491"
+    },
+    "PROTOCOL_ZH.md": {
+      "bytes": 6090,
+      "sha256": "ebd36dd88765ed60bd0264ce376bec896fbf74d8c546776e5dc9271b0e364808"
+    },
+    "RESOURCE_CONTRACT_ZH.md": {
+      "bytes": 4302,
+      "sha256": "615ca6eed5d705681dc82cf7a20b3ed11bd1f789e16e842b829f7f36b9683d8e"
+    },
+    "PROVIDER_ADDENDUM_ZH.md": {
+      "bytes": 2181,
+      "sha256": "9fafc9c3bedf8bf71cd3fa743ad8afaec8cec87b8e1a81be9a4f1003e1ef0754"
+    }
+  },
+  "inputs": {
+    "r11": {
+      "commit": "eec777cfa6d679a6033ea17908434021160e4180",
+      "path": "tools/hcsn/rate_variability_20261231_r11/run_v1/science/RESULTS.json",
+      "bytes": 179016,
+      "sha256": "3adad43f9fd0fddd808657c9c45320b4ec0b6b6ef095cc9a9d2b4cdf06f8f3fa"
+    },
+    "newton": {
+      "commit": "81bafa2625b6c22b1c9b244208f6ec66a258ef9e",
+      "path": "tools/hcsn/rate_variability_20261231_r11/finite_inverse/monotone_fixed_box_20261231/run_v1/RESULTS.json",
+      "bytes": 597456,
+      "sha256": "38028d60ff7bf162b5291ac9eeff89909b67d6df3bcf313ef1b6edaa4c27e30d"
+    }
+  },
+  "mathematical_basis": {
+    "monotone_ideal_field_commit": "3708e368736e5c1686b0db38cde99f2fa4c8529e",
+    "mean_second_derivative": "0 <= m_cc <= 2*a/(-c0-rho_old)^3 < 22",
+    "mean_remainder": "[0,11*(c-c0)^2]",
+    "interval_grid_bits": 192,
+    "exact_target_rate": "21/50",
+    "target_C_source": "saved_newton.normalized_target",
+    "target_Fano_source": "saved_newton.fano_target",
+    "h": "1/5",
+    "a": "17/20"
+  },
+  "fixed_candidates": [
+    {
+      "format": "F64",
+      "c_bytes_hex": "bc9025459ba2dbbf",
+      "c": "-1944653033727023/4503599627370496",
+      "rate_tolerance": "1/1000000000",
+      "Fano_tolerance": "1/1000000000"
+    },
+    {
+      "format": "F32",
+      "c_bytes_hex": "da14ddbe",
+      "c": "-7244397/16777216",
+      "rate_tolerance": "1/10000000",
+      "Fano_tolerance": "1/10000000"
+    }
+  ],
+  "expected_gate_count": 15,
+  "new_calls": {
+    "ODE": 0,
+    "financial": 0,
+    "FIELD": 0,
+    "root": 0,
+    "Newton": 0,
+    "forward": 0,
+    "BP": 0,
+    "GD": 0,
+    "FD": 0
+  },
+  "fixed_outputs": {
+    "formats": 2,
+    "mean_enclosures": 2,
+    "observation_enclosures": 2,
+    "parameter_write_attempts": 4,
+    "parameter_write_completions": 4,
+    "qualified_copies_written": 2,
+    "runtime_adopted": false,
+    "clock_proposals_computed": 2,
+    "clock_encoding_attempts": 2,
+    "clock_encodings_completed": 2
+  },
+  "resources": {
+    "CPU": 0,
+    "parent_AS_soft_bytes": 67108864,
+    "parent_AS_hard_bytes": 268435456,
+    "worker_AS_soft_and_hard_bytes": 201326592,
+    "total_concurrent_AS_soft_bytes": 268435456,
+    "inner_seconds": 20,
+    "outer_kernel_alarm_seconds": 25,
+    "subprocess_wait_deadline_seconds": 24,
+    "worker_PDEATHSIG": "SIGKILL with PR_GET readback",
+    "free_persistent_output_min_bytes": 16777216,
+    "RESULT_max_bytes": 1048576,
+    "compressed_RESULT_max_bytes": 49152,
+    "persistent_roots": {
+      "local": "/workspace/scratch/3c210f35677b",
+      "rog": "/home/qian-qi/work/hcsn-audit-3c210f35677b",
+      "colab": "/content/hcsn-audit-3c210f35677b",
+      "kaggle": "/kaggle/working/hcsn-audit-3c210f35677b"
+    },
+    "filesystem_gate": "canonical resolved root/output; longest mountinfo match, reject tmpfs/ramfs/ambiguous types; statvfs free>=16MiB"
+  },
+  "execution_state": "not_executed; static review required",
+  "previous_freeze": "6aca509f30461676b740da8e7ce1142d827dad9d",
+  "revision_scope": "Provider/root admission; earliest non-extended outer alarm; saved completed mean/clock prefix and separate proposal/encoding counters. Mathematical expressions and 15 gates unchanged."
+}

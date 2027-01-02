@@ -1,0 +1,84 @@
+{
+  "control_source_qualification": "separate frozen 34-case protocol; not inherited as a production-owner claim",
+  "execution_environment_revision": "v2: local workspace fallback after HeptaRuntime configured orchestration host MCP read/status timeouts and alternate alternate configured host health Internal error; no rate cloud request was dispatched.",
+  "external_process_timeout_seconds": 540,
+  "files": [
+    {
+      "bytes": 9402,
+      "path": "transient_reference.py",
+      "role": "core",
+      "sha256": "06c42cb344ffdb3e682c413ce5abf0943c6682006170e14b42abdbe3fe4a3363"
+    },
+    {
+      "bytes": 9549,
+      "path": "entropy_control.py",
+      "role": "control",
+      "sha256": "a3d967fb331c975a9a8f38d8eec6db12da9c5839d4410bcdcd2f88484c8e3594"
+    },
+    {
+      "bytes": 3842,
+      "path": "rate_edit.py",
+      "role": "candidate",
+      "sha256": "1eb96b54e728b0e45ba14b2b628644d8a1cff14aab41dc2fc78ac1460a51adc8"
+    },
+    {
+      "bytes": 8745,
+      "path": "independent_rate_reference.py",
+      "role": "reference",
+      "sha256": "6ecda5ca4ba406742c49eb2dc2906875ea99cffe4046d268986769c179181f3d"
+    },
+    {
+      "bytes": 3707,
+      "path": "RATE_CASES.json",
+      "role": "rate_cases",
+      "sha256": "f61c07e4e98ee957452afec2bca663f37d93d13ef0c5d3c1ca516cacf2bd4684"
+    },
+    {
+      "bytes": 2157,
+      "path": "SENSITIVITY_CASES.json",
+      "role": "sensitivity_cases",
+      "sha256": "7098afd921894be917aa2f982c669a2b65211a7d4bde393d5dfb69ac08824844"
+    },
+    {
+      "bytes": 3712,
+      "path": "REFERENCE_PROTOCOL.json",
+      "role": "reference_protocol",
+      "sha256": "690fa293d0e2537b3b0d992d72de731391f21a929a30f34287ca75695d0e05fc"
+    },
+    {
+      "bytes": 3055,
+      "path": "API_SCHEMA.json",
+      "role": "api_schema",
+      "sha256": "62d16f5c58209283abdcb751afbd72728b4822b626d8222eacc67b72d34f62fe"
+    },
+    {
+      "bytes": 3636,
+      "path": "QUALIFICATION_PROTOCOL.json",
+      "role": "protocol",
+      "sha256": "fb82b99d92fb84f67f14a90871cd5ee5d8f8cafe5f220ee3a22aa2115c6bcecb"
+    },
+    {
+      "bytes": 16847,
+      "path": "qualify_rate_edit.py",
+      "role": "driver",
+      "sha256": "55af8ec999944c6ba92af48f6206e812b90a08e64225ea2e1ef3dcf14e66796f"
+    }
+  ],
+  "predecessor_input_manifest_sha256": "f0e3e0dc040e7398c15a3f7e43dac3745e2589a47c35b94967aefc3c17cef4f5",
+  "public_reproduction_provenance": {
+    "change_scope": "remove configured device aliases, bind the derived reproduction protocol bytes, and label post-execution provenance; other inputs are original byte-identical files",
+    "created_after_original_execution": true,
+    "original_input_manifest_bytes": 2756,
+    "original_input_manifest_sha256": "4c205e66d10bb93dd108cfc358c29cd4124617fcdddb9e833ae48afdb273eca1",
+    "original_metadata_retained_in_private_archive": true,
+    "original_result_sha256": "5e6ebfac9e782356a1d22b668e4d3915d337ea5ea695ec1ae52e356b915f6c30",
+    "this_metadata_version_scientifically_executed": false
+  },
+  "qualification_command": "python3 -B qualify_rate_edit.py --manifest INPUT_MANIFEST.json --output-dir scientific_result",
+  "resource": "local workspace CPU fallback",
+  "schema": "hepta.rate-edit-input-manifest.v2",
+  "science_wall_limit_seconds": 540,
+  "scientific_invocations_at_freeze": 0,
+  "static_review_sha256": "b67bf9825380847504b7c167a7e67fb4eb12d4ded6cd78aa3d2d597bcd3e14fa",
+  "status": "frozen_before_first_numerical_execution"
+}

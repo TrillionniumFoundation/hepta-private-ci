@@ -1,0 +1,5 @@
+response
+                    .expires_unix_ms
+                    .min(lease.expires_unix_ms)
+                    .min(query.deadline_unix_ms)
+                    .min(authority_observation.authority_expires_unix_ms)

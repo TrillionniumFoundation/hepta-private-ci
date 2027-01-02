@@ -18,7 +18,10 @@ mod model;
 mod paths;
 mod runtime;
 mod sqlite;
+mod sqlite_read_barrier;
 mod sqlite_recovery;
+#[cfg(any(test, feature = "test-support"))]
+mod sqlite_test_connections;
 mod telemetry;
 
 pub use capability_random::random_capability_bytes;
@@ -47,8 +50,13 @@ pub use model::RolloutMigrationState;
 /// Preferred entrypoint: owns configuration and metrics.
 pub use runtime::StateRuntime;
 pub use sqlite::SqliteConfig;
+pub use sqlite_read_barrier::SqliteReadBarrier;
 pub use sqlite_recovery::ExistingSqliteRecoveryGuard;
 pub use sqlite_recovery::SqliteRecoveryError;
+#[cfg(any(test, feature = "test-support"))]
+pub use sqlite_test_connections::open_test_fixture_connection;
+#[cfg(any(test, feature = "test-support"))]
+pub use sqlite_test_connections::open_test_fixture_pool;
 
 pub use audit::ThreadStateAuditRow;
 pub use audit::read_thread_state_audit_rows;

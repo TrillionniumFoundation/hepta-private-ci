@@ -1,0 +1,72 @@
+--- a/hepta/hia_agent_worker.py
++++ b/hepta/hia_agent_worker.py
+@@ -27,6 +27,7 @@
+     parser.add_argument("--state-root")
+     parser.add_argument("--artifact-root", action="append", default=[])
+     parser.add_argument("--request-json-stdin", action="store_true")
++    parser.add_argument("--hia-evaluate-window-v1", action="store_true")
+     parser.add_argument("--expected-worker-sha256")
+     parser.add_argument("--expected-backend-sha256")
+     parser.add_argument("--expected-catalog-sha256")
+@@ -302,6 +303,8 @@
+ def _run(parser, args):
+     selected = os.environ.get('HEPTA_HIA_WORKER_REPORT_MANIFEST')
+     if selected:
++        if getattr(args, "hia_evaluate_window_v1", False):
++            raise AgentRejected("E_HIA_EXECUTION_PROFILE", "evaluation window v1 does not replace a selected report owner", retry_action="stop")
+         identities = installation_manifest()
+         from .hia_worker_report_native import installed_worker_report
+         return installed_worker_report(selected).run(args, parser, identities, sys.modules[__name__])
+@@ -319,6 +322,7 @@
+         parser.error("request execution requires --state-root and --request-json-stdin")
+     request = None
+     service_entered = False
++    evaluation_window = evaluation_progress = None
+     try:
+         for field in ("worker", "backend", "catalog"):
+             expected = getattr(args, "expected_" + field + "_sha256")
+@@ -353,7 +357,18 @@
+             from .hia_linux_owned_scope import require_existing_namespace
+             require_existing_namespace(args.state_root)
+         from .hia_agent_service import HIAAgentService
+-        service = HIAAgentService(args.state_root, artifact_roots=args.artifact_root)
++        if getattr(args, "hia_evaluate_window_v1", False):
++            if (request["tool"] != "hia_evaluate" or args.execution_mode is not None
++                    or args.selfhost_execution_profile is not None
++                    or args.scalar_call_execution_profile is not None):
++                raise AgentRejected("E_HIA_EXECUTION_PROFILE",
++                    "evaluation window v1 is the ordinary Linux evaluation path", retry_action="stop")
++            from .hia_evaluation_window import EvaluationWindow
++            from .hia_evaluation_progress import Progress
++            evaluation_window = EvaluationWindow.from_environment()
++            evaluation_progress = Progress(sys.stderr.fileno(), request["request_sha256"], evaluation_window)
++        service = HIAAgentService(args.state_root, artifact_roots=args.artifact_root,
++            evaluation_window=evaluation_window, evaluation_progress=evaluation_progress)
+         primary = None
+         try:
+             service_entered = True
+@@ -365,9 +380,12 @@
+             try:
+                 service.close()
+             except BaseException as close_error:
+-                if primary is None or args.execution_mode != MACOS_SCALAR_MODE:
++                if primary is None:
+                     raise
+-                primary.add_note("Worker service close also failed: " + repr(close_error))
++                from .hia_evaluation_window import secondary
++                secondary(primary, close_error)
++        if evaluation_window is not None:
++            evaluation_window.check_final()
+         after = installation_manifest(execution_mode=args.execution_mode)
+         if after != identities:
+             identities = after
+@@ -391,7 +409,8 @@
+         "worker_sha256": identities["worker_sha256"], "complete": True, "response": response}
+     if "native_helpers_sha256" in identities:
+         report["native_helpers_sha256"] = identities["native_helpers_sha256"]
+-    sys.stdout.buffer.write(wire(report) + b"\n")
++    from .hia_evaluation_window import finish_report
++    finish_report(evaluation_window, evaluation_progress, wire(report) + b"\n", sys.stdout.buffer)
+     return 0
+ 
+ 

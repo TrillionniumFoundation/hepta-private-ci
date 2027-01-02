@@ -11,6 +11,8 @@
 mod envelope;
 mod envelope_v2;
 mod frame;
+#[cfg(feature = "hia-native")]
+mod hia_native_frame;
 mod schema;
 mod stream;
 mod version;

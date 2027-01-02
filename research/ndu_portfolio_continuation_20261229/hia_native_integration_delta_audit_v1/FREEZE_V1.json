@@ -1,0 +1,51 @@
+{
+  "schema": "hepta.hia-native-integration-audit-freeze.v1",
+  "status": "READY_FOR_ROOT_REVIEW",
+  "snapshot": {
+    "commit": "997da6981c92f05d3a1fbac476046ab7a1dda0d6",
+    "tree": "cd4485186fa48532ef2718182e5b0cebda3fc5c0",
+    "message": "fix: restore complete repository tree after C1 report publication",
+    "commit_record_date": "2027-01-01T02:06:34Z"
+  },
+  "files": [
+    {
+      "path": "AUDIT_V1_ZH.md",
+      "git_blob": "c8fe6cf51cd5a34060e65e4132a120b69115b261",
+      "bytes": 16893,
+      "sha256": "8ce40981e0f4c37d18f795b473eb522f8899921a0bf2bf600d9a8e8ba0c7b85f",
+      "lines": 133,
+      "exact_readback": true
+    },
+    {
+      "path": "SOURCE_AND_EVIDENCE_V1.json",
+      "git_blob": "656475cfa35d6d68b98c82bf7a711b11615a2c08",
+      "bytes": 32991,
+      "sha256": "ce9580b09a331f164bc668beb968e3a495b98c0a83ed3a7e24c2e30ce9c51b26",
+      "lines": 863,
+      "exact_readback": true
+    }
+  ],
+  "checks": {
+    "nonrecursive_untruncated_trees": 21,
+    "identified_source_files": 44,
+    "target_source_comparisons": 6,
+    "frozen_manifest_comparisons": 13,
+    "unchanged_frozen_files": 12,
+    "changed_raw_files": 1,
+    "retained_rows_read": 520,
+    "retained_frame_sum": 1968,
+    "own_author_checks_not_independent_peer": true
+  },
+  "execution": {
+    "ast": 0,
+    "imports": 0,
+    "build": 0,
+    "scientific_calls": 0,
+    "tests": 0,
+    "reference": 0,
+    "models": 0,
+    "provider_or_device_probes": 0,
+    "git_refs": 0
+  },
+  "scope": "Source and retained evidence audit. Original private archive and prior finite runs not replayed. Does not implement or qualify a new native backend."
+}

@@ -1,0 +1,73 @@
+--- v2/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/qualify_training.py
++++ v3/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/qualify_training.py
+@@ -52,7 +52,7 @@
+     except SystemExit:
+         raise
+     except BaseException as error:
+-        failure = dict(schema="hepta.structured-retention-training-bootstrap-failure.v2",
++        failure = dict(schema="hepta.structured-retention-training-bootstrap-failure.v3",
+             error_type=type(error).__name__, error=str(error)[:1024],
+             traceback=traceback.format_exc()[-8192:], scientific_retry_performed=False,
+             scientific_completion_not_inferred=True)
+--- v2/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_environment.py
++++ v3/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_environment.py
+@@ -24,7 +24,7 @@
+     if file_identity(freeze_path)["sha256"] != freeze_sha256:
+         raise ValueError("external scientific freeze identity")
+     doc = json.loads(freeze_path.read_bytes())
+-    if doc["schema"] != 'hepta.structured-retention-training-source-freeze.v2' or not 16 <= len(doc["files"]) <= 64:
++    if doc["schema"] != 'hepta.structured-retention-training-source-freeze.v3' or not 16 <= len(doc["files"]) <= 64:
+         raise ValueError("bounded complete training source freeze")
+     observed = {}
+     for row in doc["files"]:
+--- v2/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_experiment.py
++++ v3/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_experiment.py
+@@ -18,7 +18,7 @@
+ def run(args, before, environment, started):
+     evidence = Evidence(args.output, started)
+     trace, budget = Trace(maximum_calls=512), Budget()
+-    report = dict(schema="hepta.structured-retention-training.v2", passed=False,
++    report = dict(schema="hepta.structured-retention-training.v3", passed=False,
+         execution_complete=False, training_started=False, native_calls=0,
+         whole_network_global_optimum_claim=False, simultaneous_multimodal_semantic_claim=False,
+         heldout_kind="selected_validation_and_previously_exposed_final_test", quality_is_separate_from_functional_update=True,
+--- v2/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_runner.py
++++ v3/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_runner.py
+@@ -1,4 +1,4 @@
+-"""Four paired arms, at most three updates; test is evaluated after updates."""
++"""Four paired arms, at most two updates; test is evaluated after updates."""
+ import gc
+ import hashlib
+ import traceback
+@@ -11,7 +11,7 @@
+ from training_run_helpers import check_reusable_values, movements
+ from retention_gate import initial_preservation, measured
+ 
+-MAX_UPDATES = 3
++MAX_UPDATES = 2
+ 
+ 
+ def run_arm(arm, pinned_types, loaded, trace, budget, evidence, initial_cache):
+@@ -19,7 +19,7 @@
+     before = dict(budget.actual)
+     record = dict(arm=arm, architecture=architecture, beta=beta, status="STARTED",
+                   completed=False, accepted_updates=0, updates=[], initial={}, final={},
+-                  maximum_updates=MAX_UPDATES, maximum_trials_per_update=6,
++                  maximum_updates=MAX_UPDATES, maximum_trials_per_update=9,
+                   validation_used_for_step_selection=True, test_used_for_step_selection=False)
+     predictors, meter = None, None
+     try:
+--- v2/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_updates.py
++++ v3/research/ndu_portfolio_continuation_20261229/natural_inputs/global_ndu_training_round_v1/training_updates.py
+@@ -63,9 +63,9 @@
+     committed = False
+     latest, latest_value = first, current
+     try:
+-        for j in range(6):
++        for j in range(9):
+             evidence.guard()
+-            eta = 2. ** (-6 - j)
++            eta = 2. ** (-12 - j)
+             proposals = {name: original[name] + eta * d[name] for name in active}
+             if any(not bool(torch.isfinite(p).all()) for p in proposals.values()):
+                 raise ArithmeticError("nonfinite parameter proposal before neural work")

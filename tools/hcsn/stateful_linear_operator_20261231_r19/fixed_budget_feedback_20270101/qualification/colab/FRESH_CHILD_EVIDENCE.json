@@ -1,0 +1,49 @@
+{
+  "schema": "hcsn-colab-fresh-child-evidence-v1",
+  "observed_dispatch_release": "current-contract-base-282018-v24-r2",
+  "observed_dispatch_reason": "original_runner",
+  "remote_runner": {
+    "file": "remote_runner.py",
+    "bytes": 42920,
+    "sha256": "2943b41378097ca035410fd9d60b1f8e9b565ab390236b19e0af86ce4fa766b3",
+    "source_excerpt": [
+      {
+        "line": 335,
+        "text": "            if payload.get('private_inputs') is not None:"
+      },
+      {
+        "line": 336,
+        "text": "                private_inputs = stage_before_child(payload, work)"
+      },
+      {
+        "line": 337,
+        "text": "                bootstrap = child_bootstrap(payload, work, private_inputs)"
+      },
+      {
+        "line": 338,
+        "text": "            proc = subprocess.Popen([sys.executable, \"-u\", \"-c\", bootstrap, str(script)],"
+      },
+      {
+        "line": 339,
+        "text": "                cwd=work, stdout=stdout, stderr=stderr, start_new_session=True)"
+      },
+      {
+        "line": 340,
+        "text": "            initial.update(state=\"running\", execution_started=True,"
+      },
+      {
+        "line": 341,
+        "text": "                           cloud_pid=proc.pid, cloud_process_group=proc.pid)"
+      }
+    ]
+  },
+  "scientific_process_semantics": "Private payload is staged, then a fresh Python interpreter is launched with subprocess.Popen([sys.executable, -u, -c, child_bootstrap, script], start_new_session=True). The source wrapper and frozen qualifier run inside this new scientific child, not inside the authenticated shared notebook kernel.",
+  "private_cpu600_protocol_sha256": "1c300b275fdf0d75d5e25fb012caa829a3979dddd90ba6cee50cc8f4fc5f94c9",
+  "source_wrapper_sha256": "4d4dec4be27ce0301a1f2d91b119e2d1f773ed071a51938c49f4c53478dea236",
+  "resource_attestation_sha256": "f1e3e68ae985f42eac51a9ed49e661796ccedf4bf0f82538815e998a5ceece0e",
+  "source_imports_before_limits": false,
+  "wrapper_scientific_modules_imported_before_runpy": false,
+  "six_scientific_sources_unchanged": true,
+  "notebook_sys_modules_not_inherited": true,
+  "no_reexecution_performed_for_this_static_check": true
+}

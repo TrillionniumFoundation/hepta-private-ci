@@ -1,0 +1,44 @@
+{
+  "schema": "hepta.scheduled-clock-qualification-protocol.v1",
+  "status": "frozen_before_first_numerical_execution",
+  "scientific_invocations_at_freeze": 0,
+  "case_count": 25,
+  "reference_orders": [
+    48,
+    96
+  ],
+  "scaled_absolute_tolerance": 2e-08,
+  "comparison": "abs(value-reference)/(1+abs(reference)) <= 2e-8; id, complete_event_bound, atom dictionaries and row labels match exactly",
+  "candidate_max_events": 8,
+  "candidate_max_evaluations_per_window": 2000000,
+  "candidate_quadrature_epsabs": 2e-10,
+  "candidate_quadrature_epsrel": 2e-10,
+  "reference_expected_calls": 32,
+  "candidate_full_case_calls": 25,
+  "guard_count": 21,
+  "source_hashes": {
+    "core": "06c42cb344ffdb3e682c413ce5abf0943c6682006170e14b42abdbe3fe4a3363",
+    "candidate": "e0493f2b4022a9060d63bd8c53ba5f002398a1638f35b2e2e64ce3ce26060557",
+    "reference": "db388a8af636053e2e00d935e1d889c4dd8f823926451b5c930f707bace60290",
+    "cases": "8df6308c807f05c7cd86c133c9db1d42f284ec1af7838ebea9688fc8e07a5941",
+    "reference_protocol": "1cc78e2566b1628bd6910f4320a6efd61af655ee2ac81559cf6bcb0bfbeb7d87"
+  },
+  "ordered_execution": "17 R19 constant cases and seven fixed Legendre cases and one deterministic-atom case, in frozen CASES order; 48 then 96 for each Legendre case before candidate; failed checks stop with all available raw prefix",
+  "mechanism_checks": [
+    "same total operational time .75, initial physical age .5, first active operation times .25 and .5; candidate tail probability difference > .001",
+    "large absolute start 2**53, original duration 3, zero drift D=1,x=1,h=8; direct math.erfc anchors at operation times 3 and 4",
+    "candidate constant large-start probability differs from erroneous duration4 value by > .01"
+  ],
+  "dependency_binding": "The exact same frozen R19 source bytes are loaded as two distinct modules, transient_reference and r19_transient_reference; no unbound source import, and no claim of independent primitive arithmetic for constant cases. The nonconstant reference implements kernels independently and uses fixed sin-squared Gauss-Legendre quadrature.",
+  "frozen_reference_protocol_sha256": "1cc78e2566b1628bd6910f4320a6efd61af655ee2ac81559cf6bcb0bfbeb7d87",
+  "science_wall_limit_seconds": 540,
+  "provider_timeout_seconds": 600,
+  "resource_preference": [
+    "HeptaRuntime Colab CPU",
+    "HeptaRuntime Kaggle CPU if separately available for a distinct request"
+  ],
+  "retry_policy": "no automatic scientific retry; retain failure originals and issue a new version for source/contract changes",
+  "error_scope": "fixed finite panel, not rigorous outward bounds or a universal relative-error guarantee",
+  "preparation_validation": "AST/JSON/hash inspection only; zero kernel calls or imported model modules before freeze",
+  "execution_contract_revision": "v2: suitable public profile has a 600-second provider cap; v1 was never planned or executed"
+}

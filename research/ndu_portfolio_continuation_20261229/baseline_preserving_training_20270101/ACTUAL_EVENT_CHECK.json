@@ -1,0 +1,543 @@
+{
+  "schema": "hepta.structured-retention-public-original-crosscheck.v2",
+  "passed": true,
+  "check_count": 89,
+  "checks": [
+    {
+      "name": "event_count_matches_result",
+      "passed": true
+    },
+    {
+      "name": "event_segments_match_result",
+      "passed": true
+    },
+    {
+      "name": "event_indices_contiguous",
+      "passed": true
+    },
+    {
+      "name": "event_clock_monotone_within_scientific_limit",
+      "passed": true
+    },
+    {
+      "name": "retained_event_rows_within_cap",
+      "passed": true
+    },
+    {
+      "name": "sources_before_after_exact_freeze",
+      "passed": true
+    },
+    {
+      "name": "fourteen_inputs_preserved",
+      "passed": true
+    },
+    {
+      "name": "prediction_entries_completions_bijective",
+      "passed": true
+    },
+    {
+      "name": "all_predictions_completed",
+      "passed": true
+    },
+    {
+      "name": "prediction_count_actual",
+      "passed": true
+    },
+    {
+      "name": "prediction_actual_equals_quotes",
+      "passed": true
+    },
+    {
+      "name": "prediction_channel_sums_match_total",
+      "passed": true
+    },
+    {
+      "name": "cumulative_counters_do_not_refund",
+      "passed": true
+    },
+    {
+      "name": "last_cumulative_matches_final_total",
+      "passed": true
+    },
+    {
+      "name": "backward_actual_matches_events",
+      "passed": true
+    },
+    {
+      "name": "original_mean.arm_document_matches_result",
+      "passed": true
+    },
+    {
+      "name": "original_mean.initial.test.evaluation_matches",
+      "passed": true
+    },
+    {
+      "name": "original_mean.initial.validation.evaluation_matches",
+      "passed": true
+    },
+    {
+      "name": "original_mean.final.test.evaluation_matches",
+      "passed": true
+    },
+    {
+      "name": "original_mean.final.validation.evaluation_matches",
+      "passed": true
+    },
+    {
+      "name": "original_mean.update.0.trial.0.decision_matches",
+      "passed": true
+    },
+    {
+      "name": "original_mean.update.0.trial.0.rollback_event",
+      "passed": true
+    },
+    {
+      "name": "original_mean.update.0.trial.1.decision_matches",
+      "passed": true
+    },
+    {
+      "name": "original_mean.update.0.trial.1.rollback_event",
+      "passed": true
+    },
+    {
+      "name": "original_mean.update.0.trial.2.decision_matches",
+      "passed": true
+    },
+    {
+      "name": "original_mean.update.0.trial.2.rollback_event",
+      "passed": true
+    },
+    {
+      "name": "original_mean.update.0.trial.3.decision_matches",
+      "passed": true
+    },
+    {
+      "name": "original_mean.update.0.trial.3.rollback_event",
+      "passed": true
+    },
+    {
+      "name": "original_mean.update.0.trial.4.decision_matches",
+      "passed": true
+    },
+    {
+      "name": "original_mean.update.0.trial.4.rollback_event",
+      "passed": true
+    },
+    {
+      "name": "original_mean.update.0.trial.5.decision_matches",
+      "passed": true
+    },
+    {
+      "name": "original_mean.update.0.trial.5.rollback_event",
+      "passed": true
+    },
+    {
+      "name": "original_mean.update.0.completion_reference",
+      "passed": true
+    },
+    {
+      "name": "original_ndu.arm_document_matches_result",
+      "passed": true
+    },
+    {
+      "name": "original_ndu.initial.test.evaluation_matches",
+      "passed": true
+    },
+    {
+      "name": "original_ndu.initial.validation.evaluation_matches",
+      "passed": true
+    },
+    {
+      "name": "original_ndu.final.test.evaluation_matches",
+      "passed": true
+    },
+    {
+      "name": "original_ndu.final.validation.evaluation_matches",
+      "passed": true
+    },
+    {
+      "name": "original_ndu.update.0.trial.0.decision_matches",
+      "passed": true
+    },
+    {
+      "name": "original_ndu.update.0.trial.0.rollback_event",
+      "passed": true
+    },
+    {
+      "name": "original_ndu.update.0.trial.1.decision_matches",
+      "passed": true
+    },
+    {
+      "name": "original_ndu.update.0.trial.1.rollback_event",
+      "passed": true
+    },
+    {
+      "name": "original_ndu.update.0.trial.2.decision_matches",
+      "passed": true
+    },
+    {
+      "name": "original_ndu.update.0.trial.2.rollback_event",
+      "passed": true
+    },
+    {
+      "name": "original_ndu.update.0.trial.3.decision_matches",
+      "passed": true
+    },
+    {
+      "name": "original_ndu.update.0.trial.3.rollback_event",
+      "passed": true
+    },
+    {
+      "name": "original_ndu.update.0.trial.4.decision_matches",
+      "passed": true
+    },
+    {
+      "name": "original_ndu.update.0.trial.4.rollback_event",
+      "passed": true
+    },
+    {
+      "name": "original_ndu.update.0.trial.5.decision_matches",
+      "passed": true
+    },
+    {
+      "name": "original_ndu.update.0.trial.5.rollback_event",
+      "passed": true
+    },
+    {
+      "name": "original_ndu.update.0.completion_reference",
+      "passed": true
+    },
+    {
+      "name": "structured_mean.arm_document_matches_result",
+      "passed": true
+    },
+    {
+      "name": "structured_mean.initial.test.evaluation_matches",
+      "passed": true
+    },
+    {
+      "name": "structured_mean.initial.validation.evaluation_matches",
+      "passed": true
+    },
+    {
+      "name": "structured_mean.final.test.evaluation_matches",
+      "passed": true
+    },
+    {
+      "name": "structured_mean.final.validation.evaluation_matches",
+      "passed": true
+    },
+    {
+      "name": "structured_mean.update.0.trial.0.decision_matches",
+      "passed": true
+    },
+    {
+      "name": "structured_mean.update.0.trial.0.rollback_event",
+      "passed": true
+    },
+    {
+      "name": "structured_mean.update.0.trial.1.decision_matches",
+      "passed": true
+    },
+    {
+      "name": "structured_mean.update.0.trial.1.rollback_event",
+      "passed": true
+    },
+    {
+      "name": "structured_mean.update.0.trial.2.decision_matches",
+      "passed": true
+    },
+    {
+      "name": "structured_mean.update.0.trial.2.rollback_event",
+      "passed": true
+    },
+    {
+      "name": "structured_mean.update.0.trial.3.decision_matches",
+      "passed": true
+    },
+    {
+      "name": "structured_mean.update.0.trial.3.rollback_event",
+      "passed": true
+    },
+    {
+      "name": "structured_mean.update.0.trial.4.decision_matches",
+      "passed": true
+    },
+    {
+      "name": "structured_mean.update.0.trial.4.rollback_event",
+      "passed": true
+    },
+    {
+      "name": "structured_mean.update.0.trial.5.decision_matches",
+      "passed": true
+    },
+    {
+      "name": "structured_mean.update.0.trial.5.rollback_event",
+      "passed": true
+    },
+    {
+      "name": "structured_mean.update.0.completion_reference",
+      "passed": true
+    },
+    {
+      "name": "structured_ndu.arm_document_matches_result",
+      "passed": true
+    },
+    {
+      "name": "structured_ndu.initial.test.evaluation_matches",
+      "passed": true
+    },
+    {
+      "name": "structured_ndu.initial.validation.evaluation_matches",
+      "passed": true
+    },
+    {
+      "name": "structured_ndu.final.test.evaluation_matches",
+      "passed": true
+    },
+    {
+      "name": "structured_ndu.final.validation.evaluation_matches",
+      "passed": true
+    },
+    {
+      "name": "structured_ndu.update.0.trial.0.decision_matches",
+      "passed": true
+    },
+    {
+      "name": "structured_ndu.update.0.trial.0.rollback_event",
+      "passed": true
+    },
+    {
+      "name": "structured_ndu.update.0.trial.1.decision_matches",
+      "passed": true
+    },
+    {
+      "name": "structured_ndu.update.0.trial.1.rollback_event",
+      "passed": true
+    },
+    {
+      "name": "structured_ndu.update.0.trial.2.decision_matches",
+      "passed": true
+    },
+    {
+      "name": "structured_ndu.update.0.trial.2.rollback_event",
+      "passed": true
+    },
+    {
+      "name": "structured_ndu.update.0.trial.3.decision_matches",
+      "passed": true
+    },
+    {
+      "name": "structured_ndu.update.0.trial.3.rollback_event",
+      "passed": true
+    },
+    {
+      "name": "structured_ndu.update.0.trial.4.decision_matches",
+      "passed": true
+    },
+    {
+      "name": "structured_ndu.update.0.trial.4.rollback_event",
+      "passed": true
+    },
+    {
+      "name": "structured_ndu.update.0.trial.5.decision_matches",
+      "passed": true
+    },
+    {
+      "name": "structured_ndu.update.0.trial.5.rollback_event",
+      "passed": true
+    },
+    {
+      "name": "structured_ndu.update.0.completion_reference",
+      "passed": true
+    },
+    {
+      "name": "implicit_trace_counts_match",
+      "passed": true
+    },
+    {
+      "name": "baselines_match_result",
+      "passed": true
+    }
+  ],
+  "original_public_files": [
+    {
+      "name": "ARM.original_mean.json",
+      "bytes": 73678,
+      "sha256": "c3abc0b6dcb0d30a5db197b8a7ee3b96b2d001637f1b97a3643a74fc41466015"
+    },
+    {
+      "name": "ARM.original_ndu.json",
+      "bytes": 74130,
+      "sha256": "cd74fe6400cd9a7eddf805189582d18974207084cd31a3960adb7540c0ad10dd"
+    },
+    {
+      "name": "ARM.structured_mean.json",
+      "bytes": 75316,
+      "sha256": "40ca1404ca4bf14de68385bb5d48d8323b291ff6add2aaba07963ac1248ffa85"
+    },
+    {
+      "name": "ARM.structured_ndu.json",
+      "bytes": 75774,
+      "sha256": "a013f105793930cf066ec47892a538860a5a6966312729b22d3aab2deec7c322"
+    },
+    {
+      "name": "BASELINES.json",
+      "bytes": 36854,
+      "sha256": "fc82b1ecb7f7d22e7d48c6f7cf22ce54ddec7fe29aea493a911729347a78e5b5"
+    },
+    {
+      "name": "ENVIRONMENT.json",
+      "bytes": 2389,
+      "sha256": "7e8273232efe46695e43a06402eb7eab2cdeb22cfb6b4bd37ed86488404d124f"
+    },
+    {
+      "name": "EVALUATION.original_mean.final.test.json",
+      "bytes": 6893,
+      "sha256": "aece876b8de01f814c8412a4e0359454d6d8a2f7eb2092d754f0bd24c625fe87"
+    },
+    {
+      "name": "EVALUATION.original_mean.final.validation.json",
+      "bytes": 6883,
+      "sha256": "cb9391ba52da010acf10f1a7b74997d5a8a5879eaaa7ed023bff04e255995865"
+    },
+    {
+      "name": "EVALUATION.original_mean.initial.validation.json",
+      "bytes": 6917,
+      "sha256": "ab43fd404a093bfbb5b28ee6d55d66712745bd93572480531bd960e0b9385834"
+    },
+    {
+      "name": "EVALUATION.original_mean.initial_after_training.test.json",
+      "bytes": 6612,
+      "sha256": "e3ac18e121b679ee63c710d72e65d8b301a70452aa251eb70174ef827e3cbbc3"
+    },
+    {
+      "name": "EVALUATION.original_ndu.final.test.json",
+      "bytes": 6893,
+      "sha256": "8c81115c287d2000e8654ae88926208d2e2066a389d8d35b54722eb03a23dc2b"
+    },
+    {
+      "name": "EVALUATION.original_ndu.final.validation.json",
+      "bytes": 6880,
+      "sha256": "eb40815eba93bff69aee8fe7c7899789465369de1383c9534b4011bda9700f1a"
+    },
+    {
+      "name": "EVALUATION.original_ndu.initial.validation.json",
+      "bytes": 6916,
+      "sha256": "417200429f7c5345342605dedccc3baba7b47326ff85736224c232dbc3927486"
+    },
+    {
+      "name": "EVALUATION.original_ndu.initial_after_training.test.json",
+      "bytes": 6614,
+      "sha256": "290d25920e01db7bad7c399979474c9ba9d12efdffe24d61171e5f0bd60b0e90"
+    },
+    {
+      "name": "EVALUATION.structured_mean.final.test.json",
+      "bytes": 6899,
+      "sha256": "f121ed25535972b7d880fdd4969879d6595974b89a11f148175f76e88177bbe7"
+    },
+    {
+      "name": "EVALUATION.structured_mean.final.validation.json",
+      "bytes": 6889,
+      "sha256": "15390812668ab6d8d60a95ef61cacaa2daef25fc28a1caaaec2f1091630cd0ec"
+    },
+    {
+      "name": "EVALUATION.structured_mean.initial.validation.json",
+      "bytes": 6919,
+      "sha256": "bb20233c6e991291e5d54a1abc34afa6f9b68c3262b59c131b38abc1aee901b3"
+    },
+    {
+      "name": "EVALUATION.structured_mean.initial_after_training.test.json",
+      "bytes": 6614,
+      "sha256": "f0901b918545f1c181e284a817d7c6cacb3520cf82fed8e3502fc3012e7b976f"
+    },
+    {
+      "name": "EVALUATION.structured_ndu.final.test.json",
+      "bytes": 6899,
+      "sha256": "3418b2273ff13aa975e115b019cc7c50ff9ce1eea111c84d55a329061b5465dd"
+    },
+    {
+      "name": "EVALUATION.structured_ndu.final.validation.json",
+      "bytes": 6886,
+      "sha256": "30622914b5eae0f0e273d8686298d7429dc4884cdc62935d90630b00541ee4d4"
+    },
+    {
+      "name": "EVALUATION.structured_ndu.initial.validation.json",
+      "bytes": 6918,
+      "sha256": "519f8770b054115fbab5394fb3f982864c02087619a21497fc12e2197a325b08"
+    },
+    {
+      "name": "EVALUATION.structured_ndu.initial_after_training.test.json",
+      "bytes": 6616,
+      "sha256": "b823a9608871d0930debf6356267fab2df76bc06c7d990adf0812a3727c2b1c1"
+    },
+    {
+      "name": "EVENTS.000.jsonl",
+      "bytes": 2095077,
+      "sha256": "09d77adaf315cbe4c808c4022a3e195e36de7bd56db7640297e85cd9add7cc66"
+    },
+    {
+      "name": "EVENTS.001.jsonl",
+      "bytes": 610456,
+      "sha256": "e54a0413fd30e34abb84d26dcffe46c8227d95806d8c3c0043c62ff6e6a681fe"
+    },
+    {
+      "name": "IMPLICIT_TRACE.json",
+      "bytes": 8089,
+      "sha256": "323a94ffcad8037558e9c8df28b539967e608bc44360ca9d78e9f8d3d93d4a62"
+    },
+    {
+      "name": "INPUT_AFTER.json",
+      "bytes": 1581,
+      "sha256": "efc97c6de664591fe323b64bb33b4ce434ad987f05d7564bcc84012318df50fb"
+    },
+    {
+      "name": "INPUT_BEFORE.json",
+      "bytes": 1581,
+      "sha256": "efc97c6de664591fe323b64bb33b4ce434ad987f05d7564bcc84012318df50fb"
+    },
+    {
+      "name": "NORMALIZED_INPUT_IDENTITIES.json",
+      "bytes": 2283,
+      "sha256": "8d379f01ea8d583778cf66f953103c8a9ee484a66987f0ab1bed3d028f7d2afe"
+    },
+    {
+      "name": "RESULT.json",
+      "bytes": 349880,
+      "sha256": "15c2e3ecd21d1c13442f440e083890e2a610fb7dc15158addef2abbcef8750f4"
+    },
+    {
+      "name": "SOURCE_AFTER.json",
+      "bytes": 6910,
+      "sha256": "cac1eabdd092f7585950418b8f99fee4e27ca6e65eee8dbd97cc5e88314693fa"
+    },
+    {
+      "name": "SOURCE_BEFORE.json",
+      "bytes": 6910,
+      "sha256": "cac1eabdd092f7585950418b8f99fee4e27ca6e65eee8dbd97cc5e88314693fa"
+    }
+  ],
+  "event_rows": 1837,
+  "event_segments": 2,
+  "maximum_retained_event_line_bytes_including_newline": 6026,
+  "phases": {
+    "scalar.replication_preflight": 2,
+    "arm.begin": 4,
+    "prediction.begin": 768,
+    "prediction.finish": 768,
+    "full_distribution.forward_complete": 44,
+    "scalar.value": 59,
+    "scalar.global_cotangents": 4,
+    "model_backward.begin": 64,
+    "model_backward.finish": 64,
+    "global_gradient.complete": 4,
+    "optimizer.direction": 4,
+    "optimizer.trial_decision": 24,
+    "optimizer.trial_rollback": 24,
+    "optimizer.update_complete": 4
+  },
+  "new_model_calls": 0,
+  "new_training_calls": 0,
+  "private_tensor_reads": 0,
+  "production_adoption_authorized": false
+}

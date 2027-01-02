@@ -1,0 +1,2374 @@
+{
+  "schema": "hepta.hia-finite12.original-prefix-terminal.v1",
+  "status": "SCIENTIFIC_DEADLINE_EXPIRED_AFTER_CORE_VERIFICATION_NO_EMIT_NO_EVALUATE",
+  "ROOT_acceptance": "b32c1199f8d18f67bc9b225ea93abcb9718fd18c",
+  "readonly_binding": "644af2544c01d46cb54768db0f866cef71a73724",
+  "concrete_binding": "073f8f6f9f615d48fe8eef6760896ead39bccabe",
+  "original_prepare_carrier": "2adc2112b8b20d5b5c0d9a6089cf33ec21f8f0fe",
+  "complete_prepare_zip_carrier": "112f502e376320b8ed44c5f9f3fc22f3fffd994a",
+  "preparation_control": {
+    "clock": {
+      "affinity": [
+        0
+      ],
+      "as_limit": [
+        536870912,
+        536870912
+      ],
+      "pid": 2,
+      "python": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+      "root": "/tmp/ndu-hia-renderer-finite12-ca8ebade3ce1-v2",
+      "schema": "hepta.hia-finite12.shared-clock.v1",
+      "science_offset_ns": 540000000000,
+      "t0_monotonic_ns": "5460131216351",
+      "t0_wall_ns": "1798790049818480703",
+      "total_offset_ns": 600000000000,
+      "version": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]"
+    },
+    "completed": true,
+    "elapsed_ms": 50332,
+    "failure": {
+      "primary": null,
+      "primary_stage": null,
+      "secondary": [],
+      "secondary_unrecorded": 0
+    },
+    "preparation": {
+      "actual_native_calls": 0,
+      "actual_oracle_work": {
+        "domain_attempts": 48800,
+        "domain_checks": 48800,
+        "normal_returns": 8,
+        "oracle_attempts": 12,
+        "oracle_returns": 12,
+        "rejected_returns": 4,
+        "round_attempts": 19520,
+        "rounded_words": 19520,
+        "search_attempts": 585424,
+        "search_comparisons": 585424
+      },
+      "actual_reference_vm_calls": 0,
+      "adoption_calls": 0,
+      "candidate_source_blob": "13b1c85d7c5228e0a43a3e429e19c73aa51ef4bc",
+      "candidate_source_sha256": "8b7dc8c5647f6c8e45099a73ed574ad0cda301de48d7fa6513d2dd9f4951339a",
+      "cases": [
+        {
+          "candidate_calls": 0,
+          "expected_abi_status": 0,
+          "expected_core_status": 0,
+          "expected_full_buffer_bound": true,
+          "expected_is_observation": false,
+          "expected_observation": {
+            "buffers": [
+              {
+                "argument": 0,
+                "byte_length": 6340,
+                "kind": "readbuf",
+                "sha256": "2712353c0b87b63c42feade53789e91d63a4550ebeb6839925560b5fa600fa0d"
+              },
+              {
+                "argument": 1,
+                "byte_length": 3652,
+                "kind": "mutbuf",
+                "sha256": "bd7e7771597d19efdc340c25c05fec0081e143135b1ce3219fdf8bf95f1117b9"
+              }
+            ],
+            "status": "returned",
+            "values": [
+              0
+            ]
+          },
+          "expected_output": {
+            "bytes": 3652,
+            "path": "cases/00_image_k0/expected_output.bin",
+            "sha256": "bd7e7771597d19efdc340c25c05fec0081e143135b1ce3219fdf8bf95f1117b9"
+          },
+          "index": 0,
+          "initial_output": {
+            "bytes": 3652,
+            "path": "cases/00_image_k0/initial_output.bin",
+            "sha256": "5dc6266eacdd3d718afc8ba2eb37aa0fccc01b3436ba5e5cecc408fdaada0e86"
+          },
+          "input": {
+            "bytes": 6340,
+            "path": "cases/00_image_k0/input.bin",
+            "sha256": "2712353c0b87b63c42feade53789e91d63a4550ebeb6839925560b5fa600fa0d"
+          },
+          "kind": 0,
+          "last_signed_numerator_hex": "0x800002000000000000000000000000000000000000000000000000000000000000000",
+          "maximum_observed_numerator_bits": 277,
+          "maximum_round_error_numerator_hex": "0x0",
+          "n": 784,
+          "name": "image_k0",
+          "oracle_work_after": {
+            "domain_attempts": 1568,
+            "domain_checks": 1568,
+            "normal_returns": 1,
+            "oracle_attempts": 1,
+            "oracle_returns": 1,
+            "rejected_returns": 0,
+            "round_attempts": 784,
+            "rounded_words": 784,
+            "search_attempts": 23511,
+            "search_comparisons": 23511
+          },
+          "oracle_work_before": {
+            "domain_attempts": 0,
+            "domain_checks": 0,
+            "normal_returns": 0,
+            "oracle_attempts": 0,
+            "oracle_returns": 0,
+            "rejected_returns": 0,
+            "round_attempts": 0,
+            "rounded_words": 0,
+            "search_attempts": 0,
+            "search_comparisons": 0
+          },
+          "schema": "hepta.hia-renderer.independent-case-original.v1",
+          "weight_denominator_bits": 127,
+          "weight_numerator_hex": "0x0"
+        },
+        {
+          "candidate_calls": 0,
+          "expected_abi_status": 0,
+          "expected_core_status": 0,
+          "expected_full_buffer_bound": true,
+          "expected_is_observation": false,
+          "expected_observation": {
+            "buffers": [
+              {
+                "argument": 0,
+                "byte_length": 6340,
+                "kind": "readbuf",
+                "sha256": "4549e0a96d532d12b9c251d0bc54599feeff659a07e000664ab33234bca3b871"
+              },
+              {
+                "argument": 1,
+                "byte_length": 3652,
+                "kind": "mutbuf",
+                "sha256": "a4043d6d2bd2b1c26daed9e2def87a9f9ca75519b904eb674510e343a547ada3"
+              }
+            ],
+            "status": "returned",
+            "values": [
+              0
+            ]
+          },
+          "expected_output": {
+            "bytes": 3652,
+            "path": "cases/01_image_kQ/expected_output.bin",
+            "sha256": "a4043d6d2bd2b1c26daed9e2def87a9f9ca75519b904eb674510e343a547ada3"
+          },
+          "index": 1,
+          "initial_output": {
+            "bytes": 3652,
+            "path": "cases/01_image_kQ/initial_output.bin",
+            "sha256": "5dc6266eacdd3d718afc8ba2eb37aa0fccc01b3436ba5e5cecc408fdaada0e86"
+          },
+          "input": {
+            "bytes": 6340,
+            "path": "cases/01_image_kQ/input.bin",
+            "sha256": "4549e0a96d532d12b9c251d0bc54599feeff659a07e000664ab33234bca3b871"
+          },
+          "kind": 0,
+          "last_signed_numerator_hex": "0x800001000000000000000000000000000000000000000000000000000000000000000",
+          "maximum_observed_numerator_bits": 277,
+          "maximum_round_error_numerator_hex": "0x0",
+          "n": 784,
+          "name": "image_kQ",
+          "oracle_work_after": {
+            "domain_attempts": 3136,
+            "domain_checks": 3136,
+            "normal_returns": 2,
+            "oracle_attempts": 2,
+            "oracle_returns": 2,
+            "rejected_returns": 0,
+            "round_attempts": 1568,
+            "rounded_words": 1568,
+            "search_attempts": 47028,
+            "search_comparisons": 47028
+          },
+          "oracle_work_before": {
+            "domain_attempts": 1568,
+            "domain_checks": 1568,
+            "normal_returns": 1,
+            "oracle_attempts": 1,
+            "oracle_returns": 1,
+            "rejected_returns": 0,
+            "round_attempts": 784,
+            "rounded_words": 784,
+            "search_attempts": 23511,
+            "search_comparisons": 23511
+          },
+          "schema": "hepta.hia-renderer.independent-case-original.v1",
+          "weight_denominator_bits": 127,
+          "weight_numerator_hex": "0x80000000000000000000000000000000"
+        },
+        {
+          "candidate_calls": 0,
+          "expected_abi_status": 0,
+          "expected_core_status": 0,
+          "expected_full_buffer_bound": true,
+          "expected_is_observation": false,
+          "expected_observation": {
+            "buffers": [
+              {
+                "argument": 0,
+                "byte_length": 6340,
+                "kind": "readbuf",
+                "sha256": "f2fb8f91c4e0664247b7367d0d5f68b5a6bc84e6cd8e916479cf40764dd4fb65"
+              },
+              {
+                "argument": 1,
+                "byte_length": 3652,
+                "kind": "mutbuf",
+                "sha256": "b3e1ff725caba46dba955af6a9af7d9046fc6edb70845bcf96bae6880dc323a6"
+              }
+            ],
+            "status": "returned",
+            "values": [
+              0
+            ]
+          },
+          "expected_output": {
+            "bytes": 3652,
+            "path": "cases/02_image_half/expected_output.bin",
+            "sha256": "b3e1ff725caba46dba955af6a9af7d9046fc6edb70845bcf96bae6880dc323a6"
+          },
+          "index": 2,
+          "initial_output": {
+            "bytes": 3652,
+            "path": "cases/02_image_half/initial_output.bin",
+            "sha256": "5dc6266eacdd3d718afc8ba2eb37aa0fccc01b3436ba5e5cecc408fdaada0e86"
+          },
+          "input": {
+            "bytes": 6340,
+            "path": "cases/02_image_half/input.bin",
+            "sha256": "f2fb8f91c4e0664247b7367d0d5f68b5a6bc84e6cd8e916479cf40764dd4fb65"
+          },
+          "kind": 0,
+          "last_signed_numerator_hex": "0x800001800000000000000000000000000000000000000000000000000000000000000",
+          "maximum_observed_numerator_bits": 277,
+          "maximum_round_error_numerator_hex": "0x800000000000000000000000000000000000000000000000000000000000000",
+          "n": 784,
+          "name": "image_half",
+          "oracle_work_after": {
+            "domain_attempts": 4704,
+            "domain_checks": 4704,
+            "normal_returns": 3,
+            "oracle_attempts": 3,
+            "oracle_returns": 3,
+            "rejected_returns": 0,
+            "round_attempts": 2352,
+            "rounded_words": 2352,
+            "search_attempts": 70541,
+            "search_comparisons": 70541
+          },
+          "oracle_work_before": {
+            "domain_attempts": 3136,
+            "domain_checks": 3136,
+            "normal_returns": 2,
+            "oracle_attempts": 2,
+            "oracle_returns": 2,
+            "rejected_returns": 0,
+            "round_attempts": 1568,
+            "rounded_words": 1568,
+            "search_attempts": 47028,
+            "search_comparisons": 47028
+          },
+          "schema": "hepta.hia-renderer.independent-case-original.v1",
+          "weight_denominator_bits": 127,
+          "weight_numerator_hex": "0x40000000000000000000000000000000"
+        },
+        {
+          "candidate_calls": 0,
+          "expected_abi_status": 0,
+          "expected_core_status": 0,
+          "expected_full_buffer_bound": true,
+          "expected_is_observation": false,
+          "expected_observation": {
+            "buffers": [
+              {
+                "argument": 0,
+                "byte_length": 6340,
+                "kind": "readbuf",
+                "sha256": "2c3b7d1c6b70003d6331368dd3222885d76e472f163680f6e19d4873309ce0b3"
+              },
+              {
+                "argument": 1,
+                "byte_length": 3652,
+                "kind": "mutbuf",
+                "sha256": "1fea33d56782cf00bc890040516affb5f68815321476742a81713839c9afadfd"
+              }
+            ],
+            "status": "returned",
+            "values": [
+              0
+            ]
+          },
+          "expected_output": {
+            "bytes": 3652,
+            "path": "cases/03_image_full_limb/expected_output.bin",
+            "sha256": "1fea33d56782cf00bc890040516affb5f68815321476742a81713839c9afadfd"
+          },
+          "index": 3,
+          "initial_output": {
+            "bytes": 3652,
+            "path": "cases/03_image_full_limb/initial_output.bin",
+            "sha256": "5dc6266eacdd3d718afc8ba2eb37aa0fccc01b3436ba5e5cecc408fdaada0e86"
+          },
+          "input": {
+            "bytes": 6340,
+            "path": "cases/03_image_full_limb/input.bin",
+            "sha256": "2c3b7d1c6b70003d6331368dd3222885d76e472f163680f6e19d4873309ce0b3"
+          },
+          "kind": 0,
+          "last_signed_numerator_hex": "0x800001db97530eca86421ffdb97530eca864220000000000000000000000000000000",
+          "maximum_observed_numerator_bits": 277,
+          "maximum_round_error_numerator_hex": "0x789abcdef00123456789abcdef0000000000000000000000000000000000000",
+          "n": 784,
+          "name": "image_full_limb",
+          "oracle_work_after": {
+            "domain_attempts": 6272,
+            "domain_checks": 6272,
+            "normal_returns": 4,
+            "oracle_attempts": 4,
+            "oracle_returns": 4,
+            "rejected_returns": 0,
+            "round_attempts": 3136,
+            "rounded_words": 3136,
+            "search_attempts": 94051,
+            "search_comparisons": 94051
+          },
+          "oracle_work_before": {
+            "domain_attempts": 4704,
+            "domain_checks": 4704,
+            "normal_returns": 3,
+            "oracle_attempts": 3,
+            "oracle_returns": 3,
+            "rejected_returns": 0,
+            "round_attempts": 2352,
+            "rounded_words": 2352,
+            "search_attempts": 70541,
+            "search_comparisons": 70541
+          },
+          "schema": "hepta.hia-renderer.independent-case-original.v1",
+          "weight_denominator_bits": 127,
+          "weight_numerator_hex": "0x123456789abcdef00123456789abcdef"
+        },
+        {
+          "candidate_calls": 0,
+          "expected_abi_status": 0,
+          "expected_core_status": 0,
+          "expected_full_buffer_bound": true,
+          "expected_is_observation": false,
+          "expected_observation": {
+            "buffers": [
+              {
+                "argument": 0,
+                "byte_length": 32836,
+                "kind": "readbuf",
+                "sha256": "c97edc80399bd8766f9c3fb34822b19ee3eadb6f18dace778b360645d367f191"
+              },
+              {
+                "argument": 1,
+                "byte_length": 16900,
+                "kind": "mutbuf",
+                "sha256": "947cd9f1e69094b51fa265520fdac16c109ca1c23164933c4f1e689a6d31bc17"
+              }
+            ],
+            "status": "returned",
+            "values": [
+              0
+            ]
+          },
+          "expected_output": {
+            "bytes": 16900,
+            "path": "cases/04_speech_k0/expected_output.bin",
+            "sha256": "947cd9f1e69094b51fa265520fdac16c109ca1c23164933c4f1e689a6d31bc17"
+          },
+          "index": 4,
+          "initial_output": {
+            "bytes": 16900,
+            "path": "cases/04_speech_k0/initial_output.bin",
+            "sha256": "99b142c9cd59a7d4a7a66727ca61bd9462fc44c514eafbd525f36fecbca68bd1"
+          },
+          "input": {
+            "bytes": 32836,
+            "path": "cases/04_speech_k0/input.bin",
+            "sha256": "c97edc80399bd8766f9c3fb34822b19ee3eadb6f18dace778b360645d367f191"
+          },
+          "kind": 1,
+          "last_signed_numerator_hex": "0x800002000000000000000000000000000000000000000000000000000000000000000",
+          "maximum_observed_numerator_bits": 277,
+          "maximum_round_error_numerator_hex": "0x0",
+          "n": 4096,
+          "name": "speech_k0",
+          "oracle_work_after": {
+            "domain_attempts": 14464,
+            "domain_checks": 14464,
+            "normal_returns": 5,
+            "oracle_attempts": 5,
+            "oracle_returns": 5,
+            "rejected_returns": 0,
+            "round_attempts": 7232,
+            "rounded_words": 7232,
+            "search_attempts": 216894,
+            "search_comparisons": 216894
+          },
+          "oracle_work_before": {
+            "domain_attempts": 6272,
+            "domain_checks": 6272,
+            "normal_returns": 4,
+            "oracle_attempts": 4,
+            "oracle_returns": 4,
+            "rejected_returns": 0,
+            "round_attempts": 3136,
+            "rounded_words": 3136,
+            "search_attempts": 94051,
+            "search_comparisons": 94051
+          },
+          "schema": "hepta.hia-renderer.independent-case-original.v1",
+          "weight_denominator_bits": 127,
+          "weight_numerator_hex": "0x0"
+        },
+        {
+          "candidate_calls": 0,
+          "expected_abi_status": 0,
+          "expected_core_status": 0,
+          "expected_full_buffer_bound": true,
+          "expected_is_observation": false,
+          "expected_observation": {
+            "buffers": [
+              {
+                "argument": 0,
+                "byte_length": 32836,
+                "kind": "readbuf",
+                "sha256": "21dd1edf4c693d925b9c2ff9bf98d698925a8848aa1db3f212287072c68b08ed"
+              },
+              {
+                "argument": 1,
+                "byte_length": 16900,
+                "kind": "mutbuf",
+                "sha256": "368d4d3fe1dd32a2f23027dd14aba737ddca4970c50899bba95c73317f9aab2f"
+              }
+            ],
+            "status": "returned",
+            "values": [
+              0
+            ]
+          },
+          "expected_output": {
+            "bytes": 16900,
+            "path": "cases/05_speech_kQ/expected_output.bin",
+            "sha256": "368d4d3fe1dd32a2f23027dd14aba737ddca4970c50899bba95c73317f9aab2f"
+          },
+          "index": 5,
+          "initial_output": {
+            "bytes": 16900,
+            "path": "cases/05_speech_kQ/initial_output.bin",
+            "sha256": "99b142c9cd59a7d4a7a66727ca61bd9462fc44c514eafbd525f36fecbca68bd1"
+          },
+          "input": {
+            "bytes": 32836,
+            "path": "cases/05_speech_kQ/input.bin",
+            "sha256": "21dd1edf4c693d925b9c2ff9bf98d698925a8848aa1db3f212287072c68b08ed"
+          },
+          "kind": 1,
+          "last_signed_numerator_hex": "-0x800001000000000000000000000000000000000000000000000000000000000000000",
+          "maximum_observed_numerator_bits": 277,
+          "maximum_round_error_numerator_hex": "0x0",
+          "n": 4096,
+          "name": "speech_kQ",
+          "oracle_work_after": {
+            "domain_attempts": 22656,
+            "domain_checks": 22656,
+            "normal_returns": 6,
+            "oracle_attempts": 6,
+            "oracle_returns": 6,
+            "rejected_returns": 0,
+            "round_attempts": 11328,
+            "rounded_words": 11328,
+            "search_attempts": 339750,
+            "search_comparisons": 339750
+          },
+          "oracle_work_before": {
+            "domain_attempts": 14464,
+            "domain_checks": 14464,
+            "normal_returns": 5,
+            "oracle_attempts": 5,
+            "oracle_returns": 5,
+            "rejected_returns": 0,
+            "round_attempts": 7232,
+            "rounded_words": 7232,
+            "search_attempts": 216894,
+            "search_comparisons": 216894
+          },
+          "schema": "hepta.hia-renderer.independent-case-original.v1",
+          "weight_denominator_bits": 127,
+          "weight_numerator_hex": "0x80000000000000000000000000000000"
+        },
+        {
+          "candidate_calls": 0,
+          "expected_abi_status": 0,
+          "expected_core_status": 0,
+          "expected_full_buffer_bound": true,
+          "expected_is_observation": false,
+          "expected_observation": {
+            "buffers": [
+              {
+                "argument": 0,
+                "byte_length": 32836,
+                "kind": "readbuf",
+                "sha256": "4da4fff9c4a57301adb444c82ec30998eefa8d37d74cf9fd7ddc7262e17c9c05"
+              },
+              {
+                "argument": 1,
+                "byte_length": 16900,
+                "kind": "mutbuf",
+                "sha256": "c3091dbd6258a4d76ddbd5f0759ad97dbd89752ecef20f86be49536acd4491b1"
+              }
+            ],
+            "status": "returned",
+            "values": [
+              0
+            ]
+          },
+          "expected_output": {
+            "bytes": 16900,
+            "path": "cases/06_speech_half/expected_output.bin",
+            "sha256": "c3091dbd6258a4d76ddbd5f0759ad97dbd89752ecef20f86be49536acd4491b1"
+          },
+          "index": 6,
+          "initial_output": {
+            "bytes": 16900,
+            "path": "cases/06_speech_half/initial_output.bin",
+            "sha256": "99b142c9cd59a7d4a7a66727ca61bd9462fc44c514eafbd525f36fecbca68bd1"
+          },
+          "input": {
+            "bytes": 32836,
+            "path": "cases/06_speech_half/input.bin",
+            "sha256": "4da4fff9c4a57301adb444c82ec30998eefa8d37d74cf9fd7ddc7262e17c9c05"
+          },
+          "kind": 1,
+          "last_signed_numerator_hex": "0x800000000000000000000000000000000000000000000000000000000000000",
+          "maximum_observed_numerator_bits": 277,
+          "maximum_round_error_numerator_hex": "0x800000000000000000000000000000000000000000000000000000000000000",
+          "n": 4096,
+          "name": "speech_half",
+          "oracle_work_after": {
+            "domain_attempts": 30848,
+            "domain_checks": 30848,
+            "normal_returns": 7,
+            "oracle_attempts": 7,
+            "oracle_returns": 7,
+            "rejected_returns": 0,
+            "round_attempts": 15424,
+            "rounded_words": 15424,
+            "search_attempts": 462581,
+            "search_comparisons": 462581
+          },
+          "oracle_work_before": {
+            "domain_attempts": 22656,
+            "domain_checks": 22656,
+            "normal_returns": 6,
+            "oracle_attempts": 6,
+            "oracle_returns": 6,
+            "rejected_returns": 0,
+            "round_attempts": 11328,
+            "rounded_words": 11328,
+            "search_attempts": 339750,
+            "search_comparisons": 339750
+          },
+          "schema": "hepta.hia-renderer.independent-case-original.v1",
+          "weight_denominator_bits": 127,
+          "weight_numerator_hex": "0x40000000000000000000000000000000"
+        },
+        {
+          "candidate_calls": 0,
+          "expected_abi_status": 0,
+          "expected_core_status": 0,
+          "expected_full_buffer_bound": true,
+          "expected_is_observation": false,
+          "expected_observation": {
+            "buffers": [
+              {
+                "argument": 0,
+                "byte_length": 32836,
+                "kind": "readbuf",
+                "sha256": "eab4ddb59322ac1ea79cfa1de4545ffd157bf61e060c8bf166eb84619a17e23e"
+              },
+              {
+                "argument": 1,
+                "byte_length": 16900,
+                "kind": "mutbuf",
+                "sha256": "206d1ae1bb26a9fc38c56adf81da4c1ea679abbd06569e86ca8cecc9c93c6889"
+              }
+            ],
+            "status": "returned",
+            "values": [
+              0
+            ]
+          },
+          "expected_output": {
+            "bytes": 16900,
+            "path": "cases/07_speech_full_limb/expected_output.bin",
+            "sha256": "206d1ae1bb26a9fc38c56adf81da4c1ea679abbd06569e86ca8cecc9c93c6889"
+          },
+          "index": 7,
+          "initial_output": {
+            "bytes": 16900,
+            "path": "cases/07_speech_full_limb/initial_output.bin",
+            "sha256": "99b142c9cd59a7d4a7a66727ca61bd9462fc44c514eafbd525f36fecbca68bd1"
+          },
+          "input": {
+            "bytes": 32836,
+            "path": "cases/07_speech_full_limb/input.bin",
+            "sha256": "eab4ddb59322ac1ea79cfa1de4545ffd157bf61e060c8bf166eb84619a17e23e"
+          },
+          "kind": 1,
+          "last_signed_numerator_hex": "0x5b9754a1907f6e7f907fd52a1907f6e7f92c660000000000000000000000000000000",
+          "maximum_observed_numerator_bits": 277,
+          "maximum_round_error_numerator_hex": "0x7f6e5d4c1e3d539b07f6e5d4c0c07a673e93e93fa6029c3e93e93e93fa614d0",
+          "n": 4096,
+          "name": "speech_full_limb",
+          "oracle_work_after": {
+            "domain_attempts": 39040,
+            "domain_checks": 39040,
+            "normal_returns": 8,
+            "oracle_attempts": 8,
+            "oracle_returns": 8,
+            "rejected_returns": 0,
+            "round_attempts": 19520,
+            "rounded_words": 19520,
+            "search_attempts": 585424,
+            "search_comparisons": 585424
+          },
+          "oracle_work_before": {
+            "domain_attempts": 30848,
+            "domain_checks": 30848,
+            "normal_returns": 7,
+            "oracle_attempts": 7,
+            "oracle_returns": 7,
+            "rejected_returns": 0,
+            "round_attempts": 15424,
+            "rounded_words": 15424,
+            "search_attempts": 462581,
+            "search_comparisons": 462581
+          },
+          "schema": "hepta.hia-renderer.independent-case-original.v1",
+          "weight_denominator_bits": 127,
+          "weight_numerator_hex": "0x123456789abcdef00123456789abcdef"
+        },
+        {
+          "candidate_calls": 0,
+          "expected_abi_status": 0,
+          "expected_core_status": 11,
+          "expected_full_buffer_bound": true,
+          "expected_is_observation": false,
+          "expected_observation": {
+            "buffers": [
+              {
+                "argument": 0,
+                "byte_length": 6340,
+                "kind": "readbuf",
+                "sha256": "a56760a7cec0410d93f37cd94db61c0dd464a8847a1c1432d3205f32888118c1"
+              },
+              {
+                "argument": 1,
+                "byte_length": 3652,
+                "kind": "mutbuf",
+                "sha256": "998f22d2b1c935f63dcb2bc28a33b7eda4fe7ed29a6d57af838a9f4a35c1fc1c"
+              }
+            ],
+            "status": "returned",
+            "values": [
+              11
+            ]
+          },
+          "expected_output": {
+            "bytes": 3652,
+            "path": "cases/08_image_negative_last/expected_output.bin",
+            "sha256": "998f22d2b1c935f63dcb2bc28a33b7eda4fe7ed29a6d57af838a9f4a35c1fc1c"
+          },
+          "index": 8,
+          "initial_output": {
+            "bytes": 3652,
+            "path": "cases/08_image_negative_last/initial_output.bin",
+            "sha256": "998f22d2b1c935f63dcb2bc28a33b7eda4fe7ed29a6d57af838a9f4a35c1fc1c"
+          },
+          "input": {
+            "bytes": 6340,
+            "path": "cases/08_image_negative_last/input.bin",
+            "sha256": "a56760a7cec0410d93f37cd94db61c0dd464a8847a1c1432d3205f32888118c1"
+          },
+          "kind": 0,
+          "last_signed_numerator_hex": null,
+          "maximum_observed_numerator_bits": 0,
+          "maximum_round_error_numerator_hex": null,
+          "n": 784,
+          "name": "image_negative_last",
+          "oracle_work_after": {
+            "domain_attempts": 40608,
+            "domain_checks": 40608,
+            "normal_returns": 8,
+            "oracle_attempts": 9,
+            "oracle_returns": 9,
+            "rejected_returns": 1,
+            "round_attempts": 19520,
+            "rounded_words": 19520,
+            "search_attempts": 585424,
+            "search_comparisons": 585424
+          },
+          "oracle_work_before": {
+            "domain_attempts": 39040,
+            "domain_checks": 39040,
+            "normal_returns": 8,
+            "oracle_attempts": 8,
+            "oracle_returns": 8,
+            "rejected_returns": 0,
+            "round_attempts": 19520,
+            "rounded_words": 19520,
+            "search_attempts": 585424,
+            "search_comparisons": 585424
+          },
+          "schema": "hepta.hia-renderer.independent-case-original.v1",
+          "weight_denominator_bits": 127,
+          "weight_numerator_hex": "0x40000000000000000000000000000000"
+        },
+        {
+          "candidate_calls": 0,
+          "expected_abi_status": 0,
+          "expected_core_status": 11,
+          "expected_full_buffer_bound": true,
+          "expected_is_observation": false,
+          "expected_observation": {
+            "buffers": [
+              {
+                "argument": 0,
+                "byte_length": 32836,
+                "kind": "readbuf",
+                "sha256": "262d86b259f74b89f06346292e7fb3667151ae65874c3914da1bf5c0b39293dc"
+              },
+              {
+                "argument": 1,
+                "byte_length": 16900,
+                "kind": "mutbuf",
+                "sha256": "a085ac7238573c6cb0980e24594fc04873d602c06f2ad4c087c2e662d45fa628"
+              }
+            ],
+            "status": "returned",
+            "values": [
+              11
+            ]
+          },
+          "expected_output": {
+            "bytes": 16900,
+            "path": "cases/09_speech_nan_last/expected_output.bin",
+            "sha256": "a085ac7238573c6cb0980e24594fc04873d602c06f2ad4c087c2e662d45fa628"
+          },
+          "index": 9,
+          "initial_output": {
+            "bytes": 16900,
+            "path": "cases/09_speech_nan_last/initial_output.bin",
+            "sha256": "a085ac7238573c6cb0980e24594fc04873d602c06f2ad4c087c2e662d45fa628"
+          },
+          "input": {
+            "bytes": 32836,
+            "path": "cases/09_speech_nan_last/input.bin",
+            "sha256": "262d86b259f74b89f06346292e7fb3667151ae65874c3914da1bf5c0b39293dc"
+          },
+          "kind": 1,
+          "last_signed_numerator_hex": null,
+          "maximum_observed_numerator_bits": 0,
+          "maximum_round_error_numerator_hex": null,
+          "n": 4096,
+          "name": "speech_nan_last",
+          "oracle_work_after": {
+            "domain_attempts": 48800,
+            "domain_checks": 48800,
+            "normal_returns": 8,
+            "oracle_attempts": 10,
+            "oracle_returns": 10,
+            "rejected_returns": 2,
+            "round_attempts": 19520,
+            "rounded_words": 19520,
+            "search_attempts": 585424,
+            "search_comparisons": 585424
+          },
+          "oracle_work_before": {
+            "domain_attempts": 40608,
+            "domain_checks": 40608,
+            "normal_returns": 8,
+            "oracle_attempts": 9,
+            "oracle_returns": 9,
+            "rejected_returns": 1,
+            "round_attempts": 19520,
+            "rounded_words": 19520,
+            "search_attempts": 585424,
+            "search_comparisons": 585424
+          },
+          "schema": "hepta.hia-renderer.independent-case-original.v1",
+          "weight_denominator_bits": 127,
+          "weight_numerator_hex": "0x40000000000000000000000000000000"
+        },
+        {
+          "candidate_calls": 0,
+          "expected_abi_status": 0,
+          "expected_core_status": 10,
+          "expected_full_buffer_bound": true,
+          "expected_is_observation": false,
+          "expected_observation": {
+            "buffers": [
+              {
+                "argument": 0,
+                "byte_length": 6340,
+                "kind": "readbuf",
+                "sha256": "fe545e0a3588ae247e9a894a0ab958ee1c0712be2c193b1ab2bdff19dea31c92"
+              },
+              {
+                "argument": 1,
+                "byte_length": 3652,
+                "kind": "mutbuf",
+                "sha256": "998f22d2b1c935f63dcb2bc28a33b7eda4fe7ed29a6d57af838a9f4a35c1fc1c"
+              }
+            ],
+            "status": "returned",
+            "values": [
+              10
+            ]
+          },
+          "expected_output": {
+            "bytes": 3652,
+            "path": "cases/10_image_k_over_Q/expected_output.bin",
+            "sha256": "998f22d2b1c935f63dcb2bc28a33b7eda4fe7ed29a6d57af838a9f4a35c1fc1c"
+          },
+          "index": 10,
+          "initial_output": {
+            "bytes": 3652,
+            "path": "cases/10_image_k_over_Q/initial_output.bin",
+            "sha256": "998f22d2b1c935f63dcb2bc28a33b7eda4fe7ed29a6d57af838a9f4a35c1fc1c"
+          },
+          "input": {
+            "bytes": 6340,
+            "path": "cases/10_image_k_over_Q/input.bin",
+            "sha256": "fe545e0a3588ae247e9a894a0ab958ee1c0712be2c193b1ab2bdff19dea31c92"
+          },
+          "kind": 0,
+          "last_signed_numerator_hex": null,
+          "maximum_observed_numerator_bits": 0,
+          "maximum_round_error_numerator_hex": null,
+          "n": 784,
+          "name": "image_k_over_Q",
+          "oracle_work_after": {
+            "domain_attempts": 48800,
+            "domain_checks": 48800,
+            "normal_returns": 8,
+            "oracle_attempts": 11,
+            "oracle_returns": 11,
+            "rejected_returns": 3,
+            "round_attempts": 19520,
+            "rounded_words": 19520,
+            "search_attempts": 585424,
+            "search_comparisons": 585424
+          },
+          "oracle_work_before": {
+            "domain_attempts": 48800,
+            "domain_checks": 48800,
+            "normal_returns": 8,
+            "oracle_attempts": 10,
+            "oracle_returns": 10,
+            "rejected_returns": 2,
+            "round_attempts": 19520,
+            "rounded_words": 19520,
+            "search_attempts": 585424,
+            "search_comparisons": 585424
+          },
+          "schema": "hepta.hia-renderer.independent-case-original.v1",
+          "weight_denominator_bits": 127,
+          "weight_numerator_hex": "0x80000000000000000000000000000001"
+        },
+        {
+          "candidate_calls": 0,
+          "expected_abi_status": 0,
+          "expected_core_status": 10,
+          "expected_full_buffer_bound": true,
+          "expected_is_observation": false,
+          "expected_observation": {
+            "buffers": [
+              {
+                "argument": 0,
+                "byte_length": 32836,
+                "kind": "readbuf",
+                "sha256": "d97000a5fe2bf1ec650734c895fcd4f93a45ae92519adb5ee4961401d0ddaca2"
+              },
+              {
+                "argument": 1,
+                "byte_length": 16900,
+                "kind": "mutbuf",
+                "sha256": "a085ac7238573c6cb0980e24594fc04873d602c06f2ad4c087c2e662d45fa628"
+              }
+            ],
+            "status": "returned",
+            "values": [
+              10
+            ]
+          },
+          "expected_output": {
+            "bytes": 16900,
+            "path": "cases/11_speech_padding_nonzero/expected_output.bin",
+            "sha256": "a085ac7238573c6cb0980e24594fc04873d602c06f2ad4c087c2e662d45fa628"
+          },
+          "index": 11,
+          "initial_output": {
+            "bytes": 16900,
+            "path": "cases/11_speech_padding_nonzero/initial_output.bin",
+            "sha256": "a085ac7238573c6cb0980e24594fc04873d602c06f2ad4c087c2e662d45fa628"
+          },
+          "input": {
+            "bytes": 32836,
+            "path": "cases/11_speech_padding_nonzero/input.bin",
+            "sha256": "d97000a5fe2bf1ec650734c895fcd4f93a45ae92519adb5ee4961401d0ddaca2"
+          },
+          "kind": 1,
+          "last_signed_numerator_hex": null,
+          "maximum_observed_numerator_bits": 0,
+          "maximum_round_error_numerator_hex": null,
+          "n": 4096,
+          "name": "speech_padding_nonzero",
+          "oracle_work_after": {
+            "domain_attempts": 48800,
+            "domain_checks": 48800,
+            "normal_returns": 8,
+            "oracle_attempts": 12,
+            "oracle_returns": 12,
+            "rejected_returns": 4,
+            "round_attempts": 19520,
+            "rounded_words": 19520,
+            "search_attempts": 585424,
+            "search_comparisons": 585424
+          },
+          "oracle_work_before": {
+            "domain_attempts": 48800,
+            "domain_checks": 48800,
+            "normal_returns": 8,
+            "oracle_attempts": 11,
+            "oracle_returns": 11,
+            "rejected_returns": 3,
+            "round_attempts": 19520,
+            "rounded_words": 19520,
+            "search_attempts": 585424,
+            "search_comparisons": 585424
+          },
+          "schema": "hepta.hia-renderer.independent-case-original.v1",
+          "weight_denominator_bits": 127,
+          "weight_numerator_hex": "0x40000000000000000000000000000000"
+        }
+      ],
+      "checkpoint_attempts_before_this_receipt": 654531,
+      "cost_policy": {
+        "bytes": 188,
+        "path": "COST_POLICY.json",
+        "sha256": "4d4163dce701abe840ffbddafe5926809f71476a9276b55f9c0d80e432a1f93f"
+      },
+      "declared_source_identity_is_runtime_attestation": false,
+      "expected_bytes_are_actual_native_capture": false,
+      "fixture_source_blob": "e91b81afaa08b17f0232c21a098596bc8d5fdd9b",
+      "objective": {
+        "bytes": 182,
+        "path": "OBJECTIVE.json",
+        "sha256": "b8b1541b217f68c236ab5e814d778216fb431a5857d2247e94ca56a558be30b1"
+      },
+      "oracle_source_blob": "17d9938f9ba520b0e466a2fb014fa007540ae1f8",
+      "planned_hia_evaluations": 1,
+      "planned_measured_native_calls": 24,
+      "planned_native_calls": 24,
+      "planned_reference_vm_calls": 24,
+      "preparation_cpu_ns_through_receipt_construction": "2770072320",
+      "preparation_wall_ns_through_receipt_construction": "2772119048",
+      "records_before_this_receipt": [
+        {
+          "bytes": 6340,
+          "path": "cases/00_image_k0/input.bin",
+          "sha256": "2712353c0b87b63c42feade53789e91d63a4550ebeb6839925560b5fa600fa0d"
+        },
+        {
+          "bytes": 3652,
+          "path": "cases/00_image_k0/initial_output.bin",
+          "sha256": "5dc6266eacdd3d718afc8ba2eb37aa0fccc01b3436ba5e5cecc408fdaada0e86"
+        },
+        {
+          "bytes": 3652,
+          "path": "cases/00_image_k0/expected_output.bin",
+          "sha256": "bd7e7771597d19efdc340c25c05fec0081e143135b1ce3219fdf8bf95f1117b9"
+        },
+        {
+          "bytes": 1708,
+          "path": "cases/00_image_k0/ORACLE.json",
+          "sha256": "654f98be2126b3842996fd643cb16f1407cbb0b78a17a375700905d1a45cd574"
+        },
+        {
+          "bytes": 6340,
+          "path": "cases/01_image_kQ/input.bin",
+          "sha256": "4549e0a96d532d12b9c251d0bc54599feeff659a07e000664ab33234bca3b871"
+        },
+        {
+          "bytes": 3652,
+          "path": "cases/01_image_kQ/initial_output.bin",
+          "sha256": "5dc6266eacdd3d718afc8ba2eb37aa0fccc01b3436ba5e5cecc408fdaada0e86"
+        },
+        {
+          "bytes": 3652,
+          "path": "cases/01_image_kQ/expected_output.bin",
+          "sha256": "a4043d6d2bd2b1c26daed9e2def87a9f9ca75519b904eb674510e343a547ada3"
+        },
+        {
+          "bytes": 1759,
+          "path": "cases/01_image_kQ/ORACLE.json",
+          "sha256": "5525053c6c9e72d9f0f650d6b3a36ec58336c6461249e3d85f2d7860278436d3"
+        },
+        {
+          "bytes": 6340,
+          "path": "cases/02_image_half/input.bin",
+          "sha256": "f2fb8f91c4e0664247b7367d0d5f68b5a6bc84e6cd8e916479cf40764dd4fb65"
+        },
+        {
+          "bytes": 3652,
+          "path": "cases/02_image_half/initial_output.bin",
+          "sha256": "5dc6266eacdd3d718afc8ba2eb37aa0fccc01b3436ba5e5cecc408fdaada0e86"
+        },
+        {
+          "bytes": 3652,
+          "path": "cases/02_image_half/expected_output.bin",
+          "sha256": "b3e1ff725caba46dba955af6a9af7d9046fc6edb70845bcf96bae6880dc323a6"
+        },
+        {
+          "bytes": 1831,
+          "path": "cases/02_image_half/ORACLE.json",
+          "sha256": "78f12c78f570c2e19f3f973ebdd90c9f5aaf103460ce83e935f9fed0ad641e01"
+        },
+        {
+          "bytes": 6340,
+          "path": "cases/03_image_full_limb/input.bin",
+          "sha256": "2c3b7d1c6b70003d6331368dd3222885d76e472f163680f6e19d4873309ce0b3"
+        },
+        {
+          "bytes": 3652,
+          "path": "cases/03_image_full_limb/initial_output.bin",
+          "sha256": "5dc6266eacdd3d718afc8ba2eb37aa0fccc01b3436ba5e5cecc408fdaada0e86"
+        },
+        {
+          "bytes": 3652,
+          "path": "cases/03_image_full_limb/expected_output.bin",
+          "sha256": "1fea33d56782cf00bc890040516affb5f68815321476742a81713839c9afadfd"
+        },
+        {
+          "bytes": 1851,
+          "path": "cases/03_image_full_limb/ORACLE.json",
+          "sha256": "b6d215fbcdac46aef83145e3edb4399f9cfb21f9f00b129ab3e6ab35d98572c6"
+        },
+        {
+          "bytes": 32836,
+          "path": "cases/04_speech_k0/input.bin",
+          "sha256": "c97edc80399bd8766f9c3fb34822b19ee3eadb6f18dace778b360645d367f191"
+        },
+        {
+          "bytes": 16900,
+          "path": "cases/04_speech_k0/initial_output.bin",
+          "sha256": "99b142c9cd59a7d4a7a66727ca61bd9462fc44c514eafbd525f36fecbca68bd1"
+        },
+        {
+          "bytes": 16900,
+          "path": "cases/04_speech_k0/expected_output.bin",
+          "sha256": "947cd9f1e69094b51fa265520fdac16c109ca1c23164933c4f1e689a6d31bc17"
+        },
+        {
+          "bytes": 1744,
+          "path": "cases/04_speech_k0/ORACLE.json",
+          "sha256": "98581bbb1f3ce449f3802cd1b5b5321360e33ac9172729311e7264527b22ea6d"
+        },
+        {
+          "bytes": 32836,
+          "path": "cases/05_speech_kQ/input.bin",
+          "sha256": "21dd1edf4c693d925b9c2ff9bf98d698925a8848aa1db3f212287072c68b08ed"
+        },
+        {
+          "bytes": 16900,
+          "path": "cases/05_speech_kQ/initial_output.bin",
+          "sha256": "99b142c9cd59a7d4a7a66727ca61bd9462fc44c514eafbd525f36fecbca68bd1"
+        },
+        {
+          "bytes": 16900,
+          "path": "cases/05_speech_kQ/expected_output.bin",
+          "sha256": "368d4d3fe1dd32a2f23027dd14aba737ddca4970c50899bba95c73317f9aab2f"
+        },
+        {
+          "bytes": 1782,
+          "path": "cases/05_speech_kQ/ORACLE.json",
+          "sha256": "6ab0e2259ef27efb8de8164c5665ede4b23afe8065077bb17fe9b13ee26ec9b1"
+        },
+        {
+          "bytes": 32836,
+          "path": "cases/06_speech_half/input.bin",
+          "sha256": "4da4fff9c4a57301adb444c82ec30998eefa8d37d74cf9fd7ddc7262e17c9c05"
+        },
+        {
+          "bytes": 16900,
+          "path": "cases/06_speech_half/initial_output.bin",
+          "sha256": "99b142c9cd59a7d4a7a66727ca61bd9462fc44c514eafbd525f36fecbca68bd1"
+        },
+        {
+          "bytes": 16900,
+          "path": "cases/06_speech_half/expected_output.bin",
+          "sha256": "c3091dbd6258a4d76ddbd5f0759ad97dbd89752ecef20f86be49536acd4491b1"
+        },
+        {
+          "bytes": 1847,
+          "path": "cases/06_speech_half/ORACLE.json",
+          "sha256": "c65390bd95f6b831f785d8c0aca09eab0a1a378edd9fec752d86a2954a5339b6"
+        },
+        {
+          "bytes": 32836,
+          "path": "cases/07_speech_full_limb/input.bin",
+          "sha256": "eab4ddb59322ac1ea79cfa1de4545ffd157bf61e060c8bf166eb84619a17e23e"
+        },
+        {
+          "bytes": 16900,
+          "path": "cases/07_speech_full_limb/initial_output.bin",
+          "sha256": "99b142c9cd59a7d4a7a66727ca61bd9462fc44c514eafbd525f36fecbca68bd1"
+        },
+        {
+          "bytes": 16900,
+          "path": "cases/07_speech_full_limb/expected_output.bin",
+          "sha256": "206d1ae1bb26a9fc38c56adf81da4c1ea679abbd06569e86ca8cecc9c93c6889"
+        },
+        {
+          "bytes": 1873,
+          "path": "cases/07_speech_full_limb/ORACLE.json",
+          "sha256": "344aa8cfc2f27464c7f0d9b5c349a1134c4f8764c2fde20e0ec34337700f3ccb"
+        },
+        {
+          "bytes": 6340,
+          "path": "cases/08_image_negative_last/input.bin",
+          "sha256": "a56760a7cec0410d93f37cd94db61c0dd464a8847a1c1432d3205f32888118c1"
+        },
+        {
+          "bytes": 3652,
+          "path": "cases/08_image_negative_last/initial_output.bin",
+          "sha256": "998f22d2b1c935f63dcb2bc28a33b7eda4fe7ed29a6d57af838a9f4a35c1fc1c"
+        },
+        {
+          "bytes": 3652,
+          "path": "cases/08_image_negative_last/expected_output.bin",
+          "sha256": "998f22d2b1c935f63dcb2bc28a33b7eda4fe7ed29a6d57af838a9f4a35c1fc1c"
+        },
+        {
+          "bytes": 1747,
+          "path": "cases/08_image_negative_last/ORACLE.json",
+          "sha256": "7ff39e935a35ef6f13897b5e726806540c4c15d64b5d00d937a3e14e7249da4f"
+        },
+        {
+          "bytes": 32836,
+          "path": "cases/09_speech_nan_last/input.bin",
+          "sha256": "262d86b259f74b89f06346292e7fb3667151ae65874c3914da1bf5c0b39293dc"
+        },
+        {
+          "bytes": 16900,
+          "path": "cases/09_speech_nan_last/initial_output.bin",
+          "sha256": "a085ac7238573c6cb0980e24594fc04873d602c06f2ad4c087c2e662d45fa628"
+        },
+        {
+          "bytes": 16900,
+          "path": "cases/09_speech_nan_last/expected_output.bin",
+          "sha256": "a085ac7238573c6cb0980e24594fc04873d602c06f2ad4c087c2e662d45fa628"
+        },
+        {
+          "bytes": 1739,
+          "path": "cases/09_speech_nan_last/ORACLE.json",
+          "sha256": "4d427f110f4b47d2f4aeea462da9e4c3db6d891fa245953a7935192f759fc4e8"
+        },
+        {
+          "bytes": 6340,
+          "path": "cases/10_image_k_over_Q/input.bin",
+          "sha256": "fe545e0a3588ae247e9a894a0ab958ee1c0712be2c193b1ab2bdff19dea31c92"
+        },
+        {
+          "bytes": 3652,
+          "path": "cases/10_image_k_over_Q/initial_output.bin",
+          "sha256": "998f22d2b1c935f63dcb2bc28a33b7eda4fe7ed29a6d57af838a9f4a35c1fc1c"
+        },
+        {
+          "bytes": 3652,
+          "path": "cases/10_image_k_over_Q/expected_output.bin",
+          "sha256": "998f22d2b1c935f63dcb2bc28a33b7eda4fe7ed29a6d57af838a9f4a35c1fc1c"
+        },
+        {
+          "bytes": 1732,
+          "path": "cases/10_image_k_over_Q/ORACLE.json",
+          "sha256": "1c1580a6bf494a9f7a5fbc25de6489a032adf3f1a0d90af1f1f0fef0498f33ef"
+        },
+        {
+          "bytes": 32836,
+          "path": "cases/11_speech_padding_nonzero/input.bin",
+          "sha256": "d97000a5fe2bf1ec650734c895fcd4f93a45ae92519adb5ee4961401d0ddaca2"
+        },
+        {
+          "bytes": 16900,
+          "path": "cases/11_speech_padding_nonzero/initial_output.bin",
+          "sha256": "a085ac7238573c6cb0980e24594fc04873d602c06f2ad4c087c2e662d45fa628"
+        },
+        {
+          "bytes": 16900,
+          "path": "cases/11_speech_padding_nonzero/expected_output.bin",
+          "sha256": "a085ac7238573c6cb0980e24594fc04873d602c06f2ad4c087c2e662d45fa628"
+        },
+        {
+          "bytes": 1770,
+          "path": "cases/11_speech_padding_nonzero/ORACLE.json",
+          "sha256": "045d4c832136b66a4fda27885fdf6fa1f10175623d781e8563ddfed525cf379e"
+        },
+        {
+          "bytes": 717778,
+          "path": "WORKLOAD.json",
+          "sha256": "90b9276220ecdca0f3c8d6cfcd0eb9f2f924eacf9eb4630f90c83161ea9bda41"
+        },
+        {
+          "bytes": 182,
+          "path": "OBJECTIVE.json",
+          "sha256": "b8b1541b217f68c236ab5e814d778216fb431a5857d2247e94ca56a558be30b1"
+        },
+        {
+          "bytes": 188,
+          "path": "COST_POLICY.json",
+          "sha256": "4d4163dce701abe840ffbddafe5926809f71476a9276b55f9c0d80e432a1f93f"
+        }
+      ],
+      "retention_returns_before_this_receipt": 51,
+      "schema": "hepta.hia-renderer.workload-preparation.v1",
+      "source_acceptance_blob": "cb8ec6f979c2ffda7cea892a350311e7052b704b",
+      "warmup_calls": 0,
+      "workload": {
+        "bytes": 717778,
+        "path": "WORKLOAD.json",
+        "sha256": "90b9276220ecdca0f3c8d6cfcd0eb9f2f924eacf9eb4630f90c83161ea9bda41"
+      },
+      "workload_external_snapshot_bytes": 358368
+    }
+  },
+  "workload_transfer": {
+    "expected_version": "absent",
+    "host": "x230",
+    "path": "/home/qian/hepta-hia-faa85-v4-c81-r1/inputs/ndu-exact-dyadic-renderer12-ca8ebade3ce1-v2-workload.json",
+    "actual": {
+      "mode": 384,
+      "sha256": "90b9276220ecdca0f3c8d6cfcd0eb9f2f924eacf9eb4630f90c83161ea9bda41",
+      "size": 717778,
+      "version": "2053:3978432:717778:1798790174286739257:1798790174289739256",
+      "written": 717778
+    }
+  },
+  "calls": [
+    {
+      "name": "source",
+      "arguments": {
+        "artifact_profile": {
+          "id": "hia-artifact-v1",
+          "sha256": "446331ac5e87a161a49a3df0330aabf3d38273b481c4637ebc15ff28635c1d1a"
+        },
+        "catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+        "request_key": "ndu-hia-renderer12-ca8ebade3ce1-v2-source",
+        "source": {
+          "kind": "utf8",
+          "text": "hia-asm.v1 hepta.hia.program.v9 exact_dyadic_is_renderer_v2\nfn dr_load32_ro(v0:readbuf,v1:usize) -> (u64) effects(read,trap) entry(entry)\nblock entry(v0:readbuf,v1:usize)\n  v2:u64 = buffer.load.u64.le(v0,v1)\n  v3:u64 = const() {\"value\":4294967295}\n  v4:u64 = bit.and(v2,v3)\n  ret(v4)\nend\n\nfn dr_load32_rw(v0:mutbuf,v1:usize) -> (u64) effects(read,trap) entry(entry)\nblock entry(v0:mutbuf,v1:usize)\n  v2:u64 = buffer.load.u64.le(v0,v1)\n  v3:u64 = const() {\"value\":4294967295}\n  v4:u64 = bit.and(v2,v3)\n  ret(v4)\nend\n\nfn dr_store32(v0:mutbuf,v1:usize,v2:u64) -> (u32) effects(read,write,trap) entry(entry)\nblock entry(v0:mutbuf,v1:usize,v2:u64)\n  v3:u64 = buffer.load.u64.le(v0,v1)\n  v4:u64 = const() {\"value\":32}\n  v5:u64 = int.shr.checked(v3,v4)\n  v6:u64 = int.shl.checked(v5,v4)\n  v7:u64 = bit.or(v6,v2)\n  _ = buffer.store.u64.le(v0,v1,v7)\n  v8:u32 = const() {\"value\":0}\n  ret(v8)\nend\n\nfn dr_limb(v0:mutbuf,v1:usize,v2:usize) -> (u64) effects(read,trap) entry(entry)\nblock entry(v0:mutbuf,v1:usize,v2:usize)\n  v3:usize = const() {\"value\":8}\n  v4:usize = int.mul.checked(v2,v3)\n  v5:usize = int.add.checked(v1,v4)\n  v6:u64 = buffer.load.u64.le(v0,v5)\n  ret(v6)\nend\n\nfn dr_put_limb(v0:mutbuf,v1:usize,v2:usize,v3:u64) -> (u32) effects(write,trap) entry(entry)\nblock entry(v0:mutbuf,v1:usize,v2:usize,v3:u64)\n  v4:usize = const() {\"value\":8}\n  v5:usize = int.mul.checked(v2,v4)\n  v6:usize = int.add.checked(v1,v5)\n  _ = buffer.store.u64.le(v0,v6,v3)\n  v7:u32 = const() {\"value\":0}\n  ret(v7)\nend\n\nfn dr_zero10(v0:mutbuf,v1:usize) -> (u32) effects(write,trap) entry(entry)\nblock entry(v0:mutbuf,v1:usize)\n  v2:u64 = const() {\"value\":0}\n  _ = buffer.store.u64.le(v0,v1,v2)\n  v3:usize = const() {\"value\":8}\n  v4:usize = int.add.checked(v1,v3)\n  _ = buffer.store.u64.le(v0,v4,v2)\n  v5:usize = const() {\"value\":16}\n  v6:usize = int.add.checked(v1,v5)\n  _ = buffer.store.u64.le(v0,v6,v2)\n  v7:usize = const() {\"value\":24}\n  v8:usize = int.add.checked(v1,v7)\n  _ = buffer.store.u64.le(v0,v8,v2)\n  v9:usize = const() {\"value\":32}\n  v10:usize = int.add.checked(v1,v9)\n  _ = buffer.store.u64.le(v0,v10,v2)\n  v11:usize = const() {\"value\":40}\n  v12:usize = int.add.checked(v1,v11)\n  _ = buffer.store.u64.le(v0,v12,v2)\n  v13:usize = const() {\"value\":48}\n  v14:usize = int.add.checked(v1,v13)\n  _ = buffer.store.u64.le(v0,v14,v2)\n  v15:usize = const() {\"value\":56}\n  v16:usize = int.add.checked(v1,v15)\n  _ = buffer.store.u64.le(v0,v16,v2)\n  v17:usize = const() {\"value\":64}\n  v18:usize = int.add.checked(v1,v17)\n  _ = buffer.store.u64.le(v0,v18,v2)\n  v19:usize = const() {\"value\":72}\n  v20:usize = int.add.checked(v1,v19)\n  _ = buffer.store.u64.le(v0,v20,v2)\n  v21:u32 = const() {\"value\":0}\n  ret(v21)\nend\n\nfn dr_copy10(v0:mutbuf,v1:usize,v2:usize) -> (u32) effects(read,write,trap) entry(entry)\nblock entry(v0:mutbuf,v1:usize,v2:usize)\n  v3:u64 = buffer.load.u64.le(v0,v2)\n  _ = buffer.store.u64.le(v0,v1,v3)\n  v4:usize = const() {\"value\":8}\n  v5:usize = int.add.checked(v2,v4)\n  v6:usize = int.add.checked(v1,v4)\n  v7:u64 = buffer.load.u64.le(v0,v5)\n  _ = buffer.store.u64.le(v0,v6,v7)\n  v8:usize = const() {\"value\":16}\n  v9:usize = int.add.checked(v2,v8)\n  v10:usize = int.add.checked(v1,v8)\n  v11:u64 = buffer.load.u64.le(v0,v9)\n  _ = buffer.store.u64.le(v0,v10,v11)\n  v12:usize = const() {\"value\":24}\n  v13:usize = int.add.checked(v2,v12)\n  v14:usize = int.add.checked(v1,v12)\n  v15:u64 = buffer.load.u64.le(v0,v13)\n  _ = buffer.store.u64.le(v0,v14,v15)\n  v16:usize = const() {\"value\":32}\n  v17:usize = int.add.checked(v2,v16)\n  v18:usize = int.add.checked(v1,v16)\n  v19:u64 = buffer.load.u64.le(v0,v17)\n  _ = buffer.store.u64.le(v0,v18,v19)\n  v20:usize = const() {\"value\":40}\n  v21:usize = int.add.checked(v2,v20)\n  v22:usize = int.add.checked(v1,v20)\n  v23:u64 = buffer.load.u64.le(v0,v21)\n  _ = buffer.store.u64.le(v0,v22,v23)\n  v24:usize = const() {\"value\":48}\n  v25:usize = int.add.checked(v2,v24)\n  v26:usize = int.add.checked(v1,v24)\n  v27:u64 = buffer.load.u64.le(v0,v25)\n  _ = buffer.store.u64.le(v0,v26,v27)\n  v28:usize = const() {\"value\":56}\n  v29:usize = int.add.checked(v2,v28)\n  v30:usize = int.add.checked(v1,v28)\n  v31:u64 = buffer.load.u64.le(v0,v29)\n  _ = buffer.store.u64.le(v0,v30,v31)\n  v32:usize = const() {\"value\":64}\n  v33:usize = int.add.checked(v2,v32)\n  v34:usize = int.add.checked(v1,v32)\n  v35:u64 = buffer.load.u64.le(v0,v33)\n  _ = buffer.store.u64.le(v0,v34,v35)\n  v36:usize = const() {\"value\":72}\n  v37:usize = int.add.checked(v2,v36)\n  v38:usize = int.add.checked(v1,v36)\n  v39:u64 = buffer.load.u64.le(v0,v37)\n  _ = buffer.store.u64.le(v0,v38,v39)\n  v40:u32 = const() {\"value\":0}\n  ret(v40)\nend\n\nfn dr_compare10(v0:mutbuf,v1:usize,v2:usize) -> (u32) effects(read,trap) entry(entry)\nblock entry(v0:mutbuf,v1:usize,v2:usize)\n  jump limb9(v0,v1,v2)\nblock limb9(v3:mutbuf,v4:usize,v5:usize)\n  v6:usize = const() {\"value\":72}\n  v7:usize = int.add.checked(v4,v6)\n  v8:usize = int.add.checked(v5,v6)\n  v9:u64 = buffer.load.u64.le(v3,v7)\n  v10:u64 = buffer.load.u64.le(v3,v8)\n  v11:bool = compare.eq(v9,v10)\n  branch v11 limb8(v3,v4,v5) different(v9,v10)\nblock limb8(v12:mutbuf,v13:usize,v14:usize)\n  v15:usize = const() {\"value\":64}\n  v16:usize = int.add.checked(v13,v15)\n  v17:usize = int.add.checked(v14,v15)\n  v18:u64 = buffer.load.u64.le(v12,v16)\n  v19:u64 = buffer.load.u64.le(v12,v17)\n  v20:bool = compare.eq(v18,v19)\n  branch v20 limb7(v12,v13,v14) different(v18,v19)\nblock limb7(v21:mutbuf,v22:usize,v23:usize)\n  v24:usize = const() {\"value\":56}\n  v25:usize = int.add.checked(v22,v24)\n  v26:usize = int.add.checked(v23,v24)\n  v27:u64 = buffer.load.u64.le(v21,v25)\n  v28:u64 = buffer.load.u64.le(v21,v26)\n  v29:bool = compare.eq(v27,v28)\n  branch v29 limb6(v21,v22,v23) different(v27,v28)\nblock limb6(v30:mutbuf,v31:usize,v32:usize)\n  v33:usize = const() {\"value\":48}\n  v34:usize = int.add.checked(v31,v33)\n  v35:usize = int.add.checked(v32,v33)\n  v36:u64 = buffer.load.u64.le(v30,v34)\n  v37:u64 = buffer.load.u64.le(v30,v35)\n  v38:bool = compare.eq(v36,v37)\n  branch v38 limb5(v30,v31,v32) different(v36,v37)\nblock limb5(v39:mutbuf,v40:usize,v41:usize)\n  v42:usize = const() {\"value\":40}\n  v43:usize = int.add.checked(v40,v42)\n  v44:usize = int.add.checked(v41,v42)\n  v45:u64 = buffer.load.u64.le(v39,v43)\n  v46:u64 = buffer.load.u64.le(v39,v44)\n  v47:bool = compare.eq(v45,v46)\n  branch v47 limb4(v39,v40,v41) different(v45,v46)\nblock limb4(v48:mutbuf,v49:usize,v50:usize)\n  v51:usize = const() {\"value\":32}\n  v52:usize = int.add.checked(v49,v51)\n  v53:usize = int.add.checked(v50,v51)\n  v54:u64 = buffer.load.u64.le(v48,v52)\n  v55:u64 = buffer.load.u64.le(v48,v53)\n  v56:bool = compare.eq(v54,v55)\n  branch v56 limb3(v48,v49,v50) different(v54,v55)\nblock limb3(v57:mutbuf,v58:usize,v59:usize)\n  v60:usize = const() {\"value\":24}\n  v61:usize = int.add.checked(v58,v60)\n  v62:usize = int.add.checked(v59,v60)\n  v63:u64 = buffer.load.u64.le(v57,v61)\n  v64:u64 = buffer.load.u64.le(v57,v62)\n  v65:bool = compare.eq(v63,v64)\n  branch v65 limb2(v57,v58,v59) different(v63,v64)\nblock limb2(v66:mutbuf,v67:usize,v68:usize)\n  v69:usize = const() {\"value\":16}\n  v70:usize = int.add.checked(v67,v69)\n  v71:usize = int.add.checked(v68,v69)\n  v72:u64 = buffer.load.u64.le(v66,v70)\n  v73:u64 = buffer.load.u64.le(v66,v71)\n  v74:bool = compare.eq(v72,v73)\n  branch v74 limb1(v66,v67,v68) different(v72,v73)\nblock limb1(v75:mutbuf,v76:usize,v77:usize)\n  v78:usize = const() {\"value\":8}\n  v79:usize = int.add.checked(v76,v78)\n  v80:usize = int.add.checked(v77,v78)\n  v81:u64 = buffer.load.u64.le(v75,v79)\n  v82:u64 = buffer.load.u64.le(v75,v80)\n  v83:bool = compare.eq(v81,v82)\n  branch v83 limb0(v75,v76,v77) different(v81,v82)\nblock limb0(v84:mutbuf,v85:usize,v86:usize)\n  v87:u64 = buffer.load.u64.le(v84,v85)\n  v88:u64 = buffer.load.u64.le(v84,v86)\n  v89:bool = compare.eq(v87,v88)\n  branch v89 equal() different(v87,v88)\nblock different(v90:u64,v91:u64)\n  v92:bool = compare.lt(v90,v91)\n  v93:u32 = const() {\"value\":1}\n  v94:u32 = const() {\"value\":2}\n  v95:u32 = select(v92,v93,v94)\n  ret(v95)\nblock equal()\n  v96:u32 = const() {\"value\":0}\n  ret(v96)\nend\n\nfn dr_add10(v0:mutbuf,v1:usize,v2:usize,v3:usize) -> (u32) effects(read,write,trap) entry(entry)\nblock entry(v0:mutbuf,v1:usize,v2:usize,v3:usize)\n  v4:u64 = const() {\"value\":4294967295}\n  v5:u64 = const() {\"value\":0}\n  v6:u64 = const() {\"value\":32}\n  v7:u64 = buffer.load.u64.le(v0,v2)\n  v8:u64 = buffer.load.u64.le(v0,v3)\n  v9:u64 = int.add.checked(v7,v8)\n  v10:u64 = int.add.checked(v9,v5)\n  v11:u64 = int.shr.checked(v10,v6)\n  v12:u64 = bit.and(v10,v4)\n  _ = buffer.store.u64.le(v0,v1,v12)\n  v13:usize = const() {\"value\":8}\n  v14:usize = int.add.checked(v2,v13)\n  v15:usize = int.add.checked(v3,v13)\n  v16:usize = int.add.checked(v1,v13)\n  v17:u64 = buffer.load.u64.le(v0,v14)\n  v18:u64 = buffer.load.u64.le(v0,v15)\n  v19:u64 = int.add.checked(v17,v18)\n  v20:u64 = int.add.checked(v19,v11)\n  v21:u64 = int.shr.checked(v20,v6)\n  v22:u64 = bit.and(v20,v4)\n  _ = buffer.store.u64.le(v0,v16,v22)\n  v23:usize = const() {\"value\":16}\n  v24:usize = int.add.checked(v2,v23)\n  v25:usize = int.add.checked(v3,v23)\n  v26:usize = int.add.checked(v1,v23)\n  v27:u64 = buffer.load.u64.le(v0,v24)\n  v28:u64 = buffer.load.u64.le(v0,v25)\n  v29:u64 = int.add.checked(v27,v28)\n  v30:u64 = int.add.checked(v29,v21)\n  v31:u64 = int.shr.checked(v30,v6)\n  v32:u64 = bit.and(v30,v4)\n  _ = buffer.store.u64.le(v0,v26,v32)\n  v33:usize = const() {\"value\":24}\n  v34:usize = int.add.checked(v2,v33)\n  v35:usize = int.add.checked(v3,v33)\n  v36:usize = int.add.checked(v1,v33)\n  v37:u64 = buffer.load.u64.le(v0,v34)\n  v38:u64 = buffer.load.u64.le(v0,v35)\n  v39:u64 = int.add.checked(v37,v38)\n  v40:u64 = int.add.checked(v39,v31)\n  v41:u64 = int.shr.checked(v40,v6)\n  v42:u64 = bit.and(v40,v4)\n  _ = buffer.store.u64.le(v0,v36,v42)\n  v43:usize = const() {\"value\":32}\n  v44:usize = int.add.checked(v2,v43)\n  v45:usize = int.add.checked(v3,v43)\n  v46:usize = int.add.checked(v1,v43)\n  v47:u64 = buffer.load.u64.le(v0,v44)\n  v48:u64 = buffer.load.u64.le(v0,v45)\n  v49:u64 = int.add.checked(v47,v48)\n  v50:u64 = int.add.checked(v49,v41)\n  v51:u64 = int.shr.checked(v50,v6)\n  v52:u64 = bit.and(v50,v4)\n  _ = buffer.store.u64.le(v0,v46,v52)\n  v53:usize = const() {\"value\":40}\n  v54:usize = int.add.checked(v2,v53)\n  v55:usize = int.add.checked(v3,v53)\n  v56:usize = int.add.checked(v1,v53)\n  v57:u64 = buffer.load.u64.le(v0,v54)\n  v58:u64 = buffer.load.u64.le(v0,v55)\n  v59:u64 = int.add.checked(v57,v58)\n  v60:u64 = int.add.checked(v59,v51)\n  v61:u64 = int.shr.checked(v60,v6)\n  v62:u64 = bit.and(v60,v4)\n  _ = buffer.store.u64.le(v0,v56,v62)\n  v63:usize = const() {\"value\":48}\n  v64:usize = int.add.checked(v2,v63)\n  v65:usize = int.add.checked(v3,v63)\n  v66:usize = int.add.checked(v1,v63)\n  v67:u64 = buffer.load.u64.le(v0,v64)\n  v68:u64 = buffer.load.u64.le(v0,v65)\n  v69:u64 = int.add.checked(v67,v68)\n  v70:u64 = int.add.checked(v69,v61)\n  v71:u64 = int.shr.checked(v70,v6)\n  v72:u64 = bit.and(v70,v4)\n  _ = buffer.store.u64.le(v0,v66,v72)\n  v73:usize = const() {\"value\":56}\n  v74:usize = int.add.checked(v2,v73)\n  v75:usize = int.add.checked(v3,v73)\n  v76:usize = int.add.checked(v1,v73)\n  v77:u64 = buffer.load.u64.le(v0,v74)\n  v78:u64 = buffer.load.u64.le(v0,v75)\n  v79:u64 = int.add.checked(v77,v78)\n  v80:u64 = int.add.checked(v79,v71)\n  v81:u64 = int.shr.checked(v80,v6)\n  v82:u64 = bit.and(v80,v4)\n  _ = buffer.store.u64.le(v0,v76,v82)\n  v83:usize = const() {\"value\":64}\n  v84:usize = int.add.checked(v2,v83)\n  v85:usize = int.add.checked(v3,v83)\n  v86:usize = int.add.checked(v1,v83)\n  v87:u64 = buffer.load.u64.le(v0,v84)\n  v88:u64 = buffer.load.u64.le(v0,v85)\n  v89:u64 = int.add.checked(v87,v88)\n  v90:u64 = int.add.checked(v89,v81)\n  v91:u64 = int.shr.checked(v90,v6)\n  v92:u64 = bit.and(v90,v4)\n  _ = buffer.store.u64.le(v0,v86,v92)\n  v93:usize = const() {\"value\":72}\n  v94:usize = int.add.checked(v2,v93)\n  v95:usize = int.add.checked(v3,v93)\n  v96:usize = int.add.checked(v1,v93)\n  v97:u64 = buffer.load.u64.le(v0,v94)\n  v98:u64 = buffer.load.u64.le(v0,v95)\n  v99:u64 = int.add.checked(v97,v98)\n  v100:u64 = int.add.checked(v99,v91)\n  v101:u64 = int.shr.checked(v100,v6)\n  v102:u64 = bit.and(v100,v4)\n  _ = buffer.store.u64.le(v0,v96,v102)\n  v103:u32 = int.cast(v101) {\"mode\":\"checked\"}\n  ret(v103)\nend\n\nfn dr_sub10(v0:mutbuf,v1:usize,v2:usize,v3:usize) -> (u32) effects(read,write,trap) entry(entry)\nblock entry(v0:mutbuf,v1:usize,v2:usize,v3:usize)\n  v4:u64 = const() {\"value\":4294967295}\n  v5:u64 = const() {\"value\":0}\n  v6:u64 = const() {\"value\":4294967296}\n  v7:u64 = const() {\"value\":1}\n  v8:u64 = buffer.load.u64.le(v0,v2)\n  v9:u64 = buffer.load.u64.le(v0,v3)\n  v10:u64 = int.add.checked(v8,v6)\n  v11:u64 = int.sub.checked(v10,v9)\n  v12:u64 = int.sub.checked(v11,v5)\n  v13:bool = compare.lt(v12,v6)\n  v14:u64 = select(v13,v7,v5)\n  v15:u64 = bit.and(v12,v4)\n  _ = buffer.store.u64.le(v0,v1,v15)\n  v16:usize = const() {\"value\":8}\n  v17:usize = int.add.checked(v2,v16)\n  v18:usize = int.add.checked(v3,v16)\n  v19:usize = int.add.checked(v1,v16)\n  v20:u64 = buffer.load.u64.le(v0,v17)\n  v21:u64 = buffer.load.u64.le(v0,v18)\n  v22:u64 = int.add.checked(v20,v6)\n  v23:u64 = int.sub.checked(v22,v21)\n  v24:u64 = int.sub.checked(v23,v14)\n  v25:bool = compare.lt(v24,v6)\n  v26:u64 = select(v25,v7,v5)\n  v27:u64 = bit.and(v24,v4)\n  _ = buffer.store.u64.le(v0,v19,v27)\n  v28:usize = const() {\"value\":16}\n  v29:usize = int.add.checked(v2,v28)\n  v30:usize = int.add.checked(v3,v28)\n  v31:usize = int.add.checked(v1,v28)\n  v32:u64 = buffer.load.u64.le(v0,v29)\n  v33:u64 = buffer.load.u64.le(v0,v30)\n  v34:u64 = int.add.checked(v32,v6)\n  v35:u64 = int.sub.checked(v34,v33)\n  v36:u64 = int.sub.checked(v35,v26)\n  v37:bool = compare.lt(v36,v6)\n  v38:u64 = select(v37,v7,v5)\n  v39:u64 = bit.and(v36,v4)\n  _ = buffer.store.u64.le(v0,v31,v39)\n  v40:usize = const() {\"value\":24}\n  v41:usize = int.add.checked(v2,v40)\n  v42:usize = int.add.checked(v3,v40)\n  v43:usize = int.add.checked(v1,v40)\n  v44:u64 = buffer.load.u64.le(v0,v41)\n  v45:u64 = buffer.load.u64.le(v0,v42)\n  v46:u64 = int.add.checked(v44,v6)\n  v47:u64 = int.sub.checked(v46,v45)\n  v48:u64 = int.sub.checked(v47,v38)\n  v49:bool = compare.lt(v48,v6)\n  v50:u64 = select(v49,v7,v5)\n  v51:u64 = bit.and(v48,v4)\n  _ = buffer.store.u64.le(v0,v43,v51)\n  v52:usize = const() {\"value\":32}\n  v53:usize = int.add.checked(v2,v52)\n  v54:usize = int.add.checked(v3,v52)\n  v55:usize = int.add.checked(v1,v52)\n  v56:u64 = buffer.load.u64.le(v0,v53)\n  v57:u64 = buffer.load.u64.le(v0,v54)\n  v58:u64 = int.add.checked(v56,v6)\n  v59:u64 = int.sub.checked(v58,v57)\n  v60:u64 = int.sub.checked(v59,v50)\n  v61:bool = compare.lt(v60,v6)\n  v62:u64 = select(v61,v7,v5)\n  v63:u64 = bit.and(v60,v4)\n  _ = buffer.store.u64.le(v0,v55,v63)\n  v64:usize = const() {\"value\":40}\n  v65:usize = int.add.checked(v2,v64)\n  v66:usize = int.add.checked(v3,v64)\n  v67:usize = int.add.checked(v1,v64)\n  v68:u64 = buffer.load.u64.le(v0,v65)\n  v69:u64 = buffer.load.u64.le(v0,v66)\n  v70:u64 = int.add.checked(v68,v6)\n  v71:u64 = int.sub.checked(v70,v69)\n  v72:u64 = int.sub.checked(v71,v62)\n  v73:bool = compare.lt(v72,v6)\n  v74:u64 = select(v73,v7,v5)\n  v75:u64 = bit.and(v72,v4)\n  _ = buffer.store.u64.le(v0,v67,v75)\n  v76:usize = const() {\"value\":48}\n  v77:usize = int.add.checked(v2,v76)\n  v78:usize = int.add.checked(v3,v76)\n  v79:usize = int.add.checked(v1,v76)\n  v80:u64 = buffer.load.u64.le(v0,v77)\n  v81:u64 = buffer.load.u64.le(v0,v78)\n  v82:u64 = int.add.checked(v80,v6)\n  v83:u64 = int.sub.checked(v82,v81)\n  v84:u64 = int.sub.checked(v83,v74)\n  v85:bool = compare.lt(v84,v6)\n  v86:u64 = select(v85,v7,v5)\n  v87:u64 = bit.and(v84,v4)\n  _ = buffer.store.u64.le(v0,v79,v87)\n  v88:usize = const() {\"value\":56}\n  v89:usize = int.add.checked(v2,v88)\n  v90:usize = int.add.checked(v3,v88)\n  v91:usize = int.add.checked(v1,v88)\n  v92:u64 = buffer.load.u64.le(v0,v89)\n  v93:u64 = buffer.load.u64.le(v0,v90)\n  v94:u64 = int.add.checked(v92,v6)\n  v95:u64 = int.sub.checked(v94,v93)\n  v96:u64 = int.sub.checked(v95,v86)\n  v97:bool = compare.lt(v96,v6)\n  v98:u64 = select(v97,v7,v5)\n  v99:u64 = bit.and(v96,v4)\n  _ = buffer.store.u64.le(v0,v91,v99)\n  v100:usize = const() {\"value\":64}\n  v101:usize = int.add.checked(v2,v100)\n  v102:usize = int.add.checked(v3,v100)\n  v103:usize = int.add.checked(v1,v100)\n  v104:u64 = buffer.load.u64.le(v0,v101)\n  v105:u64 = buffer.load.u64.le(v0,v102)\n  v106:u64 = int.add.checked(v104,v6)\n  v107:u64 = int.sub.checked(v106,v105)\n  v108:u64 = int.sub.checked(v107,v98)\n  v109:bool = compare.lt(v108,v6)\n  v110:u64 = select(v109,v7,v5)\n  v111:u64 = bit.and(v108,v4)\n  _ = buffer.store.u64.le(v0,v103,v111)\n  v112:usize = const() {\"value\":72}\n  v113:usize = int.add.checked(v2,v112)\n  v114:usize = int.add.checked(v3,v112)\n  v115:usize = int.add.checked(v1,v112)\n  v116:u64 = buffer.load.u64.le(v0,v113)\n  v117:u64 = buffer.load.u64.le(v0,v114)\n  v118:u64 = int.add.checked(v116,v6)\n  v119:u64 = int.sub.checked(v118,v117)\n  v120:u64 = int.sub.checked(v119,v110)\n  v121:bool = compare.lt(v120,v6)\n  v122:u64 = select(v121,v7,v5)\n  v123:u64 = bit.and(v120,v4)\n  _ = buffer.store.u64.le(v0,v115,v123)\n  v124:u32 = int.cast(v122) {\"mode\":\"checked\"}\n  ret(v124)\nend\n\nfn dr_shift5(v0:mutbuf,v1:usize,v2:u64) -> (u32) effects(read,write,trap) entry(entry)\nblock entry(v0:mutbuf,v1:usize,v2:u64)\n  v3:u64 = const() {\"value\":5}\n  v4:u64 = int.shr.checked(v2,v3)\n  v5:usize = int.cast(v4) {\"mode\":\"checked\"}\n  v6:u64 = const() {\"value\":31}\n  v7:u64 = bit.and(v2,v6)\n  v8:usize = const() {\"value\":5}\n  jump loop(v0,v1,v5,v7,v8)\nblock loop(v9:mutbuf,v10:usize,v11:usize,v12:u64,v13:usize)\n  v14:usize = const() {\"value\":0}\n  v15:bool = compare.eq(v13,v14)\n  v16:usize = const() {\"value\":0}\n  branch v15 clear_loop(v9,v10,v16,v11) item(v9,v10,v11,v12,v13)\nblock item(v17:mutbuf,v18:usize,v19:usize,v20:u64,v21:usize)\n  v22:usize = const() {\"value\":1}\n  v23:usize = int.sub.checked(v21,v22)\n  v24:u64 = call(v17,v18,v23) {\"function\":\"dr_limb\"}\n  v25:u64 = int.shl.checked(v24,v20)\n  v26:u64 = const() {\"value\":4294967295}\n  v27:u64 = bit.and(v25,v26)\n  v28:u64 = const() {\"value\":32}\n  v29:u64 = int.shr.checked(v25,v28)\n  v30:usize = int.add.checked(v23,v19)\n  v31:u32 = call(v17,v18,v30,v27) {\"function\":\"dr_put_limb\"}\n  v32:usize = const() {\"value\":1}\n  v33:usize = int.add.checked(v30,v32)\n  v34:u64 = call(v17,v18,v33) {\"function\":\"dr_limb\"}\n  v35:u64 = bit.or(v34,v29)\n  v36:u32 = call(v17,v18,v33,v35) {\"function\":\"dr_put_limb\"}\n  jump loop(v17,v18,v19,v20,v23)\nblock clear_loop(v37:mutbuf,v38:usize,v39:usize,v40:usize)\n  v41:bool = compare.lt(v39,v40)\n  branch v41 clear_item(v37,v38,v39,v40) done()\nblock clear_item(v42:mutbuf,v43:usize,v44:usize,v45:usize)\n  v46:u64 = const() {\"value\":0}\n  v47:u32 = call(v42,v43,v44,v46) {\"function\":\"dr_put_limb\"}\n  v48:usize = const() {\"value\":1}\n  v49:usize = int.add.checked(v44,v48)\n  jump clear_loop(v42,v43,v49,v45)\nblock done()\n  v50:u32 = const() {\"value\":0}\n  ret(v50)\nend\n\nfn dr_product_left(v0:readbuf,v1:mutbuf,v2:u64) -> (u32) effects(read,write,trap) entry(entry)\nblock entry(v0:readbuf,v1:mutbuf,v2:u64)\n  v3:usize = const() {\"value\":176}\n  v4:u32 = call(v1,v3) {\"function\":\"dr_zero10\"}\n  v5:u64 = const() {\"value\":23}\n  v6:u64 = int.shr.checked(v2,v5)\n  v7:u64 = const() {\"value\":255}\n  v8:u64 = bit.and(v6,v7)\n  v9:u64 = const() {\"value\":8388607}\n  v10:u64 = bit.and(v2,v9)\n  v11:u64 = const() {\"value\":0}\n  v12:bool = compare.eq(v8,v11)\n  v13:u64 = const() {\"value\":8388608}\n  v14:u64 = int.add.checked(v10,v13)\n  v15:u64 = select(v12,v10,v14)\n  v16:u64 = const() {\"value\":1}\n  v17:u64 = select(v12,v16,v8)\n  v18:u64 = const() {\"value\":1}\n  v19:u64 = int.sub.checked(v17,v18)\n  v20:u64 = const() {\"value\":0}\n  v21:usize = const() {\"value\":32}\n  v22:u64 = buffer.load.u64.le(v0,v21)\n  v23:u64 = int.mul.checked(v22,v15)\n  v24:u64 = int.add.checked(v23,v20)\n  v25:usize = const() {\"value\":0}\n  v26:u64 = const() {\"value\":4294967295}\n  v27:u64 = bit.and(v24,v26)\n  v28:u32 = call(v1,v3,v25,v27) {\"function\":\"dr_put_limb\"}\n  v29:u64 = const() {\"value\":32}\n  v30:u64 = int.shr.checked(v24,v29)\n  v31:usize = const() {\"value\":40}\n  v32:u64 = buffer.load.u64.le(v0,v31)\n  v33:u64 = int.mul.checked(v32,v15)\n  v34:u64 = int.add.checked(v33,v30)\n  v35:usize = const() {\"value\":1}\n  v36:u64 = const() {\"value\":4294967295}\n  v37:u64 = bit.and(v34,v36)\n  v38:u32 = call(v1,v3,v35,v37) {\"function\":\"dr_put_limb\"}\n  v39:u64 = const() {\"value\":32}\n  v40:u64 = int.shr.checked(v34,v39)\n  v41:usize = const() {\"value\":48}\n  v42:u64 = buffer.load.u64.le(v0,v41)\n  v43:u64 = int.mul.checked(v42,v15)\n  v44:u64 = int.add.checked(v43,v40)\n  v45:usize = const() {\"value\":2}\n  v46:u64 = const() {\"value\":4294967295}\n  v47:u64 = bit.and(v44,v46)\n  v48:u32 = call(v1,v3,v45,v47) {\"function\":\"dr_put_limb\"}\n  v49:u64 = const() {\"value\":32}\n  v50:u64 = int.shr.checked(v44,v49)\n  v51:usize = const() {\"value\":56}\n  v52:u64 = buffer.load.u64.le(v0,v51)\n  v53:u64 = int.mul.checked(v52,v15)\n  v54:u64 = int.add.checked(v53,v50)\n  v55:usize = const() {\"value\":3}\n  v56:u64 = const() {\"value\":4294967295}\n  v57:u64 = bit.and(v54,v56)\n  v58:u32 = call(v1,v3,v55,v57) {\"function\":\"dr_put_limb\"}\n  v59:u64 = const() {\"value\":32}\n  v60:u64 = int.shr.checked(v54,v59)\n  v61:usize = const() {\"value\":4}\n  v62:u32 = call(v1,v3,v61,v60) {\"function\":\"dr_put_limb\"}\n  v63:u32 = call(v1,v3,v19) {\"function\":\"dr_shift5\"}\n  ret(v63)\nend\n\nfn dr_product_right(v0:mutbuf,v1:u64) -> (u32) effects(read,write,trap) entry(entry)\nblock entry(v0:mutbuf,v1:u64)\n  v2:usize = const() {\"value\":256}\n  v3:u32 = call(v0,v2) {\"function\":\"dr_zero10\"}\n  v4:u64 = const() {\"value\":23}\n  v5:u64 = int.shr.checked(v1,v4)\n  v6:u64 = const() {\"value\":255}\n  v7:u64 = bit.and(v5,v6)\n  v8:u64 = const() {\"value\":8388607}\n  v9:u64 = bit.and(v1,v8)\n  v10:u64 = const() {\"value\":0}\n  v11:bool = compare.eq(v7,v10)\n  v12:u64 = const() {\"value\":8388608}\n  v13:u64 = int.add.checked(v9,v12)\n  v14:u64 = select(v11,v9,v13)\n  v15:u64 = const() {\"value\":1}\n  v16:u64 = select(v11,v15,v7)\n  v17:u64 = const() {\"value\":1}\n  v18:u64 = int.sub.checked(v16,v17)\n  v19:u64 = const() {\"value\":0}\n  v20:usize = const() {\"value\":144}\n  v21:u64 = buffer.load.u64.le(v0,v20)\n  v22:u64 = int.mul.checked(v21,v14)\n  v23:u64 = int.add.checked(v22,v19)\n  v24:usize = const() {\"value\":0}\n  v25:u64 = const() {\"value\":4294967295}\n  v26:u64 = bit.and(v23,v25)\n  v27:u32 = call(v0,v2,v24,v26) {\"function\":\"dr_put_limb\"}\n  v28:u64 = const() {\"value\":32}\n  v29:u64 = int.shr.checked(v23,v28)\n  v30:usize = const() {\"value\":152}\n  v31:u64 = buffer.load.u64.le(v0,v30)\n  v32:u64 = int.mul.checked(v31,v14)\n  v33:u64 = int.add.checked(v32,v29)\n  v34:usize = const() {\"value\":1}\n  v35:u64 = const() {\"value\":4294967295}\n  v36:u64 = bit.and(v33,v35)\n  v37:u32 = call(v0,v2,v34,v36) {\"function\":\"dr_put_limb\"}\n  v38:u64 = const() {\"value\":32}\n  v39:u64 = int.shr.checked(v33,v38)\n  v40:usize = const() {\"value\":160}\n  v41:u64 = buffer.load.u64.le(v0,v40)\n  v42:u64 = int.mul.checked(v41,v14)\n  v43:u64 = int.add.checked(v42,v39)\n  v44:usize = const() {\"value\":2}\n  v45:u64 = const() {\"value\":4294967295}\n  v46:u64 = bit.and(v43,v45)\n  v47:u32 = call(v0,v2,v44,v46) {\"function\":\"dr_put_limb\"}\n  v48:u64 = const() {\"value\":32}\n  v49:u64 = int.shr.checked(v43,v48)\n  v50:usize = const() {\"value\":168}\n  v51:u64 = buffer.load.u64.le(v0,v50)\n  v52:u64 = int.mul.checked(v51,v14)\n  v53:u64 = int.add.checked(v52,v49)\n  v54:usize = const() {\"value\":3}\n  v55:u64 = const() {\"value\":4294967295}\n  v56:u64 = bit.and(v53,v55)\n  v57:u32 = call(v0,v2,v54,v56) {\"function\":\"dr_put_limb\"}\n  v58:u64 = const() {\"value\":32}\n  v59:u64 = int.shr.checked(v53,v58)\n  v60:usize = const() {\"value\":4}\n  v61:u32 = call(v0,v2,v60,v59) {\"function\":\"dr_put_limb\"}\n  v62:u32 = call(v0,v2,v18) {\"function\":\"dr_shift5\"}\n  ret(v62)\nend\n\nfn dr_combine(v0:mutbuf,v1:u64,v2:u64) -> (u64) effects(read,write,trap) entry(entry)\nblock entry(v0:mutbuf,v1:u64,v2:u64)\n  v3:u64 = const() {\"value\":31}\n  v4:u64 = int.shr.checked(v1,v3)\n  v5:u64 = int.shr.checked(v2,v3)\n  v6:bool = compare.eq(v4,v5)\n  branch v6 same(v0,v4) different(v0,v4,v5)\nblock same(v7:mutbuf,v8:u64)\n  v9:usize = const() {\"value\":336}\n  v10:usize = const() {\"value\":176}\n  v11:usize = const() {\"value\":256}\n  v12:u32 = call(v7,v9,v10,v11) {\"function\":\"dr_add10\"}\n  v13:u32 = const() {\"value\":0}\n  v14:bool = compare.eq(v12,v13)\n  branch v14 sign(v8) bad()\nblock different(v15:mutbuf,v16:u64,v17:u64)\n  v18:usize = const() {\"value\":176}\n  v19:usize = const() {\"value\":256}\n  v20:u32 = call(v15,v18,v19) {\"function\":\"dr_compare10\"}\n  v21:u32 = const() {\"value\":1}\n  v22:bool = compare.eq(v20,v21)\n  branch v22 right(v15,v17) left(v15,v16)\nblock left(v23:mutbuf,v24:u64)\n  v25:usize = const() {\"value\":336}\n  v26:usize = const() {\"value\":176}\n  v27:usize = const() {\"value\":256}\n  v28:u32 = call(v23,v25,v26,v27) {\"function\":\"dr_sub10\"}\n  v29:u32 = const() {\"value\":0}\n  v30:bool = compare.eq(v28,v29)\n  branch v30 sign(v24) bad()\nblock right(v31:mutbuf,v32:u64)\n  v33:usize = const() {\"value\":336}\n  v34:usize = const() {\"value\":256}\n  v35:usize = const() {\"value\":176}\n  v36:u32 = call(v31,v33,v34,v35) {\"function\":\"dr_sub10\"}\n  v37:u32 = const() {\"value\":0}\n  v38:bool = compare.eq(v36,v37)\n  branch v38 sign(v32) bad()\nblock sign(v39:u64)\n  ret(v39)\nblock bad()\n  v40:u64 = const() {\"value\":2}\n  ret(v40)\nend\n\nfn dr_highbit(v0:mutbuf,v1:usize) -> (u64) effects(read,trap) entry(entry)\nblock entry(v0:mutbuf,v1:usize)\n  v2:usize = const() {\"value\":10}\n  jump loop(v0,v1,v2)\nblock loop(v3:mutbuf,v4:usize,v5:usize)\n  v6:usize = const() {\"value\":0}\n  v7:bool = compare.eq(v5,v6)\n  branch v7 zero() item(v3,v4,v5)\nblock item(v8:mutbuf,v9:usize,v10:usize)\n  v11:usize = const() {\"value\":1}\n  v12:usize = int.sub.checked(v10,v11)\n  v13:u64 = call(v8,v9,v12) {\"function\":\"dr_limb\"}\n  v14:u64 = const() {\"value\":0}\n  v15:bool = compare.eq(v13,v14)\n  branch v15 loop(v8,v9,v12) found(v12,v13)\nblock found(v16:usize,v17:u64)\n  v18:u64 = const() {\"value\":0}\n  v19:u64 = const() {\"value\":65536}\n  v20:bool = compare.ge(v17,v19)\n  v21:u64 = const() {\"value\":16}\n  v22:u64 = int.shr.checked(v17,v21)\n  v23:u64 = select(v20,v22,v17)\n  v24:u64 = const() {\"value\":0}\n  v25:u64 = select(v20,v21,v24)\n  v26:u64 = int.add.checked(v18,v25)\n  v27:u64 = const() {\"value\":256}\n  v28:bool = compare.ge(v23,v27)\n  v29:u64 = const() {\"value\":8}\n  v30:u64 = int.shr.checked(v23,v29)\n  v31:u64 = select(v28,v30,v23)\n  v32:u64 = const() {\"value\":0}\n  v33:u64 = select(v28,v29,v32)\n  v34:u64 = int.add.checked(v26,v33)\n  v35:u64 = const() {\"value\":16}\n  v36:bool = compare.ge(v31,v35)\n  v37:u64 = const() {\"value\":4}\n  v38:u64 = int.shr.checked(v31,v37)\n  v39:u64 = select(v36,v38,v31)\n  v40:u64 = const() {\"value\":0}\n  v41:u64 = select(v36,v37,v40)\n  v42:u64 = int.add.checked(v34,v41)\n  v43:u64 = const() {\"value\":4}\n  v44:bool = compare.ge(v39,v43)\n  v45:u64 = const() {\"value\":2}\n  v46:u64 = int.shr.checked(v39,v45)\n  v47:u64 = select(v44,v46,v39)\n  v48:u64 = const() {\"value\":0}\n  v49:u64 = select(v44,v45,v48)\n  v50:u64 = int.add.checked(v42,v49)\n  v51:u64 = const() {\"value\":2}\n  v52:bool = compare.ge(v47,v51)\n  v53:u64 = const() {\"value\":1}\n  v54:u64 = int.shr.checked(v47,v53)\n  v55:u64 = select(v52,v54,v47)\n  v56:u64 = const() {\"value\":0}\n  v57:u64 = select(v52,v53,v56)\n  v58:u64 = int.add.checked(v50,v57)\n  v59:u64 = int.cast(v16) {\"mode\":\"checked\"}\n  v60:u64 = const() {\"value\":32}\n  v61:u64 = int.mul.checked(v59,v60)\n  v62:u64 = int.add.checked(v61,v58)\n  ret(v62)\nblock zero()\n  v63:u64 = const() {\"value\":320}\n  ret(v63)\nend\n\nfn dr_sticky(v0:mutbuf,v1:usize,v2:u64) -> (u64) effects(read,trap) entry(entry)\nblock entry(v0:mutbuf,v1:usize,v2:u64)\n  v3:usize = const() {\"value\":0}\n  jump loop(v0,v1,v3,v2)\nblock loop(v4:mutbuf,v5:usize,v6:usize,v7:u64)\n  v8:bool = compare.lt(v6,v5)\n  branch v8 item(v4,v5,v6,v7) done(v7)\nblock item(v9:mutbuf,v10:usize,v11:usize,v12:u64)\n  v13:usize = const() {\"value\":336}\n  v14:u64 = call(v9,v13,v11) {\"function\":\"dr_limb\"}\n  v15:usize = const() {\"value\":1}\n  v16:usize = int.add.checked(v11,v15)\n  v17:u64 = bit.or(v12,v14)\n  jump loop(v9,v10,v16,v17)\nblock done(v18:u64)\n  ret(v18)\nend\n\nfn dr_round(v0:mutbuf,v1:u64) -> (u64) effects(read,trap) entry(entry)\nblock entry(v0:mutbuf,v1:u64)\n  v2:usize = const() {\"value\":336}\n  v3:u64 = call(v0,v2) {\"function\":\"dr_highbit\"}\n  v4:u64 = const() {\"value\":320}\n  v5:bool = compare.eq(v3,v4)\n  branch v5 zero() nonzero(v0,v1,v3)\nblock nonzero(v6:mutbuf,v7:u64,v8:u64)\n  v9:u64 = const() {\"value\":150}\n  v10:bool = compare.ge(v8,v9)\n  v11:u64 = const() {\"value\":150}\n  v12:u64 = select(v10,v8,v11)\n  v13:u64 = const() {\"value\":23}\n  v14:u64 = int.sub.checked(v12,v13)\n  v15:u64 = const() {\"value\":5}\n  v16:u64 = int.shr.checked(v14,v15)\n  v17:usize = int.cast(v16) {\"mode\":\"checked\"}\n  v18:u64 = const() {\"value\":31}\n  v19:u64 = bit.and(v14,v18)\n  v20:usize = const() {\"value\":336}\n  v21:u64 = call(v6,v20,v17) {\"function\":\"dr_limb\"}\n  v22:usize = const() {\"value\":336}\n  v23:usize = const() {\"value\":1}\n  v24:usize = int.add.checked(v17,v23)\n  v25:u64 = call(v6,v22,v24) {\"function\":\"dr_limb\"}\n  v26:u64 = int.shr.checked(v21,v19)\n  v27:u64 = const() {\"value\":32}\n  v28:u64 = int.sub.checked(v27,v19)\n  v29:u64 = int.shl.checked(v25,v28)\n  v30:u64 = bit.or(v26,v29)\n  v31:u64 = const() {\"value\":4294967295}\n  v32:u64 = bit.and(v30,v31)\n  v33:u64 = const() {\"value\":1}\n  v34:u64 = int.sub.checked(v14,v33)\n  v35:u64 = const() {\"value\":5}\n  v36:u64 = int.shr.checked(v34,v35)\n  v37:usize = int.cast(v36) {\"mode\":\"checked\"}\n  v38:u64 = const() {\"value\":31}\n  v39:u64 = bit.and(v34,v38)\n  v40:usize = const() {\"value\":336}\n  v41:u64 = call(v6,v40,v37) {\"function\":\"dr_limb\"}\n  v42:u64 = int.shr.checked(v41,v39)\n  v43:u64 = const() {\"value\":1}\n  v44:u64 = bit.and(v42,v43)\n  v45:u64 = const() {\"value\":1}\n  v46:u64 = int.shl.checked(v45,v39)\n  v47:u64 = const() {\"value\":1}\n  v48:u64 = int.sub.checked(v46,v47)\n  v49:u64 = bit.and(v41,v48)\n  v50:u64 = call(v6,v37,v49) {\"function\":\"dr_sticky\"}\n  v51:u64 = const() {\"value\":0}\n  v52:bool = compare.ne(v50,v51)\n  v53:u64 = const() {\"value\":1}\n  v54:u64 = bit.and(v32,v53)\n  v55:u64 = const() {\"value\":0}\n  v56:bool = compare.ne(v54,v55)\n  v57:u64 = const() {\"value\":0}\n  v58:bool = compare.ne(v44,v57)\n  v59:bool = bool.or(v52,v56)\n  v60:bool = bool.and(v58,v59)\n  v61:u64 = const() {\"value\":1}\n  v62:u64 = const() {\"value\":0}\n  v63:u64 = select(v60,v61,v62)\n  v64:u64 = int.add.checked(v32,v63)\n  branch v10 normal(v7,v8,v64) emit(v7,v64)\nblock normal(v65:u64,v66:u64,v67:u64)\n  v68:u64 = const() {\"value\":16777216}\n  v69:bool = compare.eq(v67,v68)\n  v70:u64 = const() {\"value\":1}\n  v71:u64 = int.shr.checked(v67,v70)\n  v72:u64 = select(v69,v71,v67)\n  v73:u64 = const() {\"value\":1}\n  v74:u64 = const() {\"value\":0}\n  v75:u64 = select(v69,v73,v74)\n  v76:u64 = int.add.checked(v66,v75)\n  v77:u64 = const() {\"value\":149}\n  v78:u64 = int.sub.checked(v76,v77)\n  v79:u64 = const() {\"value\":23}\n  v80:u64 = int.shl.checked(v78,v79)\n  v81:u64 = const() {\"value\":8388608}\n  v82:u64 = int.sub.checked(v72,v81)\n  v83:u64 = bit.or(v80,v82)\n  jump emit(v65,v83)\nblock emit(v84:u64,v85:u64)\n  v86:u64 = const() {\"value\":0}\n  v87:bool = compare.eq(v85,v86)\n  branch v87 zero() signed(v84,v85)\nblock signed(v88:u64,v89:u64)\n  v90:u64 = const() {\"value\":31}\n  v91:u64 = int.shl.checked(v88,v90)\n  v92:u64 = bit.or(v89,v91)\n  ret(v92)\nblock zero()\n  v93:u64 = const() {\"value\":0}\n  ret(v93)\nend\n\nfn dr_error_update(v0:mutbuf,v1:u64) -> (u32) effects(read,write,trap) entry(entry)\nblock entry(v0:mutbuf,v1:u64)\n  v2:u64 = const() {\"value\":2147483647}\n  v3:u64 = bit.and(v1,v2)\n  v4:u64 = const() {\"value\":1065353216}\n  v5:bool = compare.le(v3,v4)\n  branch v5 decode(v0,v3) bad()\nblock decode(v6:mutbuf,v7:u64)\n  v8:usize = const() {\"value\":176}\n  v9:u32 = call(v6,v8) {\"function\":\"dr_zero10\"}\n  v10:u64 = const() {\"value\":23}\n  v11:u64 = int.shr.checked(v7,v10)\n  v12:u64 = const() {\"value\":8388607}\n  v13:u64 = bit.and(v7,v12)\n  v14:u64 = const() {\"value\":0}\n  v15:bool = compare.eq(v11,v14)\n  v16:u64 = const() {\"value\":8388608}\n  v17:u64 = int.add.checked(v13,v16)\n  v18:u64 = select(v15,v13,v17)\n  v19:u64 = const() {\"value\":126}\n  v20:u64 = const() {\"value\":1}\n  v21:u64 = select(v15,v20,v11)\n  v22:u64 = int.add.checked(v19,v21)\n  v23:u64 = const() {\"value\":5}\n  v24:u64 = int.shr.checked(v22,v23)\n  v25:usize = int.cast(v24) {\"mode\":\"checked\"}\n  v26:u64 = const() {\"value\":31}\n  v27:u64 = bit.and(v22,v26)\n  v28:u64 = int.shl.checked(v18,v27)\n  v29:u64 = const() {\"value\":4294967295}\n  v30:u64 = bit.and(v28,v29)\n  v31:u32 = call(v6,v8,v25,v30) {\"function\":\"dr_put_limb\"}\n  v32:usize = const() {\"value\":1}\n  v33:usize = int.add.checked(v25,v32)\n  v34:u64 = const() {\"value\":32}\n  v35:u64 = int.shr.checked(v28,v34)\n  v36:u32 = call(v6,v8,v33,v35) {\"function\":\"dr_put_limb\"}\n  v37:usize = const() {\"value\":336}\n  v38:u32 = call(v6,v8,v37) {\"function\":\"dr_compare10\"}\n  v39:u32 = const() {\"value\":1}\n  v40:bool = compare.eq(v38,v39)\n  v41:usize = const() {\"value\":336}\n  v42:usize = select(v40,v41,v8)\n  v43:usize = const() {\"value\":336}\n  v44:usize = select(v40,v8,v43)\n  v45:usize = const() {\"value\":256}\n  v46:u32 = call(v6,v45,v42,v44) {\"function\":\"dr_sub10\"}\n  v47:u32 = const() {\"value\":0}\n  v48:bool = compare.eq(v46,v47)\n  branch v48 bounds(v6) bad()\nblock bounds(v49:mutbuf)\n  v50:usize = const() {\"value\":256}\n  v51:usize = const() {\"value\":8}\n  v52:u64 = call(v49,v50,v51) {\"function\":\"dr_limb\"}\n  v53:usize = const() {\"value\":9}\n  v54:u64 = call(v49,v50,v53) {\"function\":\"dr_limb\"}\n  v55:usize = const() {\"value\":7}\n  v56:u64 = call(v49,v50,v55) {\"function\":\"dr_limb\"}\n  v57:u64 = bit.or(v52,v54)\n  v58:u64 = const() {\"value\":0}\n  v59:bool = compare.eq(v57,v58)\n  v60:u64 = const() {\"value\":134217728}\n  v61:bool = compare.le(v56,v60)\n  v62:bool = bool.and(v59,v61)\n  branch v62 low_check(v49,v56) bad()\nblock low_check(v63:mutbuf,v64:u64)\n  v65:u64 = const() {\"value\":134217728}\n  v66:bool = compare.eq(v64,v65)\n  v67:usize = const() {\"value\":0}\n  v68:u64 = const() {\"value\":0}\n  branch v66 low_loop(v63,v67,v68) update(v63)\nblock low_loop(v69:mutbuf,v70:usize,v71:u64)\n  v72:usize = const() {\"value\":7}\n  v73:bool = compare.lt(v70,v72)\n  branch v73 low_item(v69,v70,v71) low_done(v69,v71)\nblock low_item(v74:mutbuf,v75:usize,v76:u64)\n  v77:usize = const() {\"value\":256}\n  v78:u64 = call(v74,v77,v75) {\"function\":\"dr_limb\"}\n  v79:usize = const() {\"value\":1}\n  v80:usize = int.add.checked(v75,v79)\n  v81:u64 = bit.or(v76,v78)\n  jump low_loop(v74,v80,v81)\nblock low_done(v82:mutbuf,v83:u64)\n  v84:u64 = const() {\"value\":0}\n  v85:bool = compare.eq(v83,v84)\n  branch v85 update(v82) bad()\nblock update(v86:mutbuf)\n  v87:usize = const() {\"value\":256}\n  v88:usize = const() {\"value\":64}\n  v89:u32 = call(v86,v87,v88) {\"function\":\"dr_compare10\"}\n  v90:u32 = const() {\"value\":2}\n  v91:bool = compare.eq(v89,v90)\n  branch v91 copy(v86) ok()\nblock copy(v92:mutbuf)\n  v93:usize = const() {\"value\":64}\n  v94:usize = const() {\"value\":256}\n  v95:u32 = call(v92,v93,v94) {\"function\":\"dr_copy10\"}\n  jump ok()\nblock ok()\n  v96:u32 = const() {\"value\":0}\n  ret(v96)\nblock bad()\n  v97:u32 = const() {\"value\":15}\n  ret(v97)\nend\n\nfn dr_render(v0:readbuf,v1:mutbuf) -> (u32) effects(read,write,trap) entry(entry)\nblock entry(v0:readbuf,v1:mutbuf)\n  v2:usize = buffer.len(v0)\n  v3:usize = buffer.len(v1)\n  v4:usize = const() {\"value\":64}\n  v5:bool = compare.ge(v2,v4)\n  branch v5 header(v0,v1,v2,v3) bad_shape()\nblock header(v6:readbuf,v7:mutbuf,v8:usize,v9:usize)\n  v10:usize = const() {\"value\":0}\n  v11:u64 = buffer.load.u64.le(v6,v10)\n  v12:usize = const() {\"value\":8}\n  v13:u64 = buffer.load.u64.le(v6,v12)\n  v14:usize = const() {\"value\":16}\n  v15:u64 = buffer.load.u64.le(v6,v14)\n  v16:usize = const() {\"value\":24}\n  v17:u64 = buffer.load.u64.le(v6,v16)\n  v18:u64 = const() {\"value\":314159265}\n  v19:bool = compare.eq(v11,v18)\n  v20:u64 = const() {\"value\":1}\n  v21:bool = compare.eq(v13,v20)\n  v22:u64 = const() {\"value\":0}\n  v23:bool = compare.eq(v15,v22)\n  v24:u64 = const() {\"value\":784}\n  v25:bool = compare.eq(v17,v24)\n  v26:bool = bool.and(v23,v25)\n  v27:u64 = const() {\"value\":1}\n  v28:bool = compare.eq(v15,v27)\n  v29:u64 = const() {\"value\":4096}\n  v30:bool = compare.eq(v17,v29)\n  v31:bool = bool.and(v28,v30)\n  v32:bool = bool.and(v19,v21)\n  v33:bool = bool.or(v26,v31)\n  v34:bool = bool.and(v32,v33)\n  branch v34 shape(v6,v7,v8,v9,v15,v17) bad_shape()\nblock shape(v35:readbuf,v36:mutbuf,v37:usize,v38:usize,v39:u64,v40:u64)\n  v41:usize = int.cast(v40) {\"mode\":\"checked\"}\n  v42:usize = const() {\"value\":68}\n  v43:usize = const() {\"value\":8}\n  v44:usize = int.mul.checked(v41,v43)\n  v45:usize = int.add.checked(v42,v44)\n  v46:usize = const() {\"value\":516}\n  v47:usize = const() {\"value\":4}\n  v48:usize = int.mul.checked(v41,v47)\n  v49:usize = int.add.checked(v46,v48)\n  v50:bool = compare.eq(v37,v45)\n  v51:bool = compare.eq(v38,v49)\n  v52:bool = bool.and(v50,v51)\n  branch v52 weight(v35,v36,v41,v39,v37) bad_shape()\nblock weight(v53:readbuf,v54:mutbuf,v55:usize,v56:u64,v57:usize)\n  v58:usize = const() {\"value\":32}\n  v59:u64 = buffer.load.u64.le(v53,v58)\n  v60:usize = const() {\"value\":40}\n  v61:u64 = buffer.load.u64.le(v53,v60)\n  v62:usize = const() {\"value\":48}\n  v63:u64 = buffer.load.u64.le(v53,v62)\n  v64:usize = const() {\"value\":56}\n  v65:u64 = buffer.load.u64.le(v53,v64)\n  v66:u64 = const() {\"value\":4294967295}\n  v67:bool = compare.le(v59,v66)\n  v68:u64 = const() {\"value\":4294967295}\n  v69:bool = compare.le(v61,v68)\n  v70:bool = bool.and(v67,v69)\n  v71:u64 = const() {\"value\":4294967295}\n  v72:bool = compare.le(v63,v71)\n  v73:bool = bool.and(v70,v72)\n  v74:u64 = const() {\"value\":2147483648}\n  v75:bool = compare.le(v65,v74)\n  v76:u64 = const() {\"value\":2147483648}\n  v77:bool = compare.lt(v65,v76)\n  v78:u64 = bit.or(v59,v61)\n  v79:u64 = bit.or(v78,v63)\n  v80:u64 = const() {\"value\":0}\n  v81:bool = compare.eq(v79,v80)\n  v82:bool = bool.or(v77,v81)\n  v83:usize = const() {\"value\":8}\n  v84:usize = int.sub.checked(v57,v83)\n  v85:u64 = buffer.load.u64.le(v53,v84)\n  v86:u64 = const() {\"value\":32}\n  v87:u64 = int.shr.checked(v85,v86)\n  v88:u64 = const() {\"value\":0}\n  v89:bool = compare.eq(v87,v88)\n  v90:bool = bool.and(v73,v75)\n  v91:bool = bool.and(v82,v89)\n  v92:bool = bool.and(v90,v91)\n  v93:usize = const() {\"value\":0}\n  branch v92 domain_loop(v53,v54,v55,v56,v93) bad_shape()\nblock domain_loop(v94:readbuf,v95:mutbuf,v96:usize,v97:u64,v98:usize)\n  v99:usize = const() {\"value\":2}\n  v100:usize = int.mul.checked(v96,v99)\n  v101:bool = compare.lt(v98,v100)\n  branch v101 domain_item(v94,v95,v96,v97,v98) initialize(v94,v95,v96,v97)\nblock domain_item(v102:readbuf,v103:mutbuf,v104:usize,v105:u64,v106:usize)\n  v107:usize = const() {\"value\":64}\n  v108:usize = const() {\"value\":4}\n  v109:usize = int.mul.checked(v106,v108)\n  v110:usize = int.add.checked(v107,v109)\n  v111:u64 = call(v102,v110) {\"function\":\"dr_load32_ro\"}\n  v112:u64 = const() {\"value\":2147483647}\n  v113:u64 = bit.and(v111,v112)\n  v114:u64 = const() {\"value\":1065353216}\n  v115:bool = compare.le(v113,v114)\n  v116:u64 = const() {\"value\":1}\n  v117:bool = compare.eq(v105,v116)\n  v118:u64 = const() {\"value\":2147483648}\n  v119:u64 = bit.and(v111,v118)\n  v120:u64 = const() {\"value\":0}\n  v121:bool = compare.eq(v119,v120)\n  v122:u64 = const() {\"value\":0}\n  v123:bool = compare.eq(v113,v122)\n  v124:bool = bool.or(v121,v123)\n  v125:bool = bool.or(v117,v124)\n  v126:bool = bool.and(v115,v125)\n  v127:usize = const() {\"value\":1}\n  v128:usize = int.add.checked(v106,v127)\n  branch v126 domain_loop(v102,v103,v104,v105,v128) bad_domain()\nblock initialize(v129:readbuf,v130:mutbuf,v131:usize,v132:u64)\n  v133:u8 = const() {\"value\":0}\n  _ = buffer.fill(v130,v133)\n  v134:u64 = const() {\"value\":314159266}\n  v135:u64 = const() {\"value\":1}\n  v136:u64 = int.cast(v131) {\"mode\":\"checked\"}\n  v137:usize = const() {\"value\":0}\n  _ = buffer.store.u64.le(v130,v137,v134)\n  v138:usize = const() {\"value\":8}\n  _ = buffer.store.u64.le(v130,v138,v135)\n  v139:usize = const() {\"value\":32}\n  _ = buffer.store.u64.le(v130,v139,v136)\n  v140:usize = const() {\"value\":40}\n  _ = buffer.store.u64.le(v130,v140,v132)\n  v141:u64 = const() {\"value\":0}\n  v142:usize = const() {\"value\":32}\n  v143:u64 = buffer.load.u64.le(v129,v142)\n  v144:u64 = const() {\"value\":0}\n  v145:u64 = const() {\"value\":4294967296}\n  v146:u64 = int.add.checked(v144,v145)\n  v147:u64 = int.sub.checked(v146,v143)\n  v148:u64 = int.sub.checked(v147,v141)\n  v149:usize = const() {\"value\":144}\n  v150:u64 = const() {\"value\":4294967295}\n  v151:u64 = bit.and(v148,v150)\n  _ = buffer.store.u64.le(v130,v149,v151)\n  v152:bool = compare.lt(v148,v145)\n  v153:u64 = const() {\"value\":1}\n  v154:u64 = const() {\"value\":0}\n  v155:u64 = select(v152,v153,v154)\n  v156:usize = const() {\"value\":40}\n  v157:u64 = buffer.load.u64.le(v129,v156)\n  v158:u64 = const() {\"value\":0}\n  v159:u64 = const() {\"value\":4294967296}\n  v160:u64 = int.add.checked(v158,v159)\n  v161:u64 = int.sub.checked(v160,v157)\n  v162:u64 = int.sub.checked(v161,v155)\n  v163:usize = const() {\"value\":152}\n  v164:u64 = const() {\"value\":4294967295}\n  v165:u64 = bit.and(v162,v164)\n  _ = buffer.store.u64.le(v130,v163,v165)\n  v166:bool = compare.lt(v162,v159)\n  v167:u64 = const() {\"value\":1}\n  v168:u64 = const() {\"value\":0}\n  v169:u64 = select(v166,v167,v168)\n  v170:usize = const() {\"value\":48}\n  v171:u64 = buffer.load.u64.le(v129,v170)\n  v172:u64 = const() {\"value\":0}\n  v173:u64 = const() {\"value\":4294967296}\n  v174:u64 = int.add.checked(v172,v173)\n  v175:u64 = int.sub.checked(v174,v171)\n  v176:u64 = int.sub.checked(v175,v169)\n  v177:usize = const() {\"value\":160}\n  v178:u64 = const() {\"value\":4294967295}\n  v179:u64 = bit.and(v176,v178)\n  _ = buffer.store.u64.le(v130,v177,v179)\n  v180:bool = compare.lt(v176,v173)\n  v181:u64 = const() {\"value\":1}\n  v182:u64 = const() {\"value\":0}\n  v183:u64 = select(v180,v181,v182)\n  v184:usize = const() {\"value\":56}\n  v185:u64 = buffer.load.u64.le(v129,v184)\n  v186:u64 = const() {\"value\":2147483648}\n  v187:u64 = const() {\"value\":4294967296}\n  v188:u64 = int.add.checked(v186,v187)\n  v189:u64 = int.sub.checked(v188,v185)\n  v190:u64 = int.sub.checked(v189,v183)\n  v191:usize = const() {\"value\":168}\n  v192:u64 = const() {\"value\":4294967295}\n  v193:u64 = bit.and(v190,v192)\n  _ = buffer.store.u64.le(v130,v191,v193)\n  v194:bool = compare.lt(v190,v187)\n  v195:u64 = const() {\"value\":1}\n  v196:u64 = const() {\"value\":0}\n  v197:u64 = select(v194,v195,v196)\n  v198:u64 = const() {\"value\":0}\n  v199:bool = compare.eq(v197,v198)\n  v200:usize = const() {\"value\":0}\n  branch v199 render_loop(v129,v130,v131,v200) bad_invariant(v130)\nblock render_loop(v201:readbuf,v202:mutbuf,v203:usize,v204:usize)\n  v205:bool = compare.lt(v204,v203)\n  branch v205 render_item(v201,v202,v203,v204) finish(v202)\nblock render_item(v206:readbuf,v207:mutbuf,v208:usize,v209:usize)\n  v210:usize = const() {\"value\":64}\n  v211:usize = const() {\"value\":4}\n  v212:usize = int.mul.checked(v209,v211)\n  v213:usize = int.add.checked(v210,v212)\n  v214:usize = const() {\"value\":4}\n  v215:usize = int.mul.checked(v208,v214)\n  v216:usize = int.add.checked(v213,v215)\n  v217:u64 = call(v206,v213) {\"function\":\"dr_load32_ro\"}\n  v218:u64 = call(v206,v216) {\"function\":\"dr_load32_ro\"}\n  v219:u32 = call(v206,v207,v217) {\"function\":\"dr_product_left\"}\n  v220:u32 = call(v207,v218) {\"function\":\"dr_product_right\"}\n  v221:u64 = call(v207,v217,v218) {\"function\":\"dr_combine\"}\n  v222:u64 = const() {\"value\":1}\n  v223:bool = compare.le(v221,v222)\n  branch v223 round(v206,v207,v208,v209,v221) bad_invariant(v207)\nblock round(v224:readbuf,v225:mutbuf,v226:usize,v227:usize,v228:u64)\n  v229:u64 = call(v225,v228) {\"function\":\"dr_round\"}\n  v230:u32 = call(v225,v229) {\"function\":\"dr_error_update\"}\n  v231:u32 = const() {\"value\":0}\n  v232:bool = compare.eq(v230,v231)\n  branch v232 emit(v224,v225,v226,v227,v229) bad_invariant(v225)\nblock emit(v233:readbuf,v234:mutbuf,v235:usize,v236:usize,v237:u64)\n  v238:usize = const() {\"value\":512}\n  v239:usize = const() {\"value\":4}\n  v240:usize = int.mul.checked(v236,v239)\n  v241:usize = int.add.checked(v238,v240)\n  v242:u32 = call(v234,v241,v237) {\"function\":\"dr_store32\"}\n  v243:u64 = call(v234,v241) {\"function\":\"dr_load32_rw\"}\n  v244:bool = compare.eq(v243,v237)\n  branch v244 advance(v233,v234,v235,v236) bad_invariant(v234)\nblock advance(v245:readbuf,v246:mutbuf,v247:usize,v248:usize)\n  v249:usize = const() {\"value\":1}\n  v250:usize = int.add.checked(v248,v249)\n  v251:usize = const() {\"value\":24}\n  v252:u64 = int.cast(v250) {\"mode\":\"checked\"}\n  _ = buffer.store.u64.le(v246,v251,v252)\n  jump render_loop(v245,v246,v247,v250)\nblock finish(v253:mutbuf)\n  v254:usize = const() {\"value\":16}\n  v255:u64 = const() {\"value\":1}\n  _ = buffer.store.u64.le(v253,v254,v255)\n  v256:u32 = const() {\"value\":0}\n  ret(v256)\nblock bad_invariant(v257:mutbuf)\n  v258:usize = const() {\"value\":48}\n  v259:u64 = const() {\"value\":15}\n  _ = buffer.store.u64.le(v257,v258,v259)\n  v260:u32 = const() {\"value\":15}\n  ret(v260)\nblock bad_shape()\n  v261:u32 = const() {\"value\":10}\n  ret(v261)\nblock bad_domain()\n  v262:u32 = const() {\"value\":11}\n  ret(v262)\nend\n"
+        }
+      },
+      "before_clock": {
+        "chunk_id": "99a20a",
+        "wall_time_seconds": 0.095068316,
+        "exit_code": 0,
+        "original_token_count": 22,
+        "output": "{\"elapsed_ns\":\"164509668059\",\"science_remaining_ms\":375490,\"total_remaining_ms\":435490}\n"
+      },
+      "initial_response": {
+        "contract_version": "hepta.hia.agent-native.v1",
+        "operation": {
+          "host": "x230",
+          "job_id": "1a2d040a3a3-17916-b72",
+          "report_artifact": null,
+          "request_sha256": "6db752ffa49496f94141c23bdcac2a618350ad94ff95d820a63571604b5e077a"
+        },
+        "request_id": "hia_6db752ffa49496f94141c23bdcac2a618350ad94ff95d820a63571604b5e077a",
+        "status": "accepted"
+      },
+      "authoritative_status_without_private_nonce": {
+        "at_unix_ms": 1798790230436,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 0,
+        "job_id": "1a2d040a3a3-17916-b72",
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 1044,
+            "stored": 1044
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "succeeded",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      },
+      "original_worker_report": {
+        "backend_sha256": "b657c65daaf6932af8847853e0952514b5ea973421d827917ef54504b2f52e98",
+        "catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+        "complete": true,
+        "native_helpers_sha256": "7989f17fd12929886b3dc33c00a51efbc42fe886bffd9d5850e1fed090f7f9cc",
+        "profile_sha256": "8c194a7fd3477bed2a3f8e42a7ef0db41cb6e1eade0210541812311d51cc8e8c",
+        "request_sha256": "6db752ffa49496f94141c23bdcac2a618350ad94ff95d820a63571604b5e077a",
+        "response": {
+          "contract_version": "hepta.hia.agent-native.v1",
+          "request_id": "r-3cf6d613db75706d1c01f6f9aefabce915315fa9ccf76abeac4e066644dc963f",
+          "result": {
+            "artifact": {
+              "id": "a-b40a14cfae6447b7846d51bacaf3464b",
+              "sha256": "8b7dc8c5647f6c8e45099a73ed574ad0cda301de48d7fa6513d2dd9f4951339a",
+              "uri": "hia://artifacts/d77e3c142a3848b99b621b3a9c479ed2"
+            },
+            "byte_length": "45024",
+            "content_admitted_as_program": false,
+            "execution_authority_granted": false
+          },
+          "status": "completed"
+        },
+        "schema": "hia-agent-worker-report-v1",
+        "tool": "hia_artifact",
+        "worker_sha256": "66cafa9be89f637b5cff3ac4d66430d2282c16830399542db4920a44426d7498"
+      },
+      "service_response": {
+        "contract_version": "hepta.hia.agent-native.v1",
+        "request_id": "r-3cf6d613db75706d1c01f6f9aefabce915315fa9ccf76abeac4e066644dc963f",
+        "result": {
+          "artifact": {
+            "id": "a-b40a14cfae6447b7846d51bacaf3464b",
+            "sha256": "8b7dc8c5647f6c8e45099a73ed574ad0cda301de48d7fa6513d2dd9f4951339a",
+            "uri": "hia://artifacts/d77e3c142a3848b99b621b3a9c479ed2"
+          },
+          "byte_length": "45024",
+          "content_admitted_as_program": false,
+          "execution_authority_granted": false
+        },
+        "status": "completed"
+      }
+    },
+    {
+      "name": "workload",
+      "arguments": {
+        "artifact_profile": {
+          "id": "hia-artifact-v1",
+          "sha256": "446331ac5e87a161a49a3df0330aabf3d38273b481c4637ebc15ff28635c1d1a"
+        },
+        "catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+        "request_key": "ndu-hia-renderer12-ca8ebade3ce1-v2-workload",
+        "source": {
+          "kind": "path",
+          "path": "/home/qian/hepta-hia-faa85-v4-c81-r1/inputs/ndu-exact-dyadic-renderer12-ca8ebade3ce1-v2-workload.json",
+          "expected_sha256": "90b9276220ecdca0f3c8d6cfcd0eb9f2f924eacf9eb4630f90c83161ea9bda41",
+          "max_bytes": 717778
+        }
+      },
+      "before_clock": {
+        "chunk_id": "cedf5f",
+        "wall_time_seconds": 0.030153542,
+        "exit_code": 0,
+        "original_token_count": 22,
+        "output": "{\"elapsed_ns\":\"236156206179\",\"science_remaining_ms\":303843,\"total_remaining_ms\":363843}\n"
+      },
+      "initial_response": {
+        "contract_version": "hepta.hia.agent-native.v1",
+        "operation": {
+          "host": "x230",
+          "job_id": "1a2d041eb6a-17916-b7e",
+          "report_artifact": null,
+          "request_sha256": "881e6fa888e057029597ae7089afeb3fccfb6b889fec9f2301c8c7c4a5ace9ee"
+        },
+        "request_id": "hia_881e6fa888e057029597ae7089afeb3fccfb6b889fec9f2301c8c7c4a5ace9ee",
+        "status": "accepted"
+      },
+      "authoritative_status_without_private_nonce": {
+        "at_unix_ms": 1798790314014,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 0,
+        "job_id": "1a2d041eb6a-17916-b7e",
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 1045,
+            "stored": 1045
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "succeeded",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      },
+      "original_worker_report": {
+        "backend_sha256": "b657c65daaf6932af8847853e0952514b5ea973421d827917ef54504b2f52e98",
+        "catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+        "complete": true,
+        "native_helpers_sha256": "7989f17fd12929886b3dc33c00a51efbc42fe886bffd9d5850e1fed090f7f9cc",
+        "profile_sha256": "8c194a7fd3477bed2a3f8e42a7ef0db41cb6e1eade0210541812311d51cc8e8c",
+        "request_sha256": "881e6fa888e057029597ae7089afeb3fccfb6b889fec9f2301c8c7c4a5ace9ee",
+        "response": {
+          "contract_version": "hepta.hia.agent-native.v1",
+          "request_id": "r-3411014d86849e8ea0e42820852ed0d7ce463128781273ceaa7bc707ff551816",
+          "result": {
+            "artifact": {
+              "id": "a-459083084e7b49bcaff3d241b3e0d3a4",
+              "sha256": "90b9276220ecdca0f3c8d6cfcd0eb9f2f924eacf9eb4630f90c83161ea9bda41",
+              "uri": "hia://artifacts/e46c2ce9ecf446899817c327b7cbfecc"
+            },
+            "byte_length": "717778",
+            "content_admitted_as_program": false,
+            "execution_authority_granted": false
+          },
+          "status": "completed"
+        },
+        "schema": "hia-agent-worker-report-v1",
+        "tool": "hia_artifact",
+        "worker_sha256": "66cafa9be89f637b5cff3ac4d66430d2282c16830399542db4920a44426d7498"
+      },
+      "service_response": {
+        "contract_version": "hepta.hia.agent-native.v1",
+        "request_id": "r-3411014d86849e8ea0e42820852ed0d7ce463128781273ceaa7bc707ff551816",
+        "result": {
+          "artifact": {
+            "id": "a-459083084e7b49bcaff3d241b3e0d3a4",
+            "sha256": "90b9276220ecdca0f3c8d6cfcd0eb9f2f924eacf9eb4630f90c83161ea9bda41",
+            "uri": "hia://artifacts/e46c2ce9ecf446899817c327b7cbfecc"
+          },
+          "byte_length": "717778",
+          "content_admitted_as_program": false,
+          "execution_authority_granted": false
+        },
+        "status": "completed"
+      }
+    },
+    {
+      "name": "objective",
+      "arguments": {
+        "artifact_profile": {
+          "id": "hia-artifact-v1",
+          "sha256": "446331ac5e87a161a49a3df0330aabf3d38273b481c4637ebc15ff28635c1d1a"
+        },
+        "catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+        "request_key": "ndu-hia-renderer12-ca8ebade3ce1-v2-objective",
+        "source": {
+          "kind": "utf8",
+          "text": "{\"allow_unchanged\":true,\"metric\":\"artifact_bytes\",\"min_improvement_ratio\":0,\"require_net_benefit\":false,\"required_claims\":[\"core_admission\"],\"schema\":\"hepta.hia.agent.objective.v1\"}\n"
+        }
+      },
+      "before_clock": {
+        "chunk_id": "c38b13",
+        "wall_time_seconds": 0.124010199,
+        "exit_code": 0,
+        "original_token_count": 22,
+        "output": "{\"elapsed_ns\":\"295451516398\",\"science_remaining_ms\":244548,\"total_remaining_ms\":304548}\n"
+      },
+      "initial_response": {
+        "contract_version": "hepta.hia.agent-native.v1",
+        "operation": {
+          "host": "x230",
+          "job_id": "1a2d0429b78-17916-b87",
+          "report_artifact": null,
+          "request_sha256": "3b138348d20a44ee58620073ec79ce82794dafd2d4d07d55312e1fd39c2e0a8f"
+        },
+        "request_id": "hia_3b138348d20a44ee58620073ec79ce82794dafd2d4d07d55312e1fd39c2e0a8f",
+        "status": "accepted"
+      },
+      "authoritative_status_without_private_nonce": {
+        "at_unix_ms": 1798790359083,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 0,
+        "job_id": "1a2d0429b78-17916-b87",
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 1042,
+            "stored": 1042
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "succeeded",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      },
+      "original_worker_report": {
+        "backend_sha256": "b657c65daaf6932af8847853e0952514b5ea973421d827917ef54504b2f52e98",
+        "catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+        "complete": true,
+        "native_helpers_sha256": "7989f17fd12929886b3dc33c00a51efbc42fe886bffd9d5850e1fed090f7f9cc",
+        "profile_sha256": "8c194a7fd3477bed2a3f8e42a7ef0db41cb6e1eade0210541812311d51cc8e8c",
+        "request_sha256": "3b138348d20a44ee58620073ec79ce82794dafd2d4d07d55312e1fd39c2e0a8f",
+        "response": {
+          "contract_version": "hepta.hia.agent-native.v1",
+          "request_id": "r-547caec6e7b48c898c387ee2a8eeb4090bb7e78118bd491096eeb88d705b20cc",
+          "result": {
+            "artifact": {
+              "id": "a-7f2541f2959244b38189799cfe2dc926",
+              "sha256": "b8b1541b217f68c236ab5e814d778216fb431a5857d2247e94ca56a558be30b1",
+              "uri": "hia://artifacts/c4d7b5f8ddb549afa651728922acb828"
+            },
+            "byte_length": "182",
+            "content_admitted_as_program": false,
+            "execution_authority_granted": false
+          },
+          "status": "completed"
+        },
+        "schema": "hia-agent-worker-report-v1",
+        "tool": "hia_artifact",
+        "worker_sha256": "66cafa9be89f637b5cff3ac4d66430d2282c16830399542db4920a44426d7498"
+      },
+      "service_response": {
+        "contract_version": "hepta.hia.agent-native.v1",
+        "request_id": "r-547caec6e7b48c898c387ee2a8eeb4090bb7e78118bd491096eeb88d705b20cc",
+        "result": {
+          "artifact": {
+            "id": "a-7f2541f2959244b38189799cfe2dc926",
+            "sha256": "b8b1541b217f68c236ab5e814d778216fb431a5857d2247e94ca56a558be30b1",
+            "uri": "hia://artifacts/c4d7b5f8ddb549afa651728922acb828"
+          },
+          "byte_length": "182",
+          "content_admitted_as_program": false,
+          "execution_authority_granted": false
+        },
+        "status": "completed"
+      }
+    },
+    {
+      "name": "cost_policy",
+      "arguments": {
+        "artifact_profile": {
+          "id": "hia-artifact-v1",
+          "sha256": "446331ac5e87a161a49a3df0330aabf3d38273b481c4637ebc15ff28635c1d1a"
+        },
+        "catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+        "request_key": "ndu-hia-renderer12-ca8ebade3ce1-v2-cost_policy",
+        "source": {
+          "kind": "utf8",
+          "text": "{\"expected_invocations\":\"0\",\"external_costs\":{\"discovery_wall_ns\":null,\"model_tokens\":null,\"model_wall_ns\":null},\"external_costs_complete\":false,\"schema\":\"hepta.hia.agent.cost-policy.v1\"}\n"
+        }
+      },
+      "before_clock": {
+        "chunk_id": "c8a3d8",
+        "wall_time_seconds": 0.116898717,
+        "exit_code": 0,
+        "original_token_count": 22,
+        "output": "{\"elapsed_ns\":\"330187753588\",\"science_remaining_ms\":209812,\"total_remaining_ms\":269812}\n"
+      },
+      "initial_response": {
+        "contract_version": "hepta.hia.agent-native.v1",
+        "operation": {
+          "host": "x230",
+          "job_id": "1a2d043188a-17916-b8e",
+          "report_artifact": null,
+          "request_sha256": "c72c5d312494376b67c8e2e08f7fece0327599e06d9247d2e04c090df1564e75"
+        },
+        "request_id": "hia_c72c5d312494376b67c8e2e08f7fece0327599e06d9247d2e04c090df1564e75",
+        "status": "accepted"
+      },
+      "authoritative_status_without_private_nonce": {
+        "at_unix_ms": 1798790391200,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 0,
+        "job_id": "1a2d043188a-17916-b8e",
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 1042,
+            "stored": 1042
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "succeeded",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      },
+      "original_worker_report": {
+        "backend_sha256": "b657c65daaf6932af8847853e0952514b5ea973421d827917ef54504b2f52e98",
+        "catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+        "complete": true,
+        "native_helpers_sha256": "7989f17fd12929886b3dc33c00a51efbc42fe886bffd9d5850e1fed090f7f9cc",
+        "profile_sha256": "8c194a7fd3477bed2a3f8e42a7ef0db41cb6e1eade0210541812311d51cc8e8c",
+        "request_sha256": "c72c5d312494376b67c8e2e08f7fece0327599e06d9247d2e04c090df1564e75",
+        "response": {
+          "contract_version": "hepta.hia.agent-native.v1",
+          "request_id": "r-cdd3afaf019f6c0a7a0d9145908adab744b2194ec55b20a6fe301e9cb81ef1cc",
+          "result": {
+            "artifact": {
+              "id": "a-692ca0f1e305408181862721cdfc8cec",
+              "sha256": "4d4163dce701abe840ffbddafe5926809f71476a9276b55f9c0d80e432a1f93f",
+              "uri": "hia://artifacts/f2a24cc4818840beb4c45b20f8710c79"
+            },
+            "byte_length": "188",
+            "content_admitted_as_program": false,
+            "execution_authority_granted": false
+          },
+          "status": "completed"
+        },
+        "schema": "hia-agent-worker-report-v1",
+        "tool": "hia_artifact",
+        "worker_sha256": "66cafa9be89f637b5cff3ac4d66430d2282c16830399542db4920a44426d7498"
+      },
+      "service_response": {
+        "contract_version": "hepta.hia.agent-native.v1",
+        "request_id": "r-cdd3afaf019f6c0a7a0d9145908adab744b2194ec55b20a6fe301e9cb81ef1cc",
+        "result": {
+          "artifact": {
+            "id": "a-692ca0f1e305408181862721cdfc8cec",
+            "sha256": "4d4163dce701abe840ffbddafe5926809f71476a9276b55f9c0d80e432a1f93f",
+            "uri": "hia://artifacts/f2a24cc4818840beb4c45b20f8710c79"
+          },
+          "byte_length": "188",
+          "content_admitted_as_program": false,
+          "execution_authority_granted": false
+        },
+        "status": "completed"
+      }
+    },
+    {
+      "name": "context",
+      "arguments": {
+        "baseline_program": null,
+        "budget": {
+          "cost_policy": {
+            "id": "a-692ca0f1e305408181862721cdfc8cec",
+            "sha256": "4d4163dce701abe840ffbddafe5926809f71476a9276b55f9c0d80e432a1f93f",
+            "uri": "hia://artifacts/f2a24cc4818840beb4c45b20f8710c79"
+          },
+          "max_candidates": 1,
+          "max_memory_bytes": "536870912",
+          "max_model_tokens": 0,
+          "max_native_wall_ms": 60000,
+          "max_total_wall_ms": 162251
+        },
+        "catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+        "compiler_profile": {
+          "id": "hia-compiler-v1",
+          "sha256": "d182764194579f7a23cb78f88c245dfe15dd5f3fe993ff237dc5cc95b23ff31f"
+        },
+        "objective": {
+          "id": "a-7f2541f2959244b38189799cfe2dc926",
+          "sha256": "b8b1541b217f68c236ab5e814d778216fb431a5857d2247e94ca56a558be30b1",
+          "uri": "hia://artifacts/c4d7b5f8ddb549afa651728922acb828"
+        },
+        "request_key": "ndu-hia-renderer12-ca8ebade3ce1-v2-context",
+        "target_profile": {
+          "id": "hia-target-v1",
+          "sha256": "1b899b87637db6848c49d31e6df0b66cde994ee3d2a5a426141bc2468d080dd7"
+        },
+        "workload": {
+          "id": "a-459083084e7b49bcaff3d241b3e0d3a4",
+          "sha256": "90b9276220ecdca0f3c8d6cfcd0eb9f2f924eacf9eb4630f90c83161ea9bda41",
+          "uri": "hia://artifacts/e46c2ce9ecf446899817c327b7cbfecc"
+        }
+      },
+      "before_clock": {
+        "chunk_id": "2d14f2",
+        "wall_time_seconds": 0.000035986,
+        "exit_code": 0,
+        "original_token_count": 22,
+        "output": "{\"elapsed_ns\":\"377923142952\",\"science_remaining_ms\":162076,\"total_remaining_ms\":222076}\n"
+      },
+      "initial_response": {
+        "contract_version": "hepta.hia.agent-native.v1",
+        "operation": {
+          "host": "x230",
+          "job_id": "1a2d0447505-17916-b97",
+          "report_artifact": null,
+          "request_sha256": "538dff41677957f7b1911f399a9eef65275e38544fa7cf6dc886ccb4d850493b"
+        },
+        "request_id": "hia_538dff41677957f7b1911f399a9eef65275e38544fa7cf6dc886ccb4d850493b",
+        "status": "accepted"
+      },
+      "authoritative_status_without_private_nonce": {
+        "at_unix_ms": 1798790481109,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 0,
+        "job_id": "1a2d0447505-17916-b97",
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 1438,
+            "stored": 1438
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "succeeded",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      },
+      "original_worker_report": {
+        "backend_sha256": "b657c65daaf6932af8847853e0952514b5ea973421d827917ef54504b2f52e98",
+        "catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+        "complete": true,
+        "native_helpers_sha256": "7989f17fd12929886b3dc33c00a51efbc42fe886bffd9d5850e1fed090f7f9cc",
+        "profile_sha256": "8c194a7fd3477bed2a3f8e42a7ef0db41cb6e1eade0210541812311d51cc8e8c",
+        "request_sha256": "538dff41677957f7b1911f399a9eef65275e38544fa7cf6dc886ccb4d850493b",
+        "response": {
+          "contract_version": "hepta.hia.agent-native.v1",
+          "request_id": "r-4971417f0fc4b2d7a4d2cd6878e7186cc2243f750b8ed1da99e615d80d92c216",
+          "result": {
+            "compiler_profile": {
+              "id": "hia-compiler-v1",
+              "sha256": "d182764194579f7a23cb78f88c245dfe15dd5f3fe993ff237dc5cc95b23ff31f"
+            },
+            "context": {
+              "id": "ctx-1426c2fa7ccf403bba20d82115b1b618",
+              "sha256": "babf7f3447c083e4d55496397af44b5860029c3e4052246dc04d0cc1e203d3e4"
+            },
+            "context_is_execution_authority": false,
+            "manifest": {
+              "id": "a-0e7169219e294e418abe6de250a83771",
+              "sha256": "babf7f3447c083e4d55496397af44b5860029c3e4052246dc04d0cc1e203d3e4",
+              "uri": "hia://artifacts/bfb06f23752f4de2ac0bf51f98c65043"
+            },
+            "resource_reservation_held": false,
+            "sampled_at": "2027-01-01T08:01:20.860715+00:00",
+            "target_profile": {
+              "id": "hia-target-v1",
+              "sha256": "1b899b87637db6848c49d31e6df0b66cde994ee3d2a5a426141bc2468d080dd7"
+            }
+          },
+          "status": "completed"
+        },
+        "schema": "hia-agent-worker-report-v1",
+        "tool": "hia_context",
+        "worker_sha256": "66cafa9be89f637b5cff3ac4d66430d2282c16830399542db4920a44426d7498"
+      },
+      "service_response": {
+        "contract_version": "hepta.hia.agent-native.v1",
+        "request_id": "r-4971417f0fc4b2d7a4d2cd6878e7186cc2243f750b8ed1da99e615d80d92c216",
+        "result": {
+          "compiler_profile": {
+            "id": "hia-compiler-v1",
+            "sha256": "d182764194579f7a23cb78f88c245dfe15dd5f3fe993ff237dc5cc95b23ff31f"
+          },
+          "context": {
+            "id": "ctx-1426c2fa7ccf403bba20d82115b1b618",
+            "sha256": "babf7f3447c083e4d55496397af44b5860029c3e4052246dc04d0cc1e203d3e4"
+          },
+          "context_is_execution_authority": false,
+          "manifest": {
+            "id": "a-0e7169219e294e418abe6de250a83771",
+            "sha256": "babf7f3447c083e4d55496397af44b5860029c3e4052246dc04d0cc1e203d3e4",
+            "uri": "hia://artifacts/bfb06f23752f4de2ac0bf51f98c65043"
+          },
+          "resource_reservation_held": false,
+          "sampled_at": "2027-01-01T08:01:20.860715+00:00",
+          "target_profile": {
+            "id": "hia-target-v1",
+            "sha256": "1b899b87637db6848c49d31e6df0b66cde994ee3d2a5a426141bc2468d080dd7"
+          }
+        },
+        "status": "completed"
+      }
+    },
+    {
+      "name": "candidate",
+      "arguments": {
+        "catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+        "change": {
+          "format": "hia-asm.v1",
+          "kind": "import",
+          "source": {
+            "id": "a-b40a14cfae6447b7846d51bacaf3464b",
+            "sha256": "8b7dc8c5647f6c8e45099a73ed574ad0cda301de48d7fa6513d2dd9f4951339a",
+            "uri": "hia://artifacts/d77e3c142a3848b99b621b3a9c479ed2"
+          }
+        },
+        "context": {
+          "id": "ctx-1426c2fa7ccf403bba20d82115b1b618",
+          "sha256": "babf7f3447c083e4d55496397af44b5860029c3e4052246dc04d0cc1e203d3e4"
+        },
+        "request_key": "ndu-hia-renderer12-ca8ebade3ce1-v2-candidate"
+      },
+      "before_clock": {
+        "chunk_id": "1abd22",
+        "wall_time_seconds": 0.441375696,
+        "exit_code": 0,
+        "original_token_count": 22,
+        "output": "{\"elapsed_ns\":\"494968679426\",\"science_remaining_ms\":45031,\"total_remaining_ms\":105031}\n"
+      },
+      "initial_response": {
+        "contract_version": "hepta.hia.agent-native.v1",
+        "operation": {
+          "host": "x230",
+          "job_id": "1a2d0458e60-17916-bae",
+          "report_artifact": null,
+          "request_sha256": "8f3a1437949bb90fbbe6d335336183461ac8e6cdfca355c3883742c91a912816"
+        },
+        "request_id": "hia_8f3a1437949bb90fbbe6d335336183461ac8e6cdfca355c3883742c91a912816",
+        "status": "accepted"
+      },
+      "authoritative_status_without_private_nonce": {
+        "at_unix_ms": 1798790552877,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 0,
+        "job_id": "1a2d0458e60-17916-bae",
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 1236,
+            "stored": 1236
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "succeeded",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      },
+      "original_worker_report": {
+        "backend_sha256": "b657c65daaf6932af8847853e0952514b5ea973421d827917ef54504b2f52e98",
+        "catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+        "complete": true,
+        "native_helpers_sha256": "7989f17fd12929886b3dc33c00a51efbc42fe886bffd9d5850e1fed090f7f9cc",
+        "profile_sha256": "8c194a7fd3477bed2a3f8e42a7ef0db41cb6e1eade0210541812311d51cc8e8c",
+        "request_sha256": "8f3a1437949bb90fbbe6d335336183461ac8e6cdfca355c3883742c91a912816",
+        "response": {
+          "contract_version": "hepta.hia.agent-native.v1",
+          "request_id": "r-2416fcff50fa311b9325633e0cb55e0151431e32efa5a96ff1f6aa7d4884271d",
+          "result": {
+            "adopted": false,
+            "base_program": null,
+            "behavior_equivalence_proved": false,
+            "candidate": {
+              "id": "a-33fa5cd289c5422d886b8af634f2e704",
+              "sha256": "e04c6d8017e90860a813429a97a67d6f23e3c9583e68232dbf9fe09eae9f34cb",
+              "uri": "hia://artifacts/f801bf68e8894c16a4177ffa9ccb7198"
+            },
+            "core_admitted": true,
+            "diagnostics": {
+              "id": "a-9d7d769f73474ab3aa335686c55b09d3",
+              "sha256": "ebd503369daecd10003b4bb8a82997841281460c36decd2d77ee256830cbbab1",
+              "uri": "hia://artifacts/a0c7468f64e94678ac98aa39e6ee60f7"
+            }
+          },
+          "status": "completed"
+        },
+        "schema": "hia-agent-worker-report-v1",
+        "tool": "hia_candidate",
+        "worker_sha256": "66cafa9be89f637b5cff3ac4d66430d2282c16830399542db4920a44426d7498"
+      },
+      "service_response": {
+        "contract_version": "hepta.hia.agent-native.v1",
+        "request_id": "r-2416fcff50fa311b9325633e0cb55e0151431e32efa5a96ff1f6aa7d4884271d",
+        "result": {
+          "adopted": false,
+          "base_program": null,
+          "behavior_equivalence_proved": false,
+          "candidate": {
+            "id": "a-33fa5cd289c5422d886b8af634f2e704",
+            "sha256": "e04c6d8017e90860a813429a97a67d6f23e3c9583e68232dbf9fe09eae9f34cb",
+            "uri": "hia://artifacts/f801bf68e8894c16a4177ffa9ccb7198"
+          },
+          "core_admitted": true,
+          "diagnostics": {
+            "id": "a-9d7d769f73474ab3aa335686c55b09d3",
+            "sha256": "ebd503369daecd10003b4bb8a82997841281460c36decd2d77ee256830cbbab1",
+            "uri": "hia://artifacts/a0c7468f64e94678ac98aa39e6ee60f7"
+          }
+        },
+        "status": "completed"
+      }
+    },
+    {
+      "name": "verify",
+      "arguments": {
+        "catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+        "context": {
+          "id": "ctx-1426c2fa7ccf403bba20d82115b1b618",
+          "sha256": "babf7f3447c083e4d55496397af44b5860029c3e4052246dc04d0cc1e203d3e4"
+        },
+        "request_key": "ndu-hia-renderer12-ca8ebade3ce1-v2-verify",
+        "candidate": {
+          "id": "a-33fa5cd289c5422d886b8af634f2e704",
+          "sha256": "e04c6d8017e90860a813429a97a67d6f23e3c9583e68232dbf9fe09eae9f34cb",
+          "uri": "hia://artifacts/f801bf68e8894c16a4177ffa9ccb7198"
+        },
+        "base_program": null,
+        "validation_profile": {
+          "id": "hia-validation-v1",
+          "sha256": "df7493b2abc2601a5dd591f975298b41dff80eb74a97b610109b5be30cd59a8b"
+        },
+        "subject": {
+          "kind": "core"
+        },
+        "claims": [
+          "core_admission"
+        ]
+      },
+      "before_clock": {
+        "chunk_id": "0e2360",
+        "wall_time_seconds": 0.066007376,
+        "exit_code": 0,
+        "original_token_count": 22,
+        "output": "{\"elapsed_ns\":\"516443150066\",\"science_remaining_ms\":23556,\"total_remaining_ms\":83556}\n"
+      },
+      "initial_response": {
+        "contract_version": "hepta.hia.agent-native.v1",
+        "operation": {
+          "host": "x230",
+          "job_id": "1a2d045ec38-17916-bb5",
+          "report_artifact": null,
+          "request_sha256": "5046d81433dc9421f624bea34fea534268578136d4b5f4ce97b6f274ba8f5d19"
+        },
+        "request_id": "hia_5046d81433dc9421f624bea34fea534268578136d4b5f4ce97b6f274ba8f5d19",
+        "status": "accepted"
+      },
+      "authoritative_status_without_private_nonce": {
+        "at_unix_ms": 1798790576980,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 0,
+        "job_id": "1a2d045ec38-17916-bb5",
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 4756,
+            "stored": 4756
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "succeeded",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      },
+      "original_worker_report": {
+        "backend_sha256": "b657c65daaf6932af8847853e0952514b5ea973421d827917ef54504b2f52e98",
+        "catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+        "complete": true,
+        "native_helpers_sha256": "7989f17fd12929886b3dc33c00a51efbc42fe886bffd9d5850e1fed090f7f9cc",
+        "profile_sha256": "8c194a7fd3477bed2a3f8e42a7ef0db41cb6e1eade0210541812311d51cc8e8c",
+        "request_sha256": "5046d81433dc9421f624bea34fea534268578136d4b5f4ce97b6f274ba8f5d19",
+        "response": {
+          "contract_version": "hepta.hia.agent-native.v1",
+          "request_id": "r-5d4134edd82d6681c4aa260fdf572e4333f46fb80cf14134c3d16d93729383cb",
+          "result": {
+            "adopted": false,
+            "candidate": {
+              "id": "a-33fa5cd289c5422d886b8af634f2e704",
+              "sha256": "e04c6d8017e90860a813429a97a67d6f23e3c9583e68232dbf9fe09eae9f34cb",
+              "uri": "hia://artifacts/f801bf68e8894c16a4177ffa9ccb7198"
+            },
+            "checks": [
+              {
+                "assumptions": [
+                  {
+                    "id": "identified_checker_execution",
+                    "statement": "The identified Python runtime, checker source and hashing implementation execute their specified checks faithfully."
+                  }
+                ],
+                "assumptions_artifact": {
+                  "id": "a-c4540a6d2a1846d7a59c09a8632e0efc",
+                  "sha256": "290b98cc7c34b17ed847a6d612a889b07094c60ba9284de138b747846b3a2d9b",
+                  "uri": "hia://artifacts/a186d609db0240f5b14832cf3402b030"
+                },
+                "checker": {
+                  "auxiliary_checker_sha256": null,
+                  "installation": {
+                    "backend_sha256": "b657c65daaf6932af8847853e0952514b5ea973421d827917ef54504b2f52e98",
+                    "catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+                    "native_helpers_sha256": "7989f17fd12929886b3dc33c00a51efbc42fe886bffd9d5850e1fed090f7f9cc",
+                    "worker_sha256": "66cafa9be89f637b5cff3ac4d66430d2282c16830399542db4920a44426d7498"
+                  },
+                  "method": "core_admission",
+                  "name": "hepta.hia_program.verify_program",
+                  "native_selection_sha256": "1162fcfbafda6b1633d6b732fa8a33c0f8e3c17fb046c4b730457cab69224959",
+                  "python": {
+                    "implementation": "CPython",
+                    "version": "3.12.3"
+                  },
+                  "solver": null
+                },
+                "claim": "core_admission",
+                "domain": "Exact canonical Core accepted by the installed whole-program checker; no behavioral or native claim",
+                "evidence_artifact": {
+                  "id": "a-c2761bfbcbb5425383ad24c9c716da87",
+                  "sha256": "046b435f66fcf890e62bea6853234120c1193423f8af837536208e474b8c9645",
+                  "uri": "hia://artifacts/7d12d1f5da3c4a74891c352ccfa5778f"
+                },
+                "execution_authority_granted": false,
+                "global_safety_proved": false,
+                "profile": {
+                  "id": "hia-validation-v1",
+                  "sha256": "df7493b2abc2601a5dd591f975298b41dff80eb74a97b610109b5be30cd59a8b"
+                },
+                "property": {
+                  "id": "core_admission",
+                  "statement": "The installed whole-program verifier accepts these exact canonical Core bytes; this is an admission predicate, not a language soundness theorem."
+                },
+                "schema": "hepta.hia.agent.proof-result.v1",
+                "status": "proved",
+                "subject": {
+                  "base_core_sha256": null,
+                  "base_program": null,
+                  "candidate": {
+                    "id": "a-33fa5cd289c5422d886b8af634f2e704",
+                    "sha256": "e04c6d8017e90860a813429a97a67d6f23e3c9583e68232dbf9fe09eae9f34cb",
+                    "uri": "hia://artifacts/f801bf68e8894c16a4177ffa9ccb7198"
+                  },
+                  "candidate_core_sha256": "e04c6d8017e90860a813429a97a67d6f23e3c9583e68232dbf9fe09eae9f34cb",
+                  "context": {
+                    "id": "ctx-1426c2fa7ccf403bba20d82115b1b618",
+                    "sha256": "babf7f3447c083e4d55496397af44b5860029c3e4052246dc04d0cc1e203d3e4"
+                  },
+                  "kind": "core",
+                  "target_profile": {
+                    "id": "hia-target-v1",
+                    "sha256": "1b899b87637db6848c49d31e6df0b66cde994ee3d2a5a426141bc2468d080dd7"
+                  }
+                },
+                "unproved_obligations": [
+                  {
+                    "id": "checker_soundness",
+                    "statement": "No machine-checked soundness proof of the Python checker, its models or optional solver is supplied."
+                  },
+                  {
+                    "id": "whole_language_soundness",
+                    "statement": "No safety theorem for the complete HIA language or arbitrary programs is established."
+                  },
+                  {
+                    "id": "core_to_machine_refinement",
+                    "statement": "No independent semantic refinement from this Core to actual executed machine instructions is established by this check."
+                  },
+                  {
+                    "id": "abi_ffi_loading",
+                    "statement": "Native caller validity, ABI/FFI implementations, loader mapping, symbol interposition and external memory liveness are not proved."
+                  },
+                  {
+                    "id": "native_resources",
+                    "statement": "Native stack, heap, wall-time and process resource bounds, including exhaustion behavior, are not proved."
+                  },
+                  {
+                    "id": "termination_outside_profile",
+                    "statement": "Termination outside the checker's stated domain is not established."
+                  },
+                  {
+                    "id": "concurrency_and_side_channels",
+                    "statement": "Concurrency, signals, hardware faults, timing and side-channel properties are not established."
+                  }
+                ],
+                "validator": {
+                  "id": "hia-validation-v1",
+                  "sha256": "df7493b2abc2601a5dd591f975298b41dff80eb74a97b610109b5be30cd59a8b"
+                }
+              }
+            ],
+            "subject": {
+              "kind": "core"
+            },
+            "verification_receipt": {
+              "id": "a-a464671768404bd782c96e1590f4036c",
+              "sha256": "24efca132eabf03b8c0eec0699504a8cb96f1bed4e56a791339add9330da785e",
+              "uri": "hia://artifacts/4702e856df064a23bd3e40a012b76c91"
+            }
+          },
+          "status": "completed"
+        },
+        "schema": "hia-agent-worker-report-v1",
+        "tool": "hia_verify",
+        "worker_sha256": "66cafa9be89f637b5cff3ac4d66430d2282c16830399542db4920a44426d7498"
+      },
+      "service_response": {
+        "contract_version": "hepta.hia.agent-native.v1",
+        "request_id": "r-5d4134edd82d6681c4aa260fdf572e4333f46fb80cf14134c3d16d93729383cb",
+        "result": {
+          "adopted": false,
+          "candidate": {
+            "id": "a-33fa5cd289c5422d886b8af634f2e704",
+            "sha256": "e04c6d8017e90860a813429a97a67d6f23e3c9583e68232dbf9fe09eae9f34cb",
+            "uri": "hia://artifacts/f801bf68e8894c16a4177ffa9ccb7198"
+          },
+          "checks": [
+            {
+              "assumptions": [
+                {
+                  "id": "identified_checker_execution",
+                  "statement": "The identified Python runtime, checker source and hashing implementation execute their specified checks faithfully."
+                }
+              ],
+              "assumptions_artifact": {
+                "id": "a-c4540a6d2a1846d7a59c09a8632e0efc",
+                "sha256": "290b98cc7c34b17ed847a6d612a889b07094c60ba9284de138b747846b3a2d9b",
+                "uri": "hia://artifacts/a186d609db0240f5b14832cf3402b030"
+              },
+              "checker": {
+                "auxiliary_checker_sha256": null,
+                "installation": {
+                  "backend_sha256": "b657c65daaf6932af8847853e0952514b5ea973421d827917ef54504b2f52e98",
+                  "catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+                  "native_helpers_sha256": "7989f17fd12929886b3dc33c00a51efbc42fe886bffd9d5850e1fed090f7f9cc",
+                  "worker_sha256": "66cafa9be89f637b5cff3ac4d66430d2282c16830399542db4920a44426d7498"
+                },
+                "method": "core_admission",
+                "name": "hepta.hia_program.verify_program",
+                "native_selection_sha256": "1162fcfbafda6b1633d6b732fa8a33c0f8e3c17fb046c4b730457cab69224959",
+                "python": {
+                  "implementation": "CPython",
+                  "version": "3.12.3"
+                },
+                "solver": null
+              },
+              "claim": "core_admission",
+              "domain": "Exact canonical Core accepted by the installed whole-program checker; no behavioral or native claim",
+              "evidence_artifact": {
+                "id": "a-c2761bfbcbb5425383ad24c9c716da87",
+                "sha256": "046b435f66fcf890e62bea6853234120c1193423f8af837536208e474b8c9645",
+                "uri": "hia://artifacts/7d12d1f5da3c4a74891c352ccfa5778f"
+              },
+              "execution_authority_granted": false,
+              "global_safety_proved": false,
+              "profile": {
+                "id": "hia-validation-v1",
+                "sha256": "df7493b2abc2601a5dd591f975298b41dff80eb74a97b610109b5be30cd59a8b"
+              },
+              "property": {
+                "id": "core_admission",
+                "statement": "The installed whole-program verifier accepts these exact canonical Core bytes; this is an admission predicate, not a language soundness theorem."
+              },
+              "schema": "hepta.hia.agent.proof-result.v1",
+              "status": "proved",
+              "subject": {
+                "base_core_sha256": null,
+                "base_program": null,
+                "candidate": {
+                  "id": "a-33fa5cd289c5422d886b8af634f2e704",
+                  "sha256": "e04c6d8017e90860a813429a97a67d6f23e3c9583e68232dbf9fe09eae9f34cb",
+                  "uri": "hia://artifacts/f801bf68e8894c16a4177ffa9ccb7198"
+                },
+                "candidate_core_sha256": "e04c6d8017e90860a813429a97a67d6f23e3c9583e68232dbf9fe09eae9f34cb",
+                "context": {
+                  "id": "ctx-1426c2fa7ccf403bba20d82115b1b618",
+                  "sha256": "babf7f3447c083e4d55496397af44b5860029c3e4052246dc04d0cc1e203d3e4"
+                },
+                "kind": "core",
+                "target_profile": {
+                  "id": "hia-target-v1",
+                  "sha256": "1b899b87637db6848c49d31e6df0b66cde994ee3d2a5a426141bc2468d080dd7"
+                }
+              },
+              "unproved_obligations": [
+                {
+                  "id": "checker_soundness",
+                  "statement": "No machine-checked soundness proof of the Python checker, its models or optional solver is supplied."
+                },
+                {
+                  "id": "whole_language_soundness",
+                  "statement": "No safety theorem for the complete HIA language or arbitrary programs is established."
+                },
+                {
+                  "id": "core_to_machine_refinement",
+                  "statement": "No independent semantic refinement from this Core to actual executed machine instructions is established by this check."
+                },
+                {
+                  "id": "abi_ffi_loading",
+                  "statement": "Native caller validity, ABI/FFI implementations, loader mapping, symbol interposition and external memory liveness are not proved."
+                },
+                {
+                  "id": "native_resources",
+                  "statement": "Native stack, heap, wall-time and process resource bounds, including exhaustion behavior, are not proved."
+                },
+                {
+                  "id": "termination_outside_profile",
+                  "statement": "Termination outside the checker's stated domain is not established."
+                },
+                {
+                  "id": "concurrency_and_side_channels",
+                  "statement": "Concurrency, signals, hardware faults, timing and side-channel properties are not established."
+                }
+              ],
+              "validator": {
+                "id": "hia-validation-v1",
+                "sha256": "df7493b2abc2601a5dd591f975298b41dff80eb74a97b610109b5be30cd59a8b"
+              }
+            }
+          ],
+          "subject": {
+            "kind": "core"
+          },
+          "verification_receipt": {
+            "id": "a-a464671768404bd782c96e1590f4036c",
+            "sha256": "24efca132eabf03b8c0eec0699504a8cb96f1bed4e56a791339add9330da785e",
+            "uri": "hia://artifacts/4702e856df064a23bd3e40a012b76c91"
+          }
+        },
+        "status": "completed"
+      }
+    }
+  ],
+  "stop_clock": {
+    "chunk_id": "4d9350",
+    "wall_time_seconds": 0.285888287,
+    "exit_code": 0,
+    "original_token_count": 21,
+    "output": "{\"elapsed_ns\":\"578303747799\",\"science_remaining_ms\":0,\"total_remaining_ms\":21696}\n"
+  },
+  "actual_counts": {
+    "prepare_calls": 1,
+    "oracle_calls": 12,
+    "oracle_round_words": 19520,
+    "oracle_domain_checks": 48800,
+    "oracle_search_comparisons": 585424,
+    "h_artifact": 4,
+    "context": 1,
+    "candidate": 1,
+    "core_verify": 1,
+    "emit": 0,
+    "evaluate": 0,
+    "VM": 0,
+    "native": 0,
+    "postcheck": 0,
+    "adopt": 0
+  },
+  "scientific_pass": false,
+  "automatic_retries": 0,
+  "source_unchanged": true,
+  "retention_scope": "Complete prepared ZIP and its complete immutable Git chunks retained; source/Core verification reports retained as delivered. Canonical Core and separately retained service artifact bytes not all collected within the finite window.",
+  "external_costs": {
+    "model_tokens": null,
+    "model_wall_ns": null,
+    "discovery_wall_ns": null
+  },
+  "worker_timeout_additional_seconds": 120
+}

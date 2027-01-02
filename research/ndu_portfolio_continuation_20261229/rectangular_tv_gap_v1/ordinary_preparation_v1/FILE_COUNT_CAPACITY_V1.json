@@ -1,0 +1,107 @@
+{
+  "schema": "hepta.ordinary-rectangular-gap.file-count-capacity.v1",
+  "status": "SOURCE_ONLY_STATIC_COUNT_ANALYSIS_NO_BUILD_OR_TEST",
+  "original_science_files": 75,
+  "additional_source_files": [
+    {
+      "path": "ROOT_SOURCE_ACCEPTANCE_V1.json",
+      "bytes": 4496,
+      "sha256": "97f52c2985e7f3920fa26bc5717bb8a0bbdc1ca260017b251a755a95378dbfb0",
+      "git_blob": "8cd61694a52d6f3e591e295074f18fb7aae440e3",
+      "lines": 94,
+      "origin": "complete_root_source_acceptance"
+    },
+    {
+      "path": "ROOT_PARENT_PATH_ERRATUM_V1.json",
+      "bytes": 7932,
+      "sha256": "d0a672b1a084ea2a2ac54953ca0ed2d4b8a19c81dc02e3b672ca19a767139b97",
+      "git_blob": "576cb74c141316de2bfdb93f96abb956d4908075",
+      "lines": 153,
+      "origin": "complete_explicit_parent_path_erratum"
+    },
+    {
+      "path": "RUN_ORDINARY_TESTS.py",
+      "bytes": 12766,
+      "sha256": "941e125f0de23332d56bb686048975b03fa46b4e4635e7d023975d0e30a31d70",
+      "git_blob": "a4e352dae455d4a255a7f1ceb16ebb0a4d041774",
+      "lines": 299,
+      "origin": "original_ten_launcher_two_line_count_delta"
+    },
+    {
+      "path": "completion_supervisor.py",
+      "bytes": 10622,
+      "sha256": "acb21fda4d9f7b9c8bc6ab4ef8d1224dc808c6b61f2ebb364002a450e9841048",
+      "git_blob": "4d631fc1e7190986d2f28c96ec6970544e095f9e",
+      "lines": 272,
+      "origin": "unchanged_original_reviewed_supervisor"
+    }
+  ],
+  "complete_source_files": 79,
+  "complete_source_bytes": 561360,
+  "largest_source_bytes": 34552,
+  "input_json_bytes": 632508,
+  "input_limit_bytes": 1048576,
+  "source_single_file_bytes_limit": 2097152,
+  "actual_output_paths": [
+    "ENVIRONMENT_BEFORE.json",
+    "RUN_ORIGINAL.json",
+    "SOURCE_BEFORE.json",
+    "SOURCE_AFTER.json",
+    "SUPERVISOR_COMMAND.json",
+    "SUPERVISION.json",
+    "TERMINAL.json",
+    "unittest.stdout.log",
+    "unittest.stderr.log"
+  ],
+  "actual_output_maximum": 9,
+  "normal_premanifest_originals": 88,
+  "normal_total_members_with_manifest": 89,
+  "old_premanifest_originals_cap": 63,
+  "new_premanifest_originals_cap": 95,
+  "new_archive_total_member_cap": 96,
+  "retained_spare_members_before_manifest": 7,
+  "reason_for_count_change": "All 75 frozen science files, the complete ROOT acceptance and explicit origin-path erratum, launcher, and unchanged supervisor are retained. No original dependency is removed.",
+  "exact_launcher_lines_changed": [
+    124,
+    255
+  ],
+  "exact_builder_lines_changed": [
+    8,
+    44,
+    49,
+    64
+  ],
+  "unchanged_caps": {
+    "per_process_as_bytes": 536870912,
+    "one_affinity_cpu": true,
+    "per_process_cpu_seconds": 20,
+    "tree_wall_seconds": 20,
+    "tree_cleanup_seconds": 5,
+    "outer_wall_seconds": 45,
+    "child_stream_bytes_each": 524288,
+    "parent_fsize_bytes": 4194304,
+    "source_single_file_bytes": 2097152,
+    "archive_originals_bytes": 4194304,
+    "expanded_archive_bytes": 4194304,
+    "zip_bytes": 2097152,
+    "minimum_free_bytes": 134217728,
+    "all_route_test_invocations": 1,
+    "automatic_retries": 0,
+    "aggregate_cgroup_bound": null
+  },
+  "byte_cap_scope": "This proof changes only the finite file-count gate. The producer retains its original sum(original bytes)<=4MiB and ZIP<=2MiB checks. Final readback must retain the existing total expanded<=4MiB gate including the manifest. The count proof is not a new worst-case byte-size guarantee for arbitrary failures.",
+  "receiver_binding": "Reuse the existing bounded ZIP decoder with memberCap=96 and totalCap=4194304; its code and 2097152-byte ZIP cap remain unchanged. Exact manifest/member and CRC/SHA checks remain required. No files are dropped to satisfy a count gate.",
+  "source_sidecar_scope": "Only PREPARATION_INPUT.tasks[0].files are staged in the future source root. Preparation protocol, diff/history and this capacity record remain preparation evidence, not unlisted files silently appended to that source root.",
+  "actual": {
+    "AST": 0,
+    "BUILD": 0,
+    "imports": 0,
+    "tests": 0,
+    "candidate": 0,
+    "reference": 0,
+    "model": 0,
+    "native": 0,
+    "provider": 0,
+    "git_refs_during_this_preparation": 0
+  }
+}

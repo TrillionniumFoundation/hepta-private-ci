@@ -1,0 +1,131 @@
+fn validate_candidates(
+    snapshot: &GlobalStateSnapshotV1,
+    candidates: &mut [PlanCandidateV1],
+) -> Result<(), PlannerError> {
+    let ready_owners: BTreeSet<_> = snapshot
+        .owner_summaries
+        .iter()
+        .filter(|summary| summary.readiness == OwnerReadinessV1::Ready)
+        .map(|summary| summary.owner_id.clone())
+        .collect();
+    let mut candidate_ids = BTreeSet::new();
+    for candidate in candidates {
+        require_digest(candidate.plan_digest, "candidate plan")?;
+        if !candidate_ids.insert(candidate.candidate_id.clone()) {
+            return Err(PlannerError::DuplicateCandidate(
+                candidate.candidate_id.to_string(),
+            ));
+        }
+        if candidate.required_owner_ids.len() > MAX_REQUIRED_OWNERS_PER_CANDIDATE {
+            return Err(PlannerError::LimitExceeded("candidate required owners"));
+        }
+        if candidate.final_payload_digests.len() > MAX_PAYLOADS_PER_CANDIDATE {
+            return Err(PlannerError::LimitExceeded("candidate payloads"));
+        }
+        if candidate.resource_costs.len() > MAX_RESOURCE_RESERVATIONS {
+            return Err(PlannerError::LimitExceeded("candidate resource axes"));
+        }
+        if candidate.candidate_id.as_str() == "abstain"
+            && !candidate.final_payload_digests.is_empty()
+        {
+            return Err(PlannerError::AbstainUnavailable);
+        }
+        if candidate
+            .final_payload_digests
+            .iter()
+            .any(|digest| digest.is_zero())
+        {
+            return Err(PlannerError::EmptyDigest("candidate final payload"));
+        }
+        candidate.required_owner_ids.sort();
+        reject_duplicate_ids(&candidate.required_owner_ids, PlannerError::DuplicateOwner)?;
+        candidate.final_payload_digests.sort();
+        if candidate
+            .final_payload_digests
+            .windows(2)
+            .any(|pair| pair[0] == pair[1])
+        {
+            return Err(PlannerError::DuplicateCandidate(format!(
+                "candidate {} contains a duplicate final payload digest",
+                candidate.candidate_id
+            )));
+        }
+        candidate.resource_costs.sort();
+        for window in candidate.resource_costs.windows(2) {
+            if window[0].axis == window[1].axis {
+                return Err(PlannerError::DuplicateResourceAxis(
+                    window[0].axis.to_string(),
+                ));
+            }
+        }
+        if candidate
+            .resource_costs
+            .iter()
+            .any(|value| value.value < FixedQ32::ZERO)
+        {
+            return Err(PlannerError::InvalidResourceReservation(
+                candidate.candidate_id.to_string(),
+            ));
+        }
+        for owner in &candidate.required_owner_ids {
+            if !ready_owners.contains(owner) {
+                return Err(PlannerError::UnknownCandidateOwner {
+                    candidate: candidate.candidate_id.to_string(),
+                    owner: owner.to_string(),
+                });
+            }
+        }
+    }
+    Ok(())
+}
+
+fn validate_reservations(reservations: &[ResourceReservationV1]) -> Result<(), PlannerError> {
+    for window in reservations.windows(2) {
+        if window[0].axis == window[1].axis {
+            return Err(PlannerError::DuplicateResourceAxis(
+                window[0].axis.to_string(),
+            ));
+        }
+    }
+    for reservation in reservations {
+        if reservation.endowment < FixedQ32::ZERO
+            || reservation.essential_floor < FixedQ32::ZERO
+            || reservation.essential_floor > reservation.endowment
+        {
+            return Err(PlannerError::InvalidResourceReservation(
+                reservation.axis.to_string(),
+            ));
+        }
+    }
+    Ok(())
+}
+
+fn candidate_within_resources(
+    candidate: &PlanCandidateV1,
+    available: &BTreeMap<StableId, FixedQ32>,
+) -> Result<bool, PlannerError> {
+    let costs: BTreeMap<_, _> = candidate
+        .resource_costs
+        .iter()
+        .map(|value| (value.axis.clone(), value.value))
+        .collect();
+    for axis in available.keys() {
+        if !costs.contains_key(axis) {
+            return Err(PlannerError::MissingResourceAxis {
+                candidate: candidate.candidate_id.to_string(),
+                axis: axis.to_string(),
+            });
+        }
+    }
+    for axis in costs.keys() {
+        if !available.contains_key(axis) {
+            return Err(PlannerError::UnknownResourceAxis {
+                candidate: candidate.candidate_id.to_string(),
+                axis: axis.to_string(),
+            });
+        }
+    }
+    Ok(costs
+        .iter()
+        .all(|(axis, cost)| available.get(axis).is_some_and(|limit| cost <= limit)))
+}

@@ -138,8 +138,11 @@ print_bazel_test_log_tails() {
     --noexperimental_remote_repo_contents_cache \
     "${bazel_info_args[@]}" \
     bazel-testlogs 2>/dev/null || echo bazel-testlogs)"
+  # Native Windows stdout can use CRLF; command substitution only removes LF.
+  testlogs_dir="${testlogs_dir%$'\r'}"
 
   local failed_targets=()
+  local artifact_requests=()
   while IFS= read -r target; do
     failed_targets+=("$target")
   done < <(
@@ -150,7 +153,6 @@ print_bazel_test_log_tails() {
 
   if [[ ${#failed_targets[@]} -eq 0 ]]; then
     echo "No failed Bazel test targets were found in console output."
-    return
   fi
 
   for target in "${failed_targets[@]}"; do
@@ -182,6 +184,7 @@ print_bazel_test_log_tails() {
       *"/../"* | *"/./"*) ;;
       *"/$rel_path/test.log" | *"/$rel_path/"*"/test.log") test_log="$reported_test_log" ;;
     esac
+    artifact_requests+=("$target" "$test_log")
 
     echo "::group::Bazel test log tail for ${target}"
     if [[ -f "$test_log" ]]; then
@@ -191,6 +194,20 @@ print_bazel_test_log_tails() {
     fi
     echo "::endgroup::"
   done
+
+  if [[ -n "${CODEX_BAZEL_EXECUTION_LOG_COMPACT_DIR:-}" ]]; then
+    local python_bin=python3
+    if [[ "${RUNNER_OS:-}" == "Windows" ]]; then
+      python_bin=python
+    fi
+    # Labels and native Bazel paths travel through stdin, avoiding MSYS argv
+    # conversion. The helper independently checks containment and byte limits.
+    if ! printf '%s\0' "$testlogs_dir" "${artifact_requests[@]}" |
+      "$python_bin" "$(dirname "${BASH_SOURCE[0]}")/capture_bazel_test_logs.py" \
+        --output-root "$CODEX_BAZEL_EXECUTION_LOG_COMPACT_DIR"; then
+      echo "::warning::Failed to retain Bazel test log artifacts; preserving the original Bazel failure."
+    fi
+  fi
 }
 
 print_bazel_action_failure_summary() {
@@ -306,7 +323,7 @@ post_config_bazel_args=()
 if [[ "${RUNNER_OS:-}" == "Windows" && $windows_msvc_host_platform -eq 1 ]]; then
   has_host_platform_override=0
   for arg in "${bazel_args[@]}"; do
-    if [[ "$arg" == --host_platform=* ]]; then
+    if [[ "$arg" == --host_platform || "$arg" == --host_platform=* ]]; then
       has_host_platform_override=1
       break
     fi

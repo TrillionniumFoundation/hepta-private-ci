@@ -2,8 +2,8 @@
   "schema": "hepta.module-implementation-map.v3",
   "schemaVersion": 3,
   "sourceBase": {
-    "commit": "7d38360fd3fcb80cb565e42c97fa84e5aa181576",
-    "tree": "e047970da52b7482c71818ad726d30b73178b95a"
+    "commit": "9a2c442e8481e2421a7c2f2575afe51668abc1af",
+    "tree": "f92c84370ab8645b15eaa9bc4883c04f4aff5ed9"
   },
   "laneId": "LANE-C-MEMORY",
   "module": "compact.engine",
@@ -31,7 +31,8 @@
       "sourcePathExists": true,
       "designOperation": "compact",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [],
+      "sourceBlob": "afe1cedfaca734495cac957f12aca90c0c1f094d"
     },
     {
       "operation": "build_qualified_candidate",
@@ -43,7 +44,8 @@
       "sourcePathExists": true,
       "designOperation": "build_qualified_candidate",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [],
+      "sourceBlob": "49855d87ab871a6916c97fdb32ae82efe81b2332"
     },
     {
       "operation": "prove_compaction",
@@ -55,7 +57,136 @@
       "sourcePathExists": true,
       "designOperation": "prove_compaction",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [],
+      "sourceBlob": "49855d87ab871a6916c97fdb32ae82efe81b2332"
+    },
+    {
+      "operation": "validate_compaction_capacity_usage_v2",
+      "designOperation": "compact",
+      "nativeSymbol": "pub fn validate(self)",
+      "sourcePath": "codex-rs/hepta-compact-engine/src/operational_contract.rs",
+      "sourcePathExists": true,
+      "mappingClass": "owner_native",
+      "state": "source_implemented_partial_hia_opt_in_not_product_composed",
+      "authority": "none",
+      "delegatedCallees": [
+        {
+          "symbol": "validate",
+          "path": "codex-rs/hepta-compact-engine/src/compact_capacity_native.rs"
+        },
+        {
+          "symbol": "compact_capacity",
+          "path": "codex-rs/utils/hia-native/src/compact_capacity.rs"
+        },
+        {
+          "symbol": "f0",
+          "path": "hia/compact_capacity.hepta"
+        }
+      ],
+      "tests": [
+        "codex-rs/hepta-compact-engine/src/compact_capacity_tests.rs",
+        "hia/tests/test_compact_capacity_abi.py",
+        "hia/tests/fixtures/compact_capacity/manifest.json"
+      ],
+      "sourceSemantics": "The hia-native CompactionCapacityUsageV2::validate path delegates the six ordered capacity decisions to HIA. Semantic payload, source metadata, receipts/proof, archive, durable transaction and transient memory retain their independent 64/128/128/64/320/448 MiB limits, equality acceptance, complete usize domain and original first-error order and text. The default Rust implementation remains the reference, with frozen original authority at 4d3be07f7b4241dbcc3347780c021406c9c520c5. Typed Rust admits exact reply framing and source echo without semantic fallback. Reservation, memory, SQLite transactions, archive/publication and all mutations remain with their existing Rust owners. This capacity slice does not establish whole compact-engine ownership, product execution, independent acceptance, activation or release.",
+      "sourceBlob": "c87b360d29fe266fd9927f4459e55688aafabc97"
+    },
+    {
+      "operation": "allocate_durable_compaction_retention_v2",
+      "designOperation": "build_qualified_candidate",
+      "nativeSymbol": "pub(super) fn select",
+      "sourcePath": "codex-rs/hepta-compact-engine/src/durable_v2/retention.rs",
+      "sourcePathExists": true,
+      "mappingClass": "owner_native",
+      "state": "source_implemented_partial_hia_opt_in_not_product_composed",
+      "authority": "none",
+      "delegatedCallees": [
+        {
+          "symbol": "select",
+          "path": "codex-rs/hepta-compact-engine/src/durable_v2/retention_native.rs"
+        },
+        {
+          "symbol": "compact_retention",
+          "path": "codex-rs/utils/hia-native/src/compact_retention.rs"
+        },
+        {
+          "symbol": "f0",
+          "path": "hia/compact_retention.hepta"
+        }
+      ],
+      "tests": [
+        "codex-rs/hepta-compact-engine/src/durable_v2/retention_tests.rs",
+        "codex-rs/hepta-compact-engine/src/durable_v2/product_e2e_tests.rs",
+        "hia/tests/test_compact_retention_abi.py",
+        "hia/tests/fixtures/compact_retention/manifest.json"
+      ],
+      "sourceSemantics": "The existing source call chain publication.rs::verify -> trust.rs::build_qualified_candidate -> durable_v2/qualified.rs::build_qualified_candidate reaches retention.rs::select after the original validation and canonical sorting. With hia-native, HIA owns the complete ordered record/byte/token retention loop: checked source totals precede fit decisions, a non-fitting protected record fails immediately, and an omitted ordinary record does not prevent later fitting records from being retained. The full original 65,536-input and u64-cost/u64-budget domains are preserved without increasing the original 1 MiB per-buffer ABI cap: source holds bytes/protected rows, read-only workspace holds the policy header and token costs, and output holds counters and ordered dispositions. Typed Rust admits exact framing/header echo, canonical status and disposition values, unchanged workspace, disposition counts, and the echoed policy's three budget bounds, then moves the original complete input objects; it has no allocation-algorithm fallback. The original default Rust loop remains, and the exact loop plus checked_add helper are frozen from revision 47663e70cf1763a0d4e6d70abdaf4b3bbcac2637, Git blob 9b316ad9e10807819544411a41ae54f67d9fc0ac. Trust, input validation, canonical sorting, digests, resource ownership, storage and publication remain with the existing Rust owners. This production source wiring and locally exercised consumer slice do not establish whole compact-engine ownership, target deployment, independent product acceptance, activation or release.",
+      "sourceBlob": "b18526bdfc3ef052ea04cee7e729edd56ba141ef"
+    },
+    {
+      "operation": "validate_legacy_compaction_loss_report_v2",
+      "designOperation": "build_qualified_candidate",
+      "nativeSymbol": "pub fn validate(&self)",
+      "sourcePath": "codex-rs/hepta-compact-engine/src/qualified.rs",
+      "sourcePathExists": true,
+      "mappingClass": "owner_native",
+      "state": "source_implemented_partial_hia_opt_in_not_product_composed",
+      "authority": "none",
+      "delegatedCallees": [
+        {
+          "symbol": "validate",
+          "path": "codex-rs/hepta-compact-engine/src/loss_accounting_native.rs"
+        },
+        {
+          "symbol": "compact_loss_accounting",
+          "path": "codex-rs/utils/hia-native/src/compact_loss_accounting.rs"
+        },
+        {
+          "symbol": "f0",
+          "path": "hia/compact_loss_accounting.hepta"
+        }
+      ],
+      "tests": [
+        "codex-rs/hepta-compact-engine/src/loss_accounting_native_tests.rs",
+        "codex-rs/hepta-compact-engine/src/qualified_tests.rs",
+        "codex-rs/hepta-compact-engine/src/qualified_accounting_tests.rs",
+        "hia/tests/test_compact_loss_accounting_abi.py",
+        "hia/tests/fixtures/compact_loss_accounting/manifest.json"
+      ],
+      "sourceSemantics": "The hia-native legacy complete loss-report validate path delegates its full-domain unsigned 64-bit accounting and protected-record decisions to HIA. The original checked-add overflow behavior and first-error order are preserved, including the original acceptance of protected counts larger than ordinary live counts when the stated accounting and protection equations hold. The typed Rust adapter admits exact framing, full source echo, reserved bytes and the unique permitted status using inverse checked-subtraction constraints; it has no Rust algorithm fallback. After the native accounting decision, the original sealed authority check and complete Digest32/sha2 digest computation and comparison execute unchanged. The full original report structures, default Rust validation methods, error enums, helpers and tests are preserved; immutable original inputs are bound to real revision d99006684d656cd27ba9f11fb75c70ef6703fe34. This source integration alone makes no claim of native execution, complete owner qualification, production composition, independent acceptance, activation or release.",
+      "sourceBlob": "49855d87ab871a6916c97fdb32ae82efe81b2332"
+    },
+    {
+      "operation": "validate_durable_compaction_loss_report_v2",
+      "designOperation": "build_qualified_candidate",
+      "nativeSymbol": "pub fn validate(&self)",
+      "sourcePath": "codex-rs/hepta-compact-engine/src/durable_v2/qualified.rs",
+      "sourcePathExists": true,
+      "mappingClass": "owner_native",
+      "state": "source_implemented_partial_hia_opt_in_not_product_composed",
+      "authority": "none",
+      "delegatedCallees": [
+        {
+          "symbol": "validate",
+          "path": "codex-rs/hepta-compact-engine/src/loss_accounting_native.rs"
+        },
+        {
+          "symbol": "compact_loss_accounting",
+          "path": "codex-rs/utils/hia-native/src/compact_loss_accounting.rs"
+        },
+        {
+          "symbol": "f0",
+          "path": "hia/compact_loss_accounting.hepta"
+        }
+      ],
+      "tests": [
+        "codex-rs/hepta-compact-engine/src/loss_accounting_native_tests.rs",
+        "codex-rs/hepta-compact-engine/src/durable_v2/qualified_tests.rs",
+        "hia/tests/test_compact_loss_accounting_abi.py",
+        "hia/tests/fixtures/compact_loss_accounting/manifest.json"
+      ],
+      "sourceSemantics": "The hia-native durable complete loss-report validate path delegates its full-domain unsigned 64-bit accounting and protected-record decisions to HIA. The original checked-add overflow behavior and first-error order are preserved, including the original acceptance of protected counts larger than ordinary live counts when the stated accounting and protection equations hold. The typed Rust adapter admits exact framing, full source echo, reserved bytes and the unique permitted status using inverse checked-subtraction constraints; it has no Rust algorithm fallback. After the native accounting decision, the original sealed authority check and complete Digest32/sha2 digest computation and comparison execute unchanged. The full original report structures, default Rust validation methods, error enums, helpers and tests are preserved; immutable original inputs are bound to real revision d99006684d656cd27ba9f11fb75c70ef6703fe34. This source integration alone makes no claim of native execution, complete owner qualification, production composition, independent acceptance, activation or release.",
+      "sourceBlob": "afcf13f57ef31603ae9044c00c7303285155952f"
     }
   ],
   "repositoryControlledGaps": [
@@ -79,5 +210,159 @@
   },
   "sourceRoot": [
     "codex-rs/hepta-compact-engine"
+  ],
+  "sourceObjects": [
+    {
+      "path": "codex-rs/hepta-compact-engine",
+      "object": "54be89fd678059a854b102ffe461edd47509394a"
+    },
+    {
+      "path": "codex-rs/hepta-compact-engine/src/compact_capacity_native.rs",
+      "object": "b8cd888a2dd0f0fc98d4665cc9dc45cab3a01c36"
+    },
+    {
+      "path": "codex-rs/hepta-compact-engine/src/compact_capacity_tests.rs",
+      "object": "95f5aa57f3f7a99b3a987c3e400aa52281a943e2"
+    },
+    {
+      "path": "codex-rs/hepta-compact-engine/src/durable_v2/product_e2e_tests.rs",
+      "object": "68dd62b588c25a5f0bfc1eb126e5b57d5561b701"
+    },
+    {
+      "path": "codex-rs/hepta-compact-engine/src/durable_v2/qualified.rs",
+      "object": "afcf13f57ef31603ae9044c00c7303285155952f"
+    },
+    {
+      "path": "codex-rs/hepta-compact-engine/src/durable_v2/qualified_tests.rs",
+      "object": "a0fe6fdeb69190013763611330a54dc9fa6ef835"
+    },
+    {
+      "path": "codex-rs/hepta-compact-engine/src/durable_v2/retention.rs",
+      "object": "b18526bdfc3ef052ea04cee7e729edd56ba141ef"
+    },
+    {
+      "path": "codex-rs/hepta-compact-engine/src/durable_v2/retention_native.rs",
+      "object": "785df40abe033b0ac4332cf706c79827b2e3ce70"
+    },
+    {
+      "path": "codex-rs/hepta-compact-engine/src/durable_v2/retention_tests.rs",
+      "object": "3c4580dc6daeef6344e627735303415833ecdedb"
+    },
+    {
+      "path": "codex-rs/hepta-compact-engine/src/lib.rs",
+      "object": "afe1cedfaca734495cac957f12aca90c0c1f094d"
+    },
+    {
+      "path": "codex-rs/hepta-compact-engine/src/loss_accounting_native.rs",
+      "object": "0d3f4d03ccdde5e7db28ef72da9993f334d6c661"
+    },
+    {
+      "path": "codex-rs/hepta-compact-engine/src/loss_accounting_native_tests.rs",
+      "object": "c72db492f661e7bcd046b65863116e7a064694ac"
+    },
+    {
+      "path": "codex-rs/hepta-compact-engine/src/operational_contract.rs",
+      "object": "c87b360d29fe266fd9927f4459e55688aafabc97"
+    },
+    {
+      "path": "codex-rs/hepta-compact-engine/src/qualified.rs",
+      "object": "49855d87ab871a6916c97fdb32ae82efe81b2332"
+    },
+    {
+      "path": "codex-rs/hepta-compact-engine/src/qualified_accounting_tests.rs",
+      "object": "e1b717e15db5b4683fa6cb60a88d47a4181b6b0c"
+    },
+    {
+      "path": "codex-rs/hepta-compact-engine/src/qualified_tests.rs",
+      "object": "ebd4becccf7c363cd7ebbb728443423bab0728cc"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/compact_capacity.rs",
+      "object": "d883a3ce99ef2187a536dae039d37ed95c44311a"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/compact_loss_accounting.rs",
+      "object": "fc9f3a667b6cac9892d93643574df1377c8984dd"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/compact_retention.rs",
+      "object": "a70b8e0d6f62d9b8cba50981bf697a31cae6476e"
+    },
+    {
+      "path": "docs/modules/compact.engine/TECHNICAL.md",
+      "object": "a32875e895a4688a0a55435ef2d9bf609ca2338f"
+    },
+    {
+      "path": "hia/compact_capacity.hepta",
+      "object": "634c8b78a56fd653cd0f30a45a317cbf5acd4e07"
+    },
+    {
+      "path": "hia/compact_loss_accounting.hepta",
+      "object": "1deb60e54e6424c4ef36a088cb9e23e0ed774d9f"
+    },
+    {
+      "path": "hia/compact_retention.hepta",
+      "object": "441c15421da0e80ca96d98f3a77df07f5d30bd65"
+    },
+    {
+      "path": "hia/tests/fixtures/compact_capacity/manifest.json",
+      "object": "7623ca6659b80d2eb35ee48d4484dc32ca224d34"
+    },
+    {
+      "path": "hia/tests/fixtures/compact_loss_accounting/manifest.json",
+      "object": "c701eb15a4c31b48196c950b0283846ca410ed96"
+    },
+    {
+      "path": "hia/tests/fixtures/compact_retention/manifest.json",
+      "object": "473f10f8b2b5e448b54bee545dab1c54914972c1"
+    },
+    {
+      "path": "hia/tests/test_compact_capacity_abi.py",
+      "object": "1e8331e8d17bc6c294fff62872bb9ef35bdf908c"
+    },
+    {
+      "path": "hia/tests/test_compact_loss_accounting_abi.py",
+      "object": "f5910ce6ff107d89eb3f6d9ecb8b3a7085d063f5"
+    },
+    {
+      "path": "hia/tests/test_compact_retention_abi.py",
+      "object": "a2c7bdcd38cdccf690f6c8988fb0db71ba7dbe4f"
+    }
+  ],
+  "mappingSourceIdentityMode": "exact_blob",
+  "observedAtHead": {
+    "commit": "171e0d0b3f5586a926ec35d169c6565f2e749fb8",
+    "tree": "3ba02f94900abb773aa93dfad998a2f328110a8a"
+  },
+  "observedSourcePaths": [
+    "codex-rs/hepta-compact-engine",
+    "codex-rs/hepta-compact-engine/src/compact_capacity_native.rs",
+    "codex-rs/hepta-compact-engine/src/compact_capacity_tests.rs",
+    "codex-rs/hepta-compact-engine/src/durable_v2/product_e2e_tests.rs",
+    "codex-rs/hepta-compact-engine/src/durable_v2/qualified.rs",
+    "codex-rs/hepta-compact-engine/src/durable_v2/qualified_tests.rs",
+    "codex-rs/hepta-compact-engine/src/durable_v2/retention.rs",
+    "codex-rs/hepta-compact-engine/src/durable_v2/retention_native.rs",
+    "codex-rs/hepta-compact-engine/src/durable_v2/retention_tests.rs",
+    "codex-rs/hepta-compact-engine/src/lib.rs",
+    "codex-rs/hepta-compact-engine/src/loss_accounting_native.rs",
+    "codex-rs/hepta-compact-engine/src/loss_accounting_native_tests.rs",
+    "codex-rs/hepta-compact-engine/src/operational_contract.rs",
+    "codex-rs/hepta-compact-engine/src/qualified.rs",
+    "codex-rs/hepta-compact-engine/src/qualified_accounting_tests.rs",
+    "codex-rs/hepta-compact-engine/src/qualified_tests.rs",
+    "codex-rs/utils/hia-native/src/compact_capacity.rs",
+    "codex-rs/utils/hia-native/src/compact_loss_accounting.rs",
+    "codex-rs/utils/hia-native/src/compact_retention.rs",
+    "docs/modules/compact.engine/TECHNICAL.md",
+    "hia/compact_capacity.hepta",
+    "hia/compact_loss_accounting.hepta",
+    "hia/compact_retention.hepta",
+    "hia/tests/fixtures/compact_capacity/manifest.json",
+    "hia/tests/fixtures/compact_loss_accounting/manifest.json",
+    "hia/tests/fixtures/compact_retention/manifest.json",
+    "hia/tests/test_compact_capacity_abi.py",
+    "hia/tests/test_compact_loss_accounting_abi.py",
+    "hia/tests/test_compact_retention_abi.py"
   ]
 }

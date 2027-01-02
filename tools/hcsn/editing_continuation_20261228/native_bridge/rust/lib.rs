@@ -2,21 +2,32 @@
 //! native Encoder/Cell APIs. This is a split-body/head consumer, not a Rust body.
 #![forbid(unsafe_code)]
 pub mod consumer;
+pub mod prepared;
 pub mod wire;
 
-use codex_hepta_infer_core::pinned_projection_v1::{
-    PinnedQ24ProjectionConfigV1, PinnedQ24ProjectionV1, ProjectionSourcePinsV1,
-};
-use codex_hepta_infer_core::shared_feature_v2::{
-    ImmutableFeatureSnapshotV2, SharedFeatureCacheV2, SharedFeatureIdentityV2,
-};
-use codex_hepta_neuron::{
-    SharedEncoderDriver, SharedEncoderDriverError, SharedEncoderOutputV1, SharedEncoderRequestV1,
-    canonical_shared_encoder_feature_digest_v1, canonical_shared_encoder_input_digest_v1,
-};
-use codex_hepta_types::{Digest32, Generation, StableId};
+use codex_hepta_infer_core::pinned_projection_v1::PinnedQ24ProjectionConfigV1;
+use codex_hepta_infer_core::pinned_projection_v1::PinnedQ24ProjectionV1;
+use codex_hepta_infer_core::pinned_projection_v1::ProjectionSourcePinsV1;
+use codex_hepta_infer_core::shared_feature_v2::ImmutableFeatureSnapshotV2;
+use codex_hepta_infer_core::shared_feature_v2::SharedFeatureCacheV2;
+use codex_hepta_infer_core::shared_feature_v2::SharedFeatureIdentityV2;
+use codex_hepta_neuron::SharedEncoderDriver;
+use codex_hepta_neuron::SharedEncoderDriverError;
+use codex_hepta_neuron::SharedEncoderOutputV1;
+use codex_hepta_neuron::SharedEncoderRequestV1;
+use codex_hepta_neuron::canonical_shared_encoder_feature_digest_v1;
+use codex_hepta_neuron::canonical_shared_encoder_input_digest_v1;
+use codex_hepta_types::Digest32;
+use codex_hepta_types::Generation;
+use codex_hepta_types::StableId;
 use std::sync::Arc;
-use wire::{Context, Frame, Projection, Result, pin, q24, require};
+use wire::Context;
+use wire::Frame;
+use wire::Projection;
+use wire::Result;
+use wire::pin;
+use wire::q24;
+use wire::require;
 
 /// Independently retained expected bytes/context, supplied by an admitted caller.
 /// This value is not a capability, signature or current owner authorization.

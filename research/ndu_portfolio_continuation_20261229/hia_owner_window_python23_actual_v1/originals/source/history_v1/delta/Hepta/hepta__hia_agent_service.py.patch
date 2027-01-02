@@ -1,0 +1,25 @@
+--- a/hepta/hia_agent_service.py
++++ b/hepta/hia_agent_service.py
+@@ -3544,13 +3544,16 @@
+             def run(cases, warmup, repetitions, case_ids):
+                 runner = self._run_selfhost_execution if execution_inputs else run_native_batch
+                 selected = {"execution_inputs": execution_inputs[label]} if execution_inputs else {}
++                def invoke(**limits):
++                    # Read the existing budget clock after progress I/O, not
++                    # before it. Logging must not renew native remaining time.
++                    return budget_claim.run(runner, data, metadata["signatures"], cases,
++                        now=time.monotonic_ns(), total_ms=remaining_total_ms(),
++                        warmup=int(warmup), repetitions=int(repetitions),
++                        memory_bytes=uint64(context["budget"]["max_memory_bytes"], "max_memory_bytes"),
++                        _temporary_root=self.store.root, **selected, **limits)
+                 return self._evaluation_batch(3 if label == "baseline" else 4,
+-                    case_ids, int(warmup), int(repetitions),
+-                    budget_claim.run, runner, data, metadata["signatures"], cases,
+-                    now=time.monotonic_ns(), total_ms=remaining_total_ms(),
+-                    warmup=int(warmup), repetitions=int(repetitions),
+-                    memory_bytes=uint64(context["budget"]["max_memory_bytes"], "max_memory_bytes"),
+-                    _temporary_root=self.store.root, **selected)
++                    case_ids, int(warmup), int(repetitions), invoke)
+ 
+             if normal:
+                 outcome = run([case for _, case in normal], workload["warmup_iterations"], workload["repetitions"], tuple(i for i, _ in normal))

@@ -1,0 +1,79 @@
+name: Hepta P0 Global CI Regression Conformance
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "scripts/tests/test_hepta_ci_dependencies.py"
+      - "scripts/hepta_ci_dependencies.py"
+      - "codex-rs/core/src/client.rs"
+      - "codex-rs/core/src/client_tests.rs"
+      - "codex-rs/core/src/client_provider_policy_tests.rs"
+      - ".github/workflows/hepta-p0-global-ci-regression.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  git-fixture-dependency-scope:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - name: Exact dependency scope regression unit tests
+        run: python3 -m unittest scripts.tests.test_hepta_ci_dependencies -v
+      - name: Repeat Git teardown regression to catch intermittent ENOTEMPTY
+        run: |
+          for repeat in 1 2 3 4 5; do
+            python3 -m unittest \
+              scripts.tests.test_hepta_ci_dependencies.GitGraphTests.test_workspace_alias_optional_target_and_build_dependencies \
+              scripts.tests.test_hepta_ci_dependencies.SelectionTests.test_git_fixture_cleanup_retries_only_enotempty -v
+          done
+
+  codex-core-response-map-regressions:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    defaults:
+      run:
+        working-directory: codex-rs
+    env:
+      CARGO_INCREMENTAL: "0"
+      CARGO_BUILD_JOBS: "2"
+      CARGO_PROFILE_DEV_DEBUG: "0"
+      CARGO_PROFILE_TEST_DEBUG: "0"
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: ./.github/actions/setup-ci
+      - name: Install pinned Rust source toolchain
+        uses: dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489 # 1.96.0
+        with:
+          components: rustfmt,clippy
+      - name: Install pinned nextest
+        uses: taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532 # v2.62.49
+        with:
+          tool: nextest@0.9.103
+      - name: Prepare native build prerequisites
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential bubblewrap libcap-dev pkg-config
+      - name: Verify exact repository-wide Rust formatting
+        run: cargo fmt --all -- --check
+      - name: Resolve verified V8 artifacts for core dependencies
+        working-directory: .
+        env:
+          CODEX_REPO_ROOT: ${{ github.workspace }}
+          PYTHONPATH: scripts
+        run: python3 scripts/hepta_ci_v8.py
+      - name: Compile actual codex-core lib and exercise provider lifecycle policy tests
+        run: >-
+          just test --locked -p codex-core --lib
+          -E 'test(client::provider_policy_tests)'
+          --no-tests=fail --retries 0 --failure-output immediate
+      - name: Run Strict Clippy for the core tests
+        run: cargo clippy --locked -p codex-core --tests -- -D warnings

@@ -1,0 +1,53 @@
+{
+  "schema": "hepta.same12.typing-alias-source-observation.v1",
+  "actual_python_version": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "source": {
+    "path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/typing.py",
+    "bytes": 118836,
+    "sha256": "be92d60fb8382bb29ead21c128825d7c96d0e8c915b44f840791e49f5a8d554c"
+  },
+  "saved_runtime_before": {
+    "blob": "079f2626494ef1937565eea1174960de22610bb9",
+    "bytes": 33840,
+    "sha256": "b6872b50762ecc705ebd541489842a0bd19a56237dcfdc54e076647563de3ce7"
+  },
+  "original_metadata_unknown": [
+    {
+      "module": "typing.io",
+      "origin": "None"
+    },
+    {
+      "module": "typing.re",
+      "origin": "None"
+    }
+  ],
+  "source_read": {
+    "tool_chunk": "5b85c5",
+    "mode": "READ_ONLY_RG_TEXT",
+    "line_range": [
+      3311,
+      3348
+    ],
+    "actual_lines": [
+      "class _DeprecatedType(type):",
+      "class io(metaclass=_DeprecatedType):",
+      "    __all__ = ['IO', 'TextIO', 'BinaryIO']",
+      "io.__name__ = __name__ + '.io'",
+      "sys.modules[io.__name__] = io",
+      "class re(metaclass=_DeprecatedType):",
+      "    __all__ = ['Pattern', 'Match']",
+      "re.__name__ = __name__ + '.re'",
+      "sys.modules[re.__name__] = re"
+    ]
+  },
+  "object_identity_observation": {
+    "observer": "ROOT_SEPARATE_METADATA_ONLY_READ_REPORTED_IN_TASK_MESSAGE",
+    "type": "typing._DeprecatedType",
+    "module": "typing",
+    "mro": "self then builtins.object",
+    "name_and_qualname_are_type_descriptors": true,
+    "not_reprobed_by_this_patch_author": true
+  },
+  "patch_author_metadata_entry_calls": 0,
+  "scientific_calls": 0
+}

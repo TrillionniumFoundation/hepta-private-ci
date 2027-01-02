@@ -1,0 +1,83 @@
+{
+  "acceptance": [
+    "outer reader process exit0",
+    "RESULT and CLOSED present, FAILURE absent",
+    "all five immutable inputs unchanged",
+    "reader source and protocol unchanged",
+    "full stdout and stderr captured",
+    "complete output manifest readback"
+  ],
+  "budgets": {
+    "address_space_bytes": 536870912,
+    "automatic_retries": 0,
+    "cpu_hard_seconds": 65,
+    "cpu_soft_seconds": 60,
+    "outer_timeout_seconds": 110,
+    "output_cap_bytes": 4194304,
+    "reader_wall_seconds": 90
+  },
+  "derivation": "Only the local interpreter inventory is omitted; actual reader source, input pins, mathematical checks and budgets are unchanged.",
+  "forbidden": [
+    "candidate/reference imports",
+    "native or compiler invocation",
+    "new observations",
+    "new fits",
+    "rewriting original files"
+  ],
+  "inputs": {
+    "controller": {
+      "bytes": 731,
+      "sha256": "5575c8d6ae353de0d72c2a121467f86e9e8e36f0cabfacd2650b02f412957969"
+    },
+    "learning": {
+      "bytes": 13845682,
+      "sha256": "8cacf5468c6c2302e65a4a642ed8c987ae6fb3e6c609381e4cc84e6ffff62c4d"
+    },
+    "outer": {
+      "bytes": 1976,
+      "sha256": "404876c798873f27448a34a1c9cbb4830306207d0c9538f47012a985290d4b2a"
+    },
+    "provider_read": {
+      "bytes": 9144,
+      "sha256": "12d5c0a72faa9cab72f5f0df50108cdab4391cfbc78f5f70621c91d891d90183"
+    },
+    "scaled": {
+      "bytes": 2608064,
+      "sha256": "f29ed82df88a343ff6d6bcd08725818f3c1eec4aa1faec8f76944ae7a116280d"
+    }
+  },
+  "method": [
+    "strict duplicate-free JSON and immutable bytes/SHA",
+    "complete CRC and exact manifest member set",
+    "all source/output/work buffers and red zones",
+    "integer normalized round-to-nearest-even at every stored DAG node",
+    "independent symbolic exponent vectors at every node and complete root counts",
+    "all full output bytes and unused work slots",
+    "fixed malformed packet/extent/alias preservation",
+    "96 actual inputs bind original support, training fit and validation counts",
+    "balanced integer product recomputation after per-row GCD; no global fraction reduction",
+    "native acceptance implies original exact numerator >= 1920*denominator",
+    "independently verify original controller/provider terminal and full returned streams"
+  ],
+  "original_scientific_execution_change": false,
+  "private_original_protocol_sha256": "c5f95f883903082c39a585aa20a4f83af459a9da47ae5f03b20b7b6ef1c6eb34",
+  "promised_scope": {
+    "calls": 160,
+    "original_exact_products": 192,
+    "original_learning_members": 499,
+    "outer_members": 33,
+    "positive": 130,
+    "primary_members": 972,
+    "refusal": 30,
+    "saved_learning_cases": 96
+  },
+  "qualification_scope": "Saved-data arithmetic and provenance only; no new scientific gain, new native qualification, or adoption.",
+  "reader": {
+    "bytes": 37275,
+    "sha256": "d3bf99ab2bbac26d536d0061e7f43c8eccd755b51d9d27cf5134900a0f3c10d7"
+  },
+  "reader_execution_is_new": true,
+  "schema": "scaled-gate.saved-independent-review.protocol.r0",
+  "status": "public_sanitized_derivative_of_frozen_protocol",
+  "task": "Read immutable R3 artifacts and certify the saved scaled DAG plus all original 96 statistical decisions."
+}

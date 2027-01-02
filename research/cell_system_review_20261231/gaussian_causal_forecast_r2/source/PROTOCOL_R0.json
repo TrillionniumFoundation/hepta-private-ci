@@ -1,0 +1,257 @@
+{
+  "abi": {
+    "core_version": 9,
+    "cursor_inclusive": [
+      0,
+      64
+    ],
+    "entry": "f0",
+    "external_profile": "borrowed-buffers-u32-v1",
+    "input_rejection_return": 4294967295,
+    "model_bytes": 1712,
+    "model_offset": 32,
+    "mutable_state_argument": false,
+    "numeric_rejection_return": 4294967293,
+    "observation_argument": false,
+    "output_bytes": 8,
+    "owned_payload_peak_bytes": 36720,
+    "positive_output_bits_max": "0x3ff0000000000000",
+    "positive_output_bits_min": "0x0010000000000000",
+    "predicts_observation": "cursor + 1",
+    "request_bytes": 19328,
+    "request_magic_ascii": "GPFCRV1\\0",
+    "request_magic_hex": "4750464352563100",
+    "state_bytes": 17584,
+    "state_offset": 1744,
+    "success_return": 8,
+    "unexpected_internal_return": 4294967292,
+    "workspace_bytes": 0
+  },
+  "compiler_and_native_admission": {
+    "all_exports_and_borrowed_profile_and_owned_imports_must_be_bound_before_first_native": true,
+    "bootstrap_sha256": "515c38463d19e40c88f136b70386902d5dfc9b6cc7ca8ddd2f18bee7a702aa3a",
+    "fixed_revision": "dc7c2d68440cc030426054e19665b6f20a85290a",
+    "new_artifact_must_be_emitted_from_exact_frozen_source": true,
+    "official_full_source_and_environment_inventories_pending_final_envelope": true,
+    "old_ET_REL_or_link_receipt_is_relabelled": false,
+    "production_toolchain_allowlist_is_modified_here": false,
+    "repository": "TrillionniumFoundation/Hepta"
+  },
+  "custody_and_acceptance": {
+    "capture_all_46_native_source_output_workspace_before_after": true,
+    "capture_complete_source_before_after": true,
+    "capture_every_actual_return_and_elapsed_cost": true,
+    "final_source_guard_and_file_fsync_inside_deadline": true,
+    "marker_or_counts_alone_are_success": false,
+    "partial_failure_is_retained_without_repair": true,
+    "production_owner_qualification_or_action_utility_claim": false,
+    "require_native_child_terminal_and_complete_output_each_call": true,
+    "require_outer_zero_and_failure_absent_and_complete_closed_archive": true,
+    "unknown_original_invocation_is_not_reissued_under_new_key": true
+  },
+  "execution_authorized_by_this_document": false,
+  "files": [
+    {
+      "bytes": 12507,
+      "computed_git_blob": "22776ee4607c329690f5451532ce8ae0b0ea9258",
+      "path": "generate_forecast.py",
+      "sha256": "c3443d28c89d9d345c91febff966f6a5fd9f5331ef5b8d8863809232242245df"
+    },
+    {
+      "bytes": 8228,
+      "computed_git_blob": "f6edefdd9b13a16e1d3b448db2d6440f9edf9317",
+      "path": "forecast_reference.py",
+      "sha256": "67c3c61a0661fe2e5aa2626127810b3f2b9c00d5fe1580c69d748ff062051c67"
+    },
+    {
+      "bytes": 9767,
+      "computed_git_blob": "a364846c90057f99e919870b4393f6c417f17e31",
+      "path": "materialize_panel.py",
+      "sha256": "dea77d7e9c5238c9909c1b06877c3c2e20cf8281c7d52f50b1e08ff95a0107b6"
+    },
+    {
+      "bytes": 7728,
+      "computed_git_blob": "b01b11eb5fc758ffcff7f35bca8877a553a154e9",
+      "path": "check_source_static.py",
+      "sha256": "1e08e3e80966fdf2048f8cca9268c2f2a42489cc3ad5b933e6b509bb3a3dab22"
+    },
+    {
+      "bytes": 36641,
+      "computed_git_blob": "eb634c0ae0dfa5c66b2d58b79d825933334fa4a4",
+      "path": "gaussian_pairwise_forecast.hepta",
+      "sha256": "f2a3876b95d3a8c0df0d30cba833fe82bf81d2cd3cbe23a6e4ff5c2230aadb6a"
+    },
+    {
+      "bytes": 9999,
+      "computed_git_blob": "21057ec5843ab562999e18521aad598c0a3dbe53",
+      "path": "THEORY_AND_API_R0_ZH.md",
+      "sha256": "54bfefeb4e38357d68991be8bcdb60b276dca215a5eb6b57a748981748acc033"
+    },
+    {
+      "bytes": 4376,
+      "computed_git_blob": "b1c490b72992f9b4fcb5da1a43b223aef11f0f16",
+      "path": "OWNER_INTEGRATION_PLAN_R0_ZH.md",
+      "sha256": "eb506b97edb56adf3c97a324d3885ce30a4062604336d1ca45542b57a7155c1b"
+    },
+    {
+      "bytes": 1219,
+      "computed_git_blob": "df08aa68f24d3fff2ebf4562721233b9e3c42f37",
+      "path": "INPUT_FIXTURES_R0.json",
+      "sha256": "fbe9b8c91432b506ab9d83d9947f522fbc1e68813628c839ded6a42b595619d5"
+    },
+    {
+      "bytes": 2007,
+      "computed_git_blob": "5a878514e3cc922637256464daf8ed457b66d55e",
+      "path": "BASELINE_API_INDEX_R0.json",
+      "sha256": "1f78922b2ee0ff3a2d3bdeb452b6e653df6c1a75a51c36348e4087a3a73415ee"
+    },
+    {
+      "bytes": 4175,
+      "computed_git_blob": "8b0cef56554eb7e2d85a701f26b81dc27792dae6",
+      "path": "STATIC_CHECK_RESULT_R0.json",
+      "sha256": "eddb411acc7f431a4dba0ec7537d67f263ba1c50c904a82216cdaa3dfdab0a09"
+    },
+    {
+      "bytes": 409,
+      "computed_git_blob": "e6eb1c7d4a6e4f6f5ed8f15f5ee83f3e91460719",
+      "path": "STATIC_GRAPH_SHAPE_R0.json",
+      "sha256": "a73a384bcb1c81d809c8e07ebdcda30ddaed22447dc0d6ef0b2af5b195f83642"
+    },
+    {
+      "bytes": 1712,
+      "computed_git_blob": "ee654f4d0ab071fda1925f762a987d242ba570b2",
+      "path": "inputs/model.bin",
+      "sha256": "49527fd80942777109b922a5168c85e4375a3e8a1cf5a543ea0aaece2c643525"
+    },
+    {
+      "bytes": 17584,
+      "computed_git_blob": "b29028ab0e0ec6fb7565cc638a3aa3ed2b0e2366",
+      "path": "inputs/native_seed.bin",
+      "sha256": "606fa06fb33cdf953bcff0238e98ec66e38973c9cfc60b28994a03410dfac2c5"
+    },
+    {
+      "bytes": 17584,
+      "computed_git_blob": "97fbb6d518d28109aed5458f4aecc06fbaf3efef",
+      "path": "inputs/native_t1.bin",
+      "sha256": "dbf6c2beb9416588cb523520899bdf4b83472e71dc224ac6219a28f5d1fd03ea"
+    },
+    {
+      "bytes": 17584,
+      "computed_git_blob": "c98ae56b2c228a73589a67bbcb4fc4b5a5086a57",
+      "path": "inputs/native_t64.bin",
+      "sha256": "3923d900f7626364c021d68177c63d68b6a275f02a42be6e9869ab01cc5bf273"
+    },
+    {
+      "bytes": 10460,
+      "computed_git_blob": "319ea57cd0f645e97a4f190fa011fa06dd0103d2",
+      "path": "baseline/codex-rs/hepta-neuron/src/gaussian_pairwise_frame.rs",
+      "sha256": "b541f50da6c204e1cfb3433c45e7a5f8d6bc9d046f58c9a617be4c540e8982b0"
+    },
+    {
+      "bytes": 3289,
+      "computed_git_blob": "a089c2381fcfa859abe04d5b3e64c473aea1bd95",
+      "path": "baseline/codex-rs/hepta-neuron/src/gaussian_pairwise_native.rs",
+      "sha256": "3b4ad9eb54b02b03ca5d5d405969eaeb60001879cfd47965658cd3040baebbb6"
+    },
+    {
+      "bytes": 1023,
+      "computed_git_blob": "67831a469a6cd27890d1bb3a8d93a9da08aaccc6",
+      "path": "baseline/codex-rs/utils/hia-native/src/gaussian_pairwise_frame.rs",
+      "sha256": "103e94f317c4aefa8d4318135d11eb39644a6d157405d68e22a5838dd16415f4"
+    },
+    {
+      "bytes": 68108,
+      "computed_git_blob": "4c21386b491a3f01dbed257f515b604cd71a163c",
+      "path": "baseline/hia/gaussian_pairwise_frame.hepta",
+      "sha256": "522c41deeb3846e587ccc004b846cc3a1fcbfd97d794b6d45b45146002c564f4"
+    }
+  ],
+  "fixed_negative_contract": {
+    "all_mutable_bytes_unchanged_on_rejection": true,
+    "all_original_source_bytes_unchanged": true,
+    "definition_source": "materialize_panel.py:NEGATIVES",
+    "distinct_cases": 34,
+    "input_rejections": 33,
+    "numeric_case": "nonnormalized_mass_sum",
+    "numeric_rejections": 1,
+    "output_before": "0xa5 repeated for actual requested output length",
+    "workspace_before": "0xa5 repeated for actual requested workspace length"
+  },
+  "input_pin_document": "INPUT_FIXTURES_R0.json",
+  "input_scope": {
+    "new_complete_trajectory_generation": false,
+    "original_archive_sha256": "fe0cbc4740b070664d25ca3900e476ea9a2fc8185b2447329cc8474489c6aa0c",
+    "original_files": 4,
+    "original_model": "uniform prior, original full native-history model",
+    "original_native_cursors": [
+      0,
+      1,
+      64
+    ],
+    "original_native_history": "all negative; previously captured, fixed before this interface was authored",
+    "synthetic_cases_claim_reachable_history": false,
+    "synthetic_structural_cases": [
+      "metadata_sequence_max",
+      "t64_history_high_bit",
+      "changed_weight_same_tag"
+    ]
+  },
+  "next_step": "Independent full source review, then freeze actual compiler/runtime/outer/request before any numeric or native execution.",
+  "oracle": {
+    "T64_comparison_scope": "New finite-model forecast of observation65; no old cursor65 transition and no empirical benefit claim.",
+    "implementation": "forecast_reference.py",
+    "maximum_exact_add_multiply_operations_whole_process": 1000000,
+    "method": "Exact Fraction decode, exact elementary operations, independent quotient/remainder nearest-even binary64 rounding; same specified adjacent-pair topology.",
+    "positive_comparison": "Full returned 8 bytes equal exact oracle bits; both repeats equal each other.",
+    "saved_native_crosscheck": "The forecast of original_seed equals retained native_t1 offset136 without a new step call.",
+    "source_payload_or_state_is_normalized_or_repaired": false,
+    "uses_Core_significand_code": false,
+    "uses_future_observation": false
+  },
+  "planned_calls": {
+    "all_implicit_official_verify_calls_must_be_recorded": true,
+    "automatic_retry": 0,
+    "core_VM_calls": 0,
+    "explicit_official_assemble_max": 1,
+    "explicit_official_emit_max": 1,
+    "independent_reference_declared_rejections": 34,
+    "independent_reference_distinct_positive": 6,
+    "negative_native_calls": 34,
+    "positive_native_calls": 12,
+    "positive_repetitions_per_case": 2,
+    "total_native_calls": 46
+  },
+  "proposed_resource_envelope": {
+    "CPU_hard_seconds": 125,
+    "CPU_soft_seconds": 120,
+    "Core_step_cap_if_later_explicitly_enabled": 10000000,
+    "address_space_bytes": 1073741824,
+    "archive_bytes_max": 16777216,
+    "conditional_source_step_upper_per_forecast": 3409713,
+    "inner_wall_seconds": 180,
+    "native_calls_max": 46,
+    "native_per_child_wall_seconds": 2,
+    "outer_wall_seconds": 210,
+    "per_child_memory_and_CPU_limits_are_not_claimed_aggregate_descendant_isolation": true,
+    "raw_artifact_bytes_max": 16777216,
+    "requires_separate_final_runtime_and_request_freeze": true,
+    "stdout_stderr_combined_max": 2097152,
+    "user_preferred_compute": "Existing authorized HeptaRuntime Colab allocation if currently ready; otherwise separately bound approved CPU environment."
+  },
+  "schema": "gaussian-causal-forecast.predeclared-qualification.r0",
+  "scope": {
+    "RNG": 0,
+    "business_owner_or_adoption": 0,
+    "current_model_authenticated_by_opaque_tag": false,
+    "fixed_baseline_commit": "8403ecd72bcc57559ac3b1a6cea24184d46dd1c1",
+    "model_fits": 0,
+    "new_module": "gaussian_pairwise_forecast",
+    "new_observations": 0,
+    "old_transition_calls": 0,
+    "previous_native_qualification_inherited": false,
+    "question": "Does a new read-only packed Gaussian entry return the next-observation bits from the supplied complete state without a future observation or state write?",
+    "source_semantics": "Same source arithmetic and fixed tree as the observation-independent forecast part of gp_step.",
+    "unsafe_alias_calls": 0
+  },
+  "source_only_at_freeze": true
+}

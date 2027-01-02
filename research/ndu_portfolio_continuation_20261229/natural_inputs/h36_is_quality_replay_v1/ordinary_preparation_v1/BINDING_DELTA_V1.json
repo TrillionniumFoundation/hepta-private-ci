@@ -1,0 +1,99 @@
+{
+  "schema": "hepta.ordinary-is-quality.binding-delta.v1",
+  "status": "SOURCE_ONLY_PENDING_ROOT_PREPARATION_REVIEW",
+  "parent_packet": "cc12406a7e637d6d8ad1eb8273aaa5bbb7c7ca92",
+  "parent_acceptance": "e4e3f1ed98817be67109cdc7c4044a198fbab6d8",
+  "new_science_packet": "2f9a954ecb37c6bac21afc99cc363a38ae0ac35a",
+  "new_science_acceptance": "12b5d714496edf486785d8b7aa0247605654b45c",
+  "source_generation": "83080e8c46ffbc6e43d997aad19ce56a6f492743775fabfc716a3e019d054e66",
+  "basis_generation": "7674e60ac5897df5946c856dc40898416af1364bce6006c10b4523050a62c535",
+  "original58_full_text_unchanged": true,
+  "original38_production_dependencies_unchanged": true,
+  "launcher": {
+    "before": "a4e352dae455d4a255a7f1ceb16ebb0a4d041774",
+    "after": "fc9482a1f59d83365728642f3b3f4efa0cc5be75",
+    "changed_lines": [
+      255
+    ],
+    "change": "Only unittest summary \"Ran 11 tests in \" to \"Ran 12 tests in \". Count/bytes/time/error/retention code unchanged."
+  },
+  "builder": {
+    "before": "94395fdf074da49ab3dff710fb6753436b0b177d",
+    "after": "93f54f7c77fc7a2730c8e0bbc959a69f3c39041d",
+    "changed_lines": [
+      8,
+      44,
+      49
+    ],
+    "changes": [
+      "Fresh dedicated preparation root",
+      "Strict exact three-root list",
+      "Exact test_quality_contract / tests/test_quality_contract.py module binding"
+    ]
+  },
+  "supervisor": {
+    "git_blob": "4d631fc1e7190986d2f28c96ec6970544e095f9e",
+    "byte_identical": true
+  },
+  "entry": {
+    "mode": "MODULE_UNITTEST",
+    "module": "test_quality_contract",
+    "class": "QualityCodecTests",
+    "file": "tests/test_quality_contract.py",
+    "methods": [
+      "test_absent_completion_does_not_receive_quality_credit",
+      "test_evidence_canonical_recomputation_and_immutability",
+      "test_image_extreme_and_complete_work",
+      "test_mask_excludes_validated_padding",
+      "test_nonfinite_padding_is_rejected",
+      "test_partial_and_final_cancellation_keep_original_error",
+      "test_record_refuses_online_wrong_binding_and_wrong_loss",
+      "test_shared_work_is_not_restarted",
+      "test_speech_extreme_uses_313_bit_bound",
+      "test_subnormal_is_not_rounded_to_zero",
+      "test_terminal_quality_and_exact_aggregate_rounding",
+      "test_types_shapes_counts_and_ranges"
+    ],
+    "import_roots": [
+      "tests",
+      "science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs",
+      "basis/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs"
+    ]
+  },
+  "import_closure": [
+    {
+      "path": "science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/h36_is_quality_replay_v1/__init__.py",
+      "git_blob": "6f07d80dfb1b9da43cf192d45f5980805dd527db"
+    },
+    {
+      "path": "science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/h36_is_quality_replay_v1/quality_contract.py",
+      "git_blob": "7bd4067acf361a981ece677491c2d522682333d4"
+    },
+    {
+      "path": "basis/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/four_modal_joint_v1/__init__.py",
+      "git_blob": "64bfb36349e279cc5944f215d77edab2e76acc45"
+    },
+    {
+      "path": "basis/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs/four_modal_joint_v1/four_contract.py",
+      "git_blob": "2a81319695a53f1fccffd69c459e0a35b0b17ed3"
+    }
+  ],
+  "closure_scope": "These original imports plus stdlib only. The complete controller/capture/model sources remain retained but are not invoked by this scalar suite. No stub or replacement init.",
+  "counts": {
+    "source": 61,
+    "normal_premanifest": 70,
+    "normal_archive": 71,
+    "cap_premanifest": 95,
+    "cap_archive": 96,
+    "test_methods": 12,
+    "maximum_all_route_invocations": 1,
+    "prior_invocations": 0,
+    "automatic_retries": 0
+  },
+  "source_test_scope": "Declared synthetic codec records are test inputs, not authenticated historical run records. No historical owner, outbox, model, native, capture or training operation.",
+  "exact_patches_reconstructed": true,
+  "AST": 0,
+  "metadata_BUILD": 0,
+  "tests": 0,
+  "environment": "OFFLINE"
+}

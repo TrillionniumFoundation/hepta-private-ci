@@ -5,6 +5,7 @@
 //! decision without passing a rewritten request through a legacy policy entry.
 //! This preserves durable receipt interpretation and existing signed payloads.
 
+#[cfg(not(feature = "hia-native"))]
 use codex_hepta_types::Digest32;
 
 use crate::calibrated::CalibratedDecisionRequestV1;
@@ -52,14 +53,38 @@ pub(super) fn native_profile_decision(
         receipt.slow_path_probability,
         historical_risk,
     )?;
-    let mut v2 = b"hepta.intuition.calibrated-decision.v2".to_vec();
-    v2.extend_from_slice(canonical_request_digest_with_risk(&request, historical_risk)?.as_array());
-    v2.extend_from_slice(historical_v1.as_array());
-    let mut v3 = b"hepta.intuition.calibrated-decision.v3\0".to_vec();
-    v3.extend_from_slice(canonical_calibrated_request_digest_v1(&request)?.as_array());
-    v3.extend_from_slice(canonical_policy_profile_digest_v1(profile)?.as_array());
-    v3.extend_from_slice(Digest32::of_bytes(&v2).as_array());
-    v3.push(u8::from(force));
-    receipt.receipt_digest = Digest32::of_bytes(&v3);
+    let historical_request = canonical_request_digest_with_risk(&request, historical_risk)?;
+    let original_request = canonical_calibrated_request_digest_v1(&request)?;
+    let profile_digest = canonical_policy_profile_digest_v1(profile)?;
+    #[cfg(feature = "hia-native")]
+    let historical_v2 =
+        crate::calibrated::encoding_native::receipt_v2(historical_request, historical_v1);
+    #[cfg(not(feature = "hia-native"))]
+    let historical_v2 = {
+        let mut v2 = b"hepta.intuition.calibrated-decision.v2".to_vec();
+        v2.extend_from_slice(historical_request.as_array());
+        v2.extend_from_slice(historical_v1.as_array());
+        Digest32::of_bytes(&v2)
+    };
+    receipt.receipt_digest = {
+        #[cfg(feature = "hia-native")]
+        {
+            crate::calibrated::encoding_native::receipt_v3(
+                original_request,
+                profile_digest,
+                historical_v2,
+                force,
+            )
+        }
+        #[cfg(not(feature = "hia-native"))]
+        {
+            let mut v3 = b"hepta.intuition.calibrated-decision.v3\0".to_vec();
+            v3.extend_from_slice(original_request.as_array());
+            v3.extend_from_slice(profile_digest.as_array());
+            v3.extend_from_slice(historical_v2.as_array());
+            v3.push(u8::from(force));
+            Digest32::of_bytes(&v3)
+        }
+    };
     Ok(receipt)
 }

@@ -17,6 +17,15 @@ use crate::PlanningRequestV1;
 use crate::PreparedPlanInputV1;
 use crate::SnapshotRequestV1;
 
+#[cfg(feature = "hia-native")]
+pub fn collect_snapshot(
+    request: SnapshotRequestV1,
+    owners: Vec<OwnerSummaryV1>,
+) -> Result<GlobalStateSnapshotV1, PlannerError> {
+    crate::planner::collect_snapshot_ingress(request, owners)
+}
+
+#[cfg(not(feature = "hia-native"))]
 pub fn collect_snapshot(
     request: SnapshotRequestV1,
     owners: Vec<OwnerSummaryV1>,

@@ -38,10 +38,33 @@ fi
 
 if [[ "${RUNNER_OS:-}" == "Windows" ]]; then
   # Expanding a manual label turns Bazel's platform skip into an analysis
-  # error. This process test only supports UnixProcessDriver (Linux/macOS).
+  # error. These qualification tests require Unix process or filesystem APIs
+  # and declare Linux/macOS compatibility in hepta-agentd/BUILD.bazel.
   manual_rust_test_targets="$(
     printf '%s\n' "${manual_rust_test_targets}" |
-      grep -Fxv -- "//codex-rs/hepta-agentd:hepta-agentd-cognitive-product-qualification-test-bin" || true
+      grep -Fxv \
+        -e "//codex-rs/hepta-agentd:hepta-agentd-cognitive-product-qualification-test-bin" \
+        -e "//codex-rs/hepta-agentd:hepta-agentd-grant-capacity-qualification-test-bin" || true
+  )"
+fi
+
+# These owners require an explicit GNU native-tool registration; Retrieval also
+# requires audit sources. General Clippy still discovers their ordinary tests.
+manual_rust_test_targets="$(
+  printf '%s\n' "${manual_rust_test_targets}" |
+    grep -Fxv \
+      -e "//codex-rs/arg0:arg0-hia-gnu-owner-tests" \
+      -e "//codex-rs/hepta-memory-retrieval:hepta-memory-retrieval-hia-gnu-owner-tests-bin" || true
+)"
+
+# Explicit incompatible targets fail Bazel analysis on non-Linux hosts. Keep
+# both opt-in qualification targets in Linux lint, including local Linux runs.
+if [[ "${RUNNER_OS:-$(uname -s)}" != "Linux" ]]; then
+  manual_rust_test_targets="$(
+    printf '%s\n' "${manual_rust_test_targets}" |
+      grep -Fxv \
+        -e "//codex-rs/hepta-matrix-sdk:hepta-matrix-sdk-crypto-migration-qualification-test" \
+        -e "//codex-rs/hepta-matrix-sdk:hepta-matrix-sdk-synapse-qualification-test" || true
   )"
 fi
 

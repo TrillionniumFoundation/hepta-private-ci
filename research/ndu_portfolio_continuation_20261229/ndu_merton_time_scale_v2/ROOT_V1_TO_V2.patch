@@ -1,0 +1,23 @@
+--- a/NDU_MERTON_TIME_SCALE_V2_ZH.md
++++ b/NDU_MERTON_TIME_SCALE_V2_ZH.md
+@@ -1,4 +1,4 @@
+-# NDU 与类 Merton 控制的时间尺度：一致性、误差传播和 HCSN 接线 V1
++# NDU 与类 Merton 控制的时间尺度：一致性、误差传播和 HCSN 接线 V2
+ 
+ 状态：ANALYTIC_DERIVATION_PENDING_INDEPENDENT_REVIEW。作者推导日期：2027-01-01（America/New_York）。本文没有新增科学运行；给出可逐式复核的解析结果和实现条件。原按事件工作的 M9、Gamma95、Natural100 与 ClockOrgan 源码和参数均保持其原身份。
+ 
+@@ -141,7 +141,7 @@
+ e_0\le m_h^{-N}e_N+
+ \frac{C_0h^2+\eta_h}{Kh}(m_h^{-N}-1).
+ \]
+-这些是有限 h 的显式界。固定 T、h 趋零时，\(m_h^{-N}\to e^{KT}\)；要获得收敛，数值每步误差至少需 \(\eta_h=o(h)\)。要保留一阶时间收敛，则需 \(\eta_h=O(h^2)\)。
++这些是有限 h 的显式界。固定 T、h 趋零时，\(m_h^{-N}\to e^{KT}\)。仅依据上述最坏情形累计界统一保证收敛时，\(\eta_h=o(h)\) 是充分条件；保证一阶时间误差时，\(\eta_h=O(h^2)\) 是充分条件。它们不排除具有误差抵消等额外结构的近似在更弱局部精度条件下收敛。
+ 
+ 该命题证明的是在所列光滑解和域条件下，具体离散族对该解的误差控制。它没有证明一般退化 HJB 的存在、唯一性、全局光滑性，也没有把神经网络近似误差视为零。若只知道黏性解，需要另给比较原则、稳定性和相应收敛论证。固定 P256 舍入界也不能不经累计就认作对任意 N 恒定的最终误差。
+ 
+@@ -211,3 +211,5 @@
+ [2] Darrell Duffie and Larry G. Epstein (1992), “Stochastic Differential Utility”, Econometrica 60(2), 353–394. [作者提供的已发表论文](https://www.darrellduffie.com/uploads/1/4/8/0/148007615/duffieepstein1992.pdf)。
+ 
+ [3] Darrell Duffie and Pierre-Louis Lions (1992), “PDE Solutions of Stochastic Differential Utility”, Journal of Mathematical Economics 21, 577–606. [作者提供的已发表论文](https://www.darrellduffie.com/uploads/1/4/8/0/148007615/duffielions1992.pdf)。
++
++版本说明：V2 仅修正第 6 节对局部误差阶数的充分性措辞，保留所有公式。原 V1 blob a25088ae20c3ccf94296eee13ee3fadc3acfc1ce 保留。独立审阅指出恒等递推、偶数步数及交替局部扰动可发生误差抵消，因此该最坏累计界不能给出所有算法的必要局部精度条件。

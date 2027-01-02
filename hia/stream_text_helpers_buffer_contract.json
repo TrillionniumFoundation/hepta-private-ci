@@ -1,0 +1,57 @@
+{
+  "schema": "codex.hia.stream-text-helpers-buffer-contract.v1",
+  "module": "stream_text_helpers",
+  "symbol": "codex_hia_stream_text_helpers",
+  "source_path": "hia/stream_text_helpers.hepta",
+  "source_bytes": 11822,
+  "source_sha256": "716545f02d5e68e86fadd56442c2ca8285d07198c86182b29d703ec3cf3ffce9",
+  "compiler_revision": "0de5657a80f96b138525ac7ee9ce11712a83a10d",
+  "entry_profile": "borrowed-buffers-u32-v1",
+  "source_bytes_exact": 64,
+  "source_words": [
+    "version=1",
+    "operation: empty=0, collect=1, extract=2, map=3",
+    "selector: collect citation=0/plan-visible=1; extract/map Normal=0/Start=1/Delta=2/End=3; extract finish=4",
+    "state: collect phase=0..2, extract saw-block=0/1, otherwise 0",
+    "visible byte count for empty, otherwise 0",
+    "extracted element count for empty, otherwise 0",
+    "reserved=0",
+    "reserved=0"
+  ],
+  "result_bytes_exact": 96,
+  "result_words": "Complete original 64-byte request then action, next state, boolean value, reserved=0.",
+  "actions": {
+    "1": "Return empty boolean; state=0",
+    "2": "Citation push; next=1",
+    "3": "Citation finish; next=2",
+    "4": "Append citation visible/extracted tail and return; next=3",
+    "5": "Plan push and retain visible text; next=1",
+    "6": "Plan finish; next=2",
+    "7": "Append visible tail and return; next=3",
+    "8": "Ignore extraction segment; preserve state",
+    "9": "Clear plan text; next saw-block=1",
+    "10": "Append plan delta; preserve state",
+    "11": "Return None; preserve state",
+    "12": "Return Some(plan text); preserve state",
+    "13": "Map Normal and append visible",
+    "14": "Map ProposedPlanStart",
+    "15": "Map ProposedPlanDelta",
+    "16": "Map ProposedPlanEnd"
+  },
+  "frame_validation": "Exact 64-byte/version1/two zero reserved words. Empty has selector=state=0 and full u64 counts. Other operations require both count words zero. Collect selector<=1/state<=2; Extract selector<=4/state<=1; Map selector<=3/state=0.",
+  "return_success": 96,
+  "return_invalid": 4294967295,
+  "return_short_output": 4294967294,
+  "precedence": "Validate complete input before output capacity; invalid/short leaves every output byte unchanged.",
+  "effects": "Only output[0..96] is written; source, workspace, guards and output tail remain unchanged; no pointer retained.",
+  "authority": {
+    "path": "hia/tests/assistant_text_oracle_sources.json",
+    "sha256": "5b6f77d08aafde2ffdb6f17a1b4515da87cabeb37bf3a408b2eb6cb92d9c3be6",
+    "revision": "5c07ad6792d73357f3678a27874d0565a479d474"
+  },
+  "corpus": {
+    "path": "hia/tests/stream_text_helpers_inputs.json",
+    "sha256": "cb02516002507980e7b42361d49bdf2aa851544cb242d7fddeb1b0dcd681c8f9"
+  },
+  "native_scope": "Linux x86-64 GNU opt-in helpers. HIA owns empty classification, collector sequence, per-segment effects and final Option. Original eager push/finish iterator expression remains in Rust for extraction. Rust retains containers and type-safe mechanical effects. Whole-product and allocation/OOM timing equivalence are not claimed."
+}

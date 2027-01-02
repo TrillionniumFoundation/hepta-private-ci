@@ -1,4 +1,5 @@
 use super::Fixture;
+use super::journal_bytes;
 use crate::cell_test_support::checked;
 use crate::cell_test_support::d;
 use crate::cell_test_support::definition;
@@ -401,9 +402,9 @@ fn temporal_clock_rollback_or_mismatched_model_binding_rejects_before_encoding_a
     let fixture = Fixture::new();
     let encoder = TraceEncoder(Cell::new(/*value*/ 0));
     let mut model = RecordedModel::default();
-    let journal = committed_trace(&fixture, &encoder, &mut model);
+    let mut journal = committed_trace(&fixture, &encoder, &mut model);
     let snapshot = checked(journal.snapshot(&scope("run1")));
-    let bytes = checked(std::fs::read(fixture.0.join("temporal-journal")));
+    let bytes = journal_bytes(&mut journal);
     let result = prepare_cell_step(
         &temporal_definition(),
         &journal,
@@ -426,10 +427,7 @@ fn temporal_clock_rollback_or_mismatched_model_binding_rejects_before_encoding_a
     );
     assert!(matches!(result, Err(CellExecutionError::InvalidDefinition)));
     assert_eq!(checked(journal.snapshot(&scope("run1"))), snapshot);
-    assert_eq!(
-        checked(std::fs::read(fixture.0.join("temporal-journal"))),
-        bytes
-    );
+    assert_eq!(journal_bytes(&mut journal), bytes);
     assert_eq!((model.calls, model.reads, encoder.0.get()), (1, 0, 1));
 }
 

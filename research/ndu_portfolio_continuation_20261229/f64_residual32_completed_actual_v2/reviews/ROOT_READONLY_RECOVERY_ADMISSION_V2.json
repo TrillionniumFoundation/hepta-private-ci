@@ -1,0 +1,184 @@
+{
+  "schema": "hepta.f64-v2.root-readonly-recovery-acceptance.v2",
+  "status": "ACCEPTED_FOR_ONE_READONLY_RECOVERY_OF_ORIGINALS",
+  "original_scientific_job": "1a2cbf31795-13a23-4260",
+  "root_fresh_authority": {
+    "state": "succeeded",
+    "exit_code": 0,
+    "output_complete": true,
+    "output_durable": true,
+    "terminal_publication_confirmed": true
+  },
+  "original_failed_reader_job": "1a2cbf97d6e-13a23-432d",
+  "original_reader_failure": "10273c5cecc332355cda203b6bcc611b1e44718c",
+  "patch": "7045a8a9426216b74f7de2225d15c423fd262c08",
+  "freeze": "ab4a0cab99aa7f57b6602569b93f74ba8929b990",
+  "invocation": "1b5151a5bcc99f2aa25c34e2f3225ab03e6eef33",
+  "frozen_command": {
+    "host": "rog",
+    "executable": "/usr/bin/python3.12",
+    "args": [
+      "-B",
+      "-I",
+      "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/f64_residual32_v2_readonly_recovery_source_v2/READ_COLLECTED.py",
+      "--delivery",
+      "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/f64_residual32_rog_actual_v2/F64_RESIDUAL32_DELIVERY.json",
+      "--delivery-sha256",
+      "5e536e9f0a09fb99ab3ade095af8534d3bd144cee4e88ef2a819d4100e01ff8b",
+      "--run",
+      "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/f64_residual32_rog_actual_v2/f64_residual32_work_v2/RUN_FREEZE_V1.json",
+      "--run-sha256",
+      "cbd997d669dbf3a7c27ebe23e296a542152db6d6998b3db14709165e2ea27f1f",
+      "--lifecycle",
+      "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/f64_residual32_v2_public_lifecycle_v1.json",
+      "--lifecycle-sha256",
+      "54a111e94d602e1e69ca65eb19aca52d9f52530162cf779c03a46f9bd483f4af",
+      "--platform-stdout",
+      "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/f64_residual32_v2_outer.stdout.log",
+      "--platform-stderr",
+      "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/f64_residual32_v2_outer.stderr.log",
+      "--host-stdout",
+      "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/f64_residual32_v2_outer.stdout.log",
+      "--host-stderr",
+      "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/f64_residual32_v2_outer.stderr.log",
+      "--output",
+      "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution/f64_residual32_v2_original_readback_v2.json"
+    ],
+    "cwd": "/home/qian-qi/ndu-portfolio-ca8ebade3ce1-rust/continuation-20261229/execution",
+    "idempotency_key": "ndu-f64-residual32-v2-original-readback-ca8ebade3ce1-v2",
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 536870912,
+    "nice": 10,
+    "timeout_seconds": 120
+  },
+  "independent_original_diagnosis": [
+    {
+      "kind": "receipt",
+      "declared": 156,
+      "expected": 156,
+      "unique": true,
+      "sets_exact": true,
+      "all_pins_exact": true,
+      "original_path_components_order": true,
+      "string_order_matches": false,
+      "first_string_differences": [
+        {
+          "index": 1,
+          "actual": "science/CANDIDATE_SEAL.json",
+          "expected_string": "science.stderr.log"
+        },
+        {
+          "index": 2,
+          "actual": "science/CANDIDATE_SOURCE_AFTER.json",
+          "expected_string": "science.stdout.log"
+        },
+        {
+          "index": 3,
+          "actual": "science/ENTRY_RECEIPT.json",
+          "expected_string": "science/CANDIDATE_SEAL.json"
+        },
+        {
+          "index": 4,
+          "actual": "science/INPUT_SEAL.json",
+          "expected_string": "science/CANDIDATE_SOURCE_AFTER.json"
+        }
+      ]
+    },
+    {
+      "kind": "manifest",
+      "declared": 157,
+      "expected": 157,
+      "unique": true,
+      "sets_exact": true,
+      "all_pins_exact": true,
+      "original_path_components_order": true,
+      "string_order_matches": false,
+      "first_string_differences": [
+        {
+          "index": 2,
+          "actual": "science/CANDIDATE_SEAL.json",
+          "expected_string": "science.stderr.log"
+        },
+        {
+          "index": 3,
+          "actual": "science/CANDIDATE_SOURCE_AFTER.json",
+          "expected_string": "science.stdout.log"
+        },
+        {
+          "index": 4,
+          "actual": "science/ENTRY_RECEIPT.json",
+          "expected_string": "science/CANDIDATE_SEAL.json"
+        },
+        {
+          "index": 5,
+          "actual": "science/INPUT_SEAL.json",
+          "expected_string": "science/CANDIDATE_SOURCE_AFTER.json"
+        }
+      ]
+    }
+  ],
+  "source_checks": {
+    "entry_exact_narrow_replacement": true,
+    "checks_exact_narrow_replacement": true,
+    "two_outer_calls_only": true,
+    "science_checks_function_unchanged": true,
+    "members": [
+      {
+        "path": "READ_COLLECTED.py",
+        "changed": true,
+        "original_identity_exact": true,
+        "new_identity_exact": true
+      },
+      {
+        "path": "actions_io.py",
+        "changed": false,
+        "original_identity_exact": true,
+        "new_identity_exact": true
+      },
+      {
+        "path": "archive_io.py",
+        "changed": false,
+        "original_identity_exact": true,
+        "new_identity_exact": true
+      },
+      {
+        "path": "case_checks.py",
+        "changed": false,
+        "original_identity_exact": true,
+        "new_identity_exact": true
+      },
+      {
+        "path": "evidence_view.py",
+        "changed": false,
+        "original_identity_exact": true,
+        "new_identity_exact": true
+      },
+      {
+        "path": "result_checks.py",
+        "changed": true,
+        "original_identity_exact": true,
+        "new_identity_exact": true
+      },
+      {
+        "path": "transport_binding.py",
+        "changed": false,
+        "original_identity_exact": true,
+        "new_identity_exact": true
+      },
+      {
+        "path": "transport_limits.py",
+        "changed": false,
+        "original_identity_exact": true,
+        "new_identity_exact": true
+      }
+    ]
+  },
+  "execution_conditions": [
+    "Materialize only the new external reader directory with exact eight frozen source members; read back before invoking.",
+    "Execute the exact frozen readonly invocation once; all original archive/RUN/delivery/lifecycle/log paths and hashes remain unchanged.",
+    "Preserve the failed original reader report and all raw original files; do not rewrite, reorder or reseal them.",
+    "No scientific candidate, root, model, fixture, provider or training invocation; output to the new V2 readback file only."
+  ],
+  "why_change_is_required": "The producer uses sorted pathlib paths (component tuple order), while the original outer reader required whole-string order. Both original 156/157 member sets and all byte/SHA pins match the 247-member delivery. Only the two outer inventory seals need the producer's exact ordering.",
+  "scope": "Recovery repairs retained-file ordering validation; all 32-case scientific checks and science-level seals remain byte-identical."
+}

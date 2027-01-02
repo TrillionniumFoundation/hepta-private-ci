@@ -1,0 +1,29 @@
+{
+  "schema": "hepta.research.temporal-q61.execution-history.v1",
+  "r0": {
+    "site": "local Linux ephemeral execution environment",
+    "artifact_directory": "/tmp/hepta_typed_q61_d053_r0",
+    "complete_evidence_available": false,
+    "loss": "The shared persistent workspace was full; the attempted evidence copy failed. A subsequent environment reconnect cleared /tmp before the build reports, binary artifacts and native result ledger were stored elsewhere.",
+    "retained_source_directory": "hia_temporal_r0",
+    "tool_output_witness_only": {
+      "build_attempt_1": {"exit_code": 1, "elapsed_ns": 1784006354, "failure": "Missing resource path for HIA_CORE_LOWERING_ABI.json"},
+      "build_attempt_2": {"exit_code": 1, "elapsed_ns": 1816538094, "failure": "Missing pyproject.toml kept resource lookup under hepta/_data"},
+      "build_attempt_3": {"exit_code": 0, "elapsed_ns": 16037034218, "image_bytes": 12931, "image_sha256": "82be307dcdc340bb87dfe2fac80a62aed41b0558aa30dc41b3d4f36c750286d8"},
+      "native_verification_1": {"exit_code": 0, "elapsed_ns": 500312047, "physical_native_calls": 4108, "finite_edit_response_matches": 78, "prediction_error_outcomes": {"improved": 32, "worsened": 23, "unchanged": 23}},
+      "original_observer_1": {"completion_read_back": false, "status": "unknown"}
+    },
+    "old_result_json_reconstructed": false,
+    "old_binary_restored": false,
+    "old_complete_build_and_call_receipts_claimed": false
+  },
+  "r1": {
+    "execution_id": "cell-rsi-d053-hia-temporal-r1-rog-001",
+    "site": "configured h operator host rog",
+    "status_at_preparation": "not_started",
+    "new_execution_after_r0_loss": true,
+    "same_kernel_and_fixed_compiler_source": true,
+    "recovery_of_r0_execution_identity": false,
+    "replay_of_any_previous_colab_request": false
+  }
+}

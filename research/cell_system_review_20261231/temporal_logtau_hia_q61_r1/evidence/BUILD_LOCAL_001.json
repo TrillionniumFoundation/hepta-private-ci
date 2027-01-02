@@ -1,0 +1,19 @@
+{
+  "build_driver_sha256": "16b4955fdc1e786a9b91ba572fa17de148002f67519449900b8e16cff2a8d35c",
+  "cargo_native_link_receipt": false,
+  "elapsed_ns": 13911301,
+  "exception": "FileNotFoundError(2, 'No such file or directory')",
+  "execution_id": "cell-rsi-d053-logtau-q61-r1-local-001",
+  "execution_site": "ChatGPT workspace Linux x86_64",
+  "loaded_source_files": [],
+  "product_module_inventory_build": false,
+  "python": {
+    "path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "version": "3.12.16"
+  },
+  "remote_execution": false,
+  "schema": "hepta.research.temporal-logtau-q61.native-build.v1",
+  "source_tree_complete": false,
+  "status": "failed",
+  "traceback": "Traceback (most recent call last):\n  File \"/tmp/hepta-cell-rsi-d053-logtau-r1/runner/build_native.py\", line 49, in main\n    content = (root / relative).read_bytes()\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py\", line 1019, in read_bytes\n    with self.open(mode='rb') as f:\n         ^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py\", line 1013, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/d053ce4c7cc7/typed_credit/hia_temporal_r1/compiler_source/hepta/__init__.py'\n"
+}

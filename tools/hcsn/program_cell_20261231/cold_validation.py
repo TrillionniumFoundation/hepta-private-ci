@@ -15,10 +15,13 @@ def cold_validate(variants, output, check, native_builds=None):
     scenarios = json.loads((output / "SCENARIOS.json").read_text())
     names = list(variants)
     directories = {} if native_builds is None else json.loads(Path(native_builds).read_text())
+    if native_builds is not None and (type(directories) is not dict or set(directories) != set(names)
+            or any(type(path) is not str or not path for path in directories.values())):
+        raise ValueError("native build map must cover all variants without fallback")
     runtime_names = ["numeric.py", "cold_consumer.py"]
     if native_builds is not None:
-        runtime_names += ["hia_kernel.py", "hia_specialized.py"]
-    runtime_sources = {name: hashlib.sha256(Path(__file__).with_name(name).read_bytes()).hexdigest()
+        runtime_names.append("object_tasks/hia_integer.py")
+    runtime_sources = {name: hashlib.sha256((Path(__file__).parent / name).read_bytes()).hexdigest()
                        for name in runtime_names}
     request = dict(schema="hepta.program-cell.cold-request.v1",
         artifacts=[dict(file=name + ".weights.json", sha256=variants[name].identity) for name in names],
@@ -51,6 +54,7 @@ def cold_validate(variants, output, check, native_builds=None):
         return dict(process=process, receipt=receipt, compared_rows=0, mismatch_rows=None)
     check("cold_request_identity", receipt["request_sha256"] == hashlib.sha256(request_path.read_bytes()).hexdigest())
     check("cold_source_identity", receipt["runtime_sources"] == runtime_sources)
+    check("cold_source_identity_after", receipt["runtime_sources_after"] == runtime_sources)
     check("cold_weight_identities", receipt["artifact_sha256"] == [variants[name].identity for name in names])
     check("cold_imports_no_task_modules", receipt["imported_task_modules"] == [])
     scenario_indices = {scenario["name"]: index for index, scenario in enumerate(scenarios)}

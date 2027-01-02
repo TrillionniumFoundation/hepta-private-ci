@@ -1,0 +1,128 @@
+{
+  "schema": "hepta.same12.preregistered-executable-protocol.v5",
+  "execution_id": "wsp-bd719729-same12-matched-execution-v5-typing-alias-r1",
+  "status": "SOURCE_ONLY_UNEXECUTED",
+  "same12_prereg_tree": "eef825ae88201ea3d3e90a5ff5cc5b4337b3c595",
+  "predecessor_unexecuted_torch_tree": "637a9dd655f38e7fe051ca03b78a9c8557e347e6",
+  "primary_goal": "SAME_EXACT_SUPERVISED_OBJECTIVE_OVER_SAME379_DOMAIN",
+  "start": "CURRENT_HCSN_NONNEGATIVE_PRIMARY",
+  "parent_budget_anchor": "ORIGINAL_ZERO_Q_PARENT",
+  "data": {
+    "train": 384,
+    "protected_train": 354,
+    "unprotected_train": 30,
+    "exposed_semantic_input": 0,
+    "fresh_holdout": 0,
+    "labels_used_for_objective": 384,
+    "new_samples": 0
+  },
+  "domain": {
+    "dimension": 12,
+    "old_physical_words_fixed": 48,
+    "total_physical_words": 96,
+    "guard_rows": 354,
+    "budget_rows": 1,
+    "nonnegative_rows": 12,
+    "finite_F32_rows": 12,
+    "total_rows": 379,
+    "parent_budget": 4
+  },
+  "objective": {
+    "fit": "sum((b+Xa-y)^2)/(2*384)",
+    "lambda": "1/256",
+    "regularizer": "lambda/2 * sum(d*(a-a0)^2)",
+    "physical_weighted_posterior_change_squared": "sum(d*(a-a0)^2)/2",
+    "d": "S_even^2+S_odd^2"
+  },
+  "order": [
+    "AD_NINE_CASE_PREFLIGHT",
+    "SHARED_EXACT_OBJECTIVE_AND_DOMAIN",
+    "DIRECT",
+    "BP128",
+    "COMPLETE_PRIVATE_CUSTODY"
+  ],
+  "arms": {
+    "DIRECT": {
+      "qp_calls": 1,
+      "max_iterations": 64,
+      "independent_KKT": 1
+    },
+    "BP": {
+      "backend": "SCALAR_BINARY64_REVERSE_MODE",
+      "full_batch_rows": 384,
+      "forward_calls": 128,
+      "backward_calls": 128,
+      "exact_projectors": 128,
+      "max_iterations_each": 64,
+      "step": "1/exact_trace_Q",
+      "diagnostics": [
+        1,
+        8,
+        32,
+        128
+      ],
+      "selected_step": 128,
+      "closed_form_gradient_used_for_update": false,
+      "exact_gradient_error_reference": true
+    }
+  },
+  "realization": {
+    "paths": 2,
+    "positive_tau_count": 63,
+    "tau_schedule": "1,2^-1,...,2^-62",
+    "last_trial": 64,
+    "last_trial_policy": "ORIGINAL_EXACT_BYTES",
+    "first_feasible": true,
+    "all379_per_trial": true,
+    "independent_physical_rows": 379,
+    "quality_selection": false
+  },
+  "success": {
+    "external_exit0_required": true,
+    "worker_reap_required": true,
+    "source_input_runtime_after_equal_required": true,
+    "complete_archive_required": true,
+    "partial_arm_status": "INCOMPLETE_NOT_COMPARABLE",
+    "partial_identity_not_quality_failure": true
+  },
+  "authorized_now": {
+    "source_preparation": true,
+    "AST_compile_only": true,
+    "target_execution": false,
+    "H_process": false,
+    "Git_ref_write": false,
+    "production": false
+  },
+  "route": {
+    "current_proposal": "ROOT_REVIEWED_LOCAL_TIMEOUT",
+    "reason": "ROOT_ACTUAL_LOCAL_TORCH_ABSENT; FROZEN_SCALAR_BACKEND",
+    "normal_cloud_qualification_obtained": false,
+    "cloud_profile_modified": false
+  },
+  "scope": {
+    "BP_is_constrained_PGD": true,
+    "not_strongest_general_BP": true,
+    "Torch_parity_claimed": false,
+    "NDU_payoff_claimed": false,
+    "consumer_C_score_calls": 0,
+    "RNG_draws_requested": 0
+  },
+  "runtime_origin_revision": {
+    "revision": "v5_typing_alias_r1",
+    "parent_source_tree": "1e97266f79c916fe98deb12350082d943d7461f2",
+    "actual_source_identity": {
+      "bytes": 118836,
+      "sha256": "be92d60fb8382bb29ead21c128825d7c96d0e8c915b44f840791e49f5a8d554c"
+    },
+    "accepted_source_backed_class_aliases": [
+      "typing.io",
+      "typing.re"
+    ],
+    "alias_object_identity_and_exports_must_match_pinned_typing_module": true,
+    "other_unknown_origins_still_fatal": true,
+    "task_module_exclusions_unchanged": true,
+    "original_metadata_failure_preserved": true,
+    "new_metadata_qualification_required": true,
+    "scientific_arithmetic_changed": false
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "CPU_soft_hard_seconds": [
+    60,
+    65
+  ],
+  "HIA_calls": 0,
+  "action_scale": 65536,
+  "address_space_bytes": 536870912,
+  "automatic_retries": 0,
+  "causal_prefixes_per_parameter": 31,
+  "expected_actions": 1705,
+  "expected_fee_records": 480,
+  "expected_policy_fee_paths": 270,
+  "families": 3,
+  "fees": [
+    [
+      0,
+      1
+    ],
+    [
+      1,
+      10000
+    ],
+    [
+      1,
+      2000
+    ],
+    [
+      1,
+      1000
+    ],
+    [
+      1,
+      200
+    ]
+  ],
+  "new_fits": 0,
+  "new_samples": 0,
+  "new_statistical_gates": 0,
+  "output_limit_bytes": 16777216,
+  "owner_adoptions": 0,
+  "retained_predecessor": {
+    "phase": "fixed count preflight before action evaluation",
+    "protocol_sha256": "6effcb2f298060c06d2fc8beeb6777ed84e7cdbe3e13c3596f5642ddd8c3131e",
+    "reason": "54 distinct candidates plus one separate baseline = 55 policies",
+    "returncode": 1
+  },
+  "rounding": "nearest; ties to even; sign canonicalized at zero; refuse unit action",
+  "saved_candidates": 96,
+  "schema": "hepta.value-bridge.q16-frozen-protocol.r1",
+  "scope": "conditional fixed-model fee-only diagnostic; nonfee costs unmeasured; no owner or deployed gain claim",
+  "sources": {
+    "FROZEN_LEARNING_INPUTS_R0.json": {
+      "bytes": 104470,
+      "sha256": "38444e4c3091987117b7acd183ad3cdda165d92ecbffcc291f2d834d58105a55"
+    },
+    "evaluate_q16_value_bridge_r1.py": {
+      "bytes": 8370,
+      "sha256": "b1df0c85757bca4fed032ddd0253b5a6e18d3c19e4c7456fef886c8d30723e92"
+    },
+    "rational_log_interval.py": {
+      "bytes": 2538,
+      "sha256": "cdd0b93eb5d0cc1bd161433d7118321284650897f0800aa1f3eff69f1937b9d4"
+    },
+    "reference_q16_action.py": {
+      "bytes": 3925,
+      "sha256": "06c78f238be4d46a31612c9908a00b3c1c12d03912b92d88d97bdcad180d610d"
+    }
+  },
+  "unique_parameters_including_baseline": 55
+}

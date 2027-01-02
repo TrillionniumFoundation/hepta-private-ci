@@ -1,0 +1,52 @@
+{
+  "schema": "hepta.continuous-count.reference.root-static-review.r0",
+  "sources": [
+    {
+      "name": "continuous_count.py",
+      "git_blob": "f4500922c702a2963f15eef7a5fe35f4531f508b",
+      "bytes": 8291,
+      "sha256": "a1344135ac643ed0848401b8934c26252e42ce8e18e5e2740a5f3d2a497d7c1f"
+    },
+    {
+      "name": "path_oracle.py",
+      "git_blob": "b0467cf8f3fe3fec81d66ab5b84384fda98e8367",
+      "bytes": 3502,
+      "sha256": "79505c1bbb9efcf1a89b0eb07c7ebc4444cd5081696c0885cfdd2c6ddbf733c4"
+    },
+    {
+      "name": "qualify_reference.py",
+      "git_blob": "b8ee085911afaa03ef10f4b4be3a285f907ad69d",
+      "bytes": 6309,
+      "sha256": "96d1b631a29814538f3089ffb543b196492b9bb26ac2c66e1ff5e8e331b0e268"
+    }
+  ],
+  "read": "All 395 source lines and full math protocol read; static math and source review only.",
+  "checks": [
+    "Truncated-Beta moment numerator uses upper binomial prefix and complementary lower prefix, with beta normalization degree*choose(degree-1,u-1).",
+    "Forward state keeps joint sign, flips and matches; conditional p and h are independent only inside a count stratum; neither is globally factorized.",
+    "First observation has zero hazard transitions; subsequent hazard uses t-1 trials and emission uses t trials.",
+    "Pre-observation forecast is accumulated before the new symbol likelihood; evidence and normalized full joint are checked.",
+    "Oracle uses direct polynomial Fraction integration and explicit hidden paths, independent of forward ratio-table recurrence.",
+    "Short oracle horizon 7 permits internally enumerating its next-observation length-8 continuation.",
+    "Source status distinguishes AST parsing from candidate imports or execution."
+  ],
+  "planned_count_arithmetic": {
+    "cases": 765,
+    "forward_step_calls": 5379,
+    "hidden_path_weights": 196602,
+    "joint_and_scalar_comparisons": 73686
+  },
+  "limitations": [
+    "The finite positive-state validation is structural and does not authenticate an owner or reachable observation history.",
+    "No full-horizon or all-4096-shape floating-point qualification is established.",
+    "Outer runtime identity, immutable source snapshots and complete process custody still need a separately reviewed execution envelope."
+  ],
+  "actual": {
+    "source_edits": 0,
+    "candidate_imports": 0,
+    "forward_calls": 0,
+    "oracle_enumerations": 0,
+    "model_runs": 0,
+    "native_calls": 0
+  }
+}

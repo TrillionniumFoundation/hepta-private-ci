@@ -1,0 +1,118 @@
+{
+  "schema": "hepta.ordinary-vertex-bundle.capacity.v1",
+  "status": "SOURCE_ONLY_STATIC_NO_BUILD_OR_TEST",
+  "original_source_objects": 154,
+  "original_source_bytes": 1394975,
+  "complete_source_files": 157,
+  "complete_source_bytes": 1425096,
+  "largest_source_bytes": 90037,
+  "longest_relative_source_path_characters": 226,
+  "input_identity": {
+    "bytes": 1573405,
+    "sha256": "3cb830dd8e3090cb66b964a682b14cb3494f75ab74ae5924135a0d33d5ea45b3",
+    "git_blob": "ba638de9280ad3a281e7ab44f83b8fc4341459b3",
+    "lines": 1539
+  },
+  "input_limit_bytes": 2097152,
+  "input_headroom_bytes": 523747,
+  "normal_actual_files": [
+    "ENVIRONMENT_BEFORE.json",
+    "RUN_ORIGINAL.json",
+    "SOURCE_AFTER.json",
+    "SOURCE_BEFORE.json",
+    "SUPERVISION.json",
+    "SUPERVISOR_COMMAND.json",
+    "TERMINAL.json",
+    "unittest.stderr.log",
+    "unittest.stdout.log"
+  ],
+  "normal_premanifest_originals": 166,
+  "normal_archive_members": 167,
+  "hard_originals_cap": 168,
+  "hard_total_members_cap": 169,
+  "normal_manifest_bytes_upper_under_individual_2MiB_read_gate": 38609,
+  "exact_source_snapshot_bytes": 36267,
+  "expanded_limit_bytes": 4194304,
+  "remaining_expanded_bytes_for_normal_actuals_after_known_source_and_manifest_bound": 2730599,
+  "maximum_two_child_streams_bytes": 1048576,
+  "remaining_expanded_after_both_full_streams_bytes": 1682023,
+  "compressed_limit_bytes": 2097152,
+  "compression_result_known": false,
+  "maximum_full_carrier_base64_characters": 2796204,
+  "additional_source_files": [
+    {
+      "path": "ROOT_VERTEX_BUNDLE_SOURCE_ACCEPTANCE_V1.json",
+      "bytes": 6601,
+      "sha256": "ddcadd4284c56fc78419fc324f049fda37e70f98d8afdfc4c6cf8fe65fd4c5f6",
+      "git_blob": "598f0374acd37e0434419c02901f2c7a20961ebc",
+      "lines": 200
+    },
+    {
+      "path": "RUN_ORDINARY_TESTS.py",
+      "bytes": 12898,
+      "sha256": "da945a8433f07b140050576aa9d6283cd92b369f1f39325af84ccc0233160e8a",
+      "git_blob": "dba9617cb8a076f7f6bf8f28464a6b4938b4cfe3",
+      "lines": 301
+    },
+    {
+      "path": "completion_supervisor.py",
+      "bytes": 10622,
+      "sha256": "acb21fda4d9f7b9c8bc6ab4ef8d1224dc808c6b61f2ebb364002a450e9841048",
+      "git_blob": "4d631fc1e7190986d2f28c96ec6970544e095f9e",
+      "lines": 272
+    }
+  ],
+  "spare_original_slots": 2,
+  "originals_count_before": 137,
+  "originals_count_after": 168,
+  "manifest_inclusive_check": {
+    "new": true,
+    "code": "sum(row[\"bytes\"] for row in entries) + len(manifest) > (4 << 20)",
+    "error": "ARCHIVE_MANIFEST_INCLUSIVE_CAP",
+    "before_manifest_write": true,
+    "raw_originals_unmodified": true
+  },
+  "resource_bounds": {
+    "cpu_index": 0,
+    "per_process_as_bytes": 536870912,
+    "per_process_cpu_seconds": 20,
+    "tree_wall_seconds": 20,
+    "tree_cleanup_seconds": 5,
+    "outer_wall_seconds": 45,
+    "child_stream_each_bytes": 524288,
+    "parent_fsize_bytes": 4194304,
+    "source_read_each_bytes": 2097152,
+    "minimum_free_bytes": 134217728,
+    "aggregate_cgroup_bound": null,
+    "metadata_as_bytes": 268435456,
+    "metadata_cpu_seconds": 15,
+    "metadata_fsize_bytes": 2097152,
+    "metadata_input_bytes": 2097152,
+    "metadata_wall_check_seconds": 30
+  },
+  "source_class_deadline_seconds": 300,
+  "route_is_stricter_than_class": true,
+  "all_eight_finish_within_route_known": false,
+  "receiver": {
+    "memberCap": 169,
+    "totalCap": 4194304,
+    "compressedCap": 2097152,
+    "current_cache_or_availability_known": false,
+    "new_decoder_added": false
+  },
+  "zip_scope": "No compressed-size or universal failure-output-fit guarantee is inferred. Preserve actual cap failure; no dropped originals, enlarged cap or replay.",
+  "sidecars_scope": "Only157 listed task files enter source/. Preparation input/builder/protocol/patch/history/ledger/map/container are outside that exact set.",
+  "actual": {
+    "AST": 0,
+    "BUILD": 0,
+    "imports": 0,
+    "fixtures": 0,
+    "candidate": 0,
+    "reference": 0,
+    "tests": 0,
+    "model": 0,
+    "native": 0,
+    "compute_provider": 0,
+    "Git_refs": 0
+  }
+}

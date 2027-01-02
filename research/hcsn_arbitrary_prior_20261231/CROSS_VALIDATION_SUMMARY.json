@@ -1,0 +1,95 @@
+{
+  "schema": "hcsn.concurrent-comparison.observed-summary.v1",
+  "kind": "derived_summary_of_completed_runs_not_original_raw_result",
+  "canonical_commit": "93652f5b63fef6b57266189c2afce215d990b456",
+  "inputs": 17,
+  "shared_cases": 16,
+  "shared_states": 122,
+  "exact_q_components": 366,
+  "independent_hidden_state_chains": 32,
+  "semantic_fields_equal": [
+    "posterior",
+    "value",
+    "three_action_Q",
+    "action",
+    "children",
+    "success_probability",
+    "expected_observation_count"
+  ],
+  "exact_max_error": "0",
+  "expected_rejection": {
+    "case": "weak_signal",
+    "reference_interior_states": 109,
+    "canonical_max_interior_states": 64,
+    "reason": "max_interior_states"
+  },
+  "external_initial_observe_Q": [
+    42713,
+    50000
+  ],
+  "both_cross_format_loads_rejected": true,
+  "policy_evaluations_bound": "N+1",
+  "bound_scope": "All-stop monotone stopping policy expansion; rational-operation count, not bit complexity or wall time.",
+  "original_run": {
+    "wall_seconds": 0.268003828,
+    "cpu_seconds": 0.249858454,
+    "result_sha256": "cbe706c24bb78351a73cce341700088f9ccb83d36f91079a9f3c7c556975b172",
+    "script_sha256": "a2ec055d18fffa65f92b85d776773d6e104f922b843d719530c761a674fac1c5"
+  },
+  "relocation": {
+    "passed": true,
+    "unrelated_cwd": true,
+    "unchanged_input_hashes": 29,
+    "case_records_equal_to_original": true,
+    "wall_seconds": 0.358819213,
+    "script_sha256": "ead9c7885277bea6f0cf3a5bd90587f45a471d1b57d92703b907d70291d96c45",
+    "protocol_sha256": "d595cffa329bc68e566685dc05d6e6bd446d86f0487ea79f6b8df009e85725ec",
+    "result_sha256": "c0d6ca564cb0b93643c668f1087b78c9af6983fe37f27f870c7d018e4a16df39"
+  },
+  "raw_cross_comparison_files_uploaded": false,
+  "publication_limitation": "Historical raw cross-comparison files were lost with the previous temporary workspace and remain unavailable; their recorded hashes are retained. A new execution of the unchanged, hash-pinned portable validator is now saved separately as REPLAY_RESULT_20270101.json. It is not a reconstruction of either historical run.",
+  "reference_archive": {
+    "filename": "FROZEN_REFERENCE_V3.tar.gz",
+    "sha256": "306443a8c24178380aed4d7a58fc17c8204bd67041fe591bdc658ea57847b4cd",
+    "bytes": 125330,
+    "verified_members": 71
+  },
+  "canonical_runtime_adoption": false,
+  "native_profile_qualified": false,
+  "replay_sources_uploaded": true,
+  "replay_sources": [
+    {
+      "name": "cross_validate_arbitrary_prior.py",
+      "sha": "6c753124cbba7ff5089f31404265fcf14aac9cbf",
+      "bytes": 10306,
+      "sha256": "ead9c7885277bea6f0cf3a5bd90587f45a471d1b57d92703b907d70291d96c45"
+    },
+    {
+      "name": "CROSS_VALIDATION_PROTOCOL.json",
+      "sha": "47188a6bbcb8d9e069bda441df802f542eaf17ad",
+      "bytes": 2501,
+      "sha256": "d595cffa329bc68e566685dc05d6e6bd446d86f0487ea79f6b8df009e85725ec"
+    },
+    {
+      "name": "RELOCATION_RECEIPT.json",
+      "sha": "6d70f6afe9afb6bcff91d47ec1eeb47cec3bc88f",
+      "bytes": 1124,
+      "sha256": "338b6bc87855e6d82d974dbf362c2d6e752580b552e65b0308842f83e81b4985",
+      "provenance": "Restored from complete observed tool output; no independent pre-offline file digest was available."
+    }
+  ],
+  "replay_20270101": {
+    "result": "concurrent_comparison/REPLAY_RESULT_20270101.json",
+    "sha256": "303e8579ed7fe0cdb3f61beb9fdbf06bcdccdd103fd9ccedcc7181215ef9102c",
+    "status": "passed",
+    "case_inputs": 17,
+    "shared_states": 122,
+    "unchanged_input_hashes": 29,
+    "input_hashes_unchanged": true,
+    "python": "3.12.16",
+    "wall_seconds": 0.7358705159999772,
+    "cpu_seconds": 1.55687598,
+    "source_identity_matches_main": "7ef551bb88742cd8bf49d4dc5d80469ddc4505ed",
+    "scope": "New local execution of the pinned 17-input cross-validation; not cloud, native or production adoption."
+  }
+}

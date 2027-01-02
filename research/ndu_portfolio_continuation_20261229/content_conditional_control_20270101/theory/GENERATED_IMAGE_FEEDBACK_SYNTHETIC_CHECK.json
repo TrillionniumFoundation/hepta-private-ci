@@ -1,0 +1,82 @@
+{
+  "profile": {
+    "rho": 1,
+    "lambda": 0,
+    "beta": 0.25,
+    "M": 2
+  },
+  "original_empirical_bank_used": false,
+  "maps": [
+    {
+      "map": [
+        0,
+        0
+      ],
+      "adaptive_decision_fee": 0,
+      "value": -0.19628527731716483
+    },
+    {
+      "map": [
+        0,
+        1
+      ],
+      "adaptive_decision_fee": 0.015625,
+      "value": -0.2082611611879416
+    },
+    {
+      "map": [
+        1,
+        0
+      ],
+      "adaptive_decision_fee": 0.015625,
+      "value": -0.1926361611879416
+    },
+    {
+      "map": [
+        1,
+        1
+      ],
+      "adaptive_decision_fee": 0,
+      "value": -0.1968291776617316
+    }
+  ],
+  "closed_form_values": {
+    "stop": -0.19628527731716483,
+    "continue": -0.1968291776617316,
+    "adaptive": -0.1926361611879416
+  },
+  "gain_over_best_fixed": 0.0036491161292232233,
+  "claim": "separate two-stage finite example only; no actual feedback benefit claim",
+  "schema": "hepta.generated-image-feedback-synthetic-check.v1",
+  "stage_count": 2,
+  "common_first_stage_fee": "1/64",
+  "atom_probabilities": [
+    "1/2",
+    "1/2"
+  ],
+  "atoms": [
+    {
+      "I": 0,
+      "V": 0
+    },
+    {
+      "I": 1,
+      "V": 1
+    }
+  ],
+  "terminal_stop": "-I/2-1/2",
+  "terminal_continue": "-I/2-(3+V)/8",
+  "continuation_fee": "1/16",
+  "nonconstant_policy_fee_each_branch": "1/64",
+  "common_clock": true,
+  "closed_forms": {
+    "stop": "(-36-8*sqrt(65))/512",
+    "continue": "(-36-2*sqrt(1049))/512",
+    "adaptive": "(-34-sqrt(4177))/512",
+    "gain": "(2+8*sqrt(65)-sqrt(4177))/512"
+  },
+  "derivation_companion": "GENERATED_IMAGE_FEEDBACK_DESIGN_ZH.md",
+  "private_bank_rows_included": false,
+  "qualification_scope": "Four-policy finite algebra example checked earlier in JavaScript; no neural model, inverse root, native controller, physical asynchronous execution, or real-bank feedback benefit.",
+  "record_note": "New complete serialization reconstructed after local executor loss; not a claim to reproduce an earlier local artifact byte for byte."
+}

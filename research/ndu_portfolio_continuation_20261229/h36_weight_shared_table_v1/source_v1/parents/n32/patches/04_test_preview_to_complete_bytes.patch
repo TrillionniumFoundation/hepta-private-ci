@@ -1,0 +1,11 @@
+diff --git a/tests/test_table_graph.py b/tests/test_table_graph.py
+--- a/tests/test_table_graph.py
++++ b/tests/test_table_graph.py
+@@ -91,6 +91,7 @@
+                         type=type(row["primary"]).__name__, text=str(row["primary"])),
+                     secondary=[dict(type=type(e).__name__, text=str(e)) for e, _ in row["secondary"]]))
+             print("TABLE_N1_H1_ORIGINALS "+json.dumps(dict(calls=calls,
++                calls_raw_hex=None if build.get("calls_raw") is None else build["calls_raw"].hex(),
+                 table=None if build.get("provisional") is None else
+                     json.loads(build["provisional"].raw),
+                 work=cls.fixture.work.snapshot()), sort_keys=True, separators=(",", ":")),

@@ -7,6 +7,10 @@ use std::fmt;
 const MAX_HOSTS: usize = 256;
 const MAX_ACTIVE_GRANTS: usize = 16_384;
 
+#[cfg(feature = "hia-native")]
+#[path = "lease_native.rs"]
+mod native;
+
 #[derive(Clone, Copy, Debug, Default, Eq, PartialEq)]
 pub struct Resources {
     pub cpu_millis: u64,
@@ -15,6 +19,7 @@ pub struct Resources {
 }
 
 impl Resources {
+    #[cfg(not(feature = "hia-native"))]
     pub fn checked_add(self, other: Self) -> Result<Self, Error> {
         Ok(Self {
             cpu_millis: self
@@ -32,10 +37,22 @@ impl Resources {
         })
     }
 
+    #[cfg(feature = "hia-native")]
+    pub fn checked_add(self, other: Self) -> Result<Self, Error> {
+        native::resource_add(self, other)
+    }
+
+    #[cfg(not(feature = "hia-native"))]
     pub fn fits(self, capacity: Self) -> bool {
         self.cpu_millis <= capacity.cpu_millis
             && self.memory_bytes <= capacity.memory_bytes
             && self.accelerator_millis <= capacity.accelerator_millis
+    }
+
+    #[cfg(feature = "hia-native")]
+    pub fn fits(self, capacity: Self) -> bool {
+        // The existing bool API rejects a malformed native response.
+        native::resource_fits(self, capacity).unwrap_or_default()
     }
 }
 
@@ -105,6 +122,8 @@ pub enum Error {
     StaleLease,
     Revoked,
     ArithmeticOverflow,
+    #[cfg(feature = "hia-native")]
+    NativeBoundary,
 }
 
 impl fmt::Display for Error {
@@ -135,6 +154,7 @@ impl LeaseLedger {
         }
     }
 
+    #[cfg(not(feature = "hia-native"))]
     pub fn admit_host(&mut self, observation: HostObservation) -> Result<(), Error> {
         validate_identity(&observation.host_id, "host")?;
         validate_identity(&observation.failure_domain_id, "failure domain")?;
@@ -161,6 +181,22 @@ impl LeaseLedger {
         Ok(())
     }
 
+    #[cfg(feature = "hia-native")]
+    pub fn admit_host(&mut self, observation: HostObservation) -> Result<(), Error> {
+        match native::host_admission(
+            self.hosts.len(),
+            self.hosts.get(&observation.host_id),
+            &observation,
+        )? {
+            native::HostDecision::Unchanged => Ok(()),
+            native::HostDecision::Insert => {
+                self.hosts.insert(observation.host_id.clone(), observation);
+                Ok(())
+            }
+        }
+    }
+
+    #[cfg(not(feature = "hia-native"))]
     pub fn issue(
         &mut self,
         now_ms: u64,
@@ -198,6 +234,39 @@ impl LeaseLedger {
         Ok(result)
     }
 
+    #[cfg(feature = "hia-native")]
+    pub fn issue(
+        &mut self,
+        now_ms: u64,
+        mut grant: AllocationGrant,
+    ) -> Result<LeaseReceipt, Error> {
+        let host = self.hosts.get(&grant.host_id);
+        let current = self.grants.get(&grant.allocation_id);
+        let input = native::IssueInput {
+            now_ms,
+            grant_count: self.grants.len(),
+            grant: &grant,
+            host,
+            current,
+        };
+        if native::issue(&input)? == native::IssueDecision::Unchanged {
+            return Ok(receipt(
+                current.ok_or(Error::NativeBoundary)?,
+                LeaseOutcome::Unchanged,
+            ));
+        }
+        let host = host.ok_or(Error::NativeBoundary)?;
+        let committed = self.committed_resources(&grant.host_id, now_ms)?;
+        if !native::resource_fits(committed.checked_add(grant.resources)?, host.capacity)? {
+            return Err(Error::CapacityExceeded);
+        }
+        grant.revoked = false;
+        let result = receipt(&grant, LeaseOutcome::Issued);
+        self.grants.insert(grant.allocation_id.clone(), grant);
+        Ok(result)
+    }
+
+    #[cfg(not(feature = "hia-native"))]
     pub fn renew_or_revoke(
         &mut self,
         now_ms: u64,
@@ -279,10 +348,73 @@ impl LeaseLedger {
         }
     }
 
+    #[cfg(feature = "hia-native")]
+    pub fn renew_or_revoke(
+        &mut self,
+        now_ms: u64,
+        allocation_id: &str,
+        expected_lease_generation: u64,
+        authority_epoch: u64,
+        semantic_digest: &str,
+        disposition: LeaseDisposition,
+    ) -> Result<LeaseReceipt, Error> {
+        let current = self.grants.get(allocation_id).cloned();
+        let host = current
+            .as_ref()
+            .and_then(|grant| self.hosts.get(&grant.host_id));
+        let decision = native::renew_or_revoke(&native::RenewInput {
+            now_ms,
+            allocation_id,
+            expected_generation: expected_lease_generation,
+            authority_epoch,
+            semantic_digest,
+            disposition: &disposition,
+            current: current.as_ref(),
+            host,
+        })?;
+        let current = current.ok_or(Error::NativeBoundary)?;
+        match decision {
+            native::RenewDecision::Unchanged => Ok(receipt(&current, LeaseOutcome::Unchanged)),
+            native::RenewDecision::Revoke { generation } => {
+                let grant = self
+                    .grants
+                    .get_mut(allocation_id)
+                    .ok_or(Error::AllocationNotFound)?;
+                grant.revoked = true;
+                grant.lease_generation = generation;
+                Ok(receipt(grant, LeaseOutcome::Revoked))
+            }
+            native::RenewDecision::Renew {
+                generation,
+                expires_at_ms,
+                readmit,
+            } => {
+                if readmit {
+                    let host = host.ok_or(Error::NativeBoundary)?;
+                    let committed = self.committed_resources(&current.host_id, now_ms)?;
+                    if !native::resource_fits(
+                        committed.checked_add(current.resources)?,
+                        host.capacity,
+                    )? {
+                        return Err(Error::CapacityExceeded);
+                    }
+                }
+                let grant = self
+                    .grants
+                    .get_mut(allocation_id)
+                    .ok_or(Error::AllocationNotFound)?;
+                grant.expires_at_ms = expires_at_ms;
+                grant.lease_generation = generation;
+                Ok(receipt(grant, LeaseOutcome::Renewed))
+            }
+        }
+    }
+
     pub fn get(&self, allocation_id: &str) -> Option<&AllocationGrant> {
         self.grants.get(allocation_id)
     }
 
+    #[cfg(not(feature = "hia-native"))]
     fn committed_resources(&self, host_id: &str, now_ms: u64) -> Result<Resources, Error> {
         self.grants
             .values()
@@ -292,6 +424,11 @@ impl LeaseLedger {
             .try_fold(Resources::default(), |sum, grant| {
                 sum.checked_add(grant.resources)
             })
+    }
+
+    #[cfg(feature = "hia-native")]
+    fn committed_resources(&self, host_id: &str, now_ms: u64) -> Result<Resources, Error> {
+        native::committed_resources(host_id, now_ms, self.grants.values())
     }
 }
 

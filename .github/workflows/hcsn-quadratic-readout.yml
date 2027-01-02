@@ -1,0 +1,69 @@
+name: HCSN quadratic readout finite qualification
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/hcsn-quadratic-readout.yml'
+      - 'tools/hcsn/qualification_io_20270101/publish_run_blobs.py'
+      - 'tools/hcsn/quadratic_readout_fp32_20270101/consumer.py'
+      - 'tools/hcsn/quadratic_readout_fp32_20270101/fp32_kernel.c'
+      - 'tools/hcsn/quadratic_readout_fp32_20270101/reference.py'
+      - 'tools/hcsn/quadratic_readout_fp32_20270101/qualify.py'
+      - 'tools/hcsn/quadratic_readout_fp32_20270101/replay.py'
+      - 'tools/hcsn/quadratic_readout_fp32_20270101/PROTOCOL.json'
+      - 'tools/hcsn/quadratic_readout_fp32_20270101/SOURCE_BINDING.json'
+      - 'tools/hcsn/quadratic_readout_fp32_20270101/requirements.txt'
+      - 'tools/hcsn/quadratic_readout_fp32_20270101/frozen_inputs/**'
+      - 'tools/hcsn/quadratic_readout_fp32_20270101/frozen_source/**'
+permissions:
+  contents: read
+concurrency:
+  group: hcsn-quadratic-readout-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  qualification:
+    if: github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            tools/hcsn/quadratic_readout_fp32_20270101
+            tools/hcsn/qualification_io_20270101
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Install frozen numerical dependencies
+        run: python -m pip install -r tools/hcsn/quadratic_readout_fp32_20270101/requirements.txt
+      - name: Execute fixed inputs and actual producer replay
+        working-directory: tools/hcsn/quadratic_readout_fp32_20270101
+        run: |
+          python - <<'PY'
+          import os, resource, runpy, sys
+          resource.setrlimit(resource.RLIMIT_CPU, (480, 480))
+          sys.path.insert(0, os.getcwd())
+          sys.argv = ["qualify.py", "--output", os.path.join(os.environ["RUNNER_TEMP"], "quadratic-full-originals"), "--replay", "full"]
+          runpy.run_path("qualify.py", run_name="__main__")
+          PY
+      - name: Preserve exact originals as Git blobs without moving refs
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python tools/hcsn/qualification_io_20270101/publish_run_blobs.py --directory "$RUNNER_TEMP/quadratic-full-originals"
+      - name: Retain all originals including failures
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: hcsn-quadratic-readout-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/quadratic-full-originals
+          if-no-files-found: error
+          retention-days: 30

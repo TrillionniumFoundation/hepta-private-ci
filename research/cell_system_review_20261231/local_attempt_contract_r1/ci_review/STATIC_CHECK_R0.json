@@ -1,0 +1,35 @@
+{
+  "schema": "hepta.local-attempt-ci-proposal-static-check.v1",
+  "status": "passed",
+  "workflow_sha256": "e11a879342dd678a1ed09bf80fc6fe829d076233fc1d7e98ffcd8fc001ff10ad",
+  "workflow_bytes": 5285,
+  "yaml_parser": "PyYAML 6.0.3",
+  "exact_path_filters": [
+    ".github/workflows/local-attempt-frozen-20270101.yml",
+    "research/cell_system_review_20261231/local_attempt_contract_r1/local_attempt.rs",
+    "research/cell_system_review_20261231/local_attempt_contract_r1/local_attempt_codec.rs",
+    "research/cell_system_review_20261231/local_attempt_contract_r1/local_attempt_tests.rs",
+    "research/cell_system_review_20261231/local_attempt_contract_r1/verify_local_attempt.rs",
+    "research/cell_system_review_20261231/local_attempt_contract_r1/verify_wire_vectors.rs",
+    "research/cell_system_review_20261231/local_attempt_contract_r1/WIRE_VECTORS.tsv",
+    "research/cell_system_review_20261231/local_attempt_contract_r1/INPUT_MANIFEST_R1.json",
+    "research/cell_system_review_20261231/local_attempt_contract_r1/run_local_attempt_r1.py"
+  ],
+  "actions_pinned": [
+    "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd",
+    "dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489",
+    "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02"
+  ],
+  "bash_syntax_only_steps": [
+    "Initialize this verification evidence",
+    "Bind exact source and frozen verification inputs",
+    "Compile and execute the exact standalone contract panel",
+    "Record final state without treating absent results as success"
+  ],
+  "input_files_pinned": 6,
+  "rust_compiled": false,
+  "workflow_pushed": false,
+  "github_workflow_runs_started_by_this_check": 0,
+  "new_hia_calls": 0,
+  "new_model_calls": 0
+}

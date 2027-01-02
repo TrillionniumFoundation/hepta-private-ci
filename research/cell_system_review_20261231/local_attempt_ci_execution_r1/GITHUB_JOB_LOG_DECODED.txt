@@ -1,0 +1,516 @@
+﻿2027-01-02T05:08:25.6012699Z Current runner version: '2.338.2'
+2027-01-02T05:08:25.6032282Z ##[group]Runner Image Provisioner
+2027-01-02T05:08:25.6032845Z Hosted Compute Agent
+2027-01-02T05:08:25.6033216Z Version: 20261111.635
+2027-01-02T05:08:25.6033664Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2027-01-02T05:08:25.6034111Z Build Date: 2026-11-11T01:49:01Z
+2027-01-02T05:08:25.6034592Z Worker ID: {02c481a4-654e-45c3-afef-68f9c551a70c}
+2027-01-02T05:08:25.6035043Z Region: northcentralus
+2027-01-02T05:08:25.6035408Z Cloud: Azure
+2027-01-02T05:08:25.6035993Z ##[endgroup]
+2027-01-02T05:08:25.6037012Z ##[group]Operating System
+2027-01-02T05:08:25.6037434Z Ubuntu
+2027-01-02T05:08:25.6037779Z 24.04.5
+2027-01-02T05:08:25.6038379Z LTS
+2027-01-02T05:08:25.6038762Z ##[endgroup]
+2027-01-02T05:08:25.6039112Z ##[group]Runner Image
+2027-01-02T05:08:25.6039530Z Image: ubuntu-24.04
+2027-01-02T05:08:25.6039932Z Version: 20261129.29.1
+2027-01-02T05:08:25.6040733Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2027-01-02T05:08:25.6041710Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2027-01-02T05:08:25.6042272Z ##[endgroup]
+2027-01-02T05:08:25.6043029Z ##[group]GITHUB_TOKEN Permissions
+2027-01-02T05:08:25.6044507Z Contents: read
+2027-01-02T05:08:25.6044947Z Metadata: read
+2027-01-02T05:08:25.6045385Z ##[endgroup]
+2027-01-02T05:08:25.6047034Z Secret source: Actions
+2027-01-02T05:08:25.6047596Z Cache mode: write
+2027-01-02T05:08:25.6048592Z Prepare workflow directory
+2027-01-02T05:08:25.6306577Z Prepare all required actions
+2027-01-02T05:08:25.6352549Z Getting action download info
+2027-01-02T05:08:25.9591520Z Download action repository 'actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd' (SHA:de0fac2e4500dabe0009e67214ff5f5447ce83dd)
+2027-01-02T05:08:26.0979099Z Download action repository 'dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489' (SHA:d86e0fa8f147d6539442c26a61ebba8becc19489)
+2027-01-02T05:08:26.2309306Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2027-01-02T05:08:26.4504321Z Complete job name: local-attempt
+2027-01-02T05:08:26.5034080Z ##[group]Run set -euo pipefail
+2027-01-02T05:08:26.5034494Z [36;1mset -euo pipefail[0m
+2027-01-02T05:08:26.5034919Z [36;1mevidence="$RUNNER_TEMP/local-attempt-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"[0m
+2027-01-02T05:08:26.5035366Z [36;1mmkdir -m 700 "$evidence"[0m
+2027-01-02T05:08:26.5035875Z [36;1mprintf '{"status":"started","source_sha":"%s","run_id":"%s","run_attempt":"%s","production_integration":false}\n' \[0m
+2027-01-02T05:08:26.5036505Z [36;1m  "$GITHUB_SHA" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" > "$evidence/START.json"[0m
+2027-01-02T05:08:26.5077726Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2027-01-02T05:08:26.5078421Z env:
+2027-01-02T05:08:26.5078657Z   RUSTUP_TOOLCHAIN: 1.96.0
+2027-01-02T05:08:26.5078945Z   PYTHONDONTWRITEBYTECODE: 1
+2027-01-02T05:08:26.5079356Z   CAPSULE_REL: research/cell_system_review_20261231/local_attempt_contract_r1
+2027-01-02T05:08:26.5079759Z ##[endgroup]
+2027-01-02T05:08:26.5356129Z ##[group]Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+2027-01-02T05:08:26.5356768Z with:
+2027-01-02T05:08:26.5357060Z   ref: 47c0e41b80ee2ee238d6dc299bb4df094e2ff3f9
+2027-01-02T05:08:26.5357382Z   fetch-depth: 1
+2027-01-02T05:08:26.5357638Z   persist-credentials: false
+2027-01-02T05:08:26.5358103Z   sparse-checkout-cone-mode: false
+2027-01-02T05:08:26.5358860Z   sparse-checkout: /research/cell_system_review_20261231/local_attempt_contract_r1/
+/.github/workflows/local-attempt-frozen-20270101.yml
+/codex-rs/rust-toolchain.toml
+/AGENTS.md
+
+2027-01-02T05:08:26.5359671Z   repository: TrillionniumFoundation/hepta-private-ci
+2027-01-02T05:08:26.5361825Z   token: ***
+2027-01-02T05:08:26.5362060Z   ssh-strict: true
+2027-01-02T05:08:26.5362306Z   ssh-user: git
+2027-01-02T05:08:26.5362541Z   clean: true
+2027-01-02T05:08:26.5362774Z   fetch-tags: false
+2027-01-02T05:08:26.5363241Z   show-progress: true
+2027-01-02T05:08:26.5363489Z   lfs: false
+2027-01-02T05:08:26.5363733Z   submodules: false
+2027-01-02T05:08:26.5363983Z   set-safe-directory: true
+2027-01-02T05:08:26.5364246Z env:
+2027-01-02T05:08:26.5364476Z   RUSTUP_TOOLCHAIN: 1.96.0
+2027-01-02T05:08:26.5364753Z   PYTHONDONTWRITEBYTECODE: 1
+2027-01-02T05:08:26.5365248Z   CAPSULE_REL: research/cell_system_review_20261231/local_attempt_contract_r1
+2027-01-02T05:08:26.5365658Z ##[endgroup]
+2027-01-02T05:08:26.7268771Z Syncing repository: TrillionniumFoundation/hepta-private-ci
+2027-01-02T05:08:26.7270283Z ##[group]Getting Git version info
+2027-01-02T05:08:26.7270722Z Working directory is '/home/runner/work/hepta-private-ci/hepta-private-ci'
+2027-01-02T05:08:26.7271474Z [command]/usr/bin/git version
+2027-01-02T05:08:26.7321825Z git version 2.56.1
+2027-01-02T05:08:26.7337268Z ##[endgroup]
+2027-01-02T05:08:26.7348221Z Temporarily overriding HOME='/home/runner/work/_temp/40be1523-6d8d-4f8b-873f-b9c52e536825' before making global git config changes
+2027-01-02T05:08:26.7349587Z Adding repository directory to the temporary git global config as a safe directory
+2027-01-02T05:08:26.7352088Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/hepta-private-ci/hepta-private-ci
+2027-01-02T05:08:26.7408773Z Deleting the contents of '/home/runner/work/hepta-private-ci/hepta-private-ci'
+2027-01-02T05:08:26.7409946Z ##[group]Initializing the repository
+2027-01-02T05:08:26.7410615Z [command]/usr/bin/git init /home/runner/work/hepta-private-ci/hepta-private-ci
+2027-01-02T05:08:26.7501951Z hint: Using 'master' as the name for the initial branch. This default branch name
+2027-01-02T05:08:26.7503098Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2027-01-02T05:08:26.7503989Z hint: to use in all of your new repositories, which will suppress this warning,
+2027-01-02T05:08:26.7504713Z hint: call:
+2027-01-02T05:08:26.7505109Z hint:
+2027-01-02T05:08:26.7505829Z hint: 	git config --global init.defaultBranch <name>
+2027-01-02T05:08:26.7506597Z hint:
+2027-01-02T05:08:26.7507547Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2027-01-02T05:08:26.7592506Z hint: 'development'. The just-created branch can be renamed via this command:
+2027-01-02T05:08:26.7593346Z hint:
+2027-01-02T05:08:26.7593855Z hint: 	git branch -m <name>
+2027-01-02T05:08:26.7594406Z hint:
+2027-01-02T05:08:26.7595174Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2027-01-02T05:08:26.7596689Z Initialized empty Git repository in /home/runner/work/hepta-private-ci/hepta-private-ci/.git/
+2027-01-02T05:08:26.7599313Z [command]/usr/bin/git remote add origin https://github.com/TrillionniumFoundation/hepta-private-ci
+2027-01-02T05:08:26.7603375Z ##[endgroup]
+2027-01-02T05:08:26.7604295Z ##[group]Disabling automatic garbage collection
+2027-01-02T05:08:26.7605188Z [command]/usr/bin/git config --local gc.auto 0
+2027-01-02T05:08:26.7650801Z ##[endgroup]
+2027-01-02T05:08:26.7651652Z ##[group]Setting up auth
+2027-01-02T05:08:26.7652271Z Removing SSH command configuration
+2027-01-02T05:08:26.7653476Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2027-01-02T05:08:26.7694423Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2027-01-02T05:08:26.8147491Z Removing HTTP extra header
+2027-01-02T05:08:26.8153948Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2027-01-02T05:08:26.8194531Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2027-01-02T05:08:26.8393529Z Removing includeIf entries pointing to credentials config files
+2027-01-02T05:08:26.8399975Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2027-01-02T05:08:26.8441751Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2027-01-02T05:08:26.8652708Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-8491bbc5-f4dc-4ec3-9c77-a052a6ed4261.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2027-01-02T05:08:26.8701063Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/.git.path /home/runner/work/_temp/git-credentials-8491bbc5-f4dc-4ec3-9c77-a052a6ed4261.config
+2027-01-02T05:08:26.8741871Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-8491bbc5-f4dc-4ec3-9c77-a052a6ed4261.config
+2027-01-02T05:08:26.8787010Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-8491bbc5-f4dc-4ec3-9c77-a052a6ed4261.config
+2027-01-02T05:08:26.8823769Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-8491bbc5-f4dc-4ec3-9c77-a052a6ed4261.config
+2027-01-02T05:08:26.8888284Z ##[endgroup]
+2027-01-02T05:08:26.8888735Z ##[group]Fetching the repository
+2027-01-02T05:08:26.8894737Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin 47c0e41b80ee2ee238d6dc299bb4df094e2ff3f9
+2027-01-02T05:08:27.4045935Z From https://github.com/TrillionniumFoundation/hepta-private-ci
+2027-01-02T05:08:27.4047596Z  * branch            47c0e41b80ee2ee238d6dc299bb4df094e2ff3f9 -> FETCH_HEAD
+2027-01-02T05:08:27.4061347Z [command]/usr/bin/git rev-parse --verify --quiet 47c0e41b80ee2ee238d6dc299bb4df094e2ff3f9^{object}
+2027-01-02T05:08:27.4097421Z 47c0e41b80ee2ee238d6dc299bb4df094e2ff3f9
+2027-01-02T05:08:27.4102580Z ##[endgroup]
+2027-01-02T05:08:27.4103794Z ##[group]Determining the checkout info
+2027-01-02T05:08:27.4105385Z ##[endgroup]
+2027-01-02T05:08:27.4106831Z ##[group]Setting up sparse checkout
+2027-01-02T05:08:27.4108243Z [command]/usr/bin/git config core.sparseCheckout true
+2027-01-02T05:08:27.4146407Z [command]/usr/bin/git rev-parse --git-path info/sparse-checkout
+2027-01-02T05:08:27.4176149Z .git/info/sparse-checkout
+2027-01-02T05:08:27.4182885Z ##[endgroup]
+2027-01-02T05:08:27.4183826Z ##[group]Checking out the ref
+2027-01-02T05:08:27.4186607Z [command]/usr/bin/git checkout --progress --force 47c0e41b80ee2ee238d6dc299bb4df094e2ff3f9
+2027-01-02T05:08:27.9952581Z Note: switching to '47c0e41b80ee2ee238d6dc299bb4df094e2ff3f9'.
+2027-01-02T05:08:27.9953722Z 
+2027-01-02T05:08:27.9953949Z You are in 'detached HEAD' state. You can look around, make experimental
+2027-01-02T05:08:27.9954432Z changes and commit them, and you can discard any commits you make in this
+2027-01-02T05:08:27.9954898Z state without impacting any branches by switching back to a branch.
+2027-01-02T05:08:27.9955238Z 
+2027-01-02T05:08:27.9955437Z If you want to create a new branch to retain commits you create, you may
+2027-01-02T05:08:27.9956206Z do so (now or later) by using -c with the switch command. Example:
+2027-01-02T05:08:27.9956526Z 
+2027-01-02T05:08:27.9956649Z   git switch -c <new-branch-name>
+2027-01-02T05:08:27.9956825Z 
+2027-01-02T05:08:27.9956977Z Or undo this operation with:
+2027-01-02T05:08:27.9957155Z 
+2027-01-02T05:08:27.9957257Z   git switch -
+2027-01-02T05:08:27.9957390Z 
+2027-01-02T05:08:27.9957698Z Turn off this advice by setting config variable advice.detachedHead to false
+2027-01-02T05:08:27.9958170Z 
+2027-01-02T05:08:27.9958401Z HEAD is now at 47c0e41 Qualify frozen LocalAttempt inputs on pinned Rust 1.96 CI
+2027-01-02T05:08:27.9972994Z ##[endgroup]
+2027-01-02T05:08:28.0024762Z [command]/usr/bin/git log -1 --format=%H
+2027-01-02T05:08:28.0059377Z 47c0e41b80ee2ee238d6dc299bb4df094e2ff3f9
+2027-01-02T05:08:28.0068207Z ##[group]Removing auth
+2027-01-02T05:08:28.0068521Z Removing SSH command configuration
+2027-01-02T05:08:28.0071927Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2027-01-02T05:08:28.0112370Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2027-01-02T05:08:28.0401026Z Removing HTTP extra header
+2027-01-02T05:08:28.0404626Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2027-01-02T05:08:28.0448560Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2027-01-02T05:08:28.0741077Z Removing includeIf entries pointing to credentials config files
+2027-01-02T05:08:28.0742357Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2027-01-02T05:08:28.0780143Z includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/.git.path
+2027-01-02T05:08:28.0780872Z includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/.git/worktrees/*.path
+2027-01-02T05:08:28.0781216Z includeif.gitdir:/github/workspace/.git.path
+2027-01-02T05:08:28.0781475Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2027-01-02T05:08:28.0790325Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/.git.path
+2027-01-02T05:08:28.0827421Z /home/runner/work/_temp/git-credentials-8491bbc5-f4dc-4ec3-9c77-a052a6ed4261.config
+2027-01-02T05:08:28.0837193Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/.git.path /home/runner/work/_temp/git-credentials-8491bbc5-f4dc-4ec3-9c77-a052a6ed4261.config
+2027-01-02T05:08:28.0884187Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/.git/worktrees/*.path
+2027-01-02T05:08:28.0920314Z /home/runner/work/_temp/git-credentials-8491bbc5-f4dc-4ec3-9c77-a052a6ed4261.config
+2027-01-02T05:08:28.0929801Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-8491bbc5-f4dc-4ec3-9c77-a052a6ed4261.config
+2027-01-02T05:08:28.0977729Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2027-01-02T05:08:28.1018070Z /github/runner_temp/git-credentials-8491bbc5-f4dc-4ec3-9c77-a052a6ed4261.config
+2027-01-02T05:08:28.1025001Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-8491bbc5-f4dc-4ec3-9c77-a052a6ed4261.config
+2027-01-02T05:08:28.1069513Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2027-01-02T05:08:28.1102144Z /github/runner_temp/git-credentials-8491bbc5-f4dc-4ec3-9c77-a052a6ed4261.config
+2027-01-02T05:08:28.1109572Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-8491bbc5-f4dc-4ec3-9c77-a052a6ed4261.config
+2027-01-02T05:08:28.1154243Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2027-01-02T05:08:28.1441253Z Removing credentials config '/home/runner/work/_temp/git-credentials-8491bbc5-f4dc-4ec3-9c77-a052a6ed4261.config'
+2027-01-02T05:08:28.1450045Z ##[endgroup]
+2027-01-02T05:08:28.1585554Z ##[group]Run set -euo pipefail
+2027-01-02T05:08:28.1585819Z [36;1mset -euo pipefail[0m
+2027-01-02T05:08:28.1586017Z [36;1mtest "$(git rev-parse HEAD)" = "$GITHUB_SHA"[0m
+2027-01-02T05:08:28.1586241Z [36;1mgit diff --exit-code[0m
+2027-01-02T05:08:28.1586419Z [36;1mgit diff --cached --exit-code[0m
+2027-01-02T05:08:28.1586696Z [36;1mprintf '%s  %s\n' ed472a7c80f295f3c2071275f688f734d7f7047c474fd5f261927d1c4811a79c \[0m
+2027-01-02T05:08:28.1587189Z [36;1m  "$CAPSULE_REL/run_local_attempt_r1.py" | sha256sum -c -[0m
+2027-01-02T05:08:28.1587501Z [36;1mprintf '%s  %s\n' 838bdeaca94175797a70fad59c4c45d420927d133c4c78fbb464992e108fa3a9 \[0m
+2027-01-02T05:08:28.1587812Z [36;1m  "$CAPSULE_REL/INPUT_MANIFEST_R1.json" | sha256sum -c -[0m
+2027-01-02T05:08:28.1588391Z [36;1mevidence="$RUNNER_TEMP/local-attempt-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"[0m
+2027-01-02T05:08:28.1588762Z [36;1mcp .github/workflows/local-attempt-frozen-20270101.yml "$evidence/executed_workflow.yml"[0m
+2027-01-02T05:08:28.1589173Z [36;1mcp "$CAPSULE_REL/INPUT_MANIFEST_R1.json" "$evidence/INPUT_MANIFEST_R1.json"[0m
+2027-01-02T05:08:28.1589525Z [36;1mcp "$CAPSULE_REL/DELIVERY_MANIFEST_R1.json" "$evidence/DELIVERY_MANIFEST_R1.json"[0m
+2027-01-02T05:08:28.1589861Z [36;1mcp codex-rs/rust-toolchain.toml "$evidence/project_rust_toolchain.toml"[0m
+2027-01-02T05:08:28.1590233Z [36;1mprintf '{"source_sha":"%s","source_tree":"%s","input_base_sha":"7e675161a3c9c8c3b7985389c7c63d41de622323"}\n' \[0m
+2027-01-02T05:08:28.1590600Z [36;1m  "$GITHUB_SHA" "$(git rev-parse HEAD^{tree})" > "$evidence/SOURCE.json"[0m
+2027-01-02T05:08:28.1627313Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2027-01-02T05:08:28.1627537Z env:
+2027-01-02T05:08:28.1627701Z   RUSTUP_TOOLCHAIN: 1.96.0
+2027-01-02T05:08:28.1628065Z   PYTHONDONTWRITEBYTECODE: 1
+2027-01-02T05:08:28.1628302Z   CAPSULE_REL: research/cell_system_review_20261231/local_attempt_contract_r1
+2027-01-02T05:08:28.1628549Z ##[endgroup]
+2027-01-02T05:08:28.1969555Z research/cell_system_review_20261231/local_attempt_contract_r1/run_local_attempt_r1.py: OK
+2027-01-02T05:08:28.1985733Z research/cell_system_review_20261231/local_attempt_contract_r1/INPUT_MANIFEST_R1.json: OK
+2027-01-02T05:08:28.2182671Z ##[warning]Unexpected input(s) 'toolchain', valid inputs are ['targets', 'target', 'components']
+2027-01-02T05:08:28.2195197Z ##[group]Run dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489
+2027-01-02T05:08:28.2195496Z with:
+2027-01-02T05:08:28.2195641Z   toolchain: 1.96.0
+2027-01-02T05:08:28.2195793Z   components: rustfmt
+2027-01-02T05:08:28.2195953Z env:
+2027-01-02T05:08:28.2196101Z   RUSTUP_TOOLCHAIN: 1.96.0
+2027-01-02T05:08:28.2196276Z   PYTHONDONTWRITEBYTECODE: 1
+2027-01-02T05:08:28.2196518Z   CAPSULE_REL: research/cell_system_review_20261231/local_attempt_contract_r1
+2027-01-02T05:08:28.2196765Z ##[endgroup]
+2027-01-02T05:08:28.2243523Z ##[start-action display=Parse toolchain version;id=__dtolnay_rust-toolchain.parse]
+2027-01-02T05:08:28.2283251Z ##[group]Run if [[ -z $toolchain ]]; then
+2027-01-02T05:08:28.2283536Z [36;1mif [[ -z $toolchain ]]; then[0m
+2027-01-02T05:08:28.2283950Z [36;1m  # GitHub does not enforce `required: true` inputs itself. https://github.com/actions/runner/issues/1070[0m
+2027-01-02T05:08:28.2284293Z [36;1m  echo "'toolchain' is a required input" >&2[0m
+2027-01-02T05:08:28.2284502Z [36;1m  exit 1[0m
+2027-01-02T05:08:28.2284741Z [36;1melif [[ $toolchain =~ ^stable' '[0-9]+' '(year|month|week|day)s?' 'ago$ ]]; then[0m
+2027-01-02T05:08:28.2285014Z [36;1m  if [[ Linux == macOS ]]; then[0m
+2027-01-02T05:08:28.2285356Z [36;1m    echo "toolchain=1.$((($(date -v-$(sed 's/stable \([0-9]*\) \(.\).*/\1\2/' <<< $toolchain) +%s)/60/60/24-16569)/7/6))" >> $GITHUB_OUTPUT[0m
+2027-01-02T05:08:28.2285681Z [36;1m  else[0m
+2027-01-02T05:08:28.2285949Z [36;1m    echo "toolchain=1.$((($(date --date "${toolchain#stable }" +%s)/60/60/24-16569)/7/6))" >> $GITHUB_OUTPUT[0m
+2027-01-02T05:08:28.2286233Z [36;1m  fi[0m
+2027-01-02T05:08:28.2286453Z [36;1melif [[ $toolchain =~ ^stable' 'minus' '[0-9]+' 'releases?$ ]]; then[0m
+2027-01-02T05:08:28.2286813Z [36;1m  echo "toolchain=1.$((($(date +%s)/60/60/24-16569)/7/6-${toolchain//[^0-9]/}))" >> $GITHUB_OUTPUT[0m
+2027-01-02T05:08:28.2287114Z [36;1melif [[ $toolchain =~ ^1\.[0-9]+$ ]]; then[0m
+2027-01-02T05:08:28.2287456Z [36;1m  echo "toolchain=1.$((i=${toolchain#1.}, c=($(date +%s)/60/60/24-16569)/7/6, i+9*i*(10*i<=c)+90*i*(100*i<=c)))" >> $GITHUB_OUTPUT[0m
+2027-01-02T05:08:28.2288043Z [36;1melse[0m
+2027-01-02T05:08:28.2288194Z [36;1m  delimiter=EOF[0m
+2027-01-02T05:08:28.2288401Z [36;1m  while [[ $toolchain == *$delimiter* ]]; do delimiter+=_; done[0m
+2027-01-02T05:08:28.2288748Z [36;1m  printf 'toolchain<<%s\n%s\n%s\n' "$delimiter" "$toolchain" "$delimiter" >> $GITHUB_OUTPUT[0m
+2027-01-02T05:08:28.2289017Z [36;1mfi[0m
+2027-01-02T05:08:28.2326899Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2027-01-02T05:08:28.2327150Z env:
+2027-01-02T05:08:28.2327312Z   RUSTUP_TOOLCHAIN: 1.96.0
+2027-01-02T05:08:28.2327499Z   PYTHONDONTWRITEBYTECODE: 1
+2027-01-02T05:08:28.2327747Z   CAPSULE_REL: research/cell_system_review_20261231/local_attempt_contract_r1
+2027-01-02T05:08:28.2328127Z   toolchain: 1.96.0
+2027-01-02T05:08:28.2328278Z ##[endgroup]
+2027-01-02T05:08:28.2415454Z ##[end-action id=__dtolnay_rust-toolchain.parse;outcome=success;conclusion=success;duration_ms=17]
+2027-01-02T05:08:28.2419560Z ##[start-action display=Set $CARGO_HOME;id=__dtolnay_rust-toolchain.__run]
+2027-01-02T05:08:28.2528412Z ##[group]Run echo CARGO_HOME=${CARGO_HOME:-"$HOME/.cargo"} >> $GITHUB_ENV
+2027-01-02T05:08:28.2528777Z [36;1mecho CARGO_HOME=${CARGO_HOME:-"$HOME/.cargo"} >> $GITHUB_ENV[0m
+2027-01-02T05:08:28.2566392Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2027-01-02T05:08:28.2566633Z env:
+2027-01-02T05:08:28.2566795Z   RUSTUP_TOOLCHAIN: 1.96.0
+2027-01-02T05:08:28.2566972Z   PYTHONDONTWRITEBYTECODE: 1
+2027-01-02T05:08:28.2567209Z   CAPSULE_REL: research/cell_system_review_20261231/local_attempt_contract_r1
+2027-01-02T05:08:28.2567452Z ##[endgroup]
+2027-01-02T05:08:28.2637026Z ##[end-action id=__dtolnay_rust-toolchain.__run;outcome=success;conclusion=success;duration_ms=21]
+2027-01-02T05:08:28.2639835Z ##[start-action display=Install rustup if needed;id=__dtolnay_rust-toolchain.__run_2]
+2027-01-02T05:08:28.2663726Z ##[group]Run if ! command -v rustup &>/dev/null; then
+2027-01-02T05:08:28.2663996Z [36;1mif ! command -v rustup &>/dev/null; then[0m
+2027-01-02T05:08:28.2664480Z [36;1m  curl --proto '=https' --tlsv1.2 --retry 10 --retry-connrefused --location --silent --show-error --fail https://sh.rustup.rs | sh -s -- --default-toolchain none -y[0m
+2027-01-02T05:08:28.2664906Z [36;1m  echo "$CARGO_HOME/bin" >> $GITHUB_PATH[0m
+2027-01-02T05:08:28.2665102Z [36;1mfi[0m
+2027-01-02T05:08:28.2702292Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2027-01-02T05:08:28.2702521Z env:
+2027-01-02T05:08:28.2702679Z   RUSTUP_TOOLCHAIN: 1.96.0
+2027-01-02T05:08:28.2702853Z   PYTHONDONTWRITEBYTECODE: 1
+2027-01-02T05:08:28.2703090Z   CAPSULE_REL: research/cell_system_review_20261231/local_attempt_contract_r1
+2027-01-02T05:08:28.2703335Z   CARGO_HOME: /home/runner/.cargo
+2027-01-02T05:08:28.2703524Z ##[endgroup]
+2027-01-02T05:08:28.2769668Z ##[end-action id=__dtolnay_rust-toolchain.__run_2;outcome=success;conclusion=success;duration_ms=12]
+2027-01-02T05:08:28.2772073Z ##[start-action display=Install rustup if needed on windows;id=__dtolnay_rust-toolchain.__run_3]
+2027-01-02T05:08:28.2780240Z ##[end-action id=__dtolnay_rust-toolchain.__run_3;outcome=skipped;conclusion=skipped;duration_ms=0]
+2027-01-02T05:08:28.2792620Z ##[start-action display=rustup toolchain install 1.96.0;id=__dtolnay_rust-toolchain.__run_4]
+2027-01-02T05:08:28.2833180Z ##[group]Run set -f  # split targets and components on commas and whitespace, without glob expansion
+2027-01-02T05:08:28.2833687Z [36;1mset -f  # split targets and components on commas and whitespace, without glob expansion[0m
+2027-01-02T05:08:28.2834000Z [36;1mflags=()[0m
+2027-01-02T05:08:28.2834207Z [36;1mfor t in ${targets//,/ }; do flags+=(--target "$t"); done[0m
+2027-01-02T05:08:28.2834512Z [36;1mfor c in ${components//,/ }; do flags+=(--component "$c"); done[0m
+2027-01-02T05:08:28.2834849Z [36;1mif [[ $toolchain == nightly && -n $components ]]; then flags+=(--allow-downgrade); fi[0m
+2027-01-02T05:08:28.2835153Z [36;1mlog=$(mktemp)[0m
+2027-01-02T05:08:28.2835332Z [36;1mtrap 'rm -f "$log"' EXIT[0m
+2027-01-02T05:08:28.2835704Z [36;1mfor attempt in 1 2 3 4 5; do[0m
+2027-01-02T05:08:28.2836192Z [36;1m  if rustup toolchain install "$toolchain" "${flags[@]}" --profile minimal --no-self-update --force-non-host 2>&1 | tee "$log"; then[0m
+2027-01-02T05:08:28.2836563Z [36;1m    break[0m
+2027-01-02T05:08:28.2836716Z [36;1m  else[0m
+2027-01-02T05:08:28.2836861Z [36;1m    status=$?[0m
+2027-01-02T05:08:28.2837016Z [36;1m  fi[0m
+2027-01-02T05:08:28.2837223Z [36;1m  if [[ $attempt == 5 ]] || ! grep -Fq 'checksum failed for ' "$log" \[0m
+2027-01-02T05:08:28.2837578Z [36;1m      || ! grep -Fq 'this is likely due to an ongoing update of the official release server' "$log"; then[0m
+2027-01-02T05:08:28.2838025Z [36;1m    exit "$status"[0m
+2027-01-02T05:08:28.2838266Z [36;1m  fi[0m
+2027-01-02T05:08:28.2838598Z [36;1m  echo "Retrying rustup toolchain install in 30 seconds (retry $attempt of 4)" >&2[0m
+2027-01-02T05:08:28.2838865Z [36;1m  sleep 30[0m
+2027-01-02T05:08:28.2839018Z [36;1mdone[0m
+2027-01-02T05:08:28.2877355Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2027-01-02T05:08:28.2877584Z env:
+2027-01-02T05:08:28.2877744Z   RUSTUP_TOOLCHAIN: 1.96.0
+2027-01-02T05:08:28.2878069Z   PYTHONDONTWRITEBYTECODE: 1
+2027-01-02T05:08:28.2878305Z   CAPSULE_REL: research/cell_system_review_20261231/local_attempt_contract_r1
+2027-01-02T05:08:28.2878553Z   CARGO_HOME: /home/runner/.cargo
+2027-01-02T05:08:28.2878719Z   toolchain: 1.96.0
+2027-01-02T05:08:28.2878871Z   targets: 
+2027-01-02T05:08:28.2879011Z   components: rustfmt
+2027-01-02T05:08:28.2879169Z   RUSTUP_PERMIT_COPY_RENAME: 1
+2027-01-02T05:08:28.2879333Z ##[endgroup]
+2027-01-02T05:08:28.3333767Z info: syncing channel updates for 1.96.0-x86_64-unknown-linux-gnu
+2027-01-02T05:08:28.4398753Z info: latest update on 2026-05-28 for version 1.96.0 (ac68faa20 2026-05-25)
+2027-01-02T05:08:28.4399719Z info: downloading 4 components
+2027-01-02T05:08:35.1331949Z 
+2027-01-02T05:08:35.1393462Z   1.96.0-x86_64-unknown-linux-gnu installed - rustc 1.96.0 (ac68faa20 2026-05-25)
+2027-01-02T05:08:35.1393795Z 
+2027-01-02T05:08:35.1629595Z ##[end-action id=__dtolnay_rust-toolchain.__run_4;outcome=success;conclusion=success;duration_ms=6883]
+2027-01-02T05:08:35.1637817Z ##[start-action display=rustup default 1.96.0;id=__dtolnay_rust-toolchain.__run_5]
+2027-01-02T05:08:35.1654323Z ##[group]Run rustup default "$toolchain" --force-non-host
+2027-01-02T05:08:35.1654574Z [36;1mrustup default "$toolchain" --force-non-host[0m
+2027-01-02T05:08:35.1691637Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2027-01-02T05:08:35.1691825Z env:
+2027-01-02T05:08:35.1691942Z   RUSTUP_TOOLCHAIN: 1.96.0
+2027-01-02T05:08:35.1692091Z   PYTHONDONTWRITEBYTECODE: 1
+2027-01-02T05:08:35.1692307Z   CAPSULE_REL: research/cell_system_review_20261231/local_attempt_contract_r1
+2027-01-02T05:08:35.1692542Z   CARGO_HOME: /home/runner/.cargo
+2027-01-02T05:08:35.1692713Z   toolchain: 1.96.0
+2027-01-02T05:08:35.1692842Z ##[endgroup]
+2027-01-02T05:08:35.1783166Z info: using existing install for 1.96.0-x86_64-unknown-linux-gnu
+2027-01-02T05:08:35.1790300Z info: default toolchain set to 1.96.0-x86_64-unknown-linux-gnu
+2027-01-02T05:08:35.1790516Z 
+2027-01-02T05:08:35.1850486Z info: note that the toolchain '1.96.0-x86_64-unknown-linux-gnu' is currently in use (overridden by environment variable RUSTUP_TOOLCHAIN)
+2027-01-02T05:08:35.1851185Z   1.96.0-x86_64-unknown-linux-gnu unchanged - rustc 1.96.0 (ac68faa20 2026-05-25)
+2027-01-02T05:08:35.1851498Z 
+2027-01-02T05:08:35.1867007Z ##[end-action id=__dtolnay_rust-toolchain.__run_5;outcome=success;conclusion=success;duration_ms=22]
+2027-01-02T05:08:35.1870986Z ##[start-action display=Create cachekey;id=__dtolnay_rust-toolchain.rustc-version]
+2027-01-02T05:08:35.1887388Z ##[group]Run DATE=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-date: \(20[0-9][0-9]\)-\([01][0-9]\)-\([0-3][0-9]\)$/\1\2\3/p')
+2027-01-02T05:08:35.1888075Z [36;1mDATE=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-date: \(20[0-9][0-9]\)-\([01][0-9]\)-\([0-3][0-9]\)$/\1\2\3/p')[0m
+2027-01-02T05:08:35.1888676Z [36;1mHASH=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-hash: //p')[0m
+2027-01-02T05:08:35.1888958Z [36;1mecho "cachekey=$(echo $DATE$HASH | head -c12)" >> $GITHUB_OUTPUT[0m
+2027-01-02T05:08:35.1925521Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2027-01-02T05:08:35.1925737Z env:
+2027-01-02T05:08:35.1925867Z   RUSTUP_TOOLCHAIN: 1.96.0
+2027-01-02T05:08:35.1926029Z   PYTHONDONTWRITEBYTECODE: 1
+2027-01-02T05:08:35.1926242Z   CAPSULE_REL: research/cell_system_review_20261231/local_attempt_contract_r1
+2027-01-02T05:08:35.1926520Z   CARGO_HOME: /home/runner/.cargo
+2027-01-02T05:08:35.1926669Z   toolchain: 1.96.0
+2027-01-02T05:08:35.1926797Z ##[endgroup]
+2027-01-02T05:08:35.2228991Z ##[end-action id=__dtolnay_rust-toolchain.rustc-version;outcome=success;conclusion=success;duration_ms=35]
+2027-01-02T05:08:35.2231343Z ##[start-action display=Disable incremental compilation;id=__dtolnay_rust-toolchain.__run_6]
+2027-01-02T05:08:35.2248531Z ##[group]Run if [ -z "${CARGO_INCREMENTAL+set}" ]; then
+2027-01-02T05:08:35.2248786Z [36;1mif [ -z "${CARGO_INCREMENTAL+set}" ]; then[0m
+2027-01-02T05:08:35.2248986Z [36;1m  echo CARGO_INCREMENTAL=0 >> $GITHUB_ENV[0m
+2027-01-02T05:08:35.2249160Z [36;1mfi[0m
+2027-01-02T05:08:35.2285973Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2027-01-02T05:08:35.2286176Z env:
+2027-01-02T05:08:35.2286308Z   RUSTUP_TOOLCHAIN: 1.96.0
+2027-01-02T05:08:35.2286467Z   PYTHONDONTWRITEBYTECODE: 1
+2027-01-02T05:08:35.2286699Z   CAPSULE_REL: research/cell_system_review_20261231/local_attempt_contract_r1
+2027-01-02T05:08:35.2286934Z   CARGO_HOME: /home/runner/.cargo
+2027-01-02T05:08:35.2287090Z ##[endgroup]
+2027-01-02T05:08:35.2349943Z ##[end-action id=__dtolnay_rust-toolchain.__run_6;outcome=success;conclusion=success;duration_ms=11]
+2027-01-02T05:08:35.2351996Z ##[start-action display=Enable colors in Cargo output;id=__dtolnay_rust-toolchain.__run_7]
+2027-01-02T05:08:35.2368750Z ##[group]Run if [ -z "${CARGO_TERM_COLOR+set}" ]; then
+2027-01-02T05:08:35.2369014Z [36;1mif [ -z "${CARGO_TERM_COLOR+set}" ]; then[0m
+2027-01-02T05:08:35.2369208Z [36;1m  echo CARGO_TERM_COLOR=always >> $GITHUB_ENV[0m
+2027-01-02T05:08:35.2369379Z [36;1mfi[0m
+2027-01-02T05:08:35.2406235Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2027-01-02T05:08:35.2406447Z env:
+2027-01-02T05:08:35.2406584Z   RUSTUP_TOOLCHAIN: 1.96.0
+2027-01-02T05:08:35.2406745Z   PYTHONDONTWRITEBYTECODE: 1
+2027-01-02T05:08:35.2406976Z   CAPSULE_REL: research/cell_system_review_20261231/local_attempt_contract_r1
+2027-01-02T05:08:35.2407224Z   CARGO_HOME: /home/runner/.cargo
+2027-01-02T05:08:35.2407377Z   CARGO_INCREMENTAL: 0
+2027-01-02T05:08:35.2407513Z ##[endgroup]
+2027-01-02T05:08:35.2472183Z ##[end-action id=__dtolnay_rust-toolchain.__run_7;outcome=success;conclusion=success;duration_ms=11]
+2027-01-02T05:08:35.2475663Z ##[start-action display=Enable Cargo sparse registry;id=__dtolnay_rust-toolchain.__run_8]
+2027-01-02T05:08:35.2492638Z ##[group]Run # implemented in 1.66, stabilized in 1.68, made default in 1.70
+2027-01-02T05:08:35.2492980Z [36;1m# implemented in 1.66, stabilized in 1.68, made default in 1.70[0m
+2027-01-02T05:08:35.2493382Z [36;1mif [ -z "${CARGO_REGISTRIES_CRATES_IO_PROTOCOL+set}" -o -f "/home/runner/work/_temp"/.implicit_cargo_registries_crates_io_protocol ]; then[0m
+2027-01-02T05:08:35.2493800Z [36;1m  if rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.6[89]\.'; then[0m
+2027-01-02T05:08:35.2494124Z [36;1m    touch "/home/runner/work/_temp"/.implicit_cargo_registries_crates_io_protocol || true[0m
+2027-01-02T05:08:35.2494425Z [36;1m    echo CARGO_REGISTRIES_CRATES_IO_PROTOCOL=sparse >> $GITHUB_ENV[0m
+2027-01-02T05:08:35.2494722Z [36;1m  elif rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.6[67]\.'; then[0m
+2027-01-02T05:08:35.2495043Z [36;1m    touch "/home/runner/work/_temp"/.implicit_cargo_registries_crates_io_protocol || true[0m
+2027-01-02T05:08:35.2495332Z [36;1m    echo CARGO_REGISTRIES_CRATES_IO_PROTOCOL=git >> $GITHUB_ENV[0m
+2027-01-02T05:08:35.2495640Z [36;1m  fi[0m
+2027-01-02T05:08:35.2495756Z [36;1mfi[0m
+2027-01-02T05:08:35.2532572Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2027-01-02T05:08:35.2532784Z env:
+2027-01-02T05:08:35.2532920Z   RUSTUP_TOOLCHAIN: 1.96.0
+2027-01-02T05:08:35.2533076Z   PYTHONDONTWRITEBYTECODE: 1
+2027-01-02T05:08:35.2533305Z   CAPSULE_REL: research/cell_system_review_20261231/local_attempt_contract_r1
+2027-01-02T05:08:35.2533536Z   CARGO_HOME: /home/runner/.cargo
+2027-01-02T05:08:35.2533689Z   CARGO_INCREMENTAL: 0
+2027-01-02T05:08:35.2533825Z   CARGO_TERM_COLOR: always
+2027-01-02T05:08:35.2533956Z   toolchain: 1.96.0
+2027-01-02T05:08:35.2534091Z ##[endgroup]
+2027-01-02T05:08:35.2810412Z ##[end-action id=__dtolnay_rust-toolchain.__run_8;outcome=success;conclusion=success;duration_ms=33]
+2027-01-02T05:08:35.2814199Z ##[start-action display=Work around spurious network errors in curl 8.0;id=__dtolnay_rust-toolchain.__run_9]
+2027-01-02T05:08:35.2830514Z ##[group]Run # https://rust-lang.zulipchat.com/#narrow/stream/246057-t-cargo/topic/timeout.20investigation
+2027-01-02T05:08:35.2830974Z [36;1m# https://rust-lang.zulipchat.com/#narrow/stream/246057-t-cargo/topic/timeout.20investigation[0m
+2027-01-02T05:08:35.2831336Z [36;1mif rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.7[01]\.'; then[0m
+2027-01-02T05:08:35.2831614Z [36;1m  echo CARGO_HTTP_MULTIPLEXING=false >> $GITHUB_ENV[0m
+2027-01-02T05:08:35.2831800Z [36;1mfi[0m
+2027-01-02T05:08:35.2869274Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2027-01-02T05:08:35.2869467Z env:
+2027-01-02T05:08:35.2869592Z   RUSTUP_TOOLCHAIN: 1.96.0
+2027-01-02T05:08:35.2869737Z   PYTHONDONTWRITEBYTECODE: 1
+2027-01-02T05:08:35.2870099Z   CAPSULE_REL: research/cell_system_review_20261231/local_attempt_contract_r1
+2027-01-02T05:08:35.2870322Z   CARGO_HOME: /home/runner/.cargo
+2027-01-02T05:08:35.2870467Z   CARGO_INCREMENTAL: 0
+2027-01-02T05:08:35.2870595Z   CARGO_TERM_COLOR: always
+2027-01-02T05:08:35.2870734Z   toolchain: 1.96.0
+2027-01-02T05:08:35.2870856Z ##[endgroup]
+2027-01-02T05:08:35.3039447Z ##[end-action id=__dtolnay_rust-toolchain.__run_9;outcome=success;conclusion=success;duration_ms=22]
+2027-01-02T05:08:35.3043976Z ##[start-action display=rustc +1.96.0 --version --verbose;id=__dtolnay_rust-toolchain.__run_10]
+2027-01-02T05:08:35.3060300Z ##[group]Run rustc +"$toolchain" --version --verbose
+2027-01-02T05:08:35.3060548Z [36;1mrustc +"$toolchain" --version --verbose[0m
+2027-01-02T05:08:35.3096788Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2027-01-02T05:08:35.3096991Z env:
+2027-01-02T05:08:35.3097116Z   RUSTUP_TOOLCHAIN: 1.96.0
+2027-01-02T05:08:35.3097267Z   PYTHONDONTWRITEBYTECODE: 1
+2027-01-02T05:08:35.3097491Z   CAPSULE_REL: research/cell_system_review_20261231/local_attempt_contract_r1
+2027-01-02T05:08:35.3097729Z   CARGO_HOME: /home/runner/.cargo
+2027-01-02T05:08:35.3098043Z   CARGO_INCREMENTAL: 0
+2027-01-02T05:08:35.3098226Z   CARGO_TERM_COLOR: always
+2027-01-02T05:08:35.3098368Z   toolchain: 1.96.0
+2027-01-02T05:08:35.3098497Z ##[endgroup]
+2027-01-02T05:08:35.3248897Z rustc 1.96.0 (ac68faa20 2026-05-25)
+2027-01-02T05:08:35.3249288Z binary: rustc
+2027-01-02T05:08:35.3249575Z commit-hash: ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96
+2027-01-02T05:08:35.3249936Z commit-date: 2026-05-25
+2027-01-02T05:08:35.3250157Z host: x86_64-unknown-linux-gnu
+2027-01-02T05:08:35.3250569Z release: 1.96.0
+2027-01-02T05:08:35.3250697Z LLVM version: 22.1.2
+2027-01-02T05:08:35.3265923Z ##[end-action id=__dtolnay_rust-toolchain.__run_10;outcome=success;conclusion=success;duration_ms=22]
+2027-01-02T05:08:35.3338773Z ##[group]Run set -euo pipefail
+2027-01-02T05:08:35.3338992Z [36;1mset -euo pipefail[0m
+2027-01-02T05:08:35.3339182Z [36;1mpinned_rustc="$(rustup which --toolchain 1.96.0 rustc)"[0m
+2027-01-02T05:08:35.3339420Z [36;1mpython3 "$CAPSULE_REL/run_local_attempt_r1.py" \[0m
+2027-01-02T05:08:35.3339624Z [36;1m  --source-dir "$CAPSULE_REL" \[0m
+2027-01-02T05:08:35.3339947Z [36;1m  --manifest "$CAPSULE_REL/INPUT_MANIFEST_R1.json" \[0m
+2027-01-02T05:08:35.3340135Z [36;1m  --rustc "$pinned_rustc" \[0m
+2027-01-02T05:08:35.3340374Z [36;1m  --output-dir "$RUNNER_TEMP/local-attempt-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT/run" \[0m
+2027-01-02T05:08:35.3340718Z [36;1m  --execution-id "cell-rsi-d053-local-attempt-gh-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"[0m
+2027-01-02T05:08:35.3341087Z [36;1mgit diff --exit-code[0m
+2027-01-02T05:08:35.3341369Z [36;1mgit diff --cached --exit-code[0m
+2027-01-02T05:08:35.3379284Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2027-01-02T05:08:35.3379651Z env:
+2027-01-02T05:08:35.3379864Z   RUSTUP_TOOLCHAIN: 1.96.0
+2027-01-02T05:08:35.3380110Z   PYTHONDONTWRITEBYTECODE: 1
+2027-01-02T05:08:35.3380456Z   CAPSULE_REL: research/cell_system_review_20261231/local_attempt_contract_r1
+2027-01-02T05:08:35.3380821Z   CARGO_HOME: /home/runner/.cargo
+2027-01-02T05:08:35.3381042Z   CARGO_INCREMENTAL: 0
+2027-01-02T05:08:35.3381228Z   CARGO_TERM_COLOR: always
+2027-01-02T05:08:35.3381423Z ##[endgroup]
+2027-01-02T05:08:35.7500989Z {"execution_id": "cell-rsi-d053-local-attempt-gh-53252209988-1", "status": "passed", "result_path": "/home/runner/work/_temp/local-attempt-53252209988-1/run/RESULT_LOCAL_ATTEMPT_R1.json"}
+2027-01-02T05:08:35.7841477Z ##[group]Run printf '{"job_status_before_upload":"%s","source_sha":"%s","run_id":"%s","run_attempt":"%s"}\n' \
+2027-01-02T05:08:35.7841901Z [36;1mprintf '{"job_status_before_upload":"%s","source_sha":"%s","run_id":"%s","run_attempt":"%s"}\n' \[0m
+2027-01-02T05:08:35.7842213Z [36;1m  "$JOB_STATUS" "$GITHUB_SHA" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" \[0m
+2027-01-02T05:08:35.7842511Z [36;1m  > "$RUNNER_TEMP/local-attempt-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT/JOB_STATUS.json"[0m
+2027-01-02T05:08:35.7880282Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2027-01-02T05:08:35.7880487Z env:
+2027-01-02T05:08:35.7880612Z   RUSTUP_TOOLCHAIN: 1.96.0
+2027-01-02T05:08:35.7880754Z   PYTHONDONTWRITEBYTECODE: 1
+2027-01-02T05:08:35.7880978Z   CAPSULE_REL: research/cell_system_review_20261231/local_attempt_contract_r1
+2027-01-02T05:08:35.7881196Z   CARGO_HOME: /home/runner/.cargo
+2027-01-02T05:08:35.7881338Z   CARGO_INCREMENTAL: 0
+2027-01-02T05:08:35.7881497Z   CARGO_TERM_COLOR: always
+2027-01-02T05:08:35.7881626Z   JOB_STATUS: success
+2027-01-02T05:08:35.7881750Z ##[endgroup]
+2027-01-02T05:08:35.7983691Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2027-01-02T05:08:35.7983927Z with:
+2027-01-02T05:08:35.7984121Z   name: local-attempt-47c0e41b80ee2ee238d6dc299bb4df094e2ff3f9-53252209988-1
+2027-01-02T05:08:35.7984387Z   path: /home/runner/work/_temp/local-attempt-53252209988-1/
+2027-01-02T05:08:35.7984573Z   if-no-files-found: error
+2027-01-02T05:08:35.7984704Z   retention-days: 7
+2027-01-02T05:08:35.7984824Z   compression-level: 6
+2027-01-02T05:08:35.7984945Z   overwrite: false
+2027-01-02T05:08:35.7985065Z   include-hidden-files: false
+2027-01-02T05:08:35.7985194Z env:
+2027-01-02T05:08:35.7985317Z   RUSTUP_TOOLCHAIN: 1.96.0
+2027-01-02T05:08:35.7985453Z   PYTHONDONTWRITEBYTECODE: 1
+2027-01-02T05:08:35.7985651Z   CAPSULE_REL: research/cell_system_review_20261231/local_attempt_contract_r1
+2027-01-02T05:08:35.7985872Z   CARGO_HOME: /home/runner/.cargo
+2027-01-02T05:08:35.7986009Z   CARGO_INCREMENTAL: 0
+2027-01-02T05:08:35.7986155Z   CARGO_TERM_COLOR: always
+2027-01-02T05:08:35.7986278Z ##[endgroup]
+2027-01-02T05:08:35.9266149Z (node:2864) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2027-01-02T05:08:35.9266670Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2027-01-02T05:08:35.9355985Z With the provided path, there will be 27 files uploaded
+2027-01-02T05:08:35.9360994Z Artifact name is valid!
+2027-01-02T05:08:35.9361423Z Root directory input is valid!
+2027-01-02T05:08:36.2054003Z Beginning upload of artifact content to blob storage
+2027-01-02T05:08:36.4806855Z (node:2864) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2027-01-02T05:08:36.7997491Z Uploaded bytes 3174940
+2027-01-02T05:08:36.8345560Z Finished uploading artifact content to blob storage!
+2027-01-02T05:08:36.8346165Z SHA256 digest of uploaded artifact zip is 3fb5b02ae8557a3bf3c25927ad9354b4191bc09886b0844872468bdf49fc13cc
+2027-01-02T05:08:36.8346757Z Finalizing artifact upload
+2027-01-02T05:08:37.1460203Z Artifact local-attempt-47c0e41b80ee2ee238d6dc299bb4df094e2ff3f9-53252209988-1.zip successfully finalized. Artifact ID 18447820152
+2027-01-02T05:08:37.1460925Z Artifact local-attempt-47c0e41b80ee2ee238d6dc299bb4df094e2ff3f9-53252209988-1 has been successfully uploaded! Final size is 3174940 bytes. Artifact ID is 18447820152
+2027-01-02T05:08:37.1465710Z Artifact download URL: https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/53252209988/artifacts/18447820152
+2027-01-02T05:08:37.1653115Z Post job cleanup.
+2027-01-02T05:08:37.2291341Z [command]/usr/bin/git version
+2027-01-02T05:08:37.2329403Z git version 2.56.1
+2027-01-02T05:08:37.2393061Z Temporarily overriding HOME='/home/runner/work/_temp/c87a6ffe-561b-4384-88cd-124637c74945' before making global git config changes
+2027-01-02T05:08:37.2393830Z Adding repository directory to the temporary git global config as a safe directory
+2027-01-02T05:08:37.2398355Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/hepta-private-ci/hepta-private-ci
+2027-01-02T05:08:37.2443731Z Removing SSH command configuration
+2027-01-02T05:08:37.2450703Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2027-01-02T05:08:37.2494356Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2027-01-02T05:08:37.2832021Z Removing HTTP extra header
+2027-01-02T05:08:37.2837832Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2027-01-02T05:08:37.2877409Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2027-01-02T05:08:37.3184012Z Removing includeIf entries pointing to credentials config files
+2027-01-02T05:08:37.3190424Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2027-01-02T05:08:37.3236878Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2027-01-02T05:08:37.3666396Z Cleaning up orphan processes
+2027-01-02T05:08:37.4001936Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

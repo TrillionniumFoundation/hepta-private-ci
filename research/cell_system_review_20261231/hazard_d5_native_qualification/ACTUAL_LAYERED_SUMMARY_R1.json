@@ -1,0 +1,168 @@
+{
+  "actual_maximum_derivative_queries": 25,
+  "actual_maximum_integer_product_bits": 11985,
+  "canonical_program": {
+    "blocks": 92,
+    "core_profile": "closed-ssa-fixed-width-byte-memory-64-v9",
+    "functions": 14,
+    "operations_including_terminators": 677
+  },
+  "compiler_method_observations": {
+    "assemble_program_entered": 1,
+    "assemble_program_returned": 1,
+    "compile_program_machine_entered": 1,
+    "compile_program_machine_returned": 1,
+    "emit_program_machine_entered": 2,
+    "emit_program_machine_returned": 2,
+    "verify_program_entered": 5,
+    "verify_program_returned": 5
+  },
+  "frozen_resources": {
+    "address_space_bytes": 1073741824,
+    "closed_zip_cap_bytes": 33554432,
+    "descendant_escape_isolation_qualified": false,
+    "main_wall_seconds": 240,
+    "native_VM_step_limit": false,
+    "outer_seconds": 300,
+    "per_process_CPU_soft_hard_seconds": [
+      180,
+      190
+    ],
+    "raw_file_cap": 1024,
+    "raw_output_cap_bytes": 16777216
+  },
+  "independent_saved_output_review": {
+    "checker_sha256": "2a4c5e2f15d809b68d9cce360553d8fc27d32969831976238879a78aacbea0f8",
+    "checks": 14976,
+    "compiler_calls": 0,
+    "model_calls": 0,
+    "native_reruns": 0,
+    "result_sha256": "91098d5af993fa67d6ee589d5b9e695603b7badda60806dc629dfa562165a4e1",
+    "status": "passed_saved_output_review"
+  },
+  "layers": {
+    "native_driver": {
+      "child_exit_code": 0,
+      "failure_file_present": false,
+      "native_calls": {
+        "native_entered": 138,
+        "native_returned": 138
+      },
+      "original_result_status": "passed_pending_outer",
+      "positive": 110,
+      "refusals": 28
+    },
+    "original_submission_r0": {
+      "controller_exit_code": 2,
+      "native_calls": 0,
+      "provider_uuid_obtained": false,
+      "reason": "code_size_invalid"
+    },
+    "provider_artifact_delivery": {
+      "failure_cause": "Two failure-only files were declared as required artifacts. Original missing-file errors are preserved.",
+      "process_group_alive": false,
+      "process_stopped": true,
+      "reason": "artifact_contract_failed",
+      "required_but_missing": [
+        {
+          "artifact": "D5_BOOTSTRAP_FAILURE.json",
+          "error": "FileNotFoundError"
+        },
+        {
+          "artifact": "D5_OUTER_FAILURE.json",
+          "error": "FileNotFoundError"
+        }
+      ],
+      "state": "failed"
+    },
+    "revised_transport_r1": {
+      "original_final_input_count": 15,
+      "scientific_sources_protocol_binding_unchanged": true,
+      "submit_attempts": 1
+    },
+    "supervised_outer": {
+      "exit_code_candidate": 0,
+      "failure": null,
+      "original_group_observed_empty": true,
+      "original_leader_reaped": true,
+      "provider_observed_process_exit_code": 0
+    }
+  },
+  "limits_of_evidence": [
+    "Bounded D5 exact numerical selector only.",
+    "Declared history length is not authenticated episode provenance.",
+    "No stochastic samples, trained model, owner adoption, or task-benefit gate.",
+    "Direct official parser/emitter/linker borrowed-buffer path; no Rust integration or selfhost fixed-point claim.",
+    "Provider artifact delivery remains failed. No native rerun to repair delivery."
+  ],
+  "native_positive_actual_reasons": {
+    "bracket_and_compare": 3,
+    "lower_boundary": 37,
+    "uninformative_keep_incumbent": 18,
+    "upper_boundary": 52
+  },
+  "native_positive_bits": {
+    "24": 9,
+    "4": 77,
+    "6": 12,
+    "8": 12
+  },
+  "native_shared_object_sha256": "fd12ece438dce1911fc7c7fd02d86dc4c4d99b7b3687b2eed30cd64cf9eea518",
+  "numerical_driver_completed": true,
+  "original_archives": {
+    "inner": {
+      "bytes": 448876,
+      "hashed_payloads": 838,
+      "members": 839,
+      "sha256": "616eb4d76393c5807e8c718e47881794a2feb32c4978796e676382dc48124530"
+    },
+    "outer": {
+      "bytes": 1884656,
+      "hashed_payloads": 28,
+      "members": 29,
+      "sha256": "ef48195f51b8eff377e3ebab970b5a6ef3328b901fb29f37933ab60e5be4c430"
+    },
+    "private_custody": {
+      "bytes": 2951758,
+      "hashed_payloads": 11,
+      "members": 12,
+      "sha256": "2bf46f2f50d93fcb04e60570d91ae60895197dd74e9c224f20474b5c22e2ade7"
+    }
+  },
+  "overall_provider_delivery_accepted": false,
+  "public_saved_archive": {
+    "all_kept_members_byte_equal_original": true,
+    "bytes": 422735,
+    "git_blob_computed": "77ca12dbc596fc3f90032e4e801408c9eee789c4",
+    "json_operational_string_scan_passed": true,
+    "members": 835,
+    "payloads": 834,
+    "schema": "hepta.hazard-d5.public-repack-custody.r1",
+    "scientific_payload_bytes": 4657104,
+    "scientific_reruns": 0,
+    "sha256": "f8a9a0bdf57ec0daf6a8f565fa1c67f20e7e265004de3a8fa2265a3371ddce85"
+  },
+  "reference_counts": {
+    "complete_grid_objectives": 2637,
+    "component_histories": 63,
+    "component_values": 126,
+    "exact_adapter_rejections": 12,
+    "hidden_path_visits_including_seed": 1366,
+    "limb_add_cases": 20,
+    "limb_multiply_cases": 120,
+    "limb_subtract_cases": 20,
+    "positive_selectors": 110
+  },
+  "schema": "hepta.hazard-d5.actual-layered-public-summary.r1",
+  "timing_scope": "Single numerical qualification. Intervals have distinct endpoints; cumulative CPU values are not an aggregate enforced CPU allowance or a speed comparison.",
+  "timing_seconds": {
+    "child_observed_elapsed": 19.304656131998854,
+    "driver_before_result_write": 14.328568996001195,
+    "driver_self_CPU_before_result_write": 7.233087354,
+    "driver_through_closed_archive_readback": 14.901595788000122,
+    "outer_children_CPU_cumulative": 12.073753,
+    "outer_parent_CPU_cumulative": 1.7355071,
+    "outer_through_archive_readback": 20.035633134999443,
+    "provider_observed_started_to_finished": 20.225656270980835
+  }
+}

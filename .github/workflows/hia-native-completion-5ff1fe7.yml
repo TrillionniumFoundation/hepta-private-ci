@@ -1,0 +1,19 @@
+name: HIA native integration qualification
+
+on:
+  push:
+    branches: ["rewrite/hia-native-completion-5ff1fe7"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  bazel:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[hia-integration-ci]')
+    uses: ./.github/workflows/bazel.yml
+    secrets: inherit
+  codespell:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[hia-integration-ci]')
+    uses: ./.github/workflows/codespell.yml
+    secrets: inherit

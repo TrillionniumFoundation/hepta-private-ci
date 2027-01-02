@@ -155,6 +155,45 @@ Every producer validates output before publication and binds semantic fields int
 
 Rust types and canonical JSON represent identical semantics. Tests cover round trips, maximum bounds, missing fields, unknown fields, invalid enums, canonical ordering and digest stability. Error mapping preserves rejected, unavailable, timed out, indeterminate, quarantined and terminally failed outcomes.
 
+### 5.1. Preference input binding
+
+`solve_preference_target_with_context_v1` validates and freezes the subject,
+objective, generation, event and coefficient context before invoking the
+preference solver. The normalized initial state, target and step size join that
+context in the solve-input digest. Both the default and `hia-native` paths attach
+this private input identity only after their numerical result passes admission.
+`NduIterationReceiptV1` preserves it through receipt validation. A step returned
+by the legacy context-free entry has no such binding and cannot acquire one from
+a later caller-supplied context.
+
+The existing fixed-point profiles and native preference ABI retain their
+original arithmetic and refusal behavior. The input binding identifies what the
+solver evaluated; execution authority and independent numerical evaluation stay
+with their registered owners.
+
+### 5.2. Finite completion and execution feedback
+
+`GenerationControlModelV1` and `GenerationCompletionModelV1` describe bounded
+finite planning problems with integer path budgets. The completion model permits
+an incomplete state to refine only when every positive-mass successor has a
+feasible continuation to emission. The original limits are 256 states, 4,096
+budget units, 32 refinement steps, 500,000 table cells and 8,000,000 units of
+edge work. Expected-value and fixed-risk nested entropic utility preserve their
+separate numerical profiles and deterministic tie order.
+
+`GenerationExecutionSessionV1` owns the admitted model and pending decision.
+`begin` charges the declared action before dispatch. Only the matching observed
+successor or output binding resolves that decision. A failed or indeterminate
+execution retains the charge and stops the session. The existing fixed-cost
+feedback owner exposes `choose_with_completion`; its persistent CLI protocol
+accepts `CHOOSE_COMPLETION` while preserving the legacy `CHOOSE` command.
+
+These finite solvers and execution-feedback owners currently run in Rust. Their
+modeled costs, caller-supplied completion evidence and observed event sequence
+remain distinct from measured device costs and verified decoder outputs. HIA
+migration must preserve the original reference functions, error order, complete
+default/native owner tests, event ordering and failed-call state behavior.
+
 ## 6. Data authority, persistence and migrations
 
 Owned authoritative or rebuildable domains:
@@ -220,6 +259,8 @@ Current operating and state-format references:
 [Shared observability and operations requirements](../README.md#shared-observability-and-operations) specify safe events and alert classes; concrete deployment thresholds require the selected host profile.
 
 ## 12. Verification and qualification
+
+With `codex-hepta-ndu/hia-native`, Pareto filtering and profile-bound frontier scalarization execute complete HIA kernels. The [scalarization adapter](../../../codex-rs/hepta-ndu/src/scalarization_native.rs) retains typed normalization and binds each native response before applying scores. On an original domain error, only the completed candidate prefix changes; on a native boundary error, all candidates retain their original payloads and scores. The [raw gate](../../../hia/tests/test_ndu_scalarization_abi.py) compares native execution with the frozen original Rust implementation and an independent integer model. The complete policy/preference consumer oracle verifies public receipts and errors, while owner-crate and Control Plane tests verify their actual callers. Execution results remain in exact-source external qualification evidence.
 
 Current focused test sources (source references, not pass receipts):
 

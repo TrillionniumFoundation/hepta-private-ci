@@ -1,0 +1,24 @@
+hia-asm.v1 hepta.hia.program.v8 cell_missing_evidence_tv_guard_v1
+exports(tv_bound_q24_ok)
+fn tv_bound_q24_ok(m:u64,upper:u64,d:u64) -> (bool) effects() entry(entry)
+block entry(m:u64,upper:u64,d:u64)
+  one:u64 = const() {"value":1}
+  max_likelihood:u64 = const() {"value":4095}
+  scale:u64 = const() {"value":16777216}
+  positive:bool = compare.ge(m,one)
+  ordered:bool = compare.le(m,upper)
+  bounded:bool = compare.le(upper,max_likelihood)
+  delta_bounded:bool = compare.le(d,scale)
+  bounds_a:bool = bool.and(positive,ordered)
+  bounds_b:bool = bool.and(bounded,delta_bounded)
+  valid:bool = bool.and(bounds_a,bounds_b)
+  sum:u64 = int.add.wrap(scale,d)
+  difference:u64 = int.sub.wrap(scale,d)
+  sum_square:u64 = int.mul.wrap(sum,sum)
+  difference_square:u64 = int.mul.wrap(difference,difference)
+  lhs:u64 = int.mul.wrap(m,sum_square)
+  rhs:u64 = int.mul.wrap(upper,difference_square)
+  conservative:bool = compare.ge(lhs,rhs)
+  accepted:bool = bool.and(valid,conservative)
+  ret(accepted)
+end

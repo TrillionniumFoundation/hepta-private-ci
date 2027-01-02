@@ -354,7 +354,17 @@ fn kg_layout_from_fleet_root(fleet_root: &Path) -> codex_hepta_paths::HeptaAgent
 #[tokio::test]
 #[ignore = "qualification: child-process KG transaction crash probe"]
 async fn kg_projection_crash_child() {
-    let fleet_root = std::env::var_os(KG_CRASH_FLEET_ROOT_ENV)
+    let fleet_root = std::env::var_os(KG_CRASH_FLEET_ROOT_ENV);
+    // Full ignored-test inventories also visit this subprocess entry point.
+    // Only the parent crash matrix supplies a rendezvous context. A partial
+    // context must still fail instead of silently skipping the crash probe.
+    if fleet_root.is_none()
+        && std::env::var_os(KG_CRASH_STAGE_ENV).is_none()
+        && std::env::var_os(KG_CRASH_MARKER_ENV).is_none()
+    {
+        return;
+    }
+    let fleet_root = fleet_root
         .map(PathBuf::from)
         .expect("KG crash child fleet root");
     let owner = agent_id(KG_CRASH_OWNER_SUFFIX);
@@ -1098,7 +1108,7 @@ async fn v2_fixture_migrates_forward_preserving_memory_and_revoking_legacy_proje
         .fetch_one(&migrated.pool)
         .await
         .expect("migration ledger"),
-        "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16"
+        "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17"
     );
 
     let shared_experience_migration =

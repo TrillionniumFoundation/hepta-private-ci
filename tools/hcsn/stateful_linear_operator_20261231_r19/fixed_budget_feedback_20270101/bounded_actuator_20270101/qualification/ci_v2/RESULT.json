@@ -1,0 +1,1365 @@
+{
+  "schema": "hcsn.bounded_actuator.qualification.v1",
+  "status": "passed",
+  "checks_total": 162,
+  "checks_passed": 162,
+  "checks_failed": 0,
+  "errors": [],
+  "source_freeze_sha256": "36b56af9f311df2ae63ca1acf6ad332cb2c9f276aa9a5b5dfb4fdf5135c64e95",
+  "inputs": [
+    {
+      "path": "bounded_feedback.py",
+      "bytes": 15597,
+      "git_blob": "e7c438f5548ca4407d8e0bee2e26e9526563b1e3",
+      "sha256": "6557b2d8abb8c643c02fb90714f0d3e319f783569418c0a58d05bcfc3e193703"
+    },
+    {
+      "path": "independent_reference.py",
+      "bytes": 10343,
+      "git_blob": "51308117b799cd5f5491af6b4e99e4ed479f0116",
+      "sha256": "556f3b0d95f35c5f189aca396ba10e0b71bebd5fe6f3aea3071526214d79e5e5"
+    },
+    {
+      "path": "qualify_bounded.py",
+      "bytes": 16877,
+      "git_blob": "bdcd30aac5227391f1928f146670cf9ca7af0979",
+      "sha256": "fcf563bad8146af3a3d1fcc6cd16aa3a605218c29936654b810e54e117d7c863"
+    },
+    {
+      "path": "PROTOCOL.json",
+      "bytes": 3560,
+      "git_blob": "8ee4b1cb19a9b94394791acb9e2553ed465b4920",
+      "sha256": "d8b152545a2ee2755640f0384c2dca79c33a94536d4c880701fbb6ba2e89e364"
+    }
+  ],
+  "calls_total": 103,
+  "calls_completed": 95,
+  "calls_rejected_or_failed": 8,
+  "science_cpu_seconds": 15.046460606,
+  "elapsed_seconds": 15.073445993999997,
+  "versions": {
+    "python": "3.12.16",
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "mpmath": "1.3.0"
+  },
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+  "github": {
+    "GITHUB_SHA": "0f92c574833fd13cee9a2ee44b55088b3ee13c4f",
+    "GITHUB_RUN_ID": "53251025511",
+    "GITHUB_RUN_ATTEMPT": "1"
+  },
+  "source_scope": "finite single-cell one-hit grid qualification; no owner or application adoption",
+  "checks": [
+    {
+      "name": "analytic_floor",
+      "passed": true,
+      "details": {
+        "reference": {
+          "probability": 0.274374773159011,
+          "survival": 0.725625226840989,
+          "active_time": 0.6256075047428176,
+          "hit_time_moment": 0.08138858461207578,
+          "density": 0.1411064021105028,
+          "probability_x": -0.6590803140563466,
+          "probability_xx": 1.3367413067111602,
+          "probability_drift": 0.22973573158506722,
+          "energy": 0.250243001897127,
+          "original_value": 0.27768047921302813,
+          "penalized_value": 0.6069302070038413,
+          "overflow_probability": 0.274374773159011,
+          "decimal_strings": {
+            "probability": "0.27437477315901099846935819885923770052153511914608875917268790044835358592803092",
+            "survival": "0.72562522684098900153064180114076229947846488085391124082731209955164641407196908",
+            "active_time": "0.62560750474281753520102205351132455570272731328074187412273584768413835624512571",
+            "hit_time_moment": "0.081388584612075784053040702655752831093878652640308443502251773020403545691148897",
+            "density": "0.14110640211050279144127546627615733908155102293051261304492580327660879153789561",
+            "probability_x": "-0.65908031405634662451390683057623921293415448662058266934902360307822532135722031",
+            "probability_xx": "1.3367413067111601674702790666235929217215795210956978124335613220866001696676139",
+            "probability_drift": "0.22973573158506721932810886491158423569170734149009107757024658463365309625813619",
+            "energy": "0.2502430018971270279716859442798868130648049873516425587394639664600379790390759",
+            "original_value": "0.27768047921302812934170771685300262080453979595194022955491144020641707828298602",
+            "penalized_value": "0.60693020700384131532024993398655155992973156544173638137670745113209145618776688",
+            "overflow_probability": "0.27437477315901099846935819885923770052153511914608875917268790044835358592803092"
+          },
+          "decimal_precision": 80,
+          "working_guard_digits": 25
+        }
+      }
+    },
+    {
+      "name": "main_300_passive:actions",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "main_300_passive:adjoint",
+      "passed": true,
+      "details": {
+        "hit": 0.5478825747073941,
+        "upper_boundary_mass": 1.9898648453108573e-21,
+        "surviving_mass": 0.45211742529248405,
+        "energy": 0.0,
+        "original_value": 0.05478825747073941,
+        "penalized_value": 0.7122473471196124,
+        "maximum_mass_error": 1.219024881038422e-13,
+        "risk_difference": -7.66053886991358e-15,
+        "energy_difference": 0.0,
+        "objective_difference": -7.632783294297951e-16
+      }
+    },
+    {
+      "name": "main_300_passive:mass",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "main_300_passive:decomposition",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "main_300_maximum:actions",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "main_300_maximum:adjoint",
+      "passed": true,
+      "details": {
+        "hit": 0.28092341700708595,
+        "upper_boundary_mass": 1.1945589740730018e-17,
+        "surviving_mass": 0.7190765829928446,
+        "energy": 0.24868098165052238,
+        "original_value": 0.27677332335123095,
+        "penalized_value": 0.6138814237597341,
+        "maximum_mass_error": 6.94999613415348e-14,
+        "risk_difference": -2.7755575615628914e-16,
+        "energy_difference": -3.0531133177191805e-16,
+        "objective_difference": -3.3306690738754696e-16
+      }
+    },
+    {
+      "name": "main_300_maximum:mass",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "main_300_maximum:decomposition",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "main_300_clipped_free:actions",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "main_300_clipped_free:adjoint",
+      "passed": true,
+      "details": {
+        "hit": 0.3126109442969622,
+        "upper_boundary_mass": 3.578518273182666e-21,
+        "surviving_mass": 0.6873890557030102,
+        "energy": 0.10300895758893995,
+        "original_value": 0.13427005201863618,
+        "penalized_value": 0.5094031851749907,
+        "maximum_mass_error": 2.7533531010703882e-14,
+        "risk_difference": -1.1102230246251565e-16,
+        "energy_difference": -9.71445146547012e-17,
+        "objective_difference": -1.1102230246251565e-16
+      }
+    },
+    {
+      "name": "main_300_clipped_free:mass",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "main_300_clipped_free:decomposition",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "main_300_optimal:actions",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "main_300_optimal:adjoint",
+      "passed": true,
+      "details": {
+        "hit": 0.306778530273534,
+        "upper_boundary_mass": 3.746127192115623e-21,
+        "surviving_mass": 0.6932214697264386,
+        "energy": 0.11004032539109422,
+        "original_value": 0.14071817841844764,
+        "penalized_value": 0.5088524147466884,
+        "maximum_mass_error": 2.731148640577885e-14,
+        "risk_difference": -1.6653345369377348e-16,
+        "energy_difference": 2.7755575615628914e-17,
+        "objective_difference": 2.7755575615628914e-17
+      }
+    },
+    {
+      "name": "main_300_optimal:mass",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "main_300_optimal:decomposition",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "main_300_optimal:iteration",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "main_300_clipped_limit:actions",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "main_300_clipped_limit:adjoint",
+      "passed": true,
+      "details": {
+        "hit": 0.2989274757550451,
+        "upper_boundary_mass": 4.151720191683673e-21,
+        "surviving_mass": 0.7010725242449208,
+        "energy": 0.1215052131706244,
+        "original_value": 0.1513979607461289,
+        "penalized_value": 0.510110931652183,
+        "maximum_mass_error": 3.4083846855992306e-14,
+        "risk_difference": -3.3306690738754696e-16,
+        "energy_difference": -1.6653345369377348e-16,
+        "objective_difference": -1.942890293094024e-16
+      }
+    },
+    {
+      "name": "main_300_clipped_limit:mass",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "main_300_clipped_limit:decomposition",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "dominance_300",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "limit_risk_order_300",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "main_600_passive:actions",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "main_600_passive:adjoint",
+      "passed": true,
+      "details": {
+        "hit": 0.5476058943044804,
+        "upper_boundary_mass": 3.5990145630375313e-22,
+        "surviving_mass": 0.45239410569567584,
+        "energy": 0.0,
+        "original_value": 0.05476058943044804,
+        "penalized_value": 0.7118876625958245,
+        "maximum_mass_error": 1.5631940186722204e-13,
+        "risk_difference": 8.326672684688674e-15,
+        "energy_difference": 0.0,
+        "objective_difference": 8.326672684688674e-16
+      }
+    },
+    {
+      "name": "main_600_passive:mass",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "main_600_passive:decomposition",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "main_600_maximum:actions",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "main_600_maximum:adjoint",
+      "passed": true,
+      "details": {
+        "hit": 0.27768311665537715,
+        "upper_boundary_mass": 1.7182606380404176e-18,
+        "surviving_mass": 0.7223168833449037,
+        "energy": 0.24945832047228714,
+        "original_value": 0.27722663213782484,
+        "penalized_value": 0.6104463721242774,
+        "maximum_mass_error": 2.808864252301646e-13,
+        "risk_difference": 8.104628079763643e-15,
+        "energy_difference": 1.5126788710517758e-14,
+        "objective_difference": 1.5931700403370996e-14
+      }
+    },
+    {
+      "name": "main_600_maximum:mass",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "main_600_maximum:decomposition",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "main_600_clipped_free:actions",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "main_600_clipped_free:adjoint",
+      "passed": true,
+      "details": {
+        "hit": 0.3097657325531673,
+        "upper_boundary_mass": 6.43627649633481e-22,
+        "surviving_mass": 0.6902342674468595,
+        "energy": 0.10356685466981952,
+        "original_value": 0.13454342792513624,
+        "penalized_value": 0.5062623069889369,
+        "maximum_mass_error": 2.886579864025407e-14,
+        "risk_difference": 2.7755575615628914e-15,
+        "energy_difference": 9.020562075079397e-16,
+        "objective_difference": 1.1657341758564144e-15
+      }
+    },
+    {
+      "name": "main_600_clipped_free:mass",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "main_600_clipped_free:decomposition",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "main_600_optimal:actions",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "main_600_optimal:adjoint",
+      "passed": true,
+      "details": {
+        "hit": 0.3032638906368211,
+        "upper_boundary_mass": 6.739460501978569e-22,
+        "surviving_mass": 0.6967361093632148,
+        "energy": 0.11136239308297528,
+        "original_value": 0.1416887821466574,
+        "penalized_value": 0.5056054509108426,
+        "maximum_mass_error": 3.885780586188048e-14,
+        "risk_difference": 3.7192471324942744e-15,
+        "energy_difference": 1.3739009929736312e-15,
+        "objective_difference": 1.7486012637846216e-15
+      }
+    },
+    {
+      "name": "main_600_optimal:mass",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "main_600_optimal:decomposition",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "main_600_optimal:iteration",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "main_600_clipped_limit:actions",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "main_600_clipped_limit:adjoint",
+      "passed": true,
+      "details": {
+        "hit": 0.2958626805939198,
+        "upper_boundary_mass": 7.428492614700903e-22,
+        "surviving_mass": 0.70413731940615,
+        "energy": 0.12213613027181536,
+        "original_value": 0.15172239833120735,
+        "penalized_value": 0.506757615043911,
+        "maximum_mass_error": 6.972200594645983e-14,
+        "risk_difference": 6.716849298982197e-15,
+        "energy_difference": 2.6367796834847468e-15,
+        "objective_difference": 3.3029134982598407e-15
+      }
+    },
+    {
+      "name": "main_600_clipped_limit:mass",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "main_600_clipped_limit:decomposition",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "dominance_600",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "limit_risk_order_600",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "main_1200_passive:actions",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "main_1200_passive:adjoint",
+      "passed": true,
+      "details": {
+        "hit": 0.547463983272888,
+        "upper_boundary_mass": 1.444688151769347e-22,
+        "surviving_mass": 0.4525360167257687,
+        "energy": 0.0,
+        "original_value": 0.05474639832728881,
+        "penalized_value": 0.7117031782547544,
+        "maximum_mass_error": 1.3432588374939769e-12,
+        "risk_difference": 2.8754776337791554e-14,
+        "energy_difference": 0.0,
+        "objective_difference": 2.8796409701214998e-15
+      }
+    },
+    {
+      "name": "main_1200_passive:mass",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "main_1200_passive:decomposition",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "main_1200_maximum:actions",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "main_1200_maximum:adjoint",
+      "passed": true,
+      "details": {
+        "hit": 0.27603759343555484,
+        "upper_boundary_mass": 6.014431753534117e-19,
+        "surviving_mass": 0.7239624065615481,
+        "energy": 0.24984972858465496,
+        "original_value": 0.27745348792821045,
+        "penalized_value": 0.6086986000508763,
+        "maximum_mass_error": 2.8970159604568835e-12,
+        "risk_difference": -1.1501910535116622e-13,
+        "energy_difference": -1.522393322517246e-13,
+        "objective_difference": -1.637578961322106e-13
+      }
+    },
+    {
+      "name": "main_1200_maximum:mass",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "main_1200_maximum:decomposition",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "main_1200_clipped_free:actions",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "main_1200_clipped_free:adjoint",
+      "passed": true,
+      "details": {
+        "hit": 0.30832092203584416,
+        "upper_boundary_mass": 2.5762346284388458e-22,
+        "surviving_mass": 0.6916790779633748,
+        "energy": 0.10385671482811026,
+        "original_value": 0.13468880703169467,
+        "penalized_value": 0.5046739134747076,
+        "maximum_mass_error": 7.810418978237976e-13,
+        "risk_difference": -7.277511926417901e-14,
+        "energy_difference": -1.6264767310758543e-14,
+        "objective_difference": -2.3564483697668948e-14
+      }
+    },
+    {
+      "name": "main_1200_clipped_free:mass",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "main_1200_clipped_free:decomposition",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "main_1200_optimal:actions",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "main_1200_optimal:adjoint",
+      "passed": true,
+      "details": {
+        "hit": 0.30148500431012426,
+        "upper_boundary_mass": 2.6963204227396183e-22,
+        "surviving_mass": 0.6985149956890019,
+        "energy": 0.11202450828164442,
+        "original_value": 0.14217300871265687,
+        "penalized_value": 0.5039550138848059,
+        "maximum_mass_error": 8.738565426824607e-13,
+        "risk_difference": -8.026912468039882e-14,
+        "energy_difference": -2.1038726316646716e-14,
+        "objective_difference": -2.906008766956347e-14
+      }
+    },
+    {
+      "name": "main_1200_optimal:mass",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "main_1200_optimal:decomposition",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "main_1200_optimal:iteration",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "main_1200_clipped_limit:actions",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "main_1200_clipped_limit:adjoint",
+      "passed": true,
+      "details": {
+        "hit": 0.29431051809871506,
+        "upper_boundary_mass": 2.9640295425447375e-22,
+        "surviving_mass": 0.7056894819001458,
+        "energy": 0.12245652242761841,
+        "original_value": 0.15188757423748991,
+        "penalized_value": 0.505060195955948,
+        "maximum_mass_error": 1.1390888232654106e-12,
+        "risk_difference": -9.96425164601078e-14,
+        "energy_difference": -3.1655233989624776e-14,
+        "objective_difference": -4.163336342344337e-14
+      }
+    },
+    {
+      "name": "main_1200_clipped_limit:mass",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "main_1200_clipped_limit:decomposition",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "dominance_1200",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "limit_risk_order_1200",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "passive:fine_reference",
+      "passed": true,
+      "details": {
+        "errors": [
+          {
+            "steps": 300,
+            "risk": 0.0005628985677941234,
+            "energy": 0.0
+          },
+          {
+            "steps": 600,
+            "risk": 0.00028621816486440466,
+            "energy": 0.0
+          },
+          {
+            "steps": 1200,
+            "risk": 0.00014430713325164213,
+            "energy": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "name": "passive:risk_refinement",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "maximum:fine_reference",
+      "passed": true,
+      "details": {
+        "errors": [
+          {
+            "steps": 300,
+            "risk": 0.006548643848075242,
+            "energy": 0.0015620202466043176
+          },
+          {
+            "steps": 600,
+            "risk": 0.003308343496358057,
+            "energy": 0.0007846814248549938
+          },
+          {
+            "steps": 1200,
+            "risk": 0.0016628202766588718,
+            "energy": 0.00039327331231980844
+          }
+        ]
+      }
+    },
+    {
+      "name": "maximum:risk_refinement",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "outward_clipped_free:actions",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "outward_clipped_free:adjoint",
+      "passed": true,
+      "details": {
+        "hit": 0.19127183465458822,
+        "upper_boundary_mass": 8.354389914806934e-44,
+        "surviving_mass": 0.808728165345395,
+        "energy": 0.03706523370272739,
+        "original_value": 0.08488319236637445,
+        "penalized_value": 0.25702784355550384,
+        "maximum_mass_error": 1.6764367671839864e-14,
+        "risk_difference": 1.1102230246251565e-16,
+        "energy_difference": 8.326672684688674e-17,
+        "objective_difference": 1.1102230246251565e-16
+      }
+    },
+    {
+      "name": "outward_clipped_free:mass",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "outward_clipped_free:decomposition",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "outward_optimal:actions",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "outward_optimal:adjoint",
+      "passed": true,
+      "details": {
+        "hit": 0.18477640904806397,
+        "upper_boundary_mass": 9.111437196301148e-44,
+        "surviving_mass": 0.8152235909519134,
+        "energy": 0.04345362373351678,
+        "original_value": 0.08964772599553278,
+        "penalized_value": 0.25594649413879034,
+        "maximum_mass_error": 2.2648549702353193e-14,
+        "risk_difference": -1.1102230246251565e-16,
+        "energy_difference": 1.6653345369377348e-16,
+        "objective_difference": 1.3877787807814457e-16
+      }
+    },
+    {
+      "name": "outward_optimal:mass",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "outward_optimal:decomposition",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "outward_optimal:iteration",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "outward:dominance",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "beta_above_action_box_clipped_free:actions",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "beta_above_action_box_clipped_free:adjoint",
+      "passed": true,
+      "details": {
+        "hit": 0.5410837803313295,
+        "upper_boundary_mass": 3.6354235602369794e-47,
+        "surviving_mass": 0.4589162196687347,
+        "energy": 0.019231308023052597,
+        "original_value": 0.019231308023052597,
+        "penalized_value": 0.45209833228811624,
+        "maximum_mass_error": 6.439293542825908e-14,
+        "risk_difference": 7.771561172376096e-16,
+        "energy_difference": -1.1102230246251565e-16,
+        "objective_difference": -1.1102230246251565e-16
+      }
+    },
+    {
+      "name": "beta_above_action_box_clipped_free:mass",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "beta_above_action_box_clipped_free:decomposition",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "beta_above_action_box_optimal:actions",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "beta_above_action_box_optimal:adjoint",
+      "passed": true,
+      "details": {
+        "hit": 0.5400362334451617,
+        "upper_boundary_mass": 3.734076144672399e-47,
+        "surviving_mass": 0.4599637665549063,
+        "energy": 0.01991133075711749,
+        "original_value": 0.01991133075711749,
+        "penalized_value": 0.45194031751324687,
+        "maximum_mass_error": 6.794564910705958e-14,
+        "risk_difference": 5.551115123125783e-16,
+        "energy_difference": -1.1449174941446927e-16,
+        "objective_difference": -1.1449174941446927e-16
+      }
+    },
+    {
+      "name": "beta_above_action_box_optimal:mass",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "beta_above_action_box_optimal:decomposition",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "beta_above_action_box_optimal:iteration",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "beta_above_action_box:dominance",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "beta_below_action_box_clipped_free:actions",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "beta_below_action_box_clipped_free:adjoint",
+      "passed": true,
+      "details": {
+        "hit": 0.16205334912335914,
+        "upper_boundary_mass": 4.395138144030288e-15,
+        "surviving_mass": 0.8379466508766276,
+        "energy": 0.007575825977534913,
+        "original_value": 0.023781160889870825,
+        "penalized_value": 0.1372185052762222,
+        "maximum_mass_error": 8.881784197001252e-15,
+        "risk_difference": 1.1102230246251565e-16,
+        "energy_difference": 3.469446951953614e-18,
+        "objective_difference": 1.3877787807814457e-17
+      }
+    },
+    {
+      "name": "beta_below_action_box_clipped_free:mass",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "beta_below_action_box_clipped_free:decomposition",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "beta_below_action_box_optimal:actions",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "beta_below_action_box_optimal:adjoint",
+      "passed": true,
+      "details": {
+        "hit": 0.16073262903732463,
+        "upper_boundary_mass": 4.4821036498405855e-15,
+        "surviving_mass": 0.839267370962665,
+        "energy": 0.008510534505467468,
+        "original_value": 0.024583797409199935,
+        "penalized_value": 0.13709663773532718,
+        "maximum_mass_error": 5.88418203051333e-15,
+        "risk_difference": 5.551115123125783e-17,
+        "energy_difference": 6.938893903907228e-18,
+        "objective_difference": 1.3877787807814457e-17
+      }
+    },
+    {
+      "name": "beta_below_action_box_optimal:mass",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "beta_below_action_box_optimal:decomposition",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "beta_below_action_box_optimal:iteration",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "beta_below_action_box:dominance",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "zero_bound_clipped_free:actions",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "zero_bound_clipped_free:adjoint",
+      "passed": true,
+      "details": {
+        "hit": 0.5478825747073941,
+        "upper_boundary_mass": 1.9898648453108573e-21,
+        "surviving_mass": 0.45211742529248405,
+        "energy": 0.0,
+        "original_value": 0.05478825747073941,
+        "penalized_value": 0.7122473471196124,
+        "maximum_mass_error": 1.219024881038422e-13,
+        "risk_difference": -7.66053886991358e-15,
+        "energy_difference": 0.0,
+        "objective_difference": -7.632783294297951e-16
+      }
+    },
+    {
+      "name": "zero_bound_clipped_free:mass",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "zero_bound_clipped_free:decomposition",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "zero_bound_optimal:actions",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "zero_bound_optimal:adjoint",
+      "passed": true,
+      "details": {
+        "hit": 0.5478825747073941,
+        "upper_boundary_mass": 1.9898648453108573e-21,
+        "surviving_mass": 0.45211742529248405,
+        "energy": 0.0,
+        "original_value": 0.05478825747073941,
+        "penalized_value": 0.7122473471196124,
+        "maximum_mass_error": 1.219024881038422e-13,
+        "risk_difference": -7.66053886991358e-15,
+        "energy_difference": 0.0,
+        "objective_difference": -7.632783294297951e-16
+      }
+    },
+    {
+      "name": "zero_bound_optimal:mass",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "zero_bound_optimal:decomposition",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "zero_bound_optimal:iteration",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "zero_bound:dominance",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "zero_objective",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "piecewise_hamiltonian_-1.4",
+      "passed": true,
+      "details": {
+        "chosen": [
+          -0.6249999999999999,
+          0.7,
+          0.7
+        ],
+        "excesses": [
+          -3.6000002978653356e-10,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "name": "piecewise_hamiltonian_-0.2",
+      "passed": true,
+      "details": {
+        "chosen": [
+          -0.2,
+          0.7,
+          0.7
+        ],
+        "excesses": [
+          -3.400039999768012e-06,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "name": "piecewise_hamiltonian_0.2",
+      "passed": true,
+      "details": {
+        "chosen": [
+          0.2,
+          0.7,
+          0.7
+        ],
+        "excesses": [
+          -1.8400040000088325e-05,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "name": "piecewise_hamiltonian_1.4",
+      "passed": true,
+      "details": {
+        "chosen": [
+          0.7,
+          -0.6249999999999999,
+          0.7
+        ],
+        "excesses": [
+          0.0,
+          -3.5999825342969416e-10,
+          0.0
+        ]
+      }
+    },
+    {
+      "name": "point_reference_0.01",
+      "passed": true,
+      "details": {
+        "position": 0.01,
+        "remaining": 0.01,
+        "absolute_errors": [
+          3.3306690738754696e-16,
+          0.0,
+          3.197442310920451e-14,
+          0.0
+        ]
+      }
+    },
+    {
+      "name": "point_reference_0.6",
+      "passed": true,
+      "details": {
+        "position": 0.6,
+        "remaining": 0.75,
+        "absolute_errors": [
+          1.1102230246251565e-16,
+          1.1102230246251565e-16,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "name": "point_reference_2.0",
+      "passed": true,
+      "details": {
+        "position": 2.0,
+        "remaining": 0.2,
+        "absolute_errors": [
+          5.082197683525802e-21,
+          1.6263032587282567e-19,
+          1.3552527156068805e-19,
+          1.6263032587282567e-19
+        ]
+      }
+    },
+    {
+      "name": "point_reference_5.0",
+      "passed": true,
+      "details": {
+        "position": 5.0,
+        "remaining": 0.75,
+        "absolute_errors": [
+          7.279189390466644e-23,
+          2.6469779601696886e-23,
+          1.3234889800848443e-23,
+          2.6469779601696886e-23
+        ]
+      }
+    },
+    {
+      "name": "same_risk_optimal:actions",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "same_risk_optimal:adjoint",
+      "passed": true,
+      "details": {
+        "hit": 0.34999990820037774,
+        "upper_boundary_mass": 5.376602473383135e-22,
+        "surviving_mass": 0.6500000917995953,
+        "energy": 0.06676188880706903,
+        "original_value": 0.10176187962710681,
+        "penalized_value": 0.3261901883777405,
+        "maximum_mass_error": 2.7977620220553945e-14,
+        "risk_difference": -1.27675647831893e-15,
+        "energy_difference": -9.71445146547012e-17,
+        "objective_difference": -2.220446049250313e-16
+      }
+    },
+    {
+      "name": "same_risk_optimal:mass",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "same_risk_optimal:decomposition",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "same_risk_optimal:iteration",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "root_fit_optimal",
+      "passed": true,
+      "details": {
+        "dual": 0.6412239074707033,
+        "solves": 22
+      }
+    },
+    {
+      "name": "same_risk_clipped_free:actions",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "same_risk_clipped_free:adjoint",
+      "passed": true,
+      "details": {
+        "hit": 0.349999849184637,
+        "upper_boundary_mass": 5.353764141468456e-22,
+        "surviving_mass": 0.6500001508153376,
+        "energy": 0.06678883918533045,
+        "original_value": 0.10178882410379414,
+        "penalized_value": 0.3258702247392275,
+        "maximum_mass_error": 2.8199664825478976e-14,
+        "risk_difference": -1.2212453270876722e-15,
+        "energy_difference": -1.5265566588595902e-16,
+        "objective_difference": -2.7755575615628914e-16
+      }
+    },
+    {
+      "name": "same_risk_clipped_free:mass",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "same_risk_clipped_free:decomposition",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "root_fit_clipped_free",
+      "passed": true,
+      "details": {
+        "dual": 0.640232849121094,
+        "solves": 21
+      }
+    },
+    {
+      "name": "same_risk_cost_order",
+      "passed": true,
+      "details": {
+        "observed_cost_difference": 2.6944476687384977e-05,
+        "risk_tolerance_cost_allowance": 1.2824478149414067e-07,
+        "excludes_computation_cost": true
+      }
+    },
+    {
+      "name": "tight_budget_optimal:actions",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "tight_budget_optimal:adjoint",
+      "passed": true,
+      "details": {
+        "hit": 0.2899990091263929,
+        "upper_boundary_mass": 7.942080149866707e-22,
+        "surviving_mass": 0.7100009908736904,
+        "energy": 0.13220178185494952,
+        "original_value": 0.1612016827675888,
+        "penalized_value": 0.7086314529251255,
+        "maximum_mass_error": 8.43769498715119e-14,
+        "risk_difference": 6.994405055138486e-15,
+        "energy_difference": 3.3861802251067274e-15,
+        "objective_difference": 4.08006961549745e-15
+      }
+    },
+    {
+      "name": "tight_budget_optimal:mass",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "tight_budget_optimal:decomposition",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "tight_budget_optimal:iteration",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "tight_grid_budget",
+      "passed": true,
+      "details": {
+        "continuous_feasibility_bound": false
+      }
+    },
+    {
+      "name": "clipped_max_declared_dual:actions",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "clipped_max_declared_dual:adjoint",
+      "passed": true,
+      "details": {
+        "hit": 0.29586268059444853,
+        "upper_boundary_mass": 7.428492614646748e-22,
+        "surviving_mass": 0.7041373194056211,
+        "energy": 0.12213613027097778,
+        "original_value": 0.15172239833042264,
+        "penalized_value": 6.068976010219393,
+        "maximum_mass_error": 7.038813976123492e-14,
+        "risk_difference": 6.050715484207103e-15,
+        "energy_difference": 2.5951463200613034e-15,
+        "objective_difference": 3.219646771412954e-15
+      }
+    },
+    {
+      "name": "clipped_max_declared_dual:mass",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "clipped_max_declared_dual:decomposition",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "clipped_limit_grid:actions",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "clipped_limit_grid:adjoint",
+      "passed": true,
+      "details": {
+        "hit": 0.2958626805939198,
+        "upper_boundary_mass": 7.428492614700903e-22,
+        "surviving_mass": 0.70413731940615,
+        "energy": 0.12213613027181536,
+        "original_value": 0.15172239833120735,
+        "penalized_value": 0.15172239833120735,
+        "maximum_mass_error": 6.972200594645983e-14,
+        "risk_difference": 6.716849298982197e-15,
+        "energy_difference": 2.6367796834847468e-15,
+        "objective_difference": 3.3029134982598407e-15
+      }
+    },
+    {
+      "name": "clipped_limit_grid:mass",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "clipped_limit_grid:decomposition",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "clipped_family_limit_order",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "last_bracket",
+      "passed": true,
+      "details": {
+        "solves": 2,
+        "history": [
+          {
+            "dual": 0.0,
+            "risk": 0.5157713902877575,
+            "objective": 0.053249884544275324
+          },
+          {
+            "dual": 0.8,
+            "risk": 0.35992804841932186,
+            "objective": 0.10683537586851632
+          }
+        ]
+      }
+    },
+    {
+      "name": "last_bisection",
+      "passed": true,
+      "details": {
+        "solves": 3,
+        "history": [
+          {
+            "dual": 0.0,
+            "risk": 0.5157713902877575,
+            "objective": 0.053249884544275324
+          },
+          {
+            "dual": 0.8,
+            "risk": 0.35992804841932186,
+            "objective": 0.10683537586851632
+          },
+          {
+            "dual": 0.4,
+            "risk": 0.4224594867037867,
+            "objective": 0.07070295449135867
+          }
+        ]
+      }
+    },
+    {
+      "name": "unconverged_budget_rejected",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "below_floor_no_pde",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "admission_0",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "admission_1",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "admission_2",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "admission_3",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "admission_4",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "admission_5",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "admission_6",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "admission_7",
+      "passed": true,
+      "details": {}
+    }
+  ]
+}

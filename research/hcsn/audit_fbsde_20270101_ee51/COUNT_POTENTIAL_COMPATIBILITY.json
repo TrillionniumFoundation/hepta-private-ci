@@ -1,0 +1,11 @@
+{
+  "schema": "hcsn-count-potential-default-compatibility-v1",
+  "original_git_blob": "03e9a383c6325744674e4b842e94d797c914c44e",
+  "published_git_blob": "3296bdcc1d5b56fb491e41ed03634f15ab452b9f",
+  "original_sha256": "57887b5d5ddcb8d1883021ad6c45e7f41c926f52314c6f4b2156a6acd7bb9e66",
+  "new_sha256": "42c5a7ad242649a1b4cc212bdef1f7585820af180d078e17cdb73e4631165546",
+  "check": "Remove only new keyword-only argument/default and its guarded non-None block; compare complete ASTs",
+  "ast_equal": true,
+  "transfers_other_qualification": false,
+  "diff": "--- original\n+++ published\n@@ -38,11 +38,16 @@\n \n \n class CountPotential:\n-    def __init__(self, hit_costs, pairs, prior, temperature):\n+    def __init__(self, hit_costs, pairs, prior, temperature, *, history_increments=None):\n         if not 1 <= len(prior) <= 128 or len(hit_costs) != len(prior):\n             raise ValueError(\"bounded matching potential dimensions required\")\n         if any(type(n) is not int or not 0 <= n <= 64 for n in prior):\n             raise ValueError(\"bounded integer history required\")\n+        if history_increments is not None:\n+            if len(history_increments) != len(prior) or any(\n+                    type(n) is not int or not 0 <= n <= 8 for n in history_increments):\n+                raise ValueError(\"one bounded reachable history increment per cell required\")\n+            prior = [n + increment for n, increment in zip(prior, history_increments)]\n         self.temperature = binary_fraction(temperature)\n         if self.temperature < Fraction(sys.float_info.min):\n             raise ValueError(\"positive normal temperature required\")\n"
+}

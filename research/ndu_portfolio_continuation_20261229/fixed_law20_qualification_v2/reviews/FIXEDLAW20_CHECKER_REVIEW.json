@@ -1,0 +1,235 @@
+{
+  "schema": "hepta.fixedlaw20.transport-result-checker-independent-review.v2",
+  "status": "PASS_SOURCE_WITH_SCOPE",
+  "reviewer": "general_ndu_solver",
+  "mandatory_findings": [],
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "principal_source": {
+    "blob": "41d4388d83d1c0060159558df5f61e3a50f1a587",
+    "bytes": 12439,
+    "sha256": "468d68ffe7562c40d9adc1532c2c718f2b9156658e144f73fcf165ee5e2c5e81",
+    "lines": 211
+  },
+  "packet": {
+    "blob": "803009d33e929da8868eeb92e186f911720d9431",
+    "bytes": 804583,
+    "sha256": "1c16ee545f59a8941f6d65dcf3245eb25a86de012363a86b8112106f0678adbf"
+  },
+  "original_science": {
+    "blob": "973e8976932657d07e6c25d16999e67f7906b37c",
+    "bytes": 663349,
+    "sha256": "a21948ee3b2a0b01a28cc00c91ec3c97a914bc5bf4f7593b409947fd7c33ea76"
+  },
+  "reviewed_full_text": [
+    "transport/result_checks.py",
+    "transport/actions_io.py",
+    "transport/route_support.py",
+    "BUILD_RUN.py",
+    "SCIENCE_WRITER_CONTRACT_V1.json",
+    "q_contract.py",
+    "q_run.py",
+    "q_candidate.py",
+    "q_reference.py",
+    "q_capture.py",
+    "q_store.py",
+    "q_entry.py",
+    "q_admission.py",
+    "q_bounds.py",
+    "q_clock.py",
+    "q_failure.py"
+  ],
+  "qualification_namespace": "science/science_repo/fixed_law_probability_qualification_v1",
+  "additional_scope": "Scientific actions_io error_record read for schema correspondence; prior qualification/source acceptance reused without claiming new independent numeric review.",
+  "checks": [
+    {
+      "id": "C01",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "topic": "Independent scope",
+      "finding": "New transport checker independently reviewed; original harness authored by reviewer, so its old mathematics is not reclassified as a fresh independent review."
+    },
+    {
+      "id": "C02",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "topic": "Direct result schema",
+      "finding": "Schema and direct candidates/state fields match q_run/q_entry:20 attempts,10 returns,10 refusals,17 optimize and3 evaluate entries."
+    },
+    {
+      "id": "C03",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "topic": "Bounded inventory",
+      "finding": "Literal168-name domain,192-file and8 MiB science caps; failure file rejected for success; dynamic actual count not assumed167."
+    },
+    {
+      "id": "C04",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "topic": "Canonical originals",
+      "finding": "Inspected JSON is bounded-read and compared to canonical raw bytes; existing no-symlink path/pin primitives apply."
+    },
+    {
+      "id": "C05",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "topic": "Writer contract",
+      "finding": "20 names,10 first-refusal type/messages, five anchors and point caps match q_contract; generated literal-source/RUN pins agree."
+    },
+    {
+      "id": "C06",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "topic": "Typed counters",
+      "finding": "Sorted unique typed mapping keys and canonical <=4096-bit integer strings are read without scientific imports."
+    },
+    {
+      "id": "C07",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "topic": "Candidate links",
+      "finding": "All four case originals bind ordinal/name and original input/entry identities."
+    },
+    {
+      "id": "C08",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "topic": "Fixed inputs",
+      "finding": "Original freeze,1/2^40 tolerance and phase deadline match; only R10 uses deadline0."
+    },
+    {
+      "id": "C09",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "topic": "Refusals",
+      "finding": "Saved exact original first-error type/message match declared rejection, with zero numerical library delta."
+    },
+    {
+      "id": "C10",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "topic": "Returns",
+      "finding": "Positives require returned=True and no original exception; expected refusal remains separate from qualification failure."
+    },
+    {
+      "id": "C11",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "topic": "Secondary diagnostics",
+      "finding": "Per-case secondary flags and top-level error journal must be clear. Original V2 failure-state retention remains unchanged."
+    },
+    {
+      "id": "C12",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "topic": "Work sums",
+      "finding": "Reserved,attempted,metered,by-kind and library work are summed from original CHECK records and compared to totals."
+    },
+    {
+      "id": "C13",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "topic": "84-member seal",
+      "finding": "80 case files plus fixtures/import/source/resource originals all match before the reference phase."
+    },
+    {
+      "id": "C14",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "topic": "Reference order",
+      "finding": "All reference entries occur after saved candidate returns; source places oracle import after durable full-seal verification."
+    },
+    {
+      "id": "C15",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "topic": "Dynamic names",
+      "finding": "Actual completed-point counts generate only their point triples; exactly five declared anchor triples are added. Zero-point cases create none."
+    },
+    {
+      "id": "C16",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "topic": "Reference fields",
+      "finding": "Saved entry/return/check fields and input/reference links match q_reference writers."
+    },
+    {
+      "id": "C17",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "topic": "Reference counts",
+      "finding": "Actual calls=points+5,points<=20,backups<=22,roots<=27,h evaluations=280*roots<=7560; upper caps are not asserted as actual."
+    },
+    {
+      "id": "C18",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "topic": "Backup crosslink",
+      "finding": "Original inverse_calls sum equals original reference mathematical-backup count; heterogeneous work units are otherwise kept separate."
+    },
+    {
+      "id": "C19",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "topic": "Numeric scope",
+      "finding": "Tolerance1e-65 and outward_roundoff_proof=False remain unchanged; the metadata reader performs no roots or reference reconstruction."
+    },
+    {
+      "id": "C20",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "topic": "NULL scope",
+      "finding": "Every-search-gap-closed staysFalse; natural calibration and online planning fee stayNone; model/train/FD counts stay0; DENY_ALL remains."
+    },
+    {
+      "id": "C21",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "topic": "Source closure",
+      "finding": "SOURCE_BEFORE/AFTER match50 frozen science payloads and exact RUN source-root/freeze."
+    },
+    {
+      "id": "C22",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "topic": "Resources/clock",
+      "finding": "Original CPU0,512 MiB AS,4 MiB FSIZE and unknown host fee match writers; persistent240/270-second clock fields are checked."
+    },
+    {
+      "id": "C23",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "topic": "Final exit",
+      "finding": "Qualification/manifest are explicitly before-final-exit; postflush/disarm gates and outer exit0/delivery remain required."
+    },
+    {
+      "id": "C24",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "topic": "Inclusive manifest",
+      "finding": "Dynamic complete-name equality and final count/bytes including manifest agree with q_store."
+    },
+    {
+      "id": "C25",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "topic": "Science inheritance",
+      "finding": "All54 original science artifacts are byte-identical; no cases,thresholds,work caps or failure behavior changed."
+    },
+    {
+      "id": "C26",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "topic": "Dependency schemas",
+      "finding": "Transport actions_io error schema is not confused with scientific error_record, which records the original error message."
+    },
+    {
+      "id": "C27",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "topic": "Metadata identities",
+      "finding": "All74 delivered texts,70 outer-freeze rows,50 science-freeze rows and three RUN links are exact."
+    },
+    {
+      "id": "C28",
+      "status": "PASS_SOURCE_WITH_SCOPE",
+      "topic": "Review limit",
+      "finding": "No actual environment/process/results/archive observed. Complete transport and actual acceptance remain ROOT/Runtime responsibilities."
+    }
+  ],
+  "identity_summary": {
+    "packet_files": 74,
+    "inherited_science_files": 54,
+    "outer_freeze_files": 70,
+    "science_freeze_files": 50,
+    "run_links": 3,
+    "allowed_names": 168,
+    "normal_maximum": 167,
+    "pre_reference_seal": 84,
+    "all_exact": true
+  },
+  "acceptance": "Accept checker source for ROOT complete transport gate; no execution authorization or actual-result claim.",
+  "execution": {
+    "AST": 0,
+    "imports": 0,
+    "fixtures": 0,
+    "candidate": 0,
+    "reference": 0,
+    "reader": 0,
+    "provider": 0,
+    "git_refs": 0
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "schema": "hepta.cell.r9-independent-exact-review.v1",
+  "source_commit": "f01bb23699b245175e4946e4be137035b1bcd5f0",
+  "compiler_sha256": "95604a7372aed202d00fecc6be15937b025d8c37cf6fcc738d0a43949d2adebd",
+  "checks": {
+    "compiler_bytes_and_sha_match_status": true,
+    "python_ast_valid": true,
+    "positive_margin": true,
+    "rate_box": true,
+    "weighted_uniform_contraction": true,
+    "root_all_box_margin": true,
+    "protected_edit_norm": true,
+    "counterexample_preserves_rate_box": true,
+    "unshifted_noisy_first_cycle_bound_fails": true,
+    "shifted_noise_floor_covers_counterexample": true
+  },
+  "all_checks": true,
+  "rate_box": [
+    "245/4299",
+    "265/303"
+  ],
+  "lipschitz": "4322271250000/53060661801",
+  "q": "8644542500/53060661801",
+  "root_box_margin": "3809/4299000",
+  "counterexample": {
+    "map": "T(x1,x2)=(1/4+x2/2,1/4+x1/2)",
+    "box": "[0,1]^2",
+    "q": "1/2",
+    "B": 2,
+    "delay": 0,
+    "initial": "(1/2,1/2)",
+    "per_coordinate_error": "1/10",
+    "after_one_cycle": [
+      "3/5",
+      "13/20"
+    ],
+    "actual_error": "3/20",
+    "unshifted_claimed_error": "1/10",
+    "noise_floor": "1/5"
+  },
+  "corrected_envelope": "S=epsilon/(1-q); M0=max(0,E_initial-S); E_k=S+q^k*M0",
+  "new_ode_or_financial_or_network_forward_calls": 0,
+  "note": "Counterexample is exact algebra on a fixed affine contraction; not HCSN network execution."
+}

@@ -1230,6 +1230,7 @@ mod tests {
     use crate::config::NetworkMode;
     use crate::config::NetworkProxyConfig;
     use crate::runtime::network_proxy_state_for_policy;
+    use crate::runtime::network_proxy_state_with_example_dns;
     use pretty_assertions::assert_eq;
     use rama_http::Method;
     use rama_http::Request;
@@ -1251,7 +1252,7 @@ mod tests {
             policy.set_allowed_domains(vec!["example.com".to_string()]);
             policy
         };
-        let state = Arc::new(network_proxy_state_for_policy(policy));
+        let state = Arc::new(network_proxy_state_with_example_dns(policy));
         state.set_network_mode(NetworkMode::Limited).await.unwrap();
 
         let req = Request::builder()
@@ -1304,7 +1305,9 @@ mod tests {
 
     #[tokio::test]
     async fn http_connect_accept_passes_environment_id_to_decider() {
-        let state = Arc::new(network_proxy_state_for_policy(NetworkProxyConfig::default()));
+        let state = Arc::new(network_proxy_state_with_example_dns(
+            NetworkProxyConfig::default(),
+        ));
         let seen_environment_id = Arc::new(Mutex::new(None));
         let decider: Arc<dyn NetworkPolicyDecider> = Arc::new({
             let seen_environment_id = seen_environment_id.clone();

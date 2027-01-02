@@ -1,0 +1,100 @@
+{
+  "schema": "hepta.gaussian-packed.fixed-base-result.r3",
+  "base_commit": "e6d6f5762658bcf672ebe6f77546613b0cd2b2e8",
+  "final_source_sha256": "bc7b68dec40f9981578b6b524ae9751940280dfa7b531d0793d9aa687d8e7ab2",
+  "formal_rebound_build": {
+    "status": "complete_locked_production_build_passed",
+    "compiler_commit": "dc7c2d68440cc030426054e19665b6f20a85290a",
+    "compiler_sha256": "515c38463d19e40c88f136b70386902d5dfc9b6cc7ca8ddd2f18bee7a702aa3a",
+    "modules_built": 191,
+    "platform_components_built": 2,
+    "source_sha256": "522c41deeb3846e587ccc004b846cc3a1fcbfd97d794b6d45b45146002c564f4",
+    "toolchain_sha256": "d1a108039a9be5ca6c693a9abe12f7ad10ff41512789175165d342c38799fcf5",
+    "build_report_sha256": "7f4ae050690007e12377cbe1230fb093aa947e1a205a4c488f58872f5cd2d233",
+    "candidate_VM_calls": 0,
+    "candidate_native_calls": 0,
+    "business_owner_calls": 0,
+    "elapsed_before_result": 45.85192128500057,
+    "costs": {
+      "children_system_seconds": 3.755505,
+      "children_user_seconds": 18.056678,
+      "maxrss_children_KiB_not_aggregate": 110932,
+      "maxrss_parent_KiB": 58748,
+      "self_system_seconds": 8.525267,
+      "self_user_seconds": 13.810108
+    },
+    "outer_exit": 0,
+    "bootstrap_generations": 3,
+    "owned_link_sha256": "05fc4a25f1244c3dd44a2a8463df8e3c5d271f7baa648192645b16763b3f7922",
+    "same_Gaussian_object_and_archive_bytes_as_r2": true
+  },
+  "original_rust_r0": {
+    "outer_exit": 1,
+    "command_exit": 100,
+    "tests_run": 530,
+    "passed": 529,
+    "failed": 1,
+    "nextest_skipped": 1,
+    "junit_skipped": 0,
+    "skip_function": "saved_e64_unit_words_pass_existing_stem_and_one_shared_call_per_packet",
+    "skip_reason": "requires the original E64 private ZIP fixture and its accepted whole SHA256",
+    "cause": "NaN fixture wrote opaque packed offset 96 instead of numeric p offset 160",
+    "test_reported_seconds": 34.029,
+    "command_elapsed_seconds": 58.864899764,
+    "preserved_as_failed": true
+  },
+  "intermediate_failures": [
+    {
+      "stage": "recovery_r1",
+      "outer_exit": 1,
+      "reason": "helper autolint correctly invalidated old link source identity",
+      "focused_tests": 0,
+      "Gaussian_native_calls": 0
+    },
+    {
+      "stage": "recovery_r2",
+      "outer_exit": 1,
+      "reason": "test-only clone autolint correctly invalidated exact source snapshot",
+      "focused_tests": 0,
+      "Gaussian_native_calls": 0
+    }
+  ],
+  "focused_recovery_r3": {
+    "status": "focused_fixture_recovery_passed",
+    "scoped_fix_exit": 0,
+    "focused_test_exit": 0,
+    "focused_tests": 1,
+    "focused_passed": 1,
+    "actual_new_native_rejections": 4,
+    "full_suite_rerun": false,
+    "new_HIA_compile_calls": 0,
+    "production_source_changes": 0,
+    "elapsed_before_result": 13.672268244001316,
+    "outer_exit": 0,
+    "fmt_exit": 0,
+    "fmt_check_exit": 0,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "retries": 0,
+    "rejections": [
+      "truncated",
+      "reserved",
+      "numeric",
+      "terminal"
+    ],
+    "output_unchanged_each": true,
+    "test_reported_seconds": 0.006,
+    "case_reported_seconds": 0.002,
+    "command_elapsed_seconds": 6.008740146,
+    "scoped_fix_elapsed_seconds": 5.005178984,
+    "junit_sha256": "11041b7c1a7fc6fd59b056c65fb54a3fd718c1fd93d4594f7a8ac38b56b033ae",
+    "result_sha256": "040ff8923d4fc64dbc42de98a24e4cba80833ccde5d0fc006975d95836f21f1e"
+  },
+  "limits": [
+    "fixed e6d plus overlay, not current-main/Phase qualification",
+    "original full suite failed; focused recovery is separate",
+    "calloc NULL reaches native trap; four normal rejection returns do not establish OOM recovery",
+    "business owner, adoption and journal atomicity not qualified"
+  ]
+}

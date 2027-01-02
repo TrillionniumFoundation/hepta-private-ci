@@ -150,6 +150,67 @@ impl AgentdObjectiveInputOwnerV1 {
         Ok(value)
     }
 
+    /// Resolve the actual immutable publication without requiring a runtime
+    /// run or a subsequently prepared context. This remains a bounded scan of
+    /// the existing owner; no caller can insert an observation through it.
+    pub(crate) fn get_by_publication(
+        &self,
+        publication: Digest32,
+    ) -> Result<Option<AgentdObservedObjectiveInputV1>, AgentdError> {
+        let state = self.state.lock().map_err(|_| invalid("owner poisoned"))?;
+        let mut matches = state
+            .rows
+            .values()
+            .filter(|row| row.record_digest == publication);
+        let value = matches.next();
+        if matches.next().is_some() {
+            return Err(invalid("ambiguous publication"));
+        }
+        Ok(value.cloned())
+    }
+
+    /// Initial forward selector. Snapshot Arc-backed immutable records under
+    /// the existing bounded lock, then decode outside it. Ambiguity is an error,
+    /// never a choice of the newest or an arbitrary run for the same Objective.
+    pub(crate) fn get_for_objective(
+        &self,
+        objective_id: &str,
+        revision: u64,
+        publication: Option<Digest32>,
+    ) -> Result<Option<AgentdObservedObjectiveInputV1>, AgentdError> {
+        let rows = {
+            let state = self.state.lock().map_err(|_| invalid("owner poisoned"))?;
+            state
+                .rows
+                .values()
+                .filter(|row| publication.is_none_or(|pin| row.record_digest == pin))
+                .cloned()
+                .collect::<Vec<_>>()
+        };
+        let mut selected = None;
+        for row in rows {
+            if row.record.disposition
+                != codex_hepta_learning_ledger::RunStartObjectiveDispositionV1::Compiled
+            {
+                continue;
+            }
+            let decoded = codex_hepta_objective::decode_objective_function_v1(
+                &row.record.objective_function_v1_bytes,
+            )
+            .map_err(|_| invalid("canonical Objective protocol"))?;
+            if decoded.protocol_digest() != row.record.objective_function_v1_digest {
+                return Err(invalid("Objective protocol digest"));
+            }
+            if decoded.objective_id() == objective_id && decoded.revision() == revision {
+                if selected.is_some() {
+                    return Err(invalid("ambiguous Objective publication"));
+                }
+                selected = Some(row);
+            }
+        }
+        Ok(selected)
+    }
+
     // Visible only to the parent ObjectiveRuntime module, after real AuthBus
     // verification, durable publication/readback and current trust revalidation.
     pub(super) fn observe(

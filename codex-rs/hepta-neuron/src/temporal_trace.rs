@@ -14,6 +14,10 @@ use crate::cell_kernel::sealed;
 
 const H: i64 = 8 * (1 << 24);
 
+#[cfg(feature = "hia-native")]
+#[path = "temporal_trace_native.rs"]
+mod native;
+
 /// Implicit-Euler low-pass trace: x' = (tau*x + dt*drive)/(tau+dt), dividing
 /// toward zero. A new lineage starts at its first drive. This discrete solver
 /// does not claim exact continuous-time or subdivision invariance.
@@ -193,6 +197,7 @@ impl CellKernelV1 for TemporalTraceConfigV1 {
         {
             return Err(CellExecutionError::StateTransitionRejected);
         }
+        #[cfg(not(feature = "hia-native"))]
         let trace_q24: Vec<i64> = match previous {
             None => input.drive_q24.clone(),
             Some(prior) => {
@@ -210,14 +215,22 @@ impl CellKernelV1 for TemporalTraceConfigV1 {
                     .collect()
             }
         };
+        #[cfg(not(feature = "hia-native"))]
         let prediction_error_q24 = trace_q24
             .iter()
             .zip(&input.prediction_q24)
             .map(|(&trace, &prediction)| (trace - prediction).abs())
             .sum::<i64>()
             / self.width as i64;
+        #[cfg(not(feature = "hia-native"))]
         let active_fraction_ppm =
             (trace_q24.iter().filter(|&&value| value > 0).count() * 1_000_000 / self.width) as u32;
+        #[cfg(feature = "hia-native")]
+        let native::NumericTrace {
+            trace_q24,
+            prediction_error_q24,
+            active_fraction_ppm,
+        } = native::step(self, input, previous)?;
         let mut binding = input.ndu_digest.as_array().to_vec();
         binding.extend_from_slice(input.input_digest.as_array());
         for value in input.drive_q24.iter().chain(&input.prediction_q24) {

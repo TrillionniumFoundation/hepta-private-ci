@@ -1,0 +1,23 @@
+//! Thin child access to the complete original private helpers.
+use super::Digest32;
+use super::PlanCandidateV1;
+
+pub fn digest(candidates: &[PlanCandidateV1]) -> Digest32 {
+    super::digest_candidates(candidates)
+}
+
+pub fn length_prefix(value: usize) -> Vec<u8> {
+    let mut bytes = Vec::new();
+    super::push_len(&mut bytes, value);
+    bytes
+}
+
+#[cfg(feature = "hia-native")]
+pub fn capture(candidates: &[PlanCandidateV1]) -> Result<Vec<u8>, Box<dyn std::error::Error>> {
+    super::candidate_digest_native::admission_probe::capture(candidates)
+}
+
+#[cfg(feature = "hia-native")]
+pub fn admit_sample(sample: &[u8]) -> Result<u8, Box<dyn std::error::Error>> {
+    super::candidate_digest_native::admission_probe::admit_sample(sample)
+}

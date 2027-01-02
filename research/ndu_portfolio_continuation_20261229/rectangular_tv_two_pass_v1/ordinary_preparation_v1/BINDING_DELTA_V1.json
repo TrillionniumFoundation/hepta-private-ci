@@ -1,0 +1,284 @@
+{
+  "schema": "hepta.ordinary-two-pass.binding-delta.v1",
+  "status": "SOURCE_ONLY_PENDING_ROOT_PREPARATION_REVIEW",
+  "science_packet": {
+    "git_blob": "5a7b37f393ae2aa7c018eb5c58fa8931920dc56b",
+    "bytes": 1169648,
+    "sha256": "e5c7631a74eeb3c036e144f24f3f641394afe9b82f77b79cadbd6aedced69ef3",
+    "lines": 1587
+  },
+  "source_map": {
+    "git_blob": "0cf58b0d463c75fde59b297aed5c6189de4c3973",
+    "bytes": 67960,
+    "sha256": "bbc889a27440170c5394cedf72c477205c6a70dc9d8872b96cebbf6d582cb117",
+    "lines": 1456
+  },
+  "source_acceptance": {
+    "git_blob": "cdf68cd7c5c62922241c0e4ed592cee7bc19e2da",
+    "bytes": 9170,
+    "sha256": "a39f6822c31404b6461df7fc19b9ba630023b0c43fd92d096ff6675767328071",
+    "lines": 146
+  },
+  "parent_preparation": {
+    "git_blob": "9fadef9424bb886ea605c7f2a873ea4fb4830538",
+    "bytes": 964615,
+    "sha256": "3d1292bb98b5f6e20943842d807c110094455eae1ade0a80adde7c1278392079",
+    "lines": 1227
+  },
+  "parent_preparation_acceptance": {
+    "git_blob": "b874e70f5b11942a1637f2a93607f96d18c05aa7",
+    "bytes": 6460,
+    "sha256": "3d1402bc22fdf9f99a4b680e1174c87895e726298c75ffd099246fa8fddcf861",
+    "lines": 125
+  },
+  "input": {
+    "before": {
+      "bytes": 907696,
+      "sha256": "f7122db0681e6babf8b35a0ead0629b651207ded4b5008f866da95ef46cf4419",
+      "git_blob": "5f74f105ce53b8a3740d6ebbe98b89643b794b50",
+      "lines": 1018
+    },
+    "after": {
+      "path": "PREPARATION_INPUT_V1.json",
+      "bytes": 1191759,
+      "sha256": "0e497443a569695c812a42d1d9fc52da74803c0c2526c037e69ada39824a9c06",
+      "lines": 1272,
+      "git_blob": "a7101246bfb23637012174035260b2d256ba4ece"
+    },
+    "body_serialization": "JSON.stringify(input,null,2) plus final LF; complete fixed UTF8 source literals",
+    "old_cap_bytes": 1048576,
+    "new_cap_bytes": 2097152
+  },
+  "launcher": {
+    "before": "3c3e51cc3a722e24e781760abc79e6c2320fa9be",
+    "after": "a108efa79c0d9e592dffbdc88eae26d767a7a017",
+    "changed_lines": [
+      124,
+      255
+    ],
+    "changes": [
+      {
+        "line": 124,
+        "before": "    if len(entries) > 111 or sum(row[\"bytes\"] for row in entries) > 4 << 20:",
+        "after": "    if len(entries) > 137 or sum(row[\"bytes\"] for row in entries) > 4 << 20:"
+      },
+      {
+        "line": 255,
+        "before": "                or not any(line.startswith(\"Ran 8 tests in \") for line in lines)",
+        "after": "                or not any(line.startswith(\"Ran 9 tests in \") for line in lines)"
+      }
+    ],
+    "summary": "Two exact literal changes only:111 to137 originals and Ran8 to Ran9."
+  },
+  "builder": {
+    "before": "ff4300bfd6e6aabd319c424328edd03b7ef2905f",
+    "after": "5ce7fdf8c35c5c2a3df5b5bf14afcd718eed562c",
+    "changed_lines": [
+      8,
+      10,
+      44,
+      49,
+      64
+    ],
+    "changes": [
+      {
+        "line": 8,
+        "before": "base=Path(\"/tmp/ndu-ordinary-pstar-refinement-preparation-ca8ebade3ce1-v1\")",
+        "after": "base=Path(\"/tmp/ndu-ordinary-two-pass-preparation-ca8ebade3ce1-v1\")"
+      },
+      {
+        "line": 10,
+        "before": "if len(raw_input)>1<<20: raise ValueError(\"INPUT_CAP\")",
+        "after": "if len(raw_input)>2<<20: raise ValueError(\"INPUT_CAP\")"
+      },
+      {
+        "line": 44,
+        "before": "    if roots != [\"science_repo\",\"basis/rectangular_tv_gap_source_v1/science_repo\",\"basis/rectangular_tv_gap_source_v1/basis/rectangular_tv_joint_bounded_source_v1/science_repo\",\"basis/rectangular_tv_gap_source_v1/basis/approximate_inner_gap_source_v1/science_repo\"]: raise ValueError(\"IMPORT_ROOTS\")",
+        "after": "    if roots != [\"science_repo\",\"basis/rectangular_tv_p0_refinement_source_v1/basis/rectangular_tv_gap_source_v1/science_repo\",\"basis/rectangular_tv_p0_refinement_source_v1/basis/rectangular_tv_gap_source_v1/basis/rectangular_tv_joint_bounded_source_v1/science_repo\",\"basis/rectangular_tv_p0_refinement_source_v1/basis/rectangular_tv_gap_source_v1/basis/approximate_inner_gap_source_v1/science_repo\"]: raise ValueError(\"IMPORT_ROOTS\")"
+      },
+      {
+        "line": 49,
+        "before": "    elif task[\"entry_mode\"]==\"MODULE_UNITTEST\" and (task[\"test_module\"],task[\"test\"]) == (\"test_refinement\",\"tests/test_refinement.py\"):",
+        "after": "    elif task[\"entry_mode\"]==\"MODULE_UNITTEST\" and (task[\"test_module\"],task[\"test\"]) == (\"test_two_pass\",\"tests/test_two_pass.py\"):"
+      },
+      {
+        "line": 64,
+        "before": "            \"source_single_file_bytes\":2<<20,\"expanded_archive_bytes\":4<<20,\"archive_originals\":111,",
+        "after": "            \"source_single_file_bytes\":2<<20,\"expanded_archive_bytes\":4<<20,\"archive_originals\":137,"
+      }
+    ],
+    "summary": "Five exact physical lines only: fresh prep root, explicit2MiB input cap, four exact import roots, exact module/file guard, and137-original RUN binding."
+  },
+  "supervisor": {
+    "git_blob": "4d631fc1e7190986d2f28c96ec6970544e095f9e",
+    "byte_identical": true
+  },
+  "entry": {
+    "before": {
+      "mode": "FILE_MAIN",
+      "file": "tests/test_refinement.py",
+      "module_label": "test_refinement",
+      "class": "RefinementTests",
+      "method_count": 8,
+      "import_roots": [
+        "science_repo",
+        "basis/rectangular_tv_gap_source_v1/science_repo",
+        "basis/rectangular_tv_gap_source_v1/basis/rectangular_tv_joint_bounded_source_v1/science_repo",
+        "basis/rectangular_tv_gap_source_v1/basis/approximate_inner_gap_source_v1/science_repo"
+      ]
+    },
+    "after": {
+      "mode": "FILE_MAIN",
+      "file": "tests/test_two_pass.py",
+      "module_label": "test_two_pass",
+      "class": "TwoPassTests",
+      "method_count": 9,
+      "methods": [
+        "test_budget_before_complete_pass_keeps_all_selected_rows",
+        "test_composite_final_cancel_keeps_the_complete_provisional_result",
+        "test_fixed_only_graph_still_evaluates_one_complete_model",
+        "test_illegal_nominal_row_is_rejected_before_any_leaf",
+        "test_invalid_full_rhs_upper_precedes_every_point_inverse_call",
+        "test_late_point_cancel_keeps_the_returned_point_and_library_work",
+        "test_outer_gap_cancel_keeps_a_complete_returned_gap",
+        "test_shared_node_zero_axis_and_unequal_depth_keep_all_rows",
+        "test_single_complete_model_retains_paid_zero_and_shared_leaves"
+      ],
+      "import_roots": [
+        "science_repo",
+        "basis/rectangular_tv_p0_refinement_source_v1/basis/rectangular_tv_gap_source_v1/science_repo",
+        "basis/rectangular_tv_p0_refinement_source_v1/basis/rectangular_tv_gap_source_v1/basis/rectangular_tv_joint_bounded_source_v1/science_repo",
+        "basis/rectangular_tv_p0_refinement_source_v1/basis/rectangular_tv_gap_source_v1/basis/approximate_inner_gap_source_v1/science_repo"
+      ]
+    },
+    "existing_main_guard_preserved": true,
+    "filtered_exact_file": true,
+    "no_old_suite_discovery": true
+  },
+  "fresh_binding": {
+    "preparation_root": {
+      "before": "/tmp/ndu-ordinary-pstar-refinement-preparation-ca8ebade3ce1-v1",
+      "after": "/tmp/ndu-ordinary-two-pass-preparation-ca8ebade3ce1-v1"
+    },
+    "task_root": {
+      "before": "/tmp/ndu-rectangular-tv-pstar-ordinary8-ca8ebade3ce1-v1",
+      "after": "/tmp/ndu-rectangular-tv-two-pass-ordinary9-ca8ebade3ce1-v1"
+    },
+    "request_id": {
+      "before": "ndu-rectangular-tv-pstar-ordinary8-ca8ebade3ce1-v1",
+      "after": "ndu-rectangular-tv-two-pass-ordinary9-ca8ebade3ce1-v1"
+    },
+    "current_filesystem_probe": false,
+    "current_concrete_RUN_created": false
+  },
+  "source": {
+    "runtime_generation": "c8e6fd570335dfb15decbb3d5955c3374b4c98ec40c7654f140d770a5f595a62",
+    "original123_file_bodies_and_declared_identity_fields_unchanged": true,
+    "inherited94_file_bodies_and_declared_identity_fields_unchanged": true,
+    "complete_parent_preparation_retained_at": "9fadef9424bb886ea605c7f2a873ea4fb4830538",
+    "previous_preparation_extra_peer_files": "Remain in the immutable accepted parent preparation; they are not part of the original123 source packet and are not added to this exact126 execution set.",
+    "staging_row_scope": {
+      "unchanged_fields": [
+        "path",
+        "text",
+        "bytes",
+        "sha256",
+        "git_blob",
+        "lines"
+      ],
+      "metadata_adapter": "Original structured origin metadata is represented by the staging label original123_exact; full original metadata remains in the immutable source packet/map/freeze.",
+      "JSON_row_object_identity_claimed": false
+    }
+  },
+  "algorithm": {
+    "accepted_two_pass_sources_unchanged": true,
+    "original_work_limit": 100000000,
+    "point_inverse_reservation": 100000,
+    "original_full_inverse_reservation": 200000,
+    "original_Gap_limit": 128,
+    "original_Gap_seconds": 5,
+    "original_test_class_shared_deadline_seconds": 300,
+    "all_component_reservation_upper": 78814264,
+    "all_admitted_shapes_guaranteed_to_return": false,
+    "outer_supervisor_remains20_seconds": true,
+    "original_source_call_ledger_blob": "8902d9f9203e107e144c906221ec09126d9cbeb9",
+    "source_planned_counts": {
+      "source_planned_ordinary_methods": 9,
+      "public_evaluate_attempts": 8,
+      "expected_public_returns": 3,
+      "expected_public_failures": 5,
+      "private_rhs_gate_calls": 1,
+      "private_rhs_gate_expected_rejections": 1,
+      "leaf_returns": 14,
+      "nominal_attempts": 8,
+      "nominal_returns": 7,
+      "selected_returns": 7,
+      "extrema_calls": 7,
+      "probability_enclosures": 28,
+      "point_inverse_entries": 8,
+      "point_raw_returns": 8,
+      "full_inverse_entries": 6,
+      "inverse_entries": 14,
+      "lower_wrapper_completions": 7,
+      "inverse_wrapper_completions": 13,
+      "full_backups": 6,
+      "phi_calls": 20,
+      "moments": 26,
+      "gap_public_attempts": 5,
+      "gap_local_returns": 5,
+      "gap_outer_returns": 4,
+      "gap_operations": 260,
+      "gap_checkpoints": 530,
+      "original_work_limit": 100000000,
+      "point_inverse_reservation": 100000,
+      "original_full_inverse_reservation": 200000,
+      "original_Gap_limit": 128,
+      "original_Gap_seconds": 5,
+      "all_component_reservation_upper": 78814264,
+      "actual_library_counts": {
+        "h": null,
+        "cosh": null,
+        "log": null,
+        "isqrt": null
+      },
+      "reference_calls": 0,
+      "model_calls": 0,
+      "native_calls": 0,
+      "old_suite_invocations": 0,
+      "call_trace_instrumentation_added": false,
+      "planned_counts_not_dynamic_measurements": true,
+      "original_ledger_blob": "8902d9f9203e107e144c906221ec09126d9cbeb9"
+    },
+    "measured_call_counts": null
+  },
+  "count_change": {
+    "source_before": 100,
+    "source_after": 126,
+    "normal_premanifest": 135,
+    "normal_archive": 136,
+    "old_premanifest": 111,
+    "new_premanifest": 137,
+    "new_total": 138
+  },
+  "resource_scope": "Only preparation input envelope and finite archive member counts change. All CPU/AS/time/source-byte/archive-byte/ZIP-byte caps remain unchanged.",
+  "future_routing": {
+    "all_route_maximum": 1,
+    "prior": 0,
+    "automatic_retries": 0,
+    "executor": "Runtime only",
+    "preparation_acceptance_required": true
+  },
+  "actual": {
+    "Python_AST": 0,
+    "BUILD": 0,
+    "imports": 0,
+    "tests": 0,
+    "candidate": 0,
+    "reference": 0,
+    "inverse": 0,
+    "model": 0,
+    "native": 0,
+    "compute_provider": 0,
+    "Git_refs": 0
+  }
+}

@@ -1,0 +1,284 @@
+{
+  "schema": "hepta.hcsn.native-public-recovery-result.v1",
+  "status": "passed",
+  "scope": "Independent finite recovery validation of authored F32 editing, native Q30 arithmetic, and model/state binding. This is not evidence of new task generalization.",
+  "recovery": {
+    "original_temporary_artifacts_lost": true,
+    "source_rebuilt": true,
+    "prior_438_call_pass_inherited": false,
+    "prior_35_call_artifacts_recreated": false,
+    "p321_source_recovered_from_surviving_checkout": true,
+    "q30_graph_regenerated": true
+  },
+  "calls": {
+    "total_new_owned_native_calls": 95,
+    "groups": [
+      {
+        "name": "recovered_q30_kernel_qualification",
+        "owned_native_calls": 60,
+        "integer_reference_mismatches": 0,
+        "rejected_calls": 18,
+        "rejections_preserve_entire_state": true,
+        "tested_hypothesis_counts": [
+          1,
+          2,
+          12,
+          64
+        ]
+      },
+      {
+        "name": "end_to_end_recovery_integration",
+        "owned_native_calls": 35,
+        "p321_calls": 3,
+        "q30_forward_calls": 32,
+        "integer_reference_mismatches": 0
+      }
+    ],
+    "additional_frozen_admission_cases": 9,
+    "admission_cases_included_in_owned_count": false,
+    "admission_case_count_is_not_an_execution_count": true
+  },
+  "f32_edit": {
+    "parameter_count": 168,
+    "payload_bytes": 672,
+    "edited_hypotheses": [
+      3,
+      7,
+      11
+    ],
+    "hazard_edits": [
+      {
+        "hypothesis": 3,
+        "old_q16": 19661,
+        "new_q16": 16384
+      },
+      {
+        "hypothesis": 7,
+        "old_q16": 19661,
+        "new_q16": 16384
+      },
+      {
+        "hypothesis": 11,
+        "old_q16": 19661,
+        "new_q16": 16384
+      }
+    ],
+    "changed_word_count": 12,
+    "changed_word_indices": [
+      36,
+      37,
+      38,
+      39,
+      52,
+      53,
+      54,
+      55,
+      68,
+      69,
+      70,
+      71
+    ],
+    "p321_statuses": [
+      0,
+      13,
+      0
+    ],
+    "stale_rejection_preserves_payload": true,
+    "reverse_restores_all_bytes": true,
+    "actual_candidate_rebuilt_as_valid_belief": true,
+    "base_model_id": "ed3bb0b61218862191b93a6acf3ee8ca1be8c317f562a506d4e26d4d94ee9dff",
+    "candidate_model_id": "599c7608fe14c868f19f9954e97862791582327a78ac670a3084af4112a53cf0",
+    "base_payload_sha256": "c323c8496a2c167d5f6cc291f3aa05520185323600b2a9c0608134d306a8c62a",
+    "candidate_payload_sha256": "2601235b83f7d7eb68218e3728b8098f04085eef1bd17199e6df5ca2c2913343",
+    "restored_payload_sha256": "c323c8496a2c167d5f6cc291f3aa05520185323600b2a9c0608134d306a8c62a"
+  },
+  "q30_contract": {
+    "supported_hypothesis_count_min": 1,
+    "supported_hypothesis_count_max": 64,
+    "parameter_denominator": 65536,
+    "p_numerator_min": 1,
+    "p_numerator_max": 65535,
+    "h_numerator_min": 0,
+    "h_numerator_max": 32768,
+    "state_denominator": 1073741824,
+    "component_max": 1073741824,
+    "input_global_mass_max": 1073741824,
+    "observations": [
+      0,
+      1
+    ],
+    "first_observation_skips_transition": true,
+    "normalization": "one shared global normalizer across all hypotheses",
+    "likelihood_integer_sum_must_be_positive": true,
+    "cursor_bits": 32,
+    "cursor_max_rejects_increment": true,
+    "normal_error_returns_preserve_all_state_bytes": true,
+    "post_update_mass_deficit_bound_units": "2*K - 1"
+  },
+  "finite_precision_check": {
+    "models": 2,
+    "observations_per_model": 16,
+    "observations": [
+      1,
+      1,
+      1,
+      -1,
+      -1,
+      1,
+      -1,
+      -1,
+      -1,
+      1,
+      1,
+      -1,
+      1,
+      -1,
+      1,
+      1
+    ],
+    "integer_reference_mismatches": 0,
+    "f64_max_abs_error_gate": 0.00001,
+    "max_f64_abs_error": 3.972885976536583e-8,
+    "max_f64_l1_error": 2.4246402161034954e-7,
+    "max_mass_deficit_units": 16,
+    "latent_sign_disagreements": 0,
+    "max_base_candidate_output_difference": 0.01938555482774973,
+    "sequence_reused_for_recovery_validation": true,
+    "new_task_generalization_claim": false
+  },
+  "state_binding": {
+    "raw_kernel_contains_model_hash": false,
+    "wrapper_binds": [
+      "full_F32_model_identity",
+      "actual_Q16_config_identity",
+      "runtime_source_and_image_identity"
+    ],
+    "old_f64_model_checkpoint_rejected": true,
+    "cross_model_q30_checkpoint_rejected_before_native": true,
+    "cross_model_q30_state_rejected_before_native": true,
+    "q30_owned_call_count_before_and_after_binding_rejections": [
+      32,
+      32
+    ],
+    "runtime_id": "ebc0e359406211415ebdbbe300af3b5592f7c16c3d784f76bccfd18526550946",
+    "hashes_are_not_authentication": true
+  },
+  "artifacts": {
+    "p321_source": {
+      "bytes": 8720,
+      "sha256": "71b61f0b1e3b99183e7543f688ea76056ef1d58e0ffff5fc01cbb32b8bf61e7d"
+    },
+    "p321_image": {
+      "bytes": 22032,
+      "sha256": "bb9d73732aeace7d4f32a3810a81fd4bcb88e6ff25518cfd2a10e45ac455d8eb"
+    },
+    "q30_source": {
+      "bytes": 11716,
+      "sha256": "75845b9691abebc2fcd67df6a36e0b4b0ed4475999697d0e51e8c222f52182b8"
+    },
+    "q30_image": {
+      "bytes": 26216,
+      "sha256": "02ca650127fbeecf2e740ba2eaa281adb4ae1c7a60ee0378533108a5d815a6df"
+    },
+    "p321_image_matches_historical_hash": true,
+    "q30_image_matches_historical_hash": false,
+    "source_files": {
+      "BAYES_Q30_ABI_ZH.md": {
+        "sha256": "af89efadf2994da065b139e6be2adae3cc2047cd3b33a792f71111d4db634831",
+        "bytes": 3287
+      },
+      "README.md": {
+        "sha256": "e6989c277982493fa564c6d63894fcfc143670c1ffd5b8399227481e9ef32b27",
+        "bytes": 4215
+      },
+      "__init__.py": {
+        "sha256": "4156849814930f5c595a70b32cf441d9aaffdd55a0770db99de380b746b70830",
+        "bytes": 68
+      },
+      "bayes_q30.hepta": {
+        "sha256": "75845b9691abebc2fcd67df6a36e0b4b0ed4475999697d0e51e8c222f52182b8",
+        "bytes": 11716
+      },
+      "binding.py": {
+        "sha256": "52e2347bdeb7fc3f7475d4861c4963d348f53388508f06f9a266ce83ced92b7a",
+        "bytes": 5306
+      },
+      "build_bayes_q30.py": {
+        "sha256": "23f3103ba7809ee7e8ae2ab0b1d1cb453a37653fd90316ba9498e52e4212e4bf",
+        "bytes": 9382
+      },
+      "hia_loader.py": {
+        "sha256": "7f34a082452795a00bf285cf9f8b8680070b7bc829cc99451bb37b78afedca57",
+        "bytes": 1500
+      },
+      "integrate.py": {
+        "sha256": "f87fb22a73da1b31e92dbc5821df52aa0556acb23f0594a78a8444a8c32bb21f",
+        "bytes": 13233
+      },
+      "native_bayes_q30.py": {
+        "sha256": "49ac21a9c6deb3a9f464b3753cb9670c260c65010ab4070540bd98b960c99c31",
+        "bytes": 3793
+      },
+      "native_f32_patch_adapter.py": {
+        "sha256": "d310ae88f1a4fb9a5d2d9f4f99be26ea31deb438324c2b0d69fb174bbade10a1",
+        "bytes": 7385
+      },
+      "native_worker.py": {
+        "sha256": "489ec0d5737e02be075a4151d0eba63f2267e51dc911e798ccd8e02e1faf868b",
+        "bytes": 8092
+      },
+      "patch_f32.hepta": {
+        "sha256": "71b61f0b1e3b99183e7543f688ea76056ef1d58e0ffff5fc01cbb32b8bf61e7d",
+        "bytes": 8720
+      },
+      "qualify_bayes_q30.py": {
+        "sha256": "2b872a89307d8751eb4bc88faafbca2dfb6b4cac98d1803a018a2818c3c50382",
+        "bytes": 5933
+      }
+    },
+    "result_sha256": "0d72343c8b9681fbe4147ac5f600d2d9e2e3c859afe508acfc736f0296aa2bf7",
+    "manifest_sha256": "496b1ea0ee71969857d515426cf18667eb526634bf5f487439f3139fc7c830f9",
+    "kernel_qualification_result_sha256": "28afe6866ab05255d310fac27339cb65934c655688d1f47a93ed58fbf40458d3",
+    "hepta_commit": "0fa2a55377e7f13007f7b8eb22090e75788197ba"
+  },
+  "leases": {
+    "all_closed": true,
+    "checked_count": 3,
+    "checks": [
+      {
+        "experiment": "kernel_qualification",
+        "closed": true,
+        "active_count": 0,
+        "blocked_count": 0
+      },
+      {
+        "experiment": "f32_edit_integration",
+        "closed": true,
+        "active_count": 0,
+        "blocked_count": 0
+      },
+      {
+        "experiment": "q30_forward_integration",
+        "closed": true,
+        "active_count": 0,
+        "blocked_count": 0
+      }
+    ]
+  },
+  "execution": {
+    "platform": "Linux x86-64",
+    "compilation": "Python-hosted HIA direct encoder",
+    "arithmetic": "native HIA machine code",
+    "silent_python_fallback": false,
+    "training_calls": 0,
+    "gpu_calls": 0,
+    "production_model_activated": false
+  },
+  "limitations": [
+    "Q30 floor arithmetic is not byte-equivalent to continuous F64 or log-domain filtering.",
+    "Very small posterior components may disappear; no unlimited-horizon precision guarantee is established.",
+    "This integration requires symmetric Q16 transition/emission blocks and the canonical latent-sum readout.",
+    "Changing hazards changes outputs; this experiment does not establish improved task quality.",
+    "The native calls do not demonstrate independent child ownership, intelligence growth, or general autonomous RSI."
+  ]
+}

@@ -1,0 +1,2143 @@
+{
+  "schema": "hcsn.refined_bounded_actuator.qualification.v1",
+  "status": "passed",
+  "checks_total": 282,
+  "checks_passed": 282,
+  "checks_failed": 0,
+  "errors": [],
+  "source_freeze_sha256": "b8ab7b3bfb2170938e719ff8b4beba29d66d6ffdbb6fe15c66bef4f5faa135b1",
+  "inputs": [
+    {
+      "path": "bounded_feedback.py",
+      "bytes": 15597,
+      "sha256": "6557b2d8abb8c643c02fb90714f0d3e319f783569418c0a58d05bcfc3e193703",
+      "git_blob": "e7c438f5548ca4407d8e0bee2e26e9526563b1e3"
+    },
+    {
+      "path": "independent_reference.py",
+      "bytes": 10343,
+      "sha256": "556f3b0d95f35c5f189aca396ba10e0b71bebd5fe6f3aea3071526214d79e5e5",
+      "git_blob": "51308117b799cd5f5491af6b4e99e4ed479f0116"
+    },
+    {
+      "path": "refined_feedback.py",
+      "bytes": 21571,
+      "sha256": "e62ec986f8a336a3d9c4e6d1ba505efbbe331621908e55bfb23404da596cd629",
+      "git_blob": "56b2747c3b909c4ca5e4f85a8aedd46c6de89f32"
+    },
+    {
+      "path": "qualify_refined.py",
+      "bytes": 28121,
+      "sha256": "2a91eff3726f8104bf9639a139135aaab71651cf3ff80e6238525bafd91f8bed",
+      "git_blob": "0410ceca5beb410847fd156fcd5b4fed193708af"
+    },
+    {
+      "path": "REFINED_PROTOCOL.json",
+      "bytes": 4202,
+      "sha256": "ecc0c4ff32d2e899bbba84d7d4753ee1612eac82ac6ccad75fa57e0513321238",
+      "git_blob": "8a66c2784953c19590749e93b4368c39ca07e4ce"
+    }
+  ],
+  "calls_total": 144,
+  "calls_completed": 131,
+  "calls_rejected_or_failed": 13,
+  "science_cpu_seconds": 57.491794352,
+  "elapsed_seconds": 57.524531347,
+  "versions": {
+    "python": "3.12.16",
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "mpmath": "1.3.0"
+  },
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+  "github": {
+    "GITHUB_SHA": "7379f5c2084f835679cfbc71f4f07acddce15c8d",
+    "GITHUB_RUN_ID": "53253391173",
+    "GITHUB_RUN_ATTEMPT": "1"
+  },
+  "cost_scope": "CPU includes imports, oracle calls, candidate/reference solves and checks; excludes final JSON encoding and upload.",
+  "scientific_scope": "finite single-cell one-hit numerical refinement; no continuous certificate or owner adoption",
+  "checks": [
+    {
+      "name": "source_identity_bounded_feedback.py",
+      "passed": true,
+      "actual": {
+        "path": "bounded_feedback.py",
+        "bytes": 15597,
+        "sha256": "6557b2d8abb8c643c02fb90714f0d3e319f783569418c0a58d05bcfc3e193703",
+        "git_blob": "e7c438f5548ca4407d8e0bee2e26e9526563b1e3"
+      }
+    },
+    {
+      "name": "source_identity_independent_reference.py",
+      "passed": true,
+      "actual": {
+        "path": "independent_reference.py",
+        "bytes": 10343,
+        "sha256": "556f3b0d95f35c5f189aca396ba10e0b71bebd5fe6f3aea3071526214d79e5e5",
+        "git_blob": "51308117b799cd5f5491af6b4e99e4ed479f0116"
+      }
+    },
+    {
+      "name": "source_identity_refined_feedback.py",
+      "passed": true,
+      "actual": {
+        "path": "refined_feedback.py",
+        "bytes": 21571,
+        "sha256": "e62ec986f8a336a3d9c4e6d1ba505efbbe331621908e55bfb23404da596cd629",
+        "git_blob": "56b2747c3b909c4ca5e4f85a8aedd46c6de89f32"
+      }
+    },
+    {
+      "name": "source_identity_qualify_refined.py",
+      "passed": true,
+      "actual": {
+        "path": "qualify_refined.py",
+        "bytes": 28121,
+        "sha256": "2a91eff3726f8104bf9639a139135aaab71651cf3ff80e6238525bafd91f8bed",
+        "git_blob": "0410ceca5beb410847fd156fcd5b4fed193708af"
+      }
+    },
+    {
+      "name": "source_identity_REFINED_PROTOCOL.json",
+      "passed": true,
+      "actual": {
+        "path": "REFINED_PROTOCOL.json",
+        "bytes": 4202,
+        "sha256": "ecc0c4ff32d2e899bbba84d7d4753ee1612eac82ac6ccad75fa57e0513321238",
+        "git_blob": "8a66c2784953c19590749e93b4368c39ca07e4ce"
+      }
+    },
+    {
+      "name": "actual_cpu_limit",
+      "passed": true,
+      "actual": [
+        420,
+        420
+      ]
+    },
+    {
+      "name": "module_path_bounded_feedback",
+      "passed": true
+    },
+    {
+      "name": "module_path_refined_feedback",
+      "passed": true
+    },
+    {
+      "name": "module_path_independent_reference",
+      "passed": true
+    },
+    {
+      "name": "main_0_passive_finite",
+      "passed": true
+    },
+    {
+      "name": "main_0_passive_risk_box",
+      "passed": true
+    },
+    {
+      "name": "main_0_passive_energy_nonnegative",
+      "passed": true
+    },
+    {
+      "name": "main_0_passive_action_box",
+      "passed": true
+    },
+    {
+      "name": "main_0_passive_decomposition",
+      "passed": true,
+      "observed": 7.771561172376096e-16
+    },
+    {
+      "name": "main_0_passive_clock",
+      "passed": true
+    },
+    {
+      "name": "main_0_passive_explicit_positive",
+      "passed": true
+    },
+    {
+      "name": "main_0_passive_adjoint",
+      "passed": true,
+      "forward": {
+        "hit": 0.5472918239114436,
+        "upper_boundary_mass": 1.300902739222365e-22,
+        "surviving_mass": 0.45270817608857467,
+        "energy": 0.0,
+        "original_value": 0.05472918239114436,
+        "penalized_value": 0.7114793710848766,
+        "maximum_mass_error": 1.8207657603852567e-14,
+        "minimum_mass": 0.0,
+        "risk_difference": 1.1102230246251565e-16,
+        "energy_difference": 0.0,
+        "objective_difference": 6.938893903907228e-18,
+        "stage_count": 261,
+        "stage_duration_total": 0.75
+      }
+    },
+    {
+      "name": "main_0_passive_mass",
+      "passed": true,
+      "forward": {
+        "hit": 0.5472918239114436,
+        "upper_boundary_mass": 1.300902739222365e-22,
+        "surviving_mass": 0.45270817608857467,
+        "energy": 0.0,
+        "original_value": 0.05472918239114436,
+        "penalized_value": 0.7114793710848766,
+        "maximum_mass_error": 1.8207657603852567e-14,
+        "minimum_mass": 0.0,
+        "risk_difference": 1.1102230246251565e-16,
+        "energy_difference": 0.0,
+        "objective_difference": 6.938893903907228e-18,
+        "stage_count": 261,
+        "stage_duration_total": 0.75
+      }
+    },
+    {
+      "name": "main_0_maximum_finite",
+      "passed": true
+    },
+    {
+      "name": "main_0_maximum_risk_box",
+      "passed": true
+    },
+    {
+      "name": "main_0_maximum_energy_nonnegative",
+      "passed": true
+    },
+    {
+      "name": "main_0_maximum_action_box",
+      "passed": true
+    },
+    {
+      "name": "main_0_maximum_decomposition",
+      "passed": true,
+      "observed": 2.3314683517128287e-15
+    },
+    {
+      "name": "main_0_maximum_clock",
+      "passed": true
+    },
+    {
+      "name": "main_0_maximum_explicit_positive",
+      "passed": true
+    },
+    {
+      "name": "main_0_maximum_adjoint",
+      "passed": true,
+      "forward": {
+        "hit": 0.2742568998799742,
+        "upper_boundary_mass": 4.54523973451124e-19,
+        "surviving_mass": 0.7257431001200498,
+        "energy": 0.25025333347960715,
+        "original_value": 0.2776790234676046,
+        "penalized_value": 0.6067873033235736,
+        "maximum_mass_error": 2.4202861936828413e-14,
+        "minimum_mass": 0.0,
+        "risk_difference": 1.6653345369377348e-16,
+        "energy_difference": 9.992007221626409e-16,
+        "objective_difference": 1.0547118733938987e-15,
+        "stage_count": 261,
+        "stage_duration_total": 0.75
+      }
+    },
+    {
+      "name": "main_0_maximum_mass",
+      "passed": true,
+      "forward": {
+        "hit": 0.2742568998799742,
+        "upper_boundary_mass": 4.54523973451124e-19,
+        "surviving_mass": 0.7257431001200498,
+        "energy": 0.25025333347960715,
+        "original_value": 0.2776790234676046,
+        "penalized_value": 0.6067873033235736,
+        "maximum_mass_error": 2.4202861936828413e-14,
+        "minimum_mass": 0.0,
+        "risk_difference": 1.6653345369377348e-16,
+        "energy_difference": 9.992007221626409e-16,
+        "objective_difference": 1.0547118733938987e-15,
+        "stage_count": 261,
+        "stage_duration_total": 0.75
+      }
+    },
+    {
+      "name": "main_0_minimum_finite",
+      "passed": true
+    },
+    {
+      "name": "main_0_minimum_risk_box",
+      "passed": true
+    },
+    {
+      "name": "main_0_minimum_energy_nonnegative",
+      "passed": true
+    },
+    {
+      "name": "main_0_minimum_action_box",
+      "passed": true
+    },
+    {
+      "name": "main_0_minimum_decomposition",
+      "passed": true,
+      "observed": 4.218847493575595e-15
+    },
+    {
+      "name": "main_0_minimum_clock",
+      "passed": true
+    },
+    {
+      "name": "main_0_minimum_explicit_positive",
+      "passed": true
+    },
+    {
+      "name": "main_0_minimum_adjoint",
+      "passed": true,
+      "forward": {
+        "hit": 0.8111197743662746,
+        "upper_boundary_mass": 1.644152832636586e-26,
+        "surviving_mass": 0.1888802256337404,
+        "energy": 0.1485880623194666,
+        "original_value": 0.22970003975609407,
+        "penalized_value": 1.2030437689956235,
+        "maximum_mass_error": 1.509903313490213e-14,
+        "minimum_mass": 0.0,
+        "risk_difference": -1.1102230246251565e-15,
+        "energy_difference": 4.718447854656915e-16,
+        "objective_difference": 3.608224830031759e-16,
+        "stage_count": 261,
+        "stage_duration_total": 0.75
+      }
+    },
+    {
+      "name": "main_0_minimum_mass",
+      "passed": true,
+      "forward": {
+        "hit": 0.8111197743662746,
+        "upper_boundary_mass": 1.644152832636586e-26,
+        "surviving_mass": 0.1888802256337404,
+        "energy": 0.1485880623194666,
+        "original_value": 0.22970003975609407,
+        "penalized_value": 1.2030437689956235,
+        "maximum_mass_error": 1.509903313490213e-14,
+        "minimum_mass": 0.0,
+        "risk_difference": -1.1102230246251565e-15,
+        "energy_difference": 4.718447854656915e-16,
+        "objective_difference": 3.608224830031759e-16,
+        "stage_count": 261,
+        "stage_duration_total": 0.75
+      }
+    },
+    {
+      "name": "main_0_optimal_finite",
+      "passed": true
+    },
+    {
+      "name": "main_0_optimal_risk_box",
+      "passed": true
+    },
+    {
+      "name": "main_0_optimal_energy_nonnegative",
+      "passed": true
+    },
+    {
+      "name": "main_0_optimal_action_box",
+      "passed": true
+    },
+    {
+      "name": "main_0_optimal_decomposition",
+      "passed": true,
+      "observed": 1.4432899320127035e-15
+    },
+    {
+      "name": "main_0_optimal_clock",
+      "passed": true
+    },
+    {
+      "name": "main_0_optimal_explicit_positive",
+      "passed": true
+    },
+    {
+      "name": "main_0_optimal_adjoint",
+      "passed": true,
+      "forward": {
+        "hit": 0.2995917936714531,
+        "upper_boundary_mass": 2.4301798934569536e-22,
+        "surviving_mass": 0.7004082063285672,
+        "energy": 0.11284970075355377,
+        "original_value": 0.1428088801206991,
+        "penalized_value": 0.5023190325264428,
+        "maximum_mass_error": 2.020605904817785e-14,
+        "minimum_mass": 0.0,
+        "risk_difference": 5.551115123125783e-17,
+        "energy_difference": 2.3592239273284576e-16,
+        "objective_difference": 2.498001805406602e-16,
+        "stage_count": 261,
+        "stage_duration_total": 0.75
+      }
+    },
+    {
+      "name": "main_0_optimal_mass",
+      "passed": true,
+      "forward": {
+        "hit": 0.2995917936714531,
+        "upper_boundary_mass": 2.4301798934569536e-22,
+        "surviving_mass": 0.7004082063285672,
+        "energy": 0.11284970075355377,
+        "original_value": 0.1428088801206991,
+        "penalized_value": 0.5023190325264428,
+        "maximum_mass_error": 2.020605904817785e-14,
+        "minimum_mass": 0.0,
+        "risk_difference": 5.551115123125783e-17,
+        "energy_difference": 2.3592239273284576e-16,
+        "objective_difference": 2.498001805406602e-16,
+        "stage_count": 261,
+        "stage_duration_total": 0.75
+      }
+    },
+    {
+      "name": "main_0_clipped_free_finite",
+      "passed": true
+    },
+    {
+      "name": "main_0_clipped_free_risk_box",
+      "passed": true
+    },
+    {
+      "name": "main_0_clipped_free_energy_nonnegative",
+      "passed": true
+    },
+    {
+      "name": "main_0_clipped_free_action_box",
+      "passed": true
+    },
+    {
+      "name": "main_0_clipped_free_decomposition",
+      "passed": true,
+      "observed": 1.2212453270876722e-15
+    },
+    {
+      "name": "main_0_clipped_free_clock",
+      "passed": true
+    },
+    {
+      "name": "main_0_clipped_free_explicit_positive",
+      "passed": true
+    },
+    {
+      "name": "main_0_clipped_free_adjoint",
+      "passed": true,
+      "forward": {
+        "hit": 0.3068801512062997,
+        "upper_boundary_mass": 2.321370431642264e-22,
+        "surviving_mass": 0.693119848793721,
+        "energy": 0.10419452807585408,
+        "original_value": 0.13488254319648404,
+        "penalized_value": 0.5031387246440436,
+        "maximum_mass_error": 2.0650148258027912e-14,
+        "minimum_mass": 0.0,
+        "risk_difference": 3.885780586188048e-16,
+        "energy_difference": 2.0816681711721685e-16,
+        "objective_difference": 2.498001805406602e-16,
+        "stage_count": 261,
+        "stage_duration_total": 0.75
+      }
+    },
+    {
+      "name": "main_0_clipped_free_mass",
+      "passed": true,
+      "forward": {
+        "hit": 0.3068801512062997,
+        "upper_boundary_mass": 2.321370431642264e-22,
+        "surviving_mass": 0.693119848793721,
+        "energy": 0.10419452807585408,
+        "original_value": 0.13488254319648404,
+        "penalized_value": 0.5031387246440436,
+        "maximum_mass_error": 2.0650148258027912e-14,
+        "minimum_mass": 0.0,
+        "risk_difference": 3.885780586188048e-16,
+        "energy_difference": 2.0816681711721685e-16,
+        "objective_difference": 2.498001805406602e-16,
+        "stage_count": 261,
+        "stage_duration_total": 0.75
+      }
+    },
+    {
+      "name": "same_dual_dominance_0",
+      "passed": true
+    },
+    {
+      "name": "main_1_passive_finite",
+      "passed": true
+    },
+    {
+      "name": "main_1_passive_risk_box",
+      "passed": true
+    },
+    {
+      "name": "main_1_passive_energy_nonnegative",
+      "passed": true
+    },
+    {
+      "name": "main_1_passive_action_box",
+      "passed": true
+    },
+    {
+      "name": "main_1_passive_decomposition",
+      "passed": true,
+      "observed": 1.3322676295501878e-15
+    },
+    {
+      "name": "main_1_passive_clock",
+      "passed": true
+    },
+    {
+      "name": "main_1_passive_explicit_positive",
+      "passed": true
+    },
+    {
+      "name": "main_1_passive_adjoint",
+      "passed": true,
+      "forward": {
+        "hit": 0.5473127779127249,
+        "upper_boundary_mass": 6.8034364974939e-23,
+        "surviving_mass": 0.4526872220872989,
+        "energy": 0.0,
+        "original_value": 0.054731277791272494,
+        "penalized_value": 0.7115066112865424,
+        "maximum_mass_error": 2.398081733190338e-14,
+        "minimum_mass": 0.0,
+        "risk_difference": 8.881784197001252e-16,
+        "energy_difference": 0.0,
+        "objective_difference": 9.020562075079397e-17,
+        "stage_count": 1041,
+        "stage_duration_total": 0.75
+      }
+    },
+    {
+      "name": "main_1_passive_mass",
+      "passed": true,
+      "forward": {
+        "hit": 0.5473127779127249,
+        "upper_boundary_mass": 6.8034364974939e-23,
+        "surviving_mass": 0.4526872220872989,
+        "energy": 0.0,
+        "original_value": 0.054731277791272494,
+        "penalized_value": 0.7115066112865424,
+        "maximum_mass_error": 2.398081733190338e-14,
+        "minimum_mass": 0.0,
+        "risk_difference": 8.881784197001252e-16,
+        "energy_difference": 0.0,
+        "objective_difference": 9.020562075079397e-17,
+        "stage_count": 1041,
+        "stage_duration_total": 0.75
+      }
+    },
+    {
+      "name": "main_1_maximum_finite",
+      "passed": true
+    },
+    {
+      "name": "main_1_maximum_risk_box",
+      "passed": true
+    },
+    {
+      "name": "main_1_maximum_energy_nonnegative",
+      "passed": true
+    },
+    {
+      "name": "main_1_maximum_action_box",
+      "passed": true
+    },
+    {
+      "name": "main_1_maximum_decomposition",
+      "passed": true,
+      "observed": 9.547918011776346e-15
+    },
+    {
+      "name": "main_1_maximum_clock",
+      "passed": true
+    },
+    {
+      "name": "main_1_maximum_explicit_positive",
+      "passed": true
+    },
+    {
+      "name": "main_1_maximum_adjoint",
+      "passed": true,
+      "forward": {
+        "hit": 0.27434534284785644,
+        "upper_boundary_mass": 2.41458188749702e-19,
+        "surviving_mass": 0.7256546571521778,
+        "energy": 0.2502455948894422,
+        "original_value": 0.27768012917422785,
+        "penalized_value": 0.6068945405916556,
+        "maximum_mass_error": 3.419486915845482e-14,
+        "minimum_mass": 0.0,
+        "risk_difference": -9.992007221626409e-16,
+        "energy_difference": -4.773959005888173e-15,
+        "objective_difference": -4.884981308350689e-15,
+        "stage_count": 1041,
+        "stage_duration_total": 0.75
+      }
+    },
+    {
+      "name": "main_1_maximum_mass",
+      "passed": true,
+      "forward": {
+        "hit": 0.27434534284785644,
+        "upper_boundary_mass": 2.41458188749702e-19,
+        "surviving_mass": 0.7256546571521778,
+        "energy": 0.2502455948894422,
+        "original_value": 0.27768012917422785,
+        "penalized_value": 0.6068945405916556,
+        "maximum_mass_error": 3.419486915845482e-14,
+        "minimum_mass": 0.0,
+        "risk_difference": -9.992007221626409e-16,
+        "energy_difference": -4.773959005888173e-15,
+        "objective_difference": -4.884981308350689e-15,
+        "stage_count": 1041,
+        "stage_duration_total": 0.75
+      }
+    },
+    {
+      "name": "main_1_minimum_finite",
+      "passed": true
+    },
+    {
+      "name": "main_1_minimum_risk_box",
+      "passed": true
+    },
+    {
+      "name": "main_1_minimum_energy_nonnegative",
+      "passed": true
+    },
+    {
+      "name": "main_1_minimum_action_box",
+      "passed": true
+    },
+    {
+      "name": "main_1_minimum_decomposition",
+      "passed": true,
+      "observed": 1.7208456881689926e-14
+    },
+    {
+      "name": "main_1_minimum_clock",
+      "passed": true
+    },
+    {
+      "name": "main_1_minimum_explicit_positive",
+      "passed": true
+    },
+    {
+      "name": "main_1_minimum_adjoint",
+      "passed": true,
+      "forward": {
+        "hit": 0.8111799198583001,
+        "upper_boundary_mass": 9.008410908701528e-27,
+        "surviving_mass": 0.1888200801417102,
+        "energy": 0.14859192115672024,
+        "original_value": 0.22970991314255024,
+        "penalized_value": 1.2031258169725103,
+        "maximum_mass_error": 1.021405182655144e-14,
+        "minimum_mass": 0.0,
+        "risk_difference": 7.771561172376096e-16,
+        "energy_difference": -9.71445146547012e-16,
+        "objective_difference": -8.881784197001252e-16,
+        "stage_count": 1041,
+        "stage_duration_total": 0.75
+      }
+    },
+    {
+      "name": "main_1_minimum_mass",
+      "passed": true,
+      "forward": {
+        "hit": 0.8111799198583001,
+        "upper_boundary_mass": 9.008410908701528e-27,
+        "surviving_mass": 0.1888200801417102,
+        "energy": 0.14859192115672024,
+        "original_value": 0.22970991314255024,
+        "penalized_value": 1.2031258169725103,
+        "maximum_mass_error": 1.021405182655144e-14,
+        "minimum_mass": 0.0,
+        "risk_difference": 7.771561172376096e-16,
+        "energy_difference": -9.71445146547012e-16,
+        "objective_difference": -8.881784197001252e-16,
+        "stage_count": 1041,
+        "stage_duration_total": 0.75
+      }
+    },
+    {
+      "name": "main_1_optimal_finite",
+      "passed": true
+    },
+    {
+      "name": "main_1_optimal_risk_box",
+      "passed": true
+    },
+    {
+      "name": "main_1_optimal_energy_nonnegative",
+      "passed": true
+    },
+    {
+      "name": "main_1_optimal_action_box",
+      "passed": true
+    },
+    {
+      "name": "main_1_optimal_decomposition",
+      "passed": true,
+      "observed": 5.551115123125783e-15
+    },
+    {
+      "name": "main_1_optimal_clock",
+      "passed": true
+    },
+    {
+      "name": "main_1_optimal_explicit_positive",
+      "passed": true
+    },
+    {
+      "name": "main_1_optimal_adjoint",
+      "passed": true,
+      "forward": {
+        "hit": 0.2996616749644449,
+        "upper_boundary_mass": 1.2670650065227732e-22,
+        "surviving_mass": 0.700338325035601,
+        "energy": 0.1127331119405931,
+        "original_value": 0.14269927943703758,
+        "penalized_value": 0.5022932893943715,
+        "maximum_mass_error": 4.618527782440651e-14,
+        "minimum_mass": 0.0,
+        "risk_difference": -7.771561172376096e-16,
+        "energy_difference": -2.220446049250313e-16,
+        "objective_difference": -3.0531133177191805e-16,
+        "stage_count": 1041,
+        "stage_duration_total": 0.75
+      }
+    },
+    {
+      "name": "main_1_optimal_mass",
+      "passed": true,
+      "forward": {
+        "hit": 0.2996616749644449,
+        "upper_boundary_mass": 1.2670650065227732e-22,
+        "surviving_mass": 0.700338325035601,
+        "energy": 0.1127331119405931,
+        "original_value": 0.14269927943703758,
+        "penalized_value": 0.5022932893943715,
+        "maximum_mass_error": 4.618527782440651e-14,
+        "minimum_mass": 0.0,
+        "risk_difference": -7.771561172376096e-16,
+        "energy_difference": -2.220446049250313e-16,
+        "objective_difference": -3.0531133177191805e-16,
+        "stage_count": 1041,
+        "stage_duration_total": 0.75
+      }
+    },
+    {
+      "name": "main_1_clipped_free_finite",
+      "passed": true
+    },
+    {
+      "name": "main_1_clipped_free_risk_box",
+      "passed": true
+    },
+    {
+      "name": "main_1_clipped_free_energy_nonnegative",
+      "passed": true
+    },
+    {
+      "name": "main_1_clipped_free_action_box",
+      "passed": true
+    },
+    {
+      "name": "main_1_clipped_free_decomposition",
+      "passed": true,
+      "observed": 5.995204332975845e-15
+    },
+    {
+      "name": "main_1_clipped_free_clock",
+      "passed": true
+    },
+    {
+      "name": "main_1_clipped_free_explicit_positive",
+      "passed": true
+    },
+    {
+      "name": "main_1_clipped_free_adjoint",
+      "passed": true,
+      "forward": {
+        "hit": 0.3068760867068661,
+        "upper_boundary_mass": 1.2107292775663605e-22,
+        "surviving_mass": 0.6931239132931813,
+        "energy": 0.10415049492646275,
+        "original_value": 0.13483810359714937,
+        "penalized_value": 0.5030894076453887,
+        "maximum_mass_error": 4.75175454539567e-14,
+        "minimum_mass": 0.0,
+        "risk_difference": 0.0,
+        "energy_difference": 2.7755575615628914e-17,
+        "objective_difference": 2.7755575615628914e-17,
+        "stage_count": 1041,
+        "stage_duration_total": 0.75
+      }
+    },
+    {
+      "name": "main_1_clipped_free_mass",
+      "passed": true,
+      "forward": {
+        "hit": 0.3068760867068661,
+        "upper_boundary_mass": 1.2107292775663605e-22,
+        "surviving_mass": 0.6931239132931813,
+        "energy": 0.10415049492646275,
+        "original_value": 0.13483810359714937,
+        "penalized_value": 0.5030894076453887,
+        "maximum_mass_error": 4.75175454539567e-14,
+        "minimum_mass": 0.0,
+        "risk_difference": 0.0,
+        "energy_difference": 2.7755575615628914e-17,
+        "objective_difference": 2.7755575615628914e-17,
+        "stage_count": 1041,
+        "stage_duration_total": 0.75
+      }
+    },
+    {
+      "name": "same_dual_dominance_1",
+      "passed": true
+    },
+    {
+      "name": "main_2_passive_finite",
+      "passed": true
+    },
+    {
+      "name": "main_2_passive_risk_box",
+      "passed": true
+    },
+    {
+      "name": "main_2_passive_energy_nonnegative",
+      "passed": true
+    },
+    {
+      "name": "main_2_passive_action_box",
+      "passed": true
+    },
+    {
+      "name": "main_2_passive_decomposition",
+      "passed": true,
+      "observed": 1.3322676295501878e-15
+    },
+    {
+      "name": "main_2_passive_clock",
+      "passed": true
+    },
+    {
+      "name": "main_2_passive_explicit_positive",
+      "passed": true
+    },
+    {
+      "name": "main_2_passive_adjoint",
+      "passed": true,
+      "forward": {
+        "hit": 0.5473179556327243,
+        "upper_boundary_mass": 5.84681055030413e-23,
+        "surviving_mass": 0.45268204436712683,
+        "energy": 0.0,
+        "original_value": 0.054731795563272435,
+        "penalized_value": 0.7115133423225416,
+        "maximum_mass_error": 2.0861090632706691e-13,
+        "minimum_mass": 0.0,
+        "risk_difference": -2.1538326677728037e-14,
+        "energy_difference": 0.0,
+        "objective_difference": -2.157996004115148e-15,
+        "stage_count": 4161,
+        "stage_duration_total": 0.75
+      }
+    },
+    {
+      "name": "main_2_passive_mass",
+      "passed": true,
+      "forward": {
+        "hit": 0.5473179556327243,
+        "upper_boundary_mass": 5.84681055030413e-23,
+        "surviving_mass": 0.45268204436712683,
+        "energy": 0.0,
+        "original_value": 0.054731795563272435,
+        "penalized_value": 0.7115133423225416,
+        "maximum_mass_error": 2.0861090632706691e-13,
+        "minimum_mass": 0.0,
+        "risk_difference": -2.1538326677728037e-14,
+        "energy_difference": 0.0,
+        "objective_difference": -2.157996004115148e-15,
+        "stage_count": 4161,
+        "stage_duration_total": 0.75
+      }
+    },
+    {
+      "name": "main_2_maximum_finite",
+      "passed": true
+    },
+    {
+      "name": "main_2_maximum_risk_box",
+      "passed": true
+    },
+    {
+      "name": "main_2_maximum_energy_nonnegative",
+      "passed": true
+    },
+    {
+      "name": "main_2_maximum_action_box",
+      "passed": true
+    },
+    {
+      "name": "main_2_maximum_decomposition",
+      "passed": true,
+      "observed": 1.9317880628477724e-14
+    },
+    {
+      "name": "main_2_maximum_clock",
+      "passed": true
+    },
+    {
+      "name": "main_2_maximum_explicit_positive",
+      "passed": true
+    },
+    {
+      "name": "main_2_maximum_adjoint",
+      "passed": true,
+      "forward": {
+        "hit": 0.2743674179554274,
+        "upper_boundary_mass": 2.0830669800899796e-19,
+        "surviving_mass": 0.7256325820445547,
+        "energy": 0.25024365077621546,
+        "original_value": 0.2776803925717582,
+        "penalized_value": 0.6069212941182711,
+        "maximum_mass_error": 1.1002310174035301e-13,
+        "minimum_mass": 0.0,
+        "risk_difference": 8.1601392309949e-15,
+        "energy_difference": 5.051514762044462e-15,
+        "objective_difference": 5.828670879282072e-15,
+        "stage_count": 4161,
+        "stage_duration_total": 0.75
+      }
+    },
+    {
+      "name": "main_2_maximum_mass",
+      "passed": true,
+      "forward": {
+        "hit": 0.2743674179554274,
+        "upper_boundary_mass": 2.0830669800899796e-19,
+        "surviving_mass": 0.7256325820445547,
+        "energy": 0.25024365077621546,
+        "original_value": 0.2776803925717582,
+        "penalized_value": 0.6069212941182711,
+        "maximum_mass_error": 1.1002310174035301e-13,
+        "minimum_mass": 0.0,
+        "risk_difference": 8.1601392309949e-15,
+        "energy_difference": 5.051514762044462e-15,
+        "objective_difference": 5.828670879282072e-15,
+        "stage_count": 4161,
+        "stage_duration_total": 0.75
+      }
+    },
+    {
+      "name": "main_2_minimum_finite",
+      "passed": true
+    },
+    {
+      "name": "main_2_minimum_risk_box",
+      "passed": true
+    },
+    {
+      "name": "main_2_minimum_energy_nonnegative",
+      "passed": true
+    },
+    {
+      "name": "main_2_minimum_action_box",
+      "passed": true
+    },
+    {
+      "name": "main_2_minimum_decomposition",
+      "passed": true,
+      "observed": 2.1760371282653068e-14
+    },
+    {
+      "name": "main_2_minimum_clock",
+      "passed": true
+    },
+    {
+      "name": "main_2_minimum_explicit_positive",
+      "passed": true
+    },
+    {
+      "name": "main_2_minimum_adjoint",
+      "passed": true,
+      "forward": {
+        "hit": 0.8111948756931084,
+        "upper_boundary_mass": 7.831081482297406e-27,
+        "surviving_mass": 0.18880512430688817,
+        "energy": 0.14859286318534493,
+        "original_value": 0.2297123507546558,
+        "penalized_value": 1.2031462015863859,
+        "maximum_mass_error": 5.1514348342607263e-14,
+        "minimum_mass": 0.0,
+        "risk_difference": -1.4876988529977098e-14,
+        "energy_difference": -5.523359547510154e-15,
+        "objective_difference": -6.994405055138486e-15,
+        "stage_count": 4161,
+        "stage_duration_total": 0.75
+      }
+    },
+    {
+      "name": "main_2_minimum_mass",
+      "passed": true,
+      "forward": {
+        "hit": 0.8111948756931084,
+        "upper_boundary_mass": 7.831081482297406e-27,
+        "surviving_mass": 0.18880512430688817,
+        "energy": 0.14859286318534493,
+        "original_value": 0.2297123507546558,
+        "penalized_value": 1.2031462015863859,
+        "maximum_mass_error": 5.1514348342607263e-14,
+        "minimum_mass": 0.0,
+        "risk_difference": -1.4876988529977098e-14,
+        "energy_difference": -5.523359547510154e-15,
+        "objective_difference": -6.994405055138486e-15,
+        "stage_count": 4161,
+        "stage_duration_total": 0.75
+      }
+    },
+    {
+      "name": "main_2_optimal_finite",
+      "passed": true
+    },
+    {
+      "name": "main_2_optimal_risk_box",
+      "passed": true
+    },
+    {
+      "name": "main_2_optimal_energy_nonnegative",
+      "passed": true
+    },
+    {
+      "name": "main_2_optimal_action_box",
+      "passed": true
+    },
+    {
+      "name": "main_2_optimal_decomposition",
+      "passed": true,
+      "observed": 6.772360450213455e-15
+    },
+    {
+      "name": "main_2_optimal_clock",
+      "passed": true
+    },
+    {
+      "name": "main_2_optimal_explicit_positive",
+      "passed": true
+    },
+    {
+      "name": "main_2_optimal_adjoint",
+      "passed": true,
+      "forward": {
+        "hit": 0.2996729194476109,
+        "upper_boundary_mass": 1.0880887980701325e-22,
+        "surviving_mass": 0.700327080552403,
+        "energy": 0.11271269434475645,
+        "original_value": 0.14267998628951753,
+        "penalized_value": 0.5022874896266506,
+        "maximum_mass_error": 4.873879078104437e-14,
+        "minimum_mass": 0.0,
+        "risk_difference": 4.551914400963142e-15,
+        "energy_difference": 1.5265566588595902e-16,
+        "objective_difference": 6.106226635438361e-16,
+        "stage_count": 4161,
+        "stage_duration_total": 0.75
+      }
+    },
+    {
+      "name": "main_2_optimal_mass",
+      "passed": true,
+      "forward": {
+        "hit": 0.2996729194476109,
+        "upper_boundary_mass": 1.0880887980701325e-22,
+        "surviving_mass": 0.700327080552403,
+        "energy": 0.11271269434475645,
+        "original_value": 0.14267998628951753,
+        "penalized_value": 0.5022874896266506,
+        "maximum_mass_error": 4.873879078104437e-14,
+        "minimum_mass": 0.0,
+        "risk_difference": 4.551914400963142e-15,
+        "energy_difference": 1.5265566588595902e-16,
+        "objective_difference": 6.106226635438361e-16,
+        "stage_count": 4161,
+        "stage_duration_total": 0.75
+      }
+    },
+    {
+      "name": "main_2_clipped_free_finite",
+      "passed": true
+    },
+    {
+      "name": "main_2_clipped_free_risk_box",
+      "passed": true
+    },
+    {
+      "name": "main_2_clipped_free_energy_nonnegative",
+      "passed": true
+    },
+    {
+      "name": "main_2_clipped_free_action_box",
+      "passed": true
+    },
+    {
+      "name": "main_2_clipped_free_decomposition",
+      "passed": true,
+      "observed": 5.773159728050814e-15
+    },
+    {
+      "name": "main_2_clipped_free_clock",
+      "passed": true
+    },
+    {
+      "name": "main_2_clipped_free_explicit_positive",
+      "passed": true
+    },
+    {
+      "name": "main_2_clipped_free_adjoint",
+      "passed": true,
+      "forward": {
+        "hit": 0.30686856582210276,
+        "upper_boundary_mass": 1.0398126094982067e-22,
+        "surviving_mass": 0.6931314341779182,
+        "energy": 0.10414799846820413,
+        "original_value": 0.13483485505041443,
+        "penalized_value": 0.5030771340369378,
+        "maximum_mass_error": 4.0190073491430667e-14,
+        "minimum_mass": 0.0,
+        "risk_difference": 4.884981308350689e-15,
+        "energy_difference": -2.7755575615628914e-17,
+        "objective_difference": 4.718447854656915e-16,
+        "stage_count": 4161,
+        "stage_duration_total": 0.75
+      }
+    },
+    {
+      "name": "main_2_clipped_free_mass",
+      "passed": true,
+      "forward": {
+        "hit": 0.30686856582210276,
+        "upper_boundary_mass": 1.0398126094982067e-22,
+        "surviving_mass": 0.6931314341779182,
+        "energy": 0.10414799846820413,
+        "original_value": 0.13483485505041443,
+        "penalized_value": 0.5030771340369378,
+        "maximum_mass_error": 4.0190073491430667e-14,
+        "minimum_mass": 0.0,
+        "risk_difference": 4.884981308350689e-15,
+        "energy_difference": -2.7755575615628914e-17,
+        "objective_difference": 4.718447854656915e-16,
+        "stage_count": 4161,
+        "stage_duration_total": 0.75
+      }
+    },
+    {
+      "name": "same_dual_dominance_2",
+      "passed": true
+    },
+    {
+      "name": "constant_fine_passive_risk",
+      "passed": true,
+      "errors": [
+        2.7852228164149118e-05,
+        6.898226883600422e-06,
+        1.7205068617576202e-06
+      ]
+    },
+    {
+      "name": "constant_refinement_passive_risk",
+      "passed": true,
+      "errors": [
+        2.7852228164149118e-05,
+        6.898226883600422e-06,
+        1.7205068617576202e-06
+      ]
+    },
+    {
+      "name": "constant_fine_maximum_risk",
+      "passed": true,
+      "errors": [
+        0.00011787327903695077,
+        2.943031115354433e-05,
+        7.355203591741244e-06
+      ]
+    },
+    {
+      "name": "constant_refinement_maximum_risk",
+      "passed": true,
+      "errors": [
+        0.00011787327903695077,
+        2.943031115354433e-05,
+        7.355203591741244e-06
+      ]
+    },
+    {
+      "name": "constant_fine_maximum_energy",
+      "passed": true,
+      "errors": [
+        1.0331582479150558e-05,
+        2.5929923199718985e-06,
+        6.488790834091596e-07
+      ]
+    },
+    {
+      "name": "constant_refinement_maximum_energy",
+      "passed": true,
+      "errors": [
+        1.0331582479150558e-05,
+        2.5929923199718985e-06,
+        6.488790834091596e-07
+      ]
+    },
+    {
+      "name": "constant_fine_minimum_risk",
+      "passed": true,
+      "errors": [
+        8.007945736576705e-05,
+        1.993396534216707e-05,
+        4.9781305181406665e-06
+      ]
+    },
+    {
+      "name": "constant_refinement_minimum_risk",
+      "passed": true,
+      "errors": [
+        8.007945736576705e-05,
+        1.993396534216707e-05,
+        4.9781305181406665e-06
+      ]
+    },
+    {
+      "name": "constant_fine_minimum_energy",
+      "passed": true,
+      "errors": [
+        5.11286095233876e-06,
+        1.254023697272455e-06,
+        3.1199506803081256e-07
+      ]
+    },
+    {
+      "name": "constant_refinement_minimum_energy",
+      "passed": true,
+      "errors": [
+        5.11286095233876e-06,
+        1.254023697272455e-06,
+        3.1199506803081256e-07
+      ]
+    },
+    {
+      "name": "unsaturated_margin_optimal",
+      "passed": true,
+      "distance": 0.8538055612940546
+    },
+    {
+      "name": "unsaturated_perturbation_margin_optimal_0.0001",
+      "passed": true
+    },
+    {
+      "name": "risk_derivative_unsaturated_optimal_0.0001",
+      "passed": true,
+      "observed": {
+        "step": 0.0001,
+        "value_central_difference": 0.5442022781298149,
+        "value_envelope_gap": -5.5309756774590824e-11,
+        "risk_central_difference": -0.3091318417386413,
+        "risk_sensitivity_gap": -1.1720208137333543e-10,
+        "risk_left_difference": -0.30913010769739735,
+        "risk_right_difference": -0.3091335757798852,
+        "minimum_switch_distance": 0.8523432650592957
+      }
+    },
+    {
+      "name": "value_envelope_unsaturated_0.0001",
+      "passed": true,
+      "observed": {
+        "step": 0.0001,
+        "value_central_difference": 0.5442022781298149,
+        "value_envelope_gap": -5.5309756774590824e-11,
+        "risk_central_difference": -0.3091318417386413,
+        "risk_sensitivity_gap": -1.1720208137333543e-10,
+        "risk_left_difference": -0.30913010769739735,
+        "risk_right_difference": -0.3091335757798852,
+        "minimum_switch_distance": 0.8523432650592957
+      }
+    },
+    {
+      "name": "unsaturated_perturbation_margin_optimal_5e-05",
+      "passed": true
+    },
+    {
+      "name": "risk_derivative_unsaturated_optimal_5e-05",
+      "passed": true,
+      "observed": {
+        "step": 5e-05,
+        "value_central_difference": 0.5442022781731917,
+        "value_envelope_gap": -1.193301013557857e-11,
+        "risk_central_difference": -0.3091318420278544,
+        "risk_sensitivity_gap": -4.064151792881887e-10,
+        "risk_left_difference": -0.30913097499807307,
+        "risk_right_difference": -0.3091327090576357,
+        "minimum_switch_distance": 0.8530744140468922
+      }
+    },
+    {
+      "name": "value_envelope_unsaturated_5e-05",
+      "passed": true,
+      "observed": {
+        "step": 5e-05,
+        "value_central_difference": 0.5442022781731917,
+        "value_envelope_gap": -1.193301013557857e-11,
+        "risk_central_difference": -0.3091318420278544,
+        "risk_sensitivity_gap": -4.064151792881887e-10,
+        "risk_left_difference": -0.30913097499807307,
+        "risk_right_difference": -0.3091327090576357,
+        "minimum_switch_distance": 0.8530744140468922
+      }
+    },
+    {
+      "name": "unsaturated_margin_clipped_free",
+      "passed": true,
+      "distance": 0.8491052499104778
+    },
+    {
+      "name": "unsaturated_perturbation_margin_clipped_free_0.0001",
+      "passed": true
+    },
+    {
+      "name": "risk_derivative_unsaturated_clipped_free_0.0001",
+      "passed": true,
+      "observed": {
+        "step": 0.0001,
+        "value_central_difference": 0.5442024233319985,
+        "value_envelope_gap": 2.6984077731162515e-06,
+        "risk_central_difference": -0.3093831708578243,
+        "risk_sensitivity_gap": 3.9497521919784617e-10,
+        "risk_left_difference": -0.309381477345827,
+        "risk_right_difference": -0.3093848643698216,
+        "minimum_switch_distance": 0.8476002455631076
+      }
+    },
+    {
+      "name": "unsaturated_perturbation_margin_clipped_free_5e-05",
+      "passed": true
+    },
+    {
+      "name": "risk_derivative_unsaturated_clipped_free_5e-05",
+      "passed": true,
+      "observed": {
+        "step": 5e-05,
+        "value_central_difference": 0.544202423375436,
+        "value_envelope_gap": 2.69845121059209e-06,
+        "risk_central_difference": -0.30938317115425384,
+        "risk_sensitivity_gap": 9.854567162292938e-11,
+        "risk_left_difference": -0.3093823243949245,
+        "risk_right_difference": -0.30938401791358316,
+        "minimum_switch_distance": 0.8483527379526552
+      }
+    },
+    {
+      "name": "risk_derivative_switching_optimal_2e-05",
+      "passed": true,
+      "observed": {
+        "step": 2e-05,
+        "value_central_difference": 0.29959179361771504,
+        "value_envelope_gap": -5.373801403862899e-11,
+        "risk_central_difference": -0.03413120477496756,
+        "risk_sensitivity_gap": 6.533564661515001e-11,
+        "risk_left_difference": -0.03413124269047163,
+        "risk_right_difference": -0.03413116685946349,
+        "minimum_switch_distance": 5.960839517538119e-07
+      }
+    },
+    {
+      "name": "value_envelope_switching_2e-05",
+      "passed": true,
+      "observed": {
+        "step": 2e-05,
+        "value_central_difference": 0.29959179361771504,
+        "value_envelope_gap": -5.373801403862899e-11,
+        "risk_central_difference": -0.03413120477496756,
+        "risk_sensitivity_gap": 6.533564661515001e-11,
+        "risk_left_difference": -0.03413124269047163,
+        "risk_right_difference": -0.03413116685946349,
+        "minimum_switch_distance": 5.960839517538119e-07
+      }
+    },
+    {
+      "name": "risk_derivative_switching_optimal_1e-05",
+      "passed": true,
+      "observed": {
+        "step": 1e-05,
+        "value_central_difference": 0.29959179362881727,
+        "value_envelope_gap": -4.2635783792377424e-11,
+        "risk_central_difference": -0.03413120477635534,
+        "risk_sensitivity_gap": 6.394786783436857e-11,
+        "risk_left_difference": -0.0341312237195357,
+        "risk_right_difference": -0.03413118583317498,
+        "minimum_switch_distance": 7.520066747312981e-06
+      }
+    },
+    {
+      "name": "value_envelope_switching_1e-05",
+      "passed": true,
+      "observed": {
+        "step": 1e-05,
+        "value_central_difference": 0.29959179362881727,
+        "value_envelope_gap": -4.2635783792377424e-11,
+        "risk_central_difference": -0.03413120477635534,
+        "risk_sensitivity_gap": 6.394786783436857e-11,
+        "risk_left_difference": -0.0341312237195357,
+        "risk_right_difference": -0.03413118583317498,
+        "minimum_switch_distance": 7.520066747312981e-06
+      }
+    },
+    {
+      "name": "risk_derivative_switching_clipped_free_2e-05",
+      "passed": true,
+      "observed": {
+        "step": 2e-05,
+        "value_central_difference": 0.3025151516233837,
+        "value_envelope_gap": -0.004364999582915585,
+        "risk_central_difference": -0.027452378562053955,
+        "risk_sensitivity_gap": -2.1703749908397185e-12,
+        "risk_left_difference": -0.027452666326310823,
+        "risk_right_difference": -0.027452090797797087,
+        "minimum_switch_distance": 7.063076921265399e-05
+      }
+    },
+    {
+      "name": "risk_derivative_switching_clipped_free_1e-05",
+      "passed": true,
+      "observed": {
+        "step": 1e-05,
+        "value_central_difference": 0.3025151516233837,
+        "value_envelope_gap": -0.004364999582915585,
+        "risk_central_difference": -0.027452378559278397,
+        "risk_sensitivity_gap": 6.051825707231728e-13,
+        "risk_left_difference": -0.027452522449733504,
+        "risk_right_difference": -0.02745223466882329,
+        "minimum_switch_distance": 7.489786172287793e-05
+      }
+    },
+    {
+      "name": "far_value_6_optimal",
+      "passed": true,
+      "differences": {
+        "risk": 0.0,
+        "energy": 0.0,
+        "penalized_value": 0.0,
+        "original_value": 0.0
+      }
+    },
+    {
+      "name": "far_value_6_clipped_free",
+      "passed": true,
+      "differences": {
+        "risk": 0.0,
+        "energy": 0.0,
+        "penalized_value": 0.0,
+        "original_value": 0.0
+      }
+    },
+    {
+      "name": "far_value_12_optimal",
+      "passed": true,
+      "differences": {
+        "risk": 0.0,
+        "energy": 0.0,
+        "penalized_value": 0.0,
+        "original_value": 0.0
+      }
+    },
+    {
+      "name": "far_value_12_clipped_free",
+      "passed": true,
+      "differences": {
+        "risk": 0.0,
+        "energy": 0.0,
+        "penalized_value": 0.0,
+        "original_value": 0.0
+      }
+    },
+    {
+      "name": "fit_0_optimal_finite",
+      "passed": true
+    },
+    {
+      "name": "fit_0_optimal_risk_box",
+      "passed": true
+    },
+    {
+      "name": "fit_0_optimal_energy_nonnegative",
+      "passed": true
+    },
+    {
+      "name": "fit_0_optimal_action_box",
+      "passed": true
+    },
+    {
+      "name": "fit_0_optimal_decomposition",
+      "passed": true,
+      "observed": 6.661338147750939e-16
+    },
+    {
+      "name": "fit_0_optimal_clock",
+      "passed": true
+    },
+    {
+      "name": "fit_0_optimal_explicit_positive",
+      "passed": true
+    },
+    {
+      "name": "fit_0_optimal_adjoint",
+      "passed": true,
+      "forward": {
+        "hit": 0.3499999000048885,
+        "upper_boundary_mass": 1.9404049655301942e-22,
+        "surviving_mass": 0.6500000999951293,
+        "energy": 0.06558577075796553,
+        "original_value": 0.10058576075845438,
+        "penalized_value": 0.3175353301657107,
+        "maximum_mass_error": 1.7985612998927536e-14,
+        "minimum_mass": 0.0,
+        "risk_difference": -4.440892098500626e-16,
+        "energy_difference": -4.163336342344337e-17,
+        "objective_difference": -8.326672684688674e-17,
+        "stage_count": 261,
+        "stage_duration_total": 0.75
+      }
+    },
+    {
+      "name": "fit_0_optimal_mass",
+      "passed": true,
+      "forward": {
+        "hit": 0.3499999000048885,
+        "upper_boundary_mass": 1.9404049655301942e-22,
+        "surviving_mass": 0.6500000999951293,
+        "energy": 0.06558577075796553,
+        "original_value": 0.10058576075845438,
+        "penalized_value": 0.3175353301657107,
+        "maximum_mass_error": 1.7985612998927536e-14,
+        "minimum_mass": 0.0,
+        "risk_difference": -4.440892098500626e-16,
+        "energy_difference": -4.163336342344337e-17,
+        "objective_difference": -8.326672684688674e-17,
+        "stage_count": 261,
+        "stage_duration_total": 0.75
+      }
+    },
+    {
+      "name": "fit_feasible_0_optimal",
+      "passed": true
+    },
+    {
+      "name": "fit_accounted_0_optimal",
+      "passed": true
+    },
+    {
+      "name": "fit_0_clipped_free_finite",
+      "passed": true
+    },
+    {
+      "name": "fit_0_clipped_free_risk_box",
+      "passed": true
+    },
+    {
+      "name": "fit_0_clipped_free_energy_nonnegative",
+      "passed": true
+    },
+    {
+      "name": "fit_0_clipped_free_action_box",
+      "passed": true
+    },
+    {
+      "name": "fit_0_clipped_free_decomposition",
+      "passed": true,
+      "observed": 6.661338147750939e-16
+    },
+    {
+      "name": "fit_0_clipped_free_clock",
+      "passed": true
+    },
+    {
+      "name": "fit_0_clipped_free_explicit_positive",
+      "passed": true
+    },
+    {
+      "name": "fit_0_clipped_free_adjoint",
+      "passed": true,
+      "forward": {
+        "hit": 0.34999990007538484,
+        "upper_boundary_mass": 1.9374265833007188e-22,
+        "surviving_mass": 0.6500000999246337,
+        "energy": 0.06562440316266016,
+        "original_value": 0.10062439317019864,
+        "penalized_value": 0.3200207617640227,
+        "maximum_mass_error": 1.865174681370263e-14,
+        "minimum_mass": 0.0,
+        "risk_difference": -2.220446049250313e-16,
+        "energy_difference": 2.7755575615628914e-17,
+        "objective_difference": 0.0,
+        "stage_count": 261,
+        "stage_duration_total": 0.75
+      }
+    },
+    {
+      "name": "fit_0_clipped_free_mass",
+      "passed": true,
+      "forward": {
+        "hit": 0.34999990007538484,
+        "upper_boundary_mass": 1.9374265833007188e-22,
+        "surviving_mass": 0.6500000999246337,
+        "energy": 0.06562440316266016,
+        "original_value": 0.10062439317019864,
+        "penalized_value": 0.3200207617640227,
+        "maximum_mass_error": 1.865174681370263e-14,
+        "minimum_mass": 0.0,
+        "risk_difference": -2.220446049250313e-16,
+        "energy_difference": 2.7755575615628914e-17,
+        "objective_difference": 0.0,
+        "stage_count": 261,
+        "stage_duration_total": 0.75
+      }
+    },
+    {
+      "name": "fit_feasible_0_clipped_free",
+      "passed": true
+    },
+    {
+      "name": "fit_accounted_0_clipped_free",
+      "passed": true
+    },
+    {
+      "name": "same_risk_cost_0",
+      "passed": true
+    },
+    {
+      "name": "fit_1_optimal_finite",
+      "passed": true
+    },
+    {
+      "name": "fit_1_optimal_risk_box",
+      "passed": true
+    },
+    {
+      "name": "fit_1_optimal_energy_nonnegative",
+      "passed": true
+    },
+    {
+      "name": "fit_1_optimal_action_box",
+      "passed": true
+    },
+    {
+      "name": "fit_1_optimal_decomposition",
+      "passed": true,
+      "observed": 2.1649348980190553e-15
+    },
+    {
+      "name": "fit_1_optimal_clock",
+      "passed": true
+    },
+    {
+      "name": "fit_1_optimal_explicit_positive",
+      "passed": true
+    },
+    {
+      "name": "fit_1_optimal_adjoint",
+      "passed": true,
+      "forward": {
+        "hit": 0.3499999001276803,
+        "upper_boundary_mass": 1.0124280927868993e-22,
+        "surviving_mass": 0.6500000998723677,
+        "energy": 0.06554622914951538,
+        "original_value": 0.10054621916228342,
+        "penalized_value": 0.31742784395198936,
+        "maximum_mass_error": 4.796163466380676e-14,
+        "minimum_mass": 0.0,
+        "risk_difference": -2.7755575615628914e-16,
+        "energy_difference": 2.220446049250313e-16,
+        "objective_difference": 1.942890293094024e-16,
+        "stage_count": 1041,
+        "stage_duration_total": 0.75
+      }
+    },
+    {
+      "name": "fit_1_optimal_mass",
+      "passed": true,
+      "forward": {
+        "hit": 0.3499999001276803,
+        "upper_boundary_mass": 1.0124280927868993e-22,
+        "surviving_mass": 0.6500000998723677,
+        "energy": 0.06554622914951538,
+        "original_value": 0.10054621916228342,
+        "penalized_value": 0.31742784395198936,
+        "maximum_mass_error": 4.796163466380676e-14,
+        "minimum_mass": 0.0,
+        "risk_difference": -2.7755575615628914e-16,
+        "energy_difference": 2.220446049250313e-16,
+        "objective_difference": 1.942890293094024e-16,
+        "stage_count": 1041,
+        "stage_duration_total": 0.75
+      }
+    },
+    {
+      "name": "fit_feasible_1_optimal",
+      "passed": true
+    },
+    {
+      "name": "fit_accounted_1_optimal",
+      "passed": true
+    },
+    {
+      "name": "fit_1_clipped_free_finite",
+      "passed": true
+    },
+    {
+      "name": "fit_1_clipped_free_risk_box",
+      "passed": true
+    },
+    {
+      "name": "fit_1_clipped_free_energy_nonnegative",
+      "passed": true
+    },
+    {
+      "name": "fit_1_clipped_free_action_box",
+      "passed": true
+    },
+    {
+      "name": "fit_1_clipped_free_decomposition",
+      "passed": true,
+      "observed": 2.220446049250313e-15
+    },
+    {
+      "name": "fit_1_clipped_free_clock",
+      "passed": true
+    },
+    {
+      "name": "fit_1_clipped_free_explicit_positive",
+      "passed": true
+    },
+    {
+      "name": "fit_1_clipped_free_adjoint",
+      "passed": true,
+      "forward": {
+        "hit": 0.3499999002642414,
+        "upper_boundary_mass": 1.0109266857553867e-22,
+        "surviving_mass": 0.6500000997358066,
+        "energy": 0.06557989340082142,
+        "original_value": 0.10057988342724555,
+        "penalized_value": 0.31979708700499865,
+        "maximum_mass_error": 4.8183679268731794e-14,
+        "minimum_mass": 0.0,
+        "risk_difference": -5.551115123125783e-17,
+        "energy_difference": 1.3877787807814457e-17,
+        "objective_difference": 0.0,
+        "stage_count": 1041,
+        "stage_duration_total": 0.75
+      }
+    },
+    {
+      "name": "fit_1_clipped_free_mass",
+      "passed": true,
+      "forward": {
+        "hit": 0.3499999002642414,
+        "upper_boundary_mass": 1.0109266857553867e-22,
+        "surviving_mass": 0.6500000997358066,
+        "energy": 0.06557989340082142,
+        "original_value": 0.10057988342724555,
+        "penalized_value": 0.31979708700499865,
+        "maximum_mass_error": 4.8183679268731794e-14,
+        "minimum_mass": 0.0,
+        "risk_difference": -5.551115123125783e-17,
+        "energy_difference": 1.3877787807814457e-17,
+        "objective_difference": 0.0,
+        "stage_count": 1041,
+        "stage_duration_total": 0.75
+      }
+    },
+    {
+      "name": "fit_feasible_1_clipped_free",
+      "passed": true
+    },
+    {
+      "name": "fit_accounted_1_clipped_free",
+      "passed": true
+    },
+    {
+      "name": "same_risk_cost_1",
+      "passed": true
+    },
+    {
+      "name": "fit_2_optimal_finite",
+      "passed": true
+    },
+    {
+      "name": "fit_2_optimal_risk_box",
+      "passed": true
+    },
+    {
+      "name": "fit_2_optimal_energy_nonnegative",
+      "passed": true
+    },
+    {
+      "name": "fit_2_optimal_action_box",
+      "passed": true
+    },
+    {
+      "name": "fit_2_optimal_decomposition",
+      "passed": true,
+      "observed": 2.9976021664879227e-15
+    },
+    {
+      "name": "fit_2_optimal_clock",
+      "passed": true
+    },
+    {
+      "name": "fit_2_optimal_explicit_positive",
+      "passed": true
+    },
+    {
+      "name": "fit_2_optimal_adjoint",
+      "passed": true,
+      "forward": {
+        "hit": 0.3499999000718835,
+        "upper_boundary_mass": 8.695710466185903e-23,
+        "surviving_mass": 0.6500000999281693,
+        "energy": 0.06553669070182183,
+        "original_value": 0.10053668070901017,
+        "penalized_value": 0.3174025787175817,
+        "maximum_mass_error": 5.284661597215745e-14,
+        "minimum_mass": 0.0,
+        "risk_difference": 1.27675647831893e-15,
+        "energy_difference": 9.71445146547012e-17,
+        "objective_difference": 2.220446049250313e-16,
+        "stage_count": 4161,
+        "stage_duration_total": 0.75
+      }
+    },
+    {
+      "name": "fit_2_optimal_mass",
+      "passed": true,
+      "forward": {
+        "hit": 0.3499999000718835,
+        "upper_boundary_mass": 8.695710466185903e-23,
+        "surviving_mass": 0.6500000999281693,
+        "energy": 0.06553669070182183,
+        "original_value": 0.10053668070901017,
+        "penalized_value": 0.3174025787175817,
+        "maximum_mass_error": 5.284661597215745e-14,
+        "minimum_mass": 0.0,
+        "risk_difference": 1.27675647831893e-15,
+        "energy_difference": 9.71445146547012e-17,
+        "objective_difference": 2.220446049250313e-16,
+        "stage_count": 4161,
+        "stage_duration_total": 0.75
+      }
+    },
+    {
+      "name": "fit_feasible_2_optimal",
+      "passed": true
+    },
+    {
+      "name": "fit_accounted_2_optimal",
+      "passed": true
+    },
+    {
+      "name": "fit_2_clipped_free_finite",
+      "passed": true
+    },
+    {
+      "name": "fit_2_clipped_free_risk_box",
+      "passed": true
+    },
+    {
+      "name": "fit_2_clipped_free_energy_nonnegative",
+      "passed": true
+    },
+    {
+      "name": "fit_2_clipped_free_action_box",
+      "passed": true
+    },
+    {
+      "name": "fit_2_clipped_free_decomposition",
+      "passed": true,
+      "observed": 2.886579864025407e-15
+    },
+    {
+      "name": "fit_2_clipped_free_clock",
+      "passed": true
+    },
+    {
+      "name": "fit_2_clipped_free_explicit_positive",
+      "passed": true
+    },
+    {
+      "name": "fit_2_clipped_free_adjoint",
+      "passed": true,
+      "forward": {
+        "hit": 0.34999990045239315,
+        "upper_boundary_mass": 8.682970821542162e-23,
+        "surviving_mass": 0.6500000995476596,
+        "energy": 0.0655689065663956,
+        "original_value": 0.1005688966116349,
+        "penalized_value": 0.3197471422559146,
+        "maximum_mass_error": 5.284661597215745e-14,
+        "minimum_mass": 0.0,
+        "risk_difference": 2.4980018054066022e-15,
+        "energy_difference": 4.3021142204224816e-16,
+        "objective_difference": 6.661338147750939e-16,
+        "stage_count": 4161,
+        "stage_duration_total": 0.75
+      }
+    },
+    {
+      "name": "fit_2_clipped_free_mass",
+      "passed": true,
+      "forward": {
+        "hit": 0.34999990045239315,
+        "upper_boundary_mass": 8.682970821542162e-23,
+        "surviving_mass": 0.6500000995476596,
+        "energy": 0.0655689065663956,
+        "original_value": 0.1005688966116349,
+        "penalized_value": 0.3197471422559146,
+        "maximum_mass_error": 5.284661597215745e-14,
+        "minimum_mass": 0.0,
+        "risk_difference": 2.4980018054066022e-15,
+        "energy_difference": 4.3021142204224816e-16,
+        "objective_difference": 6.661338147750939e-16,
+        "stage_count": 4161,
+        "stage_duration_total": 0.75
+      }
+    },
+    {
+      "name": "fit_feasible_2_clipped_free",
+      "passed": true
+    },
+    {
+      "name": "fit_accounted_2_clipped_free",
+      "passed": true
+    },
+    {
+      "name": "same_risk_cost_2",
+      "passed": true
+    },
+    {
+      "name": "newton_bisection_feasible_optimal",
+      "passed": true
+    },
+    {
+      "name": "newton_bisection_cost_optimal",
+      "passed": true
+    },
+    {
+      "name": "newton_fewer_calls_optimal",
+      "passed": true,
+      "newton": 6,
+      "bisection": 21
+    },
+    {
+      "name": "newton_bisection_feasible_clipped_free",
+      "passed": true
+    },
+    {
+      "name": "newton_bisection_cost_clipped_free",
+      "passed": true
+    },
+    {
+      "name": "newton_fewer_calls_clipped_free",
+      "passed": true,
+      "newton": 6,
+      "bisection": 22
+    },
+    {
+      "name": "field_shapes",
+      "passed": true
+    },
+    {
+      "name": "field_times",
+      "passed": true
+    },
+    {
+      "name": "field_theta",
+      "passed": true
+    },
+    {
+      "name": "field_durations",
+      "passed": true
+    },
+    {
+      "name": "field_finals",
+      "passed": true
+    },
+    {
+      "name": "field_decomposition",
+      "passed": true,
+      "maximum_error": 1.4432899320127035e-15
+    },
+    {
+      "name": "default_no_fields",
+      "passed": true
+    },
+    {
+      "name": "last_bracketing_solve_accepted",
+      "passed": true
+    },
+    {
+      "name": "last_newton_solve_accepted",
+      "passed": true
+    },
+    {
+      "name": "rejected_unconverged_budget",
+      "passed": true,
+      "exception": {
+        "type": "ArithmeticError",
+        "message": "root-dual safeguarded Newton exhausted the declared budget"
+      },
+      "solve_entries": 2
+    },
+    {
+      "name": "rejected_below_floor",
+      "passed": true,
+      "exception": {
+        "type": "ValueError",
+        "message": "risk limit does not clear the FP64 analytic-floor admission screen"
+      },
+      "solve_entries": 0
+    },
+    {
+      "name": "rejected_nan_tolerance",
+      "passed": true,
+      "exception": {
+        "type": "ValueError",
+        "message": "positive bounded risk tolerance required"
+      },
+      "solve_entries": 0
+    },
+    {
+      "name": "admission_peclet",
+      "passed": true,
+      "exception": {
+        "type": "ValueError",
+        "message": "global central-rate Peclet condition failed"
+      }
+    },
+    {
+      "name": "admission_explicit_positivity",
+      "passed": true,
+      "exception": {
+        "type": "ValueError",
+        "message": "Crank-Nicolson explicit positivity condition failed"
+      }
+    },
+    {
+      "name": "admission_space_limit",
+      "passed": true,
+      "exception": {
+        "type": "ValueError",
+        "message": "space_steps must be an integer in [20,1600]"
+      }
+    },
+    {
+      "name": "admission_time_limit",
+      "passed": true,
+      "exception": {
+        "type": "ValueError",
+        "message": "time_steps must be an integer in [20,8000]"
+      }
+    },
+    {
+      "name": "admission_work_limit",
+      "passed": true,
+      "exception": {
+        "type": "ValueError",
+        "message": "declared grid work exceeds this reference budget"
+      }
+    },
+    {
+      "name": "admission_nan_dual",
+      "passed": true,
+      "exception": {
+        "type": "ValueError",
+        "message": "fixed nonnegative finite dual at most 20 required"
+      }
+    },
+    {
+      "name": "admission_negative_dual",
+      "passed": true,
+      "exception": {
+        "type": "ValueError",
+        "message": "fixed nonnegative finite dual at most 20 required"
+      }
+    },
+    {
+      "name": "admission_unknown_policy",
+      "passed": true,
+      "exception": {
+        "type": "ValueError",
+        "message": "unknown policy family"
+      }
+    },
+    {
+      "name": "admission_nonbool_fields",
+      "passed": true,
+      "exception": {
+        "type": "ValueError",
+        "message": "return_fields must be a builtin bool"
+      }
+    },
+    {
+      "name": "admission_refractory",
+      "passed": true,
+      "exception": {
+        "type": "ValueError",
+        "message": "outside the bounded one-hit research domain"
+      }
+    },
+    {
+      "name": "admission_dual_limit",
+      "passed": true,
+      "exception": {
+        "type": "ValueError",
+        "message": "fixed nonnegative finite dual at most 20 required"
+      }
+    },
+    {
+      "name": "admission_tilt_domain",
+      "passed": true,
+      "exception": {
+        "type": "ValueError",
+        "message": "penalized hit cost exceeds the numerical tilt domain"
+      }
+    },
+    {
+      "name": "admission_boolean_grid",
+      "passed": true,
+      "exception": {
+        "type": "ValueError",
+        "message": "space_steps must be an integer in [20,1600]"
+      }
+    },
+    {
+      "name": "call_indices",
+      "passed": true
+    },
+    {
+      "name": "expected_call_failures",
+      "passed": true
+    },
+    {
+      "name": "science_cpu_budget",
+      "passed": true
+    }
+  ]
+}

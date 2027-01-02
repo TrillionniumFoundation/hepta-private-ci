@@ -160,3 +160,152 @@ fn transport_context_retains_error_kind_and_original_errno() -> TestResult {
     }
     Ok(())
 }
+
+// A full AF_UNIX listen queue blocks the old blocking connect before either
+// socket I/O timeout is installed. Closing our own listener also releases the
+// old implementation after the watchdog, so a red run leaves no worker behind.
+#[cfg(target_os = "linux")]
+#[test]
+fn full_unix_listen_queue_cannot_hold_drain_or_health_polling() -> TestResult {
+    use rustix::io::Errno;
+    use rustix::net::AddressFamily;
+    use rustix::net::SocketAddrUnix;
+    use rustix::net::SocketFlags;
+    use rustix::net::SocketType;
+
+    let temp = tempfile::tempdir()?;
+    let identity = identity(&temp)?;
+    let listener = UnixListener::bind(&identity.control_socket)?;
+    rustix::net::listen(&listener, /*backlog*/ 0)?;
+    let address = SocketAddrUnix::new(&identity.control_socket)?;
+    let mut queued = Vec::new();
+    let mut full = false;
+    for _ in 0..16 {
+        let socket = rustix::net::socket_with(
+            AddressFamily::UNIX,
+            SocketType::STREAM,
+            SocketFlags::CLOEXEC | SocketFlags::NONBLOCK,
+            /*protocol*/ None,
+        )?;
+        match rustix::net::connect(&socket, &address) {
+            Ok(()) => queued.push(socket),
+            Err(Errno::AGAIN) => {
+                full = true;
+                break;
+            }
+            Err(error) => return Err(error.into()),
+        }
+    }
+    assert!(full, "the private Unix listen queue was not full");
+    let matrix_identity = super::MatrixHealthProbeIdentity {
+        agent_id: identity.agent_id.clone(),
+        agent_generation: 7,
+        binding_revision: 11,
+        binding_digest: codex_hepta_contracts::Sha256Digest::for_bytes(b"bounded-control"),
+        release_id: "matrixd-bounded-control".to_string(),
+        process_incarnation: "matrixd-bounded-incarnation".to_string(),
+        plane_epoch: 13,
+        process_id: std::process::id(),
+        control_socket: identity.control_socket.clone(),
+    };
+    let (send, receive) = std::sync::mpsc::channel();
+    let worker = std::thread::spawn(move || {
+        let drain = query_agent_drain_once(&identity, /*request_id*/ 17);
+        let health = super::query_agent_health_once(&identity, /*request_id*/ 18);
+        let matrix = super::query_matrix_health_once(&matrix_identity, /*request_id*/ 19);
+        let _ = send.send((drain, health, matrix));
+    });
+    let observed = receive.recv_timeout(std::time::Duration::from_secs(2));
+    drop(listener);
+    drop(queued);
+    worker
+        .join()
+        .map_err(|_| std::io::Error::other("backlog probe panic"))?;
+    let (drain, health, matrix) = observed?;
+    assert!(!drain?);
+    assert!(
+        health.is_err(),
+        "unavailable health cannot become readiness"
+    );
+    assert!(
+        matrix.is_err(),
+        "unavailable Matrix health cannot become readiness"
+    );
+    Ok(())
+}
+
+#[test]
+fn partial_drain_frame_does_not_refresh_the_exchange_deadline() -> TestResult {
+    use std::io::ErrorKind;
+    use std::sync::mpsc::RecvTimeoutError;
+    use std::time::Duration;
+    use std::time::Instant;
+
+    let temp = tempfile::tempdir()?;
+    let identity = identity(&temp)?;
+    let bytes = frame(&acknowledgement(&identity))?;
+    let listener = UnixListener::bind(&identity.control_socket)?;
+    listener.set_nonblocking(/*nonblocking*/ true)?;
+    let (stop, cancelled) = std::sync::mpsc::channel();
+    let server = std::thread::spawn(move || -> std::io::Result<usize> {
+        let accept_deadline = Instant::now() + Duration::from_secs(2);
+        let mut stream = loop {
+            match listener.accept() {
+                Ok((stream, _)) => break stream,
+                Err(error) if error.kind() == ErrorKind::WouldBlock => {
+                    if Instant::now() >= accept_deadline {
+                        return Err(std::io::Error::new(
+                            ErrorKind::TimedOut,
+                            "test accept deadline",
+                        ));
+                    }
+                    match cancelled.recv_timeout(Duration::from_millis(10)) {
+                        Ok(()) | Err(RecvTimeoutError::Disconnected) => return Ok(0),
+                        Err(RecvTimeoutError::Timeout) => {}
+                    }
+                }
+                Err(error) => return Err(error),
+            }
+        };
+        stream.set_read_timeout(Some(Duration::from_secs(2)))?;
+        stream.set_write_timeout(Some(super::HEALTH_PROBE_IO_TIMEOUT))?;
+        let mut request = String::new();
+        BufReader::new(&mut stream).read_line(&mut request)?;
+        let mut written = 0;
+        for (index, chunk) in bytes.chunks(bytes.len().div_ceil(4)).enumerate() {
+            if index > 0 {
+                match cancelled.recv_timeout(Duration::from_millis(75)) {
+                    Ok(()) | Err(RecvTimeoutError::Disconnected) => break,
+                    Err(RecvTimeoutError::Timeout) => {}
+                }
+            }
+            match stream.write_all(chunk) {
+                Ok(()) => written += 1,
+                Err(error)
+                    if matches!(
+                        error.kind(),
+                        ErrorKind::BrokenPipe | ErrorKind::ConnectionReset
+                    ) =>
+                {
+                    break;
+                }
+                Err(error) => return Err(error),
+            }
+        }
+        Ok(written)
+    });
+    let observed = query_agent_drain_once(&identity, /*request_id*/ 17);
+    let _ = stop.send(());
+    let written = server
+        .join()
+        .map_err(|_| std::io::Error::other("partial reply server panic"))??;
+    assert!(
+        written >= 2,
+        "the fixture did not deliver a progressing partial frame"
+    );
+    assert!(
+        !observed?,
+        "partial progress must not renew the original 200 ms budget"
+    );
+    Ok(())
+}

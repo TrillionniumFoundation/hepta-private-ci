@@ -1,0 +1,20 @@
+{
+  "schema": "hepta.integer-odds-input-manifest.v1",
+  "status_at_freeze": "not executed",
+  "client_date": "2027-01-01",
+  "timezone": "America/New_York",
+  "sha256": {
+    "integer_odds.py": "ebe5b2d5c9a2326a1ce05cd688f89334099a8c0adf53fa246d421981fefe46e0",
+    "independent_oracle.py": "21b50cf9b7d13bb28f01adaa452775f6d115d074fda213b079719b12b9180e1e",
+    "CASES.json": "aa107652a3fe1991c54e28f6115fe8659894c6b0a13f485405074d6c70f44f92",
+    "REFERENCE_PROTOCOL.json": "7f4f781b51ae8839b95d60903fdbcb003eb712affdbb44a557447be2ee089949",
+    "qualify_integer_odds.py": "74a4f427a3beaecf6d8b1b048326e3d09ed6b7dd26693ec83438d925e61f9f95",
+    "QUALIFICATION_PROTOCOL.json": "bd81b77de72cc592bf94e181c3f6678388a3a5882d383931751b5784cb69cef5"
+  },
+  "numerical_invocations": 0,
+  "candidate_and_reference_sources_unchanged": true,
+  "static_driver_review_sha256": "47e7d5d0b0ea4cc07ff943f23f9ee1c7fb9901ac63252cd80554ca8fecbd7c9c",
+  "command": "python3 -B qualify_integer_odds.py --output-dir scientific_result",
+  "scientific_wall_limit_seconds": 600,
+  "automatic_retry": false
+}

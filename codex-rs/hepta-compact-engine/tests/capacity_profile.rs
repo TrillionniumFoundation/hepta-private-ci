@@ -249,9 +249,9 @@ fn input(
 fn memory_snapshot(inputs: &[CompactionInputRecordV2]) -> CognitiveSnapshot {
     let mut heads = BTreeMap::new();
     for input in inputs {
-        heads.insert(input.record.record_id.clone(), input.record.clone());
+        heads.insert(&input.record.record_id, &input.record);
     }
-    build_snapshot(generation(21), heads.into_values().collect())
+    build_snapshot(generation(21), heads.into_values().cloned().collect())
         .unwrap_or_else(|error| panic!("capacity source snapshot: {error:?}"))
 }
 

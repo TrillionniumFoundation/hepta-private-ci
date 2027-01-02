@@ -1,0 +1,50 @@
+{
+  "schema": "hepta.research.temporal-v2.execution-history.v1",
+  "source_base": "747f4508bd3147420d70e255229300176401e75d",
+  "r0": {
+    "status": "passed_as_observed_in_tool_output",
+    "exit_code": 0,
+    "elapsed_seconds": 2.7789238069963176,
+    "checks": {
+      "added_cost_counterexample": 1,
+      "binding_and_input_refusals": 14,
+      "candidate_output_enclosure": 624,
+      "closed_form_shadow": 128,
+      "closed_form_tangent": 128,
+      "finite_edit_response_enclosure": 78,
+      "future_append_does_not_change_old_credit": 1,
+      "future_append_does_not_change_old_edit": 1,
+      "global_error_bound": 128,
+      "improving_observed_edit": 1,
+      "independent_finite_difference": 56,
+      "integer_transition_oracle": 912,
+      "interval_curvature_samples": 201,
+      "maximum_clock_gap": 1,
+      "nonzero_tangent_zero_quantized_edit": 1,
+      "original_source_git_blob": 6,
+      "original_source_sha256": 6,
+      "q61_error_enclosure": 448,
+      "worsening_observed_edit_retained": 1
+    },
+    "original_result_bytes_last_observed": 276326,
+    "original_result_sha256": null,
+    "full_original_artifact_available": false,
+    "loss_reason": "Executor reconnect removed temporary filesystem after workspace exhaustion. A later manifest-read session lost its transport and the temporary directory was confirmed absent.",
+    "evidence_scope": "Retained tool-output summary only; not a recreated full R0 result."
+  },
+  "r1": {
+    "status": "passed",
+    "exit_code": 0,
+    "elapsed_seconds": 1.3847305569943273,
+    "result_file": "RESULT_R1.json",
+    "bytes": 276326,
+    "sha256": "4c33f27d243e9161af959f96e488633d00d0bb2d6b609366f0b68cd4b12ecf26",
+    "code_sha256": {
+      "temporal_v2_credit.py": "07a3d51ce8ed30cba07831c1288e6ca20fbf7dc2473d2316467e1368b2ae9883",
+      "verify.py": "4c29372b3e9a1901369207d1c3078f2e6323c24ebf424f3c6bbfecb74de29602"
+    },
+    "reason_for_repeat": "Recover a complete, reviewable execution artifact after original temporary files were lost; restored implementation has freshly recorded source hashes."
+  },
+  "aggregation": "Same deterministic panel, not independent samples; do not sum R0 and R1 counts.",
+  "new_real_owner_adoptions": 0
+}

@@ -1,4 +1,5 @@
 use super::*;
+use crate::cell_test_support::FixtureValue;
 
 use crate::SparseError;
 use std::fs;
@@ -29,6 +30,15 @@ mod export_tests;
 
 #[path = "runtime_prepared_tests.rs"]
 mod prepared_tests;
+
+#[path = "runtime_calibration_original_tests.rs"]
+mod calibration_original;
+
+#[path = "runtime_config_original_tests.rs"]
+mod config_original;
+
+#[path = "runtime_output_plan_tests.rs"]
+mod output_plan;
 
 const Q: i64 = 1 << 24;
 static NEXT: AtomicU64 = AtomicU64::new(0);
@@ -303,10 +313,11 @@ fn canonical_runtime_commits_model_bound_calibrated_signal_and_recovers() {
     assert_eq!(first.tick.sparsity_ppm, 200_000);
     assert_eq!(first.signal.model_runtime_digest.is_zero(), false);
     assert_eq!(model.calls, 1);
-    let eligibility = checked(runtime.current_eligibility_sample()).expect("committed eligibility");
+    let eligibility =
+        checked(runtime.current_eligibility_sample()).fixture_value("committed eligibility");
     assert_eq!(eligibility.checkpoint_digest(), first.tick.checkpoint_after);
     assert_eq!(eligibility.eligibility_q24().len(), native.width);
-    let first_anchor = checked(runtime.current_anchor()).expect("committed anchor");
+    let first_anchor = checked(runtime.current_anchor()).fixture_value("committed anchor");
     assert_eq!(checked(witness.current()), Some(first_anchor));
     drop(runtime);
 
@@ -368,11 +379,15 @@ fn invalid_successor_sequence_or_clock_never_reaches_model_port() {
     ));
     assert_eq!(model.calls, 1, "stale clock invoked model");
     assert_eq!(
-        checked(runtime.current_anchor()).unwrap().checkpoint_digest,
+        checked(runtime.current_anchor())
+            .fixture_value("current runtime anchor")
+            .checkpoint_digest,
         predecessor
     );
     assert_eq!(
-        checked(witness.current()).unwrap().checkpoint_digest,
+        checked(witness.current())
+            .fixture_value("current witness")
+            .checkpoint_digest,
         predecessor
     );
 
@@ -433,7 +448,12 @@ fn wrong_journal_context_or_body_never_reaches_model_port() {
         )))
     ));
     assert_eq!(model.calls, 1);
-    assert_eq!(checked(runtime.current_anchor()).unwrap().sequence, 1);
+    assert_eq!(
+        checked(runtime.current_anchor())
+            .fixture_value("current runtime anchor")
+            .sequence,
+        1
+    );
 
     checked(runtime.tick(&mut model, input(2, predecessor)));
     assert_eq!(model.calls, 2);
@@ -460,7 +480,12 @@ fn full_neuron_journal_never_invokes_model_again() {
         Err(NeuronRuntimeError::Journal(JournalError::Capacity))
     ));
     assert_eq!(model.calls, 1, "full journal invoked model");
-    assert_eq!(checked(runtime.current_anchor()).unwrap().sequence, 1);
+    assert_eq!(
+        checked(runtime.current_anchor())
+            .fixture_value("current runtime anchor")
+            .sequence,
+        1
+    );
 }
 
 #[test]
@@ -488,7 +513,7 @@ fn witness_failure_after_commit_reconciles_without_reinvoking_model() {
     assert_eq!(model.calls, 1);
     let recovered = checked(runtime.tick(&mut model, tick));
     assert_eq!(model.calls, 1);
-    let current_anchor = checked(runtime.current_anchor()).expect("reconciled anchor");
+    let current_anchor = checked(runtime.current_anchor()).fixture_value("reconciled anchor");
     assert_eq!(checked(witness.current()), Some(current_anchor));
     assert_eq!(
         recovered.tick.checkpoint_after,
@@ -513,7 +538,7 @@ fn interrupted_first_publication_requires_the_independent_exact_anchor() {
     ));
     let mut model = FakeModel::new();
     checked(reference.tick(&mut model, input(1, Digest32::ZERO)));
-    let expected = checked(independent_witness.current()).expect("reference checkpoint");
+    let expected = checked(independent_witness.current()).fixture_value("reference checkpoint");
 
     let interrupted_witness = MemoryWitness::default();
     let mut interrupted = checked(NeuronRuntime::bootstrap(
@@ -643,7 +668,7 @@ fn expired_calibration_advances_state_but_forces_fail_closed_abstention() {
     ));
     let mut model = FakeModel::new();
     let first = checked(runtime.tick(&mut model, input(1, Digest32::ZERO)));
-    let first_anchor = checked(runtime.current_anchor()).expect("first anchor");
+    let first_anchor = checked(runtime.current_anchor()).fixture_value("first anchor");
     assert!(!first.tick.abstain);
     let second = checked(runtime.tick(&mut model, input(2, first_anchor.checkpoint_digest)));
     assert!(second.tick.abstain);
@@ -651,7 +676,7 @@ fn expired_calibration_advances_state_but_forces_fail_closed_abstention() {
     assert_eq!(second.tick.ood_ppm, 1_000_000);
     assert_eq!(
         checked(runtime.current_anchor())
-            .expect("second anchor")
+            .fixture_value("second anchor")
             .sequence,
         2
     );
@@ -695,7 +720,7 @@ fn runtime_rollover_and_chain_recovery_preserve_latest_witness() {
     ));
     assert_eq!(
         checked(recovered.current_anchor())
-            .expect("root end")
+            .fixture_value("root end")
             .sequence,
         2
     );
@@ -776,7 +801,7 @@ fn witness_preflight_drift_never_invokes_model_or_writes_journal() {
     ));
     let mut model = FakeModel::new();
     let first = checked(runtime.tick(&mut model, input(1, Digest32::ZERO)));
-    let anchor = checked(runtime.current_anchor()).expect("committed anchor");
+    let anchor = checked(runtime.current_anchor()).fixture_value("committed anchor");
     let before = checked(runtime.journal.snapshot_bytes());
     let advanced = JournalAnchor {
         sequence: 2,
@@ -878,7 +903,7 @@ fn witness_preflight_partial_cold_chain_never_reexecutes_an_acknowledged_tick() 
         let third = checked(runtime.tick(&mut model, input(3, second.tick.checkpoint_after)));
         checked(runtime.tick(&mut model, input(4, third.tick.checkpoint_after)));
         assert_eq!(model.calls, 4);
-        checked(runtime.current_anchor()).expect("fully acknowledged chain")
+        checked(runtime.current_anchor()).fixture_value("fully acknowledged chain")
     };
     let witness_before = checked(fs::read(fixture.0.join("witness")));
     let mut recovered = checked(NeuronRuntime::recover_chain_root(
@@ -889,7 +914,7 @@ fn witness_preflight_partial_cold_chain_never_reexecutes_an_acknowledged_tick() 
         config.clone(),
         open_witness(),
     ));
-    let partial_anchor = checked(recovered.current_anchor()).expect("root segment anchor");
+    let partial_anchor = checked(recovered.current_anchor()).fixture_value("root segment anchor");
     assert_eq!(partial_anchor.sequence, 2);
     // A mistakenly supplied fresh successor must not authorize replaying work
     // already covered by the independent durable sequence-four witness.
@@ -927,3 +952,9 @@ fn witness_preflight_partial_cold_chain_never_reexecutes_an_acknowledged_tick() 
     checked(recovered.tick(&mut model, input(5, final_anchor.checkpoint_digest)));
     assert_eq!(model.calls, 1);
 }
+
+#[path = "runtime_calibration_profile_original_tests.rs"]
+mod calibration_profile_original_tests;
+
+#[path = "runtime_tick_input_original_tests.rs"]
+mod tick_input_original_tests;

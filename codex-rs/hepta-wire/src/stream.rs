@@ -6,6 +6,7 @@ use crate::DecodeFrameError;
 use crate::DecodedEnvelope;
 use crate::MAX_WIRE_PAYLOAD_BYTES;
 use crate::decode_frame;
+#[cfg(any(not(feature = "hia-native"), test))]
 use crate::frame::read_frame_version;
 
 pub const WIRE_HEADER_BYTES: usize = 54;
@@ -13,8 +14,8 @@ pub const MAX_WIRE_FRAME_BYTES: usize = WIRE_HEADER_BYTES + 128 + 128 + MAX_WIRE
 pub const MAX_BUFFERED_WIRE_FRAMES: usize = 2;
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
-struct FrameHeader {
-    frame_length: usize,
+pub(crate) struct FrameHeader {
+    pub(crate) frame_length: usize,
 }
 
 /// Bounded incremental decoder for byte-stream transports.
@@ -152,6 +153,19 @@ impl Error for ReadFrameError {
 }
 
 fn inspect_header(header: &[u8]) -> Result<FrameHeader, StreamDecodeError> {
+    #[cfg(feature = "hia-native")]
+    {
+        crate::hia_native_frame::stream_frame_length(header)
+            .map(|frame_length| FrameHeader { frame_length })
+    }
+    #[cfg(not(feature = "hia-native"))]
+    {
+        reference_inspect_header(header)
+    }
+}
+
+#[cfg(any(not(feature = "hia-native"), test))]
+pub(crate) fn reference_inspect_header(header: &[u8]) -> Result<FrameHeader, StreamDecodeError> {
     if header.len() < WIRE_HEADER_BYTES {
         return Err(StreamDecodeError::TruncatedHeader);
     }
@@ -185,6 +199,7 @@ fn inspect_header(header: &[u8]) -> Result<FrameHeader, StreamDecodeError> {
     Ok(FrameHeader { frame_length })
 }
 
+#[cfg(any(not(feature = "hia-native"), test))]
 fn read_u16(bytes: &[u8], start: usize) -> Result<u16, StreamDecodeError> {
     let end = start
         .checked_add(2)
@@ -197,6 +212,7 @@ fn read_u16(bytes: &[u8], start: usize) -> Result<u16, StreamDecodeError> {
     Ok(u16::from_be_bytes(raw))
 }
 
+#[cfg(any(not(feature = "hia-native"), test))]
 fn read_u32(bytes: &[u8], start: usize) -> Result<u32, StreamDecodeError> {
     let end = start
         .checked_add(4)
@@ -209,6 +225,7 @@ fn read_u32(bytes: &[u8], start: usize) -> Result<u32, StreamDecodeError> {
     Ok(u32::from_be_bytes(raw))
 }
 
+#[cfg(any(not(feature = "hia-native"), test))]
 fn read_u64(bytes: &[u8], start: usize) -> Result<u64, StreamDecodeError> {
     let end = start
         .checked_add(8)
@@ -224,7 +241,10 @@ fn read_u64(bytes: &[u8], start: usize) -> Result<u64, StreamDecodeError> {
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub enum StreamDecodeError {
     InvalidBufferFrameLimit(usize),
-    BufferLimit { attempted: usize, maximum: usize },
+    BufferLimit {
+        attempted: usize,
+        maximum: usize,
+    },
     TruncatedHeader,
     Magic,
     Version(u16),
@@ -232,6 +252,8 @@ pub enum StreamDecodeError {
     Generation,
     PayloadLength,
     LengthOverflow,
+    /// The native fixed-header boundary failed before allocation or body reads.
+    NativeBoundary,
     Frame(DecodeFrameError),
 }
 
@@ -261,6 +283,9 @@ impl fmt::Display for StreamDecodeError {
                 formatter.write_str("wire stream payload length is outside bounds")
             }
             Self::LengthOverflow => formatter.write_str("wire stream length overflow"),
+            Self::NativeBoundary => {
+                formatter.write_str("native wire stream header boundary failure")
+            }
             Self::Frame(error) => error.fmt(formatter),
         }
     }

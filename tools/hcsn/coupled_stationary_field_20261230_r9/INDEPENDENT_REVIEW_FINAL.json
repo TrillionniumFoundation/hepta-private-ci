@@ -1,0 +1,49 @@
+{
+  "schema": "hepta.hcsn.coupled-stationary-field.independent-static-review-delta.v1",
+  "original_review_commit": "744066dcc0aba34e9329f4c50cca53a7175999a1",
+  "original_source_commit": "0515e0751ddec6eed06be6f039176be0a2e95b52",
+  "corrected_compiler_commit": "f01bb23699b245175e4946e4be137035b1bcd5f0",
+  "final_reviewed_commit": "b508b6d24e9c84212f4b894fddcac2b29e5eed1b",
+  "sources": [
+    {
+      "path": "THEORY_ZH.md",
+      "git_blob_sha": "279f445d48bebc3882419452fcdb3df7ad6c95dc"
+    },
+    {
+      "path": "compile_fields.py",
+      "git_blob_sha": "89e391fa2d05677f78f8977e5766be2a86483de3"
+    }
+  ],
+  "compiler_sha256_reported_by_frozen_status": "95604a7372aed202d00fecc6be15937b025d8c37cf6fcc738d0a43949d2adebd",
+  "compiler_bytes_equal_f01": true,
+  "scope": "Read-only mathematics and source delta review. Zero imports and zero compiler/scientific/arithmetic-program executions.",
+  "findings": [
+    {
+      "id": "R9-STATIC-01",
+      "status": "resolved_in_stated_scope",
+      "conditions": [
+        "Whole initial history bounds E0.",
+        "Exact delayed updates use q^k E0 after k(B+tau), not observed-error ratios.",
+        "Inexact updates preserve the same qualified rate box.",
+        "Inexact envelope initialized E0 >= max(initial history error,epsilon/(1-q)), ensuring it does not increase."
+      ]
+    },
+    {
+      "id": "R9-STATIC-02",
+      "status": "resolved_in_stated_scope",
+      "source_changes": [
+        "Per-format record appended before scalar input binding.",
+        "Input identity, binary write intent, completed write, readback, each row and q persisted.",
+        "Local ordinary exceptions retain failed format and completed prefixes.",
+        "Successful-path byte formula and numerical gates unchanged."
+      ]
+    }
+  ],
+  "limitations": [
+    "The compiler does not implement or use asynchronous iteration.",
+    "No actual R8 or R9 execution is certified by this static review.",
+    "Persisted-prefix semantics do not promise retention of a filesystem-write failure, an interrupted non-atomic JSON write, or work after the latest successful save under OS kill.",
+    "No new finite-time/random-network closure, runtime adoption or speed claim."
+  ],
+  "conclusion": "No remaining static mathematical/source blocker identified for the fixed non-iterative R9 byte compilation, conditional on its separately qualified, exact-bound R8 input and all declared runtime gates."
+}

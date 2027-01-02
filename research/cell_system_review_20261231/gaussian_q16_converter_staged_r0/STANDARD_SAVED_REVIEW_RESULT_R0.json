@@ -1,0 +1,127 @@
+{
+  "aggregate_CPU_is_not_claimed": true,
+  "compiler_and_frontier": {
+    "artifact": {
+      "bytes": 21944,
+      "sha256": "e3ca20e368edc0d7e17f01b52cd3e4f8b0d478ab6c2c2a90c7c9274037f433b6"
+    },
+    "batch_intents": 387,
+    "compiler_events": 18,
+    "compiler_method_counts": {
+      "assemble_program_call": 1,
+      "assemble_program_return": 1,
+      "compile_program_machine_call": 1,
+      "compile_program_machine_return": 1,
+      "emit_program_machine_call": 2,
+      "emit_program_machine_return": 2,
+      "verify_program_call": 5,
+      "verify_program_return": 5
+    },
+    "linker_processes": 2,
+    "original_calls": {
+      "native_entered": 395573,
+      "native_returned": 395573,
+      "special_saved": 0,
+      "standard_saved": 395573
+    },
+    "original_failure_preserved": "RuntimeError('standard success/refusal totals')"
+  },
+  "guards": {
+    "after_guard_error": null,
+    "before_after": {
+      "INPUT_ENVIRONMENT_AFTER": {
+        "elapsed_seconds": 0.3797416890010936,
+        "loaded_files": 142,
+        "mapped_files": 22
+      },
+      "INPUT_ENVIRONMENT_BEFORE": {
+        "elapsed_seconds": 0.6611890779895475,
+        "loaded_files": 88,
+        "mapped_files": 20
+      }
+    },
+    "original_driver_executions": 1,
+    "original_launcher_cost": {
+      "children_cpu_seconds_cumulative": 0.02929,
+      "process_cpu_seconds_cumulative": 5.816520343,
+      "wall_through_after_guard_seconds": 6.379027179005789
+    }
+  },
+  "new_candidate_compiler_VM_native_random_fit_adoption_calls": 0,
+  "original_archive": {
+    "all_payload_hashes_and_crc_verified": true,
+    "bytes": 10884615,
+    "members": 46,
+    "payloads": 45,
+    "sha256": "04c127250240fc3e39dc55e96a82053f54bd4576288984398d02787c095212f5"
+  },
+  "original_outer_cost": {
+    "children_CPU_seconds_cumulative": 5.862811000000001,
+    "parent_CPU_seconds_cumulative": 1.689494689,
+    "wall_through_archive_readback_seconds": 7.892881056002807
+  },
+  "original_whole_gate": {
+    "child_exit": 1,
+    "operator_exit": 1,
+    "outer_exit": 1,
+    "qualified_as_whole_gate": false
+  },
+  "reader_elapsed_seconds_before_result": 16.8359940849914,
+  "schema": "hepta.probability-q16.original-standard-saved-review.r0",
+  "specials_executed_in_original": 0,
+  "specials_remaining": 11,
+  "standard": {
+    "all_source_output_work_redzone_bytes_exact": true,
+    "all_statuses_independently_recomputed": true,
+    "family_return_counts": {
+      "1": {
+        "128": 393212,
+        "4294967294": 4
+      },
+      "2": {
+        "4294967294": 2010
+      },
+      "3": {
+        "128": 34,
+        "4294967294": 3,
+        "4294967295": 1
+      },
+      "4": {
+        "128": 3,
+        "4294967294": 2,
+        "4294967295": 1
+      },
+      "5": {
+        "4294967295": 11
+      },
+      "6": {
+        "128": 279
+      },
+      "7": {
+        "4294967295": 13
+      }
+    },
+    "observed_ABI_wall_ns_max": 4928586,
+    "observed_ABI_wall_ns_sum": 277650238,
+    "omitted_UNIT_witness": {
+      "bits_hex": "3fefffffffffffff",
+      "family": 3,
+      "local": 35,
+      "record_sha256": "dc6776b4e8896679d205ac97ccdce17576cff6d09083371d15c5702055f73431",
+      "sequence": 395261,
+      "status": 4294967294
+    },
+    "record_file": {
+      "bytes": 164558368,
+      "sha256": "ff6db2758e44e16a934c91f21ee0efcbd227a71b1cbb5103c54dd62d138dd7e9"
+    },
+    "records": 395573,
+    "return_counts": {
+      "128": 393528,
+      "4294967294": 2019,
+      "4294967295": 26
+    },
+    "timing_excludes_reference_allocation_capture_serialization": true
+  },
+  "status": "standard_saved_records_verified_original_whole_gate_failed"
+}

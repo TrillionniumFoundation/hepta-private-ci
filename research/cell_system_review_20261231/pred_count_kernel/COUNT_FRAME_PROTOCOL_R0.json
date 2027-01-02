@@ -1,0 +1,962 @@
+{
+  "schema": "hepta.pred-count.owned-frame-public-protocol.v1",
+  "revision": "owned-capture-r0",
+  "status": "frozen_source_and_inputs_awaiting_exact_execution_approval",
+  "execution_at_freeze": {
+    "service_constructions": 0,
+    "compiler_emissions": 0,
+    "CoreVM_calls": 0,
+    "native_calls": 0,
+    "adoptions": 0,
+    "owners": 0,
+    "source_preparation_only": true
+  },
+  "private_manifest_identity": {
+    "bytes": 30245,
+    "sha256": "08ce5b1f679d8e87ad2dec7d096da05d2bd29ccc92a4f28cf4967ac2ce8fece3"
+  },
+  "private_execution_envelope_identity": {
+    "bytes": 2459,
+    "sha256": "c12c55b49476f6778615e78565b704e244c2e2e67a7c8b51e190bf5f6f980d71"
+  },
+  "authority_boundary": "This public protocol identifies the frozen request. Host aliases, private paths, original process/job metadata and the executable request remain in private custody. No execution result is asserted here.",
+  "hepta_pin": "4959d90065628ef211531e7272e74d4f980d11b3",
+  "installation": {
+    "backend_sha256": "5446ab62b956d27670654321afffeedb9d973990ec44dc1453ab16be7b40728c",
+    "catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+    "worker_sha256": "a3745b9c1d5814fe0b4511d46a3390560c9a42a7e7fb98d1fcdd8d510240a7cc"
+  },
+  "source_inventory": {
+    "bytes": 1321201,
+    "sha256": "2c2d1c8587d60a0c23d95341a07eeac3eba5448057fc6f5cb4d146650d839b80",
+    "files": 6341,
+    "total_bytes": 213797314,
+    "scope": "Full pinned compiler source file inventory checked before and after."
+  },
+  "candidate": {
+    "git_blob": "52dc8f809d41212661585834121233205d527056",
+    "bytes": 22122,
+    "sha256": "b3da15970b67cb2f9ca1ef05503cfc59a2e2fb9768e0c1bd39a5a92f9a9c83a4",
+    "schema": "hepta.hia.program.v9",
+    "module": "pred_observation_counts_v1",
+    "export": "pred_count_step_v1",
+    "functions": [
+      "pc_add_output",
+      "pc_load32",
+      "pc_seed_first",
+      "pc_store32",
+      "pc_transition",
+      "pc_validate_counts_ro",
+      "pc_validate_counts_rw",
+      "pc_validate_prefix",
+      "pred_count_step_v1"
+    ]
+  },
+  "candidate_reviews": [
+    "a5c3be79e7b4c80c7859533873dbe7ec0c5661f1",
+    "28c88c656c022ad7bfb864909a5d581c997e905e"
+  ],
+  "runner": {
+    "git_blob": "8e9189fb05a0d84542efd0a42a839cfbf1ddcc11",
+    "bytes": 55125,
+    "sha256": "7a50e3ff4664af2d62812b85728413dc9fc2521032a66e1402e7569a23300320"
+  },
+  "runner_delta": {
+    "from_git_blob": "57fb6ce5f218eee895011739b6cab49ba2d19077",
+    "to_git_blob": "8e9189fb05a0d84542efd0a42a839cfbf1ddcc11",
+    "patch_git_blob": "11c6e5e0039e6cd950f25375dc6b4a10b1e56d72",
+    "bytes": 15400,
+    "sha256": "68fb5d3fd29356783f7ccdba32c286c82dda71fe7e3289236b4549df911be20c"
+  },
+  "materializer": {
+    "git_blob": "dc4652b1a70a3eb566a9804a775a18caffcc7e89",
+    "bytes": 10844,
+    "sha256": "4da1af87b9ac57e8ead31d8287f265962b523d615b5bc36147193b4743723c34"
+  },
+  "frozen_files": {
+    "COMPILER_SOURCE_INVENTORY.json": {
+      "bytes": 1321201,
+      "sha256": "2c2d1c8587d60a0c23d95341a07eeac3eba5448057fc6f5cb4d146650d839b80"
+    },
+    "COUNT_FRAME_RUNNER_R0.patch": {
+      "bytes": 15400,
+      "sha256": "68fb5d3fd29356783f7ccdba32c286c82dda71fe7e3289236b4549df911be20c"
+    },
+    "COUNT_KERNEL_ABI_V1.json": {
+      "bytes": 7783,
+      "sha256": "e56f4c86b57f9f3a7db727d8f6ba06e683cdd357a29614be8500e9eefd174532"
+    },
+    "COUNT_KERNEL_OWNER_BOUNDARY_ZH.md": {
+      "bytes": 8431,
+      "sha256": "0e545630ab773901ec57670491df8ca7aa3c922d1cf954e5706d3462cbb219f8"
+    },
+    "COUNT_KERNEL_PROOF_ZH.md": {
+      "bytes": 9760,
+      "sha256": "eff9a34a0d351b44b55a2ddb13971d9bb1ccea58b87bcd018b9d52e483c4be26"
+    },
+    "COUNT_KERNEL_QUALIFICATION_PLAN.json": {
+      "bytes": 5255,
+      "sha256": "b117991d37e49d4981e98676399bffc37f150a3ade81c828bed1d2f3b375e7f3"
+    },
+    "COUNT_KERNEL_SOURCE_INDEX.json": {
+      "bytes": 10075,
+      "sha256": "0766a80b02181994c8e2f6a5c794e3f4b0f843276bae2a0b4631f9665cf44fdd"
+    },
+    "COUNT_STATIC_STEP_BOUND.json": {
+      "bytes": 1789,
+      "sha256": "1827e32f9e97fa234bc538d725dddce87b21d8569f1fa81fde4a74a3d0248925"
+    },
+    "EXPECTED_OUTPUT_FRAMES.bin": {
+      "bytes": 1600511,
+      "sha256": "68511ba539bc87d5cdfe834730fcc70f85c62973636be18e262b4b5f8e4374da"
+    },
+    "INDEPENDENT_ORACLE_CAPSULE.json": {
+      "bytes": 1429369,
+      "sha256": "d8b06772203664aaf6139de22466b9b4112c2e6257f46d749f50e17b9bd00207"
+    },
+    "NUMERIC_PANEL.json": {
+      "bytes": 29041,
+      "sha256": "ccf2481c6e50a82faabba638269328fc497e039c1c507a299c223e171923e8d9"
+    },
+    "NUMERIC_WORKLOAD.json": {
+      "bytes": 6416656,
+      "sha256": "33b32bb80268ec284f67749303d0590146f18f3563986b61eacefa81c47e9610"
+    },
+    "PYTHON_DEPENDENCY_INVENTORY.private.json": {
+      "bytes": 215547,
+      "sha256": "c0d7d030c1a498c0d466999c8f0991b5c78f08beefe17a74befb2e19bdd780d0"
+    },
+    "RUN_COUNT_FRAME_R0.py": {
+      "bytes": 55125,
+      "sha256": "7a50e3ff4664af2d62812b85728413dc9fc2521032a66e1402e7569a23300320"
+    },
+    "count_step_v1.hia": {
+      "bytes": 22122,
+      "sha256": "b3da15970b67cb2f9ca1ef05503cfc59a2e2fb9768e0c1bd39a5a92f9a9c83a4"
+    },
+    "materialize_numeric_panel.py": {
+      "bytes": 10844,
+      "sha256": "4da1af87b9ac57e8ead31d8287f265962b523d615b5bc36147193b4743723c34"
+    },
+    "owned_count_capture.py": {
+      "bytes": 21527,
+      "sha256": "c50adaa5eb4d382ebab8eb037be57eb0d894f6e791af13ae7178da113b1d3f53"
+    }
+  },
+  "expected_canonical_core": {
+    "bytes": 55568,
+    "sha256": "bcd4d1fddae6153427e2e1a615d929a1faa089f091f714f376c8247234c38974"
+  },
+  "expected_ELF": {
+    "bytes": 38720,
+    "sha256": "7871056c5f0d6e5b8fac35232dd7e160582c04daa6348b47328d16473c9deb20"
+  },
+  "runtime": {
+    "platform": "Linux",
+    "machine": "x86_64",
+    "python": {
+      "binary": {
+        "bytes": 7477160,
+        "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41"
+      },
+      "version": "3.14.4"
+    },
+    "tools": {
+      "git": {
+        "binary": {
+          "bytes": 4551864,
+          "sha256": "d568b97d259381d6dc350a67339e62f1043b8136a08783e1a956e0b80907aac7"
+        },
+        "version": "git version 2.53.0"
+      },
+      "ld": {
+        "binary": {
+          "bytes": 1890472,
+          "sha256": "0dcc0b9181fe2263dc83173d516728c3894eab796e32c498539dcb778ecfe6ad"
+        },
+        "version": "GNU ld (GNU Binutils for Ubuntu) 2.46"
+      }
+    },
+    "dependencies": {
+      "inventory": {
+        "bytes": 215547,
+        "sha256": "c0d7d030c1a498c0d466999c8f0991b5c78f08beefe17a74befb2e19bdd780d0"
+      },
+      "file_count": 1072,
+      "present_files": 1025,
+      "expected_absent_paths": 47,
+      "total_file_bytes": 11968928,
+      "scope": "Complete installed file inventories of the declared JSONSchema family and externally loaded distributions in this JSONSchema bootstrap, plus loaded module/cache paths. This is not all OS/stdlib code or every optional Hepta feature.",
+      "distributions": [
+        {
+          "name": "attrs",
+          "version": "25.4.0",
+          "metadata_sha256": "d917abc63eda81c311c62c1d92dea50b682ea870269062821f5de75962bb6684",
+          "file_inventory_method": "bounded_observed_namespace_and_metadata_walk",
+          "missing_distribution_file_list": true
+        },
+        {
+          "name": "jsonpointer",
+          "version": "2.4",
+          "metadata_sha256": "a1e7529e4b3c9725b9a047beae08685661a13efa0cbd88fedcfbb29ddf7044cd",
+          "file_inventory_method": "bounded_observed_namespace_and_metadata_walk",
+          "missing_distribution_file_list": true
+        },
+        {
+          "name": "jsonschema",
+          "version": "4.19.2",
+          "metadata_sha256": "aa21bdb8337956b2fe957d4bbfe2153abb8466c97a232943ebc6828ee3fda41c",
+          "file_inventory_method": "bounded_observed_namespace_and_metadata_walk",
+          "missing_distribution_file_list": true
+        },
+        {
+          "name": "jsonschema-specifications",
+          "version": "2023.12.1",
+          "metadata_sha256": "d3e873af24e4f895fe19ae3dd754c5aa9256736b3244e9040c34e3779fbe34d1",
+          "file_inventory_method": "bounded_observed_namespace_and_metadata_walk",
+          "missing_distribution_file_list": true
+        },
+        {
+          "name": "referencing",
+          "version": "0.36.2",
+          "metadata_sha256": "f1ec8cf77a53d149e03e4370d19c5281753c77f24abc3468d27c614b05bd7206",
+          "file_inventory_method": "bounded_observed_namespace_and_metadata_walk",
+          "missing_distribution_file_list": true
+        },
+        {
+          "name": "rpds-py",
+          "version": "0.27.1",
+          "metadata_sha256": "b76fe460f93be155403bdb6a74d01661c967c3e2ae522fe9963c297c7a1faea9",
+          "file_inventory_method": "bounded_observed_namespace_and_metadata_walk",
+          "missing_distribution_file_list": true
+        },
+        {
+          "name": "setuptools",
+          "version": "78.1.1",
+          "metadata_sha256": "de4e0e28b2ff674604515ca01d046cd7bf2af4982027bb1ab1b4193b46800c76",
+          "file_inventory_method": "bounded_observed_namespace_and_metadata_walk",
+          "missing_distribution_file_list": true
+        }
+      ]
+    },
+    "cache_policy": "-B plus a new absent task-specific PYTHONPYCACHEPREFIX; exact source lookups before and after; no global cache removal.",
+    "archive_runtime_sources": [
+      {
+        "module": "io",
+        "bytes": 4736,
+        "sha256": "1b75584d4efcc612dc0db2ae98619408276585a106f0544879edb5e25b55430a"
+      },
+      {
+        "module": "zipfile",
+        "bytes": 92261,
+        "sha256": "2fff1fe450613d94f2df223bcbf9757c1f7fb96245bc09071c6f51bebb963081"
+      },
+      {
+        "module": "zipfile._path",
+        "bytes": 11953,
+        "sha256": "319c002564b7deca9ca9dc913f5d06bc32a2f376d291094afa635558af6e17ff"
+      },
+      {
+        "module": "zipfile._path.glob",
+        "bytes": 3314,
+        "sha256": "d84da9b313d40544a87657a0ea2f9cf719416fd3c3450724c5d2dde5b475d2b5"
+      }
+    ]
+  },
+  "independent_oracle": {
+    "capsule": {
+      "bytes": 1429369,
+      "sha256": "d8b06772203664aaf6139de22466b9b4112c2e6257f46d749f50e17b9bd00207",
+      "git_blob": "d972c188c74cc288bfe1d770a0b722b567918fcd"
+    },
+    "sources": {
+      "source_git_blob": "1daead962623885c5a1eb5903707aed85a69acd1",
+      "proof_git_blob": "99856055417490a6221d51b4e31a127079a3d830",
+      "actual_V8_result_git_blob": "5879acea3382c00833d8b81c46a3743ec8d2ee17",
+      "case_manifest_git_blob": "c2124adfdf1f45093018203ab030c8ebbf05263b",
+      "independent_source_review_git_blob": "955d0712a8c44f65785778881c65637492be4fb5"
+    },
+    "derivation": "Independent run-composition binomial formulas, with constant/alternating-prefix symmetry and last-observation change. The candidate dynamic recurrence is not used to materialize expected frames.",
+    "actual_original_reference": "Existing V8 BigInt result is retained with its own identity; this preparation did not rerun that oracle."
+  },
+  "panel": {
+    "git_blob": "159fe0ec47f3e4645352932d9a8b0c222fd35280",
+    "bytes": 29041,
+    "sha256": "ccf2481c6e50a82faabba638269328fc497e039c1c507a299c223e171923e8d9",
+    "workload": {
+      "bytes": 6416656,
+      "sha256": "33b32bb80268ec284f67749303d0590146f18f3563986b61eacefa81c47e9610"
+    },
+    "expected_output_frames": {
+      "bytes": 1600511,
+      "sha256": "68511ba539bc87d5cdfe834730fcc70f85c62973636be18e262b4b5f8e4374da"
+    },
+    "aggregate_external_snapshot_bytes": 3201789,
+    "positive_cases": 8,
+    "negative_cases": 16,
+    "total_cases": 24,
+    "initial_output_marker": 1,
+    "cases": [
+      {
+        "index": 0,
+        "id": "genesis_append_0",
+        "kind": "positive_independent_oracle",
+        "return_code": 0,
+        "positive_source_id": "genesis_append_0",
+        "expected_success_ticks": 537744,
+        "initial_output_marker": 1,
+        "mutations": [],
+        "expected_output": {
+          "bytes": 66688,
+          "sha256": "7df536bd764c4e104ccc177e0732055f7b91ba4cd81d36581c25093a051d2b90"
+        }
+      },
+      {
+        "index": 1,
+        "id": "genesis_append_1",
+        "kind": "positive_independent_oracle",
+        "return_code": 0,
+        "positive_source_id": "genesis_append_1",
+        "expected_success_ticks": 537744,
+        "initial_output_marker": 1,
+        "mutations": [],
+        "expected_output": {
+          "bytes": 66688,
+          "sha256": "ffe6c601db8f7f7817ce1042cbd0e916f5b8aad064e365b498a2e5700f847775"
+        }
+      },
+      {
+        "index": 2,
+        "id": "zero_t1_append_0",
+        "kind": "positive_independent_oracle",
+        "return_code": 0,
+        "positive_source_id": "zero_t1_append_0",
+        "expected_success_ticks": 538106,
+        "initial_output_marker": 1,
+        "mutations": [],
+        "expected_output": {
+          "bytes": 66688,
+          "sha256": "ac0bbd9e50161e31da99a91c892daa07a7114b7fff0d7c461dc610a8446cdd51"
+        }
+      },
+      {
+        "index": 3,
+        "id": "zero_t1_append_1",
+        "kind": "positive_independent_oracle",
+        "return_code": 0,
+        "positive_source_id": "zero_t1_append_1",
+        "expected_success_ticks": 538106,
+        "initial_output_marker": 1,
+        "mutations": [],
+        "expected_output": {
+          "bytes": 66688,
+          "sha256": "43f51695913aaa60918aa29e3bc10fade9e0276401e4918c42f9b21639303fe1"
+        }
+      },
+      {
+        "index": 4,
+        "id": "zero_t63_append_0",
+        "kind": "positive_independent_oracle",
+        "return_code": 0,
+        "positive_source_id": "zero_t63_append_0",
+        "expected_success_ticks": 1280618,
+        "initial_output_marker": 1,
+        "mutations": [],
+        "expected_output": {
+          "bytes": 66688,
+          "sha256": "4d275158b6d8614b66b181695272e176043a705ae2379ecc1a51175a417f2f52"
+        }
+      },
+      {
+        "index": 5,
+        "id": "zero_t63_append_1",
+        "kind": "positive_independent_oracle",
+        "return_code": 0,
+        "positive_source_id": "zero_t63_append_1",
+        "expected_success_ticks": 1280618,
+        "initial_output_marker": 1,
+        "mutations": [],
+        "expected_output": {
+          "bytes": 66688,
+          "sha256": "f63c208a243890d9af731f24d70626f754471078b70c9d60f5c917352db84671"
+        }
+      },
+      {
+        "index": 6,
+        "id": "alternating_t63_append_0",
+        "kind": "positive_independent_oracle",
+        "return_code": 0,
+        "positive_source_id": "alternating_t63_append_0",
+        "expected_success_ticks": 1280618,
+        "initial_output_marker": 1,
+        "mutations": [],
+        "expected_output": {
+          "bytes": 66688,
+          "sha256": "c8c080a3d4e2ecb57bc90e77d89448186bb4aff28f6a756e37892a5544389380"
+        }
+      },
+      {
+        "index": 7,
+        "id": "alternating_t63_append_1",
+        "kind": "positive_independent_oracle",
+        "return_code": 0,
+        "positive_source_id": "alternating_t63_append_1",
+        "expected_success_ticks": 1280618,
+        "initial_output_marker": 1,
+        "mutations": [],
+        "expected_output": {
+          "bytes": 66688,
+          "sha256": "da07c2107c9e0f7d2294b4ef2895f24ba846db62227c4e9d4ca441881e5d517a"
+        }
+      },
+      {
+        "index": 8,
+        "id": "reject_current_extent",
+        "kind": "negative_prewrite",
+        "return_code": 10,
+        "initial_output_marker": 1,
+        "mutations": [
+          "current: drop last byte"
+        ],
+        "expected_output": {
+          "bytes": 66688,
+          "sha256": "410b8cca964edb58f482cbe7480e932c01c7debf76e05c909f9b33cd49b035c0"
+        }
+      },
+      {
+        "index": 9,
+        "id": "reject_observation_extent",
+        "kind": "negative_prewrite",
+        "return_code": 10,
+        "initial_output_marker": 1,
+        "mutations": [
+          "observation: drop last byte"
+        ],
+        "expected_output": {
+          "bytes": 66688,
+          "sha256": "410b8cca964edb58f482cbe7480e932c01c7debf76e05c909f9b33cd49b035c0"
+        }
+      },
+      {
+        "index": 10,
+        "id": "reject_next_extent",
+        "kind": "negative_prewrite",
+        "return_code": 10,
+        "initial_output_marker": 1,
+        "mutations": [
+          "initial output: drop last byte; keep marker 1"
+        ],
+        "expected_output": {
+          "bytes": 66687,
+          "sha256": "2e740686c7a9bfd9c271ae682fe9eb63ae06e38a54ddd3655bd118a6689d4797"
+        }
+      },
+      {
+        "index": 11,
+        "id": "reject_current_magic",
+        "kind": "negative_prewrite",
+        "return_code": 10,
+        "initial_output_marker": 1,
+        "mutations": [
+          "current[0:4] = BAD!"
+        ],
+        "expected_output": {
+          "bytes": 66688,
+          "sha256": "410b8cca964edb58f482cbe7480e932c01c7debf76e05c909f9b33cd49b035c0"
+        }
+      },
+      {
+        "index": 12,
+        "id": "reject_uncommitted_current",
+        "kind": "negative_prewrite",
+        "return_code": 10,
+        "initial_output_marker": 1,
+        "mutations": [
+          "current.commit = 0"
+        ],
+        "expected_output": {
+          "bytes": 66688,
+          "sha256": "410b8cca964edb58f482cbe7480e932c01c7debf76e05c909f9b33cd49b035c0"
+        }
+      },
+      {
+        "index": 13,
+        "id": "reject_t64_update",
+        "kind": "negative_prewrite",
+        "return_code": 11,
+        "initial_output_marker": 1,
+        "mutations": [
+          "use complete independent T64 output as current",
+          "observation cursor=64,next=65,symbol=0"
+        ],
+        "expected_output": {
+          "bytes": 66688,
+          "sha256": "410b8cca964edb58f482cbe7480e932c01c7debf76e05c909f9b33cd49b035c0"
+        }
+      },
+      {
+        "index": 14,
+        "id": "reject_current_cursor",
+        "kind": "negative_prewrite",
+        "return_code": 11,
+        "initial_output_marker": 1,
+        "mutations": [
+          "observation.expected_current = 0 while current.t = 1"
+        ],
+        "expected_output": {
+          "bytes": 66688,
+          "sha256": "410b8cca964edb58f482cbe7480e932c01c7debf76e05c909f9b33cd49b035c0"
+        }
+      },
+      {
+        "index": 15,
+        "id": "reject_observation_symbol",
+        "kind": "negative_prewrite",
+        "return_code": 11,
+        "initial_output_marker": 1,
+        "mutations": [
+          "observation.symbol = 2"
+        ],
+        "expected_output": {
+          "bytes": 66688,
+          "sha256": "410b8cca964edb58f482cbe7480e932c01c7debf76e05c909f9b33cd49b035c0"
+        }
+      },
+      {
+        "index": 16,
+        "id": "reject_next_cursor",
+        "kind": "negative_prewrite",
+        "return_code": 11,
+        "initial_output_marker": 1,
+        "mutations": [
+          "observation.expected_next = 3 while current.t = 1"
+        ],
+        "expected_output": {
+          "bytes": 66688,
+          "sha256": "410b8cca964edb58f482cbe7480e932c01c7debf76e05c909f9b33cd49b035c0"
+        }
+      },
+      {
+        "index": 17,
+        "id": "reject_reserved_header",
+        "kind": "negative_prewrite",
+        "return_code": 11,
+        "initial_output_marker": 1,
+        "mutations": [
+          "current reserved byte 32 = 1"
+        ],
+        "expected_output": {
+          "bytes": 66688,
+          "sha256": "410b8cca964edb58f482cbe7480e932c01c7debf76e05c909f9b33cd49b035c0"
+        }
+      },
+      {
+        "index": 18,
+        "id": "reject_active_history_bit",
+        "kind": "negative_prewrite",
+        "return_code": 11,
+        "initial_output_marker": 1,
+        "mutations": [
+          "current observed prefix byte 64 = 2"
+        ],
+        "expected_output": {
+          "bytes": 66688,
+          "sha256": "410b8cca964edb58f482cbe7480e932c01c7debf76e05c909f9b33cd49b035c0"
+        }
+      },
+      {
+        "index": 19,
+        "id": "reject_unused_history",
+        "kind": "negative_prewrite",
+        "return_code": 11,
+        "initial_output_marker": 1,
+        "mutations": [
+          "current unused prefix byte 65 = 1 for t = 1"
+        ],
+        "expected_output": {
+          "bytes": 66688,
+          "sha256": "410b8cca964edb58f482cbe7480e932c01c7debf76e05c909f9b33cd49b035c0"
+        }
+      },
+      {
+        "index": 20,
+        "id": "reject_inactive_count",
+        "kind": "negative_prewrite",
+        "return_code": 11,
+        "initial_output_marker": 1,
+        "mutations": [
+          "current N(z=0,f=1,c=0)=1, inactive at t=1"
+        ],
+        "expected_output": {
+          "bytes": 66688,
+          "sha256": "410b8cca964edb58f482cbe7480e932c01c7debf76e05c909f9b33cd49b035c0"
+        }
+      },
+      {
+        "index": 21,
+        "id": "reject_unsigned_plane_overbudget",
+        "kind": "negative_prewrite",
+        "return_code": 11,
+        "initial_output_marker": 1,
+        "mutations": [
+          "current active N(0,0,1)=2^63+1, exceeds plane budget 1"
+        ],
+        "expected_output": {
+          "bytes": 66688,
+          "sha256": "410b8cca964edb58f482cbe7480e932c01c7debf76e05c909f9b33cd49b035c0"
+        }
+      },
+      {
+        "index": 22,
+        "id": "reject_plane_missing_mass",
+        "kind": "negative_prewrite",
+        "return_code": 11,
+        "initial_output_marker": 1,
+        "mutations": [
+          "current active N(0,0,1)=0, leaves plane budget unconsumed"
+        ],
+        "expected_output": {
+          "bytes": 66688,
+          "sha256": "410b8cca964edb58f482cbe7480e932c01c7debf76e05c909f9b33cd49b035c0"
+        }
+      },
+      {
+        "index": 23,
+        "id": "reject_observation_reserved",
+        "kind": "negative_prewrite",
+        "return_code": 10,
+        "initial_output_marker": 1,
+        "mutations": [
+          "observation reserved byte 24 = 1"
+        ],
+        "expected_output": {
+          "bytes": 66688,
+          "sha256": "410b8cca964edb58f482cbe7480e932c01c7debf76e05c909f9b33cd49b035c0"
+        }
+      }
+    ]
+  },
+  "step_budget": {
+    "unchanged_original_per_case": 10000000,
+    "source_derived_conservative_bound": 1290000,
+    "accounting_git_blob": "e383f64b2bbe032bcf787468d3689406d7b6a5fe",
+    "proof": {
+      "git_blob": "50c858ee9ca16f200bbf7492cd0516c17b4509e3",
+      "bytes": 5937,
+      "sha256": "067284239ac0a80e06b5bfa1e02d857376d5e944d948eda91e04437ed4155225"
+    },
+    "positive_ticks": [
+      {
+        "id": "genesis_append_0",
+        "t": 0,
+        "ticks": 537744
+      },
+      {
+        "id": "genesis_append_1",
+        "t": 0,
+        "ticks": 537744
+      },
+      {
+        "id": "zero_t1_append_0",
+        "t": 1,
+        "ticks": 538106
+      },
+      {
+        "id": "zero_t1_append_1",
+        "t": 1,
+        "ticks": 538106
+      },
+      {
+        "id": "zero_t63_append_0",
+        "t": 63,
+        "ticks": 1280618
+      },
+      {
+        "id": "zero_t63_append_1",
+        "t": 63,
+        "ticks": 1280618
+      },
+      {
+        "id": "alternating_t63_append_0",
+        "t": 63,
+        "ticks": 1280618
+      },
+      {
+        "id": "alternating_t63_append_1",
+        "t": 63,
+        "ticks": 1280618
+      }
+    ],
+    "maximum_success_ticks": 1280618,
+    "one_role_positive_total": 7274172,
+    "whole_64_update_success_tick_sum_not_executed": 50520726,
+    "not_equivalent_to_arithmetic_addition_bound": 349440,
+    "first_observation_seed_writes": 2
+  },
+  "original_contract": {
+    "unchanged_installation": true,
+    "workload_schema": "hepta.hia.agent.workload.v2",
+    "workload_schema_source_blob": "864cbfd71ca2c6f775dcdb949be4660e0aec9c35",
+    "maximum_schema_cases": 512,
+    "actual_cases": 24,
+    "maximum_artifact_read_bytes": 8388608,
+    "actual_workload_bytes": 6416656,
+    "maximum_external_snapshot_bytes": 33554432,
+    "actual_external_snapshot_bytes": 3201789,
+    "reference_steps_per_case": 10000000,
+    "service_source_blob": "ef2f0824f0dff0f853068f4c3523376396cfcd8a",
+    "runner_source_blob": "df3f4f241c4859fd74e6f31e718890cb2ce502b7",
+    "buffer_source_blob": "8c1074a9437d4343f0d00c36b8dc3c24c68ce2a0",
+    "original_evaluation_order": "baseline Core, candidate Core, baseline native, candidate native; both labels bind the identical candidate/image. This is not independent implementation equivalence."
+  },
+  "reuse_analysis": {
+    "prior_compile_qualified": true,
+    "prior_numeric_qualified": true,
+    "prior_context_expired": true,
+    "reuse_prior_context_or_mutate_created_ns": false,
+    "reason_new_emissions": "Original refs and receipts bind their old context. This profile creates one fresh context, two explicit emissions with exact previous Core/ELF bytes, and one complete same24-case evaluation required by original adoption. Previous results are provenance only, not borrowed execution success.",
+    "prior_numeric_public_result_git_blob": "8255ad060857ebb2290940b373c6c02c488e5ee5",
+    "prior_numeric_delivery_index_git_blob": "a43dace9027156fc1ada9e00e268926f75309165"
+  },
+  "planned_execution": {
+    "service_constructions": 1,
+    "context_constructions": 1,
+    "official_candidate_parse": 1,
+    "explicit_emissions": 1,
+    "encoding_reemissions": 1,
+    "total_compiler_emissions": 2,
+    "core_verifications": 1,
+    "encoding_verifications": 1,
+    "evaluate_calls": 1,
+    "reference_processes_max": 2,
+    "reference_cases_max": 48,
+    "admission_native_processes_max": 2,
+    "admission_native_calls_max": 48,
+    "owned_native_processes_max": 24,
+    "owned_native_calls_max": 24,
+    "total_native_processes_max": 26,
+    "total_native_calls_max": 72,
+    "warmup_iterations": 0,
+    "repetitions": 1,
+    "adopt_calls": 1,
+    "slot_owner_constructions": 1,
+    "acquisitions": 1,
+    "releases": 1,
+    "model_queries": 0,
+    "business_model_adoption": 0
+  },
+  "allowed_methods": [
+    "hia_adopt",
+    "hia_artifact",
+    "hia_candidate",
+    "hia_context",
+    "hia_describe",
+    "hia_emit",
+    "hia_evaluate",
+    "hia_read",
+    "hia_verify"
+  ],
+  "method_caps": {
+    "hia_describe": 2,
+    "hia_read": 160,
+    "hia_artifact": 12,
+    "hia_context": 1,
+    "hia_candidate": 1,
+    "hia_verify": 2,
+    "hia_emit": 1,
+    "hia_evaluate": 1,
+    "hia_adopt": 1
+  },
+  "service_context_budget": {
+    "max_candidates": 1,
+    "max_total_wall_ms": 600000,
+    "max_native_wall_ms": 5000,
+    "max_memory_bytes": "536870912"
+  },
+  "limits": {
+    "cpu_seconds": 600,
+    "cpu_hard_seconds": 610,
+    "wall_trigger_seconds": 620,
+    "address_space_bytes": 2147483648,
+    "single_file_bytes": 67108864,
+    "durable_output_trigger_bytes": 134217728,
+    "temporary_output_trigger_bytes": 134217728,
+    "minimum_durable_free_bytes": 536870912,
+    "minimum_temporary_free_bytes": 268435456,
+    "durable_free_abort_bytes": 134217728,
+    "temporary_free_abort_bytes": 67108864,
+    "monitor_interval_seconds": 1
+  },
+  "budget_scope": {
+    "cpu": "600 soft/610 hard seconds per process, inherited until original worker sets its own limit; not an aggregate process-tree CPU grant.",
+    "address_space": "Parent 2 GiB AS; original reference/native children 512 MiB AS; not aggregate RSS/cgroup memory.",
+    "wall": "Fresh context600 s; wrapper conservative capture deadline begins before context freeze and requires ≥5 s remaining before each original owned call, rechecks after each. Successful ownership/byte custody, original close, ZIP readback and final fsync remain inside620 s monitored trigger; cleanup may exceed trigger; outer process-group720 s.",
+    "native": "Original admission has 5 s cumulative across its two native role batches. Each of24 original owned single-case invocations independently receives the installed 5 s timeout, including preparation/probes/call; owned upper allowance120 s, combined admission+owned125 s. This is NOT a single5 s cap over72 calls. Cleanup can exceed a native trigger and remains governed by the outer supervisor.",
+    "reference": "Original foreign-buffer route hard-codes 10,000,000 ticks per case, 16 MiB Core heap and max call depth 256. No step flag, installation or service code is changed.",
+    "output": "64 MiB single-file hard bound; durable and tmpfs monitored at 128 MiB each every second. Closed payload cap 96 MiB and 512 regular source files; this explicitly differs from compile-only R1's 32 MiB payload/64 MiB monitors.",
+    "output_reason": "Retain original24-case admission,24 complete owned requests/receipts,72 actual raw buffers and original ownership/lease/call tables. 96 MiB closed payload,512 source files,64 MiB single-file and128 MiB durable/tmpfs monitors remain bounded; exceedance rejects, never truncates evidence.",
+    "free_space": "Before construction require 512 MiB durable/256 MiB tmpfs free; abort triggers 128 MiB/64 MiB.",
+    "pin_children": "Read-only bounded original git checks: 10 s timeout, direct-child kill/reap on failure, 16 KiB output cap, GIT_OPTIONAL_LOCKS=0; outer group supervisor covers remaining descendants."
+  },
+  "storage": {
+    "new_tmpfs_capture": true,
+    "new_private_durable_intent_and_logs": true,
+    "original_AgentStore_and_SQLite_semantics_unchanged": true,
+    "old_receipts_or_state_reused": false,
+    "capture_max_regular_files": 512,
+    "archive_max_members": 517,
+    "uncompressed_payload_bound_bytes": 100663296,
+    "archive_file_bound_bytes": 67108864,
+    "final_custody": "Close original code owner using its exact acquisition plan, independently observe closure, reread all72 issued original buffers; close original service and both journals; copy complete closed SQLite/artifacts and actual buffers into a durable ZIP, fsync, reread every member, check unchanged namespace. Then RESULT and stdout/stderr fsync, monitor, cancel timer.",
+    "temporary_state_restart_qualification": false,
+    "explicit_fresh_HIA_code_owner": true
+  },
+  "process_envelope": {
+    "python_flags": [
+      "-B",
+      "-u"
+    ],
+    "explicit_environment_variables": [
+      "PATH",
+      "PYTHONNOUSERSITE",
+      "PYTHONPATH",
+      "PYTHONPYCACHEPREFIX"
+    ],
+    "wall_supervisor_seconds": 720,
+    "nice": 10,
+    "CPU_affinity": "One currently allowed CPU, chosen deterministically; exact observed index retained privately.",
+    "automatic_retry": false,
+    "unknown_policy": "Reconcile the original durable job and issued identities only; never change a key or repeat evaluation to obtain a different result."
+  },
+  "preparation": {
+    "source_preparation": {
+      "status": "actual_source_only_pass",
+      "elapsed_seconds": 1.5406118190003326,
+      "compiler_source_files_checked": 6341,
+      "dependency_files_checked": 1072,
+      "new_absent_cache_paths_rebased": 47,
+      "original_present_dependencies_unchanged": 1025,
+      "preparation_receipt": {
+        "bytes": 2896,
+        "sha256": "85fbcca126c45baeb78a285405f22bc7edc5100d5107e153823df6adc283cc48"
+      },
+      "HIA_execution": 0
+    },
+    "final_host_preflight": {
+      "status": "passed_host_representation_checks_only",
+      "elapsed_seconds": 0.305135472000984,
+      "raw_receipt": {
+        "bytes": 3998,
+        "sha256": "c736bc4f8ec07a4aa13009f503f93680ae21a960bbd36cadcde5b95cb3201cdc"
+      },
+      "frozen_files": 17,
+      "pure_panel_checker": true,
+      "expected_oracle_frame_decodes": 8,
+      "expected_u64_slots_decoded": 66560,
+      "HIA_imports": 0,
+      "service_constructions": 0,
+      "compiler_emissions": 0,
+      "CoreVM_calls": 0,
+      "native_calls": 0,
+      "owners": 0
+    },
+    "scope": "AST/pure host representation checks of original expected bytes only. No new native, reference, owner or candidate execution."
+  },
+  "acceptance": {
+    "joint": "Original outer exit0 AND complete RUN_RESULT and CLOSED AND no RUN_FAILURE AND original owner close/observation released exact acquisition with24complete and0pending AND all72 actual buffers retained; success field alone is insufficient.",
+    "identity": "Exact source/runtime/compiler/input identities before and after; exact prior Core/ELF in the new context; original receipts and measurements bind context/workload/build/image/verification references.",
+    "cases": "Both original roles complete exactly24 with zero warmup/one repetition; all return types/codes and all three full-buffer digests match frozen expectations; all negative initial outputs, including old marker1, remain unchanged.",
+    "reference": "Original per-case ledger is returned, same program, 0 live resource counts and exactly3 external roots; ticks≤10M and≤1,290,000; eight positive tick predictions exactly match.",
+    "custody": "Close original code owner using its exact acquisition plan, independently observe closure, reread all72 issued original buffers; close original service and both journals; copy complete closed SQLite/artifacts and actual buffers into a durable ZIP, fsync, reread every member, check unchanged namespace. Then RESULT and stdout/stderr fsync, monitor, cancel timer.",
+    "not_accepted": "Missing/incomplete measurements remain unknown; no retry or altered input/seed/version/step budget to obtain a different result.",
+    "owned": "Exactly24 original owned calls through one acquired generation. Every actual returned response confirms termination, complete original generation/artifact and frozen return code. All72 buffers are read from issued original store references, exact metadata matches original lease/generation/artifact/function/argument, fullbytes match initial readonly buffers and independent expected outputs. Eight outputs decode all8320u64 each;16 refusals preserve allbytes and oldmarker1. Same72 raw artifacts reread after original close."
+  },
+  "scope": {
+    "qualified_if_passed": "Only this fixed24-case fresh admission plus24 original owned full-buffer captures, with original code-generation/lease lifetime and byte fidelity.",
+    "full_returned_frame_capture": true,
+    "HIA_code_owner": true,
+    "Agentd_or_PRED_business_owner": false,
+    "alias": "Original snapshot adapter supplies three distinct roots; arbitrary pointers or overlap are not represented or qualified.",
+    "history": "Count structure and marginals do not authenticate a business observation history. Frozen fixtures are reference inputs, not a live PRED owner.",
+    "Beta_integration_or_normalization": false,
+    "model_use": false,
+    "optimization_claim": false,
+    "RSI_claim": false,
+    "restart_or_resume": false
+  },
+  "owner_helper": {
+    "bytes": 21527,
+    "sha256": "c50adaa5eb4d382ebab8eb037be57eb0d894f6e791af13ae7178da113b1d3f53",
+    "git_blob": "abe36ae09a7ed585bad0e8905726660d30b9a70b"
+  },
+  "owner_profile": {
+    "schema": "hepta.pred-count.owned-full-frame.v1",
+    "function": "pred_count_step_v1",
+    "target_slot": "pred-count-v9/isolated-frame-r0",
+    "owner": "pred-count-v9/isolated-frame-r0-owner",
+    "acquisition_request": "count-kernel",
+    "invocation_request_prefix": "pred-count-v9-frame-r0/owned",
+    "ordered_request_keys": [
+      "pred-count-v9-frame-r0/owned/1",
+      "pred-count-v9-frame-r0/owned/2",
+      "pred-count-v9-frame-r0/owned/3",
+      "pred-count-v9-frame-r0/owned/4",
+      "pred-count-v9-frame-r0/owned/5",
+      "pred-count-v9-frame-r0/owned/6",
+      "pred-count-v9-frame-r0/owned/7",
+      "pred-count-v9-frame-r0/owned/8",
+      "pred-count-v9-frame-r0/owned/9",
+      "pred-count-v9-frame-r0/owned/10",
+      "pred-count-v9-frame-r0/owned/11",
+      "pred-count-v9-frame-r0/owned/12",
+      "pred-count-v9-frame-r0/owned/13",
+      "pred-count-v9-frame-r0/owned/14",
+      "pred-count-v9-frame-r0/owned/15",
+      "pred-count-v9-frame-r0/owned/16",
+      "pred-count-v9-frame-r0/owned/17",
+      "pred-count-v9-frame-r0/owned/18",
+      "pred-count-v9-frame-r0/owned/19",
+      "pred-count-v9-frame-r0/owned/20",
+      "pred-count-v9-frame-r0/owned/21",
+      "pred-count-v9-frame-r0/owned/22",
+      "pred-count-v9-frame-r0/owned/23",
+      "pred-count-v9-frame-r0/owned/24"
+    ],
+    "fresh_expected_slot": {
+      "generation": "0",
+      "epoch": "0"
+    },
+    "adopted_expected_slot": {
+      "generation": "1",
+      "epoch": "1"
+    },
+    "capture_cases": 24,
+    "buffers_per_case": 3,
+    "total_buffers": 72,
+    "positive_u64_slots": 66560,
+    "maximum_native_ms_per_owned_call": 5000,
+    "original_owned_source_blob": "b42082997853be33dac0ab0a6e2b26165e9ae6ca",
+    "original_store_source_blob": "b7810563a5fcdeb450832861e38d132fae89e984",
+    "original_service_source_blob": "ef2f0824f0dff0f853068f4c3523376396cfcd8a",
+    "metadata_binding": [
+      "lease",
+      "generation",
+      "artifact",
+      "function",
+      "argument",
+      "termination_confirmed"
+    ],
+    "nonce_binding": "Complete original OwnedSlotLeases invocation request and returned result are committed on the same original owner journal; original metadata does not itself contain a per-call nonce. Durable wrapper intents/receipts and preserved original SQLite retain this join. Same bytes may legitimately reuse content-addressed artifacts.",
+    "store_read_route": "same_original_service.store.get(exact_issued_reference,kind='invocation-buffer')",
+    "no_expected_to_actual_reconstruction": true,
+    "all_three_byte_comparison": true,
+    "after_owner_close_reread_buffers": 72,
+    "large_integer_summaries": "Python arbitrary precision decoded u64; mass and max integers serialize as decimal strings",
+    "pending_policy": "No invocation retry; incomplete native intent fences lease. Original close may return blocked; retain original failure and all state, never assert closed or zero calls."
+  },
+  "cost_scope": {
+    "original_cost_ledger": "Retained original evaluation prefix only; original cost policy expected_invocations remains0 and external/full-search costs remain incomplete. It is not a certificate for all24 owned future invocations.",
+    "owned_actual_costs": "Record all24 wrapper invocation intervals, confirmed original returns and total parent/reaped-child CPU/wall observations. Original public owned API does not expose full raw per-call runner timing.",
+    "optimization_or_net_benefit_proved": false
+  }
+}

@@ -13,7 +13,12 @@ doctest = false
 [lints]
 workspace = true
 
+[features]
+default = []
+hia-native = ["codex-hepta-types/hia-native", "codex-hepta-wire/hia-native"]
+
 [dependencies]
+codex-execution-core = { workspace = true }
 codex-app-server-client = { workspace = true }
 codex-app-server-protocol = { workspace = true }
 codex-hepta-prompt-extension = { workspace = true }
@@ -26,6 +31,7 @@ tokio = { workspace = true, features = ["sync", "time"] }
 
 
 [dev-dependencies]
+pretty_assertions = { workspace = true }
 codex-app-server-client = { workspace = true, features = ["test-support"] }
 futures = { workspace = true }
 tokio = { workspace = true, features = ["macros", "rt-multi-thread", "net", "sync", "io-util", "io-std"] }

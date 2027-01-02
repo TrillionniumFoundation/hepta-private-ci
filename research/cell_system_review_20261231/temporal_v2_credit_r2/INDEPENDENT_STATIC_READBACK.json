@@ -1,0 +1,136 @@
+{
+  "operation": "Static file/hash/AST/result comparison only; no target module import or execution",
+  "r1_sha256": "4c33f27d243e9161af959f96e488633d00d0bb2d6b609366f0b68cd4b12ecf26",
+  "r1_known_frozen_hash_matches": true,
+  "r2_sha256": "f67020e949a4ba690a884dc265672e90614b19439eeafc53e2ad049c4298eacc",
+  "r2_manifest_result_matches": true,
+  "r2_result_bytes": 290610,
+  "r2_code_hashes": {
+    "credit_identity_tests.py": {
+      "actual": "c004b449e13675f75c9e1c2f563f023c88eff355797a67a3b34e78c669c6ca16",
+      "manifest_matches": true,
+      "result_matches": true
+    },
+    "temporal_v2_credit.py": {
+      "actual": "b3f3ccd8b957d0edee7a45b87ee2b7c8243f76efc828efb053e332dcd9a2e4b1",
+      "manifest_matches": true,
+      "result_matches": true
+    },
+    "verify.py": {
+      "actual": "a6a309324c549d5b66e2efb3aa833f4b996affa4fa718359dac425eb019a8861",
+      "manifest_matches": true,
+      "result_matches": true
+    }
+  },
+  "r1_code_frozen_matches": {
+    "temporal_v2_credit.py": true,
+    "verify.py": true
+  },
+  "source_binding_bytes_equal": true,
+  "numerical_fields_equal": {
+    "source_base": true,
+    "source_files": true,
+    "synthetic_panel": true,
+    "edit_comparisons": true,
+    "quantization_plateau": true,
+    "explicit_examples": true
+  },
+  "r1_check_counts_preserved": true,
+  "extra_checks": {
+    "canonical_original_subject": 1,
+    "returned_identity_is_recomputed_original": 1,
+    "strict_credit_compare_refusal": 33,
+    "strict_credit_subject_refusal": 33,
+    "strict_feedback_subject_refusal": 2
+  },
+  "total_checks": 2806,
+  "result_manifest_counts_match": true,
+  "r2_result_status": "passed",
+  "r2_identity_cases": 33,
+  "all_identity_cases_have_two_rejections": true,
+  "identity_subject_return_matches": true,
+  "changed_core_top_level_nodes": [
+    "ActionCredit",
+    "compare_tau_edit"
+  ],
+  "original_verify_body_preserved": true,
+  "verify_only_appended_statement": "result['identity_regression'] = credit_identity_tests.verify_identity(check)",
+  "changes_diff_matches_actual_files": true,
+  "r2_all_file_sha256": {
+    ".gitignore": "32dae3052f331ee34d628ef535709b301259a45df7c7522c4d35dcf49873f00b",
+    "CHANGES.diff": "14ff14f7cf4d6b999e687c872c9aee12228d61897c4e8eacfba5b9211cb1a6ac",
+    "EXECUTION_R2.json": "7addfd16f98bfcb7f7aabac68e55b405e27802abd7f4984ed16099d1befb5e20",
+    "R1_IDENTITY_REPRODUCTION.json": "9ff423ab7f333feb214f3fa888eb4d9ab023e7878707ddd9a3bfbd748829d75e",
+    "R1_R2_EQUIVALENCE.json": "3b50c75a27c0885f159c18496d60612019c74d3be1bab84f9070f4778f055fe7",
+    "README_ZH.md": "42f669fe74498d5ce7577ce1d5085b9fe78f0ed18386da0446b419053f9526bf",
+    "RESULT_R2.json": "f67020e949a4ba690a884dc265672e90614b19439eeafc53e2ad049c4298eacc",
+    "SOURCE_BINDING.json": "3261979ae580a2c8cb88b1022b1a5abd5444c35ec22a5a5feb935f5bdd73fead",
+    "credit_identity_tests.py": "c004b449e13675f75c9e1c2f563f023c88eff355797a67a3b34e78c669c6ca16",
+    "temporal_v2_credit.py": "b3f3ccd8b957d0edee7a45b87ee2b7c8243f76efc828efb053e332dcd9a2e4b1",
+    "verify.py": "a6a309324c549d5b66e2efb3aa833f4b996affa4fa718359dac425eb019a8861"
+  },
+  "delivery_manifest_readback": {
+    "manifest_sha256": "395303788cb21a82abf21e0acdb7f3610094a71db800efe67852462e9b4e1a15",
+    "file_count": 11,
+    "total_bytes": 345330,
+    "all_match": true,
+    "files": [
+      {
+        "path": "research/cell_system_review_20261231/temporal_v2_credit_r2/.gitignore",
+        "bytes": 13,
+        "matches": true
+      },
+      {
+        "path": "research/cell_system_review_20261231/temporal_v2_credit_r2/CHANGES.diff",
+        "bytes": 9662,
+        "matches": true
+      },
+      {
+        "path": "research/cell_system_review_20261231/temporal_v2_credit_r2/EXECUTION_R2.json",
+        "bytes": 2084,
+        "matches": true
+      },
+      {
+        "path": "research/cell_system_review_20261231/temporal_v2_credit_r2/R1_IDENTITY_REPRODUCTION.json",
+        "bytes": 5037,
+        "matches": true
+      },
+      {
+        "path": "research/cell_system_review_20261231/temporal_v2_credit_r2/R1_R2_EQUIVALENCE.json",
+        "bytes": 1069,
+        "matches": true
+      },
+      {
+        "path": "research/cell_system_review_20261231/temporal_v2_credit_r2/README_ZH.md",
+        "bytes": 3483,
+        "matches": true
+      },
+      {
+        "path": "research/cell_system_review_20261231/temporal_v2_credit_r2/RESULT_R2.json",
+        "bytes": 290610,
+        "matches": true
+      },
+      {
+        "path": "research/cell_system_review_20261231/temporal_v2_credit_r2/SOURCE_BINDING.json",
+        "bytes": 1959,
+        "matches": true
+      },
+      {
+        "path": "research/cell_system_review_20261231/temporal_v2_credit_r2/credit_identity_tests.py",
+        "bytes": 5534,
+        "matches": true
+      },
+      {
+        "path": "research/cell_system_review_20261231/temporal_v2_credit_r2/temporal_v2_credit.py",
+        "bytes": 13197,
+        "matches": true
+      },
+      {
+        "path": "research/cell_system_review_20261231/temporal_v2_credit_r2/verify.py",
+        "bytes": 12682,
+        "matches": true
+      }
+    ]
+  }
+}
+

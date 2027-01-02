@@ -3,8 +3,8 @@
   "private": true,
   "description": "Tools for repo-wide maintenance.",
   "scripts": {
-    "format": "prettier --check *.json *.md docs/*.md .github/workflows/*.yml **/*.js",
-    "format:fix": "prettier --write *.json *.md docs/*.md .github/workflows/*.yml **/*.js",
+    "format": "node --test scripts/verify_frozen_format_inputs.test.mjs && node scripts/verify_frozen_format_inputs.mjs && prettier --check *.json *.md docs/*.md .github/workflows/*.yml **/*.js",
+    "format:fix": "node scripts/verify_frozen_format_inputs.mjs && prettier --write *.json *.md docs/*.md .github/workflows/*.yml **/*.js",
     "write-hooks-schema": "cargo run --manifest-path ./codex-rs/Cargo.toml -p codex-hooks --bin write_hooks_schema_fixtures"
   },
   "devDependencies": {

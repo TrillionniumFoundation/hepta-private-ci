@@ -297,3 +297,6 @@ fn evaluator_and_observer_cannot_share_identity_key_credential_or_controller() {
     let evidence = fixture.attest();
     assert!(fixture.decide(&evidence).is_err());
 }
+
+#[path = "self_evolution_time_tests.rs"]
+mod self_evolution_time_tests;

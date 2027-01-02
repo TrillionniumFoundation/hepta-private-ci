@@ -1,0 +1,57 @@
+{
+  "schema": "hepta.hcsn.observer.raw2-preparation-observation.v1",
+  "source_commit": "5e3cfd8c35d6286168cd500a25440d4ce62add7b",
+  "source_sha256": "b210a135f182b3c75573bd500499a633b2413faf2ea8bb1cf9e7ce26ba89073d",
+  "idempotency_key": "hcsn-r11-observer-ee6104-raw2-source-prepare-v1",
+  "host": "rog",
+  "job_id": null,
+  "authoritative_state": null,
+  "actual_preparation_outcome": "UNKNOWN",
+  "requested_resources": {
+    "timeout_seconds": 390,
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 1073741824
+  },
+  "launch_reply": {
+    "content": [
+      {
+        "type": "text",
+        "text": "tool call error: tool call failed for `codex_apps/h.process_start`\n\nCaused by:\n    Mcp error: -32603: MCP request timed out"
+      }
+    ],
+    "isError": true
+  },
+  "summary_read_reply": {
+    "content": [
+      {
+        "type": "text",
+        "text": "tool call error: tool call failed for `codex_apps/h.read_multiple_files`\n\nCaused by:\n    Mcp error: -32603: MCP request timed out"
+      }
+    ],
+    "isError": true
+  },
+  "same_key_recovery_reply": {
+    "content": [
+      {
+        "type": "text",
+        "text": "tool call error: tool call failed for `codex_apps/h.process_start`\n\nCaused by:\n    Mcp error: -32603: Internal error"
+      }
+    ],
+    "isError": true
+  },
+  "actual_compilation_calls": 0,
+  "actual_tests": 0,
+  "actual_scientific_calls": 0,
+  "actual_format_calls": null,
+  "actual_downloads": null,
+  "resource_release_confirmed": null,
+  "new_hia_identity": false,
+  "controller_deployment_or_restart": false,
+  "followup": "Read only original RAW2_SUMMARY/RAW2_PREPARATION or reconcile these exact unchanged process_start arguments. No replacement key and no original HIA re-registration.",
+  "separate_original_hia": {
+    "request_key": "hcsn-feedback-r11-source-551d2da0-v1",
+    "job_id": "1a2cc6db20e-13a23-4c9b",
+    "host": "x230",
+    "state": "UNKNOWN"
+  }
+}

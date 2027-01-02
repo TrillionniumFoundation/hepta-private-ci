@@ -5,3 +5,7 @@ codex-rs/target
 # Cargo patch dependencies are materialized by @crates, not workspace targets.
 # Vendored BUILD files cannot consume the workspace DEP_DATA table.
 codex-rs/third_party
+# Pinned research basis snapshots are evidence, not Cargo workspace packages.
+# Preserve their original BUILD files; the live owner remains in codex-rs.
+research/ndu_portfolio_continuation_20261229/weighted_occupancy_kernel_source_v1/basis
+research/ndu_portfolio_continuation_20261229/calibrated_history_d2_source_v1/basis/occupancy/basis

@@ -12,6 +12,9 @@ pub(crate) fn artifact_test_dir() -> tempfile::TempDir {
         .fixture("create isolated artifact test directory")
 }
 
+#[cfg(unix)]
+pub(crate) use self::artifact_test_dir as private_artifact_test_dir;
+
 pub(crate) trait FixtureValue<T> {
     fn fixture(self, context: &str) -> T;
 }
@@ -46,3 +49,6 @@ impl<T, E> FixtureError<E> for Result<T, E> {
         }
     }
 }
+
+#[path = "artifact_fixture_evidence.rs"]
+pub(crate) mod artifact_fixture_evidence;

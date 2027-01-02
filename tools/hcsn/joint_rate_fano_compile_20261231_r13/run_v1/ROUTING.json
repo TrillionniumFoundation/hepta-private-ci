@@ -1,0 +1,119 @@
+{
+  "schema": "hepta.hcsn.r13.routing-receipt.v1",
+  "logical_request": "hcsn-joint-rate-fano-compile-r13-20261231-v1",
+  "source_commit": "64287927072222f7170b9536b81f504ac6761b53",
+  "transport_commit": "a28f55bbed0935047acf4ce2b2c9ba1f3ca23595",
+  "payload_build": {
+    "schema": "hepta.hcsn.r13.payload-build.v1",
+    "source_commit": "64287927072222f7170b9536b81f504ac6761b53",
+    "builder_sha256": "9f357d3f2e6e155d8c7fca2d5688b72788f403e3b0ef0e951843efd90c41efa5",
+    "template_sha256": "b5063b615eabec686f9d1fdec114a558e6f2135ee1c2a0289b59a16e0a9a127f",
+    "manifest_sha256": "77e6cfff1b9dbd987ad147b043f65e0df6f87010802b1f7ad51ff618685e82bc",
+    "input_bytes": 840919,
+    "free_bytes_before": 6799020032,
+    "payloads": [
+      {
+        "provider": "rog",
+        "path": "/home/qian-qi/work/hcsn-audit-3c210f35677b/r13-package-build-20261231-v1/payload_rog.py",
+        "bytes": 492327,
+        "sha256": "9ab6de795580358b86cf60a46d58722e72a760ca21fca4ae1d9b666f367536fc"
+      },
+      {
+        "provider": "colab",
+        "path": "/home/qian-qi/work/hcsn-audit-3c210f35677b/r13-package-build-20261231-v1/payload_colab.py",
+        "bytes": 492319,
+        "sha256": "9d69d3b9448b11dd427b374e6c503f6d45aac3cf8b7ba8b0d2252a74e386c9c3"
+      },
+      {
+        "provider": "kaggle",
+        "path": "/home/qian-qi/work/hcsn-audit-3c210f35677b/r13-package-build-20261231-v1/payload_kaggle.py",
+        "bytes": 492327,
+        "sha256": "f46a905d00013d7a7b6894a03ceba1b71aeb2b1002eaeed13b52b01b75e95bbd"
+      }
+    ],
+    "seconds": 0.08156385199981742,
+    "compiler_imports": 0,
+    "compiler_executions": 0,
+    "new_ODE": 0,
+    "affinity": [
+      0
+    ],
+    "rlimit_as": [
+      134217728,
+      134217728
+    ],
+    "artifacts": [
+      "R13_SAVED_COMPILE_V1.zip",
+      "R13_TRANSPORT_RECEIPT.json"
+    ]
+  },
+  "readiness_jobs": {
+    "colab": "1a2ccebe8a6-13a23-50b9",
+    "kaggle": "1a2ccebf72f-13a23-50ba"
+  },
+  "original_plan_management": {
+    "job_id": "1a2ccf31e57-13a23-50ea",
+    "future_fence": {
+      "audit_recorded": true,
+      "business_effects_reverted": false,
+      "created_unix_ms": 1798735371918,
+      "current_process_quiescence_verified": false,
+      "directory_identity": {
+        "device": 66306,
+        "inode": 1644767,
+        "uid": 1000
+      },
+      "fence_bytes": 1115,
+      "fence_sha256": "1e1c885b795cc10fcbee148f4b17631be4bce7997d748a7343190a44ac7a82fd",
+      "future_original_launch_fenced": true,
+      "historical_execution_outcome": "unknown",
+      "job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2ccf31e57-13a23-50ea",
+      "job_id": "1a2ccf31e57-13a23-50ea",
+      "launch_lock_identity": {
+        "device": 66306,
+        "inode": 1644768,
+        "uid": 1000
+      },
+      "original_request_must_not_be_replayed": true,
+      "qualified_current_start_closure_sha256": "b0687ba1388094a5e90977dd5d189d7ce7f4acd765da25aa3effb8358f15b79c",
+      "qualified_current_start_helper_sha256": "e7553bc03e50bef586c6d21e3a67640312b768f1cda9f6224decdf5ee64ca167",
+      "qualified_legacy_start_helper_sha256": "b4a01e3fb1f7f24b174948d804dab7857e339900d36f29436e1023750166c2ec",
+      "request_digest": "b4815c6f14060ded3eee22387495603d89dc1aec1d3a0d25dbe436ab63d58a1d",
+      "retirement_observed_unix_ms": 1798735371922,
+      "retirement_profile": "hepta.launch-retirement-qualified-helpers.v2",
+      "retirement_publication_confirmed": true,
+      "reused_retirement": false,
+      "schema": "hepta.process-retire-unobserved-result.v2",
+      "state": "retired_unobserved",
+      "unit": "hepta-runtime-job-1a2ccf31e57-13a23-50ea"
+    },
+    "historical_execution_outcome": "unknown",
+    "not_claimed_reaped": true
+  },
+  "read_only_router_inspect_job": "1a2ccf9a711-13a23-510b",
+  "observable_colab_plan_job": "1a2ccfc0efa-13a23-511a",
+  "observable_colab_result": "COLAB_SOURCE_LIMIT_EXCEEDED before execute",
+  "observable_kaggle_plan_job": "1a2ccfde582-13a23-5125",
+  "observable_kaggle_result": "NO_READY_ACCOUNT / 401 before execute",
+  "cloud_execute_calls": 0,
+  "math_execution_attempts": 1,
+  "math_execution_provider": "HeptaRuntime ROG CPU fallback",
+  "math_execution_job": "1a2ccff5d0b-13a23-512f",
+  "math_execution_accepted": true,
+  "math_worker_reaped": true,
+  "math_new_ODE_calls": 0,
+  "unresolved_readonly_help": {
+    "id": "1a2ccf72421-13a23-50fc",
+    "idempotency_key": "hcsn-r13-compute-help-20261231-v1",
+    "request_digest": "617a9c4655284301eecca6606c3f4edc7c301c8f416268daa46835d495e112f1",
+    "scope": "read-only --help; no mathematical or allocation command",
+    "launch_state": "launch_unknown"
+  },
+  "preparation_unknown_not_relabelled_complete": true,
+  "original_zip_complete_in_independent_store": true,
+  "archive": {
+    "name": "R13_SAVED_COMPILE_V1.zip",
+    "bytes": 401661,
+    "sha256": "d95017986cd15285500a0c43d6d78abb18277a23acda2605b0a3aa2422f088e7"
+  }
+}

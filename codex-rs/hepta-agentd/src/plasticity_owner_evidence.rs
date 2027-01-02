@@ -30,6 +30,10 @@ use crate::PlasticityOwnerEvidenceQueryV1;
 use crate::PlasticityOwnerEvidenceResolverV1;
 use crate::VerifiedPlasticityOwnerEvidenceV1;
 
+#[path = "plasticity_cell_source.rs"]
+mod cell_source;
+use cell_source::DynamicEligibilityOwnerV1;
+
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct PlasticityArtifactOwnerBindingV1 {
     pub kind: PlasticityOwnerEvidenceKindV1,
@@ -193,8 +197,7 @@ pub struct PlasticityDynamicOwnerEvidenceResolverV1 {
     ndu_journal: Arc<RwLock<NduProjectionJournalV1>>,
     ndu_prefix: Vec<Digest32>,
     modulator_values: Vec<FixedQ32>,
-    neuron_journal: Arc<Mutex<SparseJournal>>,
-    acknowledged_neuron_anchor: JournalAnchor,
+    eligibility_owner: DynamicEligibilityOwnerV1,
     broadcast_artifacts: ArtifactRegistry,
     broadcast_artifact_id: StableId,
     bindings: BTreeMap<(StableId, StableId), PlasticityDynamicSignalBindingV1>,
@@ -219,11 +222,42 @@ impl PlasticityDynamicOwnerEvidenceResolverV1 {
         observed_at: u64,
         expires_at: u64,
     ) -> Result<Self, PlasticityOwnerEvidenceErrorV1> {
+        let eligibility_owner =
+            DynamicEligibilityOwnerV1::legacy(neuron_journal, acknowledged_neuron_anchor)?;
+        Self::with_eligibility_owner(
+            objective_digest,
+            ndu_subject_digest,
+            ndu_owner_id,
+            neuron_owner_id,
+            ndu_journal,
+            modulator_values,
+            eligibility_owner,
+            broadcast_artifacts,
+            broadcast_artifact_id,
+            bindings,
+            observed_at,
+            expires_at,
+        )
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    fn with_eligibility_owner(
+        objective_digest: Digest32,
+        ndu_subject_digest: Digest32,
+        ndu_owner_id: StableId,
+        neuron_owner_id: StableId,
+        ndu_journal: Arc<RwLock<NduProjectionJournalV1>>,
+        modulator_values: Vec<FixedQ32>,
+        eligibility_owner: DynamicEligibilityOwnerV1,
+        broadcast_artifacts: ArtifactRegistry,
+        broadcast_artifact_id: StableId,
+        bindings: Vec<PlasticityDynamicSignalBindingV1>,
+        observed_at: u64,
+        expires_at: u64,
+    ) -> Result<Self, PlasticityOwnerEvidenceErrorV1> {
         if objective_digest.is_zero()
             || ndu_subject_digest.is_zero()
             || observed_at > expires_at
-            || acknowledged_neuron_anchor.sequence == 0
-            || acknowledged_neuron_anchor.checkpoint_digest.is_zero()
             || modulator_values.is_empty()
             || modulator_values.len() > 8
             || modulator_values.iter().any(|value| {
@@ -249,23 +283,12 @@ impl PlasticityDynamicOwnerEvidenceResolverV1 {
             return Err(PlasticityOwnerEvidenceErrorV1::InvalidReceipt);
         }
 
-        {
-            let journal = neuron_journal
-                .lock()
-                .map_err(|_| PlasticityOwnerEvidenceErrorV1::Unavailable)?;
-            let checkpoint = journal
-                .current()
-                .map_err(|_| PlasticityOwnerEvidenceErrorV1::Unavailable)?
-                .ok_or(PlasticityOwnerEvidenceErrorV1::Missing)?;
-            if checkpoint.digest() != acknowledged_neuron_anchor.checkpoint_digest {
-                return Err(PlasticityOwnerEvidenceErrorV1::ContextMismatch);
-            }
-            let width = checkpoint.eligibility_q24().len();
-            if binding_map.values().any(|binding| {
-                usize::try_from(binding.eligibility_index).map_or(true, |index| index >= width)
-            }) {
-                return Err(PlasticityOwnerEvidenceErrorV1::InvalidReceipt);
-            }
+        let (_, _, eligibility_q24) = eligibility_owner.current()?;
+        if binding_map.values().any(|binding| {
+            usize::try_from(binding.eligibility_index)
+                .map_or(true, |index| index >= eligibility_q24.len())
+        }) {
+            return Err(PlasticityOwnerEvidenceErrorV1::InvalidReceipt);
         }
 
         let modulator_digest = plasticity_modulator_digest_v1(
@@ -310,8 +333,7 @@ impl PlasticityDynamicOwnerEvidenceResolverV1 {
             ndu_journal,
             ndu_prefix,
             modulator_values,
-            neuron_journal,
-            acknowledged_neuron_anchor,
+            eligibility_owner,
             broadcast_artifacts,
             broadcast_artifact_id,
             bindings: binding_map,
@@ -352,27 +374,7 @@ impl PlasticityDynamicOwnerEvidenceResolverV1 {
     fn current_eligibility(
         &self,
     ) -> Result<(Digest32, Digest32, Vec<i64>), PlasticityOwnerEvidenceErrorV1> {
-        let journal = self
-            .neuron_journal
-            .lock()
-            .map_err(|_| PlasticityOwnerEvidenceErrorV1::Unavailable)?;
-        let checkpoint = journal
-            .current()
-            .map_err(|_| PlasticityOwnerEvidenceErrorV1::Unavailable)?
-            .ok_or(PlasticityOwnerEvidenceErrorV1::Missing)?;
-        if checkpoint.digest().is_zero()
-            || !journal
-                .contains_anchor(self.acknowledged_neuron_anchor)
-                .map_err(|_| PlasticityOwnerEvidenceErrorV1::Unavailable)?
-        {
-            return Err(PlasticityOwnerEvidenceErrorV1::ContextMismatch);
-        }
-        let digest = plasticity_eligibility_digest_v1(checkpoint)?;
-        Ok((
-            digest,
-            checkpoint.digest(),
-            checkpoint.eligibility_q24().to_vec(),
-        ))
+        self.eligibility_owner.current()
     }
 
     fn broadcast(
@@ -484,6 +486,7 @@ impl PlasticityOwnerEvidenceResolverV1 for PlasticityDynamicOwnerEvidenceResolve
         if query.objective_digest != self.objective_digest {
             return Err(PlasticityOwnerEvidenceErrorV1::ContextMismatch);
         }
+        self.eligibility_owner.require_context(query)?;
         match query.kind {
             PlasticityOwnerEvidenceKindV1::Modulator => {
                 let (digest, head) = self.current_modulator()?;

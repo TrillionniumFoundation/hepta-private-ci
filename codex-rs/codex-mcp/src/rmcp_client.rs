@@ -32,6 +32,7 @@ use crate::mcp::ToolPluginProvenance;
 use crate::openai_docs_source_attribution::maybe_with_openai_docs_source_attribution;
 use crate::pagination::collect_paginated_with_limit;
 use crate::runtime::McpRuntimeContext;
+use crate::runtime::McpStartupPolicy;
 use crate::runtime::emit_duration;
 use crate::server::EffectiveMcpServer;
 use crate::server::has_explicit_http_authorization;
@@ -420,6 +421,7 @@ impl AsyncManagedClient {
     pub(crate) fn new(
         server_name: String,
         startup_submit_id: String,
+        startup_policy: McpStartupPolicy,
         server: EffectiveMcpServer,
         store_mode: OAuthCredentialsStoreMode,
         keyring_backend_kind: AuthKeyringBackendKind,
@@ -467,17 +469,19 @@ impl AsyncManagedClient {
             startup_complete: Arc::clone(&startup_complete),
         });
         let client = startup.start();
-        let startup_reconnect = is_codex_apps_mcp_server.then(|| {
-            let startup = Arc::clone(&startup);
-            Arc::new(
-                CodexAppsStartupReconnect::new(Arc::new(move || startup.start()))
-                    .with_startup_status_context(
-                        startup_submit_id,
-                        reconnect_server_name,
-                        reconnect_tx_event,
-                    ),
-            )
-        });
+        let startup_reconnect = (is_codex_apps_mcp_server
+            && startup_policy != McpStartupPolicy::EagerOnce)
+            .then(|| {
+                let startup = Arc::clone(&startup);
+                Arc::new(
+                    CodexAppsStartupReconnect::new(Arc::new(move || startup.start()))
+                        .with_startup_status_context(
+                            startup_submit_id,
+                            reconnect_server_name,
+                            reconnect_tx_event,
+                        ),
+                )
+            });
         Self {
             client,
             is_codex_apps_mcp_server,

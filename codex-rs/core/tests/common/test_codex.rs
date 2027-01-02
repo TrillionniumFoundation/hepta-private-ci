@@ -13,9 +13,11 @@ use std::time::Duration;
 use anyhow::Context;
 use anyhow::Result;
 use anyhow::anyhow;
+use anyhow::ensure;
 use codex_config::CloudConfigBundleLoader;
 use codex_core::CodexThread;
 use codex_core::StartThreadOptions;
+use codex_core::StateDbHandle;
 use codex_core::ThreadManager;
 use codex_core::TimeProvider;
 pub use codex_core::TurnInputRequest;
@@ -70,8 +72,7 @@ use wiremock::MockServer;
 
 use crate::TempDirExt;
 use crate::TestEnvironment;
-use crate::load_default_config_for_test;
-use crate::load_default_config_for_test_with_cloud_config_bundle;
+use crate::load_default_config_for_test_with_cloud_config_bundle_and_cwd;
 use crate::responses::WebSocketTestServer;
 use crate::responses::output_value_to_text;
 use crate::responses::start_mock_server;
@@ -862,6 +863,7 @@ impl TestCodexBuilder {
             session_configured: new_conversation.session_configured,
             thread_manager,
             thread_store,
+            state_db,
             _test_env: test_env,
         })
     }
@@ -887,11 +889,12 @@ impl TestCodexBuilder {
         for hook in self.pre_build_hooks.drain(..) {
             hook(home.path());
         }
-        let mut config = if let Some(cloud_config_bundle) = self.cloud_config_bundle.take() {
-            load_default_config_for_test_with_cloud_config_bundle(home, cloud_config_bundle).await
-        } else {
-            load_default_config_for_test(home).await
-        };
+        let mut config = load_default_config_for_test_with_cloud_config_bundle_and_cwd(
+            home,
+            self.cloud_config_bundle.take().unwrap_or_default(),
+            Some(cwd_override.to_path_buf()),
+        )
+        .await;
         // Keep generic tests stable when the bundled catalog default changes. Tests that need a
         // specific model can still override this with a config mutator.
         config.model = Some("gpt-5.5".to_string());
@@ -957,10 +960,32 @@ pub struct TestCodex {
     pub config: Config,
     pub thread_manager: Arc<ThreadManager>,
     pub thread_store: Arc<dyn ThreadStore>,
+    state_db: Option<StateDbHandle>,
     _test_env: TestEnv,
 }
 
 impl TestCodex {
+    /// Stop every tracked thread and close this fixture's original state pools
+    /// before its temporary home can be removed or the next case can start.
+    pub async fn shutdown_and_wait(self) -> Result<()> {
+        let shutdown = self
+            .thread_manager
+            .shutdown_all_threads_bounded(Duration::from_secs(/*secs*/ 5))
+            .await;
+        ensure!(
+            shutdown.timed_out.is_empty() && shutdown.submit_failed.is_empty(),
+            "fixture threads did not complete shutdown: {shutdown:?}"
+        );
+        let state_db = self
+            .state_db
+            .as_ref()
+            .context("fixture state database did not initialize")?;
+        tokio::time::timeout(Duration::from_secs(/*secs*/ 5), state_db.close())
+            .await
+            .context("fixture state database pools did not close within five seconds")?;
+        Ok(())
+    }
+
     pub fn cwd_path(&self) -> &Path {
         self.cwd.path()
     }

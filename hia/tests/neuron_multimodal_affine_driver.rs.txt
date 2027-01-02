@@ -1,0 +1,93 @@
+
+// Test-only complete-object transport; original source items remain unchanged.
+pub fn hia_multimodal_affine_transport(data: &[u8]) -> Vec<u8> {
+    fn word(data: &[u8], at: usize) -> u64 {
+        u64::from_le_bytes(data[at..at + 8].try_into().expect("framed word"))
+    }
+    let width = word(data, 0) as usize;
+    let rows = word(data, 8) as usize;
+    let mode = word(data, 16);
+    let feature_count = word(data, 24) as usize;
+    let weight_count = word(data, 32) as usize;
+    let bias_count = word(data, 40) as usize;
+    assert_eq!(data.len(), 48 + (feature_count + weight_count + bias_count) * 8);
+    let mut at = 48;
+    let mut take = |count: usize| {
+        let values: Vec<i64> = (0..count)
+            .map(|_| {
+                let value = word(data, at) as i64;
+                at += 8;
+                value
+            })
+            .collect();
+        values
+    };
+    let features = take(feature_count);
+    let weights = take(weight_count);
+    let bias = take(bias_count);
+    let result = (|| {
+        let generation = Generation::new(1).expect("nonzero generation");
+        let modality = StableId::new("modality:affine".to_owned()).expect("valid modality");
+        let digest = canonical_modality_projector_digest_v1(
+            &modality, generation, width, rows, &weights, &bias,
+        );
+        let first = ModalityProjectorV1::new(
+            modality.clone(), generation, digest, width, rows, weights, bias,
+        )?;
+        let mut projectors = vec![first];
+        if mode == 6 {
+            let missing = StableId::new("modality:missing".to_owned()).expect("valid modality");
+            let missing_digest = canonical_modality_projector_digest_v1(
+                &missing, generation, 1, 1, &[0], &[0],
+            );
+            projectors.push(ModalityProjectorV1::new(
+                missing, generation, missing_digest, 1, 1, vec![0], vec![0],
+            )?);
+        }
+        let stem = MultimodalStemProjectionV1::new(generation, projectors)?;
+        let inputs = vec![ModalityInputV1 { modality_id: modality, features_q24: features }];
+        let mut request = MultimodalStemRequestV1 {
+            generation,
+            source_digest: canonical_multimodal_source_digest_v1(&inputs),
+            modality_manifest_digest: stem.manifest_digest(),
+            inputs,
+        };
+        match mode {
+            0 | 6 => {}
+            1 => request.generation = Generation::new(2).expect("nonzero generation"),
+            2 => request.source_digest = Digest32::of_bytes(b"not the source"),
+            3 => request.modality_manifest_digest = Digest32::of_bytes(b"not the manifest"),
+            _ => panic!("unsupported framing mode"),
+        }
+        stem.project(&request)
+    })();
+    let mut output = Vec::new();
+    match result {
+        Ok(value) => {
+            for word in [
+                1_u64,
+                0,
+                value.generation().get(),
+                value.missing_mask(),
+                value.projected_feature_width() as u64,
+                value.feature_vector_q24().len() as u64,
+            ] {
+                output.extend_from_slice(&word.to_le_bytes());
+            }
+            for digest in [value.source_digest(), value.manifest_digest(), value.stem_digest()] {
+                output.extend_from_slice(digest.as_array());
+            }
+            for feature in value.feature_vector_q24() {
+                output.extend_from_slice(&feature.to_le_bytes());
+            }
+        }
+        Err(error) => {
+            output.extend_from_slice(&1_u64.to_le_bytes());
+            output.extend_from_slice(&1_u64.to_le_bytes());
+            let message = format!("{error:?}");
+            output.extend_from_slice(&(message.len() as u64).to_le_bytes());
+            output.extend_from_slice(message.as_bytes());
+        }
+    }
+    output
+}

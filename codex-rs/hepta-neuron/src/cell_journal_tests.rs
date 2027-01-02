@@ -40,6 +40,12 @@ mod kernel_compat;
 #[path = "cell_program_journal_tests.rs"]
 mod program;
 
+#[path = "cell_phase_belief_journal_tests.rs"]
+mod phase_belief;
+
+#[path = "cell_phase_pair_journal_tests.rs"]
+mod phase_pair;
+
 static NEXT: AtomicU64 = AtomicU64::new(0);
 
 struct Fixture(PathBuf);
@@ -106,13 +112,10 @@ fn specs() -> Vec<CellJournalPartitionV1> {
         .collect()
 }
 
-fn journal_bytes<W: AnchorWitnessStore>(journal: &mut CellOwnerJournalV1<W>) -> Vec<u8> {
-    let position = checked(journal.file.stream_position());
-    checked(journal.file.rewind());
-    let mut bytes = Vec::new();
-    checked(journal.file.read_to_end(&mut bytes));
-    checked(journal.file.seek(SeekFrom::Start(position)));
-    bytes
+fn journal_bytes<W: AnchorWitnessStore, K: CellKernelV1>(
+    journal: &mut CellOwnerJournalV1<W, K>,
+) -> Vec<u8> {
+    checked(crate::journal_lock::snapshot_bytes(&mut journal.file))
 }
 
 #[test]

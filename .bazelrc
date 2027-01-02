@@ -2,6 +2,13 @@ common --repo_env=BAZEL_DO_NOT_DETECT_CPP_TOOLCHAIN=1
 common --repo_env=BAZEL_NO_APPLE_CPP_TOOLCHAIN=1
 # Dependency telemetry must not transmit private repository or CI metadata.
 common --repo_env=ASPECT_TOOLS_TELEMETRY=-all
+# Frozen HIA oracle crates are test data, not workspace Bazel packages.
+# Keep their original BUILD files available to parent-package filegroups.
+common --deleted_packages=hia/tests/fixtures/compact_loss_accounting/files/codex-rs/hepta-compact-engine
+common --deleted_packages=hia/tests/fixtures/control_state_apply/files/codex-rs/hepta-control-plane
+common --deleted_packages=hia/tests/fixtures/neuron_temporal_trace/originals/codex-rs/hepta-cognitive-types
+common --deleted_packages=hia/tests/fixtures/neuron_temporal_trace/originals/codex-rs/hepta-infer-core
+
 # Dummy xcode config so we don't need to build xcode_locator in repo rule.
 common --xcode_version_config=//:disable_xcode
 
@@ -72,6 +79,7 @@ common:buildbuddy-generic-native --experimental_remote_downloader_local_fallback
 common:buildbuddy-generic-native --remote_local_fallback
 common:buildbuddy-generic-native --incompatible_remote_local_fallback_for_remote_cache
 common:buildbuddy-generic-native --bes_upload_mode=fully_async
+common:buildbuddy-generic-native --experimental_circuit_breaker_strategy=failure
 
 # Add remote execution on the generic host.
 common:buildbuddy-generic-rbe --config=buildbuddy-generic
@@ -232,6 +240,13 @@ common:ci-v8 --config=ci
 common:ci-v8 --build_metadata=TAG_workflow=v8
 common:ci-v8 --build_metadata=TAG_os=linux
 
+# Build V8 on its matching CI runner; cache/download availability is optional.
+# Target triples, artifact ABI, and sandbox variants stay selected by the matrix.
+common:ci-v8-native --config=ci-v8
+# Limit local compiler concurrency on the hosted Linux runners.
+common:ci-v8-native --extra_execution_platforms=//:rbe
+common:ci-v8-native --jobs=2
+
 # Source-built Bazel V8 artifacts use the in-process sandbox by default. This
 # does not affect Cargo's default prebuilt rusty_v8 path.
 common --@v8//:v8_enable_pointer_compression=True
@@ -243,6 +258,10 @@ common:v8-release-compat --@v8//:v8_enable_pointer_compression=False
 common:v8-release-compat --@v8//:v8_enable_sandbox=False
 common:v8-target-x64 --@v8//bazel/config:v8_target_cpu=x64
 common:v8-target-arm64 --@v8//bazel/config:v8_target_cpu=arm64
+
+# Opt in only after verifying the target generator can execute on the host.
+# The archive and mksnapshot then share target-configured V8 libraries.
+common:v8-native-mksnapshot --@v8//:v8_use_target_mksnapshot=True
 
 # Match rusty_v8's upstream GN release contract for published artifacts: every
 # target object uses Chromium's custom libc++ headers and the archive folds in

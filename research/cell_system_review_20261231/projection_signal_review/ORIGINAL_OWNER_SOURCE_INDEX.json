@@ -1,0 +1,208 @@
+{
+  "schema": "hepta.temporal-projection.original-owner-source-review.v1",
+  "source_commit": "c8ea58d13037de322383c1380ee290b516aa3ade",
+  "scope": "Read-only algebra and relevant definitions/call paths; not an exhaustive whole-repository audit.",
+  "rust_executions": 0,
+  "hia_executions": 0,
+  "provider_executions": 0,
+  "live_owner_writes": 0,
+  "reference_execution_repeated": false,
+  "reviewed_theory_blob": "3ba196b4baccb1e3b1e9244a8f968ca048979b22",
+  "original_reference_source_blob": "f2bd2fd831837cd9f9290d03f2189f3deb837753",
+  "original_reference_result_blob": "67fcadc7ec0f9797ac8bf3162a250aaa20a9c4c8",
+  "implementation_status": "proposed_interface_only_no_new_rust_aggregator",
+  "files": [
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_types.rs",
+      "git_blob": "2ebf991c0b1360e8878e03fa3fe541f4b8afa471",
+      "source_commit": "c8ea58d13037de322383c1380ee290b516aa3ade",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c8ea58d13037de322383c1380ee290b516aa3ade/codex-rs/hepta-neuron/src/cell_types.rs",
+      "read_scope": "relevant definitions and call-path sections",
+      "reviewed_contract": "CellRepresentationV1、CellDecisionReceiptV1"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_kernel.rs",
+      "git_blob": "5d239066eeda1727b42aad6e16896346dd39e1e0",
+      "source_commit": "c8ea58d13037de322383c1380ee290b516aa3ade",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c8ea58d13037de322383c1380ee290b516aa3ade/codex-rs/hepta-neuron/src/cell_kernel.rs",
+      "read_scope": "relevant definitions and call-path sections",
+      "reviewed_contract": "CellKernelSignalV1"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/temporal_trace_v2.rs",
+      "git_blob": "37b9c009748f3d0d766120fdf8cbd754dc4acde5",
+      "source_commit": "c8ea58d13037de322383c1380ee290b516aa3ade",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c8ea58d13037de322383c1380ee290b516aa3ade/codex-rs/hepta-neuron/src/temporal_trace_v2.rs",
+      "read_scope": "relevant definitions and call-path sections",
+      "reviewed_contract": "Q61 更新与 Q24 signal"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/temporal_trace_v2_codec.rs",
+      "git_blob": "fad9c8ee12811a0ec3578ebfa8d31c2da39e8d3c",
+      "source_commit": "c8ea58d13037de322383c1380ee290b516aa3ade",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c8ea58d13037de322383c1380ee290b516aa3ade/codex-rs/hepta-neuron/src/temporal_trace_v2_codec.rs",
+      "read_scope": "relevant definitions and call-path sections",
+      "reviewed_contract": "完整 Q61 有序坐标复制"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell.rs",
+      "git_blob": "6d73fd5a3aca796a641265f447b0e9567698573d",
+      "source_commit": "c8ea58d13037de322383c1380ee290b516aa3ade",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c8ea58d13037de322383c1380ee290b516aa3ade/codex-rs/hepta-neuron/src/cell.rs",
+      "read_scope": "relevant definitions and call-path sections",
+      "reviewed_contract": "原输出、tick、checkpoint 与 receipt"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_owner.rs",
+      "git_blob": "c0e88c8b6e5eabd21429f44c298e527207393303",
+      "source_commit": "c8ea58d13037de322383c1380ee290b516aa3ade",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c8ea58d13037de322383c1380ee290b516aa3ade/codex-rs/hepta-neuron/src/cell_owner.rs",
+      "read_scope": "relevant definitions and call-path sections",
+      "reviewed_contract": "lookup、snapshot、pending 与 commit"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_journal.rs",
+      "git_blob": "136e316ed1a5053c1e624da5b0427284a7da7d4f",
+      "source_commit": "c8ea58d13037de322383c1380ee290b516aa3ade",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c8ea58d13037de322383c1380ee290b516aa3ade/codex-rs/hepta-neuron/src/cell_journal.rs",
+      "read_scope": "relevant definitions and call-path sections",
+      "reviewed_contract": "原 file、witness、specs 与 genesis"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_journal_codec.rs",
+      "git_blob": "cf8d577456b810a2e6e8d77b81afc8923269b186",
+      "source_commit": "c8ea58d13037de322383c1380ee290b516aa3ade",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c8ea58d13037de322383c1380ee290b516aa3ade/codex-rs/hepta-neuron/src/cell_journal_codec.rs",
+      "read_scope": "relevant definitions and call-path sections",
+      "reviewed_contract": "原 representation 持久保存与重建"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_journal_transition.rs",
+      "git_blob": "8831f0073fc16989f69dbd54de9098bf255e3937",
+      "source_commit": "c8ea58d13037de322383c1380ee290b516aa3ade",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c8ea58d13037de322383c1380ee290b516aa3ade/codex-rs/hepta-neuron/src/cell_journal_transition.rs",
+      "read_scope": "relevant definitions and call-path sections",
+      "reviewed_contract": "原数值 transition 验证"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_journal_history.rs",
+      "git_blob": "21873845af8c7b0223f06f68b0795411507ffdd7",
+      "source_commit": "c8ea58d13037de322383c1380ee290b516aa3ade",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c8ea58d13037de322383c1380ee290b516aa3ade/codex-rs/hepta-neuron/src/cell_journal_history.rs",
+      "read_scope": "relevant definitions and call-path sections",
+      "reviewed_contract": "exact-frame witnessed_history"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_journal_export.rs",
+      "git_blob": "92880646167cc2e33ccc474d45ccf9ffb11ed6f0",
+      "source_commit": "c8ea58d13037de322383c1380ee290b516aa3ade",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c8ea58d13037de322383c1380ee290b516aa3ade/codex-rs/hepta-neuron/src/cell_journal_export.rs",
+      "read_scope": "relevant definitions and call-path sections",
+      "reviewed_contract": "严格当前 witnessed_checkpoint"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_journal_readback.rs",
+      "git_blob": "fda4997b6376826adb82a122ab52bed03039e568",
+      "source_commit": "c8ea58d13037de322383c1380ee290b516aa3ade",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c8ea58d13037de322383c1380ee290b516aa3ade/codex-rs/hepta-neuron/src/cell_journal_readback.rs",
+      "read_scope": "relevant definitions and call-path sections",
+      "reviewed_contract": "typed readback 与 split-genesis reopen"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_split_typed.rs",
+      "git_blob": "3a78be1eec9406d2fb6735a69557fc262c68e5b9",
+      "source_commit": "c8ea58d13037de322383c1380ee290b516aa3ade",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c8ea58d13037de322383c1380ee290b516aa3ade/codex-rs/hepta-neuron/src/cell_split_typed.rs",
+      "read_scope": "relevant definitions and call-path sections",
+      "reviewed_contract": "原完整 cohort 与 ordered indices"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_journal_genesis.rs",
+      "git_blob": "182ee78d5e2c9619b3b309a86c7f55be6601a469",
+      "source_commit": "c8ea58d13037de322383c1380ee290b516aa3ade",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c8ea58d13037de322383c1380ee290b516aa3ade/codex-rs/hepta-neuron/src/cell_journal_genesis.rs",
+      "read_scope": "relevant definitions and call-path sections",
+      "reviewed_contract": "retained genesis payload 与重放"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_population.rs",
+      "git_blob": "8d8571b8292cb0b23c66483b6dbdba55e79b53c7",
+      "source_commit": "c8ea58d13037de322383c1380ee290b516aa3ade",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c8ea58d13037de322383c1380ee290b516aa3ade/codex-rs/hepta-neuron/src/cell_population.rs",
+      "read_scope": "relevant definitions and call-path sections",
+      "reviewed_contract": "完整 specs 与当前观察转发"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_population_genesis.rs",
+      "git_blob": "0e6ae9b82ac8332578f86eb5dff5e7ff96c49eb6",
+      "source_commit": "c8ea58d13037de322383c1380ee290b516aa3ade",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c8ea58d13037de322383c1380ee290b516aa3ade/codex-rs/hepta-neuron/src/cell_population_genesis.rs",
+      "read_scope": "relevant definitions and call-path sections",
+      "reviewed_contract": "完整 target 集合的 open/reopen"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_split.rs",
+      "git_blob": "8bb63c98841c35f1c387c7a96cfca5c1280f87bc",
+      "source_commit": "c8ea58d13037de322383c1380ee290b516aa3ade",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c8ea58d13037de322383c1380ee290b516aa3ade/codex-rs/hepta-neuron/src/cell_split.rs",
+      "read_scope": "relevant definitions and call-path sections",
+      "reviewed_contract": "child 数量上限与旧纯状态计划"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_binding.rs",
+      "git_blob": "df9d507befe16f66ead690a7e3cc509e51f1aad7",
+      "source_commit": "c8ea58d13037de322383c1380ee290b516aa3ade",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c8ea58d13037de322383c1380ee290b516aa3ade/codex-rs/hepta-neuron/src/cell_binding.rs",
+      "read_scope": "relevant definitions and call-path sections",
+      "reviewed_contract": "请求语义摘要字段绑定"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/runtime_types.rs",
+      "git_blob": "9cc2f10905d4c702f460f5879b6eead69298fd4e",
+      "source_commit": "c8ea58d13037de322383c1380ee290b516aa3ade",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c8ea58d13037de322383c1380ee290b516aa3ade/codex-rs/hepta-neuron/src/runtime_types.rs",
+      "read_scope": "relevant definitions and call-path sections",
+      "reviewed_contract": "runtime/kernel width 一致性"
+    },
+    {
+      "path": "codex-rs/hepta-infer-core/src/neuron_feature.rs",
+      "git_blob": "f3725c47ea2e9fc0847a119698699f6f654f4857",
+      "source_commit": "c8ea58d13037de322383c1380ee290b516aa3ade",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c8ea58d13037de322383c1380ee290b516aa3ade/codex-rs/hepta-infer-core/src/neuron_feature.rs",
+      "read_scope": "relevant definitions and call-path sections",
+      "reviewed_contract": "完整 feature 向量及非认证边界"
+    },
+    {
+      "path": "codex-rs/hepta-infer-core/src/neuron_feature_journal.rs",
+      "git_blob": "bcb764cdb9f11c27fc81d9cc573af25e17850294",
+      "source_commit": "c8ea58d13037de322383c1380ee290b516aa3ade",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c8ea58d13037de322383c1380ee290b516aa3ade/codex-rs/hepta-infer-core/src/neuron_feature_journal.rs",
+      "read_scope": "relevant definitions and call-path sections",
+      "reviewed_contract": "feature durable 读回"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/cell_sequence_reader_v1.rs",
+      "git_blob": "60c2f725a62010a36722ba0128ca13f423b10cb1",
+      "source_commit": "c8ea58d13037de322383c1380ee290b516aa3ade",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c8ea58d13037de322383c1380ee290b516aa3ade/codex-rs/hepta-infer-worker-host/src/cell_sequence_reader_v1.rs",
+      "read_scope": "relevant definitions and call-path sections",
+      "reviewed_contract": "scalar Reader 零 prediction"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/population_v2.rs",
+      "git_blob": "d175fdffadc49a3084962e6ebe67f742cca88c35",
+      "source_commit": "c8ea58d13037de322383c1380ee290b516aa3ade",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c8ea58d13037de322383c1380ee290b516aa3ade/codex-rs/hepta-neuron/src/population_v2.rs",
+      "read_scope": "relevant definitions and call-path sections",
+      "reviewed_contract": "不同 Sparse population 的 L-infinity 误差"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_evidence.rs",
+      "git_blob": "de7c0f047710bf11de08c7b8a83d2b700667d682",
+      "source_commit": "c8ea58d13037de322383c1380ee290b516aa3ade",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c8ea58d13037de322383c1380ee290b516aa3ade/codex-rs/hepta-neuron/src/cell_evidence.rs",
+      "read_scope": "relevant definitions and call-path sections",
+      "reviewed_contract": "单 Cell 诊断边界"
+    }
+  ]
+}

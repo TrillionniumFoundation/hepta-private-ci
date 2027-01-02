@@ -1,0 +1,178 @@
+{
+  "schema": "hepta.hcsn.r8-rog-execution-plan.v1",
+  "status": "Frozen plan; no scientific dispatch yet",
+  "logical_request": "hcsn-ctmc-signed-time-r8-20261231-v1",
+  "scientific_source_commit": "d728e466bc771a35de8da0e86398b5d7458e696b",
+  "runner_commit": "769660241db8c4fc19fcfb671104bb91f375f299",
+  "exact_source_changes": [],
+  "exact_runner_changes": [],
+  "input_transformation": "none; whole original v3 raw",
+  "input": {
+    "bytes": 7788518,
+    "sha256": "4d5d766fe30ece76b08e901910fecafac04949df2bb659871425a3421476a612",
+    "execution_id": "e1e31f18-0265-4134-aec4-204203ba2d3a",
+    "nodes": 1252
+  },
+  "source_files": {
+    "signed_qualify.py": {
+      "bytes": 27722,
+      "sha256": "7ddc056d353f7ddec21628ceada64b001f9c25270c031f0c29e30437e11e5f47",
+      "git_blob": "88d1a6b875b8c9a50726d67b318a1d99befa99a2",
+      "source_commit": "d728e466bc771a35de8da0e86398b5d7458e696b",
+      "ast_only": true
+    },
+    "arithmetic.py": {
+      "bytes": 14487,
+      "sha256": "a055db0870d8cb0f7413bd7a6619ecb1b3301b8adcb7ba62c78e8b49014ab149",
+      "git_blob": "0b2b059483677b8e768f97f11016e11495568280",
+      "source_commit": "d728e466bc771a35de8da0e86398b5d7458e696b",
+      "ast_only": true
+    },
+    "THEORY_ZH.md": {
+      "bytes": 7139,
+      "sha256": "36d1f90023d7d39cb33d39750c45d5bff37ac5c989117943a887ed7380afad15",
+      "git_blob": "6ea9a482a2a00c1600ae664b880633ccadf9a820",
+      "source_commit": "d728e466bc771a35de8da0e86398b5d7458e696b",
+      "ast_only": false
+    },
+    "PROTOCOL_ZH.md": {
+      "bytes": 3033,
+      "sha256": "9936cfb581b3487e6bf6fee3f099885909a94d5e156f707a03d8b22c394afe65",
+      "git_blob": "47396f6a4cb0192ecdd989c9359f151daaa120d4",
+      "source_commit": "d728e466bc771a35de8da0e86398b5d7458e696b",
+      "ast_only": false
+    },
+    "SOURCE_MANIFEST.json": {
+      "bytes": 702,
+      "sha256": "8c971018f8f5d82ed3474a019e41d593cd72ba98529d8b5770121c40a85fd08e",
+      "git_blob": "9ac8d23c2113a51c12e00dfe32ee3cf2df331132",
+      "source_commit": "d728e466bc771a35de8da0e86398b5d7458e696b",
+      "ast_only": false
+    },
+    "runner/run_isolated.py": {
+      "bytes": 23438,
+      "sha256": "dce750628364c1f627bc677ec2e1e77a892fc284b578760e5b8a9129444bffe0",
+      "git_blob": "dec533c3cd3fd67eb0d93ef17c2bbf5417c17d34",
+      "source_commit": "769660241db8c4fc19fcfb671104bb91f375f299",
+      "ast_only": true
+    },
+    "runner/RUNNER_MANIFEST.json": {
+      "bytes": 849,
+      "sha256": "5524e98202ed613ec728974c58c542fcba27837ecca43d6661b554400336d367",
+      "git_blob": "416b7529529ea09117c70e0e25c24a00c08e54e4",
+      "source_commit": "769660241db8c4fc19fcfb671104bb91f375f299",
+      "ast_only": false
+    },
+    "runner/PROTOCOL_ZH.md": {
+      "bytes": 2516,
+      "sha256": "55dbb2484a24837ceccd9234b0d831cb97d2586bf79b507e11611196d2e57e7a",
+      "git_blob": "0a338251cb743fcf630ce82df9f96cc9b85f5388",
+      "source_commit": "769660241db8c4fc19fcfb671104bb91f375f299",
+      "ast_only": false
+    }
+  },
+  "source_directory": "/home/qian-qi/work/hcsn-audit-3c210f35677b/ctmc_signed_r8_source_v1",
+  "owned_output_directory": "/home/qian-qi/work/hcsn-audit-3c210f35677b/hcsn-ctmc-signed-time-r8-20261231-v1",
+  "wrapper_argv": [
+    "/usr/bin/python3",
+    "/home/qian-qi/work/hcsn-audit-3c210f35677b/ctmc_signed_r8_source_v1/runner/run_isolated.py",
+    "--provider",
+    "rog",
+    "--input",
+    "/home/qian-qi/work/hcsn-audit-3c210f35677b/ctmc_uniform_r7r2_replica_v3/archive_v3/unpacked/science/RESULTS.json",
+    "--runner-manifest-sha256",
+    "5524e98202ed613ec728974c58c542fcba27837ecca43d6661b554400336d367",
+    "--runner-commit",
+    "769660241db8c4fc19fcfb671104bb91f375f299"
+  ],
+  "actual_preparation": {
+    "job_id": "1a2cd368116-13a23-534c",
+    "status": "succeeded",
+    "exit_code": 0,
+    "scientific_imports": 0,
+    "science_launches": 0,
+    "utc": "2026-12-31T17:47:13.692671+00:00",
+    "elapsed_seconds": 0.138490545010427,
+    "mount": {
+      "path": "/",
+      "type": "ext4"
+    },
+    "free_bytes_before": 30094913536,
+    "affinity": [
+      0
+    ],
+    "as": [
+      134217728,
+      134217728
+    ],
+    "cpu": [
+      15,
+      20
+    ]
+  },
+  "provider_decision": {
+    "authorization": "Root explicitly authorized this unique R8 ROG fallback after full source/input preservation and final transport review.",
+    "installed_contract_release": "v24-cpu600-current-contract-282018-v2",
+    "current_installed_module_hashes_verified_in_preparation": true,
+    "contract_review_commit": "7721ce6f8a0ddc3fc8286633bf3eadd7547b5b18",
+    "contract_review_path": "tools/hcsn/parameter_taylor_field_20261231_r14/FORMAL_INPUT_CONTRACT_REVIEW.json",
+    "public_colab": {
+      "source_limit": 262144,
+      "external_input_references": false,
+      "full_raw_not_admitted_as_source": true
+    },
+    "private_colab_cpu600": {
+      "single_input_limit": 4194304,
+      "full_raw_bytes": 7788518,
+      "one_full_raw_not_admitted": true
+    },
+    "kaggle": {
+      "evidence_kind": "Historical official NO_READY_ACCOUNT/401, not a fresh credential observation for this request",
+      "commit": "01fb79caddaa509586652b002046642ca4e55218",
+      "prefix": "tools/hcsn/joint_rate_fano_compile_20261231_r13/run_v1/routing",
+      "official_plan_job": "1a2ccfde582-13a23-5125",
+      "new_R8_plan_calls": 0
+    },
+    "new_cloud_scientific_submissions": 0,
+    "no_url_or_compression_or_chunk_input_bypass": true,
+    "full_input_and_nodes_preserved": true
+  },
+  "operator_request": {
+    "host": "rog",
+    "executable": "/usr/bin/python3",
+    "args": [
+      "-c",
+      "import os, sys, json\nif 0 not in os.sched_getaffinity(0):\n    raise RuntimeError('ROG CPU0 is unavailable')\nos.sched_setaffinity(0, {0})\nif os.sched_getaffinity(0) != {0}:\n    raise RuntimeError('CPU0 affinity readback failed')\ncommand = [\"/usr/bin/python3\",\"/home/qian-qi/work/hcsn-audit-3c210f35677b/ctmc_signed_r8_source_v1/runner/run_isolated.py\",\"--provider\",\"rog\",\"--input\",\"/home/qian-qi/work/hcsn-audit-3c210f35677b/ctmc_uniform_r7r2_replica_v3/archive_v3/unpacked/science/RESULTS.json\",\"--runner-manifest-sha256\",\"5524e98202ed613ec728974c58c542fcba27837ecca43d6661b554400336d367\",\"--runner-commit\",\"769660241db8c4fc19fcfb671104bb91f375f299\"]\nprint(json.dumps({'stage':'exec_frozen_wrapper','affinity':sorted(os.sched_getaffinity(0)), 'wrapper_argv':command, 'scientific_imports_before_exec':0}), flush=True)\nos.execv(command[0], command)\n"
+    ],
+    "cwd": "/home/qian-qi/work/hcsn-audit-3c210f35677b/ctmc_signed_r8_source_v1",
+    "env": {
+      "PYTHONUNBUFFERED": "1",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "HCSN_EXECUTION_PROVIDER": "rog"
+    },
+    "idempotency_key": "hcsn-ctmc-signed-time-r8-20261231-v1",
+    "timeout_seconds": 260,
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 1073741824,
+    "nice": 10
+  },
+  "resources": {
+    "selected_cpu": 0,
+    "observer_cpu1_not_used": true,
+    "frozen_science_wall_seconds": 180,
+    "frozen_wrapper_wall_seconds": 240,
+    "external_H_supervisor_seconds": 260,
+    "parent_AS_soft_bytes": 268435456,
+    "parent_AS_hard_bytes": 671088640,
+    "child_AS_soft_and_hard_bytes": 402653184,
+    "parent_child_soft_AS_sum_bytes": 671088640,
+    "parent_child_hard_AS_sum_bytes": 1073741824,
+    "external_H_memory_max_bytes": 1073741824,
+    "memory_scope": "AS and H MemoryMax are distinct limits. External provider and service supervision costs are not included in the parent/child AS sum.",
+    "frozen_wrapper_fresh_preflight": "canonical nonRAM output root, >=256MiB capacity, exclusive output, complete source/input hashes and actual child resource handshake before acceptance",
+    "pdeathsig": "frozen wrapper installs/readbacks SIGKILL for owned child",
+    "unknown_policy": "retain original H request/job identity; inspect/reconcile only; no new scientific identity or replay"
+  },
+  "acceptance": "Provider exit and scientific acceptance are separate. Keep actual six original channel gates, all rows, incomplete prefixes and complete output archive.",
+  "science_launches_so_far": 0
+}

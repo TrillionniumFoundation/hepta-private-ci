@@ -1,0 +1,88 @@
+{
+  "schema": "hepta.hcsn.observer.raw6-compile-source-preparation-protocol.v1",
+  "purpose": "Prepare exact already-reviewed runtime recovery patch in an isolated source snapshot. No installed service, scientific workload or live original job observation.",
+  "runtime_ref": "ee6104c5008e589a57405c9857360b9ac10e8391",
+  "proposal_ref": "eb8c9cf2433fe8215f0ed5b1c7bf38005a231356",
+  "original_patch_sha256": "3085b97fc353a3faec9ca573000203bba7dacc1505ef826bbcff2d557f933825",
+  "source": {
+    "bytes": 797282,
+    "sha256": "49840c5dfe02baec980a9274335d6645f2803ba033b95e02ad1c5deb2d05054b",
+    "lines": 297
+  },
+  "preceding_authoritative_failed_job": "1a2cce53f89-13a23-5088",
+  "preceding_complete_record_sha256": "2068ebf6602eccc7149525edfd9a77c373ec1b93c334728aa11e6caec2af7d24",
+  "source_catalog_sha256": "21f38db8fdac620393193d7bc9d1c29f42c958df2d7c3e27bcd5adc4b16259d3",
+  "expected_initial_files": 843,
+  "expected_initial_bytes": 18921478,
+  "source_identity_checks": "Pinned Git tree metadata plus exact file Git blob and SHA256. Original four baseline paths, exact seven unformatted paths, actual formatting scope bound to those same seven paths.",
+  "transfer": "Reuse exact verified raw3/raw2/runtime bytes; exclude integration data unless named by a literal Rust include. All Rust integration source files remain for the all-target compile/lint gate. No full integration-test or release qualification claim.",
+  "curl_version_observed": "8.18.0",
+  "rust_version_observed": "1.95.0 (59807616e 2026-04-14)",
+  "nextest_version": "0.9.137",
+  "limits": {
+    "preparation_wall_seconds": 600,
+    "external_seconds": 630,
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 1073741824,
+    "download_connections": 8,
+    "transfer_seconds_per_file": 90,
+    "connect_timeout_seconds": 10,
+    "curl_command_seconds": 360,
+    "max_source_files": 2000,
+    "max_source_bytes": 67108864,
+    "min_free_space_bytes": 268435456
+  },
+  "failure_contract": "Archive all stages, partial source identities, logs and child cleanup. Popen attempted without returned handle stays unknown, not false zero. A failed preceding source preparation is never called a patch test failure.",
+  "actual_before_execution": {
+    "patch_apply": 0,
+    "format": 0,
+    "compile": 0,
+    "tests": 0,
+    "deployments": 0,
+    "original_hia_replays": 0
+  },
+  "original_hia_status": "UNKNOWN",
+  "source_scope": "All 843 initial files, all root-package literal compile inputs and one previously uncatalogued pinned scripts file. This is a correction to source retrieval, not a change to runtime sources or test gates.",
+  "extra_catalog_member": {
+    "path": "scripts/rea-source-map-content-reference.mjs",
+    "git_blob": "a040fe69f946395274ed3b0eacc1cf8fc9367234",
+    "source_ref": "ee6104c5008e589a57405c9857360b9ac10e8391"
+  },
+  "dependency_scope": "Scan root build.rs and src/tests/examples Rust source literal include_str/include_bytes. Vendor crate unit tests and benches are not targets of the root package's --all-targets, so their unvendored corpus is not a dependency. Vendor production source remains unchanged and is compiled normally.",
+  "read_only_diagnosis": {
+    "job_id": "1a2cce34fec-13a23-5071",
+    "literal_macro_occurrences": 284,
+    "unique_missing_root_package_inputs": 76,
+    "known_missing_bytes": 6813438,
+    "raw4_successful_initial_transfer_seconds": 57.234726166003384,
+    "scientific_calls": 0
+  },
+  "transport_packet": {
+    "files": [
+      {
+        "path": "tests/fixtures/rea_apk_signature/service-error-bytes-r1.json",
+        "bytes": 162255,
+        "sha256": "f36300e9777a3329ef31128ee6a612e2eb8506003262db7bc5b138978743fb85",
+        "git_blob": "0fc2fef5a2004a40fc928d1b8003ed95fe23876d"
+      },
+      {
+        "path": "tests/fixtures/rea_apk_signature/preflight-errors-r1.json",
+        "bytes": 253405,
+        "sha256": "3bbabacaa3b81f4cf86bb2b28065da4fe5fc5a4a90d2c5010b0ffd4e24ef7b84",
+        "git_blob": "bd1c6b7649512ec2a9fa4c6eced66bd4b2679923"
+      },
+      {
+        "path": "tests/fixtures/rea_apk_signature/chunk-boundary.apk",
+        "bytes": 2105543,
+        "sha256": "c2114d9f1a269da8cc8dfd48074b1fb36a9eedc8ad419f768ab72860ed8e09ca",
+        "git_blob": "05436a39c626b7740bd1d28ebe3ffa60cdfb2c2c"
+      }
+    ],
+    "packed_bytes": 178193,
+    "packed_sha256": "198e9e9a7b7605cce7ffa20e0040b3d4407e7b5bc7d6cf71c248da4e2d74f322",
+    "b64_chars": 237592
+  },
+  "transport": "Same exact raw5 compile inputs; the only remaining three network failures are carried as immutable hash-checked bytes. Two UTF-8 inputs came from the fixed GitHub connector ref, and one binary came from the same pinned public raw URL on local ordinary HTTPS; all three Git blob hashes match the frozen catalog. APK bytes are data and never executed.",
+  "qualification_changes": 0,
+  "patch_changes": 0
+}

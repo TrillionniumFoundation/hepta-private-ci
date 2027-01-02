@@ -99,11 +99,26 @@ jobs:
     timeout-minutes: 20
     permissions:
       contents: read
+    env:
+      GIT_CONFIG_COUNT: ${{ startsWith(matrix.os, 'windows') && '1' || '0' }}
+      GIT_CONFIG_KEY_0: core.longpaths
+      GIT_CONFIG_VALUE_0: "true"
     strategy:
       fail-fast: false
       matrix:
         os: [ubuntu-24.04, windows-latest, xcode-27]
     steps:
+      - name: Enable Git long paths before checkout (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        working-directory: ${{ runner.temp }}
+        run: |
+          git config --global core.longpaths true
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if ((git config --get --bool core.longpaths) -ne "true") {
+            throw "Git long paths were not enabled"
+          }
+
       - name: Checkout repository
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
@@ -112,6 +127,13 @@ jobs:
       - name: Test wrappers on the native host
         shell: bash
         run: python -m unittest discover -s .github/scripts -p 'test_run_bazel*.py'
+
+      - name: Test PowerShell installer contents on Windows
+        if: runner.os == 'Windows'
+        run: python -m unittest discover -s scripts/install -p 'test_install_ps1.py'
+
+      - name: Test evidence archive recovery on the native host
+        run: python -B -m unittest discover -s qualification/memory-cell-v6/tools -p test_evidence_archive.py -v
 
       - uses: ./.github/actions/setup-ci
 

@@ -1,0 +1,54 @@
+{
+  "schema": "hepta.audit.reference-step-budget-source.v1",
+  "status": "source_only_review",
+  "execution": {
+    "hepta_imports": 0,
+    "HIA_services": 0,
+    "CoreVM": 0,
+    "native": 0
+  },
+  "sources": [
+    {
+      "repository": "TrillionniumFoundation/Hepta",
+      "ref": "4959d90065628ef211531e7272e74d4f980d11b3",
+      "path": "hepta/hia_agent_contract.py",
+      "git_blob": "864cbfd71ca2c6f775dcdb949be4660e0aec9c35",
+      "reviewed_scope": "installation_manifest and schema validator"
+    },
+    {
+      "repository": "TrillionniumFoundation/Hepta",
+      "ref": "4959d90065628ef211531e7272e74d4f980d11b3",
+      "path": "hepta/hia_agent_service.py",
+      "git_blob": "ef2f0824f0dff0f853068f4c3523376396cfcd8a",
+      "reviewed_scope": "_vm_observation, discoverable buffer reference_limits, _hia_evaluate reference calls"
+    },
+    {
+      "repository": "TrillionniumFoundation/Hepta",
+      "ref": "4959d90065628ef211531e7272e74d4f980d11b3",
+      "path": "hepta/hia_agent_runner.py",
+      "git_blob": "df3f4f241c4859fd74e6f31e718890cb2ce502b7",
+      "reviewed_scope": "run_reference_batch, request construction, real child argv, _run_request reference branch"
+    },
+    {
+      "repository": "TrillionniumFoundation/Hepta",
+      "ref": "4959d90065628ef211531e7272e74d4f980d11b3",
+      "path": "hepta/hia_agent_buffers.py",
+      "git_blob": "8c1074a9437d4343f0d00c36b8dc3c24c68ce2a0",
+      "reviewed_scope": "reference_observation and real _Machine import/constructor"
+    },
+    {
+      "repository": "TrillionniumFoundation/Hepta",
+      "ref": "4959d90065628ef211531e7272e74d4f980d11b3",
+      "path": "docs/HIA_AGENT_NATIVE_TOOL_CATALOG.json",
+      "git_blob": "4a1d8df02cb007f3ecd8ddeb261a2ce5ccbc5957",
+      "reviewed_scope": "complete hia_context and hia_evaluate input schema; closed budget properties"
+    },
+    {
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "ref": "d9510860b5238cfa7aab6b9f272104bfba8c4d4d",
+      "path": "tools/hcsn/integer_mass_bellman_native_20261231/adapter.py",
+      "git_blob": "f21fddcafc5b3b69c0bfb76c034a33fee0325720",
+      "reviewed_scope": "NativeIntegerBellman original context budget construction"
+    }
+  ]
+}

@@ -1,0 +1,161 @@
+{
+  "schema": "hepta.active455.ordinary6.transport-delta.v1",
+  "parent_preparation": "33a39370a1f060d48b4b0162f62f92a4120c9112",
+  "parent_launcher": "d4bbf4cc99aadd55ae98dc9a3b4f79e1ca9bc9cb",
+  "parent_builder": "a78859ee4f118111798c148ac629041eee57d802",
+  "parent_reader": "ba81aea87fb14fccc5e1e2261f12aaca069a09af",
+  "unchanged_supervisor": "4d631fc1e7190986d2f28c96ec6970544e095f9e",
+  "launcher_literals": [
+    {
+      "old": "if len(entries) > 166 or sum(row[\"bytes\"] for row in entries) > 4 << 20:",
+      "new": "if len(entries) > 469 or sum(row[\"bytes\"] for row in entries) > 32 << 20:"
+    },
+    {
+      "old": "if sum(row[\"bytes\"] for row in entries) + len(manifest) > 4 << 20:",
+      "new": "if sum(row[\"bytes\"] for row in entries) + len(manifest) > 32 << 20:"
+    },
+    {
+      "old": "zip_bytes = read(archive, 2 << 20)",
+      "new": "zip_bytes = read(archive, 32 << 20)"
+    },
+    {
+      "old": "resource.setrlimit(resource.RLIMIT_FSIZE, (4 << 20, 4 << 20))",
+      "new": "resource.setrlimit(resource.RLIMIT_FSIZE, (32 << 20, 32 << 20))"
+    },
+    {
+      "old": "out = read(actual / \"unittest.stdout.log\", 512 << 10)",
+      "new": "out = read(actual / \"unittest.stdout.log\", 163840)"
+    },
+    {
+      "old": "    carrier = {\"schema\": \"hepta.ordinary-unittest.complete-carrier.v1\",",
+      "new": "    if archive is not None:\n        archive.pop(\"data_base64\")\n    carrier = {\"schema\": \"hepta.ordinary-unittest.complete-carrier.v1\","
+    }
+  ],
+  "builder_literals": [
+    {
+      "old": "base=Path(\"/tmp/ndu-ordinary-dyadic-is-renderer-preparation-ca8ebade3ce1-v1\")",
+      "new": "base=Path(\"/tmp/ndu-active455-preparation-ca8ebade3ce1-v1\")"
+    },
+    {
+      "old": "if len(raw_input)>3<<20: raise ValueError(\"INPUT_CAP\")",
+      "new": "if len(raw_input)>8<<20 or hashlib.sha256(raw_input).hexdigest()!=\"21cd7c1bbba2d857633f0dbc4ce3dc9595cbcbc22ae4b25baf62828f5d3100a4\": raise ValueError(\"INPUT_CAP_OR_IDENTITY\")"
+    },
+    {
+      "old": "cpu=min(os.sched_getaffinity(0))",
+      "new": "cpu=min(os.sched_getaffinity(0))\nif cpu!=0: raise ValueError(\"CPU0_REQUIRED\")\nif pyid!={\"path\":\"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12\",\"bytes\":13363368,\"sha256\":\"ffa91f4fb142089dcfe1b2b874ce8641ef1a6f55c2505b8a81ca687ed7b8e796\"} or sys.version!=\"3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]\": raise ValueError(\"EXPECTED_PYTHON\")"
+    },
+    {
+      "old": "    if roots != [\"science_repo\",\"basis/h36_p256_full_graph_source_v1/basis/h36_p256_fixed_family_source_v1/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs\",\"basis/h36_p256_full_graph_source_v1/basis/h36_p256_fixed_family_source_v1/basis/science_repo\",\"basis/h36_p256_full_graph_source_v1/basis/h36_p256_fixed_family_source_v1/basis/h36_is_quality_replay_source_v1/basis/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs\"]: raise ValueError(\"IMPORT_ROOTS\")",
+      "new": "    if roots != [\"science_repo\",\"tests\",\"basis/envelope_source_v1/basis/shared_weight_table_source_v1/basis/h36_p256_full_graph_source_v1/basis/h36_p256_fixed_family_source_v1/basis/h36_is_quality_replay_source_v1/basis/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs\"]: raise ValueError(\"IMPORT_ROOTS\")"
+    },
+    {
+      "old": "(\"test_full_graph\",\"tests/test_full_graph.py\")",
+      "new": "(\"test_active_contract\",\"tests/test_active_contract.py\")"
+    },
+    {
+      "old": "\"parent_fsize_bytes\":4<<20",
+      "new": "\"parent_fsize_bytes\":32<<20"
+    },
+    {
+      "old": "\"expanded_archive_bytes\":4<<20,\"archive_originals\":166",
+      "new": "\"expanded_archive_bytes\":32<<20,\"archive_originals\":469,\"archive_total_members\":470,\"archive_name_bytes\":384,\"stdout_success_bytes\":163840"
+    },
+    {
+      "old": "\"zip_bytes\":2<<20",
+      "new": "\"zip_bytes\":32<<20"
+    },
+    {
+      "old": "\"delivery\":\"Same command after authoritative ECHILD verifies every CRC/SHA and returns full ZIP bytes; orchestration retains immutable Git carrier before Library.\"",
+      "new": "\"transport_input_bytes\":8<<20,\n        \"delivery\":\"Same command after authoritative ECHILD verifies every original CRC/SHA and retains full ZIP. The same orchestration captures the authoritative exit and original stdout, persists complete bounded ZIP chunks to immutable Git, then saves original ZIP and carrier to Library. Transfer failure never authorizes a scientific retry.\""
+    }
+  ],
+  "reader_literals": [
+    {
+      "old": "member_cap not in (64, 96, 112)",
+      "new": "member_cap not in (470,)"
+    },
+    {
+      "old": "    first_line = output.split(b\"\\n\", 1)[0]\n    carrier = parse(first_line)",
+      "new": "    carrier = parse(output)"
+    },
+    {
+      "old": "    if type(a) is not dict or type(a[\"data_base64\"]) is not str: raise ValueError(\"NO_COMPLETE_ARCHIVE\")\n    if not 0 < a[\"archive_bytes\"] <= 2 << 20 or len(a[\"data_base64\"]) > 4 * (((2 << 20) + 2) // 3):\n        raise ValueError(\"ZIP_CAP\")\n    zipped = base64.b64decode(a[\"data_base64\"].encode(\"ascii\"), validate=True)\n    if len(zipped) != a[\"archive_bytes\"] or hashlib.sha256(zipped).hexdigest() != a[\"archive_sha256\"]:\n        raise ValueError(\"CARRIER_ZIP_IDENTITY\")\n    zip_path = Path(run[\"host_root\"]) / \"ORDINARY_TEST_ORIGINALS.zip\"\n    if str(zip_path) != a[\"archive_path\"] or read(zip_path, 2 << 20) != zipped: raise ValueError(\"LOCAL_ZIP_IDENTITY\")",
+      "new": "    if type(a) is not dict or not 0 < a[\"archive_bytes\"] <= 32 << 20:\n        raise ValueError(\"NO_COMPLETE_ARCHIVE_OR_ZIP_CAP\")\n    zip_path = Path(run[\"host_root\"]) / \"ORDINARY_TEST_ORIGINALS.zip\"\n    if str(zip_path) != a[\"archive_path\"]: raise ValueError(\"LOCAL_ZIP_PATH\")\n    zipped = read(zip_path, 32 << 20)\n    if len(zipped) != a[\"archive_bytes\"] or hashlib.sha256(zipped).hexdigest() != a[\"archive_sha256\"]:\n        raise ValueError(\"CARRIER_ZIP_IDENTITY\")"
+    },
+    {
+      "old": "if sum(x.file_size for x in infos) > 4 << 20:",
+      "new": "if sum(x.file_size for x in infos) > 32 << 20:"
+    },
+    {
+      "old": "or \"\\\\\" in info.filename or info.flag_bits & 1",
+      "new": "or \"\\\\\" in info.filename or len(info.filename.encode(\"utf-8\")) > 384 or info.flag_bits & 1"
+    }
+  ],
+  "science": {
+    "original455_fields_preserved": true,
+    "original_test_methods": [
+      "test_01_complete_negative_interval_family_and_stable_tie",
+      "test_02_missing_scope_rows_order_and_integer_box_reject",
+      "test_03_explicit_uniform_domain_and_declared_price_inputs",
+      "test_04_committed_intent_survives_second_wait_failure",
+      "test_05_zero_remaining_operation_rejects_without_new_pending",
+      "test_06_real_stop_close_preserves_outbox_until_separate_ack"
+    ],
+    "ordinary_import_roots": [
+      "science_repo",
+      "tests",
+      "basis/envelope_source_v1/basis/shared_weight_table_source_v1/basis/h36_p256_full_graph_source_v1/basis/h36_p256_fixed_family_source_v1/basis/h36_is_quality_replay_source_v1/basis/science_repo/research/ndu_portfolio_continuation_20261229/natural_inputs"
+    ],
+    "prior_invocations": 0,
+    "maximum_all_routes": 1,
+    "automatic_retries": 0,
+    "model_imports": 0,
+    "active_session": 0
+  },
+  "resources": {
+    "cpu": 0,
+    "per_process_AS": 536870912,
+    "cpu_seconds": 20,
+    "tree_wall": 20,
+    "cleanup": 5,
+    "outer_wall": 45,
+    "aggregate_memory_bound": null,
+    "child_file_bytes": 524288,
+    "stdout_success_bytes": 163840
+  },
+  "transport": {
+    "input": {
+      "bytes": 7771575,
+      "sha256": "21cd7c1bbba2d857633f0dbc4ce3dc9595cbcbc22ae4b25baf62828f5d3100a4",
+      "git_blob": "542220141887fe39fd79c0322ead750257e3a344",
+      "lines": 7428
+    },
+    "source_count": 458,
+    "source_bytes": 6985881,
+    "normal_originals": 467,
+    "normal_members": 468,
+    "hard_originals": 469,
+    "hard_members": 470,
+    "expanded_bytes": 33554432,
+    "zip_bytes": 33554432,
+    "parent_FSIZE": 33554432,
+    "max_member_bytes": 2097152,
+    "max_name_bytes": 384,
+    "all_failure_expanded_bound": 32151705,
+    "bound_equation": "source_bytes + at most 11 additional originals * 2 MiB + manifest * 2 MiB",
+    "compression_not_guaranteed": true
+  },
+  "delivery": {
+    "archive_verified_after_ECHILD": true,
+    "stdout_base64_removed_like_bank6": true,
+    "complete_Git_ZIP_chunks_same_orchestration": true,
+    "Library_original_ZIP_and_receipt": true,
+    "byte_reader_max_chunks": 512,
+    "byte_reader_chunk_bytes": 65536,
+    "data_collection_seconds": 900
+  },
+  "actual": {
+    "BUILD": 0,
+    "tests": 0
+  }
+}

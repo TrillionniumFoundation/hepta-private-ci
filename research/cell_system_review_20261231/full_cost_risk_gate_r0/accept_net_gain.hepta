@@ -1,0 +1,18 @@
+hia-asm.v1 hepta.hia.program.v8 cell_full_cost_gate_v1
+exports(accept_net_gain)
+fn accept_net_gain(gain_nonnegative:u64,gain_hi:u64,gain_lo:u64,cost_hi:u64,cost_lo:u64,evidence_complete:u64) -> (u64) effects() entry(entry)
+block entry(gain_nonnegative:u64,gain_hi:u64,gain_lo:u64,cost_hi:u64,cost_lo:u64,evidence_complete:u64)
+  one:u64 = const() {"value":1}
+  zero:u64 = const() {"value":0}
+  nonnegative:bool = compare.eq(gain_nonnegative,one)
+  complete:bool = compare.eq(evidence_complete,one)
+  valid:bool = bool.and(nonnegative,complete)
+  higher:bool = compare.gt(gain_hi,cost_hi)
+  equal:bool = compare.eq(gain_hi,cost_hi)
+  lower_higher:bool = compare.gt(gain_lo,cost_lo)
+  equal_higher:bool = bool.and(equal,lower_higher)
+  gain_exceeds:bool = bool.or(higher,equal_higher)
+  admitted:bool = bool.and(valid,gain_exceeds)
+  result:u64 = select(admitted,one,zero)
+  ret(result)
+end

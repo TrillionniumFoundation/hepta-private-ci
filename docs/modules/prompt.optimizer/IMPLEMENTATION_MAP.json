@@ -2,8 +2,8 @@
   "schema": "hepta.module-implementation-map.v3",
   "schemaVersion": 3,
   "sourceBase": {
-    "commit": "7d38360fd3fcb80cb565e42c97fa84e5aa181576",
-    "tree": "e047970da52b7482c71818ad726d30b73178b95a"
+    "commit": "9a879ed39d178187bc15685d3472781256971b05",
+    "tree": "439b0d2d84afd7ee0c6093ecd185f8e93c62e180"
   },
   "laneId": "LANE-F-ADAPTIVE-POLICY",
   "module": "prompt.optimizer",
@@ -27,11 +27,46 @@
       "sourcePath": "codex-rs/hepta-prompt-optimizer/src/lib.rs",
       "state": "source_implemented_not_product_composed",
       "authority": "none",
-      "tests": [],
+      "tests": [
+        "codex-rs/hepta-prompt-optimizer/src/lib_tests.rs",
+        "codex-rs/hepta-prompt-optimizer/src/portfolio_step_native_tests.rs",
+        "hia/tests/test_prompt_portfolio_step_abi.py",
+        "codex-rs/hepta-prompt-optimizer/src/request_admission_tests.rs",
+        "codex-rs/hepta-prompt-optimizer/src/graph_tests.rs",
+        "hia/tests/test_prompt_portfolio_selection_abi.py",
+        "hia/tests/test_prompt_request_admission_abi.py"
+      ],
       "sourcePathExists": true,
       "designOperation": "optimize",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-prompt-optimizer/src/native_portfolio_selection.rs",
+          "symbol": "execute_public"
+        },
+        {
+          "path": "codex-rs/hepta-prompt-optimizer/src/request_admission.rs",
+          "symbol": "validate"
+        },
+        {
+          "path": "codex-rs/utils/hia-native/src/prompt_portfolio_selection.rs",
+          "symbol": "prompt_portfolio_selection"
+        },
+        {
+          "path": "codex-rs/utils/hia-native/src/prompt_request_admission.rs",
+          "symbol": "prompt_request_admission"
+        },
+        {
+          "path": "hia/prompt_portfolio_selection.hepta",
+          "symbol": "f0"
+        },
+        {
+          "path": "hia/prompt_request_admission.hepta",
+          "symbol": "f0"
+        }
+      ],
+      "sourceSemantics": "With hia-native selected, the existing optimize entry delegates original request-header admission to prompt_request_admission and complete candidate/graph portfolio execution to prompt_portfolio_selection through the real typed borrowed-buffer bridge. The typed owner transports original identities and graph pairs, validates returned frames and records, and constructs the original receipt and digest. The original default validation, ordering and selection branch remains. portfolio_step_native is retained only under test plus hia-oracle-components, rather than being the current production selection path. Existing factor-graph validation and receipt construction remain in Rust. This authority-free computation introduces no writer, configured-product qualification, activation or release claim.",
+      "sourceBlob": "7bcf55f680d275be1f190e33bb975a88699665a1"
     },
     {
       "operation": "calculate_local_shadow",
@@ -39,16 +74,47 @@
       "sourcePath": "codex-rs/hepta-prompt-optimizer/src/local_shadow.rs",
       "state": "source_implemented_not_product_composed",
       "authority": "none",
-      "tests": [],
+      "tests": [
+        "codex-rs/hepta-prompt-optimizer/src/local_shadow_tests.rs",
+        "codex-rs/hepta-prompt-optimizer/src/local_shadow_native_tests.rs",
+        "codex-rs/hepta-intelligence/tests/lane_f_shadow_vertical.rs",
+        "hia/tests/test_prompt_local_shadow_abi.py",
+        "codex-rs/hepta-prompt-optimizer/src/local_shadow_encoding_tests.rs",
+        "hia/tests/test_prompt_local_shadow_encoding_abi.py"
+      ],
       "sourcePathExists": true,
       "designOperation": "calculate_local_shadow",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-prompt-optimizer/src/local_shadow_native.rs",
+          "symbol": "calculate"
+        },
+        {
+          "path": "codex-rs/utils/hia-native/src/prompt_local_shadow.rs",
+          "symbol": "prompt_local_shadow"
+        },
+        {
+          "path": "hia/prompt_local_shadow.hepta",
+          "symbol": "f0"
+        },
+        {
+          "path": "codex-rs/utils/hia-native/src/prompt_local_shadow_encoding.rs",
+          "symbol": "prompt_local_shadow_encoding"
+        },
+        {
+          "path": "hia/prompt_local_shadow_encoding.hepta",
+          "symbol": "f0"
+        }
+      ],
+      "sourceSemantics": "With hia-native selected, the existing public calculate_local_shadow entry executes complete ordered input validation, pair completeness, Conflict/Requires decisions and all greedy marginal rounds in prompt_local_shadow.hepta. The original 127-factor, 16-selected, 512-pair, 512-hard-constraint and 1000000-token domains remain; u64 costs and limits and every i64 gain bit pattern are retained. HIA preserves canonical candidate order, selected-peer order for each checked addition, gain/cost/ID tie breaking and the original first-error sequence. Typed Rust checks full source echo, original-domain consistency, selected-index uniqueness, accounting, every supplied candidate/constraint/pair witness and winner/stop constraints before constructing a proposal from original objects. It does not sort, choose an alternative or use a host selection fallback. All four canonical digest byte streams are encoded by prompt_local_shadow_encoding.hepta through the existing digest helpers and independent typed inverse validation. Digest32Builder retains the original hashing operations and exact domains. The default implementation preserves the original Rust encoding. The complete original default implementation, types, tests and historical Git identity are retained as the differential oracle. The existing Intelligence lane_f_shadow_vertical integration test calls this public API; no configured Agentd runtime call is claimed for this separate LocalShadow path. No persistence, authority, activation or whole-owner qualification is introduced.",
+      "sourceBlob": "5e7149b103ceef5deb9ff28e73490c48f3b3f8fa"
     }
   ],
   "repositoryControlledGaps": [
     "Bind every operation to an authenticated consumer callsite and owner store.",
-    "Run exact-head and deterministic synthetic-merge tests before changing the claim boundary."
+    "Run exact-head and deterministic synthetic-merge tests before changing the claim boundary.",
+    "Migrate remaining Rust-only prompt policy, canonical encoding and typed construction paths, and prove configured product composition and exact target execution under the original gates before changing claim flags."
   ],
   "externalEvidenceGates": [
     "independent semantic review",
@@ -67,5 +133,340 @@
   },
   "sourceRoot": [
     "codex-rs/hepta-prompt-optimizer"
+  ],
+  "sourceIdentityPolicy": "candidate_or_exact_observation_v1",
+  "observedAtHead": {
+    "commit": "68cf163b96b8cf46c537652cea0fe6132e1b717e",
+    "tree": "d47304c4ab4905186aa4a6061baffa16459c29ff"
+  },
+  "observedSourcePaths": [
+    "codex-rs/Cargo.lock",
+    "codex-rs/Cargo.toml",
+    "codex-rs/hepta-agentd/Cargo.toml",
+    "codex-rs/hepta-intelligence/Cargo.toml",
+    "codex-rs/hepta-intelligence/tests/lane_f_shadow_vertical.rs",
+    "codex-rs/hepta-prompt-optimizer",
+    "codex-rs/hepta-prompt-optimizer/src/graph_tests.rs",
+    "codex-rs/hepta-prompt-optimizer/src/lib.rs",
+    "codex-rs/hepta-prompt-optimizer/src/lib_tests.rs",
+    "codex-rs/hepta-prompt-optimizer/src/local_shadow.rs",
+    "codex-rs/hepta-prompt-optimizer/src/local_shadow_encoding.rs",
+    "codex-rs/hepta-prompt-optimizer/src/local_shadow_encoding_inverse.rs",
+    "codex-rs/hepta-prompt-optimizer/src/local_shadow_encoding_tests.rs",
+    "codex-rs/hepta-prompt-optimizer/src/local_shadow_encoding_transport.rs",
+    "codex-rs/hepta-prompt-optimizer/src/local_shadow_native.rs",
+    "codex-rs/hepta-prompt-optimizer/src/local_shadow_native_tests.rs",
+    "codex-rs/hepta-prompt-optimizer/src/local_shadow_tests.rs",
+    "codex-rs/hepta-prompt-optimizer/src/native_portfolio_selection.rs",
+    "codex-rs/hepta-prompt-optimizer/src/portfolio_step_native_tests.rs",
+    "codex-rs/hepta-prompt-optimizer/src/request_admission.rs",
+    "codex-rs/hepta-prompt-optimizer/src/request_admission_tests.rs",
+    "codex-rs/utils/hia-native/Cargo.toml",
+    "codex-rs/utils/hia-native/build.rs",
+    "codex-rs/utils/hia-native/src/borrowed.rs",
+    "codex-rs/utils/hia-native/src/lib.rs",
+    "codex-rs/utils/hia-native/src/prompt_local_shadow.rs",
+    "codex-rs/utils/hia-native/src/prompt_local_shadow_encoding.rs",
+    "codex-rs/utils/hia-native/src/prompt_portfolio_selection.rs",
+    "codex-rs/utils/hia-native/src/prompt_portfolio_step.rs",
+    "codex-rs/utils/hia-native/src/prompt_request_admission.rs",
+    "docs/modules/prompt.optimizer/TECHNICAL.md",
+    "hia/BUILD.bazel",
+    "hia/joint_module_roles.json",
+    "hia/oracles/prompt_local_shadow_encoding",
+    "hia/prompt_local_shadow.buffer_contract.json",
+    "hia/prompt_local_shadow.hepta",
+    "hia/prompt_local_shadow_encoding.buffer_contract.json",
+    "hia/prompt_local_shadow_encoding.hepta",
+    "hia/prompt_portfolio_selection.buffer_contract.json",
+    "hia/prompt_portfolio_selection.hepta",
+    "hia/prompt_portfolio_step.buffer_contract.json",
+    "hia/prompt_portfolio_step.hepta",
+    "hia/prompt_request_admission.buffer_contract.json",
+    "hia/prompt_request_admission.hepta",
+    "hia/tests/fixtures/prompt_local_shadow",
+    "hia/tests/fixtures/prompt_portfolio_step/fixed.rs.txt",
+    "hia/tests/fixtures/prompt_portfolio_step/optimizer.rs.txt",
+    "hia/tests/intuition_request_admission_cases.py",
+    "hia/tests/intuition_request_admission_dependencies.py",
+    "hia/tests/intuition_request_admission_oracle.py",
+    "hia/tests/prompt_local_shadow_cases.py",
+    "hia/tests/prompt_local_shadow_encoding_cases.py",
+    "hia/tests/prompt_local_shadow_encoding_dependencies.py",
+    "hia/tests/prompt_local_shadow_encoding_dependency_custody.py",
+    "hia/tests/prompt_local_shadow_encoding_oracle.py",
+    "hia/tests/prompt_local_shadow_protocol.py",
+    "hia/tests/prompt_local_shadow_repo.py",
+    "hia/tests/prompt_portfolio_step_oracle.py",
+    "hia/tests/test_prompt_local_shadow_abi.py",
+    "hia/tests/test_prompt_local_shadow_encoding_abi.py",
+    "hia/tests/test_prompt_portfolio_selection_abi.py",
+    "hia/tests/test_prompt_portfolio_step_abi.py",
+    "hia/tests/test_prompt_request_admission_abi.py",
+    "hia/toolchain.json",
+    "hia/validate.py"
+  ],
+  "mappingSourceIdentityMode": "exact_blob",
+  "sourceObjects": [
+    {
+      "path": "codex-rs/Cargo.lock",
+      "object": "8b4a493939cae750a871bc6e6b0ba7f5216b3a1b"
+    },
+    {
+      "path": "codex-rs/Cargo.toml",
+      "object": "6c995a6197032575551e2941ae4427999cdb6240"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/Cargo.toml",
+      "object": "30919b0fc7bfda31e1cc5b1a7d937cfa4f4fb63c"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/Cargo.toml",
+      "object": "a75ef54329ae0dca0b5a9c247b31031fe41040f9"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/tests/lane_f_shadow_vertical.rs",
+      "object": "817bd968c343c7841562e12a3a3497e92bf96aff"
+    },
+    {
+      "path": "codex-rs/hepta-prompt-optimizer",
+      "object": "0c77faf75abd896dbd8811261629f8f597f0c0b9"
+    },
+    {
+      "path": "codex-rs/hepta-prompt-optimizer/src/graph_tests.rs",
+      "object": "e9e6d9cb5d5628cedb15d7e7b69eea0de59d1fa9"
+    },
+    {
+      "path": "codex-rs/hepta-prompt-optimizer/src/lib.rs",
+      "object": "7bcf55f680d275be1f190e33bb975a88699665a1"
+    },
+    {
+      "path": "codex-rs/hepta-prompt-optimizer/src/lib_tests.rs",
+      "object": "7a61264c37f9941b8ca0d057b48daef236cece88"
+    },
+    {
+      "path": "codex-rs/hepta-prompt-optimizer/src/local_shadow.rs",
+      "object": "5e7149b103ceef5deb9ff28e73490c48f3b3f8fa"
+    },
+    {
+      "path": "codex-rs/hepta-prompt-optimizer/src/local_shadow_encoding.rs",
+      "object": "c88788568b618f897b4f89c92a4f3815b1c94d81"
+    },
+    {
+      "path": "codex-rs/hepta-prompt-optimizer/src/local_shadow_encoding_inverse.rs",
+      "object": "7e4921058d53a6bb1abbd59040023775a0a3b4a9"
+    },
+    {
+      "path": "codex-rs/hepta-prompt-optimizer/src/local_shadow_encoding_tests.rs",
+      "object": "213adf958d36e86abcdb7106f0a1fc24c4c860d3"
+    },
+    {
+      "path": "codex-rs/hepta-prompt-optimizer/src/local_shadow_encoding_transport.rs",
+      "object": "2d75ced711ce21bec1e6672625543af8626b663a"
+    },
+    {
+      "path": "codex-rs/hepta-prompt-optimizer/src/local_shadow_native.rs",
+      "object": "9619166813bc770ec84043c844ff1771ed3de891"
+    },
+    {
+      "path": "codex-rs/hepta-prompt-optimizer/src/local_shadow_native_tests.rs",
+      "object": "8a6856ecedf9cfc83f13f65ae4c5fd6c51ced4ef"
+    },
+    {
+      "path": "codex-rs/hepta-prompt-optimizer/src/local_shadow_tests.rs",
+      "object": "9ff91efc880f331648c0363d605c41e92e8fd532"
+    },
+    {
+      "path": "codex-rs/hepta-prompt-optimizer/src/native_portfolio_selection.rs",
+      "object": "4bf03036b86e8154e961818dbdd69b4c4dccc1ee"
+    },
+    {
+      "path": "codex-rs/hepta-prompt-optimizer/src/portfolio_step_native_tests.rs",
+      "object": "558b1ac4d16b5e334a62f821a249368604bacbe1"
+    },
+    {
+      "path": "codex-rs/hepta-prompt-optimizer/src/request_admission.rs",
+      "object": "2ebbcf6341ce1242e20c307352b6c36c36664baf"
+    },
+    {
+      "path": "codex-rs/hepta-prompt-optimizer/src/request_admission_tests.rs",
+      "object": "5d7979feee4cac836bf5960de0504ea7591a3edd"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/Cargo.toml",
+      "object": "04f1f749d66a436e946e3b505649bf5c53f77c40"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/build.rs",
+      "object": "a041ef0d393a3e96349ee65e218a8b1599eaea73"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/borrowed.rs",
+      "object": "2f93b71eaea6ed258360c0963553820531b8998a"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/lib.rs",
+      "object": "8124ace1a61a5a86b37e13da9e404b9fc036c312"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/prompt_local_shadow.rs",
+      "object": "f14e8080f0d8b92338dd08a2a74f496352753495"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/prompt_local_shadow_encoding.rs",
+      "object": "4a21168ed64ef2e1e6447d74af66584cd90b5c64"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/prompt_portfolio_selection.rs",
+      "object": "52ad63e7b02dedc901692857f887c0dcae081216"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/prompt_portfolio_step.rs",
+      "object": "30cb21f9360c758df777c7e1ca4fcbc6ddbd26ea"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/prompt_request_admission.rs",
+      "object": "fabf0cbe4d47303320edd97d7bfcc951f385b8ab"
+    },
+    {
+      "path": "docs/modules/prompt.optimizer/TECHNICAL.md",
+      "object": "6bdfd082e404dc5cd00ba73b33ab201712308853"
+    },
+    {
+      "path": "hia/BUILD.bazel",
+      "object": "4f2ae815af0f45a4d1e461ff97973037cc27891c"
+    },
+    {
+      "path": "hia/joint_module_roles.json",
+      "object": "a348789c5993f112e84404a70397980ecdff1fa0"
+    },
+    {
+      "path": "hia/oracles/prompt_local_shadow_encoding",
+      "object": "8df3a0ba21d80827864dffa5c0b506abcf0b3491"
+    },
+    {
+      "path": "hia/prompt_local_shadow.buffer_contract.json",
+      "object": "760aaf2cf22a2e8d556de510b6ec2f4e710b1725"
+    },
+    {
+      "path": "hia/prompt_local_shadow.hepta",
+      "object": "ace54f1c599fb19ebe3a123d06e353ba936443bf"
+    },
+    {
+      "path": "hia/prompt_local_shadow_encoding.buffer_contract.json",
+      "object": "d394993745152b081cb22312133bea870975619b"
+    },
+    {
+      "path": "hia/prompt_local_shadow_encoding.hepta",
+      "object": "2ee5d6360c1028f3866ad2be5d91c088502043fb"
+    },
+    {
+      "path": "hia/prompt_portfolio_selection.buffer_contract.json",
+      "object": "1829ed2199261d1f754d59e9f5e1aa311e68c189"
+    },
+    {
+      "path": "hia/prompt_portfolio_selection.hepta",
+      "object": "879ccf037c10b8da1b4005724d567a4e05ea93be"
+    },
+    {
+      "path": "hia/prompt_portfolio_step.buffer_contract.json",
+      "object": "ccf06888f4c27298170e59fba7491d0cea8613d7"
+    },
+    {
+      "path": "hia/prompt_portfolio_step.hepta",
+      "object": "8cb988466800ea480ddd9b7dbc77f0bc87ff86b0"
+    },
+    {
+      "path": "hia/prompt_request_admission.buffer_contract.json",
+      "object": "d992bd7f3c41898e972ad325b72f309c8b55dd27"
+    },
+    {
+      "path": "hia/prompt_request_admission.hepta",
+      "object": "00fddc900fd5000edb481713a3ad995a2737b054"
+    },
+    {
+      "path": "hia/tests/fixtures/prompt_local_shadow",
+      "object": "90fcc31a89bb84e8cd245b4aff09a1ed3c7246af"
+    },
+    {
+      "path": "hia/tests/fixtures/prompt_portfolio_step/fixed.rs.txt",
+      "object": "b5cf0de5e013e4f6d4416609de0f293d7865203e"
+    },
+    {
+      "path": "hia/tests/fixtures/prompt_portfolio_step/optimizer.rs.txt",
+      "object": "3b97c8d141246be91fbf2c45c8843b4728bd9024"
+    },
+    {
+      "path": "hia/tests/intuition_request_admission_cases.py",
+      "object": "b345161db44cd93c38bf79cbc9e4e64f22e7a515"
+    },
+    {
+      "path": "hia/tests/intuition_request_admission_dependencies.py",
+      "object": "53a977cd5a755eb8a35994b2b1c8a495361fab06"
+    },
+    {
+      "path": "hia/tests/intuition_request_admission_oracle.py",
+      "object": "70b73395a674ea6fe89cdabdadd2d2ac61b7468b"
+    },
+    {
+      "path": "hia/tests/prompt_local_shadow_cases.py",
+      "object": "f83636c55b76c272d9e675acd49c8b2b9ee5d6cf"
+    },
+    {
+      "path": "hia/tests/prompt_local_shadow_encoding_cases.py",
+      "object": "2a3c6b9ec601432732c745333e95478b73c1531d"
+    },
+    {
+      "path": "hia/tests/prompt_local_shadow_encoding_dependencies.py",
+      "object": "f348f0636ed5553531e56865a0629f54215a187d"
+    },
+    {
+      "path": "hia/tests/prompt_local_shadow_encoding_dependency_custody.py",
+      "object": "699fedd4f8382e74d8e918a5267d9926f0bc6ba0"
+    },
+    {
+      "path": "hia/tests/prompt_local_shadow_encoding_oracle.py",
+      "object": "aed248325ca590623070a6a17deda7e6027e263d"
+    },
+    {
+      "path": "hia/tests/prompt_local_shadow_protocol.py",
+      "object": "45e3b70427fda335f494e99a3767ad91bd5f7e6b"
+    },
+    {
+      "path": "hia/tests/prompt_local_shadow_repo.py",
+      "object": "ed88e375fb2197a442e7ecc1a6bdfa28fad15a53"
+    },
+    {
+      "path": "hia/tests/prompt_portfolio_step_oracle.py",
+      "object": "b83ce3147b448cfa742ce35147c40750a835af12"
+    },
+    {
+      "path": "hia/tests/test_prompt_local_shadow_abi.py",
+      "object": "f1d9139e4f1ad954bdac278d8277a28423df40b7"
+    },
+    {
+      "path": "hia/tests/test_prompt_local_shadow_encoding_abi.py",
+      "object": "c4310ed36951ec6055a59de8262a7e2e1d0e2799"
+    },
+    {
+      "path": "hia/tests/test_prompt_portfolio_selection_abi.py",
+      "object": "eadacca705cec641b1d5890681948fde69d28b03"
+    },
+    {
+      "path": "hia/tests/test_prompt_portfolio_step_abi.py",
+      "object": "3d14ed92400b6798057bc45e9e4ba209b024c0ca"
+    },
+    {
+      "path": "hia/tests/test_prompt_request_admission_abi.py",
+      "object": "5d40c3b2ec4de0972dc46ad1c26b74785a77c318"
+    },
+    {
+      "path": "hia/toolchain.json",
+      "object": "4f0d8143b0959a814787e739a120dfd2a6dc352b"
+    },
+    {
+      "path": "hia/validate.py",
+      "object": "b4b4b211826e8ac7e86d63b4c5470d90265f7b48"
+    }
   ]
 }

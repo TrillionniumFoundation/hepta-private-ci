@@ -25,6 +25,7 @@ use codex_protocol::protocol::Op;
 use codex_protocol::protocol::ReviewDecision;
 use codex_protocol::protocol::ThreadSettingsOverrides;
 use codex_protocol::user_input::UserInput;
+use codex_utils_absolute_path::AbsolutePathBuf;
 use core_test_support::responses::ResponseMock;
 use core_test_support::responses::ev_assistant_message;
 use core_test_support::responses::ev_completed;
@@ -68,9 +69,21 @@ async fn unified_exec_zsh_fork_parent_approval_preserves_denied_reads() -> Resul
             .has_denied_read_restrictions(),
         "test must exercise a permission profile with denied reads"
     );
+    assert!(
+        !permission_profile
+            .file_system_sandbox_policy()
+            .can_read_path_with_cwd(&denied_path, denied_dir.path()),
+        "the literal secret path must remain unreadable"
+    );
+    assert!(
+        permission_profile
+            .file_system_sandbox_policy()
+            .get_unreadable_globs_with_cwd(denied_dir.path())
+            .is_empty(),
+        "a concrete denied path must not require glob expansion"
+    );
 
     let approval_policy = AskForApproval::OnRequest;
-    let command = format!("cat {denied_path:?}");
     let Some((server, test)) = build_unified_exec_zsh_fork_test_or_skip(
         "unified-exec zsh-fork denied-read approval test",
         approval_policy,
@@ -82,6 +95,8 @@ async fn unified_exec_zsh_fork_parent_approval_preserves_denied_reads() -> Resul
         return Ok(());
     };
 
+    let cat_path = which::which("cat")?.canonicalize()?;
+    let command = format!("{cat_path:?} {denied_path:?}");
     let call_id = "uexec-zsh-fork-parent-approval-denied-read";
     let results = mount_unified_exec_command(
         &server,
@@ -98,7 +113,36 @@ async fn unified_exec_zsh_fork_parent_approval_preserves_denied_reads() -> Resul
         ApprovalsReviewer::User,
     )
     .await?;
-    approve_expected_exec(&test, &command).await?;
+    let parent_approval = expect_exec_approval(&test, &command).await;
+    assert_eq!(parent_approval.call_id, call_id);
+    let parent_approval_id = parent_approval.effective_approval_id();
+    approve_exec(&test, parent_approval_id.clone()).await?;
+
+    let event = wait_for_event(&test.codex, |event| {
+        matches!(
+            event,
+            EventMsg::ExecApprovalRequest(_) | EventMsg::TurnComplete(_)
+        )
+    })
+    .await;
+    let EventMsg::ExecApprovalRequest(intercepted_approval) = event else {
+        panic!("expected approval for the intercepted denied-read cat command");
+    };
+    assert_eq!(intercepted_approval.call_id, call_id);
+    assert_eq!(
+        intercepted_approval.command,
+        vec![
+            cat_path.to_string_lossy().into_owned(),
+            denied_path.to_string_lossy().into_owned(),
+        ]
+    );
+    let intercepted_approval_id = intercepted_approval
+        .approval_id
+        .as_ref()
+        .context("intercepted cat must have its own approval id")?;
+    assert_ne!(intercepted_approval_id, &parent_approval_id);
+    assert_ne!(intercepted_approval_id, call_id);
+    approve_exec(&test, intercepted_approval.effective_approval_id()).await?;
     wait_for_completion_without_approval(&test).await;
 
     let result = command_result(&results, call_id);
@@ -666,9 +710,9 @@ fn permission_profile_from_toml(profile: &str) -> Result<PermissionProfile> {
                 ":project_roots" => FileSystemPath::Special {
                     value: FileSystemSpecialPath::project_roots(/*subpath*/ None),
                 },
-                _ if *access == FileSystemAccessMode::Deny => FileSystemPath::GlobPattern {
-                    pattern: path.clone(),
-                },
+                _ if *access == FileSystemAccessMode::Deny => {
+                    AbsolutePathBuf::from_absolute_path(path)?.into()
+                }
                 _ => anyhow::bail!("unexpected filesystem entry in test profile: {path}"),
             };
             Ok(FileSystemSandboxEntry {

@@ -1,0 +1,818 @@
+--- a/source/reference.py
++++ b/source/reference.py
+@@ -1,4 +1,4 @@
+-"""Unexecuted reference for the proposed finite-domain fee-aware ACT slice.
++"""Unexecuted R1 wider-domain reference; the R0 source remains preserved.
+ 
+ This module consumes an online binary64 probability word, not a saved policy
+ lookup table. It is a new mathematical implementation version; the original
+@@ -6,15 +6,25 @@
+ """
+ K = 1 << 16
+ F = 10000
+-D = 1 << 55
++DOMAIN_POWER = 7
++LOW_EXPONENT = 1016
++DENOMINATOR_BITS = 59
++ATANH_SHIFT = 10
++ATANH_TERMS = 10
++LOG_ABS_BITS = 184
++WEIGHTED_ABS_BITS = 244
++OUTPUT_ABS_BITS = 122
++FINAL_SHIFT = 123
++MAX_ACTION = 64512
++D = 1 << DENOMINATOR_BITS
+ T = 1 << 192
+ FEES = (0, 1, 5, 10, 50)
+-MIN_BITS = 0x3FC0000000000000
+-MAX_BITS = 0x3FEC000000000000
+-MIN_FACTOR = 161382400
+-MAX_FACTOR = 1146880000
+-INPUT_MAGIC = b"FEEINR00"
+-OUTPUT_MAGIC = b"FEEOUTR0"
++MIN_BITS = 0x3F80000000000000
++MAX_BITS = 0x3FEFC00000000000
++MIN_FACTOR = 7014400
++MAX_FACTOR = 1300480000
++INPUT_MAGIC = b"FEEINR01"
++OUTPUT_MAGIC = b"FEEOUTR1"
+ INPUT_BYTES, OUTPUT_BYTES, WORK_BYTES = 32, 96, 0
+ INPUT_REFUSED = 0xFFFFFFFF
+ UNCERTAIN = 0xFFFFFFFD
+@@ -47,13 +57,13 @@
+ 
+ def probability_numerator(bits):
+     if type(bits) is not int or not MIN_BITS <= bits <= MAX_BITS:
+-        raise InputRefusal("positive finite binary64 probability outside [1/8,7/8]")
++        raise InputRefusal("positive finite binary64 probability outside [1/128,127/128]")
+     exponent = (bits >> 52) & 2047
+-    if exponent not in (1020, 1021, 1022):
++    if not LOW_EXPONENT <= exponent <= 1022:
+         raise InputRefusal("probability exponent")
+     mantissa = (1 << 52) | (bits & ((1 << 52)-1))
+-    numerator = mantissa << (exponent-1020)
+-    need(D//8 <= numerator <= 7*D//8, "exact common-denominator probability")
++    numerator = mantissa << (exponent-LOW_EXPONENT)
++    need(D//128 <= numerator <= 127*D//128, "exact common-denominator probability")
+     return numerator
+ 
+ 
+@@ -70,7 +80,7 @@
+ 
+ 
+ def bracket(p, fee):
+-    need(type(p) is int and D//8 <= p <= 7*D//8 and type(fee) is int and fee in FEES,
++    need(type(p) is int and D//128 <= p <= 127*D//128 and type(fee) is int and fee in FEES,
+          "internal bracket inputs")
+     signal = 2*p-D
+     delta = F*abs(signal)-fee*D
+@@ -79,18 +89,18 @@
+                 "denominator": 1, "quotient": 0, "remainder": 0}
+     numerator = K*F*delta
+     denominator = D*(F*F-fee*fee)
+-    need(0 < numerator < 1 << 98 and 0 < denominator < 1 << 82, "bracket bit widths")
++    need(0 < numerator < 1 << 102 and 0 < denominator < 1 << 86, "bracket bit widths")
+     quotient, remainder = divmod(numerator, denominator)
+     upper = quotient + int(remainder != 0)
+     left, right = ((quotient, upper) if signal > 0 else (-upper, -quotient))
+-    need(-49152 <= left <= right <= 49152 and right-left in (0, 1), "exact adjacent bracket")
++    need(-MAX_ACTION <= left <= right <= MAX_ACTION and right-left in (0, 1), "exact adjacent bracket")
+     return {"left": left, "right": right, "mode": 1 if left == right else None,
+             "numerator": numerator, "denominator": denominator,
+             "quotient": quotient, "remainder": remainder}
+ 
+ 
+ def factor_numerator(j, sign, fee):
+-    need(type(j) is int and -49152 <= j <= 49152 and type(sign) is int
++    need(type(j) is int and -MAX_ACTION <= j <= MAX_ACTION and type(sign) is int
+          and sign in (-1, 1) and type(fee) is int and fee in FEES, "factor input domain")
+     value = F*K+F*sign*j-fee*abs(j)
+     need(MIN_FACTOR <= value <= MAX_FACTOR < 1 << 31, "strict positive factor bounds")
+@@ -99,23 +109,23 @@
+ 
+ def positive_atanh_q192(n, d):
+     need(type(n) is int and type(d) is int and 0 <= n <= 10050
+-         and 0 < d < 1 << 32 and (n << 14) < d, "narrow positive atanh domain")
++         and 0 < d < 1 << 32 and (n << ATANH_SHIFT) < d, "narrow positive atanh domain")
+     if n == 0:
+         return 0, 0
+     zl, remainder = divmod(T*n, d)
+     zu = zl + int(remainder != 0)
+-    need(0 <= zl <= zu <= 1 << 178, "Q192 initial interval")
++    need(0 <= zl <= zu <= 1 << (192-ATANH_SHIFT), "Q192 initial interval")
+     sl, su = zl*zl//T, ceil_div(zu*zu, T)
+     pl, pu, low, high = zl, zu, 0, 0
+-    for index in range(7):
++    for index in range(ATANH_TERMS):
+         odd = 2*index+1
+         low += (2*pl)//odd
+         high += ceil_div(2*pu, odd)
+-        if index < 6:
++        if index+1 < ATANH_TERMS:
+             pl, pu = pl*sl//T, ceil_div(pu*su, T)
+-        need(0 <= pl <= pu <= 1 << 178, "positive power enclosure range")
++        need(0 <= pl <= pu <= 1 << (192-ATANH_SHIFT), "positive power enclosure range")
+     high += 1
+-    need(0 <= low <= high < 1 << 182, "positive partial sum and full tail")
++    need(0 <= low <= high < 1 << LOG_ABS_BITS, "positive partial sum and full tail")
+     return low, high
+ 
+ 
+@@ -131,16 +141,16 @@
+ 
+ 
+ def adjacent_gain_q128(p, fee, left, right):
+-    need(type(p) is int and D//8 <= p <= 7*D//8 and right == left+1, "weighted adjacent inputs")
++    need(type(p) is int and D//128 <= p <= 127*D//128 and right == left+1, "weighted adjacent inputs")
+     minus = adjacent_log_q192(factor_numerator(right, -1, fee), factor_numerator(left, -1, fee))
+     plus = adjacent_log_q192(factor_numerator(right, 1, fee), factor_numerator(left, 1, fee))
+     weighted_low = (D-p)*minus[0]+p*plus[0]
+     weighted_high = (D-p)*minus[1]+p*plus[1]
+-    need(-(1 << 238) < weighted_low <= weighted_high < 1 << 238, "weighted signed intermediate")
+-    answer = weighted_low//(1 << 119), ceil_div(weighted_high, 1 << 119)
+-    need(-(1 << 119) < answer[0] <= answer[1] < 1 << 119, "signed Q128 output width")
++    need(-(1 << WEIGHTED_ABS_BITS) < weighted_low <= weighted_high < 1 << WEIGHTED_ABS_BITS, "weighted signed intermediate")
++    answer = weighted_low//(1 << FINAL_SHIFT), ceil_div(weighted_high, 1 << FINAL_SHIFT)
++    need(-(1 << OUTPUT_ABS_BITS) < answer[0] <= answer[1] < 1 << OUTPUT_ABS_BITS, "signed Q128 output width")
+     return answer, {"minus_log_q192": minus, "plus_log_q192": plus,
+-                    "weighted_low_q247": weighted_low, "weighted_high_q247": weighted_high}
++                    "weighted_low_q251": weighted_low, "weighted_high_q251": weighted_high}
+ 
+ 
+ def select(bits, fee):
+@@ -159,7 +169,7 @@
+             chosen, mode = left, 2
+         else:
+             raise IntervalRefusal(left, right, interval)
+-    return {"probability_bits": bits, "probability_numerator_q55": p, "fee_numerator": fee,
++    return {"probability_bits": bits, "probability_numerator_q59": p, "fee_numerator": fee,
+             "left": left, "right": right, "selected": chosen, "mode": mode,
+             "interval_q128": interval, "bracket": exact, "log_detail": detail}
+ 
+--- a/source/limb_reference.py
++++ b/source/limb_reference.py
+@@ -1,4 +1,4 @@
+-"""Unexecuted bounded-limb mirror for the fee-aware ACT draft.
++"""Unexecuted R1 wider-domain bounded-limb mirror; R0 remains preserved.
+ 
+ All multiword values are little-endian base-2**16 digits. Python integers only
+ hold explicitly bounded scalar/column values; no whole multiword value is
+@@ -6,13 +6,22 @@
+ """
+ K = 65536
+ F = 10000
+-D = 1 << 55
++LOW_EXPONENT = 1016
++DENOMINATOR_BITS = 59
++ATANH_SHIFT = 10
++ATANH_TERMS = 10
++LOG_ABS_BITS = 184
++WEIGHTED_ABS_BITS = 244
++OUTPUT_ABS_BITS = 122
++FINAL_SHIFT = 123
++MAX_ACTION = 64512
++D = 1 << DENOMINATOR_BITS
+ MASK = 65535
+ FEES = (0, 1, 5, 10, 50)
+-MIN_BITS = 0x3FC0000000000000
+-MAX_BITS = 0x3FEC000000000000
+-MIN_FACTOR = 161382400
+-MAX_FACTOR = 1146880000
++MIN_BITS = 0x3F80000000000000
++MAX_BITS = 0x3FEFC00000000000
++MIN_FACTOR = 7014400
++MAX_FACTOR = 1300480000
+ BAD_INPUT = 0xFFFFFFFF
+ UNCERTAIN = 0xFFFFFFFD
+ BAD_INTERNAL = 0xFFFFFFFC
+@@ -168,7 +177,7 @@
+         if compare(remainder, trial) >= 0:
+             remainder = subtract(remainder, trial)
+             quotient += 1 << bit
+-    need(compare(remainder, denominator) < 0 and quotient <= 49152, "bounded bracket quotient")
++    need(compare(remainder, denominator) < 0 and quotient <= MAX_ACTION, "bounded bracket quotient")
+     return quotient, remainder
+ 
+ 
+@@ -200,7 +209,7 @@
+ def initial_ratio(n, denominator):
+     u64(n); u64(denominator)
+     need(n <= 10050 and 0 < denominator < 1 << 32
+-         and (n << 14) < denominator, "narrow ratio")
++         and (n << ATANH_SHIFT) < denominator, "narrow ratio")
+     raw = zero(13); raw[12] = n
+     quotient, remainder = divide_small(raw, denominator)
+     need(quotient[12] == 0, "Q192 ratio capacity")
+@@ -216,17 +225,17 @@
+     high_square = q192_product(high_z, high_z, True)
+     low_power, high_power = low_z, high_z
+     low_total, high_total = zero(12), zero(12)
+-    for r in range(7):
++    for r in range(ATANH_TERMS):
+         low_term, _ = divide_small(multiply_small(low_power, 2), 2*r+1)
+         high_term, rem = divide_small(multiply_small(high_power, 2), 2*r+1)
+         if rem:
+             high_term = increment(high_term)
+         low_total, high_total = add(low_total, low_term), add(high_total, high_term)
+-        if r < 6:
++        if r+1 < ATANH_TERMS:
+             low_power = q192_product(low_power, low_square, False)
+             high_power = q192_product(high_power, high_square, True)
+     high_total = increment(high_total)
+-    need(low_total[11] < 64 and high_total[11] < 64, "log magnitude below 2**182")
++    need(low_total[11] < 1 << (LOG_ABS_BITS-176) and high_total[11] < 1 << (LOG_ABS_BITS-176), "log magnitude below 2**184")
+     return low_total, high_total
+ 
+ def signed(sign, magnitude):
+@@ -262,7 +271,7 @@
+ 
+ 
+ def factor(encoded_j, y, fee):
+-    need(type(encoded_j) is int and 16384 <= encoded_j <= 114688
++    need(type(encoded_j) is int and K-MAX_ACTION <= encoded_j <= K+MAX_ACTION
+          and type(y) is int and y in (-1, 1) and type(fee) is int
+          and fee in FEES, "wealth factor arguments")
+     positive = encoded_j >= K
+@@ -295,16 +304,16 @@
+ 
+ def endpoint_to_q128(value, ceiling):
+     sign, magnitude = signed(*value)
+-    need(len(magnitude) == 16 and magnitude[15] == 0 and magnitude[14] < 16384
++    need(len(magnitude) == 16 and magnitude[15] < 1 << (WEIGHTED_ABS_BITS-240)
+          and type(ceiling) is bool, "signed weighted width")
+     upward = (sign > 0 and ceiling) or (sign < 0 and not ceiling)
+-    out = shift_right(magnitude, 119, 8, upward)
+-    need(out[7] < 128, "signed Q128 absolute width")
++    out = shift_right(magnitude, FINAL_SHIFT, 8, upward)
++    need(out[7] < 1 << (OUTPUT_ABS_BITS-112), "signed Q128 absolute width")
+     return signed(sign, out)
+ 
+ 
+ def decision_interval(p, fee, left, right):
+-    need(type(p) is int and D//8 <= p <= 7*D//8 and right == left+1,
++    need(type(p) is int and D//128 <= p <= 127*D//128 and right == left+1,
+          "weighted adjacent gain arguments")
+     minus = adjacent_log(factor(left, -1, fee), factor(right, -1, fee))
+     plus = adjacent_log(factor(left, 1, fee), factor(right, 1, fee))
+@@ -317,7 +326,7 @@
+ 
+ def exact_bracket(p, fee):
+     u64(p); u64(fee)
+-    need(D//8 <= p <= 7*D//8 and fee in FEES, "bracket input")
++    need(D//128 <= p <= 127*D//128 and fee in FEES, "bracket input")
+     twice = u64(2*p)
+     signal_positive = twice >= D
+     signal_magnitude = twice-D if signal_positive else D-twice
+@@ -331,7 +340,7 @@
+     quotient, remainder = bracket_division(numerator, denominator)
+     upper = quotient+int(not is_zero(remainder))
+     left, right = ((K+quotient, K+upper) if signal_positive else (K-upper, K-quotient))
+-    need(16384 <= left <= right <= 114688 and right-left in (0, 1), "bracket result")
++    need(K-MAX_ACTION <= left <= right <= K+MAX_ACTION and right-left in (0, 1), "bracket result")
+     return left, right, 1 if left == right else None
+ 
+ 
+@@ -339,17 +348,17 @@
+     if type(bits) is not int or not MIN_BITS <= bits <= MAX_BITS:
+         raise InputGuard("probability domain")
+     exponent = bits >> 52
+-    if exponent not in (1020, 1021, 1022):
++    if not LOW_EXPONENT <= exponent <= 1022:
+         raise InputGuard("probability exponent")
+     mantissa = (1 << 52)+(bits & ((1 << 52)-1))
+-    p = u64(mantissa << (exponent-1020))
+-    need(D//8 <= p <= 7*D//8, "exact probability conversion")
++    p = u64(mantissa << (exponent-LOW_EXPONENT))
++    need(D//128 <= p <= 127*D//128, "exact probability conversion")
+     return p
+ 
+ 
+ def signed_bytes(value):
+     sign, magnitude = signed(*value)
+-    need(len(magnitude) == 8 and magnitude[7] < 128, "signed128 serialization")
++    need(len(magnitude) == 8 and magnitude[7] < 1 << (OUTPUT_ABS_BITS-112), "signed128 serialization")
+     words = increment([MASK-x for x in magnitude]) if sign < 0 else magnitude
+     return b"".join(x.to_bytes(2, "little") for x in words)
+ 
+@@ -361,7 +370,7 @@
+     if (len(source), len(output_before), len(workspace_before)) != (32, 96, 0):
+         return BAD_INPUT, output_before, workspace_before
+     try:
+-        if source[:8] != b"FEEINR00" or int.from_bytes(source[8:16], "little") != 1:
++        if source[:8] != b"FEEINR01" or int.from_bytes(source[8:16], "little") != 1:
+             raise InputGuard("input magic/version")
+         bits, fee = (int.from_bytes(source[i:i+8], "little") for i in (16, 24))
+         if fee not in FEES:
+@@ -380,7 +389,7 @@
+                 raise Uncertain("strict adjacent comparison not proved")
+         need(mode in (0, 1, 2, 3), "complete result mode")
+         words = (1, bits, fee, left, right, chosen, mode)
+-        result = b"FEEOUTR0"+b"".join(u64(x).to_bytes(8, "little") for x in words)
++        result = b"FEEOUTR1"+b"".join(u64(x).to_bytes(8, "little") for x in words)
+         result += signed_bytes(low)+signed_bytes(high)
+         need(len(result) == 96, "full output size")
+         return 96, result, workspace_before
+--- a/source/generate_hia.py
++++ b/source/generate_hia.py
+@@ -1,4 +1,4 @@
+-"""Static HIA authoring draft; no arithmetic reference is imported.
++"""R1 wider-domain HIA authoring; R0 source/receipt remain preserved.
+ 
+ Only the seven pinned D5 helper bodies are reused. New graphs use real Core-v9
+ opcode spelling. This author builds text and a local graph index, never native
+@@ -139,9 +139,12 @@
+ ML, MU, YL, YU = 336, 352, 368, 384
+ WA, WB, LOWER, UPPER, LOW128, UP128 = 400, 416, 448, 464, 480, 496
+ PWEIGHT, MWEIGHT = 96, 112
+-K, F, D = 65536, 10000, 1 << 55
+-IN_MAGIC = int.from_bytes(b"FEEINR00", "little")
+-OUT_MAGIC = int.from_bytes(b"FEEOUTR0", "little")
++K, F, D = 65536, 10000, 1 << 59
++ATANH_SHIFT, ATANH_TERMS = 10, 10
++LOG_ABS_BITS, WEIGHTED_ABS_BITS, OUTPUT_ABS_BITS = 184, 244, 122
++FINAL_SHIFT, MAX_ACTION = 123, 64512
++IN_MAGIC = int.from_bytes(b"FEEINR01", "little")
++OUT_MAGIC = int.from_bytes(b"FEEOUTR1", "little")
+ 
+ 
+ def guard(f, condition, target="bad"):
+@@ -304,7 +307,7 @@
+     e = f.env
+     e = guard(f, f.both(f.cmp("le", e["n"], f.c(10050)), f.cmp("gt", e["den"], f.c(0)),
+                         f.cmp("lt", e["den"], f.c(1 << 32))))
+-    e = guard(f, f.cmp("lt", f.calc("int.shl.checked", e["n"], f.c(14)), e["den"]))
++    e = guard(f, f.cmp("lt", f.calc("int.shl.checked", e["n"], f.c(ATANH_SHIFT)), e["den"]))
+     clear(f, e["w"], INIT, 13)
+     f.store(e["w"], (INIT+12)*8, e["n"])
+     rem = f.call("act_divide_small", (e["w"], us(f, INIT), us(f, ZL), us(f, 13), e["den"]))
+@@ -353,15 +356,15 @@
+     e = f.block("add_terms", loop)
+     for a, b, d in ((TL, TERM, TL), (TU, UTERM, TU)):
+         e = guard(f, f.call("d5_add", (e["w"], us(f, a), us(f, b), us(f, d), us(f, 12)), "bool"))
+-    f.branch(f.cmp("lt", e["r"], f.c(6)), "powers", list(e.values()), "finish", [e[k] for k, _ in params])
++    f.branch(f.cmp("lt", e["r"], f.c(ATANH_TERMS-1)), "powers", list(e.values()), "finish", [e[k] for k, _ in params])
+     e = f.block("powers", loop)
+     for a, b, d, up in ((PL, SL, PL, False), (PU, SU, PU, True)):
+         e = guard(f, f.call("act_qproduct", (e["w"], us(f, a), us(f, b), us(f, d), f.c(up, "bool")), "bool"))
+     f.jump("loop", [e[k] for k, _ in params]+[f.add(e["r"], f.c(1))])
+     e = f.block("finish", params)
+     e = guard(f, f.call("act_increment", (e["w"], us(f, TU), us(f, 12)), "bool"))
+-    e = guard(f, f.both(f.cmp("lt", f.load(e["w"], (TL+11)*8), f.c(64)),
+-                        f.cmp("lt", f.load(e["w"], (TU+11)*8), f.c(64))))
++    e = guard(f, f.both(f.cmp("lt", f.load(e["w"], (TL+11)*8), f.c(1 << (LOG_ABS_BITS-176))),
++                        f.cmp("lt", f.load(e["w"], (TU+11)*8), f.c(1 << (LOG_ABS_BITS-176)))))
+     f.call("d5_copy", (e["w"], us(f, TL), e["lo"], us(f, 12)), None)
+     f.call("d5_copy", (e["w"], us(f, TU), e["hi"], us(f, 12)), None)
+     f.ret(f.c(True, "bool"))
+@@ -411,14 +414,14 @@
+     f.jump("divide", [e[k] for k, _ in common]+[e["left"], quotient])
+     e = f.block("finish", common+[("quotient", "u64")])
+     order = f.call("d5_compare", (e["w"], us(f, 48), us(f, 64), us(f, 8)), "i64")
+-    e = guard(f, f.both(f.cmp("lt", order, f.c(0, "i64")), f.cmp("le", e["quotient"], f.c(49152))))
++    e = guard(f, f.both(f.cmp("lt", order, f.c(0, "i64")), f.cmp("le", e["quotient"], f.c(MAX_ACTION))))
+     exact = f.call("act_zero_test", (e["w"], us(f, 48), us(f, 8)), "bool")
+     upper = f.add(e["quotient"], f.choose(exact, f.c(0), f.c(1)))
+     left = f.choose(e["positive"], f.add(f.c(K), e["quotient"]), f.sub(f.c(K), upper))
+     right = f.choose(e["positive"], f.add(f.c(K), upper), f.sub(f.c(K), e["quotient"]))
+     mode = f.choose(exact, f.c(1), f.c(2))
+     f.env = dict(e, left=left, right=right, mode=mode)
+-    e = guard(f, f.both(f.cmp("ge", left, f.c(16384)), f.cmp("le", right, f.c(114688)),
++    e = guard(f, f.both(f.cmp("ge", left, f.c(K-MAX_ACTION)), f.cmp("le", right, f.c(K+MAX_ACTION)),
+                         f.cmp("le", left, right), f.cmp("le", f.sub(right, left), f.c(1))))
+     for offset, key in ((0, "left"), (8, "right"), (16, "mode")):
+         f.store(e["w"], offset, e[key])
+@@ -448,9 +451,8 @@
+     params = [("w", "mutbuf"), ("a", "usize"), ("d", "usize"), ("up", "bool")]
+     f = Function("act_round_endpoint", params, ["bool"])
+     e = f.env
+-    e = guard(f, f.both(
+-        f.cmp("eq", f.load(e["w"], f.at(e["a"], us(f, 15))), f.c(0)),
+-        f.cmp("lt", f.load(e["w"], f.at(e["a"], us(f, 14))), f.c(16384))))
++    e = guard(f, f.cmp("lt", f.load(e["w"], f.at(e["a"], us(f, 15))),
++                        f.c(1 << (WEIGHTED_ABS_BITS-240))))
+     f.jump("dropped", list(e.values())+[us(f, 0), f.c(0)])
+     dropped = params+[("i", "usize"), ("acc", "u64")]
+     e = f.block("dropped", dropped)
+@@ -460,7 +462,7 @@
+     acc = f.calc("bit.or", e["acc"], f.load(e["w"], f.at(e["a"], e["i"])))
+     f.jump("dropped", [e[k] for k, _ in params]+[f.add(e["i"], us(f, 1), "usize"), acc])
+     e = f.block("low_bits", params+[("acc", "u64")])
+-    acc = f.calc("bit.or", e["acc"], f.calc("bit.and", f.load(e["w"], f.at(e["a"], us(f, 7))), f.c(127)))
++    acc = f.calc("bit.or", e["acc"], f.calc("bit.and", f.load(e["w"], f.at(e["a"], us(f, 7))), f.c((1 << (FINAL_SHIFT % 16))-1)))
+     changed = f.cmp("ne", acc, f.c(0))
+     f.jump("copy", [e[k] for k, _ in params]+[changed, us(f, 0)])
+     copying = params+[("changed", "bool"), ("i", "usize")]
+@@ -471,8 +473,8 @@
+     index = f.add(e["i"], us(f, 7), "usize")
+     lo = f.load(e["w"], f.at(e["a"], index))
+     hi = f.load(e["w"], f.at(e["a"], f.add(index, us(f, 1), "usize")))
+-    digit = f.calc("bit.and", f.calc("bit.or", f.calc("int.shr.checked", lo, f.c(7)),
+-                    f.calc("int.shl.checked", hi, f.c(9))), f.c(65535))
++    digit = f.calc("bit.and", f.calc("bit.or", f.calc("int.shr.checked", lo, f.c(FINAL_SHIFT % 16)),
++                    f.calc("int.shl.checked", hi, f.c(16-FINAL_SHIFT % 16))), f.c(65535))
+     f.store(e["w"], f.at(e["d"], e["i"]), digit)
+     f.jump("copy", [e[k] for k, _ in params]+[e["changed"], f.add(e["i"], us(f, 1), "usize")])
+     e = f.block("round_test", params+[("changed", "bool")])
+@@ -482,7 +484,7 @@
+     e = guard(f, f.call("act_increment", (e["w"], e["d"], us(f, 8)), "bool"))
+     f.jump("finish", list(e.values()))
+     e = f.block("finish", final)
+-    f.ret(f.cmp("lt", f.load(e["w"], f.at(e["d"], us(f, 7))), f.c(128)))
++    f.ret(f.cmp("lt", f.load(e["w"], f.at(e["d"], us(f, 7))), f.c(1 << (OUTPUT_ABS_BITS-112))))
+     f.block("bad", []); f.ret(f.c(False, "bool"))
+     return f
+ 
+@@ -556,8 +558,8 @@
+                for name, side, plus in (("minus_left", "left", False), ("minus_right", "right", False),
+                                         ("plus_left", "left", True), ("plus_right", "right", True))}
+     f.env = dict(e, **factors)
+-    predicates = [f.cmp("ge", v, f.c(161382400)) for v in factors.values()]
+-    predicates += [f.cmp("le", v, f.c(1146880000)) for v in factors.values()]
++    predicates = [f.cmp("ge", v, f.c(7014400)) for v in factors.values()]
++    predicates += [f.cmp("le", v, f.c(1300480000)) for v in factors.values()]
+     predicates += [f.cmp("gt", factors["minus_left"], factors["minus_right"]),
+                    f.cmp("gt", factors["plus_right"], factors["plus_left"])]
+     e = guard(f, f.both(*predicates))
+@@ -623,11 +625,11 @@
+     for x in (1, 5, 10, 50):
+         allowed = f.calc("bool.or", allowed, f.cmp("eq", fee, f.c(x)), typ="bool")
+     f.env = dict(e, bits=bits, fee=fee)
+-    e = guard(f, f.both(allowed, f.cmp("ge", bits, f.c(0x3FC0000000000000)),
+-                        f.cmp("le", bits, f.c(0x3FEC000000000000))))
++    e = guard(f, f.both(allowed, f.cmp("ge", bits, f.c(0x3F80000000000000)),
++                        f.cmp("le", bits, f.c(0x3FEFC00000000000))))
+     exponent = f.calc("int.shr.checked", e["bits"], f.c(52))
+     mantissa = f.add(f.c(1 << 52), f.calc("bit.and", e["bits"], f.c((1 << 52)-1)))
+-    p = f.calc("int.shl.checked", mantissa, f.sub(exponent, f.c(1020)))
++    p = f.calc("int.shl.checked", mantissa, f.sub(exponent, f.c(1016)))
+     owner = f.op("buffer.new", (us(f, OWNED_BYTES),), "buffer")
+     scratch = f.op("borrow.mut", (owner,), "mutbuf")
+     f.op("buffer.fill", (scratch, f.c(0, "u8")))
+@@ -674,13 +676,13 @@
+                         raise ValueError((f.name, callee, "call argument types", actual, expected))
+                     if ([] if op["type"] is None else [op["type"]]) != returns:
+                         raise ValueError((f.name, callee, "call return types"))
+-    text = "hia-asm.v1 hepta.hia.program.v9 fee_aware_act_r0\n"
++    text = "hia-asm.v1 hepta.hia.program.v9 fee_aware_act_r1\n"
+     text += "\n".join(f.finish() for f in functions)+"\n"+reused.decode()
+     raw = text.encode()
+     if len(raw) > 256*1024:
+         raise ValueError("source construction extent")
+     index = {
+-        "schema": "fee-aware-act.source-construction.r0",
++        "schema": "fee-aware-act.source-construction.r1",
+         "scope": "Only deterministic source spelling and local graph/call-type checks; not an official assembler, numerical evaluator or proof of acceptance.",
+         "source_bytes": len(raw), "source_sha256": hashlib.sha256(raw).hexdigest(),
+         "reused_sha256": REUSED_SHA256,
+@@ -688,6 +690,7 @@
+         "official_parse_verify_emit_vm_native_executions": 0,
+         "external_input_output_work_bytes": [32, 96, 0],
+         "foreign_common_extent_planned": 97,
++        "fixed_domain": {"denominator_bits":59,"atanh_terms":10,"atanh_shift":10,"max_abs_action":64512,"weighted_abs_bits":244,"output_abs_bits":122,"final_shift":123},
+         "private_owned_bytes": 4096,
+         "private_limb_format": "u16 represented in zero-extended u64 little-endian slots",
+         "new_functions": [{"name": f.name, "blocks": len(f.blocks),
+@@ -710,4 +713,4 @@
+ 
+ 
+ if __name__ == "__main__":
+-    materialize(Path(__file__).resolve().parent/"constructed_r0")
++    materialize(Path(__file__).resolve().parent/"constructed_r1")
+--- a/source/fee_aware_act.hepta
++++ b/source/fee_aware_act.hepta
+@@ -1,4 +1,4 @@
+-hia-asm.v1 hepta.hia.program.v9 fee_aware_act_r0
++hia-asm.v1 hepta.hia.program.v9 fee_aware_act_r1
+ fn f0(entry_src:readbuf,entry_out:mutbuf,entry_work:mutbuf) -> (u32) effects(alloc,read,write,trap) entry(entry)
+ block entry(entry_src:readbuf,entry_out:mutbuf,entry_work:mutbuf)
+   v1:usize = buffer.len(entry_src)
+@@ -16,7 +16,7 @@
+ block checked_11(checked_11_src:readbuf,checked_11_out:mutbuf,checked_11_work:mutbuf)
+   v12:usize = const() {"value":0}
+   v13:u64 = buffer.load.u64.le(checked_11_src,v12)
+-  v14:u64 = const() {"value":3472365808892855622}
++  v14:u64 = const() {"value":3544423402930783558}
+   v15:bool = compare.eq(v13,v14)
+   v16:usize = const() {"value":8}
+   v17:u64 = buffer.load.u64.le(checked_11_src,v16)
+@@ -43,9 +43,9 @@
+   v36:u64 = const() {"value":50}
+   v37:bool = compare.eq(v24,v36)
+   v38:bool = bool.or(v35,v37)
+-  v39:u64 = const() {"value":4593671619917905920}
++  v39:u64 = const() {"value":4575657221408423936}
+   v40:bool = compare.ge(v22,v39)
+-  v41:u64 = const() {"value":4606056518893174784}
++  v41:u64 = const() {"value":4607112050055839744}
+   v42:bool = compare.le(v22,v41)
+   v43:bool = bool.and(v38,v40)
+   v44:bool = bool.and(v43,v42)
+@@ -57,7 +57,7 @@
+   v48:u64 = const() {"value":4503599627370495}
+   v49:u64 = bit.and(checked_44_bits,v48)
+   v50:u64 = int.add.checked(v47,v49)
+-  v51:u64 = const() {"value":1020}
++  v51:u64 = const() {"value":1016}
+   v52:u64 = int.sub.checked(v46,v51)
+   v53:u64 = int.shl.checked(v50,v52)
+   v54:usize = const() {"value":4096}
+@@ -152,21 +152,21 @@
+   v68:u64 = int.add.checked(v65,v67)
+   v69:u64 = int.sub.checked(v65,v67)
+   v70:u64 = select(v57,v68,v69)
+-  v71:u64 = const() {"value":161382400}
++  v71:u64 = const() {"value":7014400}
+   v72:bool = compare.ge(v25,v71)
+-  v73:u64 = const() {"value":161382400}
++  v73:u64 = const() {"value":7014400}
+   v74:bool = compare.ge(v40,v73)
+-  v75:u64 = const() {"value":161382400}
++  v75:u64 = const() {"value":7014400}
+   v76:bool = compare.ge(v55,v75)
+-  v77:u64 = const() {"value":161382400}
++  v77:u64 = const() {"value":7014400}
+   v78:bool = compare.ge(v70,v77)
+-  v79:u64 = const() {"value":1146880000}
++  v79:u64 = const() {"value":1300480000}
+   v80:bool = compare.le(v25,v79)
+-  v81:u64 = const() {"value":1146880000}
++  v81:u64 = const() {"value":1300480000}
+   v82:bool = compare.le(v40,v81)
+-  v83:u64 = const() {"value":1146880000}
++  v83:u64 = const() {"value":1300480000}
+   v84:bool = compare.le(v55,v83)
+-  v85:u64 = const() {"value":1146880000}
++  v85:u64 = const() {"value":1300480000}
+   v86:bool = compare.le(v70,v85)
+   v87:bool = compare.gt(v25,v40)
+   v88:bool = compare.gt(v70,v55)
+@@ -202,7 +202,7 @@
+ block checked_110(checked_110_w:mutbuf,checked_110_out:mutbuf,checked_110_bits:u64,checked_110_fee:u64,checked_110_p:u64,checked_110_left:u64,checked_110_right:u64,checked_110_mode:u64,checked_110_minus_left:u64,checked_110_minus_right:u64,checked_110_plus_left:u64,checked_110_plus_right:u64)
+   v111:usize = const() {"value":112}
+   v112:usize = const() {"value":4}
+-  v113:u64 = const() {"value":36028797018963968}
++  v113:u64 = const() {"value":576460752303423488}
+   v114:u64 = int.sub.checked(v113,checked_110_p)
+   v115:bool = call(checked_110_w,v111,v112,v114) {"function":"act_from_small"}
+   branch v115 checked_115(checked_110_w,checked_110_out,checked_110_bits,checked_110_fee,checked_110_p,checked_110_left,checked_110_right,checked_110_mode,checked_110_minus_left,checked_110_minus_right,checked_110_plus_left,checked_110_plus_right) bad()
+@@ -604,7 +604,7 @@
+   v8:bool = bool.and(v7,v6)
+   branch v8 checked_8(entry_w,entry_n,entry_den) bad()
+ block checked_8(checked_8_w:mutbuf,checked_8_n:u64,checked_8_den:u64)
+-  v9:u64 = const() {"value":14}
++  v9:u64 = const() {"value":10}
+   v10:u64 = int.shl.checked(checked_8_n,v9)
+   v11:bool = compare.lt(v10,checked_8_den)
+   branch v11 checked_11(checked_8_w,checked_8_n,checked_8_den) bad()
+@@ -754,7 +754,7 @@
+   v76:bool = call(checked_71_w,v72,v73,v74,v75) {"function":"d5_add"}
+   branch v76 checked_76(checked_71_w,checked_71_n,checked_71_den,checked_71_lo,checked_71_hi,checked_71_r) bad()
+ block checked_76(checked_76_w:mutbuf,checked_76_n:u64,checked_76_den:u64,checked_76_lo:usize,checked_76_hi:usize,checked_76_r:u64)
+-  v77:u64 = const() {"value":6}
++  v77:u64 = const() {"value":9}
+   v78:bool = compare.lt(checked_76_r,v77)
+   branch v78 powers(checked_76_w,checked_76_n,checked_76_den,checked_76_lo,checked_76_hi,checked_76_r) finish(checked_76_w,checked_76_n,checked_76_den,checked_76_lo,checked_76_hi)
+ block powers(powers_w:mutbuf,powers_n:u64,powers_den:u64,powers_lo:usize,powers_hi:usize,powers_r:u64)
+@@ -783,11 +783,11 @@
+ block checked_93(checked_93_w:mutbuf,checked_93_n:u64,checked_93_den:u64,checked_93_lo:usize,checked_93_hi:usize)
+   v94:usize = const() {"value":1880}
+   v95:u64 = buffer.load.u64.le(checked_93_w,v94)
+-  v96:u64 = const() {"value":64}
++  v96:u64 = const() {"value":256}
+   v97:bool = compare.lt(v95,v96)
+   v98:usize = const() {"value":2008}
+   v99:u64 = buffer.load.u64.le(checked_93_w,v98)
+-  v100:u64 = const() {"value":64}
++  v100:u64 = const() {"value":256}
+   v101:bool = compare.lt(v99,v100)
+   v102:bool = bool.and(v97,v101)
+   branch v102 checked_102(checked_93_w,checked_93_n,checked_93_den,checked_93_lo,checked_93_hi) bad()
+@@ -809,11 +809,11 @@
+ block entry(entry_w:mutbuf,entry_p:u64,entry_fee:u64)
+   v1:u64 = const() {"value":2}
+   v2:u64 = int.mul.checked(entry_p,v1)
+-  v3:u64 = const() {"value":36028797018963968}
++  v3:u64 = const() {"value":576460752303423488}
+   v4:bool = compare.ge(v2,v3)
+-  v5:u64 = const() {"value":36028797018963968}
++  v5:u64 = const() {"value":576460752303423488}
+   v6:u64 = int.sub.wrap(v2,v5)
+-  v7:u64 = const() {"value":36028797018963968}
++  v7:u64 = const() {"value":576460752303423488}
+   v8:u64 = int.sub.wrap(v7,v2)
+   v9:u64 = select(v4,v6,v8)
+   v10:usize = const() {"value":0}
+@@ -830,7 +830,7 @@
+ block checked_17(checked_17_w:mutbuf,checked_17_p:u64,checked_17_fee:u64,checked_17_positive:bool,checked_17_signal:u64)
+   v18:usize = const() {"value":32}
+   v19:usize = const() {"value":8}
+-  v20:u64 = const() {"value":36028797018963968}
++  v20:u64 = const() {"value":576460752303423488}
+   v21:bool = call(checked_17_w,v18,v19,v20) {"function":"act_from_small"}
+   branch v21 checked_21(checked_17_w,checked_17_p,checked_17_fee,checked_17_positive,checked_17_signal) bad()
+ block checked_21(checked_21_w:mutbuf,checked_21_p:u64,checked_21_fee:u64,checked_21_positive:bool,checked_21_signal:u64)
+@@ -932,7 +932,7 @@
+   v91:i64 = call(finish_w,v88,v89,v90) {"function":"d5_compare"}
+   v92:i64 = const() {"value":0}
+   v93:bool = compare.lt(v91,v92)
+-  v94:u64 = const() {"value":49152}
++  v94:u64 = const() {"value":64512}
+   v95:bool = compare.le(finish_quotient,v94)
+   v96:bool = bool.and(v93,v95)
+   branch v96 checked_96(finish_w,finish_p,finish_fee,finish_positive,finish_signal,finish_quotient) bad()
+@@ -957,9 +957,9 @@
+   v114:u64 = const() {"value":1}
+   v115:u64 = const() {"value":2}
+   v116:u64 = select(v99,v114,v115)
+-  v117:u64 = const() {"value":16384}
++  v117:u64 = const() {"value":1024}
+   v118:bool = compare.ge(v108,v117)
+-  v119:u64 = const() {"value":114688}
++  v119:u64 = const() {"value":130048}
+   v120:bool = compare.le(v113,v119)
+   v121:bool = compare.le(v108,v113)
+   v122:u64 = int.sub.checked(v113,v108)
+@@ -1017,99 +1017,91 @@
+   v3:usize = const() {"value":8}
+   v4:usize = int.mul.checked(v2,v3)
+   v5:u64 = buffer.load.u64.le(entry_w,v4)
+-  v6:u64 = const() {"value":0}
+-  v7:bool = compare.eq(v5,v6)
+-  v8:usize = const() {"value":14}
+-  v9:usize = int.add.checked(entry_a,v8)
+-  v10:usize = const() {"value":8}
+-  v11:usize = int.mul.checked(v9,v10)
+-  v12:u64 = buffer.load.u64.le(entry_w,v11)
+-  v13:u64 = const() {"value":16384}
+-  v14:bool = compare.lt(v12,v13)
+-  v15:bool = bool.and(v7,v14)
+-  branch v15 checked_15(entry_w,entry_a,entry_d,entry_up) bad()
+-block checked_15(checked_15_w:mutbuf,checked_15_a:usize,checked_15_d:usize,checked_15_up:bool)
+-  v16:usize = const() {"value":0}
+-  v17:u64 = const() {"value":0}
+-  jump dropped(checked_15_w,checked_15_a,checked_15_d,checked_15_up,v16,v17)
++  v6:u64 = const() {"value":16}
++  v7:bool = compare.lt(v5,v6)
++  branch v7 checked_7(entry_w,entry_a,entry_d,entry_up) bad()
++block checked_7(checked_7_w:mutbuf,checked_7_a:usize,checked_7_d:usize,checked_7_up:bool)
++  v8:usize = const() {"value":0}
++  v9:u64 = const() {"value":0}
++  jump dropped(checked_7_w,checked_7_a,checked_7_d,checked_7_up,v8,v9)
+ block dropped(dropped_w:mutbuf,dropped_a:usize,dropped_d:usize,dropped_up:bool,dropped_i:usize,dropped_acc:u64)
+-  v18:usize = const() {"value":7}
+-  v19:bool = compare.lt(dropped_i,v18)
+-  branch v19 drop_word(dropped_w,dropped_a,dropped_d,dropped_up,dropped_i,dropped_acc) low_bits(dropped_w,dropped_a,dropped_d,dropped_up,dropped_acc)
++  v10:usize = const() {"value":7}
++  v11:bool = compare.lt(dropped_i,v10)
++  branch v11 drop_word(dropped_w,dropped_a,dropped_d,dropped_up,dropped_i,dropped_acc) low_bits(dropped_w,dropped_a,dropped_d,dropped_up,dropped_acc)
+ block drop_word(drop_word_w:mutbuf,drop_word_a:usize,drop_word_d:usize,drop_word_up:bool,drop_word_i:usize,drop_word_acc:u64)
+-  v20:usize = int.add.checked(drop_word_a,drop_word_i)
++  v12:usize = int.add.checked(drop_word_a,drop_word_i)
++  v13:usize = const() {"value":8}
++  v14:usize = int.mul.checked(v12,v13)
++  v15:u64 = buffer.load.u64.le(drop_word_w,v14)
++  v16:u64 = bit.or(drop_word_acc,v15)
++  v17:usize = const() {"value":1}
++  v18:usize = int.add.checked(drop_word_i,v17)
++  jump dropped(drop_word_w,drop_word_a,drop_word_d,drop_word_up,v18,v16)
++block low_bits(low_bits_w:mutbuf,low_bits_a:usize,low_bits_d:usize,low_bits_up:bool,low_bits_acc:u64)
++  v19:usize = const() {"value":7}
++  v20:usize = int.add.checked(low_bits_a,v19)
+   v21:usize = const() {"value":8}
+   v22:usize = int.mul.checked(v20,v21)
+-  v23:u64 = buffer.load.u64.le(drop_word_w,v22)
+-  v24:u64 = bit.or(drop_word_acc,v23)
+-  v25:usize = const() {"value":1}
+-  v26:usize = int.add.checked(drop_word_i,v25)
+-  jump dropped(drop_word_w,drop_word_a,drop_word_d,drop_word_up,v26,v24)
+-block low_bits(low_bits_w:mutbuf,low_bits_a:usize,low_bits_d:usize,low_bits_up:bool,low_bits_acc:u64)
+-  v27:usize = const() {"value":7}
+-  v28:usize = int.add.checked(low_bits_a,v27)
+-  v29:usize = const() {"value":8}
+-  v30:usize = int.mul.checked(v28,v29)
+-  v31:u64 = buffer.load.u64.le(low_bits_w,v30)
+-  v32:u64 = const() {"value":127}
+-  v33:u64 = bit.and(v31,v32)
+-  v34:u64 = bit.or(low_bits_acc,v33)
+-  v35:u64 = const() {"value":0}
+-  v36:bool = compare.ne(v34,v35)
+-  v37:usize = const() {"value":0}
+-  jump copy(low_bits_w,low_bits_a,low_bits_d,low_bits_up,v36,v37)
++  v23:u64 = buffer.load.u64.le(low_bits_w,v22)
++  v24:u64 = const() {"value":2047}
++  v25:u64 = bit.and(v23,v24)
++  v26:u64 = bit.or(low_bits_acc,v25)
++  v27:u64 = const() {"value":0}
++  v28:bool = compare.ne(v26,v27)
++  v29:usize = const() {"value":0}
++  jump copy(low_bits_w,low_bits_a,low_bits_d,low_bits_up,v28,v29)
+ block copy(copy_w:mutbuf,copy_a:usize,copy_d:usize,copy_up:bool,copy_changed:bool,copy_i:usize)
+-  v38:usize = const() {"value":8}
+-  v39:bool = compare.lt(copy_i,v38)
+-  branch v39 copy_word(copy_w,copy_a,copy_d,copy_up,copy_changed,copy_i) round_test(copy_w,copy_a,copy_d,copy_up,copy_changed)
++  v30:usize = const() {"value":8}
++  v31:bool = compare.lt(copy_i,v30)
++  branch v31 copy_word(copy_w,copy_a,copy_d,copy_up,copy_changed,copy_i) round_test(copy_w,copy_a,copy_d,copy_up,copy_changed)
+ block copy_word(copy_word_w:mutbuf,copy_word_a:usize,copy_word_d:usize,copy_word_up:bool,copy_word_changed:bool,copy_word_i:usize)
+-  v40:usize = const() {"value":7}
+-  v41:usize = int.add.checked(copy_word_i,v40)
+-  v42:usize = int.add.checked(copy_word_a,v41)
+-  v43:usize = const() {"value":8}
+-  v44:usize = int.mul.checked(v42,v43)
+-  v45:u64 = buffer.load.u64.le(copy_word_w,v44)
+-  v46:usize = const() {"value":1}
+-  v47:usize = int.add.checked(v41,v46)
+-  v48:usize = int.add.checked(copy_word_a,v47)
+-  v49:usize = const() {"value":8}
+-  v50:usize = int.mul.checked(v48,v49)
+-  v51:u64 = buffer.load.u64.le(copy_word_w,v50)
+-  v52:u64 = const() {"value":7}
+-  v53:u64 = int.shr.checked(v45,v52)
+-  v54:u64 = const() {"value":9}
+-  v55:u64 = int.shl.checked(v51,v54)
+-  v56:u64 = bit.or(v53,v55)
+-  v57:u64 = const() {"value":65535}
+-  v58:u64 = bit.and(v56,v57)
+-  v59:usize = int.add.checked(copy_word_d,copy_word_i)
+-  v60:usize = const() {"value":8}
+-  v61:usize = int.mul.checked(v59,v60)
+-  _ = buffer.store.u64.le(copy_word_w,v61,v58)
+-  v63:usize = const() {"value":1}
+-  v64:usize = int.add.checked(copy_word_i,v63)
+-  jump copy(copy_word_w,copy_word_a,copy_word_d,copy_word_up,copy_word_changed,v64)
++  v32:usize = const() {"value":7}
++  v33:usize = int.add.checked(copy_word_i,v32)
++  v34:usize = int.add.checked(copy_word_a,v33)
++  v35:usize = const() {"value":8}
++  v36:usize = int.mul.checked(v34,v35)
++  v37:u64 = buffer.load.u64.le(copy_word_w,v36)
++  v38:usize = const() {"value":1}
++  v39:usize = int.add.checked(v33,v38)
++  v40:usize = int.add.checked(copy_word_a,v39)
++  v41:usize = const() {"value":8}
++  v42:usize = int.mul.checked(v40,v41)
++  v43:u64 = buffer.load.u64.le(copy_word_w,v42)
++  v44:u64 = const() {"value":11}
++  v45:u64 = int.shr.checked(v37,v44)
++  v46:u64 = const() {"value":5}
++  v47:u64 = int.shl.checked(v43,v46)
++  v48:u64 = bit.or(v45,v47)
++  v49:u64 = const() {"value":65535}
++  v50:u64 = bit.and(v48,v49)
++  v51:usize = int.add.checked(copy_word_d,copy_word_i)
++  v52:usize = const() {"value":8}
++  v53:usize = int.mul.checked(v51,v52)
++  _ = buffer.store.u64.le(copy_word_w,v53,v50)
++  v55:usize = const() {"value":1}
++  v56:usize = int.add.checked(copy_word_i,v55)
++  jump copy(copy_word_w,copy_word_a,copy_word_d,copy_word_up,copy_word_changed,v56)
+ block round_test(round_test_w:mutbuf,round_test_a:usize,round_test_d:usize,round_test_up:bool,round_test_changed:bool)
+-  v65:bool = bool.and(round_test_up,round_test_changed)
+-  branch v65 increment(round_test_w,round_test_d) finish(round_test_w,round_test_d)
++  v57:bool = bool.and(round_test_up,round_test_changed)
++  branch v57 increment(round_test_w,round_test_d) finish(round_test_w,round_test_d)
+ block increment(increment_w:mutbuf,increment_d:usize)
+-  v66:usize = const() {"value":8}
+-  v67:bool = call(increment_w,increment_d,v66) {"function":"act_increment"}
+-  branch v67 checked_67(increment_w,increment_d) bad()
+-block checked_67(checked_67_w:mutbuf,checked_67_d:usize)
+-  jump finish(checked_67_w,checked_67_d)
++  v58:usize = const() {"value":8}
++  v59:bool = call(increment_w,increment_d,v58) {"function":"act_increment"}
++  branch v59 checked_59(increment_w,increment_d) bad()
++block checked_59(checked_59_w:mutbuf,checked_59_d:usize)
++  jump finish(checked_59_w,checked_59_d)
+ block finish(finish_w:mutbuf,finish_d:usize)
+-  v68:usize = const() {"value":7}
+-  v69:usize = int.add.checked(finish_d,v68)
+-  v70:usize = const() {"value":8}
+-  v71:usize = int.mul.checked(v69,v70)
+-  v72:u64 = buffer.load.u64.le(finish_w,v71)
+-  v73:u64 = const() {"value":128}
+-  v74:bool = compare.lt(v72,v73)
+-  ret(v74)
++  v60:usize = const() {"value":7}
++  v61:usize = int.add.checked(finish_d,v60)
++  v62:usize = const() {"value":8}
++  v63:usize = int.mul.checked(v61,v62)
++  v64:u64 = buffer.load.u64.le(finish_w,v63)
++  v65:u64 = const() {"value":1024}
++  v66:bool = compare.lt(v64,v65)
++  ret(v66)
+ block bad()
+-  v75:bool = const() {"value":false}
+-  ret(v75)
++  v67:bool = const() {"value":false}
++  ret(v67)
+ end
+ 
+ fn act_ordered(entry_w:readbuf,entry_a:usize,entry_sa:i64,entry_b:usize,entry_sb:i64) -> (bool) effects(read,trap) entry(entry)
+@@ -1143,7 +1135,7 @@
+ 
+ fn act_publish(entry_w:readbuf,entry_out:mutbuf,entry_bits:u64,entry_fee:u64,entry_left:u64,entry_right:u64,entry_chosen:u64,entry_mode:u64,entry_low_sign:i64,entry_high_sign:i64) -> () effects(read,write,trap) entry(entry)
+ block entry(entry_w:readbuf,entry_out:mutbuf,entry_bits:u64,entry_fee:u64,entry_left:u64,entry_right:u64,entry_chosen:u64,entry_mode:u64,entry_low_sign:i64,entry_high_sign:i64)
+-  v1:u64 = const() {"value":3481938187289707846}
++  v1:u64 = const() {"value":3553995781327635782}
+   v2:u64 = const() {"value":1}
+   v3:u64 = const() {"value":0}
+   v4:usize = const() {"value":3840}

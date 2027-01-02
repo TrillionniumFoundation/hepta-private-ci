@@ -237,3 +237,255 @@ async fn concurrent_recovery_connections_choose_one_fence_without_dispatch() -> 
     );
     Ok(())
 }
+
+#[tokio::test]
+async fn new_claim_and_completion_reject_clock_regression_without_mutation() -> TestResult {
+    let fixture = Fixture::new();
+    let store = AutomationStore::open(&fixture.layout).await?;
+    let definition = definition();
+    let run_id = "clock-regression";
+    let owner = fence();
+    store
+        .register_circuit_definition_v2(&definition, /*now_ms*/ 100)
+        .await?;
+    store
+        .start_circuit_run_v2(
+            run_id,
+            &definition,
+            &digest("original-input"),
+            &fleet_lease(&definition),
+            /*now_ms*/ 101,
+        )
+        .await?;
+    let ready_run = store.circuit_run_v2(run_id).await?;
+    let ready = store
+        .circuit_activation_v2(run_id, /*activation_id*/ 1)
+        .await?;
+    for now_ms in [0, 100] {
+        assert!(matches!(
+            store
+                .claim_next_circuit_activation_v2(
+                    run_id, &owner, now_ms, /*lease_duration_ms*/ 10,
+                )
+                .await,
+            Err(TaskFlowError::StaleFence)
+        ));
+    }
+    assert_eq!(store.circuit_run_v2(run_id).await?, ready_run);
+    assert_eq!(
+        store
+            .circuit_activation_v2(run_id, /*activation_id*/ 1)
+            .await?,
+        ready
+    );
+
+    // Millisecond resolution permits equal-time transitions.
+    let claimed = store
+        .claim_next_circuit_activation_v2(
+            run_id, &owner, /*now_ms*/ 101, /*lease_duration_ms*/ 10,
+        )
+        .await?
+        .ok_or("missing equal-time claim")?;
+    let claimed_run = store.circuit_run_v2(run_id).await?;
+    let result = completion(
+        "original-result",
+        Some("e-observe-decide"),
+        CircuitNodeRoleV2::Observe,
+        &definition.route_policy_digest,
+    );
+    for now_ms in [0, 100] {
+        assert!(matches!(
+            store
+                .complete_circuit_activation_v2(
+                    run_id,
+                    claimed.activation_id,
+                    &owner,
+                    &result,
+                    now_ms,
+                )
+                .await,
+            Err(TaskFlowError::StaleFence)
+        ));
+    }
+    assert_eq!(store.circuit_run_v2(run_id).await?, claimed_run);
+    assert_eq!(
+        store
+            .circuit_activation_v2(run_id, claimed.activation_id)
+            .await?,
+        Some(claimed.clone())
+    );
+    assert_eq!(
+        store
+            .circuit_activation_v2(run_id, claimed.activation_id + 1)
+            .await?,
+        None
+    );
+
+    let completed = store
+        .complete_circuit_activation_v2(
+            run_id,
+            claimed.activation_id,
+            &owner,
+            &result,
+            /*now_ms*/ 101,
+        )
+        .await?;
+    let successor = completed
+        .next_activation
+        .clone()
+        .ok_or("missing successor")?;
+    let completed_run = store.circuit_run_v2(run_id).await?;
+    store.close().await;
+    let reopened = AutomationStore::open(&fixture.layout).await?;
+
+    // Cold readback of committed history remains available with an older clock.
+    let mut expected_replay = completed;
+    expected_replay.next_activation = None;
+    assert_eq!(
+        reopened
+            .complete_circuit_activation_v2(
+                run_id,
+                claimed.activation_id,
+                &owner,
+                &result,
+                /*now_ms*/ 0,
+            )
+            .await?,
+        expected_replay
+    );
+    assert!(matches!(
+        reopened
+            .claim_next_circuit_activation_v2(
+                run_id, &owner, /*now_ms*/ 100, /*lease_duration_ms*/ 10,
+            )
+            .await,
+        Err(TaskFlowError::StaleFence)
+    ));
+    assert_eq!(reopened.circuit_run_v2(run_id).await?, completed_run);
+    assert_eq!(
+        reopened
+            .circuit_activation_v2(run_id, claimed.activation_id)
+            .await?,
+        Some(expected_replay.completed)
+    );
+    assert_eq!(
+        reopened
+            .circuit_activation_v2(run_id, successor.activation_id)
+            .await?,
+        Some(successor.clone())
+    );
+    let forward_claim = reopened
+        .claim_next_circuit_activation_v2(
+            run_id, &owner, /*now_ms*/ 102, /*lease_duration_ms*/ 10,
+        )
+        .await?
+        .ok_or("missing later claim")?;
+    assert_eq!(
+        reopened
+            .circuit_activation_v2(run_id, successor.activation_id)
+            .await?,
+        Some(forward_claim)
+    );
+    Ok(())
+}
+
+#[tokio::test]
+async fn new_completion_cannot_precede_the_reconciled_run() -> TestResult {
+    let fixture = Fixture::new();
+    let store = AutomationStore::open(&fixture.layout).await?;
+    let definition = definition();
+    let run_id = "reconciled-clock";
+    let input = digest("original-reconciliation-input");
+    let old = fence();
+    store
+        .register_circuit_definition_v2(&definition, /*now_ms*/ 100)
+        .await?;
+    store
+        .start_circuit_run_v2(
+            run_id,
+            &definition,
+            &input,
+            &fleet_lease(&definition),
+            /*now_ms*/ 101,
+        )
+        .await?;
+    let claimed = store
+        .claim_next_circuit_activation_v2(
+            run_id, &old, /*now_ms*/ 102, /*lease_duration_ms*/ 5,
+        )
+        .await?
+        .ok_or("missing original claim")?;
+    let mut current = old;
+    current.generation += 1;
+    current.fencing_token = "reconciled-clock-fence".to_string();
+    let recovered = store
+        .claim_circuit_reconciliation_v2(
+            run_id,
+            claimed.activation_id,
+            &input,
+            &current,
+            /*now_ms*/ 108,
+            /*lease_duration_ms*/ 10,
+        )
+        .await?;
+    assert_eq!(recovered.activation, claimed);
+    let result = completion(
+        "reconciled-result",
+        Some("e-observe-decide"),
+        CircuitNodeRoleV2::Observe,
+        &definition.route_policy_digest,
+    );
+    // These times are no earlier than the original claim, but precede the
+    // new owner's run frontier. Checking only the activation would miss them.
+    for now_ms in [102, 107] {
+        assert!(matches!(
+            store
+                .complete_circuit_activation_v2(
+                    run_id,
+                    claimed.activation_id,
+                    &current,
+                    &result,
+                    now_ms,
+                )
+                .await,
+            Err(TaskFlowError::StaleFence)
+        ));
+    }
+    store.close().await;
+    let reopened = AutomationStore::open(&fixture.layout).await?;
+    assert_eq!(reopened.circuit_run_v2(run_id).await?, Some(recovered.run));
+    assert_eq!(
+        reopened
+            .circuit_activation_v2(run_id, claimed.activation_id)
+            .await?,
+        Some(claimed.clone())
+    );
+    assert_eq!(
+        reopened
+            .circuit_activation_v2(run_id, claimed.activation_id + 1)
+            .await?,
+        None
+    );
+    let completed = reopened
+        .complete_circuit_activation_v2(
+            run_id,
+            claimed.activation_id,
+            &current,
+            &result,
+            /*now_ms*/ 108,
+        )
+        .await?;
+    assert_eq!(
+        reopened
+            .circuit_activation_v2(run_id, claimed.activation_id)
+            .await?,
+        Some(completed.completed)
+    );
+    assert_eq!(
+        reopened
+            .circuit_activation_v2(run_id, claimed.activation_id + 1)
+            .await?,
+        completed.next_activation
+    );
+    Ok(())
+}

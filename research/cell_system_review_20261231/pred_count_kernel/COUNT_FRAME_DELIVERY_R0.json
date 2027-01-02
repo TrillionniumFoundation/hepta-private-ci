@@ -1,0 +1,88 @@
+{
+  "schema": "hepta.pred-count.owned-frame-delivery.v1",
+  "status": "actual_original_execution_and_independent_readonly_custody_completed",
+  "public_files": [
+    {
+      "key": "runner",
+      "path": "tools/hcsn/pred_observation_counts_20261231/RUN_COUNT_FRAME_R0.py",
+      "bytes": 55125,
+      "sha256": "7a50e3ff4664af2d62812b85728413dc9fc2521032a66e1402e7569a23300320",
+      "git_blob": "8e9189fb05a0d84542efd0a42a839cfbf1ddcc11"
+    },
+    {
+      "key": "helper",
+      "path": "tools/hcsn/pred_observation_counts_20261231/owned_count_capture.py",
+      "bytes": 21527,
+      "sha256": "c50adaa5eb4d382ebab8eb037be57eb0d894f6e791af13ae7178da113b1d3f53",
+      "git_blob": "abe36ae09a7ed585bad0e8905726660d30b9a70b"
+    },
+    {
+      "key": "collector",
+      "path": "tools/hcsn/pred_observation_counts_20261231/collect_count_frame_r0.py",
+      "bytes": 27495,
+      "sha256": "41a21957018fffca2e8a3609739cf83e082ddda58864e83d2fc63da99400e9d5",
+      "git_blob": "0778b5929280240c4a0c0fe59ce4671ca41f2c95"
+    },
+    {
+      "key": "delta",
+      "path": "research/cell_system_review_20261231/pred_count_kernel/COUNT_FRAME_RUNNER_R0.patch",
+      "bytes": 15400,
+      "sha256": "68fb5d3fd29356783f7ccdba32c286c82dda71fe7e3289236b4549df911be20c",
+      "git_blob": "11c6e5e0039e6cd950f25375dc6b4a10b1e56d72"
+    },
+    {
+      "key": "protocol",
+      "path": "research/cell_system_review_20261231/pred_count_kernel/COUNT_FRAME_PROTOCOL_R0.json",
+      "bytes": 38009,
+      "sha256": "46c500d3364d20420899a18e810a57f58a0a440b2bdeec8fab3ba50317e28ce5",
+      "git_blob": "21365e6f3b625b2ffffbf715ae5b732e84396b39"
+    },
+    {
+      "key": "result",
+      "path": "research/cell_system_review_20261231/pred_count_kernel/COUNT_FRAME_RESULT_R0.json",
+      "bytes": 29596,
+      "sha256": "11c1d69cf31c22d73a7d049cacebf40171efd51930fa04abfdf14c1346259dab",
+      "git_blob": "34ba35cc66b346027ef511951bf595ec387a2397"
+    },
+    {
+      "key": "readonly_result",
+      "path": "research/cell_system_review_20261231/pred_count_kernel/COUNT_FRAME_READONLY_RESULT_R0.json",
+      "bytes": 38127,
+      "sha256": "caf8fe7a509700ddb3885d346cb558a884f7d3d96a3035f5cd61b68534c3a2ab",
+      "git_blob": "12fe6e3ca950b5235a348afd8670b88cbcbc710f"
+    },
+    {
+      "key": "report",
+      "path": "research/cell_system_review_20261231/pred_count_kernel/COUNT_FRAME_RESULT_R0_ZH.md",
+      "bytes": 5374,
+      "sha256": "4a4a063927acf1f5bea14d089527d5a3e0772d669777d7f061878b030b56947b",
+      "git_blob": "c52b8686d57eec042ed92b25558f15339e959120"
+    }
+  ],
+  "public_git_readback_all_equal": true,
+  "root_exact_request_review": "e42d00097f876f730d8160b737a9f12458c2651f",
+  "actual": {
+    "compiler_emissions": 2,
+    "CoreVM_calls": 48,
+    "admission_native": 48,
+    "owned_native": 24,
+    "total_native": 72,
+    "HIA_code_adoptions": 1,
+    "acquisitions": 1,
+    "releases": 1,
+    "complete_buffers": 72,
+    "positive_u64_slots": 66560,
+    "independent_readonly_checks": 68431
+  },
+  "private_archive": {
+    "name": "PRED_COUNT_FRAME_R0_PRIVATE.zip",
+    "bytes": 5849342,
+    "sha256": "ece5123ea620aa7caf4a1875463d9183e54327686ee45af468441b16fa30a23d",
+    "members": 394,
+    "hashed_members": 393,
+    "CRC_and_full_byte_readback": true,
+    "Library_upload_claimed": false
+  },
+  "privacy": "Raw original SQLite/artifacts/receipts, accounts, job/context/lease identity and full execution request remain private. Public files contain source and deidentified results.",
+  "scope": "Frozen24 cases and original HIA code/buffer lifetime only; no live PRED/Agentd owner, Beta/posterior, arbitrary alias, entire input domain, restart/resume or RSI qualification."
+}
