@@ -1,0 +1,122 @@
+{
+  "actual_recovery_proof": {
+    "bytes": 1515,
+    "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-operator032-wireless-r1/source-check-r1/ACTUAL-RECOVERY-PROOF.json",
+    "sha256": "aa03fcb7e541d708c7fbe45ee60ebd0cb9bca34a418b1cb62b1991f0673999e1"
+  },
+  "check_names": [
+    "frozen r3 manifest exact",
+    "frozen helper: accessibility_contract.py",
+    "frozen helper: compare_instrumented_runs.py",
+    "frozen helper: dual_root_contract.py",
+    "frozen helper: install_test_v3.py",
+    "frozen helper: instrumentation_binding.py",
+    "frozen helper: java_observation.py",
+    "frozen helper: operator_common.py",
+    "frozen helper: prepare_operator_input.py",
+    "frozen helper: qualification_contract.py",
+    "frozen helper: recover_owner.py",
+    "frozen helper: recovery_protocol.py",
+    "frozen helper: run_qualification.py",
+    "frozen helper: test_owner_operator.py",
+    "frozen helper: test_service_and_latch.py",
+    "frozen helper: test_service_writer.py",
+    "all overlay Python sources compile",
+    "same signed test-v3 ABI identity",
+    "separate fixed endpoint and hardware serial",
+    "same-call serial and boot before original command",
+    "wrong serial: exact refusal",
+    "wrong phone_boot: exact refusal",
+    "wrong adb: exact refusal",
+    "wrong endpoint: exact refusal",
+    "standard PackageManager stdin install limited to test-v3",
+    "test installation uses same-call identity guard and no inline APK",
+    "production APK cannot enter test installer: exact refusal",
+    "actual signed test-v3 descriptor supplies stdin",
+    "unchanged contract: operator_common.py:absent",
+    "unchanged contract: operator_common.py:lock_check",
+    "unchanged contract: operator_common.py:admit_call",
+    "unchanged contract: install_test_v3.py:selections",
+    "unchanged contract: run_qualification.py:native_binding",
+    "unchanged contract: run_qualification.py:numeric_qualified",
+    "unchanged contract: run_qualification.py:collect",
+    "unchanged contract: run_qualification.py:original_exit",
+    "unchanged contract: run_qualification.py:latch",
+    "unchanged contract: recover_owner.py:admit_call",
+    "unchanged contract: recover_owner.py:observe",
+    "unchanged contract: recover_owner.py:publish",
+    "entire original r4 native/test/twelve-input contract retained",
+    "actual same-owner r6 DSO identities unchanged",
+    "guarded Popen source: operator_common.py",
+    "guarded Popen source: install_test_v3.py",
+    "only verified-descriptor installation path",
+    "missing actual032 installation: exact refusal",
+    "missing actual recovery: exact refusal",
+    "actual030 cannot be relabeled032: exact refusal",
+    "old general release: exact refusal",
+    "original failed signal: exact refusal",
+    "actual original r4 recovery pure consumer with 78 immutable references",
+    "no subprocess or phone dispatch"
+  ],
+  "checks": 52,
+  "execution_ready": false,
+  "expected_refusals": [
+    {
+      "error": "exact wireless endpoint and separate original hardware/boot required",
+      "name": "wrong serial"
+    },
+    {
+      "error": "exact wireless endpoint and separate original hardware/boot required",
+      "name": "wrong phone_boot"
+    },
+    {
+      "error": "exact wireless endpoint and separate original hardware/boot required",
+      "name": "wrong adb"
+    },
+    {
+      "error": "exact wireless endpoint and separate original hardware/boot required",
+      "name": "wrong endpoint"
+    },
+    {
+      "error": "only the unchanged signed test-v3 APK may be installed",
+      "name": "production APK cannot enter test installer"
+    },
+    {
+      "error": "PENDING_ACTUAL_EVIDENCE: main_install_result",
+      "name": "missing actual032 installation"
+    },
+    {
+      "error": "PENDING_ACTUAL_EVIDENCE: latest_release",
+      "name": "missing actual recovery"
+    },
+    {
+      "error": "dedicated actual032 numeric operator contract",
+      "name": "actual030 cannot be relabeled032"
+    },
+    {
+      "error": "only the actual final original Calculator archive result is admissible",
+      "name": "old general release"
+    },
+    {
+      "error": "only the actual final original Calculator archive result is admissible",
+      "name": "original failed signal"
+    }
+  ],
+  "legacy_suite_repeated": false,
+  "native_executions": 0,
+  "native_jni_sdk_or_test_apk_rebuilt": false,
+  "passed": true,
+  "pending_authority": {
+    "bytes": 1471,
+    "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-operator032-wireless-r1/source-check-r1/PENDING-AUTHORITY.json",
+    "sha256": "b66169ea548800f3b5d0a2aba22073d3d5ef09375b9969ac186596b812429094"
+  },
+  "phone_operations": 0,
+  "schema": "hepta.numeric032.wireless-source-check.v1",
+  "source_manifest": {
+    "bytes": 1916,
+    "path": "/home/qq/hepta-razr-d1b5e200-npu-groups-r1/instrumentation-owner-operator032-wireless-r1/source-check-r1/SOURCE-MANIFEST.json",
+    "sha256": "43b5f03be3309b439224e7b2c2e18f56a2fd7077e8091c0920d03b60ae221471"
+  },
+  "subprocess_calls": []
+}
