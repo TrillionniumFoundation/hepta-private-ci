@@ -66,20 +66,25 @@ impl<D: ProcessDriver> Supervisor<D> {
         let now_unix_millis = unix_millis_now()?;
         let (matrix_attempts, matrix_started, matrix_wall, matrix_exhausted) =
             restore_window(&journal.matrix, now, now_unix_millis);
+        // The companion journal has no retry deadline. Reuse the same fallible
+        // calculator and cap as the live restart policy. Calculate before
+        // changing the slot so a native boundary failure cannot partially restore it.
+        let matrix_retry_at = if matrix_attempts > 0 && !matrix_exhausted {
+            let delay = crate::restart_budget::backoff_for(
+                matrix_attempts,
+                crate::restart_policy::RESTART_BACKOFF_MIN,
+            )
+            .map_err(|error| SupervisorError::Invalid(error.to_string()))?
+            .min(crate::restart_policy::RESTART_BACKOFF_MAX);
+            Some(crate::runtime::deadline(now, delay)?)
+        } else {
+            None
+        };
         // The main process is restored separately by its canonical budget owner.
         slot.matrix.restart_attempt = matrix_attempts;
         slot.matrix.restart_window_started_at = matrix_started;
         slot.matrix.restart_window_started_unix_millis = matrix_wall;
-        // The companion journal has no retry deadline. Preserve a conservative
-        // backoff before allowing another Matrix start after recovery.
-        slot.matrix.retry_at = if matrix_attempts > 0 && !matrix_exhausted {
-            Some(crate::runtime::deadline(
-                now,
-                crate::restart_policy::restart_delay(matrix_attempts),
-            )?)
-        } else {
-            None
-        };
+        slot.matrix.retry_at = matrix_retry_at;
         slot.matrix.restart_after_exit = false;
         slot.matrix.restart_exhausted = matrix_exhausted;
         slot.matrix.configured = slot
