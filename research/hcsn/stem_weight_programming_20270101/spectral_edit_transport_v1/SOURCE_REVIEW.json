@@ -1,0 +1,89 @@
+{
+  "schema": "hepta.spectral-edit.static-review.v1",
+  "reviewed_original_theory": "ceb9fc825a5f5e618c5245e802e6e8ab965e7bf3",
+  "corrected_theory": "7c323269693ff72f36ae3edab38835699d0b57e0",
+  "definite_correction": "For width 4 and hidden=e0, RMS uses sqrt(1/4+rms_eps); strict internal-time separation also fixes dt_min=.05 < dt_max=1.",
+  "algebra_review": "Equations (1)-(7), normalization-residual term and L2 non-recovery argument have no other identified algebraic issue under their stated real-arithmetic domains.",
+  "model_version": {
+    "old_model_blob": "8f8a92a1b9516e702660f2f103d491989348666c",
+    "current_model_blob": "c3feaf2f06fb22f424b668a4c3076c7284ff2ba9",
+    "before_edit_method_equal": true,
+    "after_edit_method_equal": true,
+    "delta": {
+      "old_blob": "8f8a92a1b9516e702660f2f103d491989348666c",
+      "new_blob": "c3feaf2f06fb22f424b668a4c3076c7284ff2ba9",
+      "old_lines": 292,
+      "new_lines": 300,
+      "added": 10,
+      "deleted": 2,
+      "diff": "  old:255 new:255         candidate, metrics = preserved_readout_proposal(\n  old:256 new:256             old, features, targets, protected, max_update_norm=max_norm)\n  old:257 new:257         w = self.readout.copy()\n+ old:- new:258         with np.errstate(over=\"ignore\", invalid=\"ignore\"):\n+ old:- new:259             w[first:first+4] = candidate.T.astype(np.float32)\n- old:258 new:-         w[first:first+4] = candidate.T.astype(np.float32)\n  old:259 new:260         actual = w[first:first+4].T.astype(np.float64)\n+ old:- new:261         if not np.isfinite(actual).all():\n+ old:- new:262             raise ValueError(\"nonfinite stored F32 candidate\")\n+ old:- new:263         stored_norm = float(np.linalg.norm(actual-old))\n+ old:- new:264         if not np.isfinite(stored_norm) or stored_norm > max_norm:\n+ old:- new:265             raise ValueError(\"stored F32 candidate exceeds the declared update norm budget\")\n  old:260 new:266         edit_error = float(np.max(abs(features @ actual-targets), initial=0))\n  old:261 new:267         preserve_error = float(np.max(abs(protected @ (actual-old)), initial=0))\n  old:262 new:268         if edit_error > 2e-5 or preserve_error > 2e-6:\n  old:263 new:269             raise ValueError(\"stored F32 edit/retention residual exceeds profile\")\n+ old:- new:270         metrics = dict(metrics, stored_edit_error=edit_error, stored_protect_error=preserve_error,\n+ old:- new:271                        stored_update_norm=stored_norm,\n+ old:- new:272                        stored_constraints_evaluated_on=\"materialized F32 candidate\")\n- old:264 new:-         metrics = dict(metrics, stored_edit_error=edit_error, stored_protect_error=preserve_error)\n  old:265 new:273         return self.replace_readout(w), metrics\n  old:266 new:274 \n  old:267 new:275     def dumps(self):"
+    },
+    "shared_dependencies": [
+      {
+        "path": "tools/hcsn/direct_stem_20261227/program.py",
+        "old_sha256": "5de6d87a9d38700edb65766c1f2129bbd8a47b405b276b5b78191dea9f67f081",
+        "new_sha256": "5de6d87a9d38700edb65766c1f2129bbd8a47b405b276b5b78191dea9f67f081",
+        "equal": true
+      },
+      {
+        "path": "tools/hcsn/direct_stem_20261227/source_profiles.py",
+        "old_sha256": "5b43bbe8785e649ae18f1d6cd159436fcb3c3e4af18d574c8d439d58055c53ff",
+        "new_sha256": "5b43bbe8785e649ae18f1d6cd159436fcb3c3e4af18d574c8d439d58055c53ff",
+        "equal": true
+      },
+      {
+        "path": "tools/hcsn/direct_stem_20261227/upstream/config.py",
+        "old_sha256": "82686f883b18754989cf09ed63f972168576a2bf2967073e4793eeb0f4da909e",
+        "new_sha256": "82686f883b18754989cf09ed63f972168576a2bf2967073e4793eeb0f4da909e",
+        "equal": true
+      },
+      {
+        "path": "tools/hcsn/direct_stem_20261227/upstream/model.py",
+        "old_sha256": "3e9df1af745713b8f974836a91a2ef3c7a95ead66229235cc796e9143de1b8e3",
+        "new_sha256": "3e9df1af745713b8f974836a91a2ef3c7a95ead66229235cc796e9143de1b8e3",
+        "equal": true
+      },
+      {
+        "path": "tools/hcsn/foundation_20261227/artifacts.py",
+        "old_sha256": "9cbe03abfb79acf7a00991c7f9b1f867bd08253b2aa647bd81bb50b2fd44b57f",
+        "new_sha256": "9cbe03abfb79acf7a00991c7f9b1f867bd08253b2aa647bd81bb50b2fd44b57f",
+        "equal": true
+      },
+      {
+        "path": "tools/hcsn/leased_stem_20261230/affine_step.hepta",
+        "old_sha256": "f5bd27856831b3f09643ed2897585c1ba13e3f96a7589b8220411c8e249d945f",
+        "new_sha256": "f5bd27856831b3f09643ed2897585c1ba13e3f96a7589b8220411c8e249d945f",
+        "equal": true
+      },
+      {
+        "path": "tools/hcsn/leased_stem_20261230/hia_kernel.py",
+        "old_sha256": "1401a4eec111d49e335221090e362cff11a616df32ffe3b7f948d4d9d36650ad",
+        "new_sha256": "1401a4eec111d49e335221090e362cff11a616df32ffe3b7f948d4d9d36650ad",
+        "equal": true
+      },
+      {
+        "path": "tools/hcsn/leased_stem_20261230/model.py",
+        "old_sha256": "9a43c839ee50747c1157ec40f3a5eb969a3ab822f1e8d7de2ee4f64bd91f484b",
+        "new_sha256": "886f48b9295c16763c3c0e8caa8dd3df5caf86171bf16a3cfc2c595787d9f9b1",
+        "equal": false
+      },
+      {
+        "path": "tools/hcsn/theta_memory_20261229/memory.py",
+        "old_sha256": "e976e759765940cd8b17fc862a07604adf380b96c06a233eac315334e29bee5b",
+        "new_sha256": "e976e759765940cd8b17fc862a07604adf380b96c06a233eac315334e29bee5b",
+        "equal": true
+      }
+    ],
+    "old_execution_reused": false
+  },
+  "reuse_conditions": [
+    "Apply the old core D algebra only after rechecking the fixed forward formulas, shared configuration and state domain; the current source before and after Stem.edit matches the older source exactly.",
+    "The only model change adds stored F32 finite/update-norm checks and metrics inside Stem.edit; the forward formulas are unchanged.",
+    "runtime_id hashes the model source. Its changed bytes prevent using the old run/model/runtime identities as qualification for this attempt.",
+    "The 8 shared dependency hashes other than model.py agree with the older 13-source result; four old evaluator/Owner/task files are outside this panel's 13-file runtime closure.",
+    "No old 50-forward result is counted. Current qualification still needs the frozen first execution."
+  ],
+  "new_profile_disclosure": "The combined rate/mix profile adds a declared 2^-42 to the last reversed weight to exercise the stored-normalization residual; no result has been observed.",
+  "ast_only": true,
+  "executed_original_forward_calls": 0
+}

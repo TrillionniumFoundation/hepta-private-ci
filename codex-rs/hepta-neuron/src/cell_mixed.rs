@@ -174,6 +174,19 @@ impl CellMixedCheckpointV1 {
 impl sealed::Checkpoint for CellMixedCheckpointV1 {}
 
 impl CellCheckpointV1 for CellMixedCheckpointV1 {
+    fn as_phase_pair_checkpoint(
+        &self,
+    ) -> Result<&PhasePairProgramCheckpointV1, CellExecutionError> {
+        match self {
+            Self::PhasePairProgram(checkpoint) => Ok(checkpoint),
+            Self::Sparse(_)
+            | Self::Temporal(_)
+            | Self::TemporalV2(_)
+            | Self::Program(_)
+            | Self::PhaseBelief(_) => Err(CellExecutionError::IncompatibleBundle),
+        }
+    }
+
     fn into_sparse_checkpoint(self) -> Result<SparseCheckpoint, CellExecutionError> {
         match self {
             Self::Sparse(state) => Ok(*state),

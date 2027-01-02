@@ -1,0 +1,35 @@
+{
+  "schema": "hepta.object-point.native-independent-protocol.v1",
+  "status": "frozen before the new native point candidate is inspected or executed",
+  "semantic_source_commit": "ff7a0dc462821bdfc168728f29168cc189846fab",
+  "semantic_path": "tools/hcsn/program_cell_20261231/object_tasks/policy.py",
+  "compiler_commit": "dc7c2d68440cc030426054e19665b6f20a85290a",
+  "stored_weights": "exact 40 bytes of the Model 2-by-5 little-endian F32 point head; include all zero words and their sign bits in identity",
+  "head_denominator": 16777216,
+  "head_fraction_numerators_xy": [[1677722, 5033165], [1, 1], [16777215, 16777215], [1, 16777215], [16777215, 1], [8388608, 8388608], [8388607, 8388609], [12345, 456789]],
+  "head_construction": "For each (kx,ky), create exact F32 rows [(D-kx)/D,kx/D,0,0,0] and [0,0,(D-ky)/D,ky/D,0] with D=2^24. Use the fixed parent Program bytes. This does not run Model.authored, a source compiler for Program, a solver, or a weight search.",
+  "bounds_domain": "Four integer coordinates x0,y0,x1,y1 in [-16384,16384], with x0<x1 and y0<y1; bool is not an accepted Python integer.",
+  "fixed_bounds": [[-16384,-16384,16384,16384],[-16384,-16384,-16383,-16383],[16383,16383,16384,16384],[-1,-1,0,0],[0,0,1,1],[-1,0,1,1],[0,-1,1,1],[-3,-2,4,5],[-16384,16383,16384,16384],[16383,-16384,16384,16384],[-8192,-8192,8192,8192],[-2,-1,2,3]],
+  "random_bounds": {
+    "count": 512,
+    "algorithm": "Independent deterministic 32-bit LCG state=(1664525*state+1013904223) mod 2^32, initial state 17041. Each next word maps to word % 32769 - 16384. For each box consume four words; sort the first two as x bounds and last two as y bounds, and on equality increase upper bound by 1 unless at 16384, in which case decrease lower bound by 1. This fixed finite sample is not a distributional generalization claim.",
+    "seed": 17041
+  },
+  "valid_cases_per_head": 524,
+  "valid_cases_total": 4192,
+  "independent_oracle": "Read actual F32 words with struct.unpack. Construct fractions from each exact binary float value using Fraction.from_float. Multiply exact integer bounds in row order, sum exactly, compare returned continuous coordinates by binary64 word and compare floor with integer numerator // denominator. Do not import the native generator to calculate expected outputs.",
+  "old_python_consumer": "Also compare the unchanged Model.point output to the independent rational oracle. Its agreement alone is not the native oracle.",
+  "required_properties": [
+    "Every valid coordinate is strictly inside the original observed box.",
+    "Native continuous point agrees exactly with the rational oracle and the old Model.point, including zero and negative coordinates.",
+    "Native floor, if exposed by the ABI, equals mathematical floor and is not truncated toward zero.",
+    "The actual 40-byte head, generated HIA source, fixed compiler and native artifact identities bind the cold loader before FFI.",
+    "Cross-head loading and changed source/build/weight metadata reject before FFI.",
+    "Invalid numeric raw-ABI inputs use valid allocated buffers; rejection must preserve output sentinels. No invalid-pointer experiments are permitted.",
+    "Preserve the first build, loader or semantic failure before any correction. A corrected source is a new frozen candidate with its own attempt record."
+  ],
+  "invalid_bounds_i64": [[0,0,0,1],[0,0,1,0],[1,0,0,1],[0,1,1,0],[-16385,0,1,1],[0,-16385,1,1],[0,0,16385,1],[0,0,1,16385],[-9223372036854775808,0,1,1],[0,0,9223372036854775807,1]],
+  "clock_and_actions": "No device access, application tasks, scheduling or GPU. This qualifies a geometric operator only. It does not qualify visual grounding, task understanding, authority, or a full HIA foundation model.",
+  "abi_pending": "The candidate ABI and its source will be separately fixed before execution. Semantic vectors, models, expected operations and verdict conditions above must not be tuned to that implementation.",
+  "candidate_or_native_execution_in_this_file": false
+}

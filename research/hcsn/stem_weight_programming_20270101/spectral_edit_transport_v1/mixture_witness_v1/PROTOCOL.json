@@ -1,0 +1,27 @@
+{
+  "schema": "hepta.spectral-mixture-witness.protocol.v1",
+  "purpose": "Close the identified zero-edit reverse-mix and unresolved sub-tolerance mass-residual coverage gaps; preserve the original 128-forward evidence unchanged.",
+  "original_result_commit": "4b403da09345cc586e83da2a83e9691945b14444",
+  "parent_identity": "5088651a697391bf8566fb61a0b401c932cb9dc62a5aac00a2267ad7a8af2b33",
+  "parent_file_sha256": "2b48975f41b4f2a2123cd301b463d6163362fbbb049fa6d4f84472a7bf75ce1f",
+  "cases": [
+    {
+      "name": "balanced_transfer",
+      "negative_power": 6,
+      "memory": "first mode 1, all other modes 0, in each of four channels"
+    },
+    {
+      "name": "normalization_residual",
+      "negative_power": 42,
+      "memory": "all modes exactly 1 in each of four channels"
+    }
+  ],
+  "float_tolerance": 2.842170943040401e-14,
+  "expected_forward_calls": 4,
+  "elapsed": 0,
+  "numeric_input": "32 zeros",
+  "exact_reference": "Fraction of actual stored F64 mixture coefficients and actual F32 readout coefficients; unit-box bound 0.5*L1+0.5*abs(sum).",
+  "no_inherited_qualification": true,
+  "failure_policy": "create-only first attempt; retain all source/model identities, calls and failure; no tuning/retry",
+  "interpretation": "Finite original-forward diagnostics plus exact rational witnesses. No general output benefit, global floating-point proof, or Owner adoption."
+}

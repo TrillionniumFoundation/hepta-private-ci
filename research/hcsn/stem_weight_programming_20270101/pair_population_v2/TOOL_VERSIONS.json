@@ -1,0 +1,36 @@
+{
+  "cargo": {
+    "command": [
+      "cargo",
+      "--version"
+    ],
+    "exit_code": 0,
+    "output": "cargo 1.96.0 (30a34c682 2026-05-25)\n"
+  },
+  "just": {
+    "command": [
+      "just",
+      "--version"
+    ],
+    "exit_code": 0,
+    "output": "just 1.51.0\n"
+  },
+  "nextest": {
+    "command": [
+      "cargo",
+      "nextest",
+      "--version"
+    ],
+    "exit_code": 0,
+    "output": "cargo-nextest 0.9.103 (d2e7b879f 2025-08-25)\nrelease: 0.9.103\ncommit-hash: d2e7b879fb79975e8b47a8e3ce569b651e6381c0\ncommit-date: 2025-08-25\nhost: x86_64-unknown-linux-gnu\n"
+  },
+  "rustc": {
+    "command": [
+      "rustc",
+      "--version",
+      "--verbose"
+    ],
+    "exit_code": 0,
+    "output": "info: syncing channel updates for 1.96.0-x86_64-unknown-linux-gnu\ninfo: latest update on 2026-05-28 for version 1.96.0 (ac68faa20 2026-05-25)\ninfo: component clippy is up to date\ninfo: component rustfmt is up to date\ninfo: downloading component rust-src\nrustc 1.96.0 (ac68faa20 2026-05-25)\nbinary: rustc\ncommit-hash: ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96\ncommit-date: 2026-05-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.96.0\nLLVM version: 22.1.2\n"
+  }
+}

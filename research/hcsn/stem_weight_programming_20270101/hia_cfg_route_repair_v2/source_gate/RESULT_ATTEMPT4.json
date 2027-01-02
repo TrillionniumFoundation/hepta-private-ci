@@ -1,0 +1,68 @@
+{
+  "schema": "hepta.hia-cfg-source-gate.result.v1",
+  "passed": true,
+  "source_commit": "fdeedd1e00a88a1e1aae9b0ba10bdfa2d98d613c",
+  "source_tree": "2295075172a661fd971ce374c4ec2cf676f82344",
+  "source_view": "fixed Git tree file projection; not a Git checkout",
+  "actual_git_head": null,
+  "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "commands": [
+    {
+      "label": "1-test_consumer_manifest_routes",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-I",
+        "-B",
+        "hia/tests/test_consumer_manifest_routes.py",
+        "GaussianCfgSourceRevisionTests.test_twelve_complete_images_and_unchanged_unknown_paths",
+        "GaussianCfgSourceRevisionTests.test_memory_receipt_tracks_actual_bytes_before_historical_comparison"
+      ],
+      "pid": 6,
+      "exit": 0,
+      "timeout": false,
+      "seconds": 0.780076241993811,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "stderr": {
+        "bytes": 100,
+        "sha256": "3d38282c751732c9af3f486d091e6fa34e0ebb84d1c7f998396144e5ec25a4f7",
+        "git_blob": "30b26eeaef4b77c2d3b1a645d406d1661f933a0f"
+      },
+      "unittest_counts": [
+        2
+      ]
+    }
+  ],
+  "historical_qualification_transferred": false,
+  "native_qualification_performed": false,
+  "started_unix_ns": 1798875568563253679,
+  "predecessor": {
+    "commit": "188b88bb56091a7f3ec79028c0a8d8d701b964a6",
+    "archive_sha256": "fbe55beb1fd19e2d7a6c8c83ed7272014052d0d1ab1b317f7f6eaa85f284718b",
+    "outcome": "Five new or previously failing Python source methods passed; not repeated."
+  },
+  "runner": {
+    "bytes": 5228,
+    "sha256": "90c3bfe6010fe049ed5653fc381106e6933cc38199fa0cb2f3d6f13208d87006",
+    "git_blob": "a4575e94d0b13e221b1f99aef8e5e83f66b858d9"
+  },
+  "protocol": {
+    "bytes": 1469,
+    "sha256": "d5d1bd79798818fd5133e1ab709201d09106258610be042f434954d508828470",
+    "git_blob": "8ad0e6a3bda84deebfb2e014e9ffaf418072e1ac"
+  },
+  "expected_source": {
+    "bytes": 131121,
+    "sha256": "d02ed56be45ea9fe133c300b0fef1f1bdf1461a5276b481354be734999dff25b",
+    "git_blob": "2d923208e055f608cb1103e5fc83c97a411bf774"
+  },
+  "inputs_unchanged": true,
+  "controls_unchanged": true,
+  "finished_unix_ns": 1798875569557909607,
+  "seconds": 0.9939941519987769
+}

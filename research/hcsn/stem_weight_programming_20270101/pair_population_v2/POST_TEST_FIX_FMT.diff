@@ -1,0 +1,760 @@
+diff --git a/codex-rs/hepta-neuron/src/cell_population_pair_clone_rejection_tests.rs b/codex-rs/hepta-neuron/src/cell_population_pair_clone_rejection_tests.rs
+index 7374a1c74..01a6d4911 100644
+--- a/codex-rs/hepta-neuron/src/cell_population_pair_clone_rejection_tests.rs
++++ b/codex-rs/hepta-neuron/src/cell_population_pair_clone_rejection_tests.rs
+@@ -10,43 +10,72 @@ fn phase_pair_population_clone_refuses_pending_wrong_source_and_wrong_cold_witne
+     let encoder = Encoder(Cell::new(/*value*/ 0));
+     let mut transport = Transport::default();
+     let input = request("clone-original", START, [1, 2], Goal::Slow);
+-    let receipt = checked(parent.step(
+-        &CellRoleEncoderV1(&encoder), &mut transport, input.clone(), || START,
+-    ));
++    let receipt = checked(
++        parent.step(&CellRoleEncoderV1(&encoder), &mut transport, input, || {
++            START
++        }),
++    );
+     let original = checked(parent.snapshot(&source.scope));
+-    let checkpoint = original.checkpoint.as_ref().unwrap_or_else(|| panic!("missing parent"));
+-    let targets = vec![child(&source, "left", checkpoint.digest()), child(&source, "right", checkpoint.digest())];
++    let checkpoint = original
++        .checkpoint
++        .as_ref()
++        .unwrap_or_else(|| panic!("missing parent"));
++    let targets = vec![
++        child(&source, "left", checkpoint.digest()),
++        child(&source, "right", checkpoint.digest()),
++    ];
+     let before = retained(&fixture);
+     for (operation, request_digest) in [
+         (id("wrong-operation"), receipt.semantic_request_digest),
+         (receipt.operation_id.clone(), d("wrong-request")),
+     ] {
+-        assert!(parent.prepare_phase_pair_clone_genesis(
+-            &source.scope, &operation, request_digest, id("rejected-clone"), targets.clone(),
+-        ).is_err());
++        assert!(
++            parent
++                .prepare_phase_pair_clone_genesis(
++                    &source.scope,
++                    &operation,
++                    request_digest,
++                    id("rejected-clone"),
++                    targets.clone(),
++                )
++                .is_err()
++        );
+     }
+     assert_eq!(retained(&fixture), before);
+     let genesis = checked(parent.prepare_phase_pair_clone_genesis(
+-        &source.scope, &receipt.operation_id, receipt.semantic_request_digest,
+-        id("retained-clone"), targets.clone(),
++        &source.scope,
++        &receipt.operation_id,
++        receipt.semantic_request_digest,
++        id("retained-clone"),
++        targets.clone(),
+     ));
+     let identity = genesis.identity();
+     let children = checked(Run::open_with_phase_pair_clone_genesis(
+-        children_fixture.file(JOURNAL), children_fixture.witness(), genesis, /*max_records*/ 64,
++        children_fixture.file(JOURNAL),
++        children_fixture.witness(),
++        genesis,
++        /*max_records*/ 64,
+     ));
+     let lineage = checked(children.phase_pair_clone_genesis_receipt());
+     drop(children);
+     let pending_input = request("parent-pending", START + 100, [1, 1], Goal::Keep);
+     let ready = checked(parent.prepare_deferred_step(
+-        &CellRoleEncoderV1(&encoder), pending_input, START + 100,
++        &CellRoleEncoderV1(&encoder),
++        pending_input,
++        START + 100,
+     ));
+-    let CellDeferredPreparationV1::Ready(ready) = ready else { panic!("fresh input replayed") };
++    let CellDeferredPreparationV1::Ready(ready) = ready else {
++        panic!("fresh input replayed")
++    };
+     let _pending = checked(parent.admit_deferred_step(*ready, START + 100));
+     let pending_bytes = retained(&fixture);
+     assert_eq!(
+         parent.prepare_phase_pair_clone_genesis(
+-            &source.scope, &receipt.operation_id, receipt.semantic_request_digest,
+-            id("pending-must-not-clone"), targets.clone(),
++            &source.scope,
++            &receipt.operation_id,
++            receipt.semantic_request_digest,
++            id("pending-must-not-clone"),
++            targets.clone(),
+         ),
+         Err(CellExecutionError::InferencePending)
+     );
+@@ -61,31 +90,57 @@ fn phase_pair_population_clone_refuses_pending_wrong_source_and_wrong_cold_witne
+         (source.clone(), wrong_targets, identity),
+         (source.clone(), targets.clone(), d("wrong-genesis")),
+     ] {
+-        assert!(Run::reopen_with_phase_pair_clone_genesis(
+-            children_fixture.file(JOURNAL), children_fixture.witness(),
+-            supplied_source, supplied_targets, supplied_identity, /*max_records*/ 64,
+-        ).is_err());
++        assert!(
++            Run::reopen_with_phase_pair_clone_genesis(
++                children_fixture.file(JOURNAL),
++                children_fixture.witness(),
++                supplied_source,
++                supplied_targets,
++                supplied_identity,
++                /*max_records*/ 64,
++            )
++            .is_err()
++        );
+         assert_eq!(retained(&children_fixture), before_children);
+     }
+     let mismatch = Fixture::new();
+     checked(std::fs::write(mismatch.0.join(JOURNAL), &before_children.0));
+     checked(std::fs::write(mismatch.0.join("witness"), &pending_bytes.1));
+     let before_mismatch = retained(&mismatch);
+-    assert!(Run::reopen_with_phase_pair_clone_genesis(
+-        mismatch.file(JOURNAL), mismatch.witness(), source.clone(), targets.clone(), identity,
+-        /*max_records*/ 64,
+-    ).is_err());
++    assert!(
++        Run::reopen_with_phase_pair_clone_genesis(
++            mismatch.file(JOURNAL),
++            mismatch.witness(),
++            source.clone(),
++            targets.clone(),
++            identity,
++            /*max_records*/ 64,
++        )
++        .is_err()
++    );
+     assert_eq!(retained(&mismatch), before_mismatch);
+     let children = checked(Run::reopen_with_phase_pair_clone_genesis(
+-        children_fixture.file(JOURNAL), children_fixture.witness(), source,
+-        targets, identity, /*max_records*/ 64,
++        children_fixture.file(JOURNAL),
++        children_fixture.witness(),
++        source,
++        targets,
++        identity,
++        /*max_records*/ 64,
+     ));
+-    assert_eq!(checked(children.phase_pair_clone_genesis_receipt()), lineage);
++    assert_eq!(
++        checked(children.phase_pair_clone_genesis_receipt()),
++        lineage
++    );
+     assert_eq!(retained(&children_fixture), before_children);
+     assert_eq!(retained(&fixture), pending_bytes);
+     assert_eq!((encoder.0.get(), transport.calls), (2, 1));
+     save_evidence(
+-        "population-clone-rejections", &[("parent", &fixture), ("children", &children_fixture), ("wrong-witness", &mismatch)],
++        "population-clone-rejections",
++        &[
++            ("parent", &fixture),
++            ("children", &children_fixture),
++            ("wrong-witness", &mismatch),
++        ],
+         &format!("lineage={lineage:?}\nsource={original:?}\nparent_pending=true\n"),
+     );
+ }
+diff --git a/codex-rs/hepta-neuron/src/cell_population_pair_clone_tests.rs b/codex-rs/hepta-neuron/src/cell_population_pair_clone_tests.rs
+index e54ba4139..6afb4a785 100644
+--- a/codex-rs/hepta-neuron/src/cell_population_pair_clone_tests.rs
++++ b/codex-rs/hepta-neuron/src/cell_population_pair_clone_tests.rs
+@@ -11,12 +11,18 @@ mod rejection;
+ 
+ fn parent_run(fixture: &Fixture, source: &Spec) -> Run {
+     checked(Run::open_with_kernel(
+-        fixture.file(JOURNAL), fixture.witness(), vec![source.clone()], /*max_records*/ 64,
++        fixture.file(JOURNAL),
++        fixture.witness(),
++        vec![source.clone()],
++        /*max_records*/ 64,
+     ))
+ }
+ 
+ fn head(spec: &Spec) -> PhasePairGateValueHeadV1 {
+-    checked(PhasePairGateValueHeadV1::parse_numeric(VALUE, spec.definition.native.kernel()))
++    checked(PhasePairGateValueHeadV1::parse_numeric(
++        VALUE,
++        spec.definition.native.kernel(),
++    ))
+ }
+ 
+ #[test]
+@@ -29,36 +35,60 @@ fn phase_pair_population_clone_advances_branches_reads_value_and_reopens_exactly
+     let mut transport = Transport::default();
+     let input = request("population-source", START, [1, 2], Goal::Slow);
+     let receipt = checked(parent.step(
+-        &CellRoleEncoderV1(&encoder), &mut transport, input.clone(), || START,
++        &CellRoleEncoderV1(&encoder),
++        &mut transport,
++        input.clone(),
++        || START,
+     ));
+     let original = checked(parent.snapshot(&source.scope));
+-    let state = original.checkpoint.as_ref().unwrap_or_else(|| panic!("missing parent"));
+-    let parent_value = checked(parent.current_phase_pair_value(
+-        &input, &head(&source), d("pair-clock"), START,
+-    ));
++    let state = original
++        .checkpoint
++        .as_ref()
++        .unwrap_or_else(|| panic!("missing parent"));
++    let parent_value =
++        checked(parent.current_phase_pair_value(&input, &head(&source), d("pair-clock"), START));
+     let targets = vec![
+         child(&source, "population-left", state.digest()),
+         child(&source, "population-right", state.digest()),
+     ];
+     let genesis = checked(parent.prepare_phase_pair_clone_genesis(
+-        &source.scope, &receipt.operation_id, receipt.semantic_request_digest,
+-        id("population-clone"), targets.clone(),
++        &source.scope,
++        &receipt.operation_id,
++        receipt.semantic_request_digest,
++        id("population-clone"),
++        targets.clone(),
+     ));
+     let identity = genesis.identity();
+     let mut children = checked(Run::open_with_phase_pair_clone_genesis(
+-        children_fixture.file(JOURNAL), children_fixture.witness(), genesis, /*max_records*/ 64,
++        children_fixture.file(JOURNAL),
++        children_fixture.witness(),
++        genesis,
++        /*max_records*/ 64,
+     ));
+     let lineage = checked(children.phase_pair_clone_genesis_receipt());
+     let versions = children.version_vector().to_vec();
+-    let initial = targets.iter().map(|spec| checked(children.snapshot(&spec.scope))).collect::<Vec<_>>();
++    let initial = targets
++        .iter()
++        .map(|spec| checked(children.snapshot(&spec.scope)))
++        .collect::<Vec<_>>();
+     assert_eq!(lineage.source_checkpoint_digest, state.digest());
+     for (index, spec) in targets.iter().enumerate() {
+-        let inherited = initial[index].checkpoint.as_ref().unwrap_or_else(|| panic!("missing child"));
++        let inherited = initial[index]
++            .checkpoint
++            .as_ref()
++            .unwrap_or_else(|| panic!("missing child"));
+         assert_eq!(inherited.probability_bits(), state.probability_bits());
+         assert_eq!(inherited.program_state_bits(), state.program_state_bits());
+-        assert_eq!((inherited.sequence(), inherited.monotonic_micros()), (state.sequence(), START));
++        assert_eq!(
++            (inherited.sequence(), inherited.monotonic_micros()),
++            (state.sequence(), START)
++        );
+         let invented = branch_request(spec, "population-source", START, [1, 2], Goal::Slow);
+-        assert!(children.current_phase_pair_value(&invented, &head(spec), d("pair-clock"), START).is_err());
++        assert!(
++            children
++                .current_phase_pair_value(&invented, &head(spec), d("pair-clock"), START)
++                .is_err()
++        );
+     }
+     let time = START + 100_000;
+     let inputs = [
+@@ -69,10 +99,16 @@ fn phase_pair_population_clone_advances_branches_reads_value_and_reopens_exactly
+     let mut advice = Vec::new();
+     for index in 0..2 {
+         receipts.push(checked(children.step(
+-            &CellRoleEncoderV1(&encoder), &mut transport, inputs[index].clone(), || time,
++            &CellRoleEncoderV1(&encoder),
++            &mut transport,
++            inputs[index].clone(),
++            || time,
+         )));
+         advice.push(checked(children.current_phase_pair_value(
+-            &inputs[index], &head(&targets[index]), d("pair-clock"), time,
++            &inputs[index],
++            &head(&targets[index]),
++            d("pair-clock"),
++            time,
+         )));
+         assert_eq!(receipts[index].authority, AuthorityPosture::DENY_ALL);
+         if index == 0 {
+@@ -85,31 +121,70 @@ fn phase_pair_population_clone_advances_branches_reads_value_and_reopens_exactly
+     );
+     assert_eq!(checked(parent.snapshot(&source.scope)), original);
+     checked(parent.revalidate_current_phase_pair_value(
+-        &input, &head(&source), &parent_value, d("pair-clock"), START,
++        &input,
++        &head(&source),
++        &parent_value,
++        d("pair-clock"),
++        START,
+     ));
+     let next_parent = request("parent-next", time, [2, 0], Goal::Keep);
+-    checked(parent.step(&CellRoleEncoderV1(&encoder), &mut transport, next_parent.clone(), || time));
+-    assert!(parent.revalidate_current_phase_pair_value(
+-        &input, &head(&source), &parent_value, d("pair-clock"), START,
+-    ).is_err());
++    checked(parent.step(
++        &CellRoleEncoderV1(&encoder),
++        &mut transport,
++        next_parent.clone(),
++        || time,
++    ));
++    assert!(
++        parent
++            .revalidate_current_phase_pair_value(
++                &input,
++                &head(&source),
++                &parent_value,
++                d("pair-clock"),
++                START,
++            )
++            .is_err()
++    );
+     checked(parent.current_phase_pair_value(&next_parent, &head(&source), d("pair-clock"), time));
+-    let saved = targets.iter().map(|spec| checked(children.snapshot(&spec.scope))).collect::<Vec<_>>();
++    let saved = targets
++        .iter()
++        .map(|spec| checked(children.snapshot(&spec.scope)))
++        .collect::<Vec<_>>();
+     let before = retained(&children_fixture);
+     let contacts = (encoder.0.get(), transport.calls);
+     drop(children);
+     let mut children = checked(Run::reopen_with_phase_pair_clone_genesis(
+-        children_fixture.file(JOURNAL), children_fixture.witness(), source,
+-        targets.clone(), identity, /*max_records*/ 64,
++        children_fixture.file(JOURNAL),
++        children_fixture.witness(),
++        source,
++        targets.clone(),
++        identity,
++        /*max_records*/ 64,
+     ));
+     assert_eq!(children.version_vector(), versions.as_slice());
+-    assert_eq!(checked(children.phase_pair_clone_genesis_receipt()), lineage);
++    assert_eq!(
++        checked(children.phase_pair_clone_genesis_receipt()),
++        lineage
++    );
+     for index in 0..2 {
+-        assert_eq!(checked(children.snapshot(&targets[index].scope)), saved[index]);
++        assert_eq!(
++            checked(children.snapshot(&targets[index].scope)),
++            saved[index]
++        );
+         checked(children.revalidate_current_phase_pair_value(
+-            &inputs[index], &head(&targets[index]), &advice[index], d("pair-clock"), time,
++            &inputs[index],
++            &head(&targets[index]),
++            &advice[index],
++            d("pair-clock"),
++            time,
+         ));
+         assert_eq!(
+-            checked(children.step(&CellRoleEncoderV1(&encoder), &mut transport, inputs[index].clone(), || time + 50)),
++            checked(children.step(
++                &CellRoleEncoderV1(&encoder),
++                &mut transport,
++                inputs[index].clone(),
++                || time + 50
++            )),
+             receipts[index]
+         );
+     }
+@@ -117,7 +192,10 @@ fn phase_pair_population_clone_advances_branches_reads_value_and_reopens_exactly
+     assert_eq!((encoder.0.get(), transport.calls), contacts);
+     assert_eq!(contacts, (4, 4));
+     save_evidence(
+-        "population-clone-value", &[("parent", &fixture), ("children", &children_fixture)],
+-        &format!("lineage={lineage:?}\ninitial={initial:?}\nfinal={saved:?}\nadvice={advice:?}\ncontacts={contacts:?}\n"),
++        "population-clone-value",
++        &[("parent", &fixture), ("children", &children_fixture)],
++        &format!(
++            "lineage={lineage:?}\ninitial={initial:?}\nfinal={saved:?}\nadvice={advice:?}\ncontacts={contacts:?}\n"
++        ),
+     );
+ }
+diff --git a/codex-rs/hepta-neuron/src/cell_population_pair_genesis.rs b/codex-rs/hepta-neuron/src/cell_population_pair_genesis.rs
+index d6c8512bf..39a9d750a 100644
+--- a/codex-rs/hepta-neuron/src/cell_population_pair_genesis.rs
++++ b/codex-rs/hepta-neuron/src/cell_population_pair_genesis.rs
+@@ -12,9 +12,15 @@ fn versions(
+     if specs.len() != 2 {
+         return Err(CellExecutionError::CapacityExceeded);
+     }
+-    specs.iter().map(|spec| {
+-        Ok((spec.scope.cell_id.clone(), spec.definition.semantic_digest()?))
+-    }).collect()
++    specs
++        .iter()
++        .map(|spec| {
++            Ok((
++                spec.scope.cell_id.clone(),
++                spec.definition.semantic_digest()?,
++            ))
++        })
++        .collect()
+ }
+ 
+ impl<W: AnchorWitnessStore> CellPopulationRunV1<W, Kernel> {
+@@ -31,7 +37,11 @@ impl<W: AnchorWitnessStore> CellPopulationRunV1<W, Kernel> {
+     ) -> Result<CellPhasePairCloneGenesisV1, CellExecutionError> {
+         self.partition_index(scope)?;
+         self.journal.prepare_phase_pair_clone_genesis(
+-            scope, source_operation, source_request_digest, clone_operation, targets,
++            scope,
++            source_operation,
++            source_request_digest,
++            clone_operation,
++            targets,
+         )
+     }
+ 
+@@ -47,9 +57,16 @@ impl<W: AnchorWitnessStore> CellPopulationRunV1<W, Kernel> {
+         let specs = genesis.targets.clone();
+         let versions = versions(&specs)?;
+         let journal = CellOwnerJournalV1::open_with_phase_pair_clone_genesis(
+-            file, witness, genesis, max_records,
++            file,
++            witness,
++            genesis,
++            max_records,
+         )?;
+-        Ok(Self { specs, versions, journal })
++        Ok(Self {
++            specs,
++            versions,
++            journal,
++        })
+     }
+ 
+     /// Reopen retained child bytes using the host's exact original source,
+@@ -65,9 +82,18 @@ impl<W: AnchorWitnessStore> CellPopulationRunV1<W, Kernel> {
+     ) -> Result<Self, CellExecutionError> {
+         let versions = versions(&specs)?;
+         let journal = CellOwnerJournalV1::reopen_with_phase_pair_clone_genesis(
+-            file, witness, source, specs.clone(), identity, max_records,
++            file,
++            witness,
++            source,
++            specs.clone(),
++            identity,
++            max_records,
+         )?;
+-        Ok(Self { specs, versions, journal })
++        Ok(Self {
++            specs,
++            versions,
++            journal,
++        })
+     }
+ 
+     /// Read lineage at this owner's current independent witness. This is neither
+diff --git a/codex-rs/hepta-neuron/src/cell_population_pair_value.rs b/codex-rs/hepta-neuron/src/cell_population_pair_value.rs
+index b96e126ef..e75748f60 100644
+--- a/codex-rs/hepta-neuron/src/cell_population_pair_value.rs
++++ b/codex-rs/hepta-neuron/src/cell_population_pair_value.rs
+@@ -32,7 +32,11 @@ impl<W: AnchorWitnessStore, K: CellKernelV1> CellPopulationRunV1<W, K> {
+             .checkpoint
+             .as_ref()
+             .ok_or(CellExecutionError::CommitConflict)?;
+-        head.advise(checkpoint.as_phase_pair_checkpoint()?, clock_epoch, now_micros)
++        head.advise(
++            checkpoint.as_phase_pair_checkpoint()?,
++            clock_epoch,
++            now_micros,
++        )
+     }
+ 
+     /// Reacquire this owner's current state before consuming previously observed
+diff --git a/codex-rs/hepta-neuron/src/cell_population_pair_value_recovery_tests.rs b/codex-rs/hepta-neuron/src/cell_population_pair_value_recovery_tests.rs
+index 9b16a89be..eb8a651ce 100644
+--- a/codex-rs/hepta-neuron/src/cell_population_pair_value_recovery_tests.rs
++++ b/codex-rs/hepta-neuron/src/cell_population_pair_value_recovery_tests.rs
+@@ -14,7 +14,9 @@ fn phase_pair_population_value_pending_recovery_retains_cost_and_invalidates_old
+     let old = checked(run.current_phase_pair_value(&first, &head, d("pair-clock"), START));
+     let next = request("pending-value", START + 100, [0, 0], Goal::Keep);
+     let ready = checked(run.prepare_deferred_step(&encoder, next.clone(), START + 100));
+-    let CellDeferredPreparationV1::Ready(ready) = ready else { panic!("fresh step replayed") };
++    let CellDeferredPreparationV1::Ready(ready) = ready else {
++        panic!("fresh step replayed")
++    };
+     let pending = checked(run.admit_deferred_step(*ready, START + 101));
+     let pending_bytes = retained(&fixture);
+     for input in [&first, &next] {
+@@ -59,7 +61,8 @@ fn phase_pair_population_value_pending_recovery_retains_cost_and_invalidates_old
+     assert_eq!(retained(&fixture), after_recovery);
+     assert_eq!(transport.contacts(&encoder), contacts);
+     save_evidence(
+-        "population-value-pending-recovery", &[("population", &fixture)],
++        "population-value-pending-recovery",
++        &[("population", &fixture)],
+         &format!("old={old:?}\ncurrent={current:?}\nreceipt={receipt:?}\ncontacts={contacts:?}\n"),
+     );
+ }
+@@ -84,8 +87,16 @@ fn phase_pair_population_value_rejects_wrong_identity_head_clock_tampering_and_r
+     wrong_source.source_frontier = d("different-source");
+     let mut wrong_scope = input.clone();
+     wrong_scope.scope.run_id = id("different-run");
+-    for changed in [&wrong_operation, &wrong_request, &wrong_source, &wrong_scope] {
+-        assert!(run.current_phase_pair_value(changed, &head, d("pair-clock"), START).is_err());
++    for changed in [
++        &wrong_operation,
++        &wrong_request,
++        &wrong_source,
++        &wrong_scope,
++    ] {
++        assert!(
++            run.current_phase_pair_value(changed, &head, d("pair-clock"), START)
++                .is_err()
++        );
+     }
+     for (clock, time) in [(d("other-clock"), START), (d("pair-clock"), START + 1)] {
+         assert_eq!(
+@@ -96,7 +107,10 @@ fn phase_pair_population_value_rejects_wrong_identity_head_clock_tampering_and_r
+     let mut law: serde_json::Value = checked(serde_json::from_slice(NUMERIC));
+     law["rate_bits"][0] = 2.0_f32.to_bits().into();
+     let changed = pair_from(&checked(serde_json::to_vec(&law)));
+-    let other_head = checked(PhasePairGateValueHeadV1::parse_numeric(VALUE, &changed.native));
++    let other_head = checked(PhasePairGateValueHeadV1::parse_numeric(
++        VALUE,
++        &changed.native,
++    ));
+     assert_eq!(
+         run.current_phase_pair_value(&input, &other_head, d("pair-clock"), START),
+         Err(CellExecutionError::StateTransitionRejected)
+@@ -112,10 +126,14 @@ fn phase_pair_population_value_rejects_wrong_identity_head_clock_tampering_and_r
+     assert_eq!(transport.contacts(&encoder), (1, 0, 1, 0, 0, 0));
+     checked(run.reset_at_frontier(&input.scope, d("new-frontier"), /*writer_epoch*/ 2));
+     let after_reset = retained(&fixture);
+-    assert!(run.current_phase_pair_value(&input, &head, d("pair-clock"), START).is_err());
++    assert!(
++        run.current_phase_pair_value(&input, &head, d("pair-clock"), START)
++            .is_err()
++    );
+     assert_eq!(retained(&fixture), after_reset);
+     save_evidence(
+-        "population-value-rejections", &[("population", &fixture)],
++        "population-value-rejections",
++        &[("population", &fixture)],
+         &format!("original={original:?}\noriginal_snapshot={snapshot:?}\n"),
+     );
+ }
+@@ -139,7 +157,9 @@ impl AnchorWitnessStore for ReadFaultWitness {
+     }
+ 
+     fn compare_and_swap(
+-        &mut self, expected: Option<JournalAnchor>, next: JournalAnchor,
++        &mut self,
++        expected: Option<JournalAnchor>,
++        next: JournalAnchor,
+     ) -> Result<(), WitnessStoreError> {
+         self.original.compare_and_swap(expected, next)
+     }
+@@ -149,9 +169,15 @@ impl AnchorWitnessStore for ReadFaultWitness {
+ fn phase_pair_population_value_checks_current_independent_witness_on_every_read() {
+     let fixture = Fixture::new();
+     let mode = Rc::new(Cell::new(/*value*/ 0));
+-    let witness = ReadFaultWitness { original: fixture.witness(), mode: Rc::clone(&mode) };
++    let witness = ReadFaultWitness {
++        original: fixture.witness(),
++        mode: Rc::clone(&mode),
++    };
+     let mut run = checked(CellPopulationRunV1::open_with_kernel(
+-        fixture.file(JOURNAL), witness, table(), /*max_records*/ 64,
++        fixture.file(JOURNAL),
++        witness,
++        table(),
++        /*max_records*/ 64,
+     ));
+     let encoder = MixedEncoder::new();
+     let mut transport = MixedTransport::new();
+@@ -169,14 +195,25 @@ fn phase_pair_population_value_checks_current_independent_witness_on_every_read(
+             run.current_phase_pair_value(&input, &head, d("pair-clock"), START),
+             Err(expected)
+         );
+-        assert!(run.revalidate_current_phase_pair_value(
+-            &input, &head, &original, d("pair-clock"), START,
+-        ).is_err());
++        assert!(
++            run.revalidate_current_phase_pair_value(
++                &input,
++                &head,
++                &original,
++                d("pair-clock"),
++                START,
++            )
++            .is_err()
++        );
+         assert_eq!(retained(&fixture), before);
+     }
+     mode.set(/*value*/ 0);
+     checked(run.revalidate_current_phase_pair_value(
+-        &input, &head, &original, d("pair-clock"), START,
++        &input,
++        &head,
++        &original,
++        d("pair-clock"),
++        START,
+     ));
+     assert_eq!(retained(&fixture), before);
+     assert_eq!(transport.contacts(&encoder), (1, 0, 1, 0, 0, 0));
+diff --git a/codex-rs/hepta-neuron/src/cell_population_pair_value_tests.rs b/codex-rs/hepta-neuron/src/cell_population_pair_value_tests.rs
+index 7de60090d..344d6c7e2 100644
+--- a/codex-rs/hepta-neuron/src/cell_population_pair_value_tests.rs
++++ b/codex-rs/hepta-neuron/src/cell_population_pair_value_tests.rs
+@@ -12,12 +12,18 @@ mod recovery;
+ 
+ fn open_run(fixture: &Fixture) -> Run {
+     checked(Run::open_with_kernel(
+-        fixture.file(JOURNAL), fixture.witness(), table(), /*max_records*/ 64,
++        fixture.file(JOURNAL),
++        fixture.witness(),
++        table(),
++        /*max_records*/ 64,
+     ))
+ }
+ 
+ fn value_head() -> PhasePairGateValueHeadV1 {
+-    checked(PhasePairGateValueHeadV1::parse_numeric(VALUE, &pair().native))
++    checked(PhasePairGateValueHeadV1::parse_numeric(
++        VALUE,
++        &pair().native,
++    ))
+ }
+ 
+ #[test]
+@@ -43,7 +49,11 @@ fn phase_pair_population_value_reads_original_commit_peer_progress_and_cold_reop
+     assert_eq!(advice.checkpoint_digest, receipt.checkpoint_after);
+     let before_reads = retained(&fixture);
+     checked(run.revalidate_current_phase_pair_value(
+-        &first, &head, &advice, d("pair-clock"), START,
++        &first,
++        &head,
++        &advice,
++        d("pair-clock"),
++        START,
+     ));
+     assert_eq!(retained(&fixture), before_reads);
+ 
+@@ -68,13 +78,18 @@ fn phase_pair_population_value_reads_original_commit_peer_progress_and_cold_reop
+         receipt
+     );
+     checked(run.revalidate_current_phase_pair_value(
+-        &first, &head, &advice, d("pair-clock"), START,
++        &first,
++        &head,
++        &advice,
++        d("pair-clock"),
++        START,
+     ));
+     assert_eq!(retained(&fixture), before_reopen);
+     assert_eq!(transport.contacts(&encoder), contacts);
+     assert_eq!(contacts, (1, 1, 1, 1, 0, 0));
+     save_evidence(
+-        "population-value-reopen", &[("population", &fixture)],
++        "population-value-reopen",
++        &[("population", &fixture)],
+         &format!("receipt={receipt:?}\nadvice={advice:?}\ncontacts={contacts:?}\n"),
+     );
+ }
+@@ -87,20 +102,25 @@ fn phase_pair_population_value_role_mixed_contexts_reject_cross_partition_advice
+         value.cell_id = id("other-pair");
+         value
+     }];
+-    let table = scopes.iter().map(|scope| {
+-        let mut definition = pair().into_mixed();
+-        definition.cell_id = scope.cell_id.clone();
+-        let (mut role, metrics) = super::super::super::roles::describe(
+-            &definition, CellRoleV1::Value,
+-        );
+-        role.scope_digest = scope.digest();
+-        partition(
+-            checked(definition.bind_role(CellFamilyV1::Control, scope, role, metrics)),
+-            scope.clone(),
+-        )
+-    }).collect();
++    let table = scopes
++        .iter()
++        .map(|scope| {
++            let mut definition = pair().into_mixed();
++            definition.cell_id = scope.cell_id.clone();
++            let (mut role, metrics) =
++                super::super::super::roles::describe(&definition, CellRoleV1::Value);
++            role.scope_digest = scope.digest();
++            partition(
++                checked(definition.bind_role(CellFamilyV1::Control, scope, role, metrics)),
++                scope.clone(),
++            )
++        })
++        .collect();
+     let mut run = checked(CellPopulationRunV1::open_with_kernel(
+-        fixture.file(JOURNAL), fixture.witness(), table, /*max_records*/ 64,
++        fixture.file(JOURNAL),
++        fixture.witness(),
++        table,
++        /*max_records*/ 64,
+     ));
+     let encoder = MixedEncoder::new();
+     let mut transport = MixedTransport::new();
+@@ -111,7 +131,10 @@ fn phase_pair_population_value_role_mixed_contexts_reject_cross_partition_advice
+         let mut input = request("same-operation-label", START, [2, 2], Goal::Keep);
+         input.scope = scope;
+         let receipt = checked(run.step(
+-            &CellRoleEncoderV1(&encoder), &mut transport, input.clone(), || START,
++            &CellRoleEncoderV1(&encoder),
++            &mut transport,
++            input.clone(),
++            || START,
+         ));
+         assert_eq!(receipt.authority, AuthorityPosture::DENY_ALL);
+         assert_eq!(
+@@ -119,21 +142,35 @@ fn phase_pair_population_value_role_mixed_contexts_reject_cross_partition_advice
+             Some((CellFamilyV1::Control, CellRoleV1::Value))
+         );
+         observed.push(checked(run.current_phase_pair_value(
+-            &input, &head, d("pair-clock"), START,
++            &input,
++            &head,
++            d("pair-clock"),
++            START,
+         )));
+         inputs.push(input);
+     }
+     assert_eq!(observed[0].head_digest, observed[1].head_digest);
+-    assert_eq!(observed[0].expected_net_value_bits, observed[1].expected_net_value_bits);
++    assert_eq!(
++        observed[0].expected_net_value_bits,
++        observed[1].expected_net_value_bits
++    );
+     assert_ne!(observed[0].checkpoint_digest, observed[1].checkpoint_digest);
+     let retained_before = retained(&fixture);
+     for index in 0..2 {
+         checked(run.revalidate_current_phase_pair_value(
+-            &inputs[index], &head, &observed[index], d("pair-clock"), START,
++            &inputs[index],
++            &head,
++            &observed[index],
++            d("pair-clock"),
++            START,
+         ));
+         assert_eq!(
+             run.revalidate_current_phase_pair_value(
+-                &inputs[index], &head, &observed[1 - index], d("pair-clock"), START,
++                &inputs[index],
++                &head,
++                &observed[1 - index],
++                d("pair-clock"),
++                START,
+             ),
+             Err(CellExecutionError::StateTransitionRejected)
+         );
+@@ -141,7 +178,8 @@ fn phase_pair_population_value_role_mixed_contexts_reject_cross_partition_advice
+     assert_eq!(retained(&fixture), retained_before);
+     assert_eq!(transport.contacts(&encoder), (2, 0, 2, 0, 0, 0));
+     save_evidence(
+-        "population-value-role-contexts", &[("population", &fixture)],
++        "population-value-role-contexts",
++        &[("population", &fixture)],
+         &format!("inputs={inputs:?}\nadvice={observed:?}\n"),
+     );
+ }

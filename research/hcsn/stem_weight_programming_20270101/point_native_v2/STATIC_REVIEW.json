@@ -1,0 +1,51 @@
+{
+  "schema": "hepta.object-task.hia-point-static-review.v1",
+  "status": "source-reviewed-not-compiled-or-executed",
+  "source_commit": "efedeef160bc5e34780b8943a060bed4157df120",
+  "ast_parse": {
+    "result": "passed",
+    "runtime_sha256": "281a01dd76d65bb7405e0b12f87f74e0f1fc9b2767cb94391d263a08ad0d2aa5",
+    "builder_sha256": "8536d0efe087470a02f72416f39b19e10a18f6d286ede5310abb5efe917d8872",
+    "modules_imported": false
+  },
+  "independent_review": {
+    "reviewer": "/root/hia_pft_theta_audit",
+    "source_commit": "efedeef160bc5e34780b8943a060bed4157df120",
+    "source_files": [
+      "tools/hcsn/program_cell_20261231/object_tasks/hia_point.py",
+      "tools/hcsn/program_cell_20261231/object_tasks/hia_point_build.py"
+    ],
+    "original_kernel": {
+      "commit": "0f92c574833fd13cee9a2ee44b55088b3ee13c4f",
+      "blob": "9c9fe6fe9d59d10b0ce0d906fd3f2cfcc2355ff0"
+    },
+    "compiler_abi": {
+      "commit": "dc7c2d68440cc030426054e19665b6f20a85290a",
+      "blob": "1c5e935b9544f824b1f589c36d34c8bf8a3aadce"
+    },
+    "finding": "no definite static blocker found",
+    "review_scope": [
+      "complete source",
+      "request layout",
+      "generic packed u64 ABI",
+      "sealed memfd retained fd",
+      "external expected hashes",
+      "checkout and imported source chain",
+      "no fallback"
+    ],
+    "imports": 0,
+    "builds": 0,
+    "native_calls": 0
+  },
+  "readback": {
+    "commit": "0ec915c0ac375763e5f21e7a1b911e1da3cdeb1a",
+    "files": 7,
+    "all_bytes_exact": true
+  },
+  "new_builds": 0,
+  "new_native_calls": 0,
+  "new_application_runs": 0,
+  "ci_dispatched": false,
+  "ref_moved": false,
+  "formal_qualification": "not_run; parent owns independent freeze and execution"
+}

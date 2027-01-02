@@ -1,0 +1,60 @@
+{
+  "schema": "hepta.hia.ndu.recipe-static-check.v1",
+  "baseline": "0fcb844d1ecc84c1e65a1cbf356f7e2a772c7171",
+  "yaml_parsed": true,
+  "trigger_and_permissions_unchanged": true,
+  "unaffected_steps_unchanged": true,
+  "python_blocks": [
+    {
+      "step": "Read the current exact compiler and Rust revisions",
+      "python_block": 0
+    },
+    {
+      "step": "Build and admit the locked native selfhost artifacts",
+      "python_block": 0
+    },
+    {
+      "step": "Bind actual source and compiler identity",
+      "python_block": 0
+    },
+    {
+      "step": "Verify the actual native dependency feature closure",
+      "python_block": 0
+    },
+    {
+      "step": "Build and execute the typed transport",
+      "python_block": 0
+    }
+  ],
+  "shell_syntax": [
+    {
+      "step": "Build and admit the locked native selfhost artifacts",
+      "command": [
+        "bash",
+        "-n"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "step": "Check complete current build admission and original refusal controls",
+      "command": [
+        "bash",
+        "-n"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "workflow_bytes": 16643,
+  "workflow_sha256": "30cee8341fa63281e89022ab125fb2e895911c473c65a17d9a96f1849a75ba56",
+  "workflow_git_blob": "051de05bedc0903e07f2e6baac388b76358e6430",
+  "diff": {
+    "additions": 53,
+    "deletions": 24
+  },
+  "native_build_executed": false,
+  "rust_tests_executed": false
+}

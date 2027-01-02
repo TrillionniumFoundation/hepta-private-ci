@@ -9,6 +9,9 @@ use std::fs::File;
 type MixedJournal = CellOwnerJournalV1<FileAnchorWitnessStore, CellMixedKernelV1>;
 type Table = Vec<CellJournalPartitionV1<CellMixedKernelV1>>;
 
+#[path = "cell_population_pair_value_tests.rs"]
+mod population_value;
+
 fn pair_from(bytes: &[u8]) -> Definition {
     let mut value = pair_definition(bytes);
     value.runtime.encoder_digest = d("pair-observation-input");

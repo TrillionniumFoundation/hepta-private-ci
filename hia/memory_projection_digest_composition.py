@@ -7,9 +7,18 @@ native, Rust consumer, capacity, or full-product qualification.
 
 import copy
 import hashlib
+import importlib.util
 import json
 from pathlib import Path
 import sys
+
+_REVISION_PATH = Path(__file__).with_name("gaussian_cfg_source_revision.py")
+_REVISION_SPEC = importlib.util.spec_from_file_location("hia_reviewed_cfg_source", _REVISION_PATH)
+assert _REVISION_SPEC is not None and _REVISION_SPEC.loader is not None
+SOURCE_REVISION = importlib.util.module_from_spec(_REVISION_SPEC)
+sys.modules[_REVISION_SPEC.name] = SOURCE_REVISION
+_REVISION_SPEC.loader.exec_module(SOURCE_REVISION)
+project_reviewed_cfg_source = SOURCE_REVISION.project
 
 MANIFEST = "hia/memory_projection_digest_composition.json"
 MANIFEST_SHA256 = "5998e9c1d407b0f62b2fbd44c6a16c1399d8ac0e1227f039a2efe04ba3901720"
@@ -87,6 +96,7 @@ def validated_gaussian_source_layer(value):
 def project_gaussian_source(path, content):
     """Remove only the reviewed current Gaussian source increment."""
     assert type(path) is str and type(content) is bytes
+    content = project_reviewed_cfg_source(path, content)
     layer = validated_gaussian_source_layer(GAUSSIAN_SOURCE_LAYER)
     rows = [row for row in layer["sources"] if row["path"] == path]
     if not rows:
@@ -143,7 +153,8 @@ def project_gaussian_registration(root, lock, roles):
     assert json.dumps(actual, sort_keys=True, ensure_ascii=False, allow_nan=False) == json.dumps(
         GAUSSIAN_ROLE, sort_keys=True, ensure_ascii=False, allow_nan=False)
     for row in layer["current_source_inputs"]:
-        exact(row, (Path(root) / row["path"]).read_bytes())
+        exact(row, project_reviewed_cfg_source(
+            row["path"], (Path(root) / row["path"]).read_bytes()))
     assert modules.pop() == GAUSSIAN_MODULE
     assert rows.pop()["module"] == GAUSSIAN_MODULE
     assert profiles.pop(GAUSSIAN_MODULE) == GAUSSIAN_PROFILE
