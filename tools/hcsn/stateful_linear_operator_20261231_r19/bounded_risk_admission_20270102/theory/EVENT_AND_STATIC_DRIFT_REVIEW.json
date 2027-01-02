@@ -1,0 +1,46 @@
+{
+  "schema": "hcsn-event-and-static-drift-static-review-v1",
+  "date": "2027-01-02",
+  "review_type": "independent mathematical and implementation-contract review",
+  "files": [
+    {
+      "name": "EVENT_HOLD_STOPPING_TIME_ZH.md",
+      "bytes": 6700,
+      "sha256": "d2c53da263178c9b82cf1c4d15d9b4eb17c3805a9bd8697fea409538991d9204",
+      "git_blob": "8ad84001bcd74d9b933b39b3c73494514aeb453f"
+    },
+    {
+      "name": "STATIC_DRIFT_OBSERVATION_ZH.md",
+      "bytes": 23942,
+      "sha256": "457522bd70b749f33bbce07b40066825366bb274e431e32fb1365246ec25b9ad",
+      "git_blob": "2bec8b96b3eb07ee023b5097e51d05410a59f33a"
+    },
+    {
+      "name": "STATIC_DRIFT_SOURCE_PROVENANCE.json",
+      "bytes": 2437,
+      "sha256": "b07060fc78977ddcf51d9ed26358ce2293fe6c6c2dc09d51da7523acdf8d613c",
+      "git_blob": "fff9cfa607ba9b1fea97b001013f8a3ecf4e0063"
+    }
+  ],
+  "findings": {
+    "event_hold": "Known fixed parameters: prepaid maximum endpoint, stopping-time early or zero close, finite non-overlapping segments and +U outside give a pathwise drift bound; the compensated bounded local martingale is a true martingale.",
+    "static_drift": "Stopped/reset Girsanov score, killed-image and hit-density likelihoods, posterior cross-covariation, mixture of joint laws, common +U minimum risk and posterior-prepaid conditional expectation proof were reviewed.",
+    "refund_counterexample": "A stopping endpoint selected from a future posterior threshold invalidates charging the initial posterior times actual random duration; the derived strictly positive difference is retained.",
+    "scope": "Accurate observation and physical action execution remain caller/owner assumptions. Numerical qualification and business adoption are separate."
+  },
+  "reviewers": {
+    "event_hold": {
+      "author": "root",
+      "independent_reviewer": "fbsde_theory_v6",
+      "blocking_issue_reported": false
+    },
+    "static_drift": {
+      "author": "fbsde_theory_v6",
+      "independent_reviewer": "root",
+      "blocking_issue_reported": false
+    }
+  },
+  "new_scientific_executions": 0,
+  "new_owner_writes": 0,
+  "all_hcsn_blockers_closed": false
+}
