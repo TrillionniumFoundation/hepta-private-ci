@@ -1,0 +1,40 @@
+{
+  "at_unix": 1798902848.544741,
+  "automatic_retries": 0,
+  "commands_allowed": [
+    [
+      "just",
+      "fmt"
+    ],
+    [
+      "just",
+      "test",
+      "-p",
+      "codex-hepta-cell-roles",
+      "--lib",
+      "--locked",
+      "--offline",
+      "--test-threads",
+      "2",
+      "--retries",
+      "0"
+    ],
+    [
+      "just",
+      "test",
+      "-p",
+      "codex-hepta-cell-roles",
+      "--lib",
+      "--locked",
+      "--offline",
+      "--test-threads",
+      "2",
+      "--retries",
+      "0",
+      "--features",
+      "codex-hepta-cell-roles/hia-native"
+    ]
+  ],
+  "schema": "ndu.pred_q32.regression_once.v1",
+  "scientific_model_experiment_credit": 0
+}

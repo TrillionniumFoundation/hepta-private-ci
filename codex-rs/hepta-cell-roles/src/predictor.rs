@@ -12,6 +12,7 @@ use codex_hepta_types::Digest32;
 use codex_hepta_types::FixedQ32;
 use codex_hepta_types::ProbabilityQ32;
 use codex_hepta_types::StableId;
+use std::cmp::Reverse;
 use std::collections::BTreeSet;
 
 /// Typed prediction result backed by the action-conditioned Bellman world
@@ -64,6 +65,10 @@ impl PredictorAdapterV1 {
         }
         let branch_count = u32::try_from(prediction.branches.len())
             .map_err(|_| CellRoleAdapterErrorV1::InvalidPrediction("branch count"))?;
+        // Keep the same per-estimate limits as the V1 tabular producer.
+        if branch_count > 1_024 {
+            return Err(CellRoleAdapterErrorV1::InvalidPrediction("branch count"));
+        }
         let branch_count_bytes = branch_count.to_be_bytes();
         let mean_outcome = prediction.mean_outcome.raw().to_be_bytes();
         let synthetic = [u8::from(prediction.synthetic)];
@@ -87,6 +92,7 @@ impl PredictorAdapterV1 {
         append_field(&mut prediction_bytes, branch_count_bytes.as_slice());
         let mut next_states = BTreeSet::new();
         let mut probability_mass = 0_u64;
+        let mut sample_count = 0_u64;
         for branch in &prediction.branches {
             if branch.next_state_id.as_str().is_empty() {
                 return Err(CellRoleAdapterErrorV1::EmptyId("prediction branch"));
@@ -98,6 +104,12 @@ impl PredictorAdapterV1 {
                 return Err(CellRoleAdapterErrorV1::InvalidPrediction(
                     "duplicate next state",
                 ));
+            }
+            sample_count = sample_count
+                .checked_add(u64::from(branch.count))
+                .ok_or(CellRoleAdapterErrorV1::InvalidPrediction("sample count"))?;
+            if sample_count > 65_536 {
+                return Err(CellRoleAdapterErrorV1::InvalidPrediction("sample count"));
             }
             probability_mass = probability_mass
                 .checked_add(branch.probability.raw())
@@ -116,6 +128,50 @@ impl PredictorAdapterV1 {
         if probability_mass != ProbabilityQ32::ONE.raw() {
             return Err(CellRoleAdapterErrorV1::InvalidPrediction(
                 "probability mass",
+            ));
+        }
+        // Validate the producer's largest-remainder allocation, without
+        // dividing, sorting, or producing a replacement distribution. The
+        // priority uses StableId itself, so a valid row permutation is allowed.
+        let denominator = u128::from(sample_count);
+        let mut worst_allocated = None;
+        let mut best_unallocated = None;
+        for branch in &prediction.branches {
+            let projected = u128::from(branch.probability.raw()) * denominator;
+            let numerator = u128::from(branch.count) * u128::from(ProbabilityQ32::ONE.raw());
+            if projected > numerator {
+                let excess = projected - numerator;
+                if excess >= denominator {
+                    return Err(CellRoleAdapterErrorV1::InvalidPrediction(
+                        "count probability",
+                    ));
+                }
+                let key = (
+                    (denominator - excess) as u64,
+                    Reverse(&branch.next_state_id),
+                );
+                if worst_allocated.is_none_or(|prior| key < prior) {
+                    worst_allocated = Some(key);
+                }
+            } else {
+                let deficit = numerator - projected;
+                if deficit >= denominator {
+                    return Err(CellRoleAdapterErrorV1::InvalidPrediction(
+                        "count probability",
+                    ));
+                }
+                let key = (deficit as u64, Reverse(&branch.next_state_id));
+                if best_unallocated.is_none_or(|prior| key > prior) {
+                    best_unallocated = Some(key);
+                }
+            }
+        }
+        if worst_allocated
+            .zip(best_unallocated)
+            .is_some_and(|(allocated, unallocated)| allocated <= unallocated)
+        {
+            return Err(CellRoleAdapterErrorV1::InvalidPrediction(
+                "count probability",
             ));
         }
         let prediction_digest = Digest32::of_bytes(&prediction_bytes);

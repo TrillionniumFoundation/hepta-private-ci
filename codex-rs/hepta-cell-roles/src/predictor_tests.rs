@@ -59,6 +59,7 @@ fn owner_prediction() -> WorldModelPredictionV1 {
 
 fn rejects_on_runtime_bridge(prediction: WorldModelPredictionV1, reason: &'static str) {
     let error = PredictorAdapterV1::adapt(&context(), &prediction).expect_err(reason);
+    assert_eq!(error, CellRoleAdapterErrorV1::InvalidPrediction(reason));
     let input = LearnedRoleRuntimeInputV1::Predictor(prediction);
     assert_eq!(
         input.adapt(&context(), b"supplied-successor-state-fixture"),
@@ -143,4 +144,102 @@ fn predictor_rejects_excess_probability_mass_on_state_bridge() {
     let mut prediction = owner_prediction();
     prediction.branches[0].probability = ProbabilityQ32::ONE;
     rejects_on_runtime_bridge(prediction, "probability mass");
+}
+
+#[test]
+fn predictor_rejects_mass_preserving_probability_replacement_on_state_bridge() {
+    let mut prediction = owner_prediction();
+    for branch in &mut prediction.branches {
+        branch.probability = ProbabilityQ32::from_raw(1_u64 << 31).expect("half mass");
+    }
+    rejects_on_runtime_bridge(prediction, "count probability");
+}
+
+#[test]
+fn predictor_rejects_mass_preserving_wrong_remainder_priority_on_state_bridge() {
+    let mut prediction = owner_prediction();
+    prediction.branches[0].probability =
+        ProbabilityQ32::from_raw(1_431_655_766).expect("alternate ceil");
+    prediction.branches[1].probability =
+        ProbabilityQ32::from_raw(2_863_311_530).expect("alternate floor");
+    rejects_on_runtime_bridge(prediction, "count probability");
+}
+
+#[test]
+fn predictor_rejects_changed_positive_count_on_state_bridge() {
+    let mut prediction = owner_prediction();
+    prediction.branches[0].count = 2;
+    rejects_on_runtime_bridge(prediction, "count probability");
+}
+
+#[test]
+fn predictor_accepts_reordered_real_owner_distribution() {
+    let mut prediction = owner_prediction();
+    prediction.branches.reverse();
+    let actual = PredictorAdapterV1::adapt(&context(), &prediction).expect("valid permutation");
+    assert_eq!(actual.receipt.status, CellStepStatusV1::Accepted);
+    let input = LearnedRoleRuntimeInputV1::Predictor(prediction);
+    let execution = input
+        .adapt(&context(), b"supplied-successor-state-fixture")
+        .expect("valid permutation on state bridge");
+    assert_eq!(execution.receipt.status, CellStepStatusV1::Accepted);
+}
+
+#[test]
+fn predictor_rejects_wrong_stable_id_tie_after_valid_owner_permutation() {
+    let samples = (0_u8..3)
+        .map(|index| WorldModelSampleV1 {
+            sample_id: id(&format!("sample.{index}")),
+            state_id: id("state.before"),
+            action_id: id("action.inspect"),
+            next_state_id: id(&format!("state.{index}")),
+            outcome: FixedQ32::ZERO,
+            evidence_digest: Digest32::of_bytes(&[index]),
+        })
+        .collect();
+    let model = fit_transition_model(id("world.tie"), digest(/*seed*/ 13), samples)
+        .expect("fit tied original model");
+    let mut prediction = predict_transition(&model, &id("state.before"), &id("action.inspect"))
+        .expect("tied original prediction");
+    assert_eq!(
+        prediction
+            .branches
+            .iter()
+            .map(|branch| branch.probability.raw())
+            .collect::<Vec<_>>(),
+        vec![1_431_655_766, 1_431_655_765, 1_431_655_765]
+    );
+    prediction.branches.reverse();
+    assert_eq!(
+        PredictorAdapterV1::adapt(&context(), &prediction)
+            .expect("valid tied permutation")
+            .receipt
+            .status,
+        CellStepStatusV1::Accepted
+    );
+    prediction.branches[0].probability =
+        ProbabilityQ32::from_raw(1_431_655_766).expect("wrong tied allocation");
+    prediction.branches[2].probability =
+        ProbabilityQ32::from_raw(1_431_655_765).expect("removed tied allocation");
+    rejects_on_runtime_bridge(prediction, "count probability");
+}
+
+#[test]
+fn predictor_rejects_count_beyond_owner_budget_on_state_bridge() {
+    let mut prediction = owner_prediction();
+    prediction.branches[0].count = 65_536;
+    rejects_on_runtime_bridge(prediction, "sample count");
+}
+
+#[test]
+fn predictor_rejects_branch_list_beyond_owner_budget_on_state_bridge() {
+    let mut prediction = owner_prediction();
+    prediction.branches = (0..1_025)
+        .map(|index| {
+            let mut branch = prediction.branches[0].clone();
+            branch.next_state_id = id(&format!("state.{index}"));
+            branch
+        })
+        .collect();
+    rejects_on_runtime_bridge(prediction, "branch count");
 }

@@ -1,0 +1,208 @@
+{
+  "automatic_retries": 0,
+  "business_outcome_or_learning_gain_claimed": false,
+  "child_limits": {
+    "address_space_bytes": 6442450944,
+    "cpu_seconds": 600,
+    "file_size_bytes": 536870912
+  },
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "--show-toplevel"
+      ],
+      "cpu_scope": "wait4 direct command PID, including descendant usage charged to it by the operating system; command phases are separate, not extra scientific runs",
+      "exact_wait4_pid": 2661227,
+      "label": "git_worktree_binding",
+      "maxrss_kib": 23240,
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "executable": false,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "kind": "file",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 60,
+        "executable": false,
+        "git_blob": "8393d34fb2067c2532c167a132af8b2c25172e6f",
+        "kind": "file",
+        "sha256": "3e07bcd50bf5b5460d770ab0882b35879aaa4f66bc7557d50e8de2e9c6724a52"
+      },
+      "system_cpu_seconds": 0.001344,
+      "user_cpu_seconds": 0.001344,
+      "wall_seconds": 0.0038111829926492646
+    },
+    {
+      "argv": [
+        "just",
+        "fmt"
+      ],
+      "cpu_scope": "wait4 direct command PID, including descendant usage charged to it by the operating system; command phases are separate, not extra scientific runs",
+      "exact_wait4_pid": 2661229,
+      "label": "fmt",
+      "maxrss_kib": 51612,
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "executable": false,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "kind": "file",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "executable": false,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "kind": "file",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "system_cpu_seconds": 0.506195,
+      "user_cpu_seconds": 1.004694,
+      "wall_seconds": 2.601047864998691
+    },
+    {
+      "argv": [
+        "just",
+        "test",
+        "-p",
+        "codex-hepta-cell-roles",
+        "--lib",
+        "--locked",
+        "--offline",
+        "--test-threads",
+        "2",
+        "--retries",
+        "0"
+      ],
+      "cpu_scope": "wait4 direct command PID, including descendant usage charged to it by the operating system; command phases are separate, not extra scientific runs",
+      "exact_wait4_pid": 2661331,
+      "label": "default",
+      "maxrss_kib": 509820,
+      "returncode": 0,
+      "stderr": {
+        "bytes": 9002,
+        "executable": false,
+        "git_blob": "003f667a1fd47fe15a98b0eec67f5b54889a1829",
+        "kind": "file",
+        "sha256": "ca726e62b6a45b8c31517a8488647a4dce4810623457d1a39be57d590691b221"
+      },
+      "stdout": {
+        "bytes": 0,
+        "executable": false,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "kind": "file",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "system_cpu_seconds": 3.490552,
+      "user_cpu_seconds": 29.363025,
+      "wall_seconds": 17.88926428099512
+    },
+    {
+      "argv": [
+        "just",
+        "test",
+        "-p",
+        "codex-hepta-cell-roles",
+        "--lib",
+        "--locked",
+        "--offline",
+        "--test-threads",
+        "2",
+        "--retries",
+        "0",
+        "--features",
+        "codex-hepta-cell-roles/hia-native"
+      ],
+      "cpu_scope": "wait4 direct command PID, including descendant usage charged to it by the operating system; command phases are separate, not extra scientific runs",
+      "exact_wait4_pid": 2662703,
+      "label": "hia_native",
+      "maxrss_kib": 526592,
+      "returncode": 0,
+      "stderr": {
+        "bytes": 8454,
+        "executable": false,
+        "git_blob": "19d683cbd2524f21d088a7d3646ab7f2657b3a9e",
+        "kind": "file",
+        "sha256": "9ba3fc055cd792073197e886aa484ab9badaf66b13ed81b2df60ca0f236f1e98"
+      },
+      "stdout": {
+        "bytes": 0,
+        "executable": false,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "kind": "file",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "system_cpu_seconds": 1.4867979999999998,
+      "user_cpu_seconds": 21.828386,
+      "wall_seconds": 17.18811385400477
+    }
+  ],
+  "controller_cpu_seconds": 6.1451010440000005,
+  "controller_wall_seconds": 43.90611503600667,
+  "current_rust_head": "5a7c2c67425dd30b5f916b57b8cec56b7e1325c8",
+  "default_and_hia_each_executed_once": true,
+  "formatted_source_identities": [
+    {
+      "bytes": 8847,
+      "executable": false,
+      "git_blob": "18bbb4ef00afeeddc2a5a8e03095c1e6d609d039",
+      "kind": "file",
+      "path": "codex-rs/hepta-cell-roles/src/predictor.rs",
+      "sha256": "ee09943e6cbf16abe482498ec80f03c4fb97ebaedde51a06d80e705dca9bb8a1"
+    },
+    {
+      "bytes": 9172,
+      "executable": false,
+      "git_blob": "c8d509b6e75d2d58b24c11974af9a900a20ef510",
+      "kind": "file",
+      "path": "codex-rs/hepta-cell-roles/src/predictor_tests.rs",
+      "sha256": "ee13e998bd47efeb6738103ce730af6337836dbc9edb9f3e906898092d72fa3c"
+    }
+  ],
+  "original_six_input_directories_unchanged": true,
+  "outer_limits": {
+    "cpu_quota_percent": 200,
+    "memory_max_bytes": 8589934592,
+    "wall_seconds": 900
+  },
+  "schema": "ndu.pred_q32.regression_result.v1",
+  "scientific_model_experiment_credit": 0,
+  "source_before_equals_after": true,
+  "status": "passed",
+  "tests": [
+    {
+      "failed": 0,
+      "junit": {
+        "bytes": 7109,
+        "executable": false,
+        "git_blob": "f4c0ec235c2b2aa0c120569b219c5a75acea9f04",
+        "kind": "file",
+        "sha256": "c9573807337acb9d0141c15eeceaad579f4d92bc37039b562bcc98a460a0abfd"
+      },
+      "label": "default",
+      "passed": 35,
+      "required_new_tests": 7,
+      "skipped": 0,
+      "test_count": 35
+    },
+    {
+      "failed": 0,
+      "junit": {
+        "bytes": 7109,
+        "executable": false,
+        "git_blob": "87e0210eccade8d6083f5edebcdf41386b42fcff",
+        "kind": "file",
+        "sha256": "7fb2c3aace4d5cd5a961d52bba6b8a644f8619b1d420f843a9f25d41333e1311"
+      },
+      "label": "hia_native",
+      "passed": 35,
+      "required_new_tests": 7,
+      "skipped": 0,
+      "test_count": 35
+    }
+  ]
+}
