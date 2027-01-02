@@ -1,0 +1,63 @@
+{
+  "schema": "hepta.composite-research-store.retry-fsync-profile-cli-result.v1",
+  "scope": "Explicit additive profile default CLI create/snapshot only",
+  "candidate_capsule_git_blob": "82538c6713b784891a95adc265ace51b52d48a6f",
+  "candidate_capsule_sha256": "81f28bde0839116b0bd51e16e8490ef23e7f296a67c28647acda319475608f0e",
+  "protocol_git_blob": "79375f9420615af6c0c7c618940435250b658d43",
+  "runner_git_blob": "371940058db7e7172404ce7079484c69a807b579",
+  "outer_exit_code": 0,
+  "result": {
+    "Rust": 0,
+    "acceptance": "outer exit 0 AND RESULT passed AND no FAILURE",
+    "cli_processes": 2,
+    "cold_replay": 0,
+    "commands": [
+      "create",
+      "snapshot"
+    ],
+    "elapsed_before_publication_seconds": 1.0036116419942118,
+    "model_initial_observe_forecast": 0,
+    "original_candidate_profile_used": true,
+    "protocol_sha256": "29979a1f0d4d8ec2541268bb3d4c567b816b67da38e2f5cdd52f9554e20e8eb9",
+    "same_snapshot": true,
+    "scientific_adoptions": 0,
+    "source_unchanged": true,
+    "status": "passed"
+  },
+  "calls": [
+    {
+      "elapsed_seconds": 0.6961004549957579,
+      "output_bytes": {
+        "stderr": 0,
+        "stdout": 91
+      },
+      "phase": "create",
+      "returncode": 0
+    },
+    {
+      "elapsed_seconds": 0.28085305501008406,
+      "output_bytes": {
+        "stderr": 0,
+        "stdout": 93
+      },
+      "phase": "snapshot",
+      "returncode": 0
+    }
+  ],
+  "failure_absent": true,
+  "source_before_after_exact": true,
+  "create_snapshot_bytes_equal": true,
+  "create_snapshot_sha256": "4009154c1f608f89e6e4203842e99b1fa4d33e7b13d8fa5358e4fb6efb07694a",
+  "retained_result_sha256": "80f7f052a33dab16447ec789de2330b63b448ef5e3d9220e6068367ffc88b684",
+  "no_new_directory_fsync_regression_run": true,
+  "original_fsync_two_regressions": {
+    "result_git_blob": "5c65a5e50b49b04a48a317a1276c28747987adbb",
+    "baseline_expected_failures": 2,
+    "candidate_passes": 2,
+    "scope": "Original separately frozen execution, not repeated or combined with CLI entry check."
+  },
+  "prior_modes_preserved": true,
+  "F2_complete_artifact_set_binding_fixed": false,
+  "upstream_source_checked_commit": "3bbac8992ff765e9b13e9871f9a4895c5028babf",
+  "original28_runtime_and_frozen_blobs_still_match_fixed9243": true
+}
