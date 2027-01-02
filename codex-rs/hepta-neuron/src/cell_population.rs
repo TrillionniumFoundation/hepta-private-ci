@@ -294,6 +294,9 @@ mod genesis;
 #[path = "cell_population_pair_value.rs"]
 mod pair_value;
 
+#[path = "cell_population_pair_genesis.rs"]
+mod pair_genesis;
+
 #[cfg(test)]
 #[path = "cell_population_tests.rs"]
 mod tests;
