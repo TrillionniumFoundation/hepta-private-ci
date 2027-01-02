@@ -14,6 +14,12 @@ In existing ridge order `[1e-6, 1e-3, 1, 1000]`, the coefficients applied to sto
 
 The Chinese theorem proves signed-family concavity, a curvature lower bound, finite steps, speech MSE improvement, the outer NDU bound and a sufficient added-cost gate. Its error allowance is the total comparison error across both baseline and candidate endpoints.
 
+## Transfer to an actual deployed head
+
+The verified reference baseline is zero speech output / a zero decoder head. The bound does not compare the common direction against an arbitrary currently deployed checkpoint or the earlier full-fit head.
+
+[The deployment error transfer theorem](deployment_transfer03/M02_Deployment_Error_Transfer_20270102_446d_ZH.md) gives the conditional bound `B - K * (D_old + D_new + C)`, with `K = 1 + 4 beta`. Both endpoint quality differences, the reference and deployment loss-evaluation errors, corresponding unchanged modalities, and real added costs must be bounded on the same samples and masks. Strict thresholds use the saved exact fractions, not rounded display values. No new model, head solve, training or scientific execution accompanies this theorem.
+
 ## Inputs and execution
 
 Inputs come from commit `3f5d53f69a584709cfc268a554e249d1ee4c7c1c`, below `research/ndu_portfolio_continuation_20261229/content_conditional_control_20270101/oof_output_portfolio_20270102/`:
