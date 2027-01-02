@@ -1,4 +1,5 @@
 use std::collections::HashMap;
+use std::collections::HashSet;
 use std::future::Future;
 use std::sync::LazyLock;
 use std::sync::Mutex as StdMutex;
@@ -263,9 +264,14 @@ where
 {
     let mut apps = Vec::new();
     let mut next_token: Option<String> = None;
+    let mut seen_tokens = HashSet::new();
     loop {
         let path = match next_token.as_deref() {
             Some(token) => {
+                anyhow::ensure!(
+                    seen_tokens.insert(token.to_string()),
+                    "connector directory returned a repeated pagination token"
+                );
                 let encoded_token = urlencoding::encode(token);
                 format!("/connectors/directory/list?token={encoded_token}&external_logos=true")
             }
@@ -990,3 +996,7 @@ mod tests {
         Ok(())
     }
 }
+
+#[cfg(test)]
+#[path = "directory_pagination_tests.rs"]
+mod directory_pagination_tests;
