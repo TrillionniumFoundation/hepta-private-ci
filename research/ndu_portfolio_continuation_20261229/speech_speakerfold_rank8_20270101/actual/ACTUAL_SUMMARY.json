@@ -1,0 +1,121 @@
+{
+  "actual_candidate_accepted": true,
+  "actual_final": {
+    "test": {
+      "common_ndu": -0.2774219673406991,
+      "speech_mean_mse": 0.0001626565077991375
+    },
+    "train": {
+      "common_ndu": -0.27970727488485514,
+      "speech_mean_mse": 0.004929705529560645
+    },
+    "validation": {
+      "common_ndu": -0.2776385009710258,
+      "speech_mean_mse": 0.00030650454992974256
+    }
+  },
+  "adoption_candidates": [
+    {
+      "name": "original",
+      "train_common_ndu": -0.27971150055182703,
+      "train_mse": 0.004946989110510143,
+      "train_retained": false,
+      "validation_common_ndu": -0.2776546185708927,
+      "validation_mse": 0.00037239308774690354,
+      "validation_retained": false
+    },
+    {
+      "name": "silence",
+      "train_common_ndu": -0.27970727488485514,
+      "train_mse": 0.004929705529560645,
+      "train_retained": true,
+      "validation_common_ndu": -0.2776385009710258,
+      "validation_mse": 0.00030650454992974256,
+      "validation_retained": true
+    },
+    {
+      "name": "rank8",
+      "train_common_ndu": -0.2797067980572019,
+      "train_mse": 0.0049277569034791874,
+      "train_retained": true,
+      "validation_common_ndu": -0.2776385018521682,
+      "validation_mse": 0.0003065081519211146,
+      "validation_retained": false
+    }
+  ],
+  "candidate_rejected_and_rolled_back": false,
+  "encoder_pretrained_on_original_training_speakers": true,
+  "functional_completion": true,
+  "hidden_split_caches_privately_retained": 3,
+  "no_additional_model_calls_or_ndu_roots_for_this_summary": true,
+  "oof_candidates": [
+    {
+      "common_ndu": -0.2800458146582627,
+      "ridge": 1e-06,
+      "speech_mean_mse": 0.006313167022258664
+    },
+    {
+      "common_ndu": -0.2800406461162549,
+      "ridge": 0.001,
+      "speech_mean_mse": 0.006292052286907823
+    },
+    {
+      "common_ndu": -0.2797956505310448,
+      "ridge": 1.0,
+      "speech_mean_mse": 0.00529093487505161
+    },
+    {
+      "common_ndu": -0.27970727654378613,
+      "ridge": 1000.0,
+      "speech_mean_mse": 0.0049297123251464976
+    }
+  ],
+  "pristine_confirmation": false,
+  "production_adoption_authorized": false,
+  "result_identity": {
+    "bytes": 87269,
+    "sha256": "16cb14c779dc1c69e96eecaa6d952d90a01680631f041ed821ecd774c1b74d92"
+  },
+  "scalar_selection_scope": "fixed 80-step binary64 ordering, not interval-separated real NDU optimality",
+  "schema": "hepta.rank8-actual-public-summary.v1",
+  "selected": "silence",
+  "selected_ridge": 1000.0,
+  "source_freeze_sha256": "e4701ca599253db26b34f7dfadaaaed05634aeb8258cb6d68dc0c2c09c4f95b4",
+  "speech_development_mse_below_silence": false,
+  "status": "COMPLETED",
+  "work": {
+    "backward_calls": 0,
+    "dense_macs_attempted": 608744768,
+    "dense_macs_completed": 608744768,
+    "fold_calls_attempted": 17,
+    "fold_calls_completed": 17,
+    "fold_dense_macs_attempted": 40108032,
+    "fold_dense_macs_completed": 40108032,
+    "head_calls_attempted": 18,
+    "head_calls_completed": 18,
+    "head_dense_macs_attempted": 113442816,
+    "head_dense_macs_completed": 113442816,
+    "head_rows_attempted": 384,
+    "head_rows_completed": 384,
+    "model_batches_attempted": 72,
+    "model_batches_completed": 72,
+    "model_dense_macs_attempted": 415531008,
+    "model_dense_macs_completed": 415531008,
+    "model_rows_attempted": 576,
+    "model_rows_completed": 576,
+    "ndu_bisections_attempted": 1200,
+    "ndu_bisections_completed": 1200,
+    "ndu_roots_attempted": 15,
+    "ndu_roots_completed": 15,
+    "pca_calls_attempted": 5,
+    "pca_calls_completed": 5,
+    "pca_dense_macs_attempted": 1003520,
+    "pca_dense_macs_completed": 1003520,
+    "ridge_dense_macs_attempted": 38659392,
+    "ridge_dense_macs_completed": 38659392,
+    "ridge_solves_attempted": 589,
+    "ridge_solves_completed": 589
+  },
+  "work_cost_not_deducted_from_common_ndu": true,
+  "wrapper_freeze_sha256": "dec8d8b2546b648fed604d8e9cc54f642c4077f325bfa3dcf30a7658d4f7bf53"
+}

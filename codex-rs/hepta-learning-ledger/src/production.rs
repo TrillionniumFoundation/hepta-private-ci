@@ -63,6 +63,7 @@ mod current;
 mod historical_append;
 pub use historical_append::HistoricalAppendReceiptV1;
 pub use historical_append::HistoricalAppendStateV1;
+pub use historical_append::HistoricalRetrievalAssignmentV1;
 pub use historical_append::ProductionReservedDecisionV3;
 pub use historical_append::reserved_decision_signing_payload_v3;
 

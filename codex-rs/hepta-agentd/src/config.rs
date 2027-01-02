@@ -1,4 +1,5 @@
 use std::ffi::OsString;
+
 use std::fs::File;
 use std::fs::OpenOptions;
 use std::path::Path;
@@ -12,6 +13,9 @@ use codex_hepta_paths::HeptaAgentLayout;
 use codex_hepta_paths::HeptaFleetRoot;
 
 use crate::AgentdError;
+
+#[path = "config_selected_dataset.rs"]
+mod selected_dataset;
 
 pub const HEPTA_AGENT_ID_ENV: &str = "HEPTA_AGENT_ID";
 pub const HEPTA_AGENT_GENERATION_ENV: &str = "HEPTA_AGENT_GENERATION";
@@ -555,6 +559,32 @@ impl AgentdConfig {
             ));
         }
         self.cognitive_retrieval_learning = Some(sink);
+        Ok(self)
+    }
+
+    /// Opt in to retrieval assignments on the already configured process
+    /// owner's sole learning writer. Configure the current retrieval context
+    /// and process bootstrap first; this never accepts an independent sink.
+    pub fn with_shared_terminal_retrieval_learning(mut self) -> Result<Self, AgentdError> {
+        if self.cognitive_retrieval_context.is_none() {
+            return Err(AgentdError::Invalid(
+                "retrieval learning requires a configured current retrieval context".into(),
+            ));
+        }
+        if self.cognitive_retrieval_learning.is_some() {
+            return Err(AgentdError::Invalid(
+                "cognitive retrieval learning already configured".into(),
+            ));
+        }
+        let bootstrap = self
+            .shared_terminal_process_bootstrap
+            .as_ref()
+            .ok_or_else(|| {
+                AgentdError::Invalid(
+                    "configure the shared process owner before retrieval learning".into(),
+                )
+            })?;
+        self.cognitive_retrieval_learning = Some(bootstrap.retrieval_learning_for(&self.identity)?);
         Ok(self)
     }
 

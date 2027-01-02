@@ -1,0 +1,53 @@
+{
+  "schema": "hcsn.continuous-v4.ci-execution.v1",
+  "source_binding_git_blob": "b691c3bc80652e237875df76afdc7bd973a71c0a",
+  "science_source_commit": "a83ff5aeca7ebdc27dfd401766277a150c3f9a60",
+  "inputs": [
+    {
+      "name": "FIELDS.npz",
+      "bytes": 1818750,
+      "sha256": "93617b6480b38ca27c03e20ca89bea24d40817e72c49a27379dcb9a445b3ff60"
+    },
+    {
+      "name": "INPUT.json",
+      "bytes": 669,
+      "sha256": "eeecbe8b35ea87454c2eb49360638609fb05929cdbb98c021fd1bf98707797ec",
+      "git_blob": "f3b0b8983a5fbadb101f8ef92338ab39a4a6d8c3"
+    },
+    {
+      "name": "RECONSTRUCTION.npz",
+      "bytes": 38778,
+      "sha256": "ac13e48106ffbe72b9c47c796cb6aebda32d9f4c597e0eccbf78f694c767f688",
+      "git_blob": "e29335df0d327c425cb232be7d662c3c81720e8f"
+    }
+  ],
+  "unchanged": {
+    "panel_cpu_seconds": 120,
+    "auxiliary_cpu_seconds": 45,
+    "planned_cells": 2584,
+    "epsilon": 0.35,
+    "fixed_dual": 1.2,
+    "original_reconstruction": true
+  },
+  "environment": {
+    "python": "3.12",
+    "numpy": "2.3.5",
+    "threads": 1,
+    "cpu_affinity": 1,
+    "address_space_bytes": 17179869184,
+    "file_bytes": 4194304,
+    "open_files": 64,
+    "parent_cpu_soft": 550,
+    "parent_cpu_hard": 560,
+    "outer_wall_seconds": 600
+  },
+  "cloud_observation": {
+    "request_id": "hcsn-ee51-continuous-v4-20270102-a",
+    "science_dispatched": false,
+    "submission_ledger_absence_verified": true,
+    "error": "SCIENCE_ROUTE_UNAVAILABLE",
+    "cleanup": "Installed collect attempted owned unstarted cleanup; release blocked by FOREIGN_OR_BUSY_KERNEL. No force or route substitution."
+  },
+  "rule": "Execute the same immutable mathematics once on CI; keep the unstarted Colab request and resource-release status separate. Exact rational risk upper <= the unchanged epsilon is the only continuous-risk gate.",
+  "status_at_freeze": "Complete V4 panel not executed"
+}

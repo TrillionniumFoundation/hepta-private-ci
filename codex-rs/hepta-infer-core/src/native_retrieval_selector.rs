@@ -17,6 +17,7 @@ use super::NativeRetrievalTerminalViewV1;
 use super::native::NativePreEffectAbortToken;
 use super::native::NativeReservationState;
 use super::native::NativeRunRecord;
+use super::retrieval::NativeRetrievalIntentV1;
 use super::validate_digest;
 use super::validate_identity;
 
@@ -183,10 +184,11 @@ impl NativeRetrievalSelectorJournal {
         &mut self,
         json: &str,
         records: &BTreeMap<String, NativeRunRecord>,
+        typed_retrieval: &BTreeMap<String, NativeRetrievalIntentV1>,
     ) -> Result<(), Error> {
         let binding = serde_json::from_str(json)
             .map_err(|_| Error::CorruptJournal("retrieval selector decode"))?;
-        if self.validate_binding(&binding, records)? {
+        if self.validate_binding(&binding, records, typed_retrieval)? {
             self.records.insert(binding.request_id.clone(), binding);
         }
         Ok(())
@@ -198,7 +200,13 @@ impl NativeRetrievalSelectorJournal {
         &self,
         binding: &NativeRetrievalBindingV1,
         records: &BTreeMap<String, NativeRunRecord>,
+        typed_retrieval: &BTreeMap<String, NativeRetrievalIntentV1>,
     ) -> Result<bool, Error> {
+        // A dedicated typed preparation also reaches Dispatching. That state
+        // alone cannot admit this older publication-selector journal domain.
+        if typed_retrieval.contains_key(&binding.request_id) {
+            return Err(Error::InvalidTransition);
+        }
         let record = records
             .get(&binding.request_id)
             .ok_or(Error::RequestNotFound)?;
@@ -276,9 +284,11 @@ impl DurableInferenceControl {
             .ok_or(Error::RequestNotFound)?;
         require_pre_effect_record(record, token.dispatch_revision)?;
         let binding = NativeRetrievalBindingV1::new(record, selector)?;
-        let is_new = self
-            .retrieval_selectors
-            .validate_binding(&binding, &self.native.records)?;
+        let is_new = self.retrieval_selectors.validate_binding(
+            &binding,
+            &self.native.records,
+            &self.native_retrieval.records,
+        )?;
         let digest = binding.digest()?;
         if !is_new {
             return Ok(digest);

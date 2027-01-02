@@ -531,7 +531,7 @@ async fn success_requires_both_matching_completion_and_final_ready_owner() {
 fn cognitive_final_use_revalidation_follows_durable_dispatch_and_precedes_turn_start() {
     let source = include_str!("native_app_server.rs");
     let durable_dispatch = source
-        .find("control.dispatch_native_with_pre_effect_abort(")
+        .find("let pre_effect_abort = profile.prepare(")
         .fixture_value("durable native dispatch");
     let revalidation = source
         .find("owner.revalidate_cognitive_context(snapshot).await")
@@ -543,7 +543,7 @@ fn cognitive_final_use_revalidation_follows_durable_dispatch_and_precedes_turn_s
         .find("send_authorized_turn_start(&mut client, entered_use, turn_params)")
         .fixture_value("physical turn start");
     let durable_stop = source[revalidation..]
-        .find("control.abort_native_before_effect(")
+        .find("profile.abort(control,")
         .map(|position| revalidation + position)
         .fixture_value("durable stop after failed revalidation");
     let (run, authorized_sender) = source
@@ -590,8 +590,8 @@ async fn real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombston
 
     // Keep the real Unix socket within Darwin's address limit while retaining
     // independent sibling paths for the agent state and the worker journal.
-    let temporary = tempfile::tempdir()?;
-    let root = temporary.path().join("h");
+    let temporary = tempfile::Builder::new().prefix("hc").tempdir_in("/tmp")?;
+    let root = temporary.path().canonicalize()?.join("h");
     let agent_id = codex_hepta_contracts::AgentId::parse(AGENT_ID)?;
     // This is a physical Agentd/App Server integration test: a real
     // source-built Codex CLI is required for hidden exec-server helpers.
@@ -621,13 +621,14 @@ async fn real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombston
         .await
         .map_err(|error| format!("physical worker accepted memory seed: {error}"))?;
 
-    let authority_directory = tempfile::tempdir()?;
-    let (authorizer, issuer) = crate::final_use_authorizer::tests::independent_test_authorizer(
-        authority_directory.path(),
-        4,
-    )
-    .await
-    .map_err(|error| format!("physical worker original authority issuer startup: {error}"))?;
+    let authority_directory = tempfile::Builder::new().prefix("hf").tempdir_in("/tmp")?;
+    let authority_root = authority_directory.path().canonicalize()?;
+    let (authorizer, issuer) =
+        crate::final_use_authorizer::tests::independent_test_authorizer(&authority_root, 4)
+            .await
+            .map_err(|error| {
+                format!("physical worker original authority issuer startup: {error}")
+            })?;
     let capture = Arc::new(NativeTurnObservationOwnerV1::new(
         host.agent_id().clone(),
         1,

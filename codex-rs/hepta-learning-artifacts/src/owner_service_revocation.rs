@@ -43,78 +43,85 @@ impl LearningArtifactOwnerService {
         head: SignedCurrentArtifactHeadV1,
         now: u64,
     ) -> Result<DatasetRevocationPublicationReceiptV1, LearningArtifactOwnerServiceError> {
-        if self.draining {
-            return Err(LearningArtifactOwnerServiceError::ShuttingDown);
-        }
-        if now < self.last_now {
-            return Err(LearningArtifactOwnerServiceError::NonMonotonicTime);
-        }
-        self.last_now = now;
-        if let Some(operation) = &self.recovery_required
-            && operation != &request.operation_id
-        {
-            return Err(LearningArtifactOwnerServiceError::RecoveryRequired(
-                operation.clone(),
-            ));
-        }
-        if head.binding != self.storage_binding {
-            return Err(LearningArtifactOwnerServiceError::RequestMismatch);
-        }
-        match self
-            .host
-            .publish_dataset_revocation(&request, &head, &self.withdrawal_registry, now)
-        {
-            Ok((receipt, replayed)) => {
-                // Preserve uncertainty until the actual CURRENT snapshot is read.
-                self.recovery_required = Some(request.operation_id);
-                self.registry = self.host.recover_current_registry(now)?;
-                self.recovery_required = None;
-                self.successful_requests = self.successful_requests.saturating_add(/*rhs*/ 1);
-                if replayed {
-                    self.terminal_replays = self.terminal_replays.saturating_add(/*rhs*/ 1);
-                }
-                Ok(receipt)
+        self.with_live_read_excluded(|service| {
+            if service.draining {
+                return Err(LearningArtifactOwnerServiceError::ShuttingDown);
             }
-            Err(error) => {
-                self.rejected_requests = self.rejected_requests.saturating_add(/*rhs*/ 1);
-                match self.host.pending_dataset_revocations() {
-                    Ok(pending) if !pending.is_empty() => {
-                        self.recovery_required = pending.into_iter().next()
+            if now < service.last_now {
+                return Err(LearningArtifactOwnerServiceError::NonMonotonicTime);
+            }
+            service.last_now = now;
+            if let Some(operation) = &service.recovery_required
+                && operation != &request.operation_id
+            {
+                return Err(LearningArtifactOwnerServiceError::RecoveryRequired(
+                    operation.clone(),
+                ));
+            }
+            if head.binding != service.storage_binding {
+                return Err(LearningArtifactOwnerServiceError::RequestMismatch);
+            }
+            match service.host.publish_dataset_revocation(
+                &request,
+                &head,
+                &service.withdrawal_registry,
+                now,
+            ) {
+                Ok((receipt, replayed)) => {
+                    // Preserve uncertainty until the actual CURRENT snapshot is read.
+                    service.recovery_required = Some(request.operation_id);
+                    service.registry = service.host.recover_current_registry(now)?;
+                    service.recovery_required = None;
+                    service.successful_requests =
+                        service.successful_requests.saturating_add(/*rhs*/ 1);
+                    if replayed {
+                        service.terminal_replays =
+                            service.terminal_replays.saturating_add(/*rhs*/ 1);
                     }
-                    Err(recovery_error) => {
-                        self.recovery_required = Some(request.operation_id);
-                        return Err(recovery_error.into());
-                    }
-                    Ok(_)
-                        if matches!(
-                            &error,
-                            ArtifactOwnerHostError::Indeterminate
-                                | ArtifactOwnerHostError::Storage(
-                                    crate::ArtifactStorageError::Indeterminate
-                                )
-                        ) =>
-                    {
-                        self.recovery_required = Some(request.operation_id);
-                    }
-                    Ok(_) if !matches!(&error, ArtifactOwnerHostError::IdentityConflict) => {
-                        // A matching terminal operation can fail its final actual
-                        // file read after ACK creation. Keep the service fenced.
-                        match self
-                            .host
-                            .dataset_revocation_checkpoint_exists(&request.operation_id)
+                    Ok(receipt)
+                }
+                Err(error) => {
+                    service.rejected_requests =
+                        service.rejected_requests.saturating_add(/*rhs*/ 1);
+                    match service.host.pending_dataset_revocations() {
+                        Ok(pending) if !pending.is_empty() => {
+                            service.recovery_required = pending.into_iter().next()
+                        }
+                        Err(recovery_error) => {
+                            service.recovery_required = Some(request.operation_id);
+                            return Err(recovery_error.into());
+                        }
+                        Ok(_)
+                            if matches!(
+                                &error,
+                                ArtifactOwnerHostError::Indeterminate
+                                    | ArtifactOwnerHostError::Storage(
+                                        crate::ArtifactStorageError::Indeterminate
+                                    )
+                            ) =>
                         {
-                            Ok(true) => self.recovery_required = Some(request.operation_id),
-                            Ok(false) => {}
-                            Err(recovery_error) => {
-                                self.recovery_required = Some(request.operation_id);
-                                return Err(recovery_error.into());
+                            service.recovery_required = Some(request.operation_id);
+                        }
+                        Ok(_) if !matches!(&error, ArtifactOwnerHostError::IdentityConflict) => {
+                            // A matching terminal operation can fail its final actual
+                            // file read after ACK creation. Keep the service fenced.
+                            match service
+                                .host
+                                .dataset_revocation_checkpoint_exists(&request.operation_id)
+                            {
+                                Ok(true) => service.recovery_required = Some(request.operation_id),
+                                Ok(false) => {}
+                                Err(recovery_error) => {
+                                    service.recovery_required = Some(request.operation_id);
+                                    return Err(recovery_error.into());
+                                }
                             }
                         }
+                        Ok(_) => {}
                     }
-                    Ok(_) => {}
+                    Err(error.into())
                 }
-                Err(error.into())
             }
-        }
+        })
     }
 }

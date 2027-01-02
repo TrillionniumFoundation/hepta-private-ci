@@ -4,6 +4,7 @@ use crate::AgentdState;
 use crate::SharedTerminalRuntimeReplyV1 as Reply;
 use crate::SharedTerminalRuntimeRequestV1 as Request;
 use crate::intuition_policy::shared_terminal_runtime_tests::support::Fixture;
+use crate::intuition_policy::shared_terminal_runtime_tests::support::Signing;
 use crate::intuition_policy::shared_terminal_runtime_tests::support::WitnessMode;
 use crate::intuition_policy::shared_terminal_runtime_tests::support::decision;
 use crate::intuition_policy::shared_terminal_runtime_tests::support::digest;
@@ -26,6 +27,7 @@ struct Inputs {
     path: PathBuf,
     pin: Digest32,
     expected: LedgerSnapshot,
+    signing: Signing,
 }
 
 fn release(
@@ -35,8 +37,9 @@ fn release(
     AgentdConfig,
     FleetRegistry,
     Arc<CognitiveStore>,
+    Signing,
 ) {
-    (f.root, f.config, f.registry, f.source)
+    (f.root, f.config, f.registry, f.source, f.signing)
 }
 
 async fn inputs() -> Inputs {
@@ -94,7 +97,7 @@ async fn inputs() -> Inputs {
     let bytes = serde_json::to_vec(&value).expect("common JSON");
     let path = root.join("shared-process.json");
     std::fs::write(&path, &bytes).expect("common descriptor");
-    let (root, mut config, registry, foreign) = release(f);
+    let (root, mut config, registry, foreign, signing) = release(f);
     config.intuition_policy_host = None; // Drop the original fixture's last writer Arc.
     Inputs {
         _root: root,
@@ -104,6 +107,7 @@ async fn inputs() -> Inputs {
         path,
         pin: Digest32::of_bytes(&bytes),
         expected,
+        signing,
     }
 }
 
@@ -224,3 +228,6 @@ async fn descriptor_bounds_and_existing_learning_composition_fail_closed() {
     );
     assert!(activation.wait().await.is_err());
 }
+
+#[path = "shared_terminal_retrieval_learning_tests.rs"]
+mod retrieval_learning;

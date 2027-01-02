@@ -1,0 +1,65 @@
+--- before_hidden_provenance/run_rank8.py
++++ frozen/run_rank8.py
+@@ -79,7 +79,7 @@
+             speech.decoder[2].weight.detach().numpy().copy(),
+             speech.decoder[2].bias.detach().numpy().copy())
+         datasets = loaded["datasets"]
+-        cached, private_artifacts = {}, {}
++        cached, private_artifacts, hidden_extractions = {}, {}, {}
+         cv_selection_identity = None
+         selection_identity = None
+ 
+@@ -100,6 +100,7 @@
+             permit_split(split)
+             model, data = predictors[kind].model, datasets[split][kind]
+             predictions, hidden = [], []
++            extraction_operations = []
+             hook = None
+             if capture:
+                 if kind != "speech":
+@@ -123,6 +124,8 @@
+                             raise ValueError("actual FP64 CPU output")
+                         predictions.append(tensor.detach().numpy().copy())
+                         evidence.end(token, {})
++                        if capture:
++                            extraction_operations.append(token)
+             finally:
+                 if hook is not None:
+                     hook.remove()
+@@ -133,6 +136,11 @@
+                         features.shape != (64, 64) or not np.isfinite(features).all()
+                         or np.any(np.abs(features) > 1)))):
+                 raise ArithmeticError("finite bounded actual model/hidden output")
++            if capture:
++                hidden_extractions[split] = dict(
++                    capture_count=len(hidden), model_batches_completed=len(extraction_operations),
++                    model_rows=64, operation_tokens=extraction_operations,
++                    model_dense_macs=64*925696, model_phase=phase)
+             return result, features
+ 
+         def summary(split, prediction, label):
+@@ -157,6 +165,24 @@
+             cached[split]["silence_summary"] = summary(
+                 split, np.zeros_like(original), "silence")
+             save_array("HIDDEN."+split+".npy", hidden)
++            metadata_name = "HIDDEN."+split+".META.private.json"
++            records = loaded["manifest"]["speech"]["split_records"][split]["selected_records"]
++            metadata_identity = evidence.document(metadata_name, dict(
++                schema="hepta.speech-speakerfold-rank8-hidden-cache.v1",
++                split=split, shape=list(hidden.shape), dtype=str(hidden.dtype),
++                hidden_file="HIDDEN."+split+".npy",
++                hidden_identity=private_artifacts["HIDDEN."+split+".npy"],
++                input_manifest_sha256=args.manifest_sha256,
++                scientific_source_freeze_sha256=args.source_freeze_sha256,
++                original_checkpoint_identity=loaded["before"]["speech.pt"],
++                original_parameter_identities={k:v for k,v in before.items() if k.startswith("speech.")},
++                extraction=hidden_extractions[split],
++                rows=[dict(local_row=i, source_row=r["source_row"],
++                           valid_samples=r["valid_samples"],
++                           canonical_original_record_sha256=r["canonical_original_record_sha256"],
++                           pcm_prefix_sha256=r["pcm_prefix_sha256"])
++                      for i,r in enumerate(records)]), private=True)
++            private_artifacts[metadata_name] = metadata_identity
+ 
+         evidence.phase = "original_training_features"
+         cache_original("train")

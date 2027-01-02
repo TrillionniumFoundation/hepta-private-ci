@@ -6,6 +6,16 @@ use codex_hepta_learning_artifacts as art;
 use codex_hepta_learning_ledger as ledger;
 use codex_hepta_types::Digest32;
 
+#[path = "gaussian_retained_adoption.rs"]
+mod gaussian;
+
+pub use gaussian::GaussianAdoptionRefusalReasonV1;
+pub use gaussian::GaussianRetainedAdoptionErrorV1;
+pub use gaussian::GaussianRetainedAdoptionInputsV1;
+pub use gaussian::GaussianRetainedAdoptionRefusalV1;
+pub use gaussian::GaussianRetainedOwnerEvidenceV1;
+pub use gaussian::reject_gaussian_adoption_at_retained_selection_v1;
+
 /// Supplied independently by the authorized host. The host owns the rollback
 /// floor, the authenticated original update scope, the current trust distribution
 /// and the current registry view. Never derive these from the selector or file.

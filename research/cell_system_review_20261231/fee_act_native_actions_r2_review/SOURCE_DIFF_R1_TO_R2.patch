@@ -1,0 +1,1117 @@
+--- R1/ACTIONS_PLAN_R1.json
++++ R2/ACTIONS_PLAN_R2.json
+@@ -1,12 +1,12 @@
+ {
+-  "schema": "fee-act.actions-execution-plan.r1",
++  "schema": "fee-act.actions-execution-plan.r2",
+   "repository": "TrillionniumFoundation/hepta-private-ci",
+-  "workflow_path": ".github/workflows/hepta-fee-act-native-actions-r1.yml",
+-  "capsule_directory": "research/cell_system_review_20261231/fee_act_native_actions_r1",
++  "workflow_path": ".github/workflows/hepta-fee-act-native-actions-r2.yml",
++  "capsule_directory": "research/cell_system_review_20261231/fee_act_native_actions_r2",
+   "trigger": {
+     "event": "push",
+     "branch": "main",
+-    "commit_message_marker": "[ACT-NATIVE-R1-ONCE]",
++    "commit_message_marker": "[ACT-NATIVE-R2-ONCE]",
+     "manual_dispatch": false,
+     "run_attempt": 1,
+     "publication_requires_root_static_review": true,
+@@ -30,13 +30,38 @@
+       "bytes": 951996,
+       "sha256": "06cbb97cfd985a7cfab9cac7dcb951d8abcf5c10cda5eebc97d1cdd3f9822215"
+     },
+-    "four_sources_identical": [
+-      "native_common.py",
++    "new_saved_reader_scope": "Actions R1 authority retained; only new Actions R2 schema, path and service identity literals changed. All complete numerical, full-buffer, source/compiler/runtime/ELF and8633 comparisons unchanged.",
++    "three_sources_identical": [
+       "native_child.py",
+       "run_native_once.py",
+       "probe_environment.py"
+     ],
+-    "new_saved_reader_scope": "Only authority/receipt/schema changed. Complete numerical, full-buffer, source/compiler/runtime/ELF and all8633 comparisons unchanged."
++    "common_environment_delta": {
++      "schema": "fee-act.full-stream-stdlib.r2",
++      "total_bytes": 201326592,
++      "file_count": 4096,
++      "read_chunk_bytes": 1048576,
++      "initial_inventory_uses_remaining_total": true,
++      "frozen_audit_checks_original_total_before_IO": true,
++      "frozen_audit_uses_each_frozen_byte_count": true,
++      "regular_file_only_no_symlink": true,
++      "descriptor_and_path_stat_identity_before_after": true,
++      "requires_exact_EOF": true,
++      "all_bytes_SHA256": true,
++      "static_archives_not_excluded": true,
++      "original_per_file_32MiB_guard_replaced_only_for_stdlib_inventory_and_full_frozen_audit": true,
++      "mechanical_regression": {
++        "cases": 16,
++        "exit_code": 0,
++        "official_imports": 0,
++        "official_calls": 0,
++        "native_calls": 0,
++        "result": {
++          "bytes": 3792,
++          "sha256": "c355778922215c11dbc4b6e3fa0a3b98400a76dfb824c7531d822e6b9329a386"
++        }
++      }
++    }
+   },
+   "planned_calls": {
+     "assemble_program": 1,
+@@ -139,7 +164,7 @@
+       "AS_bytes": 536870912
+     },
+     "service": {
+-      "unit": "hepta-fee-act-r1-<original_run_id>-1.service",
++      "unit": "hepta-fee-act-r2-<original_run_id>-1.service",
+       "type": "exec",
+       "RemainAfterExit": true,
+       "MemoryMax": 2147483648,
+@@ -190,7 +215,7 @@
+     "native_byte_caps_not_increased": true
+   },
+   "artifact": {
+-    "name": "fee-act-native-r1-<head_sha>-<original_run_id>-1",
++    "name": "fee-act-native-r2-<head_sha>-<original_run_id>-1",
+     "upload_version": "v4",
+     "upload_sha": "ea165f8d65b6e75b540449e92b4886f43607fa02",
+     "overwrite": false,
+@@ -228,5 +253,19 @@
+     "new_official_calls": 0,
+     "new_native_calls": 0,
+     "source_construction_only": true
++  },
++  "retained_actions_R1": {
++    "source_commit": "a0dfd107ccdd9e5ce439e41afd1d2a0ba27e6ef5",
++    "probe_attempts": 1,
++    "probe_exit_code": 1,
++    "qualification_function_calls": 0,
++    "native_calls": 0,
++    "native_step": "skipped",
++    "run_conclusion": "failure",
++    "original_complete_artifact": {
++      "bytes": 3021424,
++      "sha256": "ea187169dd71d7acb278c4671e14405f0fac28e21ff660b1bda8d38f823b0583"
++    },
++    "actual_static_archive_size_not_recorded": true
+   }
+ }
+--- R1/CAPSULE_MANIFEST_R1.json
++++ R2/CAPSULE_MANIFEST_R2.json
+@@ -1 +1 @@
+-{"files":{"ACTIONS_PLAN_R1.json":{"bytes":7424,"sha256":"d3ab5a8f01841c2184078f1aa396b4e33cf96eca420c89bdc9ff20bb31a2c6c1"},"PROTOCOL_TEMPLATE_R1.json":{"bytes":9542,"sha256":"aa6be0672f8a8b92682b26f1f3d8103832edb7041c52d893088ba1642165be28"},"READER_AUTHORITY_R0_TO_R1.patch":{"bytes":11271,"sha256":"a7977cd18724f3612dc4e7710000251f116ef6346fd8657e60eecf6284503c8d"},"README_REVIEW_R1_ZH.md":{"bytes":8114,"sha256":"a70ff6feaa1a05b243f25fe57c279ed5c8f2d80f5394b610969b983e52d479eb"},"RETAINED_NATIVE_R0_CUSTODY_LOSS.json":{"bytes":3211,"sha256":"47da61e70f3a34697f95317018ac2f5fef5cd234157563d2e39147678f17b8a5"},"RETAINED_NATIVE_R0_STDOUT_FINAL.json":{"bytes":861,"sha256":"aae9dd5e70c3f700dc11f5a95ab4c55aa6e8302379610d1e804a7dd56880b2a5"},"ci/ci_common.py":{"bytes":12121,"sha256":"d9d1c7680e6b6bff085cd2a335c06337ed60050e313b31985f9f823a1286cd78"},"ci/collect_artifact.py":{"bytes":7600,"sha256":"ac3eeb808247d7e8862b9fb2c80a0270bd353b27235db51bfb03348e065dc303"},"ci/launch_actions.py":{"bytes":20560,"sha256":"e48189de969a79519a22f805204c6dcd5f8f2f08521b4c4774d169b9c767371d"},"ci/prepare_actions.py":{"bytes":9808,"sha256":"023a0f941474279c54c791528815fee13bc7f32d08edbd6abf55cbe885d4f569"},"inputs/ACTUAL_RESULT_SUMMARY_R2.json":{"bytes":6966,"sha256":"537733fd74f5a3a378fc418dc54ae373c7c0b0d5f155e9efa622ae0a8ad619a7"},"inputs/CANONICAL_CORE.json":{"bytes":171076,"sha256":"59e09865013b15fe42b765cde50be47c23dc26b307be45e21040069d86b3cde4"},"inputs/COMPILER_SOURCE_INVENTORY.json":{"bytes":57248,"sha256":"295a3c5e2dbe67aa84bbbe761a79c8460c71a049707a12a38abb22b4a095922f"},"inputs/MATHEMATICAL_EXPECTATIONS_R2.zip":{"bytes":951996,"sha256":"06cbb97cfd985a7cfab9cac7dcb951d8abcf5c10cda5eebc97d1cdd3f9822215"},"inputs/MERGE_CLOSURE_TERMINAL_R2.json":{"bytes":273,"sha256":"bf5ca42052d254ec145521f158fbeddd9ed091e1d22d079653bea25671617734"},"inputs/MERGE_REVIEW_RESULT_R2.json":{"bytes":2327,"sha256":"0f84d0a778b66e70c695a260589dfce04ac06ef8e10050879fa9d4ddb8059d78"},"inputs/PUBLIC_PROTOCOL_R2.json":{"bytes":5571,"sha256":"7913fbe18273e65ad7953bb34dc4df906fa8785332ee8fe35ab0442987ed0451"},"inputs/STATIC_CFG_BOUND_R0.json":{"bytes":26189,"sha256":"7a5fc259b41f12419239b3adcf723c55294ae6a4051c3040bda817a9e6d6bfe1"},"inputs/SUFFIX_RESULT_R2.json":{"bytes":1655,"sha256":"e1da0c6fd4ba1b3da948003a9a870a0a4dc36705c6bef03e2a067fe490bb207a"},"inputs/fee_aware_act.hepta":{"bytes":79438,"sha256":"243e6b8e156c09d95667b3de11500d7ba73d576188a126145e80e0d069ceb174"},"source/native_child.py":{"bytes":13116,"sha256":"eb416b36cf2e05a3456be371353270c719e54b0bb32628dcda7c85128888a8a1"},"source/native_common.py":{"bytes":16180,"sha256":"a5b98b31671b23ec97971ad24c604bb5c73a706377f7cff934543d58de1dde41"},"source/probe_environment.py":{"bytes":5647,"sha256":"1f5525d81a4932827ccc63d1232921b8fbebee0fc8b3943bcf8f095add7bcac0"},"source/review_saved.py":{"bytes":35477,"sha256":"5d85eb3d3421ad87f7572e5630cd4af3ff50f9e7e82548d40a1cd34fd745765c"},"source/run_native_once.py":{"bytes":17763,"sha256":"d6d8a70dc2e5188b9ea7b6791dc674225620be431fefd00db26cb023abad97ac"}},"repository":"TrillionniumFoundation/hepta-private-ci","schema":"fee-act.actions-source-capsule.r1"}
++{"files":{"ACTIONS_PLAN_R2.json":{"bytes":8924,"sha256":"8414465f667941211f021f01c0fe08b7fa0b2f4ba0962a866685956f49ead65a"},"ci/ci_common.py":{"bytes":12121,"sha256":"16fdd7cdc46ab247ba4f90354b81ba76577af2cbd0729c3ca13c9f173fb0e239"},"ci/collect_artifact.py":{"bytes":7600,"sha256":"7f8751682419b1d62d54529560b43cf58997bf95ba57d53172f46fab6458893b"},"ci/launch_actions.py":{"bytes":20560,"sha256":"93da57ad8f81dd4be526fb4d044d7c243d4b5f2bbd62fbd5071625dea4df7780"},"ci/prepare_actions.py":{"bytes":9808,"sha256":"eb1519439c2b3f24b31b7e7c6a8bcb9a052b2033ad1e2f7c5d3a52e036e127a1"},"inputs/ACTUAL_RESULT_SUMMARY_R2.json":{"bytes":6966,"sha256":"537733fd74f5a3a378fc418dc54ae373c7c0b0d5f155e9efa622ae0a8ad619a7"},"inputs/CANONICAL_CORE.json":{"bytes":171076,"sha256":"59e09865013b15fe42b765cde50be47c23dc26b307be45e21040069d86b3cde4"},"inputs/COMPILER_SOURCE_INVENTORY.json":{"bytes":57248,"sha256":"295a3c5e2dbe67aa84bbbe761a79c8460c71a049707a12a38abb22b4a095922f"},"inputs/fee_aware_act.hepta":{"bytes":79438,"sha256":"243e6b8e156c09d95667b3de11500d7ba73d576188a126145e80e0d069ceb174"},"inputs/MATHEMATICAL_EXPECTATIONS_R2.zip":{"bytes":951996,"sha256":"06cbb97cfd985a7cfab9cac7dcb951d8abcf5c10cda5eebc97d1cdd3f9822215"},"inputs/MERGE_CLOSURE_TERMINAL_R2.json":{"bytes":273,"sha256":"bf5ca42052d254ec145521f158fbeddd9ed091e1d22d079653bea25671617734"},"inputs/MERGE_REVIEW_RESULT_R2.json":{"bytes":2327,"sha256":"0f84d0a778b66e70c695a260589dfce04ac06ef8e10050879fa9d4ddb8059d78"},"inputs/PUBLIC_PROTOCOL_R2.json":{"bytes":5571,"sha256":"7913fbe18273e65ad7953bb34dc4df906fa8785332ee8fe35ab0442987ed0451"},"inputs/STATIC_CFG_BOUND_R0.json":{"bytes":26189,"sha256":"7a5fc259b41f12419239b3adcf723c55294ae6a4051c3040bda817a9e6d6bfe1"},"inputs/SUFFIX_RESULT_R2.json":{"bytes":1655,"sha256":"e1da0c6fd4ba1b3da948003a9a870a0a4dc36705c6bef03e2a067fe490bb207a"},"PROTOCOL_TEMPLATE_R2.json":{"bytes":11376,"sha256":"af026f60cd99a5e327f531ecd214c6c64417beb61cfe38327a6324b1d9d4680c"},"READER_AUTHORITY_R0_TO_R1.patch":{"bytes":11271,"sha256":"a7977cd18724f3612dc4e7710000251f116ef6346fd8657e60eecf6284503c8d"},"README_REVIEW_R2_ZH.md":{"bytes":10210,"sha256":"5b8670aba384cfccacec6f407e169e70dceed77b233c6414705dad33a6d13508"},"REGRESSION_CLOSED_R1.json":{"bytes":119,"sha256":"16530ece29a1f1d2ba7b3ec9a90d7ddccad7cf45fb8c624e30f7f8b647973b0d"},"REGRESSION_PROTOCOL_R1_PUBLIC.json":{"bytes":2626,"sha256":"6007a4357854b1de071f6397a536ddc1cd4748c5aedc504f93ff1a637ee0ec02"},"REGRESSION_RESULT_R1.json":{"bytes":3792,"sha256":"c355778922215c11dbc4b6e3fa0a3b98400a76dfb824c7531d822e6b9329a386"},"RETAINED_ACTIONS_R1_PROBE_REJECTION.json":{"bytes":2335,"sha256":"33b7c1d84ef6b416c722402770277853bc714b110f89a0aea70a8731b92494df"},"RETAINED_ACTIONS_R1_PROBE_STDERR_SANITIZED.txt":{"bytes":887,"sha256":"bc0b6577c242d90abde933c780628d229bec0888b0073f16ca42aa7d456c84b0"},"RETAINED_NATIVE_R0_CUSTODY_LOSS.json":{"bytes":3211,"sha256":"47da61e70f3a34697f95317018ac2f5fef5cd234157563d2e39147678f17b8a5"},"RETAINED_NATIVE_R0_STDOUT_FINAL.json":{"bytes":861,"sha256":"aae9dd5e70c3f700dc11f5a95ab4c55aa6e8302379610d1e804a7dd56880b2a5"},"RETAINED_REGRESSION_RESULT_R0.json":{"bytes":3258,"sha256":"f1d470d226bfc6cb79a9e8a6ec9e428b3a14c06e6e9a8cbbb530bf3d99aefa6d"},"source/native_child.py":{"bytes":13116,"sha256":"eb416b36cf2e05a3456be371353270c719e54b0bb32628dcda7c85128888a8a1"},"source/native_common.py":{"bytes":18599,"sha256":"0c16f9790cead7ed3c3e0a6d62f43fd715db6c1d570fa85816c60671b962d555"},"source/probe_environment.py":{"bytes":5647,"sha256":"1f5525d81a4932827ccc63d1232921b8fbebee0fc8b3943bcf8f095add7bcac0"},"source/review_saved.py":{"bytes":35477,"sha256":"50b792d5f5b72f1d2bd226fbf47f31326f51a762a4edb6cfd069da7c1b4ce29c"},"source/run_native_once.py":{"bytes":17763,"sha256":"d6d8a70dc2e5188b9ea7b6791dc674225620be431fefd00db26cb023abad97ac"},"STDLIB_COMPLETE_INVENTORY_R1_TO_R2.patch":{"bytes":4624,"sha256":"d4cf8fa094c5d186f57ac3270d21e485f39eb65f137a8aa7d5d939875b709821"}},"repository":"TrillionniumFoundation/hepta-private-ci","schema":"fee-act.actions-source-capsule.r2"}
+--- R1/PROTOCOL_TEMPLATE_R1.json
++++ R2/PROTOCOL_TEMPLATE_R2.json
+@@ -206,6 +206,20 @@
+       "raw_custody_lost": true,
+       "saved_reader_dispatches": 0,
+       "qualification_accepted": false
++    },
++    "previous_actions_R1": {
++      "source_commit": "a0dfd107ccdd9e5ce439e41afd1d2a0ba27e6ef5",
++      "probe_attempts": 1,
++      "probe_exit_code": 1,
++      "qualification_function_calls": 0,
++      "native_calls": 0,
++      "native_step": "skipped",
++      "run_conclusion": "failure",
++      "original_complete_artifact": {
++        "bytes": 3021424,
++        "sha256": "ea187169dd71d7acb278c4671e14405f0fac28e21ff660b1bda8d38f823b0583"
++      },
++      "actual_static_archive_size_not_recorded": true
+     }
+   },
+   "acceptance": {
+@@ -241,16 +255,18 @@
+     "archive_not_guaranteed_after_original_wall_or_byte_exhaustion": true
+   },
+   "storage_revision": {
+-    "schema": "fee-act.actions-storage-revision.r1",
++    "schema": "fee-act.actions-storage-revision.r2",
+     "previous_native_R0": "Actual original terminal0; complete native raw archive lost before persistence; saved-reader0; qualification rejected.",
+     "new_qualification_is_not_recovery": true,
+-    "original_math_and_4_native_controller_sources_unchanged": true,
+     "old_local_EXEC_authority_is_not_reused": true,
+     "fresh_environment_before_first_native_entry": true,
+-    "environment_does_not_adapt_sample_count_or_budgets": true
++    "environment_does_not_adapt_sample_count_or_budgets": true,
++    "original_math_and_three_native_controller_sources_unchanged": true,
++    "modified_common_scope": "stdlib inventory and frozen-catalog full-file streaming audit only; original 192 MiB total and4096 files, exact hashes, no omitted archive files",
++    "previous_actions_R1": "Original environment probe exit1 at32 MiB per-file guard; native step skipped; original artifact complete; this R2 is a distinct new attempt, not a retry of original run identity."
+   },
+   "actions_cgroup_guard": {
+-    "unit": "hepta-fee-act-r1-<original_run_id>-1.service",
++    "unit": "hepta-fee-act-r2-<original_run_id>-1.service",
+     "type": "exec",
+     "RemainAfterExit": true,
+     "MemoryMax": 2147483648,
+@@ -265,5 +281,31 @@
+     "same_invocation_before_and_after": true,
+     "stopped_after_original_main_zero_and_cgroup_empty": true,
+     "escape_by_privileged_host_not_proven": true
++  },
++  "environment_inventory_revision": {
++    "schema": "fee-act.full-stream-stdlib.r2",
++    "total_bytes": 201326592,
++    "file_count": 4096,
++    "read_chunk_bytes": 1048576,
++    "initial_inventory_uses_remaining_total": true,
++    "frozen_audit_checks_original_total_before_IO": true,
++    "frozen_audit_uses_each_frozen_byte_count": true,
++    "regular_file_only_no_symlink": true,
++    "descriptor_and_path_stat_identity_before_after": true,
++    "requires_exact_EOF": true,
++    "all_bytes_SHA256": true,
++    "static_archives_not_excluded": true,
++    "original_per_file_32MiB_guard_replaced_only_for_stdlib_inventory_and_full_frozen_audit": true,
++    "mechanical_regression": {
++      "cases": 16,
++      "exit_code": 0,
++      "official_imports": 0,
++      "official_calls": 0,
++      "native_calls": 0,
++      "result": {
++        "bytes": 3792,
++        "sha256": "c355778922215c11dbc4b6e3fa0a3b98400a76dfb824c7531d822e6b9329a386"
++      }
++    }
+   }
+ }
+--- R1/README_REVIEW_R1_ZH.md
++++ R2/README_REVIEW_R2_ZH.md
+@@ -1,18 +1,26 @@
+-# ACT 原生资格：Actions 存储修订 R1（执行前冻结）
++# ACT 原生资格：Actions 环境清单修订 R2（执行前冻结）
+ 
+ ## 当前结论与历史边界
+ 
+-本目录只准备一个新的 GitHub Actions 资格身份，尚未触发工作流、环境探测、官方编译或原生调用。它沿用已经冻结的 8,633 条数学预期，改变的是运行控制与原件保存位置。
++本目录准备独立的 GitHub Actions R2 资格身份，当前尚未触发 R2 工作流、环境 probe、官方资格函数或 native。原 8,633 条数学预期与数值源码保留；本轮修复 stdlib 清单生成及冻结清单复核的完整文件读取。新路径、schema 和工作流形成独立操作身份。
+ 
+-此前本地 native R0 的原工具终态为 exit 0，stdout FINAL 报告了 8,633 次返回和完整 ZIP 的身份；执行器随后重置，唯一完整 raw 副本在进入持久保存前丢失。R0 的独立保存件读者调用为 0，所以 R0 **整体资格不接受**。存活的终态与请求已另行私密保存，公开摘要与原 stdout FINAL 留在本目录。这里不依据期望值重建已丢失的实际返回，也不把 R1 叫作 R0 的恢复。
++此前本地 native R0 的原工具终态为 exit 0，stdout FINAL 报告了 8,633 次返回和完整 ZIP 的身份；执行器随后重置，唯一完整 raw 副本在进入持久保存前丢失。R0 的独立保存件读者调用为 0，所以 R0 **整体资格不接受**。存活的终态与请求已另行私密保存，公开摘要与原 stdout FINAL 留在本目录。这里不依据期望值重建已丢失的实际返回，也不把 R2 叫作 R0 的恢复。
+ 
+ 数学 R0 曾在完整 8,436 行之后超时，额外进入的 bigint/limb 成本与缺失 runtime-after 保留。数学 suffix R1 未执行；实际 suffix R2 只补 197 行，再独立合并得到 8,633 行。这些既有数学来源完全不重算。
++
++## 原 Actions R1 失败与本轮窄修
++
++原 R1 的环境 probe 实际进入一次并 exit 1。stdlib_inventory 先通过普通文件检查，再在 config-3.12-x86_64-linux-gnu/libpython3.12.a 的 32 MiB 逐文件门拒绝。原 stderr 没有记录该文件精确长度，此处不猜测大小。官方模块已加载，但 assemble/verify/emit/compile 等资格函数及 native 调用均为 0；native step 被跳过，job/run 为 failure。原 3,021,424 字节 artifact 的 CRC、72 个 payload SHA 及整体 SHA 均已核验，完整原件另存私密 Library。
++
++本轮保留全部普通 stdlib 文件，包括静态归档。初始清单使用剩余的原 192 MiB 总预算，以至多 1 MiB 块完整 SHA256；冻结清单复核先核全部条目的精确类型、4,096 文件数和原总额，再按各自冻结长度完整读取。两端都要求非 symlink 的普通文件、fd 与路径的 dev/inode/size/mtime/ctime 前后相同以及精确 EOF。旧 read_regular 和其他读取门不变，CPU、墙钟、地址空间、样本和原生 64/66 MiB 输出限额不变。
++
++最初仅修 inventory 的版本做过 14 项纯文件回归并 exit 0；主审随后发现 audit_environment 保留旧 32 MiB 循环，所以该结果不能认证完整链。保留原版本后，完整修订另做一次 16 项回归，exit 0、CPU 3.045196964 秒、墙钟 2.8970364309934666 秒。合成 33 MiB+7 字节文件覆盖 inventory→规范 JSON 冻结→两文件完整 audit、分别修改任一文件但保持长度、两处总额拒绝、文件数、链接、读取中变更和精确 EOF。仅导入两个控制模块，official import/call、候选算术、native、样本及拟合均为 0。这没有测量原托管 .a，也没有证明新环境必然满足原总额；实际 probe 仍可明确拒绝。
+ 
+ ## 保持不变的计算
+ 
+ - 原 Core：79,438 字节，SHA256 243e6b8e156c09d95667b3de11500d7ba73d576188a126145e80e0d069ceb174。
+ - 原合并数学 ZIP：951,996 字节，SHA256 06cbb97cfd985a7cfab9cac7dcb951d8abcf5c10cda5eebc97d1cdd3f9822215。
+-- 原 native_common、native_child、run_native_once、probe_environment 四份源码逐字保留。
++- 原 native_child、run_native_once、probe_environment 三份源码逐字保留。native_common 只补完整流式哈希和冻结 stdlib 清单复核；不改 ACT 算法、ABI、数值读者或 native 调用流程。
+ - 原编译器固定 TrillionniumFoundation/Hepta@dc7c2d68440cc030426054e19665b6f20a85290a 的 250 个文件、3,820,564 字节；包含 245 个 Python 文件、四份 ABI JSON 与 pyproject。每份原 Git blob、SHA256、长度都要核对，完整投影另设只读目录。
+ - 唯一计划：assemble 1、verify 5、emit 2、compile 1、build 0、GNU ld 进程 2；原生 8,633 次，预期 success 8,591、Core refusal 39、ABI extent 2、ABI alias 1、uncertain 0。
+ - 原有限面板为 8,525 个保存概率/费用对、3 个真实 forecast 原八字节各配五费得到的 15 项、51 个有限数值边界、39 个 Core 拒绝、3 个 ABI 项。没有新轨迹、拟合、风险校准、VM 或 owner 调用。
+@@ -38,7 +46,7 @@
+ 
+ ## 独立保存件读者
+ 
+-R1 读者将 R0 的本地 unified-exec receipt 检查换为真实 Actions/systemd 的 authority 检查。没有制造一个不存在的本地工具退出码。它独立解析实际 stdout、systemctl 原始文本、pidfd/cgroup 观察和原请求，再保留原读者的所有数值部分：
++沿用 R1 已审的 Actions/systemd authority 读者，仅更新当前操作的 schema、工作流、服务与结果文件名。原 R0 unified-exec 回执保持历史身份。没有制造一个不存在的本地工具退出码。它独立解析实际 stdout、systemctl 原始文本、pidfd/cgroup 观察和原请求，再保留原读者的所有数值部分：
+ 
+ - 原数学 ZIP 与 8,633 个唯一连续 ordinal；
+ - 全部 17+17 片 intent/return、每次全部 owned buffer 与 redzone；
+@@ -57,7 +65,7 @@
+ 
+ 上传使用固定 upload-artifact v4 commit，overwrite=false、if-no-files-found=error、compression-level=0、retention=14 days。上传成功后仍须外部取得原 GitHub run/job/attempt/source commit 及唯一 artifact 身份，下载完整 artifact，核 provider digest、外层 manifest 的全部字节与 namespace、内层原 ZIP SHA/CRC/全部成员，再核原 saved-reader 的完整输出。工作流全部必须步骤及原 job/run 必须 success。仅 FINAL、CLOSED、上传链接或 job 中自报 passed 都不能独自构成验收。
+ 
+-R1 使用 main 上的专属 push 路径和明确 commit 标记 [ACT-NATIVE-R1-ONCE]；run_attempt 必须为 1，没有 workflow_dispatch。任何后续结果发布写入不同目录，避免无意重复触发同一门。原件出现 UNKNOWN 或失败后，不改参数、不自动重跑。
++R2 使用 main 上的新专属 push 路径和明确 commit 标记 [ACT-NATIVE-R2-ONCE]；run_attempt 必须为 1，没有 workflow_dispatch。任何后续结果发布写入不同目录，避免无意重复触发同一门。原件出现 UNKNOWN 或失败后，不改参数、不自动重跑。
+ 
+ ## 资格的限度
+ 
+--- R1/ci/ci_common.py
++++ R2/ci/ci_common.py
+@@ -1,4 +1,4 @@
+-"""Bounded custody and control helpers for the one Actions R1 qualification.
++"""Bounded custody and control helpers for the one Actions R2 qualification.
+ 
+ This module never imports Hepta or a numerical candidate. It records only a
+ fixed allowlist of Actions context fields, never the ambient environment.
+@@ -18,8 +18,8 @@
+ MiB = 1 << 20
+ REPOSITORY = "TrillionniumFoundation/hepta-private-ci"
+ OFFICIAL_REVISION = "dc7c2d68440cc030426054e19665b6f20a85290a"
+-WORKFLOW = ".github/workflows/hepta-fee-act-native-actions-r1.yml"
+-CAPSULE = "research/cell_system_review_20261231/fee_act_native_actions_r1"
++WORKFLOW = ".github/workflows/hepta-fee-act-native-actions-r2.yml"
++CAPSULE = "research/cell_system_review_20261231/fee_act_native_actions_r2"
+ INDEX_PIN = {"bytes": 57248, "sha256":
+              "295a3c5e2dbe67aa84bbbe761a79c8460c71a049707a12a38abb22b4a095922f"}
+ 
+@@ -142,14 +142,14 @@
+ 
+ def verify_capsule(capsule, wanted_sha):
+     capsule = Path(capsule)
+-    manifest_raw = read(capsule / "CAPSULE_MANIFEST_R1.json", MiB)
++    manifest_raw = read(capsule / "CAPSULE_MANIFEST_R2.json", MiB)
+     need(pin(manifest_raw)["sha256"] == wanted_sha, "reviewed capsule manifest")
+     manifest = strict(manifest_raw)
+-    need(manifest["schema"] == "fee-act.actions-source-capsule.r1" and
++    need(manifest["schema"] == "fee-act.actions-source-capsule.r2" and
+          manifest["repository"] == REPOSITORY, "capsule identity")
+     rows = manifest["files"]
+     need(type(rows) is dict and len(rows) <= 40, "bounded fixed capsule")
+-    check_namespace(capsule, set(rows) | {"CAPSULE_MANIFEST_R1.json"})
++    check_namespace(capsule, set(rows) | {"CAPSULE_MANIFEST_R2.json"})
+     for name, identity in rows.items():
+         need(pin(read(capsule / relative(name))) == identity, "capsule file: " + name)
+     return manifest_raw, manifest
+@@ -180,7 +180,7 @@
+     root = Path(os.environ["RUNNER_TEMP"])
+     need(root.is_absolute() and root.resolve() == root and
+          stat.S_ISDIR(root.lstat().st_mode), "ordinary runner temporary root")
+-    return root / ("hepta-fee-act-native-actions-r1-" +
++    return root / ("hepta-fee-act-native-actions-r2-" +
+                    value["run_id"] + "-" + value["run_attempt"])
+ 
+ 
+--- R1/ci/collect_artifact.py
++++ R2/ci/collect_artifact.py
+@@ -23,7 +23,7 @@
+ 
+ def bootstrap():
+     capsule = Path(sys.argv[1]).resolve()
+-    raw = (capsule / "CAPSULE_MANIFEST_R1.json").read_bytes()
++    raw = (capsule / "CAPSULE_MANIFEST_R2.json").read_bytes()
+     if len(raw) > 1 << 20 or hashlib.sha256(raw).hexdigest() != sys.argv[2]:
+         raise ValueError("reviewed capsule manifest")
+     data = json.loads(raw)
+@@ -111,7 +111,7 @@
+             copy_one(late, "native/late_raw_FAILURE.json")
+     else:
+         copy_tree(work / "native/raw", "native/partial_raw")
+-    for name in ("PREPARATION_FAILURE.json", "CONTROLLER_FAILURE_R1.json"):
++    for name in ("PREPARATION_FAILURE.json", "CONTROLLER_FAILURE_R2.json"):
+         if (work / name).exists():
+             copy_one(work / name, name)
+     for name in ("control", "probe", "saved_reader", "frozen"):
+@@ -119,15 +119,15 @@
+     copy_tree(capsule, "published_capsule")
+     workflow = Path(os.environ["GITHUB_WORKSPACE"]) / C.WORKFLOW
+     copy_one(workflow, "published_workflow.yml", 1 << 20)
+-    passed = (work / "control/IN_JOB_CLOSURE_R1.json").exists()
++    passed = (work / "control/IN_JOB_CLOSURE_R2.json").exists()
+     errors = [name for name in FILES if "FAILURE" in name]
+     if passed:
+-        closure = C.strict(C.read(work / "control/IN_JOB_CLOSURE_R1.json"))
++        closure = C.strict(C.read(work / "control/IN_JOB_CLOSURE_R2.json"))
+         C.need(archive["complete"] and not errors and closure["actions"] == actions and
+                closure["original_archive"] == archive["archive"] and
+                closure["status"] == "passed_in_job", "in-job closure and full original custody")
+     custody = {
+-        "schema": "fee-act.actions-artifact-custody.r1", "actions": actions,
++        "schema": "fee-act.actions-artifact-custody.r2", "actions": actions,
+         "source_manifest": C.pin(manifest_raw), "original_archive": archive,
+         "in_job_closure_observed": passed, "retained_failure_paths": errors,
+         "new_native_calls": 0, "new_reference_calls": 0, "new_samples": 0,
+@@ -137,14 +137,14 @@
+         "CPU_seconds": time.process_time(), "wall_seconds": time.monotonic() - START}
+     custody_raw = C.encode(custody)
+     complete_files = dict(FILES)
+-    complete_files["ARTIFACT_CUSTODY_R1.json"] = C.pin(custody_raw)
+-    outer_manifest = {"schema": "fee-act.actions-artifact-manifest.r1",
++    complete_files["ARTIFACT_CUSTODY_R2.json"] = C.pin(custody_raw)
++    outer_manifest = {"schema": "fee-act.actions-artifact-manifest.r2",
+                       "actions": actions, "files": complete_files}
+     manifest_raw = C.encode(outer_manifest)
+     C.need(TOTAL + len(custody_raw) + len(manifest_raw) <= CAP and
+            len(complete_files) + 1 <= 4096, "complete artifact including final metadata cap")
+-    FILES["ARTIFACT_CUSTODY_R1.json"] = C.write_new(DEST / "ARTIFACT_CUSTODY_R1.json", custody_raw)
+-    C.write_new(DEST / "ARTIFACT_MANIFEST_R1.json", manifest_raw, 4 << 20)
++    FILES["ARTIFACT_CUSTODY_R2.json"] = C.write_new(DEST / "ARTIFACT_CUSTODY_R2.json", custody_raw)
++    C.write_new(DEST / "ARTIFACT_MANIFEST_R2.json", manifest_raw, 4 << 20)
+     for folder in sorted((p for p in DEST.rglob("*") if p.is_dir()), reverse=True):
+         C.fsync_dir(folder)
+     C.fsync_dir(DEST)
+@@ -160,7 +160,7 @@
+     except BaseException as exc:
+         if C is not None and DEST is not None:
+             try:
+-                C.save(DEST / "ARTIFACT_COLLECTION_FAILURE_R1.json",
++                C.save(DEST / "ARTIFACT_COLLECTION_FAILURE_R2.json",
+                        {"type": type(exc).__name__, "message": str(exc),
+                         "traceback": traceback.format_exc(), "copied_files": FILES,
+                         "copied_bytes": TOTAL, "native_calls": 0})
+--- R1/ci/launch_actions.py
++++ R2/ci/launch_actions.py
+@@ -31,7 +31,7 @@
+ 
+ def bootstrap():
+     capsule = Path(sys.argv[1]).resolve()
+-    raw = (capsule / "CAPSULE_MANIFEST_R1.json").read_bytes()
++    raw = (capsule / "CAPSULE_MANIFEST_R2.json").read_bytes()
+     if len(raw) > 1 << 20 or hashlib.sha256(raw).hexdigest() != sys.argv[2]:
+         raise ValueError("reviewed capsule manifest")
+     manifest = json.loads(raw)
+@@ -154,8 +154,8 @@
+ def run_native(protocol, protocol_pin, binding):
+     global PIDFD
+     actions = STATE["actions"]
+-    STATE["unit"] = "hepta-fee-act-r1-" + actions["run_id"] + "-1"
+-    STATE["description"] = "Hepta ACT R1 " + actions["run_id"] + " " + protocol_pin["sha256"]
++    STATE["unit"] = "hepta-fee-act-r2-" + actions["run_id"] + "-1"
++    STATE["description"] = "Hepta ACT R2 " + actions["run_id"] + " " + protocol_pin["sha256"]
+     STATE["cgroup"] = "/system.slice/" + STATE["unit"] + ".service"
+     absent = show("unit_before_creation")
+     STATE["unit_before_creation"] = absent
+@@ -166,16 +166,16 @@
+                    binding["environment_python_path"], "-I", "-S", "-B",
+                    str(frozen / "source/run_native_once.py"), str(frozen),
+                    protocol_pin["sha256"]]
+-    execution = {"schema": "fee-act.actions-native-process-request.r1",
++    execution = {"schema": "fee-act.actions-native-process-request.r2",
+                  "operation_key": protocol["operation_key"], "protocol": protocol_pin,
+                  "native_argv": native_argv, "cwd": str(WORK),
+                  "actions": actions, "environment": STATE["environment"],
+                  "automatic_retries": 0}
+     STATE["execution_request"] = execution
+     STATE["execution_request_pin"] = C.save(
+-        WORK / "control/ORIGINAL_NATIVE_REQUEST_R1.private.json", execution)
++        WORK / "control/ORIGINAL_NATIVE_REQUEST_R2.private.json", execution)
+     STATE["execution_request_original_text"] = C.read(
+-        WORK / "control/ORIGINAL_NATIVE_REQUEST_R1.private.json").decode("ascii")
++        WORK / "control/ORIGINAL_NATIVE_REQUEST_R2.private.json").decode("ascii")
+     for name in ("NATIVE_STDOUT.txt", "NATIVE_STDERR.txt"):
+         C.write_new(WORK / "control" / name, b"")
+     properties = {
+@@ -197,7 +197,7 @@
+     service_argv.extend(native_argv)
+     STATE["service_start_argv"] = service_argv
+     STATE["service_properties"] = properties
+-    C.save(WORK / "control/SERVICE_DISPATCH_INTENT_R1.private.json",
++    C.save(WORK / "control/SERVICE_DISPATCH_INTENT_R2.private.json",
+            {"actions": actions, "argv": service_argv, "original_request": execution,
+             "unit_absent_observation": absent, "automatic_retries": 0})
+     STATE["service_start_attempted"] = True
+@@ -272,7 +272,7 @@
+             except BaseException as cleanup_error:
+                 STATE["service_cleanup_error"] = {
+                     "type": type(cleanup_error).__name__, "message": str(cleanup_error)}
+-                C.save(WORK / "control/SERVICE_CLEANUP_FAILURE_R1.json",
++                C.save(WORK / "control/SERVICE_CLEANUP_FAILURE_R2.json",
+                        STATE["service_cleanup_error"])
+         if PIDFD is not None:
+             os.close(PIDFD)
+@@ -290,10 +290,10 @@
+     WORK = C.work_path(actions)
+     C.need(WORK.is_dir(), "existing original preparation")
+     control = WORK / "control"
+-    C.write_new(control / "NATIVE_DISPATCH_LOCK_R1", b"one original native attempt\n")
+-    binding_raw = C.read(control / "PREEXECUTION_BINDING_R1.private.json")
++    C.write_new(control / "NATIVE_DISPATCH_LOCK_R2", b"one original native attempt\n")
++    binding_raw = C.read(control / "PREEXECUTION_BINDING_R2.private.json")
+     binding = C.strict(binding_raw)
+-    prepared = C.strict(C.read(control / "PREPARATION_CLOSED_R1.json"))
++    prepared = C.strict(C.read(control / "PREPARATION_CLOSED_R2.json"))
+     C.need(prepared["binding"] == C.pin(binding_raw) and binding["actions"] == actions and
+            binding["source_manifest"] == C.pin(manifest_raw) and
+            binding["native_calls_so_far"] == binding["official_function_calls_so_far"] == 0,
+@@ -313,7 +313,7 @@
+            "frozen actual environment bytes")
+     environment = C.strict(env_raw)
+     binding["environment_python_path"] = environment["observation"]["python"]["path"]
+-    STATE.update({"schema": "fee-act.actions-original-native-control.r1", "actions": actions,
++    STATE.update({"schema": "fee-act.actions-original-native-control.r2", "actions": actions,
+                   "tools": binding["control_tools"],
+                   "environment": binding["native_process_environment"],
+                   "protocol": protocol_pin, "invocation": None,
+@@ -330,7 +330,7 @@
+                 text = C.read(path, 1 << 20).decode("utf-8")
+                 STATE["native_" + prefix.lower() + "_text"] = text
+                 STATE["native_" + prefix.lower() + "_pin"] = C.pin(text.encode("utf-8"))
+-        C.save(control / "ORIGINAL_NATIVE_CONTROL_R1.private.json", STATE, 4 << 20)
++        C.save(control / "ORIGINAL_NATIVE_CONTROL_R2.private.json", STATE, 4 << 20)
+     final_path = WORK / "native/FINAL.json"
+     final_raw = C.read(final_path, 4 << 20)
+     final = C.strict(final_raw)
+@@ -343,13 +343,13 @@
+     C.need(C.pin(C.read(archive_path, 66 << 20)) == final["archive"]["archive"],
+            "original complete archive identity before independent reader")
+     request = {
+-        "schema": "fee-act.native-actions-saved-review-request.r1",
+-        "original_control": str(control / "ORIGINAL_NATIVE_CONTROL_R1.private.json"),
+-        "original_control_pin": C.pin(C.read(control / "ORIGINAL_NATIVE_CONTROL_R1.private.json")),
++        "schema": "fee-act.native-actions-saved-review-request.r2",
++        "original_control": str(control / "ORIGINAL_NATIVE_CONTROL_R2.private.json"),
++        "original_control_pin": C.pin(C.read(control / "ORIGINAL_NATIVE_CONTROL_R2.private.json")),
+         "original_final": str(final_path), "original_final_pin": C.pin(final_raw),
+         "original_archive": str(archive_path), "original_archive_pin": final["archive"]["archive"],
+         "output": str(WORK / "saved_reader")}
+-    request_path = control / "SAVED_READER_REQUEST_R1.private.json"
++    request_path = control / "SAVED_READER_REQUEST_R2.private.json"
+     request_pin = C.save(request_path, request)
+     reader_argv = [tool("timeout"), "--signal=TERM", "--kill-after=3s", "75s",
+                    binding["environment_python_path"], "-I", "-S", "-B",
+@@ -359,7 +359,7 @@
+         env=STATE["environment"], cwd=WORK, cap=1 << 20)
+     C.need(result["exit_code"] == 0 and stderr == b"" and
+            not (WORK / "saved_reader/FAILURE.json").exists(), "actual independent reader terminal")
+-    review_raw = C.read(WORK / "saved_reader/SAVED_REVIEW_RESULT_R1.json", 4 << 20)
++    review_raw = C.read(WORK / "saved_reader/SAVED_REVIEW_RESULT_R2.json", 4 << 20)
+     review = C.strict(review_raw)
+     closed = C.strict(C.read(WORK / "saved_reader/CLOSED.json"))
+     C.need(review["status"] == "passed" and closed["result"] == C.pin(review_raw) and
+@@ -370,7 +370,7 @@
+     for name, wanted in protocol["files"].items():
+         C.need(C.pin(C.read(frozen / name)) == wanted, "immutable frozen sources after reader")
+     final_gate = {
+-        "schema": "fee-act.actions-in-job-closure.r1", "status": "passed_in_job",
++        "schema": "fee-act.actions-in-job-closure.r2", "status": "passed_in_job",
+         "actions": actions, "source_manifest": C.pin(manifest_raw), "protocol": protocol_pin,
+         "original_archive": final["archive"]["archive"], "original_final": C.pin(final_raw),
+         "original_control": request["original_control_pin"], "reader_result": C.pin(review_raw),
+@@ -379,7 +379,7 @@
+         "R0_raw_custody_lost_and_not_accepted": True, "automatic_retries": 0,
+         "control_CPU_seconds": time.process_time(),
+         "control_wall_seconds": time.monotonic() - START}
+-    C.save(control / "IN_JOB_CLOSURE_R1.json", final_gate)
++    C.save(control / "IN_JOB_CLOSURE_R2.json", final_gate)
+     C.fsync_dir(control)
+     C.fsync_dir(WORK)
+     C.need(time.monotonic() - START < 410, "control wall after original reader and custody")
+@@ -392,7 +392,7 @@
+     except BaseException as exc:
+         if C is not None and WORK is not None:
+             try:
+-                C.save(WORK / "CONTROLLER_FAILURE_R1.json",
++                C.save(WORK / "CONTROLLER_FAILURE_R2.json",
+                        {"type": type(exc).__name__, "message": str(exc),
+                         "traceback": traceback.format_exc(), "last_control_state": STATE})
+             except BaseException:
+--- R1/ci/prepare_actions.py
++++ R2/ci/prepare_actions.py
+@@ -15,7 +15,7 @@
+ 
+ def bootstrap():
+     capsule = Path(sys.argv[1]).resolve()
+-    raw = (capsule / "CAPSULE_MANIFEST_R1.json").read_bytes()
++    raw = (capsule / "CAPSULE_MANIFEST_R2.json").read_bytes()
+     if len(raw) > 1 << 20 or hashlib.sha256(raw).hexdigest() != sys.argv[2]:
+         raise ValueError("reviewed capsule manifest")
+     manifest = json.loads(raw)
+@@ -38,7 +38,7 @@
+     WORK.mkdir(mode=0o700)
+     control = WORK / "control"
+     control.mkdir(mode=0o700)
+-    C.save(control / "ACTIONS_CONTEXT_R1.json", actions)
++    C.save(control / "ACTIONS_CONTEXT_R2.json", actions)
+     C.need(shutil.disk_usage(WORK).free >= 512 << 20, "original 512 MiB free-space gate")
+     C.need(Path(sys.argv[3]).is_absolute(), "fixed official checkout path")
+     upstream = Path(sys.argv[3]).resolve()
+@@ -48,7 +48,7 @@
+         path = Path(shutil.which(name, path=env["PATH"]) or "").resolve()
+         C.need(path.is_file(), "existing ordinary control tool: " + name)
+         tools[name] = {"path": str(path), **C.pin(C.read(path, 64 << 20))}
+-    C.save(control / "CONTROL_TOOLS_R1.json", tools)
++    C.save(control / "CONTROL_TOOLS_R2.json", tools)
+     result, stdout, stderr = C.run_control(
+         [tools["git"]["path"], "-C", str(upstream), "rev-parse", "HEAD"],
+         control / "commands", "official_revision", 5, env=env)
+@@ -65,7 +65,7 @@
+     frozen = WORK / "frozen"
+     frozen.mkdir(mode=0o700)
+     files = dict(manifest["files"])
+-    files["CAPSULE_MANIFEST_R1.json"] = C.pin(manifest_raw)
++    files["CAPSULE_MANIFEST_R2.json"] = C.pin(manifest_raw)
+     for name, wanted in sorted(files.items()):
+         raw = C.read(capsule / C.relative(name))
+         C.need(C.pin(raw) == wanted, "source transfer identity")
+@@ -91,19 +91,19 @@
+         (compiler / name).chmod(0o444)
+     C.write_new(compiler / "SOURCE_COMPLETE_READBACK.json", index_raw)
+     C.check_namespace(compiler, [r["path"] for r in rows] + ["SOURCE_COMPLETE_READBACK.json"])
+-    plan = {"schema": "fee-act.native-environment-plan.r1",
++    plan = {"schema": "fee-act.native-environment-plan.r2",
+             "files": files, "compiler_source_root": str(compiler),
+             "output": str(WORK / "probe"),
+             "candidate_calls": 0, "official_function_calls": 0,
+             "native_calls": 0, "VM_calls": 0}
+-    plan_path = control / "ENVIRONMENT_PROBE_PLAN_R1.private.json"
++    plan_path = control / "ENVIRONMENT_PROBE_PLAN_R2.private.json"
+     plan_pin = C.save(plan_path, plan)
+     python = str(Path(sys.executable).resolve())
+     argv = [tools["timeout"]["path"], "--signal=TERM", "--kill-after=3s", "27s",
+             python, "-I", "-S", "-B", str(frozen / "source/probe_environment.py"),
+             str(frozen), str(plan_path), plan_pin["sha256"]]
+-    C.save(control / "ENVIRONMENT_PROBE_REQUEST_R1.private.json",
+-           {"schema": "fee-act.actions-probe-request.r1", "actions": actions,
++    C.save(control / "ENVIRONMENT_PROBE_REQUEST_R2.private.json",
++           {"schema": "fee-act.actions-probe-request.r2", "actions": actions,
+             "argv": argv, "environment": env, "cwd": str(WORK),
+             "CPU_soft_hard": [10, 12], "wall": 20, "timeout": 27,
+             "kill_after": 3, "official_function_calls": 0, "native_calls": 0,
+@@ -123,12 +123,12 @@
+            "actual zero-call original environment")
+     C.need(C.strict(stdout)["result"] == C.pin(env_raw), "probe stdout exact result binding")
+     C.write_new(frozen / "FROZEN_ENVIRONMENT_R0.private.json", env_raw)
+-    protocol = C.strict(C.read(frozen / "PROTOCOL_TEMPLATE_R1.json"))
++    protocol = C.strict(C.read(frozen / "PROTOCOL_TEMPLATE_R2.json"))
+     C.need(protocol["schema"] == "fee-act.native-protocol.r0" and
+            protocol["scope"]["native_calls"] == 8633 and
+            protocol["scope"]["automatic_retries"] == 0, "immutable numerical contract")
+     protocol.update({
+-        "operation_key": "hepta-fee-act-native-actions-r1-" + actions["run_id"] + "-1",
++        "operation_key": "hepta-fee-act-native-actions-r2-" + actions["run_id"] + "-1",
+         "frozen_root": str(frozen), "attempt_root": str(WORK / "native"),
+         "execution_cwd": str(WORK), "files": files,
+         "environment": C.pin(env_raw), "compiler_source_root": str(compiler),
+@@ -153,17 +153,17 @@
+         path.chmod(0o500 if path.is_dir() else 0o400)
+     frozen.chmod(0o500)
+     binding = {
+-        "schema": "fee-act.actions-preexecution-binding.r1",
++        "schema": "fee-act.actions-preexecution-binding.r2",
+         "actions": actions, "source_manifest": C.pin(manifest_raw),
+         "capsule_path": str(capsule), "protocol": protocol_pin,
+         "frozen_root": str(frozen), "environment": C.pin(env_raw),
+         "official_inventory": C.pin(index_raw), "control_tools": tools,
+         "native_process_environment": env, "native_calls_so_far": 0,
+-        "official_function_calls_so_far": 0, "reused_native_source_files": 4,
++        "official_function_calls_so_far": 0, "reused_native_source_files": 3,
+         "retained_R0": "terminal zero; unique raw custody lost; not accepted",
+         "CPU_seconds": time.process_time(), "wall_seconds": time.monotonic() - START}
+-    binding_pin = C.save(control / "PREEXECUTION_BINDING_R1.private.json", binding)
+-    C.save(control / "PREPARATION_CLOSED_R1.json",
++    binding_pin = C.save(control / "PREEXECUTION_BINDING_R2.private.json", binding)
++    C.save(control / "PREPARATION_CLOSED_R2.json",
+            {"binding": binding_pin, "native_calls": 0, "official_function_calls": 0})
+     C.fsync_dir(control)
+     C.fsync_dir(WORK)
+--- R1/source/native_common.py
++++ R2/source/native_common.py
+@@ -95,6 +95,33 @@
+     return pin(read_regular(path, cap))
+ 
+ 
++
++def stream_file_pin(path, cap):
++    """Hash one complete regular file within a caller-owned remaining byte budget."""
++    path = Path(path)
++    need(type(cap) is int and 0 <= cap <= 192 * MiB, "bounded inventory remaining bytes")
++    before = path.lstat()
++    need(stat.S_ISREG(before.st_mode) and 0 <= before.st_size <= cap,
++         "inventory ordinary file size=" + str(before.st_size) +
++         " remaining_cap=" + str(cap) + ": " + str(path))
++    digest = hashlib.sha256()
++    total = 0
++    fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_CLOEXEC)
++    with os.fdopen(fd, "rb") as stream:
++        need(stat_identity(os.fstat(stream.fileno())) == stat_identity(before),
++             "inventory file changed before stream")
++        while total < before.st_size:
++            chunk = stream.read(min(MiB, before.st_size - total))
++            need(bool(chunk), "inventory stream ended early")
++            total += len(chunk)
++            digest.update(chunk)
++        need(stream.read(1) == b"" and total == before.st_size,
++             "inventory stream exact complete length")
++        need(stat_identity(os.fstat(stream.fileno())) == stat_identity(before),
++             "inventory file changed during stream")
++    need(stat_identity(path.lstat()) == stat_identity(before), "inventory path changed")
++    return {"bytes": total, "sha256": digest.hexdigest()}
++
+ def write_new(path, raw, cap=FILE_CAP):
+     path = Path(path)
+     need(type(raw) is bytes and len(raw) <= cap, "output file byte bound")
+@@ -231,6 +258,7 @@
+ def stdlib_inventory():
+     root = Path(sysconfig.get_path("stdlib")).resolve()
+     files = {}
++    total = 0
+     for current, ds, fs in os.walk(root, followlinks=False):
+         ds[:] = sorted(d for d in ds if d not in EXCLUDED_STDLIB_DIRS)
+         for name in ds:
+@@ -240,9 +268,12 @@
+             path = Path(current) / name
+             need(stat.S_ISREG(path.lstat().st_mode), "stdlib nonordinary file")
+             resolved = str(path.resolve())
+-            files[resolved] = file_pin(path, 32 * MiB)
+-    need(len(files) <= 4096 and sum(r["bytes"] for r in files.values()) <= 192 * MiB,
+-         "stdlib inventory envelope")
++            need(resolved not in files and len(files) < 4096, "stdlib unique bounded inventory")
++            identity = stream_file_pin(path, 192 * MiB - total)
++            files[resolved] = identity
++            total += identity["bytes"]
++    need(len(files) <= 4096 and total == sum(r["bytes"] for r in files.values()) and
++         total <= 192 * MiB, "stdlib inventory envelope")
+     return {"root": str(root), "excluded_directories": sorted(EXCLUDED_STDLIB_DIRS),
+             "files": files}
+ 
+@@ -287,6 +318,24 @@
+                       "dont_write_bytecode": sys.dont_write_bytecode},
+             "affinity": sorted(os.sched_getaffinity(0)), "loaded_modules": loaded,
+             "mappings": mapped}
++
++
++def audit_frozen_stdlib(catalog):
++    """Recheck every frozen stdlib byte under the same complete-catalog budget."""
++    files = catalog["files"]
++    need(type(files) is dict and len(files) <= 4096, "frozen stdlib file count")
++    total = 0
++    for path, wanted in files.items():
++        need(type(path) is str and Path(path).is_absolute() and
++             type(wanted) is dict and set(wanted) == {"bytes", "sha256"} and
++             type(wanted["bytes"]) is int and 0 <= wanted["bytes"] <= 192 * MiB and
++             type(wanted["sha256"]) is str and len(wanted["sha256"]) == 64 and
++             all(c in "0123456789abcdef" for c in wanted["sha256"]),
++             "frozen stdlib row identity")
++        total += wanted["bytes"]
++        need(total <= 192 * MiB, "frozen stdlib total byte envelope")
++    for path, wanted in files.items():
++        need(stream_file_pin(path, wanted["bytes"]) == wanted, "frozen stdlib file changed")
+ 
+ 
+ def audit_environment(frozen, compiler_root, controller_root, protocol):
+@@ -312,8 +361,7 @@
+          "unexpected deleted mapping outside the sealed-loader interval")
+     need(actual["mappings"]["files"] == frozen["observation"]["mappings"]["files"],
+          "mapped binary inventory")
+-    for path, wanted in frozen["stdlib"]["files"].items():
+-        need(file_pin(path, 32 * MiB) == wanted, "frozen stdlib file changed")
++    audit_frozen_stdlib(frozen["stdlib"])
+     need(not any(k.startswith("HEPTA_HIA_") and k.endswith("_MANIFEST")
+                  for k in os.environ), "late ambient HIA selector")
+     return actual
+--- R1/source/review_saved.py
++++ R2/source/review_saved.py
+@@ -174,13 +174,13 @@
+     request_raw = bounded(sys.argv[1], 4 << 20)
+     need(hashlib.sha256(request_raw).hexdigest() == sys.argv[2], "reader request pin")
+     request = strict(request_raw)
+-    need(request["schema"] == "fee-act.native-actions-saved-review-request.r1", "reader request scope")
++    need(request["schema"] == "fee-act.native-actions-saved-review-request.r2", "reader request scope")
+     OUT = Path(request["output"])
+     OUT.mkdir(mode=0o700)
+     control_raw = bounded(request["original_control"], 4 << 20)
+     need(pin(control_raw) == request["original_control_pin"], "original execution control bytes")
+     control = strict(control_raw)
+-    need(control["schema"] == "fee-act.actions-original-native-control.r1",
++    need(control["schema"] == "fee-act.actions-original-native-control.r2",
+          "real Actions/systemd authority; no synthesized local tool receipt")
+     context = control["actions"]
+     need(context["repository"] == "TrillionniumFoundation/hepta-private-ci" and
+@@ -190,7 +190,7 @@
+          len(context["sha"]) == 40 and
+          all(c in "0123456789abcdef" for c in context["sha"]),
+          "original Actions run identity and sole attempt")
+-    unit = "hepta-fee-act-r1-" + context["run_id"] + "-1"
++    unit = "hepta-fee-act-r2-" + context["run_id"] + "-1"
+     before, after = control["unit_before"], control["unit_after_main"]
+     invocation = before["InvocationID"]
+     need(len(invocation) == 32 and all(c in "0123456789abcdef" for c in invocation),
+@@ -220,7 +220,7 @@
+     need(context["job"] == "native" and context["workflow_sha"] == context["sha"] and
+          context["workflow_ref"] ==
+          "TrillionniumFoundation/hepta-private-ci/.github/workflows/"
+-         "hepta-fee-act-native-actions-r1.yml@refs/heads/main",
++         "hepta-fee-act-native-actions-r2.yml@refs/heads/main",
+          "exact reviewed Actions workflow")
+     need(control.get("native_control_error") is None and
+          control.get("service_cleanup_error") is None and
+@@ -361,7 +361,7 @@
+                 env["observation"]["python"]["path"], "-I", "-S", "-B",
+                 str(Path(p["frozen_root"]) / "source/run_native_once.py"),
+                 p["frozen_root"], pin(p_raw)["sha256"]]
+-        need(execution["schema"] == "fee-act.actions-native-process-request.r1" and
++        need(execution["schema"] == "fee-act.actions-native-process-request.r2" and
+              execution["operation_key"] == p["operation_key"] and
+              execution["protocol"] == pin(p_raw), "original unique Actions request binding")
+         need(execution["native_argv"] == argv and execution["cwd"] == p["execution_cwd"] and
+@@ -552,7 +552,7 @@
+                          for k in ("intent", "return") for i in range(17)}
+         all_expected.add("ARCHIVE_MANIFEST.json")
+         need(set(names) == all_expected, "complete actual corpus; no unaccounted artifacts")
+-        summary = {"schema": "fee-act.native-actions-independent-saved-review.r1", "status": "passed",
++        summary = {"schema": "fee-act.native-actions-independent-saved-review.r2", "status": "passed",
+                    "checks": CHECKS, "original_native_service_exit_code": 0,
+                    "actions": context, "original_systemd_invocation": invocation,
+                    "prior_native_R0_raw_custody_lost": True,
+@@ -572,8 +572,8 @@
+     summary["reader_wall_seconds"] = time.monotonic() - START
+     summary["reader_CPU_seconds"] = time.process_time()
+     summary["maximum_reader_rss_kib"] = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+-    result_pin = save(OUT / "SAVED_REVIEW_RESULT_R1.json", summary)
+-    save(OUT / "CLOSED.json", {"schema": "fee-act.native-actions-saved-review-closed.r1",
++    result_pin = save(OUT / "SAVED_REVIEW_RESULT_R2.json", summary)
++    save(OUT / "CLOSED.json", {"schema": "fee-act.native-actions-saved-review-closed.r2",
+                               "result": result_pin, "candidate_calls": 0})
+     fd = os.open(OUT, os.O_RDONLY | os.O_DIRECTORY)
+     try:
+--- /dev/null
++++ R2/RETAINED_ACTIONS_R1_PROBE_REJECTION.json
+@@ -0,0 +1,73 @@
++{
++  "schema": "fee-act.actions-retained-probe-rejection.r1",
++  "source_commit": "a0dfd107ccdd9e5ce439e41afd1d2a0ba27e6ef5",
++  "workflow_revision": "R1",
++  "workflow_attempt": 1,
++  "run_status": "completed",
++  "run_conclusion": "failure",
++  "job_conclusion": "failure",
++  "preparation_step": "failure",
++  "native_step": "skipped",
++  "original_probe": {
++    "exit_code": 1,
++    "pidfd_bound": true,
++    "reaped": true,
++    "elapsed_seconds": 3.437230061000008,
++    "stdout": {
++      "bytes": 0,
++      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
++    },
++    "stderr": {
++      "bytes": 1341,
++      "sha256": "77deb2ff0e6d7c230e3811f080bb05489de068dd05353e913bfc7bb03fb1a54e"
++    }
++  },
++  "location": {
++    "function": "stdlib_inventory",
++    "file": "config-3.12-x86_64-linux-gnu/libpython3.12.a",
++    "preceding_regular_file_check_passed": true,
++    "old_per_file_byte_guard": 33554432,
++    "actual_original_file_byte_size": null,
++    "actual_size_not_captured": true
++  },
++  "scope": {
++    "official_modules_imported_by_probe": true,
++    "official_qualification_functions": 0,
++    "native_calls": 0,
++    "VM_calls": 0,
++    "new_samples": 0,
++    "new_fit": 0,
++    "owner_adoptions": 0
++  },
++  "frozen_environment_created": false,
++  "probe_closed_created": false,
++  "custody": {
++    "original_artifact": {
++      "bytes": 3021424,
++      "sha256": "ea187169dd71d7acb278c4671e14405f0fac28e21ff660b1bda8d38f823b0583"
++    },
++    "zip_members": 75,
++    "hashed_payloads": 72,
++    "all_CRC_and_SHA_verified": true,
++    "complete_private_original_saved_to_Library": true
++  },
++  "followup": {
++    "initial_streaming_revision": "ccaf4c1b54be3a3f7438f2cfd6a021ad89d330e1",
++    "initial_file_regression_cases": 14,
++    "initial_regression_exit": 0,
++    "initial_full_frozen_audit_coverage": false,
++    "subsequent_review_finding": "audit_environment retained the old 32 MiB file_pin loop; the complete repair changes both inventory and frozen-catalog audit.",
++    "new_actions_run_dispatched": false
++  },
++  "stderr_redaction": {
++    "original_preserved_private": true,
++    "substitutions": [
++      "ephemeral source root -> <frozen>/",
++      "hosted stdlib root -> <stdlib>/"
++    ],
++    "sanitized_pin": {
++      "bytes": 887,
++      "sha256": "bc0b6577c242d90abde933c780628d229bec0888b0073f16ca42aa7d456c84b0"
++    }
++  }
++}
+--- /dev/null
++++ R2/RETAINED_ACTIONS_R1_PROBE_STDERR_SANITIZED.txt
+@@ -0,0 +1,17 @@
++Traceback (most recent call last):
++  File "<frozen>/source/probe_environment.py", line 110, in <module>
++    main()
++  File "<frozen>/source/probe_environment.py", line 70, in main
++    standard = C.stdlib_inventory()
++               ^^^^^^^^^^^^^^^^^^^^
++  File "<frozen>/source/native_common.py", line 243, in stdlib_inventory
++    files[resolved] = file_pin(path, 32 * MiB)
++                      ^^^^^^^^^^^^^^^^^^^^^^^^
++  File "<frozen>/source/native_common.py", line 95, in file_pin
++    return pin(read_regular(path, cap))
++               ^^^^^^^^^^^^^^^^^^^^^^^
++  File "<frozen>/source/native_common.py", line 80, in read_regular
++    need(stat.S_ISREG(before.st_mode) and 0 <= before.st_size <= cap,
++  File "<frozen>/source/native_common.py", line 45, in need
++    raise ValueError(message)
++ValueError: bounded ordinary file required: <stdlib>/config-3.12-x86_64-linux-gnu/libpython3.12.a
+--- /dev/null
++++ R2/STDLIB_COMPLETE_INVENTORY_R1_TO_R2.patch
+@@ -0,0 +1,95 @@
++--- R1/source/native_common.py
+++++ R2/source/native_common.py
++@@ -95,6 +95,33 @@
++     return pin(read_regular(path, cap))
++ 
++ 
+++
+++def stream_file_pin(path, cap):
+++    """Hash one complete regular file within a caller-owned remaining byte budget."""
+++    path = Path(path)
+++    need(type(cap) is int and 0 <= cap <= 192 * MiB, "bounded inventory remaining bytes")
+++    before = path.lstat()
+++    need(stat.S_ISREG(before.st_mode) and 0 <= before.st_size <= cap,
+++         "inventory ordinary file size=" + str(before.st_size) +
+++         " remaining_cap=" + str(cap) + ": " + str(path))
+++    digest = hashlib.sha256()
+++    total = 0
+++    fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_CLOEXEC)
+++    with os.fdopen(fd, "rb") as stream:
+++        need(stat_identity(os.fstat(stream.fileno())) == stat_identity(before),
+++             "inventory file changed before stream")
+++        while total < before.st_size:
+++            chunk = stream.read(min(MiB, before.st_size - total))
+++            need(bool(chunk), "inventory stream ended early")
+++            total += len(chunk)
+++            digest.update(chunk)
+++        need(stream.read(1) == b"" and total == before.st_size,
+++             "inventory stream exact complete length")
+++        need(stat_identity(os.fstat(stream.fileno())) == stat_identity(before),
+++             "inventory file changed during stream")
+++    need(stat_identity(path.lstat()) == stat_identity(before), "inventory path changed")
+++    return {"bytes": total, "sha256": digest.hexdigest()}
+++
++ def write_new(path, raw, cap=FILE_CAP):
++     path = Path(path)
++     need(type(raw) is bytes and len(raw) <= cap, "output file byte bound")
++@@ -231,6 +258,7 @@
++ def stdlib_inventory():
++     root = Path(sysconfig.get_path("stdlib")).resolve()
++     files = {}
+++    total = 0
++     for current, ds, fs in os.walk(root, followlinks=False):
++         ds[:] = sorted(d for d in ds if d not in EXCLUDED_STDLIB_DIRS)
++         for name in ds:
++@@ -240,9 +268,12 @@
++             path = Path(current) / name
++             need(stat.S_ISREG(path.lstat().st_mode), "stdlib nonordinary file")
++             resolved = str(path.resolve())
++-            files[resolved] = file_pin(path, 32 * MiB)
++-    need(len(files) <= 4096 and sum(r["bytes"] for r in files.values()) <= 192 * MiB,
++-         "stdlib inventory envelope")
+++            need(resolved not in files and len(files) < 4096, "stdlib unique bounded inventory")
+++            identity = stream_file_pin(path, 192 * MiB - total)
+++            files[resolved] = identity
+++            total += identity["bytes"]
+++    need(len(files) <= 4096 and total == sum(r["bytes"] for r in files.values()) and
+++         total <= 192 * MiB, "stdlib inventory envelope")
++     return {"root": str(root), "excluded_directories": sorted(EXCLUDED_STDLIB_DIRS),
++             "files": files}
++ 
++@@ -287,6 +318,24 @@
++                       "dont_write_bytecode": sys.dont_write_bytecode},
++             "affinity": sorted(os.sched_getaffinity(0)), "loaded_modules": loaded,
++             "mappings": mapped}
+++
+++
+++def audit_frozen_stdlib(catalog):
+++    """Recheck every frozen stdlib byte under the same complete-catalog budget."""
+++    files = catalog["files"]
+++    need(type(files) is dict and len(files) <= 4096, "frozen stdlib file count")
+++    total = 0
+++    for path, wanted in files.items():
+++        need(type(path) is str and Path(path).is_absolute() and
+++             type(wanted) is dict and set(wanted) == {"bytes", "sha256"} and
+++             type(wanted["bytes"]) is int and 0 <= wanted["bytes"] <= 192 * MiB and
+++             type(wanted["sha256"]) is str and len(wanted["sha256"]) == 64 and
+++             all(c in "0123456789abcdef" for c in wanted["sha256"]),
+++             "frozen stdlib row identity")
+++        total += wanted["bytes"]
+++        need(total <= 192 * MiB, "frozen stdlib total byte envelope")
+++    for path, wanted in files.items():
+++        need(stream_file_pin(path, wanted["bytes"]) == wanted, "frozen stdlib file changed")
++ 
++ 
++ def audit_environment(frozen, compiler_root, controller_root, protocol):
++@@ -312,8 +361,7 @@
++          "unexpected deleted mapping outside the sealed-loader interval")
++     need(actual["mappings"]["files"] == frozen["observation"]["mappings"]["files"],
++          "mapped binary inventory")
++-    for path, wanted in frozen["stdlib"]["files"].items():
++-        need(file_pin(path, 32 * MiB) == wanted, "frozen stdlib file changed")
+++    audit_frozen_stdlib(frozen["stdlib"])
++     need(not any(k.startswith("HEPTA_HIA_") and k.endswith("_MANIFEST")
++                  for k in os.environ), "late ambient HIA selector")
++     return actual
+--- /dev/null
++++ R2/REGRESSION_PROTOCOL_R1_PUBLIC.json
+@@ -0,0 +1,77 @@
++{
++  "schema": "fee-act.stdlib-stream-regression-public-protocol.r1",
++  "scope": "Synthetic deterministic file I/O only, including complete two-member inventory -> canonical JSON freeze -> audit, same-size mutation of either frozen file, and both inventory and frozen-audit aggregate rejection. Does not measure the original hosted archive or qualify a native candidate.",
++  "cases": 16,
++  "files": {
++    "native_common_R1.py": {
++      "bytes": 16180,
++      "sha256": "a5b98b31671b23ec97971ad24c604bb5c73a706377f7cff934543d58de1dde41"
++    },
++    "native_common_R2.py": {
++      "bytes": 18599,
++      "sha256": "0c16f9790cead7ed3c3e0a6d62f43fd715db6c1d570fa85816c60671b962d555"
++    },
++    "run_regression.py": {
++      "bytes": 13518,
++      "sha256": "9aba110cebf8342c4f0b109106f573559389fad99c7067aa64a93ea5b677ca32"
++    }
++  },
++  "budgets": {
++    "CPU": [
++      10,
++      12
++    ],
++    "wall_seconds": 30,
++    "outer_seconds": 45,
++    "kill_after_seconds": 3,
++    "address_space": 268435456,
++    "per_file": 209715200,
++    "original_stdlib_inventory_aggregate": 201326592,
++    "original_inventory_file_count": 4096,
++    "largest_read_chunk": 1048576
++  },
++  "fixture_classes": [
++    "small_full_bytes_equal",
++    "empty_zero_remaining_cap",
++    "old_32MiB_guard_rejects_synthetic_static_archive",
++    "streamed_large_file_exact_hash",
++    "inventory_keeps_static_archive",
++    "inventory_freeze_complete_audit_large_file",
++    "frozen_audit_rejects_same_size_content_change",
++    "explicit_small_remaining_cap_rejects",
++    "single_file_over_original_global_cap",
++    "aggregate_over_original_global_cap",
++    "unchanged_4096_file_count_guard",
++    "file_symlink_refused",
++    "directory_symlink_refused",
++    "real_append_during_read_refused",
++    "same_bytes_path_replacement_refused",
++    "injected_trailing_byte_despite_stable_metadata_refused"
++  ],
++  "automatic_retry": 0,
++  "official_calls": 0,
++  "native_calls": 0,
++  "new_samples": 0,
++  "retained_initial_subset": {
++    "source": {
++      "bytes": 11589,
++      "sha256": "723b1c6787b80383fe28174c3ba3ece4fb462edeeff2a52b7e6b91089d4ea9c8"
++    },
++    "result": {
++      "bytes": 3258,
++      "sha256": "f1d470d226bfc6cb79a9e8a6ec9e428b3a14c06e6e9a8cbbb530bf3d99aefa6d"
++    },
++    "cases": 14,
++    "exit_code": 0,
++    "covered_full_frozen_stdlib_audit": false,
++    "source_unchanged": true
++  },
++  "private_protocol_pin": {
++    "bytes": 3076,
++    "sha256": "9228e4fb85a9677ac8991f57cf9e52bd9206a7c47c9e81b0902e2797b17cec0d"
++  },
++  "private_original_execution_request_pin": {
++    "bytes": 520,
++    "sha256": "39b1e87776901e16431e21988c6e1b13ed89ac49a8de1ee3a265425113cf4bfb"
++  }
++}
+--- /dev/null
++++ R2/REGRESSION_RESULT_R1.json
+@@ -0,0 +1 @@
++{"CPU_seconds":3.045196964,"actual_R1_libpython_archive_bytes_unknown":true,"candidate_arithmetic_imports":0,"case_count":16,"cases":[{"case":"small_full_bytes_equal","pin":{"bytes":32768,"sha256":"e11360251d1173650cdcd20f111d8f1ca2e412f572e8b36a4dc067121c1799b8"},"status":"passed"},{"case":"empty_zero_remaining_cap","pin":{"bytes":0,"sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"},"status":"passed"},{"case":"old_32MiB_guard_rejects_synthetic_static_archive","refusal":{"message":"bounded ordinary file required: <synthetic-attempt>/fixtures/large_inventory/config-3.12-x86_64-linux-gnu/libpython3.12.a","type":"ValueError"},"status":"passed","synthetic_bytes":34603015},{"case":"streamed_large_file_exact_hash","pin":{"bytes":34603015,"sha256":"ad2071755452b2feea6e4a9360bcdb12ff1dfb31bf826674423975d249141566"},"status":"passed"},{"case":"inventory_keeps_static_archive","complete_static_archive":{"bytes":34603015,"sha256":"ad2071755452b2feea6e4a9360bcdb12ff1dfb31bf826674423975d249141566"},"file_count":1,"status":"passed"},{"case":"inventory_freeze_complete_audit_large_file","complete_static_archive":{"bytes":34603015,"sha256":"ad2071755452b2feea6e4a9360bcdb12ff1dfb31bf826674423975d249141566"},"file_count":2,"status":"passed"},{"case":"frozen_audit_rejects_same_size_content_change","large_refusal":{"message":"frozen stdlib file changed","type":"ValueError"},"second_file_refusal":{"message":"frozen stdlib file changed","type":"ValueError"},"status":"passed"},{"case":"explicit_small_remaining_cap_rejects","refusal":{"message":"inventory ordinary file size=34603015 remaining_cap=33554432: <synthetic-attempt>/fixtures/large_inventory/config-3.12-x86_64-linux-gnu/libpython3.12.a","type":"ValueError"},"status":"passed"},{"case":"single_file_over_original_global_cap","refusal":{"message":"inventory ordinary file size=201326593 remaining_cap=201326592: <synthetic-attempt>/fixtures/single_over_global/too_large.a","type":"ValueError"},"status":"passed"},{"case":"aggregate_over_original_global_cap","frozen_audit_refusal":{"message":"frozen stdlib total byte envelope","type":"ValueError"},"refusal":{"message":"inventory ordinary file size=166723585 remaining_cap=166723584: <synthetic-attempt>/fixtures/aggregate_over_global/z.bin","type":"ValueError"},"status":"passed"},{"case":"unchanged_4096_file_count_guard","refusal":{"message":"stdlib unique bounded inventory","type":"ValueError"},"status":"passed"},{"case":"file_symlink_refused","refusal":{"message":"stdlib nonordinary file","type":"ValueError"},"status":"passed"},{"case":"directory_symlink_refused","refusal":{"message":"stdlib directory links are not admitted","type":"ValueError"},"status":"passed"},{"case":"real_append_during_read_refused","refusal":{"message":"inventory stream exact complete length","type":"ValueError"},"status":"passed"},{"case":"same_bytes_path_replacement_refused","refusal":{"message":"inventory file changed during stream","type":"ValueError"},"status":"passed"},{"case":"injected_trailing_byte_despite_stable_metadata_refused","refusal":{"message":"inventory stream exact complete length","type":"ValueError"},"status":"passed"}],"control_module_imports":2,"native_calls":0,"official_calls":0,"official_imports":0,"real_R1_failure_not_replayed":true,"schema":"fee-act.stdlib-stream-regression-result.r1","source_before_after":{"native_common_R1.py":{"bytes":16180,"sha256":"a5b98b31671b23ec97971ad24c604bb5c73a706377f7cff934543d58de1dde41"},"native_common_R2.py":{"bytes":18599,"sha256":"0c16f9790cead7ed3c3e0a6d62f43fd715db6c1d570fa85816c60671b962d555"},"run_regression.py":{"bytes":13518,"sha256":"9aba110cebf8342c4f0b109106f573559389fad99c7067aa64a93ea5b677ca32"}},"status":"passed","synthetic_file_IO_only":true,"wall_seconds":2.8970364309934666}
+--- /dev/null
++++ R2/REGRESSION_CLOSED_R1.json
+@@ -0,0 +1 @@
++{"native_calls":0,"result":{"bytes":3792,"sha256":"c355778922215c11dbc4b6e3fa0a3b98400a76dfb824c7531d822e6b9329a386"}}
+--- /dev/null
++++ R2/RETAINED_REGRESSION_RESULT_R0.json
+@@ -0,0 +1 @@
++{"CPU_seconds":2.037191224,"actual_R1_libpython_archive_bytes_unknown":true,"candidate_arithmetic_imports":0,"case_count":14,"cases":[{"case":"small_full_bytes_equal","pin":{"bytes":32768,"sha256":"e11360251d1173650cdcd20f111d8f1ca2e412f572e8b36a4dc067121c1799b8"},"status":"passed"},{"case":"empty_zero_remaining_cap","pin":{"bytes":0,"sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"},"status":"passed"},{"case":"old_32MiB_guard_rejects_synthetic_static_archive","refusal":{"message":"bounded ordinary file required: <synthetic-attempt>/fixtures/large_inventory/config-3.12-x86_64-linux-gnu/libpython3.12.a","type":"ValueError"},"status":"passed","synthetic_bytes":34603015},{"case":"streamed_large_file_exact_hash","pin":{"bytes":34603015,"sha256":"ad2071755452b2feea6e4a9360bcdb12ff1dfb31bf826674423975d249141566"},"status":"passed"},{"case":"inventory_keeps_static_archive","complete_static_archive":{"bytes":34603015,"sha256":"ad2071755452b2feea6e4a9360bcdb12ff1dfb31bf826674423975d249141566"},"file_count":1,"status":"passed"},{"case":"explicit_small_remaining_cap_rejects","refusal":{"message":"inventory ordinary file size=34603015 remaining_cap=33554432: <synthetic-attempt>/fixtures/large_inventory/config-3.12-x86_64-linux-gnu/libpython3.12.a","type":"ValueError"},"status":"passed"},{"case":"single_file_over_original_global_cap","refusal":{"message":"inventory ordinary file size=201326593 remaining_cap=201326592: <synthetic-attempt>/fixtures/single_over_global/too_large.a","type":"ValueError"},"status":"passed"},{"case":"aggregate_over_original_global_cap","refusal":{"message":"inventory ordinary file size=166723585 remaining_cap=166723584: <synthetic-attempt>/fixtures/aggregate_over_global/z.bin","type":"ValueError"},"status":"passed"},{"case":"unchanged_4096_file_count_guard","refusal":{"message":"stdlib unique bounded inventory","type":"ValueError"},"status":"passed"},{"case":"file_symlink_refused","refusal":{"message":"stdlib nonordinary file","type":"ValueError"},"status":"passed"},{"case":"directory_symlink_refused","refusal":{"message":"stdlib directory links are not admitted","type":"ValueError"},"status":"passed"},{"case":"real_append_during_read_refused","refusal":{"message":"inventory stream exact complete length","type":"ValueError"},"status":"passed"},{"case":"same_bytes_path_replacement_refused","refusal":{"message":"inventory file changed during stream","type":"ValueError"},"status":"passed"},{"case":"injected_trailing_byte_despite_stable_metadata_refused","refusal":{"message":"inventory stream exact complete length","type":"ValueError"},"status":"passed"}],"control_module_imports":2,"native_calls":0,"official_calls":0,"official_imports":0,"real_R1_failure_not_replayed":true,"schema":"fee-act.stdlib-stream-regression-result.r0","source_before_after":{"native_common_R1.py":{"bytes":16180,"sha256":"a5b98b31671b23ec97971ad24c604bb5c73a706377f7cff934543d58de1dde41"},"native_common_R2.py":{"bytes":17762,"sha256":"daede21c73b9b62817b7cbd4af31bad93217cef75ef722dc6711dfc0944a1969"},"run_regression.py":{"bytes":11589,"sha256":"723b1c6787b80383fe28174c3ba3ece4fb462edeeff2a52b7e6b91089d4ea9c8"}},"status":"passed","synthetic_file_IO_only":true,"wall_seconds":1.8997397119965171}
+--- R1/.github/workflows/hepta-fee-act-native-actions-r1.yml
++++ R2/.github/workflows/hepta-fee-act-native-actions-r2.yml
+@@ -1,27 +1,27 @@
+-name: ACT native fixed panel R1
++name: ACT native fixed panel R2
+ 
+ "on":
+   push:
+     branches: [main]
+     paths:
+-      - ".github/workflows/hepta-fee-act-native-actions-r1.yml"
+-      - "research/cell_system_review_20261231/fee_act_native_actions_r1/**"
++      - ".github/workflows/hepta-fee-act-native-actions-r2.yml"
++      - "research/cell_system_review_20261231/fee_act_native_actions_r2/**"
+ 
+ permissions:
+   contents: read
+ 
+ concurrency:
+-  group: hepta-fee-act-native-actions-r1
++  group: hepta-fee-act-native-actions-r2
+   cancel-in-progress: false
+ 
+ jobs:
+   native:
+-    if: github.run_attempt == 1 && contains(github.event.head_commit.message, '[ACT-NATIVE-R1-ONCE]')
++    if: github.run_attempt == 1 && contains(github.event.head_commit.message, '[ACT-NATIVE-R2-ONCE]')
+     runs-on: ubuntu-24.04
+     timeout-minutes: 20
+     env:
+-      CAPSULE_REL: research/cell_system_review_20261231/fee_act_native_actions_r1
+-      CAPSULE_SHA256: "23b8b0aec40643b8650ce016d7078c36d1ae7dfb356e8dff67a0cfae38abd897"
++      CAPSULE_REL: research/cell_system_review_20261231/fee_act_native_actions_r2
++      CAPSULE_SHA256: "ba766c03dcec2cb132313da3a4b42a14c8f67d5f60096a1121024cc553c82abc"
+       PYTHONDONTWRITEBYTECODE: "1"
+     steps:
+       - name: Record original Actions identity
+@@ -29,7 +29,7 @@
+         shell: bash
+         run: |
+           set -euo pipefail
+-          evidence="$RUNNER_TEMP/hepta-fee-act-native-actions-r1-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-bootstrap"
++          evidence="$RUNNER_TEMP/hepta-fee-act-native-actions-r2-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-bootstrap"
+           mkdir -m 700 "$evidence"
+           printf '{"repository":"%s","sha":"%s","run_id":"%s","run_attempt":"%s","event_name":"%s","native_calls":0}\n' \
+             "$GITHUB_REPOSITORY" "$GITHUB_SHA" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$GITHUB_EVENT_NAME" > "$evidence/START.json"
+@@ -44,8 +44,8 @@
+           persist-credentials: false
+           sparse-checkout-cone-mode: false
+           sparse-checkout: |
+-            /research/cell_system_review_20261231/fee_act_native_actions_r1/
+-            /.github/workflows/hepta-fee-act-native-actions-r1.yml
++            /research/cell_system_review_20261231/fee_act_native_actions_r2/
++            /.github/workflows/hepta-fee-act-native-actions-r2.yml
+ 
+       - name: Checkout only fixed official compiler inputs
+         id: official
+@@ -116,7 +116,7 @@
+           python3 -I -S -B - <<'PY'
+           import json, os
+           from pathlib import Path
+-          path = Path(os.environ["RUNNER_TEMP"]) / ("hepta-fee-act-native-actions-r1-" + os.environ["GITHUB_RUN_ID"] + "-" + os.environ["GITHUB_RUN_ATTEMPT"] + "-bootstrap")
++          path = Path(os.environ["RUNNER_TEMP"]) / ("hepta-fee-act-native-actions-r2-" + os.environ["GITHUB_RUN_ID"] + "-" + os.environ["GITHUB_RUN_ATTEMPT"] + "-bootstrap")
+           path.mkdir(mode=0o700, exist_ok=True)
+           with (path / "STATUS_BEFORE_UPLOAD.json").open("x") as stream:
+               json.dump({"status_before_upload": os.environ["OBSERVED_JOB_STATUS"],
+@@ -134,10 +134,10 @@
+         timeout-minutes: 3
+         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+         with:
+-          name: fee-act-native-r1-${{ github.sha }}-${{ github.run_id }}-1
++          name: fee-act-native-r2-${{ github.sha }}-${{ github.run_id }}-1
+           path: |
+-            ${{ runner.temp }}/hepta-fee-act-native-actions-r1-${{ github.run_id }}-1-bootstrap/
+-            ${{ runner.temp }}/hepta-fee-act-native-actions-r1-${{ github.run_id }}-1-artifact/
++            ${{ runner.temp }}/hepta-fee-act-native-actions-r2-${{ github.run_id }}-1-bootstrap/
++            ${{ runner.temp }}/hepta-fee-act-native-actions-r2-${{ github.run_id }}-1-artifact/
+           overwrite: false
+           compression-level: 0
+           include-hidden-files: false

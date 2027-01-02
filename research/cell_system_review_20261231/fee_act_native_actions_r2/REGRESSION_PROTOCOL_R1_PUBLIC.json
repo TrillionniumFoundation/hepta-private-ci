@@ -1,0 +1,77 @@
+{
+  "schema": "fee-act.stdlib-stream-regression-public-protocol.r1",
+  "scope": "Synthetic deterministic file I/O only, including complete two-member inventory -> canonical JSON freeze -> audit, same-size mutation of either frozen file, and both inventory and frozen-audit aggregate rejection. Does not measure the original hosted archive or qualify a native candidate.",
+  "cases": 16,
+  "files": {
+    "native_common_R1.py": {
+      "bytes": 16180,
+      "sha256": "a5b98b31671b23ec97971ad24c604bb5c73a706377f7cff934543d58de1dde41"
+    },
+    "native_common_R2.py": {
+      "bytes": 18599,
+      "sha256": "0c16f9790cead7ed3c3e0a6d62f43fd715db6c1d570fa85816c60671b962d555"
+    },
+    "run_regression.py": {
+      "bytes": 13518,
+      "sha256": "9aba110cebf8342c4f0b109106f573559389fad99c7067aa64a93ea5b677ca32"
+    }
+  },
+  "budgets": {
+    "CPU": [
+      10,
+      12
+    ],
+    "wall_seconds": 30,
+    "outer_seconds": 45,
+    "kill_after_seconds": 3,
+    "address_space": 268435456,
+    "per_file": 209715200,
+    "original_stdlib_inventory_aggregate": 201326592,
+    "original_inventory_file_count": 4096,
+    "largest_read_chunk": 1048576
+  },
+  "fixture_classes": [
+    "small_full_bytes_equal",
+    "empty_zero_remaining_cap",
+    "old_32MiB_guard_rejects_synthetic_static_archive",
+    "streamed_large_file_exact_hash",
+    "inventory_keeps_static_archive",
+    "inventory_freeze_complete_audit_large_file",
+    "frozen_audit_rejects_same_size_content_change",
+    "explicit_small_remaining_cap_rejects",
+    "single_file_over_original_global_cap",
+    "aggregate_over_original_global_cap",
+    "unchanged_4096_file_count_guard",
+    "file_symlink_refused",
+    "directory_symlink_refused",
+    "real_append_during_read_refused",
+    "same_bytes_path_replacement_refused",
+    "injected_trailing_byte_despite_stable_metadata_refused"
+  ],
+  "automatic_retry": 0,
+  "official_calls": 0,
+  "native_calls": 0,
+  "new_samples": 0,
+  "retained_initial_subset": {
+    "source": {
+      "bytes": 11589,
+      "sha256": "723b1c6787b80383fe28174c3ba3ece4fb462edeeff2a52b7e6b91089d4ea9c8"
+    },
+    "result": {
+      "bytes": 3258,
+      "sha256": "f1d470d226bfc6cb79a9e8a6ec9e428b3a14c06e6e9a8cbbb530bf3d99aefa6d"
+    },
+    "cases": 14,
+    "exit_code": 0,
+    "covered_full_frozen_stdlib_audit": false,
+    "source_unchanged": true
+  },
+  "private_protocol_pin": {
+    "bytes": 3076,
+    "sha256": "9228e4fb85a9677ac8991f57cf9e52bd9206a7c47c9e81b0902e2797b17cec0d"
+  },
+  "private_original_execution_request_pin": {
+    "bytes": 520,
+    "sha256": "39b1e87776901e16431e21988c6e1b13ed89ac49a8de1ee3a265425113cf4bfb"
+  }
+}

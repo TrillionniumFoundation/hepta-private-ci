@@ -109,10 +109,9 @@ impl LearningArtifactOwnerHost {
         for record in registry.records() {
             if let ArtifactEvent::Register { event_id, .. } = &record.event
                 && let Some(operation) = publication_events.get(event_id.as_str())
+                && !matched.insert(*operation)
             {
-                if !matched.insert(*operation) {
-                    return Err(Error::IdentityConflict);
-                }
+                return Err(Error::IdentityConflict);
             }
         }
         let occupied = registry

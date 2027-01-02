@@ -16,13 +16,15 @@ impl LearningArtifactOwnerService {
         original: &[u8],
         now: u64,
     ) -> Result<ManifestProvenanceRestorePlanV1, LearningArtifactOwnerServiceError> {
-        self.check_manifest_provenance_restore_request(expected_current, now)?;
-        Ok(self.host.prepare_restore_manifest_provenance_v1(
-            expected_current,
-            artifact_id,
-            original,
-            now,
-        )?)
+        self.with_live_read_excluded(|service| {
+            service.check_manifest_provenance_restore_request(expected_current, now)?;
+            Ok(service.host.prepare_restore_manifest_provenance_v1(
+                expected_current,
+                artifact_id,
+                original,
+                now,
+            )?)
+        })
     }
 
     /// Revalidate and create only the exact missing sidecar. Exact existing bytes
@@ -34,11 +36,13 @@ impl LearningArtifactOwnerService {
         plan: &ManifestProvenanceRestorePlanV1,
         now: u64,
     ) -> Result<ManifestProvenanceRestoreReceiptV1, LearningArtifactOwnerServiceError> {
-        if now < plan.prepared_at {
-            return Err(LearningArtifactOwnerServiceError::NonMonotonicTime);
-        }
-        self.check_manifest_provenance_restore_request(&plan.expected_current, now)?;
-        Ok(self.host.restore_manifest_provenance_v1(plan, now)?)
+        self.with_live_read_excluded(|service| {
+            if now < plan.prepared_at {
+                return Err(LearningArtifactOwnerServiceError::NonMonotonicTime);
+            }
+            service.check_manifest_provenance_restore_request(&plan.expected_current, now)?;
+            Ok(service.host.restore_manifest_provenance_v1(plan, now)?)
+        })
     }
 
     fn check_manifest_provenance_restore_request(

@@ -149,6 +149,7 @@ impl DurableInferenceControl {
             .capture
             .pending_response_bytes()
             .checked_add(next.pending_receipt_bytes())
+            .and_then(|bytes| bytes.checked_add(self.native_retrieval.pending_response_bytes()))
             .ok_or(Error::ArithmeticOverflow)?;
         self.append_with_reserved_bytes(&encoded, reserved)?;
         self.neuron = next;

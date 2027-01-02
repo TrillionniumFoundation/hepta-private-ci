@@ -89,7 +89,7 @@ fn interrupted_history_recovers_without_promoting_partial_or_replacing_final() {
         owner.retain_publication_history(&original, b"different"),
         Err(Error::IdentityConflict)
     ));
-    let mut different = original.clone();
+    let mut different = original;
     different.policy_id = Sha256Digest::for_bytes(b"other policy");
     assert!(matches!(
         owner.retain_publication_history(&different, bytes),

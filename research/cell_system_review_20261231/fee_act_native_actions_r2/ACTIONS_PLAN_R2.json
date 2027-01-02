@@ -1,0 +1,271 @@
+{
+  "schema": "fee-act.actions-execution-plan.r2",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "workflow_path": ".github/workflows/hepta-fee-act-native-actions-r2.yml",
+  "capsule_directory": "research/cell_system_review_20261231/fee_act_native_actions_r2",
+  "trigger": {
+    "event": "push",
+    "branch": "main",
+    "commit_message_marker": "[ACT-NATIVE-R2-ONCE]",
+    "manual_dispatch": false,
+    "run_attempt": 1,
+    "publication_requires_root_static_review": true,
+    "automatic_retries": 0,
+    "subsequent_results_must_use_a_different_directory": true
+  },
+  "source": {
+    "original_official_repository": "TrillionniumFoundation/Hepta",
+    "original_official_revision": "dc7c2d68440cc030426054e19665b6f20a85290a",
+    "upstream_files": 250,
+    "upstream_bytes": 3820564,
+    "original_index": {
+      "bytes": 57248,
+      "sha256": "295a3c5e2dbe67aa84bbbe761a79c8460c71a049707a12a38abb22b4a095922f"
+    },
+    "original_core": {
+      "bytes": 79438,
+      "sha256": "243e6b8e156c09d95667b3de11500d7ba73d576188a126145e80e0d069ceb174"
+    },
+    "mathematical_original": {
+      "bytes": 951996,
+      "sha256": "06cbb97cfd985a7cfab9cac7dcb951d8abcf5c10cda5eebc97d1cdd3f9822215"
+    },
+    "new_saved_reader_scope": "Actions R1 authority retained; only new Actions R2 schema, path and service identity literals changed. All complete numerical, full-buffer, source/compiler/runtime/ELF and8633 comparisons unchanged.",
+    "three_sources_identical": [
+      "native_child.py",
+      "run_native_once.py",
+      "probe_environment.py"
+    ],
+    "common_environment_delta": {
+      "schema": "fee-act.full-stream-stdlib.r2",
+      "total_bytes": 201326592,
+      "file_count": 4096,
+      "read_chunk_bytes": 1048576,
+      "initial_inventory_uses_remaining_total": true,
+      "frozen_audit_checks_original_total_before_IO": true,
+      "frozen_audit_uses_each_frozen_byte_count": true,
+      "regular_file_only_no_symlink": true,
+      "descriptor_and_path_stat_identity_before_after": true,
+      "requires_exact_EOF": true,
+      "all_bytes_SHA256": true,
+      "static_archives_not_excluded": true,
+      "original_per_file_32MiB_guard_replaced_only_for_stdlib_inventory_and_full_frozen_audit": true,
+      "mechanical_regression": {
+        "cases": 16,
+        "exit_code": 0,
+        "official_imports": 0,
+        "official_calls": 0,
+        "native_calls": 0,
+        "result": {
+          "bytes": 3792,
+          "sha256": "c355778922215c11dbc4b6e3fa0a3b98400a76dfb824c7531d822e6b9329a386"
+        }
+      }
+    }
+  },
+  "planned_calls": {
+    "assemble_program": 1,
+    "verify_program": 5,
+    "emit_program_machine": 2,
+    "compile_program_machine": 1,
+    "build_program_machine": 0,
+    "GNU_ld_processes": 2,
+    "native": 8633,
+    "success": 8591,
+    "Core_refusal": 39,
+    "ABI_extent_refusal": 2,
+    "ABI_alias_refusal": 1,
+    "uncertain": 0,
+    "VM": 0,
+    "new_samples": 0,
+    "fit": 0,
+    "owner": 0,
+    "reference_regeneration": 0
+  },
+  "runner": {
+    "label": "ubuntu-24.04",
+    "architecture": "x64",
+    "python": "3.12.16",
+    "fresh_ENV_and_all_maps_stdlib_pinned": true,
+    "ordinary_sudo_systemd_required": true,
+    "existing_global_selector_forbidden": true,
+    "minimum_free_disk_bytes": 536870912,
+    "workspace_cleanup_or_security_policy_relaxation": false
+  },
+  "budgets": {
+    "numerical_parent_and_child_exactly_retained": {
+      "per_process_limits_not_a_cgroup": true,
+      "parent_CPU_initial_soft_hard_seconds": [
+        60,
+        190
+      ],
+      "parent_CPU_after_original_child_pidfd_soft_hard_seconds": [
+        60,
+        65
+      ],
+      "parent_address_space_bytes": 1073741824,
+      "parent_individual_file_limit_bytes": 73400320,
+      "parent_wall_seconds": 260,
+      "official_compile_timeout_seconds": 35,
+      "child_CPU_soft_hard_seconds": [
+        180,
+        180
+      ],
+      "child_address_space_bytes": 536870912,
+      "child_individual_file_limit_bytes": 8388608,
+      "child_wall_seconds": 200,
+      "parent_child_wait_seconds": 205,
+      "original_child_cleanup_seconds": 3,
+      "outer_timeout_seconds": 280,
+      "outer_kill_after_seconds": 5,
+      "child_stdout_bytes": 1048576,
+      "child_stderr_bytes": 1048576,
+      "link_command_JSON_bytes": 3145728,
+      "emitted_object_or_artifact_bytes_each": 4194304,
+      "minimum_initial_free_disk_bytes": 536870912,
+      "capture_line_bytes": 2048,
+      "capture_rows_per_shard": 512,
+      "intent_shards": 17,
+      "return_shards": 17,
+      "aggregate_capture_bytes": 35360768,
+      "raw_acceptance_bytes": 67108864,
+      "ZIP_STORED_acceptance_bytes": 69206016,
+      "archive_member_limit": 512,
+      "ordinary_evidence_file_bytes": 8388608,
+      "archive_manifest_bytes": 1048576,
+      "archive_member_UTF8_name_bytes": 192,
+      "reader_CPU_soft_hard_seconds": [
+        45,
+        50
+      ],
+      "reader_wall_seconds": 60,
+      "reader_outer_timeout_seconds": 75,
+      "reader_address_space_bytes": 805306368,
+      "reader_individual_file_bytes": 4194304,
+      "descendant_isolation_qualified": false,
+      "aggregate_disk_limit_is_acceptance_guard_not_kernel_directory_quota": true
+    },
+    "prepare": {
+      "CPU_soft_hard": [
+        20,
+        25
+      ],
+      "wall_seconds": 90,
+      "AS_bytes": 1073741824
+    },
+    "original_probe": {
+      "CPU_soft_hard": [
+        10,
+        12
+      ],
+      "wall_seconds": 20,
+      "timeout_seconds": 27,
+      "kill_after_seconds": 3,
+      "AS_bytes": 536870912
+    },
+    "service": {
+      "unit": "hepta-fee-act-r2-<original_run_id>-1.service",
+      "type": "exec",
+      "RemainAfterExit": true,
+      "MemoryMax": 2147483648,
+      "MemorySwapMax": 0,
+      "TasksMax": 64,
+      "CPUQuota": "200%",
+      "CPUQuotaPeriodSec": "100ms",
+      "RuntimeMaxSec": 280,
+      "TimeoutStopSec": 5,
+      "KillMode": "control-group",
+      "OOMPolicy": "stop",
+      "same_invocation_before_and_after": true,
+      "stopped_after_original_main_zero_and_cgroup_empty": true,
+      "escape_by_privileged_host_not_proven": true
+    },
+    "native_service_observation_wall_seconds": 290,
+    "control": {
+      "CPU_soft_hard": [
+        45,
+        50
+      ],
+      "wall_seconds": 410,
+      "AS_bytes": 1073741824
+    },
+    "original_reader": {
+      "CPU_soft_hard": [
+        45,
+        50
+      ],
+      "wall_seconds": 60,
+      "timeout_seconds": 75,
+      "kill_after_seconds": 3,
+      "control_wait_seconds": 80,
+      "AS_bytes": 805306368
+    },
+    "artifact_collector": {
+      "CPU_soft_hard": [
+        20,
+        25
+      ],
+      "wall_seconds": 45,
+      "AS_bytes": 536870912,
+      "complete_original_ZIP_bytes": 69206016,
+      "combined_artifact_payload_bytes": 201326592,
+      "file_count": 4096
+    },
+    "job_minutes_including_source_setup_and_upload": 20,
+    "native_byte_caps_not_increased": true
+  },
+  "artifact": {
+    "name": "fee-act-native-r2-<head_sha>-<original_run_id>-1",
+    "upload_version": "v4",
+    "upload_sha": "ea165f8d65b6e75b540449e92b4886f43607fa02",
+    "overwrite": false,
+    "if_no_files_found": "error",
+    "retention_days": 14,
+    "include_hidden_files": false,
+    "compression_level": 0,
+    "always_after_failure": true,
+    "original_native_ZIP_never_repacked": true,
+    "external_archive_complete_download_required": true,
+    "full_original_ENV_and_controls_are_generated_ephemeral_CI_evidence_no_personal_host_data": true
+  },
+  "external_acceptance": {
+    "source_commit_and_reviewed_workflow_sha_match": true,
+    "original_run_repository_and_id": true,
+    "event": "push",
+    "run_attempt": 1,
+    "run_status": "completed",
+    "run_conclusion": "success",
+    "native_job_conclusion": "success",
+    "all_required_step_conclusions": "success",
+    "artifact_count_for_exact_name": 1,
+    "artifact_not_expired": true,
+    "artifact_API_digest_and_complete_download_SHA_agree": true,
+    "artifact_manifest_all_bytes_and_closed_namespace": true,
+    "original_inner_native_ZIP_SHA_CRC_manifest_all_required": true,
+    "independent_saved_reader_result_and_CLOSED_and_original_terminal_zero": true,
+    "R0_loss_remains_rejected": true,
+    "no_full_RSI_or_business_gain_claim": true
+  },
+  "current_state": {
+    "workflow_pushes": 0,
+    "Actions_native_dispatches": 0,
+    "new_probe_calls": 0,
+    "new_official_calls": 0,
+    "new_native_calls": 0,
+    "source_construction_only": true
+  },
+  "retained_actions_R1": {
+    "source_commit": "a0dfd107ccdd9e5ce439e41afd1d2a0ba27e6ef5",
+    "probe_attempts": 1,
+    "probe_exit_code": 1,
+    "qualification_function_calls": 0,
+    "native_calls": 0,
+    "native_step": "skipped",
+    "run_conclusion": "failure",
+    "original_complete_artifact": {
+      "bytes": 3021424,
+      "sha256": "ea187169dd71d7acb278c4671e14405f0fac28e21ff660b1bda8d38f823b0583"
+    },
+    "actual_static_archive_size_not_recorded": true
+  }
+}

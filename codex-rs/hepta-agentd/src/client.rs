@@ -45,10 +45,15 @@ use crate::MemoryFederationScopeKind;
 use crate::ObjectiveStartOutcome;
 use crate::SessionIngress;
 
+#[path = "client_cognitive_learning.rs"]
+mod cognitive_learning;
 #[path = "client_memory_request.rs"]
 mod memory_request;
 #[path = "client_objective_candidates.rs"]
 mod objective_candidates;
+pub use cognitive_learning::CognitiveContextLearningTransportErrorV2;
+pub use cognitive_learning::PreparedCognitiveContextLearningRequestV2;
+pub use cognitive_learning::PreparedCognitiveRetrievalCommitStatusV2;
 
 pub struct AgentdClient {
     socket_path: PathBuf,

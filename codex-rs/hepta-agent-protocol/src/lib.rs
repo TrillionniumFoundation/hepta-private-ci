@@ -4,6 +4,7 @@
 
 mod authbus;
 mod capabilities;
+pub mod cognitive_learning;
 mod cognitive_retrieval_selector;
 mod evidence;
 pub mod frozen_credit;
@@ -655,6 +656,16 @@ pub enum AgentdMethod {
         items: Vec<CognitiveContextItem>,
         plan: Option<CognitiveContextPlan>,
     },
+    CognitiveContextWithLearningV2 {
+        operation_id: String,
+        query: String,
+        limit: u16,
+        #[serde(deserialize_with = "cognitive_learning::deserialize_retrieval_digest")]
+        expected_ledger_binding_digest: Sha256Digest,
+    },
+    CognitiveRetrievalCommitStatusV2 {
+        query: cognitive_learning::CognitiveRetrievalCommitQueryV2,
+    },
     CognitiveContextRevalidate {
         snapshot_digest: String,
         read_digest: String,
@@ -815,6 +826,8 @@ pub enum AgentdPayload {
     CognitiveContext(CognitiveContextSnapshot),
     ObjectiveMemoryCandidatesV1(ObjectiveMemoryCandidatesV1),
     ObjectiveMemorySubmissionV1(ObjectiveMemorySubmissionV1),
+    CognitiveContextWithLearningV2(cognitive_learning::CognitiveContextWithLearningV2),
+    CognitiveRetrievalCommitStatusV2(cognitive_learning::CognitiveRetrievalCommitStatusV2),
     CognitiveContextRevalidated(CognitiveContextRevalidation),
     CognitiveContextAcknowledgedV1(CognitiveContextAcknowledgmentV1),
     CognitiveRetrievalAssignmentCurrentV1(CognitiveRetrievalAssignmentCurrentV1),

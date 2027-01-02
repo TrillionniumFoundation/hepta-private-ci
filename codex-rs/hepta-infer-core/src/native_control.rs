@@ -240,7 +240,7 @@ pub(super) struct NativeJournal {
 
 #[derive(Clone, Deserialize, Serialize)]
 #[serde(deny_unknown_fields)]
-enum Event {
+pub(super) enum Event {
     Reserve {
         request: NativeRequest,
         maximum_in_flight: usize,
@@ -274,6 +274,21 @@ enum Event {
     },
 }
 
+impl Event {
+    pub(super) fn request_id(&self) -> &str {
+        match self {
+            Self::Reserve { request, .. } => &request.request_id,
+            Self::Dispatch { request_id, .. }
+            | Self::Started { request_id, .. }
+            | Self::RejectBeforeStart { request_id, .. }
+            | Self::Cancel { request_id }
+            | Self::Stop { request_id, .. }
+            | Self::AbortBeforeEffect { request_id, .. }
+            | Self::Observe { request_id, .. } => request_id,
+        }
+    }
+}
+
 impl DurableInferenceControl {
     /// The first admission pins the local slot limit for this journal. A
     /// duplicate binds every request field and never reserves a second slot.
@@ -297,6 +312,10 @@ impl DurableInferenceControl {
             .maximum_in_flight
             .is_some_and(|limit| limit != maximum_in_flight)
             || self.records.contains_key(&request.request_id)
+            || self
+                .native_retrieval
+                .records
+                .contains_key(&request.request_id)
         {
             return Err(Error::Conflict);
         }
@@ -492,7 +511,7 @@ impl DurableInferenceControl {
         self.native.records.get(request_id)
     }
 
-    fn ensure_native_dispatch_space(&self) -> Result<(), Error> {
+    pub(super) fn ensure_native_dispatch_space(&self) -> Result<(), Error> {
         // This exclusive owner serializes active calls. Leave room for bounded
         // dispatch/cancel metadata and the next maximal observed output before
         // admitting a new external execution. This is not an archival policy.
@@ -504,6 +523,11 @@ impl DurableInferenceControl {
     }
 
     fn commit_native(&mut self, request_id: &str, event: Event) -> Result<NativeRunRecord, Error> {
+        // This unresolved retrieval profile needs an explicitly bound successor.
+        // Legacy dispatch, cancellation and release cannot bypass its obligation.
+        if self.native_retrieval.records.contains_key(request_id) {
+            return Err(Error::InvalidTransition);
+        }
         let mut next = self.native.clone();
         next.apply(event.clone())?;
         let updated = next
@@ -530,9 +554,33 @@ impl DurableInferenceControl {
 }
 
 impl NativeJournal {
-    pub(super) fn replay(&mut self, json: &str) -> Result<(), Error> {
-        let event =
+    pub(super) fn reserve_for_retrieval(
+        &mut self,
+        request: NativeRequest,
+        maximum_in_flight: usize,
+    ) -> Result<(), Error> {
+        self.apply(Event::Reserve {
+            request,
+            maximum_in_flight,
+        })
+    }
+
+    pub(super) fn replay(
+        &mut self,
+        json: &str,
+        retrieval: &BTreeMap<String, super::retrieval::NativeRetrievalIntentV1>,
+    ) -> Result<(), Error> {
+        let event: Event =
             serde_json::from_str(json).map_err(|_| Error::CorruptJournal("native decode"))?;
+        // Dedicated retrieval successors must never be recreated by an
+        // ordinary native-v1 row, including after a prepared/cold cut.
+        if retrieval.contains_key(event.request_id()) {
+            return Err(Error::CorruptJournal("retrieval native reservation"));
+        }
+        self.apply(event)
+    }
+
+    pub(super) fn apply_retrieval_transition(&mut self, event: Event) -> Result<(), Error> {
         self.apply(event)
     }
 

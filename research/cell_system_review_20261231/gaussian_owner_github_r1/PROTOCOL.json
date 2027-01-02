@@ -1,0 +1,530 @@
+{
+  "schema": "hepta.gaussian.original-owner.github-qualification.v1",
+  "revision": "r1",
+  "status": "authored_not_dispatched",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "fixed_source_commit": "680b6f780c9f2d2f9d8b8817a6c809cb2caf8abf",
+  "fixed_codex_tree": "bc6bfdf1f5be91ebd688dc77a025228402d74afb",
+  "source_capsule_bytes": 1602863,
+  "source_capsule_sha256": "a3891f7f9e2ae326d7a8bff5d813bfacc9d7dcbbb0f0b3feb3eb4fd7ef26cd6b",
+  "source_capsule_git_blob": "f1892ffdd772c12767f929d7fd6b301fecc4708e",
+  "initial_overlay_count": 43,
+  "full_original_parents": 26,
+  "new_execution_identity": "One root-authorized first-attempt GitHub main push for exactly this workflow/new capsule paths, or explicit workflow_dispatch with matching approved control SHA; no prior R0 execution or old CI/h job replay.",
+  "qualification_key": "a77714-gaussian-original-owner-680b43-r1",
+  "tools": {
+    "HIA_bootstrap_sha256": "515c38463d19e40c88f136b70386902d5dfc9b6cc7ca8ddd2f18bee7a702aa3a",
+    "HIA_build": "Original complete native-selfhost B1/B2/B3; fixed allocator profile; no alternate producer or seed-only selector.",
+    "HIA_modules": 193,
+    "compiler_repository": "TrillionniumFoundation/Hepta",
+    "compiler_revision": "dc7c2d68440cc030426054e19665b6f20a85290a",
+    "dotslash": "0.5.9",
+    "just": "1.58.0",
+    "nextest": "0.9.143",
+    "python": "Ubuntu system Python; exact executable/version recorded",
+    "rust": "1.96.0",
+    "HIA_platform_components": [
+      "fd_transfer",
+      "fd_sync"
+    ],
+    "bazel": "9.2.0",
+    "bazel_bytes": 65942537,
+    "bazel_sha256": "7668a95db1250f12c40407251e4e203b4ec8bf39bc495d2f485b2d8c99048694"
+  },
+  "new_CI_cold_profile": {
+    "V8_step_timeout_minutes": 15,
+    "assertions_overflow_checks": "Original dev/test defaults unchanged",
+    "cargo_fetch_trigger_seconds": 1800,
+    "cargo_home_max_bytes": 6442450944,
+    "cold_download_bytes": null,
+    "cold_network": "One locked Cargo fetch and pinned tool/V8 setup; later Cargo commands offline. Original Bazel lock-update/check may fetch its fixed external dependencies under the bounded gate. No wrapper/job command retries.",
+    "cpu_affinity_count": 2,
+    "cpu_quota_percent": 200,
+    "debug_info": 0,
+    "download_accounting": "No measured cold CI transfer. Installed Cargo closure capped at 6GiB/native4GiB; time/capacity overflow rejects. Rust/tool/apt download bytes are not claimed premeasured.",
+    "evidence_max_bytes": 536870912,
+    "gate_internal_trigger_seconds": 7185,
+    "gate_service_runtime_seconds": 7200,
+    "incremental": false,
+    "initial_min_free_bytes": 64424509440,
+    "memory_max_bytes": 12884901888,
+    "memory_swap_max_bytes": 0,
+    "native_output_max_bytes": 4294967296,
+    "outer_wait_timeout_seconds": 7240,
+    "remaining_min_free_bytes": 8589934592,
+    "remote_caches_or_binaries_reused": false,
+    "runner_default": "ubuntu-24.04; actual capacity guards may refuse it",
+    "target_max_bytes": 48318382080,
+    "tasks_max": 4096,
+    "tree_entry_cap": 500000,
+    "workflow_timeout_minutes": 240,
+    "bazel_cache_max_bytes": 4294967296,
+    "products_archive_max_bytes": 268435456,
+    "formatted_capsule_max_bytes": 8388608,
+    "format_patch_max_bytes": 8388608,
+    "capacity_semantics": "Independent finite maxima plus observed 8GiB remaining free-space floor; 60GiB initial floor is not a reservation guaranteeing all maxima can coexist. Exceedance rejects."
+  },
+  "unchanged_product_limits": {
+    "worker_executable_max_bytes": 536870912,
+    "worker_wall_seconds": 5,
+    "worker_cleanup_seconds": 2,
+    "normal_frame_bytes": 17584,
+    "checkpoint_bytes": 19512
+  },
+  "commands": {
+    "rustc_version": {
+      "argv": [
+        "rustc",
+        "-vV"
+      ],
+      "timeout_seconds": 60
+    },
+    "cargo_version": {
+      "argv": [
+        "cargo",
+        "--version"
+      ],
+      "timeout_seconds": 60
+    },
+    "just_version": {
+      "argv": [
+        "just",
+        "--version"
+      ],
+      "timeout_seconds": 60
+    },
+    "nextest_version": {
+      "argv": [
+        "cargo",
+        "nextest",
+        "--version"
+      ],
+      "timeout_seconds": 60
+    },
+    "bazel_version": {
+      "argv": [
+        "bazel",
+        "--version"
+      ],
+      "timeout_seconds": 60
+    },
+    "fmt_initial": {
+      "argv": [
+        "just",
+        "fmt"
+      ],
+      "timeout_seconds": 600
+    },
+    "bazel_lock_update": {
+      "argv": [
+        "just",
+        "bazel-lock-update"
+      ],
+      "timeout_seconds": 900
+    },
+    "bazel_lock_check": {
+      "argv": [
+        "just",
+        "bazel-lock-check"
+      ],
+      "timeout_seconds": 300
+    },
+    "build_hia_initial": {
+      "argv": [
+        "python3",
+        "-B",
+        "@SOURCE@/hia/build.py",
+        "--hepta-root",
+        "@COMPILER@",
+        "--output",
+        "@NATIVE@"
+      ],
+      "timeout_seconds": 1200
+    },
+    "build_hia_final": {
+      "argv": [
+        "python3",
+        "-B",
+        "@SOURCE@/hia/build.py",
+        "--hepta-root",
+        "@COMPILER@",
+        "--output",
+        "@NATIVE@"
+      ],
+      "timeout_seconds": 1200
+    },
+    "metadata": {
+      "argv": [
+        "cargo",
+        "metadata",
+        "--format-version",
+        "1",
+        "--locked",
+        "--offline",
+        "--all-features",
+        "--filter-platform",
+        "x86_64-unknown-linux-gnu"
+      ],
+      "timeout_seconds": 300
+    },
+    "scoped_fix": {
+      "argv": [
+        "just",
+        "fix",
+        "-p",
+        "codex-hepta-neuron",
+        "-p",
+        "codex-hepta-infer-worker-host",
+        "--locked",
+        "--offline",
+        "--features",
+        "codex-hepta-neuron/gaussian-pairwise-native,codex-hepta-neuron/gaussian-pairwise-forecast-native,codex-hepta-infer-worker-host/gaussian-pairwise-worker"
+      ],
+      "timeout_seconds": 2400
+    },
+    "fmt_final": {
+      "argv": [
+        "just",
+        "fmt"
+      ],
+      "timeout_seconds": 600
+    },
+    "fmt_check": {
+      "argv": [
+        "just",
+        "fmt",
+        "--check"
+      ],
+      "timeout_seconds": 600
+    },
+    "scoped_clippy": {
+      "argv": [
+        "just",
+        "clippy",
+        "-p",
+        "codex-hepta-neuron",
+        "-p",
+        "codex-hepta-infer-worker-host",
+        "--locked",
+        "--offline",
+        "--features",
+        "codex-hepta-neuron/gaussian-pairwise-native,codex-hepta-neuron/gaussian-pairwise-forecast-native,codex-hepta-infer-worker-host/gaussian-pairwise-worker"
+      ],
+      "timeout_seconds": 2400
+    },
+    "registration_tests": {
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "hia/tests",
+        "-p",
+        "test_gaussian_forecast_registration.py"
+      ],
+      "timeout_seconds": 60
+    },
+    "build_worker": {
+      "argv": [
+        "cargo",
+        "rustc",
+        "--locked",
+        "--offline",
+        "-p",
+        "codex-hepta-infer-worker-host",
+        "--bin",
+        "hepta-infer-worker",
+        "--features",
+        "gaussian-pairwise-worker",
+        "--message-format",
+        "json",
+        "--",
+        "-C",
+        "strip=debuginfo"
+      ],
+      "timeout_seconds": 1800
+    },
+    "build_fault_fixture": {
+      "argv": [
+        "cc",
+        "-shared",
+        "-fPIC",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "@SOURCE@/codex-rs/hepta-infer-worker-host/tests/fixtures/gaussian_calloc_null.c",
+        "-o",
+        "@EVIDENCE@/gaussian_calloc_null.so"
+      ],
+      "timeout_seconds": 60
+    },
+    "list_selected": {
+      "argv": [
+        "cargo",
+        "nextest",
+        "list",
+        "--message-format",
+        "json",
+        "--cargo-metadata",
+        "@EVIDENCE@/metadata.stdout",
+        "-p",
+        "codex-hepta-neuron",
+        "-p",
+        "codex-hepta-infer-worker-host",
+        "--locked",
+        "--offline",
+        "--features",
+        "codex-hepta-neuron/gaussian-pairwise-native,codex-hepta-neuron/gaussian-pairwise-forecast-native,codex-hepta-infer-worker-host/gaussian-pairwise-worker",
+        "--lib",
+        "-E",
+        "test(=cell_journal::tests::gaussian::complete_original_model_and_frame_survive_witnessed_reopen) | test(=cell_journal::tests::gaussian::cold_pending_intent_never_authorizes_a_second_dispatch_or_reset) | test(=cell_journal::tests::gaussian::mismatched_invocation_or_worker_preserves_complete_owner_and_journal) | test(=cell_journal::tests::gaussian::durable_admission_crossing_deadline_returns_no_dispatch_handle) | test(=cell_journal::tests::gaussian::late_complete_output_keeps_original_checkpoint_and_unknown_cost_fields) | test(=cell_journal::tests::gaussian::lost_witness_ack_recovers_the_original_full_return_without_dispatch) | test(=cell_journal::tests::gaussian::different_complete_model_with_same_opaque_tag_cannot_reopen_original_state) | test(=cell_journal::tests::gaussian::ordinary_sparse_partition_rejects_native_domain_before_any_append) | test(=cell_journal::tests::gaussian::gaussian_legacy_model_path_rejects_before_encoding_or_admission) | test(=cell_journal::tests::gaussian::full_native_return_reservation_uses_the_original_shared_record_limit) | test(=cell_journal::tests::gaussian::linked_observe_fixture_commits_full_state_and_reopen_derives_the_next_request) | test(=gaussian_pairwise_worker::tests::actual_worker_captures_seed_then_original_input_step_without_owner) | test(=gaussian_pairwise_worker::tests::actual_hia_allocator_null_is_retained_after_waiter_drop_and_explicit_call_survives) | test(=gaussian_pairwise_worker::tests::actual_worker_numeric_rejection_has_no_accepted_frame_or_retry) | test(=gaussian_pairwise_worker::tests::cancellation_and_absolute_deadline_reap_real_children_and_prevent_dispatch) | test(=gaussian_pairwise_worker::tests::public_execute_drop_after_child_spawn_retains_original_cleanup_once) | test(=gaussian_pairwise_worker::tests::public_execute_drop_after_normal_capture_retains_complete_original_frame) | test(=gaussian_pairwise_worker::tests::normal_capture_survives_absolute_deadline_before_public_delivery) | test(=gaussian_pairwise_worker::cell_port::tests::actual_worker_advances_original_journal_and_cold_reopen_feeds_next_observe) | test(=gaussian_pairwise_worker::cell_port::tests::dropped_original_owner_waiter_retains_normal_frame_and_cancelled_journal_fact) | test(=gaussian_pairwise_forecast::tests::complete_model_and_original_frames_round_trip_as_forecast_requests) | test(=gaussian_pairwise_forecast::tests::full_model_change_with_same_tag_cannot_reuse_a_forecast_result) | test(=gaussian_pairwise_forecast::tests::full_mass_change_is_bound_even_when_small_frame_metadata_is_equal) | test(=gaussian_pairwise_forecast::tests::terminal_cursor_and_maximum_metadata_sequence_are_read_without_increment) | test(=gaussian_pairwise_forecast::tests::malformed_or_mismatched_input_is_rejected_before_native_dispatch) | test(=gaussian_pairwise_forecast::tests::output_is_exact_positive_normal_probability_and_keeps_request_identity) | test(=gaussian_pairwise_forecast_native::tests::formal_forecast_matches_original_three_complete_capture_outputs) | test(=gaussian_pairwise_forecast_native::tests::formal_forecast_rejects_shape_model_and_state_sum_without_writing_output)"
+      ],
+      "timeout_seconds": 1200
+    },
+    "selected_tests": {
+      "argv": [
+        "just",
+        "test",
+        "-p",
+        "codex-hepta-neuron",
+        "-p",
+        "codex-hepta-infer-worker-host",
+        "--locked",
+        "--offline",
+        "--features",
+        "codex-hepta-neuron/gaussian-pairwise-native,codex-hepta-neuron/gaussian-pairwise-forecast-native,codex-hepta-infer-worker-host/gaussian-pairwise-worker",
+        "--lib",
+        "--retries",
+        "0",
+        "--test-threads",
+        "2",
+        "--success-output",
+        "immediate",
+        "-E",
+        "test(=cell_journal::tests::gaussian::complete_original_model_and_frame_survive_witnessed_reopen) | test(=cell_journal::tests::gaussian::cold_pending_intent_never_authorizes_a_second_dispatch_or_reset) | test(=cell_journal::tests::gaussian::mismatched_invocation_or_worker_preserves_complete_owner_and_journal) | test(=cell_journal::tests::gaussian::durable_admission_crossing_deadline_returns_no_dispatch_handle) | test(=cell_journal::tests::gaussian::late_complete_output_keeps_original_checkpoint_and_unknown_cost_fields) | test(=cell_journal::tests::gaussian::lost_witness_ack_recovers_the_original_full_return_without_dispatch) | test(=cell_journal::tests::gaussian::different_complete_model_with_same_opaque_tag_cannot_reopen_original_state) | test(=cell_journal::tests::gaussian::ordinary_sparse_partition_rejects_native_domain_before_any_append) | test(=cell_journal::tests::gaussian::gaussian_legacy_model_path_rejects_before_encoding_or_admission) | test(=cell_journal::tests::gaussian::full_native_return_reservation_uses_the_original_shared_record_limit) | test(=cell_journal::tests::gaussian::linked_observe_fixture_commits_full_state_and_reopen_derives_the_next_request) | test(=gaussian_pairwise_worker::tests::actual_worker_captures_seed_then_original_input_step_without_owner) | test(=gaussian_pairwise_worker::tests::actual_hia_allocator_null_is_retained_after_waiter_drop_and_explicit_call_survives) | test(=gaussian_pairwise_worker::tests::actual_worker_numeric_rejection_has_no_accepted_frame_or_retry) | test(=gaussian_pairwise_worker::tests::cancellation_and_absolute_deadline_reap_real_children_and_prevent_dispatch) | test(=gaussian_pairwise_worker::tests::public_execute_drop_after_child_spawn_retains_original_cleanup_once) | test(=gaussian_pairwise_worker::tests::public_execute_drop_after_normal_capture_retains_complete_original_frame) | test(=gaussian_pairwise_worker::tests::normal_capture_survives_absolute_deadline_before_public_delivery) | test(=gaussian_pairwise_worker::cell_port::tests::actual_worker_advances_original_journal_and_cold_reopen_feeds_next_observe) | test(=gaussian_pairwise_worker::cell_port::tests::dropped_original_owner_waiter_retains_normal_frame_and_cancelled_journal_fact) | test(=gaussian_pairwise_forecast::tests::complete_model_and_original_frames_round_trip_as_forecast_requests) | test(=gaussian_pairwise_forecast::tests::full_model_change_with_same_tag_cannot_reuse_a_forecast_result) | test(=gaussian_pairwise_forecast::tests::full_mass_change_is_bound_even_when_small_frame_metadata_is_equal) | test(=gaussian_pairwise_forecast::tests::terminal_cursor_and_maximum_metadata_sequence_are_read_without_increment) | test(=gaussian_pairwise_forecast::tests::malformed_or_mismatched_input_is_rejected_before_native_dispatch) | test(=gaussian_pairwise_forecast::tests::output_is_exact_positive_normal_probability_and_keeps_request_identity) | test(=gaussian_pairwise_forecast_native::tests::formal_forecast_matches_original_three_complete_capture_outputs) | test(=gaussian_pairwise_forecast_native::tests::formal_forecast_rejects_shape_model_and_state_sum_without_writing_output)"
+      ],
+      "timeout_seconds": 900
+    }
+  },
+  "required_tests": [
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::gaussian::complete_original_model_and_frame_survive_witnessed_reopen",
+      "group": "journal_structural"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::gaussian::cold_pending_intent_never_authorizes_a_second_dispatch_or_reset",
+      "group": "journal_structural"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::gaussian::mismatched_invocation_or_worker_preserves_complete_owner_and_journal",
+      "group": "journal_structural"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::gaussian::durable_admission_crossing_deadline_returns_no_dispatch_handle",
+      "group": "journal_structural"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::gaussian::late_complete_output_keeps_original_checkpoint_and_unknown_cost_fields",
+      "group": "journal_structural"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::gaussian::lost_witness_ack_recovers_the_original_full_return_without_dispatch",
+      "group": "journal_structural"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::gaussian::different_complete_model_with_same_opaque_tag_cannot_reopen_original_state",
+      "group": "journal_structural"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::gaussian::ordinary_sparse_partition_rejects_native_domain_before_any_append",
+      "group": "journal_structural"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::gaussian::gaussian_legacy_model_path_rejects_before_encoding_or_admission",
+      "group": "journal_structural"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::gaussian::full_native_return_reservation_uses_the_original_shared_record_limit",
+      "group": "journal_structural"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "cell_journal::tests::gaussian::linked_observe_fixture_commits_full_state_and_reopen_derives_the_next_request",
+      "group": "journal_structural"
+    },
+    {
+      "binary_id": "codex-hepta-infer-worker-host",
+      "name": "gaussian_pairwise_worker::tests::actual_worker_captures_seed_then_original_input_step_without_owner",
+      "group": "worker_original_and_retention"
+    },
+    {
+      "binary_id": "codex-hepta-infer-worker-host",
+      "name": "gaussian_pairwise_worker::tests::actual_hia_allocator_null_is_retained_after_waiter_drop_and_explicit_call_survives",
+      "group": "worker_original_and_retention"
+    },
+    {
+      "binary_id": "codex-hepta-infer-worker-host",
+      "name": "gaussian_pairwise_worker::tests::actual_worker_numeric_rejection_has_no_accepted_frame_or_retry",
+      "group": "worker_original_and_retention"
+    },
+    {
+      "binary_id": "codex-hepta-infer-worker-host",
+      "name": "gaussian_pairwise_worker::tests::cancellation_and_absolute_deadline_reap_real_children_and_prevent_dispatch",
+      "group": "worker_original_and_retention"
+    },
+    {
+      "binary_id": "codex-hepta-infer-worker-host",
+      "name": "gaussian_pairwise_worker::tests::public_execute_drop_after_child_spawn_retains_original_cleanup_once",
+      "group": "worker_original_and_retention"
+    },
+    {
+      "binary_id": "codex-hepta-infer-worker-host",
+      "name": "gaussian_pairwise_worker::tests::public_execute_drop_after_normal_capture_retains_complete_original_frame",
+      "group": "worker_original_and_retention"
+    },
+    {
+      "binary_id": "codex-hepta-infer-worker-host",
+      "name": "gaussian_pairwise_worker::tests::normal_capture_survives_absolute_deadline_before_public_delivery",
+      "group": "worker_original_and_retention"
+    },
+    {
+      "binary_id": "codex-hepta-infer-worker-host",
+      "name": "gaussian_pairwise_worker::cell_port::tests::actual_worker_advances_original_journal_and_cold_reopen_feeds_next_observe",
+      "group": "trusted_host_port"
+    },
+    {
+      "binary_id": "codex-hepta-infer-worker-host",
+      "name": "gaussian_pairwise_worker::cell_port::tests::dropped_original_owner_waiter_retains_normal_frame_and_cancelled_journal_fact",
+      "group": "trusted_host_port"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "gaussian_pairwise_forecast::tests::complete_model_and_original_frames_round_trip_as_forecast_requests",
+      "group": "typed_forecast_codec"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "gaussian_pairwise_forecast::tests::full_model_change_with_same_tag_cannot_reuse_a_forecast_result",
+      "group": "typed_forecast_codec"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "gaussian_pairwise_forecast::tests::full_mass_change_is_bound_even_when_small_frame_metadata_is_equal",
+      "group": "typed_forecast_codec"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "gaussian_pairwise_forecast::tests::terminal_cursor_and_maximum_metadata_sequence_are_read_without_increment",
+      "group": "typed_forecast_codec"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "gaussian_pairwise_forecast::tests::malformed_or_mismatched_input_is_rejected_before_native_dispatch",
+      "group": "typed_forecast_codec"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "gaussian_pairwise_forecast::tests::output_is_exact_positive_normal_probability_and_keeps_request_identity",
+      "group": "typed_forecast_codec"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "gaussian_pairwise_forecast_native::tests::formal_forecast_matches_original_three_complete_capture_outputs",
+      "group": "typed_forecast_native"
+    },
+    {
+      "binary_id": "codex-hepta-neuron",
+      "name": "gaussian_pairwise_forecast_native::tests::formal_forecast_rejects_shape_model_and_state_sum_without_writing_output",
+      "group": "typed_forecast_native"
+    }
+  ],
+  "required_selected_count": 28,
+  "source_mutations": {
+    "initial_parent_guard": true,
+    "allowed_paths": "Exactly the initial 43 overlay paths plus MODULE.bazel.lock for AGENTS-required update.",
+    "cargo_lock_change_permitted": false,
+    "workflow": "fmt; Bazel lock update/check; freeze; first formal B3; original scoped fix; fmt/check; freeze final bytes; conditional second B3 only if hia source bytes changed; strict Clippy; standard final-bin; exact listing/test.",
+    "formal_build_maximum": 2,
+    "second_build_is_retry": false,
+    "failed_build_never_retried": true,
+    "all_changes_retained": true,
+    "full_final_capsule": "Exact final overlay content, all original parents, actual lock delta and complete final source inventory retained; a lock change is explicitly an additional path."
+  },
+  "qualification": {
+    "rust_test_retry": 0,
+    "selected_test_threads": 2,
+    "full_listing_before_execution": true,
+    "selected_failures_errors_skips_allowed": 0,
+    "original_Gaussian_worker_ENV_required": true,
+    "formal_native_entrypoints": "Two exact registered allocator-profile modules; 193 total locked modules plus 2 platform components.",
+    "static_abi_calls_in_two_forecast_tests_planned": 6,
+    "new_host_tests_worker_calls_planned": [
+      3,
+      1
+    ],
+    "retention_tests_worker_calls_planned": [
+      1,
+      1
+    ],
+    "all_native_calls_inferred_from_JUnit": false,
+    "normal_return_time": "host observation/publication clock, not child exit time",
+    "failure_scope": "No host-loss recovery or durable crash-cost terminal; SIGILL is explicit test injection."
+  },
+  "evidence": {
+    "full_formal_native_directory": true,
+    "full_production_worker_and_fault_bytes": true,
+    "test_binary_bytes": false,
+    "test_binary_complete_sha_and_source_binding": true,
+    "closed_product_zip_max_bytes": 268435456,
+    "total_evidence_max_bytes": 536870912,
+    "production_custody_phase": "Full completed formal products and standard worker/fault bytes archived and read back before selected Rust tests. Any test failure therefore retains those original products.",
+    "early_build_failure_scope": "Original stdout/stderr and original structured build report retained if produced; unfinished build files are not claimed admitted or completely archived."
+  },
+  "acceptance": [
+    "GitHub job conclusion success and original artifact upload success",
+    "systemd Result=success/ExecMainStatus=0 and original cgroup observed closed/empty",
+    "inner RESULT passed and no FAILURE/CUSTODY_FAILURE",
+    "all 28 exact selected package/test names discovered and executed once; complete listing separately accounted",
+    "zero selected JUnit failure/error/skipped and matching complete PASS logs/summary",
+    "original held leader/group cleanup; no PID/PGID reuse signal after reap",
+    "complete source/compiler/consumed product identities unchanged after final freeze",
+    "same-source ordinary rustc output within original 512MiB product bound; no manual ELF changes"
+  ],
+  "nonclaims": [
+    "No current-main combination qualification",
+    "No prior 4+1 CI result transfer",
+    "No parameter selection, risk/fee authorization or broad deployment permission",
+    "No business ACK from worker output",
+    "No natural OOM or host-crash recovery qualification"
+  ],
+  "authoring_status": {
+    "Cargo_commands": 0,
+    "formal_B3": 0,
+    "Rust_tests": 0,
+    "new_native_calls": 0,
+    "workflow_dispatches": 0
+  },
+  "trigger_binding": {
+    "main_push_paths": [
+      ".github/workflows/gaussian-owner-frozen-gate-20270101.yml",
+      "research/cell_system_review_20261231/gaussian_owner_github_r1/**"
+    ],
+    "push_expected_control": "github.sha",
+    "manual_expected_control": "required explicit input must equal github.sha",
+    "prior_unexecuted_control_manifest": "f4058369eb9e0ffc040d6aba74f709acf18d7829",
+    "old_r0_dispatches": 0
+  }
+}

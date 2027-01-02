@@ -233,6 +233,20 @@ impl Fixture {
         configure: impl FnOnce(SharedTerminalRuntimeBootstrapV1) -> SharedTerminalRuntimeBootstrapV1,
         startup: Startup,
     ) -> (Self, T) {
+        // A real daemon binds Fleet sockets beneath this canonical root. Keep
+        // that root short on Unix without changing the process-wide TMPDIR.
+        #[cfg(unix)]
+        let root = {
+            let parent = std::env::var_os("HEPTA_TEST_SOCKET_TMPDIR")
+                .map(std::path::PathBuf::from)
+                .unwrap_or_else(|| std::path::PathBuf::from("/tmp"));
+            assert!(parent.is_absolute(), "absolute fixture socket parent");
+            tempfile::Builder::new()
+                .prefix("hepta-st-")
+                .tempdir_in(parent)
+                .expect("short Unix fixture root")
+        };
+        #[cfg(not(unix))]
         let root = tempfile::tempdir().expect("temporary root");
         let canonical = root.path().canonicalize().expect("canonical root");
         let fleet_path = canonical.join("fleet");
@@ -265,6 +279,11 @@ impl Fixture {
         )
         .expect("real config");
         let identity = config.identity().clone();
+        #[cfg(unix)]
+        for path in [&identity.control_socket, &identity.app_server_socket] {
+            std::os::unix::net::SocketAddr::from_pathname(path)
+                .expect("canonical fixture socket fits the platform path limit");
+        }
         let now = owners::now_ms().expect("native millisecond clock");
         let (learning, signing) = make(&canonical.join("learning"), now);
         let pins = AgentdIntuitionPolicyPinsV2 {

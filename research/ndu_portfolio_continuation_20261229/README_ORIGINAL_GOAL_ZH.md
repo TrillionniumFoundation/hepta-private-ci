@@ -31,7 +31,7 @@ H_h(u)=(1+h\rho)u+h\lambda\log\cosh u,\qquad
 \Phi_\beta(Y)=EY-\beta(\sqrt{1+\operatorname{Var}Y}-1).
 \]
 
-必须同时指定费用、约束、终止、信息树和条件 law。随机持续时间、pending 中的未完成观察、完成后的 receipt 不能仅靠合并平均费用处理。在合法信息、可行性和 continuation 单调性条件下，这个递推与所声明模型的动态最优选择相容；每步重新最大化一个静态批次分数不能替代它。若不满足单调性，逐节点只保留最大 continuation value 可能丢掉根节点真正偏好的策略。有限信息树仍可保留完整可达 continuation 集合，按动作和各 child 可行集合的笛卡尔积递推，再在根节点取最大值；其集合规模、信息约束、共享状态耦合与实际规划费用必须另外处理。
+必须同时指定费用、约束、终止、信息树和条件 law。随机持续时间、pending 中的未完成观察、完成后的 receipt 不能仅靠合并平均费用处理。在合法信息、可行性和 continuation 单调性条件下，这个递推与所声明模型的动态最优选择相容；每步重新最大化一个静态批次分数不能替代它。若不满足单调性，逐节点只保留最大 continuation value 可能丢掉根节点真正偏好的策略。有限信息树仍可保留完整可达 continuation 集合，按动作和各 child 可行集合的笛卡尔积递推，再在根节点取最大值；其集合规模、信息约束、共享状态耦合与实际规划费用必须另外处理。这时根节点的全局最优首先是承诺策略最优，不能自动推出每个后继重新最大化自身标量 NDU 仍会执行同一计划。执行中若保留根偏好，应把根目标上下文、剩余承诺及兼容约束纳入重规划状态，并证明替换子策略保持原目标。
 
 例如 Euler jump law 中，事件概率 hq、净增量 \(\Delta_e=V_j-V_i-\kappa_e\)，原 unscaled 风险在合适正则条件下给
 
@@ -68,6 +68,8 @@ Merton 的可用类比是“状态、条件随机转移、资源配置、跨期�
 
 最新 HCSN 有界终端投影的实际结果进一步暴露了判别缺口：[run 53254910938](https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/53254910938) 在原 768 条轨迹上把正确数从 637 提到 643，但新冻结 192 条从 150 降到 148，两条 static 轨迹回退；该版本未采用。62,465 次原生产者调用支持这个有限结果。聚合扰动门通过，没有推出新轨迹分类保持；这批新样本已被观察，不能在修改候选后继续称作未见验证。下一步需要改善合法观测下的 belief、判别和 continuation 目标，而不是继续把数值算子资格等同于模型泛化。
 
+并行 HCSN 的 [Colab V3 原件](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/78af6c81eb56cdc490f812f20d49975697a5cc0a)表明优先云资源确实有实际执行：398 项 helper 检查通过，连续包围 panel 在约 120 秒 CPU 后以 SIGKILL 结束，保存了 1,368/2,584 个 cell、18/34 段及 9/17 块，最终风险区间未产生。接近 CPU 上限是回执支持的解释，不能写成已取得独立内核终止原因。全部已产原件保全；该未完成 panel 与本轮已完成的离散链资格属于不同范围。
+
 ## 6. 为什么当前反馈可能不改变动作，下一种候选是什么
 
 原 21-row bank 支持与原价格下存在目录支配；仅重新加权这些 atoms，未必能使另一个后缀获胜。119 个历史 validation 窗口的精确分析也表明，在声明的共同 cadence 和费用合同下，廉价 copy 可支配较昂贵生成路线。这是特定支持/费用的结果，不是未知真实分布的普遍定理；这些历史 validation 也不能重称新 holdout。[记录数据与成本证明](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/01fd7690d2efc2bbdd372d13cb911c2aa9fc866b)
@@ -89,19 +91,21 @@ native 使用 \(\beta\delta(\sqrt{1+v/\delta}-1)\)，原目标使用 \(\beta(\sq
 
 完整 unscaled JVP 的数学链包含 h/rho/lambda/beta/c、正规化概率、rate、fee 和多时期价值。v1 的五组有限样例曾通过，实际 180 根；后续独审发现三个错误接受反例，原件和失败记录完整保留。新 v2 对输入 F64 words 使用精确有理矩、稳定方程和独立向外误差门，已真实完成 15 次根尝试：13 次接受、2 次按预声明条件数值拒绝（一个根超出 F64，另一个固定精度下的导数包围未收敛）；另 9 个非法输入在求根前拒绝。三个旧反例与独立严格参考包围比较均通过，原五组的 40 个已保存差分比较仍通过，未重跑 170 个参考逆解。根代理已独立读回 6 份源身份、13 个接受节点的有理误差不等式和全部工作计数；新增模型/native/HIA/owner 调用均为 0。
 
-v2 冻结为 `c7674a2df3d38b1c7001e36d318f40511398f176d7b8d070206dabefc7a2b831`，实际结果 SHA256 为 `b0df885406bcf9cc776b3d53283a1c4e3e42a32061d175833e8cc2d34f0f2bfa`。当前接受区间针对每个节点当次给定的 F64 输入；多时期 child value/tangent 误差尚需跨层传播，不能把末节点区间说成理想整链误差界。完整源码、旧版失败与原件已[推入仓库](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/7793fef9df928a396c66a1069e90c6e85d68b4f3)，[复核命令](content_conditional_control_20270101/unscaled_full_jvp_20270101/README.md)可只读验证封存结果。
+v2 冻结为 `c7674a2df3d38b1c7001e36d318f40511398f176d7b8d070206dabefc7a2b831`，实际结果 SHA256 为 `b0df885406bcf9cc776b3d53283a1c4e3e42a32061d175833e8cc2d34f0f2bfa`。v2 接受区间针对每个节点当次给定的 F64 输入。随后冻结 `62ddb740…` 的整链扩展已真实完成：三期两状态链直接传播 child value/tangent 区间，8 次节点包围中 7 次接受、1 次预声明宽输入拒绝；10 次 law 构造、8 次 H 守门、7 次 JVP 守门，0 新点 proposal、参考逆解或模型调用。该固定策略链根值误差上界约 2.2484e-16、JVP 约 1.7933e-17；两份独立读回核了跨层连接和原工作账。[整链实现与实际原件](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/9f2f2da659b5e430ff4cc7eba5b40f966ff7f154) 已发布。这关闭的是该固定策略夹具的整链误差资格，还没有运行真实模型的最优策略训练。完整源码、旧版失败与原件已[推入仓库](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/7793fef9df928a396c66a1069e90c6e85d68b4f3)，[复核命令](content_conditional_control_20270101/unscaled_full_jvp_20270101/README.md)可只读验证封存结果。
 
 HIA 有用的角色是把动作、资源、观察、提交、恢复和执行回执变成明确协议。它不能替代条件 law 或凭语言本身产生 NDU 最优性。现 HIA 数值分支不自动等价于本 unscaled 目标；manifest/verify 或真实调用必须有独立成功证据。Cell 的 committed witnessed_checkpoint 可提供真实只读快照，但 digest 不等于 owner 认证和持续 freshness。新 advisory binder 保持 DENY_ALL；合成元数据检查不代表已调用真实 Cell→solver。[Cell v2 已发布](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/e8696780039a2e15dbb26ac5eea307be3b4f717c)：20 项真实功能检查覆盖动作/报价绑定、快照和不可变输入，仍为 advisory，不授予提交权。
 
 ## 8. 真正的 output portfolio 与执行准备
 
-随机挑选一个完整输出与同时交付多个输出具有不同的条件律。前者的混合方差含动作间均值方差；后者若支持固定任务评分下的线性贡献 Y=wᵀR，则风险为 wᵀΣw。在条件联合律固定、费用确实可线性计量、可行集合凸的子问题中，组合目标是凹函数，可以使用 KKT 条件及严格全局值差上界。两个完整生成器同时运行的费用不能因输出贡献各乘 1/2 而减半。固定策略的 JVP 也不能直接称为最优策略的导数：需要认证局部唯一动作或正确处理精确 ties 的方向导数；区间重叠只说明活动集合尚未辨清。新证明和 12 个精确有限算术检查分别记录于 [联合输出组合补充](joint_output_portfolio_20270101/JOINT_OUTPUT_PORTFOLIO_ZH.md)；0 新 NDU 根、0 模型调用。真实跨模态配对律、可交付配比及非线性语义评分仍要由实际任务给定。
+随机挑选一个完整输出与同时交付多个输出具有不同的条件律。前者的混合方差含动作间均值方差；后者若支持固定任务评分下的线性贡献 Y=wᵀR，则风险为 wᵀΣw。在条件联合律固定、费用确实可线性计量、可行集合凸的子问题中，组合目标是凹函数，可以使用 KKT 条件及严格全局值差上界。两个完整生成器同时运行的费用不能因输出贡献各乘 1/2 而减半。固定策略的 JVP 也不能直接称为最优策略的导数。新增[最优分支证明与 8 个实际精确例](optimal_policy_derivatives_20270101/OPTIMAL_RECURSIVE_DIRECTIONAL_DERIVATIVES_ZH.md)给出有限完整策略 max 的方向导数、非单调域的集合值替代和根上剪枝条件。根动作唯一仍可能因 child tie 不可微；F64 同点也可能掩盖真实严格 gap。只有精确 active 集才可取方向导数 max；仅知道可能 active 集时应返回保守 hull。8 例未运行生产策略优化器，0 NDU 数值逆解、0 模型调用。新证明和 12 个精确有限算术检查分别记录于 [联合输出组合补充](joint_output_portfolio_20270101/JOINT_OUTPUT_PORTFOLIO_ZH.md)；0 新 NDU 根、0 模型调用。真实跨模态配对律、可交付配比及非线性语义评分仍要由实际任务给定。
 
-解析语音读出的 14 份原始输入已全部恢复，共 3,248,049 字节，逐件通过原 SHA256、长度与 CRC 校验；没有替换权重，没有解码 Tensor 或训练。恢复利用已保存 Git checkpoint 的 42 个原始页及有界 ZIP 输入区域，未重建整个历史结果归档。R5 仅有 2/17 输入与此包相同，另外 15 件仍待恢复。
+解析语音读出的 14 份原始输入已全部恢复，共 3,248,049 字节，逐件通过原 SHA256、长度与 CRC 校验；没有替换权重，没有解码 Tensor 或训练。恢复利用已保存 Git checkpoint 的 42 个原始页及有界 ZIP 输入区域，未重建整个历史结果归档。R5 在两个相同图像资产之外，已恢复三个原始清单和历史回执中的 train bank，共 6/17 件、325,647 字节；另 11 件、533,912 字节尚未定位。全部已恢复文件与 R5 原 pin 精确相同；R5 仍未执行。[原输入恢复账](content_conditional_control_20270101/implementation_r5/exact_input_recovery_20270101/EXACT_INPUT_RECOVERY_V1_ZH.md) 保留所查范围与缺件。
 
 语音解析读出已完成唯一一次真实执行，科学源仍为 `9915839…`，实际本地包装冻结为 `2c5a7769…`。Python 3.12.3、Torch 2.9.1+cpu、NumPy 2.3.5；36 源、14 输入和包装在执行前后保持相同。监督阶段实际约 19.028 秒，72 个 B8 模型前向批次、512 个缓存 head 行、180 个 65 维线性解、0 BP，518 条事件；326 次采样的最高合计 RSS 为 368,762,880 字节，完整进程树已回收。它是观测 RSS，不是 cgroup 硬限或连续峰值。
 
-**实际选中 silence，候选功能验收通过、没有 rollback，但语音开发 MSE 没有优于 silence。** 选择文件在 test 读取前固定，结果及失败边界全部保留，生产采用为 false。这关闭了这次冻结科学的“没有真实执行”缺口，尚未关闭语音内容能力问题。不能因零输出在当前质量/成本目标中胜出，就声称完成语音训练或全模态 foundation model。
+**实际选中 silence，候选功能验收通过、没有 rollback，但语音开发 MSE 没有优于 silence。** 选择文件在 test 读取前固定，结果及失败边界全部保留，生产采用为 false。这关闭了这次冻结科学的“没有真实执行”缺口，尚未关闭语音内容能力问题。不能因零输出在当前 MSE 和共同 NDU 比较中胜出，就声称完成语音训练或全模态 foundation model。
+
+[原始结果、执行包装与独立读回](speech_analytic_readout_actual_20270101/README_ZH.md)及[失败诊断](speech_analytic_readout_actual_20270101/READOUT_DIAGNOSIS_ZH.md)已发布。四个 ridge 都改善 train MSE，但 validation MSE 分别为 silence 的约 67.804、6.126、1.354、1.000054 倍；180 个方程均通过原残差门。train 静音能量为 validation 的约 16.08 倍，64 行样本拟合 65 个增广系数且跨 speaker，支持读出泛化失败的诊断，不能推出真实条件均值必为零。这里 MAC/时间属于工作账及硬限，common_value 没有扣除候选相关计算费，因此本轮不等同于动态成本组合优化。下一候选固定 rank 8，并在四个原训练 speaker 内作分组选择；均值、PCA、尺度和拟合均须只用折内训练行。该候选仍在实现，旧 validation/test 均作为已暴露开发数据。
 
 [聚焦 CI 原件与读回](cell_global_ndu_interface_20270101/focused_ci_20270101/README_ZH.md) 已发布：实际 [run 53258012931](https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/53258012931) 编译固定源码 `ac39908cc18c1528bc5f0b4978985f01f1593f58`，32 个指定 Cell 和 5 个 NDU identity 测试全部通过，0 重试；原 candidate/workspace/lock/source-policy、Clippy 与 Neuron 格式门全部通过。24 个原 artifact 成员、10 对执行记录/日志和精确测试名称均经独立只读核验。首次 run 53256122657 在检出全部分支/标签历史时超时，0 Rust 测试；修复为完整工作树和固定源码/直接父提交的 depth-2 检出后取得上述成功。它仍只资格化固定源码的聚焦范围，不覆盖全仓、反向消费者、HIA 原生或全局 generation solver 接线。
 
@@ -115,8 +119,8 @@ HIA 有用的角色是把动作、资源、观察、提交、恢复和执行回�
 | NDU 数学 | 有限递推、域/费用/时钟、支配与误差 | 真实同 context 条件律与动态反馈校准 |
 | 控制执行 | R4 实际 owner/生成/无输出前恢复 | R5 输出后恢复的实际资格 |
 | 选择效率 | 九根实际等值和净费用收益 | 新非链式目录真实收益；生产采用 |
-| 模型训练 | 平台区分析；v2 13 个节点接受、2 个数值拒绝；3 个旧反例修复 | 整链区间传播；全模态能力、端到端训练、独立质量证据 |
-| 本轮解析语音读出 | 14 份输入恢复；精确环境与实际一次执行；选中 silence，功能门通过 | 优于 silence 的内容能力；新的独立质量证据 |
+| 模型训练与微分 | 平台区；v2 旧反例修复；固定策略整链区间传播；最优分支 8 个精确例 | 完整策略选择实作；真实模型轨迹的端到端训练、全模态独立质量证据 |
+| 本轮解析语音读出 | 14 份输入恢复；实际一次执行；四 ridge 验证失败的独立诊断 | train-only speaker-fold 限秩候选实作；优于 silence 的内容能力；新的独立质量证据 |
 | HIA/Cell | 可复用快照接口；advisory 合同；固定源码实际 32+5 测试通过 | 全局 solver 的真实 Cell/owner 接线、全成本和新模型资格 |
 
 后续推进应保留每一项的源、数据、费用、信息时钟和失败状态；优先完成已冻结资格，再取得真实配对条件证据、形成非支配候选，并把完整微分接到真实模型轨迹。当前不能宣称全模态模型完成、所有 blocker 闭合，或仅凭这些回执证明已连续运行了某个指定时长。

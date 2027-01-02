@@ -1,0 +1,107 @@
+{
+  "schema": "hepta.net-return-closed.public-abi-and-scope.r0",
+  "entry": "f0",
+  "source_sha256": "12db3ba188dacc6bcf853772adf83651265c6e2350ca7c99957939c726e546d0",
+  "target": "Linux x86-64",
+  "input": {
+    "bytes": 48,
+    "encoding": "six little-endian u64 words",
+    "fields": [
+      "ACTRET01 ASCII bytes",
+      "version=1",
+      "parent_K",
+      "candidate_K",
+      "fee_b_basis_points",
+      "retention_denominator_d"
+    ]
+  },
+  "output": {
+    "bytes": 112,
+    "encoding": "fourteen little-endian u64 words",
+    "fields": [
+      "AROUT001 ASCII bytes",
+      "version=1",
+      "parent_K",
+      "candidate_K",
+      "fee_b_basis_points",
+      "retention_denominator_d",
+      "selected_K",
+      "lower_K",
+      "upper_K",
+      "parent_N_positive",
+      "parent_N_negative",
+      "selected_N_positive",
+      "selected_N_negative",
+      "d_minus_1"
+    ]
+  },
+  "workspace_bytes": 0,
+  "borrowed_extent": 113,
+  "domain": {
+    "K_min": 1024,
+    "K_max": 130048,
+    "Q": 65536,
+    "B": 10000,
+    "fee_b": [
+      0,
+      1,
+      5,
+      10,
+      50
+    ],
+    "d_min": 2,
+    "d_max": 4294967295
+  },
+  "return_values": {
+    "success": 112,
+    "core_refusal": 4294967295,
+    "ABI_high_word_status": {
+      "extent": 1,
+      "null_pointer": 2,
+      "address_addition_overflow": 3,
+      "mutable_alias": 4
+    }
+  },
+  "functions": 5,
+  "blocks": 9,
+  "ops_and_terminators": 186,
+  "endpoint_divisions": 4,
+  "Core_loops": 0,
+  "compiler_revision": "dc7c2d68440cc030426054e19665b6f20a85290a",
+  "compiler_scope": "250 fixed official source/resource files; hosted direct x86-64 backend",
+  "original_native_counts": {
+    "entered": 4095,
+    "completed": 4095,
+    "success": 4052,
+    "core_refusal": 31,
+    "abi_refusal": 12,
+    "idempotence": 2025,
+    "adjacency": 2
+  },
+  "independent_readback": {
+    "outer_exit_code": 0,
+    "reader_executions": 1,
+    "check_invocations": 172500,
+    "check_count_is_not_sample_count": true,
+    "new_native_calls": 0,
+    "new_model_calls": 0,
+    "new_scientific_samples": 0
+  },
+  "numerical_archive": {
+    "file": "NUMERIC_NATIVE_CAPTURE_R0.zip",
+    "bytes": 270205,
+    "sha256": "6f699f5bba0f253c17f18cb1e3920097fb53e0f9bacce7381ac9ebb3a562ca4d",
+    "members": 17,
+    "original_members_projected": 16
+  },
+  "scope": {
+    "source_math_domain_proof": true,
+    "fixed_native_panel": true,
+    "compiler_backend_refinement_proof": false,
+    "selfhost_B3": false,
+    "helper_exports_arbitrary_input_qualification": false,
+    "production_owner_integration": false,
+    "changed_model_adoption": false,
+    "end_to_end_gain": false
+  }
+}
