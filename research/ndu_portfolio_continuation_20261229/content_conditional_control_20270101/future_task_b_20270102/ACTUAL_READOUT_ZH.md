@@ -1,0 +1,13 @@
+# Task B：27目录结构资格的实际读出
+
+原结构资格一次完成174/174、0失败，记录用时0.3200644399912562秒。它检查了27条计划的129个计划动作和5次合成评分调用；没有真实媒体读取、神经调用、NDU逆根或owner调用。Tensor adapter及真实owner未执行。本文只读核原件，没有重新导入候选或执行资格。
+
+27目录为3种image模式乘9种video选择。每条计划的四轴闭式、controller槽、动作数量、cleanup/close收费与输出时点均有检查。persistence video初始化一次、每输出readout一次，无神经advance；0NN不等于0CPU或0owner成本。
+
+5次score调用包含2次有效合成评分及3次拒绝：有效例核future image使用frame4、missing输出损失1，并证明persistence对全白未来可产生损失1；拒绝旧frame3标签、错误future digest和尾随未声明字节。它们不是实际神经质量或persistence优势实验。
+
+实际source_before/source_after的5个候选Py和153行qualifier逐项相同，并与本次读取文件匹配。5个候选Py共344行；候选说明单独列当前身份，未冒称在实际before/after中。原依赖inventory含165文件，当前逐SHA/bytes均匹配；资格本身未把这165项纳入source_before/after，manifest明确该边界，不能扩称全依赖执行认证或全仓逐行审计。
+
+源模块与qualification建议分别发布：源阶段344行Py加原候选说明；资格阶段153行qualifier、未改的RESULT、原inventory及本次身份manifest/读出。所有原件原字节保留。只有字段/身份核查，未重算目录、评分、native或模型。
+
+本次闭合目录结构、纯字节目标变换和合成评分的有限边界。paired future训练law、真实付费选择、先提交输出/费用再访问future、pending/reserve恢复、Tensor adapter及真实owner仍待接线和执行。旧image_point、copy future零误差或独立边际重混不能替代新的同capture联合law。
