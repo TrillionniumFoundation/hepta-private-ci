@@ -61,3 +61,13 @@ They test mathematical and implementation consistency. Empirical task
 quality requires separately frozen data, selection and evaluation protocols.
 
 Dependencies: Python 3, NumPy, SciPy. No PyTorch or external model is used.
+
+## Exact finite-time transitions
+
+`gaussian_exact_transition.py` exposes the conditional Gaussian mixture for
+any `0 <= start <= end <= T`, plus a sampler with an explicit NumPy generator.
+Completing the square in the Doob heat transform gives the component means
+and variance directly. No Euler steps are used. The sampled terminal state
+is random; the deployed semantic field at time zero is its conditional
+expected terminal semantic score. The module does not claim to reconstruct
+a strong path from an externally supplied Brownian trajectory.
