@@ -1,0 +1,1037 @@
+{
+  "schema": "hepta.cell.audit-snapshot.v1",
+  "audit_base": "8403ecd72bcc57559ac3b1a6cea24184d46dd1c1",
+  "root_tree": "9abe293830b5323fde431319515923fbcf2fd7c8",
+  "inventory_command": "git ls-tree -r -z HEAD; modes, types, object ids and paths only",
+  "inventory_entry_count": 55836,
+  "inventory_sha256": "72bd39b8b21e555f2c9f34df02fb981bb9b20ff8d37ef9264a940ef07a5c720e",
+  "counts_by_top_level": {
+    "research": 32273,
+    "codex-rs": 12166,
+    "tools": 4945,
+    "hia": 3903,
+    "qualification": 739,
+    "experiments": 688,
+    "scripts": 266,
+    "docs": 246,
+    ".github": 193,
+    "sdk": 118,
+    "apps": 93,
+    "patches": 31,
+    "qa": 31,
+    "evidence": 23,
+    "bazel": 21,
+    ".codex": 18,
+    "third_party": 15,
+    ".devcontainer": 11,
+    "codex-cli": 7,
+    ".g1": 6,
+    ".vscode": 3,
+    "external": 2,
+    "proposals": 2,
+    ".bazelignore": 1,
+    ".bazelrc": 1,
+    ".bazelversion": 1,
+    ".cargo": 1,
+    ".codespell-exclude-lines": 1,
+    ".codespellignore": 1,
+    ".codespellrc": 1,
+    ".gitattributes": 1,
+    ".gitignore": 1,
+    ".markdownlint-cli2.yaml": 1,
+    ".npmrc": 1,
+    ".prettierignore": 1,
+    ".prettierrc.toml": 1,
+    ".worktreeinclude": 1,
+    "AGENTS.md": 1,
+    "BUILD.bazel": 1,
+    "CALLERS.toml": 1,
+    "CHANGELOG.md": 1,
+    "LICENSE": 1,
+    "MODULE.bazel": 1,
+    "MODULE.bazel.lock": 1,
+    "NOTICE": 1,
+    "README.md": 1,
+    "SECURITY.md": 1,
+    "announcement_tip.toml": 1,
+    "defs.bzl": 1,
+    "flake.lock": 1,
+    "flake.nix": 1,
+    "justfile": 1,
+    "package.json": 1,
+    "pnpm-lock.yaml": 1,
+    "pnpm-workspace.yaml": 1,
+    "rbe.bzl": 1,
+    "scratch": 1,
+    "workspace_root_test_launcher.bat.tpl": 1,
+    "workspace_root_test_launcher.sh.tpl": 1
+  },
+  "counts_by_extension": {
+    ".json": 20412,
+    ".py": 10120,
+    ".rs": 9774,
+    ".md": 5054,
+    ".txt": 2022,
+    ".log": 1402,
+    ".patch": 877,
+    ".snap": 751,
+    ".ts": 717,
+    ".tsv": 571,
+    ".toml": 351,
+    ".gz": 344,
+    ".jsonl": 333,
+    "(none)": 268,
+    ".hepta": 244,
+    ".bazel": 242,
+    ".diff": 186,
+    ".npz": 172,
+    ".zip": 169,
+    ".golden": 157,
+    ".sql": 139,
+    ".yml": 127,
+    ".stderr": 108,
+    ".stdout": 105,
+    ".js": 101,
+    ".npy": 89,
+    ".sh": 82,
+    ".bin": 74,
+    ".lock": 69,
+    ".png": 54,
+    ".svg": 53,
+    ".f64le": 46,
+    ".c": 38,
+    ".smt2": 38,
+    ".csv": 37,
+    ".hia": 37,
+    ".ndjson": 31,
+    ".source": 27,
+    ".raw": 25,
+    ".yaml": 17,
+    ".bzl": 17,
+    ".mne": 17,
+    ".mni": 17,
+    ".orig": 16,
+    ".wire": 16,
+    ".so": 15,
+    ".h": 14,
+    ".in": 14,
+    ".hiafrag": 14,
+    ".xz": 13,
+    ".mjs": 12,
+    ".pdf": 12,
+    ".inc": 12,
+    ".o": 12,
+    ".star": 11,
+    ".ps1": 9,
+    ".xml": 7,
+    ".ftl": 7,
+    ".fragment": 7,
+    ".build": 6,
+    ".original": 6,
+    ".exit": 6,
+    ".words": 6,
+    ".safetensors": 6,
+    ".html": 5,
+    ".u8": 5,
+    ".plist": 4,
+    ".hcsnq": 4,
+    ".sbpl": 4,
+    ".S": 4,
+    ".b64": 4,
+    ".base64": 4,
+    ".proto": 3,
+    ".pem": 3,
+    ".cjs": 3,
+    ".age": 3,
+    ".cpp": 3,
+    ".elf": 3,
+    ".EXECUTE_ONCE": 3,
+    ".zst": 2,
+    ".nix": 2,
+    ".sqlite": 2,
+    ".T_f64le": 2,
+    ".typed": 2,
+    ".sha256": 2,
+    ".tpl": 2,
+    ".secure": 1,
+    ".lark": 1,
+    ".codexpolicy": 1,
+    ".model": 1,
+    ".part1": 1,
+    ".part2": 1,
+    ".zsh": 1,
+    ".jpeg": 1,
+    ".css": 1,
+    ".marker": 1,
+    ".el": 1,
+    ".jpg": 1,
+    ".bpf": 1,
+    ".spec": 1,
+    ".cfg": 1,
+    ".manifest": 1,
+    ".0": 1,
+    ".Dockerfile": 1,
+    ".zlib": 1,
+    ".crate": 1,
+    ".part-000": 1,
+    ".part-001": 1,
+    ".part-002": 1,
+    ".part-003": 1,
+    ".cc": 1,
+    ".f64be": 1,
+    ".parquet": 1,
+    ".WeightCode": 1,
+    ".WeightLoop": 1,
+    ".ipynb": 1,
+    ".portable_v2": 1,
+    ".hiaasm": 1
+  },
+  "unique_objects": 45220,
+  "remote_branch_count": 6092,
+  "branch_names_containing_hia_case_insensitive": 347,
+  "branch_inventory_sha256": "de96ece1ccf5b2960b8dbf621955f8bd68f38a1aa6ec469a699ed0d46f24cad1",
+  "referenced_production_sources": [
+    {
+      "path": "codex-rs/hepta-agentd/src/cell_split_owner.rs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "60e66fe5b1ecbbd8e2b63f137fa645f56c17771f"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cell_split_owner_tests.rs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1739e58097e717a78cd520b1efa6f5cb5843f6ee"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/config.rs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "69ac40e1d150ecbe5f42f6fd5140646ddce098b7"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/intelligence_invocation_budget.rs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9f612c3c7da77e3a89503506c4df90431dcc1228"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/main.rs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "23a5cc1458c6ddf0b7e17886ff1f42d2aa2223be"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/plasticity_cell_bootstrap.rs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1d27385848f4bf4d11ccd0a741fe9f28589a7421"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/plasticity_cell_source.rs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "24f5b5e97e27cea266c41328e1d0f128918567dc"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/plasticity_owner_bootstrap.rs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9326ea8c6036c886980d5e1e21c304aaf906bc5a"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/plasticity_process_bootstrap.rs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1aa5d1454eefa50e151d08ae1654e6b93c41e3f7"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/retained_selection.rs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "be367ea48a94b363b109a0fae807a1dd9095ce24"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/runtime.rs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fee148665bc9f2fd7cd743bf8d36b4272b1a3031"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/runtime_service_generations.rs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "93bdf73157f47b1d6a9aa9b3b3803d75729413a4"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_process_bootstrap.rs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2add4143971f286240a27e91f7cc6789435e311e"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_retrieval_history_process_tests.rs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3d680980c3fb4486ced25cfc0947615240f3ec9f"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_retrieval_publication_history.rs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c8bc470cdf090b81822cbede6ed601bc61b181f3"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_retrieval_publication_restore_tests.rs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "be13478f59db8cc3133b6ee4767daeae9f1fe6b7"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime.rs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fa2d5e16133a52265d01a6c808bfdaef766397b2"
+    },
+    {
+      "path": "codex-rs/hepta-automation/migrations/0021_neural_circuit_v2.sql",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8e2dbcc138ba16dceb6de78e805533b1fa7d1b88"
+    },
+    {
+      "path": "codex-rs/hepta-automation/src/circuit_v2.rs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ed8240ce4da36c6172f2cbb7e7019b3059956cfd"
+    },
+    {
+      "path": "codex-rs/hepta-cell-roles/src/role_mapping.rs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bd00dfe00d2189bf6e197451a845d71df90988e0"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/cell_sequence_bridge_v1.rs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6ffa7664bf85da25822008c4afbe92d12e38bc7d"
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/cell_parameter_bundle_owner.rs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b75bb30e30c0c86ae7b2b33dceddfc678c968ee5"
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/learned_owner.rs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d1567e5a23f8a3b06ca008f367c97ba4bda5e8b7"
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/learned_owner_persisted_tests.rs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "af9183e8f305b805be043bbb841000b3cd1b175c"
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/learning_iteration.rs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6c8d0a6970c1fc17a95b8392f41988db108339e4"
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/learning_iteration_snapshot.rs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d4e14acabaea18b1634616543a6291e93715af3a"
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/qualification_owner.rs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "10f66b5b00a5716ac4763c8fd6ac9ac0cb398dfd"
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/qualification_owner_tests.rs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "eda9d1e5932a1dd2faa19f1a79b15691f7e1de67"
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/selection.rs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "509777a4727fccd7716d7490d0b0cdd6e2d529e2"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell.rs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6d73fd5a3aca796a641265f447b0e9567698573d"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_inference.rs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b81663a30ba6c5d684a43b7d83589a744bb32402"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_inference_clock_journal_tests.rs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "06574acb8f2b6a4bbfb410e669210f32e9ea93a4"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_journal.rs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b1ce54332cfcccf8b5de474eb38bd4469cd26faa"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_journal_fence.rs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ae0984310402abf90ac3d10ac1e5ab8c218ade37"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_journal_history.rs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "21873845af8c7b0223f06f68b0795411507ffdd7"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_journal_plasticity.rs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2f9193d1a0c30f87374ce150432bceb6a7882ea0"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_kernel.rs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5d239066eeda1727b42aad6e16896346dd39e1e0"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_kernel_compat_tests.rs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7e3bc0b8f7b55fc15749ecd974bce1681ac5ea68"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_mixed.rs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2ea607e51b03818713ec5869bcaca66268f0fc4e"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_phase_mixed_journal_tests.rs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f283d43653aa72151c7d2af42aceec4ca750bfa8"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_population.rs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2b870983d3c3daf2e9b497ada0faf9fa161d833a"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_program_mixed_journal_tests.rs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ecabab3731faa29d2a0761e26a954a5a47201ffe"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_queue_cost_journal_tests.rs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "801d81a5a150ad6982da583b5529d2d7b8c9dc6f"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_role.rs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "123824e82425f067e75ccba567128a31adabdc0b"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_role_journal_tests.rs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4d3017b17cf911f1a7f9893c9f7e1c2668969a7e"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_split_typed.rs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3a78be1eec9406d2fb6735a69557fc262c68e5b9"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_temporal_v2_journal_tests.rs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4ec0dce24ade0faa6d4b1afdb89a25e1deb5f0b2"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_types.rs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2ebf991c0b1360e8878e03fa3fe541f4b8afa471"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/gaussian_pairwise_frame.rs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "319ea57cd0f645e97a4f190fa011fa06dd0103d2"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/memory_model.rs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "afaf97f02274a261917eb6caa5f5d70bddbe9ded"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/phase_belief_cell.rs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3a7ac8d9c1a4e0000cef19d6ab06606822027c11"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/phase_belief_clone.rs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0a5144318efef0b34ce1be05db21e918827524ce"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/phase_belief_forecast.rs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6e4dccdde55703f2dee62c6cab45957fe4131b1e"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/program_cell.rs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3c3c3cf0653fd7c3d0e165f13efb1d80911f7de9"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/shared_encoder.rs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "de693d7e60bbee25ce132f63c6c93d643e65f5a7"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/sparse.rs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "507267dbc8b6fc05a5ee888f5f76be4a5b07ff2d"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/temporal_trace.rs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6e3d8ebe839a84d198d7fc3502c83239e69fc433"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/temporal_trace_v2.rs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "37b9c009748f3d0d766120fdf8cbd754dc4acde5"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/temporal_trace_v2_codec.rs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fad9c8ee12811a0ec3578ebfa8d31c2da39e8d3c"
+    },
+    {
+      "path": "codex-rs/hepta-types/src/cell_role.rs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b199071fc551314263d1904c537c83bae3e5084b"
+    },
+    {
+      "path": "qualification/cell_circuit_route_20261208/native_driver.rs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ae59d9947f79eefc1ebe8099a15f39f90c6b8da9"
+    }
+  ],
+  "coverage": "Complete tree and branch inventory; focused semantic source/call-chain review, not a proof or execution of every file, branch or configuration. Repeated object ids do not by themselves establish redundant or deletable content.",
+  "concurrent_research_review_end": "d6a28d316177555db8bf2d26beece3d20b622997",
+  "production_patch_commit": "1d0ab179fb1bf779363993dfde863677f4263a10",
+  "subsequent_concurrent_review": {
+    "compared_from": "1d0ab179fb1bf779363993dfde863677f4263a10",
+    "compared_to": "7bd0250504cce73da07a19ec45705852ed5a27e6",
+    "commits": [
+      "5b068d1927e00699835ff7c5f02a4642e3a96445",
+      "e35ba2e5288a57209d2f51c6243edaeb02e221b5",
+      "7dfdddd4031c06bff6226258e7f12484ecadf33b",
+      "7bd0250504cce73da07a19ec45705852ed5a27e6"
+    ],
+    "changed_paths": [
+      {
+        "path": "codex-rs/hepta-infer-worker-host/BUILD.bazel",
+        "blob_sha": "20c030ea1fea5b0479029bdf7a3166ca4a44c680",
+        "status": "modified"
+      },
+      {
+        "path": "codex-rs/hepta-infer-worker-host/Cargo.toml",
+        "blob_sha": "5ab68056ee52cf8ad7f6e2e872c21c9e7e3a1737",
+        "status": "modified"
+      },
+      {
+        "path": "codex-rs/hepta-infer-worker-host/src/bin/hepta-infer-worker.rs",
+        "blob_sha": "c626143e82bab6fdb58cb7f64519bfc02abf7973",
+        "status": "modified"
+      },
+      {
+        "path": "codex-rs/hepta-infer-worker-host/src/gaussian_pairwise_stdio.rs",
+        "blob_sha": "86a67dcaa7c59ecfa9ded4226b6085d39ba981e1",
+        "status": "added"
+      },
+      {
+        "path": "codex-rs/hepta-infer-worker-host/src/gaussian_pairwise_worker.rs",
+        "blob_sha": "a5874ce55b7c380a1d4272a5f8865a37636c3fbd",
+        "status": "added"
+      },
+      {
+        "path": "codex-rs/hepta-infer-worker-host/src/gaussian_pairwise_worker_process.rs",
+        "blob_sha": "b5e9c9fc45ecbd0074c648b278df9a0c29829e92",
+        "status": "added"
+      },
+      {
+        "path": "codex-rs/hepta-infer-worker-host/src/gaussian_pairwise_worker_tests.rs",
+        "blob_sha": "c06da2896ad216694977427d1006880f82dc3416",
+        "status": "added"
+      },
+      {
+        "path": "codex-rs/hepta-infer-worker-host/src/lib.rs",
+        "blob_sha": "a270a2eebf4b8b6d5550b1392d3d11a8f81f3d5a",
+        "status": "modified"
+      },
+      {
+        "path": "codex-rs/hepta-infer-worker-host/src/native_cli.rs",
+        "blob_sha": "6778a2b2956354a363a11d51ad724f3d9c2b9a5d",
+        "status": "modified"
+      },
+      {
+        "path": "codex-rs/hepta-infer-worker-host/src/native_cli_gaussian_tests.rs",
+        "blob_sha": "75bd7c5b1c13e84f91cd43cf52ad091f8579f82d",
+        "status": "added"
+      },
+      {
+        "path": "codex-rs/hepta-infer-worker-host/tests/fixtures/gaussian_calloc_null.c",
+        "blob_sha": "3c96a908fb13982edf67b75c7c90e7d4a232c84c",
+        "status": "added"
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/gaussian_pairwise_frame.rs",
+        "blob_sha": "f4169e0e8bbce48558e8bcbd9e3a9182860ab810",
+        "status": "modified"
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/gaussian_pairwise_frame_tests.rs",
+        "blob_sha": "7c6ea8ba35e023443a99a3b4d78d9b01068e0c63",
+        "status": "modified"
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/multimodal_stem_native.rs",
+        "blob_sha": "ddc569f5137fbb2ebaffba39f07ad4bbe19881c5",
+        "status": "modified"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/baseline_preserving_training_20270101/candidate_training_evaluate.py",
+        "blob_sha": "d7cb314692208ebd6c0fd7eaee8408a7e4fd9900",
+        "status": "added"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/baseline_preserving_training_20270101/candidate_training_runner.py",
+        "blob_sha": "8fc754b051f442b65aeede4676e7a678dee61364",
+        "status": "added"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/baseline_preserving_training_20270101/candidate_training_updates.py",
+        "blob_sha": "bceab5c96c0304fad8797118473d67b2ad5f9677",
+        "status": "added"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/baseline_preserving_training_20270101/retention_gate.py",
+        "blob_sha": "396babe95453aa3079ea67aef79e7ed649261d72",
+        "status": "added"
+      },
+      {
+        "path": "tools/hcsn/foundation_20261227/editor.py",
+        "blob_sha": "97576fd5173d54a5c26a76ad315b5ceafaf031f8",
+        "status": "modified"
+      },
+      {
+        "path": "tools/hcsn/foundation_20261227/test_editing.py",
+        "blob_sha": "218abca30d6157f9f31ca2163afb6d8439fe10c3",
+        "status": "modified"
+      },
+      {
+        "path": "tools/hcsn/stateful_linear_operator_20261231_r19/count_potential.py",
+        "blob_sha": "3296bdcc1d5b56fb491e41ed03634f15ab452b9f",
+        "status": "modified"
+      },
+      {
+        "path": "tools/hcsn/stateful_linear_operator_20261231_r19/fixed_budget_feedback.py",
+        "blob_sha": "da036b315804d6ad847b3d47a7fdaad8818f6a22",
+        "status": "added"
+      },
+      {
+        "path": "tools/hcsn/stateful_linear_operator_20261231_r19/fixed_budget_feedback_20270101/independent_reference.py",
+        "blob_sha": "9800f5151bc0856aebf853ce0e21c5182361118e",
+        "status": "added"
+      },
+      {
+        "path": "tools/hcsn/stateful_linear_operator_20261231_r19/fixed_budget_feedback_20270101/qualify_feedback.py",
+        "blob_sha": "0b619a1f0a4ad320a13b2074daeb218449ad0f32",
+        "status": "added"
+      }
+    ],
+    "scope": "Read-only review of the exact subsequent patches and selected full sources; no re-execution or transfer of earlier qualification to the merged tree."
+  },
+  "branch_inventory_storage": {
+    "file": "BRANCH_INVENTORY_20270101.tsv.gz",
+    "raw_bytes": 603373,
+    "raw_sha256": "de96ece1ccf5b2960b8dbf621955f8bd68f38a1aa6ec469a699ed0d46f24cad1",
+    "gzip_bytes": 229342,
+    "gzip_sha256": "6a59a14fb3db4d32a1e1a145ba28a3efdf3594edd45a7bede3fe09fb2b0e7950",
+    "lossless": true,
+    "mutates_branches": false
+  },
+  "last_concurrent_increment": {
+    "from": "7bd0250504cce73da07a19ec45705852ed5a27e6",
+    "to": "a6131f1d00a6821f4faf4bdaf6f4c6ea9832a3a4",
+    "commits": [
+      "25ff79a1a3646385a9b7712bf03b7efe7cfe9fa9",
+      "b10c4453f39c98b7f87aa89e798322f323961116",
+      "899a0e23466772561f4f1ddefa9865402db8ed90",
+      "a6131f1d00a6821f4faf4bdaf6f4c6ea9832a3a4"
+    ],
+    "paths": [
+      {
+        "path": "codex-rs/hepta-neuron/BUILD.bazel",
+        "sha": "697f14b40be8d0c039a29d7c96350979e0bbcab3",
+        "status": "modified"
+      },
+      {
+        "path": "codex-rs/hepta-neuron/fixtures/phase_pair_numeric_v1.json",
+        "sha": "8d04334c88ce1fa7af16e71ecb87eba1c665e34c",
+        "status": "added"
+      },
+      {
+        "path": "codex-rs/hepta-neuron/fixtures/phase_pair_program_selector_v1.json",
+        "sha": "c5e9a337a2bfb6791f1a941e03ab5db273e60cb5",
+        "status": "added"
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/cell_journal_tests.rs",
+        "sha": "534a5118413955728ea75fa3934cf1a746f57894",
+        "status": "modified"
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/cell_phase_pair_journal_tests.rs",
+        "sha": "e351485e6bda920f8fd59efad7748bc3c4a34e92",
+        "status": "added"
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/lib.rs",
+        "sha": "1e997429026dc8515a19e9207bcfdab31871a5fe",
+        "status": "modified"
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/phase_belief_cell.rs",
+        "sha": "fd9fa7667f56a1ad99adf8a1506c97b0f563a49a",
+        "status": "modified"
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/phase_pair_numeric.rs",
+        "sha": "0b50738d24aaf171b2aa6a6c08479b06dcef9477",
+        "status": "added"
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/phase_pair_program.rs",
+        "sha": "d13b2421c20eef040d7111f41107e420d69d7138",
+        "status": "added"
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/phase_pair_program_tests.rs",
+        "sha": "c44ca06f5541aacea2c5e93af0670d663ecd697c",
+        "status": "added"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/baseline_preserving_training_20270101/ASSEMBLY_RECEIPT.json",
+        "sha": "2398fb3bf7669c80b1b68ec18c403fd9bc60eacc",
+        "status": "added"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/baseline_preserving_training_20270101/BASIS_PINS.json",
+        "sha": "a70fcad2ea4614fbf18229bd951a987a02451487",
+        "status": "added"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/baseline_preserving_training_20270101/SOURCE_FREEZE.json",
+        "sha": "6bfe7859683e0592bfa0f54dccc544d11d670d6c",
+        "status": "added"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/baseline_preserving_training_20270101/assemble_candidate.py",
+        "sha": "1cf7b6c7b5677cb029d8a2f03f4271173ec0363a",
+        "status": "added"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/baseline_preserving_training_20270101/verify_candidate.py",
+        "sha": "481654e91d8c30b42c4ab89873aa226206b1c48a",
+        "status": "added"
+      }
+    ]
+  },
+  "published_work": [
+    {
+      "commit": "eb5f28559dc74cc6d77d63b782ffb963396df2b0",
+      "scope": "full-cost interval reference and frozen 199-check execution"
+    },
+    {
+      "commit": "63344e21a033be8462d198803f04827d4ec801f3",
+      "scope": "Bayes/quantization proof and 8525 fee-aware decisions"
+    },
+    {
+      "commit": "1d0ab179fb1bf779363993dfde863677f4263a10",
+      "scope": "Circuit clock regression fix; target 10 and package 169 tests"
+    },
+    {
+      "commit": "fa087980c0ea385d060dc6bc61687fdcbe4a598a",
+      "scope": "exact native comparator artifacts and 295-case four-stream saved readback"
+    },
+    {
+      "commit": "11ea42b10514a57e75357cbe83a58c5cd8bd6260",
+      "scope": "saved-risk to fee-aware endpoint bridge; all 480 mappings retained"
+    }
+  ],
+  "final_concurrent_review": {
+    "cutoff": "cbec7cd37ea2a5b89942d66fbf5474c73fca7385",
+    "compared_from": "11ea42b10514a57e75357cbe83a58c5cd8bd6260",
+    "commits": [
+      "a7463165265e1573648ddea7196c812957ead6a8",
+      "d081ddc9ae6120c8326e6f6d7cb1546d371fe519",
+      "710693ab5068235c173ab28067524fb4b0407d13",
+      "964502dac4a5d47d9e239f711514537bbd6cae61",
+      "f3cf6546d0d18d307460ac478e3bc918f63773cf",
+      "f6fcf0fad902b7f7afb2b5bc5b415b75225384f9",
+      "cbec7cd37ea2a5b89942d66fbf5474c73fca7385"
+    ],
+    "changed_paths": [
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/baseline_preserving_training_20270101/CHANGES.diff",
+        "blob_sha": "d70d64eea63049e4ed50849080af3dc40a5996f5",
+        "status": "added"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/baseline_preserving_training_20270101/INDEPENDENT_STATIC_REVIEW_ZH.md",
+        "blob_sha": "f628d5612e9ad81e0e0d4265217a1b476e7f3ebe",
+        "status": "added"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/baseline_preserving_training_20270101/PROTOCOL_ZH.md",
+        "blob_sha": "dfc7bc318b67aae9422e470c913565750b7c714c",
+        "status": "added"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/baseline_preserving_training_20270101/README.md",
+        "blob_sha": "458a1f222adbf1a08ebc0ac6de5e869b1a0a50d3",
+        "status": "added"
+      },
+      {
+        "path": "research/ndu_portfolio_continuation_20261229/baseline_preserving_training_20270101/READONLY_VERIFICATION.json",
+        "blob_sha": "9887f6a7c68850bb789cb46aab4b921495dfe671",
+        "status": "added"
+      },
+      {
+        "path": "tools/hcsn/program_cell_20261231/object_tasks/README_ZH.md",
+        "blob_sha": "eafa6f267c8c30e8bafa0aee18cf3220ffb608a9",
+        "status": "added"
+      },
+      {
+        "path": "tools/hcsn/program_cell_20261231/object_tasks/hia_integer.py",
+        "blob_sha": "2b876a73746ff9214ed46050be986a543dbb5117",
+        "status": "added"
+      },
+      {
+        "path": "tools/hcsn/program_cell_20261231/object_tasks/hia_integer_qualify.py",
+        "blob_sha": "55597cedeb9ff50b831430c8954c1888988ef49b",
+        "status": "added"
+      },
+      {
+        "path": "tools/hcsn/program_cell_20261231/object_tasks/objects.py",
+        "blob_sha": "c793d388d9b1968a081c1982167f949d0f6225be",
+        "status": "added"
+      },
+      {
+        "path": "tools/hcsn/program_cell_20261231/object_tasks/policy.py",
+        "blob_sha": "101d88b36d8e4dd51ca19ad8c529f0ec216edf1e",
+        "status": "added"
+      },
+      {
+        "path": "tools/hcsn/program_cell_20261231/object_tasks/qualify_sessions.py",
+        "blob_sha": "f8b343b1c90564af1ea2eb62640e54a33b69176f",
+        "status": "added"
+      },
+      {
+        "path": "tools/hcsn/program_cell_20261231/object_tasks/session.py",
+        "blob_sha": "dff645954962765fb146f624f53ccb377a6e5ab2",
+        "status": "added"
+      },
+      {
+        "path": "tools/hcsn/program_cell_20261231/object_tasks/test_differentiation.py",
+        "blob_sha": "1074f3540b43189e9d59ce87f750742473c8854c",
+        "status": "added"
+      },
+      {
+        "path": "tools/hcsn/program_cell_20261231/object_tasks/test_object_tasks.py",
+        "blob_sha": "df072106dcf4efdd4a43836513dda4ea2d636f23",
+        "status": "added"
+      },
+      {
+        "path": "tools/hcsn/stateful_linear_operator_20261231_r19/fixed_budget_feedback_20270101/README_ZH.md",
+        "blob_sha": "304c382cca87a139528297ee5b1d80dfdfadb5b3",
+        "status": "added"
+      },
+      {
+        "path": "tools/hcsn/stateful_linear_operator_20261231_r19/fixed_budget_feedback_20270101/RUN_ZH.md",
+        "blob_sha": "87764d6508667ab83aa29274c7c46f3e68682760",
+        "status": "added"
+      },
+      {
+        "path": "tools/hcsn/stateful_linear_operator_20261231_r19/fixed_budget_feedback_20270101/THEORY_EXTENSION_ZH.md",
+        "blob_sha": "ceb51bcf5c99d3c628ea30f91ff44a9ff1e01e4f",
+        "status": "added"
+      },
+      {
+        "path": "tools/hcsn/stateful_linear_operator_20261231_r19/fixed_budget_feedback_20270101/qualification/colab/CASES.json",
+        "blob_sha": "fe11b7ea519b97335ae68de05bc18fc21f377953",
+        "status": "added"
+      },
+      {
+        "path": "tools/hcsn/stateful_linear_operator_20261231_r19/fixed_budget_feedback_20270101/qualification/colab/COLAB_RECEIPT_REDACTED.json",
+        "blob_sha": "0950adde21ede79c06341d5080ff39c2e1ec09f9",
+        "status": "added"
+      },
+      {
+        "path": "tools/hcsn/stateful_linear_operator_20261231_r19/fixed_budget_feedback_20270101/qualification/colab/FRESH_CHILD_EVIDENCE.json",
+        "blob_sha": "ff03fdd0f9a8ca5e2367990121a0d5d7d698dfcf",
+        "status": "added"
+      },
+      {
+        "path": "tools/hcsn/stateful_linear_operator_20261231_r19/fixed_budget_feedback_20270101/qualification/colab/RESULT.json",
+        "blob_sha": "e9e57bf2cf27544537bc02111406c4108622f909",
+        "status": "added"
+      },
+      {
+        "path": "tools/hcsn/stateful_linear_operator_20261231_r19/fixed_budget_feedback_20270101/qualification/colab/SOURCE_FREEZE.json",
+        "blob_sha": "c530733e5a793fe003f6e96b0241c810432d1895",
+        "status": "added"
+      },
+      {
+        "path": "tools/hcsn/stateful_linear_operator_20261231_r19/fixed_budget_feedback_20270101/qualification/colab/stderr.log",
+        "blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "status": "added"
+      },
+      {
+        "path": "tools/hcsn/stateful_linear_operator_20261231_r19/fixed_budget_feedback_20270101/qualification/colab/stdout.log",
+        "blob_sha": "3f91f0e756c4d81205185378ad7f84ad9face45a",
+        "status": "added"
+      },
+      {
+        "path": "tools/hcsn/stateful_linear_operator_20261231_r19/fixed_budget_feedback_20270101/qualification/history/HISTORY.json",
+        "blob_sha": "16024419b3d255a555c18c0548b8595cff3945b8",
+        "status": "added"
+      },
+      {
+        "path": "tools/hcsn/stateful_linear_operator_20261231_r19/fixed_budget_feedback_20270101/qualification/history/local_v1_RESULT.json",
+        "blob_sha": "53d679eb732e229955586c9e6a3faad0a5d52f5e",
+        "status": "added"
+      },
+      {
+        "path": "tools/hcsn/stateful_linear_operator_20261231_r19/fixed_budget_feedback_20270101/qualification/history/local_v1_SOURCE_FREEZE.json",
+        "blob_sha": "800e87f5b7ae59813dbf283e01d330311755ca3a",
+        "status": "added"
+      },
+      {
+        "path": "tools/hcsn/stateful_linear_operator_20261231_r19/fixed_budget_feedback_20270101/qualification/history/local_v1_to_v2.patch",
+        "blob_sha": "f4aa63d2f6d49427316fa7b9f64983754535072c",
+        "status": "added"
+      },
+      {
+        "path": "tools/hcsn/stateful_linear_operator_20261231_r19/fixed_budget_feedback_20270101/qualification/local/CASES.json",
+        "blob_sha": "fe11b7ea519b97335ae68de05bc18fc21f377953",
+        "status": "added"
+      },
+      {
+        "path": "tools/hcsn/stateful_linear_operator_20261231_r19/fixed_budget_feedback_20270101/qualification/local/RESULT.json",
+        "blob_sha": "93a23d4848816c46e909863c87199f49ff46b366",
+        "status": "added"
+      },
+      {
+        "path": "tools/hcsn/stateful_linear_operator_20261231_r19/fixed_budget_feedback_20270101/qualification/local/SOURCE_FREEZE.json",
+        "blob_sha": "c530733e5a793fe003f6e96b0241c810432d1895",
+        "status": "added"
+      }
+    ],
+    "missing_at_cutoff": [
+      "research/ndu_portfolio_continuation_20261229/baseline_preserving_training_20270101/ACTUAL_READOUT_ZH.md",
+      "research/ndu_portfolio_continuation_20261229/baseline_preserving_training_20270101/ACTUAL_READBACK.json"
+    ],
+    "new_concurrent_experiments_started_by_this_review": 0,
+    "object_task_source_review": {
+      "cutoff": "cbec7cd37ea2a5b89942d66fbf5474c73fca7385",
+      "source_file_count": 9,
+      "numerical_support_source_also_read": "tools/hcsn/program_cell_20261231/numeric.py",
+      "review_note_sha256": "a5ed9722c6b1bbea6b295bcbdc2a621f7892dc43e023432a8124215cb2abb7fa",
+      "review_note_included_in": "CELL_RSI_CONCURRENT_MAIN_UPDATE_20270101_ZH.md#93-对象任务细胞构权继承修补与整数hia会话",
+      "execution_scope": "Read-only source, qualification-entry and original commit-report review; no new execution; original generated model/native/qualification/trace artifacts absent from the nine-file increment at this fixed cutoff.",
+      "original_reported_success_parent_child": [
+        48,
+        64
+      ],
+      "scripted_case_count_per_model_backend": 96,
+      "original_reported_proposals_parent_child": [
+        96,
+        128
+      ],
+      "new_actual_owner_adoptions_verified": 0
+    }
+  },
+  "publication_preserved_post_audit_changes": {
+    "from": "cbec7cd37ea2a5b89942d66fbf5474c73fca7385",
+    "through": "1533030be50eb790c62095c4c766a631a43329f4",
+    "commits": [
+      "072e91ecc8ea7fe8f2b92031d50c614176c1e964",
+      "cab25aceb5db3e987f1f55cb0a20855b77849c8d",
+      "1533030be50eb790c62095c4c766a631a43329f4"
+    ],
+    "changed_paths": [
+      "research/hcsn/stem_weight_programming_20270101/ARCHITECTURE_ZH.md",
+      "research/hcsn/stem_weight_programming_20270101/EXECUTION.json",
+      "research/hcsn/stem_weight_programming_20270101/MATHEMATICS_ZH.md",
+      "research/hcsn/stem_weight_programming_20270101/SESSION_RESULTS.json",
+      "research/hcsn/stem_weight_programming_20270101/evidence/ARCHIVE.json",
+      "research/hcsn/stem_weight_programming_20270101/evidence/HCSN_Weight_Programming_20270101.tar.xz",
+      "research/hcsn/stem_weight_programming_20270101/weights/recovery_child.json",
+      "research/hcsn/stem_weight_programming_20270101/weights/strict_parent.json",
+      "research/ndu_portfolio_continuation_20261229/baseline_preserving_training_20270101/LOCAL_DESCENT_ANALYSIS_ZH.md",
+      "research/ndu_portfolio_continuation_20261229/baseline_preserving_training_20270101/step_window_v3/ASSEMBLY_RECEIPT.json",
+      "research/ndu_portfolio_continuation_20261229/baseline_preserving_training_20270101/step_window_v3/CHANGES.diff",
+      "research/ndu_portfolio_continuation_20261229/baseline_preserving_training_20270101/step_window_v3/INDEPENDENT_STATIC_REVIEW_ZH.md",
+      "research/ndu_portfolio_continuation_20261229/baseline_preserving_training_20270101/step_window_v3/PROTOCOL_ZH.md",
+      "research/ndu_portfolio_continuation_20261229/baseline_preserving_training_20270101/step_window_v3/READONLY_VERIFICATION.json",
+      "research/ndu_portfolio_continuation_20261229/baseline_preserving_training_20270101/step_window_v3/SOURCE_FREEZE.json",
+      "research/ndu_portfolio_continuation_20261229/baseline_preserving_training_20270101/step_window_v3/derive_candidate.py",
+      "research/ndu_portfolio_continuation_20261229/baseline_preserving_training_20270101/step_window_v3/verify_derivation.py"
+    ],
+    "review_scope": "Overlap-only publication check; changes preserved, not included in the fixed semantic audit or new test counts."
+  }
+}

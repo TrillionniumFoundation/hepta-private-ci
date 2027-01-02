@@ -1,5 +1,7 @@
 # Hepta Cell 系统：当前结论、分化路线与实际开发终点
 
+**2027-01-01 更新（America/New_York）：** 本轮综合审计、方法修复和实际提交见第12节及 [CELL_RSI_AUDIT_AND_ROADMAP_20270101_ZH.md](CELL_RSI_AUDIT_AND_ROADMAP_20270101_ZH.md)。前11节保留各自发布时的原始范围；本轮审计截止固定为 `cbec7cd37ea2a5b89942d66fbf5474c73fca7385`。
+
 日期按用户时区记为 2026-12-31，原执行 UTC 时间戳保留。研究封存基线为 `8403ecd72bcc57559ac3b1a6cea24184d46dd1c1`；实际发布父提交为 `4021a52bcfa2f9f2a42f2bfbbcd4eec2c2ccef73`，保留期间并发加入的三个 NDU 研究文件。第 1—10 节逐字保留前次发布的历史判断和当时状态；第 11 节追加风险边界门 R2、D5—Gaussian 映射与 Q16 条件格点稳定性、独立拒绝切片和 current134 分层资格的实际结果。各结果仍绑定自己的固定源码与执行；尚未把真实动作前 forecast、转换、成本和原 owner 下一任务采用连成完整闭环，不据分开通过或运行时长宣称自主 RSI。
 
 ## 1. 对三个核心问题的直接判断
@@ -316,3 +318,49 @@ D5 的两个先验来自同一连续二元 HMM 的两个 hazard 密度。正在�
 随后要把真实概率输出交给精确 Q16 转换，绑定原 selection 的 **shrink_word**、配方、两规则、全部 1712 字节模型和适用的风险/费用证据。原 owner 还须检查当前版本、generation/sequence、截止、预算和单写者提交；缺合法内容或使用证据就保留原版本。下一新任务确实从相同完整模型 fresh seed，沿真实 observation→forecast→action 链使用，才补足因果使用证据。
 
 本轮新风险门 23/0/23 与旧门 16/0/16 的分母、阈值、验证数据不同，不能把接受数之差作为方法优越性估计。有限风险、模型映射、量化稳定性和真实工程边界虽已增加证据，完整成本、正向采用和下一真实任务收益仍待逐项闭合；没有宣称自主 RSI 完成，也不把 D5 合成任务推广到其它 agent 负载。
+
+## 12. Cell/RSI 综合审计、方法修复与实际推送
+
+日期：2027-01-01（America/New_York）。生产语义基线为8403ecd，逐段审阅Gaussian worker、PhasePair及研究增量至cbec7cd。本节更新对应终点，不把不同固定源码的资格相加，也不改写前11节历史结果。
+
+### 12.1 三个问题的当前判断
+
+Cell路线已有可执行基础；共同干细胞应是版本化执行/状态/信用/参数/成本协议，承载受约束的多个数值核。维持七family、十一role、十七合法绑定。最新具体配置为原五种基础核版本加PhasePair复合核；Mixed仍只支持原五种。保留原owner、journal、artifact selection和七阶段学习，重构重点是普通任务纵向接线、非Sparse信用、统一成本、并行调度与真实next-use。
+
+本轮纠正了两项过时判断：Cell-history→plasticity已有真实process bootstrap；shared-terminal owner已进入daemon生命周期且有publication history恢复。它们不能继续记作“仅DTO”。PhasePair又在同一个真实CellKernel/checkpoint中保留完整16态joint belief和不衰减goal位，但普通Agentd/Mixed和Pair HIA路径仍未接通。
+
+全树清单覆盖55,836路径，分支清单6092条，其中347个名称含hia；这不等于对所有分支/feature逐行证明。完整分支保存件和逐引用源码对象见 [CELL_RSI_AUDIT_SNAPSHOT_20270101.json](CELL_RSI_AUDIT_SNAPSHOT_20270101.json)。没有合并或删除历史分支。
+
+### 12.2 五批已经推送的实质改动
+
+| 提交 | 内容 | 实际结果与范围 |
+|---|---|---|
+| [eb5f285](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/eb5f28559dc74cc6d77d63b782ffb963396df2b0) | 全连续风险域、九类成本、明确N和Q64/u128参考 | 199项检查；原480映射完整保留HOLD；270不同对象最坏上界均负，但各有正收益端点 |
+| [63344e2](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/63344e21a033be8462d198803f04827d4ec801f3) | Bayes锚点/量化例、有费最优动作和Q16选择器 | 2,095项有限证明检查；8,525局部决定、275策略；220正费策略在同模型law下改善，全域仍无统一正下界 |
+| [1d0ab17](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/1d0ab179fb1bf779363993dfde863677f4263a10) | Circuit V2 claim/新completion拒绝回退时间，exact replay保持只读 | 固定基线加三文件，真实Mac arm64目标10/10、包级169/169通过，10包含在169内；随后just fmt字节不变 |
+| [fa08798](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/fa087980c0ea385d060dc6bc61687fdcbe4a598a) | HIA六word比较器的原Core/object/ELF、资格和逐值回读 | 295唯一输入；两侧native各295、两侧VM各295均一致；指定scalar SafeCore refinement；同artifact unchanged、未采用、外部成本unknown |
+| [11ea42b](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/11ea42b10514a57e75357cbe83a58c5cd8bd6260) | 原统计风险事件到新费用感知完整行为的确定性桥 | 8项护栏通过、一次冻结执行exit0；480映射/三基线全部保存；无新样本、拟合、预算重置、native或采用 |
+
+本轮实际执行的原失败、拒绝与负结果随对应记录保留。8项Python桥行为检查后的本地just fmt尝试因缺少just退出127，单列其范围；它不改变上表Rust三文件已在真实构建机完成fmt的事实。没有把本会话检查、原并发资格和重复保存视图相加为新的独立样本或全仓全绿。
+
+### 12.3 风险桥的正负结果及剩余采用条件
+
+对旧全局中点、费用一致全局中点两个基线，每档费率均有quarter/half/three_quarters的23/0/23个“原接受且域下界正”的对象。最高κ=1/200下quarter从旧规则0个正下界变为23个。原96候选的统计接受事件没有变化，这不是新增23次统计通过。
+
+| 全480映射 | 正有效域下界 | 负有效域最坏上界 | 零值 |
+|---|---:|---:|---:|
+| 新策略相对同参数旧RNE | 8 | 376 | 96 |
+| 新策略相对旧全局中点 | 230 | 250 | 0 |
+| 新策略相对费用一致全局中点 | 230 | 250 | 0 |
+
+原j=0控制的是同时覆盖事件，确定性完整支持后处理没有新增统计机会；不能写成条件于接受后仍有相同alpha。未来law须在给定已保存验证历史、策略选择和先前信息后仍成立。九类非合约成本、真实N、实际forecast/新行为机器资格与owner下一任务receipt仍未提供，480条全部HOLD。充分条件仍是同单位下的 N L>C0+N c，已扣合约费不得重复扣；上界导致HOLD不证明真实净收益必负。
+
+### 12.4 并发进展与下一开发终点
+
+并发主线已合入真实Gaussian worker隔离边界及PhasePair复合核，分别保持原数值后端与资格范围。固定dual反馈已发布本地/Colab同面板原件与云释放回执；多模态保留训练README报告零接受，但截至cbec7cd，所链接的两份实际读报/JSON未在该版本交付，按该commit读取返回404。上述不纳入本会话新增测试计数。
+
+ProgramCell对象任务增量已把四项继承修补接入显式整数HIA后端与Python Session，其余143单步映射保持。原提交说明报告脚本面板父/子完成48/96→64/96、提案96→128；新增完成全部来自确认首次无效果后的重试。对象/Goal及结果真值由宿主提供，没有设备I/O或Rust owner采用。本次按cbec7cd只读九个源码/README及资格入口，未重跑；该固定增量未附完整原资格、native库和轨迹，不能记为本轮独立原件复核。具体成本及范围见并发增量第9.3节。
+
+下一终点是：在普通任务中冻结真实Cell/模型/目标，沿原worker与effect owner提交真实结果；由原历史形成候选，独立选择后在不同新run冷加载并实际使用；计入搜索、失败、评价、迁移、恢复和推理全部成本后，检验独立未来净收益。随后再检验改进器自身在新任务和同总预算下是否更能产生有效改进。外部助手提交代码、内部数值通过或持续运行时长不能替代这条链。
+
+完整职责、每族HIA切片和文献机制见 [CELL_RSI_AUDIT_AND_ROADMAP_20270101_ZH.md](CELL_RSI_AUDIT_AND_ROADMAP_20270101_ZH.md)、[CELL_FRAMEWORK_SOURCE_AUDIT_20270101_ZH.md](CELL_FRAMEWORK_SOURCE_AUDIT_20270101_ZH.md)、[CELL_RSI_CONCURRENT_MAIN_UPDATE_20270101_ZH.md](CELL_RSI_CONCURRENT_MAIN_UPDATE_20270101_ZH.md)、[CELL_NEUROSCIENCE_EVIDENCE_20270101_ZH.md](CELL_NEUROSCIENCE_EVIDENCE_20270101_ZH.md)。真实RSI和全面超越仍是开放验收目标。
