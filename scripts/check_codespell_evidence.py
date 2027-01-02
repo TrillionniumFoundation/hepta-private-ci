@@ -1739,6 +1739,100 @@ def load_main_custody_review(data, expected_digest):
     )
 
 
+MAIN_FIXTURE_COPY_REVIEW_PATH = "scripts/codespell_main_fixture_copy_review.json"
+MAIN_FIXTURE_COPY_REVIEW_DIGEST = (
+    "a5d4ca59a8815c24dda1c82360197a87a4cb65c487d82b36d409a19dc56065a7"
+)
+MAIN_FIXTURE_COPY_BASE = "3f5d53f69a584709cfc268a554e249d1ee4c7c1c"
+MAIN_FIXTURE_COPY_COMMIT = "0294711298298ee0b8916fffa9efc39633e600d2"
+MAIN_FIXTURE_COPY_ORIGINAL_PATH = "research/cell_system_review_20261231/gaussian_prior_native_qualification_r1/prototype/FIXTURE_SOURCE_R0.json"
+MAIN_FIXTURE_COPY_SOURCE_PATH = "research/cell_system_review_20261231/gaussian_prior_native_qualification_r2/prototype/FIXTURE_SOURCE_R0.json"
+MAIN_FIXTURE_COPY_BLOB = "33d17feadcbfdf93a11709294c05bc6ae0fa18c4"
+MAIN_FIXTURE_COPY_DIAGNOSTICS = [
+    {
+        "count": 1,
+        "diagnostic_sha256": "ee1f403f42bd7d06b19891225f2721733b8fd687256648480760a7c2d99f1f9a",
+        "line": 25,
+    }
+]
+MAIN_FIXTURE_COPY_BINDINGS = {
+    "research/cell_system_review_20261231/gaussian_prior_native_qualification_r1/prototype/FIXTURE_SOURCE_R0.json": "33d17feadcbfdf93a11709294c05bc6ae0fa18c4",
+    "research/cell_system_review_20261231/gaussian_prior_native_qualification_r2/prototype/FIXTURE_SOURCE_R0.json": "33d17feadcbfdf93a11709294c05bc6ae0fa18c4",
+}
+MAIN_FIXTURE_COPY_EVIDENCE = {
+    "decoded_field_identity": {
+        "bytes": 17584,
+        "git_blob": "97fbb6d518d28109aed5458f4aecc06fbaf3efef",
+        "sha256": "dbf6c2beb9416588cb523520899bdf4b83472e71dc224ac6219a28f5d1fd03ea",
+    },
+    "encoded_field_path": ["files", 2, "content"],
+    "encoded_field_sha256": "702be6b72c4f567e78be67f00be2e8c095255189f8bde927213238d32a65ae3f",
+    "exact_source_bytes": 76227,
+    "exact_source_sha256": "11d2e015ef222b41b70891d51de6937f37fcf50c7104010fec83d7feed9947a8",
+    "native_qualification_executed": False,
+    "new_diagnostics": 1,
+    "new_encoding_warnings": 0,
+    "original_120_path_scan_receipt_sha256": "41dd2eff2a4a3eac3577af21f0744451f0c3d0f853367726f0379251efb22328",
+    "path_receipt_sha256": "002a90aac7020712db367eb1b2f7237f565344922d866b371a3b5f0040f842f0",
+    "prior_encoded_field_attribution_sha256": "7f2b012e65ec7040e1781dbf60951d6d24badb7bc371264d3e00546dabe8adbd",
+    "source_input_receipt_sha256": "b166c03ecaa85f27d088e2148a7596d688fd7e04d3bb88449a01b34886554bce",
+    "source_paths_scanned": 120,
+}
+
+
+def load_main_fixture_copy_review(data, expected_digest):
+    """Bind the additional fixture path to the already reviewed exact bytes."""
+    if hashlib.sha256(data).hexdigest() != expected_digest:
+        raise ValueError("main fixture copy review changed")
+    review = json.loads(data)
+    fields = {
+        "schema",
+        "review_state",
+        "scanner_version",
+        "base_commit",
+        "source_commit",
+        "prior_review_sha256",
+        "configuration",
+        "entries",
+        "existing_encoding_warnings",
+        "source_bindings",
+        "review_evidence",
+    }
+    if (
+        not isinstance(review, dict)
+        or set(review) != fields
+        or review.get("base_commit") != MAIN_FIXTURE_COPY_BASE
+        or review.get("source_commit") != MAIN_FIXTURE_COPY_COMMIT
+        or review.get("prior_review_sha256")
+        != {CURRENT_MAIN_CUSTODY_PATH: CURRENT_MAIN_CUSTODY_DIGEST}
+        or review.get("source_bindings") != MAIN_FIXTURE_COPY_BINDINGS
+        or review.get("review_evidence") != MAIN_FIXTURE_COPY_EVIDENCE
+        or review.get("existing_encoding_warnings") != []
+        or not isinstance(review.get("entries"), list)
+        or len(review["entries"]) != 1
+    ):
+        raise ValueError("main fixture copy source or review basis changed")
+    entry = review["entries"][0]
+    if (
+        not isinstance(entry, dict)
+        or set(entry) != {"path", "blob", "review_basis", "review_note", "diagnostics"}
+        or entry.get("path") != MAIN_FIXTURE_COPY_SOURCE_PATH
+        or entry.get("blob") != MAIN_FIXTURE_COPY_BLOB
+        or entry.get("review_basis") != "encoded source payload"
+        or not isinstance(entry.get("review_note"), str)
+        or not entry["review_note"].strip()
+        or entry.get("diagnostics") != MAIN_FIXTURE_COPY_DIAGNOSTICS
+    ):
+        raise ValueError("main fixture copy entry changed")
+    return _load_current_scan_review(
+        data,
+        expected_digest,
+        "task-authorized-main-fixture-copy-review",
+        (1, 1, 0),
+        {"encoded source payload"},
+    )
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.parse_args()
@@ -1874,6 +1968,14 @@ def main():
         current_files, current_expected, current_warnings = combine_current_reviews(
             (current_files, current_expected, current_warnings), custody
         )
+        fixture_copy_path = root / MAIN_FIXTURE_COPY_REVIEW_PATH
+        fixture_copy = load_main_fixture_copy_review(
+            fixture_copy_path.read_bytes(), MAIN_FIXTURE_COPY_REVIEW_DIGEST
+        )
+        fixture_copy_blob = actual_blob(root, MAIN_FIXTURE_COPY_REVIEW_PATH)
+        current_files, current_expected, current_warnings = combine_current_reviews(
+            (current_files, current_expected, current_warnings), fixture_copy
+        )
         if sys.version_info < (3, 11):
             raise ValueError("the scanner requires Python with built-in TOML support")
         scanner = [sys.executable, "-I", "-B", "-m", "codespell_lib"]
@@ -1881,6 +1983,7 @@ def main():
         verify_historical_source_evolution(root, evolution)
         verify_files(root, current_files)
         verify_files(root, CURRENT_MAIN_CUSTODY_BINDINGS)
+        verify_files(root, MAIN_FIXTURE_COPY_BINDINGS)
         verify_frozen_bindings(root, addendum)
         version = subprocess.check_output([*scanner, "--version"], text=True)
         if version.strip() != SCANNER_VERSION:
@@ -1976,6 +2079,8 @@ def main():
             raise ValueError("Rust consolidation review changed during scan")
         if actual_blob(root, CURRENT_MAIN_RESEARCH_PATH) != research_blob:
             raise ValueError("main research scan review changed during scan")
+        if actual_blob(root, MAIN_FIXTURE_COPY_REVIEW_PATH) != fixture_copy_blob:
+            raise ValueError("main fixture copy review changed during scan")
         if actual_blob(root, CURRENT_MAIN_CUSTODY_PATH) != custody_blob:
             raise ValueError("main source custody review changed during scan")
         if actual_blob(root, CURRENT_MAIN_RESEARCH_FOLLOWUP_PATH) != followup_blob:
@@ -1989,6 +2094,7 @@ def main():
         verify_historical_source_evolution(root, evolution)
         verify_files(root, current_files)
         verify_files(root, CURRENT_MAIN_CUSTODY_BINDINGS)
+        verify_files(root, MAIN_FIXTURE_COPY_BINDINGS)
         load_main_transport_review(
             main_transport_path.read_bytes(), CURRENT_MAIN_TRANSPORT_DIGEST
         )
@@ -2023,6 +2129,9 @@ def main():
             followup_path.read_bytes(), CURRENT_MAIN_RESEARCH_FOLLOWUP_DIGEST
         )
         load_main_custody_review(custody_path.read_bytes(), CURRENT_MAIN_CUSTODY_DIGEST)
+        load_main_fixture_copy_review(
+            fixture_copy_path.read_bytes(), MAIN_FIXTURE_COPY_REVIEW_DIGEST
+        )
         verify_frozen_bindings(root, addendum)
         verify_findings(findings, current_expected)
         print(
@@ -2065,9 +2174,15 @@ def main():
         print(
             "The separate main source custody review matches exactly 272 findings "
             "in 9 preserved files and 1 binary encoding warning. The prior "
-            "1045 findings and 16 warnings remain unchanged; the combined current "
-            "scan is exactly 1317 findings and 17 warnings. Untracked tool "
+            "1045 findings and 16 warnings remain unchanged; their reviewed union "
+            "is exactly 1317 findings and 17 warnings. Untracked tool "
             "environment files are not reviewed evidence."
+        )
+        print(
+            "The separate main fixture copy review adds exactly 1 finding in "
+            "1 byte-identical source path and no encoding warnings. All earlier "
+            "partitions remain unchanged; the final current scan matches exactly "
+            "1318 findings and 17 warnings."
         )
         return 0
     except (OSError, ValueError, subprocess.SubprocessError) as error:

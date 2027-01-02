@@ -3393,5 +3393,142 @@ class MainSourceCustodyReviewTests(unittest.TestCase):
                 gate.verify_files(root, {path: expected})
 
 
+class MainFixtureCopyReviewTests(unittest.TestCase):
+    def setUp(self):
+        self.root = Path(__file__).resolve().parents[1]
+        self.data = (self.root / gate.MAIN_FIXTURE_COPY_REVIEW_PATH).read_bytes()
+        self.review = gate.load_main_fixture_copy_review(
+            self.data, gate.MAIN_FIXTURE_COPY_REVIEW_DIGEST
+        )
+
+    def changed(self, value):
+        data = json.dumps(value).encode()
+        return gate.load_main_fixture_copy_review(
+            data, hashlib.sha256(data).hexdigest()
+        )
+
+    def test_exact_copy_adds_one_finding_without_expanding_the_prior_partition(self):
+        prior = gate.combine_current_reviews(
+            MainSourceCustodyReviewTests.earlier(self),
+            gate.load_main_custody_review(
+                (self.root / gate.CURRENT_MAIN_CUSTODY_PATH).read_bytes(),
+                gate.CURRENT_MAIN_CUSTODY_DIGEST,
+            ),
+        )
+        combined = gate.combine_current_reviews(prior, self.review)
+        self.assertEqual(sum(prior[1].values()), 1317)
+        self.assertEqual(sum(prior[2].values()), 17)
+        self.assertEqual(sum(combined[1].values()), 1318)
+        self.assertEqual(sum(combined[2].values()), 17)
+        self.assertEqual(sum(self.review[1].values()), 1)
+        self.assertEqual(self.review[2], Counter())
+        self.assertEqual(
+            set(self.review[0]) - gate.CURRENT_CONFIG_PATHS,
+            {gate.MAIN_FIXTURE_COPY_SOURCE_PATH},
+        )
+        self.assertEqual(
+            (self.root / gate.MAIN_FIXTURE_COPY_SOURCE_PATH).read_bytes(),
+            (self.root / gate.MAIN_FIXTURE_COPY_ORIGINAL_PATH).read_bytes(),
+        )
+        for path, blob in prior[0].items():
+            self.assertEqual(combined[0][path], blob)
+
+    def test_source_path_object_and_original_alias_remain_fixed(self):
+        for change in ("path", "blob", "alias", "source", "base", "prior", "proof"):
+            value = json.loads(self.data)
+            if change == "path":
+                value["entries"][0]["path"] = "unreviewed.json"
+            elif change == "blob":
+                value["entries"][0]["blob"] = "0" * 40
+            elif change == "alias":
+                value["source_bindings"][gate.MAIN_FIXTURE_COPY_ORIGINAL_PATH] = (
+                    "0" * 40
+                )
+            elif change == "source":
+                value["source_commit"] = "0" * 40
+            elif change == "base":
+                value["base_commit"] = "0" * 40
+            elif change == "prior":
+                value["prior_review_sha256"] = {}
+            else:
+                value["review_evidence"] = {}
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                self.changed(value)
+
+    def test_only_the_exact_diagnostic_and_no_encoding_warning_are_admitted(self):
+        for change in ("line", "digest", "count", "missing", "duplicate", "warning"):
+            value = json.loads(self.data)
+            finding = value["entries"][0]["diagnostics"][0]
+            if change == "line":
+                finding["line"] += 1
+            elif change == "digest":
+                finding["diagnostic_sha256"] = "0" * 64
+            elif change == "count":
+                finding["count"] += 1
+            elif change == "missing":
+                value["entries"].clear()
+            elif change == "duplicate":
+                value["entries"].append(dict(value["entries"][0]))
+            else:
+                value["existing_encoding_warnings"] = [
+                    {
+                        "path": gate.MAIN_FIXTURE_COPY_SOURCE_PATH,
+                        "blob": gate.MAIN_FIXTURE_COPY_BLOB,
+                        "from_encoding": "utf-8",
+                        "to_encoding": "iso-8859-1",
+                        "count": 1,
+                    }
+                ]
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                self.changed(value)
+
+    def test_configuration_and_disjoint_combination_are_not_relaxed(self):
+        with self.assertRaises(ValueError):
+            gate.combine_current_reviews(self.review, self.review)
+        value = json.loads(self.data)
+        value["configuration"][".codespellrc"] = "0" * 40
+        changed = self.changed(value)
+        custody = gate.load_main_custody_review(
+            (self.root / gate.CURRENT_MAIN_CUSTODY_PATH).read_bytes(),
+            gate.CURRENT_MAIN_CUSTODY_DIGEST,
+        )
+        with self.assertRaises(ValueError):
+            gate.combine_current_reviews(custody, changed)
+        with self.assertRaises(ValueError):
+            gate.load_main_fixture_copy_review(
+                self.data + b" ", gate.MAIN_FIXTURE_COPY_REVIEW_DIGEST
+            )
+
+    def test_finding_matching_rejects_a_different_path_line_or_multiplicity(self):
+        finding = (gate.MAIN_FIXTURE_COPY_SOURCE_PATH, 25, "U" + "e", "Use, Due")
+        gate.verify_findings([finding], self.review[1])
+        for values in (
+            [],
+            [finding, finding],
+            [(gate.MAIN_FIXTURE_COPY_SOURCE_PATH, 26, "U" + "e", "Use, Due")],
+            [(gate.MAIN_FIXTURE_COPY_ORIGINAL_PATH, 25, "U" + "e", "Use, Due")],
+        ):
+            with self.subTest(values=values), self.assertRaises(ValueError):
+                gate.verify_findings(values, self.review[1])
+
+    def test_preserved_fixture_bytes_cannot_be_replaced_even_if_staged(self):
+        path = gate.MAIN_FIXTURE_COPY_SOURCE_PATH
+        original = (self.root / path).read_bytes()
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp).resolve()
+            subprocess.run(["git", "init", "-q"], cwd=root, check=True)
+            target = root / path
+            target.parent.mkdir(parents=True)
+            target.write_bytes(original)
+            subprocess.run(["git", "add", "--", path], cwd=root, check=True)
+            gate.verify_files(root, {path: gate.MAIN_FIXTURE_COPY_BLOB})
+            target.write_bytes(original + b" ")
+            with self.assertRaises(ValueError):
+                gate.verify_files(root, {path: gate.MAIN_FIXTURE_COPY_BLOB})
+            subprocess.run(["git", "add", "--", path], cwd=root, check=True)
+            with self.assertRaises(ValueError):
+                gate.verify_files(root, {path: gate.MAIN_FIXTURE_COPY_BLOB})
+
+
 if __name__ == "__main__":
     unittest.main()
