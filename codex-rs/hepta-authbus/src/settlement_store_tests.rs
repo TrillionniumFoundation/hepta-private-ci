@@ -443,3 +443,6 @@ async fn terminal_compaction_preserves_operation_idempotency_without_lifetime_ca
         .expect("quota snapshot");
     assert_eq!((quota.available, quota.reserved, quota.consumed), (5, 0, 5));
 }
+
+#[path = "settlement_snapshot_tests.rs"]
+mod snapshot_tests;

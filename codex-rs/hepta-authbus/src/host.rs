@@ -26,6 +26,7 @@ use crate::IssuerRecord;
 use crate::IssuerRegistration;
 use crate::IssuerRetirement;
 use crate::IssuerSpec;
+use crate::OperationSettlementSnapshot;
 use crate::PolicyDecision;
 use crate::PolicySpec;
 use crate::QuotaReservation;
@@ -387,6 +388,17 @@ impl AuthBusAuthorityHost {
         operation_id: &StableId,
     ) -> Result<Option<QuotaReservation>, AuthBusAuthorityError> {
         self.store.reservation_by_operation(operation_id).await
+    }
+
+    /// Read one operation's reservation and quota unit from one database cut.
+    ///
+    /// This is an observation only: no checkpoint synchronization, trusted-time
+    /// advance, reconciliation, settlement or dispatch is performed.
+    pub async fn operation_settlement_snapshot(
+        &self,
+        operation_id: &StableId,
+    ) -> Result<Option<OperationSettlementSnapshot>, AuthBusAuthorityError> {
+        self.store.operation_settlement_snapshot(operation_id).await
     }
 }
 
