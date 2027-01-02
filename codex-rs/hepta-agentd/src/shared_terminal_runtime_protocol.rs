@@ -167,6 +167,10 @@ pub enum SharedTerminalRuntimeRequestV1 {
         batch: Box<CreditAllocationBatchV1>,
         evidence: Box<SignedLearningEvidenceV1>,
     },
+    /// Read-only complete-cohort observations; no net-value or promotion claim.
+    ExportOwnedScalars {
+        request: Box<super::OwnedScalarExportRequestV1>,
+    },
     Freeze {
         plan: DatasetFreezePlanV2,
         evidence: Box<SignedLearningEvidenceV1>,
@@ -259,6 +263,7 @@ pub enum SharedTerminalRuntimeReplyV1 {
     ParameterProposal(Box<ParameterPlasticityProductReceiptV1>),
     HistoricalAppend(Option<Box<HistoricalAppendReceiptV1>>),
     Dataset(Box<DatasetSnapshotReceiptV3>),
+    OwnedScalars(Box<super::FrozenOwnedScalarExportV1>),
     RetrievalDataset(Box<SharedRetrievalDatasetV1>),
     Candidate(Box<SharedTerminalCandidateV1>),
     Publication(Box<PublishedSharedTerminalCandidateV1>),
@@ -510,6 +515,9 @@ impl SharedTerminalRuntimeHandleV1 {
         }
         if let SharedTerminalRuntimeRequestV1::ProposeParameter { request } = &request {
             super::parameter_plasticity::validate_request_bounds(request)?;
+        }
+        if let SharedTerminalRuntimeRequestV1::ExportOwnedScalars { request } = &request {
+            request.validate_bounds()?;
         }
         let (response, receive) = oneshot::channel();
         self.sender

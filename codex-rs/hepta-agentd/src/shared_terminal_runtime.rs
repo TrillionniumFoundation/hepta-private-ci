@@ -37,6 +37,12 @@ mod lattice;
 mod pen;
 #[path = "shared_terminal_runtime_protocol.rs"]
 mod protocol;
+#[path = "shared_terminal_scalar_export.rs"]
+mod scalar_export;
+pub use scalar_export::FrozenOwnedScalarExportV1;
+pub use scalar_export::OwnedScalarEpisodeV1;
+pub use scalar_export::OwnedScalarExportRequestV1;
+pub use scalar_export::OwnedScalarObservationV1;
 #[path = "shared_terminal_stopping_runtime.rs"]
 mod stopping;
 
@@ -366,6 +372,7 @@ impl SharedTerminalRuntimeOwnerV1 {
                 | SharedTerminalRuntimeReplyV1::NativeRetrievalTerminalPrepared(_)
                 | SharedTerminalRuntimeReplyV1::Snapshot(_)
                 | SharedTerminalRuntimeReplyV1::Dataset(_)
+                | SharedTerminalRuntimeReplyV1::OwnedScalars(_)
                 | SharedTerminalRuntimeReplyV1::RetrievalDataset(_)
                 | SharedTerminalRuntimeReplyV1::Candidate(_)
                 | SharedTerminalRuntimeReplyV1::Loaded(_)
@@ -655,6 +662,9 @@ impl SharedTerminalRuntimeOwnerV1 {
                 batch,
                 evidence,
             } => self.read_terminal_credit(predecessor, &batch, &evidence, state, cancellation)?,
+            Request::ExportOwnedScalars { request } => Reply::OwnedScalars(Box::new(
+                self.export_owned_scalars(*request, state, cancellation)?,
+            )),
             Request::Freeze { plan, evidence } => {
                 let dataset = learning.with_writer(
                     |writer| -> Result<_, SharedTerminalRuntimeErrorV1> {
