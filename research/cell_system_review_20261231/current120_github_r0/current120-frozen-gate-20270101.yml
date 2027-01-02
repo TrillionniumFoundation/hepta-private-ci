@@ -1,0 +1,194 @@
+name: Current120 fixed-source 4 plus 1
+
+"on":
+  push:
+    branches: [main, "qualification/current120-*"]
+    paths:
+      - ".github/workflows/current120-frozen-gate-20270101.yml"
+      - "research/cell_system_review_20261231/current120_github_r0/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: current120-frozen-${{ github.sha }}
+  cancel-in-progress: false
+
+jobs:
+  fixed-source:
+    if: github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      GIT_OPTIONAL_LOCKS: "0"
+      CARGO_BUILD_JOBS: "2"
+      CARGO_PROFILE_DEV_DEBUG: "0"
+      CARGO_PROFILE_TEST_DEBUG: "0"
+      CARGO_INCREMENTAL: "0"
+      RUSTUP_TOOLCHAIN: "1.96.0"
+      CAPSULE_REL: research/cell_system_review_20261231/current120_github_r0
+    steps:
+      - name: Create distinct CI evidence identity
+        shell: bash
+        run: |
+          set -euo pipefail
+          evidence="$RUNNER_TEMP/current120-bootstrap-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          mkdir -m 700 "$evidence"
+          printf '{"status":"started","workflow_commit":"%s","run_id":"%s","attempt":"%s","remote_h_retry":false}\n' \
+            "$GITHUB_SHA" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" > "$evidence/START.json"
+
+      - name: Checkout exact triggering control capsule
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.sha }}
+          path: control
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/cell_system_review_20261231/current120_github_r0/
+            /.github/workflows/current120-frozen-gate-20270101.yml
+
+      - name: Checkout complete fixed production baseline
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: da321d218b4bb5444322873aa05080b9a8cb50c5
+          path: source
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Checkout original locked public Hepta compiler
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          repository: TrillionniumFoundation/Hepta
+          ref: dc7c2d68440cc030426054e19665b6f20a85290a
+          path: compiler
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Reuse fixed repository disk policy
+        timeout-minutes: 10
+        run: |
+          set -euo pipefail
+          python3 -B source/.github/scripts/hepta_runner_disk.py --phase prepare \
+            --output "$RUNNER_TEMP/current120-bootstrap-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT/DISK_PREPARE.json"
+
+      - name: Admit exact complete source and cold capacity
+        timeout-minutes: 10
+        run: |
+          set -euo pipefail
+          test "$(git -C control rev-parse HEAD)" = "$GITHUB_SHA"
+          cmp "control/.github/workflows/current120-frozen-gate-20270101.yml" \
+            "control/$CAPSULE_REL/current120-frozen-gate-20270101.yml"
+          python3 -B "control/$CAPSULE_REL/prepare_ci.py" "$GITHUB_WORKSPACE/source" "$GITHUB_WORKSPACE/compiler"
+          cp "control/.github/workflows/current120-frozen-gate-20270101.yml" \
+            "$RUNNER_TEMP/current120-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT/evidence/EXECUTED_WORKFLOW.yml"
+
+      - name: Install exact Rust release and components
+        uses: dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489
+        with:
+          toolchain: "1.96.0"
+          components: clippy,rustfmt,rust-src
+
+      - name: Install exact command tools
+        uses: taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532
+        with:
+          tool: just@1.58.0,nextest@0.9.143
+
+      - name: Install original Linux build prerequisites
+        timeout-minutes: 20
+        run: |
+          set -euo pipefail
+          sudo apt-get -o Acquire::Retries=0 update
+          sudo apt-get -o Acquire::Retries=0 install -y build-essential binutils pkg-config libssl-dev libcap-dev \
+            clang libclang-dev cmake protobuf-compiler strace bubblewrap apparmor-profiles
+          if [ -f /proc/sys/kernel/unprivileged_userns_clone ]; then
+            sudo sysctl -w kernel.unprivileged_userns_clone=1
+          fi
+          if [ -f /proc/sys/kernel/apparmor_restrict_unprivileged_userns ]; then
+            sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          fi
+
+      - name: Install checksum-pinned DotSlash
+        timeout-minutes: 5
+        run: |
+          set -euo pipefail
+          tool_dir="$CURRENT120_RESOURCE_ROOT/dotslash-install"
+          mkdir -m 700 "$tool_dir"
+          curl --fail --location --retry 0 --max-time 120 \
+            https://github.com/meta/dotslash/releases/download/v0.5.9/dotslash-ubuntu-22.04.x86_64.v0.5.9.tar.gz \
+            --output "$tool_dir/dotslash.tar.gz"
+          printf '%s  %s\n' ba6b6908c69db8264efdb8ee32f4906284ea3b77247c611339b5f60160cc5691 \
+            "$tool_dir/dotslash.tar.gz" | sha256sum --check --strict
+          tar -xzf "$tool_dir/dotslash.tar.gz" -C "$tool_dir"
+          sudo install -m 0755 "$tool_dir/dotslash" /usr/local/bin/dotslash
+          dotslash --version
+          # Use the original dotfile and its built-in content hash in this
+          # network preparation phase; later fmt retains the original command.
+          timeout --signal=TERM --kill-after=5s 120s \
+            dotslash "$CURRENT120_BASE/tools/buildifier" -version \
+            > "$CURRENT120_EVIDENCE/BUILDIFIER_VERSION.stdout" \
+            2> "$CURRENT120_EVIDENCE/BUILDIFIER_VERSION.stderr"
+
+      - name: Resolve original locked V8 pair with existing checksum helper
+        timeout-minutes: 15
+        working-directory: source
+        env:
+          CODEX_REPO_ROOT: ${{ github.workspace }}/source
+        run: python3 -B scripts/hepta_ci_v8.py
+
+      - name: Populate the new exact locked Cargo cache once
+        timeout-minutes: 31
+        working-directory: source/codex-rs
+        run: |
+          set -euo pipefail
+          timeout --signal=TERM --kill-after=15s 1800s \
+            cargo fetch --locked > "$CURRENT120_EVIDENCE/CARGO_FETCH.stdout" \
+            2> "$CURRENT120_EVIDENCE/CARGO_FETCH.stderr"
+          python3 - <<'PY'
+          import hashlib, json, os
+          from pathlib import Path
+          root = Path(os.environ['CARGO_HOME'])
+          files = [p for p in root.rglob('*') if p.is_file() and not p.is_symlink()]
+          total = sum(p.stat().st_size for p in files)
+          if total > 6*1024**3 or len(files) > 500000:
+              raise RuntimeError('cold Cargo cache exceeds frozen capacity')
+          lock = Path('Cargo.lock').read_bytes()
+          Path(os.environ['CURRENT120_EVIDENCE'],'CARGO_FETCH_RESULT.json').write_text(json.dumps({
+              'status':'completed', 'files':len(files), 'installed_bytes':total,
+              'lock_sha256':hashlib.sha256(lock).hexdigest(), 'tests':0}, sort_keys=True)+'\n')
+          PY
+
+      - name: Execute new bounded HIA build and exact Rust 4 plus 1
+        timeout-minutes: 122
+        run: python3 -B "control/$CAPSULE_REL/launch_ci.py"
+
+      - name: Retain workflow terminal observation
+        if: always()
+        env:
+          JOB_STATUS: ${{ job.status }}
+        run: |
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          root=Path(os.environ['RUNNER_TEMP'])/('current120-bootstrap-'+os.environ['GITHUB_RUN_ID']+'-'+os.environ['GITHUB_RUN_ATTEMPT'])
+          root.mkdir(mode=0o700, exist_ok=True)
+          (root/'JOB_STATUS.json').write_text(json.dumps({'status_before_upload':os.environ['JOB_STATUS'],
+            'workflow_commit':os.environ['GITHUB_SHA'],'run_id':os.environ['GITHUB_RUN_ID'],
+            'attempt':os.environ['GITHUB_RUN_ATTEMPT'],'full_acceptance_requires_upload_success':True},sort_keys=True)+'\n')
+          PY
+
+      - name: Upload all original successful and failed gate evidence
+        if: always()
+        timeout-minutes: 10
+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f
+        with:
+          name: current120-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/current120-bootstrap-${{ github.run_id }}-${{ github.run_attempt }}/
+            ${{ runner.temp }}/current120-${{ github.run_id }}-${{ github.run_attempt }}/evidence/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
