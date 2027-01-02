@@ -95,8 +95,12 @@ function Invoke-Recorded([string]$Name, [string]$File, [string[]]$Arguments) {
 Save-Receipt
 try {
     $sourceBefore = Read-Inputs 'INPUTS_BEFORE'
-    $python = (Get-Command python -CommandType Application -ErrorAction Stop).Source
-    $bazel = (Get-Command bazel -CommandType Application -ErrorAction Stop).Source
+    $python = (Get-Command python -CommandType Application -ErrorAction Stop | Select-Object -First 1).Source
+    $bazel = (Get-Command bazel -CommandType Application -ErrorAction Stop | Select-Object -First 1).Source
+    if ($python -isnot [string] -or [string]::IsNullOrWhiteSpace($python) -or
+        $bazel -isnot [string] -or [string]::IsNullOrWhiteSpace($bazel)) {
+        throw 'Command resolution must produce one non-empty Application source per tool.'
+    }
     $receipt.python = $python
     $receipt.bazel = $bazel
     $receipt.python_binary_sha256 = (Get-FileHash -LiteralPath $python -Algorithm SHA256).Hash.ToLowerInvariant()

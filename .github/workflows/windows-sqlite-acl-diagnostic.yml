@@ -11,7 +11,7 @@ jobs:
     if: >-
       github.repository == 'TrillionniumFoundation/hepta-private-ci' &&
       github.event.pull_request.number == 8950 &&
-      github.event.before == '05774011abcc38c9444495b1a44ba82a682c03b1' &&
+      github.event.before == 'ae3c33d6757e115062c6fdccddef3f37efc34c3b' &&
       github.event.pull_request.head.repo.full_name == github.repository &&
       github.run_attempt == 1
     runs-on: windows-latest
