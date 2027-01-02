@@ -9,6 +9,7 @@ test "$(git -C "$legacy" rev-parse HEAD)" = "$expected_legacy"
 git -C "$legacy" diff --exit-code
 git -C "$legacy" diff --cached --exit-code
 test -z "$(git -C "$legacy" status --porcelain --untracked-files=normal)"
+python3 "$root/qualification/matrix-sdk-020/test_evidence.py"
 python3 "$root/qualification/matrix-sdk-020/evidence.py" prepare "$root" "$artifacts"
 fixture=$(mktemp -d)
 cleanup() {
