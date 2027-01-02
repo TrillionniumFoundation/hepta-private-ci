@@ -1,0 +1,80 @@
+{
+  "schema": "hepta.m02.single-head-parameter-overlay.v1",
+  "replacement_state_dict_keys": [
+    "decoder.2.weight",
+    "decoder.2.bias"
+  ],
+  "runtime_identity_name_prefix_only": "speech.",
+  "original_F32_loading_checkpoint_identity": {
+    "bytes": 1148085,
+    "sha256": "3ec3adad97fc8c462ba53115d631481f27079d483b7c2a8a9ef5589d4deee018"
+  },
+  "original_checkpoint_raw_bytes_reverified_this_execution": false,
+  "comparison_silence_checkpoint_identity": {
+    "bytes": 2288721,
+    "sha256": "246c6bddff9a759cb6592934a2f34986ade8f5d5b4508b980d887914e67c8291"
+  },
+  "comparison_is_historical_zero_head_not_current_installation": true,
+  "zero_head_parameter_identities": {
+    "speech.decoder.2.bias": {
+      "device": "cpu",
+      "dtype": "torch.float64",
+      "sha256": "c35020473aed1b4642cd726cad727b63fff2824ad68cedd7ffb73c7cbd890479",
+      "shape": [
+        4096
+      ]
+    },
+    "speech.decoder.2.weight": {
+      "device": "cpu",
+      "dtype": "torch.float64",
+      "sha256": "5647f05ec18958947d32874eeb788fa396a05d0bab7c1b71f112ceb7e9b31eee",
+      "shape": [
+        4096,
+        64
+      ]
+    }
+  },
+  "hidden_source": {
+    "identity": {
+      "bytes": 32896,
+      "sha256": "85b3434b5f1eac52bc0abe2ef22242d4b2092d4e11ac12efbb53e34b3ac1b050"
+    },
+    "metadata_identity": {
+      "path": "/tmp/chain446d-m02-single-head-mapping-audit-v1/bindings/HIDDEN.train.META.private.json",
+      "bytes": 24761,
+      "sha256": "d4e7fe7affc2a94f7c680a244a21ce4d1c459e4420f4a402a0dbe548bf2f1f12"
+    },
+    "original_checkpoint_identity": {
+      "bytes": 1148085,
+      "sha256": "3ec3adad97fc8c462ba53115d631481f27079d483b7c2a8a9ef5589d4deee018"
+    },
+    "scientific_source_freeze_sha256": "e4701ca599253db26b34f7dfadaaaed05634aeb8258cb6d68dc0c2c09c4f95b4"
+  },
+  "coefficient_axes": [
+    "64 hidden coordinates followed by bias",
+    "4096 output samples"
+  ],
+  "weight_axes": [
+    "4096 output samples",
+    "64 hidden coordinates"
+  ],
+  "conversion": "F64 coefficients -> F32 stored tensors -> exact F64 promotion for fixed-H replay",
+  "artifacts": {
+    "C64.npy": {
+      "bytes": 2130048,
+      "sha256": "94c373d901fd4e173125dc48cfc5ad07c20ea3f53001ba0c87320b417da70873"
+    },
+    "HEAD.weight.f32.npy": {
+      "bytes": 1048704,
+      "sha256": "b7747b0bb90aaa7672b6a3ee931867ad65e2e093120b06ba06dd17ebf01fe140"
+    },
+    "HEAD.bias.f32.npy": {
+      "bytes": 16512,
+      "sha256": "db1eb7256134559379b9a7efbb0f0f489c4cc850568d79d32325d0528f45a6cd"
+    }
+  },
+  "full_checkpoint": false,
+  "checkpoint_loaded_or_installed": false,
+  "Torch_or_HIA_forward_executed": false,
+  "fixed_development_only": true
+}

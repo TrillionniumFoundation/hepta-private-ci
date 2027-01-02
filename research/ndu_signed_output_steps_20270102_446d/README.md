@@ -44,3 +44,19 @@ The small margins must pay for actual rounding and added costs. Production float
 [The independently reviewed parameter-space proof](parameter_direction04/M02_Single_Head_Common_Parameter_Direction_20270102_446d_ZH.md) works with fixed features, the zero-head baseline and a single shared affine-tanh decoder. It reduces the sufficient source-mixture condition to 16 corner linear functionals, gives a minimum-norm convex-hull construction, and proves an explicit all-step curvature bound and a positive finite step when the verified directional margin is positive.
 
 Its deployment corollary requires uniform bounds on both endpoint errors and real nonnegative costs over the same source/image-law family. It is a conditional proof with no new feature reads, fit, solve or model execution. It neither changes the frozen one-candidate OOF distillation experiment nor supplies actual projection, quantization, fresh-source or production qualification.
+
+## One shared F32 head: recorded negative result
+
+The one pre-registered masked-gelsd construction is now complete. Its 45 valid-mask groups produced one serialized F32 head. Re-read F32 parameters were evaluated using the frozen scalar F64 path on the original 64 development rows. There was one worker invocation, no retry, and no fresh evaluation data. The outer duration was 6.222759218988358 seconds; worker duration was 5.632956299989019 seconds.
+
+Both pre-registered uniform gain checks failed: A = -1.3927949456519045e-9 and B = -1.203320387911224e-10. Three source-specific B lower bounds are positive; lucas is negative and its exact MSE increases. Program completion does not authorize adoption. The complete originals, including the F32 head and all output words, remain in Library with SHA256 82c49597d726c9c5aaf447c0bc976ecf3586df492686d70b3d9362fda2a07e4c.
+
+- [Frozen source and actual negative result](single_head05/ACTUAL_NEGATIVE_RESULT_ZH.md)
+- [Original-result summary and complete artifact references](single_head05/ACTUAL_RESULT_SUMMARY.json)
+- [Reviewed strict actual-loss upper bound for the fixed lucas law](single_head05/lucas_actual_loss_bound_ZH.md)
+- [Independent fresh-sample statistical acceptance theorem](fresh_sample06/THEOREM_ZH.md)
+- [Gram reduction and approximate common-direction construction](gram_direction07/THEOREM_ZH.md)
+
+The lucas result is stronger than a nonpositive lower bound: a separately reviewed concavity argument gives an exact strictly negative actual-gain upper bound, approximately -5.6045261037507323e-11, for the fixed pure-lucas development law and every allowed unchanged image law. Exact fractions and the distinction between exact bounds and decimal displays are retained.
+
+The fresh-sample theorem and Gram construction are conditional derivations. They contain no new samples, Gram solve, model run, or production qualification. A future construction must retain the failed candidate and independently verify its actual endpoint outputs. Existing validation/test metadata explicitly reports prior exposure. All six macro blockers remain open.
