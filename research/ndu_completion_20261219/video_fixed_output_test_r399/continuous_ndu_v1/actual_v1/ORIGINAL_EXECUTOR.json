@@ -1,0 +1,19 @@
+{
+  "schema": "hepta.video-continuous.original-executor.v1",
+  "initial": {
+    "chunk_id": "c1ca57",
+    "wall_time_seconds": 1.001035943,
+    "session_id": 90303,
+    "original_token_count": 0,
+    "output": ""
+  },
+  "completion": {
+    "chunk_id": "335d2f",
+    "wall_time_seconds": 0.000020531,
+    "exit_code": 87,
+    "original_token_count": 192,
+    "output": "Traceback (most recent call last):\n  File \"/home/agent/ndu-r399-root-v13/RETAIN_VIDEO_ORIGINAL.py\", line 37, in <module>\n    assert before == after and len(raw) == before.st_size\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n{\"accepted\":true,\"elapsed_ns\":7224852558,\"first_error\":null,\"key\":\"ndu-video-continuous-282018-r399-v1\",\"outputs\":{\"FINISH.json\":{\"bytes\":664,\"sha256\":\"937e61b8e281ec7b95d7db333154a02034c69ce5441110badcca309aa8be0ff8\",\"status\":\"DURABLE_COMPLETE\"},\"RESULT.json\":{\"bytes\":953793,\"sha256\":\"7ae9dd379b31f035b184f37b9a590a0c2d07b1aa3926dfa58d7ac51a04dccd4b\",\"status\":\"DURABLE_COMPLETE\"},\"START.json\":{\"bytes\":7977,\"sha256\":\"7b18b7786c740bc04bda38e27bb7b49e38ae77601c8dee812e85f52b2b88bc42\",\"status\":\"DURABLE_COMPLETE\"}}}\n"
+  },
+  "scope": "Original owner returned accepted=true. Outer archive helper failed its first stat equality check; exit87 is the outer retention failure. No candidate replay.",
+  "retention_failure": "First helper compared atime as part of whole stat_result equality. V2 retains the original helper and partial ZIP, compares stable identity fields, and reads original process exit without rewriting it."
+}
