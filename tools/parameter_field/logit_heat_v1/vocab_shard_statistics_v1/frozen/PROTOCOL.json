@@ -1,0 +1,96 @@
+{
+  "schema": "hepta.vocab-shard.synthetic-protocol.v1",
+  "declaration": "New synthetic-only protocol frozen before the unique test execution. No actual head, captured hidden panel, remote job, training or physical speedup measurement.",
+  "scientific_executions": 1,
+  "real_model_loads": 0,
+  "physical_jobs_executed": 0,
+  "synthetic_soft_wall_limit_seconds": 60,
+  "arithmetic": {
+    "endpoint_dtypes": [
+      "<f4",
+      "<f8"
+    ],
+    "statistics": "binary64 math.exp/math.log and signed math.fsum in canonical shard order",
+    "independent_oracle": "100-digit Decimal full-vocabulary normalized probabilities; KL by direct sum p log(p/q)",
+    "outward_error_bounds": false,
+    "clip_negative_kl": false
+  },
+  "bounds": {
+    "max_vocabulary": 50304,
+    "max_rows_per_batch": 16,
+    "max_shards": 8,
+    "max_columns_per_shard": 12576,
+    "max_abs_logit": 1000000,
+    "max_file_input_bytes": 4194304,
+    "max_job_input_bytes": 8388608,
+    "max_payload_files": 64
+  },
+  "groups": [
+    "f64_equal_partition",
+    "f32_unequal_partition",
+    "cross_shard_ties",
+    "unlabelled_protection",
+    "shifted_extreme_logits",
+    "arrival_permutation",
+    "missing_and_duplicate_messages",
+    "stale_identity_bindings",
+    "dtype_and_row_binding",
+    "missing_and_overlapping_columns",
+    "label_owner_integrity",
+    "empty_nonfinite_bounded_domain",
+    "unequal_local_kl_negative_control",
+    "whole_job_payload_caps"
+  ],
+  "oracle_tolerances": {
+    "normal_absolute": "1e-11",
+    "large_common_shift_absolute": "5e-10"
+  },
+  "predeclared_expectations": {
+    "groups_passed": 14,
+    "unequal_width_negative_control": {
+      "widths": [
+        1,
+        4
+      ],
+      "local_kl": [
+        0,
+        0
+      ],
+      "full_kl_greater_than": 1.5
+    },
+    "arrival_permutations": 6,
+    "synthetic_payload_input_bytes": 51,
+    "missing_duplicate_stale_or_malformed": "reject with ProtocolError",
+    "all_negative_examples_retained": true
+  },
+  "formal_profile_cost_plan": {
+    "head_shape": [
+      50304,
+      128
+    ],
+    "head_dtype": "<f4",
+    "independent_worker_jobs": 4,
+    "columns_per_worker": 12576,
+    "head_raw_total_bytes": 25755648,
+    "head_raw_bytes_per_job": 6438912,
+    "half_head_raw_bytes": 3219456,
+    "planned_npy_header_bytes_per_half_file": 128,
+    "planned_two_head_npy_bytes_per_job": 6439168,
+    "remaining_input_bytes_after_head": 1949440,
+    "all_other_inputs_must_fit_remaining": true,
+    "independent_job_and_total_transfer_costs_must_be_reported": true,
+    "automatic_repartition_on_budget_failure": false,
+    "offline_override": false,
+    "profile_changes": false
+  },
+  "source_files": [
+    "__init__.py",
+    "core.py",
+    "independent_oracle.py",
+    "synthetic_suite.py",
+    "run_once.py",
+    "PROTOCOL.json",
+    "README.md"
+  ],
+  "failure_policy": "Preserve the first result and all failures; no changed fixtures, tolerances, profile, candidate or automatic rerun."
+}
