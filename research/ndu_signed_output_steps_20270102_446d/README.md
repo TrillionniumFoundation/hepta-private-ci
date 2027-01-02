@@ -38,3 +38,9 @@ That execution completed four aggregate ray evaluations in 0.005706750991521403 
 The OOF data were already used for development. The result applies to their saved binary64 words interpreted as real outputs and uniformly to each original admissible fixed image law. Image outputs are unchanged. Output scaling does not equal scaling a pre-tanh head.
 
 The small margins must pay for actual rounding and added costs. Production floating-point reductions, a tensor deployment mapping, actual cost conversion and new-source adoption remain unqualified. The prior fullfit validation failure is unchanged. All six macro blockers remain open.
+
+## A shared parameter direction for one tanh head
+
+[The independently reviewed parameter-space proof](parameter_direction04/M02_Single_Head_Common_Parameter_Direction_20270102_446d_ZH.md) works with fixed features, the zero-head baseline and a single shared affine-tanh decoder. It reduces the sufficient source-mixture condition to 16 corner linear functionals, gives a minimum-norm convex-hull construction, and proves an explicit all-step curvature bound and a positive finite step when the verified directional margin is positive.
+
+Its deployment corollary requires uniform bounds on both endpoint errors and real nonnegative costs over the same source/image-law family. It is a conditional proof with no new feature reads, fit, solve or model execution. It neither changes the frozen one-candidate OOF distillation experiment nor supplies actual projection, quantization, fresh-source or production qualification.
