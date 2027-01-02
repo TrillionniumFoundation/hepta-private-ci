@@ -2,6 +2,7 @@ name: Pair population scoped qualification
 
 on:
   pull_request:
+    types: [opened]
     paths:
       - ".github/workflows/hepta-pair-population-qualification.yml"
       - "qualification/hcsn-pair-population-v2/**"
