@@ -74,7 +74,7 @@ def qualify(output):
             check(f'{prefix}.marginal{i}.length',len(a),len(b),0)
             for k,(x,y) in enumerate(zip(a,b)):check(f'{prefix}.marginal{i}.{k}',x,y)
         for key in ('linear_residual_ratio','hjb_residual','risk_martingale_residual'):
-            check(prefix+'.'+key,actual[key],0.)
+            check(prefix+'.'+key,actual[key]/actual['temperature'] if key=='hjb_residual' else actual[key],0.)
         for key in ('conditional_risk','conditional_feasible'):
             if 0<expected[key]<1e-6:
                 check(prefix+'.rare.'+key,actual[key],expected[key],limits['rare_tail_relative_tolerance'],True)

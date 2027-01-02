@@ -62,7 +62,8 @@ def evaluate_forest_feedback(problem,state,dual,*,max_resource_slots=257,
     lower,upper = cost_extrema(root_potential,bounds,neighbors,components)
     root_potential.admit_span(lower,upper+Fraction(dual))
     span = root_potential.ratio(upper-lower)
-    small = span if span else root_potential.ratio(Fraction(dual))
+    dual_scale = root_potential.ratio(Fraction(dual))
+    small = min((value for value in (span,dual_scale) if value>0),default=0.0)
     arithmetic,precision = math,0
     if 0 < small <= 2**-12:
         precision = max(80,40-math.floor(math.log10(small)))
@@ -129,7 +130,8 @@ def evaluate_forest_feedback(problem,state,dual,*,max_resource_slots=257,
                 return arithmetic.fsum(terms)
             return arithmetic.exp(value)*value-arithmetic.expm1(value)
         extra = output_real(temperature*(base_good*entropy(-tilt_log)+base_bad*entropy(-ratio-tilt_log)))
-        if extra<0: raise ArithmeticError("negative Bernoulli relative entropy")
+        if extra<0 or (ratio>0 and extra==0):
+            raise ArithmeticError("positive Bernoulli relative entropy is underresolved")
     log_h = log_base+tilt_log
     log_effective = log_base if mode=='certain' else log_h
     risk,feasible = output_real(risk),output_real(feasible)
