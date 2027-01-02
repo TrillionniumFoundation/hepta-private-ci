@@ -1,0 +1,80 @@
+{
+  "schema": "hepta.circuit_tracking.independent_review.chain.v2",
+  "review_date": "2027-01-02",
+  "reviewer": "/root/chain_resume",
+  "reviewed_revision": "002",
+  "proof_sha256": "c1576b1f8b7b48aea21380de182edadbfd998c028addfbf7c37614c88f6ee814",
+  "source_sha256": "a61235f4064b602956b3e6b9292d4d60770e80e44aa4414f763a483a92484c87",
+  "original_review": {
+    "path": "/workspace/scratch/a705026a31dd/root_continuation_20270102/Cell_Circuit_Tracking_Independent_Review_Chain_20270102.json",
+    "sha256": "e4ef3f785405ee49c80318ddb5696bb4d9aaafdf0c3dcc22f513669b0adbe0db",
+    "bytes": 7390
+  },
+  "review_method": "只审 001→002 的证明与源码差异、新增 finite_deadline helper，并读取已完成的 002 运行回执；没有重复运行 32 场景。",
+  "findings": [
+    {
+      "id": "TRACKING-DELTA-BOUND-001",
+      "status": "closed_in_reviewed_revision",
+      "assessment": "δ_hat=min{δ,γ̄/(1−q)} 与新的 K_hat 明确区分原 K_δ；式 (4) 改为 K_hat≤K_γ，并说明式 (2) 使用相同实际初始误差、替换误差底。这修复了上界之间不合法的原推断。"
+    },
+    {
+      "id": "TRACKING-EPSILON-QUANTIFIER-002",
+      "status": "closed_in_reviewed_revision",
+      "assessment": "编辑预算改为 limsup 保证，有限截止使用最小正整数 r 和 n≥B+(r−1)(B+D)。K_hat=ε、q>0、正初始超额时明确不给有限证书；q=0 或初始超额为零的等号例外正确。"
+    }
+  ],
+  "finite_deadline_helper_review": {
+    "assumed_contract": "调用方已给出 0≤q<1、有限非负误差量、整数 fairness=B≥1 与 horizon=B+D≥B。",
+    "gap_negative": "返回 None 正确：该误差底不能证明 e≤ε。",
+    "zero_gap": "q>0 且 surplus>0 时返回 None；q=0 或 surplus=0 时返回 B，与正指数块界一致。",
+    "positive_gap": "对 0≤q<1，q^r surplus 趋于零；Fraction 比较逐块寻找最小满足条件的 r，不使用浮点对数近似。",
+    "returned_time": "fairness+(block−1)*horizon 与证明的首次保证时刻严格一致。",
+    "scope": "该 helper 依赖调用方合同；它不是验证任意生产输入或批准模型更新的准入器。"
+  },
+  "conditions_review": {
+    "nonempty_complete_domain": "已补充。",
+    "all_initial_history": "已补充在 X 中。",
+    "mixed_inputs_and_perturbed_invariance": "原条件保留。",
+    "affine_ball_containment": "已补充 X⊆加权半径 R 球；固定点差用途至少要求所有 p_t 位于球中。",
+    "per_cell_version_vector": "新增说明允许逐 Cell 版本向量，要求行参数原子读取、语义与状态坐标一致；不把不同 checkpoint 字节拼接视为已定义映射。"
+  },
+  "reference_interpretation": {
+    "same_scenarios_as_001": true,
+    "do_not_sum_as_64_independent_scenarios": true,
+    "gamma_scope": "参考程序的 gamma 是有限模型序列内域上算子差上界的最大值；它支持这次有限运行中的检查，不是对未生成未来版本的无条件保证。",
+    "epsilon_scope": "ε=K_hat+1 是数学参考容差，文档已明确不执行生产 ε-budget 准入。",
+    "counterexamples": "两处原错误保留为新反例；不公平与无限陈旧输入例子增加了显式有限轨迹。",
+    "evidence_receipt": {
+      "path": "/dev/shm/a705_circuit_tracking_actual_002/RESULT.json",
+      "sha256": "64384ded857b336332d959778aff21066aadcfae270da377913a839d61d12c68",
+      "receipt": {
+        "schema": "hepta.circuit_tracking.execution.v1",
+        "exit_code": 0,
+        "started_at_utc": "2027-01-02T11:45:16.108166+00:00",
+        "finished_at_utc": "2027-01-02T11:45:19.311469+00:00",
+        "elapsed_seconds": 3.2033042770053726,
+        "python": "3.12.16",
+        "source_sha256": "a61235f4064b602956b3e6b9292d4d60770e80e44aa4414f763a483a92484c87",
+        "scenarios": 32,
+        "transitions": 2048,
+        "tracking_bounds": 1968,
+        "delayed_recurrences": 1968,
+        "edit_bounds": 2048,
+        "finite_deadline_scenarios": 32,
+        "finite_deadline_checks": 1712,
+        "counterexample_families": 6,
+        "canonical_bytes": 1466660,
+        "canonical_sha256": "cb323d3be174725ddaad7ee5fa5954982ba15d66706b92dc5d1fdaa348411c79",
+        "archive_bytes": 245363,
+        "archive_sha256": "32162b98174a22d2efaa966eb87aa594e54d53d21df4f448fd3a07cb73c1e351",
+        "BP_steps": 0,
+        "model_calls": 0,
+        "production_adoptions": 0
+      }
+    }
+  },
+  "conclusion": "在明确的共同范数、共同收缩、域、版本、扰动、公平性和陈旧度条件下，未发现修订 002 的新增数学缺口。此结论不证明训练收益、模型能力、奖励资格或任意生产 Cell 满足这些条件。",
+  "additional_runs_executed_by_reviewer": 0,
+  "novelty_claim": false,
+  "training_gain_claim": false
+}

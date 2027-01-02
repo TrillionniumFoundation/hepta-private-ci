@@ -1,0 +1,109 @@
+{
+  "schema": "hepta.circuit_tracking.independent_review.chain.v1",
+  "review_date": "2027-01-02",
+  "reviewer": "/root/chain_resume",
+  "reviewed_sources": [
+    {
+      "path": "/workspace/scratch/a705026a31dd/root_continuation_20270102/Cell_Circuit_Tracking_Proof_20270102_ZH.md",
+      "sha256": "b6574c92b90718873a0bd2d86ebe8d7e00760bee607965feee978e6a156eaeab"
+    },
+    {
+      "path": "/workspace/scratch/a705026a31dd/root_continuation_20270102/circuit_tracking_reference.py",
+      "sha256": "9647deb61760e1ea9ab4f392b8f9deccf707c425cb6ec66106c8068d38789834"
+    }
+  ],
+  "scope": {
+    "independent_mathematical_and_source_review": true,
+    "existing_32_scenarios_rerun": false,
+    "novelty_claim": false,
+    "training_benefit_claim": false,
+    "cryptanalytic_research": false,
+    "revised_002_reviewed": false
+  },
+  "verified_structure": [
+    {
+      "claim": "延迟递推与最后更新时刻",
+      "finding": "对 n≥B，最近更新 u∈[n−B,n−1]，每行输入时刻 s∈[u−D,u]⊆[n−B−D,n−1]。与 p_u 比较使用 q(M+Dδ)，与 p_n 比较再加 (n−u)δ≤Bδ，因此式 (1) 的 qD+B 正确。"
+    },
+    {
+      "claim": "块衰减指数",
+      "finding": "H=B+D；初始窗口为 [−D,B−1]。第一块 [B,B+H−1] 得 qA，第二块从 B+H 起其窗口下界为 B，可递推 q²A。1+floor((n−B)/H) 无 off-by-one，q=0 时指数至少为 1。"
+    },
+    {
+      "claim": "热身界",
+      "finding": "U=max(E0,(η+qDδ)/(1−q)) 足以控制更新坐标 q(U+tδ)+η+(qD+1)δ≤U+(t+1)δ；未更新坐标仅增加 δ。E_init≤U+(B−1)δ 成立。"
+    },
+    {
+      "claim": "实际固定点移动",
+      "finding": "对实际差 d_t=||p_(t+1)−p_t||_w，三角不等式与 F_(t+1) 的共同收缩性给 d_t≤q d_t+γ_t，因此 d_t≤γ_t/(1−q)。"
+    }
+  ],
+  "findings": [
+    {
+      "id": "TRACKING-DELTA-BOUND-001",
+      "severity": "mathematical-statement-correction",
+      "location": "原证明第 3 节式 (4)",
+      "problem": "实际差 d_t 同时满足 d_t≤δ 和 d_t≤γ̄/(1−q)，不推出任意已声明的松上界 δ≤γ̄/(1−q)。因此不能直接用 γ̄ 表达式约束原 K_δ。",
+      "counterexample": {
+        "map": "F_t(x)=x/2，所有 t 相同",
+        "domain": "X=[−1,1]",
+        "q": "1/2",
+        "B": 1,
+        "D": 0,
+        "eta": 0,
+        "declared_delta": 1,
+        "actual_drift": 0,
+        "gamma_bar": 0,
+        "original_K_delta": 2,
+        "claimed_equation_4_rhs": 0
+      },
+      "correction": "定义 δ̂=min{δ,γ̄/(1−q)} 并将跟踪界重新应用于 δ̂，得到 K̂=[η+(qD+B)δ̂]/(1−q)。式 (4) 约束 K̂/K_γ，而非原 K_δ；或者明确重新选择 δ:=γ̄/(1−q)。",
+      "parent_disposition": "已采纳；等待修订差异复核"
+    },
+    {
+      "id": "TRACKING-EPSILON-QUANTIFIER-002",
+      "severity": "guarantee-quantifier-correction",
+      "location": "原证明第 3 节 ε 编辑预算",
+      "problem": "预算只给 K≤ε 时，可推出 limsup e(n)≤ε；等号情况下不能保证有限某时刻起每一步 e(n)≤ε。",
+      "counterexample": {
+        "domain": "X=[0,2]",
+        "map": "F(x)=x/2",
+        "update": "x_(n+1)=x_n/2+1/2",
+        "q": "1/2",
+        "B": 1,
+        "D": 0,
+        "delta": 0,
+        "eta": "1/2",
+        "epsilon": 1,
+        "initial_state": 2,
+        "gamma_bar": 0,
+        "K": 1,
+        "error": "e(n)=1+2^(−n)>1，对每个有限 n 都成立",
+        "budget": "γ̄=0 满足原编辑预算等号"
+      },
+      "correction": "若 A=(E_init−K)_+=0，则 n≥B 时已有 e(n)≤K≤ε。若 0<q<1 且 A>0，需要 K<ε；取最小正整数 r 使 q^r A≤ε−K，则 n≥B+(r−1)(B+D) 足够。q=0 单独由一块后的直接界处理。",
+      "parent_disposition": "已采纳；等待修订差异复核"
+    }
+  ],
+  "conditions_to_make_explicit": [
+    "共同完备域 X 非空；全部初始历史状态与每个被更新行的混合输入满足所声明的域合同。",
+    "仿射域上算子差公式必须覆盖 p_t；足够条件是 X⊆{x: ||x||_w≤R}。不能把仅观测到的轨迹半径当作全允许域上界。",
+    "共同固定正权重 w 与共同 q<1 不能替换为各版本各自不同的范数或未经控制的版本拼接。",
+    "版本 t 的 F_t 与逻辑转移、逐行输入时间戳及实际调用对应；若一次逻辑转移间发生多项编辑，γ_t 对应聚合后的映射差，不能随意拿单次编辑预算代替。",
+    "保持未更新坐标不变、扰动后状态留在 X、公平 B、陈旧度 D；状态迁移或维度扩容需共同空间合同或另行推导。"
+  ],
+  "reference_coverage": {
+    "construction": "32 个有限仿射场景；固定每场景正权重、q∈{1/4,1/2,3/4}、宽度 2..5、轮询更新、D=0..3。",
+    "invariant_domain": "构造的初始历史归一化范数≤4，半径 R=8；代码以 qR+||b_t||_w+η≤R 检查加扰动不变性，中心范数≤1。",
+    "planned_checks_from_source": {
+      "scenarios": 32,
+      "transitions": 2048,
+      "tracking_bounds": 1968,
+      "delayed_recurrences": 1968,
+      "edit_bounds": 2048
+    },
+    "qualification": "原参考程序验证有限轨迹的不等式及事后漂移/算子差关系；不等于执行 ε-budget 准入或有限截止证书，不涉及训练收益、模型采用或生产奖励。",
+    "serialization_check": "AST 检查确认 RESULT.json 的 write_text 后缀是真实 LF（码点 10），未发现尾部字面量反斜线-n 问题。"
+  },
+  "original_parent_review_text": "独立审查完成核心部分：式 (1)、式 (2) 的索引和热身界成立，H=B+D、指数 1+floor((n−B)/H) 无 off-by-one；p_u→p_n 确实需要 (n−u)δ，不能减成 B−1。式 (3) 的实际固定点差界也成立。发现 2 个实质表述问题：\n\n1. 式 (4) 不能直接沿用原先任意选定的漂移上界 δ 所定义的 K。已知实际 d_t≤δ 且 d_t≤γ̄/(1−q)，不推出 δ≤γ̄/(1−q)。反例：F_t(x)=x/2 不变，q=1/2、B=1、D=η=0，允许声明松上界 δ=1；实际 γ̄=0，原 K=2，但式 (4) 右端是 0。修正：引入 δ̂=min{δ,γ̄/(1−q)} 与 K̂=[η+(qD+B)δ̂]/(1−q)，或明确重新选择 δ:=γ̄/(1−q)。式 (4) 应约束新 K̂/K_γ，不是原 K_δ。\n\n2. γ̄ 预算令 K≤ε，只保证 limsup e(n)≤ε，不能保证某个有限时刻后每一步 e(n)≤ε。反例：X=[0,2]，F(x)=x/2，q=1/2、B=1、D=δ=0、η=1/2、ε=1、x_0=2，更新 x_{n+1}=x_n/2+1/2。预算 γ̄=0 满足等号，但 e(n)=1+2^(−n)>1 对每个有限 n 成立。若要有限时间证书，需 K<ε 或初始超额已为 0；令 A=(E_init−K)_+，取最小整数 r≥1 使 q^r A≤ε−K，则 n≥B+(r−1)(B+D) 足够。\n\n建议再显式写 X 非空、初始历史与每行混合向量的域条件，以及仿射 γ̄ 公式的球包含条件 X⊆{||x||_w≤R}（至少所有 p_t 位于该球）。代码当前 R=8 的加扰动不变性和构造中心满足这些条件。32 场景只验证有限仿射轨迹及事后漂移/算子差关系，没有执行 ε-budget 准入或有限截止证书，保持这个证据范围即可。未重跑现有 32 场景。审查版本：证明 SHA b6574c92b90718873a0bd2d86ebe8d7e00760bee607965feee978e6a156eaeab；参考源码 SHA 9647deb61760e1ea9ab4f392b8f9deccf707c425cb6ec66106c8068d38789834。"
+}
