@@ -85,37 +85,24 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y build-essential binutils pkg-config
-      - name: Prepare the pinned native source CLI from cold sources
+      - name: Check normal native custody refusals
+        run: python3 -B hia/tests/test_ndu_native_custody.py
+      - name: Qualify the pinned source CLI independently from this component build
         run: |
           python3 -B hia/native_source_preparation.py \
             --hepta-root "$GITHUB_WORKSPACE/compiler" \
             --output "$RUNNER_TEMP/hia-ndu-preparation"
-      - name: Build and admit the current HIA native artifacts
+      - name: Build and bind the current native-selfhost artifacts with GNU postprocessing
         run: |
+          set -euo pipefail
           python3 -B hia/build.py \
             --hepta-root "$GITHUB_WORKSPACE/compiler" \
-            --output "$RUNNER_TEMP/hia-ndu-native" \
-            --native-source-producer "$RUNNER_TEMP/hia-ndu-preparation/selection.json" \
-            --native-source-layout hia/native_source_layout.selection.json \
-            --native-archive hia/native_archive.selection.json \
-            --native-elf-naming hia/native_elf_naming.selection.json \
-            --native-elf-shared hia/native_elf_shared.selection.json
-          python3 -B - <<'PY'
-          import json, os, sys
-          from pathlib import Path
-          sys.path.insert(0, str(Path("hia").resolve()))
-          import native_source_preparation as preparation
-          temporary = Path(os.environ["RUNNER_TEMP"])
-          compiler = Path(os.environ["GITHUB_WORKSPACE"]) / "compiler"
-          prepared = temporary / "hia-ndu-preparation"
-          native = temporary / "hia-ndu-native"
-          report, _ = preparation.capture(
-              prepared, prepared / "selection.json", compiler, native,
-              temporary / "hia-ndu-custody")
-          (temporary / "hia-ndu-native-custody.json").write_text(json.dumps(report, indent=2) + "\n")
-          with open(os.environ["GITHUB_ENV"], "a") as output:
-              print("CODEX_HIA_NATIVE_LIB_DIR=" + str(native), file=output)
-          PY
+            --output "$RUNNER_TEMP/hia-ndu-native"
+          python3 -B hia/ndu_native_custody.py \
+            --repo "$GITHUB_WORKSPACE/source" \
+            --artifacts "$RUNNER_TEMP/hia-ndu-native" \
+            --output "$RUNNER_TEMP/hia-ndu-native-custody.json"
+          echo "CODEX_HIA_NATIVE_LIB_DIR=$RUNNER_TEMP/hia-ndu-native" >> "$GITHUB_ENV"
       - name: Bind actual source and compiler identity
         shell: bash
         run: |
@@ -165,7 +152,12 @@ jobs:
           artifact_inventory = {
               str(path.relative_to(artifacts)): sha256(path.read_bytes()).hexdigest()
               for path in sorted(artifacts.rglob("*")) if path.is_file()}
+          custody_raw = Path(os.environ["RUNNER_TEMP"], "hia-ndu-native-custody.json").read_bytes()
+          custody = json.loads(custody_raw)
+          if {name: row["sha256"] for name, row in custody["native_artifacts"].items()} != artifact_inventory:
+              raise ValueError("native artifacts changed after normal custody capture")
           evidence = {"environment": environment, "inventories": inventories,
+                      "native_custody_sha256": sha256(custody_raw).hexdigest(),
                       "native_artifacts": artifact_inventory,
                       "host_transport": "rust", "whole_ndu_owner_rewritten": False}
           Path(os.environ["RUNNER_TEMP"], "hia-ndu-source.json").write_text(json.dumps(evidence, indent=2) + "\n")
@@ -234,6 +226,9 @@ jobs:
           assert identity["host_transport"] == "rust"
           assert identity["whole_ndu_owner_rewritten"] is False
           source = json.loads(Path(os.environ["RUNNER_TEMP"], "hia-ndu-source.json").read_bytes())
+          custody_raw = Path(os.environ["RUNNER_TEMP"], "hia-ndu-native-custody.json").read_bytes()
+          if sha256(custody_raw).hexdigest() != source["native_custody_sha256"]:
+              raise ValueError("normal native custody changed during bridge compilation")
           for inventory in source["inventories"].values():
               for name, expected in inventory.items():
                   if sha256(Path(name).read_bytes()).hexdigest() != expected:
@@ -266,6 +261,8 @@ jobs:
                       "request": request, "response": response,
                       "native_artifacts": source["native_artifacts"],
                       "source_inventory": source["inventories"],
+                      "native_custody_sha256": source["native_custody_sha256"],
+                      "component_build_mode": "native-selfhost", "postprocessing": "GNU",
                       "whole_ndu_owner_rewritten": False}
           Path(os.environ["RUNNER_TEMP"], "hia-ndu-transport.json").write_text(json.dumps(evidence, indent=2) + "\n")
           PY
@@ -279,7 +276,6 @@ jobs:
             ${{ runner.temp }}/hia-ndu-*.log
             ${{ runner.temp }}/hia-ndu-preparation/**
             ${{ runner.temp }}/hia-ndu-native/**
-            ${{ runner.temp }}/hia-ndu-custody/**
           if-no-files-found: error
       - name: Check the worktree remains clean
         if: always()
