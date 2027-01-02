@@ -1,0 +1,90 @@
+{
+  "schema": "hepta.prior-reference.r2.root-control-review.r0",
+  "original_failed_run": 53287665678,
+  "original_artifact": 18462284728,
+  "payloads": 46,
+  "workflow": 1,
+  "unchanged_files": [
+    "CONTROL_PLAN_R1.json",
+    "COUNT_CORRECTION_R1.json",
+    "EXECUTION_CONTRACT_R1_ZH.md",
+    "REFERENCE_ACCEPTANCE_TEMPLATE_R1.json",
+    "check_control_source.py",
+    "ci/collect_artifact.py",
+    "ci/launch_actions.py",
+    "inputs/CALL_INVENTORY_R1.json",
+    "inputs/COMPILER_SOURCE_INVENTORY.json",
+    "prototype/CONTRACT_ZH.md",
+    "prototype/FIXTURE_IDENTITY_R0.json",
+    "prototype/FIXTURE_SOURCE_R0.json",
+    "prototype/HELPER_REUSE_R0.json",
+    "prototype/SOURCE_CHECKS_FINAL_R0.json",
+    "prototype/SOURCE_INDEX_R0.json",
+    "prototype/SOURCE_MANIFEST_R0.json",
+    "prototype/VALIDATION_PLAN_R0.json",
+    "prototype/abi.py",
+    "prototype/check_source_only.py",
+    "prototype/emit_calculate.py",
+    "prototype/emit_entry.py",
+    "prototype/emit_loops.py",
+    "prototype/emit_validation.py",
+    "prototype/gaussian_prior_migration_words_r0.hepta",
+    "prototype/generate_core.py",
+    "prototype/hia_dsl.py",
+    "prototype/original_gaussian_pairwise_frame.hepta",
+    "prototype/planned_cases.py",
+    "prototype/reference_words.py",
+    "source/call_layout.py",
+    "source/case_io.py",
+    "source/compile_stage.py",
+    "source/materialize_reference.py",
+    "source/native_common.py",
+    "source/native_stage.py",
+    "source/oracle_lift.py",
+    "source/probe_environment.py",
+    "source/review_saved.py",
+    "source/stage_runtime.py"
+  ],
+  "changed_or_new_files": [
+    "CONTROL_MANIFEST_R1.json",
+    "CONTROL_RECOVERY_R2.json",
+    "RECOVERY_R2_ZH.md",
+    "SUPERVISOR_REUSE_R1.json",
+    "ci/ci_common.py",
+    "ci/held_service.py",
+    "ci/prepare_actions.py"
+  ],
+  "all_source_prototype_inputs_full_equal": true,
+  "all_control_plan_limits_full_equal": true,
+  "native_acceptance_template_full_equal_and_false": true,
+  "held_functions_full_equal": [
+    "tool",
+    "command",
+    "show",
+    "usec",
+    "group_root",
+    "directory_info",
+    "directory_key",
+    "capture_original_cgroup",
+    "group_events",
+    "group_limits",
+    "run_service"
+  ],
+  "held_functions_revised": [
+    "identity",
+    "stop_original"
+  ],
+  "held_functions_added": [
+    "original_failed_terminal"
+  ],
+  "run_service_complete_function_full_equal": true,
+  "successful_terminal_predicate_ast_equal": true,
+  "cleanup_failed_call_sites": [
+    {
+      "path": "held_service.py",
+      "line": 243
+    }
+  ],
+  "python_syntax_files": 26,
+  "reference_native_service_calls": 0
+}

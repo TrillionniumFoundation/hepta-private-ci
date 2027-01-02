@@ -1,6 +1,6 @@
 # Hepta Cell 系统：当前实现、研究判断与下一闭合点
 
-**会话日期：2026-12-31，America/New_York。** GitHub 与原执行记录的 UTC 时间保留，部分原件为 2027-01-02。本文维护当前状态，完整历史留在 Git。Gaussian 43件及 failure49 实际17件生产变化已合入；ACT R3 hosted-direct数值及保存件通过。source-pair 修订R1原run `53288079198` 已通过13原命令及4精确测试，完整保存件reader完成59,671项检查；实际格式后六源已接受为组合门的输入。19源组合现已绑定实际六源和固定生产父像，随本版启动首次25项结构资格，尚未晋升生产。prior reference R1原run `53287665678` 失败于父目录初始化，且暴露失败终态清理缺口；原件完整保管，R2最小修订待独立审阅。ACT准备新增相同清理修复与双B3存储预算修订。详见3.19至3.24；native prior接受仍false。
+**会话日期：2026-12-31，America/New_York。** GitHub 与原执行记录的 UTC 时间保留，部分原件为 2027-01-02。本文维护当前状态，完整历史留在 Git。Gaussian 43件及 failure49 实际17件生产变化已合入；ACT R3 hosted-direct数值及保存件通过。source-pair 修订R1原run `53288079198` 已通过13原命令及4精确测试，完整保存件reader完成59,671项检查；实际格式后六源已接受为组合门的输入。19源组合原run `53294976242`／attempt1已随提交d3f17b4a启动首次25项结构资格，首次状态queued，尚未晋升生产。prior reference R1原run `53287665678` 失败于父目录初始化，且暴露失败终态清理缺口；原件完整保管，R2最小修订已独立审阅并随本版启动reference-only原执行。ACT准备新增相同清理修复与双B3存储预算修订。详见3.19至3.24；native prior接受仍false。
 
 ## 1. 三个核心判断
 
@@ -215,7 +215,7 @@ Root全文读取22件Git载荷与manifest，在独立目录从7原父像执行gi
 
 原run53287665678／attempt1、job165024718714失败，artifact18462284728为6,491,053 B，393成员完整CRC与SHA已核。`stage_runtime.py`创建`stages/reference`时父目录未创建，在数值输入生成和reference算子前退出；实际reference、HIA compile和native调用均0。
 
-同一原件显示原服务已处于failed/failed、MainPID0、原ExecMainPID保持；成功终态谓词同时阻断finally中的失败清理。本次没有scope-closed资格。R2只创建stages父目录，并给已绑定原invocation／pidfd／持有cgroup的清理路径增加失败终态识别；成功资格谓词保持严格，数学源码和51／78调用计划保持。新R2尚未执行。[完整失败报告](gaussian_prior_reference_failure_r1/PRIOR_REFERENCE_ORIGINAL_FAILURE_R1_ZH.md)
+同一原件显示原服务已处于failed/failed、MainPID0、原ExecMainPID保持；成功终态谓词同时阻断finally中的失败清理。本次没有scope-closed资格。R2只创建stages父目录，并给已绑定原invocation／pidfd／持有cgroup的清理路径增加失败终态识别；成功资格谓词保持严格，数学源码和51／78调用计划保持。Root已核47完整对象、39不变载荷、7控制／说明变化；11个held函数含整个run_service逐字相同，成功谓词AST相同。新R2随本版启动独立reference-only工作流；提交时没有新数值结果。[完整失败报告](gaussian_prior_reference_failure_r1/PRIOR_REFERENCE_ORIGINAL_FAILURE_R1_ZH.md)、[R2根审阅](gaussian_prior_reference_review_r2/PRIOR_REFERENCE_R2_ROOT_REVIEW_ZH.md)
 
 ### 3.24 谱系与ACT准备的继续推进
 
