@@ -85,3 +85,12 @@ penalty factor, its right-hand side and the orthogonal residual when applying
 a known coordinate map. It supports rectangular maps and priors outside the
 map's range, and reports numerical rank and stationarity. The accompanying
 perturbation bound requires externally established full-panel drift bounds.
+
+## Random terminal observations
+
+For repeated binary outputs from the declared phase HCSN family, use
+[endpoint counts and phase contraction](ENDPOINT_COUNTS.md). The APIs merge
+compatible observation counts and return rational outer parameter regions
+with a fixed-budget coverage statement. Sampling cost, unique F32 recovery
+and task acceptance remain separately measured quantities.
+
