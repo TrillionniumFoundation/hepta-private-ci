@@ -1,0 +1,730 @@
+{
+  "automatic_retry": false,
+  "business_success_claimed": false,
+  "cleanup_success_claimed": false,
+  "commands": [
+    {
+      "argv": [
+        "/usr/lib/android-sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.3:45001",
+        "shell",
+        "-T",
+        "[ \"$(getprop ro.serialno)\" = ZY22LS7WZT ] || exit 97; [ \"$(cat /proc/sys/kernel/random/boot_id)\" = bb5a93d4-42c9-4b5c-98fa-b56646967ade ] || exit 98; exec cat /proc/sys/kernel/random/boot_id"
+      ],
+      "exit_code": 0,
+      "label": "phone-boot",
+      "read_only": true,
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-razr-7981e29f-unified034-r1/n1-readonly-diagnostic-r3/run-r1/01-phone-boot.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 37,
+        "path": "/home/qq/hepta-razr-7981e29f-unified034-r1/n1-readonly-diagnostic-r3/run-r1/01-phone-boot.stdout",
+        "sha256": "fb2f608c8ef84d67a0850dd2a986f66610a070e64766fe44ac51be78d636b072"
+      },
+      "task_nonce_in_argv": false
+    },
+    {
+      "argv": [
+        "/usr/lib/android-sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.3:45001",
+        "shell",
+        "-T",
+        "[ \"$(getprop ro.serialno)\" = ZY22LS7WZT ] || exit 97; [ \"$(cat /proc/sys/kernel/random/boot_id)\" = bb5a93d4-42c9-4b5c-98fa-b56646967ade ] || exit 98; exec pm path org.trillionnium.hepta.local"
+      ],
+      "exit_code": 0,
+      "label": "installed-path",
+      "read_only": true,
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-razr-7981e29f-unified034-r1/n1-readonly-diagnostic-r3/run-r1/02-installed-path.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 108,
+        "path": "/home/qq/hepta-razr-7981e29f-unified034-r1/n1-readonly-diagnostic-r3/run-r1/02-installed-path.stdout",
+        "sha256": "0175582741bbfed90cb67e053ef368cf5328aeaa111bc31327ef6d3728d59fb9"
+      },
+      "task_nonce_in_argv": false
+    },
+    {
+      "argv": [
+        "/usr/lib/android-sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.3:45001",
+        "shell",
+        "-T",
+        "[ \"$(getprop ro.serialno)\" = ZY22LS7WZT ] || exit 97; [ \"$(cat /proc/sys/kernel/random/boot_id)\" = bb5a93d4-42c9-4b5c-98fa-b56646967ade ] || exit 98; exec sha256sum '/data/app/~~bspTLyULg2bxqwXbVW92mg==/org.trillionnium.hepta.local-GCRvNF4aK9QWvm6KpeGFyg==/base.apk'"
+      ],
+      "exit_code": 0,
+      "label": "installed-apk",
+      "read_only": true,
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-razr-7981e29f-unified034-r1/n1-readonly-diagnostic-r3/run-r1/03-installed-apk.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 166,
+        "path": "/home/qq/hepta-razr-7981e29f-unified034-r1/n1-readonly-diagnostic-r3/run-r1/03-installed-apk.stdout",
+        "sha256": "21c212fbfd2692c3863a75c4a4a670d94db1a89ef6c521ab21f777041dd48a81"
+      },
+      "task_nonce_in_argv": false
+    },
+    {
+      "argv": [
+        "/usr/lib/android-sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.3:45001",
+        "shell",
+        "-T",
+        "[ \"$(getprop ro.serialno)\" = ZY22LS7WZT ] || exit 97; [ \"$(cat /proc/sys/kernel/random/boot_id)\" = bb5a93d4-42c9-4b5c-98fa-b56646967ade ] || exit 98; exec dumpsys package org.trillionnium.hepta.local"
+      ],
+      "exit_code": 0,
+      "label": "installed-version",
+      "read_only": true,
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-razr-7981e29f-unified034-r1/n1-readonly-diagnostic-r3/run-r1/04-installed-version.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 11752,
+        "path": "/home/qq/hepta-razr-7981e29f-unified034-r1/n1-readonly-diagnostic-r3/run-r1/04-installed-version.stdout",
+        "sha256": "6f7f343142bbd017056a491ead4d2caf188e9990175e9032fad147c86ad46375"
+      },
+      "task_nonce_in_argv": false
+    },
+    {
+      "argv": [
+        "/usr/lib/android-sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.3:45001",
+        "shell",
+        "-T",
+        "[ \"$(getprop ro.serialno)\" = ZY22LS7WZT ] || exit 97; [ \"$(cat /proc/sys/kernel/random/boot_id)\" = bb5a93d4-42c9-4b5c-98fa-b56646967ade ] || exit 98; exec run-as org.trillionnium.hepta.local id -u"
+      ],
+      "exit_code": 0,
+      "label": "installed-uid",
+      "read_only": true,
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-razr-7981e29f-unified034-r1/n1-readonly-diagnostic-r3/run-r1/05-installed-uid.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 6,
+        "path": "/home/qq/hepta-razr-7981e29f-unified034-r1/n1-readonly-diagnostic-r3/run-r1/05-installed-uid.stdout",
+        "sha256": "0227f635edf63fd42379a384801c0fa7aa01524036daac1f15ea2529dd88a91a"
+      },
+      "task_nonce_in_argv": false
+    },
+    {
+      "argv": [
+        "/usr/lib/android-sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.3:45001",
+        "shell",
+        "-T",
+        "[ \"$(getprop ro.serialno)\" = ZY22LS7WZT ] || exit 97; [ \"$(cat /proc/sys/kernel/random/boot_id)\" = bb5a93d4-42c9-4b5c-98fa-b56646967ade ] || exit 98; exec ps -A -o PID,PPID,UID,NAME,ARGS"
+      ],
+      "exit_code": 0,
+      "label": "before-ps",
+      "read_only": true,
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-razr-7981e29f-unified034-r1/n1-readonly-diagnostic-r3/run-r1/06-before-ps.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 69546,
+        "path": "/home/qq/hepta-razr-7981e29f-unified034-r1/n1-readonly-diagnostic-r3/run-r1/06-before-ps.stdout",
+        "sha256": "a375379361d9dcf0041d846efaf48e3f4a79cec4858af59dda16d51a3a9c8fc8"
+      },
+      "task_nonce_in_argv": false
+    },
+    {
+      "argv": [
+        "/usr/lib/android-sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.3:45001",
+        "shell",
+        "-T",
+        "[ \"$(getprop ro.serialno)\" = ZY22LS7WZT ] || exit 97; [ \"$(cat /proc/sys/kernel/random/boot_id)\" = bb5a93d4-42c9-4b5c-98fa-b56646967ade ] || exit 98; exec dumpsys display"
+      ],
+      "exit_code": 0,
+      "label": "before-display",
+      "read_only": true,
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-razr-7981e29f-unified034-r1/n1-readonly-diagnostic-r3/run-r1/07-before-display.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 263220,
+        "path": "/home/qq/hepta-razr-7981e29f-unified034-r1/n1-readonly-diagnostic-r3/run-r1/07-before-display.stdout",
+        "sha256": "cb47329d513cfa27204830332fe2a0d3900f160fab98193968952ae15f046a7f"
+      },
+      "task_nonce_in_argv": false
+    },
+    {
+      "argv": [
+        "/usr/lib/android-sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.3:45001",
+        "shell",
+        "-T",
+        "[ \"$(getprop ro.serialno)\" = ZY22LS7WZT ] || exit 97; [ \"$(cat /proc/sys/kernel/random/boot_id)\" = bb5a93d4-42c9-4b5c-98fa-b56646967ade ] || exit 98; exec dumpsys activity activities"
+      ],
+      "exit_code": 0,
+      "label": "before-activities",
+      "read_only": true,
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-razr-7981e29f-unified034-r1/n1-readonly-diagnostic-r3/run-r1/08-before-activities.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 76624,
+        "path": "/home/qq/hepta-razr-7981e29f-unified034-r1/n1-readonly-diagnostic-r3/run-r1/08-before-activities.stdout",
+        "sha256": "8da5c107efffaf35eed689ff663d4d72c018f3761377aea44946c6d94278af77"
+      },
+      "task_nonce_in_argv": false
+    },
+    {
+      "argv": [
+        "/usr/lib/android-sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.3:45001",
+        "shell",
+        "-T",
+        "[ \"$(getprop ro.serialno)\" = ZY22LS7WZT ] || exit 97; [ \"$(cat /proc/sys/kernel/random/boot_id)\" = bb5a93d4-42c9-4b5c-98fa-b56646967ade ] || exit 98; exec dumpsys activity recents"
+      ],
+      "exit_code": 0,
+      "label": "before-recents",
+      "read_only": true,
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-razr-7981e29f-unified034-r1/n1-readonly-diagnostic-r3/run-r1/09-before-recents.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 17555,
+        "path": "/home/qq/hepta-razr-7981e29f-unified034-r1/n1-readonly-diagnostic-r3/run-r1/09-before-recents.stdout",
+        "sha256": "d46e4f4d62be6b0b5ff1f79cecfef80c0051451482bfaa9ab29c6c373fb879b3"
+      },
+      "task_nonce_in_argv": false
+    },
+    {
+      "argv": [
+        "/usr/lib/android-sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.3:45001",
+        "shell",
+        "-T",
+        "[ \"$(getprop ro.serialno)\" = ZY22LS7WZT ] || exit 97; [ \"$(cat /proc/sys/kernel/random/boot_id)\" = bb5a93d4-42c9-4b5c-98fa-b56646967ade ] || exit 98; exec run-as org.trillionnium.hepta.local sh"
+      ],
+      "exit_code": 0,
+      "label": "fixed-private-files",
+      "read_only": true,
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-razr-7981e29f-unified034-r1/n1-readonly-diagnostic-r3/run-r1/10-fixed-private-files.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdin": {
+        "bytes": 2193,
+        "path": "/home/qq/hepta-razr-7981e29f-unified034-r1/n1-readonly-diagnostic-r3/run-r1/10-fixed-private-files.stdin.sh",
+        "sha256": "ca5e18b05cb574e6e3198be8c3a9ad545d2ee6189a4ccf3135c99a5404d172a3"
+      },
+      "stdout": {
+        "bytes": 28297,
+        "path": "/home/qq/hepta-razr-7981e29f-unified034-r1/n1-readonly-diagnostic-r3/run-r1/10-fixed-private-files.stdout",
+        "sha256": "ed1e6758e1a996530b0bac4920660543b3dce4d2659541c00c3fbb6aef69fbbe"
+      },
+      "task_nonce_in_argv": false
+    },
+    {
+      "argv": [
+        "/usr/lib/android-sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.3:45001",
+        "shell",
+        "-T",
+        "[ \"$(getprop ro.serialno)\" = ZY22LS7WZT ] || exit 97; [ \"$(cat /proc/sys/kernel/random/boot_id)\" = bb5a93d4-42c9-4b5c-98fa-b56646967ade ] || exit 98; exec ps -A -o PID,PPID,UID,NAME,ARGS"
+      ],
+      "exit_code": 0,
+      "label": "after-ps",
+      "read_only": true,
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-razr-7981e29f-unified034-r1/n1-readonly-diagnostic-r3/run-r1/11-after-ps.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 69575,
+        "path": "/home/qq/hepta-razr-7981e29f-unified034-r1/n1-readonly-diagnostic-r3/run-r1/11-after-ps.stdout",
+        "sha256": "2b98b5d25e529824d45df96ddda8178eced807e3301e9c550a4a99d4e32e6f46"
+      },
+      "task_nonce_in_argv": false
+    },
+    {
+      "argv": [
+        "/usr/lib/android-sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.3:45001",
+        "shell",
+        "-T",
+        "[ \"$(getprop ro.serialno)\" = ZY22LS7WZT ] || exit 97; [ \"$(cat /proc/sys/kernel/random/boot_id)\" = bb5a93d4-42c9-4b5c-98fa-b56646967ade ] || exit 98; exec dumpsys display"
+      ],
+      "exit_code": 0,
+      "label": "after-display",
+      "read_only": true,
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-razr-7981e29f-unified034-r1/n1-readonly-diagnostic-r3/run-r1/12-after-display.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 263220,
+        "path": "/home/qq/hepta-razr-7981e29f-unified034-r1/n1-readonly-diagnostic-r3/run-r1/12-after-display.stdout",
+        "sha256": "8d7bc5b4d691a529b532c17fdd20c4faca2301fd7bd5b20a382a89719709fb38"
+      },
+      "task_nonce_in_argv": false
+    },
+    {
+      "argv": [
+        "/usr/lib/android-sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.3:45001",
+        "shell",
+        "-T",
+        "[ \"$(getprop ro.serialno)\" = ZY22LS7WZT ] || exit 97; [ \"$(cat /proc/sys/kernel/random/boot_id)\" = bb5a93d4-42c9-4b5c-98fa-b56646967ade ] || exit 98; exec dumpsys activity activities"
+      ],
+      "exit_code": 0,
+      "label": "after-activities",
+      "read_only": true,
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-razr-7981e29f-unified034-r1/n1-readonly-diagnostic-r3/run-r1/13-after-activities.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 76623,
+        "path": "/home/qq/hepta-razr-7981e29f-unified034-r1/n1-readonly-diagnostic-r3/run-r1/13-after-activities.stdout",
+        "sha256": "7e26ac0313bc67f05c6fb732d2f009c9e98c55936782ffb8972d29c4a0eae5cf"
+      },
+      "task_nonce_in_argv": false
+    },
+    {
+      "argv": [
+        "/usr/lib/android-sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.3:45001",
+        "shell",
+        "-T",
+        "[ \"$(getprop ro.serialno)\" = ZY22LS7WZT ] || exit 97; [ \"$(cat /proc/sys/kernel/random/boot_id)\" = bb5a93d4-42c9-4b5c-98fa-b56646967ade ] || exit 98; exec dumpsys activity recents"
+      ],
+      "exit_code": 0,
+      "label": "after-recents",
+      "read_only": true,
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-razr-7981e29f-unified034-r1/n1-readonly-diagnostic-r3/run-r1/14-after-recents.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 17555,
+        "path": "/home/qq/hepta-razr-7981e29f-unified034-r1/n1-readonly-diagnostic-r3/run-r1/14-after-recents.stdout",
+        "sha256": "7e54790e4897b2615f31295722298de1879487a29e98c195e5afefb417abf445"
+      },
+      "task_nonce_in_argv": false
+    },
+    {
+      "argv": [
+        "/usr/lib/android-sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.3:45001",
+        "shell",
+        "-T",
+        "[ \"$(getprop ro.serialno)\" = ZY22LS7WZT ] || exit 97; [ \"$(cat /proc/sys/kernel/random/boot_id)\" = bb5a93d4-42c9-4b5c-98fa-b56646967ade ] || exit 98; exec cat /proc/sys/kernel/random/boot_id"
+      ],
+      "exit_code": 0,
+      "label": "phone-boot",
+      "read_only": true,
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-razr-7981e29f-unified034-r1/n1-readonly-diagnostic-r3/run-r1/15-phone-boot.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 37,
+        "path": "/home/qq/hepta-razr-7981e29f-unified034-r1/n1-readonly-diagnostic-r3/run-r1/15-phone-boot.stdout",
+        "sha256": "fb2f608c8ef84d67a0850dd2a986f66610a070e64766fe44ac51be78d636b072"
+      },
+      "task_nonce_in_argv": false
+    },
+    {
+      "argv": [
+        "/usr/lib/android-sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.3:45001",
+        "shell",
+        "-T",
+        "[ \"$(getprop ro.serialno)\" = ZY22LS7WZT ] || exit 97; [ \"$(cat /proc/sys/kernel/random/boot_id)\" = bb5a93d4-42c9-4b5c-98fa-b56646967ade ] || exit 98; exec pm path org.trillionnium.hepta.local"
+      ],
+      "exit_code": 0,
+      "label": "installed-path",
+      "read_only": true,
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-razr-7981e29f-unified034-r1/n1-readonly-diagnostic-r3/run-r1/16-installed-path.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 108,
+        "path": "/home/qq/hepta-razr-7981e29f-unified034-r1/n1-readonly-diagnostic-r3/run-r1/16-installed-path.stdout",
+        "sha256": "0175582741bbfed90cb67e053ef368cf5328aeaa111bc31327ef6d3728d59fb9"
+      },
+      "task_nonce_in_argv": false
+    },
+    {
+      "argv": [
+        "/usr/lib/android-sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.3:45001",
+        "shell",
+        "-T",
+        "[ \"$(getprop ro.serialno)\" = ZY22LS7WZT ] || exit 97; [ \"$(cat /proc/sys/kernel/random/boot_id)\" = bb5a93d4-42c9-4b5c-98fa-b56646967ade ] || exit 98; exec sha256sum '/data/app/~~bspTLyULg2bxqwXbVW92mg==/org.trillionnium.hepta.local-GCRvNF4aK9QWvm6KpeGFyg==/base.apk'"
+      ],
+      "exit_code": 0,
+      "label": "installed-apk",
+      "read_only": true,
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-razr-7981e29f-unified034-r1/n1-readonly-diagnostic-r3/run-r1/17-installed-apk.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 166,
+        "path": "/home/qq/hepta-razr-7981e29f-unified034-r1/n1-readonly-diagnostic-r3/run-r1/17-installed-apk.stdout",
+        "sha256": "21c212fbfd2692c3863a75c4a4a670d94db1a89ef6c521ab21f777041dd48a81"
+      },
+      "task_nonce_in_argv": false
+    },
+    {
+      "argv": [
+        "/usr/lib/android-sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.3:45001",
+        "shell",
+        "-T",
+        "[ \"$(getprop ro.serialno)\" = ZY22LS7WZT ] || exit 97; [ \"$(cat /proc/sys/kernel/random/boot_id)\" = bb5a93d4-42c9-4b5c-98fa-b56646967ade ] || exit 98; exec dumpsys package org.trillionnium.hepta.local"
+      ],
+      "exit_code": 0,
+      "label": "installed-version",
+      "read_only": true,
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-razr-7981e29f-unified034-r1/n1-readonly-diagnostic-r3/run-r1/18-installed-version.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 11752,
+        "path": "/home/qq/hepta-razr-7981e29f-unified034-r1/n1-readonly-diagnostic-r3/run-r1/18-installed-version.stdout",
+        "sha256": "f8581e4c1a91751d77f5c103d3cff924998831738a47dc3d063e819c54deb9eb"
+      },
+      "task_nonce_in_argv": false
+    },
+    {
+      "argv": [
+        "/usr/lib/android-sdk/platform-tools/adb",
+        "-H",
+        "127.0.0.1",
+        "-P",
+        "5037",
+        "-s",
+        "192.168.0.3:45001",
+        "shell",
+        "-T",
+        "[ \"$(getprop ro.serialno)\" = ZY22LS7WZT ] || exit 97; [ \"$(cat /proc/sys/kernel/random/boot_id)\" = bb5a93d4-42c9-4b5c-98fa-b56646967ade ] || exit 98; exec run-as org.trillionnium.hepta.local id -u"
+      ],
+      "exit_code": 0,
+      "label": "installed-uid",
+      "read_only": true,
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-razr-7981e29f-unified034-r1/n1-readonly-diagnostic-r3/run-r1/19-installed-uid.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 6,
+        "path": "/home/qq/hepta-razr-7981e29f-unified034-r1/n1-readonly-diagnostic-r3/run-r1/19-installed-uid.stdout",
+        "sha256": "0227f635edf63fd42379a384801c0fa7aa01524036daac1f15ea2529dd88a91a"
+      },
+      "task_nonce_in_argv": false
+    }
+  ],
+  "components_started": 0,
+  "files": [
+    {
+      "bytes": 3530,
+      "host_copy": {
+        "bytes": 3530,
+        "path": "/home/qq/hepta-razr-7981e29f-unified034-r1/n1-readonly-diagnostic-r3/run-r1/00-active-journal",
+        "sha256": "02d2368334b39a2c91bf5d8981cb57c4b832d99bc4579b9d47f6b9865cd68b5d"
+      },
+      "name": "active-journal",
+      "present": true,
+      "relative_path": "files/general-app.active.v1.json",
+      "sha256": "02d2368334b39a2c91bf5d8981cb57c4b832d99bc4579b9d47f6b9865cd68b5d"
+    },
+    {
+      "bytes": 2059,
+      "host_copy": {
+        "bytes": 2059,
+        "path": "/home/qq/hepta-razr-7981e29f-unified034-r1/n1-readonly-diagnostic-r3/run-r1/01-RESULT.json",
+        "sha256": "e51e01db93af5a02fff20dca608aeffb0e69ff62219630a9e70be37106c9c550"
+      },
+      "name": "RESULT.json",
+      "present": true,
+      "relative_path": "files/general-app-v1/172b8cd90b3f45079a4ee307a19b426f/RESULT.json",
+      "sha256": "e51e01db93af5a02fff20dca608aeffb0e69ff62219630a9e70be37106c9c550"
+    },
+    {
+      "bytes": 1990,
+      "host_copy": {
+        "bytes": 1990,
+        "path": "/home/qq/hepta-razr-7981e29f-unified034-r1/n1-readonly-diagnostic-r3/run-r1/02-RESOURCE-RESULT.json",
+        "sha256": "c0fd5854d8462a52bdfa5115ed3abba2fe0b9128a24239370b346e9345405284"
+      },
+      "name": "RESOURCE-RESULT.json",
+      "present": true,
+      "relative_path": "files/general-app-v1/172b8cd90b3f45079a4ee307a19b426f/RESOURCE-RESULT.json",
+      "sha256": "c0fd5854d8462a52bdfa5115ed3abba2fe0b9128a24239370b346e9345405284"
+    },
+    {
+      "name": "task-owner.json",
+      "present": false,
+      "relative_path": "files/general-app-v1/172b8cd90b3f45079a4ee307a19b426f/task-owner.json"
+    },
+    {
+      "name": "final-journal.json",
+      "present": false,
+      "relative_path": "files/general-app-v1/172b8cd90b3f45079a4ee307a19b426f/final-journal.json"
+    },
+    {
+      "bytes": 816,
+      "host_copy": {
+        "bytes": 816,
+        "path": "/home/qq/hepta-razr-7981e29f-unified034-r1/n1-readonly-diagnostic-r3/run-r1/05-DISPLAY-CLOSE.json",
+        "sha256": "7ce662427a3e454cdd52d757bbf8dfb996c6b5604c0e720a839c655b6f3879d1"
+      },
+      "name": "DISPLAY-CLOSE.json",
+      "present": true,
+      "relative_path": "files/general-app-v1/172b8cd90b3f45079a4ee307a19b426f/DISPLAY-CLOSE.json",
+      "sha256": "7ce662427a3e454cdd52d757bbf8dfb996c6b5604c0e720a839c655b6f3879d1"
+    },
+    {
+      "bytes": 845,
+      "host_copy": {
+        "bytes": 845,
+        "path": "/home/qq/hepta-razr-7981e29f-unified034-r1/n1-readonly-diagnostic-r3/run-r1/06-BROKER-DRAIN.json",
+        "sha256": "c86f965600ddf68d8b93140522d7f8c2484741044654446c15f20761835bd16f"
+      },
+      "name": "BROKER-DRAIN.json",
+      "present": true,
+      "relative_path": "files/general-app-v1/172b8cd90b3f45079a4ee307a19b426f/BROKER-DRAIN.json",
+      "sha256": "c86f965600ddf68d8b93140522d7f8c2484741044654446c15f20761835bd16f"
+    },
+    {
+      "name": "CREATE-FAILURE.json",
+      "present": false,
+      "relative_path": "files/general-app-v1/172b8cd90b3f45079a4ee307a19b426f/CREATE-FAILURE.json"
+    },
+    {
+      "bytes": 4681,
+      "host_copy": {
+        "bytes": 4681,
+        "path": "/home/qq/hepta-razr-7981e29f-unified034-r1/n1-readonly-diagnostic-r3/run-r1/08-broker-output.txt",
+        "sha256": "966c15a4285dc5cf0e602b0e657682eb1a93a2c7b8c1acb63d2b914c46f024f2"
+      },
+      "name": "broker-output.txt",
+      "present": true,
+      "relative_path": "files/general-app-v1/172b8cd90b3f45079a4ee307a19b426f/broker-output.txt",
+      "sha256": "966c15a4285dc5cf0e602b0e657682eb1a93a2c7b8c1acb63d2b914c46f024f2"
+    },
+    {
+      "bytes": 4681,
+      "host_copy": {
+        "bytes": 4681,
+        "path": "/home/qq/hepta-razr-7981e29f-unified034-r1/n1-readonly-diagnostic-r3/run-r1/09-broker-output-stream.txt",
+        "sha256": "966c15a4285dc5cf0e602b0e657682eb1a93a2c7b8c1acb63d2b914c46f024f2"
+      },
+      "name": "broker-output-stream.txt",
+      "present": true,
+      "relative_path": "files/general-app-v1/172b8cd90b3f45079a4ee307a19b426f/broker-output-stream.txt",
+      "sha256": "966c15a4285dc5cf0e602b0e657682eb1a93a2c7b8c1acb63d2b914c46f024f2"
+    },
+    {
+      "name": "routing-REQUEST.json",
+      "present": false,
+      "relative_path": "files/general-app-routing-v1/172b8cd90b3f45079a4ee307a19b426f/REQUEST.json"
+    },
+    {
+      "name": "routing-RESULT.json",
+      "present": false,
+      "relative_path": "files/general-app-routing-v1/172b8cd90b3f45079a4ee307a19b426f/RESULT.json"
+    },
+    {
+      "bytes": 1761,
+      "host_copy": {
+        "bytes": 1761,
+        "path": "/home/qq/hepta-razr-7981e29f-unified034-r1/n1-readonly-diagnostic-r3/run-r1/12-LEASED-HTP-CLEANUP.json",
+        "sha256": "30ae4b55fa29833b28f04ad764bbe5c9b210f1781fdd298b91ee29153944dc06"
+      },
+      "name": "LEASED-HTP-CLEANUP.json",
+      "present": true,
+      "relative_path": "files/hcsn-model-runs-v1/eaf4f0a4ba4a47a5b08dcc2bf7929cd6/LEASED-HTP-CLEANUP.json",
+      "sha256": "30ae4b55fa29833b28f04ad764bbe5c9b210f1781fdd298b91ee29153944dc06"
+    }
+  ],
+  "inputs": {
+    "driver": {
+      "bytes": 433313,
+      "path": "/home/qq/hepta-razr-7981e29f-unified034-r1/controller-business034-r1/notes-r1/controller/ordinary_task_driver034_notes_wireless.py",
+      "sha256": "2fab1ed197ecdaec174f2a2216d4f31c34c28ffe3fb21f13675e03134aca4cc2"
+    },
+    "quiet": {
+      "automatic_retry": false,
+      "completed": true,
+      "deadline_host_monotonic": 106714.454415756,
+      "dispatch_sha256": "aea5749326aa97167bbfa2e34eb1687ccfeebd10956d60e7bc9948224655eb3f",
+      "duration_seconds": 30.0,
+      "finished_host_monotonic": 106714.454568346,
+      "input_authority_extended": false,
+      "reason": "INPUT_COMMAND_RETURNED_ZERO",
+      "schema": "hepta.ordinary-owned-ui.v1.general-recovery-host-quiet.v1",
+      "started_host_monotonic": 106684.454415756
+    },
+    "recovery": {
+      "bytes": 129564,
+      "path": "/home/qq/hepta-razr-7981e29f-unified034-r1/controller-business034-r1/notes-r1/controller/sessions/acceptance034-notes-business-r1/entry-1798898666391759969-tap/RESULT.json",
+      "sha256": "ce32144c341f86f6755b153985baa2378847b67fc299bc64a0b9d2e17535d674"
+    },
+    "source": {
+      "bytes": 13010,
+      "path": "/home/qq/hepta-razr-7981e29f-unified034-r1/n1-readonly-diagnostic-r3/diagnose_n1_readonly034.py",
+      "sha256": "6c220d1d28807d4e1bd49a54e95c9f2107bc251f7eaa2f829dd4d5815ee8214d"
+    },
+    "state": {
+      "bytes": 31719,
+      "path": "/home/qq/hepta-razr-7981e29f-unified034-r1/controller-business034-r1/notes-r1/controller/sessions/acceptance034-notes-business-r1/entry-1798898666391759969-tap/STATE-AFTER.json",
+      "sha256": "44a9aa68fe0962c7e731bb8a93c438c4a789e99ed8addae6cf97a8e027172830"
+    }
+  },
+  "installed_after": {
+    "apk_path": "/data/app/~~bspTLyULg2bxqwXbVW92mg==/org.trillionnium.hepta.local-GCRvNF4aK9QWvm6KpeGFyg==/base.apk",
+    "apk_sha256": "d44366f7868c5c4689ac108cf4c5f6eaa2a4e0eca3d92bcf8f7205ccae63094f",
+    "phone_boot": "bb5a93d4-42c9-4b5c-98fa-b56646967ade",
+    "serial": "ZY22LS7WZT",
+    "uid": 10481,
+    "version_code": 568766034,
+    "version_name": "0.568766034.0-hcsn-local-bg"
+  },
+  "installed_before": {
+    "apk_path": "/data/app/~~bspTLyULg2bxqwXbVW92mg==/org.trillionnium.hepta.local-GCRvNF4aK9QWvm6KpeGFyg==/base.apk",
+    "apk_sha256": "d44366f7868c5c4689ac108cf4c5f6eaa2a4e0eca3d92bcf8f7205ccae63094f",
+    "phone_boot": "bb5a93d4-42c9-4b5c-98fa-b56646967ade",
+    "serial": "ZY22LS7WZT",
+    "uid": 10481,
+    "version_code": 568766034,
+    "version_name": "0.568766034.0-hcsn-local-bg"
+  },
+  "new_owner_created": false,
+  "operation_lock_acquired": true,
+  "original_failure_rewritten": false,
+  "owner_renewal": false,
+  "passed": true,
+  "phone_file_writes": 0,
+  "phone_read_commands": 19,
+  "physical_inputs": 0,
+  "runtime_authority_granted": false,
+  "schema": "hepta.actual034.n1-post-expiry-readonly-diagnostic.v1"
+}
