@@ -19,7 +19,7 @@ class FutureCollectionSession:
         sha(source_generation, 'complete frozen future collection source')
         sha(last_frame_tensor_digest, 'past-only normalized frame3 digest')
         if type(restore) is not bool:
-            raise ValueError('explicit create or completed restore')
+            raise ValueError('explicit create or active checkpoint restore')
         self.registry = CaptureRegistry(pool, bank, request_id)
         self.directory = Path(directory)
         self.log_start = len(bank.read_log)

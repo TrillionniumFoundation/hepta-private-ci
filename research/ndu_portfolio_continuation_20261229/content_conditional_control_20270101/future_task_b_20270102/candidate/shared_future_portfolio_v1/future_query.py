@@ -12,6 +12,9 @@ def paid_query(adapter):
             or "conditional_slot" in joint.control
             or set(joint.members) != {"image", "video", "decision"}):
         raise ValueError("real four-member owner admission required")
+    if (joint.members['decision'].adapter is not adapter or
+            asdict(joint.members['decision'].binding) != adapter.binding):
+        raise ValueError('same actual attached decision instance and complete binding')
     batch_id, tickets = joint.pending
     if (len(tickets) != 2 or tickets[0].frontier.process_id != "controller"
             or tickets[0].action != "dispatch" or tickets[1].frontier.process_id != "decision"

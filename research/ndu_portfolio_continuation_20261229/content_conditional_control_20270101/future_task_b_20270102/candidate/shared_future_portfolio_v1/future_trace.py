@@ -22,6 +22,8 @@ class FutureMeter(ForwardMeter):
                 if type(slot) is not int or not 0 <= slot < 8 or joint.pending is None:
                     raise ValueError('neural entry requires a current paid generation slot')
                 value = session.value()
+                if value['selected_plan'][kind+'_mode'] != 'learned':
+                    raise ValueError('persistence or absent plan forbids every neural root entry')
                 step = value['selected_plan']['steps'][slot]
                 actions = [tuple(a) for a in step['actions']]
                 action = next((a for k, a in actions if k == kind), None)
@@ -38,6 +40,9 @@ class FutureMeter(ForwardMeter):
                         [(r['frontier']['process_id'], r['action']) for r in batch['tickets']] != expected or
                         batch['tickets'] != [asdict(t) for t in tickets]):
                     raise ValueError('complete original pending model batch')
+                own_ticket = next(t for t in tickets if t.frontier.process_id == kind)
+                if own_ticket.cost.neural_calls != 1:
+                    raise ValueError('actual neural root requires its own reserved neural call')
                 for member, _ in expected:
                     if (rows[member]['status'] != 'pending' or
                             rows[member]['pending_operation'] != batch_id+':'+member):

@@ -124,8 +124,12 @@ def collect_one(pool, bank, request_id, directory, deadline, source_generation,
             completed_hook_counts=None if meter is None else meter.totals(),
             wall_seconds=time.perf_counter()-started, cpu_seconds=cpu_seconds()-cpu_start)
         if session is not None:
-            failure['original_owner'] = session.owner.inspect(session.joint.frontier.run_id)
             failure['transaction_history'] = session.joint.history
+            try:
+                failure['original_owner'] = session.owner.inspect(session.joint.frontier.run_id)
+            except BaseException as inspection_error:
+                failure['owner_inspection_failure'] = dict(type=type(inspection_error).__name__,
+                    error=str(inspection_error)[:1024], original_failure_preserved=True)
         try:
             write_json(directory/'FAILED.json', failure)
         except BaseException as save_error:
