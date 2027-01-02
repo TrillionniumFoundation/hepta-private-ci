@@ -1,0 +1,26 @@
+{
+  "schema": "hepta.directional-interval.fixed-endpoint.v1",
+  "declared_before_execution": true,
+  "purpose": "Post-result diagnosis of fixed Pythia candidate; no new fit or hyperparameter selection",
+  "real_panel": "saved_f64 old_diagnostic 128 rows only",
+  "endpoint_identity": "Require streamed parent, candidate and raw residual SHA-256 exactly equal first-run result before applying conclusion",
+  "arithmetic": {
+    "grid_denominator": 1024,
+    "precision_bits": 112,
+    "cutoff_negative_logit": 64,
+    "taylor_degree": 32
+  },
+  "derivative": "Mean over original128 rows of E_softmax(parent)(candidate-parent) - (candidate-parent)[label]",
+  "proof_scope": "Real softmax along the line joining the two exact binary64 endpoint vectors; no claim for rerounding scaled weight tensors",
+  "limits": {
+    "rows": 128,
+    "vocabulary": 50304,
+    "logit_absolute_max": 1048576,
+    "head_batches": 8,
+    "science_wall_seconds": 180
+  },
+  "stopping": "One pass; fixed enclosure resolution; preserve ambiguous or failed outcome; no automatic retry",
+  "tiny_cases": "Nine exponent grid points, five derivative rows, invalid sparse identities and nonfinite/out-of-domain endpoints",
+  "known_before_protocol": "First candidate had positive old_diagnostic mean NLL change. Its exact derivative sign is not assumed.",
+  "fits": 0
+}

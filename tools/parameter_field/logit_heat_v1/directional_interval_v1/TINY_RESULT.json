@@ -1,0 +1,55 @@
+{
+  "status": "passed",
+  "checks": [
+    "nine independently evaluated exponential grid points",
+    "five full-vocabulary derivative cases with signs, far tail, translation and zero",
+    "unsigned descending columns, duplicate columns and undeclared changed logits rejected",
+    "nonfinite and out-of-profile endpoint rejection",
+    "exact rational aggregation and outward display"
+  ],
+  "source_sha256": {
+    "core.py": "95e554a846bc0313bc6e372d96fa779c9cfbc69ee75c9219a2b4fc2a88b627c4",
+    "test_tiny.py": "734adfbe0be0e98bd3a4897e36d0f2e6224b9700be44af6f955263ffc12de2d6"
+  },
+  "wall_seconds": 0.003154577992972918,
+  "model_runs": 0,
+  "fits": 0,
+  "cases": {
+    "rows": 5,
+    "precision_bits": 112,
+    "grid_denominator": 1024,
+    "cutoff": 64,
+    "taylor_degree": 32,
+    "mean_lower": -0.08650372426788114,
+    "mean_upper": -0.08626554328977942,
+    "mean_exact_lower_numerator": "-2245765078838410498100905435416231",
+    "mean_exact_upper_numerator": "-2239581547116609456542572250464211",
+    "mean_exact_denominator": "25961484292674138142652481646100480",
+    "strictly_positive_proved": false,
+    "strictly_negative_proved": true,
+    "positive_rows_proved": 1,
+    "negative_rows_proved": 3,
+    "row_intervals": [
+      [
+        0.0831706523636626,
+        0.0834961732487361
+      ],
+      [
+        -0.41682934763633744,
+        -0.4165038267512639
+      ],
+      [
+        -0.015007831944811131,
+        -0.01479279356151601
+      ],
+      [
+        -0.08385209412191973,
+        -0.08352726938485329
+      ],
+      [
+        0.0,
+        0.0
+      ]
+    ]
+  }
+}
