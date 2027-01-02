@@ -46,6 +46,9 @@ poll(now_ns) 不要求有效观察，不调用模型；动作入口也先检查�
 时间区间为 [start, deadline)；pending 截止为 min(deadline, proposal 发布时刻+pending_timeout)。
 达到截止且有 pending 时进入 UNRESOLVED：保留原 handle、原 Session.pending、状态和已用预算，
 不伪造 no_effect、verified 或 uncertain，不清 pending，不允许之后 feedback/revalidate/observe 继续。
+合法 EFFECT_UNCERTAIN 也实际调用原 Session.feedback 的事务候选、验证其原绑定；随后 Workflow
+接收未知回执并记录 reason/时间/revision，但不发布该候选的 clear-pending，而保留原 pending 前沿并
+进入 UNRESOLVED。已有 pending 时模型单独输出 stop 同样封住原前沿；这不是伪造 no_effect。
 无 pending 的总期限到达进入 EXPIRED。已停止后 poll 可读并推进时钟，不能恢复工作。
 倒时钟先拒绝且不变更任何 frontier。未过期时的无效输入候选拒绝，不发布 Session/预算/时间变化。
 动作入口若先发现期限，会发布上述停止状态后抛出 WorkflowStopped；这类拒绝与纯输入拒绝区分。
@@ -69,7 +72,8 @@ poll(now_ns) 不要求有效观察，不调用模型；动作入口也先检查�
 使用已冻结父/修复子 Model 字节与原 Session；不调用 repair/compiler/differentiate，不运行应用/native。
 测试实际原 Session 对象的类型/身份、每次完整 snapshot、提案和外部有限世界的 uid/geometry 回执。
 覆盖：一次确认抑制后恢复、再进入第二阶段；两阶段预算 2 一次 no_effect 后的可达性剪枝；
-持续抑制；跨阶段父/子模型切换不补预算；pending 全局/局部期限保留与旧 handle 不可重放；
+持续抑制；跨阶段父/子模型切换不补预算；pending 全局/局部期限及真实 uncertain 回执保留；
+pending 时模型 stop 的统一 UNRESOLVED 处理与旧 handle 不可重放；
 无效/缺失/歧义/过期观察可由 poll 结束；倒时钟无突变；阶段切换不重置 revision floor；
 初始与 observe 的伪 complete 拒绝；未绑定/重复 verified 拒绝；两个线程同时 observe 只产生一次提案。
 保留原首轮失败；若需修复，另立候选身份和后续 attempt，不覆盖原件。

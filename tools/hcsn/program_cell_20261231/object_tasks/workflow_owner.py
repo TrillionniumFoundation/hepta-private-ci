@@ -220,7 +220,9 @@ process crashes and callers bypassing this API are outside this local contract.
                 revision_floor=frame.revision, last_frame=frame, pending=pending,
                 pending_since_ns=f.pending_since_ns if ticket is None else now_ns)
             if session.state[3] or "stop" in session.output:
-                after = replace(after, status=Status.FAILED, reason="program_stopped")
+                after = (replace(f, status=Status.UNRESOLVED, reason="program_stop_with_pending",
+                                 last_time=now_ns, revision_floor=frame.revision, last_frame=frame)
+                         if pending is not None else replace(after, status=Status.FAILED, reason="program_stopped"))
             self._frontier = after
             return ticket
 
@@ -265,7 +267,12 @@ process crashes and callers bypassing this API are outside this local contract.
             else:
                 if session.state[2] or "complete" in session.output:
                     raise ValueError("non-verified feedback cannot complete a stage")
-                if outcome is Outcome.EFFECT_UNCERTAIN or session.state[3] or "stop" in session.output:
+                if outcome is Outcome.EFFECT_UNCERTAIN:
+                    # Accept the bound uncertainty receipt, but retain the original
+                    # unresolved proposal/frontier instead of publishing its clear.
+                    after = replace(f, status=Status.UNRESOLVED, reason="feedback_uncertain",
+                                    last_time=now_ns, revision_floor=observed_revision)
+                elif session.state[3] or "stop" in session.output:
                     after = replace(after, status=Status.FAILED, reason="feedback_"+outcome.value)
                 elif self._budget-f.used < len(self._plan)-len(f.completed):
                     after = replace(after, status=Status.BUDGET_INFEASIBLE, reason="remaining_stage_lower_bound")

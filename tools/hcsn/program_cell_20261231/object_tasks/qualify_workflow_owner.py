@@ -193,6 +193,20 @@ class Contracts(unittest.TestCase):
         self.assertIs(f.snapshot().pending, ticket)
         self.record("global_pending_fenced", f)
 
+    def test_bound_uncertain_receipt_preserves_original_pending_frontier(self):
+        f, w = self.flow(), World()
+        frame = w.frame(); ticket = f.observe(frame, now_ns=10)
+        before = f.snapshot()
+        after = f.feedback(ticket, Outcome.EFFECT_UNCERTAIN, observed_revision=2, now_ns=20)
+        self.assertEqual((after.status, after.reason, after.revision_floor, after.used),
+                         (Status.UNRESOLVED, "feedback_uncertain", 2, 1))
+        self.assertIs(after.pending, ticket)
+        self.assertIs(f._frontier.session.pending, ticket.proposal)
+        self.assertEqual((after.state, after.output, after.attempts, after.session_id),
+                         (before.state, before.output, before.attempts, before.session_id))
+        self.reject_unchanged(f, lambda: f.feedback(ticket, Outcome.NO_EFFECT_CONFIRMED, observed_revision=3, now_ns=21), WorkflowStopped)
+        self.record("actual_uncertain_fenced", f)
+
     def test_missing_ambiguous_stale_and_invalid_end_via_poll(self):
         for kind in ("missing", "ambiguous", "stale", "invalid", "absent"):
             f, w = self.flow((self.child,), budget=2, deadline=100), World()
@@ -270,6 +284,18 @@ class Contracts(unittest.TestCase):
         frame = w.frame(); ticket = f.observe(frame, now_ns=10)
         self.reject_unchanged(f, lambda: f.feedback(ticket, Outcome.POSTCONDITION_OBSERVED, observed_revision=2, now_ns=20))
 
+    def test_program_stop_while_pending_preserves_unresolved_frontier(self):
+        bad = self.altered(7, (0, 0, 0, 0), (0, 0, 0, 0, 1, 0))
+        f, w = self.flow((bad,), budget=2), World()
+        frame = w.frame(); ticket = f.observe(frame, now_ns=10)
+        before = f.snapshot()
+        self.assertIsNone(f.observe(w.frame(), now_ns=20))
+        after = f.snapshot()
+        self.assertEqual((after.status, after.reason), (Status.UNRESOLVED, "program_stop_with_pending"))
+        self.assertIs(after.pending, ticket)
+        self.assertEqual((after.state, after.output, after.used), (before.state, before.output, before.used))
+        self.record("pending_program_stop_fenced", f)
+
     def test_concurrent_observe_publishes_one_charged_proposal(self):
         f, w = self.flow((self.child,), budget=1), World()
         frame, barrier, results, errors = w.frame(), Barrier(3), [], []
@@ -297,7 +323,9 @@ def main():
     args = parser.parse_args()
     output = Path(args.output); output.mkdir(parents=True, exist_ok=False)
     lock_path = Path(args.lock).resolve(); root = lock_path.parent
-    lock = json.loads(lock_path.read_bytes())
+    lock_raw = lock_path.read_bytes()
+    lock_sha = hashlib.sha256(lock_raw).hexdigest()
+    lock = json.loads(lock_raw)
     files = {p: root/p for p in lock["files"]}
     before = {p: hashlib.sha256(path.read_bytes()).hexdigest() for p, path in files.items()}
     if before != lock["files"]:
@@ -322,9 +350,12 @@ def main():
         Contracts.emit = staticmethod(emit)
         result = unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromTestCase(Contracts))
     after = {p: hashlib.sha256(path.read_bytes()).hexdigest() for p, path in files.items()}
-    report = dict(schema="hepta.workflow-owner.integration.v1", passed=result.wasSuccessful() and before == after,
+    lock_after = hashlib.sha256(lock_path.read_bytes()).hexdigest()
+    report = dict(schema="hepta.workflow-owner.integration.v1",
+        passed=result.wasSuccessful() and before == after and lock_sha == lock_after,
         tests_run=result.testsRun, failures=[(case.id(), detail) for case, detail in result.failures],
         errors=[(case.id(), detail) for case, detail in result.errors], before_sha256=before, after_sha256=after,
+        lock_before_sha256=lock_sha, lock_after_sha256=lock_after,
         elapsed_seconds=time.perf_counter()-started, python=sys.version, runtime_imports=imports,
         application_calls=0, native_calls=0,
         environment="finite declared uid/geometry world and synthetic monotonic clock; no real application",
