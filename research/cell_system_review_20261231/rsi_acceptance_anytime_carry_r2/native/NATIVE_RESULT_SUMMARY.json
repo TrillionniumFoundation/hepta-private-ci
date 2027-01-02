@@ -1,0 +1,363 @@
+{
+  "adopted": false,
+  "arbitrary_history_power_guaranteed": false,
+  "base_commit": "19ad85d782f3e5dcbf0ba391ef1d6a324ff1caa0",
+  "catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
+  "compiler_profiles": {
+    "artifact": {
+      "id": "hia-artifact-v1",
+      "sha256": "446331ac5e87a161a49a3df0330aabf3d38273b481c4637ebc15ff28635c1d1a"
+    },
+    "backend": {
+      "id": "hia-backend-v1",
+      "sha256": "18cdaa12f5fec3c6068fba5ee203b800fa9b6032a997038638e7c06d2b2f2b76"
+    },
+    "compiler": {
+      "id": "hia-compiler-v1",
+      "sha256": "d182764194579f7a23cb78f88c245dfe15dd5f3fe993ff237dc5cc95b23ff31f"
+    },
+    "lowering": {
+      "id": "hia-lowering-v1",
+      "sha256": "863aec21c079762f40f6d77bf4bda1b05a7e4b5c0a90893b82044f7cc5a8723a"
+    },
+    "plan": {
+      "id": "hia-plan-v1",
+      "sha256": "23e98ccecd37d9fa2884fb20baca238f91e6699a948c6b3b186dea5e1803aa94"
+    },
+    "target": {
+      "id": "hia-target-v1",
+      "sha256": "1b899b87637db6848c49d31e6df0b66cde994ee3d2a5a426141bc2468d080dd7"
+    },
+    "validation": {
+      "id": "hia-validation-v1",
+      "sha256": "df7493b2abc2601a5dd591f975298b41dff80eb74a97b610109b5be30cd59a8b"
+    },
+    "validation_scalar_calls": {
+      "id": "hia-validation_scalar_calls-v1",
+      "sha256": "a5e07e3bd9813c1d3672268f82eee911c61f89ea5ddcf743fd909afd4b5c3426"
+    }
+  },
+  "date": "2027-01-02",
+  "evaluation_design": "identical actual ELF as baseline and candidate; frozen expected-value qualification",
+  "full_carry_step_lowering_refinement_proved": false,
+  "kernels": {
+    "carry_crossing": {
+      "build_receipt_sha256": "4c09791d926afee21bbfd338cb8d4354371258e1cda8386dd3e59c2f22e2aaa5",
+      "checks": [
+        {
+          "assumptions": [
+            {
+              "id": "identified_checker_execution",
+              "statement": "The identified Python runtime, checker source and hashing implementation execute their specified checks faithfully."
+            },
+            {
+              "id": "same_implementation_rederivation",
+              "statement": "The retained Core/plan is rechecked and emitted with the same identified lowering, encoder and linkage implementation; matching bytes can preserve a common implementation defect."
+            }
+          ],
+          "checker_method": "complete_native_rederivation",
+          "claim": "encoding_check",
+          "domain": "Exact actual artifact equals reverified Core/plan reemission and linkage by the same installed implementation, with checked closed symbol/ABI inventory; no independent semantic refinement claim",
+          "property": {
+            "id": "encoding_check",
+            "statement": "The retained native bytes and object identity equal complete reemission and linkage by the same installed implementation with the checked symbol and ABI inventory."
+          },
+          "solver": null,
+          "status": "proved",
+          "unproved_obligations": [
+            {
+              "id": "checker_soundness",
+              "statement": "No machine-checked soundness proof of the Python checker, its models or optional solver is supplied."
+            },
+            {
+              "id": "whole_language_soundness",
+              "statement": "No safety theorem for the complete HIA language or arbitrary programs is established."
+            },
+            {
+              "id": "core_to_machine_refinement",
+              "statement": "No independent semantic refinement from this Core to actual executed machine instructions is established by this check."
+            },
+            {
+              "id": "abi_ffi_loading",
+              "statement": "Native caller validity, ABI/FFI implementations, loader mapping, symbol interposition and external memory liveness are not proved."
+            },
+            {
+              "id": "native_resources",
+              "statement": "Native stack, heap, wall-time and process resource bounds, including exhaustion behavior, are not proved."
+            },
+            {
+              "id": "termination_outside_profile",
+              "statement": "Termination outside the checker's stated domain is not established."
+            },
+            {
+              "id": "concurrency_and_side_channels",
+              "statement": "Concurrency, signals, hardware faults, timing and side-channel properties are not established."
+            },
+            {
+              "id": "independent_encoding_semantics",
+              "statement": "Reemission equality is not an independent decoder/ISA semantics check or a verified backend."
+            }
+          ]
+        },
+        {
+          "assumptions": [
+            {
+              "id": "identified_checker_execution",
+              "statement": "The identified Python runtime, checker source and hashing implementation execute their specified checks faithfully."
+            },
+            {
+              "id": "safe_core_assumption_0",
+              "statement": "The caller obeys SysV AMD64, provides a live nonwrapping stack with 16 KiB available below RSP, and uses a conforming return address."
+            },
+            {
+              "id": "safe_core_assumption_1",
+              "statement": "For ABI-admitted nonempty borrowed ranges the caller supplies a live initialized allocation disjoint from the active stack; mutable ranges are exclusive for the synchronous call."
+            },
+            {
+              "id": "safe_core_assumption_2",
+              "statement": "The loader maps the inspected file bytes with the checked permissions and resolves the immediately bound abort slot to a nonreturning libc abort; hostile interposition is outside the contract."
+            },
+            {
+              "id": "safe_core_assumption_3",
+              "statement": "The independent Python Core/x86/ELF models, canonical Core verifier and the identified Z3 implementation are trusted; their refinement to the complete hardware ISA is not kernel-proved."
+            },
+            {
+              "id": "safe_core_assumption_4",
+              "statement": "Native traps are observed as nonreturning abort, with preceding caller-memory effects retained; distinct HIA trap codes are not promised by the existing native ABI."
+            },
+            {
+              "id": "safe_core_assumption_5",
+              "statement": "No concurrency, signals, hardware faults, stack exhaustion, timing, side-channel or arbitrary native-caller safety claim is made."
+            },
+            {
+              "id": "agent_scalar_projection",
+              "statement": "The Agent path admits only the final shared ELF of one unsigned scalar acyclic function and an empty foreign export manifest; the broader raw checker's borrowed-range support is not exposed here."
+            }
+          ],
+          "checker_method": "independent_safe_core_machine_validation",
+          "claim": "lowering_refinement",
+          "domain": "hia.agent.safe-core.scalar-supplied-elf.x86_64.v1: exact retained Core/object/final ELF; one unsigned scalar acyclic function, no borrowed or foreign entries. All-input return/abort refinement, modeled memory bounds, SysV saved state and termination under explicit caller/loader assumptions.",
+          "property": {
+            "id": "lowering_refinement",
+            "statement": "For every input to the exact retained final ELF in the single-function unsigned scalar acyclic Safe Core profile, the independent Core/x86/ELF models establish return/abort refinement, modeled memory bounds, SysV saved-register/stack preservation and model termination, under the stated caller, loader and solver assumptions; no borrowed/foreign entry is admitted."
+          },
+          "solver": {
+            "name": "Z3",
+            "version": "4.15.4"
+          },
+          "status": "proved",
+          "unproved_obligations": [
+            {
+              "id": "checker_soundness",
+              "statement": "No machine-checked soundness proof of the Python checker, its models or optional solver is supplied."
+            },
+            {
+              "id": "whole_language_soundness",
+              "statement": "No safety theorem for the complete HIA language or arbitrary programs is established."
+            },
+            {
+              "id": "termination_outside_profile",
+              "statement": "Termination outside the checker's stated domain is not established."
+            },
+            {
+              "id": "concurrency_and_side_channels",
+              "statement": "Concurrency, signals, hardware faults, timing and side-channel properties are not established."
+            },
+            {
+              "id": "complete_hardware_isa_refinement",
+              "statement": "The independent Core/x86/ELF models are trusted; their refinement to the complete hardware ISA and actual CPU behavior is not kernel-proved."
+            },
+            {
+              "id": "caller_ffi_loader_validity",
+              "statement": "Modeled SysV saved state, stack alignment and memory bounds are checked; real caller validity, stack liveness, loader mapping, abort resolution and absence of hostile interposition remain assumptions."
+            },
+            {
+              "id": "resources_outside_machine_model",
+              "statement": "The model admits a live 16 KiB stack and acyclic execution; real stack exhaustion, heap/process resources, wall time and native execution costs are not proved."
+            },
+            {
+              "id": "distinct_native_trap_codes",
+              "statement": "Native traps are observed as nonreturning abort; preservation of individual HIA trap codes is not established."
+            }
+          ]
+        }
+      ],
+      "complete_measurement_artifact_downloaded": false,
+      "core_admission_receipt_sha256": "add13f13481419992a7ebfc8548cf6d8201bff74c3de9dda058bbbfdd5129382",
+      "core_sha256": "da9980099f7b6d5c907aaa3c890fc3b73a331c3e5a207d80b4e7022e60e8411d",
+      "distinct_fixtures": 384,
+      "evaluation": {
+        "adopted": false,
+        "outcome": "unchanged",
+        "planned_workload_complete": true,
+        "report_complete": true,
+        "termination_confirmed": true
+      },
+      "evaluation_receipt_sha256": "37900bab623122caf4bd4bef52fdd64314dfc97a5d9cdce81783e4086c942480",
+      "invalid_input_fixtures": 14,
+      "measurement_prefix_bytes": 65536,
+      "measurements_sha256": "639a6467ba86a59da11593421564651b29dba727497e3703b612aa11e3c36926",
+      "native_measured_invocations": 768,
+      "native_runs": {
+        "baseline": {
+          "completed_cases": 384,
+          "measured_calls": 384,
+          "observed_mismatches": 0,
+          "observed_traps": 0,
+          "report_complete": true,
+          "returncode": 0,
+          "termination_confirmed": true
+        },
+        "candidate": {
+          "completed_cases": 384,
+          "measured_calls": 384,
+          "observed_mismatches": 0,
+          "observed_traps": 0,
+          "report_complete": true,
+          "returncode": 0,
+          "termination_confirmed": true
+        }
+      },
+      "native_runs_extraction_complete": true,
+      "native_sha256": "123d3474778a1f23ce2b2cf45b1538955afed3d230f768745c6fa5a2a674cad4",
+      "native_verification_receipt_sha256": "edb396c5f94423f0231a63df224a437c1d1ec11bcd27a338340e4f35be62f3b8",
+      "source": "rsi_carry_crossing.hepta",
+      "source_sha256": "8f077b3b98647b4314a5fa941e35289adf53d6b6d21bb95b029c8ef5be28d7cc",
+      "valid_fixtures": 370,
+      "workload": "workloads/carry_crossing.workload.json",
+      "workload_sha256": "8ec8f50e062d855122c52d8e9c08d3542ed93108791645d30e578d3d1ea08f4f"
+    },
+    "carry_step": {
+      "build_receipt_sha256": "2aa05afcf758c6e0aeb215b4bf517731bc381219ff61dae18455e6e2249decce",
+      "checks": [
+        {
+          "assumptions": [
+            {
+              "id": "identified_checker_execution",
+              "statement": "The identified Python runtime, checker source and hashing implementation execute their specified checks faithfully."
+            },
+            {
+              "id": "same_implementation_rederivation",
+              "statement": "The retained Core/plan is rechecked and emitted with the same identified lowering, encoder and linkage implementation; matching bytes can preserve a common implementation defect."
+            }
+          ],
+          "checker_method": "complete_native_rederivation",
+          "claim": "encoding_check",
+          "domain": "Exact actual artifact equals reverified Core/plan reemission and linkage by the same installed implementation, with checked closed symbol/ABI inventory; no independent semantic refinement claim",
+          "property": {
+            "id": "encoding_check",
+            "statement": "The retained native bytes and object identity equal complete reemission and linkage by the same installed implementation with the checked symbol and ABI inventory."
+          },
+          "solver": null,
+          "status": "proved",
+          "unproved_obligations": [
+            {
+              "id": "checker_soundness",
+              "statement": "No machine-checked soundness proof of the Python checker, its models or optional solver is supplied."
+            },
+            {
+              "id": "whole_language_soundness",
+              "statement": "No safety theorem for the complete HIA language or arbitrary programs is established."
+            },
+            {
+              "id": "core_to_machine_refinement",
+              "statement": "No independent semantic refinement from this Core to actual executed machine instructions is established by this check."
+            },
+            {
+              "id": "abi_ffi_loading",
+              "statement": "Native caller validity, ABI/FFI implementations, loader mapping, symbol interposition and external memory liveness are not proved."
+            },
+            {
+              "id": "native_resources",
+              "statement": "Native stack, heap, wall-time and process resource bounds, including exhaustion behavior, are not proved."
+            },
+            {
+              "id": "termination_outside_profile",
+              "statement": "Termination outside the checker's stated domain is not established."
+            },
+            {
+              "id": "concurrency_and_side_channels",
+              "statement": "Concurrency, signals, hardware faults, timing and side-channel properties are not established."
+            },
+            {
+              "id": "independent_encoding_semantics",
+              "statement": "Reemission equality is not an independent decoder/ISA semantics check or a verified backend."
+            }
+          ]
+        }
+      ],
+      "complete_measurement_artifact_downloaded": false,
+      "core_admission_receipt_sha256": "940526dc7541c993a343c60f6d80d7e55735a8efa737ffa66152ef34f997b80b",
+      "core_sha256": "0b9eb70955cbf0bb93e5b7bd93acaeda8d9a1c9dd021abd0ade4ff80b33ef835",
+      "distinct_fixtures": 512,
+      "evaluation": {
+        "adopted": false,
+        "outcome": "unchanged",
+        "planned_workload_complete": true,
+        "report_complete": true,
+        "termination_confirmed": true
+      },
+      "evaluation_receipt_sha256": "b4ec30cd190c07db427b5737e90c02822657fb3fd59f7e64cce413e822738cfa",
+      "invalid_input_fixtures": 12,
+      "measurement_prefix_bytes": 131072,
+      "measurements_sha256": "c9cb087fd5c14478f24203505b7e9f6783c1c5185abd211f1fa951718704fb5a",
+      "native_measured_invocations": 1024,
+      "native_runs": {
+        "baseline": {
+          "completed_cases": 512,
+          "measured_calls": 512,
+          "observed_mismatches": 0,
+          "observed_traps": 0,
+          "report_complete": true,
+          "returncode": 0,
+          "termination_confirmed": true
+        },
+        "candidate": {
+          "completed_cases": 512,
+          "measured_calls": 512,
+          "observed_mismatches": 0,
+          "observed_traps": 0,
+          "report_complete": true,
+          "returncode": 0,
+          "termination_confirmed": true
+        }
+      },
+      "native_runs_extraction_complete": true,
+      "native_sha256": "334e8abed214315456d13dfb7e0d180c252c177b75c311185600eba0f3e94d91",
+      "native_verification_receipt_sha256": "5ca8c03efeb58605716f0a48f0671d0cdb39bff31041bc3a0ba58b246189b67e",
+      "source": "rsi_carry_step.hepta",
+      "source_sha256": "7981fea0fb4781daba961a709e9697c793143901979e73dda27937973fc15c73",
+      "valid_fixtures": 500,
+      "workload": "workloads/carry_step.workload.json",
+      "workload_sha256": "c8db1d1e409a438cc4cf8e58dadd06b9ca22929932d2589293a2ad08a20bdeac"
+    }
+  },
+  "native_backend": "hia-direct",
+  "net_optimization_benefit_proved": false,
+  "power_scope": "Retains tiny positive increments from the registered fresh state; no universal power/consistency claim. Known state (0,0,0,4582) after a negative prefix still stalls for score_q16=1, threshold_q16=0.",
+  "projection": true,
+  "projection_scope": "Public numeric/source/build-identity projection, not an original runtime receipt. Complete native_runs objects were extracted from retained measurement prefixes; unread per-case VM ledger suffixes are excluded. Original runtime artifacts remain retained privately.",
+  "public_case_results": {
+    "path": "NATIVE_CASE_RESULTS.json",
+    "sha256": "28dcf3495a216d4a4d5594fb17363ee37257e6ce7b275b660fa12eb360e2896c"
+  },
+  "rejected_attempts": [
+    {
+      "bytes": 76660,
+      "cases": 512,
+      "kernel": "carry_crossing",
+      "outcome": "advertised input contract rejected before compilation or execution",
+      "resolution": "retain every directed case; reduce random padding to 384 total cases; align generator and compare exact bytes before qualification",
+      "sha256": "3378e226510e1ccd65ce8c897a6dc287a20de02511878b125e4ba40f31201459",
+      "stage": "retain_utf8_workload"
+    }
+  ],
+  "repetitions": 1,
+  "schema": "hepta.rsi_acceptance_anytime_carry.native.public-summary.v2",
+  "statistical_sampling_process_or_owner_adoption_verified": false,
+  "total_distinct_fixtures": 896,
+  "total_native_measured_invocations": 1792,
+  "total_observed_native_mismatches": 0,
+  "warmup_iterations": 0,
+  "whole_tiny_score_166631_step_path_executed_natively": false
+}
