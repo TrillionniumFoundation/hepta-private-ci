@@ -1,0 +1,69 @@
+{
+  "schema": "hepta.encoder-state-conditional-bound-interface.v1",
+  "status": "SOURCE_ONLY_SPECIFICATION",
+  "target": "finite-history recursive Phi then common g; not population terminal NDU",
+  "tv_convention": "half_L1_or_sup_measurable_event",
+  "rational_wire": "exact numerator and positive denominator; no float coercion",
+  "required_domain": {
+    "M_positive": true,
+    "d_positive": true,
+    "beta_nonnegative": true,
+    "monotonicity_check": "beta^2*M^2 <= d",
+    "rational_s_check": "s>0 and s^2<=d",
+    "net_payoff_range": "[-M,0] for both laws and all compared/intermediate payoffs",
+    "K_upper_formula": "M+beta*M^2/(2*s)"
+  },
+  "required_semantic_bindings": [
+    "source/model/encoder/decoder/parameter epoch identity",
+    "observable state codec and separate actor whitelist",
+    "complete action contracts and identical legal menus",
+    "common time, continuation and payoff units",
+    "joint successor/fee/discount event projection",
+    "uniform conditional TV evidence over all compared reachable histories/actions",
+    "same-event fee error evidence or explicitly costed L1 variant",
+    "terminal and direct STOP error evidence",
+    "common g or separately bounded g discrepancy",
+    "measurable rectangular history policy class and executable abstract lift",
+    "abstract full-policy optimization gap in the comparison time/value units",
+    "all additional observation/encoder/selector/verification costs"
+  ],
+  "basic_recurrence": {
+    "terminal": "E_T=e_T",
+    "continue": "E_t=L_t*(E_next+c_t+K_upper*tau_t)",
+    "stop": "E_t=max(e_stop_t,continue_bound)",
+    "policy_regret": "2*E_t+epsilon_opt_t",
+    "two_policy_improvement": "Delta_abstract_lower-E_new-E_old > 0"
+  },
+  "optional_discount": {
+    "preconditions": "same event; 0<=gamma<=Gamma; common joint law semantics",
+    "continuation_multiplier": "L_t*Gamma_t",
+    "discount_discrepancy": "add L_t*B_next*q_t if |gamma-bar_gamma|<=q_t and |bar_W|<=B_next"
+  },
+  "HIA_boundary": {
+    "post_g_bounds_are_not_pre_H_inputs": true,
+    "strict_nonnegative_rational_gate": "floor(S*G)-ceil(S*E)>0, subject to original ABI and units",
+    "false_negative_allowed": true,
+    "machine_integer_refinement_does_not_prove_encoder_sufficiency": true
+  },
+  "actual_system": {
+    "encoder_sufficiency_admitted": false,
+    "legal_policy_lift_admitted": false,
+    "uniform_kernel_TV": null,
+    "same_event_fee_error": null,
+    "terminal_error": null,
+    "optimization_gap": null,
+    "unobserved_cost_is_zero": false,
+    "missing_field_status": "UNKNOWN_NOT_ZERO"
+  },
+  "activity": {
+    "new_model_calls": 0,
+    "new_forward_calls": 0,
+    "new_optimizer_calls": 0,
+    "candidate_imports": 0,
+    "AST_checks": 0,
+    "H_calls": 0,
+    "HIA_calls": 0,
+    "old_qualification_replays": 0,
+    "ordinary_ref_writes": 0
+  }
+}
