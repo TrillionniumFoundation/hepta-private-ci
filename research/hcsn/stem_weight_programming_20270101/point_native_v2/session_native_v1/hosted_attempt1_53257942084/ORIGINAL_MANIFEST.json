@@ -1,0 +1,104 @@
+{
+  "schema": "hepta.native-session.hosted-attempt1-preservation.v1",
+  "source_commit": "1431fa6d73651b8681962e6f42edf3257ba54109",
+  "run_id": 53257942084,
+  "run_attempt": 1,
+  "job_id": 164930043584,
+  "artifact_id": 18449916103,
+  "conclusion": "failure",
+  "failure_stage": "Prepare the fixed numerical dependency and inspect OS interface",
+  "error": "AttributeError: module 'fcntl' has no attribute '__file__'",
+  "original_artifact": {
+    "schema": "hepta.native-session.hosted-first-artifact.v1",
+    "run_id": 53257942084,
+    "attempt": 1,
+    "artifact_id": 18449916103,
+    "zip_bytes": 18808,
+    "zip_sha256": "ece23496e5b9cd2cbe9839001d1be4a19e4bf5188bf4e704162df5ec8b34c374",
+    "files": [
+      {
+        "path": "session-python-dependencies.json",
+        "bytes": 56695,
+        "sha256": "78fbe6d509322d3666911ef098d54ff3620ebff28ef74727dda2ff27c14b83dd"
+      }
+    ],
+    "materialization_started": false,
+    "session_qualification_started": false,
+    "session_result_present": false,
+    "zip_is_original": true
+  },
+  "original_api_records_archive": {
+    "name": "GITHUB_RECORDS.tar.gz",
+    "bytes": 9036,
+    "sha256": "646dc04bc6ebf5d86542e054dd842f57e2edb13e3e7feb978c1f69a9ea58f796",
+    "format": "sorted USTAR, mode0644, uid/gid/mtime0, empty owner/group; gzip mtime0/empty filename",
+    "files": [
+      {
+        "path": "GITHUB_ARTIFACTS.json",
+        "bytes": 902,
+        "sha256": "391e168d3ae5ed9fe5e0615b9424e9c0514a2a9ff9961416568bdccba9e5546d"
+      },
+      {
+        "path": "GITHUB_ATTEMPT1_JOBS.json",
+        "bytes": 2503,
+        "sha256": "bbc2c353c2304eea5185728e595a8cac46ba97bb704c954bb546740c2e4f8f0a"
+      },
+      {
+        "path": "GITHUB_RUN.json",
+        "bytes": 14914,
+        "sha256": "bfc83c868385e8d16bbec854676cf3f1db31c220dba327eec71c358181037a5f"
+      },
+      {
+        "path": "STEPS.json",
+        "bytes": 1211,
+        "sha256": "4f78ef99aaad21293fb913bdffa1f1a6f7d72e23e0953e4805d53e186813bcc6"
+      },
+      {
+        "path": "job.log",
+        "bytes": 26446,
+        "sha256": "fee3d96dbf233037a20a6cc5e744dc2e6488e8b77ba5970855aa7149605918f0"
+      }
+    ]
+  },
+  "dependencies": [
+    {
+      "pip_version": "24.0",
+      "environment": {
+        "implementation_name": "cpython",
+        "implementation_version": "3.12.3",
+        "os_name": "posix",
+        "platform_machine": "x86_64",
+        "platform_release": "7.0.0-1020-azure",
+        "platform_system": "Linux",
+        "platform_version": "#21~24.04.2-Ubuntu SMP PREEMPT Tue Nov 10 01:36:36 UTC 2026",
+        "python_full_version": "3.12.3",
+        "platform_python_implementation": "CPython",
+        "python_version": "3.12",
+        "sys_platform": "linux"
+      },
+      "installed": [
+        {
+          "name": "numpy",
+          "version": "2.3.5",
+          "download_info": {
+            "url": "https://files.pythonhosted.org/packages/b6/23/2a1b231b8ff672b4c450dac27164a8b2ca7d9b7144f9c02d2396518352eb/numpy-2.3.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+            "archive_info": {
+              "hash": "sha256=0d8163f43acde9a73c2a33605353a4f1bc4798745a8b1d73183b28e5b435ae28",
+              "hashes": {
+                "sha256": "0d8163f43acde9a73c2a33605353a4f1bc4798745a8b1d73183b28e5b435ae28"
+              }
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "qualification_started": false,
+  "qualification_test_count": 0,
+  "model_executions": 0,
+  "materialization_record_present": false,
+  "session_result_present": false,
+  "sealing_constants_observed": false,
+  "counts_basis": "materialization and qualification steps were skipped; no Session RESULT was created",
+  "local_attempt1_unchanged": true
+}
