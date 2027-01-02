@@ -1,0 +1,21 @@
+{
+  "schema": "hepta.finite-edit.math-r0.provenance.v1",
+  "initial_process": {
+    "chunk_id": "f048ff",
+    "wall_time_seconds": 1.00133336,
+    "session_id": 18621,
+    "original_token_count": 0,
+    "output": ""
+  },
+  "completion": {
+    "chunk_id": "b0c53e",
+    "wall_time_seconds": 1.824266283,
+    "exit_code": 0,
+    "original_token_count": 796,
+    "output": "{\n  \"schema\": \"hepta.two-tau.finite-edit.exact-check.v1\",\n  \"status\": \"passed\",\n  \"execution\": \"Python arbitrary precision integers/Fraction; independent mathematical check\",\n  \"native_calls\": 0,\n  \"rust_tests\": 0,\n  \"old_R1_experiments\": 0,\n  \"new_task_samples\": 0,\n  \"counts\": {\n    \"small_closures\": 31488,\n    \"boundary_closures\": 15680,\n    \"prefixes\": 5684,\n    \"transitions\": 5243,\n    \"closed_values\": 11368,\n    \"equal_tau\": 812\n  },\n  \"history_cases\": 441,\n  \"global_q24_radius\": {\n    \"numerator\": \"706877906943\",\n    \"denominator\": \"137438953472\"\n  },\n  \"global_q24_radius_decimal\": 5.143213689319964,\n  \"max_observed_error\": {\n    \"numerator\": \"287858738997\",\n    \"denominator\": \"137438953472\"\n  },\n  \"worst\": {\n    \"history\": \"irregular\",\n    \"event\": 3,\n    \"t\": 86400000000,\n    \"u\": 1,\n    \"gap\": \"137824041\",\n    \"estimate\": {\n      \"numerator\": \"18942392246180759349\",\n      \"denominator\": \"137438953472\"\n    },\n    \"error\": {\n      \"numerator\": \"287858738997\",\n      \"denominator\": \"137438953472\"\n    },\n    \"radius\": {\n      \"numerator\": \"112305633483046067441665\",\n      \"denominator\": \"35624176740767033720832\"\n    }\n  },\n  \"max_observed_radius\": {\n    \"numerator\": \"115973483490665602679617669256827132076544678691534834522333338530301580514514337630690107879880470291965775070877311583406640253169610744633008503802055\",\n    \"denominator\": \"35604335065094145873420618770318830639892555083526401608183369509058436481431660635605645556351652077518012846534298250470395250025383004626088366178304\"\n  },\n  \"old_v4_2m_counterexample\": {\n    \"t\": 1,\n    \"u\": 86400000000,\n    \"h\": 1,\n    \"transitions\": 2,\n    \"new_C_times_F\": {\n      \"numerator\": \"33592320000388800000001\",\n      \"denominator\": \"7464960000172800000001\"\n    },\n    \"old_bound_times_F\": 4,\n    \"scope\": \"Counterexample to the new outward-radius recurrence obeying the old bound; not a claim actual error exceeds it\"\n  },\n  \"changed_u_counterexample\": {\n    \"t\": 1,\n    \"candidate_taus\": [\n      2,\n      3\n    ],\n    \"drives\": [\n      0,\n      1,\n      0\n    ],\n    \"steps\": [\n      1,\n      1\n    ],\n    \"actual_shadow_gap\": {\n      \"numerator\": \"0\",\n      \"denominator\": \"1\"\n    },\n    \"incorrect_final_factor_times_r\": {\n      \"numerator\": \"-1\",\n      \"denominator\": \"24\"\n    }\n  },\n  \"changed_drives_counterexample\": {\n    \"t\": 1,\n    \"u\": 2,\n    \"base_drives\": [\n      0,\n      0\n    ],\n    \"candidate_drives\": [\n      0,\n      1\n    ],\n    \"h\": 1,\n    \"actual_shadow_gap\": {\n      \"numerator\": \"1\",\n      \"denominator\": \"3\"\n    },\n    \"incorrect_claim\": {\n      \"numerator\": \"0\",\n      \"denominator\": \"1\"\n    }\n  },\n  \"bounds\": {\n    \"filter_numerator\": \"3187597375937010519244800000000\",\n    \"finite_edit_numerator\": \"3187597375900117031097380896768\",\n    \"finite_edit_denominator\": \"11874725579980800000000\"\n  },\n  \"elapsed_ns\": 6704702100,\n  \"checker_sha256\": \"8b32aa79202f2ff8e7f4edb19be7afb64fbab460df2f06d91bee2d63d8025373\",\n  \"limits\": [\n    \"No comparison to the prior 2016 edit panel\",\n    \"No native ABI or owner/checkpoint/cost qualification\",\n    \"The rational estimate is not projected to integer\",\n    \"No computational advantage over direct candidate replay is proved\"\n  ]\n}\n"
+  },
+  "full_result_rows_lost_after_tmp_reset": true,
+  "new_native_calls": 0,
+  "new_rust_tests": 0,
+  "restoration_reexecuted": false
+}

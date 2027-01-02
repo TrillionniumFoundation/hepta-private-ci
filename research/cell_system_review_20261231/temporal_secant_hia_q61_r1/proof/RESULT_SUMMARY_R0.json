@@ -1,0 +1,120 @@
+{
+  "schema": "hepta.two-tau.finite-edit.exact-check.v1",
+  "status": "passed",
+  "execution": "Python arbitrary precision integers/Fraction; independent mathematical check",
+  "native_calls": 0,
+  "rust_tests": 0,
+  "old_R1_experiments": 0,
+  "new_task_samples": 0,
+  "counts": {
+    "small_closures": 31488,
+    "boundary_closures": 15680,
+    "prefixes": 5684,
+    "transitions": 5243,
+    "closed_values": 11368,
+    "equal_tau": 812
+  },
+  "history_cases": 441,
+  "global_q24_radius": {
+    "numerator": "706877906943",
+    "denominator": "137438953472"
+  },
+  "global_q24_radius_decimal": 5.143213689319964,
+  "max_observed_error": {
+    "numerator": "287858738997",
+    "denominator": "137438953472"
+  },
+  "worst": {
+    "history": "irregular",
+    "event": 3,
+    "t": 86400000000,
+    "u": 1,
+    "gap": "137824041",
+    "estimate": {
+      "numerator": "18942392246180759349",
+      "denominator": "137438953472"
+    },
+    "error": {
+      "numerator": "287858738997",
+      "denominator": "137438953472"
+    },
+    "radius": {
+      "numerator": "112305633483046067441665",
+      "denominator": "35624176740767033720832"
+    }
+  },
+  "max_observed_radius": {
+    "numerator": "115973483490665602679617669256827132076544678691534834522333338530301580514514337630690107879880470291965775070877311583406640253169610744633008503802055",
+    "denominator": "35604335065094145873420618770318830639892555083526401608183369509058436481431660635605645556351652077518012846534298250470395250025383004626088366178304"
+  },
+  "old_v4_2m_counterexample": {
+    "t": 1,
+    "u": 86400000000,
+    "h": 1,
+    "transitions": 2,
+    "new_C_times_F": {
+      "numerator": "33592320000388800000001",
+      "denominator": "7464960000172800000001"
+    },
+    "old_bound_times_F": 4,
+    "scope": "Counterexample to the new outward-radius recurrence obeying the old bound; not a claim actual error exceeds it"
+  },
+  "changed_u_counterexample": {
+    "t": 1,
+    "candidate_taus": [
+      2,
+      3
+    ],
+    "drives": [
+      0,
+      1,
+      0
+    ],
+    "steps": [
+      1,
+      1
+    ],
+    "actual_shadow_gap": {
+      "numerator": "0",
+      "denominator": "1"
+    },
+    "incorrect_final_factor_times_r": {
+      "numerator": "-1",
+      "denominator": "24"
+    }
+  },
+  "changed_drives_counterexample": {
+    "t": 1,
+    "u": 2,
+    "base_drives": [
+      0,
+      0
+    ],
+    "candidate_drives": [
+      0,
+      1
+    ],
+    "h": 1,
+    "actual_shadow_gap": {
+      "numerator": "1",
+      "denominator": "3"
+    },
+    "incorrect_claim": {
+      "numerator": "0",
+      "denominator": "1"
+    }
+  },
+  "bounds": {
+    "filter_numerator": "3187597375937010519244800000000",
+    "finite_edit_numerator": "3187597375900117031097380896768",
+    "finite_edit_denominator": "11874725579980800000000"
+  },
+  "elapsed_ns": 6704702100,
+  "checker_sha256": "8b32aa79202f2ff8e7f4edb19be7afb64fbab460df2f06d91bee2d63d8025373",
+  "limits": [
+    "No comparison to the prior 2016 edit panel",
+    "No native ABI or owner/checkpoint/cost qualification",
+    "The rational estimate is not projected to integer",
+    "No computational advantage over direct candidate replay is proved"
+  ]
+}
