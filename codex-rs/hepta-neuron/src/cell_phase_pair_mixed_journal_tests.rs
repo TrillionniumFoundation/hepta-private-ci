@@ -559,3 +559,6 @@ fn phase_pair_mixed_interleaving_cold_history_and_readback_match_typed_owners() 
         (3, 3, 3)
     );
 }
+
+#[path = "cell_phase_pair_mixed_recovery_tests.rs"]
+mod recovery;
