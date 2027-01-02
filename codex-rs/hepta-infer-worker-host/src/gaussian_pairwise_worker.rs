@@ -107,12 +107,14 @@ impl GaussianPairwiseWorkerNormalReturnV1 {
 /// Delivery and original process facts. A normal return remains available even
 /// if cancellation/deadline subsequently denies delivery. The two bounded frame
 /// copies cost at most 35,168 bytes; they are not additional native executions.
+/// Without a normal frame, at most 17,585 captured stdout prefix bytes are retained.
 #[derive(Debug)]
 pub struct GaussianPairwiseWorkerAttemptV1 {
     observation: GaussianPairwiseWorkerObservationV1,
     result: Result<GaussianPairwiseFrameV1, GaussianPairwiseWorkerErrorV1>,
     normal_return: Option<GaussianPairwiseWorkerNormalReturnV1>,
     cell_binding: Option<CellCompletedBinding>,
+    failure_stdout_prefix: Vec<u8>,
 }
 
 impl GaussianPairwiseWorkerAttemptV1 {
@@ -146,6 +148,8 @@ struct Prepared {
     dispatch_test_events: Option<Arc<DispatchTestEvents>>,
     #[cfg(test)]
     return_test_events: Option<Arc<ReturnTestEvents>>,
+    #[cfg(test)]
+    failure_test_library: Option<PathBuf>,
 }
 
 #[cfg(test)]
@@ -239,6 +243,8 @@ impl GaussianPairwiseWorkerV1 {
                 dispatch_test_events: None,
                 #[cfg(test)]
                 return_test_events: None,
+                #[cfg(test)]
+                failure_test_library: None,
             }),
         })
     }
@@ -299,6 +305,7 @@ impl GaussianPairwiseWorkerV1 {
                         observation: fallback,
                         normal_return: None,
                         cell_binding: None,
+                        failure_stdout_prefix: Vec::new(),
                         result: Err(GaussianPairwiseWorkerErrorV1::Task(
                             "original completion is missing".into(),
                         )),
@@ -315,6 +322,7 @@ impl GaussianPairwiseWorkerV1 {
                     result: Err(GaussianPairwiseWorkerErrorV1::Task(error.to_string())),
                     normal_return: None,
                     cell_binding: None,
+                    failure_stdout_prefix: Vec::new(),
                 }
             }
         };
@@ -388,6 +396,7 @@ async fn perform_owned(work: OwnedWork) -> Delivery {
         result: Err(Error::Cancelled),
         normal_return: None,
         cell_binding: None,
+        failure_stdout_prefix: Vec::new(),
     };
     let guard = tokio::select! {
         biased;

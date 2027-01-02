@@ -55,6 +55,11 @@ pub(super) fn command(prepared: &Prepared, purpose: GaussianPairwiseLocalPurpose
         .stderr(Stdio::piped())
         .process_group(0)
         .kill_on_drop(true);
+    // Test parent only: production has no interposer field or environment path.
+    #[cfg(test)]
+    if let Some(library) = &prepared.failure_test_library {
+        command.env("LD_PRELOAD", library);
+    }
     command
 }
 
@@ -184,10 +189,17 @@ pub(super) async fn collect(
         }
     };
     facts.elapsed_nanos = started.elapsed().as_nanos();
+    // Retain actual failure bytes, never reconstruct them from a digest.
+    let failure_stdout_prefix = if normal_return.is_none() {
+        output
+    } else {
+        Vec::new()
+    };
     GaussianPairwiseWorkerAttemptV1 {
         observation: facts,
         result,
         normal_return,
         cell_binding: None,
+        failure_stdout_prefix,
     }
 }

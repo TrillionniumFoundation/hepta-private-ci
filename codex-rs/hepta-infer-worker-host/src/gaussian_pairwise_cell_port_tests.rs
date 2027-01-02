@@ -392,3 +392,6 @@ async fn dropped_original_owner_waiter_retains_normal_frame_and_cancelled_journa
     );
     assert_eq!(journal.pending_gaussian(&scope()).unwrap(), None);
 }
+
+#[path = "gaussian_pairwise_cell_failure_tests.rs"]
+mod failure;

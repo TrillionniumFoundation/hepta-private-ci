@@ -40,6 +40,12 @@ impl<K: CellKernelV1> CellPartitionOwnerV1<K> {
         if p.receipts.iter().any(|r| &r.operation_id == operation) {
             return Err(CellExecutionError::OperationConflict);
         }
+        if p.gaussian_failures
+            .iter()
+            .any(|r| &r.operation_id == operation && r.semantic_digest != semantic)
+        {
+            return Err(CellExecutionError::OperationConflict);
+        }
         match p
             .gaussian_receipts
             .iter()
@@ -76,6 +82,9 @@ impl<K: CellKernelV1> CellPartitionOwnerV1<K> {
         if self
             .gaussian_receipt(&input.scope, &input.operation_id, semantic_digest)?
             .is_some()
+            || self
+                .gaussian_failure_receipt(&input.scope, &input.operation_id, semantic_digest)?
+                .is_some()
         {
             return Err(CellExecutionError::OperationAlreadyCommitted);
         }
@@ -138,6 +147,17 @@ impl<K: CellKernelV1> CellPartitionOwnerV1<K> {
                 Err(CellExecutionError::OperationConflict)
             };
         }
+        if let Some(r) = p
+            .gaussian_failures
+            .iter()
+            .find(|r| r.operation_id == admission.input.operation_id)
+        {
+            return if r.semantic_digest == admission.semantic_digest {
+                Err(CellExecutionError::OperationAlreadyCommitted)
+            } else {
+                Err(CellExecutionError::OperationConflict)
+            };
+        }
         if p.pending.is_some() || p.gaussian_pending.is_some() {
             return Err(CellExecutionError::InferencePending);
         }
@@ -166,7 +186,8 @@ impl<K: CellKernelV1> CellPartitionOwnerV1<K> {
         {
             return Err(CellExecutionError::InvalidInput);
         }
-        if p.receipts.len() + p.gaussian_receipts.len() >= self.max_receipts_per_partition
+        if p.receipts.len() + p.gaussian_receipts.len() + p.gaussian_failures.len()
+            >= self.max_receipts_per_partition
             || p.snapshot.revision == u64::MAX
         {
             return Err(CellExecutionError::CapacityExceeded);
@@ -360,7 +381,8 @@ impl<K: CellKernelV1> CellPartitionOwnerV1<K> {
             || p.pending.is_some()
             || p.fence.is_some()
             || p.snapshot.revision == u64::MAX
-            || p.receipts.len() + p.gaussian_receipts.len() >= self.max_receipts_per_partition
+            || p.receipts.len() + p.gaussian_receipts.len() + p.gaussian_failures.len()
+                >= self.max_receipts_per_partition
             || receipt.scope != admission.input.scope
             || receipt.operation_id != admission.input.operation_id
             || receipt.semantic_digest != admission.semantic_digest

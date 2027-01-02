@@ -1,6 +1,6 @@
 # Hepta Cell 系统：当前实现、研究判断与下一闭合点
 
-**会话日期：2026-12-31，America/New_York。** GitHub 和原执行记录中的 UTC 时间保留；部分原件时间为 2027-01-02。本文维护一套当前状态，完整历史保留在 Git。并发研究原件读取至 `ca2d9a74336a5fe52d34b811270f23019fab2c14`；另全文读取 NDU `c4d226e9` 的 R5 原执行与统一目录证明。Gaussian 43 件最终源码已在 `256a0330` 合入生产路径；失败终态扩展 `09c20fd3` 的原资格仍在运行。ACT R3 已完成原生、原终态和完整保存件验收；本版另加入完整帧 prior 参考及有限浮点界的实际结果。F2 真实研究采用链路保持已闭合。每项结果绑定自己的源码、范围和原回执，不按最新提交重新计实验。
+**会话日期：2026-12-31，America/New_York。** GitHub 和原执行记录中的 UTC 时间保留；部分原件时间为 2027-01-02。本文维护一套当前状态，完整历史保留在 Git。并发研究原件读取至 `ca2d9a74336a5fe52d34b811270f23019fab2c14`；另全文读取 NDU `c4d226e9` 的 R5 原执行与统一目录证明。Gaussian 43 件最终源码已在 `256a0330` 合入生产路径；失败终态扩展 `09c20fd3` 的首次原资格及独立保存件读取已通过，实际17件变化随本版合入生产路径。ACT R3 已完成原生、原终态和完整保存件验收；本版另加入先验编辑全历史projective误差证明和1443个合法前缀整数对的唯一有理控制。F2 真实研究采用链路保持已闭合。每项结果绑定自己的源码、范围和原回执，不按最新提交重新计实验。
 
 ## 1. 三个核心判断
 
@@ -24,7 +24,7 @@
 | --- | --- | --- |
 | PERC／感知 | 单次 shared encoder、不可变特征共享、有界投影 | 冻结真实多模态 encoder，比较共享底座加专用 head 与独立 encoder；测缺失模态、容量、跨域与完整成本 |
 | MEM／记忆 | HMCELL3 整数 readout、冷加载与引用绑定 | 测真实查询容量、干扰、撤销及长期保持；现有零预测字段不能充作预测能力 |
-| PRED／预测 | 六类 mixed 状态语义；Gaussian 完整 owner/checkpoint、因果 forecast、概率转换及 hazard-prior 有限数值资格 | 原失败终态；prior 编辑后的同历史迁移与采用；T64 后有界迁移及新轨迹校准 |
+| PRED／预测 | 六类 mixed 状态语义；Gaussian 完整 owner/checkpoint、因果 forecast、概率转换及 hazard-prior 有限数值资格 | prior 编辑后的同历史迁移与采用；T64 后有界迁移及新轨迹校准 |
 | CTRL／控制 | native router、弃权、选中 child 执行、有限决策 oracle、NDU 接口 | 同预算选择性计算与多步查询；将预测、风险、费用和全部搜索成本统一到真实决策 |
 | ACT／行动 | prepare/infer/decide/commit、原截止时间和 durable receipt；收益保持整数算子；宽域含费 ACT R3 的 8,633 次固定 native 已完整验收 | B3／原生源工具链与 typed32B／96B 桥接；原行动 owner 的 FinalUse；同模型、同预测、同费用的真实调用链 |
 | VERIFY／验证 | 角色／metric profile、结构检查、独立评价和实际原件读回 | 冻结候选与测试口径，完整保持集和新任务集；评价规则与候选编辑面分离 |
@@ -50,7 +50,7 @@ R0 的 just ENOENT 失败仍保留，R1 只修隔离 PATH 与工具绑定。这�
 
 **完整状态接入 owner 已有实际工程资格。** 原 run `53261957837` / attempt 1 / job `164942795927` 成功，19 条原命令全部退出 0，4 项注册检查和 28 项精确选择测试通过。正式 B1/B2/B3 的编译器字节一致，原构建为 **193 模块＋2 平台组件**。792 是完整测试清单数，实际选择并通过的是 28 项，不把被过滤或 ignored 的用例计为通过。
 
-独立保存件 reader 完成 6,128 项检查，读取原 176 成员归档、2,370 件产品的完整 SHA／CRC、12 份源码守卫、5 份编译器守卫、全部原命令和 JUnit。最终 43 源的所有字节及 26 个旧文件前身另经 root 核对；此次合入 **17 新增、26 修改**。完整模型 1,712 B 与联合状态 17,584 B 一起进入 19,512 B Cell checkpoint，保持原 scope／objective／generation、请求身份、原 wait 及冷恢复。成功、迟到、取消和 lost-ACK 路径由这些固定用例覆盖；非零进程终态的 durable tag9 扩展单独推进。细节见[生产合入与资格](gaussian_owner_production_integration_r1/README_ZH.md)。
+独立保存件 reader 完成 6,128 项检查，读取原 176 成员归档、2,370 件产品的完整 SHA／CRC、12 份源码守卫、5 份编译器守卫、全部原命令和 JUnit。最终 43 源的所有字节及 26 个旧文件前身另经 root 核对；此次合入 **17 新增、26 修改**。完整模型 1,712 B 与联合状态 17,584 B 一起进入 19,512 B Cell checkpoint，保持原 scope／objective／generation、请求身份、原 wait 及冷恢复。成功、迟到、取消和 lost-ACK 路径由这些固定用例覆盖；非零进程终态的 durable tag9 扩展已在新的failure49原资格完成，详见3.13；两次原执行分别计量。细节见[生产合入与资格](gaussian_owner_production_integration_r1/README_ZH.md)。
 
 Gaussian 连续历史保管了原 seed→64 次实际状态传递，每一步使用上一真实输出，T64 后明确拒绝继续。独立科学面板涵盖 12 条固定结构轨迹、每条 64 步，两实现共 1,524 个 Fraction 比较、48 项拒绝和 1,560 个完整状态帧；它们是有限结构面板。
 
@@ -141,15 +141,31 @@ Gaussian 连续历史保管了原 seed→64 次实际状态传递，每一步使
 这些结果关闭了明确的参考与局部误差问题。尚须实现完整 HIA 新模型／ratio／frame 变换，并从原 owner 获取、核对与原子安装。任意结构可解析状态、无限次编辑、从新 prior 重跑旧历史的 bit 等价，均未由上述结论自动得到。
 
 
+### 3.13 原Gaussian失败终态：正式构建、真实原Child与生产合入通过
+
+[failure49生产合入](gaussian_failure_production_integration_r1/README_ZH.md)记录首次原run `53272484401` 的实际成功与完整工件。19原命令全部0，34项选择测试=Neuron23+worker11，另4注册检查；799完整清单中的763过滤与2ignored不计为通过。本次193模块+2平台组件和B1/B2/B3均实际构建，627843 B compiler三代SHA相同。
+
+实际49文件=32不变、11修改、6新增，只有17路径发生生产变化。完整原artifact154997137 B、2370产品payload和原控制已保管；独立reader的RESULT73444、OUTER73446、stdout73448为同一进程的递增检查数。原Child真实wait/reap和有效时钟确认后，失败记录进入同journal tag9，保持旧checkpoint、revision+1、缺测成本None；持久化先于worker完成态释放。取消请求或发送kill本身仍保持UNKNOWN。
+
+原SIGILL和spawn/drop固定路径已测，不能外推自然OOM或主机冷恢复。两个test ELF保留完整身份而非完整正文；CPUUsageNSec/MemoryPeak原值均未提供，保持未知。source-pair、学习迁移、模型采用、业务effect仍分别推进。
+
+### 3.14 先验编辑全历史数值界：R1证明与唯一有理控制通过
+
+[完整证明](gaussian_projective_history_r1/GAUSSIAN_PROJECTIVE_HISTORY_R1_ZH.md)及[实际记录](gaussian_projective_history_r1/PROJECTIVE_HISTORY_ACTUAL_R1_ZH.md)把R0局部误差扩展到完整历史。精确参照是实际RN prior products的归一化，固定ordered nodes、转移与emission字；B(0)=1、B(t)=4t-1，每次纯prior编辑增加3次projective舍入计数。与最终prior从头重放之间的距离不超过(2B(t)+3E)log((1+u)/(1-u))。
+
+合法lineage的每个前缀必须满足5E_s<=12+3s，actual RN ratio逐字位于[1/4,4]。唯一Fraction控制核对65个cursor共1443个合法整数对并通过；最大E64=40不允许提前把40次花在seed。最坏归一化相对误差显示1.3988810110277952e-13，TV上界3.497202527569488e-14；raw字另计总质量修正，相对界1.4277468096680533e-13。所有阈值以精确有理数检查。
+
+原命令exit0、stdout221 B、stderr0、原pidfd持有并reap、七源及协议前后逐字一致。实际包18成员103373 B已存Library；无新增native、模型、轨迹或owner调用。原helper正常数RNE语义仍是前提，不声称bit replay或任务收益；当前HIA候选保持one-edit，生产多编辑需原owner中的真实计数与逐前缀预算。
+
 ## 4. 当前尚在执行或待实测的具体项
 
 | 工作 | 可确认的当前状态 | 闭合条件 |
 | --- | --- | --- |
-| Gaussian 43 件 owner 接线 | 原 run `53261957837` attempt1 成功；28 选择测试、4 注册测试、19 原命令及 6,128 项独立保存件检查通过；`256a0330` 已合入 43 个生产文件，连同报告共 53 路径逐字回读一致 | 这一固定工程接线已闭合；部署、非零失败终态及学习迁移另列 |
-| Gaussian 失败终态扩展 | 已重绑定到 `256a0330` 的 Current120＋Gaussian43 生产树：32 文件不变、11 修改、6 新增，形成 49 文件；`09c20fd3` 推送资格化包，原 run `53272484401` attempt1 已完成准备步骤 1–14，步骤 15 的正式构建与 34 测试仍在运行，结果待收集 | 在同源 worker 中实际完成 34 项规定测试；原 Child 实际 wait 后，同 journal 记录 tag9、保留 checkpoint、未知成本不补零，持久化后才释放；当前未把 17 件扩展提升为生产通过 |
+| Gaussian 43 件 owner 接线 | 原 run `53261957837` attempt1 成功；28 选择测试、4 注册测试、19 原命令及 6,128 项独立保存件检查通过；`256a0330` 已合入 43 个生产文件，连同报告共 53 路径逐字回读一致 | 这一固定工程接线已闭合；非零失败终态见下一行，部署及学习迁移另列 |
+| Gaussian 失败终态扩展 | 原run `53272484401` attempt1成功，34精确测试+4注册、19命令、193+2正式模块及本次B1/B2/B3通过；完整原件与唯一独立reader已核，实际17路径合入生产 | 固定失败终态接线已闭合：真实wait和时钟、原journal tag9、完整旧checkpoint、未知成本None、持久化后释放；自然OOM、主机冷恢复及逃逸隔离不在这次资格内 |
 | 宽域含费 ACT | R3 `53272849816` attempt1、原 job、service、child、作业内数值读者与作业外原件读者均通过；8,591 成功＋39 Core 拒绝＋2 extent＋1 alias；完整 8,633 缓冲区与 redzones 均核验 | 固定 hosted-direct 数值／ABI 和该次真实终态已闭合；B3／原生源、生产 typed caller、业务 owner／effect 采用另列，R0/R1/R2 历史失败不变 |
 | F2 真实科学消费者 | 研究消费者真实闭环通过：revision 0→1 采用→2 回滚，12 个冷启动概率实际改变、回滚后完整输出恢复；两次 exact retry 和回滚后迟到 retry 均保持原回执语义，原件及终态已核 | 这一固定研究消费者链已闭合；原生 CellJournal／HIA owner 的真实采用、不同未来任务与全成本独立净收益仍各自待闭合 |
-| 非 Sparse 学习接面 | 一维 hazard prior 已有 402 native、D5 选择器已有 138 native；完整帧 prior 参考 R0 的 7 案／32 拒绝／148 路径／6 反演检查已实际通过；一次编辑的有限浮点界有源码推导及有理控制 | HIA 迁移原型、完整新模型／ratio 绑定、原 owner 原子安装；独立保持集、真实采用与新任务使用 |
+| 非 Sparse 学习接面 | 一维 hazard prior 已有 402 native、D5 选择器已有 138 native；完整帧 prior 参考 R0 的 7 案／32 拒绝／148 路径／6 反演检查已实际通过；全历史舍入界R1及1443个合法(cursor,E)常数控制已通过 | HIA 迁移原型、完整新模型／ratio 绑定、原 owner 原子安装；独立保持集、真实采用与新任务使用 |
 | Gaussian 当前状态与前驱导出 | 新 Gaussian 专用只读 6 文件候选已完整静审，沿原 File／apply_frame／witness 读取两完整 checkpoint，4 项结构测试已编写；Rust／native 实际执行为 0 | 在真实最新树合并模块接线并运行指定 Rust 资格；公开观察 DTO 不授予迁移或采用权限 |
 | 长期预测与模型迁移 | T64→T128 精确重投影参考通过，容量随历史增长 | 预算明确的 bounded migration、F64 数值资格、HIA 实现及原 owner 冷恢复 |
 | 端到端自主改进 | 局部算子、存储、原生和集成各有进展 | 不同任务实际消费新字节；扣除全部成本后的独立净收益；多代改进器效率证据 |
@@ -168,7 +184,7 @@ ACT R2 已保管原 artifact 26,980,930 B、123 成员以及内部原 ZIP 22,477
 
 ## 6. 架构与 HIA 下一顺序
 
-1. **原始执行事实闭合。** 先完成 Gaussian 同源 owner 的成功、迟到、取消及失败终态；保留原 invocation、request、完整状态、真实 wait 与成本。所有 UNKNOWN 只按原 operation 对账，避免重复派发。
+1. **原始执行事实闭合。** 已完成固定 Gaussian 同源 owner 的成功、迟到、取消及失败终态资格；下一步继续完整前驱导出与采用接线，保留原 invocation、request、完整状态、真实 wait 与成本。所有 UNKNOWN 只按原 operation 对账，避免重复派发。
 2. **纯数值接线。** 因果 forecast→概率域转换→同费用 ACT→收益保持，各步绑定同模型、同历史 cursor 和精确原字节。单独通过的算子接起来后仍要验证完整顺序与拒绝路径。
 3. **参数型学习。** 先接已资格化的一维 hazard prior 与 D5 候选接口，绑定完整 episode、参数坐标和原 outcome；按已完成的参考及误差界实现 HIA prior 迁移，保留完整历史含义，同时更新 frame 内最后一步条件归一化量、观测前预测和新模型 prior_sum；offset128 不是累计 Z，offset144 也不能照抄旧模型。相关四基 prior 再作为下一版本，具有 3 个自由参数及新的 34×33 joint 数值形状，不能继承当前 33×33 接口。参数编辑与状态变换同时验证。
 4. **原 owner 的独立选择与采用。** 候选生成、保持集与新任务评价分开；采用后必须让另一不同任务冷读新内容。所有搜索、失败、评价、部署、恢复与通信成本纳入目标。

@@ -15,6 +15,8 @@ use crate::cell_types::*;
 mod fence;
 #[path = "cell_owner_gaussian.rs"]
 mod gaussian;
+#[path = "cell_owner_gaussian_failure.rs"]
+mod gaussian_failure;
 
 struct Partition<K: CellKernelV1> {
     snapshot: CellOwnerSnapshotV1<K>,
@@ -22,6 +24,7 @@ struct Partition<K: CellKernelV1> {
     pending: Option<CellInferenceAdmissionV1<K>>,
     gaussian_pending: Option<crate::CellGaussianAdmissionV1<K>>,
     gaussian_receipts: Vec<crate::CellGaussianReceiptV1>,
+    gaussian_failures: Vec<crate::CellGaussianFailureReceiptV1>,
     external_gaussian: bool,
     fence: Option<crate::cell_fence::RetainedParentFenceV1>,
 }
@@ -53,6 +56,7 @@ impl<K: CellKernelV1> CellPartitionOwnerV1<K> {
                 || partition.snapshot.checkpoint.is_some()
                 || !partition.receipts.is_empty()
                 || !partition.gaussian_receipts.is_empty()
+                || !partition.gaussian_failures.is_empty()
             {
                 return Err(CellExecutionError::CommitConflict);
             }
@@ -117,6 +121,7 @@ impl<K: CellKernelV1> CellPartitionOwnerV1<K> {
             pending: None,
             gaussian_pending: None,
             gaussian_receipts: Vec::new(),
+            gaussian_failures: Vec::new(),
             external_gaussian: definition.native.gaussian_worker_binding().is_some(),
             fence: None,
         });
@@ -198,6 +203,10 @@ impl<K: CellKernelV1> CellPartitionOwnerV1<K> {
             .gaussian_receipts
             .iter()
             .any(|r| r.operation_id == admission.operation_id)
+            || partition
+                .gaussian_failures
+                .iter()
+                .any(|r| r.operation_id == admission.operation_id)
         {
             return Err(CellExecutionError::OperationConflict);
         }
@@ -224,7 +233,9 @@ impl<K: CellKernelV1> CellPartitionOwnerV1<K> {
         {
             return Err(CellExecutionError::InvalidInput);
         }
-        if partition.receipts.len() + partition.gaussian_receipts.len()
+        if partition.receipts.len()
+            + partition.gaussian_receipts.len()
+            + partition.gaussian_failures.len()
             >= self.max_receipts_per_partition
             || partition.snapshot.revision == u64::MAX
         {
@@ -289,7 +300,9 @@ impl<K: CellKernelV1> CellPartitionOwnerV1<K> {
         {
             return Err(CellExecutionError::OperationConflict);
         }
-        if partition.receipts.len() + partition.gaussian_receipts.len()
+        if partition.receipts.len()
+            + partition.gaussian_receipts.len()
+            + partition.gaussian_failures.len()
             >= self.max_receipts_per_partition
             || partition.snapshot.revision == u64::MAX
         {
@@ -419,7 +432,11 @@ impl<K: CellKernelV1> CellStateOwnerV1<K> for CellPartitionOwnerV1<K> {
             None if partition
                 .gaussian_receipts
                 .iter()
-                .any(|r| &r.operation_id == operation_id) =>
+                .any(|r| &r.operation_id == operation_id)
+                || partition
+                    .gaussian_failures
+                    .iter()
+                    .any(|r| &r.operation_id == operation_id) =>
             {
                 Err(CellExecutionError::OperationConflict)
             }
@@ -501,7 +518,11 @@ impl<K: CellKernelV1> CellStateOwnerV1<K> for CellPartitionOwnerV1<K> {
             None if partition
                 .gaussian_receipts
                 .iter()
-                .any(|r| &r.operation_id == operation_id) =>
+                .any(|r| &r.operation_id == operation_id)
+                || partition
+                    .gaussian_failures
+                    .iter()
+                    .any(|r| &r.operation_id == operation_id) =>
             {
                 Err(CellExecutionError::OperationConflict)
             }

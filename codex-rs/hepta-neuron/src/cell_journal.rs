@@ -54,6 +54,8 @@ pub use readback::CellOwnerJournalReadbackV1;
 
 #[path = "cell_journal_gaussian.rs"]
 mod gaussian;
+#[path = "cell_journal_gaussian_failure.rs"]
+mod gaussian_failure;
 #[path = "cell_gaussian_worker_port.rs"]
 mod gaussian_worker;
 #[path = "cell_journal_genesis.rs"]
@@ -64,8 +66,10 @@ mod pair_clone;
 mod phase_clone;
 #[path = "cell_journal_phase_forecast.rs"]
 mod phase_forecast;
+pub use gaussian_worker::CellGaussianFailureSettlementV1;
 pub use gaussian_worker::CellGaussianHostClockV1;
 pub use gaussian_worker::CellGaussianSettlementV1;
+pub use gaussian_worker::CellGaussianTerminalSettlementV1;
 pub use gaussian_worker::CellGaussianWorkerPortV1;
 pub use gaussian_worker::CellGaussianWorkerReadbackV1;
 

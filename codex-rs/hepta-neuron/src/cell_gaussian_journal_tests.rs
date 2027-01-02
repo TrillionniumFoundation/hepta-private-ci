@@ -594,3 +594,6 @@ fn linked_observe_fixture_commits_full_state_and_reopen_derives_the_next_request
         reopened.checkpoint
     );
 }
+
+#[path = "cell_gaussian_failure_tests.rs"]
+mod failure;

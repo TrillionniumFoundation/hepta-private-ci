@@ -60,6 +60,26 @@ pub trait CellGaussianWorkerPortV1 {
         admission: &'a CellGaussianAdmissionV1<CellGaussianKernelV1>,
     ) -> impl Future<Output = Result<Option<CellGaussianWorkerReadbackV1>, CellExecutionError>> + Send + 'a;
 
+    /// Missing failure capability remains UNKNOWN. Cancellation alone is not
+    /// a failed terminal; only original completed wait/reap may supply one.
+    fn read_terminal_failure<'a>(
+        &'a mut self,
+        _admission: &'a CellGaussianAdmissionV1<CellGaussianKernelV1>,
+    ) -> impl Future<
+        Output = Result<Option<crate::CellGaussianWorkerFailureReadbackV1>, CellExecutionError>,
+    > + Send
+    + 'a {
+        async { Ok(None) }
+    }
+
+    /// Called only with this journal's durable failed-computation receipt.
+    fn release_failure_receipt<'a>(
+        &'a mut self,
+        _receipt: &'a crate::CellGaussianFailureReceiptV1,
+    ) -> impl Future<Output = Result<(), CellExecutionError>> + Send + 'a {
+        async { Err(CellExecutionError::OwnerUnavailable) }
+    }
+
     fn release_receipt<'a>(
         &'a mut self,
         receipt: &'a CellGaussianReceiptV1,
@@ -170,5 +190,99 @@ impl<W: AnchorWitnessStore> CellOwnerJournalV1<W, CellGaussianKernelV1> {
             return Err(CellExecutionError::ModelBindingMismatch);
         }
         Ok(())
+    }
+}
+
+#[derive(Debug)]
+pub struct CellGaussianFailureSettlementV1 {
+    pub receipt: crate::CellGaussianFailureReceiptV1,
+    pub worker_release_error: Option<CellExecutionError>,
+}
+
+/// Either kind is a computation fact with DENY_ALL, never a business ACK.
+#[derive(Debug)]
+pub enum CellGaussianTerminalSettlementV1 {
+    Normal(CellGaussianSettlementV1),
+    Failed(CellGaussianFailureSettlementV1),
+}
+
+impl<W: AnchorWitnessStore> CellOwnerJournalV1<W, CellGaussianKernelV1> {
+    /// Same original admission and one dispatch, now able to settle a proven
+    /// failed Child. An unknown/missing terminal still leaves pending intact.
+    pub async fn execute_gaussian_terminal_with_worker(
+        &mut self,
+        input: CellGaussianInputV1,
+        port: &mut impl CellGaussianWorkerPortV1,
+    ) -> Result<CellGaussianTerminalSettlementV1, CellExecutionError> {
+        self.check_gaussian_port(&input.scope, port)?;
+        if port.cancelled() {
+            return Err(CellExecutionError::StateTransitionRejected);
+        }
+        let dispatch = self.admit_gaussian_checked(input, || port.now_micros())?;
+        let admission = dispatch.admission().clone();
+        port.dispatch(dispatch).await?;
+        self.reconcile_gaussian_terminal_with_worker(
+            &admission.input().scope,
+            &admission.input().operation_id,
+            admission.semantic_digest(),
+            port,
+        )
+        .await
+    }
+
+    /// Inspect the original completion only. This method contains no dispatch,
+    /// inference or retry. A normal frame always keeps its original route.
+    pub async fn reconcile_gaussian_terminal_with_worker(
+        &mut self,
+        scope: &CellScopeV1,
+        operation: &StableId,
+        semantic: Digest32,
+        port: &mut impl CellGaussianWorkerPortV1,
+    ) -> Result<CellGaussianTerminalSettlementV1, CellExecutionError> {
+        self.check_gaussian_port(scope, port)?;
+        if let Some(receipt) = self.gaussian_failure_receipt(scope, operation, semantic)? {
+            let worker_release_error = port.release_failure_receipt(&receipt).await.err();
+            return Ok(CellGaussianTerminalSettlementV1::Failed(
+                CellGaussianFailureSettlementV1 {
+                    receipt,
+                    worker_release_error,
+                },
+            ));
+        }
+        match self
+            .reconcile_gaussian_with_worker(scope, operation, semantic, port)
+            .await
+        {
+            Ok(normal) => return Ok(CellGaussianTerminalSettlementV1::Normal(normal)),
+            Err(CellExecutionError::InferencePending) => {}
+            Err(error) => return Err(error),
+        }
+        let admission = self
+            .pending_gaussian(scope)?
+            .ok_or(CellExecutionError::InferenceNotAdmitted)?;
+        if &admission.input().operation_id != operation || admission.semantic_digest() != semantic {
+            return Err(CellExecutionError::OperationConflict);
+        }
+        let observation = port
+            .read_terminal_failure(&admission)
+            .await?
+            .ok_or(CellExecutionError::InferencePending)?;
+        let now = port.now_micros()?;
+        let receipt = self.record_gaussian_failure(
+            scope,
+            operation,
+            semantic,
+            crate::cell_gaussian_failure_types::ReturnedGaussianFailureV1 { observation },
+            now,
+        )?;
+        // Durable acknowledgement precedes release; a release error does not
+        // discard the receipt or authorize another invocation.
+        let worker_release_error = port.release_failure_receipt(&receipt).await.err();
+        Ok(CellGaussianTerminalSettlementV1::Failed(
+            CellGaussianFailureSettlementV1 {
+                receipt,
+                worker_release_error,
+            },
+        ))
     }
 }

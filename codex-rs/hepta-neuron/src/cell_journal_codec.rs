@@ -23,6 +23,8 @@ pub(crate) const MAX_FRAME_BYTES: usize = 131_072;
 
 #[path = "cell_gaussian_journal_codec.rs"]
 pub(crate) mod gaussian;
+#[path = "cell_gaussian_failure_codec.rs"]
+pub(crate) mod gaussian_failure;
 
 pub(crate) fn encode_commit<K: CellKernelV1>(
     index: usize,
@@ -195,6 +197,9 @@ pub(crate) fn apply_record<K: CellKernelV1>(
     specs: &[CellJournalPartitionV1<K>],
     owner: &mut CellPartitionOwnerV1<K>,
 ) -> Result<(), CellExecutionError> {
+    if bytes.first() == Some(&gaussian_failure::FAILURE_TAG) {
+        return gaussian_failure::apply(bytes, specs, owner);
+    }
     if matches!(
         bytes.first(),
         Some(&gaussian::ADMISSION_TAG) | Some(&gaussian::RETURN_TAG)

@@ -225,6 +225,54 @@ impl CellGaussianWorkerPortV1 for GaussianPairwiseCellPortV1 {
         }))
     }
 
+    async fn read_terminal_failure<'a>(
+        &'a mut self,
+        admission: &'a CellGaussianAdmissionV1<CellGaussianKernelV1>,
+    ) -> Result<Option<codex_hepta_neuron::CellGaussianWorkerFailureReadbackV1>, CellExecutionError>
+    {
+        let state = self.worker.prepared.completion.lock().await;
+        let Completion::Complete(attempt) = &*state else {
+            return Ok(None);
+        };
+        let binding = attempt
+            .cell_binding
+            .as_ref()
+            .ok_or(CellExecutionError::ModelBindingMismatch)?;
+        if binding.invocation_digest != admission.invocation_digest()
+            || attempt.observation.request_digest
+                != Digest32::of_bytes(admission.request().as_bytes())
+        {
+            return Err(CellExecutionError::OperationConflict);
+        }
+        self.retained_failure(attempt)
+    }
+
+    async fn release_failure_receipt<'a>(
+        &'a mut self,
+        receipt: &'a codex_hepta_neuron::CellGaussianFailureReceiptV1,
+    ) -> Result<(), CellExecutionError> {
+        if receipt.worker_binding() != self.binding() {
+            return Err(CellExecutionError::ModelBindingMismatch);
+        }
+        let mut state = self.worker.prepared.completion.lock().await;
+        match &*state {
+            Completion::Ready => return Ok(()),
+            Completion::Complete(attempt) => {
+                let original = self
+                    .retained_failure(attempt)?
+                    .ok_or(CellExecutionError::InferencePending)?;
+                if &original != receipt.observation() {
+                    return Err(CellExecutionError::OperationConflict);
+                }
+            }
+            Completion::Running | Completion::Unresolved => {
+                return Err(CellExecutionError::InferencePending);
+            }
+        }
+        *state = Completion::Ready;
+        Ok(())
+    }
+
     async fn release_receipt<'a>(
         &'a mut self,
         receipt: &'a CellGaussianReceiptV1,
@@ -267,6 +315,82 @@ impl CellGaussianWorkerPortV1 for GaussianPairwiseCellPortV1 {
         }
         *state = Completion::Ready;
         Ok(())
+    }
+}
+
+impl GaussianPairwiseCellPortV1 {
+    fn retained_failure(
+        &self,
+        attempt: &GaussianPairwiseWorkerAttemptV1,
+    ) -> Result<Option<codex_hepta_neuron::CellGaussianWorkerFailureReadbackV1>, CellExecutionError>
+    {
+        use GaussianPairwiseWorkerErrorV1 as Error;
+        use codex_hepta_neuron::CellGaussianChildTerminationV1 as Termination;
+        use codex_hepta_neuron::CellGaussianFailureReasonV1 as Reason;
+        use codex_hepta_neuron::CellGaussianWorkerFailureReadbackV1;
+
+        let facts = &attempt.observation;
+        // Cancellation, kill-sent, missing IO and a PID alone prove no terminal.
+        // A complete normal frame must stay on its original normal-return route.
+        if attempt.normal_return().is_some() || !facts.reaped {
+            return Ok(None);
+        }
+        let Some(child_pid) = facts.child_pid.filter(|pid| *pid != 0) else {
+            return Ok(None);
+        };
+        let termination = match (facts.exit_code, facts.signal) {
+            (Some(code), None) => match u8::try_from(code) {
+                Ok(code) => Termination::ExitCode(code),
+                Err(_) => return Ok(None),
+            },
+            (None, Some(signal)) if signal > 0 => match u8::try_from(signal) {
+                Ok(signal) => Termination::UnixSignal(signal),
+                Err(_) => return Ok(None),
+            },
+            _ => return Ok(None),
+        };
+        let reason = match &attempt.result {
+            Err(Error::Cancelled) => Reason::Cancelled,
+            Err(Error::Deadline) => Reason::Deadline,
+            Err(Error::Io(_)) => Reason::Io,
+            Err(Error::ChildExit) => Reason::ChildExit,
+            Err(Error::Output(_)) => Reason::InvalidOutput,
+            Ok(_) | Err(Error::Unreaped | Error::PreviousCompletionPending | Error::Task(_)) => {
+                return Ok(None);
+            }
+        };
+        let binding = attempt
+            .cell_binding
+            .as_ref()
+            .ok_or(CellExecutionError::ModelBindingMismatch)?;
+        if binding.archive_digest != self.archive_digest
+            || facts.executable_digest != self.worker.prepared.digest
+            || facts.stdout_bytes != attempt.failure_stdout_prefix.len()
+            || facts.stdout_digest != Digest32::of_bytes(&attempt.failure_stdout_prefix)
+            || facts.stdout_bytes > codex_hepta_neuron::GAUSSIAN_PAIRWISE_FRAME_BYTES_V1 + 1
+            || facts.stderr.len() > 4097
+        {
+            return Err(CellExecutionError::ModelBindingMismatch);
+        }
+        Ok(Some(CellGaussianWorkerFailureReadbackV1 {
+            invocation_digest: binding.invocation_digest,
+            request_digest: facts.request_digest,
+            worker_digest: facts.executable_digest,
+            archive_digest: binding.archive_digest,
+            completed_at_micros: binding.completed_at_micros.clone()?,
+            cost: CellGaussianWorkerCostV1 {
+                elapsed_micros: u64::try_from(facts.elapsed_nanos / 1000)
+                    .map_err(|_| CellExecutionError::CapacityExceeded)?,
+                cpu_micros: None,
+                peak_resident_bytes: None,
+            },
+            child_pid,
+            termination,
+            reason,
+            cleanup_signal_sent: facts.cleanup_signal_sent,
+            stdout_prefix: attempt.failure_stdout_prefix.clone().into_boxed_slice(),
+            stderr_prefix: facts.stderr.clone().into_boxed_slice(),
+        }))
     }
 }
 
