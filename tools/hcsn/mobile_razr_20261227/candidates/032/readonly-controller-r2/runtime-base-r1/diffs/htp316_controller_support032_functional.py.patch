@@ -1,0 +1,73 @@
+--- baseline/htp316_controller_support.py
++++ controller/htp316_controller_support032_functional.py
+@@ -8,11 +8,11 @@
+ import json
+ import re
+ 
+-PROTOCOL = "hepta.ordinary-owned-ui.htp316-027.v1"
++PROTOCOL = 'hepta.ordinary-owned-ui.htp316-032-functional.cohort1.v1'
+ ROUTE = "hepta.htp316.controller-evidence-route.v1"
+-BINDING_SCHEMA = "hepta.027-htp316-controller-product-binding.v1"
+-VERSION_CODE = 568766027
+-VERSION_NAME = "0.568766027.0-hcsn-local-bg"
++BINDING_SCHEMA = 'hepta.032-functional-controller-product-binding.v1'
++VERSION_CODE = 568766032
++VERSION_NAME = '0.568766032.0-hcsn-local-bg'
+ APP_PACKAGE = "org.trillionnium.hepta.local"
+ APP_UID = 10481
+ PROFILE = "hepta-leased-stem-htp-fp32-f64-state316-notally"
+@@ -55,7 +55,7 @@
+     fields = {"schema", "controller_protocol", "controller_evidence_route", "product",
+               "deployment", "model_payloads", "source_requirements", "build_evidence",
+               "signature_verification", "installation_observed", "phone_execution_observed",
+-              "business_success_claimed"}
++              "business_success_claimed", "functional_successor"}
+     need(type(value) is dict and set(value) == fields and digest(expected_sha256),
+          "ACTUAL_SIGNED_PRODUCT_BINDING_REQUIRED")
+     need(hashlib.sha256(encoded(value)).hexdigest() == expected_sha256, "PRODUCT_BINDING_BYTES_CHANGED")
+@@ -104,7 +104,45 @@
+          and stderr["bytes"] >= 0 and digest(stderr["sha256"]), "SIGNATURE_STDERR_IDENTITY")
+     need(all(value[key] is False for key in ("installation_observed", "phone_execution_observed", "business_success_claimed")),
+          "BUILD_BINDING_IS_NOT_DEVICE_OR_BUSINESS_PROOF")
++    require_functional_successor(value)
+     return value
++
++
++def require_functional_successor(value):
++    successor=value['functional_successor']
++    need(type(successor) is dict and set(successor)=={'schema','parent_native_product','parent_binding_sha256',
++         'parent028_apk','parent029_apk','parent030_apk','build_parent031_apk','native_build_evidence_is_inherited','proof'}
++         and successor['schema']=='hepta.032-functional-native-inheritance.v1'
++         and successor['parent_binding_sha256']=='40cc7e808c5d1ee5a56a2a5cf331450836fbb02cc68ced0eff86e91e29edc835'
++         and successor['native_build_evidence_is_inherited'] is True,'EXACT_FUNCTIONAL_SUCCESSOR')
++    need(successor['parent_native_product']=={'package':APP_PACKAGE,'version_code':568766027,
++         'version_name':'0.568766027.0-hcsn-local-bg','apk':{'bytes':110207648,
++         'sha256':'7a465f43e4a677e1f1f563c0eeb3a5204182affc8d82c21c0ef34d738c873e50'}}
++         and successor['parent028_apk']=={'bytes':110207648,
++         'sha256':'dd2848d9c394215dfc5b36f700cd287d63047f77d4f6b2959fbffd125a15d6c8'}
++         and successor['parent029_apk']=={'bytes': 110207648, 'sha256': '6ebcc7a230780d3477c1f94565c68c01d211fcb4c9077f3379d9445b355fd1f4'}
++         and successor['parent030_apk']=={'bytes': 110211744, 'sha256': 'ea52b9b2f5628439a23918e371bb3275d4bce68a83a4e161bd45e1213649176e'}
++         and successor['build_parent031_apk']=={'bytes': 110215840, 'sha256': 'bfae992185e38318809f70cf5a29f9c5eefe6339e4ca6df7c204858a8da7f6da'},'EXACT_PARENT_LINEAGE')
++    proof=successor['proof']
++    need(hashlib.sha256(encoded(proof)).hexdigest()=='e292a408adc29ed185f51ca8a1108c08caff1c1a42620ddeaced39be804eb70e'
++         and proof['schema']=='hepta.functional032.readonly-successor-proof.v1' and proof['passed'] is True,
++         'FROZEN_ACTUAL_FUNCTIONAL_PACKAGE_PROOF')
++    need(proof['product']==value['product'] and proof['functional_scope']['scope']=='FUNCTIONAL_EXPLICIT_READONLY_CUSTODY_AND_ERROR_EVIDENCE'
++         and value['product']['apk']=={'bytes': 110232224, 'sha256': '7b12bdeb85afb65175d817ae82ad7d62e8986b5562f7be5f2f943a2102721905'},'ACTUAL_FUNCTIONAL032_PRODUCT')
++    def short_ref(ref):
++        need(type(ref) is dict and set(ref)=={'path','bytes','sha256'}
++             and type(ref['path']) is str and ref['path'].startswith('/'),'ABSOLUTE_ACTUAL_REFERENCE')
++        return pin({key:ref[key] for key in ('bytes','sha256')})
++    refs=proof['actual_refs'];evidence=value['build_evidence'];verify=proof['signature_verification']
++    need(short_ref(refs['signed_apk'])==value['product']['apk']
++         and short_ref(refs['build_result'])==evidence['unsigned_build_result']
++         and short_ref(refs['build_complete'])==evidence['unsigned_build_complete']
++         and short_ref(proof['payload_manifest_pin'])==evidence['signed_apk_payloads'],'ACTUAL032_EVIDENCE_JOIN')
++    identity=proof['build_identity_pin']
++    need(set(identity)=={'entry','bytes','sha256'} and identity['entry']=='assets/hepta-build-identity.json'
++         and pin({k:identity[k] for k in ('bytes','sha256')})==evidence['build_identity'],'FUNCTIONAL_BUILD_IDENTITY')
++    need(all(verify[k]==value['signature_verification'][k] for k in ('stdout','stderr','exit_code','timed_out','apk_sha256'))
++         and short_ref(verify['tool'])==value['signature_verification']['tool'],'EXACT_ORIGINAL_SIGNATURE_EVIDENCE')
+ 
+ 
+ def product(value, expected_sha256):

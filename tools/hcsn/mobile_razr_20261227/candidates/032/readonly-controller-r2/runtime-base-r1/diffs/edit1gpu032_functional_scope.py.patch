@@ -1,0 +1,24 @@
+--- baseline/edit1gpu027_scope.py
++++ controller/edit1gpu032_functional_scope.py
+@@ -8,16 +8,15 @@
+ import math
+ import re
+ 
+-PROTOCOL = "hepta.ordinary-owned-ui.edit1gpu-027.cohort1.v1"
+-ROUTE = "hepta.edit1gpu.jd-ctrip-cohort1-evidence-route.v1"
+-START_PROTOCOL = "hepta.ordinary-start-attempt-edit1gpu-027.cohort1.v1"
++PROTOCOL = 'hepta.ordinary-owned-ui.edit1gpu-032-functional.cohort1.v1'
++ROUTE = 'hepta.edit1gpu.jd-ctrip-032-functional-cohort1-evidence-route.v1'
++START_PROTOCOL = 'hepta.ordinary-start-attempt-edit1gpu-032-functional.cohort1.v1'
+ PROFILE = "hepta-hcsn-razr-edit1-gles"
+ PACKAGES = ("com.jingdong.app.mall", "ctrip.android.view")
+ APP_PACKAGE = "org.trillionnium.hepta.local"
+ MAIN_VD_MODE = "ordinary_main_vd_v1"
+-PRODUCT = {"version_code": 568766027, "version_name": "0.568766027.0-hcsn-local-bg",
+-           "apk_sha256": "7a465f43e4a677e1f1f563c0eeb3a5204182affc8d82c21c0ef34d738c873e50"}
+-PRODUCT_SOURCE_SHA = "40cc7e808c5d1ee5a56a2a5cf331450836fbb02cc68ced0eff86e91e29edc835"
++PRODUCT = {'version_code': 568766032, 'version_name': '0.568766032.0-hcsn-local-bg', 'apk_sha256': '7b12bdeb85afb65175d817ae82ad7d62e8986b5562f7be5f2f943a2102721905'}
++PRODUCT_SOURCE_SHA = 'ec2b4c260bbacab5047edbeb75c73b9d1c3a64fa31a7f6f649831106d64ff07f'
+ RUNTIME = {"schema": "hepta.local-runtime.hcsn.v1", "model_profile": PROFILE,
+            "compute": "gpu", "checkpoint_sha256": "cf801d92029d8d346abf6cd53b22356f80ce48cff913738292f02db0a2a1aced",
+            "edit_epoch": 1, "feature_abi": "hepta.razr.hcsn.features32.v1",
