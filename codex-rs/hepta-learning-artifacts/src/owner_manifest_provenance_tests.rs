@@ -159,14 +159,25 @@ fn provenance_round_trips_full_supported_lineage_and_exact_projection() {
     let bytes = encode(&checked).fixture("encode full original manifest");
     assert!(bytes.len() > MAX_SMALL_RECORD_BYTES);
     assert_eq!(
-        decode(&bytes, &checked.compatibility_manifest()).fixture("read exact full preimage"),
+        decode(
+            &bytes,
+            &checked
+                .compatibility_manifest()
+                .fixture("compatible manifest")
+        )
+        .fixture("read exact full preimage"),
         checked
     );
     let other =
         crate::validate_artifact_manifest_v2(manifest(), /*now*/ 20).fixture("other manifest");
     assert!(matches!(
-        decode(&bytes, &other.compatibility_manifest())
-            .fixture_error("a distinct legitimate object is not this projection"),
+        decode(
+            &bytes,
+            &other
+                .compatibility_manifest()
+                .fixture("other compatible manifest")
+        )
+        .fixture_error("a distinct legitimate object is not this projection"),
         ArtifactOwnerHostError::ManifestProvenanceMismatch
     ));
 }

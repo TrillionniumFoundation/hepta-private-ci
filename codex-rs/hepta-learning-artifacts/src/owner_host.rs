@@ -556,6 +556,8 @@ impl LearningArtifactOwnerHost {
         {
             return Err(ArtifactOwnerHostError::WriterLeaseContext);
         }
+        // Reject an unrepresentable parent set before persisting Prepared.
+        admission.validated_manifest.compatibility_manifest()?;
         let transaction = ArtifactPublicationTransactionV1::begin(
             operation_id,
             admission,
@@ -595,7 +597,7 @@ impl LearningArtifactOwnerHost {
         .map_err(|_| ArtifactOwnerHostError::InternalInvariant)?;
         Ok(registry.append(ArtifactEvent::Register {
             event_id,
-            manifest: admission.validated_manifest.compatibility_manifest(),
+            manifest: admission.validated_manifest.compatibility_manifest()?,
         })?)
     }
 
@@ -624,6 +626,11 @@ impl LearningArtifactOwnerHost {
     ) -> Result<PathBuf, ArtifactOwnerHostError> {
         self.require_no_pending_dataset_revocation()?;
         self.require_current_writer(now)?;
+        transaction
+            .intent()
+            .admission
+            .validated_manifest
+            .compatibility_manifest()?;
         let manifest = &transaction.intent().admission.validated_manifest.manifest;
         let relative = PathBuf::from("payloads").join(format!(
             "{}-{}.bin",
@@ -733,6 +740,11 @@ impl LearningArtifactOwnerHost {
     ) -> Result<RegistryHeadWitnessReceipt, ArtifactOwnerHostError> {
         self.require_no_pending_dataset_revocation()?;
         self.require_current_writer(now)?;
+        transaction
+            .intent()
+            .admission
+            .validated_manifest
+            .compatibility_manifest()?;
         let current = self.discover_current_head(now)?;
         let expected_predecessor = transaction.intent().expected_registry_predecessor_head;
         let requirement = match current.as_ref() {
@@ -840,6 +852,11 @@ impl LearningArtifactOwnerHost {
     ) -> Result<crate::ArtifactPublicationReceiptV1, ArtifactOwnerHostError> {
         self.require_no_pending_dataset_revocation()?;
         self.require_current_writer(now)?;
+        transaction
+            .intent()
+            .admission
+            .validated_manifest
+            .compatibility_manifest()?;
         let current = self
             .discover_current_head(now)?
             .ok_or(ArtifactOwnerHostError::CurrentHeadConflict)?;
@@ -1053,6 +1070,11 @@ impl LearningArtifactOwnerHost {
         now: u64,
     ) -> Result<ArtifactPublicationTransactionV1, ArtifactOwnerHostError> {
         self.require_current_writer(now)?;
+        snapshot
+            .intent
+            .admission
+            .validated_manifest
+            .compatibility_manifest()?;
         let recovery = self
             .recover_publication(&snapshot.intent.operation_id)?
             .ok_or(ArtifactOwnerHostError::CheckpointMissing)?;
@@ -1599,6 +1621,7 @@ pub enum ArtifactOwnerHostError {
     DatasetRevocation(crate::DatasetRevocationError),
     ManifestProvenanceMissing,
     ManifestProvenanceMismatch,
+    UnsupportedCompatibilityLineage,
     ParameterShards(crate::PftParameterShardErrorV1),
     ShardedPayloadRequired,
     LegacyShardedCheckpoint,

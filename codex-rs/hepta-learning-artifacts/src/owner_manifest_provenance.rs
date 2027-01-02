@@ -18,7 +18,8 @@ impl LearningArtifactOwnerHost {
         registry: &ArtifactRegistry,
     ) -> Result<(), ArtifactOwnerHostError> {
         let value = &transaction.intent().admission.validated_manifest;
-        if registry.manifest(&value.manifest.artifact_id) != Some(&value.compatibility_manifest()) {
+        if registry.manifest(&value.manifest.artifact_id) != Some(&value.compatibility_manifest()?)
+        {
             return Err(ArtifactOwnerHostError::ManifestProvenanceMismatch);
         }
         let bytes = encode(value)?;
