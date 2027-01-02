@@ -1,0 +1,66 @@
+{
+  "schema": "hepta.saved-test-ndu-input.v1",
+  "status": "ROOT_REVIEWED_ACTUAL_BINDING",
+  "normal_provenance_review": "ROOT_REVIEWED_COMPLETE_ORIGINALS",
+  "objective": {
+    "objective_family": "global_terminal_empirical_quality",
+    "law": "uniform_34_test_windows_camel17_goat17",
+    "payoff": "minus_one_quarter_minus_observed_delivered_FP32_MSE",
+    "beta": {
+      "numerator": "1",
+      "denominator": "4"
+    },
+    "d": {
+      "numerator": "1",
+      "denominator": "1"
+    },
+    "includes_computation_fees": false,
+    "recursive_H36_objective": false
+  },
+  "inputs": {
+    "producer_result": {
+      "bytes": 62169,
+      "sha256": "87ae1d7aeb4ffc3b426b63181cdcb567a55bd550bc94aab3affe54b02b173f21"
+    },
+    "producer_owner": {
+      "bytes": 14944,
+      "sha256": "24393a687412b17490d12e6a3afddc1cca8d55da560460e88697b6bc9c3bd4cf"
+    },
+    "producer_freeze": {
+      "bytes": 2631,
+      "sha256": "8f7f757e5d3043e18e8e5ba2f20ce55d6b75187727f55981a00c2505e620c6b7"
+    },
+    "frozen_policy": {
+      "bytes": 2179,
+      "sha256": "daf75be106c767501337e68022de8409059aa28373215e7ea19f04aa78da0e62"
+    },
+    "science_stdout": {
+      "bytes": 197,
+      "sha256": "3e80d4e0bf9f44a887d02d20827571e1a4b7cbcd0fc71b63627b7a00c74a61c3"
+    },
+    "science_stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "normal_provenance": {
+      "bytes": 106637,
+      "sha256": "497f5b036ce81a6b33a399f66add9255e3601ba490d72cc48288bee7bd1faf53"
+    }
+  },
+  "producer_origin": {
+    "host": "rog",
+    "job_id": "1a2d4521516-5600-3b04",
+    "request_digest": "aefda0224fa14bba77111ab57710c5a61d183ba2255adf2a42db5850006c98dd",
+    "metadata_packet": {
+      "git_blob": "ef190deac0201a06b126bc3f0f547d6720b8b111",
+      "bytes": 225717,
+      "sha256": "164b9b9ea49ec41f618d93949b276b303dc2552e192097459d53a3d03e9d56a0"
+    },
+    "root_review": {
+      "bytes": 1379,
+      "sha256": "593616a736ff3804096661a838ab46491177bee25ae3c5b57cba0cd386aae932",
+      "original_content": "{\n  \"schema\": \"hepta.fixed-video-test.actual-root-review.v1\",\n  \"status\": \"NORMAL_AND_SAVED_METADATA_ACCEPTED\",\n  \"job\": \"1a2d4521516-5600-3b04\",\n  \"h_exit_code\": 0,\n  \"normal_streams_complete\": true,\n  \"normal_output_durable\": true,\n  \"scientific_launches\": 1,\n  \"child_quiescent\": true,\n  \"source_all15_identical\": true,\n  \"four_bound_inputs_identical\": true,\n  \"all12_parameter_tensors_identical\": true,\n  \"source_freeze\": {\n    \"bytes\": 2631,\n    \"sha256\": \"8f7f757e5d3043e18e8e5ba2f20ce55d6b75187727f55981a00c2505e620c6b7\"\n  },\n  \"result\": {\n    \"bytes\": 62169,\n    \"sha256\": \"87ae1d7aeb4ffc3b426b63181cdcb567a55bd550bc94aab3affe54b02b173f21\"\n  },\n  \"owner\": {\n    \"bytes\": 14944,\n    \"sha256\": \"24393a687412b17490d12e6a3afddc1cca8d55da560460e88697b6bc9c3bd4cf\"\n  },\n  \"normal_provenance\": {\n    \"bytes\": 106637,\n    \"sha256\": \"497f5b036ce81a6b33a399f66add9255e3601ba490d72cc48288bee7bd1faf53\"\n  },\n  \"binary_artifacts_full_retrieval\": \"PENDING\",\n  \"NDU_evaluation\": \"PENDING\",\n  \"reviewer_comparison_error\": {\n    \"original\": \"source/input/parameter identity mismatch from JSON.stringify order-sensitive comparison; inspecting fields before any science follow-up\",\n    \"resolution\": \"Only object property order differed between the source manifest and the sorted-key owner record; all 15 ordered path/size/hash triples match exactly. No scientific change or replay.\"\n  }\n}\n"
+    },
+    "frozen_policy_blob": "235ff48eabdb1b89064a9177a9a54089453ca270"
+  }
+}
