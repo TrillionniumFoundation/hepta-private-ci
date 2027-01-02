@@ -6,6 +6,9 @@ use pretty_assertions::assert_eq;
 type Run = CellPopulationRunV1<FileAnchorWitnessStore, Kernel>;
 const VALUE: &[u8] = include_bytes!("../fixtures/phase_pair_gate_value_v1.json");
 
+#[path = "cell_population_pair_clone_rejection_tests.rs"]
+mod rejection;
+
 fn parent_run(fixture: &Fixture, source: &Spec) -> Run {
     checked(Run::open_with_kernel(
         fixture.file(JOURNAL), fixture.witness(), vec![source.clone()], /*max_records*/ 64,
