@@ -1,6 +1,6 @@
 # Hepta Cell 系统：当前实现、研究判断与下一闭合点
 
-**会话日期：2026-12-31，America/New_York。** 原执行 UTC 时间完整保留，部分为 2027-01-02。Gaussian 43 件、failure49 的 17 件及 combined19 实际格式末态均已晋升生产，19 件提交为 `dcf5832b31b24b0d8463a5d5b29901f5515d0f44`。prior reference R2 与独立 reader R1 已通过；78 次 native 首次 run `53306869636` 已失败：汇编与 verifier 返回后，scalar-entrypoint 空集合断言拒绝；原计数为机器码编译、链接、native 调用均0。830成员原ZIP已回收并全量CRC/SHA核对。48 源／52 项首次 run `53306869735` 在原scoped_fix退出101：仅测试用重导出被移除，随后lib test E0432；52项测试0。其完整原件和实际partial fix末态已核，新R1仅修复带cfg(test)的重导出并进入独立资格。R67已发布artifact-selection五源／20项R1（run53310246382）与ACT preparation R1（run53310246420）；旧R0失败完整保留，新任务尚无完整资格验收。selection capture 的九场景机械回归通过，ACT 链接的40场景机械R2通过。近期 HCSN 恒定策略五场景原费用优化、PRED 原 crate／执行器修复及其193模块HIA feature后继分别有新的已发布结果，保留它们的限定范围。历史小节保留当时事实，当前状态以本段与第4节为准。
+**会话日期：2026-12-31，America/New_York。** 原执行 UTC 时间完整保留，部分为 2027-01-02。Gaussian 43 件、failure49 的 17 件及 combined19 实际格式末态均已晋升生产，19 件提交为 `dcf5832b31b24b0d8463a5d5b29901f5515d0f44`。prior reference R2 与独立 reader R1 已通过；78 次 native 首次 run `53306869636` 已失败：汇编与 verifier 返回后，scalar-entrypoint 空集合断言拒绝；原计数为机器码编译、链接、native 调用均0。830成员原ZIP已回收并全量CRC/SHA核对。48 源／52 项首次 run `53306869735` 在原scoped_fix退出101：仅测试用重导出被移除，随后lib test E0432；52项测试0。其完整原件和实际partial fix末态已核，新R1仅修复带cfg(test)的重导出并进入独立资格。artifact-selection五源／20项R1（run53310246382）已通过原13命令、20项测试及根独立完整原件验收，实际格式后五源随R69晋升。ACT preparation R1（run53310246420）在完整环境冻结的ordinary/192MiB合取守卫失败，B3/Rust0；collector完整封存但正确拒绝整体资格，原件已保管。native78 R4按固定官方导出与受保护编译API修复，Core/78循环不变，以独立新身份首次执行。selection capture 的九场景机械回归通过，ACT 链接的40场景机械R2通过。近期 HCSN 恒定策略五场景原费用优化、PRED 原 crate／执行器修复及其193模块HIA feature后继分别有新的已发布结果，保留它们的限定范围。历史小节保留当时事实，当前状态以本段与第4节为准。
 
 ## 1. 三个核心判断
 
@@ -291,9 +291,9 @@ PRED的原default-feature crate和实际资格执行器已给出前像一通过�
 | F2 真实科学消费者 | 研究消费者真实闭环通过：revision 0→1 采用→2 回滚，12 个冷启动概率实际改变、回滚后完整输出恢复；两次 exact retry 和回滚后迟到 retry 均保持原回执语义，原件及终态已核 | 这一固定研究消费者链已闭合；原生 CellJournal／HIA owner 的真实采用、不同未来任务与全成本独立净收益仍各自待闭合 |
 | 非 Sparse 学习接面 | 一维 hazard prior 已有 402 native、D5 选择器已有 138 native；完整帧 prior 参考 R0 的 7 案／32 拒绝／148 路径／6 反演检查已实际通过；全历史舍入界R1及1443个合法(cursor,E)常数控制已通过 | typed与source fence在19源组合中的首次Rust资格已通过；继续78-call数值资格、真实参数改动native接面、单目标genesis／route交接及新任务净收益 |
 | Gaussian 当前状态与前驱导出 | 原R0导入失败保留；R1原run53288079198／attempt1已成功，13命令／4选择测试／59,671独立保存件检查完成，实际格式后6源与4父像已核 | 六源及19源组合的固定结构资格均已接受；实际19源末态随本版纳入生产。公开DTO不授予采用权限 |
-| Gaussian prior参考与单目标迁移 | 原 reference R2 与 reader R1 通过；native78首次在scalar-entrypoint合同检查失败，机器码编译/链接/native均0；migration48原R0因测试重导出编译失败，新R1保留原末态只加两行cfg(test)重导出 | 核固定编译器导出合同后做最小独立修复；原 native 全缓冲与服务终态、48源实际格式末态／ELF／52项；可信 selection／clock、冷恢复与原 owner 交接分别闭合 |
-| 完整产物与选择绑定 | 原17项任务在 Clippy exit0 后因清单外测试变更而失败；新五源／20项R1已全读与独立核对，新增capture九场景通过，本版首次发布 | 原13命令、20项实际测试、真实格式末态／ELF／终态；后继不同任务消费者接入。机械结果不替代Rust资格 |
-| ACT正式准备 | 原run53298011884在唯一合法链接盘点处失败；四控最小修复及单次40场景文件系统回归通过，本版按真实触发父发布独立R1 | 新实际双B3、fmt/fix、锁末态及原服务/完整原件验收；其后另门执行正式8676应用调用 |
+| Gaussian prior参考与单目标迁移 | 原 reference R2 与 reader R1 通过；native78首次在scalar-entrypoint合同检查失败，机器码编译/链接/native均0；migration48原R0因测试重导出编译失败，新R1保留原末态只加两行cfg(test)重导出 | R4已核十scalar/十一ELF及受保护官方compile接口，Core/78循环保持；继续原native全缓冲与服务终态、48源R1实际格式末态／ELF／52项；可信selection/clock、冷恢复与原owner交接分别闭合 |
+| 完整产物与选择绑定 | 原R0失败保留；R1原run53310246382的13命令和20项测试通过；131成员、58,634源码清单、完整7,922,800B测试ELF、实际五源末态、outer关闭及上传均独立验收；五源随R69晋升 | 固定结构资格与产物join已闭合；后继真实公共入口的CURRENT/owner生命周期、不同未来任务消费及全成本净收益仍待完成 |
+| ACT正式准备 | 原R0合法链接失败保留；R1原run53310246420前14阶段完成，环境freeze在ordinary/192MiB合取门失败，B3/Rust/应用0；150原payload及77发布输入完整封存，collector无custody错误但资格拒绝 | 独立最小诊断修订保持原守卫与额度；取得真实触发路径/类型/额度后修复，再完成双B3及实际fmt/fix/锁末态，随后正式8676应用调用 |
 | Linux真实时钟域 | 四源/两父像、七测试已编写；独立源码审阅与文本合成检查通过，Rust0 | host feature构建、七测试、Bazel锁门；新起点同owner/witness绑定；跨boot显式epoch-cut |
 | 长期预测与模型迁移 | T64→T128 精确重投影参考通过，容量随历史增长 | 预算明确的 bounded migration、F64 数值资格、HIA 实现及原 owner 冷恢复 |
 | 端到端自主改进 | 局部算子、存储、原生和集成各有进展 | 不同任务实际消费新字节；扣除全部成本后的独立净收益；多代改进器效率证据 |
@@ -346,3 +346,13 @@ PRED 的独立[HIA193后继报告](https://github.com/TrillionniumFoundation/hep
 [完整原失败与修复](gaussian_first_failures_r68/FAILURE_AND_SUCCESSOR_R68_ZH.md)记录native78原830成员与migration48原76成员的保存件验收；均保持原失败身份。migration48 R1消费原实际partial fix完整48源，仅加测试条件重导出，原52项测试、13命令、四控和资源保持。数值78次与业务采用仍各需原执行证据。
 
 并发main新增的NDU精确OOF方向与Copy5可选前缀记录已完整保留。新的[已知参数事件保持Colab报告](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/5e6f052a4b649ed3e9326a2f02ba79b0a034264b/tools/hcsn/stateful_linear_operator_20261231_r19/bounded_risk_admission_20270102/runs/event_colab_v1/RESULT_ZH.md)报告一次科学执行3380项断言、独立保存件3658项检查，保持预付风险、提前关闭不退款与有限段数。它验证有限已知参数API账本，不含真实设备动作、owner写入或后验加权策略；本轮读取原报告，没有重新运行或独立重核其全部私件。
+
+## R69：Selection20 实际五源晋升与 native78 R4
+
+[根完整审阅](selection20_qualified_r69/ROOT_SELECTION20_AND_NATIVE_R4_REVIEW_ZH.md)确认原run53310246382全部13命令与20精确测试通过；完整185项中另165由该固定表达式过滤、ignored0。131成员原ZIP、三父与五源完整正文、三格式阶段及原7,922,800B测试ELF均独立验收，实际末态capsule Git为 `bd540027694440a98f48a8027c4f70a853ac69f9`。根reader R0自身mode规范化错误保留，R1 actual0，只读取原件、未重跑CI。发布前完整未截断Git树证明原九个保守本地依赖目录及Cargo配置/锁、scripts保持；晋升五个实际受测源。
+
+[native78 R4根静审](gaussian_prior_native78_r4_review/NATIVE78_R4_ROOT_STATIC_REVIEW_R0.json)对照固定官方dc7原文与原R3完整封存，确认十scalar＋f0完整十一ELF，改走verify→emit→compile(parent_death_guard=True)；45/51旧件不变，仅六控更新与三说明加入，原Core、inputs、78循环和监督/资源不变。R4新workflow首次执行，发布前native0，不把静审当数值通过。
+
+[ACT preparation R1原实际失败](fee_act_production_preparation_r1_actual_failure/ACTUAL_FAILURE_R1_ZH.md)保留普通文件/剩余192MiB合取门的不可判别事实，触发path/stat/额度未被旧程序保存。collector完成150原payload封存，failure与custody_error均null，退出1为正确资格拒绝。后继先补拒绝前诊断，不放宽守卫、不倒填原失败。
+
+并发主线三份[FUTURE原输入](../ndu_portfolio_continuation_20261229/content_conditional_control_20270101/video_future_recovery_20270102/ACTUAL_READOUT_ZH.md)现已恢复，合计417,792B且三原SHA全同，输入缺失已闭合，模型/新质量评分0。[Colab image import v2](../ndu_portfolio_continuation_20261229/image_law_reconstruction_20270102/import_probe_v2/README_ZH.md)也已完成并release，四原输入、22张量身份通过；只证明当前环境与数据通路，跨Torch/BLAS前向等价与后继image科学仍待独立结果。根本轮阅读全文，未重新执行其原科学。

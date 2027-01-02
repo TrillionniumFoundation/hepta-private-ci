@@ -1,0 +1,100 @@
+--- R3/workflow.yml
++++ R4/workflow.yml
+@@ -1,29 +1,29 @@
+-name: Gaussian prior one-edit native78 R3
++name: Gaussian prior one-edit native78 R4
+ 
+ "on":
+   push:
+     branches: [main]
+     paths:
+-      - ".github/workflows/hepta-gaussian-prior-native-r3.yml"
+-      - "research/cell_system_review_20261231/gaussian_prior_native78_github_r0/**"
++      - ".github/workflows/hepta-gaussian-prior-native-r4.yml"
++      - "research/cell_system_review_20261231/gaussian_prior_native78_github_r1/**"
+ 
+ permissions:
+   contents: read
+   actions: read
+ 
+ concurrency:
+-  group: hepta-gaussian-prior-native-r3
++  group: hepta-gaussian-prior-native-r4
+   cancel-in-progress: false
+ 
+ jobs:
+   qualification:
+-    if: github.run_attempt == 1 && contains(github.event.head_commit.message, '[PRIOR-NATIVE-R3-ONCE]')
++    if: github.run_attempt == 1 && contains(github.event.head_commit.message, '[PRIOR-NATIVE-R4-ONCE]')
+     runs-on: ubuntu-24.04
+     timeout-minutes: 20
+     env:
+       QUALIFICATION_PHASE: "native"
+-      CAPSULE_REL: research/cell_system_review_20261231/gaussian_prior_native78_github_r0
+-      CAPSULE_SHA256: "d0cc3b5d476de6a682d431bb6940feb52e12339af28e9ff8975de7e285dce911"
++      CAPSULE_REL: research/cell_system_review_20261231/gaussian_prior_native78_github_r1
++      CAPSULE_SHA256: "6cd213b0b2a0d2a5d92e8f0af4adf4be3c33c8cc5713d6a7b426731609c140d4"
+       PYTHONDONTWRITEBYTECODE: "1"
+     steps:
+       - name: Record original Actions identity
+@@ -31,7 +31,7 @@
+         shell: bash
+         run: |
+           set -euo pipefail
+-          evidence="$RUNNER_TEMP/hepta-gaussian-prior-native-r3-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-bootstrap"
++          evidence="$RUNNER_TEMP/hepta-gaussian-prior-native-r4-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-bootstrap"
+           mkdir -m 700 "$evidence"
+           printf '{"repository":"%s","sha":"%s","run_id":"%s","run_attempt":"%s","event_name":"%s","native_calls":0}\n' \
+             "$GITHUB_REPOSITORY" "$GITHUB_SHA" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$GITHUB_EVENT_NAME" > "$evidence/START.json"
+@@ -46,8 +46,8 @@
+           persist-credentials: false
+           sparse-checkout-cone-mode: false
+           sparse-checkout: |
+-            /research/cell_system_review_20261231/gaussian_prior_native78_github_r0/
+-            /.github/workflows/hepta-gaussian-prior-native-r3.yml
++            /research/cell_system_review_20261231/gaussian_prior_native78_github_r1/
++            /.github/workflows/hepta-gaussian-prior-native-r4.yml
+ 
+       - name: Checkout only fixed official compiler inputs
+         id: official
+@@ -86,7 +86,7 @@
+           repository: TrillionniumFoundation/hepta-private-ci
+           run-id: 53295324661
+           name: gaussian-prior-reference-r2-0294711298298ee0b8916fffa9efc39633e600d2-53295324661-1
+-          path: ${{ runner.temp }}/hepta-gaussian-prior-native-r3-${{ github.run_id }}-1-input
++          path: ${{ runner.temp }}/hepta-gaussian-prior-native-r4-${{ github.run_id }}-1-input
+           github-token: ${{ github.token }}
+ 
+       - name: Freeze actual environment and exact single-run request
+@@ -99,7 +99,7 @@
+           python -I -S -B -c 'import ast,sys; from pathlib import Path; root=Path(sys.argv[1]); names=sorted(root.rglob("*.py")); assert len(names)==26; [ast.parse(p.read_bytes(), filename=str(p)) for p in names]' "$GITHUB_WORKSPACE/$CAPSULE_REL"
+           python -I -S -B "$GITHUB_WORKSPACE/$CAPSULE_REL/ci/prepare_actions.py" \
+             "$GITHUB_WORKSPACE/$CAPSULE_REL" "$CAPSULE_SHA256" "$GITHUB_WORKSPACE/official" \
+-            "$RUNNER_TEMP/hepta-gaussian-prior-native-r3-$GITHUB_RUN_ID-1-input"
++            "$RUNNER_TEMP/hepta-gaussian-prior-native-r4-$GITHUB_RUN_ID-1-input"
+ 
+       - name: Compile once and execute the frozen 78 native calls once
+         id: native
+@@ -130,7 +130,7 @@
+           python3 -I -S -B - <<'PY'
+           import json, os
+           from pathlib import Path
+-          path = Path(os.environ["RUNNER_TEMP"]) / ("hepta-gaussian-prior-native-r3-" + os.environ["GITHUB_RUN_ID"] + "-" + os.environ["GITHUB_RUN_ATTEMPT"] + "-bootstrap")
++          path = Path(os.environ["RUNNER_TEMP"]) / ("hepta-gaussian-prior-native-r4-" + os.environ["GITHUB_RUN_ID"] + "-" + os.environ["GITHUB_RUN_ATTEMPT"] + "-bootstrap")
+           path.mkdir(mode=0o700, exist_ok=True)
+           with (path / "STATUS_BEFORE_UPLOAD.json").open("x") as stream:
+               json.dump({"status_before_upload": os.environ["OBSERVED_JOB_STATUS"],
+@@ -148,10 +148,10 @@
+         timeout-minutes: 3
+         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+         with:
+-          name: gaussian-prior-native-r3-${{ github.sha }}-${{ github.run_id }}-1
++          name: gaussian-prior-native-r4-${{ github.sha }}-${{ github.run_id }}-1
+           path: |
+-            ${{ runner.temp }}/hepta-gaussian-prior-native-r3-${{ github.run_id }}-1-bootstrap/
+-            ${{ runner.temp }}/hepta-gaussian-prior-native-r3-${{ github.run_id }}-1-artifact/
++            ${{ runner.temp }}/hepta-gaussian-prior-native-r4-${{ github.run_id }}-1-bootstrap/
++            ${{ runner.temp }}/hepta-gaussian-prior-native-r4-${{ github.run_id }}-1-artifact/
+           overwrite: false
+           compression-level: 0
+           include-hidden-files: false

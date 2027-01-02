@@ -1,0 +1,155 @@
+{
+  "schema": "hepta.gaussian-prior-migration.validation-plan.r0",
+  "status": "source_only_not_an_execution_authorization",
+  "candidate_profile": 1,
+  "reference_scope": "Stored-word one-edit operator with independent exact raw-lift comparison; not fresh native history replay.",
+  "fixed_recipes": "planned_cases.py",
+  "original_inputs": "FIXTURE_SOURCE_R0.json",
+  "standard_cases": {
+    "positive": 13,
+    "core_rejections": 38,
+    "total": 51,
+    "original_native_frames_reused": 3,
+    "original_model_reused": 1,
+    "synthetic_sign_permutation_controls": 1
+  },
+  "positive_cases": {
+    "frames": [
+      "native_seed.bin",
+      "native_t1.bin",
+      "native_t64.bin"
+    ],
+    "prior_edits": [
+      "identity",
+      "tilt_power_of_two_per_p_index",
+      "global_quarter",
+      "global_four"
+    ],
+    "additional": "synthetic t1 sign permutation with history=1, tilt; no native provenance"
+  },
+  "negative_controls": {
+    "core_value_controls": 33,
+    "buffer_length_controls": 5,
+    "note": "All exact names and mutation recipes are in planned_cases.py; no fuzzing or adaptive cases.",
+    "post_floor_control": "A synthetic old codec-valid t64 frame has one exact codec-floor mass and 2177 rounded uniform remaining masses; quarter prior on its node must reject after normalization."
+  },
+  "native_inventory": {
+    "standard": 51,
+    "same_input_determinism_repeats": 13,
+    "abi_refusals": 12,
+    "adjacency_successes": 2,
+    "total": 76,
+    "expected_success_returns": 28,
+    "expected_core_refusals": 38,
+    "expected_abi_refusals": 12,
+    "old_native_reexecutions": 0
+  },
+  "abi_cases": {
+    "borrow_limit_bytes": 21073,
+    "extent_violation_length": 21074,
+    "extent_return": 4294967296,
+    "null_return": 8589934592,
+    "address_overflow_return": 12884901888,
+    "alias_return": 17179869184,
+    "three_range_tests": [
+      "extent",
+      "null_nonempty",
+      "pointer_plus_length_overflow"
+    ],
+    "alias_pairs": [
+      "source_output",
+      "source_workspace_nonempty",
+      "output_workspace_nonempty"
+    ],
+    "adjacency": [
+      "source_then_output",
+      "output_then_source"
+    ],
+    "redzone_bytes_each_side": 32,
+    "normal_source_bytes": 21072,
+    "normal_output_bytes": 17648,
+    "normal_workspace_bytes": 0,
+    "abi_return_kind": "Original BUFFER_PROFILE u64: high32=borrow status, low32=f0 u32.",
+    "all_failure_outputs_and_owned_bytes_unchanged": true
+  },
+  "checks": [
+    "Pin all source, original fixture bytes, official compiler/tool source and generated product.",
+    "Before any new native invocation, materialize all 51 exact standard inputs/expected outputs using fixed recipes and publish their complete identity manifest.",
+    "Full 17648 output bytes equal independent integer/Fraction RNE reference; all 2178 masses included.",
+    "For cursor>0 compare 128/136 to independent exact raw D_S lift using actual input-word mu/r and exact h+hn; relative error strictly <2^-48.",
+    "Seed metadata1/half; new prior_sum equals new model's exact original rounded-product/pairwise order.",
+    "Cursor/history/sequence/clock/old lineage are exact echoes; new model tag and generation match original request.",
+    "All original/current input, output, workspace redzones and original bytes conserved as applicable.",
+    "All entered intents and returns are complete, bounded, fsynced before and after each actual call.",
+    "Same-input determinism does not mean compositional idempotence or permission to repeat an owner operation.",
+    "Outer0 + RESULT + complete CLOSED/archive + no FAILURE; preserve any failed or unknown attempt without retry."
+  ],
+  "phases": [
+    {
+      "name": "source_preparation",
+      "state": "actual_source_only_checks",
+      "official_HIA_calls": 0,
+      "native_calls": 0
+    },
+    {
+      "name": "bounded_reference_materialization",
+      "state": "not_started",
+      "max_cpu_seconds_soft": 120,
+      "max_cpu_seconds_hard": 125,
+      "max_address_space_bytes": 536870912,
+      "wall_trigger_seconds": 180,
+      "outer_timeout_seconds": 190,
+      "kill_after_seconds": 5,
+      "max_artifact_bytes": 67108864,
+      "model_training_calls": 0,
+      "old_trajectories": 0
+    },
+    {
+      "name": "official_compile_and_native",
+      "state": "not_started_and_not_dispatchable",
+      "toolchain_identity": null,
+      "execution_host_identity": null,
+      "compile_caps": {
+        "assemble": 1,
+        "build": 1,
+        "emit": 2,
+        "system_compile": 1,
+        "verify_total": 6
+      },
+      "native_child_limits_proposed": {
+        "cpu_soft_seconds": 60,
+        "cpu_hard_seconds": 65,
+        "address_space_bytes": 536870912,
+        "wall_trigger_seconds": 90,
+        "outer_timeout_seconds": 120,
+        "kill_after_seconds": 5,
+        "artifact_bytes": 67108864
+      },
+      "compiler_outer_limits_proposed": {
+        "cpu_soft_seconds": 180,
+        "cpu_hard_seconds": 190,
+        "memory_bytes": 2147483648,
+        "cpus": 1,
+        "tasks": 64,
+        "wall_trigger_seconds": 300,
+        "outer_timeout_seconds": 315
+      },
+      "formal_B3": false,
+      "blocked_until": "Exact official runtime/driver identities, bounded immutable execution envelope and materialized expected bytes are independently reviewed."
+    }
+  ],
+  "new_statistical_samples": 0,
+  "new_model_training": 0,
+  "new_owner_operations": 0,
+  "current_actual_native_calls": 0,
+  "unresolved_qualifications": [
+    "Official HIA syntax/effects/loans and compile",
+    "RNE helper semantics",
+    "Generated native ABI/no-write rejection",
+    "Full numeric finite set",
+    "Trusted historical provenance/currentness",
+    "Versioned owner adoption and edit-count lineage",
+    "Fresh historical bit replay (not claimed)"
+  ],
+  "existing_R0_preserved": true
+}

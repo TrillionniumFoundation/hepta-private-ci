@@ -1,0 +1,102 @@
+{
+  "schema": "hepta.act-preparation.r1.actual-failure.public.r0",
+  "status": "failure_before_B3_and_Rust",
+  "qualification_accepted": false,
+  "source_commit": "d1a7deae5b5f58eca774312c1516089a1336ea5e",
+  "execution_policy": {
+    "attempts": 1,
+    "automatic_retries": 0
+  },
+  "layers": {
+    "original_workflow": "failure",
+    "source_and_dependency_preparation": "completed",
+    "complete_environment_freeze": "failed",
+    "B3_and_scoped_fix_fmt": "skipped",
+    "collector": "complete_original_archive_saved_but_qualification_rejected",
+    "artifact_upload": "completed"
+  },
+  "first_failure": {
+    "stage": "Freeze actual complete environment",
+    "source_function_chain": [
+      "prepare.environment",
+      "prepare.stdlib_inventory",
+      "qualification_common.stream_pin"
+    ],
+    "exception": "ValueError",
+    "original_message": "bounded ordinary file",
+    "exact_predicate": "stat.S_ISREG(before.st_mode) and 0 <= before.st_size <= (192*MiB-total)",
+    "combined_predicate": false,
+    "triggering_path_preserved": false,
+    "lstat_preserved": false,
+    "used_byte_quota_preserved": false,
+    "partial_complete_inventory_preserved": false,
+    "exact_rejected_case": "unresolved_from_original_saved_evidence",
+    "no_inferred_file_name_size_or_type": true
+  },
+  "counts": {
+    "environment_invocations": 1,
+    "B3_builds": 0,
+    "official_compiler_calls": 0,
+    "Rust_candidate_builds": 0,
+    "Rust_tests": 0,
+    "ACT_calls": 0,
+    "forecast_calls": 0,
+    "owner_calls": 0
+  },
+  "custody": {
+    "original_artifact": {
+      "bytes": 15346003,
+      "sha256": "15120163c6acae7fd9a53697c5b44145ce22c5366c4353b69c90c6d7d4b401eb",
+      "members": 6
+    },
+    "original_closed": {
+      "bytes": 15338789,
+      "sha256": "678b3ba451d77e28e960a9d7add12649911626ffd3e8021952fe1c3f2d75b303",
+      "members": 151,
+      "payloads": 150,
+      "raw_payload_bytes": 60731096
+    },
+    "all_closed_payload_hashes_and_CRC_checked": true,
+    "all_published_payloads_checked": 77,
+    "published_manifest": {
+      "bytes": 11888,
+      "sha256": "7601894248d8ab5520b986257fca911e6484bc4ad0b609532538e5ced5429401"
+    },
+    "collector_failure": null,
+    "collector_custody_error": null,
+    "collector_accepted": false,
+    "collector_elapsed_seconds": 2.9177568530000144
+  },
+  "source_preparation": {
+    "production_source_base_files": 58207,
+    "after_overlay_files": 58215,
+    "compiler_source_files": 3546,
+    "declared_modules": 194,
+    "declared_platforms": 2,
+    "these_are_source_inventory_counts_not_compiled_product_counts": true
+  },
+  "readonly_review": {
+    "candidate_imports": 0,
+    "scientific_reexecution": 0,
+    "original_namespaces_hashes_and_CRC_only": true
+  },
+  "retained_limits": {
+    "stdlib_max_files": 4096,
+    "stdlib_aggregate_bytes": 201326592,
+    "ordinary_files_only": true,
+    "nofollow": true
+  },
+  "followup": {
+    "new_diagnostic_revision_required": true,
+    "existing_failure_not_rewritten": true,
+    "original_run_not_retried": true,
+    "guard_or_quota_relaxation": false,
+    "require_before_refusal": [
+      "trigger_path",
+      "lstat_type_and_size",
+      "used_and_remaining_quota",
+      "complete_prefix_rows",
+      "distinct_error_code"
+    ]
+  }
+}

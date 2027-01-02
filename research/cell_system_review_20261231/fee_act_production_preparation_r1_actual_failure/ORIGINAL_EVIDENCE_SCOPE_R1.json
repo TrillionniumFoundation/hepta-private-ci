@@ -1,0 +1,49 @@
+{
+  "schema": "hepta.act-preparation.r1.public-evidence-map.r0",
+  "report": "ACTUAL_FAILURE_R1_ZH.md",
+  "summary": "ACTUAL_FAILURE_R1.json",
+  "private_originals": {
+    "retained": true,
+    "public_environment_or_host_paths": false,
+    "categories": [
+      "original Actions run and complete job API",
+      "complete original job stdout/stderr log",
+      "original artifact API and transfer terminal",
+      "complete original outer and inner ZIP",
+      "150 payload hash and CRC readback",
+      "77 published payload identity readback",
+      "original failed control sources",
+      "complete private custody and Library receipt"
+    ]
+  },
+  "public_source_anchors": {
+    "commit": "d1a7deae5b5f58eca774312c1516089a1336ea5e",
+    "unchanged_control_sources": [
+      "controls/prepare.py",
+      "controls/qualification_common.py",
+      "controls/collect.py",
+      "controls/entry.py"
+    ],
+    "immutable_manifest": {
+      "bytes": 11888,
+      "sha256": "7601894248d8ab5520b986257fca911e6484bc4ad0b609532538e5ced5429401"
+    }
+  },
+  "interpretation": {
+    "original_first_failure": "combined ordinary-file and remaining-quota guard",
+    "downstream_collector": "successful complete custody plus correct qualification rejection",
+    "unknown": [
+      "trigger path",
+      "lstat type and size",
+      "used and remaining stdlib quota",
+      "which conjunct rejected"
+    ],
+    "forbidden_inferences": [
+      "no identified large archive or symlink",
+      "no B3 or Rust failure",
+      "no numerical ACT or forecast failure"
+    ]
+  },
+  "no_new_experiment": true,
+  "no_retry": true
+}

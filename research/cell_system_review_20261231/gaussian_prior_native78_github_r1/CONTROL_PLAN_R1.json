@@ -1,0 +1,126 @@
+{
+  "actual_execution_identity": null,
+  "actual_native_calls": 0,
+  "actual_reference_calls": 0,
+  "automatic_retry": 0,
+  "compiler": {
+    "bytes": 3820564,
+    "entry_contract": {
+      "API_sequence": "verify_emit_guarded_compile",
+      "ELF_exports": [
+        "add64",
+        "f0",
+        "gm_history_valid",
+        "gm_sum_valid",
+        "gm_term",
+        "gp_div_normal",
+        "mish_log32_shrjam_r46_v1",
+        "mul64",
+        "multiply_high",
+        "pack64",
+        "shrjam"
+      ],
+      "borrowed_exports": [
+        [
+          "f0",
+          21073
+        ]
+      ],
+      "parent_death_guard": true,
+      "scalar_exports": [
+        "add64",
+        "gm_history_valid",
+        "gm_sum_valid",
+        "gm_term",
+        "gp_div_normal",
+        "mish_log32_shrjam_r46_v1",
+        "mul64",
+        "multiply_high",
+        "pack64",
+        "shrjam"
+      ]
+    },
+    "expected_call_counts": {
+      "assemble_program": 1,
+      "build_program_machine": 0,
+      "compile_program_machine": 1,
+      "emit_program_machine": 2,
+      "verify_program": 6
+    },
+    "files": 250,
+    "formal_B3": false,
+    "hosted_direct_only": true,
+    "repository": "TrillionniumFoundation/Hepta",
+    "revision": "dc7c2d68440cc030426054e19665b6f20a85290a"
+  },
+  "counts": {
+    "ABI": 12,
+    "ABI_refusals": 12,
+    "Core_refusals": 38,
+    "adjacency": 2,
+    "repeat": 13,
+    "standard": 51,
+    "success": 28,
+    "total": 78
+  },
+  "new_statistical_samples": 0,
+  "owner_operations": 0,
+  "prototype_capsule_git": "8879de37c0c11c1fe0f9ae1e8f44e1a1e336414c",
+  "prototype_sha256": "20f0915fb650d769e3fb240153f4068c4feb6721e61c1c0ba5432bfd630e8dd7",
+  "reference_then_independent_review_then_native": true,
+  "resources": {
+    "TasksMax": 64,
+    "aggregate_artifact_bytes": 201326592,
+    "collection_wall": 60,
+    "cpu_quota_percent": 100,
+    "free_bytes_before_any_stage": 1073741824,
+    "native_controller_wall": 590,
+    "prepare_wall": 90,
+    "reference_controller_wall": 290,
+    "saved_reader_wall": 60,
+    "service_stop_seconds": 5,
+    "swap": 0
+  },
+  "route": "New independently identified Ubuntu24.04 GitHub Actions attempt1; no old allocation reused",
+  "schema": "hepta.prior-migration.control-plan.r1",
+  "stages": {
+    "compile": {
+      "address_space_bytes": 2147483648,
+      "cgroup_memory_bytes": 2147483648,
+      "cpu_soft_hard_seconds": [
+        180,
+        190
+      ],
+      "entry": "source/compile_stage.py",
+      "max_artifact_bytes": 67108864,
+      "outer_timeout_seconds": 315,
+      "wall_trigger_seconds": 300
+    },
+    "native": {
+      "address_space_bytes": 536870912,
+      "cgroup_memory_bytes": 2147483648,
+      "cpu_soft_hard_seconds": [
+        60,
+        65
+      ],
+      "entry": "source/native_stage.py",
+      "max_artifact_bytes": 67108864,
+      "outer_timeout_seconds": 120,
+      "wall_trigger_seconds": 90
+    },
+    "reference": {
+      "address_space_bytes": 536870912,
+      "cgroup_memory_bytes": 2147483648,
+      "cpu_soft_hard_seconds": [
+        120,
+        125
+      ],
+      "entry": "source/materialize_reference.py",
+      "max_artifact_bytes": 67108864,
+      "outer_timeout_seconds": 190,
+      "wall_trigger_seconds": 180
+    }
+  },
+  "status": "draft_not_dispatched",
+  "training": 0
+}
