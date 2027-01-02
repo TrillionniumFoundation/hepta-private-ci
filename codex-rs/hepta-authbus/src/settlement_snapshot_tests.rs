@@ -2,6 +2,7 @@ use super::*;
 use crate::OperationSettlementSnapshot;
 use crate::settlement_snapshot::read_snapshot;
 use codex_hepta_types::AuthorityPosture;
+use pretty_assertions::assert_eq;
 
 #[tokio::test]
 async fn operation_snapshot_derives_each_unit_and_preserves_missing_without_writes() {
