@@ -612,3 +612,6 @@ fn phase_pair_owner_changed_law_and_clock_reject_without_writes() {
         &format!("snapshot={saved:?}\nreceipt={receipt:?}\nrejected={rejected:?}\n"),
     );
 }
+
+#[path = "cell_phase_pair_mixed_journal_tests.rs"]
+mod mixed;
