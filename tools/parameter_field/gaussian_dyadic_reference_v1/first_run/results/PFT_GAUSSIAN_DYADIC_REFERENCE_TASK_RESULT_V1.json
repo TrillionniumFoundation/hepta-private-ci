@@ -1,0 +1,3073 @@
+{
+  "actual_backend": "HeptaRuntime ROG operator CPU",
+  "additional_consensus_credit": 0,
+  "archive": {
+    "bytes": 51753,
+    "files": [
+      {
+        "bytes": 11475,
+        "path": "source/runner/GAUSSIAN_DYADIC_FIRST_RUN_SPEC_V1.md",
+        "sha256": "0acdbb0d504c0fa1e8f1205caed72351d1db1d87b6f1333a7705d7fd43810d95"
+      },
+      {
+        "bytes": 1409,
+        "path": "source/runner/PREPARATION_RECEIPT.json",
+        "sha256": "65e523eabdd7d7f62090d43cdaad821a6232e0fcde2944464499454ab9778bab"
+      },
+      {
+        "bytes": 2480,
+        "path": "source/runner/SOURCE_MANIFEST.json",
+        "sha256": "6523590d827479d611a7a88af7e289413ae06f3d25bc084e859eab9077696cb3"
+      },
+      {
+        "bytes": 12250,
+        "path": "source/runner/gaussian_dyadic_first_run_fixtures.py",
+        "sha256": "dde8aaf0bc7cf18ee61c4374620075b80c8c893a9f2d81d6736a2daf79787149"
+      },
+      {
+        "bytes": 20039,
+        "path": "source/runner/run_gaussian_dyadic_reference.py",
+        "sha256": "8aff0ffe0d687173103742e6afcf0254a396010500ab1f2726d3784a1d8942b0"
+      },
+      {
+        "bytes": 7523,
+        "path": "source/target/PFT_GAUSSIAN_DYADIC_REFERENCE_ZH.md",
+        "sha256": "0cd93e8365944bc6a8e74ca11593de730c6fbfcd2914e6a3b79a4b8a15c25f39"
+      },
+      {
+        "bytes": 12273,
+        "path": "source/target/gaussian_dyadic_reference.py",
+        "sha256": "8d5ea677bb5702757ca280c67c0668d3a067557803f972ab89ff263f57c1433c"
+      },
+      {
+        "bytes": 127519,
+        "path": "output/CALLS.jsonl",
+        "sha256": "a74dd31b470bb78d6c16f814ae7be133d14f097ce0880d7ff210d842c5743a73"
+      },
+      {
+        "bytes": 131072,
+        "path": "output/FINAL.json",
+        "sha256": "3dee3441505577fac884ee23e6fc8e891cfa49819689ec07a3d6ea976545a1fb"
+      },
+      {
+        "bytes": 131072,
+        "path": "output/STATE.json",
+        "sha256": "a19a6993d82986bd583e67f6a5b8f2c0151128719f4fbb4116a6e8bd01efb22d"
+      },
+      {
+        "bytes": 0,
+        "path": "output/worker.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "bytes": 335,
+        "path": "output/worker.stdout",
+        "sha256": "30e4e42b3c8b06d6cafd548e766e584509d8e1ca5e6efb03c4277884835141d0"
+      }
+    ],
+    "path": "/home/qian-qi/.local/share/hepta-pft/research-20270102-05110/PFT_GAUSSIAN_DYADIC_REFERENCE_EVIDENCE_V1.zip",
+    "sha256": "049db8d675abe596a1f547630e3c443675d091720b5a4a6ca7fedfd167f8920b"
+  },
+  "automatic_retry": false,
+  "command": [
+    "/usr/bin/python3",
+    "-I",
+    "-B",
+    "/home/qian-qi/.local/share/hepta-pft/research-20270102-05110/gaussian_dyadic_reference_source_v1/runner/run_gaussian_dyadic_reference.py",
+    "--source-dir",
+    "/home/qian-qi/.local/share/hepta-pft/research-20270102-05110/gaussian_dyadic_reference_source_v1/target",
+    "--output-dir",
+    "/home/qian-qi/.local/share/hepta-pft/research-20270102-05110/gaussian_dyadic_reference_first_v1",
+    "--manifest-sha256",
+    "6523590d827479d611a7a88af7e289413ae06f3d25bc084e859eab9077696cb3",
+    "--frozen-commit",
+    "68eb2c52b6d7ae5d89f6ba07d8ac99d367696f06"
+  ],
+  "complete_supervisor_process_wall_seconds": 0.8653210460033733,
+  "native_adoption": false,
+  "nested_cpu_observations_overlap": true,
+  "os_reaped_child_peak_rss_kib": 23908,
+  "os_reaped_child_system_cpu_seconds": 0.018415,
+  "os_reaped_child_user_cpu_seconds": 0.077444,
+  "outer_wall_seconds_before_final_receipt_encoding": 0.8817905420000898,
+  "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+  "returncode": 0,
+  "runner_manifest_sha256": "6523590d827479d611a7a88af7e289413ae06f3d25bc084e859eab9077696cb3",
+  "schema": "pft.gaussian-dyadic-reference-first.task.v1",
+  "scientific_launches": 1,
+  "source_archive_sha256": "62d7bfa266bc734c503396f5b5b314a5291bb8798f55b6e9d46af589d75b33ed",
+  "source_files": [
+    {
+      "bytes": 11475,
+      "path": "runner/GAUSSIAN_DYADIC_FIRST_RUN_SPEC_V1.md",
+      "sha256": "0acdbb0d504c0fa1e8f1205caed72351d1db1d87b6f1333a7705d7fd43810d95"
+    },
+    {
+      "bytes": 1409,
+      "path": "runner/PREPARATION_RECEIPT.json",
+      "sha256": "65e523eabdd7d7f62090d43cdaad821a6232e0fcde2944464499454ab9778bab"
+    },
+    {
+      "bytes": 2480,
+      "path": "runner/SOURCE_MANIFEST.json",
+      "sha256": "6523590d827479d611a7a88af7e289413ae06f3d25bc084e859eab9077696cb3"
+    },
+    {
+      "bytes": 12250,
+      "path": "runner/gaussian_dyadic_first_run_fixtures.py",
+      "sha256": "dde8aaf0bc7cf18ee61c4374620075b80c8c893a9f2d81d6736a2daf79787149"
+    },
+    {
+      "bytes": 20039,
+      "path": "runner/run_gaussian_dyadic_reference.py",
+      "sha256": "8aff0ffe0d687173103742e6afcf0254a396010500ab1f2726d3784a1d8942b0"
+    },
+    {
+      "bytes": 7523,
+      "path": "target/PFT_GAUSSIAN_DYADIC_REFERENCE_ZH.md",
+      "sha256": "0cd93e8365944bc6a8e74ca11593de730c6fbfcd2914e6a3b79a4b8a15c25f39"
+    },
+    {
+      "bytes": 12273,
+      "path": "target/gaussian_dyadic_reference.py",
+      "sha256": "8d5ea677bb5702757ca280c67c0668d3a067557803f972ab89ff263f57c1433c"
+    }
+  ],
+  "stderr": "",
+  "stdout": "{\"status\": \"passed_fixed_suite\", \"receipt\": \"/home/qian-qi/.local/share/hepta-pft/research-20270102-05110/gaussian_dyadic_reference_first_v1/FINAL.json\"}\n",
+  "supervisor": {
+    "automatic_pon_credit": false,
+    "child_peak_rss_linux_kib": 23908,
+    "child_system_cpu_seconds": 0.009788999999999999,
+    "child_user_cpu_seconds": 0.046772,
+    "controller_cost_before_final_receipt": {
+      "cpu_ns": 2604504,
+      "wall_ns": 699311576
+    },
+    "controller_error": null,
+    "controller_receipt_costs": [
+      {
+        "cpu_ns": 266310,
+        "wall_ns": 31504081
+      },
+      {
+        "cpu_ns": 253606,
+        "wall_ns": 28187965
+      },
+      {
+        "cpu_ns": 241343,
+        "wall_ns": 23402773
+      }
+    ],
+    "declared_frozen_commit": "68eb2c52b6d7ae5d89f6ba07d8ac99d367696f06",
+    "expected_fixture_cases": 37,
+    "finished_utc": "2027-01-02T10:00:59.846921+00:00",
+    "interrupted_suffix_unknown": false,
+    "manifest_sha256": "6523590d827479d611a7a88af7e289413ae06f3d25bc084e859eab9077696cb3",
+    "no_retries_or_parameter_search": true,
+    "numeric_comparisons_are_not_universal_proof": true,
+    "remote_commit_authenticated": false,
+    "schema": "hepta.gaussian-dyadic-first-functional-run.v1",
+    "source_hashes_after": {
+      "GAUSSIAN_DYADIC_FIRST_RUN_SPEC_V1.md": "0acdbb0d504c0fa1e8f1205caed72351d1db1d87b6f1333a7705d7fd43810d95",
+      "PFT_GAUSSIAN_DYADIC_REFERENCE_ZH.md": "0cd93e8365944bc6a8e74ca11593de730c6fbfcd2914e6a3b79a4b8a15c25f39",
+      "gaussian_dyadic_first_run_fixtures.py": "dde8aaf0bc7cf18ee61c4374620075b80c8c893a9f2d81d6736a2daf79787149",
+      "gaussian_dyadic_reference.py": "8d5ea677bb5702757ca280c67c0668d3a067557803f972ab89ff263f57c1433c",
+      "run_gaussian_dyadic_reference.py": "8aff0ffe0d687173103742e6afcf0254a396010500ab1f2726d3784a1d8942b0"
+    },
+    "source_hashes_before": {
+      "GAUSSIAN_DYADIC_FIRST_RUN_SPEC_V1.md": "0acdbb0d504c0fa1e8f1205caed72351d1db1d87b6f1333a7705d7fd43810d95",
+      "PFT_GAUSSIAN_DYADIC_REFERENCE_ZH.md": "0cd93e8365944bc6a8e74ca11593de730c6fbfcd2914e6a3b79a4b8a15c25f39",
+      "gaussian_dyadic_first_run_fixtures.py": "dde8aaf0bc7cf18ee61c4374620075b80c8c893a9f2d81d6736a2daf79787149",
+      "gaussian_dyadic_reference.py": "8d5ea677bb5702757ca280c67c0668d3a067557803f972ab89ff263f57c1433c",
+      "run_gaussian_dyadic_reference.py": "8aff0ffe0d687173103742e6afcf0254a396010500ab1f2726d3784a1d8942b0"
+    },
+    "source_unchanged": true,
+    "started_utc": "2027-01-02T10:00:59.147607+00:00",
+    "status": "passed_fixed_suite",
+    "worker": {
+      "audit": {
+        "api_counts": {
+          "exp_negative_bounds": {
+            "attempts": 41,
+            "blocked_before_original": 0,
+            "evidence_failures": 0,
+            "original_invocations": 41,
+            "original_raises": 8,
+            "original_returns": 33,
+            "wrapper_raises": 8,
+            "wrapper_returns": 33
+          },
+          "reference_counts": {
+            "attempts": 8,
+            "blocked_before_original": 0,
+            "evidence_failures": 0,
+            "original_invocations": 8,
+            "original_raises": 3,
+            "original_returns": 5,
+            "wrapper_raises": 3,
+            "wrapper_returns": 5
+          },
+          "reference_row": {
+            "attempts": 14,
+            "blocked_before_original": 0,
+            "evidence_failures": 0,
+            "original_invocations": 14,
+            "original_raises": 11,
+            "original_returns": 3,
+            "wrapper_raises": 11,
+            "wrapper_returns": 3
+          },
+          "to_record": {
+            "attempts": 5,
+            "blocked_before_original": 0,
+            "evidence_failures": 0,
+            "original_invocations": 5,
+            "original_raises": 0,
+            "original_returns": 5,
+            "wrapper_raises": 0,
+            "wrapper_returns": 5
+          }
+        },
+        "bytes": 127519,
+        "calls_complete_through_checkpoint": true,
+        "counter_balanced": true,
+        "declared_work": 1970,
+        "durable_event_id": 212,
+        "faults": [],
+        "original_call_projection": {
+          "exp_negative_bounds": {
+            "attempts": 41,
+            "raises": 8,
+            "returns": 33
+          },
+          "reference_counts": {
+            "attempts": 8,
+            "raises": 3,
+            "returns": 5
+          },
+          "reference_row": {
+            "attempts": 14,
+            "raises": 11,
+            "returns": 3
+          },
+          "to_record": {
+            "attempts": 5,
+            "raises": 0,
+            "returns": 5
+          }
+        },
+        "phase_costs_before_this_checkpoint": {
+          "checkpoint_cpu_ns": 1712631,
+          "checkpoint_wall_ns": 140218645,
+          "io_cpu_ns": 1525658,
+          "io_wall_ns": 255113497,
+          "serialization_cpu_ns": 3537652,
+          "serialization_wall_ns": 33765921
+        },
+        "unique_budgets": {
+          "list": [
+            {
+              "budget_id": 1,
+              "class": "Budget",
+              "fields": {
+                "categories": {
+                  "rational_operation": 1
+                },
+                "limit": 2000000,
+                "used": 1
+              }
+            },
+            {
+              "budget_id": 2,
+              "class": "Budget",
+              "fields": {
+                "categories": {
+                  "grid_round": 2,
+                  "positive_taylor_tail": 1,
+                  "positive_taylor_term": 48,
+                  "rational_operation": 1,
+                  "reciprocal_grid": 2
+                },
+                "limit": 1999999,
+                "used": 54
+              }
+            },
+            {
+              "budget_id": 3,
+              "class": "Budget",
+              "fields": {
+                "categories": {
+                  "grid_round": 2,
+                  "positive_taylor_tail": 1,
+                  "positive_taylor_term": 48,
+                  "rational_operation": 1,
+                  "reciprocal_grid": 2
+                },
+                "limit": 1999945,
+                "used": 54
+              }
+            },
+            {
+              "budget_id": 4,
+              "class": "Budget",
+              "fields": {
+                "categories": {
+                  "argument_halving": 1,
+                  "grid_round": 2,
+                  "outward_square": 1,
+                  "positive_taylor_tail": 1,
+                  "positive_taylor_term": 48,
+                  "rational_operation": 2,
+                  "reciprocal_grid": 2
+                },
+                "limit": 1999891,
+                "used": 57
+              }
+            },
+            {
+              "budget_id": 5,
+              "class": "Budget",
+              "fields": {
+                "categories": {
+                  "grid_round": 2,
+                  "positive_taylor_tail": 1,
+                  "positive_taylor_term": 48,
+                  "rational_operation": 1,
+                  "reciprocal_grid": 2
+                },
+                "limit": 1999834,
+                "used": 54
+              }
+            },
+            {
+              "budget_id": 6,
+              "class": "Budget",
+              "fields": {
+                "categories": {
+                  "argument_halving": 1,
+                  "grid_round": 2,
+                  "outward_square": 1,
+                  "positive_taylor_tail": 1,
+                  "positive_taylor_term": 48,
+                  "rational_operation": 2,
+                  "reciprocal_grid": 2
+                },
+                "limit": 1999780,
+                "used": 57
+              }
+            },
+            {
+              "budget_id": 7,
+              "class": "Budget",
+              "fields": {
+                "categories": {
+                  "argument_halving": 4,
+                  "grid_round": 2,
+                  "outward_square": 4,
+                  "positive_taylor_tail": 1,
+                  "positive_taylor_term": 48,
+                  "rational_operation": 5,
+                  "reciprocal_grid": 2
+                },
+                "limit": 1999723,
+                "used": 66
+              }
+            },
+            {
+              "budget_id": 8,
+              "class": "Budget",
+              "fields": {
+                "categories": {
+                  "argument_halving": 7,
+                  "grid_round": 2,
+                  "outward_square": 7,
+                  "positive_taylor_tail": 1,
+                  "positive_taylor_term": 48,
+                  "rational_operation": 8,
+                  "reciprocal_grid": 2
+                },
+                "limit": 1999657,
+                "used": 75
+              }
+            },
+            {
+              "budget_id": 9,
+              "class": "Budget",
+              "fields": {
+                "categories": {
+                  "argument_halving": 17,
+                  "grid_round": 2,
+                  "outward_square": 17,
+                  "positive_taylor_tail": 1,
+                  "positive_taylor_term": 48,
+                  "rational_operation": 18,
+                  "reciprocal_grid": 2
+                },
+                "limit": 1999582,
+                "used": 105
+              }
+            },
+            {
+              "budget_id": 10,
+              "class": "Budget",
+              "fields": {
+                "categories": {
+                  "rational_operation": 1
+                },
+                "limit": 1999477,
+                "used": 1
+              }
+            },
+            {
+              "budget_id": 11,
+              "class": "Budget",
+              "fields": {
+                "categories": {
+                  "rational_operation": 1
+                },
+                "limit": 1999476,
+                "used": 1
+              }
+            },
+            {
+              "budget_id": 12,
+              "class": "Budget",
+              "fields": {
+                "categories": {
+                  "rational_operation": 1
+                },
+                "limit": 1999475,
+                "used": 1
+              }
+            },
+            {
+              "budget_id": 13,
+              "class": "Budget",
+              "fields": {
+                "categories": {
+                  "rational_operation": 1
+                },
+                "limit": 1999474,
+                "used": 1
+              }
+            },
+            {
+              "budget_id": 14,
+              "class": "Budget",
+              "fields": {
+                "categories": {
+                  "rational_operation": 1
+                },
+                "limit": 1999473,
+                "used": 1
+              }
+            },
+            {
+              "budget_id": 15,
+              "class": "Budget",
+              "fields": {
+                "categories": {
+                  "rational_operation": 1
+                },
+                "limit": 1999472,
+                "used": 1
+              }
+            },
+            {
+              "budget_id": 16,
+              "class": "Budget",
+              "fields": {
+                "categories": {
+                  "argument_halving": 1,
+                  "grid_round": 2,
+                  "rational_operation": 2
+                },
+                "limit": 5,
+                "used": 5
+              }
+            },
+            {
+              "budget_id": 17,
+              "class": "Budget",
+              "fields": {
+                "categories": {
+                  "grid_round": 12,
+                  "input_value": 10,
+                  "rational_operation": 61
+                },
+                "limit": 1999466,
+                "used": 83
+              }
+            },
+            {
+              "budget_id": 18,
+              "class": "Budget",
+              "fields": {
+                "categories": {
+                  "grid_round": 12,
+                  "input_value": 10,
+                  "rational_operation": 61
+                },
+                "limit": 1999383,
+                "used": 83
+              }
+            },
+            {
+              "budget_id": 19,
+              "class": "Budget",
+              "fields": {
+                "categories": {
+                  "argument_halving": 2,
+                  "grid_round": 22,
+                  "input_value": 21,
+                  "outward_square": 2,
+                  "positive_taylor_tail": 2,
+                  "positive_taylor_term": 96,
+                  "rational_operation": 114,
+                  "reciprocal_grid": 4
+                },
+                "limit": 1999300,
+                "used": 263
+              }
+            },
+            {
+              "budget_id": 20,
+              "class": "Budget",
+              "fields": {
+                "categories": {
+                  "grid_round": 8,
+                  "input_value": 13,
+                  "rational_operation": 84
+                },
+                "limit": 1999037,
+                "used": 105
+              }
+            },
+            {
+              "budget_id": 21,
+              "class": "Budget",
+              "fields": {
+                "categories": {
+                  "argument_halving": 4,
+                  "grid_round": 18,
+                  "input_value": 25,
+                  "outward_square": 4,
+                  "positive_taylor_tail": 3,
+                  "positive_taylor_term": 144,
+                  "rational_operation": 152,
+                  "reciprocal_grid": 6
+                },
+                "limit": 1998932,
+                "used": 356
+              }
+            },
+            {
+              "budget_id": 22,
+              "class": "Budget",
+              "fields": {
+                "categories": {
+                  "argument_halving": 2,
+                  "grid_round": 10,
+                  "input_value": 22,
+                  "outward_square": 2,
+                  "positive_taylor_tail": 2,
+                  "positive_taylor_term": 96,
+                  "rational_operation": 85,
+                  "reciprocal_grid": 4
+                },
+                "limit": 1998576,
+                "used": 223
+              }
+            },
+            {
+              "budget_id": 23,
+              "class": "Budget",
+              "fields": {
+                "categories": {
+                  "argument_halving": 2,
+                  "grid_round": 8,
+                  "input_value": 22,
+                  "outward_square": 2,
+                  "positive_taylor_tail": 1,
+                  "positive_taylor_term": 48,
+                  "rational_operation": 85,
+                  "reciprocal_grid": 2
+                },
+                "limit": 1998353,
+                "used": 170
+              }
+            },
+            {
+              "budget_id": 24,
+              "class": "Budget",
+              "fields": {
+                "categories": {
+                  "input_value": 25,
+                  "rational_operation": 2
+                },
+                "limit": 1998183,
+                "used": 27
+              }
+            },
+            {
+              "budget_id": 25,
+              "class": "Budget",
+              "fields": {
+                "categories": {
+                  "input_value": 3
+                },
+                "limit": 1998156,
+                "used": 3
+              }
+            },
+            {
+              "budget_id": 26,
+              "class": "Budget",
+              "fields": {
+                "categories": {
+                  "input_value": 3
+                },
+                "limit": 1998153,
+                "used": 3
+              }
+            },
+            {
+              "budget_id": 27,
+              "class": "Budget",
+              "fields": {
+                "categories": {
+                  "input_value": 3
+                },
+                "limit": 1998150,
+                "used": 3
+              }
+            },
+            {
+              "budget_id": 28,
+              "class": "Budget",
+              "fields": {
+                "categories": {
+                  "input_value": 3
+                },
+                "limit": 1998147,
+                "used": 3
+              }
+            },
+            {
+              "budget_id": 29,
+              "class": "Budget",
+              "fields": {
+                "categories": {
+                  "input_value": 5
+                },
+                "limit": 1998144,
+                "used": 5
+              }
+            },
+            {
+              "budget_id": 30,
+              "class": "Budget",
+              "fields": {
+                "categories": {
+                  "input_value": 1
+                },
+                "limit": 1998139,
+                "used": 1
+              }
+            },
+            {
+              "budget_id": 31,
+              "class": "Budget",
+              "fields": {
+                "categories": {},
+                "limit": 1998138,
+                "used": 0
+              }
+            },
+            {
+              "budget_id": 32,
+              "class": "Budget",
+              "fields": {
+                "categories": {
+                  "input_value": 9
+                },
+                "limit": 1998138,
+                "used": 9
+              }
+            },
+            {
+              "budget_id": 33,
+              "class": "Budget",
+              "fields": {
+                "categories": {
+                  "input_value": 10
+                },
+                "limit": 1998129,
+                "used": 10
+              }
+            },
+            {
+              "budget_id": 34,
+              "class": "Budget",
+              "fields": {
+                "categories": {
+                  "input_value": 10
+                },
+                "limit": 1998119,
+                "used": 10
+              }
+            },
+            {
+              "budget_id": 35,
+              "class": "Budget",
+              "fields": {
+                "categories": {
+                  "grid_round": 1,
+                  "input_value": 21,
+                  "rational_operation": 28
+                },
+                "limit": 50,
+                "used": 50
+              }
+            },
+            {
+              "budget_id": 36,
+              "class": "Budget",
+              "fields": {
+                "categories": {
+                  "input_value": 11
+                },
+                "limit": 1998059,
+                "used": 11
+              }
+            },
+            {
+              "budget_id": 37,
+              "class": "Budget",
+              "fields": {
+                "categories": {
+                  "input_value": 9
+                },
+                "limit": 1998048,
+                "used": 9
+              }
+            },
+            {
+              "budget_id": 38,
+              "class": "Budget",
+              "fields": {
+                "categories": {
+                  "input_value": 9
+                },
+                "limit": 1998039,
+                "used": 9
+              }
+            }
+          ]
+        },
+        "unknown_suffix_if_interrupted": true
+      },
+      "cases": [
+        {
+          "cost": {
+            "cpu_ns": 801432,
+            "wall_ns": 203220
+          },
+          "evidence": {
+            "comparison": {
+              "comparison_rational_bits": 1,
+              "decimal_120": "1"
+            },
+            "oracle_cost": {
+              "cpu_ns": 0,
+              "wall_ns": 44683
+            }
+          },
+          "name": "exp/zero",
+          "status": "passed"
+        },
+        {
+          "cost": {
+            "cpu_ns": 0,
+            "wall_ns": 205474
+          },
+          "evidence": {
+            "comparison": {
+              "comparison_rational_bits": 396,
+              "decimal_120": "0.606530659712633423603799534991180453441918135487186955682892536180012707705255696739591905825699645187142532918712776808"
+            },
+            "oracle_cost": {
+              "cpu_ns": 0,
+              "wall_ns": 78837
+            }
+          },
+          "name": "exp/half_minus",
+          "status": "passed"
+        },
+        {
+          "cost": {
+            "cpu_ns": 0,
+            "wall_ns": 139861
+          },
+          "evidence": {
+            "comparison": {
+              "comparison_rational_bits": 399,
+              "decimal_120": "0.606530659712633423603799534991180453441918135487186955682892158735056519413748423998647611507989456026423789794039525177"
+            },
+            "oracle_cost": {
+              "cpu_ns": 0,
+              "wall_ns": 43882
+            }
+          },
+          "name": "exp/half",
+          "status": "passed"
+        },
+        {
+          "cost": {
+            "cpu_ns": 0,
+            "wall_ns": 119263
+          },
+          "evidence": {
+            "comparison": {
+              "comparison_rational_bits": 397,
+              "decimal_120": "0.606530659712633423603799534991180453441918135487186955682891781290100331122241151257703317190279266865705046669366273545"
+            },
+            "oracle_cost": {
+              "cpu_ns": 0,
+              "wall_ns": 44484
+            }
+          },
+          "name": "exp/half_plus",
+          "status": "passed"
+        },
+        {
+          "cost": {
+            "cpu_ns": 0,
+            "wall_ns": 103583
+          },
+          "evidence": {
+            "comparison": {
+              "comparison_rational_bits": 394,
+              "decimal_120": "0.716531310573789250425604096925379667453112059821479157140870207127304077234902379108791088915174946159078099620187829880"
+            },
+            "oracle_cost": {
+              "cpu_ns": 0,
+              "wall_ns": 44563
+            }
+          },
+          "name": "exp/third",
+          "status": "passed"
+        },
+        {
+          "cost": {
+            "cpu_ns": 0,
+            "wall_ns": 105918
+          },
+          "evidence": {
+            "comparison": {
+              "comparison_rational_bits": 396,
+              "decimal_120": "0.367879441171442321595523770161460867445811131031767834507836801697461495744899803357147274345919643746627325276843995208"
+            },
+            "oracle_cost": {
+              "cpu_ns": 0,
+              "wall_ns": 41157
+            }
+          },
+          "name": "exp/one",
+          "status": "passed"
+        },
+        {
+          "cost": {
+            "cpu_ns": 999805,
+            "wall_ns": 119313
+          },
+          "evidence": {
+            "comparison": {
+              "comparison_rational_bits": 405,
+              "decimal_120": "0.00345937733646475950118038841595601656965486541722732448354398687874808355009248356489004935042832224608598710002920966782"
+            },
+            "oracle_cost": {
+              "cpu_ns": 999805,
+              "wall_ns": 49893
+            }
+          },
+          "name": "exp/seventeen_thirds",
+          "status": "passed"
+        },
+        {
+          "cost": {
+            "cpu_ns": 0,
+            "wall_ns": 115346
+          },
+          "evidence": {
+            "comparison": {
+              "comparison_rational_bits": 489,
+              "decimal_120": "1.60381089054863785297608703414233538099836384021935292174409464096842690270901033378805471322623604486866942648904754517E-28"
+            },
+            "oracle_cost": {
+              "cpu_ns": 0,
+              "wall_ns": 43651
+            }
+          },
+          "name": "exp/sixty_four",
+          "status": "passed"
+        },
+        {
+          "cost": {
+            "cpu_ns": 0,
+            "wall_ns": 574664
+          },
+          "evidence": {
+            "comparison": {
+              "comparison_rational_bits": 94942,
+              "decimal_120": "1.19353178300774272679842692881477832377945843458781372132741316795103800053152889329263472922793108244489778440787337576E-28462"
+            },
+            "oracle_cost": {
+              "cpu_ns": 0,
+              "wall_ns": 485467
+            }
+          },
+          "name": "exp/max_argument",
+          "status": "passed"
+        },
+        {
+          "cost": {
+            "cpu_ns": 1000877,
+            "wall_ns": 568242
+          },
+          "evidence": {
+            "actual_used": 1,
+            "original_refusal": "exponential argument domain"
+          },
+          "name": "reject_exp/negative",
+          "status": "passed"
+        },
+        {
+          "cost": {
+            "cpu_ns": 0,
+            "wall_ns": 193461
+          },
+          "evidence": {
+            "actual_used": 1,
+            "original_refusal": "exponential argument domain"
+          },
+          "name": "reject_exp/over_domain",
+          "status": "passed"
+        },
+        {
+          "cost": {
+            "cpu_ns": 0,
+            "wall_ns": 132587
+          },
+          "evidence": {
+            "actual_used": 1,
+            "original_refusal": "expected exact Fraction"
+          },
+          "name": "reject_exp/int",
+          "status": "passed"
+        },
+        {
+          "cost": {
+            "cpu_ns": 735368,
+            "wall_ns": 30783114
+          },
+          "evidence": {
+            "actual_used": 1,
+            "original_refusal": "expected exact Fraction"
+          },
+          "name": "reject_exp/float",
+          "status": "passed"
+        },
+        {
+          "cost": {
+            "cpu_ns": 0,
+            "wall_ns": 212768
+          },
+          "evidence": {
+            "actual_used": 1,
+            "original_refusal": "expected exact Fraction"
+          },
+          "name": "reject_exp/bool",
+          "status": "passed"
+        },
+        {
+          "cost": {
+            "cpu_ns": 0,
+            "wall_ns": 241551
+          },
+          "evidence": {
+            "actual_used": 1,
+            "original_refusal": "rational bit limit exceeded"
+          },
+          "name": "reject_exp/bits",
+          "status": "passed"
+        },
+        {
+          "cost": {
+            "cpu_ns": 980268,
+            "wall_ns": 219731
+          },
+          "evidence": {
+            "actual_used": 5,
+            "original_refusal": "work limit exceeded"
+          },
+          "name": "reject_exp/partial_budget",
+          "status": "passed"
+        },
+        {
+          "cost": {
+            "cpu_ns": 775654,
+            "wall_ns": 608857
+          },
+          "evidence": {
+            "exact_gates": {
+              "tuple": [
+                {
+                  "bits": 2,
+                  "fraction": [
+                    "1",
+                    "3"
+                  ]
+                },
+                {
+                  "bits": 2,
+                  "fraction": [
+                    "2",
+                    "3"
+                  ]
+                }
+              ]
+            },
+            "probabilities": {
+              "tuple": [
+                {
+                  "bits": 4,
+                  "fraction": [
+                    "5",
+                    "12"
+                  ]
+                },
+                {
+                  "bits": 4,
+                  "fraction": [
+                    "7",
+                    "12"
+                  ]
+                }
+              ]
+            },
+            "responsibilities": {
+              "tuple": [
+                {
+                  "bits": 3,
+                  "fraction": [
+                    "3",
+                    "5"
+                  ]
+                },
+                {
+                  "bits": 3,
+                  "fraction": [
+                    "2",
+                    "5"
+                  ]
+                }
+              ]
+            }
+          },
+          "name": "row/duplicate_exact",
+          "status": "passed"
+        },
+        {
+          "cost": {
+            "cpu_ns": 0,
+            "wall_ns": 410136
+          },
+          "evidence": {
+            "exact_gates": {
+              "tuple": [
+                {
+                  "bits": 2,
+                  "fraction": [
+                    "1",
+                    "3"
+                  ]
+                },
+                {
+                  "bits": 2,
+                  "fraction": [
+                    "2",
+                    "3"
+                  ]
+                }
+              ]
+            },
+            "probabilities": {
+              "tuple": [
+                {
+                  "bits": 4,
+                  "fraction": [
+                    "3",
+                    "8"
+                  ]
+                },
+                {
+                  "bits": 4,
+                  "fraction": [
+                    "5",
+                    "8"
+                  ]
+                }
+              ]
+            },
+            "responsibilities": {
+              "tuple": [
+                {
+                  "bits": 3,
+                  "fraction": [
+                    "1",
+                    "5"
+                  ]
+                },
+                {
+                  "bits": 3,
+                  "fraction": [
+                    "4",
+                    "5"
+                  ]
+                }
+              ]
+            }
+          },
+          "name": "row/nonunit_normalized",
+          "status": "passed"
+        },
+        {
+          "cost": {
+            "cpu_ns": 1002089,
+            "wall_ns": 759630
+          },
+          "evidence": {
+            "gates": {
+              "list": [
+                {
+                  "comparison_rational_bits": 397,
+                  "decimal_120": "0.358757103796767050484165715402718268172548197565713849551703685915658833860062489560879830219304623639557879237885336412"
+                },
+                {
+                  "comparison_rational_bits": 398,
+                  "decimal_120": "0.607362664077296888650451273196670986760876791894770241963272827633278081220712912435277634962450781821163543421329147642"
+                },
+                {
+                  "comparison_rational_bits": 399,
+                  "decimal_120": "0.0338802321259360608653830114006107450665750105395159084850234864510630849192245980038425348182445945392785773407855159448"
+                }
+              ]
+            },
+            "probabilities": {
+              "list": [
+                {
+                  "comparison_rational_bits": 399,
+                  "decimal_120": "0.339689275949191762621041428850679567043137049391428462387925921478914708465015622390219957554826155909889469809471334103"
+                },
+                {
+                  "comparison_rational_bits": 396,
+                  "decimal_120": "0.401840666019324222162612818299167746690219197973692560490818206908319520305178228108819408740612695455290885855332286910"
+                },
+                {
+                  "comparison_rational_bits": 398,
+                  "decimal_120": "0.258470058031484015216345752850152686266643752634878977121255871612765771229806149500960633704561148634819644335196378986"
+                }
+              ]
+            },
+            "responsibilities": {
+              "list": [
+                {
+                  "comparison_rational_bits": 392,
+                  "decimal_120": "0.347000641514410110681060021203401484005730598212698154985489540060164052424342015311430932478722151366531766003887502976"
+                },
+                {
+                  "comparison_rational_bits": 398,
+                  "decimal_120": "0.587459403134534992735366371643017393503441570146389744498646588810612415519048736024892353564535398630234987051601555282"
+                },
+                {
+                  "comparison_rational_bits": 402,
+                  "decimal_120": "0.0655399553510548965835736071535811224908278316409121005158638711292235320566092486636767139567424500032332469445109417419"
+                }
+              ]
+            }
+          },
+          "name": "row/mixed_decimal",
+          "status": "passed"
+        },
+        {
+          "cost": {
+            "cpu_ns": 0,
+            "wall_ns": 395980
+          },
+          "evidence": {
+            "exact_raw": {
+              "tuple": [
+                {
+                  "tuple": [
+                    {
+                      "bits": 3,
+                      "fraction": [
+                        "6",
+                        "5"
+                      ]
+                    },
+                    {
+                      "bits": 3,
+                      "fraction": [
+                        "1",
+                        "7"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tuple": [
+                    {
+                      "bits": 3,
+                      "fraction": [
+                        "4",
+                        "5"
+                      ]
+                    },
+                    {
+                      "bits": 3,
+                      "fraction": [
+                        "6",
+                        "7"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "weight": {
+              "bits": 2,
+              "fraction": [
+                "3",
+                "1"
+              ]
+            }
+          },
+          "name": "counts/duplicate_exact",
+          "status": "passed"
+        },
+        {
+          "cost": {
+            "cpu_ns": 2402986,
+            "wall_ns": 1813088
+          },
+          "evidence": {
+            "comparisons": {
+              "list": [
+                {
+                  "mean": {
+                    "comparison_rational_bits": 399,
+                    "decimal_120": "0.352044382123725835145076231530486190130092869616985738634080518667471503804320815139894496743463075073565385891489462107"
+                  },
+                  "raw": {
+                    "comparison_rational_bits": 393,
+                    "decimal_120": "1.05613314637117750543522869459145857039027860885095721590224155600241451141296244541968349023038922522069615767446838632"
+                  }
+                },
+                {
+                  "mean": {
+                    "comparison_rational_bits": 1,
+                    "decimal_120": "0"
+                  },
+                  "raw": {
+                    "comparison_rational_bits": 1,
+                    "decimal_120": "0"
+                  }
+                },
+                {
+                  "mean": {
+                    "comparison_rational_bits": 396,
+                    "decimal_120": "0.136262412698940609934536196442708041257706807263484102768342493582519036884255453187573117528516953419523403847464085544"
+                  },
+                  "raw": {
+                    "comparison_rational_bits": 399,
+                    "decimal_120": "0.408787238096821829803608589328124123773120421790452308305027480747557110652766359562719352585550860258570211542392256631"
+                  }
+                },
+                {
+                  "mean": {
+                    "comparison_rational_bits": 399,
+                    "decimal_120": "0.297999135818141907644781074933714754576402654581718592941118268830481870616887540347348386553182383604527394196295472401"
+                  },
+                  "raw": {
+                    "comparison_rational_bits": 398,
+                    "decimal_120": "0.893997407454425722934343224801144263729207963745155778823354806491445611850662621042045159659547150813582182588886417202"
+                  }
+                },
+                {
+                  "mean": {
+                    "comparison_rational_bits": 1,
+                    "decimal_120": "0"
+                  },
+                  "raw": {
+                    "comparison_rational_bits": 1,
+                    "decimal_120": "0"
+                  }
+                },
+                {
+                  "mean": {
+                    "comparison_rational_bits": 402,
+                    "decimal_120": "0.0608085079354521134642609404479172508179197188063651277966483461682952595648224269581870982762994264942865256384051622457"
+                  },
+                  "raw": {
+                    "comparison_rational_bits": 399,
+                    "decimal_120": "0.182425523806356340392782821343751752453759156419095383389945038504885778694467280874561294828898279482859576915215486737"
+                  }
+                },
+                {
+                  "mean": {
+                    "comparison_rational_bits": 391,
+                    "decimal_120": "0.0166231487247989238768093602024657219601711424679623350914678791687132922454583111794237833700212079885738865788817321600"
+                  },
+                  "raw": {
+                    "comparison_rational_bits": 391,
+                    "decimal_120": "0.0498694461743967716304280806073971658805134274038870052744036375061398767363749335382713501100636239657216597366451964800"
+                  }
+                },
+                {
+                  "mean": {
+                    "comparison_rational_bits": 1,
+                    "decimal_120": "0"
+                  },
+                  "raw": {
+                    "comparison_rational_bits": 1,
+                    "decimal_120": "0"
+                  }
+                },
+                {
+                  "mean": {
+                    "comparison_rational_bits": 396,
+                    "decimal_120": "0.136262412698940609934536196442708041257706807263484102768342493582519036884255453187573117528516953419523403847464085544"
+                  },
+                  "raw": {
+                    "comparison_rational_bits": 399,
+                    "decimal_120": "0.408787238096821829803608589328124123773120421790452308305027480747557110652766359562719352585550860258570211542392256631"
+                  }
+                }
+              ]
+            },
+            "two_raw_shards_equal_full": true
+          },
+          "name": "counts/mixed_two_shards",
+          "status": "passed"
+        },
+        {
+          "cost": {
+            "cpu_ns": 0,
+            "wall_ns": 137868
+          },
+          "evidence": {
+            "actual_used": 27,
+            "mean_is_null": true
+          },
+          "name": "counts/zero_weight",
+          "status": "passed"
+        },
+        {
+          "cost": {
+            "cpu_ns": 0,
+            "wall_ns": 98775
+          },
+          "evidence": {
+            "exact_record": {
+              "b": {
+                "hi": {
+                  "denominator": "3",
+                  "numerator": "2"
+                },
+                "lo": {
+                  "denominator": "3",
+                  "numerator": "1"
+                }
+              },
+              "q": {
+                "denominator": "2",
+                "numerator": "3"
+              }
+            }
+          },
+          "name": "record/recursive_exact",
+          "status": "passed"
+        },
+        {
+          "cost": {
+            "cpu_ns": 569908,
+            "wall_ns": 430935
+          },
+          "evidence": {
+            "actual_used": 3,
+            "original_refusal": "mass: sign condition"
+          },
+          "name": "reject_field/zero_mass",
+          "status": "passed"
+        },
+        {
+          "cost": {
+            "cpu_ns": 0,
+            "wall_ns": 216584
+          },
+          "evidence": {
+            "actual_used": 3,
+            "original_refusal": "mass: sign condition"
+          },
+          "name": "reject_field/negative_mass",
+          "status": "passed"
+        },
+        {
+          "cost": {
+            "cpu_ns": 0,
+            "wall_ns": 172904
+          },
+          "evidence": {
+            "actual_used": 3,
+            "original_refusal": "mass: expected dyadic input"
+          },
+          "name": "reject_field/nondyadic_mass",
+          "status": "passed"
+        },
+        {
+          "cost": {
+            "cpu_ns": 0,
+            "wall_ns": 161562
+          },
+          "evidence": {
+            "actual_used": 3,
+            "original_refusal": "mass: input bit limit"
+          },
+          "name": "reject_field/field_bits",
+          "status": "passed"
+        },
+        {
+          "cost": {
+            "cpu_ns": 0,
+            "wall_ns": 168435
+          },
+          "evidence": {
+            "actual_used": 5,
+            "original_refusal": "coefficient: sign condition"
+          },
+          "name": "reject_field/zero_coefficient",
+          "status": "passed"
+        },
+        {
+          "cost": {
+            "cpu_ns": 999765,
+            "wall_ns": 146804
+          },
+          "evidence": {
+            "actual_used": 1,
+            "original_refusal": "center shape"
+          },
+          "name": "reject_field/ragged_center",
+          "status": "passed"
+        },
+        {
+          "cost": {
+            "cpu_ns": 0,
+            "wall_ns": 124061
+          },
+          "evidence": {
+            "actual_used": 0,
+            "original_refusal": "basis shape"
+          },
+          "name": "reject_field/empty_basis",
+          "status": "passed"
+        },
+        {
+          "cost": {
+            "cpu_ns": 0,
+            "wall_ns": 126477
+          },
+          "evidence": {
+            "actual_used": 9,
+            "original_refusal": "query shape"
+          },
+          "name": "reject_field/query_shape",
+          "status": "passed"
+        },
+        {
+          "cost": {
+            "cpu_ns": 0,
+            "wall_ns": 156973
+          },
+          "evidence": {
+            "actual_used": 10,
+            "original_refusal": "label"
+          },
+          "name": "reject_field/label_range",
+          "status": "passed"
+        },
+        {
+          "cost": {
+            "cpu_ns": 0,
+            "wall_ns": 156763
+          },
+          "evidence": {
+            "actual_used": 10,
+            "original_refusal": "label"
+          },
+          "name": "reject_field/label_bool",
+          "status": "passed"
+        },
+        {
+          "cost": {
+            "cpu_ns": 999945,
+            "wall_ns": 439782
+          },
+          "evidence": {
+            "actual_used": 50,
+            "original_refusal": "work limit exceeded"
+          },
+          "name": "reject_field/nested_partial_budget",
+          "status": "passed"
+        },
+        {
+          "cost": {
+            "cpu_ns": 0,
+            "wall_ns": 154980
+          },
+          "evidence": {
+            "actual_used": 11,
+            "original_refusal": "weight: sign condition"
+          },
+          "name": "reject_counts/negative_weight",
+          "status": "passed"
+        },
+        {
+          "cost": {
+            "cpu_ns": 0,
+            "wall_ns": 123922
+          },
+          "evidence": {
+            "actual_used": 9,
+            "original_refusal": "sample shape"
+          },
+          "name": "reject_counts/sample_shape",
+          "status": "passed"
+        },
+        {
+          "cost": {
+            "cpu_ns": 0,
+            "wall_ns": 117279
+          },
+          "evidence": {
+            "actual_used": 9,
+            "original_refusal": "sample shape"
+          },
+          "name": "reject_counts/empty_samples",
+          "status": "passed"
+        }
+      ],
+      "current_case": null,
+      "expected_api_counts": {
+        "exp_negative_bounds": {
+          "attempts": 41,
+          "raises": 8,
+          "returns": 33
+        },
+        "reference_counts": {
+          "attempts": 8,
+          "raises": 3,
+          "returns": 5
+        },
+        "reference_row": {
+          "attempts": 14,
+          "raises": 11,
+          "returns": 3
+        },
+        "to_record": {
+          "attempts": 5,
+          "raises": 0,
+          "returns": 5
+        }
+      },
+      "loaded_from_verified_bytes": true,
+      "loaded_source_sha256": {
+        "GAUSSIAN_DYADIC_FIRST_RUN_SPEC_V1.md": "0acdbb0d504c0fa1e8f1205caed72351d1db1d87b6f1333a7705d7fd43810d95",
+        "PFT_GAUSSIAN_DYADIC_REFERENCE_ZH.md": "0cd93e8365944bc6a8e74ca11593de730c6fbfcd2914e6a3b79a4b8a15c25f39",
+        "gaussian_dyadic_first_run_fixtures.py": "dde8aaf0bc7cf18ee61c4374620075b80c8c893a9f2d81d6736a2daf79787149",
+        "gaussian_dyadic_reference.py": "8d5ea677bb5702757ca280c67c0668d3a067557803f972ab89ff263f57c1433c",
+        "run_gaussian_dyadic_reference.py": "8aff0ffe0d687173103742e6afcf0254a396010500ab1f2726d3784a1d8942b0"
+      },
+      "peak_rss_linux_kib": 23908,
+      "runtime": {
+        "decimal_libmpdec": "2.5.1",
+        "executable": "/usr/bin/python3",
+        "platform": "linux",
+        "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]"
+      },
+      "status": "passed_fixed_suite",
+      "suite_cost_including_audit_and_oracles": {
+        "cpu_ns": 14440283,
+        "wall_ns": 398871076
+      },
+      "worker_cost_before_final_checkpoint": {
+        "cpu_ns": 19511262,
+        "wall_ns": 453953128
+      }
+    },
+    "worker_exit_code": 0,
+    "worker_measurement": {
+      "audit_costs_including_final_checkpoint": {
+        "checkpoint_cpu_ns": 2303059,
+        "checkpoint_wall_ns": 213683869,
+        "io_cpu_ns": 1525658,
+        "io_wall_ns": 255113497,
+        "serialization_cpu_ns": 3537652,
+        "serialization_wall_ns": 33765921
+      },
+      "worker_cost_before_stdout": {
+        "cpu_ns": 20336219,
+        "wall_ns": 566388014
+      },
+      "worker_status": "passed_fixed_suite"
+    }
+  },
+  "supervisor_file_sha256": "3dee3441505577fac884ee23e6fc8e891cfa49819689ec07a3d6ea976545a1fb",
+  "worker": {
+    "audit": {
+      "api_counts": {
+        "exp_negative_bounds": {
+          "attempts": 41,
+          "blocked_before_original": 0,
+          "evidence_failures": 0,
+          "original_invocations": 41,
+          "original_raises": 8,
+          "original_returns": 33,
+          "wrapper_raises": 8,
+          "wrapper_returns": 33
+        },
+        "reference_counts": {
+          "attempts": 8,
+          "blocked_before_original": 0,
+          "evidence_failures": 0,
+          "original_invocations": 8,
+          "original_raises": 3,
+          "original_returns": 5,
+          "wrapper_raises": 3,
+          "wrapper_returns": 5
+        },
+        "reference_row": {
+          "attempts": 14,
+          "blocked_before_original": 0,
+          "evidence_failures": 0,
+          "original_invocations": 14,
+          "original_raises": 11,
+          "original_returns": 3,
+          "wrapper_raises": 11,
+          "wrapper_returns": 3
+        },
+        "to_record": {
+          "attempts": 5,
+          "blocked_before_original": 0,
+          "evidence_failures": 0,
+          "original_invocations": 5,
+          "original_raises": 0,
+          "original_returns": 5,
+          "wrapper_raises": 0,
+          "wrapper_returns": 5
+        }
+      },
+      "bytes": 127519,
+      "calls_complete_through_checkpoint": true,
+      "counter_balanced": true,
+      "declared_work": 1970,
+      "durable_event_id": 212,
+      "faults": [],
+      "original_call_projection": {
+        "exp_negative_bounds": {
+          "attempts": 41,
+          "raises": 8,
+          "returns": 33
+        },
+        "reference_counts": {
+          "attempts": 8,
+          "raises": 3,
+          "returns": 5
+        },
+        "reference_row": {
+          "attempts": 14,
+          "raises": 11,
+          "returns": 3
+        },
+        "to_record": {
+          "attempts": 5,
+          "raises": 0,
+          "returns": 5
+        }
+      },
+      "phase_costs_before_this_checkpoint": {
+        "checkpoint_cpu_ns": 1712631,
+        "checkpoint_wall_ns": 140218645,
+        "io_cpu_ns": 1525658,
+        "io_wall_ns": 255113497,
+        "serialization_cpu_ns": 3537652,
+        "serialization_wall_ns": 33765921
+      },
+      "unique_budgets": {
+        "list": [
+          {
+            "budget_id": 1,
+            "class": "Budget",
+            "fields": {
+              "categories": {
+                "rational_operation": 1
+              },
+              "limit": 2000000,
+              "used": 1
+            }
+          },
+          {
+            "budget_id": 2,
+            "class": "Budget",
+            "fields": {
+              "categories": {
+                "grid_round": 2,
+                "positive_taylor_tail": 1,
+                "positive_taylor_term": 48,
+                "rational_operation": 1,
+                "reciprocal_grid": 2
+              },
+              "limit": 1999999,
+              "used": 54
+            }
+          },
+          {
+            "budget_id": 3,
+            "class": "Budget",
+            "fields": {
+              "categories": {
+                "grid_round": 2,
+                "positive_taylor_tail": 1,
+                "positive_taylor_term": 48,
+                "rational_operation": 1,
+                "reciprocal_grid": 2
+              },
+              "limit": 1999945,
+              "used": 54
+            }
+          },
+          {
+            "budget_id": 4,
+            "class": "Budget",
+            "fields": {
+              "categories": {
+                "argument_halving": 1,
+                "grid_round": 2,
+                "outward_square": 1,
+                "positive_taylor_tail": 1,
+                "positive_taylor_term": 48,
+                "rational_operation": 2,
+                "reciprocal_grid": 2
+              },
+              "limit": 1999891,
+              "used": 57
+            }
+          },
+          {
+            "budget_id": 5,
+            "class": "Budget",
+            "fields": {
+              "categories": {
+                "grid_round": 2,
+                "positive_taylor_tail": 1,
+                "positive_taylor_term": 48,
+                "rational_operation": 1,
+                "reciprocal_grid": 2
+              },
+              "limit": 1999834,
+              "used": 54
+            }
+          },
+          {
+            "budget_id": 6,
+            "class": "Budget",
+            "fields": {
+              "categories": {
+                "argument_halving": 1,
+                "grid_round": 2,
+                "outward_square": 1,
+                "positive_taylor_tail": 1,
+                "positive_taylor_term": 48,
+                "rational_operation": 2,
+                "reciprocal_grid": 2
+              },
+              "limit": 1999780,
+              "used": 57
+            }
+          },
+          {
+            "budget_id": 7,
+            "class": "Budget",
+            "fields": {
+              "categories": {
+                "argument_halving": 4,
+                "grid_round": 2,
+                "outward_square": 4,
+                "positive_taylor_tail": 1,
+                "positive_taylor_term": 48,
+                "rational_operation": 5,
+                "reciprocal_grid": 2
+              },
+              "limit": 1999723,
+              "used": 66
+            }
+          },
+          {
+            "budget_id": 8,
+            "class": "Budget",
+            "fields": {
+              "categories": {
+                "argument_halving": 7,
+                "grid_round": 2,
+                "outward_square": 7,
+                "positive_taylor_tail": 1,
+                "positive_taylor_term": 48,
+                "rational_operation": 8,
+                "reciprocal_grid": 2
+              },
+              "limit": 1999657,
+              "used": 75
+            }
+          },
+          {
+            "budget_id": 9,
+            "class": "Budget",
+            "fields": {
+              "categories": {
+                "argument_halving": 17,
+                "grid_round": 2,
+                "outward_square": 17,
+                "positive_taylor_tail": 1,
+                "positive_taylor_term": 48,
+                "rational_operation": 18,
+                "reciprocal_grid": 2
+              },
+              "limit": 1999582,
+              "used": 105
+            }
+          },
+          {
+            "budget_id": 10,
+            "class": "Budget",
+            "fields": {
+              "categories": {
+                "rational_operation": 1
+              },
+              "limit": 1999477,
+              "used": 1
+            }
+          },
+          {
+            "budget_id": 11,
+            "class": "Budget",
+            "fields": {
+              "categories": {
+                "rational_operation": 1
+              },
+              "limit": 1999476,
+              "used": 1
+            }
+          },
+          {
+            "budget_id": 12,
+            "class": "Budget",
+            "fields": {
+              "categories": {
+                "rational_operation": 1
+              },
+              "limit": 1999475,
+              "used": 1
+            }
+          },
+          {
+            "budget_id": 13,
+            "class": "Budget",
+            "fields": {
+              "categories": {
+                "rational_operation": 1
+              },
+              "limit": 1999474,
+              "used": 1
+            }
+          },
+          {
+            "budget_id": 14,
+            "class": "Budget",
+            "fields": {
+              "categories": {
+                "rational_operation": 1
+              },
+              "limit": 1999473,
+              "used": 1
+            }
+          },
+          {
+            "budget_id": 15,
+            "class": "Budget",
+            "fields": {
+              "categories": {
+                "rational_operation": 1
+              },
+              "limit": 1999472,
+              "used": 1
+            }
+          },
+          {
+            "budget_id": 16,
+            "class": "Budget",
+            "fields": {
+              "categories": {
+                "argument_halving": 1,
+                "grid_round": 2,
+                "rational_operation": 2
+              },
+              "limit": 5,
+              "used": 5
+            }
+          },
+          {
+            "budget_id": 17,
+            "class": "Budget",
+            "fields": {
+              "categories": {
+                "grid_round": 12,
+                "input_value": 10,
+                "rational_operation": 61
+              },
+              "limit": 1999466,
+              "used": 83
+            }
+          },
+          {
+            "budget_id": 18,
+            "class": "Budget",
+            "fields": {
+              "categories": {
+                "grid_round": 12,
+                "input_value": 10,
+                "rational_operation": 61
+              },
+              "limit": 1999383,
+              "used": 83
+            }
+          },
+          {
+            "budget_id": 19,
+            "class": "Budget",
+            "fields": {
+              "categories": {
+                "argument_halving": 2,
+                "grid_round": 22,
+                "input_value": 21,
+                "outward_square": 2,
+                "positive_taylor_tail": 2,
+                "positive_taylor_term": 96,
+                "rational_operation": 114,
+                "reciprocal_grid": 4
+              },
+              "limit": 1999300,
+              "used": 263
+            }
+          },
+          {
+            "budget_id": 20,
+            "class": "Budget",
+            "fields": {
+              "categories": {
+                "grid_round": 8,
+                "input_value": 13,
+                "rational_operation": 84
+              },
+              "limit": 1999037,
+              "used": 105
+            }
+          },
+          {
+            "budget_id": 21,
+            "class": "Budget",
+            "fields": {
+              "categories": {
+                "argument_halving": 4,
+                "grid_round": 18,
+                "input_value": 25,
+                "outward_square": 4,
+                "positive_taylor_tail": 3,
+                "positive_taylor_term": 144,
+                "rational_operation": 152,
+                "reciprocal_grid": 6
+              },
+              "limit": 1998932,
+              "used": 356
+            }
+          },
+          {
+            "budget_id": 22,
+            "class": "Budget",
+            "fields": {
+              "categories": {
+                "argument_halving": 2,
+                "grid_round": 10,
+                "input_value": 22,
+                "outward_square": 2,
+                "positive_taylor_tail": 2,
+                "positive_taylor_term": 96,
+                "rational_operation": 85,
+                "reciprocal_grid": 4
+              },
+              "limit": 1998576,
+              "used": 223
+            }
+          },
+          {
+            "budget_id": 23,
+            "class": "Budget",
+            "fields": {
+              "categories": {
+                "argument_halving": 2,
+                "grid_round": 8,
+                "input_value": 22,
+                "outward_square": 2,
+                "positive_taylor_tail": 1,
+                "positive_taylor_term": 48,
+                "rational_operation": 85,
+                "reciprocal_grid": 2
+              },
+              "limit": 1998353,
+              "used": 170
+            }
+          },
+          {
+            "budget_id": 24,
+            "class": "Budget",
+            "fields": {
+              "categories": {
+                "input_value": 25,
+                "rational_operation": 2
+              },
+              "limit": 1998183,
+              "used": 27
+            }
+          },
+          {
+            "budget_id": 25,
+            "class": "Budget",
+            "fields": {
+              "categories": {
+                "input_value": 3
+              },
+              "limit": 1998156,
+              "used": 3
+            }
+          },
+          {
+            "budget_id": 26,
+            "class": "Budget",
+            "fields": {
+              "categories": {
+                "input_value": 3
+              },
+              "limit": 1998153,
+              "used": 3
+            }
+          },
+          {
+            "budget_id": 27,
+            "class": "Budget",
+            "fields": {
+              "categories": {
+                "input_value": 3
+              },
+              "limit": 1998150,
+              "used": 3
+            }
+          },
+          {
+            "budget_id": 28,
+            "class": "Budget",
+            "fields": {
+              "categories": {
+                "input_value": 3
+              },
+              "limit": 1998147,
+              "used": 3
+            }
+          },
+          {
+            "budget_id": 29,
+            "class": "Budget",
+            "fields": {
+              "categories": {
+                "input_value": 5
+              },
+              "limit": 1998144,
+              "used": 5
+            }
+          },
+          {
+            "budget_id": 30,
+            "class": "Budget",
+            "fields": {
+              "categories": {
+                "input_value": 1
+              },
+              "limit": 1998139,
+              "used": 1
+            }
+          },
+          {
+            "budget_id": 31,
+            "class": "Budget",
+            "fields": {
+              "categories": {},
+              "limit": 1998138,
+              "used": 0
+            }
+          },
+          {
+            "budget_id": 32,
+            "class": "Budget",
+            "fields": {
+              "categories": {
+                "input_value": 9
+              },
+              "limit": 1998138,
+              "used": 9
+            }
+          },
+          {
+            "budget_id": 33,
+            "class": "Budget",
+            "fields": {
+              "categories": {
+                "input_value": 10
+              },
+              "limit": 1998129,
+              "used": 10
+            }
+          },
+          {
+            "budget_id": 34,
+            "class": "Budget",
+            "fields": {
+              "categories": {
+                "input_value": 10
+              },
+              "limit": 1998119,
+              "used": 10
+            }
+          },
+          {
+            "budget_id": 35,
+            "class": "Budget",
+            "fields": {
+              "categories": {
+                "grid_round": 1,
+                "input_value": 21,
+                "rational_operation": 28
+              },
+              "limit": 50,
+              "used": 50
+            }
+          },
+          {
+            "budget_id": 36,
+            "class": "Budget",
+            "fields": {
+              "categories": {
+                "input_value": 11
+              },
+              "limit": 1998059,
+              "used": 11
+            }
+          },
+          {
+            "budget_id": 37,
+            "class": "Budget",
+            "fields": {
+              "categories": {
+                "input_value": 9
+              },
+              "limit": 1998048,
+              "used": 9
+            }
+          },
+          {
+            "budget_id": 38,
+            "class": "Budget",
+            "fields": {
+              "categories": {
+                "input_value": 9
+              },
+              "limit": 1998039,
+              "used": 9
+            }
+          }
+        ]
+      },
+      "unknown_suffix_if_interrupted": true
+    },
+    "cases": [
+      {
+        "cost": {
+          "cpu_ns": 801432,
+          "wall_ns": 203220
+        },
+        "evidence": {
+          "comparison": {
+            "comparison_rational_bits": 1,
+            "decimal_120": "1"
+          },
+          "oracle_cost": {
+            "cpu_ns": 0,
+            "wall_ns": 44683
+          }
+        },
+        "name": "exp/zero",
+        "status": "passed"
+      },
+      {
+        "cost": {
+          "cpu_ns": 0,
+          "wall_ns": 205474
+        },
+        "evidence": {
+          "comparison": {
+            "comparison_rational_bits": 396,
+            "decimal_120": "0.606530659712633423603799534991180453441918135487186955682892536180012707705255696739591905825699645187142532918712776808"
+          },
+          "oracle_cost": {
+            "cpu_ns": 0,
+            "wall_ns": 78837
+          }
+        },
+        "name": "exp/half_minus",
+        "status": "passed"
+      },
+      {
+        "cost": {
+          "cpu_ns": 0,
+          "wall_ns": 139861
+        },
+        "evidence": {
+          "comparison": {
+            "comparison_rational_bits": 399,
+            "decimal_120": "0.606530659712633423603799534991180453441918135487186955682892158735056519413748423998647611507989456026423789794039525177"
+          },
+          "oracle_cost": {
+            "cpu_ns": 0,
+            "wall_ns": 43882
+          }
+        },
+        "name": "exp/half",
+        "status": "passed"
+      },
+      {
+        "cost": {
+          "cpu_ns": 0,
+          "wall_ns": 119263
+        },
+        "evidence": {
+          "comparison": {
+            "comparison_rational_bits": 397,
+            "decimal_120": "0.606530659712633423603799534991180453441918135487186955682891781290100331122241151257703317190279266865705046669366273545"
+          },
+          "oracle_cost": {
+            "cpu_ns": 0,
+            "wall_ns": 44484
+          }
+        },
+        "name": "exp/half_plus",
+        "status": "passed"
+      },
+      {
+        "cost": {
+          "cpu_ns": 0,
+          "wall_ns": 103583
+        },
+        "evidence": {
+          "comparison": {
+            "comparison_rational_bits": 394,
+            "decimal_120": "0.716531310573789250425604096925379667453112059821479157140870207127304077234902379108791088915174946159078099620187829880"
+          },
+          "oracle_cost": {
+            "cpu_ns": 0,
+            "wall_ns": 44563
+          }
+        },
+        "name": "exp/third",
+        "status": "passed"
+      },
+      {
+        "cost": {
+          "cpu_ns": 0,
+          "wall_ns": 105918
+        },
+        "evidence": {
+          "comparison": {
+            "comparison_rational_bits": 396,
+            "decimal_120": "0.367879441171442321595523770161460867445811131031767834507836801697461495744899803357147274345919643746627325276843995208"
+          },
+          "oracle_cost": {
+            "cpu_ns": 0,
+            "wall_ns": 41157
+          }
+        },
+        "name": "exp/one",
+        "status": "passed"
+      },
+      {
+        "cost": {
+          "cpu_ns": 999805,
+          "wall_ns": 119313
+        },
+        "evidence": {
+          "comparison": {
+            "comparison_rational_bits": 405,
+            "decimal_120": "0.00345937733646475950118038841595601656965486541722732448354398687874808355009248356489004935042832224608598710002920966782"
+          },
+          "oracle_cost": {
+            "cpu_ns": 999805,
+            "wall_ns": 49893
+          }
+        },
+        "name": "exp/seventeen_thirds",
+        "status": "passed"
+      },
+      {
+        "cost": {
+          "cpu_ns": 0,
+          "wall_ns": 115346
+        },
+        "evidence": {
+          "comparison": {
+            "comparison_rational_bits": 489,
+            "decimal_120": "1.60381089054863785297608703414233538099836384021935292174409464096842690270901033378805471322623604486866942648904754517E-28"
+          },
+          "oracle_cost": {
+            "cpu_ns": 0,
+            "wall_ns": 43651
+          }
+        },
+        "name": "exp/sixty_four",
+        "status": "passed"
+      },
+      {
+        "cost": {
+          "cpu_ns": 0,
+          "wall_ns": 574664
+        },
+        "evidence": {
+          "comparison": {
+            "comparison_rational_bits": 94942,
+            "decimal_120": "1.19353178300774272679842692881477832377945843458781372132741316795103800053152889329263472922793108244489778440787337576E-28462"
+          },
+          "oracle_cost": {
+            "cpu_ns": 0,
+            "wall_ns": 485467
+          }
+        },
+        "name": "exp/max_argument",
+        "status": "passed"
+      },
+      {
+        "cost": {
+          "cpu_ns": 1000877,
+          "wall_ns": 568242
+        },
+        "evidence": {
+          "actual_used": 1,
+          "original_refusal": "exponential argument domain"
+        },
+        "name": "reject_exp/negative",
+        "status": "passed"
+      },
+      {
+        "cost": {
+          "cpu_ns": 0,
+          "wall_ns": 193461
+        },
+        "evidence": {
+          "actual_used": 1,
+          "original_refusal": "exponential argument domain"
+        },
+        "name": "reject_exp/over_domain",
+        "status": "passed"
+      },
+      {
+        "cost": {
+          "cpu_ns": 0,
+          "wall_ns": 132587
+        },
+        "evidence": {
+          "actual_used": 1,
+          "original_refusal": "expected exact Fraction"
+        },
+        "name": "reject_exp/int",
+        "status": "passed"
+      },
+      {
+        "cost": {
+          "cpu_ns": 735368,
+          "wall_ns": 30783114
+        },
+        "evidence": {
+          "actual_used": 1,
+          "original_refusal": "expected exact Fraction"
+        },
+        "name": "reject_exp/float",
+        "status": "passed"
+      },
+      {
+        "cost": {
+          "cpu_ns": 0,
+          "wall_ns": 212768
+        },
+        "evidence": {
+          "actual_used": 1,
+          "original_refusal": "expected exact Fraction"
+        },
+        "name": "reject_exp/bool",
+        "status": "passed"
+      },
+      {
+        "cost": {
+          "cpu_ns": 0,
+          "wall_ns": 241551
+        },
+        "evidence": {
+          "actual_used": 1,
+          "original_refusal": "rational bit limit exceeded"
+        },
+        "name": "reject_exp/bits",
+        "status": "passed"
+      },
+      {
+        "cost": {
+          "cpu_ns": 980268,
+          "wall_ns": 219731
+        },
+        "evidence": {
+          "actual_used": 5,
+          "original_refusal": "work limit exceeded"
+        },
+        "name": "reject_exp/partial_budget",
+        "status": "passed"
+      },
+      {
+        "cost": {
+          "cpu_ns": 775654,
+          "wall_ns": 608857
+        },
+        "evidence": {
+          "exact_gates": {
+            "tuple": [
+              {
+                "bits": 2,
+                "fraction": [
+                  "1",
+                  "3"
+                ]
+              },
+              {
+                "bits": 2,
+                "fraction": [
+                  "2",
+                  "3"
+                ]
+              }
+            ]
+          },
+          "probabilities": {
+            "tuple": [
+              {
+                "bits": 4,
+                "fraction": [
+                  "5",
+                  "12"
+                ]
+              },
+              {
+                "bits": 4,
+                "fraction": [
+                  "7",
+                  "12"
+                ]
+              }
+            ]
+          },
+          "responsibilities": {
+            "tuple": [
+              {
+                "bits": 3,
+                "fraction": [
+                  "3",
+                  "5"
+                ]
+              },
+              {
+                "bits": 3,
+                "fraction": [
+                  "2",
+                  "5"
+                ]
+              }
+            ]
+          }
+        },
+        "name": "row/duplicate_exact",
+        "status": "passed"
+      },
+      {
+        "cost": {
+          "cpu_ns": 0,
+          "wall_ns": 410136
+        },
+        "evidence": {
+          "exact_gates": {
+            "tuple": [
+              {
+                "bits": 2,
+                "fraction": [
+                  "1",
+                  "3"
+                ]
+              },
+              {
+                "bits": 2,
+                "fraction": [
+                  "2",
+                  "3"
+                ]
+              }
+            ]
+          },
+          "probabilities": {
+            "tuple": [
+              {
+                "bits": 4,
+                "fraction": [
+                  "3",
+                  "8"
+                ]
+              },
+              {
+                "bits": 4,
+                "fraction": [
+                  "5",
+                  "8"
+                ]
+              }
+            ]
+          },
+          "responsibilities": {
+            "tuple": [
+              {
+                "bits": 3,
+                "fraction": [
+                  "1",
+                  "5"
+                ]
+              },
+              {
+                "bits": 3,
+                "fraction": [
+                  "4",
+                  "5"
+                ]
+              }
+            ]
+          }
+        },
+        "name": "row/nonunit_normalized",
+        "status": "passed"
+      },
+      {
+        "cost": {
+          "cpu_ns": 1002089,
+          "wall_ns": 759630
+        },
+        "evidence": {
+          "gates": {
+            "list": [
+              {
+                "comparison_rational_bits": 397,
+                "decimal_120": "0.358757103796767050484165715402718268172548197565713849551703685915658833860062489560879830219304623639557879237885336412"
+              },
+              {
+                "comparison_rational_bits": 398,
+                "decimal_120": "0.607362664077296888650451273196670986760876791894770241963272827633278081220712912435277634962450781821163543421329147642"
+              },
+              {
+                "comparison_rational_bits": 399,
+                "decimal_120": "0.0338802321259360608653830114006107450665750105395159084850234864510630849192245980038425348182445945392785773407855159448"
+              }
+            ]
+          },
+          "probabilities": {
+            "list": [
+              {
+                "comparison_rational_bits": 399,
+                "decimal_120": "0.339689275949191762621041428850679567043137049391428462387925921478914708465015622390219957554826155909889469809471334103"
+              },
+              {
+                "comparison_rational_bits": 396,
+                "decimal_120": "0.401840666019324222162612818299167746690219197973692560490818206908319520305178228108819408740612695455290885855332286910"
+              },
+              {
+                "comparison_rational_bits": 398,
+                "decimal_120": "0.258470058031484015216345752850152686266643752634878977121255871612765771229806149500960633704561148634819644335196378986"
+              }
+            ]
+          },
+          "responsibilities": {
+            "list": [
+              {
+                "comparison_rational_bits": 392,
+                "decimal_120": "0.347000641514410110681060021203401484005730598212698154985489540060164052424342015311430932478722151366531766003887502976"
+              },
+              {
+                "comparison_rational_bits": 398,
+                "decimal_120": "0.587459403134534992735366371643017393503441570146389744498646588810612415519048736024892353564535398630234987051601555282"
+              },
+              {
+                "comparison_rational_bits": 402,
+                "decimal_120": "0.0655399553510548965835736071535811224908278316409121005158638711292235320566092486636767139567424500032332469445109417419"
+              }
+            ]
+          }
+        },
+        "name": "row/mixed_decimal",
+        "status": "passed"
+      },
+      {
+        "cost": {
+          "cpu_ns": 0,
+          "wall_ns": 395980
+        },
+        "evidence": {
+          "exact_raw": {
+            "tuple": [
+              {
+                "tuple": [
+                  {
+                    "bits": 3,
+                    "fraction": [
+                      "6",
+                      "5"
+                    ]
+                  },
+                  {
+                    "bits": 3,
+                    "fraction": [
+                      "1",
+                      "7"
+                    ]
+                  }
+                ]
+              },
+              {
+                "tuple": [
+                  {
+                    "bits": 3,
+                    "fraction": [
+                      "4",
+                      "5"
+                    ]
+                  },
+                  {
+                    "bits": 3,
+                    "fraction": [
+                      "6",
+                      "7"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "weight": {
+            "bits": 2,
+            "fraction": [
+              "3",
+              "1"
+            ]
+          }
+        },
+        "name": "counts/duplicate_exact",
+        "status": "passed"
+      },
+      {
+        "cost": {
+          "cpu_ns": 2402986,
+          "wall_ns": 1813088
+        },
+        "evidence": {
+          "comparisons": {
+            "list": [
+              {
+                "mean": {
+                  "comparison_rational_bits": 399,
+                  "decimal_120": "0.352044382123725835145076231530486190130092869616985738634080518667471503804320815139894496743463075073565385891489462107"
+                },
+                "raw": {
+                  "comparison_rational_bits": 393,
+                  "decimal_120": "1.05613314637117750543522869459145857039027860885095721590224155600241451141296244541968349023038922522069615767446838632"
+                }
+              },
+              {
+                "mean": {
+                  "comparison_rational_bits": 1,
+                  "decimal_120": "0"
+                },
+                "raw": {
+                  "comparison_rational_bits": 1,
+                  "decimal_120": "0"
+                }
+              },
+              {
+                "mean": {
+                  "comparison_rational_bits": 396,
+                  "decimal_120": "0.136262412698940609934536196442708041257706807263484102768342493582519036884255453187573117528516953419523403847464085544"
+                },
+                "raw": {
+                  "comparison_rational_bits": 399,
+                  "decimal_120": "0.408787238096821829803608589328124123773120421790452308305027480747557110652766359562719352585550860258570211542392256631"
+                }
+              },
+              {
+                "mean": {
+                  "comparison_rational_bits": 399,
+                  "decimal_120": "0.297999135818141907644781074933714754576402654581718592941118268830481870616887540347348386553182383604527394196295472401"
+                },
+                "raw": {
+                  "comparison_rational_bits": 398,
+                  "decimal_120": "0.893997407454425722934343224801144263729207963745155778823354806491445611850662621042045159659547150813582182588886417202"
+                }
+              },
+              {
+                "mean": {
+                  "comparison_rational_bits": 1,
+                  "decimal_120": "0"
+                },
+                "raw": {
+                  "comparison_rational_bits": 1,
+                  "decimal_120": "0"
+                }
+              },
+              {
+                "mean": {
+                  "comparison_rational_bits": 402,
+                  "decimal_120": "0.0608085079354521134642609404479172508179197188063651277966483461682952595648224269581870982762994264942865256384051622457"
+                },
+                "raw": {
+                  "comparison_rational_bits": 399,
+                  "decimal_120": "0.182425523806356340392782821343751752453759156419095383389945038504885778694467280874561294828898279482859576915215486737"
+                }
+              },
+              {
+                "mean": {
+                  "comparison_rational_bits": 391,
+                  "decimal_120": "0.0166231487247989238768093602024657219601711424679623350914678791687132922454583111794237833700212079885738865788817321600"
+                },
+                "raw": {
+                  "comparison_rational_bits": 391,
+                  "decimal_120": "0.0498694461743967716304280806073971658805134274038870052744036375061398767363749335382713501100636239657216597366451964800"
+                }
+              },
+              {
+                "mean": {
+                  "comparison_rational_bits": 1,
+                  "decimal_120": "0"
+                },
+                "raw": {
+                  "comparison_rational_bits": 1,
+                  "decimal_120": "0"
+                }
+              },
+              {
+                "mean": {
+                  "comparison_rational_bits": 396,
+                  "decimal_120": "0.136262412698940609934536196442708041257706807263484102768342493582519036884255453187573117528516953419523403847464085544"
+                },
+                "raw": {
+                  "comparison_rational_bits": 399,
+                  "decimal_120": "0.408787238096821829803608589328124123773120421790452308305027480747557110652766359562719352585550860258570211542392256631"
+                }
+              }
+            ]
+          },
+          "two_raw_shards_equal_full": true
+        },
+        "name": "counts/mixed_two_shards",
+        "status": "passed"
+      },
+      {
+        "cost": {
+          "cpu_ns": 0,
+          "wall_ns": 137868
+        },
+        "evidence": {
+          "actual_used": 27,
+          "mean_is_null": true
+        },
+        "name": "counts/zero_weight",
+        "status": "passed"
+      },
+      {
+        "cost": {
+          "cpu_ns": 0,
+          "wall_ns": 98775
+        },
+        "evidence": {
+          "exact_record": {
+            "b": {
+              "hi": {
+                "denominator": "3",
+                "numerator": "2"
+              },
+              "lo": {
+                "denominator": "3",
+                "numerator": "1"
+              }
+            },
+            "q": {
+              "denominator": "2",
+              "numerator": "3"
+            }
+          }
+        },
+        "name": "record/recursive_exact",
+        "status": "passed"
+      },
+      {
+        "cost": {
+          "cpu_ns": 569908,
+          "wall_ns": 430935
+        },
+        "evidence": {
+          "actual_used": 3,
+          "original_refusal": "mass: sign condition"
+        },
+        "name": "reject_field/zero_mass",
+        "status": "passed"
+      },
+      {
+        "cost": {
+          "cpu_ns": 0,
+          "wall_ns": 216584
+        },
+        "evidence": {
+          "actual_used": 3,
+          "original_refusal": "mass: sign condition"
+        },
+        "name": "reject_field/negative_mass",
+        "status": "passed"
+      },
+      {
+        "cost": {
+          "cpu_ns": 0,
+          "wall_ns": 172904
+        },
+        "evidence": {
+          "actual_used": 3,
+          "original_refusal": "mass: expected dyadic input"
+        },
+        "name": "reject_field/nondyadic_mass",
+        "status": "passed"
+      },
+      {
+        "cost": {
+          "cpu_ns": 0,
+          "wall_ns": 161562
+        },
+        "evidence": {
+          "actual_used": 3,
+          "original_refusal": "mass: input bit limit"
+        },
+        "name": "reject_field/field_bits",
+        "status": "passed"
+      },
+      {
+        "cost": {
+          "cpu_ns": 0,
+          "wall_ns": 168435
+        },
+        "evidence": {
+          "actual_used": 5,
+          "original_refusal": "coefficient: sign condition"
+        },
+        "name": "reject_field/zero_coefficient",
+        "status": "passed"
+      },
+      {
+        "cost": {
+          "cpu_ns": 999765,
+          "wall_ns": 146804
+        },
+        "evidence": {
+          "actual_used": 1,
+          "original_refusal": "center shape"
+        },
+        "name": "reject_field/ragged_center",
+        "status": "passed"
+      },
+      {
+        "cost": {
+          "cpu_ns": 0,
+          "wall_ns": 124061
+        },
+        "evidence": {
+          "actual_used": 0,
+          "original_refusal": "basis shape"
+        },
+        "name": "reject_field/empty_basis",
+        "status": "passed"
+      },
+      {
+        "cost": {
+          "cpu_ns": 0,
+          "wall_ns": 126477
+        },
+        "evidence": {
+          "actual_used": 9,
+          "original_refusal": "query shape"
+        },
+        "name": "reject_field/query_shape",
+        "status": "passed"
+      },
+      {
+        "cost": {
+          "cpu_ns": 0,
+          "wall_ns": 156973
+        },
+        "evidence": {
+          "actual_used": 10,
+          "original_refusal": "label"
+        },
+        "name": "reject_field/label_range",
+        "status": "passed"
+      },
+      {
+        "cost": {
+          "cpu_ns": 0,
+          "wall_ns": 156763
+        },
+        "evidence": {
+          "actual_used": 10,
+          "original_refusal": "label"
+        },
+        "name": "reject_field/label_bool",
+        "status": "passed"
+      },
+      {
+        "cost": {
+          "cpu_ns": 999945,
+          "wall_ns": 439782
+        },
+        "evidence": {
+          "actual_used": 50,
+          "original_refusal": "work limit exceeded"
+        },
+        "name": "reject_field/nested_partial_budget",
+        "status": "passed"
+      },
+      {
+        "cost": {
+          "cpu_ns": 0,
+          "wall_ns": 154980
+        },
+        "evidence": {
+          "actual_used": 11,
+          "original_refusal": "weight: sign condition"
+        },
+        "name": "reject_counts/negative_weight",
+        "status": "passed"
+      },
+      {
+        "cost": {
+          "cpu_ns": 0,
+          "wall_ns": 123922
+        },
+        "evidence": {
+          "actual_used": 9,
+          "original_refusal": "sample shape"
+        },
+        "name": "reject_counts/sample_shape",
+        "status": "passed"
+      },
+      {
+        "cost": {
+          "cpu_ns": 0,
+          "wall_ns": 117279
+        },
+        "evidence": {
+          "actual_used": 9,
+          "original_refusal": "sample shape"
+        },
+        "name": "reject_counts/empty_samples",
+        "status": "passed"
+      }
+    ],
+    "current_case": null,
+    "expected_api_counts": {
+      "exp_negative_bounds": {
+        "attempts": 41,
+        "raises": 8,
+        "returns": 33
+      },
+      "reference_counts": {
+        "attempts": 8,
+        "raises": 3,
+        "returns": 5
+      },
+      "reference_row": {
+        "attempts": 14,
+        "raises": 11,
+        "returns": 3
+      },
+      "to_record": {
+        "attempts": 5,
+        "raises": 0,
+        "returns": 5
+      }
+    },
+    "loaded_from_verified_bytes": true,
+    "loaded_source_sha256": {
+      "GAUSSIAN_DYADIC_FIRST_RUN_SPEC_V1.md": "0acdbb0d504c0fa1e8f1205caed72351d1db1d87b6f1333a7705d7fd43810d95",
+      "PFT_GAUSSIAN_DYADIC_REFERENCE_ZH.md": "0cd93e8365944bc6a8e74ca11593de730c6fbfcd2914e6a3b79a4b8a15c25f39",
+      "gaussian_dyadic_first_run_fixtures.py": "dde8aaf0bc7cf18ee61c4374620075b80c8c893a9f2d81d6736a2daf79787149",
+      "gaussian_dyadic_reference.py": "8d5ea677bb5702757ca280c67c0668d3a067557803f972ab89ff263f57c1433c",
+      "run_gaussian_dyadic_reference.py": "8aff0ffe0d687173103742e6afcf0254a396010500ab1f2726d3784a1d8942b0"
+    },
+    "peak_rss_linux_kib": 23908,
+    "runtime": {
+      "decimal_libmpdec": "2.5.1",
+      "executable": "/usr/bin/python3",
+      "platform": "linux",
+      "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]"
+    },
+    "status": "passed_fixed_suite",
+    "suite_cost_including_audit_and_oracles": {
+      "cpu_ns": 14440283,
+      "wall_ns": 398871076
+    },
+    "worker_cost_before_final_checkpoint": {
+      "cpu_ns": 19511262,
+      "wall_ns": 453953128
+    }
+  },
+  "worker_file_sha256": "a19a6993d82986bd583e67f6a5b8f2c0151128719f4fbb4116a6e8bd01efb22d"
+}
