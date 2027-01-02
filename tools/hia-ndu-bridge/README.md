@@ -20,13 +20,21 @@ workspace and Bazel dependency graph remain separate.
 Build on the repository's supported Linux x86-64 GNU target with its current
 `codex-rs/rust-toolchain.toml`. The dedicated workflow reads the exact compiler
 revision from `hia/toolchain.json`, runs the original cold source preparation,
-and invokes `hia/build.py` with the repository's native source producer,
-source-layout, archive, ELF-naming and shared-linker selections.
+and invokes the complete `hia/build.py` native-selfhost route with GNU archive,
+symbol naming and shared linking. This is the declared route for the locked
+`libc-calloc-free-v1` allocator profile, including both Gaussian owned modules.
+The source CLI's cold preparation remains separate evidence; this route does
+not use that CLI to produce component objects. Its custody record uses
+`codex.hia.native-selfhost-custody.v1` and explicitly records that distinction.
 
 Set `CODEX_HIA_NATIVE_LIB_DIR` to that freshly produced native output. The
 existing `codex-utils-hia-native` build script admits the current source bytes,
-toolchain and compiler, producer custody, link receipts, exact objects and
-archives before staging the captured bytes for static linkage. Missing or
+toolchain and compiler, the selected build route, link receipts, exact objects and
+archives before staging the captured bytes for static linkage. The workflow
+also re-admits and retains the complete locked module/FD inventory and all three
+fixed-point compiler images, then exercises isolated damaged-artifact refusals.
+Admission of the full bundle does not claim every module is used by the bridge;
+its existing feature closure determines the actual linked owner routes. Missing or
 stale native inputs stop compilation; there is no Rust evaluator fallback.
 
 The four original compile-time identity variables remain required:
@@ -43,7 +51,7 @@ build entry is `tools/build_hia_recursive_ndu_bridge.py`; the similarly named
 `tools/build_hia_ndu_bridge.py` builds a different candidate-ranking adapter.
 A caller using the recursive builder must supply the current native artifact
 environment. Its original Rust-only inventory does not replace this workflow's
-HIA source, producer and artifact evidence. A finite profile pinned to an older
+HIA source, build-route and artifact evidence. A finite profile pinned to an older
 source commit and Rust version remains a distinct profile.
 
 ## Protocol

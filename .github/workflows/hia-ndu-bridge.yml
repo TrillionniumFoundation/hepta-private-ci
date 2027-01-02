@@ -90,32 +90,30 @@ jobs:
           python3 -B hia/native_source_preparation.py \
             --hepta-root "$GITHUB_WORKSPACE/compiler" \
             --output "$RUNNER_TEMP/hia-ndu-preparation"
-      - name: Build and admit the current HIA native artifacts
+      - name: Build and admit the complete native-selfhost GNU artifacts
         run: |
           python3 -B hia/build.py \
             --hepta-root "$GITHUB_WORKSPACE/compiler" \
-            --output "$RUNNER_TEMP/hia-ndu-native" \
-            --native-source-producer "$RUNNER_TEMP/hia-ndu-preparation/selection.json" \
-            --native-source-layout hia/native_source_layout.selection.json \
-            --native-archive hia/native_archive.selection.json \
-            --native-elf-naming hia/native_elf_naming.selection.json \
-            --native-elf-shared hia/native_elf_shared.selection.json
+            --output "$RUNNER_TEMP/hia-ndu-native"
           python3 -B - <<'PY'
           import json, os, sys
           from pathlib import Path
           sys.path.insert(0, str(Path("hia").resolve()))
-          import native_source_preparation as preparation
+          import native_selfhost_custody as custody
           temporary = Path(os.environ["RUNNER_TEMP"])
           compiler = Path(os.environ["GITHUB_WORKSPACE"]) / "compiler"
           prepared = temporary / "hia-ndu-preparation"
           native = temporary / "hia-ndu-native"
-          report, _ = preparation.capture(
-              prepared, prepared / "selection.json", compiler, native,
+          report, _ = custody.capture(
+              prepared, compiler, native,
               temporary / "hia-ndu-custody")
           (temporary / "hia-ndu-native-custody.json").write_text(json.dumps(report, indent=2) + "\n")
           with open(os.environ["GITHUB_ENV"], "a") as output:
               print("CODEX_HIA_NATIVE_LIB_DIR=" + str(native), file=output)
           PY
+          python3 -B hia/tests/test_native_selfhost_custody.py \
+            --artifacts "$RUNNER_TEMP/hia-ndu-native" \
+            --report "$RUNNER_TEMP/hia-ndu-custody-tests.json"
       - name: Bind actual source and compiler identity
         shell: bash
         run: |

@@ -7,7 +7,7 @@ import sys
 HIA = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(HIA))
 from fd_archive import PROFILES, adapter_text, members
-from fd_build import record_inputs
+from fd_build import receipt_fields, record_inputs
 from build import text_section
 from native_archive_admission import admit as admit_archive
 from native_fd_link_receipt_admission import admit as admit_fd_receipt
@@ -96,6 +96,12 @@ def admit(directory, module="fd_transfer"):
             "FD instruction identity differs")
     require(members((directory / expected["archive"]).read_bytes()) ==
             {"adapter.o/": adapter, "policy.o/": policy}, "FD archive contents differ")
+    version, fields = receipt_fields(build, paths[report], module)
+    expected_receipt = (f"codex.hia.fd-static-link.{version}\n"
+                        + "".join(f"{key}={value}\n" for key, value in fields)).encode("ascii")
+    receipt = directory / (module + ".link")
+    require(receipt.read_bytes() == expected_receipt, "FD static-link receipt differs")
+    bind(receipt, hashlib.sha256(expected_receipt).hexdigest())
     paths.update(admit_fd_receipt(directory, build))
     return paths
 
