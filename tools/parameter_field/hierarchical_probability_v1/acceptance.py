@@ -14,6 +14,7 @@ def directed(value, precision, upward, budget):
 
 def inner_gap_upper(model, summary, candidate, c, kappa, precision, budget):
     """Upper bound without accumulating coprime denominators across nodes."""
+    require(type(precision) is int and 1 <= precision <= 128, "bound precision")
     require(candidate.tree.identity == model.tree.identity and len(candidate.rows) == len(model.rows),
             "candidate structure")
     total, checked = ZERO, set()
