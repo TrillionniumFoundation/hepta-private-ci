@@ -1,0 +1,76 @@
+{
+  "schema": "hepta.mixture-effects.readonly-source-review.v1",
+  "candidate": "84599590d410020d5fb36744beca31985a037dff",
+  "new_model_forwards": 0,
+  "model_imports": 0,
+  "numpy_imports": 0,
+  "candidate_modules_imported": 0,
+  "qualification_executed": false,
+  "existing_archive_readback": [
+    {
+      "name": "balanced_transfer",
+      "fixed_arrays": 20,
+      "same_dtype_shape_and_payload": true,
+      "same_fixed_metadata": true,
+      "only_memory_weights_array_changed": true
+    },
+    {
+      "name": "normalization_residual",
+      "fixed_arrays": 20,
+      "same_dtype_shape_and_payload": true,
+      "same_fixed_metadata": true,
+      "only_memory_weights_array_changed": true
+    }
+  ],
+  "readout_shape": [
+    28,
+    71
+  ],
+  "memory_column_slice": [
+    64,
+    68
+  ],
+  "readout_payload_sha256": "882fea1bb6d62147ff9c56c994bcef15e8ee89f7da603ed8d387f5c852f1222f",
+  "prior_result_sha256": "cd7655b0b2e0ad42917c9b0b2a757b2adbe381daabddbe34ffc03f9e04d11f36",
+  "retained_output_values_read": 56,
+  "input_sha256": "3553441c10600ea9fe7e5a30d6ceaf468fa0ec8c1f07c6010c728cdcff79d71b",
+  "input_matches_protocol": true,
+  "source_files": [
+    {
+      "name": "mixture_effects.py",
+      "bytes": 1907,
+      "sha256": "8096c90fb18b62ac632c633e7326c253f84fa9b9dfcfa0047c38f8a09166d458",
+      "git_blob": "b39cd031afe545c9319c0cb2e81890cae355fcfe"
+    },
+    {
+      "name": "qualify.py",
+      "bytes": 5524,
+      "sha256": "15336fe049c24c2ba83d3fcf62158d7c384f376276505aca509a713f82fc1408",
+      "git_blob": "28abd0aae6cf280ce9fa042d3bdfb8818bdcb368"
+    },
+    {
+      "name": "INPUTS.json",
+      "bytes": 4239,
+      "sha256": "3553441c10600ea9fe7e5a30d6ceaf468fa0ec8c1f07c6010c728cdcff79d71b",
+      "git_blob": "fec3665af98055723c54a82820fe20549bf9cf02"
+    },
+    {
+      "name": "PROTOCOL.json",
+      "bytes": 1597,
+      "sha256": "f32975691cd204011c660a729923237b9d3b1d5a6e70e9f06bb77974546d6255",
+      "git_blob": "3cc62d76321164f95ca9e2ef6e0f6305902cc0b9"
+    },
+    {
+      "name": "THEORY_ZH.md",
+      "bytes": 5792,
+      "sha256": "ac6bb14d597abb16e57974d0c1b0214feaeb912cabdb7a9bb8eef5f573897c40",
+      "git_blob": "2f4a89839ce6feeb3d379952fe30e416dfc752cc"
+    },
+    {
+      "name": "materialize_inputs.py",
+      "bytes": 3549,
+      "sha256": "3db63622a86cb95244522f341de2c4b350e6528ef0cce4c962fafecd4699c7c7",
+      "git_blob": "19783780cefd9dff0aafed34b9c65bef677d0a71"
+    }
+  ]
+}
