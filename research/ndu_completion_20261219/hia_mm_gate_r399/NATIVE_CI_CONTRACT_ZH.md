@@ -1,3 +1,7 @@
+# 历史 V4 原始合同
+
+本文件保留首次 CI 的原始合同。首次实际见 CI_FIRST_FAILURE_REVIEW_ZH.md；后继严格比较等价改写及新固定 Core 身份见 HIA_LT_REFINEMENT_ZH.md。以下 Core 散列和 SOURCE_ONLY 状态属于首次发布时点，不回填后继结果。
+
 # 固定 NDU HIA 门的原生 CI 验证
 
 ## 执行对象

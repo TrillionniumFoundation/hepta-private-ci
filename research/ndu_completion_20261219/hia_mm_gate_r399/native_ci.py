@@ -18,7 +18,7 @@ import traceback
 
 COMPILER_HEAD = "5685e385c87f603c2c4459b4642c40b9243ffe36"
 INPUT_PINS = {
-    "ndu_mm_gate.core.json": "8d2ac633211124ca17dacc10998923307cc201dbd653c1c1f8dc380bae874850",
+    "ndu_mm_gate.core.json": "ef33119f890c0e8f8d28df09780fcb72eda4546bc945996854cf2039b9047e3c",
     "WORKLOAD.json": "77f48d05dfe5877f6d4a6bedfcc711ef5191ef851104605b199b120781d475ce",
 }
 OBLIGATIONS = [
