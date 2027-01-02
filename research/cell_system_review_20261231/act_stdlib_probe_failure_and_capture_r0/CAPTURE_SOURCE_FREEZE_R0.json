@@ -1,0 +1,85 @@
+{
+  "schema": "hepta.act.probe-shell-capture.freeze.r0",
+  "original_commit": "4ef693bc37ca94730c9626cc913f6c5f910d0e20",
+  "original_workflow_git_blob": "333dd833d306d60bbcd6e5987207196072cc9e3d",
+  "files": [
+    {
+      "path": "ORIGINAL_R70_WORKFLOW.yml",
+      "bytes": 6687,
+      "sha256": "c7a7dd14b6f3a1f5fb67987b7ea8d7dc28b6acd7d67a2e714c5b1f58d957e875",
+      "git_blob": "333dd833d306d60bbcd6e5987207196072cc9e3d"
+    },
+    {
+      "path": "ORIGINAL_TO_REPAIRED.patch",
+      "bytes": 968,
+      "sha256": "49c8e62d03b3ab67d96bffc1fdd307a4019532c279a24f7cc0bd5e06ba5f98e4",
+      "git_blob": "8f1f0e45ef3a614e17582b5ffc7f2c13d6c4d7b4"
+    },
+    {
+      "path": "finite_child.sh",
+      "bytes": 90,
+      "sha256": "662cf730a94c1babd4ba8826c02dc2a97626526bc10f2169115cf36dbb58151f",
+      "git_blob": "1a7a371488bb0297f0dac4d0d848ceabbf1ac41e"
+    },
+    {
+      "path": "hepta-act-stdlib-environment-probe-r0.yml",
+      "bytes": 6744,
+      "sha256": "ffed9510775bb2b3a738ac059435dccbe5db5b7caf06d524e91a730a302d6c22",
+      "git_blob": "cfa0dc01e068a0fff1355e1552cbd6b74d11501c"
+    },
+    {
+      "path": "original_finite_child_body.sh",
+      "bytes": 235,
+      "sha256": "49ff7a862378800b6ffa54f07aa5b7cf495c35406ca6540a7f07b6cea797cb81",
+      "git_blob": "e041ca24b250ac331c6c2e76e42bcf57c915eec3"
+    },
+    {
+      "path": "original_workflow_body.sh",
+      "bytes": 378,
+      "sha256": "838eb41581bc0c02ac72b5cbe7c6845d55a4103c143c4c332f545e279f8abb4d",
+      "git_blob": "03efa4858186d2003c451e109e005c270d6488c8"
+    },
+    {
+      "path": "prepare_shell_repair_r0.py",
+      "bytes": 2989,
+      "sha256": "e6a0f934173bce3491c95ea5613ebc51a9c87eae7a1641d5009af7476d5fb49e",
+      "git_blob": "204b0a797bb33423b630bd538bd6b795a83c26a0"
+    },
+    {
+      "path": "qualify_shell_capture_r0.py",
+      "bytes": 4237,
+      "sha256": "51684fafb0d17e17c980fdd76fe05e696c660e70ce1fd6d8a5381f754da9a3c7",
+      "git_blob": "3603d7851a85dba17961cb935ee9444195fa16c7"
+    },
+    {
+      "path": "repaired_finite_child_body.sh",
+      "bytes": 262,
+      "sha256": "230f2ce02b5143c1078eee27decb34f75d15ef3cad284ad60726ad657d9791dc",
+      "git_blob": "6a3a11a2ea32632f4e88d85b6301721cfc988064"
+    },
+    {
+      "path": "repaired_workflow_body.sh",
+      "bytes": 405,
+      "sha256": "543103b04e5ec3efce2d7c5b04098c47127dc910da72d586def877e9c96743a8",
+      "git_blob": "939f1c90fa50229ab30fd59351b1ea49be0934f7"
+    }
+  ],
+  "finite_child_exit_codes": [
+    0,
+    1,
+    2,
+    124,
+    137
+  ],
+  "child_termination_semantics": "prescribed exits; no actual timeout or signal qualification",
+  "shell_launch": [
+    "/usr/bin/bash",
+    "--noprofile",
+    "--norc",
+    "-e",
+    "-o",
+    "pipefail"
+  ],
+  "actual_probe_calls": 0,
+  "qualification_not_yet_run": true
+}

@@ -1,0 +1,22 @@
+--- R70/workflow.yml
++++ repaired/workflow.yml
+@@ -61,12 +61,15 @@
+         continue-on-error: true
+         shell: bash
+         run: |
+-          set -uo pipefail
++          set -euo pipefail
+           root="$RUNNER_TEMP/$OBSERVATION_PREFIX-$GITHUB_RUN_ID-1"
+-          /usr/bin/timeout --signal=TERM --kill-after=3s 60s /usr/bin/python3.12 -I -S -B \
++          if /usr/bin/timeout --signal=TERM --kill-after=3s 60s /usr/bin/python3.12 -I -S -B \
+             "control/$CAPSULE_REL/controls/environment_probe.py" observe \
+-            "control/$CAPSULE_REL" "$CAPSULE_SHA256" > "$root/probe.stdout" 2> "$root/probe.stderr"
+-          rc=$?
++            "control/$CAPSULE_REL" "$CAPSULE_SHA256" > "$root/probe.stdout" 2> "$root/probe.stderr"; then
++            rc=0
++          else
++            rc=$?
++          fi
+           printf '%s\n' "$rc" > "$root/PROBE_EXIT_CODE.txt"
+           exit "$rc"
+       - name: Preserve complete or rejected original observation
