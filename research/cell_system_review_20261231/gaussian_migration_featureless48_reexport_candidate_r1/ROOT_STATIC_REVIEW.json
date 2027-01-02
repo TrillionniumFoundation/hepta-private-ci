@@ -1,0 +1,69 @@
+{
+  "schema": "hepta.gaussian.migration48.root-static-review.r1",
+  "review_date": "2027-01-02",
+  "reviewer": "root",
+  "scope": "Exact minimal candidate against original fmt_initial source, not a new Rust qualification",
+  "source_control_commit": "1123f069fb3cdad4713ba4300fa17ca32bd7518b",
+  "parent_capsule_sha256": "cdf5742535f5947b49d2d2869c6926da755b7e4f3c137bb9963d2524f1b7b442",
+  "files": [
+    {
+      "path": "research/cell_system_review_20261231/gaussian_migration_featureless48_reexport_candidate_r1/CANDIDATE_MANIFEST.json",
+      "bytes": 36654,
+      "sha256": "21780257ad6881b5ae0dcf8c4562af5b52cf3e0003861234392739fa284464a2",
+      "sha": "809e192eeee02cc578382603d6b53287aaeeeae6"
+    },
+    {
+      "path": "research/cell_system_review_20261231/gaussian_migration_featureless48_reexport_candidate_r1/README_ZH.md",
+      "bytes": 6413,
+      "sha256": "1c4c4e27fd76aeae0450f77986b1af8d1e9d8b9327b2d3215eb3693640956034",
+      "sha": "64f14231e417d8eb2ecb3bcaa5f1c80acfcc7612"
+    },
+    {
+      "path": "research/cell_system_review_20261231/gaussian_migration_featureless48_reexport_candidate_r1/REEXPORT_TEST_SCOPE.patch",
+      "bytes": 371,
+      "sha256": "a1f3cadcba4a0a6995c7c3ece4a0b13f71ae6e92aa02eda20c0b0abe39d3ac00",
+      "sha": "58fc3693315890101abee0200731f427b9e8d4c8"
+    },
+    {
+      "path": "research/cell_system_review_20261231/gaussian_migration_featureless48_reexport_candidate_r1/USAGE_AUDIT.json",
+      "bytes": 52570,
+      "sha256": "9d1db665bb28ee13f7734b8ca861a1104ad5d42260ffaaeececa74b0a8fa4672",
+      "sha": "e9a6cd4ca4e1f19bc086da0272d265574f56673d"
+    },
+    {
+      "path": "research/cell_system_review_20261231/gaussian_migration_featureless48_reexport_candidate_r1/candidate/cell_journal_gaussian_origin.rs",
+      "bytes": 12148,
+      "sha256": "5cccb5b4047c45165f4edf9ba4b6f003d7aab81b3063f27b7a51816e414a429b",
+      "sha": "72a35420f82f5a4bbd0d59fe83a393c7ecbe95a7"
+    },
+    {
+      "path": "research/cell_system_review_20261231/gaussian_migration_featureless48_reexport_candidate_r1/parent/cell_journal_gaussian_origin.rs",
+      "bytes": 12135,
+      "sha256": "f21eefe39927947fd6e466fc47bef92ad575c6642933410381faab38032cc619",
+      "sha": "b1b16bfdb8b6ca8f68e06d8136f56d6ddbbd7f87"
+    }
+  ],
+  "observed_checks": {
+    "manifest_referenced_file_length_sha256_git_blob_verified": 4,
+    "removing_only_the_inserted_cfg_test_line_restores_exact_parent": true,
+    "candidate_fileset_entries": 48,
+    "planned_tests": 52,
+    "required_immutable_context_paths": 11,
+    "original_completed_selected_tests": 0,
+    "patch_check_exit_code": 0,
+    "root_read_entire_patch_and_rationale": true,
+    "root_independently_recomputed_published_candidate_file_identities": true
+  },
+  "conclusion": "The one-line test-only re-export addresses the observed deletion without changing enum contents, tests or lint rules. It remains a candidate until the complete successor execution finishes.",
+  "remaining_checks": [
+    "Original format/fix/clippy/build/list/test sequence with new source and control identities",
+    "Actual 52-identity listing and unchanged test product with zero retries",
+    "Resource, original owner, complete stream and cleanup requirements",
+    "Any other explicitly enabled feature needs its own scoped compatibility evidence"
+  ],
+  "new_rust_compilation": 0,
+  "new_selected_test_execution": 0,
+  "new_hia_native_calls": 0,
+  "production_source_modified": false,
+  "old_capsules_or_results_modified": false
+}
