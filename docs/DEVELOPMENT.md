@@ -262,16 +262,20 @@ Low-risk, read-only, reversible and supported decisions may use the fast path. H
 ### Unified DecisionCell and recursive organ composition
 
 The selected target architecture is a backend-neutral **DecisionCell** implemented
-inside the existing Neuron/Intuition modules. Laya is the initial open-weight,
-locally trainable implementation candidate, not a permanent framework dependency
-and not an already activated Hepta model. A cell owns a logical identity, bounded
+inside the existing Neuron/Intuition modules. Its shared contract admits the
+existing Sparse, Temporal, Program and phase-belief kernels, the input-conditioned
+HCSN stem candidate, and qualified learned encoders and heads. Select a stem for
+an explicit task and resource envelope using matched comparisons, retention and
+recovery evidence; no backend is selected by name alone. Laya remains a reviewed
+semantic-backend comparison, not a framework dependency or an activated model.
+A cell owns a logical identity, bounded
 state, effective parameter identity, typed observation/action contract and learning
 history. It does not automatically own a process, database, model server, optimizer
 service or top-level module entry. The forty-module ownership model is unchanged.
 
 Default effective parameters compose a shared base, an organ adapter and a cell
 adapter/head. Independent effective parameters are real trainable parameters, not
-merely different prompts; they need not be full copies of Laya. Full-model forks
+merely different prompts; they need not be full copies of the shared base. Full-model forks
 require evidence of benefit at an equal total budget. Sparse event activation,
 shared inference workers and bounded training jobs are the default physical
 realization. Weight sharing does not imply reusable embeddings across different
@@ -295,7 +299,7 @@ publication. Lack of data permits no update; model count is not an efficacy metr
 Authority, goals and observer criteria remain outside learned parameter blocks.
 
 Implementation is ordered through existing work packages: define the cell contract
-and measured Laya profile; run a read-only retrieval organ with deterministic and
+and measured backend profiles; run a read-only retrieval organ with deterministic and
 shared-model baselines; add node-local adaptation; add organ-level credit; then
 qualify structural surgery and slower shared-base consolidation. Count training,
 inference, evaluation and migration cost in every comparison. Existing source and
@@ -366,7 +370,7 @@ Keep five claims separate: model-family expressivity, compositional stability,
 learnability, held-out task adaptation, and empirical resource scaling. A finite
 circuit family containing affine/nonpolynomial-network approximants admits a
 conditional universal-approximation argument; this does not prove that a fixed
-Laya checkpoint or the current runtime meets its premises. Meta-RL additionally
+selected checkpoint or the current runtime meets its premises. Meta-RL additionally
 requires learning an adaptation rule across tasks and testing it on held-out tasks;
 independent fixed-optimizer fine-tuning is not sufficient. NDU values remain tied
 to the external objective and cannot redefine their own success.

@@ -169,7 +169,30 @@ class Owner:
             if previous:
                 if previous[0] != request:
                     raise ValueError("same event index with different input")
-                return json.loads(previous[1])
+                # A retry returns the original receipt without recomputing the
+                # model. Reject malformed or cross-lease stored results before
+                # exposing them; this does not authenticate arbitrary coherent
+                # database rewrites or detect rollback of the whole database.
+                binding = dict(session=session, sequence=sequence, epoch=row[1],
+                               model=model.identity, core=model.core_id)
+                encoded = previous[1]
+                maximum = len(json.dumps(binding, sort_keys=True).encode()) + 1024
+                if type(encoded) is not str or len(encoded.encode()) > maximum:
+                    raise ValueError("stored event result exceeds its receipt bound")
+                try:
+                    result = json.loads(encoded)
+                    if (type(result) is not dict or set(result) != {*binding, "values"}
+                            or any(type(result[k]) is not type(v) or result[k] != v
+                                   for k, v in binding.items())
+                            or type(result["values"]) is not list
+                            or len(result["values"]) != model.readout.shape[0]
+                            or any(type(v) is not float or not np.isfinite(v)
+                                   for v in result["values"])
+                            or json.dumps(result, sort_keys=True, allow_nan=False) != encoded):
+                        raise ValueError("stored event result has invalid receipt binding or values")
+                except (TypeError, ValueError) as error:
+                    raise ValueError("stored event result is not a valid canonical receipt") from error
+                return result
             if sequence != state.cursor:
                 raise ValueError("out-of-order event")
             values, updated, _ = model.step(x, state, elapsed=elapsed, native=self.native)
