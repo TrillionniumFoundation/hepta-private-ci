@@ -1,0 +1,159 @@
+{
+  "schema": "hepta.m02.common-output-v2.peer-static-review",
+  "reviewer": "/root/pq_migration/git_pack_review",
+  "conclusion": "NO_REMAINING_STATIC_BLOCKER_FOR_ONE_EXECUTION_UNDER_THE_EXACT_FINAL_MIXED_FREEZE",
+  "scope": "Static mathematical/source review of restored V2, final freeze and receipt byte identity. This is not an actual mixed execution or positive-benefit certification.",
+  "sources": [
+    {
+      "name": "recover_aggregate_once.py",
+      "bytes": 7731,
+      "sha256": "c001b32fe19bdb007c9a24b5c1cd444ff3282dacb2e230c30febe701840a674a"
+    },
+    {
+      "name": "RECOVERY_FREEZE.json",
+      "bytes": 2115,
+      "sha256": "e54f682662a612c462b7abddb3f5ec42a131941e5379d1bf0d6c26192a64ad76"
+    },
+    {
+      "name": "exact_helpers.py",
+      "bytes": 1297,
+      "sha256": "a4bdef05b80b5aee712ab3416c5073ddeb694912826e6d5f10d7c14d88b9a2c8"
+    },
+    {
+      "name": "run_mixed_output_once.py",
+      "bytes": 12950,
+      "sha256": "63c5225c7ce156afec3ee49b4daef52d12bbce5af651bcfd5ba8ad887471798f"
+    },
+    {
+      "name": "launch_once.py",
+      "bytes": 2996,
+      "sha256": "0ea95751838d7b4ec1a91628c1d4c28cadcf83a296006bf8f0b6901e7cf60172"
+    },
+    {
+      "name": "UNIFORM_MIXTURE_THEOREM_R2_ZH.md",
+      "bytes": 4435,
+      "sha256": "3ac18dca770b536380fd0b125aaeeab273463fc6364f07a170d6c6d84e8dd348"
+    },
+    {
+      "name": "UNIFORM_MIXTURE_THEOREM_FINAL_ZH.md",
+      "bytes": 4967,
+      "sha256": "18ffe5786cc71a65efc09ef950068cc40a312cb74bcdf3de8e8e18b4b0d5974d"
+    },
+    {
+      "name": "MIXED_FREEZE.json",
+      "bytes": 4413,
+      "sha256": "a3024b2038e67ac2ce741bd51e0934c974e484ca6bbc62e365b1df4dd959e406"
+    }
+  ],
+  "recovery_result_identity_only": {
+    "path": "recovery_execution01/RESULT.json",
+    "bytes": 45048,
+    "sha256": "9acf0858a17506d209e33b495fcda0717725cb5dd19ff7377a16695a1d2d6f41",
+    "payload_or_numeric_results_recomputed": false,
+    "note": "Root reported the unique recovery completion; reviewer hashed the saved bytes and checked the final freeze reference, without re-evaluating aggregates."
+  },
+  "reviewer_actions": {
+    "full_source_text_read": true,
+    "source_byte_identity_verified": true,
+    "final_freeze_and_theorem_read": true,
+    "raw_coordinate_files_read": false,
+    "saved_scientific_payloads_semantically_reread": false,
+    "candidate_or_helper_imported": false,
+    "science_or_model_execution": false,
+    "matrix_recalculation": false,
+    "H_calls": 0,
+    "new_source_GETs": 0
+  },
+  "recovery_findings": [
+    "Old actual endpoint words are recovered, not regenerated. Per-source d, h and e2 use weight 1/32; Delta variance = 2h+e2-2mu*d-d^2.",
+    "Both quality endpoints are checked in [-4,0]. The sqrt denominator lies in [2,2sqrt(5)] subset [2,9/2], so reciprocal coefficient endpoints [2beta/9,beta/2] and the code's positive/negative variance-change branches are correct.",
+    "The fixed 4x4 rational solve checks every D*v=1 residual. Exact l1 normalization and binary52 truncation toward zero preserve l1<=1; singular/zero candidates refuse.",
+    "Recovery consumes saved aggregates and quality words, not OOF/PCM coordinates. recovery_only=true and new_independent_scientific_replication=false correctly distinguish reconstruction from independent evidence."
+  ],
+  "mixed_findings": [
+    "units(word) returns the signed finite binary64 value in units of 2^-1074, including subnormals. With w=n/2^52, each exact mixed coordinate has denominator 2^1126; its square uses 2^2252. The code divides the integer square sum by effective row length as required.",
+    "PCM target conversion is pcm/2^15, hence target units equal pcm<<1059. Exact mixed A is a linear combination of saved target-by-ray moments. Ideal MSE is C-2alpha*A+alpha^2*Q for the positive mixed ray.",
+    "Q_i <= ||w||_1 sum_j |w_j| Q_ij is valid weighted Cauchy. The code checks 0<=Q_i<=that bound<=1, then uses the new exact Q rather than the looser bound to choose the step.",
+    "Each source contains 16 fixed uniformly weighted speech atoms. Speech mass is 1/2, so source atom probability is pi_g/32. The image law is unchanged and supported in [-4,0].",
+    "The global baseline mean box is [(min S_g-4)/2,max S_g/2]. Variance<=4 implies theta in [4beta/9,beta]. For each source the derivative expression is separately affine in mu and theta, so the four rectangle corners suffice.",
+    "The minimum over all four sources and four corners lower-bounds every convex source mixture directly. This remains valid when actual mu and theta depend on that mixture; it does not average separate single-source conclusions.",
+    "Y'=A-aQ and Y''=-Q. On a in [0,1], (Y')^2<=4Q, Var(Y')<=4q_pi and |Cov(Y,Y'')|<=4q_pi. The remaining Hessian term is nonnegative, giving F''>=-(1+8beta)q_max.",
+    "The maximum dyadic alpha<=min(1,gamma/L,d_min/q_max) is selected once. It gives B>=alpha*gamma/2>0 and ideal per-source speech-MSE reduction 4alpha*d_g-2alpha^2*q_g>=2alpha*d_g>0.",
+    "K=1+4beta is a valid weighted-L1 Lipschitz bound on [-4,0]. R_g=K/32 sum(e0_i+e1_i) includes both endpoints. Every mixture's error is <=sum pi_g R_g<=Rmax, so B-Rmax is uniform over the stated source simplex.",
+    "Actual scalar multiply/add/MSE/quality errors are included through endpoint quality-word errors; the program need not assume the mixed scalar operations were exact.",
+    "The cost budget is conditional on both qualities after cost perturbation remaining in [-4,0]. It is a sufficient bound, not measured execution cost.",
+    "FINAL defines H(U)=a_H U+lambda log cosh(U). Because endpoint F<=0, U<=0, and 0<a_H-lambda<=H'<=a_H, positive net yields U gain >=net/a_H. No inverse H or actual F scalar is executed."
+  ],
+  "resolved_issues": [
+    {
+      "id": "NEGATIVE_NET_U_BOUND",
+      "original_mixed_sha256": "4044277feeb3f028142b70da60d53cc63af39aaeec8d66f087767e59a2e0d64f",
+      "issue": "A nonpositive net cannot generally be divided by an upper derivative bound to obtain a U lower bound.",
+      "resolution": "Corrected source emits net/AH only for net>0 and otherwise None. Full corrected source differs from the originally read source only by this branch. FINAL supplies the relevant H conditions.",
+      "verified": true
+    },
+    {
+      "id": "TRUNCATED_CHILD_RESULT",
+      "original_launcher_sha256": "e8f916f959625a5176c47808ebb59fbffce3d504080e1be7ec673fa3eaf0c5ea",
+      "issue": "A hard kill during child RESULT writing can leave malformed JSON; unguarded parsing in launcher finally could prevent the outer RESULT.",
+      "resolution": "Corrected launcher first records child-result byte identity, catches JSON/type/completion-field errors, records parse failure and calculation_completed=false, and continues to the outer receipt without overwriting child originals.",
+      "verified": true
+    }
+  ],
+  "final_binding": {
+    "final_mixed_freeze_sha256": "a3024b2038e67ac2ce741bd51e0934c974e484ca6bbc62e365b1df4dd959e406",
+    "corrected_sources_and_final_theorem_bound": true,
+    "actual_recovery_result_and_recovery_freeze_bound": true,
+    "old_rounding_result_and_freeze_pins_retained": true,
+    "raw_input_pins_listed_but_not_rehashed_by_reviewer": true,
+    "python_version_in_freeze": "3.12.16",
+    "python_executable_pin_present": true,
+    "fixed_integer_coefficients_in_freeze": [
+      -4424194341468,
+      3678375252932,
+      -9338286778045,
+      4486158770998049
+    ],
+    "coefficient_denominator_exponent": 52,
+    "note": "Mixed source takes coefficients from the exact pinned recovery RESULT and checks them against its binary52 candidate. Their consistency with this manifest is part of the retained recovery binding, not a new linear solve by the reviewer."
+  },
+  "completion_and_gain": {
+    "passed_means": "Calculation and custody checks completed, not necessarily a positive benefit.",
+    "direction_gate_can_finish_without_actual_predictions": true,
+    "gain_claim_requires": [
+      "candidate_constructed=true",
+      "completed actual-output work and valid terminal result",
+      "uniform_actual_gain_positive=true",
+      "input/source identity gates and successful non-timeout process completion"
+    ],
+    "no_retry_or_second_candidate": true,
+    "negative_gain_originals_retained": true
+  },
+  "expected_work_not_measured_by_reviewer": {
+    "recovered_quality_words": 320,
+    "recovered_group_intervals": 16,
+    "recovered_exact_4_by_4_solves": 1,
+    "new_exact_mixed_square_terms": 219723,
+    "new_exact_source_word_reads": 878892,
+    "new_actual_source_float_reads": 878892,
+    "new_actual_prediction_words": 219723,
+    "new_exact_Q_rows": 64,
+    "new_saved_A_row_combinations": 64,
+    "new_actual_quality_rows": 64
+  },
+  "failure_and_resource_scope": {
+    "recovery": "256 MiB AS, 10 s CPU hard limit, 20 s body alarm; outer child wait 30 s.",
+    "mixed": "256 MiB AS, 40 s CPU hard limit, 16 MiB per-file limit, 60 s body alarm, one CPU and nice 10; outer child wait 80 s.",
+    "launcher": "Timeout kills the process group and permits up to 10 s reap. Spawn/setup/final receipt processing are not an exact total-launcher 30/80 s wall guarantee.",
+    "records": "Create-only execution and launcher directories; exclusive STARTED/stdout/stderr/RESULT. Ordinary exceptions preserve partial results through finally; hard kill may leave no child RESULT or a partial one, which the corrected outer receipt distinguishes.",
+    "guaranteed_runtime_or_peak_memory_success": false,
+    "filesystem_failure_cannot_be_guaranteed_away": true
+  },
+  "qualification_limits": [
+    "No actual mixed result or positive mixed gain is certified by this static review.",
+    "Only the four fixed development sources, uniform weights within each source and unchanged image law in [-4,0] are covered.",
+    "The direction is derived from these fixed development data, not an independent replication or unseen-source validation.",
+    "Per-source MSE bounds are ideal bounds; the recorded actual mean MSE word is an equal-source aggregate.",
+    "No tensor/deployed-network mapping, measured execution-to-quality cost, new source, production adoption or macro-blocker closure is granted."
+  ]
+}

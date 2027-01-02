@@ -1,5 +1,13 @@
 # Signed finite output steps for the fixed OOF portfolio
 
+## Common direction across the four fixed sources
+
+The later scalar audit found eight positive and eight negative source-level cases among the four separate reverse directions. `common_output02/` retains those cases and constructs one signed mixture with a positive bound for every mixture of the same four empirical source laws.
+
+One actual mixed-output execution used step 1 after exact cross-ray second moments replaced a loose Cauchy bound. Its all-source-mixture F gain lower bound, including both endpoint rounding errors, is `4.1363831820687803e-10`. The unchanged half-mass image law may range over the original quality box. The exact step, all raw receipts, failed-source labels, source provenance and independent review are retained.
+
+[Read the actual report](common_output02/M02_Common_Output_Four_Source_Actual_20270102_446d_ZH.md), [the uniform-mixture proof](common_output02/UNIFORM_MIXTURE_THEOREM_FINAL_ZH.md), and [the modality-mass/cost extension](common_output02/MODALITY_MASS_AND_COST_ZH.md). The fee allowance remains unmeasured, and a deployable fixed-network mapping and unseen-source acceptance remain open. The following single-ray results are the earlier retained stage.
+
 Four saved positive OOF directions are strictly negative. Allowing signed output weights with l1 norm at most one gives four reverse directions with positive finite steps on the same empirical objective. This directory records the proof, one exact aggregate arithmetic execution and its independent static review.
 
 In existing ridge order `[1e-6, 1e-3, 1, 1000]`, the coefficients applied to stored post-tanh outputs are `[-2^-10, -2^-10, -2^-10, -2^-1]`. Ideal F gain lower bounds are approximately `[1.3615557252833953e-9, 9.8713486230985866e-10, 2.2796908564000497e-10, 2.787539880146019e-10]`. Exact fractions are retained in `SIGNED_STEP_RESULT.json`.
