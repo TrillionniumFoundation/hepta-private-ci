@@ -3,7 +3,7 @@
   "registry_label": "20270101",
   "timezone": "America/New_York",
   "repository": "TrillionniumFoundation/hepta-private-ci",
-  "as_of_read_main_commit": "5e6f052a4b649ed3e9326a2f02ba79b0a034264b",
+  "as_of_read_main_commit": "33222377a647a4617432b6755c421788bf1a5ab9",
   "purpose": "Scoped research navigation; not runtime dispatcher or all-proofs audit.",
   "snapshot": {
     "baseline": "8774b736d7b4a78eee98dd594f6e3f24c14e17d9",
@@ -512,6 +512,52 @@
       "index_update_scientific_executions": 0,
       "publication_preimage_commit": "b987e0703a9bc942e70d8ec011eadf9305238905",
       "publication_preimages_matched": 5
+    },
+    "all_accessible_branch_refresh_20270102": {
+      "publication_commit": "fc55c944165eb598db5a79220893626fe1f8b7b7",
+      "canonical_entry": "branch_inventory_20270102/README_ZH.md",
+      "manifest_blob": "62a980a492fe45d2d7da8786f5f514d7537d0b4a",
+      "repositories": 41,
+      "public_repositories": 14,
+      "private_repositories": 27,
+      "pages": 165,
+      "unique_branches": 13706,
+      "public_branches": 11030,
+      "broad_name_candidates": 1473,
+      "strict_heads": 286,
+      "strict_public_heads": 273,
+      "strict_private_heads": 13,
+      "comparisons": 286,
+      "diverged": 286,
+      "potential_300_file_caps": 262,
+      "private_names_published": false,
+      "branch_mutations": 0,
+      "semantic_content_audit_complete": false
+    },
+    "posterior_and_adjoint_increment_20270102": {
+      "registry_preimage_commit": "33222377a647a4617432b6755c421788bf1a5ab9",
+      "old_closed_packages": 47,
+      "new_closed_packages": 49,
+      "old_closed_objects_unchanged": true,
+      "fixed_readbacks": [
+        [
+          "893cf5e69616e0a426e938cf20d7a82da5cb21ef",
+          23
+        ],
+        [
+          "02c3b793b039c6cd8d9e0cb6101017063ca049c3",
+          8
+        ],
+        [
+          "fc55c944165eb598db5a79220893626fe1f8b7b7",
+          2
+        ],
+        [
+          "33222377a647a4617432b6755c421788bf1a5ab9",
+          28
+        ]
+      ],
+      "index_update_science": 0
     }
   },
   "method_decision": {
@@ -581,6 +627,14 @@
       "global_hold": "Non-replenishing exact risk ledger with outward integrated coefficients qualifies fixed-grid adapted holds under the original epsilon.",
       "original_cost": "完整原J常值策略优化的五个原目标gap全部达到；四组严格改善、一组+U保持且有解析严格最优证明。原风险上限内比较，不是同实际风险或一般适应策略最优。",
       "architecture_decision": "Retain original state, first passage/reset/age and full joint belief; apply solvable control modules with actual action/observation/cost contracts."
+    },
+    "shared_observation_extension": {
+      "entry": "partial_observation_fbsde_20270102/README_ZH.md",
+      "uniform_cole_hopf_reconstruction_supported": false,
+      "scalar_Z_generally_sufficient": false,
+      "required_additional_gradient": "posterior P_p",
+      "global_hybrid_analytic_solution_proved": false,
+      "next_original_J_scope": "Common deterministic constant action; exact posterior and explicitly robust interval objectives."
     }
   },
   "closed_work_packages": [
@@ -3216,6 +3270,223 @@
         "Actual owner, NDU costs, task benefit and general adapted optimality"
       ],
       "does_not_close_parent_blockers": true
+    },
+    {
+      "id": "CONTROL.shared_static_drift_observation_v1",
+      "status": "closed_within_fixed_scope",
+      "canonical_entry": "../../tools/hcsn/stateful_linear_operator_20261231_r19/bounded_risk_admission_20270102/runs/static_drift_colab_v1/RESULT_ZH.md",
+      "publication_commit": "893cf5e69616e0a426e938cf20d7a82da5cb21ef",
+      "public_manifest_git_blob": "fe12da543ca6e1f197aa1ba36e52878e980003c0",
+      "actual": {
+        "backend": "HeptaRuntime routed Colab CPU",
+        "science_entries": 1,
+        "assertions": 918,
+        "passed": 918,
+        "saved_record_checks": 1771,
+        "saved_record_scientific_replays": 0,
+        "source_before_after_equal": true,
+        "owned_release_confirmed": true,
+        "owned_source_cleanup_confirmed": true,
+        "owner_executions": 0,
+        "nominal_cases": 12,
+        "observation_windows": 17,
+        "ordinary_rejections": 37,
+        "numeric_unresolved_preserved": 2,
+        "independent_density_references": 34,
+        "mass_flux_references": 12,
+        "gradient_checks": 156,
+        "source_count": 17,
+        "wall_seconds": 423.80873968,
+        "cpu_seconds": 420.105720101,
+        "peak_rss_kib": 72984
+      },
+      "pre_result_snapshot_at_8d697247": {
+        "id": "CONTROL.shared_static_drift_observation_v1",
+        "status": "independent_protocol_frozen_colab_execution_submitted_result_pending",
+        "parent_blockers": [
+          "B1",
+          "B4",
+          "B7"
+        ],
+        "theory_git_blob": "2bec8b96b3eb07ee023b5097e51d05410a59f33a",
+        "source_provenance_git_blob": "fff9cfa607ba9b1fea97b001013f8a3ecf4e0063",
+        "new_scientific_executions": null,
+        "scope": "共同静态隐藏漂移、其他物理相同；完整首达/reset观察后验、含cross-term的分离生成元、共同+U混合最小风险和后验预付条件期望预算。",
+        "counterexample": "以段首后验按相关随机实际时长退款可低估风险；反例保留。",
+        "next_concrete_action_and_exit": "最小观察/后验模块与独立killed-density/首达参考先冻结，后唯一有限数值资格；准确观察、实际执行及一般噪声过滤另验。",
+        "does_not_close_parent_blockers": true,
+        "theory_publication_commit": "0eadedc41a7a19a2dab9c54875ac99007e93f59b",
+        "source_freeze_sha256": "6d768eb6559a035e61aaf26d227ebbcc479f8d86e65c9a51347d3b879b30acda",
+        "frozen_source_count": 17,
+        "execution_submission_count": 1,
+        "scientific_result_confirmed": false,
+        "scope_note": "The original execution request is submitted. Scientific entry and result are not yet confirmed in this registry snapshot.",
+        "pre_execution_snapshot_at_33b3d275": {
+          "id": "CONTROL.shared_static_drift_observation_v1",
+          "status": "theory_reviewed_implementation_and_independent_protocol_in_progress",
+          "parent_blockers": [
+            "B1",
+            "B4",
+            "B7"
+          ],
+          "theory_git_blob": "2bec8b96b3eb07ee023b5097e51d05410a59f33a",
+          "source_provenance_git_blob": "fff9cfa607ba9b1fea97b001013f8a3ecf4e0063",
+          "new_scientific_executions": 0,
+          "scope": "共同静态隐藏漂移、其他物理相同；完整首达/reset观察后验、含cross-term的分离生成元、共同+U混合最小风险和后验预付条件期望预算。",
+          "counterexample": "以段首后验按相关随机实际时长退款可低估风险；反例保留。",
+          "next_concrete_action_and_exit": "最小观察/后验模块与独立killed-density/首达参考先冻结，后唯一有限数值资格；准确观察、实际执行及一般噪声过滤另验。",
+          "does_not_close_parent_blockers": true,
+          "theory_publication_commit": "0eadedc41a7a19a2dab9c54875ac99007e93f59b"
+        },
+        "confirmed_scientific_results": 0
+      },
+      "does_not_close_parent_blockers": true,
+      "not_closed": [
+        "真实观察输入及实际物理动作",
+        "一般部分观察/held策略最优性与原业务J改善",
+        "实际owner和设备任务资格"
+      ],
+      "source_freeze_sha256": "6d768eb6559a035e61aaf26d227ebbcc479f8d86e65c9a51347d3b879b30acda",
+      "evidence": [
+        {
+          "name": "HCSN_STATIC_DRIFT_V1_RESULTS.zip",
+          "git_blob": "96b697b893a0649ac144bb5a845ee3462d4b0fef",
+          "bytes": 251270,
+          "sha256": "b48a3b54fb0655e04b08594abdaa646e841ddf4b5a5cf21393874d3e30791036"
+        },
+        {
+          "name": "READBACK_VERIFICATION.json",
+          "git_blob": "b9e7c2d8d8c7adcae3eb15502b72c865eae95c7c",
+          "bytes": 1818,
+          "sha256": "59ca0aaba8540f13a0e84889a72bf1b9da247ffa1ea022ca1973bde1d1c1a052"
+        },
+        {
+          "name": "PUBLIC_RESOURCE_CLOSURE.json",
+          "git_blob": "e92c759abd654d322bdf1bb61d9753d591afeeee",
+          "bytes": 1029,
+          "sha256": "e0c3b3e017a83767b11a9ddcbed44eaf20a2c91a82bcbb97b832dc74c2f6ca77"
+        }
+      ]
+    },
+    {
+      "id": "CONTROL.posterior_bound_hold_consumer_v1",
+      "status": "closed_within_fixed_scope",
+      "canonical_entry": "../../tools/hcsn/stateful_linear_operator_20261231_r19/bounded_risk_admission_20270102/runs/posterior_hold_colab_v1/RESULT_ZH.md",
+      "publication_commit": "33222377a647a4617432b6755c421788bf1a5ab9",
+      "public_manifest_git_blob": "f78491ee1a2785c556bc069de8bff7a42ba9e302",
+      "actual": {
+        "backend": "HeptaRuntime routed Colab CPU",
+        "science_entries": 1,
+        "assertions": 4383,
+        "passed": 4383,
+        "saved_record_checks": 5383,
+        "saved_record_scientific_replays": 0,
+        "source_before_after_equal": true,
+        "owned_release_confirmed": true,
+        "owned_source_cleanup_confirmed": true,
+        "owner_executions": 0
+      },
+      "pre_result_snapshot_at_8d697247": {
+        "id": "CONTROL.posterior_bound_hold_consumer_v1",
+        "status": "candidate_static_review_no_execution",
+        "parent_blockers": [
+          "B4",
+          "B7"
+        ],
+        "candidate_git_blob": "a408b00c0b34cf4ccb26772a7e2dc91a2e88a13f",
+        "candidate_sha256": "640fef63614e1b4d1c954abed50964a68304516ff6f2ec8313ec42d612342d0e",
+        "candidate_bytes": 10400,
+        "new_scientific_executions": 0,
+        "scope": "共享漂移原先验混合root risk、真实已保存动作对应完整观察窗口、后验系数预付、不退款、只在完整+U观察空档推进；观察来源和owner仍未证明。",
+        "next_concrete_action_and_exit": "独立静审组合合同，冻结原观察模块与独立状态/费用核验后执行，保留准确观察模型边界。",
+        "does_not_close_parent_blockers": true
+      },
+      "does_not_close_parent_blockers": true,
+      "not_closed": [
+        "真实观察输入及实际物理动作",
+        "一般部分观察/held策略最优性与原业务J改善",
+        "实际owner和设备任务资格"
+      ],
+      "original_summary": {
+        "status": "qualified_finite_posterior_hold_panel",
+        "assertions": 4383,
+        "passed": 4383,
+        "counters": {
+          "constructor_attempts": 34,
+          "accepted_constructors": 12,
+          "prepare_attempts": 48,
+          "accepted_prepares": 36,
+          "close_attempts": 51,
+          "accepted_closes": 36,
+          "upper_attempts": 27,
+          "accepted_upper": 18,
+          "density_reference_calls": 88,
+          "shared_floor_reference_calls": 24,
+          "shared_gradient_reference_calls": 136,
+          "prepares_where_actual_differs_from_nominal": 34
+        },
+        "retained_profiles": 12,
+        "successful_operation_records": 90,
+        "rejection_records": 58,
+        "source_identity_unchanged": true,
+        "science_entry_attempted": true,
+        "mpmath_version": "1.3.0",
+        "elapsed_seconds": 4.77801077700002,
+        "cpu_seconds": 4.7681752610000006,
+        "python": "3.13.18",
+        "physical_observations_proved": false,
+        "physical_execution_observed": false,
+        "owner_writes": 0,
+        "simulated_paths": 0,
+        "density_mass_rechecks": 0,
+        "old_gradient_quadrature_rechecks": 0,
+        "optimizer_calls": 0,
+        "original_cost_improvement_claim": false,
+        "posterior_reference_is_rigorous_interval": false,
+        "qualification_scope": {
+          "new": "complete shared-drift observation and original root-mixture conditional-prepayment ledger",
+          "epsilon_contract": "New risk epsilons are fixed here before execution. The earlier filter qualification had no risk gate; no earlier epsilon is modified.",
+          "conditional": "Only accumulated charges are pathwise bounded. Actual risk drift uses conditional expectation and tower property.",
+          "not_claimed": [
+            "physical observation completeness",
+            "physical actuator execution",
+            "simulated risk success rates",
+            "general partially observed optimal control",
+            "original-cost improvement"
+          ],
+          "shared_primitives": "frozen floor/gradient/outward primitives; no repeat density mass or old integration panel",
+          "independent": "state and budget model, exact QP KKT, minimal binary64 upward rounding, stored-action statistics and killed/hit density product"
+        }
+      },
+      "readback_history": {
+        "v1_checks": 381,
+        "v1_passed": 380,
+        "reason": "Expected sequence omitted original wait=1 factors.",
+        "v2_correction": "Included waiting indices and verified both likelihood factors are one; science and gates unchanged.",
+        "science_reruns": 0,
+        "archive_blob": "cf8cd18a9baa354b969d1a328e761bdb14ed800f"
+      },
+      "source_freeze_sha256": "430e6e9b3ab8cb0f280b7d88c326f2903ba4d29a8e09f195dbb52c4d5d4228d9",
+      "evidence": [
+        {
+          "name": "HCSN_POSTERIOR_HOLD_V1_RESULTS.zip",
+          "git_blob": "d7a036bd99682e91efd9750eaee0b2f9e85c623f",
+          "bytes": 497785,
+          "sha256": "c3857ba648d0071315dff5f1a63fdd2b3edb50ba8ec6d3041c64fa90c63118be"
+        },
+        {
+          "name": "READBACK_VERIFICATION.json",
+          "git_blob": "fe2ad0b92bbe6a98a49bc4d90434c33b0b1e8d33",
+          "bytes": 2209,
+          "sha256": "b1456a2cc45f0f86eb7e4ebc7fbc8599d0e44d0bc2ee5f028144205c1752f8d2"
+        },
+        {
+          "name": "PUBLIC_RESOURCE_CLOSURE.json",
+          "git_blob": "d9363080792afbaa6a262edec8ddfdb60838f328",
+          "bytes": 1032,
+          "sha256": "9784578f46761b26a53371b87882370266f5b2a5de5c868c10d55c0be14c8de9"
+        }
+      ]
     }
   ],
   "blockers": [
@@ -3229,7 +3500,9 @@
       "closed_subscopes": [
         "B1.fixed_profile",
         "B1.generic_integer_odds_v1",
-        "B1.cost_region_v1"
+        "B1.cost_region_v1",
+        "CONTROL.shared_static_drift_observation_v1",
+        "CONTROL.posterior_bound_hold_consumer_v1"
       ],
       "historical_snapshot_entry": {
         "path": "research/hcsn_multi_observation_parameter_field_20261231/THEORY_ZH.md",
@@ -3302,12 +3575,14 @@
       "priority": 2,
       "area": "pred_native_count",
       "current_gap": "PCT1完整联合后验研究消费者、PRED结构合同的默认Rust与193模块HIA构建后实际执行器分别通过；逐分支count/probability一致性、模型来源和PCT1到业务owner的观察/费用/恢复接线仍开放。",
-      "next_concrete_action_and_exit": "复用原WorldModel与native decoder的余数分配witness，独立验证逐分支count/probability及实际执行器前后像；继续对齐PCT1模型/状态/来源与原owner。研究和HIA资格不自动继承为业务采用。",
+      "next_concrete_action_and_exit": "PRED R2保持平台审核中止，0测试，不重派。其他工作核对PCT1来源与原owner；Pair value/clone分阶段整合走既有功能验证。研究资格不转为业务采用。",
       "closed_subscopes": [
         "B4.count_build",
         "B4.count_frame_r0",
         "B4.count_posterior_consumer_v1",
-        "B4.predictor_structural_contract_r1"
+        "B4.predictor_structural_contract_r1",
+        "CONTROL.shared_static_drift_observation_v1",
+        "CONTROL.posterior_bound_hold_consumer_v1"
       ],
       "historical_snapshot_entry": {
         "path": "research/cell_system_review_20261231/pred_count_kernel/DELIVERY_INDEX_R0.json",
@@ -3317,7 +3592,8 @@
       },
       "do_not_duplicate_or_inherit": "不重跑finite bulk H3资格当计数核资格；避免64步HEX workload超8MiB JSON门",
       "previous_gap_at_142afe5d": "固定24案VM/native完整帧及原HIA代码owner生命周期已过；PRED/Agentd业务owner、Beta积分、后验归一化和真实输入消费仍开放。",
-      "previous_gap_at_db55fb91": "计数核完整帧与精确 Beta 联合后验研究消费者已分别通过；真实 PRED/Agentd owner 接纳、原观察和费用/待定/撤销/恢复链仍未闭合。连续 Beta 与现有 Phase journal 是不同模型。"
+      "previous_gap_at_db55fb91": "计数核完整帧与精确 Beta 联合后验研究消费者已分别通过；真实 PRED/Agentd owner 接纳、原观察和费用/待定/撤销/恢复链仍未闭合。连续 Beta 与现有 Phase journal 是不同模型。",
+      "previous_next_at_8d697247": "复用原WorldModel与native decoder的余数分配witness，独立验证逐分支count/probability及实际执行器前后像；继续对齐PCT1模型/状态/来源与原owner。研究和HIA资格不自动继承为业务采用。"
     },
     {
       "id": "B5",
@@ -3386,8 +3662,8 @@
       "status": "open",
       "priority": 2,
       "area": "shared_budget_clock_ndu",
-      "current_gap": "完整原J常值优化五个预定全域误差目标已达成；已知参数事件保持另经Colab3380检查和3658保存原件核验，原高费反例保留。共享隐藏漂移后验、一般适应最优反馈、真实WAIT/观察/失败/回滚费用、J/V与NDU、owner及任务仍开放。",
-      "next_concrete_action_and_exit": "完成共享静态漂移观察独立参考与后验预算组合资格；随后连接真实forecast→保持→ACT→owner/effect链，按原费用与观察合同检验收益和恢复。",
+      "current_gap": "原J常值优化五个gap与已知参数事件保持已分别通过；共享静态漂移过滤918检查、后验保持组合4383检查完成独立Colab原件资格。共同环境原J优化、一般适应/held最优控制、实际观察与完整费用、NDU及业务owner仍开放。",
+      "next_concrete_action_and_exit": "按原物理/费用/根ε实现共同环境常值原J优化，分别验证exact、robust与all-p比较；继续真实forecast→保持→ACT→owner/effect费用和恢复接线。",
       "closed_subscopes": [
         "B7.fixed_dual_feedback_v1",
         "NDU.full_cost_acceptance_hia_r0",
@@ -3399,7 +3675,9 @@
         "CONTROL.continuous_hold_budget_v2",
         "CONTROL.constant_original_cost_v1",
         "CONTROL.constant_policy_original_J_optimizer_v1",
-        "CONTROL.event_hold_stopping_time_v1"
+        "CONTROL.event_hold_stopping_time_v1",
+        "CONTROL.shared_static_drift_observation_v1",
+        "CONTROL.posterior_bound_hold_consumer_v1"
       ],
       "historical_snapshot_entry": {
         "path": "research/ndu_portfolio_continuation_20261229/hcsn_clock_ndu_interface_v2/ROOT_INTERFACE_V2_ZH.md",
@@ -3445,7 +3723,8 @@
       },
       "previous_gap_at_142afe5d": "固定小图反馈、连续单 Cell V4 和本地及独立 pocket4 森林预算面板 V5 各有有限资格。连续单 Cell 固定风险上界已降至 .3243182328966097≤.35，旧 V2 宽界仍保留；森林资格不提供多 Cell 连续风险证明。同风险微小 J 收益、多 Cell 联合真实消费/WAIT、共同实际费用、有符号 J/V 与 NDU Q32、生产 owner/pending/receipt 和采用仍未闭合。",
       "previous_gap_at_db55fb91": "原 fixed-dual、单Cell连续V4、森林V5之后，新增有界多Cell最小风险、固定网格连续保持预算和常数动作完整原费用。保持策略的四个同原ε对照三降一升，未构成同实际风险或全方位收益。一般最优反馈、部分观察实际适应性、真实WAIT/观察/失败/回滚费用、J/V与NDU Q32、生产owner和任务采用仍开放。",
-      "previous_gap_at_33b3d275": "完整原J常值优化已达五个预定全域误差目标：四组降费、高费组保持+U；原保持投影高费反例保留。事件触发保持、共享隐藏漂移后验、一般适应最优反馈、真实WAIT/观察/失败/回滚费用、J/V与NDU、owner及任务仍开放。"
+      "previous_gap_at_33b3d275": "完整原J常值优化已达五个预定全域误差目标：四组降费、高费组保持+U；原保持投影高费反例保留。事件触发保持、共享隐藏漂移后验、一般适应最优反馈、真实WAIT/观察/失败/回滚费用、J/V与NDU、owner及任务仍开放。",
+      "previous_gap_at_8d697247": "完整原J常值优化五个预定全域误差目标已达成；已知参数事件保持另经Colab3380检查和3658保存原件核验，原高费反例保留。共享隐藏漂移后验、一般适应最优反馈、真实WAIT/观察/失败/回滚费用、J/V与NDU、owner及任务仍开放。"
     },
     {
       "id": "B8",
@@ -3717,58 +3996,71 @@
       "current_scope_note": "以上 status、qualification_passed、next action 及 latest_execution 是原 V2 的历史事实；V4 已在固定单 Cell/全观测/单事件范围给出连续风险可行证据。原 V2 不重写为通过，其他范围与同风险微小增益仍未关闭。"
     },
     {
-      "id": "CONTROL.shared_static_drift_observation_v1",
-      "status": "independent_protocol_frozen_colab_execution_submitted_result_pending",
+      "id": "B2.qvi_frozen_path_cost_v1",
+      "status": "format_complete_first_link_failed_resource_preparation",
       "parent_blockers": [
-        "B1",
-        "B4",
+        "B2",
         "B7"
       ],
-      "theory_git_blob": "2bec8b96b3eb07ee023b5097e51d05410a59f33a",
-      "source_provenance_git_blob": "fff9cfa607ba9b1fea97b001013f8a3ecf4e0063",
-      "new_scientific_executions": null,
-      "scope": "共同静态隐藏漂移、其他物理相同；完整首达/reset观察后验、含cross-term的分离生成元、共同+U混合最小风险和后验预付条件期望预算。",
-      "counterexample": "以段首后验按相关随机实际时长退款可低估风险；反例保留。",
-      "next_concrete_action_and_exit": "最小观察/后验模块与独立killed-density/首达参考先冻结，后唯一有限数值资格；准确观察、实际执行及一般噪声过滤另验。",
-      "does_not_close_parent_blockers": true,
-      "theory_publication_commit": "0eadedc41a7a19a2dab9c54875ac99007e93f59b",
-      "source_freeze_sha256": "6d768eb6559a035e61aaf26d227ebbcc479f8d86e65c9a51347d3b879b30acda",
-      "frozen_source_count": 17,
-      "execution_submission_count": 1,
-      "scientific_result_confirmed": false,
-      "scope_note": "The original execution request is submitted. Scientific entry and result are not yet confirmed in this registry snapshot.",
-      "pre_execution_snapshot_at_33b3d275": {
-        "id": "CONTROL.shared_static_drift_observation_v1",
-        "status": "theory_reviewed_implementation_and_independent_protocol_in_progress",
-        "parent_blockers": [
-          "B1",
-          "B4",
-          "B7"
-        ],
-        "theory_git_blob": "2bec8b96b3eb07ee023b5097e51d05410a59f33a",
-        "source_provenance_git_blob": "fff9cfa607ba9b1fea97b001013f8a3ecf4e0063",
-        "new_scientific_executions": 0,
-        "scope": "共同静态隐藏漂移、其他物理相同；完整首达/reset观察后验、含cross-term的分离生成元、共同+U混合最小风险和后验预付条件期望预算。",
-        "counterexample": "以段首后验按相关随机实际时长退款可低估风险；反例保留。",
-        "next_concrete_action_and_exit": "最小观察/后验模块与独立killed-density/首达参考先冻结，后唯一有限数值资格；准确观察、实际执行及一般噪声过滤另验。",
-        "does_not_close_parent_blockers": true,
-        "theory_publication_commit": "0eadedc41a7a19a2dab9c54875ac99007e93f59b"
-      },
-      "confirmed_scientific_results": 0
+      "canonical_entry": "qvi_forward_backward_20270102/README_ZH.md",
+      "primal_blob": "2494aed61430e9b3b712dd669d8b1e8de253cc67",
+      "author_freeze_blob": "9b908d04c08fed5fb03096b1d69356fc5b8af0f7",
+      "planned_native_checks": 734,
+      "planned_independent_checks": 1090,
+      "confirmed_science_executions": 0,
+      "scope": "49状态冻结路径成本转置，显式费用和逃逸；不是参数梯度或全反馈Bellman。",
+      "first_compile_history": "Rust1.96 frontend completed; lld system_error resource unavailable; no qualification executed.",
+      "does_not_close_parent_blockers": true
     },
     {
-      "id": "CONTROL.posterior_bound_hold_consumer_v1",
-      "status": "candidate_static_review_no_execution",
+      "id": "B12.pair_population_main_integration_v1",
+      "status": "three_stage_static_review_complete_test_preparation",
       "parent_blockers": [
         "B4",
+        "B6",
+        "B12"
+      ],
+      "branch_head": "0fcb844d1ecc84c1e65a1cbf356f7e2a772c7171",
+      "main_preimages_rechecked": "909389cbf88945e123493b0a9ba6c4f2a61a6e8e",
+      "review_blob": "8c9dc707f2bae80ea5b9d8bcaa658babb86d103d",
+      "source_payload_blob": "7716781b38ae56bcd4002c26784d583b8c14f8bc",
+      "stage_index_blob": "82e4e9e6d769dee772ca28ef78135da474afc586",
+      "stages": [
+        {
+          "id": "fixture",
+          "paths": 1,
+          "lines": 15
+        },
+        {
+          "id": "value",
+          "paths": 8,
+          "lines": 494
+        },
+        {
+          "id": "clone",
+          "paths": 5,
+          "lines": 459
+        }
+      ],
+      "unique_paths": 13,
+      "gaussian_methods_preserved": 3,
+      "new_tests": 0,
+      "old_branch_passes": {
+        "neuron": 587,
+        "pair": 7,
+        "current_merged_bytes_qualified": false
+      },
+      "does_not_close_parent_blockers": true
+    },
+    {
+      "id": "CONTROL.shared_environment_constant_original_J_v1",
+      "status": "theory_and_static_review_complete_implementation_protocol_preparation",
+      "parent_blockers": [
         "B7"
       ],
-      "candidate_git_blob": "a408b00c0b34cf4ccb26772a7e2dc91a2e88a13f",
-      "candidate_sha256": "640fef63614e1b4d1c954abed50964a68304516ff6f2ec8313ec42d612342d0e",
-      "candidate_bytes": 10400,
+      "theory_blob": "441f788ba25abc7a205c024a19268004fa6e5a5e",
       "new_scientific_executions": 0,
-      "scope": "共享漂移原先验混合root risk、真实已保存动作对应完整观察窗口、后验系数预付、不退款、只在完整+U观察空档推进；观察来源和owner仍未证明。",
-      "next_concrete_action_and_exit": "独立静审组合合同，冻结原观察模块与独立状态/费用核验后执行，保留准确观察模型边界。",
+      "scope": "共同确定常值动作；精确posterior期望J、区间posterior最坏J与all-p不劣分别声明。",
       "does_not_close_parent_blockers": true
     }
   ],
@@ -3781,6 +4073,42 @@
       "scope": "Weighted projection, constrained Hamiltonian/Cole-Hopf residual, actual-law penalty difference and original objective risk correction under stated verification conditions.",
       "new_scientific_runs": 0,
       "device_qualified": false
+    },
+    {
+      "id": "shared_static_drift_matching_obstruction",
+      "entry": "partial_observation_fbsde_20270102/README_ZH.md",
+      "proof_blob": "9524c349745f55ff0f00e166080aa1f34892543b",
+      "review_blob": "4f04c5de35adc9ddd847e51a970ee4d3f0a78633",
+      "publication_commit": "02c3b793b039c6cd8d9e0cb6101017063ca049c3",
+      "status": "conditional_derivation_and_full_static_review_complete",
+      "new_scientific_runs": 0
+    },
+    {
+      "id": "shared_drift_local_coupled_adjoint",
+      "entry": "../../tools/hcsn/stateful_linear_operator_20261231_r19/bounded_risk_admission_20270102/theory/LOCAL_COUPLED_ADJOINT_INTERFACE_ZH.md",
+      "proof_blob": "e182d804773c6433cb07171cb978483de63fed2b",
+      "review_blob": "6c3339642dfae8c2b126f20d8f044a5e700189ff",
+      "publication_commit": "33222377a647a4617432b6755c421788bf1a5ab9",
+      "status": "conditional_derivation_and_full_static_review_complete",
+      "new_scientific_runs": 0
+    },
+    {
+      "id": "qvi_original_forward_cost_transpose",
+      "entry": "qvi_forward_backward_20270102/README_ZH.md",
+      "proof_blob": "08973b57db4d1d87261a27aa7b57799d72b8208c",
+      "review_blob": null,
+      "publication_commit": "02c3b793b039c6cd8d9e0cb6101017063ca049c3",
+      "status": "conditional_derivation_and_full_static_review_complete",
+      "new_scientific_runs": 0
+    },
+    {
+      "id": "shared_environment_constant_original_J",
+      "entry": "../../tools/hcsn/stateful_linear_operator_20261231_r19/bounded_risk_admission_20270102/theory/MIXED_CONSTANT_POLICY_OPTIMIZATION_ZH.md",
+      "proof_blob": "441f788ba25abc7a205c024a19268004fa6e5a5e",
+      "review_blob": null,
+      "publication_commit": null,
+      "status": "conditional_derivation_and_full_static_review_complete",
+      "new_scientific_runs": 0
     }
   ],
   "resource_diagnostics_20270102": {
@@ -3831,5 +4159,15 @@
       "new_colab_request": "Separate frozen event-hold request being prepared through the current supported route; no scientific result yet."
     },
     "new_colab_scope": "CONTROL.event_hold_stopping_time_v1"
-  }
+  },
+  "paused_work_packages": [
+    {
+      "id": "B4.predictor_consistency_r2",
+      "status": "stopped_after_platform_automatic_review_rejection",
+      "executed_tests": 0,
+      "scientific_executions": 0,
+      "resubmission": false,
+      "next_action": "Retain stopped state and read-only handoff."
+    }
+  ]
 }

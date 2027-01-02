@@ -1,6 +1,6 @@
 # HCSN 当前增量审计（2027-01-02）
 
-本次入口以固定 main 5e6f052a4b649ed3e9326a2f02ba79b0a034264b 为依据。[此前 db55fb91 审计](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/db55fb912fe1f300531ed2af961c67f3a486325d/research/hcsn/CURRENT_AUDIT_20270102_ZH.md)保留当时状态。当前能力集中在 [README](README_ZH.md)，剩余差距在 [机器台账](BLOCKER_REGISTRY_20270101.json) 与 [摘要](BLOCKER_REGISTRY_20270101_ZH.md)。
+本次入口以固定 main 33222377a647a4617432b6755c421788bf1a5ab9 为依据。[此前 db55fb91 审计](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/db55fb912fe1f300531ed2af961c67f3a486325d/research/hcsn/CURRENT_AUDIT_20270102_ZH.md)保留当时状态。当前能力集中在 [README](README_ZH.md)，剩余差距在 [机器台账](BLOCKER_REGISTRY_20270101.json) 与 [摘要](BLOCKER_REGISTRY_20270101_ZH.md)。
 
 ## 已有原件支持的最新结果
 
@@ -49,7 +49,7 @@ R0 因两个测试导入遗漏编译失败、测试数 0；R1 增加显式导入
 
 [停止时刻预付保持](../../tools/hcsn/stateful_linear_operator_20261231_r19/bounded_risk_admission_20270102/theory/EVENT_HOLD_STOPPING_TIME_ZH.md)在段首支付到最大终点；实际观察事件可提前结束，零时长或早结束均不退款，段外 +U、有限非重叠段保证原根风险。原 Colab 单次 3,380 检查已完成，另 3,658 保存原件回读不调用候选或数值原语。9 次 API 零时长关闭中 7 次保留正预付，有限名额也不归还。[Colab 原结果](../../tools/hcsn/stateful_linear_operator_20261231_r19/bounded_risk_admission_20270102/runs/event_colab_v1/RESULT_ZH.md)同时保留数值原语信任边界及外部停止时刻/执行语义前提。
 
-[共享静态漂移](../../tools/hcsn/stateful_linear_operator_20261231_r19/bounded_risk_admission_20270102/theory/STATIC_DRIFT_OBSERVATION_ZH.md)推导完整首达/reset 观察后验、包含交叉项的分离生成元、共同 +U 的混合最小风险。后验加权收费是条件期望界；共享环境应混合完整联合律，不能相乘混合边际。段首后验乘相关随机实际长度的退款有严格反例。独立参考使用 killed image density/首达密度，17 份受测源已冻结，独立 Colab 请求已提交，原科学结果尚待回取确认。后验与保持组合消费者另在静审：根混合风险、保存动作、完整观察窗口与预付账本绑定，0 执行/0 owner。
+[共享静态漂移](../../tools/hcsn/stateful_linear_operator_20261231_r19/bounded_risk_admission_20270102/theory/STATIC_DRIFT_OBSERVATION_ZH.md)推导完整首达/reset 观察后验、包含交叉项的分离生成元、共同 +U 的混合最小风险。后验加权收费是条件期望界；共享环境应混合完整联合律，不能相乘混合边际。段首后验乘相关随机实际长度的退款有严格反例。独立参考使用 killed image density/首达密度，17源过滤完成918检查，另有21源后验保持组合4383检查；原件、资源终态和独立回读已闭合，0 owner。
 
 ## 资源、覆盖与整合
 
@@ -60,3 +60,7 @@ R0 因两个测试导入遗漏编译失败、测试数 0；R1 增加显式导入
 此前 41 可见仓索引、固定 207 模块进度、后续 217 模块分区和 1,308 目录身份保留各自时点，不等于所有仓/分支/证明的语义验收。db55fb91 的 44 个闭合包对象不变，本次增加两个限定包，原优化器待运行快照保存在后继记录内。234 组同 blob 的 12,034,659 逻辑额外字节不计物理回收。
 
 最新优化提交 899bc2d6 的 27 文件、PRED 提交 1fe68251 的 9 文件、两新理论 0eadedc4 的 4 文件、HIA 后继 56d7be57 的 7 文件和事件保持 5e6f052a 的 21 路径已固定提交读回一致。事件保持提交保留并发 ACT/artifact 的 d1a7deae 父提交。总入口维护与理论静审不另计科学。全部 blocker、全部证明、20 小时和设备/foundation 采用均未提前声明完成；并发工作继续按真实差距推进。
+
+## 49范围后继更新
+
+以固定main33222377及其已回读原件为依据，现已增加共享静态漂移过滤918检查、后验保持组合4383检查；完整新结论见[统一入口](README_ZH.md#共享观察耦合伴随与分支整合后继)。旧47个闭合对象不改，原失败、未分辨、旧待结果快照和历史UNKNOWN保留。数学、QVI及Pair整合另列范围，不当新业务收益或全仓证明完成。

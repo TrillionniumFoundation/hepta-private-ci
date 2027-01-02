@@ -2,7 +2,7 @@
 
 HCSN 当前采用完整首达、reset、确定不应期、活动/年龄状态、充分联合 belief 与事实程序状态。可解耦合 FBSDE 在匹配的观察、动作和费用合同中提供控制构造；现有证据支持继续完善这层控制与消费者，尚不支持把整套 HCSN 重建成一个通用的解析 FBSDE 模型。
 
-本文件维护唯一的当前能力导航；[blocker 摘要](BLOCKER_REGISTRY_20270101_ZH.md)列出剩余差距和退出条件；[机器台账](BLOCKER_REGISTRY_20270101.json)保存冻结源码、运行身份、历史失败及 UNKNOWN。[当前审计说明](CURRENT_AUDIT_20270102_ZH.md)记录本次覆盖。本次入口依据固定 main `5e6f052a4b649ed3e9326a2f02ba79b0a034264b` 及下列已发布原件；随后改动不自动继承这些资格。
+本文件维护唯一的当前能力导航；[blocker 摘要](BLOCKER_REGISTRY_20270101_ZH.md)列出剩余差距和退出条件；[机器台账](BLOCKER_REGISTRY_20270101.json)保存冻结源码、运行身份、历史失败及 UNKNOWN。[当前审计说明](CURRENT_AUDIT_20270102_ZH.md)记录本次覆盖。本次入口依据固定 main `33222377a647a4617432b6755c421788bf1a5ab9` 及下列已发布原件；随后改动不自动继承这些资格。
 
 ## 已落实的最新增量
 
@@ -26,7 +26,7 @@ HCSN 当前采用完整首达、reset、确定不应期、活动/年龄状态、
 
 [停止时刻预付保持定理](../../tools/hcsn/stateful_linear_operator_20261231_r19/bounded_risk_admission_20270102/theory/EVENT_HOLD_STOPPING_TIME_ZH.md)允许观察事件提前结束：先扣至最大终点，提前或零时长结束均不退款，段外用 +U，有限非重叠段保留原根风险。已知参数候选的有限资格已完成：54 次准备与关闭、78 次拒绝及完整状态连接通过；[Colab 原结果](../../tools/hcsn/stateful_linear_operator_20261231_r19/bounded_risk_admission_20270102/runs/event_colab_v1/RESULT_ZH.md)保存原件与边界。真实事件时刻、物理动作和 owner 仍需接通。
 
-[共享静态漂移观察理论](../../tools/hcsn/stateful_linear_operator_20261231_r19/bounded_risk_admission_20270102/theory/STATIC_DRIFT_OBSERVATION_ZH.md)补全首达/reset 后验、含交叉项的分离生成元、共同 +U 的混合最小风险以及后验预付的条件期望预算。共享环境下必须混合联合律；按段首后验给相关随机段长退款有明确反例。准确观察来源、独立密度参考和实现仍分别验收。
+[共享静态漂移观察理论](../../tools/hcsn/stateful_linear_operator_20261231_r19/bounded_risk_admission_20270102/theory/STATIC_DRIFT_OBSERVATION_ZH.md)补全首达/reset 后验、含交叉项的分离生成元、共同 +U 的混合最小风险以及后验预付的条件期望预算。共享环境下必须混合联合律；按段首后验给相关随机段长退款有明确反例。独立过滤与后验组合资格已完成，准确物理观察来源仍待验证；见本页后继。
 
 ## 既有成果与仍有效的边界
 
@@ -56,6 +56,16 @@ HCSN 当前采用完整首达、reset、确定不应期、活动/年龄状态、
 
 详细历史见[原完整审计](audit_fbsde_20270101_ee51/AUDIT_ZH.md)、[207 模块进度](audit_fbsde_20270101_ee51/MODULE_PROGRESS_207_ZH.md)、[57 研究线](audit_fbsde_20270101_ee51/research_overview/DIRECTORY_OVERVIEW_57_ZH.md)、[70 提交差量](audit_fbsde_20270101_ee51/continuation_20270101/delta_1ed086/AUDIT_DELTA_ZH.md)与[十模块语义补审](audit_increment_20270102/HCSN_New_Module_Semantic_Review_20270102_ZH.md)。
 
-[整合记录](CONSOLIDATION_ZH.md)与[同 blob 清单](DUPLICATE_BLOBS.json)集中维护来源。先前 46 个闭合工作包保持对象内容，本次另加已知参数事件保持及其原 Colab 资源闭合，共 47 个限定范围；不是 47 个独立实验。活动实现复用原 count potential、物理核与状态类型；冻结算术、不同 wire/profile、独立参考和失败原件保留。234 组同 blob 对应的逻辑额外字节不计为物理空间回收。
+[整合记录](CONSOLIDATION_ZH.md)与[同 blob 清单](DUPLICATE_BLOBS.json)集中维护来源。先前47个闭合工作包保持原对象，本次新增共享静态漂移和后验保持组合，共49个限定范围；不是49个独立实验。活动实现复用原 count potential、物理核与状态类型；冻结算术、不同 wire/profile、独立参考和失败原件保留。234 组同 blob 对应的逻辑额外字节不计为物理空间回收。
 
 旧云请求 UNKNOWN、缺失原件、未确认释放和未通过的任务保持继续列入台账。当前不声明全部 blocker、全部证明语义审计或持续 20 小时工作完成。
+
+## 共享观察、耦合伴随与分支整合后继
+
+共享静态漂移在Colab完成918/918检查，独立原件回读1771项，两个数值域未分辨保留；后验保持组合另一次执行4383/4383、原件回读5383/5383，九主配置、44完整窗口、90成功操作和58拒绝。V1回读遗漏等待索引的原失败保留，V2仅修复原件索引，科学及阈值不变。两次原件全部回收，自有资源释放和源码清理均确认。
+
+[部分观察接口](partial_observation_fbsde_20270102/README_ZH.md)已落实匹配障碍和局部P/Q/Z伴随；[QVI成本审阅](qvi_forward_backward_20270102/README_ZH.md)区分原前向、参数反向和49状态条件费用转置。全局首达法向、解耦场适定及一般解析解仍开放。后继共同环境原J优化必须先混合环境内联合律，并分别验证精确posterior、显式robust目标与all-p不劣；当前新优化科学为0。
+
+[全可访问分支清点](branch_inventory_20270102/README_ZH.md)完成41仓库、165页、13706分支及286固定head比较。262响应可能受300文件上限影响，不能据此宣称全语义合并。Pair旧分支有587个neuron PASS含七项Pair，但广泛CI仍失败；当前最小三阶段候选保留主线三个Gaussian方法，新整合测试正在准备。
+
+统一台账现49个限定闭合范围，旧47个对象保持原值；范围和检查会重叠，不计49个独立实验。实际观察、物理动作、业务owner和任务收益仍按原退出条件验证。PRED R2自动审核拦截后保持中止，0测试，不重派。QVI格式化成功后的首次链接资源失败保留，有限资格尚未执行。
