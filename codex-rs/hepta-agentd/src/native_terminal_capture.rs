@@ -41,6 +41,10 @@ pub use retrieval::PreparedNativeRetrievalTerminalCaptureV2;
 pub use retrieval::decode_native_retrieval_terminal_capture_payload_v2;
 pub use retrieval::native_retrieval_terminal_capture_payload_v2;
 pub use retrieval::native_retrieval_terminal_outcome_relation_payload_v2;
+#[path = "native_typed_retrieval_capture.rs"]
+mod typed_retrieval;
+pub use typed_retrieval::*;
+
 #[path = "native_terminal_decision_wire.rs"]
 mod decision_wire;
 pub use decision_wire::decode_native_terminal_decision_v1;
