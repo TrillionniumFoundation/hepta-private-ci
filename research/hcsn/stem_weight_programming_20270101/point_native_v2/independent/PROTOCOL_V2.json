@@ -1,0 +1,321 @@
+{
+  "schema": "hepta.object-point.native-independent-protocol.v2",
+  "status": "frozen before the new native point candidate is inspected or executed",
+  "semantic_source_commit": "ff7a0dc462821bdfc168728f29168cc189846fab",
+  "semantic_path": "tools/hcsn/program_cell_20261231/object_tasks/policy.py",
+  "compiler_commit": "dc7c2d68440cc030426054e19665b6f20a85290a",
+  "stored_weights": "exact 40 bytes of the Model 2-by-5 little-endian F32 point head; include all zero words and their sign bits in identity",
+  "head_denominator": 16777216,
+  "head_fraction_numerators_xy": [
+    [
+      1677722,
+      5033165
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      16777215,
+      16777215
+    ],
+    [
+      1,
+      16777215
+    ],
+    [
+      16777215,
+      1
+    ],
+    [
+      8388608,
+      8388608
+    ],
+    [
+      8388607,
+      8388609
+    ],
+    [
+      12345,
+      456789
+    ]
+  ],
+  "head_construction": "For each (kx,ky), create exact F32 rows [(D-kx)/D,kx/D,0,0,0] and [0,0,(D-ky)/D,ky/D,0] with D=2^24. Use the fixed parent Program bytes. This does not run Model.authored, a source compiler for Program, a solver, or a weight search.",
+  "bounds_domain": "Four integer coordinates x0,y0,x1,y1 in [-16384,16384], with x0<x1 and y0<y1; bool is not an accepted Python integer.",
+  "fixed_bounds": [
+    [
+      -16384,
+      -16384,
+      16384,
+      16384
+    ],
+    [
+      -16384,
+      -16384,
+      -16383,
+      -16383
+    ],
+    [
+      16383,
+      16383,
+      16384,
+      16384
+    ],
+    [
+      -1,
+      -1,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1,
+      1
+    ],
+    [
+      -1,
+      0,
+      1,
+      1
+    ],
+    [
+      0,
+      -1,
+      1,
+      1
+    ],
+    [
+      -3,
+      -2,
+      4,
+      5
+    ],
+    [
+      -16384,
+      16383,
+      16384,
+      16384
+    ],
+    [
+      16383,
+      -16384,
+      16384,
+      16384
+    ],
+    [
+      -8192,
+      -8192,
+      8192,
+      8192
+    ],
+    [
+      -2,
+      -1,
+      2,
+      3
+    ]
+  ],
+  "random_bounds": {
+    "count": 512,
+    "algorithm": "Independent deterministic 32-bit LCG state=(1664525*state+1013904223) mod 2^32, initial state 17041. Each next word maps to word % 32769 - 16384. For each box consume four words; sort the first two as x bounds and last two as y bounds, and on equality increase upper bound by 1 unless at 16384, in which case decrease lower bound by 1. This fixed finite sample is not a distributional generalization claim.",
+    "seed": 17041
+  },
+  "valid_cases_per_head": 524,
+  "valid_cases_total": 4716,
+  "independent_oracle": "Read actual F32 words with struct.unpack. Construct fractions from each exact binary float value using Fraction.from_float. Multiply exact integer bounds in row order, sum exactly, compare returned continuous coordinates by binary64 word and compare floor with integer numerator // denominator. Do not import the native generator to calculate expected outputs.",
+  "old_python_consumer": "Also compare the unchanged Model.point output to the independent rational oracle. Its agreement alone is not the native oracle.",
+  "required_properties": [
+    "Every valid coordinate is strictly inside the original observed box.",
+    "Native continuous point agrees exactly with the rational oracle and the old Model.point, including zero and negative coordinates.",
+    "Host mathematical floor of the native continuous result equals the exact rational floor, including negatives. The reused generic kernel has no floor operation; no claim of a native floor implementation.",
+    "The actual 40-byte head, generated HIA source, fixed compiler and native artifact identities bind the cold loader before FFI.",
+    "Cross-head loading and changed source/build/weight metadata reject before FFI.",
+    "Invalid geometric bounds reject in the point adapter before any FFI. The generic affine raw ABI is not a geometry validator. Raw tests below use actual allocated disjoint buffers and preserve output sentinels on refusal.",
+    "Preserve the first build, loader or semantic failure before any correction. A corrected source is a new frozen candidate with its own attempt record."
+  ],
+  "clock_and_actions": "No device access, application tasks, scheduling or GPU. This qualifies a geometric operator only. It does not qualify visual grounding, task understanding, authority, or a full HIA foundation model.",
+  "abi_pending": "Candidate adapter implementation, source freeze, build receipt and any exposed call counter will be bound before execution. Matrix, rational outputs, invalid geometry and generic kernel return conditions above are now fixed.",
+  "candidate_or_native_execution_in_this_file": false,
+  "amendment": {
+    "prior_sha256": "3fd2408b58857c15027302378e3fbdea721df3dd86cfd7f60eddf569b1286165",
+    "stage": "after reusable-kernel ABI audit, before any new point implementation is inspected or native execution",
+    "reason": "Reuse existing generic binary64_affine HIA kernel; validate geometric domain at the point adapter and test raw ABI against its actual buffer/opcode/numeric contract. Retain v1 unchanged."
+  },
+  "native_kernel": {
+    "path": "hia/binary64_affine.hepta",
+    "source_commit": "0f92c574833fd13cee9a2ee44b55088b3ee13c4f",
+    "bytes": 35002,
+    "sha256": "c0f554877f0d6acb229963bf36430932620aa115714245c3ecdecc137c8e5460",
+    "symbol": "f0",
+    "abi": "borrowed byte buffers: src,len,out,len,work,len -> u64 containing high32 ABI status and low32 Core return",
+    "successful_point_ffi_calls": 2
+  },
+  "signed_zero_variant": {
+    "base_head_index": 0,
+    "set_negative_zero_word_indices": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      9
+    ],
+    "extra_head_count": 1,
+    "preserve_all_40_bytes": true
+  },
+  "point_ffi_calls_for_valid_matrix": 9432,
+  "invalid_bounds_adapter": [
+    [
+      0,
+      0,
+      0,
+      1
+    ],
+    [
+      0,
+      0,
+      1,
+      0
+    ],
+    [
+      1,
+      0,
+      0,
+      1
+    ],
+    [
+      0,
+      1,
+      1,
+      0
+    ],
+    [
+      -16385,
+      0,
+      1,
+      1
+    ],
+    [
+      0,
+      -16385,
+      1,
+      1
+    ],
+    [
+      0,
+      0,
+      16385,
+      1
+    ],
+    [
+      0,
+      0,
+      1,
+      16385
+    ],
+    [
+      -9223372036854775808,
+      0,
+      1,
+      1
+    ],
+    [
+      0,
+      0,
+      9223372036854775807,
+      1
+    ]
+  ],
+  "invalid_bounds_adapter_expected_calls": 0,
+  "invalid_bounds_adapter_total": 90,
+  "typed_adapter_refusals": [
+    [
+      false,
+      0,
+      1,
+      1
+    ],
+    [
+      0.5,
+      0,
+      1,
+      1
+    ],
+    [
+      0,
+      0,
+      1
+    ]
+  ],
+  "typed_adapter_refusals_total": 27,
+  "raw_abi_checks": [
+    {
+      "kind": "source_length",
+      "length": 0,
+      "expected_return_u64": 4294967295
+    },
+    {
+      "kind": "source_length",
+      "length": 23,
+      "expected_return_u64": 4294967295
+    },
+    {
+      "kind": "source_length",
+      "length": 25,
+      "expected_return_u64": 4294967295
+    },
+    {
+      "kind": "source_length",
+      "length": 127,
+      "expected_return_u64": 4294967295
+    },
+    {
+      "kind": "source_length",
+      "length": 129,
+      "expected_return_u64": 4294967295
+    },
+    {
+      "kind": "output_length",
+      "length": 0,
+      "expected_return_u64": 4294967293
+    },
+    {
+      "kind": "output_length",
+      "length": 7,
+      "expected_return_u64": 4294967293
+    },
+    {
+      "kind": "workspace_length",
+      "length": 0,
+      "expected_return_u64": 4294967293
+    },
+    {
+      "kind": "workspace_length",
+      "length": 2175,
+      "expected_return_u64": 4294967293
+    },
+    {
+      "kind": "opcode",
+      "opcode": 3,
+      "expected_return_u64": 4294967295
+    },
+    {
+      "kind": "nonfinite_weight",
+      "word_bits": "7ff0000000000000",
+      "expected_return_u64": 4294967292
+    },
+    {
+      "kind": "nonfinite_feature",
+      "word_bits": "7ff8000000000001",
+      "expected_return_u64": 4294967292
+    },
+    {
+      "kind": "success_extra_output_capacity",
+      "output_length": 16,
+      "expected_return_u64": 8
+    }
+  ],
+  "raw_abi_allocations": "Input 256 bytes, output 16 bytes, workspace 2176 bytes, all distinct private live allocations. Declared lengths never exceed actual allocations. Compare complete u64 return; never discard high ABI status. Refusals leave every output byte unchanged; success writes exactly first8 and preserves tail. No pointer aliasing/invalid-pointer tests.",
+  "cold_loader_checks": "Use external expected build and artifact hashes captured before tests. Bind separately to each complete immutable Model, program identity and raw point bytes. Check wrong expected build hash, wrong expected artifact hash, wrong model (including same point bytes but child Program), source/build/weight tampering, and no unvalidated FFI after rejection. Library snapshot remains private."
+}
