@@ -1,0 +1,108 @@
+{
+  "schema": "hepta.video.test-ndu.native-freeze.v1",
+  "operation_key": "ndu-video-test-ndu34-282018-r399-v1",
+  "execution_root": "/home/agent/ndu-video-test-ndu34-282018-r399-v1",
+  "interpreter": {
+    "path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+    "pin": {
+      "bytes": 13363368,
+      "sha256": "ffa91f4fb142089dcfe1b2b874ce8641ef1a6f55c2505b8a81ca687ed7b8e796"
+    }
+  },
+  "files": {
+    "RUN_OWNER.py": {
+      "bytes": 15193,
+      "sha256": "1282ce7a543107da0011b0b8db4bd561f1f3c87bba1b4e2fbeb951d4c08ae17f"
+    },
+    "RUN_ONCE.py": {
+      "bytes": 9150,
+      "sha256": "f97ab10711f518cedc7b5b93f630bff7ce9db4ead09fb9ecc30ee41607506a49"
+    },
+    "source/evaluate_saved_test_ndu.py": {
+      "bytes": 12568,
+      "sha256": "621ff617fc840837ae614038e7530799b06539be73b7ee614779bc0751180340"
+    },
+    "source/saved_test_ndu_task.py": {
+      "bytes": 15794,
+      "sha256": "e429bf9c1424a5afc76bddd17213aa16f8956016813a000c551a68e003569816"
+    },
+    "inputs/RESULT.original.json": {
+      "bytes": 62169,
+      "sha256": "87ae1d7aeb4ffc3b426b63181cdcb567a55bd550bc94aab3affe54b02b173f21"
+    },
+    "inputs/OWNER_RESULT.original.json": {
+      "bytes": 14944,
+      "sha256": "24393a687412b17490d12e6a3afddc1cca8d55da560460e88697b6bc9c3bd4cf"
+    },
+    "inputs/SOURCE_FREEZE.original.json": {
+      "bytes": 2631,
+      "sha256": "8f7f757e5d3043e18e8e5ba2f20ce55d6b75187727f55981a00c2505e620c6b7"
+    },
+    "inputs/VALIDATION_POLICY.original.json": {
+      "bytes": 2179,
+      "sha256": "daf75be106c767501337e68022de8409059aa28373215e7ea19f04aa78da0e62"
+    },
+    "inputs/SCIENCE.stdout.original": {
+      "bytes": 197,
+      "sha256": "3e80d4e0bf9f44a887d02d20827571e1a4b7cbcd0fc71b63627b7a00c74a61c3"
+    },
+    "inputs/SCIENCE.stderr.original": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "inputs/NORMAL_PROVENANCE.original.json": {
+      "bytes": 106637,
+      "sha256": "497f5b036ce81a6b33a399f66add9255e3601ba490d72cc48288bee7bd1faf53"
+    },
+    "inputs/INPUT_CONTRACT.json": {
+      "bytes": 3643,
+      "sha256": "c8946726ab2bbdeb9a6ed142404c03265d9dfb54768fc5291b6e127824f68346"
+    }
+  },
+  "file_roles": {
+    "RUN_OWNER.py": "source",
+    "RUN_ONCE.py": "source",
+    "source/evaluate_saved_test_ndu.py": "source",
+    "source/saved_test_ndu_task.py": "source",
+    "inputs/RESULT.original.json": "input",
+    "inputs/OWNER_RESULT.original.json": "input",
+    "inputs/SOURCE_FREEZE.original.json": "input",
+    "inputs/VALIDATION_POLICY.original.json": "input",
+    "inputs/SCIENCE.stdout.original": "input",
+    "inputs/SCIENCE.stderr.original": "input",
+    "inputs/NORMAL_PROVENANCE.original.json": "input",
+    "inputs/INPUT_CONTRACT.json": "input"
+  },
+  "module_order": [
+    "evaluate_saved_test_ndu",
+    "saved_test_ndu_task"
+  ],
+  "objective_family": "global_terminal_empirical_quality",
+  "H36_recursive_improvement_claimed": false,
+  "numerical_entry": "saved_test_ndu_task.run_saved_test",
+  "entry_calls": 1,
+  "expected_atoms": 34,
+  "expected_isqrt_calls": 2,
+  "source_only": true,
+  "old_experiments_replayed": 0,
+  "model_calls": 0,
+  "test_tensor_reads": 0,
+  "test_metadata_inputs": 7,
+  "ordinary_ref_changes": 0,
+  "limits": {
+    "worker_cpu_soft_seconds": 100,
+    "worker_cpu_hard_seconds": 110,
+    "worker_wall_seconds": 120,
+    "parent_wall_seconds": 135,
+    "cleanup_wait_seconds": 5,
+    "worker_address_space_bytes": 268435456,
+    "file_size_limit_bytes": 67108864,
+    "result_cap_bytes": 8388608,
+    "source_or_input_read_cap_bytes": 1048576,
+    "fd_limit": 64,
+    "core_bytes": 0,
+    "affinity_count": 1,
+    "nice_at_least": 15,
+    "available_disk_floor_bytes": 268435456
+  }
+}
