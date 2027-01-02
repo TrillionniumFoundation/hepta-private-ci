@@ -1,0 +1,107 @@
+{
+  "schema": "pft.held152-actions-r3-delivery-manifest.v1",
+  "status": "SOURCE_ONLY",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "prefix": "research/pft_stable_transport_20261230_9712/runtime_weight_held_live152_actions_v3/",
+  "source_tree_before_manifest": "c54a33c79f9982eeb876dfe097928569f763924d",
+  "files": [
+    {
+      "path": "ACTUAL_V2_CUSTODY_POINTERS_V1.json",
+      "blob": "35d007657a3268dca8d61261a75f49866f0156f1",
+      "bytes": 3375,
+      "sha256": "9a81ad3e4f9099068df0f61d71260afbe1e1ad3f81146cdb0b5cf05b2c676963",
+      "full_get_equal": true
+    },
+    {
+      "path": "CLI_PATH_AUDIT_V3.json",
+      "blob": "6a15430e35a1f01151a50d91dc36d278a929437a",
+      "bytes": 14086,
+      "sha256": "82e20fc34407953daafc89f93cf026396a7bc10ab9776803844d207c98477eb5",
+      "full_get_equal": true
+    },
+    {
+      "path": "MODEL_ACTIONS_ADMISSION_TEMPLATE_V3.json",
+      "blob": "fa8be8adc90fddff351a5f1714d85bc7c76100f0",
+      "bytes": 3037,
+      "sha256": "c71560d1a2eb9108e04b0d913dd20cfe0290b0447b50373b1a423a0630fe2317",
+      "full_get_equal": true
+    },
+    {
+      "path": "PACKAGE_FREEZE_V3.json",
+      "blob": "651082c66933130cfd2ad0cb51482b1dfbed907d",
+      "bytes": 1865,
+      "sha256": "5bc4da59529be31f3f4cd91b66cdb3a78f5902ad1c2269aad3448d304d1814aa",
+      "full_get_equal": true
+    },
+    {
+      "path": "PREPARATION_REVIEW_V3.json",
+      "blob": "43e8df87e876ac9eee4f2940df891b352a672d5a",
+      "bytes": 5815,
+      "sha256": "d97e338bd3728c18b2838264000880680ecfe24c38a7f292a9a0b5d0cd8b9ca8",
+      "full_get_equal": true
+    },
+    {
+      "path": "PROTOCOL_V3_ZH.md",
+      "blob": "e0c9484edb2fe8739c2fb0213f4854fdef35acb0",
+      "bytes": 6414,
+      "sha256": "b9a6e01134b4266fde1caa34f37e840fccddab1a8db744a382d66e516ce14aaa",
+      "full_get_equal": true
+    },
+    {
+      "path": "UNCHANGED_SOURCE_BINDINGS_V3.json",
+      "blob": "8c7fade1597cf15f5893c3d9b1d557e4ef032da2",
+      "bytes": 11233,
+      "sha256": "e8e700fd787853b4878de2dabecd953b2958c22f1f0e26f87aebecd20a877b4b",
+      "full_get_equal": true
+    },
+    {
+      "path": "WORKFLOW_LITERAL_REPLACEMENTS_V3.json",
+      "blob": "8b549092b6415f714dcdf58044f1c537ef3dd101",
+      "bytes": 1700,
+      "sha256": "c0b5894495ee43bc780c6c97ec251f8f9d5ee668079673ddb8d1598d8e42fd58",
+      "full_get_equal": true
+    },
+    {
+      "path": "WORKFLOW_TEMPLATE_V3.yml",
+      "blob": "9e755f85cf0bc1ba943fc943556fcfecaafd74e0",
+      "bytes": 5094,
+      "sha256": "308bf94f858a0099e38f477984095660bd99016fe1f8153f08f793233c3ae0b2",
+      "full_get_equal": true
+    },
+    {
+      "path": "WORKFLOW_V2_TO_V3.diff",
+      "blob": "434fbae24a672256e6453327908a4909cf97620c",
+      "bytes": 2392,
+      "sha256": "92bbb8fd9f84a5bd610faed71deea8a1aeadd6aede922889a9577cb9d220f1bf",
+      "full_get_equal": true
+    }
+  ],
+  "files_before_this_manifest": 10,
+  "bytes_before_this_manifest": 55011,
+  "readback": {
+    "full_UTF8_GET": 10,
+    "all_original_bytes_equal": true
+  },
+  "deploy": {
+    "workflow_target": ".github/workflows/pft-live-held152-exact-once-v3.yml",
+    "admission_target": "research/pft_stable_transport_20261230_9712/runtime_weight_held_live152_actions_v2/MODEL_ACTIONS_ADMISSION_V3.json",
+    "template_only": true,
+    "root_sets_fresh_parent_and_three_authorizations": true,
+    "runtime_uses_original_SOURCE_FREEZE_ACTIONS_V2": true,
+    "source_freeze_sha256": "19150de9a0012ccf22227dcf53d71d4b68443a4800e6f98bb24edeefa5281416"
+  },
+  "old_failed_run": 53226904043,
+  "old_failure_custody_tree": "01a251de5a47fec9ca24193005106236ceb1f704",
+  "new_execution": {
+    "supply": 0,
+    "controls": 0,
+    "H": 0,
+    "native": 0,
+    "model": 0,
+    "CI": 0
+  },
+  "ref_updates": 0,
+  "source_code_changes": 0,
+  "qualification_scope": "35 finite metadata/literal checks and17 static path records, not runtime qualification.",
+  "final_manifest_self_identity": "Returned separately by Git; intentionally not recursively embedded."
+}

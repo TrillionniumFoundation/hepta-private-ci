@@ -1,0 +1,43 @@
+--- a/.github/workflows/pft-live-held152-exact-once-v2.yml
++++ b/.github/workflows/pft-live-held152-exact-once-v3.yml
+@@ -1,9 +1,9 @@
+-name: PFT live held152 exact environment once V2
++name: PFT live held152 exact environment once V3 absolute admission
+ on:
+   push:
+     branches: [research/pft-joint-transport-20261229-9712]
+     paths:
+-      - research/pft_stable_transport_20261230_9712/runtime_weight_held_live152_actions_v2/MODEL_ACTIONS_ADMISSION_V2.json
++      - research/pft_stable_transport_20261230_9712/runtime_weight_held_live152_actions_v2/MODEL_ACTIONS_ADMISSION_V3.json
+ permissions:
+   contents: read
+ concurrency:
+@@ -16,7 +16,7 @@
+     timeout-minutes: 45
+     env:
+       PACKAGE: research/pft_stable_transport_20261230_9712/runtime_weight_held_live152_actions_v2
+-      PFT_ADMISSION_SHA: 5fe00e4e087c105b229f6f57b92f4a1edcd956a84078bc3b8f1b937709d7bf6c
++      PFT_ADMISSION_SHA: __ROOT_R3_ADMISSION_SHA256__
+       PFT_FREEZE_SHA: 19150de9a0012ccf22227dcf53d71d4b68443a4800e6f98bb24edeefa5281416
+     steps:
+       - name: Sparse checkout new held152 and unchanged exact supplier closure
+@@ -55,8 +55,8 @@
+           logdir="$RUNNER_TEMP/pft971240-runtime-held-live152-actions-v2-launcher-$GITHUB_RUN_ID"
+           mkdir -m 700 -- "$logdir"
+           set +e
+-          "$PFT_EXACT_PYTHON" -I -B -S "$PACKAGE/source/actions_live152_once.py" \
+-            --admission "$PACKAGE/MODEL_ACTIONS_ADMISSION_V2.json" \
++          "$PFT_EXACT_PYTHON" -I -B -S "$GITHUB_WORKSPACE/$PACKAGE/source/actions_live152_once.py" \
++            --admission "$GITHUB_WORKSPACE/$PACKAGE/MODEL_ACTIONS_ADMISSION_V3.json" \
+             --admission-sha256 "$PFT_ADMISSION_SHA" --freeze-sha256 "$PFT_FREEZE_SHA" \
+             > "$logdir/entry.stdout" 2> "$logdir/entry.stderr"
+           rc=$?
+@@ -74,7 +74,7 @@
+           PFT_EXACT_PYTHON: ${{ steps.python.outputs.python-path }}
+         run: |
+           umask 077
+-          "$PFT_EXACT_PYTHON" -I -B -S "$PACKAGE/source/seal_live152_delivery.py" \
++          "$PFT_EXACT_PYTHON" -I -B -S "$GITHUB_WORKSPACE/$PACKAGE/source/seal_live152_delivery.py" \
+             --out "$RUNNER_TEMP/pft971240-runtime-held-live152-actions-v2-$GITHUB_RUN_ID" \
+             --launcher "$RUNNER_TEMP/pft971240-runtime-held-live152-actions-v2-launcher-$GITHUB_RUN_ID"
+       - name: Retain complete known-terminal scientific archive and source evidence

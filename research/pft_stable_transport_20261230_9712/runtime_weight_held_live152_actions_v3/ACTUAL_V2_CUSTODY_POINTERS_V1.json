@@ -1,0 +1,78 @@
+{
+  "schema": "pft.held152-failed-v2-custody-handoff.v1",
+  "status": "KNOWN_TERMINAL_FAILURE_PRESERVED",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "run_id": 53226904043,
+  "job_id": 164830565355,
+  "run_attempt": 1,
+  "head_sha": "6c574fbfc553b21b01690b4d43226b1b79084a65",
+  "workflow": ".github/workflows/pft-live-held152-exact-once-v2.yml",
+  "failure": {
+    "code": "CANONICAL_FILE",
+    "path_argument": "research/pft_stable_transport_20261230_9712/runtime_weight_held_live152_actions_v2/MODEL_ACTIONS_ADMISSION_V2.json",
+    "predicate": "p.is_absolute() and p.resolve(strict=True) == p",
+    "phase_records": 0,
+    "io_records": 0,
+    "model_owner_phase_requested": false,
+    "scientific_completed": false,
+    "scientific_gates_passed": null,
+    "terminal_unknown": false,
+    "model_calls": 0,
+    "native_calls": 0,
+    "supply_children": 0
+  },
+  "complete_public_custody_tree": {
+    "tree": "01a251de5a47fec9ca24193005106236ceb1f704",
+    "files": 37,
+    "bytes": 261738,
+    "full_text_GETs": 35,
+    "binary_originals": 2,
+    "original_bytes_verified_via_envelopes": true,
+    "canonical_binary_GETs": 0,
+    "manifest": {
+      "blob": "9101c1ec5bf4c8eb4ecf12d0fabd76e55837f1e3",
+      "bytes": 12924,
+      "sha256": "d83b2d88a3ea20bbfe8c92883af884d0b3435a570b816c57b584d456994eb73f"
+    }
+  },
+  "prefix": "research/pft_stable_transport_20261230_9712/runtime_weight_held_live152_actions_actual_v2/",
+  "report": {
+    "blob": "e6ab645f3ea82c2283c2303646f648551d94480e",
+    "bytes": 4328
+  },
+  "review": {
+    "blob": "7a6ac2533c2d5197f3b978109ca53022a368693b",
+    "bytes": 6666,
+    "sha256": "193745790e184ae8aad4ec67183d98a6e187ba3902228f977002bce2937507a9",
+    "checks": 48,
+    "passed": 48,
+    "kind": "Saved-byte/JSON/CRC only; producer code not imported"
+  },
+  "library": {
+    "library_file_id": "libfile_fde3_f-0c782eb54918819182e2cbb9563475fa_8da960a3c0b48191a74898256d846263",
+    "filename": "PFT_Held152_Actions_53226904043_Failed_Full_Custody_V1.zip",
+    "bytes": 62418,
+    "sha256": "1cba35b66848202b9260a6092e66a08fb730d4741625b4be798acdb367ddc349",
+    "members": 31,
+    "xattrs_verified": true
+  },
+  "original_artifacts": [
+    {
+      "artifact_id": 18436496767,
+      "bytes": 4179,
+      "sha256": "22381872d12d707ae4047b800b266e6ac485619478743d2788b1f24b33547230",
+      "canonical_blob": "fa6a9f093c087fb69c6eeaae7cd67b5304e5c658"
+    },
+    {
+      "artifact_id": 18436253696,
+      "bytes": 4867,
+      "sha256": "102b514824fdc8055e47ff6fa9782f3de3d508b83e918c502b76776a2c10ede7",
+      "canonical_blob": "9e7658a5fb5215a635b1d9d58d9ee580a010f0ed"
+    }
+  ],
+  "binary_get_scope": "Canonical binary PUTs succeeded. Generic UTF8-only GET returned400 and was not retried. Full base64 envelopes were GET-readback and decoded byte-for-byte; direct canonical binary GET is not claimed.",
+  "cpu_scope_note": "The untouched failed receipt reports cumulative RUSAGE_SELF user0.056956s+system0.025889s=0.082845s, including Python imports. Its main wall prefix0.014418764s excludes pre-main imports. Neither includes separate setup-python action or final writes. The original blanket excludes_imports label is preserved as historical source text, with this correction outside the original.",
+  "temporary_signed_urls_in_public_files": false,
+  "original_failed_bytes_modified": 0,
+  "new_execution": 0
+}

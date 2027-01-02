@@ -1,0 +1,47 @@
+{
+  "schema": "pft.held152-workflow-literal-replacements.v3",
+  "from_commit": "6c574fbfc553b21b01690b4d43226b1b79084a65",
+  "from_path": ".github/workflows/pft-live-held152-exact-once-v2.yml",
+  "to_path": ".github/workflows/pft-live-held152-exact-once-v3.yml",
+  "old_identity": {
+    "bytes": 5057,
+    "sha256": "603034b24ee7d1a89a4587653e82544f924178b461657edd889234def4c7ac51"
+  },
+  "new_template_identity": {
+    "bytes": 5094,
+    "sha256": "308bf94f858a0099e38f477984095660bd99016fe1f8153f08f793233c3ae0b2"
+  },
+  "replacements": [
+    {
+      "oldText": "name: PFT live held152 exact environment once V2",
+      "newText": "name: PFT live held152 exact environment once V3 absolute admission",
+      "count": 1
+    },
+    {
+      "oldText": "MODEL_ACTIONS_ADMISSION_V2.json",
+      "newText": "MODEL_ACTIONS_ADMISSION_V3.json",
+      "count": 2
+    },
+    {
+      "oldText": "5fe00e4e087c105b229f6f57b92f4a1edcd956a84078bc3b8f1b937709d7bf6c",
+      "newText": "__ROOT_R3_ADMISSION_SHA256__",
+      "count": 1
+    },
+    {
+      "oldText": "\"$PACKAGE/source/actions_live152_once.py\"",
+      "newText": "\"$GITHUB_WORKSPACE/$PACKAGE/source/actions_live152_once.py\"",
+      "count": 1
+    },
+    {
+      "oldText": "--admission \"$PACKAGE/MODEL_ACTIONS_ADMISSION_V3.json\"",
+      "newText": "--admission \"$GITHUB_WORKSPACE/$PACKAGE/MODEL_ACTIONS_ADMISSION_V3.json\"",
+      "count": 1
+    },
+    {
+      "oldText": "\"$PACKAGE/source/seal_live152_delivery.py\"",
+      "newText": "\"$GITHUB_WORKSPACE/$PACKAGE/source/seal_live152_delivery.py\"",
+      "count": 1
+    }
+  ],
+  "replacement_mode": "Literal split/join with exact occurrence count; no replacement metasequence semantics."
+}

@@ -1,0 +1,390 @@
+﻿2027-01-02T01:06:56.3542074Z Current runner version: '2.338.2'
+2027-01-02T01:06:56.3566093Z ##[group]Runner Image Provisioner
+2027-01-02T01:06:56.3567281Z Hosted Compute Agent
+2027-01-02T01:06:56.3567899Z Version: 20261111.635
+2027-01-02T01:06:56.3568518Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2027-01-02T01:06:56.3569227Z Build Date: 2026-11-11T01:49:01Z
+2027-01-02T01:06:56.3569941Z Worker ID: {f6a90c9b-69d5-4f08-84a2-d050184f2510}
+2027-01-02T01:06:56.3570631Z Region: southcentralus
+2027-01-02T01:06:56.3571174Z Cloud: Azure
+2027-01-02T01:06:56.3571823Z ##[endgroup]
+2027-01-02T01:06:56.3573191Z ##[group]Operating System
+2027-01-02T01:06:56.3573867Z Ubuntu
+2027-01-02T01:06:56.3574366Z 24.04.5
+2027-01-02T01:06:56.3574839Z LTS
+2027-01-02T01:06:56.3575377Z ##[endgroup]
+2027-01-02T01:06:56.3575905Z ##[group]Runner Image
+2027-01-02T01:06:56.3576510Z Image: ubuntu-24.04
+2027-01-02T01:06:56.3577350Z Version: 20261129.29.1
+2027-01-02T01:06:56.3578607Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2027-01-02T01:06:56.3580093Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2027-01-02T01:06:56.3581049Z ##[endgroup]
+2027-01-02T01:06:56.3582134Z ##[group]GITHUB_TOKEN Permissions
+2027-01-02T01:06:56.3584248Z Contents: read
+2027-01-02T01:06:56.3584817Z Metadata: read
+2027-01-02T01:06:56.3585380Z ##[endgroup]
+2027-01-02T01:06:56.3587911Z Secret source: Actions
+2027-01-02T01:06:56.3588851Z Cache mode: write
+2027-01-02T01:06:56.3589897Z Prepare workflow directory
+2027-01-02T01:06:56.4007521Z Prepare all required actions
+2027-01-02T01:06:56.4077063Z Getting action download info
+2027-01-02T01:06:56.6957550Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2027-01-02T01:06:56.8448849Z Download action repository 'actions/setup-python@bb5e5575e12eb054fcabfc659449102a2e4d0c9d' (SHA:bb5e5575e12eb054fcabfc659449102a2e4d0c9d)
+2027-01-02T01:06:57.3981744Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2027-01-02T01:06:57.6441664Z Complete job name: held152_once
+2027-01-02T01:06:57.7277263Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2027-01-02T01:06:57.7278497Z with:
+2027-01-02T01:06:57.7279056Z   fetch-depth: 1
+2027-01-02T01:06:57.7279733Z   persist-credentials: false
+2027-01-02T01:06:57.7283112Z   sparse-checkout: /research/pft_stable_transport_20261230_9712/runtime_weight_held_live152_actions_v2/
+/research/pft_stable_transport_20261230_9712/runtime_weight_held_live152_acceptance_v2/
+/research/pft_stable_transport_20261230_9712/runtime_weight_held_generation_v2/
+/research/pft_stable_transport_20261230_9712/runtime_indexed152_actions_v1r2/source/
+/research/pft_stable_transport_20261230_9712/runtime_pythia_indexed12_provider_v1/vendor/Hepta/
+
+2027-01-02T01:06:57.7286701Z   sparse-checkout-cone-mode: false
+2027-01-02T01:06:57.7287537Z   repository: TrillionniumFoundation/hepta-private-ci
+2027-01-02T01:06:57.7292215Z   token: ***
+2027-01-02T01:06:57.7292841Z   ssh-strict: true
+2027-01-02T01:06:57.7293411Z   ssh-user: git
+2027-01-02T01:06:57.7294105Z   clean: true
+2027-01-02T01:06:57.7294654Z   fetch-tags: false
+2027-01-02T01:06:57.7295302Z   show-progress: true
+2027-01-02T01:06:57.7295909Z   lfs: false
+2027-01-02T01:06:57.7296449Z   submodules: false
+2027-01-02T01:06:57.7297266Z   set-safe-directory: true
+2027-01-02T01:06:57.7297928Z   allow-unsafe-pr-checkout: false
+2027-01-02T01:06:57.7298813Z env:
+2027-01-02T01:06:57.7299717Z   PACKAGE: research/pft_stable_transport_20261230_9712/runtime_weight_held_live152_actions_v2
+2027-01-02T01:06:57.7301043Z   PFT_ADMISSION_SHA: 5fe00e4e087c105b229f6f57b92f4a1edcd956a84078bc3b8f1b937709d7bf6c
+2027-01-02T01:06:57.7302367Z   PFT_FREEZE_SHA: 19150de9a0012ccf22227dcf53d71d4b68443a4800e6f98bb24edeefa5281416
+2027-01-02T01:06:57.7303320Z ##[endgroup]
+2027-01-02T01:06:58.0499440Z Syncing repository: TrillionniumFoundation/hepta-private-ci
+2027-01-02T01:06:58.0502033Z ##[group]Getting Git version info
+2027-01-02T01:06:58.0502886Z Working directory is '/home/runner/work/hepta-private-ci/hepta-private-ci'
+2027-01-02T01:06:58.0504198Z [command]/usr/bin/git version
+2027-01-02T01:06:58.0593963Z git version 2.56.1
+2027-01-02T01:06:58.0614694Z ##[endgroup]
+2027-01-02T01:06:58.0636888Z Temporarily overriding HOME='/home/runner/work/_temp/4cfeff93-b697-4376-9097-39d1d12ece78' before making global git config changes
+2027-01-02T01:06:58.0651386Z Adding repository directory to the temporary git global config as a safe directory
+2027-01-02T01:06:58.0653610Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/hepta-private-ci/hepta-private-ci
+2027-01-02T01:06:58.0692591Z Deleting the contents of '/home/runner/work/hepta-private-ci/hepta-private-ci'
+2027-01-02T01:06:58.0697155Z ##[group]Initializing the repository
+2027-01-02T01:06:58.0701709Z [command]/usr/bin/git init /home/runner/work/hepta-private-ci/hepta-private-ci
+2027-01-02T01:06:58.1002384Z hint: Using 'master' as the name for the initial branch. This default branch name
+2027-01-02T01:06:58.1003916Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2027-01-02T01:06:58.1004941Z hint: to use in all of your new repositories, which will suppress this warning,
+2027-01-02T01:06:58.1007656Z hint: call:
+2027-01-02T01:06:58.1008226Z hint:
+2027-01-02T01:06:58.1008932Z hint: 	git config --global init.defaultBranch <name>
+2027-01-02T01:06:58.1010030Z hint:
+2027-01-02T01:06:58.1010710Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2027-01-02T01:06:58.1013072Z hint: 'development'. The just-created branch can be renamed via this command:
+2027-01-02T01:06:58.1014146Z hint:
+2027-01-02T01:06:58.1014804Z hint: 	git branch -m <name>
+2027-01-02T01:06:58.1015539Z hint:
+2027-01-02T01:06:58.1017512Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2027-01-02T01:06:58.1019773Z Initialized empty Git repository in /home/runner/work/hepta-private-ci/hepta-private-ci/.git/
+2027-01-02T01:06:58.1030332Z [command]/usr/bin/git remote add origin https://github.com/TrillionniumFoundation/hepta-private-ci
+2027-01-02T01:06:58.1105726Z ##[endgroup]
+2027-01-02T01:06:58.1107056Z ##[group]Disabling automatic garbage collection
+2027-01-02T01:06:58.1117949Z [command]/usr/bin/git config --local gc.auto 0
+2027-01-02T01:06:58.1157482Z ##[endgroup]
+2027-01-02T01:06:58.1158840Z ##[group]Setting up auth
+2027-01-02T01:06:58.1167768Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2027-01-02T01:06:58.1247310Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2027-01-02T01:06:58.1647770Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2027-01-02T01:06:58.1682179Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2027-01-02T01:06:58.1884740Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2027-01-02T01:06:58.1920812Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2027-01-02T01:06:58.2124367Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2027-01-02T01:06:58.2165786Z ##[endgroup]
+2027-01-02T01:06:58.2167085Z ##[group]Fetching the repository
+2027-01-02T01:06:58.2180255Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin +6c574fbfc553b21b01690b4d43226b1b79084a65:refs/remotes/origin/research/pft-joint-transport-20261229-9712
+2027-01-02T01:06:59.0171778Z From https://github.com/TrillionniumFoundation/hepta-private-ci
+2027-01-02T01:06:59.0189471Z  * [new ref]         6c574fbfc553b21b01690b4d43226b1b79084a65 -> origin/research/pft-joint-transport-20261229-9712
+2027-01-02T01:06:59.0195957Z ##[endgroup]
+2027-01-02T01:06:59.0198482Z ##[group]Determining the checkout info
+2027-01-02T01:06:59.0201202Z ##[endgroup]
+2027-01-02T01:06:59.0203074Z ##[group]Setting up sparse checkout
+2027-01-02T01:06:59.0204517Z [command]/usr/bin/git config core.sparseCheckout true
+2027-01-02T01:06:59.0231956Z [command]/usr/bin/git rev-parse --git-path info/sparse-checkout
+2027-01-02T01:06:59.0260918Z .git/info/sparse-checkout
+2027-01-02T01:06:59.0294476Z ##[endgroup]
+2027-01-02T01:06:59.0297401Z ##[group]Checking out the ref
+2027-01-02T01:06:59.0301467Z [command]/usr/bin/git checkout --progress --force -B research/pft-joint-transport-20261229-9712 refs/remotes/origin/research/pft-joint-transport-20261229-9712
+2027-01-02T01:07:00.1844614Z Updating files:   0% (1/445)
+2027-01-02T01:07:00.1853385Z Updating files:   1% (5/445)
+2027-01-02T01:07:00.1859649Z Updating files:   2% (9/445)
+2027-01-02T01:07:00.1862393Z Updating files:   3% (14/445)
+2027-01-02T01:07:00.1868332Z Updating files:   4% (18/445)
+2027-01-02T01:07:00.1871942Z Updating files:   5% (23/445)
+2027-01-02T01:07:00.1876066Z Updating files:   6% (27/445)
+2027-01-02T01:07:00.1890093Z Updating files:   7% (32/445)
+2027-01-02T01:07:00.1894619Z Updating files:   8% (36/445)
+2027-01-02T01:07:00.1899873Z Updating files:   9% (41/445)
+2027-01-02T01:07:00.1902484Z Updating files:  10% (45/445)
+2027-01-02T01:07:00.1907890Z Updating files:  11% (49/445)
+2027-01-02T01:07:00.1911344Z Updating files:  12% (54/445)
+2027-01-02T01:07:00.1917054Z Updating files:  13% (58/445)
+2027-01-02T01:07:00.1920832Z Updating files:  14% (63/445)
+2027-01-02T01:07:00.1925909Z Updating files:  15% (67/445)
+2027-01-02T01:07:00.1927898Z Updating files:  16% (72/445)
+2027-01-02T01:07:00.1933447Z Updating files:  17% (76/445)
+2027-01-02T01:07:00.1937834Z Updating files:  18% (81/445)
+2027-01-02T01:07:00.1939613Z Updating files:  19% (85/445)
+2027-01-02T01:07:00.1943154Z Updating files:  20% (89/445)
+2027-01-02T01:07:00.1946771Z Updating files:  21% (94/445)
+2027-01-02T01:07:00.1952672Z Updating files:  22% (98/445)
+2027-01-02T01:07:00.1956775Z Updating files:  23% (103/445)
+2027-01-02T01:07:00.1961415Z Updating files:  24% (107/445)
+2027-01-02T01:07:00.1965951Z Updating files:  25% (112/445)
+2027-01-02T01:07:00.1970552Z Updating files:  26% (116/445)
+2027-01-02T01:07:00.1972531Z Updating files:  27% (121/445)
+2027-01-02T01:07:00.1977391Z Updating files:  28% (125/445)
+2027-01-02T01:07:00.1981522Z Updating files:  29% (130/445)
+2027-01-02T01:07:00.1984222Z Updating files:  30% (134/445)
+2027-01-02T01:07:00.1988253Z Updating files:  31% (138/445)
+2027-01-02T01:07:00.1991734Z Updating files:  32% (143/445)
+2027-01-02T01:07:00.1996185Z Updating files:  33% (147/445)
+2027-01-02T01:07:00.1998772Z Updating files:  34% (152/445)
+2027-01-02T01:07:00.2004575Z Updating files:  35% (156/445)
+2027-01-02T01:07:00.2013243Z Updating files:  36% (161/445)
+2027-01-02T01:07:00.2019629Z Updating files:  37% (165/445)
+2027-01-02T01:07:00.2021655Z Updating files:  38% (170/445)
+2027-01-02T01:07:00.2023627Z Updating files:  39% (174/445)
+2027-01-02T01:07:00.2028472Z Updating files:  40% (178/445)
+2027-01-02T01:07:00.2031646Z Updating files:  41% (183/445)
+2027-01-02T01:07:00.2035923Z Updating files:  42% (187/445)
+2027-01-02T01:07:00.2039351Z Updating files:  43% (192/445)
+2027-01-02T01:07:00.2042174Z Updating files:  44% (196/445)
+2027-01-02T01:07:00.2045551Z Updating files:  45% (201/445)
+2027-01-02T01:07:00.2052144Z Updating files:  46% (205/445)
+2027-01-02T01:07:00.2057556Z Updating files:  47% (210/445)
+2027-01-02T01:07:00.2064693Z Updating files:  48% (214/445)
+2027-01-02T01:07:00.2069305Z Updating files:  49% (219/445)
+2027-01-02T01:07:00.2072047Z Updating files:  50% (223/445)
+2027-01-02T01:07:00.2081135Z Updating files:  51% (227/445)
+2027-01-02T01:07:00.2087115Z Updating files:  52% (232/445)
+2027-01-02T01:07:00.2092948Z Updating files:  53% (236/445)
+2027-01-02T01:07:00.2095793Z Updating files:  54% (241/445)
+2027-01-02T01:07:00.2103561Z Updating files:  55% (245/445)
+2027-01-02T01:07:00.2106090Z Updating files:  56% (250/445)
+2027-01-02T01:07:00.2112131Z Updating files:  57% (254/445)
+2027-01-02T01:07:00.2116333Z Updating files:  58% (259/445)
+2027-01-02T01:07:00.2124997Z Updating files:  59% (263/445)
+2027-01-02T01:07:00.2134853Z Updating files:  60% (267/445)
+2027-01-02T01:07:00.2140084Z Updating files:  61% (272/445)
+2027-01-02T01:07:00.2144661Z Updating files:  62% (276/445)
+2027-01-02T01:07:00.2151626Z Updating files:  63% (281/445)
+2027-01-02T01:07:00.2157553Z Updating files:  64% (285/445)
+2027-01-02T01:07:00.2161283Z Updating files:  65% (290/445)
+2027-01-02T01:07:00.2165322Z Updating files:  66% (294/445)
+2027-01-02T01:07:00.2167598Z Updating files:  67% (299/445)
+2027-01-02T01:07:00.2171713Z Updating files:  68% (303/445)
+2027-01-02T01:07:00.2177027Z Updating files:  69% (308/445)
+2027-01-02T01:07:00.2181858Z Updating files:  70% (312/445)
+2027-01-02T01:07:00.2184887Z Updating files:  71% (316/445)
+2027-01-02T01:07:00.2188679Z Updating files:  72% (321/445)
+2027-01-02T01:07:00.2192580Z Updating files:  73% (325/445)
+2027-01-02T01:07:00.2199246Z Updating files:  74% (330/445)
+2027-01-02T01:07:00.2203944Z Updating files:  75% (334/445)
+2027-01-02T01:07:00.2207514Z Updating files:  76% (339/445)
+2027-01-02T01:07:00.2212745Z Updating files:  77% (343/445)
+2027-01-02T01:07:00.2215607Z Updating files:  78% (348/445)
+2027-01-02T01:07:00.2218628Z Updating files:  79% (352/445)
+2027-01-02T01:07:00.2226513Z Updating files:  80% (356/445)
+2027-01-02T01:07:00.2228813Z Updating files:  81% (361/445)
+2027-01-02T01:07:00.2232490Z Updating files:  82% (365/445)
+2027-01-02T01:07:00.2240201Z Updating files:  83% (370/445)
+2027-01-02T01:07:00.2242449Z Updating files:  84% (374/445)
+2027-01-02T01:07:00.2245055Z Updating files:  85% (379/445)
+2027-01-02T01:07:00.2250527Z Updating files:  86% (383/445)
+2027-01-02T01:07:00.2253035Z Updating files:  87% (388/445)
+2027-01-02T01:07:00.2259151Z Updating files:  88% (392/445)
+2027-01-02T01:07:00.2261782Z Updating files:  89% (397/445)
+2027-01-02T01:07:00.2266014Z Updating files:  90% (401/445)
+2027-01-02T01:07:00.2269231Z Updating files:  91% (405/445)
+2027-01-02T01:07:00.2271100Z Updating files:  92% (410/445)
+2027-01-02T01:07:00.2277645Z Updating files:  93% (414/445)
+2027-01-02T01:07:00.2280048Z Updating files:  94% (419/445)
+2027-01-02T01:07:00.2282066Z Updating files:  95% (423/445)
+2027-01-02T01:07:00.2283705Z Updating files:  96% (428/445)
+2027-01-02T01:07:00.2285936Z Updating files:  97% (432/445)
+2027-01-02T01:07:00.2293628Z Updating files:  98% (437/445)
+2027-01-02T01:07:00.2298092Z Updating files:  99% (441/445)
+2027-01-02T01:07:00.2300441Z Updating files: 100% (445/445)
+2027-01-02T01:07:00.2301533Z Updating files: 100% (445/445), done.
+2027-01-02T01:07:00.2754311Z Switched to a new branch 'research/pft-joint-transport-20261229-9712'
+2027-01-02T01:07:00.2759005Z branch 'research/pft-joint-transport-20261229-9712' set up to track 'origin/research/pft-joint-transport-20261229-9712'.
+2027-01-02T01:07:00.2769983Z ##[endgroup]
+2027-01-02T01:07:00.2821336Z [command]/usr/bin/git log -1 --format=%H
+2027-01-02T01:07:00.2852671Z 6c574fbfc553b21b01690b4d43226b1b79084a65
+2027-01-02T01:07:00.2864071Z ##[group]Removing auth
+2027-01-02T01:07:00.2868412Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2027-01-02T01:07:00.2901881Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2027-01-02T01:07:00.3180136Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2027-01-02T01:07:00.3211273Z http.https://github.com/.extraheader
+2027-01-02T01:07:00.3220681Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2027-01-02T01:07:00.3257720Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2027-01-02T01:07:00.3528050Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2027-01-02T01:07:00.3560759Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2027-01-02T01:07:00.3832666Z ##[endgroup]
+2027-01-02T01:07:00.4153325Z ##[group]Run actions/setup-python@bb5e5575e12eb054fcabfc659449102a2e4d0c9d
+2027-01-02T01:07:00.4153817Z with:
+2027-01-02T01:07:00.4154158Z   python-version: 3.13.18
+2027-01-02T01:07:00.4154535Z   architecture: x64
+2027-01-02T01:07:00.4154856Z   check-latest: false
+2027-01-02T01:07:00.4155221Z   allow-prereleases: false
+2027-01-02T01:07:00.4155560Z   freethreaded: false
+2027-01-02T01:07:00.4156138Z   mirror: https://raw.githubusercontent.com/actions/python-versions/955bee08215d4a64ebeed41119915bb55c1af231
+2027-01-02T01:07:00.4159364Z   token: ***
+2027-01-02T01:07:00.4159695Z   update-environment: true
+2027-01-02T01:07:00.4160072Z env:
+2027-01-02T01:07:00.4160524Z   PACKAGE: research/pft_stable_transport_20261230_9712/runtime_weight_held_live152_actions_v2
+2027-01-02T01:07:00.4161211Z   PFT_ADMISSION_SHA: 5fe00e4e087c105b229f6f57b92f4a1edcd956a84078bc3b8f1b937709d7bf6c
+2027-01-02T01:07:00.4161855Z   PFT_FREEZE_SHA: 19150de9a0012ccf22227dcf53d71d4b68443a4800e6f98bb24edeefa5281416
+2027-01-02T01:07:00.4162501Z ##[endgroup]
+2027-01-02T01:07:00.5419258Z ##[group]Installed versions
+2027-01-02T01:07:00.5455421Z Successfully set up CPython (3.13.18)
+2027-01-02T01:07:00.5456487Z ##[endgroup]
+2027-01-02T01:07:00.5719077Z ##[group]Run umask 077
+2027-01-02T01:07:00.5719782Z [36;1mumask 077[0m
+2027-01-02T01:07:00.5720387Z [36;1mcase "$GITHUB_RUN_ID" in ''|*[!0-9]*) exit 2;; esac[0m
+2027-01-02T01:07:00.5721292Z [36;1mlogdir="$RUNNER_TEMP/pft971240-runtime-held-live152-actions-v2-launcher-$GITHUB_RUN_ID"[0m
+2027-01-02T01:07:00.5722259Z [36;1mmkdir -m 700 -- "$logdir"[0m
+2027-01-02T01:07:00.5722756Z [36;1mset +e[0m
+2027-01-02T01:07:00.5723389Z [36;1m"$PFT_EXACT_PYTHON" -I -B -S "$PACKAGE/source/actions_live152_once.py" \[0m
+2027-01-02T01:07:00.5724281Z [36;1m  --admission "$PACKAGE/MODEL_ACTIONS_ADMISSION_V2.json" \[0m
+2027-01-02T01:07:00.5725158Z [36;1m  --admission-sha256 "$PFT_ADMISSION_SHA" --freeze-sha256 "$PFT_FREEZE_SHA" \[0m
+2027-01-02T01:07:00.5726002Z [36;1m  > "$logdir/entry.stdout" 2> "$logdir/entry.stderr"[0m
+2027-01-02T01:07:00.5726898Z [36;1mrc=$?[0m
+2027-01-02T01:07:00.5727364Z [36;1mset -e[0m
+2027-01-02T01:07:00.5728042Z [36;1mprintf '%s\n' "$rc" > "$logdir/entry.exit"[0m
+2027-01-02T01:07:00.5728646Z [36;1mcat -- "$logdir/entry.stdout"[0m
+2027-01-02T01:07:00.5729215Z [36;1mcat -- "$logdir/entry.stderr" >&2[0m
+2027-01-02T01:07:00.5729742Z [36;1mexit "$rc"[0m
+2027-01-02T01:07:00.5821130Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2027-01-02T01:07:00.5821959Z env:
+2027-01-02T01:07:00.5822754Z   PACKAGE: research/pft_stable_transport_20261230_9712/runtime_weight_held_live152_actions_v2
+2027-01-02T01:07:00.5823838Z   PFT_ADMISSION_SHA: 5fe00e4e087c105b229f6f57b92f4a1edcd956a84078bc3b8f1b937709d7bf6c
+2027-01-02T01:07:00.5824892Z   PFT_FREEZE_SHA: 19150de9a0012ccf22227dcf53d71d4b68443a4800e6f98bb24edeefa5281416
+2027-01-02T01:07:00.5825740Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+2027-01-02T01:07:00.5826549Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+2027-01-02T01:07:00.5827867Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2027-01-02T01:07:00.5828633Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2027-01-02T01:07:00.5829414Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2027-01-02T01:07:00.5830116Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+2027-01-02T01:07:00.5830898Z   PFT_EXACT_PYTHON: /opt/hostedtoolcache/Python/3.13.18/x64/bin/python
+2027-01-02T01:07:00.5831593Z ##[endgroup]
+2027-01-02T01:07:01.1913321Z {"actions":{"attempt":1,"head_sha":"6c574fbfc553b21b01690b4d43226b1b79084a65","namespace":"pft971240-runtime-held-live152-actions-v2","ref":"refs/heads/research/pft-joint-transport-20261229-9712","repository":"TrillionniumFoundation/hepta-private-ci","run_id":"53226904043"},"actions_owner_prefix":{"excludes_imports_final_write_and_setup_python_action":true,"peak_rss_kib":19532,"system_seconds":0.025889,"user_seconds":0.056956,"wall_seconds":0.014418764000001971},"completed":false,"cost_scope":"Seven direct phase wait4s are disjoint; held_model already includes model-owner, worker and waited helper. Inner wait4s are descriptive subsets, not additional CPU.","errors":[{"errno":null,"filename":null,"message":"CANONICAL_FILE","message_truncated":false,"stage":"new_actions_supply_or_model","traceback":"Traceback (most recent call last):\n  File \"/home/runner/work/hepta-private-ci/hepta-private-ci/research/pft_stable_transport_20261230_9712/runtime_weight_held_live152_actions_v2/source/actions_live152_once.py\", line 207, in main\n    raw = read_exact(Path(args.admission), cap=65536, io=R[\"io\"])\n  File \"/home/runner/work/hepta-private-ci/hepta-private-ci/research/pft_stable_transport_20261230_9712/runtime_weight_held_live152_actions_v2/source/acceptance_common.py\", line 51, in read_exact\n    need(p.is_absolute() and p.resolve(strict=True) == p, \"CANONICAL_FILE\")\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/hepta-private-ci/hepta-private-ci/research/pft_stable_transport_20261230_9712/runtime_weight_held_live152_actions_v2/source/acceptance_common.py\", line 12, in need\n    raise RuntimeError(code)\nRuntimeError: CANONICAL_FILE\n","type":"RuntimeError"}],"interpreter_deployment":{},"inventory_complete":false,"io":{},"model_owner_phase_requested":false,"old_UNKNOWN_replayed":false,"old_scientific_main_called":false,"out":"/home/runner/work/_temp/pft971240-runtime-held-live152-actions-v2-53226904043","phases":[],"retention_scope":"Known-terminal model directory is archived without data execution. UNKNOWN or failed ZIP may leave partial raw; observed prefix is not complete acceptance.","retries":0,"schema":"pft.held152-actions.v2","scientific_completed":false,"scientific_gates_passed":null,"setup_python_action_CPU_RSS_download_cost":null,"source_unchanged":false,"status":"failed_retained_prefix","terminal_unknown":false}
+2027-01-02T01:07:01.1935269Z ##[error]Process completed with exit code 1.
+2027-01-02T01:07:01.1998828Z ##[group]Run umask 077
+2027-01-02T01:07:01.1999204Z [36;1mumask 077[0m
+2027-01-02T01:07:01.1999679Z [36;1m"$PFT_EXACT_PYTHON" -I -B -S "$PACKAGE/source/seal_live152_delivery.py" \[0m
+2027-01-02T01:07:01.2000380Z [36;1m  --out "$RUNNER_TEMP/pft971240-runtime-held-live152-actions-v2-$GITHUB_RUN_ID" \[0m
+2027-01-02T01:07:01.2001137Z [36;1m  --launcher "$RUNNER_TEMP/pft971240-runtime-held-live152-actions-v2-launcher-$GITHUB_RUN_ID"[0m
+2027-01-02T01:07:01.2033431Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2027-01-02T01:07:01.2033931Z env:
+2027-01-02T01:07:01.2034371Z   PACKAGE: research/pft_stable_transport_20261230_9712/runtime_weight_held_live152_actions_v2
+2027-01-02T01:07:01.2035055Z   PFT_ADMISSION_SHA: 5fe00e4e087c105b229f6f57b92f4a1edcd956a84078bc3b8f1b937709d7bf6c
+2027-01-02T01:07:01.2035681Z   PFT_FREEZE_SHA: 19150de9a0012ccf22227dcf53d71d4b68443a4800e6f98bb24edeefa5281416
+2027-01-02T01:07:01.2036340Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+2027-01-02T01:07:01.2037183Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+2027-01-02T01:07:01.2037699Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2027-01-02T01:07:01.2038155Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2027-01-02T01:07:01.2038629Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2027-01-02T01:07:01.2039084Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+2027-01-02T01:07:01.2039581Z   PFT_EXACT_PYTHON: /opt/hostedtoolcache/Python/3.13.18/x64/bin/python
+2027-01-02T01:07:01.2040177Z ##[endgroup]
+2027-01-02T01:07:01.2482388Z {"artifact_inventory":{"bytes":2422,"files":[{"bytes":2422,"path":"RUN_RECEIPT.json","sha256":"544ef6dee3f08d02468448f2ff8a5870255188d8dcae2de2713b204a664c6536"}]},"complete":true,"errors":[],"io":{"read_bytes_returned":9692,"read_calls_returned":13,"read_open_returned":7},"launcher_inventory":{"bytes":2424,"files":[{"bytes":2,"path":"entry.exit","sha256":"4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"},{"bytes":0,"path":"entry.stderr","sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"},{"bytes":2422,"path":"entry.stdout","sha256":"544ef6dee3f08d02468448f2ff8a5870255188d8dcae2de2713b204a664c6536"}]},"model_completed":false,"prefix_cost":{"excludes_imports_final_encode_write":true,"self_cpu_seconds":0.00017241500000000215,"wall_seconds":0.0010207179999994764},"raw_bytes_before_seal":4846,"raw_model_archive_complete":false,"receipt":{"bytes":2422,"sha256":"544ef6dee3f08d02468448f2ff8a5870255188d8dcae2de2713b204a664c6536"},"schema":"pft.held152-actions-delivery.v2","scientific_gates_passed":null,"scope":"Complete refers to known-terminal observed saved files. It does not turn a failed fixture into a pass. UNKNOWN or absent receipt has no complete artifact claim. Source identity is in frozen Git and the owning receipt; no candidate code was imported here.","shell_exit":1,"source_or_model_execution":false,"tensor_or_ELF_decode":false,"terminal_unknown":false,"upload_artifacts":true}
+2027-01-02T01:07:01.2658960Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2027-01-02T01:07:01.2659432Z with:
+2027-01-02T01:07:01.2659819Z   name: pft971240-live-held152-v2-53226904043
+2027-01-02T01:07:01.2660700Z   path: /home/runner/work/_temp/pft971240-runtime-held-live152-actions-v2-53226904043/artifacts/
+/home/runner/work/_temp/pft971240-runtime-held-live152-actions-v2-53226904043/delivery/
+
+2027-01-02T01:07:01.2661518Z   retention-days: 30
+2027-01-02T01:07:01.2661836Z   compression-level: 0
+2027-01-02T01:07:01.2662189Z   include-hidden-files: true
+2027-01-02T01:07:01.2662558Z   if-no-files-found: error
+2027-01-02T01:07:01.2662884Z   overwrite: false
+2027-01-02T01:07:01.2663180Z env:
+2027-01-02T01:07:01.2663626Z   PACKAGE: research/pft_stable_transport_20261230_9712/runtime_weight_held_live152_actions_v2
+2027-01-02T01:07:01.2664317Z   PFT_ADMISSION_SHA: 5fe00e4e087c105b229f6f57b92f4a1edcd956a84078bc3b8f1b937709d7bf6c
+2027-01-02T01:07:01.2665069Z   PFT_FREEZE_SHA: 19150de9a0012ccf22227dcf53d71d4b68443a4800e6f98bb24edeefa5281416
+2027-01-02T01:07:01.2665585Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+2027-01-02T01:07:01.2666102Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+2027-01-02T01:07:01.2666782Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2027-01-02T01:07:01.2667297Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2027-01-02T01:07:01.2667762Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2027-01-02T01:07:01.2668224Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+2027-01-02T01:07:01.2668683Z ##[endgroup]
+2027-01-02T01:07:01.4400211Z (node:2147) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2027-01-02T01:07:01.4401520Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2027-01-02T01:07:01.4467048Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2027-01-02T01:07:01.4469324Z The least common ancestor is /home/runner/work/_temp/pft971240-runtime-held-live152-actions-v2-53226904043. This will be the root directory of the artifact
+2027-01-02T01:07:01.4470541Z With the provided path, there will be 2 files uploaded
+2027-01-02T01:07:01.4473811Z Artifact name is valid!
+2027-01-02T01:07:01.4474653Z Root directory input is valid!
+2027-01-02T01:07:01.7438684Z Beginning upload of artifact content to blob storage
+2027-01-02T01:07:01.7638440Z (node:2147) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2027-01-02T01:07:01.9237047Z Uploaded bytes 4179
+2027-01-02T01:07:01.9714835Z Finished uploading artifact content to blob storage!
+2027-01-02T01:07:01.9716361Z SHA256 digest of uploaded artifact zip is 22381872d12d707ae4047b800b266e6ac485619478743d2788b1f24b33547230
+2027-01-02T01:07:01.9717776Z Finalizing artifact upload
+2027-01-02T01:07:02.3271195Z Artifact pft971240-live-held152-v2-53226904043.zip successfully finalized. Artifact ID 18436496767
+2027-01-02T01:07:02.3280916Z Artifact pft971240-live-held152-v2-53226904043 has been successfully uploaded! Final size is 4179 bytes. Artifact ID is 18436496767
+2027-01-02T01:07:02.3282335Z Artifact download URL: https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/53226904043/artifacts/18436496767
+2027-01-02T01:07:02.3424955Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2027-01-02T01:07:02.3425498Z with:
+2027-01-02T01:07:02.3425938Z   name: pft971240-live-held152-launcher-v2-53226904043
+2027-01-02T01:07:02.3427074Z   path: /home/runner/work/_temp/pft971240-runtime-held-live152-actions-v2-launcher-53226904043/
+/home/runner/work/_temp/pft971240-runtime-held-live152-actions-v2-53226904043/delivery/
+
+2027-01-02T01:07:02.3427934Z   retention-days: 30
+2027-01-02T01:07:02.3428346Z   compression-level: 0
+2027-01-02T01:07:02.3428671Z   include-hidden-files: true
+2027-01-02T01:07:02.3429067Z   if-no-files-found: warn
+2027-01-02T01:07:02.3429408Z   overwrite: false
+2027-01-02T01:07:02.3429776Z env:
+2027-01-02T01:07:02.3430271Z   PACKAGE: research/pft_stable_transport_20261230_9712/runtime_weight_held_live152_actions_v2
+2027-01-02T01:07:02.3430930Z   PFT_ADMISSION_SHA: 5fe00e4e087c105b229f6f57b92f4a1edcd956a84078bc3b8f1b937709d7bf6c
+2027-01-02T01:07:02.3431713Z   PFT_FREEZE_SHA: 19150de9a0012ccf22227dcf53d71d4b68443a4800e6f98bb24edeefa5281416
+2027-01-02T01:07:02.3432262Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+2027-01-02T01:07:02.3432876Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+2027-01-02T01:07:02.3433393Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2027-01-02T01:07:02.3433892Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2027-01-02T01:07:02.3434408Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2027-01-02T01:07:02.3434886Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+2027-01-02T01:07:02.3435340Z ##[endgroup]
+2027-01-02T01:07:02.5128322Z (node:2160) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2027-01-02T01:07:02.5134337Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2027-01-02T01:07:02.5224946Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2027-01-02T01:07:02.5228069Z The least common ancestor is /home/runner/work/_temp. This will be the root directory of the artifact
+2027-01-02T01:07:02.5228904Z With the provided path, there will be 4 files uploaded
+2027-01-02T01:07:02.5229533Z Artifact name is valid!
+2027-01-02T01:07:02.5229925Z Root directory input is valid!
+2027-01-02T01:07:02.8093856Z Beginning upload of artifact content to blob storage
+2027-01-02T01:07:02.8306358Z (node:2160) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2027-01-02T01:07:02.9845991Z Uploaded bytes 4867
+2027-01-02T01:07:03.0354165Z Finished uploading artifact content to blob storage!
+2027-01-02T01:07:03.0355170Z SHA256 digest of uploaded artifact zip is 102b514824fdc8055e47ff6fa9782f3de3d508b83e918c502b76776a2c10ede7
+2027-01-02T01:07:03.0356788Z Finalizing artifact upload
+2027-01-02T01:07:03.3527319Z Artifact pft971240-live-held152-launcher-v2-53226904043.zip successfully finalized. Artifact ID 18436253696
+2027-01-02T01:07:03.3528618Z Artifact pft971240-live-held152-launcher-v2-53226904043 has been successfully uploaded! Final size is 4867 bytes. Artifact ID is 18436253696
+2027-01-02T01:07:03.3535666Z Artifact download URL: https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/53226904043/artifacts/18436253696
+2027-01-02T01:07:03.3728654Z Post job cleanup.
+2027-01-02T01:07:03.4612300Z [command]/usr/bin/git version
+2027-01-02T01:07:03.4654532Z git version 2.56.1
+2027-01-02T01:07:03.4690054Z Temporarily overriding HOME='/home/runner/work/_temp/05e900cf-1647-4a24-86bd-70405e7a52a2' before making global git config changes
+2027-01-02T01:07:03.4691576Z Adding repository directory to the temporary git global config as a safe directory
+2027-01-02T01:07:03.4696400Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/hepta-private-ci/hepta-private-ci
+2027-01-02T01:07:03.4737279Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2027-01-02T01:07:03.4771609Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2027-01-02T01:07:03.5081463Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2027-01-02T01:07:03.5153002Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2027-01-02T01:07:03.5489404Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2027-01-02T01:07:03.5529435Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2027-01-02T01:07:03.6020227Z Cleaning up orphan processes
+2027-01-02T01:07:03.6344136Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

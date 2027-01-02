@@ -1,0 +1,258 @@
+{
+  "schema": "pft.held152-actions-cli-path-static-audit.v3",
+  "status": "SOURCE_ONLY",
+  "baseline_commit": "6c574fbfc553b21b01690b4d43226b1b79084a65",
+  "observed_failed_run": 53226904043,
+  "scope": "All direct workflow CLI filesystem arguments plus actual downstream child argument construction and its receiving path checks. This is a static audit, not a new runtime/control/model pass.",
+  "root_remains_only_dispatcher": true,
+  "source_evidence": [
+    {
+      "commit": "6c574fbfc553b21b01690b4d43226b1b79084a65",
+      "path": "research/pft_stable_transport_20261230_9712/runtime_weight_held_live152_actions_v2/source/actions_live152_once.py",
+      "blob": "7ecef97baa11985a8b9f313fb1eb63d62c98b14c",
+      "bytes": 25865,
+      "sha256": "8a9171218d42e9af6d0496903758727eb6eebdfafdcf8028cc851300f6823fed",
+      "coverage": "Static CLI declarations, path construction, and relevant canonical-path consumer blocks; no source imports or execution."
+    },
+    {
+      "commit": "6c574fbfc553b21b01690b4d43226b1b79084a65",
+      "path": "research/pft_stable_transport_20261230_9712/runtime_weight_held_live152_actions_v2/source/seal_live152_delivery.py",
+      "blob": "880c32626765c74a1c085db168fa48cbb9967bfa",
+      "bytes": 6946,
+      "sha256": "40244a7096f22b48998208decdf2cbef54eb4c57c3a98f0571225279fa8cc54d",
+      "coverage": "Static CLI declarations, path construction, and relevant canonical-path consumer blocks; no source imports or execution."
+    },
+    {
+      "commit": "6c574fbfc553b21b01690b4d43226b1b79084a65",
+      "path": "research/pft_stable_transport_20261230_9712/runtime_weight_held_live152_actions_v2/source/acceptance_common.py",
+      "blob": "c3ea3e42f4854b7b1902dc889da73e6943c64345",
+      "bytes": 6449,
+      "sha256": "bd9a2c8184394bd408d449aedb3f6ebfe49c25fda6e2cf8376663d141abb1543",
+      "coverage": "Static CLI declarations, path construction, and relevant canonical-path consumer blocks; no source imports or execution."
+    },
+    {
+      "commit": "6c574fbfc553b21b01690b4d43226b1b79084a65",
+      "path": "research/pft_stable_transport_20261230_9712/runtime_weight_held_live152_acceptance_v2/source/model_owner_once.py",
+      "blob": "6c9481a5f2190b0ec9e56d7f1875b9a1735129b6",
+      "bytes": 29263,
+      "sha256": "fd8410d02d7e81b7fa05b9586c47b23503dc3af4b382c03f19efb5b9bd4c14c1",
+      "coverage": "Static CLI declarations, path construction, and relevant canonical-path consumer blocks; no source imports or execution."
+    },
+    {
+      "commit": "6c574fbfc553b21b01690b4d43226b1b79084a65",
+      "path": "research/pft_stable_transport_20261230_9712/runtime_weight_held_live152_acceptance_v2/source/run_held_fixture152.py",
+      "blob": "41b0219499c1367fc6397f9923587021e1395f00",
+      "bytes": 20446,
+      "sha256": "db3f353dc8d6163544eadcfe52aaecb1fa099ac0d32fc481a8f1d3aa2ba5d4ff",
+      "coverage": "Static CLI declarations, path construction, and relevant canonical-path consumer blocks; no source imports or execution."
+    },
+    {
+      "commit": "6c574fbfc553b21b01690b4d43226b1b79084a65",
+      "path": "research/pft_stable_transport_20261230_9712/runtime_indexed152_actions_v1r2/source/env_supply_worker.py",
+      "bytes": 41514,
+      "sha256": "67a8ee65dcd3d3636caeaa7d7c7fa580915d4674155b28e30148f6f9e6ec7022",
+      "coverage": "Static CLI declarations, path construction, and relevant canonical-path consumer blocks; no source imports or execution."
+    },
+    {
+      "commit": "6c574fbfc553b21b01690b4d43226b1b79084a65",
+      "path": "research/pft_stable_transport_20261230_9712/runtime_indexed152_actions_v1r2/source/actions_metadata.py",
+      "bytes": 11544,
+      "sha256": "fd4186ac23c6b4ee79fce6e10f4f6d6fb691bd5e8743abb1dc3e47959d99dcfa",
+      "coverage": "Static CLI declarations, path construction, and relevant canonical-path consumer blocks; no source imports or execution."
+    },
+    {
+      "commit": "6c574fbfc553b21b01690b4d43226b1b79084a65",
+      "path": "research/pft_stable_transport_20261230_9712/runtime_indexed152_actions_v1r2/source/actions_once.py",
+      "bytes": 55993,
+      "sha256": "3247daf8d71871dbc9ee936f0068c024301cb59af90317283b854a3cd752772d",
+      "coverage": "Static CLI declarations, path construction, and relevant canonical-path consumer blocks; no source imports or execution."
+    },
+    {
+      "commit": "6c574fbfc553b21b01690b4d43226b1b79084a65",
+      "path": "research/pft_stable_transport_20261230_9712/runtime_weight_held_generation_v2/candidate/workers/weight/weight_runtime/pythia_held_router.py",
+      "bytes": 27142,
+      "sha256": "60582ba814cbb575822bdce0cc48fb4ecd16970b9defaf4d11f8d9621a526448",
+      "coverage": "Static CLI declarations, path construction, and relevant canonical-path consumer blocks; no source imports or execution."
+    },
+    {
+      "commit": "6c574fbfc553b21b01690b4d43226b1b79084a65",
+      "path": "research/pft_stable_transport_20261230_9712/runtime_weight_held_generation_v2/candidate/workers/weight/weight_runtime/pythia_held_helper.py",
+      "bytes": 13605,
+      "sha256": "0934444374aa6af1e9c450a6b80cc07210e0f066f4fef90cd7306f7d81c14651",
+      "coverage": "Static CLI declarations, path construction, and relevant canonical-path consumer blocks; no source imports or execution."
+    },
+    {
+      "commit": "6c574fbfc553b21b01690b4d43226b1b79084a65",
+      "path": "research/pft_stable_transport_20261230_9712/runtime_weight_held_generation_v2/candidate/workers/weight/weight_runtime/pythia_held_wire.py",
+      "bytes": 12857,
+      "sha256": "3aa087cea3d1bb2135a8068f87aff492dc938aa16b617d04994c4856e8518b73",
+      "coverage": "Static CLI declarations, path construction, and relevant canonical-path consumer blocks; no source imports or execution."
+    }
+  ],
+  "records": [
+    {
+      "id": "workflow_python",
+      "argument": "PFT_EXACT_PYTHON",
+      "value": "steps.python.outputs.python-path",
+      "producer": "Pinned setup-python3.13.18",
+      "consumer": "entry startup / exact_setup_python_deploy.py",
+      "status": "unchanged",
+      "condition": "Existing exact resolved interpreter/version/content/owner/nlink/mode gates remain. A future runner can still be refused; no blanket system-file relaxation."
+    },
+    {
+      "id": "entry_script",
+      "argument": "Python script positional",
+      "value": "$GITHUB_WORKSPACE/$PACKAGE/source/actions_live152_once.py",
+      "producer": "R3 workflow",
+      "consumer": "Python; entry own=directory(Path(__file__).resolve().parent.parent)",
+      "status": "made_absolute",
+      "condition": "PACKAGE is fixed repository-relative literal; GITHUB_WORKSPACE is tested by unchanged directory guard."
+    },
+    {
+      "id": "entry_admission",
+      "argument": "--admission",
+      "value": "$GITHUB_WORKSPACE/$PACKAGE/MODEL_ACTIONS_ADMISSION_V3.json",
+      "producer": "R3 workflow",
+      "consumer": "entry207/common.read_exact51",
+      "status": "required_fix",
+      "condition": "Original relative value deterministically failed p.is_absolute(). Existing canonical resolve, NOFOLLOW/regular/uid/mode/content checks stay intact."
+    },
+    {
+      "id": "entry_hashes",
+      "argument": "--admission-sha256 / --freeze-sha256",
+      "value": "Root rendered admission SHA / unchanged19150de9...",
+      "producer": "R3 workflow env",
+      "consumer": "entry208-219",
+      "status": "non_path",
+      "condition": "Root hashes exact final admission bytes only after fresh parent and authorization fields are fixed."
+    },
+    {
+      "id": "workspace_temp",
+      "argument": "GITHUB_WORKSPACE / RUNNER_TEMP",
+      "value": "GitHub runner supplied absolute directories",
+      "producer": "runner environment",
+      "consumer": "entry195 / common.directory",
+      "status": "unchanged",
+      "condition": "Exact canonical/uid/mode guards remain. V2 passed these gates on its own runner; that does not prove future-runner attributes."
+    },
+    {
+      "id": "push_event",
+      "argument": "GITHUB_EVENT_PATH",
+      "value": "GitHub runner supplied event JSON path",
+      "producer": "runner environment",
+      "consumer": "entry220-223/common.read_exact",
+      "status": "unchanged",
+      "condition": "Still requires absolute canonical file; before/after/ref/delete event are bound to Root's fresh admission. Not observed reached in failed V2."
+    },
+    {
+      "id": "sealer_script",
+      "argument": "Python script positional",
+      "value": "$GITHUB_WORKSPACE/$PACKAGE/source/seal_live152_delivery.py",
+      "producer": "R3 workflow",
+      "consumer": "Python/sealer",
+      "status": "made_absolute",
+      "condition": "Only launcher path expression changes; sealer source stays6946B/40244a..."
+    },
+    {
+      "id": "sealer_out",
+      "argument": "--out",
+      "value": "$RUNNER_TEMP/pft971240-runtime-held-live152-actions-v2-$GITHUB_RUN_ID",
+      "producer": "R3 workflow unchanged literal",
+      "consumer": "sealer62-63 and directory admission",
+      "status": "unchanged_absolute",
+      "condition": "Same fixed NS, decimal new run_id, exact parent RUNNER_TEMP and canonical directory checks."
+    },
+    {
+      "id": "sealer_launcher",
+      "argument": "--launcher",
+      "value": "$RUNNER_TEMP/pft971240-runtime-held-live152-actions-v2-launcher-$GITHUB_RUN_ID",
+      "producer": "R3 workflow unchanged literal",
+      "consumer": "sealer62-63 and directory admission",
+      "status": "unchanged_absolute",
+      "condition": "Shell creates mode0700 with exist-failure behavior before Python; stdout/stderr/exit are retained separately."
+    },
+    {
+      "id": "supply_worker",
+      "argument": "script / --task-root",
+      "value": "upstream/env_supply_worker.py / out/environment/pft971240-indexed152-exact-env-v1",
+      "producer": "entry229,268,292-300",
+      "consumer": "worker787-803",
+      "status": "unchanged_absolute",
+      "condition": "upstream derives from checked workspace; out derives from checked temp; root checks absolute, fixed basename, directory, no symlink. Other worker CLI fields are stage/numbers/hashes, not paths."
+    },
+    {
+      "id": "venv",
+      "argument": "-m venv final path",
+      "value": "S.ROOT/venv",
+      "producer": "entry309-313",
+      "consumer": "official Python venv",
+      "status": "unchanged_absolute",
+      "condition": "--copies --without-pip and fixed validated parent retained; copied interpreter later must resolve to itself and match exact content."
+    },
+    {
+      "id": "pip",
+      "argument": "bootstrap wheel positional / --prefix / --find-links / -r",
+      "value": "S.ROOT/source/Python-3.13.18/Lib/ensurepip/_bundled/pip-*.whl / S.ROOT/venv / S.ROOT/wheelhouse / upstream/REQUIREMENTS_LOCK_V1.txt",
+      "producer": "oldactions465-475 and entry314-320",
+      "consumer": "pinned pip bootstrap",
+      "status": "unchanged_absolute",
+      "condition": "Fixed canonical roots; unique nonsymlink bootstrap wheel and before/after hash; no-index,require-hashes,no-deps,only-binary retained. -c text and switches are not filesystem arguments."
+    },
+    {
+      "id": "installed_metadata",
+      "argument": "script / --env-root / --base-python / --base-prefix / --bootstrap-pip / --out",
+      "value": "upstream/actions_metadata.py / S.ROOT / fixed base / resolved prefix / absolute bootstrap / S.ROOT/INSTALLED_METADATA.json",
+      "producer": "entry321-325",
+      "consumer": "metadata95-100,209-231",
+      "status": "unchanged_absolute",
+      "condition": "root/base/prefix canonical checks remain; bootstrap derives from fixed absolute root; output derives from root. Lock fields are hash/byte count."
+    },
+    {
+      "id": "model_owner",
+      "argument": "script / --admission",
+      "value": "model_root/source/model_owner_once.py / art/MODEL152_ADMISSION.json",
+      "producer": "entry342-356",
+      "consumer": "owner234,283-309",
+      "status": "unchanged_absolute",
+      "condition": "model_root checked under workspace; art checked under out; owner repeats canonical read and exact executable identity. This path is reached only after prior supply gates."
+    },
+    {
+      "id": "worker",
+      "argument": "script / positional admission",
+      "value": "own/source/run_held_fixture152.py / out/WORKER_ADMISSION.json",
+      "producer": "owner320-327",
+      "consumer": "runner main(sys.argv[1])/read_exact",
+      "status": "unchanged_absolute",
+      "condition": "own and output parent checked; create-only admission is fully written before child; runtime source and asset roots stay absolute in admission."
+    },
+    {
+      "id": "helper",
+      "argument": "executable / script / --output",
+      "value": "runtime_identity.executable / resolved pythia_held_helper.py / ArtifactStore.root/indexed12-held-session-v1",
+      "producer": "router115-119",
+      "consumer": "helper134-152/wire222-227",
+      "status": "unchanged_absolute",
+      "condition": "Store root flows from admitted absolute worker output; helper output is explicitly checked absolute/canonical; session/hash/bytes/parent are not filesystem arguments. No saved query substitution."
+    },
+    {
+      "id": "opaque_assets",
+      "argument": "7 model/admission paths",
+      "value": "S.ROOT/assets/name plus checked workspace/Hepta",
+      "producer": "oldactions578-599,entry338-350",
+      "consumer": "model owner data_state / provider loader",
+      "status": "unchanged_absolute_not_cli",
+      "condition": "Only original bytes copied, exact7 pins preserved, no reconstruct/RNE; relative member names remain internal to a checked absolute root."
+    }
+  ],
+  "records_count": 17,
+  "conclusion": "The relative outer --admission value is the confirmed deterministic blocker. R3 makes it and both script arguments absolute. No further relative path mismatch was found in the reviewed constructed child arguments. Future filesystem, environment, supplier, and scientific gates remain unproven until a separately admitted run.",
+  "new_execution": {
+    "supply": 0,
+    "controls": 0,
+    "model": 0,
+    "helper_native": 0,
+    "H": 0,
+    "CI": 0
+  },
+  "path_guards_relaxed": 0
+}
