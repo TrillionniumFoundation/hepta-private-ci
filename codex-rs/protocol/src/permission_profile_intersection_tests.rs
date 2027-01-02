@@ -369,3 +369,101 @@ fn macos_system_path_aliases_share_the_same_physical_permissions() {
     .file_system_sandbox_policy();
     assert!(policy.can_write_path_with_cwd(canonical.as_path(), canonical.as_path()));
 }
+
+#[test]
+fn effective_workspace_intersection_with_disjoint_tmpdir() {
+    const WORKSPACE_ENV: &str = "CODEX_PROTOCOL_TEST_PERMISSION_INTERSECTION_WORKSPACE";
+    let Some(workspace_path) = std::env::var_os(WORKSPACE_ENV) else {
+        // TempDir::new() can live under writable :tmpdir (including under Bazel).
+        // Bind a separate temp root only in a subprocess, not the parallel test runner.
+        let fixture = TempDir::new().expect("fixture");
+        let fixture_root = canonical(&fixture);
+        let workspace = fixture_root.join("workspace");
+        let tmpdir = fixture_root.join("tmpdir");
+        for path in [&workspace, &tmpdir] {
+            std::fs::create_dir(path.as_path()).expect("fixture directory");
+        }
+        let output = std::process::Command::new(std::env::current_exe().expect("test binary"))
+            .env(WORKSPACE_ENV, workspace.as_path())
+            .env("TMPDIR", tmpdir.as_path())
+            .arg("--exact")
+            .arg(
+                "permission_profile_intersection::tests::effective_workspace_intersection_with_disjoint_tmpdir",
+            )
+            .output()
+            .expect("run workspace intersection subprocess test");
+        assert!(
+            output.status.success(),
+            "workspace intersection subprocess test failed\nstdout:\n{}\nstderr:\n{}",
+            String::from_utf8_lossy(&output.stdout),
+            String::from_utf8_lossy(&output.stderr)
+        );
+        // A zero-match --exact invocation also exits successfully.
+        assert_eq!(
+            std::fs::read_to_string(workspace.join("assertions-completed").as_path())
+                .expect("subprocess ran all workspace intersection assertions"),
+            "complete"
+        );
+        return;
+    };
+    let root = absolute(Path::new(&workspace_path));
+    let tmpdir = absolute(Path::new(
+        &std::env::var_os("TMPDIR").expect("fixture tmpdir"),
+    ));
+    assert!(!root.as_path().starts_with(tmpdir.as_path()));
+    assert!(!tmpdir.as_path().starts_with(root.as_path()));
+    let project = root.join("project");
+    std::fs::create_dir(project.as_path()).expect("project directory");
+    let gitdir = root.join("external-gitdir");
+    std::fs::create_dir(gitdir.as_path()).expect("worktree gitdir");
+    std::fs::write(
+        project.join(".git").as_path(),
+        format!("gitdir: {}", gitdir.as_path().display()),
+    )
+    .expect("worktree git pointer");
+    let authority = workspace(&root, Enabled);
+    let mut requested_policy = workspace(&project, Restricted).file_system_sandbox_policy();
+    requested_policy
+        .entries
+        .push(skipped(gitdir.clone().into(), Read));
+    let requested = PermissionProfile::from_runtime_permissions(&requested_policy, Restricted);
+    assert_eq!(
+        requested_policy.resolve_access_with_cwd(root.as_path(), project.as_path()),
+        Read
+    );
+    let result = intersection(&authority, &requested, &project);
+    let policy = result.file_system_sandbox_policy();
+
+    assert_eq!(
+        [&authority, &requested, &result].map(|profile| {
+            profile
+                .file_system_sandbox_policy()
+                .resolve_access_with_cwd(tmpdir.as_path(), project.as_path())
+        }),
+        [Write, Write, Write]
+    );
+
+    assert_eq!(
+        [&root, &project]
+            .map(|path| policy.resolve_access_with_cwd(path.as_path(), root.as_path())),
+        [Read, Write]
+    );
+    assert_eq!(result.network_sandbox_policy(), Restricted);
+    assert!(policy.entries.contains(&special(Tmpdir, Write)));
+    for name in [".git", ".agents", ".codex"] {
+        let protected = project.join(name);
+        assert!(!policy.can_write_path_with_cwd(protected.as_path(), root.as_path()));
+        assert!(policy.entries.contains(&skipped(protected.into(), Read)));
+    }
+    assert!(policy.entries.contains(&skipped(gitdir.into(), Read)));
+    let strict = rooted(
+        &project,
+        Write,
+        [entry(project.join(".git").as_path(), Read)],
+    );
+    let strict = intersection(&requested, &strict, &project).file_system_sandbox_policy();
+    let git_protection = entry(project.join(".git").as_path(), Read);
+    assert!(strict.entries.contains(&git_protection));
+    std::fs::write(root.join("assertions-completed").as_path(), "complete")
+        .expect("record completed workspace intersection assertions");
+}

@@ -42,6 +42,8 @@ pub struct StructuralCanaryObservationV1 {
     pub sequence: u32,
     pub health_digest: Digest32,
     pub evidence_digest: Digest32,
+    /// Cumulative number of regressed observation steps through `sequence`.
+    /// Delayed detections may increase the count by several; it never resets.
     pub regression_count: u32,
     pub safety_violation: bool,
     pub lineage_mismatch: bool,
@@ -81,6 +83,7 @@ pub struct StructuralCanaryControllerV1 {
     plan_digest: Digest32,
     state: StructuralCanaryStateV1,
     observed_steps: u32,
+    regression_count: u32,
     successful_steps: u32,
     last_observation_digest: Digest32,
     observation_chain_digest: Digest32,
@@ -179,6 +182,7 @@ impl StructuralCanaryControllerV1 {
             plan_digest,
             state: StructuralCanaryStateV1::Prepared,
             observed_steps: 0,
+            regression_count: 0,
             successful_steps: 0,
             last_observation_digest: Digest32::ZERO,
             observation_chain_digest: Digest32::ZERO,
@@ -211,6 +215,7 @@ impl StructuralCanaryControllerV1 {
         if observation.sequence != expected
             || observation.sequence > self.plan.maximum_steps
             || observation.regression_count > observation.sequence
+            || observation.regression_count < self.regression_count
         {
             return Err(StructuralCanaryErrorV1::Sequence);
         }
@@ -237,20 +242,24 @@ impl StructuralCanaryControllerV1 {
         chain.extend_from_slice(self.last_observation_digest.as_array());
         self.observation_chain_digest = Digest32::of_bytes(&chain);
         self.observed_steps = observation.sequence;
+        self.regression_count = observation.regression_count;
 
-        if observation.safety_violation
+        let terminal_fault = observation.safety_violation
             || observation.lineage_mismatch
-            || observation.regression_count > self.plan.maximum_regressions
-            || !observation.rollback_verified
-        {
+            || !observation.rollback_verified;
+        // Reconcile delayed regressions before producing even an abort receipt.
+        // A terminal fault earns no successful current step. Without individual
+        // regression identities, subtract the full count from prior safe steps.
+        self.successful_steps = if terminal_fault {
+            (self.observed_steps - 1).saturating_sub(self.regression_count)
+        } else {
+            self.observed_steps - self.regression_count
+        };
+        if terminal_fault || observation.regression_count > self.plan.maximum_regressions {
             self.state = StructuralCanaryStateV1::Aborted;
             return Ok(self.receipt());
         }
 
-        self.successful_steps = self
-            .successful_steps
-            .checked_add(1)
-            .ok_or(StructuralCanaryErrorV1::Sequence)?;
         self.state = StructuralCanaryStateV1::Running;
         Ok(self.receipt())
     }
@@ -313,6 +322,10 @@ fn digest_plan(plan: &StructuralCanaryPlanV1) -> Digest32 {
     bytes.extend_from_slice(&plan.minimum_successful_steps.to_be_bytes());
     Digest32::of_bytes(&bytes)
 }
+
+#[cfg(test)]
+#[path = "topology_canary_regression_tests.rs"]
+mod regression_tests;
 
 #[cfg(test)]
 mod tests {

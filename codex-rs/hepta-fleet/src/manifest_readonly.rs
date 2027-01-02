@@ -84,10 +84,12 @@ mod tests {
     #[test]
     fn direct_manifest_read_preserves_registry_and_ignores_unrelated_peers() {
         let directory = tempfile::tempdir().expect("tempdir");
-        let root = HeptaFleetRoot::parse(directory.path().join("fleet")).expect("root");
+        let directory_path = directory.path().canonicalize().expect("canonical tempdir");
+        let root = HeptaFleetRoot::parse(directory_path.join("fleet")).expect("root");
         let registry = FleetRegistry::initialize(root.clone()).expect("registry");
-        let workspace = directory.path().join("workspace");
+        let workspace = directory_path.join("workspace");
         std::fs::create_dir(&workspace).expect("workspace");
+        let workspace = workspace.canonicalize().expect("canonical workspace");
         let agent = AgentId::parse("018f4f72-5f8f-7cc1-8f55-df9fb3aa2c12").expect("agent");
         let manifest = AgentManifest::new(
             agent.clone(),

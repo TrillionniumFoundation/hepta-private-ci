@@ -36,6 +36,13 @@ pub struct AgentdPublishedObjectiveInputV1<'a> {
 }
 
 impl AgentdPublishedObjectiveInputV1<'_> {
+    pub(crate) fn run_start_view<'a>(
+        &'a self,
+        identity: &'a crate::AgentdIdentity,
+    ) -> Result<crate::AgentdPublishedRunStartV1<'a>, crate::AgentdError> {
+        crate::AgentdPublishedRunStartV1::from_canonical_publication(identity, self)
+    }
+
     pub(crate) fn original_memory_owner(
         &self,
     ) -> Result<std::sync::Weak<crate::AgentdState>, crate::AgentdError> {

@@ -46,11 +46,18 @@ use codex_hepta_cognitive_types::hnmf::ProvenanceRefV1;
 use codex_hepta_cognitive_types::hnmf::RetentionPolicyV1;
 use codex_hepta_cognitive_types::hnmf::SpanRangeV1;
 use codex_hepta_compact_engine::durable_v2::COMPACTION_TRUST_SCHEMA_VERSION;
+use codex_hepta_compact_engine::durable_v2::CompactionOperationStatusV1;
 use codex_hepta_compact_engine::durable_v2::CompactionTrustRoleV1;
 use codex_hepta_compact_engine::durable_v2::CompactionTrustedPrincipalV1;
 use codex_hepta_compact_engine::durable_v2::SignedCompactionTrustManifestV1;
 use codex_hepta_compact_engine::durable_v2::TrustEnrollmentV1;
+use codex_hepta_compact_engine::operational_contract::CurrentSourceUseBindingV1;
+use codex_hepta_compact_engine::operational_contract::CurrentSourceUseErrorV1;
+use codex_hepta_compact_engine::operational_contract::CurrentSourceUseFuture;
+use codex_hepta_compact_engine::operational_contract::CurrentSourceUseValidatorV1;
 use codex_hepta_contracts::AgentId;
+use codex_hepta_contracts::AuthorityClock;
+use codex_hepta_contracts::AuthorityTrustError;
 use codex_hepta_contracts::Sha256Digest;
 use codex_hepta_fleet::AgentLifecycle;
 use codex_hepta_fleet::AgentManifest;
@@ -167,12 +174,16 @@ async fn agentd_product_host_recovers_exact_cut_into_fenced_writer_generation()
     let binding = WorkspaceBinding::new(workspace.clone(), &fleet_root)?;
     let manifest = AgentManifest::new(owner.clone(), binding, ResourceBudget::local_default())?;
     let record = registry.register(manifest)?;
-    registry.compare_and_transition(&owner, 0, AgentLifecycle::Starting)?;
+    registry.compare_and_transition(
+        &owner,
+        /*expected_generation*/ 0,
+        AgentLifecycle::Starting,
+    )?;
 
     let config = AgentdConfig::load(
         fleet_path,
         owner.clone(),
-        1,
+        /*spawn_generation*/ 1,
         record.layout.home_root().to_path_buf(),
         record.layout.run_root().to_path_buf(),
         record.layout.home_root().to_path_buf(),
@@ -185,8 +196,8 @@ async fn agentd_product_host_recovers_exact_cut_into_fenced_writer_generation()
     let authority = ProductionAuthorityLease::from_verified_parts(
         owner.clone(),
         Sha256Digest::for_bytes(b"agentd-product-recovery-test-grant"),
-        13,
-        17,
+        /*authority_epoch*/ 13,
+        /*owner_epoch*/ 17,
         now_unix_seconds()?.saturating_add(300),
         ProductionAuthorityToken::from_verified_bytes(
             b"agentd-product-recovery-test-fence".to_vec(),
@@ -215,7 +226,7 @@ async fn agentd_product_host_recovers_exact_cut_into_fenced_writer_generation()
         authority.clone(),
         Arc::clone(&verifier),
         "agentd-product-recovery-test",
-        1,
+        /*generation*/ 1,
     )
     .await?;
     let expected = predecessor.recovery_anchor().await?;
@@ -235,7 +246,7 @@ async fn agentd_product_host_recovers_exact_cut_into_fenced_writer_generation()
         authority.clone(),
         Arc::clone(&verifier),
         "agentd-product-recovery-test",
-        1,
+        /*lease_generation*/ 1,
     )
     .await;
     let stale_error = stale.err().ok_or("pre-acquisition cut was accepted")?;
@@ -253,7 +264,7 @@ async fn agentd_product_host_recovers_exact_cut_into_fenced_writer_generation()
         authority,
         Arc::clone(&verifier),
         "agentd-product-recovery-test",
-        1,
+        /*lease_generation*/ 1,
     )
     .await?;
     let recovered_anchor = host.writer().recovery_anchor().await?;
@@ -304,20 +315,29 @@ async fn agentd_product_host_recovers_exact_cut_into_fenced_writer_generation()
         compaction_root.verifying_key().to_bytes(),
         &[compaction_manifest.encode()?],
         "compact:qualification:owner",
-        1,
+        /*lease_epoch*/ 1,
         compaction_now + 120,
         compaction_now,
     )
     .await?;
     assert_eq!(compaction.owner_agent_id(), owner.as_str());
     assert_eq!(compaction.reconcile_startup(compaction_now).await?, 0);
+    let compaction_clock = FixtureCompactionClock(compaction_now * 1_000);
+    assert_eq!(
+        compaction
+            .query_publication_operation("operation:qualification:absent", &compaction_clock)
+            .await?,
+        CompactionOperationStatusV1::Absent,
+    );
+    let source_validator = RejectUnexpectedCurrentSourceUse(AtomicBool::default());
     assert_eq!(compaction.metrics_snapshot().await.sample_count, 0);
     assert!(
         compaction
             .recover_current_checkpoint(
                 "scope:product-recovery",
                 "purpose:product-recovery",
-                compaction_now
+                &compaction_clock,
+                &source_validator,
             )
             .await?
             .is_none()
@@ -326,6 +346,7 @@ async fn agentd_product_host_recovers_exact_cut_into_fenced_writer_generation()
     assert_eq!(timing.sample_count, 1);
     assert_eq!(timing.successful_operations, 1);
     assert_eq!(timing.failed_operations, 0);
+    assert!(!source_validator.0.load(Ordering::SeqCst));
     assert_eq!(host.writer().recovery_anchor().await?, expected);
 
     let now = i64::try_from(now_unix_seconds()?)?;
@@ -486,7 +507,7 @@ async fn agentd_product_host_recovers_exact_cut_into_fenced_writer_generation()
         .correct_with_kg(
             &access,
             &written.write.memory.id.memory_id,
-            1,
+            /*expected_revision*/ 1,
             &correction_source,
             &correction,
             &KgFactSetDraft::default(),
@@ -513,7 +534,7 @@ async fn agentd_product_host_recovers_exact_cut_into_fenced_writer_generation()
         .forget_with_kg(
             &access,
             &written.write.memory.id.memory_id,
-            2,
+            /*expected_revision*/ 2,
             &forget_source,
             &forget,
         )
@@ -599,6 +620,28 @@ async fn agentd_product_host_recovers_exact_cut_into_fenced_writer_generation()
         compaction.reconcile_startup(compaction_now + 1).await,
         Err(AgentdError::ProductionWriter(_))
     ));
+    assert!(matches!(
+        compaction
+            .query_publication_operation("operation:qualification:absent", &compaction_clock)
+            .await,
+        Err(AgentdError::ProductionWriter(_)),
+    ));
+    assert!(matches!(
+        compaction
+            .recover_current_checkpoint(
+                "scope:product-recovery",
+                "purpose:product-recovery",
+                &compaction_clock,
+                &source_validator,
+            )
+            .await,
+        Err(AgentdError::ProductionWriter(_)),
+    ));
+    let timing = compaction.metrics_snapshot().await;
+    assert_eq!(timing.sample_count, 2);
+    assert_eq!(timing.successful_operations, 1);
+    assert_eq!(timing.failed_operations, 1);
+    assert!(!source_validator.0.load(Ordering::SeqCst));
     let revoked_content = "This write must be rejected after live revocation.";
     let revoked_source = SourceDraft {
         scope: scope.clone(),
@@ -647,6 +690,31 @@ async fn agentd_product_host_recovers_exact_cut_into_fenced_writer_generation()
     assert_eq!(post_recovery_anchor, released_cut);
     assert_ne!(post_recovery_anchor, expected);
     Ok(())
+}
+
+// Empty checkpoint recovery must never request source-owner admission.
+struct RejectUnexpectedCurrentSourceUse(AtomicBool);
+
+impl CurrentSourceUseValidatorV1 for RejectUnexpectedCurrentSourceUse {
+    fn validate_current_use<'a>(
+        &'a self,
+        _binding: &'a CurrentSourceUseBindingV1,
+        _now_unix_seconds: u64,
+    ) -> CurrentSourceUseFuture<'a> {
+        Box::pin(async move {
+            self.0.store(true, Ordering::SeqCst);
+            Err(CurrentSourceUseErrorV1::Unavailable)
+        })
+    }
+}
+
+// This explicit fixture clock is not a production source-owner validator.
+struct FixtureCompactionClock(u64);
+
+impl AuthorityClock for FixtureCompactionClock {
+    fn now_unix_ms(&self) -> Result<u64, AuthorityTrustError> {
+        Ok(self.0)
+    }
 }
 
 fn now_unix_seconds() -> Result<u64, std::time::SystemTimeError> {

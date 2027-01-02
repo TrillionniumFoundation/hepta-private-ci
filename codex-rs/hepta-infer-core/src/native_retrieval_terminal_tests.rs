@@ -376,3 +376,47 @@ fn failed_started_append_never_publishes_the_derived_index_and_poisoned_reads_fa
     );
     Ok(())
 }
+
+#[test]
+fn both_checkpoint_formats_preserve_actual_started_proof_without_inventing_it() -> TestResult {
+    for actually_started in [false, true] {
+        let directory = Directory::new()?;
+        let path = directory.journal();
+        let mut owner = DurableInferenceControl::open(&path, /*capacity*/ 4)?;
+        owner.append(&"\n".repeat(/*n*/ 8192))?;
+        owner.reserve_native(request("one"), /*maximum_in_flight*/ 1)?;
+        owner.dispatch_native("one", dispatch())?;
+        if actually_started {
+            owner.native_started("one", "fixture-turn".to_string())?;
+        }
+        let record = owner.settle_native("one", output(NativeRunStatus::Completed))?;
+        let selected = selector(&owner, "one")?;
+        for archive in [false, true] {
+            if archive {
+                owner.compact_native_journal()?;
+            } else {
+                owner.compact_journal()?;
+            }
+            drop(owner);
+            owner = DurableInferenceControl::open(&path, /*capacity*/ 4)?;
+            assert_eq!(owner.native_record("one"), Some(&record));
+            let before = journal_bytes(&owner.file)?;
+            assert_eq!(
+                owner
+                    .current_native_retrieval_terminal(
+                        "one",
+                        selected,
+                        digest("published-owner-context"),
+                    )
+                    .map(|view| view.started_revision()),
+                if actually_started {
+                    Ok(3)
+                } else {
+                    Err(Error::TerminalObservationMissing)
+                },
+            );
+            assert_eq!(journal_bytes(&owner.file)?, before);
+        }
+    }
+    Ok(())
+}

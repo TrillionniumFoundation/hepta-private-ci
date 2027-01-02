@@ -7,6 +7,7 @@
 //! ephemeral runtime coordinator. No effect authority is granted here.
 
 use std::collections::BTreeMap;
+#[cfg(not(unix))]
 use std::fs::OpenOptions;
 use std::path::Path;
 use std::str::FromStr;
@@ -21,6 +22,8 @@ use codex_hepta_learning_ledger::RunStartAuthenticationV1;
 use codex_hepta_learning_ledger::RunStartObjectiveDispositionV1;
 use codex_hepta_learning_ledger::RunStartRecordV1;
 use codex_hepta_learning_ledger::RunStartRecovery;
+use codex_hepta_learning_ledger::RunStartSnapshotV1;
+use codex_hepta_objective::ObjectiveAdmissionContextV1;
 use codex_hepta_objective::ObjectiveAdmissionProfileV1;
 use codex_hepta_objective::decode_admission_profile_json_v1;
 use codex_hepta_types::Digest32;
@@ -44,6 +47,23 @@ const MAX_RUN_START_RECORDS: usize = 4_096;
 const RUN_START_DIRECTORY: &str = "objective-run-start-v1";
 const RUN_START_FILE: &str = "journal.bin";
 
+#[path = "objective_history.rs"]
+mod history;
+#[path = "objective_learning_outbox.rs"]
+mod learning_outbox;
+#[path = "objective_learning_source.rs"]
+mod learning_source;
+#[cfg(target_os = "linux")]
+#[path = "objective_run_start_retention.rs"]
+mod run_start_retention;
+
+#[cfg(unix)]
+#[path = "objective_run_start_files.rs"]
+mod run_start_files;
+
+#[path = "objective_submission.rs"]
+mod submission;
+
 #[path = "objective_input.rs"]
 mod input;
 pub use input::AgentdObjectiveInputOwnerV1;
@@ -62,6 +82,11 @@ pub(crate) use publication::ObjectivePublicationResult;
 #[path = "objective_output_publication.rs"]
 mod output_publication;
 
+#[path = "objective_published_run_start.rs"]
+mod published;
+pub use published::AgentdPublishedRunStartV1;
+pub(crate) use published::OwnedPublishedRunStart;
+
 pub(crate) enum ObjectiveStartResult {
     Admitted(ObjectiveRunAdmission),
     Conflict {
@@ -74,19 +99,45 @@ pub(crate) struct ObjectiveRuntimeHost {
     profile: ObjectiveAdmissionProfileV1,
     profile_digest: Digest32,
     state: Mutex<ObjectiveHostState>,
+    #[cfg(target_os = "linux")]
+    original_run_start_retention:
+        Option<crate::production_launcher::run_start_retention::OriginalInitialRunStartRetainerV1>,
 }
 
 struct ObjectiveHostState {
     journal: DurableRunStartJournal,
     highest_sequences: BTreeMap<(String, u64), u64>,
+    notes_cursor: usize,
 }
 
 impl ObjectiveRuntimeHost {
+    pub(crate) fn with_run_start<T>(
+        &self,
+        run_id: &StableId,
+        read: impl FnOnce(&RunStartRecordV1, Digest32) -> Result<T, AgentdError>,
+    ) -> Result<T, AgentdError> {
+        let state = self.state.lock().map_err(|_| {
+            AgentdError::Protocol("objective runtime mutex is poisoned".to_string())
+        })?;
+        let record = state
+            .journal
+            .get(run_id)
+            .map_err(store_error)?
+            .ok_or_else(|| invalid("no compiled durable objective for this run"))?;
+        if record.admission.profile_digest != self.profile_digest {
+            return Err(invalid(
+                "durable objective profile does not match the attached owner",
+            ));
+        }
+        read(record, state.journal.head_digest())
+    }
+
     pub(crate) fn open(
         identity: &AgentdIdentity,
         profile_file: &Path,
     ) -> Result<Self, AgentdError> {
-        let bytes = read_private_owner_file(profile_file, identity, 262_144)?;
+        let bytes =
+            read_private_owner_file(profile_file, identity, /*maximum_bytes*/ 262_144)?;
         let profile = decode_admission_profile_json_v1(&bytes)
             .map_err(|error| invalid(&format!("objective profile: {error}")))?;
         if profile.allowed_trusted_source_identities.is_empty() {
@@ -105,7 +156,10 @@ impl ObjectiveRuntimeHost {
             state: Mutex::new(ObjectiveHostState {
                 journal,
                 highest_sequences,
+                notes_cursor: 0,
             }),
+            #[cfg(target_os = "linux")]
+            original_run_start_retention: None,
         })
     }
 
@@ -129,6 +183,12 @@ impl ObjectiveRuntimeHost {
         if !agentd.automation_admission_ready()? {
             return Ok(());
         }
+        let desktop = agentd.desktop_objective.get().is_some();
+        if desktop {
+            // The finite joint profile is selected by the original host
+            // composition, never by an ObjectiveStart payload.
+            self.require_desktop_owner(agentd)?;
+        }
         let trust = authbus_ingress::attached(agentd)?.trust(agentd)?;
         let state = self.state.lock().map_err(|_| {
             AgentdError::Protocol("objective runtime mutex is poisoned".to_string())
@@ -145,17 +205,19 @@ impl ObjectiveRuntimeHost {
             if authentication_is_current(record, &trust, agentd.identity(), now_ms)? {
                 // A missing composition must not bypass Production through
                 // startup replay. Admission and recovery use the same profile.
-                agentd.require_intuition_host_configuration()?;
-                if agentd.canonical_intelligence_enabled()
-                    || agentd.intuition_policy.get().is_some()
-                    || agentd.intelligence_product.get().is_some()
-                    || agentd.intelligence_invocation.get().is_some()
-                {
-                    // A RunStart publication predates the seven-owner handoff.
-                    // Canonical durable dispatches were observed above. A
-                    // publication alone still cannot authorize another turn or
-                    // silently enter the compatibility path.
-                    continue;
+                if !desktop {
+                    agentd.require_intuition_host_configuration()?;
+                    if agentd.canonical_intelligence_enabled()
+                        || agentd.intuition_policy.get().is_some()
+                        || agentd.intelligence_product.get().is_some()
+                        || agentd.intelligence_invocation.get().is_some()
+                    {
+                        // A RunStart publication predates the seven-owner handoff.
+                        // Canonical durable dispatches were observed above. A
+                        // publication alone still cannot authorize another turn or
+                        // silently enter the compatibility path.
+                        continue;
+                    }
                 }
                 agentd.start_current_run_start(&state.journal, &record.snapshot.run_id)?;
             }
@@ -163,86 +225,69 @@ impl ObjectiveRuntimeHost {
         Ok(())
     }
 
-    pub(crate) async fn submit(
+    #[cfg(target_os = "linux")]
+    pub(crate) fn reconcile_notes_organ(
         &self,
         agentd: &AgentdState,
-        request: AuthBusObjectiveIngress,
         current_generation: u64,
-    ) -> Result<ObjectiveStartResult, AgentdError> {
-        let publication = match self.publish(agentd, request, current_generation)? {
-            ObjectivePublicationResult::Published(publication) => publication,
-            ObjectivePublicationResult::Conflict {
-                run_id,
-                conflict_digest,
-            } => {
-                return Ok(ObjectiveStartResult::Conflict {
-                    run_id,
-                    conflict_digest,
-                });
-            }
-        };
-
-        // The durable RunStart writer is the sole first-publication boundary.
-        // Replaying it cannot prove that an earlier Core turn was never queued
-        // or sent. Refuse a second physical turn before repeating any canonical
-        // policy work; preserve the real immutable publication in the response.
-        if agentd.objective_memory_turn_route.get().is_some()
-            && publication.record.disposition == RunStartObjectiveDispositionV1::Compiled
-            && publication.published.publication.disposition != RunStartAppendDisposition::Appended
-        {
-            return Ok(ObjectiveStartResult::Admitted(
-                publication.into_admission("canonical_memory_replay_refused"),
-            ));
+        now_ms: u64,
+    ) -> Result<(), AgentdError> {
+        // Only the explicit finite Notes Organ calls this projection. The
+        // generic reconcile path retains its current Intuition/App Server gate.
+        if !agentd.objective_admission_ready()? {
+            return Ok(());
         }
-
-        let disposition = match publication.record.disposition {
-            RunStartObjectiveDispositionV1::Compiled => {
-                match agentd
-                    .start_canonical_intelligence(&AgentdPublishedObjectiveInputV1 {
-                        record: &publication.record,
-                        source: &publication.source,
-                        profile: &self.profile,
-                        context: &publication.context,
-                        publication: &publication.published.publication,
-                        compiled: &publication.published.objective,
-                        prompt_owner: &agentd.prompt_pipeline,
-                        memory_owner: agentd.objective_candidate_state.get(),
-                    })
-                    .await?
-                {
-                    Some(admission) => {
-                        // This terminal event is observational, not a durable
-                        // audit or transport acknowledgement. The in-process
-                        // result retains the full authenticated policy receipt.
-                        if let Some(policy) = admission.policy_receipt() {
-                            tracing::info!(
-                                policy_receipt_digest = %policy.service_receipt_digest,
-                                admission_binding_digest = ?admission.binding_digest(),
-                                "canonical intuition admission bound"
-                            );
-                        }
-                        if let Some(turn) = admission.memory_turn_admission() {
-                            tracing::info!(
-                                thread_id = %turn.thread_id,
-                                turn_id = %turn.turn_id,
-                                publication_digest = %turn.publication_digest,
-                                "canonical Objective input admitted by original Core queue; delivery remains separately observed"
-                            );
-                        }
-                        admission.disposition()
-                    }
-                    None => {
-                        agentd.start_current_run_start_record(&publication.record)?;
-                        "compiled"
-                    }
-                }
+        self.require_notes_owner(agentd)?;
+        let trust = authbus_ingress::attached(agentd)?.trust(agentd)?;
+        let state = self.state.lock().map_err(|_| {
+            AgentdError::Protocol("objective runtime mutex is poisoned".to_string())
+        })?;
+        let fence = objective_fence(agentd.identity(), current_generation);
+        for record in state.journal.records().map_err(store_error)? {
+            if record.snapshot.generation != current_generation
+                || record.snapshot.fence_digest != fence
+                || record.disposition != RunStartObjectiveDispositionV1::Compiled
+                || record
+                    .admission
+                    .deadline_unix_micros
+                    .div_ceil(/*rhs*/ 1_000)
+                    <= now_ms
+            {
+                continue;
             }
-            RunStartObjectiveDispositionV1::ExplicitAbstain => "explicit_abstain",
-        };
+            if authentication_is_current(record, &trust, agentd.identity(), now_ms)? {
+                agentd.start_current_run_start(&state.journal, &record.snapshot.run_id)?;
+            }
+        }
+        Ok(())
+    }
 
-        Ok(ObjectiveStartResult::Admitted(
-            publication.into_admission(disposition),
-        ))
+    pub(crate) async fn reconcile_notes(&self, agentd: &AgentdState) -> Result<(), AgentdError> {
+        if agentd.notes_objective.get().is_none() && agentd.desktop_objective.get().is_none() {
+            return Ok(());
+        }
+        if agentd.desktop_objective.get().is_some() {
+            self.require_desktop_owner(agentd)?;
+        }
+        let records = {
+            let mut state = self
+                .state
+                .lock()
+                .map_err(|_| invalid("objective runtime mutex poisoned"))?;
+            let records = state.journal.records().map_err(store_error)?;
+            let end = (state.notes_cursor + 16).min(records.len());
+            let batch = records[state.notes_cursor.min(records.len())..end]
+                .iter()
+                .map(|record| (**record).clone())
+                .collect::<Vec<_>>();
+            state.notes_cursor = if end == records.len() { 0 } else { end };
+            batch
+        };
+        for record in records {
+            agentd.execute_notes_objective(&record).await?;
+            agentd.execute_desktop_objective(&record).await?;
+        }
+        Ok(())
     }
 }
 
@@ -254,7 +299,37 @@ fn permits_frozen_credit_preview(disposition: &str) -> bool {
     )
 }
 
-fn objective_payload(
+// Historical matching uses the complete current typed body, including optional
+// fields. It grants no current admission; the submit gate below stays unchanged.
+fn objective_body_payload(body: &AuthBusObjectiveBody) -> Result<Vec<u8>, AgentdError> {
+    if body.spawn_generation == 0
+        || body.objective_revision == 0
+        || body.authority_epoch == 0
+        || body.source_envelope_json.is_empty()
+        || body.source_envelope_json.len() > PRODUCT_SOURCE_JSON_BYTES
+    {
+        return Err(invalid(
+            "objective generation, revision, authority or source bound is invalid",
+        ));
+    }
+    StableId::new(&body.run_id).map_err(|error| invalid(&format!("objective run id: {error}")))?;
+    for (digest, field) in [
+        (&body.runtime_body_digest, "runtime body"),
+        (&body.preference_state_digest, "preference state"),
+        (&body.model_tuple_digest, "model tuple"),
+        (&body.prompt_registry_digest, "prompt registry"),
+        (&body.artifact_set_digest, "artifact set"),
+    ] {
+        parse_digest(digest, field)?;
+    }
+    let bytes = serde_json::to_vec(body)?;
+    if bytes.len() > PRODUCT_BODY_JSON_BYTES {
+        return Err(invalid("encoded objective body exceeds 48 KiB"));
+    }
+    Ok(bytes)
+}
+
+pub(crate) fn objective_payload(
     identity: &AgentdIdentity,
     body: &AuthBusObjectiveBody,
     current_generation: u64,
@@ -287,6 +362,26 @@ fn objective_payload(
     Ok(bytes)
 }
 
+#[cfg(all(test, target_os = "linux"))]
+pub(crate) fn objective_payload_for_test(
+    identity: &AgentdIdentity,
+    body: &AuthBusObjectiveBody,
+    current_generation: u64,
+) -> Result<Vec<u8>, AgentdError> {
+    objective_payload(identity, body, current_generation)
+}
+
+/// Build the exact preimage claims used by original Objective admission.
+/// This validates the structured body and binds the original owner/route; it
+/// neither signs, admits, advances replay state nor grants effect authority.
+pub fn authbus_objective_claims(
+    identity: &AgentdIdentity,
+    request: &AuthBusObjectiveIngress,
+) -> Result<SignedMessageClaims, AgentdError> {
+    let payload = objective_payload(identity, &request.body, identity.spawn_generation)?;
+    objective_claims(identity, request, &payload)
+}
+
 fn objective_claims(
     identity: &AgentdIdentity,
     request: &AuthBusObjectiveIngress,
@@ -308,18 +403,32 @@ fn objective_claims(
     })
 }
 
-fn objective_scope(identity: &AgentdIdentity) -> Digest32 {
+pub(crate) fn objective_scope(identity: &AgentdIdentity) -> Digest32 {
     let mut bytes = b"hepta:agentd:signed-objective:v1\0".to_vec();
     bytes.extend_from_slice(identity.agent_id.as_str().as_bytes());
     Digest32::of_bytes(&bytes)
 }
 
-fn objective_fence(identity: &AgentdIdentity, current_generation: u64) -> Digest32 {
+pub(crate) fn objective_fence(identity: &AgentdIdentity, current_generation: u64) -> Digest32 {
     let mut bytes = b"hepta:agentd:objective-fence:v1\0".to_vec();
     bytes.extend_from_slice(identity.agent_id.as_str().as_bytes());
     bytes.extend_from_slice(&identity.spawn_generation.to_be_bytes());
     bytes.extend_from_slice(&current_generation.to_be_bytes());
     Digest32::of_bytes(&bytes)
+}
+
+pub(crate) fn run_start_matches_original_publisher(
+    identity: &AgentdIdentity,
+    snapshot: &RunStartSnapshotV1,
+) -> bool {
+    identity.spawn_generation != 0
+        && identity
+            .spawn_generation
+            .checked_add(1)
+            .is_some_and(|running_generation| {
+                snapshot.generation == running_generation
+                    && snapshot.fence_digest == objective_fence(identity, running_generation)
+            })
 }
 
 fn parse_digest(value: &str, field: &'static str) -> Result<Digest32, AgentdError> {
@@ -331,7 +440,7 @@ fn parse_digest(value: &str, field: &'static str) -> Result<Digest32, AgentdErro
     Ok(digest)
 }
 
-fn run_start_binding(identity: &AgentdIdentity, profile_digest: Digest32) -> Digest32 {
+pub(crate) fn run_start_binding(identity: &AgentdIdentity, profile_digest: Digest32) -> Digest32 {
     let mut bytes = b"hepta:agentd:objective-run-start-owner:v1\0".to_vec();
     bytes.extend_from_slice(identity.agent_id.as_str().as_bytes());
     bytes.extend_from_slice(profile_digest.as_array());
@@ -342,25 +451,28 @@ fn open_run_start_journal(
     identity: &AgentdIdentity,
     profile_digest: Digest32,
 ) -> Result<DurableRunStartJournal, AgentdError> {
-    let root = identity.home_root.join(RUN_START_DIRECTORY);
-    prepare_private_directory(&root)?;
-    let path = root.join(RUN_START_FILE);
-    if path.exists() {
-        let metadata = std::fs::symlink_metadata(&path)?;
-        if !metadata.is_file() || metadata.file_type().is_symlink() {
-            return Err(invalid(
-                "objective run-start journal must be a regular file",
-            ));
-        }
-    }
-    let mut options = OpenOptions::new();
-    options.read(true).write(true).create(true);
     #[cfg(unix)]
-    {
-        use std::os::unix::fs::OpenOptionsExt;
-        options.mode(0o600);
-    }
-    let file = options.open(path)?;
+    let files = run_start_files::open(&identity.home_root)?;
+    #[cfg(unix)]
+    let file = files.journal;
+    #[cfg(not(unix))]
+    let root = identity.home_root.join(RUN_START_DIRECTORY);
+    #[cfg(not(unix))]
+    let file = {
+        prepare_private_directory(&root)?;
+        let path = root.join(RUN_START_FILE);
+        if path.exists() {
+            let metadata = std::fs::symlink_metadata(&path)?;
+            if !metadata.is_file() || metadata.file_type().is_symlink() {
+                return Err(invalid(
+                    "objective run-start journal must be a regular file",
+                ));
+            }
+        }
+        let mut options = OpenOptions::new();
+        options.read(true).write(true).create(true);
+        options.open(path)?
+    };
     if file.metadata()?.len() == 0 {
         let journal = DurableRunStartJournal::create(
             file,
@@ -368,6 +480,9 @@ fn open_run_start_journal(
             MAX_RUN_START_RECORDS,
         )
         .map_err(store_error)?;
+        #[cfg(unix)]
+        files.directory.sync_all()?;
+        #[cfg(not(unix))]
         sync_run_start_directory(&root)?;
         Ok(journal)
     } else {
@@ -381,12 +496,6 @@ fn open_run_start_journal(
     }
 }
 
-#[cfg(unix)]
-fn sync_run_start_directory(path: &Path) -> Result<(), AgentdError> {
-    std::fs::File::open(path)?.sync_all()?;
-    Ok(())
-}
-
 #[cfg(not(unix))]
 fn sync_run_start_directory(_path: &Path) -> Result<(), AgentdError> {
     // The selected non-Unix host profile must independently qualify directory-entry
@@ -394,13 +503,9 @@ fn sync_run_start_directory(_path: &Path) -> Result<(), AgentdError> {
     Ok(())
 }
 
+#[cfg(not(unix))]
 fn prepare_private_directory(path: &Path) -> Result<(), AgentdError> {
     std::fs::create_dir_all(path)?;
-    #[cfg(unix)]
-    {
-        use std::os::unix::fs::PermissionsExt;
-        std::fs::set_permissions(path, std::fs::Permissions::from_mode(0o700))?;
-    }
     let metadata = std::fs::symlink_metadata(path)?;
     if !metadata.is_dir() || metadata.file_type().is_symlink() {
         return Err(invalid("objective run-start root must be a real directory"));
@@ -455,7 +560,7 @@ fn require_replay_admission(
     }
 }
 
-fn authentication_is_current(
+pub(crate) fn authentication_is_current(
     record: &RunStartRecordV1,
     trust: &TextTrust,
     identity: &AgentdIdentity,
@@ -477,7 +582,7 @@ fn authentication_is_current(
             sequence: auth.sequence,
             expires_at_ms: auth.expires_at_ms,
         },
-        signature: auth.signature,
+        signature: auth.signature.into(),
     };
     match message.authenticate(
         &issuer,
@@ -504,4 +609,4 @@ pub(crate) use tests::record as test_run_start_record;
 
 #[cfg(test)]
 #[path = "objective_runtime_tests.rs"]
-mod tests;
+pub(crate) mod tests;

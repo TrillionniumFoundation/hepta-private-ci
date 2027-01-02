@@ -200,25 +200,64 @@ impl RequestBoundRetrievalContext {
     }
 }
 
-impl CurrentMemoryRetrievalContext for RequestBoundRetrievalContext {
-    fn current(
+impl RequestBoundRetrievalContext {
+    fn acquire_bound_context(
         &self,
         owner: &AgentId,
-        body_generation: u64,
-    ) -> Result<RetrievalExecutionContextV1, String> {
+        spawn_generation: u64,
+        supplied_request: Option<&MemoryRetrievalRequestV1>,
+        deadline: Option<std::time::Instant>,
+    ) -> Result<
+        (
+            RetrievalExecutionContextV1,
+            codex_hepta_types::Digest32,
+            Option<u64>,
+        ),
+        String,
+    > {
+        if let Some(deadline) = deadline {
+            crate::cognitive_retrieval_context::check_retrieval_deadline(deadline)?;
+        }
         let request = self.source.read()?;
-        if request.owner() != owner || request.spawn_generation() != body_generation {
-            return Err("approved request belongs to another Agentd owner".to_string());
+        crate::cognitive_retrieval_context::require_retrieval_request_identity(
+            owner,
+            spawn_generation,
+            &request,
+        )?;
+        if supplied_request.is_some_and(|supplied| supplied != &request) {
+            return Err("approved request differs from the bound Run request".to_string());
         }
         let external = self.external.as_ref().ok_or_else(|| {
             "no authenticated external CURRENT provider is configured".to_string()
         })?;
-        let context = external.current_for_request(owner, body_generation, &request)?;
-        request.require_context(&context)?;
+        let result = match deadline {
+            Some(deadline) => external.acquire_context_for_request_before(
+                owner,
+                spawn_generation,
+                &request,
+                deadline,
+            )?,
+            None => external.acquire_context_for_request(owner, spawn_generation, &request)?,
+        };
+        request.require_context(&result.0)?;
         if self.source.read()? != request {
             return Err("approved request changed during provider acquisition".to_string());
         }
-        Ok(context)
+        if let Some(deadline) = deadline {
+            crate::cognitive_retrieval_context::check_retrieval_deadline(deadline)?;
+        }
+        Ok(result)
+    }
+}
+
+impl CurrentMemoryRetrievalContext for RequestBoundRetrievalContext {
+    fn current(
+        &self,
+        owner: &AgentId,
+        spawn_generation: u64,
+    ) -> Result<RetrievalExecutionContextV1, String> {
+        self.acquire_bound_context(owner, spawn_generation, None, None)
+            .map(|(context, _, _)| context)
     }
 
     fn request_source(&self) -> Option<Arc<CurrentMemoryRequestSourceV1>> {
@@ -241,6 +280,141 @@ impl CurrentMemoryRetrievalContext for RequestBoundRetrievalContext {
         &self,
     ) -> Option<Arc<crate::compaction_checkpoint_host::AgentdCompactionCheckpointHostV1>> {
         self.external.as_ref().and_then(|p| p.compact_source())
+    }
+
+    fn current_for_request(
+        &self,
+        owner: &AgentId,
+        body_generation: u64,
+        request: &crate::MemoryRetrievalRequestV1,
+    ) -> Result<RetrievalExecutionContextV1, String> {
+        self.acquire_bound_context(owner, body_generation, Some(request), None)
+            .map(|(context, _, _)| context)
+    }
+
+    fn acquire_context(
+        &self,
+        owner: &AgentId,
+        body_generation: u64,
+    ) -> Result<
+        (
+            RetrievalExecutionContextV1,
+            codex_hepta_types::Digest32,
+            Option<u64>,
+        ),
+        String,
+    > {
+        self.acquire_bound_context(owner, body_generation, None, None)
+    }
+
+    fn acquire_context_before(
+        &self,
+        owner: &AgentId,
+        body_generation: u64,
+        deadline: std::time::Instant,
+    ) -> Result<
+        (
+            RetrievalExecutionContextV1,
+            codex_hepta_types::Digest32,
+            Option<u64>,
+        ),
+        String,
+    > {
+        self.acquire_bound_context(owner, body_generation, None, Some(deadline))
+    }
+
+    fn acquire_context_for_request(
+        &self,
+        owner: &AgentId,
+        body_generation: u64,
+        request: &crate::MemoryRetrievalRequestV1,
+    ) -> Result<
+        (
+            RetrievalExecutionContextV1,
+            codex_hepta_types::Digest32,
+            Option<u64>,
+        ),
+        String,
+    > {
+        self.acquire_bound_context(owner, body_generation, Some(request), None)
+    }
+
+    fn acquire_context_for_request_before(
+        &self,
+        owner: &AgentId,
+        body_generation: u64,
+        request: &crate::MemoryRetrievalRequestV1,
+        deadline: std::time::Instant,
+    ) -> Result<
+        (
+            RetrievalExecutionContextV1,
+            codex_hepta_types::Digest32,
+            Option<u64>,
+        ),
+        String,
+    > {
+        self.acquire_bound_context(owner, body_generation, Some(request), Some(deadline))
+    }
+
+    fn delivers_hnmf(&self, owner: &AgentId) -> bool {
+        self.external
+            .as_ref()
+            .map_or_else(|| true, |external| external.delivers_hnmf(owner))
+    }
+
+    fn canary_policy_version(&self) -> u8 {
+        self.external
+            .as_ref()
+            .map_or_else(|| 1, |external| external.canary_policy_version())
+    }
+
+    fn canary_threshold_ppm(&self) -> u32 {
+        self.external.as_ref().map_or_else(
+            || crate::cognitive_retrieval_context::DEFAULT_CANARY_THRESHOLD_PPM,
+            |external| external.canary_threshold_ppm(),
+        )
+    }
+
+    fn canary_cohort_salt(&self) -> codex_hepta_types::Digest32 {
+        self.external.as_ref().map_or_else(
+            || {
+                codex_hepta_types::Digest32::of_bytes(
+                    crate::cognitive_retrieval_context::DEFAULT_CANARY_COHORT_DOMAIN,
+                )
+            },
+            |external| external.canary_cohort_salt(),
+        )
+    }
+
+    fn shadow_maximum_channel_candidates(&self) -> u32 {
+        self.external.as_ref().map_or_else(
+            || {
+                u32::try_from(codex_hepta_memory_retrieval::MAX_GENERATION_BOUND_CANDIDATES)
+                    .unwrap_or(u32::MAX)
+            },
+            |external| external.shadow_maximum_channel_candidates(),
+        )
+    }
+
+    fn shadow_maximum_nodes(&self) -> usize {
+        self.external.as_ref().map_or_else(
+            || codex_hepta_memory_retrieval::MAX_ENGRAM_NODES,
+            |external| external.shadow_maximum_nodes(),
+        )
+    }
+
+    fn shadow_maximum_synapses(&self) -> usize {
+        self.external.as_ref().map_or_else(
+            || codex_hepta_memory_retrieval::MAX_ENGRAM_SYNAPSES,
+            |external| external.shadow_maximum_synapses(),
+        )
+    }
+
+    fn shadow_maximum_settling_steps(&self) -> u8 {
+        self.external.as_ref().map_or_else(
+            || codex_hepta_memory_retrieval::MAX_ENGRAM_SETTLING_STEPS,
+            |external| external.shadow_maximum_settling_steps(),
+        )
     }
 }
 
@@ -282,5 +456,59 @@ pub(crate) async fn revalidate_after<T>(
         }
         request?;
     }
+    Ok(value)
+}
+
+/// Reobserve the original request through the same request budget and host pool.
+#[allow(clippy::too_many_arguments)]
+pub(crate) async fn revalidate_after_with_work<T>(
+    result: Result<T, CognitiveContextError>,
+    current: Option<&Arc<dyn CurrentMemoryRetrievalContext>>,
+    store: &codex_hepta_memory::CognitiveStore,
+    owner: &AgentId,
+    body_generation: u64,
+    executor: &crate::retrieval_executor::RetrievalExecutor,
+    work: &crate::retrieval_executor::RetrievalRequestWork,
+) -> Result<T, CognitiveContextError> {
+    let value = result?;
+    work.checkpoint()
+        .map_err(CognitiveContextError::ReadUnavailable)?;
+    if let Some(source) = current.and_then(|p| p.request_source()) {
+        let authority = match current.and_then(|p| p.production_authority()) {
+            Some(host) => {
+                let store = store.clone();
+                let owner = owner.clone();
+                Some(executor.run_async(work, async move {
+                    crate::cognitive_authority_context::VerifiedProductionAuthority::acquire(
+                        host, &store, &owner, body_generation,
+                    ).await
+                }).await.map_err(CognitiveContextError::ReadUnavailable)??)
+            }
+            None => None,
+        };
+        let request = executor
+            .run(
+                work,
+                crate::retrieval_executor::RetrievalBlockingKind::Core,
+                move |_| source.read(),
+            )
+            .await
+            .map_err(|_| CognitiveContextError::RetrievalContextUnavailable);
+        // Keep typed production-authority failure priority across the extra
+        // request read without renewing its original deadline or capacity.
+        if let Some(authority) = authority {
+            let store = store.clone();
+            let owner = owner.clone();
+            executor
+                .run_async(work, async move {
+                    authority.revalidate(&store, &owner, body_generation).await
+                })
+                .await
+                .map_err(CognitiveContextError::ReadUnavailable)??;
+        }
+        request?;
+    }
+    work.checkpoint()
+        .map_err(CognitiveContextError::ReadUnavailable)?;
     Ok(value)
 }

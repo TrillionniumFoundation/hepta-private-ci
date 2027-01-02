@@ -81,6 +81,21 @@ pub(crate) use compilation::PromptContextObservation;
 pub use current::PromptBoundRetrievalContext;
 pub use current::PromptRegistryCurrentV1;
 
+#[path = "prompt_runtime_settlement.rs"]
+mod settlement;
+
+#[path = "prompt_optimizer_product.rs"]
+mod product;
+
+pub use product::AgentdCanonicalPromptPreparedV2;
+pub use product::AgentdCanonicalPromptProductError;
+pub use product::AgentdCanonicalPromptProductRequestV2;
+pub use product::append_canonical_prompt_terminal_v2;
+pub use product::run_canonical_prompt_product_v2;
+
+#[path = "prompt_runtime_state_format.rs"]
+mod state_format;
+
 pub const AGENTD_PROMPT_REGISTRY_MAX_RECORDS: usize = 16_384;
 const MAX_STAGED_TURNS: usize = 256;
 const MAX_DISPATCH_RECORDS: usize = 1024;
@@ -110,6 +125,10 @@ pub enum AgentdPromptRuntimeError {
     UnsupportedPromptRole,
     PayloadNotUtf8,
     CapacityExceeded,
+    /// The attempt or turn has a retained compacted identity, but its full
+    /// records are outside the recent window. This is not an absent record,
+    /// a reconstructed receipt, or permission to resend the attempt.
+    HistoryCompacted,
     StageConflict,
     DispatchConflict,
     TerminalWithoutDispatch,
@@ -155,6 +174,9 @@ struct PromptRuntimeState {
     policy_ack_schema: bool,
     canonical_learning: BTreeMap<String, StoredCanonicalLearningIntent>,
     learning_intent_schema: bool,
+    compacted: settlement::CompactedHistory,
+    // Once compacted identities are persisted, keep their explicit disk format.
+    compaction_schema: bool,
 }
 
 /// Long-lived Agentd owner shared with the embedded App Server.
@@ -314,6 +336,9 @@ impl AgentdPromptRuntimeOwner {
             {
                 return Err(AgentdPromptRuntimeError::StageConflict);
             }
+            if state.compacted.contains_turn(&key) {
+                return Err(AgentdPromptRuntimeError::HistoryCompacted);
+            }
             if state.staged.len() >= MAX_STAGED_TURNS {
                 return Err(AgentdPromptRuntimeError::CapacityExceeded);
             }
@@ -358,42 +383,59 @@ impl AgentdPromptRuntimeOwner {
         })
     }
 
+    /// Read a complete terminal still present in the recent window.
+    /// HistoryCompacted means the attempt identity is retained but its full
+    /// record is unavailable. None also remains valid for a recent unresolved
+    /// dispatch that has no terminal; it never conceals a compacted identity.
     pub fn terminal_record(
         &self,
         attempt_id: &str,
     ) -> Result<Option<PromptRuntimeTerminalRecordV1>, AgentdPromptRuntimeError> {
         self.ensure_available()?;
-        Ok(self
+        let state = self
             .state
             .lock()
-            .map_err(|_| AgentdPromptRuntimeError::StatePoisoned)?
-            .terminal_records
-            .get(attempt_id)
-            .cloned())
+            .map_err(|_| AgentdPromptRuntimeError::StatePoisoned)?;
+        self.ensure_available()?;
+        if let Some(record) = state.terminal_records.get(attempt_id) {
+            Ok(Some(record.clone()))
+        } else if state.compacted.contains_attempt(attempt_id) {
+            Err(AgentdPromptRuntimeError::HistoryCompacted)
+        } else {
+            Ok(None)
+        }
     }
 
+    /// Read a complete dispatch still present in the recent window.
+    /// HistoryCompacted is preserved across reopen and must not be interpreted
+    /// as absence or permission to resend. No historical receipt is rebuilt.
     pub fn dispatch_record(
         &self,
         attempt_id: &str,
     ) -> Result<Option<PromptRuntimeDispatchRecordV1>, AgentdPromptRuntimeError> {
         self.ensure_available()?;
-        Ok(self
+        let state = self
             .state
             .lock()
-            .map_err(|_| AgentdPromptRuntimeError::StatePoisoned)?
-            .dispatch_records
-            .get(attempt_id)
-            .cloned())
+            .map_err(|_| AgentdPromptRuntimeError::StatePoisoned)?;
+        self.ensure_available()?;
+        if let Some(record) = state.dispatch_records.get(attempt_id) {
+            Ok(Some(record.clone()))
+        } else if state.compacted.contains_attempt(attempt_id) {
+            Err(AgentdPromptRuntimeError::HistoryCompacted)
+        } else {
+            Ok(None)
+        }
     }
 
     pub fn staged_count(&self) -> Result<usize, AgentdPromptRuntimeError> {
         self.ensure_available()?;
-        Ok(self
+        let state = self
             .state
             .lock()
-            .map_err(|_| AgentdPromptRuntimeError::StatePoisoned)?
-            .staged
-            .len())
+            .map_err(|_| AgentdPromptRuntimeError::StatePoisoned)?;
+        self.ensure_available()?;
+        Ok(state.staged.len())
     }
 
     pub fn host(self: &Arc<Self>) -> Result<PromptRuntimeHost, AgentdPromptRuntimeError> {
@@ -434,6 +476,9 @@ impl AgentdPromptRuntimeOwner {
             .state
             .lock()
             .map_err(|_| AgentdPromptRuntimeError::StatePoisoned)?;
+        // A previous writer may require reopen while this caller waits on the
+        // state lock. Recheck before cloning or publishing another mutation.
+        self.ensure_available()?;
         let mut next = current.clone();
         let result = mutation(&mut next)?;
         validate_state(&next)?;
@@ -470,11 +515,15 @@ impl AgentdPromptRuntimeOwner {
                 "Agentd prompt runtime state lock is poisoned",
             )
         })?;
+        self.ensure_available().map_err(host_error)?;
         if has_unresolved_dispatch(&state, &key) {
             return Err(PromptRuntimeHostError::new(
                 "agentd_prompt_runtime_indeterminate_pending",
                 "a provider attempt may have crossed the effect boundary and requires reconciliation",
             ));
+        }
+        if state.compacted.contains_turn(&key) {
+            return Err(host_error(AgentdPromptRuntimeError::HistoryCompacted));
         }
         Ok(state.staged.get(&key).cloned())
     }
@@ -494,6 +543,9 @@ impl AgentdPromptRuntimeOwner {
                     Err(AgentdPromptRuntimeError::DispatchConflict)
                 };
             }
+            if state.compacted.contains_attempt(&record.attempt_id) {
+                return Err(AgentdPromptRuntimeError::HistoryCompacted);
+            }
             let key = dispatch_key(&record);
             if has_unresolved_dispatch(state, &key) {
                 return Err(AgentdPromptRuntimeError::IndeterminatePending);
@@ -505,7 +557,7 @@ impl AgentdPromptRuntimeOwner {
                 return Err(AgentdPromptRuntimeError::TerminalBindingMismatch);
             }
             if state.dispatch_records.len() >= MAX_DISPATCH_RECORDS {
-                return Err(AgentdPromptRuntimeError::CapacityExceeded);
+                settlement::compact_oldest_complete_turn(state)?;
             }
             state
                 .dispatch_records
@@ -522,7 +574,11 @@ impl AgentdPromptRuntimeOwner {
         })?;
         self.commit_state(|state| {
             let Some(dispatch) = state.dispatch_records.get(&record.attempt_id) else {
-                return Err(AgentdPromptRuntimeError::TerminalWithoutDispatch);
+                return Err(if state.compacted.contains_attempt(&record.attempt_id) {
+                    AgentdPromptRuntimeError::HistoryCompacted
+                } else {
+                    AgentdPromptRuntimeError::TerminalWithoutDispatch
+                });
             };
             if !terminal_matches_dispatch(&record, dispatch) {
                 return Err(AgentdPromptRuntimeError::TerminalBindingMismatch);
@@ -749,7 +805,8 @@ fn has_unresolved_dispatch(state: &PromptRuntimeState, key: &PromptRuntimeKey) -
 fn validate_state(state: &PromptRuntimeState) -> Result<(), AgentdPromptRuntimeError> {
     recovery::validate_canonical_state(state)?;
     learning::validate_learning_state(state)?;
-    if state.staged.len() > MAX_STAGED_TURNS
+    if (!state.compaction_schema && !state.compacted.is_empty())
+        || state.staged.len() > MAX_STAGED_TURNS
         || state.dispatch_records.len() > MAX_DISPATCH_RECORDS
         || state.terminal_records.len() > MAX_TERMINAL_RECORDS
         || state.dispatch_order.len() != state.dispatch_records.len()
@@ -762,7 +819,10 @@ fn validate_state(state: &PromptRuntimeState) -> Result<(), AgentdPromptRuntimeE
     {
         return Err(AgentdPromptRuntimeError::CorruptState);
     }
-    for attachment in state.staged.values() {
+    for (key, attachment) in &state.staged {
+        if state.compacted.contains_turn(key) {
+            return Err(AgentdPromptRuntimeError::CorruptState);
+        }
         attachment
             .validate()
             .map_err(|_| AgentdPromptRuntimeError::CorruptState)?;
@@ -800,6 +860,11 @@ fn validate_state(state: &PromptRuntimeState) -> Result<(), AgentdPromptRuntimeE
         .collect::<BTreeSet<_>>();
     let mut unresolved_keys = BTreeSet::new();
     for dispatch in state.dispatch_records.values() {
+        if state.compacted.contains_attempt(&dispatch.attempt_id)
+            || state.compacted.contains_turn(&dispatch_key(dispatch))
+        {
+            return Err(AgentdPromptRuntimeError::CorruptState);
+        }
         dispatch
             .validate()
             .map_err(|_| AgentdPromptRuntimeError::CorruptState)?;
@@ -862,6 +927,8 @@ struct StoredPromptRuntimeState {
     canonical_runs: Vec<CanonicalRunCheckpoint>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     canonical_learning: Vec<StoredCanonicalLearningIntent>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    compacted: Option<Vec<settlement::StoredCompactedAttempt>>,
 }
 
 #[derive(Serialize, Deserialize)]
@@ -1084,22 +1151,7 @@ impl PromptRuntimeStore {
 
 fn stored_state(state: &PromptRuntimeState) -> StoredPromptRuntimeState {
     StoredPromptRuntimeState {
-        schema: if state.learning_intent_schema {
-            learning::LEARNING_INTENT_RUNTIME_SCHEMA
-        } else if state.policy_ack_schema {
-            if state.completed_output_schema {
-                recovery::POLICY_ACK_COMPLETED_RUNTIME_SCHEMA
-            } else {
-                recovery::POLICY_ACK_RUNTIME_SCHEMA
-            }
-        } else {
-            match (state.canonical_schema, state.completed_output_schema) {
-                (false, false) => PROMPT_RUNTIME_SCHEMA,
-                (true, false) => recovery::CANONICAL_RUNTIME_SCHEMA,
-                (false, true) => COMPLETED_OUTPUT_RUNTIME_SCHEMA,
-                (true, true) => CANONICAL_COMPLETED_OUTPUT_RUNTIME_SCHEMA,
-            }
-        },
+        schema: state_format::stored_schema(state),
         staged: state
             .staged
             .iter()
@@ -1123,14 +1175,20 @@ fn stored_state(state: &PromptRuntimeState) -> StoredPromptRuntimeState {
             .collect(),
         canonical_runs: state.canonical_runs.values().cloned().collect(),
         canonical_learning: state.canonical_learning.values().cloned().collect(),
+        compacted: state.compaction_schema.then(|| state.compacted.stored()),
     }
 }
 
 fn restore_state(
     stored: StoredPromptRuntimeState,
 ) -> Result<PromptRuntimeState, AgentdPromptRuntimeError> {
+    let (schema, compaction_schema) = state_format::restore_schema(&stored)?;
+    let compacted = match stored.compacted {
+        Some(records) => settlement::CompactedHistory::from_stored(records)?,
+        None => settlement::CompactedHistory::default(),
+    };
     if !matches!(
-        stored.schema,
+        schema,
         PROMPT_RUNTIME_SCHEMA
             | recovery::LEGACY_CANONICAL_RUNTIME_SCHEMA
             | recovery::CANONICAL_RUNTIME_SCHEMA
@@ -1140,10 +1198,10 @@ fn restore_state(
             | recovery::POLICY_ACK_COMPLETED_RUNTIME_SCHEMA
             | learning::LEARNING_INTENT_RUNTIME_SCHEMA
     ) || (matches!(
-        stored.schema,
+        schema,
         PROMPT_RUNTIME_SCHEMA | COMPLETED_OUTPUT_RUNTIME_SCHEMA
     ) && !stored.canonical_runs.is_empty())
-        || (stored.schema != learning::LEARNING_INTENT_RUNTIME_SCHEMA
+        || (schema != learning::LEARNING_INTENT_RUNTIME_SCHEMA
             && !stored.canonical_learning.is_empty())
         || stored.canonical_learning.len() > MAX_TERMINAL_RECORDS
         || stored.canonical_runs.len() > recovery::MAX_CANONICAL_CHECKPOINTS
@@ -1153,9 +1211,13 @@ fn restore_state(
     {
         return Err(AgentdPromptRuntimeError::CorruptState);
     }
-    let mut state = PromptRuntimeState::default();
+    let mut state = PromptRuntimeState {
+        compacted,
+        compaction_schema,
+        ..PromptRuntimeState::default()
+    };
     state.canonical_schema = matches!(
-        stored.schema,
+        schema,
         recovery::LEGACY_CANONICAL_RUNTIME_SCHEMA
             | recovery::CANONICAL_RUNTIME_SCHEMA
             | CANONICAL_COMPLETED_OUTPUT_RUNTIME_SCHEMA
@@ -1164,19 +1226,19 @@ fn restore_state(
             | learning::LEARNING_INTENT_RUNTIME_SCHEMA
     );
     state.completed_output_schema = matches!(
-        stored.schema,
+        schema,
         COMPLETED_OUTPUT_RUNTIME_SCHEMA
             | CANONICAL_COMPLETED_OUTPUT_RUNTIME_SCHEMA
             | recovery::POLICY_ACK_COMPLETED_RUNTIME_SCHEMA
             | learning::LEARNING_INTENT_RUNTIME_SCHEMA
     );
     state.policy_ack_schema = matches!(
-        stored.schema,
+        schema,
         recovery::POLICY_ACK_RUNTIME_SCHEMA
             | recovery::POLICY_ACK_COMPLETED_RUNTIME_SCHEMA
             | learning::LEARNING_INTENT_RUNTIME_SCHEMA
     );
-    state.learning_intent_schema = stored.schema == learning::LEARNING_INTENT_RUNTIME_SCHEMA;
+    state.learning_intent_schema = schema == learning::LEARNING_INTENT_RUNTIME_SCHEMA;
     for intent in stored.canonical_learning {
         if state
             .canonical_learning
@@ -1518,3 +1580,7 @@ pub(crate) use canonical_memory_fixture::CANONICAL_PROMPT_TEXT;
 pub(crate) use canonical_memory_fixture::advance_canonical_prompt_fixture;
 #[cfg(test)]
 pub(crate) use canonical_memory_fixture::canonical_memory_prompt_fixture;
+
+#[cfg(test)]
+#[path = "prompt_runtime_settlement_tests.rs"]
+mod settlement_tests;

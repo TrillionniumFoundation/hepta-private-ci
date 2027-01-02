@@ -13,6 +13,16 @@ impl LearningArtifactOwnerService {
         request: &DatasetRevocationRequest,
         now: u64,
     ) -> Result<PreparedDatasetRevocation, LearningArtifactOwnerServiceError> {
+        self.require_durable_withdrawal_floor()?;
+        self.require_settled_withdrawals()?;
+        if self.original_preparation_fenced.load(Ordering::Acquire) {
+            return Err(ArtifactOwnerHostError::CurrentObservationUnsettled.into());
+        }
+        if let Some(operation) = &self.original_preparation_active {
+            return Err(LearningArtifactOwnerServiceError::RecoveryRequired(
+                operation.clone(),
+            ));
+        }
         if self.draining {
             return Err(LearningArtifactOwnerServiceError::ShuttingDown);
         }
@@ -24,11 +34,14 @@ impl LearningArtifactOwnerService {
                 operation.clone(),
             ));
         }
-        Ok(self.host.prepare_published_dataset_revocation(
+        let observation = self.observe_settled_current()?;
+        let prepared = self.host.prepare_published_dataset_revocation(
             self.registry.snapshot().head_digest,
             request,
             now,
-        )?)
+        )?;
+        observation.validate()?;
+        Ok(prepared)
     }
 
     /// Persist a verified Revoke successor, its independent witness and signed
@@ -44,6 +57,16 @@ impl LearningArtifactOwnerService {
         now: u64,
     ) -> Result<DatasetRevocationPublicationReceiptV1, LearningArtifactOwnerServiceError> {
         self.with_live_read_excluded(|service| {
+            service.require_durable_withdrawal_floor()?;
+            service.require_settled_withdrawals()?;
+            if service.original_preparation_fenced.load(Ordering::Acquire) {
+                return Err(ArtifactOwnerHostError::CurrentObservationUnsettled.into());
+            }
+            if let Some(operation) = &service.original_preparation_active {
+                return Err(LearningArtifactOwnerServiceError::RecoveryRequired(
+                    operation.clone(),
+                ));
+            }
             if service.draining {
                 return Err(LearningArtifactOwnerServiceError::ShuttingDown);
             }
@@ -61,67 +84,76 @@ impl LearningArtifactOwnerService {
             if head.binding != service.storage_binding {
                 return Err(LearningArtifactOwnerServiceError::RequestMismatch);
             }
-            match service.host.publish_dataset_revocation(
-                &request,
-                &head,
-                &service.withdrawal_registry,
-                now,
-            ) {
-                Ok((receipt, replayed)) => {
-                    // Preserve uncertainty until the actual CURRENT snapshot is read.
-                    service.recovery_required = Some(request.operation_id);
-                    service.registry = service.host.recover_current_registry(now)?;
-                    service.recovery_required = None;
-                    service.successful_requests =
-                        service.successful_requests.saturating_add(/*rhs*/ 1);
-                    if replayed {
-                        service.terminal_replays =
-                            service.terminal_replays.saturating_add(/*rhs*/ 1);
+            service.ensure_observation_guard()?;
+            let result = (|| {
+                match service.host.publish_dataset_revocation(
+                    &request,
+                    &head,
+                    &service.withdrawal_registry,
+                    now,
+                ) {
+                    Ok((receipt, replayed)) => {
+                        // Preserve uncertainty until the actual CURRENT snapshot is read.
+                        service.recovery_required = Some(request.operation_id);
+                        service.registry = service.host.recover_current_registry(now)?;
+                        service.recovery_required = None;
+                        service.successful_requests =
+                            service.successful_requests.saturating_add(/*rhs*/ 1);
+                        if replayed {
+                            service.terminal_replays =
+                                service.terminal_replays.saturating_add(/*rhs*/ 1);
+                        }
+                        Ok(receipt)
                     }
-                    Ok(receipt)
-                }
-                Err(error) => {
-                    service.rejected_requests =
-                        service.rejected_requests.saturating_add(/*rhs*/ 1);
-                    match service.host.pending_dataset_revocations() {
-                        Ok(pending) if !pending.is_empty() => {
-                            service.recovery_required = pending.into_iter().next()
-                        }
-                        Err(recovery_error) => {
-                            service.recovery_required = Some(request.operation_id);
-                            return Err(recovery_error.into());
-                        }
-                        Ok(_)
-                            if matches!(
-                                &error,
-                                ArtifactOwnerHostError::Indeterminate
-                                    | ArtifactOwnerHostError::Storage(
-                                        crate::ArtifactStorageError::Indeterminate
-                                    )
-                            ) =>
-                        {
-                            service.recovery_required = Some(request.operation_id);
-                        }
-                        Ok(_) if !matches!(&error, ArtifactOwnerHostError::IdentityConflict) => {
-                            // A matching terminal operation can fail its final actual
-                            // file read after ACK creation. Keep the service fenced.
-                            match service
-                                .host
-                                .dataset_revocation_checkpoint_exists(&request.operation_id)
+                    Err(error) => {
+                        service.rejected_requests =
+                            service.rejected_requests.saturating_add(/*rhs*/ 1);
+                        match service.host.pending_dataset_revocations() {
+                            Ok(pending) if !pending.is_empty() => {
+                                service.recovery_required = pending.into_iter().next()
+                            }
+                            Err(recovery_error) => {
+                                service.recovery_required = Some(request.operation_id);
+                                return Err(recovery_error.into());
+                            }
+                            Ok(_)
+                                if matches!(
+                                    &error,
+                                    ArtifactOwnerHostError::Indeterminate
+                                        | ArtifactOwnerHostError::Storage(
+                                            crate::ArtifactStorageError::Indeterminate
+                                        )
+                                ) =>
                             {
-                                Ok(true) => service.recovery_required = Some(request.operation_id),
-                                Ok(false) => {}
-                                Err(recovery_error) => {
-                                    service.recovery_required = Some(request.operation_id);
-                                    return Err(recovery_error.into());
+                                service.recovery_required = Some(request.operation_id);
+                            }
+                            Ok(_)
+                                if !matches!(&error, ArtifactOwnerHostError::IdentityConflict) =>
+                            {
+                                // A matching terminal operation can fail its final actual
+                                // file read after ACK creation. Keep the service fenced.
+                                match service
+                                    .host
+                                    .dataset_revocation_checkpoint_exists(&request.operation_id)
+                                {
+                                    Ok(true) => {
+                                        service.recovery_required = Some(request.operation_id)
+                                    }
+                                    Ok(false) => {}
+                                    Err(recovery_error) => {
+                                        service.recovery_required = Some(request.operation_id);
+                                        return Err(recovery_error.into());
+                                    }
                                 }
                             }
+                            Ok(_) => {}
                         }
-                        Ok(_) => {}
+                        Err(error.into())
                     }
-                    Err(error.into())
                 }
-            }
+            })();
+            service.release_settled_observation()?;
+            result
         })
     }
 }

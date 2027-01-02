@@ -230,7 +230,7 @@ async fn public_submission_client_is_closed_when_state_expires_before_owner_drop
 async fn public_submission_client_closes_queued_and_backpressured_calls_on_owner_drop() {
     let daemon = AgentdFixture::new();
     let mut fixture = SubmissionFixture::new();
-    fixture.bootstrap.capacity = 1;
+    fixture.bootstrap.limits.queue_capacity_per_kind = 1;
     let (bootstrap, client) = fixture
         .bootstrap
         .with_submission_client()
@@ -240,15 +240,32 @@ async fn public_submission_client_closes_queued_and_backpressured_calls_on_owner
         .expect("composition")
         .expect("owner");
     let other_client = client.clone();
+    let waiting_parameter = fixture.parameter.clone();
+    let waiting_topology = fixture.topology.clone();
     let mut parameter = std::pin::pin!(client.submit_parameter(fixture.parameter, /*now*/ 50));
     let mut topology = std::pin::pin!(other_client.submit_topology(fixture.topology, /*now*/ 50));
+    let mut backpressured_parameter =
+        std::pin::pin!(client.submit_parameter(waiting_parameter, /*now*/ 50));
+    let mut backpressured_topology =
+        std::pin::pin!(other_client.submit_topology(waiting_topology, /*now*/ 50));
     std::future::poll_fn(|context| {
         assert!(std::future::Future::poll(parameter.as_mut(), context).is_pending());
         assert!(std::future::Future::poll(topology.as_mut(), context).is_pending());
         std::task::Poll::Ready(())
     })
     .await;
-    assert_eq!(owner.receiver.len(), 1);
+    assert_eq!(owner.parameter_receiver.len(), 1);
+    assert_eq!(owner.topology_receiver.len(), 1);
+    // Each kind has its own bounded queue. Keep one request queued in each
+    // channel, then exercise a second pending submission on both channels.
+    std::future::poll_fn(|context| {
+        assert!(std::future::Future::poll(backpressured_parameter.as_mut(), context).is_pending());
+        assert!(std::future::Future::poll(backpressured_topology.as_mut(), context).is_pending());
+        std::task::Poll::Ready(())
+    })
+    .await;
+    assert_eq!(owner.parameter_receiver.len(), 1);
+    assert_eq!(owner.topology_receiver.len(), 1);
     drop(owner);
     assert!(matches!(
         parameter.await,
@@ -256,6 +273,14 @@ async fn public_submission_client_closes_queued_and_backpressured_calls_on_owner
     ));
     assert!(matches!(
         topology.await,
+        Err(PlasticityRuntimeCallErrorV1::Closed)
+    ));
+    assert!(matches!(
+        backpressured_parameter.await,
+        Err(PlasticityRuntimeCallErrorV1::Closed)
+    ));
+    assert!(matches!(
+        backpressured_topology.await,
         Err(PlasticityRuntimeCallErrorV1::Closed)
     ));
 }

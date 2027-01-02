@@ -123,11 +123,13 @@ impl AgentdState {
     /// This is the real control-listener entry. Normalizing only the new wire
     /// variants reuses every original readiness/query/limit/publication check.
     /// The owner is read lazily inside the original blocking provider call.
+    /// The actual listener passes its original execution budget through both routes.
     pub(crate) async fn response_with_memory_request(
         self: &Arc<Self>,
         request_id: u64,
         spawn_generation: u64,
         method: AgentdMethod,
+        execution: &crate::NeuralCognitiveExecutionV1,
     ) -> Result<AgentdResponse, AgentdError> {
         // Retain only a weak reference from this actual Arc-owned listener.
         // Published Objective work can read the same daemon without owning it.
@@ -163,7 +165,11 @@ impl AgentdState {
                     plan,
                 },
             ),
-            method => return self.response(request_id, spawn_generation, method).await,
+            method => {
+                return self
+                    .response_with_execution(request_id, spawn_generation, method, execution)
+                    .await;
+            }
         };
         let source = Arc::new(CurrentMemoryRequestSourceV1::new(
             self,
@@ -175,8 +181,14 @@ impl AgentdState {
                 self.cognitive_retrieval_context.get().cloned(),
                 source,
             ));
-        self.response_with_retrieval_context(request_id, spawn_generation, method, Some(&current))
-            .await
+        self.response_with_retrieval_context_and_execution(
+            request_id,
+            spawn_generation,
+            method,
+            Some(&current),
+            execution,
+        )
+        .await
     }
 }
 

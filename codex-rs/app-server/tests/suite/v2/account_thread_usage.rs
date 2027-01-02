@@ -14,7 +14,6 @@ use codex_app_server_protocol::ThreadUsageBreakdownGroup;
 use codex_config::types::AuthCredentialsStoreMode;
 use pretty_assertions::assert_eq;
 use serde_json::json;
-use tempfile::TempDir;
 use tokio::time::timeout;
 use wiremock::Mock;
 use wiremock::MockServer;
@@ -29,7 +28,7 @@ const DEFAULT_READ_TIMEOUT: std::time::Duration = std::time::Duration::from_secs
 #[tokio::test]
 async fn account_thread_usage_uses_active_workspace_and_canonical_thread_ids() -> Result<()> {
     let thread_id = "019fc8ab-1fb2-7000-8000-000000000123";
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let server = MockServer::start().await;
     std::fs::write(
         codex_home.path().join("config.toml"),
@@ -123,7 +122,7 @@ async fn account_thread_usage_uses_active_workspace_and_canonical_thread_ids() -
 #[tokio::test]
 async fn account_thread_usage_supports_externally_managed_authentication() -> Result<()> {
     let thread_id = "019fc8ab-1fb2-7000-8000-000000000456";
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let server = MockServer::start().await;
     std::fs::write(
         codex_home.path().join("config.toml"),
@@ -187,7 +186,7 @@ async fn account_thread_usage_supports_externally_managed_authentication() -> Re
 #[tokio::test]
 async fn account_thread_usage_hides_unavailable_billing_routes() -> Result<()> {
     let thread_id = "019fc8ab-1fb2-7000-8000-000000000789";
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let server = MockServer::start().await;
     std::fs::write(
         codex_home.path().join("config.toml"),
@@ -221,7 +220,7 @@ async fn account_thread_usage_hides_unavailable_billing_routes() -> Result<()> {
 
 #[tokio::test]
 async fn account_thread_usage_rejects_malformed_thread_ids_before_backend_requests() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let server = MockServer::start().await;
     std::fs::write(
         codex_home.path().join("config.toml"),

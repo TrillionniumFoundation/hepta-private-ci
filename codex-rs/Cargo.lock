@@ -1326,12 +1326,15 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "3a8241f3ebb85c056b509d4327ad0358fbbba6ffb340bf388f26350aeda225b1"
 
 [[package]]
-name = "bincode"
-version = "1.3.3"
+name = "bincode-next"
+version = "3.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b1f45e9417d87227c7a56d22e471c6206462cba514c7590c09aff4cf6d1ddcad"
+checksum = "d262d0b897a7057038a9a42ba67ff34427760a66911d8c6f24bb2a7b6bec3e70"
 dependencies = [
+ "pastey",
+ "rapidhash",
  "serde",
+ "unty-next",
 ]
 
 [[package]]
@@ -1482,12 +1485,10 @@ dependencies = [
 [[package]]
 name = "bm25"
 version = "2.3.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1cbd8ffdfb7b4c2ff038726178a780a94f90525ed0ad264c0afaa75dd8c18a64"
 dependencies = [
  "cached",
+ "codex-utils-stable-hash",
  "deunicode",
- "fxhash",
  "rust-stemmers",
  "stop-words",
  "unicode-segmentation",
@@ -2122,6 +2123,7 @@ dependencies = [
  "codex-utils-cli",
  "codex-utils-hia-native",
  "codex-utils-json-to-toml",
+ "codex-utils-path",
  "codex-utils-path-uri",
  "codex-utils-pty",
  "codex-utils-time",
@@ -2256,9 +2258,11 @@ dependencies = [
  "codex-otel",
  "codex-protocol",
  "codex-utils-cli",
+ "insta",
  "pretty_assertions",
  "serde",
  "serde_json",
+ "tempfile",
  "tokio",
  "tracing",
  "tracing-subscriber",
@@ -2341,6 +2345,7 @@ dependencies = [
  "codex-sandboxing",
  "codex-shell-escalation",
  "codex-utils-absolute-path",
+ "codex-utils-cargo-bin",
  "codex-utils-hia-native",
  "codex-utils-home-dir",
  "codex-windows-sandbox",
@@ -3109,6 +3114,7 @@ dependencies = [
  "codex-shell-command",
  "codex-test-binary-support",
  "codex-utils-absolute-path",
+ "codex-utils-cargo-bin",
  "codex-utils-hia-native",
  "codex-utils-home-dir",
  "codex-utils-path-uri",
@@ -3360,6 +3366,7 @@ dependencies = [
  "codex-utils-absolute-path",
  "codex-utils-path-uri",
  "codex-utils-pty",
+ "ctor 0.6.3",
  "futures",
  "gix",
  "once_cell",
@@ -3425,6 +3432,55 @@ dependencies = [
 ]
 
 [[package]]
+name = "codex-hepta-agent-components"
+version = "0.0.0"
+dependencies = [
+ "codex-hepta-authbus",
+ "codex-hepta-automation",
+ "codex-hepta-bellman-operator",
+ "codex-hepta-codex-adapter",
+ "codex-hepta-cognitive-read",
+ "codex-hepta-cognitive-store",
+ "codex-hepta-cognitive-types",
+ "codex-hepta-context-compiler",
+ "codex-hepta-contracts",
+ "codex-hepta-control-plane",
+ "codex-hepta-evidence",
+ "codex-hepta-fleet",
+ "codex-hepta-infer-core",
+ "codex-hepta-intelligence",
+ "codex-hepta-intelligence-eval",
+ "codex-hepta-intuition",
+ "codex-hepta-learning-artifacts",
+ "codex-hepta-learning-ledger",
+ "codex-hepta-memory",
+ "codex-hepta-memory-extension",
+ "codex-hepta-memory-retrieval",
+ "codex-hepta-ndu",
+ "codex-hepta-neuron",
+ "codex-hepta-objective",
+ "codex-hepta-paths",
+ "codex-hepta-plasticity",
+ "codex-hepta-prompt-optimizer",
+ "codex-hepta-prompt-registry",
+ "codex-hepta-types",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "codex-hepta-agent-loop"
+version = "0.0.0"
+dependencies = [
+ "codex-hepta-context-compiler",
+ "codex-hepta-types",
+ "pretty_assertions",
+ "thiserror 2.0.21",
+ "tokio",
+ "tokio-util",
+]
+
+[[package]]
 name = "codex-hepta-agent-protocol"
 version = "0.0.0"
 dependencies = [
@@ -3442,6 +3498,8 @@ version = "0.0.0"
 dependencies = [
  "anyhow",
  "app_test_support",
+ "arc-swap",
+ "base64 0.22.1",
  "codex-api",
  "codex-app-server",
  "codex-app-server-client",
@@ -3454,7 +3512,9 @@ dependencies = [
  "codex-extension-api",
  "codex-features",
  "codex-feedback",
+ "codex-hepta-agent-components",
  "codex-hepta-agent-protocol",
+ "codex-hepta-agentd",
  "codex-hepta-authbus",
  "codex-hepta-automation",
  "codex-hepta-bellman-operator",
@@ -3482,15 +3542,19 @@ dependencies = [
  "codex-hepta-neuron",
  "codex-hepta-objective",
  "codex-hepta-operations",
+ "codex-hepta-operator-acceptance",
  "codex-hepta-paths",
  "codex-hepta-plasticity",
  "codex-hepta-prompt-optimizer",
  "codex-hepta-prompt-registry",
  "codex-hepta-supervisor",
  "codex-hepta-types",
+ "codex-history",
+ "codex-mcp",
  "codex-model-provider",
  "codex-otel",
  "codex-protocol",
+ "codex-rmcp-client",
  "codex-rollout",
  "codex-state",
  "codex-uds",
@@ -3502,7 +3566,11 @@ dependencies = [
  "codex-utils-path",
  "core_test_support",
  "ed25519-dalek",
+ "getrandom 0.2.17",
+ "hepta-control-core",
  "http 1.5.0",
+ "insta",
+ "libc",
  "pretty_assertions",
  "rand 0.9.3",
  "rustix 1.1.6",
@@ -3515,7 +3583,9 @@ dependencies = [
  "tokio",
  "tokio-util",
  "tracing",
+ "tracing-subscriber",
  "winapi-util",
+ "windows-sys 0.52.0",
  "wiremock",
 ]
 
@@ -3523,11 +3593,14 @@ dependencies = [
 name = "codex-hepta-authbus"
 version = "0.0.0"
 dependencies = [
+ "codex-hepta-contracts",
  "codex-hepta-types",
  "codex-state",
  "codex-utils-absolute-path",
+ "codex-utils-path",
  "ed25519-dalek",
  "pretty_assertions",
+ "rand 0.9.3",
  "serde",
  "serde_json",
  "sqlx",
@@ -3542,6 +3615,7 @@ version = "0.0.0"
 dependencies = [
  "codex-hepta-authbus",
  "codex-hepta-types",
+ "ed25519-dalek",
 ]
 
 [[package]]
@@ -3558,6 +3632,7 @@ dependencies = [
  "codex-utils-hia-native",
  "ed25519-dalek",
  "pretty_assertions",
+ "rustix 1.1.6",
  "serde",
  "serde_json",
  "sha2 0.10.9",
@@ -3608,11 +3683,14 @@ name = "codex-hepta-cell-roles"
 version = "0.0.0"
 dependencies = [
  "codex-hepta-bellman-operator",
+ "codex-hepta-control-plane",
  "codex-hepta-intuition",
  "codex-hepta-memory-retrieval",
  "codex-hepta-ndu",
  "codex-hepta-neuron",
+ "codex-hepta-plasticity",
  "codex-hepta-types",
+ "codex-utils-path",
  "pretty_assertions",
 ]
 
@@ -3673,6 +3751,7 @@ name = "codex-hepta-compact-engine"
 version = "0.0.0"
 dependencies = [
  "codex-hepta-cognitive-types",
+ "codex-hepta-contracts",
  "codex-hepta-types",
  "codex-state",
  "codex-utils-hia-native",
@@ -3695,10 +3774,12 @@ dependencies = [
 name = "codex-hepta-context-compiler"
 version = "0.0.0"
 dependencies = [
+ "codex-hepta-cognitive-types",
  "codex-hepta-contracts",
  "codex-hepta-types",
  "codex-hepta-wire",
  "codex-utils-hia-native",
+ "ed25519-dalek",
  "pretty_assertions",
  "rustix 1.1.6",
  "serde",
@@ -3711,7 +3792,9 @@ version = "0.0.0"
 dependencies = [
  "codex-utils-cargo-bin",
  "codex-utils-path",
+ "codex-utils-windows-private-state",
  "ed25519-dalek",
+ "ml-dsa",
  "pretty_assertions",
  "rustix 1.1.6",
  "serde",
@@ -3750,7 +3833,9 @@ dependencies = [
  "codex-hepta-types",
  "codex-state",
  "codex-utils-absolute-path",
+ "codex-utils-path",
  "ed25519-dalek",
+ "pretty_assertions",
  "serde",
  "serde_json",
  "sqlx",
@@ -3763,18 +3848,23 @@ dependencies = [
 name = "codex-hepta-fleet"
 version = "0.0.0"
 dependencies = [
+ "aws-lc-rs",
  "codex-hepta-contracts",
  "codex-hepta-paths",
+ "codex-state",
  "codex-utils-hia-native",
  "codex-utils-path",
  "ed25519-dalek",
+ "libc",
  "pretty_assertions",
  "rustix 1.1.6",
  "serde",
  "serde_json",
  "sha2 0.10.9",
+ "sqlx",
  "tempfile",
  "thiserror 2.0.21",
+ "tokio",
  "toml 0.9.11+spec-1.1.0",
  "trnm-protocol",
  "trnm-release-bundle",
@@ -3802,9 +3892,12 @@ dependencies = [
  "codex-hepta-cognitive-types",
  "codex-hepta-types",
  "codex-utils-hia-native",
+ "ed25519-dalek",
+ "libc",
  "pretty_assertions",
  "serde",
  "serde_json",
+ "sha2 0.10.9",
 ]
 
 [[package]]
@@ -3819,24 +3912,31 @@ dependencies = [
  "codex-hepta-codex-adapter",
  "codex-hepta-cognitive-types",
  "codex-hepta-contracts",
+ "codex-hepta-fleet",
  "codex-hepta-infer-core",
+ "codex-hepta-learning-artifacts",
  "codex-hepta-learning-ledger",
  "codex-hepta-memory",
  "codex-hepta-memory-retrieval",
+ "codex-hepta-ndu",
  "codex-hepta-neuron",
+ "codex-hepta-paths",
  "codex-hepta-types",
  "codex-utils-absolute-path",
  "codex-utils-cargo-bin",
  "codex-utils-hia-native",
  "codex-utils-home-dir",
+ "codex-utils-path",
  "core_test_support",
  "ed25519-dalek",
+ "insta",
  "libc",
  "pretty_assertions",
  "rustix 1.1.6",
  "serde",
  "serde_json",
  "sha2 0.10.9",
+ "syn 2.0.117",
  "tempfile",
  "tokio",
  "tokio-util",
@@ -3872,6 +3972,8 @@ dependencies = [
  "codex-hepta-types",
  "ed25519-dalek",
  "pretty_assertions",
+ "serde",
+ "serde_json",
  "tempfile",
 ]
 
@@ -3879,10 +3981,22 @@ dependencies = [
 name = "codex-hepta-intelligence-eval"
 version = "0.0.0"
 dependencies = [
+ "codex-hepta-automation",
+ "codex-hepta-cell-roles",
+ "codex-hepta-contracts",
+ "codex-hepta-fleet",
  "codex-hepta-learning-ledger",
+ "codex-hepta-paths",
+ "codex-hepta-plasticity",
  "codex-hepta-types",
+ "codex-utils-cargo-bin",
  "ed25519-dalek",
  "pretty_assertions",
+ "rustix 1.1.6",
+ "serde",
+ "serde_json",
+ "tempfile",
+ "tokio",
 ]
 
 [[package]]
@@ -3895,13 +4009,21 @@ dependencies = [
 ]
 
 [[package]]
+name = "codex-hepta-joint-propose-helper"
+version = "0.0.0"
+
+[[package]]
 name = "codex-hepta-kg"
 version = "0.0.0"
 dependencies = [
+ "codex-hepta-contracts",
  "codex-hepta-prompt-registry",
  "codex-hepta-types",
  "codex-utils-hia-native",
+ "ed25519-dalek",
  "pretty_assertions",
+ "rand 0.9.3",
+ "tempfile",
 ]
 
 [[package]]
@@ -3914,8 +4036,11 @@ dependencies = [
  "codex-hepta-memory-retrieval",
  "codex-hepta-types",
  "codex-utils-hia-native",
+ "codex-utils-path",
  "ed25519-dalek",
+ "libc",
  "pretty_assertions",
+ "rustix 1.1.6",
  "serde",
  "serde_json",
  "tempfile",
@@ -3964,6 +4089,7 @@ dependencies = [
  "ed25519-dalek",
  "matrix-sdk",
  "matrix-sdk-crypto",
+ "matrix-sdk-sqlite",
  "pretty_assertions",
  "rusqlite",
  "serde",
@@ -3973,6 +4099,7 @@ dependencies = [
  "tokio",
  "tokio-util",
  "url",
+ "wiremock",
 ]
 
 [[package]]
@@ -4035,6 +4162,7 @@ name = "codex-hepta-memory"
 version = "0.0.0"
 dependencies = [
  "base64 0.22.1",
+ "codex-hepta-agent-protocol",
  "codex-hepta-cognitive-read",
  "codex-hepta-cognitive-types",
  "codex-hepta-contracts",
@@ -4047,11 +4175,13 @@ dependencies = [
  "codex-state",
  "codex-utils-absolute-path",
  "codex-utils-hia-native",
+ "codex-utils-path",
  "ed25519-dalek",
  "flume",
  "futures",
  "libc",
  "pretty_assertions",
+ "rustix 1.1.6",
  "serde",
  "serde_json",
  "sha2 0.10.9",
@@ -4075,6 +4205,7 @@ dependencies = [
  "codex-tools",
  "codex-utils-absolute-path",
  "codex-utils-output-truncation",
+ "codex-utils-path",
  "codex-utils-path-uri",
  "codex-utils-time",
  "pretty_assertions",
@@ -4092,6 +4223,22 @@ dependencies = [
  "codex-hepta-types",
  "codex-utils-hia-native",
  "pretty_assertions",
+]
+
+[[package]]
+name = "codex-hepta-memory-federation-wire"
+version = "0.0.0"
+dependencies = [
+ "codex-hepta-memory-federation",
+ "codex-hepta-types",
+ "codex-hepta-wire",
+ "hmac 0.12.1",
+ "pretty_assertions",
+ "rand 0.9.3",
+ "serde",
+ "serde_json",
+ "sha2 0.10.9",
+ "zeroize",
 ]
 
 [[package]]
@@ -4113,7 +4260,10 @@ dependencies = [
  "codex-hepta-runtime",
  "codex-hepta-wire",
  "pretty_assertions",
+ "rustix 1.1.6",
+ "serde",
  "serde_json",
+ "sha2 0.10.9",
  "tokio",
 ]
 
@@ -4142,6 +4292,7 @@ dependencies = [
  "codex-utils-hia-native",
  "ed25519-dalek",
  "pretty_assertions",
+ "rustix 1.1.6",
  "tempfile",
 ]
 
@@ -4149,6 +4300,7 @@ dependencies = [
 name = "codex-hepta-neuron"
 version = "0.0.0"
 dependencies = [
+ "codex-hepta-cognitive-types",
  "codex-hepta-infer-core",
  "codex-hepta-types",
  "codex-utils-hia-native",
@@ -4158,6 +4310,7 @@ dependencies = [
  "serde",
  "serde_json",
  "sha2 0.10.9",
+ "sha3",
  "tempfile",
 ]
 
@@ -4193,10 +4346,15 @@ name = "codex-hepta-operator-acceptance"
 version = "0.0.0"
 dependencies = [
  "base64 0.22.1",
+ "codex-hepta-evidence",
+ "codex-hepta-neuron",
+ "codex-hepta-types",
+ "codex-utils-path",
  "ed25519-dalek",
  "libc",
  "pretty_assertions",
  "rand 0.9.3",
+ "rustix 1.1.6",
  "serde",
  "serde_json",
  "sha2 0.10.9",
@@ -4227,8 +4385,10 @@ name = "codex-hepta-prompt-extension"
 version = "0.0.0"
 dependencies = [
  "codex-extension-api",
+ "codex-hepta-contracts",
  "codex-hepta-types",
  "codex-protocol",
+ "pretty_assertions",
  "tokio",
 ]
 
@@ -4272,7 +4432,9 @@ dependencies = [
  "codex-hepta-contracts",
  "codex-hepta-control-plane",
  "codex-hepta-intelligence",
+ "codex-hepta-learning-artifacts",
  "codex-hepta-learning-ledger",
+ "codex-hepta-operator-acceptance",
  "codex-hepta-paths",
  "codex-hepta-plasticity",
  "codex-hepta-types",
@@ -4284,6 +4446,7 @@ dependencies = [
  "serde",
  "serde_json",
  "sha2 0.10.9",
+ "socket2 0.6.5",
  "sqlx",
  "tempfile",
  "tokio",
@@ -4329,11 +4492,13 @@ dependencies = [
  "codex-hepta-intelligence-eval",
  "codex-hepta-matrix-protocol",
  "codex-hepta-memory",
+ "codex-hepta-operator-acceptance",
  "codex-hepta-paths",
  "codex-hepta-types",
  "codex-uds",
  "codex-utils-cargo-bin",
  "codex-utils-hia-native",
+ "codex-utils-path",
  "constant_time_eq 0.3.1",
  "ed25519-dalek",
  "jsonschema",
@@ -4583,7 +4748,7 @@ dependencies = [
  "core_test_support",
  "http 1.5.0",
  "jsonwebtoken",
- "keyring",
+ "keyring-core",
  "once_cell",
  "os_info",
  "pretty_assertions",
@@ -5129,6 +5294,7 @@ dependencies = [
  "thiserror 2.0.21",
  "tiny_http",
  "tokio",
+ "tokio-util",
  "tracing",
  "url",
  "urlencoding",
@@ -5215,7 +5381,7 @@ dependencies = [
  "codex-git-utils",
  "codex-keyring-store",
  "i18n-config",
- "keyring",
+ "keyring-core",
  "pretty_assertions",
  "rand 0.9.3",
  "regex",
@@ -5332,6 +5498,7 @@ dependencies = [
  "codex-history",
  "codex-protocol",
  "codex-utils-absolute-path",
+ "codex-utils-path",
  "codex-utils-time",
  "libc",
  "libsqlite3-sys",
@@ -5568,11 +5735,12 @@ dependencies = [
  "async-io",
  "libc",
  "pretty_assertions",
+ "sha2 0.10.9",
  "tempfile",
  "tokio",
  "tokio-util",
  "uds_windows",
- "windows-sys 0.52.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -5814,6 +5982,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "codex-utils-stable-hash"
+version = "0.0.0"
+dependencies = [
+ "pretty_assertions",
+]
+
+[[package]]
 name = "codex-utils-stream-parser"
 version = "0.0.0"
 dependencies = [
@@ -5852,6 +6027,13 @@ dependencies = [
  "tz-rs",
  "wasm-bindgen",
  "windows-sys 0.61.2",
+]
+
+[[package]]
+name = "codex-utils-windows-private-state"
+version = "0.0.0"
+dependencies = [
+ "windows-sys 0.52.0",
 ]
 
 [[package]]
@@ -6874,17 +7056,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "9e9de72ce2ad1f90dc62fa25f0f430ef85eb4b0d8fa0be4f30373bc40a21d28e"
 dependencies = [
  "serde_core",
-]
-
-[[package]]
-name = "derivative"
-version = "2.2.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "fcc3dd5e9e9c0b295d6e1e4d811fb6f157d5ffd784b8d202fc62eac8035a770b"
-dependencies = [
- "proc-macro2",
- "quote",
- "syn 1.0.109",
 ]
 
 [[package]]
@@ -7997,15 +8168,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "fxhash"
-version = "0.2.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c31b6d751ae2c7f11320402d34e41349dd1016f8d5d45e48c4312bc8625af50c"
-dependencies = [
- "byteorder",
-]
-
-[[package]]
 name = "generator"
 version = "0.8.8"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -8981,6 +9143,16 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "2304e00983f87ffb38b55b444b5e3b60a884b5d30c0fca7d82fe33449bbe55ea"
 
 [[package]]
+name = "hepta-control-core"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "sha2 0.10.9",
+ "unicode-normalization",
+]
+
+[[package]]
 name = "hermit-abi"
 version = "0.5.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -9339,8 +9511,10 @@ name = "i18n-config"
 version = "0.4.8"
 dependencies = [
  "log",
+ "pretty_assertions",
  "serde",
  "serde_derive",
+ "tempfile",
  "thiserror 1.0.69",
  "toml 1.1.8+spec-1.1.0",
  "unic-langid",
@@ -10377,12 +10551,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "4d1e908a416d6e9f725743b84a36feea40c4c131e805fbc26d61f9f451f36080"
 
 [[package]]
-name = "linked-hash-map"
-version = "0.5.6"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0717cef1bc8b636c6e1c1bbdefc09e6322da8a9321966e8928ef80d20f7f770f"
-
-[[package]]
 name = "linktime-proc-macro"
 version = "0.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -10870,8 +11038,6 @@ dependencies = [
 [[package]]
 name = "matrix-sdk-sqlite"
 version = "0.20.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "2e32264bbf75d12a27f0011356c4704ee20d532d49723ccd0ff0d5cb64c667e8"
 dependencies = [
  "as_variant",
  "async-trait",
@@ -11075,9 +11241,9 @@ dependencies = [
 
 [[package]]
 name = "ml-dsa"
-version = "0.1.1"
+version = "0.1.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "add6b9d92e496f16f4526d68ff29da1483aba4b119baeab8bed3b9e3544a6f3d"
+checksum = "6f6d49c3f3f0e10e18ca975ffda66f8da0ec36521c1d911adcbc521bf0743f5c"
 dependencies = [
  "crypto-common 0.2.2",
  "ctutils",
@@ -11156,8 +11322,6 @@ dependencies = [
 [[package]]
 name = "native-tls"
 version = "0.2.14"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "87de3442987e9dbec73158d5c715e7ad9072fda936bb03d19d7fa10e00520f0e"
 dependencies = [
  "libc",
  "log",
@@ -12076,14 +12240,15 @@ dependencies = [
 [[package]]
 name = "paste"
 version = "1.0.15"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "57c0d7b74b563b49d38dae00a0c37d4d6de9b432382b2892f0574ddcae73fd0a"
+dependencies = [
+ "pastey",
+]
 
 [[package]]
 name = "pastey"
-version = "0.2.1"
+version = "0.2.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b867cad97c0791bbd3aaa6472142568c6c9e8f71937e98379f584cfb0cf35bec"
+checksum = "7a28d003a040eac4d70a6c40185593e79451f27a6e870dcdfb90b53fa7b2083b"
 
 [[package]]
 name = "pathdiff"
@@ -13444,6 +13609,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "rapidhash"
+version = "4.5.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "5da7e78a036ce858e8d55b7e7dc8ba3a88b78350fd2155d3591bbd966b58589e"
+dependencies = [
+ "rustversion",
+]
+
+[[package]]
 name = "ratatui"
 version = "0.30.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -14737,9 +14911,9 @@ checksum = "1ee22067b7ccd072eeb64454b9c6e1b33b61cd0d49e895fd48676a184580e0c3"
 
 [[package]]
 name = "serde"
-version = "1.0.229"
+version = "1.0.230"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4148590afebada386688f18773da617792bf2ef03ffc1e4cbd2b1d45b023e0ba"
+checksum = "8437a8b4601ee770ce0c773480d21c760ee62f8fd64acfa662c4ab70a984f7a9"
 dependencies = [
  "serde_core",
  "serde_derive",
@@ -14783,18 +14957,18 @@ dependencies = [
 
 [[package]]
 name = "serde_core"
-version = "1.0.229"
+version = "1.0.230"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "67dca2c9c51e58a4791a4b1ed58308b39c64224d349a935ab5039aa360942a48"
+checksum = "10d1b8f4d9b0d838d1d99669695e4f1624eee663c864b8082bf19e9ee97d9d28"
 dependencies = [
  "serde_derive",
 ]
 
 [[package]]
 name = "serde_derive"
-version = "1.0.229"
+version = "1.0.230"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e7a5d71263a5a7d47b41f6b3f06ba276f10cc18b0931f1799f710578e2309348"
+checksum = "b0ae7ca74a3d1f19b1f0505dd53c9be96d8f4b54175516764124da7422cfb85e"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -15276,6 +15450,9 @@ name = "sponge-cursor"
 version = "0.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "3a0219bd7d979d58245a4f41f695e1ac9f8befdffadd7f61f1bae9e39abc6620"
+dependencies = [
+ "zeroize",
+]
 
 [[package]]
 name = "sqlx"
@@ -15532,13 +15709,11 @@ dependencies = [
 [[package]]
 name = "starlark_map"
 version = "0.14.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "234877898fd216af93b2f5798b08cbbdc1a2e8f16a622a258b1db23a61a1c4ba"
 dependencies = [
  "allocative",
+ "codex-utils-stable-hash",
  "dupe",
  "equivalent",
- "fxhash",
  "hashbrown 0.16.1",
  "pagable",
  "serde",
@@ -15548,13 +15723,10 @@ dependencies = [
 [[package]]
 name = "starlark_syntax"
 version = "0.14.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7492c571c531e68099c911cfd909d32659f1cc0910cf3adee9fce66e39d21f14"
 dependencies = [
  "allocative",
  "annotate-snippets 0.9.2",
  "anyhow",
- "derivative",
  "derive_more 1.0.0",
  "dupe",
  "logos",
@@ -15911,10 +16083,8 @@ dependencies = [
 [[package]]
 name = "syntect"
 version = "5.3.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "656b45c05d95a5704399aeef6bd0ddec7b2b3531b7c9e900abbf7c4d2190c925"
 dependencies = [
- "bincode",
+ "bincode-next",
  "flate2",
  "fnv",
  "once_cell",
@@ -15926,7 +16096,7 @@ dependencies = [
  "serde_json",
  "thiserror 2.0.21",
  "walkdir",
- "yaml-rust",
+ "yaml-rust2",
 ]
 
 [[package]]
@@ -17241,6 +17411,12 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "8ecb6da28b8a351d773b68d5825ac39017e680750f980f3a1a85cd8dd28a47c1"
 
 [[package]]
+name = "unty-next"
+version = "0.1.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "16062d030850f35054e37746427b9febb74a2f24c9c6dd6fa2d0c13c5f53221e"
+
+[[package]]
 name = "ureq"
 version = "3.1.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -17575,11 +17751,8 @@ dependencies = [
 [[package]]
 name = "wasm_evt_listener"
 version = "0.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "dc92d6378b411ed94839112a36d9dbc77143451d85b05dfb0cce93a78dab1963"
 dependencies = [
  "accessory",
- "derivative",
  "derive_more 1.0.0",
  "fancy_constructor",
  "futures-core",
@@ -18545,12 +18718,14 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "aee1b19627c7c60102ab80d3a9cbe18de90bfe03bfa6c3715447681f0e8c8af6"
 
 [[package]]
-name = "yaml-rust"
-version = "0.4.5"
+name = "yaml-rust2"
+version = "0.11.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "56c1936c4cc7a1c9ab21a1ebb602eb942ba868cbd44a99cb7cdc5892335e1c85"
+checksum = "b36710ce3a279cfce8465dbab826f161675a262950b922cb2c3663852dfe9eb0"
 dependencies = [
- "linked-hash-map",
+ "arraydeque",
+ "encoding_rs",
+ "hashlink 0.11.0",
 ]
 
 [[package]]
@@ -18932,6 +19107,10 @@ checksum = "410e9ecef634c709e3831c2cfdb8d9c32164fae1c67496d5b68fff728eec37fe"
 dependencies = [
  "zune-core 0.5.1",
 ]
+
+[[patch.unused]]
+name = "anymap2"
+version = "0.13.0"
 
 [[patch.unused]]
 name = "imbl"

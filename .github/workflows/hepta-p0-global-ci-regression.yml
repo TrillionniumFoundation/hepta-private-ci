@@ -70,6 +70,8 @@ jobs:
           CODEX_REPO_ROOT: ${{ github.workspace }}
           PYTHONPATH: scripts
         run: python3 scripts/hepta_ci_v8.py
+      - name: Enumerate actual compiled Core library tests
+        run: cargo nextest list --locked -p codex-core --lib --message-format json > "$RUNNER_TEMP/hepta-core-response-map-tests.json"
       - name: Compile actual codex-core lib and exercise provider lifecycle policy tests
         run: >-
           just test --locked -p codex-core --lib

@@ -286,7 +286,7 @@ enabled = false
         ConfigManager,
         Arc<CountingThreadConfigLoader>,
     )> {
-        let temp_dir = TempDir::new()?;
+        let temp_dir = app_test_support::create_codex_home()?;
         let good_cwd = temp_dir.path().join("good");
         let bad_cwd = temp_dir.path().join("bad");
         std::fs::create_dir_all(&good_cwd)?;

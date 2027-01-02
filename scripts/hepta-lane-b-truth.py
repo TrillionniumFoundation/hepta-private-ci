@@ -513,6 +513,10 @@ def delegate_matches_owner(
     if not source.is_relative_to(ROOT.resolve()):
         return False
     packages = package_roots(owner, roots)
+    if "sourceInput" in anchor:
+        from hepta_hia_source_inputs import matches_hia_source_input
+
+        return matches_hia_source_input(ROOT, owner, packages, anchor)
     if any(source.is_relative_to(directory) for directory in packages):
         return True
     workspace = tomllib.loads((ROOT / "codex-rs/Cargo.toml").read_text())["workspace"]

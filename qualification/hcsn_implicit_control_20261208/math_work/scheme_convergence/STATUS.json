@@ -1,0 +1,34 @@
+{
+  "schema": "hcsn.actual-scheme-forward-convergence.v1",
+  "status": "Derived forward weak-convergence theorem under the explicit hypotheses; independently read by root with primary theorem checked",
+  "object": "Exact-arithmetic 166-parameter qvi full-law branch of qvi_temporal_network/neuron.py",
+  "proved": [
+    "Fixed-parameter, fixed-horizon, fixed-finite-corridor weak convergence of actual centered-FV+deterministic-age-queue+B3-reset+boundary-Euler scheme",
+    "Uniform boundary and time-integrated C/R moment convergence",
+    "Full phase-path weak convergence with closed-component state space and the stated initial-age terminal-time caveat",
+    "For the actual all-active reset initialization: weak marginal convergence at every fixed deterministic time",
+    "Weak cumulative firing/escape measure convergence; feature/logit/smooth-loss convergence",
+    "Direct readout and output-bias Jacobian convergence, and fixed-perturbation hidden secant convergence"
+  ],
+  "not_proved": [
+    "A numerical convergence rate",
+    "Convergence under indefinitely refined fixed FP32 arithmetic",
+    "Strong density or pointwise firing-rate convergence",
+    "Removal of the upper physical cap",
+    "Continuum hidden-parameter/input differentiability in general",
+    "Convergence of finite-grid hidden autograd adjoints to continuum derivatives",
+    "Training or task superiority"
+  ],
+  "central_endpoint_observation": "Pointwise endpoint drift/variance consistency is false; exact expected endpoint occupation <=h^2/(2D) makes its integrated defect vanish",
+  "primary_theorem": {
+    "source": "Rebolledo (1980), Section II Proposition 1",
+    "url": "https://link.springer.com/content/pdf/10.1007/BF00587353.pdf",
+    "checked_conditions": [
+      "uniformly vanishing martingale jumps",
+      "predictable bracket converges to deterministic sigma^2 t via proof-only postkill continuation",
+      "negligible accumulated drift correction"
+    ]
+  },
+  "local_matrix_audit": "Nine exact transition/occupation checks, maximum dense identity error 1.1015494072452725e-15; not a convergence proof by simulation",
+  "source_sha256": "fb9560c4d7d194a40c99e6728cd5a2f4c9161174c3db0b24dc0d76c30d8ac13c"
+}

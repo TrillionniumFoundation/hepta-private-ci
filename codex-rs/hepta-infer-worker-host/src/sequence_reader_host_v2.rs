@@ -159,7 +159,7 @@ impl SequenceReaderHostV2 {
         }
         if fence.has_attempt()
             || control
-                .neuron_feature_record(plan.request())
+                .neuron_feature_request_record(plan.request())
                 .map_err(NeuronFeatureControlErrorV2::Control)
                 .map_err(SequenceReaderHostErrorV2::Control)?
                 .is_some()

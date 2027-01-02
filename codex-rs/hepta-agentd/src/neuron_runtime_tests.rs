@@ -27,14 +27,9 @@ use codex_hepta_neuron::canonical_feature_vector_digest_v1;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::Generation;
 use codex_hepta_types::StableId;
-use std::cell::RefCell;
-use std::collections::BTreeMap;
 use std::fs;
 use std::fs::File;
 use std::fs::OpenOptions;
-use std::io::Read;
-use std::io::Seek;
-use std::io::SeekFrom;
 use std::path::PathBuf;
 use std::sync::Arc;
 use std::sync::atomic::AtomicBool;
@@ -52,10 +47,7 @@ fn checked<T, E: std::fmt::Debug>(result: Result<T, E>) -> T {
     }
 }
 
-struct Fixture {
-    root: PathBuf,
-    snapshot_files: RefCell<BTreeMap<&'static str, File>>,
-}
+struct Fixture(PathBuf);
 
 impl Fixture {
     fn new() -> Self {
@@ -65,40 +57,28 @@ impl Fixture {
             std::process::id()
         ));
         checked(fs::create_dir(&root));
-        Self {
-            root,
-            snapshot_files: RefCell::default(),
-        }
+        Self(root)
     }
 
     fn file(&self) -> File {
         self.named_file("journal")
     }
 
-    fn named_file(&self, name: &'static str) -> File {
-        // A reopened owner must not inherit a lock kept alive by its observer.
-        self.snapshot_files.borrow_mut().remove(name);
-        let file = checked(
+    fn named_file(&self, name: &str) -> File {
+        checked(
             OpenOptions::new()
                 .read(true)
                 .write(true)
                 .create(true)
                 .truncate(false)
-                .open(self.root.join(name)),
-        );
-        // Duplicate this open file object; a fresh open cannot read through a
-        // Windows exclusive byte-range lock held by the owner.
-        self.snapshot_files
-            .borrow_mut()
-            .insert(name, checked(file.try_clone()));
-        file
+                .open(self.0.join(name)),
+        )
     }
 }
 
 impl Drop for Fixture {
     fn drop(&mut self) {
-        self.snapshot_files.get_mut().clear();
-        let _ = fs::remove_dir_all(&self.root);
+        let _ = fs::remove_dir_all(&self.0);
     }
 }
 
@@ -279,25 +259,19 @@ impl Fixture {
     ) -> AgentdNeuronOwner<FileAnchorWitnessStore, ProtocolFixtureControl> {
         AgentdNeuronOwner::new(self.runtime(self.witness()), control)
     }
-
-    fn snapshot(&self) -> (Vec<u8>, Vec<u8>) {
-        let mut files = self.snapshot_files.borrow_mut();
-        let journal = snapshot_file(files.get_mut("journal").expect("journal owner opened"));
-        let witness = snapshot_file(files.get_mut("witness").expect("witness owner opened"));
-        (journal, witness)
-    }
 }
 
-fn snapshot_file(file: &mut File) -> Vec<u8> {
-    let position = checked(file.stream_position());
-    checked(file.seek(SeekFrom::Start(0)));
-    let mut bytes = Vec::new();
-    let read = file.read_to_end(&mut bytes);
-    // The observer shares its cursor with the owner; restore it even on error.
-    let restore = file.seek(SeekFrom::Start(position));
-    checked(read);
-    checked(restore);
-    bytes
+fn snapshot<W, P>(owner: &mut AgentdNeuronOwner<W, P>) -> (Vec<u8>, Vec<u8>)
+where
+    W: AnchorWitnessStore,
+    P: NeuronInferenceControlPort,
+{
+    let [journal, witness] = checked(
+        owner
+            .runtime
+            .qualification_file_bytes(/*max_bytes*/ 1024 * 1024),
+    );
+    (journal, witness)
 }
 
 #[test]
@@ -305,11 +279,11 @@ fn agentd_preparation_is_unpublished_and_commit_reuses_the_receipt() {
     let fixture = Fixture::new();
     let control = ProtocolFixtureControl::default();
     let mut owner = fixture.owner(control.clone());
-    let before = fixture.snapshot();
+    let before = snapshot(&mut owner);
     let tick = input(1, Digest32::ZERO);
     let prepared = checked(owner.prepare(tick.clone()));
     assert_eq!(prepared.input(), &tick);
-    assert_eq!(fixture.snapshot(), before);
+    assert_eq!(snapshot(&mut owner), before);
     assert_eq!(checked(owner.runtime().current_anchor()), None);
     let mut expected = prepared.preview().clone();
     let output = checked(owner.commit(prepared));
@@ -322,7 +296,7 @@ fn agentd_preparation_is_unpublished_and_commit_reuses_the_receipt() {
             checkpoint_digest: output.tick.checkpoint_after
         })
     );
-    let after = fixture.snapshot();
+    let after = snapshot(&mut owner);
     assert_ne!(after.0, before.0);
     assert_ne!(after.1, before.1);
     assert_eq!(control.calls.load(Ordering::SeqCst), 1);
@@ -333,9 +307,9 @@ fn agentd_dropped_preparation_keeps_files_unchanged_after_model_work() {
     let fixture = Fixture::new();
     let control = ProtocolFixtureControl::default();
     let mut owner = fixture.owner(control.clone());
-    let before = fixture.snapshot();
+    let before = snapshot(&mut owner);
     drop(checked(owner.prepare(input(1, Digest32::ZERO))));
-    assert_eq!(fixture.snapshot(), before);
+    assert_eq!(snapshot(&mut owner), before);
     assert_eq!(checked(owner.runtime().current_anchor()), None);
     assert_eq!(control.calls.load(Ordering::SeqCst), 1);
 }
@@ -348,18 +322,18 @@ fn agentd_foreign_and_stale_tokens_cannot_publish() {
     let mut a = first.owner(control.clone());
     let mut b = second.owner(ProtocolFixtureControl::default());
     let foreign = checked(a.prepare(input(1, Digest32::ZERO)));
-    let before = second.snapshot();
+    let before = snapshot(&mut b);
     assert_eq!(
         b.commit(foreign),
         Err(NeuronRuntimeError::CheckpointMismatch)
     );
-    assert_eq!(second.snapshot(), before);
+    assert_eq!(snapshot(&mut b), before);
     let prepared = checked(a.prepare(input(1, Digest32::ZERO)));
     let stale = checked(a.prepare(input(1, Digest32::ZERO)));
     checked(a.commit(prepared));
-    let committed = first.snapshot();
+    let committed = snapshot(&mut a);
     assert_eq!(a.commit(stale), Err(NeuronRuntimeError::CheckpointMismatch));
-    assert_eq!(first.snapshot(), committed);
+    assert_eq!(snapshot(&mut a), committed);
     assert_eq!(control.calls.load(Ordering::SeqCst), 3);
 }
 
@@ -371,7 +345,7 @@ fn agentd_reopened_owner_cannot_commit_a_prior_incarnation_token() {
     checked(owner.tick(input(1, Digest32::ZERO)));
     let anchor = checked(owner.runtime().current_anchor()).expect("first tick committed");
     let prepared = checked(owner.prepare(input(2, anchor.checkpoint_digest)));
-    let before = fixture.snapshot();
+    let before = snapshot(&mut owner);
     drop(owner);
     let native = native_config();
     let runtime = checked(NeuronRuntime::recover(
@@ -389,7 +363,7 @@ fn agentd_reopened_owner_cannot_commit_a_prior_incarnation_token() {
         Err(NeuronRuntimeError::CheckpointMismatch)
     );
     assert_eq!(checked(reopened.runtime().current_anchor()), Some(anchor));
-    assert_eq!(fixture.snapshot(), before);
+    assert_eq!(snapshot(&mut reopened), before);
     assert_eq!(control.calls.load(Ordering::SeqCst), 2);
 }
 
@@ -412,6 +386,10 @@ impl AnchorWitnessStore for FailOnceWitness {
             return Err(WitnessStoreError::Unavailable);
         }
         self.inner.compare_and_swap(expected, next)
+    }
+
+    fn qualification_file_bytes(&mut self, max_bytes: usize) -> Result<Vec<u8>, WitnessStoreError> {
+        self.inner.qualification_file_bytes(max_bytes)
     }
 }
 
@@ -437,15 +415,15 @@ fn agentd_prepared_commit_keeps_original_pending_tick_reconciliation() {
     ));
     let anchor =
         checked(owner.runtime().current_anchor()).expect("journal committed before witness");
-    let pending = fixture.snapshot();
+    let pending = snapshot(&mut owner);
     assert!(matches!(
         owner.prepare(input(2, anchor.checkpoint_digest)),
         Err(NeuronRuntimeError::PendingReconciliation)
     ));
     let recovered = checked(owner.tick(tick));
     assert_eq!(recovered.tick.checkpoint_after, anchor.checkpoint_digest);
-    assert_eq!(fixture.snapshot().0, pending.0);
-    assert_ne!(fixture.snapshot().1, pending.1);
+    assert_eq!(snapshot(&mut owner).0, pending.0);
+    assert_ne!(snapshot(&mut owner).1, pending.1);
     assert_eq!(control.calls.load(Ordering::SeqCst), 1);
 }
 

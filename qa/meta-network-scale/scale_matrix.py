@@ -76,6 +76,71 @@ PROVENANCE_FIELDS = (
     "measurement_digest",
 )
 
+# P5 is an evidence-shape validator, never an authority or release issuer.
+# Reject unknown members at every schema level so "qualified" extras cannot
+# be laundered into the evidence record by a later permissive consumer.
+RESULT_FIELDS = (
+    "schema",
+    "size",
+    "arm",
+    "authority",
+    "provenance",
+    "evidence",
+    "evidence_receipts",
+    "metrics",
+    "metrics_receipt",
+    "topology_lifecycle",
+)
+MATRIX_FIELDS = ("schema", "authority", "results")
+MAX_INPUT_BYTES = 2 * 1024 * 1024
+# Preserve the original strict-loader API with the current tighter byte limit.
+MAX_QUALIFICATION_JSON_BYTES = MAX_INPUT_BYTES
+
+
+def _reject_unregistered_keys(
+    record: dict[str, Any], allowed: tuple[str, ...], scope: str
+) -> list[str]:
+    return [
+        f"{scope}.{key} is not a registered field"
+        for key in record
+        if key not in allowed
+    ]
+
+
+def _reject_duplicate_json_members(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+    result: dict[str, Any] = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError(f"duplicate JSON member: {key}")
+        result[key] = value
+    return result
+
+
+def _reject_non_finite_json_constant(value: str) -> None:
+    raise ValueError(f"non-finite JSON constant: {value}")
+
+
+def load_strict_json(stream: Any) -> Any:
+    """Bound and parse UTF-8 evidence without ambiguous JSON coercion."""
+    raw = (
+        stream.buffer.read(MAX_INPUT_BYTES + 1)
+        if hasattr(stream, "buffer")
+        else stream.read(MAX_INPUT_BYTES + 1)
+    )
+    if isinstance(raw, str):
+        raw = raw.encode("utf-8")
+    if len(raw) > MAX_INPUT_BYTES:
+        raise ValueError("qualification input exceeds the 2 MiB limit")
+    try:
+        payload = raw.decode("utf-8")
+    except UnicodeDecodeError as error:
+        raise ValueError("qualification JSON must be valid UTF-8") from error
+    return json.loads(
+        payload,
+        object_pairs_hook=_reject_duplicate_json_members,
+        parse_constant=_reject_non_finite_json_constant,
+    )
+
 
 def build_plan() -> dict[str, Any]:
     return {
@@ -99,15 +164,14 @@ def build_plan() -> dict[str, Any]:
 
 def _finite_number(value: Any) -> bool:
     """Accept finite JSON numbers without coercing arbitrary-size integers."""
-    return type(value) in (int, float) and (
-        type(value) is int or math.isfinite(value)
-    )
+    return type(value) in (int, float) and (type(value) is int or math.isfinite(value))
 
 
 def validate_result(result: Any) -> list[str]:
     if not isinstance(result, dict):
         return ["result must be an object"]
     errors: list[str] = []
+    errors.extend(_reject_unregistered_keys(result, RESULT_FIELDS, "result"))
     if result.get("schema") != "hepta.cell-execution-scale-result.v1":
         errors.append("schema must be hepta.cell-execution-scale-result.v1")
     if type(result.get("size")) is not int or result.get("size") not in SIZES:
@@ -121,6 +185,9 @@ def validate_result(result: Any) -> list[str]:
     if not isinstance(provenance, dict):
         errors.append("provenance must be an object")
     else:
+        errors.extend(
+            _reject_unregistered_keys(provenance, PROVENANCE_FIELDS, "provenance")
+        )
         for key in PROVENANCE_FIELDS:
             value = provenance.get(key)
             pattern = _HEX40 if key in {"source_commit", "source_tree"} else _HEX64
@@ -128,11 +195,16 @@ def validate_result(result: Any) -> list[str]:
                 errors.append(
                     f"provenance.{key} must be a lowercase hexadecimal digest"
                 )
+            elif not any(character != "0" for character in value):
+                errors.append(f"provenance.{key} cannot be a zero digest")
 
     evidence = result.get("evidence")
     if not isinstance(evidence, dict):
         errors.append("evidence must be an object")
     else:
+        errors.extend(
+            _reject_unregistered_keys(evidence, REQUIRED_EVIDENCE, "evidence")
+        )
         for key in REQUIRED_EVIDENCE:
             if evidence.get(key) is not True:
                 errors.append(f"evidence.{key} must be true")
@@ -141,17 +213,36 @@ def validate_result(result: Any) -> list[str]:
     if not isinstance(evidence_receipts, dict):
         errors.append("evidence_receipts must be an object")
     else:
+        errors.extend(
+            _reject_unregistered_keys(
+                evidence_receipts, REQUIRED_EVIDENCE, "evidence_receipts"
+            )
+        )
+        # Each evidence claim must have its own retained receipt. Reusing one
+        # digest for both future-window and rollback, for example, obscures
+        # which independent observation supports which claim.
+        claim_by_receipt: dict[str, str] = {}
         for key in REQUIRED_EVIDENCE:
             value = evidence_receipts.get(key)
             if not isinstance(value, str) or _HEX64.fullmatch(value) is None:
                 errors.append(
                     f"evidence_receipts.{key} must be a lowercase SHA-256 digest"
                 )
+            elif not any(character != "0" for character in value):
+                errors.append(f"evidence_receipts.{key} cannot be a zero digest")
+            else:
+                previous_claim = claim_by_receipt.get(value)
+                if previous_claim is not None:
+                    errors.append(
+                        f"evidence_receipts.{key} reuses the {previous_claim} claim receipt"
+                    )
+                claim_by_receipt[value] = key
 
     metrics = result.get("metrics")
     if not isinstance(metrics, dict):
         errors.append("metrics must be an object")
     else:
+        errors.extend(_reject_unregistered_keys(metrics, REQUIRED_METRICS, "metrics"))
         for key in REQUIRED_METRICS:
             if key not in metrics:
                 errors.append(f"metrics.{key} is required")
@@ -166,12 +257,16 @@ def validate_result(result: Any) -> list[str]:
                 and value > 1
             ):
                 errors.append(f"metrics.{key} must be a unit-interval rate")
-            elif key in {
-                "rss_bytes",
-                "gpu_peak_bytes",
-                "starvation_count",
-                "cache_invalidation_count",
-            } and type(value) is not int:
+            elif (
+                key
+                in {
+                    "rss_bytes",
+                    "gpu_peak_bytes",
+                    "starvation_count",
+                    "cache_invalidation_count",
+                }
+                and type(value) is not int
+            ):
                 errors.append(f"metrics.{key} must be an integer")
 
         percentiles = ("p50_ms", "p95_ms", "p99_ms")
@@ -192,6 +287,56 @@ def validate_result(result: Any) -> list[str]:
         or _HEX64.fullmatch(metrics_receipt) is None
     ):
         errors.append("metrics_receipt must be a lowercase SHA-256 digest")
+    elif not any(character != "0" for character in metrics_receipt):
+        errors.append("metrics_receipt cannot be a zero digest")
+    elif (
+        isinstance(evidence_receipts, dict)
+        and metrics_receipt in evidence_receipts.values()
+    ):
+        errors.append("metrics_receipt cannot reuse an evidence claim receipt")
+    # The measurement bytes, a metrics receipt and independently retained
+    # evidence claims are distinct proof roles. Do not let one raw digest
+    # masquerade as multiple roles even within a single experiment result.
+    measurement_digest = (
+        provenance.get("measurement_digest") if isinstance(provenance, dict) else None
+    )
+    if isinstance(measurement_digest, str) and _HEX64.fullmatch(measurement_digest):
+        if metrics_receipt == measurement_digest:
+            errors.append("metrics_receipt cannot reuse provenance measurement digest")
+        if isinstance(evidence_receipts, dict):
+            for claim in REQUIRED_EVIDENCE:
+                if evidence_receipts.get(claim) == measurement_digest:
+                    errors.append(
+                        f"evidence_receipts.{claim} cannot reuse provenance measurement digest"
+                    )
+    # Identity hashes for a host and a runtime must not be relabelled as
+    # measurements or retained evidence. This checks shape only, not custody.
+    if isinstance(provenance, dict):
+        host_digest = provenance.get("target_host_digest")
+        runtime_digest = provenance.get("runtime_digest")
+        if (
+            isinstance(host_digest, str)
+            and _HEX64.fullmatch(host_digest)
+            and host_digest == runtime_digest
+        ):
+            errors.append("provenance.runtime_digest cannot reuse target_host_digest")
+        for field in ("target_host_digest", "runtime_digest"):
+            identity_digest = provenance.get(field)
+            if not isinstance(identity_digest, str) or not _HEX64.fullmatch(
+                identity_digest
+            ):
+                continue
+            if identity_digest == provenance.get("measurement_digest"):
+                errors.append(f"provenance.{field} cannot reuse measurement digest")
+            if identity_digest == metrics_receipt:
+                errors.append(f"metrics_receipt cannot reuse provenance {field}")
+            if isinstance(evidence_receipts, dict):
+                for claim in REQUIRED_EVIDENCE:
+                    if identity_digest == evidence_receipts.get(claim):
+                        errors.append(
+                            f"evidence_receipts.{claim} cannot reuse provenance {field}"
+                        )
+
     lifecycle = result.get("topology_lifecycle")
     if lifecycle != list(LIFECYCLE):
         errors.append("topology_lifecycle must contain the complete ordered lifecycle")
@@ -209,6 +354,7 @@ def validate_matrix(matrix: dict[str, Any]) -> list[str]:
     if not isinstance(matrix, dict):
         return ["matrix must be an object"]
     errors: list[str] = []
+    errors.extend(_reject_unregistered_keys(matrix, MATRIX_FIELDS, "matrix"))
     if matrix.get("schema") != "hepta.cell-execution-scale-matrix-result.v1":
         errors.append("matrix schema mismatch")
     if matrix.get("authority") != "qualification_only":
@@ -223,20 +369,98 @@ def validate_matrix(matrix: dict[str, Any]) -> list[str]:
     if len(results) > required_count:
         return errors
 
+    # Precollect identity roles so a receipt cannot be relabelled into a
+    # *later* row's runtime, or vice versa. Reuse of one host/runtime under
+    # its own role is expected and is not an evidence replay.
+    identity_roles: dict[str, str] = {}
+    for index, row in enumerate(results):
+        provenance = row.get("provenance") if isinstance(row, dict) else None
+        if not isinstance(provenance, dict):
+            continue
+        for field in ("target_host_digest", "runtime_digest"):
+            digest = provenance.get(field)
+            if not isinstance(digest, str) or not _HEX64.fullmatch(digest):
+                continue
+            previous_role = identity_roles.setdefault(digest, field)
+            if previous_role != field:
+                errors.append(
+                    f"results[{index}].provenance.{field} "
+                    f"reused as a {previous_role} identity digest"
+                )
+
     expected = {(size, arm) for size in SIZES for arm in ARMS}
     seen: set[tuple[int, str]] = set()
     source_host: tuple[str, str, str] | None = None
     # Distinct arms/sizes cannot reuse the same retained measurement.
     metrics_receipts_seen: set[str] = set()
     measurement_digests_seen: set[str] = set()
+    # Each experiment pair must retain its own independently observable
+    # evidence for a given claim. Without this fence, one row's future-window
+    # or rollback receipt can be replayed under a different routing arm.
+    evidence_receipts_seen: dict[str, set[str]] = {
+        claim: set() for claim in REQUIRED_EVIDENCE
+    }
+    # Within each claim, no two experiment arms can share an observation.
+    # Across different claim names, a digest also cannot certify a separate
+    # row: a multi-claim attestation would need its own explicit schema.
+    receipt_owners: dict[str, tuple[str, int]] = {}
     cohort_fields = ("source_commit", "source_tree", "target_host_digest")
     for index, row in enumerate(results):
         if not isinstance(row, dict):
             errors.append(f"results[{index}] must be an object")
             continue
         errors.extend(f"results[{index}].{error}" for error in validate_result(row))
+        evidence_receipts = row.get("evidence_receipts")
+        if isinstance(evidence_receipts, dict):
+            for claim in REQUIRED_EVIDENCE:
+                receipt = evidence_receipts.get(claim)
+                if isinstance(receipt, str) and _HEX64.fullmatch(receipt):
+                    if receipt in identity_roles:
+                        errors.append(
+                            f"results[{index}].evidence_receipts.{claim} "
+                            f"reused as a {identity_roles[receipt]} identity digest"
+                        )
+                    if receipt in metrics_receipts_seen:
+                        errors.append(
+                            f"results[{index}].evidence_receipts.{claim} "
+                            "reused as a metrics receipt"
+                        )
+                    if receipt in measurement_digests_seen:
+                        errors.append(
+                            f"results[{index}].evidence_receipts.{claim} "
+                            "reused as a provenance measurement digest"
+                        )
+                    if receipt in evidence_receipts_seen[claim]:
+                        errors.append(
+                            f"results[{index}].evidence_receipts.{claim} "
+                            "reused across matrix pairs"
+                        )
+                    evidence_receipts_seen[claim].add(receipt)
+                    prior_claim, prior_row = receipt_owners.setdefault(
+                        receipt, (claim, index)
+                    )
+                    if prior_claim != claim and prior_row != index:
+                        errors.append(
+                            f"results[{index}].evidence_receipts.{claim} "
+                            "reused for a different evidence claim"
+                        )
         metrics_receipt = row.get("metrics_receipt")
         if isinstance(metrics_receipt, str) and _HEX64.fullmatch(metrics_receipt):
+            if metrics_receipt in identity_roles:
+                errors.append(
+                    f"results[{index}].metrics_receipt "
+                    f"reused as a {identity_roles[metrics_receipt]} identity digest"
+                )
+            if metrics_receipt in receipt_owners:
+                errors.append(
+                    f"results[{index}].metrics_receipt "
+                    "reused as an evidence claim receipt"
+                )
+            if metrics_receipt in measurement_digests_seen:
+                errors.append(
+                    f"results[{index}].metrics_receipt "
+                    "reused as a provenance measurement digest"
+                )
             if metrics_receipt in metrics_receipts_seen:
                 errors.append(
                     f"results[{index}].metrics_receipt reused across matrix pairs"
@@ -245,14 +469,29 @@ def validate_matrix(matrix: dict[str, Any]) -> list[str]:
         provenance = row.get("provenance")
         if isinstance(provenance, dict):
             measurement_digest = provenance.get("measurement_digest")
-            if (
-                isinstance(measurement_digest, str)
-                and _HEX64.fullmatch(measurement_digest)
+            if isinstance(measurement_digest, str) and _HEX64.fullmatch(
+                measurement_digest
             ):
+                if measurement_digest in identity_roles:
+                    role = identity_roles[measurement_digest]
+                    errors.append(
+                        f"results[{index}].provenance.measurement_digest "
+                        f"reused as a {role} identity digest"
+                    )
                 if measurement_digest in measurement_digests_seen:
                     errors.append(
                         f"results[{index}].provenance.measurement_digest "
                         "reused across matrix pairs"
+                    )
+                if measurement_digest in metrics_receipts_seen:
+                    errors.append(
+                        f"results[{index}].provenance.measurement_digest "
+                        "reused as a metrics receipt"
+                    )
+                if measurement_digest in receipt_owners:
+                    errors.append(
+                        f"results[{index}].provenance.measurement_digest "
+                        "reused as an evidence claim receipt"
                     )
                 measurement_digests_seen.add(measurement_digest)
         size, arm = row.get("size"), row.get("arm")
@@ -289,18 +528,18 @@ def main(argv: list[str]) -> int:
     subparsers = parser.add_subparsers(dest="command", required=True)
     subparsers.add_parser("plan")
     validate = subparsers.add_parser("validate")
-    validate.add_argument("result", type=argparse.FileType("r"))
+    validate.add_argument("result", type=argparse.FileType("rb"))
     validate_matrix_command = subparsers.add_parser("validate-matrix")
-    validate_matrix_command.add_argument("result", type=argparse.FileType("r"))
+    validate_matrix_command.add_argument("result", type=argparse.FileType("rb"))
     args = parser.parse_args(argv)
     if args.command == "plan":
         json.dump(build_plan(), sys.stdout, indent=2)
         sys.stdout.write("\n")
         return 0
     try:
-        result = json.load(args.result)
-    except ValueError as error:
-        print(f"invalid JSON: {error}", file=sys.stderr)
+        result = load_strict_json(args.result)
+    except (ValueError, UnicodeError, RecursionError) as exc:
+        print(f"invalid qualification JSON: {exc}", file=sys.stderr)
         return 1
     errors = (
         validate_matrix(result)

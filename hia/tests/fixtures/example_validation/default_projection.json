@@ -4,7 +4,7 @@
   "files": {
     "codex-rs/Cargo.lock": {
       "original_sha256": "a7f6879e54ff81d671f1993de529f8155a3b48db175815ffc9a7ae172a039757",
-      "current_sha256": "4eb8cbb2839eca79d043e7d7b283115122a491fb25f1d13fbff915a2ff9b3b39",
+      "current_sha256": "fa7e7405a286cf323774e1a30a439e8dd9e48fa6f1d6b7e8f7947bae101a9011",
       "changes": [
         {
           "current_start": 23,
@@ -47,8 +47,47 @@
           ]
         },
         {
-          "current_start": 1372,
-          "current_end": 1373,
+          "current_start": 1328,
+          "current_end": 1330,
+          "current_lines": [
+            "name = \"bincode-next\"\n",
+            "version = \"3.2.0\"\n"
+          ],
+          "original_lines": [
+            "name = \"bincode\"\n",
+            "version = \"1.3.3\"\n"
+          ]
+        },
+        {
+          "current_start": 1331,
+          "current_end": 1332,
+          "current_lines": [
+            "checksum = \"d262d0b897a7057038a9a42ba67ff34427760a66911d8c6f24bb2a7b6bec3e70\"\n"
+          ],
+          "original_lines": [
+            "checksum = \"b1f45e9417d87227c7a56d22e471c6206462cba514c7590c09aff4cf6d1ddcad\"\n"
+          ]
+        },
+        {
+          "current_start": 1333,
+          "current_end": 1335,
+          "current_lines": [
+            " \"pastey\",\n",
+            " \"rapidhash\",\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 1336,
+          "current_end": 1337,
+          "current_lines": [
+            " \"unty-next\",\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 1375,
+          "current_end": 1376,
           "current_lines": [
             " \"syn 3.0.15\",\n"
           ],
@@ -57,8 +96,33 @@
           ]
         },
         {
-          "current_start": 1978,
-          "current_end": 1979,
+          "current_start": 1487,
+          "current_end": 1487,
+          "current_lines": [],
+          "original_lines": [
+            "source = \"registry+https://github.com/rust-lang/crates.io-index\"\n",
+            "checksum = \"1cbd8ffdfb7b4c2ff038726178a780a94f90525ed0ad264c0afaa75dd8c18a64\"\n"
+          ]
+        },
+        {
+          "current_start": 1489,
+          "current_end": 1490,
+          "current_lines": [
+            " \"codex-utils-stable-hash\",\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 1491,
+          "current_end": 1491,
+          "current_lines": [],
+          "original_lines": [
+            " \"fxhash\",\n"
+          ]
+        },
+        {
+          "current_start": 1979,
+          "current_end": 1980,
           "current_lines": [
             " \"jiff 0.2.38\",\n"
           ],
@@ -67,16 +131,49 @@
           ]
         },
         {
-          "current_start": 2343,
-          "current_end": 2344,
+          "current_start": 2125,
+          "current_end": 2126,
           "current_lines": [
+            " \"codex-utils-path\",\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 2260,
+          "current_end": 2261,
+          "current_lines": [
+            " \"insta\",\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 2264,
+          "current_end": 2265,
+          "current_lines": [
+            " \"tempfile\",\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 2347,
+          "current_end": 2349,
+          "current_lines": [
+            " \"codex-utils-cargo-bin\",\n",
             " \"codex-utils-hia-native\",\n"
           ],
           "original_lines": []
         },
         {
-          "current_start": 3190,
-          "current_end": 3200,
+          "current_start": 3116,
+          "current_end": 3117,
+          "current_lines": [
+            " \"codex-utils-cargo-bin\",\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 3196,
+          "current_end": 3206,
           "current_lines": [
             "name = \"codex-execution-core\"\n",
             "version = \"0.0.0\"\n",
@@ -92,48 +189,356 @@
           "original_lines": []
         },
         {
-          "current_start": 3257,
-          "current_end": 3258,
+          "current_start": 3263,
+          "current_end": 3264,
           "current_lines": [
             " \"libc\",\n"
           ],
           "original_lines": []
         },
         {
-          "current_start": 3452,
-          "current_end": 3453,
+          "current_start": 3368,
+          "current_end": 3369,
+          "current_lines": [
+            " \"ctor 0.6.3\",\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 3434,
+          "current_end": 3483,
+          "current_lines": [
+            "name = \"codex-hepta-agent-components\"\n",
+            "version = \"0.0.0\"\n",
+            "dependencies = [\n",
+            " \"codex-hepta-authbus\",\n",
+            " \"codex-hepta-automation\",\n",
+            " \"codex-hepta-bellman-operator\",\n",
+            " \"codex-hepta-codex-adapter\",\n",
+            " \"codex-hepta-cognitive-read\",\n",
+            " \"codex-hepta-cognitive-store\",\n",
+            " \"codex-hepta-cognitive-types\",\n",
+            " \"codex-hepta-context-compiler\",\n",
+            " \"codex-hepta-contracts\",\n",
+            " \"codex-hepta-control-plane\",\n",
+            " \"codex-hepta-evidence\",\n",
+            " \"codex-hepta-fleet\",\n",
+            " \"codex-hepta-infer-core\",\n",
+            " \"codex-hepta-intelligence\",\n",
+            " \"codex-hepta-intelligence-eval\",\n",
+            " \"codex-hepta-intuition\",\n",
+            " \"codex-hepta-learning-artifacts\",\n",
+            " \"codex-hepta-learning-ledger\",\n",
+            " \"codex-hepta-memory\",\n",
+            " \"codex-hepta-memory-extension\",\n",
+            " \"codex-hepta-memory-retrieval\",\n",
+            " \"codex-hepta-ndu\",\n",
+            " \"codex-hepta-neuron\",\n",
+            " \"codex-hepta-objective\",\n",
+            " \"codex-hepta-paths\",\n",
+            " \"codex-hepta-plasticity\",\n",
+            " \"codex-hepta-prompt-optimizer\",\n",
+            " \"codex-hepta-prompt-registry\",\n",
+            " \"codex-hepta-types\",\n",
+            " \"serde\",\n",
+            " \"serde_json\",\n",
+            "]\n",
+            "\n",
+            "[[package]]\n",
+            "name = \"codex-hepta-agent-loop\"\n",
+            "version = \"0.0.0\"\n",
+            "dependencies = [\n",
+            " \"codex-hepta-context-compiler\",\n",
+            " \"codex-hepta-types\",\n",
+            " \"pretty_assertions\",\n",
+            " \"thiserror 2.0.21\",\n",
+            " \"tokio\",\n",
+            " \"tokio-util\",\n",
+            "]\n",
+            "\n",
+            "[[package]]\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 3500,
+          "current_end": 3502,
+          "current_lines": [
+            " \"arc-swap\",\n",
+            " \"base64 0.22.1\",\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 3510,
+          "current_end": 3511,
           "current_lines": [
             " \"codex-execution-core\",\n"
           ],
           "original_lines": []
         },
         {
-          "current_start": 3624,
-          "current_end": 3625,
+          "current_start": 3514,
+          "current_end": 3515,
           "current_lines": [
-            " \"codex-execution-core\",\n"
+            " \"codex-hepta-agent-components\",\n"
           ],
           "original_lines": []
         },
         {
-          "current_start": 3630,
-          "current_end": 3631,
+          "current_start": 3516,
+          "current_end": 3517,
           "current_lines": [
-            " \"pretty_assertions\",\n"
+            " \"codex-hepta-agentd\",\n"
           ],
           "original_lines": []
         },
         {
-          "current_start": 3738,
-          "current_end": 3739,
+          "current_start": 3544,
+          "current_end": 3545,
+          "current_lines": [
+            " \"codex-hepta-operator-acceptance\",\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 3551,
+          "current_end": 3553,
+          "current_lines": [
+            " \"codex-history\",\n",
+            " \"codex-mcp\",\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 3556,
+          "current_end": 3557,
+          "current_lines": [
+            " \"codex-rmcp-client\",\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 3568,
+          "current_end": 3570,
+          "current_lines": [
+            " \"getrandom 0.2.17\",\n",
+            " \"hepta-control-core\",\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 3571,
+          "current_end": 3573,
+          "current_lines": [
+            " \"insta\",\n",
+            " \"libc\",\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 3585,
+          "current_end": 3586,
+          "current_lines": [
+            " \"tracing-subscriber\",\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 3587,
+          "current_end": 3588,
+          "current_lines": [
+            " \"windows-sys 0.52.0\",\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 3595,
+          "current_end": 3596,
+          "current_lines": [
+            " \"codex-hepta-contracts\",\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 3599,
+          "current_end": 3600,
+          "current_lines": [
+            " \"codex-utils-path\",\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 3602,
+          "current_end": 3603,
+          "current_lines": [
+            " \"rand 0.9.3\",\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 3617,
+          "current_end": 3618,
+          "current_lines": [
+            " \"ed25519-dalek\",\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 3634,
+          "current_end": 3635,
           "current_lines": [
             " \"rustix 1.1.6\",\n"
           ],
           "original_lines": []
         },
         {
-          "current_start": 3778,
-          "current_end": 3780,
+          "current_start": 3685,
+          "current_end": 3686,
+          "current_lines": [
+            " \"codex-hepta-control-plane\",\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 3690,
+          "current_end": 3691,
+          "current_lines": [
+            " \"codex-hepta-plasticity\",\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 3692,
+          "current_end": 3693,
+          "current_lines": [
+            " \"codex-utils-path\",\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 3702,
+          "current_end": 3703,
+          "current_lines": [
+            " \"codex-execution-core\",\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 3708,
+          "current_end": 3709,
+          "current_lines": [
+            " \"pretty_assertions\",\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 3753,
+          "current_end": 3754,
+          "current_lines": [
+            " \"codex-hepta-contracts\",\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 3776,
+          "current_end": 3777,
+          "current_lines": [
+            " \"codex-hepta-cognitive-types\",\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 3781,
+          "current_end": 3782,
+          "current_lines": [
+            " \"ed25519-dalek\",\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 3794,
+          "current_end": 3795,
+          "current_lines": [
+            " \"codex-utils-windows-private-state\",\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 3796,
+          "current_end": 3797,
+          "current_lines": [
+            " \"ml-dsa\",\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 3821,
+          "current_end": 3822,
+          "current_lines": [
+            " \"rustix 1.1.6\",\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 3835,
+          "current_end": 3836,
+          "current_lines": [
+            " \"codex-utils-path\",\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 3837,
+          "current_end": 3838,
+          "current_lines": [
+            " \"pretty_assertions\",\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 3850,
+          "current_end": 3851,
+          "current_lines": [
+            " \"aws-lc-rs\",\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 3853,
+          "current_end": 3854,
+          "current_lines": [
+            " \"codex-state\",\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 3857,
+          "current_end": 3858,
+          "current_lines": [
+            " \"libc\",\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 3863,
+          "current_end": 3864,
+          "current_lines": [
+            " \"sqlx\",\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 3866,
+          "current_end": 3867,
+          "current_lines": [
+            " \"tokio\",\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 3868,
+          "current_end": 3870,
           "current_lines": [
             " \"trnm-protocol\",\n",
             " \"trnm-release-bundle\",\n"
@@ -141,32 +546,98 @@
           "original_lines": []
         },
         {
-          "current_start": 3813,
-          "current_end": 3814,
+          "current_start": 3894,
+          "current_end": 3896,
+          "current_lines": [
+            " \"ed25519-dalek\",\n",
+            " \"libc\",\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 3899,
+          "current_end": 3900,
+          "current_lines": [
+            " \"sha2 0.10.9\",\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 3906,
+          "current_end": 3907,
           "current_lines": [
             " \"anyhow\",\n"
           ],
           "original_lines": []
         },
         {
-          "current_start": 3816,
-          "current_end": 3817,
+          "current_start": 3909,
+          "current_end": 3910,
           "current_lines": [
             " \"codex-arg0\",\n"
           ],
           "original_lines": []
         },
         {
-          "current_start": 3830,
-          "current_end": 3831,
+          "current_start": 3914,
+          "current_end": 3915,
           "current_lines": [
-            " \"codex-utils-home-dir\",\n"
+            " \"codex-hepta-fleet\",\n"
           ],
           "original_lines": []
         },
         {
-          "current_start": 3918,
-          "current_end": 3920,
+          "current_start": 3916,
+          "current_end": 3917,
+          "current_lines": [
+            " \"codex-hepta-learning-artifacts\",\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 3920,
+          "current_end": 3921,
+          "current_lines": [
+            " \"codex-hepta-ndu\",\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 3922,
+          "current_end": 3923,
+          "current_lines": [
+            " \"codex-hepta-paths\",\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 3927,
+          "current_end": 3929,
+          "current_lines": [
+            " \"codex-utils-home-dir\",\n",
+            " \"codex-utils-path\",\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 3931,
+          "current_end": 3932,
+          "current_lines": [
+            " \"insta\",\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 3938,
+          "current_end": 3939,
+          "current_lines": [
+            " \"syn 2.0.117\",\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 3974,
+          "current_end": 3976,
           "current_lines": [
             " \"serde\",\n",
             " \"serde_json\",\n"
@@ -174,41 +645,227 @@
           "original_lines": []
         },
         {
-          "current_start": 3957,
-          "current_end": 3958,
+          "current_start": 3983,
+          "current_end": 3987,
           "current_lines": [
-            " \"blake3\",\n"
+            " \"codex-hepta-automation\",\n",
+            " \"codex-hepta-cell-roles\",\n",
+            " \"codex-hepta-contracts\",\n",
+            " \"codex-hepta-fleet\",\n"
           ],
           "original_lines": []
         },
         {
-          "current_start": 3962,
-          "current_end": 3963,
+          "current_start": 3988,
+          "current_end": 3990,
+          "current_lines": [
+            " \"codex-hepta-paths\",\n",
+            " \"codex-hepta-plasticity\",\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 3991,
+          "current_end": 3992,
+          "current_lines": [
+            " \"codex-utils-cargo-bin\",\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 3994,
+          "current_end": 3999,
+          "current_lines": [
+            " \"rustix 1.1.6\",\n",
+            " \"serde\",\n",
+            " \"serde_json\",\n",
+            " \"tempfile\",\n",
+            " \"tokio\",\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 4011,
+          "current_end": 4015,
+          "current_lines": [
+            "name = \"codex-hepta-joint-propose-helper\"\n",
+            "version = \"0.0.0\"\n",
+            "\n",
+            "[[package]]\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 4018,
+          "current_end": 4019,
+          "current_lines": [
+            " \"codex-hepta-contracts\",\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 4022,
+          "current_end": 4023,
+          "current_lines": [
+            " \"ed25519-dalek\",\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 4024,
+          "current_end": 4026,
+          "current_lines": [
+            " \"rand 0.9.3\",\n",
+            " \"tempfile\",\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 4038,
+          "current_end": 4039,
           "current_lines": [
             " \"codex-utils-path\",\n"
           ],
           "original_lines": []
         },
         {
-          "current_start": 3965,
-          "current_end": 3966,
+          "current_start": 4040,
+          "current_end": 4041,
           "current_lines": [
-            " \"matrix-sdk-crypto\",\n"
+            " \"libc\",\n"
           ],
           "original_lines": []
         },
         {
-          "current_start": 3967,
-          "current_end": 3968,
+          "current_start": 4042,
+          "current_end": 4045,
+          "current_lines": [
+            " \"rustix 1.1.6\",\n",
+            " \"serde\",\n",
+            " \"serde_json\",\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 4082,
+          "current_end": 4083,
+          "current_lines": [
+            " \"blake3\",\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 4087,
+          "current_end": 4088,
+          "current_lines": [
+            " \"codex-utils-path\",\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 4090,
+          "current_end": 4092,
+          "current_lines": [
+            " \"matrix-sdk-crypto\",\n",
+            " \"matrix-sdk-sqlite\",\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 4093,
+          "current_end": 4094,
           "current_lines": [
             " \"rusqlite\",\n"
           ],
           "original_lines": []
         },
         {
-          "current_start": 4120,
-          "current_end": 4134,
+          "current_start": 4101,
+          "current_end": 4102,
           "current_lines": [
+            " \"wiremock\",\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 4164,
+          "current_end": 4165,
+          "current_lines": [
+            " \"codex-hepta-agent-protocol\",\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 4177,
+          "current_end": 4178,
+          "current_lines": [
+            " \"codex-utils-path\",\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 4183,
+          "current_end": 4184,
+          "current_lines": [
+            " \"rustix 1.1.6\",\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 4207,
+          "current_end": 4208,
+          "current_lines": [
+            " \"codex-utils-path\",\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 4225,
+          "current_end": 4241,
+          "current_lines": [
+            "]\n",
+            "\n",
+            "[[package]]\n",
+            "name = \"codex-hepta-memory-federation-wire\"\n",
+            "version = \"0.0.0\"\n",
+            "dependencies = [\n",
+            " \"codex-hepta-memory-federation\",\n",
+            " \"codex-hepta-types\",\n",
+            " \"codex-hepta-wire\",\n",
+            " \"hmac 0.12.1\",\n",
+            " \"pretty_assertions\",\n",
+            " \"rand 0.9.3\",\n",
+            " \"serde\",\n",
+            " \"serde_json\",\n",
+            " \"sha2 0.10.9\",\n",
+            " \"zeroize\",\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 4262,
+          "current_end": 4264,
+          "current_lines": [
+            " \"rustix 1.1.6\",\n",
+            " \"serde\",\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 4265,
+          "current_end": 4266,
+          "current_lines": [
+            " \"sha2 0.10.9\",\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 4267,
+          "current_end": 4281,
+          "current_lines": [
+            "]\n",
+            "\n",
+            "[[package]]\n",
             "name = \"codex-hepta-native-journal\"\n",
             "version = \"0.0.0\"\n",
             "dependencies = [\n",
@@ -219,32 +876,45 @@
             " \"serde_json\",\n",
             " \"sha2 0.10.9\",\n",
             " \"tempfile\",\n",
-            " \"thiserror 2.0.21\",\n",
-            "]\n",
-            "\n",
-            "[[package]]\n"
+            " \"thiserror 2.0.21\",\n"
           ],
           "original_lines": []
         },
         {
-          "current_start": 4137,
-          "current_end": 4138,
+          "current_start": 4287,
+          "current_end": 4288,
           "current_lines": [
             " \"codex-hepta-bellman-operator\",\n"
           ],
           "original_lines": []
         },
         {
-          "current_start": 4139,
-          "current_end": 4140,
+          "current_start": 4289,
+          "current_end": 4290,
           "current_lines": [
             " \"codex-hepta-neuron\",\n"
           ],
           "original_lines": []
         },
         {
-          "current_start": 4154,
-          "current_end": 4156,
+          "current_start": 4294,
+          "current_end": 4295,
+          "current_lines": [
+            " \"rustix 1.1.6\",\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 4302,
+          "current_end": 4303,
+          "current_lines": [
+            " \"codex-hepta-cognitive-types\",\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 4306,
+          "current_end": 4308,
           "current_lines": [
             " \"hmac 0.12.1\",\n",
             " \"libc\",\n"
@@ -252,41 +922,127 @@
           "original_lines": []
         },
         {
-          "current_start": 4159,
-          "current_end": 4161,
+          "current_start": 4311,
+          "current_end": 4314,
           "current_lines": [
             " \"sha2 0.10.9\",\n",
+            " \"sha3\",\n",
             " \"tempfile\",\n"
           ],
           "original_lines": []
         },
         {
-          "current_start": 4270,
-          "current_end": 4271,
+          "current_start": 4348,
+          "current_end": 4352,
           "current_lines": [
-            " \"codex-execution-core\",\n"
+            " \"codex-hepta-evidence\",\n",
+            " \"codex-hepta-neuron\",\n",
+            " \"codex-hepta-types\",\n",
+            " \"codex-utils-path\",\n"
           ],
           "original_lines": []
         },
         {
-          "current_start": 4282,
-          "current_end": 4283,
+          "current_start": 4356,
+          "current_end": 4357,
+          "current_lines": [
+            " \"rustix 1.1.6\",\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 4387,
+          "current_end": 4388,
+          "current_lines": [
+            " \"codex-hepta-contracts\",\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 4390,
+          "current_end": 4391,
           "current_lines": [
             " \"pretty_assertions\",\n"
           ],
           "original_lines": []
         },
         {
-          "current_start": 4853,
-          "current_end": 4854,
+          "current_start": 4430,
+          "current_end": 4431,
+          "current_lines": [
+            " \"codex-execution-core\",\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 4434,
+          "current_end": 4435,
+          "current_lines": [
+            " \"codex-hepta-learning-artifacts\",\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 4436,
+          "current_end": 4437,
+          "current_lines": [
+            " \"codex-hepta-operator-acceptance\",\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 4444,
+          "current_end": 4445,
+          "current_lines": [
+            " \"pretty_assertions\",\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 4448,
+          "current_end": 4449,
+          "current_lines": [
+            " \"socket2 0.6.5\",\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 4494,
+          "current_end": 4495,
+          "current_lines": [
+            " \"codex-hepta-operator-acceptance\",\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 4500,
+          "current_end": 4501,
+          "current_lines": [
+            " \"codex-utils-path\",\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 4750,
+          "current_end": 4751,
+          "current_lines": [
+            " \"keyring-core\",\n"
+          ],
+          "original_lines": [
+            " \"keyring\",\n"
+          ]
+        },
+        {
+          "current_start": 5018,
+          "current_end": 5019,
           "current_lines": [
             " \"codex-utils-hia-native\",\n"
           ],
           "original_lines": []
         },
         {
-          "current_start": 4878,
-          "current_end": 4879,
+          "current_start": 5043,
+          "current_end": 5044,
           "current_lines": [
             " \"jiff 0.2.38\",\n"
           ],
@@ -295,8 +1051,8 @@
           ]
         },
         {
-          "current_start": 4939,
-          "current_end": 4940,
+          "current_start": 5104,
+          "current_end": 5105,
           "current_lines": [
             " \"jiff 0.2.38\",\n"
           ],
@@ -305,8 +1061,34 @@
           ]
         },
         {
-          "current_start": 5517,
-          "current_end": 5518,
+          "current_start": 5296,
+          "current_end": 5297,
+          "current_lines": [
+            " \"tokio-util\",\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 5383,
+          "current_end": 5384,
+          "current_lines": [
+            " \"keyring-core\",\n"
+          ],
+          "original_lines": [
+            " \"keyring\",\n"
+          ]
+        },
+        {
+          "current_start": 5500,
+          "current_end": 5501,
+          "current_lines": [
+            " \"codex-utils-path\",\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 5684,
+          "current_end": 5685,
           "current_lines": [
             " \"jiff 0.2.38\",\n"
           ],
@@ -315,24 +1097,60 @@
           ]
         },
         {
-          "current_start": 5574,
-          "current_end": 5575,
+          "current_start": 5737,
+          "current_end": 5738,
           "current_lines": [
+            " \"sha2 0.10.9\",\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 5742,
+          "current_end": 5743,
+          "current_lines": [
+            " \"windows-sys 0.61.2\",\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 5984,
+          "current_end": 5991,
+          "current_lines": [
+            "name = \"codex-utils-stable-hash\"\n",
+            "version = \"0.0.0\"\n",
+            "dependencies = [\n",
+            " \"pretty_assertions\",\n",
+            "]\n",
+            "\n",
+            "[[package]]\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 6018,
+          "current_end": 6019,
+          "current_lines": [
+            " \"codex-utils-hia-native\",\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 6029,
+          "current_end": 6036,
+          "current_lines": [
+            "]\n",
+            "\n",
+            "[[package]]\n",
+            "name = \"codex-utils-windows-private-state\"\n",
+            "version = \"0.0.0\"\n",
+            "dependencies = [\n",
             " \"windows-sys 0.52.0\",\n"
           ],
           "original_lines": []
         },
         {
-          "current_start": 5843,
-          "current_end": 5844,
-          "current_lines": [
-            " \"codex-utils-hia-native\",\n"
-          ],
-          "original_lines": []
-        },
-        {
-          "current_start": 5926,
-          "current_end": 5927,
+          "current_start": 6108,
+          "current_end": 6109,
           "current_lines": [
             " \"jiff 0.2.38\",\n"
           ],
@@ -341,8 +1159,8 @@
           ]
         },
         {
-          "current_start": 6632,
-          "current_end": 6633,
+          "current_start": 6814,
+          "current_end": 6815,
           "current_lines": [
             " \"syn 3.0.15\",\n"
           ],
@@ -351,8 +1169,8 @@
           ]
         },
         {
-          "current_start": 6665,
-          "current_end": 6666,
+          "current_start": 6847,
+          "current_end": 6848,
           "current_lines": [
             " \"syn 3.0.15\",\n"
           ],
@@ -361,8 +1179,8 @@
           ]
         },
         {
-          "current_start": 6764,
-          "current_end": 6765,
+          "current_start": 6946,
+          "current_end": 6947,
           "current_lines": [
             "version = \"4.1.0\"\n"
           ],
@@ -371,8 +1189,8 @@
           ]
         },
         {
-          "current_start": 6766,
-          "current_end": 6767,
+          "current_start": 6948,
+          "current_end": 6949,
           "current_lines": [
             "checksum = \"ee463b42fe8bd8b7821940bc2ceec841fb521b97380120fec2cbe91ec81d1579\"\n"
           ],
@@ -381,8 +1199,8 @@
           ]
         },
         {
-          "current_start": 6796,
-          "current_end": 6797,
+          "current_start": 6978,
+          "current_end": 6979,
           "current_lines": [
             " \"syn 3.0.15\",\n"
           ],
@@ -391,8 +1209,8 @@
           ]
         },
         {
-          "current_start": 6819,
-          "current_end": 6820,
+          "current_start": 7001,
+          "current_end": 7002,
           "current_lines": [
             " \"syn 3.0.15\",\n"
           ],
@@ -401,8 +1219,26 @@
           ]
         },
         {
-          "current_start": 7045,
-          "current_end": 7046,
+          "current_start": 7058,
+          "current_end": 7058,
+          "current_lines": [],
+          "original_lines": [
+            "]\n",
+            "\n",
+            "[[package]]\n",
+            "name = \"derivative\"\n",
+            "version = \"2.2.0\"\n",
+            "source = \"registry+https://github.com/rust-lang/crates.io-index\"\n",
+            "checksum = \"fcc3dd5e9e9c0b295d6e1e4d811fb6f157d5ffd784b8d202fc62eac8035a770b\"\n",
+            "dependencies = [\n",
+            " \"proc-macro2\",\n",
+            " \"quote\",\n",
+            " \"syn 1.0.109\",\n"
+          ]
+        },
+        {
+          "current_start": 7216,
+          "current_end": 7217,
           "current_lines": [
             " \"windows-sys 0.101.0\",\n"
           ],
@@ -411,8 +1247,8 @@
           ]
         },
         {
-          "current_start": 7411,
-          "current_end": 7412,
+          "current_start": 7582,
+          "current_end": 7583,
           "current_lines": [
             " \"windows-sys 0.61.2\",\n"
           ],
@@ -421,8 +1257,8 @@
           ]
         },
         {
-          "current_start": 7462,
-          "current_end": 7463,
+          "current_start": 7633,
+          "current_end": 7634,
           "current_lines": [
             "source = \"git+https://github.com/jpopesculian/eventsource-stream?rev=665393df292ced43b7932b67d54c79a68bebe301#665393df292ced43b7932b67d54c79a68bebe301\"\n"
           ],
@@ -432,8 +1268,8 @@
           ]
         },
         {
-          "current_start": 7553,
-          "current_end": 7554,
+          "current_start": 7724,
+          "current_end": 7725,
           "current_lines": [
             " \"syn 3.0.15\",\n"
           ],
@@ -442,8 +1278,8 @@
           ]
         },
         {
-          "current_start": 7564,
-          "current_end": 7565,
+          "current_start": 7735,
+          "current_end": 7736,
           "current_lines": [
             "version = \"2.2.0\"\n"
           ],
@@ -452,8 +1288,8 @@
           ]
         },
         {
-          "current_start": 7566,
-          "current_end": 7567,
+          "current_start": 7737,
+          "current_end": 7738,
           "current_lines": [
             "checksum = \"e98d526a729262d9977f396407aa76759e94033539dd66a4ca1a0add013f2b11\"\n"
           ],
@@ -462,24 +1298,24 @@
           ]
         },
         {
-          "current_start": 7568,
-          "current_end": 7568,
+          "current_start": 7739,
+          "current_end": 7739,
           "current_lines": [],
           "original_lines": [
             " \"autocfg\",\n"
           ]
         },
         {
-          "current_start": 7569,
-          "current_end": 7569,
+          "current_start": 7740,
+          "current_end": 7740,
           "current_lines": [],
           "original_lines": [
             " \"heapless\",\n"
           ]
         },
         {
-          "current_start": 7966,
-          "current_end": 7967,
+          "current_start": 8137,
+          "current_end": 8138,
           "current_lines": [
             " \"syn 3.0.15\",\n"
           ],
@@ -488,8 +1324,24 @@
           ]
         },
         {
-          "current_start": 8108,
-          "current_end": 8109,
+          "current_start": 8167,
+          "current_end": 8167,
+          "current_lines": [],
+          "original_lines": [
+            "]\n",
+            "\n",
+            "[[package]]\n",
+            "name = \"fxhash\"\n",
+            "version = \"0.2.1\"\n",
+            "source = \"registry+https://github.com/rust-lang/crates.io-index\"\n",
+            "checksum = \"c31b6d751ae2c7f11320402d34e41349dd1016f8d5d45e48c4312bc8625af50c\"\n",
+            "dependencies = [\n",
+            " \"byteorder\",\n"
+          ]
+        },
+        {
+          "current_start": 8270,
+          "current_end": 8271,
           "current_lines": [
             "version = \"0.91.0\"\n"
           ],
@@ -498,8 +1350,8 @@
           ]
         },
         {
-          "current_start": 8110,
-          "current_end": 8111,
+          "current_start": 8272,
+          "current_end": 8273,
           "current_lines": [
             "checksum = \"c55489aa5c697624ae3841c75c5817bc08e87c3f44743d2b9621920e21a9a4c5\"\n"
           ],
@@ -508,8 +1360,8 @@
           ]
         },
         {
-          "current_start": 8113,
-          "current_end": 8113,
+          "current_start": 8275,
+          "current_end": 8275,
           "current_lines": [],
           "original_lines": [
             " \"gix-archive\",\n",
@@ -517,16 +1369,16 @@
           ]
         },
         {
-          "current_start": 8117,
-          "current_end": 8117,
+          "current_start": 8279,
+          "current_end": 8279,
           "current_lines": [],
           "original_lines": [
             " \"gix-dir\",\n"
           ]
         },
         {
-          "current_start": 8119,
-          "current_end": 8119,
+          "current_start": 8281,
+          "current_end": 8281,
           "current_lines": [],
           "original_lines": [
             " \"gix-features\",\n",
@@ -534,16 +1386,16 @@
           ]
         },
         {
-          "current_start": 8123,
-          "current_end": 8123,
+          "current_start": 8285,
+          "current_end": 8285,
           "current_lines": [],
           "original_lines": [
             " \"gix-index\",\n"
           ]
         },
         {
-          "current_start": 8124,
-          "current_end": 8126,
+          "current_start": 8286,
+          "current_end": 8288,
           "current_lines": [
             " \"gix-macros\",\n",
             " \"gix-note\",\n"
@@ -554,24 +1406,24 @@
           ]
         },
         {
-          "current_start": 8129,
-          "current_end": 8130,
+          "current_start": 8291,
+          "current_end": 8292,
           "current_lines": [
             " \"gix-parallel\",\n"
           ],
           "original_lines": []
         },
         {
-          "current_start": 8132,
-          "current_end": 8133,
+          "current_start": 8294,
+          "current_end": 8295,
           "current_lines": [
             " \"gix-quote\",\n"
           ],
           "original_lines": []
         },
         {
-          "current_start": 8139,
-          "current_end": 8139,
+          "current_start": 8301,
+          "current_end": 8301,
           "current_lines": [],
           "original_lines": [
             " \"gix-status\",\n",
@@ -579,8 +1431,8 @@
           ]
         },
         {
-          "current_start": 8145,
-          "current_end": 8145,
+          "current_start": 8307,
+          "current_end": 8307,
           "current_lines": [],
           "original_lines": [
             " \"gix-worktree\",\n",
@@ -588,24 +1440,24 @@
           ]
         },
         {
-          "current_start": 8146,
-          "current_end": 8147,
+          "current_start": 8308,
+          "current_end": 8309,
           "current_lines": [
             " \"gix-zlib\",\n"
           ],
           "original_lines": []
         },
         {
-          "current_start": 8149,
-          "current_end": 8149,
+          "current_start": 8311,
+          "current_end": 8311,
           "current_lines": [],
           "original_lines": [
             " \"thiserror 2.0.21\",\n"
           ]
         },
         {
-          "current_start": 8153,
-          "current_end": 8154,
+          "current_start": 8315,
+          "current_end": 8316,
           "current_lines": [
             "version = \"0.45.0\"\n"
           ],
@@ -614,8 +1466,8 @@
           ]
         },
         {
-          "current_start": 8155,
-          "current_end": 8156,
+          "current_start": 8317,
+          "current_end": 8318,
           "current_lines": [
             "checksum = \"bb0ca2b29b2b0c1f13d83434f9e4344a4b7fe0c59eeb104fa68e3bb6e62415e7\"\n"
           ],
@@ -624,8 +1476,8 @@
           ]
         },
         {
-          "current_start": 8160,
-          "current_end": 8161,
+          "current_start": 8322,
+          "current_end": 8323,
           "current_lines": [
             " \"gix-macros\",\n"
           ],
@@ -646,8 +1498,8 @@
           ]
         },
         {
-          "current_start": 8165,
-          "current_end": 8166,
+          "current_start": 8327,
+          "current_end": 8328,
           "current_lines": [
             "version = \"0.38.0\"\n"
           ],
@@ -656,8 +1508,8 @@
           ]
         },
         {
-          "current_start": 8167,
-          "current_end": 8168,
+          "current_start": 8329,
+          "current_end": 8330,
           "current_lines": [
             "checksum = \"d036e63be361bc5ec653cbf41c8cef56313a518082b0730cc41bfefccafca66d\"\n"
           ],
@@ -666,40 +1518,40 @@
           ]
         },
         {
-          "current_start": 8170,
-          "current_end": 8171,
+          "current_start": 8332,
+          "current_end": 8333,
           "current_lines": [
             " \"gix-error\",\n"
           ],
           "original_lines": []
         },
         {
-          "current_start": 8172,
-          "current_end": 8173,
+          "current_start": 8334,
+          "current_end": 8335,
           "current_lines": [
             " \"gix-parallel\",\n"
           ],
           "original_lines": []
         },
         {
-          "current_start": 8176,
-          "current_end": 8176,
+          "current_start": 8338,
+          "current_end": 8338,
           "current_lines": [],
           "original_lines": [
             " \"kstring\",\n"
           ]
         },
         {
-          "current_start": 8177,
-          "current_end": 8177,
+          "current_start": 8339,
+          "current_end": 8339,
           "current_lines": [],
           "original_lines": [
             " \"thiserror 2.0.21\",\n"
           ]
         },
         {
-          "current_start": 8181,
-          "current_end": 8181,
+          "current_start": 8343,
+          "current_end": 8343,
           "current_lines": [],
           "original_lines": [
             "name = \"gix-bitmap\"\n",
@@ -734,8 +1586,8 @@
           ]
         },
         {
-          "current_start": 8182,
-          "current_end": 8183,
+          "current_start": 8344,
+          "current_end": 8345,
           "current_lines": [
             "version = \"0.10.2\"\n"
           ],
@@ -744,8 +1596,8 @@
           ]
         },
         {
-          "current_start": 8184,
-          "current_end": 8185,
+          "current_start": 8346,
+          "current_end": 8347,
           "current_lines": [
             "checksum = \"60cd5f0e47ffae98bad241ccbc031693765004fb4c2a419f7fda2963232af1e3\"\n"
           ],
@@ -754,8 +1606,8 @@
           ]
         },
         {
-          "current_start": 8191,
-          "current_end": 8192,
+          "current_start": 8353,
+          "current_end": 8354,
           "current_lines": [
             "version = \"0.12.2\"\n"
           ],
@@ -764,8 +1616,8 @@
           ]
         },
         {
-          "current_start": 8193,
-          "current_end": 8194,
+          "current_start": 8355,
+          "current_end": 8356,
           "current_lines": [
             "checksum = \"2986e78ebad43510ccd7dd18bd9f22e9afd52f2de791e2979b9c715bacb6f0a8\"\n"
           ],
@@ -774,24 +1626,24 @@
           ]
         },
         {
-          "current_start": 8196,
-          "current_end": 8197,
+          "current_start": 8358,
+          "current_end": 8359,
           "current_lines": [
             " \"gix-error\",\n"
           ],
           "original_lines": []
         },
         {
-          "current_start": 8200,
-          "current_end": 8200,
+          "current_start": 8362,
+          "current_end": 8362,
           "current_lines": [],
           "original_lines": [
             " \"shell-words\",\n"
           ]
         },
         {
-          "current_start": 8204,
-          "current_end": 8205,
+          "current_start": 8366,
+          "current_end": 8367,
           "current_lines": [
             "version = \"0.43.0\"\n"
           ],
@@ -800,8 +1652,8 @@
           ]
         },
         {
-          "current_start": 8206,
-          "current_end": 8207,
+          "current_start": 8368,
+          "current_end": 8369,
           "current_lines": [
             "checksum = \"cf9c1d5c9411f84b5e61edff9190542bec56e56d7643dd282c6c8befc9d7e80c\"\n"
           ],
@@ -810,8 +1662,8 @@
           ]
         },
         {
-          "current_start": 8218,
-          "current_end": 8219,
+          "current_start": 8380,
+          "current_end": 8381,
           "current_lines": [
             "version = \"0.63.0\"\n"
           ],
@@ -820,8 +1672,8 @@
           ]
         },
         {
-          "current_start": 8220,
-          "current_end": 8221,
+          "current_start": 8382,
+          "current_end": 8383,
           "current_lines": [
             "checksum = \"f06d363f95262db002209d4603a53fd5464101d37b4387698d6045e4d06745ea\"\n"
           ],
@@ -830,8 +1682,8 @@
           ]
         },
         {
-          "current_start": 8224,
-          "current_end": 8225,
+          "current_start": 8386,
+          "current_end": 8387,
           "current_lines": [
             " \"gix-error\",\n"
           ],
@@ -840,16 +1692,16 @@
           ]
         },
         {
-          "current_start": 8226,
-          "current_end": 8227,
+          "current_start": 8388,
+          "current_end": 8389,
           "current_lines": [
             " \"gix-parallel\",\n"
           ],
           "original_lines": []
         },
         {
-          "current_start": 8230,
-          "current_end": 8232,
+          "current_start": 8392,
+          "current_end": 8394,
           "current_lines": [
             " \"gix-trace\",\n",
             " \"gix-utils\",\n"
@@ -857,16 +1709,16 @@
           "original_lines": []
         },
         {
-          "current_start": 8233,
-          "current_end": 8233,
+          "current_start": 8395,
+          "current_end": 8395,
           "current_lines": [],
           "original_lines": [
             " \"thiserror 2.0.21\",\n"
           ]
         },
         {
-          "current_start": 8238,
-          "current_end": 8239,
+          "current_start": 8400,
+          "current_end": 8401,
           "current_lines": [
             "version = \"0.21.2\"\n"
           ],
@@ -875,8 +1727,8 @@
           ]
         },
         {
-          "current_start": 8240,
-          "current_end": 8241,
+          "current_start": 8402,
+          "current_end": 8403,
           "current_lines": [
             "checksum = \"d7666081ef0ecc5e1dc54bc6ce16dac9d7b9490780f6c130393ef9e50c909d4a\"\n"
           ],
@@ -885,32 +1737,32 @@
           ]
         },
         {
-          "current_start": 8244,
-          "current_end": 8245,
+          "current_start": 8406,
+          "current_end": 8407,
           "current_lines": [
             " \"gix-error\",\n"
           ],
           "original_lines": []
         },
         {
-          "current_start": 8246,
-          "current_end": 8247,
+          "current_start": 8408,
+          "current_end": 8409,
           "current_lines": [
             " \"gix-utils\",\n"
           ],
           "original_lines": []
         },
         {
-          "current_start": 8248,
-          "current_end": 8248,
+          "current_start": 8410,
+          "current_end": 8410,
           "current_lines": [],
           "original_lines": [
             " \"thiserror 2.0.21\",\n"
           ]
         },
         {
-          "current_start": 8252,
-          "current_end": 8253,
+          "current_start": 8414,
+          "current_end": 8415,
           "current_lines": [
             "version = \"0.19.0\"\n"
           ],
@@ -919,8 +1771,8 @@
           ]
         },
         {
-          "current_start": 8254,
-          "current_end": 8255,
+          "current_start": 8416,
+          "current_end": 8417,
           "current_lines": [
             "checksum = \"b44e409b7d777f1c9288adb02462a6c713e4837a182a8126f70d68cf280042f0\"\n"
           ],
@@ -929,16 +1781,16 @@
           ]
         },
         {
-          "current_start": 8258,
-          "current_end": 8259,
+          "current_start": 8420,
+          "current_end": 8421,
           "current_lines": [
             " \"gix-macros\",\n"
           ],
           "original_lines": []
         },
         {
-          "current_start": 8260,
-          "current_end": 8261,
+          "current_start": 8422,
+          "current_end": 8423,
           "current_lines": [
             " \"jiff 1.2.0\",\n"
           ],
@@ -947,8 +1799,8 @@
           ]
         },
         {
-          "current_start": 8265,
-          "current_end": 8266,
+          "current_start": 8427,
+          "current_end": 8428,
           "current_lines": [
             "version = \"0.71.0\"\n"
           ],
@@ -957,8 +1809,8 @@
           ]
         },
         {
-          "current_start": 8267,
-          "current_end": 8268,
+          "current_start": 8429,
+          "current_end": 8430,
           "current_lines": [
             "checksum = \"23c3d75df24ec51259717e7fe7dc6ec39137fdd26c663683447084c27b67e0fd\"\n"
           ],
@@ -967,8 +1819,8 @@
           ]
         },
         {
-          "current_start": 8270,
-          "current_end": 8271,
+          "current_start": 8432,
+          "current_end": 8433,
           "current_lines": [
             " \"gix-error\",\n"
           ],
@@ -979,16 +1831,16 @@
           ]
         },
         {
-          "current_start": 8272,
-          "current_end": 8272,
+          "current_start": 8434,
+          "current_end": 8434,
           "current_lines": [],
           "original_lines": [
             " \"gix-imara-diff\",\n"
           ]
         },
         {
-          "current_start": 8273,
-          "current_end": 8273,
+          "current_start": 8435,
+          "current_end": 8435,
           "current_lines": [],
           "original_lines": [
             " \"gix-path\",\n",
@@ -1020,8 +1872,8 @@
           ]
         },
         {
-          "current_start": 8277,
-          "current_end": 8278,
+          "current_start": 8439,
+          "current_end": 8440,
           "current_lines": [
             "version = \"0.58.0\"\n"
           ],
@@ -1030,8 +1882,8 @@
           ]
         },
         {
-          "current_start": 8279,
-          "current_end": 8280,
+          "current_start": 8441,
+          "current_end": 8442,
           "current_lines": [
             "checksum = \"cbcdeda976044272db7c6f57b8b987e2609825ea3a0ebbf1bde2053d88738ac0\"\n"
           ],
@@ -1040,16 +1892,16 @@
           ]
         },
         {
-          "current_start": 8283,
-          "current_end": 8284,
+          "current_start": 8445,
+          "current_end": 8446,
           "current_lines": [
             " \"gix-error\",\n"
           ],
           "original_lines": []
         },
         {
-          "current_start": 8288,
-          "current_end": 8298,
+          "current_start": 8450,
+          "current_end": 8460,
           "current_lines": [
             "]\n",
             "\n",
@@ -1067,8 +1919,8 @@
           ]
         },
         {
-          "current_start": 8302,
-          "current_end": 8303,
+          "current_start": 8464,
+          "current_end": 8465,
           "current_lines": [
             "version = \"0.5.3\"\n"
           ],
@@ -1077,8 +1929,8 @@
           ]
         },
         {
-          "current_start": 8304,
-          "current_end": 8305,
+          "current_start": 8466,
+          "current_end": 8467,
           "current_lines": [
             "checksum = \"50ad6c42fa50280f382026ff838a8afa7ab2ad83e92349cab4392972baae69cd\"\n"
           ],
@@ -1087,8 +1939,8 @@
           ]
         },
         {
-          "current_start": 8310,
-          "current_end": 8310,
+          "current_start": 8472,
+          "current_end": 8472,
           "current_lines": [],
           "original_lines": [
             "name = \"gix-features\"\n",
@@ -1113,8 +1965,8 @@
           ]
         },
         {
-          "current_start": 8311,
-          "current_end": 8312,
+          "current_start": 8473,
+          "current_end": 8474,
           "current_lines": [
             "version = \"0.37.0\"\n"
           ],
@@ -1123,8 +1975,8 @@
           ]
         },
         {
-          "current_start": 8313,
-          "current_end": 8314,
+          "current_start": 8475,
+          "current_end": 8476,
           "current_lines": [
             "checksum = \"3e0be902515f7d8039eda97acc917c9080065ba57b385291a949df68d66b6c71\"\n"
           ],
@@ -1133,16 +1985,16 @@
           ]
         },
         {
-          "current_start": 8316,
-          "current_end": 8316,
+          "current_start": 8478,
+          "current_end": 8478,
           "current_lines": [],
           "original_lines": [
             " \"encoding_rs\",\n"
           ]
         },
         {
-          "current_start": 8318,
-          "current_end": 8320,
+          "current_start": 8480,
+          "current_end": 8482,
           "current_lines": [
             " \"gix-encoding\",\n",
             " \"gix-error\",\n"
@@ -1150,16 +2002,16 @@
           "original_lines": []
         },
         {
-          "current_start": 8328,
-          "current_end": 8328,
+          "current_start": 8490,
+          "current_end": 8490,
           "current_lines": [],
           "original_lines": [
             " \"thiserror 2.0.21\",\n"
           ]
         },
         {
-          "current_start": 8332,
-          "current_end": 8333,
+          "current_start": 8494,
+          "current_end": 8495,
           "current_lines": [
             "version = \"1.0.0\"\n"
           ],
@@ -1168,8 +2020,8 @@
           ]
         },
         {
-          "current_start": 8334,
-          "current_end": 8335,
+          "current_start": 8496,
+          "current_end": 8497,
           "current_lines": [
             "checksum = \"516aec0f136bdfb26420ced8e43e1d5b36b967cd94aa1c763036208f25b8e888\"\n"
           ],
@@ -1178,8 +2030,8 @@
           ]
         },
         {
-          "current_start": 8337,
-          "current_end": 8340,
+          "current_start": 8499,
+          "current_end": 8502,
           "current_lines": [
             " \"gix-error\",\n",
             " \"gix-macros\",\n",
@@ -1191,8 +2043,8 @@
           ]
         },
         {
-          "current_start": 8342,
-          "current_end": 8344,
+          "current_start": 8504,
+          "current_end": 8506,
           "current_lines": [
             " \"libc\",\n",
             " \"walkdir\",\n"
@@ -1202,8 +2054,8 @@
           ]
         },
         {
-          "current_start": 8348,
-          "current_end": 8349,
+          "current_start": 8510,
+          "current_end": 8511,
           "current_lines": [
             "version = \"0.30.0\"\n"
           ],
@@ -1212,8 +2064,8 @@
           ]
         },
         {
-          "current_start": 8350,
-          "current_end": 8351,
+          "current_start": 8512,
+          "current_end": 8513,
           "current_lines": [
             "checksum = \"48b4b3c2353cc9f9709a49d8c3b9c7a7a0188d43eeb756ac9a5a36bc397b013c\"\n"
           ],
@@ -1222,8 +2074,8 @@
           ]
         },
         {
-          "current_start": 8354,
-          "current_end": 8355,
+          "current_start": 8516,
+          "current_end": 8517,
           "current_lines": [
             " \"gix-fs\",\n"
           ],
@@ -1232,8 +2084,8 @@
           ]
         },
         {
-          "current_start": 8356,
-          "current_end": 8358,
+          "current_start": 8518,
+          "current_end": 8520,
           "current_lines": [
             " \"gix-trace\",\n",
             " \"gix-utils\",\n"
@@ -1241,8 +2093,8 @@
           "original_lines": []
         },
         {
-          "current_start": 8362,
-          "current_end": 8363,
+          "current_start": 8524,
+          "current_end": 8525,
           "current_lines": [
             "version = \"0.29.0\"\n"
           ],
@@ -1251,8 +2103,8 @@
           ]
         },
         {
-          "current_start": 8364,
-          "current_end": 8365,
+          "current_start": 8526,
+          "current_end": 8527,
           "current_lines": [
             "checksum = \"2b6253d384423a2240f1098c2fefe11d44191c1668e94546f6f727f4afc6b8b3\"\n"
           ],
@@ -1261,8 +2113,8 @@
           ]
         },
         {
-          "current_start": 8367,
-          "current_end": 8371,
+          "current_start": 8529,
+          "current_end": 8533,
           "current_lines": [
             " \"gix-error\",\n",
             " \"gix-macros\",\n",
@@ -1276,8 +2128,8 @@
           ]
         },
         {
-          "current_start": 8375,
-          "current_end": 8376,
+          "current_start": 8537,
+          "current_end": 8538,
           "current_lines": [
             "version = \"0.19.0\"\n"
           ],
@@ -1286,8 +2138,8 @@
           ]
         },
         {
-          "current_start": 8377,
-          "current_end": 8378,
+          "current_start": 8539,
+          "current_end": 8540,
           "current_lines": [
             "checksum = \"647aa884e63e533c8f5dc32ee7f47a3ed3bc268abdb6ba0312168c238899cde0\"\n"
           ],
@@ -1296,8 +2148,8 @@
           ]
         },
         {
-          "current_start": 8381,
-          "current_end": 8382,
+          "current_start": 8543,
+          "current_end": 8544,
           "current_lines": [
             " \"parking_lot 0.13.0\",\n"
           ],
@@ -1357,8 +2209,8 @@
           ]
         },
         {
-          "current_start": 8386,
-          "current_end": 8387,
+          "current_start": 8548,
+          "current_end": 8549,
           "current_lines": [
             "version = \"27.0.0\"\n"
           ],
@@ -1367,8 +2219,8 @@
           ]
         },
         {
-          "current_start": 8388,
-          "current_end": 8389,
+          "current_start": 8550,
+          "current_end": 8551,
           "current_lines": [
             "checksum = \"9699276e6ce4321f42a648e6964615ac3e0c4efabf6644e8d7c044971817894d\"\n"
           ],
@@ -1377,8 +2229,8 @@
           ]
         },
         {
-          "current_start": 8390,
-          "current_end": 8393,
+          "current_start": 8552,
+          "current_end": 8555,
           "current_lines": [
             " \"gix-error\",\n",
             " \"gix-fs\",\n",
@@ -1387,16 +2239,16 @@
           "original_lines": []
         },
         {
-          "current_start": 8395,
-          "current_end": 8395,
+          "current_start": 8557,
+          "current_end": 8557,
           "current_lines": [],
           "original_lines": [
             " \"thiserror 2.0.21\",\n"
           ]
         },
         {
-          "current_start": 8398,
-          "current_end": 8400,
+          "current_start": 8560,
+          "current_end": 8562,
           "current_lines": [
             "name = \"gix-macros\"\n",
             "version = \"0.2.2\"\n"
@@ -1407,8 +2259,8 @@
           ]
         },
         {
-          "current_start": 8401,
-          "current_end": 8402,
+          "current_start": 8563,
+          "current_end": 8564,
           "current_lines": [
             "checksum = \"79ca2ec664aea06d549444f9cd35546dd1732b2ea188b48159cea4fbf2a05848\"\n"
           ],
@@ -1417,8 +2269,8 @@
           ]
         },
         {
-          "current_start": 8403,
-          "current_end": 8406,
+          "current_start": 8565,
+          "current_end": 8568,
           "current_lines": [
             " \"proc-macro2\",\n",
             " \"quote\",\n",
@@ -1446,8 +2298,8 @@
           ]
         },
         {
-          "current_start": 8409,
-          "current_end": 8411,
+          "current_start": 8571,
+          "current_end": 8573,
           "current_lines": [
             "name = \"gix-note\"\n",
             "version = \"0.4.0\"\n"
@@ -1458,8 +2310,8 @@
           ]
         },
         {
-          "current_start": 8412,
-          "current_end": 8413,
+          "current_start": 8574,
+          "current_end": 8575,
           "current_lines": [
             "checksum = \"e6960a93c036a132802cc72824a8973327777ff291fdb16455db44cb18dcd1c5\"\n"
           ],
@@ -1468,8 +2320,8 @@
           ]
         },
         {
-          "current_start": 8414,
-          "current_end": 8415,
+          "current_start": 8576,
+          "current_end": 8577,
           "current_lines": [
             " \"gix-error\",\n"
           ],
@@ -1480,16 +2332,16 @@
           ]
         },
         {
-          "current_start": 8417,
-          "current_end": 8417,
+          "current_start": 8579,
+          "current_end": 8579,
           "current_lines": [],
           "original_lines": [
             " \"gix-revwalk\",\n"
           ]
         },
         {
-          "current_start": 8421,
-          "current_end": 8422,
+          "current_start": 8583,
+          "current_end": 8584,
           "current_lines": [
             "version = \"0.67.0\"\n"
           ],
@@ -1498,8 +2350,8 @@
           ]
         },
         {
-          "current_start": 8423,
-          "current_end": 8424,
+          "current_start": 8585,
+          "current_end": 8586,
           "current_lines": [
             "checksum = \"902209f89e8f90fb347bb34eaf79b5bd0f4f1d998e7996bfa87cf7efb9b00cb8\"\n"
           ],
@@ -1508,8 +2360,8 @@
           ]
         },
         {
-          "current_start": 8428,
-          "current_end": 8429,
+          "current_start": 8590,
+          "current_end": 8591,
           "current_lines": [
             " \"gix-error\",\n"
           ],
@@ -1518,16 +2370,16 @@
           ]
         },
         {
-          "current_start": 8435,
-          "current_end": 8435,
+          "current_start": 8597,
+          "current_end": 8597,
           "current_lines": [],
           "original_lines": [
             " \"thiserror 2.0.21\",\n"
           ]
         },
         {
-          "current_start": 8439,
-          "current_end": 8440,
+          "current_start": 8601,
+          "current_end": 8602,
           "current_lines": [
             "version = \"0.88.0\"\n"
           ],
@@ -1536,8 +2388,8 @@
           ]
         },
         {
-          "current_start": 8441,
-          "current_end": 8442,
+          "current_start": 8603,
+          "current_end": 8604,
           "current_lines": [
             "checksum = \"aa609d917320d748466e5be7f65243cdbb42f94eedc3d041d5ee3549d42c6c8e\"\n"
           ],
@@ -1546,8 +2398,8 @@
           ]
         },
         {
-          "current_start": 8444,
-          "current_end": 8446,
+          "current_start": 8606,
+          "current_end": 8608,
           "current_lines": [
             " \"crc32fast\",\n",
             " \"gix-error\",\n"
@@ -1557,16 +2409,16 @@
           ]
         },
         {
-          "current_start": 8451,
-          "current_end": 8452,
+          "current_start": 8613,
+          "current_end": 8614,
           "current_lines": [
             " \"gix-parallel\",\n"
           ],
           "original_lines": []
         },
         {
-          "current_start": 8454,
-          "current_end": 8457,
+          "current_start": 8616,
+          "current_end": 8619,
           "current_lines": [
             " \"gix-trace\",\n",
             " \"gix-utils\",\n",
@@ -1575,8 +2427,8 @@
           "original_lines": []
         },
         {
-          "current_start": 8458,
-          "current_end": 8459,
+          "current_start": 8620,
+          "current_end": 8621,
           "current_lines": [
             " \"parking_lot 0.13.0\",\n"
           ],
@@ -1585,16 +2437,16 @@
           ]
         },
         {
-          "current_start": 8460,
-          "current_end": 8460,
+          "current_start": 8622,
+          "current_end": 8622,
           "current_lines": [],
           "original_lines": [
             " \"thiserror 2.0.21\",\n"
           ]
         },
         {
-          "current_start": 8464,
-          "current_end": 8465,
+          "current_start": 8626,
+          "current_end": 8627,
           "current_lines": [
             "version = \"0.78.0\"\n"
           ],
@@ -1603,8 +2455,8 @@
           ]
         },
         {
-          "current_start": 8466,
-          "current_end": 8467,
+          "current_start": 8628,
+          "current_end": 8629,
           "current_lines": [
             "checksum = \"d73ec40dd101c3fd10f83037e354ee4ac200f81cd45c39e63d517d3fc03a186a\"\n"
           ],
@@ -1613,32 +2465,32 @@
           ]
         },
         {
-          "current_start": 8469,
-          "current_end": 8470,
+          "current_start": 8631,
+          "current_end": 8632,
           "current_lines": [
             " \"crc32fast\",\n"
           ],
           "original_lines": []
         },
         {
-          "current_start": 8472,
-          "current_end": 8472,
+          "current_start": 8634,
+          "current_end": 8634,
           "current_lines": [],
           "original_lines": [
             " \"gix-features\",\n"
           ]
         },
         {
-          "current_start": 8475,
-          "current_end": 8476,
+          "current_start": 8637,
+          "current_end": 8638,
           "current_lines": [
             " \"gix-parallel\",\n"
           ],
           "original_lines": []
         },
         {
-          "current_start": 8477,
-          "current_end": 8480,
+          "current_start": 8639,
+          "current_end": 8642,
           "current_lines": [
             " \"gix-trace\",\n",
             " \"gix-utils\",\n",
@@ -1647,16 +2499,16 @@
           "original_lines": []
         },
         {
-          "current_start": 8482,
-          "current_end": 8482,
+          "current_start": 8644,
+          "current_end": 8644,
           "current_lines": [],
           "original_lines": [
             " \"thiserror 2.0.21\",\n"
           ]
         },
         {
-          "current_start": 8486,
-          "current_end": 8487,
+          "current_start": 8648,
+          "current_end": 8649,
           "current_lines": [
             "version = \"0.24.2\"\n"
           ],
@@ -1665,8 +2517,8 @@
           ]
         },
         {
-          "current_start": 8488,
-          "current_end": 8489,
+          "current_start": 8650,
+          "current_end": 8651,
           "current_lines": [
             "checksum = \"6e198121152a397ad1007e3334931b04b393fa17f6af34f17b33e376b15bf5ea\"\n"
           ],
@@ -1675,16 +2527,16 @@
           ]
         },
         {
-          "current_start": 8492,
-          "current_end": 8493,
+          "current_start": 8654,
+          "current_end": 8655,
           "current_lines": [
             " \"gix-error\",\n"
           ],
           "original_lines": []
         },
         {
-          "current_start": 8494,
-          "current_end": 8506,
+          "current_start": 8656,
+          "current_end": 8668,
           "current_lines": [
             "]\n",
             "\n",
@@ -1704,8 +2556,8 @@
           ]
         },
         {
-          "current_start": 8510,
-          "current_end": 8511,
+          "current_start": 8672,
+          "current_end": 8673,
           "current_lines": [
             "version = \"0.14.2\"\n"
           ],
@@ -1714,8 +2566,8 @@
           ]
         },
         {
-          "current_start": 8512,
-          "current_end": 8513,
+          "current_start": 8674,
+          "current_end": 8675,
           "current_lines": [
             "checksum = \"615e3ff75800c67022ec8065b67e0846420a88c5f484e6c4fd81c78472e4c77a\"\n"
           ],
@@ -1724,16 +2576,16 @@
           ]
         },
         {
-          "current_start": 8515,
-          "current_end": 8516,
+          "current_start": 8677,
+          "current_end": 8678,
           "current_lines": [
             " \"gix-error\",\n"
           ],
           "original_lines": []
         },
         {
-          "current_start": 8518,
-          "current_end": 8519,
+          "current_start": 8680,
+          "current_end": 8681,
           "current_lines": [
             " \"winreg 0.56.0\",\n"
           ],
@@ -1757,8 +2609,8 @@
           ]
         },
         {
-          "current_start": 8523,
-          "current_end": 8524,
+          "current_start": 8685,
+          "current_end": 8686,
           "current_lines": [
             "version = \"0.69.0\"\n"
           ],
@@ -1767,8 +2619,8 @@
           ]
         },
         {
-          "current_start": 8525,
-          "current_end": 8526,
+          "current_start": 8687,
+          "current_end": 8688,
           "current_lines": [
             "checksum = \"6faba99a4e1b831c6fe8500601cac3e8e167be548977adb800ab1cf709255253\"\n"
           ],
@@ -1777,8 +2629,8 @@
           ]
         },
         {
-          "current_start": 8529,
-          "current_end": 8531,
+          "current_start": 8691,
+          "current_end": 8693,
           "current_lines": [
             " \"gix-error\",\n",
             " \"gix-fs\",\n"
@@ -1788,32 +2640,32 @@
           ]
         },
         {
-          "current_start": 8532,
-          "current_end": 8533,
+          "current_start": 8694,
+          "current_end": 8695,
           "current_lines": [
             " \"gix-macros\",\n"
           ],
           "original_lines": []
         },
         {
-          "current_start": 8537,
-          "current_end": 8537,
+          "current_start": 8699,
+          "current_end": 8699,
           "current_lines": [],
           "original_lines": [
             " \"maybe-async\",\n"
           ]
         },
         {
-          "current_start": 8538,
-          "current_end": 8538,
+          "current_start": 8700,
+          "current_end": 8700,
           "current_lines": [],
           "original_lines": [
             " \"thiserror 2.0.21\",\n"
           ]
         },
         {
-          "current_start": 8542,
-          "current_end": 8543,
+          "current_start": 8704,
+          "current_end": 8705,
           "current_lines": [
             "version = \"0.10.2\"\n"
           ],
@@ -1822,8 +2674,8 @@
           ]
         },
         {
-          "current_start": 8544,
-          "current_end": 8545,
+          "current_start": 8706,
+          "current_end": 8707,
           "current_lines": [
             "checksum = \"5069a7ec021bb47abe9f12dcc075d292e8cf4a9dff5fffd38595b39c6b419aaa\"\n"
           ],
@@ -1832,8 +2684,8 @@
           ]
         },
         {
-          "current_start": 8553,
-          "current_end": 8554,
+          "current_start": 8715,
+          "current_end": 8716,
           "current_lines": [
             "version = \"0.70.0\"\n"
           ],
@@ -1842,8 +2694,8 @@
           ]
         },
         {
-          "current_start": 8555,
-          "current_end": 8556,
+          "current_start": 8717,
+          "current_end": 8718,
           "current_lines": [
             "checksum = \"f83eab15f4e13abd04d85b9e1e90f42d6590bdac03e1c2fa244423549b93bee7\"\n"
           ],
@@ -1852,8 +2704,8 @@
           ]
         },
         {
-          "current_start": 8558,
-          "current_end": 8559,
+          "current_start": 8720,
+          "current_end": 8721,
           "current_lines": [
             " \"gix-error\",\n"
           ],
@@ -1862,32 +2714,32 @@
           ]
         },
         {
-          "current_start": 8563,
-          "current_end": 8564,
+          "current_start": 8725,
+          "current_end": 8726,
           "current_lines": [
             " \"gix-parallel\",\n"
           ],
           "original_lines": []
         },
         {
-          "current_start": 8565,
-          "current_end": 8565,
+          "current_start": 8727,
+          "current_end": 8727,
           "current_lines": [],
           "original_lines": [
             " \"gix-tempfile\",\n"
           ]
         },
         {
-          "current_start": 8568,
-          "current_end": 8568,
+          "current_start": 8730,
+          "current_end": 8730,
           "current_lines": [],
           "original_lines": [
             " \"thiserror 2.0.21\",\n"
           ]
         },
         {
-          "current_start": 8572,
-          "current_end": 8573,
+          "current_start": 8734,
+          "current_end": 8735,
           "current_lines": [
             "version = \"0.48.0\"\n"
           ],
@@ -1896,8 +2748,8 @@
           ]
         },
         {
-          "current_start": 8574,
-          "current_end": 8575,
+          "current_start": 8736,
+          "current_end": 8737,
           "current_lines": [
             "checksum = \"08952887f08278177edb42d7a6ee0d8f6dbdcca70bf8a2cf4403d4fdfa3d6a25\"\n"
           ],
@@ -1906,32 +2758,32 @@
           ]
         },
         {
-          "current_start": 8578,
-          "current_end": 8578,
+          "current_start": 8740,
+          "current_end": 8740,
           "current_lines": [],
           "original_lines": [
             " \"gix-glob\",\n"
           ]
         },
         {
-          "current_start": 8579,
-          "current_end": 8579,
+          "current_start": 8741,
+          "current_end": 8741,
           "current_lines": [],
           "original_lines": [
             " \"gix-revision\",\n"
           ]
         },
         {
-          "current_start": 8581,
-          "current_end": 8581,
+          "current_start": 8743,
+          "current_end": 8743,
           "current_lines": [],
           "original_lines": [
             " \"thiserror 2.0.21\",\n"
           ]
         },
         {
-          "current_start": 8585,
-          "current_end": 8586,
+          "current_start": 8747,
+          "current_end": 8748,
           "current_lines": [
             "version = \"0.53.0\"\n"
           ],
@@ -1940,8 +2792,8 @@
           ]
         },
         {
-          "current_start": 8587,
-          "current_end": 8588,
+          "current_start": 8749,
+          "current_end": 8750,
           "current_lines": [
             "checksum = \"95fc3aab116a365eda6ceca976933f6883bed16ea6c578c367b7699dbb8a63b3\"\n"
           ],
@@ -1950,24 +2802,24 @@
           ]
         },
         {
-          "current_start": 8589,
-          "current_end": 8589,
+          "current_start": 8751,
+          "current_end": 8751,
           "current_lines": [],
           "original_lines": [
             " \"bitflags 2.13.2\",\n"
           ]
         },
         {
-          "current_start": 8596,
-          "current_end": 8596,
+          "current_start": 8758,
+          "current_end": 8758,
           "current_lines": [],
           "original_lines": [
             " \"gix-trace\",\n"
           ]
         },
         {
-          "current_start": 8601,
-          "current_end": 8602,
+          "current_start": 8763,
+          "current_end": 8764,
           "current_lines": [
             "version = \"0.39.0\"\n"
           ],
@@ -1976,8 +2828,8 @@
           ]
         },
         {
-          "current_start": 8603,
-          "current_end": 8604,
+          "current_start": 8765,
+          "current_end": 8766,
           "current_lines": [
             "checksum = \"a076d96d648ef96da59488ecd73b00c9ced978df4b5d579d3c2876e4a249ee96\"\n"
           ],
@@ -1986,16 +2838,16 @@
           ]
         },
         {
-          "current_start": 8612,
-          "current_end": 8612,
+          "current_start": 8774,
+          "current_end": 8774,
           "current_lines": [],
           "original_lines": [
             " \"thiserror 2.0.21\",\n"
           ]
         },
         {
-          "current_start": 8616,
-          "current_end": 8617,
+          "current_start": 8778,
+          "current_end": 8779,
           "current_lines": [
             "version = \"0.17.0\"\n"
           ],
@@ -2004,8 +2856,8 @@
           ]
         },
         {
-          "current_start": 8618,
-          "current_end": 8619,
+          "current_start": 8780,
+          "current_end": 8781,
           "current_lines": [
             "checksum = \"7a5b38f169ca1d20c255d7e25d2d043bcf68765f30ba5ff7f6672af98284f528\"\n"
           ],
@@ -2014,8 +2866,8 @@
           ]
         },
         {
-          "current_start": 8628,
-          "current_end": 8629,
+          "current_start": 8790,
+          "current_end": 8791,
           "current_lines": [
             "version = \"0.16.0\"\n"
           ],
@@ -2024,8 +2876,8 @@
           ]
         },
         {
-          "current_start": 8630,
-          "current_end": 8631,
+          "current_start": 8792,
+          "current_end": 8793,
           "current_lines": [
             "checksum = \"cc2e70667c3ef18153751b45636c34f6927358974bf0d6b909789ab53c724e1a\"\n"
           ],
@@ -2034,16 +2886,16 @@
           ]
         },
         {
-          "current_start": 8633,
-          "current_end": 8634,
+          "current_start": 8795,
+          "current_end": 8796,
           "current_lines": [
             " \"gix-error\",\n"
           ],
           "original_lines": []
         },
         {
-          "current_start": 8637,
-          "current_end": 8637,
+          "current_start": 8799,
+          "current_end": 8799,
           "current_lines": [],
           "original_lines": [
             " \"thiserror 2.0.21\",\n",
@@ -2088,8 +2940,8 @@
           ]
         },
         {
-          "current_start": 8641,
-          "current_end": 8642,
+          "current_start": 8803,
+          "current_end": 8804,
           "current_lines": [
             "version = \"27.0.0\"\n"
           ],
@@ -2098,8 +2950,8 @@
           ]
         },
         {
-          "current_start": 8643,
-          "current_end": 8644,
+          "current_start": 8805,
+          "current_end": 8806,
           "current_lines": [
             "checksum = \"2f8d5e0ff49e478166c5dfb46389f30ad143aea8735da32e554079e03b4de142\"\n"
           ],
@@ -2108,16 +2960,16 @@
           ]
         },
         {
-          "current_start": 8645,
-          "current_end": 8645,
+          "current_start": 8807,
+          "current_end": 8807,
           "current_lines": [],
           "original_lines": [
             " \"dashmap\",\n"
           ]
         },
         {
-          "current_start": 8647,
-          "current_end": 8648,
+          "current_start": 8809,
+          "current_end": 8810,
           "current_lines": [
             " \"parking_lot 0.13.0\",\n"
           ],
@@ -2126,16 +2978,16 @@
           ]
         },
         {
-          "current_start": 8649,
-          "current_end": 8650,
+          "current_start": 8811,
+          "current_end": 8812,
           "current_lines": [
             " \"windows-sys 0.61.2\",\n"
           ],
           "original_lines": []
         },
         {
-          "current_start": 8654,
-          "current_end": 8655,
+          "current_start": 8816,
+          "current_end": 8817,
           "current_lines": [
             "version = \"0.3.2\"\n"
           ],
@@ -2144,8 +2996,8 @@
           ]
         },
         {
-          "current_start": 8656,
-          "current_end": 8657,
+          "current_start": 8818,
+          "current_end": 8819,
           "current_lines": [
             "checksum = \"1c96f84d731a96780e6a7ad5ee70b4ecc398499946b62617945fbaeb6ab878f8\"\n"
           ],
@@ -2154,8 +3006,8 @@
           ]
         },
         {
-          "current_start": 8660,
-          "current_end": 8661,
+          "current_start": 8822,
+          "current_end": 8823,
           "current_lines": [
             "version = \"0.63.0\"\n"
           ],
@@ -2164,8 +3016,8 @@
           ]
         },
         {
-          "current_start": 8662,
-          "current_end": 8663,
+          "current_start": 8824,
+          "current_end": 8825,
           "current_lines": [
             "checksum = \"ca5b6ec3375166c8693d0768198106cfc241e67433b06de8736b025c5997241c\"\n"
           ],
@@ -2174,8 +3026,8 @@
           ]
         },
         {
-          "current_start": 8666,
-          "current_end": 8667,
+          "current_start": 8828,
+          "current_end": 8829,
           "current_lines": [
             " \"gix-error\",\n"
           ],
@@ -2184,24 +3036,24 @@
           ]
         },
         {
-          "current_start": 8668,
-          "current_end": 8669,
+          "current_start": 8830,
+          "current_end": 8831,
           "current_lines": [
             " \"gix-path\",\n"
           ],
           "original_lines": []
         },
         {
-          "current_start": 8671,
-          "current_end": 8672,
+          "current_start": 8833,
+          "current_end": 8834,
           "current_lines": [
             " \"gix-trace\",\n"
           ],
           "original_lines": []
         },
         {
-          "current_start": 8673,
-          "current_end": 8674,
+          "current_start": 8835,
+          "current_end": 8836,
           "current_lines": [
             " \"gix-utils\",\n"
           ],
@@ -2210,8 +3062,8 @@
           ]
         },
         {
-          "current_start": 8678,
-          "current_end": 8679,
+          "current_start": 8840,
+          "current_end": 8841,
           "current_lines": [
             "version = \"0.65.0\"\n"
           ],
@@ -2220,8 +3072,8 @@
           ]
         },
         {
-          "current_start": 8680,
-          "current_end": 8681,
+          "current_start": 8842,
+          "current_end": 8843,
           "current_lines": [
             "checksum = \"6add38e8233db45018e85ee540775fe6c26bbae16ca850aa96799364575826e9\"\n"
           ],
@@ -2230,24 +3082,24 @@
           ]
         },
         {
-          "current_start": 8685,
-          "current_end": 8686,
+          "current_start": 8847,
+          "current_end": 8848,
           "current_lines": [
             " \"gix-error\",\n"
           ],
           "original_lines": []
         },
         {
-          "current_start": 8691,
-          "current_end": 8691,
+          "current_start": 8853,
+          "current_end": 8853,
           "current_lines": [],
           "original_lines": [
             " \"thiserror 2.0.21\",\n"
           ]
         },
         {
-          "current_start": 8695,
-          "current_end": 8696,
+          "current_start": 8857,
+          "current_end": 8858,
           "current_lines": [
             "version = \"0.41.0\"\n"
           ],
@@ -2256,8 +3108,8 @@
           ]
         },
         {
-          "current_start": 8697,
-          "current_end": 8698,
+          "current_start": 8859,
+          "current_end": 8860,
           "current_lines": [
             "checksum = \"6c70991bc97388e98cba88fe98adb270fbd9bd1724c68836e58556d593829197\"\n"
           ],
@@ -2266,32 +3118,32 @@
           ]
         },
         {
-          "current_start": 8700,
-          "current_end": 8701,
+          "current_start": 8862,
+          "current_end": 8863,
           "current_lines": [
             " \"gix-error\",\n"
           ],
           "original_lines": []
         },
         {
-          "current_start": 8702,
-          "current_end": 8703,
+          "current_start": 8864,
+          "current_end": 8865,
           "current_lines": [
             " \"gix-utils\",\n"
           ],
           "original_lines": []
         },
         {
-          "current_start": 8704,
-          "current_end": 8704,
+          "current_start": 8866,
+          "current_end": 8866,
           "current_lines": [],
           "original_lines": [
             " \"thiserror 2.0.21\",\n"
           ]
         },
         {
-          "current_start": 8708,
-          "current_end": 8709,
+          "current_start": 8870,
+          "current_end": 8871,
           "current_lines": [
             "version = \"0.5.3\"\n"
           ],
@@ -2300,8 +3152,8 @@
           ]
         },
         {
-          "current_start": 8710,
-          "current_end": 8711,
+          "current_start": 8872,
+          "current_end": 8873,
           "current_lines": [
             "checksum = \"b5e6d46894c7a4fd9c5e26d233a0fa836002ba0af9a11aef58923d317c486e10\"\n"
           ],
@@ -2310,16 +3162,16 @@
           ]
         },
         {
-          "current_start": 8713,
-          "current_end": 8714,
+          "current_start": 8875,
+          "current_end": 8876,
           "current_lines": [
             " \"bytes\",\n"
           ],
           "original_lines": []
         },
         {
-          "current_start": 8716,
-          "current_end": 8718,
+          "current_start": 8878,
+          "current_end": 8880,
           "current_lines": [
             " \"gix-error\",\n",
             " \"prodash\",\n"
@@ -2327,8 +3179,8 @@
           "original_lines": []
         },
         {
-          "current_start": 8723,
-          "current_end": 8724,
+          "current_start": 8885,
+          "current_end": 8886,
           "current_lines": [
             "version = \"0.13.2\"\n"
           ],
@@ -2337,8 +3189,8 @@
           ]
         },
         {
-          "current_start": 8725,
-          "current_end": 8726,
+          "current_start": 8887,
+          "current_end": 8888,
           "current_lines": [
             "checksum = \"5d6f293fd8abd9bd9bc1e0a23541f73607e932b5a2bde2246320da38edde5726\"\n"
           ],
@@ -2347,8 +3199,8 @@
           ]
         },
         {
-          "current_start": 8728,
-          "current_end": 8729,
+          "current_start": 8890,
+          "current_end": 8891,
           "current_lines": [
             " \"gix-error\",\n"
           ],
@@ -2392,8 +3244,8 @@
           ]
         },
         {
-          "current_start": 8733,
-          "current_end": 8734,
+          "current_start": 8895,
+          "current_end": 8896,
           "current_lines": [
             "version = \"0.40.0\"\n"
           ],
@@ -2402,8 +3254,8 @@
           ]
         },
         {
-          "current_start": 8735,
-          "current_end": 8736,
+          "current_start": 8897,
+          "current_end": 8898,
           "current_lines": [
             "checksum = \"e5a4062dc780f7fad657ecf30c0fd5c4b7e555929b967345a8ba0f4a81e29ec0\"\n"
           ],
@@ -2412,32 +3264,32 @@
           ]
         },
         {
-          "current_start": 8739,
-          "current_end": 8739,
+          "current_start": 8901,
+          "current_end": 8901,
           "current_lines": [],
           "original_lines": [
             " \"gix-features\",\n"
           ]
         },
         {
-          "current_start": 8743,
-          "current_end": 8744,
+          "current_start": 8905,
+          "current_end": 8906,
           "current_lines": [
             " \"gix-parallel\",\n"
           ],
           "original_lines": []
         },
         {
-          "current_start": 8745,
-          "current_end": 8746,
+          "current_start": 8907,
+          "current_end": 8908,
           "current_lines": [
             " \"gix-trace\",\n"
           ],
           "original_lines": []
         },
         {
-          "current_start": 8747,
-          "current_end": 8759,
+          "current_start": 8909,
+          "current_end": 8921,
           "current_lines": [
             " \"gix-utils\",\n",
             " \"parking_lot 0.13.0\",\n",
@@ -2457,8 +3309,8 @@
           ]
         },
         {
-          "current_start": 8890,
-          "current_end": 8890,
+          "current_start": 9052,
+          "current_end": 9052,
           "current_lines": [],
           "original_lines": [
             "name = \"hash32\"\n",
@@ -2473,33 +3325,50 @@
           ]
         },
         {
-          "current_start": 8974,
-          "current_end": 8974,
+          "current_start": 9139,
+          "current_end": 9139,
           "current_lines": [],
           "original_lines": [
-            "]\n",
-            "\n",
-            "[[package]]\n",
             "name = \"heapless\"\n",
             "version = \"0.8.0\"\n",
             "source = \"registry+https://github.com/rust-lang/crates.io-index\"\n",
             "checksum = \"0bfb9eb618601c89945a70e254898da93b13be0388091d42117462b265bb3fad\"\n",
             "dependencies = [\n",
             " \"hash32\",\n",
-            " \"stable_deref_trait\",\n"
+            " \"stable_deref_trait\",\n",
+            "]\n",
+            "\n",
+            "[[package]]\n"
           ]
         },
         {
-          "current_start": 9236,
-          "current_end": 9237,
+          "current_start": 9143,
+          "current_end": 9153,
+          "current_lines": [
+            "\n",
+            "[[package]]\n",
+            "name = \"hepta-control-core\"\n",
+            "version = \"0.1.0\"\n",
+            "dependencies = [\n",
+            " \"serde\",\n",
+            " \"serde_json\",\n",
+            " \"sha2 0.10.9\",\n",
+            " \"unicode-normalization\",\n",
+            "]\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 9408,
+          "current_end": 9409,
           "current_lines": [
             " \"ctutils\",\n"
           ],
           "original_lines": []
         },
         {
-          "current_start": 9328,
-          "current_end": 9329,
+          "current_start": 9500,
+          "current_end": 9501,
           "current_lines": [
             " \"socket2 0.6.5\",\n"
           ],
@@ -2508,8 +3377,24 @@
           ]
         },
         {
-          "current_start": 9696,
-          "current_end": 9697,
+          "current_start": 9513,
+          "current_end": 9514,
+          "current_lines": [
+            " \"pretty_assertions\",\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 9516,
+          "current_end": 9517,
+          "current_lines": [
+            " \"tempfile\",\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 9870,
+          "current_end": 9871,
           "current_lines": [
             " \"syn 3.0.15\",\n"
           ],
@@ -2518,8 +3403,8 @@
           ]
         },
         {
-          "current_start": 9855,
-          "current_end": 9855,
+          "current_start": 10029,
+          "current_end": 10029,
           "current_lines": [],
           "original_lines": [
             "name = \"io-close\"\n",
@@ -2535,8 +3420,8 @@
           ]
         },
         {
-          "current_start": 9899,
-          "current_end": 9900,
+          "current_start": 10073,
+          "current_end": 10074,
           "current_lines": [
             " \"windows-sys 0.61.2\",\n"
           ],
@@ -2545,8 +3430,8 @@
           ]
         },
         {
-          "current_start": 9960,
-          "current_end": 9963,
+          "current_start": 10134,
+          "current_end": 10137,
           "current_lines": [
             " \"jiff-core 0.1.1\",\n",
             " \"jiff-static 0.2.38\",\n",
@@ -2559,8 +3444,8 @@
           ]
         },
         {
-          "current_start": 9969,
-          "current_end": 9985,
+          "current_start": 10143,
+          "current_end": 10159,
           "current_lines": [
             " \"windows-link 0.2.1\",\n",
             "]\n",
@@ -2582,8 +3467,8 @@
           "original_lines": []
         },
         {
-          "current_start": 9999,
-          "current_end": 10008,
+          "current_start": 10173,
+          "current_end": 10182,
           "current_lines": [
             "name = \"jiff-core\"\n",
             "version = \"1.1.2\"\n",
@@ -2598,8 +3483,8 @@
           "original_lines": []
         },
         {
-          "current_start": 10013,
-          "current_end": 10014,
+          "current_start": 10187,
+          "current_end": 10188,
           "current_lines": [
             " \"jiff-core 0.1.1\",\n"
           ],
@@ -2608,8 +3493,8 @@
           ]
         },
         {
-          "current_start": 10017,
-          "current_end": 10029,
+          "current_start": 10191,
+          "current_end": 10203,
           "current_lines": [
             "]\n",
             "\n",
@@ -2627,8 +3512,8 @@
           "original_lines": []
         },
         {
-          "current_start": 10038,
-          "current_end": 10044,
+          "current_start": 10212,
+          "current_end": 10218,
           "current_lines": [
             "name = \"jiff-tzdb\"\n",
             "version = \"1.0.1\"\n",
@@ -2640,8 +3525,8 @@
           "original_lines": []
         },
         {
-          "current_start": 10049,
-          "current_end": 10059,
+          "current_start": 10223,
+          "current_end": 10233,
           "current_lines": [
             " \"jiff-tzdb 0.1.6\",\n",
             "]\n",
@@ -2659,8 +3544,8 @@
           ]
         },
         {
-          "current_start": 10122,
-          "current_end": 10123,
+          "current_start": 10296,
+          "current_end": 10297,
           "current_lines": [
             "version = \"0.3.108\"\n"
           ],
@@ -2669,8 +3554,8 @@
           ]
         },
         {
-          "current_start": 10124,
-          "current_end": 10125,
+          "current_start": 10298,
+          "current_end": 10299,
           "current_lines": [
             "checksum = \"33915f1f0a132c7128a9498205a2a52446ad796544e3e3b95dda059c48b7a849\"\n"
           ],
@@ -2679,16 +3564,16 @@
           ]
         },
         {
-          "current_start": 10128,
-          "current_end": 10129,
+          "current_start": 10302,
+          "current_end": 10303,
           "current_lines": [
             " \"tokio\",\n"
           ],
           "original_lines": []
         },
         {
-          "current_start": 10220,
-          "current_end": 10230,
+          "current_start": 10394,
+          "current_end": 10404,
           "current_lines": [
             "name = \"keccak\"\n",
             "version = \"0.2.2\"\n",
@@ -2704,8 +3589,8 @@
           "original_lines": []
         },
         {
-          "current_start": 10288,
-          "current_end": 10288,
+          "current_start": 10462,
+          "current_end": 10462,
           "current_lines": [],
           "original_lines": [
             "]\n",
@@ -2720,61 +3605,83 @@
           ]
         },
         {
-          "current_start": 10584,
-          "current_end": 10585,
-          "current_lines": [
-            " \"syn 3.0.15\",\n"
-          ],
-          "original_lines": [
-            " \"syn 3.0.3\",\n"
-          ]
-        },
-        {
-          "current_start": 10608,
-          "current_end": 10609,
-          "current_lines": [
-            " \"syn 3.0.15\",\n"
-          ],
-          "original_lines": [
-            " \"syn 3.0.3\",\n"
-          ]
-        },
-        {
-          "current_start": 10634,
-          "current_end": 10635,
-          "current_lines": [
-            " \"syn 3.0.15\",\n"
-          ],
-          "original_lines": [
-            " \"syn 3.0.3\",\n"
-          ]
-        },
-        {
-          "current_start": 10961,
-          "current_end": 10961,
+          "current_start": 10551,
+          "current_end": 10551,
           "current_lines": [],
           "original_lines": [
-            "name = \"maybe-async\"\n",
-            "version = \"0.2.10\"\n",
+            "\n",
+            "[[package]]\n",
+            "name = \"linked-hash-map\"\n",
+            "version = \"0.5.6\"\n",
             "source = \"registry+https://github.com/rust-lang/crates.io-index\"\n",
-            "checksum = \"5cf92c10c7e361d6b99666ec1c6f9805b0bea2c3bd8c78dc6fe98ac5bd78db11\"\n",
-            "dependencies = [\n",
+            "checksum = \"0717cef1bc8b636c6e1c1bbdefc09e6322da8a9321966e8928ef80d20f7f770f\"\n"
+          ]
+        },
+        {
+          "current_start": 10752,
+          "current_end": 10753,
+          "current_lines": [
+            " \"syn 3.0.15\",\n"
+          ],
+          "original_lines": [
+            " \"syn 3.0.3\",\n"
+          ]
+        },
+        {
+          "current_start": 10776,
+          "current_end": 10777,
+          "current_lines": [
+            " \"syn 3.0.15\",\n"
+          ],
+          "original_lines": [
+            " \"syn 3.0.3\",\n"
+          ]
+        },
+        {
+          "current_start": 10802,
+          "current_end": 10803,
+          "current_lines": [
+            " \"syn 3.0.15\",\n"
+          ],
+          "original_lines": [
+            " \"syn 3.0.3\",\n"
+          ]
+        },
+        {
+          "current_start": 11040,
+          "current_end": 11040,
+          "current_lines": [],
+          "original_lines": [
+            "source = \"registry+https://github.com/rust-lang/crates.io-index\"\n",
+            "checksum = \"2e32264bbf75d12a27f0011356c4704ee20d532d49723ccd0ff0d5cb64c667e8\"\n"
+          ]
+        },
+        {
+          "current_start": 11121,
+          "current_end": 11121,
+          "current_lines": [],
+          "original_lines": [
             " \"proc-macro2\",\n",
             " \"quote\",\n",
             " \"syn 2.0.117\",\n",
             "]\n",
             "\n",
-            "[[package]]\n"
+            "[[package]]\n",
+            "name = \"maybe-async\"\n",
+            "version = \"0.2.10\"\n",
+            "source = \"registry+https://github.com/rust-lang/crates.io-index\"\n",
+            "checksum = \"5cf92c10c7e361d6b99666ec1c6f9805b0bea2c3bd8c78dc6fe98ac5bd78db11\"\n",
+            "dependencies = [\n"
           ]
         },
         {
-          "current_start": 11076,
-          "current_end": 11092,
+          "current_start": 11242,
+          "current_end": 11258,
           "current_lines": [
             "name = \"ml-dsa\"\n",
-            "version = \"0.1.1\"\n",
+            "version = \"0.1.2\"\n",
             "source = \"registry+https://github.com/rust-lang/crates.io-index\"\n",
-            "checksum = \"add6b9d92e496f16f4526d68ff29da1483aba4b119baeab8bed3b9e3544a6f3d\"\n",
+            "checksum = \"6f6d49c3f3f0e10e18ca975ffda66f8da0ec36521c1d911adcbc521bf0743f5c\"\n",
             "dependencies = [\n",
             " \"crypto-common 0.2.2\",\n",
             " \"ctutils\",\n",
@@ -2791,8 +3698,8 @@
           "original_lines": []
         },
         {
-          "current_start": 11101,
-          "current_end": 11113,
+          "current_start": 11267,
+          "current_end": 11279,
           "current_lines": [
             " \"zeroize\",\n",
             "]\n",
@@ -2810,8 +3717,17 @@
           "original_lines": []
         },
         {
-          "current_start": 11312,
-          "current_end": 11313,
+          "current_start": 11324,
+          "current_end": 11324,
+          "current_lines": [],
+          "original_lines": [
+            "source = \"registry+https://github.com/rust-lang/crates.io-index\"\n",
+            "checksum = \"87de3442987e9dbec73158d5c715e7ad9072fda936bb03d19d7fa10e00520f0e\"\n"
+          ]
+        },
+        {
+          "current_start": 11476,
+          "current_end": 11477,
           "current_lines": [
             " \"windows-sys 0.61.2\",\n"
           ],
@@ -2820,8 +3736,8 @@
           ]
         },
         {
-          "current_start": 11923,
-          "current_end": 11924,
+          "current_start": 12087,
+          "current_end": 12088,
           "current_lines": [
             " \"windows-sys 0.61.2\",\n"
           ],
@@ -2830,8 +3746,41 @@
           ]
         },
         {
-          "current_start": 12554,
-          "current_end": 12555,
+          "current_start": 12242,
+          "current_end": 12245,
+          "current_lines": [
+            "dependencies = [\n",
+            " \"pastey\",\n",
+            "]\n"
+          ],
+          "original_lines": [
+            "source = \"registry+https://github.com/rust-lang/crates.io-index\"\n",
+            "checksum = \"57c0d7b74b563b49d38dae00a0c37d4d6de9b432382b2892f0574ddcae73fd0a\"\n"
+          ]
+        },
+        {
+          "current_start": 12248,
+          "current_end": 12249,
+          "current_lines": [
+            "version = \"0.2.4\"\n"
+          ],
+          "original_lines": [
+            "version = \"0.2.1\"\n"
+          ]
+        },
+        {
+          "current_start": 12250,
+          "current_end": 12251,
+          "current_lines": [
+            "checksum = \"7a28d003a040eac4d70a6c40185593e79451f27a6e870dcdfb90b53fa7b2083b\"\n"
+          ],
+          "original_lines": [
+            "checksum = \"b867cad97c0791bbd3aaa6472142568c6c9e8f71937e98379f584cfb0cf35bec\"\n"
+          ]
+        },
+        {
+          "current_start": 12719,
+          "current_end": 12720,
           "current_lines": [
             " \"syn 3.0.15\",\n"
           ],
@@ -2840,8 +3789,8 @@
           ]
         },
         {
-          "current_start": 12612,
-          "current_end": 12613,
+          "current_start": 12777,
+          "current_end": 12778,
           "current_lines": [
             " \"syn 3.0.15\",\n"
           ],
@@ -2850,8 +3799,8 @@
           ]
         },
         {
-          "current_start": 12640,
-          "current_end": 12641,
+          "current_start": 12805,
+          "current_end": 12806,
           "current_lines": [
             "version = \"31.0.1\"\n"
           ],
@@ -2860,8 +3809,8 @@
           ]
         },
         {
-          "current_start": 12642,
-          "current_end": 12643,
+          "current_start": 12807,
+          "current_end": 12808,
           "current_lines": [
             "checksum = \"cf52d87428247c5aa3760ac8e7d8b13ec7b3579b955a8c3f311668b6860acba5\"\n"
           ],
@@ -2870,8 +3819,8 @@
           ]
         },
         {
-          "current_start": 12871,
-          "current_end": 12872,
+          "current_start": 13036,
+          "current_end": 13037,
           "current_lines": [
             " \"socket2 0.6.5\",\n"
           ],
@@ -2880,8 +3829,8 @@
           ]
         },
         {
-          "current_start": 12910,
-          "current_end": 12911,
+          "current_start": 13075,
+          "current_end": 13076,
           "current_lines": [
             " \"socket2 0.6.5\",\n"
           ],
@@ -2890,8 +3839,8 @@
           ]
         },
         {
-          "current_start": 12912,
-          "current_end": 12913,
+          "current_start": 13077,
+          "current_end": 13078,
           "current_lines": [
             " \"windows-sys 0.61.2\",\n"
           ],
@@ -2900,8 +3849,8 @@
           ]
         },
         {
-          "current_start": 13046,
-          "current_end": 13047,
+          "current_start": 13211,
+          "current_end": 13212,
           "current_lines": [
             " \"jiff 0.2.38\",\n"
           ],
@@ -2910,8 +3859,8 @@
           ]
         },
         {
-          "current_start": 13122,
-          "current_end": 13123,
+          "current_start": 13287,
+          "current_end": 13288,
           "current_lines": [
             " \"jiff 0.2.38\",\n"
           ],
@@ -2920,8 +3869,8 @@
           ]
         },
         {
-          "current_start": 13262,
-          "current_end": 13263,
+          "current_start": 13427,
+          "current_end": 13428,
           "current_lines": [
             " \"jiff 0.2.38\",\n"
           ],
@@ -2930,8 +3879,24 @@
           ]
         },
         {
-          "current_start": 13903,
-          "current_end": 13904,
+          "current_start": 13608,
+          "current_end": 13617,
+          "current_lines": [
+            "]\n",
+            "\n",
+            "[[package]]\n",
+            "name = \"rapidhash\"\n",
+            "version = \"4.5.1\"\n",
+            "source = \"registry+https://github.com/rust-lang/crates.io-index\"\n",
+            "checksum = \"5da7e78a036ce858e8d55b7e7dc8ba3a88b78350fd2155d3591bbd966b58589e\"\n",
+            "dependencies = [\n",
+            " \"rustversion\",\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 14077,
+          "current_end": 14078,
           "current_lines": [
             " \"syn 3.0.15\",\n"
           ],
@@ -2940,8 +3905,8 @@
           ]
         },
         {
-          "current_start": 14074,
-          "current_end": 14075,
+          "current_start": 14248,
+          "current_end": 14249,
           "current_lines": [
             " \"syn 3.0.15\",\n"
           ],
@@ -2950,8 +3915,8 @@
           ]
         },
         {
-          "current_start": 14211,
-          "current_end": 14212,
+          "current_start": 14385,
+          "current_end": 14386,
           "current_lines": [
             " \"windows-sys 0.61.2\",\n"
           ],
@@ -2960,8 +3925,8 @@
           ]
         },
         {
-          "current_start": 14270,
-          "current_end": 14271,
+          "current_start": 14444,
+          "current_end": 14445,
           "current_lines": [
             " \"windows-sys 0.61.2\",\n"
           ],
@@ -2970,8 +3935,8 @@
           ]
         },
         {
-          "current_start": 14350,
-          "current_end": 14350,
+          "current_start": 14524,
+          "current_end": 14524,
           "current_lines": [],
           "original_lines": [
             "]\n",
@@ -2986,8 +3951,8 @@
           ]
         },
         {
-          "current_start": 14488,
-          "current_end": 14488,
+          "current_start": 14662,
+          "current_end": 14662,
           "current_lines": [],
           "original_lines": [
             "name = \"sdd\"\n",
@@ -2999,8 +3964,8 @@
           ]
         },
         {
-          "current_start": 14506,
-          "current_end": 14507,
+          "current_start": 14680,
+          "current_end": 14681,
           "current_lines": [
             " \"syn 3.0.15\",\n"
           ],
@@ -3009,8 +3974,8 @@
           ]
         },
         {
-          "current_start": 14555,
-          "current_end": 14556,
+          "current_start": 14729,
+          "current_end": 14730,
           "current_lines": [
             " \"zruntime 0.2.0\",\n"
           ],
@@ -3019,8 +3984,68 @@
           ]
         },
         {
-          "current_start": 14800,
-          "current_end": 14801,
+          "current_start": 14913,
+          "current_end": 14914,
+          "current_lines": [
+            "version = \"1.0.230\"\n"
+          ],
+          "original_lines": [
+            "version = \"1.0.229\"\n"
+          ]
+        },
+        {
+          "current_start": 14915,
+          "current_end": 14916,
+          "current_lines": [
+            "checksum = \"8437a8b4601ee770ce0c773480d21c760ee62f8fd64acfa662c4ab70a984f7a9\"\n"
+          ],
+          "original_lines": [
+            "checksum = \"4148590afebada386688f18773da617792bf2ef03ffc1e4cbd2b1d45b023e0ba\"\n"
+          ]
+        },
+        {
+          "current_start": 14959,
+          "current_end": 14960,
+          "current_lines": [
+            "version = \"1.0.230\"\n"
+          ],
+          "original_lines": [
+            "version = \"1.0.229\"\n"
+          ]
+        },
+        {
+          "current_start": 14961,
+          "current_end": 14962,
+          "current_lines": [
+            "checksum = \"10d1b8f4d9b0d838d1d99669695e4f1624eee663c864b8082bf19e9ee97d9d28\"\n"
+          ],
+          "original_lines": [
+            "checksum = \"67dca2c9c51e58a4791a4b1ed58308b39c64224d349a935ab5039aa360942a48\"\n"
+          ]
+        },
+        {
+          "current_start": 14968,
+          "current_end": 14969,
+          "current_lines": [
+            "version = \"1.0.230\"\n"
+          ],
+          "original_lines": [
+            "version = \"1.0.229\"\n"
+          ]
+        },
+        {
+          "current_start": 14970,
+          "current_end": 14971,
+          "current_lines": [
+            "checksum = \"b0ae7ca74a3d1f19b1f0505dd53c9be96d8f4b54175516764124da7422cfb85e\"\n"
+          ],
+          "original_lines": [
+            "checksum = \"e7a5d71263a5a7d47b41f6b3f06ba276f10cc18b0931f1799f710578e2309348\"\n"
+          ]
+        },
+        {
+          "current_start": 14974,
+          "current_end": 14975,
           "current_lines": [
             " \"syn 3.0.15\",\n"
           ],
@@ -3029,8 +4054,8 @@
           ]
         },
         {
-          "current_start": 14950,
-          "current_end": 14951,
+          "current_start": 15124,
+          "current_end": 15125,
           "current_lines": [
             "version = \"3.5.0\"\n"
           ],
@@ -3039,8 +4064,8 @@
           ]
         },
         {
-          "current_start": 14952,
-          "current_end": 14953,
+          "current_start": 15126,
+          "current_end": 15127,
           "current_lines": [
             "checksum = \"699f4197115b8a7e7ff19c9a315a4bd6fffec26cc4626ef45ecaea389e081c6d\"\n"
           ],
@@ -3049,16 +4074,16 @@
           ]
         },
         {
-          "current_start": 14959,
-          "current_end": 14959,
+          "current_start": 15133,
+          "current_end": 15133,
           "current_lines": [],
           "original_lines": [
             " \"scc\",\n"
           ]
         },
         {
-          "current_start": 14964,
-          "current_end": 14965,
+          "current_start": 15138,
+          "current_end": 15139,
           "current_lines": [
             "version = \"3.5.0\"\n"
           ],
@@ -3067,8 +4092,8 @@
           ]
         },
         {
-          "current_start": 14966,
-          "current_end": 14967,
+          "current_start": 15140,
+          "current_end": 15141,
           "current_lines": [
             "checksum = \"94e153fc76e1c6a068703d6d29c508a0b15c061c4b7e43da59cc097bc342673c\"\n"
           ],
@@ -3077,8 +4102,8 @@
           ]
         },
         {
-          "current_start": 14996,
-          "current_end": 14996,
+          "current_start": 15170,
+          "current_end": 15170,
           "current_lines": [],
           "original_lines": [
             "name = \"sha1-checked\"\n",
@@ -3094,8 +4119,8 @@
           ]
         },
         {
-          "current_start": 15000,
-          "current_end": 15006,
+          "current_start": 15174,
+          "current_end": 15180,
           "current_lines": [
             "\n",
             "[[package]]\n",
@@ -3107,8 +4132,8 @@
           "original_lines": []
         },
         {
-          "current_start": 15046,
-          "current_end": 15058,
+          "current_start": 15220,
+          "current_end": 15232,
           "current_lines": [
             " \"keccak 0.1.6\",\n",
             "]\n",
@@ -3128,8 +4153,8 @@
           ]
         },
         {
-          "current_start": 15241,
-          "current_end": 15242,
+          "current_start": 15415,
+          "current_end": 15416,
           "current_lines": [
             " \"windows-sys 0.61.2\",\n"
           ],
@@ -3138,21 +4163,66 @@
           ]
         },
         {
-          "current_start": 15272,
-          "current_end": 15278,
+          "current_start": 15445,
+          "current_end": 15454,
           "current_lines": [
+            "]\n",
             "\n",
             "[[package]]\n",
             "name = \"sponge-cursor\"\n",
             "version = \"0.1.0\"\n",
             "source = \"registry+https://github.com/rust-lang/crates.io-index\"\n",
-            "checksum = \"3a0219bd7d979d58245a4f41f695e1ac9f8befdffadd7f61f1bae9e39abc6620\"\n"
+            "checksum = \"3a0219bd7d979d58245a4f41f695e1ac9f8befdffadd7f61f1bae9e39abc6620\"\n",
+            "dependencies = [\n",
+            " \"zeroize\",\n"
           ],
           "original_lines": []
         },
         {
-          "current_start": 15881,
-          "current_end": 15882,
+          "current_start": 15711,
+          "current_end": 15711,
+          "current_lines": [],
+          "original_lines": [
+            "source = \"registry+https://github.com/rust-lang/crates.io-index\"\n",
+            "checksum = \"234877898fd216af93b2f5798b08cbbdc1a2e8f16a622a258b1db23a61a1c4ba\"\n"
+          ]
+        },
+        {
+          "current_start": 15713,
+          "current_end": 15714,
+          "current_lines": [
+            " \"codex-utils-stable-hash\",\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 15716,
+          "current_end": 15716,
+          "current_lines": [],
+          "original_lines": [
+            " \"fxhash\",\n"
+          ]
+        },
+        {
+          "current_start": 15725,
+          "current_end": 15725,
+          "current_lines": [],
+          "original_lines": [
+            "source = \"registry+https://github.com/rust-lang/crates.io-index\"\n",
+            "checksum = \"7492c571c531e68099c911cfd909d32659f1cc0910cf3adee9fce66e39d21f14\"\n"
+          ]
+        },
+        {
+          "current_start": 15729,
+          "current_end": 15729,
+          "current_lines": [],
+          "original_lines": [
+            " \"derivative\",\n"
+          ]
+        },
+        {
+          "current_start": 16053,
+          "current_end": 16054,
           "current_lines": [
             "version = \"3.0.15\"\n"
           ],
@@ -3161,8 +4231,8 @@
           ]
         },
         {
-          "current_start": 15883,
-          "current_end": 15884,
+          "current_start": 16055,
+          "current_end": 16056,
           "current_lines": [
             "checksum = \"6748d478e5cb88a3b8c8c10c8fc0923473780cb4dd5daab8a4218d868aa75347\"\n"
           ],
@@ -3171,8 +4241,37 @@
           ]
         },
         {
-          "current_start": 15990,
-          "current_end": 15991,
+          "current_start": 16085,
+          "current_end": 16085,
+          "current_lines": [],
+          "original_lines": [
+            "source = \"registry+https://github.com/rust-lang/crates.io-index\"\n",
+            "checksum = \"656b45c05d95a5704399aeef6bd0ddec7b2b3531b7c9e900abbf7c4d2190c925\"\n"
+          ]
+        },
+        {
+          "current_start": 16086,
+          "current_end": 16087,
+          "current_lines": [
+            " \"bincode-next\",\n"
+          ],
+          "original_lines": [
+            " \"bincode\",\n"
+          ]
+        },
+        {
+          "current_start": 16098,
+          "current_end": 16099,
+          "current_lines": [
+            " \"yaml-rust2\",\n"
+          ],
+          "original_lines": [
+            " \"yaml-rust\",\n"
+          ]
+        },
+        {
+          "current_start": 16160,
+          "current_end": 16161,
           "current_lines": [
             " \"getrandom 0.4.3\",\n"
           ],
@@ -3181,8 +4280,8 @@
           ]
         },
         {
-          "current_start": 15993,
-          "current_end": 15994,
+          "current_start": 16163,
+          "current_end": 16164,
           "current_lines": [
             " \"windows-sys 0.61.2\",\n"
           ],
@@ -3191,8 +4290,8 @@
           ]
         },
         {
-          "current_start": 16058,
-          "current_end": 16059,
+          "current_start": 16228,
+          "current_end": 16229,
           "current_lines": [
             " \"windows-sys 0.101.0\",\n"
           ],
@@ -3201,8 +4300,8 @@
           ]
         },
         {
-          "current_start": 16262,
-          "current_end": 16263,
+          "current_start": 16432,
+          "current_end": 16433,
           "current_lines": [
             " \"syn 3.0.15\",\n"
           ],
@@ -3211,8 +4310,8 @@
           ]
         },
         {
-          "current_start": 16355,
-          "current_end": 16356,
+          "current_start": 16525,
+          "current_end": 16526,
           "current_lines": [
             "version = \"0.12.2\"\n"
           ],
@@ -3221,8 +4320,8 @@
           ]
         },
         {
-          "current_start": 16357,
-          "current_end": 16358,
+          "current_start": 16527,
+          "current_end": 16528,
           "current_lines": [
             "checksum = \"22826deb6e42ee87fd85d2a0a786edcfe5038beadc483f9ad4b5c51dba37e215\"\n"
           ],
@@ -3231,8 +4330,8 @@
           ]
         },
         {
-          "current_start": 16393,
-          "current_end": 16394,
+          "current_start": 16563,
+          "current_end": 16564,
           "current_lines": [
             "version = \"1.55.1\"\n"
           ],
@@ -3241,8 +4340,8 @@
           ]
         },
         {
-          "current_start": 16395,
-          "current_end": 16396,
+          "current_start": 16565,
+          "current_end": 16566,
           "current_lines": [
             "checksum = \"a24fcb985fb3225094813ef0a31bf46ac93c9cae3c875f0930cf111b55c347ec\"\n"
           ],
@@ -3251,8 +4350,8 @@
           ]
         },
         {
-          "current_start": 16937,
-          "current_end": 16970,
+          "current_start": 17107,
+          "current_end": 17140,
           "current_lines": [
             "name = \"trnm-crypto-primitives\"\n",
             "version = \"0.1.0\"\n",
@@ -3291,8 +4390,21 @@
           "original_lines": []
         },
         {
-          "current_start": 17310,
-          "current_end": 17311,
+          "current_start": 17413,
+          "current_end": 17419,
+          "current_lines": [
+            "name = \"unty-next\"\n",
+            "version = \"0.1.2\"\n",
+            "source = \"registry+https://github.com/rust-lang/crates.io-index\"\n",
+            "checksum = \"16062d030850f35054e37746427b9febb74a2f24c9c6dd6fa2d0c13c5f53221e\"\n",
+            "\n",
+            "[[package]]\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 17486,
+          "current_end": 17487,
           "current_lines": [
             "version = \"1.30.0\"\n"
           ],
@@ -3301,8 +4413,8 @@
           ]
         },
         {
-          "current_start": 17312,
-          "current_end": 17313,
+          "current_start": 17488,
+          "current_end": 17489,
           "current_lines": [
             "checksum = \"22fba122fa19a06b197404c06a270ca3f71336b6be37e3caacbb1f8060bd844b\"\n"
           ],
@@ -3311,16 +4423,16 @@
           ]
         },
         {
-          "current_start": 17318,
-          "current_end": 17319,
+          "current_start": 17494,
+          "current_end": 17495,
           "current_lines": [
             " \"uuid-rng-internal\",\n"
           ],
           "original_lines": []
         },
         {
-          "current_start": 17320,
-          "current_end": 17329,
+          "current_start": 17496,
+          "current_end": 17505,
           "current_lines": [
             "]\n",
             "\n",
@@ -3335,8 +4447,8 @@
           "original_lines": []
         },
         {
-          "current_start": 17496,
-          "current_end": 17497,
+          "current_start": 17672,
+          "current_end": 17673,
           "current_lines": [
             "version = \"0.2.131\"\n"
           ],
@@ -3345,8 +4457,8 @@
           ]
         },
         {
-          "current_start": 17498,
-          "current_end": 17499,
+          "current_start": 17674,
+          "current_end": 17675,
           "current_lines": [
             "checksum = \"18e5f814917065b8ddd19846d13f505774b4a5467eecb0bbe8d4b09212855868\"\n"
           ],
@@ -3355,8 +4467,8 @@
           ]
         },
         {
-          "current_start": 17508,
-          "current_end": 17509,
+          "current_start": 17684,
+          "current_end": 17685,
           "current_lines": [
             "version = \"0.4.81\"\n"
           ],
@@ -3365,8 +4477,8 @@
           ]
         },
         {
-          "current_start": 17510,
-          "current_end": 17511,
+          "current_start": 17686,
+          "current_end": 17687,
           "current_lines": [
             "checksum = \"251b574f4957d9436b8af2536b4a26570593b4d752187881b07d9e231d5e608c\"\n"
           ],
@@ -3375,16 +4487,16 @@
           ]
         },
         {
-          "current_start": 17513,
-          "current_end": 17513,
+          "current_start": 17689,
+          "current_end": 17689,
           "current_lines": [],
           "original_lines": [
             " \"tokio\",\n"
           ]
         },
         {
-          "current_start": 17518,
-          "current_end": 17519,
+          "current_start": 17694,
+          "current_end": 17695,
           "current_lines": [
             "version = \"0.2.131\"\n"
           ],
@@ -3393,8 +4505,8 @@
           ]
         },
         {
-          "current_start": 17520,
-          "current_end": 17521,
+          "current_start": 17696,
+          "current_end": 17697,
           "current_lines": [
             "checksum = \"d872aa2e0562d356030319721e531a8ed7d9a5993665fdbec34164f39b91b1a8\"\n"
           ],
@@ -3403,8 +4515,8 @@
           ]
         },
         {
-          "current_start": 17528,
-          "current_end": 17529,
+          "current_start": 17704,
+          "current_end": 17705,
           "current_lines": [
             "version = \"0.2.131\"\n"
           ],
@@ -3413,8 +4525,8 @@
           ]
         },
         {
-          "current_start": 17530,
-          "current_end": 17531,
+          "current_start": 17706,
+          "current_end": 17707,
           "current_lines": [
             "checksum = \"7ee02243e690d838d8614750216a99a50c90d06273916bfe0fc863c708b95fe1\"\n"
           ],
@@ -3423,8 +4535,8 @@
           ]
         },
         {
-          "current_start": 17535,
-          "current_end": 17536,
+          "current_start": 17711,
+          "current_end": 17712,
           "current_lines": [
             " \"syn 3.0.15\",\n"
           ],
@@ -3433,8 +4545,8 @@
           ]
         },
         {
-          "current_start": 17541,
-          "current_end": 17542,
+          "current_start": 17717,
+          "current_end": 17718,
           "current_lines": [
             "version = \"0.2.131\"\n"
           ],
@@ -3443,8 +4555,8 @@
           ]
         },
         {
-          "current_start": 17543,
-          "current_end": 17544,
+          "current_start": 17719,
+          "current_end": 17720,
           "current_lines": [
             "checksum = \"dade1fafdb9d96e4fe7a4797eab844745770c213fed7782d44f9315167bc87b4\"\n"
           ],
@@ -3453,8 +4565,25 @@
           ]
         },
         {
-          "current_start": 17664,
-          "current_end": 17665,
+          "current_start": 17753,
+          "current_end": 17753,
+          "current_lines": [],
+          "original_lines": [
+            "source = \"registry+https://github.com/rust-lang/crates.io-index\"\n",
+            "checksum = \"dc92d6378b411ed94839112a36d9dbc77143451d85b05dfb0cce93a78dab1963\"\n"
+          ]
+        },
+        {
+          "current_start": 17755,
+          "current_end": 17755,
+          "current_lines": [],
+          "original_lines": [
+            " \"derivative\",\n"
+          ]
+        },
+        {
+          "current_start": 17837,
+          "current_end": 17838,
           "current_lines": [
             "version = \"0.3.108\"\n"
           ],
@@ -3463,8 +4592,8 @@
           ]
         },
         {
-          "current_start": 17666,
-          "current_end": 17667,
+          "current_start": 17839,
+          "current_end": 17840,
           "current_lines": [
             "checksum = \"9c9d4be7b2cd23cc3846041f92aad9858065ac34a8c384770c82e5f6a5a2f937\"\n"
           ],
@@ -3473,8 +4602,8 @@
           ]
         },
         {
-          "current_start": 17900,
-          "current_end": 17901,
+          "current_start": 18073,
+          "current_end": 18074,
           "current_lines": [
             " \"windows-sys 0.61.2\",\n"
           ],
@@ -3483,8 +4612,8 @@
           ]
         },
         {
-          "current_start": 18391,
-          "current_end": 18401,
+          "current_start": 18564,
+          "current_end": 18574,
           "current_lines": [
             "name = \"winreg\"\n",
             "version = \"0.56.0\"\n",
@@ -3500,8 +4629,42 @@
           "original_lines": []
         },
         {
-          "current_start": 18604,
-          "current_end": 18605,
+          "current_start": 18720,
+          "current_end": 18722,
+          "current_lines": [
+            "name = \"yaml-rust2\"\n",
+            "version = \"0.11.1\"\n"
+          ],
+          "original_lines": [
+            "name = \"yaml-rust\"\n",
+            "version = \"0.4.5\"\n"
+          ]
+        },
+        {
+          "current_start": 18723,
+          "current_end": 18724,
+          "current_lines": [
+            "checksum = \"b36710ce3a279cfce8465dbab826f161675a262950b922cb2c3663852dfe9eb0\"\n"
+          ],
+          "original_lines": [
+            "checksum = \"56c1936c4cc7a1c9ab21a1ebb602eb942ba868cbd44a99cb7cdc5892335e1c85\"\n"
+          ]
+        },
+        {
+          "current_start": 18725,
+          "current_end": 18728,
+          "current_lines": [
+            " \"arraydeque\",\n",
+            " \"encoding_rs\",\n",
+            " \"hashlink 0.11.0\",\n"
+          ],
+          "original_lines": [
+            " \"linked-hash-map\",\n"
+          ]
+        },
+        {
+          "current_start": 18779,
+          "current_end": 18780,
           "current_lines": [
             "version = \"6.12.0\"\n"
           ],
@@ -3510,8 +4673,8 @@
           ]
         },
         {
-          "current_start": 18606,
-          "current_end": 18607,
+          "current_start": 18781,
+          "current_end": 18782,
           "current_lines": [
             "checksum = \"fd203c4e2f4b1ab4d0f23aa334d6efccbddb6d2b749602c57cf8a851a8fdc28f\"\n"
           ],
@@ -3520,8 +4683,8 @@
           ]
         },
         {
-          "current_start": 18628,
-          "current_end": 18629,
+          "current_start": 18803,
+          "current_end": 18804,
           "current_lines": [
             " \"zruntime 0.3.1\",\n"
           ],
@@ -3530,8 +4693,8 @@
           ]
         },
         {
-          "current_start": 18642,
-          "current_end": 18643,
+          "current_start": 18817,
+          "current_end": 18818,
           "current_lines": [
             "version = \"6.12.0\"\n"
           ],
@@ -3540,8 +4703,8 @@
           ]
         },
         {
-          "current_start": 18644,
-          "current_end": 18645,
+          "current_start": 18819,
+          "current_end": 18820,
           "current_lines": [
             "checksum = \"bb4adef236520c0d218d9fa3bb383b48298a1b7e4985adca4c1645abf30065c5\"\n"
           ],
@@ -3550,8 +4713,8 @@
           ]
         },
         {
-          "current_start": 18648,
-          "current_end": 18649,
+          "current_start": 18823,
+          "current_end": 18824,
           "current_lines": [
             " \"syn 3.0.15\",\n"
           ],
@@ -3560,8 +4723,8 @@
           ]
         },
         {
-          "current_start": 18654,
-          "current_end": 18655,
+          "current_start": 18829,
+          "current_end": 18830,
           "current_lines": [
             "version = \"6.3.0\"\n"
           ],
@@ -3570,8 +4733,8 @@
           ]
         },
         {
-          "current_start": 18656,
-          "current_end": 18657,
+          "current_start": 18831,
+          "current_end": 18832,
           "current_lines": [
             "checksum = \"3cdf7a966acbc1cdf6692f6c11bab4d3a014a0048f5c7bdd35cfe31a2be7c7b4\"\n"
           ],
@@ -3580,8 +4743,8 @@
           ]
         },
         {
-          "current_start": 18661,
-          "current_end": 18662,
+          "current_start": 18836,
+          "current_end": 18837,
           "current_lines": [
             " \"syn 3.0.15\",\n"
           ],
@@ -3590,8 +4753,8 @@
           ]
         },
         {
-          "current_start": 18806,
-          "current_end": 18807,
+          "current_start": 18981,
+          "current_end": 18982,
           "current_lines": [
             "version = \"0.3.0\"\n"
           ],
@@ -3600,8 +4763,8 @@
           ]
         },
         {
-          "current_start": 18808,
-          "current_end": 18809,
+          "current_start": 18983,
+          "current_end": 18984,
           "current_lines": [
             "checksum = \"be8eafa6d56f6eb4297814ce6df32f8a08a4f48a045e6afcc64704ef7c5cb291\"\n"
           ],
@@ -3610,8 +4773,8 @@
           ]
         },
         {
-          "current_start": 18811,
-          "current_end": 18812,
+          "current_start": 18986,
+          "current_end": 18987,
           "current_lines": [
             " \"windows-sys 0.101.0\",\n"
           ],
@@ -3620,8 +4783,8 @@
           ]
         },
         {
-          "current_start": 18841,
-          "current_end": 18842,
+          "current_start": 19016,
+          "current_end": 19017,
           "current_lines": [
             "version = \"0.3.1\"\n"
           ],
@@ -3630,8 +4793,8 @@
           ]
         },
         {
-          "current_start": 18843,
-          "current_end": 18844,
+          "current_start": 19018,
+          "current_end": 19019,
           "current_lines": [
             "checksum = \"b726c9307cab4f40398255f35c4fcab7388ab2a842a1833cef0c33d25c7e35b8\"\n"
           ],
@@ -3640,8 +4803,8 @@
           ]
         },
         {
-          "current_start": 18852,
-          "current_end": 18853,
+          "current_start": 19027,
+          "current_end": 19028,
           "current_lines": [
             "version = \"0.2.0\"\n"
           ],
@@ -3650,8 +4813,8 @@
           ]
         },
         {
-          "current_start": 18854,
-          "current_end": 18868,
+          "current_start": 19029,
+          "current_end": 19043,
           "current_lines": [
             "checksum = \"467fd80a2014d186319f14b81aef027aa466712f355c90158a0e6b39de60726d\"\n",
             "dependencies = [\n",
@@ -3673,8 +4836,8 @@
           ]
         },
         {
-          "current_start": 18873,
-          "current_end": 18874,
+          "current_start": 19048,
+          "current_end": 19049,
           "current_lines": [
             " \"windows-sys 0.101.0\",\n"
           ],
@@ -3683,9 +4846,13 @@
           ]
         },
         {
-          "current_start": 18934,
-          "current_end": 18938,
+          "current_start": 19109,
+          "current_end": 19117,
           "current_lines": [
+            "\n",
+            "[[patch.unused]]\n",
+            "name = \"anymap2\"\n",
+            "version = \"0.13.0\"\n",
             "\n",
             "[[patch.unused]]\n",
             "name = \"imbl\"\n",
@@ -3697,7 +4864,7 @@
     },
     "codex-rs/Cargo.toml": {
       "original_sha256": "5533a8acc4e2f2fd43b69c476f5a3f0e384c906a96b1e89c5f04c6be1546d0a2",
-      "current_sha256": "64ab7967b43b669b8790ab3fa93b9df362dba93acd2ebce1ff499988c1bd6655",
+      "current_sha256": "5cb7a1ebf9ee77578b7f13528813d0082afdc85bb69cb3e3276a6ecfd617db10",
       "changes": [
         {
           "current_start": 1,
@@ -3712,32 +4879,104 @@
           "original_lines": []
         },
         {
-          "current_start": 79,
-          "current_end": 80,
+          "current_start": 52,
+          "current_end": 53,
+          "current_lines": [
+            "    \"hepta-agent-loop\",\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 54,
+          "current_end": 55,
+          "current_lines": [
+            "    \"hepta-agent-components\",\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 76,
+          "current_end": 77,
+          "current_lines": [
+            "    \"hepta-memory-federation-wire\",\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 80,
+          "current_end": 81,
+          "current_lines": [
+            "    \"hepta-joint-propose-helper\",\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 83,
+          "current_end": 84,
           "current_lines": [
             "    \"hepta-native-journal\",\n"
           ],
           "original_lines": []
         },
         {
-          "current_start": 112,
-          "current_end": 113,
+          "current_start": 111,
+          "current_end": 112,
           "current_lines": [
             "    \"execution-core\",\n"
           ],
           "original_lines": []
         },
         {
-          "current_start": 281,
-          "current_end": 282,
+          "current_start": 175,
+          "current_end": 176,
+          "current_lines": [
+            "    \"utils/windows-private-state\",\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 192,
+          "current_end": 193,
+          "current_lines": [
+            "    \"utils/stable-hash\",\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 207,
+          "current_end": 208,
+          "current_lines": [
+            "    \"third_party/i18n-config-0.4.8\",\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 256,
+          "current_end": 257,
+          "current_lines": [
+            "codex-hepta-agent-components = { path = \"hepta-agent-components\" }\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 289,
+          "current_end": 290,
           "current_lines": [
             "codex-execution-core = { path = \"execution-core\" }\n"
           ],
           "original_lines": []
         },
         {
-          "current_start": 423,
-          "current_end": 426,
+          "current_start": 378,
+          "current_end": 379,
+          "current_lines": [
+            "codex-utils-windows-private-state = { path = \"utils/windows-private-state\" }\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 432,
+          "current_end": 435,
           "current_lines": [
             "# RUSTSEC-2026-0733 has no published fix; pin the upstream BOM byte-boundary\n",
             "# repair until a release includes https://github.com/jpopesculian/eventsource-stream/pull/10.\n",
@@ -3748,8 +4987,8 @@
           ]
         },
         {
-          "current_start": 429,
-          "current_end": 430,
+          "current_start": 438,
+          "current_end": 439,
           "current_lines": [
             "gix = { version = \"0.91.0\", default-features = false, features = [\"sha1\"] }\n"
           ],
@@ -3758,8 +4997,8 @@
           ]
         },
         {
-          "current_start": 514,
-          "current_end": 515,
+          "current_start": 523,
+          "current_end": 524,
           "current_lines": [
             "serial_test = \"3.5.0\"\n"
           ],
@@ -3768,8 +5007,8 @@
           ]
         },
         {
-          "current_start": 552,
-          "current_end": 553,
+          "current_start": 561,
+          "current_end": 562,
           "current_lines": [
             "tiny_http = \"0.12.2\"\n"
           ],
@@ -3778,16 +5017,117 @@
           ]
         },
         {
-          "current_start": 709,
-          "current_end": 716,
+          "current_start": 664,
+          "current_end": 668,
+          "current_lines": [
+            "# Matrix store reopening performs the full passphrase KDF for four stores.\n",
+            "# Optimize its generic consumer and SHA-256 implementation while retaining\n",
+            "# debug checks. The test and ci-test profiles inherit these dev overrides.\n",
+            "[profile.dev.package.\"matrix-sdk-store-encryption@0.20.1\"]\n"
+          ],
+          "original_lines": [
+            "# Exact tokenizer input checks retain full hashing at every boundary. Keep the\n",
+            "# locked implementation optimized in dev and inherited test/CI profiles.\n",
+            "[profile.dev.package.\"sha2:0.10.9\"]\n"
+          ]
+        },
+        {
+          "current_start": 669,
+          "current_end": 702,
+          "current_lines": [
+            "debug-assertions = true\n",
+            "overflow-checks = true\n",
+            "\n",
+            "[profile.dev.package.\"sha2@0.11.3\"]\n",
+            "opt-level = 3\n",
+            "debug-assertions = true\n",
+            "overflow-checks = true\n",
+            "\n",
+            "# Original content-digest callers resolve the separately locked sha2 0.10.9.\n",
+            "# Keep that unchanged implementation optimized with the same dev checks.\n",
+            "[profile.dev.package.\"sha2@0.10.9\"]\n",
+            "opt-level = 3\n",
+            "debug-assertions = true\n",
+            "overflow-checks = true\n",
+            "\n",
+            "# Original authority sessions verify signed inputs under fixed deadlines.\n",
+            "# Optimize the unchanged library implementations while keeping dev checks.\n",
+            "[profile.dev.package.\"curve25519-dalek@5.1.0\"]\n",
+            "opt-level = 3\n",
+            "debug-assertions = true\n",
+            "overflow-checks = true\n",
+            "\n",
+            "[profile.dev.package.\"ed25519-dalek@3.0.0\"]\n",
+            "opt-level = 3\n",
+            "debug-assertions = true\n",
+            "overflow-checks = true\n",
+            "\n",
+            "# Original bounded authority requests decode their full physical JSON records.\n",
+            "# Keep those reads and checks unchanged while optimizing the JSON implementation.\n",
+            "[profile.dev.package.\"serde_json@1.0.157\"]\n",
+            "opt-level = 3\n",
+            "debug-assertions = true\n",
+            "overflow-checks = true\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 708,
+          "current_end": 727,
+          "current_lines": [
+            "\n",
+            "# Keep full signature verification practical in test fixtures without changing\n",
+            "# test assertions, overflow checks, CPU features, or any production profile.\n",
+            "[profile.test.package.\"curve25519-dalek@5.1.0\"]\n",
+            "opt-level = 2\n",
+            "debug-assertions = true\n",
+            "overflow-checks = true\n",
+            "\n",
+            "[profile.test.package.\"ed25519-dalek@3.0.0\"]\n",
+            "opt-level = 2\n",
+            "debug-assertions = true\n",
+            "overflow-checks = true\n",
+            "\n",
+            "# Keep full image decoding and resampling practical in tests while preserving\n",
+            "# debug assertions, overflow checks, CPU features, and production profiles.\n",
+            "[profile.test.package.image]\n",
+            "opt-level = 2\n",
+            "debug-assertions = true\n",
+            "overflow-checks = true\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 753,
+          "current_end": 762,
+          "current_lines": [
+            "# Preserve typed Windows OS errors for strict TLS classification.\n",
+            "native-tls = { path = \"third_party/native-tls-0.2.14-source-chain\" }\n",
+            "# Preserve legacy token IDs and dump formats with maintained implementations.\n",
+            "bm25 = { path = \"third_party/bm25-2.3.2-stable-hash\" }\n",
+            "paste = { path = \"third_party/paste-compat\" }\n",
+            "starlark_map = { path = \"third_party/starlark_map-0.14.2-stable-hash\" }\n",
+            "starlark_syntax = { path = \"third_party/starlark_syntax-0.14.2-maintained\" }\n",
+            "syntect = { path = \"third_party/syntect-5.3.0-maintained-codec\" }\n",
+            "wasm_evt_listener = { path = \"third_party/wasm_evt_listener-0.1.0-maintained\" }\n"
+          ],
+          "original_lines": []
+        },
+        {
+          "current_start": 780,
+          "current_end": 791,
           "current_lines": [
             "# Matrix SDK/eyeball-im still require imbl 6.x. Backport the upstream 7.0.2\n",
             "# bitmap import and patched chunk dependency without changing their public API.\n",
             "imbl = { path = \"third_party/imbl-6.1.0\" }\n",
-            "# Keep SQLx on libsqlite3-sys 0.39.1 with the existing compatibility patch.\n",
-            "# Matrix 0.20.1 selects the published SQLite crate; verify the resolved lock.\n",
-            "# The SQLx vendor also carries formatting and import-order changes; its Rust\n",
-            "# syntax and comments were compared separately with the published 0.9.0 crate.\n"
+            "# Preserve the source anymap2 facade backed by anymap3.\n",
+            "anymap2 = { path = \"third_party/anymap2-compat\" }\n",
+            "# Align Matrix's rusqlite and SQLx on libsqlite3-sys 0.39.1 with manifest\n",
+            "# compatibility patches. The Matrix vendor also isolates cipher key derivation\n",
+            "# from the async executor. The SQLx vendor carries formatting and import-order\n",
+            "# changes; its Rust syntax and\n",
+            "# comments were compared separately with the published 0.9.0 crate.\n",
+            "matrix-sdk-sqlite = { path = \"third_party/matrix-sdk-sqlite-0.20.1\" }\n"
           ],
           "original_lines": [
             "# Keep SQLx compatible with the SQLite link version used by Matrix.\n",
@@ -3796,8 +5136,8 @@
           ]
         },
         {
-          "current_start": 737,
-          "current_end": 742,
+          "current_start": 812,
+          "current_end": 817,
           "current_lines": [
             "\n",
             "[patch.\"https://github.com/TrillionniumFoundation/Trillionnium-Chain.git\"]\n",

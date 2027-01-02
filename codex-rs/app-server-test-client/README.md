@@ -43,8 +43,18 @@ cargo run -p codex-app-server-test-client -- \
   --region us-west-2
 ```
 
-The test client redacts `apiKey` from its outbound request log. After login, start a fresh Codex
-process with the same `CODEX_HOME` to verify that it uses the persisted managed credential.
+The test client omits account request, response, and notification bodies from its automatic
+JSON-RPC diagnostics. Account RPC failures keep their numeric code without the server-provided
+message or data; login completion failures use a fixed diagnostic.
+
+The ChatGPT browser and device-code forms of `test-login` display their authorization URL or
+verification URL and one-time code only on the interactive controlling terminal.
+`get-account-rate-limits` displays the requested account snapshot on that same terminal.
+These commands require a terminal before sending the corresponding RPC. They do not send account
+results to redirected standard output or standard error, and fail if no terminal is available.
+Ordinary diagnostics contain only non-sensitive status messages. The Amazon Bedrock login flow
+does not require a terminal for account results. After login, start a fresh Codex process with
+the same `CODEX_HOME` to verify that it uses the persisted managed credential.
 
 ## Testing logout
 
@@ -146,8 +156,8 @@ them so cleanup targets the same backend and account.
 
 ## Watching Raw Inbound Traffic
 
-Initialize a connection, then print every inbound JSON-RPC message until you stop it with
-`Ctrl+C`:
+Initialize a connection, then print inbound JSON-RPC diagnostics until you stop it with `Ctrl+C`.
+Account notification bodies and unexpected response bodies are omitted:
 
 ```bash
 cargo run -p codex-app-server-test-client -- watch

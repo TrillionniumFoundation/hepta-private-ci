@@ -1,0 +1,59 @@
+{
+  "provenance": "Arithmetic of equality assertions in the passed cold_three_path_execution_matches_independent_ridge_predictions_and_costs test; no extra training/benchmark performed.",
+  "test_source_sha256": "09d33eebd779588952fb263428003b6e6215278b5ffd0afbe0f53c52fe510af9",
+  "Q24_one": 16777216,
+  "training_x": [
+    -1,
+    0,
+    1
+  ],
+  "heldout_x": [
+    -2,
+    2
+  ],
+  "action0_target": "abs(x)",
+  "action1_and_value_targets": 0,
+  "relu_coefficients_q24": {
+    "x": -1973790,
+    "relu_x": 5921370,
+    "bias": 6908265
+  },
+  "paths": [
+    {
+      "path": "NoChange",
+      "rows": 2,
+      "action_matches": 2,
+      "action_squared_error_q48": 2251799813685248,
+      "action_squared_error_real_units": 8.0,
+      "value_squared_error_q48": 0,
+      "base_owner_attempts": 2,
+      "downstream_head_attempts": 2,
+      "downstream_affine_products_bound": 8,
+      "upstream_head_attempts": 0
+    },
+    {
+      "path": "Direct",
+      "rows": 2,
+      "action_matches": 2,
+      "action_squared_error_q48": 1266637395197952,
+      "action_squared_error_real_units": 4.5,
+      "value_squared_error_q48": 0,
+      "base_owner_attempts": 2,
+      "downstream_head_attempts": 2,
+      "downstream_affine_products_bound": 8,
+      "upstream_head_attempts": 0
+    },
+    {
+      "path": "ReLU",
+      "rows": 2,
+      "action_matches": 2,
+      "action_squared_error_q48": 866826115310618,
+      "action_squared_error_real_units": 3.079584997005533,
+      "value_squared_error_q48": 0,
+      "base_owner_attempts": 2,
+      "downstream_head_attempts": 2,
+      "downstream_affine_products_bound": 16,
+      "upstream_head_attempts": 2
+    }
+  ]
+}

@@ -1,0 +1,383 @@
+{
+  "schema": "physical-shadow-ten-node-history-retention/v1",
+  "integration_base": "e119cff73a6e6808e86f957d667b24f5e9b9e4cf",
+  "original_tip": "22c2845be80b7a850096112b2f8e44201f2c3a7e",
+  "additional_covered_tip": "6b4c49ce58bc3a6b46b50c0036295ba87612347e",
+  "original_nodes": [
+    {
+      "oid": "fc5b43ca2436fd1651a277d2a6f68dcd7f98703c",
+      "tree": "b2ee50e8f7fe027d8d329a687623ec76337aea00",
+      "parents": [
+        "fcb5381d1579dc3d156e1747e563e0e0d05bf932"
+      ],
+      "subject": "fix(research): restore pinned Arctic nonpersistent RoPE buffers in CPU shadow",
+      "raw_sha256": "36bb95752d3341ce953a8b037c0fef14fa003863a8d44e2186e48db04c6e4532",
+      "edges": [
+        {
+          "parent": "fcb5381d1579dc3d156e1747e563e0e0d05bf932",
+          "paths": [
+            "qa/stem-bakeoff/replacement_physical.py"
+          ],
+          "numstat": "72\t0\tqa/stem-bakeoff/replacement_physical.py\n"
+        }
+      ]
+    },
+    {
+      "oid": "6902d10582f35c16dc9475874dc75c096bb12359",
+      "tree": "0cb19d3328d22f8d98d274d4d77d0b2c53d6efe4",
+      "parents": [
+        "fc5b43ca2436fd1651a277d2a6f68dcd7f98703c"
+      ],
+      "subject": "test(research): replay uninitialized pinned GTE RoPE state and deny altered config",
+      "raw_sha256": "540d5850201dad0f7f60cb3999e851c75d10afd475ba2cbf1e6935e3e67e444f",
+      "edges": [
+        {
+          "parent": "fc5b43ca2436fd1651a277d2a6f68dcd7f98703c",
+          "paths": [
+            "qa/stem-bakeoff/test_replacement_physical.py"
+          ],
+          "numstat": "58\t0\tqa/stem-bakeoff/test_replacement_physical.py\n"
+        }
+      ]
+    },
+    {
+      "oid": "36eb43eba6235770301b9c2b4cbe8a70cc864fef",
+      "tree": "3a0e35c196d4565076fd09562f7073b65a28ab69",
+      "parents": [
+        "6902d10582f35c16dc9475874dc75c096bb12359"
+      ],
+      "subject": "audit(research): require explicit pinned Arctic CPU RoPE reconstruction receipt",
+      "raw_sha256": "fc3ebea8d71c82342242632fca622be6c0accb5e9eedafb21eb1d0646d42981c",
+      "edges": [
+        {
+          "parent": "6902d10582f35c16dc9475874dc75c096bb12359",
+          "paths": [
+            "qa/stem-bakeoff/replacement_physical_audit.py"
+          ],
+          "numstat": "18\t0\tqa/stem-bakeoff/replacement_physical_audit.py\n"
+        }
+      ]
+    },
+    {
+      "oid": "37c6c23aa6c29898e8a2663440971c7f4ceb16fc",
+      "tree": "31a03f4d1b139635b65c9b966333bc9b4963429a",
+      "parents": [
+        "36eb43eba6235770301b9c2b4cbe8a70cc864fef"
+      ],
+      "subject": "test(research): refuse missing or forged Arctic RoPE proof on raw output audit",
+      "raw_sha256": "8014f4e4b9d46408d268f3d53d2ff9b03fb0fb4eb48e45a2e3dec2f2173691ef",
+      "edges": [
+        {
+          "parent": "36eb43eba6235770301b9c2b4cbe8a70cc864fef",
+          "paths": [
+            "qa/stem-bakeoff/test_replacement_physical_audit.py"
+          ],
+          "numstat": "28\t1\tqa/stem-bakeoff/test_replacement_physical_audit.py\n"
+        }
+      ]
+    },
+    {
+      "oid": "28c9466de476fa6567fe03bfbc4f1f5bbc80009d",
+      "tree": "fa941a63ff3e8de7ea07c40cb787ac98edbef9a0",
+      "parents": [
+        "37c6c23aa6c29898e8a2663440971c7f4ceb16fc"
+      ],
+      "subject": "Bound Arctic loaded parameter consistency and qualify receipts [skip ci]",
+      "raw_sha256": "b9af10b06483bc49c4e63b743665e442016dac00debcc5f97db99c58b1e9b851",
+      "edges": [
+        {
+          "parent": "37c6c23aa6c29898e8a2663440971c7f4ceb16fc",
+          "paths": [
+            "qa/stem-bakeoff/replacement_parameter_identity.py",
+            "qa/stem-bakeoff/replacement_physical.py",
+            "qa/stem-bakeoff/replacement_physical_audit.py",
+            "qa/stem-bakeoff/test_replacement_parameter_identity.py",
+            "qa/stem-bakeoff/test_replacement_physical.py",
+            "qa/stem-bakeoff/test_replacement_physical_audit.py"
+          ],
+          "numstat": "85\t0\tqa/stem-bakeoff/replacement_parameter_identity.py\n19\t2\tqa/stem-bakeoff/replacement_physical.py\n4\t2\tqa/stem-bakeoff/replacement_physical_audit.py\n106\t0\tqa/stem-bakeoff/test_replacement_parameter_identity.py\n12\t0\tqa/stem-bakeoff/test_replacement_physical.py\n2\t1\tqa/stem-bakeoff/test_replacement_physical_audit.py\n"
+        }
+      ]
+    },
+    {
+      "oid": "3ee6d658c34762c886d4fa4a9772d8cc1740fd8a",
+      "tree": "3440f11dc437764fedbcb5f01c8f0ba1f2fffd08",
+      "parents": [
+        "28c9466de476fa6567fe03bfbc4f1f5bbc80009d"
+      ],
+      "subject": "test(p41): bound pinned GTE unpadded CPU mask compatibility after RoPE repair",
+      "raw_sha256": "dc0347a747f33ce25b71ec9c458d208fdfd7abcda480ab80a8dea90a9d52fc46",
+      "edges": [
+        {
+          "parent": "28c9466de476fa6567fe03bfbc4f1f5bbc80009d",
+          "paths": [
+            "qa/stem-bakeoff/replacement_arctic_unpadded_mask.py",
+            "qa/stem-bakeoff/replacement_physical.py",
+            "qa/stem-bakeoff/replacement_physical_audit.py",
+            "qa/stem-bakeoff/test_replacement_arctic_unpadded_mask.py",
+            "qa/stem-bakeoff/test_replacement_physical_audit.py"
+          ],
+          "numstat": "47\t0\tqa/stem-bakeoff/replacement_arctic_unpadded_mask.py\n2\t0\tqa/stem-bakeoff/replacement_physical.py\n6\t2\tqa/stem-bakeoff/replacement_physical_audit.py\n64\t0\tqa/stem-bakeoff/test_replacement_arctic_unpadded_mask.py\n10\t1\tqa/stem-bakeoff/test_replacement_physical_audit.py\n"
+        }
+      ]
+    },
+    {
+      "oid": "1adc9c57449964f5848b29c7e2063a983e110b43",
+      "tree": "96e98dc882cf694afbd324ed9cc0c21cfabce6ad",
+      "parents": [
+        "3ee6d658c34762c886d4fa4a9772d8cc1740fd8a"
+      ],
+      "subject": "Reject numeric boolean aliases in Arctic receipt schema [skip ci]",
+      "raw_sha256": "b9394f287be0f31cf8e30d45bc2d8429f621cde56ad357634bc99a2616240adc",
+      "edges": [
+        {
+          "parent": "3ee6d658c34762c886d4fa4a9772d8cc1740fd8a",
+          "paths": [
+            "qa/stem-bakeoff/replacement_physical_audit.py",
+            "qa/stem-bakeoff/test_replacement_physical_audit.py"
+          ],
+          "numstat": "12\t3\tqa/stem-bakeoff/replacement_physical_audit.py\n37\t0\tqa/stem-bakeoff/test_replacement_physical_audit.py\n"
+        }
+      ]
+    },
+    {
+      "oid": "6b4c49ce58bc3a6b46b50c0036295ba87612347e",
+      "tree": "047fc8bdac4b57130387794dc73641d512551f4e",
+      "parents": [
+        "1adc9c57449964f5848b29c7e2063a983e110b43"
+      ],
+      "subject": "Fail closed on scalar receipt aliases and numeric overflow [skip ci]",
+      "raw_sha256": "060a0925f81bb685a87f1c4fb169ccf2f4d82f6b5704891d3e4b76329477b879",
+      "edges": [
+        {
+          "parent": "1adc9c57449964f5848b29c7e2063a983e110b43",
+          "paths": [
+            "qa/stem-bakeoff/replacement_physical_audit.py",
+            "qa/stem-bakeoff/test_replacement_physical_audit.py"
+          ],
+          "numstat": "10\t1\tqa/stem-bakeoff/replacement_physical_audit.py\n32\t0\tqa/stem-bakeoff/test_replacement_physical_audit.py\n"
+        }
+      ]
+    },
+    {
+      "oid": "017398162f69e8a1e2adef5152b5465051e94f27",
+      "tree": "95b76ff7bbd0c53e4f758bb238047f4f48744dfc",
+      "parents": [
+        "6b4c49ce58bc3a6b46b50c0036295ba87612347e"
+      ],
+      "subject": "fix(p41): recompute physical shadow latency and throughput from observed samples",
+      "raw_sha256": "34d7b4edd034042158fa52414e0320ecd06f55e28f68b44cbf63aee6135967af",
+      "edges": [
+        {
+          "parent": "6b4c49ce58bc3a6b46b50c0036295ba87612347e",
+          "paths": [
+            "qa/stem-bakeoff/replacement_physical_audit.py"
+          ],
+          "numstat": "5\t1\tqa/stem-bakeoff/replacement_physical_audit.py\n"
+        }
+      ]
+    },
+    {
+      "oid": "22c2845be80b7a850096112b2f8e44201f2c3a7e",
+      "tree": "8352edfe2368f4519ef4214f5a54381ab5926981",
+      "parents": [
+        "017398162f69e8a1e2adef5152b5465051e94f27"
+      ],
+      "subject": "test(p41): reject forged physical timing derivatives without weakening shadow gate",
+      "raw_sha256": "1372fe3e343c6a91ab355d949d8aa44eab66747fac634d35bfae05451a4e8755",
+      "edges": [
+        {
+          "parent": "017398162f69e8a1e2adef5152b5465051e94f27",
+          "paths": [
+            "qa/stem-bakeoff/test_replacement_physical_audit.py"
+          ],
+          "numstat": "19\t2\tqa/stem-bakeoff/test_replacement_physical_audit.py\n"
+        }
+      ]
+    }
+  ],
+  "new_node_guard_hits": {
+    "actual": [],
+    "pending": [],
+    "preserved": [],
+    "conservative": []
+  },
+  "source_review": {
+    "schema": "physical-shadow-ten-node-source-review/v1",
+    "conclusion": "Preserve the ten exact original non-Rust research commits through their genuine lineage while retaining the current absence of all eight affected Python paths. The current Rust consolidation does not restore the retired physical-model runner, its missing support modules or its model workflow. This is historical source retention, not current availability or equivalent runtime implementation of these research helpers.",
+    "coverage": {
+      "complete_tip_files_read": 8,
+      "complete_tip_bytes": 78540,
+      "complete_original_edge_patches_read": 10,
+      "original_edge_patch_bytes": 59707,
+      "distinct_native_versions": 25,
+      "distinct_version_bytes": 310263,
+      "method": "Complete final files plus every complete original parent-to-child patch; intermediate versions are covered by those complete exact deltas and native identities, not claimed as separately reread full files.",
+      "test_definitions_at_tip": 34,
+      "original_module_imports": 0,
+      "test_runs": 0,
+      "model_runs": 0
+    },
+    "findings": [
+      {
+        "role": "RoPE compatibility",
+        "decision": "Historical only",
+        "detail": "Pinned GTE CPU research reconstruction fixes positions and 64-dimensional RoPE caches at 8192 positions/theta160000, with strict model/config/buffer checks. Parameters are hashed before and after; state_dict key identity alone is no longer treated as byte identity. The source explicitly does not establish the cause of previously invalid buffers."
+      },
+      {
+        "role": "Loaded parameter identity",
+        "decision": "Historical only",
+        "detail": "The helper accepts nonempty contiguous CPU float32 tensors with a 1536MiB payload cap, 4096-name cap, bounded names and ndim, groups aliases by Parameter object, deterministically encodes metadata and hashes shared CPU bytes in 1MiB chunks. Separate objects sharing storage are charged separately. Receipt validation enforces exact scalar types, digest syntax, census bounds and exact before/after consistency.",
+        "limits": "A self-reported matching digest is not publisher/execution attestation; concurrent mutation and change-then-restore between snapshots are not excluded."
+      },
+      {
+        "role": "Attention compatibility",
+        "decision": "Historical only",
+        "detail": "Pinned Transformers5.20.2 CPU float32 GTE shim requires the expected missing helper and original flags, then accepts only one all-ones unpadded binary-mask sequence of length1..192. It supplies the corresponding zero additive mask and marks production_qualified false.",
+        "limits": "This is a narrow research profile, not a general replacement for padded/batched attention or runtime/target-host qualification."
+      },
+      {
+        "role": "Raw report audit",
+        "decision": "Historical only",
+        "detail": "Exact schema and boolean/integer typing prevent numeric aliases; finite checking handles integer-to-float overflow. Declared median and throughput must exactly match recomputation from positive finite raw samples using the same producer formulas. Model-specific compatibility receipts, task-head budget, cross-arm rows, checkpoint and tokenizer self-reports remain checked.",
+        "limits": "Consistency checks do not authenticate observed execution or performance. Reports retain SHADOW_ONLY/DENY_ALL and production_activation_allowed false. No hosted/model result is inferred."
+      },
+      {
+        "role": "Original controls",
+        "decision": "Retained in genuine history, not activated",
+        "detail": "Four test modules contain34 named controls at the final tip:3 mask,8 parameter identity,7 physical producer,16 raw audit. They include tiny CPU tensors, file fixtures, a fixed200-step toy head and structural report comparisons. Their complete sources were reviewed and no original module or test was executed."
+      },
+      {
+        "role": "Current source boundary",
+        "decision": "Keep all current source and configuration byte-exact",
+        "detail": "All eight paths and four required sibling modules/registry are absent at e119. The surviving stem-bakeoff subtree is the separate scifact source family. Earlier genuine consolidation commits explicitly retained non-Rust research history without reactivating its runner/workflow. The original base fcb5381d was incorporated with the physical workflow deliberately absent. No active call to replacement_physical was found in .github/scripts/codex-rs/qa.",
+        "limits": "Absence is not evidence that the research functions are implemented elsewhere. Restoring them would require their full source/runtime/data closure and its own validation; this merge does not claim that restoration."
+      }
+    ],
+    "source_execution": 0,
+    "shared_worktree_edits": 0,
+    "ref_updates": 0,
+    "evidence": {
+      "inventory": {
+        "path": "/Users/qianqi/hepta-private-ci-audit-7e588/root-physical-audit-two-family-inventory-v2956/inventory.json",
+        "bytes": 25089,
+        "sha256": "0f5f880d0ab1938668af17167608eac823415542218efacb5d0f81fe1925b88f"
+      },
+      "source_manifest": {
+        "path": "/Users/qianqi/hepta-private-ci-audit-7e588/root-physical-audit-two-family-inventory-v2956/source-and-current-boundary/manifest.json",
+        "bytes": 25587,
+        "sha256": "b661f4ee0c37b5ce6526d3190f70e2a6da65570f351ec145b13db76e125c71c7"
+      },
+      "retirement_boundary": {
+        "path": "/Users/qianqi/hepta-private-ci-audit-7e588/root-physical-current-retirement-boundary-v2958/manifest.json",
+        "bytes": 6188,
+        "sha256": "1a7562a2b621fe469f9a62509c99949b3bce154cc4c1a40d9d788a962b7f90f9"
+      },
+      "parent_policy_context": {
+        "path": "/Users/qianqi/hepta-private-ci-audit-7e588/root-physical-retention-policy-context-v2959/manifest.json",
+        "bytes": 53499,
+        "sha256": "b8f7793fce17afcaa7427429ec2fbb3512b24df1fe24343f5badbf2f967da19f"
+      },
+      "earlier_physical_workflow_retention": {
+        "repo_path": "qualification/main-consolidation/windows-direct-admission-retention/SOURCE_RETENTION.json",
+        "bytes": 83191,
+        "sha256": "a80079204e3df5d6f289617e85c080841a913f0a30d07cf1561cea343c81c823"
+      }
+    }
+  },
+  "path_dispositions": [
+    {
+      "path": "qa/stem-bakeoff/replacement_arctic_unpadded_mask.py",
+      "current": null,
+      "original_tip": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "1d7cf476e90b1bbcd3a5fa71697742e306bf4ec2",
+        "bytes": 2453
+      },
+      "decision": "retain_current_absence; exact original source remains in true history"
+    },
+    {
+      "path": "qa/stem-bakeoff/replacement_parameter_identity.py",
+      "current": null,
+      "original_tip": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "938eb045b381eef2d85963acfbcfc3f6c70c1968",
+        "bytes": 4466
+      },
+      "decision": "retain_current_absence; exact original source remains in true history"
+    },
+    {
+      "path": "qa/stem-bakeoff/replacement_physical.py",
+      "current": null,
+      "original_tip": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "9146161b030ff89744ed221093356bc4f34be8f4",
+        "bytes": 23896
+      },
+      "decision": "retain_current_absence; exact original source remains in true history"
+    },
+    {
+      "path": "qa/stem-bakeoff/replacement_physical_audit.py",
+      "current": null,
+      "original_tip": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "b0ffa9d10d184ee52864eafe8c52cfcab0b863f4",
+        "bytes": 16921
+      },
+      "decision": "retain_current_absence; exact original source remains in true history"
+    },
+    {
+      "path": "qa/stem-bakeoff/test_replacement_arctic_unpadded_mask.py",
+      "current": null,
+      "original_tip": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "59198ef21ab1a6ce02749e840c496a3680f924e2",
+        "bytes": 2936
+      },
+      "decision": "retain_current_absence; exact original source remains in true history"
+    },
+    {
+      "path": "qa/stem-bakeoff/test_replacement_parameter_identity.py",
+      "current": null,
+      "original_tip": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "f8bbf69518b2a654544bf948887b0aa93fff0150",
+        "bytes": 4787
+      },
+      "decision": "retain_current_absence; exact original source remains in true history"
+    },
+    {
+      "path": "qa/stem-bakeoff/test_replacement_physical.py",
+      "current": null,
+      "original_tip": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "410f4afcf5ed4b97b670905a447cb696bdfb31ce",
+        "bytes": 8274
+      },
+      "decision": "retain_current_absence; exact original source remains in true history"
+    },
+    {
+      "path": "qa/stem-bakeoff/test_replacement_physical_audit.py",
+      "current": null,
+      "original_tip": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "48e4c322c45b5383a62eb8c59caf45358d5bb2f1",
+        "bytes": 14807
+      },
+      "decision": "retain_current_absence; exact original source remains in true history"
+    }
+  ],
+  "native_normal_exit": 1,
+  "normal_tree": "73f7f90244c7d6d9c7f2fd9127731114729ab171",
+  "resolved_source_tree": "2b2776937cd2353fcbc960f2f05bde35eda34de7",
+  "current_source_delta": false,
+  "execution_results": "No original module, test, training, model or workflow executed; no runtime qualification claimed."
+}

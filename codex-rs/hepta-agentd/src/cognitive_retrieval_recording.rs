@@ -153,21 +153,41 @@ impl CognitiveRetrievalLearningSink {
         Ok(observed)
     }
 
+    /// The existing caller budget owns the history worker and its original
+    /// Ledger/learning permits until that worker actually exits.
+    pub(crate) async fn recover_retrieval_commit_with_work(
+        self: &Arc<Self>,
+        context_plans: &crate::cognitive_context::ContextPlanningHostV1,
+        request: &crate::retrieval_executor::RetrievalRequestWork,
+        execution: &crate::NeuralCognitiveExecutionV1,
+        query: &RetrievalCommitQueryV2,
+    ) -> Result<Option<HistoricalRetrievalAssignmentV1>, RetrievalRecordingErrorV2> {
+        let sink = Arc::clone(self);
+        let query = query.clone();
+        context_plans
+            .run_learning(request, execution, move || {
+                Ok(sink.recover_retrieval_commit(&query))
+            })
+            .await
+            .map_err(|_| RetrievalRecordingErrorV2::WorkerUnresolved)?
+    }
+
     /// Best-effort initial history check, not a durable single-flight gate.
     /// Concurrent initial calls can both observe absence and read Memory;
     /// the original writer still serializes exact assignment identity at append.
     pub(crate) async fn observe_existing_commit(
         self: &Arc<Self>,
+        context_plans: &crate::cognitive_context::ContextPlanningHostV1,
+        request: &crate::retrieval_executor::RetrievalRequestWork,
+        execution: &crate::NeuralCognitiveExecutionV1,
         progress: &mut RetrievalCommitProgressV2,
     ) -> Result<bool, RetrievalRecordingErrorV2> {
         if !matches!(progress.state, RetrievalCommitStateV2::NotSubmitted) {
             return Err(RetrievalRecordingErrorV2::IdentityConflict);
         }
-        let sink = Arc::clone(self);
-        let query = progress.query.clone();
-        let row = tokio::task::spawn_blocking(move || sink.recover_retrieval_commit(&query))
-            .await
-            .map_err(|_| RetrievalRecordingErrorV2::WorkerUnresolved)??;
+        let row = self
+            .recover_retrieval_commit_with_work(context_plans, request, execution, &progress.query)
+            .await?;
         match row {
             None => Ok(false),
             Some(row) => {
@@ -186,6 +206,9 @@ impl CognitiveRetrievalLearningSink {
         }
     }
 
+    // Historical sink-only tests retain their original raw worker interface.
+    // Production routes use the caller-owned budget below.
+    #[cfg(test)]
     #[allow(clippy::too_many_arguments)]
     pub(crate) async fn record_retrieval_once(
         self: &Arc<Self>,
@@ -197,6 +220,33 @@ impl CognitiveRetrievalLearningSink {
         downstream_policy_digest: Option<Digest32>,
         delivery_propensity: ProbabilityQ32,
     ) -> Result<(), RetrievalRecordingErrorV2> {
+        let prepared = Self::prepare_retrieval_append(
+            progress,
+            observation,
+            delivered,
+            context_exposed,
+            published_context_digest,
+            downstream_policy_digest,
+            delivery_propensity,
+        )?;
+        let sink = Arc::clone(self);
+        let (state, result) = tokio::task::spawn_blocking(move || sink.submit_initial(prepared))
+            .await
+            .map_err(|_| RetrievalRecordingErrorV2::WorkerUnresolved)?;
+        progress.state = state;
+        result
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    fn prepare_retrieval_append(
+        progress: &mut RetrievalCommitProgressV2,
+        observation: &RetrievalAssignmentObservationV1,
+        delivered: &[RetrievalCandidateIdentityV1],
+        context_exposed: bool,
+        published_context_digest: Option<Digest32>,
+        downstream_policy_digest: Option<Digest32>,
+        delivery_propensity: ProbabilityQ32,
+    ) -> Result<PreparedRetrievalAppendV2, RetrievalRecordingErrorV2> {
         if !matches!(progress.state, RetrievalCommitStateV2::NotSubmitted) {
             return Err(RetrievalRecordingErrorV2::IdentityConflict);
         }
@@ -224,12 +274,54 @@ impl CognitiveRetrievalLearningSink {
         // A cancelled receiver must not reset this to NotSubmitted.
         progress.intent = Some(intent);
         progress.state = RetrievalCommitStateV2::Unresolved;
+        Ok(prepared)
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    pub(crate) async fn record_retrieval_once_with_work(
+        self: &Arc<Self>,
+        context_plans: &crate::cognitive_context::ContextPlanningHostV1,
+        request: &crate::retrieval_executor::RetrievalRequestWork,
+        execution: &crate::NeuralCognitiveExecutionV1,
+        progress: &mut RetrievalCommitProgressV2,
+        observation: &RetrievalAssignmentObservationV1,
+        delivered: &[RetrievalCandidateIdentityV1],
+        context_exposed: bool,
+        published_context_digest: Option<Digest32>,
+        downstream_policy_digest: Option<Digest32>,
+        delivery_propensity: ProbabilityQ32,
+    ) -> Result<(), RetrievalRecordingErrorV2> {
+        execution
+            .check()
+            .and_then(|()| request.checkpoint())
+            .map_err(|_| RetrievalRecordingErrorV2::WorkerUnresolved)?;
+        let prepared = Self::prepare_retrieval_append(
+            progress,
+            observation,
+            delivered,
+            context_exposed,
+            published_context_digest,
+            downstream_policy_digest,
+            delivery_propensity,
+        )?;
         let sink = Arc::clone(self);
-        let (state, result) = tokio::task::spawn_blocking(move || sink.submit_initial(prepared))
-            .await
+        let (completed, mut observed) = tokio::sync::oneshot::channel();
+        let budget = context_plans
+            .run_learning(request, execution, move || {
+                let result = sink.submit_initial(prepared);
+                // Retain a returned original receipt even if the executor's
+                // final checkpoint rejects this caller's late result. A lost
+                // receiver still leaves the durable owner available to readback.
+                let _ = completed.send(result);
+                Ok(())
+            })
+            .await;
+        let (state, result) = observed
+            .try_recv()
             .map_err(|_| RetrievalRecordingErrorV2::WorkerUnresolved)?;
         progress.state = state;
-        result
+        result?;
+        budget.map_err(|_| RetrievalRecordingErrorV2::WorkerUnresolved)
     }
 
     fn submit_initial(

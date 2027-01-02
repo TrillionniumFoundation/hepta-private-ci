@@ -121,6 +121,7 @@ impl AgentdState {
         publication_digest: Option<&str>,
         query: &str,
         limit: u16,
+        execution: &crate::NeuralCognitiveExecutionV1,
     ) -> Result<AgentdResponse, AgentdError> {
         // The original readiness/store boundary has already run. Keep query
         // validation ahead of resolving any new Objective selector.
@@ -235,6 +236,7 @@ impl AgentdState {
             };
             guard.check(CandidateReadBoundary::InitialPolicy).await?;
             let response = crate::cognitive_context::read_objective_candidates(
+                &self.context_plans,
                 store,
                 &self.identity.agent_id,
                 self.identity.spawn_generation,
@@ -243,6 +245,7 @@ impl AgentdState {
                 limit,
                 self.cognitive_ranker.get(),
                 guard.authority.as_ref().map(|authority| authority.digest),
+                execution,
                 |boundary| guard.check(boundary),
             )
             .await?;

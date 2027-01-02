@@ -75,7 +75,7 @@ const TEST_ALLOW_HTTP_REMOTE_PLUGIN_BUNDLE_DOWNLOADS: &str =
 
 #[tokio::test]
 async fn plugin_install_rejects_relative_marketplace_paths() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let mut mcp = TestAppServer::builder()
         .with_codex_home(codex_home.path())
         .build_initialized_with_timeout(DEFAULT_TIMEOUT)
@@ -104,7 +104,7 @@ async fn plugin_install_rejects_relative_marketplace_paths() -> Result<()> {
 
 #[tokio::test]
 async fn plugin_install_rejects_missing_install_source() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let mut mcp = TestAppServer::builder()
         .with_codex_home(codex_home.path())
         .build_initialized_with_timeout(DEFAULT_TIMEOUT)
@@ -136,7 +136,7 @@ async fn plugin_install_rejects_missing_install_source() -> Result<()> {
 
 #[tokio::test]
 async fn plugin_install_rejects_multiple_install_sources() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let mut mcp = TestAppServer::builder()
         .with_codex_home(codex_home.path())
         .build_initialized_with_timeout(DEFAULT_TIMEOUT)
@@ -170,7 +170,7 @@ async fn plugin_install_rejects_multiple_install_sources() -> Result<()> {
 
 #[tokio::test]
 async fn plugin_install_rejects_remote_marketplace_when_plugins_are_disabled() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     std::fs::write(
         codex_home.path().join("config.toml"),
         r#"[features]
@@ -208,7 +208,7 @@ plugins = false
 
 #[tokio::test]
 async fn plugin_install_writes_remote_plugin_to_cloud_and_cache() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let server = MockServer::start().await;
     let installed_path = codex_home
         .path()
@@ -304,7 +304,7 @@ async fn plugin_install_writes_remote_plugin_to_cloud_and_cache() -> Result<()> 
 
 #[tokio::test]
 async fn plugin_install_uses_remote_apps_needing_auth_response() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let server = MockServer::start().await;
     let remote_app_manifest = json!({
         "apps": {
@@ -390,7 +390,7 @@ async fn plugin_install_uses_remote_apps_needing_auth_response() -> Result<()> {
 
 #[tokio::test]
 async fn plugin_install_rejects_missing_remote_bundle_url() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let server = MockServer::start().await;
     configure_remote_plugin_test(codex_home.path(), &server)?;
     mount_remote_plugin_detail(
@@ -438,7 +438,7 @@ async fn plugin_install_rejects_missing_remote_bundle_url() -> Result<()> {
 
 #[tokio::test]
 async fn plugin_install_rejects_plain_http_remote_bundle_url() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let server = MockServer::start().await;
     let bundle_url = format!("{}/bundles/linear.tar.gz", server.uri());
     configure_remote_plugin_test(codex_home.path(), &server)?;
@@ -481,7 +481,7 @@ async fn plugin_install_rejects_plain_http_remote_bundle_url() -> Result<()> {
 
 #[tokio::test]
 async fn plugin_install_rejects_invalid_remote_release_version() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let server = MockServer::start().await;
     configure_remote_plugin_test(codex_home.path(), &server)?;
     mount_remote_plugin_detail(
@@ -525,7 +525,7 @@ async fn plugin_install_rejects_invalid_remote_release_version() -> Result<()> {
 
 #[tokio::test]
 async fn plugin_install_rejects_invalid_remote_plugin_name() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     write_remote_plugin_catalog_config(codex_home.path(), "https://example.invalid/backend-api/")?;
     let mut mcp = TestAppServer::builder()
         .with_codex_home(codex_home.path())
@@ -554,7 +554,7 @@ async fn plugin_install_rejects_invalid_remote_plugin_name() -> Result<()> {
 
 #[tokio::test]
 async fn plugin_install_tracks_analytics_when_remote_detail_fetch_fails() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let server = MockServer::start().await;
     configure_remote_plugin_test(codex_home.path(), &server)?;
     mount_empty_remote_installed_plugins(&server).await;
@@ -596,7 +596,7 @@ async fn plugin_install_tracks_analytics_when_remote_detail_fetch_fails() -> Res
 
 #[tokio::test]
 async fn plugin_install_tracks_analytics_when_remote_install_is_rate_limited() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let server = MockServer::start().await;
     let bundle_url = mount_remote_plugin_bundle(
         &server,
@@ -667,7 +667,7 @@ async fn plugin_install_tracks_analytics_when_remote_install_is_rate_limited() -
 
 #[tokio::test]
 async fn plugin_install_rejects_remote_plugin_disabled_by_admin_before_download() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let server = MockServer::start().await;
     let bundle_url = mount_remote_plugin_bundle(
         &server,
@@ -737,7 +737,7 @@ async fn plugin_install_rejects_remote_plugin_disabled_by_admin_before_download(
 
 #[tokio::test]
 async fn plugin_install_rejects_remote_plugin_not_available() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let server = MockServer::start().await;
     configure_remote_plugin_test(codex_home.path(), &server)?;
     mount_remote_plugin_detail_with_install_policy(
@@ -789,7 +789,7 @@ async fn plugin_install_rejects_remote_plugin_not_available() -> Result<()> {
 
 #[tokio::test]
 async fn plugin_install_returns_invalid_request_for_missing_marketplace_file() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let mut mcp = TestAppServer::builder()
         .with_codex_home(codex_home.path())
         .build_initialized_with_timeout(DEFAULT_TIMEOUT)
@@ -821,7 +821,7 @@ async fn plugin_install_returns_invalid_request_for_missing_marketplace_file() -
 #[tokio::test]
 async fn plugin_install_tracks_analytics_when_marketplace_file_cannot_be_read() -> Result<()> {
     let analytics_server = start_analytics_events_server().await?;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     write_analytics_config(codex_home.path(), &analytics_server.uri())?;
     write_chatgpt_auth(
         codex_home.path(),
@@ -878,7 +878,7 @@ async fn plugin_install_tracks_analytics_when_marketplace_file_cannot_be_read() 
 
 #[tokio::test]
 async fn plugin_install_returns_invalid_request_for_not_available_plugin() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let repo_root = TempDir::new()?;
     write_plugin_marketplace(
         repo_root.path(),
@@ -919,7 +919,7 @@ async fn plugin_install_returns_invalid_request_for_not_available_plugin() -> Re
 
 #[tokio::test]
 async fn plugin_install_returns_invalid_request_for_disallowed_product_plugin() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let repo_root = TempDir::new()?;
     std::fs::create_dir_all(repo_root.path().join(".agents/plugins"))?;
     std::fs::write(
@@ -973,7 +973,7 @@ async fn plugin_install_returns_invalid_request_for_disallowed_product_plugin() 
 #[tokio::test]
 async fn plugin_install_tracks_analytics_event() -> Result<()> {
     let analytics_server = start_analytics_events_server().await?;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     write_analytics_config(codex_home.path(), &analytics_server.uri())?;
     write_chatgpt_auth(
         codex_home.path(),
@@ -1039,7 +1039,7 @@ async fn plugin_install_tracks_analytics_event() -> Result<()> {
 #[tokio::test]
 async fn plugin_install_failure_tracks_analytics_event() -> Result<()> {
     let analytics_server = start_analytics_events_server().await?;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     write_analytics_config(codex_home.path(), &analytics_server.uri())?;
     write_chatgpt_auth(
         codex_home.path(),
@@ -1103,7 +1103,7 @@ async fn plugin_install_failure_tracks_analytics_event() -> Result<()> {
 
 #[tokio::test]
 async fn plugin_install_tracks_remote_plugin_analytics_event() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let server = MockServer::start().await;
     let bundle_url = mount_remote_plugin_bundle(
         &server,
@@ -1164,7 +1164,7 @@ async fn plugin_install_tracks_remote_plugin_analytics_event() -> Result<()> {
 #[tokio::test]
 async fn plugin_install_preserves_status_when_remote_bundle_error_body_is_too_large() -> Result<()>
 {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let server = MockServer::start().await;
     let bundle_url =
         mount_remote_plugin_bundle(&server, /*status_code*/ 503, vec![b'x'; 8 * 1024 + 1]).await;
@@ -1279,7 +1279,7 @@ async fn plugin_install_returns_apps_needing_auth() -> Result<()> {
     let tools = vec![connector_tool("beta", "Beta App")?];
     let (server_url, server_handle, server_control) = start_apps_server(connectors, tools).await?;
 
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     write_connectors_config(codex_home.path(), &server_url)?;
     write_chatgpt_auth(
         codex_home.path(),
@@ -1376,7 +1376,7 @@ async fn plugin_install_skips_mcp_oauth_for_chatgpt_dual_surface_plugin() -> Res
         start_apps_server(connectors, Vec::new()).await?;
     let oauth_server = MockServer::start().await;
 
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     write_connectors_config(codex_home.path(), &apps_server_url)?;
     write_chatgpt_auth(
         codex_home.path(),
@@ -1428,7 +1428,7 @@ async fn plugin_install_skips_mcp_oauth_for_chatgpt_dual_surface_plugin() -> Res
 #[tokio::test]
 async fn plugin_install_skips_mcp_oauth_disabled_by_plugin_requirements() -> Result<()> {
     let oauth_server = MockServer::start().await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     std::fs::write(
         codex_home.path().join("config.toml"),
         "[features]\nplugins = true\n",
@@ -1483,7 +1483,7 @@ url = "https://example.com/allowed-mcp"
 #[tokio::test]
 async fn plugin_install_skips_mcp_oauth_disabled_by_plugin_config() -> Result<()> {
     let oauth_server = MockServer::start().await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     std::fs::write(
         codex_home.path().join("config.toml"),
         r#"[features]
@@ -1551,7 +1551,7 @@ async fn plugin_install_skips_mcp_oauth_for_unowned_environment() -> Result<()> 
     const UNOWNED_ENVIRONMENT_ID: &str = "plugin-unowned-executor";
 
     let oauth_server = MockServer::start().await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     std::fs::write(
         codex_home.path().join("config.toml"),
         "[features]\nplugins = true\n",
@@ -1641,7 +1641,7 @@ async fn plugin_install_starts_mcp_oauth_with_formerly_disallowed_plugin_app() -
         start_apps_server(Vec::new(), Vec::new()).await?;
     let oauth_server = MockServer::start().await;
 
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     write_connectors_config(codex_home.path(), &apps_server_url)?;
     write_chatgpt_auth(
         codex_home.path(),
@@ -1754,7 +1754,7 @@ async fn plugin_install_starts_mcp_oauth_through_configured_http_proxy() -> Resu
     let global_callback_port = global_callback_listener.local_addr()?.port();
     drop(plugin_callback_listener);
 
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     std::fs::write(
         codex_home.path().join("config.toml"),
         format!("mcp_oauth_callback_port = {global_callback_port}\n\n[features]\nplugins = true\n"),
@@ -1845,7 +1845,7 @@ async fn plugin_install_starts_mcp_oauth_through_configured_http_proxy() -> Resu
 #[tokio::test]
 async fn plugin_install_starts_mcp_oauth_for_api_key_dual_surface_plugin() -> Result<()> {
     let oauth_server = MockServer::start().await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     std::fs::write(
         codex_home.path().join("config.toml"),
         r#"
@@ -1895,7 +1895,7 @@ connectors = true
 
 #[tokio::test]
 async fn plugin_install_starts_remote_mcp_oauth_for_install_response_only_app() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let server = MockServer::start().await;
     let oauth_server = MockServer::start().await;
     let bundle_url = mount_remote_plugin_bundle(
@@ -1938,7 +1938,7 @@ async fn plugin_install_starts_remote_mcp_oauth_for_install_response_only_app() 
 
 #[tokio::test]
 async fn plugin_install_skips_remote_mcp_oauth_disabled_by_requirements() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let server = MockServer::start().await;
     let oauth_server = MockServer::start().await;
     let bundle_url = mount_remote_plugin_bundle(
@@ -1978,7 +1978,7 @@ async fn plugin_install_skips_remote_mcp_oauth_disabled_by_requirements() -> Res
 
 #[tokio::test]
 async fn plugin_install_skips_remote_mcp_oauth_disabled_by_plugin_config() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let server = MockServer::start().await;
     let oauth_server = MockServer::start().await;
     let bundle_url = mount_remote_plugin_bundle(
@@ -2022,7 +2022,7 @@ async fn plugin_install_skips_remote_mcp_oauth_disabled_by_plugin_config() -> Re
 
 #[tokio::test]
 async fn plugin_install_skips_remote_mcp_oauth_for_bundled_same_name_app() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let server = MockServer::start().await;
     let oauth_server = MockServer::start().await;
     let bundle_url = mount_remote_plugin_bundle(
@@ -2089,7 +2089,7 @@ async fn plugin_install_includes_formerly_disallowed_apps_needing_auth() -> Resu
     let (server_url, server_handle, server_control) =
         start_apps_server(connectors, Vec::new()).await?;
 
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     write_connectors_config(codex_home.path(), &server_url)?;
     write_chatgpt_auth(
         codex_home.path(),
@@ -2176,7 +2176,7 @@ async fn plugin_install_includes_formerly_disallowed_apps_needing_auth() -> Resu
 
 #[tokio::test]
 async fn plugin_install_makes_bundled_mcp_servers_available_to_followup_requests() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     std::fs::write(
         codex_home.path().join("config.toml"),
         "[features]\nplugins = true\n",

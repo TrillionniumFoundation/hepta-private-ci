@@ -25,7 +25,7 @@ fn complete_control_fact_without_terminal_worker_metric_never_recovers_as_succes
     assert_eq!(backend.calls, 1);
     assert!(
         control
-            .neuron_feature_record(fixture.plan.request())
+            .neuron_feature_request_record(fixture.plan.request())
             .fixture_value("record")
             .fixture_value("intent")
             .receipt
@@ -54,7 +54,8 @@ fn complete_control_fact_without_terminal_worker_metric_never_recovers_as_succes
     let mut worker = fixture.worker_from_file(&authority, metrics_file);
     let mut control = fixture.control();
     assert_eq!(worker.metrics.recorded_sequence(), 1);
-    let metrics_bytes = fixture_file_bytes(&metrics_observer);
+    let metrics_bytes =
+        fixture_file_bytes(&metrics_observer).fixture_value("fixture metrics bytes");
     assert_eq!(
         recover_neuron_feature_v2(&control, &worker, &fixture.plan).fixture_value("unresolved"),
         None
@@ -138,12 +139,15 @@ fn worker_completion_with_different_numeric_digest_cannot_qualify_a_control_rece
         authority,
     )
     .fixture_value("other worker");
-    let before = fixture_file_bytes(&metrics_observer);
+    let before = fixture_file_bytes(&metrics_observer).fixture_value("fixture metrics bytes");
     assert_eq!(
         recover_neuron_feature_v2(&control, &other, &fixture.plan),
         Err(NeuronFeatureControlErrorV2::BindingMismatch)
     );
-    assert_eq!(fixture_file_bytes(&metrics_observer), before);
+    assert_eq!(
+        fixture_file_bytes(&metrics_observer).fixture_value("fixture metrics bytes"),
+        before
+    );
     drop(metrics_observer);
     drop(other);
 }
@@ -197,7 +201,7 @@ fn legacy_grant_and_current_revocation_fail_before_intent_or_computation() {
     assert_eq!(worker.metrics.recorded_sequence(), 0);
     assert_eq!(
         control
-            .neuron_feature_record(fixture.plan.request())
+            .neuron_feature_request_record(fixture.plan.request())
             .fixture_value("lookup"),
         None
     );
@@ -389,7 +393,7 @@ fn changed_feature_grants_fail_before_intent_without_consuming_the_valid_claim()
         assert_eq!(control.get("request").cloned(), original);
         assert_eq!(
             control
-                .neuron_feature_record(fixture.plan.request())
+                .neuron_feature_request_record(fixture.plan.request())
                 .fixture_value("no feature intent"),
             None
         );
@@ -448,7 +452,7 @@ fn oversized_feature_observation_stays_pending_without_replay_after_reopen() {
     assert_eq!(control.get("request").cloned(), original);
     assert!(
         control
-            .neuron_feature_record(fixture.plan.request())
+            .neuron_feature_request_record(fixture.plan.request())
             .fixture_value("feature record")
             .fixture_value("durable intent")
             .receipt
@@ -541,7 +545,7 @@ fn non_success_and_unknown_feature_outcomes_remain_reconciliation_only() {
         assert_eq!(control.get("request").cloned(), original);
         assert!(
             control
-                .neuron_feature_record(fixture.plan.request())
+                .neuron_feature_request_record(fixture.plan.request())
                 .fixture_value("feature record")
                 .fixture_value("durable intent")
                 .receipt
@@ -639,7 +643,7 @@ fn missing_authority_and_expired_feature_plan_leave_both_journals_unchanged() {
         assert_eq!(control.get("request").cloned(), original);
         assert_eq!(
             control
-                .neuron_feature_record(fixture.plan.request())
+                .neuron_feature_request_record(fixture.plan.request())
                 .fixture_value("no feature intent"),
             None
         );

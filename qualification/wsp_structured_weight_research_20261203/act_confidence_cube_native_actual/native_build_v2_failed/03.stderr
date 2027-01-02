@@ -1,0 +1,52 @@
+    Checking typenum v1.20.1
+    Checking hybrid-array v0.4.15
+    Checking serde_core v1.0.229
+    Checking crypto-common v0.2.2
+    Checking block-buffer v0.12.1
+    Checking const-oid v0.10.3
+    Checking digest v0.11.3
+    Checking zmij v1.0.23
+    Checking cpufeatures v0.3.1
+    Checking cfg-if v1.0.5
+    Checking itoa v1.0.19
+    Checking memchr v2.8.3
+    Checking serde_json v1.0.151
+    Checking sha2 v0.11.0
+    Checking serde v1.0.229
+    Checking anyhow v1.0.104
+    Checking hepta-wisa-typed-qualification v0.1.0 (/home/qq/.local/state/hepta-compute/wsp-20a6-act-confidence-cube-native-build-v1/source/crates/weight-program-native/kernels/isa)
+    Checking hepta-exact-core v0.1.0 (/home/qq/.local/state/hepta-compute/wsp-20a6-act-confidence-cube-native-build-v1/source/crates/weight-program-native/kernels/exact)
+    Checking hepta-numpy-tanh-compat v0.1.0 (/home/qq/.local/state/hepta-compute/wsp-20a6-act-confidence-cube-native-build-v1/source/crates/weight-program-native/kernels/tanh)
+    Checking hepta-bounded-qr-planner v0.1.0 (/home/qq/.local/state/hepta-compute/wsp-20a6-act-confidence-cube-native-build-v1/source/crates/weight-program-native/kernels/planner)
+    Checking hepta-numpy-exp-compat v0.1.0 (/home/qq/.local/state/hepta-compute/wsp-20a6-act-confidence-cube-native-build-v1/source/crates/weight-program-native/kernels/exp)
+    Checking hepta-weight-program-native v0.1.0 (/home/qq/.local/state/hepta-compute/wsp-20a6-act-confidence-cube-native-build-v1/source/crates/weight-program-native)
+    Checking hepta-laya-act-reachability-native v0.1.0 (/home/qq/.local/state/hepta-compute/wsp-20a6-act-confidence-cube-native-build-v1/source/crates/laya-act-reachability-native)
+error: the loop variable `row` is used to index `b`
+   --> src/stored_matrix.rs:105:13
+    |
+105 |     for row in 0..2 {
+    |                ^^^^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.95.0/index.html#needless_range_loop
+    = note: `-D clippy::needless-range-loop` implied by `-D warnings`
+    = help: to override `-D warnings` add `#[allow(clippy::needless_range_loop)]`
+help: consider using an iterator and enumerate()
+    |
+105 -     for row in 0..2 {
+105 +     for (row, <item>) in b.iter().enumerate().take(2) {
+    |
+
+error: the loop variable `column` is used to index `a`
+   --> src/stored_matrix.rs:106:17
+    |
+106 |         for column in 0..64 {
+    |                       ^^^^^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.95.0/index.html#needless_range_loop
+help: consider using an iterator and enumerate()
+    |
+106 -         for column in 0..64 {
+106 +         for (column, <item>) in a.iter().enumerate().take(64) {
+    |
+
+error: could not compile `hepta-laya-act-reachability-native` (bin "hepta-laya-act-reachability-native" test) due to 2 previous errors

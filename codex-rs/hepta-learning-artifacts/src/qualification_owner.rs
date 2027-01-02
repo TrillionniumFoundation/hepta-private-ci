@@ -90,7 +90,7 @@ where
         registry: ArtifactRegistry,
         artifact_root: impl AsRef<Path>,
         artifact_relative: impl AsRef<Path>,
-        state_owner: DurableLearnedRoleOwnerV1,
+        mut state_owner: DurableLearnedRoleOwnerV1,
         state_path: impl AsRef<Path>,
         initial_state: StateCommitReceiptV1,
         executor: E,
@@ -153,7 +153,7 @@ where
         validate_relative_path(&artifact_relative)?;
         let artifact_root = artifact_root.as_ref().to_path_buf();
         let state_path = state_path.as_ref().to_path_buf();
-        ensure_state_snapshot(&state_owner, &state_path)?;
+        ensure_state_snapshot(&mut state_owner, &state_path)?;
         Ok(Self {
             definition,
             artifact,
@@ -196,7 +196,7 @@ where
 
     /// Persist the current state owner snapshot.  The caller can use the
     /// returned digest as the external restart witness.
-    pub fn persist_state(&self) -> Result<Digest32, ProductionRoleQualificationOwnerErrorV1> {
+    pub fn persist_state(&mut self) -> Result<Digest32, ProductionRoleQualificationOwnerErrorV1> {
         Ok(self.state_owner.persist(&self.state_path)?)
     }
 
@@ -222,10 +222,28 @@ where
         domain: &str,
         digest: Digest32,
     ) -> Result<StableId, ProductionRoleQualificationOwnerErrorV1> {
-        StableId::new(format!(
-            "{domain}.{}.{}",
+        let legacy = format!(
+            "{domain}.{}.{}.{}",
+            self.definition.cell_id,
             self.definition.generation.get(),
             digest
+        );
+        if let Ok(operation) = StableId::new(legacy) {
+            return Ok(operation);
+        }
+        // Preserve existing valid operation IDs. A valid cell ID can itself
+        // occupy all 128 bytes, so an overlong composite needs a bounded identity.
+        // Frame both variable-length fields and retain the same four bindings.
+        let mut bytes = b"hepta.role-qualification.operation.v2\0".to_vec();
+        for field in [domain, self.definition.cell_id.as_str()] {
+            bytes.extend_from_slice(&(field.len() as u64).to_be_bytes());
+            bytes.extend_from_slice(field.as_bytes());
+        }
+        bytes.extend_from_slice(&self.definition.generation.get().to_be_bytes());
+        bytes.extend_from_slice(digest.as_array());
+        StableId::new(format!(
+            "role-qualification-op.{}",
+            Digest32::of_bytes(&bytes)
         ))
         .map_err(|_| ProductionRoleQualificationOwnerErrorV1::EmptyId("operation"))
     }
@@ -484,9 +502,12 @@ fn validate_relative_path(path: &Path) -> Result<(), ProductionRoleQualification
 }
 
 fn ensure_state_snapshot(
-    owner: &DurableLearnedRoleOwnerV1,
+    owner: &mut DurableLearnedRoleOwnerV1,
     path: &Path,
 ) -> Result<(), ProductionRoleQualificationOwnerErrorV1> {
+    if owner.durability_recovery_required() {
+        return Err(crate::DurableStateError::RecoveryRequired.into());
+    }
     match crate::DurableStateOwnerV1::snapshot_digest(path)? {
         Some(_) => {
             let persisted = crate::DurableStateOwnerV1::load(path)?;

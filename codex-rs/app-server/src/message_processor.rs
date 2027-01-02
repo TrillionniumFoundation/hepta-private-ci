@@ -162,6 +162,8 @@ pub(crate) struct MessageProcessor {
     objective_thread_manager: Weak<ThreadManager>,
     objective_memory_input_host: Option<codex_extension_api::ObjectiveMemoryInputHostV1>,
     objective_turn_enforcing: bool,
+    #[cfg(all(test, unix))]
+    pub(crate) thread_manager: Arc<ThreadManager>,
     outgoing: Arc<OutgoingMessageSender>,
     models_refresh_worker: ModelsRefreshWorker,
     turn_cost_worker: Option<TurnCostWorker>,
@@ -204,6 +206,7 @@ pub(crate) struct ConnectionSessionState {
 #[derive(Debug)]
 pub(crate) struct InitializedConnectionSessionState {
     pub(crate) experimental_api_enabled: bool,
+    pub(crate) process_indeterminate_enabled: bool,
     pub(crate) opted_out_notification_methods: HashSet<String>,
     pub(crate) app_server_client_name: String,
     pub(crate) client_version: String,
@@ -234,6 +237,12 @@ impl ConnectionSessionState {
         self.initialized
             .get()
             .is_some_and(|session| session.experimental_api_enabled)
+    }
+
+    pub(crate) fn process_indeterminate_enabled(&self) -> bool {
+        self.initialized
+            .get()
+            .is_some_and(|session| session.process_indeterminate_enabled)
     }
 
     pub(crate) fn opted_out_notification_methods(&self) -> HashSet<String> {
@@ -299,6 +308,16 @@ impl MessageProcessor {
     /// Create a new `MessageProcessor`, retaining a handle to the outgoing
     /// `Sender` so handlers can enqueue messages to be written to stdout.
     pub(crate) fn new(args: MessageProcessorArgs) -> Self {
+        // Bind the process-scoped storage boundary before assembling handlers.
+        let thread_store =
+            codex_core::thread_store_from_config(args.config.as_ref(), args.state_db.clone());
+        Self::with_thread_store(args, thread_store)
+    }
+
+    pub(crate) fn with_thread_store(
+        args: MessageProcessorArgs,
+        thread_store: Arc<dyn codex_thread_store::ThreadStore>,
+    ) -> Self {
         let MessageProcessorArgs {
             outgoing,
             analytics_events_client,
@@ -332,7 +351,6 @@ impl MessageProcessor {
         // The thread store is intentionally process-scoped. Config reloads can
         // affect per-thread behavior, but they must not move newly started,
         // resumed, or forked threads to a different persistence backend/root.
-        let thread_store = codex_core::thread_store_from_config(config.as_ref(), state_db.clone());
         // Queue persistence requires SQLite, so in-memory thread stores and
         // app servers without a state database do not have a queue backend.
         let queue_store: Option<Arc<dyn QueueStore>> = match &config.experimental_thread_store {
@@ -618,6 +636,8 @@ impl MessageProcessor {
             objective_thread_manager: Arc::downgrade(&thread_manager),
             objective_memory_input_host,
             objective_turn_enforcing,
+            #[cfg(all(test, unix))]
+            thread_manager,
             outgoing,
             models_refresh_worker,
             turn_cost_worker,
@@ -1180,7 +1200,7 @@ impl MessageProcessor {
                 .clients_revoke(params)
                 .await
                 .map(|response| Some(response.into())),
-            ClientRequest::ConfigRequirementsRead { params: _, .. } => processor
+            ClientRequest::ConfigRequirementsRead { .. } => processor
                 .config_processor
                 .config_requirements_read()
                 .await
@@ -1239,7 +1259,7 @@ impl MessageProcessor {
                 .unwatch(connection_id, params)
                 .await
                 .map(|response| Some(response.into())),
-            ClientRequest::ModelProviderCapabilitiesRead { params: _, .. } => processor
+            ClientRequest::ModelProviderCapabilitiesRead { .. } => processor
                 .config_processor
                 .model_provider_capabilities_read()
                 .await
@@ -1631,7 +1651,7 @@ impl MessageProcessor {
                     .thread_realtime_stop(&request_id, params)
                     .await
             },
-            ClientRequest::ThreadRealtimeListVoices { params: _, .. } => {
+            ClientRequest::ThreadRealtimeListVoices { .. } => {
                 processor.turn_processor.thread_realtime_list_voices().await
             },
             ClientRequest::ReviewStart { params, .. } => {
@@ -1771,11 +1791,18 @@ impl MessageProcessor {
                     .command_exec_terminate(request_id.clone(), params)
                     .await
             },
-            ClientRequest::ProcessSpawn { params, .. } => processor
-                .process_exec_processor
-                .process_spawn(request_id.clone(), params)
-                .await
-                .map(|()| None),
+            ClientRequest::ProcessSpawn { params, .. } => {
+                if !session.process_indeterminate_enabled() {
+                    return Err(invalid_request(
+                        "process/spawn requires negotiated processIndeterminate and both process/exited and process/indeterminate notifications",
+                    ));
+                }
+                processor
+                    .process_exec_processor
+                    .process_spawn(request_id.clone(), params)
+                    .await
+                    .map(|()| None)
+            },
             ClientRequest::ProcessWriteStdin { params, .. } => {
                 processor.process_exec_processor
                     .process_write_stdin(request_id.clone(), params)

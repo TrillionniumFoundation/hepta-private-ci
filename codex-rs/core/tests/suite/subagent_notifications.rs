@@ -27,6 +27,7 @@ use codex_protocol::protocol::SubAgentSource;
 use codex_protocol::protocol::ThreadHistoryMode;
 use codex_protocol::protocol::ThreadSettingsOverrides;
 use codex_protocol::user_input::UserInput;
+use core_test_support::first_party::FirstPartyMockServer;
 use core_test_support::hooks::trust_discovered_hooks;
 use core_test_support::responses::ResponsesRequest;
 use core_test_support::responses::assert_parent_turn;
@@ -379,6 +380,31 @@ async fn wait_for_requests(
     }
 }
 
+// ResponseMock records requests before the caller's matcher is evaluated.
+// Wait until the request for this child phase has been observed.
+async fn wait_for_subagent_request(
+    mock: &core_test_support::responses::ResponseMock,
+    prompt: &str,
+) -> Result<Vec<ResponsesRequest>> {
+    let deadline = Instant::now() + Duration::from_secs(2);
+    loop {
+        let requests = mock
+            .requests()
+            .into_iter()
+            .filter(|request| {
+                request.body_contains_text(prompt) && !request.body_contains_text(SPAWN_CALL_ID)
+            })
+            .collect::<Vec<_>>();
+        if !requests.is_empty() {
+            return Ok(requests);
+        }
+        if Instant::now() >= deadline {
+            anyhow::bail!("expected a subagent request containing {prompt:?}, got none");
+        }
+        sleep(Duration::from_millis(10)).await;
+    }
+}
+
 async fn wait_for_request_with_model(
     mock: &core_test_support::responses::ResponseMock,
     model: &str,
@@ -397,23 +423,6 @@ async fn wait_for_request_with_model(
         }
         sleep(Duration::from_millis(10)).await;
     }
-}
-
-async fn setup_turn_one_with_spawned_child(
-    server: &MockServer,
-    child_response_delay: Option<Duration>,
-) -> Result<(TestCodex, String)> {
-    let (test, spawned_id, _child_request_log) = setup_turn_one_with_custom_spawned_child(
-        server,
-        json!({
-            "message": CHILD_PROMPT,
-        }),
-        child_response_delay,
-        /*wait_for_parent_notification*/ true,
-        |builder| builder,
-    )
-    .await?;
-    Ok((test, spawned_id))
 }
 
 async fn setup_turn_one_with_custom_spawned_child(
@@ -764,8 +773,8 @@ async fn subagent_stop_replaces_stop_and_skips_internal_subagents() -> Result<()
         .await?;
 
     test.submit_turn(TURN_1_PROMPT).await?;
-    let _ = wait_for_requests(&first_child_request).await?;
-    let _ = wait_for_requests(&second_child_request).await?;
+    let _ = wait_for_subagent_request(&first_child_request, CHILD_PROMPT).await?;
+    let _ = wait_for_subagent_request(&second_child_request, SUBAGENT_STOP_CONTINUATION).await?;
 
     let subagent_stop_inputs = wait_for_hook_log(
         test.codex_home_path(),
@@ -854,7 +863,7 @@ async fn subagent_stop_replaces_stop_and_skips_internal_subagents() -> Result<()
         _ => None,
     })
     .await;
-    let requests = wait_for_requests(&internal_request).await?;
+    let requests = wait_for_subagent_request(&internal_request, INTERNAL_SUBAGENT_PROMPT).await?;
     assert_eq!(requests.len(), 1);
 
     let subagent_stop_inputs_after_internal =
@@ -871,9 +880,15 @@ async fn subagent_stop_replaces_stop_and_skips_internal_subagents() -> Result<()
 async fn subagent_notification_is_included_without_wait() -> Result<()> {
     skip_if_no_network!(Ok(()));
 
-    let server = start_mock_server().await;
-    let (test, _spawned_id) =
-        setup_turn_one_with_spawned_child(&server, /*child_response_delay*/ None).await?;
+    let server = FirstPartyMockServer::start().await?;
+    let (test, _spawned_id, _child_requests) = setup_turn_one_with_custom_spawned_child(
+        &server,
+        json!({"message": CHILD_PROMPT}),
+        /*child_response_delay*/ None,
+        /*wait_for_parent_notification*/ true,
+        |builder| server.attach(builder),
+    )
+    .await?;
 
     let turn2 = mount_sse_once_match(
         &server,
@@ -1088,7 +1103,7 @@ async fn spawned_full_history_v2_child_uses_model_precedence_without_dropping_co
 ) -> Result<()> {
     skip_if_no_network!(Ok(()));
 
-    let server = start_mock_server().await;
+    let server = FirstPartyMockServer::start().await?;
     let seed_turn = mount_sse_once_match(
         &server,
         |req: &wiremock::Request| body_contains(req, TURN_0_FORK_PROMPT),
@@ -1191,7 +1206,7 @@ async fn spawned_full_history_v2_child_uses_model_precedence_without_dropping_co
         ]),
     )
     .await;
-    let mut builder = test_codex().with_config(move |config| {
+    let mut builder = server.test_codex().with_config(move |config| {
         config
             .features
             .enable(Feature::Collab)

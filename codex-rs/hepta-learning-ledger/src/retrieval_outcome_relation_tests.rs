@@ -390,6 +390,8 @@ fn a_real_unacknowledged_outcome_is_not_repaired_or_promoted_by_relation_reads()
         backend,
         witness,
         trust,
+        outcome_clock,
+        procedure_profiles,
     } = fixture.learning;
     drop(witness);
     let mut witness = must(LedgerWitnessStore::recover(
@@ -404,6 +406,8 @@ fn a_real_unacknowledged_outcome_is_not_repaired_or_promoted_by_relation_reads()
         backend,
         witness,
         trust,
+        outcome_clock,
+        procedure_profiles,
     };
     let mut corrected = fixture.claims.outcome.clone();
     corrected.record_id = id("unacknowledged-outcome-record");

@@ -16,9 +16,10 @@ struct InvocationFixture(Mutex<BTreeMap<String, crate::AgentdIntelligenceInvocat
 impl crate::AgentdIntelligenceInvocationProviderV1 for InvocationFixture {
     fn build(
         &self,
-        identity: &crate::AgentdIdentity,
-        record: &codex_hepta_learning_ledger::RunStartRecordV1,
+        published: &crate::AgentdPublishedRunStartV1<'_>,
     ) -> Result<crate::AgentdIntelligenceInvocationV1, crate::AgentdError> {
+        let identity = published.identity();
+        let record = published.record();
         let invocation = self
             .0
             .lock()
@@ -166,10 +167,13 @@ pub(crate) fn memory_request_invocation_fixture(
                 .is_none()
         );
     }
-    let runner = AgentdIntelligenceProductRunnerV1::new(authority_path, authority_verifier())
-        .expect("actual seven-owner runner")
-        .with_evaluation_trust(original_trust.expect("at least one signed request"))
-        .expect("original activated evaluation trust");
+    let runner = crate::intelligence_authority_test_support::fixture_runner(
+        authority_path,
+        authority_verifier(),
+    )
+    .expect("actual seven-owner runner")
+    .with_evaluation_trust(original_trust.expect("at least one signed request"))
+    .expect("original activated evaluation trust");
     (
         directory,
         Arc::new(runner),

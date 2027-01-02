@@ -1,0 +1,7532 @@
+{
+  "validator_sha256": "a751d3c7b696351221bdb9785e1a45f9a99334b943b620bd3795dcaaf68ea3e9",
+  "plan_sha256": "f02a7c99a68294b3fb21c4694adef281be21008879b9f895f2350e6142f8fc43",
+  "validation_started_utc": "2026-12-05T02:57:23.186849+00:00",
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0"
+  },
+  "no_optimization_performed": true,
+  "production_module_imported": false,
+  "limitations": [
+    "The two support-misspecification controls lack original observed arrays and full traces; their numerical claims cannot be independently replayed from this archive.",
+    "Elapsed times and GPU identity are runtime records, not independent hardware attestation or repeated timing measurements.",
+    "Intermediate threshold times are checked against sparse traces; all per-iteration weights are not archived, so intermediate first crossings cannot be independently reconstructed.",
+    "Only paired independently qualified CUDA candidates enter speed ratios; failures have no invented time-to-quality. CPU SLSQP is a separate CPU reference.",
+    "Kernel construction, transfers, startup, warmup, export, CPU reference and remote lifecycle costs are not silently included in an inner-solver speed ratio.",
+    "The independent floating-point gap replay is not an outward-rounded certificate. This is a known-kernel three-weight synthetic identification study, not hidden-encoder or entire-network training."
+  ],
+  "checks": [
+    {
+      "name": "experiment_kind",
+      "pass": true
+    },
+    {
+      "name": "source_sha_exact",
+      "pass": true
+    },
+    {
+      "name": "local_source_sha_reset_mixture.py",
+      "pass": true
+    },
+    {
+      "name": "local_source_sha_gpu_experiment.py",
+      "pass": true
+    },
+    {
+      "name": "local_source_sha_PROTOCOL.md",
+      "pass": true
+    },
+    {
+      "name": "observation_sha_exact",
+      "pass": true
+    },
+    {
+      "name": "protocol_exact",
+      "pass": true
+    },
+    {
+      "name": "declared_cuda_device",
+      "pass": true
+    },
+    {
+      "name": "cuda_arithmetic_probe",
+      "pass": true
+    },
+    {
+      "name": "import_seconds",
+      "pass": true
+    },
+    {
+      "name": "gpu_init_seconds",
+      "pass": true
+    },
+    {
+      "name": "warmup_seconds",
+      "pass": true
+    },
+    {
+      "name": "total_entry_wall_seconds_through_archive",
+      "pass": true
+    },
+    {
+      "name": "exact_24_runs_no_duplicate",
+      "pass": true
+    },
+    {
+      "name": "exact_6_panels_no_duplicate",
+      "pass": true
+    },
+    {
+      "name": "warmup_exact_four_methods",
+      "pass": true
+    },
+    {
+      "name": "warmup.analytic_newton.simplex",
+      "pass": true
+    },
+    {
+      "name": "warmup.analytic_newton.steps_cap",
+      "pass": true
+    },
+    {
+      "name": "warmup.analytic_newton.fit_wall_seconds",
+      "pass": true
+    },
+    {
+      "name": "warmup.analytic_newton.weight_export_seconds",
+      "pass": true
+    },
+    {
+      "name": "warmup.analytic_newton.finite_objective_scaled",
+      "pass": true
+    },
+    {
+      "name": "warmup.analytic_newton.finite_gap",
+      "pass": true
+    },
+    {
+      "name": "warmup.analytic_newton.registered_stopping_cause",
+      "pass": true
+    },
+    {
+      "name": "warmup.analytic_newton.backward_call_accounting",
+      "pass": true
+    },
+    {
+      "name": "warmup.analytic_newton.trace_shape_finite",
+      "pass": true
+    },
+    {
+      "name": "warmup.analytic_newton.trace_indices",
+      "pass": true
+    },
+    {
+      "name": "warmup.analytic_newton.trace_clock_order",
+      "pass": true
+    },
+    {
+      "name": "warmup.analytic_newton.final_trace_loss",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-13
+      }
+    },
+    {
+      "name": "warmup.analytic_newton.final_trace_gap",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-13
+      }
+    },
+    {
+      "name": "warmup.analytic_newton.trace_gap_nonnegative",
+      "pass": true
+    },
+    {
+      "name": "warmup.analytic_newton.descent_trace",
+      "pass": true
+    },
+    {
+      "name": "warmup.analytic_newton.uniform_initial_loss",
+      "pass": true,
+      "detail": {
+        "absolute_error": 1.1102230246251565e-16,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "warmup.analytic_newton.uniform_initial_gap",
+      "pass": true,
+      "detail": {
+        "absolute_error": 2.220446049250313e-16,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "warmup.analytic_newton.known_thresholds",
+      "pass": true
+    },
+    {
+      "name": "warmup.analytic_newton.threshold_final_consistency_0.0001",
+      "pass": true
+    },
+    {
+      "name": "warmup.analytic_newton.threshold_time_0.0001",
+      "pass": true
+    },
+    {
+      "name": "warmup.analytic_newton.threshold_trace_consistency_0.0001",
+      "pass": true
+    },
+    {
+      "name": "warmup.analytic_newton.threshold_final_consistency_1e-06",
+      "pass": true
+    },
+    {
+      "name": "warmup.analytic_newton.threshold_time_1e-06",
+      "pass": true
+    },
+    {
+      "name": "warmup.analytic_newton.threshold_trace_consistency_1e-06",
+      "pass": true
+    },
+    {
+      "name": "warmup.analytic_newton.threshold_final_consistency_1e-08",
+      "pass": true
+    },
+    {
+      "name": "warmup.analytic_newton.threshold_time_1e-08",
+      "pass": true
+    },
+    {
+      "name": "warmup.analytic_newton.threshold_trace_consistency_1e-08",
+      "pass": true
+    },
+    {
+      "name": "warmup.analytic_newton.threshold_order",
+      "pass": true
+    },
+    {
+      "name": "warmup.analytic_newton.terminal_threshold_is_final",
+      "pass": true
+    },
+    {
+      "name": "warmup.analytic_newton.terminal_crossing_trace_time",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-12
+      }
+    },
+    {
+      "name": "warmup.analytic_newton.loss_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 1.1102230246251565e-16,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "warmup.analytic_newton.gap_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 3.3306690738754696e-16,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "warmup.analytic_newton.quality_flag",
+      "pass": true
+    },
+    {
+      "name": "warmup.mixture_em.simplex",
+      "pass": true
+    },
+    {
+      "name": "warmup.mixture_em.steps_cap",
+      "pass": true
+    },
+    {
+      "name": "warmup.mixture_em.fit_wall_seconds",
+      "pass": true
+    },
+    {
+      "name": "warmup.mixture_em.weight_export_seconds",
+      "pass": true
+    },
+    {
+      "name": "warmup.mixture_em.finite_objective_scaled",
+      "pass": true
+    },
+    {
+      "name": "warmup.mixture_em.finite_gap",
+      "pass": true
+    },
+    {
+      "name": "warmup.mixture_em.registered_stopping_cause",
+      "pass": true
+    },
+    {
+      "name": "warmup.mixture_em.backward_call_accounting",
+      "pass": true
+    },
+    {
+      "name": "warmup.mixture_em.trace_shape_finite",
+      "pass": true
+    },
+    {
+      "name": "warmup.mixture_em.trace_indices",
+      "pass": true
+    },
+    {
+      "name": "warmup.mixture_em.trace_clock_order",
+      "pass": true
+    },
+    {
+      "name": "warmup.mixture_em.final_trace_loss",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-13
+      }
+    },
+    {
+      "name": "warmup.mixture_em.final_trace_gap",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-13
+      }
+    },
+    {
+      "name": "warmup.mixture_em.trace_gap_nonnegative",
+      "pass": true
+    },
+    {
+      "name": "warmup.mixture_em.descent_trace",
+      "pass": true
+    },
+    {
+      "name": "warmup.mixture_em.uniform_initial_loss",
+      "pass": true,
+      "detail": {
+        "absolute_error": 1.1102230246251565e-16,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "warmup.mixture_em.uniform_initial_gap",
+      "pass": true,
+      "detail": {
+        "absolute_error": 2.220446049250313e-16,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "warmup.mixture_em.known_thresholds",
+      "pass": true
+    },
+    {
+      "name": "warmup.mixture_em.threshold_final_consistency_0.0001",
+      "pass": true
+    },
+    {
+      "name": "warmup.mixture_em.threshold_absent_trace_0.0001",
+      "pass": true
+    },
+    {
+      "name": "warmup.mixture_em.threshold_final_consistency_1e-06",
+      "pass": true
+    },
+    {
+      "name": "warmup.mixture_em.threshold_absent_trace_1e-06",
+      "pass": true
+    },
+    {
+      "name": "warmup.mixture_em.threshold_final_consistency_1e-08",
+      "pass": true
+    },
+    {
+      "name": "warmup.mixture_em.threshold_absent_trace_1e-08",
+      "pass": true
+    },
+    {
+      "name": "warmup.mixture_em.threshold_order",
+      "pass": true
+    },
+    {
+      "name": "warmup.mixture_em.loss_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "warmup.mixture_em.gap_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "warmup.mixture_em.quality_flag",
+      "pass": true
+    },
+    {
+      "name": "warmup.autograd_lbfgs.simplex",
+      "pass": true
+    },
+    {
+      "name": "warmup.autograd_lbfgs.steps_cap",
+      "pass": true
+    },
+    {
+      "name": "warmup.autograd_lbfgs.fit_wall_seconds",
+      "pass": true
+    },
+    {
+      "name": "warmup.autograd_lbfgs.weight_export_seconds",
+      "pass": true
+    },
+    {
+      "name": "warmup.autograd_lbfgs.finite_objective_scaled",
+      "pass": true
+    },
+    {
+      "name": "warmup.autograd_lbfgs.finite_gap",
+      "pass": true
+    },
+    {
+      "name": "warmup.autograd_lbfgs.registered_stopping_cause",
+      "pass": true
+    },
+    {
+      "name": "warmup.autograd_lbfgs.backward_call_accounting",
+      "pass": true
+    },
+    {
+      "name": "warmup.autograd_lbfgs.trace_shape_finite",
+      "pass": true
+    },
+    {
+      "name": "warmup.autograd_lbfgs.trace_indices",
+      "pass": true
+    },
+    {
+      "name": "warmup.autograd_lbfgs.trace_clock_order",
+      "pass": true
+    },
+    {
+      "name": "warmup.autograd_lbfgs.final_trace_loss",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-13
+      }
+    },
+    {
+      "name": "warmup.autograd_lbfgs.final_trace_gap",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-13
+      }
+    },
+    {
+      "name": "warmup.autograd_lbfgs.trace_gap_nonnegative",
+      "pass": true
+    },
+    {
+      "name": "warmup.autograd_lbfgs.uniform_initial_loss",
+      "pass": true,
+      "detail": {
+        "absolute_error": 1.1102230246251565e-16,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "warmup.autograd_lbfgs.uniform_initial_gap",
+      "pass": true,
+      "detail": {
+        "absolute_error": 2.220446049250313e-16,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "warmup.autograd_lbfgs.known_thresholds",
+      "pass": true
+    },
+    {
+      "name": "warmup.autograd_lbfgs.threshold_final_consistency_0.0001",
+      "pass": true
+    },
+    {
+      "name": "warmup.autograd_lbfgs.threshold_time_0.0001",
+      "pass": true
+    },
+    {
+      "name": "warmup.autograd_lbfgs.threshold_trace_consistency_0.0001",
+      "pass": true
+    },
+    {
+      "name": "warmup.autograd_lbfgs.threshold_final_consistency_1e-06",
+      "pass": true
+    },
+    {
+      "name": "warmup.autograd_lbfgs.threshold_time_1e-06",
+      "pass": true
+    },
+    {
+      "name": "warmup.autograd_lbfgs.threshold_trace_consistency_1e-06",
+      "pass": true
+    },
+    {
+      "name": "warmup.autograd_lbfgs.threshold_final_consistency_1e-08",
+      "pass": true
+    },
+    {
+      "name": "warmup.autograd_lbfgs.threshold_time_1e-08",
+      "pass": true
+    },
+    {
+      "name": "warmup.autograd_lbfgs.threshold_trace_consistency_1e-08",
+      "pass": true
+    },
+    {
+      "name": "warmup.autograd_lbfgs.threshold_order",
+      "pass": true
+    },
+    {
+      "name": "warmup.autograd_lbfgs.terminal_threshold_is_final",
+      "pass": true
+    },
+    {
+      "name": "warmup.autograd_lbfgs.terminal_crossing_trace_time",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-12
+      }
+    },
+    {
+      "name": "warmup.autograd_lbfgs.loss_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "warmup.autograd_lbfgs.gap_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 1.1102230246251565e-16,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "warmup.autograd_lbfgs.quality_flag",
+      "pass": true
+    },
+    {
+      "name": "warmup.autograd_adam.simplex",
+      "pass": true
+    },
+    {
+      "name": "warmup.autograd_adam.steps_cap",
+      "pass": true
+    },
+    {
+      "name": "warmup.autograd_adam.fit_wall_seconds",
+      "pass": true
+    },
+    {
+      "name": "warmup.autograd_adam.weight_export_seconds",
+      "pass": true
+    },
+    {
+      "name": "warmup.autograd_adam.finite_objective_scaled",
+      "pass": true
+    },
+    {
+      "name": "warmup.autograd_adam.finite_gap",
+      "pass": true
+    },
+    {
+      "name": "warmup.autograd_adam.registered_stopping_cause",
+      "pass": true
+    },
+    {
+      "name": "warmup.autograd_adam.backward_call_accounting",
+      "pass": true
+    },
+    {
+      "name": "warmup.autograd_adam.trace_shape_finite",
+      "pass": true
+    },
+    {
+      "name": "warmup.autograd_adam.trace_indices",
+      "pass": true
+    },
+    {
+      "name": "warmup.autograd_adam.trace_clock_order",
+      "pass": true
+    },
+    {
+      "name": "warmup.autograd_adam.final_trace_loss",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-13
+      }
+    },
+    {
+      "name": "warmup.autograd_adam.final_trace_gap",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-13
+      }
+    },
+    {
+      "name": "warmup.autograd_adam.trace_gap_nonnegative",
+      "pass": true
+    },
+    {
+      "name": "warmup.autograd_adam.uniform_initial_loss",
+      "pass": true,
+      "detail": {
+        "absolute_error": 1.1102230246251565e-16,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "warmup.autograd_adam.uniform_initial_gap",
+      "pass": true,
+      "detail": {
+        "absolute_error": 2.220446049250313e-16,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "warmup.autograd_adam.known_thresholds",
+      "pass": true
+    },
+    {
+      "name": "warmup.autograd_adam.threshold_final_consistency_0.0001",
+      "pass": true
+    },
+    {
+      "name": "warmup.autograd_adam.threshold_absent_trace_0.0001",
+      "pass": true
+    },
+    {
+      "name": "warmup.autograd_adam.threshold_final_consistency_1e-06",
+      "pass": true
+    },
+    {
+      "name": "warmup.autograd_adam.threshold_absent_trace_1e-06",
+      "pass": true
+    },
+    {
+      "name": "warmup.autograd_adam.threshold_final_consistency_1e-08",
+      "pass": true
+    },
+    {
+      "name": "warmup.autograd_adam.threshold_absent_trace_1e-08",
+      "pass": true
+    },
+    {
+      "name": "warmup.autograd_adam.threshold_order",
+      "pass": true
+    },
+    {
+      "name": "warmup.autograd_adam.loss_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "warmup.autograd_adam.gap_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "warmup.autograd_adam.quality_flag",
+      "pass": true
+    },
+    {
+      "name": "exact_36_observed_arrays_no_latents",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.train.shapes",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.train.event_dtype",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.train.design_domain",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.censor_fraction",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-15
+      }
+    },
+    {
+      "name": "n2048_s65101.held.shapes",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.held.event_dtype",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.held.design_domain",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.registered_method_order",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.recorded_run_order",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.prep_seconds",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.host_to_cuda_seconds",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.cpu_slsqp_seconds",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.recorded_gradient_check",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.truth_held_nll",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n2048_s65101.uniform_held_nll",
+      "pass": true,
+      "detail": {
+        "absolute_error": 5.551115123125783e-17,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n2048_s65101.analytic_newton.simplex",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.analytic_newton.steps_cap",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.analytic_newton.fit_wall_seconds",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.analytic_newton.weight_export_seconds",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.analytic_newton.finite_objective_scaled",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.analytic_newton.finite_gap",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.analytic_newton.registered_stopping_cause",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.analytic_newton.backward_call_accounting",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.analytic_newton.trace_shape_finite",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.analytic_newton.trace_indices",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.analytic_newton.trace_clock_order",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.analytic_newton.final_trace_loss",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-13
+      }
+    },
+    {
+      "name": "n2048_s65101.analytic_newton.final_trace_gap",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-13
+      }
+    },
+    {
+      "name": "n2048_s65101.analytic_newton.trace_gap_nonnegative",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.analytic_newton.descent_trace",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.analytic_newton.uniform_initial_loss",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n2048_s65101.analytic_newton.uniform_initial_gap",
+      "pass": true,
+      "detail": {
+        "absolute_error": 1.1102230246251565e-15,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n2048_s65101.analytic_newton.known_thresholds",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.analytic_newton.threshold_final_consistency_0.0001",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.analytic_newton.threshold_time_0.0001",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.analytic_newton.threshold_trace_consistency_0.0001",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.analytic_newton.threshold_final_consistency_1e-06",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.analytic_newton.threshold_time_1e-06",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.analytic_newton.threshold_trace_consistency_1e-06",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.analytic_newton.threshold_final_consistency_1e-08",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.analytic_newton.threshold_time_1e-08",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.analytic_newton.threshold_trace_consistency_1e-08",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.analytic_newton.threshold_order",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.analytic_newton.terminal_threshold_is_final",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.analytic_newton.terminal_crossing_trace_time",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-12
+      }
+    },
+    {
+      "name": "n2048_s65101.analytic_newton.scaled_loss_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n2048_s65101.analytic_newton.cuda_gap_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 4.440892098500626e-16,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n2048_s65101.analytic_newton.production_cpu_gap_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 4.440892098500626e-16,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n2048_s65101.analytic_newton.train_nll_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n2048_s65101.analytic_newton.held_nll_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 5.551115123125783e-17,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n2048_s65101.analytic_newton.gap_lower_bound",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.analytic_newton.score_conservation",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.analytic_newton.row_scaling_identity",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.analytic_newton.postfit_truth_tv",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-13
+      }
+    },
+    {
+      "name": "n2048_s65101.analytic_newton.cuda_quality_pass_consistent",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.analytic_newton.cpu_quality_pass_consistent",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.analytic_newton.cpu_cuda_numerical_parity_consistent",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.analytic_newton.quality_pass_consistent",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.mixture_em.simplex",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.mixture_em.steps_cap",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.mixture_em.fit_wall_seconds",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.mixture_em.weight_export_seconds",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.mixture_em.finite_objective_scaled",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.mixture_em.finite_gap",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.mixture_em.registered_stopping_cause",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.mixture_em.backward_call_accounting",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.mixture_em.trace_shape_finite",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.mixture_em.trace_indices",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.mixture_em.trace_clock_order",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.mixture_em.final_trace_loss",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-13
+      }
+    },
+    {
+      "name": "n2048_s65101.mixture_em.final_trace_gap",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-13
+      }
+    },
+    {
+      "name": "n2048_s65101.mixture_em.trace_gap_nonnegative",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.mixture_em.descent_trace",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.mixture_em.uniform_initial_loss",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n2048_s65101.mixture_em.uniform_initial_gap",
+      "pass": true,
+      "detail": {
+        "absolute_error": 1.1102230246251565e-15,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n2048_s65101.mixture_em.known_thresholds",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.mixture_em.threshold_final_consistency_0.0001",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.mixture_em.threshold_time_0.0001",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.mixture_em.threshold_trace_consistency_0.0001",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.mixture_em.threshold_final_consistency_1e-06",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.mixture_em.threshold_time_1e-06",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.mixture_em.threshold_trace_consistency_1e-06",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.mixture_em.threshold_final_consistency_1e-08",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.mixture_em.threshold_time_1e-08",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.mixture_em.threshold_trace_consistency_1e-08",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.mixture_em.threshold_order",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.mixture_em.terminal_threshold_is_final",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.mixture_em.terminal_crossing_trace_time",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-12
+      }
+    },
+    {
+      "name": "n2048_s65101.mixture_em.scaled_loss_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n2048_s65101.mixture_em.cuda_gap_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 1.1102230246251565e-15,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n2048_s65101.mixture_em.production_cpu_gap_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 4.440892098500626e-16,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n2048_s65101.mixture_em.train_nll_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 5.551115123125783e-17,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n2048_s65101.mixture_em.held_nll_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n2048_s65101.mixture_em.gap_lower_bound",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.mixture_em.score_conservation",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.mixture_em.row_scaling_identity",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.mixture_em.postfit_truth_tv",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-13
+      }
+    },
+    {
+      "name": "n2048_s65101.mixture_em.cuda_quality_pass_consistent",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.mixture_em.cpu_quality_pass_consistent",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.mixture_em.cpu_cuda_numerical_parity_consistent",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.mixture_em.quality_pass_consistent",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.autograd_lbfgs.simplex",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.autograd_lbfgs.steps_cap",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.autograd_lbfgs.fit_wall_seconds",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.autograd_lbfgs.weight_export_seconds",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.autograd_lbfgs.finite_objective_scaled",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.autograd_lbfgs.finite_gap",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.autograd_lbfgs.registered_stopping_cause",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.autograd_lbfgs.backward_call_accounting",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.autograd_lbfgs.trace_shape_finite",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.autograd_lbfgs.trace_indices",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.autograd_lbfgs.trace_clock_order",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.autograd_lbfgs.final_trace_loss",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-13
+      }
+    },
+    {
+      "name": "n2048_s65101.autograd_lbfgs.final_trace_gap",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-13
+      }
+    },
+    {
+      "name": "n2048_s65101.autograd_lbfgs.trace_gap_nonnegative",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.autograd_lbfgs.uniform_initial_loss",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n2048_s65101.autograd_lbfgs.uniform_initial_gap",
+      "pass": true,
+      "detail": {
+        "absolute_error": 1.1102230246251565e-15,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n2048_s65101.autograd_lbfgs.known_thresholds",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.autograd_lbfgs.threshold_final_consistency_0.0001",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.autograd_lbfgs.threshold_time_0.0001",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.autograd_lbfgs.threshold_trace_consistency_0.0001",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.autograd_lbfgs.threshold_final_consistency_1e-06",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.autograd_lbfgs.threshold_time_1e-06",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.autograd_lbfgs.threshold_trace_consistency_1e-06",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.autograd_lbfgs.threshold_final_consistency_1e-08",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.autograd_lbfgs.threshold_time_1e-08",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.autograd_lbfgs.threshold_trace_consistency_1e-08",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.autograd_lbfgs.threshold_order",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.autograd_lbfgs.terminal_threshold_is_final",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.autograd_lbfgs.terminal_crossing_trace_time",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-12
+      }
+    },
+    {
+      "name": "n2048_s65101.autograd_lbfgs.scaled_loss_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n2048_s65101.autograd_lbfgs.cuda_gap_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 4.440892098500626e-16,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n2048_s65101.autograd_lbfgs.production_cpu_gap_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 3.3306690738754696e-16,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n2048_s65101.autograd_lbfgs.train_nll_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 5.551115123125783e-17,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n2048_s65101.autograd_lbfgs.held_nll_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 5.551115123125783e-17,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n2048_s65101.autograd_lbfgs.gap_lower_bound",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.autograd_lbfgs.score_conservation",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.autograd_lbfgs.row_scaling_identity",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.autograd_lbfgs.postfit_truth_tv",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-13
+      }
+    },
+    {
+      "name": "n2048_s65101.autograd_lbfgs.cuda_quality_pass_consistent",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.autograd_lbfgs.cpu_quality_pass_consistent",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.autograd_lbfgs.cpu_cuda_numerical_parity_consistent",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.autograd_lbfgs.quality_pass_consistent",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.autograd_adam.simplex",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.autograd_adam.steps_cap",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.autograd_adam.fit_wall_seconds",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.autograd_adam.weight_export_seconds",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.autograd_adam.finite_objective_scaled",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.autograd_adam.finite_gap",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.autograd_adam.registered_stopping_cause",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.autograd_adam.backward_call_accounting",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.autograd_adam.trace_shape_finite",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.autograd_adam.trace_indices",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.autograd_adam.trace_clock_order",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.autograd_adam.final_trace_loss",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-13
+      }
+    },
+    {
+      "name": "n2048_s65101.autograd_adam.final_trace_gap",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-13
+      }
+    },
+    {
+      "name": "n2048_s65101.autograd_adam.trace_gap_nonnegative",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.autograd_adam.uniform_initial_loss",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n2048_s65101.autograd_adam.uniform_initial_gap",
+      "pass": true,
+      "detail": {
+        "absolute_error": 1.1102230246251565e-15,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n2048_s65101.autograd_adam.known_thresholds",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.autograd_adam.threshold_final_consistency_0.0001",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.autograd_adam.threshold_time_0.0001",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.autograd_adam.threshold_trace_consistency_0.0001",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.autograd_adam.threshold_final_consistency_1e-06",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.autograd_adam.threshold_time_1e-06",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.autograd_adam.threshold_trace_consistency_1e-06",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.autograd_adam.threshold_final_consistency_1e-08",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.autograd_adam.threshold_time_1e-08",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.autograd_adam.threshold_trace_consistency_1e-08",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.autograd_adam.threshold_order",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.autograd_adam.terminal_threshold_is_final",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.autograd_adam.terminal_crossing_trace_time",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-12
+      }
+    },
+    {
+      "name": "n2048_s65101.autograd_adam.scaled_loss_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n2048_s65101.autograd_adam.cuda_gap_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 1.5543122344752192e-15,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n2048_s65101.autograd_adam.production_cpu_gap_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 1.1102230246251565e-15,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n2048_s65101.autograd_adam.train_nll_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n2048_s65101.autograd_adam.held_nll_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n2048_s65101.autograd_adam.gap_lower_bound",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.autograd_adam.score_conservation",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.autograd_adam.row_scaling_identity",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.autograd_adam.postfit_truth_tv",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-13
+      }
+    },
+    {
+      "name": "n2048_s65101.autograd_adam.cuda_quality_pass_consistent",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.autograd_adam.cpu_quality_pass_consistent",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.autograd_adam.cpu_cuda_numerical_parity_consistent",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.autograd_adam.quality_pass_consistent",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.pairwise_train_nll_spread",
+      "pass": true,
+      "detail": {
+        "absolute_error": 5.551115123125783e-17,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n2048_s65101.cpu_slsqp_gap_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 2.220446049250313e-16,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n2048_s65101.cpu_slsqp_quality_consistency",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65101.convex_gap_vs_observed_objectives",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.train.shapes",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.train.event_dtype",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.train.design_domain",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.censor_fraction",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-15
+      }
+    },
+    {
+      "name": "n2048_s65107.held.shapes",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.held.event_dtype",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.held.design_domain",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.registered_method_order",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.recorded_run_order",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.prep_seconds",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.host_to_cuda_seconds",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.cpu_slsqp_seconds",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.recorded_gradient_check",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.truth_held_nll",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n2048_s65107.uniform_held_nll",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n2048_s65107.analytic_newton.simplex",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.analytic_newton.steps_cap",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.analytic_newton.fit_wall_seconds",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.analytic_newton.weight_export_seconds",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.analytic_newton.finite_objective_scaled",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.analytic_newton.finite_gap",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.analytic_newton.registered_stopping_cause",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.analytic_newton.backward_call_accounting",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.analytic_newton.trace_shape_finite",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.analytic_newton.trace_indices",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.analytic_newton.trace_clock_order",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.analytic_newton.final_trace_loss",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-13
+      }
+    },
+    {
+      "name": "n2048_s65107.analytic_newton.final_trace_gap",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-13
+      }
+    },
+    {
+      "name": "n2048_s65107.analytic_newton.trace_gap_nonnegative",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.analytic_newton.descent_trace",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.analytic_newton.uniform_initial_loss",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n2048_s65107.analytic_newton.uniform_initial_gap",
+      "pass": true,
+      "detail": {
+        "absolute_error": 4.440892098500626e-16,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n2048_s65107.analytic_newton.known_thresholds",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.analytic_newton.threshold_final_consistency_0.0001",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.analytic_newton.threshold_time_0.0001",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.analytic_newton.threshold_trace_consistency_0.0001",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.analytic_newton.threshold_final_consistency_1e-06",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.analytic_newton.threshold_time_1e-06",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.analytic_newton.threshold_trace_consistency_1e-06",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.analytic_newton.threshold_final_consistency_1e-08",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.analytic_newton.threshold_time_1e-08",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.analytic_newton.threshold_trace_consistency_1e-08",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.analytic_newton.threshold_order",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.analytic_newton.terminal_threshold_is_final",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.analytic_newton.terminal_crossing_trace_time",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-12
+      }
+    },
+    {
+      "name": "n2048_s65107.analytic_newton.scaled_loss_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n2048_s65107.analytic_newton.cuda_gap_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 6.661338147750939e-16,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n2048_s65107.analytic_newton.production_cpu_gap_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 1.1102230246251565e-16,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n2048_s65107.analytic_newton.train_nll_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n2048_s65107.analytic_newton.held_nll_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n2048_s65107.analytic_newton.gap_lower_bound",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.analytic_newton.score_conservation",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.analytic_newton.row_scaling_identity",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.analytic_newton.postfit_truth_tv",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-13
+      }
+    },
+    {
+      "name": "n2048_s65107.analytic_newton.cuda_quality_pass_consistent",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.analytic_newton.cpu_quality_pass_consistent",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.analytic_newton.cpu_cuda_numerical_parity_consistent",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.analytic_newton.quality_pass_consistent",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.mixture_em.simplex",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.mixture_em.steps_cap",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.mixture_em.fit_wall_seconds",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.mixture_em.weight_export_seconds",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.mixture_em.finite_objective_scaled",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.mixture_em.finite_gap",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.mixture_em.registered_stopping_cause",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.mixture_em.backward_call_accounting",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.mixture_em.trace_shape_finite",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.mixture_em.trace_indices",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.mixture_em.trace_clock_order",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.mixture_em.final_trace_loss",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-13
+      }
+    },
+    {
+      "name": "n2048_s65107.mixture_em.final_trace_gap",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-13
+      }
+    },
+    {
+      "name": "n2048_s65107.mixture_em.trace_gap_nonnegative",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.mixture_em.descent_trace",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.mixture_em.uniform_initial_loss",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n2048_s65107.mixture_em.uniform_initial_gap",
+      "pass": true,
+      "detail": {
+        "absolute_error": 4.440892098500626e-16,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n2048_s65107.mixture_em.known_thresholds",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.mixture_em.threshold_final_consistency_0.0001",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.mixture_em.threshold_time_0.0001",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.mixture_em.threshold_trace_consistency_0.0001",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.mixture_em.threshold_final_consistency_1e-06",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.mixture_em.threshold_time_1e-06",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.mixture_em.threshold_trace_consistency_1e-06",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.mixture_em.threshold_final_consistency_1e-08",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.mixture_em.threshold_time_1e-08",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.mixture_em.threshold_trace_consistency_1e-08",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.mixture_em.threshold_order",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.mixture_em.terminal_threshold_is_final",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.mixture_em.terminal_crossing_trace_time",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-12
+      }
+    },
+    {
+      "name": "n2048_s65107.mixture_em.scaled_loss_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 1.1102230246251565e-16,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n2048_s65107.mixture_em.cuda_gap_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 1.5543122344752192e-15,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n2048_s65107.mixture_em.production_cpu_gap_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 1.3322676295501878e-15,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n2048_s65107.mixture_em.train_nll_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n2048_s65107.mixture_em.held_nll_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n2048_s65107.mixture_em.gap_lower_bound",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.mixture_em.score_conservation",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.mixture_em.row_scaling_identity",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.mixture_em.postfit_truth_tv",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-13
+      }
+    },
+    {
+      "name": "n2048_s65107.mixture_em.cuda_quality_pass_consistent",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.mixture_em.cpu_quality_pass_consistent",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.mixture_em.cpu_cuda_numerical_parity_consistent",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.mixture_em.quality_pass_consistent",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.autograd_lbfgs.simplex",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.autograd_lbfgs.steps_cap",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.autograd_lbfgs.fit_wall_seconds",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.autograd_lbfgs.weight_export_seconds",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.autograd_lbfgs.finite_objective_scaled",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.autograd_lbfgs.finite_gap",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.autograd_lbfgs.registered_stopping_cause",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.autograd_lbfgs.backward_call_accounting",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.autograd_lbfgs.trace_shape_finite",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.autograd_lbfgs.trace_indices",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.autograd_lbfgs.trace_clock_order",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.autograd_lbfgs.final_trace_loss",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-13
+      }
+    },
+    {
+      "name": "n2048_s65107.autograd_lbfgs.final_trace_gap",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-13
+      }
+    },
+    {
+      "name": "n2048_s65107.autograd_lbfgs.trace_gap_nonnegative",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.autograd_lbfgs.uniform_initial_loss",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n2048_s65107.autograd_lbfgs.uniform_initial_gap",
+      "pass": true,
+      "detail": {
+        "absolute_error": 4.440892098500626e-16,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n2048_s65107.autograd_lbfgs.known_thresholds",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.autograd_lbfgs.threshold_final_consistency_0.0001",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.autograd_lbfgs.threshold_time_0.0001",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.autograd_lbfgs.threshold_trace_consistency_0.0001",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.autograd_lbfgs.threshold_final_consistency_1e-06",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.autograd_lbfgs.threshold_time_1e-06",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.autograd_lbfgs.threshold_trace_consistency_1e-06",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.autograd_lbfgs.threshold_final_consistency_1e-08",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.autograd_lbfgs.threshold_time_1e-08",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.autograd_lbfgs.threshold_trace_consistency_1e-08",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.autograd_lbfgs.threshold_order",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.autograd_lbfgs.terminal_threshold_is_final",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.autograd_lbfgs.terminal_crossing_trace_time",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-12
+      }
+    },
+    {
+      "name": "n2048_s65107.autograd_lbfgs.scaled_loss_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n2048_s65107.autograd_lbfgs.cuda_gap_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 4.440892098500626e-16,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n2048_s65107.autograd_lbfgs.production_cpu_gap_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n2048_s65107.autograd_lbfgs.train_nll_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 5.551115123125783e-17,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n2048_s65107.autograd_lbfgs.held_nll_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n2048_s65107.autograd_lbfgs.gap_lower_bound",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.autograd_lbfgs.score_conservation",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.autograd_lbfgs.row_scaling_identity",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.autograd_lbfgs.postfit_truth_tv",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-13
+      }
+    },
+    {
+      "name": "n2048_s65107.autograd_lbfgs.cuda_quality_pass_consistent",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.autograd_lbfgs.cpu_quality_pass_consistent",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.autograd_lbfgs.cpu_cuda_numerical_parity_consistent",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.autograd_lbfgs.quality_pass_consistent",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.autograd_adam.simplex",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.autograd_adam.steps_cap",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.autograd_adam.fit_wall_seconds",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.autograd_adam.weight_export_seconds",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.autograd_adam.finite_objective_scaled",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.autograd_adam.finite_gap",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.autograd_adam.registered_stopping_cause",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.autograd_adam.backward_call_accounting",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.autograd_adam.trace_shape_finite",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.autograd_adam.trace_indices",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.autograd_adam.trace_clock_order",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.autograd_adam.final_trace_loss",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-13
+      }
+    },
+    {
+      "name": "n2048_s65107.autograd_adam.final_trace_gap",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-13
+      }
+    },
+    {
+      "name": "n2048_s65107.autograd_adam.trace_gap_nonnegative",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.autograd_adam.uniform_initial_loss",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n2048_s65107.autograd_adam.uniform_initial_gap",
+      "pass": true,
+      "detail": {
+        "absolute_error": 4.440892098500626e-16,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n2048_s65107.autograd_adam.known_thresholds",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.autograd_adam.threshold_final_consistency_0.0001",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.autograd_adam.threshold_time_0.0001",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.autograd_adam.threshold_trace_consistency_0.0001",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.autograd_adam.threshold_final_consistency_1e-06",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.autograd_adam.threshold_time_1e-06",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.autograd_adam.threshold_trace_consistency_1e-06",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.autograd_adam.threshold_final_consistency_1e-08",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.autograd_adam.threshold_time_1e-08",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.autograd_adam.threshold_trace_consistency_1e-08",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.autograd_adam.threshold_order",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.autograd_adam.terminal_threshold_is_final",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.autograd_adam.terminal_crossing_trace_time",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-12
+      }
+    },
+    {
+      "name": "n2048_s65107.autograd_adam.scaled_loss_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n2048_s65107.autograd_adam.cuda_gap_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 4.440892098500626e-16,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n2048_s65107.autograd_adam.production_cpu_gap_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 2.220446049250313e-16,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n2048_s65107.autograd_adam.train_nll_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n2048_s65107.autograd_adam.held_nll_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n2048_s65107.autograd_adam.gap_lower_bound",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.autograd_adam.score_conservation",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.autograd_adam.row_scaling_identity",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.autograd_adam.postfit_truth_tv",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-13
+      }
+    },
+    {
+      "name": "n2048_s65107.autograd_adam.cuda_quality_pass_consistent",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.autograd_adam.cpu_quality_pass_consistent",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.autograd_adam.cpu_cuda_numerical_parity_consistent",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.autograd_adam.quality_pass_consistent",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.pairwise_train_nll_spread",
+      "pass": true,
+      "detail": {
+        "absolute_error": 5.551115123125783e-17,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n2048_s65107.cpu_slsqp_gap_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 4.440892098500626e-16,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n2048_s65107.cpu_slsqp_quality_consistency",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65107.convex_gap_vs_observed_objectives",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.train.shapes",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.train.event_dtype",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.train.design_domain",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.censor_fraction",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-15
+      }
+    },
+    {
+      "name": "n2048_s65111.held.shapes",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.held.event_dtype",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.held.design_domain",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.registered_method_order",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.recorded_run_order",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.prep_seconds",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.host_to_cuda_seconds",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.cpu_slsqp_seconds",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.recorded_gradient_check",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.truth_held_nll",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n2048_s65111.uniform_held_nll",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n2048_s65111.analytic_newton.simplex",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.analytic_newton.steps_cap",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.analytic_newton.fit_wall_seconds",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.analytic_newton.weight_export_seconds",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.analytic_newton.finite_objective_scaled",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.analytic_newton.finite_gap",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.analytic_newton.registered_stopping_cause",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.analytic_newton.backward_call_accounting",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.analytic_newton.trace_shape_finite",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.analytic_newton.trace_indices",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.analytic_newton.trace_clock_order",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.analytic_newton.final_trace_loss",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-13
+      }
+    },
+    {
+      "name": "n2048_s65111.analytic_newton.final_trace_gap",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-13
+      }
+    },
+    {
+      "name": "n2048_s65111.analytic_newton.trace_gap_nonnegative",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.analytic_newton.descent_trace",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.analytic_newton.uniform_initial_loss",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n2048_s65111.analytic_newton.uniform_initial_gap",
+      "pass": true,
+      "detail": {
+        "absolute_error": 2.220446049250313e-16,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n2048_s65111.analytic_newton.known_thresholds",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.analytic_newton.threshold_final_consistency_0.0001",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.analytic_newton.threshold_time_0.0001",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.analytic_newton.threshold_trace_consistency_0.0001",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.analytic_newton.threshold_final_consistency_1e-06",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.analytic_newton.threshold_time_1e-06",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.analytic_newton.threshold_trace_consistency_1e-06",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.analytic_newton.threshold_final_consistency_1e-08",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.analytic_newton.threshold_time_1e-08",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.analytic_newton.threshold_trace_consistency_1e-08",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.analytic_newton.threshold_order",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.analytic_newton.terminal_threshold_is_final",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.analytic_newton.terminal_crossing_trace_time",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-12
+      }
+    },
+    {
+      "name": "n2048_s65111.analytic_newton.scaled_loss_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n2048_s65111.analytic_newton.cuda_gap_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 8.881784197001252e-16,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n2048_s65111.analytic_newton.production_cpu_gap_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 7.771561172376096e-16,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n2048_s65111.analytic_newton.train_nll_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 5.551115123125783e-17,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n2048_s65111.analytic_newton.held_nll_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 1.1102230246251565e-16,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n2048_s65111.analytic_newton.gap_lower_bound",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.analytic_newton.score_conservation",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.analytic_newton.row_scaling_identity",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.analytic_newton.postfit_truth_tv",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-13
+      }
+    },
+    {
+      "name": "n2048_s65111.analytic_newton.cuda_quality_pass_consistent",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.analytic_newton.cpu_quality_pass_consistent",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.analytic_newton.cpu_cuda_numerical_parity_consistent",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.analytic_newton.quality_pass_consistent",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.mixture_em.simplex",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.mixture_em.steps_cap",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.mixture_em.fit_wall_seconds",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.mixture_em.weight_export_seconds",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.mixture_em.finite_objective_scaled",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.mixture_em.finite_gap",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.mixture_em.registered_stopping_cause",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.mixture_em.backward_call_accounting",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.mixture_em.trace_shape_finite",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.mixture_em.trace_indices",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.mixture_em.trace_clock_order",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.mixture_em.final_trace_loss",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-13
+      }
+    },
+    {
+      "name": "n2048_s65111.mixture_em.final_trace_gap",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-13
+      }
+    },
+    {
+      "name": "n2048_s65111.mixture_em.trace_gap_nonnegative",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.mixture_em.descent_trace",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.mixture_em.uniform_initial_loss",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n2048_s65111.mixture_em.uniform_initial_gap",
+      "pass": true,
+      "detail": {
+        "absolute_error": 2.220446049250313e-16,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n2048_s65111.mixture_em.known_thresholds",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.mixture_em.threshold_final_consistency_0.0001",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.mixture_em.threshold_time_0.0001",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.mixture_em.threshold_trace_consistency_0.0001",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.mixture_em.threshold_final_consistency_1e-06",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.mixture_em.threshold_time_1e-06",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.mixture_em.threshold_trace_consistency_1e-06",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.mixture_em.threshold_final_consistency_1e-08",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.mixture_em.threshold_time_1e-08",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.mixture_em.threshold_trace_consistency_1e-08",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.mixture_em.threshold_order",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.mixture_em.terminal_threshold_is_final",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.mixture_em.terminal_crossing_trace_time",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-12
+      }
+    },
+    {
+      "name": "n2048_s65111.mixture_em.scaled_loss_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n2048_s65111.mixture_em.cuda_gap_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 6.661338147750939e-16,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n2048_s65111.mixture_em.production_cpu_gap_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n2048_s65111.mixture_em.train_nll_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 5.551115123125783e-17,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n2048_s65111.mixture_em.held_nll_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 5.551115123125783e-17,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n2048_s65111.mixture_em.gap_lower_bound",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.mixture_em.score_conservation",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.mixture_em.row_scaling_identity",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.mixture_em.postfit_truth_tv",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-13
+      }
+    },
+    {
+      "name": "n2048_s65111.mixture_em.cuda_quality_pass_consistent",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.mixture_em.cpu_quality_pass_consistent",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.mixture_em.cpu_cuda_numerical_parity_consistent",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.mixture_em.quality_pass_consistent",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.autograd_lbfgs.simplex",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.autograd_lbfgs.steps_cap",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.autograd_lbfgs.fit_wall_seconds",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.autograd_lbfgs.weight_export_seconds",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.autograd_lbfgs.finite_objective_scaled",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.autograd_lbfgs.finite_gap",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.autograd_lbfgs.registered_stopping_cause",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.autograd_lbfgs.backward_call_accounting",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.autograd_lbfgs.trace_shape_finite",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.autograd_lbfgs.trace_indices",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.autograd_lbfgs.trace_clock_order",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.autograd_lbfgs.final_trace_loss",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-13
+      }
+    },
+    {
+      "name": "n2048_s65111.autograd_lbfgs.final_trace_gap",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-13
+      }
+    },
+    {
+      "name": "n2048_s65111.autograd_lbfgs.trace_gap_nonnegative",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.autograd_lbfgs.uniform_initial_loss",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n2048_s65111.autograd_lbfgs.uniform_initial_gap",
+      "pass": true,
+      "detail": {
+        "absolute_error": 2.220446049250313e-16,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n2048_s65111.autograd_lbfgs.known_thresholds",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.autograd_lbfgs.threshold_final_consistency_0.0001",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.autograd_lbfgs.threshold_time_0.0001",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.autograd_lbfgs.threshold_trace_consistency_0.0001",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.autograd_lbfgs.threshold_final_consistency_1e-06",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.autograd_lbfgs.threshold_time_1e-06",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.autograd_lbfgs.threshold_trace_consistency_1e-06",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.autograd_lbfgs.threshold_final_consistency_1e-08",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.autograd_lbfgs.threshold_time_1e-08",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.autograd_lbfgs.threshold_trace_consistency_1e-08",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.autograd_lbfgs.threshold_order",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.autograd_lbfgs.terminal_threshold_is_final",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.autograd_lbfgs.terminal_crossing_trace_time",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-12
+      }
+    },
+    {
+      "name": "n2048_s65111.autograd_lbfgs.scaled_loss_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 1.1102230246251565e-16,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n2048_s65111.autograd_lbfgs.cuda_gap_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 4.440892098500626e-16,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n2048_s65111.autograd_lbfgs.production_cpu_gap_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 6.661338147750939e-16,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n2048_s65111.autograd_lbfgs.train_nll_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 5.551115123125783e-17,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n2048_s65111.autograd_lbfgs.held_nll_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n2048_s65111.autograd_lbfgs.gap_lower_bound",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.autograd_lbfgs.score_conservation",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.autograd_lbfgs.row_scaling_identity",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.autograd_lbfgs.postfit_truth_tv",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-13
+      }
+    },
+    {
+      "name": "n2048_s65111.autograd_lbfgs.cuda_quality_pass_consistent",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.autograd_lbfgs.cpu_quality_pass_consistent",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.autograd_lbfgs.cpu_cuda_numerical_parity_consistent",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.autograd_lbfgs.quality_pass_consistent",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.autograd_adam.simplex",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.autograd_adam.steps_cap",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.autograd_adam.fit_wall_seconds",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.autograd_adam.weight_export_seconds",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.autograd_adam.finite_objective_scaled",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.autograd_adam.finite_gap",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.autograd_adam.registered_stopping_cause",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.autograd_adam.backward_call_accounting",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.autograd_adam.trace_shape_finite",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.autograd_adam.trace_indices",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.autograd_adam.trace_clock_order",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.autograd_adam.final_trace_loss",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-13
+      }
+    },
+    {
+      "name": "n2048_s65111.autograd_adam.final_trace_gap",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-13
+      }
+    },
+    {
+      "name": "n2048_s65111.autograd_adam.trace_gap_nonnegative",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.autograd_adam.uniform_initial_loss",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n2048_s65111.autograd_adam.uniform_initial_gap",
+      "pass": true,
+      "detail": {
+        "absolute_error": 2.220446049250313e-16,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n2048_s65111.autograd_adam.known_thresholds",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.autograd_adam.threshold_final_consistency_0.0001",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.autograd_adam.threshold_time_0.0001",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.autograd_adam.threshold_trace_consistency_0.0001",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.autograd_adam.threshold_final_consistency_1e-06",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.autograd_adam.threshold_time_1e-06",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.autograd_adam.threshold_trace_consistency_1e-06",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.autograd_adam.threshold_final_consistency_1e-08",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.autograd_adam.threshold_time_1e-08",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.autograd_adam.threshold_trace_consistency_1e-08",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.autograd_adam.threshold_order",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.autograd_adam.terminal_threshold_is_final",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.autograd_adam.terminal_crossing_trace_time",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-12
+      }
+    },
+    {
+      "name": "n2048_s65111.autograd_adam.scaled_loss_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n2048_s65111.autograd_adam.cuda_gap_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 9.992007221626409e-16,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n2048_s65111.autograd_adam.production_cpu_gap_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 6.661338147750939e-16,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n2048_s65111.autograd_adam.train_nll_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 5.551115123125783e-17,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n2048_s65111.autograd_adam.held_nll_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n2048_s65111.autograd_adam.gap_lower_bound",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.autograd_adam.score_conservation",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.autograd_adam.row_scaling_identity",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.autograd_adam.postfit_truth_tv",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-13
+      }
+    },
+    {
+      "name": "n2048_s65111.autograd_adam.cuda_quality_pass_consistent",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.autograd_adam.cpu_quality_pass_consistent",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.autograd_adam.cpu_cuda_numerical_parity_consistent",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.autograd_adam.quality_pass_consistent",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.pairwise_train_nll_spread",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n2048_s65111.cpu_slsqp_gap_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n2048_s65111.cpu_slsqp_quality_consistency",
+      "pass": true
+    },
+    {
+      "name": "n2048_s65111.convex_gap_vs_observed_objectives",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.train.shapes",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.train.event_dtype",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.train.design_domain",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.censor_fraction",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-15
+      }
+    },
+    {
+      "name": "n8192_s65101.held.shapes",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.held.event_dtype",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.held.design_domain",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.registered_method_order",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.recorded_run_order",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.prep_seconds",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.host_to_cuda_seconds",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.cpu_slsqp_seconds",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.recorded_gradient_check",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.truth_held_nll",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n8192_s65101.uniform_held_nll",
+      "pass": true,
+      "detail": {
+        "absolute_error": 5.551115123125783e-17,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n8192_s65101.analytic_newton.simplex",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.analytic_newton.steps_cap",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.analytic_newton.fit_wall_seconds",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.analytic_newton.weight_export_seconds",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.analytic_newton.finite_objective_scaled",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.analytic_newton.finite_gap",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.analytic_newton.registered_stopping_cause",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.analytic_newton.backward_call_accounting",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.analytic_newton.trace_shape_finite",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.analytic_newton.trace_indices",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.analytic_newton.trace_clock_order",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.analytic_newton.final_trace_loss",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-13
+      }
+    },
+    {
+      "name": "n8192_s65101.analytic_newton.final_trace_gap",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-13
+      }
+    },
+    {
+      "name": "n8192_s65101.analytic_newton.trace_gap_nonnegative",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.analytic_newton.descent_trace",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.analytic_newton.uniform_initial_loss",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n8192_s65101.analytic_newton.uniform_initial_gap",
+      "pass": true,
+      "detail": {
+        "absolute_error": 6.661338147750939e-16,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n8192_s65101.analytic_newton.known_thresholds",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.analytic_newton.threshold_final_consistency_0.0001",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.analytic_newton.threshold_time_0.0001",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.analytic_newton.threshold_trace_consistency_0.0001",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.analytic_newton.threshold_final_consistency_1e-06",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.analytic_newton.threshold_time_1e-06",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.analytic_newton.threshold_trace_consistency_1e-06",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.analytic_newton.threshold_final_consistency_1e-08",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.analytic_newton.threshold_time_1e-08",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.analytic_newton.threshold_trace_consistency_1e-08",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.analytic_newton.threshold_order",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.analytic_newton.terminal_threshold_is_final",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.analytic_newton.terminal_crossing_trace_time",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-12
+      }
+    },
+    {
+      "name": "n8192_s65101.analytic_newton.scaled_loss_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n8192_s65101.analytic_newton.cuda_gap_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 3.3306690738754696e-15,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n8192_s65101.analytic_newton.production_cpu_gap_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 5.551115123125783e-16,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n8192_s65101.analytic_newton.train_nll_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n8192_s65101.analytic_newton.held_nll_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n8192_s65101.analytic_newton.gap_lower_bound",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.analytic_newton.score_conservation",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.analytic_newton.row_scaling_identity",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.analytic_newton.postfit_truth_tv",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-13
+      }
+    },
+    {
+      "name": "n8192_s65101.analytic_newton.cuda_quality_pass_consistent",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.analytic_newton.cpu_quality_pass_consistent",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.analytic_newton.cpu_cuda_numerical_parity_consistent",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.analytic_newton.quality_pass_consistent",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.mixture_em.simplex",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.mixture_em.steps_cap",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.mixture_em.fit_wall_seconds",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.mixture_em.weight_export_seconds",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.mixture_em.finite_objective_scaled",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.mixture_em.finite_gap",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.mixture_em.registered_stopping_cause",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.mixture_em.backward_call_accounting",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.mixture_em.trace_shape_finite",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.mixture_em.trace_indices",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.mixture_em.trace_clock_order",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.mixture_em.final_trace_loss",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-13
+      }
+    },
+    {
+      "name": "n8192_s65101.mixture_em.final_trace_gap",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-13
+      }
+    },
+    {
+      "name": "n8192_s65101.mixture_em.trace_gap_nonnegative",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.mixture_em.descent_trace",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.mixture_em.uniform_initial_loss",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n8192_s65101.mixture_em.uniform_initial_gap",
+      "pass": true,
+      "detail": {
+        "absolute_error": 6.661338147750939e-16,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n8192_s65101.mixture_em.known_thresholds",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.mixture_em.threshold_final_consistency_0.0001",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.mixture_em.threshold_time_0.0001",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.mixture_em.threshold_trace_consistency_0.0001",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.mixture_em.threshold_final_consistency_1e-06",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.mixture_em.threshold_time_1e-06",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.mixture_em.threshold_trace_consistency_1e-06",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.mixture_em.threshold_final_consistency_1e-08",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.mixture_em.threshold_time_1e-08",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.mixture_em.threshold_trace_consistency_1e-08",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.mixture_em.threshold_order",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.mixture_em.terminal_threshold_is_final",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.mixture_em.terminal_crossing_trace_time",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-12
+      }
+    },
+    {
+      "name": "n8192_s65101.mixture_em.scaled_loss_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n8192_s65101.mixture_em.cuda_gap_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 4.440892098500626e-16,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n8192_s65101.mixture_em.production_cpu_gap_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 1.1102230246251565e-16,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n8192_s65101.mixture_em.train_nll_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 1.1102230246251565e-16,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n8192_s65101.mixture_em.held_nll_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 5.551115123125783e-17,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n8192_s65101.mixture_em.gap_lower_bound",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.mixture_em.score_conservation",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.mixture_em.row_scaling_identity",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.mixture_em.postfit_truth_tv",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-13
+      }
+    },
+    {
+      "name": "n8192_s65101.mixture_em.cuda_quality_pass_consistent",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.mixture_em.cpu_quality_pass_consistent",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.mixture_em.cpu_cuda_numerical_parity_consistent",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.mixture_em.quality_pass_consistent",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.autograd_lbfgs.simplex",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.autograd_lbfgs.steps_cap",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.autograd_lbfgs.fit_wall_seconds",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.autograd_lbfgs.weight_export_seconds",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.autograd_lbfgs.finite_objective_scaled",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.autograd_lbfgs.finite_gap",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.autograd_lbfgs.registered_stopping_cause",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.autograd_lbfgs.backward_call_accounting",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.autograd_lbfgs.trace_shape_finite",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.autograd_lbfgs.trace_indices",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.autograd_lbfgs.trace_clock_order",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.autograd_lbfgs.final_trace_loss",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-13
+      }
+    },
+    {
+      "name": "n8192_s65101.autograd_lbfgs.final_trace_gap",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-13
+      }
+    },
+    {
+      "name": "n8192_s65101.autograd_lbfgs.trace_gap_nonnegative",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.autograd_lbfgs.uniform_initial_loss",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n8192_s65101.autograd_lbfgs.uniform_initial_gap",
+      "pass": true,
+      "detail": {
+        "absolute_error": 6.661338147750939e-16,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n8192_s65101.autograd_lbfgs.known_thresholds",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.autograd_lbfgs.threshold_final_consistency_0.0001",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.autograd_lbfgs.threshold_time_0.0001",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.autograd_lbfgs.threshold_trace_consistency_0.0001",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.autograd_lbfgs.threshold_final_consistency_1e-06",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.autograd_lbfgs.threshold_time_1e-06",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.autograd_lbfgs.threshold_trace_consistency_1e-06",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.autograd_lbfgs.threshold_final_consistency_1e-08",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.autograd_lbfgs.threshold_time_1e-08",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.autograd_lbfgs.threshold_trace_consistency_1e-08",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.autograd_lbfgs.threshold_order",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.autograd_lbfgs.terminal_threshold_is_final",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.autograd_lbfgs.terminal_crossing_trace_time",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-12
+      }
+    },
+    {
+      "name": "n8192_s65101.autograd_lbfgs.scaled_loss_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n8192_s65101.autograd_lbfgs.cuda_gap_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 6.661338147750939e-16,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n8192_s65101.autograd_lbfgs.production_cpu_gap_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 1.1102230246251565e-15,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n8192_s65101.autograd_lbfgs.train_nll_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n8192_s65101.autograd_lbfgs.held_nll_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 5.551115123125783e-17,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n8192_s65101.autograd_lbfgs.gap_lower_bound",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.autograd_lbfgs.score_conservation",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.autograd_lbfgs.row_scaling_identity",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.autograd_lbfgs.postfit_truth_tv",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-13
+      }
+    },
+    {
+      "name": "n8192_s65101.autograd_lbfgs.cuda_quality_pass_consistent",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.autograd_lbfgs.cpu_quality_pass_consistent",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.autograd_lbfgs.cpu_cuda_numerical_parity_consistent",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.autograd_lbfgs.quality_pass_consistent",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.autograd_adam.simplex",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.autograd_adam.steps_cap",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.autograd_adam.fit_wall_seconds",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.autograd_adam.weight_export_seconds",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.autograd_adam.finite_objective_scaled",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.autograd_adam.finite_gap",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.autograd_adam.registered_stopping_cause",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.autograd_adam.backward_call_accounting",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.autograd_adam.trace_shape_finite",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.autograd_adam.trace_indices",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.autograd_adam.trace_clock_order",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.autograd_adam.final_trace_loss",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-13
+      }
+    },
+    {
+      "name": "n8192_s65101.autograd_adam.final_trace_gap",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-13
+      }
+    },
+    {
+      "name": "n8192_s65101.autograd_adam.trace_gap_nonnegative",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.autograd_adam.uniform_initial_loss",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n8192_s65101.autograd_adam.uniform_initial_gap",
+      "pass": true,
+      "detail": {
+        "absolute_error": 6.661338147750939e-16,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n8192_s65101.autograd_adam.known_thresholds",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.autograd_adam.threshold_final_consistency_0.0001",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.autograd_adam.threshold_time_0.0001",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.autograd_adam.threshold_trace_consistency_0.0001",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.autograd_adam.threshold_final_consistency_1e-06",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.autograd_adam.threshold_time_1e-06",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.autograd_adam.threshold_trace_consistency_1e-06",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.autograd_adam.threshold_final_consistency_1e-08",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.autograd_adam.threshold_time_1e-08",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.autograd_adam.threshold_trace_consistency_1e-08",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.autograd_adam.threshold_order",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.autograd_adam.terminal_threshold_is_final",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.autograd_adam.terminal_crossing_trace_time",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-12
+      }
+    },
+    {
+      "name": "n8192_s65101.autograd_adam.scaled_loss_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n8192_s65101.autograd_adam.cuda_gap_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 2.4424906541753444e-15,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n8192_s65101.autograd_adam.production_cpu_gap_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 1.887379141862766e-15,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n8192_s65101.autograd_adam.train_nll_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n8192_s65101.autograd_adam.held_nll_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n8192_s65101.autograd_adam.gap_lower_bound",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.autograd_adam.score_conservation",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.autograd_adam.row_scaling_identity",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.autograd_adam.postfit_truth_tv",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-13
+      }
+    },
+    {
+      "name": "n8192_s65101.autograd_adam.cuda_quality_pass_consistent",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.autograd_adam.cpu_quality_pass_consistent",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.autograd_adam.cpu_cuda_numerical_parity_consistent",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.autograd_adam.quality_pass_consistent",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.pairwise_train_nll_spread",
+      "pass": true,
+      "detail": {
+        "absolute_error": 1.1102230246251565e-16,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n8192_s65101.cpu_slsqp_gap_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 2.220446049250313e-15,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n8192_s65101.cpu_slsqp_quality_consistency",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65101.convex_gap_vs_observed_objectives",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.train.shapes",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.train.event_dtype",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.train.design_domain",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.censor_fraction",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-15
+      }
+    },
+    {
+      "name": "n8192_s65107.held.shapes",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.held.event_dtype",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.held.design_domain",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.registered_method_order",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.recorded_run_order",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.prep_seconds",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.host_to_cuda_seconds",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.cpu_slsqp_seconds",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.recorded_gradient_check",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.truth_held_nll",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n8192_s65107.uniform_held_nll",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n8192_s65107.analytic_newton.simplex",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.analytic_newton.steps_cap",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.analytic_newton.fit_wall_seconds",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.analytic_newton.weight_export_seconds",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.analytic_newton.finite_objective_scaled",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.analytic_newton.finite_gap",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.analytic_newton.registered_stopping_cause",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.analytic_newton.backward_call_accounting",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.analytic_newton.trace_shape_finite",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.analytic_newton.trace_indices",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.analytic_newton.trace_clock_order",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.analytic_newton.final_trace_loss",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-13
+      }
+    },
+    {
+      "name": "n8192_s65107.analytic_newton.final_trace_gap",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-13
+      }
+    },
+    {
+      "name": "n8192_s65107.analytic_newton.trace_gap_nonnegative",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.analytic_newton.descent_trace",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.analytic_newton.uniform_initial_loss",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n8192_s65107.analytic_newton.uniform_initial_gap",
+      "pass": true,
+      "detail": {
+        "absolute_error": 2.6645352591003757e-15,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n8192_s65107.analytic_newton.known_thresholds",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.analytic_newton.threshold_final_consistency_0.0001",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.analytic_newton.threshold_time_0.0001",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.analytic_newton.threshold_trace_consistency_0.0001",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.analytic_newton.threshold_final_consistency_1e-06",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.analytic_newton.threshold_time_1e-06",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.analytic_newton.threshold_trace_consistency_1e-06",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.analytic_newton.threshold_final_consistency_1e-08",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.analytic_newton.threshold_time_1e-08",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.analytic_newton.threshold_trace_consistency_1e-08",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.analytic_newton.threshold_order",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.analytic_newton.terminal_threshold_is_final",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.analytic_newton.terminal_crossing_trace_time",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-12
+      }
+    },
+    {
+      "name": "n8192_s65107.analytic_newton.scaled_loss_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n8192_s65107.analytic_newton.cuda_gap_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 2.220446049250313e-16,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n8192_s65107.analytic_newton.production_cpu_gap_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 8.881784197001252e-16,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n8192_s65107.analytic_newton.train_nll_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 1.1102230246251565e-16,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n8192_s65107.analytic_newton.held_nll_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 5.551115123125783e-17,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n8192_s65107.analytic_newton.gap_lower_bound",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.analytic_newton.score_conservation",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.analytic_newton.row_scaling_identity",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.analytic_newton.postfit_truth_tv",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-13
+      }
+    },
+    {
+      "name": "n8192_s65107.analytic_newton.cuda_quality_pass_consistent",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.analytic_newton.cpu_quality_pass_consistent",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.analytic_newton.cpu_cuda_numerical_parity_consistent",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.analytic_newton.quality_pass_consistent",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.mixture_em.simplex",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.mixture_em.steps_cap",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.mixture_em.fit_wall_seconds",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.mixture_em.weight_export_seconds",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.mixture_em.finite_objective_scaled",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.mixture_em.finite_gap",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.mixture_em.registered_stopping_cause",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.mixture_em.backward_call_accounting",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.mixture_em.trace_shape_finite",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.mixture_em.trace_indices",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.mixture_em.trace_clock_order",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.mixture_em.final_trace_loss",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-13
+      }
+    },
+    {
+      "name": "n8192_s65107.mixture_em.final_trace_gap",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-13
+      }
+    },
+    {
+      "name": "n8192_s65107.mixture_em.trace_gap_nonnegative",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.mixture_em.descent_trace",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.mixture_em.uniform_initial_loss",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n8192_s65107.mixture_em.uniform_initial_gap",
+      "pass": true,
+      "detail": {
+        "absolute_error": 2.6645352591003757e-15,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n8192_s65107.mixture_em.known_thresholds",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.mixture_em.threshold_final_consistency_0.0001",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.mixture_em.threshold_time_0.0001",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.mixture_em.threshold_trace_consistency_0.0001",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.mixture_em.threshold_final_consistency_1e-06",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.mixture_em.threshold_time_1e-06",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.mixture_em.threshold_trace_consistency_1e-06",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.mixture_em.threshold_final_consistency_1e-08",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.mixture_em.threshold_time_1e-08",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.mixture_em.threshold_trace_consistency_1e-08",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.mixture_em.threshold_order",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.mixture_em.terminal_threshold_is_final",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.mixture_em.terminal_crossing_trace_time",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-12
+      }
+    },
+    {
+      "name": "n8192_s65107.mixture_em.scaled_loss_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n8192_s65107.mixture_em.cuda_gap_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 1.9984014443252818e-15,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n8192_s65107.mixture_em.production_cpu_gap_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 4.440892098500626e-16,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n8192_s65107.mixture_em.train_nll_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 5.551115123125783e-17,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n8192_s65107.mixture_em.held_nll_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n8192_s65107.mixture_em.gap_lower_bound",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.mixture_em.score_conservation",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.mixture_em.row_scaling_identity",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.mixture_em.postfit_truth_tv",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-13
+      }
+    },
+    {
+      "name": "n8192_s65107.mixture_em.cuda_quality_pass_consistent",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.mixture_em.cpu_quality_pass_consistent",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.mixture_em.cpu_cuda_numerical_parity_consistent",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.mixture_em.quality_pass_consistent",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.autograd_lbfgs.simplex",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.autograd_lbfgs.steps_cap",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.autograd_lbfgs.fit_wall_seconds",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.autograd_lbfgs.weight_export_seconds",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.autograd_lbfgs.finite_objective_scaled",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.autograd_lbfgs.finite_gap",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.autograd_lbfgs.registered_stopping_cause",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.autograd_lbfgs.backward_call_accounting",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.autograd_lbfgs.trace_shape_finite",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.autograd_lbfgs.trace_indices",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.autograd_lbfgs.trace_clock_order",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.autograd_lbfgs.final_trace_loss",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-13
+      }
+    },
+    {
+      "name": "n8192_s65107.autograd_lbfgs.final_trace_gap",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-13
+      }
+    },
+    {
+      "name": "n8192_s65107.autograd_lbfgs.trace_gap_nonnegative",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.autograd_lbfgs.uniform_initial_loss",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n8192_s65107.autograd_lbfgs.uniform_initial_gap",
+      "pass": true,
+      "detail": {
+        "absolute_error": 2.6645352591003757e-15,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n8192_s65107.autograd_lbfgs.known_thresholds",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.autograd_lbfgs.threshold_final_consistency_0.0001",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.autograd_lbfgs.threshold_time_0.0001",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.autograd_lbfgs.threshold_trace_consistency_0.0001",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.autograd_lbfgs.threshold_final_consistency_1e-06",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.autograd_lbfgs.threshold_time_1e-06",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.autograd_lbfgs.threshold_trace_consistency_1e-06",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.autograd_lbfgs.threshold_final_consistency_1e-08",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.autograd_lbfgs.threshold_time_1e-08",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.autograd_lbfgs.threshold_trace_consistency_1e-08",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.autograd_lbfgs.threshold_order",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.autograd_lbfgs.terminal_threshold_is_final",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.autograd_lbfgs.terminal_crossing_trace_time",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-12
+      }
+    },
+    {
+      "name": "n8192_s65107.autograd_lbfgs.scaled_loss_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 1.1102230246251565e-16,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n8192_s65107.autograd_lbfgs.cuda_gap_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 3.552713678800501e-15,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n8192_s65107.autograd_lbfgs.production_cpu_gap_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 1.7763568394002505e-15,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n8192_s65107.autograd_lbfgs.train_nll_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n8192_s65107.autograd_lbfgs.held_nll_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 5.551115123125783e-17,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n8192_s65107.autograd_lbfgs.gap_lower_bound",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.autograd_lbfgs.score_conservation",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.autograd_lbfgs.row_scaling_identity",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.autograd_lbfgs.postfit_truth_tv",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-13
+      }
+    },
+    {
+      "name": "n8192_s65107.autograd_lbfgs.cuda_quality_pass_consistent",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.autograd_lbfgs.cpu_quality_pass_consistent",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.autograd_lbfgs.cpu_cuda_numerical_parity_consistent",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.autograd_lbfgs.quality_pass_consistent",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.autograd_adam.simplex",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.autograd_adam.steps_cap",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.autograd_adam.fit_wall_seconds",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.autograd_adam.weight_export_seconds",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.autograd_adam.finite_objective_scaled",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.autograd_adam.finite_gap",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.autograd_adam.registered_stopping_cause",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.autograd_adam.backward_call_accounting",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.autograd_adam.trace_shape_finite",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.autograd_adam.trace_indices",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.autograd_adam.trace_clock_order",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.autograd_adam.final_trace_loss",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-13
+      }
+    },
+    {
+      "name": "n8192_s65107.autograd_adam.final_trace_gap",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-13
+      }
+    },
+    {
+      "name": "n8192_s65107.autograd_adam.trace_gap_nonnegative",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.autograd_adam.uniform_initial_loss",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n8192_s65107.autograd_adam.uniform_initial_gap",
+      "pass": true,
+      "detail": {
+        "absolute_error": 2.6645352591003757e-15,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n8192_s65107.autograd_adam.known_thresholds",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.autograd_adam.threshold_final_consistency_0.0001",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.autograd_adam.threshold_time_0.0001",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.autograd_adam.threshold_trace_consistency_0.0001",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.autograd_adam.threshold_final_consistency_1e-06",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.autograd_adam.threshold_time_1e-06",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.autograd_adam.threshold_trace_consistency_1e-06",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.autograd_adam.threshold_final_consistency_1e-08",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.autograd_adam.threshold_time_1e-08",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.autograd_adam.threshold_trace_consistency_1e-08",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.autograd_adam.threshold_order",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.autograd_adam.terminal_threshold_is_final",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.autograd_adam.terminal_crossing_trace_time",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-12
+      }
+    },
+    {
+      "name": "n8192_s65107.autograd_adam.scaled_loss_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n8192_s65107.autograd_adam.cuda_gap_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 2.220446049250313e-16,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n8192_s65107.autograd_adam.production_cpu_gap_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 7.771561172376096e-16,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n8192_s65107.autograd_adam.train_nll_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n8192_s65107.autograd_adam.held_nll_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n8192_s65107.autograd_adam.gap_lower_bound",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.autograd_adam.score_conservation",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.autograd_adam.row_scaling_identity",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.autograd_adam.postfit_truth_tv",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-13
+      }
+    },
+    {
+      "name": "n8192_s65107.autograd_adam.cuda_quality_pass_consistent",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.autograd_adam.cpu_quality_pass_consistent",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.autograd_adam.cpu_cuda_numerical_parity_consistent",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.autograd_adam.quality_pass_consistent",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.pairwise_train_nll_spread",
+      "pass": true,
+      "detail": {
+        "absolute_error": 5.551115123125783e-17,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n8192_s65107.cpu_slsqp_gap_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 8.881784197001252e-16,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n8192_s65107.cpu_slsqp_quality_consistency",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65107.convex_gap_vs_observed_objectives",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.train.shapes",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.train.event_dtype",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.train.design_domain",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.censor_fraction",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-15
+      }
+    },
+    {
+      "name": "n8192_s65111.held.shapes",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.held.event_dtype",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.held.design_domain",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.registered_method_order",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.recorded_run_order",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.prep_seconds",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.host_to_cuda_seconds",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.cpu_slsqp_seconds",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.recorded_gradient_check",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.truth_held_nll",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n8192_s65111.uniform_held_nll",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n8192_s65111.analytic_newton.simplex",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.analytic_newton.steps_cap",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.analytic_newton.fit_wall_seconds",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.analytic_newton.weight_export_seconds",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.analytic_newton.finite_objective_scaled",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.analytic_newton.finite_gap",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.analytic_newton.registered_stopping_cause",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.analytic_newton.backward_call_accounting",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.analytic_newton.trace_shape_finite",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.analytic_newton.trace_indices",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.analytic_newton.trace_clock_order",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.analytic_newton.final_trace_loss",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-13
+      }
+    },
+    {
+      "name": "n8192_s65111.analytic_newton.final_trace_gap",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-13
+      }
+    },
+    {
+      "name": "n8192_s65111.analytic_newton.trace_gap_nonnegative",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.analytic_newton.descent_trace",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.analytic_newton.uniform_initial_loss",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n8192_s65111.analytic_newton.uniform_initial_gap",
+      "pass": true,
+      "detail": {
+        "absolute_error": 3.9968028886505635e-15,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n8192_s65111.analytic_newton.known_thresholds",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.analytic_newton.threshold_final_consistency_0.0001",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.analytic_newton.threshold_time_0.0001",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.analytic_newton.threshold_trace_consistency_0.0001",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.analytic_newton.threshold_final_consistency_1e-06",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.analytic_newton.threshold_time_1e-06",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.analytic_newton.threshold_trace_consistency_1e-06",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.analytic_newton.threshold_final_consistency_1e-08",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.analytic_newton.threshold_time_1e-08",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.analytic_newton.threshold_trace_consistency_1e-08",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.analytic_newton.threshold_order",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.analytic_newton.terminal_threshold_is_final",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.analytic_newton.terminal_crossing_trace_time",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-12
+      }
+    },
+    {
+      "name": "n8192_s65111.analytic_newton.scaled_loss_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 1.1102230246251565e-16,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n8192_s65111.analytic_newton.cuda_gap_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 2.886579864025407e-15,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n8192_s65111.analytic_newton.production_cpu_gap_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 2.886579864025407e-15,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n8192_s65111.analytic_newton.train_nll_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n8192_s65111.analytic_newton.held_nll_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n8192_s65111.analytic_newton.gap_lower_bound",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.analytic_newton.score_conservation",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.analytic_newton.row_scaling_identity",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.analytic_newton.postfit_truth_tv",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-13
+      }
+    },
+    {
+      "name": "n8192_s65111.analytic_newton.cuda_quality_pass_consistent",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.analytic_newton.cpu_quality_pass_consistent",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.analytic_newton.cpu_cuda_numerical_parity_consistent",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.analytic_newton.quality_pass_consistent",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.mixture_em.simplex",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.mixture_em.steps_cap",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.mixture_em.fit_wall_seconds",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.mixture_em.weight_export_seconds",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.mixture_em.finite_objective_scaled",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.mixture_em.finite_gap",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.mixture_em.registered_stopping_cause",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.mixture_em.backward_call_accounting",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.mixture_em.trace_shape_finite",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.mixture_em.trace_indices",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.mixture_em.trace_clock_order",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.mixture_em.final_trace_loss",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-13
+      }
+    },
+    {
+      "name": "n8192_s65111.mixture_em.final_trace_gap",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-13
+      }
+    },
+    {
+      "name": "n8192_s65111.mixture_em.trace_gap_nonnegative",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.mixture_em.descent_trace",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.mixture_em.uniform_initial_loss",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n8192_s65111.mixture_em.uniform_initial_gap",
+      "pass": true,
+      "detail": {
+        "absolute_error": 3.9968028886505635e-15,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n8192_s65111.mixture_em.known_thresholds",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.mixture_em.threshold_final_consistency_0.0001",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.mixture_em.threshold_time_0.0001",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.mixture_em.threshold_trace_consistency_0.0001",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.mixture_em.threshold_final_consistency_1e-06",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.mixture_em.threshold_time_1e-06",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.mixture_em.threshold_trace_consistency_1e-06",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.mixture_em.threshold_final_consistency_1e-08",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.mixture_em.threshold_time_1e-08",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.mixture_em.threshold_trace_consistency_1e-08",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.mixture_em.threshold_order",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.mixture_em.terminal_threshold_is_final",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.mixture_em.terminal_crossing_trace_time",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-12
+      }
+    },
+    {
+      "name": "n8192_s65111.mixture_em.scaled_loss_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n8192_s65111.mixture_em.cuda_gap_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 6.661338147750939e-15,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n8192_s65111.mixture_em.production_cpu_gap_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 4.884981308350689e-15,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n8192_s65111.mixture_em.train_nll_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n8192_s65111.mixture_em.held_nll_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 5.551115123125783e-17,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n8192_s65111.mixture_em.gap_lower_bound",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.mixture_em.score_conservation",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.mixture_em.row_scaling_identity",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.mixture_em.postfit_truth_tv",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-13
+      }
+    },
+    {
+      "name": "n8192_s65111.mixture_em.cuda_quality_pass_consistent",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.mixture_em.cpu_quality_pass_consistent",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.mixture_em.cpu_cuda_numerical_parity_consistent",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.mixture_em.quality_pass_consistent",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.autograd_lbfgs.simplex",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.autograd_lbfgs.steps_cap",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.autograd_lbfgs.fit_wall_seconds",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.autograd_lbfgs.weight_export_seconds",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.autograd_lbfgs.finite_objective_scaled",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.autograd_lbfgs.finite_gap",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.autograd_lbfgs.registered_stopping_cause",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.autograd_lbfgs.backward_call_accounting",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.autograd_lbfgs.trace_shape_finite",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.autograd_lbfgs.trace_indices",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.autograd_lbfgs.trace_clock_order",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.autograd_lbfgs.final_trace_loss",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-13
+      }
+    },
+    {
+      "name": "n8192_s65111.autograd_lbfgs.final_trace_gap",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-13
+      }
+    },
+    {
+      "name": "n8192_s65111.autograd_lbfgs.trace_gap_nonnegative",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.autograd_lbfgs.uniform_initial_loss",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n8192_s65111.autograd_lbfgs.uniform_initial_gap",
+      "pass": true,
+      "detail": {
+        "absolute_error": 3.9968028886505635e-15,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n8192_s65111.autograd_lbfgs.known_thresholds",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.autograd_lbfgs.threshold_final_consistency_0.0001",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.autograd_lbfgs.threshold_time_0.0001",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.autograd_lbfgs.threshold_trace_consistency_0.0001",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.autograd_lbfgs.threshold_final_consistency_1e-06",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.autograd_lbfgs.threshold_time_1e-06",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.autograd_lbfgs.threshold_trace_consistency_1e-06",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.autograd_lbfgs.threshold_final_consistency_1e-08",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.autograd_lbfgs.threshold_time_1e-08",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.autograd_lbfgs.threshold_trace_consistency_1e-08",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.autograd_lbfgs.threshold_order",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.autograd_lbfgs.terminal_threshold_is_final",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.autograd_lbfgs.terminal_crossing_trace_time",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-12
+      }
+    },
+    {
+      "name": "n8192_s65111.autograd_lbfgs.scaled_loss_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n8192_s65111.autograd_lbfgs.cuda_gap_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 4.440892098500626e-16,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n8192_s65111.autograd_lbfgs.production_cpu_gap_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 1.1102230246251565e-16,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n8192_s65111.autograd_lbfgs.train_nll_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 5.551115123125783e-17,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n8192_s65111.autograd_lbfgs.held_nll_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 5.551115123125783e-17,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n8192_s65111.autograd_lbfgs.gap_lower_bound",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.autograd_lbfgs.score_conservation",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.autograd_lbfgs.row_scaling_identity",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.autograd_lbfgs.postfit_truth_tv",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-13
+      }
+    },
+    {
+      "name": "n8192_s65111.autograd_lbfgs.cuda_quality_pass_consistent",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.autograd_lbfgs.cpu_quality_pass_consistent",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.autograd_lbfgs.cpu_cuda_numerical_parity_consistent",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.autograd_lbfgs.quality_pass_consistent",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.autograd_adam.simplex",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.autograd_adam.steps_cap",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.autograd_adam.fit_wall_seconds",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.autograd_adam.weight_export_seconds",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.autograd_adam.finite_objective_scaled",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.autograd_adam.finite_gap",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.autograd_adam.registered_stopping_cause",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.autograd_adam.backward_call_accounting",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.autograd_adam.trace_shape_finite",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.autograd_adam.trace_indices",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.autograd_adam.trace_clock_order",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.autograd_adam.final_trace_loss",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-13
+      }
+    },
+    {
+      "name": "n8192_s65111.autograd_adam.final_trace_gap",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-13
+      }
+    },
+    {
+      "name": "n8192_s65111.autograd_adam.trace_gap_nonnegative",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.autograd_adam.uniform_initial_loss",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n8192_s65111.autograd_adam.uniform_initial_gap",
+      "pass": true,
+      "detail": {
+        "absolute_error": 3.9968028886505635e-15,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n8192_s65111.autograd_adam.known_thresholds",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.autograd_adam.threshold_final_consistency_0.0001",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.autograd_adam.threshold_time_0.0001",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.autograd_adam.threshold_trace_consistency_0.0001",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.autograd_adam.threshold_final_consistency_1e-06",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.autograd_adam.threshold_time_1e-06",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.autograd_adam.threshold_trace_consistency_1e-06",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.autograd_adam.threshold_final_consistency_1e-08",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.autograd_adam.threshold_time_1e-08",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.autograd_adam.threshold_trace_consistency_1e-08",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.autograd_adam.threshold_order",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.autograd_adam.terminal_threshold_is_final",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.autograd_adam.terminal_crossing_trace_time",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-12
+      }
+    },
+    {
+      "name": "n8192_s65111.autograd_adam.scaled_loss_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 2.220446049250313e-16,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n8192_s65111.autograd_adam.cuda_gap_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 1.7763568394002505e-15,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n8192_s65111.autograd_adam.production_cpu_gap_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n8192_s65111.autograd_adam.train_nll_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n8192_s65111.autograd_adam.held_nll_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 5.551115123125783e-17,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n8192_s65111.autograd_adam.gap_lower_bound",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.autograd_adam.score_conservation",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.autograd_adam.row_scaling_identity",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.autograd_adam.postfit_truth_tv",
+      "pass": true,
+      "detail": {
+        "absolute_error": 0.0,
+        "tolerance": 1e-13
+      }
+    },
+    {
+      "name": "n8192_s65111.autograd_adam.cuda_quality_pass_consistent",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.autograd_adam.cpu_quality_pass_consistent",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.autograd_adam.cpu_cuda_numerical_parity_consistent",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.autograd_adam.quality_pass_consistent",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.pairwise_train_nll_spread",
+      "pass": true,
+      "detail": {
+        "absolute_error": 5.551115123125783e-17,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n8192_s65111.cpu_slsqp_gap_replay",
+      "pass": true,
+      "detail": {
+        "absolute_error": 1.4432899320127035e-15,
+        "tolerance": 1e-10
+      }
+    },
+    {
+      "name": "n8192_s65111.cpu_slsqp_quality_consistency",
+      "pass": true
+    },
+    {
+      "name": "n8192_s65111.convex_gap_vs_observed_objectives",
+      "pass": true
+    },
+    {
+      "name": "held_reused_across_counts.s65101.times",
+      "pass": true
+    },
+    {
+      "name": "held_reused_across_counts.s65101.events",
+      "pass": true
+    },
+    {
+      "name": "held_reused_across_counts.s65101.speeds",
+      "pass": true
+    },
+    {
+      "name": "held_reused_across_counts.s65107.times",
+      "pass": true
+    },
+    {
+      "name": "held_reused_across_counts.s65107.events",
+      "pass": true
+    },
+    {
+      "name": "held_reused_across_counts.s65107.speeds",
+      "pass": true
+    },
+    {
+      "name": "held_reused_across_counts.s65111.times",
+      "pass": true
+    },
+    {
+      "name": "held_reused_across_counts.s65111.events",
+      "pass": true
+    },
+    {
+      "name": "held_reused_across_counts.s65111.speeds",
+      "pass": true
+    },
+    {
+      "name": "control_summary_two_rows",
+      "pass": true
+    },
+    {
+      "name": "control.correct.summary_structure",
+      "pass": true
+    },
+    {
+      "name": "control.wrong.summary_structure",
+      "pass": true
+    },
+    {
+      "name": "nonoverlapping_costs_fit_total_entry",
+      "pass": true
+    }
+  ],
+  "candidate_replays": [
+    {
+      "count": 2048,
+      "seed": 65101,
+      "method": "analytic_newton",
+      "weights": [
+        0.262302939670187,
+        0.4464795462977669,
+        0.2912175140320461
+      ],
+      "train": {
+        "objective_scaled": 0.6630961490827727,
+        "nll": 0.4773701136155071,
+        "gap": 1.8207657603852567e-14,
+        "gradient": [
+          -1.0000000000000182,
+          -0.999999999999995,
+          -0.9999999999999927
+        ],
+        "score_conservation_error": 4.440892098500626e-16,
+        "nll_scaling_identity_error": 0.0
+      },
+      "held_nll": 0.44689766495100475,
+      "independent_quality_pass": true,
+      "status": "qualified",
+      "time_to_quality_seconds": 0.03266649700000812,
+      "observed_fit_wall_seconds": 0.032722374999991644,
+      "right_censor_seconds": null,
+      "fit_plus_export_seconds": 0.03276389399997015
+    },
+    {
+      "count": 2048,
+      "seed": 65101,
+      "method": "mixture_em",
+      "weights": [
+        0.26230294676655,
+        0.4464795261459081,
+        0.29121752708754184
+      ],
+      "train": {
+        "objective_scaled": 0.6630961490827729,
+        "nll": 0.47737011361550735,
+        "gap": 8.471217505245932e-09,
+        "gradient": [
+          -0.9999999949223296,
+          -1.0000000084712175,
+          -0.9999999915858854
+        ],
+        "score_conservation_error": 4.440892098500626e-16,
+        "nll_scaling_identity_error": 5.551115123125783e-17
+      },
+      "held_nll": 0.44689766600586406,
+      "independent_quality_pass": true,
+      "status": "qualified",
+      "time_to_quality_seconds": 0.029749832999982573,
+      "observed_fit_wall_seconds": 0.029810005000001638,
+      "right_censor_seconds": null,
+      "fit_plus_export_seconds": 0.029854112000009536
+    },
+    {
+      "count": 2048,
+      "seed": 65101,
+      "method": "autograd_lbfgs",
+      "weights": [
+        0.2623029415596061,
+        0.4464795414690493,
+        0.2912175169713446
+      ],
+      "train": {
+        "objective_scaled": 0.6630961490827727,
+        "nll": 0.47737011361550713,
+        "gap": 2.0611481410526267e-09,
+        "gradient": [
+          -0.9999999983783617,
+          -1.0000000020611481,
+          -0.9999999983005818
+        ],
+        "score_conservation_error": 3.3306690738754696e-16,
+        "nll_scaling_identity_error": 5.551115123125783e-17
+      },
+      "held_nll": 0.44689766518756086,
+      "independent_quality_pass": true,
+      "status": "qualified",
+      "time_to_quality_seconds": 0.018451263999992307,
+      "observed_fit_wall_seconds": 0.018509939000011855,
+      "right_censor_seconds": null,
+      "fit_plus_export_seconds": 0.018556043000018008
+    },
+    {
+      "count": 2048,
+      "seed": 65101,
+      "method": "autograd_adam",
+      "weights": [
+        0.2623029413699522,
+        0.44647953684244895,
+        0.29121752178759897
+      ],
+      "train": {
+        "objective_scaled": 0.6630961490827727,
+        "nll": 0.47737011361550696,
+        "gap": 3.704737849830053e-09,
+        "gradient": [
+          -1.0000000011095216,
+          -1.0000000037047378,
+          -0.9999999933207329
+        ],
+        "score_conservation_error": 8.881784197001252e-16,
+        "nll_scaling_identity_error": 1.1102230246251565e-16
+      },
+      "held_nll": 0.4468976655856891,
+      "independent_quality_pass": true,
+      "status": "qualified",
+      "time_to_quality_seconds": 0.2889485420000142,
+      "observed_fit_wall_seconds": 0.2890091050000194,
+      "right_censor_seconds": null,
+      "fit_plus_export_seconds": 0.28905661900003565
+    },
+    {
+      "count": 2048,
+      "seed": 65107,
+      "method": "analytic_newton",
+      "weights": [
+        0.28296649895663845,
+        0.43583345570163673,
+        0.2812000453417249
+      ],
+      "train": {
+        "objective_scaled": 0.6678137556728783,
+        "nll": 0.4696411725168102,
+        "gap": 7.302480842241721e-10,
+        "gradient": [
+          -1.000000000730248,
+          -0.999999999799012,
+          -0.9999999995766768
+        ],
+        "score_conservation_error": 0.0,
+        "nll_scaling_identity_error": 0.0
+      },
+      "held_nll": 0.4702523632118595,
+      "independent_quality_pass": true,
+      "status": "qualified",
+      "time_to_quality_seconds": 0.007939149999998563,
+      "observed_fit_wall_seconds": 0.007988617000023623,
+      "right_censor_seconds": null,
+      "fit_plus_export_seconds": 0.008026414000028126
+    },
+    {
+      "count": 2048,
+      "seed": 65107,
+      "method": "mixture_em",
+      "weights": [
+        0.28296650636430215,
+        0.4358334358218756,
+        0.28120005781382224
+      ],
+      "train": {
+        "objective_scaled": 0.6678137556728784,
+        "nll": 0.46964117251681037,
+        "gap": 8.292443398616456e-09,
+        "gradient": [
+          -0.9999999954499703,
+          -1.0000000082924434,
+          -0.9999999917261144
+        ],
+        "score_conservation_error": 8.881784197001252e-16,
+        "nll_scaling_identity_error": 5.551115123125783e-17
+      },
+      "held_nll": 0.47025236421743755,
+      "independent_quality_pass": true,
+      "status": "qualified",
+      "time_to_quality_seconds": 0.028363600999995242,
+      "observed_fit_wall_seconds": 0.028411771000008912,
+      "right_censor_seconds": null,
+      "fit_plus_export_seconds": 0.028451773000000458
+    },
+    {
+      "count": 2048,
+      "seed": 65107,
+      "method": "autograd_lbfgs",
+      "weights": [
+        0.2829664992078123,
+        0.43583345624868447,
+        0.2812000445435033
+      ],
+      "train": {
+        "objective_scaled": 0.6678137556728783,
+        "nll": 0.4696411725168102,
+        "gap": 5.743445719019746e-10,
+        "gradient": [
+          -0.9999999999597228,
+          -0.9999999996555825,
+          -1.0000000005743446
+        ],
+        "score_conservation_error": 0.0,
+        "nll_scaling_identity_error": 0.0
+      },
+      "held_nll": 0.4702523631931086,
+      "independent_quality_pass": true,
+      "status": "qualified",
+      "time_to_quality_seconds": 0.018632483999994065,
+      "observed_fit_wall_seconds": 0.018683465999998816,
+      "right_censor_seconds": null,
+      "fit_plus_export_seconds": 0.018723267999973814
+    },
+    {
+      "count": 2048,
+      "seed": 65107,
+      "method": "autograd_adam",
+      "weights": [
+        0.2829664964440295,
+        0.435833465059536,
+        0.28120003849643443
+      ],
+      "train": {
+        "objective_scaled": 0.6678137556728784,
+        "nll": 0.46964117251681026,
+        "gap": 4.945914788834216e-09,
+        "gradient": [
+          -1.0000000012546744,
+          -0.9999999959942908,
+          -1.0000000049459148
+        ],
+        "score_conservation_error": 0.0,
+        "nll_scaling_identity_error": 5.551115123125783e-17
+      },
+      "held_nll": 0.47025236275761106,
+      "independent_quality_pass": true,
+      "status": "qualified",
+      "time_to_quality_seconds": 0.3087118239999995,
+      "observed_fit_wall_seconds": 0.30876690900001336,
+      "right_censor_seconds": null,
+      "fit_plus_export_seconds": 0.3088104390000126
+    },
+    {
+      "count": 2048,
+      "seed": 65111,
+      "method": "analytic_newton",
+      "weights": [
+        0.2553123268924852,
+        0.4860603809555566,
+        0.25862729215195823
+      ],
+      "train": {
+        "objective_scaled": 0.6538000393143664,
+        "nll": 0.4547795403123819,
+        "gap": 1.554312234475219e-14,
+        "gradient": [
+          -1.0000000000000155,
+          -0.999999999999994,
+          -0.9999999999999927
+        ],
+        "score_conservation_error": 8.881784197001252e-16,
+        "nll_scaling_identity_error": 0.0
+      },
+      "held_nll": 0.4698333143333535,
+      "independent_quality_pass": true,
+      "status": "qualified",
+      "time_to_quality_seconds": 0.009991019000011647,
+      "observed_fit_wall_seconds": 0.010087899000012612,
+      "right_censor_seconds": null,
+      "fit_plus_export_seconds": 0.010132959000003439
+    },
+    {
+      "count": 2048,
+      "seed": 65111,
+      "method": "mixture_em",
+      "weights": [
+        0.2553123336721869,
+        0.4860603594307938,
+        0.2586273068970194
+      ],
+      "train": {
+        "objective_scaled": 0.6538000393143664,
+        "nll": 0.45477954031238194,
+        "gap": 8.208440371859638e-09,
+        "gradient": [
+          -0.999999995077894,
+          -1.0000000082084404,
+          -0.9999999894321931
+        ],
+        "score_conservation_error": 2.220446049250313e-16,
+        "nll_scaling_identity_error": 5.551115123125783e-17
+      },
+      "held_nll": 0.46983331463918865,
+      "independent_quality_pass": true,
+      "status": "qualified",
+      "time_to_quality_seconds": 0.028916094000010162,
+      "observed_fit_wall_seconds": 0.02896315000000982,
+      "right_censor_seconds": null,
+      "fit_plus_export_seconds": 0.02900226500000258
+    },
+    {
+      "count": 2048,
+      "seed": 65111,
+      "method": "autograd_lbfgs",
+      "weights": [
+        0.25531232619041855,
+        0.4860603825396694,
+        0.25862729126991196
+      ],
+      "train": {
+        "objective_scaled": 0.6538000393143664,
+        "nll": 0.4547795403123819,
+        "gap": 8.068055112886441e-10,
+        "gradient": [
+          -1.0000000008068055,
+          -0.9999999993489751,
+          -1.0000000004270655
+        ],
+        "score_conservation_error": 6.661338147750939e-16,
+        "nll_scaling_identity_error": 0.0
+      },
+      "held_nll": 0.469833314305113,
+      "independent_quality_pass": true,
+      "status": "qualified",
+      "time_to_quality_seconds": 0.019979066999979977,
+      "observed_fit_wall_seconds": 0.02002732500000093,
+      "right_censor_seconds": null,
+      "fit_plus_export_seconds": 0.02006535300000678
+    },
+    {
+      "count": 2048,
+      "seed": 65111,
+      "method": "autograd_adam",
+      "weights": [
+        0.25531233702731826,
+        0.4860603597432511,
+        0.2586273032294305
+      ],
+      "train": {
+        "objective_scaled": 0.6538000393143666,
+        "nll": 0.45477954031238216,
+        "gap": 8.887083957631603e-09,
+        "gradient": [
+          -0.9999999875907485,
+          -1.000000008887084,
+          -0.999999995547937
+        ],
+        "score_conservation_error": 9.992007221626409e-16,
+        "nll_scaling_identity_error": 5.551115123125783e-17
+      },
+      "held_nll": 0.46983331473222045,
+      "independent_quality_pass": true,
+      "status": "qualified",
+      "time_to_quality_seconds": 0.3002582610000104,
+      "observed_fit_wall_seconds": 0.30030827600000976,
+      "right_censor_seconds": null,
+      "fit_plus_export_seconds": 0.30034842599999934
+    },
+    {
+      "count": 8192,
+      "seed": 65101,
+      "method": "analytic_newton",
+      "weights": [
+        0.25558997253786914,
+        0.4897525108788317,
+        0.25465751658329916
+      ],
+      "train": {
+        "objective_scaled": 0.652467551095954,
+        "nll": 0.470592415102573,
+        "gap": 1.9984014443252818e-15,
+        "gradient": [
+          -1.000000000000002,
+          -1.0000000000000004,
+          -0.9999999999999956
+        ],
+        "score_conservation_error": 4.440892098500626e-16,
+        "nll_scaling_identity_error": 5.551115123125783e-17
+      },
+      "held_nll": 0.4448123051079408,
+      "independent_quality_pass": true,
+      "status": "qualified",
+      "time_to_quality_seconds": 0.012536742000008871,
+      "observed_fit_wall_seconds": 0.012603037000019413,
+      "right_censor_seconds": null,
+      "fit_plus_export_seconds": 0.01264387400001965
+    },
+    {
+      "count": 8192,
+      "seed": 65101,
+      "method": "mixture_em",
+      "weights": [
+        0.25558998075961775,
+        0.48975248617782247,
+        0.2546575330625599
+      ],
+      "train": {
+        "objective_scaled": 0.6524675510959541,
+        "nll": 0.4705924151025731,
+        "gap": 9.523526189880727e-09,
+        "gradient": [
+          -0.9999999939259276,
+          -1.0000000095235262,
+          -0.9999999877808489
+        ],
+        "score_conservation_error": 2.220446049250313e-16,
+        "nll_scaling_identity_error": 5.551115123125783e-17
+      },
+      "held_nll": 0.44481230556418067,
+      "independent_quality_pass": true,
+      "status": "qualified",
+      "time_to_quality_seconds": 0.029930852999996205,
+      "observed_fit_wall_seconds": 0.029982109999991735,
+      "right_censor_seconds": null,
+      "fit_plus_export_seconds": 0.03002868400000125
+    },
+    {
+      "count": 8192,
+      "seed": 65101,
+      "method": "autograd_lbfgs",
+      "weights": [
+        0.2555899724496806,
+        0.4897525111200859,
+        0.25465751643023354
+      ],
+      "train": {
+        "objective_scaled": 0.652467551095954,
+        "nll": 0.4705924151025729,
+        "gap": 1.0543854678246589e-10,
+        "gradient": [
+          -1.0000000000763447,
+          -0.9999999999053352,
+          -1.0000000001054385
+        ],
+        "score_conservation_error": 1.3322676295501878e-15,
+        "nll_scaling_identity_error": 5.551115123125783e-17
+      },
+      "held_nll": 0.444812305103867,
+      "independent_quality_pass": true,
+      "status": "qualified",
+      "time_to_quality_seconds": 0.0219302060000075,
+      "observed_fit_wall_seconds": 0.02197975100000349,
+      "right_censor_seconds": null,
+      "fit_plus_export_seconds": 0.022018972000012127
+    },
+    {
+      "count": 8192,
+      "seed": 65101,
+      "method": "autograd_adam",
+      "weights": [
+        0.255589979737441,
+        0.48975250127139086,
+        0.2546575189911682
+      ],
+      "train": {
+        "objective_scaled": 0.652467551095954,
+        "nll": 0.470592415102573,
+        "gap": 4.541416354086891e-09,
+        "gradient": [
+          -0.9999999890046762,
+          -1.0000000045414164,
+          -1.0000000023016113
+        ],
+        "score_conservation_error": 1.887379141862766e-15,
+        "nll_scaling_identity_error": 5.551115123125783e-17
+      },
+      "held_nll": 0.44481230509140113,
+      "independent_quality_pass": true,
+      "status": "qualified",
+      "time_to_quality_seconds": 0.3359931470000106,
+      "observed_fit_wall_seconds": 0.33604710400001636,
+      "right_censor_seconds": null,
+      "fit_plus_export_seconds": 0.3360900000000129
+    },
+    {
+      "count": 8192,
+      "seed": 65107,
+      "method": "analytic_newton",
+      "weights": [
+        0.25737871295854936,
+        0.4939291002227656,
+        0.2486921868186851
+      ],
+      "train": {
+        "objective_scaled": 0.6514778808437818,
+        "nll": 0.4529443963806137,
+        "gap": 1.7763568394002505e-15,
+        "gradient": [
+          -1.0000000000000013,
+          -1.0000000000000018,
+          -0.9999999999999978
+        ],
+        "score_conservation_error": 6.661338147750939e-16,
+        "nll_scaling_identity_error": 1.1102230246251565e-16
+      },
+      "held_nll": 0.46850621189416575,
+      "independent_quality_pass": true,
+      "status": "qualified",
+      "time_to_quality_seconds": 0.01186467799999491,
+      "observed_fit_wall_seconds": 0.011912670000015169,
+      "right_censor_seconds": null,
+      "fit_plus_export_seconds": 0.011951041000003215
+    },
+    {
+      "count": 8192,
+      "seed": 65107,
+      "method": "mixture_em",
+      "weights": [
+        0.25737872111733956,
+        0.49392907483380344,
+        0.248692204048857
+      ],
+      "train": {
+        "objective_scaled": 0.6514778808437821,
+        "nll": 0.4529443963806139,
+        "gap": 9.581168525230055e-09,
+        "gradient": [
+          -0.9999999940913115,
+          -1.0000000095811685,
+          -0.9999999870858571
+        ],
+        "score_conservation_error": 4.440892098500626e-16,
+        "nll_scaling_identity_error": 0.0
+      },
+      "held_nll": 0.4685062120580471,
+      "independent_quality_pass": true,
+      "status": "qualified",
+      "time_to_quality_seconds": 0.02977354999998738,
+      "observed_fit_wall_seconds": 0.029820567999991,
+      "right_censor_seconds": null,
+      "fit_plus_export_seconds": 0.029859625999989703
+    },
+    {
+      "count": 8192,
+      "seed": 65107,
+      "method": "autograd_lbfgs",
+      "weights": [
+        0.25737871295253245,
+        0.49392910028132847,
+        0.2486921867661391
+      ],
+      "train": {
+        "objective_scaled": 0.6514778808437818,
+        "nll": 0.45294439638061357,
+        "gap": 5.241407308176349e-11,
+        "gradient": [
+          -0.9999999999860701,
+          -0.999999999980865,
+          -1.000000000052414
+        ],
+        "score_conservation_error": 1.6653345369377348e-15,
+        "nll_scaling_identity_error": 0.0
+      },
+      "held_nll": 0.4685062118939578,
+      "independent_quality_pass": true,
+      "status": "qualified",
+      "time_to_quality_seconds": 0.021874132000021973,
+      "observed_fit_wall_seconds": 0.021925913000018227,
+      "right_censor_seconds": null,
+      "fit_plus_export_seconds": 0.021967096000025776
+    },
+    {
+      "count": 8192,
+      "seed": 65107,
+      "method": "autograd_adam",
+      "weights": [
+        0.25737872301278547,
+        0.49392909138057745,
+        0.24869218560663706
+      ],
+      "train": {
+        "objective_scaled": 0.651477880843782,
+        "nll": 0.4529443963806138,
+        "gap": 8.251967997807697e-09,
+        "gradient": [
+          -0.9999999824138235,
+          -1.0000000050090332,
+          -1.000000008251968
+        ],
+        "score_conservation_error": 4.440892098500626e-16,
+        "nll_scaling_identity_error": 0.0
+      },
+      "held_nll": 0.4685062120470732,
+      "independent_quality_pass": true,
+      "status": "qualified",
+      "time_to_quality_seconds": 0.35588654499997574,
+      "observed_fit_wall_seconds": 0.3559388399999932,
+      "right_censor_seconds": null,
+      "fit_plus_export_seconds": 0.3559823629999812
+    },
+    {
+      "count": 8192,
+      "seed": 65111,
+      "method": "analytic_newton",
+      "weights": [
+        0.25883860484011656,
+        0.4935147087826921,
+        0.2476466863771913
+      ],
+      "train": {
+        "objective_scaled": 0.6533732460328532,
+        "nll": 0.4488184105183035,
+        "gap": 3.3306690738754696e-15,
+        "gradient": [
+          -1.0000000000000033,
+          -1.0000000000000027,
+          -1.000000000000002
+        ],
+        "score_conservation_error": 2.6645352591003757e-15,
+        "nll_scaling_identity_error": 1.1102230246251565e-16
+      },
+      "held_nll": 0.4699962913798439,
+      "independent_quality_pass": true,
+      "status": "qualified",
+      "time_to_quality_seconds": 0.012044488000015008,
+      "observed_fit_wall_seconds": 0.012091168000011976,
+      "right_censor_seconds": null,
+      "fit_plus_export_seconds": 0.012129369000007273
+    },
+    {
+      "count": 8192,
+      "seed": 65111,
+      "method": "mixture_em",
+      "weights": [
+        0.25883861187116386,
+        0.49351468694662953,
+        0.24764670118220666
+      ],
+      "train": {
+        "objective_scaled": 0.6533732460328534,
+        "nll": 0.4488184105183036,
+        "gap": 8.219221969696378e-09,
+        "gradient": [
+          -0.9999999949540045,
+          -1.000000008219222,
+          -0.9999999888946476
+        ],
+        "score_conservation_error": 4.440892098500626e-15,
+        "nll_scaling_identity_error": 0.0
+      },
+      "held_nll": 0.46999629152332173,
+      "independent_quality_pass": true,
+      "status": "qualified",
+      "time_to_quality_seconds": 0.030486748000015496,
+      "observed_fit_wall_seconds": 0.03053567700001736,
+      "right_censor_seconds": null,
+      "fit_plus_export_seconds": 0.030575728000030722
+    },
+    {
+      "count": 8192,
+      "seed": 65111,
+      "method": "autograd_lbfgs",
+      "weights": [
+        0.2588386047554872,
+        0.4935147082509147,
+        0.2476466869935982
+      ],
+      "train": {
+        "objective_scaled": 0.6533732460328532,
+        "nll": 0.4488184105183034,
+        "gap": 4.247695528647455e-10,
+        "gradient": [
+          -1.0000000004247696,
+          -1.0000000001402982,
+          -0.9999999992764439
+        ],
+        "score_conservation_error": 1.1102230246251565e-16,
+        "nll_scaling_identity_error": 0.0
+      },
+      "held_nll": 0.4699962913697131,
+      "independent_quality_pass": true,
+      "status": "qualified",
+      "time_to_quality_seconds": 0.019818056000019624,
+      "observed_fit_wall_seconds": 0.0198645160000126,
+      "right_censor_seconds": null,
+      "fit_plus_export_seconds": 0.0199045930000068
+    },
+    {
+      "count": 8192,
+      "seed": 65111,
+      "method": "autograd_adam",
+      "weights": [
+        0.25883861803777986,
+        0.49351469417111105,
+        0.24764668779110902
+      ],
+      "train": {
+        "objective_scaled": 0.6533732460328534,
+        "nll": 0.44881841051830373,
+        "gap": 7.60894414142399e-09,
+        "gradient": [
+          -0.9999999784448252,
+          -1.0000000074870758,
+          -1.0000000076089441
+        ],
+        "score_conservation_error": 0.0,
+        "nll_scaling_identity_error": 1.1102230246251565e-16
+      },
+      "held_nll": 0.4699962919281083,
+      "independent_quality_pass": true,
+      "status": "qualified",
+      "time_to_quality_seconds": 0.35202431000001866,
+      "observed_fit_wall_seconds": 0.3520770249999998,
+      "right_censor_seconds": null,
+      "fit_plus_export_seconds": 0.35212060000000633
+    }
+  ],
+  "cpu_reference_replays": [
+    {
+      "count": 2048,
+      "seed": 65101,
+      "weights": [
+        0.2623029377417078,
+        0.4464795556167095,
+        0.2912175066415827
+      ],
+      "train": {
+        "objective_scaled": 0.6630961490827727,
+        "nll": 0.4773701136155071,
+        "gap": 6.158554111124204e-09,
+        "gradient": [
+          -0.9999999994490605,
+          -0.9999999963067382,
+          -1.0000000061585541
+        ],
+        "score_conservation_error": 2.220446049250313e-16,
+        "nll_scaling_identity_error": 0.0
+      },
+      "reported_cpu_seconds": 0.014240782000001673,
+      "included_in_cuda_speed_ratios": false
+    },
+    {
+      "count": 2048,
+      "seed": 65107,
+      "weights": [
+        0.2829664706401629,
+        0.4358334213768331,
+        0.28120010798300404
+      ],
+      "train": {
+        "objective_scaled": 0.667813755672882,
+        "nll": 0.46964117251681403,
+        "gap": 7.435012339129798e-08,
+        "gradient": [
+          -1.0000000743501234,
+          -1.0000000063068664,
+          -0.9999999154078034
+        ],
+        "score_conservation_error": 4.440892098500626e-16,
+        "nll_scaling_identity_error": 5.551115123125783e-17
+      },
+      "reported_cpu_seconds": 0.0028602630000023055,
+      "included_in_cuda_speed_ratios": false
+    },
+    {
+      "count": 2048,
+      "seed": 65111,
+      "weights": [
+        0.2553123103735663,
+        0.4860603615198905,
+        0.25862732810654315
+      ],
+      "train": {
+        "objective_scaled": 0.6538000393143676,
+        "nll": 0.4547795403123831,
+        "gap": 4.5107928059451297e-08,
+        "gradient": [
+          -1.000000045107928,
+          -1.0000000021815922,
+          -0.999999951370201
+        ],
+        "score_conservation_error": 1.1102230246251565e-16,
+        "nll_scaling_identity_error": 0.0
+      },
+      "reported_cpu_seconds": 0.002801211000019066,
+      "included_in_cuda_speed_ratios": false
+    },
+    {
+      "count": 8192,
+      "seed": 65101,
+      "weights": [
+        0.2555899748472536,
+        0.48975250886799104,
+        0.2546575162847553
+      ],
+      "train": {
+        "objective_scaled": 0.6524675510959541,
+        "nll": 0.470592415102573,
+        "gap": 1.8963906001090436e-09,
+        "gradient": [
+          -0.9999999959674403,
+          -1.0000000011184218,
+          -1.0000000018963906
+        ],
+        "score_conservation_error": 1.887379141862766e-15,
+        "nll_scaling_identity_error": 5.551115123125783e-17
+      },
+      "reported_cpu_seconds": 0.008981310999985226,
+      "included_in_cuda_speed_ratios": false
+    },
+    {
+      "count": 8192,
+      "seed": 65107,
+      "weights": [
+        0.25737871665753403,
+        0.493929096836123,
+        0.24869218650634298
+      ],
+      "train": {
+        "objective_scaled": 0.6514778808437819,
+        "nll": 0.45294439638061357,
+        "gap": 2.8921089967326452e-09,
+        "gradient": [
+          -0.9999999935913135,
+          -1.0000000018832942,
+          -1.000000002892109
+        ],
+        "score_conservation_error": 7.771561172376096e-16,
+        "nll_scaling_identity_error": 1.1102230246251565e-16
+      },
+      "reported_cpu_seconds": 0.0061405649999812795,
+      "included_in_cuda_speed_ratios": false
+    },
+    {
+      "count": 8192,
+      "seed": 65111,
+      "weights": [
+        0.2588386081778454,
+        0.4935147057072743,
+        0.24764668611488044
+      ],
+      "train": {
+        "objective_scaled": 0.6533732460328532,
+        "nll": 0.44881841051830335,
+        "gap": 2.5930662062023657e-09,
+        "gradient": [
+          -0.9999999942646425,
+          -1.000000001706872,
+          -1.0000000025930662
+        ],
+        "score_conservation_error": 1.1102230246251565e-15,
+        "nll_scaling_identity_error": 5.551115123125783e-17
+      },
+      "reported_cpu_seconds": 0.006129334000007702,
+      "included_in_cuda_speed_ratios": false
+    }
+  ],
+  "paired_cuda_timing": {
+    "mixture_em": {
+      "qualified_pairs": [
+        {
+          "count": 2048,
+          "seed": 65101,
+          "analytic_newton_seconds": 0.03266649700000812,
+          "baseline_seconds": 0.029749832999982573,
+          "baseline_divided_by_newton": 0.9107139036051272
+        },
+        {
+          "count": 2048,
+          "seed": 65107,
+          "analytic_newton_seconds": 0.007939149999998563,
+          "baseline_seconds": 0.028363600999995242,
+          "baseline_divided_by_newton": 3.572624399337508
+        },
+        {
+          "count": 2048,
+          "seed": 65111,
+          "analytic_newton_seconds": 0.009991019000011647,
+          "baseline_seconds": 0.028916094000010162,
+          "baseline_divided_by_newton": 2.8942086888210756
+        },
+        {
+          "count": 8192,
+          "seed": 65101,
+          "analytic_newton_seconds": 0.012536742000008871,
+          "baseline_seconds": 0.029930852999996205,
+          "baseline_divided_by_newton": 2.3874506630171557
+        },
+        {
+          "count": 8192,
+          "seed": 65107,
+          "analytic_newton_seconds": 0.01186467799999491,
+          "baseline_seconds": 0.02977354999998738,
+          "baseline_divided_by_newton": 2.50942756305735
+        },
+        {
+          "count": 8192,
+          "seed": 65111,
+          "analytic_newton_seconds": 0.012044488000015008,
+          "baseline_seconds": 0.030486748000015496,
+          "baseline_divided_by_newton": 2.5311784112348743
+        }
+      ],
+      "excluded_pairs": [],
+      "median_paired_ratio": 2.5203029871461125,
+      "denominator": 6,
+      "timing_scope": "recorded first common-gap crossing; shared setup and export excluded; one run per panel"
+    },
+    "autograd_lbfgs": {
+      "qualified_pairs": [
+        {
+          "count": 2048,
+          "seed": 65101,
+          "analytic_newton_seconds": 0.03266649700000812,
+          "baseline_seconds": 0.018451263999992307,
+          "baseline_divided_by_newton": 0.5648375459415719
+        },
+        {
+          "count": 2048,
+          "seed": 65107,
+          "analytic_newton_seconds": 0.007939149999998563,
+          "baseline_seconds": 0.018632483999994065,
+          "baseline_divided_by_newton": 2.346911697095714
+        },
+        {
+          "count": 2048,
+          "seed": 65111,
+          "analytic_newton_seconds": 0.009991019000011647,
+          "baseline_seconds": 0.019979066999979977,
+          "baseline_divided_by_newton": 1.9997026329303034
+        },
+        {
+          "count": 8192,
+          "seed": 65101,
+          "analytic_newton_seconds": 0.012536742000008871,
+          "baseline_seconds": 0.0219302060000075,
+          "baseline_divided_by_newton": 1.7492747318236255
+        },
+        {
+          "count": 8192,
+          "seed": 65107,
+          "analytic_newton_seconds": 0.01186467799999491,
+          "baseline_seconds": 0.021874132000021973,
+          "baseline_divided_by_newton": 1.8436346945135262
+        },
+        {
+          "count": 8192,
+          "seed": 65111,
+          "analytic_newton_seconds": 0.012044488000015008,
+          "baseline_seconds": 0.019818056000019624,
+          "baseline_divided_by_newton": 1.6454046033334857
+        }
+      ],
+      "excluded_pairs": [],
+      "median_paired_ratio": 1.796454713168576,
+      "denominator": 6,
+      "timing_scope": "recorded first common-gap crossing; shared setup and export excluded; one run per panel"
+    },
+    "autograd_adam": {
+      "qualified_pairs": [
+        {
+          "count": 2048,
+          "seed": 65101,
+          "analytic_newton_seconds": 0.03266649700000812,
+          "baseline_seconds": 0.2889485420000142,
+          "baseline_divided_by_newton": 8.84540947258417
+        },
+        {
+          "count": 2048,
+          "seed": 65107,
+          "analytic_newton_seconds": 0.007939149999998563,
+          "baseline_seconds": 0.3087118239999995,
+          "baseline_divided_by_newton": 38.88474509236573
+        },
+        {
+          "count": 2048,
+          "seed": 65111,
+          "analytic_newton_seconds": 0.009991019000011647,
+          "baseline_seconds": 0.3002582610000104,
+          "baseline_divided_by_newton": 30.05281653449567
+        },
+        {
+          "count": 8192,
+          "seed": 65101,
+          "analytic_newton_seconds": 0.012536742000008871,
+          "baseline_seconds": 0.3359931470000106,
+          "baseline_divided_by_newton": 26.800674928125094
+        },
+        {
+          "count": 8192,
+          "seed": 65107,
+          "analytic_newton_seconds": 0.01186467799999491,
+          "baseline_seconds": 0.35588654499997574,
+          "baseline_divided_by_newton": 29.99546595365912
+        },
+        {
+          "count": 8192,
+          "seed": 65111,
+          "analytic_newton_seconds": 0.012044488000015008,
+          "baseline_seconds": 0.35202431000001866,
+          "baseline_divided_by_newton": 29.22700491706912
+        }
+      ],
+      "excluded_pairs": [],
+      "median_paired_ratio": 29.611235435364122,
+      "denominator": 6,
+      "timing_scope": "recorded first common-gap crossing; shared setup and export excluded; one run per panel"
+    }
+  },
+  "input_hashes": {
+    "result.json": "e1b47060984aed17fad8059face4624ce8a222bb8b8c2d5d3dcf75e454fd7ed7",
+    "observations.npz": "eeb484be33aff34cd43c9bdeaa189bc11106f3d524a58c80f863f6894331548e"
+  },
+  "panels": {
+    "n2048_s65101": {
+      "candidate_nll_spread": 3.885780586188048e-16,
+      "best_observed_train_nll": 0.47737011361550696
+    },
+    "n2048_s65107": {
+      "candidate_nll_spread": 1.6653345369377348e-16,
+      "best_observed_train_nll": 0.4696411725168102
+    },
+    "n2048_s65111": {
+      "candidate_nll_spread": 2.7755575615628914e-16,
+      "best_observed_train_nll": 0.4547795403123819
+    },
+    "n8192_s65101": {
+      "candidate_nll_spread": 2.220446049250313e-16,
+      "best_observed_train_nll": 0.4705924151025729
+    },
+    "n8192_s65107": {
+      "candidate_nll_spread": 3.3306690738754696e-16,
+      "best_observed_train_nll": 0.45294439638061357
+    },
+    "n8192_s65111": {
+      "candidate_nll_spread": 3.3306690738754696e-16,
+      "best_observed_train_nll": 0.44881841051830335
+    }
+  },
+  "support_control_status": "summary_structure_only_original_arrays_and_traces_absent",
+  "quality_by_method": {
+    "analytic_newton": {
+      "independently_qualified": 6,
+      "total": 6
+    },
+    "mixture_em": {
+      "independently_qualified": 6,
+      "total": 6
+    },
+    "autograd_lbfgs": {
+      "independently_qualified": 6,
+      "total": 6
+    },
+    "autograd_adam": {
+      "independently_qualified": 6,
+      "total": 6
+    }
+  },
+  "cost_records": {
+    "import_seconds": 7.9731604940000125,
+    "gpu_init_seconds": 0.3456782970000063,
+    "warmup_seconds": 5.821549417999989,
+    "total_entry_wall_seconds_through_archive": 16.974856619000008,
+    "panels": [
+      {
+        "count": 2048,
+        "seed": 65101,
+        "prep_seconds": 0.014306253999990304,
+        "host_to_cuda_seconds": 0.0009530270000084329,
+        "cpu_slsqp_seconds": 0.014240782000001673
+      },
+      {
+        "count": 2048,
+        "seed": 65107,
+        "prep_seconds": 0.002658795000002101,
+        "host_to_cuda_seconds": 0.00014694999998710045,
+        "cpu_slsqp_seconds": 0.0028602630000023055
+      },
+      {
+        "count": 2048,
+        "seed": 65111,
+        "prep_seconds": 0.0027202720000047975,
+        "host_to_cuda_seconds": 0.0001396149999948193,
+        "cpu_slsqp_seconds": 0.002801211000019066
+      },
+      {
+        "count": 8192,
+        "seed": 65101,
+        "prep_seconds": 0.004979273000003559,
+        "host_to_cuda_seconds": 0.00017090899999061548,
+        "cpu_slsqp_seconds": 0.008981310999985226
+      },
+      {
+        "count": 8192,
+        "seed": 65107,
+        "prep_seconds": 0.004871488999981466,
+        "host_to_cuda_seconds": 0.00017428199998903438,
+        "cpu_slsqp_seconds": 0.0061405649999812795
+      },
+      {
+        "count": 8192,
+        "seed": 65111,
+        "prep_seconds": 0.004274468000005527,
+        "host_to_cuda_seconds": 0.00018069899999773043,
+        "cpu_slsqp_seconds": 0.006129334000007702
+      }
+    ],
+    "nonoverlapping_accounted_seconds": 16.54618121900012,
+    "unattributed_entry_seconds": 0.42867539999988935
+  },
+  "failed_checks": [],
+  "artifact_validation_pass": true,
+  "status": "accepted_with_stated_scope_limits"
+}

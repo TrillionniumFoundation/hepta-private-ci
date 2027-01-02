@@ -79,6 +79,11 @@ codex_rust_crate(
         "@platforms//os:macos": 1,
         "//conditions:default": 0,
     }),
+    # Keep source-built helpers available to the unit-test executable.
+    unit_test_extra_binaries = [
+        "//codex-rs/cli:codex",
+        "//codex-rs/code-mode-host:codex-code-mode-host",
+    ],
     unit_test_timeout = "long",
 )
 

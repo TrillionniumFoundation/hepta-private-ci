@@ -98,7 +98,7 @@ async fn websocket_upgrade_preserves_a_buffered_client_frame() -> Result<()> {
             let mut request = read_http_request(&listener).await?;
             assert!(!request.reader.fill_buf().await?.is_empty());
             let mut websocket = accept_async(HandshakeStream {
-                request: Cursor::new(request.raw),
+                request: Cursor::new(request.wire_bytes),
                 reader: request.reader,
             })
             .await?;

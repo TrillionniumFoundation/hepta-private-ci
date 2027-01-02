@@ -94,11 +94,20 @@ fn advance_with(
     } else {
         states.get(occurrence_key).copied()
     };
+    // The typed Notes fence proof admits only the existing native rejection
+    // from a real Indeterminate state. Other states keep the invalid-kind
+    // encoding, and duplicate tracking retains the original journal kind.
+    let wire_kind =
+        if kind == "notes_fence_excluded" && current == Some(LocalOutcomeState::Indeterminate) {
+            kind_code("reconcile_rejected")
+        } else {
+            kind_code(kind)
+        };
     let words = [
         1,
         u64::from(current.is_some()),
         current.map_or(0, state_code),
-        kind_code(kind),
+        wire_kind,
         u64::from(duplicate),
     ];
     match execute_with(words, invoke)? {

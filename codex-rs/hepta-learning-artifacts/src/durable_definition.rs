@@ -24,6 +24,7 @@ use crate::CellDefinitionPublicationReceiptV1;
 use crate::CellDefinitionRegistrySnapshotV1;
 use crate::DefinitionPublicationDispositionV1;
 use crate::ProductionOwnerError;
+use crate::snapshot_directory::sync_parent;
 
 const MAGIC: &[u8] = b"HEPTA-CELL-DEFINITION-SNAPSHOT-V1\0";
 const MAX_RECORDS: usize = 16_384;
@@ -33,9 +34,10 @@ const MAX_FILE_BYTES: u64 = 128 * 1024 * 1024;
 #[derive(Debug)]
 pub enum DurableDefinitionOwnerError {
     Io(std::io::Error),
-    /// A replacement or initial publication may have reached the filesystem.
-    /// Reopen under the existing writer lease before attempting another write.
+    /// A persistence step did not confirm a durable terminal result.
     Indeterminate(std::io::Error),
+    /// This handle cannot publish after an unresolved persistence result.
+    RecoveryRequired,
     InvalidSnapshot(&'static str),
     InvalidField(String),
     PredecessorMismatch {
@@ -69,35 +71,47 @@ impl From<ProductionOwnerError> for DurableDefinitionOwnerError {
 /// is fully verified before this function returns. The caller must retain its
 /// single-writer lease and a pre-existing, durable parent directory. Directory
 /// open/sync errors are never treated as a successful durable publication.
-#[derive(Clone, Debug)]
+#[derive(Debug)]
 pub struct DurableCellDefinitionOwnerV1 {
     path: PathBuf,
     owner: CellDefinitionOwnerV1,
+    recovery_required: bool,
 }
 
 impl DurableCellDefinitionOwnerV1 {
     pub fn open(path: impl AsRef<Path>) -> Result<Self, DurableDefinitionOwnerError> {
         let path = path.as_ref().to_path_buf();
         reject_symlink(&path)?;
-        if !path.exists() {
-            let directory = open_parent_directory(&path)?;
-            let mut file = fs::OpenOptions::new()
-                .create_new(true)
-                .write(true)
-                .open(&path)?;
-            file.write_all(MAGIC)
-                .map_err(DurableDefinitionOwnerError::Indeterminate)?;
-            file.write_all(&0_u32.to_be_bytes())
-                .map_err(DurableDefinitionOwnerError::Indeterminate)?;
-            file.sync_all()
-                .map_err(DurableDefinitionOwnerError::Indeterminate)?;
-            directory
-                .sync_all()
-                .map_err(DurableDefinitionOwnerError::Indeterminate)?;
+        // Fail before initialization if this filesystem cannot synchronize its directory.
+        sync_parent(&path)?;
+        match fs::OpenOptions::new()
+            .create_new(/*create_new*/ true)
+            .write(/*write*/ true)
+            .open(&path)
+        {
+            Ok(mut file) => {
+                file.write_all(MAGIC)
+                    .and_then(|()| file.write_all(&0_u32.to_be_bytes()))
+                    .and_then(|()| file.sync_all())
+                    .map_err(DurableDefinitionOwnerError::Indeterminate)?;
+            }
+            Err(error) if error.kind() == std::io::ErrorKind::AlreadyExists => {}
+            Err(error) => return Err(error.into()),
         }
-        let bytes = read_snapshot(&path)?;
+        let (file, bytes) = read_snapshot_file(&path, true)?;
         let owner = decode_snapshot(&bytes)?;
-        Ok(Self { path, owner })
+        file.sync_all()
+            .map_err(DurableDefinitionOwnerError::Indeterminate)?;
+        sync_parent(&path).map_err(DurableDefinitionOwnerError::Indeterminate)?;
+        Ok(Self {
+            path,
+            owner,
+            recovery_required: false,
+        })
+    }
+
+    pub fn recovery_required(&self) -> bool {
+        self.recovery_required
     }
 
     pub fn publish(
@@ -115,6 +129,9 @@ impl DurableCellDefinitionOwnerV1 {
         definition: CellDefinitionV2,
         expected_head_digest: Digest32,
     ) -> Result<CellDefinitionPublicationReceiptV1, DurableDefinitionOwnerError> {
+        if self.recovery_required {
+            return Err(DurableDefinitionOwnerError::RecoveryRequired);
+        }
         let actual_memory_head = self.owner.head_digest();
         if actual_memory_head != expected_head_digest {
             return Err(DurableDefinitionOwnerError::PredecessorMismatch {
@@ -127,22 +144,30 @@ impl DurableCellDefinitionOwnerV1 {
         let mut candidate = self.owner.clone();
         let receipt = candidate.publish(definition)?;
         if receipt.disposition == DefinitionPublicationDispositionV1::Appended {
-            persist_snapshot_if_head(&self.path, &candidate, expected_head_digest)?;
+            let result = persist_snapshot_if_head(&self.path, &candidate, expected_head_digest);
+            if matches!(&result, Err(DurableDefinitionOwnerError::Indeterminate(_))) {
+                self.recovery_required = true;
+            }
+            result?;
             self.owner = candidate;
         } else {
-            // A replay after an indeterminate replacement must confirm both
-            // the file and its directory before returning the receipt.
-            let directory = open_parent_directory(&self.path)?;
-            fs::OpenOptions::new()
-                .read(true)
-                // FlushFileBuffers requires a writable handle on Windows.
-                .write(cfg!(windows))
-                .open(&self.path)?
-                .sync_all()
-                .map_err(DurableDefinitionOwnerError::Indeterminate)?;
-            directory
-                .sync_all()
-                .map_err(DurableDefinitionOwnerError::Indeterminate)?;
+            // Replays confirm the file and directory before acknowledging durability.
+            let result = (|| -> Result<(), DurableDefinitionOwnerError> {
+                let directory = open_parent_directory(&self.path)?;
+                fs::OpenOptions::new()
+                    .read(true)
+                    .write(cfg!(windows))
+                    .open(&self.path)?
+                    .sync_all()
+                    .map_err(DurableDefinitionOwnerError::Indeterminate)?;
+                directory
+                    .sync_all()
+                    .map_err(DurableDefinitionOwnerError::Indeterminate)
+            })();
+            if matches!(&result, Err(DurableDefinitionOwnerError::Indeterminate(_))) {
+                self.recovery_required = true;
+            }
+            result?;
         }
         Ok(receipt)
     }
@@ -183,8 +208,18 @@ fn reject_symlink(path: &Path) -> Result<(), DurableDefinitionOwnerError> {
 }
 
 fn read_snapshot(path: &Path) -> Result<Vec<u8>, DurableDefinitionOwnerError> {
+    read_snapshot_file(path, false).map(|(_, bytes)| bytes)
+}
+
+fn read_snapshot_file(
+    path: &Path,
+    recover: bool,
+) -> Result<(File, Vec<u8>), DurableDefinitionOwnerError> {
     reject_symlink(path)?;
-    let file = File::open(path)?;
+    let mut file = fs::OpenOptions::new()
+        .read(true)
+        .write(recover)
+        .open(path)?;
     let metadata = file.metadata()?;
     if !metadata.is_file() || metadata.len() > MAX_FILE_BYTES {
         return Err(DurableDefinitionOwnerError::InvalidSnapshot(
@@ -192,13 +227,15 @@ fn read_snapshot(path: &Path) -> Result<Vec<u8>, DurableDefinitionOwnerError> {
         ));
     }
     let mut bytes = Vec::with_capacity(metadata.len() as usize);
-    file.take(MAX_FILE_BYTES + 1).read_to_end(&mut bytes)?;
+    Read::by_ref(&mut file)
+        .take(MAX_FILE_BYTES + 1)
+        .read_to_end(&mut bytes)?;
     if bytes.len() as u64 > MAX_FILE_BYTES {
         return Err(DurableDefinitionOwnerError::InvalidSnapshot(
             "snapshot too large",
         ));
     }
-    Ok(bytes)
+    Ok((file, bytes))
 }
 
 fn open_parent_directory(path: &Path) -> Result<File, DurableDefinitionOwnerError> {
@@ -215,7 +252,7 @@ fn open_parent_directory(path: &Path) -> Result<File, DurableDefinitionOwnerErro
         fs::OpenOptions::new()
             .read(true)
             .write(true)
-            .custom_flags(0x0200_0000) // FILE_FLAG_BACKUP_SEMANTICS
+            .custom_flags(0x0200_0000 | 0x0020_0000) // FILE_FLAG_BACKUP_SEMANTICS
             .open(parent)?
     };
     #[cfg(not(windows))]
@@ -224,6 +261,15 @@ fn open_parent_directory(path: &Path) -> Result<File, DurableDefinitionOwnerErro
         return Err(DurableDefinitionOwnerError::InvalidSnapshot(
             "snapshot parent is not a directory",
         ));
+    }
+    #[cfg(windows)]
+    {
+        use std::os::windows::fs::MetadataExt;
+        if directory.metadata()?.file_attributes() & 0x0000_0400 != 0 {
+            return Err(DurableDefinitionOwnerError::InvalidSnapshot(
+                "snapshot parent is a reparse point",
+            ));
+        }
     }
     Ok(directory)
 }
@@ -268,16 +314,18 @@ fn persist_snapshot_with_sync(
     let temp = path.with_extension("snapshot.tmp");
     reject_symlink(&temp)?;
     let bytes = encode_snapshot(owner.records())?;
-    let mut file = fs::OpenOptions::new()
-        .create_new(true)
-        .write(true)
-        .open(&temp)?;
-    file.write_all(&bytes)?;
-    file.sync_all()?;
-    drop(file);
-    fs::rename(&temp, path).map_err(DurableDefinitionOwnerError::Indeterminate)?;
-    sync_directory(&directory).map_err(DurableDefinitionOwnerError::Indeterminate)?;
-    Ok(())
+    let result = (|| -> std::io::Result<()> {
+        let mut file = fs::OpenOptions::new()
+            .create_new(true)
+            .write(true)
+            .open(&temp)?;
+        file.write_all(&bytes)?;
+        file.sync_all()?;
+        drop(file);
+        fs::rename(&temp, path)?;
+        sync_directory(&directory)
+    })();
+    result.map_err(DurableDefinitionOwnerError::Indeterminate)
 }
 
 #[path = "durable_definition_codec.rs"]

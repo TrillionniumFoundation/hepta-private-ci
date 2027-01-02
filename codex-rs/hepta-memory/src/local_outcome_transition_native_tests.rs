@@ -100,3 +100,102 @@ fn valid_but_wrong_successors_and_corruption_codes_are_boundary_errors() {
         });
     }
 }
+
+#[test]
+fn typed_notes_fence_uses_native_rejection_only_from_indeterminate() {
+    for current in [
+        None,
+        Some(LocalOutcomeState::Queued),
+        Some(LocalOutcomeState::Indeterminate),
+        Some(LocalOutcomeState::Committed),
+        Some(LocalOutcomeState::Rejected),
+        Some(LocalOutcomeState::RolledBack),
+    ] {
+        for duplicate in [false, true] {
+            let mut states =
+                BTreeMap::from([("untouched".to_string(), LocalOutcomeState::Committed)]);
+            if let Some(current) = current {
+                states.insert("key".to_string(), current);
+            }
+            let before = states.clone();
+            let pair = ("key".to_string(), "notes_fence_excluded".to_string());
+            let mut seen = BTreeSet::new();
+            if duplicate {
+                seen.insert(pair.clone());
+            }
+            let result = advance(&mut states, &mut seen, "key", "notes_fence_excluded");
+            if !duplicate && current == Some(LocalOutcomeState::Indeterminate) {
+                assert!(result.is_ok());
+                let mut expected = before;
+                expected.insert("key".to_string(), LocalOutcomeState::Rejected);
+                assert_eq!(states, expected);
+            } else {
+                assert!(matches!(result, Err(LocalLeaseOutboxError::Corrupt(_))));
+                assert_eq!(states, before);
+            }
+            assert!(seen.contains(&pair));
+        }
+    }
+}
+
+#[test]
+fn typed_notes_fence_invalid_native_reply_never_supplies_a_rust_result() {
+    let mut states = BTreeMap::from([("key".to_string(), LocalOutcomeState::Indeterminate)]);
+    let before = states.clone();
+    let mut seen = BTreeSet::new();
+    let result = advance_with(
+        &mut states,
+        &mut seen,
+        "key",
+        "notes_fence_excluded",
+        |source, output, _| {
+            assert_eq!(&source[16..24], &1_u64.to_le_bytes());
+            assert_eq!(&source[24..32], &3_u64.to_le_bytes());
+            encoded_reply(source, output, [1, 0, 2, 0]);
+            Ok(OUTPUT_BYTES as u32)
+        },
+    );
+    assert!(matches!(
+        result,
+        Err(LocalLeaseOutboxError::Store(
+            CognitiveStoreError::NativeBoundary(_)
+        ))
+    ));
+    assert_eq!(states, before);
+    assert!(seen.contains(&("key".to_string(), "notes_fence_excluded".to_string())));
+}
+
+#[test]
+fn retirement_metadata_requires_committed_once_and_never_changes_outcome() {
+    for current in [
+        None,
+        Some(LocalOutcomeState::Queued),
+        Some(LocalOutcomeState::Indeterminate),
+        Some(LocalOutcomeState::Committed),
+        Some(LocalOutcomeState::Rejected),
+        Some(LocalOutcomeState::RolledBack),
+    ] {
+        for duplicate in [false, true] {
+            let mut states =
+                BTreeMap::from([("untouched".to_string(), LocalOutcomeState::Committed)]);
+            if let Some(current) = current {
+                states.insert("key".to_string(), current);
+            }
+            let before = states.clone();
+            let kind = super::super::retirement_ack::RETIREMENT_ACK_KIND;
+            let pair = ("key".to_string(), kind.to_string());
+            let mut seen = BTreeSet::new();
+            if duplicate {
+                seen.insert(pair.clone());
+            }
+            let result = super::super::advance_outcome_state(&mut states, &mut seen, "key", kind);
+            if !duplicate && current == Some(LocalOutcomeState::Committed) {
+                assert!(result.is_ok());
+            } else {
+                assert!(matches!(result, Err(LocalLeaseOutboxError::Corrupt(_))));
+            }
+            assert_eq!(states, before);
+            assert!(seen.contains(&pair));
+        }
+    }
+}

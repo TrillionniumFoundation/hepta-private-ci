@@ -53,7 +53,6 @@ use std::fs;
 use std::fs::FileTimes;
 use std::fs::OpenOptions;
 use std::path::Path;
-use tempfile::TempDir;
 use tokio::time::timeout;
 use uuid::Uuid;
 
@@ -232,7 +231,7 @@ fn set_rollout_cwd(path: &Path, cwd: &Path) -> Result<()> {
 
 #[tokio::test]
 async fn thread_list_basic_empty() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     create_minimal_config(codex_home.path())?;
 
     let mut mcp = init_mcp(codex_home.path()).await?;
@@ -262,7 +261,7 @@ async fn thread_list_reports_system_error_idle_flag_after_failed_turn() -> Resul
     ];
     let server = create_mock_responses_server_sequence(responses).await;
 
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     create_runtime_config(codex_home.path(), &server.uri())?;
     let mut mcp = init_mcp(codex_home.path()).await?;
 
@@ -351,7 +350,7 @@ fn create_runtime_config(codex_home: &std::path::Path, server_uri: &str) -> std:
 
 #[tokio::test]
 async fn thread_list_pagination_next_cursor_none_on_last_page() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     create_minimal_config(codex_home.path())?;
 
     // Create three rollouts so we can paginate with limit=2.
@@ -443,7 +442,7 @@ async fn thread_list_pagination_next_cursor_none_on_last_page() -> Result<()> {
 
 #[tokio::test]
 async fn thread_list_respects_provider_filter() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     create_minimal_config(codex_home.path())?;
 
     // Create rollouts under two providers.
@@ -497,7 +496,7 @@ async fn thread_list_respects_provider_filter() -> Result<()> {
 
 #[tokio::test]
 async fn thread_list_respects_cwd_filters() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     create_minimal_config(codex_home.path())?;
 
     let first_filtered_id = create_fake_rollout(
@@ -584,7 +583,7 @@ async fn thread_list_respects_cwd_filters() -> Result<()> {
 
 #[tokio::test]
 async fn thread_list_respects_search_term_filter() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     std::fs::write(
         codex_home.path().join("config.toml"),
         r#"
@@ -688,7 +687,7 @@ sqlite = true
 
 #[tokio::test]
 async fn thread_search_returns_content_matches() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     create_minimal_config(codex_home.path())?;
 
     let older_match = create_fake_rollout(
@@ -828,7 +827,7 @@ async fn thread_search_returns_content_matches() -> Result<()> {
 
 #[tokio::test]
 async fn thread_search_matches_json_escaped_content() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     create_minimal_config(codex_home.path())?;
 
     let search_term = r#"quoted "needle" \ path"#;
@@ -865,7 +864,7 @@ async fn thread_search_matches_json_escaped_content() -> Result<()> {
 
 #[tokio::test]
 async fn thread_search_filters_by_source_kind() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     create_minimal_config(codex_home.path())?;
 
     let cli_id = create_fake_rollout(
@@ -913,7 +912,7 @@ async fn thread_search_filters_by_source_kind() -> Result<()> {
 
 #[tokio::test]
 async fn thread_list_state_db_only_returns_sqlite_without_jsonl_repair() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     std::fs::write(
         codex_home.path().join("config.toml"),
         r#"
@@ -1038,7 +1037,7 @@ sqlite = true
 
 #[tokio::test]
 async fn thread_list_relation_filters_read_spawn_graph_from_state_db() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     create_minimal_config(codex_home.path())?;
     let mut mcp = init_mcp(codex_home.path()).await?;
     let parent_id = ThreadId::new();
@@ -1191,7 +1190,7 @@ async fn thread_list_relation_filters_read_spawn_graph_from_state_db() -> Result
 
 #[tokio::test]
 async fn thread_list_relation_filters_reject_invalid_requests() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     create_minimal_config(codex_home.path())?;
     let mut mcp = init_mcp(codex_home.path()).await?;
     let request_id = mcp
@@ -1254,7 +1253,7 @@ async fn thread_list_relation_filters_reject_invalid_requests() -> Result<()> {
 
 #[tokio::test]
 async fn thread_list_empty_source_kinds_defaults_to_interactive_only() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     create_minimal_config(codex_home.path())?;
 
     let cli_id = create_fake_rollout(
@@ -1301,7 +1300,7 @@ async fn thread_list_empty_source_kinds_defaults_to_interactive_only() -> Result
 #[tokio::test]
 async fn thread_list_reports_loaded_subagent_direct_input_capability() -> Result<()> {
     let server = create_mock_responses_server_repeating_assistant("Done").await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     MockResponsesConfig::new(&server.uri())
         .disable_feature(Feature::MultiAgentV2)
         .enable_feature(Feature::Collab)
@@ -1533,7 +1532,7 @@ async fn thread_list_reports_loaded_subagent_direct_input_capability() -> Result
 
 #[tokio::test]
 async fn thread_list_filters_by_source_kind_subagent_thread_spawn() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     create_minimal_config(codex_home.path())?;
 
     let cli_id = create_fake_rollout(
@@ -1588,7 +1587,7 @@ async fn thread_list_filters_by_source_kind_subagent_thread_spawn() -> Result<()
 
 #[tokio::test]
 async fn thread_list_filters_by_subagent_variant() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     create_minimal_config(codex_home.path())?;
 
     let parent_thread_id = ThreadId::from_string(&Uuid::new_v4().to_string())?;
@@ -1705,7 +1704,7 @@ async fn thread_list_filters_by_subagent_variant() -> Result<()> {
 
 #[tokio::test]
 async fn thread_list_fetches_until_limit_or_exhausted() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     create_minimal_config(codex_home.path())?;
 
     // Newest 16 conversations belong to a different provider; the older 8 are the
@@ -1769,7 +1768,7 @@ async fn thread_list_fetches_until_limit_or_exhausted() -> Result<()> {
 
 #[tokio::test]
 async fn thread_list_enforces_max_limit() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     create_minimal_config(codex_home.path())?;
 
     create_fake_rollouts(
@@ -1819,7 +1818,7 @@ async fn thread_list_enforces_max_limit() -> Result<()> {
 
 #[tokio::test]
 async fn thread_list_stops_when_not_enough_filtered_results_exist() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     create_minimal_config(codex_home.path())?;
 
     // Only the last 7 conversations match the provider filter; we ask for 10 to
@@ -1882,7 +1881,7 @@ async fn thread_list_stops_when_not_enough_filtered_results_exist() -> Result<()
 
 #[tokio::test]
 async fn thread_list_includes_git_info() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     create_minimal_config(codex_home.path())?;
 
     let git_info = CoreGitInfo {
@@ -1930,7 +1929,7 @@ async fn thread_list_includes_git_info() -> Result<()> {
 
 #[tokio::test]
 async fn thread_list_default_sorts_by_created_at() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     create_minimal_config(codex_home.path())?;
 
     let id_a = create_fake_rollout(
@@ -1979,7 +1978,7 @@ async fn thread_list_default_sorts_by_created_at() -> Result<()> {
 
 #[tokio::test]
 async fn thread_list_sort_updated_at_orders_by_mtime() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     create_minimal_config(codex_home.path())?;
 
     let id_old = create_fake_rollout(
@@ -2041,7 +2040,7 @@ async fn thread_list_sort_updated_at_orders_by_mtime() -> Result<()> {
 
 #[tokio::test]
 async fn thread_list_sort_recency_at_uses_state_db_order_with_provider_filter() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     create_minimal_config(codex_home.path())?;
 
     let id_old = create_fake_rollout(
@@ -2097,7 +2096,11 @@ async fn thread_list_sort_recency_at_uses_state_db_order_with_provider_filter() 
     state_db
         .touch_thread_recency_at(
             ThreadId::from_string(&id_new)?,
-            codex_utils_time::Timestamp::from_timestamp(1_800_000_000, 0).expect("timestamp"),
+            codex_utils_time::Timestamp::from_timestamp(
+                /*seconds*/ 1_800_000_000,
+                /*nanoseconds*/ 0,
+            )
+            .expect("timestamp"),
         )
         .await?;
 
@@ -2126,7 +2129,7 @@ async fn thread_list_sort_recency_at_uses_state_db_order_with_provider_filter() 
 
 #[tokio::test]
 async fn thread_list_updated_at_paginates_with_cursor() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     create_minimal_config(codex_home.path())?;
 
     let id_a = create_fake_rollout(
@@ -2210,7 +2213,7 @@ async fn thread_list_updated_at_paginates_with_cursor() -> Result<()> {
 
 #[tokio::test]
 async fn thread_list_backwards_cursor_can_seed_forward_delta_sync() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     create_minimal_config(codex_home.path())?;
 
     let id_old = create_fake_rollout(
@@ -2315,7 +2318,7 @@ async fn thread_list_backwards_cursor_can_seed_forward_delta_sync() -> Result<()
 
 #[tokio::test]
 async fn thread_list_created_at_tie_breaks_by_uuid() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     create_minimal_config(codex_home.path())?;
 
     let id_a = create_fake_rollout(
@@ -2358,7 +2361,7 @@ async fn thread_list_created_at_tie_breaks_by_uuid() -> Result<()> {
 
 #[tokio::test]
 async fn thread_list_updated_at_tie_breaks_by_uuid() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     create_minimal_config(codex_home.path())?;
 
     let id_a = create_fake_rollout(
@@ -2412,7 +2415,7 @@ async fn thread_list_updated_at_tie_breaks_by_uuid() -> Result<()> {
 
 #[tokio::test]
 async fn thread_list_updated_at_uses_mtime() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     create_minimal_config(codex_home.path())?;
 
     let thread_id = create_fake_rollout(
@@ -2458,7 +2461,7 @@ async fn thread_list_updated_at_uses_mtime() -> Result<()> {
 
 #[tokio::test]
 async fn thread_list_archived_filter() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     create_minimal_config(codex_home.path())?;
 
     let active_id = create_fake_rollout(
@@ -2519,7 +2522,7 @@ async fn thread_list_archived_filter() -> Result<()> {
 
 #[tokio::test]
 async fn thread_list_invalid_cursor_returns_error() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     create_minimal_config(codex_home.path())?;
 
     let mut mcp = init_mcp(codex_home.path()).await?;

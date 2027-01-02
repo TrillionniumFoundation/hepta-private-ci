@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "status": "MATHEMATICAL_SOURCE_PASS_WITH_PREPROJECTION_FINITE_GUARD_REQUEST",
+  "source": {
+    "path": "/workspace/scratch/20a6b66edb68/root_recovery_20261203_0840/gradient_matched_Pplus_v1/dual_gradient.rs",
+    "bytes": 14564,
+    "sha256": "eac675ed698d1124bad6dc0734db3e6746cee5d27435863678535158b38b183c"
+  },
+  "review_scope": "Complete static source review only. No source functions, compiler, optimizer, numerical examples, model, RN readout, or DP executed. Owner and actual numerical gates not reviewed.",
+  "objective": "min_{lambda>=0} 1/2 ||C^T lambda||^2 - b^T lambda; associated primal min ||delta||^2 subject C delta >= b",
+  "checks": [
+    "next_up after every nonnegative square/add bounds exact row squared norm; sum of row upper bounds bounds Frobenius squared and therefore lambda_max(C C^T)",
+    "next_down(1/L) is conservative for finite positive L; zero global/row cases separately admitted only for nonpositive zero-row RHS",
+    "Projected gradient ascent of concave dual, FISTA extrapolation and t recurrence, and cyclic projected coordinate step have correct signs",
+    "Cyclic full fixed-order RN transpose after every sweep resets accumulated point drift; intermediate incremental coordinates remain floating proposals",
+    "Cold starts and four fixed checkpoints do not access QR solution or multipliers; complete raw lambda and RN point are retained",
+    "Norm/work count and zero-row behavior are source-defined; sweep versus global iteration costs must be compared using full work/cost rather than step count alone"
+  ],
+  "requested_preexecution_delta": {
+    "location": "State::step global and cyclic unprojected updates",
+    "issue": "max(0.0) can conceal a negative infinite preprojection intermediate produced by overflow; finiteness checked only after clamp is insufficient for a claim of all finite arithmetic updates",
+    "fix": "Check residual, rate*residual and unprojected sum finite before max. For all already finite updates this changes no numeric value, step schedule or method."
+  },
+  "limitations": [
+    "Stored point is RN fixed-order reduction of C^T lambda; independent exact dyadic certificate must compute exact g from stored lambda and exact wire, rather than silently identify stored point with g",
+    "P+ feasibility, original P, original R0, parameter materialization and actual value acceptance are independent downstream gates",
+    "This is first-order convex constraint optimization, not end-to-end neural backpropagation; no global policy optimality claimed"
+  ],
+  "scientific_calls": 0
+}

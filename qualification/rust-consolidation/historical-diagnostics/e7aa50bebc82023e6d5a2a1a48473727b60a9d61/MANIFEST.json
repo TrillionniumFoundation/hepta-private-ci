@@ -1,0 +1,47 @@
+{
+  "schema": "rust-consolidation-reviewed-history/v1",
+  "source_commit": "e7aa50bebc82023e6d5a2a1a48473727b60a9d61",
+  "source_ref": "ci/hepta-2166-signed-highwater-early-native-20261015",
+  "original_parent": "936f8b331dca190171521beceaa59c462d34006e",
+  "unique_history": [
+    "e7aa50bebc82023e6d5a2a1a48473727b60a9d61"
+  ],
+  "review_base": "e30a28d50b20d0bfda258c123279c09b87ace2a0",
+  "original_history": [
+    {
+      "sha": "e7aa50bebc82023e6d5a2a1a48473727b60a9d61",
+      "parents": [
+        "936f8b331dca190171521beceaa59c462d34006e"
+      ],
+      "message": "ci(control): run two authentic signed CNS high-water regressions before heavy suites",
+      "raw_sha256": "23e0d6c34d3b4ccd0a79a75446f2b63ecea6cd12ec8a725a024aa97421b3f123",
+      "patch_sha256": "ab61e464d1143d914cc2fc5033d46872f080a8e29a5dbb02754cc77115c97116"
+    }
+  ],
+  "files": [
+    {
+      "original_path": ".github/workflows/hepta-architecture-convergence.yml",
+      "original_mode": "100644",
+      "original_git_blob": "2f5377e55b1003f8c70363e6e47085b058a4e06e",
+      "original_bytes": 43457,
+      "original_sha256": "bdc159395c03e41187e6bfd60b222e38498283a759e0d52b3286c20c3f6cf824",
+      "disposition": "inactive_original_bytes",
+      "destination": "qualification/rust-consolidation/historical-diagnostics/e7aa50bebc82023e6d5a2a1a48473727b60a9d61/.github/workflows/hepta-architecture-convergence.yml"
+    }
+  ],
+  "semantic_review": {
+    "original_unique_changes_reviewed": true,
+    "findings": [
+      "The unique change adds two early signed CNS/Control regression selectors to the former architecture workflow.",
+      "The current active architecture workflow remains byte-identical. Both historical selector names are absent from the current source and the separately reviewed original 6cfa tree; this archive makes no migration or passing-test claim."
+    ]
+  },
+  "historical_workflow_executed": false,
+  "current_native_test_result_claimed": false,
+  "existing_active_workflows_changed": false,
+  "current_dependency_files_changed": false,
+  "original_regression_migration_not_established": [
+    "signed_later_control_wal_cannot_forget_an_original_cns_receipt_binding",
+    "changed_original_cns_binding_requires_begin_commit_and_new_route_fence"
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "claim": "one finite feasibility task; different objectives; not generic BP or end-to-end training speed",
+  "constraint_sha256": "d0d79ec790fb76fb2abd9d66b16927fbc954014a8f4417f67aff04612bf0bab9",
+  "copied_source_sha256": {
+    "PLAN.json": "2fe023e729328052e2106c42e3e66f910cfc476065c747004ea8daaa0a6eba47",
+    "compile_repair.py": "0ff901bb943d0f706f21355ae7ab60c30fb39a4561bc447e58e858f8f8ccc1ae",
+    "gradient/PLAN.json": "26ec71b617fec94168b5b4e8afd261dc25ce4359469b679b67b2ec5c08d55ade",
+    "gradient/gradient_train.py": "6f236e02d1c9ec3f58167ccf0607217ceb473849ae475c7affa8217dddcaedde",
+    "gradient/run_control.py": "949ee607c1a05f4c06c4d5dc921626f2c2d0ac5a13e6fc6a893e486e7025ab4d"
+  },
+  "cpu_affinity": [
+    0
+  ],
+  "frozen_before_child_launch_utc": "2026-12-04T14:49:31.566706+00:00",
+  "hyperparameters_unchanged": true,
+  "native_calls": 0,
+  "order": [
+    "lp",
+    "gradient"
+  ],
+  "original_output_sha256": {
+    "gradient/output/CANDIDATE.json": "ee84d4568bb9de642c24e88c59e5f56bcc1e504a2e93759a093dbf41fec707f5",
+    "gradient/output/result.json": "ae4e9d7ebf59e00facc9304fa706acfb1970923134cb60d946de89e1f56e77a0",
+    "output/CANDIDATE_APPROVED.json": "78de5a8e2d3ff38a5e75b53039804c54deeb788c3a095824061dae317d867695",
+    "output/CONSTRAINTS.json.gz": "d0d79ec790fb76fb2abd9d66b16927fbc954014a8f4417f67aff04612bf0bab9",
+    "output/RESULT.json": "b5f3646c777a58d0eb3f9e08a141e56820f52594afaff2cfdd88f13f6bcf25cd"
+  },
+  "per_child_cpu_hard_seconds": 13,
+  "per_child_cpu_soft_seconds": 12,
+  "per_child_wall_timeout_seconds": 45,
+  "runner_sha256": "638fb2307e9535b3968acb8f32351c3b3e89276f3731812f9c9bb19835b70e0e",
+  "runs_per_solver": 1,
+  "schema": "hepta.ndu-two-fixed-solvers-paired-replay.v1",
+  "thread_environment": {
+    "BLIS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1"
+  }
+}

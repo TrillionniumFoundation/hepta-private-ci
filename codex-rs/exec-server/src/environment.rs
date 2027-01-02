@@ -937,16 +937,12 @@ impl Environment {
         match &self.remote_client {
             Some(client) => {
                 let mut connection_state = client.subscribe_connection_state();
-                // A transport failure may replace the lazy client's underlying RPC
-                // connection. Resolve it for each attempt, including the replay,
-                // rather than retrying through a stale disconnected client.
-                let discover = || async {
-                    let active_client = client.get().await?;
+                let discover = async |client: crate::ExecServerClient| {
                     if params.roots.iter().any(|root| {
                         root.sandbox
                             .as_ref()
                             .is_some_and(crate::FileSystemSandboxContext::should_run_in_sandbox)
-                    }) && !active_client
+                    }) && !client
                         .environment_info()
                         .await?
                         .capabilities
@@ -957,11 +953,9 @@ impl Environment {
                                 .to_string(),
                         ));
                     }
-                    active_client
-                        .discover_capability_roots(params.clone())
-                        .await
+                    client.discover_capability_roots(params.clone()).await
                 };
-                match discover().await {
+                match async { discover(client.get().await?).await }.await {
                     Err(error) if crate::client::is_retryable_recovery_error(&error) => {
                         tracing::warn!(%error, "replaying capability discovery after executor recovery");
                         let recovered =
@@ -976,7 +970,8 @@ impl Environment {
                             .await
                             .unwrap_or(false);
                         if recovered {
-                            discover().await
+                            // Readiness can come from a replacement connection.
+                            discover(client.get().await?).await
                         } else {
                             Err(error)
                         }
@@ -1854,6 +1849,7 @@ mod tests {
             .await
             .expect_err("sandboxed read should require runtime paths");
 
+        assert_eq!(err.kind(), std::io::ErrorKind::Unsupported);
         assert_eq!(
             err.to_string(),
             "sandboxed filesystem operations require configured runtime paths"

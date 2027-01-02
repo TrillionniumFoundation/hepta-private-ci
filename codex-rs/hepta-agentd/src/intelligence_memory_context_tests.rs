@@ -73,10 +73,11 @@ async fn current_memory_and_context_use_one_real_portfolio_and_exact_delivery() 
         &value.owners,
         value.request.snapshot.revocation_frontier_digest(),
     );
-    let runner = AgentdIntelligenceProductRunnerV1::new(authority, authority_verifier())
-        .expect("original runner")
-        .with_evaluation_trust(trust)
-        .expect("original evaluator trust");
+    let runner =
+        crate::intelligence_authority_test_support::fixture_runner(authority, authority_verifier())
+            .expect("original runner")
+            .with_evaluation_trust(trust)
+            .expect("original evaluator trust");
     let coordinator = product_test_coordinator();
     let outcome = runner
         .prepare_memory_context_for_composition(coordinator.composition(), value.request, inputs)
@@ -123,7 +124,7 @@ async fn current_memory_and_context_use_one_real_portfolio_and_exact_delivery() 
     // Replacing only its public envelope must not lend that deadline to source.
     let (mut other, other_trust) = signed::signed_fixture();
     other.request.budget.total_micros += 1_000_000;
-    let other_runner = AgentdIntelligenceProductRunnerV1::new(
+    let other_runner = crate::intelligence_authority_test_support::fixture_runner(
         temp.path().join("authority.json"),
         authority_verifier(),
     )

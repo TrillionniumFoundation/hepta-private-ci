@@ -96,10 +96,17 @@ impl DurableInferenceControl {
         }
         if self.records.contains_key(&request.request_id)
             || self.native.records.contains_key(&request.request_id)
+            || self.neuron.records.contains_key(&request.request_id)
+            || self.generation.records.contains_key(&request.request_id)
         {
             return Err(Error::Conflict);
         }
-        if self.records.len() + self.native.records.len() >= self.capacity {
+        if self.records.len()
+            + self.native.records.len()
+            + self.neuron.records.len()
+            + self.generation.records.len()
+            >= self.capacity
+        {
             return Err(Error::CapacityExceeded);
         }
         self.ensure_native_dispatch_space()?;
@@ -121,13 +128,13 @@ impl DurableInferenceControl {
         let mut next_native = self.native.clone();
         let mut next_retrieval = self.native_retrieval.clone();
         next_retrieval.apply(event, &mut next_native)?;
-        let reserved = self
-            .capture
-            .pending_response_bytes()
-            .checked_add(self.neuron.pending_receipt_bytes())
-            .and_then(|bytes| bytes.checked_add(next_retrieval.pending_response_bytes()))
-            .ok_or(Error::ArithmeticOverflow)?;
-        self.append_with_reserved_bytes(&encoded, reserved)?;
+        let headroom_after = super::maintenance::required_headroom(&self.records, &next_native)?;
+        self.append_with_retrieval_budget(
+            &encoded,
+            headroom_after,
+            next_retrieval.pending_response_bytes(),
+        )?;
+        self.reserved_headroom_bytes = headroom_after;
         self.native = next_native;
         self.native_retrieval = next_retrieval;
         Ok(NativeRetrievalAdmissionV1::Fresh(
@@ -212,13 +219,26 @@ impl NativeRetrievalJournal {
             + self.pending_delivery_bytes()
     }
 
-    pub(super) fn replay(&mut self, json: &str, native: &mut NativeJournal) -> Result<(), Error> {
+    pub(super) fn same_retained_state(&self, other: &Self) -> bool {
+        self.records == other.records
+            && self.exchanges == other.exchanges
+            && self.deliveries == other.deliveries
+    }
+
+    pub(super) fn replay(
+        &mut self,
+        json: &str,
+        native: &mut NativeJournal,
+    ) -> Result<String, Error> {
         if json.len() > MAX_EVENT_BYTES - JOURNAL_PREFIX.len() - 1 {
             return Err(Error::CapacityExceeded);
         }
-        let event =
+        let event: Event =
             serde_json::from_str(json).map_err(|_| Error::CorruptJournal("retrieval decode"))?;
-        self.apply(event, native)
+        let Event::Admit { request, .. } = &event;
+        let request_id = request.request_id.clone();
+        self.apply(event, native)?;
+        Ok(request_id)
     }
 
     fn apply(&mut self, event: Event, native: &mut NativeJournal) -> Result<(), Error> {

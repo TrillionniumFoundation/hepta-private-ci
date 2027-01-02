@@ -577,3 +577,171 @@ async fn approved_memory_request_source_never_rebinds_to_a_replacement_owner() {
     assert!(source.read().is_err());
     replacement.stop().await;
 }
+
+struct AtomicRequestLifecycleFixture {
+    inner: Arc<ExternalFixture>,
+    deadline: Mutex<Option<std::time::Instant>>,
+    binding: codex_hepta_types::Digest32,
+}
+
+impl CurrentMemoryRetrievalContext for AtomicRequestLifecycleFixture {
+    fn current(
+        &self,
+        _owner: &AgentId,
+        _body_generation: u64,
+    ) -> Result<RetrievalExecutionContextV1, String> {
+        Err("request acquisition must use its real request selector".to_string())
+    }
+
+    fn acquire_context_for_request(
+        &self,
+        owner: &AgentId,
+        body_generation: u64,
+        request: &MemoryRetrievalRequestV1,
+    ) -> Result<
+        (
+            RetrievalExecutionContextV1,
+            codex_hepta_types::Digest32,
+            Option<u64>,
+        ),
+        String,
+    > {
+        let context = self
+            .inner
+            .current_for_request(owner, body_generation, request)?;
+        Ok((context, self.binding, Some(u64::MAX)))
+    }
+
+    fn acquire_context_for_request_before(
+        &self,
+        owner: &AgentId,
+        body_generation: u64,
+        request: &MemoryRetrievalRequestV1,
+        deadline: std::time::Instant,
+    ) -> Result<
+        (
+            RetrievalExecutionContextV1,
+            codex_hepta_types::Digest32,
+            Option<u64>,
+        ),
+        String,
+    > {
+        crate::cognitive_retrieval_context::check_retrieval_deadline(deadline)?;
+        *self.deadline.lock().expect("original deadline") = Some(deadline);
+        let result = self.acquire_context_for_request(owner, body_generation, request)?;
+        crate::cognitive_retrieval_context::check_retrieval_deadline(deadline)?;
+        Ok(result)
+    }
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn real_run_binding_preserves_legacy_request_selection_without_claiming_a_signed_lease() {
+    let test = RunFixture::new(true).await;
+    let run = test.admit(0).await;
+    let request = test
+        .fixture
+        .state
+        .read_approved_memory_request(&run.run_id, run.revision)
+        .expect("original approved Run");
+    let source = Arc::new(CurrentMemoryRequestSourceV1::new(
+        &test.fixture.state,
+        run.run_id,
+        run.revision,
+    ));
+    let bound = crate::cognitive_request_context::RequestBoundRetrievalContext::new(
+        Some(test.external.clone()),
+        source,
+    );
+    let wrapper = OwnerEngramRetrievalContext::new(Arc::new(bound));
+    let legacy_calls = test.external.legacy_calls.load(Ordering::SeqCst);
+    let (context, binding, lease) = wrapper
+        .acquire_context_before(
+            request.owner(),
+            request.spawn_generation(),
+            std::time::Instant::now() + std::time::Duration::from_secs(1),
+        )
+        .expect("request-specific original selector");
+    request
+        .require_context(&context)
+        .expect("exact approved input");
+    assert_eq!(binding, context.binding_digest());
+    assert_eq!(lease, None);
+    assert_eq!(
+        test.external.legacy_calls.load(Ordering::SeqCst),
+        legacy_calls
+    );
+    assert_eq!(
+        test.external
+            .seen
+            .lock()
+            .expect("selected request")
+            .get(request.run_id()),
+        Some(&request),
+    );
+    test.stop().await;
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn real_run_binding_keeps_atomic_lease_original_deadline_and_rejects_another_run() {
+    let test = RunFixture::new(true).await;
+    let first = test.admit(0).await;
+    let second = test.admit(1).await;
+    let request = test
+        .fixture
+        .state
+        .read_approved_memory_request(&first.run_id, first.revision)
+        .expect("first actual Run");
+    let other = test
+        .fixture
+        .state
+        .read_approved_memory_request(&second.run_id, second.revision)
+        .expect("second actual Run");
+    let source = Arc::new(CurrentMemoryRequestSourceV1::new(
+        &test.fixture.state,
+        first.run_id,
+        first.revision,
+    ));
+    let atomic = Arc::new(AtomicRequestLifecycleFixture {
+        inner: test.external.clone(),
+        deadline: Mutex::new(None),
+        binding: codex_hepta_types::Digest32::of_bytes(b"atomic-request-publication-lifecycle"),
+    });
+    let bound = crate::cognitive_request_context::RequestBoundRetrievalContext::new(
+        Some(atomic.clone()),
+        source,
+    );
+    let wrapper = OwnerEngramRetrievalContext::new(Arc::new(bound));
+    let deadline = std::time::Instant::now() + std::time::Duration::from_secs(1);
+    let (context, binding, lease) = wrapper
+        .acquire_context_for_request_before(
+            request.owner(),
+            request.spawn_generation(),
+            &request,
+            deadline,
+        )
+        .expect("original atomic request acquisition");
+    request
+        .require_context(&context)
+        .expect("exact approved input");
+    assert_eq!(binding, atomic.binding);
+    assert_eq!(lease, Some(u64::MAX));
+    assert_eq!(
+        *atomic.deadline.lock().expect("original deadline"),
+        Some(deadline)
+    );
+    assert!(
+        wrapper
+            .acquire_context_for_request_before(
+                other.owner(),
+                other.spawn_generation(),
+                &other,
+                deadline,
+            )
+            .is_err()
+    );
+    assert_eq!(
+        *atomic.deadline.lock().expect("original deadline"),
+        Some(deadline)
+    );
+    test.stop().await;
+}

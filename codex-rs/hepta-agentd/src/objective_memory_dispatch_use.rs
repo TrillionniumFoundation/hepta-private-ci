@@ -101,10 +101,16 @@ impl CanonicalUse {
     }
 
     fn current_owner(&self) -> Result<Arc<AgentdState>, AgentdError> {
-        if !self.live.load(Ordering::SeqCst)
-            || tokio::time::Instant::now() >= self.deadline
-            || self.prepared.original_context_binding().is_none()
-        {
+        let (_, preparation_deadline) = self
+            .prepared
+            .original_context_binding()
+            .ok_or_else(|| invalid("original canonical Context binding changed"))?;
+        self.prepared
+            .require_run_start(&self.record)
+            .map_err(|error| {
+                invalid(&format!("original canonical RunStart provenance: {error}"))
+            })?;
+        if !self.live.load(Ordering::SeqCst) || tokio::time::Instant::now() >= self.deadline {
             return Err(invalid(
                 "original canonical caller was withdrawn, changed or expired",
             ));
@@ -115,7 +121,7 @@ impl CanonicalUse {
             .ok_or_else(|| invalid("original canonical Agentd retired"))?;
         self.prompt.revalidate().map_err(invalid)?;
         let now = owner.require_current_run_start(&self.record)?;
-        if now >= self.prepared.run_snapshot().deadline_ms {
+        if now >= preparation_deadline {
             return Err(invalid("original canonical preparation deadline elapsed"));
         }
         Ok(owner)

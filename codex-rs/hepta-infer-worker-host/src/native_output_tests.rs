@@ -255,3 +255,35 @@ fn terminal_summary_is_atomic_when_a_later_completed_item_conflicts() {
     );
     assert_eq!(output, expected);
 }
+
+#[test]
+fn source_item_id_budget_applies_to_runtime_aggregation_atomically() {
+    use crate::tests::FixtureValue as _;
+
+    let mut messages = AgentMessageOutput::default();
+    let mut output = output();
+    let before = output.clone();
+    assert!(
+        messages
+            .observe(&started(&"i".repeat(MAX_MESSAGE_ID_BYTES + 1)), &mut output)
+            .is_err()
+    );
+    assert_eq!(output, before);
+
+    let exact_id = "i".repeat(MAX_MESSAGE_ID_BYTES);
+    messages
+        .observe(&started(&exact_id), &mut output)
+        .fixture_value("exact source item ID budget");
+    let before = output.clone();
+    assert!(messages.observe(&started("overflow"), &mut output).is_err());
+    assert_eq!(output, before);
+
+    let complete = completed("thread-a", "turn-a", &exact_id, "retained");
+    messages
+        .observe(&complete, &mut output)
+        .fixture_value("existing item at full ID budget");
+    messages
+        .observe(&complete, &mut output)
+        .fixture_value("idempotent completion does not charge the ID twice");
+    assert_eq!(output.output, "retained");
+}

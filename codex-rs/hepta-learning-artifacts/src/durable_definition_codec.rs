@@ -4,6 +4,7 @@ use super::MAX_FILE_BYTES;
 use super::MAX_RECORD_BYTES;
 use super::MAX_RECORDS;
 use crate::CellDefinitionOwnerV1;
+use crate::DefinitionPublicationDispositionV1;
 use codex_hepta_types::AuthorityPosture;
 use codex_hepta_types::CellCapabilityProfileV1;
 use codex_hepta_types::CellDefinitionV2;
@@ -22,9 +23,9 @@ pub(super) fn encode_snapshot(
             "too many definitions",
         ));
     }
-    let mut output = Vec::with_capacity(MAGIC.len() + 4 + records.len() * 512);
-    output.extend_from_slice(MAGIC);
-    put_u32(&mut output, records.len() as u32);
+    let mut output = Vec::new();
+    extend_snapshot(&mut output, MAGIC)?;
+    extend_snapshot(&mut output, &(records.len() as u32).to_be_bytes())?;
     for record in records {
         let payload = encode_record(record)?;
         if payload.len() > MAX_RECORD_BYTES {
@@ -32,8 +33,8 @@ pub(super) fn encode_snapshot(
                 "definition record too large",
             ));
         }
-        put_u32(&mut output, payload.len() as u32);
-        output.extend_from_slice(&payload);
+        extend_snapshot(&mut output, &(payload.len() as u32).to_be_bytes())?;
+        extend_snapshot(&mut output, &payload)?;
     }
     Ok(output)
 }
@@ -67,7 +68,12 @@ pub(super) fn decode_snapshot(
             ));
         }
         let (definition, expected) = decode_record(cursor.take(length)?)?;
-        owner.publish(definition)?;
+        let receipt = owner.publish(definition)?;
+        if receipt.disposition != DefinitionPublicationDispositionV1::Appended {
+            return Err(DurableDefinitionOwnerError::InvalidSnapshot(
+                "definition snapshot record was not appended",
+            ));
+        }
         let actual = owner
             .records()
             .last()
@@ -411,4 +417,17 @@ impl<'a> Cursor<'a> {
     fn is_empty(&self) -> bool {
         self.position == self.bytes.len()
     }
+}
+
+fn extend_snapshot(output: &mut Vec<u8>, bytes: &[u8]) -> Result<(), DurableDefinitionOwnerError> {
+    let length = output.len().checked_add(bytes.len()).ok_or(
+        DurableDefinitionOwnerError::InvalidSnapshot("snapshot too large"),
+    )?;
+    if length > MAX_FILE_BYTES as usize {
+        return Err(DurableDefinitionOwnerError::InvalidSnapshot(
+            "snapshot too large",
+        ));
+    }
+    output.extend_from_slice(bytes);
+    Ok(())
 }

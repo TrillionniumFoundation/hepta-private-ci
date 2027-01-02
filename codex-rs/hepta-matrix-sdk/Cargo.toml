@@ -14,7 +14,7 @@ synapse-sdk-qualification = []
 [lib]
 name = "codex_hepta_matrix_sdk"
 path = "src/lib.rs"
-doctest = false
+doctest = true
 
 [[test]]
 name = "crypto_store_upgrade"
@@ -34,6 +34,7 @@ codex-hepta-contracts = { workspace = true }
 codex-hepta-matrix-protocol = { workspace = true }
 codex-hepta-matrix-store = { workspace = true }
 codex-hepta-paths = { workspace = true }
+codex-utils-path = { workspace = true }
 matrix-sdk = { workspace = true }
 serde = { workspace = true, features = ["derive"] }
 serde_json = { workspace = true }
@@ -50,5 +51,7 @@ blake3 = "=1.8.7"
 matrix-sdk-crypto = { version = "=0.20.1", default-features = false }
 rusqlite = { version = "=0.41.1", default-features = false }
 ed25519-dalek = { workspace = true }
+matrix-sdk-sqlite = { version = "=0.20.1", default-features = false }
 pretty_assertions = { workspace = true }
 tempfile = { workspace = true }
+wiremock = { workspace = true }

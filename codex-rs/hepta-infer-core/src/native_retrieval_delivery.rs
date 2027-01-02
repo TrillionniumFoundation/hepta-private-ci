@@ -180,13 +180,10 @@ impl DurableInferenceControl {
         let mut next_native = self.native.clone();
         let mut next = self.native_retrieval.clone();
         next.apply_delivery(event, &mut next_native)?;
-        let reserved = self
-            .capture
-            .pending_response_bytes()
-            .checked_add(self.neuron.pending_receipt_bytes())
-            .and_then(|bytes| bytes.checked_add(next.pending_response_bytes()))
-            .ok_or(Error::ArithmeticOverflow)?;
-        self.append_with_reserved_bytes(&encoded, reserved)?;
+        let headroom_after =
+            super::super::maintenance::required_headroom(&self.records, &next_native)?;
+        self.append_with_retrieval_budget(&encoded, headroom_after, next.pending_response_bytes())?;
+        self.reserved_headroom_bytes = headroom_after;
         self.native = next_native;
         self.native_retrieval = next;
         Ok(())

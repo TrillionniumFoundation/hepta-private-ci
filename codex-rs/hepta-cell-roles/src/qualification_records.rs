@@ -342,6 +342,19 @@ pub struct RoleQualificationReceiptV1 {
 }
 
 impl RoleQualificationReceiptV1 {
+    /// Identity of the five owner records evaluated before the evaluator's
+    /// own receipt is attached. This digest conveys no authentication or authority.
+    #[must_use]
+    pub fn pre_evaluator_evidence_digest(&self) -> Digest32 {
+        qualification_evidence_digest(
+            self.definition_digest,
+            self.artifact_receipt_digest,
+            self.step_receipt_digest,
+            self.metric_receipt_digest,
+            self.fault_receipt_digest,
+        )
+    }
+
     pub fn validate(&self) -> Result<(), RoleQualificationErrorV1> {
         require_id(&self.cell_id, "cell")?;
         for (label, digest) in [
@@ -431,4 +444,23 @@ pub(super) fn digest_parts(domain: &[u8], parts: &[&[u8]]) -> Digest32 {
         bytes.extend_from_slice(part);
     }
     Digest32::of_bytes(&bytes)
+}
+
+pub(super) fn qualification_evidence_digest(
+    definition_digest: Digest32,
+    artifact_receipt_digest: Digest32,
+    step_receipt_digest: Digest32,
+    metric_receipt_digest: Digest32,
+    fault_receipt_digest: Digest32,
+) -> Digest32 {
+    digest_parts(
+        b"hepta.cell-role.qualification.evidence-bundle.v1",
+        &[
+            definition_digest.as_array(),
+            artifact_receipt_digest.as_array(),
+            step_receipt_digest.as_array(),
+            metric_receipt_digest.as_array(),
+            fault_receipt_digest.as_array(),
+        ],
+    )
 }

@@ -1,0 +1,63 @@
+name: Publish exact approved evidence with native Git
+
+on:
+  pull_request:
+    paths:
+      - "qualification/official-generation-custody-native-20261201-fadf/**"
+      - ".github/workflows/hepta-official-generation-custody-native.yml"
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: official-generation-originals-create-only-fadf
+  cancel-in-progress: false
+
+jobs:
+  publish-exact-originals:
+    if: >-
+      github.event.pull_request.head.repo.full_name == 'TrillionniumFoundation/hepta-private-ci' &&
+      github.event.pull_request.head.ref == 'publish/official-generation-custody-native-fadf' &&
+      github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 5
+          persist-credentials: true
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /qualification/official-generation-custody-publish-20261201-fadf/
+            /qualification/official-generation-custody-native-20261201-fadf/
+            /.github/workflows/hepta-official-generation-custody-native.yml
+      - name: Check actual create-only hook controls
+        shell: bash
+        env:
+          SOURCE_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          test ! -e "$RUNNER_TEMP/official-generation-native-publication"
+          mkdir -m 700 "$RUNNER_TEMP/official-generation-native-publication"
+          test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
+          python3 -B qualification/official-generation-custody-native-20261201-fadf/hook_controls.py 2>&1 | tee "$RUNNER_TEMP/official-generation-native-publication/HOOK_CONTROLS.log"
+      - name: Publish only the fixed original commit
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          SOURCE_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          python3 -B qualification/official-generation-custody-native-20261201-fadf/publish.py "$RUNNER_TEMP/official-generation-native-publication/transport"
+      - name: Preserve actual transport outcome and original bytes
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: official-generation-native-publication-${{ github.run_id }}
+          path: ${{ runner.temp }}/official-generation-native-publication
+          include-hidden-files: true
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 90

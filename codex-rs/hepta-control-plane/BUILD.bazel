@@ -17,6 +17,9 @@ codex_rust_crate(
         "//hia:control_plan_receipt_digest_original_fixture",
     ],
     crate_name = "codex_hepta_control_plane",
+    unit_test_dependency_replacements = {
+        "//codex-rs/hepta-ndu": "//codex-rs/hepta-ndu:hepta-ndu-test-lib",
+    },
 )
 
 # Bounded simulator executable; no hardware or external-effect authority.

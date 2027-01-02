@@ -5,12 +5,12 @@
 use std::time::Duration;
 
 use codex_hepta_automation::AutomationError;
-use codex_hepta_automation::AutomationOperationReceipt;
 use codex_hepta_automation::AutomationSchedule;
 use codex_hepta_automation::AutomationStore;
 use codex_hepta_automation::AutomationTaskDraft;
+use codex_hepta_automation::StandaloneAutomationOperationReceipt;
 use codex_hepta_automation::TimerPhase;
-use codex_hepta_automation::automation_task_operation_intent;
+use codex_hepta_automation::standalone_automation_task_operation_intent;
 use codex_hepta_contracts::AgentId;
 use codex_hepta_fleet::AgentManifest;
 use codex_hepta_fleet::FleetRegistry;
@@ -30,7 +30,7 @@ const NAME: &str = "automation.rotation-fixture";
 
 struct Request {
     draft: AutomationTaskDraft,
-    reply: oneshot::Sender<Result<AutomationOperationReceipt, AutomationError>>,
+    reply: oneshot::Sender<Result<StandaloneAutomationOperationReceipt, AutomationError>>,
 }
 
 fn generation(value: u64) -> Generation {
@@ -42,17 +42,20 @@ fn draft(prompt: &str) -> AutomationTaskDraft {
         "019153a4-3088-7e03-a56a-9b1964f75ddd",
         prompt,
         AutomationSchedule::Once,
-        20_000,
-        10_000,
+        /*first_run_at_ms*/ 20_000,
+        /*created_at_ms*/ 10_000,
     )
 }
 
 async fn apply(store: &AutomationStore, request: Request) {
-    let intent =
-        automation_task_operation_intent(store.owner_agent_id(), &request.draft, generation(1))
-            .unwrap();
+    let intent = standalone_automation_task_operation_intent(
+        store.owner_agent_id(),
+        &request.draft,
+        generation(/*value*/ 1),
+    )
+    .unwrap();
     let result = store
-        .create_task_from_operation(&intent, &request.draft)
+        .create_task_from_standalone_qualification_operation(&intent, &request.draft)
         .await;
     let _ = request.reply.send(result);
 }
@@ -91,7 +94,7 @@ fn attach(host: &mut RuntimeTasks, store: AutomationStore, epoch: u64) -> mpsc::
 async fn ask(
     send: &mpsc::Sender<Request>,
     draft: AutomationTaskDraft,
-) -> AutomationOperationReceipt {
+) -> StandaloneAutomationOperationReceipt {
     let (reply, response) = oneshot::channel();
     send.send(Request { draft, reply }).await.unwrap();
     timeout(Duration::from_secs(10), response)
@@ -138,7 +141,7 @@ async fn sqlite_writer_rotates_256_times_without_consuming_new_service_identitie
                     .is_err()
             );
         }
-        assert_eq!(store.list_tasks(10).await.unwrap().len(), 1);
+        assert_eq!(store.list_tasks(/*limit*/ 10).await.unwrap().len(), 1);
         assert!(store.quiesce_timer().await.unwrap().can_handoff());
         host.retire_optional_generation(NAME, generation(epoch))
             .await
@@ -157,14 +160,16 @@ async fn sqlite_writer_rotates_256_times_without_consuming_new_service_identitie
             );
             next.resume_timer().await.unwrap();
             let new_effect = draft("stale owner must not create a new effect");
-            let intent = automation_task_operation_intent(
+            let intent = standalone_automation_task_operation_intent(
                 store.owner_agent_id(),
                 &new_effect,
-                generation(1),
+                generation(/*value*/ 1),
             )
             .unwrap();
             assert_eq!(
-                store.create_task_from_operation(&intent, &new_effect).await,
+                store
+                    .create_task_from_standalone_qualification_operation(&intent, &new_effect)
+                    .await,
                 Err(AutomationError::TimerFenced)
             );
             store = next;
@@ -185,18 +190,21 @@ async fn sqlite_writer_rotates_256_times_without_consuming_new_service_identitie
         reopened.resume_timer().await,
         Err(AutomationError::TimerFenced)
     );
-    let intent =
-        automation_task_operation_intent(reopened.owner_agent_id(), &original, generation(1))
-            .unwrap();
+    let intent = standalone_automation_task_operation_intent(
+        reopened.owner_agent_id(),
+        &original,
+        generation(/*value*/ 1),
+    )
+    .unwrap();
     let retained = reopened
-        .create_task_from_operation(&intent, &original)
+        .create_task_from_standalone_qualification_operation(&intent, &original)
         .await
         .unwrap();
     assert_eq!(
         retained.disposition,
         DestinationApplyDisposition::AlreadyApplied
     );
-    assert_eq!(reopened.list_tasks(10).await.unwrap().len(), 1);
+    assert_eq!(reopened.list_tasks(/*limit*/ 10).await.unwrap().len(), 1);
     drop(first_writer);
     reopened.close().await;
 }

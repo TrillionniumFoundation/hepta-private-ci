@@ -28,12 +28,15 @@ use crate::CognitiveRetrievalLearningSink;
 use crate::CurrentMemoryRetrievalContext;
 use crate::PinnedCognitiveRanker;
 use crate::cognitive_retrieval_learning::RetainedRetrievalAssignmentReceiptV1;
+use crate::retrieval_executor::RetrievalBlockingKind;
+use crate::retrieval_executor::RetrievalExecutor;
+use crate::retrieval_executor::RetrievalRequestWork;
 
 use super::CognitiveContextError;
 use super::clock::ContextPlanClock;
 use super::conflict;
 use super::identity::ContextPublicationIds;
-use super::prepare_revalidation_with_retrieval_context;
+use super::prepare_revalidation_with_work;
 use super::push_bytes;
 
 pub(super) const CONTEXT_PLAN_LEASE_CAPACITY: usize = 1024;
@@ -63,13 +66,49 @@ pub(super) struct ContextLearningPublication {
     pub(super) sink: Arc<CognitiveRetrievalLearningSink>,
     pub(super) assignment: RetrievalAssignmentFact,
     pub(super) acknowledgment: Mutex<LearningAcknowledgmentState>,
+    pub(super) dispatch_claimed: AtomicBool,
+    pub(super) completed: tokio::sync::Notify,
 }
 
 impl ContextLearningPublication {
+    /// Never block an async waiter on the mutex held by the durable owner.
+    fn retained_if_ready(&self) -> Result<Option<Arc<RetainedRetrievalAssignmentReceiptV1>>, ()> {
+        let state = match self.acknowledgment.try_lock() {
+            Ok(state) => state,
+            Err(std::sync::TryLockError::WouldBlock) => return Ok(None),
+            Err(std::sync::TryLockError::Poisoned(_)) => return Err(()),
+        };
+        match &*state {
+            LearningAcknowledgmentState::Pending => Ok(None),
+            LearningAcknowledgmentState::Committed(receipt) => Ok(Some(Arc::clone(receipt))),
+            LearningAcknowledgmentState::Rejected => Err(()),
+        }
+    }
+
+    #[cfg(test)]
     fn acknowledge(
         &self,
         expires_at: Instant,
         clock: &ContextPlanClock,
+    ) -> Result<Arc<RetainedRetrievalAssignmentReceiptV1>, ()> {
+        self.acknowledge_with_owner(expires_at, clock, None)
+    }
+
+    fn acknowledge_for_owner(
+        &self,
+        expires_at: Instant,
+        clock: &ContextPlanClock,
+        owner: &AgentId,
+        body_generation: u64,
+    ) -> Result<Arc<RetainedRetrievalAssignmentReceiptV1>, ()> {
+        self.acknowledge_with_owner(expires_at, clock, Some((owner, body_generation)))
+    }
+
+    fn acknowledge_with_owner(
+        &self,
+        expires_at: Instant,
+        clock: &ContextPlanClock,
+        owner: Option<(&AgentId, u64)>,
     ) -> Result<Arc<RetainedRetrievalAssignmentReceiptV1>, ()> {
         let mut state = self.acknowledgment.lock().map_err(|_| ())?;
         match &*state {
@@ -80,10 +119,17 @@ impl ContextLearningPublication {
         if clock.now() >= expires_at {
             return Err(());
         }
-        match self
-            .sink
-            .append_prepared_assignment(self.assignment.clone())
-        {
+        let appended = match owner {
+            Some((owner, body_generation)) => self.sink.append_prepared_assignment_for_owner(
+                owner,
+                body_generation,
+                self.assignment.clone(),
+            ),
+            None => self
+                .sink
+                .append_prepared_assignment(self.assignment.clone()),
+        };
+        match appended {
             Ok(receipt) => {
                 let receipt = Arc::new(receipt);
                 *state = LearningAcknowledgmentState::Committed(Arc::clone(&receipt));
@@ -94,6 +140,34 @@ impl ContextLearningPublication {
                 Err(())
             }
         }
+    }
+}
+
+/// Only the actual queued/running closure owns this claim. Abandoning a waiter
+/// cannot reset it while that closure might still reach the durable owner.
+struct ContextAcknowledgmentAttempt {
+    publication: Arc<ContextPublication>,
+    started: bool,
+}
+
+impl Drop for ContextAcknowledgmentAttempt {
+    fn drop(&mut self) {
+        let Some(learning) = self.publication.learning.as_ref() else {
+            return;
+        };
+        if self.started {
+            // The owner's state lock has been released before this guard drops.
+            // Preserve a committed receipt even if the caller was cancelled.
+            if let Ok(mut state) = learning.acknowledgment.lock()
+                && matches!(*state, LearningAcknowledgmentState::Pending)
+            {
+                *state = LearningAcknowledgmentState::Rejected;
+            }
+        } else {
+            // Dropping an unstarted closure proves it can never append later.
+            learning.dispatch_claimed.store(false, Ordering::Release);
+        }
+        learning.completed.notify_waiters();
     }
 }
 
@@ -146,9 +220,20 @@ impl Drop for ContextPlanLeaseRegistration<'_> {
 pub(crate) struct PreparedCognitiveContextPublication<'host> {
     pub(super) response: CognitiveContextSnapshot,
     pub(super) registration: ContextPlanLeaseRegistration<'host>,
+    pub(super) execution: crate::NeuralCognitiveExecutionV1,
+    pub(super) request_work: Arc<RetrievalRequestWork>,
 }
 
 impl PreparedCognitiveContextPublication<'_> {
+    pub(crate) fn require_current_execution(&self) -> Result<(), CognitiveContextError> {
+        self.execution
+            .check()
+            .map_err(CognitiveContextError::ReadUnavailable)?;
+        self.request_work
+            .checkpoint()
+            .map_err(CognitiveContextError::ReadUnavailable)
+    }
+
     pub(crate) fn publish(self) -> CognitiveContextSnapshot {
         self.registration.publish();
         self.response
@@ -176,9 +261,133 @@ pub(crate) struct PreparedCognitiveContextAcknowledgment<'host> {
     pub(super) echoed: CognitiveContextSnapshot,
     pub(super) ranker: Option<Arc<PinnedCognitiveRanker>>,
     pub(super) current_retrieval: Option<Arc<dyn CurrentMemoryRetrievalContext>>,
+    pub(super) execution: crate::NeuralCognitiveExecutionV1,
+    pub(super) request_work: Arc<RetrievalRequestWork>,
 }
 
 impl PreparedCognitiveContextAcknowledgment<'_> {
+    pub(crate) fn require_current_execution(&self) -> Result<(), CognitiveContextError> {
+        self.execution
+            .check()
+            .map_err(CognitiveContextError::ReadUnavailable)?;
+        self.request_work
+            .checkpoint()
+            .map_err(CognitiveContextError::ReadUnavailable)
+    }
+
+    fn retained_learning_receipt(
+        &self,
+        learning: &ContextLearningPublication,
+    ) -> Result<Option<Arc<RetainedRetrievalAssignmentReceiptV1>>, CognitiveContextError> {
+        learning.retained_if_ready().map_err(|()| {
+            remove_own_lease(
+                self.context_plans,
+                &self.registration.key,
+                &self.registration.publication,
+            );
+            CognitiveContextError::RetrievalLearningUnavailable
+        })
+    }
+
+    async fn retain_learning_acknowledgment(
+        &self,
+    ) -> Result<Arc<RetainedRetrievalAssignmentReceiptV1>, CognitiveContextError> {
+        let learning = self
+            .registration
+            .publication
+            .learning
+            .as_ref()
+            .ok_or(CognitiveContextError::RetrievalLearningUnavailable)?;
+        if let Some(receipt) = self.retained_learning_receipt(learning)? {
+            return Ok(receipt);
+        }
+        // Coalescing is bounded too: the two original delivery admissions may
+        // wait on one real append, without allocating another blocking worker.
+        let _waiter = Arc::clone(&self.context_plans.acknowledgment_waiters)
+            .try_acquire_owned()
+            .map_err(|_| {
+                CognitiveContextError::ReadUnavailable(
+                    "context acknowledgment capacity exhausted".to_string(),
+                )
+            })?;
+        loop {
+            self.require_current_execution()?;
+            require_current_registration(self.context_plans, &self.registration)?;
+            // Register before observing the result/claim, so completion cannot
+            // be missed between a state check and the first notification poll.
+            let completed = learning.completed.notified();
+            tokio::pin!(completed);
+            completed.as_mut().enable();
+            if let Some(receipt) = self.retained_learning_receipt(learning)? {
+                return Ok(receipt);
+            }
+            if learning
+                .dispatch_claimed
+                .compare_exchange(false, true, Ordering::AcqRel, Ordering::Acquire)
+                .is_ok()
+            {
+                let attempt = ContextAcknowledgmentAttempt {
+                    publication: Arc::clone(&self.registration.publication),
+                    started: false,
+                };
+                let expires_at = self.registration.expires_at;
+                let clock = self.context_plans.clock.clone();
+                let owner = self.owner.clone();
+                let body_generation = self.body_generation;
+                let result = self
+                    .context_plans
+                    .run_learning(&self.request_work, &self.execution, move || {
+                        let mut attempt = attempt;
+                        attempt.started = true;
+                        if clock.now() >= expires_at {
+                            return Err("context acknowledgment lease expired".to_string());
+                        }
+                        attempt
+                            .publication
+                            .learning
+                            .as_ref()
+                            .ok_or_else(|| {
+                                "context acknowledgment learning owner is absent".to_string()
+                            })?
+                            .acknowledge_for_owner(expires_at, &clock, &owner, body_generation)
+                            .map_err(|()| "context acknowledgment owner append failed".to_string())
+                    })
+                    .await;
+                match result {
+                    Ok(receipt) => {
+                        self.require_current_execution()?;
+                        return Ok(receipt);
+                    }
+                    Err(error) => {
+                        // A completed owner result remains historical even when
+                        // the old worker's final cancellation check rejects it.
+                        // An unstarted capacity/cancellation failure does not
+                        // remove a lease or pretend an append was rejected.
+                        let retained = self.retained_learning_receipt(learning)?;
+                        self.require_current_execution()?;
+                        return retained.ok_or(CognitiveContextError::ReadUnavailable(error));
+                    }
+                }
+            }
+            tokio::select! {
+                biased;
+                _ = self.execution.cancelled() => {
+                    return Err(CognitiveContextError::ReadUnavailable(
+                        "retrieval caller execution cancelled".to_string(),
+                    ));
+                }
+                completed = tokio::time::timeout_at(
+                    tokio::time::Instant::from_std(self.request_work.deadline()),
+                    &mut completed,
+                ) => {
+                    completed.map_err(|_| CognitiveContextError::ReadUnavailable(
+                        "retrieval request deadline exceeded".to_string(),
+                    ))?;
+                }
+            }
+        }
+    }
+
     pub(crate) async fn acknowledge(
         self,
     ) -> Result<CognitiveContextRevalidation, CognitiveContextError> {
@@ -190,36 +399,10 @@ impl PreparedCognitiveContextAcknowledgment<'_> {
     pub(crate) async fn acknowledge_with_selector(
         self,
     ) -> Result<CognitiveContextAcknowledgmentV1, CognitiveContextError> {
+        self.require_current_execution()?;
         require_current_registration(self.context_plans, &self.registration)?;
         if self.registration.publication.learning.is_some() {
-            let publication = Arc::clone(&self.registration.publication);
-            let expires_at = self.registration.expires_at;
-            let clock = self.context_plans.clock.clone();
-            let result = tokio::task::spawn_blocking(move || {
-                // Do not begin an append for a request that expired in the
-                // blocking queue. This remains an observation, not an atomic
-                // lock over the independent SQLite and Ledger owners.
-                if clock.now() >= expires_at {
-                    return Err(());
-                }
-                publication
-                    .learning
-                    .as_ref()
-                    .ok_or(())?
-                    .acknowledge(expires_at, &clock)
-            })
-            .await;
-            let retained = match result {
-                Ok(Ok(retained)) => retained,
-                _ => {
-                    remove_own_lease(
-                        self.context_plans,
-                        &self.registration.key,
-                        &self.registration.publication,
-                    );
-                    return Err(CognitiveContextError::RetrievalLearningUnavailable);
-                }
-            };
+            let retained = self.retain_learning_acknowledgment().await?;
             // The consumer already possessed and echoed the original response.
             // Once the owner append begins, cancelling this ACK future does
             // not undo that exposure or launch another writer. The blocking
@@ -228,7 +411,7 @@ impl PreparedCognitiveContextAcknowledgment<'_> {
             // Durable I/O may outlive this serving lease or an independent
             // owner cut. A truthful historical exposure is retained even when
             // fresh final use must now be refused; never append a second fact.
-            let current = prepare_revalidation_with_retrieval_context(
+            let current = prepare_revalidation_with_work(
                 self.context_plans,
                 &self.store,
                 &self.owner,
@@ -240,6 +423,8 @@ impl PreparedCognitiveContextAcknowledgment<'_> {
                 self.ranker.as_ref(),
                 self.body_generation,
                 self.current_retrieval.as_ref(),
+                &self.execution,
+                Arc::clone(&self.request_work),
             )
             .await?;
             require_current_registration(self.context_plans, &self.registration)?;
@@ -268,6 +453,68 @@ pub(crate) struct ContextPlanningHostV1 {
     pub(super) started: Instant,
     pub(super) clock: ContextPlanClock,
     pub(super) publication_ids: ContextPublicationIds,
+    pub(super) executor: RetrievalExecutor,
+    learning_admissions: Arc<tokio::sync::Semaphore>,
+    learning_turn: Arc<tokio::sync::Mutex<()>>,
+    acknowledgment_waiters: Arc<tokio::sync::Semaphore>,
+}
+
+impl ContextPlanningHostV1 {
+    /// Admit at most the two original delivery operations, serialize their
+    /// learning-owner work, and retain the caller's existing absolute deadline.
+    /// The generic executor still rejects a busy auxiliary owner immediately.
+    pub(crate) async fn run_learning<T, F>(
+        &self,
+        request: &RetrievalRequestWork,
+        execution: &crate::NeuralCognitiveExecutionV1,
+        operation: F,
+    ) -> Result<T, String>
+    where
+        T: Send + 'static,
+        F: FnOnce() -> Result<T, String> + Send + 'static,
+    {
+        execution.check()?;
+        request.checkpoint()?;
+        let admission = Arc::clone(&self.learning_admissions)
+            .try_acquire_owned()
+            .map_err(|_| "context learning admission capacity exhausted".to_string())?;
+        let turn = tokio::select! {
+            biased;
+            _ = execution.cancelled() => {
+                return Err("retrieval caller execution cancelled".to_string());
+            }
+            turn = tokio::time::timeout_at(
+                tokio::time::Instant::from_std(request.deadline()),
+                Arc::clone(&self.learning_turn).lock_owned(),
+            ) => {
+                turn.map_err(|_| "retrieval request deadline exceeded".to_string())?
+            }
+        };
+        execution.check()?;
+        request.checkpoint()?;
+        self.executor
+            .run_with_owner_guard(
+                request,
+                RetrievalBlockingKind::Ledger,
+                (turn, admission),
+                move |_| operation(),
+            )
+            .await
+    }
+
+    pub(crate) fn begin_execution(
+        &self,
+        execution: &crate::NeuralCognitiveExecutionV1,
+    ) -> Arc<RetrievalRequestWork> {
+        Arc::new(self.executor.begin_with_execution(
+            crate::retrieval_executor::RetrievalWorkClass::Delivery,
+            execution,
+        ))
+    }
+
+    pub(crate) fn executor(&self) -> &RetrievalExecutor {
+        &self.executor
+    }
 }
 
 impl Default for ContextPlanningHostV1 {
@@ -277,6 +524,10 @@ impl Default for ContextPlanningHostV1 {
             started: Instant::now(),
             clock: ContextPlanClock::default(),
             publication_ids: ContextPublicationIds::default(),
+            executor: RetrievalExecutor::new(),
+            learning_admissions: Arc::new(tokio::sync::Semaphore::new(2)),
+            learning_turn: Arc::new(tokio::sync::Mutex::new(())),
+            acknowledgment_waiters: Arc::new(tokio::sync::Semaphore::new(2)),
         }
     }
 }
@@ -680,6 +931,10 @@ pub(super) fn validate_plan_lease(
 #[cfg(test)]
 #[path = "cognitive_context_selector_tests.rs"]
 mod selector_tests;
+
+#[cfg(test)]
+#[path = "cognitive_context_learning_admission_tests.rs"]
+mod learning_admission_tests;
 
 #[cfg(all(test, feature = "hia-native"))]
 mod native_cleanup_tests {

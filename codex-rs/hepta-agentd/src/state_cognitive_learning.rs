@@ -65,6 +65,7 @@ impl AgentdState {
         Ok(runtime.current_generation)
     }
 
+    #[allow(clippy::too_many_arguments)]
     pub(super) async fn cognitive_context_with_learning_v2(
         &self,
         request_id: u64,
@@ -73,6 +74,7 @@ impl AgentdState {
         query: String,
         limit: u16,
         expected_binding: Sha256Digest,
+        execution: &crate::NeuralCognitiveExecutionV1,
     ) -> Result<AgentdResponse, AgentdError> {
         let binding: Digest32 = expected_binding
             .as_str()
@@ -118,7 +120,7 @@ impl AgentdState {
             );
         };
         let (result, progress, append_failure) =
-            crate::cognitive_context::read_with_learning_receipt(
+            crate::cognitive_context::read_with_learning_receipt_and_execution(
                 &self.context_plans,
                 &store.read_store,
                 key,
@@ -128,6 +130,7 @@ impl AgentdState {
                 self.cognitive_ranker.get(),
                 provider,
                 sink,
+                execution,
             )
             .await
             .into_parts();
@@ -165,7 +168,9 @@ impl AgentdState {
         request_id: u64,
         spawn_generation: u64,
         query: wire::CognitiveRetrievalCommitQueryV2,
+        execution: &crate::NeuralCognitiveExecutionV1,
     ) -> Result<AgentdResponse, AgentdError> {
+        let request_work = self.context_plans.begin_execution(execution);
         let key = self.retrieval_commit_key(
             query.original_body_generation,
             query.operation_id,
@@ -199,8 +204,9 @@ impl AgentdState {
         };
         // No constructor, append, retrieval, ranker, context lease or dispatch
         // is reachable from this read-only closure over the existing owner.
-        let observed =
-            tokio::task::spawn_blocking(move || sink.recover_retrieval_commit(&key)).await;
+        let observed = sink
+            .recover_retrieval_commit_with_work(&self.context_plans, &request_work, execution, &key)
+            .await;
         let current =
             self.retrieval_permission(spawn_generation, RetrievalPermission::HistoricalRead);
         let failure = if current.is_err() {
@@ -209,15 +215,15 @@ impl AgentdState {
             Some(wire::CognitiveLearningFailureV2::CurrentPermission)
         } else {
             match observed {
-                Ok(Ok(Some(row))) => {
+                Ok(Some(row)) => {
                     observation.evidence = projection::observed(&row, false);
                     None
                 }
-                Ok(Ok(None)) => {
+                Ok(None) => {
                     observation.evidence = wire::RetrievalCommitEvidenceV2::NotObserved;
                     None
                 }
-                Ok(Err(_)) | Err(_) => Some(wire::CognitiveLearningFailureV2::RecoveryUnavailable),
+                Err(_) => Some(wire::CognitiveLearningFailureV2::RecoveryUnavailable),
             }
         };
         self.retrieval_status_response(

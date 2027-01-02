@@ -26,6 +26,11 @@ use crate::ArtifactRegistryError;
 use crate::ProductionOwnerError;
 use crate::StateChange;
 
+use codex_hepta_cell_roles::CellRoleMetricProfileV1;
+use codex_hepta_cell_roles::CellRoleMetricReceiptV1;
+use codex_hepta_cell_roles::ROLE_METRIC_DECISION_SCHEMA_V1;
+use codex_hepta_cell_roles::RoleMetricAcceptancePolicyV1;
+
 pub const PLASTICITY_CANDIDATE_OWNER_SCHEMA_V1: &str =
     "hepta.learning.plasticity-candidate-owner.v1";
 
@@ -158,12 +163,7 @@ impl PlasticityCandidateOwnerV1 {
             return Err(PlasticityCandidateOwnerErrorV1::CandidateUnavailable);
         }
         let mut staged = registry.clone();
-        let event_id = StableId::new(format!(
-            "{}:register:{}",
-            self.operation_id.as_str(),
-            self.manifest.artifact_id.as_str()
-        ))
-        .map_err(|_| PlasticityCandidateOwnerErrorV1::InvalidManifest)?;
+        let event_id = self.event_id("register")?;
         staged.append(ArtifactEvent::Register {
             event_id,
             manifest: self.manifest.clone(),
@@ -249,12 +249,7 @@ impl PlasticityCandidateOwnerV1 {
     ) -> Result<PlasticityCandidateDispositionReceiptV1, PlasticityCandidateOwnerErrorV1> {
         self.validate_disposition_inputs(registry, &evaluator_id, evidence_digest)?;
         let mut staged = registry.clone();
-        let event_id = StableId::new(format!(
-            "{}:quarantine:{}",
-            self.operation_id.as_str(),
-            self.manifest.artifact_id.as_str()
-        ))
-        .map_err(|_| PlasticityCandidateOwnerErrorV1::ReceiptBinding)?;
+        let event_id = self.event_id("quarantine")?;
         staged.append(ArtifactEvent::Quarantine(StateChange {
             event_id,
             artifact_id: self.manifest.artifact_id.clone(),
@@ -409,10 +404,17 @@ impl PlasticityCandidateOwnerV1 {
     ) -> Result<(), PlasticityCandidateOwnerErrorV1> {
         codex_hepta_cell_roles::verify_plasticity_candidate_qualification_v1(qualification)
             .map_err(|_| PlasticityCandidateOwnerErrorV1::QualificationBinding)?;
+        let materialization = self
+            .materialization
+            .as_ref()
+            .ok_or(PlasticityCandidateOwnerErrorV1::CandidateUnavailable)?;
+        materialization.validate()?;
         if qualification.candidate_id != self.manifest.artifact_id
             || qualification.candidate_snapshot_digest != self.manifest.content_digest
+            || qualification.candidate_generation != self.manifest.generation
+            || qualification.proposer_id != self.producer_id
             || qualification.evaluator_id != self.evaluator_id
-            || qualification.candidate_artifact_receipt_digest.is_zero()
+            || qualification.candidate_artifact_receipt_digest != materialization.receipt_digest
         {
             return Err(PlasticityCandidateOwnerErrorV1::QualificationBinding);
         }
@@ -424,10 +426,34 @@ impl PlasticityCandidateOwnerV1 {
         let predecessor = registry
             .manifest(predecessor_id)
             .ok_or(PlasticityCandidateOwnerErrorV1::CandidateUnavailable)?;
-        if qualification.rollback_predecessor_digest != predecessor.content_digest {
+        if qualification.rollback_predecessor_digest != predecessor.content_digest
+            || qualification.selected_snapshot_digest != predecessor.content_digest
+            || qualification.baseline_generation != predecessor.generation
+            || [
+                qualification.trust_region_digest,
+                qualification.no_change_baseline_digest,
+                qualification.retention_receipt_digest,
+                qualification.forgetting_receipt_digest,
+                qualification.rollback_receipt_digest,
+                qualification.resource_receipt_digest,
+                qualification.future_window_digest,
+                qualification.metric_profile_digest,
+                qualification.metric_receipt_digest,
+            ]
+            .iter()
+            .any(|digest| digest.is_zero())
+        {
             return Err(PlasticityCandidateOwnerErrorV1::QualificationBinding);
         }
-        if decision.metric_receipt_digest != qualification.metric_receipt_digest
+        if decision.schema != ROLE_METRIC_DECISION_SCHEMA_V1
+            || decision.cell_id != qualification.cell_id
+            || decision.policy_digest.is_zero()
+            || decision.decision_digest.is_zero()
+            || decision.decision_digest != decision.content_digest()
+            || (decision.disposition == RoleMetricDecisionDispositionV1::Pass
+                && (!decision.failed_metrics.is_empty()
+                    || !decision.insufficient_metrics.is_empty()))
+            || decision.metric_receipt_digest != qualification.metric_receipt_digest
             || decision.profile_digest != qualification.metric_profile_digest
             || decision.generation != qualification.candidate_generation
             || decision.role != codex_hepta_types::CellRoleV1::Plasticity
@@ -439,6 +465,70 @@ impl PlasticityCandidateOwnerV1 {
             return Err(PlasticityCandidateOwnerErrorV1::MetricDecisionNotPass);
         }
         Ok(())
+    }
+
+    fn event_id(&self, phase: &str) -> Result<StableId, PlasticityCandidateOwnerErrorV1> {
+        let legacy = format!(
+            "{}:{phase}:{}",
+            self.operation_id.as_str(),
+            self.manifest.artifact_id.as_str()
+        );
+        if let Ok(id) = StableId::new(legacy) {
+            return Ok(id);
+        }
+        // Preserve every valid legacy ID; only overlong composites use this
+        // framed namespace, disjoint from the legacy colon-separated form.
+        let mut bytes = b"hepta.plasticity.registry-event.v2".to_vec();
+        push_id(&mut bytes, &self.operation_id);
+        push_id(&mut bytes, &self.manifest.artifact_id);
+        bytes.extend_from_slice(&(phase.len() as u64).to_be_bytes());
+        bytes.extend_from_slice(phase.as_bytes());
+        bytes.extend_from_slice(digest_manifest(&self.manifest).as_array());
+        let digest = Digest32::of_bytes(&bytes);
+        StableId::new(format!("plasticity-event.{digest}"))
+            .map_err(|_| PlasticityCandidateOwnerErrorV1::InvalidManifest)
+    }
+
+    pub fn quarantine_with_policy(
+        &mut self,
+        registry: &mut ArtifactRegistry,
+        qualification: &PlasticityCandidateQualificationReceiptV1,
+        decision: &RoleMetricDecisionReceiptV1,
+        policy: &RoleMetricAcceptancePolicyV1,
+        profile: &CellRoleMetricProfileV1,
+        metrics: &CellRoleMetricReceiptV1,
+    ) -> Result<PlasticityCandidateDispositionReceiptV1, PlasticityCandidateOwnerErrorV1> {
+        decision
+            .validate_against(policy, profile, metrics)
+            .map_err(|_| PlasticityCandidateOwnerErrorV1::MetricDecisionBinding)?;
+        if metrics.evaluator_id != self.evaluator_id
+            || profile.no_change_baseline_digest != qualification.no_change_baseline_digest
+            || profile.future_window_digest != qualification.future_window_digest
+        {
+            return Err(PlasticityCandidateOwnerErrorV1::QualificationBinding);
+        }
+        self.quarantine_evaluated(registry, qualification, decision)
+    }
+
+    pub fn retain_with_policy(
+        &mut self,
+        registry: &ArtifactRegistry,
+        qualification: &PlasticityCandidateQualificationReceiptV1,
+        decision: &RoleMetricDecisionReceiptV1,
+        policy: &RoleMetricAcceptancePolicyV1,
+        profile: &CellRoleMetricProfileV1,
+        metrics: &CellRoleMetricReceiptV1,
+    ) -> Result<PlasticityCandidateDispositionReceiptV1, PlasticityCandidateOwnerErrorV1> {
+        decision
+            .validate_against(policy, profile, metrics)
+            .map_err(|_| PlasticityCandidateOwnerErrorV1::MetricDecisionBinding)?;
+        if metrics.evaluator_id != self.evaluator_id
+            || profile.no_change_baseline_digest != qualification.no_change_baseline_digest
+            || profile.future_window_digest != qualification.future_window_digest
+        {
+            return Err(PlasticityCandidateOwnerErrorV1::QualificationBinding);
+        }
+        self.retain_evaluated(registry, qualification, decision)
     }
 }
 

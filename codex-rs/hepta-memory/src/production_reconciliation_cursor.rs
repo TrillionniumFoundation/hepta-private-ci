@@ -26,7 +26,7 @@ struct Scope {
 }
 
 #[derive(Default)]
-pub(super) struct ReconciliationCursor {
+pub(crate) struct ReconciliationCursor {
     scope: Mutex<Arc<Option<Scope>>>,
 }
 
@@ -104,7 +104,7 @@ impl ReconciliationCursor {
                 )
                 .bind(writer.lease_id())
                 .bind(destination)
-                .fetch_optional(&writer.store.pool)
+                .fetch_optional(writer.store.observation_pool())
                 .await
                 .map_err(|error| ProductionWriterError::Durability(error.to_string()))?;
                 let Some(upper) = upper else {
@@ -145,7 +145,7 @@ impl ReconciliationCursor {
             .bind(after_id)
             .bind(cycle.upper.0)
             .bind(&cycle.upper.1)
-            .fetch_optional(&writer.store.pool)
+            .fetch_optional(writer.store.observation_pool())
             .await
             .map_err(|error| ProductionWriterError::Durability(error.to_string()))?;
             let Some(first) = row else {
@@ -248,7 +248,7 @@ mod tests {
         );
         let stale = cursor.snapshot()?;
         assert_eq!(
-            cursor.publish(&stale, scope(&second, "second"), None)?,
+            cursor.publish(&stale, scope(&second, "second"), /*next*/ None)?,
             None
         );
         assert_eq!(
@@ -264,7 +264,7 @@ mod tests {
         assert_eq!(retained.destination, "second");
         assert!(retained.writer.ptr_eq(&Arc::downgrade(&second)));
         assert_eq!(
-            cursor.publish(&before_wrap, scope(&second, "second"), None)?,
+            cursor.publish(&before_wrap, scope(&second, "second"), /*next*/ None)?,
             None
         );
         assert_eq!(
@@ -297,9 +297,114 @@ mod tests {
         assert!(cursor.snapshot().is_err());
         assert!(
             cursor
-                .publish(&initial, scope(&identity_fixture()?, "destination"), None)
+                .publish(
+                    &initial,
+                    scope(&identity_fixture()?, "destination"),
+                    /*next*/ None
+                )
+                .is_err()
+        );
+        assert!(
+            cursor
+                .publish(
+                    &initial,
+                    scope(&identity_fixture()?, "destination"),
+                    Some("operation".to_string()),
+                )
                 .is_err()
         );
         Ok(())
+    }
+
+    #[test]
+    fn concurrent_same_snapshot_has_one_reservation_and_one_bounded_loser() {
+        let cursor = Arc::new(ReconciliationCursor::default());
+        let snapshot = cursor.snapshot().expect("snapshot");
+        let owner = identity_fixture().expect("identity fixture");
+        let barrier = Arc::new(Barrier::new(/*n*/ 2));
+        // Eagerly spawn both participants before joining either one. A lazy
+        // spawn-and-join iterator would deadlock the first barrier waiter.
+        let handles: [std::thread::JoinHandle<Option<String>>; 2] = std::array::from_fn(|_| {
+            let cursor = Arc::clone(&cursor);
+            let snapshot = Arc::clone(&snapshot);
+            let owner = Arc::clone(&owner);
+            let barrier = Arc::clone(&barrier);
+            std::thread::spawn(move || {
+                barrier.wait();
+                cursor
+                    .publish(
+                        &snapshot,
+                        scope(&owner, "destination"),
+                        Some("operation".to_string()),
+                    )
+                    .expect("CAS attempt")
+            })
+        });
+        let outcomes = handles.map(|handle| handle.join().expect("thread"));
+        assert_eq!(outcomes.iter().filter(|item| item.is_some()).count(), 1);
+        assert_eq!(outcomes.iter().filter(|item| item.is_none()).count(), 1);
+        let current = cursor.snapshot().expect("fresh snapshot");
+        assert!(!Arc::ptr_eq(&snapshot, &current));
+        assert_eq!(
+            cursor
+                .publish(
+                    &current,
+                    scope(&owner, "destination"),
+                    Some("next".to_string())
+                )
+                .expect("later progress"),
+            Some("next".to_string())
+        );
+    }
+
+    #[test]
+    fn stale_owner_and_destination_cannot_overwrite_empty_or_wrapped_version() {
+        let cursor = ReconciliationCursor::default();
+        let first_owner = identity_fixture().expect("identity fixture");
+        let next_owner = identity_fixture().expect("identity fixture");
+        let initial = cursor.snapshot().expect("initial");
+        cursor
+            .publish(
+                &initial,
+                scope(&first_owner, "first"),
+                Some("first-op".to_string()),
+            )
+            .expect("first scope");
+        let stale = cursor.snapshot().expect("old owner snapshot");
+        // Empty discovery still publishes the new scope/version.
+        assert_eq!(
+            cursor
+                .publish(&stale, scope(&next_owner, "next"), None)
+                .expect("empty scope switch"),
+            None
+        );
+        assert_eq!(
+            cursor
+                .publish(
+                    &stale,
+                    scope(&first_owner, "first"),
+                    Some("stale-op".to_string())
+                )
+                .expect("stale CAS"),
+            None
+        );
+        let current = cursor.snapshot().expect("current");
+        let current_scope = current.as_ref().as_ref().expect("scope retained");
+        assert_eq!(current_scope.destination, "next");
+        assert!(current_scope.writer.ptr_eq(&Arc::downgrade(&next_owner)));
+        // Repeating equal state values is still a new version, not pointer ABA.
+        cursor
+            .publish(&current, scope(&next_owner, "next"), None)
+            .expect("wrap version");
+        assert_eq!(
+            cursor
+                .publish(
+                    &current,
+                    scope(&next_owner, "next"),
+                    Some("old-cycle".to_string())
+                )
+                .expect("old-cycle CAS"),
+            None
+        );
     }
 }

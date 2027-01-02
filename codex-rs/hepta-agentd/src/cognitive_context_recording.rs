@@ -26,6 +26,9 @@ impl ContextLearningRecordV1<'_> {
     #[allow(clippy::too_many_arguments)]
     pub(super) async fn append(
         &mut self,
+        context_plans: &super::ContextPlanningHostV1,
+        request: &crate::retrieval_executor::RetrievalRequestWork,
+        execution: &crate::NeuralCognitiveExecutionV1,
         sink: &Arc<CognitiveRetrievalLearningSink>,
         owner: &AgentId,
         body_generation: u64,
@@ -49,7 +52,10 @@ impl ContextLearningRecordV1<'_> {
                 {
                     Err(RetrievalRecordingErrorV2::InvalidIdentity)
                 } else {
-                    sink.record_retrieval_once(
+                    sink.record_retrieval_once_with_work(
+                        context_plans,
+                        request,
+                        execution,
                         progress,
                         &assignment,
                         &delivered,

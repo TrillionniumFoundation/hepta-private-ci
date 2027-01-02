@@ -18,7 +18,6 @@ use codex_shell_command::shell_detect::detect_shell_type;
 use core_test_support::responses;
 use pretty_assertions::assert_eq;
 use serde_json::json;
-use tempfile::TempDir;
 use tokio::time::timeout;
 
 const AGENTS_INSTRUCTIONS: &str = "selected environment workspace instructions";
@@ -45,7 +44,7 @@ fn text_turn_params(thread_id: String, prompt: &str) -> TurnStartParams {
 #[tokio::test]
 async fn thread_start_reports_selected_environment_metadata() -> Result<()> {
     let server = responses::start_mock_server().await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     write_mock_config(codex_home.path(), &server.uri())?;
     let mut app_server = TestAppServer::builder()
         .with_codex_home(codex_home.path())
@@ -95,7 +94,7 @@ async fn thread_start_reports_selected_environment_instruction_source() -> Resul
         ]),
     )
     .await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     write_mock_config(codex_home.path(), &server.uri())?;
     let mut app_server = TestAppServer::builder()
         .with_codex_home(codex_home.path())
@@ -159,7 +158,7 @@ async fn turn_model_context_uses_selected_environment() -> Result<()> {
         ]),
     )
     .await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     write_mock_config(codex_home.path(), &server.uri())?;
     let mut app_server = TestAppServer::builder()
         .with_codex_home(codex_home.path())
@@ -233,7 +232,7 @@ async fn command_execution_notifications_preserve_selected_environment_paths() -
         create_final_assistant_message_sse_response("done")?,
     ])
     .await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     MockResponsesConfig::new(&server.uri())
         .with_root_config("compact_prompt = \"compact\"\nmodel_auto_compact_token_limit = 100000")
         .with_provider_config("supports_websockets = false")

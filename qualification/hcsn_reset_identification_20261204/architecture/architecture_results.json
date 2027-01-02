@@ -1,0 +1,189 @@
+{
+  "description": "Deterministic original-price identities; no training, no performance claim.",
+  "dependency_sha256": {
+    "contract-edit/contract_edit.py": "d78b0eb9a20e67d45e4e85728e8e003f3e7bc7b165d0527e68990243101cfc6b",
+    "theory/he_xiong_reference.py": "0a82fa1bd8bd8802a5c351a9b8a2e3223b3a7ca9d50acd8f12cbd1ce9141b78d"
+  },
+  "script_sha256": "8b95ab4472d59719fe3567530567973489dc697740b0ac20c6ecb1fe9d82ae44",
+  "contract": {
+    "boundary": 1.0000000000000002,
+    "positive_root": 1.2169473689358827,
+    "negative_root": -2.4853783708262416,
+    "constant_tail": -1.1152620941501834,
+    "right_second_derivative": 7.7235590002540615
+  },
+  "near_wall": [
+    {
+      "z": 0.01,
+      "phi": 0.0003806845329909169,
+      "phi_prime": 0.07559217099170262,
+      "phi_over_z_squared": 3.806845329909169,
+      "phi_prime_over_z": 7.5592170991702625
+    },
+    {
+      "z": 0.001,
+      "phi": 3.85624457605491e-06,
+      "phi_prime": 0.007706958845388781,
+      "phi_over_z_squared": 3.8562445760549102,
+      "phi_prime_over_z": 7.706958845388781
+    },
+    {
+      "z": 0.0001,
+      "phi": 3.8612256019921154e-08,
+      "phi_prime": 0.0007721897322236951,
+      "phi_over_z_squared": 3.8612256019921154,
+      "phi_prime_over_z": 7.721897322236951
+    },
+    {
+      "z": 1e-05,
+      "phi": 3.8617237863136513e-10,
+      "phi_prime": 7.723392815809251e-05,
+      "phi_over_z_squared": 3.8617237863136507,
+      "phi_prime_over_z": 7.72339281580925
+    }
+  ],
+  "price_spread": {
+    "shift": 0.4,
+    "right_limit": 0.5485134422461839,
+    "tail": [
+      {
+        "z": 4.0,
+        "direct": 0.5485144840133387,
+        "residual_form": 0.5485144840133158,
+        "derivative_residual_form": -2.5891854969645796e-06
+      },
+      {
+        "z": 8.0,
+        "direct": 0.5485134422970077,
+        "residual_form": 0.5485134422963288,
+        "derivative_residual_form": -1.2462888745000944e-10
+      },
+      {
+        "z": 12.0,
+        "direct": 0.5485134423943236,
+        "residual_form": 0.5485134422461864,
+        "derivative_residual_form": -5.99893657879523e-15
+      },
+      {
+        "z": 16.0,
+        "direct": 0.5485134236514568,
+        "residual_form": 0.5485134422461839,
+        "derivative_residual_form": -2.887552060580078e-19
+      },
+      {
+        "z": 24.0,
+        "direct": 0.5484619140625,
+        "residual_form": 0.5485134422461839,
+        "derivative_residual_form": -6.690228143057735e-28
+      },
+      {
+        "z": 32.0,
+        "direct": 0.390625,
+        "residual_form": 0.5485134422461839,
+        "derivative_residual_form": -1.5500725759095116e-36
+      }
+    ],
+    "joins": [
+      {
+        "z": -0.4,
+        "value_left": 0.0,
+        "value_at": 0.0,
+        "value_right": 3.849370195456746e-14,
+        "derivative_left": 0.0,
+        "derivative_at": 0.0,
+        "derivative_right": 7.723557333884375e-07
+      },
+      {
+        "z": 0.0,
+        "value_left": 0.37181818180296095,
+        "value_at": 0.3718183297322293,
+        "value_right": 0.3718184776614579,
+        "derivative_left": 1.4792925927844853,
+        "derivative_at": 1.479292772455135,
+        "derivative_right": 1.4792917999064066
+      }
+    ],
+    "value_remainder_identity_max_error": 2.8007842356111978e-14,
+    "derivative_remainder_identity_max_error": 3.255188951506102e-14,
+    "spread_identity_max_error": 5.0182080713057076e-14
+  },
+  "finite_sample_feature_bank": {
+    "n": 8,
+    "singular_values": [
+      15.5381420053505,
+      1.1426544380772872,
+      0.3442193208918174,
+      0.16126790779453823,
+      0.09011658872382387,
+      0.056832683584156746,
+      0.04104559737420181,
+      2.938468685977746e-06
+    ],
+    "condition": 5287836.511410819,
+    "diagonal": [
+      0.07047920041341746,
+      0.07047920041341746,
+      0.07047920041341749,
+      0.07047920041341749,
+      0.07047920041341743,
+      0.07047920041341743,
+      0.07047920041341743,
+      0.07047920041341743
+    ],
+    "max_interpolation_error": 4.365563466279809e-12,
+    "max_abs_readout": 352784.4635310267
+  },
+  "single_margin_and_phase": {
+    "price_alias_max_error": 0.0,
+    "two_channel_jacobian_singular_values": [
+      2.060567464545478,
+      7.787484741855608e-18
+    ],
+    "two_channel_centered_feature_singular_values": [
+      26.127321945995313,
+      2.416565788387842
+    ],
+    "even_readout_sine_target_min_uniform_error": 1.0,
+    "even_readout_sine_target_min_uniform_phase_mse": 0.5,
+    "unit_angular_speed_next_spike_times_for_aliased_phases": [
+      1.5707963267948966,
+      4.71238898038469
+    ]
+  },
+  "price_only_phase_probes": {
+    "center": 0.4,
+    "amplitude": 0.15,
+    "sampled_phi_prime_min": 1.1644666627802793,
+    "sampled_phi_prime_max": 1.7409411011943012,
+    "min_phase_tangent_norm": 0.19049615734647318,
+    "sampled_secant_chord_ratio_min": 0.19050140895003453,
+    "sampled_secant_chord_ratio_max": 0.24962820454031023,
+    "is_rigorous_interval_certificate": false
+  },
+  "population_counterexample": {
+    "law_1": "uniform phase",
+    "law_2": "equal atoms at plus/minus pi/2",
+    "both_first_harmonic_means": [
+      0.0,
+      0.0
+    ],
+    "unit_speed_horizon": 0.7853981633974483,
+    "event_probability_law_1": 0.125,
+    "event_probability_law_2": 0.0
+  },
+  "checks": {
+    "wall_conditions": true,
+    "c1_wall_limit": true,
+    "nonzero_right_curvature": true,
+    "analytic_remainder_identity": true,
+    "spread_identity_on_moderate_domain": true,
+    "spread_join_continuity": true,
+    "triangular_features": true,
+    "finite_sample_interpolation": true,
+    "phase_price_alias": true,
+    "jacobian_rank_one_but_feature_rank_two": true,
+    "price_probe_no_sampled_tangent_collapse": true,
+    "sampled_bilipschitz_bound": true
+  },
+  "all_checks_pass": true
+}

@@ -1510,7 +1510,11 @@ async fn external_header_auth_obeys_workspace_policy() {
             .set_external_auth(Arc::new(StaticExternalAuth(auth)))
             .await;
 
-        assert_eq!(result.is_ok(), should_succeed, "account ID: {account_id:?}");
+        assert_eq!(
+            result.is_ok(),
+            should_succeed,
+            "workspace policy result mismatch"
+        );
         assert_eq!(manager.auth_cached(), expected_auth);
     }
 }

@@ -9,6 +9,8 @@ use std::fmt;
 use std::sync::Arc;
 use std::sync::RwLock;
 use std::sync::Weak;
+use std::sync::atomic::AtomicBool;
+use std::sync::atomic::Ordering;
 
 use codex_hepta_types::Digest32;
 
@@ -36,6 +38,7 @@ pub(super) struct LiveOwnerReadStateV1 {
     last_now: u64,
     draining: bool,
     recovery_required: bool,
+    preparation_fenced: Arc<AtomicBool>,
 }
 
 impl LiveOwnerReadStateV1 {
@@ -45,6 +48,7 @@ impl LiveOwnerReadStateV1 {
         authority: OriginalArtifactReadAuthorityV1,
         draining: bool,
         recovery_required: bool,
+        preparation_fenced: Arc<AtomicBool>,
     ) -> Arc<RwLock<Self>> {
         Arc::new(RwLock::new(Self {
             open: true,
@@ -59,6 +63,7 @@ impl LiveOwnerReadStateV1 {
             last_now: config.now,
             draining,
             recovery_required,
+            preparation_fenced,
         }))
     }
 
@@ -74,7 +79,11 @@ impl LiveOwnerReadStateV1 {
         self.registry_records = service.registry.records().len();
         self.last_now = service.last_now;
         self.draining = service.draining;
-        self.recovery_required = service.recovery_required.is_some();
+        self.recovery_required = service.recovery_required.is_some()
+            || service.observation_guard.is_some()
+            || service.withdrawal_persistence_uncertain
+            || !service.withdrawals_settled()
+            || service.original_preparation_active.is_some();
     }
 
     fn require_current(
@@ -82,7 +91,11 @@ impl LiveOwnerReadStateV1 {
         view: &VerifiedCurrentRegistryViewV1,
         now: u64,
     ) -> Result<(), LiveArtifactDatasetErrorV1> {
-        if !self.open || self.draining || self.recovery_required {
+        if !self.open
+            || self.draining
+            || self.recovery_required
+            || self.preparation_fenced.load(Ordering::Acquire)
+        {
             return Err(LiveArtifactDatasetErrorV1::Unavailable);
         }
         if now < self.last_now {
@@ -226,10 +239,13 @@ impl LearningArtifactOwnerService {
     // The only mutable fact remains in the original service. Every public
     // mutation of its observed fields shares this exclusion and refreshes the
     // view even on an ordinary Err. An unwinding writer poisons future reads.
-    pub(super) fn with_live_read_excluded<T>(
+    pub(super) fn with_live_read_excluded<T, E>(
         &mut self,
-        mutate: impl FnOnce(&mut Self) -> Result<T, LearningArtifactOwnerServiceError>,
-    ) -> Result<T, LearningArtifactOwnerServiceError> {
+        mutate: impl FnOnce(&mut Self) -> Result<T, E>,
+    ) -> Result<T, E>
+    where
+        E: From<LearningArtifactOwnerServiceError>,
+    {
         let observer = Arc::clone(&self.live_reads);
         let mut state = observer.write().map_err(|_| {
             LearningArtifactOwnerServiceError::Host(ArtifactOwnerHostError::InternalInvariant)

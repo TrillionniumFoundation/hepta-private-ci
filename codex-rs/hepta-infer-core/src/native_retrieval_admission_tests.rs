@@ -442,9 +442,8 @@ fn unresolved_recovery_space_limits_other_appends_and_survives_reopen() {
     }
     assert!(admitted > 0 && admitted < 256);
     let expected = owner.native.records.clone();
-    let remaining = super::super::MAX_JOURNAL_BYTES
-        - owner.journal_bytes
-        - owner.native_retrieval.pending_response_bytes();
+    // All retained families, including native terminal headroom, own space.
+    let remaining = owner.journal_capacity_status().admissible_bytes;
     let before = fs::read(fixture.journal()).unwrap();
     assert_eq!(
         owner.append(&"\n".repeat(remaining as usize + 1)),
@@ -460,3 +459,6 @@ fn unresolved_recovery_space_limits_other_appends_and_survives_reopen() {
     assert_eq!(reopened.append("\n"), Err(Error::CapacityExceeded));
     assert_eq!(fs::read(fixture.journal()).unwrap(), complete);
 }
+
+#[path = "native_retrieval_maintenance_tests.rs"]
+mod maintenance;

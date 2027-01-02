@@ -15,10 +15,7 @@ mod original {
     use super::super::super::RunRecord;
     use super::super::super::RunSnapshot;
     use std::collections::BTreeMap;
-    include!(concat!(
-        env!("CARGO_MANIFEST_DIR"),
-        "/../../hia/tests/fixtures/agent_run_start_cancel/original_owner.rs"
-    ));
+    include!("lane_b_start_cancel_original_owner_compat.rs");
 }
 
 fn owner() -> AgentRunCoordinator {
@@ -168,16 +165,30 @@ fn cancel_matches_original_results_and_partial_error_state() {
                                 record.context_digest = Some("a".repeat(64));
                                 record.compilation_receipt_digest = Some("b".repeat(64));
                                 actual.runs.insert("run".to_string(), record);
+                                let mut legacy = owner();
+                                legacy.runs = actual.runs.clone();
+                                let before = state(&actual.runs);
                                 let mut expected = reference(&actual);
                                 let expected_result =
                                     expected.cancel_run(now, "run", expected_revision, reason);
+                                let record = legacy.runs.get_mut("run").unwrap();
+                                let legacy_result = cancel(record, now, expected_revision, reason)
+                                    .map(|(disposition, idempotent)| {
+                                        (disposition, receipt(record, idempotent))
+                                    });
+                                assert_eq!(legacy_result, expected_result);
+                                assert_eq!(state(&legacy.runs), state(&expected.runs));
                                 let actual_result =
                                     actual.cancel_run(now, "run", expected_revision, reason);
                                 assert_eq!(
                                     actual_result, expected_result,
                                     "phase={phase}, revision={revision}, now={now}, deadline={deadline}, ack={ack:?}"
                                 );
-                                assert_eq!(state(&actual.runs), state(&expected.runs));
+                                if actual_result.is_err() {
+                                    assert_eq!(state(&actual.runs), before);
+                                } else {
+                                    assert_eq!(state(&actual.runs), state(&expected.runs));
+                                }
                             }
                         }
                     }

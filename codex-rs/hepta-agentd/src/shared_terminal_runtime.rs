@@ -8,6 +8,9 @@ use std::sync::Arc;
 use std::sync::Weak;
 
 use codex_hepta_contracts::AgentId;
+use codex_hepta_intelligence::OutcomeCreditHistoryRequestV1;
+use codex_hepta_intelligence::read_outcome_credit_history_v1;
+use codex_hepta_learning_artifacts::ArtifactSelectionVerifierV1;
 use codex_hepta_learning_artifacts::LearningArtifactOwnerService;
 use tokio::sync::mpsc;
 use tokio_util::sync::CancellationToken;
@@ -24,6 +27,7 @@ use crate::PublishedHcsnThreeStepModelV1;
 use crate::PublishedSharedTerminalModelV1;
 use crate::SharedTerminalCandidateV1;
 use crate::SharedTerminalCellError;
+use crate::hcsn_native24_model::PublishedHcsnNative24ModelV1;
 use crate::shared_terminal_clock::SharedTerminalClockV1;
 
 #[path = "shared_terminal_runtime_credit.rs"]
@@ -33,6 +37,8 @@ mod credit;
 mod credit_tests;
 #[path = "shared_terminal_lattice_runtime.rs"]
 mod lattice;
+#[path = "shared_terminal_native24_runtime.rs"]
+mod native24;
 #[path = "shared_terminal_pen_runtime.rs"]
 mod pen;
 #[path = "shared_terminal_runtime_protocol.rs"]
@@ -79,6 +85,14 @@ mod pen_tests;
 #[path = "hcsn_lattice_runtime_tests.rs"]
 mod lattice_tests;
 
+#[cfg(test)]
+#[path = "hcsn_native24_runtime_tests.rs"]
+mod native24_tests;
+
+#[cfg(test)]
+#[path = "hcsn_native24_research_tests.rs"]
+mod native24_research_tests;
+
 /// Consumed once by AgentdConfig. Signed ledger/artifact lifetimes use the native
 /// Agentd Unix millisecond clock. Memory grants keep their own seconds clock.
 /// No request executes until the real daemon runs this exact owner composition.
@@ -112,6 +126,7 @@ impl SharedTerminalRuntimeBootstrapV1 {
                     learning,
                     artifacts,
                     retrieval_history: Default::default(),
+                    native24: None,
                     receiver,
                     identity: Arc::new(()),
                     models: Vec::new(),
@@ -153,6 +168,23 @@ impl SharedTerminalRuntimeBootstrapV1 {
         self.owner.parameter_plasticity.is_some()
     }
 
+    /// Bind a dedicated native24 Replay host and independent selector together.
+    /// Requests cannot replace either dependency or change the Replay scope.
+    pub fn with_native24_family(
+        mut self,
+        replay: AgentdSharedReplayHostV1,
+        verifier: ArtifactSelectionVerifierV1,
+    ) -> Result<Self, SharedTerminalRuntimeErrorV1> {
+        if self.owner.native24.is_some() {
+            return Err(SharedTerminalRuntimeErrorV1::Binding(
+                "native24 family already configured",
+            ));
+        }
+        replay.require_parameter_scope(crate::HcsnNative24ModelProfileV1::parameter_scope())?;
+        self.owner.native24 = Some(Native24Family { replay, verifier });
+        Ok(self)
+    }
+
     pub(crate) fn require_identity(&self, identity: &AgentdIdentity) -> Result<(), AgentdError> {
         self.owner.require_identity(identity)
     }
@@ -173,6 +205,12 @@ impl SharedTerminalRuntimeBootstrapV1 {
     }
 }
 
+// Both dependencies belong to this daemon generation, never a load request.
+struct Native24Family {
+    replay: AgentdSharedReplayHostV1,
+    verifier: ArtifactSelectionVerifierV1,
+}
+
 pub(crate) struct SharedTerminalRuntimeOwnerV1 {
     agent_id: AgentId,
     spawn_generation: u64,
@@ -181,6 +219,7 @@ pub(crate) struct SharedTerminalRuntimeOwnerV1 {
     artifacts: LearningArtifactOwnerService,
     retrieval_history:
         crate::shared_terminal_cell::retrieval_history::RetrievalHistoryConfiguration,
+    native24: Option<Native24Family>,
     receiver: mpsc::Receiver<Command>,
     identity: Arc<()>,
     models: Vec<ResidentModel>,
@@ -208,6 +247,7 @@ enum ResidentValue {
     PenPhase(Box<PublishedHcsnPenPhaseModelV1>),
     Lattice(Box<PublishedHcsnLatticeModelV1>),
     ThreeStep(Box<PublishedHcsnThreeStepModelV1>),
+    Native24(Box<PublishedHcsnNative24ModelV1>),
 }
 
 impl SharedTerminalRuntimeOwnerV1 {
@@ -252,7 +292,14 @@ impl SharedTerminalRuntimeOwnerV1 {
         }
         self.replay
             .require_native_consumer(&identity.agent_id, &identity.workspace)
-            .map_err(|error| AgentdError::Invalid(error.to_string()))
+            .map_err(|error| AgentdError::Invalid(error.to_string()))?;
+        if let Some(family) = &self.native24 {
+            family
+                .replay
+                .require_native_consumer(&identity.agent_id, &identity.workspace)
+                .map_err(|error| AgentdError::Invalid(error.to_string()))?;
+        }
+        Ok(())
     }
 
     pub(crate) async fn run(
@@ -353,6 +400,9 @@ impl SharedTerminalRuntimeOwnerV1 {
                 }
                 SharedTerminalRuntimeReplyV1::HistoricalAppend(receipt) => receipt
                     .map(|receipt| SharedTerminalRuntimeRecoveryV1::HistoricalAppend(*receipt)),
+                SharedTerminalRuntimeReplyV1::HistoricalOutcomeCredit(receipt) => Some(
+                    SharedTerminalRuntimeRecoveryV1::HistoricalOutcomeCredit(*receipt),
+                ),
                 SharedTerminalRuntimeReplyV1::CanonicalProviderOutputRecovery(value) => {
                     match *value {
                         CanonicalProviderOutputRecoveryV1::Historical { receipt, .. } => {
@@ -371,6 +421,7 @@ impl SharedTerminalRuntimeOwnerV1 {
                 | SharedTerminalRuntimeReplyV1::Loaded(_)
                 | SharedTerminalRuntimeReplyV1::Prediction(_)
                 | SharedTerminalRuntimeReplyV1::PenPhasePrediction(_)
+                | SharedTerminalRuntimeReplyV1::Native24Prediction(_)
                 | SharedTerminalRuntimeReplyV1::LatticePrediction(_)
                 | SharedTerminalRuntimeReplyV1::ThreeStepPrediction(_)
                 | SharedTerminalRuntimeReplyV1::StoppingComparison(_) => None,
@@ -655,6 +706,28 @@ impl SharedTerminalRuntimeOwnerV1 {
                 batch,
                 evidence,
             } => self.read_terminal_credit(predecessor, &batch, &evidence, state, cancellation)?,
+            Request::HistoricalOutcomeCredit {
+                decision_predecessor,
+                decision,
+                decision_evidence,
+                closure,
+            } => {
+                let receipt = learning.with_writer(
+                    |writer| -> Result<_, SharedTerminalRuntimeErrorV1> {
+                        Self::require_admission(state, cancellation)?;
+                        Ok(read_outcome_credit_history_v1(
+                            writer,
+                            OutcomeCreditHistoryRequestV1 {
+                                decision_predecessor,
+                                decision: &decision,
+                                decision_evidence: &decision_evidence,
+                                closure: &closure,
+                            },
+                        )?)
+                    },
+                )??;
+                Reply::HistoricalOutcomeCredit(Box::new(receipt))
+            }
             Request::Freeze { plan, evidence } => {
                 let dataset = learning.with_writer(
                     |writer| -> Result<_, SharedTerminalRuntimeErrorV1> {
@@ -843,6 +916,13 @@ impl SharedTerminalRuntimeOwnerV1 {
                 model,
                 belief_state,
             } => self.predict_lattice(&model, belief_state, state, cancellation)?,
+            Request::LoadNative24(request) => {
+                self.load_native24(*request, state, cancellation).await?
+            }
+            Request::PredictNative24 { model, selection } => {
+                self.predict_native24(&model, &selection, state, cancellation)
+                    .await?
+            }
         })
     }
 }

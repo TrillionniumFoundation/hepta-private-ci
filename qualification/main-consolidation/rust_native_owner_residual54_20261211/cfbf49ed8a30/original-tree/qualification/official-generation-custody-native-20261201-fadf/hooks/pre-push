@@ -1,0 +1,29 @@
+#!/usr/bin/env python3
+"""Allow only one fixed creation; never an update, deletion, or other target."""
+import json
+import os
+from pathlib import Path
+import sys
+
+COMMIT = "18b9a0a9d4847df66c5e62e9ab585b487cffe33f"
+TARGET = "refs/heads/evidence/official-generation-originals-fadf"
+REMOTE = "https://github.com/TrillionniumFoundation/hepta-private-ci.git"
+
+def main():
+    raw = sys.stdin.read(4097)
+    lines = raw.splitlines()
+    updates = [line.split() for line in lines]
+    valid = (len(sys.argv) == 3 and sys.argv[1:] == [REMOTE, REMOTE] and len(raw) <= 4096
+             and len(updates) == 1 and updates[0] == [COMMIT, COMMIT, TARGET, "0" * 40])
+    receipt = {"status": "ALLOWED_CREATE_ONLY" if valid else "REFUSED",
+               "remote_matches": len(sys.argv) == 3 and sys.argv[1:] == [REMOTE, REMOTE],
+               "updates": updates, "force": False}
+    with Path(os.environ["HEPTA_PUBLICATION_HOOK_RECEIPT"]).open("x") as handle:
+        json.dump(receipt, handle, indent=2)
+        handle.write("\n")
+    if not valid:
+        print("Refused: only the fixed absent reference may be created.", file=sys.stderr)
+    return 0 if valid else 1
+
+if __name__ == "__main__":
+    raise SystemExit(main())

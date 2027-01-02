@@ -114,7 +114,7 @@ fn contributor(
     dynamic_contributor(
         name,
         Arc::new(AtomicBool::new(active)),
-        None,
+        /*set_active_on_begin*/ None,
         behavior,
         events,
     )
@@ -156,7 +156,7 @@ async fn active_snapshot_is_stable_across_contributor_awaits() {
         builder.model_provider_policy_contributor(dynamic_contributor(
             "next",
             next_active,
-            None,
+            /*set_active_on_begin*/ None,
             Behavior::Block,
             &events,
         ));
@@ -234,7 +234,7 @@ async fn inactive_contributors_produce_no_policy() {
     let mut builder = ExtensionRegistryBuilder::<crate::config::Config>::new();
     builder.model_provider_policy_contributor(contributor(
         "inactive",
-        false,
+        /*active*/ false,
         Behavior::Allow {
             finish_error: false,
         },
@@ -269,7 +269,7 @@ async fn active_contributors_finish_in_registration_order() {
     for name in ["one", "two"] {
         builder.model_provider_policy_contributor(contributor(
             name,
-            true,
+            /*active*/ true,
             Behavior::Allow {
                 finish_error: false,
             },
@@ -329,7 +329,7 @@ async fn block_and_begin_error_close_previously_acquired_leases() {
         let mut builder = ExtensionRegistryBuilder::<crate::config::Config>::new();
         builder.model_provider_policy_contributor(contributor(
             "allow",
-            true,
+            /*active*/ true,
             Behavior::Allow {
                 finish_error: false,
             },
@@ -337,7 +337,7 @@ async fn block_and_begin_error_close_previously_acquired_leases() {
         ));
         builder.model_provider_policy_contributor(contributor(
             terminal_name,
-            true,
+            /*active*/ true,
             behavior,
             &events,
         ));
@@ -380,7 +380,7 @@ async fn composite_finish_attempts_every_lease_and_surfaces_failures() {
     for (name, finish_error) in [("bad", true), ("good", false), ("also_bad", true)] {
         builder.model_provider_policy_contributor(contributor(
             name,
-            true,
+            /*active*/ true,
             Behavior::Allow { finish_error },
             &events,
         ));
@@ -421,7 +421,7 @@ async fn cancelled_begin_closes_every_acquired_lease() {
     let mut builder = ExtensionRegistryBuilder::<crate::config::Config>::new();
     builder.model_provider_policy_contributor(contributor(
         "allow",
-        true,
+        /*active*/ true,
         Behavior::Allow {
             finish_error: false,
         },
@@ -429,7 +429,7 @@ async fn cancelled_begin_closes_every_acquired_lease() {
     ));
     builder.model_provider_policy_contributor(contributor(
         "pending",
-        true,
+        /*active*/ true,
         Behavior::Pending,
         &events,
     ));

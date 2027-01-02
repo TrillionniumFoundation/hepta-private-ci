@@ -159,9 +159,13 @@ fn calibrated_owner_receipt(risk_class: RiskClass) -> CalibratedIntuitionReceipt
 #[test]
 fn evaluator_maps_real_owner_slow_path_without_granting_authority() {
     let receipt = calibrated_owner_receipt(RiskClass::High);
-    let step =
-        EvaluatorAdapterV1::adapt(&context(CellRoleV1::Evaluator), &receipt, 700_000, 800_000)
-            .expect("evaluator adapter");
+    let step = EvaluatorAdapterV1::adapt(
+        &context(CellRoleV1::Evaluator),
+        &receipt,
+        /*uncertainty_ppm*/ 700_000,
+        /*ood_ppm*/ 800_000,
+    )
+    .expect("evaluator adapter");
     assert_eq!(step.receipt.status, CellStepStatusV1::SlowPath);
     assert!(step.result.slow_path);
     assert!(!step.result.abstained);
@@ -171,8 +175,13 @@ fn evaluator_maps_real_owner_slow_path_without_granting_authority() {
 #[test]
 fn evaluator_maps_real_owner_selection_and_binds_selected_candidate() {
     let receipt = calibrated_owner_receipt(RiskClass::Low);
-    let step = EvaluatorAdapterV1::adapt(&context(CellRoleV1::Evaluator), &receipt, 0, 0)
-        .expect("evaluator adapter");
+    let step = EvaluatorAdapterV1::adapt(
+        &context(CellRoleV1::Evaluator),
+        &receipt,
+        /*uncertainty_ppm*/ 0,
+        /*ood_ppm*/ 0,
+    )
+    .expect("evaluator adapter");
     assert_eq!(step.receipt.status, CellStepStatusV1::Accepted);
     assert_eq!(step.result.selected_candidate, Some(id("candidate:a")));
     assert!(!step.result.slow_path);

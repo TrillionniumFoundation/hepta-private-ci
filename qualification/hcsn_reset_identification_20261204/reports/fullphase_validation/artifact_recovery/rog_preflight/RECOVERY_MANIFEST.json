@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "kind": "Original ROG artifact-revalidation setup failure evidence",
+  "created_utc": "2026-12-05T04:56:27.789Z",
+  "frozen_source_commit": "d25883906fbcf511d894ef7bcee8aac2ccb0e236",
+  "files": [
+    {
+      "name": "stage1_base64_transport_failure.txt",
+      "key": "fullphase_revalidation_stage_read",
+      "remote_path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/terminals/dpty-6ccb3b6ec6a918859b2f9bdb4043ac1dc2e3d327e012e1a79c374c3b6cf16003/output.log",
+      "bytes": 487,
+      "sha256": "52d4ce88379aa4a80a4e37dc75067937c57f1477f3eb32260514c2609a0d5271",
+      "source_session_id": "dpty-6ccb3b6ec6a918859b2f9bdb4043ac1dc2e3d327e012e1a79c374c3b6cf16003",
+      "blob_sha": "c4b2f77ca5803c25425f8db2f0cc5005b7d6318a",
+      "path": "qualification/hcsn_reset_identification_20261204/reports/fullphase_validation/artifact_recovery/rog_preflight/stage1_base64_transport_failure.txt"
+    },
+    {
+      "name": "stage2_missing_threadpoolctl.txt",
+      "key": "fullphase_revalidation_stage_v2_read",
+      "remote_path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/terminals/dpty-e27cd656ba2dd0343b321587e7bef5077da5d44c24f9f2cac2edfc718f17a7b4/output.log",
+      "bytes": 216,
+      "sha256": "5bf6348d65a1bc1a434f47595597ce1f6c93a5d6809c886928ce09c55db8cc6a",
+      "source_session_id": "dpty-e27cd656ba2dd0343b321587e7bef5077da5d44c24f9f2cac2edfc718f17a7b4",
+      "blob_sha": "8c393d232b1250d1f3343b0af078e4c5ef69ab4a",
+      "path": "qualification/hcsn_reset_identification_20261204/reports/fullphase_validation/artifact_recovery/rog_preflight/stage2_missing_threadpoolctl.txt"
+    }
+  ],
+  "scientific_validator_invocations_on_ROG": 0,
+  "training_steps": 0,
+  "original_scientific_inputs_changed": false,
+  "source_gates_changed": false,
+  "events": [
+    "The first control-only unpacker exited 1 before source write because strict Base64 rejected MIME line wraps. Original failure bytes are retained.",
+    "The second control-only unpacker stripped wire whitespace then strictly decoded and verified each Git blob/SHA. It wrote the 12 exact frozen source/plan/seal files and copied six SHA-checked original input files; it then exited 1 on missing existing system dependency threadpoolctl.",
+    "Neither control-only process invoked a scientific validator. No dependency was installed and no shared import path was modified.",
+    "The parent explicitly reassigned exact frozen-code revalidation to the existing local Python stack, handled by editing_literature. New reports must state artifact-recovery revalidation and original report-byte loss."
+  ],
+  "source_bundle_sha256": "3b362c7e7ed29775a8d3deb84b269c34011d1346189d41febbaf3b17ef951f76",
+  "remote_recovery_directory": "/home/qian-qi/HeptaRuntimeTasks/hcsn-fullphase-artifact-revalidation-20261204-v1",
+  "branch_or_tree_updated": false
+}

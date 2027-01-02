@@ -37,6 +37,42 @@ const MAX_CANCEL_REASON_BYTES: usize = 512;
 const CANCEL_ACK_TIMEOUT_MS: u64 = 3_000;
 const DEADLINE_CANCEL_REASON: &str = "deadline_elapsed";
 
+/// Pure identity projection; callers still authenticate and revalidate the owner.
+pub(crate) fn revalidated_run_start_snapshot(
+    record: &RunStartRecordV1,
+) -> Result<RunSnapshot, AgentRunError> {
+    if record.objective_function_v1_digest.is_zero()
+        || record.objective_function_v1_bytes.is_empty()
+    {
+        return Err(AgentRunError::InvalidRunStart(
+            "canonical ObjectiveFunctionV1 identity",
+        ));
+    }
+    if record.disposition != RunStartObjectiveDispositionV1::Compiled {
+        return Err(AgentRunError::InvalidRunStart("objective disposition"));
+    }
+    if record.admission.authority.grants_any() {
+        return Err(AgentRunError::InvalidRunStart("authority"));
+    }
+    let deadline_ms = record
+        .admission
+        .deadline_unix_micros
+        .checked_add(999)
+        .map(|value| value / 1_000)
+        .ok_or(AgentRunError::ArithmeticOverflow)?;
+    Ok(RunSnapshot {
+        run_id: record.snapshot.run_id.to_string(),
+        request_digest: record.admission.admitted_source_digest.to_string(),
+        objective_digest: record.snapshot.objective_digest.to_string(),
+        body_digest: record.runtime_body_digest.to_string(),
+        artifact_set_digest: record.snapshot.artifact_set_digest.to_string(),
+        authority_epoch: record.snapshot.authority_epoch,
+        generation: record.snapshot.generation,
+        fence_digest: record.snapshot.fence_digest.to_string(),
+        deadline_ms,
+    })
+}
+
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub enum RunPhase {
     Admitted,
@@ -87,6 +123,13 @@ pub struct RunSnapshot {
     pub generation: u64,
     pub fence_digest: String,
     pub deadline_ms: u64,
+}
+
+impl RunSnapshot {
+    /// Project the original durable admission without authenticating it.
+    pub(crate) fn from_run_start(record: &RunStartRecordV1) -> Result<Self, AgentRunError> {
+        revalidated_run_start_snapshot(record)
+    }
 }
 
 #[derive(Clone, Debug, Eq, PartialEq)]
@@ -163,6 +206,7 @@ pub enum AgentRunError {
 struct RunRecord {
     approved_memory_input: Option<memory_input::ApprovedMemoryInputV1>,
     snapshot: RunSnapshot,
+    incarnation: u64,
     revision: u64,
     phase: RunPhase,
     context_digest: Option<String>,
@@ -184,6 +228,7 @@ pub struct AgentRunCoordinator {
     accepting_runs: bool,
     max_active_runs: usize,
     next_memory_input_incarnation: u64,
+    admission_sequence: u64,
 }
 
 impl AgentRunCoordinator {
@@ -204,6 +249,7 @@ impl AgentRunCoordinator {
             accepting_runs: true,
             max_active_runs,
             next_memory_input_incarnation: 1,
+            admission_sequence: 0,
         })
     }
 
@@ -252,9 +298,14 @@ impl AgentRunCoordinator {
                 return Err(AgentRunError::CapacityExceeded);
             }
         }
+        let incarnation = self
+            .admission_sequence
+            .checked_add(1)
+            .ok_or(AgentRunError::ArithmeticOverflow)?;
         let record = RunRecord {
             approved_memory_input: None,
             snapshot: snapshot.clone(),
+            incarnation,
             revision: 1,
             phase: RunPhase::Admitted,
             context_digest: None,
@@ -264,6 +315,7 @@ impl AgentRunCoordinator {
         };
         let result = receipt(&record, /*idempotent*/ false);
         self.runs.insert(snapshot.run_id, record);
+        self.admission_sequence = incarnation;
         Ok(result)
     }
 
@@ -276,39 +328,7 @@ impl AgentRunCoordinator {
         now_ms: u64,
         record: &RunStartRecordV1,
     ) -> Result<RunReceipt, AgentRunError> {
-        if record.objective_function_v1_digest.is_zero()
-            || record.objective_function_v1_bytes.is_empty()
-        {
-            return Err(AgentRunError::InvalidRunStart(
-                "canonical ObjectiveFunctionV1 identity",
-            ));
-        }
-        if record.disposition != RunStartObjectiveDispositionV1::Compiled {
-            return Err(AgentRunError::InvalidRunStart("objective disposition"));
-        }
-        if record.admission.authority.grants_any() {
-            return Err(AgentRunError::InvalidRunStart("authority"));
-        }
-        let deadline_ms = record
-            .admission
-            .deadline_unix_micros
-            .checked_add(999)
-            .map(|value| value / 1_000)
-            .ok_or(AgentRunError::ArithmeticOverflow)?;
-        self.start_run(
-            now_ms,
-            RunSnapshot {
-                run_id: record.snapshot.run_id.to_string(),
-                request_digest: record.admission.admitted_source_digest.to_string(),
-                objective_digest: record.snapshot.objective_digest.to_string(),
-                body_digest: record.runtime_body_digest.to_string(),
-                artifact_set_digest: record.snapshot.artifact_set_digest.to_string(),
-                authority_epoch: record.snapshot.authority_epoch,
-                generation: record.snapshot.generation,
-                fence_digest: record.snapshot.fence_digest.to_string(),
-                deadline_ms,
-            },
-        )
+        self.start_run(now_ms, revalidated_run_start_snapshot(record)?)
     }
 
     pub fn attach_context(
@@ -324,8 +344,9 @@ impl AgentRunCoordinator {
             .ok_or(AgentRunError::RunNotFound)?;
         #[cfg(feature = "hia-native")]
         {
-            let idempotent =
-                context_native::attach_context(record, now_ms, expected_revision, attachment)?;
+            let idempotent = commit_native_transition(record, |candidate| {
+                context_native::attach_context(candidate, now_ms, expected_revision, attachment)
+            })?;
             Ok(receipt(record, idempotent))
         }
         #[cfg(not(feature = "hia-native"))]
@@ -374,7 +395,9 @@ impl AgentRunCoordinator {
             .ok_or(AgentRunError::RunNotFound)?;
         #[cfg(feature = "hia-native")]
         {
-            let idempotent = transition_native::mark_dispatched(record, now_ms, expected_revision)?;
+            let idempotent = commit_native_transition(record, |candidate| {
+                transition_native::mark_dispatched(candidate, now_ms, expected_revision)
+            })?;
             Ok(receipt(record, idempotent))
         }
         #[cfg(not(feature = "hia-native"))]
@@ -411,8 +434,9 @@ impl AgentRunCoordinator {
             .ok_or(AgentRunError::RunNotFound)?;
         #[cfg(feature = "hia-native")]
         {
-            let (disposition, idempotent) =
-                start_cancel_native::cancel(record, now_ms, expected_revision, reason)?;
+            let (disposition, idempotent) = commit_native_transition(record, |candidate| {
+                start_cancel_native::cancel(candidate, now_ms, expected_revision, reason)
+            })?;
             Ok((disposition, receipt(record, idempotent)))
         }
         #[cfg(not(feature = "hia-native"))]
@@ -478,12 +502,14 @@ impl AgentRunCoordinator {
             .ok_or(AgentRunError::RunNotFound)?;
         #[cfg(feature = "hia-native")]
         {
-            let idempotent = transition_native::observe_terminal(
-                record,
-                expected_revision,
-                phase,
-                terminal_observed,
-            )?;
+            let idempotent = commit_native_transition(record, |candidate| {
+                transition_native::observe_terminal(
+                    candidate,
+                    expected_revision,
+                    phase,
+                    terminal_observed,
+                )
+            })?;
             Ok(receipt(record, idempotent))
         }
         #[cfg(not(feature = "hia-native"))]
@@ -564,9 +590,14 @@ impl AgentRunCoordinator {
         if self.active_run_count() >= self.max_active_runs || self.runs.len() >= MAX_RETAINED_RUNS {
             return Err(AgentRunError::CapacityExceeded);
         }
+        let incarnation = self
+            .admission_sequence
+            .checked_add(1)
+            .ok_or(AgentRunError::ArithmeticOverflow)?;
         let record = RunRecord {
             approved_memory_input: None,
             snapshot: recovery.snapshot,
+            incarnation,
             revision: recovery.revision,
             phase: RunPhase::Indeterminate,
             context_digest: Some(recovery.context_digest),
@@ -576,16 +607,18 @@ impl AgentRunCoordinator {
         };
         let result = receipt(&record, /*idempotent*/ false);
         self.runs.insert(run_id, record);
+        self.admission_sequence = incarnation;
         Ok(result)
     }
 
     pub fn expire_deadlines(&mut self, now_ms: u64) -> Result<usize, AgentRunError> {
         let mut changed = 0usize;
         for record in self.runs.values_mut() {
+            let next_changed = changed
+                .checked_add(1)
+                .ok_or(AgentRunError::ArithmeticOverflow)?;
             if expire_record(record, now_ms)? {
-                changed = changed
-                    .checked_add(1)
-                    .ok_or(AgentRunError::ArithmeticOverflow)?;
+                changed = next_changed;
             }
         }
         Ok(changed)
@@ -597,7 +630,9 @@ impl AgentRunCoordinator {
         for record in self.runs.values_mut() {
             #[cfg(feature = "hia-native")]
             {
-                drain_native::drain(record, now_ms, reason)?;
+                commit_native_transition(record, |candidate| {
+                    drain_native::drain(candidate, now_ms, reason)
+                })?;
             }
             #[cfg(not(feature = "hia-native"))]
             {
@@ -632,8 +667,18 @@ impl AgentRunCoordinator {
         validate_cancel_reason(reason)?;
         let mut changed = 0usize;
         for record in self.runs.values_mut() {
+            let next_changed =
+                if matches!(record.phase, RunPhase::Dispatched | RunPhase::Cancelling) {
+                    changed
+                        .checked_add(1)
+                        .ok_or(AgentRunError::ArithmeticOverflow)?
+                } else {
+                    changed
+                };
             #[cfg(feature = "hia-native")]
-            let record_changed = drain_native::mark_indeterminate(record, reason)?;
+            let record_changed = commit_native_transition(record, |candidate| {
+                drain_native::mark_indeterminate(candidate, reason)
+            })?;
             #[cfg(not(feature = "hia-native"))]
             let record_changed =
                 if matches!(record.phase, RunPhase::Dispatched | RunPhase::Cancelling) {
@@ -648,9 +693,7 @@ impl AgentRunCoordinator {
                     false
                 };
             if record_changed {
-                changed = changed
-                    .checked_add(1)
-                    .ok_or(AgentRunError::ArithmeticOverflow)?;
+                changed = next_changed;
             }
         }
         Ok(changed)
@@ -683,6 +726,16 @@ impl AgentRunCoordinator {
         self.runs
             .get(run_id)
             .map(|record| receipt(record, /*idempotent*/ false))
+    }
+
+    pub(crate) fn run_observation(&self, run_id: &str) -> Option<(RunSnapshot, u64, RunReceipt)> {
+        self.runs.get(run_id).map(|record| {
+            (
+                record.snapshot.clone(),
+                record.incarnation,
+                receipt(record, /*idempotent*/ false),
+            )
+        })
     }
 
     pub fn active_run_count(&self) -> usize {
@@ -797,6 +850,20 @@ fn validate_cancel_reason(reason: &str) -> Result<(), AgentRunError> {
     Ok(())
 }
 
+// The admitted native entry points only compute into borrowed buffers. Keep
+// their historical ABI behavior while publishing a record change only after
+// the complete transition succeeds.
+#[cfg(feature = "hia-native")]
+fn commit_native_transition<T>(
+    record: &mut RunRecord,
+    transition: impl FnOnce(&mut RunRecord) -> Result<T, AgentRunError>,
+) -> Result<T, AgentRunError> {
+    let mut candidate = record.clone();
+    let result = transition(&mut candidate)?;
+    *record = candidate;
+    Ok(result)
+}
+
 fn require_revision(record: &RunRecord, expected_revision: u64) -> Result<(), AgentRunError> {
     if record.revision != expected_revision {
         return Err(AgentRunError::StaleRevision);
@@ -814,7 +881,9 @@ fn require_live_deadline(record: &RunRecord, now_ms: u64) -> Result<(), AgentRun
 
 #[cfg(feature = "hia-native")]
 fn expire_record(record: &mut RunRecord, now_ms: u64) -> Result<bool, AgentRunError> {
-    deadline_native::expire(record, now_ms)
+    commit_native_transition(record, |candidate| {
+        deadline_native::expire(candidate, now_ms)
+    })
 }
 
 #[cfg(not(feature = "hia-native"))]
@@ -840,11 +909,11 @@ fn expire_record(record: &mut RunRecord, now_ms: u64) -> Result<bool, AgentRunEr
             Ok(true)
         }
         RunPhase::Dispatched => {
-            let deadline = cancel_ack_deadline(now_ms)?;
+            let ack_deadline = cancel_ack_deadline(now_ms)?;
             advance_revision(record)?;
             record.phase = RunPhase::Cancelling;
             record.cancel_reason = Some(DEADLINE_CANCEL_REASON.to_string());
-            record.cancel_ack_deadline_ms = Some(deadline);
+            record.cancel_ack_deadline_ms = Some(ack_deadline);
             Ok(true)
         }
         RunPhase::Cancelling
@@ -861,6 +930,7 @@ fn cancel_ack_deadline(now_ms: u64) -> Result<u64, AgentRunError> {
         .ok_or(AgentRunError::ArithmeticOverflow)
 }
 
+// Validate all other fallible inputs before committing this record revision.
 fn advance_revision(record: &mut RunRecord) -> Result<(), AgentRunError> {
     record.revision = record
         .revision
@@ -890,3 +960,10 @@ fn receipt(record: &RunRecord, idempotent: bool) -> RunReceipt {
 #[cfg(test)]
 #[path = "lane_b_runtime_tests.rs"]
 mod tests;
+
+#[path = "lane_b_bound.rs"]
+mod bound;
+
+#[cfg(test)]
+#[path = "lane_b_runtime_fault_tests.rs"]
+mod fault_tests;

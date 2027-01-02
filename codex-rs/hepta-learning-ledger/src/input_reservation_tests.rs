@@ -338,7 +338,7 @@ fn reservation_rejects_wrong_head_profile_and_bounds_without_mutating_history() 
     }
 }
 
-static NEXT_FILE: AtomicU64 = AtomicU64::new(0);
+static NEXT_FILE: AtomicU64 = AtomicU64::new(/*v*/ 0);
 struct FixtureFile(PathBuf);
 impl Drop for FixtureFile {
     fn drop(&mut self) {
@@ -351,7 +351,7 @@ fn durable_original_file_rebuilds_reservation_index_without_new_execution_fact()
     let path = FixtureFile(std::env::temp_dir().join(format!(
         "hepta-input-reservation-{}-{}",
         std::process::id(),
-        NEXT_FILE.fetch_add(1, Ordering::Relaxed)
+        NEXT_FILE.fetch_add(/*val*/ 1, Ordering::Relaxed)
     )));
     let file = OpenOptions::new()
         .create_new(true)
@@ -427,7 +427,7 @@ fn reservation_codec_is_complete_bounded_and_rejects_trailing_or_partial_materia
         assert!(crate::durable_codec::decode_event(&encoded[..end]).is_err());
     }
     let mut trailing = encoded;
-    trailing.push(0);
+    trailing.push(/*value*/ 0);
     assert!(crate::durable_codec::decode_event(&trailing).is_err());
     for old in [legacy(), authenticated()] {
         let bytes = crate::ledger::encode_event(&old);

@@ -73,6 +73,14 @@ impl Default for ControlRuntimePublicationHeadV1 {
     }
 }
 
+/// Unverified publication bytes with a caller-declared content digest.
+/// The publication constructor checks both; this value grants no authority.
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct ControlRuntimePublicationPayloadV1 {
+    pub subject_digest: Digest32,
+    pub bytes: Vec<u8>,
+}
+
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct ControlRuntimePublicationV1 {
     pub owner_id: StableId,
@@ -87,10 +95,11 @@ pub struct ControlRuntimePublicationV1 {
     pub publication_digest: Digest32,
 }
 
-/// Inputs used to validate and create one runtime publication.
+/// Inputs for a control-runtime publication before its sequence and digest are assigned.
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct ControlRuntimePublicationRequestV1 {
     pub owner_id: StableId,
+    pub expected: ControlRuntimePublicationHeadV1,
     pub policy_epoch: u64,
     pub kind: ControlRuntimePublicationKindV1,
     pub subject_digest: Digest32,
@@ -100,12 +109,62 @@ pub struct ControlRuntimePublicationRequestV1 {
 }
 
 impl ControlRuntimePublicationV1 {
-    pub fn new(
+    /// Validates a typed untrusted payload through the same complete request checks.
+    pub fn from_declared_payload(
+        owner_id: StableId,
         expected: ControlRuntimePublicationHeadV1,
+        policy_epoch: u64,
+        kind: ControlRuntimePublicationKindV1,
+        declared_payload: ControlRuntimePublicationPayloadV1,
+        journal_head: PlannerJournalHeadV1,
+        occurred_at_micros: u64,
+    ) -> Result<Self, ControlRuntimePublicationErrorV1> {
+        Self::from_request(ControlRuntimePublicationRequestV1 {
+            owner_id,
+            expected,
+            policy_epoch,
+            kind,
+            subject_digest: declared_payload.subject_digest,
+            payload: declared_payload.bytes,
+            journal_head,
+            occurred_at_micros,
+        })
+    }
+
+    /// Constructs a publication with the original V1 positional argument order.
+    #[expect(
+        clippy::too_many_arguments,
+        reason = "The public V1 constructor must retain its original positional signature"
+    )]
+    pub fn new(
+        owner_id: StableId,
+        expected: ControlRuntimePublicationHeadV1,
+        policy_epoch: u64,
+        kind: ControlRuntimePublicationKindV1,
+        subject_digest: Digest32,
+        payload: Vec<u8>,
+        journal_head: PlannerJournalHeadV1,
+        occurred_at_micros: u64,
+    ) -> Result<Self, ControlRuntimePublicationErrorV1> {
+        Self::from_request(ControlRuntimePublicationRequestV1 {
+            owner_id,
+            expected,
+            policy_epoch,
+            kind,
+            subject_digest,
+            payload,
+            journal_head,
+            occurred_at_micros,
+        })
+    }
+
+    /// Validates the inputs and binds the new record to its predecessor and journal head.
+    pub fn from_request(
         request: ControlRuntimePublicationRequestV1,
     ) -> Result<Self, ControlRuntimePublicationErrorV1> {
         let ControlRuntimePublicationRequestV1 {
             owner_id,
+            expected,
             policy_epoch,
             kind,
             subject_digest,
@@ -829,21 +888,19 @@ mod tests {
         expected: ControlRuntimePublicationHeadV1,
         payload: &[u8],
     ) -> ControlRuntimePublicationV1 {
-        ControlRuntimePublicationV1::new(
+        ControlRuntimePublicationV1::from_request(ControlRuntimePublicationRequestV1 {
+            owner_id: id("control.runtime"),
             expected,
-            ControlRuntimePublicationRequestV1 {
-                owner_id: id("control.runtime"),
-                policy_epoch: 1,
-                kind: ControlRuntimePublicationKindV1::DecisionCommitted,
-                subject_digest: Digest32::of_bytes(payload),
-                payload: payload.to_vec(),
-                journal_head: PlannerJournalHeadV1 {
-                    sequence: 1,
-                    entry_digest: digest("journal"),
-                },
-                occurred_at_micros: 10,
+            policy_epoch: 1,
+            kind: ControlRuntimePublicationKindV1::DecisionCommitted,
+            subject_digest: Digest32::of_bytes(payload),
+            payload: payload.to_vec(),
+            journal_head: PlannerJournalHeadV1 {
+                sequence: 1,
+                entry_digest: digest("journal"),
             },
-        )
+            occurred_at_micros: 10,
+        })
         .expect("record")
     }
 

@@ -127,6 +127,21 @@ impl UnixFinalUseAuthorizer {
         Self::from_config(config)
     }
 
+    /// Open the governed production configuration without accepting an
+    /// unpinned Linux authority. The compatibility `open` and `from_config`
+    /// APIs retain their original callers and validation.
+    pub fn open_production(config_path: &Path) -> Result<Self> {
+        let config: FinalUseAuthorizerConfig =
+            serde_json::from_slice(&read_private_config(config_path)?)?;
+        #[cfg(target_os = "linux")]
+        if config.issuer_process_identity.is_none() {
+            return Err(
+                "Linux production final-use authority requires issuer process identity".into(),
+            );
+        }
+        Self::from_config(config)
+    }
+
     pub fn from_config(config: FinalUseAuthorizerConfig) -> Result<Self> {
         if !config.issuer_socket.is_absolute() || !config.authority_state_dir.is_absolute() {
             return Err("final-use authority socket and state directory must be absolute".into());
@@ -393,7 +408,7 @@ fn capture_issuer_process_identity(pid: u32) -> Result<IssuerProcessSnapshot> {
     )?));
     let boot_id_sha256 = sha256_bytes(&canonical_proc_text(read_bounded(
         Path::new("/proc/sys/kernel/random/boot_id"),
-        256,
+        /*maximum*/ 256,
     )?));
     let final_stat =
         String::from_utf8(read_bounded(&proc_root.join("stat"), MAX_PROC_TEXT_BYTES)?)?;
@@ -485,7 +500,7 @@ fn read_private_config(path: &Path) -> Result<Vec<u8>> {
     }
     let mut file = std::fs::OpenOptions::new()
         .read(true)
-        .custom_flags(libc::O_NOFOLLOW)
+        .custom_flags(libc::O_NOFOLLOW | libc::O_NONBLOCK)
         .open(path)?;
     let metadata = file.metadata()?;
     let effective_uid = rustix::process::geteuid().as_raw();

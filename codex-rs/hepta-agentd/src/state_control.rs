@@ -25,6 +25,8 @@ use crate::LifecycleSnapshot;
 use crate::SessionIngress;
 use crate::SessionTransport;
 use crate::cognitive_context::CognitiveContextError;
+use crate::dev_native_record_diagnostics::DevNativeRecordStage;
+use crate::episodic_import::EpisodicImportIngress;
 
 use super::AgentdState;
 use super::poisoned_state;
@@ -41,15 +43,72 @@ const COGNITIVE_CONTROL_UNAVAILABLE_MESSAGE: &str =
     "this Agent's private cognitive control storage is unavailable";
 const COGNITIVE_READ_UNAVAILABLE_CODE: &str = "cognitive_read_unavailable";
 
+#[path = "native_memory_control.rs"]
+mod native_memory_control;
+use native_memory_control::NativeMemoryOperation;
+
 #[path = "state_cognitive_learning.rs"]
 mod cognitive_learning;
 
 impl AgentdState {
+    #[cfg(test)]
     pub(crate) async fn response(
         &self,
         request_id: u64,
         spawn_generation: u64,
         method: crate::AgentdMethod,
+    ) -> Result<AgentdResponse, AgentdError> {
+        self.response_with_retrieval_context_and_execution(
+            request_id,
+            spawn_generation,
+            method,
+            self.cognitive_retrieval_context.get(),
+            &crate::NeuralCognitiveExecutionV1::bounded_read(),
+        )
+        .await
+    }
+
+    pub(crate) async fn response_with_retrieval_context(
+        &self,
+        request_id: u64,
+        spawn_generation: u64,
+        method: crate::AgentdMethod,
+        current_retrieval: Option<&std::sync::Arc<dyn crate::CurrentMemoryRetrievalContext>>,
+    ) -> Result<AgentdResponse, AgentdError> {
+        self.response_with_retrieval_context_and_execution(
+            request_id,
+            spawn_generation,
+            method,
+            current_retrieval,
+            &crate::NeuralCognitiveExecutionV1::bounded_read(),
+        )
+        .await
+    }
+
+    pub(crate) async fn response_with_execution(
+        &self,
+        request_id: u64,
+        spawn_generation: u64,
+        method: crate::AgentdMethod,
+        execution: &crate::NeuralCognitiveExecutionV1,
+    ) -> Result<AgentdResponse, AgentdError> {
+        self.response_with_retrieval_context_and_execution(
+            request_id,
+            spawn_generation,
+            method,
+            self.cognitive_retrieval_context.get(),
+            execution,
+        )
+        .await
+    }
+
+    pub(crate) async fn response_with_retrieval_context_and_execution(
+        &self,
+        request_id: u64,
+        spawn_generation: u64,
+        method: crate::AgentdMethod,
+        current_retrieval: Option<&std::sync::Arc<dyn crate::CurrentMemoryRetrievalContext>>,
+        execution: &crate::NeuralCognitiveExecutionV1,
     ) -> Result<AgentdResponse, AgentdError> {
         let method = match method {
             crate::AgentdMethod::CognitiveContextWithLearningV2 {
@@ -66,39 +125,32 @@ impl AgentdState {
                         query,
                         limit,
                         expected_ledger_binding_digest,
+                        execution,
                     )
                     .await;
             }
             crate::AgentdMethod::CognitiveRetrievalCommitStatusV2 { query } => {
                 return self
-                    .cognitive_retrieval_commit_status_v2(request_id, spawn_generation, query)
+                    .cognitive_retrieval_commit_status_v2(
+                        request_id,
+                        spawn_generation,
+                        query,
+                        execution,
+                    )
                     .await;
             }
             other => other,
         };
-        self.response_with_retrieval_context(
-            request_id,
-            spawn_generation,
-            method,
-            self.cognitive_retrieval_context.get(),
-        )
-        .await
-    }
 
-    pub(crate) async fn response_with_retrieval_context(
-        &self,
-        request_id: u64,
-        spawn_generation: u64,
-        method: crate::AgentdMethod,
-        current_retrieval: Option<&std::sync::Arc<dyn crate::CurrentMemoryRetrievalContext>>,
-    ) -> Result<AgentdResponse, AgentdError> {
         if spawn_generation != self.identity.spawn_generation {
             return Err(AgentdError::GenerationFenced(format!(
                 "request spawn generation {spawn_generation} does not match {}",
                 self.identity.spawn_generation
             )));
         }
-        self.refresh_generation()?;
+        crate::control::record_phase(crate::control::ControlPhase::GenerationBefore);
+        self.refresh_generation_async().await?;
+        crate::control::record_phase(crate::control::ControlPhase::Dispatch);
         let (
             current_generation,
             lifecycle,
@@ -121,6 +173,28 @@ impl AgentdState {
                 runtime.fenced,
             )
         };
+        // These original methods write through the raw Store. They cannot run
+        // beside the new current-cut owner without consuming its exact Pending.
+        #[cfg(unix)]
+        if self.dev_native_record_host.get().is_some()
+            && matches!(
+                &method,
+                crate::AgentdMethod::MemoryFederationGrant { .. }
+                    | crate::AgentdMethod::MemoryFederationRevoke { .. }
+            )
+        {
+            return Err(AgentdError::Protocol(
+                "federation mutation is unavailable with the dev native Memory owner".to_string(),
+            ));
+        }
+        #[cfg(unix)]
+        if self.dev_native_record_host.get().is_some()
+            && matches!(&method, crate::AgentdMethod::EpisodicSnapshotImport { .. })
+        {
+            return Err(AgentdError::Protocol(
+                "episodic import is unavailable with the dev native Memory owner".to_string(),
+            ));
+        }
         let automation = self.automation.lock().map_err(poisoned_state)?.clone();
         let cognitive = self.cognitive.lock().map_err(poisoned_state)?.clone();
         // Automation remains an explicitly optional plane and therefore does
@@ -131,7 +205,136 @@ impl AgentdState {
             &method,
             crate::AgentdMethod::CognitiveContextAcknowledgeV1 { .. }
         );
+        let chain_observation_v4 = matches!(
+            &method,
+            crate::AgentdMethod::AutomationReconcileEffectV4 { .. }
+        );
         let payload = match method {
+            crate::AgentdMethod::Q24OriginalInitialTaskProgress { request } => {
+                #[cfg(target_os = "linux")]
+                {
+                    AgentdPayload::Q24OriginalInitialTaskProgress(
+                        AgentdState::read_original_q24_initial_task_progress(self, &request)
+                            .await?,
+                    )
+                }
+                #[cfg(not(target_os = "linux"))]
+                {
+                    let _ = request;
+                    return Err(AgentdError::Protocol(
+                        "original Initial task progress unavailable on this platform".into(),
+                    ));
+                }
+            }
+            crate::AgentdMethod::OriginalQ24TerminalAcceptance {} => {
+                #[cfg(target_os = "linux")]
+                {
+                    AgentdPayload::OriginalQ24TerminalAcceptance {
+                        data: AgentdState::read_original_q24_terminal_acceptance(self)?,
+                    }
+                }
+                #[cfg(not(target_os = "linux"))]
+                {
+                    return Err(AgentdError::Protocol(
+                        "original terminal acceptance unavailable on this platform".into(),
+                    ));
+                }
+            }
+            crate::AgentdMethod::OriginalQ24CompletedHistory {} => {
+                #[cfg(target_os = "linux")]
+                {
+                    AgentdPayload::OriginalQ24CompletedHistory {
+                        data: AgentdState::read_original_q24_completed_history(self)?,
+                    }
+                }
+                #[cfg(not(target_os = "linux"))]
+                {
+                    return Err(AgentdError::Protocol(
+                        "original completed history unavailable on this platform".into(),
+                    ));
+                }
+            }
+            crate::AgentdMethod::Q24OriginalTaskObservation {} => {
+                #[cfg(target_os = "linux")]
+                {
+                    AgentdPayload::Q24OriginalTaskObservation(
+                        self.read_original_q24_control_task()?,
+                    )
+                }
+                #[cfg(not(target_os = "linux"))]
+                {
+                    return Err(AgentdError::Protocol(
+                        "original Q24 task observation unavailable on this platform".into(),
+                    ));
+                }
+            }
+            crate::AgentdMethod::Q24OriginalTerminalOutcome { request } => {
+                #[cfg(target_os = "linux")]
+                {
+                    AgentdPayload::Q24OriginalTerminalOutcome(
+                        self.submit_original_q24_control_outcome(&request)?,
+                    )
+                }
+                #[cfg(not(target_os = "linux"))]
+                {
+                    let _ = request;
+                    return Err(AgentdError::Protocol(
+                        "original Q24 Outcome owner unavailable on this platform".into(),
+                    ));
+                }
+            }
+            crate::AgentdMethod::Generation { request } => {
+                AgentdPayload::Generation(self.generation_control(request).await?)
+            }
+            crate::AgentdMethod::MemoryCellReadStart { request } => {
+                self.native_memory_control(NativeMemoryOperation::Start(request))
+                    .await?
+            }
+            crate::AgentdMethod::MemoryCellReadStatus { invocation_id } => {
+                self.native_memory_control(NativeMemoryOperation::Status(invocation_id))
+                    .await?
+            }
+            crate::AgentdMethod::DevNativeRecordRemember { record_json } => {
+                require_cognitive_control_ready(
+                    lifecycle,
+                    app_server_ready,
+                    critical_stores_ready,
+                    revocation_ready,
+                    required_ports_ready,
+                    admission_open,
+                    fenced,
+                )
+                .map_err(|_| {
+                    AgentdError::Protocol(
+                        DevNativeRecordStage::BeforeBeginControlReady
+                            .public_stage_message()
+                            .to_string(),
+                    )
+                })?;
+                #[cfg(unix)]
+                {
+                    let host = self.dev_native_record_host.get().ok_or_else(|| {
+                        AgentdError::Protocol(
+                            DevNativeRecordStage::BeforeBeginHostConfigured
+                                .public_stage_message()
+                                .to_string(),
+                        )
+                    })?;
+                    return host
+                        .remember(self, request_id, record_json)
+                        .await
+                        .map_err(|stage| {
+                            AgentdError::Protocol(stage.public_stage_message().to_string())
+                        });
+                }
+                #[cfg(not(unix))]
+                {
+                    let _ = record_json;
+                    return Err(AgentdError::Protocol(
+                        "dev native record persistence requires Unix".to_string(),
+                    ));
+                }
+            }
             crate::AgentdMethod::Capabilities => {
                 let mut capabilities = vec![
                     crate::AgentdCapability::new(
@@ -155,10 +358,76 @@ impl AgentdState {
                         .map_err(AgentdError::Protocol)?,
                     );
                 }
+                capabilities.push(
+                    crate::AgentdCapability::new(
+                        crate::AGENTD_CAPABILITY_AUTOMATION_LIST_PAGE_V1,
+                        /*major*/ 1,
+                        /*minor*/ 0,
+                    )
+                    .map_err(AgentdError::Protocol)?,
+                );
+                #[cfg(target_os = "linux")]
+                if self.original_q24_completed_history.get().is_some() {
+                    capabilities.push(
+                        crate::AgentdCapability::new(
+                            codex_hepta_agent_protocol::AGENTD_Q24_COMPLETED_HISTORY_CAPABILITY,
+                            /*major*/ 1,
+                            /*minor*/ 0,
+                        )
+                        .map_err(AgentdError::Protocol)?,
+                    );
+                }
+                #[cfg(target_os = "linux")]
+                if self.original_q24_outcome_control.get().is_some() {
+                    capabilities.push(
+                        crate::AgentdCapability::new(
+                            codex_hepta_agent_protocol::AGENTD_Q24_ORIGINAL_TASK_OBSERVATION_CAPABILITY,
+                            /*major*/ 1,
+                            /*minor*/ 0,
+                        )
+                        .map_err(AgentdError::Protocol)?,
+                    );
+                    capabilities.push(
+                        crate::AgentdCapability::new(
+                            codex_hepta_agent_protocol::AGENTD_Q24_ORIGINAL_OUTCOME_CAPABILITY,
+                            /*major*/ 1,
+                            /*minor*/ 0,
+                        )
+                        .map_err(AgentdError::Protocol)?,
+                    );
+                }
+                if self.generation_control_enabled()? {
+                    capabilities.push(
+                        crate::AgentdCapability::new(
+                            codex_hepta_agent_protocol::AGENTD_GENERATION_CONTROL_CAPABILITY,
+                            /*major*/ 1,
+                            /*minor*/ 0,
+                        )
+                        .map_err(AgentdError::Protocol)?,
+                    );
+                }
                 if self.automation_effect_host().is_some() {
                     capabilities.push(
                         crate::AgentdCapability::new(
                             crate::AGENTD_CAPABILITY_AUTOMATION_EXTERNAL_EFFECT,
+                            /*major*/ 1,
+                            /*minor*/ 0,
+                        )
+                        .map_err(AgentdError::Protocol)?,
+                    );
+                    capabilities.push(
+                        crate::AgentdCapability::new(
+                            crate::AGENTD_CAPABILITY_AUTOMATION_EFFECT_CHAIN_V4,
+                            /*major*/ 1,
+                            /*minor*/ 0,
+                        )
+                        .map_err(AgentdError::Protocol)?,
+                    );
+                }
+                if self.episodic_snapshot_import.get().is_some() {
+                    capabilities.push(
+                        crate::AgentdCapability::new(
+                            codex_hepta_agent_protocol::EPISODIC_SNAPSHOT_IMPORT_CAPABILITY,
                             /*major*/ 1,
                             /*minor*/ 0,
                         )
@@ -225,6 +494,24 @@ impl AgentdState {
                     capabilities.push(
                         crate::AgentdCapability::new(
                             "objective.start",
+                            /*major*/ 1,
+                            /*minor*/ 0,
+                        )
+                        .map_err(AgentdError::Protocol)?,
+                    );
+                    capabilities.push(
+                        crate::AgentdCapability::new(
+                            "objective.admission.read",
+                            /*major*/ 1,
+                            /*minor*/ 0,
+                        )
+                        .map_err(AgentdError::Protocol)?,
+                    );
+                }
+                if self.native_memory_cell.get().is_some() {
+                    capabilities.push(
+                        crate::AgentdCapability::new(
+                            "memory.cell.native",
                             /*major*/ 1,
                             /*minor*/ 0,
                         )
@@ -371,6 +658,7 @@ impl AgentdState {
                         store.read_store.as_ref(),
                         request,
                         memory,
+                        execution,
                     )
                     .await;
             }
@@ -398,6 +686,15 @@ impl AgentdState {
                     },
                 }
             }
+            crate::AgentdMethod::ObjectiveAdmission { query } => {
+                let outcome = match self.objective_runtime.get() {
+                    Some(host) => host.admission_history(self.identity(), query),
+                    None => crate::ObjectiveAdmissionOutcome::Unknown {
+                        reason: crate::ObjectiveAdmissionUnknownReason::OwnerUnavailable,
+                    },
+                };
+                AgentdPayload::ObjectiveAdmission { outcome }
+            }
             crate::AgentdMethod::AuthBusText { request } => AgentdPayload::AuthBusTextStatus(
                 crate::authbus_ingress::submit(self, request).await?,
             ),
@@ -405,6 +702,13 @@ impl AgentdState {
                 AgentdPayload::AuthBusTextStatus(
                     crate::authbus_ingress::status(self, delivery_id).await?,
                 )
+            }
+            crate::AgentdMethod::AuthBusTextLookup { delivery_id } => {
+                let status = crate::authbus_ingress::lookup(self, &delivery_id).await?;
+                AgentdPayload::AuthBusTextLookup {
+                    delivery_id,
+                    status,
+                }
             }
             crate::AgentdMethod::KernelEvidenceAppend { request } => {
                 AgentdPayload::KernelEvidenceResult(
@@ -450,7 +754,8 @@ impl AgentdState {
                         cognitive_control_unavailable(),
                     );
                 };
-                return self
+                execution.check().map_err(AgentdError::Protocol)?;
+                let response = self
                     .objective_candidates_response(
                         request_id,
                         store.read_store.as_ref(),
@@ -459,14 +764,20 @@ impl AgentdState {
                         publication_digest.as_deref(),
                         &query,
                         limit,
+                        execution,
                     )
                     .await;
+                execution.check().map_err(AgentdError::Protocol)?;
+                return response;
             }
             crate::AgentdMethod::CognitiveContextForRunV1 { .. }
             | crate::AgentdMethod::CognitiveContextAcknowledgeForRunV1 { .. } => {
                 return Err(AgentdError::Protocol(
                     "run-bound Memory requests require the original control owner".to_string(),
                 ));
+            }
+            crate::AgentdMethod::EpisodicSnapshotImport { snapshot_json } => {
+                self.import_episodic_snapshot(&snapshot_json).await?
             }
             crate::AgentdMethod::CognitiveContext { query, limit } => {
                 require_cognitive_control_ready(
@@ -486,9 +797,27 @@ impl AgentdState {
                     );
                 };
                 let store = owner.read_store;
+                let request_work = self.context_plans.begin_execution(execution);
+                let source = self
+                    .episodic_snapshot_import
+                    .get()
+                    .map(EpisodicImportIngress::source_read)
+                    .transpose()?;
+                let retrieval_application =
+                    self.cognitive_retrieval_mode.get().copied().map_or_else(
+                        || {
+                            if current_retrieval.is_some() {
+                                crate::config::CognitiveRetrievalApplication::Apply
+                            } else {
+                                crate::config::CognitiveRetrievalApplication::Compatibility
+                            }
+                        },
+                        |mode| mode.application(request_id),
+                    );
                 // The model and context plan bind to the body that was launched.
                 // Current lifecycle authority remains fenced before and after I/O.
-                let result = crate::cognitive_context::prepare_with_retrieval_context_and_learning(
+                crate::control::record_phase(crate::control::ControlPhase::CognitiveRead);
+                let result = crate::cognitive_context::prepare_with_retrieval_application_and_learning_with_work(
                     &self.context_plans,
                     &store,
                     &self.identity.agent_id,
@@ -496,20 +825,31 @@ impl AgentdState {
                     &query,
                     limit,
                     self.cognitive_ranker.get(),
+                    retrieval_application,
                     current_retrieval,
                     self.cognitive_retrieval_learning.get(),
                     Some(request_id),
+                    execution,
+                    std::sync::Arc::clone(&request_work),
                 )
                 .await;
-                let result = crate::cognitive_request_context::revalidate_after(
+                let result = crate::cognitive_request_context::revalidate_after_with_work(
                     result,
                     current_retrieval,
                     &store,
                     &self.identity.agent_id,
                     self.identity.spawn_generation,
+                    self.context_plans.executor(),
+                    &request_work,
                 )
                 .await;
-                self.refresh_generation()?;
+                if result.is_ok()
+                    && let Some(source) = &source
+                {
+                    source.revalidate()?;
+                }
+                crate::control::record_phase(crate::control::ControlPhase::GenerationAfter);
+                self.refresh_generation_async().await?;
                 {
                     let runtime = self.runtime.lock().map_err(poisoned_state)?;
                     require_cognitive_control_ready(
@@ -522,11 +862,13 @@ impl AgentdState {
                         runtime.fenced,
                     )?;
                 }
-                // Read preparation has performed no Ledger append. Only this
-                // dispatcher, after its original generation/readiness fences,
-                // admits the response lease that a later consumer may ACK.
-                let result = result
-                    .map(crate::cognitive_context::PreparedCognitiveContextPublication::publish);
+                // Durable preparation is still unexposed. Only this dispatcher,
+                // after its original generation/readiness fences, publishes the
+                // exact response lease that a later consumer may acknowledge.
+                let result = result.and_then(|prepared| {
+                    prepared.require_current_execution()?;
+                    Ok(prepared.publish())
+                });
                 match result {
                     Ok(snapshot) => AgentdPayload::CognitiveContext(snapshot),
                     Err(CognitiveContextError::Store(error)) => {
@@ -562,6 +904,180 @@ impl AgentdState {
                     }
                 }
             }
+            crate::AgentdMethod::CognitiveContextRevalidate {
+                snapshot_digest,
+                read_digest,
+                omitted_records,
+                items,
+                plan,
+            }
+            | crate::AgentdMethod::CognitiveContextAcknowledgeV1 {
+                snapshot_digest,
+                read_digest,
+                omitted_records,
+                items,
+                plan,
+            } => {
+                require_cognitive_control_ready(
+                    lifecycle,
+                    app_server_ready,
+                    critical_stores_ready,
+                    revocation_ready,
+                    required_ports_ready,
+                    admission_open,
+                    fenced,
+                )?;
+                let Some(owner) = cognitive else {
+                    return self.response_with_payload(
+                        request_id,
+                        current_generation,
+                        cognitive_control_unavailable(),
+                    );
+                };
+                let store = owner.read_store;
+                let request_work = self.context_plans.begin_execution(execution);
+                let source = self
+                    .episodic_snapshot_import
+                    .get()
+                    .map(EpisodicImportIngress::source_read)
+                    .transpose()?;
+                crate::control::record_phase(crate::control::ControlPhase::CognitiveRevalidate);
+                let result = crate::cognitive_context::prepare_revalidation_with_work(
+                    &self.context_plans,
+                    store.as_ref(),
+                    &self.identity.agent_id,
+                    &snapshot_digest,
+                    &read_digest,
+                    omitted_records,
+                    &items,
+                    plan.as_ref(),
+                    self.cognitive_ranker.get(),
+                    self.identity.spawn_generation,
+                    current_retrieval,
+                    execution,
+                    std::sync::Arc::clone(&request_work),
+                )
+                .await;
+                let result = crate::cognitive_request_context::revalidate_after_with_work(
+                    result,
+                    current_retrieval,
+                    &store,
+                    &self.identity.agent_id,
+                    self.identity.spawn_generation,
+                    self.context_plans.executor(),
+                    &request_work,
+                )
+                .await;
+                if result.is_ok()
+                    && let Some(source) = &source
+                {
+                    source.revalidate()?;
+                }
+                crate::control::record_phase(crate::control::ControlPhase::GenerationAfter);
+                self.refresh_generation_async().await?;
+                {
+                    let runtime = self.runtime.lock().map_err(poisoned_state)?;
+                    require_cognitive_control_ready(
+                        runtime.lifecycle,
+                        runtime.app_server_ready,
+                        runtime.critical_stores_ready,
+                        runtime.revocation_ready,
+                        runtime.required_ports_ready,
+                        runtime.admission_open,
+                        runtime.fenced,
+                    )?;
+                }
+                // The exact-response ACK has passed both owner and serving
+                // generation fences. Its durable exposure is historical fact;
+                // final use still needs fresh fences after the Ledger I/O.
+                // Physical model use is proved by the inference journal.
+                let result = match result {
+                    Ok(prepared) => prepared.acknowledge_with_selector().await,
+                    Err(error) => Err(error),
+                };
+                let result = crate::cognitive_request_context::revalidate_after_with_work(
+                    result,
+                    current_retrieval,
+                    &store,
+                    &self.identity.agent_id,
+                    self.identity.spawn_generation,
+                    self.context_plans.executor(),
+                    &request_work,
+                )
+                .await;
+                if result.is_ok()
+                    && let Some(source) = &source
+                {
+                    source.revalidate()?;
+                }
+                crate::control::record_phase(crate::control::ControlPhase::GenerationAfter);
+                self.refresh_generation_async().await?;
+                {
+                    let runtime = self.runtime.lock().map_err(poisoned_state)?;
+                    require_cognitive_control_ready(
+                        runtime.lifecycle,
+                        runtime.app_server_ready,
+                        runtime.critical_stores_ready,
+                        runtime.revocation_ready,
+                        runtime.required_ports_ready,
+                        runtime.admission_open,
+                        runtime.fenced,
+                    )?;
+                }
+                let result = result.and_then(|acknowledgment| {
+                    request_work
+                        .checkpoint()
+                        .map_err(CognitiveContextError::ReadUnavailable)?;
+                    Ok(acknowledgment)
+                });
+                match result {
+                    Ok(acknowledgment) => {
+                        if wants_retrieval_selector {
+                            AgentdPayload::CognitiveContextAcknowledgedV1(acknowledgment)
+                        } else {
+                            AgentdPayload::CognitiveContextRevalidated(acknowledgment.revalidation)
+                        }
+                    }
+                    Err(CognitiveContextError::Store(error)) => {
+                        return self.cognitive_error_response(
+                            request_id,
+                            current_generation,
+                            error,
+                        );
+                    }
+                    Err(CognitiveContextError::ReadUnavailable(message)) => AgentdPayload::Error {
+                        code: COGNITIVE_READ_UNAVAILABLE_CODE.to_string(),
+                        message,
+                    },
+                    Err(CognitiveContextError::RankerUnavailable) => {
+                        return self.response_with_payload(
+                            request_id,
+                            current_generation,
+                            AgentdPayload::Error {
+                                code: "cognitive_ranker_unavailable".to_string(),
+                                message: "current cognitive ranking artifact is unavailable"
+                                    .to_string(),
+                            },
+                        );
+                    }
+                    Err(CognitiveContextError::ProductionAuthority(error)) => {
+                        return Err(error.into());
+                    }
+                    Err(CognitiveContextError::RetrievalContextUnavailable) => {
+                        AgentdPayload::Error {
+                            code: "cognitive_retrieval_context_unavailable".to_string(),
+                            message: "selected retrieval context is unavailable or no longer current; explicit reload required".to_string(),
+                        }
+                    }
+                    Err(CognitiveContextError::RetrievalLearningUnavailable) => {
+                        AgentdPayload::Error {
+                            code: "cognitive_retrieval_learning_unavailable".to_string(),
+                            message: "retrieval assignment could not be durably recorded by the learning ledger owner".to_string(),
+                        }
+                    }
+                }
+            }
+
             crate::AgentdMethod::CognitiveRetrievalAssignmentCurrentV1 { selector } => {
                 require_cognitive_control_ready(
                     lifecycle,
@@ -612,148 +1128,7 @@ impl AgentdState {
                     },
                 }
             }
-            crate::AgentdMethod::CognitiveContextRevalidate {
-                snapshot_digest,
-                read_digest,
-                omitted_records,
-                items,
-                plan,
-            }
-            | crate::AgentdMethod::CognitiveContextAcknowledgeV1 {
-                snapshot_digest,
-                read_digest,
-                omitted_records,
-                items,
-                plan,
-            } => {
-                require_cognitive_control_ready(
-                    lifecycle,
-                    app_server_ready,
-                    critical_stores_ready,
-                    revocation_ready,
-                    required_ports_ready,
-                    admission_open,
-                    fenced,
-                )?;
-                let Some(owner) = cognitive else {
-                    return self.response_with_payload(
-                        request_id,
-                        current_generation,
-                        cognitive_control_unavailable(),
-                    );
-                };
-                let store = owner.read_store;
-                let result = crate::cognitive_context::prepare_revalidation_with_retrieval_context(
-                    &self.context_plans,
-                    store.as_ref(),
-                    &self.identity.agent_id,
-                    &snapshot_digest,
-                    &read_digest,
-                    omitted_records,
-                    &items,
-                    plan.as_ref(),
-                    self.cognitive_ranker.get(),
-                    self.identity.spawn_generation,
-                    current_retrieval,
-                )
-                .await;
-                let result = crate::cognitive_request_context::revalidate_after(
-                    result,
-                    current_retrieval,
-                    &store,
-                    &self.identity.agent_id,
-                    self.identity.spawn_generation,
-                )
-                .await;
-                self.refresh_generation()?;
-                {
-                    let runtime = self.runtime.lock().map_err(poisoned_state)?;
-                    require_cognitive_control_ready(
-                        runtime.lifecycle,
-                        runtime.app_server_ready,
-                        runtime.critical_stores_ready,
-                        runtime.revocation_ready,
-                        runtime.required_ports_ready,
-                        runtime.admission_open,
-                        runtime.fenced,
-                    )?;
-                }
-                // The exact-response ACK has passed both owner and serving
-                // generation fences. Its durable exposure is historical fact;
-                // final use still needs fresh fences after the Ledger I/O.
-                // Physical model use is proved by the inference journal.
-                let result = match result {
-                    Ok(prepared) => prepared.acknowledge_with_selector().await,
-                    Err(error) => Err(error),
-                };
-                let result = crate::cognitive_request_context::revalidate_after(
-                    result,
-                    current_retrieval,
-                    &store,
-                    &self.identity.agent_id,
-                    self.identity.spawn_generation,
-                )
-                .await;
-                self.refresh_generation()?;
-                {
-                    let runtime = self.runtime.lock().map_err(poisoned_state)?;
-                    require_cognitive_control_ready(
-                        runtime.lifecycle,
-                        runtime.app_server_ready,
-                        runtime.critical_stores_ready,
-                        runtime.revocation_ready,
-                        runtime.required_ports_ready,
-                        runtime.admission_open,
-                        runtime.fenced,
-                    )?;
-                }
-                match result {
-                    Ok(acknowledgment) => {
-                        if wants_retrieval_selector {
-                            AgentdPayload::CognitiveContextAcknowledgedV1(acknowledgment)
-                        } else {
-                            AgentdPayload::CognitiveContextRevalidated(acknowledgment.revalidation)
-                        }
-                    }
-                    Err(CognitiveContextError::Store(error)) => {
-                        return self.cognitive_error_response(
-                            request_id,
-                            current_generation,
-                            error,
-                        );
-                    }
-                    Err(CognitiveContextError::ReadUnavailable(message)) => AgentdPayload::Error {
-                        code: COGNITIVE_READ_UNAVAILABLE_CODE.to_string(),
-                        message,
-                    },
-                    Err(CognitiveContextError::RankerUnavailable) => {
-                        return self.response_with_payload(
-                            request_id,
-                            current_generation,
-                            AgentdPayload::Error {
-                                code: "cognitive_ranker_unavailable".to_string(),
-                                message: "current cognitive ranking artifact is unavailable"
-                                    .to_string(),
-                            },
-                        );
-                    }
-                    Err(CognitiveContextError::ProductionAuthority(error)) => {
-                        return Err(error.into());
-                    }
-                    Err(CognitiveContextError::RetrievalContextUnavailable) => {
-                        AgentdPayload::Error {
-                            code: "cognitive_retrieval_context_unavailable".to_string(),
-                            message: "selected retrieval context is unavailable or no longer current; explicit reload required".to_string(),
-                        }
-                    }
-                    Err(CognitiveContextError::RetrievalLearningUnavailable) => {
-                        AgentdPayload::Error {
-                            code: "cognitive_retrieval_learning_unavailable".to_string(),
-                            message: "retrieval assignment could not be durably recorded by the learning ledger owner".to_string(),
-                        }
-                    }
-                }
-            }
+
             crate::AgentdMethod::Events {
                 after_cursor,
                 limit,
@@ -786,6 +1161,7 @@ impl AgentdState {
                     .map_err(poisoned_state)?
                     .start_run(now_ms()?, internal_run_snapshot(snapshot))
                     .map_err(run_error)?;
+                self.observe_intelligence_receipt(&receipt);
                 AgentdPayload::RunReceipt(wire_run_receipt(receipt))
             }
             crate::AgentdMethod::RunAttachContext {
@@ -809,6 +1185,7 @@ impl AgentdState {
                         internal_context_attachment(attachment),
                     )
                     .map_err(run_error)?;
+                self.observe_intelligence_receipt(&receipt);
                 AgentdPayload::RunReceipt(wire_run_receipt(receipt))
             }
             crate::AgentdMethod::RunMarkDispatched {
@@ -822,6 +1199,7 @@ impl AgentdState {
                     .map_err(poisoned_state)?
                     .mark_dispatched(now_ms()?, &run_id, expected_revision)
                     .map_err(run_error)?;
+                self.observe_intelligence_receipt(&receipt);
                 AgentdPayload::RunReceipt(wire_run_receipt(receipt))
             }
             crate::AgentdMethod::RunCancel {
@@ -830,12 +1208,12 @@ impl AgentdState {
                 reason,
             } => {
                 require_run_reconciliation_ready(lifecycle, fenced)?;
-                let (disposition, receipt) = self
-                    .runs
-                    .lock()
-                    .map_err(poisoned_state)?
+                let mut runs = self.runs.lock().map_err(poisoned_state)?;
+                let (disposition, receipt) = runs
                     .cancel_run(now_ms()?, &run_id, expected_revision, &reason)
                     .map_err(run_error)?;
+                drop(runs);
+                self.observe_intelligence_receipt(&receipt);
                 AgentdPayload::RunCancellation(crate::AgentRunCancellation {
                     disposition: wire_cancellation_disposition(disposition),
                     receipt: wire_run_receipt(receipt),
@@ -848,10 +1226,8 @@ impl AgentdState {
                 terminal_observed,
             } => {
                 require_run_reconciliation_ready(lifecycle, fenced)?;
-                let receipt = self
-                    .runs
-                    .lock()
-                    .map_err(poisoned_state)?
+                let mut runs = self.runs.lock().map_err(poisoned_state)?;
+                let receipt = runs
                     .observe_terminal(
                         &run_id,
                         expected_revision,
@@ -859,29 +1235,44 @@ impl AgentdState {
                         terminal_observed,
                     )
                     .map_err(run_error)?;
+                drop(runs);
+                self.observe_intelligence_receipt(&receipt);
                 AgentdPayload::RunReceipt(wire_run_receipt(receipt))
             }
             crate::AgentdMethod::RunStatus { run_id } => {
                 require_run_reconciliation_ready(lifecycle, fenced)?;
-                let run = self
-                    .runs
-                    .lock()
-                    .map_err(poisoned_state)?
-                    .run(&run_id)
-                    .map(wire_run_receipt);
-                AgentdPayload::RunStatus { run }
+                let runs = self.runs.lock().map_err(poisoned_state)?;
+                let run = runs.run(&run_id);
+                if let Some(receipt) = &run {
+                    self.observe_intelligence_receipt(receipt);
+                }
+                AgentdPayload::RunStatus {
+                    run: run.map(wire_run_receipt),
+                }
+            }
+            crate::AgentdMethod::RunMarkBoundDispatched { binding } => {
+                self.run_mark_bound_dispatched_payload(binding)?
+            }
+            crate::AgentdMethod::RunCancelBound { binding, reason } => {
+                self.run_cancel_bound_payload(binding, reason)?
+            }
+            crate::AgentdMethod::RunObserveBoundTerminal { observation } => {
+                self.run_observe_bound_terminal_payload(observation)?
+            }
+            crate::AgentdMethod::RunReconciliationState { run_id } => {
+                self.run_reconciliation_state_payload(run_id)?
             }
             crate::AgentdMethod::RunReleaseClosed {
                 run_id,
                 expected_revision,
             } => {
                 require_run_reconciliation_ready(lifecycle, fenced)?;
-                let receipt = self
-                    .runs
-                    .lock()
-                    .map_err(poisoned_state)?
+                let mut runs = self.runs.lock().map_err(poisoned_state)?;
+                let receipt = runs
                     .remove_closed_run(&run_id, expected_revision)
                     .map_err(run_error)?;
+                drop(runs);
+                self.observe_intelligence_receipt(&receipt);
                 AgentdPayload::RunReceipt(wire_run_receipt(receipt))
             }
             crate::AgentdMethod::AutomationCreate { draft } => {
@@ -958,19 +1349,24 @@ impl AgentdState {
                 };
                 let wire_payload = decode_effect_wire_hex(&wire_payload_hex)?;
                 let receipt = host
-                    .execute(
+                    .execute_ordinary(
+                        self,
                         store,
                         &intent,
                         &wire_payload,
                         &signed_grant,
                         &command_id,
-                        now_ms()?,
                     )
                     .await?;
                 self.fence_after_durable_change()?;
                 AgentdPayload::AutomationEffect(effect_snapshot(receipt)?)
             }
             crate::AgentdMethod::AutomationReconcileEffect {
+                run_id,
+                step_id,
+                attempt,
+            }
+            | crate::AgentdMethod::AutomationReconcileEffectV4 {
                 run_id,
                 step_id,
                 attempt,
@@ -999,30 +1395,83 @@ impl AgentdState {
                     );
                 };
                 let result = host
-                    .reconcile(store, &run_id, &step_id, attempt, now_ms()?)
+                    .reconcile_ordinary(self, store, &run_id, &step_id, attempt, now_ms()?)
                     .await?;
                 self.fence_after_durable_change()?;
-                let snapshot = match result {
-                    crate::automation_effect_host::AgentdAutomationEffectReconcileOutcome::Observed(
+                let (state, effect, chain) = match result {
+                    crate::automation_effect_host::AgentdAutomationEffectReconcileOutcome::Observed {
                         receipt,
-                    ) => crate::AutomationEffectReconcileSnapshot {
-                        state: crate::AutomationEffectReconcileState::Terminal,
-                        effect: Some(effect_snapshot(*receipt)?),
-                    },
-                    crate::automation_effect_host::AgentdAutomationEffectReconcileOutcome::Indeterminate => {
-                        crate::AutomationEffectReconcileSnapshot {
-                            state: crate::AutomationEffectReconcileState::Indeterminate,
-                            effect: None,
-                        }
-                    }
-                    crate::automation_effect_host::AgentdAutomationEffectReconcileOutcome::ProvenAbsent => {
-                        crate::AutomationEffectReconcileSnapshot {
-                            state: crate::AutomationEffectReconcileState::ProvenAbsent,
-                            effect: None,
-                        }
-                    }
+                        chain,
+                    } => (
+                        crate::AutomationEffectReconcileState::Terminal,
+                        Some(effect_snapshot(*receipt)?),
+                        chain,
+                    ),
+                    crate::automation_effect_host::AgentdAutomationEffectReconcileOutcome::Indeterminate => (
+                        crate::AutomationEffectReconcileState::Indeterminate,
+                        None,
+                        None,
+                    ),
+                    crate::automation_effect_host::AgentdAutomationEffectReconcileOutcome::ProvenAbsent => (
+                        crate::AutomationEffectReconcileState::ProvenAbsent,
+                        None,
+                        None,
+                    ),
                 };
-                AgentdPayload::AutomationEffectReconcile(snapshot)
+                if chain_observation_v4 {
+                    AgentdPayload::AutomationEffectReconcileV4(Box::new(
+                        crate::AutomationEffectReconcileSnapshotV4 {
+                            state,
+                            effect,
+                            chain,
+                        },
+                    ))
+                } else {
+                    AgentdPayload::AutomationEffectReconcile(
+                        crate::AutomationEffectReconcileSnapshot {
+                            state,
+                            effect,
+                            // Keep every original read-only Chain fact in the V3
+                            // response. Task acceptance belongs to the explicit
+                            // V4 response and cannot survive this projection.
+                            chain: chain.map(|observation| {
+                                let mut observation = *observation;
+                                observation.schema_version = 3;
+                                observation.accepted_task = None;
+                                observation
+                            }),
+                        },
+                    )
+                }
+            }
+            crate::AgentdMethod::AutomationListPageV1 { limit, after } => {
+                require_automation_ready(
+                    lifecycle,
+                    app_server_ready,
+                    critical_stores_ready,
+                    revocation_ready,
+                    required_ports_ready,
+                    admission_open,
+                    fenced,
+                )?;
+                if !(1..=256).contains(&limit) {
+                    return Err(AgentdError::Invalid(
+                        "automation list limit must be between 1 and 256".to_string(),
+                    ));
+                }
+                match automation {
+                    Some(store) => self.automation_result(
+                        store
+                            .list_task_page_v1(
+                                usize::from(limit),
+                                after,
+                                crate::MAX_AUTOMATION_LIST_PAGE_BYTES,
+                            )
+                            .await,
+                        AgentdPayload::AutomationTasksPageV1,
+                    )?,
+                    None => automation_unavailable(),
+                }
             }
             crate::AgentdMethod::AutomationList { limit } => {
                 require_automation_ready(
@@ -1455,7 +1904,7 @@ fn decode_effect_wire_hex(value: &str) -> Result<Vec<u8>, AgentdError> {
         ));
     }
     let mut output = Vec::with_capacity(value.len() / 2);
-    for pair in value.as_bytes().chunks_exact(2) {
+    for pair in value.as_bytes().as_chunks::<2>().0 {
         let high = control_hex_nibble(pair[0]).ok_or_else(|| {
             AgentdError::Invalid("automation effect wire payload contains non-hex data".to_string())
         })?;
@@ -1579,7 +2028,7 @@ fn require_run_admission_ready(state: &AgentdState) -> Result<(), AgentdError> {
     }
 }
 
-fn require_run_reconciliation_ready(
+pub(super) fn require_run_reconciliation_ready(
     lifecycle: AgentLifecycle,
     fenced: bool,
 ) -> Result<(), AgentdError> {
@@ -1677,7 +2126,7 @@ fn wire_run_phase(value: crate::RunPhase) -> crate::AgentRunPhase {
     }
 }
 
-fn wire_run_receipt(value: crate::RunReceipt) -> crate::AgentRunReceipt {
+pub(super) fn wire_run_receipt(value: crate::RunReceipt) -> crate::AgentRunReceipt {
     crate::AgentRunReceipt {
         run_id: value.run_id,
         revision: value.revision,
@@ -1695,7 +2144,7 @@ fn wire_run_receipt(value: crate::RunReceipt) -> crate::AgentRunReceipt {
     }
 }
 
-fn wire_cancellation_disposition(
+pub(super) fn wire_cancellation_disposition(
     value: crate::CancellationDisposition,
 ) -> crate::AgentCancellationDisposition {
     match value {
@@ -1736,7 +2185,7 @@ fn require_automation_ready(
     }
 }
 
-fn now_ms() -> Result<u64, AgentdError> {
+pub(super) fn now_ms() -> Result<u64, AgentdError> {
     let millis = SystemTime::now()
         .duration_since(UNIX_EPOCH)
         .map_err(|_| AgentdError::Protocol("system clock precedes Unix epoch".to_string()))?
@@ -1761,3 +2210,6 @@ mod cognitive_boundary_tests;
 #[cfg(test)]
 #[path = "state_federation_control_tests.rs"]
 mod federation_control_tests;
+
+#[path = "state_run_reconciliation.rs"]
+mod run_reconciliation;

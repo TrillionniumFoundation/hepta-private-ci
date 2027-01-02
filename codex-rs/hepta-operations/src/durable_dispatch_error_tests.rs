@@ -7,7 +7,9 @@ use pretty_assertions::assert_eq;
 async fn entry_rejection_preserves_primary_when_release_also_fails() {
     let directory = tempfile::tempdir().expect("tempdir");
     let path = directory.path().join("operations.sqlite3");
-    let store = DurableOperationStore::open(&path).await.expect("open");
+    let store = StandaloneSqliteOperationStore::open(&path)
+        .await
+        .expect("open");
     let operation = intent(b"revoked entry with unavailable release");
     store.prepare_intent(&operation).await.expect("prepare");
     let (authority, signed, _authority_dir) = authority_fixture(&operation, /*nonce*/ 41);
@@ -101,7 +103,9 @@ async fn entry_rejection_preserves_primary_when_release_also_fails() {
 async fn entry_rejection_keeps_original_error_when_release_succeeds() {
     let directory = tempfile::tempdir().expect("tempdir");
     let path = directory.path().join("operations.sqlite3");
-    let store = DurableOperationStore::open(&path).await.expect("open");
+    let store = StandaloneSqliteOperationStore::open(&path)
+        .await
+        .expect("open");
     let operation = intent(b"revoked entry with successful release");
     store.prepare_intent(&operation).await.expect("prepare");
     let (authority, signed, _authority_dir) = authority_fixture(&operation, /*nonce*/ 42);

@@ -1,0 +1,84 @@
+{
+  "budgets": {
+    "RLIMIT_CPU_hard": 9,
+    "RLIMIT_CPU_soft": 8,
+    "address_space_bytes": 402653184,
+    "combined_CPU": 8,
+    "entry_wall": 24,
+    "outer_timeout": 30
+  },
+  "inputs": {
+    "IID_000/report": {
+      "path": "/home/qq/.local/state/hepta-compute/wsp-20a6-clearance-actual-two-graphs-v1/actual_v1/IID_000_native.stdout",
+      "pin": {
+        "bytes": 5334822,
+        "sha256": "c5a406ca175934d0859a0cd8638d77f37550a777348e02a2575584991ed3f09b"
+      }
+    },
+    "IID_001/report": {
+      "path": "/home/qq/.local/state/hepta-compute/wsp-20a6-clearance-actual-two-graphs-v1/actual_v1/IID_001_native.stdout",
+      "pin": {
+        "bytes": 4834579,
+        "sha256": "aecbdbe8a8b58c9bc896b001e2ca2daea2c30d5546858c1928e5910a44d0c194"
+      }
+    },
+    "original_result": {
+      "path": "/home/qq/.local/state/hepta-compute/wsp-20a6-clearance-actual-two-graphs-v1/actual_v1/RESULT.json",
+      "pin": {
+        "bytes": 42662,
+        "sha256": "f01e0fd768423b4011c6fe97663c6b70dfe48c9c57fc25b6c7cf7aba0589f330"
+      }
+    },
+    "parent": {
+      "path": "/home/qq/.local/state/hepta-compute/wsp-20a6-clearance-actual-two-graphs-v1/source/actual/inputs/ORIGINAL.MODEL.json",
+      "pin": {
+        "bytes": 384628,
+        "sha256": "cce6d9e9a1b9a2f17c2fbe3668fedccdaba6de3499d32bb3bd737c656efd9c1b"
+      }
+    }
+  },
+  "original_protocol_sha256": "0ef3742dca5e55cb70a47fbf5d5eeb5a33298445d51c1876225e4e95f403b08a",
+  "python": {
+    "path": "/usr/bin/python3.14",
+    "pin": {
+      "bytes": 7477160,
+      "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41"
+    }
+  },
+  "remote_owner_root": "/home/qq/.local/state/hepta-compute/wsp-20a6-success-Q147-norm-dual-v1",
+  "schema": "hepta.fixed-q147.norm-dual-posthoc.v1",
+  "scope": {
+    "Pplus_lambda_application": "same nonnegative exact stored lambda used as valid dual witness for original P, no refit",
+    "all_original_rows_retained": true,
+    "claimed_exact_optimizer_optimum": false,
+    "description": "Post hoc exact primal/dual norm intervals for both original fixed P/P+ successful stored candidates",
+    "distance_bound": "distance squared from stored feasible delta to unique real P minimizer <= exact primal upper minus exact valid lower",
+    "failure_completed_world_prefix_persisted": true,
+    "global_policy_optimality": false,
+    "new_QR": 0,
+    "new_neural_forward": 0,
+    "new_policy_value_DP": 0,
+    "new_training": 0,
+    "new_weights": 0,
+    "new_worlds": 0,
+    "original_Pplus_only_lower_bound_no_infeasible_upper": true,
+    "original_R0": true,
+    "original_semantic_P": true,
+    "original_unmodified_sparse_solver_multipliers": true,
+    "population_inference": false
+  },
+  "source": {
+    "bytes": 17523,
+    "sha256": "2fd359953ef163e5640162c47af00996a2317dc9e4f44fb2e900cd99d827635a"
+  },
+  "source_review": {
+    "final_metadata_patch_peer": "PASS by neuron_proofs; complete final 2fd35995 source and 3aa6b1d9 prefreeze protocol verified; only failure completed-world prefix persistence; no function execution",
+    "initial_peer": {
+      "bytes": 3992,
+      "library_file_id": "libfile_fde3_f-12d68b4bdc3481918d54bc3cf641e0a1_2a707b49f4e88191b36ca8a6f555e3a2",
+      "sha256": "8a017a7b8a5b07317716a1a6c3e260960fc1a0d0b91f09393c712d29ba0af51e"
+    },
+    "root_review": "Exact nonnegative-dual proof, actual stored primal, original P vs Pplus and unique real projection scope checked; root authorizes one bounded posthoc run"
+  },
+  "status": "FROZEN_POSTHOC_DUAL_CERTIFICATE"
+}

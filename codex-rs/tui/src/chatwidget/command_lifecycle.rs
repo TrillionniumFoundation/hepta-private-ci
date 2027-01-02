@@ -435,7 +435,10 @@ impl ChatWidget {
                     .and_then(|c| c.as_any_mut().downcast_mut::<ExecCell>())
                 {
                     let completed = cell.complete_call(&id, output, duration);
-                    debug_assert!(completed, "active exec cell should contain {id}");
+                    debug_assert!(
+                        completed,
+                        "active exec cell should contain the completed call"
+                    );
                     if cell.should_flush() || (has_active_hook && !cell.is_active()) {
                         self.flush_active_cell();
                     } else {
@@ -454,7 +457,10 @@ impl ChatWidget {
                     self.config.animations,
                 );
                 let completed = orphan.complete_call(&id, output, duration);
-                debug_assert!(completed, "new orphan exec cell should contain {id}");
+                debug_assert!(
+                    completed,
+                    "new orphan exec cell should contain the completed call"
+                );
                 self.transcript.needs_final_message_separator = true;
                 self.app_event_tx
                     .send(AppEvent::InsertHistoryCell(Box::new(orphan)));
@@ -471,7 +477,7 @@ impl ChatWidget {
                     self.config.animations,
                 );
                 let completed = cell.complete_call(&id, output, duration);
-                debug_assert!(completed, "new exec cell should contain {id}");
+                debug_assert!(completed, "new exec cell should contain the completed call");
                 if (!was_running && !retain_untracked_unified_exec) || cell.should_flush() {
                     self.add_to_history(cell);
                 } else {

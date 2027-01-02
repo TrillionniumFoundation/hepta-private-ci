@@ -1,0 +1,389 @@
+{
+  "all_attempts": {
+    "attempts": 28,
+    "failed_attempts": 0,
+    "missing_cpu_receipts": 0,
+    "sum_complete_child_wall_seconds": 0.372856807,
+    "sum_recorded_child_cpu_seconds": 0.349773
+  },
+  "all_measured_candidates_reproduce_qualification": {
+    "cg": true,
+    "pcg": true,
+    "ridge": true
+  },
+  "binary_sha256": "dd41f7d21f93d389c22074f9254aa9593fccaeb61b1491034a59e887c6797602",
+  "cost_by_arm_including_failures": {
+    "cg": {
+      "children": 7,
+      "cpu_median_seconds": 0.014567,
+      "cpu_range_seconds": [
+        0.012785,
+        0.023128
+      ],
+      "failures": 0,
+      "wall_median_seconds": 0.015389847,
+      "wall_range_seconds": [
+        0.013255686,
+        0.026862308
+      ]
+    },
+    "pcg": {
+      "children": 7,
+      "cpu_median_seconds": 0.013861,
+      "cpu_range_seconds": [
+        0.012691,
+        0.021501
+      ],
+      "failures": 0,
+      "wall_median_seconds": 0.014323265,
+      "wall_range_seconds": [
+        0.013459893,
+        0.022066754
+      ]
+    },
+    "ridge": {
+      "children": 7,
+      "cpu_median_seconds": 0.012561,
+      "cpu_range_seconds": [
+        0.010138999999999999,
+        0.019726999999999998
+      ],
+      "failures": 0,
+      "wall_median_seconds": 0.013530579,
+      "wall_range_seconds": [
+        0.01059266,
+        0.02054285
+      ]
+    }
+  },
+  "cost_by_kind": {
+    "measurement": {
+      "attempts": 21,
+      "failed_attempts": 0,
+      "missing_cpu_receipts": 0,
+      "sum_complete_child_wall_seconds": 0.321111875,
+      "sum_recorded_child_cpu_seconds": 0.302435
+    },
+    "qualification-evaluation": {
+      "attempts": 3,
+      "failed_attempts": 0,
+      "missing_cpu_receipts": 0,
+      "sum_complete_child_wall_seconds": 0.016681636,
+      "sum_recorded_child_cpu_seconds": 0.014955999999999999
+    },
+    "qualification-fit": {
+      "attempts": 3,
+      "failed_attempts": 0,
+      "missing_cpu_receipts": 0,
+      "sum_complete_child_wall_seconds": 0.029277506000000002,
+      "sum_recorded_child_cpu_seconds": 0.027197999999999996
+    },
+    "shared-parent-evaluation": {
+      "attempts": 1,
+      "failed_attempts": 0,
+      "missing_cpu_receipts": 0,
+      "sum_complete_child_wall_seconds": 0.00578579,
+      "sum_recorded_child_cpu_seconds": 0.005183999999999999
+    }
+  },
+  "historical_common_cost_accounting": {
+    "common_wall_seconds": 0.132135454,
+    "data_preparation_cpu_seconds": 0.125137,
+    "parent_construction_cpu_seconds": 0.005925000000000007,
+    "policy": "Old frozen measurements, separately labeled historical accounting; not new quiet-window measurements. No required ridge-reference cost for CG/PCG."
+  },
+  "limits": [
+    "supplemental, already examined public split; no new blind or independent validation",
+    "native ridge retains additional condition/inverse diagnostics that iterative experiment arms do not duplicate; common quality gates do not make admission contracts identical",
+    "shared identity encoder and small affine head; no foundation-model/backpropagation speed claim",
+    "no production owner, grant, adoption, payment or activation is represented"
+  ],
+  "measurement_complete": true,
+  "own_quality_gates": {
+    "cg": {
+      "heldout_at_least_80_percent": true,
+      "qualified": true,
+      "retention_drop_at_most_5pp": true
+    },
+    "pcg": {
+      "heldout_at_least_80_percent": true,
+      "qualified": true,
+      "retention_drop_at_most_5pp": true
+    },
+    "ridge": {
+      "heldout_at_least_80_percent": true,
+      "qualified": true,
+      "retention_drop_at_most_5pp": true
+    }
+  },
+  "pair_quality_gates": {
+    "cg": {
+      "heldout_accuracy_within_1pp": true,
+      "heldout_mse_within_1_percent": true,
+      "iterative_qualified": true,
+      "retention_accuracy_within_1pp": true,
+      "retention_mse_within_1_percent": true,
+      "ridge_qualified": true
+    },
+    "pcg": {
+      "heldout_accuracy_within_1pp": true,
+      "heldout_mse_within_1_percent": true,
+      "iterative_qualified": true,
+      "retention_accuracy_within_1pp": true,
+      "retention_mse_within_1_percent": true,
+      "ridge_qualified": true
+    }
+  },
+  "paired_complete_child_ratios_iterative_over_ridge": {
+    "cg": [
+      {
+        "cpu": 1.1724033051148173,
+        "group": 1,
+        "wall": 1.3076232363084965
+      },
+      {
+        "cpu": 1.4367294604990632,
+        "group": 2,
+        "wall": 1.4528784082562831
+      },
+      {
+        "cpu": 1.1986306822705197,
+        "group": 3,
+        "wall": 1.0990702161517178
+      },
+      {
+        "cpu": 1.2923842326827402,
+        "group": 4,
+        "wall": 1.265927892901377
+      },
+      {
+        "cpu": 1.2889396970563018,
+        "group": 5,
+        "wall": 1.2765779589979893
+      },
+      {
+        "cpu": 1.2869783102341243,
+        "group": 6,
+        "wall": 1.2530389128210995
+      },
+      {
+        "cpu": 0.9111316989737742,
+        "group": 7,
+        "wall": 0.9061978262495415
+      }
+    ],
+    "pcg": [
+      {
+        "cpu": 0.7317889187408121,
+        "group": 1,
+        "wall": 0.7400304242108569
+      },
+      {
+        "cpu": 1.3670973468783905,
+        "group": 2,
+        "wall": 1.352187741322765
+      },
+      {
+        "cpu": 1.0544542631956055,
+        "group": 3,
+        "wall": 0.9714939666147788
+      },
+      {
+        "cpu": 1.3664370455415231,
+        "group": 4,
+        "wall": 1.3303056228478576
+      },
+      {
+        "cpu": 1.260360102886539,
+        "group": 5,
+        "wall": 1.243657376514607
+      },
+      {
+        "cpu": 0.9937358076892961,
+        "group": 6,
+        "wall": 0.9947758333179977
+      },
+      {
+        "cpu": 1.5322833523375143,
+        "group": 7,
+        "wall": 1.5085484453375988
+      }
+    ]
+  },
+  "paired_ratio_medians": {
+    "cg": {
+      "cpu": 1.2869783102341243,
+      "wall": 1.265927892901377
+    },
+    "pcg": {
+      "cpu": 1.260360102886539,
+      "wall": 1.243657376514607
+    }
+  },
+  "protocol_sha256": "69e12d8f9024f834512c14fe47110a0e7543364d2141ccb96426f772db97dcb4",
+  "qualification_algorithm": {
+    "cg": {
+      "independent_rhs": 11,
+      "recurrence": "standard CG/diagonal-PCG; no restart",
+      "rhs_iterations": [
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        0
+      ],
+      "selected_checkpoint": 65
+    },
+    "pcg": {
+      "independent_rhs": 11,
+      "recurrence": "standard CG/diagonal-PCG; no restart",
+      "rhs_iterations": [
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        65,
+        0
+      ],
+      "selected_checkpoint": 65
+    },
+    "ridge": {
+      "condition_estimate": 7412.746011746285,
+      "fit_elapsed_nanos": 1523538,
+      "freeze_elapsed_nanos": 13831,
+      "native_maximum_per_output_residual": 5.327280977246627e-17,
+      "plan_digest": "ed5ea9e90455cf0726ffec2571d982d7040fd7076a15866b53fa401fac887ccb",
+      "solver_elapsed_nanos": 534984,
+      "solver_multiply_adds": 1918735,
+      "solver_payload_bytes_bound": 81120,
+      "training_digest": "0259f96d05c0868e3cac5f9f8efa1e7864ebcd132c6a9cdb15d9180f07e53d7a"
+    }
+  },
+  "qualification_fit_stage_nanos": {
+    "cg": {
+      "checkpoint_attempt_journaling": 149464,
+      "checkpoint_decoded_q24_residual": 91438,
+      "checkpoint_dev_fresh_owner_features": 720092,
+      "checkpoint_dev_native_evaluate": 384048,
+      "checkpoint_inclusive": 1834015,
+      "checkpoint_true_residual_and_freeze": 228914,
+      "common_decoded_q24_residual": 30455,
+      "common_diagnostic_gram_and_rhs": 311138,
+      "dev_fresh_owner_features": 269544,
+      "dev_native_evaluate": 133751,
+      "fit_or_all_search_inclusive": 4055030,
+      "krylov_all_steps": 1636999,
+      "krylov_gram_and_rhs": 316135,
+      "krylov_initialize_from_parent": 41552,
+      "read_and_cold_load": 139900,
+      "read_inputs_and_parent_cold_load": 1311119,
+      "serialize": 50385,
+      "train_fresh_owner_features": 1314184,
+      "train_native_evaluate": 326841,
+      "write_and_sync_artifact": 33661
+    },
+    "pcg": {
+      "checkpoint_attempt_journaling": 144217,
+      "checkpoint_decoded_q24_residual": 91518,
+      "checkpoint_dev_fresh_owner_features": 732010,
+      "checkpoint_dev_native_evaluate": 375213,
+      "checkpoint_inclusive": 1767956,
+      "checkpoint_true_residual_and_freeze": 206310,
+      "common_decoded_q24_residual": 30295,
+      "common_diagnostic_gram_and_rhs": 314993,
+      "dev_fresh_owner_features": 291578,
+      "dev_native_evaluate": 122324,
+      "fit_or_all_search_inclusive": 4100359,
+      "krylov_all_steps": 1752242,
+      "krylov_gram_and_rhs": 316245,
+      "krylov_initialize_from_parent": 44236,
+      "read_and_cold_load": 141661,
+      "read_inputs_and_parent_cold_load": 1283147,
+      "serialize": 51577,
+      "train_fresh_owner_features": 1303858,
+      "train_native_evaluate": 343426,
+      "write_and_sync_artifact": 38989
+    },
+    "ridge": {
+      "common_decoded_q24_residual": 30806,
+      "common_diagnostic_gram_and_rhs": 307762,
+      "dev_fresh_owner_features": 262705,
+      "dev_native_evaluate": 142023,
+      "fit_or_all_search_inclusive": 1527955,
+      "read_and_cold_load": 36845,
+      "read_inputs_and_parent_cold_load": 1429307,
+      "serialize": 10907,
+      "train_fresh_owner_features": 1266122,
+      "train_native_evaluate": 337718,
+      "write_and_sync_artifact": 15924
+    }
+  },
+  "quality_matched_local_cost_comparison_allowed": {
+    "cg": true,
+    "pcg": true
+  },
+  "quality_metrics": {
+    "cg": {
+      "heldout": {
+        "accuracy": 0.928,
+        "correct": 232,
+        "mse": 0.0340117658281803,
+        "rows": 250,
+        "squared_error_q48": "26327017734532172"
+      },
+      "retention": {
+        "accuracy": 0.92,
+        "correct": 184,
+        "mse": 0.031732247301517795,
+        "rows": 200,
+        "squared_error_q48": "19650033854377296"
+      }
+    },
+    "pcg": {
+      "heldout": {
+        "accuracy": 0.928,
+        "correct": 232,
+        "mse": 0.03401176453144965,
+        "rows": 250,
+        "squared_error_q48": "26327016730789794"
+      },
+      "retention": {
+        "accuracy": 0.92,
+        "correct": 184,
+        "mse": 0.031732244258847894,
+        "rows": 200,
+        "squared_error_q48": "19650031970219329"
+      }
+    },
+    "ridge": {
+      "heldout": {
+        "accuracy": 0.928,
+        "correct": 232,
+        "mse": 0.03401176567296523,
+        "rows": 250,
+        "squared_error_q48": "26327017614386987"
+      },
+      "retention": {
+        "accuracy": 0.92,
+        "correct": 184,
+        "mse": 0.03173224576280577,
+        "rows": 200,
+        "squared_error_q48": "19650032901537648"
+      }
+    }
+  },
+  "schema": "hepta.public-digits.krylov-supplement.report.v1",
+  "supplemental_not_blind": true,
+  "timing_policy": "Nested stage_nanos are explanatory; never sum fit/search/checkpoint inclusive times with their inner stages. Complete-child CPU/wall includes all subprocess work and failures, excluding Python orchestration/hashing/journaling outside the child. RHS iteration counts are completed updates, not exact matvec operation counts; partial failed updates remain in child/fit cost. An attempt's cumulative_stage_nanos precedes its own journal write and is not the final total."
+}

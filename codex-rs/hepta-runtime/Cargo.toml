@@ -15,6 +15,9 @@ workspace = true
 
 [features]
 default = []
+# Explicit opt-in; default HeptaRuntime never opens a CellSplit effect port.
+cell-split-cns-port = ["dep:codex-hepta-operator-acceptance", "dep:ed25519-dalek", "dep:socket2"]
+
 hia-native = [
     "codex-hepta-control-plane/hia-native",
     "codex-hepta-types/hia-native",
@@ -26,7 +29,10 @@ codex-execution-core = { workspace = true }
 anyhow = { workspace = true }
 codex-hepta-paths = { workspace = true }
 codex-hepta-control-plane = { path = "../hepta-control-plane" }
+codex-hepta-operator-acceptance = { path = "../hepta-operator-acceptance", optional = true }
+ed25519-dalek = { workspace = true, optional = true }
 codex-hepta-contracts = { workspace = true }
+codex-hepta-learning-artifacts = { path = "../hepta-learning-artifacts" }
 codex-hepta-plasticity = { path = "../hepta-plasticity" }
 codex-hepta-types = { path = "../hepta-types" }
 codex-hepta-wire = { path = "../hepta-wire" }
@@ -38,6 +44,9 @@ sha2 = { workspace = true }
 sqlx = { workspace = true }
 tempfile = { workspace = true }
 zeroize = { workspace = true }
+
+[target.'cfg(unix)'.dependencies]
+socket2 = { workspace = true, optional = true }
 
 [dev-dependencies]
 pretty_assertions = { workspace = true }

@@ -10,6 +10,7 @@ path = "src/lib.rs"
 doctest = false
 
 [features]
+qualification-lease-clock = []
 sqlite-error-capture = ["dep:codex-utils-hia-native", "codex-utils-hia-native/sqlite-error-capture", "dep:flume"]
 hia-native = [
     "codex-hepta-memory-federation/hia-native",
@@ -41,6 +42,7 @@ hia-native = [
 workspace = true
 
 [dependencies]
+codex-hepta-agent-protocol = { workspace = true }
 base64 = { workspace = true }
 codex-hepta-cognitive-read = { path = "../hepta-cognitive-read" }
 codex-hepta-cognitive-types = { path = "../hepta-cognitive-types" }
@@ -65,6 +67,12 @@ sqlx = { workspace = true }
 thiserror = { workspace = true }
 tokio = { workspace = true, features = ["time"] }
 unicode-segmentation = { workspace = true }
+
+[target.'cfg(unix)'.dependencies]
+rustix = { workspace = true, features = ["fs", "process"] }
+
+[target.'cfg(windows)'.dependencies]
+codex-utils-path = { workspace = true }
 
 [dev-dependencies]
 codex-state = { workspace = true, features = ["test-support"] }

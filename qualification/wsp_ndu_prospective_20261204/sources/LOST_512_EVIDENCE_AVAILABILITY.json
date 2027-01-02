@@ -1,0 +1,32 @@
+{
+  "schema": "hepta-evidence-availability-v1",
+  "date": "2026-12-01",
+  "experiment": "hepta-native-belief-confirm-20261201-3fa9",
+  "status": "ORIGINAL_RAW_EVIDENCE_UNAVAILABLE_AFTER_ENVIRONMENT_RESET",
+  "pre_entropy_commit": "39667b181a3fcfd1a37014b9a3f0f41e3cf4fd88",
+  "last_observed_execution": "512 worlds and an independent complete readback returned successful tool output before the environment went offline",
+  "temporary_paths_checked_absent": [
+    "/dev/shm/hepta-wsp-3fa/neuron/analytic_belief_confirmation_v1",
+    "/tmp/hepta-wsp-3fa/neuron"
+  ],
+  "missing_raw_members": [
+    "SEEDS.private.bin",
+    "INPUT_SEAL.json",
+    "RESULT.json",
+    "INDEPENDENT_READBACK.json",
+    "COMPLETE_MEMBER_PINS.json",
+    "512 original graphs and source/evaluation arrays",
+    "8 native binary inputs and outputs"
+  ],
+  "surviving": [
+    "pre-entropy source/protocol/pins in Git commit",
+    "confirm.py, recover_same_draw.py, readback.py in persistent workspace",
+    "earlier 128-world raw evidence in Library",
+    "transcribed observations from earlier tool output, explicitly not original records"
+  ],
+  "library_upload_for_this_512_succeeded": false,
+  "raw_512_reproducibility_claim_suspended": true,
+  "new_independent_confirmation_authorized": true,
+  "replacement_rule": "A new experiment gets a new identity and one new entropy draw, preserving candidates and scientific calculations. It is not a recovery of these raw records and is never pooled with this lost draw.",
+  "new_persistence_rule": "Seal source/candidates/seeds durably before generating graphs; retain every 64-world cloud artifact on a separate persistent host and verify its complete manifest before the next collection; upload final evidence."
+}

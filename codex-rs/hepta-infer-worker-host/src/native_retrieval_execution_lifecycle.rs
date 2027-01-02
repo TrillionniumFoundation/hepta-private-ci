@@ -1,7 +1,6 @@
 //! Route original lifecycle commits through the same journal owner.
 use codex_hepta_agentd::AgentRunReceipt;
 use codex_hepta_agentd::CognitiveContextSnapshot;
-use codex_hepta_infer_core::durable_control::DurableInferenceControl;
 use codex_hepta_infer_core::durable_control::NativeRetrievalDispatchInputV1;
 use codex_hepta_infer_core::durable_control::NativeRetrievalPreparedV1;
 use codex_hepta_infer_core::durable_control::NativeRetrievalSendProofV1;
@@ -12,11 +11,14 @@ use codex_hepta_infer_core::durable_control::native::NativeRunRecord;
 
 use super::super::AgentdClient;
 use super::super::NativeRetrievalReplyV1;
+use super::super::NativeRunControl;
 use super::super::NativeRunOutput;
 use super::super::Result;
 use super::super::retrieval_selector;
 use super::profile::RunProfile;
 use super::profile::custody_error;
+use super::profile::direct_control;
+use super::profile::direct_control_mut;
 
 pub(in super::super) enum PreEffect {
     Legacy(NativePreEffectAbortToken),
@@ -27,33 +29,45 @@ impl RunProfile<'_> {
     pub(in super::super) async fn acknowledge_context(
         &self,
         owner: &AgentdClient,
-        control: &mut DurableInferenceControl,
-        proof: &PreEffect,
+        control: &mut NativeRunControl<'_>,
+        proof: PreEffect,
         snapshot: &CognitiveContextSnapshot,
-    ) -> Result<()> {
-        self.require_window()?;
+    ) -> Result<(PreEffect, Result<()>)> {
+        if let Err(error) = self.require_window() {
+            return Ok((proof, Err(error)));
+        }
         match (self, proof) {
             (Self::Legacy, PreEffect::Legacy(token)) => {
-                retrieval_selector::retain_acknowledged_selector(owner, control, token, snapshot)
-                    .await?;
-            }
-            (Self::Retrieval { observation, .. }, PreEffect::Retrieval(_)) => {
-                observation
-                    .revalidate_fresh_context_custody_v1(control)
-                    .map_err(custody_error)?;
-                self.before_effect(retrieval_selector::acknowledge_typed_context(
-                    owner, snapshot,
-                ))
+                // The actor owns this exact token during its operation. A lost
+                // reply cannot reconstruct it or authorize a physical send.
+                let (token, result) = retrieval_selector::retain_acknowledged_selector(
+                    owner, control, token, snapshot,
+                )
                 .await?;
+                Ok((PreEffect::Legacy(token), result.map(|_| ())))
             }
-            _ => return Err("native final-use context profile mismatch".into()),
+            (Self::Retrieval { observation, .. }, proof @ PreEffect::Retrieval(_)) => {
+                let result = async {
+                    observation
+                        .revalidate_fresh_context_custody_v1(direct_control(control)?)
+                        .map_err(custody_error)?;
+                    self.before_effect(retrieval_selector::acknowledge_typed_context(
+                        owner, snapshot,
+                    ))
+                    .await
+                }
+                .await;
+                // A known refusal still returns the original local proof for
+                // its original abort route; no proof is cloned or minted.
+                Ok((proof, result))
+            }
+            _ => Err("native final-use context profile mismatch".into()),
         }
-        Ok(())
     }
 
-    pub(in super::super) fn prepare(
+    pub(in super::super) async fn prepare(
         &mut self,
-        control: &mut DurableInferenceControl,
+        control: &mut NativeRunControl<'_>,
         request_id: &str,
         dispatch: NativeDispatch,
         context: Option<&CognitiveContextSnapshot>,
@@ -63,13 +77,15 @@ impl RunProfile<'_> {
         self.require_window()?;
         match self {
             Self::Legacy => {
-                let (_, proof) =
-                    control.dispatch_native_with_pre_effect_abort(request_id, dispatch)?;
+                let (_, proof) = control
+                    .dispatch_native_with_pre_effect_abort(request_id, dispatch)
+                    .await?;
                 Ok(PreEffect::Legacy(proof))
             }
             Self::Retrieval {
                 observation, facts, ..
             } => {
+                let control = direct_control_mut(control)?;
                 observation
                     .revalidate_fresh_context_custody_v1(control)
                     .map_err(custody_error)?;
@@ -130,19 +146,18 @@ impl RunProfile<'_> {
         }
     }
 
-    pub(in super::super) fn abort(
+    pub(in super::super) async fn abort(
         &mut self,
-        control: &mut DurableInferenceControl,
+        control: &mut NativeRunControl<'_>,
         proof: PreEffect,
         reason: String,
     ) -> Result<NativeRunRecord> {
         let record = match (self.is_retrieval(), proof) {
             (false, PreEffect::Legacy(proof)) => {
-                control.abort_native_before_effect(proof, reason)?
+                control.abort_native_before_effect(proof, reason).await?
             }
-            (true, PreEffect::Retrieval(proof)) => {
-                control.abort_native_retrieval_before_effect_v1(proof, reason)?
-            }
+            (true, PreEffect::Retrieval(proof)) => direct_control_mut(control)?
+                .abort_native_retrieval_before_effect_v1(proof, reason)?,
             _ => return Err("native pre-effect profile mismatch".into()),
         };
         self.native_ack(&record);
@@ -153,7 +168,7 @@ impl RunProfile<'_> {
     /// intentionally lost on every refusal; no error can reconstruct it.
     pub(in super::super) fn consume_send(
         &mut self,
-        control: &DurableInferenceControl,
+        control: &NativeRunControl<'_>,
         proof: PreEffect,
     ) -> Result<()> {
         self.require_window()?;
@@ -165,6 +180,7 @@ impl RunProfile<'_> {
                 },
                 PreEffect::Retrieval(proof),
             ) => {
+                let control = direct_control(control)?;
                 observation
                     .revalidate_fresh_context_custody_v1(control)
                     .map_err(custody_error)?;
@@ -181,61 +197,81 @@ impl RunProfile<'_> {
         Ok(())
     }
 
-    pub(in super::super) fn started(
+    pub(in super::super) async fn started(
         &mut self,
-        control: &mut DurableInferenceControl,
+        control: &mut NativeRunControl<'_>,
         request_id: &str,
         turn_id: String,
     ) -> Result<NativeRunRecord> {
         let record = if self.is_retrieval() {
-            control.native_retrieval_started_v1(request_id, turn_id)?
+            direct_control_mut(control)?.native_retrieval_started_v1(request_id, turn_id)?
         } else {
-            control.native_started(request_id, turn_id)?
+            control.native_started(request_id, turn_id).await?
         };
         self.native_ack(&record);
         Ok(record)
     }
 
-    pub(in super::super) fn reject(
+    pub(in super::super) async fn reject(
         &mut self,
-        control: &mut DurableInferenceControl,
+        control: &mut NativeRunControl<'_>,
         request_id: &str,
         rejection: NativeDispatchRejection,
     ) -> Result<NativeRunRecord> {
         let record = if self.is_retrieval() {
-            control.reject_native_retrieval_before_start_v1(request_id, rejection)?
+            direct_control_mut(control)?
+                .reject_native_retrieval_before_start_v1(request_id, rejection)?
         } else {
-            control.reject_native_before_start(request_id, rejection)?
+            control
+                .reject_native_before_start(request_id, rejection)
+                .await?
         };
         self.native_ack(&record);
         Ok(record)
     }
 
-    pub(in super::super) fn cancel(
+    pub(in super::super) async fn cancel(
         &mut self,
-        control: &mut DurableInferenceControl,
+        control: &mut NativeRunControl<'_>,
         request_id: &str,
     ) -> Result<NativeRunRecord> {
         let record = if self.is_retrieval() {
-            control.cancel_native_retrieval_v1(request_id)?
+            direct_control_mut(control)?.cancel_native_retrieval_v1(request_id)?
         } else {
-            control.cancel_native(request_id)?
+            control.cancel_native(request_id).await?
         };
         self.native_ack(&record);
         Ok(record)
     }
 
-    pub(in super::super) fn settle(
+    pub(in super::super) async fn settle(
         &mut self,
-        control: &mut DurableInferenceControl,
+        control: &mut NativeRunControl<'_>,
         request_id: &str,
         output: NativeRunOutput,
     ) -> Result<NativeRunRecord> {
         self.observe_output(&output);
         let record = if self.is_retrieval() {
-            control.settle_native_retrieval_v1(request_id, output)?
+            direct_control_mut(control)?.settle_native_retrieval_v1(request_id, output)?
         } else {
-            control.settle_native(request_id, output)?
+            control.settle_native(request_id, output).await?
+        };
+        self.native_ack(&record);
+        Ok(record)
+    }
+
+    /// Preserve candidate sticky owner loss without exposing authorized output.
+    pub(in super::super) async fn settle_owner_loss(
+        &mut self,
+        control: &mut NativeRunControl<'_>,
+        request_id: &str,
+        output: NativeRunOutput,
+    ) -> Result<NativeRunRecord> {
+        self.observe_output(&output);
+        let record = if self.is_retrieval() {
+            direct_control_mut(control)?.settle_native_retrieval_v1(request_id, output)?
+        } else {
+            control.settle_owner_loss(request_id, output).await?
         };
         self.native_ack(&record);
         Ok(record)

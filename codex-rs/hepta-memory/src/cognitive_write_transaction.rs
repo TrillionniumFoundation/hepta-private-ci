@@ -51,6 +51,16 @@ impl CognitiveStore {
         begin: WriteBegin,
     ) -> Result<CognitiveWriteTransaction, CognitiveStoreError> {
         self.commit_gate.require_open()?;
+        // Protected Dirty refresh is valid only while holding the actual writer
+        // lock. Unmanaged federation keeps its original deferred-read behavior.
+        let begin = match begin {
+            WriteBegin::Deferred
+                if self.bound_publication.is_some() || self.commit_gate.is_managed() =>
+            {
+                WriteBegin::Immediate
+            }
+            begin => begin,
+        };
         let task = self.commit_gate.track_acquisition().map_err(unavailable)?;
         let pool = self.pool.clone();
         let open_guard = self._open_guard.clone();
@@ -94,7 +104,24 @@ impl CognitiveStore {
             gate: self.commit_gate.clone(),
             open_guard: self._open_guard.clone(),
         };
-        self.commit_gate.require_open()?;
+        // BEGIN may have waited behind a publication that closed the earlier
+        // Dirty permission. Refresh it only after acquiring this writer lock.
+        let permission: Result<(), CognitiveStoreError> = async {
+            if let Some(publication) = &self.bound_publication {
+                publication.begin_writes().await.map_err(unavailable)?;
+            } else if self.commit_gate.is_managed() {
+                drop(self.commit_gate.checkpoint_attempt());
+                return Err(CognitiveStoreError::Unavailable(
+                    "managed writer has no bound checkpoint coordinator".to_string(),
+                ));
+            }
+            self.commit_gate.require_open()
+        }
+        .await;
+        if let Err(error) = permission {
+            // Return failure only after the same owned transaction has settled.
+            return transaction.finish(Err(error)).await;
+        }
         Ok(transaction)
     }
 }

@@ -652,3 +652,6 @@ fn cold_typed_preparation_rejects_valid_legacy_selector_for_equal_native_record(
         Err(Error::RequestNotFound)
     );
 }
+
+#[path = "native_retrieval_delivery_maintenance_tests.rs"]
+mod maintenance;

@@ -1710,15 +1710,44 @@ mod tests {
     fn deterministic_occurrence_identity_binds_revision_and_instant() {
         let task =
             AutomationTaskId::parse("019153a4-3088-7000-a56a-9b1964f75007").expect("task id");
-        let first = deterministic_occurrence_id("agent-1", task, 1, 1000);
-        assert_eq!(first, deterministic_occurrence_id("agent-1", task, 1, 1000));
-        assert_ne!(first, deterministic_occurrence_id("agent-1", task, 2, 1000));
-        assert_ne!(first, deterministic_occurrence_id("agent-1", task, 1, 1001));
+        let first = deterministic_occurrence_id(
+            "agent-1", task, /*schedule_revision*/ 1, /*scheduled_for_ms*/ 1000,
+        );
+        assert_eq!(
+            first,
+            deterministic_occurrence_id(
+                "agent-1", task, /*schedule_revision*/ 1, /*scheduled_for_ms*/ 1000
+            )
+        );
+        assert_ne!(
+            first,
+            deterministic_occurrence_id(
+                "agent-1", task, /*schedule_revision*/ 2, /*scheduled_for_ms*/ 1000
+            )
+        );
+        assert_ne!(
+            first,
+            deterministic_occurrence_id(
+                "agent-1", task, /*schedule_revision*/ 1, /*scheduled_for_ms*/ 1001
+            )
+        );
     }
 
     #[test]
     fn missed_run_math_is_bounded_and_deterministic() {
-        assert_eq!(first_after(1100, 100, 1450).expect("first future"), 1500);
-        assert_eq!(latest_not_after(1100, 100, 1450).expect("coalesce"), 1400);
+        assert_eq!(
+            first_after(
+                /*baseline*/ 1100, /*interval*/ 100, /*now_ms*/ 1450
+            )
+            .expect("first future"),
+            1500
+        );
+        assert_eq!(
+            latest_not_after(
+                /*baseline*/ 1100, /*interval*/ 100, /*now_ms*/ 1450
+            )
+            .expect("coalesce"),
+            1400
+        );
     }
 }

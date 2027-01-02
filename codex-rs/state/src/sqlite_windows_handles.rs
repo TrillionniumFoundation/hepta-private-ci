@@ -70,15 +70,7 @@ fn invalid() -> io::Error {
 }
 
 fn child_name(name: &OsStr) -> io::Result<Vec<u16>> {
-    let value: Vec<u16> = name.encode_wide().collect();
-    if value.is_empty()
-        || value == [46]
-        || value == [46, 46]
-        || value.iter().any(|unit| matches!(*unit, 0 | 47 | 58 | 92))
-    {
-        return Err(invalid());
-    }
-    Ok(value)
+    super::windows_recovery::validate_name(name).map_err(|_| invalid())
 }
 
 fn absolute_name(path: &Path) -> io::Result<Vec<u16>> {
@@ -188,6 +180,21 @@ pub(super) fn open_parent(path: &Path, access: ParentAccess) -> io::Result<File>
         /*parent*/ None,
         absolute_name(path)?,
         access,
+        FILE_SHARE_READ | FILE_SHARE_WRITE,
+        FILE_OPEN,
+        FILE_SYNCHRONOUS_IO_NONALERT | FILE_OPEN_REPARSE_POINT,
+        /*security*/ None,
+    )
+}
+
+pub(super) fn open_directory_child(parent: &File, name: &OsStr) -> io::Result<File> {
+    // Keep ancestor names pinned without denying ordinary child creation.
+    // Type-neutral opening retains the main reparse-point option contract;
+    // the caller then requires an actual directory without a reparse tag.
+    open_native(
+        Some(parent),
+        child_name(name)?,
+        FILE_READ_ATTRIBUTES | FILE_LIST_DIRECTORY | FILE_TRAVERSE | READ_CONTROL | SYNCHRONIZE,
         FILE_SHARE_READ | FILE_SHARE_WRITE,
         FILE_OPEN,
         FILE_SYNCHRONOUS_IO_NONALERT | FILE_OPEN_REPARSE_POINT,

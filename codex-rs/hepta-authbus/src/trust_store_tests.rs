@@ -24,7 +24,7 @@ fn spec(issuer_id: &str, epoch: u64, key: &SigningKey) -> IssuerSpec {
     IssuerSpec {
         issuer_id: id(issuer_id),
         key_epoch: Generation::new(epoch).expect("generation"),
-        verifying_key: key.verifying_key(),
+        verifying_key: key.verifying_key().into(),
     }
 }
 
@@ -76,13 +76,19 @@ async fn issuer_rotation_revocation_and_retirement_are_monotonic() {
     let new_key = SigningKey::from_bytes(&[12; 32]);
     let issuer_id = id("issuer:operator");
     let first = store
-        .enroll_issuer(IssuerPurpose::Message, spec("issuer:operator", 1, &old_key))
+        .enroll_issuer(
+            IssuerPurpose::Message,
+            spec("issuer:operator", /*epoch*/ 1, &old_key),
+        )
         .await
         .expect("enroll issuer");
     assert_eq!(first.state, IssuerLifecycleState::Active);
     assert!(
         !store
-            .message_issuer(&issuer_id, Generation::new(1).expect("generation"))
+            .message_issuer(
+                &issuer_id,
+                Generation::new(/*value*/ 1).expect("generation")
+            )
             .await
             .expect("registration")
             .revoked
@@ -91,8 +97,8 @@ async fn issuer_rotation_revocation_and_retirement_are_monotonic() {
     let second = store
         .rotate_issuer(
             IssuerPurpose::Message,
-            spec("issuer:operator", 2, &new_key),
-            Generation::new(1).expect("generation"),
+            spec("issuer:operator", /*epoch*/ 2, &new_key),
+            Generation::new(/*value*/ 1).expect("generation"),
             /*expected_revision*/ 1,
         )
         .await
@@ -100,7 +106,10 @@ async fn issuer_rotation_revocation_and_retirement_are_monotonic() {
     assert_eq!(second.key_epoch.get(), 2);
     assert!(
         store
-            .message_issuer(&issuer_id, Generation::new(1).expect("generation"))
+            .message_issuer(
+                &issuer_id,
+                Generation::new(/*value*/ 1).expect("generation")
+            )
             .await
             .expect("old registration")
             .revoked
@@ -110,7 +119,7 @@ async fn issuer_rotation_revocation_and_retirement_are_monotonic() {
         .revoke_issuer(
             IssuerPurpose::Message,
             &issuer_id,
-            Generation::new(2).expect("generation"),
+            Generation::new(/*value*/ 2).expect("generation"),
             /*expected_revision*/ 1,
         )
         .await
@@ -120,7 +129,7 @@ async fn issuer_rotation_revocation_and_retirement_are_monotonic() {
         .retire_issuer_epoch(
             IssuerPurpose::Message,
             &issuer_id,
-            Generation::new(1).expect("generation"),
+            Generation::new(/*value*/ 1).expect("generation"),
             /*expected_revision*/ 2,
         )
         .await
@@ -133,8 +142,8 @@ async fn issuer_rotation_revocation_and_retirement_are_monotonic() {
         store
             .rotate_issuer(
                 IssuerPurpose::Message,
-                spec("issuer:operator", 1, &old_key),
-                Generation::new(2).expect("generation"),
+                spec("issuer:operator", /*epoch*/ 1, &old_key),
+                Generation::new(/*value*/ 2).expect("generation"),
                 /*expected_revision*/ 2,
             )
             .await,
@@ -147,18 +156,22 @@ async fn trusted_time_requires_an_active_registered_signer() {
     let (_root, store) = store().await;
     let key = SigningKey::from_bytes(&[13; 32]);
     store
-        .enroll_issuer(IssuerPurpose::TrustedTime, spec("issuer:time", 1, &key))
+        .enroll_issuer(
+            IssuerPurpose::TrustedTime,
+            spec("issuer:time", /*epoch*/ 1, &key),
+        )
         .await
         .expect("enroll time issuer");
     let claims = TrustedTimeAttestationClaims {
+        challenge: None,
         issuer_id: id("issuer:time"),
-        key_epoch: Generation::new(1).expect("generation"),
+        key_epoch: Generation::new(/*value*/ 1).expect("generation"),
         wall_time_ms: 2_000,
         source_revision: 7,
         source_digest: Digest32::of_bytes(b"external-time-source"),
     };
     let signed = SignedTrustedTimeAttestation {
-        signature: key.sign(&claims.signing_bytes()).to_bytes(),
+        signature: key.sign(&claims.signing_bytes()).to_bytes().into(),
         claims: claims.clone(),
     };
     let observed = store
@@ -173,7 +186,7 @@ async fn trusted_time_requires_an_active_registered_signer() {
 
     let mut tampered = SignedTrustedTimeAttestation {
         claims,
-        signature: signed.signature,
+        signature: signed.signature.clone(),
     };
     tampered.claims.wall_time_ms = 2_001;
     assert!(matches!(
@@ -184,7 +197,7 @@ async fn trusted_time_requires_an_active_registered_signer() {
         .revoke_issuer(
             IssuerPurpose::TrustedTime,
             &id("issuer:time"),
-            Generation::new(1).expect("generation"),
+            Generation::new(/*value*/ 1).expect("generation"),
             /*expected_revision*/ 1,
         )
         .await

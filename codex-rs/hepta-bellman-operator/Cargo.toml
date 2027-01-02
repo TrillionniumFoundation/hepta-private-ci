@@ -8,12 +8,15 @@ publish = false
 [lib]
 name = "codex_hepta_bellman_operator"
 path = "src/lib.rs"
-doctest = false
+doctest = true
 
 [lints]
 workspace = true
 
 [features]
+default = []
+# Enables the real structural qualification API in authoritative::compatibility.
+qualification-unverified-input = []
 hia-native = [
     "codex-hepta-types/hia-native",
     "dep:codex-utils-hia-native",

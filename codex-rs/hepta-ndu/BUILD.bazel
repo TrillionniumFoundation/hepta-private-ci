@@ -7,4 +7,7 @@ codex_rust_crate(
         "//hia:ndu_recursive_original_fixture",
     ],
     crate_name = "codex_hepta_ndu",
+    unit_test_dependency_replacements = {
+        "//codex-rs/hepta-neuron": "//codex-rs/hepta-neuron:hepta-neuron-test-lib",
+    },
 )

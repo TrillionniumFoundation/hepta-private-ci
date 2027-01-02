@@ -1,0 +1,89 @@
+{
+  "algebraic_boundaries": [
+    "Changing pooled input invalidates a fixed-H final-layer no-go premise; it does not contradict that theorem.",
+    "A constant pooled multiplier alpha is exact-real equivalent to multiplying the first ACT affine layer pooled block by alpha, which changes up to 196608 base coordinates outside the existing final-layer rank-one P64 adapter profile.",
+    "A compensated pooled/first-layer inverse scaling preserves the real-valued function, so is not an ACT decision repair. Positive final-logit temperature scaling also preserves argmax.",
+    "An input-dependent normalization is a new representation operator, not a fixed legal P64 weight update."
+  ],
+  "cache_files": {
+    "COMPACT": "FEATURE_059.safetensors through FEATURE_100.safetensors",
+    "RAW": "FEATURE_001.safetensors through FEATURE_042.safetensors",
+    "tensor_names": [
+      "act_input",
+      "g",
+      "m",
+      "original_act",
+      "original_price",
+      "marker_mask"
+    ]
+  },
+  "checkpoint_semantics": {
+    "ACT_choices": [
+      "ACT",
+      "ESCALATE"
+    ],
+    "all_features_captured_before_old_12_arm_updates": true,
+    "old_reported_ACT_arms_always_use_RAW_even_for_COMPACT_PRICE": true,
+    "original_act_includes_current_incumbent_ACT_adapter": true,
+    "trade_actions": false
+  },
+  "existing_measurement_not_recomputed": {
+    "RAW_max_pooled_preactivation_contribution": 1002.9789702573748,
+    "RAW_pooled_absolute_group_share": 0.999839420765901,
+    "RAW_pooled_dominance_counts": {
+      "neither": 0,
+      "others_strict": 2,
+      "pooled_strict": 10750
+    },
+    "RAW_pooled_range": [
+      -253.1319122314453,
+      222.493896484375
+    ],
+    "source_pin": {
+      "bytes": 17761,
+      "sha256": "92d808299264dda991c0417516be3b6d25080a920a655d47616dea8f0eeb2545"
+    }
+  },
+  "identity_checks": {
+    "all_original_parity_records": true,
+    "complete_profile_singleton_rows": 84,
+    "complete_safetensors_layouts_checked": 84,
+    "full_feature_files_match_original_journal_and_member_manifest": true,
+    "same_order_and_row_ids": true,
+    "tensor_wordwise_numerical_checks_or_new_metrics": false
+  },
+  "necessary_further_bindings": [
+    "A new representation profile and actual backend arithmetic must be frozen before evaluating proposed transforms.",
+    "Choose and bind one ACT answer-correctness target: frozen parent RAW and current-incumbent RAW are different possible targets. Changing PRICE to COMPACT cannot silently substitute a different correctness label.",
+    "All original 42 rows are seen data. Retain TRAIN-only definition of any scale and report all old-historical outcomes, without selecting a transform on those ten rows."
+  ],
+  "private_binding": {
+    "bytes": 192841,
+    "sha256": "1766307c05eee8bffb985df17dc14c87d2ac410ee82a235e9e085a7f9b75d62b"
+  },
+  "production_eligible": false,
+  "schema": "hepta.laya.pooled-source-and-cache.static-audit.v1",
+  "scope": "Existing original 32 training plus 10 already-consumed historical rows only; no new/fresh rows and no model execution.",
+  "source_findings": [
+    "pooled is h[:,0], after encoder, type embedding and typed head layers, not a token mean.",
+    "The typed head uses norm_first TransformerEncoderLayer with no final normalization supplied; ACT concatenates pooled directly with four bounded confidence summaries.",
+    "PRICE scorer has its own initial LayerNorm, whereas the ACT input path has no corresponding LayerNorm. This is an architectural asymmetry, not proof of a bug or of the correct alternative normalization.",
+    "COMPACT caches contain original ACT inputs/outputs and can support a new small head-only replay, but their logged first/last logits remain large; compact text cannot be assumed to remove saturation."
+  ],
+  "source_manifest": {
+    "bytes": 2041,
+    "sha256": "2771f6a4c5a0dae9309b3e35b7c39dcd0193f81ad7d8e8ff80354e82690c223f"
+  },
+  "status": "STATIC_SOURCE_AND_CACHE_IDENTITY_PASS_NO_NEW_MODEL_RUN",
+  "work": {
+    "gradients": 0,
+    "identity_audit_cpu_before_receipt_seconds": 0.027440243000000003,
+    "identity_audit_wall_before_receipt_seconds": 0.027508339000632986,
+    "new_ACT_forwards": 0,
+    "new_backbone_forwards": 0,
+    "new_cloud_requests": 0,
+    "new_labels_decoded": 0,
+    "optimizer_steps": 0,
+    "parameter_edits": 0
+  }
+}

@@ -71,31 +71,31 @@ pub(crate) fn activated_trust() -> ActivatedLearningTrustV1 {
             trusted(
                 "generator",
                 "generator-controller",
-                1,
+                /*seed*/ 1,
                 LearningEvidenceRoleV1::Generator,
             ),
             trusted(
                 "observer",
                 "observer-controller",
-                2,
+                /*seed*/ 2,
                 LearningEvidenceRoleV1::Observer,
             ),
             trusted(
                 "allocator",
                 "allocator-controller",
-                3,
+                /*seed*/ 3,
                 LearningEvidenceRoleV1::CreditAllocator,
             ),
             trusted(
                 "evaluator",
                 "evaluator-controller",
-                4,
+                /*seed*/ 4,
                 LearningEvidenceRoleV1::Evaluator,
             ),
             trusted(
                 "privacy-owner",
                 "privacy-controller",
-                5,
+                /*seed*/ 5,
                 LearningEvidenceRoleV1::UnlearningAuthority,
             ),
         ],
@@ -124,13 +124,13 @@ pub(crate) fn activated_trust() -> ActivatedLearningTrustV1 {
     signed.signature = key
         .sign(&signed.signing_bytes().expect("signing bytes"))
         .to_bytes();
-    activate_learning_trust(&root, signed, None, 50).expect("activate trust")
+    activate_learning_trust(&root, signed, /*previous*/ None, /*now*/ 50).expect("activate trust")
 }
 
 pub(crate) fn observation(label: &str) -> RetrievalAssignmentObservationV1 {
     let candidate = RetrievalCandidateIdentityV1 {
         record_id: id("memory:1"),
-        record_revision: Revision::new(1).expect("revision"),
+        record_revision: Revision::new(/*value*/ 1).expect("revision"),
         record_digest: digest("record"),
     };
     let mut value = RetrievalAssignmentObservationV1 {
@@ -153,7 +153,7 @@ pub(crate) fn observation(label: &str) -> RetrievalAssignmentObservationV1 {
     value
 }
 
-fn open_directory_for_sync(path: &std::path::Path) -> std::io::Result<File> {
+pub(super) fn open_directory_for_sync(path: &std::path::Path) -> std::io::Result<File> {
     #[cfg(windows)]
     {
         use std::os::windows::fs::OpenOptionsExt;
@@ -175,7 +175,7 @@ fn open_directory_for_sync(path: &std::path::Path) -> std::io::Result<File> {
     }
 }
 
-fn sink() -> (tempfile::TempDir, CognitiveRetrievalLearningSink) {
+pub(crate) fn sink() -> (tempfile::TempDir, CognitiveRetrievalLearningSink) {
     sink_with_capacity(128)
 }
 
@@ -230,7 +230,8 @@ fn sink_with_binding_and_file_probes(
         ledger: ledger_file.try_clone().expect("ledger probe"),
         witness: witness_file.try_clone().expect("witness probe"),
     };
-    let ledger = DurableLedger::create(ledger_file, binding, max_records).expect("ledger");
+    let ledger =
+        DurableLedger::create(ledger_file, binding, /*max_records*/ max_records).expect("ledger");
     let witness = LedgerWitnessStore::create(witness_file, binding).expect("witness");
     let ledger_directory = open_directory_for_sync(temp.path()).expect("ledger directory");
     let witness_directory = open_directory_for_sync(temp.path()).expect("witness directory");
@@ -337,9 +338,21 @@ fn same_rpc_and_observation_replays_idempotently() {
     let (_temp, sink) = sink();
     let observation = observation("packet");
     let first = sink
-        .append(&owner(), 1, 77, &observation)
+        .append(
+            &owner(),
+            /*body_generation*/ 1,
+            /*request_id*/ 77,
+            &observation,
+        )
         .expect("first append");
-    let second = sink.append(&owner(), 1, 77, &observation).expect("replay");
+    let second = sink
+        .append(
+            &owner(),
+            /*body_generation*/ 1,
+            /*request_id*/ 77,
+            &observation,
+        )
+        .expect("replay");
     assert_eq!(first.disposition, AppendDisposition::Appended);
     assert_eq!(second.disposition, AppendDisposition::IdempotentReplay);
     assert_eq!(first.event_digest, second.event_digest);
@@ -354,11 +367,21 @@ fn same_rpc_and_observation_replays_idempotently() {
 #[test]
 fn same_rpc_with_different_assignment_is_identity_conflict() {
     let (_temp, sink) = sink();
-    sink.append(&owner(), 1, 88, &observation("packet-a"))
-        .expect("first append");
+    sink.append(
+        &owner(),
+        /*body_generation*/ 1,
+        /*request_id*/ 88,
+        &observation("packet-a"),
+    )
+    .expect("first append");
     assert!(
-        sink.append(&owner(), 1, 88, &observation("packet-b"))
-            .is_err()
+        sink.append(
+            &owner(),
+            /*body_generation*/ 1,
+            /*request_id*/ 88,
+            &observation("packet-b")
+        )
+        .is_err()
     );
     let snapshot = sink
         .learning
@@ -372,8 +395,20 @@ fn same_rpc_with_different_assignment_is_identity_conflict() {
 fn different_rpc_ids_create_distinct_assignment_records() {
     let (_temp, sink) = sink();
     let observation = observation("packet");
-    sink.append(&owner(), 1, 1, &observation).expect("first");
-    sink.append(&owner(), 1, 2, &observation).expect("second");
+    sink.append(
+        &owner(),
+        /*body_generation*/ 1,
+        /*request_id*/ 1,
+        &observation,
+    )
+    .expect("first");
+    sink.append(
+        &owner(),
+        /*body_generation*/ 1,
+        /*request_id*/ 2,
+        &observation,
+    )
+    .expect("second");
     let snapshot = sink
         .learning
         .with_writer(|writer| writer.snapshot())
@@ -386,9 +421,16 @@ fn different_rpc_ids_create_distinct_assignment_records() {
 fn historical_assignment_retry_keeps_original_predecessor_after_later_appends() {
     let (_temp, sink) = sink();
     let observation = observation("packet");
-    let first = sink.append(&owner(), 1, 1, &observation).expect("first");
+    let first = sink
+        .append(
+            &owner(),
+            /*body_generation*/ 1,
+            /*request_id*/ 1,
+            &observation,
+        )
+        .expect("first");
     for request in 2..=64 {
-        sink.append(&owner(), 1, request, &observation)
+        sink.append(&owner(), /*body_generation*/ 1, request, &observation)
             .expect("later");
     }
     let before = sink
@@ -397,7 +439,12 @@ fn historical_assignment_retry_keeps_original_predecessor_after_later_appends() 
         .expect("lock")
         .expect("frontier");
     let retry = sink
-        .append(&owner(), 1, 1, &observation)
+        .append(
+            &owner(),
+            /*body_generation*/ 1,
+            /*request_id*/ 1,
+            &observation,
+        )
         .expect("historical retry");
     assert_eq!(retry.disposition, AppendDisposition::IdempotentReplay);
     assert_eq!(retry.sequence, first.sequence);
@@ -414,18 +461,33 @@ fn historical_assignment_retry_keeps_original_predecessor_after_later_appends() 
 #[test]
 fn indexed_historical_identity_does_not_accept_changed_assignment() {
     let (_temp, sink) = sink();
-    sink.append(&owner(), 1, 1, &observation("packet-a"))
-        .expect("first");
-    sink.append(&owner(), 1, 2, &observation("packet-b"))
-        .expect("later");
+    sink.append(
+        &owner(),
+        /*body_generation*/ 1,
+        /*request_id*/ 1,
+        &observation("packet-a"),
+    )
+    .expect("first");
+    sink.append(
+        &owner(),
+        /*body_generation*/ 1,
+        /*request_id*/ 2,
+        &observation("packet-b"),
+    )
+    .expect("later");
     let before = sink
         .learning
         .with_writer(|writer| writer.witness_frontier())
         .expect("lock")
         .expect("frontier");
     assert!(
-        sink.append(&owner(), 1, 1, &observation("replacement"))
-            .is_err()
+        sink.append(
+            &owner(),
+            /*body_generation*/ 1,
+            /*request_id*/ 1,
+            &observation("replacement")
+        )
+        .is_err()
     );
     sink.learning
         .with_writer(|writer| {
@@ -575,6 +637,20 @@ async fn shared_adapter_error_does_not_erase_record_after_real_witness_failure()
     assert_eq!(*observed, stored);
     fixture.cancellation.cancel();
     task.await.expect("join owner").expect("clean exit");
+}
+
+// Used by the legacy-format coexistence regression. Read the actual writer
+// snapshot; no fixture callback stands in for a durable ledger append.
+pub(crate) fn only_assignment(
+    sink: &CognitiveRetrievalLearningSink,
+) -> codex_hepta_learning_ledger::RetrievalAssignmentFact {
+    let writer = sink.learning.lock_writer_for_test().expect("writer lock");
+    let snapshot = writer.snapshot().expect("durable snapshot");
+    pretty_assertions::assert_eq!(snapshot.records().len(), 1);
+    let LedgerEvent::RetrievalAssignment(assignment) = &snapshot.records()[0].event else {
+        panic!("expected one actual retrieval assignment");
+    };
+    assignment.clone()
 }
 
 #[path = "cognitive_retrieval_recording_tests.rs"]

@@ -36,7 +36,11 @@ impl ProductionAuthorityVerifier for FixtureVerifier {
 
 async fn store_at(root: &Path, owner_number: u8) -> CognitiveStore {
     let fleet_root = root.join("fleet");
+    #[cfg(not(windows))]
     std::fs::create_dir_all(&fleet_root).expect("fleet directory");
+    #[cfg(windows)]
+    crate::cognitive_test_support::prepare_private_fleet_root(&fleet_root)
+        .expect("fleet directory");
     let fleet = HeptaFleetRoot::parse(fleet_root.canonicalize().expect("canonical fleet"))
         .expect("fleet root");
     let owner = AgentId::parse(format!(
@@ -240,4 +244,82 @@ async fn database_owner_is_enforced_across_processes() {
         )
         .await
         .expect("refused child did not disturb parent");
+}
+
+#[cfg(windows)]
+#[tokio::test]
+async fn windows_original_canonical_lease_key_and_database_owner_are_both_retained() {
+    let root = TempDir::new().expect("private fixture");
+    let store = store_at(root.path(), /*owner_number*/ 206).await;
+    let grant = authority(&store);
+    let lease_id = "owner:windows-canonical";
+    let parent = store.path().parent().expect("database parent");
+    let canonical_parent = crate::cognitive_path::canonical_path_without_redirection(parent)
+        .expect("no reparse traversal")
+        .expect("canonical original parent");
+    let canonical_database =
+        canonical_parent.join(store.path().file_name().expect("database name"));
+    let mut key = canonical_database.as_os_str().as_encoded_bytes().to_vec();
+    key.push(0);
+    let database_digest = Sha256Digest::for_bytes(&key);
+    let database_path = canonical_parent.join(format!(
+        ".hepta-production-writer-{}.lock",
+        database_digest.as_str()
+    ));
+    key.extend_from_slice(lease_id.as_bytes());
+    let lease_digest = Sha256Digest::for_bytes(&key);
+    let lease_path = canonical_parent.join(format!(
+        ".hepta-production-writer-{}.lock",
+        lease_digest.as_str()
+    ));
+    let legacy = std::fs::OpenOptions::new()
+        .read(true)
+        .write(true)
+        .create(true)
+        .truncate(false)
+        .open(&lease_path)
+        .expect("original legacy lock file");
+    legacy.try_lock().expect("original legacy owner");
+    let before = store.recovery_anchor().await.expect("before refused owner");
+    assert!(matches!(
+        open(&store, &grant, lease_id).await,
+        Err(ProductionWriterError::WriterBusy)
+    ));
+    assert_eq!(
+        store
+            .recovery_anchor()
+            .await
+            .expect("unchanged original cut"),
+        before
+    );
+    drop(legacy);
+
+    let owner = open(&store, &grant, lease_id)
+        .await
+        .expect("canonical Windows owner");
+    assert_eq!(owner._writer_lock._database_path, database_path);
+    assert_eq!(owner._writer_lock._lease_path, lease_path);
+    assert_eq!(
+        owner._writer_lock._database_identity.as_deref(),
+        Some(store.path())
+    );
+    let legacy = std::fs::OpenOptions::new()
+        .read(true)
+        .write(true)
+        .open(&lease_path)
+        .expect("same retained legacy inode");
+    assert!(matches!(
+        legacy.try_lock(),
+        Err(std::fs::TryLockError::WouldBlock)
+    ));
+    assert!(matches!(
+        open(&store, &grant, "owner:windows-other-lease").await,
+        Err(ProductionWriterError::WriterBusy)
+    ));
+    drop(owner);
+    legacy
+        .try_lock()
+        .expect("last current owner releases original legacy key");
+    assert!(database_path.is_file());
+    assert!(lease_path.is_file());
 }

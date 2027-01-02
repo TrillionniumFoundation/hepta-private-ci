@@ -10,8 +10,8 @@ use crate::ControlRuntimeDecisionPublisherV1;
 use crate::ControlRuntimePublicationErrorV1;
 use crate::ControlRuntimePublicationHeadV1;
 use crate::ControlRuntimePublicationKindV1;
+use crate::ControlRuntimePublicationPayloadV1;
 use crate::ControlRuntimePublicationReceiptV1;
-use crate::ControlRuntimePublicationRequestV1;
 use crate::ControlRuntimePublicationV1;
 use crate::DurablePlannerJournalError;
 use crate::DurablePlannerJournalV1;
@@ -705,17 +705,17 @@ where
         attempt: Option<ExecutionAttemptV1>,
     ) -> Result<ControlRuntimePublicationReceiptV1, ControlRuntimeOwnerErrorV1> {
         let expected = self.publication_head;
-        let record = ControlRuntimePublicationV1::new(
+        let record = ControlRuntimePublicationV1::from_declared_payload(
+            self.owner_id.clone(),
             expected,
-            ControlRuntimePublicationRequestV1 {
-                owner_id: self.owner_id.clone(),
-                policy_epoch: self.policy_epoch,
-                kind,
+            self.policy_epoch,
+            kind,
+            ControlRuntimePublicationPayloadV1 {
                 subject_digest: Digest32::of_bytes(&payload),
-                payload,
-                journal_head: self.journal.head(),
-                occurred_at_micros,
+                bytes: payload,
             },
+            self.journal.head(),
+            occurred_at_micros,
         )?;
         match self.publisher.compare_and_publish(expected, &record) {
             Ok(receipt) => {
@@ -938,7 +938,7 @@ mod tests {
     fn summary() -> OwnerSummaryV1 {
         OwnerSummaryV1 {
             owner_id: id("planner"),
-            revision: Revision::new(1).expect("revision"),
+            revision: Revision::new(/*value*/ 1).expect("revision"),
             objective_digest: digest("objective"),
             body_generation: Generation::new(/*value*/ 1).expect("generation"),
             configuration_digest: digest("configuration"),
@@ -953,13 +953,16 @@ mod tests {
     fn signed_summary(signing: &SigningKey) -> AuthenticatedOwnerSummaryV1 {
         let summary = summary();
         let producer = id("planner-producer");
-        let bytes = owner_summary_signing_bytes_v1(&summary, &producer, 1, 80, 500);
+        let bytes = owner_summary_signing_bytes_v1(
+            &summary, &producer, /*key_epoch*/ 1, /*issued_at_micros*/ 80,
+            /*expires_at_micros*/ 500,
+        );
         AuthenticatedOwnerSummaryV1::new(
             summary,
             producer,
-            1,
-            80,
-            500,
+            /*key_epoch*/ 1,
+            /*issued_at_micros*/ 80,
+            /*expires_at_micros*/ 500,
             signing.sign(&bytes).to_bytes(),
         )
         .expect("envelope")
@@ -1038,8 +1041,8 @@ mod tests {
         .expect("journal");
         let mut owner = ControlRuntimeOwnerV1::open(
             id("control.runtime"),
-            1,
-            ManualTrustedClockV1::new(100),
+            /*policy_epoch*/ 1,
+            ManualTrustedClockV1::new(/*observed*/ 100),
             journal,
             InMemoryControlRuntimeDecisionPublisherV1::default(),
             authenticator(&signing),
@@ -1069,7 +1072,13 @@ mod tests {
         })
         .expect("evaluation");
         let selected = owner
-            .finalize_selected_plan(&snapshot, &prepared, &evaluation, id("attempt-1"), 300)
+            .finalize_selected_plan(
+                &snapshot,
+                &prepared,
+                &evaluation,
+                id("attempt-1"),
+                /*attempt_deadline_micros*/ 300,
+            )
             .expect("selected");
         assert_eq!(
             selected.attempt.phase(),
@@ -1080,9 +1089,15 @@ mod tests {
             .expect("authorization");
 
         let (clock, journal, publisher, auth) = owner.into_parts();
-        let recovered =
-            ControlRuntimeOwnerV1::open(id("control.runtime"), 1, clock, journal, publisher, auth)
-                .expect("recover owner");
+        let recovered = ControlRuntimeOwnerV1::open(
+            id("control.runtime"),
+            /*policy_epoch*/ 1,
+            clock,
+            journal,
+            publisher,
+            auth,
+        )
+        .expect("recover owner");
         assert_eq!(
             recovered
                 .attempt(&id("attempt-1"))
@@ -1103,8 +1118,8 @@ mod tests {
         .expect("journal");
         let mut owner = ControlRuntimeOwnerV1::open(
             id("control.runtime"),
-            1,
-            ManualTrustedClockV1::new(100),
+            /*policy_epoch*/ 1,
+            ManualTrustedClockV1::new(/*observed*/ 100),
             journal,
             InMemoryControlRuntimeDecisionPublisherV1::default(),
             authenticator(&signing),

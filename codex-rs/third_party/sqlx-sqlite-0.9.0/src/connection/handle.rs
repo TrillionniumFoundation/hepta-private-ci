@@ -9,6 +9,7 @@ use std::ptr::NonNull;
 use crate::connection::SqliteConnectionObligation;
 use crate::connection::SqliteConnectionObserver;
 use crate::error::Error;
+use crate::options::ConnectionLifetimeGuard;
 use libsqlite3_sys::sqlite3;
 use libsqlite3_sys::sqlite3_close;
 use libsqlite3_sys::sqlite3_exec;
@@ -26,6 +27,7 @@ use crate::SqliteError;
 pub(crate) struct ConnectionHandle {
     handle: NonNull<sqlite3>,
     obligation: Option<ManuallyDrop<Box<dyn SqliteConnectionObligation>>>,
+    lifetime_guards: Vec<ConnectionLifetimeGuard>,
 }
 
 // A SQLite3 handle is safe to send between threads, provided not more than
@@ -43,6 +45,7 @@ impl ConnectionHandle {
         filename: &CStr,
         flags: c_int,
         observer: Option<&dyn SqliteConnectionObserver>,
+        lifetime_guards: Vec<ConnectionLifetimeGuard>,
     ) -> Result<Self, Error> {
         let obligation = observer
             .map(|observer| observer.opening(filename))
@@ -66,6 +69,7 @@ impl ConnectionHandle {
         let mut handle = Self {
             handle,
             obligation: obligation.map(ManuallyDrop::new),
+            lifetime_guards,
         };
 
         if status != SQLITE_OK {
@@ -171,6 +175,9 @@ impl Drop for ConnectionHandle {
             if status != SQLITE_OK {
                 // this should *only* happen due to an internal bug in SQLite where we left
                 // SQLite handles open
+                // SQLite still owns the unclosed handle. Releasing resources here
+                // would let their lifetime end while SQLite can still use them.
+                std::mem::forget(std::mem::take(&mut self.lifetime_guards));
                 panic!("{}", SqliteError::new(self.handle.as_ptr()));
             }
         }

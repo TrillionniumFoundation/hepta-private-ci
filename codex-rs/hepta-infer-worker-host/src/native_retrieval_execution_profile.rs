@@ -11,6 +11,7 @@ use tokio_util::sync::CancellationToken;
 
 use super::super::NativeRetrievalObservationV1;
 use super::super::NativeRetrievalReplyV1;
+use super::super::NativeRunControl;
 use super::super::Result;
 use super::types::ExecutionFacts;
 
@@ -83,11 +84,12 @@ impl RunProfile<'_> {
 
     pub(in super::super) fn original_context(
         &self,
-        control: &DurableInferenceControl,
+        control: &NativeRunControl<'_>,
     ) -> Result<Option<CognitiveContextSnapshot>> {
         match self {
             Self::Legacy => Ok(None),
             Self::Retrieval { observation, .. } => {
+                let control = direct_control(control)?;
                 observation
                     .revalidate_fresh_context_custody_v1(control)
                     .map_err(custody_error)?;
@@ -190,6 +192,30 @@ impl RunProfile<'_> {
                     }
                 }
             }
+        }
+    }
+}
+
+// Typed retrieval remains the original exclusive direct-owner API. This
+// adapter never creates an actor grant or treats an actor as another owner.
+pub(super) fn direct_control<'a>(
+    control: &'a NativeRunControl<'_>,
+) -> Result<&'a DurableInferenceControl> {
+    match control {
+        NativeRunControl::Direct(control) => Ok(control),
+        NativeRunControl::Authorized { .. } => {
+            Err("typed retrieval requires its original exclusive journal owner".into())
+        }
+    }
+}
+
+pub(super) fn direct_control_mut<'a>(
+    control: &'a mut NativeRunControl<'_>,
+) -> Result<&'a mut DurableInferenceControl> {
+    match control {
+        NativeRunControl::Direct(control) => Ok(control),
+        NativeRunControl::Authorized { .. } => {
+            Err("typed retrieval requires its original exclusive journal owner".into())
         }
     }
 }

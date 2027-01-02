@@ -203,3 +203,24 @@ fn decode_capacity_and_large_text_fallback_preserve_original_results() {
         fleet.first
     );
 }
+
+#[test]
+fn contended_manifest_caches_decode_current_bytes_without_waiting() {
+    let fleet = WarmFleet::new();
+    let id = &fleet.first.manifest.agent_id;
+    let original = fs::read_to_string(fleet.first.layout.agent_config()).unwrap();
+    let cache = super::ManifestParseCache::default();
+    assert_eq!(
+        cache.parse(id, original.clone()).unwrap(),
+        fleet.first.manifest
+    );
+    let changed = original.replace("memory_limit_mib = 4096", "memory_limit_mib = 8192");
+    assert_ne!(changed, original);
+    let mut expected = fleet.first.manifest.clone();
+    expected.resources.memory_limit_mib = 8192;
+
+    let _agent_cache = cache.entries.lock().unwrap();
+    let _text_cache = cache.decoder.entries.lock().unwrap();
+    assert_eq!(cache.parse(id, changed).unwrap(), expected);
+    assert!(cache.parse(id, "invalid [ toml".to_owned()).is_err());
+}

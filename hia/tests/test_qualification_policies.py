@@ -3,6 +3,7 @@
 import copy
 from pathlib import Path
 import sys
+import tempfile
 import unittest
 import xml.etree.ElementTree as ET
 
@@ -88,6 +89,60 @@ class DelegatedPolicyTests(unittest.TestCase):
             data["rust-suites"][binary]["testcases"][name]["filter-match"] = {"status": "mismatch", "reason": "expression"}
             with self.subTest(policy=policy.PACKAGE), self.assertRaises(ValueError):
                 policy.admit_inventory(data)
+
+
+class SourceBindingTests(unittest.TestCase):
+    def test_evidence_rejects_changed_child_exit_and_parent_replay_assertions(self):
+        raw = (REPO / evidence.SOURCE_PATH).read_bytes()
+        data, selected, cases, log = fixture(evidence)
+        changes = (
+            (b"std::process::exit(73)", b"std::process::exit(74)"),
+            (b"status.code(), Some(73)", b"status.code(), Some(74)"),
+            (b"delivery.lease.fence, 2", b"delivery.lease.fence, 3"),
+            (b"unwrap().attempts, 2", b"unwrap().attempts, 3"),
+        )
+        with tempfile.TemporaryDirectory() as directory:
+            source = Path(directory)
+            path = source / evidence.SOURCE_PATH
+            path.parent.mkdir(parents=True)
+            path.write_bytes(raw)
+            evidence.admit_execution(data, selected, cases, log, source)
+            for old, new in changes:
+                with self.subTest(changed=old):
+                    self.assertEqual(raw.count(old), 1)
+                    modified = raw.replace(old, new, 1)
+                    self.assertEqual(len(modified), len(raw))
+                    path.write_bytes(modified)
+                    with self.assertRaisesRegex(ValueError, "parent/child source changed"):
+                        evidence.admit_execution(data, selected, cases, log, source)
+
+    def test_eval_rejects_changed_crash_exit_and_transfer_file_assertions(self):
+        data, selected, cases, log = fixture(evaluation)
+        changes = (
+            (b"Some(86)", b"Some(85)"),
+            (b"fs::read_dir(&dir).unwrap().count(), 2",
+             b"fs::read_dir(&dir).unwrap().count(), 3"),
+        )
+        with tempfile.TemporaryDirectory() as directory:
+            source = Path(directory)
+            originals = {}
+            for relative, _, _ in evaluation.SOURCES:
+                path = source / relative
+                path.parent.mkdir(parents=True, exist_ok=True)
+                originals[relative] = (REPO / relative).read_bytes()
+                path.write_bytes(originals[relative])
+            evaluation.admit_execution(data, selected, cases, log, source)
+            for (relative, _, _), (old, new) in zip(
+                    evaluation.SOURCES, changes, strict=True):
+                with self.subTest(path=relative):
+                    raw = originals[relative]
+                    self.assertEqual(raw.count(old), 1)
+                    modified = raw.replace(old, new, 1)
+                    self.assertEqual(len(modified), len(raw))
+                    (source / relative).write_bytes(modified)
+                    with self.assertRaisesRegex(ValueError, "parent/child source changed"):
+                        evaluation.admit_execution(data, selected, cases, log, source)
+                    (source / relative).write_bytes(raw)
 
 
 if __name__ == "__main__":

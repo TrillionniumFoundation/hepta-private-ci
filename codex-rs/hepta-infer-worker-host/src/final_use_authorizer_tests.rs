@@ -72,15 +72,15 @@ async fn exact_signed_grant_becomes_one_entry_verified_token() -> Result<()> {
         socket,
         signer.verifying_key().to_bytes(),
     ))?;
-    let expected = binding(11);
+    let expected = binding(/*label*/ 11);
     let server_signer = signer.clone();
     let server = tokio::spawn(async move {
         serve_once(
             &listener,
             Some(&server_signer),
-            revocations(1, &[]),
-            7,
-            None,
+            revocations(/*revision*/ 1, &[]),
+            /*nonce*/ 7,
+            /*denial_reason*/ None,
         )
         .await
     });
@@ -109,10 +109,17 @@ async fn forged_grant_never_reaches_effect_entry() -> Result<()> {
         trusted.verifying_key().to_bytes(),
     ))?;
     let server = tokio::spawn(async move {
-        serve_once(&listener, Some(&forged), revocations(1, &[]), 8, None).await
+        serve_once(
+            &listener,
+            Some(&forged),
+            revocations(/*revision*/ 1, &[]),
+            /*nonce*/ 8,
+            /*denial_reason*/ None,
+        )
+        .await
     });
 
-    if authorizer.claim(binding(21)).await.is_ok() {
+    if authorizer.claim(binding(/*label*/ 21)).await.is_ok() {
         return Err("forged final-use grant was accepted".into());
     }
     server.await??;
@@ -133,26 +140,26 @@ async fn endpoint_denial_updates_head_and_old_head_cannot_roll_back() -> Result<
     let server = tokio::spawn(async move {
         serve_once(
             &listener,
-            None,
-            revocations(2, &["revoked-before-entry"]),
-            9,
+            /*signer*/ None,
+            revocations(/*revision*/ 2, &["revoked-before-entry"]),
+            /*nonce*/ 9,
             Some("policy denied"),
         )
         .await?;
         serve_once(
             &listener,
             Some(&server_signer),
-            revocations(1, &[]),
-            10,
-            None,
+            revocations(/*revision*/ 1, &[]),
+            /*nonce*/ 10,
+            /*denial_reason*/ None,
         )
         .await
     });
 
-    if authorizer.claim(binding(31)).await.is_ok() {
+    if authorizer.claim(binding(/*label*/ 31)).await.is_ok() {
         return Err("authority denial was ignored".into());
     }
-    if authorizer.claim(binding(32)).await.is_ok() {
+    if authorizer.claim(binding(/*label*/ 32)).await.is_ok() {
         return Err("older revocation head rolled authority state back".into());
     }
     server.await??;
@@ -194,7 +201,7 @@ fn linux_issuer_process_pin_checks_each_field() -> Result<()> {
     let mut wrong_boot = expected;
     wrong_boot.boot_id_sha256 = "3".repeat(64);
     assert!(validate_issuer_process_snapshot(&snapshot, &wrong_boot).is_err());
-    assert!(validate_connected_issuer_process(None, Some(&wrong_boot)).is_err());
+    assert!(validate_connected_issuer_process(/*pid*/ None, Some(&wrong_boot)).is_err());
     Ok(())
 }
 
@@ -242,7 +249,13 @@ pub(crate) async fn independent_test_authorizer(
         for nonce in 1..=expected_claims {
             timeout(
                 Duration::from_secs(30),
-                serve_once(&listener, Some(&signer), revocations(1, &[]), nonce, None),
+                serve_once(
+                    &listener,
+                    Some(&signer),
+                    revocations(/*revision*/ 1, &[]),
+                    nonce,
+                    /*denial_reason*/ None,
+                ),
             )
             .await
             .map_err(|_| "test issuer did not receive the expected claim")??;
@@ -250,4 +263,78 @@ pub(crate) async fn independent_test_authorizer(
         Ok(())
     });
     Ok((authorizer, issuer))
+}
+
+#[cfg(target_os = "linux")]
+fn current_process_identity() -> Result<IssuerProcessIdentityConfig> {
+    let snapshot = capture_issuer_process_identity(std::process::id())?;
+    Ok(IssuerProcessIdentityConfig {
+        executable_sha256: snapshot.executable_sha256,
+        cgroup_sha256: snapshot.cgroup_sha256,
+        boot_id_sha256: snapshot.boot_id_sha256,
+    })
+}
+
+#[cfg(target_os = "linux")]
+#[test]
+fn linux_issuer_process_identity_rejects_same_uid_substitution() -> Result<()> {
+    let expected = current_process_identity()?;
+    let guard = validate_connected_issuer_process(Some(std::process::id()), Some(&expected))?
+        .ok_or("expected a process identity guard")?;
+    guard.revalidate()?;
+
+    let mut wrong_executable = expected.clone();
+    wrong_executable.executable_sha256 = "1".repeat(64);
+    assert!(
+        validate_connected_issuer_process(Some(std::process::id()), Some(&wrong_executable),)
+            .is_err()
+    );
+
+    let mut wrong_cgroup = expected.clone();
+    wrong_cgroup.cgroup_sha256 = "2".repeat(64);
+    assert!(
+        validate_connected_issuer_process(Some(std::process::id()), Some(&wrong_cgroup)).is_err()
+    );
+
+    let mut wrong_boot = expected;
+    wrong_boot.boot_id_sha256 = "3".repeat(64);
+    assert!(
+        validate_connected_issuer_process(Some(std::process::id()), Some(&wrong_boot)).is_err()
+    );
+    assert!(validate_connected_issuer_process(None, Some(&wrong_boot)).is_err());
+    Ok(())
+}
+
+#[cfg(target_os = "linux")]
+#[test]
+fn linux_production_open_requires_process_identity() -> Result<()> {
+    let directory = tempfile::tempdir()?;
+    std::fs::set_permissions(directory.path(), std::fs::Permissions::from_mode(0o700))?;
+    let signer = SigningKey::from_bytes(&[46; 32]);
+    let config_path = directory.path().join("authority.json");
+    let value = config(
+        directory.path(),
+        directory.path().join("unused.sock"),
+        signer.verifying_key().to_bytes(),
+    );
+    std::fs::write(&config_path, serde_json::to_vec(&value)?)?;
+    std::fs::set_permissions(&config_path, std::fs::Permissions::from_mode(0o600))?;
+    assert!(UnixFinalUseAuthorizer::open_production(&config_path).is_err());
+    Ok(())
+}
+
+#[cfg(target_os = "linux")]
+#[test]
+fn linux_pinned_process_revalidation_rejects_changed_instance_identity() -> Result<()> {
+    let expected = current_process_identity()?;
+    let mut guard = validate_connected_issuer_process(Some(std::process::id()), Some(&expected))?
+        .ok_or("expected a process identity guard")?;
+    guard.revalidate()?;
+    guard.initial.start_time_ticks = guard
+        .initial
+        .start_time_ticks
+        .checked_add(1)
+        .ok_or("test process identity overflow")?;
+    assert!(guard.revalidate().is_err());
+    Ok(())
 }

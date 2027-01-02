@@ -534,13 +534,30 @@ class TargetProvenanceTests(unittest.TestCase):
              "--emit=dep-info,link", "-o", str(binary)], cwd=self.repo / "codex-rs",
             text=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
         self.assertEqual(result.returncode, 0, result.stderr)
+        environment = {name: value for name, value in os.environ.items()
+                       if not name.startswith("CARGO_FEATURE_")}
+        inactive = subprocess.run([str(binary)], env=environment, text=True,
+                                  stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        self.assertEqual(inactive.returncode, 0, inactive.stderr)
+        self.assertEqual(inactive.stdout, "")
         observed = provenance.products(self.repo, self.target)
         self.assertEqual(len(observed["hia_build_scripts"]), 1)
         entry = next(iter(observed["hia_build_scripts"].values()))
+        owned_helpers = ("hia/cargo_owned_build.rs", "hia/cargo_owned_object.rs")
+        for owned_helper in owned_helpers:
+            self.assertEqual(entry["inputs"][owned_helper],
+                             provenance.file_record(self.repo / owned_helper))
         helper = "hia/cargo_sqlite_owned_resource_v7.rs"
         self.assertEqual(entry["inputs"][helper], provenance.file_record(self.repo / helper))
         depinfo = binary.with_suffix(".d")
         original = depinfo.read_text()
+        for owned_helper in owned_helpers:
+            owned_spelling = " utils/hia-native/../../../" + owned_helper
+            self.assertIn(owned_spelling, original)
+            depinfo.write_text(original.replace(owned_spelling, ""))
+            with self.assertRaisesRegex(ValueError, "dependency closure differs"):
+                provenance.products(self.repo, self.target)
+            depinfo.write_text(original)
         spelling = " utils/hia-native/../../../" + helper
         self.assertIn(spelling, original)
         depinfo.write_text(original.replace(spelling, ""))

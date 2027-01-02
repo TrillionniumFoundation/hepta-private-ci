@@ -13,16 +13,32 @@
       "dependency": "zeroize",
       "package": "trnm-release-bundle",
       "table": "dev-dependencies"
+    },
+    {
+      "after": "=0.1.2",
+      "before": "=0.1.1",
+      "dependency": "ml-dsa",
+      "package": "trnm-crypto-primitives",
+      "reason": "Use the same exact established-library release as the integrated contracts dependency.",
+      "table": "dependencies"
+    },
+    {
+      "after": "=0.1.2",
+      "before": "=0.1.1",
+      "dependency": "ml-dsa",
+      "package": "trnm-protocol",
+      "reason": "Use the same exact established-library release as the integrated contracts dependency.",
+      "table": "dev-dependencies"
     }
   ],
   "compile_time_inputs": [
     {
       "bytes": 1596,
       "git_blob": "54e43139d3691b62f76f9e8976e1d2a974e8524b",
+      "packaged_path": "trillionnium/crates/trnm-protocol/config/pon/work-profile-v1.json",
       "purpose": "Opaque original include_bytes compile-time configuration copied without content modification.",
       "sha256": "03f7537b2fc3fa0c2f7036dd73d7088ba1ce50eafe6f2c907087d30385320880",
-      "upstream_path": "config/pon/work-profile-v1.json",
-      "packaged_path": "trillionnium/crates/trnm-protocol/config/pon/work-profile-v1.json"
+      "upstream_path": "config/pon/work-profile-v1.json"
     }
   ],
   "consensus_authority": false,
@@ -30,7 +46,7 @@
   "files": [
     {
       "current_bytes": 907,
-      "current_sha256": "b120fdb6434a87e66bc66bc8e4d6172c571334e16bd5592bb576ea16f7bd875e",
+      "current_sha256": "2565b2eeef3b76ec6dcaa3e0c304bab402cf94eb65e7f40fe71655a784fa4935",
       "destination": "codex-rs/third_party/trillionnium-chain-660e56-zeroize-1.9.2/trillionnium/crates/trnm-crypto-primitives/Cargo.toml",
       "git_mode": "100644",
       "patch_kind": "explicit_dependency_manifest_compatibility_and_library_packaging",
@@ -536,7 +552,7 @@
     },
     {
       "current_bytes": 682,
-      "current_sha256": "dcc465a3e314624e154890aaa6fded7fe3366c4ed8f7283762114d981f33a04e",
+      "current_sha256": "aa1cd587164c25ee586a3130b52605a6d2d703d4e796ee8cd0c30b63a29158e8",
       "destination": "codex-rs/third_party/trillionnium-chain-660e56-zeroize-1.9.2/trillionnium/crates/trnm-protocol/Cargo.toml",
       "git_mode": "100644",
       "patch_kind": "explicit_dependency_manifest_compatibility_and_library_packaging",

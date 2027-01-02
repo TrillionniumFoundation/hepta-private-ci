@@ -290,7 +290,10 @@ mod tests {
     #[tokio::test]
     async fn delete_thread_removes_active_and_archived_rollouts() {
         let home = TempDir::new().expect("temp dir");
-        let store = LocalThreadStore::new(test_config(home.path()), /*state_db*/ None);
+        let store = LocalThreadStore::new(
+            test_config(home.path()).expect("canonical test SQLite home"),
+            /*state_db*/ None,
+        );
         let active_path =
             write_session_file(home.path(), "2025-01-03T12-00-00", Uuid::from_u128(301))
                 .expect("session file");
@@ -324,7 +327,10 @@ mod tests {
     #[tokio::test]
     async fn delete_thread_rejects_referenced_paginated_history() {
         let home = TempDir::new().expect("temp dir");
-        let store = LocalThreadStore::new(test_config(home.path()), /*state_db*/ None);
+        let store = LocalThreadStore::new(
+            test_config(home.path()).expect("canonical test SQLite home"),
+            /*state_db*/ None,
+        );
         let source_uuid = Uuid::from_u128(303);
         let source_thread_id =
             ThreadId::from_string(&source_uuid.to_string()).expect("valid source thread id");
@@ -375,7 +381,10 @@ mod tests {
     #[tokio::test]
     async fn delete_thread_rejects_reference_to_reverted_rollout() {
         let home = TempDir::new().expect("temp dir");
-        let store = LocalThreadStore::new(test_config(home.path()), /*state_db*/ None);
+        let store = LocalThreadStore::new(
+            test_config(home.path()).expect("canonical test SQLite home"),
+            /*state_db*/ None,
+        );
         let thread_uuid = Uuid::from_u128(320);
         let thread_id = ThreadId::from_string(&thread_uuid.to_string()).expect("thread id");
         let source_path = write_session_file_with_history_mode(
@@ -442,7 +451,10 @@ mod tests {
     #[tokio::test]
     async fn delete_thread_ignores_unreadable_reference_metadata() {
         let home = TempDir::new().expect("temp dir");
-        let store = LocalThreadStore::new(test_config(home.path()), /*state_db*/ None);
+        let store = LocalThreadStore::new(
+            test_config(home.path()).expect("canonical test SQLite home"),
+            /*state_db*/ None,
+        );
         let source_uuid = Uuid::from_u128(305);
         let source_thread_id =
             ThreadId::from_string(&source_uuid.to_string()).expect("valid source thread id");
@@ -467,7 +479,10 @@ mod tests {
     #[tokio::test]
     async fn delete_threads_allows_internal_history_references() {
         let home = TempDir::new().expect("temp dir");
-        let store = LocalThreadStore::new(test_config(home.path()), /*state_db*/ None);
+        let store = LocalThreadStore::new(
+            test_config(home.path()).expect("canonical test SQLite home"),
+            /*state_db*/ None,
+        );
         let source_uuid = Uuid::from_u128(307);
         let source_thread_id =
             ThreadId::from_string(&source_uuid.to_string()).expect("valid source thread id");
@@ -513,8 +528,14 @@ mod tests {
     #[tokio::test]
     async fn delete_threads_rejects_owned_descendants_before_deleting_anything() {
         let home = TempDir::new().expect("temp dir");
-        let store = LocalThreadStore::new(test_config(home.path()), /*state_db*/ None);
-        let owner = LocalThreadStore::new(test_config(home.path()), /*state_db*/ None);
+        let store = LocalThreadStore::new(
+            test_config(home.path()).expect("canonical test SQLite home"),
+            /*state_db*/ None,
+        );
+        let owner = LocalThreadStore::new(
+            test_config(home.path()).expect("canonical test SQLite home"),
+            /*state_db*/ None,
+        );
         for (parent_uuid, child_uuid, history_mode) in [
             (
                 Uuid::from_u128(309),
@@ -566,8 +587,14 @@ mod tests {
     #[tokio::test]
     async fn delete_threads_rejects_owned_thread_before_rollout_materializes() {
         let home = TempDir::new().expect("temp dir");
-        let store = LocalThreadStore::new(test_config(home.path()), /*state_db*/ None);
-        let owner = LocalThreadStore::new(test_config(home.path()), /*state_db*/ None);
+        let store = LocalThreadStore::new(
+            test_config(home.path()).expect("canonical test SQLite home"),
+            /*state_db*/ None,
+        );
+        let owner = LocalThreadStore::new(
+            test_config(home.path()).expect("canonical test SQLite home"),
+            /*state_db*/ None,
+        );
         let thread_id = ThreadId::default();
         let _owner_guard = owner
             .writer_lock_coordinator
@@ -587,7 +614,10 @@ mod tests {
     #[tokio::test]
     async fn delete_threads_removes_rollout_with_unreadable_metadata() {
         let home = TempDir::new().expect("temp dir");
-        let store = LocalThreadStore::new(test_config(home.path()), /*state_db*/ None);
+        let store = LocalThreadStore::new(
+            test_config(home.path()).expect("canonical test SQLite home"),
+            /*state_db*/ None,
+        );
         let uuid = Uuid::from_u128(311);
         let thread_id = ThreadId::from_string(&uuid.to_string()).expect("valid thread id");
         let rollout_path =
@@ -607,7 +637,10 @@ mod tests {
     #[tokio::test]
     async fn delete_rollout_file_treats_vanished_path_as_already_deleted() {
         let home = TempDir::new().expect("temp dir");
-        let store = LocalThreadStore::new(test_config(home.path()), /*state_db*/ None);
+        let store = LocalThreadStore::new(
+            test_config(home.path()).expect("canonical test SQLite home"),
+            /*state_db*/ None,
+        );
         let uuid = Uuid::from_u128(305);
         let path =
             write_session_file(home.path(), "2025-01-03T12-00-00", uuid).expect("session file");
@@ -619,7 +652,7 @@ mod tests {
     #[tokio::test]
     async fn delete_thread_without_state_db_preserves_materialized_thread_history() {
         let home = TempDir::new().expect("temp dir");
-        let config = test_config(home.path());
+        let config = test_config(home.path()).expect("canonical test SQLite home");
         let store = LocalThreadStore::new(config.clone(), /*state_db*/ None);
         let uuid = Uuid::from_u128(312);
         let thread_id = ThreadId::from_string(&uuid.to_string()).expect("valid thread id");
@@ -688,7 +721,7 @@ SELECT
     #[tokio::test]
     async fn delete_thread_removes_materialized_thread_history() {
         let home = TempDir::new().expect("temp dir");
-        let config = test_config(home.path());
+        let config = test_config(home.path()).expect("canonical test SQLite home");
         let state_db = codex_state::StateRuntime::init(
             config.sqlite.clone(),
             config.default_model_provider_id.clone(),
@@ -779,7 +812,10 @@ SELECT
     #[tokio::test]
     async fn delete_thread_reports_missing_thread() {
         let home = TempDir::new().expect("temp dir");
-        let store = LocalThreadStore::new(test_config(home.path()), /*state_db*/ None);
+        let store = LocalThreadStore::new(
+            test_config(home.path()).expect("canonical test SQLite home"),
+            /*state_db*/ None,
+        );
         let thread_id =
             ThreadId::from_string("00000000-0000-0000-0000-000000000304").expect("valid thread id");
 

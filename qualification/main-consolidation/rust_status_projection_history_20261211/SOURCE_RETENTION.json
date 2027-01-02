@@ -1,0 +1,1024 @@
+{
+  "schema": "hepta.cohort2941.e5-status-history-retention.v1",
+  "status": "REVIEWED_SOURCE_AND_CURRENT_POLICY_RETAINED",
+  "review_base": "e506a92cd68cbeb33f0c99bda3b90a13cc162852",
+  "review_base_tree": "528bcc6ad9ac78d1206de709b987d27c4348d273",
+  "original_commit": "e5e98bda42a3236a93d67cf4804f72c1e461d141",
+  "original_tree": "225be2edc0dfe2ca9b6537f4cd1c96bd3e757b70",
+  "original_parents": [
+    "f8c9419df6ddeb36ff8b522a50219981fb8d9345"
+  ],
+  "complete_new_ancestry": [
+    "e5e98bda42a3236a93d67cf4804f72c1e461d141"
+  ],
+  "complete_new_ancestry_count": 1,
+  "original_parent_reachable_from_base": true,
+  "protected_union": {
+    "count": 2009,
+    "sha256": "c94283cf2ba56f3039339c3e9b4cce8f2651b86a5f21dbddd0567244c8055cac",
+    "full_new_ancestry_overlap": []
+  },
+  "protected_ref_count": 993,
+  "protected_ref_overlap": [],
+  "live_original_ref": {
+    "ref": "refs/heads/docs/v8-implementation-convergence-20261020",
+    "node_id": "REF_kwDOTrgxoNoANnJlZnMvaGVhZHMvZG9jcy92OC1pbXBsZW1lbnRhdGlvbi1jb252ZXJnZW5jZS0yMDI2MTAyMA",
+    "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/refs/heads/docs/v8-implementation-convergence-20261020",
+    "object": {
+      "sha": "e5e98bda42a3236a93d67cf4804f72c1e461d141",
+      "type": "commit",
+      "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/commits/e5e98bda42a3236a93d67cf4804f72c1e461d141"
+    }
+  },
+  "open_original_prs": [],
+  "path_count": 25,
+  "source_payload_count": 5,
+  "historical_policy_path_count": 20,
+  "paths": [
+    {
+      "path": "README.md",
+      "mode": "100644",
+      "original_commit": "e5e98bda42a3236a93d67cf4804f72c1e461d141",
+      "original": {
+        "path": "README.md",
+        "bytes": 4874,
+        "git_blob": "1c032f55d0694b7068e07f6eb7bd201478c1a94b",
+        "sha256": "9a0051234254440edf6e1e01a41c760e52c048ee279ce03ef6d2e3dc79fad58e"
+      },
+      "current_at_e506": {
+        "git_blob": "55aa156e954222c27203ada1261e994c6258aca8",
+        "bytes": 521,
+        "mode": "100644"
+      },
+      "decision": "PRESERVE_CURRENT_CANONICAL_POLICY_AND_EXACT_ORIGINAL_HISTORY",
+      "reason": "Keep the current concise implementation-readiness entrypoint. The donor adds a historical delivery order and branch-policy paragraph to an older larger entrypoint; those exact original bytes remain in the original commit. No runtime or test body is present in this documentation change.",
+      "original_diff_excerpt_identity": {
+        "bytes": 1861,
+        "sha256": "549d08e8c05680bc60b08bb973346125278220eadb01413975a3774a638f684b",
+        "source": "Original GitHub commit diff excerpt retained in the separate review input; complete source bytes are identified by the original blob and true original commit."
+      }
+    },
+    {
+      "path": "docs/CURRENT.json",
+      "mode": "100644",
+      "original_commit": "e5e98bda42a3236a93d67cf4804f72c1e461d141",
+      "original": {
+        "path": "docs/CURRENT.json",
+        "bytes": 2404,
+        "git_blob": "e0fd4cc482cb788a682bc28d685e0a210c3917a9",
+        "sha256": "7d54fc2d1892071b596e68bd0a43187ba8cfd8ab51cac0619b9ed0f5e4644a3a"
+      },
+      "current_at_e506": {
+        "git_blob": "74fa5147434bed6c983f2098b37e6da8d920dc09",
+        "bytes": 2423,
+        "mode": "100644"
+      },
+      "decision": "PRESERVE_CURRENT_CANONICAL_POLICY_AND_EXACT_ORIGINAL_HISTORY",
+      "reason": "Keep the current DOC-3E work-package selection. The donor changes the selector to P0.8D; that is a planning decision, not a completed execution or acceptance fact. Do not advance the current selection merely to merge history.",
+      "original_diff_excerpt_identity": {
+        "bytes": 371,
+        "sha256": "f4e59a18d58114463ec7ea0ab81bd5b722dbcc54d9148bfb17e043b50968da1e",
+        "source": "Original GitHub commit diff excerpt retained in the separate review input; complete source bytes are identified by the original blob and true original commit."
+      }
+    },
+    {
+      "path": "docs/DEVELOPMENT.md",
+      "mode": "100644",
+      "original_commit": "e5e98bda42a3236a93d67cf4804f72c1e461d141",
+      "original": {
+        "path": "docs/DEVELOPMENT.md",
+        "bytes": 56512,
+        "git_blob": "9ff53000ff301289d87c364eb45a938755a0f11e",
+        "sha256": "33d01302a26146ea2e9db45a6b52a622c99bfa7ce8509b98062ca875285cf187"
+      },
+      "current_at_e506": {
+        "git_blob": "52697aa3ff59984986b95711d79cc139cc57147f",
+        "bytes": 52624,
+        "mode": "100644"
+      },
+      "decision": "PRESERVE_CURRENT_CANONICAL_POLICY_AND_EXACT_ORIGINAL_HISTORY",
+      "reason": "Keep the current canonical global plan. The donor proposes a different integration order, execution-port placement and shared Encoder/Cell delivery roadmap. Its status-consistency rule is implemented by the restored original helper and controls; the remaining policy proposal stays indexed in exact original ancestry. This is an explicit policy choice, not a claim that the complete donor document is current or equivalent.",
+      "original_diff_excerpt_identity": {
+        "bytes": 12694,
+        "sha256": "edf61807227d5cd166dc104a50f312c300ec2122b452dd4a3052e1436d970795",
+        "source": "Original GitHub commit diff excerpt retained in the separate review input; complete source bytes are identified by the original blob and true original commit."
+      }
+    },
+    {
+      "path": "docs/STATUS.md",
+      "mode": "100644",
+      "original_commit": "e5e98bda42a3236a93d67cf4804f72c1e461d141",
+      "original": {
+        "path": "docs/STATUS.md",
+        "bytes": 2561,
+        "git_blob": "ca42db52b53470cf6a585971814a4e210910ec6d",
+        "sha256": "ddbbdb66eb3fd3396d462b25361d2d54f5066c1c9cf4864e8bf2d598bfaad5a4"
+      },
+      "current_at_e506": {
+        "git_blob": "85a89d141ea690905a88146c5edefd4a2a1430f1",
+        "bytes": 2580,
+        "mode": "100644"
+      },
+      "decision": "PRESERVE_CURRENT_CANONICAL_POLICY_AND_EXACT_ORIGINAL_HISTORY",
+      "reason": "Keep the current generated status and its current-package projection. Preserve the donor P0.8D projection in original ancestry without claiming that work-package selection has occurred.",
+      "original_diff_excerpt_identity": {
+        "bytes": 541,
+        "sha256": "ed4e6aeec4de82bdd8696473ac5f0b6003238f7fab443e4166893530bd1d7656",
+        "source": "Original GitHub commit diff excerpt retained in the separate review input; complete source bytes are identified by the original blob and true original commit."
+      }
+    },
+    {
+      "path": "docs/architecture/ARCHITECTURE.json",
+      "mode": "100644",
+      "original_commit": "e5e98bda42a3236a93d67cf4804f72c1e461d141",
+      "original": {
+        "path": "docs/architecture/ARCHITECTURE.json",
+        "bytes": 21345,
+        "git_blob": "518aec40cae484e0ebc8fbc195065cdcc7e3e7c2",
+        "sha256": "018b5071b106088a37203f07fe57e929cfb4a5eeeccb9d4963187c42b23bbbb6"
+      },
+      "current_at_e506": {
+        "git_blob": "b1e58e387ba3d9b2f72cf3df5623a1f553575029",
+        "bytes": 19996,
+        "mode": "100644"
+      },
+      "decision": "PRESERVE_CURRENT_CANONICAL_POLICY_AND_EXACT_ORIGINAL_HISTORY",
+      "reason": "Keep the current architecture schema and current ownership boundaries. The donor implementationConvergence object is an expressly non-runtime delivery policy and evaluation-profile proposal. Preserve its exact original version without using it to advance capability, product execution or acceptance.",
+      "original_diff_excerpt_identity": {
+        "bytes": 1485,
+        "sha256": "45d1974a1f7c100b3680e25a8dcfa4a77994d6f34895dfd6bb568d078c513da1",
+        "source": "Original GitHub commit diff excerpt retained in the separate review input; complete source bytes are identified by the original blob and true original commit."
+      }
+    },
+    {
+      "path": "docs/delivery/WORK_PACKAGES.json",
+      "mode": "100644",
+      "original_commit": "e5e98bda42a3236a93d67cf4804f72c1e461d141",
+      "original": {
+        "path": "docs/delivery/WORK_PACKAGES.json",
+        "bytes": 364370,
+        "git_blob": "77568a3965c4c68357b2e16f6af10309209b35dd",
+        "sha256": "e110359106c592c3808032defda002df0ef61ac5a9cc8ba94e4fe50248b7e74f"
+      },
+      "current_at_e506": {
+        "git_blob": "fd3977b7eb26f252ff1aff01710268e3ed3f6661",
+        "bytes": 364389,
+        "mode": "100644"
+      },
+      "decision": "PRESERVE_CURRENT_CANONICAL_POLICY_AND_EXACT_ORIGINAL_HISTORY",
+      "reason": "Keep the current package selector and all current work-package contracts. The original one-line P0.8D selector is historical policy, not missing executable source.",
+      "original_diff_excerpt_identity": {
+        "bytes": 373,
+        "sha256": "62a30bdabca0ee3fb25cff39a00b70f94403665e79a238cb6157ab3ca60d50ce",
+        "source": "Original GitHub commit diff excerpt retained in the separate review input; complete source bytes are identified by the original blob and true original commit."
+      }
+    },
+    {
+      "path": "docs/governance/DOCUMENT_SYSTEM.json",
+      "mode": "100644",
+      "original_commit": "e5e98bda42a3236a93d67cf4804f72c1e461d141",
+      "original": {
+        "path": "docs/governance/DOCUMENT_SYSTEM.json",
+        "bytes": 25420,
+        "git_blob": "fe1658b53558be46833370f6af66be64c5a7eeb6",
+        "sha256": "e40cbb598d4e31ba0d6f7f5650086d3480649c1a62f279924333b685009c39c3"
+      },
+      "current_at_e506": {
+        "git_blob": "10b250ba70fee61082fbe7d3f53d96d602b9fa90",
+        "bytes": 25383,
+        "mode": "100644"
+      },
+      "decision": "PRESERVE_CURRENT_CANONICAL_POLICY_AND_EXACT_ORIGINAL_HISTORY",
+      "reason": "Keep the current architecture shape digest and current closed schema. The donor only adds the implementationConvergence shape and matching digest for its historical architecture proposal. Replaying only this schema would falsely require a policy object that is not being adopted.",
+      "original_diff_excerpt_identity": {
+        "bytes": 510,
+        "sha256": "0092ffa8a24a396b0708a9e25b86d28dfe3a7c01cdf313e37597270069f1ac13",
+        "source": "Original GitHub commit diff excerpt retained in the separate review input; complete source bytes are identified by the original blob and true original commit."
+      }
+    },
+    {
+      "path": "docs/governance/MODULE_IMPLEMENTATION_BASELINE.md",
+      "mode": "100644",
+      "original_commit": "e5e98bda42a3236a93d67cf4804f72c1e461d141",
+      "original": {
+        "path": "docs/governance/MODULE_IMPLEMENTATION_BASELINE.md",
+        "bytes": 7692,
+        "git_blob": "53586b90c415a974b9c6ca37f48ce36bf0d1059c",
+        "sha256": "878ea3acea6cbc2b0bc397d6e3d9f4368166a8e698a3b050be57e34e12539cac"
+      },
+      "current_at_e506": {
+        "git_blob": "30f2361ee93d1c1fecd2c0b1e99816b665c0ecb0",
+        "bytes": 6839,
+        "mode": "100644"
+      },
+      "decision": "PRESERVE_CURRENT_CANONICAL_POLICY_AND_EXACT_ORIGINAL_HISTORY",
+      "reason": "Keep the current separate maturity dimensions. The original added registry/map/claim consistency contract is now executed by the restored helper; its exact explanatory paragraph remains in original ancestry. No activation, acceptance or release flag is changed.",
+      "original_diff_excerpt_identity": {
+        "bytes": 1195,
+        "sha256": "d526d3aaefa554ead03eb6dc32c670fb1237a70a2d375857c3adec3e5c7f894b",
+        "source": "Original GitHub commit diff excerpt retained in the separate review input; complete source bytes are identified by the original blob and true original commit."
+      }
+    },
+    {
+      "path": "docs/modules/MODULES.json",
+      "mode": "100644",
+      "original_commit": "e5e98bda42a3236a93d67cf4804f72c1e461d141",
+      "original": {
+        "path": "docs/modules/MODULES.json",
+        "bytes": 60119,
+        "git_blob": "2571766d45a0a6b0db0ec83e675c70609d3bc39d",
+        "sha256": "468ce01963e5665ad0b39df7c69a0c630bb93e2168f4d669dd4f8dea55e17716"
+      },
+      "current_at_e506": {
+        "git_blob": "e4a5965a06b0af917130bd929158e714684a91bc",
+        "bytes": 60117,
+        "mode": "100644"
+      },
+      "decision": "RESTORE_EXACT_ORIGINAL_SOURCE_OR_NARROW_STATUS_FACT",
+      "reason": "Restore only the original false production facts for objective.compiler and cognitive.store; source presence, capability, activation, acceptance and release remain separate and unchanged.",
+      "original_diff_excerpt_identity": {
+        "bytes": 571,
+        "sha256": "6ea2051b915675a6f3d4c2d950332998cab2b3fadb87f39287a273bea95bb891",
+        "source": "Original GitHub commit diff excerpt retained in the separate review input; complete source bytes are identified by the original blob and true original commit."
+      }
+    },
+    {
+      "path": "docs/modules/MODULE_DOCS.json",
+      "mode": "100644",
+      "original_commit": "e5e98bda42a3236a93d67cf4804f72c1e461d141",
+      "original": {
+        "path": "docs/modules/MODULE_DOCS.json",
+        "bytes": 111934,
+        "git_blob": "19aee046e776b970e5cb128df945dce3fac420f5",
+        "sha256": "5fbf387b10b21a2defcf587e08efaaa11921935c37d4a2da73eb83d214d03023"
+      },
+      "current_at_e506": {
+        "git_blob": "1ac87f5e5d295510524239da07537ee5b183d3c2",
+        "bytes": 111932,
+        "mode": "100644"
+      },
+      "decision": "RESTORE_EXACT_ORIGINAL_SOURCE_OR_NARROW_STATUS_FACT",
+      "reason": "Restore only the original false production facts for objective.compiler and cognitive.store; source presence, capability, activation, acceptance and release remain separate and unchanged.",
+      "original_diff_excerpt_identity": {
+        "bytes": 810,
+        "sha256": "30544ac60b05225ee7215078f9bc3ba25cd37b8077a7c8fb870975c50d7bbd2c",
+        "source": "Original GitHub commit diff excerpt retained in the separate review input; complete source bytes are identified by the original blob and true original commit."
+      }
+    },
+    {
+      "path": "docs/modules/README.md",
+      "mode": "100644",
+      "original_commit": "e5e98bda42a3236a93d67cf4804f72c1e461d141",
+      "original": {
+        "path": "docs/modules/README.md",
+        "bytes": 14931,
+        "git_blob": "a116d95fc240b8eabe9776b892990ce7830e25ad",
+        "sha256": "f62394eb8563867a67b6733eae09bddb0191808a558c249e1dd555ab3aa5a0f8"
+      },
+      "current_at_e506": {
+        "git_blob": "13b33f9dd3157a7c87ba3d574366f9fe9ab2f082",
+        "bytes": 14341,
+        "mode": "100644"
+      },
+      "decision": "PRESERVE_CURRENT_CANONICAL_POLICY_AND_EXACT_ORIGINAL_HISTORY",
+      "reason": "Keep current module navigation and Cargo registry closure. The donor adds a historical delivery-order link and maturity-consistency guidance; the restored helper enforces the latter, while the former remains a recorded policy proposal.",
+      "original_diff_excerpt_identity": {
+        "bytes": 956,
+        "sha256": "ab027387bd2b918512df7f901e2b52239156d4e2bb322e4913ed8bae68d7471a",
+        "source": "Original GitHub commit diff excerpt retained in the separate review input; complete source bytes are identified by the original blob and true original commit."
+      }
+    },
+    {
+      "path": "docs/modules/SOURCE_BINDINGS.json",
+      "mode": "100644",
+      "original_commit": "e5e98bda42a3236a93d67cf4804f72c1e461d141",
+      "original": {
+        "path": "docs/modules/SOURCE_BINDINGS.json",
+        "bytes": 30955,
+        "git_blob": "4ff28298dc03a75a1b80795fc35604581d3b76c0",
+        "sha256": "ae5423ca5ef0d5f36c5b0ecb13770853cb02629525cdbc6bd15e1ee09fea9dc8"
+      },
+      "current_at_e506": {
+        "git_blob": "fd25123a5af3c62633ed3819a9fd678d031a8dc0",
+        "bytes": 30953,
+        "mode": "100644"
+      },
+      "decision": "RESTORE_EXACT_ORIGINAL_SOURCE_OR_NARROW_STATUS_FACT",
+      "reason": "Restore only the original false production facts for objective.compiler and cognitive.store; source presence, capability, activation, acceptance and release remain separate and unchanged.",
+      "original_diff_excerpt_identity": {
+        "bytes": 573,
+        "sha256": "2e7adcfd0cb20effee1a3d0467cd73b02e1d721143536fca090657d7d2e4b6c2",
+        "source": "Original GitHub commit diff excerpt retained in the separate review input; complete source bytes are identified by the original blob and true original commit."
+      }
+    },
+    {
+      "path": "docs/modules/automation.taskflow/TECHNICAL.md",
+      "mode": "100644",
+      "original_commit": "e5e98bda42a3236a93d67cf4804f72c1e461d141",
+      "original": {
+        "path": "docs/modules/automation.taskflow/TECHNICAL.md",
+        "bytes": 41562,
+        "git_blob": "328fde6d2c4eed73cd6b69a05372d37baf235f66",
+        "sha256": "b479ccbcafb7ec202272278972436db31ea1fe823e7bb7a93e3c283b96a94019"
+      },
+      "current_at_e506": {
+        "git_blob": "a18df0b8b1f375191e0918da82a3a979f7ae89dc",
+        "bytes": 41164,
+        "mode": "100644"
+      },
+      "decision": "PRESERVE_CURRENT_CANONICAL_POLICY_AND_EXACT_ORIGINAL_HISTORY",
+      "reason": "Preserve original guidance to use existing durable run/step/outbox and reconciliation owners, keep V1 recorded choices until a qualified migration and separate dispatch from success. It is historical architecture prose, not executable behavior or new authority; retain current canonical guide and exact donor history.",
+      "original_diff_excerpt_identity": {
+        "bytes": 652,
+        "sha256": "2c0241e4f69e2d4ae348aa0ba0dda83dca78beec2ce35724cf272e1ce8f800d5",
+        "source": "Original GitHub commit diff excerpt retained in the separate review input; complete source bytes are identified by the original blob and true original commit."
+      }
+    },
+    {
+      "path": "docs/modules/cognitive.store/TECHNICAL.md",
+      "mode": "100644",
+      "original_commit": "e5e98bda42a3236a93d67cf4804f72c1e461d141",
+      "original": {
+        "path": "docs/modules/cognitive.store/TECHNICAL.md",
+        "bytes": 26711,
+        "git_blob": "979b81669ef53bdccdfaaed8d8a01496de2301f6",
+        "sha256": "07cff201d2f3f48f5353d4ac37b21b1595f03fc482b87a5b01cda53ba97adbf8"
+      },
+      "current_at_e506": {
+        "git_blob": "df2b85789980b950511d8d7ac3ff56403095fe79",
+        "bytes": 26289,
+        "mode": "100644"
+      },
+      "decision": "PRESERVE_CURRENT_CANONICAL_POLICY_AND_EXACT_ORIGINAL_HISTORY",
+      "reason": "Preserve original source/revision ownership and correction/deletion lineage guidance. The accompanying unproved production fact is restored as false in all three registry projections, consistent with the actual current map and claim boundary. Keep current guide and exact original prose in history.",
+      "original_diff_excerpt_identity": {
+        "bytes": 651,
+        "sha256": "929ce4e30c130088b5178c4fd31e035707ebd21a9a6cb0fe9ec7eba476fb8a7f",
+        "source": "Original GitHub commit diff excerpt retained in the separate review input; complete source bytes are identified by the original blob and true original commit."
+      }
+    },
+    {
+      "path": "docs/modules/control.engineering/TECHNICAL.md",
+      "mode": "100644",
+      "original_commit": "e5e98bda42a3236a93d67cf4804f72c1e461d141",
+      "original": {
+        "path": "docs/modules/control.engineering/TECHNICAL.md",
+        "bytes": 30641,
+        "git_blob": "005fd9a8e3c1c17c7e6194cc0ec49e89605f9c0b",
+        "sha256": "3b7a7c75ac0d9fe343572604d0a2875b47a64351a69ef4d68567c4fce9ebb307"
+      },
+      "current_at_e506": {
+        "git_blob": "3ce6eb0caa320c48d46974e0b8120378dc3b6315",
+        "bytes": 30163,
+        "mode": "100644"
+      },
+      "decision": "PRESERVE_CURRENT_CANONICAL_POLICY_AND_EXACT_ORIGINAL_HISTORY",
+      "reason": "Preserve the original dependency-order and ancestry/evidence integration guidance in exact history. Do not reinterpret the prose as authority to bypass checks or as a live branch/CI report. Current canonical guide stays in place.",
+      "original_diff_excerpt_identity": {
+        "bytes": 720,
+        "sha256": "c31f7a3c2d594cacbf2a8ad13935910a1359c51974d1afa35b86d83330dcf13e",
+        "source": "Original GitHub commit diff excerpt retained in the separate review input; complete source bytes are identified by the original blob and true original commit."
+      }
+    },
+    {
+      "path": "docs/modules/inference.worker/TECHNICAL.md",
+      "mode": "100644",
+      "original_commit": "e5e98bda42a3236a93d67cf4804f72c1e461d141",
+      "original": {
+        "path": "docs/modules/inference.worker/TECHNICAL.md",
+        "bytes": 18495,
+        "git_blob": "d28db9df5c986067e0660a101216ba6e0c7276c2",
+        "sha256": "f5eff1170ab7ccaa53ebae5e47a08fb3ec261fc45b3924395e3f8fc35b346581"
+      },
+      "current_at_e506": {
+        "git_blob": "5363a2a62f99f631f24375dc9bfe1d9432d252b4",
+        "bytes": 17996,
+        "mode": "100644"
+      },
+      "decision": "PRESERVE_CURRENT_CANONICAL_POLICY_AND_EXACT_ORIGINAL_HISTORY",
+      "reason": "Preserve original bounded shared-worker, actual backend identity, cancellation/fencing and resource-evidence guidance in exact history. It is not a real-backend qualification receipt; keep current guide and source-owned boundaries.",
+      "original_diff_excerpt_identity": {
+        "bytes": 717,
+        "sha256": "2d050a02fae2ec8103fa9c341864b2f1f109e47c38d6196ff7debb7be2b1dca8",
+        "source": "Original GitHub commit diff excerpt retained in the separate review input; complete source bytes are identified by the original blob and true original commit."
+      }
+    },
+    {
+      "path": "docs/modules/memory.retrieval/TECHNICAL.md",
+      "mode": "100644",
+      "original_commit": "e5e98bda42a3236a93d67cf4804f72c1e461d141",
+      "original": {
+        "path": "docs/modules/memory.retrieval/TECHNICAL.md",
+        "bytes": 24275,
+        "git_blob": "7bd3ebae24cb353fc5da4f5ec625aff319419afa",
+        "sha256": "5fbe40e532bff11eb497d873213e7592eec3ea143877164354e03b14cca98e16"
+      },
+      "current_at_e506": {
+        "git_blob": "5b04a2e04f9a20d3337cc460b17cc0814a7e9bc4",
+        "bytes": 23801,
+        "mode": "100644"
+      },
+      "decision": "PRESERVE_CURRENT_CANONICAL_POLICY_AND_EXACT_ORIGINAL_HISTORY",
+      "reason": "Preserve original rebuildable Memory projection, source/forget frontier, final-use revalidation and independent evaluation guidance in exact history. No source writer or live retrieval quality is claimed by this paragraph; keep current canonical guide.",
+      "original_diff_excerpt_identity": {
+        "bytes": 696,
+        "sha256": "2b19da85795df28043ec44cc57fb472122d299a4d4c96f0313664dfab70062ee",
+        "source": "Original GitHub commit diff excerpt retained in the separate review input; complete source bytes are identified by the original blob and true original commit."
+      }
+    },
+    {
+      "path": "docs/modules/neuron.runtime/TECHNICAL.md",
+      "mode": "100644",
+      "original_commit": "e5e98bda42a3236a93d67cf4804f72c1e461d141",
+      "original": {
+        "path": "docs/modules/neuron.runtime/TECHNICAL.md",
+        "bytes": 27324,
+        "git_blob": "4c5e51ef245df4bcc5133404c725fb61bc0164a2",
+        "sha256": "39b2417d745c3e5d17965c721c4d48e07bef88f6ccde90cf3251777cbe5daef5"
+      },
+      "current_at_e506": {
+        "git_blob": "aff785fa12439d958f035ca8a069029004864c24",
+        "bytes": 26829,
+        "mode": "100644"
+      },
+      "decision": "PRESERVE_CURRENT_CANONICAL_POLICY_AND_EXACT_ORIGINAL_HISTORY",
+      "reason": "Preserve original shared Encoder/Cell, immutable feature identity and logical-versus-active scale-profile guidance in exact history. Its requested real 64/256/1024/4096 measurements are not asserted complete. Keep current canonical guide and current qualified source.",
+      "original_diff_excerpt_identity": {
+        "bytes": 720,
+        "sha256": "df707a8f1fa8e82e159409790d92f10e2e1a4e8e323d98aa2c4c66468c2ab5b5",
+        "source": "Original GitHub commit diff excerpt retained in the separate review input; complete source bytes are identified by the original blob and true original commit."
+      }
+    },
+    {
+      "path": "docs/modules/runtime.agentd/TECHNICAL.md",
+      "mode": "100644",
+      "original_commit": "e5e98bda42a3236a93d67cf4804f72c1e461d141",
+      "original": {
+        "path": "docs/modules/runtime.agentd/TECHNICAL.md",
+        "bytes": 31560,
+        "git_blob": "ae0d2e7201c392f8a2c75c9dea5d8c215f7295a1",
+        "sha256": "c35e50278ceb1e2de48caa843d959dc2e6a37bb6f223be47a21d9832ee6d34cb"
+      },
+      "current_at_e506": {
+        "git_blob": "cb5c75c1eb3abe1e402c26b011e51703f501ca67",
+        "bytes": 31061,
+        "mode": "100644"
+      },
+      "decision": "PRESERVE_CURRENT_CANONICAL_POLICY_AND_EXACT_ORIGINAL_HISTORY",
+      "reason": "Preserve the original authenticated Objective/Memory/Context/Codex/terminal-owner integration priority as historical design guidance. It does not add a second execution loop, a product store or authority. Keep the current guide and current runtime source.",
+      "original_diff_excerpt_identity": {
+        "bytes": 736,
+        "sha256": "84b5696c97ea11b207d46ce563e4ace4d8936bad4272bb96b7c26fc0a6276996",
+        "source": "Original GitHub commit diff excerpt retained in the separate review input; complete source bytes are identified by the original blob and true original commit."
+      }
+    },
+    {
+      "path": "docs/modules/runtime.codex/TECHNICAL.md",
+      "mode": "100644",
+      "original_commit": "e5e98bda42a3236a93d67cf4804f72c1e461d141",
+      "original": {
+        "path": "docs/modules/runtime.codex/TECHNICAL.md",
+        "bytes": 20874,
+        "git_blob": "d3a2616e37034848b02e441fd3785ff045ece294",
+        "sha256": "cd22ce134ce261dd7eb55fb052e73517257a71e6594e4dfac6a7c84e06a32f4c"
+      },
+      "current_at_e506": {
+        "git_blob": "28590a009a9a3b47042547bb5c6fe23f60bdffad",
+        "bytes": 20395,
+        "mode": "100644"
+      },
+      "decision": "PRESERVE_CURRENT_CANONICAL_POLICY_AND_EXACT_ORIGINAL_HISTORY",
+      "reason": "Preserve the original backend-neutral request/observation/reconciliation proposal in exact history, including retained App Server ownership and final-use constraints. Do not treat a proposed execution-port seam as an implemented alternate executor.",
+      "original_diff_excerpt_identity": {
+        "bytes": 701,
+        "sha256": "4c5b084ce6dd08575da5a1d741023c2fbbb9f9c39c341950d18dc073129a2455",
+        "source": "Original GitHub commit diff excerpt retained in the separate review input; complete source bytes are identified by the original blob and true original commit."
+      }
+    },
+    {
+      "path": "docs/modules/ui.control/TECHNICAL.md",
+      "mode": "100644",
+      "original_commit": "e5e98bda42a3236a93d67cf4804f72c1e461d141",
+      "original": {
+        "path": "docs/modules/ui.control/TECHNICAL.md",
+        "bytes": 15645,
+        "git_blob": "93c216ea467a92a3d65f4cb451bc82901f490d18",
+        "sha256": "e88bc5bc8f78f85356de9ae5b0f1a19051dd023b95a476ba134813e7edb61a46"
+      },
+      "current_at_e506": {
+        "git_blob": "9503823bd55db3baf6b64d8f88a6f3ac6d50b65b",
+        "bytes": 15265,
+        "mode": "100644"
+      },
+      "decision": "PRESERVE_CURRENT_CANONICAL_POLICY_AND_EXACT_ORIGINAL_HISTORY",
+      "reason": "Preserve original live read-only path, explicit unavailable state and cancel/restart qualification guidance in exact history. No live connection, product completion or mutation authority is asserted. Keep current canonical guide.",
+      "original_diff_excerpt_identity": {
+        "bytes": 607,
+        "sha256": "2b814f5e95f1c533836f3e1c1f96e0ce7344450f5a72dd0b69e4f415fbf1677d",
+        "source": "Original GitHub commit diff excerpt retained in the separate review input; complete source bytes are identified by the original blob and true original commit."
+      }
+    },
+    {
+      "path": "docs/modules/ui.native/TECHNICAL.md",
+      "mode": "100644",
+      "original_commit": "e5e98bda42a3236a93d67cf4804f72c1e461d141",
+      "original": {
+        "path": "docs/modules/ui.native/TECHNICAL.md",
+        "bytes": 16612,
+        "git_blob": "38b1d7418e0b4359f4f4147e0e545c4a9b49b45e",
+        "sha256": "f6d5c534d301771a80298830cd38e7e64eac7f13d3df9a668700e7acbe7f455a"
+      },
+      "current_at_e506": {
+        "git_blob": "865935f31d217a62d14057b62d7b306ef0122dc9",
+        "bytes": 16231,
+        "mode": "100644"
+      },
+      "decision": "PRESERVE_CURRENT_CANONICAL_POLICY_AND_EXACT_ORIGINAL_HISTORY",
+      "reason": "Preserve original shared presentation, native ownership and platform-specific lifecycle qualification guidance in exact history. A copied preview is not an installed host; current guide and authority facts remain.",
+      "original_diff_excerpt_identity": {
+        "bytes": 595,
+        "sha256": "49973dd805f0d2622eb4ad3109022b90b9bcd12bc115b689df24e2b644b754f8",
+        "source": "Original GitHub commit diff excerpt retained in the separate review input; complete source bytes are identified by the original blob and true original commit."
+      }
+    },
+    {
+      "path": "docs/modules/utility.ndu/TECHNICAL.md",
+      "mode": "100644",
+      "original_commit": "e5e98bda42a3236a93d67cf4804f72c1e461d141",
+      "original": {
+        "path": "docs/modules/utility.ndu/TECHNICAL.md",
+        "bytes": 26170,
+        "git_blob": "d8858bcd37313caf7558a829161446a7b330a7b4",
+        "sha256": "9d912ee3c4940658db08cf37713bf227a3647b8d7aaa632a5435d1d0ad57f202"
+      },
+      "current_at_e506": {
+        "git_blob": "ad0623f414e9ef4e53a5f431b9fe4a0625c09001",
+        "bytes": 25702,
+        "mode": "100644"
+      },
+      "decision": "PRESERVE_CURRENT_CANONICAL_POLICY_AND_EXACT_ORIGINAL_HISTORY",
+      "reason": "Preserve original deterministic utility/legal-abstain baseline and independent equal-budget evaluation guidance in exact history. Solver residuals are not claimed to prove learned benefit or global optimality; current guide remains.",
+      "original_diff_excerpt_identity": {
+        "bytes": 694,
+        "sha256": "ce7fab8d8bd4c890a52e704c52a4cbd0fc7e96722345a4a9beab637be85725ec",
+        "source": "Original GitHub commit diff excerpt retained in the separate review input; complete source bytes are identified by the original blob and true original commit."
+      }
+    },
+    {
+      "path": "scripts/hepta-module-docs.py",
+      "mode": "100644",
+      "original_commit": "e5e98bda42a3236a93d67cf4804f72c1e461d141",
+      "original": {
+        "path": "scripts/hepta-module-docs.py",
+        "bytes": 20413,
+        "git_blob": "93de4cd9b23917f8241f836f146fe814ca2f8312",
+        "sha256": "e6c9540a07168f25e2fb657b39e7f71276d27c1d8801c933e919f057f7071d47"
+      },
+      "current_at_e506": {
+        "git_blob": "4502b1a78c1c41e95f045ec33c652653c8265534",
+        "bytes": 19460,
+        "mode": "100644"
+      },
+      "decision": "RESTORE_EXACT_ORIGINAL_SOURCE_OR_NARROW_STATUS_FACT",
+      "reason": "Restore the exact original verifier/control source. Three added original tests and both existing tests passed. Full original helper bytes are retained.",
+      "original_diff_excerpt_identity": {
+        "bytes": 1465,
+        "sha256": "67018c76968a3be4fb496155b530a8191b9494fd8e5a0ed3a64b45c29cf13513",
+        "source": "Original GitHub commit diff excerpt retained in the separate review input; complete source bytes are identified by the original blob and true original commit."
+      }
+    },
+    {
+      "path": "scripts/test_hepta_module_status_facts.py",
+      "mode": "100644",
+      "original_commit": "e5e98bda42a3236a93d67cf4804f72c1e461d141",
+      "original": {
+        "path": "scripts/test_hepta_module_status_facts.py",
+        "bytes": 5009,
+        "git_blob": "fd5822198ba18d055c20ecf18607185d1a828d53",
+        "sha256": "ecd2badbde1cd2453d01f25cb1f329a0ea528d4140aa40afb395bb95018900d3"
+      },
+      "current_at_e506": {
+        "git_blob": "9e0aae381d10890eb753f49d8077a1998060e174",
+        "bytes": 2475,
+        "mode": "100644"
+      },
+      "decision": "RESTORE_EXACT_ORIGINAL_SOURCE_OR_NARROW_STATUS_FACT",
+      "reason": "Restore the exact original verifier/control source. Three added original tests and both existing tests passed. Full original helper bytes are retained.",
+      "original_diff_excerpt_identity": {
+        "bytes": 2854,
+        "sha256": "aec5d102d0917e20f5a3909ca18298a77559b0595169bfe48207b38026e66f21",
+        "source": "Original GitHub commit diff excerpt retained in the separate review input; complete source bytes are identified by the original blob and true original commit."
+      }
+    }
+  ],
+  "source_five_payloads": [
+    {
+      "path": "scripts/hepta-module-docs.py",
+      "mode": "100644",
+      "before": {
+        "bytes": 19460,
+        "git_blob": "4502b1a78c1c41e95f045ec33c652653c8265534",
+        "sha256": "fd1ace48a785b33063869372fdac1672745eec11a41f38b232b5378ce9d676d0"
+      },
+      "after": {
+        "bytes": 20413,
+        "git_blob": "93de4cd9b23917f8241f836f146fe814ca2f8312",
+        "sha256": "e6c9540a07168f25e2fb657b39e7f71276d27c1d8801c933e919f057f7071d47"
+      }
+    },
+    {
+      "path": "scripts/test_hepta_module_status_facts.py",
+      "mode": "100644",
+      "before": {
+        "bytes": 2475,
+        "git_blob": "9e0aae381d10890eb753f49d8077a1998060e174",
+        "sha256": "b7337d67d9eb96b9a75562df89f20cf60f0f8b9db20d1b3cc527284bcdef2857"
+      },
+      "after": {
+        "bytes": 5009,
+        "git_blob": "fd5822198ba18d055c20ecf18607185d1a828d53",
+        "sha256": "ecd2badbde1cd2453d01f25cb1f329a0ea528d4140aa40afb395bb95018900d3"
+      }
+    },
+    {
+      "path": "docs/modules/MODULES.json",
+      "mode": "100644",
+      "before": {
+        "bytes": 60117,
+        "git_blob": "e4a5965a06b0af917130bd929158e714684a91bc",
+        "sha256": "be10ee569a0a12c94631e0d5f25e5ee627b337369e8bccf5b75f236c98d444a5"
+      },
+      "after": {
+        "bytes": 60119,
+        "git_blob": "2571766d45a0a6b0db0ec83e675c70609d3bc39d",
+        "sha256": "468ce01963e5665ad0b39df7c69a0c630bb93e2168f4d669dd4f8dea55e17716"
+      }
+    },
+    {
+      "path": "docs/modules/SOURCE_BINDINGS.json",
+      "mode": "100644",
+      "before": {
+        "bytes": 30953,
+        "git_blob": "fd25123a5af3c62633ed3819a9fd678d031a8dc0",
+        "sha256": "004e067acf2b4e0fefa90dfb8936d54b067cf93c86524366a528cf25acd155f7"
+      },
+      "after": {
+        "bytes": 30955,
+        "git_blob": "4ff28298dc03a75a1b80795fc35604581d3b76c0",
+        "sha256": "ae5423ca5ef0d5f36c5b0ecb13770853cb02629525cdbc6bd15e1ee09fea9dc8"
+      }
+    },
+    {
+      "path": "docs/modules/MODULE_DOCS.json",
+      "mode": "100644",
+      "before": {
+        "bytes": 111932,
+        "git_blob": "1ac87f5e5d295510524239da07537ee5b183d3c2",
+        "sha256": "4a8722146d359b96331dbd233b423e9229caf56e901031c682042c9fd640d985"
+      },
+      "after": {
+        "bytes": 111934,
+        "git_blob": "19aee046e776b970e5cb128df945dce3fac420f5",
+        "sha256": "5fbf387b10b21a2defcf587e08efaaa11921935c37d4a2da73eb83d214d03023"
+      }
+    }
+  ],
+  "original_helper_exact": true,
+  "original_three_test_class_exact": true,
+  "two_existing_tests_unchanged": true,
+  "status_fact_changes": [
+    {
+      "module": "objective.compiler",
+      "field": "production_implementation",
+      "before": true,
+      "after": false,
+      "projections": [
+        "MODULES.json",
+        "SOURCE_BINDINGS.json",
+        "MODULE_DOCS.json"
+      ]
+    },
+    {
+      "module": "cognitive.store",
+      "field": "production_implementation",
+      "before": true,
+      "after": false,
+      "projections": [
+        "MODULES.json",
+        "SOURCE_BINDINGS.json",
+        "MODULE_DOCS.json"
+      ]
+    }
+  ],
+  "current_schema_semantics": {
+    "source_root_present": {
+      "type": "boolean",
+      "meaning": "At least one declared exclusive source root is present in the exact candidate tree; this is a source-location fact only.",
+      "requiredEvidence": [
+        "declared_root_inventory",
+        "exact_candidate_tree"
+      ],
+      "doesNotImply": [
+        "production_implementation",
+        "runtime_activation",
+        "product_efficacy"
+      ]
+    },
+    "production_implementation": {
+      "type": "boolean",
+      "meaning": "A named product caller invokes the module through its registered boundary and executable product tests cover that path.",
+      "requiredEvidence": [
+        "canonical_source_receipt",
+        "native_symbol_mapping",
+        "real_consumer_callsite",
+        "product_tests"
+      ],
+      "doesNotImply": [
+        "independent_acceptance",
+        "future_window_efficacy",
+        "production_release"
+      ]
+    },
+    "invariant": "production_implementation may be true only when source_root_present is true"
+  },
+  "qualification": {
+    "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "scripts",
+      "-p",
+      "test_hepta_module_status_facts.py",
+      "-v"
+    ],
+    "exit": 0,
+    "cases": 5,
+    "log": {
+      "bytes": 970,
+      "git_blob": "0b0033028a953a4866fd9a2eb2ad9dc46cf5439f",
+      "sha256": "f7a417f0ccb9bed358c2232286d6d40102369d3517367a9d71daed399b0280e4"
+    },
+    "current_status_fields_checked": 40,
+    "current_status_field_results": [
+      {
+        "module": "platform.types",
+        "original_map_blob": "9102ddc908da529c6d50cd01af2dfd3dd3b148a2",
+        "status": "PASS_EXACT_CURRENT_STATUS_FIELDS"
+      },
+      {
+        "module": "platform.wire",
+        "original_map_blob": "24f57667d81ab22bb3968b1be55b36a4d5cc9dba",
+        "status": "PASS_EXACT_CURRENT_STATUS_FIELDS"
+      },
+      {
+        "module": "kernel.authority",
+        "original_map_blob": "44d4eb5c148072026adb9506096e93eb1df745b0",
+        "status": "PASS_EXACT_CURRENT_STATUS_FIELDS"
+      },
+      {
+        "module": "kernel.operations",
+        "original_map_blob": "97b9c0bfc696802707d4f4d36e8b81558d84e46b",
+        "status": "PASS_EXACT_CURRENT_STATUS_FIELDS"
+      },
+      {
+        "module": "kernel.evidence",
+        "original_map_blob": "6f0babc25174b49ffa51f610d66a8860ab5155f8",
+        "status": "PASS_EXACT_CURRENT_STATUS_FIELDS"
+      },
+      {
+        "module": "runtime.supervisor",
+        "original_map_blob": "39c12c534904d72986998c328117cc1d3b6d0ec5",
+        "status": "PASS_EXACT_CURRENT_STATUS_FIELDS"
+      },
+      {
+        "module": "runtime.fleet",
+        "original_map_blob": "a03758f537a29d0238689030bfe9c6639628be5e",
+        "status": "PASS_EXACT_CURRENT_STATUS_FIELDS"
+      },
+      {
+        "module": "runtime.agentd",
+        "original_map_blob": "601dcbe24504a29587e7f9ced2be289d3b1d2e14",
+        "status": "PASS_EXACT_CURRENT_STATUS_FIELDS"
+      },
+      {
+        "module": "runtime.codex",
+        "original_map_blob": "bccda048703fc1b25638cd98e0515bc413be16a7",
+        "status": "PASS_EXACT_CURRENT_STATUS_FIELDS"
+      },
+      {
+        "module": "auth.authbus",
+        "original_map_blob": "9cbcdbd6873658884d7340210f2eccb979a497a4",
+        "status": "PASS_EXACT_CURRENT_STATUS_FIELDS"
+      },
+      {
+        "module": "secrets.heptabao",
+        "original_map_blob": "99889b2dc2d90a2c942631e6b4612453704c0366",
+        "status": "PASS_EXACT_CURRENT_STATUS_FIELDS"
+      },
+      {
+        "module": "inference.control",
+        "original_map_blob": "81fd46e60d3e5eda636366375b74f175c882498f",
+        "status": "PASS_EXACT_CURRENT_STATUS_FIELDS"
+      },
+      {
+        "module": "inference.worker",
+        "original_map_blob": "12bdae32e33b79a3a3ba84f5261aedba7865334e",
+        "status": "PASS_EXACT_CURRENT_STATUS_FIELDS"
+      },
+      {
+        "module": "objective.compiler",
+        "original_map_blob": "460b43597b6aa2c01f1f26bf5138958e282eb5d9",
+        "status": "PASS_EXACT_CURRENT_STATUS_FIELDS"
+      },
+      {
+        "module": "utility.ndu",
+        "original_map_blob": "044305c2f9d36886621b5752a8895637eeb1d362",
+        "status": "PASS_EXACT_CURRENT_STATUS_FIELDS"
+      },
+      {
+        "module": "neuron.runtime",
+        "original_map_blob": "73eab2167d8ab8b61693fe8ce2f59bebb00c1495",
+        "status": "PASS_EXACT_CURRENT_STATUS_FIELDS"
+      },
+      {
+        "module": "intuition.policy",
+        "original_map_blob": "b0d65aca76696b4d8d9ff80669d6a877f336b69a",
+        "status": "PASS_EXACT_CURRENT_STATUS_FIELDS"
+      },
+      {
+        "module": "prompt.registry",
+        "original_map_blob": "df11d673bc79bf468e0f4c1c71c614a87f1e29ed",
+        "status": "PASS_EXACT_CURRENT_STATUS_FIELDS"
+      },
+      {
+        "module": "prompt.optimizer",
+        "original_map_blob": "7fa75fee7ef29df4d0d8d3a9c6b3c9d066801db9",
+        "status": "PASS_EXACT_CURRENT_STATUS_FIELDS"
+      },
+      {
+        "module": "context.compiler",
+        "original_map_blob": "97028a08d4999e8eb08a07e2af2b834d80af8179",
+        "status": "PASS_EXACT_CURRENT_STATUS_FIELDS"
+      },
+      {
+        "module": "intelligence.control",
+        "original_map_blob": "eb70122f35e5dcd63e819227641836fa2842e814",
+        "status": "PASS_EXACT_CURRENT_STATUS_FIELDS"
+      },
+      {
+        "module": "cognitive.types",
+        "original_map_blob": "5f2b8a05a011943450d26a172e194ad71e4425ff",
+        "status": "PASS_EXACT_CURRENT_STATUS_FIELDS"
+      },
+      {
+        "module": "cognitive.store",
+        "original_map_blob": "ae0406f05113d2bbad5738d49dd6d6bd166abd5b",
+        "status": "PASS_EXACT_CURRENT_STATUS_FIELDS"
+      },
+      {
+        "module": "cognitive.read",
+        "original_map_blob": "8d5a672611ab7d07836ec4134707d828aa101fe4",
+        "status": "PASS_EXACT_CURRENT_STATUS_FIELDS"
+      },
+      {
+        "module": "memory.retrieval",
+        "original_map_blob": "d7fc6a74b7601a995b2ce8c40ad32cd1eb1489bc",
+        "status": "PASS_EXACT_CURRENT_STATUS_FIELDS"
+      },
+      {
+        "module": "memory.federation",
+        "original_map_blob": "46df5619a2fb5d7b342c9478c5f6b8c1a8dd851c",
+        "status": "PASS_EXACT_CURRENT_STATUS_FIELDS"
+      },
+      {
+        "module": "knowledge.graph",
+        "original_map_blob": "cd64cc639de48d02a1766263aa177ba432afaa3a",
+        "status": "PASS_EXACT_CURRENT_STATUS_FIELDS"
+      },
+      {
+        "module": "compact.engine",
+        "original_map_blob": "53ed351397811cea9abec9cbd84920eec2b998ea",
+        "status": "PASS_EXACT_CURRENT_STATUS_FIELDS"
+      },
+      {
+        "module": "learning.ledger",
+        "original_map_blob": "50168e68f418bee1768b15757fa1b52dd083cb7f",
+        "status": "PASS_EXACT_CURRENT_STATUS_FIELDS"
+      },
+      {
+        "module": "learning.operator",
+        "original_map_blob": "7219503dc28f4268b67c38920ce417ffe43fb3a1",
+        "status": "PASS_EXACT_CURRENT_STATUS_FIELDS"
+      },
+      {
+        "module": "learning.eval",
+        "original_map_blob": "370b4d91657034e4951acf435f11ef4a1a4c4a46",
+        "status": "PASS_EXACT_CURRENT_STATUS_FIELDS"
+      },
+      {
+        "module": "learning.artifacts",
+        "original_map_blob": "d91c474249cac1fe69f58a22bfb3f0639ca1af43",
+        "status": "PASS_EXACT_CURRENT_STATUS_FIELDS"
+      },
+      {
+        "module": "learning.plasticity",
+        "original_map_blob": "b4c0edee9af13e32d5bd5ad9c43daee88333dd11",
+        "status": "PASS_EXACT_CURRENT_STATUS_FIELDS"
+      },
+      {
+        "module": "automation.taskflow",
+        "original_map_blob": "34fb641f8d0195f74dc07dde9f413f7deb714e92",
+        "status": "PASS_EXACT_CURRENT_STATUS_FIELDS"
+      },
+      {
+        "module": "channel.matrix",
+        "original_map_blob": "031072b780825c67acea6a0c1c00a15bce39bbdb",
+        "status": "PASS_EXACT_CURRENT_STATUS_FIELDS"
+      },
+      {
+        "module": "browser.servo",
+        "original_map_blob": "98bdf4b7da28147e0b6e2212aeea0b7c8f0d732d",
+        "status": "PASS_EXACT_CURRENT_STATUS_FIELDS"
+      },
+      {
+        "module": "ui.control",
+        "original_map_blob": "bacf6ee6609b45a14052299936aeba4ae55a80c3",
+        "status": "PASS_EXACT_CURRENT_STATUS_FIELDS"
+      },
+      {
+        "module": "ui.native",
+        "original_map_blob": "bbf970571167030fb7434e632b0ecfd3aba24df0",
+        "status": "PASS_EXACT_CURRENT_STATUS_FIELDS"
+      },
+      {
+        "module": "control.runtime",
+        "original_map_blob": "f3b2d15c80457ff585a1d056567e1449060682a2",
+        "status": "PASS_EXACT_CURRENT_STATUS_FIELDS"
+      },
+      {
+        "module": "control.engineering",
+        "original_map_blob": "4dd8c5a5f55f44d50e6f407528f14bc92f77d1c4",
+        "status": "PASS_EXACT_CURRENT_STATUS_FIELDS"
+      }
+    ],
+    "full_document_guard_run": false,
+    "native_rust_run": false,
+    "scope": "Original three validator controls plus two unchanged registry/schema controls, and actual exact-current status-field projections for all 40 maps. No full repository document-gate result is claimed."
+  },
+  "document_disposition": "Retain current canonical roadmap, work-package selection, architecture schema, module-guide projections and README. The donor non-executable policy proposals remain byte-exact in true original ancestry and are indexed here. These twenty documents are not claimed to be byte-identical, current, implemented, executed or equivalent. The original executable verifier, its original three controls and the two-module status correction are carried forward separately.",
+  "required_target_conditions": [
+    "The two script postimages must equal their recorded qualified original blobs, or have independently reviewed additive later changes.",
+    "The three registry projections must retain the two recorded false production facts, unchanged source presence and consistent existing current map/claim facts. If generated guide metadata changes, revalidate its exact derived identity independently.",
+    "The publisher must add the actual original e5 commit as a real parent after the reviewed target, so all indexed original documents remain reachable.",
+    "Retain current canonical policy after the explicit twenty-path disposition; do not replay the historical P0.8D selection merely to integrate ancestry."
+  ],
+  "remaining_twelve_node_cohort_complete": false,
+  "remaining_twelve_node_note": "This plan covers only the single e5 node; eleven later ordinary nodes and their separate source, dependency and workflow dispositions remain under review.",
+  "production_rust_change": false,
+  "active_workflow_change": false,
+  "remote_ref_mutations": false,
+  "guard_scope": "This new historical ledger only; full combined repository gates remain required.",
+  "diff_excerpt_note": "The original source is preserved by complete Git blobs and original ancestry. API display hunks are indexed instead of copied because shortened Git hunk headings are display fragments, not source content.",
+  "root_review": {
+    "schema": "hepta.e5-canonical-policy-root-review.v1",
+    "reviewed_source_commit": "cb3e7afbb70590eaeaa576a97d642f928b29535b",
+    "reviewed_source_tree": "eb4a32d66e9034241b3b06c7b608972ed2dc00b2",
+    "original_parent_to_add": "e5e98bda42a3236a93d67cf4804f72c1e461d141",
+    "complete_unique_original_nodes": 1,
+    "frozen_protected_history_overlap": [],
+    "all_twenty_original_policy_diffs_read": true,
+    "exact_five_qualified_source_payloads_in_cb3": true,
+    "decision": "Preserve the current roadmap, current work package and architecture schema. Retain all twenty donor proposals exactly in the actual original parent history; do not promote a different planning selection or assert unexecuted product/learning/activation facts. The executable verifier and original controls plus consistent status facts are already carried forward exactly.",
+    "policy_paths": [
+      "README.md",
+      "docs/CURRENT.json",
+      "docs/DEVELOPMENT.md",
+      "docs/STATUS.md",
+      "docs/architecture/ARCHITECTURE.json",
+      "docs/delivery/WORK_PACKAGES.json",
+      "docs/governance/DOCUMENT_SYSTEM.json",
+      "docs/governance/MODULE_IMPLEMENTATION_BASELINE.md",
+      "docs/modules/README.md",
+      "docs/modules/automation.taskflow/TECHNICAL.md",
+      "docs/modules/cognitive.store/TECHNICAL.md",
+      "docs/modules/control.engineering/TECHNICAL.md",
+      "docs/modules/inference.worker/TECHNICAL.md",
+      "docs/modules/memory.retrieval/TECHNICAL.md",
+      "docs/modules/neuron.runtime/TECHNICAL.md",
+      "docs/modules/runtime.agentd/TECHNICAL.md",
+      "docs/modules/runtime.codex/TECHNICAL.md",
+      "docs/modules/ui.control/TECHNICAL.md",
+      "docs/modules/ui.native/TECHNICAL.md",
+      "docs/modules/utility.ndu/TECHNICAL.md"
+    ],
+    "new_rust_change": false,
+    "remaining_eleven_nodes_still_under_review": true,
+    "full_combined_document_guards": "pending on final combined candidate"
+  },
+  "target_source_commit": "cb3e7afbb70590eaeaa576a97d642f928b29535b",
+  "target_source_tree": "eb4a32d66e9034241b3b06c7b608972ed2dc00b2",
+  "original_reviewed_ledger_sha256": "8f1add632f6ffa5c1bc3bcb04b756ce8481f84321fc1b870275334bbeef1c76c"
+}

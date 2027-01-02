@@ -22,6 +22,7 @@ use codex_protocol::protocol::EventMsg;
 use codex_protocol::protocol::Op;
 use codex_protocol::user_input::UserInput;
 use core_test_support::assert_regex_match;
+use core_test_support::first_party::FirstPartyMockServer;
 use core_test_support::responses::ResponsesRequest;
 use core_test_support::responses::ev_assistant_message;
 use core_test_support::responses::ev_completed;
@@ -66,8 +67,10 @@ impl TimeProvider for TestTimeProvider {
     fn current_time(&self, _thread_id: ThreadId) -> TimeFuture<'_> {
         let timestamp = self.current_time.fetch_add(60, Ordering::Relaxed);
         Box::pin(async move {
-            Ok(codex_utils_time::Timestamp::from_timestamp(timestamp, 0)
-                .expect("test timestamp should be valid"))
+            Ok(
+                codex_utils_time::Timestamp::from_timestamp(timestamp, /*nanoseconds*/ 0)
+                    .expect("test timestamp should be valid"),
+            )
         })
     }
 
@@ -119,7 +122,7 @@ fn enable_current_time_reminder(
 async fn environment_context_uses_external_current_time_on_each_turn() -> Result<()> {
     skip_if_no_network!(Ok(()));
 
-    let server = start_mock_server().await;
+    let server = FirstPartyMockServer::start().await?;
     let responses = mount_sse_sequence(
         &server,
         vec![
@@ -129,7 +132,8 @@ async fn environment_context_uses_external_current_time_on_each_turn() -> Result
     )
     .await;
     let time_provider = Arc::new(TestTimeProvider::default());
-    let test = test_codex()
+    let test = server
+        .test_codex()
         .with_config(|config| {
             enable_current_time_reminder(config, /*interval*/ 0, CurrentTimeSource::External);
             config.include_environment_context = true;
@@ -151,9 +155,10 @@ async fn environment_context_uses_external_current_time_on_each_turn() -> Result
         .zip([FIRST_TIME_UNIX_SECONDS, FIRST_TIME_UNIX_SECONDS + 86_400])
     {
         assert!(request.has_content_kinds(&["environments.environment_context"]));
-        let current_date = codex_utils_time::Timestamp::from_timestamp(timestamp, 0)
-            .expect("test timestamp should be valid")
-            .format_local(codex_utils_time::LocalFormat::Date);
+        let current_date =
+            codex_utils_time::Timestamp::from_timestamp(timestamp, /*nanoseconds*/ 0)
+                .expect("test timestamp should be valid")
+                .format_local(codex_utils_time::LocalFormat::Date);
         assert!(request.message_input_texts("user").iter().any(|text| {
             text.contains("<environment_context>")
                 && text.contains(&format!("<current_date>{current_date}</current_date>"))
@@ -322,13 +327,14 @@ async fn current_time_reminders_can_follow_only_user_or_tool_outputs() -> Result
 async fn system_time_source_adds_current_time_reminder() -> Result<()> {
     skip_if_no_network!(Ok(()));
 
-    let server = start_mock_server().await;
+    let server = FirstPartyMockServer::start().await?;
     let responses = mount_sse_once(
         &server,
         sse(vec![ev_response_created("resp-1"), ev_completed("resp-1")]),
     )
     .await;
-    let test = test_codex()
+    let test = server
+        .test_codex()
         .with_config(|config| {
             enable_current_time_reminder(config, /*interval*/ 1, CurrentTimeSource::System)
         })

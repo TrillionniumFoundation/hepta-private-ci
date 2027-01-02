@@ -73,6 +73,7 @@ impl DurableInferenceControl {
             NativeEvent::Observe {
                 request_id: request_id.to_string(),
                 output,
+                protected_output: None,
             },
         )
     }
@@ -99,6 +100,7 @@ impl DurableInferenceControl {
             if previous.state == next.state
                 && previous.turn_id == next.turn_id
                 && previous.observation == next.observation
+                && previous.protected_output == next.protected_output
             {
                 return Ok(previous.clone());
             }

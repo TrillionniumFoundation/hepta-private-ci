@@ -538,3 +538,7 @@ fn push_i64(bytes: &mut Vec<u8>, value: i64) {
 #[cfg(test)]
 #[path = "group_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "group_original_bound_tests.rs"]
+mod original_bound_tests;

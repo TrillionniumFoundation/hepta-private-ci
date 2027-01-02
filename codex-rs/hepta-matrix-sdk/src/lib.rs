@@ -53,6 +53,8 @@ mod outbound_v2;
 mod qualification;
 mod sdk;
 mod session_publication;
+#[cfg(test)]
+mod store_version_migration_crypto;
 mod sync;
 
 pub use authority::MATRIX_FINAL_USE_REQUEST_SCHEMA_VERSION;

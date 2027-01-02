@@ -1,0 +1,74 @@
+{
+  "schema": "rust-consolidation-reviewed-history/v1",
+  "source_commit": "c78a26cffba67a2977aa86d251403bd31ef53110",
+  "source_ref": "ci/pon-fleet-format-stage-20261010",
+  "original_parent": "c19ed4d2131deb2a1ab23dd4e02228d4742c126b",
+  "unique_history": [
+    "06ed28d0d42c4f72c7350064f653d564ddb081cd",
+    "968c7a7d3e7f60d5226e60bca00514e5bb8d3ca1",
+    "c19ed4d2131deb2a1ab23dd4e02228d4742c126b",
+    "c78a26cffba67a2977aa86d251403bd31ef53110"
+  ],
+  "review_base": "e30a28d50b20d0bfda258c123279c09b87ace2a0",
+  "original_history": [
+    {
+      "sha": "06ed28d0d42c4f72c7350064f653d564ddb081cd",
+      "parents": [
+        "bc0c0549e892bbfe8e4697e4ed003a072cd31ba1"
+      ],
+      "message": "ci(fleet): stage exact formatter repair with complete original native tests\n\nContinue bc0c0549 without modifying that branch. Source-owned Rust1.96 formatter addresses observed job114177486957 failure in release.rs; assert unchanged production prefix and retained test/function identities, run the original complete just test Fleet command, then publish only the formatting successor on a fresh branch. Staging workflow is absent from delivery. Original full baseline and exact new Chain pairing remain mandatory. No protection bypass, main merge, budget/test removal or independent evolution claim.",
+      "raw_sha256": "10a0f12f040d2104d744ff9d57da9b262e692163fde72c8bee8e1dbdb5da0ef1",
+      "patch_sha256": "af83326d7a27531c409a3fa605cab01237e369da0c0aa6fea6260e1aff3e2a59"
+    },
+    {
+      "sha": "968c7a7d3e7f60d5226e60bca00514e5bb8d3ca1",
+      "parents": [
+        "06ed28d0d42c4f72c7350064f653d564ddb081cd"
+      ],
+      "message": "fix(ci): install pinned formatter before exact Fleet source staging\n\nActual artifact11666028146 stops at cargo-fmt absent for1.96.0, before source formatting and before any Fleet tests. Install the exact existing toolchain with rustfmt explicitly. Preserve the exact source/tree/blob assertions, one-file formatting boundary, complete original Fleet command, nonempty receipt, clean-source publication and all budgets. No test configuration change or failed-run reclassification.",
+      "raw_sha256": "095843378479d96b81fc1c47026542d72726fc563508866408a5b5cefd4b6873",
+      "patch_sha256": "11390bc546c7fe04ff2bffb71a985e21d6e0d5829d980f82ee2d670f5d8c26cb"
+    },
+    {
+      "sha": "c19ed4d2131deb2a1ab23dd4e02228d4742c126b",
+      "parents": [
+        "968c7a7d3e7f60d5226e60bca00514e5bb8d3ca1"
+      ],
+      "message": "fix(ci): validate formatted Fleet prefix modulo whitespace and save exact diff\n\nKeep exact source and one-file change boundary, preserve production non-whitespace bytes and all test/function identities. Original formatter can change production whitespace too. Save actual diff before validation, keep complete original native command and original budgets; no failed run is promoted.",
+      "raw_sha256": "1cb2f5a7d0b6f87699f290008c4b66c967b0344cf5f6b2fd92587a4e98747bd7",
+      "patch_sha256": "e27ba2f5fc0cc1b692dd47ee02d28cf05be357dfd26da986bb29a975c51a7722"
+    },
+    {
+      "sha": "c78a26cffba67a2977aa86d251403bd31ef53110",
+      "parents": [
+        "c19ed4d2131deb2a1ab23dd4e02228d4742c126b"
+      ],
+      "message": "fix(ci): run the original Rust formatter in its owning workspace\n\nActual run38043739209 stopped with cargo fmt Failed to find targets when invoked from repository root with only --manifest-path. Use the exact Rust formatter command and codex-rs working directory owned by scripts/format.py. Retain one-file diff, production non-whitespace and all test/function checks, unchanged full formatter check and original complete Fleet test command. No test failure is retried or hidden.",
+      "raw_sha256": "8b952c857507fee3d744d4afce35c36ea774be6c3a75149ceb04c410d4e2b5d1",
+      "patch_sha256": "2e845d1eb583e8907e3d850d26a5e86ce7717b5451690a244ea51b7d000aa3bc"
+    }
+  ],
+  "files": [
+    {
+      "original_path": ".github/workflows/hepta-fleet-format-stage.yml",
+      "original_mode": "100644",
+      "original_git_blob": "0dc33d340943445d8d87eca6f31ee63dbbfb6e2c",
+      "original_bytes": 5786,
+      "original_sha256": "c8c336afec4be163882adbcd1a422684e281df9d114c0d201b6944aaf5f781bb",
+      "disposition": "inactive_original_bytes",
+      "destination": "qualification/rust-consolidation/historical-diagnostics/c78a26cffba67a2977aa86d251403bd31ef53110/.github/workflows/hepta-fleet-format-stage.yml"
+    }
+  ],
+  "semantic_review": {
+    "full_source_reviewed": true,
+    "findings": [
+      "The four original commits only create and repair a source-specific staging workflow. They install the original Rust 1.96 formatter, preserve an exact source/tree/blob binding and run the complete original Fleet command.",
+      "The staging workflow detaches the historical bc0c0549e892bbfe8e4697e4ed003a072cd31ba1 source, limits the formatter delta to release.rs, checks retained production/test identities and can publish the old fixed delivery branch. Its original source explicitly keeps staging metadata out of delivery.",
+      "The original write permission, publication logic, source pins, test command and budgets are preserved byte for byte as inactive provenance. The current active CI, source, permission settings and required gates are retained unchanged."
+    ]
+  },
+  "historical_workflow_executed": false,
+  "current_native_test_result_claimed": false,
+  "existing_active_workflows_changed": false,
+  "current_dependency_files_changed": false
+}

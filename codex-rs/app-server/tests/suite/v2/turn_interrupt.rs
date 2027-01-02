@@ -48,7 +48,7 @@ async fn turn_interrupt_aborts_running_turn() -> Result<()> {
 
     let tmp = TempDir::new()?;
     let codex_home = tmp.path().join("codex_home");
-    std::fs::create_dir(&codex_home)?;
+    app_test_support::create_codex_home_dir(&codex_home)?;
     let working_directory = tmp.path().join("workdir");
     std::fs::create_dir(&working_directory)?;
 
@@ -128,7 +128,7 @@ async fn turn_interrupt_aborts_running_turn() -> Result<()> {
 async fn turn_interrupt_rejects_completed_turn() -> Result<()> {
     let tmp = TempDir::new()?;
     let codex_home = tmp.path().join("codex_home");
-    std::fs::create_dir(&codex_home)?;
+    app_test_support::create_codex_home_dir(&codex_home)?;
 
     let server = create_mock_responses_server_sequence_unchecked(vec![
         create_final_assistant_message_sse_response("done")?,
@@ -215,7 +215,7 @@ async fn turn_interrupt_resolves_pending_command_approval_request() -> Result<()
 
     let tmp = TempDir::new()?;
     let codex_home = tmp.path().join("codex_home");
-    std::fs::create_dir(&codex_home)?;
+    app_test_support::create_codex_home_dir(&codex_home)?;
     let working_directory = tmp.path().join("workdir");
     std::fs::create_dir(&working_directory)?;
 

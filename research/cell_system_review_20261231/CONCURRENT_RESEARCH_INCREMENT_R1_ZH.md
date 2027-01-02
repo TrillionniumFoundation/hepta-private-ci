@@ -41,7 +41,7 @@
 
 ## 4. Copy5 已有完成的实际执行
 
-[完成件入口](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/0b10cf70589530865d672874602627adaac27800/research/ndu_portfolio_continuation_20261229/shared_capture_copy5_completed_actual_v1/README_ZH.md)及完整实际验收、原终态、读回摘要和完整转移件记录：原 science 与 collector 均退出 0，未为本次审计重跑。所读四件 Git blob 为 c624bbcb3b1f5e5c9e9c63b3de0aa22bf92259d5、78b1bc8195cd513a7607185dda5217ae2b77c46d1、f4db725c8dcce9f4a7dcb6b33dd3b2a5f2020f80、797219456ef2f28ba326e949bf5d477f6042a6497。
+[完成件入口](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/0b10cf70589530865d672874602627adaac27800/research/ndu_portfolio_continuation_20261229/shared_capture_copy5_completed_actual_v1/README.md)及完整实际验收、原终态、读回摘要和完整转移件记录：原 science 与 collector 均退出 0，未为本次审计重跑。所读四件 Git blob 为 c624bbcb3b1f5e5c9e9c63b3de0aa22bf92259d5、78b1bc8195cd513a7607185dda5217ae2b77c46d1、f4db725c8dcce9f4a7dcb6b33dd3b2a5f2020f80、797219456ef2f28ba326e949bf5d477f6042a6497。
 
 一个固定 davis:train:bear:w0000 请求以三个新进程执行 prefix、suffix、charged-failure。原批次 1 native、8 neural、2,193,408 MAC、448 事件、24 拒绝（19+3+2），保留 11 prefix。suffix 有 6 neural、0 native、0 原始输入重读；charged-failure 无模型或 native。原普通 owner 有 23 操作，charged-failure 有 3 操作。
 

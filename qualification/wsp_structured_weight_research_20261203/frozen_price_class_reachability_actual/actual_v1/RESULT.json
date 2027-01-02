@@ -1,0 +1,154 @@
+{
+  "ACT_parent_raw_calibrated_targets_not_conflated": true,
+  "adapter_sha256": "94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0",
+  "candidate_id": "8fe51f354c8a75001b0948c3588cab7d62dcb54c90f932f32e7bf9eb1505bf5a",
+  "counts": {
+    "coefficient_threshold_pairs": 42,
+    "exact_RNE64_midpoint_checks": 1694,
+    "existing_training_replays": 32,
+    "float_exclusion_pairs": 42,
+    "fresh_rows": 0,
+    "gradient_calls": 0,
+    "ideal_class_criteria": 7,
+    "neural_forward": 0,
+    "parameter_edits": 0,
+    "parameter_searches": 0,
+    "vertex_replays": 7
+  },
+  "existing32_label_counts": [
+    0,
+    5,
+    8,
+    9,
+    5,
+    4,
+    1
+  ],
+  "fixed_mean_prior_counterfactual_cap_reachable_classes": [
+    2,
+    3
+  ],
+  "ideal_simplex_reachable_classes": [
+    2,
+    3
+  ],
+  "input_pins": {
+    "adapter": {
+      "bytes": 9988,
+      "path": "/tmp/wsp-20a6-literature-recovery/act_margin_mechanism_v1/inputs/CURRENT_ADAPTER.safetensors",
+      "sha256": "94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0"
+    },
+    "candidate": {
+      "bytes": 219353,
+      "path": "/tmp/wsp-20a6-literature-recovery/act_training_source_audit_v1/sources/current_candidate.private.json",
+      "sha256": "4e394fc98e2cce78629ca38f024b403f9fbcf236f5c521167a1dd6861e0ca6a9"
+    },
+    "dispatch_source": {
+      "bytes": 16582,
+      "path": "/workspace/scratch/20a6b66edb68/research_storage/wsp-20a6-root-recovery/frozen_price_reachability_v1/sources/resident_price_calibration.py",
+      "sha256": "e4a83db996d36c5079691c6dc273de8097f58264f8b1b6c7f1361f49fa421bf1"
+    },
+    "predict_source": {
+      "bytes": 22255,
+      "path": "/tmp/wsp-20a6-literature-recovery/act_training_source_audit_v1/sources/resident_predict.py",
+      "sha256": "5aeaf0649edc3e9064b94e250c52962a6b19cc36518365230ac58135e5bf88c7"
+    },
+    "remote_source_receipt": {
+      "bytes": 859,
+      "path": "/workspace/scratch/20a6b66edb68/research_storage/wsp-20a6-root-recovery/frozen_price_reachability_v1/REMOTE_SOURCE_RECEIPT.json",
+      "sha256": "e1adfa7a5014933f0780ece11eea531f25d4ec8cb9a48145b1c7e5b1fdf0fdc0"
+    },
+    "v3_source": {
+      "bytes": 10137,
+      "path": "/workspace/scratch/20a6b66edb68/research_storage/wsp-20a6-root-recovery/frozen_price_reachability_v1/sources/resident_price_calibration_v3.py",
+      "sha256": "623e2e871644d6f68efaba91e331150da0a453b557155aec4665b21b28dd0a96"
+    }
+  },
+  "model_weight": {
+    "denominator_hex": "0x80000000000000",
+    "display": 0.0397510467570488,
+    "numerator_hex": "0x5168ff2e6d241"
+  },
+  "new_data": false,
+  "new_fit": false,
+  "new_network_forward": false,
+  "numeric_profile": {
+    "machine": "x86_64",
+    "python": "3.12.16",
+    "rounding_operation_check": "Every scalar mul/sub/add/div converted by verified exact RNE64 midpoints; Python sum explicitly named, not bitwise remote replay."
+  },
+  "original_manifest_training_measurement": {
+    "additional_independent_rows": 0,
+    "exact_prior_fallback": false,
+    "fit_objective": "MEAN_MULTICLASS_BRIER",
+    "future_value_proven": false,
+    "held_out": false,
+    "model_weight": 0.0397510467570488,
+    "models": {
+      "calibrated_child": {
+        "hits": 9,
+        "mean_brier": 0.7949825827383402,
+        "mean_nll": 1.6834371928823815
+      },
+      "raw_child": {
+        "hits": 1,
+        "mean_brier": 0.9829790930804314,
+        "mean_nll": 2.3504294451001884
+      },
+      "train_prior": {
+        "hits": 9,
+        "mean_brier": 0.7950361604207759,
+        "mean_nll": 1.6838880218104881
+      },
+      "uniform": {
+        "hits": 0,
+        "mean_brier": 0.8571428571428573,
+        "mean_nll": 1.9459101490553135
+      }
+    },
+    "rows": 32,
+    "training_only": true
+  },
+  "production_eligible": false,
+  "profile_id": "8090d993d55edf69e86639f053f02c78325e3f0e01f4351a76ba85ea89a9ec3c",
+  "protocol_sha256": "5ab2a67ad8168bf8d15fac38c0a8cb2611ee5e684cc51f68a6999a72de95fe95",
+  "recorded_quadratic_improvement_display": 5.357768243561801e-05,
+  "scalar_replay_on_existing32": {
+    "calibrated_argmax_counts": [
+      0,
+      0,
+      0,
+      32,
+      0,
+      0,
+      0
+    ],
+    "calibrated_hits": 9,
+    "raw_hits": 1
+  },
+  "source_RN_not_excluded_classes": [
+    2,
+    3
+  ],
+  "source_classification_hit_upper_bound_on_these32": 17,
+  "source_pins": {
+    "METHOD_FOR_REVIEW_ZH.md": {
+      "bytes": 5698,
+      "sha256": "1069a5b2c74d51061b91db34795f61964b7c0ea9587a337d870dc63aa1eb98dc"
+    },
+    "certify.py": {
+      "bytes": 17969,
+      "sha256": "d0f03d2da4c1f6864e649102d8c9855e3af8cdf5875ae68f86ddd48c8cb64af8"
+    },
+    "prepare_review.py": {
+      "bytes": 3420,
+      "sha256": "a8f28f5f43e10eb5e43de38a3e5fc98591d062297a745210e253e0ef7a69be0b"
+    }
+  },
+  "status": "COMPLETE_FIXED_CALIBRATOR_CLASS_CERTIFICATE",
+  "stored_model_weight_max": {
+    "denominator_hex": "0x80000000000000",
+    "display": 0.09029649466914888,
+    "numerator_hex": "0xb8ed5e5c61247"
+  }
+}

@@ -147,6 +147,7 @@ impl<S: HcsnSupervisor> HcsnTaskFlowDriver<S> {
         };
         let material = [b"hepta.hcsn.observation.v1\0".as_slice(), bytes.as_slice()].concat();
         AuthorizedEffectProviderReceipt {
+            provider_ack: None,
             outcome,
             receipt_digest: Sha256Digest::for_bytes(&material),
         }
@@ -193,6 +194,7 @@ fn unknown_receipt(command: &HcsnSupervisorCommandV1) -> AuthorizedEffectProvide
         command.target.payload_sha256.as_str(),
     );
     AuthorizedEffectProviderReceipt {
+        provider_ack: None,
         outcome: AuthorizedEffectOutcome::Indeterminate,
         receipt_digest: Sha256Digest::for_bytes(bytes.as_bytes()),
     }

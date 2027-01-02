@@ -1,0 +1,93 @@
+{
+  "frozen_sources": {
+    "PROTOCOL_FOR_REVIEW.json": {
+      "bytes": 16088,
+      "sha256": "e034136a51b5f9ec88600420f4b371a4afae694ed97e2f07edab8c7b791ba9b2"
+    },
+    "legacy_helpers_v1.py": {
+      "bytes": 18690,
+      "sha256": "2a0914cfd714ce175e4de93834ac36015d3830d05aed4d4bbc09fc98ae91e6f3"
+    },
+    "prepare_inputs_v1.py": {
+      "bytes": 6267,
+      "sha256": "0544f75f3a05bf6f2792dce9588400c809d8c79ec6c00c92bb8a13940772c5e7"
+    },
+    "qualify_once_v1.py": {
+      "bytes": 28042,
+      "sha256": "b42146e8ace0245be649d319e9fbcb7b52f09a2aacdde70e5c82efa10f9cf656"
+    },
+    "reference_strict_v1.py": {
+      "bytes": 33669,
+      "sha256": "bdc729455ebfaa4566c8bdbf5a98ecdb7164da0d6ca6abf7a914022e3407f74e"
+    }
+  },
+  "independent_checks_reviewed": [
+    {
+      "finding": "The frozen integer reader recomputes all 3 Q rows per state. H, all 4 logits plus 6 score words, first-index masked actions and fixed-B terminal winners bind to native hashes. Saved B arithmetic is not independently recomputed in Python; the native operation recomputes it and its complete trace must match retained bytes.",
+      "name": "complete_source49_policy_and_fixed_B"
+    },
+    {
+      "finding": "All legal continuations plus the first-index fixed-B terminal winner are covered. Exact non-normalized weighted Bellman values define advantages. KEEP is checked as a zero-advantage safe witness. Ordinary witnesses suppress all unsafe covered actions.",
+      "name": "exact_safe_family"
+    },
+    {
+      "finding": "FIFO BFS uses registered action order, original edge order, positive stored edge weights and the first predecessor. The first strictly positive local advantage is locked. All path and target actions suppress every covered competitor. Multiplying the positive target advantage by the locked positive path weights gives a valid root-gain lower bound on the finite DAG; stochastic normalization is unnecessary.",
+      "name": "deterministic_strict_path"
+    },
+    {
+      "finding": "All memberships and deduplicated full 148-word rows are rebuilt without truncation. Each Q contribution receives the uniform rational source49 allowance and index-reversing ties receive the strict margin. The Q norm domain and H bounds justify the exact gamma98 inequality below 2^-40. The independent upward endpoint is checked against its immediately previous exact F64 neighbor, including zero-sign handling.",
+      "name": "complete_halfspaces_and_RNE_domain"
+    },
+    {
+      "finding": "One Q147 add instruction is replayed with the qualified integer RNE operations. The distance uses stored candidate words relative to the original anchor, not proposed delta or parent step. Fixed B and all non-Q typed fields are preserved. The amended ready branch now independently requires the original ball gate to pass.",
+      "name": "actual_ISA_candidate_and_original_ball"
+    },
+    {
+      "finding": "All stored halfspace slack signs/minima are checked. Candidate Q scores/actions, complete exact value traces, every state floor classification, each negative witness, exact root gain, family membership and strict path lower bound are independently checked. Accepted complete typed checkpoint bytes must match the reconstructed candidate; actual rejection and pre-transaction abstention have distinct complete-parent retention semantics.",
+      "name": "all_gates_and_vectors"
+    },
+    {
+      "finding": "Native negative controls require normal exit code 2, typed rejection schema and registered reason with acceptance/mutation false. Pure-checker controls require normal exit code 1 and the registered error text; signals, panics and unexpected exits are not accepted as successful negative controls. Fixed full call counts are checked.",
+      "name": "fail_closed_controls"
+    },
+    {
+      "finding": "Complete source and immutable input hashes are checked by the owner. This reference reuses the prior qualified GRAPH.json/graph-wire/state-order derivation; it does not independently decode graph-wire syntax again. Complete H and score/value traces bind the newly run native path to those fixed records.",
+      "name": "input_identity_scope"
+    }
+  ],
+  "issue_and_resolution": {
+    "fix": "Whenever proposal_ready is true, require independently reconstructed candidate/proposed words and budget, require head_budget_pass is True, and require exact stored distance <= original Q147 squared norm/4.",
+    "fix_is_sufficient": true,
+    "id": "READY_REQUIRES_ACTUAL_ORIGINAL_ANCHOR_BALL",
+    "original_problem": "The reference checked head_budget_pass equals the exact radius comparison but did not require the comparison to be true for a ready proposal. Thus a hypothetical native false-ready out-of-ball candidate could have passed reference quality checks. This was a checker admission omission, not evidence that native execution ever accepted such a candidate.",
+    "original_source_preserved": true
+  },
+  "nonclaims": [
+    "No whole-program proof, optimizer optimality proof, or global infeasibility proof.",
+    "No opaque backend conformance, feature producer semantics, market law, general NDU, authenticated runtime closure, live model deployment or external authorization claim.",
+    "The two graphs are already consumed development graphs; this is not fresh inductive evaluation.",
+    "Zero local scientific execution in this peer; actual runtime and budget outcomes remain to be measured by the frozen owner."
+  ],
+  "original_reference": {
+    "bytes": 33260,
+    "sha256": "963bc0934222dbb6b0706f3721b99c5f78aa683ccd51947070d45c38ca9cf96d"
+  },
+  "parent_review_required_for_whole_owner": true,
+  "patch": {
+    "bytes": 1619,
+    "sha256": "92d0fabcc4ad67f59f927a41932130266d4a4ba16571e39d950c14c66bbb5351"
+  },
+  "peer_scientific_calls": {
+    "DP": 0,
+    "NN": 0,
+    "QR": 0,
+    "hidden_forward": 0,
+    "new_worlds": 0,
+    "parameter_edits": 0,
+    "source49_numeric": 0
+  },
+  "review_mode": "Complete reference source and used pure helpers read; source comparison only; no scientific function imported or called. Owner review limited to negative-control call handling and fixed counters; whole owner reviewed separately by parent.",
+  "reviewer": "wsp_literature",
+  "schema": "hepta.wsp.strict-native-reference-independent-static-peer.v1",
+  "verdict": "PASS_STATIC_REVIEW_AFTER_ORIGINAL_RADIUS_ADMISSION_FIX"
+}

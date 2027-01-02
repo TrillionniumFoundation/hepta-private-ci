@@ -286,7 +286,7 @@ impl RealtimeE2eHarness {
 
         let realtime_server =
             start_websocket_server_with_headers(realtime_sideband.connections).await;
-        let codex_home = TempDir::new()?;
+        let codex_home = app_test_support::create_codex_home()?;
         create_config_toml_with_realtime_version(
             codex_home.path(),
             &main_loop_responses_server.uri(),
@@ -708,7 +708,7 @@ async fn realtime_conversation_streams_v2_notifications() -> Result<()> {
     ]])
     .await;
 
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     create_config_toml(
         codex_home.path(),
         &responses_server.uri(),
@@ -990,7 +990,7 @@ async fn realtime_start_can_skip_startup_context() -> Result<()> {
     })]]])
     .await;
 
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     create_config_toml(
         codex_home.path(),
         &responses_server.uri(),
@@ -1088,7 +1088,7 @@ async fn realtime_text_output_modality_requests_text_output_and_final_transcript
     ]]])
     .await;
 
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     create_config_toml(
         codex_home.path(),
         &responses_server.uri(),
@@ -1197,7 +1197,7 @@ async fn realtime_text_output_modality_requests_text_output_and_final_transcript
 
 #[tokio::test]
 async fn realtime_list_voices_returns_supported_names() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     create_config_toml(
         codex_home.path(),
         "http://127.0.0.1:1",
@@ -1267,7 +1267,7 @@ async fn realtime_conversation_stop_emits_closed_notification() -> Result<()> {
     ]])
     .await;
 
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     create_config_toml(
         codex_home.path(),
         &responses_server.uri(),
@@ -1475,7 +1475,7 @@ async fn realtime_webrtc_start_emits_sdp_notification() -> Result<()> {
     }])
     .await;
 
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     create_config_toml(
         codex_home.path(),
         &responses_server.uri(),
@@ -3275,7 +3275,7 @@ async fn realtime_webrtc_start_surfaces_backend_error() -> Result<()> {
         .await;
     let realtime_server = start_websocket_server(vec![vec![]]).await;
 
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     create_config_toml(
         codex_home.path(),
         &responses_server.uri(),
@@ -3343,7 +3343,7 @@ async fn realtime_conversation_requires_feature_flag() -> Result<()> {
     let responses_server = create_mock_responses_server_sequence_unchecked(Vec::new()).await;
     let realtime_server = start_websocket_server(vec![vec![]]).await;
 
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     create_config_toml(
         codex_home.path(),
         &responses_server.uri(),

@@ -32,12 +32,17 @@ impl SqliteConfig {
     /// satisfy the guard's fingerprint budget. The caller must authenticate the
     /// copy against an independent current-cut witness before it can become an
     /// authoritative writer.
+    ///
+    /// On Windows, destination names are created atomically under a retained
+    /// private directory. An error may leave a private, incomplete candidate;
+    /// it must never be activated or retried as a completed generation. No
+    /// path-based deletion is attempted after a partial write.
     pub fn materialize_identity_bound_recovery_copy(
         &self,
         guard: &ExistingSqliteRecoveryGuard,
         target: &std::path::Path,
     ) -> Result<(), SqliteRecoveryError> {
-        #[cfg(any(unix, windows))]
+        #[cfg(unix)]
         {
             use super::RetainedOptionalObject;
             #[cfg(unix)]
@@ -74,7 +79,7 @@ impl SqliteConfig {
                 let mut bytes = vec![0; size];
                 if !bytes.is_empty() {
                     object
-                        .read_exact_at(&mut bytes, 0)
+                        .read_exact_at(&mut bytes, /*offset*/ 0)
                         .map_err(super::indeterminate)?;
                 }
                 object.verify_copied_bytes(&bytes)?;
@@ -87,12 +92,16 @@ impl SqliteConfig {
                 match object {
                     RetainedOptionalObject::Absent(_) => Ok(None),
                     RetainedOptionalObject::Present(object) => {
-                        retained_bytes(object, MAX_SIDECAR_BYTES, true).map(Some)
+                        retained_bytes(object, MAX_SIDECAR_BYTES, /*allow_empty*/ true).map(Some)
                     }
                 }
             }
 
-            let database = retained_bytes(&guard.inner.database, MAX_DATABASE_BYTES, false)?;
+            let database = retained_bytes(
+                &guard.inner.database,
+                MAX_DATABASE_BYTES,
+                /*allow_empty*/ false,
+            )?;
             let wal = optional_bytes(&guard.inner.sidecars[0])?;
             // sidecars[1] is SHM and is intentionally not copied.
             let journal = optional_bytes(&guard.inner.sidecars[2])?;
@@ -122,8 +131,7 @@ impl SqliteConfig {
             let target_wal = super::sqlite_sidecar_path(target, "-wal");
             let target_journal = super::sqlite_sidecar_path(target, "-journal");
             let mut created = Vec::new();
-            #[cfg(unix)]
-            let write_private =
+            let mut write_private =
                 |path: &std::path::Path, bytes: &[u8]| -> Result<(), SqliteRecoveryError> {
                     let mut file = OpenOptions::new()
                         .write(true)
@@ -132,23 +140,20 @@ impl SqliteConfig {
                         .custom_flags(libc::O_CLOEXEC | libc::O_NOFOLLOW)
                         .open(path)
                         .map_err(super::indeterminate)?;
+                    // CREATE_NEW succeeded: this invocation owns cleanup even
+                    // if the following write or file sync fails partway.
+                    created.push(path.to_path_buf());
                     file.write_all(bytes).map_err(super::indeterminate)?;
                     file.sync_all().map_err(super::indeterminate)
                 };
 
-            #[cfg(windows)]
-            let write_private = super::windows_bootstrap::write_private;
-
             let result = (|| {
                 write_private(target, &database)?;
-                created.push(target.to_path_buf());
                 if let Some(bytes) = wal.as_deref() {
                     write_private(&target_wal, bytes)?;
-                    created.push(target_wal.clone());
                 }
                 if let Some(bytes) = journal.as_deref() {
                     write_private(&target_journal, bytes)?;
-                    created.push(target_journal.clone());
                 }
                 #[cfg(unix)]
                 {
@@ -156,8 +161,6 @@ impl SqliteConfig {
                         std::fs::File::open(self.home()).map_err(super::indeterminate)?;
                     directory.sync_all().map_err(super::indeterminate)?;
                 }
-                #[cfg(windows)]
-                super::windows_bootstrap::sync_directory(self.home())?;
                 Ok(())
             })();
             if result.is_err() {
@@ -166,6 +169,10 @@ impl SqliteConfig {
                 }
             }
             result
+        }
+        #[cfg(windows)]
+        {
+            super::windows_recovery::materialize(self, guard, target)
         }
         #[cfg(not(any(unix, windows)))]
         {
@@ -216,7 +223,7 @@ impl SqliteConfig {
             guard
                 .inner
                 .database
-                .read_exact_at(&mut bytes, 0)
+                .read_exact_at(&mut bytes, /*offset*/ 0)
                 .map_err(super::indeterminate)?;
             guard.inner.database.verify_copied_bytes(&bytes)?;
             guard.revalidate_for(self)?;

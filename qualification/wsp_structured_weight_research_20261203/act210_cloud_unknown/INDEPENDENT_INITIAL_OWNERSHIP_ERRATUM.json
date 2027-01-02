@@ -1,0 +1,26 @@
+{
+  "affected_scope": "Rejected or incomplete prelaunch isolation paths. The previously reviewed clean isolated successful path, mathematical head diagnostic and its cost accounting are not changed by this observation.",
+  "child_processes_launched_for_review": 0,
+  "launch_race_note": "A cleanup ownership flag must be established in the code path that actually creates the process; do not set it before a non-launching prevalidation and then use it to justify enumerating arbitrary children. Use successful Popen result / specific owned process identity and isolated-subtree contract.",
+  "local_or_cloud_scientific_execution": 0,
+  "logical_case_without_runtime_reproduction": [
+    "The invoking owner process begins with an already-owned child.",
+    "The initial need(not owned_children()) correctly rejects this environment.",
+    "Its catch block nevertheless calls stop_and_reap_owned(), which targets the preexisting child."
+  ],
+  "not_a_whole_owner_re_review": true,
+  "observation": "main except BaseException unconditionally invokes stop_and_reap_owned. Exceptions may occur before successful empty-owned-children admission, including that admission itself. stop_and_reap_owned enumerates every current owned child and sends SIGKILL, rather than requiring that this invocation established isolation and launched those descendants.",
+  "parent_acknowledged": "Root identified this as a genuine general owner failure-path gap and requested a short preserved observation plus runtime notification.",
+  "proposed_future_fix": "Track isolation_established=False and own_launch_started=False. Only clean descendants after successful isolation and the permitted own Popen launch; where an initial child exists, refuse without signaling it. Preserve any genuine newly launched/adopted own descendants on failure as kill/reap targets and retain permanent failure for unexpected survivors.",
+  "provider_calls": 0,
+  "reviewer": "/root/neuron_proofs",
+  "schema": "hepta-owner-prelaunch-isolation-static-erratum-v1",
+  "source": {
+    "bytes": 27200,
+    "path": "/tmp/wsp-20a6-literature-recovery/act_representation_v1/cloud_owner_template.py",
+    "sha256": "9cc6d0bb450da1c59df79de385b9f2b190ff733b45e124bfc503ba9b0e7cd0f5"
+  },
+  "source_files_modified": 0,
+  "status": "STATIC_FAILURE_PATH_OBSERVATION_NO_EXECUTION",
+  "unknown_attempt_policy": "Root reports the current ACT request has already been submitted with remote_effect_unknown. Preserve that exact source/request identity and reconcile read-only. This erratum does not authorize editing, restarting or duplicating it."
+}

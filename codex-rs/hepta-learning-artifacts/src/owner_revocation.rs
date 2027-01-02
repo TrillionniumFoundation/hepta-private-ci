@@ -53,7 +53,7 @@ impl LearningArtifactOwnerHost {
                 if existing != bytes {
                     return Err(ArtifactOwnerHostError::IdentityConflict);
                 }
-                sync_recovered_owner_file(&file)?;
+                sync_recovered_owner_file(&file, &path)?;
             }
             Err(error) => return Err(error.into()),
         }
@@ -308,13 +308,14 @@ impl LearningArtifactOwnerHost {
             match write_registry_snapshot_beneath(&self.root, &relative, registry, binding) {
                 Ok(receipt) => receipt,
                 Err(crate::ArtifactStorageError::AlreadyExists) => {
-                    let file = open_owner_file(&self.root.join(relative))?;
+                    let path = self.root.join(relative);
+                    let file = open_owner_file(&path)?;
                     if read_registry_snapshot(file.try_clone()?, expected)?.snapshot()
                         != registry.snapshot()
                     {
                         return Err(ArtifactOwnerHostError::CheckpointMismatch);
                     }
-                    sync_recovered_owner_file(&file)?;
+                    sync_recovered_owner_file(&file, &path)?;
                     expected
                 }
                 Err(error) => return Err(error.into()),
@@ -352,13 +353,14 @@ impl LearningArtifactOwnerHost {
         ) {
             Ok(receipt) => receipt,
             Err(crate::ArtifactStorageError::AlreadyExists) => {
-                let file = open_owner_file(&self.root.join(relative))?;
+                let path = self.root.join(relative);
+                let file = open_owner_file(&path)?;
                 if read_registry_head_witness(file.try_clone()?, expected, &requirement)?
                     != head.witness
                 {
                     return Err(ArtifactOwnerHostError::CheckpointMismatch);
                 }
-                sync_recovered_owner_file(&file)?;
+                sync_recovered_owner_file(&file, &path)?;
                 expected
             }
             Err(error) => return Err(error.into()),

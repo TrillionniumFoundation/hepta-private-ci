@@ -9,6 +9,9 @@ mod command;
 #[path = "objective_candidate_delivery_tests.rs"]
 mod delivery;
 
+#[path = "objective_candidate_execution_tests.rs"]
+mod execution;
+
 use codex_hepta_memory::CognitiveAccess;
 use codex_hepta_memory::CognitiveEngramMutationV1;
 use codex_hepta_memory::CognitiveScope;
@@ -30,8 +33,7 @@ struct NotPrepared;
 impl crate::AgentdIntelligenceInvocationProviderV1 for NotPrepared {
     fn build(
         &self,
-        _identity: &crate::AgentdIdentity,
-        _record: &codex_hepta_learning_ledger::RunStartRecordV1,
+        _published: &crate::AgentdPublishedRunStartV1<'_>,
     ) -> Result<crate::AgentdIntelligenceInvocationV1, crate::AgentdError> {
         panic!("a candidate read must not invoke the future Context composition")
     }

@@ -46,6 +46,21 @@ impl Observations {
 }
 
 #[derive(Debug)]
+struct RetainedResource {
+    observed: Arc<Observations>,
+    release_events: Arc<Mutex<Vec<(usize, usize, usize)>>>,
+}
+
+impl Drop for RetainedResource {
+    fn drop(&mut self) {
+        self.release_events
+            .lock()
+            .expect("resource release events")
+            .push(self.observed.counts());
+    }
+}
+
+#[derive(Debug)]
 struct Observer(Arc<Observations>);
 
 #[derive(Debug)]
@@ -75,8 +90,13 @@ impl Drop for Obligation {
 #[test]
 fn option_clones_keep_each_actual_handle_until_its_own_close() {
     let observed = Arc::new(Observations::default());
-    let options =
-        SqliteConnectOptions::new().connection_observer(Arc::new(Observer(Arc::clone(&observed))));
+    let release_events = Arc::new(Mutex::new(Vec::new()));
+    let options = SqliteConnectOptions::new()
+        .connection_observer(Arc::new(Observer(Arc::clone(&observed))))
+        .retain_until_closed(RetainedResource {
+            observed: Arc::clone(&observed),
+            release_events: Arc::clone(&release_events),
+        });
     let cloned = options.clone();
     let first = EstablishParams::from_options(&options)
         .expect("original options")
@@ -89,10 +109,16 @@ fn option_clones_keep_each_actual_handle_until_its_own_close() {
     drop(options);
     drop(cloned);
     assert_eq!(observed.counts(), (2, 0, 0));
+    assert!(release_events.lock().expect("resource events").is_empty());
     drop(first);
     assert_eq!(observed.counts(), (2, 1, 1));
+    assert!(release_events.lock().expect("resource events").is_empty());
     drop(second);
     assert_eq!(observed.counts(), (2, 2, 2));
+    assert_eq!(
+        *release_events.lock().expect("resource events"),
+        vec![(2, 2, 2)]
+    );
 }
 
 #[test]
@@ -116,12 +142,18 @@ fn nonnull_failed_open_keeps_original_error_and_closes_its_handle() {
     .expect("test filename");
     // The missing parent denies the open, but SQLite still returns the
     // error-bearing handle that its caller must close.
-    let original = ConnectionHandle::open(&filename, libsqlite3_sys::SQLITE_OPEN_READONLY, None)
-        .expect_err("original failed open");
+    let original = ConnectionHandle::open(
+        &filename,
+        libsqlite3_sys::SQLITE_OPEN_READONLY,
+        /* observer */ None,
+        Vec::new(),
+    )
+    .expect_err("original failed open");
     let actual = ConnectionHandle::open(
         &filename,
         libsqlite3_sys::SQLITE_OPEN_READONLY,
         Some(&Observer(Arc::clone(&observed))),
+        Vec::new(),
     )
     .expect_err("observed failed open");
     assert_eq!(actual.to_string(), original.to_string());
@@ -151,6 +183,7 @@ fn observer_refusal_precedes_sqlite_file_creation() {
         &filename,
         SQLITE_OPEN_CREATE | SQLITE_OPEN_READWRITE,
         Some(&Refused),
+        Vec::new(),
     );
     assert!(
         matches!(result, Err(Error::Protocol(ref text)) if text == "provider admission is reserved")
@@ -173,10 +206,16 @@ fn dropped_connection_waits_for_the_real_worker_close() {
 #[test]
 fn actual_close_failure_never_drops_the_provider_obligation() {
     let observed = Arc::new(Observations::default());
-    let options =
-        SqliteConnectOptions::new().connection_observer(Arc::new(Observer(Arc::clone(&observed))));
+    let release_events = Arc::new(Mutex::new(Vec::new()));
+    let options = SqliteConnectOptions::new()
+        .connection_observer(Arc::new(Observer(Arc::clone(&observed))))
+        .retain_until_closed(RetainedResource {
+            observed: Arc::clone(&observed),
+            release_events: Arc::clone(&release_events),
+        });
     let mut connection = futures_executor::block_on(SqliteConnection::establish(&options))
         .expect("real worker startup");
+    drop(options);
     let mut statement = ptr::null_mut();
     let handle = {
         let mut locked = futures_executor::block_on(connection.lock_handle())
@@ -219,6 +258,7 @@ fn actual_close_failure_never_drops_the_provider_obligation() {
         Ok(other) => panic!("original failed physical close was not preserved: {other:?}"),
     }
     assert_eq!(observed.counts(), (1, 0, 0));
+    assert!(release_events.lock().expect("resource events").is_empty());
     // SAFETY: the original close failed after the worker relinquished its
     // connection state. No worker can use it again. Dispose only our actual test
     // statement and database; this cannot invent the missing provider ACK.
@@ -227,6 +267,7 @@ fn actual_close_failure_never_drops_the_provider_obligation() {
         assert_eq!(libsqlite3_sys::sqlite3_close(handle), SQLITE_OK);
     }
     assert_eq!(observed.counts(), (1, 0, 0));
+    assert!(release_events.lock().expect("resource events").is_empty());
 }
 
 #[test]

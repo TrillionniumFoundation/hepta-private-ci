@@ -340,7 +340,11 @@ async fn run_fixture() -> TestResult<()> {
                     generation: Generation::new(1)?,
                     sensor_id: owners::id("objective-native-state")?,
                     objective_digest: published.record.snapshot.objective_digest,
-                    run_snapshot_digest: published.expected.snapshot_digest,
+                    run_snapshot_digest:
+                        codex_hepta_agentd::agentd_intelligence_decision_snapshot_digest_v1(
+                            &published.record,
+                            published.expected.snapshot_digest,
+                        )?,
                     unit_profile_digest: owners::digest("capture.units"),
                     action_ids: vec![owners::id("action.read")?],
                     minimum_samples_per_action: 1,

@@ -73,7 +73,11 @@ fn directory_sync_failure_does_not_acknowledge_replaced_state() {
     let result = DurableStateOwnerV1::persist_with_directory_sync(&path, &snapshot, |_| {
         Err(io::Error::other("injected directory sync failure"))
     });
-    assert!(matches!(result, Err(DurableStateError::Indeterminate(_))));
+    assert!(matches!(
+        result,
+        Err(DurableStateError::Indeterminate { snapshot_digest: Some(digest), .. })
+            if digest == Digest32::of_bytes(&encode(&snapshot).expect("encoded snapshot"))
+    ));
     assert_eq!(
         DurableStateOwnerV1::load(&path).expect("recover bytes"),
         snapshot

@@ -1,3 +1,5 @@
+> Current integration scope: the original protocol below is retained as historical research source. No model, mixed control, recovery campaign or scientific qualification was executed for this integration. The original workflow is preserved as inert data at ../main-consolidation/pred1-seven-node-source-retention/original-workflow/hepta-pred1.yml.source; it is not active. The 5,959,884-byte evidence archive remains at its exact original Git commit/path, not at this HEAD. See the historical retention index for retrieval and byte identity. NumPy is not included in the current scripts lock. The registered scientific result remains HOLD.
+
 # PRED-1: action-conditioned predictive belief
 
 This is an isolated research package based on

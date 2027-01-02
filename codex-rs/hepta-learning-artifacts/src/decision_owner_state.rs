@@ -4,6 +4,7 @@ impl DecisionCellOwnerV1 {
     pub fn commit_successor_state(
         &mut self,
     ) -> Result<StateCommitReceiptV1, DecisionCellOwnerErrorV1> {
+        self.require_durable_ready()?;
         self.ensure_live()?;
         if self.phase != DecisionCellPhaseV1::Running {
             return Err(DecisionCellOwnerErrorV1::InvalidPhase(self.phase));
@@ -38,12 +39,14 @@ impl DecisionCellOwnerV1 {
         &mut self,
         path: impl AsRef<Path>,
     ) -> Result<StateCommitReceiptV1, DecisionCellOwnerErrorV1> {
-        let expected_snapshot =
-            DurableStateOwnerV1::expected_predecessor(path.as_ref(), &self.state_owner.snapshot())?;
+        self.require_durable_ready()?;
+        let expected_snapshot = DurableStateOwnerV1::predecessor_for_snapshot(
+            path.as_ref(),
+            &self.state_owner.snapshot(),
+        )?;
         let mut candidate = self.clone();
         let receipt = candidate.commit_successor_state()?;
-        candidate.persist_state_if_digest(path, expected_snapshot)?;
-        *self = candidate;
+        self.persist_candidate(path, candidate, expected_snapshot)?;
         Ok(receipt)
     }
 
@@ -51,6 +54,7 @@ impl DecisionCellOwnerV1 {
         &self,
         expected: &CellRoleStepV1<DecisionResultV1>,
     ) -> Result<(), DecisionCellOwnerErrorV1> {
+        self.require_durable_ready()?;
         let last = self
             .last
             .as_ref()
@@ -66,6 +70,7 @@ impl DecisionCellOwnerV1 {
     pub fn recover_restart(
         &mut self,
     ) -> Result<DecisionStateRecoveryReceiptV1, DecisionCellOwnerErrorV1> {
+        self.require_durable_ready()?;
         self.ensure_live()?;
         let loaded = self
             .loaded
@@ -86,6 +91,7 @@ impl DecisionCellOwnerV1 {
     }
 
     pub fn rollback(&mut self) -> Result<DecisionRollbackReceiptV1, DecisionCellOwnerErrorV1> {
+        self.require_durable_ready()?;
         self.ensure_live()?;
         let last = self
             .last
@@ -118,16 +124,19 @@ impl DecisionCellOwnerV1 {
         &mut self,
         path: impl AsRef<Path>,
     ) -> Result<DecisionRollbackReceiptV1, DecisionCellOwnerErrorV1> {
-        let expected_snapshot =
-            DurableStateOwnerV1::expected_predecessor(path.as_ref(), &self.state_owner.snapshot())?;
+        self.require_durable_ready()?;
+        let expected_snapshot = DurableStateOwnerV1::predecessor_for_snapshot(
+            path.as_ref(),
+            &self.state_owner.snapshot(),
+        )?;
         let mut candidate = self.clone();
         let receipt = candidate.rollback()?;
-        candidate.persist_state_if_digest(path, expected_snapshot)?;
-        *self = candidate;
+        self.persist_candidate(path, candidate, expected_snapshot)?;
         Ok(receipt)
     }
 
     pub fn tombstone(&mut self) -> Result<DecisionTombstoneReceiptV1, DecisionCellOwnerErrorV1> {
+        self.require_durable_ready()?;
         if self.phase == DecisionCellPhaseV1::Tombstoned {
             return Err(DecisionCellOwnerErrorV1::Tombstoned);
         }
@@ -167,12 +176,14 @@ impl DecisionCellOwnerV1 {
         &mut self,
         path: impl AsRef<Path>,
     ) -> Result<DecisionTombstoneReceiptV1, DecisionCellOwnerErrorV1> {
-        let expected_snapshot =
-            DurableStateOwnerV1::expected_predecessor(path.as_ref(), &self.state_owner.snapshot())?;
+        self.require_durable_ready()?;
+        let expected_snapshot = DurableStateOwnerV1::predecessor_for_snapshot(
+            path.as_ref(),
+            &self.state_owner.snapshot(),
+        )?;
         let mut candidate = self.clone();
         let receipt = candidate.tombstone()?;
-        candidate.persist_state_if_digest(path, expected_snapshot)?;
-        *self = candidate;
+        self.persist_candidate(path, candidate, expected_snapshot)?;
         Ok(receipt)
     }
 }

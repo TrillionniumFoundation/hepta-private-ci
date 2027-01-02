@@ -266,7 +266,8 @@ pub(crate) fn signing_with_objective(now: u64, objective_digest: Digest32) -> Te
         signature: [0; 64],
     };
     distribution.signature = root_key.sign(&distribution.signing_bytes()?).to_bytes();
-    let activated = activate_learning_trust(&root, distribution.clone(), None, now)?;
+    let activated =
+        activate_learning_trust(&root, distribution.clone(), /*previous*/ None, now)?;
     let verifier = Arc::new(activated.verifier().clone());
     Ok(Signing {
         now,
@@ -321,7 +322,7 @@ pub(crate) fn learning_with_allocator(
             .open(path.join(name))
     };
     let binding = digest("native-ledger-binding");
-    let ledger = DurableLedger::create(create("ledger")?, binding, 64)?;
+    let ledger = DurableLedger::create(create("ledger")?, binding, /*max_records*/ 64)?;
     let writable = LedgerWitnessStore::create(create("witness")?, binding)?;
     let witness = match mode {
         WitnessMode::Writable => writable,
@@ -499,7 +500,7 @@ pub fn artifact_owner_config(
     let trust = ArtifactOwnerTrustV1 {
         registry_id: id("native-artifacts")?,
         withdrawal_scope_digest: scope,
-        minimum_registry_generation: Generation::new(1)?,
+        minimum_registry_generation: Generation::new(/*value*/ 1)?,
         genesis_predecessor_head_digest: Digest32::ZERO,
         minimum_authority_epoch: 1,
         writer_signers: vec![signer.clone()],

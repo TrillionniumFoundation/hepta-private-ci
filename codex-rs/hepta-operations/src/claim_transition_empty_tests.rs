@@ -10,12 +10,14 @@ async fn missing_exact_claim_preserves_row_and_empty_next_claim_commits_recovery
         .unwrap()
         .unwrap();
     assert_eq!(active.fence, 1);
-    // Only the fixture changes creation time to place a valid lease in the past.
-    // Production clock sampling and both transaction owners remain unchanged.
-    alter_fixture(&store, &[
-        "DROP TRIGGER cross_owner_outbox_identity_immutable",
-        "UPDATE cross_owner_outbox SET lease_until_ms = 1, created_at_ms = 0, updated_at_ms = 0",
-    ]).await;
+    // Expire the lease without changing the shared creation identity or schema.
+    alter_fixture(
+        &store,
+        &["UPDATE cross_owner_outbox
+           SET lease_until_ms = created_at_ms + 1, updated_at_ms = created_at_ms"],
+    )
+    .await;
+    tokio::time::sleep(Duration::from_millis(2)).await;
     let worker = StableId::new("worker:next").unwrap();
     let missing = StableId::new("operation:absent").unwrap();
     let before = snapshot(&store).await;
@@ -46,7 +48,7 @@ async fn missing_exact_claim_preserves_row_and_empty_next_claim_commits_recovery
     assert_eq!(actual, ("queued".to_owned(), 2, 1, None, None));
     let recovered = snapshot(&store).await;
     store.pool.close().await;
-    let reopened = DurableOperationStore::open(&directory.path().join("claims.sqlite3"))
+    let reopened = StandaloneSqliteOperationStore::open(&directory.path().join("claims.sqlite3"))
         .await
         .expect("reopen committed empty-queue recovery");
     assert_eq!(snapshot(&reopened).await, recovered);

@@ -194,7 +194,12 @@ impl AgentdState {
             .ok_or_else(|| invalid("original canonical turn deadline elapsed"))?;
         let deadline = started
             .checked_add(Duration::from_millis(remaining))
-            .ok_or_else(|| invalid("original canonical turn deadline overflowed"))?;
+            .ok_or_else(|| invalid("original canonical turn deadline overflowed"))?
+            .min(tokio::time::Instant::from_std(
+                prepared.original_run_start_deadline().map_err(|error| {
+                    invalid(&format!("original canonical monotonic deadline: {error}"))
+                })?,
+            ));
         let live = Arc::new(AtomicBool::new(true));
         let mut cancellation = WithdrawUnacknowledged {
             live: live.clone(),

@@ -59,7 +59,7 @@ impl HeptaEvidenceStore {
         transaction.commit().await.map_err(classify_sqlx_error)
     }
 
-    async fn bind_store_id_in_transaction(
+    pub(super) async fn bind_store_id_in_transaction(
         transaction: &mut Transaction<'_, Sqlite>,
         store_id: &str,
     ) -> Result<(), EvidenceError> {
@@ -103,7 +103,7 @@ impl HeptaEvidenceStore {
         Ok(snapshot)
     }
 
-    async fn recovery_snapshot_in_transaction(
+    pub(super) async fn recovery_snapshot_in_transaction(
         transaction: &mut Transaction<'_, Sqlite>,
     ) -> Result<EvidenceRecoverySnapshotV1, EvidenceError> {
         let migration_rows = sqlx::query(
@@ -236,21 +236,25 @@ impl HeptaEvidenceStore {
     }
 }
 
-fn validate_recovery_store_id(store_id: &str) -> Result<(), EvidenceError> {
+pub(super) fn validate_recovery_store_id(store_id: &str) -> Result<(), EvidenceError> {
     StableId::new(store_id.to_string()).map_err(|error| {
         EvidenceError::InvalidRecord(format!("invalid evidence recovery store id: {error}"))
     })?;
     Ok(())
 }
 
-fn empty_frontier(domain: &[u8]) -> Sha256Digest {
+pub(super) fn empty_frontier(domain: &[u8]) -> Sha256Digest {
     let mut bytes = Vec::with_capacity(domain.len() + 1);
     bytes.extend_from_slice(domain);
     bytes.push(0);
     Sha256Digest::for_bytes(&bytes)
 }
 
-fn extend_frontier(domain: &[u8], previous: &Sha256Digest, parts: &[&[u8]]) -> Sha256Digest {
+pub(super) fn extend_frontier(
+    domain: &[u8],
+    previous: &Sha256Digest,
+    parts: &[&[u8]],
+) -> Sha256Digest {
     let mut bytes = Vec::with_capacity(
         domain.len()
             + previous.as_str().len()

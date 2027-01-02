@@ -1,0 +1,65 @@
+name: Skills temporary ancestor qualification
+
+on:
+  pull_request:
+    paths:
+      - 'codex-rs/ext/skills/src/host_roots_tests.rs'
+      - 'qualification/skills-temp-marker-20261130/**'
+      - '.github/workflows/skills-temp-marker-qualification.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: skills-temp-marker-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+
+jobs:
+  actual-fixture-reproduction:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      CARGO_BUILD_JOBS: "2"
+      CARGO_INCREMENTAL: "0"
+      CARGO_PROFILE_DEV_DEBUG: "0"
+      CARGO_PROFILE_TEST_DEBUG: "0"
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Fetch exact original fixture
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: b738c187016371a60165fdf82ca2a57112f5082a
+          path: qualification-baseline-source
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: codex-rs/ext/skills/src/host_roots_tests.rs
+      - name: Bind source identity
+        env:
+          EXPECTED_SOURCE: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SOURCE"
+          git diff --exit-code
+      - uses: dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489
+        with:
+          components: clippy,rustfmt
+      - uses: taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532
+        with:
+          tool: just@1.59.0,nextest@0.9.152
+      - name: Reproduce original failure and qualify the unchanged assertion
+        run: >-
+          python3 qualification/skills-temp-marker-20261130/run_ci.py
+          --output "$RUNNER_TEMP/skills-temp-marker"
+      - name: Retain original failure and complete fixed results
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: skills-temp-marker-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/skills-temp-marker/
+          if-no-files-found: error
+          retention-days: 30

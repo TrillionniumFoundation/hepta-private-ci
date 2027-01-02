@@ -41,8 +41,7 @@ struct CaptureProvider {
 impl AgentdIntelligenceInvocationProviderV1 for CaptureProvider {
     fn build(
         &self,
-        _identity: &AgentdIdentity,
-        _record: &RunStartRecordV1,
+        _published: &crate::AgentdPublishedRunStartV1<'_>,
     ) -> Result<AgentdIntelligenceInvocationV1, AgentdError> {
         panic!("the real ObjectiveStart caller must pass published input");
     }
@@ -66,7 +65,22 @@ impl AgentdIntelligenceInvocationProviderV1 for CaptureProvider {
                     objective.publication().chain_digest,
                 ),
             });
-        let mut invocation = self.inner.build(identity, objective.record())?;
+        let published = objective.run_start_view(identity)?;
+        assert!(std::ptr::eq(published.record(), objective.record()));
+        assert!(std::ptr::eq(
+            published.publication(),
+            objective.publication()
+        ));
+        let mut different_generation = identity.clone();
+        different_generation.spawn_generation = identity
+            .spawn_generation
+            .checked_add(1)
+            .expect("fixture generation remains bounded");
+        assert!(
+            objective.run_start_view(&different_generation).is_err(),
+            "the actual published Objective must reject a different owner generation"
+        );
+        let mut invocation = self.inner.build(&published)?;
         // Only the Objective stage now comes from the real runtime. Independent
         // task utility/model/current-owner values remain the named test fixture.
         invocation.inputs.objective_envelope = objective.source().clone();
@@ -81,8 +95,7 @@ struct LegacyFailure(Arc<AtomicUsize>);
 impl AgentdIntelligenceInvocationProviderV1 for LegacyFailure {
     fn build(
         &self,
-        _identity: &AgentdIdentity,
-        _record: &RunStartRecordV1,
+        _published: &crate::AgentdPublishedRunStartV1<'_>,
     ) -> Result<AgentdIntelligenceInvocationV1, AgentdError> {
         self.0.fetch_add(1, Ordering::SeqCst);
         Err(AgentdError::Invalid(

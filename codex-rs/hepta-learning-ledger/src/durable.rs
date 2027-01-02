@@ -5,7 +5,6 @@ use std::fmt;
 use std::fs::File;
 use std::fs::TryLockError;
 use std::io;
-#[cfg(test)]
 use std::io::Read;
 use std::io::Seek;
 use std::io::SeekFrom;
@@ -28,7 +27,7 @@ use crate::durable_codec::decode_event;
 use crate::durable_codec::encode_frame;
 use crate::durable_lock::LockedFile;
 
-#[cfg(not(feature = "hia-native"))]
+#[cfg(any(not(feature = "hia-native"), unix))]
 const MAGIC: &[u8; 8] = b"HEPTLR01";
 pub(crate) const HEADER: usize = 72;
 pub(crate) const MAX_RECORDS: usize = 8192;
@@ -148,6 +147,40 @@ impl DurableLedger {
         })
     }
 
+    /// Reopen only a previously initialized, physically empty journal.
+    /// The caller must separately retain the canonical empty witness. This
+    /// entry point never repairs a tail, clears history, or creates a store.
+    pub fn recover_initialized_empty(
+        file: File,
+        binding: Digest32,
+        max_records: usize,
+    ) -> Result<Self, DurableLedgerError> {
+        validate_domain(binding, max_records)?;
+        let mut file = LockedFile::acquire(file)?;
+        if file.metadata()?.len() != HEADER as u64 {
+            return Err(DurableLedgerError::UnwitnessedTail);
+        }
+        let (core, cursor, length) = replay_frames(
+            &mut file,
+            binding,
+            max_records,
+            LedgerRecovery::Unacknowledged,
+        )?;
+        if !core.records().is_empty() || cursor != length {
+            return Err(DurableLedgerError::UnwitnessedTail);
+        }
+        file.sync_all()
+            .map_err(|_| DurableLedgerError::Indeterminate)?;
+        Ok(Self {
+            file,
+            core,
+            binding,
+            max_records,
+            durable_length: cursor,
+            poisoned: false,
+        })
+    }
+
     /// Replay complete canonical frames. Validate any external acknowledgement
     /// before repairing an incomplete final frame. Full corruption never repairs.
     /// All recovered data is synced before it becomes an exposed committed result.
@@ -175,6 +208,26 @@ impl DurableLedger {
             durable_length: cursor,
             poisoned: false,
         })
+    }
+
+    #[cfg(feature = "qualification-state-observation")]
+    pub(crate) fn bytes_for_qualification(&mut self) -> std::io::Result<Vec<u8>> {
+        self.file.bytes_for_qualification()
+    }
+
+    #[cfg(feature = "qualification-legacy-write")]
+    pub(crate) fn qualification_file_bytes(
+        &mut self,
+        maximum_bytes: u64,
+    ) -> Result<Vec<u8>, DurableLedgerError> {
+        if self.poisoned {
+            return Err(DurableLedgerError::Poisoned);
+        }
+        let bytes = self.file.qualification_bytes(maximum_bytes);
+        if matches!(&bytes, Err(DurableLedgerError::Io(_))) {
+            self.poisoned = true;
+        }
+        bytes
     }
 
     #[cfg(any(test, feature = "qualification-legacy-write"))]
@@ -344,8 +397,46 @@ fn replay_frames(
         return Err(DurableLedgerError::Capacity);
     }
     file.seek(SeekFrom::Start(0))?;
+    replay_reader(
+        &mut FileReplayReader(file),
+        binding,
+        max_records,
+        recovery,
+        length,
+    )
+}
+
+// File-backed replay retains the selected native descriptor implementation.
+// Immutable physical observations use the same parser with their own Read input.
+struct FileReplayReader<'a>(&'a mut File);
+
+impl Read for FileReplayReader<'_> {
+    fn read(&mut self, bytes: &mut [u8]) -> io::Result<usize> {
+        self.0.read(bytes)
+    }
+
+    fn read_exact(&mut self, bytes: &mut [u8]) -> io::Result<()> {
+        crate::durable_io::read_exact(self.0, bytes)
+    }
+}
+
+// Both the writer and physical reader use exactly this canonical replay.
+// The reader supplies an already bounded immutable image and never repairs it.
+fn replay_reader(
+    reader: &mut dyn Read,
+    binding: Digest32,
+    max_records: usize,
+    recovery: LedgerRecovery,
+    length: u64,
+) -> Result<(LearningLedger, u64, u64), DurableLedgerError> {
+    if length < HEADER as u64 {
+        return Err(DurableLedgerError::MissingHeader);
+    }
+    if length > MAX_BYTES {
+        return Err(DurableLedgerError::Capacity);
+    }
     let mut header = [0; HEADER];
-    crate::durable_io::read_exact(file, &mut header)?;
+    reader.read_exact(&mut header)?;
     #[cfg(feature = "hia-native")]
     crate::durable_codec::validate_header_v1(binding, &header)?;
     #[cfg(not(feature = "hia-native"))]
@@ -364,7 +455,7 @@ fn replay_frames(
             break;
         }
         let mut prefix = [0; 8];
-        crate::durable_io::read_exact(file, &mut prefix)?;
+        reader.read_exact(&mut prefix)?;
         #[cfg(feature = "hia-native")]
         let size = crate::durable_codec::frame_size(&prefix, false)?;
         #[cfg(not(feature = "hia-native"))]
@@ -393,7 +484,7 @@ fn replay_frames(
         }
         let mut frame = vec![0; total];
         frame[..8].copy_from_slice(&prefix);
-        crate::durable_io::read_exact(file, &mut frame[8..])?;
+        reader.read_exact(&mut frame[8..])?;
         #[cfg(feature = "hia-native")]
         let checksum_matches = crate::durable_codec::checksum_matches(&frame)?;
         #[cfg(not(feature = "hia-native"))]
@@ -465,3 +556,22 @@ mod current;
 #[cfg(test)]
 #[path = "durable_current_tests.rs"]
 mod current_tests;
+
+#[cfg(unix)]
+#[path = "durable_read_only.rs"]
+mod read_only;
+
+#[cfg(unix)]
+pub use read_only::LedgerReadOnlyCutV1;
+#[cfg(unix)]
+pub use read_only::LedgerReadOnlyObservationV1;
+#[cfg(unix)]
+pub use read_only::ReadOnlyLedgerViewV1;
+
+#[cfg(unix)]
+#[path = "durable_read_data.rs"]
+mod read_data;
+#[cfg(unix)]
+pub use read_data::decode_readonly_ledger_data_v1;
+#[cfg(unix)]
+pub use read_data::encode_readonly_ledger_data_v1;

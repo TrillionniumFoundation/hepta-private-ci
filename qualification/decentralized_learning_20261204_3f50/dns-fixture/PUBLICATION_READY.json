@@ -1,0 +1,141 @@
+{
+  "schema": "dns-fixture-publication-ready-v1",
+  "suggested_branch": "fix/network-policy-dns-fixtures-3f50",
+  "intended_operation": "Research branch only; no PR or CI claim.",
+  "base_commit": "494689d10dde0883f9140b9ed6c42f1c97833fac",
+  "files": [
+    {
+      "path": "codex-rs/network-proxy/src/mitm_tests.rs",
+      "git_mode": "100644",
+      "before_git_blob": "f800d38dccb89bc785d14b05aab981bda18c2594",
+      "before_sha256": "71f8d3b84deae41f14367a4a9fcd6fbcf74c288b5a50e1c6472b2753f2dc4013",
+      "before_size": 15440,
+      "git_blob": "8c69ae1967f526d0a9ac61b0f565868524344655",
+      "sha256": "7f1bb3ffa24928d2d457922cd60147e9b04e1e11a8de51940b0a7a10660e6e76",
+      "size": 15816
+    }
+  ],
+  "qualification": {
+    "input_count": 2168,
+    "canonical_sha256": "803803e9eb940cff041ef413e377a07c394e6ebb166968d2dd13bb3ea59194f5",
+    "full_suite": {
+      "distinct_pass_names": 220,
+      "pass": 220,
+      "required_changed_functions": [
+        "mitm_policy_blocks_disallowed_method_and_records_telemetry",
+        "mitm_policy_blocks_hook_miss_for_hooked_host_and_records_telemetry_in_full_mode",
+        "mitm_policy_blocks_matching_hooked_write_in_limited_mode"
+      ],
+      "required_retained_functions": [
+        "mitm_policy_allows_matching_hooked_write_in_full_mode",
+        "mitm_policy_blocks_encoded_path_traversal_for_repository_allowlist",
+        "mitm_policy_rechecks_local_private_target_after_connect",
+        "mitm_policy_rejects_host_mismatch",
+        "tls_prefix_detection_accumulates_fragmented_reads"
+      ],
+      "run": 220,
+      "skip": 0
+    },
+    "phases": [
+      {
+        "cgroup_cpu_seconds": 0.986279,
+        "command": [
+          "just",
+          "fmt",
+          "--base",
+          "910e006ca7f316440c14524a98fdce7d0006dacb"
+        ],
+        "elapsed_seconds": 0.40172583400271833,
+        "exit_code": 0,
+        "log_sha256": {
+          "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "peak_memory_bytes": 78360576,
+        "phase": "fmt-initial",
+        "receipt_sha256": "e42abde0de685d099a1a20cbe5ba054e59c6c0492bca0b60080632c78c6537bd",
+        "run_directory": "01-fmt-initial"
+      },
+      {
+        "cgroup_cpu_seconds": 556.199851,
+        "command": [
+          "just",
+          "test",
+          "-p",
+          "codex-network-proxy",
+          "--offline",
+          "--test-threads",
+          "2"
+        ],
+        "elapsed_seconds": 564.7746508140117,
+        "exit_code": 0,
+        "log_sha256": {
+          "stderr.log": "deb2d0277581a90a648243a2a35845a52199f1d7208fcd9e38780aec278f0358",
+          "stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "peak_memory_bytes": 2091929600,
+        "phase": "test-network-proxy",
+        "receipt_sha256": "8405518d4ff05bc55ce41b457841e87ac754debcad8b0697d9eeef3b1350eab9",
+        "run_directory": "02-test-network-proxy"
+      },
+      {
+        "cgroup_cpu_seconds": 417.955844,
+        "command": [
+          "just",
+          "fix",
+          "-p",
+          "codex-network-proxy",
+          "--offline"
+        ],
+        "elapsed_seconds": 420.3525582968723,
+        "exit_code": 0,
+        "log_sha256": {
+          "stderr.log": "3496418fa2539697c917b8d5047db72d03fdd2eeb0dbaedd56d2bbc11f5ffedb",
+          "stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "peak_memory_bytes": 1553276928,
+        "phase": "fix",
+        "receipt_sha256": "6fe7a3617bea492beb054db247e7c4cdfb2e7ed78e42819f3a3834c82d0e8a50",
+        "run_directory": "03-fix"
+      },
+      {
+        "cgroup_cpu_seconds": 1.13538,
+        "command": [
+          "just",
+          "fmt",
+          "--base",
+          "910e006ca7f316440c14524a98fdce7d0006dacb"
+        ],
+        "elapsed_seconds": 0.6315239118412137,
+        "exit_code": 0,
+        "log_sha256": {
+          "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "peak_memory_bytes": 45834240,
+        "phase": "fmt-final",
+        "receipt_sha256": "619cab8b33b15a88b057064bf1a0d631ecf76c998105fdd969006b4da856072d",
+        "run_directory": "04-fmt-final"
+      }
+    ],
+    "total_command_wall_seconds": 986.1604588567279,
+    "total_command_cgroup_cpu_seconds": 976.277354,
+    "peak_memory_bytes": 2091929600,
+    "final_source_equal_to_tested_source": true,
+    "tests_rerun_after_fix_fmt": false,
+    "derived_baseline_is_not_upstream_head": "910e006ca7f316440c14524a98fdce7d0006dacb"
+  },
+  "archive": {
+    "archive": "/home/qian-qi/hepta-network-policy-fixture-native-3f50-evidence-v1/dns-qualified-v1.tar.gz",
+    "bytes": 2301064,
+    "final_source_freeze_sha256": "b64e1eae51dcfbf16a318b1f8e5f30da880ba2ae6c12fbe413ce0fc89e13e153",
+    "manifest_sha256": "1e96005ac97871b2e45128885089b3bf339ca59f74c94dbb72d89450e08c527f",
+    "members": 46,
+    "packaging_seconds": 0.497267585946247,
+    "sha256": "0f50a69e3594a64c72ed7a3a1068317831d0a82ca36868eeb1cb37823b421c41",
+    "summary": "/home/qian-qi/hepta-network-policy-fixture-native-3f50-evidence-v1/qualified-package-v1/NATIVE_SUMMARY.json",
+    "summary_sha256": "5b1be29f67d812df443be9f8407e88bffd9759a5a9895e06fb585a70f11811b6"
+  },
+  "original_fix_timeout_retained": "Original start MCP timeout without ID remains unknown. Exact original request/key reconciliation produced observed job1a23f8ac9da-e37d-7d78/reused=false; no new key and create-only 03-fix guard.",
+  "source_scope": "Three deterministic public-DNS fixture setups; production policy and existing assertions/private-target negative control unchanged."
+}

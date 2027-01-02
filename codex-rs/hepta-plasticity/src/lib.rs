@@ -15,6 +15,7 @@ pub mod coverage_v1;
 mod durable_registry;
 mod generator_v3;
 mod legacy;
+mod memory_budget;
 mod parameter_mutation_policy_v1;
 mod parameter_v2;
 mod registry;
@@ -71,6 +72,15 @@ pub use generator_v3::generator_coverage_signing_payload_v1;
 pub use generator_v3::parameter_generator_signing_payload_v3;
 pub use generator_v3::verify_generated_parameter_candidates_v3;
 pub use generator_v3::verify_generator_coverage_receipt_v1;
+pub use memory_budget::MemoryStructureBudgetErrorV1;
+pub use memory_budget::MemoryStructureBudgetV1;
+pub use memory_budget::MemoryStructureCostV1;
+pub use memory_budget::MemoryStructureDecisionV1;
+pub use memory_budget::MemoryStructureKeepReasonV1;
+pub use memory_budget::MemoryStructureMeasurementV1;
+pub use memory_budget::MemoryStructureRoleV1;
+pub use memory_budget::evaluate_memory_structure_v1;
+pub use memory_budget::propose_memory_structure_v1;
 pub use parameter_mutation_policy_v1::ParameterMutationPolicyErrorV1;
 pub use parameter_mutation_policy_v1::ParameterMutationPolicyV1;
 pub use parameter_mutation_policy_v1::ParameterMutationRuleV1;
@@ -208,3 +218,27 @@ mod tests;
 #[cfg(test)]
 #[path = "cell_split_topology_tests.rs"]
 mod cell_split_topology_tests;
+
+#[cfg(test)]
+mod robustness_tests;
+
+mod parameter_admission_v1;
+mod parameter_material_wire;
+mod parameter_materials;
+mod parameter_profile_wire_v3;
+pub use parameter_admission_v1::PlasticityAdmissionEvidenceV1;
+pub use parameter_admission_v1::no_change_disposition_signing_payload_v1;
+pub use parameter_admission_v1::plasticity_admission_signing_payload_v1;
+pub use parameter_material_wire::ParameterMaterialCodecErrorV1;
+pub use parameter_materials::MAX_PARAMETER_ROLE_MATERIAL_BYTES_V1;
+pub use parameter_materials::decode_parameter_generator_profile_body_prefix_v3;
+pub use parameter_materials::decode_plasticity_admission_body_prefix_v1;
+pub use parameter_materials::decode_untrusted_parameter_generator_profile_v3;
+pub use parameter_materials::decode_untrusted_plasticity_admission_v1;
+pub use parameter_materials::encode_parameter_generator_profile_body_v3;
+pub use parameter_materials::encode_plasticity_admission_body_v1;
+pub use parameter_materials::encode_untrusted_parameter_generator_profile_v3;
+pub use parameter_materials::encode_untrusted_plasticity_admission_v1;
+
+pub use parameter_admission_v1::ParameterAdmissionBindingErrorV1;
+pub use parameter_admission_v1::validate_parameter_admission_binding_v1;

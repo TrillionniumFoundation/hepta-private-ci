@@ -26,7 +26,6 @@ use core_test_support::responses;
 use core_test_support::skip_if_remote;
 use pretty_assertions::assert_eq;
 use serde_json::json;
-use tempfile::TempDir;
 use tokio::time::timeout;
 use wiremock::Mock;
 use wiremock::MockServer;
@@ -85,7 +84,7 @@ async fn standalone_image_generation_returns_saved_path_hint_to_model() -> Resul
     )
     .await;
 
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     create_config_toml(codex_home.path(), &server.uri(), ImagegenTestMode::Direct)?;
     write_chatgpt_auth(
         codex_home.path(),
@@ -212,7 +211,7 @@ async fn transparent_image_preserves_output_metadata_and_persisted_history() -> 
     )
     .await;
 
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     create_config_toml(codex_home.path(), &server.uri(), ImagegenTestMode::Direct)?;
     write_chatgpt_auth(
         codex_home.path(),
@@ -323,7 +322,7 @@ async fn automatic_image_background_preserves_unknown_transparency() -> Result<(
     )
     .await;
 
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     create_config_toml(codex_home.path(), &server.uri(), ImagegenTestMode::Direct)?;
     write_chatgpt_auth(
         codex_home.path(),
@@ -390,7 +389,7 @@ async fn standalone_image_generation_failure_emits_terminal_item() -> Result<()>
     )
     .await;
 
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     create_config_toml(codex_home.path(), &server.uri(), ImagegenTestMode::Direct)?;
     write_chatgpt_auth(
         codex_home.path(),
@@ -488,7 +487,7 @@ async fn image_generation_usage_limit_preserves_correlated_failure_metadata() ->
     )
     .await;
 
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     create_config_toml(codex_home.path(), &server.uri(), ImagegenTestMode::Direct)?;
     write_chatgpt_auth(
         codex_home.path(),
@@ -651,7 +650,7 @@ async fn standalone_image_generation_is_exposed_in_code_mode_only() -> Result<()
     )
     .await;
 
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     create_config_toml(
         codex_home.path(),
         &server.uri(),
@@ -716,7 +715,7 @@ generatedImage(result);
     )
     .await;
 
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     create_config_toml(
         codex_home.path(),
         &server.uri(),
@@ -784,7 +783,7 @@ async fn run_image_edit_test(
     let server = responses::start_mock_server().await;
     mount_image_edit_response(&server).await;
 
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let (arguments, input) = input(codex_home.path())?;
     let response_mock = responses::mount_sse_sequence(
         &server,

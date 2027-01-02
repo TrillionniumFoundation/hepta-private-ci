@@ -38,8 +38,13 @@ fn setup_helper_embeds_as_invoker_manifest() -> Result<()> {
     }
     let setup_executable = codex_utils_cargo_bin::cargo_bin("codex-windows-sandbox-setup")
         .context("locate the Windows sandbox setup executable")?;
-    std::fs::metadata(&setup_executable)
+    let setup_metadata = std::fs::metadata(&setup_executable)
         .with_context(|| format!("find setup helper {}", setup_executable.display()))?;
+    anyhow::ensure!(
+        setup_executable.is_absolute() && setup_metadata.is_file(),
+        "declared helper runfile is not an existing absolute regular file: {}",
+        setup_executable.display()
+    );
     let setup_path = setup_executable
         .as_os_str()
         .encode_wide()

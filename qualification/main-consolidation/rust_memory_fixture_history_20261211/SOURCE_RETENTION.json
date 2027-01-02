@@ -1,0 +1,931 @@
+{
+  "schema": "hepta.cohort2941.memory-four-complete-source-retention.v2",
+  "status": "FULL_SOURCE_HISTORY_AND_SCOPED_NATIVE_QUALIFICATION_PASSED",
+  "native_selection": {
+    "discovered_library_tests": 102,
+    "selected": 2,
+    "filtered_out": 100,
+    "selected_skipped": 0
+  },
+  "native_junit_log_source_identity": {
+    "path": "/home/qian-qi/hepta-private-ci-cohort2941-memory-7e588/evidence/junit-log-source-identity-review.json",
+    "bytes": 930,
+    "sha256": "70081e794a22cc974160eb250998c91f11ae1430ed22c6cf6861642c577f21b7",
+    "actual_uuid": "f02b17ce-7d25-433f-aef7-8a67d1c58c73",
+    "uuid_present_in_actual_log": true,
+    "source_unchanged": true,
+    "no_failure_retry_or_skip_case_children": true
+  },
+  "source_base": "da3cb953421ef389cccd277dd7686ae5f78c8d42",
+  "source_codex_tree": "e1a839698ecbbe860d3d8b21611d70ab2a25e330",
+  "latest_observed_publication": "bf81a12cb4cbe3cf234299da5cc0898437e1b229",
+  "current_comparison": {
+    "base": "da3cb953421ef389cccd277dd7686ae5f78c8d42",
+    "donor": "dc28e90b782590d296f862d4e485a53b7c22ee68",
+    "ahead_by": 4,
+    "total_commits": 4,
+    "merge_base": "feeaab8c6c280d350ffe8adc3f93e9fa8cb0b57b",
+    "base_parents": [
+      "bf81a12cb4cbe3cf234299da5cc0898437e1b229",
+      "37d108ccb5251d2851911c081c58c652fc384683"
+    ],
+    "complete_new_nodes": [
+      "dc28e90b782590d296f862d4e485a53b7c22ee68",
+      "f08030456e66d4e45776cda35e1dc288aee119b3",
+      "4a134640b4046e1a07f324e6d540557f57bbd462",
+      "24ebb3e0ce001e384f28430619a2b5d6c4cf954e"
+    ]
+  },
+  "original_commits": [
+    {
+      "sha": "24ebb3e0ce001e384f28430619a2b5d6c4cf954e",
+      "parents": [
+        "feeaab8c6c280d350ffe8adc3f93e9fa8cb0b57b",
+        "37d108ccb5251d2851911c081c58c652fc384683"
+      ],
+      "tree": "fca83392e38c79ff60cb36b3cd4c80c79e6c17c9",
+      "message": "fix(ci): integrate upstream CLI owner and native Memory regressions",
+      "stats": {
+        "total": 10158,
+        "additions": 5168,
+        "deletions": 4990
+      },
+      "file_count": 7,
+      "files": [
+        {
+          "path": ".github/workflows/hepta-windows-federation-revoke.yml",
+          "sha": "4a16da2cf2319eb0e981ae76b584626e1d83c4c2",
+          "status": "added",
+          "additions": 162,
+          "deletions": 0,
+          "changes": 162,
+          "patch_available": true,
+          "patch_bytes": 7101
+        },
+        {
+          "path": "codex-rs/cli/src/hepta.rs",
+          "sha": "0831917cf5a2c3f4a3b587da0f85920bd184f6b3",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "patch_available": true,
+          "patch_bytes": 95
+        },
+        {
+          "path": "codex-rs/cli/src/lib.rs",
+          "sha": "cfe2d172e7baef7d3b23b7b0638ee71115429a71",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 0,
+          "changes": 2,
+          "patch_available": true,
+          "patch_bytes": 118
+        },
+        {
+          "path": "codex-rs/cli/src/main.rs",
+          "sha": "0831917cf5a2c3f4a3b587da0f85920bd184f6b3",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 4983,
+          "changes": 4984,
+          "patch_available": false,
+          "patch_bytes": 0
+        },
+        {
+          "path": "codex-rs/cli/src/main_impl.rs",
+          "sha": "1bd3eb0bfb183f6a436ba56220906f91b49f0679",
+          "status": "added",
+          "additions": 4983,
+          "deletions": 0,
+          "changes": 4983,
+          "patch_available": false,
+          "patch_bytes": 0
+        },
+        {
+          "path": "codex-rs/ext/hepta-memory/src/cognitive/federation.rs",
+          "sha": "14d59c4c206d0a57f8616eaf6431bf061ced8517",
+          "status": "modified",
+          "additions": 14,
+          "deletions": 1,
+          "changes": 15,
+          "patch_available": true,
+          "patch_bytes": 2039
+        },
+        {
+          "path": "codex-rs/hepta-memory/src/cognitive_schema_tests.rs",
+          "sha": "825a37ef501ad4715fbcdc24cae92763520b2070",
+          "status": "modified",
+          "additions": 5,
+          "deletions": 5,
+          "changes": 10,
+          "patch_available": true,
+          "patch_bytes": 827
+        }
+      ]
+    },
+    {
+      "sha": "4a134640b4046e1a07f324e6d540557f57bbd462",
+      "parents": [
+        "24ebb3e0ce001e384f28430619a2b5d6c4cf954e"
+      ],
+      "tree": "5e891f6f36c706083ee05a730c9147481a1d3b3a",
+      "message": "fix(memory): unblock native regression gates and optional Bazel binaries\n\nInstall the Linux D-Bus build prerequisites for the existing Memory regression\nworkflow and scope Unix-only recovery helpers to their existing callers.\nRemove the unused federation digest helper and import without changing tests.\nReturn NotFound for undeclared optional binaries in a Bazel runfiles environment;\npreserve declared paths and the Cargo fallback, with isolated child regressions.\n\nDraft only. Native qualification belongs to this commit's own CI results.\nProduction remains SHADOW_ONLY / DENY_ALL / HOLD_NO_GO.",
+      "stats": {
+        "total": 249,
+        "additions": 242,
+        "deletions": 7
+      },
+      "file_count": 5,
+      "files": [
+        {
+          "path": ".github/workflows/hepta-windows-federation-revoke.yml",
+          "sha": "392a4cbc6fc5ddd73d67edfa328648170e2f9bd6",
+          "status": "modified",
+          "additions": 7,
+          "deletions": 0,
+          "changes": 7,
+          "patch_available": true,
+          "patch_bytes": 527
+        },
+        {
+          "path": "codex-rs/ext/hepta-memory/src/cognitive/federation.rs",
+          "sha": "96e5482c38c73116a3bc4d3eb09c69a04b065a20",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 7,
+          "changes": 7,
+          "patch_available": true,
+          "patch_bytes": 736
+        },
+        {
+          "path": "codex-rs/hepta-memory/src/cognitive_store_recovery_tests.rs",
+          "sha": "b7a9683a0091475353a4cd079957d851fdb73fb3",
+          "status": "modified",
+          "additions": 10,
+          "deletions": 0,
+          "changes": 10,
+          "patch_available": true,
+          "patch_bytes": 1449
+        },
+        {
+          "path": "codex-rs/utils/cargo-bin/src/lib.rs",
+          "sha": "5f96d2be21f1b5e15f5e5794ed0966cd18ae2cd6",
+          "status": "modified",
+          "additions": 10,
+          "deletions": 0,
+          "changes": 10,
+          "patch_available": true,
+          "patch_bytes": 763
+        },
+        {
+          "path": "codex-rs/utils/cargo-bin/tests/cargo_bin.rs",
+          "sha": "1019762f97e4fa60b2f650e7f2c9172874b548d0",
+          "status": "added",
+          "additions": 215,
+          "deletions": 0,
+          "changes": 215,
+          "patch_available": true,
+          "patch_bytes": 9193
+        }
+      ]
+    },
+    {
+      "sha": "f08030456e66d4e45776cda35e1dc288aee119b3",
+      "parents": [
+        "4a134640b4046e1a07f324e6d540557f57bbd462"
+      ],
+      "tree": "70f47c9533b0498ee9dd612a2494c11c08a43c99",
+      "message": "fix(memory): scope unused convenience constructor to tests\n\nMemory native qualification on exact HEAD 4a134640 fails Linux and Windows strict dead-code at cognitive/mod.rs:274. Production uses new_with_mutation; tests invoke new. Keep the existing test helper available only in test builds without relaxing warnings or changing runtime behavior.\n\nDraft only; require fresh exact-HEAD CI receipts. Keep DENY_ALL / HOLD_NO_GO.",
+      "stats": {
+        "total": 1,
+        "additions": 1,
+        "deletions": 0
+      },
+      "file_count": 1,
+      "files": [
+        {
+          "path": "codex-rs/ext/hepta-memory/src/cognitive/mod.rs",
+          "sha": "91c3baa7792a9a00258ff55fb10c3bf8738b5538",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "patch_available": true,
+          "patch_bytes": 230
+        }
+      ]
+    },
+    {
+      "sha": "dc28e90b782590d296f862d4e485a53b7c22ee68",
+      "parents": [
+        "f08030456e66d4e45776cda35e1dc288aee119b3"
+      ],
+      "tree": "abe47a9cfa79aa56f6df702c1ef8a1b8bae4c3f1",
+      "message": "test(memory): keep fail-fast final-use fixtures without strict Clippy expects\n\nExact HEAD f0803045 Memory P0 Ubuntu qualification failed 16 deny(expect_used) diagnostics in production_writer.rs test-only helper functions. Preserve fail-fast assertions with a single contextual fixture matcher; no production dispatch/authority change, lint suppression or gate changes.\n\nDraft only; require new exact-HEAD Memory, fmt, Clippy, cargo-deny and blocking-ci receipts. DENY_ALL / HOLD_NO_GO.",
+      "stats": {
+        "total": 82,
+        "additions": 48,
+        "deletions": 34
+      },
+      "file_count": 1,
+      "files": [
+        {
+          "path": "codex-rs/hepta-memory/src/production_writer.rs",
+          "sha": "4e213ed2d534b610e168188b600ed834bf42e26f",
+          "status": "modified",
+          "additions": 48,
+          "deletions": 34,
+          "changes": 82,
+          "patch_available": true,
+          "patch_bytes": 5087
+        }
+      ]
+    }
+  ],
+  "complete_new_nodes_after_dependencies": {
+    "dc28e90b782590d296f862d4e485a53b7c22ee68": [
+      "f08030456e66d4e45776cda35e1dc288aee119b3"
+    ],
+    "f08030456e66d4e45776cda35e1dc288aee119b3": [
+      "4a134640b4046e1a07f324e6d540557f57bbd462"
+    ],
+    "4a134640b4046e1a07f324e6d540557f57bbd462": [
+      "24ebb3e0ce001e384f28430619a2b5d6c4cf954e"
+    ],
+    "24ebb3e0ce001e384f28430619a2b5d6c4cf954e": [
+      "feeaab8c6c280d350ffe8adc3f93e9fa8cb0b57b",
+      "37d108ccb5251d2851911c081c58c652fc384683"
+    ]
+  },
+  "required_history_dependencies": [
+    "feeaab8c6c280d350ffe8adc3f93e9fa8cb0b57b",
+    "37d108ccb5251d2851911c081c58c652fc384683"
+  ],
+  "complete_new_node_count_after_dependencies": 4,
+  "protected_union": {
+    "path": "/home/qq/hepta-private-ci-audit-7e588/frozen-protected-union-v5.json",
+    "bytes": 86389,
+    "sha256": "c94283cf2ba56f3039339c3e9b4cce8f2651b86a5f21dbddd0567244c8055cac",
+    "count": 2009,
+    "complete_new_node_intersection": []
+  },
+  "protected_ref_count": 993,
+  "protected_ref_overlap": [],
+  "live_refs": [
+    {
+      "ref": "refs/heads/codex/ci-memory-p0-dbus-native-20261019",
+      "sha": "24ebb3e0ce001e384f28430619a2b5d6c4cf954e",
+      "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/refs/heads/codex/ci-memory-p0-dbus-native-20261019"
+    },
+    {
+      "ref": "refs/heads/codex/ci-memory-p0-strict-clippy-20261019",
+      "sha": "4a134640b4046e1a07f324e6d540557f57bbd462",
+      "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/refs/heads/codex/ci-memory-p0-strict-clippy-20261019"
+    },
+    {
+      "ref": "refs/heads/codex/ci-memory-p0-strict-clippy-fixtures-20261019",
+      "sha": "4a134640b4046e1a07f324e6d540557f57bbd462",
+      "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/refs/heads/codex/ci-memory-p0-strict-clippy-fixtures-20261019"
+    },
+    {
+      "ref": "refs/heads/codex/ci-memory-windows-deadcode-20261019",
+      "sha": "24ebb3e0ce001e384f28430619a2b5d6c4cf954e",
+      "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/refs/heads/codex/ci-memory-windows-deadcode-20261019"
+    },
+    {
+      "ref": "refs/heads/dot/p0-memory-cognitive-test-constructor-20261019",
+      "sha": "4a134640b4046e1a07f324e6d540557f57bbd462",
+      "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/refs/heads/dot/p0-memory-cognitive-test-constructor-20261019"
+    },
+    {
+      "ref": "refs/heads/fix/p0-windows-fences-convergence-bd81a8e1e601",
+      "sha": "dc28e90b782590d296f862d4e485a53b7c22ee68",
+      "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/refs/heads/fix/p0-windows-fences-convergence-bd81a8e1e601"
+    },
+    {
+      "ref": "refs/heads/fix/windows-memory-native-clippy-20261019-0755",
+      "sha": "24ebb3e0ce001e384f28430619a2b5d6c4cf954e",
+      "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/refs/heads/fix/windows-memory-native-clippy-20261019-0755"
+    }
+  ],
+  "source_inventory": {
+    "changed_path_occurrences": 14,
+    "distinct_paths": 12,
+    "rust_paths": 11,
+    "workflow_paths": 1,
+    "workflow_versions": 2
+  },
+  "exact_current_path_binding": {
+    "base": "4e3475f384ac8c5ae7d0aedf33dcd5dc47d13d96",
+    "codex_rs_tree": "e1a839698ecbbe860d3d8b21611d70ab2a25e330",
+    "all_seven_different_paths_match_reviewed_a059_blobs": true,
+    "entries": [
+      {
+        "path": "codex-rs/hepta-memory/src/cognitive_schema_tests.rs",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "589f322fb9e85ece7898fbc9fd1d77d6c4fa0f9d",
+        "size": 6590,
+        "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/589f322fb9e85ece7898fbc9fd1d77d6c4fa0f9d"
+      },
+      {
+        "path": "codex-rs/hepta-memory/src/cognitive_store_recovery_tests.rs",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "de6299899119f748aa78a005052e0e51e2ce1e90",
+        "size": 20854,
+        "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/de6299899119f748aa78a005052e0e51e2ce1e90"
+      },
+      {
+        "path": "codex-rs/hepta-memory/src/production_writer.rs",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "7173bb0578146ddab17239b01d8b614013d18f3c",
+        "size": 158017,
+        "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/7173bb0578146ddab17239b01d8b614013d18f3c"
+      },
+      {
+        "path": "codex-rs/ext/hepta-memory/src/cognitive/federation.rs",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ebcccf3a6d5d32b451ef42b3ffa9086253c3de80",
+        "size": 60353,
+        "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/ebcccf3a6d5d32b451ef42b3ffa9086253c3de80"
+      },
+      {
+        "path": "codex-rs/ext/hepta-memory/src/cognitive/mod.rs",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "db3dba13defba49f73a5006c8dafdd4e714b4c7f",
+        "size": 34069,
+        "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/db3dba13defba49f73a5006c8dafdd4e714b4c7f"
+      },
+      {
+        "path": "codex-rs/utils/cargo-bin/src/lib.rs",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c180a3e2c01b555ba96c9a87f8354ef9d0c38d3e",
+        "size": 8343,
+        "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/c180a3e2c01b555ba96c9a87f8354ef9d0c38d3e"
+      },
+      {
+        "path": "codex-rs/utils/cargo-bin/tests/cargo_bin.rs",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "492c812b2ba3fe701f28dff760532dd8b42680c0",
+        "size": 11420,
+        "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/492c812b2ba3fe701f28dff760532dd8b42680c0"
+      }
+    ],
+    "source_reviewed_current_matrix_sha256": "eed95eebd27d75c27352fbd4821bb4c984de2621e423a466ea801061d2891166"
+  },
+  "inherited_cli_dispositions": [
+    {
+      "path": "codex-rs/cli/src/hepta.rs",
+      "mode": "100644",
+      "current_git_blob": "ffa7ff0fe18de77608e1402b364e20dd80c3b8a3",
+      "bytes": 755,
+      "original_git_blob": "0831917cf5a2c3f4a3b587da0f85920bd184f6b3",
+      "disposition": "Preserve current direct shared include, exact recursion limit, explanatory comments and additive root-level regression test; full 755-byte current wrapper was read."
+    },
+    {
+      "path": "codex-rs/cli/src/lib.rs",
+      "mode": "100644",
+      "current_git_blob": "cfe2d172e7baef7d3b23b7b0638ee71115429a71",
+      "bytes": 6178,
+      "original_git_blob": "cfe2d172e7baef7d3b23b7b0638ee71115429a71",
+      "disposition": "Complete original Git blob is exactly present in current source."
+    },
+    {
+      "path": "codex-rs/cli/src/main.rs",
+      "mode": "100644",
+      "current_git_blob": "0831917cf5a2c3f4a3b587da0f85920bd184f6b3",
+      "bytes": 55,
+      "original_git_blob": "0831917cf5a2c3f4a3b587da0f85920bd184f6b3",
+      "disposition": "Complete original Git blob is exactly present in current source."
+    },
+    {
+      "path": "codex-rs/cli/src/main_impl.rs",
+      "mode": "100644",
+      "current_git_blob": "1bd3eb0bfb183f6a436ba56220906f91b49f0679",
+      "bytes": 176978,
+      "original_git_blob": "1bd3eb0bfb183f6a436ba56220906f91b49f0679",
+      "disposition": "Complete original Git blob is exactly present in current source."
+    }
+  ],
+  "inherited_cli_complete_ledger": {
+    "git_blob": "c1189265238c69639b3654dc513fa4b8aa751305",
+    "sha256": "c31bcad42c08192458905a928357096a582af1b70fa2aebbd450f161296752f9",
+    "bytes": 6708,
+    "source_file": "/home/qian-qi/hepta-private-ci-cohort2941-restart-7e588/evidence/cli37-source-retention-ledger.json"
+  },
+  "seven_full_diff_reviews": [
+    {
+      "path": "codex-rs/ext/hepta-memory/src/cognitive/federation.rs",
+      "donor": {
+        "bytes": 55280,
+        "git_blob": "96e5482c38c73116a3bc4d3eb09c69a04b065a20",
+        "sha256": "b010ea07e228a52390261d50ca1297ed56b7862f1298d3f70ea1945b4663ba68"
+      },
+      "current": {
+        "bytes": 60353,
+        "git_blob": "ebcccf3a6d5d32b451ef42b3ffa9086253c3de80",
+        "sha256": "343f3e65ee2bdf13c8e39fb868bcfd781ccec80acc5db5c122db7006ba78af18"
+      },
+      "exact": false,
+      "diff_identity": {
+        "bytes": 11789,
+        "git_blob": "77e5248adc68124f50cf599a799a86598809344c",
+        "sha256": "28fd0e5eecaf14d5694f1b42677f1a275494fa8a0fa7de27d03885232633590f"
+      },
+      "diff_file": "/home/qian-qi/hepta-private-ci-cohort2941-restart-7e588/evidence/memory-four-source-review/0-federation.rs.diff",
+      "semantic_disposition": {
+        "path": "codex-rs/ext/hepta-memory/src/cognitive/federation.rs",
+        "decision": "Keep current source",
+        "original_effect": "The canonical fleet root, PathUri round trip, absolute workspace assertion and the same grant/workspace identity at physical send remain. The unused digest helper and import removed by the original follow-up remain absent.",
+        "current_contract": "Current V4 attachment, partial-peer and memory-validity-at-final-use behavior, including current owner and capability revalidation, stays in place. The older V3 implementation is not restored.",
+        "new_source_required": false
+      },
+      "full_diff_read": true
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/cognitive_schema_tests.rs",
+      "donor": {
+        "bytes": 2248,
+        "git_blob": "825a37ef501ad4715fbcdc24cae92763520b2070",
+        "sha256": "2a88ac31b51b4e6bfbed94f4aa7619a37cd6bc04c189c2f80f025e8ef86ce4a6"
+      },
+      "current": {
+        "bytes": 6590,
+        "git_blob": "589f322fb9e85ece7898fbc9fd1d77d6c4fa0f9d",
+        "sha256": "9d682b69bba3ecd0127446e308c1e89cfffd65a81d58f96704227ac83992be60"
+      },
+      "exact": false,
+      "diff_identity": {
+        "bytes": 5718,
+        "git_blob": "3e0a27e24b4d1a5f874fe85fd739457e8811fea5",
+        "sha256": "22236cacf721b7bc7c76020c2abea8fc57bb2bf2895e4a0f16ff489abb4641cd"
+      },
+      "diff_file": "/home/qian-qi/hepta-private-ci-cohort2941-restart-7e588/evidence/memory-four-source-review/1-cognitive_schema_tests.rs.diff",
+      "semantic_disposition": {
+        "path": "codex-rs/hepta-memory/src/cognitive_schema_tests.rs",
+        "decision": "Keep current source",
+        "original_effect": "The original independent durable SQLite file fixture and its schema assertions remain. Current code also canonicalizes the home and tests bounded lookup selection.",
+        "constructor_equivalence": "SqliteConfig::new_for_testing directly calls from_sqlite_home with the identical AbsolutePathBuf, and from_sqlite_home directly stores that value; both current constructor bodies were read.",
+        "new_source_required": false
+      },
+      "full_diff_read": true
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/cognitive_store_recovery_tests.rs",
+      "donor": {
+        "bytes": 19834,
+        "git_blob": "b7a9683a0091475353a4cd079957d851fdb73fb3",
+        "sha256": "9b4c1214eba99de021675145e24c051d5ea03c3c85449fac1be09e4a32144152"
+      },
+      "current": {
+        "bytes": 20854,
+        "git_blob": "de6299899119f748aa78a005052e0e51e2ce1e90",
+        "sha256": "4e140ae806e7208df35ad577032dc6d058de11bff3806e76b7cfbaaba618fb62"
+      },
+      "exact": false,
+      "diff_identity": {
+        "bytes": 4425,
+        "git_blob": "ea9cd1bbc91860103c5ae8da60c2239287e802e6",
+        "sha256": "c2292f2bbb97d1c2cd633b1c22f4475a0821c074bc3aad1d67f6a3e661d6143d"
+      },
+      "diff_file": "/home/qian-qi/hepta-private-ci-cohort2941-restart-7e588/evidence/memory-four-source-review/2-cognitive_store_recovery_tests.rs.diff",
+      "semantic_disposition": {
+        "path": "codex-rs/hepta-memory/src/cognitive_store_recovery_tests.rs",
+        "decision": "Keep current platform coverage",
+        "original_effect": "The original Unix recovery controls remain. Ten original cfg(unix) helper/import attributes are superseded by the current non-Unix recovery control, which uses shared metadata to compare the complete tree and requires an Indeterminate result without activating a writer.",
+        "current_contract": "Do not hide the shared helpers from the existing non-Unix control. Current message and witness checks stay intact. No new Windows execution is claimed.",
+        "new_source_required": false
+      },
+      "full_diff_read": true
+    },
+    {
+      "path": "codex-rs/ext/hepta-memory/src/cognitive/mod.rs",
+      "donor": {
+        "bytes": 34086,
+        "git_blob": "91c3baa7792a9a00258ff55fb10c3bf8738b5538",
+        "sha256": "ee1d6bf6f4d6b3b05f9470fa963796174b5b437dfb42e08ab79dca6e4f700565"
+      },
+      "current": {
+        "bytes": 34069,
+        "git_blob": "db3dba13defba49f73a5006c8dafdd4e714b4c7f",
+        "sha256": "67a651a4a14489adc3aa6e53a7a66aefe3b45d922d830f1f7487cca60a97734a"
+      },
+      "exact": false,
+      "diff_identity": {
+        "bytes": 376,
+        "git_blob": "4f8f77dbcd90d0741eddfc0c05e24e6fe362db1e",
+        "sha256": "32bddbabe822539026967736f33e83fb9a96b3ca3cedc628169f8597c161ffc8"
+      },
+      "diff_file": "/home/qian-qi/hepta-private-ci-cohort2941-restart-7e588/evidence/memory-four-source-review/3-mod.rs.diff",
+      "semantic_disposition": {
+        "path": "codex-rs/ext/hepta-memory/src/cognitive/mod.rs",
+        "decision": "Restore one test attribute",
+        "original_effect": "Restore the original cfg(test) attribute on the private convenience constructor. Its body and every production body stay byte-exact.",
+        "new_source_required": true,
+        "original_donor": "f08030456e66d4e45776cda35e1dc288aee119b3",
+        "added_bytes": "    #[cfg(test)]\n",
+        "postimage": {
+          "bytes": 34086,
+          "git_blob": "91c3baa7792a9a00258ff55fb10c3bf8738b5538",
+          "sha256": "ee1d6bf6f4d6b3b05f9470fa963796174b5b437dfb42e08ab79dca6e4f700565"
+        },
+        "preimage": {
+          "bytes": 34069,
+          "git_blob": "db3dba13defba49f73a5006c8dafdd4e714b4c7f",
+          "sha256": "67a651a4a14489adc3aa6e53a7a66aefe3b45d922d830f1f7487cca60a97734a"
+        },
+        "constructor_calls": 3,
+        "unique_existing_test_functions": 2,
+        "test_names": [
+          "cognitive::tests::mutation_tools_require_explicit_write_runtime_and_host_capability",
+          "cognitive::tests::structured_kg_retrieval_channels_reach_the_physical_attachment"
+        ],
+        "call_scope": "The first original test calls the convenience constructor for available and unavailable runtimes. The second calls it for the structured retrieval fixture. All three calls are within the module registered under cfg(test). Production extension.rs calls new_with_mutation."
+      },
+      "full_diff_read": true
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/production_writer.rs",
+      "donor": {
+        "bytes": 147587,
+        "git_blob": "4e213ed2d534b610e168188b600ed834bf42e26f",
+        "sha256": "6684eb7c2799456322e3ca368e5aeef61d0f5a9470bbe37c08ec7de6ba2284c8"
+      },
+      "current": {
+        "bytes": 158017,
+        "git_blob": "7173bb0578146ddab17239b01d8b614013d18f3c",
+        "sha256": "864397a7006853868f10fb29b66df9e1d933922bf298fe8025382383e91d12e7"
+      },
+      "exact": false,
+      "diff_identity": {
+        "bytes": 31696,
+        "git_blob": "52bf7e49d25a6c13bd88de8abfddb0dfc167a0b7",
+        "sha256": "71549c830b403ad12d21d1bad86b0f3cfdcd2936bcf89d73780817133baf0c54"
+      },
+      "diff_file": "/home/qian-qi/hepta-private-ci-cohort2941-restart-7e588/evidence/memory-four-source-review/4-production_writer.rs.diff",
+      "semantic_disposition": {
+        "path": "codex-rs/hepta-memory/src/production_writer.rs",
+        "decision": "Keep current Result-returning fixtures and production code",
+        "original_effect": "The original replacement of sixteen test-helper expect calls with a fail-fast fixture matcher is now represented by fallible FixtureResult helpers and ? at every original test caller. A fixture error fails its Result-returning test; it is not ignored or converted to success.",
+        "retained_original_tests": [
+          "final_use_is_consumed_at_target_entry_and_binding_mismatch_never_calls_target",
+          "durable_dispatch_claim_is_idempotent_and_renewable_before_entry",
+          "queued_identity_survives_owner_handoff_and_dispatches_once_under_new_final_use"
+        ],
+        "current_contract": "The bound operation, authority, nonces and grant values remain. Keep current production readback, memory-cell, terminal-marker and cursor logic and additional fairness assertions. Do not replace the full file with its older state.",
+        "new_source_required": false
+      },
+      "full_diff_read": true
+    },
+    {
+      "path": "codex-rs/utils/cargo-bin/src/lib.rs",
+      "donor": {
+        "bytes": 8463,
+        "git_blob": "5f96d2be21f1b5e15f5e5794ed0966cd18ae2cd6",
+        "sha256": "1332f5810569a1b83a96ebd19ce7a4f9766dbd880d8f9006896b689f131c1bfc"
+      },
+      "current": {
+        "bytes": 8343,
+        "git_blob": "c180a3e2c01b555ba96c9a87f8354ef9d0c38d3e",
+        "sha256": "18e920c75e67fa7862293fd9c00afce3864b5ac0a602bcf8b07d51cb64f6c300"
+      },
+      "exact": false,
+      "diff_identity": {
+        "bytes": 2728,
+        "git_blob": "a3005564b5e7bb907e2367799407a17f853403e1",
+        "sha256": "a4e30ed47fd0cfdc007be3fb6e5167763c7fbbb256076336ac73d7913645f10d"
+      },
+      "diff_file": "/home/qian-qi/hepta-private-ci-cohort2941-restart-7e588/evidence/memory-four-source-review/5-lib.rs.diff",
+      "semantic_disposition": {
+        "path": "codex-rs/utils/cargo-bin/src/lib.rs",
+        "decision": "Keep previously qualified bounded binary lookup",
+        "original_effect": "Explicit environment values still take precedence, an invalid primary value does not fall back, and an undeclared optional Bazel binary immediately returns NotFound.",
+        "current_contract": "The current bounded current_exe/deps neighbor lookup replaces the deprecated assert_cmd Cargo fallback. Current dependencies, declared Bazel behavior and platform behavior remain; no PATH or project-wide search is added.",
+        "new_source_required": false
+      },
+      "full_diff_read": true
+    },
+    {
+      "path": "codex-rs/utils/cargo-bin/tests/cargo_bin.rs",
+      "donor": {
+        "bytes": 8961,
+        "git_blob": "1019762f97e4fa60b2f650e7f2c9172874b548d0",
+        "sha256": "92609aae38b1c98c48b0b935cdbe7800ea5aac8bcb9dc78e8d9c138aa6279561"
+      },
+      "current": {
+        "bytes": 11420,
+        "git_blob": "492c812b2ba3fe701f28dff760532dd8b42680c0",
+        "sha256": "265b57f1898aad849a1212e84ec6d07ed2631fd15b3d95508a7b076b408e9030"
+      },
+      "exact": false,
+      "diff_identity": {
+        "bytes": 5595,
+        "git_blob": "987aac47cefb6ac50c4501981a26524a903e4333",
+        "sha256": "203f85f8a5f1278f4dead9469bcac3d7a8b9a7235c9bd142287ff46d3e47a1d8"
+      },
+      "diff_file": "/home/qian-qi/hepta-private-ci-cohort2941-restart-7e588/evidence/memory-four-source-review/6-cargo_bin.rs.diff",
+      "semantic_disposition": {
+        "path": "codex-rs/utils/cargo-bin/tests/cargo_bin.rs",
+        "decision": "Keep eleven existing isolated child scenarios",
+        "original_effect": "All six original scenario names and assertions remain with five current cases. Child environments are isolated.",
+        "qualification_scope": "The previous actual Cargo and Bazel eleven-scenario qualification retains its recorded scope. Those scenarios do not prove a run with an explicit physical directory name containing spaces. No new binary-lookup execution is claimed in this batch.",
+        "new_source_required": false
+      },
+      "full_diff_read": true
+    }
+  ],
+  "original_workflow_archives": [
+    {
+      "commit": "24ebb3e0ce001e384f28430619a2b5d6c4cf954e",
+      "source_path": ".github/workflows/hepta-windows-federation-revoke.yml",
+      "bytes": 6922,
+      "git_blob": "4a16da2cf2319eb0e981ae76b584626e1d83c4c2",
+      "sha256": "1e4ced2d9bdc3d6f29f487611aded2de680eb1e1cb19071bdf69268cdb7aa929",
+      "copy_path": "/home/qian-qi/hepta-private-ci-cohort2941-restart-7e588/evidence/memory-four-source-review/support-2-hepta-windows-federation-revoke.yml",
+      "destination": "qualification/main-consolidation/rust_memory_fixture_history_20261211/24ebb3e0ce001e384f28430619a2b5d6c4cf954e/original-tree/.github/workflows/hepta-windows-federation-revoke.yml",
+      "mode": "100644",
+      "disposition": "Preserve exact historical workflow as inactive qualification evidence. Its original tool pins are not activated or substituted for current policy."
+    },
+    {
+      "commit": "4a134640b4046e1a07f324e6d540557f57bbd462",
+      "source_path": ".github/workflows/hepta-windows-federation-revoke.yml",
+      "bytes": 7175,
+      "git_blob": "392a4cbc6fc5ddd73d67edfa328648170e2f9bd6",
+      "sha256": "2d7c98c86ec6308319c6fa5c5e218a037f191e24c55241a318c349679deb3568",
+      "copy_path": "/home/qian-qi/hepta-private-ci-cohort2941-restart-7e588/evidence/memory-four-source-review/support-3-hepta-windows-federation-revoke.yml",
+      "destination": "qualification/main-consolidation/rust_memory_fixture_history_20261211/4a134640b4046e1a07f324e6d540557f57bbd462/original-tree/.github/workflows/hepta-windows-federation-revoke.yml",
+      "mode": "100644",
+      "disposition": "Preserve exact historical workflow as inactive qualification evidence. Its original tool pins are not activated or substituted for current policy."
+    }
+  ],
+  "workflow_disposition": "Two complete original versions are retained under separate original commit directories. They are archived CI orchestration requiring their original checkout to execute, not a claim of current runnable scientific experiments. No root workflow, current tool pin, gate or exception is changed.",
+  "original_constructor_source_candidate": {
+    "path": "codex-rs/ext/hepta-memory/src/cognitive/mod.rs",
+    "before": {
+      "bytes": 34069,
+      "git_blob": "db3dba13defba49f73a5006c8dafdd4e714b4c7f",
+      "sha256": "67a651a4a14489adc3aa6e53a7a66aefe3b45d922d830f1f7487cca60a97734a"
+    },
+    "after": {
+      "bytes": 34086,
+      "git_blob": "91c3baa7792a9a00258ff55fb10c3bf8738b5538",
+      "sha256": "ee1d6bf6f4d6b3b05f9470fa963796174b5b437dfb42e08ab79dca6e4f700565"
+    },
+    "candidate_tree": "c624ae69b758f954afc5959e92ad28d7a95e03aa",
+    "candidate_codex_tree": "e98ef4141d0ea53a323a655738bc85a102bea417",
+    "only_added_bytes": "    #[cfg(test)]\n",
+    "production_bodies_unchanged": true
+  },
+  "native_qualification": {
+    "status": "PRODUCTION_LIB_AND_ORIGINAL_CONSTRUCTOR_CONTROLS_QUALIFIED",
+    "job_id": "1a2656ce929-10ced-9630",
+    "actual_host": "rog",
+    "receipt_file": "/home/qian-qi/hepta-private-ci-cohort2941-memory-7e588/evidence/native-qualification.json",
+    "receipt_bytes": 8333,
+    "receipt_sha256": "f79d5240c2143d82d7de4d151a509effd843a586032dbe096304c6c35d6d1880",
+    "receipt": {
+      "prior_interrupted_attempt": {
+        "job_id": "1a26567ed95-10ced-95e6",
+        "job_exit": 1,
+        "reason": "The du monitor raced a rustc temporary rmeta unlink and raised CalledProcessError. No production-library command exit was captured, so no pass is claimed for that attempt.",
+        "production_log": {
+          "bytes": 8188,
+          "git_blob": "8792a794bc202f3b3479e6189e743d69f1a871df",
+          "sha256": "1593774ecc0c447866e84f739a36a9efd8185b429ccf8e8f5caede6c10492bbe"
+        },
+        "source": {
+          "tree": "c624ae69b758f954afc5959e92ad28d7a95e03aa",
+          "codex_tree": "e98ef4141d0ea53a323a655738bc85a102bea417",
+          "source_path": "codex-rs/ext/hepta-memory/src/cognitive/mod.rs",
+          "source_postimage": {
+            "bytes": 34086,
+            "git_blob": "91c3baa7792a9a00258ff55fb10c3bf8738b5538",
+            "sha256": "ee1d6bf6f4d6b3b05f9470fa963796174b5b437dfb42e08ab79dca6e4f700565"
+          },
+          "lockfile": {
+            "bytes": 419891,
+            "git_blob": "060bc313bc820331f3307dbd7c13cd3ed74c320e",
+            "sha256": "8ba2ae259fd6208f43337f74e58ebf8edca7ad3892ca1ff50bc8b22f705f734e"
+          },
+          "test_source": {
+            "bytes": 31074,
+            "git_blob": "614607fd4dddac15d5242c798c705f2c2c1327a1",
+            "sha256": "41084f85489f5c19ffecadf9fe63ee27c5ea55c8c070c47cdfa87ab457d98ade"
+          },
+          "package_manifest": {
+            "bytes": 1194,
+            "git_blob": "b61d81f18a0a19d4606896ab7cfda23662876465",
+            "sha256": "3dd4455a41eb56094d51512f5ca0a9cf00e304a455dc39dcb2a4ac94faba6251"
+          }
+        },
+        "budget_baseline_reset": false,
+        "previous_process_group_observed_empty": true
+      },
+      "status": "PRODUCTION_LIB_AND_ORIGINAL_CONSTRUCTOR_CONTROLS_QUALIFIED",
+      "host": "rog",
+      "source": {
+        "tree": "c624ae69b758f954afc5959e92ad28d7a95e03aa",
+        "codex_tree": "e98ef4141d0ea53a323a655738bc85a102bea417",
+        "source_path": "codex-rs/ext/hepta-memory/src/cognitive/mod.rs",
+        "source_postimage": {
+          "bytes": 34086,
+          "git_blob": "91c3baa7792a9a00258ff55fb10c3bf8738b5538",
+          "sha256": "ee1d6bf6f4d6b3b05f9470fa963796174b5b437dfb42e08ab79dca6e4f700565"
+        },
+        "lockfile": {
+          "bytes": 419891,
+          "git_blob": "060bc313bc820331f3307dbd7c13cd3ed74c320e",
+          "sha256": "8ba2ae259fd6208f43337f74e58ebf8edca7ad3892ca1ff50bc8b22f705f734e"
+        },
+        "test_source": {
+          "bytes": 31074,
+          "git_blob": "614607fd4dddac15d5242c798c705f2c2c1327a1",
+          "sha256": "41084f85489f5c19ffecadf9fe63ee27c5ea55c8c070c47cdfa87ab457d98ade"
+        },
+        "package_manifest": {
+          "bytes": 1194,
+          "git_blob": "b61d81f18a0a19d4606896ab7cfda23662876465",
+          "sha256": "3dd4455a41eb56094d51512f5ca0a9cf00e304a455dc39dcb2a4ac94faba6251"
+        }
+      },
+      "base_codex_tree": "e1a839698ecbbe860d3d8b21611d70ab2a25e330",
+      "package": "codex-hepta-memory-extension",
+      "versions": {
+        "rustc": "rustc 1.96.0 (ac68faa20 2026-05-25)",
+        "cargo": "cargo 1.96.0 (30a34c682 2026-05-25)",
+        "just": "just 1.51.0",
+        "nextest": "cargo-nextest 0.9.151 (6b3f99457 2026-11-02)\nrelease: 0.9.151\ncommit-hash: 6b3f994577a98874a2e0ea5bef77fbbab3434044\ncommit-date: 2026-11-02\nhost: x86_64-unknown-linux-gnu"
+      },
+      "constructor_calls": 3,
+      "unique_test_cases": 2,
+      "stages": [
+        {
+          "name": "fmt",
+          "argv": [
+            "just",
+            "fmt",
+            "--base",
+            "19ee8780c7f40b51524ca02c13658f0ac5fbbc35"
+          ],
+          "exit": 0,
+          "seconds": 1.6961579322814941,
+          "stop_reason": null,
+          "log": "/home/qian-qi/hepta-private-ci-cohort2941-memory-7e588/evidence/fmt.log",
+          "log_identity": {
+            "bytes": 0,
+            "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "resource": {
+            "free_bytes": 181054787584,
+            "new_allocated_bytes": 342417408,
+            "owned_source_and_evidence_allocated_bytes": 342417408,
+            "target_allocated_bytes": 2700877824,
+            "cargo_home_allocated_bytes": 2837831680
+          }
+        },
+        {
+          "name": "fmt-check",
+          "argv": [
+            "just",
+            "fmt",
+            "--base",
+            "19ee8780c7f40b51524ca02c13658f0ac5fbbc35",
+            "--check"
+          ],
+          "exit": 0,
+          "seconds": 1.6706364154815674,
+          "stop_reason": null,
+          "log": "/home/qian-qi/hepta-private-ci-cohort2941-memory-7e588/evidence/fmt-check.log",
+          "log_identity": {
+            "bytes": 0,
+            "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "resource": {
+            "free_bytes": 181054775296,
+            "new_allocated_bytes": 342421504,
+            "owned_source_and_evidence_allocated_bytes": 342421504,
+            "target_allocated_bytes": 2700877824,
+            "cargo_home_allocated_bytes": 2837831680
+          }
+        },
+        {
+          "name": "production-library-check-v2",
+          "argv": [
+            "cargo",
+            "check",
+            "--locked",
+            "-p",
+            "codex-hepta-memory-extension",
+            "--lib"
+          ],
+          "exit": 0,
+          "seconds": 77.96397495269775,
+          "stop_reason": null,
+          "log": "/home/qian-qi/hepta-private-ci-cohort2941-memory-7e588/evidence/production-library-check-v2.log",
+          "log_identity": {
+            "bytes": 43958,
+            "git_blob": "3575fdaecf18bda8380800f7577a6e523571d7c2",
+            "sha256": "6eb6dc1fcab2b07c2a832ee0bf3242967f87962b086d179b1f6fa6c297f4a067"
+          },
+          "resource": {
+            "free_bytes": 180023394304,
+            "new_allocated_bytes": 1088749568,
+            "owned_source_and_evidence_allocated_bytes": 342491136,
+            "target_allocated_bytes": 3447136256,
+            "cargo_home_allocated_bytes": 2837831680
+          }
+        },
+        {
+          "name": "original-constructor-controls-v2",
+          "argv": [
+            "just",
+            "test",
+            "--locked",
+            "-p",
+            "codex-hepta-memory-extension",
+            "--lib",
+            "-E",
+            "test(=cognitive::tests::mutation_tools_require_explicit_write_runtime_and_host_capability) | test(=cognitive::tests::structured_kg_retrieval_channels_reach_the_physical_attachment)",
+            "--success-output",
+            "immediate",
+            "--test-threads",
+            "2"
+          ],
+          "exit": 0,
+          "seconds": 184.24767804145813,
+          "stop_reason": null,
+          "log": "/home/qian-qi/hepta-private-ci-cohort2941-memory-7e588/evidence/original-constructor-controls-v2.log",
+          "log_identity": {
+            "bytes": 61892,
+            "git_blob": "bc2e684f14214b5c8e08f687f9ea5228d9970b47",
+            "sha256": "ff5348505aa80407f8dbd93ec9ddb69feff89e443150ab3ce11e7c7aa90b66fd"
+          },
+          "resource": {
+            "free_bytes": 177253761024,
+            "new_allocated_bytes": 3046141952,
+            "owned_source_and_evidence_allocated_bytes": 342581248,
+            "target_allocated_bytes": 5404438528,
+            "cargo_home_allocated_bytes": 2837831680
+          }
+        }
+      ],
+      "junit": {
+        "identity": {
+          "bytes": 756,
+          "git_blob": "b406e87aa49a4d4c32c4b3facc3e2568b51d3ac6",
+          "sha256": "f405d78ca9bead36c5d67f557348a46ca3967e77b5b850c95b78c6e3bb927a8f"
+        },
+        "cases": [
+          {
+            "name": "cognitive::tests::mutation_tools_require_explicit_write_runtime_and_host_capability",
+            "classname": "codex-hepta-memory-extension",
+            "timestamp": "2026-12-11T09:10:32.977-05:00",
+            "time": "0.047"
+          },
+          {
+            "name": "cognitive::tests::structured_kg_retrieval_channels_reach_the_physical_attachment",
+            "classname": "codex-hepta-memory-extension",
+            "timestamp": "2026-12-11T09:10:32.977-05:00",
+            "time": "0.054"
+          }
+        ],
+        "passed": 2,
+        "skipped": 0
+      },
+      "production_bodies_unchanged": true,
+      "test_source_unchanged": true,
+      "lockfile_unchanged": true,
+      "root_workflow_tree_unchanged": true,
+      "source_of_active_full_lint_unchanged": true,
+      "scope": "Linux production library compilation and two existing test functions covering all three convenience-constructor calls; no whole-crate, full-workspace, Windows or historical workflow execution is claimed.",
+      "resource": {
+        "free_bytes": 177253543936,
+        "new_allocated_bytes": 3046146048,
+        "owned_source_and_evidence_allocated_bytes": 342585344,
+        "target_allocated_bytes": 5404438528,
+        "cargo_home_allocated_bytes": 2837831680
+      },
+      "remote_git_ref_mutations": false
+    }
+  },
+  "remote_git_ref_mutations": false,
+  "current_full_lint_source_changed": false,
+  "remaining_conditions": [
+    "Independent final source/ancestry review and normal publication gates remain the publisher's responsibility. The immutable composition base has not been asserted to be the live branch head.",
+    "Apply only the recorded source delta, keep both historical workflows inactive under the qualification archive, and preserve any later main changes. Final ledger and archive guard receipts are separate from this immutable ledger."
+  ],
+  "source_base_tree": "b74e0e6229ab7952c1149f6ceb9b2ff8592fe023",
+  "base_is_immutable_composition_commit_not_a_claim_of_branch_publication": true,
+  "required_history_dependencies_already_in_base": true,
+  "source_edit_count": 1,
+  "source_bytes_added": 17
+}

@@ -6,7 +6,15 @@ pub(super) fn signed_fixture() -> (
     Fixture,
     codex_hepta_learning_ledger::ActivatedLearningTrustV1,
 ) {
-    let mut value = fixture();
+    sign_fixture(fixture())
+}
+
+fn sign_fixture(
+    mut value: Fixture,
+) -> (
+    Fixture,
+    codex_hepta_learning_ledger::ActivatedLearningTrustV1,
+) {
     value.request.legal_candidates.candidates.insert(
         /*index*/ 0,
         LegalActionCandidateV1 {
@@ -63,14 +71,14 @@ pub(super) fn signed_fixture() -> (
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn signed_evaluation_completes_existing_owner_preparation_and_run_admission() {
     let (value, trust) = signed_fixture();
-    let directory = tempfile::tempdir().expect("directory");
+    let directory = authority_test_directory().expect("directory");
     let path = directory.path().join("authority.json");
     write_authority_file(
         &path,
         &value.owners,
         value.request.snapshot.revocation_frontier_digest(),
     );
-    let runner = AgentdIntelligenceProductRunnerV1::new(path, authority_verifier())
+    let runner = fixture_runner(path, authority_verifier())
         .expect("runner")
         .with_evaluation_trust(trust)
         .expect("host-root trust");
@@ -95,15 +103,14 @@ async fn signed_evaluation_completes_existing_owner_preparation_and_run_admissio
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn signed_input_cannot_install_host_trust_or_change_actual_context() {
     let (value, _) = signed_fixture();
-    let directory = tempfile::tempdir().expect("directory");
+    let directory = authority_test_directory().expect("directory");
     let path = directory.path().join("authority.json");
     write_authority_file(
         &path,
         &value.owners,
         value.request.snapshot.revocation_frontier_digest(),
     );
-    let runner =
-        AgentdIntelligenceProductRunnerV1::new(path.clone(), authority_verifier()).expect("runner");
+    let runner = fixture_runner(path.clone(), authority_verifier()).expect("runner");
     assert!(matches!(
         runner
             .prepare(&product_test_coordinator(), value.request, value.inputs)
@@ -113,7 +120,7 @@ async fn signed_input_cannot_install_host_trust_or_change_actual_context() {
 
     let (mut value, trust) = signed_fixture();
     value.inputs.context_request.items[0].content_digest = digest("substituted-context");
-    let runner = AgentdIntelligenceProductRunnerV1::new(path, authority_verifier())
+    let runner = fixture_runner(path, authority_verifier())
         .expect("runner")
         .with_evaluation_trust(trust)
         .expect("trust");
@@ -142,10 +149,11 @@ async fn signed_ordinary_run_observes_separate_longitudinal_selection_without_ef
         &value.owners,
         value.request.snapshot.revocation_frontier_digest(),
     );
-    let runner = AgentdIntelligenceProductRunnerV1::new(path, authority_verifier())
-        .expect("runner")
-        .with_evaluation_trust(trust)
-        .expect("host-root trust");
+    let runner =
+        crate::intelligence_authority_test_support::fixture_runner(path, authority_verifier())
+            .expect("runner")
+            .with_evaluation_trust(trust)
+            .expect("host-root trust");
     let mut coordinator = product_test_coordinator();
     let admitted = runner
         .prepare_and_admit(&mut coordinator, value.request, value.inputs)
@@ -169,3 +177,6 @@ async fn signed_ordinary_run_observes_separate_longitudinal_selection_without_ef
     assert_eq!(admitted, before);
     eprintln!("B05_OBSERVE v2_ready=true context_attached=true admitted_unchanged=true");
 }
+#[cfg(unix)]
+#[path = "intelligence_canonical_runtime_tests.rs"]
+mod canonical_runtime;

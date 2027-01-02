@@ -154,6 +154,24 @@ fn validate_selected(
     value: &SelectedPromptPortfolioV1,
     context: &PromptPortfolioVerificationContextV2,
 ) -> Result<(), VerifiedPromptErrorV2> {
+    validate_selected_with_disclosure(
+        value,
+        context,
+        PromptSelectionMethodV1::GreedyPrerequisiteBundleV1,
+        PromptOptimalityDisclosureV1::HeuristicNoCertificate,
+        || selected_portfolio_digest(value),
+    )
+}
+
+// Each sealed entry fixes its own disclosure and context domain. Sharing these
+// structural checks does not admit a source-policy result through the V2 entry.
+fn validate_selected_with_disclosure(
+    value: &SelectedPromptPortfolioV1,
+    context: &PromptPortfolioVerificationContextV2,
+    expected_method: PromptSelectionMethodV1,
+    expected_optimality: PromptOptimalityDisclosureV1,
+    expected_selected_digest: impl FnOnce() -> Digest32,
+) -> Result<(), VerifiedPromptErrorV2> {
     for (label, digest) in [
         ("candidate set", context.candidate_set_digest),
         ("pricing set", context.pricing_set_digest),
@@ -177,9 +195,7 @@ fn validate_selected(
     if value.receipt.authority.grants_any() {
         return Err(VerifiedPromptErrorV2::AuthorityEscalation);
     }
-    if value.selection_method != PromptSelectionMethodV1::GreedyPrerequisiteBundleV1
-        || value.optimality != PromptOptimalityDisclosureV1::HeuristicNoCertificate
-    {
+    if value.selection_method != expected_method || value.optimality != expected_optimality {
         return Err(VerifiedPromptErrorV2::IdentityMismatch(
             "portfolio solver disclosure",
         ));
@@ -245,7 +261,7 @@ fn validate_selected(
         ));
     }
     if value.receipt.receipt_digest != digest_portfolio_receipt(value)
-        || context.selected_portfolio_digest != selected_portfolio_digest(value)
+        || context.selected_portfolio_digest != expected_selected_digest()
     {
         return Err(VerifiedPromptErrorV2::DigestMismatch("portfolio receipt"));
     }

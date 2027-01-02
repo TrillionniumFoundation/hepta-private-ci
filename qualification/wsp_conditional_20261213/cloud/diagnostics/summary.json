@@ -1,0 +1,343 @@
+{
+  "input_json_sha256": {
+    "fashion": "f7f826959e9bac4962c36eda3faf1dcbaece17675103bdb0d379362456ee0a9d",
+    "qwen": "39edd940a6e42428573ed09606ebcdab5914f67c5320b6ebb8c2c640d88f1c05"
+  },
+  "qwen_statistics": "[estimate, marginal p2.5, p97.5], 20000 stratified paired problem bootstrap draws, seed 20261213",
+  "fashion_bounds": "Maximum class recall loss, percentage points. Selected using validation alone, all nine deficient models included.",
+  "fashion": {
+    "adam": {
+      "1": {
+        "gain_pp": 2.478889,
+        "selected": 8,
+        "test_gain_and_retention": 7
+      },
+      "2": {
+        "gain_pp": 3.084444,
+        "selected": 8,
+        "test_gain_and_retention": 7,
+        "gain_pp_per_pair": {
+          "(0, 8)": 3.613333,
+          "(1, 4)": 0.743333,
+          "(3, 7)": 4.896667
+        }
+      },
+      "3": {
+        "gain_pp": 5.302222,
+        "selected": 9,
+        "test_gain_and_retention": 7
+      },
+      "5": {
+        "gain_pp": 6.26,
+        "selected": 9,
+        "test_gain_and_retention": 9
+      }
+    },
+    "bias": {
+      "1": {
+        "gain_pp": 1.616667,
+        "selected": 7,
+        "test_gain_and_retention": 7
+      },
+      "2": {
+        "gain_pp": 3.321111,
+        "selected": 7,
+        "test_gain_and_retention": 7,
+        "gain_pp_per_pair": {
+          "(0, 8)": 1.94,
+          "(1, 4)": 0.396667,
+          "(3, 7)": 7.626667
+        }
+      },
+      "3": {
+        "gain_pp": 4.027778,
+        "selected": 7,
+        "test_gain_and_retention": 7
+      },
+      "5": {
+        "gain_pp": 4.11,
+        "selected": 7,
+        "test_gain_and_retention": 7
+      }
+    },
+    "positive_only": {
+      "1": {
+        "gain_pp": 2.983333,
+        "selected": 9,
+        "test_gain_and_retention": 9
+      },
+      "2": {
+        "gain_pp": 2.983333,
+        "selected": 9,
+        "test_gain_and_retention": 9,
+        "gain_pp_per_pair": {
+          "(0, 8)": 1.956667,
+          "(1, 4)": 1.276667,
+          "(3, 7)": 5.716667
+        }
+      },
+      "3": {
+        "gain_pp": 4.796667,
+        "selected": 9,
+        "test_gain_and_retention": 8
+      },
+      "5": {
+        "gain_pp": 5.088889,
+        "selected": 9,
+        "test_gain_and_retention": 9
+      }
+    },
+    "protected": {
+      "1": {
+        "gain_pp": 2.642222,
+        "selected": 9,
+        "test_gain_and_retention": 9
+      },
+      "2": {
+        "gain_pp": 4.157778,
+        "selected": 9,
+        "test_gain_and_retention": 9,
+        "gain_pp_per_pair": {
+          "(0, 8)": 2.846667,
+          "(1, 4)": 0.883333,
+          "(3, 7)": 8.743333
+        }
+      },
+      "3": {
+        "gain_pp": 4.491111,
+        "selected": 9,
+        "test_gain_and_retention": 9
+      },
+      "5": {
+        "gain_pp": 6.25,
+        "selected": 9,
+        "test_gain_and_retention": 7
+      }
+    },
+    "random": {
+      "1": {
+        "gain_pp": 1.131111,
+        "selected": 5,
+        "test_gain_and_retention": 4
+      },
+      "2": {
+        "gain_pp": 1.581111,
+        "selected": 5,
+        "test_gain_and_retention": 4,
+        "gain_pp_per_pair": {
+          "(0, 8)": 2.393333,
+          "(1, 4)": 0.0,
+          "(3, 7)": 2.35
+        }
+      },
+      "3": {
+        "gain_pp": 1.653333,
+        "selected": 5,
+        "test_gain_and_retention": 5
+      },
+      "5": {
+        "gain_pp": 1.912222,
+        "selected": 5,
+        "test_gain_and_retention": 4
+      }
+    }
+  },
+  "qwen": {
+    "base_edit_restore_totals": {
+      "base": {
+        "nll": 1.7542797532127012,
+        "tokens": 2519,
+        "hits": 1498,
+        "exact_forced": 35
+      },
+      "edit": {
+        "nll": 1.762423653808991,
+        "tokens": 2519,
+        "hits": 1496,
+        "exact_forced": 33
+      },
+      "restore": {
+        "nll": 1.7542797532127012,
+        "tokens": 2519,
+        "hits": 1498,
+        "exact_forced": 35
+      }
+    },
+    "short": {
+      "n": 250,
+      "improved_nll": 130,
+      "statistics": {
+        "joint": [
+          0.00215637,
+          -0.00316774,
+          0.00779645
+        ],
+        "joint_first_contribution": [
+          0.00063847,
+          -0.00334747,
+          0.00489235
+        ],
+        "joint_remaining_contribution": [
+          0.0015179,
+          -0.00189748,
+          0.00502862
+        ],
+        "only15": [
+          -0.00325015,
+          -0.00754084,
+          0.00109855
+        ],
+        "only19": [
+          0.00577661,
+          0.00185406,
+          0.00983708
+        ],
+        "interaction": [
+          -0.00037009,
+          -0.00122722,
+          0.00050841
+        ],
+        "first_token_interaction": [
+          -0.0005233,
+          -0.00203103,
+          0.00099011
+        ],
+        "edit_minus_roll": [
+          -0.00972494,
+          -0.01619609,
+          -0.00339111
+        ]
+      }
+    },
+    "long": {
+      "n": 250,
+      "improved_nll": 95,
+      "statistics": {
+        "joint": [
+          0.01413143,
+          0.00883027,
+          0.01966359
+        ],
+        "joint_first_contribution": [
+          0.01040834,
+          0.00670585,
+          0.01433983
+        ],
+        "joint_remaining_contribution": [
+          0.00372309,
+          0.0001179,
+          0.00747888
+        ],
+        "only15": [
+          0.00506445,
+          0.00208348,
+          0.00828834
+        ],
+        "only19": [
+          0.00871889,
+          0.00394815,
+          0.01371487
+        ],
+        "interaction": [
+          0.00034809,
+          -0.00038739,
+          0.00106673
+        ],
+        "first_token_interaction": [
+          0.0067066,
+          0.00308595,
+          0.01032272
+        ],
+        "edit_minus_roll": [
+          0.00466051,
+          -0.00085311,
+          0.01017736
+        ]
+      }
+    },
+    "all": {
+      "joint": [
+        0.0081439,
+        0.00442152,
+        0.01208121
+      ],
+      "joint_first_contribution": [
+        0.0055234,
+        0.00279619,
+        0.00841764
+      ],
+      "joint_remaining_contribution": [
+        0.0026205,
+        0.00013036,
+        0.00520181
+      ],
+      "only15": [
+        0.00090715,
+        -0.00168099,
+        0.00360866
+      ],
+      "only19": [
+        0.00724775,
+        0.00417446,
+        0.01046592
+      ],
+      "interaction": [
+        -1.1e-05,
+        -0.00057775,
+        0.00055881
+      ],
+      "first_token_interaction": [
+        0.00309165,
+        0.00111048,
+        0.00504706
+      ],
+      "edit_minus_roll": [
+        -0.00253222,
+        -0.0068231,
+        0.00171022
+      ]
+    },
+    "long_minus_short": {
+      "joint": [
+        0.01197505,
+        0.00435256,
+        0.01976521
+      ],
+      "joint_first_contribution": [
+        0.00976986,
+        0.00410679,
+        0.01535717
+      ],
+      "joint_remaining_contribution": [
+        0.00220519,
+        -0.00285967,
+        0.00731438
+      ],
+      "only15": [
+        0.0083146,
+        0.00300532,
+        0.01360746
+      ],
+      "only19": [
+        0.00294227,
+        -0.00328096,
+        0.00935969
+      ],
+      "interaction": [
+        0.00071818,
+        -0.00042639,
+        0.00183365
+      ],
+      "first_token_interaction": [
+        0.0072299,
+        0.00334149,
+        0.01113287
+      ],
+      "edit_minus_roll": [
+        0.01438545,
+        0.00590511,
+        0.02295538
+      ]
+    }
+  }
+}

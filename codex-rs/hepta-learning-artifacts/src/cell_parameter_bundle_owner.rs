@@ -2,6 +2,7 @@
 
 use std::collections::BTreeMap;
 
+use super::cell_parameter_bundle_wire::CellParameterBundleOwnerSnapshotWireV1;
 use super::cell_parameter_bundle_wire::CellParameterBundleWireErrorV1;
 use super::cell_parameter_bundle_wire::MAX_WIRE_BYTES;
 use super::cell_parameter_bundle_wire::decode_cell_parameter_bundle_owner_snapshot_v1;
@@ -69,6 +70,14 @@ impl CellParameterBundleOwnerV1 {
         receipts
     }
 
+    /// Return the immutable receipts in sequence order for durable snapshots.
+    #[must_use]
+    pub fn receipts(&self) -> Vec<CellParameterBundleReceiptV1> {
+        let mut receipts: Vec<_> = self.receipts.values().cloned().collect();
+        receipts.sort_by_key(|receipt| receipt.sequence);
+        receipts
+    }
+
     /// Encode the complete immutable journal without granting mutation authority.
     /// The caller must independently retain the digest of the returned bytes.
     pub fn snapshot_wire(&self) -> Result<Vec<u8>, CellParameterBundleWireErrorV1> {
@@ -104,6 +113,55 @@ impl CellParameterBundleOwnerV1 {
             }
         }
         if owner.head_digest != head_digest {
+            return Err(CellParameterBundleWireErrorV1::ReceiptMismatch);
+        }
+        Ok(owner)
+    }
+
+    /// Decode the complete record and receipt chain in canonical sequence order.
+    /// This validates internal consistency and grants no publication authority.
+    /// Use `reopen_wire` with an independently retained digest for origin binding.
+    pub fn decode_wire(bytes: &[u8]) -> Result<Self, CellParameterBundleWireErrorV1> {
+        let snapshot = decode_cell_parameter_bundle_owner_snapshot_v1(bytes)?;
+        Self::from_snapshot(snapshot)
+    }
+
+    /// Compatibility name for reopening the independently retained snapshot.
+    pub fn reopen_wire_retained(
+        bytes: &[u8],
+        expected_snapshot_digest: Digest32,
+    ) -> Result<Self, CellParameterBundleWireErrorV1> {
+        Self::reopen_wire(bytes, expected_snapshot_digest)
+    }
+
+    pub(crate) fn from_snapshot(
+        snapshot: CellParameterBundleOwnerSnapshotWireV1,
+    ) -> Result<Self, CellParameterBundleWireErrorV1> {
+        let (scope_digest, head_digest, mut records, mut receipts) = snapshot.try_into_parts()?;
+        let mut owner = Self::new(scope_digest).map_err(CellParameterBundleWireErrorV1::Bundle)?;
+        if records.len() != receipts.len() {
+            return Err(CellParameterBundleWireErrorV1::ReceiptMismatch);
+        }
+        records.sort_by_key(|record| record.identity.generation);
+        receipts.sort_by_key(|receipt| receipt.sequence);
+        for receipt in receipts {
+            let bundle = records
+                .iter()
+                .find(|bundle| bundle.bundle_id == receipt.bundle_id)
+                .ok_or(CellParameterBundleWireErrorV1::ReceiptMismatch)?
+                .clone();
+            let replayed = owner
+                .publish(CellParameterBundlePublishRequestV1 {
+                    operation_id: receipt.operation_id.clone(),
+                    expected_head_digest: receipt.predecessor_head_digest,
+                    bundle,
+                })
+                .map_err(CellParameterBundleWireErrorV1::Bundle)?;
+            if replayed != receipt {
+                return Err(CellParameterBundleWireErrorV1::ReceiptMismatch);
+            }
+        }
+        if owner.head_digest != head_digest || owner.records != records {
             return Err(CellParameterBundleWireErrorV1::ReceiptMismatch);
         }
         Ok(owner)

@@ -112,7 +112,7 @@ async fn rows_tx(tx: &mut Transaction<'_, Sqlite>, intent: &OperationIntentV1) -
     }
 }
 
-async fn rows(store: &DurableOperationStore, intent: &OperationIntentV1) -> Rows {
+async fn rows(store: &StandaloneSqliteOperationStore, intent: &OperationIntentV1) -> Rows {
     let mut tx = store.pool.begin().await.expect("snapshot transaction");
     let result = rows_tx(&mut tx, intent).await;
     tx.commit().await.expect("finish snapshot");
@@ -282,7 +282,7 @@ fn observation(
     }
 }
 
-async fn prepare_indeterminate(store: &DurableOperationStore, intent: &OperationIntentV1) {
+async fn prepare_indeterminate(store: &StandaloneSqliteOperationStore, intent: &OperationIntentV1) {
     store.prepare_intent(intent).await.expect("prepare");
     let claim = store
         .claim_next(
@@ -380,7 +380,7 @@ async fn exercise(name: &str, outcome: ReconciliationOutcome) {
     if let Some(child_test) = std::env::var_os(CHILD_TEST) {
         assert_eq!(child_test.to_str().expect("child test id"), test_id);
         let directory = PathBuf::from(std::env::var_os(CHILD_DIRECTORY).expect("child directory"));
-        let store = DurableOperationStore::open(&directory.join("operations.sqlite3"))
+        let store = StandaloneSqliteOperationStore::open(&directory.join("operations.sqlite3"))
             .await
             .expect("child open");
         let before = rows(&store, &intent).await;
@@ -405,7 +405,7 @@ async fn exercise(name: &str, outcome: ReconciliationOutcome) {
     let directory = tempfile::tempdir().expect("private tempdir");
     let path = directory.path().join("operations.sqlite3");
     let marker = directory.path().join("midtransaction.marker");
-    let store = DurableOperationStore::open(&path)
+    let store = StandaloneSqliteOperationStore::open(&path)
         .await
         .expect("parent open");
     prepare_indeterminate(&store, &intent).await;
@@ -471,7 +471,7 @@ async fn exercise(name: &str, outcome: ReconciliationOutcome) {
         )
     );
 
-    let recovered = DurableOperationStore::open(&path)
+    let recovered = StandaloneSqliteOperationStore::open(&path)
         .await
         .expect("recover after exit");
     assert_eq!(rows(&recovered, &intent).await, before);
@@ -490,7 +490,7 @@ async fn exercise(name: &str, outcome: ReconciliationOutcome) {
     );
     recovered.close().await;
 
-    let reopened = DurableOperationStore::open(&path)
+    let reopened = StandaloneSqliteOperationStore::open(&path)
         .await
         .expect("reopen committed rows");
     assert_eq!(rows(&reopened, &intent).await, committed);
@@ -516,7 +516,7 @@ async fn exercise(name: &str, outcome: ReconciliationOutcome) {
     }
     assert_eq!(rows(&reopened, &intent).await, committed);
     reopened.close().await;
-    let verified = DurableOperationStore::open(&path)
+    let verified = StandaloneSqliteOperationStore::open(&path)
         .await
         .expect("reopen after replay and conflict");
     assert_eq!(rows(&verified, &intent).await, committed);

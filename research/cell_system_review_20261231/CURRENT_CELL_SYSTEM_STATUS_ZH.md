@@ -4,7 +4,7 @@
 
 ## 1. 三个核心判断
 
-**Hepta 的 Cell 路线已有可工作的工程基础，继续建设成立；自主 RSI 和对现存 Agent 的全面优越尚缺端到端证据。** 现有类型化状态、共享编码、原 owner、持久 journal、受限编辑、独立选择及采用接口可以支持这条路线。当前关键距离是把同一个真实任务的结果变成有效修改，再让不同的新任务实际消费修改后的内容，并在完整成本下持续胜过强基线。[完整审计](CELL_RSI_AUDIT_AND_ROADMAP_20270101_ZH.md)、[源码审计](CELL_FRAMEWORK_SOURCE_AUDIT_20270101_ZH.md)和[近期主线增量](MAIN_INCREMENT_REVIEW_R3_ZH.md)给出各项依据。
+**Hepta 的 Cell 路线已有可工作的工程基础，继续建设成立；自主 RSI 和对现存 Agent 的全面优越尚缺端到端证据。** 现有类型化状态、共享编码、原 owner、持久 journal、受限编辑、独立选择及采用接口可以支持这条路线。当前关键距离是把同一个真实任务的结果变成有效修改，再让不同的新任务实际消费修改后的内容，并在完整成本下持续胜过强基线。[完整审计](../../docs/DEVELOPMENT.md#25-cell-and-rsi-source-audit)、[源码审计](CELL_FRAMEWORK_SOURCE_AUDIT_20270101_ZH.md)和[近期主线增量](MAIN_INCREMENT_REVIEW_R3_ZH.md)给出各项依据。
 
 **基本干细胞应是共同计算协议加可替换内核。** 一个 stem 至少包含：
 
@@ -118,7 +118,7 @@ Gaussian 连续历史保管了原 seed→64 次实际状态传递，每一步使
 
 最新[复制任务审计](../ndu_portfolio_continuation_20261229/content_conditional_control_20270101/image_atoms_recovery_and_task_audit_20270101/COPY_TASK_ALIGNMENT_ZH.md)确认，旧 image／speech 的 target 是已给输入的 clone；合法直接复制在这些目标上可达到零 MSE，不能据此证明压缩或未来生成能力。已保管的 known-image-copy 加 video 原执行有四个请求：图像 MSE 为 0，视频输出与 full route 完全相同；该原批次成本为 37,936,960 ticks，对照 full route 为 43,445,280 ticks。四个 NDU 选择器的净差都落后于最佳合法 copy，原十项目录却没有纳入该合法动作。因此须先修正可行动作集合与同根费用合同。
 
-计划 A 的 [15 路 copy 目录](../ndu_portfolio_continuation_20261229/content_conditional_control_20270101/copy_catalog_20270101/ACTUAL_READOUT_ZH.md)较早完成325项纯结构检查。其后 [Copy5 完成件](../ndu_portfolio_continuation_20261229/shared_capture_copy5_completed_actual_v1/README_ZH.md)已保存一个固定请求的prefix、suffix、charged-failure三新进程实际执行：1 native、8 neural、448事件；原science和collector均exit0，六个指定输出已完整转移。此前“真实工厂及dispatch仅源码”的状态已过时，详见3.16；新的泛化、自然任务校准和全成本优势仍未由这次固定执行证明。计划 B 的未来帧目标与27项目录仍须自己的模型执行资格。
+计划 A 的 [15 路 copy 目录](../ndu_portfolio_continuation_20261229/content_conditional_control_20270101/copy_catalog_20270101/ACTUAL_READOUT_ZH.md)较早完成325项纯结构检查。其后 [Copy5 完成件](../ndu_portfolio_continuation_20261229/shared_capture_copy5_completed_actual_v1/README.md)已保存一个固定请求的prefix、suffix、charged-failure三新进程实际执行：1 native、8 neural、448事件；原science和collector均exit0，六个指定输出已完整转移。此前“真实工厂及dispatch仅源码”的状态已过时，详见3.16；新的泛化、自然任务校准和全成本优势仍未由这次固定执行证明。计划 B 的未来帧目标与27项目录仍须自己的模型执行资格。
 
 此前 R5 缺失 11 项输入的状态已经过时。[跨仓实际更新](../ndu_portfolio_continuation_20261229/R5_EXECUTION_CROSS_REPOSITORY_UPDATE_20270102_E789_ZH.md)及 NDU [原执行报告](https://github.com/TrillionniumFoundation/NDU/blob/c4d226e9f37ddb06f2a72ea28251d76d0191fef7/research/ndu_rl_continuation_20270101/incremental_control_20270102_e789/input_recovery/ORIGINAL_EXECUTION_READBACK_ZH.md)保存了 17/17 原输入、原 science exit0、原整树静止以及 102 私件／70 公件独立读回。两个正常请求加预定崩溃恢复实际完成 27 个逆根、7,641 次残差求值、30 次神经调用；恢复复用已提交前缀，不重新生成。三条路径均选 image1_video4、训练更新 0。本文读了这些原报告，没有重复科学任务或在本轮重验其全部私件。
 

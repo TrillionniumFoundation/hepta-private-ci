@@ -136,16 +136,18 @@ impl PreparedTerminalPublicationV1 {
         self,
         owner: &mut LearningArtifactOwnerService,
         now: u64,
+        clock: &mut dyn FnMut() -> Result<u64, LearningArtifactOwnerServiceError>,
     ) -> Result<PublishedTerminalArtifactV1, SharedTerminalPublicationErrorV1> {
-        self.publish_inner(owner, now, None)
+        self.publish_inner(owner, now, None, clock)
     }
 
     pub(crate) fn publish_retaining_history(
         self,
         owner: &mut LearningArtifactOwnerService,
         now: u64,
+        clock: &mut dyn FnMut() -> Result<u64, LearningArtifactOwnerServiceError>,
     ) -> Result<PublishedTerminalArtifactV1, SharedTerminalPublicationErrorV1> {
-        self.publish_inner(owner, now, Some(now))
+        self.publish_inner(owner, now, Some(now), clock)
     }
 
     /// Persisted preparation time is historical material only. The original
@@ -155,8 +157,9 @@ impl PreparedTerminalPublicationV1 {
         owner: &mut LearningArtifactOwnerService,
         now: u64,
         prepared_at: u64,
+        clock: &mut dyn FnMut() -> Result<u64, LearningArtifactOwnerServiceError>,
     ) -> Result<PublishedTerminalArtifactV1, SharedTerminalPublicationErrorV1> {
-        self.publish_inner(owner, now, Some(prepared_at))
+        self.publish_inner(owner, now, Some(prepared_at), clock)
     }
 
     fn publish_inner(
@@ -164,6 +167,7 @@ impl PreparedTerminalPublicationV1 {
         owner: &mut LearningArtifactOwnerService,
         now: u64,
         historical_at: Option<u64>,
+        clock: &mut dyn FnMut() -> Result<u64, LearningArtifactOwnerServiceError>,
     ) -> Result<PublishedTerminalArtifactV1, SharedTerminalPublicationErrorV1> {
         let historical_request = historical_at.map(|prepared_at| {
             let mut historical = self.request.clone();
@@ -174,7 +178,7 @@ impl PreparedTerminalPublicationV1 {
         let manifest = self.request.admission.validated_manifest.clone();
         let storage_binding = self.request.signed_current_head.binding;
         let trust_digest = owner.trust_digest();
-        let receipt = owner.publish(self.request)?;
+        let receipt = owner.publish_with_clock(self.request, clock)?;
         Ok(PublishedTerminalArtifactV1 {
             artifact: self.artifact,
             manifest,

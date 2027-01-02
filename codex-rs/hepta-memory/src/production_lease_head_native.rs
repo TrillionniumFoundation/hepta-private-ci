@@ -98,6 +98,8 @@ where
         lease,
         lease_id: Arc::from(lease_id),
         live_verifier: None,
+        episodic_imports: Arc::new(tokio::sync::Semaphore::new(/*permits*/ 1)),
+        lifecycle: Arc::new(writer_lifecycle::WriterLifecycle::default()),
         _writer_lock: writer_lock,
     })
 }

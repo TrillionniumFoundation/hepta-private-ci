@@ -1,6 +1,6 @@
 use super::*;
 
-fn config() -> NativeWorkerConfig {
+pub(super) fn config() -> NativeWorkerConfig {
     NativeWorkerConfig {
         agentd_socket: std::env::temp_dir().join("native-capture-control.sock"),
         agent_id: AgentId::parse("018f4f72-5f8f-7cc1-8f55-df9fb3aa2c12").required_value(),
@@ -10,7 +10,7 @@ fn config() -> NativeWorkerConfig {
     }
 }
 
-fn owner(maximum_payload_bytes: usize) -> NativeTurnObservationOwnerV1 {
+pub(super) fn owner(maximum_payload_bytes: usize) -> NativeTurnObservationOwnerV1 {
     let config = config();
     NativeTurnObservationOwnerV1::new(
         config.agent_id,
@@ -24,7 +24,7 @@ fn owner(maximum_payload_bytes: usize) -> NativeTurnObservationOwnerV1 {
     .required_value()
 }
 
-fn pending() -> (PendingNativeTurn, NativeRunOutput) {
+pub(super) fn pending() -> (PendingNativeTurn, NativeRunOutput) {
     let params = TurnStartParams {
         thread_id: "thread-a".into(),
         client_user_message_id: Some("message-a".into()),
@@ -80,7 +80,7 @@ fn capture_rejects_changed_payload_identity_transport_and_terminal() {
                         "turn-a",
                         TurnStatus::Completed,
                     ))),
-                    8,
+                    /*connection_id*/ 8,
                     Some("test-app-server".into()),
                     Some("/home/agent".into()),
                 )
@@ -98,14 +98,14 @@ fn capture_rejects_changed_payload_identity_transport_and_terminal() {
     assert!(
         AppServerModelDriver::new(wrong)
             .required_value()
-            .with_observation_owner(Arc::new(owner(1024)))
+            .with_observation_owner(Arc::new(owner(/*maximum_payload_bytes*/ 1024)))
             .is_err()
     );
 }
 
 #[test]
 fn unsuccessful_settlement_and_capacity_never_publish_a_success_sample() {
-    for change in 0..4 {
+    for change in 0..5 {
         let owner = owner(1024 * 1024);
         let (pending, mut output) = pending();
         match change {
@@ -116,14 +116,15 @@ fn unsuccessful_settlement_and_capacity_never_publish_a_success_sample() {
                     reason: "revoked".into(),
                 }
             }
-            _ => output.stop_reason = Some("settlement rejected".into()),
+            3 => output.stop_reason = Some("settlement rejected".into()),
+            _ => output.terminal_observed = false,
         }
         owner
             .publish(&config(), "message-a", pending, &output)
             .required_value();
         assert!(owner.get("message-a").required_value().is_none());
     }
-    let bounded = owner(1);
+    let bounded = owner(/*maximum_payload_bytes*/ 1);
     let (pending, output) = pending();
     bounded
         .publish(&config(), "message-a", pending, &output)

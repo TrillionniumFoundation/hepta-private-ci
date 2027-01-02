@@ -18,9 +18,33 @@ pub(crate) fn workspace(value: &str) -> Sha256Digest {
     Sha256Digest::for_bytes(value.as_bytes())
 }
 
+// Create a new host-owned fleet parent with the platform's private-state policy.
+pub(crate) fn create_private_fleet_root(path: &std::path::Path) -> std::io::Result<()> {
+    #[cfg(not(windows))]
+    {
+        std::fs::create_dir(path)
+    }
+    #[cfg(windows)]
+    {
+        let _directory = codex_utils_path::create_private_state_directory(path)?;
+        Ok(())
+    }
+}
+
+// Establish only the host-owned fleet parent. CognitiveStore still creates
+// its own per-agent directory and database through the public open path.
+#[cfg(windows)]
+pub(crate) fn prepare_private_fleet_root(path: &std::path::Path) -> std::io::Result<()> {
+    let _directory = codex_utils_path::open_private_state_directory(path)?;
+    Ok(())
+}
+
 pub(crate) fn layout(temp: &TempDir, agent_id: &AgentId) -> codex_hepta_paths::HeptaAgentLayout {
     let fleet = temp.path().join("fleet");
+    #[cfg(not(windows))]
     std::fs::create_dir_all(&fleet).expect("create fleet root");
+    #[cfg(windows)]
+    prepare_private_fleet_root(&fleet).expect("create fleet root");
     let fleet = fleet.canonicalize().expect("canonical fleet root");
     HeptaFleetRoot::parse(fleet)
         .expect("fleet root")
@@ -82,25 +106,6 @@ pub(crate) fn advance_lease_test_unix_seconds_to(seconds: u64) {
     });
 }
 
-#[tokio::test]
-async fn lease_test_clock_is_scoped_restored_and_not_inherited_by_spawn() {
-    assert_eq!(lease_test_unix_seconds(), None);
-    with_lease_test_unix_seconds(/*seconds*/ 100, async {
-        assert_eq!(lease_test_unix_seconds(), Some(100));
-        assert_eq!(
-            tokio::spawn(async { lease_test_unix_seconds() })
-                .await
-                .expect("independent task joins"),
-            None
-        );
-        with_lease_test_unix_seconds(/*seconds*/ 200, async {
-            assert_eq!(lease_test_unix_seconds(), Some(200));
-        })
-        .await;
-        assert_eq!(lease_test_unix_seconds(), Some(100));
-        advance_lease_test_unix_seconds_to(/*seconds*/ 102);
-        assert_eq!(lease_test_unix_seconds(), Some(102));
-    })
-    .await;
-    assert_eq!(lease_test_unix_seconds(), None);
-}
+#[cfg(test)]
+#[path = "cognitive_test_support_tests.rs"]
+mod tests;

@@ -1,0 +1,92 @@
+--- v1/qualify_once_v1.py
++++ v2/qualify_once_v1.py
+@@ -254,7 +254,8 @@
+         need(actual_inputs == protocol['inputs'], 'complete frozen input set')
+         need(pin(Path(args.native)) == protocol['native_binary'] and pin(Path(args.checker)) == protocol['checker_binary'], 'qualified ELF identities')
+         need(protocol['world_order'] == ['IID_000', 'IID_001'] and protocol['native_strict_calls'] == 2, 'fixed two-world experiment')
+-        resource.setrlimit(resource.RLIMIT_CPU, (22, 22))
++        # Owner acceptance remains20; hard25 admits the original25-CPU child.
++        resource.setrlimit(resource.RLIMIT_CPU, (22, 25))
+         resource.setrlimit(resource.RLIMIT_AS, (2*1024**3, 2*1024**3))
+         resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
+         spec = importlib.util.spec_from_file_location('frozen_reference', base/'reference_strict_v1.py')
+--- v1/PROTOCOL_FROZEN.json
++++ v2/PROTOCOL_FOR_REVIEW.json
+@@ -14,7 +14,8 @@
+     "native_wall_seconds_per_call": 45,
+     "owner_address_space_bytes": 2147483648,
+     "owner_cpu_acceptance_seconds": 20,
+-    "owner_process_hard_cpu_seconds": 22,
++    "owner_process_hard_cpu_seconds": 25,
++    "owner_process_soft_cpu_seconds": 22,
+     "receipt_reserve_bytes": 1048576,
+     "receipt_reserve_sha256": "962674d4d4c8e882bf672f316ea235a0c5a6cc67fd5aa872febe45be4a3d4f5b",
+     "semantic_checker_cpu_seconds_per_call": 3,
+@@ -198,6 +199,15 @@
+     }
+   },
+   "measurement_scope": "Whole owner process CPU including imports and all waited children; wall from main entry, startup wall excluded. All source/input/ELF verification, physical1MiB reserve write/fsync/readback/release, native calls, references, report controls, cleanup and bulk manifests/readbacks included. Final bounded256KiB COST/RESULT/JOURNAL/manifest metadata only excluded. Child-process rlimits are not a hard aggregate process-tree CPU limit; complete cost acceptance is separate.",
++  "mechanical_continuation": {
++    "change": "Only parent CPU limit pair(22,22)->(22,25). Owner successful acceptance remains20CPU, child cap25, combined65 and mainwall100 unchanged. Linux child cannot raise inherited hard ceiling; soft22/default SIGXCPU protects owner while hard25 permits the exact original child limit.",
++    "native_checker_reference_all_input_bytes_thresholds_algorithms_unchanged": true,
++    "no_candidate_quality_observed_before_change": true,
++    "not_automatic_retry_of_original_job": true,
++    "old_failed_protocol_sha256": "0baf8bcd9fdfab8443d1ec861f9b2f4ae3cf12ce9ed2586fd6395db46d5db97e",
++    "requires_root_review_before_new_execution": true,
++    "version": 2
++  },
+   "native_binary": {
+     "bytes": 1916504,
+     "sha256": "1454294c482100b641956d4ae5b0b276b779829d8df6fd0b96dd56bce32b30ab"
+@@ -237,9 +247,31 @@
+     "implementation_build_explicitly_revised_cap": 156.362574,
+     "implementation_build_old_cap_completion_claimed": false,
+     "implementation_build_original_cap": 122.630477,
++    "non_scientific_limit_probe": {
++      "NN_DP_QR_model_graph_calls": 0,
++      "job_id": "1a23ab41364-e37d-2fe7",
++      "main_wall_seconds": 0.02724792482331395,
++      "status": "PASS",
++      "whole_combined_cpu_seconds": 0.034592
++    },
++    "preceding_strict_attempt": {
++      "candidate_quality_results": 0,
++      "job_id": "1a23aaf8c43-e37d-2f91",
++      "main_wall_seconds": 0.14195791399106383,
++      "native_scientific_dispatch_intents": 1,
++      "observed_combined_cpu_seconds": 0.124095,
++      "observed_owner_cpu_seconds": 0.094687,
++      "original_cleanup_incomplete": true,
++      "original_cost_partial": true,
++      "original_receipt_never_rewritten": true,
++      "result_sha256": "a574dd2b596c62ad9767be1ffeb0389ef9d4bf9d2491eab6e6d1c85b9c06c131",
++      "second_world_never_dispatched": true,
++      "status": "FAILED_OR_EXECUTION_UNCONFIRMED",
++      "typed_preflight_refusals_passed": 6
++    },
+     "prior_composed_failure_reason": "28 original files byte-identical but newly generated __pycache__ violated immutable file-set gate; this new owner uses-B and sys.dont_write_bytecode and still checks complete file sets.",
+     "prior_composed_real_qualification_stays_FAILED_CPU": 2.187857,
+-    "prior_real_strict_attempts": 0
++    "prior_real_strict_attempts": 1
+   },
+   "python_identity": {
+     "realpath": "/usr/bin/python3.14",
+@@ -293,15 +325,15 @@
+       "sha256": "0544f75f3a05bf6f2792dce9588400c809d8c79ec6c00c92bb8a13940772c5e7"
+     },
+     "qualify_once_v1.py": {
+-      "bytes": 28042,
+-      "sha256": "b42146e8ace0245be649d319e9fbcb7b52f09a2aacdde70e5c82efa10f9cf656"
++      "bytes": 28120,
++      "sha256": "805c6ea0f84f3cbd7899a01176c24908b779c68373de7eaf5ffb1fd5fd6a3730"
+     },
+     "reference_strict_v1.py": {
+       "bytes": 33669,
+       "sha256": "bdc729455ebfaa4566c8bdbf5a98ecdb7164da0d6ca6abf7a914022e3407f74e"
+     }
+   },
+-  "status": "FROZEN_AFTER_INDEPENDENT_REVIEW",
++  "status": "MECHANICAL_CONTINUATION_PREPARED_FOR_REVIEW_NO_EXECUTION",
+   "world_order": [
+     "IID_000",
+     "IID_001"

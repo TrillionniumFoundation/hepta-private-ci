@@ -28,7 +28,7 @@ pub(super) async fn accept_remote_control_websocket(
     // Keep serving them through the existing HTTP fixture before accepting WS.
     let request = super::read_http_request(listener).await?;
     let stream = HandshakeStream {
-        request: Cursor::new(request.raw),
+        request: Cursor::new(request.wire_bytes),
         reader: request.reader,
     };
     Ok(accept_async(stream).await?)

@@ -118,7 +118,37 @@ pub(crate) fn prepare_dataset_revocation_for_targets(
     registry: &ArtifactRegistry,
     expected_head: Digest32,
     request: &DatasetRevocationRequest,
+    targets: Vec<StableId>,
+) -> Result<PreparedDatasetRevocation, DatasetRevocationError> {
+    prepare_targets_with_limit(
+        registry,
+        expected_head,
+        request,
+        targets,
+        MAX_DIRECT_TARGETS,
+    )
+}
+
+/// The named owner resolves these identities through its complete V2 CURRENT
+/// provenance. The compatibility helper retains its original target semantics.
+pub(crate) fn prepare_targets(
+    registry: &ArtifactRegistry,
+    expected_head: Digest32,
+    request: &DatasetRevocationRequest,
     mut targets: Vec<StableId>,
+    maximum_targets: usize,
+) -> Result<PreparedDatasetRevocation, DatasetRevocationError> {
+    targets.sort();
+    targets.dedup();
+    prepare_targets_with_limit(registry, expected_head, request, targets, maximum_targets)
+}
+
+fn prepare_targets_with_limit(
+    registry: &ArtifactRegistry,
+    expected_head: Digest32,
+    request: &DatasetRevocationRequest,
+    mut targets: Vec<StableId>,
+    maximum_targets: usize,
 ) -> Result<PreparedDatasetRevocation, DatasetRevocationError> {
     if request.dataset_digest.is_zero() || request.source_revocation_digest.is_zero() {
         return Err(DatasetRevocationError::EmptyDigest);
@@ -137,7 +167,7 @@ pub(crate) fn prepare_dataset_revocation_for_targets(
     if targets.is_empty() {
         return Err(DatasetRevocationError::NoMatchingArtifacts);
     }
-    if targets.len() > MAX_DIRECT_TARGETS {
+    if targets.len() > maximum_targets {
         return Err(DatasetRevocationError::Capacity);
     }
     let mut request_bytes = b"hepta.dataset-revocation.request.v1".to_vec();

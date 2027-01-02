@@ -4,6 +4,9 @@
 #[path = "objective_submission_wire_tests.rs"]
 mod wire;
 
+#[path = "objective_submission_execution_tests.rs"]
+mod execution;
+
 use crate::ObjectiveMemoryQueryV1;
 use crate::ObjectiveMemoryReadResultV1;
 use crate::ObjectiveMemorySubmissionV1;

@@ -189,9 +189,40 @@ async fn run_remote_queue_command(response: QueueResponse) -> Result<(Output, Va
 }
 
 #[cfg(unix)]
+fn local_queue_tempdir() -> Result<TempDir> {
+    use std::os::unix::ffi::OsStrExt;
+    use std::os::unix::fs::PermissionsExt;
+    use std::path::PathBuf;
+
+    let socket_tmp = std::env::var_os("HEPTA_TEST_SOCKET_TMPDIR")
+        .map(PathBuf::from)
+        .unwrap_or_else(|| PathBuf::from("/tmp"));
+    anyhow::ensure!(
+        socket_tmp.is_absolute(),
+        "HEPTA_TEST_SOCKET_TMPDIR must be an absolute existing directory"
+    );
+    let socket_tmp = socket_tmp.canonicalize()?;
+    anyhow::ensure!(
+        socket_tmp.is_dir(),
+        "HEPTA_TEST_SOCKET_TMPDIR must be a directory"
+    );
+    let codex_home = tempfile::Builder::new()
+        .permissions(std::fs::Permissions::from_mode(/*mode*/ 0o700))
+        .tempdir_in(socket_tmp)?;
+    let socket = codex_app_server::app_server_control_socket_path(codex_home.path())?;
+    anyhow::ensure!(
+        socket.as_os_str().as_bytes().len() < 104,
+        "fixture socket exceeds portable Unix limit: {}",
+        socket.display()
+    );
+    std::os::unix::net::SocketAddr::from_pathname(socket.as_path())?;
+    Ok(codex_home)
+}
+
+#[cfg(unix)]
 #[tokio::test]
 async fn queue_rejects_local_daemon_that_does_not_support_queueing() -> Result<()> {
-    let codex_home = tempfile::tempdir_in("/tmp")?;
+    let codex_home = local_queue_tempdir()?;
     let socket_path = codex_app_server::app_server_control_socket_path(codex_home.path())?;
     std::fs::create_dir_all(
         socket_path
@@ -232,7 +263,7 @@ async fn queue_rejects_local_daemon_that_does_not_support_queueing() -> Result<(
 #[cfg(unix)]
 #[tokio::test]
 async fn queue_rejects_overrides_that_bypass_local_daemon() -> Result<()> {
-    let codex_home = tempfile::tempdir_in("/tmp")?;
+    let codex_home = local_queue_tempdir()?;
     let socket_path = codex_app_server::app_server_control_socket_path(codex_home.path())?;
     std::fs::create_dir_all(
         socket_path

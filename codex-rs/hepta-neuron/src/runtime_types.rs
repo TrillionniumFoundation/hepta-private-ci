@@ -20,13 +20,12 @@ use crate::SparseConfig;
 use crate::SparseSignalReceipt;
 
 const Q24: i64 = 1 << 24;
-const H_Q24: i64 = 8 * Q24;
+pub(crate) const H_Q24: i64 = 8 * Q24;
 #[cfg(not(feature = "hia-native"))]
 const MAX_PREDICTION_ERROR_Q24: i64 = 16 * Q24;
 const PPM: u64 = 1_000_000;
-const MAX_INPUT_FEATURES: usize = 512;
-#[cfg(not(feature = "hia-native"))]
-const MAX_MODULATORS: usize = 8;
+pub(crate) const MAX_INPUT_FEATURES: usize = 512;
+pub(crate) const MAX_MODULATORS: usize = 8;
 
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct LocalModelRuntimeReceiptV1 {
@@ -383,6 +382,16 @@ pub trait AnchorWitnessStore {
         expected: Option<JournalAnchor>,
         next: JournalAnchor,
     ) -> Result<(), WitnessStoreError>;
+
+    /// Qualification-only original-file observation. Backends without a file
+    /// must refuse; cached state is not a substitute for physical bytes.
+    #[cfg(any(test, feature = "qualification-owned-file-read"))]
+    fn qualification_file_bytes(
+        &mut self,
+        _max_bytes: usize,
+    ) -> Result<Vec<u8>, WitnessStoreError> {
+        Err(WitnessStoreError::Unavailable)
+    }
 }
 
 #[derive(Clone, Debug, Eq, PartialEq)]
@@ -662,10 +671,18 @@ pub(crate) fn subject_scope_digest(subject: &StableId) -> Result<Digest32, Neuro
 }
 
 pub(crate) fn body_digest(config: &NeuronRuntimeConfigV1, input: &NeuronTickInputV1) -> Digest32 {
+    body_digest_for_profile(config.head_digest, config.generation, input)
+}
+
+pub(crate) fn body_digest_for_profile(
+    head_digest: Digest32,
+    generation: Generation,
+    input: &NeuronTickInputV1,
+) -> Digest32 {
     let mut bytes = b"hepta.neuron.body-binding.v1".to_vec();
-    bytes.extend_from_slice(config.head_digest.as_array());
-    bytes.extend_from_slice(&config.generation.get().to_be_bytes());
-    bytes.extend_from_slice(&input.body_generation.unwrap_or(0).to_be_bytes());
+    bytes.extend_from_slice(head_digest.as_array());
+    bytes.extend_from_slice(&generation.get().to_be_bytes());
+    bytes.extend_from_slice(&input.body_generation.unwrap_or(/*default*/ 0).to_be_bytes());
     Digest32::of_bytes(&bytes)
 }
 
@@ -689,7 +706,7 @@ pub(crate) fn digest_q24_vector(domain: &[u8], values: &[i64]) -> Digest32 {
     Digest32::of_bytes(&bytes)
 }
 
-fn push_id(bytes: &mut Vec<u8>, value: &StableId) -> Result<(), NeuronRuntimeError> {
+pub(crate) fn push_id(bytes: &mut Vec<u8>, value: &StableId) -> Result<(), NeuronRuntimeError> {
     let raw = value.as_str().as_bytes();
     let length = u32::try_from(raw.len()).map_err(|_| NeuronRuntimeError::Arithmetic)?;
     bytes.extend_from_slice(&length.to_be_bytes());

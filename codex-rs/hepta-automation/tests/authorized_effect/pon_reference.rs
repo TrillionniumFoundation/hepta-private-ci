@@ -45,6 +45,7 @@ impl AuthorizedEffectDriver for ReferenceSpool {
         Ok(AuthorizedEffectProviderReceipt {
             outcome: AuthorizedEffectOutcome::Succeeded,
             receipt_digest: Sha256Digest::for_bytes(&saved),
+            provider_ack: None,
         })
     }
 }

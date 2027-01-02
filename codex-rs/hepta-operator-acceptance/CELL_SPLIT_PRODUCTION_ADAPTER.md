@@ -40,3 +40,26 @@ schema before processing them.
 No target host, hardware attestation, fault injector, observer/evaluator, or
 production owner is connected in this repository checkout. Therefore no
 production evidence or activation claim is emitted here.
+
+## Supervisor monotonic readback
+
+The read-only Supervisor RPC takes a journal domain and a fresh challenge.
+Its service requires three matching durable-source observations, each checked
+against independently signed custody, before creating a positive response.
+The separately pinned custody key must differ from the RPC signing key.
+
+The service also retains a process-local high-water mark for at most 4,096
+journal domains. It rejects lower authority epochs or revisions, regressed
+durable source sequences, and changed identities at the same frontier.
+Advancing a frontier requires a new durable source sequence and new checkpoint
+and original-store record identities. Once the domain limit is reached, a new
+domain is refused; existing floors are never evicted to make room. The floor
+is retained before sending the response, including when socket delivery fails.
+
+These local floors last for the process lifetime. Restart and disk restoration
+still require the separately administered monotonic custody owner and its
+current durable record. The repository disk fixtures exercise source behavior;
+deployment must supply independent signer custody, current NDU/Selector
+admission, and original-owner and observer evidence. A successful challenged
+readback supplies evidence to those checks and does not authorize a split,
+activation, or promotion.

@@ -116,7 +116,7 @@ async fn partial_output_is_bound_into_indeterminate_terminal() {
 
 #[tokio::test]
 async fn inactive_state_preserves_fast_path_and_second_terminal_fails() {
-    let mut inactive = ProviderResponseTerminal::new(None);
+    let mut inactive = ProviderResponseTerminal::new(/*owner*/ None);
     assert!(
         !inactive
             .finish_indeterminate("ignored", &[item()])

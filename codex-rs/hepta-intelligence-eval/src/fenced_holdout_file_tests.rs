@@ -1,4 +1,5 @@
 use super::*;
+use pretty_assertions::assert_eq;
 
 use std::fs;
 use std::fs::OpenOptions;
@@ -145,13 +146,80 @@ fn owner(
 }
 
 #[test]
+fn legacy_inspection_preserves_complete_cross_fold_snapshot() {
+    let mut journal = crate::FinalHoldoutJournalV1::new();
+    for name in ["inspection-first", "inspection-second"] {
+        journal
+            .consume(journal.head_digest(), &plan(name))
+            .expect("original cross-fold record");
+    }
+    let expected = journal.snapshot();
+    let envelope =
+        HoldoutJournalSnapshotV2::try_from(expected.clone()).expect("validated original envelope");
+    assert_eq!(legacy_inspection_snapshot(envelope), Ok(expected));
+}
+
+#[test]
+fn legacy_inspection_rejects_wrong_envelope_and_changed_history() {
+    let mut journal = crate::FinalHoldoutJournalV1::new();
+    journal
+        .consume(Digest32::ZERO, &plan("inspection"))
+        .expect("original cross-fold record");
+    let valid = HoldoutJournalSnapshotV2::try_from(journal.snapshot())
+        .expect("validated original envelope");
+    let mut wrong_receipt = valid.clone();
+    wrong_receipt.records[0].use_receipt = HoldoutUseEnvelopeV2::Paired(digest("wrong-envelope"));
+    let mut wrong_head = valid.clone();
+    wrong_head.head_digest = digest("wrong-head");
+    let mut wrong_record = valid;
+    wrong_record.records[0].predecessor_head_digest = digest("wrong-predecessor");
+    for snapshot in [wrong_receipt, wrong_head, wrong_record] {
+        assert_eq!(
+            legacy_inspection_snapshot(snapshot),
+            Err(LockedFileCasErrorV1::Corrupt)
+        );
+    }
+}
+
+#[test]
+fn legacy_inspection_rejects_paired_and_mixed_histories_without_changes()
+-> Result<(), Box<dyn std::error::Error>> {
+    for with_cross_fold in [false, true] {
+        let temp = TempFile::new();
+        let store = LockedFileFinalHoldoutCasStoreV1::create(temp.create(), digest("binding"))?;
+        let mut owner = owner(store, /*minimum*/ None);
+        if with_cross_fold {
+            owner.consume(&plan("inspection-legacy"))?;
+        }
+        owner.consume_paired(&crate::paired_owner_tests::paired("inspection-paired"))?;
+        let minimum = owner.anchor();
+        drop(owner.into_store());
+        let before = fs::read(&temp.path)?;
+        assert_eq!(
+            inspect_locked_file_final_holdout_v1(
+                File::open(&temp.path)?,
+                digest("binding"),
+                minimum,
+            )
+            .err(),
+            Some(LockedFileCasErrorV1::Corrupt)
+        );
+        assert_eq!(fs::read(&temp.path)?, before);
+        let exclusive = temp.open();
+        exclusive.try_lock()?;
+        exclusive.unlock()?;
+    }
+    Ok(())
+}
+
+#[test]
 fn locked_file_store_replays_takeover_and_rejects_backup_rollback() {
     let temp = TempFile::new();
     let store = match LockedFileFinalHoldoutCasStoreV1::create(temp.create(), digest("binding")) {
         Ok(value) => value,
         Err(error) => panic!("create store: {error}"),
     };
-    let first = owner(store, None);
+    let first = owner(store, /*minimum*/ None);
     let first_anchor = first.anchor();
     let store = first.into_store();
     drop(store);
@@ -200,12 +268,22 @@ fn owner_drop_releases_lock_with_an_inherited_description() {
         Err(error) => panic!("duplicate store handle: {error:?}"),
     };
     assert_eq!(
-        LockedFileFinalHoldoutCasStoreV1::recover(temp.open(), digest("binding"), None).err(),
+        LockedFileFinalHoldoutCasStoreV1::recover(
+            temp.open(),
+            digest("binding"),
+            /*minimum*/ None
+        )
+        .err(),
         Some(LockedFileCasErrorV1::Busy)
     );
     drop(store);
     assert!(
-        LockedFileFinalHoldoutCasStoreV1::recover(temp.open(), digest("binding"), None).is_ok()
+        LockedFileFinalHoldoutCasStoreV1::recover(
+            temp.open(),
+            digest("binding"),
+            /*minimum*/ None
+        )
+        .is_ok()
     );
     drop(duplicate);
 }
@@ -217,7 +295,11 @@ fn child_process_observes_lock_then_recovers_after_owner_exit() {
             Ok(file) => file,
             Err(error) => panic!("child open: {error}"),
         };
-        let result = LockedFileFinalHoldoutCasStoreV1::recover(file, digest("binding"), None);
+        let result = LockedFileFinalHoldoutCasStoreV1::recover(
+            file,
+            digest("binding"),
+            /*minimum*/ None,
+        );
         let expect_busy = std::env::var("HEPTA_FENCED_CAS_EXPECT_BUSY").is_ok();
         if expect_busy {
             assert_eq!(result.err(), Some(LockedFileCasErrorV1::Busy));
@@ -232,7 +314,7 @@ fn child_process_observes_lock_then_recovers_after_owner_exit() {
         Ok(value) => value,
         Err(error) => panic!("create store: {error}"),
     };
-    let first = owner(store, None);
+    let first = owner(store, /*minimum*/ None);
 
     let exe = match std::env::current_exe() {
         Ok(value) => value,
@@ -273,15 +355,19 @@ fn longer_divergent_history_cannot_skip_the_retained_minimum_prefix() {
     let temp = TempFile::new();
     let store = LockedFileFinalHoldoutCasStoreV1::create(temp.create(), digest("binding"))
         .unwrap_or_else(|error| panic!("create store: {error}"));
-    let first = owner(store, None);
+    let first = owner(store, /*minimum*/ None);
     let fence = first.fence().clone();
     let store = first.into_store();
     drop(store);
     let pre_minimum =
         fs::read(&temp.path).unwrap_or_else(|error| panic!("read pre-minimum backup: {error}"));
 
-    let store = LockedFileFinalHoldoutCasStoreV1::recover(temp.open(), digest("binding"), None)
-        .unwrap_or_else(|error| panic!("recover store: {error}"));
+    let store = LockedFileFinalHoldoutCasStoreV1::recover(
+        temp.open(),
+        digest("binding"),
+        /*minimum*/ None,
+    )
+    .unwrap_or_else(|error| panic!("recover store: {error}"));
     let mut canonical = FencedFinalHoldoutOwnerV1::recover(store, digest("binding"), fence.clone())
         .unwrap_or_else(|error| panic!("recover canonical owner: {error}"));
     canonical
@@ -293,8 +379,12 @@ fn longer_divergent_history_cannot_skip_the_retained_minimum_prefix() {
 
     fs::write(&temp.path, pre_minimum)
         .unwrap_or_else(|error| panic!("restore pre-minimum backup: {error}"));
-    let store = LockedFileFinalHoldoutCasStoreV1::recover(temp.open(), digest("binding"), None)
-        .unwrap_or_else(|error| panic!("recover divergent base: {error}"));
+    let store = LockedFileFinalHoldoutCasStoreV1::recover(
+        temp.open(),
+        digest("binding"),
+        /*minimum*/ None,
+    )
+    .unwrap_or_else(|error| panic!("recover divergent base: {error}"));
     let mut divergent = FencedFinalHoldoutOwnerV1::recover(store, digest("binding"), fence)
         .unwrap_or_else(|error| panic!("recover divergent owner: {error}"));
     divergent
@@ -375,6 +465,9 @@ fn original_locked_file_recovers_and_appends_without_rewriting_prefix()
         .ok_or("expected historical plan")?
         .plan
         .clone();
+    let crate::HoldoutPlanEnvelopeV2::CrossFold(old_plan) = old_plan else {
+        return Err("historical plan must retain its cross-fold profile".into());
+    };
     let fence = existing.fence;
     let mut owner = FencedFinalHoldoutOwnerV1::recover(store, digest("binding"), fence.clone())?;
     assert_eq!(owner.head_digest(), OLD_HEAD);
@@ -441,7 +534,12 @@ fn corrupt_original_locked_file_is_refused_without_rewrite() -> Result<(), Box<d
         file.sync_all()?;
         drop(file);
         assert_eq!(
-            LockedFileFinalHoldoutCasStoreV1::recover(temp.open(), digest("binding"), None).err(),
+            LockedFileFinalHoldoutCasStoreV1::recover(
+                temp.open(),
+                digest("binding"),
+                /*minimum*/ None
+            )
+            .err(),
             Some(LockedFileCasErrorV1::Corrupt),
         );
         assert_eq!(fs::read(&temp.path)?, data);
@@ -587,4 +685,87 @@ fn readonly_inspection_rejects_bad_or_unacknowledged_history_without_rewrite_or_
         exclusive.unlock()?;
     }
     Ok(())
+}
+
+#[path = "fenced_holdout_current_tests.rs"]
+mod current_tests;
+
+#[path = "fenced_holdout_file_physical_tests.rs"]
+mod physical_tests;
+
+#[test]
+fn dropping_store_unlocks_while_a_duplicate_file_remains_open() {
+    let temp = TempFile::new();
+    let file = temp.create();
+    let duplicate = file
+        .try_clone()
+        .unwrap_or_else(|error| panic!("duplicate store file: {error}"));
+    let store = LockedFileFinalHoldoutCasStoreV1::create(file, digest("binding"))
+        .unwrap_or_else(|error| panic!("create store: {error}"));
+    let first = owner(store, /*minimum*/ None);
+    let minimum = first.anchor();
+    let store = first.into_store();
+    pretty_assertions::assert_eq!(
+        LockedFileFinalHoldoutCasStoreV1::recover(temp.open(), digest("binding"), Some(minimum))
+            .err(),
+        Some(LockedFileCasErrorV1::Busy)
+    );
+    drop(store);
+
+    let recovered =
+        LockedFileFinalHoldoutCasStoreV1::recover(temp.open(), digest("binding"), Some(minimum))
+            .unwrap_or_else(|error| panic!("recover after store drop: {error}"));
+    pretty_assertions::assert_eq!(recovered.anchor(), Some(minimum));
+    drop(duplicate);
+    pretty_assertions::assert_eq!(
+        LockedFileFinalHoldoutCasStoreV1::recover(temp.open(), digest("binding"), Some(minimum))
+            .err(),
+        Some(LockedFileCasErrorV1::Busy)
+    );
+}
+
+#[test]
+fn failed_create_unlocks_while_a_duplicate_file_remains_open() {
+    let temp = TempFile::new();
+    let mut file = temp.create();
+    file.write_all(b"existing")
+        .unwrap_or_else(|error| panic!("write existing file: {error}"));
+    let duplicate = file
+        .try_clone()
+        .unwrap_or_else(|error| panic!("duplicate existing file: {error}"));
+    pretty_assertions::assert_eq!(
+        LockedFileFinalHoldoutCasStoreV1::create(file, digest("binding")).err(),
+        Some(LockedFileCasErrorV1::AlreadyInitialized)
+    );
+    let contender = temp.open();
+    contender
+        .try_lock()
+        .unwrap_or_else(|error| panic!("lock after rejected creation: {error}"));
+    drop(duplicate);
+}
+
+#[test]
+fn failed_recover_unlocks_while_a_duplicate_file_remains_open() {
+    let temp = TempFile::new();
+    let file = temp.create();
+    let duplicate = file
+        .try_clone()
+        .unwrap_or_else(|error| panic!("duplicate empty file: {error}"));
+    pretty_assertions::assert_eq!(
+        LockedFileFinalHoldoutCasStoreV1::recover(file, digest("binding"), /*minimum*/ None).err(),
+        Some(LockedFileCasErrorV1::MissingHeader)
+    );
+    let store = LockedFileFinalHoldoutCasStoreV1::create(temp.open(), digest("binding"))
+        .unwrap_or_else(|error| panic!("create after rejected recovery: {error}"));
+    drop(duplicate);
+    pretty_assertions::assert_eq!(
+        LockedFileFinalHoldoutCasStoreV1::recover(
+            temp.open(),
+            digest("binding"),
+            /*minimum*/ None
+        )
+        .err(),
+        Some(LockedFileCasErrorV1::Busy)
+    );
+    drop(store);
 }

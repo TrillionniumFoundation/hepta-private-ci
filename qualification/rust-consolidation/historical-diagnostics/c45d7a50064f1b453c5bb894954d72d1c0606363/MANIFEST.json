@@ -1,0 +1,61 @@
+{
+  "active_retention": [],
+  "all_parent_patch_sha256": [
+    "96a56ff9a9527e1e6343b92a7ebc237a41502145b43e1c9c9d94c73bded4d0fb"
+  ],
+  "archive_behavior": {
+    "archive_file_mode": "100644",
+    "old_expected_pass_counts_are_current_results": false,
+    "old_workflow_executed_in_consolidation": false,
+    "original_file_bytes_preserved": true,
+    "original_modes_recorded": true,
+    "recognized_active_workflow": false
+  },
+  "classification": "historical fixed-source Agentd feature-profile diagnostic",
+  "original_commit_sha256": "91fc27711747f8ec2d4f54b5d76e78573b7b145ac30a723b991664a474e39ed8",
+  "original_parents": [
+    "51782f433497e69301b9fbed2395fda771a1cbae"
+  ],
+  "preserved_original_files": [
+    {
+      "archive_mode": "100644",
+      "archive_path": "qualification/rust-consolidation/historical-diagnostics/c45d7a50064f1b453c5bb894954d72d1c0606363/.github/workflows/hepta-pinned-normal-feature-parity.yml",
+      "byte_identical": true,
+      "bytes": 35407,
+      "mode": "100644",
+      "oid": "7dd7b1ea1b0e513b68ee4a799a137d1c0a39793d",
+      "path": ".github/workflows/hepta-pinned-normal-feature-parity.yml",
+      "sha256": "29ab97f2bc8c82b0c233ecf06200c81720bb106579a6ba676c9d8383ecebc9fc"
+    }
+  ],
+  "schema": "rust-consolidation-inert-diagnostic-source/v1",
+  "source_commit": "c45d7a50064f1b453c5bb894954d72d1c0606363",
+  "source_ref": "test/hepta-normal-feature-parity-20261103",
+  "source_review": {
+    "classification": "historical fixed-source Agentd feature-profile diagnostic",
+    "permissions": {
+      "actions": "read",
+      "contents": "read"
+    },
+    "pins": {
+      "base": "3a81000aae08c658276958d678874aca4db5eedd",
+      "bazel": "9.3.0",
+      "dependency_artifact": "13245890316",
+      "dependency_declaration": "dc69725d957c79d8737eb5fbedfe6f213252317a",
+      "dependency_run": "41664243615",
+      "dependency_workflow": "4a78bf9314197ef5a8ea97f67134fdac6795589f",
+      "head": "51782f433497e69301b9fbed2395fda771a1cbae",
+      "prospective_merge": "785478805f64bf9b708eb0abafd8213eab67471a",
+      "tested_tree": "4beb6d9655e929164af45c0abba961f04a0c5f80"
+    },
+    "qualification_boundary": "Preserving the source does not execute its readers or qualify current Agentd features, current native tests or required checks.",
+    "ref": "test/hepta-normal-feature-parity-20261103",
+    "scope": "Seven actual configured Rustc roots plus six original native entries: default profile1, default writer1, qualification unit3 and qualification process1, across fixed-source/platform matrix cells.",
+    "source": "c45d7a50064f1b453c5bb894954d72d1c0606363",
+    "summary": "Historical no-PR profile observer with exact source and dependency pins. Its configuration reader expands pinned wrapper and Rustc parameter files, separates dependency link-search input, and compares expected feature/source labels. The native reader checks uncached one-attempt BEP completion, original native names, no skip marker or ignored cases and one discovered ELF. No other native workload is selected by the source.",
+    "write_scope": "Runner-local Bazel analysis/test outputs and evidence; Actions artifact upload. No Git ref publication command."
+  },
+  "unique_history": [
+    "c45d7a50064f1b453c5bb894954d72d1c0606363"
+  ]
+}

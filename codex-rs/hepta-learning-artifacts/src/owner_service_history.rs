@@ -5,10 +5,12 @@ use super::LearningArtifactOwnerService;
 use super::LearningArtifactOwnerServiceError as Error;
 use super::LearningArtifactPublishRequestV1;
 use super::validate_request_against_checkpoint;
+use crate::ArtifactOwnerHostError;
 use crate::ArtifactPublicationHistoryBindingV1;
 use crate::ArtifactPublicationHistoryV1;
 use crate::ArtifactPublicationTransactionV1;
 use codex_hepta_types::StableId;
+use std::sync::atomic::Ordering;
 
 impl LearningArtifactOwnerService {
     /// Read original material, including pending material. Only the original
@@ -31,6 +33,14 @@ impl LearningArtifactOwnerService {
         now: u64,
     ) -> Result<(), Error> {
         self.with_live_read_excluded(|service| {
+            service.require_durable_withdrawal_floor()?;
+            service.require_settled_withdrawals()?;
+            if service.original_preparation_fenced.load(Ordering::Acquire) {
+                return Err(ArtifactOwnerHostError::CurrentObservationUnsettled.into());
+            }
+            if let Some(operation) = &service.original_preparation_active {
+                return Err(Error::RecoveryRequired(operation.clone()));
+            }
             if service.draining {
                 return Err(Error::ShuttingDown);
             }
@@ -53,9 +63,10 @@ impl LearningArtifactOwnerService {
             service.authenticate_head(request, now, /*historical*/ false)?;
             // The original pure preview authenticates current admission, withdrawal
             // and writer lease before any history namespace is created.
-            let predecessor = service
-                .host
-                .recover_registry_by_head(request.expected_registry_predecessor_head)?;
+            let predecessor = service.host.recover_registry_from_current_chain(
+                request.expected_registry_predecessor_head,
+                now,
+            )?;
             let preview = ArtifactPublicationTransactionV1::begin(
                 request.operation_id.clone(),
                 request.admission.clone(),
@@ -74,10 +85,13 @@ impl LearningArtifactOwnerService {
             service
                 .host
                 .require_publication_capacity(&service.registry, Some(&request.operation_id))?;
-            service
+            service.ensure_observation_guard()?;
+            let result = service
                 .host
                 .retain_publication_history(binding, bytes)
-                .map_err(Error::from)
+                .map_err(Error::from);
+            service.release_settled_observation()?;
+            result
         })
     }
 }

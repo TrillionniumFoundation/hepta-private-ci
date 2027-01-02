@@ -123,6 +123,9 @@ async fn authorized_read_rpc_is_capability_gated_and_denies_outside_root() -> Re
         assert_eq!(*code, -32600);
         assert_eq!(message, "Permission denied");
     } else {
+        // Unsupported platforms must not fall through to a generic read
+        // that only happens to fail on the test sandbox. The capability
+        // contract requires an explicit fail-closed unsupported response.
         let ExecServerError::Server { code, message } = &denied else {
             bail!("expected unsupported authorized-read rejection, got {denied:?}");
         };

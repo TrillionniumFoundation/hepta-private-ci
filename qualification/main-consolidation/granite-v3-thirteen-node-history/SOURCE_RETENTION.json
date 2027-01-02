@@ -1,0 +1,682 @@
+{
+  "schema": "hepta.main-consolidation.source-retention.v1",
+  "family": "granite-v3-thirteen-original-nodes",
+  "review_base": "e119cff73a6e6808e86f957d667b24f5e9b9e4cf",
+  "original_tip": "00cadeaa1da722a8b3f0be93e49350a58b188d40",
+  "original_commits": [
+    "710a7e50bd9fca7e99e964af000d8bd9bccb54a8",
+    "70b0d6533a554d417fb63a21df1df10194799449",
+    "59e703a3a57729c0e874795aa2050fdc84da780b",
+    "5c1a85f734747d9717a965c2f225381ce79e1380",
+    "3d5ffba4a1b12aa7d21947c3bc237e824edeadc3",
+    "46e59004678a0950d2a4354afa3890c0c90c64eb",
+    "212dcf6c788b5fe0a12f5a5625b2b9ac931f0fff",
+    "a01cc80139ee92dd8bf8f4f9d022a5fc960dae7c",
+    "ba77e92ce758f36e45db201d983e3637e220f459",
+    "7ea4f9ed25b7747d12a320d3117a7d89f40b1bb4",
+    "953976d77905b9a0b32bde93f749c259b282f43b",
+    "99c27aace87110639e8da3050f60f50e99496901",
+    "00cadeaa1da722a8b3f0be93e49350a58b188d40"
+  ],
+  "original_path_count": 20,
+  "original_version_count": 39,
+  "original_version_bytes": 627201,
+  "original_paths": [
+    ".github/workflows/hepta-granite-v3-export.yml",
+    ".github/workflows/hepta-granite-v3-independent-review.yml",
+    "codex-rs/hepta-infer-worker-host/src/bin/hepta-granite-v3-shadow.rs",
+    "codex-rs/hepta-infer-worker-host/src/model_worker.rs",
+    "codex-rs/hepta-infer-worker-host/src/model_worker_granite_v5.rs",
+    "codex-rs/hepta-infer-worker-host/src/model_worker_granite_v5_tests.rs",
+    "codex-rs/hepta-infer-worker-host/src/model_worker_granite_v6.rs",
+    "codex-rs/hepta-infer-worker-host/src/model_worker_granite_v6_tests.rs",
+    "codex-rs/hepta-infer-worker-host/src/model_worker_granite_v7.rs",
+    "codex-rs/hepta-infer-worker-host/src/model_worker_granite_v7_tests.rs",
+    "codex-rs/hepta-infer-worker-host/src/model_worker_sequence_v3.rs",
+    "codex-rs/hepta-infer-worker-host/src/model_worker_sequence_v3_tests.rs",
+    "codex-rs/hepta-infer-worker-host/src/model_worker_stem_v4.rs",
+    "codex-rs/hepta-infer-worker-host/src/model_worker_stem_v4_tests.rs",
+    "qualification/stem-cell-v1/GRANITE97_V3_NATIVE_SHADOW_V7.md",
+    "qualification/stem-cell-v1/GRANITE97_V3_PHYSICAL_REVIEW_NEXT.md",
+    "qualification/stem-cell-v1/granite97_v3_export.py",
+    "qualification/stem-cell-v1/granite97_v3_independent_review.py",
+    "qualification/stem-cell-v1/test_granite97_v3_export.py",
+    "qualification/stem-cell-v1/test_granite97_v3_independent_review.py"
+  ],
+  "retained_current_paths": [
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/model_worker_sequence_v3.rs",
+      "original_terminal_blob": "fa548db97f6372213a5d1e8440b60c157c140122",
+      "retained_current_blob": "898bca71741669dd388f1b8bf5bd68297c3509e9",
+      "original_sha256": "d3226bd91a9f58d88a865260102321addb5c6d6bf0142bd11fad001b2be6b161",
+      "current_sha256": "1774b2d36348ef9d53b9009e36dafce2171625428ec7e1fec04f406b0ddf714b",
+      "original_test_names": [],
+      "current_test_names": [],
+      "original_assertion_sites": 0,
+      "current_assertion_sites": 0,
+      "semantic_review": "Full historical/current source and complete differences reviewed; counts are supporting inventory, not execution qualification."
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/model_worker_sequence_v3_tests.rs",
+      "original_terminal_blob": "a00967749a9f3e511ff6028ca841780635ac3f16",
+      "retained_current_blob": "2ec84385333fe5d303ea7c45a884d8b90260e03c",
+      "original_sha256": "35d576b94e3db3b7ef06bab3dde3c710ed630f6c963e6f7a5f8166e9a4b30f81",
+      "current_sha256": "1e2f4625e013a363c269be86eb75e606893d470ee0c0abefd7948f87a0591ee0",
+      "original_test_names": [
+        "one_immutable_sequence_feeds_independent_cells_without_reencoding_or_authority",
+        "reversing_two_facts_changes_a_causal_readout_not_just_its_digest",
+        "masked_padding_never_adds_context_or_changes_the_numeric_readout",
+        "patch_and_time_coordinates_change_relational_scores",
+        "stale_source_cross_principal_and_changed_full_input_are_rejected",
+        "invalid_tensor_model_binding_duplicate_cell_and_work_budget_fail_closed",
+        "extreme_q24_inputs_saturate_and_receipt_remains_deterministic",
+        "same_feature_bytes_with_extended_expiry_cannot_reuse_prior_result_receipt"
+      ],
+      "current_test_names": [
+        "one_immutable_sequence_feeds_independent_cells_without_reencoding_or_authority",
+        "reversing_two_facts_changes_a_causal_readout_not_just_its_digest",
+        "masked_padding_never_adds_context_or_changes_the_numeric_readout",
+        "patch_and_time_coordinates_change_relational_scores",
+        "stale_source_cross_principal_and_changed_full_input_are_rejected",
+        "invalid_tensor_model_binding_duplicate_cell_and_work_budget_fail_closed",
+        "extreme_q24_inputs_saturate_and_receipt_remains_deterministic",
+        "same_feature_bytes_with_extended_expiry_cannot_reuse_prior_result_receipt"
+      ],
+      "original_assertion_sites": 35,
+      "current_assertion_sites": 35,
+      "semantic_review": "Full historical/current source and complete differences reviewed; counts are supporting inventory, not execution qualification."
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/model_worker_stem_v4.rs",
+      "original_terminal_blob": "a411816fa9bef3d82f76d458a6b801a19c451bad",
+      "retained_current_blob": "591df9049a51f1ea54a2acbff58fa6e3d5064d2f",
+      "original_sha256": "4966e0201c645194944613124a4e4fc338a2869ce9ad1fa9d430290be83f2382",
+      "current_sha256": "cc7e9b0e878441d9214c044603015279ca7e457a0c8a62b3d017cd2d7c5cca56",
+      "original_test_names": [],
+      "current_test_names": [],
+      "original_assertion_sites": 0,
+      "current_assertion_sites": 0,
+      "semantic_review": "Full historical/current source and complete differences reviewed; counts are supporting inventory, not execution qualification."
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/model_worker_stem_v4_tests.rs",
+      "original_terminal_blob": "4a23c466c7af00c5fe217b1f0ed9255b11e49121",
+      "retained_current_blob": "ffaf926a0e6f998d07d53bdead818d5853011144",
+      "original_sha256": "3db337773e1cf297f0a40b1997c613b2eb13822a3dd0dad81a5e1bd403032c1b",
+      "current_sha256": "9a4003c7e4a37ece7493618c678092bc19c58f97a10138acf25dd9339ca9f0ab",
+      "original_test_names": [
+        "actual_single_projection_forward_feeds_two_independently_weighted_cells",
+        "reversed_source_changes_full_digest_and_causal_reader_prediction",
+        "altered_original_source_bytes_or_numeric_rows_cannot_reuse_digest",
+        "new_preprocessor_or_model_parameters_are_not_interchangeable",
+        "temporal_coordinates_are_used_by_reader_and_bound_to_original_source",
+        "masked_source_and_invalid_time_order_fail_before_first_forward",
+        "expired_and_overbudget_inputs_cannot_run_the_encoder",
+        "q24_ties_to_even_and_saturation_run_on_real_cpu_arithmetic",
+        "invalid_head_duplicate_and_work_budget_preflight_spend_zero_encoder_forwards",
+        "frozen_projection_weights_digest_binds_every_numeric_coefficient"
+      ],
+      "current_test_names": [
+        "actual_single_projection_forward_feeds_two_independently_weighted_cells",
+        "reversed_source_changes_full_digest_and_causal_reader_prediction",
+        "altered_original_source_bytes_or_numeric_rows_cannot_reuse_digest",
+        "new_preprocessor_or_model_parameters_are_not_interchangeable",
+        "temporal_coordinates_are_used_by_reader_and_bound_to_original_source",
+        "masked_source_and_invalid_time_order_fail_before_first_forward",
+        "expired_and_overbudget_inputs_cannot_run_the_encoder",
+        "q24_ties_to_even_and_saturation_run_on_real_cpu_arithmetic",
+        "invalid_head_duplicate_and_work_budget_preflight_spend_zero_encoder_forwards",
+        "frozen_projection_weights_digest_binds_every_numeric_coefficient"
+      ],
+      "original_assertion_sites": 46,
+      "current_assertion_sites": 46,
+      "semantic_review": "Full historical/current source and complete differences reviewed; counts are supporting inventory, not execution qualification."
+    }
+  ],
+  "reviewed_current_changes": [
+    {
+      "path": ".github/scripts/hepta_blocking_ci_fanin.py",
+      "mode": "100644",
+      "previous_blob": "99c80fa07bca3b87f4900c196d3fa80922206162",
+      "disposition": "preserve-original-commands-with-current-aggregate-gating",
+      "reviewed_preformat": {
+        "bytes": 2883,
+        "sha256": "437ce4d24c5ebb65302ff960437214fee2be6eca6891fe3e5737e30468fcf173",
+        "git_blob": "7a53abb53e15ae2fd29aa5336113d5335b4d489c"
+      },
+      "formatted_current": {
+        "bytes": 2883,
+        "sha256": "437ce4d24c5ebb65302ff960437214fee2be6eca6891fe3e5737e30468fcf173"
+      }
+    },
+    {
+      "path": ".github/workflows/blocking-ci.yml",
+      "mode": "100644",
+      "previous_blob": "add2351a15a507748aa64915249e8eeb691125b0",
+      "disposition": "preserve-original-commands-with-current-aggregate-gating",
+      "reviewed_preformat": {
+        "bytes": 11394,
+        "sha256": "b5d60f03ca386a2d43f79bad715b3f4aef82a18faa65e24c8915bb2efa5e75d4",
+        "git_blob": "206619d25f2da597725319e1d4538ba4f4d2bac6"
+      },
+      "formatted_current": {
+        "bytes": 11394,
+        "sha256": "b5d60f03ca386a2d43f79bad715b3f4aef82a18faa65e24c8915bb2efa5e75d4"
+      }
+    },
+    {
+      "path": ".github/workflows/hepta-granite-v3-export.yml",
+      "mode": "100644",
+      "previous_blob": null,
+      "disposition": "preserve-original-commands-with-current-aggregate-gating",
+      "reviewed_preformat": {
+        "bytes": 1616,
+        "sha256": "34c4718fb3d6ffacd5f83f2c5feaa0f66a4a3eef098c359e0c5d2ff47ac691aa",
+        "git_blob": "690223f505eebfbc354d5beba9c2fb6987709282"
+      },
+      "formatted_current": {
+        "bytes": 1616,
+        "sha256": "34c4718fb3d6ffacd5f83f2c5feaa0f66a4a3eef098c359e0c5d2ff47ac691aa"
+      }
+    },
+    {
+      "path": ".github/workflows/hepta-granite-v3-independent-review.yml",
+      "mode": "100644",
+      "previous_blob": null,
+      "disposition": "preserve-original-commands-with-current-aggregate-gating",
+      "reviewed_preformat": {
+        "bytes": 1657,
+        "sha256": "1c52ce9da1cd6df623cc2d4f0ed6ee6d75894cbbbbfb1eb27673862bce2402bd",
+        "git_blob": "5d39abea2ad57d91bfb46a8a6d203f75342a1f7d"
+      },
+      "formatted_current": {
+        "bytes": 1657,
+        "sha256": "1c52ce9da1cd6df623cc2d4f0ed6ee6d75894cbbbbfb1eb27673862bce2402bd"
+      }
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/Cargo.toml",
+      "mode": "100644",
+      "previous_blob": "d64d30148feaf227becbfa71871e7b87c6d92280",
+      "disposition": "explicit-bin-in-watched-cargo-manifest",
+      "reviewed_preformat": {
+        "bytes": 1955,
+        "sha256": "19357cc745341bcfd744cbfb25c1155ba01531b51ab2626db4be2aa02644ece8",
+        "git_blob": "6a63fb18b1fa0b3994874adc2c6bca2b5ee65827"
+      },
+      "formatted_current": {
+        "bytes": 1955,
+        "sha256": "19357cc745341bcfd744cbfb25c1155ba01531b51ab2626db4be2aa02644ece8"
+      }
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/bin/hepta-granite-v3-shadow.rs",
+      "mode": "100644",
+      "previous_blob": null,
+      "disposition": "restore-adapted-reviewed-original",
+      "reviewed_preformat": {
+        "bytes": 3928,
+        "sha256": "4b6f896e5c6f5eebcd8385b4ab360093b7825830641778a9ea22ec017b6b583a",
+        "git_blob": "af3e21ffbd1a56bcd01e884ba128e5231ff68cac"
+      },
+      "formatted_current": {
+        "bytes": 3928,
+        "sha256": "4b6f896e5c6f5eebcd8385b4ab360093b7825830641778a9ea22ec017b6b583a"
+      }
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/model_worker_granite_v5_tests.rs",
+      "mode": "100644",
+      "previous_blob": null,
+      "disposition": "restore-adapted-reviewed-original",
+      "reviewed_preformat": {
+        "bytes": 10136,
+        "sha256": "6eb708cd43c6427fb34e21361bd5bc7077c952540f0fd94709cf6aaa7b545f49",
+        "git_blob": "86b20f30aa53e7c6f85aadde2c1934562657aca2"
+      },
+      "formatted_current": {
+        "bytes": 10361,
+        "sha256": "9e3e90548e16cb8fec22b92676c63e0945ce7027e1a30810be3e580045ba82ae"
+      }
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/model_worker_granite_v5.rs",
+      "mode": "100644",
+      "previous_blob": null,
+      "disposition": "restore-adapted-reviewed-original",
+      "reviewed_preformat": {
+        "bytes": 9547,
+        "sha256": "50eb82f1a17275b6c60f54de30376854cdb543e16a7ea7076a1af3291736ac86",
+        "git_blob": "d55315fd1e20e53e46e59a5b95256c401de5a3fb"
+      },
+      "formatted_current": {
+        "bytes": 9733,
+        "sha256": "e23b31956620843d63a66d426a0d2e9b5e59c44b68588638648666e8c107258d"
+      }
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/model_worker_granite_v6_tests.rs",
+      "mode": "100644",
+      "previous_blob": null,
+      "disposition": "restore-adapted-reviewed-original",
+      "reviewed_preformat": {
+        "bytes": 12988,
+        "sha256": "3e502fdd8c9c51e01c04f5013c01d0df9826c59ec22f3e718e1d7ec1f85178f3",
+        "git_blob": "f02da15c81e171f260f67c1ff37c36aa7ff7ea44"
+      },
+      "formatted_current": {
+        "bytes": 13227,
+        "sha256": "a77c64172bbf92cf0d9e85df06a8e4a14d228ab0069c57d4cc758bbe05fa3678"
+      }
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/model_worker_granite_v6.rs",
+      "mode": "100644",
+      "previous_blob": null,
+      "disposition": "restore-adapted-reviewed-original",
+      "reviewed_preformat": {
+        "bytes": 9565,
+        "sha256": "58b091e719cfc34f22dd24b159f6125dd7b44392aef472c42e27e130d348613e",
+        "git_blob": "3095b026afacf8d1520beee31b03f93a032a5dfb"
+      },
+      "formatted_current": {
+        "bytes": 9532,
+        "sha256": "7de2f3d9f9f69ab874ac286f20288fa13ad0ac893d38e384d895d0390823bec5"
+      }
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/model_worker_granite_v7_tests.rs",
+      "mode": "100644",
+      "previous_blob": null,
+      "disposition": "restore-adapted-reviewed-original",
+      "reviewed_preformat": {
+        "bytes": 12301,
+        "sha256": "56ec731f94c286b659c689dc5fb1867e0ba4bb7aba8fbcb3790e5e36569fce7a",
+        "git_blob": "538444f372630931d1c0784de5d1febd5e683271"
+      },
+      "formatted_current": {
+        "bytes": 12892,
+        "sha256": "d68c0b7eaff7351fedee0f6f1e993d323253a94a1971ac910d5e96836b4567a7"
+      }
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/model_worker_granite_v7.rs",
+      "mode": "100644",
+      "previous_blob": null,
+      "disposition": "restore-adapted-reviewed-original",
+      "reviewed_preformat": {
+        "bytes": 12576,
+        "sha256": "7a28a977a17484bfc58716aa9cbf98b2a143ba62a78b3744c5913b287e0590bc",
+        "git_blob": "3cc71f250fe8f93bd8a66bc142f59ddd99399504"
+      },
+      "formatted_current": {
+        "bytes": 12570,
+        "sha256": "cec863999d911630ee2f120ee40741e9c32a006d78e4393b8fcc1b6851f0d258"
+      }
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/model_worker.rs",
+      "mode": "100644",
+      "previous_blob": "857ce871c3703e94f95383b5157326aefb75132d",
+      "disposition": "restore-adapted-reviewed-original",
+      "reviewed_preformat": {
+        "bytes": 41684,
+        "sha256": "36d9213789b73e4e28c8fb1fd9236b6c111f12ef819818455b997dc0e830e542",
+        "git_blob": "1de5dff6fe2bfd98a15a154a6a71a5cc635a867d"
+      },
+      "formatted_current": {
+        "bytes": 41684,
+        "sha256": "36d9213789b73e4e28c8fb1fd9236b6c111f12ef819818455b997dc0e830e542"
+      }
+    },
+    {
+      "path": "qualification/stem-cell-v1/granite97_v3_export.py",
+      "mode": "100644",
+      "previous_blob": null,
+      "disposition": "restore-original-reviewed-bytes",
+      "reviewed_preformat": {
+        "bytes": 14263,
+        "sha256": "cd56a48651a2e1077446b77336d15a1905ae30142ac8d8c0879dcb06b865060b",
+        "git_blob": "473fb471930c5f4f8c52614cd4ec1fbb13fbd865"
+      },
+      "formatted_current": {
+        "bytes": 14263,
+        "sha256": "cd56a48651a2e1077446b77336d15a1905ae30142ac8d8c0879dcb06b865060b"
+      }
+    },
+    {
+      "path": "qualification/stem-cell-v1/granite97_v3_independent_review.py",
+      "mode": "100644",
+      "previous_blob": null,
+      "disposition": "restore-original-reviewed-bytes",
+      "reviewed_preformat": {
+        "bytes": 17817,
+        "sha256": "2930feaa7b32a968279da0b898204898136ef02e032db656febff129392ad473",
+        "git_blob": "deb7fa2e70162825a7fb1ec8042be22a6a8cfcd7"
+      },
+      "formatted_current": {
+        "bytes": 17817,
+        "sha256": "2930feaa7b32a968279da0b898204898136ef02e032db656febff129392ad473"
+      }
+    },
+    {
+      "path": "qualification/stem-cell-v1/GRANITE97_V3_NATIVE_SHADOW_V7.md",
+      "mode": "100644",
+      "previous_blob": null,
+      "disposition": "restore-current-owner-identity-doc",
+      "reviewed_preformat": {
+        "bytes": 7320,
+        "sha256": "586b6a565e3087c9b71860e9b9cdcd3d08bde470a7aeb1fc10e8ce1f96facb9d"
+      },
+      "formatted_current": {
+        "bytes": 7320,
+        "sha256": "586b6a565e3087c9b71860e9b9cdcd3d08bde470a7aeb1fc10e8ce1f96facb9d"
+      }
+    },
+    {
+      "path": "qualification/stem-cell-v1/GRANITE97_V3_PHYSICAL_REVIEW_NEXT.md",
+      "mode": "100644",
+      "previous_blob": null,
+      "disposition": "restore-original-reviewed-bytes",
+      "reviewed_preformat": {
+        "bytes": 5169,
+        "sha256": "f625dba51c2105ff86706e816e2f04ca10744448642b5ad1ec43792e66000214",
+        "git_blob": "d9aa1f1f52b28fbb35856d3001e052c3a70459f2"
+      },
+      "formatted_current": {
+        "bytes": 5169,
+        "sha256": "f625dba51c2105ff86706e816e2f04ca10744448642b5ad1ec43792e66000214"
+      }
+    },
+    {
+      "path": "qualification/stem-cell-v1/test_granite97_v3_export.py",
+      "mode": "100644",
+      "previous_blob": null,
+      "disposition": "restore-original-reviewed-bytes",
+      "reviewed_preformat": {
+        "bytes": 7013,
+        "sha256": "4737e9c5c7ed87440eb0ea337618a971d4137b8edea4cb33c6de9ac749ebdcdc",
+        "git_blob": "751ae06b3f89b39eac8ac10701b84331a7cfdfae"
+      },
+      "formatted_current": {
+        "bytes": 7013,
+        "sha256": "4737e9c5c7ed87440eb0ea337618a971d4137b8edea4cb33c6de9ac749ebdcdc"
+      }
+    },
+    {
+      "path": "qualification/stem-cell-v1/test_granite97_v3_independent_review.py",
+      "mode": "100644",
+      "previous_blob": null,
+      "disposition": "restore-original-reviewed-bytes",
+      "reviewed_preformat": {
+        "bytes": 10866,
+        "sha256": "fa1b96a3313b9afb02b3cd9aa83a70e854d27f02e698c0ee0548dcc80da7e7a0",
+        "git_blob": "e44f71d54d1efd9def71c0da5bcdcac964417c30"
+      },
+      "formatted_current": {
+        "bytes": 10866,
+        "sha256": "fa1b96a3313b9afb02b3cd9aa83a70e854d27f02e698c0ee0548dcc80da7e7a0"
+      }
+    }
+  ],
+  "decisions": {
+    "sequence": "Retain current immutable Arc V3 and eight original named tests/35 assertion sites. Full current/terminal source and historical complete changes were reviewed. Current implementation keeps complete owner identity, preflight for identity/content/expiry/head compatibility/duplicates/pair budgets, width<=512, heads<=32,pairs<=2M, i128 Q24 arithmetic/ties-to-even/saturation. Receipt binds expiry, clock, work budget and head outputs. Current type annotation, field-complete fixtures, comments and formatting are retained.",
+    "stem": "Retain current frozen projection and ten original named tests/46 assertion sites, reviewed from full original/current source and complete differences. Source<=65536B,rows<=256,width<=512,MACs<=2M; exact source/numeric/mask/coordinate binding and all head/budget checks precede projection. Cumulative counts use checked updates. Arithmetic counters are not OS memory, source permission or model-quality evidence.",
+    "v5": "Restore bounded unsigned Granite token export admission into existing immutable V3 snapshots. Verify independently supplied complete owner identity, pinned model/revision/material/profile, source and full token-input digest, mask,384D Q24 range and TTL. Producer timing remains claimed, no model dispatch or grants.",
+    "v6": "Restore separately admitted exact export/review bytes and Q24 reader. Strict JSON struct fields, independent digest bindings, material/input/source/export/features and counter consistency, existing native head/uniqueness/budget checks retained. Digests do not authenticate a reviewer; source currentness/revocation belongs to caller.",
+    "v7": "Restore owner admission with required scope_id, preprocessor_digest and source_frontier_digest. No inferred/default/zero identities. Base preprocessor is distinct from sequence preprocessing. V5/V6 formats unchanged; incomplete old V7 owner documents reject. CLI reads capped local inputs and host clock; initial path checks do not establish same-handle confinement/atomic filesnapshots.",
+    "tests": "All20 original Granite tests retained (6/8/6). Expected controls/numbers preserved; ordinary setup helpers now return Result, with explicit setup failures in tests. V5 nested Result prevents JSON setup error from satisfying an expected importer rejection. No original tests executed during source review.",
+    "python": "Complete producer/reviewer sources,8+9 source tests, exact prior exporter delta and both original workflows reviewed. Five pinned local checkpoint files, original tensor inventory, source/tokenizer/model profiles, no implicit token clipping,384D Q24 and positive physical timing retained. Independently reimplemented reviewer validates complete export and actual second forward. All such execution remains unrun. Path/hash reads are not immutable snapshots; producer source.read_bytes precedes size validation, so no bounded initial allocation claim. Matching unsigned forwards is not attestation, quality or deployment permission.",
+    "documentation": "Updated V7 schema example and explanation for three required fields, accurate CLI path-read limits and current exact-source validation. Removed obsolete author-container/toolchain claim. Original physical review procedure remains research provenance only.",
+    "registration": "Add only explicit Cargo bin name/path to invalidate actual watched workspace manifest. Existing pinned rules_rs metadata/DEP_DATA/current macro maps it to normal library+binary targets; no dependency, feature, global BUILD rule or lock change.",
+    "ci": "Restore both original6-command workflows with reusable/manual entry points and explicit full_repo aggregate calls. Add two names to strict EXPECTED_JOBS/FULL_REPO_ONLY. Original validation functions,9 existing tests,permissions,exact source-head checkout/assertion,20min limits and immutability checks retained; required skip/failure/cancellation still reject. Existing full_repo fallback covers four Python paths,both workflows and original review document.",
+    "limits": "Source construction/native object proofs are not Cargo/Bazel/Python runtime or model qualification. Fixed e119 CI does not qualify a future source-changing head."
+  },
+  "normal_merge_resolution": {
+    "conflicts": "Four add/add Sequence/Stem paths, each retains the stronger current source; other source additions are independently reviewed/adapted.",
+    "normal_then_resolved_equals_independent_overlay": true,
+    "provisional_two_workflows": "Both original workflows were subsequently adapted to current reusable aggregate CI; explicit Cargo bin registration and strict fanin additions were reviewed separately.",
+    "other_current_paths_preserved": true,
+    "deletions": []
+  },
+  "original_control_inventory": {
+    "granite_rust_tests": 20,
+    "granite_rust_test_groups": [
+      6,
+      8,
+      6
+    ],
+    "python_tests": 17,
+    "python_test_groups": [
+      8,
+      9
+    ],
+    "retained_sequence_tests": 8,
+    "retained_stem_tests": 10,
+    "source_edits_reversible": 153,
+    "additional_cargo_insertions": 1,
+    "assertion_retention": "All original controls, expected results and numerical golden values retained; setup Result errors remain explicit fixture failures."
+  },
+  "native_history": {
+    "original_tip": "00cadeaa1da722a8b3f0be93e49350a58b188d40",
+    "new_commit_count": 13,
+    "strict_pack": {
+      "bytes": 203075,
+      "sha256": "0e05ebe8b0eeb68c884fe72fce5e20a3812ef52a518f3d85dbcc77f30ceb086e"
+    },
+    "strict_import_exit": 0,
+    "non_delta_objects": true,
+    "new_node_four_guard_hits": {
+      "actual": [],
+      "pending": [],
+      "preserved": [],
+      "conservative": []
+    },
+    "inherited_main_history": "Inherited main protected ancestry is not reclassified; no protected HIA refs changed."
+  },
+  "validation": {
+    "original_just_fmt": {
+      "command": [
+        "/opt/homebrew/Cellar/just/1.58.0/bin/just",
+        "fmt"
+      ],
+      "exit": 0,
+      "scope": "All selected changed source paths; six Granite Rust files formatted.",
+      "complete_delta": {
+        "bytes": 29612,
+        "sha256": "1060e017f952a3b911261b3dcea7ae1bcd404ad56ac4433f94fe6e10c409ce18"
+      },
+      "root_full_delta_reviewed": true,
+      "source_tree_after_format": "8db869c48118c5a36de096515e83d26c3633a9dc"
+    },
+    "diff_check_exit": 0,
+    "original_fanin_tests": {
+      "command": [
+        "/opt/homebrew/bin/python3.14",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        ".github/scripts",
+        "-p",
+        "test_hepta_blocking_ci_fanin.py",
+        "-v"
+      ],
+      "fixture": {
+        "bytes": 5577,
+        "sha256": "a048c4732fca06eb7ef5e85a403f59ffc27cbe7c88658f5cd1fd1977cf5354ba",
+        "git_blob": "c9184fd7caa415afa157195691c9b6bdf88392f8"
+      },
+      "method_names": [
+        "test_valid_scope_combinations_accept_only_inapplicable_skips",
+        "test_full_repository_changes_require_native_reverse_consumer_success",
+        "test_missing_or_noncanonical_scope_is_never_static",
+        "test_full_repo_cannot_disable_native",
+        "test_windows_wal_scope_requires_native_and_full_repo_includes_it",
+        "test_selected_wal_recovery_must_succeed",
+        "test_missing_or_extra_required_job_rejected",
+        "test_skipping_applicable_job_is_rejected",
+        "test_failure_and_cancellation_never_count_as_skipped"
+      ],
+      "count": 9,
+      "exit": 0,
+      "result": "9 tests passed; original fixture unchanged; imports use proposed strict 14-job EXPECTED_JOBS.",
+      "receipt": {
+        "bytes": 17772,
+        "sha256": "17b71f4f5c45974276985cd33c4ca1f423489409665e478b6b61c4de9504de10"
+      },
+      "source_unchanged": true
+    },
+    "granite_rust_python_or_model_runtime_executed": false,
+    "ci_scope": "e119 hosted CI belongs to the previous source. This source-changing composition still requires its own exact-head Cargo/Bazel and restored Granite workflow qualification."
+  },
+  "provenance": {
+    "root_complete_source_review": {
+      "bytes": 29489,
+      "sha256": "2765a9b7ea2a1aabc9bc516c29a96f4d481eeb0136600fc64f304bc3df2583de"
+    },
+    "rust_complete_semantic_review": {
+      "bytes": 49101,
+      "sha256": "9aa49929422609ff1eaa71576f164c74c11a32aeb790d076ca0f97301a055498"
+    },
+    "rust_final_handoff": {
+      "bytes": 7793,
+      "sha256": "42c34d0f8f6614ed7d89ed0a8b15c9b6cd010b500fe5404bbff8bd7a165fea27"
+    },
+    "original_version_native_proof": {
+      "bytes": 33822,
+      "sha256": "4af31230c32be009bee4a7d8fe0253c742c42647be8c7b8186c723537caf32b0"
+    },
+    "current_target_registration_proof": {
+      "bytes": 39132,
+      "sha256": "a48b8e0bb86229b6e59745a6ce4dcdee1a63875342aec4c275434a6a394eb632"
+    },
+    "ci_source_proposal": {
+      "bytes": 13515,
+      "sha256": "e16d3d8613c6be4216a640e331507e8d49a513e1c9d5970b81d31e359b13972d",
+      "git_blob": "889ff6c77dcd340e687974283a4a14904759f2c0"
+    }
+  },
+  "retention_contract": "Merge the real original tip as an ancestor of the final candidate. Static source review and native object preservation do not authorize model execution, production selection, or replacement of exact final-head required CI.",
+  "native_original_commits": [
+    {
+      "commit": "710a7e50bd9fca7e99e964af000d8bd9bccb54a8",
+      "tree": "1fcbceeb1a78b4956f3e655b6ce9d5b60d4dce77",
+      "ordered_parents": [
+        "4d3d743e2430f660bcb0c7e7f0fc6a1b5c5e489b"
+      ],
+      "raw_bytes": 298,
+      "raw_sha256": "645f741ed71a0ebee42f95f488d1e940fbc7533682fb2acb5d638fbb4dce8c1b"
+    },
+    {
+      "commit": "70b0d6533a554d417fb63a21df1df10194799449",
+      "tree": "b1213b12ad9085eba9b0e124d605ba526cf5ef1b",
+      "ordered_parents": [
+        "710a7e50bd9fca7e99e964af000d8bd9bccb54a8"
+      ],
+      "raw_bytes": 295,
+      "raw_sha256": "c3796eda837e86ec5b16db1b503766c2c7079c6f8f8ec8cdc715bc0508c7449f"
+    },
+    {
+      "commit": "59e703a3a57729c0e874795aa2050fdc84da780b",
+      "tree": "c4f0a5d194fac3ae49a0e341286fae8d9cbf623e",
+      "ordered_parents": [
+        "70b0d6533a554d417fb63a21df1df10194799449"
+      ],
+      "raw_bytes": 300,
+      "raw_sha256": "ba7a830118a7757cf1575948919ba8164b93917a6fd97d0f7304f7b21681840b"
+    },
+    {
+      "commit": "5c1a85f734747d9717a965c2f225381ce79e1380",
+      "tree": "a89671664ceff41a0521ebd7a9f7d3699d57287a",
+      "ordered_parents": [
+        "59e703a3a57729c0e874795aa2050fdc84da780b"
+      ],
+      "raw_bytes": 302,
+      "raw_sha256": "88f6bf5d59400be88c0945996bfe7143460ce688b5a474737586872433505ecb"
+    },
+    {
+      "commit": "3d5ffba4a1b12aa7d21947c3bc237e824edeadc3",
+      "tree": "bb77fb2d9b8a510b92e495b16e006ad413ba339c",
+      "ordered_parents": [
+        "5c1a85f734747d9717a965c2f225381ce79e1380"
+      ],
+      "raw_bytes": 308,
+      "raw_sha256": "eb70b8ed19bc5643e378ca38f2d483d5bf1fc0d4e4de1f1abd287ad9847d1c0b"
+    },
+    {
+      "commit": "46e59004678a0950d2a4354afa3890c0c90c64eb",
+      "tree": "73a8667130652623d1f29e2992c71b48371f909d",
+      "ordered_parents": [
+        "3d5ffba4a1b12aa7d21947c3bc237e824edeadc3"
+      ],
+      "raw_bytes": 301,
+      "raw_sha256": "8ced10f8d458421e0c768ad98d2d01101b6e41a0074725cacb7c8b8dfd9e5b02"
+    },
+    {
+      "commit": "212dcf6c788b5fe0a12f5a5625b2b9ac931f0fff",
+      "tree": "5419d4d7f5739a7db50dd70b24bf6d9713ec5d3f",
+      "ordered_parents": [
+        "3d5ffba4a1b12aa7d21947c3bc237e824edeadc3"
+      ],
+      "raw_bytes": 307,
+      "raw_sha256": "5ea9924ee4238056a87168a25b66e8e9f3eb1dc562cd431626ef39fba07e5b60"
+    },
+    {
+      "commit": "a01cc80139ee92dd8bf8f4f9d022a5fc960dae7c",
+      "tree": "8a978ad9b7739d60fd65bbfbecb0681a684429a3",
+      "ordered_parents": [
+        "46e59004678a0950d2a4354afa3890c0c90c64eb",
+        "212dcf6c788b5fe0a12f5a5625b2b9ac931f0fff"
+      ],
+      "raw_bytes": 351,
+      "raw_sha256": "f4d52a5b487838441fa8064651b796f13b87c3d95121842fc350dd673cba1494"
+    },
+    {
+      "commit": "ba77e92ce758f36e45db201d983e3637e220f459",
+      "tree": "7f3b7a45a2e5241d8ce8a68f4077a7cfedb736e9",
+      "ordered_parents": [
+        "a01cc80139ee92dd8bf8f4f9d022a5fc960dae7c"
+      ],
+      "raw_bytes": 311,
+      "raw_sha256": "799dbe52f04c57efafd4919cfd620cad443168390d4389082c77a5ac00588f81"
+    },
+    {
+      "commit": "7ea4f9ed25b7747d12a320d3117a7d89f40b1bb4",
+      "tree": "0576a7fdf5f4f88438bbce9d6fbdd523a7c77e32",
+      "ordered_parents": [
+        "ba77e92ce758f36e45db201d983e3637e220f459"
+      ],
+      "raw_bytes": 312,
+      "raw_sha256": "368d11a7c8021f7f30f30dbc0164d90be7236d514bd4abc7d5a38e4bfce13ea2"
+    },
+    {
+      "commit": "953976d77905b9a0b32bde93f749c259b282f43b",
+      "tree": "38a4243f03793da1857808aa7b2b21a487e2669f",
+      "ordered_parents": [
+        "7ea4f9ed25b7747d12a320d3117a7d89f40b1bb4"
+      ],
+      "raw_bytes": 293,
+      "raw_sha256": "bea578a1f6ff4b9d2d0e65d6432cea45398ea47136fc0f33fee3aa1b5caa1c41"
+    },
+    {
+      "commit": "99c27aace87110639e8da3050f60f50e99496901",
+      "tree": "299a91a5fcb0c26e11d55a8440529b66e0bc1982",
+      "ordered_parents": [
+        "953976d77905b9a0b32bde93f749c259b282f43b"
+      ],
+      "raw_bytes": 300,
+      "raw_sha256": "a83dea8fd4e34265579a94d1f88bac782a0ee954293d2df54c76f89df6346d89"
+    },
+    {
+      "commit": "00cadeaa1da722a8b3f0be93e49350a58b188d40",
+      "tree": "12e73719a43eb19a9e24cd10c7cc27d9e3401173",
+      "ordered_parents": [
+        "99c27aace87110639e8da3050f60f50e99496901"
+      ],
+      "raw_bytes": 300,
+      "raw_sha256": "1916874738cff23d7e473d8e39a50fdb6c3ee85610f0a0d568cb3d56baff400b"
+    }
+  ]
+}

@@ -25,7 +25,6 @@ use futures::StreamExt;
 use futures::TryStreamExt;
 use pretty_assertions::assert_eq;
 use serde_json::json;
-use tempfile::TempDir;
 use tokio::time::timeout;
 
 use super::analytics::mount_analytics_capture;
@@ -94,7 +93,7 @@ async fn exercise_executor_skill(scenario: ExecutorSkillScenario) -> Result<()> 
     }
 
     let server = responses::start_mock_server().await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let denied_skill_dir = codex_home.path().join("denied-skill");
     let denied_skill_permission = if scenario == ExecutorSkillScenario::RestrictedVisible {
         // Some platforms allow their scratch directories even under a
@@ -168,13 +167,31 @@ stream_max_retries = 0
         .build()
         .await?;
     let auto_env = app_server.auto_env()?;
+    let remote_authorized_read_unsupported = if auto_env.environment().is_remote()
+        && matches!(
+            scenario,
+            ExecutorSkillScenario::RestrictedPermittedReference
+                | ExecutorSkillScenario::RestrictedVisible
+        ) {
+        !timeout(READ_TIMEOUT, auto_env.environment().info())
+            .await??
+            .capabilities
+            .stable_handle_authorized_read
+    } else {
+        false
+    };
     let environment_id = auto_env.selection().environment_id.clone();
-    let plugin_dir = auto_env.selection().cwd.join("plugin")?;
+    let file_system = auto_env.environment().get_filesystem();
+    // Use the target filesystem's canonical workspace spelling for this positive
+    // fixture. Restricted reads still pass through the original sandbox policy.
+    let workspace = file_system
+        .canonicalize(&auto_env.selection().cwd, /*sandbox*/ None)
+        .await?;
+    let plugin_dir = workspace.join("plugin")?;
     let manifest_dir = plugin_dir.join(".codex-plugin")?;
     let skill_dir = plugin_dir.join("skills/deploy")?;
     let agents_dir = skill_dir.join("agents")?;
     let reference_dir = skill_dir.join("references")?;
-    let file_system = auto_env.environment().get_filesystem();
     for directory in [&manifest_dir, &agents_dir, &reference_dir] {
         file_system
             .create_directory(
@@ -387,9 +404,14 @@ stream_max_retries = 0
 
     timeout(READ_TIMEOUT, app_server.initialize()).await??;
 
+    // Use the canonical target cwd for the thread as well as its skill root.
+    let mut environment_params = app_server.auto_env_params()?;
+    environment_params.cwd = workspace.into();
+
     let request_id = app_server
-        .send_thread_start_request_with_auto_env(ThreadStartParams {
+        .send_thread_start_request(ThreadStartParams {
             model: Some("mock-model".to_string()),
+            environments: Some(vec![environment_params]),
             selected_capability_roots: Some(vec![SelectedCapabilityRoot {
                 id: "demo-plugin@1".to_string(),
                 location: CapabilityRootLocation::Environment {
@@ -594,6 +616,15 @@ stream_max_retries = 0
             .function_call_output_text("approved-reference")
             .expect("approved skill reference output");
         assert!(approved_reference_output.contains(REFERENCE_MARKER));
+        return Ok(());
+    }
+    if remote_authorized_read_unsupported {
+        // The real read still runs; an endpoint without this capability must
+        // return the existing redacted refusal instead of reference contents.
+        assert_eq!(reference_output_text, "failed to read skill resource");
+        assert!(!reference_output_text.contains(REFERENCE_MARKER));
+        assert!(!reference_output_text.contains(&reference_resource));
+        assert!(!reference_output_text.contains(&reference_path.inferred_native_path_string()));
         return Ok(());
     }
     let reference_output = serde_json::from_str::<serde_json::Value>(&reference_output_text)?;

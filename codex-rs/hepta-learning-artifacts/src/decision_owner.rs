@@ -46,6 +46,7 @@ use ed25519_dalek::SigningKey;
 use crate::ArtifactCasOwnerV1;
 use crate::ArtifactRegistry;
 use crate::ArtifactWriteReceiptV1;
+use crate::DurableStateError;
 use crate::DurableStateOwnerV1;
 use crate::ProductionOwnerError;
 use crate::StateCheckpointOwnerV1;
@@ -131,9 +132,75 @@ pub struct DecisionCellOwnerV1 {
     phase: DecisionCellPhaseV1,
     host_evidence_digest: Option<Digest32>,
     observer_evidence_digest: Option<Digest32>,
+    durability_recovery_required: bool,
 }
 
 impl DecisionCellOwnerV1 {
+    pub fn durability_recovery_required(&self) -> bool {
+        self.durability_recovery_required
+    }
+
+    fn persist_candidate(
+        &mut self,
+        path: impl AsRef<std::path::Path>,
+        mut candidate: Self,
+        expected_digest: Option<Digest32>,
+    ) -> Result<(), DecisionCellOwnerErrorV1> {
+        self.require_durable_ready()?;
+        match candidate.persist_state_if_digest(path, expected_digest) {
+            Ok(_) => {
+                *self = candidate;
+                Ok(())
+            }
+            Err(error) => {
+                self.durability_recovery_required |= candidate.durability_recovery_required;
+                Err(error)
+            }
+        }
+    }
+
+    fn require_durable_ready(&self) -> Result<(), DecisionCellOwnerErrorV1> {
+        if self.durability_recovery_required {
+            return Err(DurableStateError::RecoveryRequired.into());
+        }
+        Ok(())
+    }
+
+    fn validate_initial_binding(
+        definition: &CellDefinitionV2,
+        profile: &CanonicalPolicyProfileV1,
+        artifact: &DecisionPolicyArtifactBindingV1,
+        initial_state: &StateCommitReceiptV1,
+    ) -> Result<(), DecisionCellOwnerErrorV1> {
+        definition
+            .validate()
+            .map_err(DecisionCellOwnerErrorV1::Definition)?;
+        if definition.role != CellRoleV1::Decision
+            || definition.owner_module.as_str() != DecisionAdapterV1::OWNER_MODULE
+        {
+            return Err(DecisionCellOwnerErrorV1::Binding("decision owner"));
+        }
+        artifact.validate()?;
+        let profile_digest = canonical_policy_profile_digest_v1(profile)?;
+        let payload = decision_policy_artifact_payload_v1(profile)?;
+        if artifact.expected_write.artifact_digest != Digest32::of_bytes(&payload)
+            || definition.parameter_bundle_digest != profile_digest
+        {
+            return Err(DecisionCellOwnerErrorV1::Binding("policy artifact"));
+        }
+        if initial_state.cell_id != definition.cell_id
+            || initial_state.generation != definition.generation
+            || initial_state.state_schema_digest != definition.state_schema_digest
+            || artifact.state_checkpoint_digest != initial_state.content_digest()
+        {
+            return Err(DecisionCellOwnerErrorV1::Binding("initial state"));
+        }
+        if initial_state.state_digest.is_zero() || initial_state.authority.grants_any() {
+            return Err(DecisionCellOwnerErrorV1::InvalidReceipt);
+        }
+        Ok(())
+    }
+
     pub fn new(
         definition: CellDefinitionV2,
         profile: CanonicalPolicyProfileV1,
@@ -165,32 +232,7 @@ impl DecisionCellOwnerV1 {
         initial_state: StateCommitReceiptV1,
         tombstoned: bool,
     ) -> Result<Self, DecisionCellOwnerErrorV1> {
-        definition
-            .validate()
-            .map_err(DecisionCellOwnerErrorV1::Definition)?;
-        if definition.role != CellRoleV1::Decision
-            || definition.owner_module.as_str() != DecisionAdapterV1::OWNER_MODULE
-        {
-            return Err(DecisionCellOwnerErrorV1::Binding("decision owner"));
-        }
-        artifact.validate()?;
-        let profile_digest = canonical_policy_profile_digest_v1(&profile)?;
-        let payload = decision_policy_artifact_payload_v1(&profile)?;
-        if artifact.expected_write.artifact_digest != Digest32::of_bytes(&payload)
-            || definition.parameter_bundle_digest != profile_digest
-        {
-            return Err(DecisionCellOwnerErrorV1::Binding("policy artifact"));
-        }
-        if initial_state.cell_id != definition.cell_id
-            || initial_state.generation != definition.generation
-            || initial_state.state_schema_digest != definition.state_schema_digest
-            || artifact.state_checkpoint_digest != initial_state.content_digest()
-        {
-            return Err(DecisionCellOwnerErrorV1::Binding("initial state"));
-        }
-        if initial_state.state_digest.is_zero() || initial_state.authority.grants_any() {
-            return Err(DecisionCellOwnerErrorV1::InvalidReceipt);
-        }
+        Self::validate_initial_binding(&definition, &profile, &artifact, &initial_state)?;
         if tombstoned {
             // The durable loader already authenticated the full snapshot and
             // its tombstones. Prove this caller-supplied initial receipt is in
@@ -227,6 +269,7 @@ impl DecisionCellOwnerV1 {
             },
             host_evidence_digest: None,
             observer_evidence_digest: None,
+            durability_recovery_required: false,
         })
     }
 
@@ -301,25 +344,32 @@ impl DecisionCellOwnerV1 {
     /// this DecisionCell. The policy artifact remains in CAS; this snapshot
     /// is the state half of the restart contract.
     pub fn persist_state(
-        &self,
+        &mut self,
         path: impl AsRef<Path>,
     ) -> Result<Digest32, DecisionCellOwnerErrorV1> {
-        Ok(DurableStateOwnerV1::persist(
-            path,
-            &self.state_owner.snapshot(),
-        )?)
+        self.require_durable_ready()?;
+        let result = DurableStateOwnerV1::persist(path, &self.state_owner.snapshot());
+        if matches!(&result, Err(DurableStateError::Indeterminate { .. })) {
+            self.durability_recovery_required = true;
+        }
+        Ok(result?)
     }
 
     pub fn persist_state_if_digest(
-        &self,
+        &mut self,
         path: impl AsRef<Path>,
         expected_digest: Option<Digest32>,
     ) -> Result<Digest32, DecisionCellOwnerErrorV1> {
-        Ok(DurableStateOwnerV1::persist_if_digest(
+        self.require_durable_ready()?;
+        let result = DurableStateOwnerV1::persist_if_digest(
             path,
             &self.state_owner.snapshot(),
             expected_digest,
-        )?)
+        );
+        if matches!(&result, Err(DurableStateError::Indeterminate { .. })) {
+            self.durability_recovery_required = true;
+        }
+        Ok(result?)
     }
 
     pub fn set_host_observer_evidence(
@@ -346,6 +396,7 @@ impl DecisionCellOwnerV1 {
         registry: &ArtifactRegistry,
         relative: impl AsRef<Path>,
     ) -> Result<DecisionArtifactLoadReceiptV1, DecisionCellOwnerErrorV1> {
+        self.require_durable_ready()?;
         self.ensure_live()?;
         let payload = decision_policy_artifact_payload_v1(&self.profile)?;
         let (bytes, cas_receipt) = self.artifact_owner.load_candidate(
@@ -394,6 +445,7 @@ impl DecisionCellOwnerV1 {
         uncertainty_ppm: u32,
         ood_ppm: u32,
     ) -> Result<CellRoleStepV1<DecisionResultV1>, DecisionCellOwnerErrorV1> {
+        self.require_durable_ready()?;
         self.ensure_live()?;
         if self.phase != DecisionCellPhaseV1::Ready {
             return Err(DecisionCellOwnerErrorV1::InvalidPhase(self.phase));
@@ -449,6 +501,7 @@ impl DecisionCellOwnerV1 {
     }
 
     pub fn retire(&mut self) -> Result<(), DecisionCellOwnerErrorV1> {
+        self.require_durable_ready()?;
         self.ensure_live()?;
         if self.phase == DecisionCellPhaseV1::Running {
             return Err(DecisionCellOwnerErrorV1::InvalidPhase(self.phase));

@@ -14,7 +14,7 @@ use crate::cognitive_test_support::layout;
 use crate::cognitive_test_support::workspace;
 
 const TERMINAL_MIGRATION: &str =
-    include_str!("../migrations/0017_federation_terminal_revision.sql");
+    include_str!("../migrations/0023_federation_terminal_revision.sql");
 
 type EventRow = (
     String,
@@ -75,27 +75,32 @@ async fn ledger_image(pool: &SqlitePool) -> Vec<(i64, String, String, bool, Vec<
     .expect("complete migration ledger")
 }
 
-async fn migration_16_owner(
+async fn legacy_owner(
     temp: &tempfile::TempDir,
     owner: &AgentId,
+    last_legacy_migration: i64,
 ) -> (CognitiveStore, HeptaAgentLayout) {
     let owner_layout = layout(temp, owner);
     let pool = open_v2_test_pool(&owner_layout)
         .await
         .expect("original migration-2 fixture");
-    let last_legacy_migration = 16;
     MIGRATOR
         .run_to(last_legacy_migration, &pool)
         .await
-        .expect("unchanged migration-16 lineage");
+        .expect("unchanged requested legacy migration lineage");
     // This is a private fixture before the latest migration, not a public
     // read-only handle or a bypass in ordinary store opening.
     let store = CognitiveStore {
         pool,
-        commit_gate: CognitiveCommitGate::default(),
+        observation_pool: None,
+        checkpoint_barrier: None,
+        bound_publication: None,
         owner_agent_id: owner.clone(),
         path: owner_layout.cognitive_root().join(COGNITIVE_DB_FILENAME),
+        commit_gate: CognitiveCommitGate::default(),
+        federation_peer_pools: std::sync::Arc::default(),
         _open_guard: None,
+        local_lease_clock: crate::cognitive_store::lease_clock::LocalLeaseClock::default(),
     };
     (store, owner_layout)
 }
@@ -120,7 +125,7 @@ async fn federation_last_active_revision_survives_migration_and_can_terminate() 
     let temp = tempfile::tempdir().expect("fixture");
     let owner_id = agent_id(/*suffix*/ 71);
     let consumer_id = agent_id(/*suffix*/ 72);
-    let (legacy, owner_layout) = migration_16_owner(&temp, &owner_id).await;
+    let (legacy, owner_layout) = legacy_owner(&temp, &owner_id, /*last_legacy_migration*/ 16).await;
     let access = CognitiveAccess::workspace_private(owner_id.clone(), workspace("terminal.owner"));
     let first = legacy
         .grant_federated_recall(&access, &request(&consumer_id, /*revision*/ 1))
@@ -159,7 +164,15 @@ async fn federation_last_active_revision_survives_migration_and_can_terminate() 
     assert_eq!(federation_image(&store.pool).await, before);
     let ledger = ledger_image(&store.pool).await;
     assert_eq!(&ledger[..old_ledger.len()], old_ledger.as_slice());
-    assert_eq!(ledger.last().expect("migration-17 ledger").0, 17);
+    assert_eq!(ledger.last().expect("migration-24 ledger").0, 24);
+    assert_eq!(
+        ledger
+            .iter()
+            .filter(|row| row.0 >= 23)
+            .map(|row| row.0)
+            .collect::<Vec<_>>(),
+        vec![23, 24]
+    );
     let extension: i64 = sqlx::query_scalar(
         "SELECT COUNT(*) FROM sqlite_schema WHERE name = 'federation_unrelated_index'",
     )
@@ -306,7 +319,7 @@ async fn federation_forward_rebuild_rolls_back_without_changing_history_or_ledge
     let temp = tempfile::tempdir().expect("fixture");
     let owner = agent_id(/*suffix*/ 73);
     let consumer = agent_id(/*suffix*/ 74);
-    let (store, _) = migration_16_owner(&temp, &owner).await;
+    let (store, _) = legacy_owner(&temp, &owner, /*last_legacy_migration*/ 22).await;
     let access = CognitiveAccess::workspace_private(owner, workspace("terminal.owner"));
     let initial = store
         .grant_federated_recall(&access, &request(&consumer, /*revision*/ 1))
@@ -340,7 +353,7 @@ async fn federation_forward_rebuild_rolls_back_without_changing_history_or_ledge
 async fn federation_extension_guard_preserves_custom_objects_and_prior_migration_state() {
     let temp = tempfile::tempdir().expect("fixture");
     let owner = agent_id(/*suffix*/ 75);
-    let (store, _) = migration_16_owner(&temp, &owner).await;
+    let (store, _) = legacy_owner(&temp, &owner, /*last_legacy_migration*/ 22).await;
     sqlx::raw_sql(
         "CREATE INDEX federation_local_extension ON memory_federation_events(generation);
          CREATE TRIGGER federation_local_observation AFTER INSERT ON memory_federation_heads
@@ -357,4 +370,239 @@ async fn federation_extension_guard_preserves_custom_objects_and_prior_migration
     assert_eq!(ledger_image(&store.pool).await, ledger);
     assert_eq!(federation_image(&store.pool).await, before);
     store.close().await;
+}
+
+#[tokio::test]
+async fn federation_current_migration_22_upgrades_without_rewriting_history_or_other_schema() {
+    let temp = tempfile::tempdir().expect("fixture");
+    let owner_id = agent_id(/*suffix*/ 76);
+    let consumer_id = agent_id(/*suffix*/ 77);
+    let (legacy, owner_layout) = legacy_owner(&temp, &owner_id, /*last_legacy_migration*/ 22).await;
+    let access = CognitiveAccess::workspace_private(owner_id.clone(), workspace("terminal.owner"));
+    let initial = legacy
+        .grant_federated_recall(&access, &request(&consumer_id, /*revision*/ 1))
+        .await
+        .expect("current-lineage grant");
+    legacy
+        .revoke_federated_recall(&access, &initial, /*revoked_at_unix_seconds*/ 11)
+        .await
+        .expect("current-lineage revoke");
+    let renewed = legacy
+        .grant_federated_recall(&access, &request(&consumer_id, /*revision*/ 3))
+        .await
+        .expect("current-lineage renewed grant");
+    assert_eq!((renewed.revision(), renewed.generation()), (3, 2));
+    let before = federation_image(&legacy.pool).await;
+    let before_ledger = ledger_image(&legacy.pool).await;
+    let before_schema = unrelated_schema_image(&legacy.pool).await;
+    let mut expected_schema = before_schema.clone();
+    let proof_guard = include_str!("../migrations/0024_pre_boundary_rejection_insert_guard.sql");
+    let definition = &proof_guard[proof_guard
+        .find("CREATE TRIGGER")
+        .expect("compiled proof trigger")..];
+    expected_schema.push((
+        "trigger".to_owned(),
+        "cognitive_operation_pre_boundary_rejections_no_replace".to_owned(),
+        "cognitive_operation_pre_boundary_rejections".to_owned(),
+        Some(definition.trim().trim_end_matches(';').to_owned()),
+    ));
+    expected_schema
+        .sort_by(|left, right| (&left.0, &left.1, &left.2).cmp(&(&right.0, &right.1, &right.2)));
+    assert_eq!(
+        before_ledger.last().expect("current migration-22 ledger").0,
+        22
+    );
+    legacy.close().await;
+
+    let store = CognitiveStore::open(&owner_layout)
+        .await
+        .expect("current migration-22 store upgrades normally");
+    assert_eq!(federation_image(&store.pool).await, before);
+    assert_eq!(unrelated_schema_image(&store.pool).await, expected_schema);
+    let after_ledger = ledger_image(&store.pool).await;
+    assert_eq!(after_ledger.len(), before_ledger.len() + 2);
+    assert_eq!(
+        &after_ledger[..before_ledger.len()],
+        before_ledger.as_slice()
+    );
+    assert_eq!(after_ledger.last().expect("new migration-24 ledger").0, 24);
+    assert_eq!(
+        after_ledger
+            .iter()
+            .skip(before_ledger.len())
+            .map(|row| row.0)
+            .collect::<Vec<_>>(),
+        vec![23, 24]
+    );
+    let terminal = store
+        .revoke_federated_recall_by_id(&access, renewed.id(), /*revoked_at_unix_seconds*/ 31)
+        .await
+        .expect("current grant keeps its exact owner and terminal path");
+    assert_eq!(terminal.capability_id, *renewed.id());
+    assert_eq!((terminal.revision, terminal.generation), (4, 2));
+    let after = federation_image(&store.pool).await;
+    assert_eq!(
+        &after.events[..before.events.len()],
+        before.events.as_slice()
+    );
+    assert_eq!(after.events.len(), before.events.len() + 1);
+    assert_eq!(after.heads, vec![(renewed.id().as_str().to_string(), 4)]);
+    assert_eq!(after.events.last().expect("appended revoke").8, "revoke");
+    let anchor = store
+        .recovery_anchor()
+        .await
+        .expect("current exact schema witness");
+    assert_eq!(anchor.schema_digest.as_str(), REQUIRED_SCHEMA_ORACLE_SHA256);
+    store.close().await;
+
+    let reopened = CognitiveStore::open(&owner_layout)
+        .await
+        .expect("current-lineage migrated store reopens");
+    assert_eq!(federation_image(&reopened.pool).await, after);
+    assert_eq!(ledger_image(&reopened.pool).await, after_ledger);
+    assert_eq!(
+        unrelated_schema_image(&reopened.pool).await,
+        expected_schema
+    );
+    assert_eq!(
+        reopened
+            .federation_capability_status(renewed.id())
+            .await
+            .expect("reopened current status")
+            .expect("same retained capability")
+            .state,
+        FederationCapabilityState::Revoked
+    );
+    reopened.close().await;
+}
+
+async fn unrelated_schema_image(
+    pool: &SqlitePool,
+) -> Vec<(String, String, String, Option<String>)> {
+    schema_image(pool)
+        .await
+        .into_iter()
+        .filter(|(kind, name, _, _)| {
+            !(kind == "table"
+                && matches!(
+                    name.as_str(),
+                    "memory_federation_events" | "memory_federation_heads"
+                ))
+        })
+        .collect()
+}
+
+#[tokio::test]
+async fn federation_inbound_foreign_keys_preserve_extension_rows_and_migration_state() {
+    for (owner_suffix, consumer_suffix, create_extension) in [
+        (
+            78,
+            79,
+            "CREATE TABLE federation_external_reference (
+                 row_id TEXT PRIMARY KEY,
+                 capability_id TEXT NOT NULL,
+                 revision INTEGER NOT NULL,
+                 payload TEXT NOT NULL,
+                 FOREIGN KEY (capability_id, revision)
+                     REFERENCES MEMORY_FEDERATION_EVENTS(capability_id, revision)
+                     ON DELETE CASCADE
+             ) STRICT",
+        ),
+        (
+            80,
+            81,
+            "CREATE TABLE federation_external_reference (
+                 row_id TEXT PRIMARY KEY,
+                 capability_id TEXT NOT NULL,
+                 revision INTEGER NOT NULL,
+                 payload TEXT NOT NULL,
+                 FOREIGN KEY (capability_id)
+                     REFERENCES Memory_Federation_Heads(capability_id)
+                     ON DELETE CASCADE
+             ) STRICT",
+        ),
+    ] {
+        let temp = tempfile::tempdir().expect("extension fixture");
+        let owner = agent_id(owner_suffix);
+        let consumer = agent_id(consumer_suffix);
+        let (store, _) = legacy_owner(&temp, &owner, /*last_legacy_migration*/ 22).await;
+        let access = CognitiveAccess::workspace_private(owner, workspace("terminal.owner"));
+        let grant = store
+            .grant_federated_recall(&access, &request(&consumer, /*revision*/ 1))
+            .await
+            .expect("real owner grant for the external reference");
+        let foreign_keys: i64 = sqlx::query_scalar("PRAGMA foreign_keys")
+            .fetch_one(&store.pool)
+            .await
+            .expect("actual foreign-key enforcement");
+        assert_eq!(foreign_keys, 1);
+        sqlx::raw_sql(create_extension)
+            .execute(&store.pool)
+            .await
+            .expect("valid user extension with an incoming cascade");
+        sqlx::query(
+            "INSERT INTO federation_external_reference
+                 (row_id, capability_id, revision, payload)
+             VALUES ('extension-row', ?, ?, 'user-data-must-survive')",
+        )
+        .bind(grant.id().as_str())
+        .bind(i64::try_from(grant.revision()).expect("bounded revision"))
+        .execute(&store.pool)
+        .await
+        .expect("actual user data references the owner grant");
+        let external_before: Vec<(String, String, i64, String)> = sqlx::query_as(
+            "SELECT row_id, capability_id, revision, payload
+             FROM federation_external_reference ORDER BY row_id",
+        )
+        .fetch_all(&store.pool)
+        .await
+        .expect("complete user extension records");
+        assert_eq!(
+            external_before,
+            vec![(
+                "extension-row".to_string(),
+                grant.id().as_str().to_string(),
+                1,
+                "user-data-must-survive".to_string(),
+            )]
+        );
+        assert!(
+            sqlx::query("PRAGMA foreign_key_check")
+                .fetch_all(&store.pool)
+                .await
+                .expect("valid external dependency")
+                .is_empty()
+        );
+        let before = federation_image(&store.pool).await;
+        let schema = schema_image(&store.pool).await;
+        let ledger = ledger_image(&store.pool).await;
+
+        let error = MIGRATOR
+            .run(&store.pool)
+            .await
+            .expect_err("refuse the unowned incoming dependency before rebuilding");
+        assert!(matches!(
+            error,
+            sqlx::migrate::MigrateError::ExecuteMigration(_, 23)
+        ));
+        let external_after: Vec<(String, String, i64, String)> = sqlx::query_as(
+            "SELECT row_id, capability_id, revision, payload
+             FROM federation_external_reference ORDER BY row_id",
+        )
+        .fetch_all(&store.pool)
+        .await
+        .expect("user extension data remains readable");
+        assert_eq!(external_after, external_before);
+        assert_eq!(federation_image(&store.pool).await, before);
+        assert_eq!(schema_image(&store.pool).await, schema);
+        assert_eq!(ledger_image(&store.pool).await, ledger);
+        assert!(
+            sqlx::query("PRAGMA foreign_key_check")
+                .fetch_all(&store.pool)
+                .await
+                .expect("external dependency remains valid")
+                .is_empty()
+        );
+        store.close().await;
+    }
 }

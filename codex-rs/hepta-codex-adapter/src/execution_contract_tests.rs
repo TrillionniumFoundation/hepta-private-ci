@@ -21,7 +21,7 @@ fn digest(value: &str) -> Digest32 {
 
 fn intent() -> RuntimeToolIntentV1 {
     let organ = id("organ:build");
-    let generation = generation(3);
+    let generation = generation(/*value*/ 3);
     RuntimeToolIntentV1 {
         cell: CellExecutionIntentV1 {
             operation_id: id("operation:1"),
@@ -35,7 +35,7 @@ fn intent() -> RuntimeToolIntentV1 {
                 scope_id: organ,
                 generation,
                 payload_kind: id("tool.arguments"),
-                digest: digest("payload"),
+                digest: digest("arguments"),
             },
             deadline_ms: 100,
         },
@@ -53,8 +53,8 @@ fn intent_digest_is_deterministic_and_generation_bound() {
     assert_eq!(first.cell.intent_digest(), second.cell.intent_digest());
 
     let mut successor = second;
-    successor.cell.generation = generation(4);
-    successor.cell.final_payload.generation = generation(4);
+    successor.cell.generation = generation(/*value*/ 4);
+    successor.cell.final_payload.generation = generation(/*value*/ 4);
     assert_ne!(first.cell.intent_digest(), successor.cell.intent_digest());
 }
 
@@ -73,7 +73,7 @@ fn codex_cell_intent_enters_existing_adapter_spine() {
         codex_home_digest: digest("codex-home"),
         connection_id: 1,
     });
-    let receipt = adapt_codex_cell_intent(1, value.cell).expect("cell admission");
+    let receipt = adapt_codex_cell_intent(/*now_ms*/ 1, value.cell).expect("cell admission");
     assert_eq!(receipt.status, AdapterStatus::Indeterminate);
 }
 
@@ -158,15 +158,27 @@ fn runtime_receipt_rechecks_tool_outcome_digest() {
     };
     assert_eq!(receipt.validate_against(&value), Ok(()));
 
+    // An internally inconsistent intent is rejected before receipt binding.
+    let mut different_arguments = value.clone();
+    different_arguments.arguments_digest = digest("different-arguments");
+    assert_eq!(
+        different_arguments.validate(),
+        Err(ExecutionContractError::ToolPayloadMismatch)
+    );
+    assert_eq!(
+        receipt.validate_against(&different_arguments),
+        Err(ExecutionContractError::ToolPayloadMismatch)
+    );
+    // Keep the alternate request valid so the original receipt-binding
+    // assertion still exercises a different, coherent final-use payload.
+    different_arguments.cell.final_payload.digest = different_arguments.arguments_digest;
+
     for mutated in [
         RuntimeToolIntentV1 {
             tool_id: id("runtime.other"),
             ..value.clone()
         },
-        RuntimeToolIntentV1 {
-            arguments_digest: digest("different-arguments"),
-            ..value.clone()
-        },
+        different_arguments,
         RuntimeToolIntentV1 {
             idempotency_key: id("operation:reused"),
             ..value.clone()
@@ -176,6 +188,7 @@ fn runtime_receipt_rechecks_tool_outcome_digest() {
             ..value.clone()
         },
     ] {
+        assert_eq!(mutated.validate(), Ok(()));
         assert_ne!(value.intent_digest(), mutated.intent_digest());
         assert_eq!(
             receipt.validate_against(&mutated),
@@ -243,8 +256,8 @@ fn runtime_receipt_accepts_pre_admission_retry_and_same_operation_reconciliation
 fn fence_requires_old_writer_and_route_cutover() {
     let base = GenerationFenceWitnessV1 {
         scope_id: id("organ:build"),
-        generation: generation(3),
-        predecessor_generation: Some(generation(2)),
+        generation: generation(/*value*/ 3),
+        predecessor_generation: Some(generation(/*value*/ 2)),
         old_writer_id: id("writer:old"),
         new_writer_id: id("writer:new"),
         fence_digest: digest("fence"),

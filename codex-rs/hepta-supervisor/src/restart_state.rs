@@ -13,6 +13,7 @@ use crate::restart_journal::read_restart_journal;
 use crate::restart_journal::restore_window;
 use crate::restart_journal::unix_millis_now;
 use crate::restart_journal::write_restart_journal;
+use crate::restart_policy::clear_restart_budget;
 use crate::runtime::AgentSlot;
 
 impl<D: ProcessDriver> Supervisor<D> {
@@ -54,10 +55,12 @@ impl<D: ProcessDriver> Supervisor<D> {
             .as_ref()
             .map(|release| release.release_id().clone())
         else {
+            reset_matrix_restart_budget(slot);
             return Ok(());
         };
         if journal.release_id != release_id {
-            return Ok(());
+            reset_matrix_restart_budget(slot);
+            return self.persist_restart_budget_for_release(agent_id, slot, release_id);
         }
 
         let now_unix_millis = unix_millis_now()?;
@@ -67,7 +70,35 @@ impl<D: ProcessDriver> Supervisor<D> {
         slot.matrix.restart_attempt = matrix_attempts;
         slot.matrix.restart_window_started_at = matrix_started;
         slot.matrix.restart_window_started_unix_millis = matrix_wall;
+        // The companion journal has no retry deadline. Preserve a conservative
+        // backoff before allowing another Matrix start after recovery.
+        slot.matrix.retry_at = if matrix_attempts > 0 && !matrix_exhausted {
+            Some(crate::runtime::deadline(
+                now,
+                crate::restart_policy::restart_delay(matrix_attempts),
+            )?)
+        } else {
+            None
+        };
+        slot.matrix.restart_after_exit = false;
         slot.matrix.restart_exhausted = matrix_exhausted;
+        slot.matrix.configured = slot
+            .active_release
+            .as_ref()
+            .is_some_and(|release| release.matrixd_command().is_some());
+        slot.matrix.degraded = slot.matrix.configured && matrix_exhausted;
+        slot.matrix.last_error = slot
+            .matrix
+            .degraded
+            .then(|| "Matrix restart budget exhausted during recovery".to_string());
+
+        let normalized_matrix = DurableRestartWindow {
+            attempts: matrix_attempts,
+            window_started_unix_millis: matrix_wall,
+        };
+        if normalized_matrix != journal.matrix {
+            self.persist_restart_budget_for_release(agent_id, slot, release_id)?;
+        }
         Ok(())
     }
 
@@ -91,4 +122,15 @@ impl<D: ProcessDriver> Supervisor<D> {
         )?;
         write_restart_journal(record.layout.run_root(), &journal)
     }
+}
+
+fn reset_matrix_restart_budget<P>(slot: &mut AgentSlot<P>) {
+    clear_restart_budget(
+        &mut slot.matrix.restart_attempt,
+        &mut slot.matrix.restart_window_started_at,
+    );
+    slot.matrix.restart_window_started_unix_millis = None;
+    slot.matrix.retry_at = None;
+    slot.matrix.restart_after_exit = false;
+    slot.matrix.restart_exhausted = false;
 }

@@ -370,7 +370,9 @@ async fn native_batch_matches_original_full_observations_journal_and_cursor() ->
             native_snapshot.dispatches,
             native_snapshot.observation_drops,
         ),
-        (5, 11, 5, 5)
+        // One owner selection plus the existing Notes and Calculator
+        // retirement filters add three destination identity reads.
+        (5, 14, 5, 5)
     );
     Ok(())
 }

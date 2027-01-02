@@ -71,9 +71,11 @@ impl ObjectiveRuntimeHost {
         let authbus = authbus_ingress::attached(agentd)?;
         let trust = authbus.trust(agentd)?;
         let issuer = trust.issuer()?;
+        let claims = objective_claims(agentd.identity(), &request, &payload)?;
+        let signature: [u8; 64] = hex_bytes(&request.signature_hex)?;
         let message = SignedMessage {
-            claims: objective_claims(agentd.identity(), &request, &payload)?,
-            signature: hex_bytes(&request.signature_hex)?,
+            claims,
+            signature: signature.into(),
         };
         let authenticated = message
             .authenticate(
@@ -135,7 +137,7 @@ impl ObjectiveRuntimeHost {
             expires_at_ms: authenticated.claims().expires_at_ms,
             scope_digest: authenticated.claims().scope_digest,
             signed_body_digest: authenticated.claims().payload_digest,
-            signature: message.signature,
+            signature,
         };
 
         // Durable publication and replay-frontier mutation remain serialized,

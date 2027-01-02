@@ -277,6 +277,29 @@ pub fn finalize_credit_batch(
     credit_canonical::canonical_credit_batch(batch)
 }
 
+/// Canonical structure and conserved values only; never current authority.
+/// Historical callers still bind the complete admitted event and evidence.
+pub(crate) fn canonical_credit_batch_receipt(
+    batch: CreditAllocationBatchV1,
+) -> Result<CreditAllocationReceiptV1, CausalV2Error> {
+    credit_canonical::canonical_credit_batch(batch)
+}
+
+// Shared borrowed checks let history reject an oversized request before copying
+// it. Their order remains the original support/finalized/allocation-limit order.
+pub(crate) fn validate_credit_batch_shape(
+    batch: &CreditAllocationBatchV1,
+) -> Result<(), CausalV2Error> {
+    require_digest(batch.support_digest, "credit support")?;
+    if !batch.finalized {
+        return Err(CausalV2Error::CreditNotFinalized);
+    }
+    if batch.allocations.is_empty() || batch.allocations.len() > MAX_CREDIT_ALLOCATIONS {
+        return Err(CausalV2Error::CreditLimit);
+    }
+    Ok(())
+}
+
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct DatasetFreezeRequestV1 {
     pub snapshot_id: StableId,

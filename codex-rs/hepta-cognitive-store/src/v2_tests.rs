@@ -43,9 +43,9 @@ fn snapshot_key() -> CognitiveSnapshotKeyV1 {
         knowledge_fact_frontier: 1,
         tombstone_frontier: 1,
         source_ledger_frontier: 1,
-        knowledge_graph_generation: generation(1),
-        compact_checkpoint_generation: generation(1),
-        prompt_registry_revision: revision(1),
+        knowledge_graph_generation: generation(/*value*/ 1),
+        compact_checkpoint_generation: generation(/*value*/ 1),
+        prompt_registry_revision: revision(/*value*/ 1),
         retrieval_profile_digest: digest("retrieval"),
         encoder_preprocessor_digest: digest("encoder"),
         authority_epoch: 1,
@@ -166,8 +166,12 @@ impl StoreAuthorityVerifierV2 for Verifier {
 }
 
 fn store() -> AdmittedCognitiveStoreV2 {
-    AdmittedCognitiveStoreV2::new(snapshot_key(), digest("writer-fence"), 128)
-        .unwrap_or_else(|error| panic!("valid store: {error}"))
+    AdmittedCognitiveStoreV2::new(
+        snapshot_key(),
+        digest("writer-fence"),
+        /*maximum_record_revisions*/ 128,
+    )
+    .unwrap_or_else(|error| panic!("valid store: {error}"))
 }
 
 #[test]
@@ -191,8 +195,8 @@ fn admission_appends_full_revision_history_and_advances_frontiers() {
     assert_eq!(second_receipt.committed_frontier, 3);
     let history = store.history(&id("memory:1")).expect("history exists");
     assert_eq!(history.len(), 2);
-    assert_eq!(history[0].revision, revision(1));
-    assert_eq!(history[1].revision, revision(2));
+    assert_eq!(history[0].revision, revision(/*value*/ 1));
+    assert_eq!(history[1].revision, revision(/*value*/ 2));
     assert_eq!(
         history[1].predecessor_digest,
         Some(history[0].record_digest())
@@ -306,7 +310,7 @@ fn export_reopen_and_snapshot_preserve_history_and_tombstones() {
     let image = store
         .export_image()
         .unwrap_or_else(|error| panic!("export image: {error}"));
-    let reopened = AdmittedCognitiveStoreV2::reopen(image, 128)
+    let reopened = AdmittedCognitiveStoreV2::reopen(image, /*maximum_record_revisions*/ 128)
         .unwrap_or_else(|error| panic!("reopen: {error}"));
     assert_eq!(reopened.snapshot_key(), store.snapshot_key());
     assert_eq!(reopened.history(&id("memory:1")).expect("history").len(), 2);
@@ -317,7 +321,7 @@ fn export_reopen_and_snapshot_preserve_history_and_tombstones() {
 
     let snapshot = reopened
         .open_snapshot(
-            10,
+            /*now_unix_ms*/ 10,
             SnapshotOpenRequestV2 {
                 request_id: id("snapshot:1"),
                 scope_id: id("scope:store"),
@@ -332,7 +336,7 @@ fn export_reopen_and_snapshot_preserve_history_and_tombstones() {
         .unwrap_or_else(|error| panic!("open snapshot: {error}"));
     assert_eq!(snapshot.snapshot.records.len(), 2);
     snapshot
-        .validate(10)
+        .validate(/*now_unix_ms*/ 10)
         .unwrap_or_else(|error| panic!("validate snapshot: {error}"));
 }
 
@@ -370,8 +374,12 @@ fn admission_rejects_unverified_and_contradicted_candidates_before_materializati
 
 #[test]
 fn tombstone_uses_reserved_capacity_after_ordinary_capacity_is_full() {
-    let mut store = AdmittedCognitiveStoreV2::new(snapshot_key(), digest("writer-fence"), 1)
-        .unwrap_or_else(|error| panic!("valid one-record store: {error}"));
+    let mut store = AdmittedCognitiveStoreV2::new(
+        snapshot_key(),
+        digest("writer-fence"),
+        /*maximum_record_revisions*/ 1,
+    )
+    .unwrap_or_else(|error| panic!("valid one-record store: {error}"));
     let first = candidate(
         "memory:capacity:1",
         "content:v1",
@@ -415,8 +423,12 @@ fn tombstone_uses_reserved_capacity_after_ordinary_capacity_is_full() {
 
 #[test]
 fn saturated_retry_journal_blocks_new_admission_but_not_forget() {
-    let mut store = AdmittedCognitiveStoreV2::new(snapshot_key(), digest("writer-fence"), 1)
-        .unwrap_or_else(|error| panic!("valid one-record store: {error}"));
+    let mut store = AdmittedCognitiveStoreV2::new(
+        snapshot_key(),
+        digest("writer-fence"),
+        /*maximum_record_revisions*/ 1,
+    )
+    .unwrap_or_else(|error| panic!("valid one-record store: {error}"));
     let value = candidate(
         "memory:journal:1",
         "content:v1",
@@ -513,7 +525,7 @@ fn image_rejects_sequence_and_frontier_claims_not_derived_from_history() {
 
     let mut wrong_sequence = image.clone();
     wrong_sequence.sequence =
-        LogicalSequence::new(99).unwrap_or_else(|error| panic!("sequence: {error}"));
+        LogicalSequence::new(/*value*/ 99).unwrap_or_else(|error| panic!("sequence: {error}"));
     wrong_sequence.image_digest = wrong_sequence.compute_image_digest();
     assert_eq!(
         wrong_sequence.validate(),
@@ -604,22 +616,32 @@ fn paged_snapshot_preserves_exact_ancestry_across_page_boundaries() {
         .unwrap_or_else(|error| panic!("append second record: {error}"));
 
     let first_page = store
-        .open_snapshot_page(10, page_request(&store, "page:1", None, 1))
+        .open_snapshot_page(
+            /*now_unix_ms*/ 10,
+            page_request(
+                &store, "page:1", /*after*/ None, /*maximum_records*/ 1,
+            ),
+        )
         .unwrap_or_else(|error| panic!("first page: {error}"));
     assert_eq!(first_page.records.len(), 1);
     assert!(!first_page.complete);
-    assert_eq!(first_page.records[0].revision, revision(1));
+    assert_eq!(first_page.records[0].revision, revision(/*value*/ 1));
     let first_cursor = first_page.next.expect("next cursor");
 
     let second_page = store
         .open_snapshot_page(
-            10,
-            page_request(&store, "page:2", Some(first_cursor.clone()), 1),
+            /*now_unix_ms*/ 10,
+            page_request(
+                &store,
+                "page:2",
+                Some(first_cursor.clone()),
+                /*maximum_records*/ 1,
+            ),
         )
         .unwrap_or_else(|error| panic!("second page: {error}"));
     assert_eq!(second_page.records.len(), 1);
     assert_eq!(second_page.records[0].record_id, first_cursor.record_id);
-    assert_eq!(second_page.records[0].revision, revision(2));
+    assert_eq!(second_page.records[0].revision, revision(/*value*/ 2));
     assert_eq!(
         second_page.records[0].predecessor_digest,
         Some(first_cursor.record_digest)
@@ -627,7 +649,15 @@ fn paged_snapshot_preserves_exact_ancestry_across_page_boundaries() {
     assert!(!second_page.complete);
 
     let third_page = store
-        .open_snapshot_page(10, page_request(&store, "page:3", second_page.next, 1))
+        .open_snapshot_page(
+            /*now_unix_ms*/ 10,
+            page_request(
+                &store,
+                "page:3",
+                second_page.next,
+                /*maximum_records*/ 1,
+            ),
+        )
         .unwrap_or_else(|error| panic!("third page: {error}"));
     assert_eq!(third_page.records.len(), 1);
     assert_eq!(third_page.records[0].record_id, id("memory:page:b"));
@@ -658,7 +688,15 @@ fn paged_snapshot_rejects_continuation_after_store_cut_changes() {
         .unwrap_or_else(|error| panic!("append second: {error}"));
 
     let first_page = store
-        .open_snapshot_page(10, page_request(&store, "page:stable:1", None, 1))
+        .open_snapshot_page(
+            /*now_unix_ms*/ 10,
+            page_request(
+                &store,
+                "page:stable:1",
+                /*after*/ None,
+                /*maximum_records*/ 1,
+            ),
+        )
         .unwrap_or_else(|error| panic!("first page: {error}"));
     let cursor = first_page.next.expect("continuation cursor");
 
@@ -673,7 +711,15 @@ fn paged_snapshot_rejects_continuation_after_store_cut_changes() {
         .unwrap_or_else(|error| panic!("append intervening mutation: {error}"));
 
     assert_eq!(
-        store.open_snapshot_page(10, page_request(&store, "page:stable:2", Some(cursor), 1),),
+        store.open_snapshot_page(
+            /*now_unix_ms*/ 10,
+            page_request(
+                &store,
+                "page:stable:2",
+                Some(cursor),
+                /*maximum_records*/ 1
+            ),
+        ),
         Err(CognitiveStoreV2Error::SnapshotCursorMismatch)
     );
 }
@@ -701,25 +747,46 @@ fn paged_snapshot_rejects_forged_cursor_and_broken_page_ancestry() {
         .unwrap_or_else(|error| panic!("append correction: {error}"));
 
     let first_page = store
-        .open_snapshot_page(10, page_request(&store, "page:forged:1", None, 1))
+        .open_snapshot_page(
+            /*now_unix_ms*/ 10,
+            page_request(
+                &store,
+                "page:forged:1",
+                /*after*/ None,
+                /*maximum_records*/ 1,
+            ),
+        )
         .unwrap_or_else(|error| panic!("first page: {error}"));
     let mut forged = first_page.next.clone().expect("cursor");
     forged.record_digest = digest("forged-cursor");
     assert_eq!(
-        store.open_snapshot_page(10, page_request(&store, "page:forged:2", Some(forged), 1),),
+        store.open_snapshot_page(
+            /*now_unix_ms*/ 10,
+            page_request(
+                &store,
+                "page:forged:2",
+                Some(forged),
+                /*maximum_records*/ 1
+            ),
+        ),
         Err(CognitiveStoreV2Error::SnapshotCursorMismatch)
     );
 
     let mut second_page = store
         .open_snapshot_page(
-            10,
-            page_request(&store, "page:forged:3", first_page.next, 1),
+            /*now_unix_ms*/ 10,
+            page_request(
+                &store,
+                "page:forged:3",
+                first_page.next,
+                /*maximum_records*/ 1,
+            ),
         )
         .unwrap_or_else(|error| panic!("second page: {error}"));
     second_page.records[0].predecessor_digest = Some(digest("wrong-predecessor"));
     second_page.page_digest = second_page.compute_page_digest();
     assert_eq!(
-        second_page.validate(10),
+        second_page.validate(/*now_unix_ms*/ 10),
         Err(CognitiveStoreV2Error::SnapshotPageAncestryMismatch)
     );
 }

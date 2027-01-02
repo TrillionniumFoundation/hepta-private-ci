@@ -193,7 +193,9 @@ fn ack_method(snapshot: &CognitiveContextSnapshot) -> AgentdMethod {
 #[tokio::test]
 async fn dispatcher_read_post_io_fence_drops_preparation_without_append_or_lease() {
     let fixture = ServingFixture::new().await;
-    fixture.provider.drain_on_call.store(2, Ordering::SeqCst);
+    // Source adds a post-preparation CURRENT observation. Drain at that
+    // actual final awaited boundary, then exercise the original serving fence.
+    fixture.provider.drain_on_call.store(3, Ordering::SeqCst);
     let response = fixture
         .state
         .response(
@@ -213,9 +215,9 @@ async fn dispatcher_read_post_io_fence_drops_preparation_without_append_or_lease
         ),
         "expected the existing serving-readiness rejection, got {response:?}"
     );
-    assert_eq!(fixture.provider.calls.load(Ordering::SeqCst), 3);
+    assert_eq!(fixture.provider.calls.load(Ordering::SeqCst), 4);
     assert_eq!(fixture.sink.append_attempt_count(), 0);
-    assert!(fixture.sink.snapshot_for_test().records().is_empty());
+    super::assert_only_preparations(&fixture.sink, 1);
     assert!(
         fixture
             .state
@@ -231,7 +233,8 @@ async fn dispatcher_read_post_io_fence_drops_preparation_without_append_or_lease
 async fn dispatcher_ack_post_io_fence_prevents_learning_append() {
     let fixture = ServingFixture::new().await;
     let snapshot = fixture.read().await;
-    fixture.provider.drain_on_call.store(4, Ordering::SeqCst);
+    assert_eq!(fixture.provider.calls.load(Ordering::SeqCst), 4);
+    fixture.provider.drain_on_call.store(5, Ordering::SeqCst);
     let response = fixture
         .state
         .response(
@@ -248,9 +251,9 @@ async fn dispatcher_ack_post_io_fence_prevents_learning_append() {
         ),
         "expected the existing serving-readiness rejection, got {response:?}"
     );
-    assert_eq!(fixture.provider.calls.load(Ordering::SeqCst), 5);
+    assert_eq!(fixture.provider.calls.load(Ordering::SeqCst), 6);
     assert_eq!(fixture.sink.append_attempt_count(), 0);
-    assert!(fixture.sink.snapshot_for_test().records().is_empty());
+    super::assert_only_preparations(&fixture.sink, 1);
 }
 
 #[tokio::test]
@@ -310,8 +313,9 @@ async fn dispatcher_rechecks_real_generation_after_durable_ack_wait() {
     );
     assert_eq!(fixture.sink.append_attempt_count(), 1);
     let ledger = fixture.sink.snapshot_for_test();
-    assert_eq!(ledger.records().len(), 1);
-    let LedgerEvent::RetrievalAssignment(fact) = &ledger.records()[0].event else {
+    assert_eq!(ledger.records().len(), 2);
+    super::assert_unexposed_preparation(&ledger.records()[0].event);
+    let LedgerEvent::RetrievalAssignment(fact) = &ledger.records()[1].event else {
         panic!("real ACK did not retain its original retrieval fact");
     };
     assert!(fact.context_exposed);

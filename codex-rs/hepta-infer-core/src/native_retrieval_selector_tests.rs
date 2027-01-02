@@ -496,3 +496,62 @@ fn maximum_original_native_identity_and_integer_bounds_keep_exact_legacy_binding
     owner.abort_native_before_effect(token, "qualified original bound".to_string())?;
     Ok(())
 }
+
+#[test]
+fn selector_dependency_cut_preserves_live_token_order_and_cold_terminal_readback() -> TestResult {
+    let directory = Directory::new()?;
+    let path = directory.journal();
+    let mut owner = DurableInferenceControl::open(&path, /*capacity*/ 4)?;
+    owner.append(&"\n".repeat(/*n*/ 8192))?;
+    let token = prepare(&mut owner, "one")?;
+    let binding = owner.retain_native_retrieval_selector(&token, ack_selector())?;
+    let before = journal_bytes(&owner.file)?;
+    let offset = before
+        .windows(JOURNAL_PREFIX.len())
+        .position(|bytes| bytes == JOURNAL_PREFIX.as_bytes())
+        .ok_or("missing retained selector")?;
+    let receipt = owner.compact_journal()?;
+    assert!(receipt.after_bytes < receipt.before_bytes);
+    assert!(journal_bytes(&owner.file)?.ends_with(&before[offset..]));
+    let compacted = journal_bytes(&owner.file)?;
+    assert_eq!(
+        owner.retain_native_retrieval_selector(&token, ack_selector())?,
+        binding
+    );
+    assert_eq!(journal_bytes(&owner.file)?, compacted);
+
+    owner.native_started("one", "fixture-turn".to_string())?;
+    let record = owner.settle_native("one", output(NativeRunStatus::Completed))?;
+    let selected = physical(&owner, "one")?;
+    owner.compact_journal()?;
+    let before_archive = journal_bytes(&owner.file)?;
+    let entries = fs::read_dir(&directory.0)?
+        .map(|entry| entry.map(|entry| entry.file_name()))
+        .collect::<Result<std::collections::BTreeSet<_>, _>>()?;
+    assert_eq!(
+        owner.compact_native_journal(),
+        Err(Error::InvalidTransition)
+    );
+    assert_eq!(journal_bytes(&owner.file)?, before_archive);
+    assert_eq!(
+        fs::read_dir(&directory.0)?
+            .map(|entry| entry.map(|entry| entry.file_name()))
+            .collect::<Result<std::collections::BTreeSet<_>, _>>()?,
+        entries,
+    );
+    drop(owner);
+
+    let mut reopened = DurableInferenceControl::open(&path, /*capacity*/ 4)?;
+    assert_eq!(reopened.native_record("one"), Some(&record));
+    let view = reopened.current_native_retrieval_assignment_terminal("one", selected, binding)?;
+    assert_eq!(view.selector(), &ack_selector());
+    assert_eq!(view.terminal().started_revision(), 3);
+    assert_eq!(view.binding_digest(), binding);
+    drop(view);
+    assert_eq!(
+        reopened.retain_native_retrieval_selector(&token, ack_selector()),
+        Err(Error::InvalidTransition),
+    );
+    assert_eq!(journal_bytes(&reopened.file)?, before_archive);
+    Ok(())
+}

@@ -28,6 +28,21 @@ impl LearningArtifactOwnerHost {
         Ok((host, frontier))
     }
 
+    pub(crate) fn open_with_complete_provenance_and_withdrawal_registry(
+        root: &Path,
+        trust: ArtifactOwnerTrustV1,
+        lease: SignedArtifactWriterLeaseV1,
+        required_current_head: Option<SignedCurrentArtifactHeadV1>,
+        withdrawals: &DatasetWithdrawalRegistry,
+        binding: Digest32,
+        now: u64,
+    ) -> Result<(Self, Option<SignedDatasetWithdrawalFrontierV1>), ArtifactOwnerHostError> {
+        let host =
+            Self::open_with_complete_provenance(root, trust, lease, required_current_head, now)?;
+        let frontier = host.recover_withdrawal_frontier(withdrawals, binding, now)?;
+        Ok((host, frontier))
+    }
+
     pub(crate) fn verify_new_withdrawal_frontier(
         &self,
         signed: &SignedDatasetWithdrawalFrontierV1,
@@ -137,7 +152,7 @@ impl LearningArtifactOwnerHost {
                 {
                     return Err(ArtifactOwnerHostError::WithdrawalFrontierConflict);
                 }
-                sync_recovered_owner_file(&file)?;
+                sync_recovered_owner_file(&file, path)?;
                 previous = Some(signed);
             }
             let last = previous

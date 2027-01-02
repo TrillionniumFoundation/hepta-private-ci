@@ -230,10 +230,25 @@ pub(super) fn lifecycle(event: &NativeEvent) -> Result<(), Error> {
         NativeEvent::AbortBeforeEffect { request_id, reason } => {
             lifecycle_reason(request_id, reason)
         }
-        NativeEvent::Observe { request_id, output } => lifecycle_observation(request_id, output),
+        NativeEvent::Observe {
+            request_id,
+            output,
+            protected_output: None,
+        } => lifecycle_observation(request_id, output),
         NativeEvent::Cancel { request_id } => lifecycle_request(request_id),
-        NativeEvent::Reserve { .. } | NativeEvent::Dispatch { .. } | NativeEvent::Stop { .. } => {
-            Err(Error::InvalidTransition)
-        }
+        NativeEvent::Reserve { .. }
+        | NativeEvent::ReservePreparedV2 { .. }
+        | NativeEvent::ReservePreparedV3 { .. }
+        | NativeEvent::Dispatch { .. }
+        | NativeEvent::Stop { .. }
+        | NativeEvent::BindExecution { .. }
+        | NativeEvent::Reconcile { .. }
+        | NativeEvent::Retire { .. }
+        | NativeEvent::CheckpointReference { .. }
+        | NativeEvent::RefineUsage { .. }
+        | NativeEvent::Observe {
+            protected_output: Some(_),
+            ..
+        } => Err(Error::InvalidTransition),
     }
 }

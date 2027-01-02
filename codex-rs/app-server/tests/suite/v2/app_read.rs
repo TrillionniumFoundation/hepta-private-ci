@@ -30,7 +30,6 @@ use codex_config::types::AuthCredentialsStoreMode;
 use pretty_assertions::assert_eq;
 use serde_json::Value;
 use serde_json::json;
-use tempfile::TempDir;
 use tokio::net::TcpListener;
 use tokio::task::JoinHandle;
 use tokio::time::timeout;
@@ -115,7 +114,7 @@ async fn app_read_deduplicates_orders_partial_misses_and_reuses_cached_metadata(
         "tpp",
     );
     let (server_url, server_handle) = start_batch_server(state.clone()).await?;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     write_apps_config(codex_home.path(), &server_url, Some("tpp"))?;
     let mut mcp = TestAppServer::builder()
         .with_codex_home(codex_home.path())
@@ -214,7 +213,7 @@ async fn app_read_refetches_metadata_only_cache_entries_when_tools_are_requested
         "codex",
     );
     let (server_url, server_handle) = start_batch_server(state.clone()).await?;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     write_apps_config(
         codex_home.path(),
         &server_url,
@@ -299,7 +298,7 @@ async fn app_read_thread_id_uses_effective_thread_config() -> Result<()> {
         "codex",
     );
     let (server_url, server_handle) = start_batch_server(state.clone()).await?;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     write_apps_config(
         codex_home.path(),
         &server_url,
@@ -366,7 +365,7 @@ async fn app_read_backend_failure_preserves_fresh_cached_records() -> Result<()>
         "codex",
     );
     let (server_url, server_handle) = start_batch_server(state.clone()).await?;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     write_apps_config(
         codex_home.path(),
         &server_url,
@@ -433,7 +432,7 @@ async fn app_read_adds_plugin_display_names_without_starting_mcp() -> Result<()>
         "codex",
     );
     let (server_url, server_handle) = start_batch_server(state.clone()).await?;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     std::fs::write(
         codex_home.path().join("config.toml"),
         format!(
@@ -504,7 +503,7 @@ enabled = false
 
 #[tokio::test]
 async fn app_read_rejects_more_than_one_hundred_input_ids() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let mut mcp = TestAppServer::builder()
         .with_codex_home(codex_home.path())
         .without_auto_env()

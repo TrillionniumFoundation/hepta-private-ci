@@ -277,6 +277,10 @@ class WorkflowCommandBindingTests(GitExecutionFixture):
             self.repo / "scripts/hepta_ci_dependencies.py",
         )
         shutil.copyfile(
+            RUNNER.with_name("hepta_ci_module_paths.py"),
+            self.repo / "scripts/hepta_ci_module_paths.py",
+        )
+        shutil.copyfile(
             RUNNER.with_name("hepta_ci_runtime_binaries.py"),
             self.repo / "scripts/hepta_ci_runtime_binaries.py",
         )
@@ -389,7 +393,9 @@ class WorkflowCommandBindingTests(GitExecutionFixture):
         )
         self.assertEqual(test["before"], lint["before"])
         self.assertEqual(test["before"]["commit"], self.source)
-        self.assertEqual(test["working_directory"], str(self.repo / "codex-rs"))
+        self.assertEqual(
+            test["working_directory"], str((self.repo / "codex-rs").resolve())
+        )
 
     def test_shell_test_failure_has_no_lint_pass_receipt(self):
         result = subprocess.run(

@@ -1,0 +1,58 @@
+--- a/native_contract.py
++++ b/native_contract.py
+@@ -177,9 +177,55 @@
+             lower -= factor * cdf_laplace(self.neg - power, center - x, self.width)
+         return self.pos * upper + self.neg * lower if derivative else upper + lower
+ 
++    def _equity_near_boundary(self, x, derivative):
++        """Stable local evaluation of the same finite-maturity equity equation.
++
++        At the endogenous boundary E(0)=E_x(0)=0. The original closed
++        resolvent subtracts O(1) terms to produce an O(x**2) value. This
++        equivalent Volterra initial-value formula uses an eight-point
++        Gauss--Legendre rule on a short interval and has no such subtraction.
++        This local numerical stabilization is not a new closed-form claim.
++        """
++        nodes = (
++            (-0.9602898564975363, 0.1012285362903763),
++            (-0.7966664774136267, 0.2223810344533745),
++            (-0.5255324099163290, 0.3137066458778873),
++            (-0.1834346424956498, 0.3626837833783620),
++            ( 0.1834346424956498, 0.3626837833783620),
++            ( 0.5255324099163290, 0.3137066458778873),
++            ( 0.7966664774136267, 0.2223810344533745),
++            ( 0.9602898564975363, 0.1012285362903763),
++        )
++        boundary_source = (
++            self.params.dividend * self.boundary
++            + self.recovery_value - self.overhead
++        )
++        result = 0.0
++        for node, weight in nodes:
++            y = 0.5 * x * (1.0 + node)
++            distance = x - y
++            # The boundary value is retained explicitly, so subtracting debt
++            # prices cannot destroy the leading source near y=0.
++            cash = (
++                boundary_source
++                + self.params.dividend * self.boundary * expm1(y)
++                + self.terminal * (1.0 - self.passage(y, self.params.maturity))
++                + (self.recovery_value - self.amortized)
++                * (self.passage(y, self.params.maturity, self.q) - 1.0)
++            )
++            if derivative:
++                kernel = self.neg * exp(self.neg * distance) - self.pos * exp(self.pos * distance)
++            else:
++                kernel = -exp(self.neg * distance) * expm1((self.pos - self.neg) * distance)
++            result += weight * kernel * cash
++        return 0.5 * x * result / self.scale
++
+     def _equity_resolvent(self, x, derivative):
+         if x <= 0:
+             return 0.0
++        local_cutoff = min(0.02, 0.1 * self.width, 0.1 / (self.pos - self.neg))
++        if x <= local_cutoff:
++            return self._equity_near_boundary(x, derivative)
+         return (
+             self.params.dividend * self.boundary * self._power_resolvent(x, 1, derivative)
+             + self.fixed_cash * self._power_resolvent(x, 0, derivative)

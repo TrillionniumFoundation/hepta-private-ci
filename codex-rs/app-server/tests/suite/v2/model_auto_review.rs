@@ -57,7 +57,7 @@ async fn app_server(
     config: MockResponsesConfig,
     requirements: &str,
 ) -> Result<(TempDir, TestAppServer)> {
-    let home = TempDir::new()?;
+    let home = app_test_support::create_codex_home()?;
     config.write(home.path())?;
     std::fs::write(home.path().join("requirements.toml"), requirements)?;
     let server = TestAppServer::builder()

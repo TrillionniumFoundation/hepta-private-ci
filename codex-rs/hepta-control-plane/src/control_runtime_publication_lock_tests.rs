@@ -15,18 +15,16 @@ fn publication(
     expected: ControlRuntimePublicationHeadV1,
     payload: &[u8],
 ) -> ControlRuntimePublicationV1 {
-    ControlRuntimePublicationV1::new(
+    ControlRuntimePublicationV1::from_request(ControlRuntimePublicationRequestV1 {
+        owner_id: owner_id(),
         expected,
-        ControlRuntimePublicationRequestV1 {
-            owner_id: owner_id(),
-            policy_epoch: 1,
-            kind: ControlRuntimePublicationKindV1::DecisionCommitted,
-            subject_digest: Digest32::of_bytes(payload),
-            payload: payload.to_vec(),
-            journal_head: PlannerJournalHeadV1::empty(),
-            occurred_at_micros: 10,
-        },
-    )
+        policy_epoch: 1,
+        kind: ControlRuntimePublicationKindV1::DecisionCommitted,
+        subject_digest: Digest32::of_bytes(payload),
+        payload: payload.to_vec(),
+        journal_head: PlannerJournalHeadV1::empty(),
+        occurred_at_micros: 10,
+    })
     .expect("publication")
 }
 

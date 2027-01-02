@@ -19,3 +19,15 @@ The workspace Cargo.lock and MODULE.bazel.lock identify the actual graph.
 `HEPTA-repository-format.patch` records the separate, mechanical repository
 Rust formatting pass. Apply the compatibility patch first, then formatting.
 The manifest records both patch hashes and final original-file hashes.
+
+## Retained portability and provider regressions
+
+HEPTA-portability-regressions.patch follows the compatibility and formatting
+patches. It records the existing source-branch test-module registration, its two
+test files, and their test-only manifest dependencies. These regressions cover
+SEC1 and JWK compatibility, independent ES256 verification, randomized signing,
+actual provider refresh requests, persisted-cache restart, failed refresh
+atomicity, and expiry under the existing refresh throttle. Runtime login code
+is retained. HEPTA_SOURCE.json preserves the preceding metadata identity and
+records both the previous and resulting file hashes. This source integration
+does not claim that these tests have been rerun in the combined workspace.

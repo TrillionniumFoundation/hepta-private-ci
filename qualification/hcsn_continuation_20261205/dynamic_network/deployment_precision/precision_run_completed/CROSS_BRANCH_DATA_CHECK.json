@@ -1,0 +1,60 @@
+{
+  "scope": "same six populations; no additional independent samples",
+  "checks": [
+    {
+      "precision_dataset": "fresh_65201_ID.npz",
+      "generic_dataset": "fresh_id_65321.npz",
+      "rng_seed": 65321,
+      "equal_arrays": {
+        "x": true,
+        "target": true
+      }
+    },
+    {
+      "precision_dataset": "fresh_65201_OOD.npz",
+      "generic_dataset": "fresh_ood_75321.npz",
+      "rng_seed": 75321,
+      "equal_arrays": {
+        "x": true,
+        "target": true
+      }
+    },
+    {
+      "precision_dataset": "fresh_65203_ID.npz",
+      "generic_dataset": "fresh_id_65323.npz",
+      "rng_seed": 65323,
+      "equal_arrays": {
+        "x": true,
+        "target": true
+      }
+    },
+    {
+      "precision_dataset": "fresh_65203_OOD.npz",
+      "generic_dataset": "fresh_ood_75323.npz",
+      "rng_seed": 75323,
+      "equal_arrays": {
+        "x": true,
+        "target": true
+      }
+    },
+    {
+      "precision_dataset": "fresh_65209_ID.npz",
+      "generic_dataset": "fresh_id_65329.npz",
+      "rng_seed": 65329,
+      "equal_arrays": {
+        "x": true,
+        "target": true
+      }
+    },
+    {
+      "precision_dataset": "fresh_65209_OOD.npz",
+      "generic_dataset": "fresh_ood_75329.npz",
+      "rng_seed": 75329,
+      "equal_arrays": {
+        "x": true,
+        "target": true
+      }
+    }
+  ],
+  "all_equal": true
+}

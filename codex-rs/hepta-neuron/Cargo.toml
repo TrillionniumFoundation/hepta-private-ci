@@ -12,6 +12,7 @@ doctest = false
 
 [features]
 default = []
+qualification-owned-file-read = ["codex-hepta-infer-core/qualification-owned-file-read"]
 # Local qualification only; ordinary product dispatch uses inference.control.
 memory-cell-qualification = []
 # Separate local full-state profile; never enabled by ordinary model dispatch.
@@ -58,6 +59,7 @@ name = "cell_head_artifact_readback_v1"
 test = true
 
 [dependencies]
+codex-hepta-cognitive-types = { path = "../hepta-cognitive-types" }
 codex-hepta-infer-core = { path = "../hepta-infer-core" }
 codex-hepta-types = { path = "../hepta-types" }
 codex-utils-hia-native = { path = "../utils/hia-native", optional = true }
@@ -65,6 +67,7 @@ hmac = { workspace = true }
 serde = { workspace = true, features = ["derive"] }
 serde_json = { workspace = true }
 sha2 = { workspace = true }
+sha3 = "=0.10.9"
 
 [target.'cfg(unix)'.dev-dependencies]
 libc = { workspace = true }

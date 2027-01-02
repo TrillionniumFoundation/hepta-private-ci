@@ -1,0 +1,102 @@
+{
+  "status": "INDEPENDENT_READ_ONLY_MATH_AND_SOURCE_REVIEW_COMPLETE",
+  "files": {
+    "RESULTS.json": {
+      "bytes": 6386,
+      "sha256": "77dc7f40d803d86ab74ab2d0210563f8f8589f0decd6b7cf85480866802631e3"
+    },
+    "RUN.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "verify_recurrence.py": {
+      "bytes": 10168,
+      "sha256": "25e28acf2ba2e0f24723668ef118bb186d1e9046962752d52eefb95ab60090f6"
+    },
+    "RUN_RECEIPT.json": {
+      "bytes": 932,
+      "sha256": "9cacc100c9e366ce3f4d891eb5e4a4626617f89726964468eb88fc9d693c252b"
+    },
+    "README.zh-CN.md": {
+      "bytes": 9221,
+      "sha256": "c8a523d6c64d9746bfe7c4b57ca68e450acaa439c49a61cadd6e36b22d30f560"
+    },
+    "RUN.stdout": {
+      "bytes": 317,
+      "sha256": "15db6042b354b6f30de460a6f0d1df881ead5eeb4b57bae10e144ca2c93067bf"
+    },
+    "SOURCE_RECORD.json": {
+      "bytes": 2937,
+      "sha256": "e10d1cbc6457ac2a0e3021541d998460837d24aae0968513b94852d50e685f5e"
+    }
+  },
+  "source_commit": "2e535d4a4f8f46bafb801bc3afd242787ed711c0",
+  "source_identities": [
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_ridge_solver.rs",
+      "git_blob": "908c1139c2ea63806400596bea9eb122740a37ca",
+      "sha256": "497212819309c8d414ea7842be8d10de93e2ddbcb67f9c4da89307d0150a96e9",
+      "verified_locally": true
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_ridge_statistics_core.rs",
+      "git_blob": "bc257e4385bdf25503a0dd85674c577edf70a1f2",
+      "sha256": "0bb17ae0a970b0519e92817107a0a8a9b57441501fb254b415868e9fa4ea9531",
+      "verified_locally": true
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_ridge_statistics.rs",
+      "git_blob": "685681440e7aaa8c5b9752c80b85e9e74e85f46e",
+      "sha256": "b510941c65717372a859c165289d907c93f128e454aa727794e5405b828a8498",
+      "verified_locally": true
+    }
+  ],
+  "results_readback": {
+    "stored_checks": 14,
+    "all_stored_values_true": true,
+    "fresh_check_assignments_in_script": 14,
+    "receipt_exit": 0,
+    "evaluation_cpu_ns": 6284609,
+    "wall_nanos": 45574024,
+    "reviewer_reran_checks": false
+  },
+  "mathematical_findings": [
+    {
+      "topic": "fixed-prior weighted RLS",
+      "verdict": "Correct under stated SPD A, P=A^-1, fixed lambda/prior/coordinates, nonnegative appended weight. Gain identity and Sherman-Morrison inverse imply Wprime Aprime=Bprime; bias is included in z and regularized as in the actual solver."
+    },
+    {
+      "topic": "existing parameter error",
+      "verdict": "Correct. Exact gain preserves normal residual R, not necessarily parameter error or old-task accuracy. The quadratic objective gap is tr(R Pprime R^T) with no missing factor because the stated objective has no 1/2. Positive addition decreases this gap by Loewner order while residual may remain nonzero."
+    },
+    {
+      "topic": "gain and quantization error",
+      "verdict": "Correct exact identity Rprime=R+r(ktilde^T Aprime-a z^T)+E Aprime and stated Frobenius/spectral norm bound. The rational Q24 rounding example does not model FP64 solve error or qualify an interval certificate."
+    },
+    {
+      "topic": "downdate",
+      "verdict": "For exact SPD A and a>=0, 1-a z^T P z>0 is necessary and sufficient for SPD of A-a zz^T. It cannot authenticate row membership/withdrawal. The diag(2^-24,1) example has infinity condition number 2^24>10^6; README correctly says the actual Rust condition gate was not run."
+    },
+    {
+      "topic": "moving prior",
+      "verdict": "With Aprime fixed, changing prior by DeltaW0 adds lambda DeltaW0 Pprime to the exact solution. General dense correction costs O(k p^2), so the one-row O(p^2+k p) bound cannot be retained without additional structure."
+    },
+    {
+      "topic": "data decay at fixed regularizer",
+      "verdict": "Both (1-gamma)lambda I and (1-gamma)lambda W0 corrections are required; naive scaling decays the prior. Extra diagonal work is not generally rank one."
+    },
+    {
+      "topic": "fresh oracle and old count",
+      "verdict": "New recurrence compares against Gauss-Jordan inverse from the pinned helper, sharing only ordinary exact matrix operations. Helper defines functions and guards main with __name__==__main__; import under exact_matrix_helpers does not call prior evaluate/main. The fourteen new named assertions match the stored result keys and are explicitly separated from old thirteen checks."
+    },
+    {
+      "topic": "actual solver and speed claim",
+      "verdict": "Verified exact 2e solver performs Cholesky, width inverse-column triangular solves, and width-by-width residual products for every inverse column, hence cubic matrix checks remain. Stats fit requires complete parent equality and adds lambda times parent once before solve. README does not claim a Rust implementation, same-quality speedup, floating-point stability qualification or general BP replacement."
+    }
+  ],
+  "blocking_findings": [],
+  "qualification_limits": [
+    "This reviewer parsed source and verified immutable file/hash/readback identity only. No recurrence function, old evaluate, numerical experiment, Rust compiler, model or native workload was executed.",
+    "Main numeric transplantation is a separate uncompiled source candidate; this math note does not qualify it."
+  ]
+}

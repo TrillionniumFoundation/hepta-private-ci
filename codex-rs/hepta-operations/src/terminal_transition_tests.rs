@@ -6,12 +6,12 @@ use codex_hepta_types::StableId;
 use pretty_assertions::assert_eq;
 
 use crate::DurableOperationError;
-use crate::DurableOperationIntentV1;
 use crate::DurableOperationRecord;
 use crate::DurableOutboxState;
 use crate::OutboxStatusV1;
 use crate::ReconciliationOutcome;
 use crate::ReconciliationReceiptV1;
+use crate::StandaloneSqliteOperationIntentV1;
 
 fn receipt() -> ReconciliationReceiptV1 {
     ReconciliationReceiptV1 {
@@ -24,7 +24,7 @@ fn receipt() -> ReconciliationReceiptV1 {
 
 fn record() -> DurableOperationRecord {
     DurableOperationRecord {
-        intent: DurableOperationIntentV1 {
+        intent: StandaloneSqliteOperationIntentV1 {
             scope_id: StableId::new("scope:test").expect("scope id"),
             operation_id: StableId::new("operation:test").expect("operation id"),
             expected_predecessor: None,

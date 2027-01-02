@@ -301,3 +301,237 @@ async fn dropped_receiver_and_earlier_not_observed_do_not_redispatch_original_wo
     );
     assert_eq!(bytes(root.path()), before);
 }
+
+#[tokio::test]
+async fn cancelled_and_expired_typed_work_never_reads_or_appends_through_the_owner() {
+    use crate::cognitive_context::ContextPlanningHostV1;
+    use std::time::Duration;
+    use std::time::Instant;
+
+    let (root, original) = sink();
+    let sink = Arc::new(original);
+    let before = bytes(root.path());
+    let plans = ContextPlanningHostV1::default();
+    for cancelled in [true, false] {
+        let cancellation = tokio_util::sync::CancellationToken::new();
+        let now = Instant::now();
+        let deadline = if cancelled {
+            cancellation.cancel();
+            now + Duration::from_secs(2)
+        } else {
+            now - Duration::from_millis(1)
+        };
+        let execution = crate::NeuralCognitiveExecutionV1::with_deadline(deadline, cancellation);
+        let work = plans.begin_execution(&execution);
+        assert!(work.deadline() <= execution.deadline());
+        let key = query(if cancelled { 101 } else { 102 });
+        let mut progress = RetrievalCommitProgressV2::new(key.clone(), 101);
+        assert!(matches!(
+            sink.observe_existing_commit(&plans, &work, &execution, &mut progress)
+                .await,
+            Err(RetrievalRecordingErrorV2::WorkerUnresolved)
+        ));
+        assert!(matches!(
+            progress.state(),
+            RetrievalCommitStateV2::NotSubmitted
+        ));
+        assert!(matches!(
+            sink.recover_retrieval_commit_with_work(&plans, &work, &execution, &key)
+                .await,
+            Err(RetrievalRecordingErrorV2::WorkerUnresolved)
+        ));
+        assert!(matches!(
+            sink.record_retrieval_once_with_work(
+                &plans,
+                &work,
+                &execution,
+                &mut progress,
+                &observation("cancelled-before-submit"),
+                &[],
+                false,
+                None,
+                None,
+                ProbabilityQ32::ONE,
+            )
+            .await,
+            Err(RetrievalRecordingErrorV2::WorkerUnresolved)
+        ));
+        assert!(matches!(
+            progress.state(),
+            RetrievalCommitStateV2::NotSubmitted
+        ));
+        assert!(progress.intent().is_none());
+        assert_eq!(bytes(root.path()), before);
+        assert!(
+            sink.recover_retrieval_commit(&key)
+                .expect("original readback")
+                .is_none()
+        );
+    }
+}
+
+async fn hold_original_learning_owner(
+    plans: Arc<crate::cognitive_context::ContextPlanningHostV1>,
+) -> (
+    tokio::task::JoinHandle<Result<(), String>>,
+    std::sync::mpsc::Sender<()>,
+) {
+    let (entered_tx, entered_rx) = tokio::sync::oneshot::channel();
+    let (release_tx, release_rx) = std::sync::mpsc::channel();
+    let worker = tokio::spawn(async move {
+        let execution = crate::NeuralCognitiveExecutionV1::bounded_read();
+        let work = plans.begin_execution(&execution);
+        plans
+            .run_learning(&work, &execution, move || {
+                entered_tx
+                    .send(())
+                    .map_err(|_| "learning test observer disappeared".to_string())?;
+                release_rx
+                    .recv_timeout(std::time::Duration::from_secs(5))
+                    .map_err(|error| error.to_string())?;
+                Ok(())
+            })
+            .await
+    });
+    tokio::time::timeout(std::time::Duration::from_secs(5), entered_rx)
+        .await
+        .expect("original learning worker started")
+        .expect("original owner entered");
+    (worker, release_tx)
+}
+
+#[tokio::test]
+async fn typed_history_and_append_share_the_original_two_learning_admissions() {
+    use std::future::Future;
+    use std::task::Poll;
+    let (root, original) = sink();
+    let sink = Arc::new(original);
+    let before = bytes(root.path());
+    let plans = Arc::new(crate::cognitive_context::ContextPlanningHostV1::default());
+    let (worker, release) = hold_original_learning_owner(Arc::clone(&plans)).await;
+    let execution = crate::NeuralCognitiveExecutionV1::bounded_read();
+    let queued_work = plans.begin_execution(&execution);
+    let mut queued = Box::pin(plans.run_learning(&queued_work, &execution, || Ok(())));
+    std::future::poll_fn(|cx| {
+        assert!(
+            queued.as_mut().poll(cx).is_pending(),
+            "second admission waits on original owner"
+        );
+        Poll::Ready(())
+    })
+    .await;
+
+    let work = plans.begin_execution(&execution);
+    let key = query(103);
+    let mut progress = RetrievalCommitProgressV2::new(key.clone(), 103);
+    assert!(matches!(
+        sink.observe_existing_commit(&plans, &work, &execution, &mut progress)
+            .await,
+        Err(RetrievalRecordingErrorV2::WorkerUnresolved)
+    ));
+    assert!(matches!(
+        sink.recover_retrieval_commit_with_work(&plans, &work, &execution, &key)
+            .await,
+        Err(RetrievalRecordingErrorV2::WorkerUnresolved)
+    ));
+    assert!(matches!(
+        sink.record_retrieval_once_with_work(
+            &plans,
+            &work,
+            &execution,
+            &mut progress,
+            &observation("capacity-refusal"),
+            &[],
+            false,
+            None,
+            None,
+            ProbabilityQ32::ONE,
+        )
+        .await,
+        Err(RetrievalRecordingErrorV2::WorkerUnresolved)
+    ));
+    assert!(
+        progress.intent().is_some(),
+        "original intent survives a refused or uncertain handoff"
+    );
+    assert!(matches!(
+        progress.state(),
+        RetrievalCommitStateV2::Unresolved
+    ));
+    assert_eq!(bytes(root.path()), before);
+    drop(queued);
+    release.send(()).expect("release original owner");
+    worker
+        .await
+        .expect("owner waiter")
+        .expect("original owner completes");
+    let fresh_execution = crate::NeuralCognitiveExecutionV1::bounded_read();
+    let fresh_work = plans.begin_execution(&fresh_execution);
+    assert!(
+        sink.recover_retrieval_commit_with_work(&plans, &fresh_work, &fresh_execution, &key)
+            .await
+            .expect("read existing owner after release")
+            .is_none()
+    );
+    assert_eq!(bytes(root.path()), before);
+}
+
+#[tokio::test]
+async fn queued_typed_history_observes_original_cancellation_without_renewing_work() {
+    use std::future::Future;
+    use std::task::Poll;
+    let (root, original) = sink();
+    let sink = Arc::new(original);
+    let before = bytes(root.path());
+    let plans = Arc::new(crate::cognitive_context::ContextPlanningHostV1::default());
+    let (worker, release) = hold_original_learning_owner(Arc::clone(&plans)).await;
+    let cancellation = tokio_util::sync::CancellationToken::new();
+    let execution = crate::NeuralCognitiveExecutionV1::with_deadline(
+        std::time::Instant::now() + std::time::Duration::from_secs(2),
+        cancellation.clone(),
+    );
+    let work = plans.begin_execution(&execution);
+    let original_deadline = work.deadline();
+    let mut progress = RetrievalCommitProgressV2::new(query(104), 104);
+    let mut waiting =
+        Box::pin(sink.observe_existing_commit(&plans, &work, &execution, &mut progress));
+    std::future::poll_fn(|cx| {
+        assert!(
+            waiting.as_mut().poll(cx).is_pending(),
+            "typed history waits for original owner"
+        );
+        Poll::Ready(())
+    })
+    .await;
+    cancellation.cancel();
+    assert!(matches!(
+        waiting.await,
+        Err(RetrievalRecordingErrorV2::WorkerUnresolved)
+    ));
+    assert_eq!(work.deadline(), original_deadline);
+    assert!(work.checkpoint().is_err());
+    assert!(matches!(
+        progress.state(),
+        RetrievalCommitStateV2::NotSubmitted
+    ));
+    assert!(progress.intent().is_none());
+    let replacement_execution = crate::NeuralCognitiveExecutionV1::bounded_read();
+    assert!(
+        sink.recover_retrieval_commit_with_work(
+            &plans, &work, &replacement_execution, &query(104),
+        ).await.is_err(),
+        "a new execution value cannot renew the retained cancelled request"
+    );
+    assert_eq!(bytes(root.path()), before);
+    release.send(()).expect("release original owner");
+    worker
+        .await
+        .expect("owner waiter")
+        .expect("original owner completes");
+    assert!(
+        sink.recover_retrieval_commit(&query(104))
+            .expect("original readback")
+            .is_none()
+    );
+    assert_eq!(bytes(root.path()), before);
+}

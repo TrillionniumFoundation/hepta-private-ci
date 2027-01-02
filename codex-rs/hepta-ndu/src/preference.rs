@@ -49,7 +49,10 @@ pub enum SolveDisposition {
 pub struct NduSolverTerminationReceipt {
     pub disposition: SolveDisposition,
     pub iterations: u32,
+    /// Residual reported by the terminal emitted iteration, or by the initial
+    /// state when the solver is already converged and emits no iteration.
     pub terminal_residual_raw: i64,
+    /// Maximum residual across the initial state and all emitted iterations.
     pub maximum_residual_raw: i64,
     pub projection_count: u32,
     pub predecessor_digest: Digest32,
@@ -173,6 +176,31 @@ pub fn solve_preference_target(
 
 pub(crate) fn solve_preference_target_bound(
     initial: PreferenceState,
+    target: Vec<AxisValue>,
+    eta: FixedQ32,
+    source_context: Option<Digest32>,
+) -> Result<
+    (
+        PreferenceState,
+        NduSolverTerminationReceipt,
+        Vec<NduSolverIterationReceipt>,
+    ),
+    NduError,
+> {
+    let result = solve_preference_target_inner(initial, target, eta, source_context);
+    let metrics = crate::operational_metrics::process_metrics();
+    match &result {
+        Ok((_, receipt, _)) => metrics.record_convergence(receipt.iterations),
+        Err(NduError::IterationExhausted { iterations, .. }) => {
+            metrics.record_exhaustion_iterations(*iterations)
+        }
+        Err(_) => {}
+    }
+    result
+}
+
+fn solve_preference_target_inner(
+    initial: PreferenceState,
     mut target: Vec<AxisValue>,
     eta: FixedQ32,
     source_context: Option<Digest32>,
@@ -268,6 +296,8 @@ fn solve_normalized_reference(
 
     let mut receipts = Vec::new();
     let mut total_projection_count = 0_u32;
+    // The termination bound includes the initial state; only actual solver
+    // steps are represented by iteration receipts.
     let mut maximum_residual_raw = initial_residual_raw;
 
     for iteration in 1..=MAX_ITERATIONS {

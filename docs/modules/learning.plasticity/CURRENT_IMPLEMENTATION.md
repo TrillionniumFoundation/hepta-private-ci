@@ -101,10 +101,19 @@ override these machine status facts.
 | Bounded structural canary controller | **Implemented durable-candidate/plan/history-bound observation state machine; explicit finish required; no executed canary evidence** | `StructuralCanaryControllerV1` |
 | Authenticated structural-canary observation | **Implemented source boundary; every safety/lineage/rollback/health assertion is Observer-signed before state transition** | `observe_authenticated_structural_canary_v1` in `hepta-intelligence` |
 | Topology application / migration / writer handoff execution | **Implemented in the external runtime owner; plasticity itself remains proposal-only** | `codex-hepta-runtime::HeptaRuntime::apply_governed_topology` requires exact governed handoff + plan-bound `RuntimeTopologyMigrationOwnerV1` + single-use `FinalUseAuthority` |
+| Typed DecisionCell split contract and topology binding | **Implemented source boundary; semantic contract and Q24 state projection remain owner-separated** | `codex-hepta-types::CellSplitV1` + `codex-hepta-plasticity::CellSplitTopologyCandidateV1`; no cell artifact install, checkpoint CAS commit or target-host evidence |
 | Weight training / installation | **Target outside this proposal engine** | no authority granted |
 | Selection / activation / promotion / release | **External gate / not implemented** | explicitly denied |
 | Live-runtime forced-fault rollback canary | **Repository source qualification implemented; target-host evidence still external** | actual CNS cutover → forced stopped-host fault → separately authorized recovery generation → Observer-signed canary receipt |
 | Host deployment qualification and canary | **External evidence required** | no source-only claim |
+
+The typed split adapter in `src/cell_split_topology.rs` retains
+`CellSplitTopologyCandidateV1`: it validates the semantic
+`codex-hepta-types::CellSplitV1` and projects its bound topology change into a
+proposal candidate. The existing `src/cell_split.rs` proposal planner remains
+unchanged. Neither mechanism installs artifacts, commits child checkpoints or
+issues apply authority. The existing legacy parameter-writer supersession is
+unchanged; it does not remove this separate typed split adapter.
 
 ## Dependency placement
 

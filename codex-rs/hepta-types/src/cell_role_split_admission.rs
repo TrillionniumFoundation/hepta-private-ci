@@ -144,11 +144,13 @@ impl RoleSplitAdmissionV1 {
     ) -> Result<(), RoleSplitAdmissionErrorV1> {
         split.validate()?;
         if receipt.schema != ROLE_SPLIT_ADMISSION_SCHEMA_V1
-            || receipt.role != receipt.evidence.role
             || receipt.admission_digest.is_zero()
             || receipt.admission_digest != digest_receipt(receipt)
         {
             return Err(RoleSplitAdmissionErrorV1::AdmissionDigestMismatch);
+        }
+        if receipt.role != receipt.evidence.role {
+            return Err(RoleSplitAdmissionErrorV1::RoleMismatch);
         }
         if receipt.parent_cell_id != split.parent_cell_id
             || receipt.predecessor_generation != split.predecessor_generation

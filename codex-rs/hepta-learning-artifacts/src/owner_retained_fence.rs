@@ -12,6 +12,15 @@ pub(crate) struct RetainedArtifactOwnerFence {
     pub(super) file: File,
 }
 
+// Existing owner checks borrow the same descriptor retained by the journal.
+impl std::ops::Deref for RetainedArtifactOwnerFence {
+    type Target = File;
+
+    fn deref(&self) -> &Self::Target {
+        &self.file
+    }
+}
+
 impl Drop for RetainedArtifactOwnerFence {
     fn drop(&mut self) {
         let _ = self.file.unlock();

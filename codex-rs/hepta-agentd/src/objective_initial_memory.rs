@@ -217,7 +217,7 @@ impl AgentdInitialMemorySourceV1 {
             ));
         }
         let response = state
-            .response(
+            .response_with_execution(
                 /*internal_request_id*/ 0,
                 self.expected.generation(),
                 AgentdMethod::CognitiveCandidatesForObjectiveV1 {
@@ -227,6 +227,7 @@ impl AgentdInitialMemorySourceV1 {
                     query: query.to_string(),
                     limit,
                 },
+                &crate::NeuralCognitiveExecutionV1::bounded_read(),
             )
             .await?;
         let candidates = match response.payload {

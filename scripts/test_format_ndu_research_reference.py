@@ -29,6 +29,14 @@ class NduResearchReferenceFormatTests(unittest.TestCase):
     def setUpClass(cls):
         cls.temporary = tempfile.TemporaryDirectory(prefix="ndu original format ")
         cls.root = Path(cls.temporary.name).resolve()
+        # Admit the complete immutable inputs before switching the fixture root.
+        # The original per-record drift and new-neighbor checks remain active.
+        for relative in (
+            FMT.verified_verbatim_fixture_paths() | FMT.verified_frozen_snapshot_paths()
+        ):
+            target = cls.root / relative
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes((FMT.REPO_ROOT / relative).read_bytes())
         cls.rows = {}
         cls.original_manifests = {}
         for directory in DIRECTORIES:

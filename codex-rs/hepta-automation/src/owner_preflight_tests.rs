@@ -5,55 +5,71 @@ use sqlx::migrate::Migrate;
 
 use super::*;
 
-fn file_bundle(root: &std::path::Path) -> std::collections::BTreeMap<std::ffi::OsString, Vec<u8>> {
+fn file_bundle(
+    root: &std::path::Path,
+) -> std::io::Result<std::collections::BTreeMap<std::ffi::OsString, Vec<u8>>> {
     std::fs::read_dir(root)
-        .expect("owner file inventory")
+        .map_err(|error| {
+            std::io::Error::new(error.kind(), format!("owner file inventory: {error}"))
+        })?
         .map(|entry| {
-            let entry = entry.expect("owner file");
-            (
+            let entry = entry.map_err(|error| {
+                std::io::Error::new(error.kind(), format!("owner file: {error}"))
+            })?;
+            Ok((
                 entry.file_name(),
-                std::fs::read(entry.path()).expect("owner bytes"),
-            )
+                std::fs::read(entry.path()).map_err(|error| {
+                    std::io::Error::new(error.kind(), format!("owner bytes: {error}"))
+                })?,
+            ))
         })
         .collect()
 }
 
-fn fixture_config(root: &std::path::Path) -> SqliteConfig {
-    SqliteConfig::from_sqlite_home(
-        AbsolutePathBuf::try_from(root.to_path_buf()).expect("absolute fixture root"),
-    )
+fn fixture_config(root: &std::path::Path) -> std::io::Result<SqliteConfig> {
+    Ok(SqliteConfig::from_sqlite_home(
+        AbsolutePathBuf::try_from(root.to_path_buf()).map_err(|error| {
+            std::io::Error::new(error.kind(), format!("absolute fixture root: {error}"))
+        })?,
+    ))
 }
 
-async fn assert_foreign_owner_preserves_database(branch: &str) {
-    let directory = tempfile::tempdir().expect("isolated diagnostic owner");
+async fn assert_foreign_owner_preserves_database(
+    branch: &str,
+) -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
+    let directory =
+        tempfile::tempdir().map_err(|error| format!("isolated diagnostic owner: {error}"))?;
     let root = directory
         .path()
         .canonicalize()
-        .expect("canonical fixture root");
+        .map_err(|error| format!("canonical fixture root: {error}"))?;
     let path = root.as_path().join(AUTOMATION_DB_FILENAME);
-    let pool = fixture_config(root.as_path())
+    let pool = fixture_config(root.as_path())?
         .open_durable_evidence_pool(&path)
         .await
-        .expect("historical owner");
-    let mut connection = pool.acquire().await.expect("migration connection");
+        .map_err(|error| format!("historical owner: {error}"))?;
+    let mut connection = pool
+        .acquire()
+        .await
+        .map_err(|error| format!("migration connection: {error}"))?;
     connection
         .ensure_migrations_table("_sqlx_migrations")
         .await
-        .expect("migration identities");
+        .map_err(|error| format!("migration identities: {error}"))?;
     for migration in MIGRATOR.iter().filter(|migration| migration.version <= 3) {
         connection
             .apply("_sqlx_migrations", migration)
             .await
-            .expect("original schema");
+            .map_err(|error| format!("original schema: {error}"))?;
     }
     sqlx::query(
         "INSERT INTO automation_meta VALUES (1, 3, '018f4f72-5f8f-7cc1-8f55-df9fb3aa2c12')",
     )
     .execute(&mut *connection)
     .await
-    .expect("original owner identity");
+    .map_err(|error| format!("original owner identity: {error}"))?;
     sqlx::query("INSERT INTO automation_tasks(task_id, owner_agent_id, thread_id, prompt, schedule_kind, state, next_occurrence, created_at_ms, updated_at_ms) VALUES ('018f4f72-5f8f-7cc1-8f55-df9fb3aa2c30', '018f4f72-5f8f-7cc1-8f55-df9fb3aa2c12', 'retained-thread', 'retained foreign owner', 'once', 'cancelled', 1, 10, 20)")
-            .execute(&mut *connection).await.expect("original owner fact");
+            .execute(&mut *connection).await.map_err(|error| format!("original owner fact: {error}"))?;
     if branch != "v3" {
         for (version, source) in [
             (4, if branch == "displaced-v5" { 17 } else { 4 }),
@@ -62,60 +78,82 @@ async fn assert_foreign_owner_preserves_database(branch: &str) {
             let mut migration = MIGRATOR
                 .iter()
                 .find(|migration| migration.version == source)
-                .expect("known historical SQL")
+                .ok_or("known historical SQL")?
                 .clone();
             migration.version = version;
             connection
                 .apply("_sqlx_migrations", &migration)
                 .await
-                .expect("historical branch");
+                .map_err(|error| format!("historical branch: {error}"))?;
         }
+    }
+    if branch == "listing-v20" {
+        for migration in MIGRATOR
+            .iter()
+            .filter(|migration| (6..=19).contains(&migration.version))
+        {
+            connection
+                .apply("_sqlx_migrations", migration)
+                .await
+                .map_err(|error| format!("common original listing history: {error}"))?;
+        }
+        let mut listing = MIGRATOR
+            .iter()
+            .find(|migration| migration.version == 24)
+            .ok_or("original listing SQL")?
+            .clone();
+        listing.version = 20;
+        connection
+            .apply("_sqlx_migrations", &listing)
+            .await
+            .map_err(|error| format!("original listing version 20: {error}"))?;
     }
     let before_schema: i64 = sqlx::query_scalar("SELECT schema_version FROM automation_meta")
         .fetch_one(&mut *connection)
         .await
-        .expect("before schema");
-    let before_versions: Vec<(i64, String, String, Vec<u8>, bool, i64)> = sqlx::query_as("SELECT version,description,CAST(installed_on AS TEXT),checksum,success,execution_time FROM _sqlx_migrations ORDER BY version").fetch_all(&mut *connection).await.expect("before versions");
+        .map_err(|error| format!("before schema: {error}"))?;
+    let before_versions: Vec<(i64, String, String, Vec<u8>, bool, i64)> = sqlx::query_as("SELECT version,description,CAST(installed_on AS TEXT),checksum,success,execution_time FROM _sqlx_migrations ORDER BY version").fetch_all(&mut *connection).await.map_err(|error| format!("before versions: {error}"))?;
     drop(connection);
     pool.close().await;
     // The owned fixture models a historical DELETE-journal image. Any later
     // journal-mode byte changes must be reported, never mislabeled as no I/O.
-    fixture_config(root.as_path())
+    fixture_config(root.as_path())?
         .checkpoint_private_recovery_database(&path)
         .await
-        .expect("cold fixture checkpoint");
-    let before_bytes = std::fs::read(&path).expect("before file bytes");
-    let before_bundle = file_bundle(root.as_path());
-    let wrong_owner =
-        AgentId::parse("018f4f72-5f8f-7cc1-8f55-df9fb3aa2c13").expect("different owner");
+        .map_err(|error| format!("cold fixture checkpoint: {error}"))?;
+    let before_bytes =
+        std::fs::read(&path).map_err(|error| format!("before file bytes: {error}"))?;
+    let before_bundle = file_bundle(root.as_path())?;
+    let wrong_owner = AgentId::parse("018f4f72-5f8f-7cc1-8f55-df9fb3aa2c13")
+        .map_err(|error| format!("different owner: {error}"))?;
     let result = AutomationStore::open_root(root.as_path().to_path_buf(), wrong_owner).await;
     assert!(
         matches!(result, Err(AutomationError::AccessDenied)),
         "foreign owner must remain rejected"
     );
-    let after_bundle = file_bundle(root.as_path());
+    let after_bundle = file_bundle(root.as_path())?;
     eprintln!(
         "OWNER_PREFLIGHT branch={branch} incidental_file_bundle_changed={} before_files={:?} after_files={:?}",
         before_bundle != after_bundle,
         before_bundle.keys(),
         after_bundle.keys()
     );
-    let observed = fixture_config(root.as_path())
+    let observed = fixture_config(root.as_path())?
         .open_read_only_pool(&path)
         .await
-        .expect("read-only observation");
+        .map_err(|error| format!("read-only observation: {error}"))?;
     let after: (i64, String) =
         sqlx::query_as("SELECT schema_version, owner_agent_id FROM automation_meta")
             .fetch_one(&observed)
             .await
-            .expect("after schema and owner");
-    let after_versions: Vec<(i64, String, String, Vec<u8>, bool, i64)> = sqlx::query_as("SELECT version,description,CAST(installed_on AS TEXT),checksum,success,execution_time FROM _sqlx_migrations ORDER BY version").fetch_all(&observed).await.expect("after versions");
+            .map_err(|error| format!("after schema and owner: {error}"))?;
+    let after_versions: Vec<(i64, String, String, Vec<u8>, bool, i64)> = sqlx::query_as("SELECT version,description,CAST(installed_on AS TEXT),checksum,success,execution_time FROM _sqlx_migrations ORDER BY version").fetch_all(&observed).await.map_err(|error| format!("after versions: {error}"))?;
     let facts: Vec<(String, String)> = sqlx::query_as("SELECT prompt,state FROM automation_tasks")
         .fetch_all(&observed)
         .await
-        .expect("retained foreign facts");
+        .map_err(|error| format!("retained foreign facts: {error}"))?;
     observed.close().await;
-    let after_bytes = std::fs::read(&path).expect("after file bytes");
+    let after_bytes = std::fs::read(&path).map_err(|error| format!("after file bytes: {error}"))?;
     assert_eq!(after.1, "018f4f72-5f8f-7cc1-8f55-df9fb3aa2c12");
     assert_eq!(
         facts,
@@ -133,69 +171,96 @@ async fn assert_foreign_owner_preserves_database(branch: &str) {
         "OWNER_PREFLIGHT branch={branch} incidental_database_bytes_changed={}",
         before_bytes != after_bytes
     );
-    // Force a later migration to fail after any historical remapping.
+    // Force a late circuit/listing migration to fail after historical remapping.
     // The outer owner transaction must undo every newly attempted change.
-    let blocker = fixture_config(root.as_path())
+    let blocker = fixture_config(root.as_path())?
         .open_durable_evidence_pool(&path)
         .await
-        .expect("migration blocker fixture");
-    sqlx::query("CREATE INDEX circuit_v2_run_state_idx ON automation_tasks(task_id)")
+        .map_err(|error| format!("migration blocker fixture: {error}"))?;
+    let create_blocker = if branch == "listing-v20" {
+        "CREATE INDEX bounded_circuit_learning_outbox_pending_v1 ON automation_tasks(task_id)"
+    } else {
+        "CREATE INDEX automation_tasks_listing_idx ON automation_tasks(task_id)"
+    };
+    sqlx::query(create_blocker)
         .execute(&blocker)
         .await
-        .expect("late migration conflict");
-    let original_owner = AgentId::parse("018f4f72-5f8f-7cc1-8f55-df9fb3aa2c12").expect("owner");
+        .map_err(|error| format!("late migration conflict: {error}"))?;
+    let original_owner = AgentId::parse("018f4f72-5f8f-7cc1-8f55-df9fb3aa2c12")
+        .map_err(|error| format!("owner: {error}"))?;
     assert!(matches!(
         AutomationStore::open_root(root.as_path().to_path_buf(), original_owner).await,
         Err(AutomationError::Unavailable)
     ));
     let rolled_back: Vec<(i64, String, String, Vec<u8>, bool, i64)> = sqlx::query_as("SELECT version,description,CAST(installed_on AS TEXT),checksum,success,execution_time FROM _sqlx_migrations ORDER BY version")
-            .fetch_all(&blocker).await.expect("rolled back history");
+            .fetch_all(&blocker).await.map_err(|error| format!("rolled back history: {error}"))?;
     assert_eq!(rolled_back, before_versions);
     let rolled_back_schema: i64 = sqlx::query_scalar("SELECT schema_version FROM automation_meta")
         .fetch_one(&blocker)
         .await
-        .expect("rolled back schema");
+        .map_err(|error| format!("rolled back schema: {error}"))?;
     assert_eq!(rolled_back_schema, before_schema);
-    sqlx::query("DROP INDEX circuit_v2_run_state_idx")
+    let drop_blocker = if branch == "listing-v20" {
+        "DROP INDEX bounded_circuit_learning_outbox_pending_v1"
+    } else {
+        "DROP INDEX automation_tasks_listing_idx"
+    };
+    sqlx::query(drop_blocker)
         .execute(&blocker)
         .await
-        .expect("remove fixture conflict");
+        .map_err(|error| format!("remove fixture conflict: {error}"))?;
     blocker.close().await;
     let accepted = AutomationStore::open_root(
         root.as_path().to_path_buf(),
-        AgentId::parse("018f4f72-5f8f-7cc1-8f55-df9fb3aa2c12").expect("original owner"),
+        AgentId::parse("018f4f72-5f8f-7cc1-8f55-df9fb3aa2c12")
+            .map_err(|error| format!("original owner: {error}"))?,
     )
     .await
-    .expect("matching legacy owner upgrades");
+    .map_err(|error| format!("matching legacy owner upgrades: {error}"))?;
     let retained: Vec<(String, String)> =
         sqlx::query_as("SELECT prompt,state FROM automation_tasks")
             .fetch_all(&accepted.pool)
             .await
-            .expect("upgraded retained facts");
+            .map_err(|error| format!("upgraded retained facts: {error}"))?;
     assert_eq!(retained, facts);
     accepted.close().await;
     let reopened = AutomationStore::open_root(
         root.as_path().to_path_buf(),
-        AgentId::parse("018f4f72-5f8f-7cc1-8f55-df9fb3aa2c12").expect("original owner"),
+        AgentId::parse("018f4f72-5f8f-7cc1-8f55-df9fb3aa2c12")
+            .map_err(|error| format!("original owner: {error}"))?,
     )
     .await
-    .expect("matching current owner reopens");
+    .map_err(|error| format!("matching current owner reopens: {error}"))?;
     reopened.close().await;
+    Ok(())
 }
 
 #[tokio::test]
 async fn foreign_v3_owner_rejection_preserves_database() {
-    assert_foreign_owner_preserves_database("v3").await;
+    assert_foreign_owner_preserves_database("v3")
+        .await
+        .expect("foreign owner preflight fixture");
 }
 
 #[tokio::test]
 async fn foreign_canonical_v5_owner_rejection_preserves_database() {
-    assert_foreign_owner_preserves_database("canonical-v5").await;
+    assert_foreign_owner_preserves_database("canonical-v5")
+        .await
+        .expect("foreign owner preflight fixture");
 }
 
 #[tokio::test]
 async fn foreign_displaced_v5_owner_rejection_preserves_database() {
-    assert_foreign_owner_preserves_database("displaced-v5").await;
+    assert_foreign_owner_preserves_database("displaced-v5")
+        .await
+        .expect("foreign owner preflight fixture");
+}
+
+#[tokio::test]
+async fn foreign_listing_v20_owner_rejection_preserves_database() {
+    assert_foreign_owner_preserves_database("listing-v20")
+        .await
+        .expect("foreign original listing owner preflight fixture");
 }
 
 #[tokio::test]
@@ -222,6 +287,7 @@ async fn wal_backed_owner_is_qualified_without_rejecting_live_reopens() {
     let cold_path = cold.path().join("main-only.sqlite3");
     std::fs::copy(&path, &cold_path).expect("copy owned fixture main file");
     let cold_pool = fixture_config(cold.path())
+        .expect("absolute fixture root")
         .open_read_only_pool(&cold_path)
         .await
         .expect("inspect main-only copy");
@@ -265,6 +331,7 @@ async fn unknown_owner_metadata_is_not_adopted_or_overwritten() {
         "CREATE VIEW automation_meta AS SELECT 1 AS singleton, 3 AS schema_version, '018f4f72-5f8f-7cc1-8f55-df9fb3aa2c12' AS owner_agent_id",
         "CREATE TABLE automation_meta(singleton, schema_version, owner_agent_id); INSERT INTO automation_meta VALUES(1,3,'bad-owner')",
         "CREATE TABLE automation_meta(singleton, schema_version, owner_agent_id); INSERT INTO automation_meta VALUES(1,17,'018f4f72-5f8f-7cc1-8f55-df9fb3aa2c12')",
+        "CREATE TABLE automation_meta(singleton, schema_version, owner_agent_id); INSERT INTO automation_meta VALUES(1,24,'018f4f72-5f8f-7cc1-8f55-df9fb3aa2c12')",
         "CREATE TABLE automation_meta(singleton, schema_version, owner_agent_id); INSERT INTO automation_meta VALUES(1,999,'018f4f72-5f8f-7cc1-8f55-df9fb3aa2c12')",
         "CREATE TABLE automation_meta(singleton, schema_version, owner_agent_id); INSERT INTO automation_meta VALUES(1,3,NULL)",
         "CREATE TABLE automation_meta(singleton, schema_version, owner_agent_id); INSERT INTO automation_meta VALUES(1,3,'018f4f72-5f8f-7cc1-8f55-df9fb3aa2c12'),(1,3,'018f4f72-5f8f-7cc1-8f55-df9fb3aa2c12')",
@@ -276,6 +343,7 @@ async fn unknown_owner_metadata_is_not_adopted_or_overwritten() {
             .expect("canonical fixture root");
         let path = root.as_path().join(AUTOMATION_DB_FILENAME);
         let pool = fixture_config(root.as_path())
+            .expect("absolute fixture root")
             .open_durable_evidence_pool(&path)
             .await
             .expect("source fixture");
@@ -304,6 +372,7 @@ async fn unknown_owner_metadata_is_not_adopted_or_overwritten() {
             "metadata: {metadata}"
         );
         let observed = fixture_config(root.as_path())
+            .expect("absolute fixture root")
             .open_read_only_pool(&path)
             .await
             .expect("read-only observation");

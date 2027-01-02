@@ -20,6 +20,7 @@ use tokio_util::sync::CancellationToken;
 use super::AppServerModelDriver;
 use super::NativeAdmission;
 use super::NativeIntelligenceRunBinding;
+use super::control::bind_thread_history;
 use super::control::native_source_payload_digest;
 
 #[path = "native_retrieval_context_types.rs"]
@@ -108,6 +109,7 @@ impl AppServerModelDriver {
                 self.config.timeout.as_millis(),
                 Some(&binding),
             )
+            .and_then(|digest| bind_thread_history(digest, self.persistent_thread_history))
             .map_err(|error| progress.fail(NativeRetrievalFailureV1::Input(error.to_string())))?,
         };
         let admitted = control
@@ -335,3 +337,7 @@ impl NativeRetrievalObservationV1 {
         Ok((&self.custody, original.deadline, &original.cancellation))
     }
 }
+
+#[cfg(all(test, unix))]
+#[path = "native_retrieval_history_binding_tests.rs"]
+mod history_binding_tests;

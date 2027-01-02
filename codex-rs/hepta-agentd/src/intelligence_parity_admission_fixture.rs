@@ -62,8 +62,11 @@ pub(crate) async fn prepare_parity_admission_fixture(
         &value.owners,
         value.request.snapshot.revocation_frontier_digest(),
     );
-    let runner = AgentdIntelligenceProductRunnerV1::new(authority, authority_verifier())?
-        .with_evaluation_trust(trust)?;
+    let runner = crate::intelligence_authority_test_support::fixture_runner(
+        authority,
+        authority_verifier(),
+    )?
+    .with_evaluation_trust(trust)?;
     let composition = RuntimeComposition {
         agent_id: identity.agent_id.to_string(),
         supervisor_generation: identity.spawn_generation,

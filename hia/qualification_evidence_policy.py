@@ -11,7 +11,12 @@ SCHEMA = "hepta.evidence.parent-delegated-selection.v2"
 CHILD = "authbus_outbox_tests::crash_delivery_child"
 PARENT = "authbus_outbox_tests::actual_process_crash_after_send_before_ack_redelivers_same_id"
 SOURCE_PATH = "codex-rs/hepta-evidence/src/authbus_outbox_tests.rs"
-SOURCE_SHA256 = "9044eb09e30db0cacda32304b6900ea6d224d6d0526cf6e590b2d143540624ca"
+# The retained original pin records the qualification baseline; it is not an
+# alternative admission. The merged source keeps the crash child, parent, and
+# helpers unchanged apart from comments, and adds typed AuthBus fixture values
+# plus retained-delivery assertions outside that protocol.
+ORIGINAL_SOURCE_SHA256 = "9044eb09e30db0cacda32304b6900ea6d224d6d0526cf6e590b2d143540624ca"
+SOURCE_SHA256 = "c96edde2b45183006b3b22dd6bebcbdf0519d9fe44e5b91dd51f0a2f4424f3bd"
 ORIGINAL_COMPILED_COUNT = 135
 ORIGINAL_COMPILED_IDS_SHA256 = "beffa8e10708d6286f034789e15e743db7b98b5be9f549a366534ea2511c1bce"
 ORIGINAL_REQUIRED_IDS = (

@@ -4,11 +4,16 @@
 
 mod authority_bundle;
 mod authority_signer;
+mod cell_split_finalization;
+#[cfg(all(unix, feature = "cell-split-supervisor-port"))]
+mod cell_split_supervisor_runtime_port;
 mod control;
 mod control_admission;
+mod control_intent;
 mod daemon;
 mod daemon_client;
 mod daemon_protocol;
+mod daemon_roster_codec;
 mod driver;
 mod durability;
 mod durable_publish;
@@ -16,19 +21,38 @@ mod error;
 mod lease;
 #[cfg(any(feature = "hia-native", test))]
 mod lifecycle_transition;
+#[cfg(unix)]
+mod lock_metrics;
 mod lock_telemetry;
 mod matrix;
 mod model;
 mod module_runtime;
+mod observation;
+#[cfg(unix)]
+mod observed_exit_witness;
 mod process_deadline;
+mod process_exit_bridge;
+mod process_exit_recovery;
+#[cfg(unix)]
+mod process_exit_settlement;
+mod process_exit_witness;
+#[cfg(unix)]
+mod process_launch_settlement;
+#[cfg(unix)]
+mod process_launch_witness;
+#[cfg(feature = "production-authority")]
+mod production_caller;
 #[cfg(feature = "qualification")]
 mod qualification_faults;
 mod recovery;
 mod recovery_diagnostics;
+mod recovery_empty;
 mod release;
 mod release_transaction;
 mod restart_budget;
 mod restart_journal;
+mod restart_lineage;
+mod restart_lineage_runtime;
 mod restart_policy;
 mod restart_state;
 mod result_fence;
@@ -63,8 +87,16 @@ pub use authority_signer::load_signing_key_from_fd;
 pub use authority_signer::load_signing_key_from_path;
 pub use authority_signer::read_request;
 pub use authority_signer::sign_request;
+pub use cell_split_finalization::CellSplitFinalizationAuthorityV1;
+pub use cell_split_finalization::CellSplitFinalizationBindingV1;
+pub use cell_split_finalization::CellSplitFinalizationErrorV1;
+pub use cell_split_finalization::CellSplitSupervisorJournalFinalizerV1;
+#[cfg(all(unix, feature = "cell-split-supervisor-port"))]
+pub use cell_split_supervisor_runtime_port::CellSplitSupervisorJournalRuntimePortV1;
 pub use daemon::PRODUCTION_AUTHORITY_FEATURE_ENABLED;
 pub use daemon::run_supervisord;
+#[cfg(all(feature = "qualification", unix))]
+pub use daemon::run_supervisord_qualification;
 pub use daemon::run_supervisord_with_grant_verifier;
 pub use daemon_client::SupervisordClient;
 pub use daemon_protocol::ControlStateDigest;
@@ -82,6 +114,8 @@ pub use daemon_protocol::SupervisordPayload;
 pub use daemon_protocol::SupervisordRequest;
 pub use daemon_protocol::SupervisordRequestValidationError;
 pub use daemon_protocol::SupervisordResponse;
+pub use daemon_protocol::SupervisordRosterCursor;
+pub use daemon_protocol::SupervisordRosterSnapshot;
 pub use driver::AdoptSpec;
 pub use driver::Adoption;
 pub use driver::ManagedProcess;
@@ -94,6 +128,12 @@ pub use driver::SpawnSpec;
 pub use driver::SpawnedProcess;
 pub use error::ProcessDriverError;
 pub use error::SupervisorError;
+#[cfg(unix)]
+pub use lock_metrics::SupervisorLockClassSnapshot;
+#[cfg(unix)]
+pub use lock_metrics::SupervisorLockLatencySnapshot;
+#[cfg(unix)]
+pub use lock_metrics::SupervisorLockMetricsSnapshot;
 pub use lock_telemetry::LockTelemetrySnapshot;
 pub use lock_telemetry::MeasuredMutex;
 pub use model::AgentCommand;
@@ -116,12 +156,17 @@ pub use module_runtime::RuntimeModuleInitializationWitnessV1;
 pub use module_runtime::RuntimeModuleRetirementWitnessV1;
 pub use module_runtime::RuntimeModuleSupervisorErrorV1;
 pub use module_runtime::RuntimeModuleSupervisorV1;
+pub use observation::SupervisordObservationV1;
 pub use process_deadline::ProcessDeadlineOutcomeV1;
 pub use process_deadline::ProcessDeadlinePolicyErrorV1;
 pub use process_deadline::ProcessDeadlinePolicyV1;
 pub use process_deadline::ProcessTerminationOutcomeV1;
 pub use process_deadline::enforce_process_deadline_v1;
 pub use process_deadline::enforce_process_termination_deadline_v1;
+#[cfg(feature = "production-authority")]
+pub use production_caller::ProductionCallerRequest;
+#[cfg(feature = "production-authority")]
+pub use production_caller::execute_production_caller;
 #[cfg(feature = "qualification")]
 pub use qualification_faults::QualificationCrashProbeError;
 #[cfg(feature = "qualification")]
@@ -215,3 +260,17 @@ pub use writer_handoff::WriterHandoffPlanV1;
 pub use unix::UnixManagedProcess;
 #[cfg(unix)]
 pub use unix::UnixProcessDriver;
+
+#[cfg(target_os = "linux")]
+pub use unix::PrecreatedChild;
+#[cfg(target_os = "linux")]
+pub use unix::PrecreatedProcessDriver;
+#[cfg(target_os = "linux")]
+pub use unix::receive_precreated_spawn;
+#[cfg(target_os = "linux")]
+pub use unix::receive_precreated_spawn_with_descriptor;
+
+// Historical split-ledger regressions; production ownership stays in operator acceptance.
+#[cfg(test)]
+#[path = "cell_split.rs"]
+mod cell_split_fixture;

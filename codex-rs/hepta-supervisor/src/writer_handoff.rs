@@ -12,7 +12,6 @@
 
 use std::fmt;
 use std::fs::File;
-use std::fs::TryLockError;
 use std::io::Read;
 use std::io::Seek;
 use std::io::SeekFrom;
@@ -176,6 +175,17 @@ impl WriterHandoffCheckpointV1 {
     pub fn rollback_predecessor(&self) -> Digest32 {
         self.plan.rollback_predecessor_digest
     }
+
+    /// The exact canonical serialized checkpoint record used by the fsynced
+    /// handoff journal, suitable for an independent Supervisor signing owner.
+    /// A caller cannot substitute a structurally plausible but uncommitted
+    /// digest: content integrity is checked before exposing receipt bytes.
+    pub fn canonical_receipt_bytes_v1(&self) -> Result<Vec<u8>, WriterHandoffErrorV1> {
+        if self.receipt_digest != checkpoint_digest(self) {
+            return Err(WriterHandoffErrorV1::Corrupt);
+        }
+        encode_checkpoint(self)
+    }
 }
 
 #[derive(Clone, Debug, Eq, PartialEq)]
@@ -218,36 +228,9 @@ impl From<std::io::Error> for WriterHandoffErrorV1 {
     }
 }
 
-/// Keeps the advisory lock's lifetime tied to this journal owner. Closing one
-/// descriptor does not release a Unix flock while a fork or duplicate still
-/// retains the same open file description. Unlock before closing our owner,
-/// including on create/recovery errors, without touching another owner's lock.
-#[derive(Debug)]
-struct LockedHandoffFile(File);
-
-impl std::ops::Deref for LockedHandoffFile {
-    type Target = File;
-
-    fn deref(&self) -> &Self::Target {
-        &self.0
-    }
-}
-
-impl std::ops::DerefMut for LockedHandoffFile {
-    fn deref_mut(&mut self) -> &mut Self::Target {
-        &mut self.0
-    }
-}
-
-impl Drop for LockedHandoffFile {
-    fn drop(&mut self) {
-        let _ = self.0.unlock();
-    }
-}
-
 #[derive(Debug)]
 pub struct DurableWriterHandoffJournalV1 {
-    file: LockedHandoffFile,
+    file: journal_file::LockedHandoffFile,
     checkpoint: WriterHandoffCheckpointV1,
     durable_length: u64,
     poisoned: bool,
@@ -257,7 +240,7 @@ impl DurableWriterHandoffJournalV1 {
     /// Create a new journal on an explicitly supplied, exclusively owned file.
     pub fn create(file: File, plan: WriterHandoffPlanV1) -> Result<Self, WriterHandoffErrorV1> {
         plan.validate()?;
-        let mut file = acquire_handoff_lock(file)?;
+        let mut file = journal_file::LockedHandoffFile::acquire(file)?;
         if file.metadata()?.len() != 0 {
             return Err(WriterHandoffErrorV1::AlreadyInitialized);
         }
@@ -313,7 +296,7 @@ impl DurableWriterHandoffJournalV1 {
         file: File,
         minimum: Option<&WriterHandoffCheckpointV1>,
     ) -> Result<Self, WriterHandoffErrorV1> {
-        let mut file = acquire_handoff_lock(file)?;
+        let mut file = journal_file::LockedHandoffFile::acquire(file)?;
         if file.metadata()?.len() > MAX_JOURNAL_BYTES {
             return Err(WriterHandoffErrorV1::JournalTooLarge);
         }
@@ -371,6 +354,70 @@ impl DurableWriterHandoffJournalV1 {
         &self.checkpoint
     }
 
+    /// Re-read the original durable checkpoint chain from the exclusively
+    /// locked file before any externally signed readback or CellSplit retirement.
+    ///
+    /// A cached in-memory checkpoint is not evidence that a non-cooperating
+    /// writer has not replaced, truncated, or appended to the actual journal.
+    /// This check is read-only; an unexpected or incomplete tail fails closed
+    /// instead of being truncated into a plausible successful checkpoint.
+    pub fn verify_current_on_disk(&mut self) -> Result<(), WriterHandoffErrorV1> {
+        if self.poisoned {
+            return Err(WriterHandoffErrorV1::Poisoned);
+        }
+        let result = self.verify_current_on_disk_inner();
+        if result.is_err() {
+            self.poisoned = true;
+        }
+        result
+    }
+
+    fn verify_current_on_disk_inner(&mut self) -> Result<(), WriterHandoffErrorV1> {
+        let length = self.file.metadata()?.len();
+        if length > MAX_JOURNAL_BYTES {
+            return Err(WriterHandoffErrorV1::JournalTooLarge);
+        }
+        if length != self.durable_length {
+            return Err(WriterHandoffErrorV1::Corrupt);
+        }
+        self.file.seek(SeekFrom::Start(0))?;
+        let mut bytes = Vec::new();
+        Read::take(&mut *self.file, MAX_JOURNAL_BYTES + 1).read_to_end(&mut bytes)?;
+        if bytes.len() as u64 != self.durable_length
+            || self.file.metadata()?.len() != self.durable_length
+            || !bytes.starts_with(MAGIC)
+        {
+            return Err(WriterHandoffErrorV1::Corrupt);
+        }
+        let mut cursor = MAGIC.len();
+        let mut previous: Option<WriterHandoffCheckpointV1> = None;
+        while cursor < bytes.len() {
+            let relative_newline = bytes[cursor..]
+                .iter()
+                .position(|byte| *byte == b'\n')
+                .ok_or(WriterHandoffErrorV1::Corrupt)?;
+            let end = cursor + relative_newline;
+            if end == cursor || end - cursor > MAX_RECORD_BYTES {
+                return Err(WriterHandoffErrorV1::Corrupt);
+            }
+            let checkpoint = decode_checkpoint(&bytes[cursor..end])?;
+            // The signer must attest bytes which are *identical* to the
+            // original fsynced frame, not a normalized reserialization of
+            // attacker-controlled noncanonical JSON with the same digest.
+            if encode_checkpoint(&checkpoint)? != bytes[cursor..end] {
+                return Err(WriterHandoffErrorV1::Corrupt);
+            }
+            validate_recovered_checkpoint(previous.as_ref(), &checkpoint)?;
+            previous = Some(checkpoint);
+            cursor = end + 1;
+        }
+        if previous.as_ref() != Some(&self.checkpoint) {
+            return Err(WriterHandoffErrorV1::Corrupt);
+        }
+        self.file.seek(SeekFrom::Start(self.durable_length))?;
+        Ok(())
+    }
+
     /// Persist one observed handoff phase. Exact retries of the currently
     /// committed checkpoint are idempotent and never append another record.
     pub fn advance(
@@ -413,19 +460,8 @@ impl DurableWriterHandoffJournalV1 {
     }
 }
 
-/// Only independently opened regular files are supported. Cloned/inherited
-/// descriptors and uncooperative writers are outside this advisory lock model;
-/// actual domain writers still require their own durable generation fence.
-fn acquire_handoff_lock(file: File) -> Result<LockedHandoffFile, WriterHandoffErrorV1> {
-    if !file.metadata()?.is_file() {
-        return Err(WriterHandoffErrorV1::NotRegular);
-    }
-    match file.try_lock() {
-        Ok(()) => Ok(LockedHandoffFile(file)),
-        Err(TryLockError::WouldBlock) => Err(WriterHandoffErrorV1::Busy),
-        Err(TryLockError::Error(error)) => Err(error.into()),
-    }
-}
+#[path = "writer_handoff_lock.rs"]
+mod journal_file;
 
 fn next_checkpoint(
     current: &WriterHandoffCheckpointV1,
@@ -742,8 +778,8 @@ mod tests {
             domain_id: id("memory.cognitive"),
             source_writer: id("memory.writer"),
             target_writer: id("memory.writer"),
-            old_generation: Generation::new(7).expect("generation"),
-            new_generation: Generation::new(8).expect("generation"),
+            old_generation: Generation::new(/*value*/ 7).expect("generation"),
+            new_generation: Generation::new(/*value*/ 8).expect("generation"),
             authority_epoch: 11,
             migration_plan_digest: digest("migration-plan"),
             schema_digest: digest("schema"),
@@ -848,8 +884,8 @@ mod tests {
     fn handoff_allows_monotone_generation_gap_without_resurrection() {
         let temp = tempfile::tempdir().expect("temp");
         let mut plan = plan();
-        plan.old_generation = Generation::new(2).expect("old generation");
-        plan.new_generation = Generation::new(8).expect("new generation");
+        plan.old_generation = Generation::new(/*value*/ 2).expect("old generation");
+        plan.new_generation = Generation::new(/*value*/ 8).expect("new generation");
         let mut journal =
             DurableWriterHandoffJournalV1::create(file(&temp), plan).expect("journal");
         assert!(!journal.checkpoint().new_writer_admission_open());

@@ -29,7 +29,7 @@ async fn request_permissions_round_trip() -> Result<()> {
         "request_permissions currently rejects the target-native Windows cwd on the Linux host"
     );
 
-    let codex_home = tempfile::TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let responses = vec![
         create_request_permissions_sse_response("call1")?,
         create_final_assistant_message_sse_response("done")?,

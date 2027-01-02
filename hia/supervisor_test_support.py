@@ -23,11 +23,19 @@ SOURCE_HASHES = {
     fixture.SOURCE: fixture.SOURCE_SHA256,
     "codex-rs/hepta-paths/src/fleet.rs": "b2e9e821ec1bfc76a959b1fbd2cc971b7c45c47539eb2db80b6a1b86f731b9b1",
     "codex-rs/utils/cargo-bin/src/lib.rs": "a3005a8ae234eef239764512569f39f40dba1508d248ac6c4c449b0ba4751395",
-    "codex-rs/hepta-supervisor/Cargo.toml": "e500391d04df0189b946ffd9c4c65a5049d753b1fa277640fdc71bd633b070ff",
-    "codex-rs/hepta-supervisor/src/main.rs": "faa5a3a03334606862aa947b290ae9600d09527d17041bc2730e05d67d56fea7",
-    # The reviewed Worker 64 MiB WAL override uses the existing durable group;
-    # Supervisor workloads, retry policies and deadlines are unchanged.
-    "codex-rs/.config/nextest.toml": "74de4be3fc73f97ff774b1087fa64569e689e2784cd5e66e47b504752eafdb8c",
+    "codex-rs/hepta-supervisor/Cargo.toml": "e1fd8e4ce89f562155225da7e16d8a4c21fe0d818b2674cc9524299f0df326f1",
+    "codex-rs/hepta-supervisor/src/main.rs": "eb58e671f275fda7e81af2bf2244e2b016f32760ef3e080171f946c8ca09de21",
+    # Reviewed scheduling changes serialize existing durable/fixture workloads.
+    # Owner deadlines and retries remain unchanged; the explicit real-model
+    # campaign has its own profile and is never selected by this owner lane.
+    "codex-rs/.config/nextest.toml": "063999d1d5cc58e55c24eae47636ea0463a16b87e08bf00c63373426f3000d4a",
+    # Bind the extracted child, its original compatibility handler and tests.
+    "codex-rs/hepta-supervisor/build.rs": "ce05d4cb7ea6e04d9c7333dca8735416625c9d74962f8c49e05ed756588b1387",
+    "codex-rs/hepta-supervisor/src/bin/hepta-supervisor-paired-fixture.rs": "7f42ea3ed37a28190116806cc6838f0befc67b2d8304e98a861d152250080221",
+    "codex-rs/hepta-supervisor/src/bin/paired_fixture_support/mod.rs": "79a00f42d1b8b22f57ff87013b619794943d8da0f559cb054c80a7cae34d4d0d",
+    "codex-rs/hepta-supervisor/src/bin/paired_fixture_support/agent_fixture.rs": "133ef7a8230bdf02b73ec2e8d2857e1ce0b7d973e899e44791b30f8639070649",
+    "codex-rs/hepta-supervisor/src/bin/paired_fixture_support/agent_fixture_tests.rs": "96779cf2cf7f1f734ae948680070e2f4d35075b75433a3cfda69491e20d7c315",
+    "codex-rs/hepta-supervisor/tests/support/paired_fixture.rs": "19c1f61230d6b4ccd9d52731e5c884ba3002a953aaf7bfe726e3d771f5029eee",
 }
 IDS = (
     "018f4f72-5f8f-7cc1-8f55-df9fb3aa2c12",

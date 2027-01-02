@@ -1,3 +1,5 @@
+> 当前整合边界：下文完整保留原始历史结果，不是本次运行或当前源码资格。本 HEAD 没有重放科学、恢复或混合控制。原始 5,959,884 字节归档不在本目录的 HEAD 中，而由真实原提交 3959aac6829a345ef674b7901cbdd62316305d89 与原路径完整保留；精确 blob/SHA256 和读取方式见 ../../main-consolidation/pred1-seven-node-source-retention/SOURCE_RETENTION.json。原失败尝试、修复费用和收益 HOLD 均不变。
+
 # PRED-1 实际执行与验收结果
 
 **结论：工程验证与原模型字节恢复通过；科学收益门保持 HOLD。**

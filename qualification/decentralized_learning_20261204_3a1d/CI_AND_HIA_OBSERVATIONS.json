@@ -1,0 +1,38 @@
+{
+  "observed_at": "2026-12-04 14:45:26 UTC",
+  "hepta_base": "3a001eaa79bdfc149d42afbd3120a327c80a1939",
+  "hepta_ci": [
+    {
+      "job_id": "144919540792",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/47297137726/job/144919540792",
+      "direct_failure": "2026-12-04T08:26:10.3890512Z Unavailable: prepare runner filesystem: Error pulling container: rpc error: code = Unauthenticated desc = pull OCI image: resolve image: could not fetch from remote registry: remote registry HTTP status 401: HEAD https://index.docker.io/v2/mbolin491/codex-bazel/manifests/sha256:0a8e56bfaa3b2e5279db0d3bb2d62b44ba5e5d63a37d97eb8790f49da570af70: unexpected status code 401 Unauthorized (HEAD responses have no body, use GET for details)",
+      "scope": "Original source 3a001eaa hosted CI; not a test of this new patch; unauthenticated remote OCI pull is not a passed test."
+    },
+    {
+      "job_id": "144919540951",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/47297137726/job/144919540951",
+      "direct_failure": "2026-12-04T08:26:48.7032760Z Unavailable: prepare runner filesystem: Error pulling container: rpc error: code = Unauthenticated desc = pull OCI image: resolve image: could not fetch from remote registry: remote registry HTTP status 401: HEAD https://index.docker.io/v2/mbolin491/codex-bazel/manifests/sha256:0a8e56bfaa3b2e5279db0d3bb2d62b44ba5e5d63a37d97eb8790f49da570af70: unexpected status code 401 Unauthorized (HEAD responses have no body, use GET for details)",
+      "scope": "Original source 3a001eaa hosted CI; not a test of this new patch; unauthenticated remote OCI pull is not a passed test."
+    }
+  ],
+  "hia_original_reobservation": {
+    "contract_version": "hepta.hia.agent-native.v1",
+    "error": {
+      "code": "HIA_OPERATION_UNKNOWN",
+      "details_artifact": null,
+      "message": "The original job has no confirmed terminal outcome. Observe this same tool and request key; do not allocate a replacement.",
+      "phase": "runtime_observation",
+      "retry_action": "observe_original"
+    },
+    "operation": {
+      "host": "x230",
+      "job_id": "1a23fc0978a-e37d-81db",
+      "report_artifact": null,
+      "request_sha256": "82d1ec106e883de6cfddd509bcf14a8993bfe4a9ef6f8881857135a5a11899ac"
+    },
+    "request_id": "hia_82d1ec106e883de6cfddd509bcf14a8993bfe4a9ef6f8881857135a5a11899ac",
+    "status": "unknown",
+    "error_code": "INVALID_ARGUMENT"
+  },
+  "scope": "Read-only observations; no CI rerun, no HIA replacement job, no credentials or acceptance-rule changes."
+}

@@ -99,7 +99,7 @@
   "patchedFileSha256": {
     ".cargo_vcs_info.json": "4430ccdaba5e6ea96390404b7b7f85af4e87b2d4f8682c37b1913d58726fd1a9",
     "Cargo.lock": "3a37dfd25d255503591e98e804521872ada8ae33b4fd155604291621b48a9e4f",
-    "Cargo.toml": "8632d6df9723cbe85b6adaa27ae248c8bfaa9c4ae9fe910a3f15c75da71f117e",
+    "Cargo.toml": "474261f7995bd3cd21d81f0e11963dbcd29245a5b52126773c20fa205f61c7ef",
     "Cargo.toml.orig": "4ac3110943e9851bacca9110f69dfda5fda39ede22a94301b64f080113c2879d",
     "LICENSE": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b",
     "README.md": "02591e51c687f1f88eab596badf38f619abb886779f3a8e75eae5360fc2be95b",
@@ -140,7 +140,7 @@
     "src/json_credentials.rs": "0444cabe0fb25a675fad196ff4fcf941fa8b286e0f00fd52a6ad1cc16ec50718",
     "src/lib.rs": "d0b35b7deb25ec1c6872b5d2f9096ff9505e731a926f213e9e170544a5fdd0f1",
     "src/login/cache.rs": "b109d4659c1301f3491ad96402a222a446b3bf75bea170aa388256668c1b6503",
-    "src/login/dpop.rs": "a61c2d98a51d698668d9d93242a6a6341c4386b6c8b9711281d8a18032b4e71d",
+    "src/login/dpop.rs": "6eeaed24f4a50d58fad4597b68a3c70b831d0ebadaf31b976f96f80da159b30c",
     "src/login/token.rs": "47fee902ea27d81fed1d3ff7b02979fdb5079e1bdd3c72e45d92630528b3180e",
     "src/login.rs": "7346473127dc11ba15cbf68a9117e34b9c798f6af14115e2eeff3443792d59f0",
     "src/meta/credentials/chain.rs": "281c1e25e45c742593f0442a7e2dfc5f028a6f3565bc36caec4887ed71847e5b",
@@ -171,5 +171,25 @@
     "src/test_case.rs": "3be61f2f986e819ce11ec8207a944232d0fc70110bfb6d1bf7584ae99e2ca58e",
     "src/timeout.rs": "834c8a0a82a953082642ea082f6225611643fc7681945967f3ce208913d65e3b",
     "src/web_identity_token.rs": "45af936bab61858751bacc83ac53863941ed0c5745aaf3e7e7a09633c414b4cd"
+  },
+  "portabilityRegressionPatch": "HEPTA-portability-regressions.patch",
+  "portabilityRegressionPatchSha256": "317b6c0ba9180ff3e002311e87af49f8fe4c53bc1a1a51eaff00591a3d7565ad",
+  "portabilityRegressionSource": {
+    "commit": "75219c41c463eeff0b647e2ee21a5f0d15bb0b7d",
+    "priorMetadataSha256": "ba88267ef937cb38a16d914b80997b192e258c609a9d9f564b76e4a30a5b50fa",
+    "priorPatchedFileSha256": {
+      "Cargo.toml": "8632d6df9723cbe85b6adaa27ae248c8bfaa9c4ae9fe910a3f15c75da71f117e",
+      "src/login/dpop.rs": "a61c2d98a51d698668d9d93242a6a6341c4386b6c8b9711281d8a18032b4e71d"
+    },
+    "scope": "Existing source-branch functional correctness and provider-lifecycle regressions; runtime implementation unchanged apart from cfg(test) module registration.",
+    "patchOrder": [
+      "HEPTA-p256-0.14.patch",
+      "HEPTA-repository-format.patch",
+      "HEPTA-portability-regressions.patch"
+    ],
+    "newTestFileSha256": {
+      "src/login/dpop_port_tests.rs": "678c8821c69894b71630059da1cddabf094899eecaebff7d53860853e591d466",
+      "src/login/dpop_provider_tests.rs": "6e48eb702efdf2c1fc6caa1d799d2729466dbb5ad93b12c8194ada4f9e9725eb"
+    }
   }
 }

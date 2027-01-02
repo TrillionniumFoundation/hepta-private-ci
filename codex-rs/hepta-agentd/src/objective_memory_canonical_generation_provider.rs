@@ -241,8 +241,7 @@ fn invalid(error: impl std::fmt::Display) -> AgentdError {
 impl AgentdIntelligenceInvocationProviderV1 for GenerationProvider {
     fn build(
         &self,
-        _: &AgentdIdentity,
-        _: &RunStartRecordV1,
+        _published: &crate::AgentdPublishedRunStartV1<'_>,
     ) -> Result<AgentdIntelligenceInvocationV1, AgentdError> {
         panic!("the original signed publication is required");
     }
@@ -351,7 +350,8 @@ impl AgentdIntelligenceInvocationProviderV1 for GenerationProvider {
             .candidates
             .lock()
             .expect("original fixture rows") = Some(memory.observation().clone());
-        let mut invocation = self.inner.build(identity, objective.record())?;
+        let published = objective.run_start_view(identity)?;
+        let mut invocation = self.inner.build(&published)?;
         invocation.inputs.objective_envelope = objective.source().clone();
         invocation.inputs.objective_profile = objective.profile().clone();
         invocation.inputs.objective_context = objective.context().clone();

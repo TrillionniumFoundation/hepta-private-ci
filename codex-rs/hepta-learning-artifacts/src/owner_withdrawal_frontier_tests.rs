@@ -333,3 +333,91 @@ fn cold_recovery_checks_every_signature_prefix_and_exact_latest_registry() {
         bytes
     );
 }
+
+#[cfg(target_os = "linux")]
+#[test]
+fn signed_frontier_updates_original_physical_read_view_and_survives_reopen() {
+    let (directory, config, service) = published();
+    drop(service);
+    let mut service = LearningArtifactOwnerService::open_with_original_read_view(config.clone())
+        .fixture("same owner with physical read view");
+    let binding = service
+        .bind_live_dataset_v1(manifest(), digest("dataset"), || Ok(20))
+        .fixture("live binding before withdrawal");
+    let original_registry = service.registry().snapshot();
+    let original_ack = service
+        .read_original_publication(&id("operation"))
+        .fixture("original physical ACK");
+    let initial =
+        fs::read(directory.path().join("withdrawal.CURRENT")).fixture("original physical frontier");
+
+    let unrelated = next_registry(&service, digest("unrelated-dataset"));
+    let first = signed(&service, &unrelated);
+    service
+        .install_signed_withdrawal_frontier_v1(unrelated.clone(), first, 20)
+        .fixture("signed unrelated extension");
+    service
+        .host
+        .require_original_withdrawal_frontier(&unrelated, config.storage_binding)
+        .fixture("physical reader observes signed extension");
+    assert_ne!(
+        fs::read(directory.path().join("withdrawal.CURRENT")).fixture("advanced physical frontier"),
+        initial
+    );
+    binding
+        .with_current_with_clock(
+            service.current_registry_view(20).fixture("actual current"),
+            || Ok(20),
+            |_| (),
+        )
+        .fixture("unrelated withdrawal preserves dataset eligibility");
+
+    let revoked = next_registry(&service, digest("dataset"));
+    let second = signed(&service, &revoked);
+    service
+        .install_signed_withdrawal_frontier_v1(revoked.clone(), second.clone(), 20)
+        .fixture("signed dataset withdrawal");
+    service
+        .host
+        .require_original_withdrawal_frontier(&revoked, config.storage_binding)
+        .fixture("physical reader observes withdrawn dataset");
+    assert!(
+        binding
+            .with_current_with_clock(
+                service
+                    .current_registry_view(20)
+                    .fixture("unchanged current"),
+                || Ok(20),
+                |_| (),
+            )
+            .is_err()
+    );
+    assert_eq!(service.registry().snapshot(), original_registry);
+    assert_eq!(
+        service
+            .read_original_publication(&id("operation"))
+            .fixture("historical ACK remains exact"),
+        original_ack
+    );
+    let physical = fs::read(directory.path().join("withdrawal.CURRENT"))
+        .fixture("complete latest physical frontier");
+    drop(service);
+
+    assert!(LearningArtifactOwnerService::open_with_original_read_view(config.clone()).is_err());
+    let mut latest = config;
+    latest.withdrawal_registry = revoked;
+    let reopened = LearningArtifactOwnerService::open_with_original_read_view(latest)
+        .fixture("latest signed and physical frontier reopen");
+    assert_eq!(reopened.signed_withdrawal_frontier_v1(), Some(&second));
+    assert_eq!(
+        fs::read(directory.path().join("withdrawal.CURRENT"))
+            .fixture("unchanged physical frontier"),
+        physical
+    );
+    assert_eq!(
+        reopened
+            .read_original_publication(&id("operation"))
+            .fixture("reopened original ACK"),
+        original_ack
+    );
+}

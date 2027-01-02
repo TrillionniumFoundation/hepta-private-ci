@@ -167,13 +167,9 @@ fn hex_array<const N: usize>(value: &str) -> Result<[u8; N], AgentdError> {
         return Err(invalid("intuition bootstrap hex length or encoding"));
     }
     let mut result = [0; N];
-    for (slot, pair) in result
-        .iter_mut()
-        .zip(value.as_bytes().chunks_exact(/*chunk_size*/ 2))
-    {
+    for (slot, pair) in result.iter_mut().zip(value.as_bytes().chunks_exact(2)) {
         let pair = std::str::from_utf8(pair).map_err(|_| invalid("intuition bootstrap hex"))?;
-        *slot = u8::from_str_radix(pair, /*radix*/ 16)
-            .map_err(|_| invalid("intuition bootstrap hex"))?;
+        *slot = u8::from_str_radix(pair, 16).map_err(|_| invalid("intuition bootstrap hex"))?;
     }
     Ok(result)
 }

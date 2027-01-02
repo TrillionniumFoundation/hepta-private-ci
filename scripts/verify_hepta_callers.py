@@ -332,6 +332,20 @@ def _strip_cfg_test_items(code: str) -> str:
     alternatives such as `cfg(any(test, unix))` and `cfg(not(test))` are retained.
     """
 
+    # A leading inner cfg applies to the entire Rust source module. Only
+    # leading inner attributes are eligible here: a nested or later attribute
+    # cannot hide surrounding production items.
+    cursor = _skip_space(code, 0)
+    while code.startswith("#![", cursor):
+        attr_end = _matching_delimiter(code, cursor + 2, "[", "]")
+        if attr_end is None:
+            raise VerificationFailure("unbalanced Rust inner attribute in caller scan")
+        attribute = code[cursor : attr_end + 1]
+        cfg = re.fullmatch(r"#!\[\s*cfg\s*\((.*)\)\s*\]", attribute, re.DOTALL)
+        if cfg is not None and _cfg_without_test(cfg.group(1)) is False:
+            return "".join("\n" if character == "\n" else " " for character in code)
+        cursor = _skip_space(code, attr_end + 1)
+
     output = list(code)
     index = 0
     while index < len(code):
@@ -597,6 +611,7 @@ def _verify_protected_files(root: Path, data: dict[str, Any]) -> list[str]:
 
 
 def verify(root: Path = ROOT, manifest_path: Path | None = None) -> dict[str, Any]:
+    root = root.resolve()
     path = manifest_path or root / "CALLERS.toml"
     data = _load_manifest(path)
     source_roots = _string_tuple(data, "source_roots")

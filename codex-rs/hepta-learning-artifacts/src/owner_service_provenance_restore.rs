@@ -18,12 +18,15 @@ impl LearningArtifactOwnerService {
     ) -> Result<ManifestProvenanceRestorePlanV1, LearningArtifactOwnerServiceError> {
         self.with_live_read_excluded(|service| {
             service.check_manifest_provenance_restore_request(expected_current, now)?;
-            Ok(service.host.prepare_restore_manifest_provenance_v1(
+            let observation = service.observe_settled_current()?;
+            let plan = service.host.prepare_restore_manifest_provenance_v1(
                 expected_current,
                 artifact_id,
                 original,
                 now,
-            )?)
+            )?;
+            observation.validate()?;
+            Ok(plan)
         })
     }
 
@@ -41,7 +44,10 @@ impl LearningArtifactOwnerService {
                 return Err(LearningArtifactOwnerServiceError::NonMonotonicTime);
             }
             service.check_manifest_provenance_restore_request(&plan.expected_current, now)?;
-            Ok(service.host.restore_manifest_provenance_v1(plan, now)?)
+            let observation = service.observe_settled_current()?;
+            let receipt = service.host.restore_manifest_provenance_v1(plan, now)?;
+            observation.validate()?;
+            Ok(receipt)
         })
     }
 
@@ -50,6 +56,16 @@ impl LearningArtifactOwnerService {
         expected_current: &SignedCurrentArtifactHeadV1,
         now: u64,
     ) -> Result<(), LearningArtifactOwnerServiceError> {
+        self.require_durable_withdrawal_floor()?;
+        self.require_settled_withdrawals()?;
+        if self.original_preparation_fenced.load(Ordering::Acquire) {
+            return Err(ArtifactOwnerHostError::CurrentObservationUnsettled.into());
+        }
+        if let Some(operation) = &self.original_preparation_active {
+            return Err(LearningArtifactOwnerServiceError::RecoveryRequired(
+                operation.clone(),
+            ));
+        }
         if self.draining || self.host.has_durable_drain(self.storage_binding)? {
             self.draining = true;
             return Err(LearningArtifactOwnerServiceError::ShuttingDown);

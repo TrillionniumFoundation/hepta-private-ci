@@ -99,6 +99,7 @@ impl<W: AnchorWitnessStore, K: crate::CellKernelV1> CellOwnerJournalV1<W, K> {
         {
             return Err(CellExecutionError::CommitUncertain);
         }
+        self.require_current()?;
         Ok(evidence)
     }
 }

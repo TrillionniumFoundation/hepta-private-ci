@@ -168,16 +168,20 @@ impl AcknowledgmentFixture {
             .snapshot_for_test()
             .records()
             .iter()
-            .map(|record| {
-                let LedgerEvent::RetrievalAssignment(fact) = &record.event else {
-                    panic!("unexpected event in retrieval-only durable fixture");
-                };
-                fact.clone()
+            .filter_map(|record| match &record.event {
+                LedgerEvent::RetrievalAssignment(fact) => Some(fact.clone()),
+                LedgerEvent::RetrievalPrepared(_) => {
+                    assert_unexposed_preparation(&record.event);
+                    None
+                }
+                _ => panic!("unexpected event in retrieval-only durable fixture"),
             })
             .collect()
     }
 
     fn assert_no_append(&self) {
+        // This counter is the actual tag9 consumer-ACK owner attempt. Every
+        // source tag12 preparation is separately checked as unexposed by facts().
         assert_eq!(self.sink.append_attempt_count(), 0);
         assert_eq!(self.facts(), Vec::new());
     }
@@ -201,6 +205,31 @@ impl AcknowledgmentFixture {
             issued[0].lease.publication_id
         )
     }
+}
+
+fn assert_unexposed_preparation(event: &LedgerEvent) {
+    let LedgerEvent::RetrievalPrepared(prepared) = event else {
+        panic!("expected the actual source preparation record");
+    };
+    assert!(!prepared.assignment.context_exposed);
+    assert!(prepared.assignment.delivered_candidate_indices.is_empty());
+    assert!(prepared.assignment.published_context_digest.is_none());
+}
+
+fn assert_only_preparations(sink: &CognitiveRetrievalLearningSink, expected: usize) {
+    let snapshot = sink.snapshot_for_test();
+    assert_eq!(snapshot.records().len(), expected);
+    for record in snapshot.records() {
+        assert_unexposed_preparation(&record.event);
+    }
+}
+
+async fn poll_pending_once<F: std::future::Future>(mut future: std::pin::Pin<&mut F>) {
+    std::future::poll_fn(|context| {
+        assert!(future.as_mut().poll(context).is_pending());
+        std::task::Poll::Ready(())
+    })
+    .await;
 }
 
 #[tokio::test]
@@ -288,6 +317,7 @@ async fn exact_consumer_ack_records_original_read_once_and_survives_disk_replay(
     let fixture = AcknowledgmentFixture::new(155, 128).await;
     let response = fixture.read("lemon", 41).await;
     fixture.assert_no_append();
+    assert_only_preparations(&fixture.sink, 1);
     let expected_digest = Digest32::of_bytes(&serde_json::to_vec(&response).unwrap());
     let expected_episode = fixture.expected_episode(41, &response);
     let (first, concurrent_repeat) = tokio::join!(
@@ -312,6 +342,8 @@ async fn exact_consumer_ack_records_original_read_once_and_survives_disk_replay(
         response.items.len()
     );
     let before = fixture.sink.snapshot_for_test();
+    assert_eq!(before.records().len(), 2);
+    assert_unexposed_preparation(&before.records()[0].event);
     let anchor = fixture.sink.witness_for_test().anchor;
     let AcknowledgmentFixture {
         plans,
@@ -468,7 +500,9 @@ async fn altered_payload_or_plan_and_restart_without_lease_reject_before_append(
 
 #[tokio::test]
 async fn durable_append_failure_releases_only_the_failed_response_lease() {
-    let fixture = AcknowledgmentFixture::new(159, 1).await;
+    // One existing assignment and two actual unexposed preparations fill the
+    // same owner ledger before the consumer attempts its original failing ACK.
+    let fixture = AcknowledgmentFixture::new(159, 3).await;
     fixture
         .sink
         .append(
@@ -478,9 +512,12 @@ async fn durable_append_failure_releases_only_the_failed_response_lease() {
             &observation("full ledger"),
         )
         .unwrap();
-    let previous = fixture.sink.snapshot_for_test();
     let failed = fixture.read("lemon", 41).await;
     let retained = fixture.read("lemon", 42).await;
+    let previous = fixture.sink.snapshot_for_test();
+    assert_eq!(previous.records().len(), 3);
+    assert_unexposed_preparation(&previous.records()[1].event);
+    assert_unexposed_preparation(&previous.records()[2].event);
     assert_eq!(fixture.plans.leases.lock().unwrap().len(), 2);
     assert!(matches!(
         fixture.acknowledge(&failed).await,
@@ -602,7 +639,8 @@ async fn owner_drift_during_durable_append_retains_exposure_but_refuses_final_us
 
 #[tokio::test]
 async fn failed_append_cannot_remove_a_replacement_registration_with_same_key() {
-    let fixture = Arc::new(AcknowledgmentFixture::new(165, 1).await);
+    // Preserve the original full-ledger failure after the new preparation.
+    let fixture = Arc::new(AcknowledgmentFixture::new(165, 2).await);
     fixture
         .sink
         .append(
@@ -612,8 +650,10 @@ async fn failed_append_cannot_remove_a_replacement_registration_with_same_key() 
             &observation("full ledger"),
         )
         .unwrap();
-    let before = fixture.sink.snapshot_for_test();
     let response = fixture.read("lemon", 41).await;
+    let before = fixture.sink.snapshot_for_test();
+    assert_eq!(before.records().len(), 2);
+    assert_unexposed_preparation(&before.records()[1].event);
     let RetrievalAppendPauseControl {
         entered,
         release,
@@ -734,4 +774,104 @@ async fn empty_abstaining_response_requires_ack_and_records_no_exposed_context()
     assert_eq!(facts[0].published_context_digest, None);
     assert!(facts[0].delivered_candidate_indices.is_empty());
     assert_eq!(fixture.sink.append_attempt_count(), 1);
+}
+
+#[tokio::test]
+async fn coalesced_ack_keeps_the_real_receipt_when_the_original_waiter_is_cancelled() {
+    let mut fixture = AcknowledgmentFixture::new(172, 128).await;
+    fixture.plans = Arc::new(ContextPlanningHostV1::with_manual_clock_for_test());
+    let fixture = Arc::new(fixture);
+    let response = fixture.read("lemon", 41).await;
+    let expected_episode = fixture.expected_episode(41, &response);
+    let RetrievalAppendPauseControl {
+        entered,
+        release,
+        completed,
+    } = fixture.sink.pause_next_append();
+    let owned = Arc::clone(&fixture);
+    let first_response = response.clone();
+    let first = tokio::spawn(async move { owned.acknowledge(&first_response).await });
+    tokio::task::spawn_blocking(move || entered.recv_timeout(Duration::from_secs(5)))
+        .await
+        .unwrap()
+        .unwrap();
+    let repeated = fixture.prepare_ack(&response).await.unwrap();
+    let repeated = repeated.acknowledge_with_selector();
+    tokio::pin!(repeated);
+    poll_pending_once(repeated.as_mut()).await;
+    first.abort();
+    assert!(first.await.unwrap_err().is_cancelled());
+    assert_eq!(fixture.sink.append_attempt_count(), 1);
+    assert_only_preparations(&fixture.sink, 1);
+    release.send(()).unwrap();
+    tokio::task::spawn_blocking(move || completed.recv_timeout(Duration::from_secs(5)))
+        .await
+        .unwrap()
+        .unwrap();
+    let retained = repeated.await.unwrap();
+    let retry = fixture
+        .prepare_ack(&response)
+        .await
+        .unwrap()
+        .acknowledge_with_selector()
+        .await
+        .unwrap();
+    assert_eq!(retained, retry);
+    assert_eq!(fixture.sink.append_attempt_count(), 1);
+    let facts = fixture.facts();
+    assert_eq!(facts.len(), 1);
+    assert_eq!(facts[0].episode_id.as_str(), expected_episode);
+    assert!(facts[0].context_exposed);
+    assert_eq!(
+        facts[0].published_context_digest,
+        Some(Digest32::of_bytes(&serde_json::to_vec(&response).unwrap()))
+    );
+    assert_eq!(fixture.plans.leases.lock().unwrap().len(), 1);
+}
+
+#[tokio::test]
+async fn cancelling_a_queued_distinct_ack_cannot_append_or_remove_its_response_lease() {
+    let mut fixture = AcknowledgmentFixture::new(173, 128).await;
+    fixture.plans = Arc::new(ContextPlanningHostV1::with_manual_clock_for_test());
+    let fixture = Arc::new(fixture);
+    let first_response = fixture.read("lemon", 41).await;
+    let second_response = fixture.read("lemon", 42).await;
+    let first_episode = fixture.expected_episode(41, &first_response);
+    let second_episode = fixture.expected_episode(42, &second_response);
+    let RetrievalAppendPauseControl {
+        entered,
+        release,
+        completed,
+    } = fixture.sink.pause_next_append();
+    let owned = Arc::clone(&fixture);
+    let first = tokio::spawn(async move { owned.acknowledge(&first_response).await });
+    tokio::task::spawn_blocking(move || entered.recv_timeout(Duration::from_secs(5)))
+        .await
+        .unwrap()
+        .unwrap();
+    let queued = fixture.prepare_ack(&second_response).await.unwrap();
+    let mut queued = Box::pin(queued.acknowledge());
+    poll_pending_once(queued.as_mut()).await;
+    drop(queued);
+    assert_eq!(fixture.sink.append_attempt_count(), 1);
+    assert_only_preparations(&fixture.sink, 2);
+    assert_eq!(fixture.plans.leases.lock().unwrap().len(), 2);
+    release.send(()).unwrap();
+    tokio::task::spawn_blocking(move || completed.recv_timeout(Duration::from_secs(5)))
+        .await
+        .unwrap()
+        .unwrap();
+    first.await.unwrap().unwrap();
+    assert_eq!(fixture.sink.append_attempt_count(), 1);
+    fixture.acknowledge(&second_response).await.unwrap();
+    assert_eq!(fixture.sink.append_attempt_count(), 2);
+    let facts = fixture.facts();
+    assert_eq!(
+        facts
+            .iter()
+            .map(|fact| fact.episode_id.as_str())
+            .collect::<Vec<_>>(),
+        vec![first_episode.as_str(), second_episode.as_str()],
+    );
+    assert_eq!(fixture.plans.leases.lock().unwrap().len(), 2);
 }

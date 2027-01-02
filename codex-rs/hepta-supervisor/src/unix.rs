@@ -1,9 +1,7 @@
-use std::io::BufRead;
-use std::io::BufReader;
 use std::io::Read;
-use std::io::Write;
-use std::net::Shutdown;
+use std::os::unix::ffi::OsStrExt;
 use std::path::PathBuf;
+#[cfg(any(not(target_os = "macos"), test))]
 use std::process::Child;
 use std::process::Command;
 use std::process::Stdio;
@@ -13,6 +11,7 @@ use std::sync::atomic::Ordering;
 use std::sync::mpsc::Receiver;
 use std::sync::mpsc::SyncSender;
 use std::time::Duration;
+use std::time::Instant;
 
 use codex_hepta_agent_protocol::AGENTD_CONTROL_SCHEMA_VERSION;
 use codex_hepta_agent_protocol::AgentdPayload;
@@ -37,20 +36,50 @@ use crate::MatrixAdoptSpec;
 use crate::MatrixSpawnSpec;
 use crate::ProcessDriver;
 use crate::ProcessDriverError;
-use crate::ProcessExit;
 use crate::ProcessIdentity;
 use crate::ProcessLog;
 use crate::ProcessStream;
 use crate::SpawnSpec;
 use crate::driver::SpawnedProcess;
 
-#[path = "unix_control_io.rs"]
-mod control_io;
+#[cfg(target_os = "macos")]
+#[path = "unix_child_handoff_macos.rs"]
+mod child_handoff;
+
+#[cfg(test)]
+#[path = "unix_connect.rs"]
+mod connect;
+
 #[path = "unix_process.rs"]
 mod process;
 
-use control_io::ControlStream;
+#[path = "unix_control_io.rs"]
+mod control_io;
+
+#[path = "unix_peer_identity.rs"]
+mod peer_identity;
+#[path = "unix_process_ref.rs"]
+mod process_ref;
+
 use process::ReapedExit;
+use process_ref::ProcessRef;
+
+#[path = "unix_health_diagnostics.rs"]
+mod health_diagnostics;
+use health_diagnostics::HealthProbeDiagnostics;
+use health_diagnostics::HealthProbeFailure;
+
+#[cfg(target_os = "linux")]
+#[path = "precreated.rs"]
+mod precreated;
+#[cfg(target_os = "linux")]
+pub use precreated::PrecreatedChild;
+#[cfg(target_os = "linux")]
+pub use precreated::PrecreatedProcessDriver;
+#[cfg(target_os = "linux")]
+pub use precreated::receive_precreated_spawn;
+#[cfg(target_os = "linux")]
+pub use precreated::receive_precreated_spawn_with_descriptor;
 
 const LOG_CHUNK_BYTES: usize = 4_096;
 const HEALTH_PROBE_INTERVAL: Duration = Duration::from_millis(50);
@@ -86,17 +115,13 @@ pub struct UnixManagedProcess {
 }
 
 enum UnixProcessHandle {
+    #[cfg(any(not(target_os = "macos"), test))]
     Child(Child),
-    Adopted { process_id: u32 },
-}
-
-impl UnixProcessHandle {
-    fn process_id(&self) -> u32 {
-        match self {
-            Self::Child(child) => child.id(),
-            Self::Adopted { process_id } => *process_id,
-        }
-    }
+    #[cfg(target_os = "macos")]
+    OwnedChild(child_handoff::OwnedChild),
+    Adopted(ProcessRef),
+    #[cfg(target_os = "linux")]
+    Precreated(precreated::PinnedChild),
 }
 
 impl ProcessDriver for UnixProcessDriver {
@@ -106,6 +131,19 @@ impl ProcessDriver for UnixProcessDriver {
         &mut self,
         spec: &SpawnSpec,
     ) -> Result<SpawnedProcess<Self::Process>, ProcessDriverError> {
+        // Check the raw inputs before Command converts them to C strings.
+        // Errors returned by Command::spawn remain indeterminate.
+        if spec.command.program.as_os_str().as_bytes().contains(&0)
+            || spec
+                .command
+                .args
+                .iter()
+                .any(|arg| arg.as_bytes().contains(&0))
+        {
+            return Err(ProcessDriverError::before_process_creation(
+                "child program or argument contains NUL",
+            ));
+        }
         let mut command = Command::new(&spec.command.program);
         command
             .args(&spec.command.args)
@@ -120,7 +158,17 @@ impl ProcessDriver for UnixProcessDriver {
             .stdin(Stdio::null())
             .stdout(Stdio::piped())
             .stderr(Stdio::piped());
-        let mut child = command.spawn()?;
+        #[cfg(target_os = "macos")]
+        let mut child = child_handoff::reserve(HealthProbeIdentity::Agentd(
+            AgentHealthProbeIdentity::from_spawn(spec, /*process_id*/ 0),
+        ))
+        .map_err(|error| ProcessDriverError::before_process_creation(error.to_string()))?
+        .spawn(&mut command)
+        .map_err(|error| ProcessDriverError::new(error.to_string()))?;
+        #[cfg(not(target_os = "macos"))]
+        let mut child = command
+            .spawn()
+            .map_err(|error| ProcessDriverError::new(error.to_string()))?;
         let agent_control = AgentHealthProbeIdentity::from_spawn(spec, child.id());
         let health_probe =
             match HealthProbe::spawn(HealthProbeIdentity::Agentd(agent_control.clone())) {
@@ -130,11 +178,19 @@ impl ProcessDriver for UnixProcessDriver {
                     return Err(error);
                 }
             };
-        let Some(stdout) = child.stdout.take() else {
+        #[cfg(target_os = "macos")]
+        let stdout = child.take_stdout()?;
+        #[cfg(not(target_os = "macos"))]
+        let stdout = child.stdout.take();
+        let Some(stdout) = stdout else {
             let _ = child.kill();
             return Err(ProcessDriverError::new("child stdout pipe is missing"));
         };
-        let Some(stderr) = child.stderr.take() else {
+        #[cfg(target_os = "macos")]
+        let stderr = child.take_stderr()?;
+        #[cfg(not(target_os = "macos"))]
+        let stderr = child.stderr.take();
+        let Some(stderr) = stderr else {
             let _ = child.kill();
             return Err(ProcessDriverError::new("child stderr pipe is missing"));
         };
@@ -149,6 +205,9 @@ impl ProcessDriver for UnixProcessDriver {
         Ok(SpawnedProcess {
             identity,
             process: UnixManagedProcess {
+                #[cfg(target_os = "macos")]
+                handle: UnixProcessHandle::OwnedChild(child),
+                #[cfg(not(target_os = "macos"))]
                 handle: UnixProcessHandle::Child(child),
                 reaped_exit: None,
                 logs,
@@ -166,13 +225,28 @@ impl ProcessDriver for UnixProcessDriver {
         }
         let process_id = u32::try_from(spec.identity.system_id())
             .map_err(|_| ProcessDriverError::new("stored child PID does not fit u32"))?;
+        let Some(reference) = ProcessRef::open(process_id)? else {
+            return Ok(Adoption::Missing);
+        };
         let agent_control = AgentHealthProbeIdentity::from_adopt(spec, process_id);
         let health_identity = HealthProbeIdentity::Agentd(agent_control.clone());
+        #[cfg(target_os = "macos")]
+        let retained = child_handoff::prepare(&health_identity)?;
         if prove_adoption_identity(&health_identity) {
+            if reference.exited()? {
+                return Ok(Adoption::Missing);
+            }
             let health_probe = HealthProbe::spawn(health_identity)?;
             let (_sender, logs) = std::sync::mpsc::sync_channel(1);
+            #[cfg(target_os = "macos")]
+            let handle = match retained {
+                Some(retained) => UnixProcessHandle::OwnedChild(retained.claim()?),
+                None => UnixProcessHandle::Adopted(reference),
+            };
+            #[cfg(not(target_os = "macos"))]
+            let handle = UnixProcessHandle::Adopted(reference);
             return Ok(Adoption::Adopted(UnixManagedProcess {
-                handle: UnixProcessHandle::Adopted { process_id },
+                handle,
                 reaped_exit: None,
                 logs,
                 health_probe,
@@ -216,6 +290,12 @@ impl ProcessDriver for UnixProcessDriver {
             .stdin(Stdio::null())
             .stdout(Stdio::piped())
             .stderr(Stdio::piped());
+        #[cfg(target_os = "macos")]
+        let mut child = child_handoff::reserve(HealthProbeIdentity::Matrixd(
+            MatrixHealthProbeIdentity::from_spawn(spec, /*process_id*/ 0),
+        ))?
+        .spawn(&mut command)?;
+        #[cfg(not(target_os = "macos"))]
         let mut child = command.spawn()?;
         let health_probe = match HealthProbe::spawn(HealthProbeIdentity::Matrixd(
             MatrixHealthProbeIdentity::from_spawn(spec, child.id()),
@@ -226,13 +306,21 @@ impl ProcessDriver for UnixProcessDriver {
                 return Err(error);
             }
         };
-        let Some(stdout) = child.stdout.take() else {
+        #[cfg(target_os = "macos")]
+        let stdout = child.take_stdout()?;
+        #[cfg(not(target_os = "macos"))]
+        let stdout = child.stdout.take();
+        let Some(stdout) = stdout else {
             let _ = child.kill();
             return Err(ProcessDriverError::new(
                 "matrixd child stdout pipe is missing",
             ));
         };
-        let Some(stderr) = child.stderr.take() else {
+        #[cfg(target_os = "macos")]
+        let stderr = child.take_stderr()?;
+        #[cfg(not(target_os = "macos"))]
+        let stderr = child.stderr.take();
+        let Some(stderr) = stderr else {
             let _ = child.kill();
             return Err(ProcessDriverError::new(
                 "matrixd child stderr pipe is missing",
@@ -253,6 +341,9 @@ impl ProcessDriver for UnixProcessDriver {
         Ok(SpawnedProcess {
             identity,
             process: UnixManagedProcess {
+                #[cfg(target_os = "macos")]
+                handle: UnixProcessHandle::OwnedChild(child),
+                #[cfg(not(target_os = "macos"))]
                 handle: UnixProcessHandle::Child(child),
                 reaped_exit: None,
                 logs,
@@ -273,13 +364,28 @@ impl ProcessDriver for UnixProcessDriver {
         }
         let process_id = u32::try_from(spec.identity.system_id())
             .map_err(|_| ProcessDriverError::new("stored matrixd PID does not fit u32"))?;
+        let Some(reference) = ProcessRef::open(process_id)? else {
+            return Ok(Adoption::Missing);
+        };
         let health_identity =
             HealthProbeIdentity::Matrixd(MatrixHealthProbeIdentity::from_adopt(spec, process_id));
+        #[cfg(target_os = "macos")]
+        let retained = child_handoff::prepare(&health_identity)?;
         if prove_adoption_identity(&health_identity) {
+            if reference.exited()? {
+                return Ok(Adoption::Missing);
+            }
             let health_probe = HealthProbe::spawn(health_identity)?;
             let (_sender, logs) = std::sync::mpsc::sync_channel(1);
+            #[cfg(target_os = "macos")]
+            let handle = match retained {
+                Some(retained) => UnixProcessHandle::OwnedChild(retained.claim()?),
+                None => UnixProcessHandle::Adopted(reference),
+            };
+            #[cfg(not(target_os = "macos"))]
+            let handle = UnixProcessHandle::Adopted(reference);
             return Ok(Adoption::Adopted(UnixManagedProcess {
-                handle: UnixProcessHandle::Adopted { process_id },
+                handle,
                 reaped_exit: None,
                 logs,
                 health_probe,
@@ -329,6 +435,7 @@ impl Drop for HealthProbe {
     }
 }
 
+#[derive(Clone, Eq, PartialEq)]
 enum HealthProbeIdentity {
     Agentd(AgentHealthProbeIdentity),
     Matrixd(MatrixHealthProbeIdentity),
@@ -343,7 +450,7 @@ impl HealthProbeIdentity {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Eq, PartialEq)]
 struct AgentHealthProbeIdentity {
     agent_id: AgentId,
     spawn_generation: u64,
@@ -380,6 +487,7 @@ impl AgentHealthProbeIdentity {
     }
 }
 
+#[derive(Clone, Eq, PartialEq)]
 struct MatrixHealthProbeIdentity {
     agent_id: AgentId,
     agent_generation: u64,
@@ -428,22 +536,25 @@ fn run_health_probe(
     shutdown: Arc<AtomicBool>,
 ) {
     let mut request_id = 1_u64;
+    let mut diagnostics = HealthProbeDiagnostics::default();
     while !shutdown.load(Ordering::Acquire) {
-        ready.store(
-            probe_health_once(&identity, request_id).unwrap_or(false),
-            Ordering::Release,
-        );
+        let started = Instant::now();
+        let observation = query_health_once(&identity, request_id);
+        let next_ready = observation.as_ref().is_ok_and(|value| value.ready);
+        let previous_ready = ready.load(Ordering::Acquire);
+        ready.store(next_ready, Ordering::Release);
+        if previous_ready && !next_ready {
+            diagnostics.record(
+                identity.agent_id(),
+                request_id,
+                started.elapsed(),
+                &observation,
+            );
+        }
         request_id = request_id.wrapping_add(1).max(1);
         std::thread::sleep(HEALTH_PROBE_INTERVAL);
     }
     ready.store(false, Ordering::Release);
-}
-
-fn probe_health_once(
-    identity: &HealthProbeIdentity,
-    request_id: u64,
-) -> Result<bool, ProcessDriverError> {
-    Ok(query_health_once(identity, request_id)?.ready)
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
@@ -469,7 +580,7 @@ fn prove_adoption_identity(identity: &HealthProbeIdentity) -> bool {
 fn query_health_once(
     identity: &HealthProbeIdentity,
     request_id: u64,
-) -> Result<HealthProbeObservation, ProcessDriverError> {
+) -> Result<HealthProbeObservation, HealthProbeFailure> {
     match identity {
         HealthProbeIdentity::Agentd(identity) => query_agent_health_once(identity, request_id),
         HealthProbeIdentity::Matrixd(identity) => query_matrix_health_once(identity, request_id),
@@ -489,7 +600,7 @@ fn finish_control_request(shutdown: std::io::Result<()>) -> std::io::Result<()> 
 fn query_agent_health_once(
     identity: &AgentHealthProbeIdentity,
     request_id: u64,
-) -> Result<HealthProbeObservation, ProcessDriverError> {
+) -> Result<HealthProbeObservation, HealthProbeFailure> {
     let request = AgentdRequest::health(request_id, identity.spawn_generation);
     let mut bytes = serde_json::to_vec(&request)?;
     bytes.push(b'\n');
@@ -500,13 +611,15 @@ fn query_agent_health_once(
         });
     }
 
-    let mut stream = ControlStream::connect(&identity.control_socket, HEALTH_PROBE_IO_TIMEOUT)?;
-    stream.write_all(&bytes)?;
-    finish_control_request(stream.shutdown(Shutdown::Write))?;
-
-    let mut reader = BufReader::new(stream).take(MAX_CONTROL_FRAME_BYTES + 1);
-    let mut response_bytes = Vec::new();
-    let count = reader.read_until(b'\n', &mut response_bytes)?;
+    let response_bytes = control_io::exchange_frame(
+        &identity.control_socket,
+        identity.process_id,
+        /*reference*/ None,
+        &bytes,
+        MAX_CONTROL_FRAME_BYTES,
+        HEALTH_PROBE_IO_TIMEOUT,
+    )?;
+    let count = response_bytes.len();
     if count == 0 || count as u64 > MAX_CONTROL_FRAME_BYTES || !response_bytes.ends_with(b"\n") {
         return Ok(HealthProbeObservation {
             exact_identity: false,
@@ -568,30 +681,24 @@ fn drain_io_error(stage: &'static str, source: std::io::Error) -> std::io::Error
     std::io::Error::new(source.kind(), DrainIoError { stage, source })
 }
 
-fn read_agent_drain_response(stream: impl Read) -> std::io::Result<Vec<u8>> {
-    let mut reader = BufReader::new(stream).take(MAX_CONTROL_FRAME_BYTES + 1);
-    let mut response = Vec::new();
-    reader
-        .read_until(b'\n', &mut response)
-        .map_err(|error| drain_io_error("read_response", error))?;
-    Ok(response)
-}
-
 fn read_agent_drain_frame(
     identity: &AgentHealthProbeIdentity,
+    reference: Option<&ProcessRef>,
     request: &[u8],
 ) -> std::io::Result<Vec<u8>> {
-    let mut stream = ControlStream::connect(&identity.control_socket, HEALTH_PROBE_IO_TIMEOUT)
-        .map_err(|error| drain_io_error("connect", error))?;
-    stream
-        .write_all(request)
-        .map_err(|error| drain_io_error("write_request", error))?;
-    // Agentd responds to the complete newline frame; a half-close is unnecessary.
-    read_agent_drain_response(stream)
+    control_io::exchange_drain_frame(
+        &identity.control_socket,
+        identity.process_id,
+        reference,
+        request,
+        MAX_CONTROL_FRAME_BYTES,
+        HEALTH_PROBE_IO_TIMEOUT,
+    )
 }
 
 fn query_agent_drain_once(
     identity: &AgentHealthProbeIdentity,
+    reference: Option<&ProcessRef>,
     request_id: u64,
 ) -> Result<bool, ProcessDriverError> {
     let request = AgentdRequest::drain(request_id, identity.spawn_generation);
@@ -602,7 +709,19 @@ fn query_agent_drain_once(
             "Agentd drain request exceeded the bounded control frame",
         ));
     }
-    let response_bytes = match read_agent_drain_frame(identity, &bytes) {
+    interpret_agent_drain_response(
+        identity,
+        request_id,
+        read_agent_drain_frame(identity, reference, &bytes),
+    )
+}
+
+fn interpret_agent_drain_response(
+    identity: &AgentHealthProbeIdentity,
+    request_id: u64,
+    response: std::io::Result<Vec<u8>>,
+) -> Result<bool, ProcessDriverError> {
+    let response_bytes = match response {
         Ok(response) => response,
         Err(error)
             if matches!(
@@ -671,7 +790,7 @@ fn parse_agent_drain_response(
 fn query_matrix_health_once(
     identity: &MatrixHealthProbeIdentity,
     request_id: u64,
-) -> Result<HealthProbeObservation, ProcessDriverError> {
+) -> Result<HealthProbeObservation, HealthProbeFailure> {
     let request = MatrixdRequest {
         schema_version: MATRIXD_CONTROL_SCHEMA_VERSION,
         request_id,
@@ -688,13 +807,15 @@ fn query_matrix_health_once(
         });
     }
 
-    let mut stream = ControlStream::connect(&identity.control_socket, HEALTH_PROBE_IO_TIMEOUT)?;
-    stream.write_all(&bytes)?;
-    finish_control_request(stream.shutdown(Shutdown::Write))?;
-
-    let mut reader = BufReader::new(stream).take(MAX_MATRIXD_CONTROL_FRAME_BYTES + 1);
-    let mut response_bytes = Vec::new();
-    let count = reader.read_until(b'\n', &mut response_bytes)?;
+    let response_bytes = control_io::exchange_frame(
+        &identity.control_socket,
+        identity.process_id,
+        /*reference*/ None,
+        &bytes,
+        MAX_MATRIXD_CONTROL_FRAME_BYTES,
+        HEALTH_PROBE_IO_TIMEOUT,
+    )?;
+    let count = response_bytes.len();
     if count == 0
         || count as u64 > MAX_MATRIXD_CONTROL_FRAME_BYTES
         || !response_bytes.ends_with(b"\n")
@@ -792,41 +913,6 @@ fn process_exists(system_id: u64) -> Result<bool, ProcessDriverError> {
     }
 }
 
-/// Poll an adopted process without confusing a terminated child zombie for a
-/// live process. After supervisor recovery the process normally is not our
-/// child, in which case `waitpid` returns `ECHILD` and the exact UDS adoption
-/// proof remains the sole source of signal authority; here we only observe its
-/// continued existence with signal 0.
-fn poll_adopted_process(process_id: u32) -> Result<Option<ProcessExit>, ProcessDriverError> {
-    let pid = i32::try_from(process_id)
-        .map_err(|_| ProcessDriverError::new("adopted child PID does not fit Unix pid_t"))?;
-    let mut status = 0_i32;
-    // SAFETY: `pid` is the exact process identity proven during adoption,
-    // `status` points to writable storage, and WNOHANG never blocks.
-    let waited = unsafe { libc::waitpid(pid, &mut status, libc::WNOHANG) };
-    if waited > 0 {
-        let exited = libc::WIFEXITED(status);
-        return Ok(Some(ProcessExit {
-            success: exited && libc::WEXITSTATUS(status) == 0,
-            code: exited.then(|| libc::WEXITSTATUS(status)),
-        }));
-    }
-    if waited == 0 {
-        return Ok(None);
-    }
-
-    let error = std::io::Error::last_os_error();
-    if error.raw_os_error() == Some(libc::ECHILD) {
-        return process_exists(u64::from(process_id)).map(|exists| {
-            (!exists).then_some(ProcessExit {
-                success: false,
-                code: None,
-            })
-        });
-    }
-    Err(error.into())
-}
-
 #[cfg(test)]
 #[path = "unix_tests.rs"]
 mod tests;
@@ -838,3 +924,15 @@ mod drain_tests;
 #[cfg(test)]
 #[path = "unix_exit_log_tests.rs"]
 mod exit_log_tests;
+
+#[cfg(test)]
+#[path = "unix_peer_identity_tests.rs"]
+mod peer_identity_tests;
+
+#[cfg(test)]
+#[path = "unix_socket_fixture_io.rs"]
+mod socket_fixture_io;
+
+#[cfg(test)]
+#[path = "unix_health_diagnostics_tests.rs"]
+mod health_diagnostics_tests;

@@ -31,7 +31,7 @@ mod cell_bounds_native;
 const MAX_ACTIONS: usize = 128;
 const MAX_CELLS: usize = 262_144;
 pub(crate) const MAX_COMPATIBILITY_SAMPLES: usize = 100_000;
-const MAX_QUALIFIED_SAMPLES: usize = 1_000_000;
+pub(crate) const MAX_QUALIFIED_SAMPLES: usize = 1_000_000;
 const MAX_SENSORS: usize = 4_096;
 
 #[derive(Clone, Debug, Eq, PartialEq)]

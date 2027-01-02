@@ -26,6 +26,7 @@ use crate::signed_intent::SignedIntentError;
 use crate::signed_intent::SignedIntentStatus;
 use crate::signed_intent::read_intent;
 use crate::signed_intent::write_intent;
+use crate::supervisor::SignedGrantAdmission;
 
 struct RunningGrant {
     fleet: TestFleet,
@@ -134,13 +135,15 @@ fn queued_write_errors_preserve_recovery_and_live_evidence() -> Result<(), Super
             let mut journal_at_queue = None;
             let error = supervisor
                 .apply_production_grant_with_writer(
-                    &fleet.first,
-                    &operation.grant,
-                    &operation.envelope,
-                    &operation.verifier,
-                    AUTHORITY_EPOCH,
-                    NOW_UNIX_SECONDS,
-                    now,
+                    SignedGrantAdmission {
+                        agent_id: &fleet.first,
+                        grant: &operation.grant,
+                        h7_envelope: &operation.envelope,
+                        verifier: &operation.verifier,
+                        expected_authority_epoch: AUTHORITY_EPOCH,
+                        now_unix_seconds: NOW_UNIX_SECONDS,
+                        now,
+                    },
                     |run_root, intent| {
                         writes.push(intent.status);
                         match intent.status {
@@ -304,13 +307,15 @@ fn prepared_write_errors_preserve_recovery_without_starting_lifecycle()
             let mut prepared = None;
             let error = supervisor
                 .apply_production_grant_with_writer(
-                    &fleet.first,
-                    &operation.grant,
-                    &operation.envelope,
-                    &operation.verifier,
-                    AUTHORITY_EPOCH,
-                    NOW_UNIX_SECONDS,
-                    now,
+                    SignedGrantAdmission {
+                        agent_id: &fleet.first,
+                        grant: &operation.grant,
+                        h7_envelope: &operation.envelope,
+                        verifier: &operation.verifier,
+                        expected_authority_epoch: AUTHORITY_EPOCH,
+                        now_unix_seconds: NOW_UNIX_SECONDS,
+                        now,
+                    },
                     |run_root, intent| {
                         writes.push(intent.status);
                         match intent.status {
@@ -411,13 +416,15 @@ fn prepared_write_errors_preserve_recovery_without_starting_lifecycle()
             let retry = signed_operation(&supervisor, &fleet.first, &source, &target, transition)?;
             let retry_error = supervisor
                 .apply_production_grant_with_writer(
-                    &fleet.first,
-                    &retry.grant,
-                    &retry.envelope,
-                    &retry.verifier,
-                    AUTHORITY_EPOCH,
-                    NOW_UNIX_SECONDS,
-                    now,
+                    SignedGrantAdmission {
+                        agent_id: &fleet.first,
+                        grant: &retry.grant,
+                        h7_envelope: &retry.envelope,
+                        verifier: &retry.verifier,
+                        expected_authority_epoch: AUTHORITY_EPOCH,
+                        now_unix_seconds: NOW_UNIX_SECONDS,
+                        now,
+                    },
                     |_run_root, _intent| panic!("unresolved intent must block the next writer"),
                 )
                 .expect_err("fresh authority does not erase an unresolved intent");
@@ -491,13 +498,15 @@ fn authority_rejection_before_the_writer_preserves_pre_admission_state()
         let counts = control.counts(&fleet.first);
         let error = supervisor
             .apply_production_grant_with_writer(
-                &fleet.first,
-                &operation.grant,
-                &operation.envelope,
-                &operation.verifier,
-                AUTHORITY_EPOCH + 1,
-                NOW_UNIX_SECONDS,
-                now,
+                SignedGrantAdmission {
+                    agent_id: &fleet.first,
+                    grant: &operation.grant,
+                    h7_envelope: &operation.envelope,
+                    verifier: &operation.verifier,
+                    expected_authority_epoch: AUTHORITY_EPOCH + 1,
+                    now_unix_seconds: NOW_UNIX_SECONDS,
+                    now,
+                },
                 |_run_root, _intent| panic!("authority rejection must precede all writes"),
             )
             .expect_err("mismatched authority epoch is rejected before persistence");
@@ -535,13 +544,15 @@ fn revalidation_after_admission_keeps_the_recovery_boundary() -> Result<(), Supe
     let mut writes = Vec::new();
     let error = supervisor
         .apply_production_grant_with_writer(
-            &fleet.first,
-            &operation.grant,
-            &operation.envelope,
-            &operation.verifier,
-            AUTHORITY_EPOCH,
-            NOW_UNIX_SECONDS,
-            now,
+            SignedGrantAdmission {
+                agent_id: &fleet.first,
+                grant: &operation.grant,
+                h7_envelope: &operation.envelope,
+                verifier: &operation.verifier,
+                expected_authority_epoch: AUTHORITY_EPOCH,
+                now_unix_seconds: NOW_UNIX_SECONDS,
+                now,
+            },
             |run_root, intent| {
                 writes.push(intent.status);
                 write_intent(run_root, intent)?;

@@ -249,6 +249,8 @@ fn historical_admission_does_not_repair_a_failed_witness_append() {
         backend,
         witness,
         trust,
+        outcome_clock,
+        procedure_profiles,
     } = fixture.learning;
     drop(witness);
     let mut witness = must(LedgerWitnessStore::recover(
@@ -263,6 +265,8 @@ fn historical_admission_does_not_repair_a_failed_witness_append() {
         backend,
         trust,
         witness,
+        outcome_clock,
+        procedure_profiles,
     };
     let mut other = decision();
     other.record_id = id("unacknowledged-history-decision");
@@ -295,6 +299,8 @@ fn historical_admission_does_not_repair_a_failed_witness_append() {
         backend,
         witness,
         trust,
+        outcome_clock,
+        procedure_profiles,
     } = fixture.learning;
     drop(witness);
     let mut witness = must(LedgerWitnessStore::recover(
@@ -309,6 +315,8 @@ fn historical_admission_does_not_repair_a_failed_witness_append() {
         backend,
         trust,
         witness,
+        outcome_clock,
+        procedure_profiles,
     };
     // The original writer accepts one committed but unwitnessed tail record.
     // Recovering its independently durable witness does not erase the older,

@@ -167,10 +167,15 @@ async fn shell_snapshot_v2_filters_profile_exports_and_stays_in_memory(
     } else {
         "unset() { exit 41; }\nbuiltin() { :; }\n"
     };
+    let capture_count_script = if use_sandbox {
+        ""
+    } else {
+        "printf x >> \"$HOME/captures\"\n"
+    };
     std::fs::write(
         &profile_path,
         format!(
-            "printf x >> \"$HOME/captures\"\nexport PATH=\"$HOME/profile-bin:/usr/bin:/bin\"\nexport PROFILE_ALLOWED=profile\nexport PROFILE_SECRET=secret\nexport PROFILE_DENIED=denied\nprofile_helper() {{ printf helper; }}\n{shadowed_builtins}{padding}"
+            "{capture_count_script}export PATH=\"$HOME/profile-bin:/usr/bin:/bin\"\nexport PROFILE_ALLOWED=profile\nexport PROFILE_SECRET=secret\nexport PROFILE_DENIED=denied\nprofile_helper() {{ printf helper; }}\n{shadowed_builtins}{padding}"
         ),
     )?;
     if shell_name == "zsh" && automatic_startup {
@@ -242,7 +247,7 @@ async fn shell_snapshot_v2_filters_profile_exports_and_stays_in_memory(
                 tty,
                 pipe_stdin: false,
                 arg0: None,
-                sandbox: (use_sandbox && attempt == 0).then(|| {
+                sandbox: use_sandbox.then(|| {
                     FileSystemSandboxContext::from_permission_profile_with_cwd(
                         PermissionProfile::read_only(),
                         cwd.clone(),
@@ -259,9 +264,19 @@ async fn shell_snapshot_v2_filters_profile_exports_and_stays_in_memory(
             (stdout, stderr, status, closed),
             (expected_stdout.clone(), String::new(), Some(0), true,)
         );
+        if use_sandbox && attempt == 0 {
+            // A second capture would source this profile and fall back. Reusing
+            // the same read-only cache key must preserve the full result above.
+            std::fs::write(&profile_path, "exit 42\n")?;
+            eprintln!("shell_snapshot_readonly_phase: first_result_verified_profile_poisoned");
+        }
     }
 
-    assert_eq!(std::fs::read_to_string(home.path().join("captures"))?, "x");
+    if use_sandbox {
+        assert!(!home.path().join("captures").try_exists()?);
+    } else {
+        assert_eq!(std::fs::read_to_string(home.path().join("captures"))?, "x");
+    }
     if let Some(server) = context._server {
         assert!(!server.codex_home().join("shell_snapshots").exists());
     }
@@ -736,9 +751,21 @@ async fn remote_process_preserves_empty_workspace_roots() -> Result<()> {
         return Ok(());
     }
 
+    let started = std::time::Instant::now();
+    let phase = |label| {
+        use std::io::Write as _;
+        let _ = writeln!(
+            std::io::stderr().lock(),
+            "exec_deadline_phase case=empty-workspace phase={label} pid={} elapsed_us={}",
+            std::process::id(),
+            started.elapsed().as_micros(),
+        );
+    };
+    phase("context-begin");
     let context = create_process_context(/*use_remote*/ true)
         .await
         .context("start the remote exec-server fixture")?;
+    phase("context-ready");
     let tmp = TempDir::new()?;
     let sandbox_tmp = TempDir::new()?;
     let file = tmp.path().join("withheld.txt");
@@ -769,6 +796,7 @@ async fn remote_process_preserves_empty_workspace_roots() -> Result<()> {
     );
     sandbox.workspace_roots.clear();
 
+    phase("process-start-begin");
     let session = context
         .backend
         .start(ExecParams {
@@ -794,10 +822,18 @@ async fn remote_process_preserves_empty_workspace_roots() -> Result<()> {
         })
         .await
         .context("launch the empty-workspace-roots sandbox")?;
+    phase("process-start-returned");
+    // Read retained state as well as wake notifications: exit may precede subscription.
     let wake_rx = session.process.subscribe_wake();
-    let (output, exit_code, closed) = collect_process_output_from_reads(session.process, wake_rx)
-        .await
-        .context("read the child from the remote process journal")?;
+    phase("read-loop-begin");
+    let result = collect_process_output_from_reads(session.process, wake_rx).await;
+    phase(if result.is_ok() {
+        "read-loop-ok"
+    } else {
+        "read-loop-error"
+    });
+    let (output, exit_code, closed) =
+        result.context("read the child from the remote process journal")?;
 
     assert!(!output.contains("excluded"), "unexpected output: {output}");
     assert!(
@@ -821,7 +857,27 @@ async fn read_process_until_change(
         return Ok(response);
     }
 
-    timeout(Duration::from_secs(2), wake_rx.changed()).await??;
+    let wait_result = timeout(Duration::from_secs(2), wake_rx.changed()).await;
+    if !matches!(&wait_result, Ok(Ok(()))) {
+        // Record only state/counts, never process output, failure text, or paths.
+        use std::io::Write as _;
+        let _ = writeln!(
+            std::io::stderr().lock(),
+            "exec_deadline_wait phase={} pid={} after_seq={after_seq:?} next_seq={} exited={} closed={} chunks={} failure_present={}",
+            if wait_result.is_err() {
+                "wake-timeout"
+            } else {
+                "wake-channel-closed"
+            },
+            std::process::id(),
+            response.next_seq,
+            response.exited,
+            response.closed,
+            response.chunks.len(),
+            response.failure.is_some(),
+        );
+    }
+    wait_result??;
     session
         .read(after_seq, /*max_bytes*/ None, /*wait_ms*/ Some(0))
         .await

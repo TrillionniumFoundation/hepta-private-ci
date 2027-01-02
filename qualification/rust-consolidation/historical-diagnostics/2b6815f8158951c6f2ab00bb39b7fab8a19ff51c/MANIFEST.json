@@ -1,0 +1,103 @@
+{
+  "schema": "rust-consolidation-historical-ci-source/v1",
+  "source_commit": "2b6815f8158951c6f2ab00bb39b7fab8a19ff51c",
+  "source_tree": "5240a9607da7d7ac5d2d908b9a0822f21089f7dd",
+  "source_refs": [
+    "dev/pon-snapshot-pair-delivery-20261010"
+  ],
+  "original_execution_binding": {
+    "sha": "2b6815f8158951c6f2ab00bb39b7fab8a19ff51c",
+    "kind": "fixed-source snapshot-pair authoring",
+    "pins": {
+      "hepta": "201bdbe4c3e1d4860c8a4a07e8435b58b4811c6f",
+      "chain_source": "657512e850e128c605830c4bb961706cb74d03b3",
+      "chain_merge": "a2f234dc2bdceefe5654acccdb928b67ac557929",
+      "chain_base": "9fedf7ecbbe07177069c030592b4e03dcffebb81"
+    },
+    "write_scope": "GitHub Git blob POST",
+    "summary": "Generates a pair workflow from fixed old Hepta and Chain revisions, then stores only its Git blob."
+  },
+  "preserved_files": [
+    {
+      "original_path": ".github/workflows/pon-snapshot-pair-delivery.yml",
+      "archive_path": "qualification/rust-consolidation/historical-diagnostics/2b6815f8158951c6f2ab00bb39b7fab8a19ff51c/.github/workflows/pon-snapshot-pair-delivery.yml",
+      "mode": "100644",
+      "blob_oid": "ae4ebc6800c0c0823a0aa239147470dc9b0476d4",
+      "bytes": 6651,
+      "sha256": "66e46bdc98f20f21df664c9a238af51f0a7421c0bc507815b6e669c422cd05b1"
+    }
+  ],
+  "original_commits": [
+    {
+      "sha": "2b6815f8158951c6f2ab00bb39b7fab8a19ff51c",
+      "parents": [
+        "201bdbe4c3e1d4860c8a4a07e8435b58b4811c6f"
+      ],
+      "raw_bytes": 303,
+      "raw_sha256": "19ed9ebfdd79d1327e18d5c48eb77b3c2c351aabc3fdb567e3505fb0fd8bfabe",
+      "raw_utf8": "tree 5240a9607da7d7ac5d2d908b9a0822f21089f7dd\nparent 201bdbe4c3e1d4860c8a4a07e8435b58b4811c6f\nauthor Franksudoman <sunfocapital@gmail.com> 1791646971 +0800\ncommitter Franksudoman <sunfocapital@gmail.com> 1791646971 +0800\n\ndev: generate additive exact-source snapshot pair without changing product owners",
+      "parent_deltas": [
+        {
+          "parent": "201bdbe4c3e1d4860c8a4a07e8435b58b4811c6f",
+          "paths": [
+            ".github/workflows/pon-snapshot-pair-delivery.yml"
+          ],
+          "patch_bytes": 7063,
+          "patch_sha256": "9be17541511c3f26cfd412f641a18b9f79ec724b3d59fc1048873ab0c30911ea"
+        }
+      ]
+    }
+  ],
+  "review_base": {
+    "commit": "a9f37eb002ea9c00435f08cd7df5aeb75a0aa955",
+    "tree": "54b137048e89aedcdb857d67b50b10335ad6d85b",
+    "original_source_audit_commit": "8d32185e7422832ab46be638109ba8de7e8d46e6"
+  },
+  "guard": {
+    "tips": 1650,
+    "guard_sha256": "1dc6918ae1c6a22fd1a6c632c4b10ce22c345d13f39f01c52ac22ff64e7c48f6",
+    "main_exclusion": "45f4d808197b04a6a68ba4b2ac3d6f0c80944573",
+    "combined_source_ancestry_intersection": []
+  },
+  "disposition": {
+    "historical_source_preservation": true,
+    "active_workflow_installed": false,
+    "original_workflow_executed": false,
+    "remote_writes_performed_by_review": false,
+    "current_qualification_granted": false,
+    "active_gate_states_preserved": [
+      {
+        "path": ".github/workflows/Dockerfile.bazel",
+        "state": [
+          "100644",
+          "blob",
+          "51c199dcc3d8928d742e6b9a75ed55c7cee7aa25"
+        ]
+      },
+      {
+        "path": ".github/workflows/bazel.yml",
+        "state": [
+          "100644",
+          "blob",
+          "f5def0a018571fe53f7db2b2a71510a81943f1e8"
+        ]
+      },
+      {
+        "path": ".github/workflows/blocking-ci.yml",
+        "state": [
+          "100644",
+          "blob",
+          "9c5b43d5e906e1be601a1f4bb8ea26fe5fbe57ce"
+        ]
+      },
+      {
+        "path": ".github/workflows/hepta-architecture-convergence.yml",
+        "state": [
+          "100644",
+          "blob",
+          "aadb637de4d5e402213eba45815bfab08d771449"
+        ]
+      }
+    ]
+  }
+}

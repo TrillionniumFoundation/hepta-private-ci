@@ -201,12 +201,3 @@ fn closed_runtime_returns_unstarted_provider_capacity() -> anyhow::Result<()> {
         Ok(())
     })
 }
-
-impl GrantProviderWorker {
-    async fn signed_grant(
-        &self,
-        binding: &FinalUseBinding,
-    ) -> Result<SignedFinalUseGrant, AgentdError> {
-        self.reserve()?.signed_grant(binding).await
-    }
-}

@@ -221,6 +221,27 @@ generation from that anchor. Cross-host deployment of this backend additionally
 requires a shared filesystem with qualified linearizable lock and fsync
 semantics.
 
+On Unix, both `LockedFileFinalHoldoutCasStoreV1::{create,recover}` and
+`DurableFinalHoldoutJournalV1::{create,recover}` take sole cooperative
+**lock-management authority** over the supplied already-authorized regular file.
+Externally prelocked files and active aliases that lock, unlock, write or act as
+owners are unsupported. Passive descriptor references are supported: they do
+not extend the owner's lock lifetime. After successful acquisition, constructor
+errors and final store destruction explicitly attempt to release the lock.
+This contract does not detect unknown external open-file-description locks.
+A shared process-local device/inode lease registry rejects duplicate library
+owners across both backends; it does not coordinate separately linked copies
+of the library. Unlock failure or registry poisoning quarantines ownership
+rather than permitting unsafe takeover.
+
+Fork-inherited stores cannot perform operations, including external-authority
+CAS. Cached anchor getters are not evidence of current ownership. If the
+registry was initialized before fork, a child must exec before creating new
+stores; child cleanup never explicitly unlocks the parent's lock or accesses
+an inherited registry mutex. Non-Unix owners also explicitly unlock on drop,
+but do not use the Unix process-local alias registry or fork-origin guard.
+No file format, durability ordering or authority requirement changes.
+
 The evaluated-shadow caller now consumes only the sealed `ProductQualificationReceiptV1`, rechecks current trust/dataset/candidate bindings and never re-runs low-level signed admission. This leaves one repository-controlled product qualification spine.
 
 ## 7. Runtime, concurrency and transaction model
@@ -600,6 +621,31 @@ The following additional work packages are source-planning envelopes introduced 
 
 - `ASM-3-STATE-MIGRATION-QUALIFICATION`
 - `EMB-3-HIL-SIM-TO-REAL-QUALIFICATION`
+
+### DecisionCell split evaluation boundary
+
+`CellSplitEvaluationRequestV1` composes a typed `CellSplitV1` with the existing
+sealed product temporal evaluation, signed observed-time windows and an
+independent resource observer. It requires utility, retention, task coverage,
+negative transfer, latency, memory, communication, training cost, failure and
+rollback metric roles. `CellSplitLifecycleJournalV1` records the bounded
+proposal/evaluation/canary/retention/quarantine/retirement state machine and
+rejects further lifecycle transitions after terminal retire or rollback. These APIs produce evidence
+only; artifact install, CNS route mutation, selection and activation remain
+owned by their respective modules.
+
+`hepta-operator-acceptance::CellSplitTargetHostHarnessV1` is a durable JSON
+source-simulation fixture for restart, rollback, no-resurrection, dispatch
+fence and resource-budget checks. Its origin and production flags are fixed to
+source simulation; it cannot be used as a target-host or production receipt.
+
+The resource observer signs the joint V2 resource/evaluation payload; this
+binds the sealed temporal execution, complete metric vector, roles and timing
+without replacing the existing OPE support domains. Lifecycle terminal data is
+not an external-effect completion acknowledgement. The coordinator consumes
+typed completion observations and preserves unconfirmed recovery states.
+The listed control sources are retained source evidence, not an assertion that
+all historical controls ran on this candidate.
 
 ## 17. Source implementation receipt
 

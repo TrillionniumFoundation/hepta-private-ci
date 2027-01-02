@@ -17,6 +17,8 @@ pub(super) struct DurableWriterLock {
     _lease_path: PathBuf,
     // Actual database identity, never the lock filename or a numeric scope.
     _database_identity: Option<PathBuf>,
+    pub(super) hos2_uses: super::Hos2OwnerGate,
+    pub(super) reauthorization_cursor: super::reconciliation_cursor::ReconciliationCursor,
 }
 
 impl DurableWriterLock {
@@ -29,6 +31,8 @@ impl DurableWriterLock {
             _database_path: PathBuf::from("cursor-database-identity-fixture"),
             _lease_path: PathBuf::from("cursor-lease-identity-fixture"),
             _database_identity: None,
+            hos2_uses: super::Hos2OwnerGate::default(),
+            reauthorization_cursor: super::reconciliation_cursor::ReconciliationCursor::default(),
         }))
     }
 
@@ -42,17 +46,28 @@ impl DurableWriterLock {
                 "cognitive database path has no parent for writer lock".to_string(),
             )
         })?;
-        let canonical_parent = parent.canonicalize().map_err(|error| {
-            ProductionWriterError::Durability(format!(
-                "cannot canonicalize writer-lock parent {}: {error}",
-                parent.display()
-            ))
-        })?;
-        if canonical_parent != parent {
-            return Err(ProductionWriterError::Durability(
-                "writer-lock parent must be canonical".to_string(),
-            ));
-        }
+        let canonical_parent = crate::cognitive_path::canonical_path_without_redirection(parent)
+            .map_err(|error| {
+                ProductionWriterError::Durability(format!(
+                    "cannot canonicalize writer-lock parent {}: {error}",
+                    parent.display()
+                ))
+            })?
+            .ok_or_else(|| {
+                ProductionWriterError::Durability(
+                    "writer-lock parent must be canonical".to_string(),
+                )
+            })?;
+        // Preserve the database identity used by the owner worker. Only the
+        // lock-key spelling is canonicalized for the original Windows protocol.
+        let database_identity = database_path.to_path_buf();
+        #[cfg(windows)]
+        let canonical_database_path =
+            canonical_parent.join(database_path.file_name().ok_or_else(|| {
+                ProductionWriterError::Durability("writer-lock database name is missing".into())
+            })?);
+        #[cfg(windows)]
+        let database_path = canonical_database_path.as_path();
 
         // Every production capability can mutate the same Cognitive facts.
         // Reserve the key for an empty lease ID (rejected by writer admission)
@@ -61,7 +76,7 @@ impl DurableWriterLock {
         key.extend_from_slice(database_path.as_os_str().as_encoded_bytes());
         key.push(0);
         let database_key = Sha256Digest::for_bytes(&key);
-        let database_lock_path = parent.join(format!(
+        let database_lock_path = canonical_parent.join(format!(
             ".hepta-production-writer-{}.lock",
             database_key.as_str()
         ));
@@ -72,7 +87,7 @@ impl DurableWriterLock {
         // inode replacement cannot split ownership between file descriptions.
         key.extend_from_slice(lease_id.as_bytes());
         let lease_key = Sha256Digest::for_bytes(&key);
-        let lease_lock_path = parent.join(format!(
+        let lease_lock_path = canonical_parent.join(format!(
             ".hepta-production-writer-{}.lock",
             lease_key.as_str()
         ));
@@ -82,7 +97,9 @@ impl DurableWriterLock {
             _lease_file: lease_file,
             _database_path: database_lock_path,
             _lease_path: lease_lock_path,
-            _database_identity: Some(database_path.to_path_buf()),
+            _database_identity: Some(database_identity),
+            hos2_uses: super::Hos2OwnerGate::default(),
+            reauthorization_cursor: super::reconciliation_cursor::ReconciliationCursor::default(),
         }))
     }
 

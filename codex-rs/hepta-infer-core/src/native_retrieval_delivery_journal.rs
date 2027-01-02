@@ -133,7 +133,8 @@ impl NativeRetrievalJournal {
                 preparation_digest,
                 transition,
             } => {
-                if transition.request_id() != native_request_id
+                binding::lifecycle(&transition)?;
+                if transition.request_id() != Some(native_request_id.as_str())
                     || !matches!(
                         &transition,
                         NativeEvent::Started { .. }

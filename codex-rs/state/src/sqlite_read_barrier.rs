@@ -83,3 +83,75 @@ impl SqliteReadBarrier {
 #[cfg(test)]
 #[path = "sqlite_read_barrier_tests.rs"]
 mod tests;
+
+/// Results returned only after the owned barrier task has awaited cleanup.
+///
+/// An operation result alone is not a completion acknowledgement. Callers must
+/// retain their real owner guards and require both rollback and close to succeed.
+/// This carries no write, effect, or recovery authority.
+pub struct SqliteReadBarrierCompletion<T> {
+    pub operation: Result<T, Error>,
+    pub rollback: Result<(), Error>,
+    pub close: Result<(), Error>,
+}
+
+impl SqliteReadBarrier {
+    /// Borrow the existing read-only transaction inside an owning task.
+    ///
+    /// The raw checked-out connection never leaves this helper. The callback
+    /// begins only after BEGIN IMMEDIATE and query_only=ON, under the original
+    /// rejecting commit hook. Every post-BEGIN failure awaits rollback, and
+    /// every acquired connection is directly closed before results return.
+    /// A caller must use an owned task to protect this future from cancellation
+    /// and keep its original owner guards until all returned results are known.
+    pub async fn with_owned_transaction<F, T>(&self, action: F) -> SqliteReadBarrierCompletion<T>
+    where
+        F: for<'a, 'c> FnOnce(
+                &'a mut Transaction<'c, Sqlite>,
+            ) -> std::pin::Pin<
+                Box<dyn std::future::Future<Output = T> + Send + 'a>,
+            > + Send,
+        T: Send,
+    {
+        let mut connection = match self.pool.acquire().await {
+            Ok(connection) => connection,
+            Err(error) => {
+                return SqliteReadBarrierCompletion {
+                    operation: Err(error),
+                    rollback: Ok(()),
+                    close: Ok(()),
+                };
+            }
+        };
+        connection.close_on_drop();
+        let work = async {
+            sqlx::query("PRAGMA query_only=OFF")
+                .execute(&mut *connection)
+                .await?;
+            let mut transaction =
+                sqlx::Connection::begin_with(&mut *connection, "BEGIN IMMEDIATE").await?;
+            let operation = match sqlx::query("PRAGMA query_only=ON")
+                .execute(&mut *transaction)
+                .await
+            {
+                Ok(_) => Ok(action(&mut transaction).await),
+                Err(error) => Err(error),
+            };
+            let rollback = transaction.rollback().await;
+            Ok::<_, Error>((operation, rollback))
+        }
+        .await;
+        let (operation, rollback) = match work {
+            Ok(results) => results,
+            Err(error) => (Err(error), Ok(())),
+        };
+        // A failed BEGIN/rollback may have queued SQLx's Drop rollback.
+        // Direct close drains this exact worker; close_on_drop is only fallback.
+        let close = connection.close().await;
+        SqliteReadBarrierCompletion {
+            operation,
+            rollback,
+            close,
+        }
+    }
+}

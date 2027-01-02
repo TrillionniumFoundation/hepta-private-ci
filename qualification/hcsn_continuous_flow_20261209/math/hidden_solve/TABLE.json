@@ -1,0 +1,698 @@
+{
+  "manifest": "c94b179fa9631daeba7979943b9d3bc46bb2db02a4d0e1c97409fd20166e0d05",
+  "cpu": 8,
+  "grid": 1024,
+  "table_bytes": 65536,
+  "fidelity": {
+    "h": {
+      "minimum_q_slope": 0.7934415182719486,
+      "max_interpiece_jump": 1.1102230246251565e-16
+    },
+    "v": {
+      "minimum_q_slope": 0.7799238479867916,
+      "max_interpiece_jump": 1.1102230246251565e-16
+    },
+    "points": 131073,
+    "max_h_error": 6.119826867490019e-13,
+    "max_v_error": 6.431521981653532e-13
+  },
+  "full_replay_mismatch": {
+    "newton": 0,
+    "table": 0,
+    "sigmoid": 0
+  },
+  "validation_mismatch": 0,
+  "timing": {
+    "rounds": [
+      {
+        "newton": {
+          "wall_ms": {
+            "initialization": 4.119133001950104,
+            "standardize_and_targets": 1.1644609985523857,
+            "lift": 4.496870998991653,
+            "quad_solve": 4.756428999826312,
+            "spectral": 0.963733000389766,
+            "hidden": 291.0565000056522,
+            "head_solve_and_fold": 73.76240599842276,
+            "validation": 146.44412400230067,
+            "total": 526.7636570060859,
+            "train": 380.3245580056682,
+            "train_without_init": 376.2054250037181
+          },
+          "process_ms": {
+            "initialization": 4.119868999999943,
+            "standardize_and_targets": 1.1645340000001614,
+            "lift": 4.496367999999862,
+            "quad_solve": 4.7576650000000775,
+            "spectral": 0.9628729999999752,
+            "hidden": 290.814132,
+            "head_solve_and_fold": 73.76245100000011,
+            "validation": 146.08757799999995,
+            "total": 526.16547,
+            "train": 380.0799750000001,
+            "train_without_init": 375.96010600000017
+          }
+        },
+        "table": {
+          "wall_ms": {
+            "initialization": 5.547617001866456,
+            "standardize_and_targets": 2.2835799973108806,
+            "lift": 7.105675002094358,
+            "quad_solve": 4.890114003501367,
+            "spectral": 0.960196994128637,
+            "hidden": 16.29267200041795,
+            "head_solve_and_fold": 13.791485005640425,
+            "validation": 4.252159000316169,
+            "total": 55.123499005276244,
+            "train": 50.87591600022279,
+            "train_without_init": 45.32829899835633
+          },
+          "process_ms": {
+            "initialization": 5.60115299999997,
+            "standardize_and_targets": 2.2306180000000175,
+            "lift": 7.106377000000164,
+            "quad_solve": 4.889916999999855,
+            "spectral": 0.9600149999999807,
+            "hidden": 16.292235000000098,
+            "head_solve_and_fold": 13.792943999999974,
+            "validation": 4.251768000000045,
+            "total": 55.1250270000001,
+            "train": 50.874858000000025,
+            "train_without_init": 45.27370500000005
+          }
+        },
+        "sigmoid": {
+          "wall_ms": {
+            "initialization": 4.29527300002519,
+            "standardize_and_targets": 1.6374449987779371,
+            "lift": 4.98185300239129,
+            "quad_solve": 4.3010640001739375,
+            "spectral": 0.6858630003989674,
+            "hidden": 11.244289999012835,
+            "head_solve_and_fold": 14.488713000901043,
+            "validation": 3.049255996302236,
+            "total": 44.68375699798344,
+            "train": 41.639344999566674,
+            "train_without_init": 37.344071999541484
+          },
+          "process_ms": {
+            "initialization": 4.29518299999998,
+            "standardize_and_targets": 1.6377100000000144,
+            "lift": 4.982755000000116,
+            "quad_solve": 4.30133899999996,
+            "spectral": 0.6842369999999764,
+            "hidden": 11.245991999999871,
+            "head_solve_and_fold": 14.489109999999972,
+            "validation": 3.047943999999969,
+            "total": 44.684269999999856,
+            "train": 41.638277000000116,
+            "train_without_init": 37.343094000000136
+          }
+        }
+      },
+      {
+        "newton": {
+          "wall_ms": {
+            "initialization": 3.725559996382799,
+            "standardize_and_targets": 2.243666000140365,
+            "lift": 5.072232001111843,
+            "quad_solve": 3.857336996588856,
+            "spectral": 0.7623910059919581,
+            "hidden": 153.30413699848577,
+            "head_solve_and_fold": 14.118207996943966,
+            "validation": 38.42673100007232,
+            "total": 221.51026199571788,
+            "train": 183.08719500055304,
+            "train_without_init": 179.36163500417024
+          },
+          "process_ms": {
+            "initialization": 3.7268350000001504,
+            "standardize_and_targets": 2.242764000000008,
+            "lift": 5.072508000000031,
+            "quad_solve": 3.857550999999848,
+            "spectral": 0.7613600000002663,
+            "hidden": 153.06053800000007,
+            "head_solve_and_fold": 14.117815999999728,
+            "validation": 38.427846000000265,
+            "total": 221.26721800000038,
+            "train": 182.84073899999999,
+            "train_without_init": 179.11390399999982
+          }
+        },
+        "sigmoid": {
+          "wall_ms": {
+            "initialization": 4.557695996481925,
+            "standardize_and_targets": 1.8735729972831905,
+            "lift": 5.797486002848018,
+            "quad_solve": 3.9001039986032993,
+            "spectral": 0.7419520043185912,
+            "hidden": 10.28884399420349,
+            "head_solve_and_fold": 11.111437001090962,
+            "validation": 3.6635659998864867,
+            "total": 41.93465799471596,
+            "train": 38.27518499747384,
+            "train_without_init": 33.71748900099192
+          },
+          "process_ms": {
+            "initialization": 4.558365000000286,
+            "standardize_and_targets": 1.874315999999876,
+            "lift": 5.797580999999941,
+            "quad_solve": 3.899242000000136,
+            "spectral": 0.742110000000018,
+            "hidden": 10.28989499999966,
+            "head_solve_and_fold": 11.111541000000003,
+            "validation": 3.663618000000035,
+            "total": 41.936667999999955,
+            "train": 38.27454799999997,
+            "train_without_init": 33.716182999999674
+          }
+        },
+        "table": {
+          "wall_ms": {
+            "initialization": 8.354374003829435,
+            "standardize_and_targets": 4.274596998584457,
+            "lift": 42.01485199882882,
+            "quad_solve": 6.078563004848547,
+            "spectral": 2.7486469989526086,
+            "hidden": 21.007452000048943,
+            "head_solve_and_fold": 13.803134999761824,
+            "validation": 4.294997997931205,
+            "total": 102.57661800278584,
+            "train": 98.28676200413611,
+            "train_without_init": 89.93238800030667
+          },
+          "process_ms": {
+            "initialization": 8.35561699999987,
+            "standardize_and_targets": 4.273562000000286,
+            "lift": 42.016921000000096,
+            "quad_solve": 6.0930199999997825,
+            "spectral": 2.7337279999999353,
+            "hidden": 21.007578999999943,
+            "head_solve_and_fold": 13.506347000000307,
+            "validation": 4.29510199999994,
+            "total": 102.28187600000015,
+            "train": 97.98918200000006,
+            "train_without_init": 89.63356500000019
+          }
+        }
+      },
+      {
+        "table": {
+          "wall_ms": {
+            "initialization": 5.855364004673902,
+            "standardize_and_targets": 2.1160069954930805,
+            "lift": 4.811892002180684,
+            "quad_solve": 3.8883050001459196,
+            "spectral": 0.6510120001621544,
+            "hidden": 15.393936999316793,
+            "head_solve_and_fold": 12.746779997542035,
+            "validation": 4.271052006515674,
+            "total": 49.73434900603024,
+            "train": 45.46816000220133,
+            "train_without_init": 39.61279599752743
+          },
+          "process_ms": {
+            "initialization": 5.856275000000188,
+            "standardize_and_targets": 2.1159719999999105,
+            "lift": 4.811695999999976,
+            "quad_solve": 3.8883159999998362,
+            "spectral": 0.6506060000002201,
+            "hidden": 15.394278000000039,
+            "head_solve_and_fold": 12.748435999999863,
+            "validation": 4.26993600000003,
+            "total": 49.73551500000006,
+            "train": 45.46741500000007,
+            "train_without_init": 39.61113999999988
+          }
+        },
+        "newton": {
+          "wall_ms": {
+            "initialization": 3.4218259970657527,
+            "standardize_and_targets": 1.7118769974331371,
+            "lift": 4.799367001396604,
+            "quad_solve": 3.981665002356749,
+            "spectral": 0.8385690016439185,
+            "hidden": 146.3610009959666,
+            "head_solve_and_fold": 15.347856002335902,
+            "validation": 37.710108001192566,
+            "total": 214.17226899939124,
+            "train": 176.46705999504775,
+            "train_without_init": 173.045233997982
+          },
+          "process_ms": {
+            "initialization": 3.421847999999894,
+            "standardize_and_targets": 1.7124740000000749,
+            "lift": 4.799631999999665,
+            "quad_solve": 3.9817600000002784,
+            "spectral": 0.8382319999999943,
+            "hidden": 146.36407799999995,
+            "head_solve_and_fold": 15.348232000000017,
+            "validation": 37.44434600000002,
+            "total": 213.9106019999999,
+            "train": 176.46809399999964,
+            "train_without_init": 173.04624599999974
+          }
+        },
+        "sigmoid": {
+          "wall_ms": {
+            "initialization": 4.81618799676653,
+            "standardize_and_targets": 2.0289010062697344,
+            "lift": 6.1795009969500825,
+            "quad_solve": 4.293626996513922,
+            "spectral": 0.6238340065465309,
+            "hidden": 10.091712996654678,
+            "head_solve_and_fold": 12.905062998470385,
+            "validation": 3.1995009994716384,
+            "total": 44.1383279976435,
+            "train": 40.94399199675536,
+            "train_without_init": 36.12780399998883
+          },
+          "process_ms": {
+            "initialization": 4.817150000000048,
+            "standardize_and_targets": 2.0294949999999368,
+            "lift": 6.1788920000003245,
+            "quad_solve": 4.294491000000011,
+            "spectral": 0.6218049999997532,
+            "hidden": 10.093614000000084,
+            "head_solve_and_fold": 12.90581099999999,
+            "validation": 3.199208999999925,
+            "total": 44.14046700000007,
+            "train": 40.943161000000394,
+            "train_without_init": 36.12601100000035
+          }
+        }
+      },
+      {
+        "table": {
+          "wall_ms": {
+            "initialization": 4.102730003069155,
+            "standardize_and_targets": 1.6835669957799837,
+            "lift": 4.600678003043868,
+            "quad_solve": 3.5718419967452064,
+            "spectral": 0.7587529980810359,
+            "hidden": 14.943115005735308,
+            "head_solve_and_fold": 12.2663649963215,
+            "validation": 3.9813539988244884,
+            "total": 45.908403997600544,
+            "train": 41.932312000426464,
+            "train_without_init": 37.82958199735731
+          },
+          "process_ms": {
+            "initialization": 4.103842000000135,
+            "standardize_and_targets": 1.6830209999998402,
+            "lift": 4.600927999999893,
+            "quad_solve": 3.5722150000001562,
+            "spectral": 0.7582349999997184,
+            "hidden": 14.943262000000068,
+            "head_solve_and_fold": 12.267677000000088,
+            "validation": 3.980870999999997,
+            "total": 45.910050999999896,
+            "train": 41.93134099999973,
+            "train_without_init": 37.8274989999996
+          }
+        },
+        "sigmoid": {
+          "wall_ms": {
+            "initialization": 4.44513500406174,
+            "standardize_and_targets": 2.1853250000276603,
+            "lift": 5.0435689990990795,
+            "quad_solve": 4.018377003376372,
+            "spectral": 0.9397219982929528,
+            "hidden": 10.641310997016262,
+            "head_solve_and_fold": 12.912076002976391,
+            "validation": 2.9439470017678104,
+            "total": 43.12946200661827,
+            "train": 40.191258005506825,
+            "train_without_init": 35.746123001445085
+          },
+          "process_ms": {
+            "initialization": 4.44609900000037,
+            "standardize_and_targets": 2.185399999999671,
+            "lift": 5.043500000000201,
+            "quad_solve": 4.019090999999975,
+            "spectral": 0.9387730000001149,
+            "hidden": 10.642251999999797,
+            "head_solve_and_fold": 12.91286799999991,
+            "validation": 2.9434400000001304,
+            "total": 43.13142300000017,
+            "train": 40.19047799999997,
+            "train_without_init": 35.744378999999604
+          }
+        },
+        "newton": {
+          "wall_ms": {
+            "initialization": 4.998108001018409,
+            "standardize_and_targets": 2.0952970007783733,
+            "lift": 5.407800003013108,
+            "quad_solve": 4.04375400103163,
+            "spectral": 0.6976419972488657,
+            "hidden": 164.83791499922518,
+            "head_solve_and_fold": 14.76692999858642,
+            "validation": 44.62283400062006,
+            "total": 241.47028000152204,
+            "train": 196.85305600432912,
+            "train_without_init": 191.8549480033107
+          },
+          "process_ms": {
+            "initialization": 4.999460000000067,
+            "standardize_and_targets": 2.0946030000001947,
+            "lift": 5.408528999999884,
+            "quad_solve": 4.043828999999999,
+            "spectral": 0.6958930000000585,
+            "hidden": 164.54362499999985,
+            "head_solve_and_fold": 14.768126999999964,
+            "validation": 44.62348599999988,
+            "total": 241.1775519999999,
+            "train": 196.55683200000018,
+            "train_without_init": 191.5573720000001
+          }
+        }
+      },
+      {
+        "sigmoid": {
+          "wall_ms": {
+            "initialization": 6.212699998286553,
+            "standardize_and_targets": 2.112588001182303,
+            "lift": 5.273574002785608,
+            "quad_solve": 4.130555993469898,
+            "spectral": 0.7563720064354129,
+            "hidden": 14.400927997485269,
+            "head_solve_and_fold": 14.497067997581325,
+            "validation": 3.3050240017473698,
+            "total": 50.68880999897374,
+            "train": 47.3871899957885,
+            "train_without_init": 41.17448999750195
+          },
+          "process_ms": {
+            "initialization": 6.213611000000174,
+            "standardize_and_targets": 2.1130839999998763,
+            "lift": 5.2732159999999695,
+            "quad_solve": 4.130767000000368,
+            "spectral": 0.7551589999996722,
+            "hidden": 14.402328000000075,
+            "head_solve_and_fold": 14.49650800000013,
+            "validation": 3.3057479999998307,
+            "total": 50.6904210000001,
+            "train": 47.385966000000224,
+            "train_without_init": 41.17235500000005
+          }
+        },
+        "newton": {
+          "wall_ms": {
+            "initialization": 3.7018969960627146,
+            "standardize_and_targets": 2.0039330047438852,
+            "lift": 5.618076000246219,
+            "quad_solve": 4.033150995383039,
+            "spectral": 0.6985970030655153,
+            "hidden": 158.65081399533665,
+            "head_solve_and_fold": 15.11356999981217,
+            "validation": 38.34640599961858,
+            "total": 228.16644399426877,
+            "train": 189.82472799689276,
+            "train_without_init": 186.12283100083005
+          },
+          "process_ms": {
+            "initialization": 3.7017129999998843,
+            "standardize_and_targets": 2.0054879999999997,
+            "lift": 5.618371000000177,
+            "quad_solve": 4.033736999999871,
+            "spectral": 0.6964480000002382,
+            "hidden": 158.3882809999997,
+            "head_solve_and_fold": 15.113400000000166,
+            "validation": 38.34679999999979,
+            "total": 227.90423799999982,
+            "train": 189.559472,
+            "train_without_init": 185.85775900000013
+          }
+        },
+        "table": {
+          "wall_ms": {
+            "initialization": 3.8026550028007478,
+            "standardize_and_targets": 1.6147709975484759,
+            "lift": 5.004757003916893,
+            "quad_solve": 7.194491998234298,
+            "spectral": 5.789684000774287,
+            "hidden": 16.86330799566349,
+            "head_solve_and_fold": 14.279499002441298,
+            "validation": 4.264059003617149,
+            "total": 58.81322500499664,
+            "train": 54.55234300461598,
+            "train_without_init": 50.74968800181523
+          },
+          "process_ms": {
+            "initialization": 3.8019839999998695,
+            "standardize_and_targets": 1.615861999999968,
+            "lift": 5.005252000000127,
+            "quad_solve": 7.195266999999728,
+            "spectral": 5.789240000000362,
+            "hidden": 16.863249999999663,
+            "head_solve_and_fold": 14.27940800000016,
+            "validation": 4.032025999999966,
+            "total": 58.58228899999985,
+            "train": 54.551538999999764,
+            "train_without_init": 50.74955499999989
+          }
+        }
+      },
+      {
+        "sigmoid": {
+          "wall_ms": {
+            "initialization": 4.863663998548873,
+            "standardize_and_targets": 1.5975069982232526,
+            "lift": 4.705302999354899,
+            "quad_solve": 4.232098006468732,
+            "spectral": 1.165362999017816,
+            "hidden": 11.761478999687824,
+            "head_solve_and_fold": 13.576024000940379,
+            "validation": 2.634005999425426,
+            "total": 44.5354440016672,
+            "train": 41.90683199703926,
+            "train_without_init": 37.04316799849039
+          },
+          "process_ms": {
+            "initialization": 4.864394999999799,
+            "standardize_and_targets": 1.5965370000001755,
+            "lift": 4.706089999999996,
+            "quad_solve": 4.232318999999762,
+            "spectral": 1.1645700000002535,
+            "hidden": 11.7585189999998,
+            "head_solve_and_fold": 13.575749000000137,
+            "validation": 2.6331769999998755,
+            "total": 44.5313559999998,
+            "train": 41.9003339999997,
+            "train_without_init": 37.03593899999991
+          }
+        },
+        "table": {
+          "wall_ms": {
+            "initialization": 4.276163999747951,
+            "standardize_and_targets": 1.6224400023929775,
+            "lift": 4.809181999007706,
+            "quad_solve": 3.5550180036807433,
+            "spectral": 0.730458996258676,
+            "hidden": 20.95985200139694,
+            "head_solve_and_fold": 13.430808001430705,
+            "validation": 4.862920999585185,
+            "total": 54.24684400350088,
+            "train": 49.38695800228743,
+            "train_without_init": 45.11079400253948
+          },
+          "process_ms": {
+            "initialization": 4.277297000000235,
+            "standardize_and_targets": 1.6219339999996585,
+            "lift": 4.810229000000277,
+            "quad_solve": 3.5547509999998006,
+            "spectral": 0.7294170000000655,
+            "hidden": 20.961014000000056,
+            "head_solve_and_fold": 13.43057599999975,
+            "validation": 4.86389900000006,
+            "total": 54.2491169999999,
+            "train": 49.38637500000009,
+            "train_without_init": 45.109077999999855
+          }
+        },
+        "newton": {
+          "wall_ms": {
+            "initialization": 3.7391919977380894,
+            "standardize_and_targets": 2.2817050048615783,
+            "lift": 5.354196997359395,
+            "quad_solve": 3.5767579975072294,
+            "spectral": 0.611783005297184,
+            "hidden": 146.02467299846467,
+            "head_solve_and_fold": 12.498392999987118,
+            "validation": 43.73354100243887,
+            "total": 217.82024200365413,
+            "train": 174.08972699922742,
+            "train_without_init": 170.35053500148933
+          },
+          "process_ms": {
+            "initialization": 3.7713989999996755,
+            "standardize_and_targets": 2.2493660000000304,
+            "lift": 5.355644000000215,
+            "quad_solve": 3.576208000000136,
+            "spectral": 0.6103699999999712,
+            "hidden": 145.76671900000005,
+            "head_solve_and_fold": 12.497712999999688,
+            "validation": 43.73509100000028,
+            "total": 217.56251000000003,
+            "train": 173.828463,
+            "train_without_init": 170.0570640000003
+          }
+        }
+      }
+    ],
+    "summary": {
+      "wall_ms": {
+        "medians": {
+          "newton": {
+            "initialization": 3.732375997060444,
+            "standardize_and_targets": 2.0496150027611293,
+            "lift": 5.213214499235619,
+            "quad_solve": 4.007407998869894,
+            "spectral": 0.7304940045287367,
+            "hidden": 155.9774754969112,
+            "head_solve_and_fold": 14.940249999199295,
+            "validation": 41.080136001255596,
+            "total": 224.83835299499333,
+            "train": 186.4559614987229,
+            "train_without_init": 182.74223300250014
+          },
+          "table": {
+            "initialization": 4.911890500807203,
+            "standardize_and_targets": 1.899786995636532,
+            "lift": 4.908324503048789,
+            "quad_solve": 4.389209501823643,
+            "spectral": 0.8594749961048365,
+            "hidden": 16.57798999804072,
+            "head_solve_and_fold": 13.611146503535565,
+            "validation": 4.267555505066412,
+            "total": 54.68517150438856,
+            "train": 50.13143700125511,
+            "train_without_init": 45.219546500447905
+          },
+          "sigmoid": {
+            "initialization": 4.686941996624228,
+            "standardize_and_targets": 1.9512370017764624,
+            "lift": 5.158571500942344,
+            "quad_solve": 4.181326999969315,
+            "spectral": 0.7491620053770021,
+            "hidden": 10.942800498014549,
+            "head_solve_and_fold": 13.244050001958385,
+            "validation": 3.124378497886937,
+            "total": 44.33688599965535,
+            "train": 41.291668498161016,
+            "train_without_init": 36.58548599923961
+          }
+        },
+        "ratios": {
+          "newton_over_table_train": [
+            3.703063511699303,
+            1.8627859059274774,
+            7.4755323914758165
+          ],
+          "newton_over_table_total": [
+            4.160839115905512,
+            2.159461545024832,
+            9.556063503074537
+          ],
+          "newton_over_table_train_without_init": [
+            4.0723437505769375,
+            1.9944053415278888,
+            8.29957076080353
+          ],
+          "table_over_sigmoid_train": [
+            1.1648493092095225,
+            1.0433192211769307,
+            2.56789776484746
+          ],
+          "table_over_sigmoid_total": [
+            1.1891701358468447,
+            1.0644325679405842,
+            2.4461059874557973
+          ],
+          "table_over_sigmoid_train_without_init": [
+            1.2157957873519052,
+            1.0582848941639909,
+            2.667232663667837
+          ]
+        }
+      },
+      "process_ms": {
+        "medians": {
+          "newton": {
+            "initialization": 3.749116999999913,
+            "standardize_and_targets": 2.050045500000097,
+            "lift": 5.214076000000123,
+            "quad_solve": 4.0077485000000745,
+            "spectral": 0.7289040000002522,
+            "hidden": 155.72440949999987,
+            "head_solve_and_fold": 14.940763500000065,
+            "validation": 41.08146850000027,
+            "total": 224.5857280000001,
+            "train": 186.2001055,
+            "train_without_init": 182.48583149999996
+          },
+          "table": {
+            "initialization": 4.939225000000103,
+            "standardize_and_targets": 1.8994964999998754,
+            "lift": 4.9084740000000515,
+            "quad_solve": 4.3891164999998455,
+            "spectral": 0.8591249999998496,
+            "hidden": 16.57774249999988,
+            "head_solve_and_fold": 13.468461500000029,
+            "validation": 4.260852000000037,
+            "total": 54.687072,
+            "train": 50.13061650000006,
+            "train_without_init": 45.19139149999995
+          },
+          "sigmoid": {
+            "initialization": 4.687757500000167,
+            "standardize_and_targets": 1.9519054999999064,
+            "lift": 5.158358000000085,
+            "quad_solve": 4.181543000000065,
+            "spectral": 0.7486344999998451,
+            "hidden": 10.944121999999833,
+            "head_solve_and_fold": 13.244308500000024,
+            "validation": 3.123576499999947,
+            "total": 44.33591149999994,
+            "train": 41.29071900000025,
+            "train_without_init": 36.58097500000012
+          }
+        },
+        "ratios": {
+          "newton_over_table_train": [
+            3.700482383596909,
+            1.8659278021118686,
+            7.470880311842834
+          ],
+          "newton_over_table_total": [
+            4.15569848344973,
+            2.163308170061332,
+            9.544947161658516
+          ],
+          "newton_over_table_train_without_init": [
+            4.069266761473316,
+            1.9982905287767974,
+            8.304160350914504
+          ],
+          "table_over_sigmoid_train": [
+            1.164940118377734,
+            1.0433153096611532,
+            2.5601656223347207
+          ],
+          "table_over_sigmoid_total": [
+            1.1869552231186626,
+            1.0644223586131094,
+            2.438960482029718
+          ],
+          "table_over_sigmoid_train_without_init": [
+            1.2151763860306193,
+            1.058278254043804,
+            2.6584730839787247
+          ]
+        }
+      }
+    }
+  },
+  "passed": true
+}

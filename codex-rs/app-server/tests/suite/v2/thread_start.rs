@@ -95,7 +95,7 @@ async fn start_thread_with_model(
 
 #[tokio::test]
 async fn thread_start_provider_model_fallback_applies_to_configured_model() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     std::fs::write(
         codex_home.path().join("config.toml"),
         r#"model_provider = "amazon-bedrock"
@@ -120,7 +120,7 @@ model = "gpt-5.4-mini"
 
 #[tokio::test]
 async fn thread_start_warns_for_exec_policy_parse_failure_after_initialize() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let mut mcp = TestAppServer::builder()
         .with_codex_home(codex_home.path())
         .build_initialized()
@@ -188,7 +188,7 @@ async fn thread_start_warns_for_exec_policy_parse_failure_after_initialize() -> 
 
 #[tokio::test]
 async fn thread_start_does_not_repeat_initialize_exec_policy_warning() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let rules_dir = codex_home.path().join("rules");
     std::fs::create_dir_all(&rules_dir)?;
     std::fs::write(rules_dir.join("broken.rules"), "prefix_rule(")?;
@@ -226,7 +226,7 @@ async fn thread_start_does_not_repeat_initialize_exec_policy_warning() -> Result
 
 #[tokio::test]
 async fn thread_start_provider_model_fallback_uses_bedrock_static_catalog() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     std::fs::write(
         codex_home.path().join("config.toml"),
         r#"model_provider = "amazon-bedrock"
@@ -269,7 +269,7 @@ async fn thread_start_provider_model_fallback_uses_bedrock_static_catalog() -> R
 
 #[tokio::test]
 async fn thread_start_bedrock_runtime_prefers_global_cross_region_models() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     std::fs::write(
         codex_home.path().join("config.toml"),
         r#"model_provider = "amazon-bedrock-runtime"
@@ -301,7 +301,7 @@ async fn thread_start_bedrock_runtime_prefers_global_cross_region_models() -> Re
 #[tokio::test]
 async fn thread_start_provider_model_fallback_ignores_dynamic_catalog() -> Result<()> {
     let server = create_mock_responses_server_repeating_assistant("Done").await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     create_config_toml_without_approval_policy(codex_home.path(), &server.uri())?;
     let mut mcp = TestAppServer::builder()
         .with_codex_home(codex_home.path())
@@ -324,7 +324,7 @@ async fn thread_start_creates_thread_and_emits_started() -> Result<()> {
     // Provide a mock server and config so model wiring is valid.
     let server = create_mock_responses_server_repeating_assistant("Done").await;
 
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     create_config_toml_without_approval_policy(codex_home.path(), &server.uri())?;
 
     // Start server and initialize.
@@ -474,7 +474,7 @@ async fn thread_start_creates_thread_and_emits_started() -> Result<()> {
 #[tokio::test]
 async fn thread_start_history_mode_accepts_legacy_and_paginated() -> Result<()> {
     let server = create_mock_responses_server_repeating_assistant("Done").await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     create_config_toml_without_approval_policy(codex_home.path(), &server.uri())?;
 
     let mut mcp = TestAppServer::builder()
@@ -596,7 +596,7 @@ async fn thread_start_accepts_absolute_runtime_workspace_roots() -> Result<()> {
 async fn thread_start_excludes_profile_workspace_roots_from_runtime_workspace_roots() -> Result<()>
 {
     let server = create_mock_responses_server_repeating_assistant("Done").await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let cwd = TempDir::new()?;
     let profile_root = TempDir::new()?;
     create_config_toml_with_profile_workspace_root(
@@ -634,7 +634,7 @@ async fn thread_start_excludes_profile_workspace_roots_from_runtime_workspace_ro
 async fn thread_start_rejects_unknown_environment_as_invalid_request() -> Result<()> {
     let server = create_mock_responses_server_repeating_assistant("Done").await;
 
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     create_config_toml_without_approval_policy(codex_home.path(), &server.uri())?;
     let config_path = codex_home.path().join("config.toml");
     let config_before = std::fs::read_to_string(&config_path)?;
@@ -676,7 +676,7 @@ async fn thread_start_rejects_unknown_environment_as_invalid_request() -> Result
 #[tokio::test]
 async fn thread_start_rejects_relative_environment_cwd_as_invalid_request() -> Result<()> {
     let server = create_mock_responses_server_repeating_assistant("Done").await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     create_config_toml_without_approval_policy(codex_home.path(), &server.uri())?;
 
     let mut mcp = TestAppServer::builder()
@@ -716,7 +716,7 @@ async fn thread_start_rejects_relative_environment_cwd_as_invalid_request() -> R
 #[tokio::test]
 async fn thread_start_rejects_oversized_environment_cwd_as_invalid_request() -> Result<()> {
     let server = create_mock_responses_server_repeating_assistant("Done").await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     create_config_toml_without_approval_policy(codex_home.path(), &server.uri())?;
 
     let mut mcp = TestAppServer::builder()
@@ -754,7 +754,7 @@ async fn thread_start_rejects_oversized_environment_cwd_as_invalid_request() -> 
 #[tokio::test]
 async fn thread_start_response_includes_loaded_instruction_sources() -> Result<()> {
     let server = create_mock_responses_server_repeating_assistant("Done").await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     create_config_toml_without_approval_policy(codex_home.path(), &server.uri())?;
     let global_agents_path = codex_home.path().join("AGENTS.md");
     std::fs::write(&global_agents_path, "global instructions")?;
@@ -800,7 +800,7 @@ async fn thread_start_response_includes_loaded_instruction_sources() -> Result<(
 #[tokio::test]
 async fn thread_start_response_excludes_empty_project_instruction_source() -> Result<()> {
     let server = create_mock_responses_server_repeating_assistant("Done").await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     create_config_toml_without_approval_policy(codex_home.path(), &server.uri())?;
     let global_agents_path = codex_home.path().join("AGENTS.md");
     std::fs::write(&global_agents_path, "global instructions")?;
@@ -843,7 +843,7 @@ async fn thread_start_response_excludes_empty_project_instruction_source() -> Re
 async fn thread_start_without_selected_environment_includes_only_global_instruction_source()
 -> Result<()> {
     let server = create_mock_responses_server_repeating_assistant("Done").await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     create_config_toml_without_approval_policy(codex_home.path(), &server.uri())?;
     let global_agents_path = codex_home.path().join("AGENTS.md");
     std::fs::write(&global_agents_path, "global instructions")?;
@@ -933,7 +933,7 @@ fn normalize_path_for_comparison(path: impl AsRef<Path>) -> PathBuf {
 async fn thread_start_tracks_thread_initialized_analytics() -> Result<()> {
     let server = create_mock_responses_server_repeating_assistant("Done").await;
 
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     create_config_toml_with_chatgpt_base_url(codex_home.path(), &server.uri(), &server.uri())?;
     mount_analytics_capture(&server, codex_home.path()).await?;
 
@@ -970,7 +970,7 @@ async fn thread_start_tracks_thread_initialized_analytics() -> Result<()> {
 async fn thread_start_respects_project_config_from_cwd() -> Result<()> {
     let server = create_mock_responses_server_repeating_assistant("Done").await;
 
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     create_config_toml_without_approval_policy(codex_home.path(), &server.uri())?;
 
     let workspace = TempDir::new()?;
@@ -1006,7 +1006,7 @@ model_reasoning_effort = "high"
 async fn thread_start_drops_unsupported_service_tier_id() -> Result<()> {
     let server = create_mock_responses_server_repeating_assistant("Done").await;
 
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     create_config_toml_without_approval_policy(codex_home.path(), &server.uri())?;
 
     let mut mcp = TestAppServer::builder()
@@ -1031,7 +1031,7 @@ async fn thread_start_drops_unsupported_service_tier_id() -> Result<()> {
 async fn thread_start_accepts_default_service_tier() -> Result<()> {
     let server = create_mock_responses_server_repeating_assistant("Done").await;
 
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     create_config_toml_without_approval_policy(codex_home.path(), &server.uri())?;
 
     let mut mcp = TestAppServer::builder()
@@ -1057,7 +1057,7 @@ async fn thread_start_accepts_default_service_tier() -> Result<()> {
 async fn thread_start_accepts_metrics_service_name() -> Result<()> {
     let server = create_mock_responses_server_repeating_assistant("Done").await;
 
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     create_config_toml_without_approval_policy(codex_home.path(), &server.uri())?;
 
     let mut mcp = TestAppServer::builder()
@@ -1079,7 +1079,7 @@ async fn thread_start_accepts_metrics_service_name() -> Result<()> {
 #[tokio::test]
 async fn thread_start_ephemeral_remains_pathless() -> Result<()> {
     let server = create_mock_responses_server_repeating_assistant("Done").await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     create_config_toml_without_approval_policy(codex_home.path(), &server.uri())?;
 
     let mut mcp = TestAppServer::builder()
@@ -1127,7 +1127,7 @@ async fn thread_start_ephemeral_remains_pathless() -> Result<()> {
 async fn thread_start_fails_when_required_mcp_server_fails_to_initialize() -> Result<()> {
     let server = create_mock_responses_server_repeating_assistant("Done").await;
 
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     create_config_toml_with_required_broken_mcp(codex_home.path(), &server.uri())?;
 
     let mut mcp = TestAppServer::builder()
@@ -1164,7 +1164,7 @@ async fn thread_start_fails_when_required_mcp_server_fails_to_initialize() -> Re
 #[tokio::test]
 async fn thread_start_fails_when_managed_hook_matcher_is_invalid() -> Result<()> {
     let server = create_mock_responses_server_repeating_assistant("Done").await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     create_config_toml_without_approval_policy(codex_home.path(), &server.uri())?;
     std::fs::write(
         codex_home.path().join("requirements.toml"),
@@ -1204,7 +1204,7 @@ command = "echo managed"
 #[tokio::test]
 async fn thread_start_fails_when_managed_hook_handler_is_unsupported() -> Result<()> {
     let server = create_mock_responses_server_repeating_assistant("Done").await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     create_config_toml_without_approval_policy(codex_home.path(), &server.uri())?;
     std::fs::write(
         codex_home.path().join("requirements.toml"),
@@ -1243,7 +1243,7 @@ type = "prompt"
 #[tokio::test]
 async fn thread_start_succeeds_when_managed_mcp_hook_is_supported() -> Result<()> {
     let server = create_mock_responses_server_repeating_assistant("Done").await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     create_config_toml_without_approval_policy(codex_home.path(), &server.uri())?;
     std::fs::write(
         codex_home.path().join("requirements.toml"),
@@ -1276,7 +1276,7 @@ tool = "scan"
 async fn thread_start_emits_mcp_server_status_updated_notifications() -> Result<()> {
     let server = create_mock_responses_server_repeating_assistant("Done").await;
 
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     create_config_toml_with_optional_broken_mcp(codex_home.path(), &server.uri())?;
 
     let mut mcp = TestAppServer::builder()
@@ -1380,7 +1380,7 @@ async fn thread_start_does_not_wait_for_optional_http_mcp_auth_discovery() -> Re
         std::future::pending::<()>().await;
     });
 
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     create_config_toml_with_optional_http_mcp(
         codex_home.path(),
         &server.uri(),
@@ -1433,7 +1433,7 @@ async fn thread_start_surfaces_cloud_config_bundle_load_errors() -> Result<()> {
         .mount(&server)
         .await;
 
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let model_server = create_mock_responses_server_repeating_assistant("Done").await;
     let chatgpt_base_url = format!("{}/backend-api", server.uri());
     create_config_toml_with_chatgpt_base_url(
@@ -1499,7 +1499,7 @@ async fn thread_start_workspace_write_respects_effective_permissions_for_project
 -> Result<()> {
     let server = create_mock_responses_server_repeating_assistant("Done").await;
 
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     create_config_toml_without_approval_policy(codex_home.path(), &server.uri())?;
 
     let workspace = TempDir::new()?;
@@ -1566,7 +1566,7 @@ model_reasoning_effort = "high"
 async fn thread_start_with_managed_read_only_does_not_trust_or_load_project_mcp() -> Result<()> {
     let server = create_mock_responses_server_repeating_assistant("Done").await;
 
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     create_config_toml_without_approval_policy(codex_home.path(), &server.uri())?;
     std::fs::write(
         codex_home.path().join("managed_config.toml"),
@@ -1644,7 +1644,7 @@ async fn thread_start_with_nested_git_cwd_respects_effective_permissions_for_pro
 -> Result<()> {
     let server = create_mock_responses_server_repeating_assistant("Done").await;
 
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     create_config_toml_without_approval_policy(codex_home.path(), &server.uri())?;
 
     let repo_root = TempDir::new()?;
@@ -1694,7 +1694,7 @@ async fn thread_start_with_nested_git_cwd_respects_effective_permissions_for_pro
 async fn thread_start_with_read_only_sandbox_does_not_persist_project_trust() -> Result<()> {
     let server = create_mock_responses_server_repeating_assistant("Done").await;
 
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     create_config_toml_without_approval_policy(codex_home.path(), &server.uri())?;
 
     let workspace = TempDir::new()?;
@@ -1721,7 +1721,7 @@ async fn thread_start_with_read_only_sandbox_does_not_persist_project_trust() ->
 async fn thread_start_preserves_untrusted_project_trust() -> Result<()> {
     let server = create_mock_responses_server_repeating_assistant("Done").await;
 
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     create_config_toml_without_approval_policy(codex_home.path(), &server.uri())?;
 
     let workspace = TempDir::new()?;
@@ -1755,7 +1755,7 @@ async fn thread_start_preserves_untrusted_project_trust() -> Result<()> {
 async fn thread_start_skips_trust_write_when_project_is_already_trusted() -> Result<()> {
     let server = create_mock_responses_server_repeating_assistant("Done").await;
 
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     create_config_toml_without_approval_policy(codex_home.path(), &server.uri())?;
 
     let workspace = TempDir::new()?;

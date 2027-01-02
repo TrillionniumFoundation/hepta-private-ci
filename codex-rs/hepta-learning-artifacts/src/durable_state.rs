@@ -28,6 +28,7 @@ use crate::StateCheckpointOwnerV1;
 use crate::StateCheckpointSnapshotV1;
 use crate::StateCommitReceiptV1;
 use crate::StateTombstoneReceiptV1;
+use crate::snapshot_directory::sync_parent;
 
 const MAGIC: &[u8] = b"HEPTA-STATE-SNAPSHOT-V2\0";
 const MAX_ENTRIES: usize = 16_384;
@@ -38,9 +39,13 @@ const MAX_FIELD: usize = 1024 * 1024;
 #[derive(Debug)]
 pub enum DurableStateError {
     Io(io::Error),
-    /// The replacement may be visible even though durability was not confirmed.
-    /// Reopen under the existing writer lease before retrying.
-    Indeterminate(io::Error),
+    /// A write or recovery synchronization did not confirm a durable result.
+    Indeterminate {
+        source: io::Error,
+        snapshot_digest: Option<Digest32>,
+    },
+    /// A lifecycle owner must reopen after an indeterminate persistence result.
+    RecoveryRequired,
     Corrupt,
     PredecessorMismatch {
         expected: Option<Digest32>,
@@ -105,7 +110,7 @@ impl DurableStateOwnerV1 {
             fs::OpenOptions::new()
                 .read(true)
                 .write(true)
-                .custom_flags(0x0200_0000) // FILE_FLAG_BACKUP_SEMANTICS
+                .custom_flags(0x0200_0000 | 0x0020_0000) // FILE_FLAG_BACKUP_SEMANTICS
                 .open(parent)?
         };
         #[cfg(not(windows))]
@@ -113,20 +118,34 @@ impl DurableStateOwnerV1 {
         if !directory.metadata()?.is_dir() {
             return Err(DurableStateError::Corrupt);
         }
+        #[cfg(windows)]
+        {
+            use std::os::windows::fs::MetadataExt;
+            if directory.metadata()?.file_attributes() & 0x0000_0400 != 0 {
+                return Err(DurableStateError::Corrupt);
+            }
+        }
+        directory.sync_all()?;
         let snapshot_digest = Digest32::of_bytes(&encoded);
         validate_snapshot_path(path)?;
         let temporary =
             path.with_extension(format!("tmp-{}-{}", std::process::id(), snapshot_digest));
         validate_snapshot_path(&temporary)?;
-        let mut file = OpenOptions::new()
-            .create_new(true)
-            .write(true)
-            .open(&temporary)?;
-        file.write_all(&encoded)?;
-        file.sync_all()?;
-        drop(file);
-        fs::rename(&temporary, path).map_err(DurableStateError::Indeterminate)?;
-        sync_directory(&directory).map_err(DurableStateError::Indeterminate)?;
+        let result = (|| -> io::Result<()> {
+            let mut file = OpenOptions::new()
+                .create_new(true)
+                .write(true)
+                .open(&temporary)?;
+            file.write_all(&encoded)?;
+            file.sync_all()?;
+            drop(file);
+            fs::rename(&temporary, path)?;
+            sync_directory(&directory)
+        })();
+        result.map_err(|source| DurableStateError::Indeterminate {
+            source,
+            snapshot_digest: Some(snapshot_digest),
+        })?;
         Ok(snapshot_digest)
     }
 
@@ -137,20 +156,12 @@ impl DurableStateOwnerV1 {
     /// [`Self::persist_if_digest`] when they hold a single-writer lease.
     pub fn snapshot_digest(path: impl AsRef<Path>) -> Result<Option<Digest32>, DurableStateError> {
         let path = path.as_ref();
-        let metadata = match fs::symlink_metadata(path) {
-            Ok(metadata) => metadata,
+        match fs::symlink_metadata(path) {
+            Ok(_) => {}
             Err(error) if error.kind() == io::ErrorKind::NotFound => return Ok(None),
             Err(error) => return Err(error.into()),
-        };
-        if metadata.file_type().is_symlink() || !metadata.is_file() {
-            return Err(DurableStateError::Corrupt);
         }
-        if metadata.len() > MAX_BYTES as u64 {
-            return Err(DurableStateError::TooLarge);
-        }
-        let encoded = read_snapshot_bytes(path)?;
-        // Validate before exposing a predecessor digest.  A corrupt file must
-        // never become an accepted predecessor for a later publication.
+        let (_, encoded) = read_snapshot_bytes(path, SnapshotAccess::Read)?;
         decode(&encoded)?;
         Ok(Some(Digest32::of_bytes(&encoded)))
     }
@@ -170,6 +181,15 @@ impl DurableStateOwnerV1 {
             return Err(DurableStateError::PredecessorMismatch { expected, actual });
         }
         Ok(actual)
+    }
+
+    /// Bind the complete confirmed owner snapshot to its persisted predecessor.
+    /// The caller retains the exclusive writer lease across comparison and publication.
+    pub fn predecessor_for_snapshot(
+        path: impl AsRef<Path>,
+        snapshot: &StateCheckpointSnapshotV1,
+    ) -> Result<Option<Digest32>, DurableStateError> {
+        Self::expected_predecessor(path.as_ref(), snapshot)
     }
 
     /// Persist a snapshot only when the file still has `expected_digest`.
@@ -197,14 +217,7 @@ impl DurableStateOwnerV1 {
     }
 
     pub fn load(path: impl AsRef<Path>) -> Result<StateCheckpointSnapshotV1, DurableStateError> {
-        let metadata = fs::symlink_metadata(path.as_ref())?;
-        if metadata.file_type().is_symlink() || !metadata.is_file() {
-            return Err(DurableStateError::Corrupt);
-        }
-        if metadata.len() > MAX_BYTES as u64 {
-            return Err(DurableStateError::TooLarge);
-        }
-        let encoded = read_snapshot_bytes(path.as_ref())?;
+        let (_, encoded) = read_snapshot_bytes(path.as_ref(), SnapshotAccess::Read)?;
         decode(&encoded)
     }
 
@@ -213,11 +226,18 @@ impl DurableStateOwnerV1 {
         owner_id: StableId,
         signing_key: SigningKey,
     ) -> Result<StateCheckpointOwnerV1, DurableStateError> {
-        Ok(StateCheckpointOwnerV1::from_snapshot(
-            Self::load(path)?,
-            owner_id,
-            signing_key,
-        )?)
+        let path = path.as_ref();
+        let (file, encoded) = read_snapshot_bytes(path, SnapshotAccess::Recover)?;
+        let owner =
+            StateCheckpointOwnerV1::from_snapshot(decode(&encoded)?, owner_id, signing_key)?;
+        let snapshot_digest = Some(Digest32::of_bytes(&encoded));
+        file.sync_all()
+            .and_then(|()| sync_parent(path))
+            .map_err(|source| DurableStateError::Indeterminate {
+                source,
+                snapshot_digest,
+            })?;
+        Ok(owner)
     }
 }
 
@@ -232,8 +252,20 @@ fn validate_snapshot_path(path: &Path) -> Result<(), DurableStateError> {
     }
 }
 
-fn read_snapshot_bytes(path: &Path) -> Result<Vec<u8>, DurableStateError> {
-    let file = File::open(path)?;
+enum SnapshotAccess {
+    Read,
+    Recover,
+}
+
+fn read_snapshot_bytes(
+    path: &Path,
+    access: SnapshotAccess,
+) -> Result<(File, Vec<u8>), DurableStateError> {
+    validate_snapshot_path(path)?;
+    let mut file = OpenOptions::new()
+        .read(/*read*/ true)
+        .write(matches!(access, SnapshotAccess::Recover))
+        .open(path)?;
     let metadata = file.metadata()?;
     if !metadata.is_file() {
         return Err(DurableStateError::Corrupt);
@@ -241,12 +273,26 @@ fn read_snapshot_bytes(path: &Path) -> Result<Vec<u8>, DurableStateError> {
     if metadata.len() > MAX_BYTES as u64 {
         return Err(DurableStateError::TooLarge);
     }
-    let mut bytes = Vec::with_capacity(metadata.len() as usize);
-    file.take(MAX_BYTES as u64 + 1).read_to_end(&mut bytes)?;
-    if bytes.len() > MAX_BYTES {
+    let mut encoded = Vec::new();
+    Read::by_ref(&mut file)
+        .take(MAX_BYTES as u64 + 1)
+        .read_to_end(&mut encoded)?;
+    if encoded.len() > MAX_BYTES {
         return Err(DurableStateError::TooLarge);
     }
-    Ok(bytes)
+    Ok((file, encoded))
+}
+
+fn extend_snapshot(bytes: &mut Vec<u8>, value: &[u8]) -> Result<(), DurableStateError> {
+    let length = bytes
+        .len()
+        .checked_add(value.len())
+        .ok_or(DurableStateError::TooLarge)?;
+    if length > MAX_BYTES {
+        return Err(DurableStateError::TooLarge);
+    }
+    bytes.extend_from_slice(value);
+    Ok(())
 }
 
 fn encode(snapshot: &StateCheckpointSnapshotV1) -> Result<Vec<u8>, DurableStateError> {
@@ -256,19 +302,20 @@ fn encode(snapshot: &StateCheckpointSnapshotV1) -> Result<Vec<u8>, DurableStateE
     {
         return Err(DurableStateError::TooLarge);
     }
-    let mut bytes = MAGIC.to_vec();
-    put_u64(&mut bytes, snapshot.entries.len() as u64);
+    let mut bytes = Vec::new();
+    extend_snapshot(&mut bytes, MAGIC)?;
+    put_u64(&mut bytes, snapshot.entries.len() as u64)?;
     for (receipt, state) in &snapshot.entries {
         encode_commit(&mut bytes, receipt, state)?;
     }
-    put_u64(&mut bytes, snapshot.tombstones.len() as u64);
+    put_u64(&mut bytes, snapshot.tombstones.len() as u64)?;
     for receipt in &snapshot.tombstones {
         encode_tombstone(&mut bytes, receipt)?;
     }
-    put_u64(&mut bytes, snapshot.active_heads.len() as u64);
+    put_u64(&mut bytes, snapshot.active_heads.len() as u64)?;
     for (cell_id, head) in &snapshot.active_heads {
         put_id(&mut bytes, cell_id)?;
-        bytes.extend_from_slice(head.as_array());
+        extend_snapshot(&mut bytes, head.as_array())?;
     }
     if bytes.len() > MAX_BYTES {
         return Err(DurableStateError::TooLarge);
@@ -283,21 +330,21 @@ fn encode_commit(
 ) -> Result<(), DurableStateError> {
     put_id(bytes, &receipt.operation_id)?;
     put_id(bytes, &receipt.cell_id)?;
-    put_u64(bytes, receipt.generation.get());
+    put_u64(bytes, receipt.generation.get())?;
     for digest in [
         receipt.state_schema_digest,
         receipt.predecessor_state_digest,
         receipt.state_digest,
     ] {
-        bytes.extend_from_slice(digest.as_array());
+        extend_snapshot(bytes, digest.as_array())?;
     }
-    put_u64(bytes, receipt.encoded_size_bytes);
-    put_u64(bytes, receipt.sequence.get());
+    put_u64(bytes, receipt.encoded_size_bytes)?;
+    put_u64(bytes, receipt.sequence.get())?;
     put_id(bytes, &receipt.owner_id)?;
-    put_optional_digest(bytes, receipt.host_evidence_digest);
-    put_optional_digest(bytes, receipt.observer_evidence_digest);
-    bytes.extend_from_slice(receipt.receipt_digest.as_array());
-    bytes.extend_from_slice(&receipt.signature);
+    put_optional_digest(bytes, receipt.host_evidence_digest)?;
+    put_optional_digest(bytes, receipt.observer_evidence_digest)?;
+    extend_snapshot(bytes, receipt.receipt_digest.as_array())?;
+    extend_snapshot(bytes, &receipt.signature)?;
     put_bytes(bytes, state)?;
     Ok(())
 }
@@ -307,17 +354,20 @@ fn encode_tombstone(
     receipt: &StateTombstoneReceiptV1,
 ) -> Result<(), DurableStateError> {
     put_id(bytes, &receipt.cell_id)?;
-    put_u64(bytes, receipt.generation.get());
-    bytes.extend_from_slice(receipt.reason_digest.as_array());
+    put_u64(bytes, receipt.generation.get())?;
+    extend_snapshot(bytes, receipt.reason_digest.as_array())?;
     put_id(bytes, &receipt.owner_id)?;
-    put_optional_digest(bytes, receipt.host_evidence_digest);
-    put_optional_digest(bytes, receipt.observer_evidence_digest);
-    bytes.extend_from_slice(receipt.receipt_digest.as_array());
-    bytes.extend_from_slice(&receipt.signature);
+    put_optional_digest(bytes, receipt.host_evidence_digest)?;
+    put_optional_digest(bytes, receipt.observer_evidence_digest)?;
+    extend_snapshot(bytes, receipt.receipt_digest.as_array())?;
+    extend_snapshot(bytes, &receipt.signature)?;
     Ok(())
 }
 
 fn decode(encoded: &[u8]) -> Result<StateCheckpointSnapshotV1, DurableStateError> {
+    if encoded.len() > MAX_BYTES {
+        return Err(DurableStateError::TooLarge);
+    }
     let mut cursor = Cursor {
         bytes: encoded,
         offset: 0,
@@ -412,8 +462,8 @@ fn decode_tombstone(cursor: &mut Cursor<'_>) -> Result<StateTombstoneReceiptV1, 
     })
 }
 
-fn put_u64(bytes: &mut Vec<u8>, value: u64) {
-    bytes.extend_from_slice(&value.to_be_bytes());
+fn put_u64(bytes: &mut Vec<u8>, value: u64) -> Result<(), DurableStateError> {
+    extend_snapshot(bytes, &value.to_be_bytes())
 }
 
 fn put_id(bytes: &mut Vec<u8>, id: &StableId) -> Result<(), DurableStateError> {
@@ -424,16 +474,20 @@ fn put_bytes(bytes: &mut Vec<u8>, value: &[u8]) -> Result<(), DurableStateError>
     if value.len() > MAX_FIELD {
         return Err(DurableStateError::TooLarge);
     }
-    put_u64(bytes, value.len() as u64);
-    bytes.extend_from_slice(value);
+    put_u64(bytes, value.len() as u64)?;
+    extend_snapshot(bytes, value)?;
     Ok(())
 }
 
-fn put_optional_digest(bytes: &mut Vec<u8>, value: Option<Digest32>) {
-    bytes.push(u8::from(value.is_some()));
+fn put_optional_digest(
+    bytes: &mut Vec<u8>,
+    value: Option<Digest32>,
+) -> Result<(), DurableStateError> {
+    extend_snapshot(bytes, &[u8::from(value.is_some())])?;
     if let Some(value) = value {
-        bytes.extend_from_slice(value.as_array());
+        extend_snapshot(bytes, value.as_array())?;
     }
+    Ok(())
 }
 
 struct Cursor<'a> {

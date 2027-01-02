@@ -8,9 +8,11 @@ use tokio_util::sync::CancellationToken;
 use super::AppServerModelDriver;
 use super::NativeIntelligenceRunBinding;
 use super::NativeRetrievalObservationV1;
+use super::NativeRunControl;
 use super::NativeRunOutput;
 use super::NativeRunRequest;
 use super::Result;
+use super::control::bind_thread_history;
 use super::control::native_source_payload_digest;
 
 #[path = "native_retrieval_execution_types.rs"]
@@ -60,6 +62,7 @@ impl AppServerModelDriver {
                 });
             }
         };
+        let mut native_control = NativeRunControl::Direct(control);
         let request_id = observation.intent().request().request_id.clone();
         let query = observation.intent().input().query.clone();
         let mut pending_capture = None;
@@ -72,7 +75,7 @@ impl AppServerModelDriver {
         let result: Result<NativeRunOutput> = async {
             let output = self
                 .run_once_with_profile(
-                    control,
+                    &mut native_control,
                     NativeRunRequest {
                         request_id: &request_id,
                         prompt,
@@ -86,9 +89,11 @@ impl AppServerModelDriver {
                 .await?;
             profile.observe_output(&output);
             if !output.terminal_observed && cancellation.is_cancelled() {
-                profile.cancel(control, &request_id)?;
+                profile.cancel(&mut native_control, &request_id).await?;
             }
-            let settled = profile.settle(control, &request_id, output)?;
+            let settled = profile
+                .settle(&mut native_control, &request_id, output)
+                .await?;
             let output = settled
                 .observation
                 .ok_or("retrieval execution settlement omitted its normalized observation")?;
@@ -143,12 +148,15 @@ impl AppServerModelDriver {
             context_digest: input.run_context_digest.clone(),
             envelope_digest: input.run_envelope_digest.clone(),
         };
-        let payload = native_source_payload_digest(
-            prompt,
-            &Some(input.query.clone()),
-            &self.config.agentd_socket,
-            self.config.timeout.as_millis(),
-            Some(&binding),
+        let payload = bind_thread_history(
+            native_source_payload_digest(
+                prompt,
+                &Some(input.query.clone()),
+                &self.config.agentd_socket,
+                self.config.timeout.as_millis(),
+                Some(&binding),
+            )?,
+            self.persistent_thread_history,
         )?;
         if payload != request.payload_digest {
             return Err("continuation differs from the complete original native request".into());

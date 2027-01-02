@@ -149,6 +149,12 @@ pub(crate) fn write_cached_directory_plugins(
                     || !matches!(error.raw_os_error(), Some(5) | Some(32))
                     || !cache_path.is_file()
                 {
+                    warn!(
+                        cache_path = %cache_path.display(),
+                        error = %error,
+                        raw_os_error = ?error.raw_os_error(),
+                        "failed to write remote plugin catalog disk cache"
+                    );
                     return Err(error);
                 }
                 std::thread::sleep(Duration::from_millis(/*millis*/ 25));

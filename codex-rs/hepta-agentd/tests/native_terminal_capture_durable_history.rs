@@ -58,7 +58,7 @@ async fn run_fixture() -> TestResult<()> {
         .await
         .map_err(|error| format!("capture host startup failed: {error}"))?;
     let journal = host.root.path().join("history-scope.journal");
-    let mut control = DurableInferenceControl::open(&journal, 8)?;
+    let mut control = DurableInferenceControl::open(&journal, /*capacity*/ 8)?;
     let observer =
         observer::Observer::new(Arc::clone(&host.signing), observer::ObserverMode::Censored);
     let directory = host.root.path().join("history-observer");
@@ -164,7 +164,7 @@ async fn run_fixture() -> TestResult<()> {
         client,
         Duration::from_secs(/*secs*/ 5),
     )?;
-    let mut control = DurableInferenceControl::open(&journal, 8)?;
+    let mut control = DurableInferenceControl::open(&journal, /*capacity*/ 8)?;
     // The deliberately narrow variant preserves the true historical Outcome
     // receipt. It cannot be mistaken for KnownCommit from capture admission.
     let NativeDurableCaptureV1::HistoricalOutcomeReceipt {

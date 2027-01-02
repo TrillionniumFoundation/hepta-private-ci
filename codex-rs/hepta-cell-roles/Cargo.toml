@@ -25,12 +25,17 @@ hia-native = [
 ]
 
 [dependencies]
+codex-hepta-control-plane = { path = "../hepta-control-plane" }
+codex-hepta-plasticity = { path = "../hepta-plasticity" }
 codex-hepta-bellman-operator = { path = "../hepta-bellman-operator" }
 codex-hepta-intuition = { path = "../hepta-intuition" }
 codex-hepta-memory-retrieval = { path = "../hepta-memory-retrieval" }
 codex-hepta-ndu = { path = "../hepta-ndu" }
 codex-hepta-neuron = { path = "../hepta-neuron" }
 codex-hepta-types = { path = "../hepta-types" }
+
+[target.'cfg(windows)'.dependencies]
+codex-utils-path = { workspace = true }
 
 [dev-dependencies]
 pretty_assertions = { workspace = true }

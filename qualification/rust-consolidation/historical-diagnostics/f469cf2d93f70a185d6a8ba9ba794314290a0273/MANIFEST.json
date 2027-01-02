@@ -1,0 +1,222 @@
+{
+  "schema": "rust-consolidation-historical-regression-source/v1",
+  "source_commit": "f469cf2d93f70a185d6a8ba9ba794314290a0273",
+  "source_tree": "b46dedbfaac018e80f4ea9b30f37e35bcb43d0fe",
+  "source_refs": [
+    "automation/3322-rama-bazel-cargo-patch-regression-20261023-0144"
+  ],
+  "original_commits": [
+    {
+      "sha": "f469cf2d93f70a185d6a8ba9ba794314290a0273",
+      "parents": [
+        "029fe2628cecde20b467ecc200b7cba4cebf2c71"
+      ],
+      "raw_bytes": 310,
+      "raw_sha256": "562af1433d640024085160e65d669e21bb7946dd404ef20358cd58e2904cc913",
+      "raw_utf8": "tree b46dedbfaac018e80f4ea9b30f37e35bcb43d0fe\nparent 029fe2628cecde20b467ecc200b7cba4cebf2c71\nauthor Qian QI <102159240+ProfHepta@users.noreply.github.com> 1792734604 -0400\ncommitter Qian QI <102159240+ProfHepta@users.noreply.github.com> 1792734604 -0400\n\ntest(bazel): guard patched Rama DNS workspace boundary",
+      "parent_delta": {
+        "paths": [
+          ".github/scripts/test_rama_dns_bazel_boundary.py"
+        ],
+        "patch_bytes": 1669,
+        "patch_sha256": "96195454ca25f7d4705411aba1168390ad56cefd5687cf8a28cd0f294f23c092"
+      }
+    }
+  ],
+  "preserved_files": [
+    {
+      "original_path": ".github/scripts/test_rama_dns_bazel_boundary.py",
+      "archive_path": "qualification/rust-consolidation/historical-diagnostics/f469cf2d93f70a185d6a8ba9ba794314290a0273/.github/scripts/test_rama_dns_bazel_boundary.py",
+      "mode": "100644",
+      "oid": "f475ffbfdebd3db78be4d60755ad21713f708f8f",
+      "bytes": 1325,
+      "sha256": "c4e78674257de199e8a544a26909ec3f6a0573ed9d1077dfa1ea6843bb1a34cb"
+    }
+  ],
+  "review_base": {
+    "commit": "c802bf9f152a2796a33042cdb95e5265ebc55a1f",
+    "tree": "bbbfe86c438d89802a3f1475098de85200e8dad1",
+    "original_test_candidate_parent": "c175e6162b587e05a8a8632332c53480ff9ebedd",
+    "original_test_candidate_tree": "763c288ddb995d0831c152a4a771e9b556834160",
+    "current_boundary_inputs_unchanged_between_review_bases": true
+  },
+  "original_current_candidate_execution": {
+    "command": [
+      "/opt/homebrew/opt/python@3.14/bin/python3.14",
+      "-B",
+      ".github/scripts/test_rama_dns_bazel_boundary.py",
+      "-v"
+    ],
+    "python_version": "3.14.3 (main, Feb  3 2026, 15:32:20) [Clang 17.0.0 (clang-1700.6.3.2)]",
+    "returncode": 1,
+    "tests_run": 1,
+    "errors": 1,
+    "skips": 0,
+    "error": "KeyError: 'rama-dns'",
+    "source_and_all_inputs_unchanged": true,
+    "report_sha256": "28cc4dec9fc33b1e97ba5dbc0d9124f50235323483597591c6153eaed3f050d5",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "3206ab51a848df29a8f3c760d829a98e97bb69acccd82e7b6b028463a58e45ee",
+    "passed": false
+  },
+  "replacement": {
+    "original": "A Cargo-patched rama-dns 0.3.0-alpha.4 local directory with selective Bazel exclusions; i18n-config was an explicit workspace member.",
+    "current": "Cargo.lock resolves registry rama-dns 0.3.0. Its obsolete alpha.4 path patch and vendored directory are absent. Bazel crate.from_cargo consumes the current manifest/lock, with rama-dns build-script annotations separating exec libclang from GNU target headers and preserving the MinGW dnsapi patch. The current workspace has no explicit third_party members and .bazelignore deliberately excludes codex-rs/third_party.",
+    "current_cargo_package": {
+      "name": "rama-dns",
+      "version": "0.3.0",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "checksum": "966b184189928bdd62d9b9e910dc0f3a334ec74486b7e3db09925335f308269a",
+      "dependencies": [
+        "ahash",
+        "arc-swap",
+        "bindgen 0.72.1",
+        "hickory-resolver",
+        "libc",
+        "moka",
+        "parking_lot",
+        "pin-project-lite",
+        "rama-core",
+        "rama-net",
+        "rama-utils",
+        "rand 0.10.3",
+        "tokio",
+        "windows-sys 0.61.2"
+      ]
+    },
+    "current_bazel_lock": {
+      "blob_oid": "ecd68d2a3c41b392cd249aa9a12dbc3703a05294",
+      "bytes": 1759597,
+      "sha256": "050f523c7c2db0c079b360faafea0ebcc0fe8df59b443b38206f3bc60fe24793",
+      "facts": [
+        {
+          "key_path": [
+            "facts",
+            "@@rules_rs+//rs:extensions.bzl%crate",
+            "rama-dns_0.3.0"
+          ],
+          "value": "{\"dependencies\":[{\"name\":\"ahash\",\"req\":\"^0.8\"},{\"kind\":\"dev\",\"name\":\"ahash\",\"req\":\"^0.8\"},{\"name\":\"arc-swap\",\"req\":\"^1.9\"},{\"kind\":\"build\",\"name\":\"bindgen\",\"req\":\"^0.72\"},{\"name\":\"dial9-tokio-telemetry\",\"optional\":true,\"req\":\"^0.3.13\"},{\"name\":\"dial9-trace-format\",\"optional\":true,\"req\":\"^0.4\"},{\"default_features\":false,\"features\":[\"tokio\",\"system-config\",\"serde\"],\"name\":\"hickory-resolver\",\"optional\":true,\"req\":\"^0.26.1\"},{\"name\":\"libc\",\"req\":\"^0.2\",\"target\":\"cfg(target_os = \\\"linux\\\")\"},{\"features\":[\"future\",\"sync\"],\"name\":\"moka\",\"req\":\"^0.12\"},{\"name\":\"parking_lot\",\"req\":\"^0.12\"},{\"name\":\"pin-project-lite\",\"req\":\"^0.2\"},{\"default_features\":false,\"features\":[\"std\"],\"name\":\"rama-core\",\"req\":\"^0.3.0\"},{\"default_features\":false,\"features\":[\"std\"],\"name\":\"rama-net\",\"req\":\"^0.3.0\"},{\"default_features\":false,\"features\":[\"std\"],\"name\":\"rama-utils\",\"req\":\"^0.3.0\"},{\"name\":\"rand\",\"req\":\"^0.10\"},{\"features\":[\"macros\",\"net\",\"rt\",\"sync\",\"time\"],\"name\":\"tokio\",\"req\":\"^1.52\"},{\"features\":[\"test-util\"],\"kind\":\"dev\",\"name\":\"tokio\",\"req\":\"^1.52\"},{\"features\":[\"Win32_Foundation\",\"Win32_NetworkManagement_Dns\"],\"name\":\"windows-sys\",\"req\":\"^0.61\",\"target\":\"cfg(target_os = \\\"windows\\\")\"}],\"features\":{\"default\":[],\"dial9\":[\"dep:dial9-tokio-telemetry\",\"dep:dial9-trace-format\",\"rama-net/dial9\"],\"hickory\":[\"dep:hickory-resolver\"]}}"
+        }
+      ]
+    },
+    "source_and_current_inputs": [
+      {
+        "path": "codex-rs/Cargo.toml",
+        "current": {
+          "tree_entry": "100644 blob 3598091e0fc450b8f5ee92efeb69ce5ec5337df5\tcodex-rs/Cargo.toml",
+          "bytes": 24884,
+          "sha256": "4d99bd792f6d46eba76ae9e872644a9d590a20f4d7153286f04dc7c1421892e6"
+        },
+        "source": {
+          "tree_entry": "100644 blob 6b927d1cc458ee39af56151fe9119a2319e6a11d\tcodex-rs/Cargo.toml",
+          "bytes": 22116,
+          "sha256": "8d851d7fa8428373acfdf18830ee7af95b5255cfaf45298243c61444a8027b8c"
+        }
+      },
+      {
+        "path": "codex-rs/Cargo.lock",
+        "current": {
+          "tree_entry": "100644 blob 19b93fc5c1ae9ea89108c2ed99cdd5d83f8737e7\tcodex-rs/Cargo.lock",
+          "bytes": 422608,
+          "sha256": "86240f65c1484fb1e1d415a2794b952696a1ee59ede4f941d616aeca7867811c"
+        },
+        "source": {
+          "tree_entry": "100644 blob 1a967f676c0e8fa2706d3a5ee2b19b1e30f01b40\tcodex-rs/Cargo.lock",
+          "bytes": 422185,
+          "sha256": "de1cb9ccd00a23020277bd61159bfec4f68d196a6dc0479acc8739baa55fd554"
+        }
+      },
+      {
+        "path": ".bazelignore",
+        "current": {
+          "tree_entry": "100644 blob 42da641f9d7e45ea9ecaa0f2eba0f783ffca596d\t.bazelignore",
+          "bytes": 309,
+          "sha256": "0889e87551e9b2f5263563c15741a814737bc3c197a04d34a57bde734d52740b"
+        },
+        "source": {
+          "tree_entry": "100644 blob 36b6b99d93258b12ac335b72f7df1e1469cd2089\t.bazelignore",
+          "bytes": 613,
+          "sha256": "e17e16880020f93374f4a2137e127a3cd63d054d1e267262c3e332115eecd8bf"
+        }
+      },
+      {
+        "path": "MODULE.bazel",
+        "current": {
+          "tree_entry": "100644 blob d3cec61e9b8a7f36480cc4931d1c62c076fc8c86\tMODULE.bazel",
+          "bytes": 26013,
+          "sha256": "881217bdf92196efcc5ba234e4a29dc81d4bdb6f8e30572aca5856da6466d763"
+        },
+        "source": {
+          "tree_entry": "100644 blob eda22bbe077300e333b44aa95d94242350a6f13e\tMODULE.bazel",
+          "bytes": 21895,
+          "sha256": "4c1a9c92bfc4f8b0280db54f7f276b0140e342a8626db053ef9d75b9bfca08e5"
+        }
+      },
+      {
+        "path": "codex-rs/third_party/rama-dns-0.3.0-alpha.4/Cargo.toml",
+        "current": null,
+        "source": {
+          "tree_entry": "100644 blob f27f5afedb96c9927706adf46861de13ff9e5490\tcodex-rs/third_party/rama-dns-0.3.0-alpha.4/Cargo.toml",
+          "bytes": 3214,
+          "sha256": "5944de659b88cfda93d45e0d68e889cddc2dabf600ea05c9d963f6a74dcefc04"
+        }
+      },
+      {
+        "path": "codex-rs/third_party/rama-dns-0.3.0-alpha.4/BUILD.bazel",
+        "current": null,
+        "source": {
+          "tree_entry": "100644 blob 61034bc76bf97fc21eb05e5a6afb0e1d3b9f24aa\tcodex-rs/third_party/rama-dns-0.3.0-alpha.4/BUILD.bazel",
+          "bytes": 141,
+          "sha256": "f2ed400e8a4829464c4b9bd97110eaccc14c04bebb0f72efd6437c4509904676"
+        }
+      },
+      {
+        "path": "codex-rs/third_party/i18n-config-0.4.8/Cargo.toml",
+        "current": {
+          "tree_entry": "100644 blob a330662dd90714cb2b60db9867e0a11ff969fe67\tcodex-rs/third_party/i18n-config-0.4.8/Cargo.toml",
+          "bytes": 1572,
+          "sha256": "201849de91b6d10db6bed2c2b601e6a857bdfad91bb5e91b6be7f602cf2a3c98"
+        },
+        "source": {
+          "tree_entry": "100644 blob 7844b101636cfaa4822bb538db3421dec4f73692\tcodex-rs/third_party/i18n-config-0.4.8/Cargo.toml",
+          "bytes": 1705,
+          "sha256": "df3bbbd419db2f640068affb21732392ddef83f4f53d6df0197b0bda4ad91676"
+        }
+      },
+      {
+        "path": "codex-rs/third_party/i18n-config-0.4.8/BUILD.bazel",
+        "current": {
+          "tree_entry": "100644 blob dd531ec8d40b14e6890771df16a70fa3bf56e1dd\tcodex-rs/third_party/i18n-config-0.4.8/BUILD.bazel",
+          "bytes": 415,
+          "sha256": "39dee32c82f4e7a687553359a591efddea9157e3326903edaed1c25471ab06ef"
+        },
+        "source": {
+          "tree_entry": "100644 blob 288b7efd7faa3aa0d158001a7c9b5bd87e839c42\tcodex-rs/third_party/i18n-config-0.4.8/BUILD.bazel",
+          "bytes": 338,
+          "sha256": "4b8343b3df469539e1d3e190080cb6715cb58d2fa16299e52ca5e61de82aff21"
+        }
+      }
+    ],
+    "scope": "Exact checked-in source and lock facts. This preservation change runs no Bazel build and grants no current Rust, DNS behavior or target-platform qualification."
+  },
+  "guard": {
+    "guard_sha256": "1dc6918ae1c6a22fd1a6c632c4b10ce22c345d13f39f01c52ac22ff64e7c48f6",
+    "protected_tips": 1650,
+    "main_exclusion": "45f4d808197b04a6a68ba4b2ac3d6f0c80944573",
+    "actual_plus_original_history_outside_main": 5000,
+    "intersection": []
+  },
+  "disposition": {
+    "historical_source_preservation": true,
+    "active_test_installed": false,
+    "original_assertions_rewritten": false,
+    "original_error_preserved": true,
+    "production_dependencies_rolled_back": false,
+    "all_current_files_preserved": true,
+    "current_qualification_granted": false,
+    "original_ancestry_required_at_publication": [
+      "f469cf2d93f70a185d6a8ba9ba794314290a0273"
+    ],
+    "remote_mutations_by_review": false
+  }
+}

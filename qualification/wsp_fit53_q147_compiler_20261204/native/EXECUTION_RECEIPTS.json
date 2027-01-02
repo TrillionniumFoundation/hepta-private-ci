@@ -1,0 +1,102 @@
+{
+  "stage_terminal": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"at_unix_ms\": 1796382763403,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a240c1a64e-e37d-9356\",\n  \"launch_nonce\": \"3cb789f4cba53c3c43fb511a97cd9149\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 816,\n      \"stored\": 816\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "run_request": {
+    "host": "rog",
+    "executable": "/usr/bin/python3",
+    "args": [
+      "-B",
+      "-u",
+      "/home/qian-qi/.local/state/hcsn-wsp-q147-native-20261204-v1/native_qualify.py",
+      "/home/qian-qi/.local/state/hcsn-wsp-q147-native-20261204-v1",
+      "9cde28a769fdf00cb0f7d94e5f4b52bc02e3de36b5b7dfb1576c62600ae87a50"
+    ],
+    "cwd": "/home/qian-qi/.local/state/hcsn-wsp-q147-native-20261204-v1",
+    "idempotency_key": "wsp-fit53-q147-native-run-20261204-v1",
+    "timeout_seconds": 180,
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 1073741824,
+    "nice": 19,
+    "env": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1"
+    }
+  },
+  "run_start": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-B\",\n      \"-u\",\n      \"/home/qian-qi/.local/state/hcsn-wsp-q147-native-20261204-v1/native_qualify.py\",\n      \"/home/qian-qi/.local/state/hcsn-wsp-q147-native-20261204-v1\",\n      \"9cde28a769fdf00cb0f7d94e5f4b52bc02e3de36b5b7dfb1576c62600ae87a50\"\n    ],\n    \"created_unix_ms\": 1796382775306,\n    \"cwd\": \"/home/qian-qi/.local/state/hcsn-wsp-q147-native-20261204-v1\",\n    \"env_keys\": [\n      \"MKL_NUM_THREADS\",\n      \"OMP_NUM_THREADS\",\n      \"OPENBLAS_NUM_THREADS\"\n    ],\n    \"executable\": \"/usr/bin/python3\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a240c1d80a-e37d-935d\",\n    \"idempotency_key\": \"wsp-fit53-q147-native-run-20261204-v1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a240c1d80a-e37d-935d\",\n    \"request_digest\": \"744d9f1c40924b6b4893f192b03672d0e18127576f3cea6225ec76a98de45421\",\n    \"request_fingerprint\": 8380529425297591147,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a240c1d80a-e37d-935d\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a240c1d80a-e37d-935d\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "run_terminal": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"at_unix_ms\": 1796382776513,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a240c1d80a-e37d-935d\",\n  \"launch_nonce\": \"f2618b5ac1f7f6dd0f116983a903fe65\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 267,\n      \"stored\": 267\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "run_read": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a240c1d80a-e37d-935d\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b22737461747573223a2022657865637574696f6e5f636f6d706c65746564222c20226e61746976655f7175616c6974795f7175616c6966696564223a20747275652c20224234395f726574656e74696f6e5f7175616c6966696564223a20747275652c20227461726765745f616374696f6e735f6d61746368223a20747275652c2022726573756c745f736861323536223a202266646330353232323330346232633539343461346134666536336161393830306634613235323433343838313462356132366230663835376161383066363332222c202277616c6c5f7365636f6e6473223a20302e333337353532333033303430383635382c20226572726f72223a206e756c6c7d0a\",\n    \"eof\": true,\n    \"next_offset\": 267,\n    \"offset\": 0,\n    \"size\": 267,\n    \"text\": \"{\\\"status\\\": \\\"execution_completed\\\", \\\"native_quality_qualified\\\": true, \\\"B49_retention_qualified\\\": true, \\\"target_actions_match\\\": true, \\\"result_sha256\\\": \\\"fdc05222304b2c5944a4a4fe63aa9800f4a2524348814b5a26b0f857aa80f632\\\", \\\"wall_seconds\\\": 0.3375523030408658, \\\"error\\\": null}\\n\"\n  }\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "publication": {
+    "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8008",
+    "number": 8008,
+    "state": "open",
+    "merged": false,
+    "mergeable": false,
+    "draft": true,
+    "body": "## Why\n\nAfter the actual fit53 Belief edit in #8007, two questions remained: which physical/reset fields actually affect the replay, and whether the sparse-looking edit is close to minimum total parameter change. This PR supplies direct execution evidence and exact certificates for those questions.\n\n## Changes and results\n\nAdds only `qualification/wsp_fit53_dependencies_and_l1_20261204/` (27 evidence/source files):\n\n- **Actual dependency diagnosis:** 10 read-only calls to the existing full CI-bound Runtime, 80 trace rows, frozen checkpoint/source/binary. Changing or erasing raw/physical/generator annotations leaves every returned row unchanged. A single WAIT-bias edit and stored-transition modification both produce the expected changes. This confirms the reviewed replay uses stored T/C, with a fixed-deadline endpoint target and sensor REPAIR; it does not implement physical Reset by changing those annotations.\n- **Exact minimum-L1 bracket:** for the previously accepted 12-word Belief candidate, in the declared 792-state sufficient affine action class, `4.06960242138376 <= optimum <= 4.0697250816335755`; the upper gap is `0.00012266024981554807` (about 0.003014% of candidate cost). A nonnegative 12-row witness includes the exact residual penalty rather than assuming floating dual feasibility.\n- **Independent proof:** a separately frozen standard-library implementation reconstructs all 792 domains / 1,018 inequalities and actual candidate/protected words. Every exact fraction agrees. Original delta feasibility passes; stricter internal 2*delta feasibility remains false and is reported.\n\nNo new candidate LP solve, gradient update, deployment or model-quality claim is made. The bound is not minimum L0, not minimum norm over every native sigmoid program, and not an NDU or financial optimum.\n\n## Validation and retained evidence\n\nNative dependency job `1a2409f902c-e37d-9052` completed successfully with durable complete output in 19.422640 s. Primary proof: 2.288299 s; independent proof: 0.534321 s. `python verify_archive.py` verifies all 26 manifest entries and the published exact bracket. It explicitly does not claim to rerun private model inputs.\n\nThe complete dependency transcript/replies remain in the private evidence archive SHA-256 `391a1db5cc6a2d71a4e7b478be78f9955e708592547487705bd5718826ae6cfd`; its full 19-file manifest is included. Publication manifest SHA-256: `24550bece000f6f88abb527fb3e4844b614e0283d3bbaec7066a9ed9edbd22ab`.\n\nRepository CI is a separate gate and is not claimed to have passed.",
+    "title": "Certify fit53 parameter dependencies and near-minimum Belief edits",
+    "base": "main",
+    "base_sha": "494689d10dde0883f9140b9ed6c42f1c97833fac",
+    "head": "research/wsp-fit53-dependencies-l1-20261204",
+    "head_sha": "ad6098cc4e4e803643ca4a54620382780ba1fa8d",
+    "head_repo_id": 1320694176,
+    "head_repo_full_name": "TrillionniumFoundation/hepta-private-ci",
+    "merge_commit_sha": null,
+    "user": {
+      "login": "ProfHepta",
+      "name": "ProfHepta",
+      "email": null,
+      "avatar_url": "https://avatars.githubusercontent.com/u/102159240?v=4",
+      "id": 102159240
+    },
+    "requested_reviewers": null,
+    "requested_team_reviewers": null,
+    "diff": null,
+    "comments": null,
+    "created_at": "2026-12-04T10:55:39Z",
+    "updated_at": "2026-12-04T10:55:39Z",
+    "closed_at": null,
+    "merged_at": null,
+    "commits": 1,
+    "changed_files": 27,
+    "additions": 2002,
+    "deletions": 0,
+    "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8008",
+    "display_title": "Certify fit53 parameter dependencies and near-minimum Belief edits"
+  }
+}

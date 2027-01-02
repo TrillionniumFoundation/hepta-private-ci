@@ -36,8 +36,12 @@ pub(crate) fn write_atomic(
 /// Unix synchronizes the parent directory; Windows uses write-through replace.
 pub(crate) fn publish_at(staging: &Path, destination: &Path, component: &str) -> io::Result<()> {
     validate_parent(staging, destination)?;
-    publish_same_directory(staging, destination, component)
+    publish_same_directory(staging, destination, component)?;
+    crate::durability::check(component, "publication_ack")
 }
+
+// The qualification hook observes a lost acknowledgment only after the
+// original platform publication and directory acknowledgment succeeded.
 
 /// Keep publication order while letting the journal's admitted owner obtain
 /// the parent-directory acknowledgement on its borrowed descriptor.
@@ -49,7 +53,8 @@ pub(crate) fn publish_at_with_sync(
     sync: impl FnOnce(&std::fs::File) -> io::Result<()>,
 ) -> io::Result<()> {
     validate_parent(staging, destination)?;
-    publish_same_directory_with_sync(staging, destination, component, sync)
+    publish_same_directory_with_sync(staging, destination, component, sync)?;
+    crate::durability::check(component, "publication_ack")
 }
 
 fn validate_parent(staging: &Path, destination: &Path) -> io::Result<()> {

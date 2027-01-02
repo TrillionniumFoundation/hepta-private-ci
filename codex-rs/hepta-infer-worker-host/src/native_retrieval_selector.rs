@@ -16,23 +16,29 @@ use super::AgentdClient;
 use super::AppServerModelDriver;
 use super::Digest32;
 use super::DurableInferenceControl;
+use super::NativeRunControl;
 use super::Result;
 
 pub(super) async fn retain_acknowledged_selector(
     owner: &AgentdClient,
-    control: &mut DurableInferenceControl,
-    token: &NativePreEffectAbortToken,
+    control: &mut NativeRunControl<'_>,
+    token: NativePreEffectAbortToken,
     snapshot: &CognitiveContextSnapshot,
-) -> Result<Option<Digest32>> {
-    let acknowledgment = owner.acknowledge_cognitive_context_v1(snapshot).await?;
-    let selector = validated_selector(snapshot, acknowledgment)?;
-    selector
-        .map(|selector| {
-            control
+) -> Result<(NativePreEffectAbortToken, Result<Option<Digest32>>)> {
+    let selector = match owner.acknowledge_cognitive_context_v1(snapshot).await {
+        Ok(acknowledgment) => validated_selector(snapshot, acknowledgment),
+        Err(error) => Err(error.into()),
+    };
+    match selector {
+        Ok(Some(selector)) => {
+            let (token, retained) = control
                 .retain_native_retrieval_selector(token, native_selector(selector))
-                .map_err(Into::into)
-        })
-        .transpose()
+                .await?;
+            Ok((token, retained.map(Some)))
+        }
+        Ok(None) => Ok((token, Ok(None))),
+        Err(error) => Ok((token, Err(error))),
+    }
 }
 
 /// The explicit typed retrieval route already retained its original assignment

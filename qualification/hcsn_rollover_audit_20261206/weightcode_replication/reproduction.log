@@ -1,0 +1,14 @@
+{"seconds": 0.31855457200072124, "message": "[1/4] Network, session record and program from Hugging Face -> /tmp/hepta-research-2eed5e685605/weightcode_scan_work/downloads/hf"}
+{"seconds": 0.3283698680024827, "message": "[2/4] SCAN text files from github.com/brendenlake/SCAN at c4b756c; rebuilding the paper's test split"}
+{"seconds": 1.0847963220003294, "message": "[3/4] Rerunning the program s9be29c2c302e4daa/final/ on the network (no language model)"}
+{"seconds": 67.43903215300088, "message": "[4/4] Reading both networks on the held-out test commands (2,568 new, 1,000 old)"}
+{"seconds": 97.69807543700153, "message": ""}
+{"seconds": 97.69819934500265, "message": "  SCAN: a rule becomes a capability (Figure 1b, left)"}
+{"seconds": 97.69866630000251, "message": "  Exact match on held-out test commands      before    after"}
+{"seconds": 97.69872167400172, "message": "    new commands with 'jump' (2,568)          0.0%    99.8%"}
+{"seconds": 97.69875069699992, "message": "    old commands (1,000)                     99.6%    99.6%"}
+{"seconds": 97.69878005200007, "message": "  Weights changed: 257 of 803,975"}
+{"seconds": 97.69879318200037, "message": "  Rebuilt network identical to the published one: yes (sha256 6c9bc3bdaf34)"}
+{"seconds": 97.69880624100188, "message": "  Paper: +99.81 pt on new commands, +0.00 pt on old ones, 257 weights changed -> reproduced exactly"}
+{"seconds": 97.69883446400127, "message": "Record: /tmp/hepta-research-2eed5e685605/weightcode_scan_work/runs/20261207T003500.764307Z/result.json"}
+{"seconds": 97.70068552000157, "message": "OSError: [Errno 28] No space left on device\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/workspace/scratch/2eed5e685605/hepta-private-ci/qualification/hcsn_rollover_audit_20261206/weightcode_replication/reproduce_scan.py\", line 159, in main\n    (args.output_dir / \"official_result.json\").write_text(json.dumps(summary, indent=2) + \"\\n\")\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py\", line 1047, in write_text\n    with self.open(mode='w', encoding=encoding, errors=errors, newline=newline) as f:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nOSError: [Errno 28] No space left on device\n"}

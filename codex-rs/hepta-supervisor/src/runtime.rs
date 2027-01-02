@@ -18,6 +18,7 @@ use crate::SupervisorError;
 use crate::SupervisorEvent;
 use crate::SupervisorEventKind;
 use crate::lease::MatrixProcessLeaseRemoval;
+use crate::lease::ProcessLease;
 use crate::lease::ProcessLeaseRemoval;
 use crate::release_transaction::DurableReleaseTransaction;
 use crate::signed_intent::SignedSupervisorIntent;
@@ -42,6 +43,10 @@ pub(crate) struct AgentRuntime<P> {
     pub phase: RuntimePhase,
     pub healthy: bool,
     pub fenced: bool,
+    #[cfg(unix)]
+    pub pending_exit: Option<crate::process_exit_settlement::PendingExit>,
+    #[cfg(unix)]
+    pub pending_launch_ack: bool,
 }
 
 #[derive(Clone, Copy, Debug)]
@@ -84,6 +89,8 @@ pub(crate) struct MatrixCompanionSlot<P> {
     /// Consumed terminal observation retained until exact lease cleanup completes.
     pub observed_exit: Option<ProcessExit>,
     pub exit_lease_removal: Option<MatrixProcessLeaseRemoval>,
+    /// Earliest requested stop budget, retained while its signal is unacknowledged.
+    pub pending_stop_deadline: Option<Instant>,
     pub configured: bool,
     pub degraded: bool,
     pub restart_attempt: u32,
@@ -93,6 +100,10 @@ pub(crate) struct MatrixCompanionSlot<P> {
     pub restart_after_exit: bool,
     pub restart_exhausted: bool,
     pub last_error: Option<String>,
+    /// ACK of this slot's empty Matrix projection, not the main budget or
+    /// current file identity. A recovered slot must obtain its own ACK.
+    #[cfg(unix)]
+    pub empty_restart_budget_ack: Option<ReleaseId>,
 }
 
 impl<P> MatrixCompanionSlot<P> {
@@ -101,6 +112,7 @@ impl<P> MatrixCompanionSlot<P> {
             runtime: None,
             observed_exit: None,
             exit_lease_removal: None,
+            pending_stop_deadline: None,
             configured: false,
             degraded: false,
             restart_attempt: 0,
@@ -110,6 +122,8 @@ impl<P> MatrixCompanionSlot<P> {
             restart_after_exit: false,
             restart_exhausted: false,
             last_error: None,
+            #[cfg(unix)]
+            empty_restart_budget_ack: None,
         }
     }
 }
@@ -150,6 +164,14 @@ impl<T> BoundedQueue<T> {
     }
 }
 
+/// The exact owned replacement and canonical claim whose completion ACK failed.
+/// This grants no process authority and cannot be reconstructed from lease absence.
+pub(crate) struct OwnedRestartCompletion {
+    pub lease: ProcessLease,
+    pub attempt: u32,
+    pub window_started_unix_ms: u64,
+}
+
 pub(crate) struct AgentSlot<P> {
     pub runtime: Option<AgentRuntime<P>>,
     /// Exact terminal observation retained until lease and lifecycle cleanup finish.
@@ -162,12 +184,17 @@ pub(crate) struct AgentSlot<P> {
     pub observed_exit_restart_fault: Option<SupervisorError>,
     pub matrix: MatrixCompanionSlot<P>,
     pub deferred_agent_action: Option<DeferredAgentAction>,
+    pub pending_control: Option<crate::control::pending::PendingControl>,
     pub last_command: Option<AgentCommand>,
     pub restart_pending: bool,
+    pub owned_restart_completion: Option<OwnedRestartCompletion>,
     pub restart_not_before: Option<Instant>,
     pub restart_attempt: u32,
     pub restart_retry_at: Option<Instant>,
     pub restart_after_exit: bool,
+    /// Last main-process exhaustion observed by this owner. Restart authority
+    /// remains in the canonical durable budget, never this observation flag.
+    pub restart_exhausted: bool,
     pub active_release: Option<AgentRelease>,
     pub previous_release: Option<AgentRelease>,
     pub release_change: Option<ReleaseChange>,
@@ -194,12 +221,15 @@ impl<P> AgentSlot<P> {
             observed_exit_restart_fault: None,
             matrix: MatrixCompanionSlot::new(),
             deferred_agent_action: None,
+            pending_control: None,
             last_command: None,
             restart_pending: false,
+            owned_restart_completion: None,
             restart_not_before: None,
             restart_attempt: 0,
             restart_retry_at: None,
             restart_after_exit: false,
+            restart_exhausted: false,
             active_release: None,
             previous_release: None,
             release_change: None,

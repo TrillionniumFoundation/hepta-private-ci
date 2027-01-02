@@ -116,7 +116,7 @@ impl LedgerWriter {
                 "input reservation owner or trust",
             ));
         }
-        let verified = self.trust.verifier().verify(
+        let verified = self.verify_current_evidence(
             LearningEvidenceRoleV1::Generator,
             evidence,
             &payload,

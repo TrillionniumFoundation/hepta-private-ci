@@ -119,7 +119,9 @@ impl MemoryCellArtifactV1 {
         let weights = bytes[HEADER_BYTES..].to_vec();
         #[cfg(not(feature = "hia-native"))]
         let weights = bytes[HEADER_BYTES..]
-            .chunks_exact(2)
+            .as_chunks::<2>()
+            .0
+            .iter()
             .map(|pair| i16::from_le_bytes([pair[0], pair[1]]))
             .collect();
         Ok(Self {

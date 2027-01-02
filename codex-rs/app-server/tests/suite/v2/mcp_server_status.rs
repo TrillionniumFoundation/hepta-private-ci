@@ -91,7 +91,7 @@ async fn oauth_login_uses_http_headers_helper() -> Result<()> {
         .mount(&oauth)
         .await;
 
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let helper_command = if cfg!(windows) {
         r#"echo {"X-Gateway":"gateway-token"}"#
     } else {
@@ -160,7 +160,7 @@ async fn oauth_login_uses_http_headers_helper() -> Result<()> {
 async fn oauth_login_rejects_servers_disabled_by_managed_requirements(
     with_headers_helper: bool,
 ) -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let marker = codex_home.path().join("helper-ran");
     let helper = with_headers_helper
         .then(|| toml::Value::String(format!("echo invoked > \"{}\"", marker.display())))
@@ -327,7 +327,7 @@ async fn oauth_login_automatically_selects_callback_specific_cimd_without_metada
         let _ = axum::serve(listener, oauth_server).await;
     });
 
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     mock_responses_config(&responses_server.uri())
         .with_extra_config(&format!(
             "mcp_oauth_credentials_store = \"file\"\n[mcp_servers.cimd]\nurl = \"{base_url}/mcp\""
@@ -439,7 +439,7 @@ async fn oauth_login_automatically_selects_callback_specific_cimd_without_metada
 async fn mcp_server_status_list_returns_raw_server_and_tool_names() -> Result<()> {
     let server = create_mock_responses_server_sequence_unchecked(Vec::new()).await;
     let (mcp_server_url, mcp_server_handle) = start_mcp_server("look-up.raw").await?;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     mock_responses_config(&server.uri())
         .with_extra_config(&format!(
             "[mcp_servers.some-server]\nurl = \"{mcp_server_url}/mcp\""
@@ -498,7 +498,7 @@ async fn mcp_server_status_list_returns_raw_server_and_tool_names() -> Result<()
 async fn mcp_server_status_list_waits_for_live_stdio_metadata_before_using_cached_tools()
 -> Result<()> {
     let server = create_mock_responses_server_sequence_unchecked(Vec::new()).await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let barrier_file = codex_home.path().join("allow-initialize");
     let pid_file = codex_home.path().join("mcp.pid");
     std::fs::write(&barrier_file, "ready")?;
@@ -571,7 +571,7 @@ MCP_TEST_PID_FILE = {}
 async fn mcp_server_status_list_uses_thread_project_local_config() -> Result<()> {
     let server = create_mock_responses_server_sequence_unchecked(Vec::new()).await;
     let (mcp_server_url, mcp_server_handle) = start_mcp_server("project_lookup").await?;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let workspace = TempDir::new()?;
     mock_responses_config(&server.uri()).write(codex_home.path())?;
     std::fs::create_dir_all(workspace.path().join(".git"))?;
@@ -645,7 +645,7 @@ url = "{mcp_server_url}/mcp"
 async fn mcp_server_status_list_reports_thread_runtime_connections() -> Result<()> {
     let server = create_mock_responses_server_sequence_unchecked(Vec::new()).await;
     let (mcp_server_url, mcp_server_handle) = start_mcp_server("lookup").await?;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     mock_responses_config(&server.uri())
         .with_extra_config(&format!(
             "[mcp_servers.connected]\nurl = \"{mcp_server_url}/mcp\"\n\
@@ -752,7 +752,7 @@ async fn mcp_server_status_list_reports_disconnected_stdio_transport() -> Result
         "the stdio executable and shutdown marker are host-local"
     );
     let server = create_mock_responses_server_sequence_unchecked(Vec::new()).await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let exit_file = codex_home.path().join("exit-mcp-server");
     mock_responses_config(&server.uri())
         .with_extra_config(&format!(
@@ -907,7 +907,7 @@ impl ServerHandler for SlowInventoryServer {
 async fn mcp_server_status_list_tools_and_auth_only_skips_slow_inventory_calls() -> Result<()> {
     let server = create_mock_responses_server_sequence_unchecked(Vec::new()).await;
     let (mcp_server_url, mcp_server_handle) = start_slow_inventory_mcp_server("lookup").await?;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     mock_responses_config(&server.uri())
         .with_extra_config(&format!(
             "[mcp_servers.some-server]\nurl = \"{mcp_server_url}/mcp\""
@@ -954,7 +954,7 @@ async fn mcp_server_status_list_keeps_tools_for_sanitized_name_collisions() -> R
     let (dash_server_url, dash_server_handle) = start_mcp_server("dash_lookup").await?;
     let (underscore_server_url, underscore_server_handle) =
         start_mcp_server("underscore_lookup").await?;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     mock_responses_config(&server.uri())
         .with_extra_config(&format!(
             r#"[mcp_servers.some-server]

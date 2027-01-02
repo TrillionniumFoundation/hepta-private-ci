@@ -41,7 +41,7 @@
       "nativeSymbol": "pub(crate) async fn thread_start(",
       "sourcePath": "codex-rs/app-server/src/request_processors/thread_processor.rs",
       "sourcePathExists": true,
-      "sourceBlob": "5d5f5167f74069236a40de2ff535d577361f034e"
+      "sourceBlob": "053e1b0f1395f99d9b0f830bc7d34363f8074af2"
     },
     {
       "designOperation": "submit_turn",
@@ -56,27 +56,37 @@
         {
           "path": "codex-rs/core/src/client.rs",
           "symbol": "fn build_responses_request(",
-          "role": "supporting_algorithm"
+          "role": "supporting_algorithm",
+          "buildTarget": "codex-core",
+          "ownerModule": "runtime.codex"
         },
         {
           "path": "codex-rs/core/src/client_hosted_configuration.rs",
           "symbol": "pub(super) fn hosted_configuration_for_attempt(",
-          "role": "supporting_algorithm"
+          "role": "supporting_algorithm",
+          "buildTarget": "codex-core",
+          "ownerModule": "runtime.codex"
         },
         {
           "path": "codex-rs/ext/extension-api/src/hosted_model_configuration.rs",
           "symbol": "pub fn revalidate_for_request(",
-          "role": "supporting_algorithm"
+          "role": "supporting_algorithm",
+          "buildTarget": "codex-extension-api",
+          "ownerModule": "runtime.codex"
         },
         {
           "path": "codex-rs/codex-api/src/endpoint/session.rs",
           "symbol": "async fn stream_encoded_json_with_retry_mode<C>(",
-          "role": "supporting_algorithm"
+          "role": "supporting_algorithm",
+          "buildTarget": "codex-api",
+          "ownerModule": "runtime.codex"
         },
         {
           "path": "codex-rs/codex-api/src/endpoint/responses_websocket.rs",
           "symbol": "async fn send_websocket_request(",
-          "role": "supporting_algorithm"
+          "role": "supporting_algorithm",
+          "buildTarget": "codex-api",
+          "ownerModule": "runtime.codex"
         }
       ],
       "tests": [
@@ -85,9 +95,21 @@
           "kind": "product_protocol_integration",
           "command": "just test -p codex-app-server --test all turn_start"
         },
-        "codex-rs/core/src/client_hosted_configuration_tests.rs",
-        "codex-rs/codex-api/src/endpoint/responses_dispatch_guard_tests.rs",
-        "codex-rs/codex-api/src/endpoint/responses_websocket_dispatch_tests.rs"
+        {
+          "path": "codex-rs/core/src/client_hosted_configuration_tests.rs",
+          "command": "just test --locked -p codex-core --lib",
+          "workingDirectory": "codex-rs"
+        },
+        {
+          "path": "codex-rs/codex-api/src/endpoint/responses_dispatch_guard_tests.rs",
+          "command": "just test --locked -p codex-api --lib",
+          "workingDirectory": "codex-rs"
+        },
+        {
+          "path": "codex-rs/codex-api/src/endpoint/responses_websocket_dispatch_tests.rs",
+          "command": "just test --locked -p codex-api --lib",
+          "workingDirectory": "codex-rs"
+        }
       ],
       "sourceSemantics": "Admits a turn through the single App Server execution path. The actual ModelClient builds an observation from the selected model and provider configuration, base instructions, tools and request purpose. Owner incarnation distinguishes replacement and ABA changes. The original observation is retained through Memory contribution and asynchronous request preparation. The HTTP retry path and WebSocket physical send path revalidate it at final use, including the actual queued WebSocket pump. This is a hosted configuration observation; the exact tokenizer, model-role match, final serializer profile and full Context CURRENT projection remain separate required inputs.",
       "operation": "submit_turn",
@@ -346,11 +368,11 @@
   "sourceObjects": [
     {
       "path": "codex-rs/app-server",
-      "object": "28d2f7d3d6f7542f700cb7cc97b5162c84782fcb"
+      "object": "acd42db8b30d9d48c91dad72f04c9c114e884f6f"
     },
     {
       "path": "codex-rs/app-server/src/request_processors/thread_processor.rs",
-      "object": "5d5f5167f74069236a40de2ff535d577361f034e"
+      "object": "053e1b0f1395f99d9b0f830bc7d34363f8074af2"
     },
     {
       "path": "codex-rs/app-server/src/request_processors/turn_processor.rs",
@@ -358,11 +380,11 @@
     },
     {
       "path": "codex-rs/app-server/tests/suite/v2/thread_start.rs",
-      "object": "f58a7cbc0a748d1bfd3a4d010e89f7eefb14b10f"
+      "object": "0d69411b39eb9f52bb002247fb4a8100942b3a32"
     },
     {
       "path": "codex-rs/app-server/tests/suite/v2/turn_start.rs",
-      "object": "7cf967f0670c8d5b5e258e839e7a1f7a85833c00"
+      "object": "c8d79536fe9ded9e434f33aa281903643456b389"
     },
     {
       "path": "codex-rs/codex-api/src/endpoint/responses_dispatch_guard_tests.rs",
@@ -370,7 +392,7 @@
     },
     {
       "path": "codex-rs/codex-api/src/endpoint/responses_websocket.rs",
-      "object": "cffc6ef886092912942eb825e03fc5763029d9ad"
+      "object": "38c68cce2388250f529d3e8cfcdbaffe9d0d79ea"
     },
     {
       "path": "codex-rs/codex-api/src/endpoint/responses_websocket_dispatch_tests.rs",
@@ -386,7 +408,7 @@
     },
     {
       "path": "codex-rs/core/src/client.rs",
-      "object": "cf06e7f761e866b617eb716360f82cc226257fb0"
+      "object": "415e04b527a4ad083e28a088ec857864e404308d"
     },
     {
       "path": "codex-rs/core/src/client_hosted_configuration.rs",
@@ -398,11 +420,11 @@
     },
     {
       "path": "codex-rs/core/src/codex_thread.rs",
-      "object": "2db7a5256d94eff7a5bb7a6221ba9159810346fd"
+      "object": "63fa4136e56b23e7246c859f6177b8712d2923c4"
     },
     {
       "path": "codex-rs/core/src/tools/executed_tool_calls_tests.rs",
-      "object": "c266d7c39056e632333bf30863a6c9f2dfcc2cb9"
+      "object": "5f6000efaf34116e40abae14797df8fac30e4824"
     },
     {
       "path": "codex-rs/core/src/tools/router.rs",
@@ -414,11 +436,11 @@
     },
     {
       "path": "codex-rs/hepta-agentd/src/app_runtime.rs",
-      "object": "c8c1eb33cbcb42d870ee7a616bf3057d2b6ca0f8"
+      "object": "1bde8a6c35f428eeffa7d385d00f3c1278770301"
     },
     {
       "path": "codex-rs/hepta-codex-adapter",
-      "object": "95261b1315296f74485dbc3917974c699619c452"
+      "object": "ef2d62bb96c5c9e8e6eee4505e91176071122385"
     },
     {
       "path": "docs/modules/runtime.codex/TECHNICAL.md",
@@ -427,8 +449,8 @@
   ],
   "mappingSourceIdentityMode": "exact_blob",
   "observedAtHead": {
-    "commit": "e2c6868aecb0c80bca85c475fa89481f8cf5feb5",
-    "tree": "f2072592375600cc0a9c3f46cfb3d521e1b9ef7b"
+    "commit": "eb77f76c1bd339ef7bb7000535f3c589aeca35d6",
+    "tree": "7b949be936726edcf30b3e8ef41159ad6cc3484d"
   },
   "observedSourcePaths": [
     "codex-rs/app-server",

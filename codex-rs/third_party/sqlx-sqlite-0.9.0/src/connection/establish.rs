@@ -39,6 +39,7 @@ pub struct EstablishParams {
     statement_cache_capacity: usize,
     log_settings: LogSettings,
     connection_observer: Option<Arc<dyn SqliteConnectionObserver>>,
+    lifetime_guards: Vec<crate::options::ConnectionLifetimeGuard>,
     #[cfg(feature = "load-extension")]
     extensions: IndexMap<CString, Option<CString>>,
     pub(crate) thread_name: String,
@@ -158,6 +159,7 @@ impl EstablishParams {
             statement_cache_capacity: options.statement_cache_capacity,
             log_settings: options.log_settings.clone(),
             connection_observer: options.connection_observer.clone(),
+            lifetime_guards: options.lifetime_guards.clone(),
             #[cfg(feature = "load-extension")]
             extensions,
             thread_name: (options.thread_name)(thread_id as u64),
@@ -172,6 +174,7 @@ impl EstablishParams {
             &self.filename,
             self.open_flags,
             self.connection_observer.as_deref(),
+            self.lifetime_guards.clone(),
         )?;
 
         #[cfg(feature = "load-extension")]

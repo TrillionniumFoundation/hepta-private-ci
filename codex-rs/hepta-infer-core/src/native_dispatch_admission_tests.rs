@@ -450,16 +450,19 @@ fn missing_record_reserved_state_and_capacity_keep_their_original_priority() {
     reject(/*kind*/ 0, &mut invalid);
     let before = snapshot(&control);
     let records = control.native.records.clone();
-    let limit = super::super::super::MAX_JOURNAL_BYTES
-        - 2 * super::super::super::MAX_JOURNAL_LINE_BYTES as u64;
-    control.journal_bytes = limit + 1;
+    let reserved = control.all_reserved_bytes().unwrap();
+    let funded_limit = super::super::super::MAX_JOURNAL_BYTES - reserved;
+    let unreserved_limit = funded_limit - super::super::COMPACTION_HEADROOM_BYTES;
+    // Above the fully funded boundary, neither a missing identity nor an
+    // existing reservation can use another responsibility's bytes.
+    control.journal_bytes = funded_limit + 1;
     for id in ["missing", REQUEST_ID] {
         assert_eq!(
             control.dispatch_native(id, invalid.clone()),
             Err(Error::CapacityExceeded)
         );
     }
-    control.journal_bytes = limit;
+    control.journal_bytes = unreserved_limit;
     assert_eq!(
         control.dispatch_native("missing", invalid.clone()),
         Err(Error::RequestNotFound)
@@ -468,6 +471,33 @@ fn missing_record_reserved_state_and_capacity_keep_their_original_priority() {
         control.dispatch_native(REQUEST_ID, invalid.clone()),
         Err(expected(/*kind*/ 0))
     );
+    // A missing record still needs the original dispatch allowance. An
+    // accepted Reserved record already owns that allowance, so pure validation
+    // remains reachable all the way to its exact funded boundary.
+    control.journal_bytes = unreserved_limit + 1;
+    assert_eq!(
+        control.dispatch_native("missing", invalid.clone()),
+        Err(Error::CapacityExceeded)
+    );
+    for journal_bytes in [unreserved_limit + 1, funded_limit] {
+        control.journal_bytes = journal_bytes;
+        assert_eq!(
+            control.dispatch_native(REQUEST_ID, invalid.clone()),
+            Err(expected(/*kind*/ 0))
+        );
+        assert_eq!(control.native.records, records);
+        assert_eq!(control.all_reserved_bytes().unwrap(), reserved);
+        assert_eq!(control.journal_bytes, journal_bytes);
+        assert_eq!(snapshot(&control), before);
+        assert!(!control.poisoned);
+    }
+    control.journal_bytes = u64::MAX;
+    assert_eq!(
+        control.dispatch_native(REQUEST_ID, invalid.clone()),
+        Err(Error::ArithmeticOverflow)
+    );
+    assert_eq!(control.native.records, records);
+    assert_eq!(snapshot(&control), before);
     control.journal_bytes = before.len() as u64;
     assert_eq!(control.native.records, records);
     assert_eq!(snapshot(&control), before);
@@ -497,7 +527,10 @@ fn missing_record_reserved_state_and_capacity_keep_their_original_priority() {
         control.dispatch_native(REQUEST_ID, invalid.clone()),
         Err(Error::InvalidTransition)
     );
-    control.journal_bytes = limit + 1;
+    let unreserved_limit = super::super::super::MAX_JOURNAL_BYTES
+        - super::super::COMPACTION_HEADROOM_BYTES
+        - control.all_reserved_bytes().unwrap();
+    control.journal_bytes = unreserved_limit + 1;
     assert_eq!(
         control.dispatch_native(REQUEST_ID, invalid),
         Err(Error::CapacityExceeded)

@@ -497,6 +497,8 @@ impl ExecServerClient {
             .stderr(Stdio::piped())
             .spawn()
             .map_err(ExecServerError::Spawn)?;
+        #[cfg(all(test, not(windows)))]
+        crate::client::stdio_initialization_phases::record_spawn_returned(child.id());
 
         let stdin = child.stdin.take().ok_or_else(|| {
             ExecServerError::Protocol("spawned exec-server command has no stdin".to_string())

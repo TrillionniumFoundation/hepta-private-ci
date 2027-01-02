@@ -46,6 +46,9 @@ class LaneAFoundationTruthTests(unittest.TestCase):
             (entry["module"], entry["summary"])
             for entry in self.capability_map["entries"]
         ]
+        self.assertEqual(
+            self.capability_map["entryCount"], len(self.capability_map["entries"])
+        )
         mapped.extend(
             ("kernel.operations", entry["summary"])
             for entry in self.operations_capability_map["entries"]
@@ -215,7 +218,27 @@ class LaneAFoundationTruthTests(unittest.TestCase):
         self.assertIn('begin_with("BEGIN IMMEDIATE")', store)
         self.assertIn("recover_expired_leases_tx", store)
         self.assertIn("authority.claim(signed, &binding)?", store)
-        self.assertIn(".with_verified_use(token, &self.binding", store)
+        dispatch = (
+            ROOT / "codex-rs/hepta-operations/src/durable_dispatch.rs"
+        ).read_text(encoding="utf-8")
+        self.assertIn('#[path = "durable_dispatch.rs"]', store)
+        self.assertIn(
+            "self.execute_authorized_in_transaction(authorized, effect)", store
+        )
+        for guard in (
+            "Arc::ptr_eq(&self.dispatch_owner, &authorized.dispatch_owner)",
+            'begin_with("BEGIN IMMEDIATE")',
+            "require_current_lease(&mut tx, &claim, now_millis()?)",
+            "operation.intent != claim.intent || operation.writer_fence != claim.fence",
+            "operation.state != DurableOperationState::Dispatching",
+            "authority.with_dispatch_boundary(token, &authorized.binding, || {",
+            "validate_claim_snapshot(&status, &claim, admitted_at)?",
+            "effect(&operation.intent)",
+            "DurableOperationError::DispatchCleanup",
+            "tx.commit().await.map_err(sqlx_error)?",
+        ):
+            with self.subTest(guard=guard):
+                self.assertIn(guard, dispatch)
         self.assertIn(
             "crash_after_dispatch_admission_recovers_as_indeterminate_not_retryable",
             tests,
@@ -241,10 +264,27 @@ class LaneAFoundationTruthTests(unittest.TestCase):
         self.assertEqual(registry["lane"], "LANE-A-FOUNDATION")
         self.assertEqual(registry["authority"], "none")
         self.assertEqual(
-            [row["module"] for row in registry["protocols"]],
-            verify.EXPECTED_MODULES,
+            [(row["module"], row["protocolId"]) for row in registry["protocols"]],
+            [
+                ("platform.types", "hepta.platform.types.primitives.v1"),
+                ("platform.wire", "hepta.platform.wire.versioned-envelope.v2"),
+                ("kernel.authority", "hepta.kernel.authority.final-use.v1"),
+                (
+                    "kernel.operations",
+                    "hepta.kernel.operations.durable-ledger-outbox.v1",
+                ),
+                ("kernel.operations", "hepta.kernel.operations.durable-owner.v1"),
+                ("kernel.evidence", "hepta.kernel.evidence.sqlite-lineage.v1"),
+                ("auth.authbus", "hepta.authbus.signed-message.v1"),
+                ("secrets.heptabao", "hepta.secrets.heptabao.kv-v2-read.v1"),
+            ],
         )
-        self.assertEqual(len(registry["protocols"]), 7)
+        self.assertEqual(len(registry["protocols"]), 8)
+        self.assertEqual(
+            {row["module"] for row in registry["protocols"]},
+            set(verify.EXPECTED_MODULES),
+        )
+        self.assertEqual(len({row["module"] for row in registry["protocols"]}), 7)
         for row in registry["protocols"]:
             self.assertTrue(row["protocolId"].startswith("hepta."))
             self.assertTrue(row["source"])
@@ -258,6 +298,53 @@ class LaneAFoundationTruthTests(unittest.TestCase):
             operations["legacyProtocolId"],
             "hepta.kernel.operations.reference-model.v1",
         )
+
+        self.assertEqual(
+            operations["kind"],
+            "sqlite_durable_operation_ledger_and_transactional_outbox",
+        )
+        self.assertEqual(
+            operations["source"],
+            [
+                "codex-rs/hepta-operations/src/durable_model.rs",
+                "codex-rs/hepta-operations/src/durable_store.rs",
+                "codex-rs/hepta-operations/src/durable_dispatch.rs",
+                "codex-rs/hepta-operations/src/dispatcher.rs",
+                "codex-rs/hepta-operations/src/destination_dedupe.rs",
+                "codex-rs/hepta-operations/migrations/0001_durable_operations.sql",
+            ],
+        )
+        for invariant in (
+            "operation intent and source outbox are co-committed in one BEGIN IMMEDIATE transaction",
+            "a real non-serializable kernel.authority final-use token is consumed immediately around effect entry",
+            "source implementation does not grant product activation operator acceptance promotion or release",
+        ):
+            self.assertIn(invariant, operations["invariants"])
+        product_operations = registry["protocols"][4]
+        self.assertEqual(
+            product_operations["protocolId"],
+            "hepta.kernel.operations.durable-owner.v1",
+        )
+        self.assertEqual(
+            product_operations["kind"],
+            "sqlite_durable_operation_outbox_and_reconciliation",
+        )
+        self.assertEqual(
+            product_operations["source"],
+            [
+                "codex-rs/hepta-operations/src/model.rs",
+                "codex-rs/hepta-memory/migrations/0011_kernel_operations.sql",
+                "codex-rs/hepta-memory/migrations/0012_kernel_operation_dispatch_claims.sql",
+                "codex-rs/hepta-memory/src/production_writer.rs",
+                "codex-rs/hepta-memory/src/production_cognitive_source_target.rs",
+            ],
+        )
+        for invariant in (
+            "OperationIntentV1 semantic digest binds operation subject destination payload scope policy generation and optional predecessor",
+            "dispatch request carries full semantic digest and predecessor expectation to the destination",
+            "transport acknowledgement is not terminality and lost acknowledgement reconciles through an independent destination observer",
+        ):
+            self.assertIn(invariant, product_operations["invariants"])
 
     def test_native_observation_manifest_binds_current_candidate_blobs(self) -> None:
         bindings = json.loads(
@@ -293,6 +380,218 @@ class LaneAFoundationTruthTests(unittest.TestCase):
             data = (ROOT / observed["path"]).read_bytes()
             self.assertEqual(observed["blobSha"], verify.git_blob_sha(data))
             self.assertEqual(observed["historicalBlobSha"], historical["blobSha"])
+
+
+class LaneASourceBoundaryRegressionTests(unittest.TestCase):
+    """Exercise the original source gate against current owner/type boundaries."""
+
+    SOURCE_FILES = (
+        "codex-rs/hepta-types/src/lib.rs",
+        "codex-rs/hepta-wire/src/envelope.rs",
+        "codex-rs/hepta-operations/src/lib.rs",
+        "codex-rs/hepta-operations/src/model.rs",
+        "codex-rs/hepta-operations/src/ledger.rs",
+        "codex-rs/hepta-operations/src/outbox.rs",
+        "codex-rs/hepta-authbus/src/lib.rs",
+        "codex-rs/hepta-authbus/src/signed.rs",
+        "codex-rs/hepta-authbus/src/crypto.rs",
+        "codex-rs/hepta-evidence/src/authbus_store.rs",
+        "codex-rs/hepta-bao-adapter/src/https_consumer.rs",
+    )
+
+    def setUp(self) -> None:
+        self.temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temporary.cleanup)
+        self.root = Path(self.temporary.name)
+        for relative in self.SOURCE_FILES:
+            target = self.root / relative
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes((ROOT / relative).read_bytes())
+        self.migrations = self.root / "codex-rs/hepta-evidence/migrations"
+        self.migrations.mkdir(parents=True)
+        for name in verify.MIGRATIONS:
+            source = ROOT / "codex-rs/hepta-evidence/migrations" / name
+            (self.migrations / name).write_bytes(source.read_bytes())
+
+    def reject_replacement(
+        self, relative: str, original: str, replacement: str, diagnostic: str
+    ) -> None:
+        path = self.root / relative
+        before = path.read_text(encoding="utf-8")
+        self.assertIn(original, before)
+        try:
+            path.write_text(before.replace(original, replacement, 1), encoding="utf-8")
+            with self.assertRaisesRegex(verify.VerificationError, diagnostic):
+                verify.validate_source_specific(self.root)
+        finally:
+            path.write_text(before, encoding="utf-8")
+
+    def test_current_source_owner_and_typed_authentication_contract_pass(self) -> None:
+        verify.validate_source_specific(self.root)
+
+    def test_standalone_namespace_and_actual_product_owner_remain_required(
+        self,
+    ) -> None:
+        for marker in (
+            "pub mod standalone_sqlite_qualification {",
+            "pub use crate::durable_store::StandaloneSqliteOperationStore;",
+            "pub use crate::dispatcher::StandaloneSqliteDispatcher;",
+            "pub use crate::durable_model::StandaloneSqliteOperationIntentV1;",
+            "The Agentd product owner is CognitiveStore",
+            "must never dual-write one logical operation",
+        ):
+            with self.subTest(marker=marker):
+                self.reject_replacement(
+                    "codex-rs/hepta-operations/src/lib.rs",
+                    marker,
+                    "removed_owner_boundary",
+                    "source-specific check missing",
+                )
+
+    def test_typed_authentication_preserves_both_verifiers_and_mismatch_rejection(
+        self,
+    ) -> None:
+        for marker in (
+            "match (self, signature)",
+            "(Self::Ed25519(key), AuthBusSignature::Ed25519(bytes))",
+            ".verify_strict(message, &ed25519_dalek::Signature::from_bytes(bytes))",
+            "(Self::MlDsa65(spki), AuthBusSignature::MlDsa65(bytes))",
+            "PqNativeVerifier::from_pinned_spki(spki.as_slice(), key_id)",
+            ".verify_exact_message(message, bytes.as_slice())",
+            "                Ok(())\n            }\n            _ => Err(Error::InvalidSignature),",
+        ):
+            with self.subTest(marker=marker):
+                self.reject_replacement(
+                    "codex-rs/hepta-authbus/src/crypto.rs",
+                    marker,
+                    "removed_authentication_guard",
+                    "source-specific check missing",
+                )
+
+    def test_signed_admission_keeps_issuer_profile_scope_and_payload_checks(
+        self,
+    ) -> None:
+        for marker in (
+            "self.claims.issuer_id != issuer.issuer_id || self.claims.key_epoch != issuer.key_epoch",
+            ".signing_bytes_for(issuer.verifying_key.algorithm())",
+            "revoked: issuer.revoked,",
+            "expected_scope,",
+            "expected_payload,",
+        ):
+            with self.subTest(marker=marker):
+                self.reject_replacement(
+                    "codex-rs/hepta-authbus/src/signed.rs",
+                    marker,
+                    "removed_signed_admission_guard",
+                    "source-specific check missing",
+                )
+
+    def test_missing_legacy_or_new_migration_is_rejected(self) -> None:
+        for name in (
+            "0001_governance.sql",
+            "0013_authbus_pq_profile.sql",
+            "0014_authbus_issuer_floor.sql",
+            "0015_authbus_owner_policy.sql",
+            "0016_provider_effect_observation_history.sql",
+        ):
+            with self.subTest(name=name):
+                path = self.migrations / name
+                original = path.read_bytes()
+                path.unlink()
+                try:
+                    with self.assertRaisesRegex(
+                        verify.VerificationError, "evidence migration lineage drift"
+                    ):
+                        verify.validate_source_specific(self.root)
+                finally:
+                    path.write_bytes(original)
+
+    def test_extra_or_renamed_migration_is_rejected(self) -> None:
+        extra = self.migrations / "0099_unregistered.sql"
+        extra.write_text("SELECT 1;\n", encoding="utf-8")
+        with self.assertRaisesRegex(
+            verify.VerificationError, "evidence migration lineage drift"
+        ):
+            verify.validate_source_specific(self.root)
+        extra.unlink()
+        source = self.migrations / "0016_provider_effect_observation_history.sql"
+        renamed = self.migrations / "0017_provider_effect_observation_history.sql"
+        source.rename(renamed)
+        with self.assertRaisesRegex(
+            verify.VerificationError, "evidence migration lineage drift"
+        ):
+            verify.validate_source_specific(self.root)
+
+    def test_reference_models_cannot_restore_production_looking_types(self) -> None:
+        for relative, added in (
+            (
+                "codex-rs/hepta-operations/src/model.rs",
+                "\npub struct AuthorityWitness;\n",
+            ),
+            ("codex-rs/hepta-authbus/src/lib.rs", "\npub struct AuthEnvelope;\n"),
+        ):
+            with self.subTest(path=relative):
+                path = self.root / relative
+                before = path.read_bytes()
+                path.write_bytes(before + added.encode())
+                try:
+                    with self.assertRaisesRegex(
+                        verify.VerificationError,
+                        "production-looking reference boundary was reintroduced",
+                    ):
+                        verify.validate_source_specific(self.root)
+                finally:
+                    path.write_bytes(before)
+
+    def test_untrusted_replay_envelope_cannot_supply_revocation(self) -> None:
+        self.reject_replacement(
+            "codex-rs/hepta-authbus/src/lib.rs",
+            "pub struct PreverifiedAuthEnvelope {",
+            "pub struct PreverifiedAuthEnvelope {\n    pub revoked: bool,",
+            "AuthBus promoted an untrusted or target-only capability",
+        )
+
+    def test_bao_current_read_only_slice_rejects_mutation_apis(self) -> None:
+        relative = "codex-rs/hepta-bao-adapter/src/https_consumer.rs"
+        path = self.root / relative
+        original = path.read_bytes()
+        for marker in (
+            "pub async fn put_",
+            "pub async fn renew",
+            "pub async fn revoke",
+        ):
+            with self.subTest(marker=marker):
+                path.write_bytes(
+                    original + ("\n" + marker + "injected() {}\n").encode()
+                )
+                try:
+                    with self.assertRaisesRegex(
+                        verify.VerificationError,
+                        "Bao mutation API promoted into current read-only slice",
+                    ):
+                        verify.validate_source_specific(self.root)
+                finally:
+                    path.write_bytes(original)
+
+    def test_authbus_root_cannot_expose_quota_mutators(self) -> None:
+        path = self.root / "codex-rs/hepta-authbus/src/lib.rs"
+        original = path.read_bytes()
+        for marker in ("pub fn reserve(", "pub fn settle("):
+            with self.subTest(marker=marker):
+                path.write_bytes(original + ("\n" + marker + ") {}\n").encode())
+                try:
+                    with self.assertRaisesRegex(
+                        verify.VerificationError,
+                        "AuthBus promoted an untrusted or target-only capability",
+                    ):
+                        verify.validate_source_specific(self.root)
+                finally:
+                    path.write_bytes(original)
+
+    def test_missing_typed_verifier_cannot_pass(self) -> None:
+        (self.root / "codex-rs/hepta-authbus/src/crypto.rs").unlink()
+        with self.assertRaises(verify.VerificationError):
+            verify.validate_source_specific(self.root)
 
 
 if __name__ == "__main__":

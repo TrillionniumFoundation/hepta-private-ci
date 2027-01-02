@@ -3,7 +3,7 @@ use super::*;
 use pretty_assertions::assert_eq;
 
 async fn state(
-    store: &DurableOperationStore,
+    store: &StandaloneSqliteOperationStore,
     intent: &OperationIntentV1,
 ) -> (DurableOperationRecord, OutboxStatusV1) {
     (
@@ -20,7 +20,7 @@ async fn state(
     )
 }
 
-async fn prepare_indeterminate(store: &DurableOperationStore, intent: &OperationIntentV1) {
+async fn prepare_indeterminate(store: &StandaloneSqliteOperationStore, intent: &OperationIntentV1) {
     store
         .prepare_intent(intent)
         .await
@@ -97,7 +97,9 @@ fn observation(intent: &OperationIntentV1) -> ReconciliationReceiptV1 {
 async fn terminal_outbox_signed_fence_failure_rolls_back_prior_ledger_update() {
     let directory = tempfile::tempdir().expect("tempdir");
     let path = directory.path().join("operations.sqlite3");
-    let store = DurableOperationStore::open(&path).await.expect("open");
+    let store = StandaloneSqliteOperationStore::open(&path)
+        .await
+        .expect("open");
     let intent = intent(b"outbox fence boundary");
     prepare_indeterminate(&store, &intent).await;
     sqlx::query("UPDATE cross_owner_outbox SET fence = ? WHERE operation_id = ?")
@@ -119,14 +121,16 @@ async fn terminal_outbox_signed_fence_failure_rolls_back_prior_ledger_update() {
     ));
     assert_eq!(state(&store, &intent).await, before);
     store.close().await;
-    let reopened = DurableOperationStore::open(&path).await.expect("reopen");
+    let reopened = StandaloneSqliteOperationStore::open(&path)
+        .await
+        .expect("reopen");
     assert_eq!(state(&reopened, &intent).await, before);
 }
 
 #[tokio::test]
 async fn terminal_revision_signed_failure_does_not_acknowledge_outbox() {
     let directory = tempfile::tempdir().expect("tempdir");
-    let store = DurableOperationStore::open(&directory.path().join("operations.sqlite3"))
+    let store = StandaloneSqliteOperationStore::open(&directory.path().join("operations.sqlite3"))
         .await
         .expect("open");
     let intent = intent(b"revision boundary");
@@ -155,7 +159,9 @@ async fn terminal_revision_signed_failure_does_not_acknowledge_outbox() {
 async fn terminal_replay_after_reopen_and_conflict_preserve_both_rows() {
     let directory = tempfile::tempdir().expect("tempdir");
     let path = directory.path().join("operations.sqlite3");
-    let store = DurableOperationStore::open(&path).await.expect("open");
+    let store = StandaloneSqliteOperationStore::open(&path)
+        .await
+        .expect("open");
     let intent = intent(b"terminal replay");
     prepare_indeterminate(&store, &intent).await;
     let receipt = observation(&intent);
@@ -165,7 +171,9 @@ async fn terminal_replay_after_reopen_and_conflict_preserve_both_rows() {
         .expect("terminal observation");
     let before = state(&store, &intent).await;
     store.close().await;
-    let reopened = DurableOperationStore::open(&path).await.expect("reopen");
+    let reopened = StandaloneSqliteOperationStore::open(&path)
+        .await
+        .expect("reopen");
     assert_eq!(
         reopened
             .observe_terminal(&intent.scope_id, &intent.operation_id, &receipt)
@@ -192,7 +200,7 @@ async fn terminal_replay_after_reopen_and_conflict_preserve_both_rows() {
 #[tokio::test]
 async fn acknowledged_outbox_keeps_full_row_when_operation_first_becomes_terminal() {
     let directory = tempfile::tempdir().expect("tempdir");
-    let store = DurableOperationStore::open(&directory.path().join("operations.sqlite3"))
+    let store = StandaloneSqliteOperationStore::open(&directory.path().join("operations.sqlite3"))
         .await
         .expect("open");
     let intent = intent(b"acknowledged outbox");
