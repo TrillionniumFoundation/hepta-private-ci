@@ -1,0 +1,18 @@
+# main554 的实际 NDU 生产接线审计
+
+固定版本为 554cf8e37c88f82c3cb5f9df3b9216c7403ff2b1。本目录保存三份已完整根审的调用链与接口报告，并给出55件固定原件的范围索引。
+
+- MAIN554_PRODUCTION_NDU_CALLER_AUDIT_ZH.md：Ledger、真实训练、holdout、proposal与持久发布的实际路径。
+- MINIMAL_INTERFACE_PLAN_ZH.md：只读原记录导出、实际结算费用、净终值law与独立evaluator的最窄接线。
+- RECEIPT_KIND_BINDING_ZH.md：Plasticity裸digest、role/reload收据和materialization收据的类型边界。
+- SOURCE_SCOPE.csv：每件固定源码的原Git对象、完整字节pin、行数及实际审读范围。
+- FULL_SOURCE_ARCHIVE.json：完整原审计包的持久身份与下载入口。
+
+完整原审计包包含65成员、55件固定源码原文及原始检索/读取回执。30件为本轮全文审读，14件是明确范围或索引审读，11件复用此前全文审阅；本包没有增加旧canonical全仓审计完成数。
+原审计包保存SOURCE_SCOPE.json及三报告的原字。这里仅把三报告的范围索引文件名改为SOURCE_SCOPE.csv；所有技术论述保持原文。
+
+当前接线已有真实Ledger、tabular训练、IPS/SNIPS/DR holdout与signed CURRENT路径。尚需接合的是同episode完整终值、实际费用和typed独立资格来源。只读exporter正在按原owner合同实现，未知费用继续保留为未知。
+
+四项owner绑定修复另见生产分支的9bb3e080c296f4b9e1697cf430e31b6420c5485a；其正常Rust验证run53267873539已创建。这里的源码审计没有把该运行升级为通过结果。
+
+完整原来源固定为main554；默认分支后续变化没有被混入这些结论。
