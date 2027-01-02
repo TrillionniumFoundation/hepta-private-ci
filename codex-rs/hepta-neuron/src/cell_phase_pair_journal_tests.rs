@@ -615,3 +615,6 @@ fn phase_pair_owner_changed_law_and_clock_reject_without_writes() {
 
 #[path = "cell_phase_pair_mixed_journal_tests.rs"]
 mod mixed;
+
+#[path = "cell_phase_pair_clone_tests.rs"]
+mod exact_clone;
