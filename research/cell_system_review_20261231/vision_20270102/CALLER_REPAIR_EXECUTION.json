@@ -1,0 +1,233 @@
+{
+  "schema": "hepta.cell-owner-caller-repair.evidence.v2",
+  "date": "2027-01-02",
+  "purpose": "Update the closed caller inventory after the existing owner service moved to the withdrawal-aware constructor.",
+  "source_head": "ee21de82f81cd58fd6caee592f186164706434c1",
+  "actual_execution": {
+    "job_id": "1a2d69002af-2493-1f63",
+    "configured_host": "rog",
+    "state": "succeeded",
+    "exit_code": 0,
+    "output_complete": true,
+    "output_durable": true,
+    "terminal_publication_confirmed": true,
+    "execution": {
+      "authority_granted": false,
+      "boundaries": 51,
+      "checks": [
+        {
+          "args": [
+            "/usr/bin/python3",
+            "scripts/verify_hepta_callers.py",
+            "verify"
+          ],
+          "name": "complete_caller_set",
+          "returncode": 0,
+          "stderr_bytes": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_bytes": 18220,
+          "stdout_sha256": "29aef23fcf9260bf5efcd5f132ce20b74f9dcbb2b2b556dd4d363835a489d846",
+          "wall_ns": 76722290764
+        },
+        {
+          "args": [
+            "/usr/bin/python3",
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "qa/b4-no-bypass",
+            "-p",
+            "test_*callers.py"
+          ],
+          "name": "caller_regressions",
+          "returncode": 0,
+          "stderr_bytes": 117,
+          "stderr_sha256": "7c556eb6397782ace4120008c45e307cf7a5cdf9a3b312aeddc7dc5badd1e735",
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "wall_ns": 103821100
+        }
+      ],
+      "complete_rust_source_files": 8562,
+      "completed_utc": "2027-01-02T13:22:49.301310+00:00",
+      "head": "ee21de82f81cd58fd6caee592f186164706434c1",
+      "overlay": [
+        {
+          "git_blob": "00298f748960bd7e8e94e86b5c3a2f8301ca2b85",
+          "path": "CALLERS.toml",
+          "sha256": "10100d24695a62c74a1cf250087e01afa56569dca49ec4f0601be85cacd65e22"
+        },
+        {
+          "git_blob": "a24dbdb20462b1eaea45109b48f1fd488d0cd14b",
+          "path": "qa/b4-no-bypass/test_learning_owner_callers.py",
+          "sha256": "c7b5adb0ac9bb433a7a19a7e1237089b7dc9d96fcc6e371216ba88ffdef4975b"
+        }
+      ],
+      "owner_boundaries": [
+        {
+          "callPattern": null,
+          "id": "learning_artifact_owner_bootstrap",
+          "productCallers": [],
+          "receiverMethods": [],
+          "receiverType": null,
+          "symbol": "LearningArtifactOwnerHost::open"
+        },
+        {
+          "callPattern": null,
+          "id": "learning_artifact_owner_restart",
+          "productCallers": [],
+          "receiverMethods": [],
+          "receiverType": null,
+          "symbol": "LearningArtifactOwnerHost::open_with_required_current_head"
+        },
+        {
+          "callPattern": null,
+          "id": "learning_artifact_owner_withdrawal_open",
+          "productCallers": [
+            "codex-rs/hepta-learning-artifacts/src/owner_service.rs"
+          ],
+          "receiverMethods": [],
+          "receiverType": null,
+          "symbol": "LearningArtifactOwnerHost::open_with_withdrawal_registry"
+        }
+      ],
+      "protected_files": 18,
+      "python_version": "3.14.4",
+      "schema": "hepta.cell-owner-caller-repair.v2",
+      "source_identities": {
+        "codex-rs/hepta-learning-artifacts/src/owner_host.rs": {
+          "bytes": 100373,
+          "git_blob": "22e55cc8ba59aa57458b6d86320477252e95b212",
+          "sha256": "5ad54d6897ef007e31153e5a45efebe63ef6d79be794bb6b5ccd7aeb7cf10898"
+        },
+        "codex-rs/hepta-learning-artifacts/src/owner_service.rs": {
+          "bytes": 36275,
+          "git_blob": "b8dcc4710cc21ccbf288dbb225fcebac1d9126f3",
+          "sha256": "41de39c461639510cafd25c189d8c944176325669e53299ccc87d54c9068f3e8"
+        },
+        "codex-rs/hepta-learning-artifacts/src/owner_withdrawal_frontier_store.rs": {
+          "bytes": 8348,
+          "git_blob": "88893a61ac7f2fa56fb09535c085ffb840265455",
+          "sha256": "c97f36a910a867bfaab4a0fdf272af28950c3bbab638e83b46212db6473ed303"
+        },
+        "scripts/hepta_typed_callers.py": {
+          "bytes": 6893,
+          "git_blob": "ae0393189b722b9323739ed9b1f6cfd8d6cfd395",
+          "sha256": "a0c5a77a7579e6cb72b8b22039f16c99796dcc95d79f439f1174ccffb87f82a3"
+        },
+        "scripts/verify_hepta_callers.py": {
+          "bytes": 26682,
+          "git_blob": "69f85c753008026fe2a16edc414ae84a8e224a03",
+          "sha256": "58d92e0ccec2e87767716d475bb04743fed7a4f2f23650ae5319a454f9720673"
+        }
+      },
+      "tracked_changes": " M CALLERS.toml\n?? qa/b4-no-bypass/test_learning_owner_callers.py\n"
+    }
+  },
+  "verification_scope": {
+    "rust_tree_matched_exact_tracked_paths": true,
+    "production_rust_changed": false,
+    "checker_algorithms_changed": false,
+    "authority_granted": false,
+    "checker_scope": "Existing lexical caller-set and protected-marker checks; not a compiled semantic proof.",
+    "tests_total": 18
+  },
+  "independent_readback": [
+    {
+      "source_name": "SUMMARY.json",
+      "bytes": 3831,
+      "sha256": "af4ac2042482ac169871db35cceb42f70031a07c2648e1d749918edf196c1ebb"
+    },
+    {
+      "source_name": "complete_caller_set.stdout",
+      "published_name": "CALLER_REPAIR_COMPLETE_RESULT.json",
+      "bytes": 18220,
+      "sha256": "29aef23fcf9260bf5efcd5f132ce20b74f9dcbb2b2b556dd4d363835a489d846"
+    },
+    {
+      "source_name": "caller_regressions.stderr",
+      "bytes": 117,
+      "sha256": "7c556eb6397782ace4120008c45e307cf7a5cdf9a3b312aeddc7dc5badd1e735"
+    }
+  ],
+  "independent_review": {
+    "file": "CALLER_REPAIR_REVIEW.json",
+    "source_sha256": "518f132d357fe51e709dd60ebb386b2ed2c9b5d2c582703fbe9f16508a331bbb",
+    "scope": "Frozen v1-to-v2 metadata and regression-test delta; previous v1 review independently checked the boundary changes."
+  },
+  "earlier_complete_source_attempt": {
+    "job_id": "1a2d68b3df3-2493-1f00",
+    "checks": [
+      {
+        "name": "baseline",
+        "args": [
+          "/usr/bin/python3",
+          "scripts/verify_hepta_callers.py",
+          "verify"
+        ],
+        "returncode": 1,
+        "wall_ns": 16456598940,
+        "stdout_bytes": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_bytes": 163,
+        "stderr_sha256": "8026cd2fd016955240a94a0899d1029c46ae9443e103f87479c35536198bf6a1"
+      },
+      {
+        "name": "self_test",
+        "args": [
+          "/usr/bin/python3",
+          "scripts/verify_hepta_callers.py",
+          "self-test"
+        ],
+        "returncode": 0,
+        "wall_ns": 49859389,
+        "stdout_bytes": 48,
+        "stdout_sha256": "7ff2eeffe7523a8b5d4b4210ca8dae1dfa725f66281de0134eee85eb2039bfda",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "complete_caller_set",
+        "args": [
+          "/usr/bin/python3",
+          "scripts/verify_hepta_callers.py",
+          "verify"
+        ],
+        "returncode": 1,
+        "wall_ns": 75979825707,
+        "stdout_bytes": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_bytes": 167,
+        "stderr_sha256": "e8bb018568295df5fc779c6d973c042d37f83fbff0de60aa4ea46d7c028efcf1"
+      },
+      {
+        "name": "caller_regressions",
+        "args": [
+          "/usr/bin/python3",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "qa/b4-no-bypass",
+          "-p",
+          "test_*callers.py"
+        ],
+        "returncode": 0,
+        "wall_ns": 101921161,
+        "stdout_bytes": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_bytes": 116,
+        "stderr_sha256": "69da22b767d84d9aae117c610a05b5b2fb085e1ed5ce53809c8d7dfb1ce1affe"
+      }
+    ],
+    "verification_failure": "FAIL_HEPTA_CALLER_PROOF: codex-rs/hepta-learning-artifacts/src/owner_service.rs: required marker missing: 'LearningArtifactOwnerHost::open_with_required_current_head'\n",
+    "regression_output": ".................\n----------------------------------------------------------------------\nRan 17 tests in 0.035s\n\nOK\n",
+    "reason_for_revision": "After all boundary comparisons passed, the original protected owner-service row still required the former constructor. V2 updates that stale row and verifies rejection when the original head or withdrawal registry forwarding is removed."
+  },
+  "limits": [
+    "The complete scan covers the pinned source tree with the two exact overlay files.",
+    "Production Rust, checker algorithms, scan roots, ignore rules and authority posture are unchanged.",
+    "Passing these checks is not a claim that the GitHub workflow, real RSI, production adoption or all repository blockers have completed."
+  ]
+}
