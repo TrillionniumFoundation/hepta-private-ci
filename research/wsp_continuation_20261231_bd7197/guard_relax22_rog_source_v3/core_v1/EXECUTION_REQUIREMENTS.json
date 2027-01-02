@@ -1,0 +1,33 @@
+{
+  "schema": "hepta.guard-relax22.owner-requirements.v1",
+  "scientific_execution_admitted": false,
+  "outer_owner_present": false,
+  "input": {
+    "archive_bytes": 748086,
+    "archive_sha256": "6c747e1ead028d99149c8f07c973f98a334c51864f9c63efcbbf62f9bc74935e",
+    "only_semantic_input": "original 384 TRAIN archive",
+    "exposed64_archive_forbidden": true
+  },
+  "same12_v5_task_ref_mutation": false,
+  "required_before_run": [
+    "independent review of final new source freeze",
+    "separate immutable bounded owner/supervisor using this experiment identity",
+    "verified source/input/runtime actual metadata and closure including encodings.cp437 before snapshot",
+    "Root admission bound to actual metadata, config, source and runtime bytes",
+    "new create-only namespace; no old failure overwrite",
+    "external timeout and cumulative CPU/AS/one-CPU/nice proof",
+    "raw source+input+runtime BEFORE/AFTER, artifact caps, fsync and original exception/exit custody"
+  ],
+  "callback_contract": {
+    "emit": "create-only bounded journal; fsync before return; fixed per-record limit",
+    "save": "one create-only bounded file, durable before returning",
+    "save_bytes": "exact unchanged bytes, create-only, hash readback",
+    "after_failure": "preserve prefix; never retry a phase; no intermediate winner"
+  },
+  "result_exit_policy": {
+    "all_three_completed_and_postchecks": true,
+    "otherwise": "nonzero or explicit INCOMPLETE; no completed-comparison claim"
+  },
+  "source_call_target": "source.run_draft.run(archive_raw,deadline,evidence,counts)",
+  "module_import_is_not_execution_authorization": true
+}

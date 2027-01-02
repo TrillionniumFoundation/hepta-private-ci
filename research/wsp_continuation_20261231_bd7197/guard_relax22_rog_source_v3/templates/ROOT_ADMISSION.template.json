@@ -1,0 +1,40 @@
+{
+  "schema": "hepta.guard-relax22.root-admission.v2",
+  "execution_id": "wsp-bd719729-guard-relax22-train-v3-persistent-replication-rog-port-r1",
+  "mode": "science",
+  "scientific_execution_admitted": false,
+  "source_freeze_sha256": "__FINAL_SOURCE_FREEZE_SHA256__",
+  "source_review_sha256": "__ACTUAL_FINAL_SOURCE_REVIEW_SHA256__",
+  "runtime_expected_sha256": "__ACTUAL_RUNTIME_EXPECTED_SHA256__",
+  "entry_source_sha256": "__FROZEN_ENTRY_SHA256__",
+  "metadata_result_sha256": "__SUCCESSFUL_ACTUAL_METADATA_RESULT_SHA256__",
+  "external_owner": {
+    "kind": "ROOT_REVIEWED_LOCAL_TIMEOUT",
+    "success_seconds": 600,
+    "cleanup_seconds": 1,
+    "timeout_binary": {
+      "path": "__ROOT_VERIFIED_GNU_TIMEOUT_ABSOLUTE_PATH__",
+      "bytes": 0,
+      "sha256": "__ACTUAL_TIMEOUT_SHA256__"
+    },
+    "request_sha256": "__FROZEN_ROOT_EXTERNAL_CONTRACT_SHA256__"
+  },
+  "automatic_retry": false,
+  "metadata_execution_admitted": false,
+  "template_not_executable": true,
+  "root_must_bind_actual_external_metadata_exit": true,
+  "target_scope": {
+    "arms": [
+      "ORIGINAL379",
+      "WRONG22_RELAX",
+      "CORRECT22_RELAX"
+    ],
+    "QP_calls_maximum": 3,
+    "QP_iterations_maximum": 192,
+    "independent_KKT_maximum": 3,
+    "conditional_exact_TRAIN_scores": 1536,
+    "C_score_calls": 0,
+    "heldout_exposed_rows": 0,
+    "production_adoption": false
+  }
+}

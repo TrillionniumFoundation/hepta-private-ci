@@ -1,0 +1,51 @@
+--- v2/INPUT_REQUIREMENTS.json
++++ v3/INPUT_REQUIREMENTS.json
+@@ -1,6 +1,6 @@
+ {
+   "schema": "hepta.guard-relax22.input-requirements.v2",
+-  "execution_id": "wsp-bd719729-guard-relax22-train-v2",
++  "execution_id": "wsp-bd719729-guard-relax22-train-v3-persistent-replication",
+   "private_input_names": [
+     "ORIGINAL_STAGE_A.zip",
+     "SOURCE_PACKAGE.zip",
+--- v2/source/control.py
++++ v3/source/control.py
+@@ -9,7 +9,7 @@
+ import sys
+ import time
+ 
+-KEY = "wsp-bd719729-guard-relax22-train-v2"
++KEY = "wsp-bd719729-guard-relax22-train-v3-persistent-replication"
+ MIB = 1 << 20
+ INPUT_NAMES = ("ORIGINAL_STAGE_A.zip", "SOURCE_PACKAGE.zip", "RUNTIME_EXPECTED.json",
+                "FINAL_SOURCE_REVIEW.json", "ROOT_ADMISSION.json")
+--- v2/templates/LOCAL_COMMANDS.template.json
++++ v3/templates/LOCAL_COMMANDS.template.json
+@@ -1,6 +1,6 @@
+ {
+   "schema": "hepta.guard-relax22.local-commands.v2",
+-  "execution_id": "wsp-bd719729-guard-relax22-train-v2",
++  "execution_id": "wsp-bd719729-guard-relax22-train-v3-persistent-replication",
+   "scientific_execution_admitted": false,
+   "template_not_executable": true,
+   "automatic_retry": false,
+--- v2/templates/ROOT_ADMISSION.template.json
++++ v3/templates/ROOT_ADMISSION.template.json
+@@ -1,6 +1,6 @@
+ {
+   "schema": "hepta.guard-relax22.root-admission.v2",
+-  "execution_id": "wsp-bd719729-guard-relax22-train-v2",
++  "execution_id": "wsp-bd719729-guard-relax22-train-v3-persistent-replication",
+   "mode": "science",
+   "scientific_execution_admitted": false,
+   "source_freeze_sha256": "__FINAL_SOURCE_FREEZE_SHA256__",
+--- v2/templates/ROOT_EXTERNAL_REQUEST.template.json
++++ v3/templates/ROOT_EXTERNAL_REQUEST.template.json
+@@ -1,6 +1,6 @@
+ {
+   "schema": "hepta.guard-relax22.root-external-contract.v2",
+-  "execution_id": "wsp-bd719729-guard-relax22-train-v2",
++  "execution_id": "wsp-bd719729-guard-relax22-train-v3-persistent-replication",
+   "external_owner": {
+     "kind": "ROOT_REVIEWED_LOCAL_TIMEOUT",
+     "success_seconds": 600,

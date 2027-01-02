@@ -1,0 +1,155 @@
+{
+  "stage": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-I\",\n      \"-B\",\n      \"-c\",\n      \"\\\"\\\"\\\"Create-only exact source ZIP stage. No task imports, SDK, solver or model.\\\"\\\"\\\"\\nimport ast\\nimport hashlib\\nimport json\\nimport os\\nfrom pathlib import Path, PurePosixPath\\nimport resource\\nimport signal\\nimport stat\\nimport sys\\nimport time\\nimport traceback\\nimport zipfile\\n\\nROOT = Path(\\\"/home/qian-qi/HeptaRuntimeTasks/wsp-same12-schur-tokens-bd719729-r1\\\")\\nARCHIVE = Path(str(ROOT) + \\\".SOURCE_PACKAGE.zip\\\")\\nZIP_BYTES = 163518\\nZIP_SHA = \\\"ce70544c7e78221509b5fea34946611703c03e7199a8d17022c53e59f4c2c202\\\"\\nFREEZE_SHA = \\\"abe7d5f5c664048d6abc1745e2a7e56db5df9261d7466500a3b643b27e06b1b1\\\"\\nKEY = \\\"wsp-bd719729-same12-matched-execution-v5-schur-tokens-r1\\\"\\ndef need(ok, code):\\n    if not ok:\\n        raise ValueError(code)\\ndef syncdir(path):\\n    fd = os.open(path, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)\\n    try: os.fsync(fd)\\n    finally: os.close(fd)\\ndef exact_read(path, maximum):\\n    for p in (path, *path.parents):\\n        need(not p.is_symlink(), \\\"NO_SYMLINK_COMPONENT\\\")\\n    fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)\\n    try:\\n        before = os.fstat(fd)\\n        need(stat.S_ISREG(before.st_mode) and before.st_nlink == 1\\n             and before.st_size <= maximum, \\\"BOUNDED_REGULAR_INPUT\\\")\\n        pieces, total = [], 0\\n        while True:\\n            block = os.read(fd, min(65536, maximum + 1 - total))\\n            if not block: break\\n            total += len(block); need(total <= maximum, \\\"READ_CAP\\\"); pieces.append(block)\\n        after, named = os.fstat(fd), path.lstat()\\n        keys = (\\\"st_dev\\\", \\\"st_ino\\\", \\\"st_size\\\", \\\"st_mtime_ns\\\", \\\"st_ctime_ns\\\", \\\"st_mode\\\", \\\"st_nlink\\\")\\n        need(all(getattr(before,k)==getattr(after,k)==getattr(named,k) for k in keys)\\n             and total == before.st_size, \\\"STABLE_COMPLETE_INPUT\\\")\\n        return b\\\"\\\".join(pieces)\\n    finally: os.close(fd)\\ndef write_once(path, raw):\\n    need(type(raw) is bytes and len(raw) <= 4 << 20, \\\"OUTPUT_CAP\\\")\\n    fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)\\n    try:\\n        view = memoryview(raw)\\n        while view:\\n            count = os.write(fd, view); need(count > 0, \\\"WRITE_PROGRESS\\\"); view = view[count:]\\n        os.fsync(fd)\\n    finally: os.close(fd)\\n    syncdir(path.parent)\\n    need(exact_read(path, 4 << 20) == raw, \\\"OUTPUT_READBACK\\\")\\ndef wire(value):\\n    return (json.dumps(value, sort_keys=True, indent=2, allow_nan=False) + \\\"\\\\n\\\").encode()\\ndef main():\\n    started = time.monotonic()\\n    signal.signal(signal.SIGALRM, lambda s,f: os._exit(124))\\n    signal.signal(signal.SIGXCPU, lambda s,f: os._exit(152))\\n    signal.setitimer(signal.ITIMER_REAL, 25)\\n    for limit, desired in ((resource.RLIMIT_CPU,(10,12)),\\n                          (resource.RLIMIT_AS,(256<<20,256<<20)),\\n                          (resource.RLIMIT_FSIZE,(4<<20,4<<20))):\\n        current = resource.getrlimit(limit)\\n        need(all(v == resource.RLIM_INFINITY or v >= d for v,d in zip(current,desired)),\\n             \\\"INHERITED_RESOURCE_LIMIT\\\")\\n        resource.setrlimit(limit, desired)\\n    resource.setrlimit(resource.RLIMIT_CORE,(0,0))\\n    need(not ROOT.exists() and ROOT.parent.is_dir(), \\\"FRESH_EXCLUSIVE_NAMESPACE\\\")\\n    raw = exact_read(ARCHIVE, 1 << 20)\\n    need(len(raw)==ZIP_BYTES and hashlib.sha256(raw).hexdigest()==ZIP_SHA, \\\"EXACT_ARCHIVE\\\")\\n    import io\\n    bodies = {}\\n    with zipfile.ZipFile(io.BytesIO(raw)) as z:\\n        need(len(z.infolist())==65 and len(set(z.namelist()))==65, \\\"EXACT_MEMBER_COUNT\\\")\\n        total = 0\\n        for info in z.infolist():\\n            p = PurePosixPath(info.filename); mode = info.external_attr >> 16\\n            need(not p.is_absolute() and str(p)==info.filename\\n                 and all(x not in (\\\"\\\", \\\".\\\", \\\"..\\\") for x in p.parts)\\n                 and not info.is_dir() and stat.S_ISREG(mode)\\n                 and stat.S_IMODE(mode)==0o600 and info.file_size<=4<<20,\\n                 \\\"EXACT_REGULAR_RELATIVE_MEMBER\\\")\\n            total += info.file_size; need(total <= 3 << 20, \\\"ARCHIVE_TOTAL\\\")\\n            bodies[info.filename] = z.read(info)\\n    need(hashlib.sha256(bodies[\\\"SOURCE_FREEZE.json\\\"]).hexdigest()==FREEZE_SHA, \\\"FREEZE_PIN\\\")\\n    freeze = json.loads(bodies[\\\"SOURCE_FREEZE.json\\\"])\\n    need(freeze[\\\"schema\\\"]==\\\"hepta.same12.source-freeze.v5\\\"\\n         and freeze[\\\"execution_id\\\"]==KEY and len(freeze[\\\"files\\\"])==64\\n         and set(bodies)==set(freeze[\\\"files\\\"])|{\\\"SOURCE_FREEZE.json\\\"}, \\\"FROZEN_CLOSURE\\\")\\n    compiled = []\\n    for name, desc in sorted(freeze[\\\"files\\\"].items()):\\n        data = bodies[name]\\n        need(len(data)==desc[\\\"bytes\\\"] and hashlib.sha256(data).hexdigest()==desc[\\\"sha256\\\"],\\n             \\\"EXACT_MEMBER_BYTES\\\")\\n        if name.endswith(\\\".py\\\"):\\n            node = ast.parse(data, filename=name); compile(node, name, \\\"exec\\\")\\n            compiled.append(name)\\n    need(len(compiled)==33, \\\"ALL_CURRENT_PYTHON_COMPILE_ONLY\\\")\\n    ROOT.mkdir(mode=0o700); syncdir(ROOT.parent)\\n    package = ROOT/\\\"package\\\"; package.mkdir(mode=0o700); syncdir(ROOT)\\n    write_once(ROOT/\\\"SOURCE_STAGE_INTENT.json\\\", wire({\\n        \\\"schema\\\":\\\"hepta.same12.schur-token.byte-stage-intent.v1\\\",\\n        \\\"execution_id\\\":KEY, \\\"source_freeze_sha256\\\":FREEZE_SHA,\\n        \\\"archive\\\":{\\\"path\\\":str(ARCHIVE),\\\"bytes\\\":ZIP_BYTES,\\\"sha256\\\":ZIP_SHA},\\n        \\\"target_imports\\\":0, \\\"target_calls\\\":0, \\\"automatic_retry\\\":False}))\\n    try:\\n        for name, data in sorted(bodies.items()):\\n            destination = package/name\\n            destination.parent.mkdir(mode=0o700, parents=True, exist_ok=True)\\n            write_once(destination, data)\\n        for name, data in bodies.items():\\n            need(exact_read(package/name,4<<20)==data, \\\"FINAL_SOURCE_READBACK\\\")\\n        need(exact_read(ARCHIVE,1<<20)==raw, \\\"ARCHIVE_AFTER_UNCHANGED\\\")\\n        result = {\\\"schema\\\":\\\"hepta.same12.schur-token.source-materialization.v1\\\",\\n            \\\"execution_id\\\":KEY,\\\"source_freeze_sha256\\\":FREEZE_SHA,\\\"files\\\":65,\\n            \\\"bytes\\\":total,\\\"compiled_without_exec\\\":compiled,\\\"metadata_run\\\":False,\\n            \\\"scientific_execution_admitted\\\":False,\\\"target_imports\\\":0,\\\"target_calls\\\":0,\\n            \\\"elapsed_prefix_before_result\\\":time.monotonic()-started,\\n            \\\"CPU_process_prefix_before_result\\\":time.process_time(),\\n            \\\"member_descriptors\\\":{k:{\\\"bytes\\\":len(v),\\\"sha256\\\":hashlib.sha256(v).hexdigest()}\\n                                  for k,v in sorted(bodies.items())}}\\n        write_once(ROOT/\\\"SOURCE_MATERIALIZATION.json\\\",wire(result))\\n        syncdir(package); syncdir(ROOT)\\n        need(time.monotonic()-started<24, \\\"STAGE_SUCCESS_DEADLINE\\\")\\n        print(json.dumps({\\\"materialized\\\":True,\\\"files\\\":65,\\\"AST_compile_only\\\":33,\\n                          \\\"target_calls\\\":0,\\\"external_exit0_required\\\":True}),flush=True)\\n        signal.setitimer(signal.ITIMER_REAL,0)\\n        return 0\\n    except BaseException as error:\\n        if isinstance(error,(KeyboardInterrupt,SystemExit)): raise\\n        failure={\\\"schema\\\":\\\"hepta.same12.schur-token.source-stage-failure.v1\\\",\\n                 \\\"execution_id\\\":KEY,\\\"type\\\":type(error).__name__,\\n                 \\\"message\\\":str(error)[:2048],\\\"traceback\\\":traceback.format_exc()[-12000:],\\n                 \\\"durable_prefix_preserved\\\":True,\\\"automatic_retry\\\":False,\\\"target_calls\\\":0}\\n        write_once(ROOT/\\\"SOURCE_STAGE_FAILURE.json\\\",wire(failure))\\n        syncdir(ROOT)\\n        return 1\\nif __name__==\\\"__main__\\\":\\n    raise SystemExit(main())\\n\"\n    ],\n    \"created_unix_ms\": 1798874749633,\n    \"cwd\": \"/home/qian-qi/HeptaRuntimeTasks\",\n    \"env_keys\": [],\n    \"executable\": \"/home/qian-qi/.local/share/ndu-natural-residual-env-recovery-ca8ebade3ce1-v3/venv/bin/python\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a2d54a5ac1-2493-736\",\n    \"idempotency_key\": \"wsp-bd719729-same12-matched-execution-v5-schur-tokens-r1-source-stage\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2d54a5ac1-2493-736\",\n    \"request_digest\": \"9bea5a9740881406b104464ab160d3746dd9a54aab5203b3afeb3e1d358e186c\",\n    \"request_fingerprint\": 11234891826098344966,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2d54a5ac1-2493-736\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a2d54a5ac1-2493-736\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "metadata_launch": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-I\",\n      \"-B\",\n      \"-c\",\n      \"import os,sys,hashlib\\np,expected=sys.argv[1:3]\\nfd=os.open(p,os.O_RDONLY|os.O_NOFOLLOW)\\ntry:\\n data=b''\\n while True:\\n  part=os.read(fd,65536)\\n  if not part: break\\n  data+=part\\n  if len(data)>262144: raise ValueError('ENTRY_CAP')\\nfinally: os.close(fd)\\nif hashlib.sha256(data).hexdigest()!=expected: raise ValueError('ENTRY_SHA')\\nsys.argv=[p]+sys.argv[3:]\\nexec(compile(data,p,'exec'),{'__name__':'__main__','__file__':p,'__builtins__':__builtins__})\\n\",\n      \"/home/qian-qi/HeptaRuntimeTasks/wsp-same12-schur-tokens-bd719729-r1/package/source/entry.py\",\n      \"065d842a0b76acaa77200366e449f4573b1a01576a25ad5d9719b5c3b07ba9bc\",\n      \"--mode\",\n      \"metadata\",\n      \"--package\",\n      \"/home/qian-qi/HeptaRuntimeTasks/wsp-same12-schur-tokens-bd719729-r1/package\",\n      \"--control-sha\",\n      \"6a23746a69ca3eb78e9c8975ae2f653bd556d467bb4031e5f32c03c3632594bb\",\n      \"--freeze-sha\",\n      \"abe7d5f5c664048d6abc1745e2a7e56db5df9261d7466500a3b643b27e06b1b1\"\n    ],\n    \"created_unix_ms\": 1798874875677,\n    \"cwd\": \"/home/qian-qi/HeptaRuntimeTasks/wsp-same12-schur-tokens-bd719729-r1/package\",\n    \"env_keys\": [],\n    \"executable\": \"/home/qian-qi/.local/share/ndu-natural-residual-env-recovery-ca8ebade3ce1-v3/venv/bin/python\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a2d54c471d-2493-770\",\n    \"idempotency_key\": \"wsp-bd719729-same12-matched-execution-v5-schur-tokens-r1-metadata\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2d54c471d-2493-770\",\n    \"request_digest\": \"73d638066a72fd35facc37123a68f0dbdad6a925edb67fcee073f8a18b733200\",\n    \"request_fingerprint\": 8346920559584673077,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2d54c471d-2493-770\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a2d54c471d-2493-770\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "metadata_status": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"at_unix_ms\": 1798874890267,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a2d54c471d-2493-770\",\n  \"launch_nonce\": \"6374aee89f2b82ad0d0c9a1a2cc66229\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 274,\n      \"stored\": 274\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "preparation_request": {
+    "host": "rog",
+    "executable": "/usr/lib/cargo/bin/coreutils/timeout",
+    "args": [
+      "--signal=TERM",
+      "--kill-after=1s",
+      "30s",
+      "/home/qian-qi/.local/share/ndu-natural-residual-env-recovery-ca8ebade3ce1-v3/venv/bin/python",
+      "-I",
+      "-B",
+      "-c",
+      "import os,sys,hashlib\np,expected=sys.argv[1:3]\nfd=os.open(p,os.O_RDONLY|os.O_NOFOLLOW)\ntry:\n data=b''\n while True:\n  part=os.read(fd,65536)\n  if not part: break\n  data+=part\n  if len(data)>262144: raise ValueError('ENTRY_CAP')\nfinally: os.close(fd)\nif hashlib.sha256(data).hexdigest()!=expected: raise ValueError('ENTRY_SHA')\nsys.argv=[p]+sys.argv[3:]\nexec(compile(data,p,'exec'),{'__name__':'__main__','__file__':p,'__builtins__':__builtins__})\n",
+      "/home/qian-qi/HeptaRuntimeTasks/wsp-same12-schur-tokens-bd719729-r1/package/source/prepare_local.py",
+      "df470f76cc6e4389a58fc81e26c36b1d3de5477c9f4d335666f47c511d228eb6",
+      "--package",
+      "/home/qian-qi/HeptaRuntimeTasks/wsp-same12-schur-tokens-bd719729-r1/package",
+      "--control-sha",
+      "6a23746a69ca3eb78e9c8975ae2f653bd556d467bb4031e5f32c03c3632594bb",
+      "--freeze-sha",
+      "abe7d5f5c664048d6abc1745e2a7e56db5df9261d7466500a3b643b27e06b1b1",
+      "--original-archive",
+      "/home/qian-qi/HeptaRuntimeTasks/wsp-guard-relax22-bd719729-v3-rog-port-r1/private_inputs/ORIGINAL_STAGE_A.zip",
+      "--source-package",
+      "/home/qian-qi/HeptaRuntimeTasks/wsp-same12-schur-tokens-bd719729-r1.SOURCE_PACKAGE.zip",
+      "--runtime-expected",
+      "/home/qian-qi/HeptaRuntimeTasks/wsp-same12-schur-tokens-bd719729-r1/ROOT_RUNTIME_EXPECTED.json",
+      "--review",
+      "/home/qian-qi/HeptaRuntimeTasks/wsp-same12-schur-tokens-bd719729-r1/ROOT_FINAL_SOURCE_REVIEW.json",
+      "--admission",
+      "/home/qian-qi/HeptaRuntimeTasks/wsp-same12-schur-tokens-bd719729-r1/ROOT_ROOT_ADMISSION.json",
+      "--external-request",
+      "/home/qian-qi/HeptaRuntimeTasks/wsp-same12-schur-tokens-bd719729-r1/ROOT_ROOT_EXTERNAL_REQUEST.json",
+      "--input-root",
+      "/home/qian-qi/HeptaRuntimeTasks/wsp-same12-schur-tokens-bd719729-r1/private_inputs",
+      "--artifact-root",
+      "/home/qian-qi/HeptaRuntimeTasks/wsp-same12-schur-tokens-bd719729-r1/artifacts"
+    ],
+    "cwd": "/home/qian-qi/HeptaRuntimeTasks/wsp-same12-schur-tokens-bd719729-r1",
+    "nice": 15,
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 536870912,
+    "timeout_seconds": 35,
+    "idempotency_key": "wsp-bd719729-same12-schur-tokens-r1-root-preparation-once"
+  },
+  "preparation_launch": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"--signal=TERM\",\n      \"--kill-after=1s\",\n      \"30s\",\n      \"/home/qian-qi/.local/share/ndu-natural-residual-env-recovery-ca8ebade3ce1-v3/venv/bin/python\",\n      \"-I\",\n      \"-B\",\n      \"-c\",\n      \"import os,sys,hashlib\\np,expected=sys.argv[1:3]\\nfd=os.open(p,os.O_RDONLY|os.O_NOFOLLOW)\\ntry:\\n data=b''\\n while True:\\n  part=os.read(fd,65536)\\n  if not part: break\\n  data+=part\\n  if len(data)>262144: raise ValueError('ENTRY_CAP')\\nfinally: os.close(fd)\\nif hashlib.sha256(data).hexdigest()!=expected: raise ValueError('ENTRY_SHA')\\nsys.argv=[p]+sys.argv[3:]\\nexec(compile(data,p,'exec'),{'__name__':'__main__','__file__':p,'__builtins__':__builtins__})\\n\",\n      \"/home/qian-qi/HeptaRuntimeTasks/wsp-same12-schur-tokens-bd719729-r1/package/source/prepare_local.py\",\n      \"df470f76cc6e4389a58fc81e26c36b1d3de5477c9f4d335666f47c511d228eb6\",\n      \"--package\",\n      \"/home/qian-qi/HeptaRuntimeTasks/wsp-same12-schur-tokens-bd719729-r1/package\",\n      \"--control-sha\",\n      \"6a23746a69ca3eb78e9c8975ae2f653bd556d467bb4031e5f32c03c3632594bb\",\n      \"--freeze-sha\",\n      \"abe7d5f5c664048d6abc1745e2a7e56db5df9261d7466500a3b643b27e06b1b1\",\n      \"--original-archive\",\n      \"/home/qian-qi/HeptaRuntimeTasks/wsp-guard-relax22-bd719729-v3-rog-port-r1/private_inputs/ORIGINAL_STAGE_A.zip\",\n      \"--source-package\",\n      \"/home/qian-qi/HeptaRuntimeTasks/wsp-same12-schur-tokens-bd719729-r1.SOURCE_PACKAGE.zip\",\n      \"--runtime-expected\",\n      \"/home/qian-qi/HeptaRuntimeTasks/wsp-same12-schur-tokens-bd719729-r1/ROOT_RUNTIME_EXPECTED.json\",\n      \"--review\",\n      \"/home/qian-qi/HeptaRuntimeTasks/wsp-same12-schur-tokens-bd719729-r1/ROOT_FINAL_SOURCE_REVIEW.json\",\n      \"--admission\",\n      \"/home/qian-qi/HeptaRuntimeTasks/wsp-same12-schur-tokens-bd719729-r1/ROOT_ROOT_ADMISSION.json\",\n      \"--external-request\",\n      \"/home/qian-qi/HeptaRuntimeTasks/wsp-same12-schur-tokens-bd719729-r1/ROOT_ROOT_EXTERNAL_REQUEST.json\",\n      \"--input-root\",\n      \"/home/qian-qi/HeptaRuntimeTasks/wsp-same12-schur-tokens-bd719729-r1/private_inputs\",\n      \"--artifact-root\",\n      \"/home/qian-qi/HeptaRuntimeTasks/wsp-same12-schur-tokens-bd719729-r1/artifacts\"\n    ],\n    \"created_unix_ms\": 1798875675627,\n    \"cwd\": \"/home/qian-qi/HeptaRuntimeTasks/wsp-same12-schur-tokens-bd719729-r1\",\n    \"env_keys\": [],\n    \"executable\": \"/usr/lib/cargo/bin/coreutils/timeout\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a2d5587beb-2493-896\",\n    \"idempotency_key\": \"wsp-bd719729-same12-schur-tokens-r1-root-preparation-once\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2d5587beb-2493-896\",\n    \"request_digest\": \"e3b024b5c351e25b5147334788bd63916af77e00074dc59f95c4f67f63506471\",\n    \"request_fingerprint\": 16406653805595320923,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2d5587beb-2493-896\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a2d5587beb-2493-896\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "preparation_status": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"at_unix_ms\": 1798875676628,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a2d5587beb-2493-896\",\n  \"launch_nonce\": \"490200afc4aae130e6f05582bfe50551\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 895,\n      \"stored\": 895\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "preparation_logs": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a2d5587beb-2493-896\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b22636f6e666967223a7b226279746573223a323232322c22736861323536223a2239643337313931376637303762356362316333653363306264656261313964663062353737633361333433346133306630366639386366323930353962396261227d2c22657865637574696f6e5f6964223a227773702d62643731393732392d73616d6531322d6d6174636865642d657865637574696f6e2d76352d73636875722d746f6b656e732d7231222c22696e70757473223a7b2246494e414c5f534f555243455f5245564945572e6a736f6e223a7b226279746573223a363435392c22736861323536223a2230663965303165363361326134633361303435653866633633666366383563303636643831303665363236303138636231313533616631313562653831363665227d2c224f524947494e414c5f53544147455f412e7a6970223a7b226279746573223a3734383038362c22736861323536223a2236633734376531656164303238643939313439633866303763393733663938613333346335313836346639633633656663626266363266396263373439333565227d2c22524f4f545f41444d495353494f4e2e6a736f6e223a7b226279746573223a313638302c22736861323536223a2265323165323365366237626465633433306332643965303965303731306266383533366162646463373163363932346339356136643931643065623235646439227d2c2252554e54494d455f45585045435445442e6a736f6e223a7b226279746573223a32333839372c22736861323536223a2231363163326133646661623266666136393364623639623332666565326430353462373265356230653132353337383432333830333435346637333730306338227d2c22534f555243455f5041434b4147452e7a6970223a7b226279746573223a3136333531382c22736861323536223a2263653730353434633765373832323135303962356665613334393436363131373033633033653731393961386431373032326335336535396634633263323032227d7d2c22726f6f745f657865637574696f6e5f7265717569726564223a747275652c22736368656d61223a2268657074612e73616d6531322e7072657061726174696f6e2e7635222c22736369656e63655f6c61756e63686564223a66616c73652c227461726765745f63616c6c73223a302c227461726765745f696d706f727473223a307d0a\",\n    \"eof\": true,\n    \"next_offset\": 895,\n    \"offset\": 0,\n    \"size\": 895,\n    \"text\": \"{\\\"config\\\":{\\\"bytes\\\":2222,\\\"sha256\\\":\\\"9d371917f707b5cb1c3e3c0bdeba19df0b577c3a3434a30f06f98cf29059b9ba\\\"},\\\"execution_id\\\":\\\"wsp-bd719729-same12-matched-execution-v5-schur-tokens-r1\\\",\\\"inputs\\\":{\\\"FINAL_SOURCE_REVIEW.json\\\":{\\\"bytes\\\":6459,\\\"sha256\\\":\\\"0f9e01e63a2a4c3a045e8fc63fcf85c066d8106e626018cb1153af115be8166e\\\"},\\\"ORIGINAL_STAGE_A.zip\\\":{\\\"bytes\\\":748086,\\\"sha256\\\":\\\"6c747e1ead028d99149c8f07c973f98a334c51864f9c63efcbbf62f9bc74935e\\\"},\\\"ROOT_ADMISSION.json\\\":{\\\"bytes\\\":1680,\\\"sha256\\\":\\\"e21e23e6b7bdec430c2d9e09e0710bf8536abddc71c6924c95a6d91d0eb25dd9\\\"},\\\"RUNTIME_EXPECTED.json\\\":{\\\"bytes\\\":23897,\\\"sha256\\\":\\\"161c2a3dfab2ffa693db69b32fee2d054b72e5b0e125378423803454f73700c8\\\"},\\\"SOURCE_PACKAGE.zip\\\":{\\\"bytes\\\":163518,\\\"sha256\\\":\\\"ce70544c7e78221509b5fea34946611703c03e7199a8d17022c53e59f4c2c202\\\"}},\\\"root_execution_required\\\":true,\\\"schema\\\":\\\"hepta.same12.preparation.v5\\\",\\\"science_launched\\\":false,\\\"target_calls\\\":0,\\\"target_imports\\\":0}\\n\"\n  }\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "science_request": {
+    "host": "rog",
+    "executable": "/usr/lib/cargo/bin/coreutils/timeout",
+    "args": [
+      "--signal=TERM",
+      "--kill-after=1s",
+      "600s",
+      "/home/qian-qi/.local/share/ndu-natural-residual-env-recovery-ca8ebade3ce1-v3/venv/bin/python",
+      "-I",
+      "-B",
+      "-c",
+      "import os,sys,hashlib\np,expected=sys.argv[1:3]\nfd=os.open(p,os.O_RDONLY|os.O_NOFOLLOW)\ntry:\n data=b''\n while True:\n  part=os.read(fd,65536)\n  if not part: break\n  data+=part\n  if len(data)>262144: raise ValueError('ENTRY_CAP')\nfinally: os.close(fd)\nif hashlib.sha256(data).hexdigest()!=expected: raise ValueError('ENTRY_SHA')\nsys.argv=[p]+sys.argv[3:]\nexec(compile(data,p,'exec'),{'__name__':'__main__','__file__':p,'__builtins__':__builtins__})\n",
+      "/home/qian-qi/HeptaRuntimeTasks/wsp-same12-schur-tokens-bd719729-r1/package/source/entry.py",
+      "065d842a0b76acaa77200366e449f4573b1a01576a25ad5d9719b5c3b07ba9bc",
+      "--mode",
+      "science",
+      "--package",
+      "/home/qian-qi/HeptaRuntimeTasks/wsp-same12-schur-tokens-bd719729-r1/package",
+      "--control-sha",
+      "6a23746a69ca3eb78e9c8975ae2f653bd556d467bb4031e5f32c03c3632594bb",
+      "--freeze-sha",
+      "abe7d5f5c664048d6abc1745e2a7e56db5df9261d7466500a3b643b27e06b1b1",
+      "--config-sha",
+      "9d371917f707b5cb1c3e3c0bdeba19df0b577c3a3434a30f06f98cf29059b9ba"
+    ],
+    "cwd": "/home/qian-qi/HeptaRuntimeTasks/wsp-same12-schur-tokens-bd719729-r1",
+    "env": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1"
+    },
+    "nice": 15,
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 805306368,
+    "timeout_seconds": 605,
+    "idempotency_key": "wsp-bd719729-same12-schur-tokens-r1-science-once"
+  },
+  "science_launch": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"--signal=TERM\",\n      \"--kill-after=1s\",\n      \"600s\",\n      \"/home/qian-qi/.local/share/ndu-natural-residual-env-recovery-ca8ebade3ce1-v3/venv/bin/python\",\n      \"-I\",\n      \"-B\",\n      \"-c\",\n      \"import os,sys,hashlib\\np,expected=sys.argv[1:3]\\nfd=os.open(p,os.O_RDONLY|os.O_NOFOLLOW)\\ntry:\\n data=b''\\n while True:\\n  part=os.read(fd,65536)\\n  if not part: break\\n  data+=part\\n  if len(data)>262144: raise ValueError('ENTRY_CAP')\\nfinally: os.close(fd)\\nif hashlib.sha256(data).hexdigest()!=expected: raise ValueError('ENTRY_SHA')\\nsys.argv=[p]+sys.argv[3:]\\nexec(compile(data,p,'exec'),{'__name__':'__main__','__file__':p,'__builtins__':__builtins__})\\n\",\n      \"/home/qian-qi/HeptaRuntimeTasks/wsp-same12-schur-tokens-bd719729-r1/package/source/entry.py\",\n      \"065d842a0b76acaa77200366e449f4573b1a01576a25ad5d9719b5c3b07ba9bc\",\n      \"--mode\",\n      \"science\",\n      \"--package\",\n      \"/home/qian-qi/HeptaRuntimeTasks/wsp-same12-schur-tokens-bd719729-r1/package\",\n      \"--control-sha\",\n      \"6a23746a69ca3eb78e9c8975ae2f653bd556d467bb4031e5f32c03c3632594bb\",\n      \"--freeze-sha\",\n      \"abe7d5f5c664048d6abc1745e2a7e56db5df9261d7466500a3b643b27e06b1b1\",\n      \"--config-sha\",\n      \"9d371917f707b5cb1c3e3c0bdeba19df0b577c3a3434a30f06f98cf29059b9ba\"\n    ],\n    \"created_unix_ms\": 1798875840746,\n    \"cwd\": \"/home/qian-qi/HeptaRuntimeTasks/wsp-same12-schur-tokens-bd719729-r1\",\n    \"env_keys\": [\n      \"MKL_NUM_THREADS\",\n      \"NUMEXPR_NUM_THREADS\",\n      \"OMP_NUM_THREADS\",\n      \"OPENBLAS_NUM_THREADS\"\n    ],\n    \"executable\": \"/usr/lib/cargo/bin/coreutils/timeout\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a2d55b00ea-2493-8c8\",\n    \"idempotency_key\": \"wsp-bd719729-same12-schur-tokens-r1-science-once\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2d55b00ea-2493-8c8\",\n    \"request_digest\": \"f326b47b03bffbaa37b64c950988a227c93f969aeaaaaf419d069290afc0c435\",\n    \"request_fingerprint\": 17520889840768383914,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2d55b00ea-2493-8c8\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a2d55b00ea-2493-8c8\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "science_terminal": null
+}

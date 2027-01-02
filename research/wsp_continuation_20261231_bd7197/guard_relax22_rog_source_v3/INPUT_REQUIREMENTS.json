@@ -1,0 +1,25 @@
+{
+  "schema": "hepta.guard-relax22.input-requirements.v2",
+  "execution_id": "wsp-bd719729-guard-relax22-train-v3-persistent-replication-rog-port-r1",
+  "private_input_names": [
+    "ORIGINAL_STAGE_A.zip",
+    "SOURCE_PACKAGE.zip",
+    "RUNTIME_EXPECTED.json",
+    "FINAL_SOURCE_REVIEW.json",
+    "ROOT_ADMISSION.json"
+  ],
+  "original_stage_a": {
+    "bytes": 748086,
+    "sha256": "6c747e1ead028d99149c8f07c973f98a334c51864f9c63efcbbf62f9bc74935e"
+  },
+  "source_zip_maximum_bytes": 1048576,
+  "source_zip_inflated_maximum_bytes": 3145728,
+  "total_five_inputs_maximum_bytes": 4194304,
+  "canonical_member_file_mode": "S_IFREG|0600",
+  "source_members": "Exactly final SOURCE_FREEZE.files plus SOURCE_FREEZE.json",
+  "scientific_input_scope": "Already-exposed 384 TRAIN rows, old physical fields and original constraints from the pinned original archive.",
+  "heldout_exposed64_archives_allowed": false,
+  "prior_result_based_candidate_selection_allowed": false,
+  "selected_wrong_ids_and_correct_pair_rule": "core_v1/FIXED_SELECTION.json and source/selection.py, frozen before new solves",
+  "actual_new_runtime_required": true
+}

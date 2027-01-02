@@ -1,0 +1,60 @@
+{
+  "schema": "hepta.hcsn-kkt-consumer.root-actual-external-observation.v1",
+  "request": {
+    "host": "rog",
+    "executable": "/home/qian-qi/.local/share/ndu-natural-residual-env-recovery-ca8ebade3ce1-v3/venv/bin/python",
+    "args": [
+      "-I",
+      "-B",
+      "/home/qian-qi/HeptaRuntimeTasks/wsp-hcsn-kkt-fixed-consumer-bd719729-v1/package/source/run_owner.py",
+      "--config",
+      "/home/qian-qi/HeptaRuntimeTasks/wsp-hcsn-kkt-fixed-consumer-bd719729-v1/package/EXECUTION_CONFIG.json",
+      "--config-sha256",
+      "1c1beb565d70064a99f2d94c9449800ace2a73792760028b2e1725fa71a52297"
+    ],
+    "cwd": "/home/qian-qi/HeptaRuntimeTasks/wsp-hcsn-kkt-fixed-consumer-bd719729-v1/package",
+    "nice": 15,
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 805306368,
+    "timeout_seconds": 50,
+    "env": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1"
+    },
+    "idempotency_key": "wsp-bd719729-hcsn-kkt-fixed-consumer-once-v1-science-once"
+  },
+  "launch": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-I\",\n      \"-B\",\n      \"/home/qian-qi/HeptaRuntimeTasks/wsp-hcsn-kkt-fixed-consumer-bd719729-v1/package/source/run_owner.py\",\n      \"--config\",\n      \"/home/qian-qi/HeptaRuntimeTasks/wsp-hcsn-kkt-fixed-consumer-bd719729-v1/package/EXECUTION_CONFIG.json\",\n      \"--config-sha256\",\n      \"1c1beb565d70064a99f2d94c9449800ace2a73792760028b2e1725fa71a52297\"\n    ],\n    \"created_unix_ms\": 1798874781855,\n    \"cwd\": \"/home/qian-qi/HeptaRuntimeTasks/wsp-hcsn-kkt-fixed-consumer-bd719729-v1/package\",\n    \"env_keys\": [\n      \"MKL_NUM_THREADS\",\n      \"NUMEXPR_NUM_THREADS\",\n      \"OMP_NUM_THREADS\",\n      \"OPENBLAS_NUM_THREADS\"\n    ],\n    \"executable\": \"/home/qian-qi/.local/share/ndu-natural-residual-env-recovery-ca8ebade3ce1-v3/venv/bin/python\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a2d54ad89f-2493-749\",\n    \"idempotency_key\": \"wsp-bd719729-hcsn-kkt-fixed-consumer-once-v1-science-once\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2d54ad89f-2493-749\",\n    \"request_digest\": \"ed8dcf89a9a0a7af7f333be9b5ba45e6248208841510d68898b15e646438eb49\",\n    \"request_fingerprint\": 17117565948868470703,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2d54ad89f-2493-749\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a2d54ad89f-2493-749\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "terminal": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"at_unix_ms\": 1798874844800,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 124,\n  \"job_id\": \"1a2d54ad89f-2493-749\",\n  \"launch_nonce\": \"050abbc5aed2c65e6dd3f74757a95fd7\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 624,\n      \"stored\": 624\n    },\n    \"stdout\": {\n      \"seen\": 0,\n      \"stored\": 0\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"timed_out\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": true\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "logs": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a2d54ad89f-2493-749\",\n  \"stderr\": {\n    \"bytes_hex\": \"54726163656261636b20286d6f737420726563656e742063616c6c206c617374293a0a202046696c6520222f686f6d652f7169616e2d71692f486570746152756e74696d655461736b732f7773702d6863736e2d6b6b742d66697865642d636f6e73756d65722d62643731393732392d76312f7061636b6167652f736f757263652f72756e5f6f776e65722e7079222c206c696e65203138372c20696e203c6d6f64756c653e0a2020202072616973652053797374656d45786974286d61696e2829290a2020202020202020202020202020202020202020205e5e5e5e5e5e0a202046696c6520222f686f6d652f7169616e2d71692f486570746152756e74696d655461736b732f7773702d6863736e2d6b6b742d66697865642d636f6e73756d65722d62643731393732392d76312f7061636b6167652f736f757263652f72756e5f6f776e65722e7079222c206c696e65203136332c20696e206d61696e0a20202020737461747573203d20226661696c6564220a202020205e5e5e5e5e5e0a202046696c6520222f686f6d652f7169616e2d71692f486570746152756e74696d655461736b732f7773702d6863736e2d6b6b742d66697865642d636f6e73756d65722d62643731393732392d76312f7061636b6167652f736f757263652f72756e5f6f776e65722e7079222c206c696e652034372c20696e2073746f700a2020202072616973652054696d656f75744572726f7228226f776e6572206162736f6c7574652077616c6c206f722043505520646561646c696e6522290a54696d656f75744572726f723a206f776e6572206162736f6c7574652077616c6c206f722043505520646561646c696e650a\",\n    \"eof\": true,\n    \"next_offset\": 624,\n    \"offset\": 0,\n    \"size\": 624,\n    \"text\": \"Traceback (most recent call last):\\n  File \\\"/home/qian-qi/HeptaRuntimeTasks/wsp-hcsn-kkt-fixed-consumer-bd719729-v1/package/source/run_owner.py\\\", line 187, in <module>\\n    raise SystemExit(main())\\n                     ^^^^^^\\n  File \\\"/home/qian-qi/HeptaRuntimeTasks/wsp-hcsn-kkt-fixed-consumer-bd719729-v1/package/source/run_owner.py\\\", line 163, in main\\n    status = \\\"failed\\\"\\n    ^^^^^^\\n  File \\\"/home/qian-qi/HeptaRuntimeTasks/wsp-hcsn-kkt-fixed-consumer-bd719729-v1/package/source/run_owner.py\\\", line 47, in stop\\n    raise TimeoutError(\\\"owner absolute wall or CPU deadline\\\")\\nTimeoutError: owner absolute wall or CPU deadline\\n\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  }\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "known_external_exit_code": 124,
+  "complete_scientific_result_admitted": false
+}

@@ -1,0 +1,193 @@
+{
+  "schema": "hepta.same12.f32-finite-repair.source-review.v1",
+  "review_pass": true,
+  "owner_source_eligible": true,
+  "metadata_source_eligible": true,
+  "scientific_execution_admitted": false,
+  "reviewer": "hia_resume",
+  "author": "pocket_resume",
+  "source_freeze_sha256": "fed78d1067d4dcfe64d99202357078568fc68f1eff938995c9bfb1a5a1712a1a",
+  "source_tree": "647df46e842f86c8e6272718fde99cb4e7e88d60",
+  "source_manifest": {
+    "blob": "557b14517ad7d0d1f93733c6304b63a84533edee",
+    "bytes": 4233,
+    "sha256": "53a7d8bcee7813f3896b85d1915fa3a013f99fed22bb9f424330cf207f1d236d"
+  },
+  "kernel": {
+    "path": "source/finite_repair.py",
+    "blob": "ba8bea0e63cf6220ff8f4044d3e39e2a181803fb",
+    "bytes": 22809,
+    "sha256": "32b2de576f6013ca7ff3ac1f8f396f4b55a675df7f9c3686a5887980d76900f3"
+  },
+  "input_adapter": {
+    "path": "source/saved_inputs.py",
+    "blob": "223f7378bc93afbdc8b9d29057a6375799021ab9",
+    "bytes": 7147,
+    "sha256": "49c9d8cda7b9f1406252dbbd93291961a1ef6faf2179ad3fb965cdf4f0ef6eb5"
+  },
+  "owner": {
+    "path": "source/run_once.py",
+    "blob": "2aaaf560be8b45c827377a665bc830398263a731",
+    "bytes": 21920,
+    "sha256": "f57dac7d9d796d45e7ef03e4c406824854dec3b3fdb6592ac5c4637860497052"
+  },
+  "stager": {
+    "path": "source/stage_saved_members.py",
+    "blob": "b4792f51b02799fc509496766a496fe3b0d18116",
+    "bytes": 4589,
+    "sha256": "c7e9afd1cd6abd9b97152a48bbe0564422924ee2490238d41efe5fe9639321d8"
+  },
+  "closure": {
+    "published_files_including_manifest": 19,
+    "all_19_original_bytes_read_and_sha_verified": true,
+    "freeze_bound_files": 17,
+    "all_freeze_entries_match": true,
+    "all_four_Python_and_three_reference_sources_read_in_full": true,
+    "original_payload_check_additionally_read": {
+      "blob": "4934d46852442e679a1b6baca72cc05d891610f2",
+      "bytes": 5403,
+      "sha256": "c3c5ce54e0297064061d5d9331ec0658796e8f343e19356b8615bac58ad6ce77"
+    }
+  },
+  "blocking_findings": [],
+  "actual_reviewer_execution": {
+    "Python_AST_calls": 0,
+    "target_imports": 0,
+    "Fraction_or_RNE_calls": 0,
+    "candidate_or_solver_calls": 0,
+    "model_or_consumer_calls": 0,
+    "H_calls": 0,
+    "Git_ref_mutations": 0
+  },
+  "method": {
+    "fixed_original_domain": true,
+    "rows": 379,
+    "composition": {
+      "nonnegative": 12,
+      "parent_budget": 1,
+      "protected_TRAIN": 354,
+      "finite_F32_hull": 12
+    },
+    "parent_budget": 4,
+    "dimension": 12,
+    "physical_F32_words": 96,
+    "old_words_bit_fixed": 48,
+    "proposals": {
+      "saved_baselines": 2,
+      "endpoint_corners": 128,
+      "predeclared_rays": 32,
+      "total": 162,
+      "ray_k_inclusive": [
+        2,
+        33
+      ],
+      "no_result_adaptive_expansion": true,
+      "deduplication": "12 nonnegative half-word tuple; earliest ID and all origins retained."
+    },
+    "field_semantics": "a_h=I(word_h)*2^-148. Changed coordinates use [-x,+x;+x,-x]. Unchanged coordinates retain every original bit, including signed zeros.",
+    "zero_and_range": "Five frozen zero endpoint coordinates and seven strictly nonrepresentable positive halves are checked. Negative, nonfinite and above-maxfinite inputs are rejected. Exact word bracketing handles zero, subnormal, binade and maxfinite boundaries; at most31 comparisons and exact even-word midpoint ties.",
+    "objective": "Same frozen J(a)=1/2*a^T*Q*a+f^T*a+c, lambda1/256; original384 TRAIN labels already encoded in Q/f/c. No new Gram/residual/solver/consumer calculation.",
+    "row_lift": "For positive row denominator D: slack>=0 iff C*2^148+sum(B_j*I_j)>=0.",
+    "objective_lift": "For positive objective denominator L: 2*L*2^296*J=sum(U_ij*I_i*I_j)+2^149*sum(v_i*I_i)+2^297*w. Checked Q symmetry justifies upper-triangle doubling.",
+    "finite_widths": {
+      "input_rational_bits": 32768,
+      "derived_state_bits": 65536,
+      "LCM_bits": 8192,
+      "row_magnitude_power": 192,
+      "objective_magnitude_power": 320,
+      "F32_scaled_integer_bits": 277,
+      "row_value_cap_bits": 8704,
+      "objective_value_cap_bits": 9216
+    },
+    "independent_final_check": "Different F32 decoding formula;96words;old48 bit identity;centered four-word form;all379 Fraction slacks;original parent budget;full144-term quadratic objective;original materialization byte parity.",
+    "completed_result_guarantee": "After full enumeration and successful postchecks, J_selected<=J_incumbent and J_selected<=J_current because both baselines must be feasible and are included. No strict decrease is promised.",
+    "global_grid_optimality": false,
+    "actual_consumer_or_financial_reward_claimed": false,
+    "old_label_free_tau_rule_retroactively_changed": false
+  },
+  "operation_accounting": {
+    "proposals": 162,
+    "unique_candidates_max": 162,
+    "candidate_row_checks_max": 61398,
+    "independent_final_rows": 379,
+    "endpoint_brackets": 12,
+    "ray_RNE_calls": 384,
+    "bracket_search_comparisons_max": 12276,
+    "F32_integer_decodes_max": 16080,
+    "additional_independent_word_decodes": 96,
+    "per_feasible_candidate_objective_products": 168,
+    "per_feasible_candidate_objective_additions": 90,
+    "per_feasible_candidate_objective_shifts": 79,
+    "complete_success_journal_records_max": 328,
+    "journal_cap": 400,
+    "not_full_instruction_count": true,
+    "all_integer_Fraction_gcd_RNE_parsing_hashing_fsync_costs_charged": true,
+    "new_solver_calls": 0,
+    "new_Gram_builds": 0,
+    "new_TRAIN_residuals": 0,
+    "new_C_score_or_model_calls": 0,
+    "new_RNG_calls": 0
+  },
+  "input_boundary": {
+    "frozen_saved_members": 10,
+    "input_binding_sha256": "305a7806bf9a7b28f604c7a572b25739708bed9b42f78d038463315737ff7b81",
+    "original_archive_sha256": "8590fcf06014c23167b5ef4b9518a96b062040b51c06a860a35679f03b8c683d",
+    "raw_inputs_read_in_this_source_review": 0,
+    "private_arrays_decoded_in_this_source_review": 0,
+    "whole_future_JSON_carriers": 4,
+    "old_TRAIN_carrier_parsing_disclosed": true,
+    "saved_status_authority": "Exact original identities plus prior KKT/objective custody; the saved booleans are not a newly recomputed proof.",
+    "runtime_actual_input_qualification_still_required": true,
+    "exposed64_inputs": false
+  },
+  "owner_contract": {
+    "single_process": true,
+    "inner_children": 0,
+    "isolated_no_bytecode": true,
+    "CPU_soft_seconds": 40,
+    "CPU_hard_seconds": 42,
+    "AS_bytes": 536870912,
+    "one_CPU_affinity": true,
+    "minimum_nice": 15,
+    "work_seconds": 50,
+    "CPython_alarm_trigger_seconds": 52,
+    "required_external_success_seconds": 55,
+    "required_external_cleanup_seconds": 1,
+    "metadata_template_outer_seconds": 20,
+    "source_input_runtime_postchecks": true,
+    "after_runtime_and_diff_saved_before_equality_gate": true,
+    "preloaded_ZIP_cp437": true,
+    "observed_runtime_not_full_machine_image": true,
+    "create_only": true,
+    "per_record_fsync": true,
+    "raw_failure_prefix_collection_required": true,
+    "no_best_so_far_qualification_on_incomplete": true,
+    "internal_terminal_not_external_terminal": true,
+    "post_terminal_packing_failure_overrides_success": true,
+    "max_member_bytes": 4194304,
+    "max_run_bytes": 16777216,
+    "max_run_files": 64,
+    "max_complete_ZIP_bytes": 4194304
+  },
+  "actual_admission_still_required": [
+    "Fresh actual metadata in the selected isolated CPython with all original10 inputs, full source identity and observed runtime.",
+    "Root review and admission bound by hashes; separately verified external GNU timeout or equivalent55s success plus1s cleanup; exact exit/logs/reap.",
+    "Actual schema, geometry, denominator/width, baseline feasibility and original objective equality gates. Source eligibility does not certify these private input values.",
+    "Complete raw output and partial-file collection even without final ZIP; normal cloud/private transport scope independently qualified."
+  ],
+  "limitations": [
+    "No scientific target was executed in this source review; this is not actual run approval.",
+    "CPython signal handlers are callback triggers, not OS hard deadlines; the external owner remains mandatory.",
+    "Early initialization, hard exit, cap exhaustion or fsync errors may omit FAILURE/TERMINAL/ZIP. Preserve whatever raw prefix and external evidence exist; do not retry the identity.",
+    "A payload saved before later postchecks fail is unqualified; FINAL_SELECTED/internal terminal alone does not grant success.",
+    "Completed candidate records contain all failed-row indices and a digest of all lifted slack numerators, not every candidate's full379 slack vector. Original rows and word tuples remain pinned for any separately authorized saved audit.",
+    "New TRAIN-objective-based selection and costs are separate from the old label-free first-feasible tau realization and original DIRECT/BP budget.",
+    "Common denominator/width failure or timeout is a resource rejection, not mathematical infeasibility or consumer quality failure.",
+    "Normal Colab/Kaggle allocation, profile expansion, account switching, model inference, fresh holdout and deployment are not authorized by this review."
+  ],
+  "nonblocking_clarifications": [
+    "Read the actual original materialize function in payload_check.py blob4934d46852442e679a1b6baca72cc05d891610f2; fixed_realization.py is its caller.",
+    "INPUT_BINDINGS phrase allowed_new_scientific_information=None means no new input observations. Candidate/objective computations are new charged work.",
+    "The kernel checks Q symmetry and exact prior identities; it does not rebuild the original384-row objective or rerun the previous KKT proof."
+  ]
+}

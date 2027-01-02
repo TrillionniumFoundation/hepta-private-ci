@@ -1,0 +1,109 @@
+{
+  "schema": "hepta.same12.f32-finite-repair.input-bindings.v1",
+  "execution_id": "wsp-bd719729-same12-f32-finite162-v1",
+  "original_archive": {
+    "file_name": "Same12_v5_Typing_Alias_r1_Actual_Complete.private.zip",
+    "bytes": 7043918,
+    "sha256": "8590fcf06014c23167b5ef4b9518a96b062040b51c06a860a35679f03b8c683d",
+    "library_file_id": "libfile_fde3_f-92daacee3b7c8191a9f3309a09e5adb9_8da960a3c0b48191a74898256d846263"
+  },
+  "files": [
+    {
+      "path": "actual_once/science/SHARED_DOMAIN.private.json",
+      "bytes": 720715,
+      "sha256": "e6c59ffb0130aed16686c2a3dda92e7b9f28e1f4c75affd8e4912b7a6d48d69b",
+      "name": "SHARED_DOMAIN.private.json"
+    },
+    {
+      "path": "actual_once/science/DIRECT_DENSE_KKT.private.json",
+      "bytes": 596533,
+      "sha256": "8690aaded2cc68bd8da196b8978bf0d7809d2b3f4859c8f30dbccc4124f0f4d2",
+      "name": "DIRECT_DENSE_KKT.private.json"
+    },
+    {
+      "path": "actual_once/science/SHARED_OBJECTIVE.private.json",
+      "bytes": 429437,
+      "sha256": "586a5117d004f3f64ae57ef99e2416d8f9d86e08855463f07acb4788ac49d3bc",
+      "name": "SHARED_OBJECTIVE.private.json"
+    },
+    {
+      "path": "actual_once/science/ORIGINAL_CURRENT.f32le",
+      "bytes": 384,
+      "sha256": "3dfc665db84401ec4be1fa951dea92995fb979526baad6a189a269b7d065b4ff",
+      "name": "ORIGINAL_CURRENT.f32le"
+    },
+    {
+      "path": "actual_once/science/ORIGINAL_PARENT.f32le",
+      "bytes": 384,
+      "sha256": "e003236f2fa032efb1db42c48a240243e7f4369ff77161ad1554c90fae6f87f5",
+      "name": "ORIGINAL_PARENT.f32le"
+    },
+    {
+      "path": "actual_once/science/DIRECT_FINAL.f32le",
+      "bytes": 384,
+      "sha256": "94b763194d300b531f424dc9cbc9ed28ffe2ae17566aecd256463b1e49901ccf",
+      "name": "DIRECT_FINAL.f32le"
+    },
+    {
+      "path": "actual_once/science/DIRECT_F32_OBJECTIVE.private.json",
+      "bytes": 1601,
+      "sha256": "3785bbff8a33d1cf4fdc6c6fa9c1e83e6c4669b711779d49cb72fcaa86208551",
+      "name": "DIRECT_F32_OBJECTIVE.private.json"
+    },
+    {
+      "path": "actual_once/science/DIRECT_ENDPOINT_OBJECTIVE.private.json",
+      "bytes": 20710,
+      "sha256": "5cd1b9a1a43b3f2bb61f39d66dfd0eb493eb5dc3f96e19a31f26fe5702abf94d",
+      "name": "DIRECT_ENDPOINT_OBJECTIVE.private.json"
+    },
+    {
+      "path": "actual_once/science/DIRECT_F32_SELECTION.private.json",
+      "bytes": 867,
+      "sha256": "18036625c1752b7eb2ba3db373d9e34bbe1616c2d6b7b54a53af1d88dff0667f",
+      "name": "DIRECT_F32_SELECTION.private.json"
+    },
+    {
+      "path": "actual_once/science/DIRECT_F32_PHYSICAL.private.json",
+      "bytes": 237974,
+      "sha256": "cf36b5c7525810036d891f7ae513fb0bc3282024aa509d7ae2db30541ec96eb2",
+      "name": "DIRECT_F32_PHYSICAL.private.json"
+    }
+  ],
+  "allowed_new_scientific_information": "None. Reuse the already saved DIRECT point, original 379 rows and original TRAIN objective.",
+  "whole_JSON_carriers_parsed": [
+    "SHARED_DOMAIN.private.json",
+    "DIRECT_DENSE_KKT.private.json",
+    "SHARED_OBJECTIVE.private.json",
+    "DIRECT_F32_OBJECTIVE.private.json"
+  ],
+  "semantic_fields_used": {
+    "domain": [
+      "schema",
+      "rows",
+      "a0",
+      "cost",
+      "old_cost",
+      "original_old24_words"
+    ],
+    "KKT": [
+      "schema",
+      "point",
+      "saved successful primal/stationarity/complementarity/uniqueness statuses"
+    ],
+    "objective": [
+      "schema",
+      "Q",
+      "f",
+      "constant",
+      "a0",
+      "lambda"
+    ],
+    "incumbent_objective": [
+      "objective_value",
+      "rowwise_equals_expanded",
+      "NDU_or_financial_reward"
+    ]
+  },
+  "label_scope": "The complete objective JSON carrier is lexically parsed, including already exposed TRAIN label keys. No new label is decoded from an experiment, no X/bias/labels key is numerically used or reconstructed. Q/f/constant already carry the original 384 TRAIN label information; selection is explicitly TRAIN-objective-based.",
+  "baseline_status_authority": "Exact original-byte identities plus prior saved-KKT audit, not caller-provided booleans alone."
+}

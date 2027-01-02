@@ -1,6 +1,6 @@
 {
-  "schema": "hepta.wsp.current-evidence-status.r33",
-  "revision": "R33",
+  "schema": "hepta.wsp.current-evidence-status.r38",
+  "revision": "R38",
   "timezone_for_user": "America/New_York",
   "historical_status": {
     "commit": "b16cf4f034fb422453d6751b27ba4113c2708f7d",
@@ -60,7 +60,55 @@
     },
     "consumer_calls": 0,
     "fresh_holdout_rows": 0,
-    "method_quality_ranking_admitted": false
+    "method_quality_ranking_admitted": false,
+    "warm_r1": {
+      "status": "FAILED_EVIDENCE_LIMIT",
+      "external_exit_code": 1,
+      "external_seconds": 247.446493829,
+      "backwards_completed": 96,
+      "QP_KKT_completed": 96,
+      "projection_files_saved": 95,
+      "required_updates": 128,
+      "evidence_bytes_before_failed_record": 20898874,
+      "QP_iterations": 236,
+      "rational_operations": 6670117,
+      "full_raw_custody": "LOST_AFTER_TMPFS_RESET_4",
+      "quality_ranking_admitted": false,
+      "surviving_original_tool_observations": {
+        "library_file_id": "libfile_fde3_f-332795f38f9c8191b16c4d7de380ccfc_8da960a3c0b48191a74898256d846263",
+        "bytes": 35352,
+        "sha256": "f086e6e003bc7077152c1cba757e99ebd10fff00c75298caab7150aeb85925a3"
+      }
+    },
+    "schur_tokens_r1": {
+      "source_tree": "cfc30219012f4ad04cb6e524bc454becfbf354ab",
+      "source_review_pass": true,
+      "actual_execution_completed": false,
+      "science_budget_bytes": 20971520,
+      "per_arm_seconds": 240,
+      "required_backwards": 128,
+      "full_379_KKT_each": true,
+      "metadata_exit0": true,
+      "metadata_job": "1a2d54c471d-2493-770",
+      "runtime_observed_files": 92,
+      "runtime_bytes": 28193049,
+      "source_bindings": 64,
+      "independent_review_tree": "0bab9b3b839dbf356cd8905b176af67ebc9d937a",
+      "Root_admitted": true,
+      "actual_preparation_job": "1a2d5587beb-2493-896",
+      "science_started": true,
+      "science_job": "1a2d55b00ea-2493-8c8",
+      "state": "ACTUAL_DISPATCHED_NOT_YET_COMPLETE"
+    },
+    "finite_f32_162": {
+      "source_tree": "647df46e842f86c8e6272718fde99cb4e7e88d60",
+      "candidate_count_maximum": 162,
+      "independent_source_review_pass": true,
+      "review_tree": "64fee843e36ebe0b9d49b7d2a8b915eb09051a96",
+      "executed": false,
+      "selection_uses_original_TRAIN_objective": true,
+      "same_budget_as_old_label_free_realization_claimed": false
+    }
   },
   "interval_consumer": {
     "actual_exit0": true,
@@ -72,7 +120,7 @@
     "independent_seed_pairs": 32,
     "new_blind_samples": 0,
     "conditional_binary64_graph": true,
-    "original_numpy_job_executed": false,
+    "original_numpy_job_executed": true,
     "independent_saved_assertions": 211863,
     "independent_saved_audit_reran_dots": false,
     "actual_tree": "767020bc58b4f32a2784807cd07cad407acd92dd",
@@ -88,66 +136,22 @@
     "actual_tree": "5fe6375c1d500cdd1703bcfcdc70c8564ecb2d6d"
   },
   "runtime": {
-    "schema": "hepta.wsp.r33.native-read-observation.v1",
-    "observed_at_utc": "2027-01-02 05:26:02 UTC",
-    "reads": [
-      {
-        "tool": "hia_describe manifest",
-        "original_result": {
-          "status": "fulfilled",
-          "value": {
-            "content": [
-              {
-                "type": "text",
-                "text": "tool call error: tool call failed for `codex_apps/h.hia_describe`\n\nCaused by:\n    Mcp error: -32603: Internal error"
-              }
-            ],
-            "isError": true
-          }
-        }
-      },
-      {
-        "tool": "effective_config",
-        "original_result": {
-          "status": "fulfilled",
-          "value": {
-            "content": [
-              {
-                "type": "text",
-                "text": "tool call error: tool call failed for `codex_apps/h.effective_config`\n\nCaused by:\n    Mcp error: -32603: Internal error"
-              }
-            ],
-            "isError": true
-          }
-        }
-      },
-      {
-        "tool": "host_health rog",
-        "original_result": {
-          "status": "fulfilled",
-          "value": {
-            "content": [
-              {
-                "type": "text",
-                "text": "tool call error: tool call failed for `codex_apps/h.host_health`\n\nCaused by:\n    Mcp error: -32603: Internal error"
-              }
-            ],
-            "isError": true
-          }
-        }
-      }
-    ],
-    "observed": "All three normal read-only calls returned MCP -32603 Internal error",
-    "new_reachability_established": false,
-    "new_hia_contract_read": false,
-    "new_runtime_or_cloud_authority": false,
-    "restarts_or_session_resets": 0,
-    "new_remote_jobs": 0
+    "ROG_connection_recovered": true,
+    "ROG_three_arm_source_files": 91,
+    "ROG_three_arm_runtime_files": 92,
+    "ROG_three_arm_pre_post_identity_pass": true,
+    "ROG_nominal_python": "3.12.3",
+    "typing_alias_binding_source_exact": true,
+    "source_only_host_port_changed_algorithm": false,
+    "external_timeout_implementation": "uutils coreutils 0.10.0",
+    "timeout_regular_path": "/usr/lib/cargo/bin/coreutils/timeout",
+    "timeout_sha256": "5f38b5ed469e7b3c11ab75230de360651268d983260b5c9cea36f81a5a8ed842",
+    "local_persistent_disk_full_observed": true,
+    "ROG_durable_storage_used": true,
+    "production_calls": 0
   },
   "historical_unknown_jobs": {
-    "guard_qualification_external_exit0": "1a2d4974782-5600-3fe9",
     "guard_collector_unknown": "1a2d4a49696-5600-4073",
-    "numpy_input_stage_unknown": "1a2d49a9e8a-5600-401d",
     "symmetry_cancel_unknown": "1a2d49cf55e-5600-4041",
     "symmetry_cloud": "ea2dc72a-8908-4a6a-a90e-22f11b04d732",
     "EWMA_cloud": "9d599ea5-e960-48d2-8b46-53256978143f",
@@ -155,44 +159,79 @@
   },
   "pocket": {
     "latest_observation_historical_not_current": true,
-    "recovered_paths_of759": 154,
-    "marker_only_paths": 72,
-    "price_logits32_available": 32,
-    "scorer1_inputs32_available": 32,
-    "postGELU32_available": 3,
-    "act0_files5_available": 0,
-    "all_budget_ACT_exclusion": "UNKNOWN"
+    "r5": {
+      "train_rows": 32,
+      "ACT_protected_rows": 40,
+      "scorer3_A_parameters": 768,
+      "fixed_B": true,
+      "original_Brier": 0.7949825836913207,
+      "ridge_Brier": 0.7949743680855335,
+      "BP64_Brier": 0.7949813768438904,
+      "hits_all": 9,
+      "ACT_all": 0,
+      "objectives_and_compute_matched": false
+    },
+    "captured_ACT72": {
+      "actual_exit0": true,
+      "execution_id": "wsp-pocket-act-bound-bd719729-captured72-r1",
+      "outer_chunk": "d9460d",
+      "outer_seconds": 1.767517696,
+      "rows": 72,
+      "F32_values_decoded": 198612,
+      "tail_coefficients": 256,
+      "M_display": 0.7309829604500078,
+      "minimum_saved_conditional_error_room_display": 1608.417538088145,
+      "maximum_saved_conditional_error_room_display": 1814.73565332252,
+      "actual_ACT_exclusion": null,
+      "actual_backend_qualified": false,
+      "full_budget_actual_exclusion": false,
+      "all72_pooled_originals_now_present": true,
+      "remaining26_recovery_target_calls": 0,
+      "complete_original_custody_library_file_id": "libfile_fde3_f-966152f810a08191bf497b4c678c9596_8da960a3c0b48191a74898256d846263"
+    },
+    "machine_error_bridge": {
+      "source_tree": "1bc27f8bf64fcd3c9b898a7ba67809504492b4b6",
+      "conditional_only": true,
+      "actual_Pocket_backend_qualified": false,
+      "new_numeric_calls": 0,
+      "independent_review_tree": "9cd3294e39e889da93d7a26e72b91f2d25c3f8e5"
+    }
   },
   "ongoing": [
     {
-      "id": "WARM_WORKING_SET",
-      "state": "SOURCE_IN_PROGRESS"
+      "id": "SAME12_SCHUR_TOKENS",
+      "state": "SCIENCE_DISPATCHED_RESULT_PENDING"
     },
     {
-      "id": "F32_SLACK_REPAIR",
-      "state": "NEW_DERIVATION_NOT_EXECUTED"
+      "id": "FINITE_F32_162",
+      "state": "SOURCE_REVIEWED_ACTUAL_PENDING"
     },
     {
-      "id": "THREE_ARM_GUARD_ABLATION",
-      "state": "SOURCE_ONLY_OWNER_BINDING_PENDING"
+      "id": "POCKET_BACKEND_ERRORS",
+      "state": "CONDITIONAL_PROOF_ACTUAL_IDENTITY_PENDING"
     },
     {
-      "id": "POCKET_BOUND",
-      "state": "SOURCE_AND_INPUT_RECOVERY"
+      "id": "ORIGINAL_NUMPY1408",
+      "state": "TIMED_OUT_90_TRAIN_RECORDS_NO_COMPLETE_QUALITY_RESULT"
     },
     {
-      "id": "FEE_ACT_INTERFACE",
-      "state": "INCREMENTAL_REVIEW_PENDING"
+      "id": "GLOBAL_NDU_DAG",
+      "state": "PROOF_AND_INTERFACE_INDEPENDENT_REVIEW_PASS_ACTUAL_LAW_PENDING"
+    },
+    {
+      "id": "REPO_CI",
+      "state": "FORMAT_CANDIDATES_VERIFIED_SPECIFIC_138_DIAGNOSTICS_IN_PROGRESS"
     }
   ],
   "remaining_blockers": [
-    "128-step complete comparison",
-    "F32 realization improvement",
-    "Guard ablation actual effect",
-    "Pocket complete ACT bound",
-    "New blind data and financial payoff",
-    "Native general edit verify rollback",
-    "Original cloud reconciliation and H connection"
+    "Complete fixed128 DIRECT/BP comparison and actual consumer comparison",
+    "Finite F32 repair actual result and independent validation",
+    "Actual Pocket backend full-domain machine-error binding",
+    "New blind samples and actual execution cost / financial payoff",
+    "Global multi-time NDU improvement with joint successor/fee law and reset semantics",
+    "Native HIA general parameter edit, verification and stateful rollback",
+    "Unknown original Colab jobs and Kaggle authentication",
+    "CI remaining exact diagnostics and canonical document path"
   ],
   "organization": {
     "historical_files": 4015,
@@ -201,6 +240,167 @@
     "clone_history_size_reduction_claimed": false,
     "CI_rules_changed": false,
     "review_tree": "8aff6490f15bdad153a6aea9fec69840c55471be",
-    "actual_final_CI": "NOT_YET_OBSERVED"
+    "actual_final_CI": "ae40d99 has real Codespell, format and document-contract failures; fixes under review"
+  },
+  "user_date": "2027-01-01",
+  "previous_status": {
+    "commit": "ae40d9945b37e907a894d39ce4db3cb89e0c78a4",
+    "schema": "hepta.wsp.current-evidence-status.r33"
+  },
+  "latest_scoped_repository_read": {
+    "commit": "554cf8e37c88f82c3cb5f9df3b9216c7403ff2b1",
+    "scope": [
+      "marked_event_cost_closure_20270101/README_ZH.md",
+      "implicit_ndu_autograd_v3/README_ZH.md"
+    ],
+    "whole_repository_latest_audit_claimed": false
+  },
+  "guard_ablation": {
+    "state": "COMPLETED_TRAIN_ONLY",
+    "execution_id": "wsp-bd719729-guard-relax22-train-v3-persistent-replication-rog-port-r1",
+    "job_id": "1a2d5380fe6-2493-56d",
+    "external_exit0": true,
+    "output_complete": true,
+    "output_durable": true,
+    "worker_reaped": true,
+    "worker_cpu_seconds": 25.404812,
+    "elapsed_after_artifact_fsync_seconds": 43.2909634509997,
+    "result_sha256": "6673a099fd586c2a8402e1f355e07659ef6d9dbffadf471d680df317bc3e88b4",
+    "new_independent_samples": 0,
+    "QP_calls": 3,
+    "independent_KKT": 3,
+    "QP_iterations": 93,
+    "rational_operations": 2796135,
+    "conditional_TRAIN_readouts": 1536,
+    "actual_consumer_calls": 0,
+    "anchor_correct": 346,
+    "arms": {
+      "CORRECT22_RELAX357": {
+        "correct": 348,
+        "continuous_J": {
+          "approximate_display_only": 0.3463773271978937,
+          "exact_saved": true
+        },
+        "F32_J": {
+          "approximate_display_only": 0.37267369680333684,
+          "exact_saved": true
+        },
+        "original_contract": false,
+        "payload_sha256": "94b763194d300b531f424dc9cbc9ed28ffe2ae17566aecd256463b1e49901ccf"
+      },
+      "ORIGINAL379": {
+        "correct": 348,
+        "continuous_J": {
+          "approximate_display_only": 0.3463773271978937,
+          "exact_saved": true
+        },
+        "F32_J": {
+          "approximate_display_only": 0.37267369680333684,
+          "exact_saved": true
+        },
+        "original_contract": true,
+        "payload_sha256": "94b763194d300b531f424dc9cbc9ed28ffe2ae17566aecd256463b1e49901ccf"
+      },
+      "WRONG22_RELAX357": {
+        "correct": 346,
+        "continuous_J": {
+          "approximate_display_only": 0.3423525383150099,
+          "exact_saved": true
+        },
+        "F32_J": {
+          "approximate_display_only": 0.37080938183510925,
+          "exact_saved": true
+        },
+        "original_contract": false,
+        "payload_sha256": "26698afa0ba8ca5f156c63547aeb5ab705c9f06075758c32c0e3bec1a0ecc0c4"
+      }
+    },
+    "production_adoption": false,
+    "NDU_reward_claimed": false,
+    "old_v2": {
+      "external_exit0": true,
+      "raw_result_lost_before_quality_read": true,
+      "new_run_is_additional_replication": true
+    },
+    "complete_originals": {
+      "files": 82,
+      "bytes": 19137858,
+      "ROG_durable": true,
+      "library_upload_state": "COMPLETE",
+      "library_file_id": "libfile_fde3_f-6bb8d63e7b088191984fb95fbf203278_8da960a3c0b48191a74898256d846263",
+      "archive_bytes": 3784363,
+      "archive_sha256": "32ea31a747417460b154a957e3ecc5efc490b4a3b39a370d20009ccbf4380182",
+      "outer_receipts_library_file_id": "libfile_fde3_f-4876f0a296e08191b5baebc385768cb3_8da960a3c0b48191a74898256d846263",
+      "custody_tree": "7c8e73d931ff7ff48e2f9e560071e3f4cfde89d7"
+    }
+  },
+  "native_guard48": {
+    "original_job": "1a2d4974782-5600-3fe9",
+    "external_exit0": true,
+    "complete_original_custody": true,
+    "independent_saved_audit_pass": true,
+    "VM_calls": 96,
+    "native_calls": 96,
+    "fixed_cases": 48,
+    "expected_supported": 32,
+    "unsupported": 16,
+    "unsupported_outputs_discarded": true,
+    "overflow_status3_exercised": false,
+    "raw_native_output_bytes_saved": false,
+    "complete_return_objects_saved": true,
+    "same_ELF_bytes": 55512,
+    "unchanged_artifact": true,
+    "real_708_rows": 0,
+    "parameter_owner_calls": 0,
+    "production_adoption": 0,
+    "review_tree": "460f0f51b138412a133e68cf7bb67081c0e5fd6f"
+  },
+  "numpy1408": {
+    "input_stage_exit0": true,
+    "metadata_job": "1a2d4f4bb7c-2493-d0",
+    "metadata_exit0": true,
+    "source_AST": 12,
+    "runtime_files": 3503,
+    "runtime_bytes": 239864568,
+    "all_runtime_hashes_equal": true,
+    "metadata_target_calls": 0,
+    "original_metadata_qualified_false_preserved": true,
+    "independent_source_review_pass": true,
+    "Root_prior_external_originals_verified": true,
+    "science_executed": true,
+    "science_job": "1a2d54ad89f-2493-749",
+    "external_state": "timed_out",
+    "external_exit_code": 124,
+    "output_complete": true,
+    "output_durable": true,
+    "worker_terminal_saved": false,
+    "RESULT_saved": false,
+    "saved_TRAIN_records": 90,
+    "saved_SCORE_values": 180,
+    "saved_EXPOSED_records": 0,
+    "partial_labels_decoded": false,
+    "complete_quality_comparison_admitted": false,
+    "failed_prefix_custody": {
+      "first_collector_job": "1a2d552b955-2493-827",
+      "external_exit_code": 1,
+      "reason": "ZIP exceeded original4MiB RLIMIT_FSIZE",
+      "manifest_task_files": 42,
+      "manifest_task_bytes": 6862200,
+      "complete_original_task_directory_observed": true,
+      "complete_Library_custody": false,
+      "revised_byte_only_partition_collector": "SOURCE_PREPARATION"
+    }
+  },
+  "global_ndu_dag": {
+    "source_tree": "7fe40a583794a7aae555700a1603357b62e6e7be",
+    "review_tree": "b2be3363687e36c4b402f76e7fbbe109eeb5527f",
+    "independent_proof_review_pass": true,
+    "finite_DAG_and_full_trajectory_objectives_distinct": true,
+    "joint_law_bound": true,
+    "block_dual_norm_prerequisite_explicit": true,
+    "whole_parameter_tube_prerequisite_explicit": true,
+    "actual_Pocket_joint_law_qualified": false,
+    "global_nonconvex_optimum_proved": false,
+    "model_numeric_calls": 0
   }
 }

@@ -1,0 +1,231 @@
+{
+  "schema": "hepta.frozen-price-consumer-capacity-independent-proof-review.v1",
+  "reviewer": "independent shadow_resume",
+  "review_pass": true,
+  "review_kind": "SOURCE_AND_PURE_PARAMETER_PROOF_WITH_SAVED_RATIONAL_WITNESS_IDENTITIES",
+  "scope": "Two fixed PRICE consumers only. No model, saved logits, evaluation rows, labels, fit, threshold selection or consumer re-execution.",
+  "bindings": [
+    {
+      "path": "price_consumer_capacity_certificate.py",
+      "bytes": 3533,
+      "sha256": "713506281d9f0c86693e3379d9795fc62f82986b749ab340671a159bc06c29b4"
+    },
+    {
+      "path": "CAPACITY_PROTOCOL.json",
+      "bytes": 721,
+      "sha256": "3c952fd7c290c8c09bb178b17709f10868b3076e9dbba24b323ceb7ea2e8de88"
+    },
+    {
+      "path": "CAPACITY_PROOF_ZH.md",
+      "bytes": 2407,
+      "sha256": "7e1e6bd0f1a326042df4f64089372731ed12d6d18cb232e83569c2025de033d8"
+    },
+    {
+      "path": "capacity_certificate_v1/CAPACITY_CERTIFICATE.public.json",
+      "bytes": 10502,
+      "sha256": "a0d117d231355b57d36b9e24bcd9daf4245740f72eeeb60e4d72221bbb75214d"
+    },
+    {
+      "path": "preparation_v3/FROZEN_PARAMETERS.v2.public.json",
+      "bytes": 10798,
+      "sha256": "3e700bf92f5780efddc9e61ba681860b567ec64a05123d26baa1cdf5d779b09e"
+    },
+    {
+      "path": "original_runtime/learn/laya_cell/resident_price_calibration_v3.py",
+      "bytes": 10137,
+      "sha256": "623e2e871644d6f68efaba91e331150da0a453b557155aec4665b21b28dd0a96"
+    }
+  ],
+  "exact_witness_check": {
+    "scope": "BigInt identities on saved fixed-profile certificate; no consumer/model/row evaluation",
+    "inequalities": [
+      {
+        "model": "child",
+        "class": 0,
+        "dominator": 3,
+        "stored_exact_upper_matches": true,
+        "strict_exclusion_verified": true
+      },
+      {
+        "model": "child",
+        "class": 1,
+        "dominator": 3,
+        "stored_exact_upper_matches": true,
+        "strict_exclusion_verified": true
+      },
+      {
+        "model": "child",
+        "class": 2,
+        "dominator": 3,
+        "stored_exact_upper_matches": true,
+        "strict_exclusion_verified": false
+      },
+      {
+        "model": "child",
+        "class": 3,
+        "dominator": 2,
+        "stored_exact_upper_matches": true,
+        "strict_exclusion_verified": false
+      },
+      {
+        "model": "child",
+        "class": 4,
+        "dominator": 3,
+        "stored_exact_upper_matches": true,
+        "strict_exclusion_verified": true
+      },
+      {
+        "model": "child",
+        "class": 5,
+        "dominator": 3,
+        "stored_exact_upper_matches": true,
+        "strict_exclusion_verified": true
+      },
+      {
+        "model": "child",
+        "class": 6,
+        "dominator": 3,
+        "stored_exact_upper_matches": true,
+        "strict_exclusion_verified": true
+      },
+      {
+        "model": "parent_distinct_comparator",
+        "class": 0,
+        "dominator": 3,
+        "stored_exact_upper_matches": true,
+        "strict_exclusion_verified": true
+      },
+      {
+        "model": "parent_distinct_comparator",
+        "class": 1,
+        "dominator": 3,
+        "stored_exact_upper_matches": true,
+        "strict_exclusion_verified": true
+      },
+      {
+        "model": "parent_distinct_comparator",
+        "class": 2,
+        "dominator": 3,
+        "stored_exact_upper_matches": true,
+        "strict_exclusion_verified": false
+      },
+      {
+        "model": "parent_distinct_comparator",
+        "class": 3,
+        "dominator": 2,
+        "stored_exact_upper_matches": true,
+        "strict_exclusion_verified": false
+      },
+      {
+        "model": "parent_distinct_comparator",
+        "class": 4,
+        "dominator": 3,
+        "stored_exact_upper_matches": true,
+        "strict_exclusion_verified": true
+      },
+      {
+        "model": "parent_distinct_comparator",
+        "class": 5,
+        "dominator": 3,
+        "stored_exact_upper_matches": true,
+        "strict_exclusion_verified": true
+      },
+      {
+        "model": "parent_distinct_comparator",
+        "class": 6,
+        "dominator": 3,
+        "stored_exact_upper_matches": true,
+        "strict_exclusion_verified": true
+      }
+    ],
+    "constants_exact": true,
+    "strict_final_margin_negative": true,
+    "count": 14,
+    "new_consumer_calls": 0,
+    "new_row_reads": 0
+  },
+  "conclusions": {
+    "child": {
+      "profile_id": "8090d993d55edf69e86639f053f02c78325e3f0e01f4351a76ba85ea89a9ec3c",
+      "excluded_argmax_classes": [
+        0,
+        1,
+        4,
+        5,
+        6
+      ],
+      "classes_not_ruled_out": [
+        2,
+        3
+      ]
+    },
+    "parent_distinct_comparator": {
+      "profile_id": "7b4c03a37896cb65f23f225e3a36093321261980f8d49ccc6f0f22f87b8794ed",
+      "excluded_argmax_classes": [
+        0,
+        1,
+        4,
+        5,
+        6
+      ],
+      "classes_not_ruled_out": [
+        2,
+        3
+      ]
+    },
+    "exclusion_applies_to": "Every successfully returned output of the unchanged pinned consumer under the listed arithmetic and input assumptions.",
+    "not_ruled_out_implies_neural_reachability": false,
+    "parent_comparator_is_historical_parent_native_consumer": false,
+    "exclusion_proves_brier_implementation_error": false,
+    "quality_admission": false,
+    "production_adoption_count": 0
+  },
+  "source_checks": [
+    "The original _probabilities accepts exactly seven finite int/float coordinates in [0,1], checks abs(sum(values)-1)<=1e-5, then divides by a newly evaluated sum.",
+    "For an unchanged input list and floating-point environment, the two calls to sum return the same value. No inference about concurrent mutation or a changing rounding environment is made.",
+    "The original expression is prior-weight*mean+weight*value, followed by checks of nonnegative finite coordinates and an actual total within 1e-5 of one, then division by that common total.",
+    "The two pinned weights are strictly positive, so the separate weight==0 branch is not used by this certificate.",
+    "The certificate does not alter the calibrated coefficients, training statistics, runtime decision rules or model weights."
+  ],
+  "assumptions": [
+    "Parameters and source bytes are exactly those bound above; JSON binary64 values are interpreted as their exact rational values.",
+    "Each invocation has a fixed, unmodified input list and floating-point environment.",
+    "Python basic floating-point arithmetic follows finite IEEE binary64 operations with the stated conservative absolute error envelopes; the proof does not infer a measured floating-point environment from the certificate.",
+    "Successful return is required. A consumer rejection does not constitute an emitted prediction.",
+    "No fused, rewritten, lower-precision or otherwise different consumer implementation is substituted without a new bound."
+  ],
+  "proof": [
+    "Let a_i=prior_i-w*mean_i as exact rationals, u=2^-53 and epsilon be the exact binary64 value of 1e-5. The saved parameters satisfy 0<w<=1, prior/mean in [0,1] and a_i in [0,1].",
+    "The checked total T lies in [1-epsilon,1+epsilon]; near one the subtraction from one is exact by Sterbenz. With a fixed list/environment the same T is subsequently used for normalization. Every rounded normalized raw coordinate lies in [0,R], where R=1/(1-epsilon)+4u<2.",
+    "All intermediate magnitudes in prior-w*mean+w*r are bounded by four. Allowing 8u absolute error per basic operation is conservative for every normal IEEE rounding direction in this bounded domain, including tiny-result absolute errors. Four operations yield at most 32u error per coordinate and 64u error in a coordinate difference.",
+    "For each j choose the fixed other index k maximizing a_k. With r_j<=R and r_k>=0, the exact difference is at most U_j=a_j+w*R-a_k.",
+    "Every saved rational U_j was independently checked by BigInt identities against the fixed binary64 parameter rationals; each chosen k was checked against all other intercepts. The exact comparison U_j<-512u holds precisely for the five listed classes in each profile.",
+    "For each excluded class, the rounded pre-normalization difference is less than -448u. The final successful-return total S is positive and at most 1+epsilon. The two final divisions contribute at most 16u combined error, so the emitted difference is less than -448u/(1+epsilon)+16u<0.",
+    "The strict negativity rules out even an argmax tie with the fixed dominator. The decimal approximations in the certificate are not used as proof."
+  ],
+  "engineering_consequences": [
+    "Keeping the pinned consumer fixed, upstream neural weight edits alone cannot emit any of the five excluded argmax classes, irrespective of the upstream editing norm budget.",
+    "A planner seeking one of those classes must report a consumer-interface obstruction, rather than spend model calls searching only upstream weights.",
+    "The result does not prove that classes 2 or 3 can be realized by the current neural architecture or any permitted weight-edit budget.",
+    "If this fixed class decision is evaluated under a separate specified target law, its classification accuracy cannot exceed that law's mass on classes {2,3}; this review does not read labels or estimate that mass.",
+    "Expanding an output set would require separately authorized consumer/profile/interface changes and fresh validation. The proof does not select a new weight, temperature, threshold or profile.",
+    "Strong shrinkage may be appropriate for a fixed Brier objective. A class-coverage limitation alone does not establish a bug or improve trading or NDU value."
+  ],
+  "execution_accounting": {
+    "proof_verification_only": true,
+    "saved_class_inequalities_verified": 14,
+    "new_model_calls": 0,
+    "new_consumer_calls": 0,
+    "new_evaluation_row_reads": 0,
+    "new_saved_logit_reads": 0,
+    "new_label_reads": 0,
+    "new_fit_calls": 0,
+    "new_rng_calls": 0,
+    "new_parameters_or_candidates": 0,
+    "certificate_helper_not_rerun": true,
+    "helper_physical_terminal_independently_reaudited_here": false,
+    "helper_elapsed_field_scope": "The retained certificate records its pre-publication elapsed snapshot. This proof review does not equate it with total process duration."
+  },
+  "prior_records_unchanged": true,
+  "git_ref_updates": 0
+}

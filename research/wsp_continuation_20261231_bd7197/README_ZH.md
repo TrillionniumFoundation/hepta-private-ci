@@ -1,9 +1,10 @@
-# Weight-Space Programming — R33
+# Hepta Weight-Space Programming：当前研究入口
 
-主报告见 [REPORT_ZH.md](REPORT_ZH.md)，逐项状态见 [CURRENT_EVIDENCE_STATUS.json](CURRENT_EVIDENCE_STATUS.json)。
+当前修订R38，日期2027-01-01（America/New_York）。
 
-两保存字段在704个既定设计的动作均与current相同。同域DIRECT/BP已实跑：DIRECT完成，BP原预算内35/128投影，质量对比未完成。
+- [研究报告](REPORT_ZH.md)：三臂代理目标/动作分离、ACT72、F32、Schur/BP与全局NDU。
+- [机器状态](CURRENT_EVIDENCE_STATUS.json)：实际完成、失败前缀、来源与未闭合项。
+- [完整文件索引](ARTIFACT_MANIFEST.json)：逐文件Git blob、长度及SHA256。
+- [历史索引](history/)：既有实验、UNKNOWN与丢失记录保持可追溯。
 
-本目录保留本轮完整源包、结果和审查；R1–R32全部原字节留在可达commit b16cf4f034fb422453d6751b27ba4113c2708f7d。完整索引和恢复要求见 [history/INDEX.json](history/INDEX.json)。
-
-生产采用0，真实交易0，继续推进尚未闭合的blocker。
+生产采用及真实下单均为0；全部blocker未关闭。

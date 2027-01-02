@@ -1,0 +1,492 @@
+--- original/once_common.py
++++ new/once_common.py
+@@ -9,7 +9,7 @@
+ import sys
+ import time
+ 
+-KEY = "wsp-bd719729-fixed-field-consumer-once-v1"
++KEY = "wsp-bd719729-hcsn-kkt-fixed-consumer-once-v1"
+ MIB = 1024**2
+ RESOURCE = dict(worker_work_seconds=28, worker_total_seconds=30,
+                 worker_cpu_soft_seconds=20, worker_cpu_hard_seconds=22,
+@@ -73,20 +73,20 @@
+ 
+ def read_config(path, expected_sha):
+     cfg, identity = bind_document(path, expected_sha,
+-        "hepta.fixed-field-consumer.execution-config.v1")
++        "hepta.hcsn-kkt-consumer.execution-config.v1")
+     need(cfg.get("execution_id") == KEY and cfg.get("science_key") == KEY
+          and cfg.get("automatic_retry") is False and cfg.get("resources") == RESOURCE,
+          "unique execution and immutable resources")
+     root = Path(cfg["package_root"]).resolve(strict=True)
+     need(Path(path).resolve().parent == root, "config is inside its bound package")
+     sf, sd = bind_document(root/"SOURCE_FREEZE.json", cfg["source_freeze_sha256"],
+-        "hepta.fixed-field-consumer.source-freeze.v1")
++        "hepta.hcsn-kkt-consumer.source-freeze.v1")
+     inf, ind = bind_document(root/"INPUT_FREEZE.json", cfg["input_freeze_sha256"],
+-        "hepta.fixed-field-consumer.input-freeze.v1")
++        "hepta.hcsn-kkt-consumer.input-freeze.v1")
+     env, ed = bind_document(root/"RUNTIME_ADMISSION.json", cfg["runtime_admission_sha256"],
+-        "hepta.fixed-field-consumer.runtime-admission.v1")
++        "hepta.hcsn-kkt-consumer.runtime-admission.v1")
+     rev, rd = bind_document(root/"FINAL_SOURCE_REVIEW.json", cfg["review_sha256"],
+-        "hepta.fixed-field-consumer.final-source-review.v1")
++        "hepta.hcsn-kkt-consumer.final-source-review.v1")
+     need(rev.get("source_review_pass") is True and rev.get("scientific_execution_admitted") is True
+          and rev.get("execution_id") == KEY
+          and rev.get("source_freeze_sha256") == sd["sha256"]
+@@ -103,19 +103,28 @@
+     check_inventory(root,inf)
+     need(sum(d["bytes"] for d in sf["files"]+inf["files"]) <= 8*MIB,
+          "combined frozen scientific package cap")
+-    need(set(inf["roles"])=={"stage_a","exposed64","hcsn_recovered","ewma_recovered","recovery_result","recovery_external"},
+-         "all six fixed input roles")
+     roles=inf["roles"];by_path={d["path"]:d for d in inf["files"]}
+-    need(len(by_path)==6 and set(roles.values())==set(by_path),"one descriptor per input role")
+-    recovery=loads(read_bound(root,by_path[roles["recovery_result"]]))
+-    need(recovery["schema"]=="hepta.real-anchor-fixed-recovery.owner-result.v1"
+-         and recovery["execution_id"]=="wsp-bd719729-real-two-field-fixed-recovery-v1"
+-         and recovery["status"]=="TWO_FIXED_RECOVERIES_COMPLETED_PENDING_EXTERNAL_EXIT",
+-         "new fixed recovery result identity, not old missing records")
+-    need(rev["fixed_recovery_result_sha256"]==by_path[roles["recovery_result"]]["sha256"]
+-         and rev["fixed_recovery_external_observation_sha256"]==by_path[roles["recovery_external"]]["sha256"]
+-         and rev["fixed_recovery_external_exit_verified_by_root"] is True,
+-         "Root final review binds actual recovery external success")
++    need(set(roles)=={"stage_a","exposed64","l1","l2","baseline_cache"}
++         and len(by_path)==5 and set(roles.values())==set(by_path),"five fixed saved input roles")
++    verifier,vd=read_json(root/"reference/VERIFIER_ACTUAL_PUBLIC.json")
++    need(verifier["schema"]=="hepta.saved-fields.actual-public-projection.v1"
++         and verifier["status"]=="COMPLETED_INDEPENDENT_SAVED_FIELD_VERIFICATION"
++         and verifier["projection_not_original_result"] is True
++         and verifier["original_result"]=={"bytes":10011,"sha256":"5e112b28a9deac6d7606d5543bcd4f356a1015281bfe1bd15c2f7579373e0cb0"},
++         "saved verifier public projection scope")
++    want={"HCSN_L1":"f49753b6379fe87a5ae2655ca6ca5fd80a63131e0cf3e16b6191b5ea8de0f65f",
++          "HCSN_L2":"f441055f3a1f3bf830a7a154866ee25f9018bf8cb4a76780c4625040f5fd4571"}
++    need(len(verifier["fields"])==2 and {x["label"] for x in verifier["fields"]}==set(want),"two verified fields")
++    for f in verifier["fields"]:
++        need(f["payload"]=={"bytes":384,"sha256":want[f["label"]]}
++             and f["all379_pass"] is True and f["old48_words_bit_equal"] is True,
++             "original field-verifier observed facts")
++    need(rev.get("fixed_verifier_public_projection_sha256")==vd["sha256"]
++         and rev.get("fixed_verifier_original_result_sha256")==verifier["original_result"]["sha256"]
++         and rev.get("fixed_verifier_external_success_verified_by_root") is True
++         and rev.get("original_baseline_external_success_verified_by_root") is True
++         and rev.get("original_baseline_result_sha256")=="6afce08fa1c4c3f644559c1078a73d573e9798abd9a241f562d4b525a4f7ebc3",
++         "Root separately binds prior external success; public projection is not a new execution")
+     return root,cfg,sf,inf,env,dict(config=identity,source_freeze=sd,
+         input_freeze=ind,runtime_admission=ed,final_review=rd)
+ 
+--- original/run_owner.py
++++ new/run_owner.py
+@@ -28,10 +28,14 @@
+ 
+ 
+ def hold_clean_reap(process, record):
+-    record["final_group_sigkill"] = kill_group(process.pid,signal.SIGKILL)
+-    record["returncode"] = process.wait(timeout=max(.01,START+47-time.monotonic()))
+-    record["direct_child_reaped"] = True
+-    record["same_group_descendants_cleanup_requested_before_reap"] = True
++    mask=signal.pthread_sigmask(signal.SIG_BLOCK,{signal.SIGALRM,signal.SIGXCPU,signal.SIGTERM})
++    try:
++        record["final_group_sigkill"] = kill_group(process.pid,signal.SIGKILL)
++        record["returncode"] = process.wait(timeout=max(.01,START+47-time.monotonic()))
++        record["direct_child_reaped"] = True
++        record["same_group_descendants_cleanup_requested_before_reap"] = True
++    finally:
++        signal.pthread_sigmask(signal.SIG_SETMASK,mask)
+ 
+ 
+ def main():
+@@ -43,8 +47,9 @@
+         raise TimeoutError("owner absolute wall or CPU deadline")
+     signal.signal(signal.SIGALRM,stop)
+     signal.signal(signal.SIGXCPU,stop)
++    signal.signal(signal.SIGTERM,stop)
+     signal.setitimer(signal.ITIMER_REAL,max(.001,START+48-time.monotonic()))
+-    signal.pthread_sigmask(signal.SIG_UNBLOCK,{signal.SIGALRM,signal.SIGXCPU})
++    signal.pthread_sigmask(signal.SIG_UNBLOCK,{signal.SIGALRM,signal.SIGXCPU,signal.SIGTERM})
+     need(sys.flags.isolated == 1 and sys.dont_write_bytecode and not sys.flags.optimize,
+          "isolated assertions-enabled owner")
+     os.sched_setaffinity(0,{min(os.sched_getaffinity(0))})
+@@ -53,7 +58,7 @@
+     out = root/"actual_once"
+     need(not out.exists(),"one-shot output namespace has never been submitted")
+     need(time.monotonic() < START+10,"bounded pre-spawn metadata")
+-    create(root/"SCIENCE_INTENT.json",wire(dict(schema="hepta.fixed-field-consumer.owner-intent.v1",
++    create(root/"SCIENCE_INTENT.json",wire(dict(schema="hepta.hcsn-kkt-consumer.owner-intent.v1",
+         execution_id=KEY,bindings=identities,resources=RESOURCE,absolute_owner_deadline=START+48,
+         automatic_retry=False,worker_submissions_maximum=1,production_adoption=False)))
+     out.mkdir(mode=0o700)
+@@ -75,7 +80,7 @@
+             "--config",str(root/"EXECUTION_CONFIG.json"),"--config-sha256",args.config_sha256,
+             "--spawn-monotonic",repr(spawned),"--owner-pid",str(os.getpid())]
+         physical.update(argv=argv,spawn_monotonic=spawned,worker_absolute_deadline=spawned+30)
+-        mask = signal.pthread_sigmask(signal.SIG_BLOCK,{signal.SIGALRM,signal.SIGXCPU})
++        mask = signal.pthread_sigmask(signal.SIG_BLOCK,{signal.SIGALRM,signal.SIGXCPU,signal.SIGTERM})
+         try:
+             process = subprocess.Popen(argv,cwd=root,env=child_env,stdin=subprocess.DEVNULL,
+                 stdout=stdout,stderr=stderr,start_new_session=True,close_fds=True)
+@@ -114,15 +119,18 @@
+              "final stdout and stderr each satisfy their explicit log limit")
+         result,rd = read_json(out/"science/RESULT.json")
+         term,td = read_json(out/"science/WORKER_TERMINAL.json")
+-        need(result.get("schema") == "hepta.fixed-field-consumer.result.v1"
++        need(result.get("schema") == "hepta.hcsn-kkt-consumer.result.v1"
+              and result.get("completed") is True and result.get("quality_adoption") is False
+-             and result.get("explicit_labels") == 448 and result.get("explicit_payoffs") == 5632
+-             and result.get("field_count") == 8,
++             and result.get("explicit_labels") == 448 and result.get("explicit_new_payoffs") == 1408
++             and result.get("explicit_reused_baseline_payoffs") == 2112
++             and result.get("new_field_count") == 2 and result.get("comparison_method_count") == 5
++             and result["counters"].get("original_C_score_entered")==1408
++             and result["counters"].get("original_C_score_returned")==1408,
+              "complete typed result")
+         need(term.get("intended_exit_code") == 0 and term.get("complete_scientific_result") is True
+              and term["elapsed"] < 30,"worker terminal and deadline")
+         for role,expected_rows in (("train_predictions",384),("train_evaluation",384),
+-                                   ("exposed_predictions",64),("exposed_evaluation",64),("parity_rows",64)):
++                                   ("exposed_predictions",64),("exposed_evaluation",64)):
+             d = result[role]
+             need(describe(out/"science"/d["path"]) == {k:d[k] for k in ("bytes","sha256")}
+                  and d["rows"] == expected_rows,"complete retained scientific rows")
+@@ -156,10 +164,10 @@
+         if failure is not None:
+             create(out/"OWNER_FAILURE.json",wire(failure))
+         existing = tree_inventory(out)
+-        create(out/"EVIDENCE_MANIFEST.json",wire(dict(schema="hepta.fixed-field-consumer.evidence-manifest.v1",
++        create(out/"EVIDENCE_MANIFEST.json",wire(dict(schema="hepta.hcsn-kkt-consumer.evidence-manifest.v1",
+             scope="all files before manifest and owner terminal; final total checked after both writes",
+             files=existing)))
+-        create(out/"OWNER_TERMINAL.json",wire(dict(schema="hepta.fixed-field-consumer.owner-terminal.v1",
++        create(out/"OWNER_TERMINAL.json",wire(dict(schema="hepta.hcsn-kkt-consumer.owner-terminal.v1",
+             execution_id=KEY,status=status,physical=physical,bindings=identities,
+             elapsed_before_terminal_write=time.monotonic()-START,
+             actual_external_exit_still_required=True,production_adoption=False)))
+@@ -167,7 +175,7 @@
+         fsync_dir(out)
+         if time.monotonic() >= START+44:
+             status = "failed"
+-        print(json.dumps(dict(schema="hepta.fixed-field-consumer.owner-exit-observation.v1",
++        print(json.dumps(dict(schema="hepta.hcsn-kkt-consumer.owner-exit-observation.v1",
+             execution_id=KEY,status=status,intended_exit=0 if status == "completed_diagnostic" else 1,
+             elapsed=time.monotonic()-START,evidence_files=len(final),
+             evidence_bytes=sum(x["bytes"] for x in final),actual_external_exit_still_required=True),
+--- original/run_worker.py
++++ new/run_worker.py
+@@ -6,7 +6,7 @@
+ import argparse,importlib,os,resource,signal,traceback
+ from pathlib import Path
+ sys.path.insert(0,str(Path(__file__).resolve().parent))
+-from once_common import KEY,RESOURCE,MIB,need,wire,create,describe,read_config,read_bound,check_inventory,SourceOnly,RowWriter,read_rows
++from once_common import KEY,RESOURCE,MIB,need,wire,create,describe,read_config,read_bound,check_inventory,SourceOnly,RowWriter,read_rows,read_json
+ 
+ def main():
+     p=argparse.ArgumentParser()
+@@ -18,11 +18,11 @@
+     def stop(*unused):raise TimeoutError("worker wall or CPU limit")
+     def guard():
+         need(time.monotonic()<work_end and os.getppid()==args.owner_pid,"WORK_DEADLINE_AND_LIVE_OWNER")
+-    signal.signal(signal.SIGALRM,stop);signal.signal(signal.SIGXCPU,stop)
++    signal.signal(signal.SIGALRM,stop);signal.signal(signal.SIGXCPU,stop);signal.signal(signal.SIGTERM,stop)
+     resource.setrlimit(resource.RLIMIT_CPU,(20,22));resource.setrlimit(resource.RLIMIT_AS,(512*MIB,512*MIB))
+     resource.setrlimit(resource.RLIMIT_FSIZE,(4*MIB,4*MIB));resource.setrlimit(resource.RLIMIT_CORE,(0,0))
+     signal.setitimer(signal.ITIMER_REAL,max(.001,hard_end-time.monotonic()))
+-    signal.pthread_sigmask(signal.SIG_UNBLOCK,{signal.SIGALRM,signal.SIGXCPU})
++    signal.pthread_sigmask(signal.SIG_UNBLOCK,{signal.SIGALRM,signal.SIGXCPU,signal.SIGTERM})
+     os.sched_setaffinity(0,{min(os.sched_getaffinity(0))})
+     need(sys.flags.optimize==0 and sys.flags.isolated==1 and sys.dont_write_bytecode,"ISOLATED_NO_PYC")
+     for k in ("OPENBLAS_NUM_THREADS","OMP_NUM_THREADS","MKL_NUM_THREADS","NUMEXPR_NUM_THREADS"):
+@@ -35,8 +35,9 @@
+         need(out==root/"actual_once/science","CANONICAL_OUTPUT")
+         sys.meta_path.insert(0,SourceOnly(root,sf["files"]))
+         RP=importlib.import_module("runtime_probe")
+-        observed=RP.verify_runtime(env,STARTUP_SYS_PATH)
++        observed=RP.observe_runtime(env,STARTUP_SYS_PATH)
+         create(out/"RUNTIME_BEFORE.json",wire(observed))
++        need(observed["all_equal"],"INITIAL_RUNTIME_EXACT_IDENTITY")
+         guard()
+         import numpy as np
+         need(np.__version__=="2.3.5","EXACT_NUMPY_VERSION")
+@@ -59,59 +60,77 @@
+             thread_environment={k:os.environ[k] for k in
+                 ("OPENBLAS_NUM_THREADS","OMP_NUM_THREADS","MKL_NUM_THREADS","NUMEXPR_NUM_THREADS")},
+             complete_OS_or_FENV_claimed=False,backend_identity_scope="bound NumPy build configuration and actual imported module paths; runtime files checked before and after",
+-            parity_evidence_follows_all_1920_saved_old_scores=True)))
+-        core=importlib.import_module("field_consumer")
++            old1920_is_prior_run_provenance=True,new_baseline_score_parity_comparisons=0)))
++        core=importlib.import_module("kkt_consumer")
+         C=importlib.import_module("original_score")
+         phase="saved_input_decode";by_path={d["path"]:d for d in inf["files"]}
+-        raw={k:read_bound(root,by_path[inf["roles"][k]]) for k in core.INPUT_PINS}
+-        ctx=core.bound_inputs(raw,np,guard,ledger)
+-        for n in core.FIELDS:create(out/(n+".f32le"),ctx["field_bytes"][n])
++        raw={k:read_bound(root,by_path[inf["roles"][k]]) for k in (tuple(core.PINS)+("baseline_cache",))}
++        cache_requirement,_=read_json(root/"BASELINE_REQUIREMENTS.json")
++        ctx=core.bound_inputs(raw,np,guard,ledger,cache_requirement)
++        for n in core.NEW:create(out/(n+".f32le"),ctx["field_bytes"][n])
+         create(out/"INPUT_ROLE_OBSERVATION.json",wire(dict(
+-            mixed_train_rows_lexically_parsed=384,mixed_label_and_latent_fields_lexically_present=True,
+-            prediction_uses_only_stored_features=True,exposed64_evaluation_json_semantically_decoded=False,
+-            candidate_and_tau_already_fixed=True,fresh_holdout_rows=0)))
+-        tp=RowWriter(out/"TRAIN_PREDICTIONS.jsonl","hepta.fixed-field-consumer.train-prediction.v1",384)
+-        xp=RowWriter(out/"EXPOSED_PREDICTIONS.jsonl","hepta.fixed-field-consumer.exposed-prediction.v1",64)
++            train_feature_only_projected_rows=384,train_label_and_latent_value_tokens_skipped_without_decoding=True,
++            prediction_uses_only_stored_features=True,exposed64_evaluation_json_decoded=False,
++            old_baseline_raw_scores_decoded=False,baseline_prediction_feature_identity_projection_only=True,
++            two_payloads_fixed_before_quality=True,fresh_holdout_rows=0)))
++        tp=RowWriter(out/"TRAIN_PREDICTIONS.jsonl","hepta.hcsn-kkt-consumer.train-prediction.v1",384)
++        xp=RowWriter(out/"EXPOSED_PREDICTIONS.jsonl","hepta.hcsn-kkt-consumer.exposed-prediction.v1",64)
+         writers.extend((tp,xp));phase="fixed_original_C_score"
+         core.predict(ctx,np,C.score,guard,tp,xp,ledger)
+         td,xd=tp.complete(),xp.complete()
+-        seal=dict(schema="hepta.fixed-field-consumer.prediction-seal.v1",execution_id=KEY,
++        seal=dict(schema="hepta.hcsn-kkt-consumer.prediction-seal.v1",execution_id=KEY,
+             bindings=identities,train_predictions=td,exposed_predictions=xd,
+-            original_C_score_calls=5632,evaluation_started=False,candidates_selected=False,
+-            train_mixed_label_fields_lexically_present=True,exposed_evaluation_label_access=False,
+-            fields={n:dict(bytes=384,sha256=core.FIELD_MAP[n]["sha256"]) for n in core.FIELDS})
++            original_C_score_calls=1408,baseline_C_score_calls=0,evaluation_started=False,candidates_selected=False,
++            train_label_values_decoded=False,exposed_evaluation_label_access=False,
++            baseline_raw_scores_decoded=False,
++            fields={n:core.PINS[r] for n,r in zip(core.NEW,("l1","l2"))})
+         sd=create(out/"PREDICTION_SEAL.json",wire(seal))
+         need(describe(out/"PREDICTION_SEAL.json")==sd,"DURABLE_COMPLETE_SEAL")
++        ledger["prediction_sealed"]=True
+         train=read_rows(out/"TRAIN_PREDICTIONS.jsonl",td);exposed=read_rows(out/"EXPOSED_PREDICTIONS.jsonl",xd)
+-        te=RowWriter(out/"TRAIN_EVALUATION.jsonl","hepta.fixed-field-consumer.train-evaluation.v1",384)
+-        xe=RowWriter(out/"EXPOSED_EVALUATION.jsonl","hepta.fixed-field-consumer.exposed-evaluation.v1",64)
+-        pw=RowWriter(out/"PARITY_ALL_1920.jsonl","hepta.fixed-field-consumer.parity-row.v1",64)
+-        writers.extend((te,xe,pw));phase="evaluation_after_seal"
+-        evaluation=core.evaluate(ctx,train,exposed,guard,te,xe,pw,ledger)
+-        ted,xed,pd=te.complete(),xe.complete(),pw.complete()
++        te=RowWriter(out/"TRAIN_EVALUATION.jsonl","hepta.hcsn-kkt-consumer.train-evaluation.v1",384)
++        xe=RowWriter(out/"EXPOSED_EVALUATION.jsonl","hepta.hcsn-kkt-consumer.exposed-evaluation.v1",64)
++        writers.extend((te,xe));phase="evaluation_after_seal"
++        evaluation=core.evaluate(ctx,train,exposed,guard,te,xe,ledger)
++        ted,xed=te.complete(),xe.complete()
+         phase="postcheck"
+-        guard();check_inventory(root,sf);check_inventory(root,inf)
+-        post=RP.verify_runtime(env,STARTUP_SYS_PATH);create(out/"RUNTIME_AFTER.json",wire(post))
+-        for name in core.FIELDS:
++        guard()
++        post=RP.observe_runtime(env,STARTUP_SYS_PATH)
++        create(out/"RUNTIME_AFTER.json",wire(post))
++        create(out/"RUNTIME_DIFF.json",wire(dict(before_equals_after=observed==post,
++            after_matches_admission=post["all_equal"],differences=post["differences"],errors=post["errors"])))
++        after_rows=[];after_errors=[]
++        for document in (sf,inf):
++            for desc in document["files"]:
++                try:after_rows.append(dict(path=desc["path"],**describe(root/desc["path"])))
++                except BaseException as exc:after_errors.append(dict(path=desc["path"],error=repr(exc)))
++        wanted=[{k:d[k] for k in ("path","bytes","sha256")} for d in sf["files"]+inf["files"]]
++        create(out/"SOURCE_INPUT_AFTER.json",wire(dict(files=after_rows,errors=after_errors,
++            all_equal=after_rows==wanted and not after_errors,entrypoint_in_source_inventory=True)))
++        need(post["all_equal"] and post==observed,"PERSISTED_POST_RUNTIME_GATE")
++        need(after_rows==wanted and not after_errors,"PERSISTED_POST_SOURCE_INPUT_GATE")
++        check_inventory(root,sf);check_inventory(root,inf)
++        for name in core.NEW:
+             need(ctx["fields"][name].tobytes()==ctx["field_bytes"][name],"UNCHANGED_ALL_FIELDS")
+         need(describe(out/"PREDICTION_SEAL.json")==sd,"SEAL_UNCHANGED")
+-        for d in (td,xd,ted,xed,pd):
++        for d in (td,xd,ted,xed):
+             need(describe(out/d["path"])=={k:d[k] for k in ("bytes","sha256")},"ALL_DURABLE_TABLE_IDENTITIES")
+         guard()
+-        result=dict(schema="hepta.fixed-field-consumer.result.v1",execution_id=KEY,completed=True,
++        result=dict(schema="hepta.hcsn-kkt-consumer.result.v1",execution_id=KEY,completed=True,
+            status="completed_fixed_consumer_diagnostic",bindings=identities,counters=ledger,
+            train_predictions=td,exposed_predictions=xd,prediction_seal=sd,
+-           train_evaluation=ted,exposed_evaluation=xed,parity_rows=pd,evaluation=evaluation,
+-           explicit_labels=448,explicit_payoffs=5632,field_count=8,
++           train_evaluation=ted,exposed_evaluation=xed,evaluation=evaluation,
++           explicit_labels=448,explicit_new_payoffs=1408,explicit_reused_baseline_payoffs=2112,
++           explicit_payoffs=3520,new_field_count=2,comparison_method_count=5,
+            library_versions=dict(numpy=np.__version__,scipy_metadata=env["runtime"]["distribution_versions"]["scipy"]),
+            imported_numeric_library="numpy",algorithmic_RNG_calls=0,library_import_RNG_not_exhaustively_instrumented=True,
+            model_encoder_filter_calls=0,original_C_summarize_calls=0,solver_calls=0,
+            new_fields_or_candidates_generated=0,tau_selection_calls=0,bootstrap_calls=0,
+-           logical_F64_readout_row_dots=11264,scalar_operations_exhaustively_counted=False,
++           logical_F64_readout_row_dots=2816,scalar_operations_exhaustively_counted=False,
+            quality_adoption=False,production_adoption=False,elapsed_before_result_write=time.monotonic()-begin)
+         create(out/"RESULT.json",wire(result));code=0
+     except BaseException as exc:
+-        try:create(out/"FAILURE.json",wire(dict(schema="hepta.fixed-field-consumer.worker-failure.v1",
++        try:create(out/"FAILURE.json",wire(dict(schema="hepta.hcsn-kkt-consumer.worker-failure.v1",
+             execution_id=KEY,phase=phase,exception_type=type(exc).__name__,message=str(exc)[:4096],
+             traceback=traceback.format_exc()[-16000:],counters=ledger,bindings=identities,
+             partial_counts_are_completed_lower_bounds_unless_named_entered=True,automatic_retry=False)))
+@@ -122,7 +141,7 @@
+             except BaseException:code=1
+         try:
+             need(time.monotonic()<hard_end,"FINALIZATION_INSIDE_30S")
+-            create(out/"WORKER_TERMINAL.json",wire(dict(schema="hepta.fixed-field-consumer.worker-terminal.v1",
++            create(out/"WORKER_TERMINAL.json",wire(dict(schema="hepta.hcsn-kkt-consumer.worker-terminal.v1",
+                 execution_id=KEY,intended_exit_code=code,phase=phase,elapsed=time.monotonic()-begin,
+                 counts=ledger,complete_scientific_result=code==0,external_process_exit_still_required=True)))
+         except BaseException:code=1
+--- original/runtime_probe.py
++++ new/runtime_probe.py
+@@ -12,22 +12,49 @@
+ OLD_ARCHIVE={"bytes":2618199,"sha256":"2ca2d20286aec256cd675d6f01577b477de5d5dfe03f850033d267adf83236dc"}
+ OLD_ADMISSION={"bytes":776497,"sha256":"6a11e63a76b5708f1f110ce9ae0077b0ca4664046a2c7b6c40e00b8349b88e10"}
+ 
++def observe_runtime(admission,startup_paths):
++    observation={"interpreter":None,"runtime_files":[],"distributions":{},
++                 "errors":[],"numerical_libraries_imported_by_this_check":False}
++    try:observation["interpreter"]=P.interpreter_identity(startup_paths)
++    except BaseException as e:observation["errors"].append({"scope":"interpreter","error":repr(e)[:1024]})
++    entries=admission["runtime"]["runtime_files"]
++    need(type(entries) is list and 1<=len(entries)<=8192,"runtime inventory size")
++    seen=set();total=0
++    for d in entries:
++        p=d["path"];need(p not in seen,"unique runtime file");seen.add(p)
++        try:
++            got=P.identity(P.exact_path(p),128*MIB);total+=got["bytes"]
++            observation["runtime_files"].append({"path":p,**got})
++        except BaseException as e:observation["errors"].append({"scope":"runtime_file","path":p,"error":repr(e)[:1024]})
++        need(total<=512*MIB,"runtime observation byte cap")
++    for name in ("numpy","scipy"):
++        try:
++            dist=importlib.metadata.distribution(name)
++            spec=importlib.machinery.PathFinder.find_spec(name,list(startup_paths))
++            origin=str(Path(dist.locate_file(name+"/__init__.py")).resolve(strict=True))
++            observation["distributions"][name]={"version":dist.version,"origin":origin,
++                "found_origin":str(Path(spec.origin).resolve(strict=True)) if spec is not None and spec.origin else None}
++        except BaseException as e:observation["errors"].append({"scope":"distribution","name":name,"error":repr(e)[:1024]})
++    differences=[]
++    if observation["interpreter"]!=admission["runtime"]["interpreter"] or sys.executable!=PYTHON:differences.append("interpreter")
++    expected=[{"path":d["path"],"bytes":d["bytes"],"sha256":d["sha256"]} for d in entries]
++    if observation["runtime_files"]!=expected:differences.append("runtime_files")
++    for name in ("numpy","scipy"):
++        want={"version":admission["runtime"]["distribution_versions"][name],
++              "origin":admission["runtime"]["distribution_origins"][name],
++              "found_origin":admission["runtime"]["distribution_origins"][name]}
++        if observation["distributions"].get(name)!=want:differences.append("distribution/"+name)
++    if admission["runtime"]["distribution_versions"]["numpy"]!="2.3.5":differences.append("numpy_requirement")
++    observation["differences"]=differences
++    observation["runtime_file_check"]={"files":len(observation["runtime_files"]),"bytes":total,
++        "all_hashes_equal":not differences and not observation["errors"]}
++    observation["all_equal"]=not differences and not observation["errors"]
++    return observation
++
+ def verify_runtime(admission,startup_paths):
+-    actual=P.interpreter_identity(startup_paths)
+-    need(actual==admission['runtime']['interpreter'],'exact nominal/base interpreter and import route')
+-    need(sys.executable==PYTHON,'original ROG venv spelling')
+-    checked=P.runtime_check(admission['runtime']['runtime_files'])
+-    for name in ('numpy','scipy'):
+-        dist=importlib.metadata.distribution(name)
+-        need(dist.version==admission['runtime']['distribution_versions'][name],'frozen distribution version')
+-        spec=importlib.machinery.PathFinder.find_spec(name,list(startup_paths))
+-        origin=Path(dist.locate_file(name+'/__init__.py')).resolve(strict=True)
+-        need(spec is not None and Path(spec.origin).resolve(strict=True)==origin
+-             and str(origin)==admission['runtime']['distribution_origins'][name],'frozen module origin')
+-    need(admission['runtime']['distribution_versions']['numpy']=='2.3.5','original NumPy gate')
+-    return dict(interpreter=actual,runtime_file_check=checked,
+-        scipy_version_metadata=admission['runtime']['distribution_versions']['scipy'],
+-        numerical_libraries_imported_by_this_check=False)
++    observation=observe_runtime(admission,startup_paths)
++    need(observation["all_equal"],"frozen runtime observations differ")
++    return observation
+ 
+ def main():
+     p=argparse.ArgumentParser()
+@@ -46,8 +73,8 @@
+     out.mkdir(mode=0o700)
+     try:
+         sf,sd=read_json(root/"SOURCE_FREEZE.json");inf,ind=read_json(root/"INPUT_FREEZE.json")
+-        need(sf["schema"]=="hepta.fixed-field-consumer.source-freeze.v1"
+-             and inf["schema"]=="hepta.fixed-field-consumer.input-freeze.v1"
++        need(sf["schema"]=="hepta.hcsn-kkt-consumer.source-freeze.v1"
++             and inf["schema"]=="hepta.hcsn-kkt-consumer.input-freeze.v1"
+              and sf["execution_id"]==inf["execution_id"]==KEY
+              and sd["sha256"]==args.source_freeze_sha256 and ind["sha256"]==args.input_freeze_sha256,
+              "ROOT_BOUND_SOURCES_AND_INPUTS")
+@@ -60,7 +87,9 @@
+             r=z.read("package/RUNTIME_ADMISSION.json")
+         need(dict(bytes=len(r),sha256=P.sha(r))==OLD_ADMISSION,"OLD_ACTUAL_RUNTIME_ADMISSION_BYTES")
+         old=loads(r);need(old["qualified"] is True,"OLD_RUNTIME_SCOPE_NOT_NEW_AUTHORITY")
+-        actual=verify_runtime(old,STARTUP_SYS_PATH)
++        actual=observe_runtime(old,STARTUP_SYS_PATH)
++        create(out/"RUNTIME_OBSERVATION.json",wire(actual))
++        need(actual["all_equal"],"CURRENT_RUNTIME_EXACT_IDENTITY")
+         parsed=[]
+         for d in sf["files"]:
+             if d["path"].endswith(".py"):
+@@ -68,7 +97,7 @@
+         need(not any(x in sys.modules for x in ("numpy","scipy","torch")),"METADATA_NO_NUMERICAL_IMPORT")
+         check_inventory(root,sf);check_inventory(root,inf)
+         need(P.interpreter_identity(STARTUP_SYS_PATH)==old["runtime"]["interpreter"],"INTERPRETER_POSTCHECK")
+-        value=dict(schema="hepta.fixed-field-consumer.runtime-observation.v1",execution_id=KEY,
++        value=dict(schema="hepta.hcsn-kkt-consumer.runtime-observation.v1",execution_id=KEY,
+             qualified=False,source_freeze_sha256=sd["sha256"],input_freeze_sha256=ind["sha256"],
+             runtime=old["runtime"],runtime_file_check=actual["runtime_file_check"],
+             original_runtime_admission=OLD_ADMISSION,current_observation_does_not_reissue_old_science=True,
+--- original/stage_package_once.py
++++ new/stage_package_once.py
+@@ -4,9 +4,9 @@
+ import argparse,ast,base64,hashlib,io,json,os,resource,signal,stat,sys,zipfile
+ from pathlib import Path,PurePosixPath
+ MIB=1<<20
+-KEY="wsp-bd719729-fixed-field-consumer-once-v1"
+-CASE=Path("/home/qian-qi/HeptaRuntimeTasks/wsp-fixed-field-consumer-bd719729-v1")
+-FIXED_INPUTS=json.loads("{\"stage_a\":{\"bytes\":748086,\"sha256\":\"6c747e1ead028d99149c8f07c973f98a334c51864f9c63efcbbf62f9bc74935e\"},\"exposed64\":{\"bytes\":2618199,\"sha256\":\"2ca2d20286aec256cd675d6f01577b477de5d5dfe03f850033d267adf83236dc\"},\"hcsn_recovered\":{\"bytes\":384,\"sha256\":\"aa6ef9e4ed5975f8f222aa82d575832a8351c21052f8eece2768fdcefce87408\"},\"ewma_recovered\":{\"bytes\":384,\"sha256\":\"65f53cbe9292e7a56702a1597acb13f2c26c9acd62dea0f861e22f5f64f2ed22\"}}")
++KEY="wsp-bd719729-hcsn-kkt-fixed-consumer-once-v1"
++CASE=Path("/home/qian-qi/HeptaRuntimeTasks/wsp-hcsn-kkt-fixed-consumer-bd719729-v1")
++FIXED_INPUTS={"stage_a":{"bytes":748086,"sha256":"6c747e1ead028d99149c8f07c973f98a334c51864f9c63efcbbf62f9bc74935e"},"exposed64":{"bytes":2618199,"sha256":"2ca2d20286aec256cd675d6f01577b477de5d5dfe03f850033d267adf83236dc"},"l1":{"bytes":384,"sha256":"f49753b6379fe87a5ae2655ca6ca5fd80a63131e0cf3e16b6191b5ea8de0f65f"},"l2":{"bytes":384,"sha256":"f441055f3a1f3bf830a7a154866ee25f9018bf8cb4a76780c4625040f5fd4571"},"baseline_cache":{"bytes":192163,"sha256":"0039b9f8f1bc565dda3344f061a97cd4db73c77a201e4a0d3bd4dfcb54cae2d0"}}
+ def need(x,m):
+     if not x:raise ValueError(m)
+ def sha(b):return hashlib.sha256(b).hexdigest()
+@@ -49,7 +49,7 @@
+     raw=sys.stdin.buffer.read(MIB+1);need(len(raw)<=MIB and sha(raw)==args.stdin_sha256,"ROOT_BOUND_STDIN")
+     request=loads(raw)
+     need(set(request)=={"schema","execution_id","case","source_zip_base64","source_zip","inputs"}
+-         and request["schema"]=="hepta.fixed-field-consumer.materialization.v1"
++         and request["schema"]=="hepta.hcsn-kkt-consumer.materialization.v1"
+          and request["execution_id"]==KEY and request["case"]==str(CASE),"EXACT_STAGING_REQUEST")
+     need(not CASE.exists() and CASE.parent.resolve(strict=True)==CASE.parent,"NEW_CANONICAL_CASE")
+     zb=base64.b64decode(request["source_zip_base64"],validate=True)
+@@ -66,7 +66,7 @@
+             members[i.filename]=z.read(i)
+     sf=loads(members["SOURCE_FREEZE.json"])
+     need(sha(members["SOURCE_FREEZE.json"])==args.source_freeze_sha256
+-         and sf["schema"]=="hepta.fixed-field-consumer.source-freeze.v1"
++         and sf["schema"]=="hepta.hcsn-kkt-consumer.source-freeze.v1"
+          and sf["execution_id"]==KEY,"ROOT_BOUND_SOURCE_FREEZE")
+     ds=sf["files"];paths=[d["path"] for d in ds]
+     need(len(set(paths))==len(paths) and set(members)==set(paths)|{"SOURCE_FREEZE.json"},"EXACT_SOURCE_CLOSURE")
+@@ -74,8 +74,8 @@
+         need(dict(bytes=len(members[d["path"]]),sha256=sha(members[d["path"]]))==
+              {k:d[k] for k in ("bytes","sha256")},"SOURCE_DESCRIPTOR")
+         if d["path"].endswith(".py"):ast.parse(members[d["path"]],filename=d["path"])
+-    required=set(FIXED_INPUTS)|{"recovery_result","recovery_external"}
+-    need(type(request["inputs"]) is dict and set(request["inputs"])==required,"ALL_SIX_INPUT_ROLES")
++    required=set(FIXED_INPUTS)
++    need(type(request["inputs"]) is dict and set(request["inputs"])==required,"ALL_FIVE_INPUT_ROLES")
+     inputs={}
+     for role,d in request["inputs"].items():
+         need(type(d) is dict and set(d)=={"path","bytes","sha256"},"EXACT_INPUT_DESCRIPTOR")
+@@ -83,19 +83,19 @@
+         need(dict(bytes=len(b),sha256=sha(b))=={k:d[k] for k in ("bytes","sha256")},"INPUT_BYTES_MATCH")
+         if role in FIXED_INPUTS:need({k:d[k] for k in ("bytes","sha256")}==FIXED_INPUTS[role],"FIXED_FIELD_OR_DATA_PIN")
+         inputs[role]=b
+-    need(len({d["path"] for d in request["inputs"].values()})==6
+-         and sum(map(len,inputs.values()))+sum(map(len,members.values()))<=8*MIB,"SIX_PATHS_AND_PACKAGE_BOUND")
++    need(len({d["path"] for d in request["inputs"].values()})==5
++         and sum(map(len,inputs.values()))+sum(map(len,members.values()))<=8*MIB,"FIVE_PATHS_AND_PACKAGE_BOUND")
+     need(time.monotonic()<START+22,"CUSTODY_BEFORE_CREATE_DEADLINE")
+     CASE.mkdir(mode=0o700);package=CASE/"package";package.mkdir(mode=0o700)
+     for n,b in members.items():create(package/n,b)
+     rows=[];roles={}
+     for role,b in sorted(inputs.items()):
+-        name="inputs/"+role+(".zip" if role in ("stage_a","exposed64") else ".f32le" if role.endswith("_recovered") else ".json")
++        name="inputs/"+role+(".zip" if role in ("stage_a","exposed64","baseline_cache") else ".f32le")
+         create(package/name,b);rows.append(dict(path=name,bytes=len(b),sha256=sha(b)));roles[role]=name
+-    inf=wire(dict(schema="hepta.fixed-field-consumer.input-freeze.v1",execution_id=KEY,
++    inf=wire(dict(schema="hepta.hcsn-kkt-consumer.input-freeze.v1",execution_id=KEY,
+                   files=rows,roles=roles,all_sources_and_data_byte_copied_only=True))
+     create(package/"INPUT_FREEZE.json",inf)
+-    create(CASE/"METADATA_STAGING_RECEIPT.json",wire(dict(schema="hepta.fixed-field-consumer.staging-receipt.v1",
++    create(CASE/"METADATA_STAGING_RECEIPT.json",wire(dict(schema="hepta.hcsn-kkt-consumer.staging-receipt.v1",
+         execution_id=KEY,source_freeze_sha256=args.source_freeze_sha256,input_freeze=dict(bytes=len(inf),sha256=sha(inf)),
+         original_input_descriptors=request["inputs"],sources=len(ds),inputs=rows,
+         task_imports=0,array_decodes=0,labels_decoded=0,scientific_calls=0,automatic_retry=False)))

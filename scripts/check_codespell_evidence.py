@@ -697,9 +697,17 @@ def load_historical_transition(data, expected_digest):
         raise ValueError("historical source transition changed")
     review = json.loads(data)
     if not isinstance(review, dict) or set(review) != {
-        "schema", "review_state", "source_commit", "ledger_sha256",
-        "scanner_version", "path", "replay_source", "current_source",
-        "insertion", "additional_diagnostic_allowances", "review_note",
+        "schema",
+        "review_state",
+        "source_commit",
+        "ledger_sha256",
+        "scanner_version",
+        "path",
+        "replay_source",
+        "current_source",
+        "insertion",
+        "additional_diagnostic_allowances",
+        "review_note",
     }:
         raise ValueError("invalid historical source transition fields")
     path = canonical_path(review["path"])

@@ -1,0 +1,104 @@
+{
+  "schema": "hepta.guard-relax22.final-source-review.v2",
+  "reviewer": "pocket_resume",
+  "review_kind": "INDEPENDENT_FINITE_SOURCE_DELTA_REVIEW",
+  "review_pass": true,
+  "source_eligible": true,
+  "metadata_eligible": true,
+  "scientific_execution_admitted": false,
+  "scientific_execution_performed": 0,
+  "execution_id": "wsp-bd719729-guard-relax22-train-v3-persistent-replication-rog-port-r1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "source_tree": "9bf81553a5dbf811e9d22e56fc197ba18ab93aaa",
+  "source_freeze_sha256": "3e391537f74f1165f7982f27e6e8275824de43acf80697df3ae5556d7f159d60",
+  "source_freeze_blob": "7b3420488ecaa28bf93b09fdb416cd90540c029c",
+  "entry_source_sha256": "01f9a51cc0e0d4ae57bb2e2bd3e0be5ed01693a95b5ae16010dc6be68271d02c",
+  "entry_source_blob": "afb3d88104b4562f13c0d73b3726ac07c4f047c7",
+  "prior_review": {
+    "v2_source_tree": "51e4a08c6898d474d8dae0720bbfd981b59257a5",
+    "v2_review_tree": "e383a125ca184a1ebed28deb266b1f737ecbe2a9",
+    "v3_source_tree": "eb112dd8ee1111ba4a95748d5c6096be4cedfd58",
+    "v3_review_tree": "364d11b18c6e979642ac2f16fe9b0a5f14cb364b",
+    "v3_review_blob": "c4661f789046a08728b9305293002466dedc7c69"
+  },
+  "scope": {
+    "old_leaves": 88,
+    "new_leaves": 92,
+    "unchanged_leaves_by_exact_Git_blob": 81,
+    "changed_existing_leaves": 7,
+    "changed_execution_or_config_leaves": 6,
+    "changed_freeze": 1,
+    "added_leaves": 4,
+    "deleted_leaves": 0,
+    "freeze_bindings": 91,
+    "complete_new_or_changed_nonfreeze_byte_hashes": 10,
+    "unchanged_freeze_descriptors_checked": 81,
+    "all_patch_before_after_source_texts_verified": true
+  },
+  "findings": [
+    {
+      "id": "F1",
+      "result": "PASS",
+      "statement": "Five files differ by exactly one execution-id literal each. The new suffix is -rog-port-r1. Full-file substitution equality was checked against the reviewed v3 originals; no other differences survive."
+    },
+    {
+      "id": "F2",
+      "result": "PASS",
+      "statement": "runtime_probe.py differs only in typing source bytes 118836→117428 and SHA be92d60f…554c→c45d935c…214d. Every alias check, module/origin/MRO/export identity check, unknown-module rule, numeric-library rejection, actual-runtime capture and equality condition is retained byte-for-byte."
+    },
+    {
+      "id": "F3",
+      "result": "PASS",
+      "statement": "The full added typing.py source hashes to 117428 B / c45d935c17234b1d6ae42d2d5499d3e03b4e2548fae0c4fce15477e23502214d. The relevant _DeprecatedType, io, re, export assignment, class renaming and sys.modules registration blocks were read. They support the existing narrow class-alias interpretation; type.__getattribute__ bypasses only the pinned warning-producing metaclass accessor."
+    },
+    {
+      "id": "F4",
+      "result": "PASS",
+      "statement": "The source freeze binds exactly the 91 non-self tree leaves. Changed and added leaves were hashed from complete retrieved text; the remaining 81 retain both the original Git blob and the previously reviewed bytes/SHA descriptor. All modes remain 100644; no leaf was deleted."
+    },
+    {
+      "id": "F5",
+      "result": "PASS",
+      "statement": "All numeric modules, selection, original 384 TRAIN population, 354 protection-row definitions, three domains, fixed lambda, original parent budget, finite F32 policy and resource limits retain their prior reviewed bytes. This is an explicit runtime port and new execution identity, not a claim that the previous environment was identical."
+    },
+    {
+      "id": "F6",
+      "result": "PASS",
+      "statement": "Templates still refuse execution until Root supplies actual successful metadata, source review, runtime and external-owner bindings. Actual metadata must still reject any other unrecognized source or runtime mismatch. No check is disabled or widened."
+    }
+  ],
+  "typing_source_scope": {
+    "source_reference_blob": "b58c2d3064098bf06e04ee104f33807dba32e565",
+    "bytes": 117428,
+    "sha256": "c45d935c17234b1d6ae42d2d5499d3e03b4e2548fae0c4fce15477e23502214d",
+    "claim": "Relevant alias definitions support the unchanged source-specific checks. This review does not prove actual host-loaded objects, the whole CPython distribution, or a full system image."
+  },
+  "retained_history": {
+    "prior_rog_metadata_failure": "Preserved in ROG_RUNTIME_PORT.json as TYPING_ALIAS_PINNED_SOURCE with zero scientific calls. The actual H terminal/failure file is Root evidence; this delta review did not re-query or rerun it.",
+    "old_v2_missing_raw_result": "Prior missing-result/replication history is inherited unchanged, never reconstructed.",
+    "new_cost_scope": "A future successful execution remains a separately counted three-QP/three-independent-KKT/conditional-1536-TRAIN-readout replication, not three new independent samples."
+  },
+  "pending_actual_gates": [
+    "Root successful new ROG metadata and authoritative external terminal",
+    "Actual interpreter, observed runtime closure and external owner bound before scientific admission",
+    "New source ZIP/readback and actual input file identities",
+    "Persistent free-space gate and complete success/failure custody"
+  ],
+  "prohibited_inference": [
+    "No actual metadata pass is claimed by this source review.",
+    "No QP/KKT/F32/score/fixture was executed by the reviewer.",
+    "No scientific or production adoption permission is granted.",
+    "The old failed metadata identity is not replayed."
+  ],
+  "reviewer_actual_actions": {
+    "Git_source_and_manifest_reads": true,
+    "metadata_text_hashes_and_literal_diffs": true,
+    "Python_or_task_imports": 0,
+    "AST_or_compile": 0,
+    "private_array_reads": 0,
+    "H_processes": 0,
+    "solver": 0,
+    "score": 0,
+    "refs_changed": 0
+  }
+}

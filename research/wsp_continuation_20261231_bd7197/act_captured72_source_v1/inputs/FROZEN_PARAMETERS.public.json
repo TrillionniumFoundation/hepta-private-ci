@@ -1,0 +1,226 @@
+{
+  "child_artifact_consumer": {
+    "action_input_profile": "LEGACY_RAW_CAUSAL_QUOTES_V1",
+    "action_output_profile": "FROZEN_TRAIN_ONLY_ACTION_TEMPERATURE_V2",
+    "action_training_profile": {
+      "action_distribution_scope": {
+        "execution_success_probability": false,
+        "future_original_observation_validation_required": true,
+        "gradient_population": "DISJOINT_LABEL_BALANCED_CLOSED_PARENT_CORRECTNESS_PAIRS",
+        "natural_population_correct_probability_calibrated": false,
+        "temperature_population": "FROZEN_SELECTED_CLOSED_PARENT_ROWS"
+      },
+      "action_gradient_target": "ACT_ADAPTER_ONLY_SEPARATE_OPTIMIZER",
+      "action_head_trade_permission": false,
+      "action_optimizer_admitted": true,
+      "action_refusal_reason": null,
+      "action_temperature_training_only": 2688.9150390625,
+      "batch_balance_strategy": "DISJOINT_ONE_ACT_ONE_ESCALATE_UNWEIGHTED_CE",
+      "broker_orders_sent": 0,
+      "closed_action_source_id": "42b35ca1ba056dd6d72d8c2fcdeb4dac8ff20304c9a2c181fe3fd6691fc9bf18",
+      "labels": {
+        "ACT_correct": 20,
+        "ESCALATE_wrong": 20
+      },
+      "model_promotion": false,
+      "price_learning_not_disallowed": true,
+      "price_population_filtered_by_action_labels": false,
+      "profile_id": "dde97cdc565f3e5b976fb4c2768a7dd15ea678dd0faa8dbba1520160912f82ed",
+      "raw_pretrained_action_logit_interface_unchanged": true,
+      "schema": "heptatrader.laya-resident-action-v2-research.v1",
+      "train_cutoff_ms": 1792623155574,
+      "training_p90_abs_action_logit_margin": 2688.9150390625,
+      "training_row_ids_digest": "b2622dc57a8a6c692d00ed9c54f42e7571fd0e0962d4a7578722512cb5f4fdd0",
+      "training_rows": 40
+    },
+    "price_calibration": {
+      "adapter_sha256": "94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0",
+      "additional_independent_training_rows": 0,
+      "calibration_is_train_only": true,
+      "fit_spec": {
+        "centering": "NORMALIZED_FINAL_CHILD_TRAINING_PROBABILITY_MEAN",
+        "checkpoint_selection": "FIXED_SOLUTION_NO_FUTURE_SELECTION",
+        "constant_training_labels": "EXACT_ZERO_COVARIANCE_WITH_REAL_VARIANCE_RETAINED",
+        "constant_training_probabilities": "EXACT_FIRST_ROW_MEAN_ZERO_COVARIANCE_AND_VARIANCE",
+        "fit_population": "SAME_UNIQUE_PRICE_TRAINING_ROWS_AS_CHILD_AND_BASELINES",
+        "laplace_pseudocount_per_class": 1.0,
+        "loss": "MEAN_MULTICLASS_BRIER",
+        "method": "LAPLACE_TRAIN_PRIOR_PLUS_CENTERED_RAW_CHILD",
+        "model_weight_upper_bound": "MIN_ONE_AND_PRIOR_OVER_POSITIVE_TRAINING_MEAN",
+        "optimizer": "FLOAT64_CLOSED_FORM_BOUNDED_QUADRATIC_MINIMUM",
+        "output_probability_handling": "NONNEGATIVE_INTERCEPT_NO_CLIP_NORMALIZE_ROUNDOFF",
+        "raw_probability_handling": "NORMALIZE_ROUNDOFF_ONLY_NO_FLOOR",
+        "simplex_bound_roundoff": "NEXTAFTER_TOWARD_ZERO_MAX_8_ONLY_IF_NEGATIVE_INTERCEPT",
+        "zero_denominator_model_weight": 0.0,
+        "zero_weight_output": "EXACT_REQUIRED_TRAIN_PRIOR"
+      },
+      "future_value_proven": false,
+      "mean_training_raw_probs": [
+        0.2839647954771191,
+        0.04345984264310451,
+        0.13287145056982472,
+        0.08153986029893402,
+        0.15510133600484408,
+        0.17538424437242883,
+        0.12767847063374468
+      ],
+      "model_or_trading_authority": false,
+      "model_weight": 0.0397510467570488,
+      "model_weight_max": 0.09029649466914888,
+      "output_profile": "FROZEN_SAME_PRICE_TRAIN_ROWS_CENTERED_BRIER_V3",
+      "parent_id": "76d6b1bf3d1b00505277c88a6d93159f3f17fe2511a65f21fc99647cf56b8ff6",
+      "price_baseline_profile_id": "48d4634e1cea7a88faa569315dcec31c543efe9c2611e44667ffa8f959528558",
+      "profile_id": "8090d993d55edf69e86639f053f02c78325e3f0e01f4351a76ba85ea89a9ec3c",
+      "quadratic_denominator": 1.085017551295734,
+      "quadratic_numerator": 0.04313058341377532,
+      "raw_logits_scope": "ACTUAL_FINAL_CHILD_PRICE_TRAINING_FORWARD_PASSES",
+      "raw_probability_receipt_digest": "dc65e94b7af6e9089215e97f2150d463bf2d901a5211180109db3dde05adf864",
+      "real_target_class_counts": [
+        0,
+        5,
+        8,
+        9,
+        5,
+        4,
+        1
+      ],
+      "schema": "heptatrader.laya-price-calibration.v3",
+      "train_prior_probs": [
+        0.02564102564102564,
+        0.15384615384615385,
+        0.23076923076923078,
+        0.2564102564102564,
+        0.15384615384615385,
+        0.1282051282051282,
+        0.05128205128205128
+      ],
+      "training_cutoff_ms": 1793830500959,
+      "training_row_ids_digest": "398b2d713ea821356bdf58948a8cb40eac9e3a698241c1e604b5e4c4d749c844",
+      "training_rows": 32
+    },
+    "price_input_profile": "LEGACY_RAW_CAUSAL_QUOTES_V1",
+    "price_output_profile": "FROZEN_SAME_PRICE_TRAIN_ROWS_CENTERED_BRIER_V3"
+  },
+  "decision_rules": {
+    "ACT_recommendation_threshold": "5/6 inclusive for RESEARCH_ONLY_ACT_CANDIDATE; else ESCALATE_RESEARCH_ONLY",
+    "OOD_rule": "abs(logit0-logit1) > 10*fixed_temperature -> null probability and ESCALATE_OOD_ACTION_LOGIT_SHIFT",
+    "child_ACT_probability": "original float64 torch.softmax(saved float32 logits / fixed_temperature)[:,0]",
+    "price_choice": "first maximum over 7 probabilities",
+    "trade_permission": false
+  },
+  "distinct_training_fixed_parent_comparator": {
+    "additional_independent_rows": 0,
+    "additional_model_forwards": 0,
+    "calibration": {
+      "adapter_sha256": "52adec4b889f2898d554877e3534f3121503f88850920868e9adc5b6547a7a73",
+      "additional_independent_training_rows": 0,
+      "calibration_is_train_only": true,
+      "fit_spec": {
+        "centering": "NORMALIZED_FROZEN_PARENT_TRAINING_PROBABILITY_MEAN",
+        "checkpoint_selection": "FIXED_SOLUTION_NO_FUTURE_SELECTION",
+        "constant_training_labels": "EXACT_ZERO_COVARIANCE_WITH_REAL_VARIANCE_RETAINED",
+        "constant_training_probabilities": "EXACT_FIRST_ROW_MEAN_ZERO_COVARIANCE_AND_VARIANCE",
+        "fit_population": "SAME_UNIQUE_PRICE_TRAINING_ROWS_AS_CHILD_AND_BASELINES",
+        "laplace_pseudocount_per_class": 1.0,
+        "loss": "MEAN_MULTICLASS_BRIER",
+        "method": "LAPLACE_TRAIN_PRIOR_PLUS_CENTERED_RAW_PARENT",
+        "model_weight_upper_bound": "MIN_ONE_AND_PRIOR_OVER_POSITIVE_TRAINING_MEAN",
+        "optimizer": "FLOAT64_CLOSED_FORM_BOUNDED_QUADRATIC_MINIMUM",
+        "output_probability_handling": "NONNEGATIVE_INTERCEPT_NO_CLIP_NORMALIZE_ROUNDOFF",
+        "raw_probability_handling": "NORMALIZE_ROUNDOFF_ONLY_NO_FLOOR",
+        "simplex_bound_roundoff": "NEXTAFTER_TOWARD_ZERO_MAX_8_ONLY_IF_NEGATIVE_INTERCEPT",
+        "zero_denominator_model_weight": 0.0,
+        "zero_weight_output": "EXACT_REQUIRED_TRAIN_PRIOR"
+      },
+      "future_value_proven": false,
+      "mean_training_raw_probs": [
+        0.28451521635308935,
+        0.04324535087322405,
+        0.13280150801696794,
+        0.08134716161079972,
+        0.155085533404094,
+        0.1754349723145948,
+        0.12757025742723024
+      ],
+      "model_or_trading_authority": false,
+      "model_weight": 0.03952107136251513,
+      "model_weight_max": 0.09012180778832085,
+      "output_profile": "FROZEN_SAME_PRICE_TRAIN_ROWS_CENTERED_BRIER_V3",
+      "parent_id": "76d6b1bf3d1b00505277c88a6d93159f3f17fe2511a65f21fc99647cf56b8ff6",
+      "price_baseline_profile_id": "48d4634e1cea7a88faa569315dcec31c543efe9c2611e44667ffa8f959528558",
+      "profile_id": "7b4c03a37896cb65f23f225e3a36093321261980f8d49ccc6f0f22f87b8794ed",
+      "quadratic_denominator": 1.0935396478427921,
+      "quadratic_numerator": 0.04321785846013465,
+      "raw_logits_scope": "ACTUAL_FROZEN_PARENT_SAME_PRICE_TRAINING_FORWARD_PASSES",
+      "raw_probability_receipt_digest": "201f4e979169ce86dede75a73d6f3ea285808ac9bc184b4324dcf73c35097c4b",
+      "real_target_class_counts": [
+        0,
+        5,
+        8,
+        9,
+        5,
+        4,
+        1
+      ],
+      "schema": "heptatrader.laya-price-calibration.v3",
+      "train_prior_probs": [
+        0.02564102564102564,
+        0.15384615384615385,
+        0.23076923076923078,
+        0.2564102564102564,
+        0.15384615384615385,
+        0.1282051282051282,
+        0.05128205128205128
+      ],
+      "training_cutoff_ms": 1793830500959,
+      "training_row_ids_digest": "398b2d713ea821356bdf58948a8cb40eac9e3a698241c1e604b5e4c4d749c844",
+      "training_rows": 32
+    },
+    "child_price_input_profile": "LEGACY_RAW_CAUSAL_QUOTES_V1",
+    "comparator_id": "a0f26f450ecbd8ab4f2d4c3c80a25c6b3d0d39810b7d7ec97b2110e3ce068cdf",
+    "comparison_scope": "CHILD_VERSUS_FROZEN_PARENT_SAME_CALIBRATION_BUDGET",
+    "model_or_trading_authority": false,
+    "parameter_update_isolated": true,
+    "parent_manifest_sha256": "e95792264cb554d8d091d6d8e6ef65d68b293f8df2a9c29cb418e2251273f904",
+    "parent_price_input_profile": "LEGACY_RAW_CAUSAL_QUOTES_V1",
+    "profile": "FROZEN_PARENT_SAME_ROWS_CENTERED_BRIER_V1",
+    "role": "SAME_TRAINING_ROWS_COMPARATOR_NOT_PARENT_OWN_CONSUMER",
+    "schema": "heptatrader.parent-calibration-comparator.v1",
+    "selection_gate": false
+  },
+  "future_rows_used_to_select_config": false,
+  "metadata_bindings": {
+    "child": {
+      "adapter_sha256": "94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0",
+      "bytes": 219353,
+      "candidate_id": "8fe51f354c8a75001b0948c3588cab7d62dcb54c90f932f32e7bf9eb1505bf5a",
+      "parent_id": "76d6b1bf3d1b00505277c88a6d93159f3f17fe2511a65f21fc99647cf56b8ff6",
+      "sha256": "4e394fc98e2cce78629ca38f024b403f9fbcf236f5c521167a1dd6861e0ca6a9"
+    },
+    "job": {
+      "bytes": 33745,
+      "sha256": "6aa613e66402422a3a3e8061d5d4b64543579e4823518dd39cccd2d39131b5a5"
+    },
+    "parent": {
+      "adapter_sha256": "52adec4b889f2898d554877e3534f3121503f88850920868e9adc5b6547a7a73",
+      "bytes": 15726,
+      "candidate_id": "76d6b1bf3d1b00505277c88a6d93159f3f17fe2511a65f21fc99647cf56b8ff6",
+      "sha256": "e95792264cb554d8d091d6d8e6ef65d68b293f8df2a9c29cb418e2251273f904"
+    }
+  },
+  "new_parameters_fitted": 0,
+  "new_thresholds_selected": 0,
+  "numeric_type_provenance": "Nested frozen profiles reconstructed by Python json from exact original candidate bytes; preserves int/float distinctions used by original digest.",
+  "parent_artifact_consumer": {
+    "action_head_trained": false,
+    "action_interface": "NO_OWN_TEMPERATURE_PROFILE_OR_FULL_ACTION_CONSUMER_QUALIFIED; retain frozen zero-B raw diagnostic only",
+    "action_output_profile": null,
+    "action_training_profile": null,
+    "price_calibration": null,
+    "price_interface": "FROZEN_PARENT_RAW_PRICE_SOFTMAX",
+    "price_output_profile": null
+  },
+  "purpose": "Saved-logit replay of original fixed postprocessing; no fit or threshold selection",
+  "quality_admission": false,
+  "schema": "hepta.fixed85.frozen-consumer-parameters.v1"
+}

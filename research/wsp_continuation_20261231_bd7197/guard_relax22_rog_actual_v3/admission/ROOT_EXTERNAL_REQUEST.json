@@ -1,0 +1,46 @@
+{
+  "schema": "hepta.guard-relax22.root-external-contract.v2",
+  "execution_id": "wsp-bd719729-guard-relax22-train-v3-persistent-replication-rog-port-r1",
+  "external_owner": {
+    "kind": "ROOT_REVIEWED_LOCAL_TIMEOUT",
+    "success_seconds": 600,
+    "cleanup_seconds": 1,
+    "timeout_binary": {
+      "path": "/usr/lib/cargo/bin/coreutils/timeout",
+      "bytes": 11807104,
+      "sha256": "5f38b5ed469e7b3c11ab75230de360651268d983260b5c9cea36f81a5a8ed842"
+    }
+  },
+  "scientific_execution_admitted": true,
+  "automatic_retry": false,
+  "exact_outer_switches": [
+    "--signal=TERM",
+    "--kill-after=1s",
+    "600s"
+  ],
+  "expected_single_worker_submission": 1,
+  "timeout_implementation": {
+    "version": "uutils coreutils 0.10.0",
+    "source_repository": "uutils/coreutils",
+    "source_tag": "0.10.0",
+    "timeout_source_blob": "f05ac3ac0cdfb543e4f812428840f9e6213c7d49",
+    "unix_source_blob": "30a05a6af5a2d18aa2c8011520f609d8caa367f0",
+    "invocation_alias": "/usr/bin/timeout",
+    "actual_nonlink_executable": "/usr/lib/cargo/bin/coreutils/timeout",
+    "version_observation_job": "1a2d52fe603-2493-4bb",
+    "alias_observation_job": "1a2d532ed5e-2493-4fe",
+    "vendor_is_GNU": false,
+    "binary_rebuild_equivalence_claimed": false
+  },
+  "external_provider": {
+    "kind": "HeptaRuntime configured host process",
+    "host": "rog",
+    "timeout_seconds": 605,
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 805306368,
+    "nice": 15
+  },
+  "root_review": "Actual metadata exit and all source/runtime bindings checked; canonical nonlink timeout binary pinned. The observed timeout implementation parses TERM and kill-after and sends the child/process-group signal before wait/reap. Scientific owner independently enforces its earlier fixed deadlines.",
+  "external_stdout_stderr_and_original_tool_observations_required": true,
+  "scope": "Three fixed TRAIN-only QPs with original mathematical and storage budgets. Config SHA will be frozen in the actual dispatch after create-only preparation."
+}

@@ -1,0 +1,35 @@
+{
+  "host": "rog",
+  "executable": "/usr/lib/cargo/bin/coreutils/timeout",
+  "args": [
+    "--signal=TERM",
+    "--kill-after=1s",
+    "600s",
+    "/home/qian-qi/.local/share/ndu-natural-residual-env-recovery-ca8ebade3ce1-v3/venv/bin/python",
+    "-I",
+    "-B",
+    "/home/qian-qi/HeptaRuntimeTasks/wsp-guard-relax22-bd719729-v3-rog-port-r1/package/source/entry.py",
+    "--mode",
+    "science",
+    "--package",
+    "/home/qian-qi/HeptaRuntimeTasks/wsp-guard-relax22-bd719729-v3-rog-port-r1/package",
+    "--control-sha",
+    "b7b928fbb711fed4a7300af87dca3430621ab565e7113e50b0382b45de9a4c2e",
+    "--freeze-sha",
+    "3e391537f74f1165f7982f27e6e8275824de43acf80697df3ae5556d7f159d60",
+    "--config-sha",
+    "59d99b374f9a987f6fa3da5f04c415fd2d456d31209f08e6cc289b6c629c4c85"
+  ],
+  "cwd": "/home/qian-qi/HeptaRuntimeTasks/wsp-guard-relax22-bd719729-v3-rog-port-r1",
+  "env": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1"
+  },
+  "idempotency_key": "wsp-bd719729-guard-relax22-v3-rog-port-r1-science-once",
+  "nice": 15,
+  "cpu_quota_percent": 100,
+  "memory_max_bytes": 805306368,
+  "timeout_seconds": 605
+}

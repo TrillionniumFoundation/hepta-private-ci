@@ -1,0 +1,21 @@
+{
+  "schema": "hepta.guard48-finite.saved-audit-correction.v1",
+  "old_source_tree": "1420ad9d745c76336384a128d89b8e9d8f495bbe",
+  "old_source_sha256": "b61811ab0b34ccda80610c4e7239df6e543bd2774e59994690f2f795f6c47567",
+  "original_audit_tool": {
+    "chunk_id": "b24c71",
+    "wall_time_seconds": 0.253366643,
+    "exit_code": 1,
+    "original_token_count": 168,
+    "output": "Traceback (most recent call last):\n  File \"/workspace/scratch/bd719729a748/guard48_r2_saved_audit_v1/audit_saved_once.py\", line 248, in <module>\n    try:main()\n        ^^^^^^\n  File \"/workspace/scratch/bd719729a748/guard48_r2_saved_audit_v1/audit_saved_once.py\", line 167, in main\n    need(measured[\"outcome\"]==\"unchanged\" and measured[\"metric\"]==\"artifact_bytes\" and measured[\"baseline_value\"]==measured[\"candidate_value\"]==55512,\"UNCHANGED_ARTIFACT_BYTES\")\n  File \"/workspace/scratch/bd719729a748/guard48_r2_saved_audit_v1/audit_saved_once.py\", line 10, in need\n    if not v:raise ValueError(msg)\n             ^^^^^^^^^^^^^^^^^^^^^\nValueError: UNCHANGED_ARTIFACT_BYTES\n"
+  },
+  "old_failure": {
+    "bytes": 152,
+    "sha256": "a8c092675751fd1bac81515c69db42d94f5ae3d47d68c4efd739b462fffe4643"
+  },
+  "cause": "SDK artifact_bytes values are canonical decimal strings; the first saved-auditor expected integers.",
+  "patch": "Exact string 55512 comparison replaces exact integer 55512 comparison. No permissive conversion.",
+  "original_qualification_unchanged": true,
+  "new_namespace": "guard48_r2_saved_audit_v2",
+  "SDK_VM_native_oracle_model_reruns": 0
+}

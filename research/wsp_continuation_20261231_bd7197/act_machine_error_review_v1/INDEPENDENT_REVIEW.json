@@ -1,0 +1,157 @@
+{
+  "schema": "hepta.pocket-act.machine-error-bridge-independent-review.v1",
+  "review_pass": true,
+  "review_scope": "Full mathematical bridge and exact-rational bookkeeping source, with three original frozen consumer graph sources; no actual backend qualification.",
+  "subject": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "tree": "1bc27f8bf64fcd3c9b898a7ba67809504492b4b6",
+    "source_freeze_blob": "af60137508e82cdea80ebc65fca44298dee9d72e",
+    "source_freeze_sha256": "0bea66a430fa9a06bb9fa9a9650cd9a4f8db76591c59e21ad2015a0acf0cf633",
+    "proof_blob": "fe14af6a202a2fef42b3aac8916237bffff28a81",
+    "proof_sha256": "1d524176f974dcdc714e712ea2cd1b295fcca6dbbf83c76c45e5fd943d7db164",
+    "helper_blob": "79c3ac01b6037b6d9a7f0f64e125154f030565ae",
+    "helper_sha256": "0a989e0c5b7c65387ac4eda4367139a09f734f1a8de77877ce7048d90b758263"
+  },
+  "checks": [
+    {
+      "id": "FINITE_UNEQUAL_F32_GAP",
+      "pass": true,
+      "reason": "For distinct real values in finite F32, the predecessor gap of the larger same-sign magnitude is at least 2^-24 of that magnitude, including normal binade transitions. Subnormals and opposite signs only enlarge the relative gap. Thus max(abs(a),abs(b)) <= 2^24 abs(a-b). Bit-distinct signed zeros are equal real values and belong to the equal-input branch."
+    },
+    {
+      "id": "BINARY64_RANGE",
+      "pass": true,
+      "reason": "Finite nonzero F32 divided by T in [1,10^6] stays strictly above 2^-169 and below 2^128 in magnitude. A nonzero exact difference of F32 words is also a normal F64 real. Therefore the stated binary64 relative-error contract needs no underflow tail for these operations; operation correctness and mode still require binding."
+    },
+    {
+      "id": "NON_OOD_DIVISIONS",
+      "pass": true,
+      "reason": "The actual OOD gate gives (1-u)|a-b| <= 10T(1+u). Combine this with the F32 gap to bound independent quotient rounding by 22*2^24*u, and hence strictly below 11*2^-27 when u<=2^-52. No cancellation-based assumption that the consumer computes a single (a-b)/T was introduced. Equal inputs need the explicitly stated common operation/rounding semantics."
+    },
+    {
+      "id": "ACT_THRESHOLD_DIRECTION",
+      "pass": true,
+      "reason": "On [5/6-delta,5/6] with delta<=1/12, logit derivative is at most 36/5. If E0+Ec+T*(36/5)*delta < T*l5-dcap-M and l5<=log(5), the actual probability is strictly below the actual rounded 5/6 threshold. Strict comparison is necessary because the original decision uses >=."
+    },
+    {
+      "id": "CONDITIONAL_1600_EXAMPLE",
+      "pass": true,
+      "reason": "With ep<=2^-20, threshold error<=2^-52 and conservative quotient term, delta < 524/2^29 < 10^-6. Hence T*(36/5)*delta < 36/5 and total with E0+Ec<=1600 is <8036/5. The proof does not establish E0+Ec<=1600 or the exact per-row room; neither may be inferred from the rounded reported minimum."
+    },
+    {
+      "id": "POSITIVE_OOD_BOUND",
+      "pass": true,
+      "reason": "The sufficient excess over 10T is 20*T*u/(1-u); adding E0+Ec to the ideal low gap bound gives the stated strict high-room condition. It preserves the original fact that softmax is still computed before per-row recommendations."
+    },
+    {
+      "id": "ACT_IDEAL_REFERENCE",
+      "pass": true,
+      "reason": "Using each candidate's actual finite raw logits as real inputs to ideal softmax removes the need for a PRICE dot-product error bound for this route. The proof remains restricted to fixed pooled/mask/ACT graph/profile. Clamped ideal entropy stays in [0,log(7)], while machine entropy deviations are explicitly accounted for."
+    },
+    {
+      "id": "ARBITRARY_ADDITION_TREE",
+      "pass": true,
+      "reason": "Under the declared one-use product/addition-tree local-error contract, each ideal term crosses at most n+1 roundings. gamma_(n+1)*S plus the (2n+1) eta tail is conservative. This is not a proof that any given GEMM, reduced precision dispatch or rescaled algorithm has that contract."
+    },
+    {
+      "id": "GELU_AND_SUMMARIES",
+      "pass": true,
+      "reason": "The scalar GELU expression bound includes constant error, erf Lipschitz propagation, rounded 1+erf, half multiplication and final multiplication. Summary top-k is infinity-Lipschitz; gap subtraction, clipped-entropy log error, reduction and denominator/quotient error all appear. The helper does not supply actual kernel errors or prove oneDNN is the scalar formula."
+    },
+    {
+      "id": "NESTED_ACT_PROPAGATION",
+      "pass": true,
+      "reason": "The effective c_j coefficients are used only for ideal hidden-vector propagation. Separate base-row, A-dot, B-multiply and final-add errors remain, with (abs(B0)+abs(B1))*E_A. Baseline dcap is a captured F32-word difference, so E0 cannot silently be zero."
+    },
+    {
+      "id": "REFERENCE_IMPLEMENTATION",
+      "pass": true,
+      "reason": "The helper uses type-exact Fraction/int metadata, rejects bool through exact type checks, checks nonnegativity/shapes/gamma denominator/logit domain, preserves strict room comparison, and always returns actual_Pocket_backend_verified=false, actual_ACT_excluded=null, scientific_execution_admitted=false. It is a conditional bookkeeping library, not an admission owner or resource-proof implementation."
+    },
+    {
+      "id": "FROZEN_CONSUMER_GRAPH",
+      "pass": true,
+      "reason": "Original action.py widens the two logits, checks a rounded difference against 10*T, separately divides both logits, computes softmax, then emits research-only advice. Resident output is base + B(A(h_selected64)); fixed_ACT_tail uses raw detached softmax, unclamped machine entropy, pooled h[:,0] and four summaries. These agree with the bridge scope."
+    },
+    {
+      "id": "COUNTS_AND_SCOPE",
+      "pass": true,
+      "reason": "The stated reference-plan work 72*256*772 + 72*2*256 + 72*64 + 72*2 = 14,271,120 products and 18,432 GELU interval evaluations is symbolic plan accounting, not executed work. Current 72 baseline consistency alone cannot establish candidate-uniform error."
+    }
+  ],
+  "read_bindings": {
+    "new_frozen_files": [
+      {
+        "path": "ACT_MACHINE_ERROR_BRIDGE_ZH.md",
+        "bytes": 19695,
+        "sha256": "1d524176f974dcdc714e712ea2cd1b295fcca6dbbf83c76c45e5fd943d7db164",
+        "verified": true
+      },
+      {
+        "path": "source/conditional_error_budget.py",
+        "bytes": 5465,
+        "sha256": "0a989e0c5b7c65387ac4eda4367139a09f734f1a8de77877ce7048d90b758263",
+        "verified": true
+      },
+      {
+        "path": "SOURCE_PINS.json",
+        "bytes": 7326,
+        "sha256": "edb04fb0fe3918141c81e074a095f1df9e77590d03aea0b35bf34d2fe9cfb9c9",
+        "verified": true
+      },
+      {
+        "path": "BACKEND_REQUIREMENTS.json",
+        "bytes": 3846,
+        "sha256": "79c4a409771086a38d707cb211293af1c0e21e40ac79dde890e6a644761757cf",
+        "verified": true
+      },
+      {
+        "path": "README_ZH.md",
+        "bytes": 1459,
+        "sha256": "8ade096232de74c401e59155b778a5f9e9433a763af9d3ab814e8adc24962b25",
+        "verified": true
+      }
+    ],
+    "original_sources": [
+      {
+        "path": "source_reference/action.py",
+        "blob": "46095ffd684a5e00c254448740d967c6a16165ee",
+        "bytes": 14484,
+        "sha256": "57107c7d5ba3eb72dd20ca7985a454f7c70b9c57dcfe417454fa49396edd5674"
+      },
+      {
+        "path": "source_reference/resident.py",
+        "blob": "44d2bc3f597d44162b933adf212d2b0f705e0545",
+        "bytes": 4248,
+        "sha256": "5d4c0dc65fd5b765f4f01e949220854a352ef5cb2e984e5551d2470ec4f34cdb"
+      },
+      {
+        "path": "source_reference/rules.py",
+        "blob": "bdc3e5e94695306d6fce56323057700d0b18696a",
+        "bytes": 6672,
+        "sha256": "c7b862cc57a6ce7af3c2dde55fd6aebe38ab844c0711afc175fccc8b94c49820"
+      }
+    ],
+    "official_candidate_kernel_source_scope": "The subject's official-source index was read. This review does not independently certify every indexed PyTorch kernel, dispatch, binary build or libm error. No ROG identity substitutes for Pocket."
+  },
+  "blocking_findings": [],
+  "required_actual_obligations": [
+    "Actual Pocket capture and candidate backend identities, not merely ROG versions.",
+    "All finite/mask/pooled/profile/parameter invariants across the allowed candidate family.",
+    "Uniform first-layer/nested-linear/GELU/softmax7/entropy/softmax2 error bounds, with actual precision flags and rounding/FTZ/DAZ.",
+    "Each original exact row room compared strictly to combined bounds; rounded aggregate minimum is not an exact acceptance input.",
+    "No live-serving, training, production or trading admission follows from this source review."
+  ],
+  "execution": {
+    "source_imports": 0,
+    "helper_or_mathematical_function_calls": 0,
+    "Fraction_operations": 0,
+    "new_private_array_decodes": 0,
+    "model_forward": 0,
+    "solver_gradient_rng": 0,
+    "new_H_calls_for_this_review": 0,
+    "scientific_execution_admitted": false,
+    "actual_ACT_excluded": null,
+    "refs_mutated": false
+  }
+}

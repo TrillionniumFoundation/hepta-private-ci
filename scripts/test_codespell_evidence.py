@@ -1521,7 +1521,9 @@ class HistoricalSourceTransitionTests(unittest.TestCase):
 
     def test_transition_bytes_and_semantics_are_both_required(self):
         with self.assertRaisesRegex(ValueError, "transition changed"):
-            gate.load_historical_transition(self.raw + b" ", gate.HISTORICAL_TRANSITION_DIGEST)
+            gate.load_historical_transition(
+                self.raw + b" ", gate.HISTORICAL_TRANSITION_DIGEST
+            )
         mutations = [
             {"schema": True},
             {"ledger_sha256": "0" * 64},
@@ -1532,8 +1534,12 @@ class HistoricalSourceTransitionTests(unittest.TestCase):
             {"replay_source": {**self.review["replay_source"], "blob": "0" * 40}},
             {"replay_source": {**self.review["replay_source"], "path": "../escape"}},
             {"current_source": {**self.review["current_source"], "bytes": True}},
-            {"current_source": {**self.review["current_source"], "blob":
-                self.review["replay_source"]["blob"]}},
+            {
+                "current_source": {
+                    **self.review["current_source"],
+                    "blob": self.review["replay_source"]["blob"],
+                }
+            },
             {"insertion": {**self.review["insertion"], "before_line": True}},
             {"insertion": {**self.review["insertion"], "sha256": "0" * 64}},
             {"insertion": {**self.review["insertion"], "utf8_text": "changed\n"}},
@@ -1578,16 +1584,20 @@ class HistoricalSourceTransitionTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp).resolve()
             files, sources, bindings, names = self.fixture(root)
-            _, bound = gate.transition_replay_plan(
-                files, sources, bindings, self.review
-            )
+            _, bound = gate.transition_replay_plan(files, sources, bindings, self.review)
             for name in names:
                 original = (root / name).read_bytes()
                 (root / name).write_bytes(original + b"changed\n")
-                with self.subTest(path=name, staged=False), self.assertRaises(ValueError):
+                with (
+                    self.subTest(path=name, staged=False),
+                    self.assertRaises(ValueError),
+                ):
                     gate.verify_files(root, bound)
                 subprocess.run(["git", "add", "--", name], cwd=root, check=True)
-                with self.subTest(path=name, staged=True), self.assertRaises(ValueError):
+                with (
+                    self.subTest(path=name, staged=True),
+                    self.assertRaises(ValueError),
+                ):
                     gate.verify_files(root, bound)
                 (root / name).write_bytes(original)
                 subprocess.run(["git", "add", "--", name], cwd=root, check=True)
@@ -1597,9 +1607,7 @@ class HistoricalSourceTransitionTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp).resolve()
             files, sources, bindings, names = self.fixture(root)
-            _, bound = gate.transition_replay_plan(
-                files, sources, bindings, self.review
-            )
+            _, bound = gate.transition_replay_plan(files, sources, bindings, self.review)
             for name in names:
                 target = root / name
                 original = target.read_bytes()
@@ -1638,9 +1646,13 @@ class HistoricalSourceTransitionTests(unittest.TestCase):
             gate.verify_findings(findings, Counter())
         ledger = (self.repo / "scripts/codespell_evidence_ledger.json").read_bytes()
         _, historical, _ = gate.load_ledger(ledger, gate.LEDGER_DIGEST)
-        selected = Counter({key: count for key, count in historical.items() if key[0] == path})
+        selected = Counter(
+            {key: count for key, count in historical.items() if key[0] == path}
+        )
         self.assertEqual(sum(selected.values()), 1)
-        moved = Counter({(p, line + 4, digest): n for (p, line, digest), n in selected.items()})
+        moved = Counter(
+            {(p, line + 4, digest): n for (p, line, digest), n in selected.items()}
+        )
         self.assertNotEqual(selected, moved)
         gate.verify_findings([], Counter())
 
@@ -1649,8 +1661,12 @@ class HistoricalSourceTransitionTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp).resolve()
             subprocess.run(["git", "init", "-q"], cwd=root, check=True)
-            subprocess.run(["git", "config", "core.autocrlf", "true"], cwd=root, check=True)
-            (root / ".gitattributes").write_bytes((self.repo / ".gitattributes").read_bytes())
+            subprocess.run(
+                ["git", "config", "core.autocrlf", "true"], cwd=root, check=True
+            )
+            (root / ".gitattributes").write_bytes(
+                (self.repo / ".gitattributes").read_bytes()
+            )
             target = root / name
             target.parent.mkdir(parents=True)
             original = (self.repo / name).read_bytes()
@@ -1659,7 +1675,9 @@ class HistoricalSourceTransitionTests(unittest.TestCase):
             target.unlink()
             subprocess.run(["git", "checkout-index", "--", name], cwd=root, check=True)
             self.assertEqual(target.read_bytes(), original)
-            self.assertEqual(gate.actual_blob(root, name), self.review["replay_source"]["blob"])
+            self.assertEqual(
+                gate.actual_blob(root, name), self.review["replay_source"]["blob"]
+            )
 
 
 if __name__ == "__main__":

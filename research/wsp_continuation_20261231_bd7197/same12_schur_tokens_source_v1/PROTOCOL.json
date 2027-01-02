@@ -1,0 +1,163 @@
+{
+  "schema": "hepta.same12.preregistered-executable-protocol.v5",
+  "execution_id": "wsp-bd719729-same12-matched-execution-v5-schur-tokens-r1",
+  "status": "SOURCE_ONLY_ROOT_METADATA_AND_SCIENCE_NOT_RUN",
+  "same12_prereg_tree": "eef825ae88201ea3d3e90a5ff5cc5b4337b3c595",
+  "predecessor_unexecuted_torch_tree": "637a9dd655f38e7fe051ca03b78a9c8557e347e6",
+  "primary_goal": "SAME_EXACT_SUPERVISED_OBJECTIVE_OVER_SAME379_DOMAIN",
+  "start": "CURRENT_HCSN_NONNEGATIVE_PRIMARY",
+  "parent_budget_anchor": "ORIGINAL_ZERO_Q_PARENT",
+  "data": {
+    "train": 384,
+    "protected_train": 354,
+    "unprotected_train": 30,
+    "exposed_semantic_input": 0,
+    "fresh_holdout": 0,
+    "labels_used_for_objective": 384,
+    "new_samples": 0
+  },
+  "domain": {
+    "dimension": 12,
+    "old_physical_words_fixed": 48,
+    "total_physical_words": 96,
+    "guard_rows": 354,
+    "budget_rows": 1,
+    "nonnegative_rows": 12,
+    "finite_F32_rows": 12,
+    "total_rows": 379,
+    "parent_budget": 4
+  },
+  "objective": {
+    "fit": "sum((b+Xa-y)^2)/(2*384)",
+    "lambda": "1/256",
+    "regularizer": "lambda/2 * sum(d*(a-a0)^2)",
+    "physical_weighted_posterior_change_squared": "sum(d*(a-a0)^2)/2",
+    "d": "S_even^2+S_odd^2"
+  },
+  "order": [
+    "AD_NINE_CASE_PREFLIGHT",
+    "SHARED_EXACT_OBJECTIVE_AND_DOMAIN",
+    "DIRECT",
+    "BP128",
+    "COMPLETE_PRIVATE_CUSTODY"
+  ],
+  "arms": {
+    "DIRECT": {
+      "qp_calls": 1,
+      "max_iterations": 64,
+      "independent_KKT": 1
+    },
+    "BP": {
+      "backend": "SCALAR_BINARY64_REVERSE_MODE",
+      "full_batch_rows": 384,
+      "forward_calls": 128,
+      "backward_calls": 128,
+      "exact_projectors": 128,
+      "max_iterations_each": 64,
+      "step": "1/exact_trace_Q",
+      "diagnostics": [
+        1,
+        8,
+        32,
+        128
+      ],
+      "selected_step": 128,
+      "closed_form_gradient_used_for_update": false,
+      "exact_gradient_error_reference": true,
+      "working_seed": "PREVIOUS_KKT_RETURN_AND_DURABLE_SAVE_THEN_CAPTURE",
+      "maximum_warm_seeds": 127,
+      "direction_solver": "EXACT_IDENTITY_SCHUR_LDL_SINGLE_SLOT",
+      "factor_scope": "same complete379 numeric rows and exact working tuple",
+      "factor_validation": "every new Gram and LDL entry checked independently; full factor bytes checked each use",
+      "per_direction_fresh_values": [
+        "gradient",
+        "rhs",
+        "multipliers",
+        "direction"
+      ],
+      "independent_direction_residuals": true,
+      "all128_full_independent_KKT_unchanged": true
+    }
+  },
+  "realization": {
+    "paths": 2,
+    "positive_tau_count": 63,
+    "tau_schedule": "1,2^-1,...,2^-62",
+    "last_trial": 64,
+    "last_trial_policy": "ORIGINAL_EXACT_BYTES",
+    "first_feasible": true,
+    "all379_per_trial": true,
+    "independent_physical_rows": 379,
+    "quality_selection": false
+  },
+  "success": {
+    "external_exit0_required": true,
+    "worker_reap_required": true,
+    "source_input_runtime_after_equal_required": true,
+    "complete_archive_required": true,
+    "partial_arm_status": "INCOMPLETE_NOT_COMPARABLE",
+    "partial_identity_not_quality_failure": true,
+    "lossless_decode_required_for_encoded_evidence": true,
+    "library_custody_completion_requires_separate_actual_receipts": true
+  },
+  "authorized_now": {
+    "source_preparation": true,
+    "AST_compile_only": true,
+    "target_execution": false,
+    "H_process": false,
+    "Git_ref_write": false,
+    "production": false
+  },
+  "route": {
+    "current_proposal": "ROOT_REVIEWED_ROG_HOST_TIMEOUT",
+    "host": "ROG",
+    "reason": "Root requested durable remote storage; exact scalar-F64 backend retained; actual environment must be freshly bound",
+    "normal_cloud_qualification_obtained": false,
+    "cloud_profile_modified": false,
+    "legacy_external_owner_kind": "ROOT_REVIEWED_LOCAL_TIMEOUT",
+    "legacy_kind_scope": "Immediate timeout process on the bound ROG host; not a claim of ChatGPT-local execution"
+  },
+  "scope": {
+    "BP_is_constrained_PGD": true,
+    "not_strongest_general_BP": true,
+    "Torch_parity_claimed": false,
+    "NDU_payoff_claimed": false,
+    "consumer_C_score_calls": 0,
+    "RNG_draws_requested": 0
+  },
+  "revision": "v5_schur_tokens_r1",
+  "previous_strict_warm_source_tree": "b56e012cf44e4cbdabb5907b82e620a4526e62f7",
+  "retained_runtime_origin_rule": {
+    "module": "source/runtime_probe.py",
+    "bytes": 9113,
+    "sha256": "fee2a57a23d0c7f052eac745117584d22e7d95109a2dfd6be8f5e5100af38587",
+    "git_blob": "cdc3bad231abe38a392e84aa48eb2691e203c0aa",
+    "exact_ROG_typing_source": {
+      "bytes": 117428,
+      "sha256": "c45d935c17234b1d6ae42d2d5499d3e03b4e2548fae0c4fce15477e23502214d"
+    },
+    "root_reported_complete_source_read": true,
+    "root_formal_port_review_required_before_admission": true,
+    "only_two_literal_constants_changed": true,
+    "all_alias_identity_check_code_unchanged": true,
+    "fresh_actual_metadata_required": true,
+    "no_previous_runtime_admission_reuse": true,
+    "root_formal_port_review_git_blob": "65b39356c64cd1e3fc07b57c90364f2e34f630b2"
+  },
+  "storage": {
+    "persistent_base": "/home/qian-qi/HeptaRuntimeTasks/wsp-same12-schur-tokens-bd719729-r1",
+    "minimum_available_bytes_read_before_owner_and_worker": 67108864,
+    "space_reservation_claimed": false,
+    "codec": "hepta.exact-evidence.string-token.v1",
+    "original_result_and_binary_formats_retained": true,
+    "minimum_token_bytes": 128,
+    "maximum_unique_tokens": 32768,
+    "object_chunk_target_bytes": 262144,
+    "checkpoint_every_completed_projection_steps": 8,
+    "checkpoint_files_max": 18,
+    "each_checkpoint_bytes_max": 65536,
+    "all_physical_bytes_counted_in_original_science_cap": true,
+    "library_uploads": "Root external read-only custody only; actual receipt required",
+    "no_worker_network_or_background_upload": true
+  }
+}

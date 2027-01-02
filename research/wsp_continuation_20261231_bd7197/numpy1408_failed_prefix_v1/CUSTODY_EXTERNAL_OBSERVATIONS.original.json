@@ -1,0 +1,53 @@
+{
+  "request": {
+    "host": "rog",
+    "executable": "/home/qian-qi/.local/share/ndu-natural-residual-env-recovery-ca8ebade3ce1-v3/venv/bin/python",
+    "args": [
+      "-I",
+      "-B",
+      "/home/qian-qi/HeptaRuntimeTasks/wsp-hcsn-kkt-fixed-consumer-bd719729-v1/package/source/collect_saved_once.py",
+      "--external-observation",
+      "/home/qian-qi/HeptaRuntimeTasks/wsp-hcsn-kkt-fixed-consumer-bd719729-v1/ROOT_EXTERNAL_OBSERVATION.json",
+      "--external-sha256",
+      "635861010f79e8d4bc1159bb256009bc0e1e766c8ffd77721c54b56942ca8877",
+      "--external-exit-code",
+      "124"
+    ],
+    "cwd": "/home/qian-qi/HeptaRuntimeTasks/wsp-hcsn-kkt-fixed-consumer-bd719729-v1",
+    "nice": 15,
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 268435456,
+    "timeout_seconds": 35,
+    "idempotency_key": "wsp-bd719729-hcsn-kkt-fixed-consumer-once-v1-custody-once"
+  },
+  "launch": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-I\",\n      \"-B\",\n      \"/home/qian-qi/HeptaRuntimeTasks/wsp-hcsn-kkt-fixed-consumer-bd719729-v1/package/source/collect_saved_once.py\",\n      \"--external-observation\",\n      \"/home/qian-qi/HeptaRuntimeTasks/wsp-hcsn-kkt-fixed-consumer-bd719729-v1/ROOT_EXTERNAL_OBSERVATION.json\",\n      \"--external-sha256\",\n      \"635861010f79e8d4bc1159bb256009bc0e1e766c8ffd77721c54b56942ca8877\",\n      \"--external-exit-code\",\n      \"124\"\n    ],\n    \"created_unix_ms\": 1798875298133,\n    \"cwd\": \"/home/qian-qi/HeptaRuntimeTasks/wsp-hcsn-kkt-fixed-consumer-bd719729-v1\",\n    \"env_keys\": [],\n    \"executable\": \"/home/qian-qi/.local/share/ndu-natural-residual-env-recovery-ca8ebade3ce1-v3/venv/bin/python\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a2d552b955-2493-827\",\n    \"idempotency_key\": \"wsp-bd719729-hcsn-kkt-fixed-consumer-once-v1-custody-once\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2d552b955-2493-827\",\n    \"request_digest\": \"1ad46585d43f1ce50901c1f18b403119d231c78b167ef1607df29bd875b995de\",\n    \"request_fingerprint\": 1933281765514747109,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2d552b955-2493-827\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a2d552b955-2493-827\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "status": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"at_unix_ms\": 1798875299352,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 1,\n  \"job_id\": \"1a2d552b955-2493-827\",\n  \"launch_nonce\": \"a41ce41b3c3d91c7c454e8944080c106\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 2084,\n      \"stored\": 2084\n    },\n    \"stdout\": {\n      \"seen\": 0,\n      \"stored\": 0\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"failed\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "logs": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a2d552b955-2493-827\",\n  \"stderr\": {\n    \"bytes_hex\": \"54726163656261636b20286d6f737420726563656e742063616c6c206c617374293a0a202046696c6520222f7573722f6c69622f707974686f6e332e31322f7a697066696c652f5f5f696e69745f5f2e7079222c206c696e6520313931342c20696e2077726974657374720a20202020646573742e77726974652864617461290a202046696c6520222f7573722f6c69622f707974686f6e332e31322f7a697066696c652f5f5f696e69745f5f2e7079222c206c696e6520313233322c20696e2077726974650a2020202073656c662e5f66696c656f626a2e77726974652864617461290a4f534572726f723a205b4572726e6f2032375d2046696c6520746f6f206c617267650a0a447572696e672068616e646c696e67206f66207468652061626f766520657863657074696f6e2c20616e6f7468657220657863657074696f6e206f636375727265643a0a0a54726163656261636b20286d6f737420726563656e742063616c6c206c617374293a0a202046696c6520222f686f6d652f7169616e2d71692f486570746152756e74696d655461736b732f7773702d6863736e2d6b6b742d66697865642d636f6e73756d65722d62643731393732392d76312f7061636b6167652f736f757263652f636f6c6c6563745f73617665645f6f6e63652e7079222c206c696e652037382c20696e206d61696e0a20202020692e65787465726e616c5f617474723d28737461742e535f49465245477c306f363030293c3c31363b692e636f6d70726573735f747970653d7a697066696c652e5a49505f4445464c415445443b7a2e777269746573747228692c62290a202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020205e5e5e5e5e5e5e5e5e5e5e5e5e5e5e0a202046696c6520222f7573722f6c69622f707974686f6e332e31322f7a697066696c652f5f5f696e69745f5f2e7079222c206c696e6520313931332c20696e2077726974657374720a20202020776974682073656c662e6f70656e287a696e666f2c206d6f64653d2777272920617320646573743a0a202046696c6520222f7573722f6c69622f707974686f6e332e31322f7a697066696c652f5f5f696e69745f5f2e7079222c206c696e6520313237302c20696e20636c6f73650a2020202073656c662e5f66696c656f626a2e7365656b2873656c662e5f7a696e666f2e6865616465725f6f6666736574290a4f534572726f723a205b4572726e6f2032375d2046696c6520746f6f206c617267650a0a447572696e672068616e646c696e67206f66207468652061626f766520657863657074696f6e2c20616e6f7468657220657863657074696f6e206f636375727265643a0a0a54726163656261636b20286d6f737420726563656e742063616c6c206c617374293a0a202046696c6520222f7573722f6c69622f707974686f6e332e31322f7a697066696c652f5f5f696e69745f5f2e7079222c206c696e6520313937302c20696e20636c6f73650a2020202073656c662e66702e7365656b2873656c662e73746172745f646972290a4f534572726f723a205b4572726e6f2032375d2046696c6520746f6f206c617267650a0a447572696e672068616e646c696e67206f66207468652061626f766520657863657074696f6e2c20616e6f7468657220657863657074696f6e206f636375727265643a0a0a54726163656261636b20286d6f737420726563656e742063616c6c206c617374293a0a202046696c6520222f686f6d652f7169616e2d71692f486570746152756e74696d655461736b732f7773702d6863736e2d6b6b742d66697865642d636f6e73756d65722d62643731393732392d76312f7061636b6167652f736f757263652f636f6c6c6563745f73617665645f6f6e63652e7079222c206c696e652039392c20696e203c6d6f64756c653e0a202020206966205f5f6e616d655f5f3d3d225f5f6d61696e5f5f223a72616973652053797374656d45786974286d61696e2829290a2020202020202020202020202020202020202020202020202020202020202020202020202020202020202020205e5e5e5e5e5e0a202046696c6520222f686f6d652f7169616e2d71692f486570746152756e74696d655461736b732f7773702d6863736e2d6b6b742d66697865642d636f6e73756d65722d62643731393732392d76312f7061636b6167652f736f757263652f636f6c6c6563745f73617665645f6f6e63652e7079222c206c696e652037352c20696e206d61696e0a2020202077697468207a697066696c652e5a697046696c65287a702c2278222c7a697066696c652e5a49505f4445464c415445442c636f6d70726573736c6576656c3d3629206173207a3a0a202046696c6520222f7573722f6c69622f707974686f6e332e31322f7a697066696c652f5f5f696e69745f5f2e7079222c206c696e6520313430382c20696e205f5f657869745f5f0a2020202073656c662e636c6f736528290a202046696c6520222f7573722f6c69622f707974686f6e332e31322f7a697066696c652f5f5f696e69745f5f2e7079222c206c696e6520313937352c20696e20636c6f73650a2020202073656c662e5f6670636c6f7365286670290a202046696c6520222f7573722f6c69622f707974686f6e332e31322f7a697066696c652f5f5f696e69745f5f2e7079222c206c696e6520323037352c20696e205f6670636c6f73650a2020202066702e636c6f736528290a4f534572726f723a205b4572726e6f2032375d2046696c6520746f6f206c617267650a\",\n    \"eof\": true,\n    \"next_offset\": 2084,\n    \"offset\": 0,\n    \"size\": 2084,\n    \"text\": \"Traceback (most recent call last):\\n  File \\\"/usr/lib/python3.12/zipfile/__init__.py\\\", line 1914, in writestr\\n    dest.write(data)\\n  File \\\"/usr/lib/python3.12/zipfile/__init__.py\\\", line 1232, in write\\n    self._fileobj.write(data)\\nOSError: [Errno 27] File too large\\n\\nDuring handling of the above exception, another exception occurred:\\n\\nTraceback (most recent call last):\\n  File \\\"/home/qian-qi/HeptaRuntimeTasks/wsp-hcsn-kkt-fixed-consumer-bd719729-v1/package/source/collect_saved_once.py\\\", line 78, in main\\n    i.external_attr=(stat.S_IFREG|0o600)<<16;i.compress_type=zipfile.ZIP_DEFLATED;z.writestr(i,b)\\n                                                                                  ^^^^^^^^^^^^^^^\\n  File \\\"/usr/lib/python3.12/zipfile/__init__.py\\\", line 1913, in writestr\\n    with self.open(zinfo, mode='w') as dest:\\n  File \\\"/usr/lib/python3.12/zipfile/__init__.py\\\", line 1270, in close\\n    self._fileobj.seek(self._zinfo.header_offset)\\nOSError: [Errno 27] File too large\\n\\nDuring handling of the above exception, another exception occurred:\\n\\nTraceback (most recent call last):\\n  File \\\"/usr/lib/python3.12/zipfile/__init__.py\\\", line 1970, in close\\n    self.fp.seek(self.start_dir)\\nOSError: [Errno 27] File too large\\n\\nDuring handling of the above exception, another exception occurred:\\n\\nTraceback (most recent call last):\\n  File \\\"/home/qian-qi/HeptaRuntimeTasks/wsp-hcsn-kkt-fixed-consumer-bd719729-v1/package/source/collect_saved_once.py\\\", line 99, in <module>\\n    if __name__==\\\"__main__\\\":raise SystemExit(main())\\n                                             ^^^^^^\\n  File \\\"/home/qian-qi/HeptaRuntimeTasks/wsp-hcsn-kkt-fixed-consumer-bd719729-v1/package/source/collect_saved_once.py\\\", line 75, in main\\n    with zipfile.ZipFile(zp,\\\"x\\\",zipfile.ZIP_DEFLATED,compresslevel=6) as z:\\n  File \\\"/usr/lib/python3.12/zipfile/__init__.py\\\", line 1408, in __exit__\\n    self.close()\\n  File \\\"/usr/lib/python3.12/zipfile/__init__.py\\\", line 1975, in close\\n    self._fpclose(fp)\\n  File \\\"/usr/lib/python3.12/zipfile/__init__.py\\\", line 2075, in _fpclose\\n    fp.close()\\nOSError: [Errno 27] File too large\\n\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  }\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  }
+}

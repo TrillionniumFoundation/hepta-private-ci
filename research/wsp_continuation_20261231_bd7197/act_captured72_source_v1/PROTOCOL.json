@@ -1,0 +1,80 @@
+{
+  "schema": "hepta.pocket-act-bound.source-protocol.v1",
+  "status": "SOURCE_ONLY_NOT_EXECUTED",
+  "dispatcher": "ROOT_ONLY",
+  "phases": [
+    "PROFILE_ONLY",
+    "ACT_CAPTURED_CHANGE_BOUND72",
+    "ACT_ALL72_REAL_BOX"
+  ],
+  "phase_selection": "One phase frozen in external Root config before execution; no automatic fallback.",
+  "resources": {
+    "single_cpu": true,
+    "address_space_bytes": 536870912,
+    "cpu_soft_seconds": 40,
+    "cpu_hard_seconds": 42,
+    "work_deadline_seconds": 50,
+    "python_exit_alarm_seconds": 52,
+    "required_external_child_deadline_seconds": 55,
+    "required_external_cleanup_seconds": 1,
+    "file_bytes": 4194304,
+    "total_output_bytes": 8388608,
+    "python_binary_read_cap": 33554432,
+    "automatic_retry": false
+  },
+  "inputs": {
+    "core_files": 8,
+    "all72_box_files": 80,
+    "core_original_bytes": 1273503,
+    "captured_change_stage_bytes_recovered": true,
+    "all72_pooled_complete": false,
+    "raw_cache_reconstruction": false,
+    "semantic_labels_used": 0,
+    "mixed_JSON_lexical_parse_includes_existing_label_fields": true
+  },
+  "counts_success": {
+    "PROFILE_ONLY": {
+      "price_class_bounds": 7,
+      "F32_words": 0
+    },
+    "ACT_CAPTURED_CHANGE_BOUND72": {
+      "price_class_bounds": 7,
+      "F32_words": 198612,
+      "tail_coefficients": 256,
+      "diameter_neurons": 256,
+      "log5_terms": 64,
+      "captured_rows": 72,
+      "pooled_integer_products": 0
+    },
+    "ACT_ALL72_REAL_BOX": {
+      "price_class_bounds": 7,
+      "F32_words": 254196,
+      "tail_coefficients": 256,
+      "diameter_neurons": 256,
+      "log5_terms": 64,
+      "rows": 72,
+      "box_neurons": 18432,
+      "pooled_integer_products": 14155776
+    }
+  },
+  "scope": {
+    "original_parent_budget_preserved": true,
+    "r5_radius_reused_as_entire_domain": false,
+    "ideal_summary_box_outer_relaxation_only": true,
+    "norm_report_executions": 0,
+    "consumer_executions": 0,
+    "model_executions": 0,
+    "gradients": 0,
+    "solver_calls": 0,
+    "rng": 0,
+    "new_parameters": 0,
+    "orders": 0,
+    "new_labels": 0,
+    "fresh_holdout": false,
+    "actual_ACT_exclusion": null,
+    "actual_domain_admitted": false
+  },
+  "failure_custody": "Create-only output; every completed row fsynced. Ordinary failures preserve counts/prefix. Alarm/CPU/TERM may leave no terminal/manifest. Root collects every existing output plus original stdio and authoritative exit, even with no ZIP. No automatic retry.",
+  "runtime": "Exact selected Python/stdlib identities plus entry/source/input before-after hashes. __main__ covered by entry byte recheck. Selected runtime is not a complete shared-library image. No Torch/NumPy import.",
+  "claims": "Captured-change positive error rooms are conditional budgets, not ACT exclusion. Ideal-box exclusion is not actual F32/F64 exclusion. Unknown uniform errors stay null. No config can set actual_domain_admitted true."
+}

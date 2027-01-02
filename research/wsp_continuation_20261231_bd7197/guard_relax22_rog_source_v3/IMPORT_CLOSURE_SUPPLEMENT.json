@@ -1,0 +1,25 @@
+{
+  "schema": "hepta.guard-relax22.original-import-closure-supplement.v2",
+  "original_core_draft_tree": "4ad65ac71e579641fe05e1088ac2c416e89ce474",
+  "prefreeze_owner_draft_tree": "722da61a3af175a2e21ac882c2ab4697e04bddc9",
+  "observed_static_gate_failure": {
+    "tool_initial_chunk": "948d31",
+    "tool_terminal_chunk": "8e1d7d",
+    "exit_code": 1,
+    "gate": "all active Python relative imports bound",
+    "missing": "source/original/independent_kkt_check.py",
+    "target_imports": 0,
+    "target_calls": 0,
+    "freeze_or_source_zip_created": false
+  },
+  "new_leaf": {
+    "path": "source/original/independent_kkt_check.py",
+    "git_blob": "14487fd09e1bc9b82b2e6d58294a9f52b587a9d5",
+    "bytes": 5771,
+    "sha256": "8e783139578f29797bc6e40f10fe84a0f52e16c3fcb62addd28f94a554967ba1"
+  },
+  "cause": "The original input-construction checker imports this fixed stdlib-only helper at module top level. Its exact original leaf was omitted from the core draft transport.",
+  "fix": "Add exactly the original upstream file. Preserve every existing core function and both drafts, retain all resource limits. This source supplement does not replay an experiment.",
+  "source_only": true,
+  "scientific_execution_admitted": false
+}

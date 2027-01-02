@@ -1,0 +1,57 @@
+{
+  "schema": "hepta.codespell.manual-format.tool-observations.v1",
+  "source_materialization": [
+    {
+      "chunk_id": "b9e399",
+      "wall_time_seconds": 0.579366366,
+      "exit_code": 0,
+      "original_token_count": 58,
+      "output": "{\"path\": \"/dev/shm/bd719729_wsp/codespell_manual_format_candidate_v1/original/scripts/check_codespell_evidence.py\", \"bytes\": 48338, \"sha256\": \"9cf0965bd710f48d30fe51567bd0bb81723d72081b76ca92f11563ec3260a1e0\", \"target_imports\": 0}\n"
+    },
+    {
+      "chunk_id": "6d8efb",
+      "wall_time_seconds": 0.174381883,
+      "exit_code": 0,
+      "original_token_count": 58,
+      "output": "{\"path\": \"/dev/shm/bd719729_wsp/codespell_manual_format_candidate_v1/original/scripts/test_codespell_evidence.py\", \"bytes\": 76804, \"sha256\": \"e8a634c9d0fad864820efae9c615db6597d11319947bb529deb2228d6d3546e5\", \"target_imports\": 0}\n"
+    },
+    {
+      "chunk_id": "2482aa",
+      "wall_time_seconds": 0.077004759,
+      "exit_code": 0,
+      "original_token_count": 58,
+      "output": "{\"path\": \"/dev/shm/bd719729_wsp/codespell_manual_format_candidate_v1/candidate/scripts/check_codespell_evidence.py\", \"bytes\": 48402, \"sha256\": \"b623353667d98bfd78557c9cd268b76a02334314bd96bf4363b7ac71e0d33057\", \"target_imports\": 0}\n"
+    },
+    {
+      "chunk_id": "e8e019",
+      "wall_time_seconds": 0.081277989,
+      "exit_code": 0,
+      "original_token_count": 58,
+      "output": "{\"path\": \"/dev/shm/bd719729_wsp/codespell_manual_format_candidate_v1/candidate/scripts/test_codespell_evidence.py\", \"bytes\": 77103, \"sha256\": \"80d04fe05833f829312ab2910b39042d601a8b1972f9a771143cfbbc2bf0b33b\", \"target_imports\": 0}\n"
+    }
+  ],
+  "ast_check_initial": {
+    "chunk_id": "893c71",
+    "wall_time_seconds": 1.000935154,
+    "session_id": 42430,
+    "original_token_count": 2073,
+    "output": "{\n  \"ast_parse_calls\": 4,\n  \"business_test_reruns\": 0,\n  \"diff\": {\n    \"bytes\": 6243,\n    \"sha256\": \"b7336c361826b598ce79ef562a136eb1e0cc02d8cf81f23cd82a80de5cbdea1d\"\n  },\n  \"elapsed_seconds_before_report_fsync\": 0.7168139389978023,\n  \"files\": [\n    {\n      \"ast_equal\": true,\n      \"ast_sha256\": \"4574afbedee453cea2a03c99ff06f0eb722c6b24b6c0bbfb5e0e25f29ce9df87\",\n      \"candidate\": {\n        \"bytes\": 48402,\n        \"git_blob\": \"0f289514a48806496ab5ba0abb955f4c9b8b0329\",\n        \"sha256\": \"b623353667d98bfd78557c9cd268b76a02334314bd96bf4363b7ac71e0d33057\"\n      },\n      \"comments_equal\": true,\n      \"function_nodes\": 25,\n      \"original\": {\n        \"bytes\": 48338,\n        \"git_blob\": \"7a22a6641c2a9b4430c70deb1459a764f213361b\",\n        \"sha256\": \"9cf0965bd710f48d30fe51567bd0bb81723d72081b76ca92f11563ec3260a1e0\"\n      },\n      \"path\": \"scripts/check_codespell_evidence.py\",\n      \"type_comments_included\": true\n    },\n    {\n      \"ast_equal\": true,\n      \"ast_sha256\": \"ffe123dac9487d780f83a4e21cbb51ceb5f8c507785d79a916ea8168f59cf1dc\",\n      \"candidate\": {\n        \"bytes\": 77103,\n        \"git_blob\": \"89421b0ae66091dd5b556eb6574b9cdfba70a3f0\",\n        \"sha256\": \"80d04fe05833f829312ab2910b39042d601a8b1972f9a771143cfbbc2bf0b33b\"\n      },\n      \"comments_equal\": true,\n      \"function_nodes\": 93,\n      \"original\": {\n        \"bytes\": 76804,\n        \"git_blob\": \"35c6c29701226543b13b897bf9f75e4a18bf065f\",\n        \"sha256\": \"e8a634c9d0fad864820efae9c615db6597d11319947bb529deb2228d6d3546e5\"\n      },\n      \"path\": \"scripts/test_codespell_evidence.py\",\n      \"type_comments_included\": true\n    }\n  ],\n  \"max_rss_platform_units\": 26232,\n  \"policy_ledger_and_scan_allowances_changed\": false,\n  \"review_scope\": \"format-only complete-module AST and comments\",\n  \"ruff_executions\": 0,\n  \"ruff_status\": \"NOT_RUN_LOCAL_CI_LOCKED_0_15_13_FINAL_AUTHORITY\",\n  \"schema\": \"hepta.codespell.manual-format-candidate.ast-review.v1\",\n  \"self_cpu_seconds_since_process_start\": 0.832635095,\n  \"target_imports\": 0,\n  \"unittest_calls\": 0\n}\n\n---FORMAT_ONLY_DIFF---\n--- a/scripts/check_codespell_evidence.py\n+++ b/scripts/check_codespell_evidence.py\n@@ -697,9 +697,17 @@\n         raise ValueError(\"historical source transition changed\")\n     review = json.loads(data)\n     if not isinstance(review, dict) or set(review) != {\n-        \"schema\", \"review_state\", \"source_commit\", \"ledger_sha256\",\n-        \"scanner_version\", \"path\", \"replay_source\", \"current_source\",\n-        \"insertion\", \"additional_diagnostic_allowances\", \"review_note\",\n+        \"schema\",\n+        \"review_state\",\n+        \"source_commit\",\n+        \"ledger_sha256\",\n+        \"scanner_version\",\n+        \"path\",\n+        \"replay_source\",\n+        \"current_source\",\n+        \"insertion\",\n+        \"additional_diagnostic_allowances\",\n+        \"review_note\",\n     }:\n         raise ValueError(\"invalid historical source transition fields\")\n     path = canonical_path(review[\"path\"])\n--- a/scripts/test_codespell_evidence.py\n+++ b/scripts/test_codespell_evidence.py\n@@ -1521,7 +1521,9 @@\n \n     def test_transition_bytes_and_semantics_are_both_required(self):\n         with self.assertRaisesRegex(ValueError, \"transition changed\"):\n-            gate.load_historical_transition(self.raw + b\" \", gate.HISTORICAL_TRANSITION_DIGEST)\n+            gate.load_historical_transition(\n+                self.raw + b\" \", gate.HISTORICAL_TRANSITION_DIGEST\n+            )\n         mutations = [\n             {\"schema\": True},\n             {\"ledger_sha256\": \"0\" * 64},\n@@ -1532,8 +1534,12 @@\n             {\"replay_source\": {**self.review[\"replay_source\"], \"blob\": \"0\" * 40}},\n             {\"replay_source\": {**self.review[\"replay_source\"], \"path\": \"../escape\"}},\n             {\"current_source\": {**self.review[\"current_source\"], \"bytes\": True}},\n-            {\"current_source\": {**self.review[\"current_source\"], \"blob\":\n-                self.review[\"replay_source\"][\"blob\"]}},\n+            {\n+                \"current_source\": {\n+                    **self.review[\"current_source\"],\n+                    \"blob\": self.review[\"replay_source\"][\"blob\"],\n+                }\n+            },\n             {\"insertion\": {**self.review[\"insertion\"], \"before_line\": True}},\n             {\"insertion\": {**self.review[\"insertion\"], \"sha256\": \"0\" * 64}},\n             {\"insertion\": {**self.review[\"insertion\"], \"utf8_text\": \"changed\\n\"}},\n@@ -1578,16 +1584,20 @@\n         with tempfile.TemporaryDirectory() as temp:\n             root = Path(temp).resolve()\n             files, sources, bindings, names = self.fixture(root)\n-            _, bound = gate.transition_replay_plan(\n-                files, sources, bindings, self.review\n-            )\n+            _, bound = gate.transition_replay_plan(files, sources, bindings, self.review)\n             for name in names:\n                 original = (root / name).read_bytes()\n                 (root / name).write_bytes(original + b\"changed\\n\")\n-                with self.subTest(path=name, staged=False), self.assertRaises(ValueError):\n+                with (\n+                    self.subTest(path=name, staged=False),\n+                    self.assertRaises(ValueError),\n+                ):\n                     gate.verify_files(root, bound)\n                 subprocess.run([\"git\", \"add\", \"--\", name], cwd=root, check=True)\n-                with self.subTest(path=name, staged=True), self.assertRaises(ValueError):\n+                with (\n+                    self.subTest(path=name, staged=True),\n+                    self.assertRaises(ValueError),\n+                ):\n                     gate.verify_files(root, bound)\n                 (root / name).write_bytes(original)\n                 subprocess.run([\"git\", \"add\", \"--\", name], cwd=root, check=True)\n@@ -1597,9 +1607,7 @@\n         with tempfile.TemporaryDirectory() as temp:\n             root = Path(temp).resolve()\n             files, sources, bindings, names = self.fixture(root)\n-            _, bound = gate.transition_replay_plan(\n-                files, sources, bindings, self.review\n-            )\n+            _, bound = gate.transition_replay_plan(files, sources, bindings, self.review)\n             for name in names:\n                 target = root / name\n                 original = target.read_bytes()\n@@ -1638,9 +1646,13 @@\n             gate.verify_findings(findings, Counter())\n         ledger = (self.repo / \"scripts/codespell_evidence_ledger.json\").read_bytes()\n         _, historical, _ = gate.load_ledger(ledger, gate.LEDGER_DIGEST)\n-        selected = Counter({key: count for key, count in historical.items() if key[0] == path})\n+        selected = Counter(\n+            {key: count for key, count in historical.items() if key[0] == path}\n+        )\n         self.assertEqual(sum(selected.values()), 1)\n-        moved = Counter({(p, line + 4, digest): n for (p, line, digest), n in selected.items()})\n+        moved = Counter(\n+            {(p, line + 4, digest): n for (p, line, digest), n in selected.items()}\n+        )\n         self.assertNotEqual(selected, moved)\n         gate.verify_findings([], Counter())\n \n@@ -1649,8 +1661,12 @@\n         with tempfile.TemporaryDirectory() as temp:\n             root = Path(temp).resolve()\n             subprocess.run([\"git\", \"init\", \"-q\"], cwd=root, check=True)\n-            subprocess.run([\"git\", \"config\", \"core.autocrlf\", \"true\"], cwd=root, check=True)\n-            (root / \".gitattributes\").write_bytes((self.repo / \".gitattributes\").read_bytes())\n+            subprocess.run(\n+                [\"git\", \"config\", \"core.autocrlf\", \"true\"], cwd=root, check=True\n+            )\n+            (root / \".gitattributes\").write_bytes(\n+                (self.repo / \".gitattributes\").read_bytes()\n+            )\n             target = root / name\n             target.parent.mkdir(parents=True)\n             original = (self.repo / name).read_bytes()\n@@ -1659,7 +1675,9 @@\n             target.unlink()\n             subprocess.run([\"git\", \"checkout-index\", \"--\", name], cwd=root, check=True)\n             self.assertEqual(target.read_bytes(), original)\n-            self.assertEqual(gate.actual_blob(root, name), self.review[\"replay_source\"][\"blob\"])\n+            self.assertEqual(\n+                gate.actual_blob(root, name), self.review[\"replay_source\"][\"blob\"]\n+            )\n \n \n if __name__ == \"__main__\":\n"
+  },
+  "ast_check_final": {
+    "chunk_id": "c07389",
+    "wall_time_seconds": 0.000023475,
+    "exit_code": 0,
+    "original_token_count": 0,
+    "output": ""
+  },
+  "ruff_offline_probe": {
+    "chunk_id": "fcd901",
+    "wall_time_seconds": 0.134399612,
+    "exit_code": 1,
+    "original_token_count": 86,
+    "output": "error: No solution found when resolving tool dependencies\n  cause: Because ruff was not found in the cache and you require ruff==0.15.13, we can conclude that your requirements are unsatisfiable.\n\nhint: Packages were unavailable because the network was disabled. When the network is disabled, registry packages may only be read from the cache.\n"
+  },
+  "scientific_executions": 0,
+  "tests_rerun": 0,
+  "ruff_format_executions": 0
+}

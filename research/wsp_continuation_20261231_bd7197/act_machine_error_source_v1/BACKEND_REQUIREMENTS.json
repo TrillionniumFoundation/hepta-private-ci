@@ -1,0 +1,88 @@
+{
+  "schema": "hepta.pocket-act.backend-error-certificate-requirements.v1",
+  "status": "SOURCE_ONLY_CONDITIONAL_BRIDGE",
+  "actual_ACT_excluded": null,
+  "scientific_execution_admitted": false,
+  "inputs": {
+    "row_count": 72,
+    "mask_effective_candidates": 7,
+    "pooled_words_per_row": 768,
+    "ACT_input_words_per_row": 772,
+    "hidden_words_per_row": 256,
+    "ACT_logits_per_row": 2,
+    "head_shape": [
+      772,
+      256,
+      2
+    ],
+    "masked_A_word_count": 64,
+    "labels_required": false,
+    "all_original_bytes_and_row_order_required": true,
+    "baseline_and_candidate_parameter_images_distinct_but_bound": true
+  },
+  "actual_backend": {
+    "Pocket_device_and_architecture": null,
+    "Pocket_Python_Torch_build_and_loaded_libraries": null,
+    "baseline_actual_kernel_dispatch": null,
+    "candidate_actual_kernel_dispatch": null,
+    "autocast_TF32_BF16_FP16_precision_settings": null,
+    "GELU_approximation_and_implementation": null,
+    "rounding_FTZ_DAZ": null,
+    "layout_batch_shape_and_threads": null,
+    "original_capture_backend_is_not_substituted_by_ROG_CPU": true
+  },
+  "certificate_domains": {
+    "summary7": "All finite actual seven-logit inputs allowed by the bound candidate family, same seven-mask semantics.",
+    "ACT_affine_and_GELU": "Every preactivation from each fixed pooled row and the enlarged machine summary box, not only the 72 baseline points.",
+    "consumer_softmax2": "Every non-OOD normalized two-logit input under the exact frozen temperature; actual rounding mode included.",
+    "baseline_error": "May be a verified point bound from saved node words; never silently set to zero.",
+    "candidate_error": "Uniform over the declared candidate domain and actual backend."
+  },
+  "sufficient_error_example": {
+    "original_row_room_lower_bound_required": "1608.4175 (must be established from original exact row outputs, not copied from rounded summary)",
+    "baseline_plus_candidate_ACT_gap_error_upper": "1600",
+    "consumer_basic_relative_error_upper": "1/4503599627370496",
+    "consumer_softmax2_absolute_probability_error_upper": "1/1048576",
+    "literal_threshold_error_upper": "1/4503599627370496",
+    "temperature_range": [
+      "1",
+      "1000000"
+    ],
+    "derived_threshold_error_strict_upper": "36/5",
+    "derived_total_strict_upper": "8036/5",
+    "inequality_is_conditional_not_actual_evidence": true
+  },
+  "new_reference_backend": {
+    "new_identity_required": true,
+    "original_actual_Pocket_claim": false,
+    "mandatory_saved_point_crosschecks": 72,
+    "baseline_point_containment_does_not_prove_full_budget": true,
+    "encoder_not_reexecuted_by_captured_ACT_reference": true,
+    "full_encoder_scope_requires_new_proof": true,
+    "planned_complete_nested_products": 14271120,
+    "GELU_interval_evaluations": 18432,
+    "other_summaries_and_reductions_counted_separately": true
+  },
+  "minimal_next_parameter_interface": {
+    "name": "act_head.2.A",
+    "words": 64,
+    "formula": "Delta D_i=(B0-B1)*sum_{j<64}(Delta A_j*h_ij)",
+    "condition": "If B0=B1, this interface cannot change gap. Otherwise require old-parent full-effective cost and protected-contract feasibility.",
+    "existing_scorer3_A_owner_authorizes_it": false,
+    "new_typed_owner_and_source_review_required": true,
+    "production_or_trading_admission": false
+  },
+  "helper_scope": {
+    "input_bound_values_are_not_semantic_certificates": true,
+    "caller_booleans_do_not_grant_backend_qualification": true,
+    "no_standalone_execution_owner": true,
+    "rational_input_size_gate_is_not_a_runtime_proof": true,
+    "new_mathematical_function_executions": 0,
+    "new_model_or_source_imports": 0,
+    "new_H_processes": 0
+  },
+  "observed_root_statement": {
+    "reported_minimum_room": "1608.4175",
+    "new_independent_numeric_decode_in_this_task": false
+  }
+}
