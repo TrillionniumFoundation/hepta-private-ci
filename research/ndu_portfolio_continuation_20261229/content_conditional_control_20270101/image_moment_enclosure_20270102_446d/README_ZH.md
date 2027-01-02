@@ -86,7 +86,6 @@ A_S\in128^{-1}\sum_iS_i,\qquad B_S\in128^{-1}\sum_iS_i^2.
 \]
 与物理支持 \(A_I\in[-2,-1/8]\)、\(B_I\in[1/32,8]\) 取交。矩之间未被假定独立；区间是包含相关真值的外包络。
 
-
 ## 4. 跨调用舍入桥与区间交集
 
 共用缓存的是 image_losses；common_value 每次会重新形成图像原子。允许两次调用改变舍入方向时，不能直接把两个图像原子字当成相同。
@@ -172,7 +171,12 @@ q_i=\frac1{128}\left(1-\beta\frac{s_i-\mu}{\sqrt{1+v}}\right).
 \]
 原 hidden/head 接线一旦给出可认证 logits 或其界，上式即可成为具体数值预算。本文没有读取这些 tensor，也没有产生实际方向或梯度数值。
 
-在既有合同规定的凸域 \(K\) 内，真实 \(F\) 凹且 \(K\) 为 simplex 子集，\(\ell_1\) 直径不超过 2。设 \(\widehat G\) 是近似梯度线性子问题的可靠上界，则
+在既有合同规定的凸域 \(K\) 内，真实 \(F\) 凹且 \(K\) 为 simplex 子集，\(\ell_1\) 直径不超过 2。令当前点为 \(w=\alpha\)，并明确采用差距上界
+\[
+\widehat G\ge\max_{a\in K}\widehat g\cdot(a-w).
+\]
+如果线性求解器保存的是 \(L\ge\max_{a\in K}\widehat g\cdot a\)，应取
+\(\widehat G=L-\widehat g\cdot w\)，保留当前点内积。于是
 \[
 F(\alpha^*)-F(\alpha)\le\widehat G+2\epsilon_{g,\infty},
 \]
