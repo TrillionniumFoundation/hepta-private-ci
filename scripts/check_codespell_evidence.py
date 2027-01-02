@@ -118,6 +118,11 @@ CURRENT_SOURCE_CAPSULE_DIGEST = (
     "2c04fba9cfa5c6926d5ac87c1815751a5a9c6829788ab507b8772cac17cbfe02"
 )
 CURRENT_SOURCE_CAPSULE_COMMIT = "ff52f085d221f648186fbedeae70999da33e1626"
+CURRENT_POST_PROMOTION_PATH = "scripts/codespell_post_promotion_scan_review.json"
+CURRENT_POST_PROMOTION_DIGEST = (
+    "b4fa02f5e5d589c6be6ffaf0bb6138d69f63ec4c90834a418c2bd8ea5d1445d0"
+)
+CURRENT_POST_PROMOTION_COMMIT = "a00d6ccac64392981b923c060523df9af38d554d"
 CURRENT_CONFIG_PATHS = {".codespellrc", ".codespellignore", ".codespell-exclude-lines"}
 CURRENT_REVIEW_BASES = {
     "preserved binary evidence",
@@ -599,6 +604,39 @@ def load_source_capsule_review(data, expected_digest):
     )
 
 
+def load_post_promotion_review(data, expected_digest):
+    """Bind the reviewed later sources without changing earlier review scopes."""
+    if hashlib.sha256(data).hexdigest() != expected_digest:
+        raise ValueError("post promotion scan review changed")
+    review = json.loads(data)
+    prior = {
+        CURRENT_REVIEW_PATH: CURRENT_REVIEW_DIGEST,
+        CURRENT_SUPPLEMENT_PATH: CURRENT_SUPPLEMENT_DIGEST,
+        CURRENT_INTEGRATION_PATH: CURRENT_INTEGRATION_DIGEST,
+        CURRENT_MAIN_SYNC_PATH: CURRENT_MAIN_SYNC_DIGEST,
+        CURRENT_MAIN_CONTINUATION_PATH: CURRENT_MAIN_CONTINUATION_DIGEST,
+        CURRENT_SOURCE_CAPSULE_PATH: CURRENT_SOURCE_CAPSULE_DIGEST,
+    }
+    if (
+        review.get("source_commit") != CURRENT_POST_PROMOTION_COMMIT
+        or review.get("prior_review_sha256") != prior
+        or any(
+            not isinstance(entry.get("review_note"), str)
+            or not entry["review_note"].strip()
+            for entry in review["entries"]
+        )
+    ):
+        raise ValueError("post promotion source or prior review changed")
+    return _load_current_scan_review(
+        data,
+        expected_digest,
+        "task-authorized-post-promotion-scan-review",
+        (21, 380, 1),
+        CURRENT_REVIEW_BASES
+        | {"program identifier", "frozen execution source comment"},
+    )
+
+
 def combine_main_sync_review(current, main_review):
     """Count an identically bound shared source once; reject other overlap."""
     current_files, current_expected, current_warnings = current
@@ -828,6 +866,14 @@ def main():
         current_files, current_expected, current_warnings = combine_current_reviews(
             (current_files, current_expected, current_warnings), capsule
         )
+        post_promotion_path = root / CURRENT_POST_PROMOTION_PATH
+        post_promotion = load_post_promotion_review(
+            post_promotion_path.read_bytes(), CURRENT_POST_PROMOTION_DIGEST
+        )
+        post_promotion_blob = actual_blob(root, CURRENT_POST_PROMOTION_PATH)
+        current_files, current_expected, current_warnings = combine_current_reviews(
+            (current_files, current_expected, current_warnings), post_promotion
+        )
         if sys.version_info < (3, 11):
             raise ValueError("the scanner requires Python with built-in TOML support")
         scanner = [sys.executable, "-I", "-B", "-m", "codespell_lib"]
@@ -915,6 +961,8 @@ def main():
             raise ValueError("main continuation review changed during scan")
         if actual_blob(root, CURRENT_SOURCE_CAPSULE_PATH) != capsule_blob:
             raise ValueError("fixed source capsule review changed during scan")
+        if actual_blob(root, CURRENT_POST_PROMOTION_PATH) != post_promotion_blob:
+            raise ValueError("post promotion scan review changed during scan")
         verify_files(root, files)
         verify_files(root, current_files)
         load_ledger(ledger_path.read_bytes(), LEDGER_DIGEST)
@@ -931,6 +979,9 @@ def main():
         load_source_capsule_review(
             capsule_path.read_bytes(), CURRENT_SOURCE_CAPSULE_DIGEST
         )
+        load_post_promotion_review(
+            post_promotion_path.read_bytes(), CURRENT_POST_PROMOTION_DIGEST
+        )
         verify_frozen_bindings(root, addendum)
         verify_findings(findings, current_expected)
         print(
@@ -946,6 +997,8 @@ def main():
             "diagnostics in the explicitly bound shared source are counted once. "
             "The separate fixed source capsule review adds exactly 1 diagnostic "
             "and no encoding warnings. "
+            "The separate post promotion review adds exactly 380 diagnostics "
+            "and 1 encoding warning from 21 unchanged source files. "
             "All configuration, exact-line "
             "exclusions and evidence remain bound to their reviewed bytes. "
             "No additional spelling diagnostic was accepted."
