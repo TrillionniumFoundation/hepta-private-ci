@@ -1,0 +1,339 @@
+{
+  "schema": "codex.hia.gaussian-cfg-source-revision.v1",
+  "source_base": "0fcb844d1ecc84c1e65a1cbf356f7e2a772c7171",
+  "historical_qualification_transferred": false,
+  "native_qualification_transferred": false,
+  "performance_qualification_transferred": false,
+  "sources": [
+    {
+      "path": "codex-rs/hepta-neuron/BUILD.bazel",
+      "previous_identity": {
+        "bytes": 2044,
+        "sha256": "9eed8ac0f0889adae25b845b4990b999eef9b156670c9c5adc19e444d02bd429",
+        "git_blob": "f0ce63842572474bc0d7e4a43beb8348c355d7c0"
+      },
+      "current_identity": {
+        "bytes": 2197,
+        "sha256": "965c4fba28ec8ae07a5130bb6d7725ff661b14c8ccc2b2d2715ada3c5235eb70",
+        "git_blob": "d7331578c19b4d3ab8a5d646b5a4309987f256ed"
+      },
+      "operations": [
+        {
+          "occurrences": 1,
+          "current_text": "        \"fixtures/phase_belief_numeric_v1.json\",\n        \"fixtures/phase_pair_numeric_v1.json\",\n        \"fixtures/phase_pair_gate_value_v1.json\",\n        \"fixtures/phase_pair_program_selector_v1.json\",\n        \"//codex-rs/utils/hia-native:fixtures/phase_belief_oracle_v1.tsv\",\n",
+          "previous_text": "        \"fixtures/phase_belief_numeric_v1.json\",\n        \"//codex-rs/utils/hia-native:fixtures/phase_belief_oracle_v1.tsv\",\n"
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/gaussian_pairwise_frame.rs",
+      "previous_identity": {
+        "bytes": 10460,
+        "sha256": "b541f50da6c204e1cfb3433c45e7a5f8d6bc9d046f58c9a617be4c540e8982b0",
+        "git_blob": "319ea57cd0f645e97a4f190fa011fa06dd0103d2"
+      },
+      "current_identity": {
+        "bytes": 11984,
+        "sha256": "98617b637f9c4b386f26f369ba722ce58d3cfb8ceddfd6471c2615ce2f5e08be",
+        "git_blob": "f4169e0e8bbce48558e8bcbd9e3a9182860ab810"
+      },
+      "operations": [
+        {
+          "occurrences": 1,
+          "current_text": "impl GaussianPairwiseRequestV1 {\n    /// Largest complete packed request accepted by the isolated worker.\n    pub const MAX_TRANSPORT_BYTES: usize = STATE_OFFSET + GAUSSIAN_PAIRWISE_FRAME_BYTES_V1;\n\n    /// Reconstruct a bounded request from untrusted transport bytes, then check\n    /// every original byte. This grants no model, history or owner authority.\n    pub fn decode_transport(bytes: &[u8]) -> Result<Self, GaussianPairwiseFrameErrorV1> {\n        use GaussianPairwiseFrameErrorV1 as Error;\n        if bytes.len() != STATE_OFFSET && bytes.len() != Self::MAX_TRANSPORT_BYTES {\n            return Err(Error::Length);\n        }\n        let model = &bytes[HEADER_BYTES..HEADER_BYTES + MODEL_BYTES];\n        let control = HEADER_BYTES + MODEL_BYTES;\n        let request = match (word(bytes, 16), bytes.len()) {\n            (0, STATE_OFFSET) => Self::seed(model, word(bytes, control + 32))?,\n            (1, Self::MAX_TRANSPORT_BYTES) => {\n                let previous = GaussianPairwiseFrameV1::decode_numeric(&bytes[STATE_OFFSET..])?;\n                let observation = match word(bytes, control + 24) {\n                    0 => GaussianPairwiseObservationV1::Negative,\n                    1 => GaussianPairwiseObservationV1::Positive,\n                    _ => return Err(Error::Header),\n                };\n                Self::step(model, &previous, observation)?\n            }\n            _ => return Err(Error::Header),\n        };\n        if request.as_bytes() != bytes {\n            return Err(Error::Binding);\n        }\n        Ok(request)\n    }\n\n    /// The caller must authenticate the complete model and rule bytes upstream.\n",
+          "previous_text": "impl GaussianPairwiseRequestV1 {\n    /// The caller must authenticate the complete model and rule bytes upstream.\n"
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/gaussian_pairwise_frame_tests.rs",
+      "previous_identity": {
+        "bytes": 5130,
+        "sha256": "b4b0b3c61c52bbd45c430c80874068b8547553339d473edb808cc9ce178256cb",
+        "git_blob": "4286978d39f9e6514e7eff72aa15efe053cd75ab"
+      },
+      "current_identity": {
+        "bytes": 7426,
+        "sha256": "def7634f00cd4223e713aaf55c18ed022109329e8a2df4615e02d4db34e2f785",
+        "git_blob": "7c6ea8ba35e023443a99a3b4d78d9b01068e0c63"
+      },
+      "operations": [
+        {
+          "occurrences": 1,
+          "current_text": "}\n\n#[test]\nfn complete_transport_round_trips_original_seed_and_step_requests() {\n    let seed = GaussianPairwiseFrameV1::decode_numeric(SEED).unwrap();\n    let seed_request = GaussianPairwiseRequestV1::seed(MODEL, seed.generation()).unwrap();\n    assert_eq!(\n        GaussianPairwiseRequestV1::decode_transport(seed_request.as_bytes()),\n        Ok(seed_request)\n    );\n    for observation in [\n        GaussianPairwiseObservationV1::Negative,\n        GaussianPairwiseObservationV1::Positive,\n    ] {\n        let request = GaussianPairwiseRequestV1::step(MODEL, &seed, observation).unwrap();\n        assert_eq!(\n            GaussianPairwiseRequestV1::decode_transport(request.as_bytes()),\n            Ok(request)\n        );\n    }\n}\n\n#[test]\nfn transport_rejects_partial_reserved_or_rebound_controls() {\n    let seed = GaussianPairwiseFrameV1::decode_numeric(SEED).unwrap();\n    let request =\n        GaussianPairwiseRequestV1::step(MODEL, &seed, GaussianPairwiseObservationV1::Negative)\n            .unwrap();\n    assert_eq!(\n        GaussianPairwiseRequestV1::decode_transport(\n            &request.as_bytes()[..request.as_bytes().len() - 1]\n        ),\n        Err(GaussianPairwiseFrameErrorV1::Length)\n    );\n    for offset in [\n        0,\n        24,\n        1744,\n        1744 + 16,\n        1744 + 32,\n        1744 + 40,\n        1744 + 48,\n        1744 + 80,\n        1744 + 112,\n    ] {\n        let mut changed = request.as_bytes().to_vec();\n        changed[offset] ^= 1;\n        assert!(\n            GaussianPairwiseRequestV1::decode_transport(&changed).is_err(),\n            \"offset {offset}\"\n        );\n    }\n    let mut changed = request.as_bytes().to_vec();\n    changed[1744 + 24..1744 + 32].copy_from_slice(&2_u64.to_le_bytes());\n    assert_eq!(\n        GaussianPairwiseRequestV1::decode_transport(&changed),\n        Err(GaussianPairwiseFrameErrorV1::Header)\n    );\n}\n\n#[test]\nfn transport_does_not_turn_terminal_history_into_a_new_step() {\n    let terminal = GaussianPairwiseFrameV1::decode_numeric(LAST).unwrap();\n    let mut bytes = request(MODEL, 1, 64, 0, terminal.generation(), terminal.sequence()).unwrap();\n    bytes.extend_from_slice(LAST);\n    assert_eq!(\n        GaussianPairwiseRequestV1::decode_transport(&bytes),\n        Err(GaussianPairwiseFrameErrorV1::Exhausted)\n    );\n}\n",
+          "previous_text": "}\n"
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/lib.rs",
+      "previous_identity": {
+        "bytes": 21935,
+        "sha256": "5cc3ffff2d69ebfd3f62a74263f1b2543a353992f471ff41f600cb5d466bcf67",
+        "git_blob": "9e1e9206e78e1c649453090f94995e58b2869a34"
+      },
+      "current_identity": {
+        "bytes": 22403,
+        "sha256": "76a52daf8ac9d600c9dc422479bb2d610ed811ac00a6f51e58c58a9993d5442d",
+        "git_blob": "01d7637a528aa268484d70d1714c9035c9690a9c"
+      },
+      "operations": [
+        {
+          "occurrences": 1,
+          "current_text": "mod phase_belief_cell;\nmod phase_pair_gate_value;\nmod phase_pair_program;\nmod plasticity;\n",
+          "previous_text": "mod phase_belief_cell;\nmod plasticity;\n"
+        },
+        {
+          "occurrences": 1,
+          "current_text": "pub use phase_belief_cell::warm_clone::CellPhaseCloneReceiptV1;\npub use phase_pair_gate_value::PhasePairGateAdviceV1;\npub use phase_pair_gate_value::PhasePairGateChoiceV1;\npub use phase_pair_gate_value::PhasePairGateValueHeadV1;\npub use phase_pair_program::PhasePairProgramCheckpointV1;\npub use phase_pair_program::PhasePairProgramConfigV1;\npub use phase_pair_program::exact_clone::CellPhasePairCloneGenesisV1;\npub use phase_pair_program::exact_clone::CellPhasePairCloneReceiptV1;\npub use plasticity::EligibilityTraceSampleV1;\n",
+          "previous_text": "pub use phase_belief_cell::warm_clone::CellPhaseCloneReceiptV1;\npub use plasticity::EligibilityTraceSampleV1;\n"
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/phase_belief_cell.rs",
+      "previous_identity": {
+        "bytes": 16031,
+        "sha256": "3cee37e3b1b292e9f6fe74d6729aab0ddd4c87027f8ca9d6fcafaecdf8bb20f9",
+        "git_blob": "3a7ac8d9c1a4e0000cef19d6ab06606822027c11"
+      },
+      "current_identity": {
+        "bytes": 16057,
+        "sha256": "2d3aca264d7ec16e4422f0601e4f57a1d4a2b2ce09cb2e71d672e19bdc81cc93",
+        "git_blob": "fd9fa7667f56a1ad99adf8a1506c97b0f563a49a"
+      },
+      "operations": [
+        {
+          "occurrences": 1,
+          "current_text": "\npub(crate) fn propagate(\n    prior: [f64; 4],\n    rate: f64,\n    micros: u64,\n) -> Result<[f64; 4], CellExecutionError> {\n    if micros == 0 {\n",
+          "previous_text": "\nfn propagate(prior: [f64; 4], rate: f64, micros: u64) -> Result<[f64; 4], CellExecutionError> {\n    if micros == 0 {\n"
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/utils/hia-native/build.rs",
+      "previous_identity": {
+        "bytes": 19829,
+        "sha256": "364a9d9b8cd5fffa54c05c430f1583147227d3503a12e5560a3f92285d96d2ff",
+        "git_blob": "a041ef0d393a3e96349ee65e218a8b1599eaea73"
+      },
+      "current_identity": {
+        "bytes": 19944,
+        "sha256": "0355721f475f9ad7778b1ef8362a78c9f1943a0c7ff61d15d1a233de4cbb95af",
+        "git_blob": "63ac0a85988b72f34306eb5b92348e781801d2e3"
+      },
+      "operations": [
+        {
+          "occurrences": 1,
+          "current_text": "\n// Keep every literal HIA helper in rustc dep-info in every feature mode.\n// The compile-time feature still controls only the linking call below.\nmod gaussian_owned {\n",
+          "previous_text": "\n#[cfg(feature = \"gaussian-pairwise-frame\")]\nmod gaussian_owned {\n"
+        },
+        {
+          "occurrences": 1,
+          "current_text": "    }\n    if cfg!(feature = \"gaussian-pairwise-frame\") {\n        gaussian_owned::link_owned_native(\"gaussian_pairwise_frame\");\n    }\n    if std::env::var_os(\"CARGO_FEATURE_NATIVE_TURN_CAPTURE_STATE\").is_some() {\n",
+          "previous_text": "    }\n    #[cfg(feature = \"gaussian-pairwise-frame\")]\n    gaussian_owned::link_owned_native(\"gaussian_pairwise_frame\");\n    if std::env::var_os(\"CARGO_FEATURE_NATIVE_TURN_CAPTURE_STATE\").is_some() {\n"
+        }
+      ]
+    },
+    {
+      "path": "hia/cargo_owned_object.rs",
+      "previous_identity": {
+        "bytes": 8229,
+        "sha256": "5a9ff8718832c976f124daf6ca34affd29fd581a1e800bad11d63db3bc073be9",
+        "git_blob": "39ebf4e721d21b9c3b459a6b74664064bc5cc7a9"
+      },
+      "current_identity": {
+        "bytes": 8295,
+        "sha256": "439e013779cb242ed7071756bfef8173a24a5785ddf651e6ef4c9365f637c728",
+        "git_blob": "ae1a5318bc0e4a6f5b2f24a81c4b61cd3fbe7fc2"
+      },
+      "operations": [
+        {
+          "occurrences": 1,
+          "current_text": "    assert_eq!(\n        [\n            text[1], text[2], text[4], text[6], text[7], text[8], text[9]\n        ],\n        [1, 6, 64, 0, 0, 16, 0]\n",
+          "previous_text": "    assert_eq!(\n        [text[1], text[2], text[4], text[6], text[7], text[8], text[9]],\n        [1, 6, 64, 0, 0, 16, 0]\n"
+        },
+        {
+          "occurrences": 1,
+          "current_text": "    assert_eq!(\n        [\n            symbols[1], symbols[2], symbols[5], symbols[6], symbols[7], symbols[8], symbols[9]\n        ],\n        [2, 0, 120, string_index, 2, 8, 24]\n",
+          "previous_text": "    assert_eq!(\n        [symbols[1], symbols[2], symbols[5], symbols[6], symbols[7], symbols[8], symbols[9]],\n        [2, 0, 120, string_index, 2, 8, 24]\n"
+        },
+        {
+          "occurrences": 1,
+          "current_text": "    assert_eq!(\n        [\n            stack[1], stack[2], stack[5], stack[6], stack[7], stack[8], stack[9]\n        ],\n        [1, 0, 0, 0, 0, 1, 0]\n",
+          "previous_text": "    assert_eq!(\n        [stack[1], stack[2], stack[5], stack[6], stack[7], stack[8], stack[9]],\n        [1, 0, 0, 0, 0, 1, 0]\n"
+        }
+      ]
+    },
+    {
+      "path": "hia/consumer_manifest.py",
+      "previous_identity": {
+        "bytes": 17532,
+        "sha256": "8337c6c805987d9f2b9192c7e833fe5d65a4a9720c636abf98f403d926f93310",
+        "git_blob": "c166710fd3296f3238a6f8bd499b26166d84c2b4"
+      },
+      "current_identity": {
+        "bytes": 18023,
+        "sha256": "94e154e6e703f914116d06db2bc4b4b34e9300ecb7ded16b133d7a46b9978334",
+        "git_blob": "46849d1500899cc6f76cfdaa6a205d2a61acd1dc"
+      },
+      "operations": [
+        {
+          "occurrences": 1,
+          "current_text": "GAUSSIAN_OWNED_ROUTE = \"gaussian-pairwise-owned-opt-in-v1\"\n# Exact reviewed source; artifact admission remains independent.\nGAUSSIAN_OWNED_BUILD_SHA256 = \"0355721f475f9ad7778b1ef8362a78c9f1943a0c7ff61d15d1a233de4cbb95af\"\nGAUSSIAN_CONSUMER = {\n",
+          "previous_text": "GAUSSIAN_OWNED_ROUTE = \"gaussian-pairwise-owned-opt-in-v1\"\nGAUSSIAN_CONSUMER = {\n"
+        },
+        {
+          "occurrences": 1,
+          "current_text": "            \"Gaussian bridge feature must enable exactly native linking\")\n    build_path = bridge_root / \"build.rs\"\n    require(build_path.is_file() and not build_path.is_symlink(),\n            \"Gaussian bridge build must be a regular file\")\n    build_raw = build_path.read_bytes()\n    require(hashlib.sha256(build_raw).hexdigest() == GAUSSIAN_OWNED_BUILD_SHA256,\n            \"Gaussian bridge build differs from the reviewed fixed helper closure\")\n    build = build_raw.decode(\"utf-8\")\n    declaration = ('mod gaussian_owned {\\n'\n                   '    include!(\"../../../hia/cargo_owned_build.rs\");\\n'\n                   '}\\n')\n    call = ('    if cfg!(feature = \"gaussian-pairwise-frame\") {\\n'\n            '        gaussian_owned::link_owned_native(\"gaussian_pairwise_frame\");\\n'\n            '    }\\n')\n    require(build.count(declaration) == build.count(call) == 1,\n            \"Gaussian bridge lacks its exact unconditional helper and cfg-gated call\")\n    helper = repo / \"hia/cargo_owned_build.rs\"\n",
+          "previous_text": "            \"Gaussian bridge feature must enable exactly native linking\")\n    build = (bridge_root / \"build.rs\").read_text()\n    declaration = ('#[cfg(feature = \"gaussian-pairwise-frame\")]\\n'\n                   'mod gaussian_owned {\\n'\n                   '    include!(\"../../../hia/cargo_owned_build.rs\");\\n'\n                   '}\\n')\n    call = ('    #[cfg(feature = \"gaussian-pairwise-frame\")]\\n'\n            '    gaussian_owned::link_owned_native(\"gaussian_pairwise_frame\");\\n')\n    require(build.count(declaration) == build.count(call) == 1,\n            \"Gaussian bridge lacks its exact cfg, owned helper include or call\")\n    helper = repo / \"hia/cargo_owned_build.rs\"\n"
+        }
+      ]
+    },
+    {
+      "path": "hia/memory_projection_digest_composition.py",
+      "previous_identity": {
+        "bytes": 97103,
+        "sha256": "7fdcb6e04a1751830ab66362659e4c0edc3975fc32a72242fa927a73c9efdfe2",
+        "git_blob": "c7cb86e7422efe77f95c5bd20d2335345b371658"
+      },
+      "current_identity": {
+        "bytes": 97708,
+        "sha256": "6b3074daf2e6037ab95c523428a3733384450d8646fb6a7206cc2af44c34a60f",
+        "git_blob": "489acf2746d209a53a4336827482436d789d5516"
+      },
+      "operations": [
+        {
+          "occurrences": 1,
+          "current_text": "import hashlib\nimport importlib.util\nimport json\n",
+          "previous_text": "import hashlib\nimport json\n"
+        },
+        {
+          "occurrences": 1,
+          "current_text": "import sys\n\n_REVISION_PATH = Path(__file__).with_name(\"gaussian_cfg_source_revision.py\")\n_REVISION_SPEC = importlib.util.spec_from_file_location(\"hia_reviewed_cfg_source\", _REVISION_PATH)\nassert _REVISION_SPEC is not None and _REVISION_SPEC.loader is not None\nSOURCE_REVISION = importlib.util.module_from_spec(_REVISION_SPEC)\nsys.modules[_REVISION_SPEC.name] = SOURCE_REVISION\n_REVISION_SPEC.loader.exec_module(SOURCE_REVISION)\nproject_reviewed_cfg_source = SOURCE_REVISION.project\n\n",
+          "previous_text": "import sys\n\n"
+        },
+        {
+          "occurrences": 1,
+          "current_text": "    assert type(path) is str and type(content) is bytes\n    content = project_reviewed_cfg_source(path, content)\n    layer = validated_gaussian_source_layer(GAUSSIAN_SOURCE_LAYER)\n",
+          "previous_text": "    assert type(path) is str and type(content) is bytes\n    layer = validated_gaussian_source_layer(GAUSSIAN_SOURCE_LAYER)\n"
+        },
+        {
+          "occurrences": 1,
+          "current_text": "    for row in layer[\"current_source_inputs\"]:\n        exact(row, project_reviewed_cfg_source(\n            row[\"path\"], (Path(root) / row[\"path\"]).read_bytes()))\n    assert modules.pop() == GAUSSIAN_MODULE\n",
+          "previous_text": "    for row in layer[\"current_source_inputs\"]:\n        exact(row, (Path(root) / row[\"path\"]).read_bytes())\n    assert modules.pop() == GAUSSIAN_MODULE\n"
+        }
+      ]
+    },
+    {
+      "path": "hia/tests/test_memory_projection_digest_abi.py",
+      "previous_identity": {
+        "bytes": 15059,
+        "sha256": "f17bcfbf6bd1e3e2d92391799e412623988cb88b708e846d233bf74e4ced847b",
+        "git_blob": "8dbf23f54b5553ed73a3de7ed36edc2e0311fa0f"
+      },
+      "current_identity": {
+        "bytes": 15678,
+        "sha256": "e59439b9c93ae09f050fd33b68e855535461c9d15eca7e9974a555e8741a260b",
+        "git_blob": "089c4788070d7d7538c3c556cd4323386ec6deb6"
+      },
+      "operations": [
+        {
+          "occurrences": 1,
+          "current_text": "def source_rows(report, rows):\n    revision_path = ROOT / \"hia/gaussian_cfg_source_revision.py\"\n    track(report, revision_path)\n    track(report, revision_path.with_suffix(\".json\"))\n    spec = importlib.util.spec_from_file_location(\"memory_abi_cfg_revision\", revision_path)\n    assert spec is not None and spec.loader is not None\n    revision = importlib.util.module_from_spec(spec)\n    spec.loader.exec_module(revision)\n    assert type(rows) is list and len(rows) == len(CURRENT_INPUTS)\n",
+          "previous_text": "def source_rows(report, rows):\n    assert type(rows) is list and len(rows) == len(CURRENT_INPUTS)\n"
+        },
+        {
+          "occurrences": 1,
+          "current_text": "        actual = track(report, path)\n        raw = path.read_bytes()\n        assert revision.identity(raw) == {\n            key: actual[key] for key in (\"bytes\", \"sha256\", \"git_blob\")}\n        previous = revision.identity(revision.project(expected[\"path\"], raw))\n        assert all(previous[key] == expected[key] for key in (\"bytes\", \"sha256\", \"git_blob\")), relative\n\n",
+          "previous_text": "        actual = track(report, path)\n        assert all(actual[key] == expected[key] for key in (\"bytes\", \"sha256\", \"git_blob\")), relative\n\n"
+        }
+      ]
+    },
+    {
+      "path": "hia/tests/test_memory_projection_digest_source.py",
+      "previous_identity": {
+        "bytes": 18605,
+        "sha256": "c87f99859e13254225852391abbf2d5366dee9c99fb43f9846c797749fe7d9bb",
+        "git_blob": "db90e6435ae9a1f94c38a7439e632e94607a7557"
+      },
+      "current_identity": {
+        "bytes": 18770,
+        "sha256": "53f7458e8432150fe42b0d835a63854f67e5e4cd1c53ed182dda7a7df8e0c022",
+        "git_blob": "bff522c10cbcc4c67abeda8e15bb0b1d1be58d11"
+      },
+      "operations": [
+        {
+          "occurrences": 1,
+          "current_text": "        assert {row[\"path\"] for row in rows} == set(CURRENT_INPUTS)\n        revision = module_at(\"memory_cfg_source_revision\",\n                             ROOT / \"hia/gaussian_cfg_source_revision.py\")\n        for row in rows:\n",
+          "previous_text": "        assert {row[\"path\"] for row in rows} == set(CURRENT_INPUTS)\n        for row in rows:\n"
+        },
+        {
+          "occurrences": 1,
+          "current_text": "            assert type(row[\"bytes\"]) is int and row[\"bytes\"] >= 0\n            exact(row, revision.project(row[\"path\"], (ROOT / row[\"path\"]).read_bytes()))\n        cls.composition = module_at(\n",
+          "previous_text": "            assert type(row[\"bytes\"]) is int and row[\"bytes\"] >= 0\n            exact(row, (ROOT / row[\"path\"]).read_bytes())\n        cls.composition = module_at(\n"
+        }
+      ]
+    },
+    {
+      "path": "hia/tests/test_neuron_phase_belief_registration.py",
+      "previous_identity": {
+        "bytes": 111929,
+        "sha256": "ef383234f1cb90a6f61b9ef635093550c133c2f02d00bb2314d10d1c685737f7",
+        "git_blob": "df0b8fc51d37687c60c1dabf69c4e89e55764b94"
+      },
+      "current_identity": {
+        "bytes": 112640,
+        "sha256": "5a97b112bd80faca4642217de09c7309907aacc2314f632d2b2cfbe6bf540ad0",
+        "git_blob": "ab6d2ef66f067af212d50f994d1b6497d5b8cc90"
+      },
+      "operations": [
+        {
+          "occurrences": 1,
+          "current_text": "def inverse_gaussian_helper(raw):\n    assert type(raw) is str\n    raw = API.project_reviewed_cfg_source(\n        \"hia/memory_projection_digest_composition.py\", raw.encode()).decode()\n    assert pin(raw.encode()) == GAUSSIAN_HELPER_AFTER\n    begin = \"\\n# BEGIN EXACT GAUSSIAN192 REGISTRATION\\n\"\n",
+          "previous_text": "def inverse_gaussian_helper(raw):\n    assert type(raw) is str and pin(raw.encode()) == GAUSSIAN_HELPER_AFTER\n    begin = \"\\n# BEGIN EXACT GAUSSIAN192 REGISTRATION\\n\"\n"
+        },
+        {
+          "occurrences": 1,
+          "current_text": "    assert pin(raw.encode()) == pin(Path(__file__).read_bytes())\n    raw = API.project_reviewed_cfg_source(\n        \"hia/tests/test_neuron_phase_belief_registration.py\", raw.encode()).decode()\n    begin = \"\\n# BEGIN EXACT GAUSSIAN192 ORIGINAL CONTROL INVERSES\\n\"\n",
+          "previous_text": "    assert pin(raw.encode()) == pin(Path(__file__).read_bytes())\n    begin = \"\\n# BEGIN EXACT GAUSSIAN192 ORIGINAL CONTROL INVERSES\\n\"\n"
+        },
+        {
+          "occurrences": 1,
+          "current_text": "\ndef inverse_main3d7_digest_control(raw, path=\"hia/tests/test_memory_projection_digest_source.py\"):\n    assert type(raw) is str\n    assert path in (\"hia/tests/test_memory_projection_digest_source.py\",\n                    \"hia/tests/test_memory_projection_digest_abi.py\")\n    raw = API.project_reviewed_cfg_source(path, raw.encode()).decode()\n    observed = pin(raw.encode())\n",
+          "previous_text": "\ndef inverse_main3d7_digest_control(raw):\n    assert type(raw) is str\n    observed = pin(raw.encode())\n"
+        },
+        {
+          "occurrences": 1,
+          "current_text": "\ndef inverse_phase_owner_input_lines(raw, path):\n    raw = inverse_main3d7_digest_control(raw, path)\n    assert type(raw) is str\n",
+          "previous_text": "\ndef inverse_phase_owner_input_lines(raw):\n    raw = inverse_main3d7_digest_control(raw)\n    assert type(raw) is str\n"
+        },
+        {
+          "occurrences": 1,
+          "current_text": "        raw = (ROOT / path).read_text()\n        raw = inverse_phase_owner_input_lines(raw, path)\n        for line in ADDED_INPUT_LINES:\n",
+          "previous_text": "        raw = (ROOT / path).read_text()\n        raw = inverse_phase_owner_input_lines(raw)\n        for line in ADDED_INPUT_LINES:\n"
+        },
+        {
+          "occurrences": 1,
+          "current_text": "            row, = [item for item in rows if item[\"path\"] == name]\n            API.exact(row, API.project_reviewed_cfg_source(name, (ROOT / name).read_bytes()))\n\n",
+          "previous_text": "            row, = [item for item in rows if item[\"path\"] == name]\n            API.exact(row, (ROOT / name).read_bytes())\n\n"
+        },
+        {
+          "occurrences": 1,
+          "current_text": "        raw = path.read_text()\n        raw = inverse_phase_owner_input_lines(raw, path.relative_to(ROOT).as_posix())\n        for line in ADDED_INPUT_LINES:\n",
+          "previous_text": "        raw = path.read_text()\n        raw = inverse_phase_owner_input_lines(raw)\n        for line in ADDED_INPUT_LINES:\n"
+        },
+        {
+          "occurrences": 1,
+          "current_text": "        for item in rows:\n            API.exact(item, API.project_reviewed_cfg_source(\n                item[\"path\"], (ROOT / item[\"path\"]).read_bytes()))\n        remaining = [item for item in rows if item[\"path\"] not in added]\n",
+          "previous_text": "        for item in rows:\n            API.exact(item, (ROOT / item[\"path\"]).read_bytes())\n        remaining = [item for item in rows if item[\"path\"] not in added]\n"
+        },
+        {
+          "occurrences": 1,
+          "current_text": "                 (14262, \"8ac2ba5416cd5a71964e829747fe572e94f6ffe065f26b2d4a55d686a6649754\"))):\n            self.assertEqual(pin(inverse_phase_owner_input_lines(\n                (ROOT / relative).read_text(), relative).encode()), expected)\n\n",
+          "previous_text": "                 (14262, \"8ac2ba5416cd5a71964e829747fe572e94f6ffe065f26b2d4a55d686a6649754\"))):\n            self.assertEqual(pin(inverse_phase_owner_input_lines((ROOT / relative).read_text()).encode()), expected)\n\n"
+        }
+      ]
+    }
+  ]
+}
