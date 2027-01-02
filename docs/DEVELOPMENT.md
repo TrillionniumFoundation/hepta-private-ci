@@ -868,6 +868,170 @@ Default activation waits for the affected end-to-end measurements and release
 conditions; opt-in native implementations must report boundary failures rather
 than silently execute an old business implementation.
 
+### Cell research and recursive improvement
+
+The [fixed-source Cell audit](../research/cell_system_review_20261231/CELL_RSI_AUDIT_ZH.md)
+retains its original source cutoff, execution observations and negative results.
+This section owns the continuing development responsibilities formerly collected
+in that audit's roadmap. Historical run counts and source qualifications remain
+in their original evidence; they are not current completion facts for this plan.
+Use the existing forty owners, Cell/Circuit contracts and HIA phases above.
+These requirements introduce no second scheduler, writer, adoption authority or
+independent global queue.
+
+#### Seven Cell research responsibilities
+
+- **Perception:** freeze one real input task, encoder artifact and output schema.
+  Compare a shared encoder with adapters, independent encoders and a frozen
+  encoder at the same total budget. Measure representation drift, old-task
+  retention, natural-input performance, calls and cache costs before adding
+  modalities. HIA work starts with bounded projection, normalization and small
+  adapters against the original model; the original host owns model loading,
+  provenance, input permission and feature identity.
+- **Memory:** make real tasks consume the exact publication while preserving
+  facts and provenance across deletion, conflicts, late outcomes and restart.
+  Compare original retrieval, compressed summaries and no-memory behavior;
+  test whether experience interventions change action. Measure selective
+  replay's training cost, rare-task forgetting and traceability. Bounded
+  scoring, top-k and readout kernels may move to HIA; conflict resolution,
+  deletion and revocation remain with the Memory owner.
+- **Prediction:** freeze observation clocks, priors and the separation of
+  training, calibration and future evaluation. Measure multiple forecast
+  horizons, log score, calibration, tail risk, late or missing observations and
+  distribution shifts against applicable Bayes, EWMA and recurrent/state-space
+  baselines. Compare PhasePair's complete joint state with marginal-product
+  projection and single-timescale controls. Qualify its 16-cell propagation,
+  observation update, read-only forecast and persistent goal/checkpoint
+  composition against the declared P32 profile and an independent 16-by-16
+  reference. A four-phase result does not qualify that compound state.
+  Gaussian admission binds complete immutable model bytes, schema, runtime
+  and frame provenance; a matching label cannot admit different numeric
+  content. Each integrated typed-state, model-port, replay, cold-recovery and
+  action-before-observation forecast route needs its own applicable evidence.
+- **Control:** freeze the conditional law, admissible risk set and cost
+  categories, and compare fixed, random and learned routing against a
+  fee-consistent strong baseline. Include communication, queueing, failed
+  search and extra validation, and control for the number of calls. Reuse an
+  integer admission kernel only within its qualified profile, then qualify
+  the frozen action comparison and bounded router/value readout against
+  independent oracles. A planner starts with bounded candidate sequences
+  and replayable forecast costs. Numeric results cannot dispatch effects.
+- **Action:** choose an observable task with an idempotency key or original
+  operation-result query. Follow proposal, original effect admission,
+  dispatch, external acknowledgement and Outcome through cancellation,
+  lost acknowledgements, UNKNOWN and restart. Reconcile the original
+  operation; a successful resend does not establish exactly-once completion
+  of the first attempt. HIA may encode bounded actions, check constraints
+  and transform numeric values. The original effect owner retains external
+  calls, credentials, authority and outcome truth. Evaluate actual task
+  consequences, rather than only proposal text or internal loss.
+- **Verification:** reuse the evaluator, independent selection, metric
+  profile and full-cost gate. Freeze the applicable risk domain, cost units,
+  horizon N, failure handling and evaluation owner before candidate selection.
+  Account for every candidate and failed search, and retain subgroup failures
+  and HOLD. Numerical interval, integer and finite-domain checks remain
+  distinct from authenticated external premises and production adoption.
+  Reject mismatched models, clocks, sources, repeated or revoked evidence;
+  report false-adoption behavior and uncertainty within the actual domain.
+  A digest or a conditional finite-panel result does not certify a business law.
+- **Learning:** connect original Outcome, Cell history, eligibility, credit
+  and candidate production to independent Evaluation/Selection and a different
+  run's cold-loaded bundle. NoUpdate also needs actual retained next-use.
+  Temporal and Phase kernels require their own typed eligibility, learning
+  state and migration semantics; Sparse readout evidence is not transferable.
+  Compare proposed trace-based rules with full or truncated gradients and
+  protected low-rank editing, row-QR, frozen and random-feedback controls.
+  Qualify bounded update operators and checkpoint codecs for rounding,
+  overflow, provenance and replay before connecting the real owners.
+
+For a retained-training experiment with no accepted update, inspect its actual
+directions, per-modality directional derivatives and step range before assigning
+a cause. A possible follow-up is a bounded direction that maximizes
+`grad(F)^T d - ||d||_M^2 / (2 eta)` in the protected edit subspace while imposing
+`grad(L_m)^T d <= 0` for active quality constraints. This is a research candidate:
+linearized feasibility does not establish nonlinear retention or task benefit.
+Require the original complete law, actual candidate forward evaluation, frozen
+retention conditions and paid rollback. Keeping the parent parameters is valid
+when there is no beneficial feasible update; loosening the acceptance threshold
+does not close that method's gap.
+
+#### Adoption, future benefit and improvement of the improver
+
+The first acceptance boundary is a changed artifact, independent selection,
+changed adoption and actual use by a different next task. Preserve old/new
+content identities, the original selector receipt, new-run cold loading, an
+actual step and the relevant cutover or task-publication receipt. Re-evaluating
+the same artifact, retained-model use and a qualification driver each have
+their own scope; none establishes changed adoption.
+
+The next boundary is independent future benefit at matched task and complete
+resource budgets. Compare old and new versions with frozen learning, shuffled
+or mistimed feedback, removed experience and strong task baselines. Include
+discovery, unsuccessful search, training, evaluation, deployment, migration,
+recovery and inference. Record regressions, rejected candidates, rollback and
+abstention as outcomes rather than removing them from the comparison.
+
+Recursive improvement additionally compares the candidate-generation, training
+or editing procedure itself. Let theta identify the execution model and phi
+the improvement procedure. Compare old and new phi from the same initial
+theta, on the same new tasks and full budget, then repeat across different
+initial theta. Separate the contribution of a better starting model, extra
+compute and manual repair. Measure adoption probability, benefit size, cost,
+rollback and retention across generations on tasks not used to select phi.
+External developers producing code, proofs or commits are development work,
+not evidence that Hepta autonomously performed that improvement. Finite
+positive results support only their declared distribution and budget.
+
+#### Owner integration and execution order
+
+First qualify one bounded ordinary task through the existing reservation,
+source admission, immutable RunStart/Objective, selected Cell/kernel/bundle,
+worker and effect owners. Bind request clocks and original receipts, and cover
+cancellation, uncertain outcomes and cold recovery without duplicate effects.
+The read-only retrieval slice in Section 20 remains the first product slice;
+this research agenda does not replace it or require a full-model rewrite.
+
+Then join the actual learning stages through original durable receipts and a
+different next-use. Keep model identity, typed checkpoint/state migration,
+clock monotonicity, readonly exact replay and failed-update rollback as
+regression obligations of each integrated source. Expand non-Sparse credit
+only with the corresponding kernel's real learning-state contract.
+
+Bounded parallel frontiers and Join semantics come with concurrent claims and
+one cumulative reserve/charge/reconcile account for waiting, failed attempts,
+recovery, evaluation and migration. Do not reset deadlines or release actual
+capacity while the original worker still runs. A structural split must consume
+the real ArtifactCas, StateMigration, ShadowChild, IndependentSelection,
+FinalUseReady, SupervisorFence and CnsRouteCutover owners. Resolve uncertain
+stages through their original owner; preserve parent fencing, route CAS and
+rollback. Mock orchestration and a numerical migration alone do not complete
+these adoption responsibilities.
+
+Representation reuse, long-term plasticity and multi-generation improvement
+follow those usable task and adoption boundaries. Map the work into existing
+P1 authority, P4 bounded product, P5 future learning and P6 plasticity stages,
+and HIA P4/P5/P6 for state owners, numerical implementations and full consumers.
+Source, host and numerical work may proceed concurrently; a downstream adoption
+step still consumes the actual upstream product.
+
+Before a new experiment, freeze the conditional law or justified uncertainty
+set, cost model, behavior table and comparison objects, then obtain future data
+not used for selection. Preserve the original protocol's already-consumed
+statistical budget; deterministic post-processing of its simultaneous coverage
+event does not create new samples or a new risk allocation. Fresh tests use
+the next valid allocation of that protocol. Do not shrink a risk domain after
+seeing failure and report it as success on the original domain. Contract fees
+already charged in path wealth must not be charged twice in the total ledger.
+
+Each work unit records assumptions, derivation, executable implementation,
+positive and negative controls, actual results and the resulting revision.
+Prefer available HeptaRuntime Colab/Kaggle resources for substantial scientific
+or GPU work; use an existing host for short exact functional checks. Bind the
+runner, source, inputs, budget and recovery location. Query an UNKNOWN job by
+its original operation identity and retain unknown costs. Duration, scheduled
+continuation and additional statistics do not substitute for independent
+acceptance, real costs or actual next-task use.
+
 ### P0 — V8 document convergence
 
 - Materialize this complete V8 set as one commit on the observed default baseline.

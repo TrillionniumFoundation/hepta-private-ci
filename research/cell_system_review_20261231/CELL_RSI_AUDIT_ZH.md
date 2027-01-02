@@ -1,4 +1,11 @@
-# Hepta Cell 系统与 RSI：源码审计、方法修复及可执行路线
+# Hepta Cell 系统与 RSI：固定源码审计与方法证据
+
+> 文档职责：本页保留原固定截止的审计事实、条件结果、负结果和工程判断；它不维护当前开发队列。
+> 原第 8—11 节的持续开发职责已整合到唯一全局开发文档
+> [docs/DEVELOPMENT.md 的 Cell 研究与递归改进部分](../../docs/DEVELOPMENT.md#cell-research-and-recursive-improvement)。
+> 原完整文本与原始 blob `e093d66d3f93c4b463dbcaa075f3e8022b1f4f71` 由
+> [固定 Git 版本](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/142afe5d3e953cdae01d5d0717ed2838a6ac5a1e/research/cell_system_review_20261231/CELL_RSI_AUDIT_AND_ROADMAP_20270101_ZH.md)
+> 保留；已有 Git 树响应和执行原件的来源绑定不改写。以下“本轮”“当前”“下一步”均按原审计截止理解，不能转记为新主线的执行或完成事实。
 
 日期：2027-01-01。生产源码审计基线：[8403ecd72bcc57559ac3b1a6cea24184d46dd1c1](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/8403ecd72bcc57559ac3b1a6cea24184d46dd1c1)。本文件综合固定源码、新研究产物与明确标注的工程提案；运行结果不跨版本、分支或资格范围累加。后继增量分段审阅，明确计入新Gaussian worker与PhasePair复合核；发布前审计截止固定为 `cbec7cd37ea2a5b89942d66fbf5474c73fca7385`。各段源码与证据范围见并发增量，不把后续main自动纳入本次结论。
 
@@ -195,92 +202,12 @@ Q16 基线可能有量化 regret；恒等式变为 `E_P log(W_c/W_b)=KL(P‖Q_b)
 
 该路径没有修改Rust生产树，也未产生原CellOwnerJournal、七阶段协调器、独立Selection和不同NextUse的真实采用receipt。下一切片须绑定真实观察及后置条件来源、原effect owner和全部尝试成本。完整逐项边界见[并发增量第9.3节](CELL_RSI_CONCURRENT_MAIN_UPDATE_20270101_ZH.md#93-对象任务细胞构权继承修补与整数hia会话)。
 
-## 8. 七类分化细胞的下一研究与 HIA 开发
+## 8. 文档职责迁移
 
-### Perception：共享表示的真实价值
+| 原章节 | 持续维护位置 | 原证据的处理 |
+|---|---|---|
+| 第 8 节七类 Cell/HIA 工作 | canonical development 的 Seven Cell research responsibilities | 原源码与实验结论保留于本页第 1—7 节及原 Git 版本 |
+| 第 9 节 RSI 验收链 | canonical development 的 Adoption, future benefit and improvement of the improver | 不把旧执行或研究候选赋予当前采用资格 |
+| 第 10—11 节队列和执行要求 | canonical development 的 Owner integration and execution order，结合既有 P1/P4/P5/P6 与 HIA 阶段 | 历史计数、状态和风险分配仍由各固定原件解释，不复制成当前事实 |
 
-[shared_encoder.rs](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/8403ecd72bcc57559ac3b1a6cea24184d46dd1c1/codex-rs/hepta-neuron/src/shared_encoder.rs) 可共享一次编码的不可变 feature。下一切片固定一个实际输入任务、encoder artifact 和输出 schema，比较共享 encoder + adapter、独立编码器、冻结编码器；记录表示漂移、旧任务保持、总调用和缓存成本。
-
-HIA 先实现有界投影/归一化/小 adapter 的精确 ABI 与原模型对照；模型加载、来源、输入权限及 feature 身份由原 host owner 负责。达到自然输入成功率与复用门后再增模态，不把整套大模型原生重写作为前置条件。
-
-### Memory：事实保真、因果经验与 replay
-
-[memory_model.rs](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/8403ecd72bcc57559ac3b1a6cea24184d46dd1c1/codex-rs/hepta-neuron/src/memory_model.rs) 的检索 readout 和 shared-terminal 已有基础。下一步让真实任务消费确切 publication，在删除、冲突、迟到 outcome、重启后保持原事实/provenance；对照原始检索、压缩摘要和无记忆行为，测经验干预是否改变行动。
-
-HIA 可覆盖有界 scoring/top-k、小 readout 数值核；事实冲突、删除/撤销仍由 Memory owner 裁决。选择性 replay 报告节省训练成本、稀有任务遗忘与旧事实可追溯性，不能用重放次数充当学习效果。
-
-### Prediction：校准条件律优先
-
-已有 Temporal V2、PhaseBelief、Gaussian 研究。下一轮冻结观测时钟、先验、训练/校准/未来评价边界，评价多时距 log score、校准、尾部风险、迟到/缺失观测及分布变化；保留适用的强 Bayes、EWMA、GRU/状态空间模型对照。
-
-PhasePair补充了保留跨时标后验相关性的具体研究路线。对照完整joint、每步边际乘积投影与单时标核，检查目标保持、相关性损失和实际预测效用。其HIA顺序为16格joint传播、观测更新、只读forecast、持久goal/checkpoint组合；先绑定Rust P32既定近似profile及独立16×16参考，再做对应机器资格。原四相资格不能代替这个复合状态的验证。
-
-[gaussian_pairwise_frame.rs](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/8403ecd72bcc57559ac3b1a6cea24184d46dd1c1/codex-rs/hepta-neuron/src/gaussian_pairwise_frame.rs) 使用 model label 绑定；host 须共同认证完整不可变模型 bytes、schema、runtime、frame 来源，拒绝“同标签换数值内容”。先补身份负例和 typed checkpoint，再验 HIA 误差、同 binary replay、冷恢复与 model-port 采用。并发新增 Gaussian 动作前 forecast 面板当前仍缺官方解析/编译/VM/native 资格，不能由已有观察滤波资格代替。
-
-### Control：适用风险域与真实成本下的行动
-
-现有 router 会 abstain 并只调用选中 child；本轮有费动作已修复局部目标。下一轮冻结条件律/风险集合及费用类别，使用费用一致强基线，比较固定/随机/学习路由；计入通信、排队、失败搜索和额外验证，排除多调用本身解释全部收益。
-
-HIA 顺序为已验证整数准入核 → 冻结动作比较核 → 有界 router/价值读出，每步保留独立 oracle。Planner 从有界候选序列和可回放预测成本开始；各 role 输出供原 owner 使用，不通过数值返回值自行触发 effect。
-
-### Action：一次可恢复的真实动作
-
-选择可观察结果且支持幂等键或原结果查询的任务，贯穿 proposal、原 effect admission、dispatch、外部 ACK、Outcome。测试取消、ACK 丢失、UNKNOWN 和重启；未知结果须按原 operation 消歧，不能把重发成功伪称原动作 exactly-once。
-
-HIA 实现有界动作编码、约束检查和小数值转换；外部调用、凭据、授权及结果真实性仍由既有 effect owner 管理。以不同动作造成的任务结果评价改善，不仅比较 proposal 文本或内部 loss。
-
-### Verification：数值条件与独立未来证据
-
-复用 evaluator、selection、metric profile 与全成本门。预先固定适用风险域、成本单位、N、失败处理和独立评价 owner；所有候选/失败搜索入账，保留子组失败和 HOLD。已有 D5 单侧统计域是可用条件证据，不是通用业务认证。
-
-HIA 逐步接入前提清楚的区间、整数和有限域核验。分别记录数值证明、外部前提认证、生产采用授权；拒绝错模型、错时钟、错 source、重复或撤销证据。给出误采纳率和有效不确定性范围，不由非零摘要推断可靠性。
-
-### Learning：不同 next-use，再改进改进器
-
-保留现有 Sparse Cell-history → eligibility → credit → candidate producer。使其在普通任务中消费真实 Outcome，经过独立 Evaluation/Selection，从新 run 冷加载改变后的 bundle；NoUpdate 同样完成 retained next-use。没有改变后的实际使用，不能宣称参数更新改善了 agent。
-
-随后为 Temporal/Phase 推导独立 typed eligibility/学习状态，以 BrainTrace/GLE 启发规则对照完整或截断梯度；比较受保护低秩编辑、row-QR、冻结和随机反馈。HIA 从有界更新算子/checkpoint 编解码开始，验证舍入、溢出、来源、replay 后接真实 owner，不能借用 Sparse 轨迹资格。
-
-针对新增保留训练的零接受，先核对原方向、各模态方向导数与步长范围，不预判失败原因。一个可检验的后继方法是在固定目标下求受约束局部方向：最大化 `∇Fᵀd−||d||²_M/(2η)`，同时对活跃质量约束要求 `∇L_mᵀd≤0`、保持保护编辑子空间并限制步幅。此为工程研究提案；线性化可行不保证真实非线性质量保持，仍须原完整law、实际候选前向、冻结保留门和付费回滚。若没有有益可行方向，保留原参数是合法结果，不能通过放松质量阈值冒充方法成功。
-
-## 9. 真正 RSI 的验收链
-
-第一层是 **changed artifact → 独立选择 → changed adoption → 不同下一任务实际使用**。保存旧/新内容身份、原 selector receipt、新 run 冷加载、实际 step 与 cutover/任务 publication；同一 artifact 的重新评价、retained model、资格驱动不能冒充 changed adoption。
-
-第二层是 **不同使用 → 独立未来结果改善**。在匹配预算和任务条件下比较旧/新版本，加入冻结学习、置乱/错时反馈、删除经验和强基线；计入发现、失败、训练、评价、部署、迁移、恢复及推理成本。允许且完整记录退步、无可接纳候选和回滚。
-
-第三层是 **改进器本身的改进**。θ 表示执行模型，φ 表示候选生成/训练/编辑策略；改变 φ 后，旧/新 φ 从相同起点、相同新任务、相同完整预算产生后代。至少比较 `(旧φ,旧θ起点)` 与 `(新φ,旧θ起点)`，再跨不同 θ 起点复核，排除起始模型、额外计算或人工修复解释结果。
-
-评价改进器在未见任务上产生可采用净收益的概率、幅度、成本、回退率及多代保持。新 φ 只在用于选择它的任务上更好，只能视为选择结果；不能由同一次评价证明递归能力。本会话外部助手写代码、证明、提交 GitHub 属于研发工作，不等于 Hepta 自己完成这个过程。
-
-有限多代正结果只能支持指定分布/预算下的递归改进能力，不能证明无界自我提升或全任务支配。采用门仍需允许继续取证、风险约束下回退或明确停止无效搜索。
-
-## 10. 优先级、阻塞项与闭合证据
-
-| 顺序 | 实际缺口 | 最小闭合产物 | 当前状态 |
-|---|---|---|---|
-| P0 | 完整风险域/全成本/有费动作条件方法 | 冻结输入、严格区间、负例、原始执行、独立复核 | 本轮条件参考与方法修复完成；真实成本/采用未闭合 |
-| P0 | HIA u128 准入比较核 | 源/ELF 绑定、Core/encoding/refinement、真实向量运行 | 指定 profile 完成；host 风险认证/owner 采用另验 |
-| P0 | Circuit V2 写入时间倒退 | 三文件真实 Rust diff、Mac 编译/测试、只读 replay 不回归 | 已修复并推送；目标10/10、包级169/169、fmt字节不变；不外推全workspace |
-| P1 | 普通任务 Cell/worker/effect 接线 | 原 reservation、固定调用链、实际 receipt、取消/冷恢复 | 待纵向验收；已有 opt-in owner 不能一概记为未实现 |
-| P1 | Gaussian 完整模型身份/typed state | 同 label 异内容负例、确切模型/frame、持久读取/恢复 | 数值与映射研究已有；host/owner 边界待闭合 |
-| P1 | 本轮候选绑定适用风险证据/成本 | 原覆盖事件到新行为的端点、费用账、明确 N、强基线/未来评价 | 确定性桥已完成；真实条件law、成本/forecast/采用仍开放 |
-| P1 | 七阶段学习到 changed next-use | 真实阶段 owner、独立选择、新 run 冷加载/任务结果 | coordinator/历史来源已有；普通闭环与改善待实证 |
-| P2 | 非 Sparse 信用与状态迁移 | 每核真实 eligibility、数值资格、typed migration、lineage | 不能用 Sparse readout 替代 |
-| P2 | 有界并行与统一资源账 | 多 activation/Join、claim 竞争、总账/未知结果恢复 | V2 已有持久单后继基础 |
-| P2 | split ports/路由切换 | 七步真实 owner receipt、parent fence、Final-use、route CAS/回退 | ledger/部分迁移已有；启动 ports 未安装 |
-| P3 | 表示复用、长期可塑性、真正 RSI | 同预算未来任务、因果干预、跨代改进器、完整负结果 | 开放研究，不由本轮数学/native 资格自动关闭 |
-
-先建立可核验任务与费用，证明一次真实采用，再扩大内核/并行/结构塑性，最后评价改进器。研究、数值核、宿主接线可并发；相互依赖的采用步骤必须消费前一步真实产物。
-
-## 11. 下一轮的具体执行约束
-
-本轮已核对并复用并发 risk_boundary、Gaussian/current134、marked-event NDU 产物，并完成费用感知行为的绑定和端点重算。已有风险方案 j=0 的 1/40 预算已用，新增统计验证须从 j=1 开始；已完成的确定性后处理不再领取预算。新有费行为的真实机器资格仍须独立核验，不能把旧无费 RNE 同格证明搬到有费效用差。
-
-针对下一候选，预先冻结校准后的完整条件律/可信集合、费用模型、Q16 行为和比较对象，再收集未参与选择的未来数据。若保留包含最优锚点的全风险域，应接受统一严格正改进可能不可达；可研究有独立证据的较小适用域、风险受限平均收益或不同任务目标，但不能事后改域冒充原目标已通过。
-
-每个工作单元限定为“明确假设 → 推导 → 可运行实现 → 正负对照 → 真实结果 → 下一修订”。一次长实验只回答其预定问题；时长不能代替方法修复与独立验收。新统计证据也不能替代真实成本或下一任务使用。
-
-计算资源优先通过 HeptaRuntime 使用 Colab/Kaggle；几秒级精确检查可本地执行。GPU/长时训练绑定 runner、源码、输入、预算和恢复位置；状态 UNKNOWN 的作业按原 operation 查询。只有实际分配、运行及结果回收后才写 completed，外部成本 unknown 时保留 unknown。
-
-本报告没有创建定时续研任务，没有用一次 40 小时作业代替方法论工作，也没有宣称已连续完成 40 小时或全部 blocker 闭合。发布绑定本文件、代码、冻结协议、实际原始产物和开放的 owner/风险/成本项；后续以新版本证据更新对应闭合状态。
+本次文档整合不更改源码、统计门、成本门、运行权限或项目完成度；审计正文第 1—7 节保持原始内容。

@@ -4,7 +4,7 @@
 
 ## 1. 三个核心判断
 
-**Hepta 的 Cell 路线已有可工作的工程基础，继续建设成立；自主 RSI 和对现存 Agent 的全面优越尚缺端到端证据。** 现有类型化状态、共享编码、原 owner、持久 journal、受限编辑、独立选择及采用接口可以支持这条路线。当前关键距离是把同一个真实任务的结果变成有效修改，再让不同的新任务实际消费修改后的内容，并在完整成本下持续胜过强基线。[完整审计](CELL_RSI_AUDIT_AND_ROADMAP_20270101_ZH.md)、[源码审计](CELL_FRAMEWORK_SOURCE_AUDIT_20270101_ZH.md)和[近期主线增量](MAIN_INCREMENT_REVIEW_R3_ZH.md)给出各项依据。
+**Hepta 的 Cell 路线已有可工作的工程基础，继续建设成立；自主 RSI 和对现存 Agent 的全面优越尚缺端到端证据。** 现有类型化状态、共享编码、原 owner、持久 journal、受限编辑、独立选择及采用接口可以支持这条路线。当前关键距离是把同一个真实任务的结果变成有效修改，再让不同的新任务实际消费修改后的内容，并在完整成本下持续胜过强基线。[固定版本综合审计](CELL_RSI_AUDIT_ZH.md)、[源码审计](CELL_FRAMEWORK_SOURCE_AUDIT_20270101_ZH.md)和[近期主线增量](MAIN_INCREMENT_REVIEW_R3_ZH.md)给出各项依据。 后续实现按[统一开发职责](../../docs/DEVELOPMENT.md#cell-research-and-recursive-improvement)推进。
 
 **基本干细胞应是共同计算协议加可替换内核。** 一个 stem 至少包含：
 
