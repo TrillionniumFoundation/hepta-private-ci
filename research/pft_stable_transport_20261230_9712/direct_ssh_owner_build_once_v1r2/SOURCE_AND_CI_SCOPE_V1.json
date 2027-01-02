@@ -1,0 +1,93 @@
+{
+  "schema": "hepta.direct-ssh-observer.source-reading.v1",
+  "runtime_commit": "837d0b1b78c1230b6953dcc6a35a738799961df7",
+  "instructions": [
+    {
+      "path": "AGENTS.md",
+      "blob": "e16e578884bbed2ec058ffb9c76293399a05a96c",
+      "read": "full"
+    },
+    {
+      "path": ".agents/release.md",
+      "blob": "f121c9e42298271e5a8184f8197057e8f06a59f0",
+      "read": "full"
+    },
+    {
+      "path": ".agents/tool-authoring.md",
+      "blob": "fe2f0b4e41ae6908218bf4c5859063522183b47d",
+      "read": "full"
+    },
+    {
+      "path": ".agents/architecture.md",
+      "blob": "6242c9317b3f2193039e665d844c71f933b8bf06",
+      "read": "full"
+    }
+  ],
+  "build_sources": [
+    {
+      "path": ".github/workflows/ci.yml",
+      "blob": "6187a4791c2a52cc4bddf97913f113319273b22e",
+      "read": "full"
+    },
+    {
+      "path": "build.rs",
+      "blob": "35eeb19ef08d24f10ab193a7b144c611c1cf6548",
+      "read": "full"
+    },
+    {
+      "path": "Cargo.toml",
+      "blob": "5f6d20c4c7db17a529921d0e58a8c2831b13dafc",
+      "read": "full"
+    },
+    {
+      "path": "Cargo.lock",
+      "blob": "19c470805311f974156071d9b6aa7eb73c38cc63",
+      "read": "all bytes acquired; source/checksum/package inventory parsed, not a semantic audit of each dependency"
+    },
+    {
+      "path": "scripts/local_qualification.py",
+      "blob": "4944e2d2b6bd70ca1655e4923cff4bf00e12db94",
+      "read": "bounded execution and command policy sections; not reused as runner"
+    }
+  ],
+  "workflow_inventory": {
+    "repository": "hepta-runtime",
+    "headers_read": 32,
+    "full_main_ci_read": true,
+    "other_workflow_bodies_not_claimed_full": true,
+    "conclusion": "No push to Runtime. Existing Runtime CI is not triggered by checkouts in independent hepta-private-ci job."
+  },
+  "catalog": {
+    "legacy_mode": "new name in original RUNTIME_TOOL_NAMES; legacy exact ten list unchanged",
+    "hia_filter": "new direct_ssh_owner_status name is outside HIA-only selection",
+    "full_operator": "old native full-catalog SHA will reject added tool until separate reviewed version/catalog migration",
+    "whole_catalog_changed": false,
+    "production_ready": false
+  },
+  "test_source_roster": {
+    "new": 7,
+    "original": 23,
+    "actual_list_and_junit_required": true
+  },
+  "primary_nextest": {
+    "version": "0.9.137",
+    "metadata_source": "https://raw.githubusercontent.com/nextest-rs/nextest/cargo-nextest-0.9.137/nextest-metadata/src/test_list.rs",
+    "docs": [
+      "https://nexte.st/docs/machine-readable/list/",
+      "https://nexte.st/docs/machine-readable/junit/",
+      "https://nexte.st/docs/features/target-runners/"
+    ],
+    "schema": "rust-suites/testcases/filter-match.status=matches; flattened binary-path/kind; JUnit root counts + testcase names",
+    "self_schema_0_9_154_not_used": true
+  },
+  "execution": {
+    "source_only": true,
+    "rust_builds": 0,
+    "nextest_runs": 0,
+    "metadata_controls": 0,
+    "H_SSH_provider_calls": 0,
+    "deployments": 0,
+    "ref_updates": 0
+  },
+  "review_boundary": "This build proposal is not a complete test gate or a proof of installed production version."
+}

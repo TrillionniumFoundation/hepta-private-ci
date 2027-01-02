@@ -1,0 +1,225 @@
+{
+  "schema": "hepta.direct-ssh-observer.resources.v1",
+  "namespace": "pft971240-direct-ssh-observer-build-v1",
+  "platform": {
+    "image": "ubuntu-24.04",
+    "architecture": "x86_64",
+    "rust": "1.95.0",
+    "nextest": "0.9.137",
+    "owner_python": [
+      "3.11.*",
+      "3.12.*",
+      "3.13.*"
+    ]
+  },
+  "job": {
+    "wall": 7800,
+    "launcher_wall": 7200,
+    "term_to_kill": 20,
+    "affinity_cpus_max": 2,
+    "cargo_build_jobs": 1,
+    "nextest_threads": 1,
+    "nextest_retries": 0,
+    "run_attempt": 1
+  },
+  "owner": {
+    "cpu_soft_hard": [
+      180,
+      6000
+    ],
+    "as_soft_hard": [
+      2147483648,
+      12884901888
+    ],
+    "fsize_soft_hard": [
+      268435456,
+      8589934592
+    ],
+    "nofile_soft_hard": [
+      256,
+      2048
+    ]
+  },
+  "phase_defaults": {
+    "as_bytes": 12884901888,
+    "fsize_bytes": 8589934592,
+    "nofile": 1024,
+    "stream_each": 8388608,
+    "cleanup_wall": 10,
+    "one_Popen": true
+  },
+  "phases": {
+    "baseline_head": {
+      "wall": 10,
+      "cpu": [
+        5,
+        8
+      ]
+    },
+    "baseline_tree": {
+      "wall": 20,
+      "cpu": [
+        10,
+        15
+      ]
+    },
+    "rust195_supply": {
+      "wall": 600,
+      "cpu": [
+        300,
+        360
+      ],
+      "stream_each": 4194304
+    },
+    "rustc_version": {
+      "wall": 15,
+      "cpu": [
+        5,
+        8
+      ]
+    },
+    "cargo_version": {
+      "wall": 15,
+      "cpu": [
+        5,
+        8
+      ]
+    },
+    "nextest0137_supply": {
+      "wall": 1200,
+      "cpu": [
+        1200,
+        1260
+      ],
+      "stream_each": 8388608
+    },
+    "nextest_version": {
+      "wall": 15,
+      "cpu": [
+        5,
+        8
+      ]
+    },
+    "locked_fetch": {
+      "wall": 600,
+      "cpu": [
+        300,
+        360
+      ],
+      "stream_each": 4194304
+    },
+    "locked_full_build": {
+      "wall": 3300,
+      "cpu": [
+        3300,
+        3360
+      ],
+      "stream_each": 16777216
+    },
+    "metadata_list": {
+      "wall": 90,
+      "cpu": [
+        80,
+        85
+      ]
+    },
+    "metadata_run": {
+      "wall": 120,
+      "cpu": [
+        90,
+        100
+      ],
+      "as_bytes": 4294967296
+    },
+    "original_list": {
+      "wall": 90,
+      "cpu": [
+        80,
+        85
+      ]
+    },
+    "original_run": {
+      "wall": 600,
+      "cpu": [
+        500,
+        550
+      ],
+      "as_bytes": 4294967296
+    }
+  },
+  "new_harness": {
+    "cases": 7,
+    "cpu": [
+      5,
+      8
+    ],
+    "as": 268435456,
+    "fsize": 1048576,
+    "nofile": 64,
+    "expected_test_created_descendants": 0
+  },
+  "original_harness": {
+    "cases": 23,
+    "cpu": [
+      120,
+      130
+    ],
+    "as": 4294967296,
+    "fsize": 16777216,
+    "nofile": 512,
+    "descendants": "fixed local fixtures, including 32 simultaneous children and 512 shutdown loops"
+  },
+  "process_scope": {
+    "phase_leaders": 13,
+    "nextest_parents": 4,
+    "registered_case_executions": 30,
+    "nextest_discovery_process_count": null,
+    "per_case_cpu_rss": null
+  },
+  "storage": {
+    "admission_free": 15032385536,
+    "observed_floor": 2147483648,
+    "quota_claim": false,
+    "tracked_source_total_cap": 1073741824,
+    "hash_file_cap": 8589934592,
+    "retained_files_cap": 512,
+    "retained_total_cap": 536870912,
+    "retained_file_cap": 67108864,
+    "compiled_target_cache_uploaded": false,
+    "seal_wall": 120,
+    "seal_kill_after": 5
+  },
+  "supply": {
+    "rust_dist": "https://static.rust-lang.org",
+    "rustup_update": "https://static.rust-lang.org/rustup",
+    "cargo_registry": "crates.io sparse with Cargo checksum validation",
+    "original_lock_packages": 362,
+    "registry_packages": 360,
+    "git_dependencies": 0,
+    "cargo_network_retries": 0,
+    "cargo_http_timeout": 60,
+    "nextest_install_locked": true,
+    "offline_after_fetch": true,
+    "binary_availability_preverified": false,
+    "outer_supply_retries": 0
+  },
+  "scope": [
+    "RLIMIT_CPU, AS and file limits are per-process/inherited, not aggregate tree CPU/RSS quotas.",
+    "256 MiB is only the new metadata harness limit, not the compiler or nextest parent.",
+    "TERM and INT unwind the launcher into phase cleanup before the outer 20s kill. Hard kill or uninterruptible IO can leave only a prefix; unconfirmed cleanup cannot pass.",
+    "Phase wait4, owner self-prefix, outer GNU time and Actions job duration are overlapping scopes and are not blindly summed.",
+    "Test discovery is not case execution; nextest run internally enumerates too. Actual exact list/JUnit names are checked, but internal discovery PID count is not instrumented.",
+    "No network namespace is claimed. Supply uses official origins; selected tests use local fixtures, not real targets. Cargo build/tests are offline.",
+    "Nextest --no-capture raw stdout/stderr include both status/progress and test bytes. Caps/partial/EOF failure reject; final artifacts contain full available raw prefix.",
+    "Final upload is not guaranteed under hard job termination or disk failure. The failure prefix and hosted job logs then define the evidence scope."
+  ],
+  "pending": [
+    "full original test suite",
+    "no-default-features build/tests",
+    "clippy",
+    "release bins/examples",
+    "prospective merge CI",
+    "full-catalog migration",
+    "real SSH/provider/deployment"
+  ]
+}

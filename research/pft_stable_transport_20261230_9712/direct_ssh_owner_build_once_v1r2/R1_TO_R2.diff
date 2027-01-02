@@ -1,0 +1,21 @@
+--- R1/actions_once.py
++++ R2/actions_once.py
+@@ -348,13 +348,16 @@
+                     " --as="+str(test_as)+" --fsize="+str(test_file)+
+                     " --nofile="+str(test_nofile)+" --")
+             run_env=dict(offline,CARGO_TARGET_X86_64_UNKNOWN_LINUX_GNU_RUNNER=runner)
++            list_runner=(tools["prlimit"]+" --cpu=5:8 --as="+str(256*MIB)+
++                         " --fsize="+str(MIB)+" --nofile=64 --")
++            list_env=dict(offline,CARGO_TARGET_X86_64_UNKNOWN_LINUX_GNU_RUNNER=list_runner)
+             common=["--locked","--offline","--all-features","--lib",
+                     "--config-file",str(package/"nextest.toml"),"-E",selected["filter"]]
+             f=phase(group+"_list",cargo+["nextest","list"]+common+["--message-format=json"],
+-                    env=run_env,wall=90,cpu=(80,85),stream_cap=8*MIB)
++                    env=list_env,wall=90,cpu=(80,85),stream_cap=8*MIB)
+             actual=observed_selection(read(f/"stdout.raw",8*MIB),selected["names"],task/"target")
+             result["groups"][group]={"list":actual,"junit":None,"target_runner":runner,
+-                                    "per_test_cpu_rss":None}
++                                    "list_target_runner":list_runner,"per_test_cpu_rss":None}
+             put(out/(group+"_SELECTED.json"),encode(actual))
+             try:
+                 phase(group+"_run",cargo+["nextest","run"]+common+[

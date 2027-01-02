@@ -1,0 +1,165 @@
+--- a/actions_once.py
++++ b/actions_once.py
+@@ -13,6 +13,7 @@
+ import re
+ import resource
+ import shutil
++import signal
+ import stat
+ import sys
+ import time
+@@ -57,7 +58,24 @@
+     return {"bytes":len(raw),"sha256":hashlib.sha256(raw).hexdigest()}
+ 
+ def pin_file(path):
++    # Rust debug harnesses may exceed 512 MiB; hash without materializing.
++    fd=os.open(Path(path),os.O_RDONLY|os.O_CLOEXEC|os.O_NOFOLLOW)
++    try:
++        s=os.fstat(fd)
++        need(stat.S_ISREG(s.st_mode) and s.st_size<=8*GIB,"hash file cap")
++        h=hashlib.sha256(); count=0
++        while True:
++            b=os.read(fd,MIB)
++            if not b: break
++            h.update(b); count+=len(b)
++            need(count<=8*GIB,"hash read cap")
++        z=os.fstat(fd)
++        need((s.st_dev,s.st_ino,s.st_size,s.st_mtime_ns)==
++             (z.st_dev,z.st_ino,z.st_size,z.st_mtime_ns) and count==s.st_size,
++             "changed hash source")
++        return {"bytes":count,"sha256":h.hexdigest()}
++    finally:
++        os.close(fd)
+-    return pin_bytes(read(path))
+ 
+ def same(a,b):
+     return a["bytes"] == b["bytes"] and a["sha256"] == b["sha256"]
+@@ -183,7 +201,12 @@
+         need(sys.version_info[:2] in ((3,11),(3,12),(3,13)),"owner stdlib Python policy")
+         need(task.is_absolute() and task.lstat().st_uid==os.geteuid() and
+              not task.lstat().st_mode&0o022,"private task root")
++        result["filesystem_free_start_bytes"]=shutil.disk_usage(task).free
++        need(result["filesystem_free_start_bytes"]>=14*GIB,"14 GiB free admission")
++        def terminate(signum,frame):
++            raise TimeoutError("outer termination signal "+str(signum))
++        signal.signal(signal.SIGTERM,terminate)
++        signal.signal(signal.SIGINT,terminate)
+-        need(shutil.disk_usage(task).free>=14*GIB,"14 GiB free admission")
+         event=document(os.environ["GITHUB_EVENT_PATH"])
+         adm_raw=read(a.admission,MIB)
+         need(pin_bytes(adm_raw)["sha256"]==a.admission_sha256,"admission SHA")
+@@ -293,13 +316,23 @@
+         need(re.match(r"cargo-nextest 0[.]9[.]137(?:\s|$)",read(f/"stdout.raw").decode()),
+              "exact nextest version")
+         result["nextest_binary"]=pin_file(task/"tools/bin/cargo-nextest")
++        result["rust_toolchain_files"]={}
++        toolchain=task/"rustup-home/toolchains/1.95.0-x86_64-unknown-linux-gnu"
++        for rel in ("bin/rustc","bin/cargo","lib/rustlib/multirust-channel-manifest.toml"):
++            result["rust_toolchain_files"][rel]=pin_file(toolchain/rel)
++        put(out/"RUST_CHANNEL_MANIFEST.toml",
++            read(toolchain/"lib/rustlib/multirust-channel-manifest.toml",4*MIB))
+         phase("locked_fetch",cargo+["fetch","--locked","--target","x86_64-unknown-linux-gnu"],
+               wall=600,cpu=(300,360),stream_cap=4*MIB)
+         supply=[{"path":str(p.relative_to(task)),**pin_file(p)}
+                 for p in sorted((task/"cargo-home/registry/cache").glob("*/*.crate"))]
+         put(out/"SUPPLY_CRATE_INVENTORY.json",encode(supply))
++        nextest_locks=list((task/"cargo-home/registry/src").glob("*/cargo-nextest-0.9.137/Cargo.lock"))
++        nextest_archives=list((task/"cargo-home/registry/cache").glob("*/cargo-nextest-0.9.137.crate"))
++        need(len(nextest_locks)==1 and len(nextest_archives)==1,
++             "exact nextest crate and original locked dependency file")
++        put(out/"NEXTEST_ORIGINAL_CARGO_LOCK",read(nextest_locks[0]))
++        result["nextest_source_archive"]=pin_file(nextest_archives[0])
+-        for p in (task/"cargo-home/registry/src").glob("*/cargo-nextest-0.9.137/Cargo.lock"):
+-            put(out/"NEXTTEST_ORIGINAL_CARGO_LOCK",read(p))
+         offline=dict(env,CARGO_NET_OFFLINE="true")
+         phase("locked_full_build",cargo+["test","--no-run","--locked","--offline",
+               "--all-targets","--all-features","--message-format=json"],
+@@ -367,7 +400,8 @@
+         result["owner_prefix_wall_seconds"]=time.monotonic()-started
+         result["owner_prefix_self_cpu_seconds"]=after_cpu.ru_utime+after_cpu.ru_stime
+         result["owner_prefix_max_rss_kib"]=after_cpu.ru_maxrss
++        result["filesystem_free_after_bytes"]=shutil.disk_usage(task).free
++        result["cost_scope"]="Phase wait4 and owner self CPU are separate. Do not add nested test/nextest CPU twice. Self CPU is process-start through the pre-serialization observation, including imports; wall is main-start through that prefix, excluding interpreter/import startup. Both exclude final receipt/fsync and upload. List discovery is not case execution."
+-        result["cost_scope"]="phase wait4 and owner prefix are separate; do not add nested test/nextest CPU twice. Prefix excludes last receipt/fsync and startup. List discovery is not case execution."
+         result["pending"]=["no-default feature gate","all original tests","clippy/release",
+                            "prospective merge gate","whole operator catalog migration",
+                            "real SSH/provider/deployment"]
+--- a/phase_runner.py
++++ b/phase_runner.py
+@@ -102,12 +102,19 @@
+             row["read_bytes"] += len(b)
+             kept = b[:max(0, stream_cap-row["saved_bytes"])]
+             if kept:
++                try:
++                    wrote = streams[n].write(kept)
++                except BaseException:
++                    row["complete"] = False
++                    raise
++                if type(wrote) is not int or not 0 <= wrote <= len(kept):
++                    row["complete"] = False
++                    raise RuntimeError("invalid stream write count")
++                row["saved_bytes"] += wrote
++                row["hash"].update(kept[:wrote])
+-                wrote = streams[n].write(kept)
+                 if wrote != len(kept):
+                     row["complete"] = False
+                     raise RuntimeError("short stream write")
+-                row["saved_bytes"] += wrote
+-                row["hash"].update(kept)
+             if len(kept) != len(b):
+                 row["complete"] = False
+                 raise RuntimeError("stream cap reached")
+@@ -144,7 +151,10 @@
+             pump(0.05)
+             if time.monotonic() >= deadline:
+                 raise TimeoutError("phase wall deadline")
++            vfs=os.statvfs(out)
++            free=vfs.f_bavail*vfs.f_frsize
++            r["minimum_observed_free_bytes"]=min(r.get("minimum_observed_free_bytes",free),free)
++            if free < 2*GIB:
+-            if os.statvfs(out).f_bavail * os.statvfs(out).f_frsize < 2*GIB:
+                 raise RuntimeError("runner free-space floor 2 GiB")
+             status = os.waitid(os.P_PID, proc.pid,
+                                os.WEXITED | os.WNOHANG | os.WNOWAIT)
+@@ -208,12 +218,38 @@
+                 counts[n]["complete"] = False
+                 r["cleanup_errors"].append(repr(exc))
+             finally:
++                try:
++                    f.close()
++                except BaseException as exc:
++                    counts[n]["complete"] = False
++                    r["cleanup_errors"].append(repr(exc))
+-                f.close()
+             h = counts[n].pop("hash")
+             r["streams"][n] = dict(counts[n], sha256_of_saved_prefix=h.hexdigest())
++            try:
++                observed_hash = hashlib.sha256()
++                observed_bytes = 0
++                with (root/(n+".raw")).open("rb") as saved:
++                    for b in iter(lambda: saved.read(MIB), b""):
++                        observed_hash.update(b)
++                        observed_bytes += len(b)
++                observed = {"bytes": observed_bytes, "sha256": observed_hash.hexdigest()}
++                r["streams"][n]["observed_file_identity"] = observed
++                if observed_bytes != counts[n]["saved_bytes"] or observed["sha256"] != h.hexdigest():
++                    r["streams"][n]["complete"] = False
++                    r["cleanup_errors"].append("saved stream counter/file mismatch")
++            except BaseException as exc:
++                r["streams"][n]["complete"] = False
++                r["streams"][n]["observed_file_identity"] = None
++                r["cleanup_errors"].append(repr(exc))
++        try:
++            sel.close()
++        except BaseException as exc:
++            r["cleanup_errors"].append(repr(exc))
+-        sel.close()
+         if pidfd is not None:
++            try:
++                os.close(pidfd)
++            except BaseException as exc:
++                r["cleanup_errors"].append(repr(exc))
+-            os.close(pidfd)
+         r["wall_including_cleanup"] = time.monotonic()-begun
+         r["accepted"] = (
+             r["popen_returned"] and not r["terminal_unknown"]
