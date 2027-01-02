@@ -44,7 +44,7 @@ fn open_auxiliary(
         fixture.file("journal"),
         fixture.witness(),
         auxiliary_specs(definition),
-        64,
+        /*max_records*/ 64,
     ))
 }
 
@@ -52,7 +52,7 @@ fn open_auxiliary(
 fn auxiliary_values_change_owned_selection_and_survive_cold_replay() {
     let mut legacy = owner(&["run1"]);
     let legacy_proposal = proposal(&mut legacy, input("run1"));
-    let legacy_receipt = checked(commit_cell_step(&mut legacy, legacy_proposal, 13));
+    let legacy_receipt = checked(commit_cell_step(&mut legacy, legacy_proposal, /*now_micros*/ 13));
     assert_eq!(legacy_receipt.selected_candidate, id("a"));
 
     let fixture = Fixture::new();
@@ -61,10 +61,10 @@ fn auxiliary_values_change_owned_selection_and_survive_cold_replay() {
     let mut journal = open_auxiliary(&fixture, &definition);
     let mut control = RecordedControl::new();
     let prepared = checked(prepare_cell_step(
-        &definition, &journal, &CellAuxiliaryEncoderV1(&Encoder), request.clone(), 10,
+        &definition, &journal, &CellAuxiliaryEncoderV1(&Encoder), request.clone(), /*now_micros*/ 10,
     ));
-    let inferred = checked(infer_cell(prepared, &mut journal, &mut control, 11));
-    let proposed = checked(decide_cell(inferred, 12));
+    let inferred = checked(infer_cell(prepared, &mut journal, &mut control, /*now_micros*/ 11));
+    let proposed = checked(decide_cell(inferred, /*now_micros*/ 12));
     assert_eq!(proposed.receipt.selected_candidate, id("b"));
     assert_eq!(proposed.receipt.representation, legacy_receipt.representation);
     assert_eq!(proposed.receipt.cost, legacy_receipt.cost);
@@ -90,7 +90,7 @@ fn auxiliary_values_change_owned_selection_and_survive_cold_replay() {
         checked(journal.pending_inference(&scope("run1"))),
     );
     assert_eq!(
-        commit_cell_step(&mut journal, forged, 13),
+        commit_cell_step(&mut journal, forged, /*now_micros*/ 13),
         Err(CellExecutionError::InvalidInput)
     );
     assert_eq!(
@@ -101,7 +101,7 @@ fn auxiliary_values_change_owned_selection_and_survive_cold_replay() {
         ),
         before
     );
-    let committed = checked(commit_cell_step(&mut journal, proposed, 13));
+    let committed = checked(commit_cell_step(&mut journal, proposed, /*now_micros*/ 13));
     assert!(!committed.authority.grants_any());
     let checkpoint = checked(journal.snapshot(&scope("run1")));
     drop(journal);
@@ -109,7 +109,7 @@ fn auxiliary_values_change_owned_selection_and_survive_cold_replay() {
     let journal = open_auxiliary(&fixture, &definition);
     assert_eq!(checked(journal.snapshot(&scope("run1"))), checkpoint);
     match checked(enter_cell_step(
-        &definition, &journal, &CellAuxiliaryEncoderV1(&Encoder), request.clone(), 14,
+        &definition, &journal, &CellAuxiliaryEncoderV1(&Encoder), request.clone(), /*now_micros*/ 14,
     )) {
         CellStepEntryV1::Replayed(receipt) => assert_eq!(*receipt, committed),
         CellStepEntryV1::Ready(_) => panic!("committed auxiliary request must replay"),
@@ -126,7 +126,7 @@ fn auxiliary_values_change_owned_selection_and_survive_cold_replay() {
     );
     assert!(matches!(
         CellOwnerJournalV1::open(
-            fixture.file("journal"), fixture.witness(), auxiliary_specs(&changed), 64,
+            fixture.file("journal"), fixture.witness(), auxiliary_specs(&changed), /*max_records*/ 64,
         ),
         Err(CellExecutionError::JournalCorrupt)
     ));
@@ -147,30 +147,30 @@ impl CellInputEncoderV1<CellAuxiliaryKernelV1<SparseConfig>> for NoEncoding {
 fn auxiliary_context_and_complete_signed_table_are_bound_before_inference() {
     let request = input("run1");
     let definition = bound(&request, declared());
-    let mut state = checked(CellPartitionOwnerV1::new(1, 8));
-    checked(state.admit(scope("run1"), &definition, d("frontier"), 1));
+    let mut state = checked(CellPartitionOwnerV1::new(/*max_partitions*/ 1, /*max_receipts_per_partition*/ 8));
+    checked(state.admit(scope("run1"), &definition, d("frontier"), /*writer_epoch*/ 1));
     let mut changed = request.clone();
-    changed.observation.push(0);
+    changed.observation.push(/*value*/ 0);
     assert!(matches!(
-        prepare_cell_step(&definition, &state, &NoEncoding, changed, 10),
+        prepare_cell_step(&definition, &state, &NoEncoding, changed, /*now_micros*/ 10),
         Err(CellExecutionError::OperationConflict)
     ));
     let mut changed = request.clone();
     changed.candidates[1].allowed = false;
     assert!(matches!(
-        prepare_cell_step(&definition, &state, &NoEncoding, changed, 10),
+        prepare_cell_step(&definition, &state, &NoEncoding, changed, /*now_micros*/ 10),
         Err(CellExecutionError::OperationConflict)
     ));
     let wrong_checkpoint = checked(crate::cell_test_support::definition()
         .bind_declared_auxiliary(&request, d("different-checkpoint"), declared()));
-    let mut state = checked(CellPartitionOwnerV1::new(1, 8));
-    checked(state.admit(scope("run1"), &wrong_checkpoint, d("frontier"), 1));
+    let mut state = checked(CellPartitionOwnerV1::new(/*max_partitions*/ 1, /*max_receipts_per_partition*/ 8));
+    checked(state.admit(scope("run1"), &wrong_checkpoint, d("frontier"), /*writer_epoch*/ 1));
     assert!(matches!(
-        prepare_cell_step(&wrong_checkpoint, &state, &NoEncoding, request.clone(), 10),
+        prepare_cell_step(&wrong_checkpoint, &state, &NoEncoding, request.clone(), /*now_micros*/ 10),
         Err(CellExecutionError::OperationConflict)
     ));
     let mut incomplete = declared();
-    incomplete.values.truncate(2);
+    incomplete.values.truncate(/*len*/ 2);
     assert!(matches!(
         crate::cell_test_support::definition()
             .bind_declared_auxiliary(&request, Digest32::ZERO, incomplete),
@@ -216,15 +216,15 @@ fn auxiliary_values_use_the_frozen_mask_canonical_ties_and_real_abstain_value() 
             table.values[2].upper_q32 = -(1_i64 << 32);
         }
         let definition = bound(&request, table);
-        let mut state = checked(CellPartitionOwnerV1::new(1, 8));
-        checked(state.admit(scope("run1"), &definition, d("frontier"), 1));
+        let mut state = checked(CellPartitionOwnerV1::new(/*max_partitions*/ 1, /*max_receipts_per_partition*/ 8));
+        checked(state.admit(scope("run1"), &definition, d("frontier"), /*writer_epoch*/ 1));
         let prepared = checked(prepare_cell_step(
-            &definition, &state, &CellAuxiliaryEncoderV1(&Encoder), request, 10,
+            &definition, &state, &CellAuxiliaryEncoderV1(&Encoder), request, /*now_micros*/ 10,
         ));
         let mut control = RecordedControl::new();
-        let inferred = checked(infer_cell(prepared, &mut state, &mut control, 11));
-        let proposed = checked(decide_cell(inferred, 12));
-        let receipt = checked(commit_cell_step(&mut state, proposed, 13));
+        let inferred = checked(infer_cell(prepared, &mut state, &mut control, /*now_micros*/ 11));
+        let proposed = checked(decide_cell(inferred, /*now_micros*/ 12));
+        let receipt = checked(commit_cell_step(&mut state, proposed, /*now_micros*/ 13));
         assert_eq!(receipt.selected_candidate, id(expected));
         assert_eq!((control.executions, control.reads), (1, 0));
     }
@@ -238,10 +238,10 @@ fn auxiliary_late_readback_preserves_cost_and_forces_abstention_without_redispat
     let mut journal = open_auxiliary(&fixture, &definition);
     let mut control = RecordedControl::new();
     let prepared = checked(prepare_cell_step(
-        &definition, &journal, &CellAuxiliaryEncoderV1(&Encoder), request.clone(), 10,
+        &definition, &journal, &CellAuxiliaryEncoderV1(&Encoder), request.clone(), /*now_micros*/ 10,
     ));
-    let inferred = checked(infer_cell(prepared, &mut journal, &mut control, 11));
-    let timely = checked(decide_cell(inferred, 12));
+    let inferred = checked(infer_cell(prepared, &mut journal, &mut control, /*now_micros*/ 11));
+    let timely = checked(decide_cell(inferred, /*now_micros*/ 12));
     let cost = timely.receipt.cost.clone();
     assert_eq!(timely.receipt.selected_candidate, id("b"));
     drop(timely);
@@ -250,10 +250,10 @@ fn auxiliary_late_readback_preserves_cost_and_forces_abstention_without_redispat
     let mut journal = open_auxiliary(&fixture, &definition);
     let inferred = checked(recover_cell_inference(
         &definition, &journal, &CellAuxiliaryEncoderV1(&Encoder), request,
-        &mut control, 101,
+        &mut control, /*now_micros*/ 101,
     ));
-    let proposed = checked(decide_cell(inferred, 102));
-    let committed = checked(commit_cell_step(&mut journal, proposed, 103));
+    let proposed = checked(decide_cell(inferred, /*now_micros*/ 102));
+    let committed = checked(commit_cell_step(&mut journal, proposed, /*now_micros*/ 103));
     assert_eq!(committed.selected_candidate, id("abstain"));
     assert_eq!(committed.cost, cost);
     assert!(committed.deadline_exceeded);
@@ -283,23 +283,23 @@ fn auxiliary_role_binding_keeps_committed_observer_evidence() {
         source_frontier: d("frontier"), writer_epoch: 1,
     }];
     let mut journal = checked(CellOwnerJournalV1::open(
-        fixture.file("journal"), fixture.witness(), specs.clone(), 64,
+        fixture.file("journal"), fixture.witness(), specs.clone(), /*max_records*/ 64,
     ));
     let role_encoder = CellRoleEncoderV1(&Encoder);
     let encoder = CellAuxiliaryEncoderV1(&role_encoder);
     let prepared = checked(prepare_cell_step(
-        &definition, &journal, &encoder, request.clone(), 10,
+        &definition, &journal, &encoder, request.clone(), /*now_micros*/ 10,
     ));
     let mut control = RecordedControl::new();
-    let inferred = checked(infer_cell(prepared, &mut journal, &mut control, 11));
-    let proposed = checked(decide_cell(inferred, 12));
+    let inferred = checked(infer_cell(prepared, &mut journal, &mut control, /*now_micros*/ 11));
+    let proposed = checked(decide_cell(inferred, /*now_micros*/ 12));
     assert!(definition.role_evidence_digest(&journal, &request, d("observation")).is_err());
-    let committed = checked(commit_cell_step(&mut journal, proposed, 13));
+    let committed = checked(commit_cell_step(&mut journal, proposed, /*now_micros*/ 13));
     assert_eq!(committed.selected_candidate, id("b"));
     let evidence = checked(definition.role_evidence_digest(&journal, &request, d("observation")));
     drop(journal);
     let journal = checked(CellOwnerJournalV1::open(
-        fixture.file("journal"), fixture.witness(), specs, 64,
+        fixture.file("journal"), fixture.witness(), specs, /*max_records*/ 64,
     ));
     assert_eq!(
         checked(definition.role_evidence_digest(&journal, &request, d("observation"))),
