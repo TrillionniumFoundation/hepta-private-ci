@@ -1,0 +1,112 @@
+name: LocalAttempt frozen Rust 1.96 qualification
+
+"on":
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/local-attempt-frozen-20270101.yml"
+      - "research/cell_system_review_20261231/local_attempt_contract_r1/local_attempt.rs"
+      - "research/cell_system_review_20261231/local_attempt_contract_r1/local_attempt_codec.rs"
+      - "research/cell_system_review_20261231/local_attempt_contract_r1/local_attempt_tests.rs"
+      - "research/cell_system_review_20261231/local_attempt_contract_r1/verify_local_attempt.rs"
+      - "research/cell_system_review_20261231/local_attempt_contract_r1/verify_wire_vectors.rs"
+      - "research/cell_system_review_20261231/local_attempt_contract_r1/WIRE_VECTORS.tsv"
+      - "research/cell_system_review_20261231/local_attempt_contract_r1/INPUT_MANIFEST_R1.json"
+      - "research/cell_system_review_20261231/local_attempt_contract_r1/run_local_attempt_r1.py"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: local-attempt-frozen-${{ github.sha }}
+  cancel-in-progress: false
+
+jobs:
+  local-attempt:
+    if: github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      RUSTUP_TOOLCHAIN: "1.96.0"
+      PYTHONDONTWRITEBYTECODE: "1"
+      CAPSULE_REL: research/cell_system_review_20261231/local_attempt_contract_r1
+    steps:
+      - name: Initialize this verification evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          evidence="$RUNNER_TEMP/local-attempt-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          mkdir -m 700 "$evidence"
+          printf '{"status":"started","source_sha":"%s","run_id":"%s","run_attempt":"%s","production_integration":false}\n' \
+            "$GITHUB_SHA" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" > "$evidence/START.json"
+
+      - name: Checkout the exact triggering capsule
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/cell_system_review_20261231/local_attempt_contract_r1/
+            /.github/workflows/local-attempt-frozen-20270101.yml
+            /codex-rs/rust-toolchain.toml
+            /AGENTS.md
+
+      - name: Bind exact source and frozen verification inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git diff --exit-code
+          git diff --cached --exit-code
+          printf '%s  %s\n' ed472a7c80f295f3c2071275f688f734d7f7047c474fd5f261927d1c4811a79c \
+            "$CAPSULE_REL/run_local_attempt_r1.py" | sha256sum -c -
+          printf '%s  %s\n' 838bdeaca94175797a70fad59c4c45d420927d133c4c78fbb464992e108fa3a9 \
+            "$CAPSULE_REL/INPUT_MANIFEST_R1.json" | sha256sum -c -
+          evidence="$RUNNER_TEMP/local-attempt-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          cp .github/workflows/local-attempt-frozen-20270101.yml "$evidence/executed_workflow.yml"
+          cp "$CAPSULE_REL/INPUT_MANIFEST_R1.json" "$evidence/INPUT_MANIFEST_R1.json"
+          cp "$CAPSULE_REL/DELIVERY_MANIFEST_R1.json" "$evidence/DELIVERY_MANIFEST_R1.json"
+          cp codex-rs/rust-toolchain.toml "$evidence/project_rust_toolchain.toml"
+          printf '{"source_sha":"%s","source_tree":"%s","input_base_sha":"7e675161a3c9c8c3b7985389c7c63d41de622323"}\n' \
+            "$GITHUB_SHA" "$(git rev-parse HEAD^{tree})" > "$evidence/SOURCE.json"
+
+      - name: Install the project release toolchain
+        uses: dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489
+        with:
+          toolchain: "1.96.0"
+          components: rustfmt
+
+      - name: Compile and execute the exact standalone contract panel
+        shell: bash
+        run: |
+          set -euo pipefail
+          pinned_rustc="$(rustup which --toolchain 1.96.0 rustc)"
+          python3 "$CAPSULE_REL/run_local_attempt_r1.py" \
+            --source-dir "$CAPSULE_REL" \
+            --manifest "$CAPSULE_REL/INPUT_MANIFEST_R1.json" \
+            --rustc "$pinned_rustc" \
+            --output-dir "$RUNNER_TEMP/local-attempt-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT/run" \
+            --execution-id "cell-rsi-d053-local-attempt-gh-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          git diff --exit-code
+          git diff --cached --exit-code
+
+      - name: Record final state without treating absent results as success
+        if: always()
+        shell: bash
+        env:
+          JOB_STATUS: ${{ job.status }}
+        run: |
+          printf '{"job_status_before_upload":"%s","source_sha":"%s","run_id":"%s","run_attempt":"%s"}\n' \
+            "$JOB_STATUS" "$GITHUB_SHA" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" \
+            > "$RUNNER_TEMP/local-attempt-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT/JOB_STATUS.json"
+
+      - name: Retain all original successful and failed verification outputs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: local-attempt-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/local-attempt-${{ github.run_id }}-${{ github.run_attempt }}/
+          if-no-files-found: error
+          retention-days: 7

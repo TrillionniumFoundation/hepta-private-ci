@@ -1,6 +1,6 @@
 # Hepta Cell 系统：当前结论、分化路线与实际开发终点
 
-**2027-01-01 更新（America/New_York）：** 本轮综合审计、方法修复和实际提交见第12节及 [CELL_RSI_AUDIT_AND_ROADMAP_20270101_ZH.md](CELL_RSI_AUDIT_AND_ROADMAP_20270101_ZH.md)。前11节保留各自发布时的原始范围；本轮审计截止固定为 `cbec7cd37ea2a5b89942d66fbf5474c73fca7385`。
+**2027-01-01 更新（America/New_York）：** 本轮综合审计、方法修复和实际提交见第12节及 [CELL_RSI_RESEARCH_AUDIT_20270101_ZH.md](CELL_RSI_RESEARCH_AUDIT_20270101_ZH.md)。前11节保留各自发布时的原始范围；本轮审计截止固定为 `cbec7cd37ea2a5b89942d66fbf5474c73fca7385`。
 
 日期按用户时区记为 2026-12-31，原执行 UTC 时间戳保留。研究封存基线为 `8403ecd72bcc57559ac3b1a6cea24184d46dd1c1`；实际发布父提交为 `4021a52bcfa2f9f2a42f2bfbbcd4eec2c2ccef73`，保留期间并发加入的三个 NDU 研究文件。第 1—10 节逐字保留前次发布的历史判断和当时状态；第 11 节追加风险边界门 R2、D5—Gaussian 映射与 Q16 条件格点稳定性、独立拒绝切片和 current134 分层资格的实际结果。各结果仍绑定自己的固定源码与执行；尚未把真实动作前 forecast、转换、成本和原 owner 下一任务采用连成完整闭环，不据分开通过或运行时长宣称自主 RSI。
 
@@ -363,7 +363,7 @@ ProgramCell对象任务增量已把四项继承修补接入显式整数HIA后端
 
 下一终点是：在普通任务中冻结真实Cell/模型/目标，沿原worker与effect owner提交真实结果；由原历史形成候选，独立选择后在不同新run冷加载并实际使用；计入搜索、失败、评价、迁移、恢复和推理全部成本后，检验独立未来净收益。随后再检验改进器自身在新任务和同总预算下是否更能产生有效改进。外部助手提交代码、内部数值通过或持续运行时长不能替代这条链。
 
-完整职责、每族HIA切片和文献机制见 [CELL_RSI_AUDIT_AND_ROADMAP_20270101_ZH.md](CELL_RSI_AUDIT_AND_ROADMAP_20270101_ZH.md)、[CELL_FRAMEWORK_SOURCE_AUDIT_20270101_ZH.md](CELL_FRAMEWORK_SOURCE_AUDIT_20270101_ZH.md)、[CELL_RSI_CONCURRENT_MAIN_UPDATE_20270101_ZH.md](CELL_RSI_CONCURRENT_MAIN_UPDATE_20270101_ZH.md)、[CELL_NEUROSCIENCE_EVIDENCE_20270101_ZH.md](CELL_NEUROSCIENCE_EVIDENCE_20270101_ZH.md)。真实RSI和全面超越仍是开放验收目标。
+完整职责、每族HIA切片和文献机制见 [CELL_RSI_RESEARCH_AUDIT_20270101_ZH.md](CELL_RSI_RESEARCH_AUDIT_20270101_ZH.md)、[CELL_FRAMEWORK_SOURCE_AUDIT_20270101_ZH.md](CELL_FRAMEWORK_SOURCE_AUDIT_20270101_ZH.md)、[CELL_RSI_CONCURRENT_MAIN_UPDATE_20270101_ZH.md](CELL_RSI_CONCURRENT_MAIN_UPDATE_20270101_ZH.md)、[CELL_NEUROSCIENCE_EVIDENCE_20270101_ZH.md](CELL_NEUROSCIENCE_EVIDENCE_20270101_ZH.md)。真实RSI和全面超越仍是开放验收目标。
 
 ## 13. 已发布的 worker、待执行的因果 forecast 与主线并发更新
 
@@ -445,3 +445,29 @@ current140 的完整 Clippy tests 检查曾发现23处测试 fixture 的 expect_
 标准reader的原RESULT、OUTER与stdout在执行器重置后按原工具全文恢复且字节完全相等；该reader自己的原INTENT文件缺失，未补造，未重跑。新special reader的全部原件保管齐全。标准/特殊保存件复核分别约17.0282s和0.2252s；特殊实际child约1.0733s。局部FFI计时只涵盖调用，完整任务成本仍按真实执行链记账。
 
 这里关闭的是固定概率位串到Q16的数值与边界资格。生产接线仍需把真实forecast原8 B、完整模型与原状态、同一owner和后续任务绑定；这份结果不授予费用ACT、Cell checkpoint或业务采用资格。旧费用风险面板的480行仍等待完整成本和真实采用证据。
+
+
+## 18. 点态输出保持与单字整数 HIA 原语
+
+[完整结果与接入条件](retention_projection_r0/RETENTION_AND_HIA_STAGE_ZH.md)补上联合序列gate界与给定历史终端预测保持之间的缺口。对两标签同时要求q(y)≥βp(y)，得到任意标签额外数学NLL≤−lnβ；候选仍须独立证明正向任务收益和全成本。
+
+通用参考R0实际通过7,072固定输入，但旧临时目录中的逐项原件存在归档缺口；原工具终态与汇总保留。新R1使用执行前已存Library的相同源与输入，实际退出0、约1.89003s，7,072例和16个拒绝控制全部通过；2,484,272 B逐项新原件完整保存。它是新执行，不能重标成旧原件或新增独立样本。
+
+进一步在[1/128,127/128]域令p=P/2^59、β=(d−1)/d，将精确可行整数界改写为L=P−floor(P/d)、U=P+floor((2^59−P)/d)。无需大整数乘法或浮点运算，双二分至多110次。新HIA源码9,051 B、2函数/14块/141操作及终结，无堆分配；source SHA256为e560ffbe1842106f3b5ee8eb0683f2642050e83095f6eb99b0238065704e6d9b。
+
+窄域参考实际5,011行通过，其中4,984数值、27拒绝；另含幂等复核，共9,995次窄域参考和4,984次原通用参考，wall约3.20361s。全部输入前后相同，最大观测比较数109；完整3,055,356 B记录已保管。官方HIA/VM/native、模型和owner调用仍为0。这一源与参考资格不替代正式机器接入。
+
+已读并保留主干safe_binary_blend的独立浮点补数合同。两种guard不保证相同边界，不移用16输入对/174断言。生产接入仍须经完整state/model/cursor、CellJournal epoch/revision/fence、机器ABI、全成本和独立新任务采用门。
+
+
+## 19. 保持算子原生完成与宽域费用 ACT 数学面板补齐
+
+[Retention完整原生结果](retention_native_r0/ACTUAL_NATIVE_RESULT_ZH.md)把第18节同一9,051字节HIA源推进到官方dc7c2d hosted direct x86-64路线。实际assemble1、build1、emit2、compile1、verify6，原进程exit0。总计**10,009 entered/completed：9,970 success、27 Core拒绝、12 ABI拒绝**，包括全部4,984次选择值幂等检查与2次相邻非重叠区间检查。5,011条BASE完整记录逐字节等于执行前参考。独立原件读取完成139,873项检查，其中4,984个成功输出的两标签保持不等式及binary64端点紧性均用精确有理数核验；读取没有再执行候选。完整公开记录、原镜像及私密环境/命令/封套已分别保管。
+
+父进程RESULT写入前wall为4.955560952992528秒、CPU为3.9654399350000005秒，子进程CPU为0.797922759秒。这些范围不包含全部研发与部署成本。原生固定面板通过未完成整个worker自举、通用机器精化、业务采用或RSI净收益。
+
+[ACT实际数学资格](fee_aware_act_wide_r1_math_r2/ACTUAL_QUALIFICATION_R2_ZH.md)保留原R0在150秒墙时边界退出1的结果，仅对缺少的197条执行独立R2后缀，后缀exit0。另一原件读取器合并前缀/后缀，得到**8,633条唯一连续原记录：8,591数值成功、39 Core拒绝、2 ABI extent、1 ABI alias、不确定0**。8,525个既有动作全部保持；三份实际causal forecast在五档费用下形成15个额外成功输入。合并报告写出前345,297项检查，包含ZIP回读后的终态为345,305项。原R0额外开始但未完整结束的limb调用及失败成本保留，不能称一次新跑的8,633项全绿。本数学阶段native调用为0，同源原生封套另行推进。
+
+Gaussian完整state journal候选沿用原owner、File/witness和单写者。R1补上正常Observe提交后完整checkpoint/cursor推进、冷重开及下一request从新帧构造的回归。旧FIRST夹具与当前seed的nonce不一致已定位；R1只在明确标注的结构夹具副本中重绑回显，原捕获件不变。该源码11项测试目前仅已编写，Rust/worker/native执行为0。原worker迟到/取消时已正常返回的完整帧保管、实际invocation绑定和同journal可信端口继续接线。
+
+当前120候选的最小4+1工程门正在准备独立GitHub cold-build封套。原h操作尚无可确认终态，继续按原身份观察。全局CI另有旧codespell源身份过期及并发main更新后的取消，不能写当前main全绿。既有2395分层资格、后来的定向资格及新候选各自绑定源码。下一个完整闭合点仍是原worker真实完成→同一journal接纳→forecast/有费动作→原学习owner独立选择→不同新任务实际采用。维持7族/11角色/17合法绑定和当前6个Mixed核，按实际状态差异、负迁移与净成本决定新增分化类型。

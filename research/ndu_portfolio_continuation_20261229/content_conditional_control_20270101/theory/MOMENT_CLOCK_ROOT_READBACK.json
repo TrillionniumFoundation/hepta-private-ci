@@ -1,0 +1,43 @@
+{
+  "schema": "hepta.unscaled-native-clock-root-readback.v1",
+  "source_blob": "51c3fbd99a67a66cf182b450c139d871f501d691",
+  "result_blob": "13f96bc48520b7794afc9cadf3cefb31938b12b5",
+  "complete_output_matches": true,
+  "assertions": 13,
+  "closed_form_scalar_evaluations": 17,
+  "iterative_roots": 0,
+  "model_calls": 0,
+  "native_calls": 0,
+  "root_mathematical_review": "Reviewed the full fixed-utility equivalence proof, unit-step mapping, random-fee counterexample, physical-clock preservation, implemented-domain bounds, total-variation and parameter-rounding propagation, and full profile differential. No native or whole-graph qualification is inferred from these algebra checks.",
+  "exact_probability_example": {
+    "input_word": "3fb999999999999a",
+    "ideal_probability": {
+      "numerator": "3602879701896397",
+      "denominator": "36028797018963968"
+    },
+    "native_counts": [
+      1,
+      9
+    ],
+    "native_probability": {
+      "numerator": "1",
+      "denominator": "10"
+    },
+    "tv_error": {
+      "numerator": "1",
+      "denominator": "180143985094819840"
+    },
+    "native_count_total": 10,
+    "original_denominator_exceeds_native_total_limit": true,
+    "law_scope": "Ideal Bernoulli law with the exact dyadic input p and its real complement. Not a claim about an independently rounded p0=1-p word or an unnormalized raw Euler pair."
+  },
+  "native_parameter_mapping": {
+    "delta": 1,
+    "rho": "h*rho",
+    "lambda": "h*lambda",
+    "beta": "beta",
+    "reward": "-h*c",
+    "physical_probability_law": "unchanged p_h; do not replace h*q by q"
+  },
+  "status": "ALGEBRA_REVIEWED_NATIVE_QUALIFICATION_PENDING"
+}

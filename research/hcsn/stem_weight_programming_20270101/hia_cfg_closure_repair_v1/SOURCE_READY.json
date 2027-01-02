@@ -1,0 +1,48 @@
+{
+  "schema": "hepta.hia.fixed-closure.source-ready.v1",
+  "base_commit": "9458e9bf3a690feed7631fd8a286ea1b18c9e907",
+  "status": "source-only-before-first-candidate-gate",
+  "files": [
+    {
+      "path": "codex-rs/utils/hia-native/build.rs",
+      "before_sha256": "364a9d9b8cd5fffa54c05c430f1583147227d3503a12e5560a3f92285d96d2ff",
+      "after_sha256": "0355721f475f9ad7778b1ef8362a78c9f1943a0c7ff61d15d1a233de4cbb95af",
+      "before_blob": "a041ef0d393a3e96349ee65e218a8b1599eaea73",
+      "after_blob": "63ac0a85988b72f34306eb5b92348e781801d2e3",
+      "added_lines": 5,
+      "deleted_lines": 3
+    },
+    {
+      "path": "hia/tests/test_target_provenance.py",
+      "before_sha256": "504b6f23c56f07bb863c7aff49e91879e5837007f580977b617e0b811e62b6cc",
+      "after_sha256": "190570460b490281dfc8fea55423c738f13c33c998a8a0850057980fa21f4f85",
+      "before_blob": "d09254073eb75cc1a4e8b2f013284d15d6cd3dd3",
+      "after_blob": "8777cfbb53595ccb46a778e8351fea2dfd21c984",
+      "added_lines": 68,
+      "deleted_lines": 0
+    }
+  ],
+  "tests": {
+    "original_methods": 25,
+    "candidate_methods": 26,
+    "all_original_methods_verbatim": true,
+    "added_methods": [
+      "test_gaussian_feature_keeps_helper_identity_and_link_selection"
+    ]
+  },
+  "protected_provenance_sha256": "233d9ccdcd5364a94004a5a7c8da1f22e34b314ba2567e1ccd36672d5749c039",
+  "protected_provenance_blob": "b91f13e275c120e6731acce997d251f32f06f8ba",
+  "protocol_sha256": "e0f448403372d650d8d2ed4141aa896c48c70f40469589d705838f85fa31dc99",
+  "static_checks": [
+    "AST parse only",
+    "all original 25 test method texts retained",
+    "provenance exact bytes unchanged"
+  ],
+  "candidate_test_or_compilation_executed": false,
+  "environment_history": [
+    "local metadata/packing command rejected before process creation by transport disconnect",
+    "a later dispatch aborted before execution",
+    "temporary directory absent after reconnect; all files restored from cached exact content",
+    "one surplus blank line removed from draft before final source lock"
+  ]
+}

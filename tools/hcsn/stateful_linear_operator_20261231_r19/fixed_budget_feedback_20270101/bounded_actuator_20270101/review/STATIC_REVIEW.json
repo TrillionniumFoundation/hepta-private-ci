@@ -1,0 +1,84 @@
+{
+  "schema": "hcsn-bounded-actuator-independent-static-review-v2",
+  "source": {
+    "old_blob": "80af4f8e0474dd64c90700b1faa81def73470a4a",
+    "new_blob": "e7c438f5548ca4407d8e0bee2e26e9526563b1e3",
+    "old_bytes": 14774,
+    "new_bytes": 15597,
+    "ascii_only": true,
+    "normalized_other_source_exactly_unchanged": true,
+    "edits": [
+      {
+        "label": "inserted clipped_limit_feedback",
+        "occurrences": 1
+      },
+      {
+        "label": "policy selector",
+        "occurrences": 1
+      },
+      {
+        "label": "limit-policy branch",
+        "occurrences": 1
+      },
+      {
+        "label": "final budget acceptance",
+        "occurrences": 1
+      }
+    ]
+  },
+  "scope": "Both versions fully read; exact text transformation checked. No Python import, HJB/forward solve, root fit, cloud allocation or scientific execution.",
+  "conclusion": "Last-solve acceptance fix is statically consistent; numerical qualification remains pending.",
+  "scientific_executions": 0,
+  "required_source_corrections": [],
+  "budget_cases": [
+    {
+      "case": "max_solves=2, base infeasible, second solve is a feasible bracket within tolerance",
+      "result": "New final check returns binding=true with history length 2; no extra solve."
+    },
+    {
+      "case": "last allowed bisection reaches tolerance",
+      "result": "Updated best is checked after loop termination and returned."
+    },
+    {
+      "case": "no feasible bracket",
+      "result": "Original bracketing while-else raises; unbound best is not used."
+    },
+    {
+      "case": "best remains outside tolerance",
+      "result": "Budget exhaustion remains; no unsupported success."
+    },
+    {
+      "case": "base feasible",
+      "result": "Original immediate binding=false return remains."
+    }
+  ],
+  "numerical_structure": [
+    "Time-to-go advances from terminal data; forward adjoint traverses saved controls in reverse order.",
+    "Nonnegative upwind rates split at u=beta and each constrained quadratic uses its matching spatial slope.",
+    "Saved action/rates are those used for value/risk/energy evaluation; substituting improved without reevaluation would break this pairing.",
+    "Banded transpose, dt*rate*new_mass boundary flux and new-mass running cost match the backward implicit resolvent.",
+    "Maximum-policy far energy has the same r(U)*n*dt factor in backward and forward."
+  ],
+  "clipped_limit": {
+    "formula": "clip(-2D*F_x/(1-F),-U,U)",
+    "meaning": "Pointwise infinite-penalty limit of clipped free feedback, where FP64 survival remains representable.",
+    "evaluation": "A finite dual evaluates this fixed policy at finite penalized cost; it is not an infinite-valued objective.",
+    "boundaries": [
+      "Not the bounded optimum or minimum risk over all admissible bounded controls.",
+      "Nonpositive/nonfinite survival is explicitly rejected.",
+      "fit_budget still admits only optimal and clipped_free."
+    ]
+  },
+  "remaining_gates": [
+    "Execute both final-budget edge cases under frozen source when an execution route is available.",
+    "Finite interval/grid and FP64 error remain separate from HJB residual/adjoint agreement.",
+    "Compare common-dual penalized C separately from common-epsilon J/risk; count distinct fitted duals and all root work.",
+    "Strict FP64 floor screening does not prove exact equality infeasible.",
+    "One-hit only; no multi-cell/multi-event/owner/NDU integration."
+  ],
+  "domain_bound": {
+    "formula": "0 <= V_infinity_delta-V_L_delta <= (hit_cost+dual)*first_hit(T,L-x,U-beta,D)",
+    "conditions": "Continuous bounded-drift model, nonnegative costs; extend interval-optimal control by u=0 forever after first upper exit.",
+    "exclusions": "No grid/FP64 error bound; not automatically clipped-free continued outside L."
+  }
+}

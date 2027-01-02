@@ -1,0 +1,15 @@
+{
+  "protocol": "continuous_residual_full_field_coarse_v1",
+  "state": "failed_output_then_executor_reset",
+  "observed_exit_code": 1,
+  "observed_progress": {
+    "completed_cells": 374,
+    "completed_slabs": 17,
+    "elapsed_seconds": 40.70349459499994
+  },
+  "error_excerpt": "ValueError: Exceeds the limit (4300 digits) for integer string conversion; use sys.set_int_max_str_digits() to increase the limit",
+  "evidence_type": "Observed-summary from exec transcript; not reconstructed raw result.",
+  "lost": "PANEL_PARTIAL.json/PANEL_CELLS.json/RECONSTRUCTION.npz/PANEL_SOURCE.json were local only and disappeared on executor reset. PANEL_RESULT.json never saved successfully.",
+  "preserved": "Exact original source and protocol in function cache and Git blobs. Complete auxiliary selfcheck SOURCE/RESULT in function cache.",
+  "successor": "V2 is a separately identified rerun of rational residual enclosure only, not a new HCSN PDE solve and not a recovered V1 result."
+}

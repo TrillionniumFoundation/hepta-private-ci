@@ -1,0 +1,43 @@
+{
+  "HIA_calls": 0,
+  "NDU_solver_calls": 0,
+  "command": [
+    "python3",
+    "-m",
+    "unittest",
+    "-v",
+    "test_cell_global_contract"
+  ],
+  "exit_code": 0,
+  "model_calls": 0,
+  "policy_activation_authorized": false,
+  "python": "3.12.16",
+  "real_Cell_owner_calls": 0,
+  "schema": "hepta.cell-global-advisory-functional-run.v2",
+  "scope": "synthetic metadata and callback tests only",
+  "source_after": {
+    "cell_global_contract.py": {
+      "bytes": 14331,
+      "sha256": "8b4a4f3742eccf5d11178462cf7b6d2d9b61924fd7d2dae4eb299405253d6b74"
+    },
+    "test_cell_global_contract.py": {
+      "bytes": 11934,
+      "sha256": "6b29aad3e2428aa8d74cb61719f717e8aa8ce4453ffb201383d674c14aae6a07"
+    }
+  },
+  "source_before": {
+    "cell_global_contract.py": {
+      "bytes": 14331,
+      "sha256": "8b4a4f3742eccf5d11178462cf7b6d2d9b61924fd7d2dae4eb299405253d6b74"
+    },
+    "test_cell_global_contract.py": {
+      "bytes": 11934,
+      "sha256": "6b29aad3e2428aa8d74cb61719f717e8aa8ce4453ffb201383d674c14aae6a07"
+    }
+  },
+  "source_before_after_identical": true,
+  "stderr": "test_abstain_uses_explicit_value (test_cell_global_contract.ContractTests.test_abstain_uses_explicit_value) ... ok\ntest_all_negative_scores_do_not_insert_zero (test_cell_global_contract.ContractTests.test_all_negative_scores_do_not_insert_zero) ... ok\ntest_callback_failure_does_not_dispatch_or_retry (test_cell_global_contract.ContractTests.test_callback_failure_does_not_dispatch_or_retry) ... ok\ntest_changed_frozen_input_is_detected_even_with_alias (test_cell_global_contract.ContractTests.test_changed_frozen_input_is_detected_even_with_alias) ... ok\ntest_currentness_checks_both_observation_points (test_cell_global_contract.ContractTests.test_currentness_checks_both_observation_points) ... ok\ntest_deadline_and_clock_are_strict (test_cell_global_contract.ContractTests.test_deadline_and_clock_are_strict) ... ok\ntest_distinct_objectives_never_implicitly_convert (test_cell_global_contract.ContractTests.test_distinct_objectives_never_implicitly_convert) ... ok\ntest_every_target_dependency_changes_binding (test_cell_global_contract.ContractTests.test_every_target_dependency_changes_binding) ... ok\ntest_finite_words_and_exact_types (test_cell_global_contract.ContractTests.test_finite_words_and_exact_types) ... ok\ntest_first_committed_domain_uses_one (test_cell_global_contract.ContractTests.test_first_committed_domain_uses_one) ... ok\ntest_masked_best_cannot_win (test_cell_global_contract.ContractTests.test_masked_best_cannot_win) ... ok\ntest_missing_or_disallowed_abstain_is_rejected (test_cell_global_contract.ContractTests.test_missing_or_disallowed_abstain_is_rejected) ... ok\ntest_rows_are_complete_ordered_and_unique (test_cell_global_contract.ContractTests.test_rows_are_complete_ordered_and_unique) ... ok\ntest_same_id_wrong_action_or_quote_is_rejected (test_cell_global_contract.ContractTests.test_same_id_wrong_action_or_quote_is_rejected) ... ok\ntest_score_ABA_from_clock_is_also_harmless (test_cell_global_contract.ContractTests.test_score_ABA_from_clock_is_also_harmless) ... ok\ntest_score_ABA_in_owner_callbacks_uses_original_snapshot (test_cell_global_contract.ContractTests.test_score_ABA_in_owner_callbacks_uses_original_snapshot) ... ok\ntest_source_request_and_menu_binding (test_cell_global_contract.ContractTests.test_source_request_and_menu_binding) ... ok\ntest_string_subclasses_are_not_protocol_tokens (test_cell_global_contract.ContractTests.test_string_subclasses_are_not_protocol_tokens) ... ok\ntest_ties_follow_full_menu_order (test_cell_global_contract.ContractTests.test_ties_follow_full_menu_order) ... ok\ntest_zero_counters_are_not_committed_export_domain (test_cell_global_contract.ContractTests.test_zero_counters_are_not_committed_export_domain) ... ok\n\n----------------------------------------------------------------------\nRan 20 tests in 0.087s\n\nOK\n",
+  "stdout": "",
+  "tests": 20,
+  "wall_seconds": 0.3066108390048612
+}

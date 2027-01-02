@@ -1,0 +1,82 @@
+{
+  "schema": "hepta.rsi.finite-edit.final-status.v2",
+  "source_commit": "e429826b97da28a597ee17e7d0985e0ec5900afb",
+  "candidate_commit": "072acb1cdf7327b6910c470a22f63627cca660a2",
+  "formal_oracle": {
+    "status": "verified",
+    "minimum_l1": 4,
+    "minimum_count": 1,
+    "feasible_count": 8,
+    "enumerated": 5184,
+    "checked_inputs": 144,
+    "protected_inputs": 143
+  },
+  "composition_grade": {
+    "after_sha256": {
+      "protocol": "f547cfba2b53d5930734d78f49ff3b5c1cf08f45cf852cb20cbaad894db87a7e",
+      "script": "ca845fdba06170a27fb975b49c2970d4eea3c5e2bcbb13f5d935f93e07d35acb",
+      "trace": "9d76f4fdd09a707693389e3444438aab1270ca178e8e0ee02f9cb74206adfa41"
+    },
+    "application_runs": 0,
+    "before_sha256": {
+      "protocol": "f547cfba2b53d5930734d78f49ff3b5c1cf08f45cf852cb20cbaad894db87a7e",
+      "script": "ca845fdba06170a27fb975b49c2970d4eea3c5e2bcbb13f5d935f93e07d35acb",
+      "trace": "9d76f4fdd09a707693389e3444438aab1270ca178e8e0ee02f9cb74206adfa41"
+    },
+    "candidate_direct_behavior_differences": [],
+    "candidate_success_regressions": [],
+    "declared_contracts": 27,
+    "delta_attempts": 60,
+    "delta_completed": 10,
+    "finite_panel_utility_expression": "(10 - c*60) / 54",
+    "geometry_variants": 2,
+    "model_imports": 0,
+    "net_utility_certified": false,
+    "positive_gain_cost_threshold": "1/6",
+    "solver_imports": 0,
+    "status": "verified",
+    "totals": {
+      "candidate": {
+        "attempts": 132,
+        "completed": 16,
+        "workflows": 54
+      },
+      "direct": {
+        "attempts": 132,
+        "completed": 16,
+        "workflows": 54
+      },
+      "parent": {
+        "attempts": 72,
+        "completed": 6,
+        "workflows": 54
+      }
+    }
+  },
+  "raw_identities": {
+    "formal_oracle_attempt1/RESULT.json": {
+      "bytes": 2015,
+      "sha256": "4e7af91fd8ec2a3f9d7742ea8fdf330335ee895b882cf48665fe2b9c9e878e16"
+    },
+    "composition_grade_attempt1/RESULT.json": {
+      "bytes": 1253,
+      "sha256": "a06e0799c200ea55ee63e91fd1f707064ea78d1682fadc58a3d2c390705e69b4"
+    },
+    "composition_grade_attempt1.stdout": {
+      "bytes": 1099,
+      "sha256": "5d848220fdef7cca47541b81f7bec46aa8948f8f2c219ad489c57e6acfb6f4c2"
+    },
+    "composition_grade_attempt1.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "composition_grade_attempt1.status.json": {
+      "bytes": 356,
+      "sha256": "486494d965e731f34305436c296908286d21bdbd3083e4441b4af2d9ae0e8162"
+    }
+  },
+  "earlier_evidence_loss": "Original 14-controls full RESULT absent after tmpfs reset. Actual exit0/14 passed tool receipt retained. Never rerun to claim recovery.",
+  "execution_failures_new_formal_or_composition": 0,
+  "code_or_weights_changed_after_first_run": false,
+  "refs_updated_by_this_agent": false
+}

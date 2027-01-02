@@ -1,0 +1,347 @@
+{
+  "schema": "hepta.exact-phi-rational-comparison-algebra.v1",
+  "fixtures": [
+    {
+      "name": "beta0_mean",
+      "args": [
+        {
+          "n": "-1",
+          "d": "1"
+        },
+        {
+          "n": "3",
+          "d": "1"
+        },
+        {
+          "n": "-2",
+          "d": "1"
+        },
+        {
+          "n": "0",
+          "d": "1"
+        },
+        {
+          "n": "0",
+          "d": "1"
+        }
+      ],
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "name": "same_variance_mean",
+      "args": [
+        {
+          "n": "-2",
+          "d": "1"
+        },
+        {
+          "n": "1",
+          "d": "1"
+        },
+        {
+          "n": "-1",
+          "d": "1"
+        },
+        {
+          "n": "1",
+          "d": "1"
+        },
+        {
+          "n": "1",
+          "d": "10"
+        }
+      ],
+      "expected": -1,
+      "actual": -1,
+      "passed": true
+    },
+    {
+      "name": "higher_variance_no_mean_gain",
+      "args": [
+        {
+          "n": "-1",
+          "d": "1"
+        },
+        {
+          "n": "3",
+          "d": "1"
+        },
+        {
+          "n": "-1",
+          "d": "1"
+        },
+        {
+          "n": "0",
+          "d": "1"
+        },
+        {
+          "n": "1",
+          "d": "10"
+        }
+      ],
+      "expected": -1,
+      "actual": -1,
+      "passed": true
+    },
+    {
+      "name": "exact_square_tie",
+      "args": [
+        {
+          "n": "-1",
+          "d": "1"
+        },
+        {
+          "n": "3",
+          "d": "1"
+        },
+        {
+          "n": "-11",
+          "d": "10"
+        },
+        {
+          "n": "0",
+          "d": "1"
+        },
+        {
+          "n": "1",
+          "d": "10"
+        }
+      ],
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "name": "tie_positive_perturbation",
+      "args": [
+        {
+          "n": "-999999999999",
+          "d": "1000000000000"
+        },
+        {
+          "n": "3",
+          "d": "1"
+        },
+        {
+          "n": "-11",
+          "d": "10"
+        },
+        {
+          "n": "0",
+          "d": "1"
+        },
+        {
+          "n": "1",
+          "d": "10"
+        }
+      ],
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "name": "tie_negative_perturbation",
+      "args": [
+        {
+          "n": "-1000000000001",
+          "d": "1000000000000"
+        },
+        {
+          "n": "3",
+          "d": "1"
+        },
+        {
+          "n": "-11",
+          "d": "10"
+        },
+        {
+          "n": "0",
+          "d": "1"
+        },
+        {
+          "n": "1",
+          "d": "10"
+        }
+      ],
+      "expected": -1,
+      "actual": -1,
+      "passed": true
+    },
+    {
+      "name": "nonsquare_below",
+      "args": [
+        {
+          "n": "-1",
+          "d": "1"
+        },
+        {
+          "n": "1",
+          "d": "1"
+        },
+        {
+          "n": "-26",
+          "d": "25"
+        },
+        {
+          "n": "0",
+          "d": "1"
+        },
+        {
+          "n": "1",
+          "d": "10"
+        }
+      ],
+      "expected": -1,
+      "actual": -1,
+      "passed": true
+    },
+    {
+      "name": "nonsquare_above",
+      "args": [
+        {
+          "n": "-1",
+          "d": "1"
+        },
+        {
+          "n": "1",
+          "d": "1"
+        },
+        {
+          "n": "-21",
+          "d": "20"
+        },
+        {
+          "n": "0",
+          "d": "1"
+        },
+        {
+          "n": "1",
+          "d": "10"
+        }
+      ],
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "name": "reversed_nonsquare",
+      "args": [
+        {
+          "n": "-21",
+          "d": "20"
+        },
+        {
+          "n": "0",
+          "d": "1"
+        },
+        {
+          "n": "-1",
+          "d": "1"
+        },
+        {
+          "n": "1",
+          "d": "1"
+        },
+        {
+          "n": "1",
+          "d": "10"
+        }
+      ],
+      "expected": -1,
+      "actual": -1,
+      "passed": true
+    }
+  ],
+  "passed": true,
+  "scope": "Nine independent known-value/order algebra fixtures; no neural inference, H inverse, target collection or production owner execution.",
+  "references": "Tie uses sqrt(4)-sqrt(1)=1; nonsquare cases use (7/5)^2<2<(3/2)^2. Perturbations are exact rationals.",
+  "source_profile": "Fixtures use rational beta=1/10; the helper accepts the original binary64 beta lifted exactly as a rational.",
+  "invalid_domain_cases": [
+    {
+      "index": 0,
+      "args": [
+        {
+          "n": 1,
+          "d": "1"
+        },
+        {
+          "n": "0",
+          "d": "1"
+        },
+        {
+          "n": "0",
+          "d": "1"
+        },
+        {
+          "n": "0",
+          "d": "1"
+        },
+        {
+          "n": "1",
+          "d": "10"
+        }
+      ],
+      "refused": true,
+      "error_type": "Error",
+      "error_message": "bounded canonical rational strings required"
+    },
+    {
+      "index": 1,
+      "args": [
+        {
+          "n": "0",
+          "d": "1"
+        },
+        {
+          "n": "-1",
+          "d": "1"
+        },
+        {
+          "n": "0",
+          "d": "1"
+        },
+        {
+          "n": "0",
+          "d": "1"
+        },
+        {
+          "n": "1",
+          "d": "10"
+        }
+      ],
+      "refused": true,
+      "error_type": "Error",
+      "error_message": "variance and beta must be nonnegative"
+    },
+    {
+      "index": 2,
+      "args": [
+        {
+          "n": "0",
+          "d": "0"
+        },
+        {
+          "n": "0",
+          "d": "1"
+        },
+        {
+          "n": "0",
+          "d": "1"
+        },
+        {
+          "n": "0",
+          "d": "1"
+        },
+        {
+          "n": "1",
+          "d": "10"
+        }
+      ],
+      "refused": true,
+      "error_type": "Error",
+      "error_message": "bounded canonical rational strings required"
+    }
+  ]
+}
