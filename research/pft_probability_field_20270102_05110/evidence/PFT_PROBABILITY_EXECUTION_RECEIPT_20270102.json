@@ -1,0 +1,365 @@
+{
+  "schema": "pft.probability.functional-execution-receipt.v2",
+  "scope": "frozen five synthetic functional groups; unchanged sources; no model-quality evaluation",
+  "frozen_source_commit": "690793e9f393512a98e664e8acbf0c6e9ae8526e",
+  "wrapper_source_commit": "34a65e9fe05e56cb94e206aacfb673a7b2da60a4",
+  "observed_local_executions": 2,
+  "cloud_workload_execution_count": "unconfirmed",
+  "cloud_request": {
+    "request_id": "pft-probability-colab-20270102-05110-v1",
+    "provider": "colab",
+    "source_sha256": "2e3401c104b5038fcc72bfc06dc3a400fe702a04edace1224fc190938f3c2b0b",
+    "state": "RECONCILIATION_REQUIRED",
+    "allocate_status": "unknown",
+    "last_error": "INVENTORY_CAPACITY_UNVERIFIED",
+    "observation_error": "PROVISIONING_REQUEST_NOT_FOUND",
+    "updated_at": "2027-01-02T07:27:28.821042+00:00",
+    "workload_execution_confirmed": false,
+    "allocation_absence_proven": false,
+    "automatic_account_rotation": false,
+    "original_request_reexecuted": false
+  },
+  "first_local_attempt": {
+    "attempt_id": "pft-probability-workspace-20270102-05110-v1",
+    "exit_code": 0,
+    "retained_summary": {
+      "status": "passed",
+      "tests": {
+        "errors": [],
+        "failures": [],
+        "groups_expected": 5,
+        "groups_run": 5,
+        "outcomes": [
+          {
+            "status": "passed",
+            "test": "test_gaussian_probability_field.ProbabilityFieldChecks.test_01_rational_update"
+          },
+          {
+            "status": "passed",
+            "test": "test_gaussian_probability_field.ProbabilityFieldChecks.test_02_zero_mass_and_zero_weight"
+          },
+          {
+            "status": "passed",
+            "test": "test_gaussian_probability_field.ProbabilityFieldChecks.test_03_raw_nonuniform_shards"
+          },
+          {
+            "status": "passed",
+            "test": "test_gaussian_probability_field.ProbabilityFieldChecks.test_04_outputs_descent_and_exact_bound"
+          },
+          {
+            "status": "passed",
+            "test": "test_gaussian_probability_field.ProbabilityFieldChecks.test_05_admission_refusals"
+          }
+        ]
+      },
+      "cost": {
+        "imports_source_validation_and_test_overhead_included_in_total": true,
+        "maximum_resident_set_size_native": 56132,
+        "nested_operation_timings_are_inclusive_and_must_not_be_summed": true,
+        "resident_set_units": "KiB on Linux; bytes on macOS",
+        "total_process_cpu_seconds_before_json_serialization": 1.087849137,
+        "total_wall_seconds_before_json_serialization": 1.1117644110054243
+      },
+      "counters": {
+        "ProbabilityCounts.__post_init__": {
+          "attempted": 41,
+          "completed": 35,
+          "rejected": 6
+        },
+        "exact_coefficient_retention_bound": {
+          "attempted": 3,
+          "completed": 1,
+          "rejected": 2
+        },
+        "fit_probability_readout": {
+          "attempted": 2,
+          "completed": 2,
+          "rejected": 0
+        },
+        "merge_counts": {
+          "attempted": 4,
+          "completed": 2,
+          "rejected": 2
+        },
+        "probability_outputs": {
+          "attempted": 9,
+          "completed": 6,
+          "rejected": 3
+        },
+        "responsibility_counts": {
+          "attempted": 36,
+          "completed": 10,
+          "rejected": 26
+        },
+        "update_from_counts": {
+          "attempted": 17,
+          "completed": 6,
+          "rejected": 11
+        }
+      },
+      "forbidden": {
+        "base_ridge_fit": 0,
+        "numpy.linalg.qr": 0,
+        "numpy.linalg.svd": 0,
+        "scipy.linalg.qr": 0,
+        "scipy.linalg.svd": 0
+      },
+      "fatal_errors": [],
+      "warnings": [],
+      "versions": {
+        "implementation": "CPython",
+        "numpy": "2.3.5",
+        "optional_threadpoolctl": "3.6.0",
+        "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+        "scipy": "1.17.0"
+      },
+      "bytes": 77440,
+      "sha256": "30bee4148d31f773eb9105fff0bf9f96193396fd3b2bf713627c78747d4e1135",
+      "source_preflight": {
+        "byte_identity_checked": true,
+        "files": {
+          "PROBABILITY_FIELD_SPEC_V1.md": {
+            "bytes": 10997,
+            "git_blob_sha": "7bb85cf685b6334da8d893f47398d9ecba421bcb",
+            "sha256": "cb1fba2af72908a6a12bc17a323ed24b829b4fd3f10562753f3e15a14aad33d2"
+          },
+          "gaussian_decoupling_field.py": {
+            "bytes": 11882,
+            "git_blob_sha": "738a1c3a332f01a54247f95745529dcc7cc3f17b",
+            "sha256": "a05882d54866e318cada0afe3ab0c662af36a8d5eb4707c8f672093ce89d78ad"
+          },
+          "gaussian_probability_field.py": {
+            "bytes": 19338,
+            "git_blob_sha": "a1b24c83ca29bf317094c6b7c6e59a453e822a13",
+            "sha256": "b5ca7e5c9374ca30d13074b6492c43d1a3fa5a6354455e2c303e71614daeaa67"
+          },
+          "run_probability_field_checks.py": {
+            "bytes": 13706,
+            "git_blob_sha": "d4ce9561937956c3fa96ffdce4199b26da7ea16b",
+            "sha256": "b6d9c2749d2c4781fc0a1d88c3cb6e481cec11d14008920bec9cb05a581b93c0"
+          },
+          "test_gaussian_probability_field.py": {
+            "bytes": 14213,
+            "git_blob_sha": "093063248ea5df4f9a296a184b9c60987d653539",
+            "sha256": "5c553df4f6a8050dc61c4a9ea83946f3001af06994d97fbd6465cb58839a8eb1"
+          }
+        },
+        "manifest_sha256": "8e038c35195fc102bb880b2c807c86583ed8b0a9567b02bd2f0e58acac19f89f",
+        "source_authenticity_proof": false,
+        "total_bytes_including_manifest": 72084
+      }
+    },
+    "complete_raw_json_available": false,
+    "raw_file_sha256_recorded_before_loss": "30bee4148d31f773eb9105fff0bf9f96193396fd3b2bf713627c78747d4e1135",
+    "raw_file_bytes_recorded_before_loss": 77440,
+    "loss_event": "Executor reconnect cleared /tmp before the complete first result was retained; stored exit status and parsed summary survive."
+  },
+  "second_local_attempt": {
+    "attempt_id": "pft-probability-workspace-20270102-05110-recovery-v2",
+    "exit_code": 0,
+    "status": "passed",
+    "original_result_filename": "PFT_PROBABILITY_FUNCTIONAL_RECOVERY_V2.json",
+    "original_result_sha256": "807aae243952485cd9feefe765aea300a931f9a88ac148b537fa14c9a730e0f1",
+    "original_result_bytes": 77426,
+    "raw_json_retained_in_session_store": true,
+    "stdout_matches_saved_json": true,
+    "outer_wall_seconds": 2.6382083350035828,
+    "cost": {
+      "imports_source_validation_and_test_overhead_included_in_total": true,
+      "maximum_resident_set_size_native": 56848,
+      "nested_operation_timings_are_inclusive_and_must_not_be_summed": true,
+      "resident_set_units": "KiB on Linux; bytes on macOS",
+      "total_process_cpu_seconds_before_json_serialization": 1.885764628,
+      "total_wall_seconds_before_json_serialization": 2.2359304830024485
+    },
+    "tests": {
+      "errors": [],
+      "failures": [],
+      "groups_expected": 5,
+      "groups_run": 5,
+      "outcomes": [
+        {
+          "status": "passed",
+          "test": "test_gaussian_probability_field.ProbabilityFieldChecks.test_01_rational_update"
+        },
+        {
+          "status": "passed",
+          "test": "test_gaussian_probability_field.ProbabilityFieldChecks.test_02_zero_mass_and_zero_weight"
+        },
+        {
+          "status": "passed",
+          "test": "test_gaussian_probability_field.ProbabilityFieldChecks.test_03_raw_nonuniform_shards"
+        },
+        {
+          "status": "passed",
+          "test": "test_gaussian_probability_field.ProbabilityFieldChecks.test_04_outputs_descent_and_exact_bound"
+        },
+        {
+          "status": "passed",
+          "test": "test_gaussian_probability_field.ProbabilityFieldChecks.test_05_admission_refusals"
+        }
+      ]
+    },
+    "counters": {
+      "ProbabilityCounts.__post_init__": {
+        "attempted": 41,
+        "completed": 35,
+        "rejected": 6
+      },
+      "exact_coefficient_retention_bound": {
+        "attempted": 3,
+        "completed": 1,
+        "rejected": 2
+      },
+      "fit_probability_readout": {
+        "attempted": 2,
+        "completed": 2,
+        "rejected": 0
+      },
+      "merge_counts": {
+        "attempted": 4,
+        "completed": 2,
+        "rejected": 2
+      },
+      "probability_outputs": {
+        "attempted": 9,
+        "completed": 6,
+        "rejected": 3
+      },
+      "responsibility_counts": {
+        "attempted": 36,
+        "completed": 10,
+        "rejected": 26
+      },
+      "update_from_counts": {
+        "attempted": 17,
+        "completed": 6,
+        "rejected": 11
+      }
+    },
+    "forbidden_operation_attempts": {
+      "base_ridge_fit": 0,
+      "numpy.linalg.qr": 0,
+      "numpy.linalg.svd": 0,
+      "scipy.linalg.qr": 0,
+      "scipy.linalg.svd": 0
+    },
+    "source_preflight": {
+      "byte_identity_checked": true,
+      "files": {
+        "PROBABILITY_FIELD_SPEC_V1.md": {
+          "bytes": 10997,
+          "git_blob_sha": "7bb85cf685b6334da8d893f47398d9ecba421bcb",
+          "sha256": "cb1fba2af72908a6a12bc17a323ed24b829b4fd3f10562753f3e15a14aad33d2"
+        },
+        "gaussian_decoupling_field.py": {
+          "bytes": 11882,
+          "git_blob_sha": "738a1c3a332f01a54247f95745529dcc7cc3f17b",
+          "sha256": "a05882d54866e318cada0afe3ab0c662af36a8d5eb4707c8f672093ce89d78ad"
+        },
+        "gaussian_probability_field.py": {
+          "bytes": 19338,
+          "git_blob_sha": "a1b24c83ca29bf317094c6b7c6e59a453e822a13",
+          "sha256": "b5ca7e5c9374ca30d13074b6492c43d1a3fa5a6354455e2c303e71614daeaa67"
+        },
+        "run_probability_field_checks.py": {
+          "bytes": 13706,
+          "git_blob_sha": "d4ce9561937956c3fa96ffdce4199b26da7ea16b",
+          "sha256": "b6d9c2749d2c4781fc0a1d88c3cb6e481cec11d14008920bec9cb05a581b93c0"
+        },
+        "test_gaussian_probability_field.py": {
+          "bytes": 14213,
+          "git_blob_sha": "093063248ea5df4f9a296a184b9c60987d653539",
+          "sha256": "5c553df4f6a8050dc61c4a9ea83946f3001af06994d97fbd6465cb58839a8eb1"
+        }
+      },
+      "manifest_sha256": "8e038c35195fc102bb880b2c807c86583ed8b0a9567b02bd2f0e58acac19f89f",
+      "source_authenticity_proof": false,
+      "total_bytes_including_manifest": 72084
+    },
+    "runtime": {
+      "alarm_armed": true,
+      "logical_cpu_count": 9,
+      "machine": "x86_64",
+      "numeric_profile": {
+        "epsilon": 2.220446049250313e-16,
+        "itemsize": 8,
+        "mantissa_bits_excluding_hidden_bit": 52,
+        "name": "numpy-binary64-fixed-parent-probability-update-v1",
+        "smallest_normal": 2.2250738585072014e-308
+      },
+      "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+      "requested_wall_budget_seconds": 60,
+      "threads": {
+        "before": {
+          "BLIS_NUM_THREADS": null,
+          "MKL_NUM_THREADS": null,
+          "NUMEXPR_NUM_THREADS": null,
+          "OMP_NUM_THREADS": null,
+          "OPENBLAS_NUM_THREADS": null,
+          "VECLIB_MAXIMUM_THREADS": null
+        },
+        "environment_request_is_not_thread_count_proof": true,
+        "observed_pools": [
+          {
+            "architecture": "SkylakeX",
+            "filepath": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/numpy.libs/libscipy_openblas64_-fdde5778.so",
+            "internal_api": "openblas",
+            "num_threads": 1,
+            "prefix": "libscipy_openblas",
+            "threading_layer": "pthreads",
+            "user_api": "blas",
+            "version": "0.3.30"
+          },
+          {
+            "architecture": "SkylakeX",
+            "filepath": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/scipy.libs/libscipy_openblas-6cdc3b4a.so",
+            "internal_api": "openblas",
+            "num_threads": 1,
+            "prefix": "libscipy_openblas",
+            "threading_layer": "pthreads",
+            "user_api": "blas",
+            "version": "0.3.30"
+          }
+        ],
+        "requested": {
+          "BLIS_NUM_THREADS": "1",
+          "MKL_NUM_THREADS": "1",
+          "NUMEXPR_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "VECLIB_MAXIMUM_THREADS": "1"
+        }
+      }
+    },
+    "versions": {
+      "implementation": "CPython",
+      "numpy": "2.3.5",
+      "optional_threadpoolctl": "3.6.0",
+      "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+      "scipy": "1.17.0"
+    }
+  },
+  "combined_cost": {
+    "local_functional_attempts": 2,
+    "runner_wall_seconds_before_serialization_sum": 3.347694894007873,
+    "runner_cpu_seconds_before_serialization_sum": 2.973613765,
+    "cloud_planning_and_reconciliation_not_included_in_local_cost": true
+  },
+  "comparison": {
+    "source_bytes_identical": true,
+    "group_outcomes_identical": true,
+    "operation_counters_identical": true,
+    "raw_bytes_comparison_possible": false,
+    "first_full_trace_available": false,
+    "independent_replication": false
+  },
+  "limits": {
+    "real_quality_data_reads": 0,
+    "training_quality_improvement_measured": false,
+    "global_mle_solved": false,
+    "source_counts_authenticated": false,
+    "native_consensus_credit": false,
+    "ideal_libm_error_proven": false
+  }
+}
