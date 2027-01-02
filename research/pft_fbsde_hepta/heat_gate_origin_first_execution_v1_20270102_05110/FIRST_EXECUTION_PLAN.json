@@ -1,0 +1,182 @@
+{
+  "schema": "hepta.heat-gate-origin-first-execution-plan.v1",
+  "run_id": "pft-heat-origin-colab-20270102-05110-v1",
+  "artifact_name": "pft_heat_origin_v1_05110_artifacts.zip",
+  "work_name": "pft_heat_origin_v1_05110_once",
+  "private_prefix": "_pft_heat_origin_once_05110_v1",
+  "source_capsule_sha256": "64b7d0b20cabe232d562b4bafbeb9e4fd7441c7c3864ca8eafdb0995bd920291",
+  "original_source_freeze_sha256": "e4b66a79e7473b9c3a7216545e394b172040f03c938554cd26e1b26cb7643e29",
+  "observer_sha256": "43c479f8d3ac21c4af2a56c31b0414810127dd465c7eb1f5e3678806ac742a61",
+  "load_order": [
+    "common_dyadic_heat_v1/__init__.py",
+    "common_dyadic_heat_v1/heat_contract_types.py",
+    "common_dyadic_heat_v1/heat_contract_decode.py",
+    "common_dyadic_heat_v1/heat_pipeline_interfaces.py",
+    "common_dyadic_heat_v1/heat_gate_reference_codec.py",
+    "common_dyadic_heat_v1/heat_independent_budget.py",
+    "common_dyadic_heat_v1/heat_exact_posterior_oracle.py",
+    "common_dyadic_heat_v1/heat_count_independent_reader.py",
+    "common_dyadic_heat_v1/heat_reference_log_bounds.py",
+    "common_dyadic_heat_v1/heat_reference_field_reader.py",
+    "heat_gate_origin_v1/__init__.py",
+    "heat_gate_origin_v1/origin_rational_exp.py",
+    "heat_gate_origin_v1/origin_plan.py",
+    "heat_gate_origin_v1/origin_reconstruct.py",
+    "heat_gate_origin_v1/origin_ideal_reader.py",
+    "heat_gate_origin_v1/origin_fixtures.py",
+    "heat_gate_origin_v1/test_origin_static_fixtures.py"
+  ],
+  "observed_boundaries": {
+    "common_dyadic_heat_v1.heat_contract_decode": [
+      "decode_update_task",
+      "decode_candidate_layout"
+    ],
+    "common_dyadic_heat_v1.heat_gate_reference_codec": [
+      "decode_gate_reference",
+      "encode_gate_reference",
+      "validate_gate_reference"
+    ],
+    "common_dyadic_heat_v1.heat_exact_posterior_oracle": [
+      "_row",
+      "exact_posterior_row",
+      "exact_largest_remainder",
+      "posterior_error_numerator",
+      "backend_error_bound"
+    ],
+    "common_dyadic_heat_v1.heat_count_independent_reader": [
+      "verify_post_gate_counts",
+      "verify_count_bytes"
+    ],
+    "common_dyadic_heat_v1.heat_reference_log_bounds": [
+      "log_ratio_bounds"
+    ],
+    "common_dyadic_heat_v1.heat_reference_field_reader": [
+      "_fresh_reference_gap",
+      "_reference_gain",
+      "verify_field_bytes"
+    ],
+    "heat_gate_origin_v1.origin_rational_exp": [
+      "stable_exp_bounds"
+    ],
+    "heat_gate_origin_v1.origin_plan": [
+      "decode_reader_plan"
+    ],
+    "heat_gate_origin_v1.origin_reconstruct": [
+      "_point",
+      "_verify_parsed_origin",
+      "verify_gate_origin_bytes"
+    ],
+    "heat_gate_origin_v1.origin_ideal_reader": [
+      "_verify_ideal",
+      "verify_ideal_field_bytes"
+    ],
+    "heat_gate_origin_v1.origin_fixtures": [
+      "fixture",
+      "origin_arguments",
+      "anchor_candidate"
+    ]
+  },
+  "budget_constructors": {
+    "common_dyadic_heat_v1.heat_independent_budget": "OracleBudget"
+  },
+  "test_suite": {
+    "module": "heat_gate_origin_v1.test_origin_static_fixtures",
+    "class": "GateOriginTests",
+    "methods": [
+      "test_01_anchor_origin_and_ideal_gain",
+      "test_02_repeated_centers_real_grid_error",
+      "test_03_outer_scale_must_not_disappear",
+      "test_04_finite_exp_branches_and_refusals",
+      "test_05_original_bytes_and_plan_binding",
+      "test_06_zero_weight_rows_and_spent_refusal_budget"
+    ]
+  },
+  "expected_boundary_counts": {
+    "heat_gate_origin_v1.origin_fixtures.fixture": {
+      "attempts": 6,
+      "original_returns": 6,
+      "original_raises": 0
+    },
+    "heat_gate_origin_v1.origin_fixtures.origin_arguments": {
+      "attempts": 13,
+      "original_returns": 13,
+      "original_raises": 0
+    },
+    "heat_gate_origin_v1.origin_fixtures.anchor_candidate": {
+      "attempts": 2,
+      "original_returns": 2,
+      "original_raises": 0
+    },
+    "heat_gate_origin_v1.origin_reconstruct.verify_gate_origin_bytes": {
+      "attempts": 15,
+      "original_returns": 8,
+      "original_raises": 7
+    },
+    "heat_gate_origin_v1.origin_reconstruct._verify_parsed_origin": {
+      "attempts": 11,
+      "original_returns": 8,
+      "original_raises": 3
+    },
+    "heat_gate_origin_v1.origin_reconstruct._point": {
+      "attempts": 9,
+      "original_returns": 9,
+      "original_raises": 0
+    },
+    "heat_gate_origin_v1.origin_plan.decode_reader_plan": {
+      "attempts": 11,
+      "original_returns": 8,
+      "original_raises": 3
+    },
+    "heat_gate_origin_v1.origin_rational_exp.stable_exp_bounds": {
+      "attempts": 32,
+      "original_returns": 26,
+      "original_raises": 6
+    },
+    "heat_gate_origin_v1.origin_ideal_reader.verify_ideal_field_bytes": {
+      "attempts": 2,
+      "original_returns": 1,
+      "original_raises": 1
+    },
+    "heat_gate_origin_v1.origin_ideal_reader._verify_ideal": {
+      "attempts": 2,
+      "original_returns": 1,
+      "original_raises": 1
+    },
+    "common_dyadic_heat_v1.heat_reference_field_reader.verify_field_bytes": {
+      "attempts": 2,
+      "original_returns": 1,
+      "original_raises": 1
+    },
+    "common_dyadic_heat_v1.heat_independent_budget.OracleBudget.__init__": {
+      "attempts": 20,
+      "original_returns": 20,
+      "original_raises": 0
+    }
+  },
+  "limits": {
+    "source_capsule_bytes": 1048576,
+    "source_member_bytes": 131072,
+    "source_total_uncompressed_bytes": 2097152,
+    "source_member_count": 22,
+    "capture_bytes": 25165824,
+    "single_capture_bytes": 8388608,
+    "metadata_bytes": 4194304,
+    "calls": 10000,
+    "events": 80000,
+    "archive_input_bytes": 31457280,
+    "artifact_bytes": 33554432,
+    "provider_wall_timeout_seconds": 600,
+    "local_cpu_hard_limit_seconds": null,
+    "local_rss_hard_limit_bytes": null
+  },
+  "status": "source_static_preparation_only",
+  "original_fixture_mutations": 0,
+  "additional_scientific_cases": 0,
+  "scientific_retry_count": 0,
+  "quality_experiment": false,
+  "native_pon_eligibility": false,
+  "economic_credit": 0,
+  "counter_prediction_scope": "static count of frozen fixture control flow; observed ledger remains the execution authority",
+  "provider_timing_scope": "provider must independently enforce its configured 600-second request timeout; this Python runner does not install a CPU/RSS/wall hard limiter",
+  "no_external_module_aliases": true
+}

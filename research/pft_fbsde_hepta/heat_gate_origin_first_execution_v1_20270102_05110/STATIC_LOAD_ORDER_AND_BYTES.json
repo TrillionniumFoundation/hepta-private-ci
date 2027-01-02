@@ -1,0 +1,256 @@
+{
+  "embedded_inputs": [
+    {
+      "bytes": 61110,
+      "constant": "CAPSULE",
+      "filename": "pft_heat_gate_origin_v1_source_05110.zip",
+      "sha256": "64b7d0b20cabe232d562b4bafbeb9e4fd7441c7c3864ca8eafdb0995bd920291"
+    },
+    {
+      "bytes": 17553,
+      "constant": "OBSERVER",
+      "filename": "heat_once_observer.py",
+      "sha256": "43c479f8d3ac21c4af2a56c31b0414810127dd465c7eb1f5e3678806ac742a61"
+    },
+    {
+      "bytes": 6353,
+      "constant": "PLAN",
+      "filename": "FIRST_EXECUTION_PLAN.json",
+      "sha256": "fb91f0382b09d4c7621eec8485b98e48d063a7a71a00cf8ca5dcf4dcb05aac6d"
+    },
+    {
+      "bytes": 20966,
+      "constant": "TEMPLATE",
+      "filename": "run_heat_origin_once.template.py",
+      "sha256": "a47d2229160e6dbbb100165817a9c07f8b0bb1bce709de341ec2c9e70bf77dcd"
+    },
+    {
+      "bytes": 1025,
+      "constant": "ROOT_FREEZE",
+      "filename": "ROOT_ONCE_SOURCE_FREEZE.json",
+      "sha256": "576f8e21409be4b5eef6a900fc329b7543d783ed44ea18ac1d81f0f54691c2e7"
+    }
+  ],
+  "fixture_calls": 0,
+  "imports_topological": true,
+  "loader_executions": 0,
+  "observer_executions": 0,
+  "original_test_methods": [
+    "test_01_anchor_origin_and_ideal_gain",
+    "test_02_repeated_centers_real_grid_error",
+    "test_03_outer_scale_must_not_disappear",
+    "test_04_finite_exp_branches_and_refusals",
+    "test_05_original_bytes_and_plan_binding",
+    "test_06_zero_weight_rows_and_spent_refusal_budget"
+  ],
+  "scientific_calls": 0,
+  "scientific_imports": 0,
+  "selected_boundaries": [
+    "common_dyadic_heat_v1.heat_contract_decode.decode_update_task",
+    "common_dyadic_heat_v1.heat_contract_decode.decode_candidate_layout",
+    "common_dyadic_heat_v1.heat_gate_reference_codec.decode_gate_reference",
+    "common_dyadic_heat_v1.heat_gate_reference_codec.encode_gate_reference",
+    "common_dyadic_heat_v1.heat_gate_reference_codec.validate_gate_reference",
+    "common_dyadic_heat_v1.heat_exact_posterior_oracle._row",
+    "common_dyadic_heat_v1.heat_exact_posterior_oracle.exact_posterior_row",
+    "common_dyadic_heat_v1.heat_exact_posterior_oracle.exact_largest_remainder",
+    "common_dyadic_heat_v1.heat_exact_posterior_oracle.posterior_error_numerator",
+    "common_dyadic_heat_v1.heat_exact_posterior_oracle.backend_error_bound",
+    "common_dyadic_heat_v1.heat_count_independent_reader.verify_post_gate_counts",
+    "common_dyadic_heat_v1.heat_count_independent_reader.verify_count_bytes",
+    "common_dyadic_heat_v1.heat_reference_log_bounds.log_ratio_bounds",
+    "common_dyadic_heat_v1.heat_reference_field_reader._fresh_reference_gap",
+    "common_dyadic_heat_v1.heat_reference_field_reader._reference_gain",
+    "common_dyadic_heat_v1.heat_reference_field_reader.verify_field_bytes",
+    "heat_gate_origin_v1.origin_rational_exp.stable_exp_bounds",
+    "heat_gate_origin_v1.origin_plan.decode_reader_plan",
+    "heat_gate_origin_v1.origin_reconstruct._point",
+    "heat_gate_origin_v1.origin_reconstruct._verify_parsed_origin",
+    "heat_gate_origin_v1.origin_reconstruct.verify_gate_origin_bytes",
+    "heat_gate_origin_v1.origin_ideal_reader._verify_ideal",
+    "heat_gate_origin_v1.origin_ideal_reader.verify_ideal_field_bytes",
+    "heat_gate_origin_v1.origin_fixtures.fixture",
+    "heat_gate_origin_v1.origin_fixtures.origin_arguments",
+    "heat_gate_origin_v1.origin_fixtures.anchor_candidate",
+    "common_dyadic_heat_v1.heat_independent_budget.OracleBudget.__init__"
+  ],
+  "source_modules": [
+    {
+      "key": "common_dyadic_heat_v1",
+      "line_count": 1,
+      "path": "common_dyadic_heat_v1/__init__.py",
+      "resolved_frozen_dependencies": [],
+      "sha256": "eac2ea006ad87d2086f92f1bb5d5f2e5480e5cd5cf89137ba8cf47e16f6f8d08"
+    },
+    {
+      "key": "common_dyadic_heat_v1.heat_contract_types",
+      "line_count": 247,
+      "path": "common_dyadic_heat_v1/heat_contract_types.py",
+      "resolved_frozen_dependencies": [],
+      "sha256": "64945b7e7d263b09ed3418a1db528e8fa83658f613d53519f929948aae7313d4"
+    },
+    {
+      "key": "common_dyadic_heat_v1.heat_contract_decode",
+      "line_count": 432,
+      "path": "common_dyadic_heat_v1/heat_contract_decode.py",
+      "resolved_frozen_dependencies": [
+        "common_dyadic_heat_v1.heat_contract_types"
+      ],
+      "sha256": "18326bc30cd61c28250466eafe577bd98116e193664b9204800eb7655a7f97a3"
+    },
+    {
+      "key": "common_dyadic_heat_v1.heat_pipeline_interfaces",
+      "line_count": 162,
+      "path": "common_dyadic_heat_v1/heat_pipeline_interfaces.py",
+      "resolved_frozen_dependencies": [
+        "common_dyadic_heat_v1.heat_contract_types"
+      ],
+      "sha256": "1241f53c4f4697b24834a0bf0eb7445f4798a1c9ea1b5a98e1a524238713dd12"
+    },
+    {
+      "key": "common_dyadic_heat_v1.heat_gate_reference_codec",
+      "line_count": 134,
+      "path": "common_dyadic_heat_v1/heat_gate_reference_codec.py",
+      "resolved_frozen_dependencies": [
+        "common_dyadic_heat_v1.heat_contract_types",
+        "common_dyadic_heat_v1.heat_contract_decode",
+        "common_dyadic_heat_v1.heat_pipeline_interfaces"
+      ],
+      "sha256": "e2a0df49e742576ee199412341a2b9333b31821a695d30ad3518e00c6920919b"
+    },
+    {
+      "key": "common_dyadic_heat_v1.heat_independent_budget",
+      "line_count": 148,
+      "path": "common_dyadic_heat_v1/heat_independent_budget.py",
+      "resolved_frozen_dependencies": [],
+      "sha256": "9a89ab263cbc96bfd9000eb156d262ba20cafdbe3e81eca63cfa0891f0456040"
+    },
+    {
+      "key": "common_dyadic_heat_v1.heat_exact_posterior_oracle",
+      "line_count": 150,
+      "path": "common_dyadic_heat_v1/heat_exact_posterior_oracle.py",
+      "resolved_frozen_dependencies": [
+        "common_dyadic_heat_v1.heat_independent_budget",
+        "common_dyadic_heat_v1.heat_gate_reference_codec"
+      ],
+      "sha256": "21e70781b6df2203b07254f2d73024c3bb0441d5fd6f855a37dec1fd4d9f3491"
+    },
+    {
+      "key": "common_dyadic_heat_v1.heat_count_independent_reader",
+      "line_count": 196,
+      "path": "common_dyadic_heat_v1/heat_count_independent_reader.py",
+      "resolved_frozen_dependencies": [
+        "common_dyadic_heat_v1.heat_contract_types",
+        "common_dyadic_heat_v1.heat_contract_decode",
+        "common_dyadic_heat_v1.heat_gate_reference_codec",
+        "common_dyadic_heat_v1.heat_independent_budget",
+        "common_dyadic_heat_v1.heat_exact_posterior_oracle"
+      ],
+      "sha256": "528eac6f044f89dcca4dd279c40cd224909eff39d45c4d3b72a0ed2d361999b9"
+    },
+    {
+      "key": "common_dyadic_heat_v1.heat_reference_log_bounds",
+      "line_count": 74,
+      "path": "common_dyadic_heat_v1/heat_reference_log_bounds.py",
+      "resolved_frozen_dependencies": [
+        "common_dyadic_heat_v1.heat_independent_budget"
+      ],
+      "sha256": "0f84fd406c9caed279046058f310f3e445c03b899edc05e4218dd6698e2edeca"
+    },
+    {
+      "key": "common_dyadic_heat_v1.heat_reference_field_reader",
+      "line_count": 135,
+      "path": "common_dyadic_heat_v1/heat_reference_field_reader.py",
+      "resolved_frozen_dependencies": [
+        "common_dyadic_heat_v1.heat_contract_types",
+        "common_dyadic_heat_v1.heat_contract_decode",
+        "common_dyadic_heat_v1.heat_gate_reference_codec",
+        "common_dyadic_heat_v1.heat_independent_budget",
+        "common_dyadic_heat_v1.heat_count_independent_reader",
+        "common_dyadic_heat_v1.heat_exact_posterior_oracle",
+        "common_dyadic_heat_v1.heat_reference_log_bounds"
+      ],
+      "sha256": "991815e048bbbd7494439fd71a9e9bbae13121b8693a0efa140c74ff64d9dd37"
+    },
+    {
+      "key": "heat_gate_origin_v1",
+      "line_count": 1,
+      "path": "heat_gate_origin_v1/__init__.py",
+      "resolved_frozen_dependencies": [],
+      "sha256": "d25288cb5543aca84ece0bea5c1061f86e8add982c6014a9c4cbe20e1389e317"
+    },
+    {
+      "key": "heat_gate_origin_v1.origin_rational_exp",
+      "line_count": 86,
+      "path": "heat_gate_origin_v1/origin_rational_exp.py",
+      "resolved_frozen_dependencies": [
+        "common_dyadic_heat_v1.heat_independent_budget",
+        "common_dyadic_heat_v1.heat_reference_log_bounds"
+      ],
+      "sha256": "154128adfa5a1375433ee90cdb2351d395ab13b957087d13fb754b00bbea3576"
+    },
+    {
+      "key": "heat_gate_origin_v1.origin_plan",
+      "line_count": 32,
+      "path": "heat_gate_origin_v1/origin_plan.py",
+      "resolved_frozen_dependencies": [
+        "common_dyadic_heat_v1.heat_contract_types",
+        "common_dyadic_heat_v1.heat_contract_decode",
+        "common_dyadic_heat_v1.heat_independent_budget",
+        "heat_gate_origin_v1.origin_rational_exp"
+      ],
+      "sha256": "2260d616076065c68811a5280587e3866bece2d4e69e3dcc26742769f6ba0791"
+    },
+    {
+      "key": "heat_gate_origin_v1.origin_reconstruct",
+      "line_count": 178,
+      "path": "heat_gate_origin_v1/origin_reconstruct.py",
+      "resolved_frozen_dependencies": [
+        "common_dyadic_heat_v1.heat_contract_decode",
+        "common_dyadic_heat_v1.heat_gate_reference_codec",
+        "common_dyadic_heat_v1.heat_independent_budget",
+        "common_dyadic_heat_v1.heat_reference_log_bounds",
+        "heat_gate_origin_v1.origin_plan",
+        "heat_gate_origin_v1.origin_rational_exp"
+      ],
+      "sha256": "9f58e190be8ed6190f8067a20b0166bea75925e79bde010840e413cdbc1be1d0"
+    },
+    {
+      "key": "heat_gate_origin_v1.origin_ideal_reader",
+      "line_count": 117,
+      "path": "heat_gate_origin_v1/origin_ideal_reader.py",
+      "resolved_frozen_dependencies": [
+        "common_dyadic_heat_v1.heat_contract_decode",
+        "common_dyadic_heat_v1.heat_independent_budget",
+        "common_dyadic_heat_v1.heat_reference_log_bounds",
+        "common_dyadic_heat_v1.heat_reference_field_reader",
+        "heat_gate_origin_v1.origin_rational_exp",
+        "heat_gate_origin_v1.origin_reconstruct"
+      ],
+      "sha256": "da0a2bd160cae35c1d5e0acecff7fde0c9015964544234de7e2846bab3e76c32"
+    },
+    {
+      "key": "heat_gate_origin_v1.origin_fixtures",
+      "line_count": 120,
+      "path": "heat_gate_origin_v1/origin_fixtures.py",
+      "resolved_frozen_dependencies": [],
+      "sha256": "0e5c30fdf23862582697983623c6e25ca2e1c933d36bf35536a3b1506efceb23"
+    },
+    {
+      "key": "heat_gate_origin_v1.test_origin_static_fixtures",
+      "line_count": 136,
+      "path": "heat_gate_origin_v1/test_origin_static_fixtures.py",
+      "resolved_frozen_dependencies": [
+        "common_dyadic_heat_v1.heat_contract_types",
+        "common_dyadic_heat_v1.heat_independent_budget",
+        "heat_gate_origin_v1.origin_rational_exp",
+        "heat_gate_origin_v1.origin_reconstruct",
+        "heat_gate_origin_v1.origin_ideal_reader",
+        "heat_gate_origin_v1.origin_fixtures"
+      ],
+      "sha256": "991e3c54fc8487daf40855a8a725a76b7f67b2aa17e970e41ca49d372630ca04"
+    }
+  ],
+  "status": "static_ast_and_bytes_only",
+  "tests_run": 0
+}
