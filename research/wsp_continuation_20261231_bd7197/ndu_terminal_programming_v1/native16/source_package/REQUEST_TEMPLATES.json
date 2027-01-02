@@ -1,0 +1,73 @@
+{
+  "schema": "hepta.ndu-terminal-gap16.request-templates.v1",
+  "templates_are_not_dispatch_authorization": true,
+  "metadata": {
+    "host": "rog",
+    "cwd": "/home/qian-qi/HeptaRuntimeTasks/wsp-ndu-terminal-gap-bd719729-v1",
+    "env": {
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1"
+    },
+    "nice": 15,
+    "cpu_quota_percent": 100,
+    "stdin": "",
+    "executable": "/home/qian-qi/.local/share/ndu-natural-residual-env-recovery-ca8ebade3ce1-v3/venv/bin/python",
+    "idempotency_key": "wsp-bd719729-ndu-terminal-gap16-metadata-v1",
+    "args": [
+      "-I",
+      "-B",
+      "/home/qian-qi/HeptaRuntimeTasks/wsp-ndu-terminal-gap-bd719729-v1/source/prepare_metadata.py",
+      "--source-freeze-sha256",
+      "<SOURCE_FREEZE_SHA256>",
+      "--generation-binding-sha256",
+      "<ACTUAL_GENERATION_BINDING_SHA256>"
+    ],
+    "timeout_seconds": 50,
+    "memory_max_bytes": 1073741824
+  },
+  "qualification": {
+    "host": "rog",
+    "cwd": "/home/qian-qi/HeptaRuntimeTasks/wsp-ndu-terminal-gap-bd719729-v1",
+    "env": {
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1"
+    },
+    "nice": 15,
+    "cpu_quota_percent": 100,
+    "stdin": "",
+    "executable": "/home/qian-qi/.local/share/ndu-natural-residual-env-recovery-ca8ebade3ce1-v3/venv/bin/python",
+    "idempotency_key": "wsp-bd719729-ndu-terminal-gap16-qualification-v1",
+    "args": [
+      "-I",
+      "-B",
+      "/home/qian-qi/HeptaRuntimeTasks/wsp-ndu-terminal-gap-bd719729-v1/source/run_supervisor.py",
+      "--phase",
+      "qualification",
+      "--config",
+      "/home/qian-qi/HeptaRuntimeTasks/wsp-ndu-terminal-gap-bd719729-v1/RUN_CONFIG.json",
+      "--config_sha256",
+      "<ACTUAL_RUN_CONFIG_SHA256>",
+      "--admission",
+      "/home/qian-qi/HeptaRuntimeTasks/wsp-ndu-terminal-gap-bd719729-v1/ROOT_ADMISSION.json",
+      "--admission_sha256",
+      "<ACTUAL_ROOT_ADMISSION_SHA256>"
+    ],
+    "timeout_seconds": 245,
+    "memory_max_bytes": 1073741824
+  },
+  "only_root_dispatches": true,
+  "scientific_execution_admitted": false,
+  "gates": [
+    "independent source review and generated Core readback",
+    "new metadata exit0 binding the complete source/runtime inputs",
+    "Root create-only config/admission",
+    "one standard SDK hia_evaluate, same artifact baseline/candidate; no adoption"
+  ],
+  "failure_custody": "Collect complete source, every control file, entire .qualification_once including partial native raw files/SQL/artifacts/logs, all external original observations. No automatic retry."
+}

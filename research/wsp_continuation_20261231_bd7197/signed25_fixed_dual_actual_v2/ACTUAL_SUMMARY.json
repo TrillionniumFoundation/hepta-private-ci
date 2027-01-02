@@ -1,0 +1,194 @@
+{
+  "schema": "hepta.wsp.signed25-fixed-dual-public-summary.r45",
+  "status": "STRICT_NEGATIVE_WEAK_UPPER_BOUND",
+  "actual_job": "1a2d7295a10-2493-285e",
+  "external_exit_code": 0,
+  "complete_original_result": {
+    "bytes": 37523,
+    "sha256": "e5b31aba795c4677961d7325275ecd91dbd65d7276722e59a8a50d459cb9e866"
+  },
+  "source_freeze_sha256": "631c281af0f93510bf79ffb76636c48dded521e2a6086ce6bb5592b6356ef9b8",
+  "upper_decimal": {
+    "authority": "EXACT_RATIONAL",
+    "lower": "-0.0059437858015284325631739376831211289492958975130632436750540802174148338973638600",
+    "significant_digits": 80,
+    "upper": "-0.0059437858015284325631739376831211289492958975130632436750540802174148338973638599"
+  },
+  "saved_feasible_lower_decimal": {
+    "authority": "EXACT_RATIONAL",
+    "lower": "-0.021919289959371781120962687756292920031275335101619315132544735981433402649041527",
+    "significant_digits": 80,
+    "upper": "-0.021919289959371781120962687756292920031275335101619315132544735981433402649041526"
+  },
+  "positive_support_count": 25,
+  "support_categories": {
+    "ABS_EPIGRAPH": 13,
+    "ORIGINAL_PARENT_ABSOLUTE_L1_BUDGET": 1,
+    "SIGNED_ABSOLUTE_ORIGINAL_PROTECTION": 7,
+    "UNPROTECTED_TRAIN_TRUTH": 4
+  },
+  "positive_support_indices": [
+    0,
+    3,
+    4,
+    7,
+    9,
+    10,
+    13,
+    14,
+    16,
+    17,
+    18,
+    20,
+    23,
+    24,
+    135,
+    181,
+    183,
+    193,
+    229,
+    234,
+    248,
+    384,
+    386,
+    389,
+    391
+  ],
+  "truth_support": [
+    {
+      "index": 384,
+      "name": "truth_24020089",
+      "origin": {
+        "kind": "UNPROTECTED_TRAIN_TRUTH",
+        "label": -1,
+        "model": "IDEAL",
+        "original_decision_index": 394,
+        "original_index": 89,
+        "row_id": 24020089
+      }
+    },
+    {
+      "index": 386,
+      "name": "truth_24020093",
+      "origin": {
+        "kind": "UNPROTECTED_TRAIN_TRUTH",
+        "label": -1,
+        "model": "IDEAL",
+        "original_decision_index": 396,
+        "original_index": 93,
+        "row_id": 24020093
+      }
+    },
+    {
+      "index": 389,
+      "name": "truth_24020108",
+      "origin": {
+        "kind": "UNPROTECTED_TRAIN_TRUTH",
+        "label": 1,
+        "model": "IDEAL",
+        "original_decision_index": 399,
+        "original_index": 108,
+        "row_id": 24020108
+      }
+    },
+    {
+      "index": 391,
+      "name": "truth_24020110",
+      "origin": {
+        "kind": "UNPROTECTED_TRAIN_TRUTH",
+        "label": 1,
+        "model": "IDEAL",
+        "original_decision_index": 401,
+        "original_index": 110,
+        "row_id": 24020110
+      }
+    }
+  ],
+  "truth_weight_sum_exact": {
+    "denominator": "1",
+    "numerator": "1"
+  },
+  "stationarity25_exact_zero": true,
+  "all399_dual_entries_nonnegative": true,
+  "all399_original_rows_decoded": true,
+  "counts": {
+    "additions": 9031,
+    "all_original_rows_decoded": 399,
+    "budget_coefficient_positions_checked": 25,
+    "divisions": 351,
+    "dual_nonnegativity_entries_checked": 399,
+    "fixed_dual_elimination_pivots": 25,
+    "fixed_dual_systems_entered": 1,
+    "fixed_dual_systems_returned": 1,
+    "multiplications": 9024,
+    "new_LP_calls": 0,
+    "new_basis_searches": 0,
+    "new_labels": 0,
+    "new_model_or_score_calls": 0,
+    "new_primal_points": 0,
+    "rational_bounds_checked": 29473,
+    "rational_inputs_decoded": 11042,
+    "stationarity_components_checked": 25,
+    "weighted_rows_accumulated": 25
+  },
+  "budget_dependency": {
+    "formula": "U(B_total)=U(4)+nu24*(B_total-4)",
+    "necessary_condition": "B_total >= 4-U(4)/nu24",
+    "necessary_total_budget_decimal": {
+      "authority": "EXACT_RATIONAL",
+      "lower": "7.0772200110810994621671179988812915518788588835606785329681453742447076346689363",
+      "significant_digits": 80,
+      "upper": "7.0772200110810994621671179988812915518788588835606785329681453742447076346689364"
+    },
+    "necessary_increment_decimal": {
+      "authority": "EXACT_RATIONAL",
+      "lower": "3.0772200110810994621671179988812915518788588835606785329681453742447076346689363",
+      "significant_digits": 80,
+      "upper": "3.0772200110810994621671179988812915518788588835606785329681453742447076346689364"
+    },
+    "necessary_remaining_budget_decimal": {
+      "authority": "EXACT_RATIONAL",
+      "lower": "6.6243123675343096388903272601780078190846303308735127876851631310197291877084871",
+      "significant_digits": 80,
+      "upper": "6.6243123675343096388903272601780078190846303308735127876851631310197291877084872"
+    },
+    "row24_multiplier_decimal": {
+      "authority": "EXACT_RATIONAL",
+      "lower": "0.0019315439845460518113324854501439826893772820301873399928827471067315363679867419",
+      "significant_digits": 80,
+      "upper": "0.0019315439845460518113324854501439826893772820301873399928827471067315363679867420"
+    },
+    "all_other_rows_fixed": true,
+    "sufficiency_or_attainability_claimed": false,
+    "budget_change_performed": false
+  },
+  "scope": {
+    "F32_materialized": false,
+    "actual_backend_qualified": false,
+    "actual_binary64_classification": null,
+    "all30_nonnegative_IDEAL_margins_excluded_at_budget4": true,
+    "every_supported_truth_individually_excluded": false,
+    "exact_optimum_verified": false,
+    "full_trajectory_NDU_evaluated": false,
+    "new_primal_feasibility_check_performed": false,
+    "original_LP_status": "INCOMPLETE_SINGLE_BASIS_ATTEMPT",
+    "original_primal_failure_overridden": false,
+    "support_is_IIS_or_individually_necessary": false
+  },
+  "original_missing_bytes": {
+    "CHECK.private.json": {
+      "bytes": 974624,
+      "sha256": "fb5a3fbf6899ab1a13d953d11b94d09633adb938c3ce36c2d92bda134c30e74a"
+    },
+    "EXACT_INTERSECTION.private.json": {
+      "bytes": 48507,
+      "sha256": "2f0833f79b170d6fa3f2f3ea28d384e1d94b38c068cd8a252b85acde4a8b59e6"
+    },
+    "SAVED_LOWER_CHECK.private.json": {
+      "bytes": 1108181,
+      "sha256": "453c9456ed98cdbb852bad7e1e007189dec8bae80368e5208fe6ff0f1f059519"
+    }
+  },
+  "derived_metadata_is_not_original_runtime_record": true,
+  "full_rational_original_preserved_privately": true
+}

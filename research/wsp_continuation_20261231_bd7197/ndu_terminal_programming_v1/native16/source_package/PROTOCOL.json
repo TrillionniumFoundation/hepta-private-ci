@@ -1,0 +1,97 @@
+{
+  "schema": "hepta.ndu-terminal-gap16.protocol.v1",
+  "scope": "FINITE_EXACT_NDU_ENDPOINT_ARITHMETIC_NOT_FINANCIAL_KERNEL_ACCEPTANCE",
+  "source_only": true,
+  "scientific_execution_admitted": false,
+  "prior_fixed21_tree": "9f7af159b7a3df8d5d909ca14a5da96e87923fd7",
+  "standard_route": "HIAAgentService -> fresh hia_context -> path artifacts -> hia_candidate -> verify -> emit -> encoding -> Session.evaluate(built,built)",
+  "dual_roles": "Standard hia_evaluate evaluates baseline and candidate; the same artifact is intentionally supplied for arithmetic qualification, not independent scientific replication.",
+  "counts": {
+    "target_compiles": 2,
+    "VM_cases": 32,
+    "native_cases": 32,
+    "VM_batches": 2,
+    "native_batches": 2,
+    "raw_native_backings": 64,
+    "raw_native_backing_bytes": 134910,
+    "status_checks": 64,
+    "immutable_input_hash_checks": 64,
+    "independent_full_output_hash_checks": 64,
+    "VM_native_buffer_parity_checks": 64,
+    "full_child_streams": 8,
+    "arithmetic_reference_reexecutions": 0,
+    "warmup_calls": 0,
+    "repetitions": 1
+  },
+  "workload": {
+    "cases": 16,
+    "valid": 13,
+    "format_reject": 3,
+    "maximum_buffer_bytes": 4096,
+    "input_bytes": [
+      119,
+      120
+    ],
+    "independent_oracles": 16,
+    "arithmetic_reference_calls": 0,
+    "new_models": 0,
+    "optimizer_calls": 0,
+    "old_joint_moment_tests_reexecuted": 0
+  },
+  "resources": {
+    "sdk_context_total_wall_ms": 240000,
+    "max_native_wall_ms": 10000,
+    "context_memory_bytes": 536870912,
+    "owner_success_seconds": 240,
+    "owner_cleanup_seconds": 4,
+    "H_outer_seconds": 245,
+    "worker_CPU_soft_hard_seconds": [
+      200,
+      241
+    ],
+    "owner_CPU_soft_hard_seconds": [
+      5,
+      241
+    ],
+    "worker_virtual_AS_bytes": 4294967296,
+    "task_physical_cgroup_memory_max_bytes": 1073741824,
+    "cpu_quota_percent": 100,
+    "nice_minimum": 15,
+    "file_bytes": 8388608,
+    "total_evidence_bytes": 67108864,
+    "stdout_stderr_each_bytes": 65536,
+    "metadata_internal_seconds": 45,
+    "metadata_H_seconds": 50,
+    "metadata_CPU_seconds": [
+      30,
+      31
+    ],
+    "metadata_AS_bytes": 268435456
+  },
+  "provenance": {
+    "generated_core": "3a5f32c5c4df196a97c541f4fda52416684fc1801fb5c47cda028800294b6c95",
+    "original_helpers": "671d8b2aa779b0eb3e794e567949a519250e72071a8b6568374c57a5f9bae4c8",
+    "fixture_plan": "8db4f55da562d6d6f7c5ab590d64547cdfab0c269f4f4ee7009f972a114aa26d",
+    "oracle_basis": "c1bc0d1310a8f1febc085acd9428a1580abbbe40db0302e64db0eef5b51ad300",
+    "official_compiler_commit": "329f2fa161091262ae6f24bff91256a66047e4f5"
+  },
+  "invariants": [
+    "Original BoundOpenGuard audit inherited directly, no wrapper-depth relaxation",
+    "Reference runner consumes original planned cases; native consumes saved baseline VM official prepared projection",
+    "Candidate VM value/trap/resources must equal baseline; all 16 cases have complete independent output oracles",
+    "Observe existing stable_read returns only; no additional native or buffer read invocation",
+    "64 original native backings / 134910 bytes plus four complete runner objects and eight complete stdout/stderr streams",
+    "Fresh isolated SDK store and context; no hia_adopt, leases, parameter owner, production mutation or old identity reuse",
+    "WNOWAIT then cleanup owned process group while leader held, reap, verify logs/source, final external exit required"
+  ],
+  "failure": "No automatic retry. Preserve full source/control/metadata and entire qualification_once including raw prefixes, SQL/artifacts and original external observations; unknown is not zero execution.",
+  "caveats": [
+    "Endpoint inputs do not identify a financial kernel or a controllable payoff",
+    "Q64 domain is smaller than Python rational input domain",
+    "Native finite cases do not prove universal refinement",
+    "V8 source build is not Node driver execution",
+    "H actual runtime/metadata admission must be fresh"
+  ],
+  "owner_entry": "/home/qian-qi/HeptaRuntimeTasks/wsp-ndu-terminal-gap-bd719729-v1/source/run_supervisor.py",
+  "metadata_entry": "/home/qian-qi/HeptaRuntimeTasks/wsp-ndu-terminal-gap-bd719729-v1/source/prepare_metadata.py"
+}
