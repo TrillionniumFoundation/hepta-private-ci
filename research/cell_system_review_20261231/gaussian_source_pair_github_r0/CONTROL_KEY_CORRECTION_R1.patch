@@ -1,0 +1,11 @@
+--- a/gaussian-live-source-pair-gate.draft.yml
++++ b/gaussian-live-source-pair-gate.draft.yml
+@@ -28,7 +28,7 @@
+     env:
+       PYTHONDONTWRITEBYTECODE: "1"
+       EXPECTED_CONTROL_SHA: ${{ github.event_name == 'push' && github.sha || inputs.expected_control_sha }}
+-      QUALIFICATION_KEY: a77714-gaussian-source-pair-main-r1
++      QUALIFICATION_KEY: a77714-gaussian-live-source-pair-github-r0
+       GIT_OPTIONAL_LOCKS: "0"
+       CARGO_BUILD_JOBS: "2"
+       CARGO_PROFILE_DEV_DEBUG: "0"

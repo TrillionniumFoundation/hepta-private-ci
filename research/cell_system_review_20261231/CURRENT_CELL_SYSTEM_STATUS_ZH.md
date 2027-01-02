@@ -157,6 +157,12 @@ Gaussian 连续历史保管了原 seed→64 次实际状态传递，每一步使
 
 原命令exit0、stdout221 B、stderr0、原pidfd持有并reap、七源及协议前后逐字一致。实际包18成员103373 B已存Library；无新增native、模型、轨迹或owner调用。原helper正常数RNE语义仍是前提，不声称bit replay或任务收益；当前HIA候选保持one-edit，生产多编辑需原owner中的真实计数与逐前缀预算。
 
+### 3.15 Gaussian 原状态与前驱导出：冻结首次 Rust 资格
+
+[来源配对首次资格封套](gaussian_source_pair_github_r0/README_ZH.md)固定生产基线 `f9357e12607725ac29e957b7dc683a20b9009025` 与完整 codex 树 `09685eb4dd9406292e68cfda8b061de6a141f94c`。6 件候选的 4 个完整前身逐字等于已晋升 failure49；2 个新文件此前不存在，3 处模块接线保留故障终态扩展。checkpoint getter 与两个新模块的内容等于原已审候选。
+
+本次推送仅安装一次性资格工作流与冻结封套。计划执行 13 条原命令和 4 个精确结构测试，保管完整测试 ELF、原输出、格式差异及原终态；后续实际结果以这一次原 run 为准。完整 File 重放、独立 witness、真实 predecessor digest、后缀损坏和原 cursor 恢复均有指定用例。该只读 DTO 不修改模型、不迁移 owner，也不启动新的 HIA／native 数值面板；6 件生产文件须等待原资格与实际格式后源码验收。
+
 ## 4. 当前尚在执行或待实测的具体项
 
 | 工作 | 可确认的当前状态 | 闭合条件 |
@@ -166,7 +172,7 @@ Gaussian 连续历史保管了原 seed→64 次实际状态传递，每一步使
 | 宽域含费 ACT | R3 `53272849816` attempt1、原 job、service、child、作业内数值读者与作业外原件读者均通过；8,591 成功＋39 Core 拒绝＋2 extent＋1 alias；完整 8,633 缓冲区与 redzones 均核验 | 固定 hosted-direct 数值／ABI 和该次真实终态已闭合；B3／原生源、生产 typed caller、业务 owner／effect 采用另列，R0/R1/R2 历史失败不变 |
 | F2 真实科学消费者 | 研究消费者真实闭环通过：revision 0→1 采用→2 回滚，12 个冷启动概率实际改变、回滚后完整输出恢复；两次 exact retry 和回滚后迟到 retry 均保持原回执语义，原件及终态已核 | 这一固定研究消费者链已闭合；原生 CellJournal／HIA owner 的真实采用、不同未来任务与全成本独立净收益仍各自待闭合 |
 | 非 Sparse 学习接面 | 一维 hazard prior 已有 402 native、D5 选择器已有 138 native；完整帧 prior 参考 R0 的 7 案／32 拒绝／148 路径／6 反演检查已实际通过；全历史舍入界R1及1443个合法(cursor,E)常数控制已通过 | HIA 迁移原型、完整新模型／ratio 绑定、原 owner 原子安装；独立保持集、真实采用与新任务使用 |
-| Gaussian 当前状态与前驱导出 | 新 Gaussian 专用只读 6 文件候选已完整静审，沿原 File／apply_frame／witness 读取两完整 checkpoint，4 项结构测试已编写；Rust／native 实际执行为 0 | 在真实最新树合并模块接线并运行指定 Rust 资格；公开观察 DTO 不授予迁移或采用权限 |
+| Gaussian 当前状态与前驱导出 | 6 文件最终候选已与实际 failure49 生产源码逐字合并；首次 Rust 资格封套已冻结并随本版推送，13 命令／4 结构用例的原运行结果待核 | 核首次原 run 的完整输出、实际格式后源码、测试 ELF 与终态，再晋升生产路径；公开观察 DTO 不授予迁移或采用权限 |
 | 长期预测与模型迁移 | T64→T128 精确重投影参考通过，容量随历史增长 | 预算明确的 bounded migration、F64 数值资格、HIA 实现及原 owner 冷恢复 |
 | 端到端自主改进 | 局部算子、存储、原生和集成各有进展 | 不同任务实际消费新字节；扣除全部成本后的独立净收益；多代改进器效率证据 |
 

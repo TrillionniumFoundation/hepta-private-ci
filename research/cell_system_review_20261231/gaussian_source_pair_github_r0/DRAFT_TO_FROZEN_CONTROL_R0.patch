@@ -1,0 +1,37 @@
+--- draft/gaussian-live-source-pair-gate.draft.yml
++++ frozen/gaussian-live-source-pair-gate.yml
+@@ -28,7 +28,7 @@
+     env:
+       PYTHONDONTWRITEBYTECODE: "1"
+       EXPECTED_CONTROL_SHA: ${{ github.event_name == 'push' && github.sha || inputs.expected_control_sha }}
+-      QUALIFICATION_KEY: a77714-gaussian-source-pair-main-r1
++      QUALIFICATION_KEY: a77714-gaussian-live-source-pair-github-r0
+       GIT_OPTIONAL_LOCKS: "0"
+       CARGO_BUILD_JOBS: "2"
+       CARGO_PROFILE_DEV_DEBUG: "0"
+@@ -62,7 +62,7 @@
+       - name: Checkout complete fixed production baseline
+         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+         with:
+-          ref: UNBOUND_REVIEWED_PRODUCTION_BASE
++          ref: f9357e12607725ac29e957b7dc683a20b9009025
+           path: source
+           fetch-depth: 1
+           persist-credentials: false
+--- draft/PROTOCOL.draft.json
++++ frozen/PROTOCOL.json
+@@ -1,10 +1,10 @@
+ {
+   "schema": "hepta.gaussian.live-source-pair.github-protocol.r0",
+-  "status": "draft_not_dispatchable_pending_original_failure49_final_source_and_latest_main",
++  "status": "frozen_for_root_review_and_single_execution",
+   "qualification_key": "a77714-gaussian-live-source-pair-github-r0",
+-  "fixed_source_commit": null,
+-  "fixed_codex_tree": null,
+-  "source_capsule_sha256": null,
++  "fixed_source_commit": "f9357e12607725ac29e957b7dc683a20b9009025",
++  "fixed_codex_tree": "09685eb4dd9406292e68cfda8b061de6a141f94c",
++  "source_capsule_sha256": "e180af16880d72fcb3f839486f950bb5e7cce16773c76a8ff573859add14079e",
+   "source_parent_requirement": "Latest root-reviewed production main including original qualified failure49 final; exact three wiring merges retained.",
+   "initial_overlay_count": 6,
+   "full_original_parents": 4,
