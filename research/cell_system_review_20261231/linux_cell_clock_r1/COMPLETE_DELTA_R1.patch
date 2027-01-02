@@ -1,0 +1,387 @@
+--- a/codex-rs/hepta-infer-worker-host/Cargo.toml
++++ b/codex-rs/hepta-infer-worker-host/Cargo.toml
+@@ -27,6 +27,9 @@
+     "tokio/process",
+     "tokio/sync",
+ ]
++
++# Observed Linux clock domain; no worker execution or adoption is issued.
++linux-cell-clock = ["rustix/time"]
+ 
+ [lib]
+ name = "codex_hepta_infer_worker_host"
+--- a/codex-rs/hepta-infer-worker-host/src/lib.rs
++++ b/codex-rs/hepta-infer-worker-host/src/lib.rs
+@@ -6,6 +6,11 @@
+ //! state, infers success from queue acceptance, promotes or releases artifacts.
+ 
+ #![forbid(unsafe_code)]
++
++#[cfg(all(feature = "linux-cell-clock", target_os = "linux"))]
++mod linux_cell_clock;
++#[cfg(all(feature = "linux-cell-clock", target_os = "linux"))]
++pub use linux_cell_clock::LinuxBoottimeCellClockV1;
+ 
+ #[cfg(all(
+     feature = "gaussian-pairwise-worker",
+--- /dev/null
++++ b/codex-rs/hepta-infer-worker-host/src/linux_cell_clock.rs
+@@ -0,0 +1,256 @@
++//! Read-only observation of one Linux boot-time clock domain.
++//!
++//! A domain record is metadata, never a grant or a migration receipt. An owner
++//! must bind it at a new durable starting point before using it for recovery.
++//! Legacy HPTAGC01 time words cannot be upgraded by comparing this record.
++//!
++//! The host must keep this thread in the same namespace during each sample.
++//! The checks before and after sampling are observations, not an atomic guard
++//! against a privileged or reentrant A-to-B-to-A namespace change.
++
++use std::fs::File;
++use std::fs::OpenOptions;
++use std::io::Read;
++use std::os::unix::fs::MetadataExt;
++use std::os::unix::fs::OpenOptionsExt;
++use std::sync::Mutex;
++
++use codex_hepta_neuron::CellExecutionError;
++use codex_hepta_neuron::CellGaussianHostClockV1;
++use rustix::fs::PROC_SUPER_MAGIC;
++use rustix::fs::fstatfs;
++use rustix::time::ClockId;
++use rustix::time::clock_gettime;
++
++const MAGIC: &[u8; 8] = b"HPTACB01";
++const NSFS_MAGIC: u64 = 0x6e73_6673;
++const CURRENT_NAMESPACE: &str = "/proc/thread-self/ns/time";
++const CHILD_NAMESPACE: &str = "/proc/thread-self/ns/time_for_children";
++const OFFSETS: &str = "/proc/thread-self/timens_offsets";
++const BOOT_ID: &str = "/proc/sys/kernel/random/boot_id";
++
++#[derive(Clone, Copy, Debug, Eq, PartialEq)]
++struct Offset {
++    seconds: i64,
++    nanos: u32,
++}
++
++#[derive(Clone, Copy, Debug, Eq, PartialEq)]
++struct Domain {
++    boot: [u8; 16],
++    namespace: [u64; 2],
++    monotonic: Offset,
++    boottime: Offset,
++}
++
++impl Domain {
++    fn record(self) -> [u8; 64] {
++        let mut result = [0; 64];
++        result[..8].copy_from_slice(MAGIC);
++        result[8..24].copy_from_slice(&self.boot);
++        result[24..32].copy_from_slice(&self.namespace[0].to_be_bytes());
++        result[32..40].copy_from_slice(&self.namespace[1].to_be_bytes());
++        result[40..48].copy_from_slice(&self.monotonic.seconds.to_be_bytes());
++        result[48..52].copy_from_slice(&self.monotonic.nanos.to_be_bytes());
++        result[52..60].copy_from_slice(&self.boottime.seconds.to_be_bytes());
++        result[60..64].copy_from_slice(&self.boottime.nanos.to_be_bytes());
++        result
++    }
++}
++
++/// Observes CLOCK_BOOTTIME in the captured kernel boot and time namespace.
++/// Suspend time is included. Equal microsecond samples are returned unchanged.
++/// No observation is advanced artificially to satisfy a Cell frontier.
++///
++/// This object only reads OS state. It neither changes namespaces nor grants
++/// permission to adopt, resume a journal, issue a worker or replace a clock.
++pub struct LinuxBoottimeCellClockV1 {
++    namespace: File,
++    domain: Domain,
++    last: Mutex<Option<u64>>,
++}
++
++impl LinuxBoottimeCellClockV1 {
++    /// Capture a real current domain. Missing or inaccessible domain metadata
++    /// is an error; no fallback to a process-relative Instant is performed.
++    pub fn observe() -> Result<Self, CellExecutionError> {
++        let (namespace, domain) = read_domain()?;
++        Ok(Self {
++            namespace,
++            domain,
++            last: Mutex::new(None),
++        })
++    }
++
++    /// Compare an actual new observation with externally retained metadata.
++    /// The caller must obtain expected from its independently acknowledged
++    /// owner history. Equality itself authenticates no owner or checkpoint.
++    pub fn observe_matching(expected: &[u8; 64]) -> Result<Self, CellExecutionError> {
++        let observed = Self::observe()?;
++        if observed.domain_record() != *expected {
++            return Err(CellExecutionError::OwnerUnavailable);
++        }
++        Ok(observed)
++    }
++
++    /// Canonical Linux/BOOTTIME identity, including both namespace offsets.
++    /// This public metadata record is intentionally not an authority token.
++    pub fn domain_record(&self) -> [u8; 64] {
++        self.domain.record()
++    }
++
++    fn sample_micros(&self) -> Result<u64, CellExecutionError> {
++        let mut last = self.last.lock().map_err(|_| CellExecutionError::OwnerUnavailable)?;
++        if namespace_identity(&self.namespace)? != self.domain.namespace {
++            return Err(CellExecutionError::OwnerUnavailable);
++        }
++        let (_before_file, before) = read_domain()?;
++        if before != self.domain {
++            return Err(CellExecutionError::OwnerUnavailable);
++        }
++        let sample = clock_gettime(ClockId::Boottime);
++        let value = checked_micros(i128::from(sample.tv_sec), i128::from(sample.tv_nsec))?;
++        let (_after_file, after) = read_domain()?;
++        if after != self.domain || last.is_some_and(|previous| value < previous) {
++            return Err(CellExecutionError::OwnerUnavailable);
++        }
++        *last = Some(value);
++        Ok(value)
++    }
++}
++
++impl CellGaussianHostClockV1 for LinuxBoottimeCellClockV1 {
++    fn now_micros(&self) -> Result<u64, CellExecutionError> {
++        self.sample_micros()
++    }
++}
++
++fn checked_micros(seconds: i128, nanos: i128) -> Result<u64, CellExecutionError> {
++    if !(0..1_000_000_000).contains(&nanos) {
++        return Err(CellExecutionError::OwnerUnavailable);
++    }
++    u64::try_from(seconds).ok()
++        .and_then(|seconds| seconds.checked_mul(1_000_000))
++        .and_then(|micros| micros.checked_add((nanos as u64) / 1_000))
++        .filter(|micros| *micros > 0)
++        .ok_or(CellExecutionError::OwnerUnavailable)
++}
++
++fn namespace_identity(file: &File) -> Result<[u64; 2], CellExecutionError> {
++    let filesystem = fstatfs(file).map_err(|_| CellExecutionError::OwnerUnavailable)?;
++    if filesystem.f_type as u64 != NSFS_MAGIC {
++        return Err(CellExecutionError::OwnerUnavailable);
++    }
++    let metadata = file.metadata().map_err(|_| CellExecutionError::OwnerUnavailable)?;
++    if metadata.ino() == 0 {
++        return Err(CellExecutionError::OwnerUnavailable);
++    }
++    Ok([metadata.dev(), metadata.ino()])
++}
++
++fn open_namespace(path: &str) -> Result<File, CellExecutionError> {
++    // These are intentional kernel namespace links. The opened descriptor is
++    // checked against nsfs and held for the lifetime of this observation.
++    File::open(path).map_err(|_| CellExecutionError::OwnerUnavailable)
++}
++
++fn read_proc(path: &str, cap: usize) -> Result<Vec<u8>, CellExecutionError> {
++    let file = OpenOptions::new().read(true)
++        .custom_flags(libc::O_NOFOLLOW | libc::O_CLOEXEC)
++        .open(path).map_err(|_| CellExecutionError::OwnerUnavailable)?;
++    if fstatfs(&file).map_err(|_| CellExecutionError::OwnerUnavailable)?.f_type
++        != PROC_SUPER_MAGIC
++    {
++        return Err(CellExecutionError::OwnerUnavailable);
++    }
++    let mut bytes = Vec::new();
++    file.take((cap + 1) as u64).read_to_end(&mut bytes)
++        .map_err(|_| CellExecutionError::OwnerUnavailable)?;
++    if bytes.len() > cap {
++        return Err(CellExecutionError::OwnerUnavailable);
++    }
++    Ok(bytes)
++}
++
++fn read_domain() -> Result<(File, Domain), CellExecutionError> {
++    let current = open_namespace(CURRENT_NAMESPACE)?;
++    let current_id = namespace_identity(&current)?;
++    let children = open_namespace(CHILD_NAMESPACE)?;
++    if namespace_identity(&children)? != current_id {
++        return Err(CellExecutionError::OwnerUnavailable);
++    }
++    // Linux proc_timens_show_offsets reads time_ns_for_children. Requiring
++    // equality avoids confusing an unshare-created child namespace with the
++    // current thread's clock. A current member also freezes those offsets.
++    let boot = parse_boot_id(&read_proc(BOOT_ID, 64)?)?;
++    let (monotonic, boottime) = parse_offsets(&read_proc(OFFSETS, 4_096)?)?;
++    let current_after = open_namespace(CURRENT_NAMESPACE)?;
++    let children_after = open_namespace(CHILD_NAMESPACE)?;
++    if namespace_identity(&current_after)? != current_id
++        || namespace_identity(&children_after)? != current_id
++    {
++        return Err(CellExecutionError::OwnerUnavailable);
++    }
++    Ok((current, Domain { boot, namespace: current_id, monotonic, boottime }))
++}
++
++fn parse_boot_id(bytes: &[u8]) -> Result<[u8; 16], CellExecutionError> {
++    if bytes.len() != 37 || bytes[36] != b'\n' {
++        return Err(CellExecutionError::OwnerUnavailable);
++    }
++    let mut output = [0; 16];
++    let mut digit = 0;
++    for (index, byte) in bytes[..36].iter().copied().enumerate() {
++        if [8, 13, 18, 23].contains(&index) {
++            if byte != b'-' {
++                return Err(CellExecutionError::OwnerUnavailable);
++            }
++            continue;
++        }
++        let nibble = match byte {
++            b'0'..=b'9' => byte - b'0',
++            b'a'..=b'f' => byte - b'a' + 10,
++            _ => return Err(CellExecutionError::OwnerUnavailable),
++        };
++        output[digit / 2] = (output[digit / 2] << 4) | nibble;
++        digit += 1;
++    }
++    if digit != 32 || output == [0; 16] {
++        return Err(CellExecutionError::OwnerUnavailable);
++    }
++    Ok(output)
++}
++
++fn parse_offsets(bytes: &[u8]) -> Result<(Offset, Offset), CellExecutionError> {
++    if bytes.len() > 4_096 || !bytes.is_ascii() {
++        return Err(CellExecutionError::OwnerUnavailable);
++    }
++    let text = std::str::from_utf8(bytes).map_err(|_| CellExecutionError::OwnerUnavailable)?;
++    let mut monotonic = None;
++    let mut boottime = None;
++    for line in text.lines() {
++        let mut fields = line.split_ascii_whitespace();
++        let name = fields.next().ok_or(CellExecutionError::OwnerUnavailable)?;
++        let seconds = fields.next().ok_or(CellExecutionError::OwnerUnavailable)?
++            .parse::<i64>().map_err(|_| CellExecutionError::OwnerUnavailable)?;
++        let nanos = fields.next().ok_or(CellExecutionError::OwnerUnavailable)?
++            .parse::<u32>().map_err(|_| CellExecutionError::OwnerUnavailable)?;
++        if fields.next().is_some() || nanos >= 1_000_000_000 {
++            return Err(CellExecutionError::OwnerUnavailable);
++        }
++        let destination = match name {
++            "monotonic" => &mut monotonic,
++            "boottime" => &mut boottime,
++            _ => return Err(CellExecutionError::OwnerUnavailable),
++        };
++        if destination.replace(Offset { seconds, nanos }).is_some() {
++            return Err(CellExecutionError::OwnerUnavailable);
++        }
++    }
++    Ok((monotonic.ok_or(CellExecutionError::OwnerUnavailable)?,
++        boottime.ok_or(CellExecutionError::OwnerUnavailable)?))
++}
++
++#[cfg(test)]
++#[path = "linux_cell_clock_tests.rs"]
++mod tests;
+--- /dev/null
++++ b/codex-rs/hepta-infer-worker-host/src/linux_cell_clock_tests.rs
+@@ -0,0 +1,99 @@
++//! Pure field checks and real read-only Linux observations. No setns/unshare,
++//! clock writes, worker dispatch, journal mutation or migration grant occurs.
++
++use super::*;
++use pretty_assertions::assert_eq;
++
++#[test]
++fn offsets_preserve_negative_seconds_and_refuse_ambiguous_domains() {
++    assert_eq!(
++        parse_offsets(b"monotonic -1 500000000\nboottime 2 7\n"),
++        Ok((Offset { seconds: -1, nanos: 500_000_000 }, Offset { seconds: 2, nanos: 7 })),
++    );
++    for raw in [
++        b"monotonic 0 0\nmonotonic 1 0\nboottime 0 0\n".as_slice(),
++        b"monotonic 0 0\n", b"monotonic 0 0\nboottime 0 1000000000\n",
++        b"monotonic 0 0 extra\nboottime 0 0\n",
++        b"monotonic 0 0\nboottime -9223372036854775809 0\n",
++        b"monotonic 0 0\nrealtime 0 0\n", b"monotonic 0 0\nboottime 0 -1\n",
++    ] {
++        assert!(parse_offsets(raw).is_err());
++    }
++}
++
++#[test]
++fn boot_identity_requires_complete_kernel_uuid_bytes() {
++    let expected = [0x12, 0x34, 0x56, 0x78, 0x9a, 0xbc, 0x4d, 0xef,
++        0x81, 0x23, 0x45, 0x67, 0x89, 0xab, 0xcd, 0xef];
++    assert_eq!(parse_boot_id(b"12345678-9abc-4def-8123-456789abcdef\n"), Ok(expected));
++    for raw in [b"12345678-9abc-4def-8123-456789abcdef".as_slice(),
++        b"12345678-9abc-4def-8123-456789abcdef\n\n",
++        b"12345678_9abc-4def-8123-456789abcdef\n",
++        b"12345678-9abc-4def-8123-456789abcdeg\n",
++        b"00000000-0000-0000-0000-000000000000\n"] {
++        assert!(parse_boot_id(raw).is_err());
++    }
++}
++
++#[test]
++fn integer_time_conversion_never_wraps_or_invents_strict_progress() {
++    assert_eq!(checked_micros(1, 1), Ok(1_000_000));
++    assert_eq!(checked_micros(1, 999), Ok(1_000_000));
++    assert_eq!(checked_micros(1, 1_000), Ok(1_000_001));
++    for pair in [(-1, 0), (0, 0), (0, 999), (1, -1), (1, 1_000_000_000), (i128::MAX, 0)] {
++        assert!(checked_micros(pair.0, pair.1).is_err());
++    }
++}
++
++#[test]
++fn canonical_record_distinguishes_boot_namespace_and_both_offsets() {
++    let original = Domain {
++        boot: [1; 16], namespace: [2, 3],
++        monotonic: Offset { seconds: -1, nanos: 5 },
++        boottime: Offset { seconds: 7, nanos: 11 },
++    };
++    let record = original.record();
++    assert_eq!(&record[..8], b"HPTACB01");
++    let mut changes = [original; 7];
++    changes[0].boot[15] ^= 1;
++    changes[1].namespace[0] += 1;
++    changes[2].namespace[1] += 1;
++    changes[3].monotonic.seconds += 1;
++    changes[4].monotonic.nanos += 1;
++    changes[5].boottime.seconds += 1;
++    changes[6].boottime.nanos += 1;
++    for changed in changes {
++        assert_ne!(changed.record(), record);
++    }
++}
++
++#[test]
++fn ordinary_file_cannot_supply_namespace_or_proc_identity() -> Result<(), Box<dyn std::error::Error>> {
++    let file = tempfile::NamedTempFile::new()?;
++    assert!(namespace_identity(file.as_file()).is_err());
++    assert!(read_proc(file.path().to_str().ok_or("non-UTF8 temp path")?, 64).is_err());
++    Ok(())
++}
++
++#[test]
++fn actual_linux_domain_is_stable_across_independent_observers() -> Result<(), Box<dyn std::error::Error>> {
++    let first = LinuxBoottimeCellClockV1::observe()?;
++    let before = first.now_micros()?;
++    let second = LinuxBoottimeCellClockV1::observe_matching(&first.domain_record())?;
++    let middle = second.now_micros()?;
++    let after = first.now_micros()?;
++    assert_eq!(first.domain_record(), second.domain_record());
++    assert!(before <= middle && middle <= after);
++    Ok(())
++}
++
++#[test]
++fn actual_observer_refuses_a_different_retained_boot_or_namespace() -> Result<(), Box<dyn std::error::Error>> {
++    let observed = LinuxBoottimeCellClockV1::observe()?;
++    for offset in [8, 24, 32, 40, 48, 52, 60] {
++        let mut altered = observed.domain_record();
++        altered[offset] ^= 1;
++        assert!(LinuxBoottimeCellClockV1::observe_matching(&altered).is_err());
++    }
++    Ok(())
++}

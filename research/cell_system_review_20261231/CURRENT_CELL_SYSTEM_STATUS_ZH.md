@@ -1,6 +1,6 @@
 # Hepta Cell 系统：当前实现、研究判断与下一闭合点
 
-**会话日期：2026-12-31，America/New_York。** GitHub 与原执行记录的 UTC 时间保留，部分原件为 2027-01-02。本文维护当前状态，完整历史留在 Git。Gaussian 43件及 failure49 实际17件生产变化已合入；ACT R3 hosted-direct数值及保存件通过。source-pair 修订R1原run `53288079198` 已通过13原命令及4精确测试，完整保存件reader完成59,671项检查；实际格式后六源已接受为组合门的输入。19源组合原run `53294976242`／attempt1已随提交d3f17b4a启动首次25项结构资格，首次状态queued，尚未晋升生产。prior reference R1原run `53287665678` 失败于父目录初始化，且暴露失败终态清理缺口；原件完整保管，R2最小修订已独立审阅并随本版启动reference-only原执行。ACT准备新增相同清理修复与双B3存储预算修订。详见3.19至3.24；native prior接受仍false。
+**会话日期：2026-12-31，America/New_York。** GitHub 与原执行记录的 UTC 时间保留，部分原件为 2027-01-02。本文维护当前状态，完整历史留在 Git。Gaussian 43件及 failure49 实际17件生产变化已合入；ACT R3 hosted-direct 数值及保存件通过。19源组合原run `53294976242`／attempt1的13命令、25精确测试与完整保存件独立复核已通过，本版纳入实际格式化后的19份生产源码。prior reference R2原run `53295324661`已成功，51标准参考结果正作独立保存件接受；native接受仍false。ACT preparation-only 已随提交 `fdfff2da823549ec86fc0f7765e8daddda47caba` 激活原run `53298011884`，首次状态queued。谱系A/B1/B2/C1/C2已形成37源候选，真实Linux时钟域四源候选已落实独立审阅；二者尚未获得Rust执行资格。
 
 ## 1. 三个核心判断
 
@@ -223,6 +223,20 @@ Gaussian lineage A包含9候选／5完整父像，记录root/current模型、观
 
 ACT准备沿实际f935父像合并保持23唯一路径。首次准备前同步修复失败清理E；另外完整读取旧193+2模块的2368件产品发现，两B3 raw加清单需508,494,671 B，确定超过原256 MiB。准备专用raw上限修订为512 MiB；archive ZIP仍256 MiB、总体evidence仍512 MiB、工作树4 GiB不变，raw/archive分别实际检查。正式单B3原256 MiB门保持。这是原产品只读测量，不是新B3构建或正式8676调用资格。
 
+### 3.25 19源实际资格、固定算术证明与时钟域
+
+[组合19实际验收](gaussian_prior_featureless19_qualified_r0/COMBINED19_ACTUAL_QUALIFICATION_R0_ZH.md)核验了原17个GitHub步骤、13命令及25个精确测试。完整清单584条，过滤558、ignored1；125原artifact成员与23,161,400 B测试ELF均完整保存。58,207→58,219源码清单中，58,200非overlay身份不变。最终314,701 B capsule 的SHA256为 `1ac18396ab5a25eba393343d43e6882136f3be6c0541575817af316b1c616244`，生产使用实际末态。独立reader R2退出0，6.506秒；R0/R1两次读者作者拒绝保留，没有重复原测试。新增12、修改7源。
+
+[固定RNE证明](gaussian_helper_rne_proof_r0/RNE_HELPER_PROOF_R0_ZH.md)及[根端复核](gaussian_helper_rne_proof_r0/RNE_ROOT_MATHEMATICAL_REVIEW_R0_ZH.md)闭合固定正数调用域的helper舍入前提。精确中间结果的范围覆盖 `2^-998` 至 `2^40`；计入保存补数字的真实偏差，metadata相对误差严格小于 `2^-48`。以精确补数为参照的 `K_t=5t-1` 与保存补数字参照下的旧 `4t-1` 界分开使用。没有新增数值调用，也没有把该结果扩大为整个机器码后端的证明。
+
+[时钟域合同](linux_cell_clock_r1/CLOCK_DOMAIN_CONTRACT_R0_ZH.md)指出：旧checkpoint的u64时间字没有域记录，无法单独识别跨boot/跨namespace的真实间隔。新增opt-in四源候选读取实际CLOCK_BOOTTIME，绑定boot UUID、持有的namespace描述符及两组offset，保留相等微秒，不人为加一。Linux offsets读取的是time_for_children，因此当前版本要求其与真实current namespace一致。七项测试已编写，Rust0；模块明确受控host期间不得A→B→A切换的前提。该metadata接口不签发writer，旧HPTAGC01不自动补域。
+
+### 3.26 ACT准备与谱系组合的实际状态
+
+ACT准备包经根端完整66路径字节和Git身份核对，61文本远端逐字回读、5binary完整transport与提交对象一致；生产源码树未变。新增清理分支只识别同一原失败终态用于关闭原服务，保持成功判断不变。双B3 raw+manifest上限512MiB、ZIP256MiB、整份evidence512MiB；这是明确的准备流程预算，正式单B3原256MiB不变。原2368产品的双份大小508,494,671 B已读回核算，未来194模块实际产物仍待测。
+
+谱系组合为37候选路径（15修改、22新增）和27个已编写测试；包含完整E/root/origin、Unissued单目标genesis、区分观测前驱与迁移来源的读取，以及tag11/HPTAGF02的原source fence。根端已完整审阅各层差分；文本合成检查通过。该组合正显式吸收19源实际格式末态；其Rust/native执行均为0，Unissued仍不能续写。
+
 ## 4. 当前尚在执行或待实测的具体项
 
 | 工作 | 可确认的当前状态 | 闭合条件 |
@@ -231,9 +245,10 @@ ACT准备沿实际f935父像合并保持23唯一路径。首次准备前同步�
 | Gaussian 失败终态扩展 | 原run `53272484401` attempt1成功，34精确测试+4注册、19命令、193+2正式模块及本次B1/B2/B3通过；完整原件与唯一独立reader已核，实际17路径合入生产 | 固定失败终态接线已闭合：真实wait和时钟、原journal tag9、完整旧checkpoint、未知成本None、持久化后释放；自然OOM、主机冷恢复及逃逸隔离不在这次资格内 |
 | 宽域含费 ACT | R3 `53272849816` attempt1、原 job、service、child、作业内数值读者与作业外原件读者均通过；8,591 成功＋39 Core 拒绝＋2 extent＋1 alias；完整 8,633 缓冲区与 redzones 均核验 | 固定 hosted-direct 数值／ABI 和该次真实终态已闭合；B3／原生源、生产 typed caller、业务 owner／effect 采用另列，R0/R1/R2 历史失败不变 |
 | F2 真实科学消费者 | 研究消费者真实闭环通过：revision 0→1 采用→2 回滚，12 个冷启动概率实际改变、回滚后完整输出恢复；两次 exact retry 和回滚后迟到 retry 均保持原回执语义，原件及终态已核 | 这一固定研究消费者链已闭合；原生 CellJournal／HIA owner 的真实采用、不同未来任务与全成本独立净收益仍各自待闭合 |
-| 非 Sparse 学习接面 | 一维 hazard prior 已有 402 native、D5 选择器已有 138 native；完整帧 prior 参考 R0 的 7 案／32 拒绝／148 路径／6 反演检查已实际通过；全历史舍入界R1及1443个合法(cursor,E)常数控制已通过 | 78-call数值资格及七源typed首次Rust执行；专用Gaussian fence／单目标genesis／route交接；独立保持集、真实采用与新任务使用 |
-| Gaussian 当前状态与前驱导出 | 原R0导入失败保留；R1原run53288079198／attempt1已成功，13命令／4选择测试／59,671独立保存件检查完成，实际格式后6源与4父像已核 | 固定六源结构资格已闭合，19源组合25项首次资格随本版启动；完整产物接受后再判断生产合入。公开DTO不授予采用权限 |
-| Gaussian prior参考与单目标迁移 | 原reference R1失败已完整保管，目录初始化和失败清理两个原因已定位；lineage A完整审阅，B1/B2继续 | R2参考原结果接受，再执行78-call数值资格；可信selection／clock、单目标冷恢复与原owner路由交接分别闭合 |
+| 非 Sparse 学习接面 | 一维 hazard prior 已有 402 native、D5 选择器已有 138 native；完整帧 prior 参考 R0 的 7 案／32 拒绝／148 路径／6 反演检查已实际通过；全历史舍入界R1及1443个合法(cursor,E)常数控制已通过 | typed与source fence在19源组合中的首次Rust资格已通过；继续78-call数值资格、真实参数改动native接面、单目标genesis／route交接及新任务净收益 |
+| Gaussian 当前状态与前驱导出 | 原R0导入失败保留；R1原run53288079198／attempt1已成功，13命令／4选择测试／59,671独立保存件检查完成，实际格式后6源与4父像已核 | 六源及19源组合的固定结构资格均已接受；实际19源末态随本版纳入生产。公开DTO不授予采用权限 |
+| Gaussian prior参考与单目标迁移 | 原reference R1失败保留；R2原次成功，51参考结果正作独立接受；谱系A/B1/B2/C1/C2的37源候选已形成 | 完成R2保存件接受，再执行78-call数值资格；37源Rust回归、可信selection／clock、单目标冷恢复与原owner路由交接分别闭合 |
+| Linux真实时钟域 | 四源/两父像、七测试已编写；独立源码审阅与文本合成检查通过，Rust0 | host feature构建、七测试、Bazel锁门；新起点同owner/witness绑定；跨boot显式epoch-cut |
 | 长期预测与模型迁移 | T64→T128 精确重投影参考通过，容量随历史增长 | 预算明确的 bounded migration、F64 数值资格、HIA 实现及原 owner 冷恢复 |
 | 端到端自主改进 | 局部算子、存储、原生和集成各有进展 | 不同任务实际消费新字节；扣除全部成本后的独立净收益；多代改进器效率证据 |
 

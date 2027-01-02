@@ -1,0 +1,68 @@
+{
+  "schema": "hepta.gaussian.fixed-helper-rne.proof-scope.r0",
+  "scope": "Source and mathematical audit only; not machine-checked theorem proving or execution qualification",
+  "fixed_gaussian_core": {
+    "git_blob": "4c21386b491a3f01dbed257f515b604cd71a163c",
+    "bytes": 68108,
+    "sha256": "522c41deeb3846e587ccc004b846cc3a1fcbfd97d794b6d45b45146002c564f4"
+  },
+  "fixed_prior_core": {
+    "git_blob": "44e83c6b1d1ce78e4edf05e9810537a7901f6cf3",
+    "bytes": 62809,
+    "sha256": "6f6b4d84bd01bfda69a81ae510f16760b555b2dd39d61cce921502df711053c4"
+  },
+  "official_integer_semantics_revision": "dc7c2d68440cc030426054e19665b6f20a85290a",
+  "proved_under_declared_integer_and_control_semantics": [
+    "Round-to-odd shrjam composition and RNE extraction for retained scale k >= 2",
+    "Positive-normal input add64 and mul64 return exact finite binary64 RNE, with the covered pack64 subnormal boundary",
+    "Model-validation complement add64(1,-x) for 2^-11 <= x <= 1-2^-11",
+    "gp_div_normal returns exact RNE if the quotient rounds to positive normal; otherwise the specified zero sentinel, including the E=0 minimum-normal tie",
+    "Actual guarded seed/step/one-edit floating-point operation results are between 2^-998 and 2^40; no relative-u argument is obtained solely from a normal rounded output",
+    "Fixed 2178-leaf pairwise tree has at most 12 rounding levels and relative sum error <= gamma_12",
+    "Fixed-word one-edit conditional/predictive metadata relative to the exact raw-lift denominator D_S has strict relative error < 2^-48",
+    "Fresh Gaussian seed-to-step projective factors K0=2, K1=4, Kt=5t-1 with actual common normalizers retained",
+    "One-edit local projective factor exponents 2 for actual saved ratio, 3 for the rounded-product ratio baseline"
+  ],
+  "not_claimed": [
+    "All mixed-sign, NaN, infinity, or subnormal-input cases of add64/mul64",
+    "General subnormal-output gp_div_normal",
+    "A compiler/B3/x64 refinement proof",
+    "New parser, compilation, VM, native, reference, numerical sampling, or mathematical control execution",
+    "History authentication, currentness, model adoption, worker/OOM recovery, owner authority, or business effect",
+    "Bitwise equivalence to a fresh native replay or an unrounded-prior baseline",
+    "Promotion of a finite prior or Gaussian execution qualification"
+  ],
+  "important_boundary": {
+    "witness_a_hex": "001fffffffffffff",
+    "witness_b_hex": "4000000000000000",
+    "exact_quotient": "2^-1022 - 2^-1075",
+    "correct_result_hex": "0010000000000000",
+    "relative_error": "u/(1-u) > u",
+    "execution": "not rerun; exact analytic witness already known"
+  },
+  "local_scope_constants": {
+    "u": "2^-53",
+    "smallest_exact_result": "2^-998",
+    "largest_exact_result": "2^40",
+    "minimum_normal_margin_exponent_bits": 24,
+    "metadata_relative_error_strict": "2^-48",
+    "sum_error": "gamma_12=12u/(1-12u)"
+  },
+  "source_integrity_check": {
+    "result": "STATIC_SOURCE_AUDIT_R0.json",
+    "status": "PASS_SOURCE_IDENTITY_ONLY",
+    "checks": 128
+  },
+  "counts_this_audit": {
+    "candidate_import": 0,
+    "official_parse": 0,
+    "compile": 0,
+    "vm": 0,
+    "native": 0,
+    "reference": 0,
+    "numeric_sampling": 0,
+    "mathematical_control": 0,
+    "owner": 0
+  },
+  "candidate_mutations": 0
+}
