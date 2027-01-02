@@ -1,0 +1,142 @@
+{
+  "schema": "hepta.hcsn.phase-v5-saved-review.v1",
+  "mode": "independent read-only parse of existing JUnit and raw stderr",
+  "new_model_calls": 0,
+  "new_rust_tests": 0,
+  "summary_sha256": "0413a47a5abf486e41b77a182a3f88ebfa2f3c04ded214f5f53c9f0895ea5e34",
+  "summary": {
+    "attempts_observed_across_gates": 578,
+    "complete_original_protocol_including_preserved_safe3": true,
+    "end_utc": "2027-01-01T13:18:18.820406+00:00",
+    "execution_freeze_sha256": "ddc526298a0c62fda0783a8bb045717d7abec1c9894a0593b3a46d43dd935038",
+    "fix_or_fmt_executed": false,
+    "independent_fixture_cases": 179,
+    "logical_testcases_executed_across_gates": 578,
+    "preserved_prefix": {
+      "audit_sha256": "3390d6257b8ad37cca7bae7a2c1036783bbd1d94c7e704158e1fc5e77035bb37",
+      "original_envelope": "failed_recorder_preserved",
+      "safe3_attempts": 3,
+      "safe3_logical_tests": 3,
+      "safe3_retries": 0
+    },
+    "prior_failed_attempts_across_gates": 0,
+    "retry_accounting_scope": "New continuation gates only; preserved safe3 separately reports 3 tests/3 attempts/0 retries; repeated fixtures are not independent new samples",
+    "scientific_resampling": false,
+    "source_head": "8ca96bf8775de687119378c6918307008a638b19",
+    "start_utc": "2027-01-01T13:16:30.094774+00:00",
+    "status": "passed",
+    "steps": [
+      {
+        "attempts_observed": 5,
+        "elapsed_seconds": 22.500108412001282,
+        "end_utc": "2027-01-01T13:17:12.265245+00:00",
+        "exit_code": 0,
+        "junit_status": "passed",
+        "launch_error": null,
+        "logical_testcases_executed": 5,
+        "logical_testcases_reported": 5,
+        "name": "neuron-targeted",
+        "passing_testcases": 5,
+        "prior_failed_attempts": 0,
+        "status": "passed"
+      },
+      {
+        "attempts_observed": 559,
+        "elapsed_seconds": 12.191019024001434,
+        "end_utc": "2027-01-01T13:17:29.910843+00:00",
+        "exit_code": 0,
+        "junit_status": "passed",
+        "launch_error": null,
+        "logical_testcases_executed": 559,
+        "logical_testcases_reported": 559,
+        "name": "neuron-full",
+        "passing_testcases": 559,
+        "prior_failed_attempts": 0,
+        "status": "passed"
+      },
+      {
+        "attempts_observed": 14,
+        "elapsed_seconds": 15.581779549000203,
+        "end_utc": "2027-01-01T13:17:55.440618+00:00",
+        "exit_code": 0,
+        "junit_status": "passed",
+        "launch_error": null,
+        "logical_testcases_executed": 14,
+        "logical_testcases_reported": 14,
+        "name": "default-phase",
+        "passing_testcases": 14,
+        "prior_failed_attempts": 0,
+        "status": "passed"
+      }
+    ]
+  },
+  "archive": {
+    "name": "RAW_LOGS_JUNIT_BITS_OWNERS_V5.tar.gz",
+    "bytes": 1083210,
+    "sha256": "52cbaeda9164c1f038e487c7e7ff0551e8fdb51a1862a96c7ac30343c4a52db1"
+  },
+  "stages": [
+    {
+      "stage": "02-neuron-targeted",
+      "command_result": {
+        "elapsed_seconds": 22.500108412001282,
+        "end_utc": "2027-01-01T13:17:12.265245+00:00",
+        "exit_code": 0,
+        "launch_error": null
+      },
+      "junit_testcases": 5,
+      "junit_passes": 5,
+      "retry_elements": 0,
+      "raw_summary_lines": [
+        "     Summary [   0.529s] 5 tests run: 5 passed, 555 skipped"
+      ],
+      "sha256": {
+        "junit.xml": "b111604cec28cbba9ea638ea1165a4a1e577107120bd86bc11723401946de750",
+        "stderr.bin": "07e696a239ba53bb3458878a9099b0331c6f679d3cff04f98e73f1813257c98b",
+        "command_result.json": "59be7d51fba28a5cc0ceca0ec0551dc2f7db454566f9361fa94b11342477a53a"
+      }
+    },
+    {
+      "stage": "03-neuron-full",
+      "command_result": {
+        "elapsed_seconds": 12.191019024001434,
+        "end_utc": "2027-01-01T13:17:29.910843+00:00",
+        "exit_code": 0,
+        "launch_error": null
+      },
+      "junit_testcases": 559,
+      "junit_passes": 559,
+      "retry_elements": 0,
+      "raw_summary_lines": [
+        "     Summary [  10.464s] 559 tests run: 559 passed, 1 skipped"
+      ],
+      "sha256": {
+        "junit.xml": "f4bb3c8c9875d3113ce59a8b8e59c7ba18b74d31e4e8ce6d5fb42693dd91eeba",
+        "stderr.bin": "cb8e05e6ec250e8c786534583507d32262f680b74739de339dc1cead1694b83b",
+        "command_result.json": "561e2b01309e61879024550f01ff30562054ff5d626d51b2b973a4a7216cad26"
+      }
+    },
+    {
+      "stage": "04-default-phase",
+      "command_result": {
+        "elapsed_seconds": 15.581779549000203,
+        "end_utc": "2027-01-01T13:17:55.440618+00:00",
+        "exit_code": 0,
+        "launch_error": null
+      },
+      "junit_testcases": 14,
+      "junit_passes": 14,
+      "retry_elements": 0,
+      "raw_summary_lines": [
+        "     Summary [   0.298s] 14 tests run: 14 passed, 505 skipped"
+      ],
+      "sha256": {
+        "junit.xml": "08037c6bd8065cdc44bfe92c2696c6d394a099bfe717ecc459341b887b00e386",
+        "stderr.bin": "c6456e77e5b4ce5bf8300a4db08dece606804bee27a9003818ea92ce9c89b21d",
+        "command_result.json": "18870d419a28ed9860f8c6609e51da33c7bcb311e41e8dc78627ba0bc3c65e74"
+      }
+    }
+  ],
+  "does_not_close_five_crate_B6": true,
+  "does_not_requalify_formatted_or_merged_main": true
+}

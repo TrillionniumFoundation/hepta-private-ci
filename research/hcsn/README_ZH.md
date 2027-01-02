@@ -1,118 +1,63 @@
 # HCSN 统一研究入口
 
-本入口按可复用能力组织来源，历史快照保留自己的模型、源码身份与结果。最初b648基线、273命名分支与185模块清单继续保留；后续[8774→7ef固定增量审计](audit_snapshot_8774_7ef/README_ZH.md)和[当前blocker台账](BLOCKER_REGISTRY_20270101_ZH.md)分别记录范围，不能把树清点当作全部源码或证明的语义审阅。
+当前研发组合为：**完整首达／reset／确定不应期动力、充分 belief 与事实程序状态、面向同一任务费用的控制层、既有 Cell owner 与 HIA 数值后端**。可解耦合 FBSDE 是该控制层的一种已有构造；本仓以同信息、同动作、同终点和同实际费用检验实现与任务收益。
 
-## 当前状态入口
+本次入口整理固定读取 `8403ecd72bcc57559ac3b1a6cea24184d46dd1c1`。该时点 `tools/hcsn` 顶层共 **207 个目录、6 个文件**。目录清点、源码审阅、证明、有限数值资格、原生执行和实际业务采用分别记录。本轮另外覆盖41个可见仓的索引、33份实际消费者源码/规范；[完整重构审计](audit_fbsde_20270101_ee51/AUDIT_ZH.md)记录范围与结论。当前状态以[机器台账](BLOCKER_REGISTRY_20270101.json)和[精简 blocker 表](BLOCKER_REGISTRY_20270101_ZH.md)为准。
 
-[机器台账](BLOCKER_REGISTRY_20270101.json)统一记录已闭合工作包、剩余接口、真实失败与UNKNOWN。R19 v4本地726项、独审20项通过；v3原724项和v4原726项Colab资格均已实际回取并确认原自有资源释放。phase弱误差/释放反例补件和Source02原managed V8固定域资格也已执行并发布，不继承为通用编译器或真实任务收益。
+[207模块进度](audit_fbsde_20270101_ee51/MODULE_PROGRESS_207_ZH.md)有152个模块的进度内容审阅（143全文报告模块、9个JSON进度字段模块）；原55个目录已另完成[限定主入口补审](audit_fbsde_20270101_ee51/source_supplement_55/MODULE_PROGRESS_SUPPLEMENT_55_ZH.md)，55份主源475,011字节加12份关联报告；这使207目录均有明确进度/实现审阅条目，审阅深度仍分层。205份来源4,283,234字节全部核blob。完整[research元数据](audit_fbsde_20270101_ee51/research_tree/RESEARCH_TREE_COMPLETION_ZH.md)有38,997条目、6,529目录树路径核对；[57研究线概览](audit_fbsde_20270101_ee51/research_overview/DIRECTORY_OVERVIEW_57_ZH.md)初轮74份来源的正文/选段范围分列；其5个无顶层入口目录已另以[47份子包/源码材料](audit_fbsde_20270101_ee51/research_supplement_5/DIRECTORY_SUPPLEMENT_5_ZH.md)补审，57条研究线均有明确的内容范围。
 
-并发主干已保留连续先验T64长结构流Colab结果、Core v9计数核实际构建、57源Rust组合门真实失败，以及四相位belief同一6000条任务的Python/HIA两条实际路径。旧arbitrary-prior v3仍为RECONCILIATION_REQUIRED/unknown，新任务成功不覆盖旧请求。精确读取时的main和blob见[读取回执](CONSOLIDATION_READ_RECEIPTS_20270101.json)。
+## 当前推进：固定对偶参数的共享预算反馈
 
-新的[有界多通道整数赔率构造](../../tools/hcsn/multi_observation_integer_odds_20270101/EXECUTION_RESULT_ZH.md)已在Colab通过18任务、21,673独立精确系统、750检查及三个冷进程恢复；源码与H/M自动构造有独立身份。[公开跨仓新快照](cross_repo_public_snapshot_20270101/README_ZH.md)完整覆盖14个默认分支树，语义阅读另计。
+[固定预算反馈](../../tools/hcsn/stateful_linear_operator_20261231_r19/fixed_budget_feedback_20270101/README_ZH.md)已经实现并取得本地/Colab有限资格：每后端2129检查，335候选入口含320成功、15预期拒绝，6次起点拟合含3成功、3预期拒绝。最多4个cell、4096个完整联合计数状态，首轮实际最大网格81。源码5b068d19、资格710693ab；原云产物完整回收，自有资源释放已确认。
 
-已完成费用区域、预定时钟、单细胞控制及发放率编辑的独立资格，见下方规范入口。各项保留自己的冻结依赖、原始结果与运行地点；最新主干依赖的改动需要另行核验，历史资格不会自动转移。三组此前仅在分支中的事件/辨识成果也已逐件整合到 main。
+执行保留根绝对终点、实际存储的固定dual、历史计数和跨cell费用；起点求解与后续执行分开，条件风险可超过起点上限。输出惩罚价值V、原费用J、风险q、导数、动作和Z。
 
-## 2027-01-01 补充：直接赋权的相位 belief 与干细胞组合架构
+[完整物理核](../../tools/hcsn/stateful_linear_operator_20261231_r19/fixed_budget_feedback_20270101/full_state_kernel_20270101/README_ZH.md)的Colab科学结果为44,273检查、14,735候选调用全部成功，覆盖固定三面板的多事件、年龄/reset原子与原目标组合。源码归档b892c654、已回收结果64bea0bc。15件云产物中11件核验取回：9件公开科学产物、2件私有attestation，stdout/stderr另计；三份云源副本及主npz未取回。原runtime核查NOT_FOUND，本任务无release回执；本地历史原件缺口也按结果目录保留。
 
-[新审计与实验入口](20270101_phase_type_stem/README_ZH.md)将共享多尺度 HCSN、非衰减事实／程序、完整 belief 与带类型角色组合为干细胞研发路线。固定 `7ef551bb` 的结构清点为 199 个 HCSN 模块、4,209 个文件；这与下文旧基线的清点分别保留。
-
-本次新四相组件直接写入 25 个 F32 元素，完成两批共 12,000 条不同的已知律轨迹、独立 `expm` 基准、真实反向权重和状态／时间消融。HIA 同轨迹重放不额外计样本；v2 最大原生误差为 `3.44e-15`。13 项模型测试通过，完整失败边界、修复、参数及逐轨迹记录保留。有限17-F32 Phase Rust CellKernel/typed journal、同模型shadow clone、完整HIA数值步及固定d10+V2新进程恢复已有独立资格。全连续模型族的正式kernel、真实HIA-owner准入、不同参数分化、原始多模态编码解码、设备任务与自主权重采用仍需分别完成。
-
-本次索引另补七项后继资格，原19包和失败/UNKNOWN不改写。503、506、完整HIA424调用及本轮507分别绑定独立源码；两套并发507不相加，格式后及互补整合main不冒称新gate。B2初始释放修复仍不解决全部微小有效时窗精度，B4代码采用不等于业务owner，详见[独立后继范围](BLOCKER_REGISTRY_20270101_ZH.md)。
-
-新增两项独立范围：[R19精确E与逐层余时](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/9a87f663968c4e137cf6de5ce6df21fd2d4408c2/tools/hcsn/stateful_linear_operator_20261231_r19/exact_elapsed_20270101/README_ZH.md)在9a87f663通过16配置820检查，修复已核初始20%和第二层正余时丢失，未关闭全域误差；[Phase同滤波器forecast owner](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/bbb9e0baf08b65643442136f7ff8ae73a958d51d/codex-rs/hepta-neuron/src/cell_journal_phase_forecast.rs)生产bbb9e0ba／[测试8e5390d2](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/8e5390d23fde8261f67c2dddbd7ead86122358da/codex-rs/hepta-neuron/src/cell_phase_forecast_tests.rs)保持17 F32，以H=0/1.6秒得到真实决定a/b，同H异标签对照相同。真实V2定向4、全包512过/1 skip，fix/fmt exit0；格式后未重测，[完整证据4b71869d](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/4b71869dc6d1f85105c24d0765db408c86e28aad/research/hcsn/20270101_phase_type_stem/evidence/rust_phase_forecast_v1/README_ZH.md)已发布。仅预测目标分化闭合，异权重滤波迁移和正式准入仍开放；原26包与失败保持。
-
-## 研究判断
-
-保留首达、reset、完整状态与物理时钟；在明确观察律、动作、费用和终止条件的子问题中增加解析控制或 FBSDE。现有证据不支持用一个预设处处可解的耦合 FBSDE 替换全部 HCSN。已知独立被动物理、有限计数势与匹配二次能量费用提供了可解析耦合控制子族；参数辨识、控制求解和真实任务收益各有验收条件。完整数学判断见 [FBSDE 重构审查](../hcsn_fbsde_review_20261231/FBSDE_RECONSTRUCTION_REVIEW_ZH.md)。
+[动作约束补件](../../tools/hcsn/stateful_linear_operator_20261231_r19/fixed_budget_feedback_20270101/ACTUATOR_CONSTRAINT_EXTENSION_ZH.md)已发布a609fb85，给出受限投影、Cole–Hopf剩余项与沿实际策略律的费用差。它是数学增量，未新增设备或科学运行。
 
 ## 规范能力入口
 
-| 入口 | 已有证据与范围 |
-|---|---|
-| [首达、重置、物理不应期](../../tools/hcsn/first_passage_refractory_20261230_r2/THEOREM_ZH.md) | 保留活动距离与年龄状态，不随意改变物理等待 |
-| [连续金融反馈](../../tools/hcsn/financial_feedback_field_20261230_r4/RESULTS_ZH.md) | 固定物理模型与误差范围 |
-| [两 cell 稳态耦合](../../tools/hcsn/coupled_stationary_field_20261230_r9/ACTUAL_RESULTS_ZH.md) | 保持盒与收缩条件；不是任意随机网络 |
-| [rate/Fano 参数生成](../../tools/hcsn/joint_rate_fano_newton_completion_20261231_ed6d/README_ZH.md) | 42 原文件已整合；实际 F64/F32 结果与失败历史保留 |
-| [时钟形状、五矩字段](../../tools/hcsn/clock_shape_operator_20261231_r15/financial_v1/results_colab/RESULTS_ZH.md) | 原 Colab 13/13 检查、18/18 字段；不等于语义任务资格 |
-| [状态时钟首达变换](../../tools/hcsn/state_clock_transform_20261231_r17/JOINT_TRANSFORM_ZH.md) | 特殊函数表示与数值求值分开 |
-| [活动/年龄 resolvent](../../tools/hcsn/stateful_resolvent_20261231_r18/NUMERICAL_REFERENCE_ZH.md) | 本轮正核参考、大距离修复、独立 BVP 与 Colab |
-| [确定时刻完整状态R19](../../tools/hcsn/stateful_linear_operator_20261231_r19/TRANSIENT_REFERENCE_ZH.md) | v4本地726项、独审20项；v3/v4 Colab分别724/726项及释放；严格全域误差仍开放 |
-| [确定年龄/phase误差](../../tools/hcsn/stateful_linear_operator_20261231_r19/refractory_phase_reference/README_ZH.md) | 明确读出域弱界、540查询及释放反例；随机等待不等于确定h |
-| [固定多观测H/M](../hcsn_multi_observation_parameter_field_20261231/fixed_profile_reference/README.md) | 原源码3头27行117Q、729独立dense参考；候选策略求解0 |
-| [通用整数赔率多通道](../../tools/hcsn/multi_observation_integer_odds_20270101/README_ZH.md) | 自动包络/策略/H/M；18任务、129行543Q、750检查、三个真实冷进程；同任务资源释放 |
-| [费用区域准入](../../tools/hcsn/multi_observation_integer_odds_20270101/cost_region_v1/RUN_ZH.md) | Colab 127项、53返回和11预定拒绝；固定包络内精确区域及并列选择 |
-| [预定分段时钟](../../tools/hcsn/stateful_linear_operator_20261231_r19/scheduled_clock_20270101/RUN_ZH.md) | Colab 25案3300项；保留原48/96参考收敛误差及门限 |
-| [单细胞解析控制](../../tools/hcsn/stateful_linear_operator_20261231_r19/entropy_control_20270101/RUN_ZH.md) | 本地34案3265项，含稀有存活与微小费用；冻结物理/费用模型 |
-| [解析发放率编辑](../../tools/hcsn/stateful_linear_operator_20261231_r19/rate_edit_20270101/RUN_ZH.md) | 本地753项，13编辑提议及8灵敏度案；实际F64参数重评，尚无owner写回 |
-| [非退化FBSDE辨识边界](../pft_stable_transport_20261230_9712/nondegenerate_fbsde_identifiability_v1/THEORY_V1_ZH.md) | 显式解与唯一性；有限时点观测仍可不辨识完整参数函数 |
-| [确定性单事件代数](../pft_stable_transport_20261230_9712/hcsn_single_event_v1/INTEGRATION_REVIEW_20270101_ZH.md) | 19原件及2整合说明；历史174项保持，整合时未重复科学 |
-| [Phase4事件桥接](../pft_stable_transport_20261230_9712/hcsn_phase_event_bridge_v1/INTEGRATION_REVIEW_20270101_ZH.md) | 26原件及2整合说明；历史7轨迹16积分、3384流调用及三方向差分 |
-| [连续先验长流](../cell_system_review_20261231/pred_continuous_prior/long_pattern_r0/EXECUTION_RESULT_R0_ZH.md) | Colab20结构流/452440比较；保存状态独立复核，不继承任务或native资格 |
-| [计数核构建](../cell_system_review_20261231/pred_count_kernel/COUNT_BUILD_ONLY_RESULT_R1_ZH.md) | 原构建身份parse/Core/emit/encoding通过、VM/native=0；后继24案帧资格另列 |
-| [Core v9 计数核固定原生完整帧资格](../cell_system_review_20261231/pred_count_kernel/COUNT_FRAME_RESULT_R0_ZH.md) | 24案、48 VM/72 native/26进程、72完整buffer；代码owner与lease闭合，业务owner/Beta/postnorm仍开放 |
-| [有限17-F32 Phase Rust kernel与原typed journal](20270101_phase_type_stem/RUST_INTEGRATION_RESULT_ZH.md) | 固定806加补丁503过/1 skip/8 binaries；17 F32及完整p4，原typed journal同进程恢复 |
-| [两个同模型影子子代与原journal生命周期](20270101_phase_type_stem/evidence/rust_phase_clone_v1/README_ZH.md) | 定向3/全crate506过/1 skip，27旧Temporal；同模型shadow与同进程恢复，格式后不重测 |
-| [17-F32完整HIA数值步与单borrowed FFI资格](20270101_phase_type_stem/evidence/native_full_v1/README.md) | 17 F32完整原生步；179+33同面板两轮424调用，0新episode；非生产HIA-owner资格 |
-| [ScheduledLaw初始物理释放精确分类修复](../../tools/hcsn/stateful_linear_operator_20261231_r19/scheduled_clock_20270101/release_boundary_20270101/README_ZH.md) | 17新案+94构造窗口、299检查；21比较max6.066e-17；旧3300未重跑 |
-| [共享TransientLaw与entropy初始释放分类修复](../../tools/hcsn/stateful_linear_operator_20261231_r19/core_release_boundary_20270101/README_ZH.md) | 21案双入口+34构造+23参考=99 entered/85返回/14拒绝；341检查；20%微小时窗差仍仅结构 |
-| [固定d10加V2的父与影子子代新OS进程恢复](20270101_phase_type_stem/evidence/rust_phase_parent_process_ci_v2/README_ZH.md) | 固定d10+V2，定向1与全crate507/1 skip/8 binaries；新进程3流/4文件，格式后及整合main未重测 |
-| [共享R19精确E及逐层余时](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/9a87f663968c4e137cf6de5ce6df21fd2d4408c2/tools/hcsn/stateful_linear_operator_20261231_r19/exact_elapsed_20270101/README_ZH.md) | 16配置820检查；已核两反例的完整传播/entropy，旧门及Scheduled/历史reference不继承 |
-| [同滤波器Phase forecast目标分化](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/bbb9e0baf08b65643442136f7ff8ae73a958d51d/codex-rs/hepta-neuron/src/cell_journal_phase_forecast.rs) | 17 F32不变，H=0/1.6秒实际决定不同，同H异标签相同；V2定向4/全包512过1skip，格式后未测；[证据4b71869d](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/4b71869dc6d1f85105c24d0765db408c86e28aad/research/hcsn/20270101_phase_type_stem/evidence/rust_phase_forecast_v1/README_ZH.md)已发布 |
-| [四相位belief原实验](20270101_phase_type_stem/evidence/README.md) | 同一6000任务的Python/HIA路径，原生标量3022782次；边界与后端合同独立保留 |
-| [任意有理先验停止](../hcsn_arbitrary_prior_20261231/IMPLEMENTATION_AND_RESULTS_ZH.md) | 复用 main 规范求解器；16 案例/122 状态交叉一致；参考仅归档 |
-| [可控连续观测速率](../hcsn_fbsde_review_20261231/CONTINUOUS_BELIEF_THEORY_ZH.md) | 真实物理费用下最优速率与停止；28 CTMC 求解及 Colab |
-| [regime belief](../hcsn_rsi_continuation_20261231/regime_panel/README_ZH.md) | 新族改善，旧 Markov 保持和整体采用门未通过 |
-| [持久 belief cell](../../tools/hcsn/persistent_belief_cell_20261231/README.md) | 状态/模型/运行身份与实际消费需同时验证 |
-| [NDU 后向接口](../../docs/learning/NDU_FBSDE_SPEC.md) | value、costate、Z 与参数梯度各有语义 |
-| [foundation 参数场](../hcsn_foundation_20261227/RESULTS.md) | 参数量不是任务控制或跨来源收益的证据 |
+| 能力 | 规范入口与当前范围 |
+| --- | --- |
+| 首达、reset、物理不应期 | [完整物理模型](../../tools/hcsn/first_passage_refractory_20261230_r2/THEOREM_ZH.md)、[R19 完整瞬态核](../../tools/hcsn/stateful_linear_operator_20261231_r19/EXACT_TRANSIENT_KERNEL_ZH.md)；活动密度、真实年龄和确定原子 |
+| 活动／年龄 resolvent 与时钟 | [R18](../../tools/hcsn/stateful_resolvent_20261231_r18/NUMERICAL_REFERENCE_ZH.md)、[状态时钟变换](../../tools/hcsn/state_clock_transform_20261231_r17/JOINT_TRANSFORM_ZH.md)、[预定时钟资格](../../tools/hcsn/stateful_linear_operator_20261231_r19/scheduled_clock_20270101/RUN_ZH.md) |
+| 精确余时与释放边界 | [R19 后继精确余时](../../tools/hcsn/stateful_linear_operator_20261231_r19/exact_elapsed_20270101/README_ZH.md)；16 配置、820 检查属于该次冻结源，不自动转给旧 reference 或其他消费者 |
+| 匹配费用解析控制 | [单节点](../../tools/hcsn/stateful_linear_operator_20261231_r19/entropy_control_20270101/RUN_ZH.md)、[小图耦合](../../tools/hcsn/stateful_linear_operator_20261231_r19/coupled_control_20270101/RUN_CURRENT_ZH.md)、[原共享 Colab 证据](../../tools/hcsn/stateful_linear_operator_20261231_r19/common_core_compatibility_20270101/RUN_ZH.md)；每项保留冻结依赖 |
+| 受控完整状态转移 | [固定终点的完整受控核](../../tools/hcsn/stateful_linear_operator_20261231_r19/coupled_control_20270101/CONTROLLED_TRANSITION_KERNEL_ZH.md)；数学质量和组合恒等式与浮点资格分开 |
+| 多观察通道、停止与费用编辑 | [整数赔率编译](../../tools/hcsn/multi_observation_integer_odds_20270101/README_ZH.md)、[费用区域](../../tools/hcsn/multi_observation_integer_odds_20270101/cost_region_v1/RUN_ZH.md)、[有限观察额度](../hcsn_binary_stopping_field_20261231/FINITE_OBSERVATION_THEORY_ZH.md)、[有限终端效用](../hcsn_finite_utility_stopping_20261231/README_ZH.md) |
+| 连续观测与部分观察 | [可控信息速率](../hcsn_fbsde_review_20261231/CONTINUOUS_BELIEF_THEORY_ZH.md)、[部分观察接入条件](../hcsn_fbsde_review_20261231/partial_observation_20270101/THEORY_ZH.md)；保持真实观察滤过与未知参数先验 |
+| 四相 belief、联合状态与干细胞 | [Phase 研究入口](20270101_phase_type_stem/README_ZH.md)、[组合架构](20270101_phase_type_stem/ARCHITECTURE_ZH.md)、[融合合同](20270101_phase_type_stem/FUSION_CONTRACT_ZH.md)；已知律的两批合计 12,000 条不同轨迹，后端重放不另计样本 |
+| 未知连续参数 | [Gamma 完整参数后验](../../tools/hcsn/gamma_phase_belief_20270101/README_ZH.md)、[自适应观察合同](20270101_phase_type_stem/gamma_adaptive_sampling_v1/PROOF_ZH.md)；先验族与截断误差各自明确 |
+| 原生 Phase 与持久状态 | [B3 静态构建](20270101_phase_type_stem/evidence/phase_static_b3_v2/README_ZH.md)、[当前主树后端接线](../cell_system_review_20261231/PHASE_NATIVE_MAIN_INCREMENT_ZH.md)、[原新进程恢复](20270101_phase_type_stem/evidence/rust_phase_parent_process_ci_v2/README_ZH.md)；后端／配置／journal 身份共同绑定 |
+| 参数直接编辑 | [发放率编辑](../../tools/hcsn/stateful_linear_operator_20261231_r19/rate_edit_20270101/RUN_ZH.md)、[rate/Fano 编译](../../tools/hcsn/joint_rate_fano_newton_completion_20261231_ed6d/README_ZH.md)、[参数辨识边界](../pft_stable_transport_20261230_9712/nondegenerate_fbsde_identifiability_v1/THEORY_V1_ZH.md) |
+| NDU 与实际消费 | [NDU FBSDE 接口](../../docs/learning/NDU_FBSDE_SPEC.md)、[Cell owner 审阅](../cell_system_review_20261231/CELL_RUNTIME_AUDIT.md)、[停止 profile 接口核对](../cell_system_review_20261231/HCSN_STOPPING_PROFILE_RECONCILIATION_ZH.md)；数学值、真实费用、动作回执与采用分开验收 |
 
-## 直接影响研发方向的反例
+## FBSDE 论证的阅读顺序
 
-- 两层窗口网络编辑在目标点命中，另外四输入平均损失从 0.0232822525 升至 0.0237203670。相同均值的不同距离分布也不具有相同未来首达计数。
-- 181 参数 regime 在新四族提高 3.3203125 pp，但旧 Markov 保持失败；整体提高 0.859375 pp，同时 Hoeffding 下界为 −8.32079005 pp，未采用。
-- R18 原积分在小距离面板通过，却在 x=10000 漏峰；现已修复并保留初版和回归证据。
-- 已经达到同一任务 Bellman 最优值的控制器，不会因改写为 FBSDE 自动得到更高最优值。
-- 连续观测最优速率改善净价值，却增加等待时间，不能合称所有指标同时提升。
+| 文件 | 独立用途 |
+| --- | --- |
+| [重构建模决定](../hcsn_fbsde_review_20261231/FBSDE_RECONSTRUCTION_REVIEW_ZH.md) | 架构结论、适定性、reset 与部分观察边界、已有耦合构造 |
+| [方法更新](FBSDE_RECONSTRUCTION_UPDATE_20270101_ZH.md) | H/M 反向值、首达事件可预测性、物理时钟及同任务比较；保留其原研究归属 |
+| [匹配条件](../hcsn_fbsde_review_20261231/FBSDE_MATCHING_CONDITION_ZH.md) | A=λBR⁻¹Bᵀ 的结构条件及适用域 |
+| [固定 dual 反馈](../hcsn_fbsde_review_20261231/shared_budget_feedback_20270101/THEORY_ZH.md) | 同一终点上的状态、价值、连续反馈、条件风险与计数费用跳跃 |
+| [事件时序](../hcsn_fbsde_review_20261231/TIMING_PATH_KERNEL_ZH.md) | 命中时间费用及活动／年龄条件路径；数值接口独立 |
+| [控制性能界](../hcsn_fbsde_review_20261231/control_performance_20270101/THEORY_ZH.md) | 将相位残差、边界拼接、终端差和执行偏差转成同目标损失界 |
 
-## 整理与完整范围
+不同文件保存各自完整证明与来源，本入口只维护交叉引用。已经精确达到同一控制问题的最优值后，更换方程表示不会再提高该最优值；可比较的增益来自求值成本、数值误差、信息利用或原实现未达到最优的差距。
 
-[MODULE_CATALOG.json](MODULE_CATALOG.json)包含固定基线的 185 个模块、3959 个文件。[DUPLICATE_BLOBS.json](DUPLICATE_BLOBS.json)记录 77 组非空相同 blob 和 1,225,445 重复逻辑字节；Git 已在对象层去重，该数字不是可回收磁盘空间。
+## 已核结果的计数与剩余目标
 
-主仓 273 个相关命名分支已做完整路径/blob 差量，API 截断已补齐；[范围记录](PUBLIC_MAIN_SCOPE_MANIFEST.json)和[分支审阅](PUBLIC_MAIN_BRANCH_REVIEW_ZH.md)区分树清点与代码/证明语义审阅。并未宣称所有历史分支和所有证明逐行完成。
+Phase HIA 后继 V5 原始 JUnit 与 stderr 此前已只读解析：定向 **5**、完整 hepta-neuron 包 **559**、默认 Phase **14** 通过，完整包另有 **1** 跳过、实际重试为 **0**。重复定向案例不增加独立任务数；测试源、格式后发布源和随后合并的 main 各有身份。执行环境中断后，审阅记录与成员摘要保留，原包当前未恢复；[恢复状态](audit_fbsde_20270101_ee51/PHASE_V5_RECOVERY_STATUS.json)与机器台账分列。
 
-[CONSOLIDATION_ZH.md](CONSOLIDATION_ZH.md)记录实际整合。Newton 42 文件已并入 main；任意先验复用并行 main 已有实现，独立参考仅归档，避免增加第二套活跃 compiler。冻结副本与失败原件按身份保留。
+该后继范围补上了有限 HIA-owner 资格。旧 B6 的 **57 源、五库、779 通过／18 失败**是另一组实际运行，继续保留；559 不能替代其组合验收。真实 daemon／artifact 接纳、不同滤波权重迁移、设备任务与业务收益也继续单列。
 
-## 上一轮计算与发布快照（历史记录）
+剩余工作按[blocker 表](BLOCKER_REGISTRY_20270101_ZH.md)推进：真实观察与 encoder 校准、完整受控分布及组合误差、多 cell 资源与 NDU 的共同费用、模型消费与回滚、原生误差和性能、未暴露任务上的强基线与保持。当前有限模型结果不等于通用 foundation 或部署系统自主 RSI 已完成。
 
-R18 初版、修订版及连续 belief 的三个 Colab CPU 请求已完成、回取并释放。第四个任意先验参考请求在 PLANNED 后因 Hepta 隧道断连，执行与释放未确认，见[云端状态](../hcsn_arbitrary_prior_20261231/CLOUD_STATUS_ZH.md)。
+[并发HIA接受谓词](audit_fbsde_20270101_ee51/CONCURRENT_HIA_INCREMENT_ZH.md)在fa087980有295个workload的保存比较表及限定标量lowering结论；baseline/candidate为同一13,720字节ELF，unchanged、未采用、外部成本unknown。有限比较器资格不等于真实任务净收益。
 
-参考头在本地 Python 3.13.5/3.14.11 的实际装载与 fresh 编译均通过，见[可移植性](../hcsn_arbitrary_prior_20261231/LOCAL_PORTABILITY_ZH.md)。该结果不覆盖 Colab、规范实现的 native 资格或生产采用。
+## 历史清点与去重
 
-工作区随后离线；完整参考归档已发布，交叉验收部分原件暂未上传，公开摘要保留原件摘要与这一限制。发布记录见 [DELIVERY_20261231.json](DELIVERY_20261231.json)。
+[185 模块目录](MODULE_CATALOG.json)、[199 模块逐项索引](20270101_phase_type_stem/MODULE_AUDIT_INDEX_ZH.md)、[至 201 模块的历史增量](20270101_phase_type_stem/POST_MERGE_REVIEW_ZH.md)、[8774→7ef 快照](audit_snapshot_8774_7ef/README_ZH.md)、[273 命名分支范围](PUBLIC_MAIN_SCOPE_MANIFEST.json)分别绑定原时点。当前 207 目录不回写这些历史清点。
 
-## 距离完整目标仍需的证据
-
-| 对象 | 验收 |
-|---|---|
-| 真实观察和 encoder | 未暴露任务的后验校准、状态充分性、相关观察去重 |
-| 完整物理传播 | 活动/年龄分布、参数切换顺序、投影和时间离散误差 |
-| 多 cell 联合控制 | 共享预算、真实通信费用与旧能力保持 |
-| 稳定权重编辑 | F32 写回、完整模型消费、未暴露保持和失败回滚 |
-| 一般 FBSDE | 具体模型适定性、解耦场及同任务同成本基线 |
-| HIA 与应用 | 原生误差/性能、持久状态、授权、撤销与真实费用 |
-| foundation | 多任务多源强基线和部署消费，不能由参数数量代替 |
-
-数学性质、有限数值、原生执行、真实任务和采用状态分别记录。
-## 追加能力：有限剩余观察额度
-
-[有限额度停止头](../hcsn_binary_stopping_field_20261231/FINITE_OBSERVATION_RESULTS_ZH.md)复用规范 binary_stopping_field 依赖，新增保存的 (k,h) 三角形和保额度重基；唯一实际CPU资格6,328项通过，53头/536行，原三步同预算值保持413/512。完整1,146原件和实际终态随[源码/证明](../hcsn_binary_stopping_field_20261231/FINITE_OBSERVATION_THEORY_ZH.md)保存。
-
-这是硬的未来观察数这一能力轴。同期[有限终端效用](../hcsn_finite_utility_stopping_20261231/README_ZH.md)扩展动作/效用，[多观察通道理论](../hcsn_multi_observation_parameter_field_20261231/THEORY_ZH.md)与[Source02固定域实际资格](../hcsn_multi_observation_parameter_field_20261231/fixed_profile_reference/README.md)是另一能力轴；Source02固定域已执行；[新有界通用构造](../../tools/hcsn/multi_observation_integer_odds_20270101/EXECUTION_RESULT_ZH.md)以另一18任务协议通过，不混用源缓存与运行身份。本次未合并其schema或继承其资格。真实owner当前性、物理deadline和新HIA/native仍独立验收。
-
-## 明确选择停止场的研究 profile
-
-[固定接口核对](../cell_system_review_20261231/HCSN_STOPPING_PROFILE_RECONCILIATION_ZH.md)已比较当前三种无限时域接口：64位binary loader重新构造/求解；32位arbitrary-prior与finite-utility loader核保存Bellman行。三者不共享wire、State或runtime身份，有限效用的15头不继承另一个实现的13头资格。已归档v1–v3的历史去重选择不表示当前主干只有一个可调用研究构造器。
-
-有限剩余额度扩展另按剩余h限制观察，不借目标变换或恢复原预算提高分数。正式消费之前要分别量出构造、admission、forward、observe以及真实owner/物理时间成本；当前数学头成功不等于Agentd自动采用。
-
+[相同 blob 清单](DUPLICATE_BLOBS.json)用于识别重复来源；冻结源码、失败原件、独立参考和 wire/schema 身份保留。Git 已按对象去重，逻辑重复字节不是可回收磁盘量。[整合记录](CONSOLIDATION_ZH.md)说明已有 Newton 合并与任意先验规范实现复用。旧长版入口可从[固定历史版本](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/8403ecd72bcc57559ac3b1a6cea24184d46dd1c1/research/hcsn/README_ZH.md)追溯。
