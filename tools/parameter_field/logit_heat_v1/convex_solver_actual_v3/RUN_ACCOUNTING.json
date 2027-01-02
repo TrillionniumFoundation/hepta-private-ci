@@ -1,0 +1,45 @@
+{
+  "schema": "hepta.solver-v3.control-cost-accounting.v1",
+  "created_at_utc": "2027-01-02T16:51:31.167491+00:00",
+  "request_id": "pft-logit-solver-80a60-20270102-first-fit-v3",
+  "adapter_job_id": "6f031bad-0c4f-4b17-a3a2-548a3401120e",
+  "provider": "colab",
+  "account": "tomas",
+  "state": "COLLECTED",
+  "prior_failed_entry_child_invocations": 1,
+  "prior_failed_entry_optimizer_executions": 0,
+  "this_successful_child_invocations": 1,
+  "completed_protocols": 1,
+  "optimizer_paths_per_protocol": 2,
+  "logical_workers_physical_network_executions": 0,
+  "source_scientific_cost": {
+    "artifact_bytes_before_result": 1382841,
+    "cpu_after_imports_seconds": 0.723753991,
+    "module_start_through_pre_result_seconds": 0.8590430770000239,
+    "peak_rss_linux_kib": 41320,
+    "scope": "includes admission, both fits, message artifact IO, saved readback and independent/reference evaluation; excludes packaging, cloud dispatch, final result write and collection",
+    "wall_after_imports_seconds": 0.7374033569999483
+  },
+  "prior_sunfo_plan_failure": "NO_READY_ACCOUNT / INVENTORY_CAPACITY_CONFLICT; same request NOT_FOUND verified before tomas planning",
+  "timestamps": {
+    "successful_plan": "2027-01-02T16:17:28.663424+00:00",
+    "execution_claimed": "2027-01-02T16:19:47.161071+00:00",
+    "cloud_collection_and_release_completed": "2027-01-02T16:25:21.618856+00:00",
+    "all_bytes_downloaded_and_verified": "2027-01-02T16:33:21.480680+00:00",
+    "scientific_started": "2027-01-02T16:20:54.772955+00:00",
+    "scientific_completed": "2027-01-02T16:20:55.506436+00:00"
+  },
+  "observed_wall_seconds": {
+    "successful_plan_to_collected_released": 472.955432,
+    "execution_claimed_to_collected_released": 334.457785,
+    "successful_plan_to_client_verification": 952.817256,
+    "scientific_record_wall_after_imports": 0.7374033569999483
+  },
+  "cost_scope": "Wall intervals include controller scheduling, reviewer/agent activity, artifact collection and readback delays. They are not a provider latency benchmark; scientific time is not end-to-end speed. Serialized logical messages are not physical network traffic.",
+  "transport_bytes": {
+    "scientific_archive": 954493,
+    "actual_collected_artifact_bytes": 959405,
+    "provider_logs_bytes": 98
+  },
+  "science_source_file_sha256": "5bbad8923173420a18647cb5ce2212c27b817a86e132c57a3dc852765d395757"
+}

@@ -1,0 +1,191 @@
+{
+  "schema": "hepta.fit-risk-cache.v1",
+  "parent_model_revision": "cf967c0a9a04383db6f7b1108d86b2962634b4ac",
+  "parent_f32_raw_sha256": "c462f2f38e71d0502104e52dfe9e51313b3d049e4801149f6105468941be1ed6",
+  "parent_file_sha256": "4e3d9bf6407fad37fef7625c45dfde8969bbfc7416330c3096f9eaf993d8e79f",
+  "original_result_sha256": "efc7283fabdb0ab121cf1328c1a4c0c0f7a1f6a7ec790244d3f165b88406cd82",
+  "original_protocol_sha256": "47a03ce2547473d98777fed25fa28b9a4105e3e9eaf83081c795647d6f0e874f",
+  "original_candidate_manifest_sha256": "1d94d730402e34cd030bd393584ee16a52493bac93e0d40a0d06046682c8a454",
+  "original_fit_npz_sha256": "6736c076f4118d962f46e909a4f07de3e4d257af6c2dbbec095d7cb662c0b7d7",
+  "original_anchor_npz_sha256": "955a68cb1daf01d943cd6a62e0d59b7a86a2e4f1188d23fc2bf2bda6301547bb",
+  "original_gram_file_sha256": "b9489d57fbc133372e62da6bc1958f290a041964675ff906ad6db8a9249f8880",
+  "original_rhs_file_sha256": "c600a28265a26c7c40ddaf19a39537a62bb43120f8df34b9f3a2ed7d66538e6d",
+  "source_files_sha256": {
+    "PROTOCOL.json": "47a03ce2547473d98777fed25fa28b9a4105e3e9eaf83081c795647d6f0e874f",
+    "constant_heat.py": "b5e75d0226dba23164ed25fa67f905f3faa888874ecf9f00a5ca16b8a71bf4d8",
+    "head_io.py": "b3bc4d0eb2be982d95a202404ab6f18b031f8dfb7c857ac37ce8186bc7a6a6e0",
+    "input/FIT_OBSERVATIONS.npz": "6736c076f4118d962f46e909a4f07de3e4d257af6c2dbbec095d7cb662c0b7d7",
+    "input/NULLSPACE.npz": "955a68cb1daf01d943cd6a62e0d59b7a86a2e4f1188d23fc2bf2bda6301547bb",
+    "vendor_root_heat_cell.py": "a8ef2d995235262aa615421d1f2466aebc70db01c42115f4307ab3bd2cd0e12e",
+    "extract_cache": "aaa4649e2e28c3de05611612b851dc184fb409f448d2b110e7c05d8edfe6dba1",
+    "cache_protocol": "0856a6d98c6b7dd7399082ff6904dc0ef6e6ed41ed665f98eb568a654729821b"
+  },
+  "numpy_version": "1.26.4",
+  "endpoint_dtype": "<f8",
+  "single_thread_profile": {
+    "environment": 1,
+    "threadpools": [],
+    "observed_blas_threads_known": false
+  },
+  "fit_parent_full_stream_sha256": "7c3bb818c911bdf13e4bcf6f955212e91121ebca9a3a6ccd3ed5fc1d156912bf",
+  "edit_parent_full_stream_sha256": "089b1b7107f80327ee7b00aeaeb7c082713e66c010571fb8cb9faa47889b9b31",
+  "expected_first_run_parent_stream_hashes": {
+    "old_fit": "7c3bb818c911bdf13e4bcf6f955212e91121ebca9a3a6ccd3ed5fc1d156912bf",
+    "target": "089b1b7107f80327ee7b00aeaeb7c082713e66c010571fb8cb9faa47889b9b31"
+  },
+  "array_records": {
+    "active_columns": {
+      "shape": [
+        16
+      ],
+      "dtype": "<i8",
+      "raw_sha256": "e4188ebaca5bf8fd80490e0fa9978cf703f5ad7fdccca22359ad4d397704e703"
+    },
+    "protected_hidden": {
+      "shape": [
+        32,
+        128
+      ],
+      "dtype": "<f8",
+      "raw_sha256": "50517647c6a35f8b29fa39bde25911aba579d671aeefb8b5d25248bf1ea1b077"
+    },
+    "edit_hidden": {
+      "shape": [
+        8,
+        128
+      ],
+      "dtype": "<f8",
+      "raw_sha256": "d9685173981bf68d30bcebb1e06ee2838317c8bd6188e4160e0ef9e14ac5ebce"
+    },
+    "fit_hidden": {
+      "shape": [
+        256,
+        128
+      ],
+      "dtype": "<f8",
+      "raw_sha256": "640af861a6a4f0af7e51c7a572143e7cf48313ca1b25ea910fd0fb228130c347"
+    },
+    "fit_labels": {
+      "shape": [
+        256
+      ],
+      "dtype": "<i8",
+      "raw_sha256": "1604049cd5c00384f5b216993b7cb1a9cc68c1972ec09aad52ba3ff842a8522a"
+    },
+    "fit_article_index": {
+      "shape": [
+        256
+      ],
+      "dtype": "<i8",
+      "raw_sha256": "9226b6d0bc28008d67189ba8a897614e1f9314c3c72a4d972b0b8f1e3f55b81d"
+    },
+    "fit_source_article_index": {
+      "shape": [
+        128
+      ],
+      "dtype": "<i8",
+      "raw_sha256": "f0904b4f8ca35203a125bc61b0baac37297fdbda90a1841da1b1910f024f9177"
+    },
+    "edit_target_ids": {
+      "shape": [
+        8
+      ],
+      "dtype": "<i8",
+      "raw_sha256": "7b0f23f755f6d84774e69c3018282a3fb19a3a540d6f714698d86199b5b5c0bc"
+    },
+    "initial_D": {
+      "shape": [
+        8,
+        16
+      ],
+      "dtype": "<f8",
+      "raw_sha256": "8fb22517f8556a16205ebea1f86c428fd811b79332252f81ab0df9320c9144c0"
+    },
+    "variance": {
+      "shape": [
+        1
+      ],
+      "dtype": "<f8",
+      "raw_sha256": "43b237e54c293b78e9458b2cdd09f970d83ee65f0adabb3eb6e73512dabe094c"
+    },
+    "anchor_gram": {
+      "shape": [
+        40,
+        40
+      ],
+      "dtype": "<f8",
+      "raw_sha256": "2b8ada65d0a8933f82d397573ccff90117186d0eaa8761ea0a0e2cc7119e72a2"
+    },
+    "fit_parent_active_logits": {
+      "shape": [
+        256,
+        16
+      ],
+      "dtype": "<f8",
+      "raw_sha256": "1462c2b0635c28cbb50ec443fbf30351ef88cae6f6fa5102ecd807048b816c99"
+    },
+    "fit_parent_logsumexp_outside": {
+      "shape": [
+        256
+      ],
+      "dtype": "<f8",
+      "raw_sha256": "8ece1dc44fe6e862d4415e7619672d38848af25527ee0b2940036698fbdcc649"
+    },
+    "fit_parent_logsumexp_all": {
+      "shape": [
+        256
+      ],
+      "dtype": "<f8",
+      "raw_sha256": "e3ee775b41585608204d0de12c5889616e879f70a5f8d9b45bbac4da943357a8"
+    },
+    "fit_parent_label_logits": {
+      "shape": [
+        256
+      ],
+      "dtype": "<f8",
+      "raw_sha256": "8f46514a471f7051317679a90bad4c046f6b7fef944c73501ab991d25f6c428b"
+    },
+    "edit_parent_active_logits": {
+      "shape": [
+        8,
+        16
+      ],
+      "dtype": "<f8",
+      "raw_sha256": "a1f12ca69b9bfd329873f0305a295f4fa5f5b42681694ad45117299f11d250f8"
+    },
+    "edit_parent_target_logits": {
+      "shape": [
+        8
+      ],
+      "dtype": "<f8",
+      "raw_sha256": "3a9ff28dd4efd40f1219aebee5e281d72c253252afcb60be1ad39c95b667c397"
+    },
+    "edit_outside_rival_max": {
+      "shape": [
+        8
+      ],
+      "dtype": "<f8",
+      "raw_sha256": "a7fce541733043d5a07062a9315a89da852bfa16fa44d1491187ef35356a8dc5"
+    },
+    "edit_outside_rival_id": {
+      "shape": [
+        8
+      ],
+      "dtype": "<i8",
+      "raw_sha256": "70221df09182287058d7895126ee53e5f364339f80d0b8351b66db1fc154881c"
+    }
+  },
+  "cache_npz_sha256": "2629868d2a8132e757f10c28efe923e26390bd13acd90b024c2cd8acabd40fcd",
+  "cache_input_bytes": 367480,
+  "cache_input_bytes_scope": "CACHE_ARRAYS.npz only; metadata, solver source and complete job envelope accounted separately",
+  "cache_extraction_wall_seconds": 5.230319505004445,
+  "cache_extraction_cpu_seconds": 5.219769904,
+  "no_diagnostic_access": true,
+  "no_diagnostic_access_scope": "No diagnostic hidden, labels or per-row files decoded or run; original immutable result is read for pinned identity, source and fit/target expected hashes only",
+  "fits": 0,
+  "head_calls": 17,
+  "fit_parent_mean_nll": 5.117930646652652,
+  "fit_role": "previous old_fit becomes training/selection data; not held out",
+  "source_article_mapping": "fit_source_article_index has128 original IDs; row source ID is fit_source_article_index[fit_article_index]",
+  "scope": "Full 50304-column parent normalization, active raw logits and inactive logsumexp; no local renormalization"
+}
