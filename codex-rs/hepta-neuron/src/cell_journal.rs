@@ -57,6 +57,13 @@ pub use readback::CellOwnerJournalReadbackV1;
 
 #[path = "cell_journal_gaussian.rs"]
 mod gaussian;
+#[path = "cell_journal_gaussian_prior.rs"]
+mod gaussian_prior;
+pub use gaussian_prior::CellGaussianPriorSourceV1;
+#[path = "cell_journal_gaussian_source.rs"]
+mod gaussian_source;
+pub use gaussian_source::CellGaussianCommittedCheckpointV1;
+pub use gaussian_source::CellWitnessedGaussianSourcePairV1;
 #[path = "cell_journal_gaussian_failure.rs"]
 mod gaussian_failure;
 #[path = "cell_gaussian_worker_port.rs"]
@@ -80,6 +87,10 @@ pub use gaussian_worker::CellGaussianWorkerReadbackV1;
 mod fence;
 #[path = "cell_journal_fence_codec.rs"]
 mod fence_codec;
+#[path = "cell_journal_gaussian_fence.rs"]
+mod gaussian_fence;
+#[path = "cell_journal_gaussian_fence_codec.rs"]
+mod gaussian_fence_codec;
 
 #[cfg(target_os = "linux")]
 #[path = "cell_journal_image.rs"]
@@ -593,6 +604,9 @@ fn apply_frame<K: CellKernelV1>(
     }
     if payload.first() == Some(&fence_codec::TAG) {
         return fence_codec::apply_record(payload, specs, owner, frame);
+    }
+    if payload.first() == Some(&gaussian_fence_codec::TAG) {
+        return gaussian_fence_codec::apply_record(payload, specs, owner, frame);
     }
     apply_record(payload, specs, owner)
 }

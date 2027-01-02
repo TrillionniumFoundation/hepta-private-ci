@@ -1,0 +1,480 @@
+--- qualified19/prepare_ci.py
++++ artifact17/prepare_ci.py
+@@ -1,4 +1,4 @@
+-"""Materialize one reviewed nineteen-file featureless Gaussian candidate; no candidate execution."""
++"""Materialize one reviewed four-file artifact-selection candidate; no candidate execution."""
+ import os
+ from pathlib import Path
+ import platform
+@@ -10,7 +10,7 @@
+ plan = guard.strict_json(guard.read(package / 'PROTOCOL.json', 1024**2))
+ guard.require(plan['status'] == 'frozen_for_root_review_and_single_execution', 'unbound draft is not executable')
+ base = Path(sys.argv[1]).resolve(strict=True)
+-root = Path(os.environ['RUNNER_TEMP']) / ('gaussian-prior-featureless19-' + os.environ['GITHUB_RUN_ID'] + '-' + os.environ['GITHUB_RUN_ATTEMPT'])
++root = Path(os.environ['RUNNER_TEMP']) / ('artifact-selection17-' + os.environ['GITHUB_RUN_ID'] + '-' + os.environ['GITHUB_RUN_ATTEMPT'])
+ guard.require(os.environ['GITHUB_RUN_ATTEMPT'] == '1', 'fresh first attempt only')
+ guard.require(platform.system() == 'Linux' and platform.machine() == 'x86_64', 'Linux x86-64')
+ guard.require(not root.exists(), 'create-only independent CI root')
+@@ -42,8 +42,8 @@
+         'run_attempt': os.environ['GITHUB_RUN_ATTEMPT'], 'old_remote_task_reused': False})
+     guard.prepare(base, package / 'SOURCE_CAPSULE.json', plan, evidence)
+     env = {
+-        'GAUSSIAN_OWNER_BASE': str(base), 'GAUSSIAN_OWNER_EVIDENCE': str(evidence),
+-        'GAUSSIAN_OWNER_RESOURCE_ROOT': str(root),
++        'ARTIFACT_SELECTION_BASE': str(base), 'ARTIFACT_SELECTION_EVIDENCE': str(evidence),
++        'ARTIFACT_SELECTION_RESOURCE_ROOT': str(root),
+         'CARGO_HOME': str(root / 'cargo-home'), 'CARGO_TARGET_DIR': str(root / 'target'),
+         'DOTSLASH_CACHE': str(root / 'dotslash-cache'),
+         'TMPDIR': str(root / 'tmp'), 'TMP': str(root / 'tmp'), 'TEMP': str(root / 'tmp'),
+--- qualified19/launch_ci.py
++++ artifact17/launch_ci.py
+@@ -31,15 +31,15 @@
+ 
+ 
+ package = Path(__file__).resolve().parent
+-evidence = Path(os.environ['GAUSSIAN_OWNER_EVIDENCE']).resolve(strict=True)
+-unit = 'hepta-gaussian-prior-featureless19-' + os.environ['GITHUB_RUN_ID'] + '-' + os.environ['GITHUB_RUN_ATTEMPT']
++evidence = Path(os.environ['ARTIFACT_SELECTION_EVIDENCE']).resolve(strict=True)
++unit = 'hepta-artifact-selection17-' + os.environ['GITHUB_RUN_ID'] + '-' + os.environ['GITHUB_RUN_ATTEMPT']
+ guard.require(os.environ['GITHUB_RUN_ATTEMPT'] == '1', 'single attempt')
+ guard.require(os.environ['GITHUB_RUN_ID'].isdecimal(), 'numeric original GitHub run identity')
+ plan = guard.strict_json(guard.read(package / 'PROTOCOL.json', 1024**2))
+ guard.require(plan['status'] == 'frozen_for_root_review_and_single_execution', 'unbound draft is not executable')
+ env_names = ('HOME', 'PATH', 'RUSTUP_HOME', 'RUSTUP_TOOLCHAIN', 'CARGO_HOME', 'CARGO_TARGET_DIR',
+  'CARGO_BUILD_JOBS', 'CARGO_NET_RETRY', 'CARGO_PROFILE_DEV_DEBUG', 'CARGO_PROFILE_TEST_DEBUG',
+- 'CARGO_INCREMENTAL', 'GAUSSIAN_OWNER_BASE', 'GAUSSIAN_OWNER_EVIDENCE', 'GAUSSIAN_OWNER_RESOURCE_ROOT',
++ 'CARGO_INCREMENTAL', 'ARTIFACT_SELECTION_BASE', 'ARTIFACT_SELECTION_EVIDENCE', 'ARTIFACT_SELECTION_RESOURCE_ROOT',
+  'DOTSLASH_CACHE', 'TMPDIR', 'TMP', 'TEMP', 'PYTHONDONTWRITEBYTECODE', 'GIT_OPTIONAL_LOCKS', 'CARGO_HTTP_TIMEOUT',
+  'EXPECTED_CONTROL_SHA', 'QUALIFICATION_KEY', 'HEPTA_NEXTTEST_FULL_METADATA', 'NEXTEST_PROFILE',
+  'GITHUB_SHA', 'GITHUB_RUN_ID', 'GITHUB_RUN_ATTEMPT', 'GITHUB_ACTIONS', 'RUNNER_OS', 'RUNNER_ENVIRONMENT')
+@@ -53,7 +53,7 @@
+     guard.require(selected is not None, 'required existing tool: ' + name)
+     path = Path(selected).resolve(strict=True)
+     if name == 'dotslash':
+-        guard.require(path == Path(env['GAUSSIAN_OWNER_RESOURCE_ROOT']) / 'bin' / name,
++        guard.require(path == Path(env['ARTIFACT_SELECTION_RESOURCE_ROOT']) / 'bin' / name,
+                       'private pinned tool entrypoint: ' + name)
+     raw = guard.read(path, 192 * 1024**2)
+     additional.append({'name': name, 'selected_path': selected, 'resolved_path': str(path),
+@@ -63,7 +63,7 @@
+ argv = ['sudo', '-n', 'systemd-run', '--wait', '--pipe', '--unit=' + unit,
+  '--slice=system.slice',
+  '--uid=' + str(os.getuid()), '--gid=' + str(os.getgid()),
+- '--working-directory=' + os.environ['GAUSSIAN_OWNER_BASE'] + '/codex-rs',
++ '--working-directory=' + os.environ['ARTIFACT_SELECTION_BASE'] + '/codex-rs',
+  '--property=MemoryMax=12884901888', '--property=MemorySwapMax=0', '--property=CPUQuota=200%',
+  '--property=TasksMax=4096', '--property=RuntimeMaxSec=7200', '--property=TimeoutStopSec=15',
+  '--property=KillMode=control-group', '--property=OOMPolicy=stop',
+--- qualified19/qualify_ci.py
++++ artifact17/qualify_ci.py
+@@ -1,4 +1,4 @@
+-"""Independent nineteen-source Gaussian featureless Rust structural gate."""
++"""Independent four-source artifact-selection Rust structural gate."""
+ import hashlib
+ import difflib
+ import zipfile
+@@ -16,11 +16,11 @@
+ import xml.etree.ElementTree as ET
+ import source_guard as guard
+ 
+-WORK = Path(os.environ['GAUSSIAN_OWNER_BASE']).resolve(strict=True)
+-ROOT = Path(os.environ['GAUSSIAN_OWNER_EVIDENCE']).resolve(strict=True) / 'gate'
++WORK = Path(os.environ['ARTIFACT_SELECTION_BASE']).resolve(strict=True)
++ROOT = Path(os.environ['ARTIFACT_SELECTION_EVIDENCE']).resolve(strict=True) / 'gate'
+ TARGET = Path(os.environ['CARGO_TARGET_DIR']).resolve(strict=True)
+ HOME_CACHE = Path(os.environ['CARGO_HOME']).resolve(strict=True)
+-RESOURCE = Path(os.environ['GAUSSIAN_OWNER_RESOURCE_ROOT']).resolve(strict=True)
++RESOURCE = Path(os.environ['ARTIFACT_SELECTION_RESOURCE_ROOT']).resolve(strict=True)
+ PACKAGE = Path(__file__).resolve().parent
+ MIB = 1024**2
+ GIB = 1024**3
+@@ -374,13 +374,13 @@
+     global EXPECTED, MUTABLE_TEXT
+     capsule = guard.strict_json(read(PACKAGE / 'SOURCE_CAPSULE.json', 4 * MIB))
+     allowed = {row['path'] for row in capsule['files']}
+-    require(allowed == set(PLAN['allowed_overlay_paths']) and len(allowed) == 19, 'exact nineteen mutable sources')
++    require(allowed == set(PLAN['allowed_overlay_paths']) and len(allowed) == 4, 'exact four mutable sources')
+     prior = {row['path']: row for row in EXPECTED}
+     flexible = {path: ({'mode': row['mode']} if path in allowed else row) for path, row in prior.items()}
+     rows = guard.inventory(WORK, flexible)
+     after = {row['path']: row for row in rows}
+     changed = [path for path in sorted(prior) if prior[path] != after[path]]
+-    require(set(changed) <= allowed, 'fmt/fix escaped the frozen nineteen-source scope')
++    require(set(changed) <= allowed, 'fmt/fix escaped the frozen four-source scope')
+     deltas, patch, next_text, files = [], [], {}, []
+     for path in sorted(allowed):
+         raw = read(WORK / path, 8 * MIB)
+@@ -393,10 +393,10 @@
+         files.append({**after[path], 'content': raw.decode()})
+     diff = ''.join(patch).encode()
+     require(len(diff) <= 8 * MIB, 'bounded complete original source diff')
+-    state = {'schema': 'hepta.gaussian.prior-featureless19.formatted-source.r0', 'stage': label,
++    state = {'schema': 'hepta.artifact-selection17.formatted-source.r0', 'stage': label,
+              'fixed_source_commit': PLAN['fixed_source_commit'],
+              'input_capsule_sha256': PLAN['source_capsule_sha256'],
+-             'files': files, 'original_seven_before_files': capsule['before_files'],
++             'files': files, 'original_two_before_files': capsule['before_files'],
+              'changed_paths_this_phase': deltas}
+     encoded = (json.dumps(state, sort_keys=True, indent=2) + '\n').encode()
+     require(len(encoded) <= 8 * MIB, 'bounded complete formatted capsule')
+@@ -417,17 +417,17 @@
+     raw = read(ROOT / 'list_selected.stdout', 32 * MIB)
+     data = guard.strict_json(raw)
+     expected = {(row['binary_id'], row['name']) for row in PLAN['required_tests']}
+-    require(len(expected) == 25, 'twenty-five distinct exact test identities')
+-    require(set(data['rust-suites']) == {'codex-hepta-neuron'}, 'one Neuron library suite')
+-    suite = data['rust-suites']['codex-hepta-neuron']
+-    require(suite['binary-id'] == 'codex-hepta-neuron' and suite['kind'] == 'lib'
++    require(len(expected) == 17, 'seventeen distinct exact test identities')
++    require(set(data['rust-suites']) == {'codex-hepta-intelligence-eval'}, 'one Eval library suite')
++    suite = data['rust-suites']['codex-hepta-intelligence-eval']
++    require(suite['binary-id'] == 'codex-hepta-intelligence-eval' and suite['kind'] == 'lib'
+             and suite['status'] == 'listed', 'actual selected library target')
+     path = Path(suite['binary-path'])
+     require(path.resolve(strict=True).is_relative_to(TARGET), 'test product in own target')
+     products = [pin_file(path, 2 * GIB)]
+     cases, ignored, excluded = [], [], []
+     for name, row in suite['testcases'].items():
+-        item = {'binary_id': 'codex-hepta-neuron', 'name': name}
++        item = {'binary_id': 'codex-hepta-intelligence-eval', 'name': name}
+         require(type(row['ignored']) is bool, 'original ignored flag')
+         match = row['filter-match']['status']
+         require(match in ('matches', 'mismatch'), 'explicit filter outcome')
+@@ -437,13 +437,13 @@
+             cases.append(item)
+         else:
+             excluded.append(item)
+-    require({(r['binary_id'], r['name']) for r in cases} == expected and len(cases) == 25,
+-            'all twenty-five exact tests discovered once')
++    require({(r['binary_id'], r['name']) for r in cases} == expected and len(cases) == 17,
++            'all seventeen exact tests discovered once')
+     require(data['test-count'] == len(cases) + len(ignored) + len(excluded), 'complete library inventory')
+     value = {'cases': sorted(cases, key=lambda r: (r['binary_id'], r['name'])),
+              'ignored_by_nextest': ignored, 'excluded_by_expression': excluded,
+              'summary_skipped_count': len(ignored) + len(excluded),
+-             'complete_inventory_count': data['test-count'], 'selected_count': 25,
++             'complete_inventory_count': data['test-count'], 'selected_count': 17,
+              'products': products, 'listing_sha256': sha(raw), 'listing_bytes': len(raw),
+              'not_test_execution': True}
+     save('list_selected.inventory.private.json', value)
+@@ -456,8 +456,8 @@
+     require(records and records[-1].get('reason') == 'build-finished'
+             and records[-1].get('success') is True, 'ordinary Cargo build completion')
+     rows = [r for r in records if r.get('reason') == 'compiler-artifact'
+-            and r['target']['name'] == 'codex_hepta_neuron' and 'lib' in r['target']['kind']
+-            and Path(r['target']['src_path']) == WORK / 'codex-rs/hepta-neuron/src/lib.rs']
++            and r['target']['name'] == 'codex_hepta_intelligence_eval' and 'lib' in r['target']['kind']
++            and Path(r['target']['src_path']) == WORK / 'codex-rs/hepta-intelligence-eval/src/lib.rs']
+     require(len(rows) == 1 and rows[0]['features'] == [] and not rows[0]['profile']['test'],
+             'same-source default-free ordinary library build')
+     require(not any(r.get('reason') == 'compiler-artifact' and r['target']['name'] == 'codex_utils_hia_native'
+@@ -473,14 +473,14 @@
+ 
+ 
+ def custody_test_product(inventory):
+-    require(len(inventory['products']) == 1, 'single original Neuron test executable')
++    require(len(inventory['products']) == 1, 'single original Eval test executable')
+     row = inventory['products'][0]
+     output = ROOT / 'CLOSED_TEST_PRODUCT.zip'
+     require(not output.exists(), 'create-only original test product custody')
+     with zipfile.ZipFile(output, 'x', compression=zipfile.ZIP_DEFLATED, compresslevel=6) as archive:
+         require(pin_file(Path(row['path']), 2 * GIB) == row, 'original executable before custody')
+         h, count = hashlib.sha256(), 0
+-        with Path(row['path']).open('rb') as source, archive.open('test/neuron-lib', 'w', force_zip64=True) as target:
++        with Path(row['path']).open('rb') as source, archive.open('test/eval-lib', 'w', force_zip64=True) as target:
+             for block in iter(lambda: source.read(MIB), b''):
+                 target.write(block)
+                 h.update(block)
+@@ -488,17 +488,17 @@
+                 wall()
+                 require(output.stat().st_size <= 256 * MIB, 'test product archive capacity')
+         require(count == row['bytes'] and h.hexdigest() == row['sha256'], 'complete original test executable bytes')
+-        manifest = (json.dumps({'members': {'test/neuron-lib': row}, 'new_HIA_native_calls': 0},
++        manifest = (json.dumps({'members': {'test/eval-lib': row}, 'new_HIA_native_calls': 0},
+                               sort_keys=True, indent=2) + '\n').encode()
+         archive.writestr('MANIFEST.json', manifest)
+     require(output.stat().st_size <= 256 * MIB, 'closed test archive capacity')
+     with output.open('rb') as stream:
+         os.fsync(stream.fileno())
+     with zipfile.ZipFile(output) as archive:
+-        require(set(archive.namelist()) == {'test/neuron-lib', 'MANIFEST.json'}
++        require(set(archive.namelist()) == {'test/eval-lib', 'MANIFEST.json'}
+                 and len(archive.namelist()) == 2, 'complete unique test product namespace')
+         h, count = hashlib.sha256(), 0
+-        with archive.open('test/neuron-lib') as source:
++        with archive.open('test/eval-lib') as source:
+             for block in iter(lambda: source.read(MIB), b''):
+                 h.update(block)
+                 count += len(block)
+@@ -535,15 +535,15 @@
+             'first attempt, offline Cargo qualification')
+     require(os.environ.get('EXPECTED_CONTROL_SHA') == os.environ['GITHUB_SHA']
+             and os.environ.get('QUALIFICATION_KEY') == PLAN['qualification_key'], 'original control identity')
+-    require(sha(read(PACKAGE / 'SOURCE_CAPSULE.json', 4 * MIB)) == PLAN['source_capsule_sha256'], 'exact nineteen-source capsule')
+-    require(not ROOT.exists(), 'create-only featureless19 evidence')
++    require(sha(read(PACKAGE / 'SOURCE_CAPSULE.json', 4 * MIB)) == PLAN['source_capsule_sha256'], 'exact four-source capsule')
++    require(not ROOT.exists(), 'create-only artifact-selection17 evidence')
+     ROOT.mkdir(mode=0o700)
+     save('INTENT.json', {'protocol_sha256': sha(read(PACKAGE / 'PROTOCOL.json', MIB)),
+          'runner_sha256': sha(read(Path(__file__), MIB)), 'commit': os.environ['GITHUB_SHA'],
+          'run_id': os.environ['GITHUB_RUN_ID'], 'attempt': os.environ['GITHUB_RUN_ATTEMPT'],
+          'qualification_key': PLAN['qualification_key'], 'source': PLAN['fixed_source_commit'],
+-         'scope': 'nineteen-source Gaussian featureless composition; seventeen new plus eight original parent-fence File/witness tests; no HIA or worker calls'})
+-    require(len(PLAN['allowed_overlay_paths']) == 19, 'exact source scope')
++         'scope': 'four-source artifact-plan selection join; five new and twelve original regression tests; no HIA or worker calls'})
++    require(len(PLAN['allowed_overlay_paths']) == 4, 'exact source scope')
+     MUTABLE_TEXT = {path: read(WORK / path, 8 * MIB) for path in PLAN['allowed_overlay_paths']}
+     source_check('PRE')
+     verify_tools()
+@@ -558,9 +558,9 @@
+     run_mutation('fmt_final')
+     require(execute('fmt_check') == 0, 'original final format check')
+     source_check('FORMATTED')
+-    require(execute('scoped_clippy') == 0, 'original scoped Neuron Clippy with tests')
++    require(execute('scoped_clippy') == 0, 'original scoped Eval Clippy with tests')
+     source_check('CLIPPY')
+-    require(execute('build_library') == 0, 'ordinary same-source Neuron library build')
++    require(execute('build_library') == 0, 'ordinary same-source Eval library build')
+     library_products = bind_library()
+     source_check('LIBRARY_BUILD')
+     require(execute('list_selected') == 0, 'actual complete library test listing')
+@@ -579,7 +579,7 @@
+     previous = previous_junit_identity()
+     code = execute('selected_tests')
+     result = collect_tests('selected_tests', inventory, code, previous)
+-    require(result['accepted'], 'twenty-five exact structural tests/JUnit/log acceptance')
++    require(result['accepted'], 'seventeen exact structural tests/JUnit/log acceptance')
+     verify_products(products)
+     source_check('FINAL')
+     verify_tools()
+@@ -587,9 +587,9 @@
+     source_check('CUSTODY')
+     monitor(force=True)
+     save('CALLS.json', CALLS)
+-    save('RESULT.json', {'schema': 'hepta.gaussian.prior-featureless19.github-result.r0', 'status': 'passed',
+-         'fixed_source_commit': PLAN['fixed_source_commit'], 'initial_overlay_count': 19,
+-         'required_selected_tests': 25, 'actual_selected_passes': result['passed_case_count'],
++    save('RESULT.json', {'schema': 'hepta.artifact-selection17.github-result.r0', 'status': 'passed',
++         'fixed_source_commit': PLAN['fixed_source_commit'], 'initial_overlay_count': 4,
++         'required_selected_tests': 17, 'actual_selected_passes': result['passed_case_count'],
+          'actual_complete_library_inventory': inventory['complete_inventory_count'],
+          'formatted_states': FORMATTED_STATES, 'tests': TEST_RESULTS,
+          'ordinary_library_build_stage_products': library_products,
+--- qualified19/source_guard.py
++++ artifact17/source_guard.py
+@@ -124,7 +124,7 @@
+     raw = read(capsule_file, 4 * 1024**2)
+     require(sha(raw) == plan['source_capsule_sha256'], 'frozen capsule digest')
+     capsule = strict_json(raw)
+-    require(capsule['schema'] == 'hepta.gaussian.prior-featureless19.source.r0', 'featureless19 capsule schema')
++    require(capsule['schema'] == 'hepta.artifact-selection17.source.r0', 'artifact-selection17 capsule schema')
+     require(capsule['base_revision'] == plan['fixed_source_commit'], 'fixed reviewed baseline')
+     require(git(base, 'rev-parse', 'HEAD').decode().strip() == plan['fixed_source_commit'], 'fixed checkout commit')
+     require(git(base, 'rev-parse', 'HEAD:codex-rs').decode().strip() == plan['fixed_codex_tree'], 'fixed Rust tree')
+@@ -142,14 +142,14 @@
+         require(len(data) == row['bytes'] and sha(data) == row['sha256'] and blob(data) == row['git_blob'],
+                 'complete parent bytes')
+         parents[path] = {k: row[k] for k in ('bytes', 'sha256', 'git_blob')}
+-    require(len(parents) == 7, 'seven exact parent files')
++    require(len(parents) == 2, 'two exact parent files')
+     paths = [row['path'] for row in capsule['files']]
+-    require(paths == sorted(set(paths)) == plan['allowed_overlay_paths'] and len(paths) == 19,
+-            'nineteen exact final source paths')
++    require(paths == sorted(set(paths)) == plan['allowed_overlay_paths'] and len(paths) == 4,
++            'four exact final source paths')
+     require(set(parents) <= set(paths), 'complete parent namespace')
+     for row in capsule['files']:
+         path = canonical_path(base, row['path'])
+-        require(row['path'].startswith('codex-rs/hepta-neuron/src/'), 'Neuron source-only addition')
++        require(row['path'].startswith('codex-rs/hepta-intelligence-eval/src/'), 'Eval source-only addition')
+         if row['path'] in parents:
+             actual = file_row(base, row['path'])
+             require(actual['mode'] == '100644' and all(actual[k] == v for k, v in parents[row['path']].items()),
+@@ -173,9 +173,9 @@
+     after = inventory(base, expected)
+     save(output / 'SOURCE_EXPECTED.json', after)
+     save(output / 'SOURCE_BINDING.json', {
+-        'schema': 'hepta.gaussian.prior-featureless19.github-source-binding.r0', 'capsule_sha256': sha(raw),
++        'schema': 'hepta.artifact-selection17.github-source-binding.r0', 'capsule_sha256': sha(raw),
+         'fixed_commit': plan['fixed_source_commit'], 'fixed_codex_tree': plan['fixed_codex_tree'],
+-        'source_file_count': len(after), 'initial_overlay_count': 19, 'full_parent_count': 7,
++        'source_file_count': len(after), 'initial_overlay_count': 4, 'full_parent_count': 2,
+         'source_bytes': sum(row['bytes'] for row in after), 'all_unlisted_tracked_paths_preserved': True,
+         'Rust_builds': 0, 'tests': 0, 'HIA_compile_VM_native': 0})
+     return after
+--- qualified19/artifact-selection17-gate-r0.yml
++++ artifact17/artifact-selection17-gate-r0.yml
+@@ -1,11 +1,11 @@
+-name: Gaussian featureless nineteen-source twenty-five structural tests R0
++name: Artifact selection four-source seventeen structural tests R0
+ 
+ "on":
+   push:
+     branches: [main]
+     paths:
+-      - ".github/workflows/gaussian-prior-featureless19-gate-r0.yml"
+-      - "research/cell_system_review_20261231/gaussian_prior_featureless19_github_r0/**"
++      - ".github/workflows/artifact-selection17-gate-r0.yml"
++      - "research/cell_system_review_20261231/artifact_selection17_github_r0/**"
+   workflow_dispatch:
+     inputs:
+       expected_control_sha:
+@@ -17,31 +17,31 @@
+   contents: read
+ 
+ concurrency:
+-  group: gaussian-prior-featureless19-${{ github.sha }}
++  group: artifact-selection17-${{ github.sha }}
+   cancel-in-progress: false
+ 
+ jobs:
+   fixed-source:
+-    if: github.run_attempt == 1
++    if: github.run_attempt == 1 && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[ARTIFACT-SELECTION17-R0-ONCE]'))
+     runs-on: ubuntu-24.04
+     timeout-minutes: 240
+     env:
+       PYTHONDONTWRITEBYTECODE: "1"
+       EXPECTED_CONTROL_SHA: ${{ github.event_name == 'push' && github.sha || inputs.expected_control_sha }}
+-      QUALIFICATION_KEY: a77714-gaussian-prior-featureless19-github-r0
++      QUALIFICATION_KEY: a77714-artifact-selection17-github-r0
+       GIT_OPTIONAL_LOCKS: "0"
+       CARGO_BUILD_JOBS: "2"
+       CARGO_PROFILE_DEV_DEBUG: "0"
+       CARGO_PROFILE_TEST_DEBUG: "0"
+       CARGO_INCREMENTAL: "0"
+       RUSTUP_TOOLCHAIN: "1.96.0"
+-      CAPSULE_REL: research/cell_system_review_20261231/gaussian_prior_featureless19_github_r0
++      CAPSULE_REL: research/cell_system_review_20261231/artifact_selection17_github_r0
+     steps:
+       - name: Create distinct CI evidence identity
+         shell: bash
+         run: |
+           set -euo pipefail
+-          evidence="$RUNNER_TEMP/gaussian-prior-featureless19-bootstrap-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
++          evidence="$RUNNER_TEMP/artifact-selection17-bootstrap-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+           test "$GITHUB_SHA" = "$EXPECTED_CONTROL_SHA"
+           mkdir -m 700 "$evidence"
+           printf '{"status":"started","workflow_commit":"%s","run_id":"%s","attempt":"%s","remote_h_retry":false}\n' \
+@@ -56,13 +56,13 @@
+           persist-credentials: false
+           sparse-checkout-cone-mode: false
+           sparse-checkout: |
+-            /research/cell_system_review_20261231/gaussian_prior_featureless19_github_r0/
+-            /.github/workflows/gaussian-prior-featureless19-gate-r0.yml
++            /research/cell_system_review_20261231/artifact_selection17_github_r0/
++            /.github/workflows/artifact-selection17-gate-r0.yml
+ 
+       - name: Checkout complete fixed production baseline
+         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+         with:
+-          ref: f9357e12607725ac29e957b7dc683a20b9009025
++          ref: dcf5832b31b24b0d8463a5d5b29901f5515d0f44
+           path: source
+           fetch-depth: 1
+           persist-credentials: false
+@@ -72,18 +72,18 @@
+         run: |
+           set -euo pipefail
+           python3 -B source/.github/scripts/hepta_runner_disk.py --phase prepare \
+-            --output "$RUNNER_TEMP/gaussian-prior-featureless19-bootstrap-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT/DISK_PREPARE.json"
++            --output "$RUNNER_TEMP/artifact-selection17-bootstrap-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT/DISK_PREPARE.json"
+ 
+       - name: Admit exact complete source and cold capacity
+         timeout-minutes: 10
+         run: |
+           set -euo pipefail
+           test "$(git -C control rev-parse HEAD)" = "$GITHUB_SHA"
+-          cmp "control/.github/workflows/gaussian-prior-featureless19-gate-r0.yml" \
+-            "control/$CAPSULE_REL/gaussian-prior-featureless19-gate-r0.yml"
++          cmp "control/.github/workflows/artifact-selection17-gate-r0.yml" \
++            "control/$CAPSULE_REL/artifact-selection17-gate-r0.yml"
+           python3 -B "control/$CAPSULE_REL/prepare_ci.py" "$GITHUB_WORKSPACE/source"
+-          cp "control/.github/workflows/gaussian-prior-featureless19-gate-r0.yml" \
+-            "$RUNNER_TEMP/gaussian-prior-featureless19-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT/evidence/EXECUTED_WORKFLOW.yml"
++          cp "control/.github/workflows/artifact-selection17-gate-r0.yml" \
++            "$RUNNER_TEMP/artifact-selection17-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT/evidence/EXECUTED_WORKFLOW.yml"
+ 
+       - name: Install exact Rust release and components
+         uses: dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489
+@@ -108,7 +108,7 @@
+         timeout-minutes: 5
+         run: |
+           set -euo pipefail
+-          tool_dir="$GAUSSIAN_OWNER_RESOURCE_ROOT/dotslash-install"
++          tool_dir="$ARTIFACT_SELECTION_RESOURCE_ROOT/dotslash-install"
+           mkdir -m 700 "$tool_dir"
+           curl --fail --location --retry 0 --max-time 120 \
+             https://github.com/meta/dotslash/releases/download/v0.5.9/dotslash-ubuntu-22.04.x86_64.v0.5.9.tar.gz \
+@@ -116,16 +116,16 @@
+           printf '%s  %s\n' ba6b6908c69db8264efdb8ee32f4906284ea3b77247c611339b5f60160cc5691 \
+             "$tool_dir/dotslash.tar.gz" | sha256sum --check --strict
+           tar -xzf "$tool_dir/dotslash.tar.gz" -C "$tool_dir"
+-          install -m 0755 "$tool_dir/dotslash" "$GAUSSIAN_OWNER_RESOURCE_ROOT/bin/dotslash"
+-          printf '%s\n' "$GAUSSIAN_OWNER_RESOURCE_ROOT/bin" >> "$GITHUB_PATH"
+-          export PATH="$GAUSSIAN_OWNER_RESOURCE_ROOT/bin:$PATH"
++          install -m 0755 "$tool_dir/dotslash" "$ARTIFACT_SELECTION_RESOURCE_ROOT/bin/dotslash"
++          printf '%s\n' "$ARTIFACT_SELECTION_RESOURCE_ROOT/bin" >> "$GITHUB_PATH"
++          export PATH="$ARTIFACT_SELECTION_RESOURCE_ROOT/bin:$PATH"
+           dotslash --version
+           # Use the original dotfile and its built-in content hash in this
+           # network preparation phase; later fmt retains the original command.
+           timeout --signal=TERM --kill-after=5s 120s \
+-            dotslash "$GAUSSIAN_OWNER_BASE/tools/buildifier" -version \
+-            > "$GAUSSIAN_OWNER_EVIDENCE/BUILDIFIER_VERSION.stdout" \
+-            2> "$GAUSSIAN_OWNER_EVIDENCE/BUILDIFIER_VERSION.stderr"
++            dotslash "$ARTIFACT_SELECTION_BASE/tools/buildifier" -version \
++            > "$ARTIFACT_SELECTION_EVIDENCE/BUILDIFIER_VERSION.stdout" \
++            2> "$ARTIFACT_SELECTION_EVIDENCE/BUILDIFIER_VERSION.stderr"
+ 
+       - name: Populate the new exact locked Cargo cache once
+         timeout-minutes: 31
+@@ -133,8 +133,8 @@
+         run: |
+           set -euo pipefail
+           timeout --signal=TERM --kill-after=15s 1800s \
+-            cargo fetch --locked > "$GAUSSIAN_OWNER_EVIDENCE/CARGO_FETCH.stdout" \
+-            2> "$GAUSSIAN_OWNER_EVIDENCE/CARGO_FETCH.stderr"
++            cargo fetch --locked > "$ARTIFACT_SELECTION_EVIDENCE/CARGO_FETCH.stdout" \
++            2> "$ARTIFACT_SELECTION_EVIDENCE/CARGO_FETCH.stderr"
+           python3 - <<'PY'
+           import hashlib, json, os
+           from pathlib import Path
+@@ -144,12 +144,12 @@
+           if total > 6*1024**3 or len(files) > 500000:
+               raise RuntimeError('cold Cargo cache exceeds frozen capacity')
+           lock = Path('Cargo.lock').read_bytes()
+-          Path(os.environ['GAUSSIAN_OWNER_EVIDENCE'],'CARGO_FETCH_RESULT.json').write_text(json.dumps({
++          Path(os.environ['ARTIFACT_SELECTION_EVIDENCE'],'CARGO_FETCH_RESULT.json').write_text(json.dumps({
+               'status':'completed', 'files':len(files), 'installed_bytes':total,
+               'lock_sha256':hashlib.sha256(lock).hexdigest(), 'tests':0}, sort_keys=True)+'\n')
+           PY
+ 
+-      - name: Execute bounded format, Neuron library and required 25 structural tests
++      - name: Execute bounded format, Eval library and required 17 structural tests
+         timeout-minutes: 122
+         run: python3 -B "control/$CAPSULE_REL/launch_ci.py"
+ 
+@@ -161,7 +161,7 @@
+           python3 - <<'PY'
+           import json, os
+           from pathlib import Path
+-          root=Path(os.environ['RUNNER_TEMP'])/('gaussian-prior-featureless19-bootstrap-'+os.environ['GITHUB_RUN_ID']+'-'+os.environ['GITHUB_RUN_ATTEMPT'])
++          root=Path(os.environ['RUNNER_TEMP'])/('artifact-selection17-bootstrap-'+os.environ['GITHUB_RUN_ID']+'-'+os.environ['GITHUB_RUN_ATTEMPT'])
+           root.mkdir(mode=0o700, exist_ok=True)
+           (root/'JOB_STATUS.json').write_text(json.dumps({'status_before_upload':os.environ['JOB_STATUS'],
+             'workflow_commit':os.environ['GITHUB_SHA'],'run_id':os.environ['GITHUB_RUN_ID'],
+@@ -173,10 +173,10 @@
+         timeout-minutes: 10
+         uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f
+         with:
+-          name: gaussian-prior-featureless19-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
++          name: artifact-selection17-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+           path: |
+-            ${{ runner.temp }}/gaussian-prior-featureless19-bootstrap-${{ github.run_id }}-${{ github.run_attempt }}/
+-            ${{ runner.temp }}/gaussian-prior-featureless19-${{ github.run_id }}-${{ github.run_attempt }}/evidence/
++            ${{ runner.temp }}/artifact-selection17-bootstrap-${{ github.run_id }}-${{ github.run_attempt }}/
++            ${{ runner.temp }}/artifact-selection17-${{ github.run_id }}-${{ github.run_attempt }}/evidence/
+           include-hidden-files: true
+           if-no-files-found: error
+           retention-days: 14

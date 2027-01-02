@@ -1,0 +1,1763 @@
+{
+  "schema": "hcsn-hold-v2-independent-saved-record-audit-v1",
+  "status": "passed",
+  "audit_checks": 430,
+  "identities": {
+    "hold_budget.py": {
+      "bytes": 10017,
+      "sha256": "72db51eea0e620f703825ab0d6858ec4183312d8c9a30a1e47435ea7efa2bd71",
+      "git_blob": "24d1851bec24cefa9fd2cfe4d02a356ecf79948b"
+    },
+    "qualify_hold.py": {
+      "bytes": 11155,
+      "sha256": "7e85e6bd117b48e8d7ae56d32227afe42303e0b4a2fef3533f5cbc800274c439",
+      "git_blob": "981f67a86a0c52bddf5b85cfbff61f15a3447160"
+    },
+    "HOLD_PROTOCOL.json": {
+      "bytes": 8355,
+      "sha256": "1d84d632d30de6a51378018b055bcb5c0b781d43557962ab28ef60e6abaf9244",
+      "git_blob": "7127d348c4e511cc8ea221b8a9fc2f80cfd547c7"
+    },
+    "HOLD_SOURCE_FREEZE.json": {
+      "bytes": 1127,
+      "sha256": "356d31010435acc25606283beb9e5a9927cf72529d7e1425f52fc5cdf23a0ef9",
+      "git_blob": "8638a4aabc16120f22615e42e85e4caf7d90735e"
+    },
+    "HOLD_RISK_BUDGET_ZH.md": {
+      "sha256": "20b24b4ad2d59a2a2170bf029deadecade9c715768689071b2b1663f4033d01f",
+      "git_blob": "1d08961013444b3cff1208c65b1c7e0b65716fc8"
+    }
+  },
+  "result_git_blob": "c05317bd652a6768e09abeedf5ae350aa817e38d",
+  "prior_scientific_assertions": 302,
+  "scientific_driver_invocations": 0,
+  "candidate_function_calls": 0,
+  "quadrature_calls": 0,
+  "qp_solves": 0,
+  "retained_coefficient_records": 12,
+  "retained_action_records": 18,
+  "source_files_verified": 9,
+  "checks": [
+    {
+      "label": "provided Git blob: hold_budget.py",
+      "passed": true
+    },
+    {
+      "label": "provided Git blob: qualify_hold.py",
+      "passed": true
+    },
+    {
+      "label": "provided Git blob: HOLD_PROTOCOL.json",
+      "passed": true
+    },
+    {
+      "label": "provided Git blob: HOLD_SOURCE_FREEZE.json",
+      "passed": true
+    },
+    {
+      "label": "confirmed current proof blob",
+      "passed": true
+    },
+    {
+      "label": "retained result original blob",
+      "passed": true
+    },
+    {
+      "label": "result binds the complete freeze",
+      "passed": true
+    },
+    {
+      "label": "frozen file: PROTOCOL.json",
+      "passed": true
+    },
+    {
+      "label": "frozen file: bounded_risk_floor.py",
+      "passed": true
+    },
+    {
+      "label": "frozen file: independent_reference.py",
+      "passed": true
+    },
+    {
+      "label": "frozen file: outward_decimal.py",
+      "passed": true
+    },
+    {
+      "label": "frozen file: qualify.py",
+      "passed": true
+    },
+    {
+      "label": "frozen file: risk_projection.py",
+      "passed": true
+    },
+    {
+      "label": "frozen file: hold_budget.py",
+      "passed": true
+    },
+    {
+      "label": "frozen file: qualify_hold.py",
+      "passed": true
+    },
+    {
+      "label": "frozen file: HOLD_PROTOCOL.json",
+      "passed": true
+    },
+    {
+      "label": "original 302-check result summary",
+      "passed": true
+    },
+    {
+      "label": "coefficient result count",
+      "passed": true
+    },
+    {
+      "label": "held record count",
+      "passed": true
+    },
+    {
+      "label": "rejection record count",
+      "passed": true
+    },
+    {
+      "label": "declared rejection names present",
+      "passed": true
+    },
+    {
+      "label": "no unobserved physical execution claim",
+      "passed": true
+    },
+    {
+      "label": "coefficient branch: negative_first",
+      "passed": true
+    },
+    {
+      "label": "exact bound constants: negative_first",
+      "passed": true
+    },
+    {
+      "label": "retained reference inside interval: negative_first",
+      "passed": true
+    },
+    {
+      "label": "saved upper/lower sum comparison: negative_first",
+      "passed": true
+    },
+    {
+      "label": "coefficient branch: crossing",
+      "passed": true
+    },
+    {
+      "label": "exact bound constants: crossing",
+      "passed": true
+    },
+    {
+      "label": "retained reference inside interval: crossing",
+      "passed": true
+    },
+    {
+      "label": "saved upper/lower sum comparison: crossing",
+      "passed": true
+    },
+    {
+      "label": "coefficient branch: constant",
+      "passed": true
+    },
+    {
+      "label": "exact bound constants: constant",
+      "passed": true
+    },
+    {
+      "label": "retained reference inside interval: constant",
+      "passed": true
+    },
+    {
+      "label": "rational constant integral: constant",
+      "passed": true
+    },
+    {
+      "label": "saved upper/lower sum comparison: constant",
+      "passed": true
+    },
+    {
+      "label": "coefficient branch: positive_first",
+      "passed": true
+    },
+    {
+      "label": "exact bound constants: positive_first",
+      "passed": true
+    },
+    {
+      "label": "retained reference inside interval: positive_first",
+      "passed": true
+    },
+    {
+      "label": "saved upper/lower sum comparison: positive_first",
+      "passed": true
+    },
+    {
+      "label": "coefficient branch: single",
+      "passed": true
+    },
+    {
+      "label": "exact bound constants: single",
+      "passed": true
+    },
+    {
+      "label": "retained reference inside interval: single",
+      "passed": true
+    },
+    {
+      "label": "coefficient branch: multi_terminal",
+      "passed": true
+    },
+    {
+      "label": "exact bound constants: multi_terminal",
+      "passed": true
+    },
+    {
+      "label": "retained reference inside interval: multi_terminal",
+      "passed": true
+    },
+    {
+      "label": "saved upper/lower sum comparison: multi_terminal",
+      "passed": true
+    },
+    {
+      "label": "coefficient branch: large_negative",
+      "passed": true
+    },
+    {
+      "label": "exact bound constants: large_negative",
+      "passed": true
+    },
+    {
+      "label": "retained reference inside interval: large_negative",
+      "passed": true
+    },
+    {
+      "label": "saved upper/lower sum comparison: large_negative",
+      "passed": true
+    },
+    {
+      "label": "coefficient branch: zero_weight",
+      "passed": true
+    },
+    {
+      "label": "exact bound constants: zero_weight",
+      "passed": true
+    },
+    {
+      "label": "retained reference inside interval: zero_weight",
+      "passed": true
+    },
+    {
+      "label": "structural zero: zero_weight",
+      "passed": true
+    },
+    {
+      "label": "coefficient branch: zero_length",
+      "passed": true
+    },
+    {
+      "label": "exact bound constants: zero_length",
+      "passed": true
+    },
+    {
+      "label": "retained reference inside interval: zero_length",
+      "passed": true
+    },
+    {
+      "label": "structural zero: zero_length",
+      "passed": true
+    },
+    {
+      "label": "coefficient branch: cut_at_start",
+      "passed": true
+    },
+    {
+      "label": "exact bound constants: cut_at_start",
+      "passed": true
+    },
+    {
+      "label": "retained reference inside interval: cut_at_start",
+      "passed": true
+    },
+    {
+      "label": "saved upper/lower sum comparison: cut_at_start",
+      "passed": true
+    },
+    {
+      "label": "coefficient branch: cut_at_end",
+      "passed": true
+    },
+    {
+      "label": "exact bound constants: cut_at_end",
+      "passed": true
+    },
+    {
+      "label": "retained reference inside interval: cut_at_end",
+      "passed": true
+    },
+    {
+      "label": "rational constant integral: cut_at_end",
+      "passed": true
+    },
+    {
+      "label": "saved upper/lower sum comparison: cut_at_end",
+      "passed": true
+    },
+    {
+      "label": "coefficient branch: fractional_cut",
+      "passed": true
+    },
+    {
+      "label": "exact bound constants: fractional_cut",
+      "passed": true
+    },
+    {
+      "label": "retained reference inside interval: fractional_cut",
+      "passed": true
+    },
+    {
+      "label": "saved upper/lower sum comparison: fractional_cut",
+      "passed": true
+    },
+    {
+      "label": "finite grid trace count: single_two",
+      "passed": true
+    },
+    {
+      "label": "ledger continuity and debit: single_two/0",
+      "passed": true
+    },
+    {
+      "label": "non-replenishing allowance: single_two/0",
+      "passed": true
+    },
+    {
+      "label": "fixed absolute grid: single_two/0",
+      "passed": true
+    },
+    {
+      "label": "root identity: single_two/0",
+      "passed": true
+    },
+    {
+      "label": "frozen nominal values: single_two/0",
+      "passed": true
+    },
+    {
+      "label": "nonnegative risk coefficients: single_two/0",
+      "passed": true
+    },
+    {
+      "label": "independent actual action debit: single_two/0",
+      "passed": true
+    },
+    {
+      "label": "exact binary64 cap: single_two/0/0",
+      "passed": true
+    },
+    {
+      "label": "actual representable upward action: single_two/0/0",
+      "passed": true
+    },
+    {
+      "label": "exact binary64 cap: single_two/0/1",
+      "passed": true
+    },
+    {
+      "label": "actual representable upward action: single_two/0/1",
+      "passed": true
+    },
+    {
+      "label": "risk halfspace sign: single_two/0",
+      "passed": true
+    },
+    {
+      "label": "independent halfspace complementary slackness: single_two/0",
+      "passed": true
+    },
+    {
+      "label": "independent box normal-cone KKT: single_two/0/0",
+      "passed": true
+    },
+    {
+      "label": "independent box normal-cone KKT: single_two/0/1",
+      "passed": true
+    },
+    {
+      "label": "independent objective identity: single_two/0",
+      "passed": true
+    },
+    {
+      "label": "zero-debit upper action feasible: single_two/0",
+      "passed": true
+    },
+    {
+      "label": "record execution scope: single_two/0",
+      "passed": true
+    },
+    {
+      "label": "pathwise total debit within root balance: single_two/0",
+      "passed": true
+    },
+    {
+      "label": "ledger continuity and debit: single_two/1",
+      "passed": true
+    },
+    {
+      "label": "non-replenishing allowance: single_two/1",
+      "passed": true
+    },
+    {
+      "label": "fixed absolute grid: single_two/1",
+      "passed": true
+    },
+    {
+      "label": "root identity: single_two/1",
+      "passed": true
+    },
+    {
+      "label": "frozen nominal values: single_two/1",
+      "passed": true
+    },
+    {
+      "label": "nonnegative risk coefficients: single_two/1",
+      "passed": true
+    },
+    {
+      "label": "independent actual action debit: single_two/1",
+      "passed": true
+    },
+    {
+      "label": "exact binary64 cap: single_two/1/0",
+      "passed": true
+    },
+    {
+      "label": "actual representable upward action: single_two/1/0",
+      "passed": true
+    },
+    {
+      "label": "exact binary64 cap: single_two/1/1",
+      "passed": true
+    },
+    {
+      "label": "actual representable upward action: single_two/1/1",
+      "passed": true
+    },
+    {
+      "label": "risk halfspace sign: single_two/1",
+      "passed": true
+    },
+    {
+      "label": "independent halfspace complementary slackness: single_two/1",
+      "passed": true
+    },
+    {
+      "label": "independent box normal-cone KKT: single_two/1/0",
+      "passed": true
+    },
+    {
+      "label": "independent box normal-cone KKT: single_two/1/1",
+      "passed": true
+    },
+    {
+      "label": "independent objective identity: single_two/1",
+      "passed": true
+    },
+    {
+      "label": "zero-debit upper action feasible: single_two/1",
+      "passed": true
+    },
+    {
+      "label": "record execution scope: single_two/1",
+      "passed": true
+    },
+    {
+      "label": "pathwise total debit within root balance: single_two/1",
+      "passed": true
+    },
+    {
+      "label": "ledger continuity and debit: single_two/2",
+      "passed": true
+    },
+    {
+      "label": "non-replenishing allowance: single_two/2",
+      "passed": true
+    },
+    {
+      "label": "fixed absolute grid: single_two/2",
+      "passed": true
+    },
+    {
+      "label": "root identity: single_two/2",
+      "passed": true
+    },
+    {
+      "label": "frozen nominal values: single_two/2",
+      "passed": true
+    },
+    {
+      "label": "nonnegative risk coefficients: single_two/2",
+      "passed": true
+    },
+    {
+      "label": "independent actual action debit: single_two/2",
+      "passed": true
+    },
+    {
+      "label": "exact binary64 cap: single_two/2/0",
+      "passed": true
+    },
+    {
+      "label": "actual representable upward action: single_two/2/0",
+      "passed": true
+    },
+    {
+      "label": "exact binary64 cap: single_two/2/1",
+      "passed": true
+    },
+    {
+      "label": "actual representable upward action: single_two/2/1",
+      "passed": true
+    },
+    {
+      "label": "risk halfspace sign: single_two/2",
+      "passed": true
+    },
+    {
+      "label": "independent halfspace complementary slackness: single_two/2",
+      "passed": true
+    },
+    {
+      "label": "independent box normal-cone KKT: single_two/2/0",
+      "passed": true
+    },
+    {
+      "label": "independent box normal-cone KKT: single_two/2/1",
+      "passed": true
+    },
+    {
+      "label": "independent objective identity: single_two/2",
+      "passed": true
+    },
+    {
+      "label": "zero-debit upper action feasible: single_two/2",
+      "passed": true
+    },
+    {
+      "label": "record execution scope: single_two/2",
+      "passed": true
+    },
+    {
+      "label": "pathwise total debit within root balance: single_two/2",
+      "passed": true
+    },
+    {
+      "label": "profile final ledger: single_two",
+      "passed": true
+    },
+    {
+      "label": "finite grid trace count: multi_mixed",
+      "passed": true
+    },
+    {
+      "label": "ledger continuity and debit: multi_mixed/0",
+      "passed": true
+    },
+    {
+      "label": "non-replenishing allowance: multi_mixed/0",
+      "passed": true
+    },
+    {
+      "label": "fixed absolute grid: multi_mixed/0",
+      "passed": true
+    },
+    {
+      "label": "root identity: multi_mixed/0",
+      "passed": true
+    },
+    {
+      "label": "frozen nominal values: multi_mixed/0",
+      "passed": true
+    },
+    {
+      "label": "nonnegative risk coefficients: multi_mixed/0",
+      "passed": true
+    },
+    {
+      "label": "independent actual action debit: multi_mixed/0",
+      "passed": true
+    },
+    {
+      "label": "exact binary64 cap: multi_mixed/0/0",
+      "passed": true
+    },
+    {
+      "label": "actual representable upward action: multi_mixed/0/0",
+      "passed": true
+    },
+    {
+      "label": "exact binary64 cap: multi_mixed/0/1",
+      "passed": true
+    },
+    {
+      "label": "actual representable upward action: multi_mixed/0/1",
+      "passed": true
+    },
+    {
+      "label": "risk halfspace sign: multi_mixed/0",
+      "passed": true
+    },
+    {
+      "label": "independent halfspace complementary slackness: multi_mixed/0",
+      "passed": true
+    },
+    {
+      "label": "independent box normal-cone KKT: multi_mixed/0/0",
+      "passed": true
+    },
+    {
+      "label": "independent box normal-cone KKT: multi_mixed/0/1",
+      "passed": true
+    },
+    {
+      "label": "independent objective identity: multi_mixed/0",
+      "passed": true
+    },
+    {
+      "label": "zero-debit upper action feasible: multi_mixed/0",
+      "passed": true
+    },
+    {
+      "label": "record execution scope: multi_mixed/0",
+      "passed": true
+    },
+    {
+      "label": "pathwise total debit within root balance: multi_mixed/0",
+      "passed": true
+    },
+    {
+      "label": "ledger continuity and debit: multi_mixed/1",
+      "passed": true
+    },
+    {
+      "label": "non-replenishing allowance: multi_mixed/1",
+      "passed": true
+    },
+    {
+      "label": "fixed absolute grid: multi_mixed/1",
+      "passed": true
+    },
+    {
+      "label": "root identity: multi_mixed/1",
+      "passed": true
+    },
+    {
+      "label": "frozen nominal values: multi_mixed/1",
+      "passed": true
+    },
+    {
+      "label": "nonnegative risk coefficients: multi_mixed/1",
+      "passed": true
+    },
+    {
+      "label": "independent actual action debit: multi_mixed/1",
+      "passed": true
+    },
+    {
+      "label": "exact binary64 cap: multi_mixed/1/0",
+      "passed": true
+    },
+    {
+      "label": "actual representable upward action: multi_mixed/1/0",
+      "passed": true
+    },
+    {
+      "label": "exact binary64 cap: multi_mixed/1/1",
+      "passed": true
+    },
+    {
+      "label": "actual representable upward action: multi_mixed/1/1",
+      "passed": true
+    },
+    {
+      "label": "risk halfspace sign: multi_mixed/1",
+      "passed": true
+    },
+    {
+      "label": "independent halfspace complementary slackness: multi_mixed/1",
+      "passed": true
+    },
+    {
+      "label": "independent box normal-cone KKT: multi_mixed/1/0",
+      "passed": true
+    },
+    {
+      "label": "independent box normal-cone KKT: multi_mixed/1/1",
+      "passed": true
+    },
+    {
+      "label": "independent objective identity: multi_mixed/1",
+      "passed": true
+    },
+    {
+      "label": "zero-debit upper action feasible: multi_mixed/1",
+      "passed": true
+    },
+    {
+      "label": "record execution scope: multi_mixed/1",
+      "passed": true
+    },
+    {
+      "label": "pathwise total debit within root balance: multi_mixed/1",
+      "passed": true
+    },
+    {
+      "label": "ledger continuity and debit: multi_mixed/2",
+      "passed": true
+    },
+    {
+      "label": "non-replenishing allowance: multi_mixed/2",
+      "passed": true
+    },
+    {
+      "label": "fixed absolute grid: multi_mixed/2",
+      "passed": true
+    },
+    {
+      "label": "root identity: multi_mixed/2",
+      "passed": true
+    },
+    {
+      "label": "frozen nominal values: multi_mixed/2",
+      "passed": true
+    },
+    {
+      "label": "nonnegative risk coefficients: multi_mixed/2",
+      "passed": true
+    },
+    {
+      "label": "independent actual action debit: multi_mixed/2",
+      "passed": true
+    },
+    {
+      "label": "exact binary64 cap: multi_mixed/2/0",
+      "passed": true
+    },
+    {
+      "label": "actual representable upward action: multi_mixed/2/0",
+      "passed": true
+    },
+    {
+      "label": "exact binary64 cap: multi_mixed/2/1",
+      "passed": true
+    },
+    {
+      "label": "actual representable upward action: multi_mixed/2/1",
+      "passed": true
+    },
+    {
+      "label": "risk halfspace sign: multi_mixed/2",
+      "passed": true
+    },
+    {
+      "label": "independent halfspace complementary slackness: multi_mixed/2",
+      "passed": true
+    },
+    {
+      "label": "independent box normal-cone KKT: multi_mixed/2/0",
+      "passed": true
+    },
+    {
+      "label": "independent box normal-cone KKT: multi_mixed/2/1",
+      "passed": true
+    },
+    {
+      "label": "independent objective identity: multi_mixed/2",
+      "passed": true
+    },
+    {
+      "label": "zero-debit upper action feasible: multi_mixed/2",
+      "passed": true
+    },
+    {
+      "label": "record execution scope: multi_mixed/2",
+      "passed": true
+    },
+    {
+      "label": "pathwise total debit within root balance: multi_mixed/2",
+      "passed": true
+    },
+    {
+      "label": "profile final ledger: multi_mixed",
+      "passed": true
+    },
+    {
+      "label": "finite grid trace count: zero_weight",
+      "passed": true
+    },
+    {
+      "label": "ledger continuity and debit: zero_weight/0",
+      "passed": true
+    },
+    {
+      "label": "non-replenishing allowance: zero_weight/0",
+      "passed": true
+    },
+    {
+      "label": "fixed absolute grid: zero_weight/0",
+      "passed": true
+    },
+    {
+      "label": "root identity: zero_weight/0",
+      "passed": true
+    },
+    {
+      "label": "frozen nominal values: zero_weight/0",
+      "passed": true
+    },
+    {
+      "label": "nonnegative risk coefficients: zero_weight/0",
+      "passed": true
+    },
+    {
+      "label": "independent actual action debit: zero_weight/0",
+      "passed": true
+    },
+    {
+      "label": "exact binary64 cap: zero_weight/0/0",
+      "passed": true
+    },
+    {
+      "label": "actual representable upward action: zero_weight/0/0",
+      "passed": true
+    },
+    {
+      "label": "zero-weight exact coefficient: zero_weight/0/0",
+      "passed": true
+    },
+    {
+      "label": "exact binary64 cap: zero_weight/0/1",
+      "passed": true
+    },
+    {
+      "label": "actual representable upward action: zero_weight/0/1",
+      "passed": true
+    },
+    {
+      "label": "risk halfspace sign: zero_weight/0",
+      "passed": true
+    },
+    {
+      "label": "independent halfspace complementary slackness: zero_weight/0",
+      "passed": true
+    },
+    {
+      "label": "independent box normal-cone KKT: zero_weight/0/0",
+      "passed": true
+    },
+    {
+      "label": "independent box normal-cone KKT: zero_weight/0/1",
+      "passed": true
+    },
+    {
+      "label": "independent objective identity: zero_weight/0",
+      "passed": true
+    },
+    {
+      "label": "zero-debit upper action feasible: zero_weight/0",
+      "passed": true
+    },
+    {
+      "label": "record execution scope: zero_weight/0",
+      "passed": true
+    },
+    {
+      "label": "pathwise total debit within root balance: zero_weight/0",
+      "passed": true
+    },
+    {
+      "label": "ledger continuity and debit: zero_weight/1",
+      "passed": true
+    },
+    {
+      "label": "non-replenishing allowance: zero_weight/1",
+      "passed": true
+    },
+    {
+      "label": "fixed absolute grid: zero_weight/1",
+      "passed": true
+    },
+    {
+      "label": "root identity: zero_weight/1",
+      "passed": true
+    },
+    {
+      "label": "frozen nominal values: zero_weight/1",
+      "passed": true
+    },
+    {
+      "label": "nonnegative risk coefficients: zero_weight/1",
+      "passed": true
+    },
+    {
+      "label": "independent actual action debit: zero_weight/1",
+      "passed": true
+    },
+    {
+      "label": "exact binary64 cap: zero_weight/1/0",
+      "passed": true
+    },
+    {
+      "label": "actual representable upward action: zero_weight/1/0",
+      "passed": true
+    },
+    {
+      "label": "zero-weight exact coefficient: zero_weight/1/0",
+      "passed": true
+    },
+    {
+      "label": "exact binary64 cap: zero_weight/1/1",
+      "passed": true
+    },
+    {
+      "label": "actual representable upward action: zero_weight/1/1",
+      "passed": true
+    },
+    {
+      "label": "risk halfspace sign: zero_weight/1",
+      "passed": true
+    },
+    {
+      "label": "independent halfspace complementary slackness: zero_weight/1",
+      "passed": true
+    },
+    {
+      "label": "independent box normal-cone KKT: zero_weight/1/0",
+      "passed": true
+    },
+    {
+      "label": "independent box normal-cone KKT: zero_weight/1/1",
+      "passed": true
+    },
+    {
+      "label": "independent objective identity: zero_weight/1",
+      "passed": true
+    },
+    {
+      "label": "zero-debit upper action feasible: zero_weight/1",
+      "passed": true
+    },
+    {
+      "label": "record execution scope: zero_weight/1",
+      "passed": true
+    },
+    {
+      "label": "pathwise total debit within root balance: zero_weight/1",
+      "passed": true
+    },
+    {
+      "label": "ledger continuity and debit: zero_weight/2",
+      "passed": true
+    },
+    {
+      "label": "non-replenishing allowance: zero_weight/2",
+      "passed": true
+    },
+    {
+      "label": "fixed absolute grid: zero_weight/2",
+      "passed": true
+    },
+    {
+      "label": "root identity: zero_weight/2",
+      "passed": true
+    },
+    {
+      "label": "frozen nominal values: zero_weight/2",
+      "passed": true
+    },
+    {
+      "label": "nonnegative risk coefficients: zero_weight/2",
+      "passed": true
+    },
+    {
+      "label": "independent actual action debit: zero_weight/2",
+      "passed": true
+    },
+    {
+      "label": "exact binary64 cap: zero_weight/2/0",
+      "passed": true
+    },
+    {
+      "label": "actual representable upward action: zero_weight/2/0",
+      "passed": true
+    },
+    {
+      "label": "zero-weight exact coefficient: zero_weight/2/0",
+      "passed": true
+    },
+    {
+      "label": "exact binary64 cap: zero_weight/2/1",
+      "passed": true
+    },
+    {
+      "label": "actual representable upward action: zero_weight/2/1",
+      "passed": true
+    },
+    {
+      "label": "risk halfspace sign: zero_weight/2",
+      "passed": true
+    },
+    {
+      "label": "independent halfspace complementary slackness: zero_weight/2",
+      "passed": true
+    },
+    {
+      "label": "independent box normal-cone KKT: zero_weight/2/0",
+      "passed": true
+    },
+    {
+      "label": "independent box normal-cone KKT: zero_weight/2/1",
+      "passed": true
+    },
+    {
+      "label": "independent objective identity: zero_weight/2",
+      "passed": true
+    },
+    {
+      "label": "zero-debit upper action feasible: zero_weight/2",
+      "passed": true
+    },
+    {
+      "label": "record execution scope: zero_weight/2",
+      "passed": true
+    },
+    {
+      "label": "pathwise total debit within root balance: zero_weight/2",
+      "passed": true
+    },
+    {
+      "label": "profile final ledger: zero_weight",
+      "passed": true
+    },
+    {
+      "label": "finite grid trace count: refractory",
+      "passed": true
+    },
+    {
+      "label": "ledger continuity and debit: refractory/0",
+      "passed": true
+    },
+    {
+      "label": "non-replenishing allowance: refractory/0",
+      "passed": true
+    },
+    {
+      "label": "fixed absolute grid: refractory/0",
+      "passed": true
+    },
+    {
+      "label": "root identity: refractory/0",
+      "passed": true
+    },
+    {
+      "label": "frozen nominal values: refractory/0",
+      "passed": true
+    },
+    {
+      "label": "nonnegative risk coefficients: refractory/0",
+      "passed": true
+    },
+    {
+      "label": "independent actual action debit: refractory/0",
+      "passed": true
+    },
+    {
+      "label": "exact binary64 cap: refractory/0/0",
+      "passed": true
+    },
+    {
+      "label": "actual representable upward action: refractory/0/0",
+      "passed": true
+    },
+    {
+      "label": "exact binary64 cap: refractory/0/1",
+      "passed": true
+    },
+    {
+      "label": "actual representable upward action: refractory/0/1",
+      "passed": true
+    },
+    {
+      "label": "risk halfspace sign: refractory/0",
+      "passed": true
+    },
+    {
+      "label": "independent halfspace complementary slackness: refractory/0",
+      "passed": true
+    },
+    {
+      "label": "independent box normal-cone KKT: refractory/0/0",
+      "passed": true
+    },
+    {
+      "label": "independent box normal-cone KKT: refractory/0/1",
+      "passed": true
+    },
+    {
+      "label": "independent objective identity: refractory/0",
+      "passed": true
+    },
+    {
+      "label": "zero-debit upper action feasible: refractory/0",
+      "passed": true
+    },
+    {
+      "label": "record execution scope: refractory/0",
+      "passed": true
+    },
+    {
+      "label": "pathwise total debit within root balance: refractory/0",
+      "passed": true
+    },
+    {
+      "label": "ledger continuity and debit: refractory/1",
+      "passed": true
+    },
+    {
+      "label": "non-replenishing allowance: refractory/1",
+      "passed": true
+    },
+    {
+      "label": "fixed absolute grid: refractory/1",
+      "passed": true
+    },
+    {
+      "label": "root identity: refractory/1",
+      "passed": true
+    },
+    {
+      "label": "frozen nominal values: refractory/1",
+      "passed": true
+    },
+    {
+      "label": "nonnegative risk coefficients: refractory/1",
+      "passed": true
+    },
+    {
+      "label": "independent actual action debit: refractory/1",
+      "passed": true
+    },
+    {
+      "label": "exact binary64 cap: refractory/1/0",
+      "passed": true
+    },
+    {
+      "label": "actual representable upward action: refractory/1/0",
+      "passed": true
+    },
+    {
+      "label": "exact binary64 cap: refractory/1/1",
+      "passed": true
+    },
+    {
+      "label": "actual representable upward action: refractory/1/1",
+      "passed": true
+    },
+    {
+      "label": "risk halfspace sign: refractory/1",
+      "passed": true
+    },
+    {
+      "label": "independent halfspace complementary slackness: refractory/1",
+      "passed": true
+    },
+    {
+      "label": "independent box normal-cone KKT: refractory/1/0",
+      "passed": true
+    },
+    {
+      "label": "independent box normal-cone KKT: refractory/1/1",
+      "passed": true
+    },
+    {
+      "label": "independent objective identity: refractory/1",
+      "passed": true
+    },
+    {
+      "label": "zero-debit upper action feasible: refractory/1",
+      "passed": true
+    },
+    {
+      "label": "record execution scope: refractory/1",
+      "passed": true
+    },
+    {
+      "label": "pathwise total debit within root balance: refractory/1",
+      "passed": true
+    },
+    {
+      "label": "ledger continuity and debit: refractory/2",
+      "passed": true
+    },
+    {
+      "label": "non-replenishing allowance: refractory/2",
+      "passed": true
+    },
+    {
+      "label": "fixed absolute grid: refractory/2",
+      "passed": true
+    },
+    {
+      "label": "root identity: refractory/2",
+      "passed": true
+    },
+    {
+      "label": "frozen nominal values: refractory/2",
+      "passed": true
+    },
+    {
+      "label": "nonnegative risk coefficients: refractory/2",
+      "passed": true
+    },
+    {
+      "label": "independent actual action debit: refractory/2",
+      "passed": true
+    },
+    {
+      "label": "exact binary64 cap: refractory/2/0",
+      "passed": true
+    },
+    {
+      "label": "actual representable upward action: refractory/2/0",
+      "passed": true
+    },
+    {
+      "label": "exact binary64 cap: refractory/2/1",
+      "passed": true
+    },
+    {
+      "label": "actual representable upward action: refractory/2/1",
+      "passed": true
+    },
+    {
+      "label": "risk halfspace sign: refractory/2",
+      "passed": true
+    },
+    {
+      "label": "independent halfspace complementary slackness: refractory/2",
+      "passed": true
+    },
+    {
+      "label": "independent box normal-cone KKT: refractory/2/0",
+      "passed": true
+    },
+    {
+      "label": "independent box normal-cone KKT: refractory/2/1",
+      "passed": true
+    },
+    {
+      "label": "independent objective identity: refractory/2",
+      "passed": true
+    },
+    {
+      "label": "zero-debit upper action feasible: refractory/2",
+      "passed": true
+    },
+    {
+      "label": "record execution scope: refractory/2",
+      "passed": true
+    },
+    {
+      "label": "pathwise total debit within root balance: refractory/2",
+      "passed": true
+    },
+    {
+      "label": "profile final ledger: refractory",
+      "passed": true
+    },
+    {
+      "label": "finite grid trace count: zero_balance",
+      "passed": true
+    },
+    {
+      "label": "ledger continuity and debit: zero_balance/0",
+      "passed": true
+    },
+    {
+      "label": "non-replenishing allowance: zero_balance/0",
+      "passed": true
+    },
+    {
+      "label": "fixed absolute grid: zero_balance/0",
+      "passed": true
+    },
+    {
+      "label": "root identity: zero_balance/0",
+      "passed": true
+    },
+    {
+      "label": "frozen nominal values: zero_balance/0",
+      "passed": true
+    },
+    {
+      "label": "nonnegative risk coefficients: zero_balance/0",
+      "passed": true
+    },
+    {
+      "label": "independent actual action debit: zero_balance/0",
+      "passed": true
+    },
+    {
+      "label": "exact binary64 cap: zero_balance/0/0",
+      "passed": true
+    },
+    {
+      "label": "actual representable upward action: zero_balance/0/0",
+      "passed": true
+    },
+    {
+      "label": "exact binary64 cap: zero_balance/0/1",
+      "passed": true
+    },
+    {
+      "label": "actual representable upward action: zero_balance/0/1",
+      "passed": true
+    },
+    {
+      "label": "risk halfspace sign: zero_balance/0",
+      "passed": true
+    },
+    {
+      "label": "independent halfspace complementary slackness: zero_balance/0",
+      "passed": true
+    },
+    {
+      "label": "independent box normal-cone KKT: zero_balance/0/0",
+      "passed": true
+    },
+    {
+      "label": "independent box normal-cone KKT: zero_balance/0/1",
+      "passed": true
+    },
+    {
+      "label": "independent objective identity: zero_balance/0",
+      "passed": true
+    },
+    {
+      "label": "zero-debit upper action feasible: zero_balance/0",
+      "passed": true
+    },
+    {
+      "label": "record execution scope: zero_balance/0",
+      "passed": true
+    },
+    {
+      "label": "pathwise total debit within root balance: zero_balance/0",
+      "passed": true
+    },
+    {
+      "label": "ledger continuity and debit: zero_balance/1",
+      "passed": true
+    },
+    {
+      "label": "non-replenishing allowance: zero_balance/1",
+      "passed": true
+    },
+    {
+      "label": "fixed absolute grid: zero_balance/1",
+      "passed": true
+    },
+    {
+      "label": "root identity: zero_balance/1",
+      "passed": true
+    },
+    {
+      "label": "frozen nominal values: zero_balance/1",
+      "passed": true
+    },
+    {
+      "label": "nonnegative risk coefficients: zero_balance/1",
+      "passed": true
+    },
+    {
+      "label": "independent actual action debit: zero_balance/1",
+      "passed": true
+    },
+    {
+      "label": "exact binary64 cap: zero_balance/1/0",
+      "passed": true
+    },
+    {
+      "label": "actual representable upward action: zero_balance/1/0",
+      "passed": true
+    },
+    {
+      "label": "exact binary64 cap: zero_balance/1/1",
+      "passed": true
+    },
+    {
+      "label": "actual representable upward action: zero_balance/1/1",
+      "passed": true
+    },
+    {
+      "label": "risk halfspace sign: zero_balance/1",
+      "passed": true
+    },
+    {
+      "label": "independent halfspace complementary slackness: zero_balance/1",
+      "passed": true
+    },
+    {
+      "label": "independent box normal-cone KKT: zero_balance/1/0",
+      "passed": true
+    },
+    {
+      "label": "independent box normal-cone KKT: zero_balance/1/1",
+      "passed": true
+    },
+    {
+      "label": "independent objective identity: zero_balance/1",
+      "passed": true
+    },
+    {
+      "label": "zero-debit upper action feasible: zero_balance/1",
+      "passed": true
+    },
+    {
+      "label": "record execution scope: zero_balance/1",
+      "passed": true
+    },
+    {
+      "label": "pathwise total debit within root balance: zero_balance/1",
+      "passed": true
+    },
+    {
+      "label": "ledger continuity and debit: zero_balance/2",
+      "passed": true
+    },
+    {
+      "label": "non-replenishing allowance: zero_balance/2",
+      "passed": true
+    },
+    {
+      "label": "fixed absolute grid: zero_balance/2",
+      "passed": true
+    },
+    {
+      "label": "root identity: zero_balance/2",
+      "passed": true
+    },
+    {
+      "label": "frozen nominal values: zero_balance/2",
+      "passed": true
+    },
+    {
+      "label": "nonnegative risk coefficients: zero_balance/2",
+      "passed": true
+    },
+    {
+      "label": "independent actual action debit: zero_balance/2",
+      "passed": true
+    },
+    {
+      "label": "exact binary64 cap: zero_balance/2/0",
+      "passed": true
+    },
+    {
+      "label": "actual representable upward action: zero_balance/2/0",
+      "passed": true
+    },
+    {
+      "label": "exact binary64 cap: zero_balance/2/1",
+      "passed": true
+    },
+    {
+      "label": "actual representable upward action: zero_balance/2/1",
+      "passed": true
+    },
+    {
+      "label": "risk halfspace sign: zero_balance/2",
+      "passed": true
+    },
+    {
+      "label": "independent halfspace complementary slackness: zero_balance/2",
+      "passed": true
+    },
+    {
+      "label": "independent box normal-cone KKT: zero_balance/2/0",
+      "passed": true
+    },
+    {
+      "label": "independent box normal-cone KKT: zero_balance/2/1",
+      "passed": true
+    },
+    {
+      "label": "independent objective identity: zero_balance/2",
+      "passed": true
+    },
+    {
+      "label": "zero-debit upper action feasible: zero_balance/2",
+      "passed": true
+    },
+    {
+      "label": "record execution scope: zero_balance/2",
+      "passed": true
+    },
+    {
+      "label": "pathwise total debit within root balance: zero_balance/2",
+      "passed": true
+    },
+    {
+      "label": "profile final ledger: zero_balance",
+      "passed": true
+    },
+    {
+      "label": "finite grid trace count: zero_caps",
+      "passed": true
+    },
+    {
+      "label": "ledger continuity and debit: zero_caps/0",
+      "passed": true
+    },
+    {
+      "label": "non-replenishing allowance: zero_caps/0",
+      "passed": true
+    },
+    {
+      "label": "fixed absolute grid: zero_caps/0",
+      "passed": true
+    },
+    {
+      "label": "root identity: zero_caps/0",
+      "passed": true
+    },
+    {
+      "label": "frozen nominal values: zero_caps/0",
+      "passed": true
+    },
+    {
+      "label": "nonnegative risk coefficients: zero_caps/0",
+      "passed": true
+    },
+    {
+      "label": "independent actual action debit: zero_caps/0",
+      "passed": true
+    },
+    {
+      "label": "exact binary64 cap: zero_caps/0/0",
+      "passed": true
+    },
+    {
+      "label": "actual representable upward action: zero_caps/0/0",
+      "passed": true
+    },
+    {
+      "label": "exact binary64 cap: zero_caps/0/1",
+      "passed": true
+    },
+    {
+      "label": "actual representable upward action: zero_caps/0/1",
+      "passed": true
+    },
+    {
+      "label": "risk halfspace sign: zero_caps/0",
+      "passed": true
+    },
+    {
+      "label": "independent halfspace complementary slackness: zero_caps/0",
+      "passed": true
+    },
+    {
+      "label": "independent box normal-cone KKT: zero_caps/0/0",
+      "passed": true
+    },
+    {
+      "label": "independent box normal-cone KKT: zero_caps/0/1",
+      "passed": true
+    },
+    {
+      "label": "independent objective identity: zero_caps/0",
+      "passed": true
+    },
+    {
+      "label": "zero-debit upper action feasible: zero_caps/0",
+      "passed": true
+    },
+    {
+      "label": "record execution scope: zero_caps/0",
+      "passed": true
+    },
+    {
+      "label": "pathwise total debit within root balance: zero_caps/0",
+      "passed": true
+    },
+    {
+      "label": "ledger continuity and debit: zero_caps/1",
+      "passed": true
+    },
+    {
+      "label": "non-replenishing allowance: zero_caps/1",
+      "passed": true
+    },
+    {
+      "label": "fixed absolute grid: zero_caps/1",
+      "passed": true
+    },
+    {
+      "label": "root identity: zero_caps/1",
+      "passed": true
+    },
+    {
+      "label": "frozen nominal values: zero_caps/1",
+      "passed": true
+    },
+    {
+      "label": "nonnegative risk coefficients: zero_caps/1",
+      "passed": true
+    },
+    {
+      "label": "independent actual action debit: zero_caps/1",
+      "passed": true
+    },
+    {
+      "label": "exact binary64 cap: zero_caps/1/0",
+      "passed": true
+    },
+    {
+      "label": "actual representable upward action: zero_caps/1/0",
+      "passed": true
+    },
+    {
+      "label": "exact binary64 cap: zero_caps/1/1",
+      "passed": true
+    },
+    {
+      "label": "actual representable upward action: zero_caps/1/1",
+      "passed": true
+    },
+    {
+      "label": "risk halfspace sign: zero_caps/1",
+      "passed": true
+    },
+    {
+      "label": "independent halfspace complementary slackness: zero_caps/1",
+      "passed": true
+    },
+    {
+      "label": "independent box normal-cone KKT: zero_caps/1/0",
+      "passed": true
+    },
+    {
+      "label": "independent box normal-cone KKT: zero_caps/1/1",
+      "passed": true
+    },
+    {
+      "label": "independent objective identity: zero_caps/1",
+      "passed": true
+    },
+    {
+      "label": "zero-debit upper action feasible: zero_caps/1",
+      "passed": true
+    },
+    {
+      "label": "record execution scope: zero_caps/1",
+      "passed": true
+    },
+    {
+      "label": "pathwise total debit within root balance: zero_caps/1",
+      "passed": true
+    },
+    {
+      "label": "ledger continuity and debit: zero_caps/2",
+      "passed": true
+    },
+    {
+      "label": "non-replenishing allowance: zero_caps/2",
+      "passed": true
+    },
+    {
+      "label": "fixed absolute grid: zero_caps/2",
+      "passed": true
+    },
+    {
+      "label": "root identity: zero_caps/2",
+      "passed": true
+    },
+    {
+      "label": "frozen nominal values: zero_caps/2",
+      "passed": true
+    },
+    {
+      "label": "nonnegative risk coefficients: zero_caps/2",
+      "passed": true
+    },
+    {
+      "label": "independent actual action debit: zero_caps/2",
+      "passed": true
+    },
+    {
+      "label": "exact binary64 cap: zero_caps/2/0",
+      "passed": true
+    },
+    {
+      "label": "actual representable upward action: zero_caps/2/0",
+      "passed": true
+    },
+    {
+      "label": "exact binary64 cap: zero_caps/2/1",
+      "passed": true
+    },
+    {
+      "label": "actual representable upward action: zero_caps/2/1",
+      "passed": true
+    },
+    {
+      "label": "risk halfspace sign: zero_caps/2",
+      "passed": true
+    },
+    {
+      "label": "independent halfspace complementary slackness: zero_caps/2",
+      "passed": true
+    },
+    {
+      "label": "independent box normal-cone KKT: zero_caps/2/0",
+      "passed": true
+    },
+    {
+      "label": "independent box normal-cone KKT: zero_caps/2/1",
+      "passed": true
+    },
+    {
+      "label": "independent objective identity: zero_caps/2",
+      "passed": true
+    },
+    {
+      "label": "zero-debit upper action feasible: zero_caps/2",
+      "passed": true
+    },
+    {
+      "label": "record execution scope: zero_caps/2",
+      "passed": true
+    },
+    {
+      "label": "pathwise total debit within root balance: zero_caps/2",
+      "passed": true
+    },
+    {
+      "label": "profile final ledger: zero_caps",
+      "passed": true
+    },
+    {
+      "label": "finite grid trace count: zero_horizon",
+      "passed": true
+    },
+    {
+      "label": "profile final ledger: zero_horizon",
+      "passed": true
+    }
+  ],
+  "scope": "Static proof/source review and exact algebra on retained finite records; no new scientific run or owner qualification"
+}

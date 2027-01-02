@@ -1,0 +1,323 @@
+{
+  "acceptance": [
+    "Full control review and first original push identity before dispatch; no automatic retries.",
+    "Complete fixed source, two exact parents, two absent additions and all four candidate byte identities.",
+    "All thirteen exact commands finish with full original streams and terminal state.",
+    "Only four overlays may change during fmt/fix; retain complete differences and final bytes.",
+    "Seventeen exact non-ignored test identities occur once in listing and JUnit with matching PASS summary.",
+    "Fully archive the same test ELF before use and verify after. Library identities remain a separate stage.",
+    "Outer zero, RESULT, no FAILURE/CUSTODY_FAILURE, original cgroup closure and full artifact custody are required.",
+    "Fixture results do not imply numerical, model, owner or real holdout qualification. Review final fmt/fix before promotion."
+  ],
+  "allowed_overlay_paths": [
+    "codex-rs/hepta-intelligence-eval/src/lib.rs",
+    "codex-rs/hepta-intelligence-eval/src/self_evolution_artifact.rs",
+    "codex-rs/hepta-intelligence-eval/src/self_evolution_artifact_tests.rs",
+    "codex-rs/hepta-intelligence-eval/src/self_evolution_selection.rs"
+  ],
+  "commands": {
+    "build_library": {
+      "argv": [
+        "cargo",
+        "build",
+        "-p",
+        "codex-hepta-intelligence-eval",
+        "--locked",
+        "--offline",
+        "--no-default-features",
+        "--lib",
+        "--message-format",
+        "json"
+      ],
+      "timeout_seconds": 1200
+    },
+    "cargo_version": {
+      "argv": [
+        "cargo",
+        "--version"
+      ],
+      "timeout_seconds": 60
+    },
+    "fmt_check": {
+      "argv": [
+        "just",
+        "fmt",
+        "--check"
+      ],
+      "timeout_seconds": 600
+    },
+    "fmt_final": {
+      "argv": [
+        "just",
+        "fmt"
+      ],
+      "timeout_seconds": 600
+    },
+    "fmt_initial": {
+      "argv": [
+        "just",
+        "fmt"
+      ],
+      "timeout_seconds": 600
+    },
+    "just_version": {
+      "argv": [
+        "just",
+        "--version"
+      ],
+      "timeout_seconds": 60
+    },
+    "list_selected": {
+      "argv": [
+        "cargo",
+        "nextest",
+        "list",
+        "--message-format",
+        "json",
+        "--cargo-metadata",
+        "@EVIDENCE@/metadata.stdout",
+        "-p",
+        "codex-hepta-intelligence-eval",
+        "--locked",
+        "--offline",
+        "--no-default-features",
+        "--lib",
+        "-E",
+        "test(=self_evolution_selection::artifact_binding::tests::exact_artifact_join_preserves_the_original_selection_and_both_policy_identities) | test(=self_evolution_selection::artifact_binding::tests::valid_selector_signatures_cannot_replace_the_evaluated_artifact_binding) | test(=self_evolution_selection::artifact_binding::tests::changing_runtime_adapter_bytes_or_order_requires_the_original_new_plan) | test(=self_evolution_selection::artifact_binding::tests::artifact_binding_keeps_the_original_expiry_and_monotonic_admission_checks) | test(=self_evolution_selection::artifact_binding::tests::qualification_scope_cannot_be_joined_as_longitudinal_adoption_evidence) | test(=self_evolution_selection::tests::signing_payload_binds_predecessor_candidate_and_longitudinal_policy) | test(=self_evolution_selection::tests::selector_and_rollback_are_opaque_independent_admissions) | test(=self_evolution_selection::tests::receipt_rejects_generation_rewind_and_baseline_drift) | test(=product_runner::tests::artifact_tests::artifact_preflight_rejects_changed_bytes_generation_runtime_adapter_and_order_without_consumption) | test(=product_runner::tests::artifact_tests::artifact_response_mismatch_keeps_durable_consumption_and_rejects_rebinding_after_recovery) | test(=product_runner::tests::artifact_tests::artifact_binding_changes_the_original_frozen_plan_and_preserves_exact_plan_replay) | test(=product_runner::tests::artifact_tests::artifact_payload_rejects_empty_oversized_and_zero_semantics) | test(=product_runner::tests::artifact_tests::artifact_comparison_uses_original_signed_qualification_and_committed_sink) | test(=closure::tests::longitudinal_time_tests::self_evolution_time_tests::one_unix_sample_preserves_microsecond_phase_and_boundary) | test(=closure::tests::longitudinal_time_tests::self_evolution_time_tests::native_dataset_and_microsecond_evidence_admit_without_rescaling) | test(=closure::tests::longitudinal_time_tests::self_evolution_time_tests::dataset_expiry_and_signed_receipt_bytes_keep_the_millisecond_domain) | test(=closure::tests::longitudinal_time_tests::self_evolution_time_tests::observed_windows_and_observer_signatures_cannot_use_milliseconds)"
+      ],
+      "timeout_seconds": 1200
+    },
+    "metadata": {
+      "argv": [
+        "cargo",
+        "metadata",
+        "--format-version",
+        "1",
+        "--locked",
+        "--offline",
+        "--filter-platform",
+        "x86_64-unknown-linux-gnu"
+      ],
+      "timeout_seconds": 300
+    },
+    "nextest_version": {
+      "argv": [
+        "cargo",
+        "nextest",
+        "--version"
+      ],
+      "timeout_seconds": 60
+    },
+    "rustc_version": {
+      "argv": [
+        "rustc",
+        "-vV"
+      ],
+      "timeout_seconds": 60
+    },
+    "scoped_clippy": {
+      "argv": [
+        "just",
+        "clippy",
+        "-p",
+        "codex-hepta-intelligence-eval",
+        "--locked",
+        "--offline",
+        "--no-default-features"
+      ],
+      "timeout_seconds": 2400
+    },
+    "scoped_fix": {
+      "argv": [
+        "just",
+        "fix",
+        "-p",
+        "codex-hepta-intelligence-eval",
+        "--locked",
+        "--offline",
+        "--no-default-features"
+      ],
+      "timeout_seconds": 2400
+    },
+    "selected_tests": {
+      "argv": [
+        "just",
+        "test",
+        "-p",
+        "codex-hepta-intelligence-eval",
+        "--locked",
+        "--offline",
+        "--no-default-features",
+        "--lib",
+        "--retries",
+        "0",
+        "--test-threads",
+        "2",
+        "--success-output",
+        "immediate",
+        "-E",
+        "test(=self_evolution_selection::artifact_binding::tests::exact_artifact_join_preserves_the_original_selection_and_both_policy_identities) | test(=self_evolution_selection::artifact_binding::tests::valid_selector_signatures_cannot_replace_the_evaluated_artifact_binding) | test(=self_evolution_selection::artifact_binding::tests::changing_runtime_adapter_bytes_or_order_requires_the_original_new_plan) | test(=self_evolution_selection::artifact_binding::tests::artifact_binding_keeps_the_original_expiry_and_monotonic_admission_checks) | test(=self_evolution_selection::artifact_binding::tests::qualification_scope_cannot_be_joined_as_longitudinal_adoption_evidence) | test(=self_evolution_selection::tests::signing_payload_binds_predecessor_candidate_and_longitudinal_policy) | test(=self_evolution_selection::tests::selector_and_rollback_are_opaque_independent_admissions) | test(=self_evolution_selection::tests::receipt_rejects_generation_rewind_and_baseline_drift) | test(=product_runner::tests::artifact_tests::artifact_preflight_rejects_changed_bytes_generation_runtime_adapter_and_order_without_consumption) | test(=product_runner::tests::artifact_tests::artifact_response_mismatch_keeps_durable_consumption_and_rejects_rebinding_after_recovery) | test(=product_runner::tests::artifact_tests::artifact_binding_changes_the_original_frozen_plan_and_preserves_exact_plan_replay) | test(=product_runner::tests::artifact_tests::artifact_payload_rejects_empty_oversized_and_zero_semantics) | test(=product_runner::tests::artifact_tests::artifact_comparison_uses_original_signed_qualification_and_committed_sink) | test(=closure::tests::longitudinal_time_tests::self_evolution_time_tests::one_unix_sample_preserves_microsecond_phase_and_boundary) | test(=closure::tests::longitudinal_time_tests::self_evolution_time_tests::native_dataset_and_microsecond_evidence_admit_without_rescaling) | test(=closure::tests::longitudinal_time_tests::self_evolution_time_tests::dataset_expiry_and_signed_receipt_bytes_keep_the_millisecond_domain) | test(=closure::tests::longitudinal_time_tests::self_evolution_time_tests::observed_windows_and_observer_signatures_cannot_use_milliseconds)"
+      ],
+      "timeout_seconds": 300
+    }
+  },
+  "fixed_codex_tree": "ba2c908a3895ad835326007b50756eba099f0f2f",
+  "fixed_source_commit": "dcf5832b31b24b0d8463a5d5b29901f5515d0f44",
+  "full_original_parents": 2,
+  "initial_overlay_count": 4,
+  "new_paths": 2,
+  "qualification_key": "a77714-artifact-selection17-github-r0",
+  "registration": {
+    "no_Bazel_lock_update_trigger": "No manifest, dependency, feature or lock change. Existing Rust glob includes both new files; no new include_str/include_bytes data.",
+    "no_Cargo_or_HIA_registration_change": true,
+    "rust_private_modules_and_public_reexports_compiled": true
+  },
+  "required_selected_count": 17,
+  "required_tests": [
+    {
+      "binary_id": "codex-hepta-intelligence-eval",
+      "group": "new_join",
+      "name": "self_evolution_selection::artifact_binding::tests::exact_artifact_join_preserves_the_original_selection_and_both_policy_identities"
+    },
+    {
+      "binary_id": "codex-hepta-intelligence-eval",
+      "group": "new_join",
+      "name": "self_evolution_selection::artifact_binding::tests::valid_selector_signatures_cannot_replace_the_evaluated_artifact_binding"
+    },
+    {
+      "binary_id": "codex-hepta-intelligence-eval",
+      "group": "new_join",
+      "name": "self_evolution_selection::artifact_binding::tests::changing_runtime_adapter_bytes_or_order_requires_the_original_new_plan"
+    },
+    {
+      "binary_id": "codex-hepta-intelligence-eval",
+      "group": "new_join",
+      "name": "self_evolution_selection::artifact_binding::tests::artifact_binding_keeps_the_original_expiry_and_monotonic_admission_checks"
+    },
+    {
+      "binary_id": "codex-hepta-intelligence-eval",
+      "group": "new_join",
+      "name": "self_evolution_selection::artifact_binding::tests::qualification_scope_cannot_be_joined_as_longitudinal_adoption_evidence"
+    },
+    {
+      "binary_id": "codex-hepta-intelligence-eval",
+      "group": "original_selector",
+      "name": "self_evolution_selection::tests::signing_payload_binds_predecessor_candidate_and_longitudinal_policy"
+    },
+    {
+      "binary_id": "codex-hepta-intelligence-eval",
+      "group": "original_selector",
+      "name": "self_evolution_selection::tests::selector_and_rollback_are_opaque_independent_admissions"
+    },
+    {
+      "binary_id": "codex-hepta-intelligence-eval",
+      "group": "original_selector",
+      "name": "self_evolution_selection::tests::receipt_rejects_generation_rewind_and_baseline_drift"
+    },
+    {
+      "binary_id": "codex-hepta-intelligence-eval",
+      "group": "original_artifact_provider",
+      "name": "product_runner::tests::artifact_tests::artifact_preflight_rejects_changed_bytes_generation_runtime_adapter_and_order_without_consumption"
+    },
+    {
+      "binary_id": "codex-hepta-intelligence-eval",
+      "group": "original_artifact_provider",
+      "name": "product_runner::tests::artifact_tests::artifact_response_mismatch_keeps_durable_consumption_and_rejects_rebinding_after_recovery"
+    },
+    {
+      "binary_id": "codex-hepta-intelligence-eval",
+      "group": "original_artifact_provider",
+      "name": "product_runner::tests::artifact_tests::artifact_binding_changes_the_original_frozen_plan_and_preserves_exact_plan_replay"
+    },
+    {
+      "binary_id": "codex-hepta-intelligence-eval",
+      "group": "original_artifact_provider",
+      "name": "product_runner::tests::artifact_tests::artifact_payload_rejects_empty_oversized_and_zero_semantics"
+    },
+    {
+      "binary_id": "codex-hepta-intelligence-eval",
+      "group": "original_artifact_provider",
+      "name": "product_runner::tests::artifact_tests::artifact_comparison_uses_original_signed_qualification_and_committed_sink"
+    },
+    {
+      "binary_id": "codex-hepta-intelligence-eval",
+      "group": "original_time_units",
+      "name": "closure::tests::longitudinal_time_tests::self_evolution_time_tests::one_unix_sample_preserves_microsecond_phase_and_boundary"
+    },
+    {
+      "binary_id": "codex-hepta-intelligence-eval",
+      "group": "original_time_units",
+      "name": "closure::tests::longitudinal_time_tests::self_evolution_time_tests::native_dataset_and_microsecond_evidence_admit_without_rescaling"
+    },
+    {
+      "binary_id": "codex-hepta-intelligence-eval",
+      "group": "original_time_units",
+      "name": "closure::tests::longitudinal_time_tests::self_evolution_time_tests::dataset_expiry_and_signed_receipt_bytes_keep_the_millisecond_domain"
+    },
+    {
+      "binary_id": "codex-hepta-intelligence-eval",
+      "group": "original_time_units",
+      "name": "closure::tests::longitudinal_time_tests::self_evolution_time_tests::observed_windows_and_observer_signatures_cannot_use_milliseconds"
+    }
+  ],
+  "resources": {
+    "automatic_retries": 0,
+    "cargo_home_max_bytes": 6442450944,
+    "cpu_affinity": 2,
+    "cpu_quota_percent": 200,
+    "initial_min_free_bytes": 64424509440,
+    "memory_max_bytes": 12884901888,
+    "original_stream_max_bytes": 33554432,
+    "outer_wait_seconds": 7240,
+    "remaining_min_free_bytes": 8589934592,
+    "runner": "ubuntu-24.04",
+    "systemd_seconds": 7200,
+    "target_max_bytes": 48318382080,
+    "test_product_archive_max_bytes": 268435456,
+    "test_product_max_bytes": 2147483648,
+    "total_evidence_max_bytes": 536870912,
+    "wall_trigger_seconds": 7185
+  },
+  "schema": "hepta.artifact-selection17.github-protocol.r0",
+  "scope": {
+    "business_adoption": 0,
+    "default_free_eval_library_build": true,
+    "fixture_scope": "Synthetic keys, private artifact plans and original admission/provider/time boundaries. New tests synthesize Prepared and do not qualify real evaluation outcomes.",
+    "new_HIA_compile_VM_native": 0,
+    "new_authored_tests": 5,
+    "new_external_models": 0,
+    "new_ledger_or_Gaussian_issuer": false,
+    "new_worker_dispatch": 0,
+    "original_artifact_provider_regressions": 5,
+    "original_selector_regressions": 3,
+    "original_time_unit_regressions": 4,
+    "real_longitudinal_outcomes": 0,
+    "selected_total": 17
+  },
+  "source_capsule_sha256": "99894aa3f65fc03195846d524d1f85bf862421cb79e4eb6f1fd67890e46c23e4",
+  "source_mutations": {
+    "all_other_tracked_and_unignored_paths_immutable": true,
+    "allowed": [
+      "codex-rs/hepta-intelligence-eval/src/lib.rs",
+      "codex-rs/hepta-intelligence-eval/src/self_evolution_artifact.rs",
+      "codex-rs/hepta-intelligence-eval/src/self_evolution_artifact_tests.rs",
+      "codex-rs/hepta-intelligence-eval/src/self_evolution_selection.rs"
+    ],
+    "locks_unchanged": true,
+    "phases": [
+      "fmt_initial",
+      "scoped_fix",
+      "fmt_final"
+    ],
+    "semantic_changes_require_separate_root_review_before_promotion": true
+  },
+  "source_parent_requirement": "Complete fixed dcf checkout; two exact before files and two absent additions. No production promotion before actual formatted qualification is reviewed.",
+  "status": "frozen_for_root_review_and_single_execution",
+  "tools": {
+    "dotslash": "0.5.9",
+    "just": "1.58.0",
+    "nextest": "0.9.143",
+    "python": "Ubuntu system Python; actual identity retained",
+    "rust": "1.96.0"
+  }
+}

@@ -9,6 +9,7 @@ use crate::CellStateOwnerV1;
 use crate::JournalAnchor;
 use crate::cell_fence::ParentFenceRecordV1;
 use crate::cell_fence::RetainedParentFenceV1;
+use crate::cell_fence::RetainedSourceFenceV1;
 
 impl<K: CellKernelV1> CellPartitionOwnerV1<K> {
     pub(crate) fn retained_parent_fence(
@@ -18,7 +19,10 @@ impl<K: CellKernelV1> CellPartitionOwnerV1<K> {
         self.partitions
             .iter()
             .find(|partition| &partition.snapshot.scope == scope)
-            .map(|partition| partition.fence.as_ref())
+            .map(|partition| match &partition.fence {
+                Some(RetainedSourceFenceV1::Parent(fence)) => Some(fence),
+                Some(RetainedSourceFenceV1::Gaussian(_)) | None => None,
+            })
             .ok_or(CellExecutionError::ScopeMismatch)
     }
 
@@ -84,10 +88,10 @@ impl<K: CellKernelV1> CellPartitionOwnerV1<K> {
             .iter_mut()
             .find(|partition| &partition.snapshot.scope == scope)
             .ok_or(CellExecutionError::ScopeMismatch)?;
-        partition.fence = Some(RetainedParentFenceV1 {
+        partition.fence = Some(RetainedSourceFenceV1::Parent(RetainedParentFenceV1 {
             record,
             frame_anchor,
-        });
+        }));
         Ok(())
     }
 }

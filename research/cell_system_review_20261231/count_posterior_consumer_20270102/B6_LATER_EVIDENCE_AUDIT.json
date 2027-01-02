@@ -1,0 +1,989 @@
+{
+  "actual_integration_cases": [
+    {
+      "full_name": "codex-hepta-agentd::native_retrieval_physical_continuation::original_retrieval_ack_reaches_one_real_turn_and_cold_history_cannot_send_again",
+      "seconds": "0.575",
+      "state": "passed",
+      "timestamp": "2027-01-02T08:03:36.448+08:00"
+    },
+    {
+      "full_name": "codex-hepta-agentd::native_terminal_capture_durable_driver::actual_driver_journals_before_observer_and_cold_recovery_never_resubmits_or_appends",
+      "seconds": "1.113",
+      "state": "passed",
+      "timestamp": "2027-01-02T08:03:37.023+08:00"
+    },
+    {
+      "full_name": "codex-hepta-agentd::native_terminal_capture_durable_driver::host::retirement_tests::retirement_probe_rejects_a_live_prompt_runtime_owner",
+      "seconds": "0.012",
+      "state": "passed",
+      "timestamp": "2027-01-02T08:03:38.136+08:00"
+    },
+    {
+      "full_name": "codex-hepta-agentd::native_terminal_capture_durable_driver::host::retirement_tests::retirement_probe_requires_daemon_release_and_both_existing_lock_files",
+      "seconds": "0.012",
+      "state": "passed",
+      "timestamp": "2027-01-02T08:03:38.136+08:00"
+    },
+    {
+      "full_name": "codex-hepta-agentd::native_terminal_capture_durable_driver::reopened_outcome_reference_reaches_plain_turn_without_new_capture",
+      "seconds": "0.606",
+      "state": "passed",
+      "timestamp": "2027-01-02T08:03:38.148+08:00"
+    },
+    {
+      "full_name": "codex-hepta-agentd::native_terminal_capture_durable_driver::reopened_outcome_precedes_next_admission_and_captured_turn",
+      "seconds": "0.627",
+      "state": "passed",
+      "timestamp": "2027-01-02T08:03:38.148+08:00"
+    },
+    {
+      "full_name": "codex-hepta-agentd::native_terminal_capture_durable_history::cold_history_preserves_outcome_ack_without_claiming_relation_admission",
+      "seconds": "0.917",
+      "state": "passed",
+      "timestamp": "2027-01-02T08:03:38.776+08:00"
+    },
+    {
+      "full_name": "codex-hepta-agentd::native_terminal_capture_durable_history::host::retirement_tests::retirement_probe_rejects_a_live_prompt_runtime_owner",
+      "seconds": "0.011",
+      "state": "passed",
+      "timestamp": "2027-01-02T08:03:39.693+08:00"
+    },
+    {
+      "full_name": "codex-hepta-agentd::native_terminal_capture_durable_history::host::retirement_tests::retirement_probe_requires_daemon_release_and_both_existing_lock_files",
+      "seconds": "0.012",
+      "state": "passed",
+      "timestamp": "2027-01-02T08:03:39.693+08:00"
+    }
+  ],
+  "audit_script": {
+    "bytes": 13340,
+    "sha256": "5a6774e9f9b76aca80f6d6aef5799ab497bc97fb1563da359136808488a66078"
+  },
+  "base_commit": "19ad85d782f3e5dcbf0ba391ef1d6a324ff1caa0",
+  "current134_archive": {
+    "bytes": 29312816,
+    "manifest": {
+      "bytes": 88211,
+      "sha256": "4c1ae3bbb67a2b53019b3f88db066d6002f34f7f8a6806b3a8e72a3c1addfb86"
+    },
+    "members": 197,
+    "sha256": "72a86c36bc5744d372af59b3e79e378c27bb7e689b16c585e3ff69f60a867a67",
+    "verified_payloads": 196
+  },
+  "current134_r1": {
+    "integration": {
+      "bytes": 2748,
+      "failed": 0,
+      "passed": 9,
+      "sha256": "4ce2a42909e0447550372c80ddd0e86aba01988617868bd0c7ca911b02201e38"
+    },
+    "library": {
+      "automatic_retries": 0,
+      "bytes": 537148,
+      "command_returncode": 100,
+      "failed": 12,
+      "passed": 2362,
+      "sha256": "7b6250a24cf05b516f3983a1991ecfa90cac5a2aed5efd89c25f9523cae14230"
+    },
+    "outer_exit": 1,
+    "total_failed": 12,
+    "total_passed": 2383,
+    "worker_bin": {
+      "bytes": 3111,
+      "failed": 0,
+      "passed": 12,
+      "sha256": "e69f56015b6d2191ae6b46a3e4719a092fe974694bd530d10dca6598e6e6c921"
+    }
+  },
+  "current134_r2": {
+    "bytes": 4792,
+    "failed": 0,
+    "only_original_failed12": true,
+    "original_r1_reclassified": false,
+    "passed": 12,
+    "sha256": "099b76ac1c024a1d1c8f6394456aad4ff9a30808fe404d6d398ccb6bf9ff4c0c",
+    "source_and_fixture_unchanged": true
+  },
+  "current134_source": {
+    "bytes": 3089264,
+    "full_inventory_paths": 17421,
+    "inventories_equal": {
+      "fixture": {
+        "bytes": 4661274,
+        "equal": true,
+        "sha256": "2f7d9811367e240f0177e82553e041b5fb6a7aba040788ffd44d547f52a88ed0"
+      },
+      "original_r1": {
+        "bytes": 4661274,
+        "equal": true,
+        "sha256": "2f7d9811367e240f0177e82553e041b5fb6a7aba040788ffd44d547f52a88ed0"
+      },
+      "original_r2": {
+        "bytes": 4661274,
+        "equal": true,
+        "sha256": "2f7d9811367e240f0177e82553e041b5fb6a7aba040788ffd44d547f52a88ed0"
+      }
+    },
+    "sha256": "bd38d938a0413a2f3c59ad9085a5ddf31bd64ade528b23d1c7582fffd2fa0d43",
+    "upstream_codex_tree": "c1054335de35b5f8aa5bb07b7618d45d93591f4c",
+    "upstream_revision": "3c3ad76133539a319d9687719cbee6719d52f203",
+    "verified_source_paths": 134
+  },
+  "current_main_selected_source_identity": [
+    {
+      "bytes": 6159,
+      "current_equals_current134": true,
+      "git_blob": "5893aea99e7670d8a6c62f6193bb8ea97f2e7b1b",
+      "in_134_delta": true,
+      "path": "codex-rs/hepta-agent-protocol/src/cognitive_learning.rs",
+      "sha256": "74caae805d8468b3343f10d30ccf54b60b6bc95c1ef751ae2a0a588714470491"
+    },
+    {
+      "bytes": 7194,
+      "current_equals_current134": true,
+      "git_blob": "fa7f9280581f38184bb706ef803555a0cc1e40f8",
+      "in_134_delta": true,
+      "path": "codex-rs/hepta-agent-protocol/src/cognitive_learning_tests.rs",
+      "sha256": "124db720f28f16e70ea794dbe9fe7fd44d6cb72d85f7337ab23cfa95371e40db"
+    },
+    {
+      "bytes": 53527,
+      "current_equals_current134": true,
+      "git_blob": "87f764db5ce4c53e3c518cf57c02dc403c3872dd",
+      "in_134_delta": true,
+      "path": "codex-rs/hepta-agent-protocol/src/lib.rs",
+      "sha256": "27a07b293f2f8c4370d9526256be7f74db75f81e71de1032f6b638acc6d32edf"
+    },
+    {
+      "bytes": 8974,
+      "current_equals_current134": true,
+      "git_blob": "086082e7ebea06cb265e8f60b0083e6ffb7f05a2",
+      "in_134_delta": true,
+      "path": "codex-rs/hepta-agentd/src/client_cognitive_learning_tests.rs",
+      "sha256": "de3b5a8ae27c9b49043603518b5b993978e350b145032d81c2ebd182634e1c69"
+    },
+    {
+      "bytes": 5421,
+      "current_equals_current134": true,
+      "git_blob": "1cbfe7b34da13ee754795654949815e42afc6854",
+      "in_134_delta": true,
+      "path": "codex-rs/hepta-agentd/src/client_cognitive_operation_tests.rs",
+      "sha256": "fc4d2d93fd053e8c86f1b6e597a30b631c9622c1ca57eb59c86a9bb44681fcb6"
+    },
+    {
+      "bytes": 5746,
+      "current_equals_current134": true,
+      "git_blob": "4dc541ab7ebef91bbbb41a95d3c91b7f82214da0",
+      "in_134_delta": true,
+      "path": "codex-rs/hepta-agentd/src/cognitive_context_learning_receipt_tests.rs",
+      "sha256": "316c2f74850fec47bd2bd55f0a7a647f1f9fb9cff073a990f94f90d55f22d88c"
+    },
+    {
+      "bytes": 14549,
+      "current_equals_current134": true,
+      "git_blob": "c7406e97245becb1e58902a2fc5366f708302bc5",
+      "in_134_delta": false,
+      "path": "codex-rs/hepta-agentd/src/hcsn_authored_stopping_cli_tests.rs",
+      "sha256": "0fcd98d7267b4c09189c99600c3a65a8d7971335a4715a2ab145d75cd071a8e2"
+    },
+    {
+      "bytes": 13860,
+      "current_equals_current134": true,
+      "git_blob": "cb0fa88d409e63a6a9f1827c6ac30b52863352aa",
+      "in_134_delta": true,
+      "path": "codex-rs/hepta-agentd/src/hcsn_lattice_cli_tests.rs",
+      "sha256": "463b72beb098af276a717906ed0b70e13933783ff5068c4df58934a3a457f7a2"
+    },
+    {
+      "bytes": 9882,
+      "current_equals_current134": true,
+      "git_blob": "ced36c594181c2723befcb2947cb59e74157b551",
+      "in_134_delta": false,
+      "path": "codex-rs/hepta-agentd/src/hcsn_stopping_cli_tests.rs",
+      "sha256": "ea351bd38a178a0d879bf0a8a989dc46d91735c347a75f25a87e016a68c63f65"
+    },
+    {
+      "bytes": 8025,
+      "current_equals_current134": true,
+      "git_blob": "116413b7c42c2a0fd999a1c8717c33bff0bfe2df",
+      "in_134_delta": true,
+      "path": "codex-rs/hepta-agentd/src/native_retrieval_context_test_support.rs",
+      "sha256": "78d86731caff027a688764e833852c9f0a8038f2a0fcdec6e25059504fb9aad3"
+    },
+    {
+      "bytes": 14661,
+      "current_equals_current134": true,
+      "git_blob": "d075e40e0a5bbc1060873f80b536783a62acbefb",
+      "in_134_delta": true,
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime_test_support.rs",
+      "sha256": "443fb91848cec52071ff40fe8d42a0875e3a03ca69b99aa6e949a1f73561df11"
+    },
+    {
+      "bytes": 11754,
+      "current_equals_current134": true,
+      "git_blob": "deb9007aec57c35ad74f657ee1a4e28976b09213",
+      "in_134_delta": true,
+      "path": "codex-rs/hepta-agentd/src/state_cognitive_learning_tests.rs",
+      "sha256": "8bf0e3754d1cc3d66a5364147e4fbb76a428c0d2c40c0eeb0f52057f1ffb7378"
+    },
+    {
+      "bytes": 5671,
+      "current_equals_current134": true,
+      "git_blob": "3210d808481416f7215151ed6760c154be2c4f80",
+      "in_134_delta": true,
+      "path": "codex-rs/hepta-agentd/src/state_cognitive_operation_tests.rs",
+      "sha256": "4be8eb481e2f99294e962703a60e39cca91329616c2de02337e05b521f044698"
+    },
+    {
+      "bytes": 38564,
+      "current_equals_current134": true,
+      "git_blob": "f9047d7696e7f0f632cb0f3e428df69860de8512",
+      "in_134_delta": true,
+      "path": "codex-rs/hepta-infer-worker-host/src/native_app_server_tests.rs",
+      "sha256": "60be1e073baa1c0863fe36aa15e1700263e0ee1510fe6003de3c67c665de2577"
+    }
+  ],
+  "limitations": [
+    "Old 797/779/18 and 54/40/14 failure remains unchanged.",
+    "Old18 and old54 later passed at Current134; this is not a single 2395-case green run.",
+    "Fourteen relevant current source files equal original tested source; entire current main is not requalified.",
+    "No original old57 JUnit was restored in this audit; its identities derive from the pinned published result.",
+    "No claim of complete original797 identity-set equivalence from the separate798 bundle.",
+    "Native business adoption, current owner identity and cost settlement are outside this read-only audit."
+  ],
+  "new_rust_test_commands": 0,
+  "old18_mapping": [
+    {
+      "current134_r1": {
+        "full_name": "codex-hepta-agent-protocol::cognitive_learning::tests::separately_versioned_methods_keep_schema_two_and_strict_fields",
+        "seconds": "0.004",
+        "state": "passed",
+        "timestamp": "2027-01-02T08:01:32.993+08:00"
+      },
+      "current_source": {
+        "bytes": 7194,
+        "current_equals_current134": true,
+        "git_blob": "fa7f9280581f38184bb706ef803555a0cc1e40f8",
+        "in_134_delta": true,
+        "path": "codex-rs/hepta-agent-protocol/src/cognitive_learning_tests.rs",
+        "sha256": "124db720f28f16e70ea794dbe9fe7fd44d6cb72d85f7337ab23cfa95371e40db"
+      },
+      "full_name": "codex-hepta-agent-protocol::cognitive_learning::tests::separately_versioned_methods_keep_schema_two_and_strict_fields",
+      "occurrences_in_current134_r1": 1,
+      "old57_cause": "Invalid SHA-256 string was accepted by the new V2 wire deserializer; State independently validates this field.",
+      "old57_state": "failed",
+      "original_index": 1
+    },
+    {
+      "current134_r1": {
+        "full_name": "codex-hepta-agentd::config::shared_terminal_process_tests::retrieval_learning::receipt::real_sqlite_wrapper_failure_keeps_ack_and_complete_original_intent",
+        "seconds": "0.151",
+        "state": "passed",
+        "timestamp": "2027-01-02T08:01:57.640+08:00"
+      },
+      "current_source": {
+        "bytes": 5746,
+        "current_equals_current134": true,
+        "git_blob": "4dc541ab7ebef91bbbb41a95d3c91b7f82214da0",
+        "in_134_delta": true,
+        "path": "codex-rs/hepta-agentd/src/cognitive_context_learning_receipt_tests.rs",
+        "sha256": "316c2f74850fec47bd2bd55f0a7a647f1f9fb9cff073a990f94f90d55f22d88c"
+      },
+      "full_name": "codex-hepta-agentd::config::shared_terminal_process_tests::retrieval_learning::receipt::real_sqlite_wrapper_failure_keeps_ack_and_complete_original_intent",
+      "occurrences_in_current134_r1": 1,
+      "old57_cause": "Failure injection was scheduled before the intended acknowledged append because configuration consumes a current-context call.",
+      "old57_state": "failed",
+      "original_index": 2
+    },
+    {
+      "current134_r1": {
+        "full_name": "codex-hepta-agentd::config::shared_terminal_process_tests::retrieval_learning::typed_state::client::lost_socket_reply_is_recovered_only_by_querying_original_commit",
+        "seconds": "0.140",
+        "state": "passed",
+        "timestamp": "2027-01-02T08:01:58.150+08:00"
+      },
+      "current_source": {
+        "bytes": 8974,
+        "current_equals_current134": true,
+        "git_blob": "086082e7ebea06cb265e8f60b0083e6ffb7f05a2",
+        "in_134_delta": true,
+        "path": "codex-rs/hepta-agentd/src/client_cognitive_learning_tests.rs",
+        "sha256": "de3b5a8ae27c9b49043603518b5b993978e350b145032d81c2ebd182634e1c69"
+      },
+      "full_name": "codex-hepta-agentd::config::shared_terminal_process_tests::retrieval_learning::typed_state::client::lost_socket_reply_is_recovered_only_by_querying_original_commit",
+      "occurrences_in_current134_r1": 1,
+      "old57_cause": "History wait used an absolute provider-call count that omitted configuration-time validation.",
+      "old57_state": "failed",
+      "original_index": 3
+    },
+    {
+      "current134_r1": {
+        "full_name": "codex-hepta-agentd::config::shared_terminal_process_tests::retrieval_learning::typed_state::client::operations::two_clients_same_rpc_have_distinct_operations_and_reconnect_keeps_original",
+        "seconds": "0.179",
+        "state": "passed",
+        "timestamp": "2027-01-02T08:01:58.290+08:00"
+      },
+      "current_source": {
+        "bytes": 5421,
+        "current_equals_current134": true,
+        "git_blob": "1cbfe7b34da13ee754795654949815e42afc6854",
+        "in_134_delta": true,
+        "path": "codex-rs/hepta-agentd/src/client_cognitive_operation_tests.rs",
+        "sha256": "fc4d2d93fd053e8c86f1b6e597a30b631c9622c1ca57eb59c86a9bb44681fcb6"
+      },
+      "full_name": "codex-hepta-agentd::config::shared_terminal_process_tests::retrieval_learning::typed_state::client::operations::two_clients_same_rpc_have_distinct_operations_and_reconnect_keeps_original",
+      "occurrences_in_current134_r1": 1,
+      "old57_cause": "Provider-call count assertion omitted configuration-time current-context validation.",
+      "old57_state": "failed",
+      "original_index": 4
+    },
+    {
+      "current134_r1": {
+        "full_name": "codex-hepta-agentd::config::shared_terminal_process_tests::retrieval_learning::typed_state::final_state_denial_preserves_ack_and_draining_history_uses_original_identity",
+        "seconds": "0.148",
+        "state": "passed",
+        "timestamp": "2027-01-02T08:01:58.470+08:00"
+      },
+      "current_source": {
+        "bytes": 11754,
+        "current_equals_current134": true,
+        "git_blob": "deb9007aec57c35ad74f657ee1a4e28976b09213",
+        "in_134_delta": true,
+        "path": "codex-rs/hepta-agentd/src/state_cognitive_learning_tests.rs",
+        "sha256": "8bf0e3754d1cc3d66a5364147e4fbb76a428c0d2c40c0eeb0f52057f1ffb7378"
+      },
+      "full_name": "codex-hepta-agentd::config::shared_terminal_process_tests::retrieval_learning::typed_state::final_state_denial_preserves_ack_and_draining_history_uses_original_identity",
+      "occurrences_in_current134_r1": 1,
+      "old57_cause": "Provider-call count assertion omitted configuration-time current-context validation.",
+      "old57_state": "failed",
+      "original_index": 5
+    },
+    {
+      "current134_r1": {
+        "full_name": "codex-hepta-agentd::config::shared_terminal_process_tests::retrieval_learning::typed_state::native_retrieval::cancelled_receiver_keeps_unresolved_rpc_and_only_queries_original_worker_completion",
+        "seconds": "0.246",
+        "state": "passed",
+        "timestamp": "2027-01-02T08:01:58.567+08:00"
+      },
+      "current_source": {
+        "bytes": 8025,
+        "current_equals_current134": true,
+        "git_blob": "116413b7c42c2a0fd999a1c8717c33bff0bfe2df",
+        "in_134_delta": true,
+        "path": "codex-rs/hepta-agentd/src/native_retrieval_context_test_support.rs",
+        "sha256": "78d86731caff027a688764e833852c9f0a8038f2a0fcdec6e25059504fb9aad3"
+      },
+      "full_name": "codex-hepta-agentd::config::shared_terminal_process_tests::retrieval_learning::typed_state::native_retrieval::cancelled_receiver_keeps_unresolved_rpc_and_only_queries_original_worker_completion",
+      "occurrences_in_current134_r1": 1,
+      "old57_cause": "Fixture configuration called the current-context provider before a native journal existed.",
+      "old57_state": "failed",
+      "original_index": 6
+    },
+    {
+      "current134_r1": {
+        "full_name": "codex-hepta-agentd::config::shared_terminal_process_tests::retrieval_learning::typed_state::native_retrieval::custody::expired_original_window_is_not_extended_by_a_new_status_deadline",
+        "seconds": "10.139",
+        "state": "passed",
+        "timestamp": "2027-01-02T08:01:58.770+08:00"
+      },
+      "current_source": {
+        "bytes": 8025,
+        "current_equals_current134": true,
+        "git_blob": "116413b7c42c2a0fd999a1c8717c33bff0bfe2df",
+        "in_134_delta": true,
+        "path": "codex-rs/hepta-agentd/src/native_retrieval_context_test_support.rs",
+        "sha256": "78d86731caff027a688764e833852c9f0a8038f2a0fcdec6e25059504fb9aad3"
+      },
+      "full_name": "codex-hepta-agentd::config::shared_terminal_process_tests::retrieval_learning::typed_state::native_retrieval::custody::expired_original_window_is_not_extended_by_a_new_status_deadline",
+      "occurrences_in_current134_r1": 1,
+      "old57_cause": "Fixture configuration called the current-context provider before a native journal existed.",
+      "old57_state": "failed",
+      "original_index": 7
+    },
+    {
+      "current134_r1": {
+        "full_name": "codex-hepta-agentd::config::shared_terminal_process_tests::retrieval_learning::typed_state::native_retrieval::custody::cold_original_reply_is_observable_but_cannot_recreate_live_custody",
+        "seconds": "0.152",
+        "state": "passed",
+        "timestamp": "2027-01-02T08:01:58.618+08:00"
+      },
+      "current_source": {
+        "bytes": 8025,
+        "current_equals_current134": true,
+        "git_blob": "116413b7c42c2a0fd999a1c8717c33bff0bfe2df",
+        "in_134_delta": true,
+        "path": "codex-rs/hepta-agentd/src/native_retrieval_context_test_support.rs",
+        "sha256": "78d86731caff027a688764e833852c9f0a8038f2a0fcdec6e25059504fb9aad3"
+      },
+      "full_name": "codex-hepta-agentd::config::shared_terminal_process_tests::retrieval_learning::typed_state::native_retrieval::custody::cold_original_reply_is_observable_but_cannot_recreate_live_custody",
+      "occurrences_in_current134_r1": 1,
+      "old57_cause": "Fixture configuration called the current-context provider before a native journal existed.",
+      "old57_state": "failed",
+      "original_index": 8
+    },
+    {
+      "current134_r1": {
+        "full_name": "codex-hepta-agentd::config::shared_terminal_process_tests::retrieval_learning::typed_state::native_retrieval::dropped_fresh_and_not_observed_status_never_trigger_memory_or_release",
+        "seconds": "0.127",
+        "state": "passed",
+        "timestamp": "2027-01-02T08:01:58.959+08:00"
+      },
+      "current_source": {
+        "bytes": 8025,
+        "current_equals_current134": true,
+        "git_blob": "116413b7c42c2a0fd999a1c8717c33bff0bfe2df",
+        "in_134_delta": true,
+        "path": "codex-rs/hepta-agentd/src/native_retrieval_context_test_support.rs",
+        "sha256": "78d86731caff027a688764e833852c9f0a8038f2a0fcdec6e25059504fb9aad3"
+      },
+      "full_name": "codex-hepta-agentd::config::shared_terminal_process_tests::retrieval_learning::typed_state::native_retrieval::dropped_fresh_and_not_observed_status_never_trigger_memory_or_release",
+      "occurrences_in_current134_r1": 1,
+      "old57_cause": "Fixture configuration called the current-context provider before a native journal existed.",
+      "old57_state": "failed",
+      "original_index": 9
+    },
+    {
+      "current134_r1": {
+        "full_name": "codex-hepta-agentd::config::shared_terminal_process_tests::retrieval_learning::typed_state::native_retrieval::custody::original_live_custody_and_parent_cancellation_survive_typed_ack",
+        "seconds": "0.146",
+        "state": "passed",
+        "timestamp": "2027-01-02T08:01:58.813+08:00"
+      },
+      "current_source": {
+        "bytes": 8025,
+        "current_equals_current134": true,
+        "git_blob": "116413b7c42c2a0fd999a1c8717c33bff0bfe2df",
+        "in_134_delta": true,
+        "path": "codex-rs/hepta-agentd/src/native_retrieval_context_test_support.rs",
+        "sha256": "78d86731caff027a688764e833852c9f0a8038f2a0fcdec6e25059504fb9aad3"
+      },
+      "full_name": "codex-hepta-agentd::config::shared_terminal_process_tests::retrieval_learning::typed_state::native_retrieval::custody::original_live_custody_and_parent_cancellation_survive_typed_ack",
+      "occurrences_in_current134_r1": 1,
+      "old57_cause": "Fixture configuration called the current-context provider before a native journal existed.",
+      "old57_state": "failed",
+      "original_index": 10
+    },
+    {
+      "current134_r1": {
+        "full_name": "codex-hepta-agentd::config::shared_terminal_process_tests::retrieval_learning::typed_state::native_retrieval::native_initial_ack_is_custodied_and_cold_status_keeps_original_identity_without_context",
+        "seconds": "0.148",
+        "state": "passed",
+        "timestamp": "2027-01-02T08:02:09.375+08:00"
+      },
+      "current_source": {
+        "bytes": 8025,
+        "current_equals_current134": true,
+        "git_blob": "116413b7c42c2a0fd999a1c8717c33bff0bfe2df",
+        "in_134_delta": true,
+        "path": "codex-rs/hepta-agentd/src/native_retrieval_context_test_support.rs",
+        "sha256": "78d86731caff027a688764e833852c9f0a8038f2a0fcdec6e25059504fb9aad3"
+      },
+      "full_name": "codex-hepta-agentd::config::shared_terminal_process_tests::retrieval_learning::typed_state::native_retrieval::native_initial_ack_is_custodied_and_cold_status_keeps_original_identity_without_context",
+      "occurrences_in_current134_r1": 1,
+      "old57_cause": "Fixture configuration called the current-context provider before a native journal existed.",
+      "old57_state": "failed",
+      "original_index": 11
+    },
+    {
+      "current134_r1": {
+        "full_name": "codex-hepta-agentd::config::shared_terminal_process_tests::retrieval_learning::typed_state::native_retrieval::received_real_ack_survives_native_reply_custody_rejection_and_recovers_readonly",
+        "seconds": "0.187",
+        "state": "passed",
+        "timestamp": "2027-01-02T08:02:09.478+08:00"
+      },
+      "current_source": {
+        "bytes": 8025,
+        "current_equals_current134": true,
+        "git_blob": "116413b7c42c2a0fd999a1c8717c33bff0bfe2df",
+        "in_134_delta": true,
+        "path": "codex-rs/hepta-agentd/src/native_retrieval_context_test_support.rs",
+        "sha256": "78d86731caff027a688764e833852c9f0a8038f2a0fcdec6e25059504fb9aad3"
+      },
+      "full_name": "codex-hepta-agentd::config::shared_terminal_process_tests::retrieval_learning::typed_state::native_retrieval::received_real_ack_survives_native_reply_custody_rejection_and_recovers_readonly",
+      "occurrences_in_current134_r1": 1,
+      "old57_cause": "Fixture configuration called the current-context provider before a native journal existed.",
+      "old57_state": "failed",
+      "original_index": 12
+    },
+    {
+      "current134_r1": {
+        "full_name": "codex-hepta-agentd::config::shared_terminal_process_tests::retrieval_learning::typed_state::wrong_prebound_owner_pin_never_appends_and_status_never_retrieves",
+        "seconds": "0.137",
+        "state": "passed",
+        "timestamp": "2027-01-02T08:02:09.665+08:00"
+      },
+      "current_source": {
+        "bytes": 11754,
+        "current_equals_current134": true,
+        "git_blob": "deb9007aec57c35ad74f657ee1a4e28976b09213",
+        "in_134_delta": true,
+        "path": "codex-rs/hepta-agentd/src/state_cognitive_learning_tests.rs",
+        "sha256": "8bf0e3754d1cc3d66a5364147e4fbb76a428c0d2c40c0eeb0f52057f1ffb7378"
+      },
+      "full_name": "codex-hepta-agentd::config::shared_terminal_process_tests::retrieval_learning::typed_state::wrong_prebound_owner_pin_never_appends_and_status_never_retrieves",
+      "occurrences_in_current134_r1": 1,
+      "old57_cause": "Provider-call count assertion omitted configuration-time current-context validation.",
+      "old57_state": "failed",
+      "original_index": 13
+    },
+    {
+      "current134_r1": {
+        "full_name": "codex-hepta-agentd::config::shared_terminal_process_tests::retrieval_learning::typed_state::operations::concurrent_initial_operation_reads_twice_but_commits_once_and_returns_one_context",
+        "seconds": "0.177",
+        "state": "passed",
+        "timestamp": "2027-01-02T08:02:09.523+08:00"
+      },
+      "current_source": {
+        "bytes": 5671,
+        "current_equals_current134": true,
+        "git_blob": "3210d808481416f7215151ed6760c154be2c4f80",
+        "in_134_delta": true,
+        "path": "codex-rs/hepta-agentd/src/state_cognitive_operation_tests.rs",
+        "sha256": "4be8eb481e2f99294e962703a60e39cca91329616c2de02337e05b521f044698"
+      },
+      "full_name": "codex-hepta-agentd::config::shared_terminal_process_tests::retrieval_learning::typed_state::operations::concurrent_initial_operation_reads_twice_but_commits_once_and_returns_one_context",
+      "occurrences_in_current134_r1": 1,
+      "old57_cause": "Concurrency barrier was entered by the configuration-time provider call.",
+      "old57_state": "failed",
+      "original_index": 14
+    },
+    {
+      "current134_r1": {
+        "full_name": "codex-hepta-agentd::shared_terminal_runtime::lattice_tests::cli::lattice_ordinary_cli_consumes_actual_registered_head_through_real_agentd",
+        "seconds": "0.418",
+        "state": "passed",
+        "timestamp": "2027-01-02T08:02:42.523+08:00"
+      },
+      "current_source": {
+        "bytes": 13860,
+        "current_equals_current134": true,
+        "git_blob": "cb0fa88d409e63a6a9f1827c6ac30b52863352aa",
+        "in_134_delta": true,
+        "path": "codex-rs/hepta-agentd/src/hcsn_lattice_cli_tests.rs",
+        "sha256": "463b72beb098af276a717906ed0b70e13933783ff5068c4df58934a3a457f7a2"
+      },
+      "full_name": "codex-hepta-agentd::shared_terminal_runtime::lattice_tests::cli::lattice_ordinary_cli_consumes_actual_registered_head_through_real_agentd",
+      "occurrences_in_current134_r1": 1,
+      "old57_cause": "Existing CLI fixture supplied a path that did not satisfy the original canonical-path input contract.",
+      "old57_state": "failed",
+      "original_index": 15
+    },
+    {
+      "current134_r1": {
+        "full_name": "codex-hepta-agentd::shared_terminal_runtime::lattice_tests::cli::authored::authored_ordinary_cli_publishes_actual_parameters_then_new_process_queries_and_reconciles",
+        "seconds": "1.098",
+        "state": "passed",
+        "timestamp": "2027-01-02T08:02:41.424+08:00"
+      },
+      "current_source": {
+        "bytes": 14549,
+        "current_equals_current134": true,
+        "git_blob": "c7406e97245becb1e58902a2fc5366f708302bc5",
+        "in_134_delta": false,
+        "path": "codex-rs/hepta-agentd/src/hcsn_authored_stopping_cli_tests.rs",
+        "sha256": "0fcd98d7267b4c09189c99600c3a65a8d7971335a4715a2ab145d75cd071a8e2"
+      },
+      "full_name": "codex-hepta-agentd::shared_terminal_runtime::lattice_tests::cli::authored::authored_ordinary_cli_publishes_actual_parameters_then_new_process_queries_and_reconciles",
+      "occurrences_in_current134_r1": 1,
+      "old57_cause": "Existing CLI fixture supplied a path that did not satisfy the original canonical-path input contract.",
+      "old57_state": "failed",
+      "original_index": 16
+    },
+    {
+      "current134_r1": {
+        "full_name": "codex-hepta-agentd::shared_terminal_runtime::lattice_tests::cli::stopping::stopping_ordinary_cli_consumes_both_real_heads_through_same_agentd",
+        "seconds": "0.438",
+        "state": "passed",
+        "timestamp": "2027-01-02T08:02:42.941+08:00"
+      },
+      "current_source": {
+        "bytes": 9882,
+        "current_equals_current134": true,
+        "git_blob": "ced36c594181c2723befcb2947cb59e74157b551",
+        "in_134_delta": false,
+        "path": "codex-rs/hepta-agentd/src/hcsn_stopping_cli_tests.rs",
+        "sha256": "ea351bd38a178a0d879bf0a8a989dc46d91735c347a75f25a87e016a68c63f65"
+      },
+      "full_name": "codex-hepta-agentd::shared_terminal_runtime::lattice_tests::cli::stopping::stopping_ordinary_cli_consumes_both_real_heads_through_same_agentd",
+      "occurrences_in_current134_r1": 1,
+      "old57_cause": "Existing CLI fixture supplied a path that did not satisfy the original canonical-path input contract.",
+      "old57_state": "failed",
+      "original_index": 17
+    },
+    {
+      "current134_r1": {
+        "full_name": "codex-hepta-infer-worker-host::native_app_server::tests::real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombstone",
+        "seconds": "1.876",
+        "state": "passed",
+        "timestamp": "2027-01-02T08:02:52.930+08:00"
+      },
+      "current_source": {
+        "bytes": 38564,
+        "current_equals_current134": true,
+        "git_blob": "f9047d7696e7f0f632cb0f3e428df69860de8512",
+        "in_134_delta": true,
+        "path": "codex-rs/hepta-infer-worker-host/src/native_app_server_tests.rs",
+        "sha256": "60be1e073baa1c0863fe36aa15e1700263e0ee1510fe6003de3c67c665de2577"
+      },
+      "full_name": "codex-hepta-infer-worker-host::native_app_server::tests::real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombstone",
+      "occurrences_in_current134_r1": 1,
+      "old57_cause": "Existing Unix socket fixture path exceeded the Darwin SUN_LEN limit.",
+      "old57_state": "failed",
+      "original_index": 18
+    }
+  ],
+  "old54_mapping": [
+    {
+      "current134_r1_count": 1,
+      "current134_r1_state": "passed",
+      "full_name": "codex-hepta-agentd::cognitive_retrieval_learning::tests::shared_adapter_replays_exact_assignment_after_signed_owner_progress",
+      "old57_state": "passed"
+    },
+    {
+      "current134_r1_count": 1,
+      "current134_r1_state": "passed",
+      "full_name": "codex-hepta-agentd::cognitive_retrieval_learning::tests::shared_adapter_error_does_not_erase_record_after_real_witness_failure",
+      "old57_state": "passed"
+    },
+    {
+      "current134_r1_count": 1,
+      "current134_r1_state": "passed",
+      "full_name": "codex-hepta-agentd::config::shared_terminal_process_tests::retrieval_learning::signed_chain_and_sqlite_assignment_survive_all_old_owner_drops",
+      "old57_state": "passed"
+    },
+    {
+      "current134_r1_count": 1,
+      "current134_r1_state": "passed",
+      "full_name": "codex-hepta-agentd::config::shared_terminal_process_tests::retrieval_learning::shared_opt_in_preserves_required_inputs_and_both_legacy_exclusions",
+      "old57_state": "passed"
+    },
+    {
+      "current134_r1_count": 1,
+      "current134_r1_state": "passed",
+      "full_name": "codex-hepta-agentd::config::shared_terminal_process_tests::retrieval_learning::adapter_derivation_rejects_changed_identity_and_a_different_original_writer",
+      "old57_state": "passed"
+    },
+    {
+      "current134_r1_count": 1,
+      "current134_r1_state": "passed",
+      "full_name": "codex-hepta-agentd::config::shared_terminal_process_tests::retrieval_learning::source_drift_before_shared_assignment_keeps_learning_bytes_unchanged",
+      "old57_state": "passed"
+    },
+    {
+      "current134_r1_count": 1,
+      "current134_r1_state": "passed",
+      "full_name": "codex-hepta-learning-ledger::production::tests::historical_append_tests::historical_retrieval_tests::retrieval_history_keeps_original_fact_after_later_append_and_cold_reopen",
+      "old57_state": "passed"
+    },
+    {
+      "current134_r1_count": 1,
+      "current134_r1_state": "passed",
+      "full_name": "codex-hepta-learning-ledger::production::tests::historical_append_tests::historical_retrieval_tests::retrieval_history_distinguishes_absence_from_binding_episode_and_kind_conflicts",
+      "old57_state": "passed"
+    },
+    {
+      "current134_r1_count": 1,
+      "current134_r1_state": "passed",
+      "full_name": "codex-hepta-learning-ledger::production::tests::historical_append_tests::historical_retrieval_tests::retrieval_history_returns_stored_canonical_fact_without_inventing_exposure",
+      "old57_state": "passed"
+    },
+    {
+      "current134_r1_count": 1,
+      "current134_r1_state": "passed",
+      "full_name": "codex-hepta-learning-ledger::production::tests::historical_append_tests::historical_retrieval_tests::retrieval_history_rejects_poison_and_preserves_unacknowledged_commit_after_reopen",
+      "old57_state": "passed"
+    },
+    {
+      "current134_r1_count": 1,
+      "current134_r1_state": "passed",
+      "full_name": "codex-hepta-agentd::cognitive_retrieval_learning::tests::recording::typed_exact_history_after_b_and_reopen_never_appends_or_advances_witness",
+      "old57_state": "passed"
+    },
+    {
+      "current134_r1_count": 1,
+      "current134_r1_state": "passed",
+      "full_name": "codex-hepta-agentd::cognitive_retrieval_learning::tests::recording::actual_witness_failure_retains_known_commit_and_recovery_does_not_repair_ack",
+      "old57_state": "passed"
+    },
+    {
+      "current134_r1_count": 1,
+      "current134_r1_state": "passed",
+      "full_name": "codex-hepta-agentd::cognitive_retrieval_learning::tests::recording::dropped_receiver_and_earlier_not_observed_do_not_redispatch_original_worker",
+      "old57_state": "passed"
+    },
+    {
+      "current134_r1_count": 1,
+      "current134_r1_state": "passed",
+      "full_name": "codex-hepta-agentd::config::shared_terminal_process_tests::retrieval_learning::receipt::real_sqlite_wrapper_failure_keeps_ack_and_complete_original_intent",
+      "old57_state": "failed"
+    },
+    {
+      "current134_r1_count": 1,
+      "current134_r1_state": "passed",
+      "full_name": "codex-hepta-agentd::config::shared_terminal_process_tests::retrieval_learning::receipt::drift_before_append_retains_not_submitted_and_zero_learning_mutation",
+      "old57_state": "passed"
+    },
+    {
+      "current134_r1_count": 1,
+      "current134_r1_state": "passed",
+      "full_name": "codex-hepta-agent-protocol::cognitive_learning::tests::separately_versioned_methods_keep_schema_two_and_strict_fields",
+      "old57_state": "failed"
+    },
+    {
+      "current134_r1_count": 1,
+      "current134_r1_state": "passed",
+      "full_name": "codex-hepta-agent-protocol::cognitive_learning::tests::maximum_owner_assignment_and_bounded_context_fit_original_frame",
+      "old57_state": "passed"
+    },
+    {
+      "current134_r1_count": 1,
+      "current134_r1_state": "passed",
+      "full_name": "codex-hepta-agentd::config::shared_terminal_process_tests::retrieval_learning::typed_state::final_state_denial_preserves_ack_and_draining_history_uses_original_identity",
+      "old57_state": "failed"
+    },
+    {
+      "current134_r1_count": 1,
+      "current134_r1_state": "passed",
+      "full_name": "codex-hepta-agentd::config::shared_terminal_process_tests::retrieval_learning::typed_state::wrong_prebound_owner_pin_never_appends_and_status_never_retrieves",
+      "old57_state": "failed"
+    },
+    {
+      "current134_r1_count": 1,
+      "current134_r1_state": "passed",
+      "full_name": "codex-hepta-agentd::config::shared_terminal_process_tests::retrieval_learning::typed_state::client::real_control_socket_carries_ack_and_readonly_history_without_reretrieval",
+      "old57_state": "passed"
+    },
+    {
+      "current134_r1_count": 1,
+      "current134_r1_state": "passed",
+      "full_name": "codex-hepta-agentd::config::shared_terminal_process_tests::retrieval_learning::typed_state::client::lost_socket_reply_is_recovered_only_by_querying_original_commit",
+      "old57_state": "failed"
+    },
+    {
+      "current134_r1_count": 1,
+      "current134_r1_state": "passed",
+      "full_name": "codex-hepta-agentd::config::shared_terminal_process_tests::retrieval_learning::typed_state::client::operations::two_clients_same_rpc_have_distinct_operations_and_reconnect_keeps_original",
+      "old57_state": "failed"
+    },
+    {
+      "current134_r1_count": 1,
+      "current134_r1_state": "passed",
+      "full_name": "codex-hepta-agentd::config::shared_terminal_process_tests::retrieval_learning::typed_state::operations::concurrent_initial_operation_reads_twice_but_commits_once_and_returns_one_context",
+      "old57_state": "failed"
+    },
+    {
+      "current134_r1_count": 1,
+      "current134_r1_state": "passed",
+      "full_name": "codex-hepta-agentd::client::cognitive_learning::tests::response_key_requires_all_canonical_identity_fields",
+      "old57_state": "passed"
+    },
+    {
+      "current134_r1_count": 1,
+      "current134_r1_state": "passed",
+      "full_name": "codex-hepta-infer-core::durable_control::capture::tests::terminal_read::terminal_read_borrows_exact_original_without_capture_or_writes",
+      "old57_state": "passed"
+    },
+    {
+      "current134_r1_count": 1,
+      "current134_r1_state": "passed",
+      "full_name": "codex-hepta-infer-core::durable_control::capture::tests::terminal_read::terminal_read_preserves_pending_and_response_across_original_file_reopen",
+      "old57_state": "passed"
+    },
+    {
+      "current134_r1_count": 1,
+      "current134_r1_state": "passed",
+      "full_name": "codex-hepta-infer-core::durable_control::capture::tests::terminal_read::terminal_read_refuses_missing_reserved_stopped_and_unknown_without_freeing_slot",
+      "old57_state": "passed"
+    },
+    {
+      "current134_r1_count": 1,
+      "current134_r1_state": "passed",
+      "full_name": "codex-hepta-infer-core::durable_control::capture::tests::terminal_read::terminal_read_keeps_failed_cancelled_and_lost_authority_facts",
+      "old57_state": "passed"
+    },
+    {
+      "current134_r1_count": 1,
+      "current134_r1_state": "passed",
+      "full_name": "codex-hepta-infer-core::durable_control::capture::tests::terminal_read::terminal_read_rejects_old_capture_after_real_usage_revision_without_repair",
+      "old57_state": "passed"
+    },
+    {
+      "current134_r1_count": 1,
+      "current134_r1_state": "passed",
+      "full_name": "codex-hepta-infer-core::durable_control::capture::tests::terminal_read::terminal_read_poison_fences_existing_and_missing_until_explicit_reopen",
+      "old57_state": "passed"
+    },
+    {
+      "current134_r1_count": 1,
+      "current134_r1_state": "passed",
+      "full_name": "codex-hepta-infer-core::durable_control::capture::tests::terminal_read::terminal_read_preserves_exact_request_capture_after_later_independent_terminal",
+      "old57_state": "passed"
+    },
+    {
+      "current134_r1_count": 1,
+      "current134_r1_state": "passed",
+      "full_name": "codex-hepta-infer-core::durable_control::retrieval::tests::one_fsynced_event_survives_lost_handoff_and_other_request_progress",
+      "old57_state": "passed"
+    },
+    {
+      "current134_r1_count": 1,
+      "current134_r1_state": "passed",
+      "full_name": "codex-hepta-infer-core::durable_control::retrieval::tests::wrong_scope_other_owner_and_cold_owner_consume_without_reissuing",
+      "old57_state": "passed"
+    },
+    {
+      "current134_r1_count": 1,
+      "current134_r1_state": "passed",
+      "full_name": "codex-hepta-infer-core::durable_control::retrieval::tests::changed_full_intent_and_legacy_transitions_leave_original_bytes_unchanged",
+      "old57_state": "passed"
+    },
+    {
+      "current134_r1_count": 1,
+      "current134_r1_state": "passed",
+      "full_name": "codex-hepta-infer-core::durable_control::retrieval::tests::append_failure_returns_no_token_and_fences_the_original_owner",
+      "old57_state": "passed"
+    },
+    {
+      "current134_r1_count": 1,
+      "current134_r1_state": "passed",
+      "full_name": "codex-hepta-infer-core::durable_control::retrieval::tests::replay_recomputes_identity_and_rejects_legacy_advancement_or_truncation",
+      "old57_state": "passed"
+    },
+    {
+      "current134_r1_count": 1,
+      "current134_r1_state": "passed",
+      "full_name": "codex-hepta-infer-core::durable_control::retrieval::tests::unresolved_recovery_space_limits_other_appends_and_survives_reopen",
+      "old57_state": "passed"
+    },
+    {
+      "current134_r1_count": 1,
+      "current134_r1_state": "passed",
+      "full_name": "codex-hepta-infer-core::durable_control::retrieval::exchange::tests::exact_request_precedes_reply_and_cold_history_never_reissues_initial",
+      "old57_state": "passed"
+    },
+    {
+      "current134_r1_count": 1,
+      "current134_r1_state": "passed",
+      "full_name": "codex-hepta-infer-core::durable_control::retrieval::exchange::tests::full_frame_scope_and_bounds_fail_before_append_and_consume_fresh",
+      "old57_state": "passed"
+    },
+    {
+      "current134_r1_count": 1,
+      "current134_r1_state": "passed",
+      "full_name": "codex-hepta-infer-core::durable_control::retrieval::exchange::tests::reply_ticket_rejects_another_owner_and_cold_owner_without_mutation",
+      "old57_state": "passed"
+    },
+    {
+      "current134_r1_count": 1,
+      "current134_r1_state": "passed",
+      "full_name": "codex-hepta-infer-core::durable_control::retrieval::exchange::tests::request_append_io_failure_issues_no_send_ticket_and_keeps_original_admission",
+      "old57_state": "passed"
+    },
+    {
+      "current134_r1_count": 1,
+      "current134_r1_state": "passed",
+      "full_name": "codex-hepta-infer-core::durable_control::retrieval::exchange::tests::reply_append_io_failure_preserves_pending_and_fences_original_owner",
+      "old57_state": "passed"
+    },
+    {
+      "current134_r1_count": 1,
+      "current134_r1_state": "passed",
+      "full_name": "codex-hepta-infer-core::durable_control::retrieval::exchange::tests::reserved_budget_covers_maximal_byte_arrays_at_real_capacity_boundary",
+      "old57_state": "passed"
+    },
+    {
+      "current134_r1_count": 1,
+      "current134_r1_state": "passed",
+      "full_name": "codex-hepta-infer-core::durable_control::retrieval::exchange::tests::bounded_history_and_corrupt_replay_do_not_create_initial_authority",
+      "old57_state": "passed"
+    },
+    {
+      "current134_r1_count": 1,
+      "current134_r1_state": "passed",
+      "full_name": "codex-hepta-infer-core::durable_control::retrieval::exchange::tests::reply_receipt::reply_receipt_keeps_exact_custody_after_other_progress_but_not_other_or_cold_owner",
+      "old57_state": "passed"
+    },
+    {
+      "current134_r1_count": 1,
+      "current134_r1_state": "passed",
+      "full_name": "codex-hepta-infer-core::durable_control::retrieval::exchange::tests::reply_receipt::receipt_is_not_returned_on_real_reply_write_failure",
+      "old57_state": "passed"
+    },
+    {
+      "current134_r1_count": 1,
+      "current134_r1_state": "passed",
+      "full_name": "codex-hepta-infer-core::durable_control::retrieval::exchange::tests::reply_receipt::compatibility_reply_bytes_are_unchanged_and_history_receipt_stays_history",
+      "old57_state": "passed"
+    },
+    {
+      "current134_r1_count": 1,
+      "current134_r1_state": "passed",
+      "full_name": "codex-hepta-agentd::config::shared_terminal_process_tests::retrieval_learning::typed_state::native_retrieval::native_initial_ack_is_custodied_and_cold_status_keeps_original_identity_without_context",
+      "old57_state": "failed"
+    },
+    {
+      "current134_r1_count": 1,
+      "current134_r1_state": "passed",
+      "full_name": "codex-hepta-agentd::config::shared_terminal_process_tests::retrieval_learning::typed_state::native_retrieval::received_real_ack_survives_native_reply_custody_rejection_and_recovers_readonly",
+      "old57_state": "failed"
+    },
+    {
+      "current134_r1_count": 1,
+      "current134_r1_state": "passed",
+      "full_name": "codex-hepta-agentd::config::shared_terminal_process_tests::retrieval_learning::typed_state::native_retrieval::dropped_fresh_and_not_observed_status_never_trigger_memory_or_release",
+      "old57_state": "failed"
+    },
+    {
+      "current134_r1_count": 1,
+      "current134_r1_state": "passed",
+      "full_name": "codex-hepta-agentd::config::shared_terminal_process_tests::retrieval_learning::typed_state::native_retrieval::cancelled_receiver_keeps_unresolved_rpc_and_only_queries_original_worker_completion",
+      "old57_state": "failed"
+    },
+    {
+      "current134_r1_count": 1,
+      "current134_r1_state": "passed",
+      "full_name": "codex-hepta-agentd::config::shared_terminal_process_tests::retrieval_learning::typed_state::native_retrieval::custody::original_live_custody_and_parent_cancellation_survive_typed_ack",
+      "old57_state": "failed"
+    },
+    {
+      "current134_r1_count": 1,
+      "current134_r1_state": "passed",
+      "full_name": "codex-hepta-agentd::config::shared_terminal_process_tests::retrieval_learning::typed_state::native_retrieval::custody::cold_original_reply_is_observable_but_cannot_recreate_live_custody",
+      "old57_state": "failed"
+    },
+    {
+      "current134_r1_count": 1,
+      "current134_r1_state": "passed",
+      "full_name": "codex-hepta-agentd::config::shared_terminal_process_tests::retrieval_learning::typed_state::native_retrieval::custody::expired_original_window_is_not_extended_by_a_new_status_deadline",
+      "old57_state": "failed"
+    }
+  ],
+  "original_b6_preserved": {
+    "capture_tests": "not_started",
+    "executed": 797,
+    "failed": 18,
+    "mandatory_failed": 14,
+    "mandatory_passed": 40,
+    "outer_exit": 1,
+    "passed": 779
+  },
+  "original_b6_result_git_blob": "8dea703ee2d4293077534c6be310697bc87604f2",
+  "schema": "hepta.b6.later-evidence-identity-audit.v1",
+  "separate_gate001_not_the_old797": {
+    "all_crc_verified": true,
+    "bytes": 2833464,
+    "executed": 798,
+    "failed": 3,
+    "junit": {
+      "bytes": 174060,
+      "sha256": "7b91a2b8a63c82934308a87f3dcca6461a08495cc7a196e62d4d4d5cf92b1811"
+    },
+    "passed": 795,
+    "sha256": "6bc9b02c9dcdfabeebee02b3d1ec7b1a05d8407825f169ea97781fcba862a12c",
+    "source": {
+      "bytes": 937347,
+      "sha256": "8b02b9ccc06bf80c747d15414d8f29456321148d0e6f1c4eceaf55cc2918c2f0"
+    },
+    "verified_payloads": 98
+  }
+}

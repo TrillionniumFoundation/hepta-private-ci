@@ -1,0 +1,530 @@
+{
+  "schema": "hcsn_hold_budget_v1",
+  "source_head": "19ad85d782f3e5dcbf0ba391ef1d6a324ff1caa0",
+  "candidate_precision": 100,
+  "reference_digits": 160,
+  "scope": "Continuous hold-family risk theorem plus finite arithmetic/ledger implementation qualification; no sampled physical trajectories or owner execution",
+  "gradient_profile": "max(1/sqrt(D*s)+d_minus/D, 1/reset+d_plus/(6*D)); first term only if root_duration<=refractory",
+  "coefficient_cases": [
+    [
+      "negative_first",
+      "0",
+      "1",
+      "1",
+      "1/4",
+      "1",
+      "4",
+      "4",
+      "1",
+      1
+    ],
+    [
+      "crossing",
+      "1",
+      "1",
+      "1",
+      "1/4",
+      "1",
+      "4",
+      "2",
+      "1/2",
+      1
+    ],
+    [
+      "constant",
+      "1",
+      "1",
+      "1",
+      "1/4",
+      "1",
+      "4",
+      "3",
+      "2",
+      1
+    ],
+    [
+      "positive_first",
+      "2",
+      "1/2",
+      "1",
+      "1/4",
+      "1",
+      "4",
+      "1",
+      "0",
+      1
+    ],
+    [
+      "single",
+      "1/5",
+      "1/2",
+      "6/5",
+      "1",
+      "1",
+      "3/4",
+      "3/4",
+      "0",
+      1
+    ],
+    [
+      "multi_terminal",
+      "1",
+      "1",
+      "1",
+      "1/4",
+      "1",
+      "4",
+      "2",
+      "0",
+      1
+    ],
+    [
+      "large_negative",
+      "-2",
+      "1/2",
+      "1",
+      "1/4",
+      "1",
+      "4",
+      "4",
+      "0",
+      1
+    ],
+    [
+      "zero_weight",
+      "1",
+      "1",
+      "1",
+      "1/4",
+      "1",
+      "4",
+      "3",
+      "2",
+      0
+    ],
+    [
+      "zero_length",
+      "1",
+      "1",
+      "1",
+      "1/4",
+      "1",
+      "4",
+      "1",
+      "1",
+      1
+    ],
+    [
+      "cut_at_start",
+      "1",
+      "1",
+      "1",
+      "1/4",
+      "1",
+      "4",
+      "1",
+      "0",
+      1
+    ],
+    [
+      "cut_at_end",
+      "1",
+      "1",
+      "1",
+      "1/4",
+      "1",
+      "4",
+      "3",
+      "1",
+      1
+    ],
+    [
+      "fractional_cut",
+      "3/2",
+      "3/4",
+      "7/5",
+      "1/5",
+      "1/2",
+      "3",
+      "5/2",
+      "1/20",
+      1
+    ]
+  ],
+  "profiles": [
+    {
+      "name": "single_two",
+      "duration": "3/4",
+      "caps": [
+        "1",
+        "1"
+      ],
+      "epsilon": "7/20",
+      "delta": "6/5",
+      "weights": [
+        1,
+        1
+      ],
+      "initial": 0,
+      "budget": 1,
+      "grid": [
+        "10",
+        "41/4",
+        "21/2",
+        "43/4"
+      ],
+      "cells": [
+        [
+          "1/5",
+          "1/2",
+          "6/5",
+          "1",
+          "active",
+          "3/5"
+        ],
+        [
+          "1/5",
+          "1/2",
+          "6/5",
+          "1",
+          "active",
+          "3/5"
+        ]
+      ],
+      "nominals": [
+        [
+          "0",
+          "-1"
+        ],
+        [
+          "-3",
+          "2"
+        ],
+        [
+          "1/2",
+          "-1/2"
+        ]
+      ]
+    },
+    {
+      "name": "multi_mixed",
+      "duration": "3/4",
+      "caps": [
+        "1",
+        "1/2"
+      ],
+      "epsilon": "9/10",
+      "delta": "6/5",
+      "weights": [
+        1,
+        2
+      ],
+      "initial": 0,
+      "budget": 2,
+      "grid": [
+        "10",
+        "41/4",
+        "21/2",
+        "43/4"
+      ],
+      "cells": [
+        [
+          "2",
+          "1/2",
+          "6/5",
+          "1/4",
+          "active",
+          "3/5"
+        ],
+        [
+          "-1/5",
+          "3/4",
+          "4/5",
+          "1/5",
+          "active",
+          "9/10"
+        ]
+      ],
+      "nominals": [
+        [
+          "-1",
+          "-1/2"
+        ],
+        [
+          "-2",
+          "1/4"
+        ],
+        [
+          "0",
+          "-9"
+        ]
+      ]
+    },
+    {
+      "name": "zero_weight",
+      "duration": "3/4",
+      "caps": [
+        "1",
+        "1"
+      ],
+      "epsilon": "9/10",
+      "delta": "6/5",
+      "weights": [
+        0,
+        1
+      ],
+      "initial": 0,
+      "budget": 0,
+      "grid": [
+        "10",
+        "41/4",
+        "21/2",
+        "43/4"
+      ],
+      "cells": [
+        [
+          "0",
+          "1/2",
+          "1",
+          "1/4",
+          "active",
+          "3/5"
+        ],
+        [
+          "1/5",
+          "1/2",
+          "1",
+          "1/4",
+          "active",
+          "3/5"
+        ]
+      ],
+      "nominals": [
+        [
+          "-17",
+          "-1"
+        ],
+        [
+          "-1",
+          "0"
+        ],
+        [
+          "-1",
+          "-1"
+        ]
+      ]
+    },
+    {
+      "name": "refractory",
+      "duration": "3/4",
+      "caps": [
+        "1",
+        "1/2"
+      ],
+      "epsilon": "9/10",
+      "delta": "0",
+      "weights": [
+        2,
+        1
+      ],
+      "initial": 0,
+      "budget": 2,
+      "grid": [
+        "10",
+        "41/4",
+        "21/2",
+        "43/4"
+      ],
+      "cells": [
+        [
+          "1/5",
+          "1/2",
+          "1",
+          "1/4",
+          "refractory",
+          "1/10"
+        ],
+        [
+          "-1/5",
+          "3/4",
+          "4/5",
+          "1/5",
+          "active",
+          "9/10"
+        ]
+      ],
+      "nominals": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "-1",
+          "-1/2"
+        ],
+        [
+          "1/8",
+          "1/4"
+        ]
+      ]
+    },
+    {
+      "name": "zero_balance",
+      "duration": "3/4",
+      "caps": [
+        "1",
+        "1"
+      ],
+      "epsilon": "0",
+      "delta": "6/5",
+      "weights": [
+        1,
+        1
+      ],
+      "initial": 0,
+      "budget": 2,
+      "grid": [
+        "10",
+        "41/4",
+        "21/2",
+        "43/4"
+      ],
+      "cells": [
+        [
+          "1/5",
+          "1/2",
+          "6/5",
+          "1",
+          "active",
+          "3/5"
+        ],
+        [
+          "1/5",
+          "1/2",
+          "6/5",
+          "1",
+          "active",
+          "3/5"
+        ]
+      ],
+      "nominals": [
+        [
+          "-1",
+          "-1"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "-9",
+          "-9"
+        ]
+      ]
+    },
+    {
+      "name": "zero_caps",
+      "duration": "3/4",
+      "caps": [
+        "0",
+        "0"
+      ],
+      "epsilon": "1",
+      "delta": "0",
+      "weights": [
+        1,
+        1
+      ],
+      "initial": 0,
+      "budget": 1,
+      "grid": [
+        "10",
+        "41/4",
+        "21/2",
+        "43/4"
+      ],
+      "cells": [
+        [
+          "1/5",
+          "1/2",
+          "1",
+          "1",
+          "active",
+          "3/5"
+        ],
+        [
+          "1/5",
+          "1/2",
+          "1",
+          "1",
+          "active",
+          "3/5"
+        ]
+      ],
+      "nominals": [
+        [
+          "-1",
+          "2"
+        ],
+        [
+          "3",
+          "-4"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ]
+    },
+    {
+      "name": "zero_horizon",
+      "duration": "0",
+      "caps": [
+        "1"
+      ],
+      "epsilon": "0",
+      "delta": "0",
+      "weights": [
+        1
+      ],
+      "initial": 0,
+      "budget": 0,
+      "grid": [
+        "42"
+      ],
+      "cells": [
+        [
+          "1/5",
+          "1/2",
+          "1",
+          "1/4",
+          "active",
+          "3/5"
+        ]
+      ],
+      "nominals": []
+    }
+  ],
+  "guard_names": [
+    "stale_time",
+    "future_time",
+    "negative_allowance",
+    "overspend",
+    "nominal_nan",
+    "nominal_shape",
+    "boolean_allowance",
+    "completed",
+    "nonrepresentable_cap",
+    "grid_span",
+    "grid_order",
+    "negative_delta",
+    "negative_epsilon",
+    "invalid_diffusion"
+  ],
+  "original_fixed_sources_unchanged": true,
+  "new_task_samples": 0,
+  "training_steps": 0,
+  "owner_writes": 0,
+  "development_exposed": true,
+  "previous_sum_design": "unrun design only; not a preserved qualification"
+}

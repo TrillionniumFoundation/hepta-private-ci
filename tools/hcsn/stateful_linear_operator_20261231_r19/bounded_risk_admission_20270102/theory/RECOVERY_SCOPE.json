@@ -1,0 +1,57 @@
+{
+  "schema": "hcsn-v6-recovery-scope-v1",
+  "source_head": "19ad85d782f3e5dcbf0ba391ef1d6a324ff1caa0",
+  "reset_observation": "Transport disconnected, then two task paths explicitly absent after reconnection; no original RESULT reconstructed from summaries",
+  "source_provenance_blob": "06590d60cf560caaeb0e02e683aff6a811ddc46f",
+  "seven_fixed_source_blobs_reverified": true,
+  "pre_reset_observed_only": [
+    {
+      "name": "Bernoulli KL arithmetic",
+      "status": "passed",
+      "assertions": 69,
+      "elapsed_seconds": 2.2155593240022426,
+      "original_result_sha256": "a89c272f1fb51b20210d668089b4b3aeb8158d7839dc4603abb2987915320a5c",
+      "complete_result_recovered": false
+    },
+    {
+      "name": "outward Decimal independent checks",
+      "status": "passed",
+      "assertions": 34,
+      "original_result_sha256": "0e399c21fb185d6570faab136d5dc1278d990b151b9b95ac2c19cdcfb2e41d1b",
+      "complete_result_recovered": false
+    }
+  ],
+  "theory_identity": "New explicit post-reset working documents; not original pre-reset byte claims",
+  "new_task_samples": 0,
+  "owner_actions": 0,
+  "all_B7_closed": false,
+  "post_reset": {
+    "theory_blob": "0bcfe0481c37e2092f9e8d3164a7b57afe6a5655",
+    "hold_theory_blob": "1d08961013444b3cff1208c65b1c7e0b65716fc8",
+    "hold_candidate_blob": "24d1851bec24cefa9fd2cfe4d02a356ecf79948b",
+    "v1": {
+      "status": "failed",
+      "assertions_completed": 17,
+      "result_blob": "d3c26a277cfcc0e47f51b64dfd613c1d57145ad5",
+      "failure_blob": "76119c6e27e32c22dc327177c802e4af9148fb33",
+      "freeze_blob": "856df0d0a15da0d45bec6cadfbcbf8abd9ee4a01",
+      "reason": "160-digit quadrature of exact constant one differed by +3.55641399917612397350834146283289615506e-161; candidate exact [1,1] was valid"
+    },
+    "v2": {
+      "status": "passed",
+      "assertions": 302,
+      "coefficient_cases": 12,
+      "profiles": 7,
+      "held_action_plans": 18,
+      "rejections": 32,
+      "strict_outward_sum_comparisons": 9,
+      "driver_blob": "981f67a86a0c52bddf5b85cfbff61f15a3447160",
+      "protocol_blob": "7127d348c4e511cc8ea221b8a9fc2f80cfd547c7",
+      "freeze_blob": "8638a4aabc16120f22615e42e85e4caf7d90735e",
+      "result_blob": "c05317bd652a6768e09abeedf5ae350aa817e38d",
+      "candidate_and_original_six_unchanged": true,
+      "thresholds_unchanged": true
+    },
+    "unrun_sum_design_has_no_qualification": true
+  }
+}

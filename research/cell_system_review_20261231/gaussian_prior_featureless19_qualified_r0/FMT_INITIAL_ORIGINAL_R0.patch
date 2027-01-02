@@ -1,0 +1,886 @@
+--- a/codex-rs/hepta-neuron/src/cell_gaussian_prior_source_tests.rs
++++ b/codex-rs/hepta-neuron/src/cell_gaussian_prior_source_tests.rs
+@@ -36,39 +36,78 @@
+     assert_eq!(source.observed_source().current.receipt, receipt);
+     assert_eq!(source.observed_source().predecessor, None);
+     assert_eq!(&source.numeric_request().as_bytes()[64..1776], MODEL);
+-    assert_eq!(&source.numeric_request().as_bytes()[1776..3488], model.as_slice());
++    assert_eq!(
++        &source.numeric_request().as_bytes()[1776..3488],
++        model.as_slice()
++    );
+     assert_eq!(&source.numeric_request().as_bytes()[3488..], SEED);
+-    assert_eq!(source.numeric_request().identity().observation_clock_micros, 10);
++    assert_eq!(
++        source.numeric_request().identity().observation_clock_micros,
++        10
++    );
+     assert_eq!(source.numeric_request().identity().old_generation, 7);
+     assert_eq!(source.numeric_request().identity().target_generation, 16);
+     assert_eq!(source.numeric_request().identity().cursor, 0);
+     assert_eq!(checked(journal.file.stream_position()), 7);
+-    assert_eq!((
+-        journal_bytes(&mut journal),
+-        checked(journal.witness.current()),
+-        checked(journal.snapshot(&scope("run1"))),
+-    ), before);
++    assert_eq!(
++        (
++            journal_bytes(&mut journal),
++            checked(journal.witness.current()),
++            checked(journal.snapshot(&scope("run1"))),
++        ),
++        before
++    );
+     drop(journal);
+     let mut journal = open(&fixture);
+-    assert_eq!(checked(journal.prepare_gaussian_prior_source(
+-        &scope("run1"), &id("seed"), receipt.semantic_digest(), id("prior-edit"),
+-        &model, checked(Generation::new(/*value*/ 16)),
+-    )), source);
+-
+-    let dispatch = checked(journal.admit_gaussian(input(
+-        "first", CellGaussianTransitionV1::Observe(GaussianPairwiseObservationV1::Negative),
+-    ), || 21));
++    assert_eq!(
++        checked(journal.prepare_gaussian_prior_source(
++            &scope("run1"),
++            &id("seed"),
++            receipt.semantic_digest(),
++            id("prior-edit"),
++            &model,
++            checked(Generation::new(/*value*/ 16)),
++        )),
++        source
++    );
++
++    let dispatch = checked(journal.admit_gaussian(
++        input(
++            "first",
++            CellGaussianTransitionV1::Observe(GaussianPairwiseObservationV1::Negative),
++        ),
++        || 21,
++    ));
+     let admission = dispatch.admission();
+     checked(journal.record_gaussian_return(
+-        &scope("run1"), &id("first"), admission.semantic_digest(),
+-        first_return_fixture(admission, /*completed*/ 22), /*now_micros*/ 23,
++        &scope("run1"),
++        &id("first"),
++        admission.semantic_digest(),
++        first_return_fixture(admission, /*completed*/ 22),
++        /*now_micros*/ 23,
+     ));
+-    let advanced = (journal_bytes(&mut journal), checked(journal.witness.current()));
+-    assert_eq!(journal.prepare_gaussian_prior_source(
+-        &scope("run1"), &id("seed"), receipt.semantic_digest(), id("prior-edit"),
+-        &model, checked(Generation::new(/*value*/ 16)),
+-    ), Err(CellExecutionError::OperationConflict));
+-    assert_eq!((journal_bytes(&mut journal), checked(journal.witness.current())), advanced);
++    let advanced = (
++        journal_bytes(&mut journal),
++        checked(journal.witness.current()),
++    );
++    assert_eq!(
++        journal.prepare_gaussian_prior_source(
++            &scope("run1"),
++            &id("seed"),
++            receipt.semantic_digest(),
++            id("prior-edit"),
++            &model,
++            checked(Generation::new(/*value*/ 16)),
++        ),
++        Err(CellExecutionError::OperationConflict)
++    );
++    assert_eq!(
++        (
++            journal_bytes(&mut journal),
++            checked(journal.witness.current())
++        ),
++        advanced
++    );
+ }
+ 
+ #[test]
+@@ -77,38 +116,95 @@
+     let mut journal = open(&fixture);
+     let receipt = seed(&mut journal);
+     let model = candidate_model();
+-    let before = (journal_bytes(&mut journal), checked(journal.witness.current()));
+-    assert_eq!(journal.prepare_gaussian_prior_source(
+-        &scope("run1"), &id("seed"), d("different-request"), id("prior-edit"),
+-        &model, checked(Generation::new(/*value*/ 8)),
+-    ), Err(CellExecutionError::OperationConflict));
+-    assert_eq!(journal.prepare_gaussian_prior_source(
+-        &scope("run1"), &id("seed"), receipt.semantic_digest(), id("seed"),
+-        &model, checked(Generation::new(/*value*/ 8)),
+-    ), Err(CellExecutionError::InvalidInput));
++    let before = (
++        journal_bytes(&mut journal),
++        checked(journal.witness.current()),
++    );
++    assert_eq!(
++        journal.prepare_gaussian_prior_source(
++            &scope("run1"),
++            &id("seed"),
++            d("different-request"),
++            id("prior-edit"),
++            &model,
++            checked(Generation::new(/*value*/ 8)),
++        ),
++        Err(CellExecutionError::OperationConflict)
++    );
++    assert_eq!(
++        journal.prepare_gaussian_prior_source(
++            &scope("run1"),
++            &id("seed"),
++            receipt.semantic_digest(),
++            id("seed"),
++            &model,
++            checked(Generation::new(/*value*/ 8)),
++        ),
++        Err(CellExecutionError::InvalidInput)
++    );
+     let mut reused_tag = model.clone();
+     reused_tag[32..64].copy_from_slice(&MODEL[32..64]);
+     let mut dynamics = model.clone();
+     dynamics[128] ^= 1;
+     for candidate in [&reused_tag, &dynamics] {
+-        assert_eq!(journal.prepare_gaussian_prior_source(
+-            &scope("run1"), &id("seed"), receipt.semantic_digest(), id("prior-edit"),
+-            candidate, checked(Generation::new(/*value*/ 8)),
+-        ), Err(CellExecutionError::StateTransitionRejected));
++        assert_eq!(
++            journal.prepare_gaussian_prior_source(
++                &scope("run1"),
++                &id("seed"),
++                receipt.semantic_digest(),
++                id("prior-edit"),
++                candidate,
++                checked(Generation::new(/*value*/ 8)),
++            ),
++            Err(CellExecutionError::StateTransitionRejected)
++        );
+     }
+-    assert_eq!(journal.prepare_gaussian_prior_source(
+-        &scope("run1"), &id("seed"), receipt.semantic_digest(), id("prior-edit"),
+-        &model, checked(Generation::new(/*value*/ 7)),
+-    ), Err(CellExecutionError::StateTransitionRejected));
++    assert_eq!(
++        journal.prepare_gaussian_prior_source(
++            &scope("run1"),
++            &id("seed"),
++            receipt.semantic_digest(),
++            id("prior-edit"),
++            &model,
++            checked(Generation::new(/*value*/ 7)),
++        ),
++        Err(CellExecutionError::StateTransitionRejected)
++    );
+     assert!(journal.healthy);
+-    assert_eq!((journal_bytes(&mut journal), checked(journal.witness.current())), before);
+-    drop(checked(journal.admit_gaussian(input(
+-        "pending", CellGaussianTransitionV1::Observe(GaussianPairwiseObservationV1::Negative),
+-    ), || 21)));
+-    let pending = (journal_bytes(&mut journal), checked(journal.witness.current()));
+-    assert_eq!(journal.prepare_gaussian_prior_source(
+-        &scope("run1"), &id("seed"), receipt.semantic_digest(), id("prior-edit"),
+-        &model, checked(Generation::new(/*value*/ 8)),
+-    ), Err(CellExecutionError::InferencePending));
+-    assert_eq!((journal_bytes(&mut journal), checked(journal.witness.current())), pending);
++    assert_eq!(
++        (
++            journal_bytes(&mut journal),
++            checked(journal.witness.current())
++        ),
++        before
++    );
++    drop(checked(journal.admit_gaussian(
++        input(
++            "pending",
++            CellGaussianTransitionV1::Observe(GaussianPairwiseObservationV1::Negative),
++        ),
++        || 21,
++    )));
++    let pending = (
++        journal_bytes(&mut journal),
++        checked(journal.witness.current()),
++    );
++    assert_eq!(
++        journal.prepare_gaussian_prior_source(
++            &scope("run1"),
++            &id("seed"),
++            receipt.semantic_digest(),
++            id("prior-edit"),
++            &model,
++            checked(Generation::new(/*value*/ 8)),
++        ),
++        Err(CellExecutionError::InferencePending)
++    );
++    assert_eq!(
++        (
++            journal_bytes(&mut journal),
++            checked(journal.witness.current())
++        ),
++        pending
++    );
+ }
+--- a/codex-rs/hepta-neuron/src/cell_gaussian_source_fence_fault_tests.rs
++++ b/codex-rs/hepta-neuron/src/cell_gaussian_source_fence_fault_tests.rs
+@@ -34,22 +34,36 @@
+     for apply_before_failure in [false, true] {
+         let fixture = Fixture::new();
+         let witness = LostFenceAck {
+-            inner: fixture.witness(), fail: false, apply_before_failure,
++            inner: fixture.witness(),
++            fail: false,
++            apply_before_failure,
+         };
+         let mut journal = checked(CellOwnerJournalV1::open(
+-            fixture.file("journal"), witness, partitions(MODEL), /*max_records*/ 64,
++            fixture.file("journal"),
++            witness,
++            partitions(MODEL),
++            /*max_records*/ 64,
+         ));
+         let source = seed(&mut journal);
+         let request = freeze_request(&journal, &source);
+         let snapshot = checked(journal.snapshot(&scope("run1")));
+         journal.witness.fail = true;
+-        assert_eq!(journal.fence_gaussian_source(request.clone()), Err(CellExecutionError::CommitUncertain));
++        assert_eq!(
++            journal.fence_gaussian_source(request.clone()),
++            Err(CellExecutionError::CommitUncertain)
++        );
+         assert!(!journal.healthy);
+-        assert_eq!(journal.fence_gaussian_source(request.clone()), Err(CellExecutionError::CommitUncertain));
++        assert_eq!(
++            journal.fence_gaussian_source(request.clone()),
++            Err(CellExecutionError::CommitUncertain)
++        );
+         let complete = journal_bytes(&mut journal);
+         checked(journal.recover());
+         let receipt = checked(journal.fence_gaussian_source(request.clone()));
+-        assert_eq!(checked(journal.witness.current()), Some(receipt.fence_frame_anchor));
++        assert_eq!(
++            checked(journal.witness.current()),
++            Some(receipt.fence_frame_anchor)
++        );
+         assert_eq!(journal_bytes(&mut journal), complete);
+         assert_eq!(checked(journal.snapshot(&scope("run1"))), snapshot);
+         drop(journal);
+@@ -65,10 +79,15 @@
+     for acknowledged in [false, true] {
+         let fixture = Fixture::new();
+         let witness = LostFenceAck {
+-            inner: fixture.witness(), fail: false, apply_before_failure: false,
++            inner: fixture.witness(),
++            fail: false,
++            apply_before_failure: false,
+         };
+         let mut journal = checked(CellOwnerJournalV1::open(
+-            fixture.file("journal"), witness, partitions(MODEL), /*max_records*/ 64,
++            fixture.file("journal"),
++            witness,
++            partitions(MODEL),
++            /*max_records*/ 64,
+         ));
+         let source = seed(&mut journal);
+         let request = freeze_request(&journal, &source);
+@@ -87,17 +106,26 @@
+         checked(fs::write(fixture.0.join("journal"), truncated));
+         let witness_before = checked(fs::read(fixture.0.join("witness")));
+         let reopened = CellOwnerJournalV1::open(
+-            fixture.file("journal"), fixture.witness(), partitions(MODEL), /*max_records*/ 64,
++            fixture.file("journal"),
++            fixture.witness(),
++            partitions(MODEL),
++            /*max_records*/ 64,
+         );
+         if acknowledged {
+-            assert!(matches!(reopened, Err(CellExecutionError::AcknowledgedHistoryMissing)));
++            assert!(matches!(
++                reopened,
++                Err(CellExecutionError::AcknowledgedHistoryMissing)
++            ));
+             assert_eq!(checked(fs::read(fixture.0.join("journal"))), truncated);
+             assert_eq!(checked(fs::read(fixture.0.join("witness"))), witness_before);
+         } else {
+             let mut reopened = checked(reopened);
+             assert_eq!(journal_bytes(&mut reopened), prefix);
+             assert_eq!(checked(reopened.snapshot(&scope("run1"))), snapshot);
+-            assert_eq!(checked(reopened.gaussian_source_fence_receipt(&scope("run1"))), None);
++            assert_eq!(
++                checked(reopened.gaussian_source_fence_receipt(&scope("run1"))),
++                None
++            );
+             checked(reopened.require_writable(&scope("run1")));
+             assert_eq!(checked(fs::read(fixture.0.join("witness"))), witness_before);
+             checked(reopened.fence_gaussian_source(request));
+@@ -122,9 +150,13 @@
+             3 => changed.expected_source.checkpoint_digest = d("other-checkpoint"),
+             _ => unreachable!(),
+         }
+-        let payload = checked(crate::cell_journal::gaussian_fence_codec::encode(/*index*/ 0, &changed));
++        let payload = checked(crate::cell_journal::gaussian_fence_codec::encode(
++            /*index*/ 0, &changed,
++        ));
+         let anchor = checked(crate::cell_journal::next_anchor(
+-            &header, Some(request.expected_source.observed_anchor), &payload,
++            &header,
++            Some(request.expected_source.observed_anchor),
++            &payload,
+         ));
+         let mut bytes = prefix.clone();
+         bytes.extend_from_slice(&(payload.len() as u32).to_be_bytes());
+@@ -135,7 +167,12 @@
+         let witness = copy.witness();
+         let witness_before = checked(fs::read(copy.0.join("witness")));
+         assert!(matches!(
+-            CellOwnerJournalV1::open(copy.file("journal"), witness, partitions(MODEL), /*max_records*/ 64),
++            CellOwnerJournalV1::open(
++                copy.file("journal"),
++                witness,
++                partitions(MODEL),
++                /*max_records*/ 64
++            ),
+             Err(CellExecutionError::JournalCorrupt),
+         ));
+         assert_eq!(checked(fs::read(copy.0.join("journal"))), bytes);
+--- a/codex-rs/hepta-neuron/src/cell_gaussian_source_fence_tests.rs
++++ b/codex-rs/hepta-neuron/src/cell_gaussian_source_fence_tests.rs
+@@ -14,7 +14,9 @@
+         source_semantic_digest: source.semantic_digest(),
+         migration_operation_id: id("migration"),
+         expected_source: checked(journal.gaussian_source_fence_binding(
+-            &scope("run1"), source.operation_id(), source.semantic_digest(),
++            &scope("run1"),
++            source.operation_id(),
++            source.semantic_digest(),
+         )),
+         proposal_digest: d("opaque-migration-proposal"),
+     }
+@@ -28,25 +30,55 @@
+     let snapshot = checked(journal.snapshot(&scope("run1")));
+     let request = freeze_request(&journal, &source);
+     assert_eq!(
+-        journal.lookup(&scope("run1"), source.operation_id(), source.semantic_digest()),
++        journal.lookup(
++            &scope("run1"),
++            source.operation_id(),
++            source.semantic_digest()
++        ),
+         Err(CellExecutionError::OperationConflict),
+     );
+     let receipt = checked(journal.fence_gaussian_source(request.clone()));
+     assert_eq!(receipt.request, request);
+-    assert_eq!(receipt.fence_frame_anchor.sequence, request.expected_source.observed_anchor.sequence + 1);
+-    assert_eq!(receipt.authority(), codex_hepta_types::AuthorityPosture::DENY_ALL);
++    assert_eq!(
++        receipt.fence_frame_anchor.sequence,
++        request.expected_source.observed_anchor.sequence + 1
++    );
++    assert_eq!(
++        receipt.authority(),
++        codex_hepta_types::AuthorityPosture::DENY_ALL
++    );
+     assert_eq!(checked(journal.snapshot(&scope("run1"))), snapshot);
+     let original = journal_bytes(&mut journal);
+     for _ in 0..2 {
+-        assert_eq!(checked(journal.fence_gaussian_source(request.clone())), receipt);
+-        assert_eq!(checked(journal.gaussian_source_fence_receipt(&scope("run1"))), Some(receipt.clone()));
++        assert_eq!(
++            checked(journal.fence_gaussian_source(request.clone())),
++            receipt
++        );
++        assert_eq!(
++            checked(journal.gaussian_source_fence_receipt(&scope("run1"))),
++            Some(receipt.clone())
++        );
+         assert_eq!(checked(journal.parent_fence_receipt(&scope("run1"))), None);
+         assert_eq!(
+-            journal.gaussian_source_fence_binding(&scope("run1"), source.operation_id(), source.semantic_digest()),
++            journal.gaussian_source_fence_binding(
++                &scope("run1"),
++                source.operation_id(),
++                source.semantic_digest()
++            ),
+             Err(CellExecutionError::PartitionFenced),
+         );
+-        assert_eq!(checked(journal.gaussian_receipt(&scope("run1"), source.operation_id(), source.semantic_digest())), Some(source.clone()));
+-        assert_eq!(journal.require_writable(&scope("run1")), Err(CellExecutionError::PartitionFenced));
++        assert_eq!(
++            checked(journal.gaussian_receipt(
++                &scope("run1"),
++                source.operation_id(),
++                source.semantic_digest()
++            )),
++            Some(source.clone())
++        );
++        assert_eq!(
++            journal.require_writable(&scope("run1")),
++            Err(CellExecutionError::PartitionFenced)
++        );
+         assert_eq!(
+             journal.reset_at_frontier(&scope("run1"), d("new-source"), /*writer_epoch*/ 2),
+             Err(CellExecutionError::PartitionFenced),
+@@ -57,7 +89,10 @@
+         ));
+         let mut conflict = request.clone();
+         conflict.proposal_digest = d("different-proposal");
+-        assert_eq!(journal.fence_gaussian_source(conflict), Err(CellExecutionError::OperationConflict));
++        assert_eq!(
++            journal.fence_gaussian_source(conflict),
++            Err(CellExecutionError::OperationConflict)
++        );
+         assert_eq!(journal_bytes(&mut journal), original);
+         drop(journal);
+         journal = open(&fixture);
+@@ -67,9 +102,19 @@
+         sequence: receipt.fence_frame_anchor.sequence + 1,
+         checkpoint_digest: d("independent-witness-advanced"),
+     };
+-    checked(journal.witness.compare_and_swap(Some(receipt.fence_frame_anchor), advanced));
+-    assert_eq!(journal.gaussian_source_fence_receipt(&scope("run1")), Err(CellExecutionError::CommitUncertain));
+-    assert_eq!(journal.fence_gaussian_source(request), Err(CellExecutionError::CommitUncertain));
++    checked(
++        journal
++            .witness
++            .compare_and_swap(Some(receipt.fence_frame_anchor), advanced),
++    );
++    assert_eq!(
++        journal.gaussian_source_fence_receipt(&scope("run1")),
++        Err(CellExecutionError::CommitUncertain)
++    );
++    assert_eq!(
++        journal.fence_gaussian_source(request),
++        Err(CellExecutionError::CommitUncertain)
++    );
+     assert_eq!(journal_bytes(&mut journal), original);
+ }
+ 
+@@ -84,16 +129,46 @@
+     for field in 0..10 {
+         let mut changed = request.clone();
+         let expected = match field {
+-            0 => { changed.expected_source.journal_header_digest = d("wrong-header"); CellExecutionError::CommitConflict }
+-            1 => { changed.expected_source.observed_anchor.sequence += 1; CellExecutionError::CommitConflict }
+-            2 => { changed.expected_source.observed_anchor.checkpoint_digest = d("wrong-anchor"); CellExecutionError::CommitConflict }
+-            3 => { changed.expected_source.definition_digest = d("wrong-definition"); CellExecutionError::CommitConflict }
+-            4 => { changed.expected_source.source_frontier = d("wrong-frontier"); CellExecutionError::CommitConflict }
+-            5 => { changed.expected_source.writer_epoch += 1; CellExecutionError::CommitConflict }
+-            6 => { changed.expected_source.revision += 1; CellExecutionError::CommitConflict }
+-            7 => { changed.expected_source.checkpoint_digest = d("wrong-checkpoint"); CellExecutionError::CommitConflict }
+-            8 => { changed.source_semantic_digest = d("wrong-semantics"); CellExecutionError::OperationConflict }
+-            9 => { changed.proposal_digest = Digest32::ZERO; CellExecutionError::InvalidInput }
++            0 => {
++                changed.expected_source.journal_header_digest = d("wrong-header");
++                CellExecutionError::CommitConflict
++            }
++            1 => {
++                changed.expected_source.observed_anchor.sequence += 1;
++                CellExecutionError::CommitConflict
++            }
++            2 => {
++                changed.expected_source.observed_anchor.checkpoint_digest = d("wrong-anchor");
++                CellExecutionError::CommitConflict
++            }
++            3 => {
++                changed.expected_source.definition_digest = d("wrong-definition");
++                CellExecutionError::CommitConflict
++            }
++            4 => {
++                changed.expected_source.source_frontier = d("wrong-frontier");
++                CellExecutionError::CommitConflict
++            }
++            5 => {
++                changed.expected_source.writer_epoch += 1;
++                CellExecutionError::CommitConflict
++            }
++            6 => {
++                changed.expected_source.revision += 1;
++                CellExecutionError::CommitConflict
++            }
++            7 => {
++                changed.expected_source.checkpoint_digest = d("wrong-checkpoint");
++                CellExecutionError::CommitConflict
++            }
++            8 => {
++                changed.source_semantic_digest = d("wrong-semantics");
++                CellExecutionError::OperationConflict
++            }
++            9 => {
++                changed.proposal_digest = Digest32::ZERO;
++                CellExecutionError::InvalidInput
++            }
+             _ => unreachable!(),
+         };
+         assert_eq!(journal.fence_gaussian_source(changed), Err(expected));
+@@ -104,7 +179,11 @@
+     let mut ordinary = ordinary_fixture.open();
+     let ordinary_before = journal_bytes(&mut ordinary);
+     assert_eq!(
+-        ordinary.gaussian_source_fence_binding(&scope("run1"), source.operation_id(), source.semantic_digest()),
++        ordinary.gaussian_source_fence_binding(
++            &scope("run1"),
++            source.operation_id(),
++            source.semantic_digest()
++        ),
+         Err(CellExecutionError::IncompatibleBundle),
+     );
+     assert_eq!(journal_bytes(&mut ordinary), ordinary_before);
+@@ -119,29 +198,50 @@
+         let stale = freeze_request(&journal, &source);
+         let before = checked(journal.snapshot(&scope("run1")));
+         let dispatch = checked(journal.admit_gaussian(
+-            input("late", CellGaussianTransitionV1::Observe(GaussianPairwiseObservationV1::Negative)),
++            input(
++                "late",
++                CellGaussianTransitionV1::Observe(GaussianPairwiseObservationV1::Negative),
++            ),
+             || 21,
+         ));
+         let admission = dispatch.admission();
+         assert_eq!(
+-            journal.gaussian_source_fence_binding(&scope("run1"), source.operation_id(), source.semantic_digest()),
++            journal.gaussian_source_fence_binding(
++                &scope("run1"),
++                source.operation_id(),
++                source.semantic_digest()
++            ),
+             Err(CellExecutionError::InferencePending),
+         );
+         let mut pending_claim = stale.clone();
+         pending_claim.expected_source.observed_anchor = journal.head.fixture_value("pending head");
+-        assert_eq!(journal.fence_gaussian_source(pending_claim), Err(CellExecutionError::InferencePending));
++        assert_eq!(
++            journal.fence_gaussian_source(pending_claim),
++            Err(CellExecutionError::InferencePending)
++        );
+         let late = checked(journal.record_gaussian_return_with_cancellation(
+-            &scope("run1"), &id("late"), admission.semantic_digest(),
+-            first_return_fixture(admission, /*completed*/ 22), /*now_micros*/ 100, cancelled,
++            &scope("run1"),
++            &id("late"),
++            admission.semantic_digest(),
++            first_return_fixture(admission, /*completed*/ 22),
++            /*now_micros*/ 100,
++            cancelled,
+         ));
+         let after = checked(journal.snapshot(&scope("run1")));
+         assert_eq!(after.checkpoint, before.checkpoint);
+         assert_eq!(after.revision, before.revision + 1);
+         assert_eq!(
+-            journal.gaussian_source_fence_binding(&scope("run1"), late.operation_id(), late.semantic_digest()),
++            journal.gaussian_source_fence_binding(
++                &scope("run1"),
++                late.operation_id(),
++                late.semantic_digest()
++            ),
+             Err(CellExecutionError::CommitConflict),
+         );
+-        assert_eq!(journal.fence_gaussian_source(stale), Err(CellExecutionError::CommitConflict));
++        assert_eq!(
++            journal.fence_gaussian_source(stale),
++            Err(CellExecutionError::CommitConflict)
++        );
+         let request = freeze_request(&journal, &source);
+         assert_eq!(request.expected_source.revision, after.revision);
+         checked(journal.fence_gaussian_source(request));
+@@ -160,7 +260,10 @@
+         second.scope = scope("run2");
+         specs.push(second);
+         let mut journal = checked(CellOwnerJournalV1::open(
+-            fixture.file("journal"), fixture.witness(), specs, max_records,
++            fixture.file("journal"),
++            fixture.witness(),
++            specs,
++            max_records,
+         ));
+         let source = seed(&mut journal);
+         let stale = freeze_request(&journal, &source);
+@@ -168,24 +271,36 @@
+         other.scope = scope("run2");
+         let dispatch = checked(journal.admit_gaussian(other, || 11));
+         let admission = dispatch.admission();
+-        assert_eq!(journal.fence_gaussian_source(stale), Err(CellExecutionError::CommitConflict));
++        assert_eq!(
++            journal.fence_gaussian_source(stale),
++            Err(CellExecutionError::CommitConflict)
++        );
+         let request = freeze_request(&journal, &source);
+         let before = journal_bytes(&mut journal);
+         let fenced = if max_records == 4 {
+-            assert_eq!(journal.fence_gaussian_source(request), Err(CellExecutionError::CapacityExceeded));
++            assert_eq!(
++                journal.fence_gaussian_source(request),
++                Err(CellExecutionError::CapacityExceeded)
++            );
+             assert_eq!(journal_bytes(&mut journal), before);
+             None
+         } else {
+             Some(checked(journal.fence_gaussian_source(request)))
+         };
+         checked(journal.record_gaussian_return(
+-            &scope("run2"), &id("other-seed"), admission.semantic_digest(),
+-            returned(admission, SEED, /*completed*/ 12), /*now_micros*/ 13,
++            &scope("run2"),
++            &id("other-seed"),
++            admission.semantic_digest(),
++            returned(admission, SEED, /*completed*/ 12),
++            /*now_micros*/ 13,
+         ));
+         checked(journal.require_writable(&scope("run2")));
+         if let Some(receipt) = fenced {
+             let after_other = journal_bytes(&mut journal);
+-            assert_eq!(checked(journal.fence_gaussian_source(receipt.request.clone())), receipt);
++            assert_eq!(
++                checked(journal.fence_gaussian_source(receipt.request.clone())),
++                receipt
++            );
+             assert_eq!(journal_bytes(&mut journal), after_other);
+         }
+     }
+--- a/codex-rs/hepta-neuron/src/cell_owner_gaussian_fence.rs
++++ b/codex-rs/hepta-neuron/src/cell_owner_gaussian_fence.rs
+@@ -94,7 +94,11 @@
+     ) -> Result<(), CellExecutionError> {
+         self.require_writable(&request.scope)?;
+         self.check_gaussian_fence_source(request)?;
+-        if request.expected_source.observed_anchor.sequence.checked_add(1)
++        if request
++            .expected_source
++            .observed_anchor
++            .sequence
++            .checked_add(1)
+             != Some(frame_anchor.sequence)
+             || frame_anchor.checkpoint_digest.is_zero()
+         {
+--- a/codex-rs/hepta-neuron/src/gaussian_prior_migration.rs
++++ b/codex-rs/hepta-neuron/src/gaussian_prior_migration.rs
+@@ -140,7 +140,9 @@
+         if &bytes[..8] != b"GPEDIT01"
+             || word(bytes, 8) != 1
+             || word(bytes, 32) != 1
+-            || [40, 48, 56].into_iter().any(|offset| word(bytes, offset) != 0)
++            || [40, 48, 56]
++                .into_iter()
++                .any(|offset| word(bytes, offset) != 0)
+         {
+             return Err(Error::Header);
+         }
+@@ -204,8 +206,7 @@
+             return Err(Error::ReplyBinding);
+         }
+         if frame.cursor() == 0
+-            && (frame.evidence_bits() != ONE
+-                || frame.forecast_before_observation_bits() != HALF)
++            && (frame.evidence_bits() != ONE || frame.forecast_before_observation_bits() != HALF)
+         {
+             return Err(Error::ReplyBinding);
+         }
+--- a/codex-rs/hepta-neuron/src/gaussian_prior_migration_tests.rs
++++ b/codex-rs/hepta-neuron/src/gaussian_prior_migration_tests.rs
+@@ -45,16 +45,27 @@
+     for raw in [SEED, T1, T64] {
+         let previous = GaussianPairwiseFrameV1::decode_numeric(raw).unwrap();
+         let request = GaussianPriorMigrationRequestV1::capture_numeric(
+-            MODEL, &new_model, &previous, 41, previous.generation() + 9,
+-        ).unwrap();
++            MODEL,
++            &new_model,
++            &previous,
++            41,
++            previous.generation() + 9,
++        )
++        .unwrap();
+         assert_eq!(request.as_bytes().len(), 21_072);
+         assert_eq!(&request.as_bytes()[64..1776], MODEL);
+         assert_eq!(&request.as_bytes()[1776..3488], new_model.as_slice());
+         assert_eq!(&request.as_bytes()[3488..], raw);
+         assert_eq!(request.identity().cursor, previous.cursor());
+-        assert_eq!(request.identity().target_generation, previous.generation() + 9);
++        assert_eq!(
++            request.identity().target_generation,
++            previous.generation() + 9
++        );
+         assert_eq!(request.identity().observation_clock_micros, 41);
+-        assert_eq!(GaussianPriorMigrationRequestV1::decode_transport(request.as_bytes()), Ok(request));
++        assert_eq!(
++            GaussianPriorMigrationRequestV1::decode_transport(request.as_bytes()),
++            Ok(request)
++        );
+         assert_eq!(previous.as_bytes(), raw);
+     }
+ }
+@@ -67,47 +78,82 @@
+         GaussianPriorMigrationRequestV1::capture_numeric(old, new, frame, 0, generation)
+     };
+     let next = previous.generation() + 1;
+-    assert_eq!(capture(&MODEL[..1711], &new_model, &previous, next), Err(Error::Length));
+-    assert_eq!(capture(MODEL, &new_model, &previous, previous.generation()), Err(Error::Generation));
++    assert_eq!(
++        capture(&MODEL[..1711], &new_model, &previous, next),
++        Err(Error::Length)
++    );
++    assert_eq!(
++        capture(MODEL, &new_model, &previous, previous.generation()),
++        Err(Error::Generation)
++    );
+     let mut zero_tag = new_model.clone();
+     zero_tag[32..64].fill(0);
+-    assert_eq!(capture(MODEL, &zero_tag, &previous, next), Err(Error::Header));
++    assert_eq!(
++        capture(MODEL, &zero_tag, &previous, next),
++        Err(Error::Header)
++    );
+     let mut reused_tag = new_model.clone();
+     reused_tag[32..64].copy_from_slice(&MODEL[32..64]);
+-    assert_eq!(capture(MODEL, &reused_tag, &previous, next), Err(Error::ModelBinding));
++    assert_eq!(
++        capture(MODEL, &reused_tag, &previous, next),
++        Err(Error::ModelBinding)
++    );
+     let mut dynamics = new_model.clone();
+     dynamics[128] ^= 1;
+-    assert_eq!(capture(MODEL, &dynamics, &previous, next), Err(Error::DynamicsChanged));
++    assert_eq!(
++        capture(MODEL, &dynamics, &previous, next),
++        Err(Error::DynamicsChanged)
++    );
+     let mut bad_sequence = T1.to_vec();
+     bad_sequence[80..88].copy_from_slice(&99_u64.to_le_bytes());
+     let bad_sequence = GaussianPairwiseFrameV1::decode_numeric(&bad_sequence).unwrap();
+-    assert!(matches!(capture(MODEL, &new_model, &bad_sequence, next), Err(Error::Frame(_))));
++    assert!(matches!(
++        capture(MODEL, &new_model, &bad_sequence, next),
++        Err(Error::Frame(_))
++    ));
+     let request = capture(MODEL, &new_model, &previous, next).unwrap();
+     // Zero is retained as a numeric echo, not asserted to be a real owner clock.
+     assert_eq!(request.identity().observation_clock_micros, 0);
+     let mut reserved = request.as_bytes().to_vec();
+     reserved[56] = 1;
+-    assert_eq!(GaussianPriorMigrationRequestV1::decode_transport(&reserved), Err(Error::Header));
++    assert_eq!(
++        GaussianPriorMigrationRequestV1::decode_transport(&reserved),
++        Err(Error::Header)
++    );
+ }
+ 
+ #[test]
+ fn reply_checks_envelope_and_every_unchanged_frame_region() {
+     let previous = GaussianPairwiseFrameV1::decode_numeric(T1).unwrap();
+     let request = GaussianPriorMigrationRequestV1::capture_numeric(
+-        MODEL, &changed_prior(), &previous, 97, previous.generation() + 1,
+-    ).unwrap();
++        MODEL,
++        &changed_prior(),
++        &previous,
++        97,
++        previous.generation() + 1,
++    )
++    .unwrap();
+     let output = shape_only_reply(&request);
+-    assert_eq!(request.decode_output(&output).unwrap().as_bytes(), output.as_slice());
++    assert_eq!(
++        request.decode_output(&output).unwrap().as_bytes(),
++        output.as_slice()
++    );
+     assert_eq!(request.decode_output(&output[64..]), Err(Error::Length));
+     for offset in [0, 8, 16, 24, 32, 40, 48, 56] {
+         let mut changed = output.clone();
+         changed[offset] ^= 1;
+-        assert!(request.decode_output(&changed).is_err(), "envelope offset {offset}");
++        assert!(
++            request.decode_output(&changed).is_err(),
++            "envelope offset {offset}"
++        );
+     }
+     for offset in [0, 8, 16, 24, 32, 63, 64, 72, 80, 88, 119, 120, 152] {
+         let mut changed = output.clone();
+         changed[64 + offset] ^= 1;
+-        assert!(request.decode_output(&changed).is_err(), "frame offset {offset}");
++        assert!(
++            request.decode_output(&changed).is_err(),
++            "frame offset {offset}"
++        );
+     }
+ }
+ 
+@@ -116,8 +162,13 @@
+     let previous = GaussianPairwiseFrameV1::decode_numeric(T1).unwrap();
+     let new_model = changed_prior();
+     let request = GaussianPriorMigrationRequestV1::capture_numeric(
+-        MODEL, &new_model, &previous, 101, previous.generation() + 2,
+-    ).unwrap();
++        MODEL,
++        &new_model,
++        &previous,
++        101,
++        previous.generation() + 2,
++    )
++    .unwrap();
+     let original = shape_only_reply(&request);
+     let reply = request.decode_output(&original).unwrap();
+     assert_eq!(reply.verify_request(&request), Ok(()));
+@@ -129,9 +180,17 @@
+         assert_ne!(decoded.reply_digest(), reply.reply_digest());
+     }
+     let different_clock = GaussianPriorMigrationRequestV1::capture_numeric(
+-        MODEL, &new_model, &previous, 102, previous.generation() + 2,
+-    ).unwrap();
++        MODEL,
++        &new_model,
++        &previous,
++        102,
++        previous.generation() + 2,
++    )
++    .unwrap();
+     assert_ne!(different_clock.identity(), request.identity());
+-    assert_eq!(reply.verify_request(&different_clock), Err(Error::ReplyBinding));
++    assert_eq!(
++        reply.verify_request(&different_clock),
++        Err(Error::ReplyBinding)
++    );
+     assert_eq!(previous.as_bytes(), T1);
+ }
+--- a/codex-rs/hepta-neuron/src/lib.rs
++++ b/codex-rs/hepta-neuron/src/lib.rs
+@@ -50,9 +50,9 @@
+ #[cfg(feature = "gaussian-pairwise-forecast-native")]
+ mod gaussian_pairwise_forecast_native;
+ mod gaussian_pairwise_frame;
+-mod gaussian_prior_migration;
+ #[cfg(feature = "gaussian-pairwise-native")]
+ mod gaussian_pairwise_native;
++mod gaussian_prior_migration;
+ mod hcsn_lattice_stopping;
+ mod hcsn_pen_phase;
+ pub mod hcsn_qvi;
+@@ -104,12 +104,6 @@
+ pub use gaussian_pairwise_frame::GaussianPairwiseFrameV1;
+ pub use gaussian_pairwise_frame::GaussianPairwiseObservationV1;
+ pub use gaussian_pairwise_frame::GaussianPairwiseRequestV1;
+-pub use gaussian_prior_migration::GAUSSIAN_PRIOR_MIGRATION_INPUT_BYTES_V1;
+-pub use gaussian_prior_migration::GAUSSIAN_PRIOR_MIGRATION_OUTPUT_BYTES_V1;
+-pub use gaussian_prior_migration::GaussianPriorMigrationErrorV1;
+-pub use gaussian_prior_migration::GaussianPriorMigrationIdentityV1;
+-pub use gaussian_prior_migration::GaussianPriorMigrationReplyV1;
+-pub use gaussian_prior_migration::GaussianPriorMigrationRequestV1;
+ #[cfg(feature = "gaussian-pairwise-native")]
+ pub use gaussian_pairwise_native::GaussianPairwiseLocalAttemptV1;
+ #[cfg(feature = "gaussian-pairwise-native")]
+@@ -118,6 +112,12 @@
+ pub use gaussian_pairwise_native::GaussianPairwiseLocalPurposeV1;
+ #[cfg(feature = "gaussian-pairwise-native")]
+ pub use gaussian_pairwise_native::GaussianPairwiseNativeErrorV1;
++pub use gaussian_prior_migration::GAUSSIAN_PRIOR_MIGRATION_INPUT_BYTES_V1;
++pub use gaussian_prior_migration::GAUSSIAN_PRIOR_MIGRATION_OUTPUT_BYTES_V1;
++pub use gaussian_prior_migration::GaussianPriorMigrationErrorV1;
++pub use gaussian_prior_migration::GaussianPriorMigrationIdentityV1;
++pub use gaussian_prior_migration::GaussianPriorMigrationReplyV1;
++pub use gaussian_prior_migration::GaussianPriorMigrationRequestV1;
+ 
+ pub use cell::commit_cell_step;
+ pub use cell::decide_cell;

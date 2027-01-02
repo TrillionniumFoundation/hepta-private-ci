@@ -1,0 +1,26 @@
+{
+  "schema": "hepta.combined19.reader-rejections.r0",
+  "rejections": [
+    {
+      "schema": "hepta.combined19.reader-author-rejection.r0",
+      "original_reader_sha256": "848b2c5a12ee5570f993e60dbab438cdc752faea6ccca1c08776fc968318f494",
+      "actual_exit_code": 1,
+      "actual_error": "ValueError: fixed argv",
+      "original_source_run_rerun": false,
+      "cause": "The reader compared the frozen @EVIDENCE@ placeholder literally. The original command correctly substituted its exact bound gate evidence directory.",
+      "scope": "Reader authoring error; no original command or candidate source changed; original R0 output directory retained."
+    },
+    {
+      "schema": "hepta.combined19.reader-author-rejection.r1",
+      "actual_exit_code": 1,
+      "original_outer_receipt": "combined19-original/reader_r1_outer/RESULT.json",
+      "original_stderr": "combined19-original/reader_r1_outer/stderr.original",
+      "cause": "METADATA was executed after fmt_initial and before scoped_fix. The reader mistakenly compared its source guard with the later final guard. R2 verifies each guard against its actual frozen phase and checks the exact thirteen-command order.",
+      "original_candidate_reexecution": 0
+    }
+  ],
+  "final_reader_revision": "r2",
+  "final_reader_actual_exit": 0,
+  "original_candidate_run_attempts": 1,
+  "original_test_reexecutions": 0
+}

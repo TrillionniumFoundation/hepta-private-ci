@@ -1,0 +1,19 @@
+--- review_reference_saved_r0.py
++++ review_reference_saved_r1.py
+@@ -687,7 +687,15 @@
+     for row in capsule["files"]:
+         name = row["name"]
+         need(name in expected and name not in answer, "unique original numerical fixture")
+-        data = base64.b64decode(row["content"], validate=True)
++        need(row.get("encoding") == "base64" and type(row["content"]) is str,
++             "original fixture declared base64 text")
++        encoded = row["content"]
++        need(re.fullmatch(r"[A-Za-z0-9+/=\n]+", encoded) is not None,
++             "original fixture base64 alphabet and LF separators only")
++        compact = encoded.replace("\n", "")
++        data = base64.b64decode(compact, validate=True)
++        need(base64.b64encode(data).decode("ascii") == compact,
++             "original fixture canonical base64 bytes")
+         pinned(data, dict(zip(("bytes", "sha256"), expected[name])), "original fixture " + name)
+         answer[name] = data
+     need(set(answer) == set(expected), "complete original fixture set")

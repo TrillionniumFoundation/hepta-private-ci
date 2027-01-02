@@ -80,3 +80,10 @@ impl RetainedParentFenceV1 {
         }
     }
 }
+
+/// One retained lifecycle fence per original partition, with disjoint record domains.
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub(crate) enum RetainedSourceFenceV1 {
+    Parent(RetainedParentFenceV1),
+    Gaussian(crate::CellGaussianSourceFenceReceiptV1),
+}

@@ -1,0 +1,164 @@
+{
+  "all_source_encoding_calls": [
+    {
+      "call": "(json.dumps(value, sort_keys=True, separators=(\",\", \":\"), allow_nan=False) + \"\\n\").encode()",
+      "line": 97
+    },
+    {
+      "call": "encode(value)",
+      "line": 182
+    },
+    {
+      "call": "bytes.fromhex(text)",
+      "line": 592
+    },
+    {
+      "call": "base64.b64decode(compact, validate=True)",
+      "line": 696
+    },
+    {
+      "call": "encode({\"status\": \"passed\", \"result\": result_pin, \"checks\": CHECKS}).decode()",
+      "line": 991
+    },
+    {
+      "call": "data.decode(\"utf-8\")",
+      "line": 346
+    },
+    {
+      "call": "request_raw.decode()",
+      "line": 501
+    },
+    {
+      "call": "base64.b64encode(data).decode(\"ascii\")",
+      "line": 697
+    },
+    {
+      "call": "encode({\"status\": \"passed\", \"result\": result_pin, \"checks\": CHECKS})",
+      "line": 991
+    },
+    {
+      "call": "encode({\"status\": \"failed\", \"type\": failure[\"type\"],\n                      \"message\": failure[\"message\"]}).decode()",
+      "line": 1010
+    },
+    {
+      "call": "observation[\"stdout_text\"].encode()",
+      "line": 496
+    },
+    {
+      "call": "observation[\"stderr_text\"].encode()",
+      "line": 497
+    },
+    {
+      "call": "art[\"control/commands/official_revision.stdout\"].decode()",
+      "line": 520
+    },
+    {
+      "call": "base64.b64encode(data)",
+      "line": 697
+    },
+    {
+      "call": "encode({\"status\": \"failed\", \"type\": failure[\"type\"],\n                      \"message\": failure[\"message\"]})",
+      "line": 1010
+    },
+    {
+      "call": "str(len(data)).encode()",
+      "line": 303
+    }
+  ],
+  "candidate_imports": 0,
+  "changed_functions_AST": [
+    "fixtures"
+  ],
+  "fixed_scientific_source_expected_cases": true,
+  "four_full_fixture_byte_checks": [
+    {
+      "canonical_base64": true,
+      "contains_CR": false,
+      "content_chars": 2323,
+      "declared_encoding": "base64",
+      "git_blob": "ee654f4d0ab071fda1925f762a987d242ba570b2",
+      "lf_count": 39,
+      "line_lengths": [
+        4,
+        60
+      ],
+      "name": "model.bin",
+      "pin": {
+        "bytes": 1712,
+        "sha256": "49527fd80942777109b922a5168c85e4375a3e8a1cf5a543ea0aaece2c643525"
+      }
+    },
+    {
+      "canonical_base64": true,
+      "contains_CR": false,
+      "content_chars": 23839,
+      "declared_encoding": "base64",
+      "git_blob": "b29028ab0e0ec6fb7565cc638a3aa3ed2b0e2366",
+      "lf_count": 391,
+      "line_lengths": [
+        48,
+        60
+      ],
+      "name": "native_seed.bin",
+      "pin": {
+        "bytes": 17584,
+        "sha256": "606fa06fb33cdf953bcff0238e98ec66e38973c9cfc60b28994a03410dfac2c5"
+      }
+    },
+    {
+      "canonical_base64": true,
+      "contains_CR": false,
+      "content_chars": 23839,
+      "declared_encoding": "base64",
+      "git_blob": "97fbb6d518d28109aed5458f4aecc06fbaf3efef",
+      "lf_count": 391,
+      "line_lengths": [
+        48,
+        60
+      ],
+      "name": "native_t1.bin",
+      "pin": {
+        "bytes": 17584,
+        "sha256": "dbf6c2beb9416588cb523520899bdf4b83472e71dc224ac6219a28f5d1fd03ea"
+      }
+    },
+    {
+      "canonical_base64": true,
+      "contains_CR": false,
+      "content_chars": 23839,
+      "declared_encoding": "base64",
+      "git_blob": "c98ae56b2c228a73589a67bbcb4fc4b5a5086a57",
+      "lf_count": 391,
+      "line_lengths": [
+        48,
+        60
+      ],
+      "name": "native_t64.bin",
+      "pin": {
+        "bytes": 17584,
+        "sha256": "3923d900f7626364c021d68177c63d68b6a275f02a42be6e9869ab01cc5bf273"
+      }
+    }
+  ],
+  "native_calls": 0,
+  "new_reference_calculations": 0,
+  "original_capsule": {
+    "bytes": 76227,
+    "member": "frozen/prototype/FIXTURE_SOURCE_R0.json",
+    "sha256": "11d2e015ef222b41b70891d51de6937f37fcf50c7104010fec83d7feed9947a8"
+  },
+  "original_reader": {
+    "bytes": 58650,
+    "sha256": "9cdc50218ace11d15f96917e472ffabf78ce4b32b6ec0d5b3db004388c8a784d"
+  },
+  "qualification_note": "Four original stored fixture byte decodes and AST comparison only; no reader invocation.",
+  "reader_R1_executions": 0,
+  "revised_reader": {
+    "bytes": 59114,
+    "git_blob": "79d9e1943ad76567fce91463940fb05771eda769",
+    "sha256": "5da7a4f2e8fc21fc7d27cef17ada152637550b0703e2b096d3567ce316bba4c2"
+  },
+  "schema": "hepta.prior-reference-r2.reader-encoding-static.r1",
+  "top_level_nonfunctions_unchanged": true,
+  "unchanged_top_level_functions": 36
+}

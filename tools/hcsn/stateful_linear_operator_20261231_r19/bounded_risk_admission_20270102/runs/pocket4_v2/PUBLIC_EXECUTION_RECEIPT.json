@@ -1,0 +1,166 @@
+{
+  "schema": "hcsn-v6-public-independent-execution-v1",
+  "actual_backend": "HeptaRuntime pocket4 Linux CPU",
+  "colab_scientific_submissions": 0,
+  "kaggle_scientific_submissions": 0,
+  "independent_scientific_submissions": 1,
+  "science_entries": 1,
+  "job_id": "1a2d668c56c-2493-1c3a",
+  "idempotency_key": "hcsn-bounded-v6-4ef88-pocket4-science-once-v2",
+  "source_wrapper_sha256": "5154dac842c48ec593e93df64c0bd28829e5255c0df4daa2d48c38c427adb963",
+  "source_wrapper_git_blob": "fe2361403ddf6272597d13f3d70a75b34f4de356",
+  "original_source_archive_sha256": "0050e6b044ebb135177f79ba581fae5c535fc6cf104a24c0c658e69e421c1dc6",
+  "result_archive_sha256": "c4dda87698706516867fcabff36444939335c40d6835ceb27050e6a01a666bbd",
+  "result_archive_bytes": 36981,
+  "result_archive_git_blob": "dfb11e9eb078f0e144d76a09e8fc7a22e923c9a5",
+  "terminal": {
+    "at_unix_ms": 1798893521353,
+    "state": "succeeded",
+    "exit_code": 0,
+    "automatic_retry": false,
+    "timed_out": false,
+    "cancelled": false,
+    "output_complete": true,
+    "output_durable": true,
+    "terminal_publication_confirmed": true,
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 735,
+        "stored": 735
+      }
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    }
+  },
+  "scientific_summary": {
+    "all_blockers_closed": false,
+    "assertions": 1514,
+    "continuous_projected_policy_qualified": false,
+    "cpu_seconds": 0.43785954399999993,
+    "elapsed_wall_seconds": 0.4380673800042132,
+    "environment": {
+      "mpmath": "1.3.0",
+      "python": "3.12.14"
+    },
+    "failed": 0,
+    "guards": 15,
+    "model_calls": 0,
+    "owner_writes": 0,
+    "passed": true,
+    "primitive_cases": 11,
+    "projection_cases": 40,
+    "risk_cases": 22,
+    "task_samples": 0,
+    "training_steps": 0
+  },
+  "scientific_child_limits": {
+    "before_qualifier_import": true,
+    "cgroup_enforced": false,
+    "cpu_system_seconds": 0.028964999999999998,
+    "cpu_user_seconds": 0.572326,
+    "limits_verified": true,
+    "mpmath": "1.3.0",
+    "observed_address_space_bytes": [
+      536870912,
+      536870912
+    ],
+    "observed_address_space_bytes_after": [
+      536870912,
+      536870912
+    ],
+    "observed_cpu_seconds": [
+      120,
+      120
+    ],
+    "observed_cpu_seconds_after": [
+      120,
+      120
+    ],
+    "peak_rss_kib_linux": 30640,
+    "post_qualifier_finally_reached": true,
+    "process_scope": "scientific_child_process",
+    "requested_address_space_bytes": [
+      536870912,
+      536870912
+    ],
+    "requested_cpu_seconds": [
+      120,
+      120
+    ],
+    "schema": "hcsn-v6-scientific-child-limits-v1",
+    "science_entry_attempted": true
+  },
+  "wrapper_receipt": {
+    "child_limits_sha256": "70107446c124bf8ca50058dbba6eba3a10b77ac4c6c67b9476764a5aeed41501",
+    "child_timed_out": false,
+    "completed": true,
+    "exit_code": 0,
+    "limits_verified": true,
+    "python": "3.12.14",
+    "requested_child_timeout_seconds": 100,
+    "requested_provider_wall_seconds": 120,
+    "schema": "hcsn-v6-colab-wrapper-v2",
+    "science_entries": 1,
+    "science_entry_evidence": {
+      "name": "SOURCE_BEFORE.json",
+      "sha256": "f504af802f6707609ce43c3f6e44f2e324aac656c58a26a634855cf39f94911f"
+    },
+    "science_process_submissions": 1,
+    "six_scientific_sources_unchanged": true,
+    "source_archive_sha256": "0050e6b044ebb135177f79ba581fae5c535fc6cf104a24c0c658e69e421c1dc6",
+    "stderr_bytes": 0,
+    "stdout_bytes": 421,
+    "wall_seconds_before_archive": 0.6378422440029681
+  },
+  "supervisor_timeout_seconds": 120,
+  "python": "3.12.14",
+  "mpmath": "1.3.0",
+  "environment_preparation": {
+    "isolated_venv": true,
+    "global_dependencies_modified": false,
+    "offline_install_flags": [
+      "--no-index",
+      "--no-deps",
+      "--require-hashes",
+      "--no-compile"
+    ],
+    "wheel": {
+      "bytes": 536198,
+      "content_length_verified": true,
+      "name": "mpmath-1.3.0-py3-none-any.whl",
+      "sha256": "a0b2b9fe80bbcd81a6647ff13108738cfb482d481d826cc0e02f5b35e5c88d2c",
+      "tls_verified": true,
+      "url": "https://files.pythonhosted.org/packages/43/e3/7d92a15f894aa0c9c4b49b8ee9ac9850d6e63b03c9c32c0367a13ae62209/mpmath-1.3.0-py3-none-any.whl"
+    },
+    "wall_seconds": 8.22337479100679,
+    "driver_cpu_seconds": 0.019581523999999996,
+    "child_cpu_seconds": 1.649669,
+    "driver_peak_rss_kib": 24584,
+    "package_manifest_sha256": "ce2ba72ef47f5733dbd4058a899f02c7109718b1ad1048baa350fa2ea1922e96",
+    "package_files": 87
+  },
+  "cloud_route_observation": "Two configured Colab CPU accounts passed idle/authentication/profile readiness; ROG source staging then failed with disk quota before any plan or cloud allocation. Default Kaggle account returned HTTP 401 during refresh.",
+  "staging_exception": {
+    "original_source_upload_state": "retired_unobserved",
+    "future_original_launch_fenced": true,
+    "retirement_publication_confirmed": true,
+    "historical_execution_outcome": "unknown",
+    "native_upload_error": "OSError errno 122 Disk quota exceeded",
+    "native_upload_abort_error": "OSError errno 122 Disk quota exceeded",
+    "historical_operations_replayed": false
+  },
+  "lost_local_first_panel_originals_not_reconstructed": true,
+  "cleanup": "PUBLIC_RESOURCE_CLOSURE.json",
+  "claims": {
+    "all_blockers_closed": false,
+    "continuous_projected_policy_qualified": false,
+    "task_effectiveness_proven": false,
+    "independent_finite_panel_qualified": true
+  }
+}

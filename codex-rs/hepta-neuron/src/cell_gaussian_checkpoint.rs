@@ -56,6 +56,10 @@ impl CellGaussianCheckpointV1 {
         Digest32::of_bytes(&self.bytes[HEADER_BYTES..HEADER_BYTES + MODEL_BYTES])
     }
 
+    pub(crate) fn previous_checkpoint_digest(&self) -> Digest32 {
+        digest(&self.bytes, 168)
+    }
+
     pub fn monotonic_micros(&self) -> u64 {
         word(&self.bytes, 208)
     }

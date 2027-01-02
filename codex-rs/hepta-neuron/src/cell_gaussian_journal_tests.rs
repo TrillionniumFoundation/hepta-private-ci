@@ -15,6 +15,12 @@ use std::sync::Arc;
 use std::sync::atomic::AtomicBool;
 use std::sync::atomic::Ordering;
 
+#[path = "cell_gaussian_source_tests.rs"]
+mod source_pair;
+
+#[path = "cell_gaussian_prior_source_tests.rs"]
+mod prior_source;
+
 const MODEL: &[u8] = include_bytes!("../fixtures/gaussian_pairwise_v1/model.bin");
 const SEED: &[u8] = include_bytes!("../fixtures/gaussian_pairwise_v1/native_seed.bin");
 const FIRST: &[u8] = include_bytes!("../fixtures/gaussian_pairwise_v1/native_t1.bin");
@@ -597,3 +603,6 @@ fn linked_observe_fixture_commits_full_state_and_reopen_derives_the_next_request
 
 #[path = "cell_gaussian_failure_tests.rs"]
 mod failure;
+
+#[path = "cell_gaussian_source_fence_tests.rs"]
+mod source_fence;

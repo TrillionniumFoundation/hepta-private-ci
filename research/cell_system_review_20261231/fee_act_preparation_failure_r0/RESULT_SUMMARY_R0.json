@@ -1,0 +1,109 @@
+{
+  "actual_work": {
+    "ACT_application_calls": 0,
+    "B3_builds": 0,
+    "Bazel_lock_phases": 0,
+    "Rust_builds": 0,
+    "Rust_tests": 0,
+    "candidate_overlay_applications": 0,
+    "fix": 0,
+    "fmt": 0,
+    "forecast_application_calls": 0,
+    "formal_saved_reader_entered": false,
+    "formal_worker_entered": false,
+    "model_or_RNG_calls": 0,
+    "readonly_git_commands_completed": 6
+  },
+  "custody": {
+    "actual_failure_marker_files": [],
+    "complete_private_library_saved": true,
+    "first_exception_preserved_in_original_job_log": true,
+    "frozen_capsule_payloads_hashed": 64,
+    "inner": {
+      "bytes": 3701396,
+      "sha256": "0bfa8ccc21d8dac1f3884d0b8cae47ef558b3bf206fa478e1b28146c85c76a79"
+    },
+    "inner_members": 93,
+    "inner_payloads_hashed": 92,
+    "original_collector_accepted": false,
+    "original_collector_custody_error": null,
+    "outer": {
+      "bytes": 3708607,
+      "sha256": "0b9ab47a3a8415c73ca54a8a0dba4590744f2edfa7aa38969650891e8af87102"
+    },
+    "outer_artifact_id": 18467425290,
+    "outer_members": 6
+  },
+  "earliest_failure": {
+    "candidate_overlay_applied": false,
+    "exception": "ValueError: ordinary complete tracked source",
+    "file": "controls/qualification_common.py",
+    "function": "tracked_inventory",
+    "original_accepted_modes": [
+      "100644",
+      "100755"
+    ],
+    "original_line": 122,
+    "rejected_kind": "blob",
+    "rejected_mode": "120000",
+    "stage": "Bind complete source and prepare byte-only panel"
+  },
+  "execution": {
+    "automatic_retry": 0,
+    "job_id": 165057221146,
+    "operation_mode": "preparation-only",
+    "original_conclusion": "failure",
+    "qualification_accepted": false,
+    "run_attempt": 1,
+    "source_parent": "f9357e12607725ac29e957b7dc683a20b9009025",
+    "trigger_commit": "fdfff2da823549ec86fc0f7765e8daddda47caba",
+    "workflow_run_id": 53298011884
+  },
+  "independent_custody_review": {
+    "R0": {
+      "candidate_calls": 0,
+      "exit_code": 1,
+      "failure": "reader mistakenly treated the capsule files mapping as a sequence of rows",
+      "original_record_retained": true
+    },
+    "R1": {
+      "candidate_calls": 0,
+      "custody_review_passed": true,
+      "elapsed_seconds": 1.0605217039992567,
+      "exit_code": 0,
+      "qualification_passed": false,
+      "result_bytes": 905,
+      "result_sha256": "d23c363e01163333978fdc5edaa935db73ff7259d1acfe79d0d68011a3a0fabb",
+      "scope": "original archive identities, CRC, complete manifests, original control receipts, and saved tree bytes only"
+    }
+  },
+  "original_source_tree": {
+    "entries": 58207,
+    "exceptional_entry": {
+      "checkout_lstat_or_readlink_captured": false,
+      "git_blob": "d24842f3cdcf2e447f9a7a26fa387ad63f5c4b91",
+      "kind": "blob",
+      "literal_bytes": 7,
+      "literal_hex": "434f5059494e47",
+      "literal_sha256": "400d38e5cfee181230373a8b02d38f50271a5bf62c62410382efddb8e8b19e22",
+      "literal_source": "independently fetched immutable Git blob",
+      "mode": "120000",
+      "path": "codex-rs/vendor/bubblewrap/LICENSE"
+    },
+    "gitlinks": 0,
+    "ls_tree_raw_bytes": 9031132,
+    "ls_tree_sha256": "fc0c9675d948efd57b62410732c398e601dd601c04b713505a11e6bd3fc183b0",
+    "mode_counts": {
+      "100644": 58102,
+      "100755": 104,
+      "120000": 1
+    }
+  },
+  "schema": "hepta.fee-act.production-preparation.original-failure.public.r0",
+  "scope": {
+    "does_not_accept_preparation_or_ACT_qualification": true,
+    "does_not_claim_checkout_link_inode_observation": true,
+    "does_not_inherit_current_dcf_tree_counts": true,
+    "symlink_repair_is_separate_unexecuted_revision": true
+  }
+}
