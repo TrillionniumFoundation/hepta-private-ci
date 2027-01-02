@@ -101,3 +101,8 @@ convert a jointly covered parameter region into a conditional bound on future
 expected excess log loss. The bound uses a common initial distribution and an
 exogenous observation schedule; it does not certify per-history error, tail
 risk, finite filter arithmetic, or production acceptance.
+
+
+## Direct minimax F32 selection
+
+`kl_minimax_f32.py` chooses actual storage values minimizing the maximum endpoint KL inside an exact parameter interval. The ordered-F32 search uses rational sign and objective bounds, with explicit unresolved states. See `KL_MINIMAX_F32.md` for the proof and predictive-risk scope; `test_kl_minimax_f32.py` checks six independent regression cases.
