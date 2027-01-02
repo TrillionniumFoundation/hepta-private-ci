@@ -277,6 +277,27 @@ def main():
             if path.is_symlink() or identity(path.read_bytes()) != expected:
                 raise RuntimeError(f"source input changed: {relative}")
         record["verified_input_count"] = len(inputs)
+        raw_wrapper = Path(__file__).with_name("WRAPPER_FREEZE.json").read_bytes()
+        wrapper = json.loads(raw_wrapper)
+        if wrapper["schema"] != "hepta.hia.source-reader.wrapper-freeze.v1":
+            raise RuntimeError("unexpected wrapper freeze schema")
+        prefix = Path(__file__).resolve().parent.relative_to(root).as_posix()
+        expected_paths = {
+            f"{prefix}/{name}"
+            for name in ("run.py", "PROTOCOL.json", "SOURCE_LOCK.json", "README.md")
+        } | {".github/workflows/hia-current-source-reader-qualification.yml"}
+        if (
+            len(wrapper["files"]) != 5
+            or {item["path"] for item in wrapper["files"]} != expected_paths
+        ):
+            raise RuntimeError("wrapper input roster changed")
+        for item in wrapper["files"]:
+            path = root / item["path"]
+            expected = {key: item[key] for key in ("bytes", "sha256", "git_blob")}
+            if path.is_symlink() or identity(path.read_bytes()) != expected:
+                raise RuntimeError(f"wrapper input changed: {item['path']}")
+        record["wrapper_freeze"] = identity(raw_wrapper)
+        (output / "WRAPPER_FREEZE.json").write_bytes(raw_wrapper)
         record["before"] = snapshot(root, output, "before")
         if (
             record["before"]["head"] != args.expected_head
