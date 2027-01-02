@@ -291,6 +291,9 @@ pub use staged::CellPreparedDispatchV1;
 #[path = "cell_population_genesis.rs"]
 mod genesis;
 
+#[path = "cell_population_pair_value.rs"]
+mod pair_value;
+
 #[cfg(test)]
 #[path = "cell_population_tests.rs"]
 mod tests;
