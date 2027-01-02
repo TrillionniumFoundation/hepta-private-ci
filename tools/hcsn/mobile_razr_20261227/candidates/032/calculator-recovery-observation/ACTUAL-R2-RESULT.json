@@ -1,0 +1,79 @@
+{
+  "automatic_retry": false,
+  "cleanup_known": false,
+  "clock_before": {
+    "boot": {
+      "bytes": 3,
+      "path": "/home/qq/hepta-razr-d1b5e200-controller032-readonly-r1/calculator-recovery-preflight-r1/observation-1798859873275475837/before-boot-count.txt",
+      "sha256": "816c83d0ac08a94e91547a30df27dbbe88c7643cfa3c99d33120fd361173759a"
+    },
+    "boot_count": 86,
+    "elapsed_ms": 954781730,
+    "uptime": {
+      "bytes": 21,
+      "path": "/home/qq/hepta-razr-d1b5e200-controller032-readonly-r1/calculator-recovery-preflight-r1/observation-1798859873275475837/before-uptime.txt",
+      "sha256": "41e9cbb369a19585a2aef808a6eea9ee0b71343fa1f27b12e196c975a2486ac1"
+    }
+  },
+  "device_mutations": 0,
+  "error": "RuntimeError: deadline is not this original fresh helper creation",
+  "generation": "a267aa8b-6379-4a5f-a24a-a63fdb6e71cd",
+  "grants_action_authority": false,
+  "helper_created": false,
+  "installed_before": {
+    "apk_path": "/data/app/~~vKOOAgUsL6wn39pGn5VbAw==/org.trillionnium.hepta.local-4tWIW4ETY9KaqfFZ13SC5w==/base.apk",
+    "apk_sha256": "7b12bdeb85afb65175d817ae82ad7d62e8986b5562f7be5f2f943a2102721905",
+    "phone_boot": "bb5a93d4-42c9-4b5c-98fa-b56646967ade",
+    "serial": "ZY22LS7WZT",
+    "uid": 10481,
+    "version_code": 568766032,
+    "version_name": "0.568766032.0-hcsn-local-bg"
+  },
+  "journal_before": {
+    "automatic_retry": false,
+    "digest_only": false,
+    "exit_code": 0,
+    "file": {
+      "bytes": 10450,
+      "path": "/home/qq/hepta-razr-d1b5e200-controller032-readonly-r1/calculator-recovery-preflight-r1/observation-1798859873275475837/active-before.json",
+      "sha256": "04c6347fbd4125260fb81a18b3aca5f615bf63263025608d8734ab44f7c9644b"
+    },
+    "nonce_bytes_exported": false,
+    "relative_path": "files/explicit-readonly.active.v2.json",
+    "stat": {
+      "before_after_fd_and_path_equal": true,
+      "bytes": 10450,
+      "ctime_seconds": 1798858624,
+      "device": 65086,
+      "inode": 452078,
+      "links": 1,
+      "mode": 33152,
+      "mtime_seconds": 1798858624,
+      "uid": 10481
+    }
+  },
+  "journal_retired": false,
+  "lock_wait": {
+    "deadline_host_monotonic": 67891.795503186,
+    "finished_host_monotonic": 67886.795522125,
+    "flock_attempts": 1,
+    "original_deadline_extended": false,
+    "phone_commands_retried": false,
+    "started_host_monotonic": 67886.795503796
+  },
+  "observation_complete": false,
+  "old_lease_extended": false,
+  "old_session_modified": false,
+  "original_state": {
+    "bytes": 34263,
+    "path": "/home/qq/hepta-razr-d1b5e200-controller032-readonly-r1/source-r2/sessions/readonly032-calculator-r1/STATE.json",
+    "sha256": "ec3440f26973b95af93bebc7b364c4e3e34518b511ff3805f87047bad264d1d5"
+  },
+  "recovery_requests": 0,
+  "schema": "hepta.calculator032.original-task-readonly-preflight.v1",
+  "signals": 0,
+  "task_id": "d67be830b9f74c21b53f85d96575b074",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/qq/hepta-razr-d1b5e200-controller032-readonly-r1/calculator-recovery-preflight-r1/observe_calculator032_r2.py\", line 197, in run\n    wave={'census':census(b,phone,out,label)}\n                   ~~~~~~^^^^^^^^^^^^^^^^^^^\n  File \"/home/qq/hepta-razr-d1b5e200-controller032-readonly-r1/calculator-recovery-preflight-r1/observe_calculator032_r2.py\", line 153, in census\n    try:code,data=phone.command(['sh','-c',script],label+'-batch',timeout=20,deadline=deadline)\n                  ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qq/hepta-razr-d1b5e200-controller032-readonly-r1/runtime-base-r1/controller/ordinary_task_driver032_functional.py\", line 1218, in command\n    need(type(budget) is dict and budget.get('schema') == SCHEMA + '.helper-create-receipt-budget.v1'\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n         and budget.get('session_id') == self.state.get('session_id')\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    ...<9 lines>...\n         and not self.state.get('ui_launch_attempted') and not self.state.get('start_attempted'),\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n         'deadline is not this original fresh helper creation')\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qq/hepta-razr-d1b5e200-controller032-readonly-r1/runtime-base-r1/controller/ordinary_task_driver032_functional.py\", line 48, in need\n    raise RuntimeError(message)\nRuntimeError: deadline is not this original fresh helper creation\n",
+  "ui_inputs": 0,
+  "waves": []
+}
