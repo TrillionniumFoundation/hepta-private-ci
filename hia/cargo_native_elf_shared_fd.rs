@@ -1,14 +1,23 @@
 // Bind the closed FD packet to already-admitted policy, adapter and archive bytes.
+struct HiaSharedFdArtifacts<'a> {
+    named_policy: &'a [u8],
+    adapter: &'a [u8],
+    archive: &'a [u8],
+}
+
 fn hia_shared_fd_call(
     root: &std::path::Path,
     dir: &std::path::Path,
     link: &HiaLink<'_>,
     context: &HiaSharedContext,
     kind: &str,
-    named_policy: &[u8],
-    adapter: &[u8],
-    archive: &[u8],
+    artifacts: HiaSharedFdArtifacts<'_>,
 ) {
+    let HiaSharedFdArtifacts {
+        named_policy,
+        adapter,
+        archive,
+    } = artifacts;
     let module = link.value("module");
     let (profile, packet_profile) = match module {
         "fd_transfer" => ("inherited-fd-transfer-v1", 1_usize),
@@ -176,10 +185,14 @@ fn hia_shared_fd_call(
         context,
         &call_name,
         &recipe,
-        &packet,
-        &packet_digest,
-        &library,
-        &library_digest,
+        HiaSharedStreamArtifact {
+            bytes: &packet,
+            digest: &packet_digest,
+        },
+        HiaSharedStreamArtifact {
+            bytes: &library,
+            digest: &library_digest,
+        },
     );
 }
 
@@ -208,6 +221,17 @@ fn hia_admit_elf_shared_fd(
     assert_eq!(hia_sha256(adapter), link.value("adapter_object_sha256"));
     assert_eq!(hia_sha256(archive), link.value("archive_sha256"));
     for kind in ["raw", "namespaced"] {
-        hia_shared_fd_call(root, dir, link, &context, kind, policy, adapter, archive);
+        hia_shared_fd_call(
+            root,
+            dir,
+            link,
+            &context,
+            kind,
+            HiaSharedFdArtifacts {
+                named_policy: policy,
+                adapter,
+                archive,
+            },
+        );
     }
 }

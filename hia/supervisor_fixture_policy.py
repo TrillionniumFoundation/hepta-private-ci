@@ -12,7 +12,7 @@ PARENTS = (
     "five_real_pairs_adopt_all_ten_children_and_isolate_one_matrix_crash",
 )
 SOURCE = "codex-rs/hepta-supervisor/tests/paired_process_product.rs"
-SOURCE_SHA256 = "1e7b29a137576fde935489fd670e4a2a123d202ae1e9d751b6a944b761cee86a"
+SOURCE_SHA256 = "29a85d14b036ec332309c4dc9ded7e4ef0de8410894c23f5e99b2ec6b7f69996"
 SCHEMA = "codex.hia.supervisor-fixture-selection.v1"
 
 

@@ -11,6 +11,17 @@ struct HiaSharedContext {
     image_digest: String,
 }
 
+struct HiaSharedArtifacts<'a> {
+    named: &'a [u8],
+    archive: &'a [u8],
+    symbol: &'a str,
+}
+
+struct HiaSharedStreamArtifact<'a> {
+    bytes: &'a [u8],
+    digest: &'a str,
+}
+
 fn hia_shared_uint(text: &str, key: &str) -> usize {
     let raw = hia_json_field(text, key);
     assert!(
@@ -539,10 +550,13 @@ fn hia_shared_call(
     link: &HiaLink<'_>,
     context: &HiaSharedContext,
     kind: &str,
-    named: &[u8],
-    archive: &[u8],
-    symbol: &str,
+    artifacts: HiaSharedArtifacts<'_>,
 ) {
+    let HiaSharedArtifacts {
+        named,
+        archive,
+        symbol,
+    } = artifacts;
     let module = link.value("module");
     let (input_name, library_name, export, link_key) = match kind {
         "raw" => (
@@ -677,10 +691,14 @@ fn hia_shared_call(
         context,
         &call_name,
         &recipe,
-        &source,
-        &source_digest,
-        &library,
-        &library_digest,
+        HiaSharedStreamArtifact {
+            bytes: &source,
+            digest: &source_digest,
+        },
+        HiaSharedStreamArtifact {
+            bytes: &library,
+            digest: &library_digest,
+        },
     );
 }
 
@@ -713,11 +731,17 @@ fn hia_shared_stream_custody(
     context: &HiaSharedContext,
     call_name: &str,
     recipe: &str,
-    source: &[u8],
-    source_digest: &str,
-    library: &[u8],
-    library_digest: &str,
+    source: HiaSharedStreamArtifact<'_>,
+    library: HiaSharedStreamArtifact<'_>,
 ) {
+    let HiaSharedStreamArtifact {
+        bytes: source,
+        digest: source_digest,
+    } = source;
+    let HiaSharedStreamArtifact {
+        bytes: library,
+        digest: library_digest,
+    } = library;
     assert!(
         !library.is_empty() && library.len() <= 2 << 20,
         "shared artifact bound"
@@ -967,6 +991,17 @@ fn hia_admit_elf_shared(
         "pure shared backend"
     );
     for kind in ["raw", "namespaced"] {
-        hia_shared_call(root, dir, link, &context, kind, named, archive, symbol);
+        hia_shared_call(
+            root,
+            dir,
+            link,
+            &context,
+            kind,
+            HiaSharedArtifacts {
+                named,
+                archive,
+                symbol,
+            },
+        );
     }
 }

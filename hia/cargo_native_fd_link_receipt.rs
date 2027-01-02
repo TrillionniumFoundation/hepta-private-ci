@@ -1,24 +1,6 @@
 // Admission for the explicitly selected canonical FD receipt emitter.
 // The existing link grammar and all archive/source checks remain authoritative.
-const HIA_FD_LINK_RECEIPT_MODE: &str = "native-hia-fd-static-link-receipt-v1";
 const HIA_FD_LINK_RECEIPT_CAPACITY: usize = 65536;
-
-fn hia_fd_link_receipt_selected(report: &str) -> bool {
-    let fields = hia_producer_fields(report);
-    if !fields.contains("fd_link_receipt_backend") {
-        assert!(
-            !fields.iter().any(|key| key.starts_with("fd_link_receipt_")),
-            "unselected build claims native receipt evidence"
-        );
-        return false;
-    }
-    hia_archive_expect(
-        report,
-        "fd_link_receipt_backend",
-        &format!("\"{HIA_FD_LINK_RECEIPT_MODE}\""),
-    );
-    true
-}
 
 fn hia_admit_fd_link_receipt(
     root: &std::path::Path,

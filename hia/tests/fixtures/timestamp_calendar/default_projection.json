@@ -3681,7 +3681,7 @@
     },
     "codex-rs/utils/hia-native/Cargo.toml": {
       "original_sha256": "f2b05b22f5b603c4e046479b1cd9a2c483e88c27e8fbdc95239480b1af95ac70",
-      "current_sha256": "7b734193c21bb39357c5055ddfc3989f69540b20ffa54bc16c6d59a14f628ea4",
+      "current_sha256": "993ced9fe1e4e61d132f6c53969557f9ee706da64466c57ad0f1b62e439e3201",
       "changes": [
         {
           "current_start": 15,
@@ -3750,15 +3750,16 @@
         },
         {
           "current_start": 142,
-          "current_end": 143,
+          "current_end": 144,
           "current_lines": [
-            "gaussian-pairwise-frame = [\"hia-native\"]\n"
+            "gaussian-pairwise-frame = [\"hia-native\"]\n",
+            "gaussian-pairwise-forecast = [\"hia-native\"]\n"
           ],
           "original_lines": []
         },
         {
-          "current_start": 146,
-          "current_end": 150,
+          "current_start": 147,
+          "current_end": 151,
           "current_lines": [
             "native-turn-capture-state = [\"hia-native\"]\n",
             "knowledge-support-normalize = [\"hia-native\"]\n",
@@ -3771,14 +3772,19 @@
     },
     "codex-rs/utils/hia-native/build.rs": {
       "original_sha256": "519ac03f50717a9bcc56e329e89d24be135d7c892ac97fce41698509773a9159",
-      "current_sha256": "364a9d9b8cd5fffa54c05c430f1583147227d3503a12e5560a3f92285d96d2ff",
+      "current_sha256": "f6063e5520c65003f0feb2c7cde6de352808858a203c7fa730a24430a94caf28",
       "changes": [
         {
           "current_start": 5,
-          "current_end": 47,
+          "current_end": 54,
           "current_lines": [
             "#[cfg(feature = \"gaussian-pairwise-frame\")]\n",
             "mod gaussian_owned {\n",
+            "    include!(\"../../../hia/cargo_owned_build.rs\");\n",
+            "}\n",
+            "\n",
+            "#[cfg(feature = \"gaussian-pairwise-forecast\")]\n",
+            "mod gaussian_forecast_owned {\n",
             "    include!(\"../../../hia/cargo_owned_build.rs\");\n",
             "}\n",
             "\n",
@@ -3807,6 +3813,8 @@
             "    }\n",
             "    #[cfg(feature = \"gaussian-pairwise-frame\")]\n",
             "    gaussian_owned::link_owned_native(\"gaussian_pairwise_frame\");\n",
+            "    #[cfg(feature = \"gaussian-pairwise-forecast\")]\n",
+            "    gaussian_forecast_owned::link_owned_native(\"gaussian_pairwise_forecast\");\n",
             "    if std::env::var_os(\"CARGO_FEATURE_NATIVE_TURN_CAPTURE_STATE\").is_some() {\n",
             "        link_native(\"native_turn_capture_state\");\n",
             "    }\n",
@@ -3825,8 +3833,8 @@
           ]
         },
         {
-          "current_start": 52,
-          "current_end": 61,
+          "current_start": 59,
+          "current_end": 68,
           "current_lines": [
             "    }\n",
             "    if std::env::var_os(\"CARGO_FEATURE_TIMESTAMP_EPOCH\").is_some() {\n",
@@ -3841,8 +3849,8 @@
           "original_lines": []
         },
         {
-          "current_start": 110,
-          "current_end": 113,
+          "current_start": 117,
+          "current_end": 120,
           "current_lines": [
             "    }\n",
             "    if std::env::var_os(\"CARGO_FEATURE_NDU_COEFFICIENT_PROFILE\").is_some() {\n",
@@ -3851,8 +3859,8 @@
           "original_lines": []
         },
         {
-          "current_start": 213,
-          "current_end": 222,
+          "current_start": 220,
+          "current_end": 229,
           "current_lines": [
             "    if std::env::var_os(\"CARGO_FEATURE_NEURON_F32_Q24\").is_some() {\n",
             "        link_native(\"neuron_f32_q24\");\n",
@@ -3867,8 +3875,8 @@
           "original_lines": []
         },
         {
-          "current_start": 281,
-          "current_end": 290,
+          "current_start": 288,
+          "current_end": 297,
           "current_lines": [
             "    }\n",
             "    if std::env::var_os(\"CARGO_FEATURE_EVENT_BUFFER_BATCH\").is_some() {\n",
@@ -3883,8 +3891,8 @@
           "original_lines": []
         },
         {
-          "current_start": 444,
-          "current_end": 447,
+          "current_start": 451,
+          "current_end": 454,
           "current_lines": [
             "    if std::env::var_os(\"CARGO_FEATURE_CONTROL_CART\").is_some() {\n",
             "        link_native(\"control_cart\");\n",
@@ -3893,8 +3901,8 @@
           "original_lines": []
         },
         {
-          "current_start": 456,
-          "current_end": 469,
+          "current_start": 463,
+          "current_end": 476,
           "current_lines": [
             "    if std::env::var_os(\"CARGO_FEATURE_ARG0_DISPATCH\").is_some() {\n",
             "        link_native(\"arg0_dispatch\");\n",
@@ -3916,7 +3924,7 @@
     },
     "codex-rs/utils/hia-native/src/lib.rs": {
       "original_sha256": "d90415e1a1f14c85a7b95edf3e558389203121c78e78c44f4cb6d844a46ba3ad",
-      "current_sha256": "09497ce62709175b800b99c79a482c21662ea96965be375503209c1b95643ddf",
+      "current_sha256": "36e0c850e77e0c7156ac2296e195c2cf70d90871b19ca622fbdf07f331344a3c",
       "changes": [
         {
           "current_start": 53,
@@ -3977,16 +3985,17 @@
         },
         {
           "current_start": 177,
-          "current_end": 179,
+          "current_end": 180,
           "current_lines": [
             "    feature = \"neuron-phase-belief\",\n",
-            "    feature = \"gaussian-pairwise-frame\",\n"
+            "    feature = \"gaussian-pairwise-frame\",\n",
+            "    feature = \"gaussian-pairwise-forecast\",\n"
           ],
           "original_lines": []
         },
         {
-          "current_start": 191,
-          "current_end": 196,
+          "current_start": 192,
+          "current_end": 197,
           "current_lines": [
             "\n",
             "#[cfg(feature = \"arg0-dispatch\")]\n",
@@ -3997,8 +4006,8 @@
           "original_lines": []
         },
         {
-          "current_start": 364,
-          "current_end": 389,
+          "current_start": 365,
+          "current_end": 390,
           "current_lines": [
             "#[cfg(feature = \"event-buffer-batch\")]\n",
             "mod event_buffer_batch;\n",
@@ -4029,8 +4038,8 @@
           "original_lines": []
         },
         {
-          "current_start": 514,
-          "current_end": 536,
+          "current_start": 515,
+          "current_end": 537,
           "current_lines": [
             "#[cfg(feature = \"neuron-f32-q24\")]\n",
             "mod neuron_f32_q24;\n",
@@ -4058,19 +4067,26 @@
           "original_lines": []
         },
         {
-          "current_start": 540,
-          "current_end": 544,
+          "current_start": 541,
+          "current_end": 552,
           "current_lines": [
             "#[cfg(feature = \"gaussian-pairwise-frame\")]\n",
             "mod gaussian_pairwise_frame;\n",
             "#[cfg(feature = \"gaussian-pairwise-frame\")]\n",
-            "pub use gaussian_pairwise_frame::gaussian_pairwise_frame;\n"
+            "pub use gaussian_pairwise_frame::gaussian_pairwise_frame;\n",
+            "\n",
+            "#[cfg(feature = \"gaussian-pairwise-forecast\")]\n",
+            "mod gaussian_pairwise_forecast;\n",
+            "#[cfg(feature = \"gaussian-pairwise-forecast\")]\n",
+            "pub use gaussian_pairwise_forecast::GAUSSIAN_PAIRWISE_FORECAST_ARCHIVE_SHA256;\n",
+            "#[cfg(feature = \"gaussian-pairwise-forecast\")]\n",
+            "pub use gaussian_pairwise_forecast::gaussian_pairwise_forecast;\n"
           ],
           "original_lines": []
         },
         {
-          "current_start": 703,
-          "current_end": 708,
+          "current_start": 711,
+          "current_end": 716,
           "current_lines": [
             "\n",
             "#[cfg(feature = \"ndu-coefficient-profile\")]\n",
@@ -4081,8 +4097,8 @@
           "original_lines": []
         },
         {
-          "current_start": 881,
-          "current_end": 886,
+          "current_start": 889,
+          "current_end": 894,
           "current_lines": [
             "#[cfg(feature = \"control-cart\")]\n",
             "mod control_cart;\n",
@@ -4093,8 +4109,8 @@
           "original_lines": []
         },
         {
-          "current_start": 896,
-          "current_end": 903,
+          "current_start": 904,
+          "current_end": 911,
           "current_lines": [
             "#[cfg(feature = \"model-metadata-lookup\")]\n",
             "mod model_metadata_lookup;\n",
@@ -4107,8 +4123,8 @@
           "original_lines": []
         },
         {
-          "current_start": 907,
-          "current_end": 967,
+          "current_start": 915,
+          "current_end": 975,
           "current_lines": [
             "\n",
             "#[cfg(feature = \"timestamp-arithmetic\")]\n",
@@ -4600,7 +4616,7 @@
     },
     "hia/timestamp_deadline.buffer_contract.json": {
       "original_sha256": "2744024e8963983323144defda2cc03b3a153ccca3a92a433555139955f11a6f",
-      "current_sha256": "f83cfeee70c4bd296620106e22fa78b4aeed4133ced574acbacd6bca048eb205",
+      "current_sha256": "7cfbd00de723fcd8944c8e81d22966e69a7ed9a3a69fe2979a996dbb1e5ba1e4",
       "changes": [
         {
           "current_start": 119,
@@ -4677,9 +4693,9 @@
           "current_start": 173,
           "current_end": 176,
           "current_lines": [
-            "      \"bytes\": 6076,\n",
-            "      \"sha256\": \"7b734193c21bb39357c5055ddfc3989f69540b20ffa54bc16c6d59a14f628ea4\",\n",
-            "      \"git_blob\": \"04f1f749d66a436e946e3b505649bf5c53f77c40\"\n"
+            "      \"bytes\": 6120,\n",
+            "      \"sha256\": \"993ced9fe1e4e61d132f6c53969557f9ee706da64466c57ad0f1b62e439e3201\",\n",
+            "      \"git_blob\": \"134c895adbbe6ad929979826e393bc77097246bc\"\n"
           ],
           "original_lines": [
             "      \"bytes\": 5268,\n",
@@ -4691,9 +4707,9 @@
           "current_start": 179,
           "current_end": 182,
           "current_lines": [
-            "      \"bytes\": 19829,\n",
-            "      \"sha256\": \"364a9d9b8cd5fffa54c05c430f1583147227d3503a12e5560a3f92285d96d2ff\",\n",
-            "      \"git_blob\": \"a041ef0d393a3e96349ee65e218a8b1599eaea73\"\n"
+            "      \"bytes\": 20089,\n",
+            "      \"sha256\": \"f6063e5520c65003f0feb2c7cde6de352808858a203c7fa730a24430a94caf28\",\n",
+            "      \"git_blob\": \"8d799e37fc92b2823fc8239435abb660b1f860a3\"\n"
           ],
           "original_lines": [
             "      \"bytes\": 16235,\n",
@@ -4705,9 +4721,9 @@
           "current_start": 191,
           "current_end": 194,
           "current_lines": [
-            "      \"bytes\": 32970,\n",
-            "      \"sha256\": \"09497ce62709175b800b99c79a482c21662ea96965be375503209c1b95643ddf\",\n",
-            "      \"git_blob\": \"8124ace1a61a5a86b37e13da9e404b9fc036c312\"\n"
+            "      \"bytes\": 33331,\n",
+            "      \"sha256\": \"36e0c850e77e0c7156ac2296e195c2cf70d90871b19ca622fbdf07f331344a3c\",\n",
+            "      \"git_blob\": \"d241122d1200174c6dfaefd096da463ffcb4e146\"\n"
           ],
           "original_lines": [
             "      \"bytes\": 27668,\n",
@@ -4793,9 +4809,9 @@
           "current_start": 329,
           "current_end": 332,
           "current_lines": [
-            "      \"bytes\": 47510,\n",
-            "      \"sha256\": \"ec6e355a7ae419e85950e8782e389fa522b68cf453eb23bedeaf6a3011a4af9a\",\n",
-            "      \"git_blob\": \"d21ceb616a1c69807e9ee187c73e7481fbf954bc\"\n"
+            "      \"bytes\": 47778,\n",
+            "      \"sha256\": \"35d0b97939b163e83e5faeb58db1b5c38eec5e50143aceec11dcc2224d1ba303\",\n",
+            "      \"git_blob\": \"87b0ab741d2f6ddc895b3bfe0ac7f80c36050026\"\n"
           ],
           "original_lines": [
             "      \"bytes\": 35549,\n",
@@ -4807,9 +4823,9 @@
           "current_start": 335,
           "current_end": 338,
           "current_lines": [
-            "      \"bytes\": 18654,\n",
-            "      \"sha256\": \"14c86695afacc5b2698738c206e3a4b5e069da525c378aa76b76700d39eeb48b\",\n",
-            "      \"git_blob\": \"3dd73ee702936c4ef8802aaf782bfd034b20940a\"\n"
+            "      \"bytes\": 18566,\n",
+            "      \"sha256\": \"9274ddce52dbb7fc72d70f374cc0c8a93c37b25f423b44cc83b6d32d2e17d2f7\",\n",
+            "      \"git_blob\": \"2d5f9d5fc1e8b3a08b562d59989d53a0ae7aec14\"\n"
           ],
           "original_lines": [
             "      \"bytes\": 18452,\n",
@@ -4821,9 +4837,9 @@
           "current_start": 341,
           "current_end": 344,
           "current_lines": [
-            "      \"bytes\": 17532,\n",
-            "      \"sha256\": \"8337c6c805987d9f2b9192c7e833fe5d65a4a9720c636abf98f403d926f93310\",\n",
-            "      \"git_blob\": \"c166710fd3296f3238a6f8bd499b26166d84c2b4\"\n"
+            "      \"bytes\": 18403,\n",
+            "      \"sha256\": \"9434b829b8d0185c0b3433a37a2866863e14d74f41494d41197781675d7e7c08\",\n",
+            "      \"git_blob\": \"617ee2d5d69f69d557042573c5b894edf9b8f6c7\"\n"
           ],
           "original_lines": [
             "      \"bytes\": 12708,\n",
@@ -4835,9 +4851,9 @@
           "current_start": 347,
           "current_end": 350,
           "current_lines": [
-            "      \"bytes\": 315808,\n",
-            "      \"sha256\": \"b211b1dfa204a69c0798760cd05033caa9cf59875bbcfbe941199badb21b5ff4\",\n",
-            "      \"git_blob\": \"a348789c5993f112e84404a70397980ecdff1fa0\"\n"
+            "      \"bytes\": 317481,\n",
+            "      \"sha256\": \"acf355dd3fc644dd2224410b36b97a6060ebeea1eeb253d8eb0c0ac8693b5613\",\n",
+            "      \"git_blob\": \"368f285a04a9bda689fd5a7fce8613c4a1462c65\"\n"
           ],
           "original_lines": [
             "      \"bytes\": 269374,\n",
@@ -4849,9 +4865,9 @@
           "current_start": 371,
           "current_end": 374,
           "current_lines": [
-            "      \"bytes\": 180609,\n",
-            "      \"sha256\": \"aa1cc72ef431d95b63887b56fc23122ab9841ea891b8943a1f8aebc6501fc9ff\",\n",
-            "      \"git_blob\": \"055824237f94f40edeafb20136ee2d75217f98aa\"\n"
+            "      \"bytes\": 181747,\n",
+            "      \"sha256\": \"8586bfd97369e430e93ca87d099bdfc23e0f486a3164eb941faab2ff0c09df86\",\n",
+            "      \"git_blob\": \"038396b2d4da06d69e836aae186750be8e3fe455\"\n"
           ],
           "original_lines": [
             "      \"bytes\": 7709,\n",
@@ -4948,9 +4964,9 @@
           "current_end": 478,
           "current_lines": [
             "      \"path\": \"hia/toolchain.json\",\n",
-            "      \"bytes\": 6638,\n",
-            "      \"sha256\": \"3940ed5b4dd333cb3d005e7fa1a31bc1535e469e990448cdfe390c9fd58a39a6\",\n",
-            "      \"git_blob\": \"4f0d8143b0959a814787e739a120dfd2a6dc352b\"\n",
+            "      \"bytes\": 6733,\n",
+            "      \"sha256\": \"3dc68f59dc03ffe6572e1dbb79791b29f56cca1ea8d8a13285e570f7d61a98a5\",\n",
+            "      \"git_blob\": \"5707a9194159f36639cb22eb02c7483570ff6637\"\n",
             "    },\n",
             "    {\n",
             "      \"path\": \"hia/validate.py\",\n",
@@ -5112,7 +5128,7 @@
     },
     "hia/timestamp_validation.buffer_contract.json": {
       "original_sha256": "d44b52d305b8cce59e87a6f1f177101ff9c8187826b1f1ce7e956871f9eb1b04",
-      "current_sha256": "4c7d98bf35438065ca21a53b6349159a26cd39215c6e37206fff7ba17133792c",
+      "current_sha256": "ccdb4960814ecb80455a0009292a569ca76d9c6ecc4e41ce456a52fdd5ea7a7f",
       "changes": [
         {
           "current_start": 106,
@@ -5146,9 +5162,9 @@
           "current_start": 124,
           "current_end": 127,
           "current_lines": [
-            "      \"bytes\": 6076,\n",
-            "      \"sha256\": \"7b734193c21bb39357c5055ddfc3989f69540b20ffa54bc16c6d59a14f628ea4\",\n",
-            "      \"git_blob\": \"04f1f749d66a436e946e3b505649bf5c53f77c40\"\n"
+            "      \"bytes\": 6120,\n",
+            "      \"sha256\": \"993ced9fe1e4e61d132f6c53969557f9ee706da64466c57ad0f1b62e439e3201\",\n",
+            "      \"git_blob\": \"134c895adbbe6ad929979826e393bc77097246bc\"\n"
           ],
           "original_lines": [
             "      \"bytes\": 5268,\n",
@@ -5160,9 +5176,9 @@
           "current_start": 130,
           "current_end": 133,
           "current_lines": [
-            "      \"bytes\": 19829,\n",
-            "      \"sha256\": \"364a9d9b8cd5fffa54c05c430f1583147227d3503a12e5560a3f92285d96d2ff\",\n",
-            "      \"git_blob\": \"a041ef0d393a3e96349ee65e218a8b1599eaea73\"\n"
+            "      \"bytes\": 20089,\n",
+            "      \"sha256\": \"f6063e5520c65003f0feb2c7cde6de352808858a203c7fa730a24430a94caf28\",\n",
+            "      \"git_blob\": \"8d799e37fc92b2823fc8239435abb660b1f860a3\"\n"
           ],
           "original_lines": [
             "      \"bytes\": 16235,\n",
@@ -5174,9 +5190,9 @@
           "current_start": 142,
           "current_end": 145,
           "current_lines": [
-            "      \"bytes\": 32970,\n",
-            "      \"sha256\": \"09497ce62709175b800b99c79a482c21662ea96965be375503209c1b95643ddf\",\n",
-            "      \"git_blob\": \"8124ace1a61a5a86b37e13da9e404b9fc036c312\"\n"
+            "      \"bytes\": 33331,\n",
+            "      \"sha256\": \"36e0c850e77e0c7156ac2296e195c2cf70d90871b19ca622fbdf07f331344a3c\",\n",
+            "      \"git_blob\": \"d241122d1200174c6dfaefd096da463ffcb4e146\"\n"
           ],
           "original_lines": [
             "      \"bytes\": 27668,\n",
@@ -5230,9 +5246,9 @@
           "current_start": 298,
           "current_end": 301,
           "current_lines": [
-            "      \"bytes\": 47510,\n",
-            "      \"sha256\": \"ec6e355a7ae419e85950e8782e389fa522b68cf453eb23bedeaf6a3011a4af9a\",\n",
-            "      \"git_blob\": \"d21ceb616a1c69807e9ee187c73e7481fbf954bc\"\n"
+            "      \"bytes\": 47778,\n",
+            "      \"sha256\": \"35d0b97939b163e83e5faeb58db1b5c38eec5e50143aceec11dcc2224d1ba303\",\n",
+            "      \"git_blob\": \"87b0ab741d2f6ddc895b3bfe0ac7f80c36050026\"\n"
           ],
           "original_lines": [
             "      \"bytes\": 35549,\n",
@@ -5244,9 +5260,9 @@
           "current_start": 304,
           "current_end": 307,
           "current_lines": [
-            "      \"bytes\": 18654,\n",
-            "      \"sha256\": \"14c86695afacc5b2698738c206e3a4b5e069da525c378aa76b76700d39eeb48b\",\n",
-            "      \"git_blob\": \"3dd73ee702936c4ef8802aaf782bfd034b20940a\"\n"
+            "      \"bytes\": 18566,\n",
+            "      \"sha256\": \"9274ddce52dbb7fc72d70f374cc0c8a93c37b25f423b44cc83b6d32d2e17d2f7\",\n",
+            "      \"git_blob\": \"2d5f9d5fc1e8b3a08b562d59989d53a0ae7aec14\"\n"
           ],
           "original_lines": [
             "      \"bytes\": 18452,\n",
@@ -5258,9 +5274,9 @@
           "current_start": 310,
           "current_end": 313,
           "current_lines": [
-            "      \"bytes\": 17532,\n",
-            "      \"sha256\": \"8337c6c805987d9f2b9192c7e833fe5d65a4a9720c636abf98f403d926f93310\",\n",
-            "      \"git_blob\": \"c166710fd3296f3238a6f8bd499b26166d84c2b4\"\n"
+            "      \"bytes\": 18403,\n",
+            "      \"sha256\": \"9434b829b8d0185c0b3433a37a2866863e14d74f41494d41197781675d7e7c08\",\n",
+            "      \"git_blob\": \"617ee2d5d69f69d557042573c5b894edf9b8f6c7\"\n"
           ],
           "original_lines": [
             "      \"bytes\": 12708,\n",
@@ -5272,9 +5288,9 @@
           "current_start": 316,
           "current_end": 319,
           "current_lines": [
-            "      \"bytes\": 315808,\n",
-            "      \"sha256\": \"b211b1dfa204a69c0798760cd05033caa9cf59875bbcfbe941199badb21b5ff4\",\n",
-            "      \"git_blob\": \"a348789c5993f112e84404a70397980ecdff1fa0\"\n"
+            "      \"bytes\": 317481,\n",
+            "      \"sha256\": \"acf355dd3fc644dd2224410b36b97a6060ebeea1eeb253d8eb0c0ac8693b5613\",\n",
+            "      \"git_blob\": \"368f285a04a9bda689fd5a7fce8613c4a1462c65\"\n"
           ],
           "original_lines": [
             "      \"bytes\": 269374,\n",
@@ -5286,9 +5302,9 @@
           "current_start": 340,
           "current_end": 343,
           "current_lines": [
-            "      \"bytes\": 179379,\n",
-            "      \"sha256\": \"d94c4520ea8ad3fd3ba6bb3ea1f7278c6ed82c42808d64ecfd543b6b4e231a70\",\n",
-            "      \"git_blob\": \"137bbc2aafab9c982c42b0395b2db66a34155ed2\"\n"
+            "      \"bytes\": 180517,\n",
+            "      \"sha256\": \"c94181573b555939014d57048be1717807bfcfe845ada0885cb1203a24dcb042\",\n",
+            "      \"git_blob\": \"9f2887f85a90e0831fbfd96a15287480967add3c\"\n"
           ],
           "original_lines": [
             "      \"bytes\": 6014,\n",
@@ -5398,9 +5414,9 @@
           "current_start": 418,
           "current_end": 421,
           "current_lines": [
-            "      \"bytes\": 6638,\n",
-            "      \"sha256\": \"3940ed5b4dd333cb3d005e7fa1a31bc1535e469e990448cdfe390c9fd58a39a6\",\n",
-            "      \"git_blob\": \"4f0d8143b0959a814787e739a120dfd2a6dc352b\"\n"
+            "      \"bytes\": 6733,\n",
+            "      \"sha256\": \"3dc68f59dc03ffe6572e1dbb79791b29f56cca1ea8d8a13285e570f7d61a98a5\",\n",
+            "      \"git_blob\": \"5707a9194159f36639cb22eb02c7483570ff6637\"\n"
           ],
           "original_lines": [
             "      \"bytes\": 5463,\n",
@@ -5534,7 +5550,7 @@
     },
     "hia/toolchain.json": {
       "original_sha256": "5b70d75900e7969d7941f650637a0d1d13a65d9954c8ad7699058c2305699e6a",
-      "current_sha256": "3940ed5b4dd333cb3d005e7fa1a31bc1535e469e990448cdfe390c9fd58a39a6",
+      "current_sha256": "3dc68f59dc03ffe6572e1dbb79791b29f56cca1ea8d8a13285e570f7d61a98a5",
       "changes": [
         {
           "current_start": 173,
@@ -5554,7 +5570,7 @@
         },
         {
           "current_start": 178,
-          "current_end": 200,
+          "current_end": 201,
           "current_lines": [
             "    \"model_metadata_lookup\",\n",
             "    \"timestamp_validation\",\n",
@@ -5577,27 +5593,29 @@
             "    \"memory_projection_digest\",\n",
             "    \"memory_projection_canonicalize\",\n",
             "    \"neuron_phase_belief\",\n",
-            "    \"gaussian_pairwise_frame\"\n"
+            "    \"gaussian_pairwise_frame\",\n",
+            "    \"gaussian_pairwise_forecast\"\n"
           ],
           "original_lines": [
             "    \"timestamp_validation\"\n"
           ]
         },
         {
-          "current_start": 203,
-          "current_end": 206,
+          "current_start": 204,
+          "current_end": 208,
           "current_lines": [
             "    \"prefix_admission\": \"u64-pair-to-u64-v1\",\n",
             "    \"neuron_phase_belief\": \"borrowed-buffers-u32-v1\",\n",
-            "    \"gaussian_pairwise_frame\": \"borrowed-buffers-u32-v1\"\n"
+            "    \"gaussian_pairwise_frame\": \"borrowed-buffers-u32-v1\",\n",
+            "    \"gaussian_pairwise_forecast\": \"borrowed-buffers-u32-v1\"\n"
           ],
           "original_lines": [
             "    \"prefix_admission\": \"u64-pair-to-u64-v1\"\n"
           ]
         },
         {
-          "current_start": 215,
-          "current_end": 222,
+          "current_start": 217,
+          "current_end": 224,
           "current_lines": [
             "    \"control_candidate_digest\": \"candidate-owned-slice-extents-v1\",\n",
             "    \"model_metadata_lookup\": \"model-metadata-owned-slice-extents-v1\",\n",

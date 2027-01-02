@@ -277,13 +277,13 @@ class TargetProvenanceTests(unittest.TestCase):
         observed = provenance.products(self.repo, self.target)
         self.assertEqual(len(observed["hia_build_scripts"]), 1)
         entry = next(iter(observed["hia_build_scripts"].values()))
-        self.assertEqual(len(entry["inputs"]), 12)
+        self.assertEqual(len(entry["inputs"]), 10)
         self.assertIn("hia/cargo_native_link_receipt.rs", entry["inputs"])
-        self.assertIn("hia/cargo_native_fd_link_receipt.rs", entry["inputs"])
+        self.assertNotIn("hia/cargo_native_fd_link_receipt.rs", entry["inputs"])
         self.assertIn("hia/cargo_native_source_batches.rs", entry["inputs"])
         self.assertIn("hia/cargo_native_elf_remainders.rs", entry["inputs"])
         self.assertIn("hia/cargo_native_elf_shared.rs", entry["inputs"])
-        self.assertIn("hia/cargo_native_elf_shared_fd.rs", entry["inputs"])
+        self.assertNotIn("hia/cargo_native_elf_shared_fd.rs", entry["inputs"])
         self.assertEqual(subprocess.run([str(binary)], env=self.env, stdout=subprocess.PIPE,
                                         stderr=subprocess.PIPE).returncode, 0)
         depinfo = binary.with_suffix(".d")
@@ -514,27 +514,41 @@ class TargetProvenanceTests(unittest.TestCase):
         self.assertTrue((self.target / provenance.ACTIVE).exists())
 
 
-    def test_current_v7_build_script_keeps_its_actual_new_include(self):
-        # Keep the old captured Clippy dependency fixture independent. This case
-        # compiles the current build script and checks its actual rustc dep-info.
+    def current_cfg_source(self):
         self.clippy_source()
-        bridge = self.repo / "codex-rs/utils/hia-native/build.rs"
-        shutil.copyfile(REPO / "codex-rs/utils/hia-native/build.rs", bridge)
+        shutil.copyfile(REPO / "codex-rs/utils/hia-native/build.rs",
+                        self.repo / "codex-rs/utils/hia-native/build.rs")
         for path in (REPO / "hia").glob("cargo_*.rs"):
             shutil.copyfile(path, self.repo / "hia" / path.name)
         self.commit()
-        lease = self.lease()
-        lease.acquire()
         rustc = os.environ.get("RUSTC") or subprocess.check_output(
             ["rustup", "which", "rustc"], cwd=REPO / "codex-rs", text=True).strip()
-        binary = self.target / "debug/build/hia-native-current/build_script_build-current"
-        binary.parent.mkdir(parents=True)
-        result = subprocess.run(
-            [rustc, "utils/hia-native/build.rs", "--edition=2024", "--crate-name", "build_script_build",
-             "--emit=dep-info,link", "-o", str(binary)], cwd=self.repo / "codex-rs",
-            text=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        rustc = str(Path(rustc).resolve(strict=True))
+        self.tools = {"rustc": rustc, "version": subprocess.check_output([rustc, "-Vv"], text=True),
+                      "files": {rustc: provenance.file_record(Path(rustc))}, "tools": {}}
+
+    def compiled_cfg_case(self, features=(), cargo_shaped=False):
+        self.current_cfg_source()
+        lease = self.lease()
+        lease.acquire()
+        unit = "codex-utils-hia-native-c16ace67ff685448" if cargo_shaped else "hia-native-current"
+        filename = "build_script_build-c16ace67ff685448" if cargo_shaped else "build_script_build-current"
+        binary = self.target / "debug/build" / unit / filename
+        result = lease.compile_build_script("codex-rs/utils/hia-native/build.rs", binary, features)
         self.assertEqual(result.returncode, 0, result.stderr)
-        observed = provenance.products(self.repo, self.target)
+        return lease, binary
+
+    def replay_cfg_case(self, lease, report=None):
+        return provenance.replay(
+            self.repo, report or lease.report, lease.before["source"]["git"], "default",
+            str(self.target), str(self.repo),
+            {"version": self.tools["version"], "sha256": self.tools["files"][self.tools["rustc"]]["sha256"]})
+
+    def test_current_v7_build_script_keeps_its_actual_new_include(self):
+        # The real direct-rustc invocation now emits its own configuration receipt.
+        # The old captured Clippy fixture above remains independent and unchanged.
+        lease, binary = self.compiled_cfg_case()
+        observed = provenance.products(self.repo, self.target, self.tools)
         self.assertEqual(len(observed["hia_build_scripts"]), 1)
         entry = next(iter(observed["hia_build_scripts"].values()))
         helper = "hia/cargo_sqlite_owned_resource_v7.rs"
@@ -544,9 +558,203 @@ class TargetProvenanceTests(unittest.TestCase):
         spelling = " utils/hia-native/../../../" + helper
         self.assertIn(spelling, original)
         depinfo.write_text(original.replace(spelling, ""))
-        with self.assertRaisesRegex(ValueError, "dependency closure differs"):
+        self.rewrite_negative_receipt_dep_hash(binary)
+        with self.assertRaisesRegex(ValueError, "^HIA build-script dependency closure differs from current source$"):
             lease.finish(True)
         self.assertTrue((self.target / provenance.ACTIVE).is_file())
+
+    def test_actual_cfg_disabled_omits_only_conditional_helpers_and_replays(self):
+        lease, _ = self.compiled_cfg_case()
+        lease.finish(True)
+        entry = next(iter(lease.record["products"]["hia_build_scripts"].values()))
+        self.assertEqual(entry["configuration"]["features"], [])
+        self.assertEqual(entry["configuration"]["kind"], "rustc-invocation")
+        self.assertNotIn("hia/cargo_owned_build.rs", entry["inputs"])
+        self.assertNotIn("hia/cargo_owned_object.rs", entry["inputs"])
+        self.assertIn("hia/cargo_native_fd_link_receipt.rs", entry["inputs"])
+        self.assertIn("hia/cargo_native_elf_shared_fd.rs", entry["inputs"])
+        self.replay_cfg_case(lease)
+
+    def test_actual_cfg_enabled_requires_both_conditional_helpers_and_replays(self):
+        lease, _ = self.compiled_cfg_case(("gaussian-pairwise-frame",))
+        lease.finish(True)
+        entry = next(iter(lease.record["products"]["hia_build_scripts"].values()))
+        self.assertEqual(entry["configuration"]["features"], ["gaussian-pairwise-frame"])
+        self.assertIn("hia/cargo_owned_build.rs", entry["inputs"])
+        self.assertIn("hia/cargo_owned_object.rs", entry["inputs"])
+        self.replay_cfg_case(lease)
+
+    def rewrite_negative_receipt_dep_hash(self, binary):
+        # Deliberately mutate an isolated negative-test receipt as well as .d.
+        # This reaches source-closure checking after the earlier byte-binding gate.
+        receipt = Path(str(binary) + provenance.build_cfg.RECEIPT_SUFFIX)
+        record = json.loads(receipt.read_text())
+        record["dep_info_sha256"] = provenance.file_record(binary.with_suffix(".d"))["sha256"]
+        receipt.write_bytes(provenance.canonical(record) + b"\n")
+
+    def test_actual_cfg_enabled_missing_conditional_helper_is_refused(self):
+        _, binary = self.compiled_cfg_case(("gaussian-pairwise-frame",))
+        depinfo = binary.with_suffix(".d")
+        text = depinfo.read_text()
+        spelling = " utils/hia-native/../../../hia/cargo_owned_build.rs"
+        self.assertIn(spelling, text)
+        depinfo.write_text(text.replace(spelling, ""))
+        self.rewrite_negative_receipt_dep_hash(binary)
+        with self.assertRaisesRegex(ValueError, "dependency closure differs"):
+            provenance.products(self.repo, self.target, self.tools)
+
+    def test_actual_cfg_disabled_extra_conditional_helper_is_refused(self):
+        _, binary = self.compiled_cfg_case()
+        depinfo = binary.with_suffix(".d")
+        text = depinfo.read_text()
+        first, rest = text.split("\n", 1)
+        depinfo.write_text(first + " utils/hia-native/../../../hia/cargo_owned_build.rs\n" + rest)
+        self.rewrite_negative_receipt_dep_hash(binary)
+        with self.assertRaisesRegex(ValueError, "dependency closure differs"):
+            provenance.products(self.repo, self.target, self.tools)
+
+    def test_actual_cfg_without_invocation_evidence_is_refused(self):
+        _, binary = self.compiled_cfg_case()
+        Path(str(binary) + provenance.build_cfg.RECEIPT_SUFFIX).unlink()
+        with self.assertRaisesRegex(ValueError, "lacks unambiguous actual configuration evidence"):
+            provenance.products(self.repo, self.target, self.tools)
+
+    def test_actual_direct_invocation_binding_tampering_is_refused(self):
+        _, binary = self.compiled_cfg_case()
+        receipt = Path(str(binary) + provenance.build_cfg.RECEIPT_SUFFIX)
+        original = json.loads(receipt.read_text())
+        for field in ("owner", "source_root", "compiler", "identity_sha256", "dep_info_sha256", "binary", "binary_sha256", "argv", "returncode"):
+            with self.subTest(field=field):
+                value = copy.deepcopy(original)
+                if field == "compiler":
+                    value[field]["sha256"] = "b" * 64
+                elif field == "argv":
+                    value[field][1] = "execpolicy/build.rs"
+                elif field == "returncode":
+                    value[field] = False
+                else:
+                    value[field] = "wrong-" + value[field]
+                receipt.write_bytes(provenance.canonical(value) + b"\n")
+                with self.assertRaisesRegex(ValueError, "configuration binding differs"):
+                    provenance.products(self.repo, self.target, self.tools)
+        receipt.write_bytes(provenance.canonical(original) + b"\n")
+
+    def test_cfg_witness_report_tampering_is_refused_during_replay(self):
+        lease, _ = self.compiled_cfg_case()
+        lease.finish(True)
+        original = copy.deepcopy(lease.record)
+        for field in ("features", "owner", "compiler", "path", "raw"):
+            with self.subTest(field=field):
+                value = copy.deepcopy(original)
+                entry = next(iter(value["products"]["hia_build_scripts"].values()))
+                evidence = entry["configuration"]
+                if field == "features":
+                    evidence[field] = ["gaussian-pairwise-frame"]
+                elif field == "compiler":
+                    evidence[field]["sha256"] = "c" * 64
+                else:
+                    evidence[field] = "wrong-" + evidence[field]
+                report = self.root / ("tampered-cfg-" + field + ".json")
+                report.write_bytes(provenance.canonical(value) + b"\n")
+                with self.assertRaises(ValueError):
+                    self.replay_cfg_case(lease, report)
+
+    def test_actual_report_rejects_a_second_configuration_witness_on_capture_and_replay(self):
+        # The initial receipt and completed report come from actual direct rustc.
+        # The extra captured Cargo JSON is deliberately foreign negative evidence.
+        lease, binary = self.compiled_cfg_case(cargo_shaped=True)
+        lease.finish(True)
+        record = copy.deepcopy(lease.record)
+        dep_name, entry = next(iter(record["products"]["hia_build_scripts"].items()))
+        cfg = provenance.build_cfg
+        extra_name = cfg.fingerprint_path(dep_name)
+        extra = self.target / extra_name
+        extra.parent.mkdir(parents=True)
+        fixture = REPO / "hia/tests/fixtures/target_provenance/cargo_1_96_hia_native_default.fingerprint.json"
+        extra.write_bytes(fixture.read_bytes())
+        with self.assertRaisesRegex(ValueError, "inventory differs"):
+            cfg.read_configuration(
+                self.target, dep_name, entry["binary"], files=record["products"]["files"],
+                tools=self.tools, identity=record["inputs"]["identity"], owner=entry["owner"],
+                dep_text=entry["dep_info"], source_root=str(self.repo))
+        with self.assertRaisesRegex(ValueError, "lacks unambiguous actual configuration evidence"):
+            provenance.products(self.repo, self.target, self.tools)
+        record["products"]["files"][extra_name] = {**provenance.file_record(extra), "executable": False}
+        report = self.root / "tampered-two-configuration-witnesses.json"
+        report.write_bytes(provenance.canonical(record) + b"\n")
+        with self.assertRaisesRegex(ValueError, "lacks unambiguous actual configuration evidence"):
+            self.replay_cfg_case(lease, report)
+
+    def test_scoped_cfg_edges_ignore_literals_and_reject_unsupported_guards(self):
+        cfg = provenance.build_cfg
+        text = ('const HASH: &str = r#"#"#;\n'
+                'const TEXT: &str = r###"include!(\\"ghost.rs\\");"###;\n'
+                '/* outer /* nested */ include!("ghost2.rs"); */\n'
+                '#[cfg(feature = "x")] mod first { include!("a.rs"); }\n'
+                'include!("b.rs");\n')
+        edges = cfg.source_edges(text)
+        self.assertEqual([path for path, _ in edges], ["a.rs", "b.rs"])
+        self.assertEqual([path for path, guards in edges
+                          if all(cfg.enabled(guard, set()) for guard in guards)], ["b.rs"])
+        self.assertEqual([path for path, guards in edges
+                          if all(cfg.enabled(guard, {"x"}) for guard in guards)], ["a.rs", "b.rs"])
+        for text in ('#[cfg(target_os = "linux")] mod m { include!("a.rs"); }',
+                     '#[cfg(feature = "x")] mod optional { mod child; }',
+                     '#[cfg(target_os = "linux")] mod optional { mod child; }',
+                     'mod optional { mod child; }',
+                     '#[cfg(feature = "x")] fn f() { include!("a.rs"); }',
+                     '#[cfg_attr(feature = "x", path = "a.rs")] mod m;',
+                     'macro_rules! m { () => { include!("a.rs"); } }',
+                     'include!(concat!("a", ".rs"));'):
+            with self.subTest(text=text), self.assertRaisesRegex(ValueError, "unsupported"):
+                cfg.source_edges(text)
+
+    def captured_cargo_configuration(self, raw=None, path=None):
+        # This is a parser/record-binding fixture, not a new Cargo execution.
+        # Its fingerprint bytes were retained from an actual Cargo 1.96.0 unit.
+        cfg = provenance.build_cfg
+        fixture = REPO / "hia/tests/fixtures/target_provenance/cargo_1_96_hia_native_default.fingerprint.json"
+        original = fixture.read_bytes()
+        self.assertEqual(provenance.digest(original), "20fb81b184f7f009d478cf70df94de751fc29a0b0c79de53406d6d92e909531f")
+        raw = original.decode() if raw is None else raw
+        dep = "debug/build/codex-utils-hia-native-c16ace67ff685448/build_script_build-c16ace67ff685448.d"
+        expected_path = cfg.fingerprint_path(dep)
+        path = expected_path if path is None else path
+        binary = str(Path(dep).with_suffix(""))
+        tools = copy.deepcopy(self.tools)
+        tools["tools"]["cargo"] = "/fixture/cargo"
+        tools["files"]["/fixture/cargo"] = {"bytes": 1, "sha256": "d" * 64}
+        files = {path: {"bytes": len(raw.encode()), "sha256": provenance.digest(raw.encode())},
+                 binary: {"bytes": 1, "sha256": "e" * 64}}
+        return cfg.configuration_record(
+            "cargo-fingerprint", path, raw, files=files, tools=tools,
+            identity={"source_root": str(self.repo)}, owner="codex-rs/utils/hia-native/build.rs",
+            dep_name=dep, dep_text="fixture: utils/hia-native/build.rs\n", binary=binary,
+            source_root=str(self.repo), target=str(self.target))
+
+    def test_captured_cargo_active_features_are_distinct_from_declarations(self):
+        evidence = self.captured_cargo_configuration()
+        self.assertEqual(evidence["features"], ["default"])
+        self.assertNotIn("gaussian-pairwise-frame", evidence["features"])
+        self.assertIn("gaussian-pairwise-frame", json.loads(json.loads(evidence["raw"])["declared_features"]))
+
+    def test_cargo_configuration_wrong_unit_or_flag_override_is_refused(self):
+        original = json.loads(self.captured_cargo_configuration()["raw"])
+        changes = [
+            ("features", '["default", "default"]'),
+            ("features", '["undeclared-feature"]'),
+            ("rustflags", ["--cfg", 'feature="gaussian-pairwise-frame"']),
+            ("rustflags", ["@unbound-response-file"]),
+            ("local", [{"CheckDepInfo": {"dep_info": "another/unit", "checksum": False}}]),
+        ]
+        for field, replacement in changes:
+            with self.subTest(field=field, replacement=replacement):
+                value = copy.deepcopy(original)
+                value[field] = replacement
+                with self.assertRaises(ValueError):
+                    self.captured_cargo_configuration(json.dumps(value))
+        with self.assertRaisesRegex(ValueError, "another build-script unit"):
+            self.captured_cargo_configuration(path="debug/.fingerprint/another-unit/build-script-build-script-build.json")
 
 
 if __name__ == "__main__":

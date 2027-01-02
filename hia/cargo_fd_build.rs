@@ -1,5 +1,7 @@
 // Explicit platform FD profile. It cannot admit an import into a pure HIA object.
 include!("cargo_fd_elf.rs");
+include!("cargo_native_fd_link_receipt.rs");
+include!("cargo_native_elf_shared_fd.rs");
 
 const HIA_FD_INPUTS: &[(&str, &str)] = &[
     ("fd_build_driver_sha256", "fd_build.py"),

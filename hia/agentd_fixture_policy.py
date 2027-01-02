@@ -54,7 +54,7 @@ REQUIRED = (
 )
 SOURCES = {
     "codex-rs/hepta-agentd/tests/support/native_same_domain_rank_loop.rs":
-        "9ab6ce866176716af60648812f291ea673703a5883b57cd2fc4d91882a02c91b",
+        "7b1234d8f3bf3a87d049258789f6d71413e03ebb972dd62b685182cc75ebcfd9",
     "codex-rs/hepta-agentd/tests/support/native_same_domain_rank_loop_cold.rs":
         "e69dee4a8cb014f01540bf17d948156b7d64022337e15733ee5327d922bb4cf2",
     "codex-rs/hepta-agentd/tests/optional_module_restart.rs":
@@ -64,7 +64,7 @@ SOURCES = {
     "codex-rs/hepta-agentd/tests/cognitive_product_e2e/production_tests.rs":
         "69443b933fdf99e821fb00ae429f48b2425391e05e3e4aac923081489fdd17b5",
     "codex-rs/hepta-agentd/tests/terminal_cell_owner.rs":
-        "a07855e66ce9e94ad23f54a1a13beffd5201302e458d2bd2f9638b55f9b7e587",
+        "0feaa3a2c9c936115c41266e2fc7342baeaa0071801ac640a7e72b05a6458bc0",
     "codex-rs/hepta-agentd/tests/cognitive_product_e2e/production_supervisor.rs":
         "24dcba999e150f532c433b37337a669bb1f969c41e5316e6a2673ac110179637",
 }
