@@ -73,7 +73,8 @@ impl CellInputEncoderV1<CellMixedKernelV1> for MixedEncoder {
                 Some(CellMixedCheckpointV1::Sparse(_))
                 | Some(CellMixedCheckpointV1::Temporal(_))
                 | Some(CellMixedCheckpointV1::TemporalV2(_))
-                | Some(CellMixedCheckpointV1::Program(_)) => {
+                | Some(CellMixedCheckpointV1::Program(_))
+                | Some(CellMixedCheckpointV1::PhasePairProgram(_)) => {
                     return Err(CellExecutionError::StateTransitionRejected);
                 }
                 None => None,
@@ -91,7 +92,8 @@ impl CellInputEncoderV1<CellMixedKernelV1> for MixedEncoder {
                 Some(CellMixedCheckpointV1::Temporal(_))
                 | Some(CellMixedCheckpointV1::TemporalV2(_))
                 | Some(CellMixedCheckpointV1::Program(_))
-                | Some(CellMixedCheckpointV1::PhaseBelief(_)) => {
+                | Some(CellMixedCheckpointV1::PhaseBelief(_))
+                | Some(CellMixedCheckpointV1::PhasePairProgram(_)) => {
                     return Err(CellExecutionError::StateTransitionRejected);
                 }
                 None => None,

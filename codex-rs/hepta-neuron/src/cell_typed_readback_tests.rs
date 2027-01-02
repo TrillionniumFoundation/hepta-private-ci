@@ -181,7 +181,8 @@ impl CellInputEncoderV1<CellMixedKernelV1> for MixedV2Encoder {
                 CellMixedCheckpointV1::Sparse(_)
                 | CellMixedCheckpointV1::Temporal(_)
                 | CellMixedCheckpointV1::Program(_)
-                | CellMixedCheckpointV1::PhaseBelief(_),
+                | CellMixedCheckpointV1::PhaseBelief(_)
+                | CellMixedCheckpointV1::PhasePairProgram(_),
             ) => {
                 return Err(CellExecutionError::StateTransitionRejected);
             }
