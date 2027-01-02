@@ -222,7 +222,10 @@ async fn exec_command_approval_triggers_elicitation(
             assert!(created_file.is_file(), "created path should be a file");
         }
         ApprovalReply::ClientError => {
-            assert!(!created_file.exists(), "client error must not approve execution");
+            assert!(
+                !created_file.exists(),
+                "client error must not approve execution"
+            );
             assert_approval_failure_returned(&server).await?;
         }
     }
@@ -282,9 +285,7 @@ async fn test_patch_client_error_denies_and_completes_turn() {
         .expect("patch client error should deny and complete the turn");
 }
 
-async fn patch_approval_triggers_elicitation(
-    approval_reply: ApprovalReply,
-) -> anyhow::Result<()> {
+async fn patch_approval_triggers_elicitation(approval_reply: ApprovalReply) -> anyhow::Result<()> {
     if cfg!(windows) {
         // powershell apply_patch shell calls are not parsed into apply patch approvals
 
@@ -765,9 +766,7 @@ async fn assert_approval_failure_returned(server: &MockServer) -> anyhow::Result
         .ok_or_else(|| anyhow::anyhow!("model request must include input"))?;
     let output = input
         .iter()
-        .find(|item| {
-            item["type"] == "function_call_output" && item["call_id"] == "call1234"
-        })
+        .find(|item| item["type"] == "function_call_output" && item["call_id"] == "call1234")
         .and_then(|item| item.get("output"))
         .ok_or_else(|| anyhow::anyhow!("approval denial must reach the model"))?;
     assert!(

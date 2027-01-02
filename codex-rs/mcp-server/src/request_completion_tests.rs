@@ -31,9 +31,13 @@ async fn closed_queue_finishes_and_retires_request() {
     let outgoing = OutgoingMessageSender::new(tx);
     drop(rx);
 
-    let mut response = outgoing.send_request("elicitation/create", /*params*/ None).await;
+    let mut response = outgoing
+        .send_request("elicitation/create", /*params*/ None)
+        .await;
     assert_eq!(
-        response.try_recv().expect("closed queue must finish immediately"),
+        response
+            .try_recv()
+            .expect("closed queue must finish immediately"),
         Err(ErrorData::internal_error(
             "outgoing message queue closed",
             /*data*/ None,
@@ -46,21 +50,29 @@ async fn closed_queue_finishes_and_retires_request() {
 async fn client_error_keeps_original_fields_and_wins_over_late_success() {
     let (tx, mut rx) = mpsc::unbounded_channel();
     let outgoing = OutgoingMessageSender::new(tx);
-    let mut response = outgoing.send_request("elicitation/create", /*params*/ None).await;
+    let mut response = outgoing
+        .send_request("elicitation/create", /*params*/ None)
+        .await;
     let id = request_id(&mut rx);
     let error = client_error();
 
     outgoing
         .notify_client_error(JsonRpcError::new(Some(id.clone()), error.clone()))
         .await;
-    outgoing.notify_client_response(id.clone(), json!({"decision": "approved"})).await;
     outgoing
-        .notify_client_error(JsonRpcError::new(Some(id), ErrorData::invalid_request(
-            "duplicate", /*data*/ None,
-        )))
+        .notify_client_response(id.clone(), json!({"decision": "approved"}))
+        .await;
+    outgoing
+        .notify_client_error(JsonRpcError::new(
+            Some(id),
+            ErrorData::invalid_request("duplicate", /*data*/ None),
+        ))
         .await;
 
-    assert_eq!(response.try_recv().expect("client error must finish"), Err(error));
+    assert_eq!(
+        response.try_recv().expect("client error must finish"),
+        Err(error)
+    );
     assert!(outgoing.request_id_to_callback.lock().await.is_empty());
 }
 
@@ -68,9 +80,13 @@ async fn client_error_keeps_original_fields_and_wins_over_late_success() {
 async fn unknown_and_missing_error_ids_preserve_other_pending_requests() {
     let (tx, mut rx) = mpsc::unbounded_channel();
     let outgoing = OutgoingMessageSender::new(tx);
-    let mut first = outgoing.send_request("elicitation/create", /*params*/ None).await;
+    let mut first = outgoing
+        .send_request("elicitation/create", /*params*/ None)
+        .await;
     let first_id = request_id(&mut rx);
-    let mut second = outgoing.send_request("elicitation/create", /*params*/ None).await;
+    let mut second = outgoing
+        .send_request("elicitation/create", /*params*/ None)
+        .await;
     let second_id = request_id(&mut rx);
 
     outgoing
@@ -79,17 +95,35 @@ async fn unknown_and_missing_error_ids_preserve_other_pending_requests() {
             client_error(),
         ))
         .await;
-    outgoing.notify_client_error(JsonRpcError::new(/*id*/ None, client_error())).await;
-    assert!(matches!(first.try_recv(), Err(oneshot::error::TryRecvError::Empty)));
-    assert!(matches!(second.try_recv(), Err(oneshot::error::TryRecvError::Empty)));
+    outgoing
+        .notify_client_error(JsonRpcError::new(/*id*/ None, client_error()))
+        .await;
+    assert!(matches!(
+        first.try_recv(),
+        Err(oneshot::error::TryRecvError::Empty)
+    ));
+    assert!(matches!(
+        second.try_recv(),
+        Err(oneshot::error::TryRecvError::Empty)
+    ));
     assert_eq!(outgoing.request_id_to_callback.lock().await.len(), 2);
 
     let result = json!({"decision": "denied", "reason": "normal response"});
-    outgoing.notify_client_response(second_id, result.clone()).await;
+    outgoing
+        .notify_client_response(second_id, result.clone())
+        .await;
     assert_eq!(second.try_recv().expect("second must finish"), Ok(result));
-    assert!(matches!(first.try_recv(), Err(oneshot::error::TryRecvError::Empty)));
-    outgoing.notify_client_error(JsonRpcError::new(Some(first_id), client_error())).await;
-    assert_eq!(first.try_recv().expect("first must finish"), Err(client_error()));
+    assert!(matches!(
+        first.try_recv(),
+        Err(oneshot::error::TryRecvError::Empty)
+    ));
+    outgoing
+        .notify_client_error(JsonRpcError::new(Some(first_id), client_error()))
+        .await;
+    assert_eq!(
+        first.try_recv().expect("first must finish"),
+        Err(client_error())
+    );
     assert!(outgoing.request_id_to_callback.lock().await.is_empty());
 }
 
@@ -97,14 +131,25 @@ async fn unknown_and_missing_error_ids_preserve_other_pending_requests() {
 async fn success_wins_over_late_error_and_duplicate_success() {
     let (tx, mut rx) = mpsc::unbounded_channel();
     let outgoing = OutgoingMessageSender::new(tx);
-    let mut response = outgoing.send_request("elicitation/create", /*params*/ None).await;
+    let mut response = outgoing
+        .send_request("elicitation/create", /*params*/ None)
+        .await;
     let id = request_id(&mut rx);
     let result = json!({"decision": "approved", "data": [1, 2]});
 
-    outgoing.notify_client_response(id.clone(), result.clone()).await;
-    outgoing.notify_client_error(JsonRpcError::new(Some(id.clone()), client_error())).await;
-    outgoing.notify_client_response(id, json!({"decision": "denied"})).await;
+    outgoing
+        .notify_client_response(id.clone(), result.clone())
+        .await;
+    outgoing
+        .notify_client_error(JsonRpcError::new(Some(id.clone()), client_error()))
+        .await;
+    outgoing
+        .notify_client_response(id, json!({"decision": "denied"}))
+        .await;
 
-    assert_eq!(response.try_recv().expect("success must finish"), Ok(result));
+    assert_eq!(
+        response.try_recv().expect("success must finish"),
+        Ok(result)
+    );
     assert!(outgoing.request_id_to_callback.lock().await.is_empty());
 }
