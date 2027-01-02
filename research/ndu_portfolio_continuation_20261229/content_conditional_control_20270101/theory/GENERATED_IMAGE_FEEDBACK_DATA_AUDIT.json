@@ -1,0 +1,267 @@
+{
+  "schema": "hepta.generated-image-feedback-readonly-analysis.v1",
+  "status": "EXACT_SUPPORT_AND_RATIONAL_CERTIFICATES_PASS",
+  "scope": {
+    "source": "previously read stored train bank; no second filesystem data read",
+    "neural_model_calls": 0,
+    "native_calls": 0,
+    "numerical_inverse_root_calls": 0,
+    "real_feedback_experiments": 0,
+    "raw_bank_published": false
+  },
+  "input": {
+    "basename": "train_bank.json",
+    "sha256": "146a33b838aa7f639e7778a4d2f8e22a4e1c61116c4d8781cf15558be5db63b0",
+    "bytes": 35193,
+    "bank_schema": "hepta.shared-capture-training-bank.v1",
+    "collector_source_freeze_sha256": "248ef289ae44395f31eb1bc013a990169437b67501fc3d6d164bc37d113edc1d",
+    "scorer_source_freeze_sha256": "248ef289ae44395f31eb1bc013a990169437b67501fc3d6d164bc37d113edc1d",
+    "contract_source_sha256": "d8a6cd3e6695cdcb01eebb0aae8f9820950206027f6acf507d895a16cf04dd69",
+    "model_family_generation": "9ca5f25ae07903ac56b2abc21ddf5379cad21f6619de69f9aaf86a6b8279d12e",
+    "dataset_manifest_sha256": "c2e6505fd848d7282475fd367aa534843ff576d5e7d197dcf3defb1f332bc16d"
+  },
+  "support": {
+    "captures": 21,
+    "cell_counts": [
+      11,
+      1,
+      7,
+      2
+    ],
+    "image_atoms": 21,
+    "video_atoms": 84,
+    "maximum_image_f64_word": "3fb5e4be90482070",
+    "maximum_image_exact": {
+      "numerator": "385155101655559",
+      "denominator": "4503599627370496",
+      "approximate": 0.08552161238196887
+    },
+    "all_image_atoms_strictly_below": "1/8",
+    "maximum_video_f64_word": "3f9ab709c790f739",
+    "maximum_video_exact": {
+      "numerator": "7519602025232185",
+      "denominator": "288230376151711744",
+      "approximate": 0.02608886032634603
+    },
+    "all_video_atoms_strictly_below": "1/32",
+    "applies_to": "nonempty subsets and reweightings of this empirical support only"
+  },
+  "profile": {
+    "rho": {
+      "numerator": "5764607523034235",
+      "denominator": "288230376151711744",
+      "approximate": 0.02
+    },
+    "lambda": {
+      "numerator": "5764607523034235",
+      "denominator": "1152921504606846976",
+      "approximate": 0.005
+    },
+    "beta": {
+      "numerator": "3602879701896397",
+      "denominator": "36028797018963968",
+      "approximate": 0.1
+    },
+    "M": 4,
+    "H_slope_upper_conservative": "33/32",
+    "H_inverse_lower_slope": "32/33",
+    "fee_bound": "1/32",
+    "generation_clock_slots": 8,
+    "terminal_scale": 10000000000
+  },
+  "dominance_certificates": {
+    "add_video_first_or_later": {
+      "numerator": "1353194488040235383",
+      "denominator": "14650089773343750000",
+      "approximate": 0.09236765842229927
+    },
+    "add_image": {
+      "numerator": "1714888600214015077",
+      "denominator": "5493783665003906250",
+      "approximate": 0.31215073340766425
+    },
+    "image_with_one_fewer_video_over_video_only": {
+      "numerator": "428463956871338359",
+      "denominator": "1831261221667968750",
+      "approximate": 0.2339720580557482
+    },
+    "add_later_video_after_two_common_slots": {
+      "numerator": "1332653564707271",
+      "denominator": "13452791343750000",
+      "approximate": 0.099061490708871
+    }
+  },
+  "costs": {
+    "axes": [
+      "dense_macs",
+      "neural_calls",
+      "events",
+      "output_bytes"
+    ],
+    "prices": [
+      10,
+      1000000,
+      10000,
+      10
+    ],
+    "owner_operation_ticks": 100000,
+    "image_additional_positive_fee_ticks": 5639680,
+    "first_video_additional_positive_fee_ticks": 14467520,
+    "later_video_additional_positive_fee_ticks": 7079360,
+    "cleanup_close_charged_at_slot": 7
+  },
+  "catalog_resource_and_operation_totals": [
+    {
+      "key": "image0_video0",
+      "image": false,
+      "video": 0,
+      "physical_cost": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "total_owner_operations": 16
+    },
+    {
+      "key": "image1_video0",
+      "image": true,
+      "video": 0,
+      "physical_cost": [
+        312832,
+        2,
+        28,
+        3136
+      ],
+      "total_owner_operations": 17
+    },
+    {
+      "key": "image0_video1",
+      "image": false,
+      "video": 1,
+      "physical_cost": [
+        958464,
+        2,
+        256,
+        12288
+      ],
+      "total_owner_operations": 18
+    },
+    {
+      "key": "image1_video1",
+      "image": true,
+      "video": 1,
+      "physical_cost": [
+        1271296,
+        4,
+        284,
+        15424
+      ],
+      "total_owner_operations": 19
+    },
+    {
+      "key": "image0_video2",
+      "image": false,
+      "video": 2,
+      "physical_cost": [
+        1370112,
+        4,
+        320,
+        24576
+      ],
+      "total_owner_operations": 20
+    },
+    {
+      "key": "image1_video2",
+      "image": true,
+      "video": 2,
+      "physical_cost": [
+        1682944,
+        6,
+        348,
+        27712
+      ],
+      "total_owner_operations": 21
+    },
+    {
+      "key": "image0_video3",
+      "image": false,
+      "video": 3,
+      "physical_cost": [
+        1781760,
+        6,
+        384,
+        36864
+      ],
+      "total_owner_operations": 22
+    },
+    {
+      "key": "image1_video3",
+      "image": true,
+      "video": 3,
+      "physical_cost": [
+        2094592,
+        8,
+        412,
+        40000
+      ],
+      "total_owner_operations": 23
+    },
+    {
+      "key": "image0_video4",
+      "image": false,
+      "video": 4,
+      "physical_cost": [
+        2193408,
+        8,
+        448,
+        49152
+      ],
+      "total_owner_operations": 23
+    },
+    {
+      "key": "image1_video4",
+      "image": true,
+      "video": 4,
+      "physical_cost": [
+        2506240,
+        10,
+        476,
+        52288
+      ],
+      "total_owner_operations": 24
+    }
+  ],
+  "fast_selection": {
+    "condition": "original 8 slots, original actions/prices, original post-admit used=3 and max operations=32, supported pinned law, downward-closed cumulative four-axis budget",
+    "rule": "image1 plus largest feasible video prefix; if image1_video0 infeasible, image0_video0",
+    "full_catalog_scan_roots": 81,
+    "selected_only_roots": 9,
+    "residual_evaluations_per_root": 283,
+    "fixed_setup_base_ticks": 1300000,
+    "full_scan_setup_ticks": 1322923,
+    "fast_setup_ticks": 1302547,
+    "full_budget_saved_ticks": 20376,
+    "saved_fee": {
+      "numerator": "2547",
+      "denominator": "1250000000",
+      "approximate": 2.0376e-06
+    },
+    "general_scan_roots": "8*N+1",
+    "general_saved_ticks": "2264*(N-1)",
+    "full_budget_exact_ndu_gain_lower": {
+      "numerator": "1911778041818775552",
+      "denominator": "957014920816230400390625",
+      "approximate": 1.9976470588235294e-06
+    },
+    "full_budget_exact_ndu_gain_upper": {
+      "numerator": "22941336501825306624",
+      "denominator": "11427884054452633603515625",
+      "approximate": 2.007487684729064e-06
+    },
+    "generation_outputs_changed": false,
+    "fixed_base_coverage_contract": "new backend explicitly covers support/dominance checks, feasibility comparisons and serialization in its unchanged fixed 1,000,000 predictor ticks; three setup/decision owner operations remain 300,000 ticks",
+    "additional_host_seconds_and_storage": "reported separately; root savings do not establish wall-clock or hardware speedup",
+    "comparison_accounting": "an exhaustive Decimal comparison inside the same paid query must also be charged; post-seal qualification is separately reported"
+  }
+}
