@@ -1,0 +1,151 @@
+{
+  "schema": "hepta.hia.source-reader.protocol.v1",
+  "status": "frozen_unexecuted",
+  "science_source_commit": "47054355a2590f50ec247c13a787afa886d7c58c",
+  "science_source_tree": "dcd2abe1254891b52d2fc2b4ed569f16e50fe7e2",
+  "plan_origin": {
+    "commit": "a3da3d4f44fe3365f5a6b63b2f8c00b854a088d3",
+    "path": "research/hcsn/stem_weight_programming_20270101/hia_forecast_source_v1/qualification_plan/SOURCE_PLAN.json",
+    "git_blob": "4a973ef51d2aee51beeafcf794eb060a3a44932e"
+  },
+  "source_lock": {
+    "path": "research/hcsn/stem_weight_programming_20270101/hia_source_reader_gate_v1/SOURCE_LOCK.json",
+    "identity": {
+      "bytes": 40485,
+      "sha256": "b466aa8f2150b52d0b59be3962a625184355f1a425683da332e85132a1d6de46",
+      "git_blob": "0ef7b5665f7f0388e01ff6225180548391d8f0f4"
+    },
+    "input_count": 197
+  },
+  "groups": [
+    {
+      "name": "source_controls",
+      "command": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_gaussian_cfg_source_revision",
+        "test_gaussian_cfg_route",
+        "test_gaussian_forecast_registration",
+        "test_python_consumer_source_revision",
+        "test_gaussian_pairwise_registration",
+        "test_neuron_phase_belief_registration",
+        "test_memory_projection_digest_source",
+        "test_memory_projection_digest_composition",
+        "test_validation_matrix.MatrixTests.test_current_complete_matrix_covers_core_both_modes_and_sdk_default",
+        "test_validation_matrix.MatrixTests.test_current_manifest_modes_cover_the_same_union_and_archive_is_explicit"
+      ],
+      "expected_tests": 81,
+      "selectors": [
+        {
+          "selector": "test_gaussian_cfg_source_revision",
+          "expected_methods": 7
+        },
+        {
+          "selector": "test_gaussian_cfg_route",
+          "expected_methods": 3
+        },
+        {
+          "selector": "test_gaussian_forecast_registration",
+          "expected_methods": 4
+        },
+        {
+          "selector": "test_python_consumer_source_revision",
+          "expected_methods": 2
+        },
+        {
+          "selector": "test_gaussian_pairwise_registration",
+          "expected_methods": 20
+        },
+        {
+          "selector": "test_neuron_phase_belief_registration",
+          "expected_methods": 30
+        },
+        {
+          "selector": "test_memory_projection_digest_source",
+          "expected_methods": 5
+        },
+        {
+          "selector": "test_memory_projection_digest_composition",
+          "expected_methods": 8
+        },
+        {
+          "selector": "test_validation_matrix.MatrixTests.test_current_complete_matrix_covers_core_both_modes_and_sdk_default",
+          "expected_methods": 1
+        },
+        {
+          "selector": "test_validation_matrix.MatrixTests.test_current_manifest_modes_cover_the_same_union_and_archive_is_explicit",
+          "expected_methods": 1
+        }
+      ]
+    },
+    {
+      "name": "reader_parser",
+      "command": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "hia/tests",
+        "-p",
+        "test_gaussian_native_reader_contracts.py",
+        "-v"
+      ],
+      "expected_tests": 5,
+      "methods": [
+        "test_current_entry_profiles_accept_only_the_exact_declared_roster",
+        "test_bound_helpers_require_two_known_modules_and_all_three_hashes",
+        "test_both_owned_receipts_match_the_existing_builder_exactly",
+        "test_domains_unknown_modules_and_crossed_symbols_remain_closed",
+        "test_receipt_order_object_hash_and_complete_inventory_are_required"
+      ]
+    }
+  ],
+  "requirements": {
+    "exit_code": 0,
+    "skipped": 0,
+    "failures": 0,
+    "errors": 0,
+    "expected_failures": 0,
+    "unexpected_successes": 0,
+    "retries": 0,
+    "full_tracked_source_unchanged": true
+  },
+  "hosted_guard": {
+    "pull_request": 8951,
+    "action": "synchronize",
+    "before": "703718b8808df99c9e36f888d806ea12d1e6aa20",
+    "run_attempt": 1
+  },
+  "environment": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONPATH": [
+      "<repo>/hia",
+      "<repo>/hia/tests"
+    ],
+    "python_minimum": "3.12",
+    "assertions_enabled": true,
+    "tools": [
+      "Git"
+    ],
+    "package_installations": 0
+  },
+  "wrapper_binding": {
+    "path": "research/hcsn/stem_weight_programming_20270101/hia_source_reader_gate_v1/WRAPPER_FREEZE.json",
+    "files": 5,
+    "bound_to_actual_head_by_full_tracked_snapshot": true
+  },
+  "scope": {
+    "source_controls_only": true,
+    "reader_fixture_parsing_only": true,
+    "native_compilation_scheduled": false,
+    "native_library_execution_scheduled": false,
+    "full_native_qualification": false,
+    "historical_qualification_transferred": false
+  },
+  "executions": 0
+}
