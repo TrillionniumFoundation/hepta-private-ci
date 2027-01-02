@@ -1,0 +1,686 @@
+--- a/source/control_owner_once.py
++++ b/source/control_owner_once.py
+@@ -1,4 +1,4 @@
+-"""One Linux-owned invocation of the frozen 24 held controls. SOURCE_ONLY."""
++"""One Linux-owned invocation of unchanged24 plus raw10 controls. SOURCE_ONLY."""
+ import argparse
+ import hashlib
+ import os
+@@ -14,7 +14,7 @@
+                                loads, need, pin, read_exact, tree_inventory)
+ import owned_children as owned
+ 
+-HELD_FREEZE = {"bytes": 14364, "sha256": "4158c1280db4dd7e9433384d120c267efc55d7a980503048bc7ae7379d178aa3"}
++HELD_FREEZE = {"bytes": 8687, "sha256": "2fa1004195988d93f40a35f560fd9bccc0bb0823faa32d0c7b06550983fd406f"}
+ LIMITS = {"wall_seconds": 20, "cleanup_seconds": 5, "cpu_soft": 10, "cpu_hard": 15,
+           "child_as_bytes": 256 << 20, "owner_as_bytes": 512 << 20,
+           "file_bytes": 4 << 20, "output_bytes": 8 << 20,
+@@ -23,19 +23,23 @@
+ 
+ 
+ def source_state(held_root, own_root, own_freeze_pin, io):
+-    frozen = loads(read_exact(held_root / "SOURCE_FREEZE_V1.json", HELD_FREEZE, io=io))
+-    need(len(frozen["files"]) == 60 and frozen["controls_executed"] == 0,
++    frozen = loads(read_exact(held_root / "SOURCE_FREEZE_V2.json", HELD_FREEZE, io=io))
++    need(frozen["schema"] == "pft.held-generation-source-freeze.v2" and
++         len(frozen["files"]) == 48 and frozen["controls_executed"] == 0 and
++         frozen["original_control_count"] == 24 and frozen["additional_control_count"] == 10 and
++         frozen["combined_controls"] == 34,
+          "FROZEN_HELD_ROSTER")
+     state = {"held_freeze": HELD_FREEZE, "held_files": {}, "owner_files": {}}
+     for rel, expected in sorted(frozen["files"].items()):
+         need(type(rel) is str and not Path(rel).is_absolute() and ".." not in Path(rel).parts,
+              "SOURCE_RELATIVE_PATH")
+         state["held_files"][rel] = pin(read_exact(held_root / rel, expected, io=io))
+-    raw = read_exact(own_root / "CONTROLS_OWNER_FREEZE_V1.json", own_freeze_pin, io=io)
++    raw = read_exact(own_root / "CONTROLS_OWNER_FREEZE_V2.json", own_freeze_pin, io=io)
+     state["owner_freeze"] = pin(raw)
+     small = loads(raw)
+     need(set(small["files"]) == {"source/acceptance_common.py", "source/owned_children.py",
+-                                "source/control_owner_once.py"}, "OWNER_SOURCE_ROSTER")
++                                "source/control_owner_once.py", "source/control_actions_entry.py",
++                                "source/exact_setup_python_deploy.py"}, "OWNER_SOURCE_ROSTER")
+     for rel, expected in sorted(small["files"].items()):
+         state["owner_files"][rel] = pin(read_exact(own_root / rel, expected, io=io))
+     return state
+@@ -46,7 +50,7 @@
+     parser.add_argument("--admission", required=True)
+     args = parser.parse_args()
+     started, cpu_started = time.monotonic(), time.process_time()
+-    report = {"schema": "pft.held24-owned-execution.v1", "status": "entered",
++    report = {"schema": "pft.held34-owned-execution.v2", "status": "entered",
+               "source_only_template": False, "limits": LIMITS,
+               "start_attempted": False, "handle_returned": False,
+               "primary_terminal_received": False, "terminal_unknown": False,
+@@ -85,7 +89,7 @@
+             os.nice(15 - nice)
+         os.umask(0o077)
+         admission = loads(read_exact(Path(args.admission), cap=65536, io=report["io"]))
+-        need(admission["authorized"] is True and admission["mode"] == "controls24" and
++        need(admission["authorized"] is True and admission["mode"] == "controls34" and
+              admission["limits"] == LIMITS and admission["no_retry"] is True,
+              "ROOT_ADMISSION_REQUIRED")
+         own_root = directory(Path(__file__).resolve().parent.parent)
+@@ -107,7 +111,7 @@
+                              "affinity": sorted(os.sched_getaffinity(0)),
+                              "nice": os.getpriority(os.PRIO_PROCESS, 0)}
+         report["ownership"] = owned.enable()
+-        argv = [str(exe), "-I", "-B", "-S", str(held / "controls/check_held_protocol.py"),
++        argv = [str(exe), "-I", "-B", "-S", str(held / "controls/check_held_all_v2.py"),
+                 "--worker-root", str(held / "candidate/workers/weight"),
+                 "--output", str(out / "controls")]
+         environment = {k: v for k, v in os.environ.items()
+@@ -179,27 +183,73 @@
+                                            report["io"], full=True)
+                 report["inventory_before_owner_result"] = inventory
+                 if report["primary_terminal_received"] and report.get("primary_exit_code") == 0:
+-                    raw = read_exact(out / "controls/CONTROLS.json", cap=262144, io=report["io"])
++                    raw = read_exact(out / "controls/CONTROLS_V2.json", cap=262144, io=report["io"])
+                     controls = loads(raw)
+-                    detail_raw = read_exact(out / "controls/DELIVERY_DETAILS.json", cap=1048576,
+-                                            io=report["io"])
+                     logs = read_exact(out / "logs/controls.stdout", cap=262144, io=report["io"])
+-                    rows = controls["controls"]
+-                    need(controls["status"] == "controls_passed" and
+-                         controls["planned"] == controls["passed"] == len(rows) == 24 and
+-                         all(x["pass"] is True for x in rows) and
+-                         sum(x["returned"] is True for x in rows) == 15 and
+-                         sum(x["returned"] is False for x in rows) == 9 and
++                    old_raw = read_exact(out / "controls/original24/CONTROLS.json",
++                                         cap=262144, io=report["io"])
++                    old_logs = read_exact(out / "controls/original24.stdout",
++                                          cap=262144, io=report["io"])
++                    detail_raw = read_exact(out / "controls/original24/DELIVERY_DETAILS.json",
++                                            cap=1048576, io=report["io"])
++                    new_raw = read_exact(out / "controls/raw_retention10/RAW_RETENTION_CONTROLS.json",
++                                         cap=1048576, io=report["io"])
++                    new_logs = read_exact(out / "controls/raw_retention10.stdout",
++                                          cap=1048576, io=report["io"])
++                    old, new = loads(old_raw), loads(new_raw)
++                    stages = controls["stages"]
++                    need(controls["schema"] == "pft.held34-interface-controls.v2" and
++                         controls["status"] == "controls_passed" and
++                         controls["planned"] == controls["passed"] == 34 and
++                         controls["original_protocol_and_delivery_controls"] == 24 and
++                         controls["additional_raw_retention_controls"] == 10 and
++                         controls["errors"] == [] and raw == logs and
++                         len(stages) == 2 and [x["name"] for x in stages] ==
++                             ["original24", "raw_retention10"] and
++                         all(x["returned"] is True and x["return_code"] == 0 and
++                             x["stdout_equals_result"] is True for x in stages) and
+                          all(controls[k] == 0 for k in ("helper_launches", "native_calls",
+-                                                      "model_calls", "geometry_queries")) and
+-                         raw == logs, "FULL_24_CONTROL_RESULT")
+-                    report.update(control_calls=24, control_returns=15, expected_refusals=9,
+-                                  controls=pin(raw), delivery_details=pin(detail_raw),
++                                                      "model_calls", "geometry_queries")),
++                         "FULL_COMBINED_34_CONTROL_RESULT")
++                    need(old_raw == old_logs and old["status"] == "controls_passed" and
++                         old["planned"] == old["passed"] == len(old["controls"]) == 24 and
++                         all(x["pass"] is True for x in old["controls"]) and
++                         sum(x["returned"] is True for x in old["controls"]) == 15 and
++                         sum(x["returned"] is False for x in old["controls"]) == 9 and
++                         all(old[k] == 0 for k in ("helper_launches", "native_calls",
++                                                  "model_calls", "geometry_queries")),
++                         "FULL_UNCHANGED_24_CONTROL_RESULT")
++                    expected_names = ["complete_known_negative_terminal", "stdout_overflow",
++                         "stdout_partial_write_error", "stdin_partial_write_error",
++                         "stdin_fsync_error_sticky", "cleanup_reported_error",
++                         "cleanup_raised_error", "output_eof_missing", "no_handle_unknown",
++                         "raw_inventory_refusal"]
++                    need(new_raw == new_logs and new["status"] == "raw_retention_controls_passed" and
++                         new["planned"] == new["passed"] == len(new["controls"]) == 10 and
++                         [x["name"] for x in new["controls"]] == expected_names and
++                         all(x["pass"] is True and x["abort_result"]["accepted_queries"] == 0 and
++                             x["abort_result"]["retry_allowed"] is False for x in new["controls"]) and
++                         new["errors"] == [] and new["cleanup_double_calls"] == 10 and
++                         new["wait4_observations"] == 0 and
++                         all(new[k] == 0 for k in ("process_launches", "helper_calls", "ELF_calls",
++                                                  "model_calls", "geometry_queries")),
++                         "FULL_ADDITIONAL_RAW_10_RESULT")
++                    need(stages[0]["result"]["bytes"] == len(old_raw) and
++                         stages[0]["result"]["sha256"] == pin(old_raw)["sha256"] and
++                         stages[1]["result"]["bytes"] == len(new_raw) and
++                         stages[1]["result"]["sha256"] == pin(new_raw)["sha256"],
++                         "COMBINED_STAGE_RAW_BINDINGS")
++                    report.update(control_calls=34, original_control_calls=24,
++                                  original_control_returns=15, original_expected_refusals=9,
++                                  additional_raw_retention_calls=10, additional_abort_returns=10,
++                                  controls=pin(raw), original_controls=pin(old_raw),
++                                  raw_retention_controls=pin(new_raw),
++                                  delivery_details=pin(detail_raw),
+                                   stdout_equals_complete_controls=True)
+                 report["retention_complete"] = inventory["complete"] and not report["terminal_unknown"]
+                 report["accepted_control_result"] = bool(not report["errors"] and
+                     report.get("primary_exit_code") == 0 and report["owned_tree_empty"] and
+-                    report.get("complete_owned_cost_available") and report["control_calls"] == 24 and
++                    report.get("complete_owned_cost_available") and report["control_calls"] == 34 and
+                     report.get("source_unchanged") and time.monotonic() < deadline)
+                 report["status"] = ("controls_accepted_pending_outer_exit" if report["accepted_control_result"]
+                                     else "failed_or_unknown")
+--- a/source/control_actions_entry.py
++++ b/source/control_actions_entry.py
+@@ -1,76 +1,195 @@
+-"""SOURCE_ONLY Root-admitted Actions adapter for controls24, never model152."""
++"""One Root-admitted Actions deployment and owned24+10 controls; SOURCE_ONLY."""
+ import argparse
+ import os
+ from pathlib import Path
+ import platform
++import resource
++import signal
+ import sys
++import time
+ 
+ sys.path.insert(0, str(Path(__file__).resolve().parent))
+-from acceptance_common import create_json, directory, loads, need, pin, read_exact
++from acceptance_common import (create_bytes, create_json, directory, encoded, error,
++                               loads, need, pin, read_exact)
++from exact_setup_python_deploy import EXE, EXE_PIN, deploy_exact_interpreter
+ 
+ REPO = "TrillionniumFoundation/hepta-private-ci"
+ REF = "refs/heads/research/pft-joint-transport-20261229-9712"
+ PREFIX = "research/pft_stable_transport_20261230_9712"
+-NAMESPACE = "pft971240-held24-actions-v1"
++NAMESPACE = "pft971240-held34-actions-v2"
+ SETUP = {"action": "actions/setup-python@bb5e5575e12eb054fcabfc659449102a2e4d0c9d",
+          "python": "3.13.18", "architecture": "x64",
+          "mirror": "https://raw.githubusercontent.com/actions/python-versions/955bee08215d4a64ebeed41119915bb55c1af231"}
++PREP_LIMITS = {"wall_seconds": 15, "finalization_grace_seconds": 5,
++               "cpu_soft_seconds": 5, "process_cpu_hard_seconds": 15,
++               "as_bytes": 512 << 20, "file_bytes": 4 << 20,
++               "result_bytes": 262144, "affinity_count": 1, "nice_minimum": 15}
++OWN_SOURCES = {"source/acceptance_common.py", "source/owned_children.py",
++               "source/control_owner_once.py", "source/control_actions_entry.py",
++               "source/exact_setup_python_deploy.py"}
+ 
+ 
+ def main():
+-    p = argparse.ArgumentParser()
+-    p.add_argument("--admission", required=True)
+-    p.add_argument("--admission-sha256", required=True)
+-    p.add_argument("--freeze-sha256", required=True)
+-    a = p.parse_args()
+-    need(sys.platform == "linux" and sys.implementation.name == "cpython" and
+-         platform.machine() == "x86_64" and platform.python_version() == "3.13.18",
+-         "EXACT_ACTIONS_RUNTIME")
+-    need(os.environ["GITHUB_REPOSITORY"] == REPO and os.environ["GITHUB_REF"] == REF and
+-         os.environ["GITHUB_EVENT_NAME"] == "push" and os.environ["GITHUB_RUN_ATTEMPT"] == "1",
+-         "ONE_PUSH_SCOPE")
+-    root = Path(__file__).resolve().parent.parent
+-    raw = read_exact(Path(a.admission).resolve(strict=True), cap=65536)
+-    need(pin(raw)["sha256"] == a.admission_sha256, "ROOT_ADMISSION_SHA")
+-    admission = loads(raw)
+-    need(admission["root_admitted"] is True and admission["controls24_authorized"] is True and
+-         admission["model152_authorized"] is False and admission["namespace"] == NAMESPACE and
+-         admission["repository"] == REPO and admission["ref"] == REF and admission["setup_python"] == SETUP,
+-         "ROOT_CONTROLS_ONLY_ADMISSION")
+-    event = loads(read_exact(Path(os.environ["GITHUB_EVENT_PATH"]).resolve(strict=True), cap=1 << 20))
+-    need(event["before"] == admission["expected_before"] and
+-         event["after"] == os.environ["GITHUB_SHA"] and event["deleted"] is False,
+-         "FRESH_ROOT_PUBLICATION")
+-    frozen_raw = read_exact(root / "CONTROLS_ACTIONS_FREEZE_V1.json", cap=65536)
+-    need(pin(frozen_raw)["sha256"] == a.freeze_sha256 == admission["actions_freeze_sha256"],
+-         "ACTIONS_FREEZE")
+-    for rel, expected in loads(frozen_raw)["files"].items():
+-        need(not Path(rel).is_absolute() and ".." not in Path(rel).parts, "SOURCE_PATH")
+-        read_exact(root / rel, expected)
+-    base = directory(Path(os.environ["GITHUB_WORKSPACE"]).resolve(strict=True))
+-    need(root == base / PREFIX / "runtime_weight_held_acceptance_v1", "CHECKOUT_SOURCE_LOCATION")
+-    held = directory(base / PREFIX / "runtime_weight_held_generation_v1")
+-    temp = directory(Path(os.environ["RUNNER_TEMP"]).resolve(strict=True))
+-    run_id = os.environ["GITHUB_RUN_ID"]
+-    need(run_id.isascii() and run_id.isdecimal() and len(run_id) <= 20, "RUN_ID")
+-    output = temp / (NAMESPACE + "-" + run_id)
+-    output.mkdir(mode=0o700, exist_ok=False)
+-    exe = Path(sys.executable).resolve(strict=True)
+-    exe_pin = pin(read_exact(exe, system=True))
+-    template = loads(read_exact(root / "CONTROLS_ADMISSION_TEMPLATE.json", cap=65536))
+-    need(template["authorized"] is False and template["mode"] == "controls24", "UNEXECUTED_TEMPLATE")
+-    resolved = {**template, "authorized": True, "held_root": str(held),
+-                "output_root": str(output / "actual"), "python": str(exe), "python_pin": exe_pin}
+-    create_json(output / "ROOT_ACTIONS_BINDING.json", {"root_admission": pin(raw),
+-        "event": {"before": event["before"], "after": event["after"]},
+-        "run_id": run_id, "run_attempt": 1, "python": exe_pin,
+-        "setup_source": admission["setup_python"], "model152_authorized": False,
+-        "raw_exec_environment_secrets_retained": False}, 65536)
+-    cp = output / "CONTROLS_ADMISSION.json"
+-    create_json(cp, resolved, 65536)
+-    owner = root / "source/control_owner_once.py"
+-    os.execv(str(exe), [str(exe), "-I", "-B", "-S", str(owner), "--admission", str(cp)])
++    parser = argparse.ArgumentParser()
++    parser.add_argument("--admission", required=True)
++    parser.add_argument("--admission-sha256", required=True)
++    parser.add_argument("--freeze-sha256", required=True)
++    args = parser.parse_args()
++    started, cpu_started = time.monotonic(), time.process_time()
++    deadline = started + PREP_LIMITS["wall_seconds"]
++    report = {"schema": "pft.held34-actions-entry.v2", "status": "entered",
++        "owner_exec_attempted": False, "owner_exec_observed": False,
++        "control_child_started_by_entry": False, "model152_authorized": False,
++        "helper_native_model_calls_by_entry": 0, "errors": [], "io": {},
++        "interpreter_deployment": {}, "preparation_limits": PREP_LIMITS,
++        "no_retry": True, "old_runs_retried": False}
++    out = None
++    alarms = 0
+ 
++    def wall_alarm(signum, frame):
++        nonlocal alarms
++        alarms += 1
++        if alarms > 1:
++            os._exit(124)
++        raise TimeoutError("ENTRY_PREPARATION_DEADLINE")
+ 
++    signal.signal(signal.SIGALRM, wall_alarm)
++    signal.signal(signal.SIGXCPU, wall_alarm)
++    signal.setitimer(signal.ITIMER_REAL, 15, 5)
++    try:
++        need(sys.platform == "linux" and sys.implementation.name == "cpython" and
++             platform.machine() == "x86_64" and platform.python_version() == "3.13.18",
++             "EXACT_ACTIONS_RUNTIME")
++        resource.setrlimit(resource.RLIMIT_CPU, (5, 15))
++        resource.setrlimit(resource.RLIMIT_AS, (512 << 20, 512 << 20))
++        resource.setrlimit(resource.RLIMIT_FSIZE, (4 << 20, 4 << 20))
++        resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
++        cpus = os.sched_getaffinity(0)
++        need(bool(cpus), "CPU_AFFINITY")
++        os.sched_setaffinity(0, {min(cpus)})
++        nice = os.getpriority(os.PRIO_PROCESS, 0)
++        if nice < 15:
++            os.nice(15 - nice)
++        os.umask(0o077)
++        need(os.environ["GITHUB_REPOSITORY"] == REPO and os.environ["GITHUB_REF"] == REF and
++             os.environ["GITHUB_EVENT_NAME"] == "push" and os.environ["GITHUB_RUN_ATTEMPT"] == "1",
++             "ONE_PUSH_SCOPE")
++        run_id = os.environ["GITHUB_RUN_ID"]
++        need(run_id.isascii() and run_id.isdecimal() and len(run_id) <= 20, "RUN_ID")
++        temp = directory(Path(os.environ["RUNNER_TEMP"]).resolve(strict=True))
++        out = temp / (NAMESPACE + "-" + run_id)
++        out.mkdir(mode=0o700, exist_ok=False)
++        report["output"] = str(out)
++        report["run_id"] = run_id
++        root = Path(__file__).resolve().parent.parent
++        base = directory(Path(os.environ["GITHUB_WORKSPACE"]).resolve(strict=True))
++        need(root == base / PREFIX / "runtime_weight_held_acceptance_v2",
++             "CHECKOUT_SOURCE_LOCATION")
++        raw = read_exact(Path(args.admission).resolve(strict=True), cap=65536, io=report["io"])
++        need(pin(raw)["sha256"] == args.admission_sha256, "ROOT_ADMISSION_SHA")
++        admission = loads(raw)
++        need(admission["root_admitted"] is True and
++             admission["exact_interpreter_permission_change_authorized"] is True and
++             admission["controls34_authorized"] is True and
++             admission["model152_authorized"] is False and
++             admission["namespace"] == NAMESPACE and admission["repository"] == REPO and
++             admission["ref"] == REF and admission["setup_python"] == SETUP and
++             admission["exact_executable"] == {"path": str(EXE), **EXE_PIN, "uid": 1001} and
++             admission["allowed_mode_transition"] == ["0o777", "0o755"] and
++             admission["already_0755_allowed"] is True and admission["no_retry"] is True,
++             "ROOT_DEPLOYMENT_AND_34_ONLY_ADMISSION")
++        event = loads(read_exact(Path(os.environ["GITHUB_EVENT_PATH"]).resolve(strict=True),
++                                 cap=1 << 20, io=report["io"]))
++        need(event["before"] == admission["expected_before"] and
++             event["after"] == os.environ["GITHUB_SHA"] and event["deleted"] is False,
++             "FRESH_ROOT_PUBLICATION")
++        freeze_raw = read_exact(root / "CONTROLS_ACTIONS_FREEZE_V2.json",
++                                cap=65536, io=report["io"])
++        need(pin(freeze_raw)["sha256"] == args.freeze_sha256 ==
++             admission["actions_freeze_sha256"], "ACTIONS_FREEZE")
++        frozen = loads(freeze_raw)
++        need(frozen["schema"] == "pft.held34-actions-source-freeze.v2" and
++             frozen["controls_executed"] == 0 and frozen["source_only"] is True,
++             "FROZEN_ACTIONS_SCHEMA")
++        before = {}
++        for rel, expected in sorted(frozen["files"].items()):
++            need(not Path(rel).is_absolute() and ".." not in Path(rel).parts, "SOURCE_PATH")
++            before[rel] = pin(read_exact(root / rel, expected, io=report["io"]))
++        need(OWN_SOURCES <= set(before), "FROZEN_EXECUTABLE_SOURCE_ROSTER")
++        report["source_before"] = before
++        held = directory(base / PREFIX / "runtime_weight_held_generation_v2")
++        held_freeze = read_exact(held / "SOURCE_FREEZE_V2.json",
++            {"bytes": 8687, "sha256": "2fa1004195988d93f40a35f560fd9bccc0bb0823faa32d0c7b06550983fd406f"},
++            io=report["io"])
++        report["held_freeze"] = pin(held_freeze)
++        create_bytes(out / "ROOT_ACTIONS_ADMISSION.json", raw, 65536, report["io"])
++        create_json(out / "ROOT_ACTIONS_BINDING.json",
++            {"root_admission": pin(raw), "event": {"before": event["before"], "after": event["after"]},
++             "run_id": run_id, "run_attempt": 1, "setup_python": SETUP,
++             "source_before": before, "held_freeze": pin(held_freeze),
++             "model152_authorized": False, "raw_environment_or_tokens_retained": False},
++            65536, report["io"])
++        need(time.monotonic() < deadline, "PRE_DEPLOYMENT_DEADLINE")
++        exe_pin = deploy_exact_interpreter(out, report["interpreter_deployment"])
++        create_json(out / "INTERPRETER_DEPLOYMENT.json",
++                    report["interpreter_deployment"], 262144, report["io"])
++        # This unchanged reader is deliberately used again before the exec handoff.
++        need(pin(read_exact(EXE, EXE_PIN, system=True, io=report["io"])) == exe_pin,
++             "ORIGINAL_READER_HANDOFF")
++        after = {rel: pin(read_exact(root / rel, expected, io=report["io"]))
++                 for rel, expected in sorted(frozen["files"].items())}
++        report["source_after"] = after
++        need(after == before, "ACTIONS_SOURCE_CHANGED")
++        template = loads(read_exact(root / "CONTROLS_ADMISSION_TEMPLATE_V2.json",
++                                    cap=65536, io=report["io"]))
++        need(template["authorized"] is False and template["mode"] == "controls34" and
++             template["no_retry"] is True, "UNEXECUTED_OWNER_TEMPLATE")
++        resolved = {**template, "authorized": True, "held_root": str(held),
++                    "output_root": str(out / "actual"), "python": str(EXE), "python_pin": exe_pin}
++        cp = out / "CONTROLS_ADMISSION.json"
++        create_json(cp, resolved, 65536, report["io"])
++        argv = [str(EXE), "-I", "-B", "-S", str(root / "source/control_owner_once.py"),
++                "--admission", str(cp)]
++        report["argv"] = argv
++        report["status"] = "ready_for_single_owner_exec"
++        report["owner_exec_intent_durable_after_record"] = True
++        report["entry_prefix_wall_seconds"] = time.monotonic() - started
++        report["entry_prefix_cpu_seconds"] = time.process_time() - cpu_started
++        report["cost_scope"] = (
++            "main preparation prefix, before this handoff record; owner is the same PID after exec, "
++            "so process CPU limits include preparation. Owner wait4 separately measures one control child.")
++        create_json(out / "ENTRY_HANDOFF.json", report, 262144, report["io"])
++        need(time.monotonic() < deadline, "ENTRY_HANDOFF_DEADLINE")
++        # The next image installs its original20+5s alarm and unchanged ownership gate.
++        resource.setrlimit(resource.RLIMIT_CPU, (10, 15))
++        signal.setitimer(signal.ITIMER_REAL, 0)
++        report["owner_exec_attempted"] = True
++        os.execv(str(EXE), argv)
++        raise RuntimeError("EXECV_RETURNED")
++    except BaseException as exc:
++        if signal.getitimer(signal.ITIMER_REAL)[0] == 0:
++            alarms = max(alarms, 1)
++            signal.setitimer(signal.ITIMER_REAL, 5)
++        report["status"] = "entry_failed_before_observed_owner"
++        report["errors"].append(error(exc, "actions_entry"))
++        report["entry_prefix_wall_seconds"] = time.monotonic() - started
++        report["entry_prefix_cpu_seconds"] = time.process_time() - cpu_started
++        raw = encoded(report)
++        need(len(raw) <= PREP_LIMITS["result_bytes"], "ENTRY_RESULT_CAP")
++        try:
++            if out is not None:
++                create_bytes(out / "ENTRY_FAILURE.json", raw, PREP_LIMITS["result_bytes"])
++        except BaseException as keep_exc:
++            report["errors"].append(error(keep_exc, "entry_failure_retention"))
++            raw = encoded(report)
++            need(len(raw) <= PREP_LIMITS["result_bytes"], "ENTRY_FAILURE_RESULT_CAP")
++        try:
++            sys.stdout.buffer.write(raw)
++            sys.stdout.buffer.flush()
++        finally:
++            signal.setitimer(signal.ITIMER_REAL, 0)
++        return 1
++
++
+ if __name__ == "__main__":
+-    main()
++    raise SystemExit(main())
+--- a/source/exact_setup_python_deploy.py
++++ b/source/exact_setup_python_deploy.py
+@@ -0,0 +1,175 @@
++"""Exact official Actions interpreter deployment; no generic guard is relaxed.
++
++Only the fixed running interpreter may have its group/other write bits cleared.
++No parent directory or scientific input is chmodded. SOURCE_ONLY until admission.
++"""
++import os
++from pathlib import Path
++import platform
++import stat
++import sys
++
++from acceptance_common import create_bytes, create_json, error, need, pin, read_exact
++
++EXE = Path("/opt/hostedtoolcache/Python/3.13.18/x64/bin/python3.13")
++EXE_PIN = {"bytes": 17752,
++           "sha256": "5d782b88e6d48cc376d3e4b890539876ccaf7235acb1a265b7880ba471432cba"}
++EXPECTED_UID = 1001
++ALLOWED_BEFORE = (0o777, 0o755)
++TARGET_MODE = 0o755
++
++
++def stat_record(s):
++    return {"dev": s.st_dev, "ino": s.st_ino, "uid": s.st_uid, "gid": s.st_gid,
++            "nlink": s.st_nlink, "mode": stat.S_IMODE(s.st_mode),
++            "mode_octal": oct(stat.S_IMODE(s.st_mode)),
++            "regular": stat.S_ISREG(s.st_mode), "directory": stat.S_ISDIR(s.st_mode),
++            "bytes": s.st_size, "mtime_ns": s.st_mtime_ns, "ctime_ns": s.st_ctime_ns}
++
++
++def stable(s):
++    return (s.st_dev, s.st_ino, s.st_uid, s.st_gid, s.st_nlink,
++            s.st_mode, s.st_size, s.st_mtime_ns, s.st_ctime_ns)
++
++
++def unchanged_except_mode_ctime(a, b):
++    return (a.st_dev, a.st_ino, a.st_uid, a.st_gid, a.st_nlink, a.st_size, a.st_mtime_ns) == (
++        b.st_dev, b.st_ino, b.st_uid, b.st_gid, b.st_nlink, b.st_size, b.st_mtime_ns)
++
++
++def parents():
++    rows = []
++    for path in reversed(EXE.parents):
++        s = path.lstat()
++        need(stat.S_ISDIR(s.st_mode) and s.st_uid in (0, EXPECTED_UID),
++             "SETUP_PARENT_TYPE_OR_OWNER")
++        rows.append({"path": str(path), **stat_record(s)})
++    return rows
++
++
++def read_fixed_fd(fd, io):
++    io["exe_lseek_attempted"] = io.get("exe_lseek_attempted", 0) + 1
++    os.lseek(fd, 0, os.SEEK_SET)
++    io["exe_lseek_returned"] = io.get("exe_lseek_returned", 0) + 1
++    chunks, size = [], 0
++    while True:
++        io["exe_read_attempted"] = io.get("exe_read_attempted", 0) + 1
++        b = os.read(fd, EXE_PIN["bytes"] + 1 - size)
++        io["exe_read_returned"] = io.get("exe_read_returned", 0) + 1
++        io["exe_read_bytes_returned"] = io.get("exe_read_bytes_returned", 0) + len(b)
++        size += len(b)
++        need(size <= EXE_PIN["bytes"], "EXACT_EXECUTABLE_SIZE_CAP")
++        if not b:
++            break
++        chunks.append(b)
++    raw = b"".join(chunks)
++    need(pin(raw) == EXE_PIN, "EXACT_EXECUTABLE_BYTES")
++    return raw
++
++
++def deploy_exact_interpreter(out, record):
++    """A single admitted, create-only deployment action; never retries fchmod."""
++    record.update(schema="pft.exact-setup-python-deployment.v1", status="entered",
++        executable=str(EXE), expected=EXE_PIN, expected_uid=EXPECTED_UID,
++        fchmod_attempted=False, fchmod_returned=False, fchmod_calls=0,
++        metadata_fsync_attempted=False, metadata_fsync_returned=False,
++        postcondition_verified=False, original_read_exact_passed=False,
++        fd_closed=False, parent_fd_closed=False, errors=[], io={},
++        no_retry=True, parent_directories_modified=False,
++        historical_failed_run_stat_inferred=False,
++        trust_scope="Managed ephemeral Actions runner; parent directories may be writable. Not OS attestation.")
++    fd = parent_fd = None
++    failed = False
++    try:
++        need(sys.platform == "linux" and sys.implementation.name == "cpython" and
++             platform.machine() == "x86_64" and platform.python_version() == "3.13.18" and
++             os.getuid() == os.geteuid() == EXPECTED_UID,
++             "EXACT_SETUP_RUNTIME_AND_OWNER")
++        need(Path(sys.executable).resolve(strict=True) == EXE and
++             EXE.resolve(strict=True) == EXE, "EXACT_SETUP_EXECUTABLE_PATH")
++        before = EXE.lstat()
++        mode = stat.S_IMODE(before.st_mode)
++        need(stat.S_ISREG(before.st_mode) and before.st_nlink == 1 and
++             before.st_uid == EXPECTED_UID and before.st_size == EXE_PIN["bytes"] and
++             mode in ALLOWED_BEFORE, "EXACT_SETUP_BEFORE_STAT")
++        record["before_lstat"] = stat_record(before)
++        record["parents_before"] = parents()
++        parent_fd = os.open(EXE.parent, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW | os.O_CLOEXEC)
++        need(stable(os.fstat(parent_fd)) == stable(EXE.parent.lstat()), "SETUP_PARENT_FD")
++        record["parent_fd_before"] = stat_record(os.fstat(parent_fd))
++        fd = os.open(EXE.name, os.O_RDONLY | os.O_NOFOLLOW | os.O_CLOEXEC, dir_fd=parent_fd)
++        initial = os.fstat(fd)
++        need(stable(before) == stable(initial), "SETUP_LEAF_OPEN_IDENTITY")
++        proc_path = os.readlink("/proc/self/exe")
++        proc = os.stat("/proc/self/exe")
++        need(proc_path == str(EXE) and stable(proc) == stable(initial),
++             "RUNNING_EXECUTABLE_IDENTITY")
++        record["proc_self_exe_before"] = {"target": proc_path, **stat_record(proc)}
++        raw_before = read_fixed_fd(fd, record["io"])
++        need(stable(initial) == stable(os.fstat(fd)) == stable(EXE.lstat()),
++             "SETUP_BEFORE_READ_CHANGED")
++        record["before_bytes"] = pin(raw_before)
++        create_bytes(out / "PYTHON_EXE_BEFORE.bin", raw_before, EXE_PIN["bytes"], record["io"])
++        record["planned_mode"] = oct(mode & ~0o022)
++        need(mode & ~0o022 == TARGET_MODE, "ONLY_CLEAR_GROUP_OTHER_WRITE")
++        create_json(out / "INTERPRETER_BEFORE.json", record, 65536, record["io"])
++        record["before_evidence_durable"] = True
++        if mode == 0o777:
++            record["fchmod_attempted"] = True
++            record["fchmod_calls"] = 1
++            os.fchmod(fd, mode & ~0o022)
++            record["fchmod_returned"] = True
++            record["metadata_fsync_attempted"] = True
++            os.fsync(fd)
++            record["metadata_fsync_returned"] = True
++        else:
++            record["already_exact_mode"] = True
++        after = os.fstat(fd)
++        need(unchanged_except_mode_ctime(initial, after) and stat.S_ISREG(after.st_mode) and
++             stat.S_IMODE(after.st_mode) == TARGET_MODE and after.st_nlink == 1,
++             "SETUP_AFTER_STAT")
++        need(stable(after) == stable(EXE.lstat()) == stable(os.stat("/proc/self/exe")) and
++             os.readlink("/proc/self/exe") == str(EXE), "SETUP_AFTER_PATH_AND_PROC")
++        raw_after = read_fixed_fd(fd, record["io"])
++        need(raw_after == raw_before and stable(after) == stable(os.fstat(fd)) ==
++             stable(EXE.lstat()), "SETUP_AFTER_BYTES_OR_IDENTITY")
++        record["parents_after"] = parents()
++        need(record["parents_after"] == record["parents_before"] and
++             stable(os.fstat(parent_fd)) == stable(EXE.parent.lstat()),
++             "SETUP_PARENT_CHANGED")
++        record["after_fstat"] = stat_record(after)
++        record["after_lstat"] = stat_record(EXE.lstat())
++        record["proc_self_exe_after"] = {"target": os.readlink("/proc/self/exe"),
++                                        **stat_record(os.stat("/proc/self/exe"))}
++        record["after_bytes"] = pin(raw_after)
++        create_bytes(out / "PYTHON_EXE_AFTER.bin", raw_after, EXE_PIN["bytes"], record["io"])
++        # The original common reader, with its original no-write/nlink/owner guards.
++        strict = read_exact(EXE, EXE_PIN, cap=EXE_PIN["bytes"], io=record["io"], system=True)
++        need(strict == raw_after, "ORIGINAL_READER_BYTE_BINDING")
++        record["original_read_exact_passed"] = True
++        record["postcondition_verified"] = True
++        create_json(out / "INTERPRETER_AFTER.json", record, 65536, record["io"])
++    except BaseException as exc:
++        failed = True
++        record["status"] = "deployment_failed_or_incomplete"
++        record["errors"].append(error(exc, "exact_interpreter_deployment"))
++        raise
++    finally:
++        for name, handle in (("fd", fd), ("parent_fd", parent_fd)):
++            if handle is not None:
++                try:
++                    os.close(handle)
++                    record[name + "_closed"] = True
++                except BaseException as exc:
++                    record["errors"].append(error(exc, name + "_close"))
++                    if not failed:
++                        failed = True
++        record["mutation_outcome"] = (
++            "not_attempted" if not record["fchmod_attempted"] else
++            "returned_postcondition_verified" if record["fchmod_returned"] and
++                record["postcondition_verified"] else "attempted_not_fully_verified")
++        record["status"] = ("deployment_verified" if not failed and
++            record["postcondition_verified"] and record["fd_closed"] and
++            record["parent_fd_closed"] else "deployment_failed_or_incomplete")
++    need(record["status"] == "deployment_verified", "DEPLOYMENT_CLOSE_OR_POSTCONDITION")
++    return dict(EXE_PIN)
+--- a/pft-runtime-held34-v2.yml.template
++++ b/pft-runtime-held34-v2.yml.template
+@@ -1,13 +1,13 @@
+-name: PFT held generation 24 controls once V1
++name: PFT held generation unchanged24 and raw10 controls once V2
+ on:
+   push:
+     branches: [research/pft-joint-transport-20261229-9712]
+     paths:
+-      - research/pft_stable_transport_20261230_9712/runtime_weight_held_acceptance_v1/CONTROLS_ACTIONS_ADMISSION.json
++      - research/pft_stable_transport_20261230_9712/runtime_weight_held_acceptance_v2/CONTROLS_ACTIONS_ADMISSION_V2.json
+ permissions:
+   contents: read
+ concurrency:
+-  group: pft971240-held24-actions-v1
++  group: pft971240-held34-actions-v2
+   cancel-in-progress: false
+ jobs:
+   controls_once:
+@@ -15,21 +15,21 @@
+     runs-on: ubuntu-24.04
+     timeout-minutes: 10
+     env:
+-      PACKAGE: research/pft_stable_transport_20261230_9712/runtime_weight_held_acceptance_v1
++      PACKAGE: research/pft_stable_transport_20261230_9712/runtime_weight_held_acceptance_v2
+       PFT_ADMISSION_SHA: __ROOT_ADMISSION_SHA256__
+       PFT_FREEZE_SHA: __CONTROLS_ACTIONS_FREEZE_SHA256__
+     steps:
+-      - name: Sparse checkout frozen candidate and independent controls owner
++      - name: Sparse checkout new controls owner and frozen held V2
+         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+         timeout-minutes: 2
+         with:
+           fetch-depth: 1
+           persist-credentials: false
+           sparse-checkout: |
+-            /research/pft_stable_transport_20261230_9712/runtime_weight_held_generation_v1/
+-            /research/pft_stable_transport_20261230_9712/runtime_weight_held_acceptance_v1/
++            /research/pft_stable_transport_20261230_9712/runtime_weight_held_generation_v2/
++            /research/pft_stable_transport_20261230_9712/runtime_weight_held_acceptance_v2/
+           sparse-checkout-cone-mode: false
+-      - name: Set up the previously admitted official CPython 3.13.18
++      - name: Set up fixed official CPython 3.13.18
+         id: python
+         uses: actions/setup-python@bb5e5575e12eb054fcabfc659449102a2e4d0c9d
+         timeout-minutes: 3
+@@ -40,23 +40,41 @@
+           allow-prereleases: false
+           freethreaded: false
+           mirror: https://raw.githubusercontent.com/actions/python-versions/955bee08215d4a64ebeed41119915bb55c1af231
+-      - name: Run exactly the frozen 24 controls under Linux ownership
++      - name: Verify and harden only exact interpreter then run one owned 34-control child
+         id: controls
+         timeout-minutes: 1
+         shell: bash
+         env:
+           PFT_EXACT_PYTHON: ${{ steps.python.outputs.python-path }}
+         run: |
++          umask 077
++          case "$GITHUB_RUN_ID" in ''|*[!0-9]*) exit 2;; esac
++          logdir="$RUNNER_TEMP/pft971240-held34-actions-v2-launcher-$GITHUB_RUN_ID"
++          mkdir -m 700 -- "$logdir"
++          printf '%s\n' 'schema=pft.held34-shell-launch.v2' \
++            "run_id=$GITHUB_RUN_ID" 'retry=false' 'scope=entry-and-owner; no separate scientific invocation' \
++            > "$logdir/LAUNCH_INTENT.txt"
++          set +e
+           "$PFT_EXACT_PYTHON" -I -B -S "$PACKAGE/source/control_actions_entry.py" \
+-            --admission "$PACKAGE/CONTROLS_ACTIONS_ADMISSION.json" \
+-            --admission-sha256 "$PFT_ADMISSION_SHA" --freeze-sha256 "$PFT_FREEZE_SHA"
+-      - name: Retain all raw control results and failure prefixes
++            --admission "$PACKAGE/CONTROLS_ACTIONS_ADMISSION_V2.json" \
++            --admission-sha256 "$PFT_ADMISSION_SHA" --freeze-sha256 "$PFT_FREEZE_SHA" \
++            > "$logdir/entry.stdout" 2> "$logdir/entry.stderr"
++          rc=$?
++          set -e
++          printf '%s\n' "$rc" > "$logdir/ENTRY_EXIT_CODE.txt"
++          cat -- "$logdir/entry.stdout"
++          cat -- "$logdir/entry.stderr" >&2
++          exit "$rc"
++      - name: Retain complete results and every available early-failure prefix
+         if: always()
+         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+         timeout-minutes: 2
+         with:
+-          name: pft971240-held24-controls-${{ github.run_id }}
+-          path: ${{ runner.temp }}/pft971240-held24-actions-v1-${{ github.run_id }}/
++          name: pft971240-held34-controls-v2-${{ github.run_id }}
++          path: |
++            ${{ runner.temp }}/pft971240-held34-actions-v2-${{ github.run_id }}/
++            ${{ runner.temp }}/pft971240-held34-actions-v2-launcher-${{ github.run_id }}/
+           retention-days: 30
+           compression-level: 0
++          include-hidden-files: true
+           if-no-files-found: warn

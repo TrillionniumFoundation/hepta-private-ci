@@ -1,0 +1,80 @@
+name: PFT held generation unchanged24 and raw10 controls once V2
+on:
+  push:
+    branches: [research/pft-joint-transport-20261229-9712]
+    paths:
+      - research/pft_stable_transport_20261230_9712/runtime_weight_held_acceptance_v2/CONTROLS_ACTIONS_ADMISSION_V2.json
+permissions:
+  contents: read
+concurrency:
+  group: pft971240-held34-actions-v2
+  cancel-in-progress: false
+jobs:
+  controls_once:
+    if: ${{ github.repository == 'TrillionniumFoundation/hepta-private-ci' && github.run_attempt == 1 }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      PACKAGE: research/pft_stable_transport_20261230_9712/runtime_weight_held_acceptance_v2
+      PFT_ADMISSION_SHA: __ROOT_ADMISSION_SHA256__
+      PFT_FREEZE_SHA: __CONTROLS_ACTIONS_FREEZE_SHA256__
+    steps:
+      - name: Sparse checkout new controls owner and frozen held V2
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        timeout-minutes: 2
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            /research/pft_stable_transport_20261230_9712/runtime_weight_held_generation_v2/
+            /research/pft_stable_transport_20261230_9712/runtime_weight_held_acceptance_v2/
+          sparse-checkout-cone-mode: false
+      - name: Set up fixed official CPython 3.13.18
+        id: python
+        uses: actions/setup-python@bb5e5575e12eb054fcabfc659449102a2e4d0c9d
+        timeout-minutes: 3
+        with:
+          python-version: '3.13.18'
+          architecture: x64
+          check-latest: false
+          allow-prereleases: false
+          freethreaded: false
+          mirror: https://raw.githubusercontent.com/actions/python-versions/955bee08215d4a64ebeed41119915bb55c1af231
+      - name: Verify and harden only exact interpreter then run one owned 34-control child
+        id: controls
+        timeout-minutes: 1
+        shell: bash
+        env:
+          PFT_EXACT_PYTHON: ${{ steps.python.outputs.python-path }}
+        run: |
+          umask 077
+          case "$GITHUB_RUN_ID" in ''|*[!0-9]*) exit 2;; esac
+          logdir="$RUNNER_TEMP/pft971240-held34-actions-v2-launcher-$GITHUB_RUN_ID"
+          mkdir -m 700 -- "$logdir"
+          printf '%s\n' 'schema=pft.held34-shell-launch.v2' \
+            "run_id=$GITHUB_RUN_ID" 'retry=false' 'scope=entry-and-owner; no separate scientific invocation' \
+            > "$logdir/LAUNCH_INTENT.txt"
+          set +e
+          "$PFT_EXACT_PYTHON" -I -B -S "$PACKAGE/source/control_actions_entry.py" \
+            --admission "$PACKAGE/CONTROLS_ACTIONS_ADMISSION_V2.json" \
+            --admission-sha256 "$PFT_ADMISSION_SHA" --freeze-sha256 "$PFT_FREEZE_SHA" \
+            > "$logdir/entry.stdout" 2> "$logdir/entry.stderr"
+          rc=$?
+          set -e
+          printf '%s\n' "$rc" > "$logdir/ENTRY_EXIT_CODE.txt"
+          cat -- "$logdir/entry.stdout"
+          cat -- "$logdir/entry.stderr" >&2
+          exit "$rc"
+      - name: Retain complete results and every available early-failure prefix
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        timeout-minutes: 2
+        with:
+          name: pft971240-held34-controls-v2-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/pft971240-held34-actions-v2-${{ github.run_id }}/
+            ${{ runner.temp }}/pft971240-held34-actions-v2-launcher-${{ github.run_id }}/
+          retention-days: 30
+          compression-level: 0
+          include-hidden-files: true
+          if-no-files-found: warn

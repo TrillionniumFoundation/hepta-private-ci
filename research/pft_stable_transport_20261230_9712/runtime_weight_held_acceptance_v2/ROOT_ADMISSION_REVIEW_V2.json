@@ -1,0 +1,114 @@
+{
+  "schema": "pft.held34.root-admission-review.v2",
+  "source_tree": "78bc6c20d21b624b74ca3432f828a9027aa8e921",
+  "source_files": 16,
+  "actions_bound_source_files": [
+    {
+      "path": "source/acceptance_common.py",
+      "bytes": 6449,
+      "sha256": "bd9a2c8184394bd408d449aedb3f6ebfe49c25fda6e2cf8376663d141abb1543"
+    },
+    {
+      "path": "source/owned_children.py",
+      "bytes": 5784,
+      "sha256": "bfb4386e590925cd5096677d524639468f72c64ea786cfac0984df577681dba9"
+    },
+    {
+      "path": "source/control_owner_once.py",
+      "bytes": 17090,
+      "sha256": "fc82e2e71ce254c141663135199cb9d9c52356dd595524043d483b23dbbc109c"
+    },
+    {
+      "path": "source/control_actions_entry.py",
+      "bytes": 10792,
+      "sha256": "470b17484061c81cd4a10511e0b435df1e0cc7554fd4e2b0cc4eefe407521347"
+    },
+    {
+      "path": "source/exact_setup_python_deploy.py",
+      "bytes": 8755,
+      "sha256": "1e392ba1bd6880bda8aa3dd2a77be235bae27e703d84b85a47a21fe3e4f78eaf"
+    },
+    {
+      "path": "CONTROLS_OWNER_FREEZE_V2.json",
+      "bytes": 870,
+      "sha256": "27e7c0dfb72aae2fd71bd069d97df018004bc50882325c18da1fb06e5282e75f"
+    },
+    {
+      "path": "CONTROLS_ADMISSION_TEMPLATE_V2.json",
+      "bytes": 863,
+      "sha256": "c31a850df9df1e973600ec86a7ed93c75f94e5e86f4acfc88e5765fc2643fc89"
+    },
+    {
+      "path": "CONTROLS_ACTIONS_ADMISSION_TEMPLATE_V2.json",
+      "bytes": 1090,
+      "sha256": "cc182cc472e32255ea606e3c3c13d46912002782fb40aab354638525a85267b2"
+    },
+    {
+      "path": "PROTOCOL_V2.json",
+      "bytes": 11477,
+      "sha256": "83545a2a1f8bd2bae0d22523f4ffdc87cb563fc74c65fb11bde34944e8e3ee49"
+    },
+    {
+      "path": "README_V2_ZH.md",
+      "bytes": 5408,
+      "sha256": "ba1aa94779b70d55daf500c58892ef5a03a07148f855dcd08544bef5af586c53"
+    },
+    {
+      "path": "SOURCE_PROVENANCE_V2.json",
+      "bytes": 14992,
+      "sha256": "b24095a9e92da97a314eea0af8f16dee86babd24c688eadbc8d6450585cdda9b"
+    },
+    {
+      "path": "V1_TO_V2_SOURCE.diff",
+      "bytes": 39898,
+      "sha256": "6d22bbcf1f40eacabe64a937f680e3ec0cd5c51022dc8cc2c30e311af92f08b5"
+    },
+    {
+      "path": "PREPARATION_TEXT_METADATA_CHECKS_V2.json",
+      "bytes": 1667,
+      "sha256": "1b7b843bc9862632926f170058a2696593d8a4cf6e006ba77e7d1c9cc39dd7dc"
+    },
+    {
+      "path": "pft-runtime-held34-v2.yml.template",
+      "bytes": 3540,
+      "sha256": "2e6e1bd6226d2157a1de47cd8515f18cb7ed3b13f44a8696434f93b332042af8"
+    }
+  ],
+  "owner_source_files": 5,
+  "root_complete_code_read": [
+    "acceptance_common.py",
+    "owned_children.py",
+    "control_actions_entry.py",
+    "control_owner_once.py",
+    "exact_setup_python_deploy.py",
+    "check_held_all_v2.py",
+    "check_held_raw_retention_v2.py"
+  ],
+  "protocol_and_workflow_read": true,
+  "independent_static_peer": {
+    "agent": "interval_verify",
+    "must_fix": [],
+    "scope": "Exact five executable sources, both freezes, final shell launcher and workflow; zero controls or deployment."
+  },
+  "original24_failure_preserved": true,
+  "stat_diagnostic_run": "53218368810",
+  "unchanged_reader": true,
+  "only_permission_mutation": "fixed verified same-inode official interpreter 0777->0755, at most one fchmod; already0755 is zero mutation",
+  "directories_chmodded": false,
+  "new_directory_stat_assumed": false,
+  "controls34_authorized": true,
+  "model152_authorized": false,
+  "admission": {
+    "bytes": 1130,
+    "sha256": "dab463de428bea917c81740b8760211ab399205bda8612e63efd55a7956b7d85"
+  },
+  "workflow": {
+    "bytes": 3609,
+    "sha256": "3d110106a5f1ebc74607ff7c6d3f1dec6ff74b17a82b8fc5c4a739135f433b1e"
+  },
+  "expected_before": "6e491f9dcb875b516266c7b34b1031f8d5779074",
+  "execution_status": "not_dispatched_at_record_creation",
+  "old_run_reruns": 0,
+  "resource_preference": "Colab/Kaggle normal access was previously blocked; Actions managed runner fallback with recorded original ownership and authentication outcomes.",
+  "user_authorization": "Continuous research, experiments and automatic GitHub push already explicitly authorized."
+}

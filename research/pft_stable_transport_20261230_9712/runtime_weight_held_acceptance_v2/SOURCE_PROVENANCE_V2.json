@@ -1,0 +1,185 @@
+{
+  "schema": "pft.held34-actions-source-provenance.v2",
+  "status": "SOURCE_ONLY",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "old_acceptance_tree": "fe38c40290e251e76d02e3b5fd876a9199b3e1d9",
+  "candidate_held_tree": "9340ab648072ba3ca6b62beec6cc4e12ec3a3c62",
+  "candidate_public_commit": "6e491f9dcb875b516266c7b34b1031f8d5779074",
+  "read_only_diagnostic_source_commit": "cabbb5b274b56fcef73855179ddd7a91c5eeac2b",
+  "old_run_before_owner": "53217020192",
+  "new_diagnostic_run": "53218368810",
+  "unmodified_dependencies": [
+    {
+      "path": "source/acceptance_common.py",
+      "git_blob": "c3ea3e42f4854b7b1902dc889da73e6943c64345",
+      "bytes": 6449,
+      "sha256": "bd9a2c8184394bd408d449aedb3f6ebfe49c25fda6e2cf8376663d141abb1543"
+    },
+    {
+      "path": "source/owned_children.py",
+      "git_blob": "2cde49422c1768e83831891ead2dd4c1b86a07a9",
+      "bytes": 5784,
+      "sha256": "bfb4386e590925cd5096677d524639468f72c64ea786cfac0984df577681dba9"
+    }
+  ],
+  "changed_sources": [
+    {
+      "path": "source/control_owner_once.py",
+      "bytes": 17090,
+      "sha256": "fc82e2e71ce254c141663135199cb9d9c52356dd595524043d483b23dbbc109c"
+    },
+    {
+      "path": "source/control_actions_entry.py",
+      "bytes": 10792,
+      "sha256": "470b17484061c81cd4a10511e0b435df1e0cc7554fd4e2b0cc4eefe407521347"
+    },
+    {
+      "path": "source/exact_setup_python_deploy.py",
+      "bytes": 8755,
+      "sha256": "1e392ba1bd6880bda8aa3dd2a77be235bae27e703d84b85a47a21fe3e4f78eaf"
+    }
+  ],
+  "review_snapshot": "96048c070cad4196744ec501db01b6d84d199675",
+  "exact_diff_reconstruction": [
+    {
+      "path": "source/control_owner_once.py",
+      "hunks": 7,
+      "exact_rebuilt": true
+    },
+    {
+      "path": "source/control_actions_entry.py",
+      "hunks": 1,
+      "exact_rebuilt": true
+    },
+    {
+      "path": "source/exact_setup_python_deploy.py",
+      "hunks": 1,
+      "exact_rebuilt": true
+    },
+    {
+      "path": "pft-runtime-held34-v2.yml.template",
+      "hunks": 3,
+      "exact_rebuilt": true
+    }
+  ],
+  "literal_owner_replacements": [
+    {
+      "label": "doc",
+      "before": "\"One Linux-owned invocation of the frozen 24 held controls. SOURCE_ONLY.\"",
+      "after": "\"One Linux-owned invocation of unchanged24 plus raw10 controls. SOURCE_ONLY.\""
+    },
+    {
+      "label": "freeze",
+      "before": "HELD_FREEZE = {\"bytes\": 14364, \"sha256\": \"4158c1280db4dd7e9433384d120c267efc55d7a980503048bc7ae7379d178aa3\"}",
+      "after": "HELD_FREEZE = {\"bytes\": 8687, \"sha256\": \"2fa1004195988d93f40a35f560fd9bccc0bb0823faa32d0c7b06550983fd406f\"}"
+    },
+    {
+      "label": "sourcefreeze",
+      "before": "frozen = loads(read_exact(held_root / \"SOURCE_FREEZE_V1.json\", HELD_FREEZE, io=io))\n    need(len(frozen[\"files\"]) == 60 and frozen[\"controls_executed\"] == 0,",
+      "after": "frozen = loads(read_exact(held_root / \"SOURCE_FREEZE_V2.json\", HELD_FREEZE, io=io))\n    need(frozen[\"schema\"] == \"pft.held-generation-source-freeze.v2\" and\n         len(frozen[\"files\"]) == 48 and frozen[\"controls_executed\"] == 0 and\n         frozen[\"original_control_count\"] == 24 and frozen[\"additional_control_count\"] == 10 and\n         frozen[\"combined_controls\"] == 34,"
+    },
+    {
+      "label": "ownerfreeze",
+      "before": "\"CONTROLS_OWNER_FREEZE_V1.json\"",
+      "after": "\"CONTROLS_OWNER_FREEZE_V2.json\""
+    },
+    {
+      "label": "ownerroster",
+      "before": "need(set(small[\"files\"]) == {\"source/acceptance_common.py\", \"source/owned_children.py\",\n                                \"source/control_owner_once.py\"}, \"OWNER_SOURCE_ROSTER\")",
+      "after": "need(set(small[\"files\"]) == {\"source/acceptance_common.py\", \"source/owned_children.py\",\n                                \"source/control_owner_once.py\", \"source/control_actions_entry.py\",\n                                \"source/exact_setup_python_deploy.py\"}, \"OWNER_SOURCE_ROSTER\")"
+    },
+    {
+      "label": "schema",
+      "before": "\"schema\": \"pft.held24-owned-execution.v1\"",
+      "after": "\"schema\": \"pft.held34-owned-execution.v2\""
+    },
+    {
+      "label": "admissionmode",
+      "before": "admission[\"mode\"] == \"controls24\"",
+      "after": "admission[\"mode\"] == \"controls34\""
+    },
+    {
+      "label": "childentry",
+      "before": "\"controls/check_held_protocol.py\"",
+      "after": "\"controls/check_held_all_v2.py\""
+    },
+    {
+      "label": "resultblock",
+      "before": "                    raw = read_exact(out / \"controls/CONTROLS.json\", cap=262144, io=report[\"io\"])\n                    controls = loads(raw)\n                    detail_raw = read_exact(out / \"controls/DELIVERY_DETAILS.json\", cap=1048576,\n                                            io=report[\"io\"])\n                    logs = read_exact(out / \"logs/controls.stdout\", cap=262144, io=report[\"io\"])\n                    rows = controls[\"controls\"]\n                    need(controls[\"status\"] == \"controls_passed\" and\n                         controls[\"planned\"] == controls[\"passed\"] == len(rows) == 24 and\n                         all(x[\"pass\"] is True for x in rows) and\n                         sum(x[\"returned\"] is True for x in rows) == 15 and\n                         sum(x[\"returned\"] is False for x in rows) == 9 and\n                         all(controls[k] == 0 for k in (\"helper_launches\", \"native_calls\",\n                                                      \"model_calls\", \"geometry_queries\")) and\n                         raw == logs, \"FULL_24_CONTROL_RESULT\")\n                    report.update(control_calls=24, control_returns=15, expected_refusals=9,\n                                  controls=pin(raw), delivery_details=pin(detail_raw),\n                                  stdout_equals_complete_controls=True)",
+      "after": "                    raw = read_exact(out / \"controls/CONTROLS_V2.json\", cap=262144, io=report[\"io\"])\n                    controls = loads(raw)\n                    logs = read_exact(out / \"logs/controls.stdout\", cap=262144, io=report[\"io\"])\n                    old_raw = read_exact(out / \"controls/original24/CONTROLS.json\",\n                                         cap=262144, io=report[\"io\"])\n                    old_logs = read_exact(out / \"controls/original24.stdout\",\n                                          cap=262144, io=report[\"io\"])\n                    detail_raw = read_exact(out / \"controls/original24/DELIVERY_DETAILS.json\",\n                                            cap=1048576, io=report[\"io\"])\n                    new_raw = read_exact(out / \"controls/raw_retention10/RAW_RETENTION_CONTROLS.json\",\n                                         cap=1048576, io=report[\"io\"])\n                    new_logs = read_exact(out / \"controls/raw_retention10.stdout\",\n                                          cap=1048576, io=report[\"io\"])\n                    old, new = loads(old_raw), loads(new_raw)\n                    stages = controls[\"stages\"]\n                    need(controls[\"schema\"] == \"pft.held34-interface-controls.v2\" and\n                         controls[\"status\"] == \"controls_passed\" and\n                         controls[\"planned\"] == controls[\"passed\"] == 34 and\n                         controls[\"original_protocol_and_delivery_controls\"] == 24 and\n                         controls[\"additional_raw_retention_controls\"] == 10 and\n                         controls[\"errors\"] == [] and raw == logs and\n                         len(stages) == 2 and [x[\"name\"] for x in stages] ==\n                             [\"original24\", \"raw_retention10\"] and\n                         all(x[\"returned\"] is True and x[\"return_code\"] == 0 and\n                             x[\"stdout_equals_result\"] is True for x in stages) and\n                         all(controls[k] == 0 for k in (\"helper_launches\", \"native_calls\",\n                                                      \"model_calls\", \"geometry_queries\")),\n                         \"FULL_COMBINED_34_CONTROL_RESULT\")\n                    need(old_raw == old_logs and old[\"status\"] == \"controls_passed\" and\n                         old[\"planned\"] == old[\"passed\"] == len(old[\"controls\"]) == 24 and\n                         all(x[\"pass\"] is True for x in old[\"controls\"]) and\n                         sum(x[\"returned\"] is True for x in old[\"controls\"]) == 15 and\n                         sum(x[\"returned\"] is False for x in old[\"controls\"]) == 9 and\n                         all(old[k] == 0 for k in (\"helper_launches\", \"native_calls\",\n                                                  \"model_calls\", \"geometry_queries\")),\n                         \"FULL_UNCHANGED_24_CONTROL_RESULT\")\n                    expected_names = [\"complete_known_negative_terminal\", \"stdout_overflow\",\n                         \"stdout_partial_write_error\", \"stdin_partial_write_error\",\n                         \"stdin_fsync_error_sticky\", \"cleanup_reported_error\",\n                         \"cleanup_raised_error\", \"output_eof_missing\", \"no_handle_unknown\",\n                         \"raw_inventory_refusal\"]\n                    need(new_raw == new_logs and new[\"status\"] == \"raw_retention_controls_passed\" and\n                         new[\"planned\"] == new[\"passed\"] == len(new[\"controls\"]) == 10 and\n                         [x[\"name\"] for x in new[\"controls\"]] == expected_names and\n                         all(x[\"pass\"] is True and x[\"abort_result\"][\"accepted_queries\"] == 0 and\n                             x[\"abort_result\"][\"retry_allowed\"] is False for x in new[\"controls\"]) and\n                         new[\"errors\"] == [] and new[\"cleanup_double_calls\"] == 10 and\n                         new[\"wait4_observations\"] == 0 and\n                         all(new[k] == 0 for k in (\"process_launches\", \"helper_calls\", \"ELF_calls\",\n                                                  \"model_calls\", \"geometry_queries\")),\n                         \"FULL_ADDITIONAL_RAW_10_RESULT\")\n                    need(stages[0][\"result\"][\"bytes\"] == len(old_raw) and\n                         stages[0][\"result\"][\"sha256\"] == pin(old_raw)[\"sha256\"] and\n                         stages[1][\"result\"][\"bytes\"] == len(new_raw) and\n                         stages[1][\"result\"][\"sha256\"] == pin(new_raw)[\"sha256\"],\n                         \"COMBINED_STAGE_RAW_BINDINGS\")\n                    report.update(control_calls=34, original_control_calls=24,\n                                  original_control_returns=15, original_expected_refusals=9,\n                                  additional_raw_retention_calls=10, additional_abort_returns=10,\n                                  controls=pin(raw), original_controls=pin(old_raw),\n                                  raw_retention_controls=pin(new_raw),\n                                  delivery_details=pin(detail_raw),\n                                  stdout_equals_complete_controls=True)"
+    },
+    {
+      "label": "acceptedcount",
+      "before": "report[\"control_calls\"] == 24",
+      "after": "report[\"control_calls\"] == 34"
+    }
+  ],
+  "workflow_literal_replacements": [
+    {
+      "before": "PFT held generation 24 controls once V1",
+      "after": "PFT held generation unchanged24 and raw10 controls once V2"
+    },
+    {
+      "before": "runtime_weight_held_acceptance_v1",
+      "after": "runtime_weight_held_acceptance_v2"
+    },
+    {
+      "before": "CONTROLS_ACTIONS_ADMISSION.json",
+      "after": "CONTROLS_ACTIONS_ADMISSION_V2.json"
+    },
+    {
+      "before": "pft971240-held24-actions-v1",
+      "after": "pft971240-held34-actions-v2"
+    },
+    {
+      "before": "runtime_weight_held_generation_v1",
+      "after": "runtime_weight_held_generation_v2"
+    },
+    {
+      "before": "Sparse checkout frozen candidate and independent controls owner",
+      "after": "Sparse checkout new controls owner and frozen held V2"
+    },
+    {
+      "before": "Set up the previously admitted official CPython 3.13.18",
+      "after": "Set up fixed official CPython 3.13.18"
+    },
+    {
+      "before": "Run exactly the frozen 24 controls under Linux ownership",
+      "after": "Verify and harden only exact interpreter then run one owned 34-control child"
+    },
+    {
+      "before": "Retain all raw control results and failure prefixes",
+      "after": "Retain complete results and every available early-failure prefix"
+    },
+    {
+      "before": "pft971240-held24-controls-",
+      "after": "pft971240-held34-controls-v2-"
+    },
+    {
+      "before": "          compression-level: 0\n",
+      "after": "          compression-level: 0\n          include-hidden-files: true\n"
+    },
+    {
+      "before": "        run: |\n          \"$PFT_EXACT_PYTHON\" -I -B -S \"$PACKAGE/source/control_actions_entry.py\" \\\n            --admission \"$PACKAGE/CONTROLS_ACTIONS_ADMISSION_V2.json\" \\\n            --admission-sha256 \"$PFT_ADMISSION_SHA\" --freeze-sha256 \"$PFT_FREEZE_SHA\"\n",
+      "after": "        run: |\n          umask 077\n          case \"$GITHUB_RUN_ID\" in ''|*[!0-9]*) exit 2;; esac\n          logdir=\"$RUNNER_TEMP/pft971240-held34-actions-v2-launcher-$GITHUB_RUN_ID\"\n          mkdir -m 700 -- \"$logdir\"\n          printf '%s\\n' 'schema=pft.held34-shell-launch.v2' \\\n            \"run_id=$GITHUB_RUN_ID\" 'retry=false' 'scope=entry-and-owner; no separate scientific invocation' \\\n            > \"$logdir/LAUNCH_INTENT.txt\"\n          set +e\n          \"$PFT_EXACT_PYTHON\" -I -B -S \"$PACKAGE/source/control_actions_entry.py\" \\\n            --admission \"$PACKAGE/CONTROLS_ACTIONS_ADMISSION_V2.json\" \\\n            --admission-sha256 \"$PFT_ADMISSION_SHA\" --freeze-sha256 \"$PFT_FREEZE_SHA\" \\\n            > \"$logdir/entry.stdout\" 2> \"$logdir/entry.stderr\"\n          rc=$?\n          set -e\n          printf '%s\\n' \"$rc\" > \"$logdir/ENTRY_EXIT_CODE.txt\"\n          cat -- \"$logdir/entry.stdout\"\n          cat -- \"$logdir/entry.stderr\" >&2\n          exit \"$rc\"\n"
+    },
+    {
+      "before": "          path: ${{ runner.temp }}/pft971240-held34-actions-v2-${{ github.run_id }}/\n",
+      "after": "          path: |\n            ${{ runner.temp }}/pft971240-held34-actions-v2-${{ github.run_id }}/\n            ${{ runner.temp }}/pft971240-held34-actions-v2-launcher-${{ github.run_id }}/\n"
+    }
+  ],
+  "no_old_namespace_writes": true,
+  "no_reference_updates": true,
+  "byte_operations_only": "UTF8, fixed-source text assembly and exact diff reconstruction, SHA256, Git create/read; no candidate Python compile/import/invocation",
+  "author_executions": {
+    "chmod": 0,
+    "Python": 0,
+    "controls": 0,
+    "owner_exec": 0,
+    "HIA": 0,
+    "ELF": 0,
+    "model": 0,
+    "H_tasks": 0,
+    "CI_dispatch": 0
+  }
+}

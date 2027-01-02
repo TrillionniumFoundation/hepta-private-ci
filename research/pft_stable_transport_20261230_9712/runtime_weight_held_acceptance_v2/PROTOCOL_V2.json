@@ -1,0 +1,224 @@
+{
+  "schema": "pft.held34-actions-deployment-protocol.v2",
+  "status": "SOURCE_ONLY",
+  "admission": {
+    "required": "Root reviews and renders a fresh-only ADMISSION and workflow, then is sole ref writer/dispatcher",
+    "all_authorized_now": false,
+    "old_run_rerun": false,
+    "model152_authorized": false
+  },
+  "upstreams": {
+    "held_v2_tree": "9340ab648072ba3ca6b62beec6cc4e12ec3a3c62",
+    "public_commit_with_held_and_diagnostic": "6e491f9dcb875b516266c7b34b1031f8d5779074",
+    "held_freeze": {
+      "bytes": 8687,
+      "sha256": "2fa1004195988d93f40a35f560fd9bccc0bb0823faa32d0c7b06550983fd406f"
+    },
+    "worker_package_sha256": "49075b81aaa54ed74591090d212dfc4369c3996f5021f236e8117fd93f6cf185",
+    "held_files": 50,
+    "frozen_bound_files": 48,
+    "legacy_actions_source_tree": "fe38c40290e251e76d02e3b5fd876a9199b3e1d9",
+    "legacy_held61_unchanged": true,
+    "old24_control_bodies_unchanged": true
+  },
+  "historical_evidence": {
+    "old_run": "53217020192",
+    "old_job": "164798683067",
+    "old_failure": "REGULAR_FILE_IDENTITY before sole owner exec; 0 controls child/API",
+    "old_individual_stat_attributes": "not retained by old composite guard; not inferred from a later runner",
+    "independent_diagnostic_run": "53218368810",
+    "independent_diagnostic_job": "164802940903",
+    "root_reported_diagnostic_result": {
+      "bytes": 9038,
+      "sha256": "806fa57fe499fe8425dfc363a4969245e4d1b1180454281002273c1a00d67f7d"
+    },
+    "new_runner_observation": "regular/uid1001/euid1001/nlink1/exact17752B; mode0777 solely fails no_group_or_other_write; path/fd/proc pre/post unchanged",
+    "observation_full_raw_review": "Root completed archive7 members and stdout=result; preparation author uses Root's exact observed pin and does not claim a new execution"
+  },
+  "setup_python": {
+    "action": "actions/setup-python@bb5e5575e12eb054fcabfc659449102a2e4d0c9d",
+    "python": "3.13.18",
+    "architecture": "x64",
+    "mirror": "https://raw.githubusercontent.com/actions/python-versions/955bee08215d4a64ebeed41119915bb55c1af231"
+  },
+  "executable_contract": {
+    "path": "/opt/hostedtoolcache/Python/3.13.18/x64/bin/python3.13",
+    "bytes": 17752,
+    "sha256": "5d782b88e6d48cc376d3e4b890539876ccaf7235acb1a265b7880ba471432cba",
+    "uid": 1001
+  },
+  "deployment": {
+    "allowed_modes_before": [
+      "0o777",
+      "0o755"
+    ],
+    "target_mode": "0o755",
+    "maximum_fchmod_calls": 1,
+    "operation": "os.fchmod(opened_fixed_inode_fd, before_mode & ~0o022)",
+    "zero_mutation_case": "exact same path/runtime/owner/hash already0755",
+    "other_modes_or_identity": "refuse, without mutation",
+    "before_required": [
+      "exact Linux/CPython3.13.18/x86_64 and real/effectiveuid1001",
+      "Path(sys.executable).resolve and fixed path resolve equal literal",
+      "regular nlink1 uid1001 exact size; no symlink leaf",
+      "parent directory observations and same parentfd identity",
+      "O_NOFOLLOW leaf FD; path lstat=fstat=/proc/self/exe; exact expected SHA and length",
+      "complete raw17752B and before stat/intention record durably created"
+    ],
+    "after_required": [
+      "same dev/inode/uid/gid/nlink/size/mtime; only mode/ctime allowed to change",
+      "exact0755, final path and /proc agree",
+      "full before/after binary bytes equal and exactSHA again",
+      "all observed parent directory records unchanged; no parent chmod",
+      "unchanged acceptance_common.read_exact(system=True) passes and returns same bytes",
+      "both opened FDs closed before verified outcome"
+    ],
+    "preserved_original_common_reader": {
+      "bytes": 6449,
+      "sha256": "bd9a2c8184394bd408d449aedb3f6ebfe49c25fda6e2cf8376663d141abb1543"
+    },
+    "scientific_file_guards_unchanged": true,
+    "mutation_failure": "No retry or chmod rollback; retain attempted/returned/postcondition and partial files. An attempted mutation without verified postcondition is not treated as successful.",
+    "trust_boundary": "Ephemeral managed GitHub runner + exact setup action/mirror and fixed content pin. Writable ancestor directories remain observable and unchanged; no full OS, dynamic library, stdlib or multi-tenant attestation is claimed."
+  },
+  "execution": {
+    "workflow": "pft-runtime-held34-v2.yml.template",
+    "trigger": "push only new runtime_weight_held_acceptance_v2/CONTROLS_ACTIONS_ADMISSION_V2.json on fixed research branch; attempt1; contents read",
+    "namespace": "pft971240-held34-actions-v2",
+    "steps": [
+      "sparse checkout heldV2 plus thisnew package",
+      "official exactsetup-python",
+      "samePID entry validatesRoot/source/event, durably records exact-interpreter deployment",
+      "one os.execv to frozen owned supervisor, retaining same process CPU accounting",
+      "one Popen controls child runs unchanged24 then raw10 only if24 succeeded",
+      "wait4, strict source/exe afterchecks, fullinventory, completeJSON/stdout checks",
+      "always upload every available raw file including hidden partials"
+    ],
+    "no_scientific_helper_or_ELF_or_model": true,
+    "no_network_in_controls": true,
+    "ownership": "original subreaper/proc/pidfd and ownedchildren module unchanged; no fallback when unavailable",
+    "control_roster": {
+      "old24": {
+        "calls": 24,
+        "normal_returns": 15,
+        "expected_refusals": 9,
+        "source_byte_identical": true
+      },
+      "additional10": {
+        "cases": 10,
+        "expected_abort_returns": 10,
+        "terminal_process_cleanup_doubles": true,
+        "actual_OS_pipe_and_Sink_and_files": true,
+        "helper_launches": 0,
+        "wait4_observations": 0
+      },
+      "combined": {
+        "calls": 34,
+        "single_child": true,
+        "separate_full_stage_result_stdout_stderr": true,
+        "no_repeated_or_hidden_controls": true
+      }
+    }
+  },
+  "limits": {
+    "workflow_minutes": 10,
+    "checkout_minutes": 2,
+    "setup_minutes": 3,
+    "entry_owner_step_minutes": 1,
+    "upload_minutes": 2,
+    "entry": {
+      "main_wall_seconds": 15,
+      "finalization_grace_seconds": 5,
+      "cpu_soft": 5,
+      "cpu_hard": 15,
+      "as_bytes": 536870912,
+      "file_bytes": 4194304,
+      "result_bytes": 262144
+    },
+    "owner": {
+      "affinity_count": 1,
+      "child_as_bytes": 268435456,
+      "cleanup_seconds": 5,
+      "cpu_hard": 15,
+      "cpu_soft": 10,
+      "file_bytes": 4194304,
+      "nice_minimum": 15,
+      "output_bytes": 8388608,
+      "owner_as_bytes": 536870912,
+      "owner_result_bytes": 1048576,
+      "stderr_bytes": 1048576,
+      "stdout_bytes": 262144,
+      "wall_seconds": 20
+    },
+    "aggregate_output_cap_bytes": 25165824,
+    "owner_actual_cap_bytes": 8388608,
+    "entry_fixed_prefix_cap_bytes": 2097152,
+    "cpu_scope": "Entry and owning supervisor share one PID; hard15CPU includes both. Child has its own10/15CPU cap and oneCPU affinity. Owner prefix excludes entry and final selfwrite; real wait4 measures full control child.",
+    "entry_fixed_prefix_constructive_bytes_bound": 1149616,
+    "output_bound_scope": "The fixed entry-prefix file caps imply 1,149,616B; owner8MiB is the unchanged monitored/final-admission directory bound, not a kernel filesystem quota. Oversized or incomplete failed prefixes are never accepted or silently truncated; actual observed size is retained.",
+    "artifact_reservation_bytes": 25165824,
+    "launcher_streams_each_max_bytes": 4194304,
+    "owner_and_entry_recorded_gate_bytes": 10485760,
+    "launcher_scope": "Two shell-captured entry/owner streams are additional to the owner actual directory. Entry and owner apply per-file FSIZE4MiB once main starts; fixed pre-main startup failures are only failure prefixes. Artifact24MiB is a custody reservation, not an OS filesystem quota."
+  },
+  "retention": {
+    "root_prefix": [
+      "ROOT_ACTIONS_ADMISSION.json",
+      "ROOT_ACTIONS_BINDING.json",
+      "PYTHON_EXE_BEFORE.bin",
+      "INTERPRETER_BEFORE.json",
+      "PYTHON_EXE_AFTER.bin",
+      "INTERPRETER_AFTER.json",
+      "INTERPRETER_DEPLOYMENT.json",
+      "CONTROLS_ADMISSION.json",
+      "ENTRY_HANDOFF.json",
+      "ENTRY_FAILURE.json if returned failure"
+    ],
+    "complete_success": "Only ownerexit0 plus whole-childwait4, accepted34 result, source/exe afterchecks and complete collected artifact can be accepted",
+    "early_failure": "New output directory is created before executable read. Every returned entry failure attempts full JSON file and independent stdout. Before-main import/OS/disk/hardlimit failures may leave only workflow logs/partial files.",
+    "handoff_record": "A durable intent at its cutoff, not proof exec reached owner. Only later owner/result/tool state proves owner/child execution.",
+    "raw_control_records": [
+      "controls/CONTROLS_V2.json",
+      "controls/original24/CONTROLS.json",
+      "controls/original24/DELIVERY_DETAILS.json",
+      "controls/raw_retention10/RAW_RETENTION_CONTROLS.json",
+      "two complete stage stdout/stderr plus every case file and failed prefix",
+      "logs/controls.stdout and controls.stderr",
+      "OWNER_RESULT.json"
+    ],
+    "files_stdout": "Owner serializes final report once for identical file/stdout; fallback write failure is reported, not accepted.",
+    "artifacts": "Fixed upload-artifact SHA, always/include-hidden-files:true/30days/compression0; both output and launcher directories. Actual successful collection remains a separate observation.",
+    "no_secret_environment_capture": true,
+    "launcher": {
+      "directory": "RUNNER_TEMP/pft971240-held34-actions-v2-launcher-RUN_ID",
+      "create_only": true,
+      "files": [
+        "LAUNCH_INTENT.txt",
+        "entry.stdout",
+        "entry.stderr",
+        "ENTRY_EXIT_CODE.txt"
+      ],
+      "ordering": "Shell opens both streams before invoking Python; captures exact returned exit code before cat/exit; upload always includes both directories.",
+      "limits": "Main-step timeout1min; no duplicate invocation. Shell/disk failure or a killed shell may leave only a prefix and no exit-code file; not treated as owner/control acceptance."
+    }
+  },
+  "source_work_performed": {
+    "Python_import_AST_compile": 0,
+    "controls": 0,
+    "chmod": 0,
+    "owner_exec": 0,
+    "HIA_ELF_native": 0,
+    "model": 0,
+    "H_calls": 0,
+    "ref_updates": 0,
+    "permitted_metadata": "V8 string/diff/hash and Git blobs/trees/fulltext readback only"
+  },
+  "remaining_after_controls": "Live152/2032 fixture owner is separate and remains SOURCE_ONLY; 34 synthetic/file-interface controls do not prove it.",
+  "directory_guard_evidence": {
+    "unchanged": "acceptance_common.directory requires canonical directory, uid=euid, no group/other write; no directory chmod is added",
+    "old_run": "The old source executes workspace/held-root/temp strict directory guards before its observed executable failure. This establishes prior predicate returns, not saved stat values.",
+    "new_diagnostic": "It verifies its newly created output ownership, but workspace/temp are only resolved and path-bound; their exact current UID/mode are not available.",
+    "future_run": "All original directory guards still run. No cross-run assumption replaces them.",
+    "failure_retention": "Shell create-only launcher files precede Python entry and survive a RUNNER_TEMP predicate refusal if the filesystem remains writable. No directory's mode is changed to make a guard pass. OS/disk permission failure may still leave only workflow logs."
+  }
+}

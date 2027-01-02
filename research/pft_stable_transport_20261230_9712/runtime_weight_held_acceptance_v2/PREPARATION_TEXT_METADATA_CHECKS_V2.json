@@ -1,0 +1,82 @@
+{
+  "schema": "pft.held34-preparation-text-metadata-checks.v2",
+  "scope": "Pure text/byte checks, not control/runtime execution",
+  "count": 18,
+  "checks": [
+    {
+      "name": "common_reader_exact_original",
+      "pass": true
+    },
+    {
+      "name": "owned_module_exact_original",
+      "pass": true
+    },
+    {
+      "name": "one_literal_fchmod_call",
+      "pass": true
+    },
+    {
+      "name": "one_literal_owner_exec",
+      "pass": true
+    },
+    {
+      "name": "one_literal_child_start",
+      "pass": true
+    },
+    {
+      "name": "all_authorization_template_false",
+      "pass": true
+    },
+    {
+      "name": "owner_template_not_authorized",
+      "pass": true
+    },
+    {
+      "name": "source_only_held_v2",
+      "pass": true
+    },
+    {
+      "name": "48_frozen_held_entries",
+      "pass": true
+    },
+    {
+      "name": "four_diff_rebuilds_exact",
+      "pass": true
+    },
+    {
+      "name": "workflow_admission_placeholder_once",
+      "pass": true
+    },
+    {
+      "name": "workflow_freeze_placeholder_once",
+      "pass": true
+    },
+    {
+      "name": "entry_prefix_bound_below_two_MiB",
+      "pass": true
+    },
+    {
+      "name": "aggregate_bound_below_ten_MiB",
+      "pass": true
+    },
+    {
+      "name": "shell_launch_prefix_before_Python_call",
+      "pass": true
+    },
+    {
+      "name": "separate_complete_shell_stream_redirections",
+      "pass": true
+    },
+    {
+      "name": "returned_exit_saved_before_cat_and_exit",
+      "pass": true
+    },
+    {
+      "name": "both_directories_in_always_artifact",
+      "pass": true
+    }
+  ],
+  "Python_import_AST_compile": 0,
+  "chmod": 0,
+  "control_calls": 0
+}
