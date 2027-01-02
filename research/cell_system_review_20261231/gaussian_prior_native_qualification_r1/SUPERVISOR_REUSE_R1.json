@@ -1,0 +1,169 @@
+{
+  "schema": "hepta.prior-migration.supervisor-reuse.r1",
+  "original": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "launch_git": "2e0472dd2450a00726d1904c6b53736742c92c62",
+    "launch_sha256": "726abe54a432a7fa7fccf4d82fd1b39416e5206dfddf2dc909c4e604c77c4206",
+    "common_git": "32881254789739542119229a9a269962ca1e4a1d"
+  },
+  "definition_normalization": "Python AST source segment, then exactly one LF; leading decorators absent",
+  "functions": {
+    "tool": {
+      "bytes": 234,
+      "sha256": "54fa79ae0821426266800944af5b2729c8d47de98b1cac204df8287c75d82155"
+    },
+    "command": {
+      "bytes": 191,
+      "sha256": "a6628714a616fb34ddb5e41171477d8ff145c9d61671a0888dd4f27b2e89e350"
+    },
+    "show": {
+      "bytes": 834,
+      "sha256": "b52cac6b630185f00ff6fff47391a113e90f733c14e86354e8f3aec447535a00"
+    },
+    "usec": {
+      "bytes": 441,
+      "sha256": "8b0193ff4d0a308af165a218b58ecbd90f580c6b56d449aa154c1b95dd24640e"
+    },
+    "identity": {
+      "bytes": 1677,
+      "sha256": "883c79c5b7b3cd468f7bd0b284b3fec9e55852feeafd660cc836c294c3f645a8"
+    },
+    "group_root": {
+      "bytes": 82,
+      "sha256": "2ebeca1431a2ce4f34ec71c995bcdd90c2eb0a2d80d5eec2dfbcf0f11260f075"
+    },
+    "directory_info": {
+      "bytes": 159,
+      "sha256": "d437e243060b701bffe8f9b074a81f0ed094873e2de4e7f0ff36d5964fceb5c4"
+    },
+    "directory_key": {
+      "bytes": 84,
+      "sha256": "62da73cd66a098e850adfe12767448ce295622eca9fefc346a09b2f86b309898"
+    },
+    "capture_original_cgroup": {
+      "bytes": 908,
+      "sha256": "1917a9144819dcca90855855989593a533f1254d7287ad15c43038ec67485f05"
+    },
+    "group_events": {
+      "bytes": 4888,
+      "sha256": "35a8094358c7aa93f00b6e08baa90a0eedfa2bcd4c3732fdaf4ef8d45f1e3d6c"
+    },
+    "group_limits": {
+      "bytes": 241,
+      "sha256": "bf58de329789bbd0640cd0ad8480bf2a800272947b8a4ef05690e063ac049ef8"
+    },
+    "stop_original": {
+      "bytes": 1840,
+      "sha256": "1ae6326e4701ea07d6cf2453251fa95d7fc3dcc418700c877b966a2801bd9125"
+    }
+  },
+  "control_functions": {
+    "run_control": {
+      "bytes": 3687,
+      "sha256": "c541aa23f83b35de42a6f955a5b2f424fa2b0b064327c9388bcd3a2172e28c0e"
+    },
+    "pidfd_ready": {
+      "bytes": 119,
+      "sha256": "9eda3d04569d3f8604f30337ba1cf1b8b41968a34bf7672af241dc47d3de4476"
+    },
+    "limits": {
+      "bytes": 562,
+      "sha256": "7803a4d4f1f82dca98226131dfb5cd2ee0bbc16941f04d2d085a79c5d1d969ea"
+    },
+    "read": {
+      "bytes": 705,
+      "sha256": "d9171d4b5ad467991078284aebfc8e7e545fd6464248a255224427ac66593491"
+    },
+    "read_kernel": {
+      "bytes": 409,
+      "sha256": "1bff60c1608e2f3d668b6251cf4f99ddee1c2dca1ab9c06131b02102ab776fd0"
+    },
+    "write_new": {
+      "bytes": 479,
+      "sha256": "beae650033bd441ccfd6921d88b7d163b31e7300f9449bb70f526b34ae2b8ad3"
+    },
+    "fsync_dir": {
+      "bytes": 154,
+      "sha256": "41abd50d7950c4f7f1849b144e2193ee30212f97ed0391bd597477634e67b406"
+    }
+  },
+  "new_service_parameter_changes": [
+    [
+      "def run_native(protocol, protocol_pin, binding):",
+      "def run_service(stage, protocol, protocol_pin, binding, extra_args=()):"
+    ],
+    [
+      "actions = STATE[\"actions\"]",
+      "actions = STATE[\"actions\"]\n    limits = protocol[\"stages\"][stage]"
+    ],
+    [
+      "\"hepta-fee-act-r3-\" + actions[\"run_id\"] + \"-1\"",
+      "\"hepta-prior-r1-\" + stage + \"-\" + actions[\"run_id\"] + \"-1\""
+    ],
+    [
+      "\"Hepta ACT R3 \" + actions[\"run_id\"] + \" \" + protocol_pin[\"sha256\"]",
+      "\"Hepta prior R1 \" + stage + \" \" + actions[\"run_id\"] + \" \" + protocol_pin[\"sha256\"]"
+    ],
+    [
+      "\"--kill-after=5s\", \"280s\"",
+      "\"--kill-after=5s\", str(limits[\"outer_timeout_seconds\"]) + \"s\""
+    ],
+    [
+      "str(frozen / \"source/run_native_once.py\"), str(frozen),\n                   protocol_pin[\"sha256\"]]",
+      "str(frozen / limits[\"entry\"]), str(frozen),\n                   protocol_pin[\"sha256\"], *extra_args]"
+    ],
+    [
+      "fee-act.actions-native-process-request.r3",
+      "hepta.prior-migration.stage-process-request.r1"
+    ],
+    [
+      "\"operation_key\": protocol[\"operation_key\"]",
+      "\"operation_key\": protocol[\"operation_key\"] + \"-\" + stage"
+    ],
+    [
+      "ORIGINAL_NATIVE_REQUEST_R3.private.json",
+      "ORIGINAL_STAGE_REQUEST_R1.private.json"
+    ],
+    [
+      "\"MemoryMax\": \"2147483648\"",
+      "\"MemoryMax\": str(limits[\"cgroup_memory_bytes\"])"
+    ],
+    [
+      "\"CPUQuota\": \"200%\"",
+      "\"CPUQuota\": \"100%\""
+    ],
+    [
+      "\"RuntimeMaxSec\": \"280\"",
+      "\"RuntimeMaxSec\": str(limits[\"outer_timeout_seconds\"])"
+    ],
+    [
+      "SERVICE_DISPATCH_INTENT_R3.private.json",
+      "SERVICE_DISPATCH_INTENT_R1.private.json"
+    ],
+    [
+      "before[\"MemoryMax\"] == \"2147483648\"",
+      "before[\"MemoryMax\"] == str(limits[\"cgroup_memory_bytes\"])"
+    ],
+    [
+      "usec(before[\"RuntimeMaxUSec\"]) == 280000000",
+      "usec(before[\"RuntimeMaxUSec\"]) == limits[\"outer_timeout_seconds\"] * 1000000"
+    ],
+    [
+      "usec(before[\"CPUQuotaPerSecUSec\"]) == 2000000",
+      "usec(before[\"CPUQuotaPerSecUSec\"]) == 1000000"
+    ],
+    [
+      "{\"memory.max\": \"2147483648\", \"memory.swap.max\": \"0\",\n                \"pids.max\": \"64\", \"cpu.max\": \"200000 100000\"}",
+      "{\"memory.max\": str(limits[\"cgroup_memory_bytes\"]), \"memory.swap.max\": \"0\",\n                \"pids.max\": \"64\", \"cpu.max\": \"100000 100000\"}"
+    ],
+    [
+      "time.monotonic() - started < 290",
+      "time.monotonic() - started < limits[\"outer_timeout_seconds\"] + 10"
+    ],
+    [
+      "SERVICE_CLEANUP_FAILURE_R3.json",
+      "SERVICE_CLEANUP_FAILURE_R1.json"
+    ]
+  ],
+  "new_supervisor_execution": 0
+}

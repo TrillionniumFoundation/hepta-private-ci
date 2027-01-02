@@ -1,0 +1,1442 @@
+{
+  "schema": "hepta.prior-migration.case-recipe-static-audit.r1",
+  "scope": "Read-only audit of frozen R1 control and unchanged R0 recipes/Core; no case generator/reference/HIA/native execution.",
+  "source": {
+    "recipe_git": "381deea3a3ff10b77f0abce5e42390c88727910a",
+    "reference_git": "e87745c4f46a383e3247e156a63a45d0db9d4450",
+    "core_git": "44e83c6b1d1ce78e4edf05e9810537a7901f6cf3",
+    "call_inventory_git": "613891c6c911d4954065b927e5997b1b2aab7fea",
+    "control_manifest_git": "75c23fadeb971b12874a65587109ffbd73c3a89c"
+  },
+  "static_verdict": "No recipe-versus-expected-status mismatch identified; actual reference and native qualification remain unexecuted.",
+  "required_assumptions": [
+    "Original reused RNE/normal division/pairwise helpers implement their declared operations.",
+    "Pinned public native fixtures retain their original admission/provenance; this static review is not a new native replay.",
+    "The future materializer must retain actual return/output before requiring these expected statuses and stop on a mismatch."
+  ],
+  "planned_standard_counts": {
+    "success": 13,
+    "structure": 24,
+    "compatibility": 7,
+    "numeric": 7
+  },
+  "reference_plan": {
+    "evaluations": 51,
+    "word_operator_entries": 46,
+    "early_length_rejections": 5,
+    "success": 13,
+    "rejected": 38,
+    "actual_this_review": 0
+  },
+  "standard_cases": [
+    {
+      "ordinal": 0,
+      "id": "native_seed/identity",
+      "expected_class": "success",
+      "expected_return_hex": "0x000044f0",
+      "expected_return_decimal": 17648,
+      "frame": "native_seed.bin",
+      "mutation": "unchanged model",
+      "expected_ratio_values": [
+        "1"
+      ],
+      "guard_path": "all structural/binding/numeric guards; seed branch iff cursor0; metadata/normalization then publication",
+      "reason": "Fixed original fixture words, legal power-of-two prior edit, unchanged dynamics, nonzero changed tags, generation7->8. Min-mass exponent margins exceed the one-edit factor32 bound. No predicted return is labelled an observed execution.",
+      "provenance": "unchanged already-public native fixture"
+    },
+    {
+      "ordinal": 1,
+      "id": "native_seed/tilt",
+      "expected_class": "success",
+      "expected_return_hex": "0x000044f0",
+      "expected_return_decimal": 17648,
+      "frame": "native_seed.bin",
+      "mutation": "wp even/=2, odd*=2, retag",
+      "expected_ratio_values": [
+        "1/2",
+        "2"
+      ],
+      "guard_path": "all structural/binding/numeric guards; seed branch iff cursor0; metadata/normalization then publication",
+      "reason": "Fixed original fixture words, legal power-of-two prior edit, unchanged dynamics, nonzero changed tags, generation7->8. Min-mass exponent margins exceed the one-edit factor32 bound. No predicted return is labelled an observed execution.",
+      "provenance": "unchanged already-public native fixture"
+    },
+    {
+      "ordinal": 2,
+      "id": "native_seed/quarter",
+      "expected_class": "success",
+      "expected_return_hex": "0x000044f0",
+      "expected_return_decimal": 17648,
+      "frame": "native_seed.bin",
+      "mutation": "all wp/=4, retag",
+      "expected_ratio_values": [
+        "1/4"
+      ],
+      "guard_path": "all structural/binding/numeric guards; seed branch iff cursor0; metadata/normalization then publication",
+      "reason": "Fixed original fixture words, legal power-of-two prior edit, unchanged dynamics, nonzero changed tags, generation7->8. Min-mass exponent margins exceed the one-edit factor32 bound. No predicted return is labelled an observed execution.",
+      "provenance": "unchanged already-public native fixture"
+    },
+    {
+      "ordinal": 3,
+      "id": "native_seed/four",
+      "expected_class": "success",
+      "expected_return_hex": "0x000044f0",
+      "expected_return_decimal": 17648,
+      "frame": "native_seed.bin",
+      "mutation": "all wp*=4, retag",
+      "expected_ratio_values": [
+        "4"
+      ],
+      "guard_path": "all structural/binding/numeric guards; seed branch iff cursor0; metadata/normalization then publication",
+      "reason": "Fixed original fixture words, legal power-of-two prior edit, unchanged dynamics, nonzero changed tags, generation7->8. Min-mass exponent margins exceed the one-edit factor32 bound. No predicted return is labelled an observed execution.",
+      "provenance": "unchanged already-public native fixture"
+    },
+    {
+      "ordinal": 4,
+      "id": "native_t1/identity",
+      "expected_class": "success",
+      "expected_return_hex": "0x000044f0",
+      "expected_return_decimal": 17648,
+      "frame": "native_t1.bin",
+      "mutation": "unchanged model",
+      "expected_ratio_values": [
+        "1"
+      ],
+      "guard_path": "all structural/binding/numeric guards; seed branch iff cursor0; metadata/normalization then publication",
+      "reason": "Fixed original fixture words, legal power-of-two prior edit, unchanged dynamics, nonzero changed tags, generation7->8. Min-mass exponent margins exceed the one-edit factor32 bound. No predicted return is labelled an observed execution.",
+      "provenance": "unchanged already-public native fixture"
+    },
+    {
+      "ordinal": 5,
+      "id": "native_t1/tilt",
+      "expected_class": "success",
+      "expected_return_hex": "0x000044f0",
+      "expected_return_decimal": 17648,
+      "frame": "native_t1.bin",
+      "mutation": "wp even/=2, odd*=2, retag",
+      "expected_ratio_values": [
+        "1/2",
+        "2"
+      ],
+      "guard_path": "all structural/binding/numeric guards; seed branch iff cursor0; metadata/normalization then publication",
+      "reason": "Fixed original fixture words, legal power-of-two prior edit, unchanged dynamics, nonzero changed tags, generation7->8. Min-mass exponent margins exceed the one-edit factor32 bound. No predicted return is labelled an observed execution.",
+      "provenance": "unchanged already-public native fixture"
+    },
+    {
+      "ordinal": 6,
+      "id": "native_t1/quarter",
+      "expected_class": "success",
+      "expected_return_hex": "0x000044f0",
+      "expected_return_decimal": 17648,
+      "frame": "native_t1.bin",
+      "mutation": "all wp/=4, retag",
+      "expected_ratio_values": [
+        "1/4"
+      ],
+      "guard_path": "all structural/binding/numeric guards; seed branch iff cursor0; metadata/normalization then publication",
+      "reason": "Fixed original fixture words, legal power-of-two prior edit, unchanged dynamics, nonzero changed tags, generation7->8. Min-mass exponent margins exceed the one-edit factor32 bound. No predicted return is labelled an observed execution.",
+      "provenance": "unchanged already-public native fixture"
+    },
+    {
+      "ordinal": 7,
+      "id": "native_t1/four",
+      "expected_class": "success",
+      "expected_return_hex": "0x000044f0",
+      "expected_return_decimal": 17648,
+      "frame": "native_t1.bin",
+      "mutation": "all wp*=4, retag",
+      "expected_ratio_values": [
+        "4"
+      ],
+      "guard_path": "all structural/binding/numeric guards; seed branch iff cursor0; metadata/normalization then publication",
+      "reason": "Fixed original fixture words, legal power-of-two prior edit, unchanged dynamics, nonzero changed tags, generation7->8. Min-mass exponent margins exceed the one-edit factor32 bound. No predicted return is labelled an observed execution.",
+      "provenance": "unchanged already-public native fixture"
+    },
+    {
+      "ordinal": 8,
+      "id": "native_t64/identity",
+      "expected_class": "success",
+      "expected_return_hex": "0x000044f0",
+      "expected_return_decimal": 17648,
+      "frame": "native_t64.bin",
+      "mutation": "unchanged model",
+      "expected_ratio_values": [
+        "1"
+      ],
+      "guard_path": "all structural/binding/numeric guards; seed branch iff cursor0; metadata/normalization then publication",
+      "reason": "Fixed original fixture words, legal power-of-two prior edit, unchanged dynamics, nonzero changed tags, generation7->8. Min-mass exponent margins exceed the one-edit factor32 bound. No predicted return is labelled an observed execution.",
+      "provenance": "unchanged already-public native fixture"
+    },
+    {
+      "ordinal": 9,
+      "id": "native_t64/tilt",
+      "expected_class": "success",
+      "expected_return_hex": "0x000044f0",
+      "expected_return_decimal": 17648,
+      "frame": "native_t64.bin",
+      "mutation": "wp even/=2, odd*=2, retag",
+      "expected_ratio_values": [
+        "1/2",
+        "2"
+      ],
+      "guard_path": "all structural/binding/numeric guards; seed branch iff cursor0; metadata/normalization then publication",
+      "reason": "Fixed original fixture words, legal power-of-two prior edit, unchanged dynamics, nonzero changed tags, generation7->8. Min-mass exponent margins exceed the one-edit factor32 bound. No predicted return is labelled an observed execution.",
+      "provenance": "unchanged already-public native fixture"
+    },
+    {
+      "ordinal": 10,
+      "id": "native_t64/quarter",
+      "expected_class": "success",
+      "expected_return_hex": "0x000044f0",
+      "expected_return_decimal": 17648,
+      "frame": "native_t64.bin",
+      "mutation": "all wp/=4, retag",
+      "expected_ratio_values": [
+        "1/4"
+      ],
+      "guard_path": "all structural/binding/numeric guards; seed branch iff cursor0; metadata/normalization then publication",
+      "reason": "Fixed original fixture words, legal power-of-two prior edit, unchanged dynamics, nonzero changed tags, generation7->8. Min-mass exponent margins exceed the one-edit factor32 bound. No predicted return is labelled an observed execution.",
+      "provenance": "unchanged already-public native fixture"
+    },
+    {
+      "ordinal": 11,
+      "id": "native_t64/four",
+      "expected_class": "success",
+      "expected_return_hex": "0x000044f0",
+      "expected_return_decimal": 17648,
+      "frame": "native_t64.bin",
+      "mutation": "all wp*=4, retag",
+      "expected_ratio_values": [
+        "4"
+      ],
+      "guard_path": "all structural/binding/numeric guards; seed branch iff cursor0; metadata/normalization then publication",
+      "reason": "Fixed original fixture words, legal power-of-two prior edit, unchanged dynamics, nonzero changed tags, generation7->8. Min-mass exponent margins exceed the one-edit factor32 bound. No predicted return is labelled an observed execution.",
+      "provenance": "unchanged already-public native fixture"
+    },
+    {
+      "ordinal": 12,
+      "id": "structural_positive_history/tilt",
+      "expected_class": "success",
+      "expected_return_hex": "0x000044f0",
+      "expected_return_decimal": 17648,
+      "frame": "native_t1.bin with two 1089-word halves swapped and history=1",
+      "mutation": "wp even/=2, odd*=2, retag",
+      "expected_ratio_values": [
+        "1/2",
+        "2"
+      ],
+      "guard_path": "all structural/binding/numeric guards; seed branch iff cursor0; metadata/normalization then publication",
+      "reason": "Fixed original fixture words, legal power-of-two prior edit, unchanged dynamics, nonzero changed tags, generation7->8. Min-mass exponent margins exceed the one-edit factor32 bound. No predicted return is labelled an observed execution.",
+      "provenance": "synthetic sign permutation; no new native-history provenance"
+    },
+    {
+      "ordinal": 13,
+      "id": "input_magic",
+      "expected_class": "structure",
+      "expected_return_hex": "0xffffffff",
+      "expected_return_decimal": 4294967295,
+      "mutation": "source[0:8] := zero",
+      "guard_path": "f0 header",
+      "reason": "The fixed magic differs; exact lengths remain unchanged.",
+      "provenance": "synthetic negative control"
+    },
+    {
+      "ordinal": 14,
+      "id": "input_version",
+      "expected_class": "structure",
+      "expected_return_hex": "0xffffffff",
+      "expected_return_decimal": 4294967295,
+      "mutation": "u64 source+8 := 2",
+      "guard_path": "f0 header",
+      "reason": "Version must equal 1.",
+      "provenance": "synthetic negative control"
+    },
+    {
+      "ordinal": 15,
+      "id": "profile",
+      "expected_class": "structure",
+      "expected_return_hex": "0xffffffff",
+      "expected_return_decimal": 4294967295,
+      "mutation": "u64 source+32 := 2",
+      "guard_path": "f0 header",
+      "reason": "Profile must equal 1.",
+      "provenance": "synthetic negative control"
+    },
+    {
+      "ordinal": 16,
+      "id": "reserved40",
+      "expected_class": "structure",
+      "expected_return_hex": "0xffffffff",
+      "expected_return_decimal": 4294967295,
+      "mutation": "u64 source+40 := 1",
+      "guard_path": "f0 header",
+      "reason": "Reserved word must equal 0.",
+      "provenance": "synthetic negative control"
+    },
+    {
+      "ordinal": 17,
+      "id": "reserved48",
+      "expected_class": "structure",
+      "expected_return_hex": "0xffffffff",
+      "expected_return_decimal": 4294967295,
+      "mutation": "u64 source+48 := 1",
+      "guard_path": "f0 header",
+      "reason": "Reserved word must equal 0.",
+      "provenance": "synthetic negative control"
+    },
+    {
+      "ordinal": 18,
+      "id": "reserved56",
+      "expected_class": "structure",
+      "expected_return_hex": "0xffffffff",
+      "expected_return_decimal": 4294967295,
+      "mutation": "u64 source+56 := 1",
+      "guard_path": "f0 header",
+      "reason": "Reserved word must equal 0.",
+      "provenance": "synthetic negative control"
+    },
+    {
+      "ordinal": 19,
+      "id": "old_model_magic",
+      "expected_class": "structure",
+      "expected_return_hex": "0xffffffff",
+      "expected_return_decimal": 4294967295,
+      "mutation": "u64 source+64 := 0",
+      "guard_path": "gp_model_valid(old)",
+      "reason": "Length remains 1712; model magic is wrong.",
+      "provenance": "synthetic negative control"
+    },
+    {
+      "ordinal": 20,
+      "id": "new_model_version",
+      "expected_class": "structure",
+      "expected_return_hex": "0xffffffff",
+      "expected_return_decimal": 4294967295,
+      "mutation": "u64 source+1784 := 2",
+      "guard_path": "gp_model_valid(new)",
+      "reason": "New model version must equal 1.",
+      "provenance": "synthetic negative control"
+    },
+    {
+      "ordinal": 21,
+      "id": "old_weight_zero",
+      "expected_class": "structure",
+      "expected_return_hex": "0xffffffff",
+      "expected_return_decimal": 4294967295,
+      "mutation": "u64 source+(64+1184) := 0",
+      "guard_path": "gp_model_valid(old)",
+      "reason": "Prior-word range is [2^-20,1], so zero fails model admission before mass admission.",
+      "provenance": "synthetic negative control"
+    },
+    {
+      "ordinal": 22,
+      "id": "new_weight_nan",
+      "expected_class": "structure",
+      "expected_return_hex": "0xffffffff",
+      "expected_return_decimal": 4294967295,
+      "mutation": "u64 source+(1776+1184) := 0x7ff8000000000000",
+      "guard_path": "gp_model_valid(new)",
+      "reason": "Unsigned word is outside finite positive prior interval; status is structural model rejection.",
+      "provenance": "synthetic negative control"
+    },
+    {
+      "ordinal": 23,
+      "id": "frame_magic",
+      "expected_class": "structure",
+      "expected_return_hex": "0xffffffff",
+      "expected_return_decimal": 4294967295,
+      "mutation": "u64 source+3488 := 0",
+      "guard_path": "gm_input_valid frame header",
+      "reason": "Frame magic fails before binding/numeric checks.",
+      "provenance": "synthetic negative control"
+    },
+    {
+      "ordinal": 24,
+      "id": "frame_publication",
+      "expected_class": "structure",
+      "expected_return_hex": "0xffffffff",
+      "expected_return_decimal": 4294967295,
+      "mutation": "u64 source+(3488+120) := 0",
+      "guard_path": "gm_input_valid frame header",
+      "reason": "Publication word must equal 1.",
+      "provenance": "synthetic negative control"
+    },
+    {
+      "ordinal": 25,
+      "id": "frame_reserved",
+      "expected_class": "structure",
+      "expected_return_hex": "0xffffffff",
+      "expected_return_decimal": 4294967295,
+      "mutation": "u64 source+(3488+152) := 1",
+      "guard_path": "gm_input_valid frame header",
+      "reason": "Reserved frame word must equal 0.",
+      "provenance": "synthetic negative control"
+    },
+    {
+      "ordinal": 26,
+      "id": "cursor65",
+      "expected_class": "structure",
+      "expected_return_hex": "0xffffffff",
+      "expected_return_decimal": 4294967295,
+      "mutation": "u64 source+(3488+16) := 65",
+      "guard_path": "gm_history_valid and sequence",
+      "reason": "Cursor is outside [0,64]. The existing sequence also differs; both map to structural rejection before floor computation.",
+      "provenance": "synthetic negative control"
+    },
+    {
+      "ordinal": 27,
+      "id": "history_above_cursor",
+      "expected_class": "structure",
+      "expected_return_hex": "0xffffffff",
+      "expected_return_decimal": 4294967295,
+      "mutation": "u64 source+(3488+64) := 2",
+      "guard_path": "gm_history_valid",
+      "reason": "Unchanged cursor is 1; history 2 is not below 2^1.",
+      "provenance": "synthetic negative control"
+    },
+    {
+      "ordinal": 28,
+      "id": "sequence",
+      "expected_class": "structure",
+      "expected_return_hex": "0xffffffff",
+      "expected_return_decimal": 4294967295,
+      "mutation": "u64 source+(3488+80) := 2",
+      "guard_path": "gm_input_valid sequence",
+      "reason": "Unchanged numeric cursor is 1; sequence 2 differs.",
+      "provenance": "synthetic negative control"
+    },
+    {
+      "ordinal": 29,
+      "id": "old_identity_zero",
+      "expected_class": "structure",
+      "expected_return_hex": "0xffffffff",
+      "expected_return_decimal": 4294967295,
+      "mutation": "source[96:128] := 32 zero bytes",
+      "guard_path": "gm_identity_present(old)",
+      "reason": "This is old model's complete tag at offset32; identity-presence fails before the consequent frame/tag mismatch.",
+      "provenance": "synthetic negative control"
+    },
+    {
+      "ordinal": 30,
+      "id": "new_identity_zero",
+      "expected_class": "structure",
+      "expected_return_hex": "0xffffffff",
+      "expected_return_decimal": 4294967295,
+      "mutation": "source[1808:1840] := 32 zero bytes",
+      "guard_path": "gm_identity_present(new)",
+      "reason": "This is new model's complete tag at offset32; all-zero identity is rejected.",
+      "provenance": "synthetic negative control"
+    },
+    {
+      "ordinal": 31,
+      "id": "old_frame_tag",
+      "expected_class": "compatibility",
+      "expected_return_hex": "0xfffffffc",
+      "expected_return_decimal": 4294967292,
+      "mutation": "u64 source+(3488+32) := 0",
+      "guard_path": "gm_input_valid bound",
+      "reason": "Original first tag word is 0x29f63969a7bece6a, so changing it to zero changes the complete tag; the remaining frame header remains legal.",
+      "provenance": "synthetic negative control"
+    },
+    {
+      "ordinal": 32,
+      "id": "same_generation",
+      "expected_class": "compatibility",
+      "expected_return_hex": "0xfffffffc",
+      "expected_return_decimal": 4294967292,
+      "mutation": "u64 source+24 := 7",
+      "guard_path": "gm_input_valid generation",
+      "reason": "Original frame generation is 7; strictly greater is required.",
+      "provenance": "synthetic negative control"
+    },
+    {
+      "ordinal": 33,
+      "id": "rollback_generation",
+      "expected_class": "compatibility",
+      "expected_return_hex": "0xfffffffc",
+      "expected_return_decimal": 4294967292,
+      "mutation": "u64 source+24 := 6",
+      "guard_path": "gm_input_valid generation",
+      "reason": "6 is below original frame generation 7.",
+      "provenance": "synthetic negative control"
+    },
+    {
+      "ordinal": 34,
+      "id": "wrong_prior_sum",
+      "expected_class": "compatibility",
+      "expected_return_hex": "0xfffffffc",
+      "expected_return_decimal": 4294967292,
+      "mutation": "u64 source+(3488+144) := ONE+1",
+      "guard_path": "gm_calculate prior binding",
+      "reason": "ONE+1 is within broad prior numeric range, but differs from original fixture prior sum ONE computed by the unchanged product/tree route.",
+      "provenance": "synthetic negative control"
+    },
+    {
+      "ordinal": 35,
+      "id": "p_dynamics_changed",
+      "expected_class": "compatibility",
+      "expected_return_hex": "0xfffffffc",
+      "expected_return_decimal": 4294967292,
+      "mutation": "swap new p[0,1] and new pneg[0,1] together",
+      "guard_path": "gm_input_valid unchanged dynamics",
+      "reason": "Both node pairs remain individually in domain and complementary; first two p/pneg words are distinct. No sorted-node or tag/content hash check precedes the bytewise dynamics check.",
+      "provenance": "synthetic negative control"
+    },
+    {
+      "ordinal": 36,
+      "id": "h_dynamics_changed",
+      "expected_class": "compatibility",
+      "expected_return_hex": "0xfffffffc",
+      "expected_return_decimal": 4294967292,
+      "mutation": "swap new h[0,1] and new hn[0,1] together",
+      "guard_path": "gm_input_valid unchanged dynamics",
+      "reason": "Both node pairs remain individually in domain and complementary; first two h/hn words are distinct. Bytewise dynamics comparison fails.",
+      "provenance": "synthetic negative control"
+    },
+    {
+      "ordinal": 37,
+      "id": "changed_prior_reuses_tag",
+      "expected_class": "compatibility",
+      "expected_return_hex": "0xfffffffc",
+      "expected_return_decimal": 4294967292,
+      "mutation": "new model tag := old model tag while tilted priors remain",
+      "guard_path": "gm_input_valid tag_consistent",
+      "reason": "Complete models differ and their tag bytes match; nonzero identity admission still passes.",
+      "provenance": "synthetic negative control"
+    },
+    {
+      "ordinal": 38,
+      "id": "mass_zero",
+      "expected_class": "numeric",
+      "expected_return_hex": "0xfffffffd",
+      "expected_return_decimal": 4294967293,
+      "mutation": "first old mass := 0",
+      "guard_path": "gm_input_valid mass range",
+      "reason": "Below the positive original codec floor.",
+      "provenance": "synthetic negative control"
+    },
+    {
+      "ordinal": 39,
+      "id": "mass_nan",
+      "expected_class": "numeric",
+      "expected_return_hex": "0xfffffffd",
+      "expected_return_decimal": 4294967293,
+      "mutation": "first old mass := 0x7ff8000000000000",
+      "guard_path": "gm_input_valid mass range",
+      "reason": "Unsigned word exceeds ONE; rejected before any floating helper.",
+      "provenance": "synthetic negative control"
+    },
+    {
+      "ordinal": 40,
+      "id": "mass_negative",
+      "expected_class": "numeric",
+      "expected_return_hex": "0xfffffffd",
+      "expected_return_decimal": 4294967293,
+      "mutation": "first old mass := 0xbff0000000000000",
+      "guard_path": "gm_input_valid mass range",
+      "reason": "Sign-bit-set unsigned word exceeds ONE; rejected before any floating helper.",
+      "provenance": "synthetic negative control"
+    },
+    {
+      "ordinal": 41,
+      "id": "mass_sum_outside",
+      "expected_class": "numeric",
+      "expected_return_hex": "0xfffffffd",
+      "expected_return_decimal": 4294967293,
+      "mutation": "all 2178 old masses := ONE",
+      "guard_path": "gm_calculate old mass sum",
+      "reason": "Each individual mass is in range, but pairwise sum is exactly 2178 and outside 1 +/- 2^-40.",
+      "provenance": "synthetic negative control"
+    },
+    {
+      "ordinal": 42,
+      "id": "ratio_eighth",
+      "expected_class": "numeric",
+      "expected_return_hex": "0xfffffffd",
+      "expected_return_decimal": 4294967293,
+      "mutation": "all wp exponents -= 3 and retag",
+      "guard_path": "gm_weight ratio",
+      "reason": "All new prior weights remain model-valid and new prior sum is 1/8; normal-domain power-of-two equivariance gives every final rounded ratio exactly 1/8 < 1/4.",
+      "provenance": "synthetic negative control"
+    },
+    {
+      "ordinal": 43,
+      "id": "ratio_eight",
+      "expected_class": "numeric",
+      "expected_return_hex": "0xfffffffd",
+      "expected_return_decimal": 4294967293,
+      "mutation": "all wp exponents += 3 and retag",
+      "guard_path": "gm_weight ratio",
+      "reason": "All new prior weights remain model-valid and new prior sum is 8; normal-domain power-of-two equivariance gives every final rounded ratio exactly 8 > 4.",
+      "provenance": "synthetic negative control"
+    },
+    {
+      "ordinal": 44,
+      "id": "wrong_seed_metadata",
+      "expected_class": "structure",
+      "expected_return_hex": "0xffffffff",
+      "expected_return_decimal": 4294967295,
+      "mutation": "seed conditional word := ONE-1",
+      "guard_path": "gm_input_valid seed check",
+      "reason": "The positive word remains within numeric range, but seed conditional must be exactly ONE; seed forecast remains HALF.",
+      "provenance": "synthetic negative control"
+    },
+    {
+      "ordinal": 45,
+      "id": "weak_codec_input_fails_post_floor",
+      "expected_class": "numeric",
+      "expected_return_hex": "0xfffffffd",
+      "expected_return_decimal": 4294967293,
+      "mutation": "t64 mass0 := 2^-960, other2177 := RN(1/2177); only wp0 /=4 and retag",
+      "guard_path": "gm_normalize post-floor",
+      "reason": "Old pairwise sum stays within codec tolerance, ratios are 1/4 or1. There are 2112 unscaled uniform masses; their rounded sum exceeds1/2. Hence first normalized mass is <=2^-961 <2^-960. It is a synthetic content-only negative, not an authenticated native t64 state.",
+      "provenance": "synthetic negative control"
+    },
+    {
+      "ordinal": 46,
+      "id": "short_input",
+      "expected_class": "structure",
+      "expected_return_hex": "0xffffffff",
+      "expected_return_decimal": 4294967295,
+      "mutation": "source length21071",
+      "guard_path": "f0 exact lengths / reference early length check",
+      "reason": "21071 remains within wrapper cap21073 and fails Core's required21072.",
+      "provenance": "synthetic negative control"
+    },
+    {
+      "ordinal": 47,
+      "id": "long_input",
+      "expected_class": "structure",
+      "expected_return_hex": "0xffffffff",
+      "expected_return_decimal": 4294967295,
+      "mutation": "source length21073",
+      "guard_path": "f0 exact lengths / reference early length check",
+      "reason": "21073 equals wrapper cap and fails Core's required21072.",
+      "provenance": "synthetic negative control"
+    },
+    {
+      "ordinal": 48,
+      "id": "short_output",
+      "expected_class": "structure",
+      "expected_return_hex": "0xffffffff",
+      "expected_return_decimal": 4294967295,
+      "mutation": "output length17647",
+      "guard_path": "f0 exact lengths / reference early length check",
+      "reason": "Within wrapper cap, but one byte below17648.",
+      "provenance": "synthetic negative control"
+    },
+    {
+      "ordinal": 49,
+      "id": "long_output",
+      "expected_class": "structure",
+      "expected_return_hex": "0xffffffff",
+      "expected_return_decimal": 4294967295,
+      "mutation": "output length17649",
+      "guard_path": "f0 exact lengths / reference early length check",
+      "reason": "Within wrapper cap, but one byte above17648.",
+      "provenance": "synthetic negative control"
+    },
+    {
+      "ordinal": 50,
+      "id": "nonempty_workspace",
+      "expected_class": "structure",
+      "expected_return_hex": "0xffffffff",
+      "expected_return_decimal": 4294967295,
+      "mutation": "workspace length1",
+      "guard_path": "f0 exact lengths / reference early length check",
+      "reason": "Within wrapper cap, but work must be zero bytes.",
+      "provenance": "synthetic negative control"
+    }
+  ],
+  "native_inventory": [
+    {
+      "ordinal": 0,
+      "id": "standard/native_seed/identity",
+      "group": "standard",
+      "standard_index": 0,
+      "layout": "disjoint",
+      "expected_class": "success"
+    },
+    {
+      "ordinal": 1,
+      "id": "standard/native_seed/tilt",
+      "group": "standard",
+      "standard_index": 1,
+      "layout": "disjoint",
+      "expected_class": "success"
+    },
+    {
+      "ordinal": 2,
+      "id": "standard/native_seed/quarter",
+      "group": "standard",
+      "standard_index": 2,
+      "layout": "disjoint",
+      "expected_class": "success"
+    },
+    {
+      "ordinal": 3,
+      "id": "standard/native_seed/four",
+      "group": "standard",
+      "standard_index": 3,
+      "layout": "disjoint",
+      "expected_class": "success"
+    },
+    {
+      "ordinal": 4,
+      "id": "standard/native_t1/identity",
+      "group": "standard",
+      "standard_index": 4,
+      "layout": "disjoint",
+      "expected_class": "success"
+    },
+    {
+      "ordinal": 5,
+      "id": "standard/native_t1/tilt",
+      "group": "standard",
+      "standard_index": 5,
+      "layout": "disjoint",
+      "expected_class": "success"
+    },
+    {
+      "ordinal": 6,
+      "id": "standard/native_t1/quarter",
+      "group": "standard",
+      "standard_index": 6,
+      "layout": "disjoint",
+      "expected_class": "success"
+    },
+    {
+      "ordinal": 7,
+      "id": "standard/native_t1/four",
+      "group": "standard",
+      "standard_index": 7,
+      "layout": "disjoint",
+      "expected_class": "success"
+    },
+    {
+      "ordinal": 8,
+      "id": "standard/native_t64/identity",
+      "group": "standard",
+      "standard_index": 8,
+      "layout": "disjoint",
+      "expected_class": "success"
+    },
+    {
+      "ordinal": 9,
+      "id": "standard/native_t64/tilt",
+      "group": "standard",
+      "standard_index": 9,
+      "layout": "disjoint",
+      "expected_class": "success"
+    },
+    {
+      "ordinal": 10,
+      "id": "standard/native_t64/quarter",
+      "group": "standard",
+      "standard_index": 10,
+      "layout": "disjoint",
+      "expected_class": "success"
+    },
+    {
+      "ordinal": 11,
+      "id": "standard/native_t64/four",
+      "group": "standard",
+      "standard_index": 11,
+      "layout": "disjoint",
+      "expected_class": "success"
+    },
+    {
+      "ordinal": 12,
+      "id": "standard/structural_positive_history/tilt",
+      "group": "standard",
+      "standard_index": 12,
+      "layout": "disjoint",
+      "expected_class": "success"
+    },
+    {
+      "ordinal": 13,
+      "id": "standard/input_magic",
+      "group": "standard",
+      "standard_index": 13,
+      "layout": "disjoint",
+      "expected_class": "structure"
+    },
+    {
+      "ordinal": 14,
+      "id": "standard/input_version",
+      "group": "standard",
+      "standard_index": 14,
+      "layout": "disjoint",
+      "expected_class": "structure"
+    },
+    {
+      "ordinal": 15,
+      "id": "standard/profile",
+      "group": "standard",
+      "standard_index": 15,
+      "layout": "disjoint",
+      "expected_class": "structure"
+    },
+    {
+      "ordinal": 16,
+      "id": "standard/reserved40",
+      "group": "standard",
+      "standard_index": 16,
+      "layout": "disjoint",
+      "expected_class": "structure"
+    },
+    {
+      "ordinal": 17,
+      "id": "standard/reserved48",
+      "group": "standard",
+      "standard_index": 17,
+      "layout": "disjoint",
+      "expected_class": "structure"
+    },
+    {
+      "ordinal": 18,
+      "id": "standard/reserved56",
+      "group": "standard",
+      "standard_index": 18,
+      "layout": "disjoint",
+      "expected_class": "structure"
+    },
+    {
+      "ordinal": 19,
+      "id": "standard/old_model_magic",
+      "group": "standard",
+      "standard_index": 19,
+      "layout": "disjoint",
+      "expected_class": "structure"
+    },
+    {
+      "ordinal": 20,
+      "id": "standard/new_model_version",
+      "group": "standard",
+      "standard_index": 20,
+      "layout": "disjoint",
+      "expected_class": "structure"
+    },
+    {
+      "ordinal": 21,
+      "id": "standard/old_weight_zero",
+      "group": "standard",
+      "standard_index": 21,
+      "layout": "disjoint",
+      "expected_class": "structure"
+    },
+    {
+      "ordinal": 22,
+      "id": "standard/new_weight_nan",
+      "group": "standard",
+      "standard_index": 22,
+      "layout": "disjoint",
+      "expected_class": "structure"
+    },
+    {
+      "ordinal": 23,
+      "id": "standard/frame_magic",
+      "group": "standard",
+      "standard_index": 23,
+      "layout": "disjoint",
+      "expected_class": "structure"
+    },
+    {
+      "ordinal": 24,
+      "id": "standard/frame_publication",
+      "group": "standard",
+      "standard_index": 24,
+      "layout": "disjoint",
+      "expected_class": "structure"
+    },
+    {
+      "ordinal": 25,
+      "id": "standard/frame_reserved",
+      "group": "standard",
+      "standard_index": 25,
+      "layout": "disjoint",
+      "expected_class": "structure"
+    },
+    {
+      "ordinal": 26,
+      "id": "standard/cursor65",
+      "group": "standard",
+      "standard_index": 26,
+      "layout": "disjoint",
+      "expected_class": "structure"
+    },
+    {
+      "ordinal": 27,
+      "id": "standard/history_above_cursor",
+      "group": "standard",
+      "standard_index": 27,
+      "layout": "disjoint",
+      "expected_class": "structure"
+    },
+    {
+      "ordinal": 28,
+      "id": "standard/sequence",
+      "group": "standard",
+      "standard_index": 28,
+      "layout": "disjoint",
+      "expected_class": "structure"
+    },
+    {
+      "ordinal": 29,
+      "id": "standard/old_identity_zero",
+      "group": "standard",
+      "standard_index": 29,
+      "layout": "disjoint",
+      "expected_class": "structure"
+    },
+    {
+      "ordinal": 30,
+      "id": "standard/new_identity_zero",
+      "group": "standard",
+      "standard_index": 30,
+      "layout": "disjoint",
+      "expected_class": "structure"
+    },
+    {
+      "ordinal": 31,
+      "id": "standard/old_frame_tag",
+      "group": "standard",
+      "standard_index": 31,
+      "layout": "disjoint",
+      "expected_class": "compatibility"
+    },
+    {
+      "ordinal": 32,
+      "id": "standard/same_generation",
+      "group": "standard",
+      "standard_index": 32,
+      "layout": "disjoint",
+      "expected_class": "compatibility"
+    },
+    {
+      "ordinal": 33,
+      "id": "standard/rollback_generation",
+      "group": "standard",
+      "standard_index": 33,
+      "layout": "disjoint",
+      "expected_class": "compatibility"
+    },
+    {
+      "ordinal": 34,
+      "id": "standard/wrong_prior_sum",
+      "group": "standard",
+      "standard_index": 34,
+      "layout": "disjoint",
+      "expected_class": "compatibility"
+    },
+    {
+      "ordinal": 35,
+      "id": "standard/p_dynamics_changed",
+      "group": "standard",
+      "standard_index": 35,
+      "layout": "disjoint",
+      "expected_class": "compatibility"
+    },
+    {
+      "ordinal": 36,
+      "id": "standard/h_dynamics_changed",
+      "group": "standard",
+      "standard_index": 36,
+      "layout": "disjoint",
+      "expected_class": "compatibility"
+    },
+    {
+      "ordinal": 37,
+      "id": "standard/changed_prior_reuses_tag",
+      "group": "standard",
+      "standard_index": 37,
+      "layout": "disjoint",
+      "expected_class": "compatibility"
+    },
+    {
+      "ordinal": 38,
+      "id": "standard/mass_zero",
+      "group": "standard",
+      "standard_index": 38,
+      "layout": "disjoint",
+      "expected_class": "numeric"
+    },
+    {
+      "ordinal": 39,
+      "id": "standard/mass_nan",
+      "group": "standard",
+      "standard_index": 39,
+      "layout": "disjoint",
+      "expected_class": "numeric"
+    },
+    {
+      "ordinal": 40,
+      "id": "standard/mass_negative",
+      "group": "standard",
+      "standard_index": 40,
+      "layout": "disjoint",
+      "expected_class": "numeric"
+    },
+    {
+      "ordinal": 41,
+      "id": "standard/mass_sum_outside",
+      "group": "standard",
+      "standard_index": 41,
+      "layout": "disjoint",
+      "expected_class": "numeric"
+    },
+    {
+      "ordinal": 42,
+      "id": "standard/ratio_eighth",
+      "group": "standard",
+      "standard_index": 42,
+      "layout": "disjoint",
+      "expected_class": "numeric"
+    },
+    {
+      "ordinal": 43,
+      "id": "standard/ratio_eight",
+      "group": "standard",
+      "standard_index": 43,
+      "layout": "disjoint",
+      "expected_class": "numeric"
+    },
+    {
+      "ordinal": 44,
+      "id": "standard/wrong_seed_metadata",
+      "group": "standard",
+      "standard_index": 44,
+      "layout": "disjoint",
+      "expected_class": "structure"
+    },
+    {
+      "ordinal": 45,
+      "id": "standard/weak_codec_input_fails_post_floor",
+      "group": "standard",
+      "standard_index": 45,
+      "layout": "disjoint",
+      "expected_class": "numeric"
+    },
+    {
+      "ordinal": 46,
+      "id": "standard/short_input",
+      "group": "standard",
+      "standard_index": 46,
+      "layout": "disjoint",
+      "expected_class": "structure"
+    },
+    {
+      "ordinal": 47,
+      "id": "standard/long_input",
+      "group": "standard",
+      "standard_index": 47,
+      "layout": "disjoint",
+      "expected_class": "structure"
+    },
+    {
+      "ordinal": 48,
+      "id": "standard/short_output",
+      "group": "standard",
+      "standard_index": 48,
+      "layout": "disjoint",
+      "expected_class": "structure"
+    },
+    {
+      "ordinal": 49,
+      "id": "standard/long_output",
+      "group": "standard",
+      "standard_index": 49,
+      "layout": "disjoint",
+      "expected_class": "structure"
+    },
+    {
+      "ordinal": 50,
+      "id": "standard/nonempty_workspace",
+      "group": "standard",
+      "standard_index": 50,
+      "layout": "disjoint",
+      "expected_class": "structure"
+    },
+    {
+      "ordinal": 51,
+      "id": "repeat/native_seed/identity",
+      "group": "repeat",
+      "standard_index": 0,
+      "layout": "disjoint",
+      "expected_class": "success"
+    },
+    {
+      "ordinal": 52,
+      "id": "repeat/native_seed/tilt",
+      "group": "repeat",
+      "standard_index": 1,
+      "layout": "disjoint",
+      "expected_class": "success"
+    },
+    {
+      "ordinal": 53,
+      "id": "repeat/native_seed/quarter",
+      "group": "repeat",
+      "standard_index": 2,
+      "layout": "disjoint",
+      "expected_class": "success"
+    },
+    {
+      "ordinal": 54,
+      "id": "repeat/native_seed/four",
+      "group": "repeat",
+      "standard_index": 3,
+      "layout": "disjoint",
+      "expected_class": "success"
+    },
+    {
+      "ordinal": 55,
+      "id": "repeat/native_t1/identity",
+      "group": "repeat",
+      "standard_index": 4,
+      "layout": "disjoint",
+      "expected_class": "success"
+    },
+    {
+      "ordinal": 56,
+      "id": "repeat/native_t1/tilt",
+      "group": "repeat",
+      "standard_index": 5,
+      "layout": "disjoint",
+      "expected_class": "success"
+    },
+    {
+      "ordinal": 57,
+      "id": "repeat/native_t1/quarter",
+      "group": "repeat",
+      "standard_index": 6,
+      "layout": "disjoint",
+      "expected_class": "success"
+    },
+    {
+      "ordinal": 58,
+      "id": "repeat/native_t1/four",
+      "group": "repeat",
+      "standard_index": 7,
+      "layout": "disjoint",
+      "expected_class": "success"
+    },
+    {
+      "ordinal": 59,
+      "id": "repeat/native_t64/identity",
+      "group": "repeat",
+      "standard_index": 8,
+      "layout": "disjoint",
+      "expected_class": "success"
+    },
+    {
+      "ordinal": 60,
+      "id": "repeat/native_t64/tilt",
+      "group": "repeat",
+      "standard_index": 9,
+      "layout": "disjoint",
+      "expected_class": "success"
+    },
+    {
+      "ordinal": 61,
+      "id": "repeat/native_t64/quarter",
+      "group": "repeat",
+      "standard_index": 10,
+      "layout": "disjoint",
+      "expected_class": "success"
+    },
+    {
+      "ordinal": 62,
+      "id": "repeat/native_t64/four",
+      "group": "repeat",
+      "standard_index": 11,
+      "layout": "disjoint",
+      "expected_class": "success"
+    },
+    {
+      "ordinal": 63,
+      "id": "repeat/structural_positive_history/tilt",
+      "group": "repeat",
+      "standard_index": 12,
+      "layout": "disjoint",
+      "expected_class": "success"
+    },
+    {
+      "ordinal": 64,
+      "id": "abi/extent/source",
+      "group": "abi",
+      "standard_index": 5,
+      "layout": "extent",
+      "range": 0,
+      "expected_class": "ABI_refusal"
+    },
+    {
+      "ordinal": 65,
+      "id": "abi/extent/output",
+      "group": "abi",
+      "standard_index": 5,
+      "layout": "extent",
+      "range": 1,
+      "expected_class": "ABI_refusal"
+    },
+    {
+      "ordinal": 66,
+      "id": "abi/extent/workspace",
+      "group": "abi",
+      "standard_index": 5,
+      "layout": "extent",
+      "range": 2,
+      "expected_class": "ABI_refusal"
+    },
+    {
+      "ordinal": 67,
+      "id": "abi/null/source",
+      "group": "abi",
+      "standard_index": 5,
+      "layout": "null",
+      "range": 0,
+      "expected_class": "ABI_refusal"
+    },
+    {
+      "ordinal": 68,
+      "id": "abi/null/output",
+      "group": "abi",
+      "standard_index": 5,
+      "layout": "null",
+      "range": 1,
+      "expected_class": "ABI_refusal"
+    },
+    {
+      "ordinal": 69,
+      "id": "abi/null/workspace",
+      "group": "abi",
+      "standard_index": 5,
+      "layout": "null",
+      "range": 2,
+      "expected_class": "ABI_refusal"
+    },
+    {
+      "ordinal": 70,
+      "id": "abi/overflow/source",
+      "group": "abi",
+      "standard_index": 5,
+      "layout": "overflow",
+      "range": 0,
+      "expected_class": "ABI_refusal"
+    },
+    {
+      "ordinal": 71,
+      "id": "abi/overflow/output",
+      "group": "abi",
+      "standard_index": 5,
+      "layout": "overflow",
+      "range": 1,
+      "expected_class": "ABI_refusal"
+    },
+    {
+      "ordinal": 72,
+      "id": "abi/overflow/workspace",
+      "group": "abi",
+      "standard_index": 5,
+      "layout": "overflow",
+      "range": 2,
+      "expected_class": "ABI_refusal"
+    },
+    {
+      "ordinal": 73,
+      "id": "abi/alias/0_1",
+      "group": "abi",
+      "standard_index": 5,
+      "layout": "alias",
+      "pair": [
+        0,
+        1
+      ],
+      "expected_class": "ABI_refusal"
+    },
+    {
+      "ordinal": 74,
+      "id": "abi/alias/0_2",
+      "group": "abi",
+      "standard_index": 5,
+      "layout": "alias",
+      "pair": [
+        0,
+        2
+      ],
+      "expected_class": "ABI_refusal"
+    },
+    {
+      "ordinal": 75,
+      "id": "abi/alias/1_2",
+      "group": "abi",
+      "standard_index": 5,
+      "layout": "alias",
+      "pair": [
+        1,
+        2
+      ],
+      "expected_class": "ABI_refusal"
+    },
+    {
+      "ordinal": 76,
+      "id": "adjacency/source_output",
+      "group": "adjacency",
+      "standard_index": 5,
+      "layout": "adjacent",
+      "order": "source_output",
+      "expected_class": "success"
+    },
+    {
+      "ordinal": 77,
+      "id": "adjacency/output_source",
+      "group": "adjacency",
+      "standard_index": 5,
+      "layout": "adjacent",
+      "order": "output_source",
+      "expected_class": "success"
+    }
+  ],
+  "planned_native_counts": {
+    "standard": 51,
+    "same_input_repeat": 13,
+    "ABI_refusal": 12,
+    "adjacency": 2,
+    "total": 78,
+    "success": 28,
+    "Core_refusal": 38
+  },
+  "adjacency": [
+    {
+      "ordinal": 76,
+      "id": "adjacency/source_output",
+      "standard_index": 5,
+      "allocation0_bytes": 38784,
+      "allocation1_bytes": 65,
+      "total_backing_bytes": 38849,
+      "source": {
+        "allocation": 0,
+        "offset": 32,
+        "length": 21072,
+        "end_exclusive": 21104
+      },
+      "output": {
+        "allocation": 0,
+        "offset": 21104,
+        "length": 17648,
+        "end_exclusive": 38752
+      },
+      "workspace": {
+        "allocation": 1,
+        "offset": 32,
+        "length": 0
+      },
+      "outer_redzones": [
+        {
+          "allocation": 0,
+          "from": 0,
+          "to_exclusive": 32
+        },
+        {
+          "allocation": 0,
+          "from": 38752,
+          "to_exclusive": 38784
+        },
+        {
+          "allocation": 1,
+          "from": 0,
+          "to_exclusive": 32
+        },
+        {
+          "allocation": 1,
+          "from": 33,
+          "to_exclusive": 65
+        }
+      ],
+      "inner_redzone_between_source_output": false
+    },
+    {
+      "ordinal": 77,
+      "id": "adjacency/output_source",
+      "standard_index": 5,
+      "allocation0_bytes": 38784,
+      "allocation1_bytes": 65,
+      "total_backing_bytes": 38849,
+      "output": {
+        "allocation": 0,
+        "offset": 32,
+        "length": 17648,
+        "end_exclusive": 17680
+      },
+      "source": {
+        "allocation": 0,
+        "offset": 17680,
+        "length": 21072,
+        "end_exclusive": 38752
+      },
+      "workspace": {
+        "allocation": 1,
+        "offset": 32,
+        "length": 0
+      },
+      "outer_redzones": [
+        {
+          "allocation": 0,
+          "from": 0,
+          "to_exclusive": 32
+        },
+        {
+          "allocation": 0,
+          "from": 38752,
+          "to_exclusive": 38784
+        },
+        {
+          "allocation": 1,
+          "from": 0,
+          "to_exclusive": 32
+        },
+        {
+          "allocation": 1,
+          "from": 33,
+          "to_exclusive": 65
+        }
+      ],
+      "inner_redzone_between_source_output": false
+    }
+  ],
+  "abi_guard": {
+    "borrow_cap_per_loan": 21073,
+    "not_per_allocation": true,
+    "extent_length": 21074,
+    "null_literal": "0",
+    "null_length": 1,
+    "overflow_literal": "18446744073709551608",
+    "overflow_length": 16,
+    "alias_pairs": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "alias_workspace_length": 1,
+    "full_backing_cap": 65536,
+    "normal_rejection_all_backing_unchanged": true
+  },
+  "actual_execution": {
+    "case_generator": 0,
+    "word_operator": 0,
+    "compiler": 0,
+    "HIA": 0,
+    "native": 0,
+    "owner": 0,
+    "workflow_dispatch": 0,
+    "ref_changes": 0
+  }
+}
