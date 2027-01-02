@@ -1,0 +1,37 @@
+{
+  "schema": "hepta.information_value.independent_review.v1",
+  "reviewer": "/root/hia_ci_resume",
+  "source_review_only": true,
+  "new_experiment_runs": 0,
+  "proof": {
+    "path": "Cell_Trajectory_Information_Value_20270102_R3_ZH.md",
+    "bytes": 5883,
+    "sha256": "389384097047b939cce6fb23d56430050d2f5f8ae667c29e7125d4223a2a59bc"
+  },
+  "code": {
+    "path": "cell_information_value_reference.py",
+    "bytes": 10261,
+    "sha256": "bb4383e0d26212391679cbe884b941fa07196d43f9da54f22ee9b67859fa462a"
+  },
+  "reviewed_execution_receipt": {
+    "path": "actual001/RECEIPT.json",
+    "sha256": "9419aed1d9138999f65da6739040dbce650df10f987d2f2cd49b52ca02c9ae7a"
+  },
+  "findings": [
+    "R3 resolves the R2 assumption gap: the conditional Gaussian prior is after full pre-observation design information, and x and variance are measurable with respect to that information.",
+    "Single-observation Gaussian posterior, nonnegative stratum Bayes-risk decrease and strictness condition are correct under the stated fixed conditional evaluation distribution.",
+    "The batch covariance identity explicitly requires conditionally jointly Gaussian noise independent of the parameter; concurrent sufficient-statistic merging uses one shared prior, frozen design and independent new exposures.",
+    "The information-coverage bound follows from the positive-definite precision lower bound and Loewner order. It does not establish a user-count-only improvement law.",
+    "All five counterexamples are algebraically correct and distinguish repeated exposure, omitted directions, heterogeneous targets, realized error and positive full cost.",
+    "The reference code uses exact rational arithmetic, independent batch normal equations and prior/noise covariance propagation. Its loops agree with the 64/512/1536/512/64/128 counts in the existing receipt; it does not sample actual users or Gaussian noise.",
+    "The proof retains original adoption/payment/stratified acceptance requirements and explicitly identifies the calculation as classical Gaussian/RLS under fixed representation."
+  ],
+  "limits": [
+    "No new reference-code execution, model call, native build, user experiment, adoption or payment was performed by this review.",
+    "Gaussian homogeneity, fixed representation, independent observations, calibrated noise and frozen evaluation distributions are assumptions; synthetic exact arithmetic does not establish their production validity.",
+    "The RLSEdit paper link is contextual literature and was not independently verified in this source/math review.",
+    "The existing execution receipt was read; the full canonical result file was not independently regenerated."
+  ],
+  "disposition": "passed_after_R3_assumption_clarification",
+  "at_utc": "2027-01-02T16:43:34.400626+00:00"
+}
