@@ -9,10 +9,10 @@
   "original_evidence_commit": "b7ad9a40ca78e1c07017ab4cf2747f00828b4e7a",
   "workflow": {
     "path": ".github/workflows/hepta-drain-fixture-recheck.yml",
-    "bytes": 8544,
-    "lines": 177,
-    "sha256": "eb07916d99050b40d1da13a3fd0df6b7de4ce7c1ddcd8515f5e992752b865f02",
-    "git_blob": "ec962ba2650dc35cbb4b025ec80e3b7c6ce1172a"
+    "bytes": 8669,
+    "lines": 183,
+    "sha256": "5df25fd6b8e633b9d8378b6b56e58fae11f98c487cb95e6ad620488851f3b60a",
+    "git_blob": "9608d1f64828e3b5867b0b57a8ee733fb801c146"
   },
   "fixture": {
     "bytes": 25405,
@@ -88,10 +88,12 @@
       "git_blob": "3301f32b2b426f1e8355c66e3bcfcac044c5e57a"
     }
   ],
-  "static_precheck": "Prettier 3.5.3 (zero diff), YAML BaseLoader, four bash -n blocks, two inline Python ASTs",
+  "static_precheck": "Prettier 3.5.3 (zero diff), YAML BaseLoader, five bash -n blocks, two inline Python ASTs; job.env has no runner context",
   "rust_compiler_or_tests": 0,
   "models_or_device_tasks": 0,
   "ref_moved": false,
   "fixture_concurrent_changes_policy": "retain current main; any changed complete fixture source requires review and a new hash freeze, never overwrite concurrent changes",
-  "large_blob_allowlist_modified": false
+  "large_blob_allowlist_modified": false,
+  "superseded_source_only_commit": "487c7487681ad9338968e7bd3773b7f475c35d1d",
+  "entry_correction": "Set CARGO_TARGET_DIR and DRAIN_EVIDENCE in the first bash step via GITHUB_ENV from RUNNER_TEMP; no runner context in job.env"
 }

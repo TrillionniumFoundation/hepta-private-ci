@@ -37,7 +37,7 @@ learning-artifacts、cell-roles、contracts、intuition、memory-retrieval、typ
 
 ## 证据与限制
 
-证据目录和 Cargo target 均为 runner.temp 下按 run_id/run_attempt 命名的新目录；目录已存在时拒绝。
+证据目录和 Cargo target 均为 RUNNER_TEMP 下按 run_id/run_attempt 命名的新目录；目录已存在时拒绝。最前 Bash step 将这两个路径写入 GITHUB_ENV，job.env 不引用该层不支持的 runner 上下文。
 原执行记录保存完整合并 stdout/stderr 字节、日志摘要、退出码、超时/截断状态、实际 source/head/tree/parents 和前后 clean 状态。
 3300 秒命令期限及原 64 MiB 输出限额仍生效；超限或超时为失败，不计通过。外层 job 60 分钟。
 入口另保存完整被测夹具、13 个直接相关原件的实际字节身份、编译工具版本和新进程的 umask 观测。
