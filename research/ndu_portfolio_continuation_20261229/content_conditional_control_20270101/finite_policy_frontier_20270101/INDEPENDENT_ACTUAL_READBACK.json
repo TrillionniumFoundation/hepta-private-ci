@@ -1,0 +1,1189 @@
+{
+  "cases": [
+    {
+      "jvp_interval": {
+        "lower": "-0.028886753998299204274115887680728747025635093444077656624630545776839843655274109889660733639454",
+        "upper": "-0.028886753998299204274115887680728747025635093444077656624630545776839843655274109889660733639451"
+      },
+      "name": "nonmonotone_child_choice",
+      "selected_witness": {
+        "child": "lower",
+        "root": "evaluate"
+      },
+      "status": "UNIQUE_GLOBAL_BRANCH",
+      "value_interval": {
+        "lower": "-0.419878414959598161241105377209567273762899554368918951921050944859110328848596596820595841790590",
+        "upper": "-0.419878414959598161241105377209567273762899554368918951921050944859110328848596596820595841790587"
+      }
+    },
+    {
+      "jvp_interval": {
+        "lower": "0.5",
+        "upper": "0.5"
+      },
+      "name": "exact_point_tie",
+      "selected_witness": null,
+      "status": "EXACT_POINT_TIE_DIRECTIONAL_MAX",
+      "value_interval": {
+        "lower": "-0.5",
+        "upper": "-0.5"
+      }
+    },
+    {
+      "jvp_interval": {
+        "lower": "-0E-17",
+        "upper": "-0E-17"
+      },
+      "name": "sub_ulp_true_gap",
+      "selected_witness": {
+        "root": "A"
+      },
+      "status": "UNIQUE_GLOBAL_BRANCH",
+      "value_interval": {
+        "lower": "-0.499999999999999986122212192185543244704604148864746093750000000000000000000000000000000000000000",
+        "upper": "-0.499999999999999986122212192185543244704604148864746093750000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "jvp_interval": {
+        "lower": "0.112800423863361981512756872421385769392252355345245897678287667164149330208165206398259993039598",
+        "upper": "0.112800423863361981512756872421385769392252355345245897678287667164149330208165206398259993039599"
+      },
+      "name": "repeated_marks_one_child",
+      "selected_witness": {
+        "child": "A",
+        "root": "evaluate"
+      },
+      "status": "UNIQUE_GLOBAL_BRANCH",
+      "value_interval": {
+        "lower": "-0.320252400289747522528742723016627521781512755420332051728223474658307300177542043437447350184247",
+        "upper": "-0.320252400289747522528742723016627521781512755420332051728223474658307300177542043437447350184246"
+      }
+    },
+    {
+      "jvp_interval": {
+        "lower": "-0.0",
+        "upper": "-0.0"
+      },
+      "name": "shared_decision_key",
+      "selected_witness": null,
+      "status": "EXACT_POINT_TIE_DIRECTIONAL_MAX",
+      "value_interval": {
+        "lower": "-0.25",
+        "upper": "-0.25"
+      }
+    }
+  ],
+  "checks": [
+    {
+      "name": "retained_result_identity",
+      "passed": true
+    },
+    {
+      "name": "retained_freeze_identity",
+      "passed": true
+    },
+    {
+      "name": "science_before_after_equal_to_freeze",
+      "passed": true
+    },
+    {
+      "name": "current_fourteen_sources_still_match",
+      "passed": true
+    },
+    {
+      "name": "external_success_and_reap",
+      "passed": true
+    },
+    {
+      "name": "external_result_identity",
+      "passed": true
+    },
+    {
+      "name": "external_before_after_equal",
+      "passed": true
+    },
+    {
+      "name": "all_predeclared_work_matches",
+      "passed": true
+    },
+    {
+      "name": "zero_unfinished_and_unexpected_failure",
+      "passed": true
+    },
+    {
+      "name": "no_model_native_owner_hia_or_reference_inverse",
+      "passed": true
+    },
+    {
+      "name": "nonmonotone_child_choice/complete",
+      "passed": true
+    },
+    {
+      "name": "nonmonotone_child_choice/fixed@0/original_exact_leaf",
+      "passed": true
+    },
+    {
+      "name": "nonmonotone_child_choice/zero@0/original_exact_leaf",
+      "passed": true
+    },
+    {
+      "name": "nonmonotone_child_choice/negative@0/original_exact_leaf",
+      "passed": true
+    },
+    {
+      "name": "nonmonotone_child_choice/child@0/exact_symbolic_plan",
+      "passed": true
+    },
+    {
+      "name": "nonmonotone_child_choice/child@0/all_children_connected",
+      "passed": true
+    },
+    {
+      "name": "nonmonotone_child_choice/child@0/compatible_witness",
+      "passed": true
+    },
+    {
+      "name": "nonmonotone_child_choice/child@0/observation_indices",
+      "passed": true
+    },
+    {
+      "name": "nonmonotone_child_choice/child@0/original_euler_and_fee_words",
+      "passed": true
+    },
+    {
+      "name": "nonmonotone_child_choice/child@0/net_atom_0",
+      "passed": true
+    },
+    {
+      "name": "nonmonotone_child_choice/child@0/net_atom_1",
+      "passed": true
+    },
+    {
+      "name": "nonmonotone_child_choice/child@0/complete_parent_and_error_gates",
+      "passed": true
+    },
+    {
+      "name": "nonmonotone_child_choice/child@0/shadow_domain",
+      "passed": true
+    },
+    {
+      "name": "nonmonotone_child_choice/child@0/shadow_atom_0",
+      "passed": true
+    },
+    {
+      "name": "nonmonotone_child_choice/child@0/shadow_atom_1",
+      "passed": true
+    },
+    {
+      "name": "nonmonotone_child_choice/child@0/shadow_multiplication_identities",
+      "passed": true
+    },
+    {
+      "name": "nonmonotone_child_choice/child@1/exact_symbolic_plan",
+      "passed": true
+    },
+    {
+      "name": "nonmonotone_child_choice/child@1/all_children_connected",
+      "passed": true
+    },
+    {
+      "name": "nonmonotone_child_choice/child@1/compatible_witness",
+      "passed": true
+    },
+    {
+      "name": "nonmonotone_child_choice/child@1/observation_indices",
+      "passed": true
+    },
+    {
+      "name": "nonmonotone_child_choice/child@1/original_euler_and_fee_words",
+      "passed": true
+    },
+    {
+      "name": "nonmonotone_child_choice/child@1/net_atom_0",
+      "passed": true
+    },
+    {
+      "name": "nonmonotone_child_choice/child@1/net_atom_1",
+      "passed": true
+    },
+    {
+      "name": "nonmonotone_child_choice/child@1/complete_parent_and_error_gates",
+      "passed": true
+    },
+    {
+      "name": "nonmonotone_child_choice/child@1/shadow_domain",
+      "passed": true
+    },
+    {
+      "name": "nonmonotone_child_choice/child@1/shadow_atom_0",
+      "passed": true
+    },
+    {
+      "name": "nonmonotone_child_choice/child@1/shadow_atom_1",
+      "passed": true
+    },
+    {
+      "name": "nonmonotone_child_choice/child@1/shadow_multiplication_identities",
+      "passed": true
+    },
+    {
+      "name": "nonmonotone_child_choice/root@0/exact_symbolic_plan",
+      "passed": true
+    },
+    {
+      "name": "nonmonotone_child_choice/root@0/all_children_connected",
+      "passed": true
+    },
+    {
+      "name": "nonmonotone_child_choice/root@0/compatible_witness",
+      "passed": true
+    },
+    {
+      "name": "nonmonotone_child_choice/root@0/observation_indices",
+      "passed": true
+    },
+    {
+      "name": "nonmonotone_child_choice/root@0/original_euler_and_fee_words",
+      "passed": true
+    },
+    {
+      "name": "nonmonotone_child_choice/root@0/net_atom_0",
+      "passed": true
+    },
+    {
+      "name": "nonmonotone_child_choice/root@0/net_atom_1",
+      "passed": true
+    },
+    {
+      "name": "nonmonotone_child_choice/root@0/complete_parent_and_error_gates",
+      "passed": true
+    },
+    {
+      "name": "nonmonotone_child_choice/root@0/nonlinear_shadow_not_claimed",
+      "passed": true
+    },
+    {
+      "name": "nonmonotone_child_choice/root@1/exact_symbolic_plan",
+      "passed": true
+    },
+    {
+      "name": "nonmonotone_child_choice/root@1/all_children_connected",
+      "passed": true
+    },
+    {
+      "name": "nonmonotone_child_choice/root@1/compatible_witness",
+      "passed": true
+    },
+    {
+      "name": "nonmonotone_child_choice/root@1/observation_indices",
+      "passed": true
+    },
+    {
+      "name": "nonmonotone_child_choice/root@1/original_euler_and_fee_words",
+      "passed": true
+    },
+    {
+      "name": "nonmonotone_child_choice/root@1/net_atom_0",
+      "passed": true
+    },
+    {
+      "name": "nonmonotone_child_choice/root@1/net_atom_1",
+      "passed": true
+    },
+    {
+      "name": "nonmonotone_child_choice/root@1/complete_parent_and_error_gates",
+      "passed": true
+    },
+    {
+      "name": "nonmonotone_child_choice/root@1/nonlinear_shadow_not_claimed",
+      "passed": true
+    },
+    {
+      "name": "nonmonotone_child_choice/possible_active",
+      "passed": true
+    },
+    {
+      "name": "nonmonotone_child_choice/strict_root_selection",
+      "passed": true
+    },
+    {
+      "name": "nonmonotone_child_choice/sqrt481/retained_square_witness",
+      "passed": true
+    },
+    {
+      "name": "nonmonotone_child_choice/sqrt5/retained_square_witness",
+      "passed": true
+    },
+    {
+      "name": "nonmonotone_child_choice/retained_closed_form_bounds",
+      "passed": true
+    },
+    {
+      "name": "nonmonotone_child_choice/positive_exact_gap",
+      "passed": true
+    },
+    {
+      "name": "nonmonotone_child_choice/wide_comparison_hull_no_extra_solve",
+      "passed": true
+    },
+    {
+      "name": "exact_point_tie/complete",
+      "passed": true
+    },
+    {
+      "name": "exact_point_tie/minus@0/original_exact_leaf",
+      "passed": true
+    },
+    {
+      "name": "exact_point_tie/plus@0/original_exact_leaf",
+      "passed": true
+    },
+    {
+      "name": "exact_point_tie/root@0/exact_symbolic_plan",
+      "passed": true
+    },
+    {
+      "name": "exact_point_tie/root@0/all_children_connected",
+      "passed": true
+    },
+    {
+      "name": "exact_point_tie/root@0/compatible_witness",
+      "passed": true
+    },
+    {
+      "name": "exact_point_tie/root@0/observation_indices",
+      "passed": true
+    },
+    {
+      "name": "exact_point_tie/root@0/original_euler_and_fee_words",
+      "passed": true
+    },
+    {
+      "name": "exact_point_tie/root@0/net_atom_0",
+      "passed": true
+    },
+    {
+      "name": "exact_point_tie/root@0/net_atom_1",
+      "passed": true
+    },
+    {
+      "name": "exact_point_tie/root@0/complete_parent_and_error_gates",
+      "passed": true
+    },
+    {
+      "name": "exact_point_tie/root@0/shadow_domain",
+      "passed": true
+    },
+    {
+      "name": "exact_point_tie/root@0/shadow_atom_0",
+      "passed": true
+    },
+    {
+      "name": "exact_point_tie/root@0/shadow_atom_1",
+      "passed": true
+    },
+    {
+      "name": "exact_point_tie/root@0/shadow_multiplication_identities",
+      "passed": true
+    },
+    {
+      "name": "exact_point_tie/root@1/exact_symbolic_plan",
+      "passed": true
+    },
+    {
+      "name": "exact_point_tie/root@1/all_children_connected",
+      "passed": true
+    },
+    {
+      "name": "exact_point_tie/root@1/compatible_witness",
+      "passed": true
+    },
+    {
+      "name": "exact_point_tie/root@1/observation_indices",
+      "passed": true
+    },
+    {
+      "name": "exact_point_tie/root@1/original_euler_and_fee_words",
+      "passed": true
+    },
+    {
+      "name": "exact_point_tie/root@1/net_atom_0",
+      "passed": true
+    },
+    {
+      "name": "exact_point_tie/root@1/net_atom_1",
+      "passed": true
+    },
+    {
+      "name": "exact_point_tie/root@1/complete_parent_and_error_gates",
+      "passed": true
+    },
+    {
+      "name": "exact_point_tie/root@1/shadow_domain",
+      "passed": true
+    },
+    {
+      "name": "exact_point_tie/root@1/shadow_atom_0",
+      "passed": true
+    },
+    {
+      "name": "exact_point_tie/root@1/shadow_atom_1",
+      "passed": true
+    },
+    {
+      "name": "exact_point_tie/root@1/shadow_multiplication_identities",
+      "passed": true
+    },
+    {
+      "name": "exact_point_tie/possible_active",
+      "passed": true
+    },
+    {
+      "name": "exact_point_tie/proved_tie_and_derivative_max",
+      "passed": true
+    },
+    {
+      "name": "sub_ulp_true_gap/complete",
+      "passed": true
+    },
+    {
+      "name": "sub_ulp_true_gap/negative@0/original_exact_leaf",
+      "passed": true
+    },
+    {
+      "name": "sub_ulp_true_gap/zero@0/original_exact_leaf",
+      "passed": true
+    },
+    {
+      "name": "sub_ulp_true_gap/root@0/exact_symbolic_plan",
+      "passed": true
+    },
+    {
+      "name": "sub_ulp_true_gap/root@0/all_children_connected",
+      "passed": true
+    },
+    {
+      "name": "sub_ulp_true_gap/root@0/compatible_witness",
+      "passed": true
+    },
+    {
+      "name": "sub_ulp_true_gap/root@0/observation_indices",
+      "passed": true
+    },
+    {
+      "name": "sub_ulp_true_gap/root@0/original_euler_and_fee_words",
+      "passed": true
+    },
+    {
+      "name": "sub_ulp_true_gap/root@0/net_atom_0",
+      "passed": true
+    },
+    {
+      "name": "sub_ulp_true_gap/root@0/net_atom_1",
+      "passed": true
+    },
+    {
+      "name": "sub_ulp_true_gap/root@0/complete_parent_and_error_gates",
+      "passed": true
+    },
+    {
+      "name": "sub_ulp_true_gap/root@0/shadow_domain",
+      "passed": true
+    },
+    {
+      "name": "sub_ulp_true_gap/root@0/shadow_atom_0",
+      "passed": true
+    },
+    {
+      "name": "sub_ulp_true_gap/root@0/shadow_atom_1",
+      "passed": true
+    },
+    {
+      "name": "sub_ulp_true_gap/root@0/shadow_multiplication_identities",
+      "passed": true
+    },
+    {
+      "name": "sub_ulp_true_gap/root@1/exact_symbolic_plan",
+      "passed": true
+    },
+    {
+      "name": "sub_ulp_true_gap/root@1/all_children_connected",
+      "passed": true
+    },
+    {
+      "name": "sub_ulp_true_gap/root@1/compatible_witness",
+      "passed": true
+    },
+    {
+      "name": "sub_ulp_true_gap/root@1/observation_indices",
+      "passed": true
+    },
+    {
+      "name": "sub_ulp_true_gap/root@1/original_euler_and_fee_words",
+      "passed": true
+    },
+    {
+      "name": "sub_ulp_true_gap/root@1/net_atom_0",
+      "passed": true
+    },
+    {
+      "name": "sub_ulp_true_gap/root@1/net_atom_1",
+      "passed": true
+    },
+    {
+      "name": "sub_ulp_true_gap/root@1/complete_parent_and_error_gates",
+      "passed": true
+    },
+    {
+      "name": "sub_ulp_true_gap/root@1/shadow_domain",
+      "passed": true
+    },
+    {
+      "name": "sub_ulp_true_gap/root@1/shadow_atom_0",
+      "passed": true
+    },
+    {
+      "name": "sub_ulp_true_gap/root@1/shadow_atom_1",
+      "passed": true
+    },
+    {
+      "name": "sub_ulp_true_gap/root@1/shadow_multiplication_identities",
+      "passed": true
+    },
+    {
+      "name": "sub_ulp_true_gap/possible_active",
+      "passed": true
+    },
+    {
+      "name": "sub_ulp_true_gap/strict_root_selection",
+      "passed": true
+    },
+    {
+      "name": "sub_ulp_true_gap/same_point_different_exact_values",
+      "passed": true
+    },
+    {
+      "name": "repeated_marks_one_child/complete",
+      "passed": true
+    },
+    {
+      "name": "repeated_marks_one_child/first@0/original_exact_leaf",
+      "passed": true
+    },
+    {
+      "name": "repeated_marks_one_child/second@0/original_exact_leaf",
+      "passed": true
+    },
+    {
+      "name": "repeated_marks_one_child/child@0/exact_symbolic_plan",
+      "passed": true
+    },
+    {
+      "name": "repeated_marks_one_child/child@0/all_children_connected",
+      "passed": true
+    },
+    {
+      "name": "repeated_marks_one_child/child@0/compatible_witness",
+      "passed": true
+    },
+    {
+      "name": "repeated_marks_one_child/child@0/observation_indices",
+      "passed": true
+    },
+    {
+      "name": "repeated_marks_one_child/child@0/original_euler_and_fee_words",
+      "passed": true
+    },
+    {
+      "name": "repeated_marks_one_child/child@0/net_atom_0",
+      "passed": true
+    },
+    {
+      "name": "repeated_marks_one_child/child@0/net_atom_1",
+      "passed": true
+    },
+    {
+      "name": "repeated_marks_one_child/child@0/complete_parent_and_error_gates",
+      "passed": true
+    },
+    {
+      "name": "repeated_marks_one_child/child@0/shadow_domain",
+      "passed": true
+    },
+    {
+      "name": "repeated_marks_one_child/child@0/shadow_atom_0",
+      "passed": true
+    },
+    {
+      "name": "repeated_marks_one_child/child@0/shadow_atom_1",
+      "passed": true
+    },
+    {
+      "name": "repeated_marks_one_child/child@0/shadow_multiplication_identities",
+      "passed": true
+    },
+    {
+      "name": "repeated_marks_one_child/child@1/exact_symbolic_plan",
+      "passed": true
+    },
+    {
+      "name": "repeated_marks_one_child/child@1/all_children_connected",
+      "passed": true
+    },
+    {
+      "name": "repeated_marks_one_child/child@1/compatible_witness",
+      "passed": true
+    },
+    {
+      "name": "repeated_marks_one_child/child@1/observation_indices",
+      "passed": true
+    },
+    {
+      "name": "repeated_marks_one_child/child@1/original_euler_and_fee_words",
+      "passed": true
+    },
+    {
+      "name": "repeated_marks_one_child/child@1/net_atom_0",
+      "passed": true
+    },
+    {
+      "name": "repeated_marks_one_child/child@1/net_atom_1",
+      "passed": true
+    },
+    {
+      "name": "repeated_marks_one_child/child@1/complete_parent_and_error_gates",
+      "passed": true
+    },
+    {
+      "name": "repeated_marks_one_child/child@1/shadow_domain",
+      "passed": true
+    },
+    {
+      "name": "repeated_marks_one_child/child@1/shadow_atom_0",
+      "passed": true
+    },
+    {
+      "name": "repeated_marks_one_child/child@1/shadow_atom_1",
+      "passed": true
+    },
+    {
+      "name": "repeated_marks_one_child/child@1/shadow_multiplication_identities",
+      "passed": true
+    },
+    {
+      "name": "repeated_marks_one_child/root@0/exact_symbolic_plan",
+      "passed": true
+    },
+    {
+      "name": "repeated_marks_one_child/root@0/all_children_connected",
+      "passed": true
+    },
+    {
+      "name": "repeated_marks_one_child/root@0/compatible_witness",
+      "passed": true
+    },
+    {
+      "name": "repeated_marks_one_child/root@0/observation_indices",
+      "passed": true
+    },
+    {
+      "name": "repeated_marks_one_child/root@0/original_euler_and_fee_words",
+      "passed": true
+    },
+    {
+      "name": "repeated_marks_one_child/root@0/net_atom_0",
+      "passed": true
+    },
+    {
+      "name": "repeated_marks_one_child/root@0/net_atom_1",
+      "passed": true
+    },
+    {
+      "name": "repeated_marks_one_child/root@0/net_atom_2",
+      "passed": true
+    },
+    {
+      "name": "repeated_marks_one_child/root@0/complete_parent_and_error_gates",
+      "passed": true
+    },
+    {
+      "name": "repeated_marks_one_child/root@0/nonlinear_shadow_not_claimed",
+      "passed": true
+    },
+    {
+      "name": "repeated_marks_one_child/root@1/exact_symbolic_plan",
+      "passed": true
+    },
+    {
+      "name": "repeated_marks_one_child/root@1/all_children_connected",
+      "passed": true
+    },
+    {
+      "name": "repeated_marks_one_child/root@1/compatible_witness",
+      "passed": true
+    },
+    {
+      "name": "repeated_marks_one_child/root@1/observation_indices",
+      "passed": true
+    },
+    {
+      "name": "repeated_marks_one_child/root@1/original_euler_and_fee_words",
+      "passed": true
+    },
+    {
+      "name": "repeated_marks_one_child/root@1/net_atom_0",
+      "passed": true
+    },
+    {
+      "name": "repeated_marks_one_child/root@1/net_atom_1",
+      "passed": true
+    },
+    {
+      "name": "repeated_marks_one_child/root@1/net_atom_2",
+      "passed": true
+    },
+    {
+      "name": "repeated_marks_one_child/root@1/complete_parent_and_error_gates",
+      "passed": true
+    },
+    {
+      "name": "repeated_marks_one_child/root@1/nonlinear_shadow_not_claimed",
+      "passed": true
+    },
+    {
+      "name": "repeated_marks_one_child/possible_active",
+      "passed": true
+    },
+    {
+      "name": "repeated_marks_one_child/strict_root_selection",
+      "passed": true
+    },
+    {
+      "name": "repeated_marks_one_child/same_child_random_fee_moments",
+      "passed": true
+    },
+    {
+      "name": "shared_decision_key/complete",
+      "passed": true
+    },
+    {
+      "name": "shared_decision_key/zero@0/original_exact_leaf",
+      "passed": true
+    },
+    {
+      "name": "shared_decision_key/negative@0/original_exact_leaf",
+      "passed": true
+    },
+    {
+      "name": "shared_decision_key/left@0/exact_symbolic_plan",
+      "passed": true
+    },
+    {
+      "name": "shared_decision_key/left@0/all_children_connected",
+      "passed": true
+    },
+    {
+      "name": "shared_decision_key/left@0/compatible_witness",
+      "passed": true
+    },
+    {
+      "name": "shared_decision_key/left@0/observation_indices",
+      "passed": true
+    },
+    {
+      "name": "shared_decision_key/left@0/original_euler_and_fee_words",
+      "passed": true
+    },
+    {
+      "name": "shared_decision_key/left@0/net_atom_0",
+      "passed": true
+    },
+    {
+      "name": "shared_decision_key/left@0/net_atom_1",
+      "passed": true
+    },
+    {
+      "name": "shared_decision_key/left@0/complete_parent_and_error_gates",
+      "passed": true
+    },
+    {
+      "name": "shared_decision_key/left@0/shadow_domain",
+      "passed": true
+    },
+    {
+      "name": "shared_decision_key/left@0/shadow_atom_0",
+      "passed": true
+    },
+    {
+      "name": "shared_decision_key/left@0/shadow_atom_1",
+      "passed": true
+    },
+    {
+      "name": "shared_decision_key/left@0/shadow_multiplication_identities",
+      "passed": true
+    },
+    {
+      "name": "shared_decision_key/left@1/exact_symbolic_plan",
+      "passed": true
+    },
+    {
+      "name": "shared_decision_key/left@1/all_children_connected",
+      "passed": true
+    },
+    {
+      "name": "shared_decision_key/left@1/compatible_witness",
+      "passed": true
+    },
+    {
+      "name": "shared_decision_key/left@1/observation_indices",
+      "passed": true
+    },
+    {
+      "name": "shared_decision_key/left@1/original_euler_and_fee_words",
+      "passed": true
+    },
+    {
+      "name": "shared_decision_key/left@1/net_atom_0",
+      "passed": true
+    },
+    {
+      "name": "shared_decision_key/left@1/net_atom_1",
+      "passed": true
+    },
+    {
+      "name": "shared_decision_key/left@1/complete_parent_and_error_gates",
+      "passed": true
+    },
+    {
+      "name": "shared_decision_key/left@1/shadow_domain",
+      "passed": true
+    },
+    {
+      "name": "shared_decision_key/left@1/shadow_atom_0",
+      "passed": true
+    },
+    {
+      "name": "shared_decision_key/left@1/shadow_atom_1",
+      "passed": true
+    },
+    {
+      "name": "shared_decision_key/left@1/shadow_multiplication_identities",
+      "passed": true
+    },
+    {
+      "name": "shared_decision_key/right@0/exact_symbolic_plan",
+      "passed": true
+    },
+    {
+      "name": "shared_decision_key/right@0/all_children_connected",
+      "passed": true
+    },
+    {
+      "name": "shared_decision_key/right@0/compatible_witness",
+      "passed": true
+    },
+    {
+      "name": "shared_decision_key/right@0/observation_indices",
+      "passed": true
+    },
+    {
+      "name": "shared_decision_key/right@0/original_euler_and_fee_words",
+      "passed": true
+    },
+    {
+      "name": "shared_decision_key/right@0/net_atom_0",
+      "passed": true
+    },
+    {
+      "name": "shared_decision_key/right@0/net_atom_1",
+      "passed": true
+    },
+    {
+      "name": "shared_decision_key/right@0/complete_parent_and_error_gates",
+      "passed": true
+    },
+    {
+      "name": "shared_decision_key/right@0/shadow_domain",
+      "passed": true
+    },
+    {
+      "name": "shared_decision_key/right@0/shadow_atom_0",
+      "passed": true
+    },
+    {
+      "name": "shared_decision_key/right@0/shadow_atom_1",
+      "passed": true
+    },
+    {
+      "name": "shared_decision_key/right@0/shadow_multiplication_identities",
+      "passed": true
+    },
+    {
+      "name": "shared_decision_key/right@1/exact_symbolic_plan",
+      "passed": true
+    },
+    {
+      "name": "shared_decision_key/right@1/all_children_connected",
+      "passed": true
+    },
+    {
+      "name": "shared_decision_key/right@1/compatible_witness",
+      "passed": true
+    },
+    {
+      "name": "shared_decision_key/right@1/observation_indices",
+      "passed": true
+    },
+    {
+      "name": "shared_decision_key/right@1/original_euler_and_fee_words",
+      "passed": true
+    },
+    {
+      "name": "shared_decision_key/right@1/net_atom_0",
+      "passed": true
+    },
+    {
+      "name": "shared_decision_key/right@1/net_atom_1",
+      "passed": true
+    },
+    {
+      "name": "shared_decision_key/right@1/complete_parent_and_error_gates",
+      "passed": true
+    },
+    {
+      "name": "shared_decision_key/right@1/shadow_domain",
+      "passed": true
+    },
+    {
+      "name": "shared_decision_key/right@1/shadow_atom_0",
+      "passed": true
+    },
+    {
+      "name": "shared_decision_key/right@1/shadow_atom_1",
+      "passed": true
+    },
+    {
+      "name": "shared_decision_key/right@1/shadow_multiplication_identities",
+      "passed": true
+    },
+    {
+      "name": "shared_decision_key/root@0/exact_symbolic_plan",
+      "passed": true
+    },
+    {
+      "name": "shared_decision_key/root@0/all_children_connected",
+      "passed": true
+    },
+    {
+      "name": "shared_decision_key/root@0/compatible_witness",
+      "passed": true
+    },
+    {
+      "name": "shared_decision_key/root@0/observation_indices",
+      "passed": true
+    },
+    {
+      "name": "shared_decision_key/root@0/original_euler_and_fee_words",
+      "passed": true
+    },
+    {
+      "name": "shared_decision_key/root@0/net_atom_0",
+      "passed": true
+    },
+    {
+      "name": "shared_decision_key/root@0/net_atom_1",
+      "passed": true
+    },
+    {
+      "name": "shared_decision_key/root@0/complete_parent_and_error_gates",
+      "passed": true
+    },
+    {
+      "name": "shared_decision_key/root@0/shadow_domain",
+      "passed": true
+    },
+    {
+      "name": "shared_decision_key/root@0/shadow_atom_0",
+      "passed": true
+    },
+    {
+      "name": "shared_decision_key/root@0/shadow_atom_1",
+      "passed": true
+    },
+    {
+      "name": "shared_decision_key/root@0/shadow_multiplication_identities",
+      "passed": true
+    },
+    {
+      "name": "shared_decision_key/root@1/exact_symbolic_plan",
+      "passed": true
+    },
+    {
+      "name": "shared_decision_key/root@1/all_children_connected",
+      "passed": true
+    },
+    {
+      "name": "shared_decision_key/root@1/compatible_witness",
+      "passed": true
+    },
+    {
+      "name": "shared_decision_key/root@1/observation_indices",
+      "passed": true
+    },
+    {
+      "name": "shared_decision_key/root@1/original_euler_and_fee_words",
+      "passed": true
+    },
+    {
+      "name": "shared_decision_key/root@1/net_atom_0",
+      "passed": true
+    },
+    {
+      "name": "shared_decision_key/root@1/net_atom_1",
+      "passed": true
+    },
+    {
+      "name": "shared_decision_key/root@1/complete_parent_and_error_gates",
+      "passed": true
+    },
+    {
+      "name": "shared_decision_key/root@1/shadow_domain",
+      "passed": true
+    },
+    {
+      "name": "shared_decision_key/root@1/shadow_atom_0",
+      "passed": true
+    },
+    {
+      "name": "shared_decision_key/root@1/shadow_atom_1",
+      "passed": true
+    },
+    {
+      "name": "shared_decision_key/root@1/shadow_multiplication_identities",
+      "passed": true
+    },
+    {
+      "name": "shared_decision_key/possible_active",
+      "passed": true
+    },
+    {
+      "name": "shared_decision_key/proved_tie_and_derivative_max",
+      "passed": true
+    },
+    {
+      "name": "shared_decision_key/two_conflicts_rejected_without_numeric_work",
+      "passed": true
+    },
+    {
+      "name": "fourteen_original_rational_shadow_chains",
+      "passed": true
+    }
+  ],
+  "new_interval_enclosures": 0,
+  "new_model_calls": 0,
+  "new_point_roots": 0,
+  "new_sqrt_calls": 0,
+  "passed": true,
+  "policy_optimum_scope": "fixed-root precommitment on the declared finite deterministic policy class",
+  "retained_execution_receipt": {
+    "bytes": 5290,
+    "sha256": "297387ac3eef021aec6966788ac5105456316873d6b393e59d0f634d84bf7055"
+  },
+  "retained_inner_seconds": 0.44204162299865857,
+  "retained_outer_seconds": 0.7869589409965556,
+  "retained_result": {
+    "bytes": 458897,
+    "sha256": "c5ee61d9a7fe31c13e5a9c432c194cd57daa26110dc7ad4209e63e98f9ce85ee"
+  },
+  "retained_work": {
+    "caps": {
+      "enclosure_calls": 18,
+      "proposal_calls": 18,
+      "raw_combinations": 20
+    },
+    "interval_backend": {
+      "accepted_node_enclosures": 18,
+      "child_interval_checks": 48,
+      "exp_endpoint_evaluations": 60,
+      "exp_tail_enclosures": 0,
+      "guard_h_evaluations": 18,
+      "guard_jvp_evaluations": 18,
+      "interrupted_node_enclosures": 0,
+      "law_admission_rejections": 0,
+      "law_attempts": 18,
+      "law_completed": 18,
+      "law_interruptions": 0,
+      "law_numeric_failures": 0,
+      "law_seconds": 0.012707468995358795,
+      "log_endpoint_evaluations": 96,
+      "node_call_seconds": 0.07705650899151806,
+      "node_enclosure_attempts": 18,
+      "node_seconds": 0.06395233498187736,
+      "pair_terms": 22,
+      "rational_word_conversions": 296,
+      "rejected_node_enclosures": 0,
+      "same_child_cancellations": 16,
+      "sqrt_endpoint_evaluations": 14,
+      "square_enclosures": 22,
+      "zero_probability_pair_visits": 11
+    },
+    "point_backend": {
+      "accepted_roots": 18,
+      "call_seconds": 0.06659823897643946,
+      "exact_moment_atoms": 38,
+      "exp_endpoint_evaluations": 60,
+      "exp_tail_enclosures": 0,
+      "guard_h_evaluations": 18,
+      "guard_jvp_evaluations": 18,
+      "log_endpoint_evaluations": 96,
+      "proposal_exp_evaluations": 0,
+      "proposal_iterations": 0,
+      "proposal_log_evaluations": 18,
+      "proposal_near_zero_approximations": 0,
+      "proposal_residual_evaluations": 0,
+      "proposal_tail_approximations": 0,
+      "rational_word_conversions": 308,
+      "rejected_roots": 0,
+      "root_attempts": 18,
+      "root_seconds": 0.05872930800251197,
+      "sqrt_endpoint_evaluations": 14
+    },
+    "policy": {
+      "accepted_candidates": 18,
+      "admission_attempts": 5,
+      "admission_seconds": 0.007015751019935124,
+      "admission_word_conversions": 214,
+      "admitted_instances": 5,
+      "child_midpoint_conversions": 48,
+      "compatible_candidate_plans": 18,
+      "declined_value_shadows": 4,
+      "enclosure_requests": 18,
+      "evaluation_seconds": 0.18057007101015188,
+      "exact_shadow_containment_checks": 28,
+      "exact_tangent_shadows": 14,
+      "exact_value_shadows": 14,
+      "incompatible_combinations": 2,
+      "leaf_plans": 11,
+      "planning_seconds": 0.007821735984180123,
+      "proposal_requests": 18,
+      "rational_leaf_checks": 22,
+      "rational_square_witnesses": 2,
+      "raw_combinations": 20,
+      "root_selection_calls": 6,
+      "selection_seconds": 0.0014955920050852,
+      "shadow_atom_terms": 28,
+      "shadow_attempts": 18,
+      "shadow_seconds": 0.015824364993022755,
+      "shadow_word_conversions": 236,
+      "structural_actions": 15,
+      "structural_nodes": 20,
+      "witness_assignment_checks": 32
+    },
+    "reserved_roots": 18,
+    "unfinished_point_root_attempts": 0
+  },
+  "schema": "hepta.finite-policy-frontier.independent-readback.v1",
+  "scope": "read-only original certificates, Fraction identities, containment, hashes; no candidate import",
+  "source_freeze_sha256": "16da8b169173013069a61bad8d5ceeebc994ae9f78fc6fbdcc2e574c441ec654"
+}
