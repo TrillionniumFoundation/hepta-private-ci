@@ -1064,15 +1064,15 @@ D5→Gaussian R3 保存七份完整模型及量化映射核验，尚未建立这
 
 权威定义见 [cell_role.rs](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/8403ecd72bcc57559ac3b1a6cea24184d46dd1c1/codex-rs/hepta-neuron/src/cell_role.rs)、[types/cell_role.rs](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/8403ecd72bcc57559ac3b1a6cea24184d46dd1c1/codex-rs/hepta-types/src/cell_role.rs) 与 [cell_mixed.rs](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/8403ecd72bcc57559ac3b1a6cea24184d46dd1c1/codex-rs/hepta-neuron/src/cell_mixed.rs)。七 family、十一 role、十七绑定与五种数值核版本是不同维度。
 
-| Family | 固定归属 role | 当前核心实现 | 能力限制 |
-|---|---|---|---|
-| Perception | Representation | shared encoder 单次驱动/共享不可变 feature、learned-role state owner | 尚不证明通用自然模态能力和普通任务采用 |
-| Memory | MemoryRead | HMCELL3 两层 int16 hard-tanh/readout、真实加载、shared-terminal 生命周期/历史恢复 | 检索模型不等于预测模型；HMCELL3 明确 prediction=0 |
-| Prediction | Predictor | Temporal V1/V2、双传感器四相 PhaseBelief、Gaussian 原生研究 | Gaussian 数值 frame 不自动等同 Cell checkpoint 或生产采用 |
-| Control | Value、Decision、Planner、Router | typed role、native router、置信度/间隔 abstain、选中 child 路由 | Planner 名称不证明已有合格规划模型；局部预算不等于总成本 |
-| Action | ActionProposal | proposal 与原 effect owner 的权限边界、持久决策合同 | proposal 不授予执行权限，也不证明外部动作完成 |
-| Verification | Evaluator | 独立 evidence owner、评价 profile、artifact/阶段核验 | 身份或摘要一致不能替代风险校准与客观结果 |
-| Learning | Plasticity | three-factor、受保护编辑面、row-QR、真实 producer 与 Cell-history source | 当前 action eligibility 有 Sparse 类型边界；多核信用与真实采用另验 |
+| Family       | 固定归属 role                    | 当前核心实现                                                                      | 能力限制                                                           |
+| ------------ | -------------------------------- | --------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
+| Perception   | Representation                   | shared encoder 单次驱动/共享不可变 feature、learned-role state owner              | 尚不证明通用自然模态能力和普通任务采用                             |
+| Memory       | MemoryRead                       | HMCELL3 两层 int16 hard-tanh/readout、真实加载、shared-terminal 生命周期/历史恢复 | 检索模型不等于预测模型；HMCELL3 明确 prediction=0                  |
+| Prediction   | Predictor                        | Temporal V1/V2、双传感器四相 PhaseBelief、Gaussian 原生研究                       | Gaussian 数值 frame 不自动等同 Cell checkpoint 或生产采用          |
+| Control      | Value、Decision、Planner、Router | typed role、native router、置信度/间隔 abstain、选中 child 路由                   | Planner 名称不证明已有合格规划模型；局部预算不等于总成本           |
+| Action       | ActionProposal                   | proposal 与原 effect owner 的权限边界、持久决策合同                               | proposal 不授予执行权限，也不证明外部动作完成                      |
+| Verification | Evaluator                        | 独立 evidence owner、评价 profile、artifact/阶段核验                              | 身份或摘要一致不能替代风险校准与客观结果                           |
+| Learning     | Plasticity                       | three-factor、受保护编辑面、row-QR、真实 producer 与 Cell-history source          | 当前 action eligibility 有 Sparse 类型边界；多核信用与真实采用另验 |
 
 每个 family 还允许同一个 Communication role，因此是十个固定归属 role 加一个 Communication，共十七种组合。Communication 进入 definition 身份，不是回放中可改变 family 的通配符；role/capability 本身不授予外部权限。
 
@@ -1090,17 +1090,17 @@ D5→Gaussian R3 保存七份完整模型及量化映射核验，尚未建立这
 
 下表是工程提案，复用 CellDefinition、CellKernel、owner 和 artifact 合同；不是声明仓库已存在完整 StemV2 实现。
 
-| 协议面 | 必须冻结或持久化的内容 | 目的 |
-|---|---|---|
-| 身份与谱系 | Cell、family/role、generation、parent、scope、kernel/runtime、bundle、schema | 可追溯版本；拒绝同标签不同内容 |
-| 快状态 | 稀疏活动、连续迹、队列、指定 clock epoch | 事件驱动计算和实际延迟回放 |
-| 中速状态 | posterior、context、工作记忆、typed eligibility | 区分观察更新、forecast 和信用计算 |
-| 慢状态 | 不可变权重、局部 adapter、学习规则/超参数版本 | 经独立评价、选择和新 run 切换实现跨任务学习 |
-| 任务状态 | 持久目标选择、离散步骤、约束与原目标版本 | 不随物理时间自动衰减；局部goal位不替代用户目标和完整NDU契约 |
-| 精确事实 | 原事件、动作、工具结果、来源、撤销/删除事实 | 保真与因果追溯，不用衰减状态替代事实 |
-| 端口与权限 | typed observation/proposal/measurement、source admission、原 effect owner | 分别核验计算结果与执行授权 |
-| 资源与目标 | 原 objective、预算预留、真实费用、风险域、未来使用计划 | 检验局部改进是否提高系统净收益 |
-| 生命周期 | checkpoint、migration、shadow、selection、fence、cutover、rollback floor | 分化/结构变化可恢复 |
+| 协议面     | 必须冻结或持久化的内容                                                       | 目的                                                        |
+| ---------- | ---------------------------------------------------------------------------- | ----------------------------------------------------------- |
+| 身份与谱系 | Cell、family/role、generation、parent、scope、kernel/runtime、bundle、schema | 可追溯版本；拒绝同标签不同内容                              |
+| 快状态     | 稀疏活动、连续迹、队列、指定 clock epoch                                     | 事件驱动计算和实际延迟回放                                  |
+| 中速状态   | posterior、context、工作记忆、typed eligibility                              | 区分观察更新、forecast 和信用计算                           |
+| 慢状态     | 不可变权重、局部 adapter、学习规则/超参数版本                                | 经独立评价、选择和新 run 切换实现跨任务学习                 |
+| 任务状态   | 持久目标选择、离散步骤、约束与原目标版本                                     | 不随物理时间自动衰减；局部goal位不替代用户目标和完整NDU契约 |
+| 精确事实   | 原事件、动作、工具结果、来源、撤销/删除事实                                  | 保真与因果追溯，不用衰减状态替代事实                        |
+| 端口与权限 | typed observation/proposal/measurement、source admission、原 effect owner    | 分别核验计算结果与执行授权                                  |
+| 资源与目标 | 原 objective、预算预留、真实费用、风险域、未来使用计划                       | 检验局部改进是否提高系统净收益                              |
+| 生命周期   | checkpoint、migration、shadow、selection、fence、cutover、rollback floor     | 分化/结构变化可恢复                                         |
 
 时钟区分任务事件时刻、宿主到达/执行测量、数值核 clock epoch 与逻辑提交顺序。迟到事件、同刻观察、重开 run 和重启，不能通过重置 deadline 或改写原时间消除。连续核分别建模时间步误差与时钟漂移；离散 facts/program 保留原语义。
 
@@ -1132,18 +1132,18 @@ Circuit V2 写入时间倒退边界已通过三文件小修复处理，并发布
 
 下表提取已核对原文的有限结论；“Hepta 方向”均为工程假设，论文没有证明 Hepta 的整体性能或 RSI。更完整的机制/外推边界见 [CELL_NEUROSCIENCE_EVIDENCE_20270101_ZH.md](../research/cell_system_review_20261231/CELL_NEUROSCIENCE_EVIDENCE_20270101_ZH.md)。
 
-| 原始研究 | 原文支持的有限结论 | Hepta 方向与必要对照 |
-|---|---|---|
-| [连续细胞分化，Nature 2025](https://www.nature.com/articles/s41586-025-09644-1) | 小鼠视觉皮层精细类型在发育不同阶段继续出现 | 版本化分化/谱系；固定类型库对照任务分化，不能照搬生物类型数量 |
-| [共享神经子空间，Nature](https://www.nature.com/articles/s41586-025-09805-2) | 猴组合任务复用感觉/运动子空间，并按任务 belief 调用 | shared encoder + adapter/router；对照独立编码器、固定路由和等参数预算 |
-| [BrainTrace，Nature Communications 2026](https://www.nature.com/articles/s41467-026-68453-w) | 结构化 SNN 动力学、在线 eligibility 与编译工具降低在线学习内存 | 为指定核推导 typed eligibility；比较梯度误差、峰值内存和延迟，不宣称任意核自动适用 |
-| [GLE，Nature Communications](https://www.nature.com/articles/s41467-025-66666-z) | 局部能量导出连续动力学与时空信用在线近似，区分回顾/前瞻算子 | 测多时标状态、局部误差与离散化偏差；预测信号不能成为未来事实 |
-| [可塑性损失，Nature 2024](https://www.nature.com/articles/s41586-024-07711-7) | 所研究持续学习设置中会出现学习能力衰退；少量低使用单元更新是其方法之一 | 长期适应/保持评价；对照冻结、随机重置和受保护更新，不只看早期 loss |
-| [树突向量教学信号，Nature 2026](https://www.nature.com/articles/s41586-026-10190-7) | BCI 中观察到与细胞任务作用相关的带符号树突信号及学习关联，机制仍有开放问题 | 角色特异信号对照标量广播；置乱/错时/无反馈对照，不宣称证明完整反向传播 |
-| [星形胶质调节，Nature Neuroscience 2025](https://www.nature.com/articles/s41593-025-02072-4) | 小鼠运动学习中，星形胶质 Ca²⁺ 限制重复树突活动并保护特定突触增强 | 慢速更新配额/重复经验抑制；测遗忘、恢复与新技能速度，不直接复制生物变量 |
-| [抑制可塑性与 replay，Nature Neuroscience 2024](https://www.nature.com/articles/s41593-024-01745-w) | 模型与实验支持抑制机制参与 replay 选择和泛化 | 对照原样/随机/优先/抑制重复 replay，同时保留原经验来源 |
-| [PLATE，ICML 2026](https://proceedings.mlr.press/v306/cosentino26a.html) | 从预训练权重构造受保护低秩更新族，权衡可塑性与保持 | protected edit/row-QR 对照固定 B、Q 的低秩 adapter；保护性质须与实际表示/分布绑定 |
-| [Experience faithfulness，ICML 2026](https://proceedings.mlr.press/v306/zhao26aw.html) | 受控干预发现所测 agent 对原始/压缩经验依赖不同，压缩经验可能被忽略或误读 | 删除/替换/置乱经验，验证 artifact 是否因果改变行动；写日志或摘要不等于学习 |
+| 原始研究                                                                                            | 原文支持的有限结论                                                         | Hepta 方向与必要对照                                                               |
+| --------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| [连续细胞分化，Nature 2025](https://www.nature.com/articles/s41586-025-09644-1)                     | 小鼠视觉皮层精细类型在发育不同阶段继续出现                                 | 版本化分化/谱系；固定类型库对照任务分化，不能照搬生物类型数量                      |
+| [共享神经子空间，Nature](https://www.nature.com/articles/s41586-025-09805-2)                        | 猴组合任务复用感觉/运动子空间，并按任务 belief 调用                        | shared encoder + adapter/router；对照独立编码器、固定路由和等参数预算              |
+| [BrainTrace，Nature Communications 2026](https://www.nature.com/articles/s41467-026-68453-w)        | 结构化 SNN 动力学、在线 eligibility 与编译工具降低在线学习内存             | 为指定核推导 typed eligibility；比较梯度误差、峰值内存和延迟，不宣称任意核自动适用 |
+| [GLE，Nature Communications](https://www.nature.com/articles/s41467-025-66666-z)                    | 局部能量导出连续动力学与时空信用在线近似，区分回顾/前瞻算子                | 测多时标状态、局部误差与离散化偏差；预测信号不能成为未来事实                       |
+| [可塑性损失，Nature 2024](https://www.nature.com/articles/s41586-024-07711-7)                       | 所研究持续学习设置中会出现学习能力衰退；少量低使用单元更新是其方法之一     | 长期适应/保持评价；对照冻结、随机重置和受保护更新，不只看早期 loss                 |
+| [树突向量教学信号，Nature 2026](https://www.nature.com/articles/s41586-026-10190-7)                 | BCI 中观察到与细胞任务作用相关的带符号树突信号及学习关联，机制仍有开放问题 | 角色特异信号对照标量广播；置乱/错时/无反馈对照，不宣称证明完整反向传播             |
+| [星形胶质调节，Nature Neuroscience 2025](https://www.nature.com/articles/s41593-025-02072-4)        | 小鼠运动学习中，星形胶质 Ca²⁺ 限制重复树突活动并保护特定突触增强           | 慢速更新配额/重复经验抑制；测遗忘、恢复与新技能速度，不直接复制生物变量            |
+| [抑制可塑性与 replay，Nature Neuroscience 2024](https://www.nature.com/articles/s41593-024-01745-w) | 模型与实验支持抑制机制参与 replay 选择和泛化                               | 对照原样/随机/优先/抑制重复 replay，同时保留原经验来源                             |
+| [PLATE，ICML 2026](https://proceedings.mlr.press/v306/cosentino26a.html)                            | 从预训练权重构造受保护低秩更新族，权衡可塑性与保持                         | protected edit/row-QR 对照固定 B、Q 的低秩 adapter；保护性质须与实际表示/分布绑定  |
+| [Experience faithfulness，ICML 2026](https://proceedings.mlr.press/v306/zhao26aw.html)              | 受控干预发现所测 agent 对原始/压缩经验依赖不同，压缩经验可能被忽略或误读   | 删除/替换/置乱经验，验证 artifact 是否因果改变行动；写日志或摘要不等于学习         |
 
 这些结果支持多时标、局部信用、复用表示、受保护更新、选择性 replay 作为候选机制。它们来自不同物种、模型和任务，不能拼成已经证明正确的统一 AI 理论。每轮只改一个主要机制或使用预先声明的因子设计，保留强非仿生基线。
 
@@ -1199,11 +1199,11 @@ Q16 基线可能有量化 regret；恒等式变为 `E_P log(W_c/W_b)=KL(P‖Q_b)
 
 原实验控制96候选中“接受且错误排除”的联合事件，概率上界为1/40。在对应同时覆盖事件上，对所有合法因果行为表，完整路径期望均可由两端点确定性包围；这一后处理没有新增统计检验或预算，也没有新增样本、拟合、native运行。未来完整episode还须在给定验证历史、策略选择和此前信息后遵守同一条件law；结论不是 `P(failure | accepted)≤1/40`。
 
-| 全部480条映射的比较 | 有正的有效域最坏下界 | 有负的有效域最坏上界 | 零值 |
-|---|---:|---:|---:|
-| 新策略 vs 同参数旧RNE | 8 | 376 | 96 |
-| 新策略 vs 旧全局中点 | 230 | 250 | 0 |
-| 新策略 vs 费用一致全局中点 | 230 | 250 | 0 |
+| 全部480条映射的比较        | 有正的有效域最坏下界 | 有负的有效域最坏上界 | 零值 |
+| -------------------------- | -------------------: | -------------------: | ---: |
+| 新策略 vs 同参数旧RNE      |                    8 |                  376 |   96 |
+| 新策略 vs 旧全局中点       |                  230 |                  250 |    0 |
+| 新策略 vs 费用一致全局中点 |                  230 |                  250 |    0 |
 
 对两个全局中点基线，五档费率的原接受且正下界计数均为quarter/half/three_quarters的23/0/23；最高κ=1/200时，quarter由旧规则的0个正下界变为23个。此处比较的是同一原风险域上的新旧行为，不是多出23次统计接受。对同参数旧策略仅8个正下界，另外376个负最坏上界保持，不能宣称统一支配旧策略。
 
@@ -1281,19 +1281,19 @@ HIA 逐步接入前提清楚的区间、整数和有限域核验。分别记录�
 
 #### 10. 优先级、阻塞项与闭合证据
 
-| 顺序 | 实际缺口 | 最小闭合产物 | 当前状态 |
-|---|---|---|---|
-| P0 | 完整风险域/全成本/有费动作条件方法 | 冻结输入、严格区间、负例、原始执行、独立复核 | 本轮条件参考与方法修复完成；真实成本/采用未闭合 |
-| P0 | HIA u128 准入比较核 | 源/ELF 绑定、Core/encoding/refinement、真实向量运行 | 指定 profile 完成；host 风险认证/owner 采用另验 |
-| P0 | Circuit V2 写入时间倒退 | 三文件真实 Rust diff、Mac 编译/测试、只读 replay 不回归 | 已修复并推送；目标10/10、包级169/169、fmt字节不变；不外推全workspace |
-| P1 | 普通任务 Cell/worker/effect 接线 | 原 reservation、固定调用链、实际 receipt、取消/冷恢复 | 待纵向验收；已有 opt-in owner 不能一概记为未实现 |
-| P1 | Gaussian 完整模型身份/typed state | 同 label 异内容负例、确切模型/frame、持久读取/恢复 | 数值与映射研究已有；host/owner 边界待闭合 |
-| P1 | 本轮候选绑定适用风险证据/成本 | 原覆盖事件到新行为的端点、费用账、明确 N、强基线/未来评价 | 确定性桥已完成；真实条件law、成本/forecast/采用仍开放 |
-| P1 | 七阶段学习到 changed next-use | 真实阶段 owner、独立选择、新 run 冷加载/任务结果 | coordinator/历史来源已有；普通闭环与改善待实证 |
-| P2 | 非 Sparse 信用与状态迁移 | 每核真实 eligibility、数值资格、typed migration、lineage | 不能用 Sparse readout 替代 |
-| P2 | 有界并行与统一资源账 | 多 activation/Join、claim 竞争、总账/未知结果恢复 | V2 已有持久单后继基础 |
-| P2 | split ports/路由切换 | 七步真实 owner receipt、parent fence、Final-use、route CAS/回退 | ledger/部分迁移已有；启动 ports 未安装 |
-| P3 | 表示复用、长期可塑性、真正 RSI | 同预算未来任务、因果干预、跨代改进器、完整负结果 | 开放研究，不由本轮数学/native 资格自动关闭 |
+| 顺序 | 实际缺口                           | 最小闭合产物                                                    | 当前状态                                                             |
+| ---- | ---------------------------------- | --------------------------------------------------------------- | -------------------------------------------------------------------- |
+| P0   | 完整风险域/全成本/有费动作条件方法 | 冻结输入、严格区间、负例、原始执行、独立复核                    | 本轮条件参考与方法修复完成；真实成本/采用未闭合                      |
+| P0   | HIA u128 准入比较核                | 源/ELF 绑定、Core/encoding/refinement、真实向量运行             | 指定 profile 完成；host 风险认证/owner 采用另验                      |
+| P0   | Circuit V2 写入时间倒退            | 三文件真实 Rust diff、Mac 编译/测试、只读 replay 不回归         | 已修复并推送；目标10/10、包级169/169、fmt字节不变；不外推全workspace |
+| P1   | 普通任务 Cell/worker/effect 接线   | 原 reservation、固定调用链、实际 receipt、取消/冷恢复           | 待纵向验收；已有 opt-in owner 不能一概记为未实现                     |
+| P1   | Gaussian 完整模型身份/typed state  | 同 label 异内容负例、确切模型/frame、持久读取/恢复              | 数值与映射研究已有；host/owner 边界待闭合                            |
+| P1   | 本轮候选绑定适用风险证据/成本      | 原覆盖事件到新行为的端点、费用账、明确 N、强基线/未来评价       | 确定性桥已完成；真实条件law、成本/forecast/采用仍开放                |
+| P1   | 七阶段学习到 changed next-use      | 真实阶段 owner、独立选择、新 run 冷加载/任务结果                | coordinator/历史来源已有；普通闭环与改善待实证                       |
+| P2   | 非 Sparse 信用与状态迁移           | 每核真实 eligibility、数值资格、typed migration、lineage        | 不能用 Sparse readout 替代                                           |
+| P2   | 有界并行与统一资源账               | 多 activation/Join、claim 竞争、总账/未知结果恢复               | V2 已有持久单后继基础                                                |
+| P2   | split ports/路由切换               | 七步真实 owner receipt、parent fence、Final-use、route CAS/回退 | ledger/部分迁移已有；启动 ports 未安装                               |
+| P3   | 表示复用、长期可塑性、真正 RSI     | 同预算未来任务、因果干预、跨代改进器、完整负结果                | 开放研究，不由本轮数学/native 资格自动关闭                           |
 
 先建立可核验任务与费用，证明一次真实采用，再扩大内核/并行/结构塑性，最后评价改进器。研究、数值核、宿主接线可并发；相互依赖的采用步骤必须消费前一步真实产物。
 

@@ -1875,5 +1875,181 @@ class MainResearchScanReviewTests(unittest.TestCase):
                 gate.verify_files(root, bindings)
 
 
+class MainResearchFollowupReviewTests(unittest.TestCase):
+    def setUp(self):
+        self.root = Path(__file__).resolve().parents[1]
+        self.data = (self.root / gate.CURRENT_MAIN_RESEARCH_FOLLOWUP_PATH).read_bytes()
+        self.review = gate.load_main_research_followup_review(
+            self.data, gate.CURRENT_MAIN_RESEARCH_FOLLOWUP_DIGEST
+        )
+        earlier = MainResearchScanReviewTests()
+        earlier.setUp()
+        self.prior = gate.combine_current_reviews(earlier.prior, earlier.review)
+
+    def test_followup_addition_preserves_all_prior_sources_findings_and_warnings(self):
+        before = tuple(dict(part) for part in self.prior)
+        combined = gate.combine_current_reviews(self.prior, self.review)
+        self.assertEqual(sum(self.prior[1].values()), 983)
+        self.assertEqual(len(self.prior[2]), 16)
+        self.assertEqual(len(self.review[0]) - len(gate.CURRENT_CONFIG_PATHS), 3)
+        self.assertEqual(sum(self.review[1].values()), 29)
+        self.assertFalse(self.review[2])
+        self.assertEqual(sum(combined[1].values()), 1012)
+        self.assertEqual(tuple(dict(part) for part in self.prior), before)
+        self.assertEqual(combined[0], {**self.prior[0], **self.review[0]})
+        self.assertEqual(combined[1] - self.prior[1], self.review[1])
+        self.assertFalse(self.prior[1] - combined[1])
+        self.assertEqual(combined[2], self.prior[2])
+
+    def test_followup_review_seal_rejects_modified_source_and_diagnostic_identity(self):
+        with self.assertRaises(ValueError):
+            gate.load_main_research_followup_review(
+                self.data + b" ", gate.CURRENT_MAIN_RESEARCH_FOLLOWUP_DIGEST
+            )
+        for field, replacement in (
+            ("blob", "0" * 40),
+            ("path", "another/source.json"),
+            ("review_note", "another review"),
+        ):
+            value = json.loads(self.data)
+            value["entries"][0][field] = replacement
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                gate.load_main_research_followup_review(
+                    json.dumps(value).encode(),
+                    gate.CURRENT_MAIN_RESEARCH_FOLLOWUP_DIGEST,
+                )
+        value = json.loads(self.data)
+        value["entries"][0]["diagnostics"][0]["diagnostic_sha256"] = "0" * 64
+        with self.assertRaises(ValueError):
+            gate.load_main_research_followup_review(
+                json.dumps(value).encode(), gate.CURRENT_MAIN_RESEARCH_FOLLOWUP_DIGEST
+            )
+
+    def test_followup_review_requires_exact_source_and_every_prior_partition(self):
+        variants = []
+        value = json.loads(self.data)
+        value["source_commit"] = "0" * 40
+        variants.append(value)
+        for path in json.loads(self.data)["prior_review_sha256"]:
+            value = json.loads(self.data)
+            value["prior_review_sha256"][path] = "0" * 64
+            variants.append(value)
+        value = json.loads(self.data)
+        del value["prior_review_sha256"][gate.CURRENT_SOURCE_CAPSULE_PATH]
+        variants.append(value)
+        value = json.loads(self.data)
+        value["prior_review_sha256"]["unreviewed.json"] = "0" * 64
+        variants.append(value)
+        for value in variants:
+            data = json.dumps(value).encode()
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                gate.load_main_research_followup_review(
+                    data, hashlib.sha256(data).hexdigest()
+                )
+
+    def test_followup_review_scope_and_lexical_basis_cannot_expand(self):
+        variants = []
+        for field, replacement in (
+            ("review_note", ""),
+            ("review_basis", "unreviewed prose"),
+            ("path", "../outside.json"),
+        ):
+            value = json.loads(self.data)
+            value["entries"][0][field] = replacement
+            variants.append(value)
+        value = json.loads(self.data)
+        value["entries"][0]["diagnostics"][0]["count"] += 1
+        variants.append(value)
+        value = json.loads(self.data)
+        value["entries"].pop()
+        variants.append(value)
+        value = json.loads(self.data)
+        value["entries"].append(dict(value["entries"][0]))
+        variants.append(value)
+        value = json.loads(self.data)
+        value["entries"][0]["diagnostics"].append(
+            dict(value["entries"][0]["diagnostics"][0])
+        )
+        variants.append(value)
+        value = json.loads(self.data)
+        value["existing_encoding_warnings"] = [
+            {
+                "path": "unexpected.bin",
+                "blob": "0" * 40,
+                "from_encoding": "utf-8",
+                "to_encoding": "iso-8859-1",
+                "count": 1,
+            }
+        ]
+        variants.append(value)
+        for value in variants:
+            data = json.dumps(value).encode()
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                gate.load_main_research_followup_review(
+                    data, hashlib.sha256(data).hexdigest()
+                )
+
+    def test_followup_review_rejects_unknown_missing_excess_or_changed_coordinates(
+        self,
+    ):
+        path = "research/cell_system_review_20261231/temporal_secant_hia_q61_r1/proof/check_finite_edit.py"
+        finding = (path, 58, "b" + "u", "by, be, but, bug, bun, bud, buy, bum")
+        selected = Counter(
+            {
+                key: count
+                for key, count in self.review[1].items()
+                if key[0] == path and key[1] == 58
+            }
+        )
+        gate.verify_findings([finding, finding], selected)
+        for findings in (
+            [],
+            [finding],
+            [finding, finding, finding],
+            [(path, 59, *finding[2:]), finding],
+            [("another/source.md", *finding[1:]), finding],
+            [(path, finding[1], "another-token", finding[3]), finding],
+            [(path, finding[1], finding[2], "another suggestion"), finding],
+            [finding, finding, ("unknown.md", 1, "new-token", "new suggestion")],
+        ):
+            with self.subTest(findings=findings), self.assertRaises(ValueError):
+                gate.verify_findings(findings, selected)
+
+    def test_followup_review_cannot_overlap_prior_sources_or_change_configuration(self):
+        with self.assertRaisesRegex(ValueError, "overlap"):
+            gate.combine_current_reviews(self.review, self.review)
+        for path in gate.CURRENT_CONFIG_PATHS:
+            files = dict(self.review[0])
+            files[path] = "0" * 40
+            with self.subTest(path=path), self.assertRaises(ValueError):
+                gate.combine_current_reviews(self.prior, (files, *self.review[1:]))
+        files = dict(self.review[0])
+        path = next(
+            path for path in self.prior[0] if path not in gate.CURRENT_CONFIG_PATHS
+        )
+        files[path] = self.prior[0][path]
+        with self.assertRaisesRegex(ValueError, "overlap"):
+            gate.combine_current_reviews(self.prior, (files, *self.review[1:]))
+
+    def test_followup_source_binding_rejects_worktree_and_index_changes(self):
+        path = "research/cell_system_review_20261231/temporal_secant_hia_q61_r1/proof/check_finite_edit.py"
+        original = (self.root / path).read_bytes()
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp).resolve()
+            subprocess.run(["git", "init", "-q"], cwd=root, check=True)
+            target = root / path
+            target.parent.mkdir(parents=True)
+            target.write_bytes(original)
+            subprocess.run(["git", "add", "--", path], cwd=root, check=True)
+            bindings = {path: self.review[0][path]}
+            gate.verify_files(root, bindings)
+            target.write_bytes(original + b"\nChanged source.\n")
+            with self.assertRaises(ValueError):
+                gate.verify_files(root, bindings)
+            subprocess.run(["git", "add", "--", path], cwd=root, check=True)
+            with self.assertRaises(ValueError):
+                gate.verify_files(root, bindings)
+
+
 if __name__ == "__main__":
     unittest.main()
