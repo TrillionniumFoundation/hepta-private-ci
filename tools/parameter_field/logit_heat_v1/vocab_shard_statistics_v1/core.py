@@ -4,7 +4,6 @@ This module consumes actual little-endian endpoint bytes. It never loads a model
 starts a remote job, changes a runtime profile, or performs training.
 Floating-point statistics are numerical estimates, not directed-rounding bounds.
 """
-from __future__ import annotations
 import hashlib
 import json
 import math
