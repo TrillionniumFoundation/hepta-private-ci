@@ -1,0 +1,13 @@
+# 033 selected-history scope: restored source checkpoint
+
+This subtree now includes the exact saved source strings and the packaging, verification and signing recipe recovered from the complete offline checkpoint. The 16 original store-snapshot source strings remain byte-identical. STORE-SOURCE-MANIFEST.json describes those 16 sources, not every file in this expanded tree.
+
+The full saved checkpoint is [Hepta_033_Offline_Source_Recipe_Checkpoint_r2.tar.xz](https://chatgpt.com/library?file_id=libfile_fde3_f-b0dd2eec42fc8191a12c032e7ff46e16_8da960a3c0b48191a74898256d846263&account_id=personal), version 0, 71024 bytes, SHA256 0c4449d3ed564e00fc4ee748aac479780a33f568dc555c6c48f616488cef4f93. Both the restoring agent and root verified all 44 manifest files and the complete 45-member archive. No missing bytes were reconstructed. Seven explicitly reencoded tool-response cache files remain in that archive and are not published here as original HOST results.
+
+The six product033-r2 packaging/verification/signing sources, generator, original local recipe checks, exact parent gate and recovery manifests are now present. The original local checks are 28 checks and 4 expected refusals, with stage SOURCE_ONLY_NOT_APK_QUALIFICATION and host_calls=0. They do not run Android compilation, sign an APK or qualify the phone.
+
+The original HOST donor is /home/qq/hepta-razr-d1b5e200-calculator032-recents-r1/delivery033-r1/hepta033-scope-discovery-donor.jar, 14110 bytes, SHA256 1cc186a2a6800b8b7f2ddd7a718eb9a8927cdc11a4ca0ecc4265509e7fc25da4. The original HOST source/evidence archive is hepta033-scope-discovery-source-evidence-r1.tar.xz, 72000 bytes, SHA256 68f3c80b0dc3ee19b6e20e04acd19aece590fa6d2934905af39cb1400044e59d. These original production binaries and the actual032 toolchain are still required and are not contained here.
+
+The source redirects two original PublicDormantRecentRead callers through one private scope-discovery helper. It preserves the original HOME/history/final TaskFence checks, observation and time bounds, 39 other methods and 2838 other JAR entries. The original HOST regression and independent reproduction recorded 29 checks / 20 expected refusals; restoration does not constitute a new execution or a live cleanup result.
+
+The final nested retained Baseline/CleanupHistory audit job 1a2d49df07a-5600-4048 remains UNKNOWN_NOT_PASSED. Reconcile that exact job when the authorized HOST channel recovers. Actual032 remains the installed parent. No033 APK has been built, verified, signed or installed, and the original Calculator032 resources still require actual independent cleanup before an upgrade.
