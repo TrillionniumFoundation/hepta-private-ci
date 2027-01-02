@@ -1,0 +1,115 @@
+{
+  "schema": "hepta.owner-bridge.execution-verification.v1",
+  "remote_launch_count": 2,
+  "change": {
+    "reason": "Expand paired interval bound identifiers for the existing Codespell 2.4.3 gate; update the review wording and identities.",
+    "statistical_or_recovery_logic_changed": false,
+    "binding_normalized_ast_equal": true,
+    "behavior_result_equal_except_source_sha256": true,
+    "previous_replay_sha256": "e6244b74b8567ba643d98b82eebe35705aec0b232f4e5c2b8094e6c594e3f75a",
+    "current_replay_sha256": "452c70607edfe6ec0abf9173850b8a64c2ad6f3f9b1c5e9841cb7a66adcd317a",
+    "execution_control_sha256_unchanged": "359f61c8dc536f9d96c6e3b4f2521e21e775bd52aa0d7e5be23b457ca78b0412",
+    "r1_r2_sources_unchanged": true
+  },
+  "suite_execution_counts": {
+    "local_development_29_case_runs": 2,
+    "local_frozen_32_case_runs": 2,
+    "remote_frozen_32_case_runs": 2,
+    "author_full_suite_runs_total": 6,
+    "added_by_this_naming_revision": {
+      "local": 1,
+      "remote": 1
+    },
+    "independent_reviewer_full_suite_reruns": 0,
+    "note": "Independent targeted review cases and static AST checks are not full-suite executions."
+  },
+  "first_remote_execution": {
+    "ordinal": 1,
+    "terminal_state": "succeeded",
+    "exit_code": 0,
+    "public_files_retained_exactly": [
+      {
+        "name": "EXECUTION_SUMMARY.json",
+        "bytes": 1053,
+        "sha256": "b74c719f8bdfdf87b4f6e2b6b86695c223ad0b5f43827d38ba7152fcfe5990c4",
+        "git_blob": "b2a8f001ba64671d790df1c492df2defa63e5d58",
+        "content_utf8": "{\n  \"child_maxrss_kib\": 21356,\n  \"child_system_cpu_seconds\": 0.008017,\n  \"child_user_cpu_seconds\": 0.036077,\n  \"child_wall_ns\": 45304186,\n  \"local_result_byte_equal\": true,\n  \"native_hia_executed\": false,\n  \"production_adoptions\": 0,\n  \"python_version\": \"3.14.4\",\n  \"real_agent_episodes\": 0,\n  \"returncode\": 0,\n  \"schema\": \"hepta.owner-bridge.frozen-execution.v0\",\n  \"source_bytes_unchanged\": true,\n  \"source_sha256\": {\n    \"rsi_acceptance_anytime_carry_r2/reference.py\": \"fb320fcc3672ca699df67927e7105f63fc58ed70b8981c4daabbafb09498570e\",\n    \"rsi_owner_bridge_r0/contracts.py\": \"e2b8d222a7134bc7aa93e65868d512c901772ae8922839fcb2e561ca08656f67\",\n    \"rsi_owner_bridge_r0/replay.py\": \"e6244b74b8567ba643d98b82eebe35705aec0b232f4e5c2b8094e6c594e3f75a\",\n    \"rsi_owner_bridge_r0/test_replay.py\": \"62a8850e8c2ba92b5290269104553b9be8c64b047153aef29180a171f0041c74\"\n  },\n  \"started_utc\": \"2027-01-02T13:20:18.286407+00:00\",\n  \"stderr_bytes\": 0,\n  \"stdout_bytes\": 3659,\n  \"stdout_sha256\": \"d2afa10b41e0d167007a2d55ab8690b29f628b57173f7f5ff13ab3e57ec5a45b\"\n}\n"
+      },
+      {
+        "name": "EXECUTION_VERIFICATION.json",
+        "bytes": 1678,
+        "sha256": "73d10a6c22de8e8174fd94d17385fe75e504e77cf8a44c13fa722d34a28f5d37",
+        "git_blob": "04f64b6f3ee6e25eb9453e8a9f25f3a398dc114f",
+        "content_utf8": "{\n  \"schema\": \"hepta.owner-bridge.execution-verification.v0\",\n  \"remote_launch_count\": 1,\n  \"terminal_state\": \"succeeded\",\n  \"exit_code\": 0,\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"terminal_publication_confirmed\": true,\n  \"stderr_bytes\": 0,\n  \"wrapper_stdout_bytes\": 5073,\n  \"source_readback_equal\": 4,\n  \"readback_files\": [\n    {\n      \"relative_path\": \"rsi_owner_bridge_r0/contracts.py\",\n      \"bytes\": 3857,\n      \"sha256\": \"e2b8d222a7134bc7aa93e65868d512c901772ae8922839fcb2e561ca08656f67\",\n      \"eof\": true\n    },\n    {\n      \"relative_path\": \"rsi_owner_bridge_r0/replay.py\",\n      \"bytes\": 12286,\n      \"sha256\": \"e6244b74b8567ba643d98b82eebe35705aec0b232f4e5c2b8094e6c594e3f75a\",\n      \"eof\": true\n    },\n    {\n      \"relative_path\": \"rsi_owner_bridge_r0/test_replay.py\",\n      \"bytes\": 16402,\n      \"sha256\": \"62a8850e8c2ba92b5290269104553b9be8c64b047153aef29180a171f0041c74\",\n      \"eof\": true\n    },\n    {\n      \"relative_path\": \"rsi_acceptance_anytime_carry_r2/reference.py\",\n      \"bytes\": 6311,\n      \"sha256\": \"fb320fcc3672ca699df67927e7105f63fc58ed70b8981c4daabbafb09498570e\",\n      \"eof\": true\n    },\n    {\n      \"relative_path\": \"REPLAY_STDOUT.json\",\n      \"bytes\": 3659,\n      \"sha256\": \"d2afa10b41e0d167007a2d55ab8690b29f628b57173f7f5ff13ab3e57ec5a45b\",\n      \"eof\": true\n    },\n    {\n      \"relative_path\": \"EXECUTION_SUMMARY.json\",\n      \"bytes\": 1053,\n      \"sha256\": \"b74c719f8bdfdf87b4f6e2b6b86695c223ad0b5f43827d38ba7152fcfe5990c4\",\n      \"eof\": true\n    }\n  ],\n  \"independent_readback_atomic_snapshot\": false,\n  \"local_stdout_byte_equal\": true,\n  \"real_agent_episodes\": 0,\n  \"production_adoptions\": 0,\n  \"native_hia_executed\": false\n}\n"
+      },
+      {
+        "name": "REPLAY_RESULT.json",
+        "bytes": 3659,
+        "sha256": "d2afa10b41e0d167007a2d55ab8690b29f628b57173f7f5ff13ab3e57ec5a45b",
+        "git_blob": "770031d974edb120ee41e9d2f0af020fdc33d093",
+        "content_utf8": "{\n  \"budget\": {\n    \"comparisons\": 2,\n    \"family_alpha_ppm\": 60000,\n    \"family_error_bound\": \"1/17\",\n    \"global_alpha_ppm\": 100000,\n    \"inverse_alpha\": 34,\n    \"new_budget_spend_ppm\": 0,\n    \"original_remaining_ppm\": 30000,\n    \"original_spent_ppm\": 70000\n  },\n  \"fault_rejection_count\": 32,\n  \"fault_rejections\": {\n    \"campaign_overspend\": \"SPENT_ALPHA\",\n    \"commit_Conflict\": \"ORIGINAL_COMMIT_UNRESOLVED\",\n    \"commit_Indeterminate\": \"ORIGINAL_COMMIT_UNRESOLVED\",\n    \"commit_Prepared\": \"ORIGINAL_COMMIT_UNRESOLVED\",\n    \"correction_of_nonhead\": \"ORIGINAL_CORRECTION_HEAD\",\n    \"cost_scope_changed\": \"PROPOSED_CONTRACT_CHANGED\",\n    \"direction_changed\": \"PROPOSED_CONTRACT_CHANGED\",\n    \"duplicate_original_position\": \"DUPLICATE_POSITION\",\n    \"duplicate_outcome_record\": \"DUPLICATE_OUTCOME\",\n    \"finalized_value_revised\": \"FINALIZED_VALUE_CORRECTION_REQUIRES_INVALIDATION\",\n    \"foreign_correction\": \"ORIGINAL_CORRECTION_HEAD\",\n    \"foreign_episode\": \"FOREIGN_EPISODE\",\n    \"frozen_dataset_changed\": \"FROZEN_PLAN_CHANGED\",\n    \"history_budget_tamper\": \"ORIGINAL_RISK_SUM\",\n    \"holdout_reuse\": \"REUSED_ORIGINAL_HOLDOUT\",\n    \"invalid_terminal_time\": \"OUTCOME_STATE\",\n    \"missing_frozen_direction\": \"DIRECTIONS_NOT_FROZEN\",\n    \"pair_order_changed\": \"PROPOSED_CONTRACT_CHANGED\",\n    \"payload_pair_swapped\": \"FROZEN_ARTIFACT_CHANGED\",\n    \"pending_endpoint_extended\": \"ORIGINAL_ENDPOINT_CHANGED\",\n    \"profile_changed\": \"UTILITY_PROFILE\",\n    \"reordered_history\": \"ORIGINAL_JOURNAL_ORDER\",\n    \"revoked_source\": \"REVOKED_SOURCE\",\n    \"root_endpoint_extended\": \"ORIGINAL_ENDPOINT_CHANGED\",\n    \"second_root\": \"ORIGINAL_CORRECTION_HEAD\",\n    \"stale_anchor\": \"ORIGINAL_ANCHOR_MISMATCH\",\n    \"truncated_history\": \"TRUNCATED_OWNER_HISTORY\",\n    \"truncated_outcome_history\": \"OUTCOME_OWNER_HEAD_MISMATCH\",\n    \"unrepresentable_alpha\": \"R2_ALPHA_PROFILE_UNREPRESENTABLE\",\n    \"use_candidate_swapped\": \"ORIGINAL_USE_BINDING\",\n    \"utility_overflow\": \"UTILITY_OUT_OF_RANGE\",\n    \"wrong_journal_head\": \"ORIGINAL_JOURNAL_HEAD\"\n  },\n  \"fixture_kind\": \"synthetic projections, not authenticated production receipts\",\n  \"frozen_r2_sha256\": \"fb320fcc3672ca699df67927e7105f63fc58ed70b8981c4daabbafb09498570e\",\n  \"native_hia_executed\": false,\n  \"next_use_verified\": false,\n  \"numerical_crossing\": true,\n  \"production_adoptions\": 0,\n  \"provider_release_calls\": 0,\n  \"real_agent_episodes\": 0,\n  \"recovery\": {\n    \"exact_retry_equal\": true,\n    \"inputs_unchanged\": true,\n    \"numeric_equals_direct_complete_original_prefix\": true,\n    \"observations_after\": 24,\n    \"observations_before\": 24,\n    \"original_positions\": [\n      \"unit0\",\n      \"unit1\",\n      \"unit2\",\n      \"unit3\",\n      \"unit4\",\n      \"unit5\",\n      \"unit6\",\n      \"unit7\",\n      \"unit8\",\n      \"unit9\",\n      \"unit10\",\n      \"unit11\",\n      \"unit12\",\n      \"unit13\",\n      \"unit14\",\n      \"unit15\",\n      \"unit16\",\n      \"unit17\",\n      \"unit18\",\n      \"unit19\",\n      \"unit20\",\n      \"unit21\",\n      \"unit22\",\n      \"unit23\"\n    ],\n    \"revision_records\": 2,\n    \"scaled_after\": [\n      1168231104512,\n      2336462209024,\n      580377258847,\n      294424789497\n    ],\n    \"scaled_before\": [\n      1168231104512,\n      2182787284246,\n      451404534655,\n      259786578967\n    ]\n  },\n  \"rust_receipts_authenticated\": false,\n  \"schema\": \"hepta.research.owner-bridge-fault-replay.v0\",\n  \"selection_eligible\": false,\n  \"source_sha256\": {\n    \"contracts.py\": \"e2b8d222a7134bc7aa93e65868d512c901772ae8922839fcb2e561ca08656f67\",\n    \"replay.py\": \"e6244b74b8567ba643d98b82eebe35705aec0b232f4e5c2b8094e6c594e3f75a\",\n    \"test_replay.py\": \"62a8850e8c2ba92b5290269104553b9be8c64b047153aef29180a171f0041c74\"\n  }\n}\n"
+      }
+    ],
+    "source_sha256": {
+      "rsi_acceptance_anytime_carry_r2/reference.py": "fb320fcc3672ca699df67927e7105f63fc58ed70b8981c4daabbafb09498570e",
+      "rsi_owner_bridge_r0/contracts.py": "e2b8d222a7134bc7aa93e65868d512c901772ae8922839fcb2e561ca08656f67",
+      "rsi_owner_bridge_r0/replay.py": "e6244b74b8567ba643d98b82eebe35705aec0b232f4e5c2b8094e6c594e3f75a",
+      "rsi_owner_bridge_r0/test_replay.py": "62a8850e8c2ba92b5290269104553b9be8c64b047153aef29180a171f0041c74"
+    },
+    "original_replay_git_blob": "1627e378c17409ce09820510f35948732449efe8"
+  },
+  "current_remote_execution": {
+    "ordinal": 2,
+    "terminal_state": "succeeded",
+    "exit_code": 0,
+    "output_complete": true,
+    "output_durable": true,
+    "terminal_publication_confirmed": true,
+    "stderr_bytes": 0,
+    "wrapper_stdout_bytes": 5085,
+    "source_readback_equal": 4,
+    "readback_files": [
+      {
+        "relative_path": "rsi_owner_bridge_r0/contracts.py",
+        "bytes": 3857,
+        "sha256": "e2b8d222a7134bc7aa93e65868d512c901772ae8922839fcb2e561ca08656f67",
+        "eof": true
+      },
+      {
+        "relative_path": "rsi_owner_bridge_r0/replay.py",
+        "bytes": 12486,
+        "sha256": "452c70607edfe6ec0abf9173850b8a64c2ad6f3f9b1c5e9841cb7a66adcd317a",
+        "eof": true
+      },
+      {
+        "relative_path": "rsi_owner_bridge_r0/test_replay.py",
+        "bytes": 16402,
+        "sha256": "62a8850e8c2ba92b5290269104553b9be8c64b047153aef29180a171f0041c74",
+        "eof": true
+      },
+      {
+        "relative_path": "rsi_acceptance_anytime_carry_r2/reference.py",
+        "bytes": 6311,
+        "sha256": "fb320fcc3672ca699df67927e7105f63fc58ed70b8981c4daabbafb09498570e",
+        "eof": true
+      },
+      {
+        "relative_path": "REPLAY_STDOUT.json",
+        "bytes": 3659,
+        "sha256": "60d5b63a2bf7d85c051548e748d1a8468222e4f51ca2f6e34069bd84d383db48",
+        "eof": true
+      },
+      {
+        "relative_path": "EXECUTION_SUMMARY.json",
+        "bytes": 1065,
+        "sha256": "7128cbad5e4a95835b77aaff36e5c5ec67ea379d9aad8471cc09d9285e0a13cf",
+        "eof": true
+      }
+    ],
+    "independent_readback_atomic_snapshot": false,
+    "local_stdout_byte_equal": true
+  },
+  "real_agent_episodes": 0,
+  "production_adoptions": 0,
+  "native_hia_executed": false
+}

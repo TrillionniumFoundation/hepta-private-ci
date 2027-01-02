@@ -1,0 +1,27 @@
+hia-asm.v1 hepta.hia.program.v8 rsi_budget_profile
+fn rsi_budget_inverse_alpha(alpha_ppm:u64,comparison_count:u64) -> (u64) effects(trap) entry(entry)
+block entry(alpha_ppm:u64,comparison_count:u64)
+  one:u64 = const() {"value":1}
+  million:u64 = const() {"value":1000000}
+  max_alpha:u64 = const() {"value":100000}
+  max_count:u64 = const() {"value":1024}
+  max_inverse:u64 = const() {"value":1048576}
+  invalid:u64 = const() {"value":4611686018427387904}
+  alpha_low:bool = compare.ge(alpha_ppm,one)
+  alpha_high:bool = compare.le(alpha_ppm,max_alpha)
+  alpha_ok:bool = bool.and(alpha_low,alpha_high)
+  count_low:bool = compare.ge(comparison_count,one)
+  count_high:bool = compare.le(comparison_count,max_count)
+  count_ok:bool = bool.and(count_low,count_high)
+  shape_ok:bool = bool.and(alpha_ok,count_ok)
+  safe_alpha:u64 = select(shape_ok,alpha_ppm,one)
+  safe_count:u64 = select(shape_ok,comparison_count,one)
+  numerator:u64 = int.mul.checked(million,safe_count)
+  adjustment:u64 = int.sub.checked(safe_alpha,one)
+  rounded_numerator:u64 = int.add.checked(numerator,adjustment)
+  inverse_alpha:u64 = int.div.checked(rounded_numerator,safe_alpha)
+  within_profile:bool = compare.le(inverse_alpha,max_inverse)
+  accepted:bool = bool.and(shape_ok,within_profile)
+  result:u64 = select(accepted,inverse_alpha,invalid)
+  ret(result)
+end

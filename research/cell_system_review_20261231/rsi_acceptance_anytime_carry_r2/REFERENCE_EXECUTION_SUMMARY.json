@@ -1,0 +1,107 @@
+{
+  "schema": "hepta.anytime.carry-r2.execution-record.v1",
+  "execution_backend": "HeptaRuntime configured Linux CPU",
+  "job_id": "1a2d667dc2b-2493-1c25",
+  "science_executions": {
+    "local": 1,
+    "remote": 1
+  },
+  "preceding_launch_rejection": {
+    "error_code": "INVALID_ARGUMENT",
+    "reason": "Executable path must be absolute; rejected before job launch.",
+    "science_invocations": 0
+  },
+  "frozen_child_execution": {
+    "agent_episodes": 0,
+    "child_maxrss_kib": 21132,
+    "child_system_cpu_seconds": 0.006993999999999999,
+    "child_user_cpu_seconds": 0.841291,
+    "child_wall_ns": 857579311,
+    "local_result_byte_equal": true,
+    "model_updates": 0,
+    "production_adoptions": 0,
+    "python_version": "3.14.4",
+    "returncode": 0,
+    "schema": "hepta.carry-r2.frozen-reference-execution.v1",
+    "source_bytes_unchanged": true,
+    "source_sha256": {
+      "THEORY_ZH.md": "bdf95b5cfa9093726b50f11e9ad81aae0990542c3551c9db9c8d37ef06ece09f",
+      "reference.py": "fb320fcc3672ca699df67927e7105f63fc58ed70b8981c4daabbafb09498570e",
+      "test_carry.py": "36402a88995017d12134afc345c5f3278fba012298847787acd1244c985ffa2f"
+    },
+    "started_utc": "2027-01-02T12:37:41.289706+00:00",
+    "stderr_bytes": 0,
+    "stdout_bytes": 3561,
+    "stdout_sha256": "a1750228206146f388871c0e74cca5fe4571bb199ca64c84df8708879b98de86"
+  },
+  "original_child_summary": {
+    "bytes": 879,
+    "sha256": "aed89774083cb4a2cc40f3cb3e7aff336acb769f4d736ea1d60f3cb1fd9623a9"
+  },
+  "terminal": {
+    "state": "succeeded",
+    "exit_code": 0,
+    "timed_out": false,
+    "cancelled": false,
+    "automatic_retry": false,
+    "output_complete": true,
+    "output_durable": true,
+    "terminal_publication_confirmed": true,
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 4886,
+        "stored": 4886
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    }
+  },
+  "independent_full_file_read": {
+    "files": [
+      {
+        "name": "reference.py",
+        "bytes": 6311,
+        "sha256": "fb320fcc3672ca699df67927e7105f63fc58ed70b8981c4daabbafb09498570e",
+        "eof": true
+      },
+      {
+        "name": "test_carry.py",
+        "bytes": 10365,
+        "sha256": "36402a88995017d12134afc345c5f3278fba012298847787acd1244c985ffa2f",
+        "eof": true
+      },
+      {
+        "name": "THEORY_ZH.md",
+        "bytes": 6175,
+        "sha256": "bdf95b5cfa9093726b50f11e9ad81aae0990542c3551c9db9c8d37ef06ece09f",
+        "eof": true
+      },
+      {
+        "name": "REFERENCE_STDOUT.json",
+        "bytes": 3561,
+        "sha256": "a1750228206146f388871c0e74cca5fe4571bb199ca64c84df8708879b98de86",
+        "eof": true
+      },
+      {
+        "name": "EXECUTION_SUMMARY.json",
+        "bytes": 879,
+        "sha256": "aed89774083cb4a2cc40f3cb3e7aff336acb769f4d736ea1d60f3cb1fd9623a9",
+        "eof": true
+      }
+    ],
+    "atomic_snapshot": false,
+    "truncated": false
+  },
+  "scope": "Exact finite numerical checks only. Child timing excludes runtime orchestration and transport. No model training, Agent episodes or production adoption. Private runtime paths and connection metadata are omitted.",
+  "cloud_attempts_this_r2_run": 0
+}

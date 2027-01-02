@@ -1,0 +1,66 @@
+{
+  "review_version": 2,
+  "status": "accepted: no blocking issue found in the v1-to-v2 delta",
+  "scope": "only the two frozen files relative to the previously reviewed v1; no new full source scan or test execution",
+  "v1_sources_reconstructed_and_checked_against_prior_recorded_sha256": true,
+  "files": [
+    {
+      "path": "CALLERS.toml",
+      "bytes": 30003,
+      "git_blob": "00298f748960bd7e8e94e86b5c3a2f8301ca2b85",
+      "sha256": "10100d24695a62c74a1cf250087e01afa56569dca49ec4f0601be85cacd65e22"
+    },
+    {
+      "path": "qa/b4-no-bypass/test_learning_owner_callers.py",
+      "bytes": 4683,
+      "git_blob": "a24dbdb20462b1eaea45109b48f1fd488d0cd14b",
+      "sha256": "c7b5adb0ac9bb433a7a19a7e1237089b7dc9d96fcc6e371216ba88ffdef4975b"
+    }
+  ],
+  "manifest_delta": "one protected owner-service required-marker list updated to the actual withdrawal-aware opening and its forwarded context",
+  "all_forbidden_markers_unchanged": true,
+  "all_boundaries_inventory_authority_roots_ignores_and_other_protected_rows_unchanged": true,
+  "old_empty_product_caller_sets_preserved": true,
+  "new_required_markers_found_in_actual_code": true,
+  "removed_stale_requirements": [
+    "LearningArtifactOwnerHost::open",
+    "LearningArtifactOwnerHost::open_with_required_current_head"
+  ],
+  "preserved_other_owner_service_requirements": [
+    "recover_current_registry",
+    "current_registry_view",
+    "recovery_required_operations"
+  ],
+  "protected_forbidden_markers": [
+    "permit_all",
+    "AllowVerifier",
+    "AuthorityPosture::ALLOW_ALL"
+  ],
+  "new_test_review": {
+    "added_methods": 1,
+    "added_import": "tempfile",
+    "positive_case_checks_actual_service_protected_row": true,
+    "negative_cases": [
+      "required current head forwarding removed",
+      "withdrawal registry forwarding removed"
+    ],
+    "marker_occurrences_in_current_source": {
+      "config.required_current_head.clone()": 1,
+      "&config.withdrawal_registry": 1
+    },
+    "negative_mutations_confined_to_temporary_directory": true,
+    "requires_specific_missing_marker_failure": true,
+    "earlier_four_test_methods_unchanged": true,
+    "limits": "required-marker presence is lexical and is not a compiled control-flow proof; the new test verifies deletion of these two marker texts"
+  },
+  "existing_checker_and_typed_scanner_unchanged": true,
+  "formatter_groups": [],
+  "codespell": {
+    "scope": "two frozen files only; original current configuration and Codespell2.4.3",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "0\n"
+  },
+  "reviewer_changed_production_checker_manifest_or_test": false,
+  "full_source_and_runtime_result_owned_by_parent": true
+}

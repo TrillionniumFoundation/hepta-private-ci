@@ -1,0 +1,95 @@
+{
+  "schema": "hepta.cell-state-sufficiency.execution-record.v1",
+  "execution_backend": "HeptaRuntime configured Linux CPU",
+  "job_id": "1a2d6813866-2493-1e42",
+  "science_executions": {
+    "local": 1,
+    "remote": 1
+  },
+  "frozen_child_execution": {
+    "abstraction_summary": {
+      "abstract_states": 2,
+      "actions": 2,
+      "exact_models": 8,
+      "exact_policy_equalities": 32,
+      "full_states": 3,
+      "mapping": [
+        0,
+        0,
+        1
+      ],
+      "maximum_policy_regret": "47/44",
+      "maximum_value_error": "115/238",
+      "maximum_value_error_to_bound_ratio": "13/20",
+      "models": 200,
+      "positive_regret_models": 57,
+      "reward_bound": "1/2"
+    },
+    "agent_episodes": 0,
+    "child_maxrss_kib": 20644,
+    "child_system_cpu_seconds": 0.006965,
+    "child_user_cpu_seconds": 0.09751,
+    "child_wall_ns": 104837698,
+    "local_result_byte_equal": true,
+    "model_updates": 0,
+    "production_adoptions": 0,
+    "python_version": "3.14.4",
+    "returncode": 0,
+    "schema": "hepta.cell-state-sufficiency.execution.v1",
+    "source_bytes_unchanged": true,
+    "source_sha256": "7fb57ea8f140eabec8c73e204dfbbd7b6a73b7e07acc871acbbe5e67353c4b9e",
+    "started_utc": "2027-01-02T13:05:22.932809+00:00",
+    "stderr_bytes": 0,
+    "stdout_bytes": 49403,
+    "stdout_sha256": "5a2dab8528f7d28c6e0e71c4eef240aafb10934338317f382b3e39b61d1a7d28"
+  },
+  "terminal": {
+    "state": "succeeded",
+    "exit_code": 0,
+    "timed_out": false,
+    "cancelled": false,
+    "automatic_retry": false,
+    "output_complete": true,
+    "output_durable": true,
+    "terminal_publication_confirmed": true,
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 1238,
+        "stored": 1238
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    }
+  },
+  "independent_file_identity_reads": [
+    {
+      "name": "state_sufficiency_exact.py",
+      "bytes": 8395,
+      "sha256": "7fb57ea8f140eabec8c73e204dfbbd7b6a73b7e07acc871acbbe5e67353c4b9e"
+    },
+    {
+      "name": "STATE_SUFFICIENCY_RESULT.json",
+      "bytes": 49403,
+      "sha256": "5a2dab8528f7d28c6e0e71c4eef240aafb10934338317f382b3e39b61d1a7d28"
+    },
+    {
+      "name": "EXECUTION_SUMMARY.json",
+      "bytes": 1073,
+      "sha256": "033237e025a5bafc01b37606942ba4abdfcc660cfbb62a95854c409674cc759b"
+    }
+  ],
+  "execution_control": "STATE_SUFFICIENCY_EXECUTION_CONTROL.py",
+  "cloud_attempts_this_check": 0,
+  "cloud_context": "Prior task-owned Colab dispatch was refused and Kaggle readiness failed during this audit. This bounded reference reused the configured CPU fallback; no foreign cloud runtime was taken over.",
+  "scope": "Finite exact arithmetic only. Both executions use the same frozen fixtures, not independent Agent samples. Child timing excludes orchestration and transport. No Agent episodes, model parameter updates, or production adoptions."
+}
