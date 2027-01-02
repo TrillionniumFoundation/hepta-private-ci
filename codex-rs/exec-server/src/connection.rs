@@ -182,6 +182,9 @@ async fn terminate_stdio_child(child_process: &mut Child, process_group_id: Opti
     match timeout(STDIO_TERMINATION_GRACE_PERIOD, child_process.wait()).await {
         Ok(result) => {
             log_stdio_child_wait_result(result);
+            // A process group can outlive a leader that exits on SIGTERM.
+            #[cfg(unix)]
+            kill_process_tree(child_process, process_group_id);
         }
         Err(_) => {
             kill_process_tree(child_process, process_group_id);
@@ -696,6 +699,10 @@ where
 fn serialize_jsonrpc_message(message: &JSONRPCMessage) -> Result<String, serde_json::Error> {
     serde_json::to_string(message)
 }
+
+#[cfg(all(test, unix))]
+#[path = "connection_termination_tests.rs"]
+mod termination_tests;
 
 #[cfg(test)]
 mod tests {
