@@ -549,5 +549,73 @@ class TargetProvenanceTests(unittest.TestCase):
         self.assertTrue((self.target / provenance.ACTIVE).is_file())
 
 
+    def test_gaussian_feature_keeps_helper_identity_and_link_selection(self):
+        # Both builds use actual current source and rustc. The lease compiler
+        # identities remain this suite's explicit fixtures, not production proof.
+        self.clippy_source()
+        bridge = self.repo / "codex-rs/utils/hia-native/build.rs"
+        shutil.copyfile(REPO / "codex-rs/utils/hia-native/build.rs", bridge)
+        for path in (REPO / "hia").glob("cargo_*.rs"):
+            shutil.copyfile(path, self.repo / "hia" / path.name)
+        self.commit()
+        lease = self.lease()
+        lease.acquire()
+        rustc = os.environ.get("RUSTC") or subprocess.check_output(
+            ["rustup", "which", "rustc"], cwd=REPO / "codex-rs", text=True).strip()
+        execution_env = {
+            key: value for key, value in self.env.items()
+            if not key.startswith("CARGO_FEATURE_")
+        }
+        helpers = ("hia/cargo_owned_build.rs", "hia/cargo_owned_object.rs")
+        compiled_inputs = []
+        for enabled in (False, True):
+            with self.subTest(enabled=enabled):
+                label = "active" if enabled else "inactive"
+                binary = self.target / ("debug/build/hia-native-" + label) / (
+                    "build_script_build-" + label)
+                binary.parent.mkdir(parents=True)
+                command = [rustc, "utils/hia-native/build.rs", "--edition=2024",
+                           "--crate-name", "build_script_build", "--emit=dep-info,link",
+                           "-o", str(binary)]
+                if enabled:
+                    command.extend(["--cfg", 'feature="gaussian-pairwise-frame"'])
+                result = subprocess.run(command, cwd=self.repo / "codex-rs",
+                                        text=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                depinfo = binary.with_suffix(".d")
+                original = depinfo.read_text()
+                observed = provenance.products(self.repo, self.target)
+                entry = observed["hia_build_scripts"][str(depinfo.relative_to(self.target))]
+                compiled_inputs.append(entry["inputs"])
+                for helper in helpers:
+                    self.assertEqual(entry["inputs"][helper],
+                                     provenance.file_record(self.repo / helper))
+                    spelling = " utils/hia-native/../../../" + helper
+                    self.assertIn(spelling, original)
+                    try:
+                        depinfo.write_text(original.replace(spelling, ""))
+                        with self.assertRaisesRegex(ValueError, "dependency closure differs"):
+                            provenance.products(self.repo, self.target)
+                    finally:
+                        depinfo.write_text(original)
+                executed = subprocess.run([str(binary)], env=execution_env,
+                                          text=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+                if enabled:
+                    # A selected route still requires its original Cargo
+                    # environment and receipt admission before any linking.
+                    self.assertNotEqual(executed.returncode, 0)
+                    self.assertIn("CARGO_FEATURE_GAUSSIAN_PAIRWISE_FRAME", executed.stderr)
+                else:
+                    self.assertEqual(executed.returncode, 0, executed.stderr)
+                    self.assertEqual(executed.stdout, "")
+        self.assertEqual(len(compiled_inputs), 2)
+        self.assertEqual(compiled_inputs[0], compiled_inputs[1])
+        lease.finish(True)
+        self.assertEqual(len(lease.record["products"]["hia_build_scripts"]), 2)
+        provenance.replay(self.repo, lease.report, lease.before["source"]["git"], "default",
+                          str(self.target), str(self.repo),
+                          {"version": "fixture rustc", "sha256": "a" * 64})
+
+
 if __name__ == "__main__":
     unittest.main()
