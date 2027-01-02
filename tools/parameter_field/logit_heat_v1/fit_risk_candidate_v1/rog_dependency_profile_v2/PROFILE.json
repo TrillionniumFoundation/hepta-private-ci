@@ -1,0 +1,41 @@
+{
+  "schema": "hepta.fit-risk-task-local-dependency-profile.v2",
+  "declared_before_real_prepare_or_optimizer": true,
+  "scientific_source_freeze": "d60573aa954da47c17a8cc710d3f9e0691c0757a",
+  "numerical_protocol_unchanged": true,
+  "prior_real_optimizer_executions": 0,
+  "reason": "Formal Colab account probes failed; existing ROG Python NumPy/SciPy import successfully but threadpoolctl is genuinely absent.",
+  "environment": {
+    "python_executable": "/usr/bin/python3",
+    "observed_python": "3.14.4",
+    "observed_numpy": "2.3.5",
+    "observed_scipy": "1.16.3",
+    "new_system_or_user_package_installations": 0
+  },
+  "dependency": {
+    "module": "threadpoolctl",
+    "version": "3.6.0",
+    "source": "previously validated task-local module from the original Pythia desktop run",
+    "bytes": 50722,
+    "sha256": "12fb9526b6a74d2e686b7ec148dc165c3587999b14fa86984aa180e10802400b",
+    "license_source": "https://github.com/joblib/threadpoolctl/blob/3.6.0/LICENSE",
+    "license_git_blob": "f2927f5f8147f137783bb5072794999e04655cfd"
+  },
+  "delivery": {
+    "root": "isolated task-owned dependencies directory outside frozen source/",
+    "import_route": "Explicit child PYTHONPATH points to that directory; verify actual module.__file__, version, and SHA before prepare and before/after execute.",
+    "in_input_accounting": true,
+    "dependency_files_immutable": true,
+    "imports_preflight_only_before_prepare": true
+  },
+  "unchanged_requirements": {
+    "single_threadpool": 1,
+    "analytic_jacobians": true,
+    "optimizer_attempts": 1,
+    "cooperative_wall_seconds": 180,
+    "outer_wall_seconds": 240,
+    "real_cache_and_source_hashes": true,
+    "all_failures_preserved": true
+  },
+  "scope": "An explicitly declared local module provision for one isolated job. Original cloud delivery attempts remain unexecuted; no system environment repair or numerical-source change."
+}
