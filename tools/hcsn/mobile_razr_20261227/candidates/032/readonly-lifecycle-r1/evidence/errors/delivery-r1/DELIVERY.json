@@ -1,0 +1,112 @@
+{
+  "schema": "hepta.readonly032.error-origin-donor-delivery.v1",
+  "passed": true,
+  "functional_scope": "EXPLICIT_READONLY_FIRST_ERROR_AND_FINAL_STREAM_DIAGNOSTICS",
+  "phone_operations": 0,
+  "phone_qualified": false,
+  "business_qualified": false,
+  "device_cleanup_proven": false,
+  "old_failure_evidence_rewritten": false,
+  "action_authority_added": false,
+  "input_actual031": {
+    "path": "/home/qq/hepta-razr-daf91a-20261231/release022/product031-current-history-r1/build-r2/hepta-031-classes.jar",
+    "bytes": 8345783,
+    "sha256": "0adea4181c11ad099144d8d89c34f19576ffd38dccacfb2d7f1b690067cf4ab7"
+  },
+  "input_candidate": {
+    "path": "/home/qq/hepta-razr-d1b5e200-readonly032-errors-r1/compile-r1/hepta-031-readonly-errors-candidate.jar",
+    "bytes": 8395374,
+    "sha256": "94e7f2b27661a29fbaf8736a3842b65f41279e260c1ec66513b46b445b7ec38a"
+  },
+  "donor": {
+    "path": "/home/qq/hepta-razr-d1b5e200-readonly032-errors-r1/delivery-r1/readonly032-error-origin-donor.jar",
+    "bytes": 19835,
+    "sha256": "cf77e3a5845d67de4e223c3cf782fd2a39b3d6eadfe8dfcaec6bfbd6135f7ac6"
+  },
+  "donor_entries": [
+    {
+      "name": "org/trillionnium/hepta/local/ExplicitReadOnlySession.class",
+      "bytes": 15752,
+      "sha256": "c67f0800253743b25e9f7d613d3bda8511104d8fd07d8dacb240e2659d0849ac"
+    },
+    {
+      "name": "org/trillionnium/hepta/local/ExplicitReadOnlySession$Run.class",
+      "bytes": 23846,
+      "sha256": "9b57e80b55c2d45f9233e67ba796d28e31f2748fa3bb4174df230b65b096b99d"
+    },
+    {
+      "name": "org/trillionnium/hepta/local/ExplicitReadOnlyErrorEvidence.class",
+      "bytes": 5485,
+      "sha256": "b4db171bd0db5ff1b7b68558568c78666cbfc1c116f98774efd3dbb3cb00bcc2"
+    }
+  ],
+  "minimal_diff": {
+    "path": "/home/qq/hepta-razr-d1b5e200-readonly032-errors-r1/delivery-r1/Session-error-origin.diff",
+    "bytes": 10322,
+    "sha256": "0ca570b81721eefce836d5f7a40b7a05db43e12a2ab36466da5a6e9ae0458b08"
+  },
+  "source_index": {
+    "path": "/home/qq/hepta-razr-d1b5e200-readonly032-errors-r1/delivery-r1/SOURCE-INDEX.json",
+    "bytes": 21537,
+    "sha256": "2d36633aa9014b74c03b12f912fc5a103c972ca7ace7f1bdb3199894f398c399"
+  },
+  "source_evidence_archive": {
+    "path": "/home/qq/hepta-razr-d1b5e200-readonly032-errors-r1/delivery-r1/readonly032-error-origin-source-evidence.tar.xz",
+    "bytes": 118584,
+    "sha256": "8504be5085e19b879fa62928bbf1243ed0b89998e34c812a5c8d745349d5d523"
+  },
+  "compile_result": {
+    "path": "/home/qq/hepta-razr-d1b5e200-readonly032-errors-r1/compile-r1/RESULT.json",
+    "bytes": 7789,
+    "sha256": "62c66df4ce1761be997e10f9a59baf4982a71dc5896a011090332cff96ba8305"
+  },
+  "overlay_proof": {
+    "path": "/home/qq/hepta-razr-d1b5e200-readonly032-errors-r1/compile-r1/OVERLAY-PROOF.json",
+    "bytes": 1407,
+    "sha256": "b022178005c5ddbe6e132f3892b84baf67bbbab42120f461be107e16197afc02"
+  },
+  "host_regression": {
+    "path": "/home/qq/hepta-razr-d1b5e200-readonly032-errors-r1/test-r1/HOST-REGRESSION-RESULT.json",
+    "bytes": 14873,
+    "sha256": "585bb399f7785a570c5a1d5c4a1f416cf3da65ab941f58750a1fb774fcd634b1"
+  },
+  "tested_method_identity": {
+    "path": "/home/qq/hepta-razr-d1b5e200-readonly032-errors-r1/delivery-r1/evidence/TESTED-METHOD-IDENTITY.json",
+    "bytes": 114,
+    "sha256": "8fd60d2880e7de2ceb053320444a2cf52fa26396f6b41a65d04ca8dd4a5c2fbc"
+  },
+  "checks": {
+    "original_failure_reproduced": 7,
+    "fixed_actual_methods": 79,
+    "tested_method_identity": 7
+  },
+  "optional_aosp_r3": {
+    "qualification": "UNKNOWN_NOT_PASSED",
+    "job_id": "1a2d3e0837b-5600-311c",
+    "new_key_retry_performed": false,
+    "record": {
+      "path": "/home/qq/hepta-razr-d1b5e200-readonly032-errors-r1/delivery-r1/evidence/optional-aosp-r3/STATUS.json",
+      "bytes": 1309,
+      "sha256": "ebe0006ae8ea52711de6dbd1429e05c7d41ecc673c651c3e680d6d5177291b7a"
+    }
+  },
+  "merge_rule": "Only three listed donor class entries; preserve independent Broker/RecoveryClient 032 overlays. No fixture or JSON runtime entries in production.",
+  "original_strict_terminal_field_count": 18,
+  "preservation": {
+    "modified_old_methods": 3,
+    "preserved_old_methods_in_changed_classes": 41,
+    "unchanged_jar_entries": 2828,
+    "new_methods": 4,
+    "new_diagnostic_fields": 6
+  },
+  "readme": {
+    "path": "/home/qq/hepta-razr-d1b5e200-readonly032-errors-r1/delivery-r1/README.zh.md",
+    "bytes": 5680,
+    "sha256": "9b3c0d4f7b6f6c3438bd47ff50af0bf7de2afd0dc5a39a602baa9856cceaa9ee"
+  },
+  "commands": {
+    "path": "/home/qq/hepta-razr-d1b5e200-readonly032-errors-r1/delivery-r1/COMMANDS.json",
+    "bytes": 7068,
+    "sha256": "1b3ca5fba3eb27a71798aa868e5b600f5d370a7e096095083eac4f17dd62fe96"
+  }
+}

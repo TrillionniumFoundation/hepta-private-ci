@@ -1,0 +1,112 @@
+{
+  "build": {
+    "bytes": 219125,
+    "path": "/home/qq/hepta-razr-daf91a-20261231/release022/product032-readonly-lifecycle-r1/build-r1/BUILD-RESULT.json",
+    "sha256": "96a5faec3b08391f974b9a28857e6404b9963b0da70007da6b1d1ed13dfd0350"
+  },
+  "commands": [
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-I",
+        "-B",
+        "/home/qq/hepta-razr-daf91a-20261231/release022/product032-readonly-lifecycle-r1/source-signing-r1/prepare_signing032.py",
+        "--build-sha256",
+        "96a5faec3b08391f974b9a28857e6404b9963b0da70007da6b1d1ed13dfd0350",
+        "--verification-sha256",
+        "9ed8f255d38b0014215c48badb392e6f14d16b3ce9fc21d89f454f441c321be4"
+      ],
+      "elapsed_seconds": 0.45635451799898874,
+      "name": "prepare",
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-razr-daf91a-20261231/release022/product032-readonly-lifecycle-r1/signing-orchestration-r1/prepare.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 1215,
+        "path": "/home/qq/hepta-razr-daf91a-20261231/release022/product032-readonly-lifecycle-r1/signing-orchestration-r1/prepare.stdout",
+        "sha256": "fba5fc801d92ebc4aa62c44c16df50e2638701cf4ca4ad40f487376d2cdcb6f0"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-I",
+        "-B",
+        "/home/qq/hepta-razr-daf91a-20261231/release022/product032-readonly-lifecycle-r1/source-signing-r1/sign_hcsn_candidate032.py",
+        "--input",
+        "/home/qq/hepta-razr-daf91a-20261231/release022/release568766032-r1/SIGNING-INPUT.json",
+        "--input-sha256",
+        "35767c1cc234efaedb05a0397f587c41b2f7d3fc76eb19b2fd0f84d75e2bf07d",
+        "--check-only"
+      ],
+      "elapsed_seconds": 0.802787228996749,
+      "name": "check-only",
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-razr-daf91a-20261231/release022/product032-readonly-lifecycle-r1/signing-orchestration-r1/check-only.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 1362,
+        "path": "/home/qq/hepta-razr-daf91a-20261231/release022/product032-readonly-lifecycle-r1/signing-orchestration-r1/check-only.stdout",
+        "sha256": "75f291f37e99be98ecf1c42abfcb740e719ae67ac372a03efb3bf63c1dc00889"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-I",
+        "-B",
+        "/home/qq/hepta-razr-daf91a-20261231/release022/product032-readonly-lifecycle-r1/source-signing-r1/sign_hcsn_candidate032.py",
+        "--input",
+        "/home/qq/hepta-razr-daf91a-20261231/release022/release568766032-r1/SIGNING-INPUT.json",
+        "--input-sha256",
+        "35767c1cc234efaedb05a0397f587c41b2f7d3fc76eb19b2fd0f84d75e2bf07d",
+        "--execute"
+      ],
+      "elapsed_seconds": 2.504737406001368,
+      "name": "execute-once",
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/hepta-razr-daf91a-20261231/release022/product032-readonly-lifecycle-r1/signing-orchestration-r1/execute-once.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 324,
+        "path": "/home/qq/hepta-razr-daf91a-20261231/release022/product032-readonly-lifecycle-r1/signing-orchestration-r1/execute-once.stdout",
+        "sha256": "6ad06fc983155f9c12d4a6f8859ec1831165307b91da6eff851918e96fa8cc5e"
+      }
+    }
+  ],
+  "git_operations": 0,
+  "passed": true,
+  "phone_operations": 0,
+  "schema": "hepta.032.functional-signing-orchestration.v1",
+  "sources": [
+    {
+      "bytes": 13589,
+      "path": "/home/qq/hepta-razr-daf91a-20261231/release022/product032-readonly-lifecycle-r1/source-signing-r1/sign_hcsn_candidate032.py",
+      "sha256": "23a511498fcb1671a674975364da9a5b4b0eb041a9e7ab10808f0fb6d93ed3d4"
+    },
+    {
+      "bytes": 6606,
+      "path": "/home/qq/hepta-razr-daf91a-20261231/release022/product032-readonly-lifecycle-r1/source-signing-r1/prepare_signing032.py",
+      "sha256": "07edf28c681f2d771934d6e0c172fee36190b9c4bb0411df4e51b21995b1bf24"
+    },
+    {
+      "bytes": 24298,
+      "path": "/home/qq/hepta-razr-daf91a-20261231/release022/product032-readonly-lifecycle-r1/prepare_and_sign032_r1.py",
+      "sha256": "ba3509af45d32208389634b8a1aa98a263753f969f3b93b701d550c1a071f8a2"
+    }
+  ],
+  "verification": {
+    "bytes": 229700,
+    "path": "/home/qq/hepta-razr-daf91a-20261231/release022/product032-readonly-lifecycle-r1/verify-r1/VERIFICATION.json",
+    "sha256": "9ed8f255d38b0014215c48badb392e6f14d16b3ce9fc21d89f454f441c321be4"
+  }
+}

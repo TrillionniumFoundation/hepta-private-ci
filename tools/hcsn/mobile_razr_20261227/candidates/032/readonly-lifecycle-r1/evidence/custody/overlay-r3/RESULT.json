@@ -1,0 +1,53 @@
+{
+  "schema": "hepta.032.explicit-unlaunched-overlay-build.v1",
+  "passed": true,
+  "commands": [
+    {
+      "name": "compile",
+      "argv": [
+        "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/toolchain/jdk/bin/javac",
+        "--add-exports",
+        "java.base/jdk.internal.org.objectweb.asm=ALL-UNNAMED",
+        "--add-exports",
+        "java.base/jdk.internal.org.objectweb.asm.tree=ALL-UNNAMED",
+        "--add-exports",
+        "java.base/jdk.internal.org.objectweb.asm.util=ALL-UNNAMED",
+        "--add-exports",
+        "java.base/jdk.internal.org.objectweb.asm.commons=ALL-UNNAMED",
+        "-d",
+        "/home/qq/hepta-razr-d1b5e200-readonly032-custody-r1/overlay-r3/tools",
+        "/home/qq/hepta-razr-d1b5e200-readonly032-custody-r1/source-r2/ApplyExplicitUnlaunched032.java"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "overlay",
+      "argv": [
+        "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/toolchain/jdk/bin/java",
+        "--add-exports",
+        "java.base/jdk.internal.org.objectweb.asm=ALL-UNNAMED",
+        "--add-exports",
+        "java.base/jdk.internal.org.objectweb.asm.tree=ALL-UNNAMED",
+        "--add-exports",
+        "java.base/jdk.internal.org.objectweb.asm.util=ALL-UNNAMED",
+        "--add-exports",
+        "java.base/jdk.internal.org.objectweb.asm.commons=ALL-UNNAMED",
+        "-cp",
+        "/home/qq/hepta-razr-d1b5e200-readonly032-custody-r1/overlay-r3/tools",
+        "ApplyExplicitUnlaunched032",
+        "/home/qq/hepta-razr-daf91a-20261231/release022/product031-current-history-r1/build-r2/hepta-031-classes.jar",
+        "/home/qq/hepta-razr-d1b5e200-readonly032-custody-r1/compile-r1/baseline-classes",
+        "/home/qq/hepta-razr-d1b5e200-readonly032-custody-r1/compile-r2/candidate-classes",
+        "/home/qq/hepta-razr-d1b5e200-readonly032-custody-r1/overlay-r3/hepta-actual031-explicit-unlaunched-candidate.jar",
+        "/home/qq/hepta-razr-d1b5e200-readonly032-custody-r1/overlay-r3/OVERLAY-PROOF.json"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"schema\":\"hepta.032.explicit-unlaunched-overlay.v1\",\"passed\":true,\"actual031\":{\"bytes\":8345783,\"sha256\":\"0adea4181c11ad099144d8d89c34f19576ffd38dccacfb2d7f1b690067cf4ab7\"},\"candidate\":{\"bytes\":8409949,\"sha256\":\"9b31f3611e103b340cbc534c646f3408502839edc761ef79107e2e988524bbe8\"},\"donor\":{\"bytes\":139525,\"sha256\":\"42b910673b15f3dad2b10b1dd43743bd5606f6d689e2ed33cf3af6dd93eb49a0\"},\"entries\":[{\"entry\":\"org/trillionnium/hepta/background/BackgroundDisplayBroker$ExplicitUnlaunchedProbe032.class\",\"bytes\":7789,\"sha256\":\"288161a0a7b4b3e65b5e558e2b282df47925f6b82aabf2adb839f8a809a5b4eb\"},{\"entry\":\"org/trillionnium/hepta/background/BackgroundDisplayBroker.class\",\"bytes\":282169,\"sha256\":\"647805e6dad8f22c825615326ce82a825e9f00a4f7a9b8abd1718f94290796ae\"},{\"entry\":\"org/trillionnium/hepta/background/RetainedProfileCleanupAttempt.class\",\"bytes\":21034,\"sha256\":\"e724d5aa0761179fa48cb43baf4b17f6c2984c61489aa4027b321c890265e33c\"},{\"entry\":\"org/trillionnium/hepta/background/ProfileDisplayCustody.class\",\"bytes\":5976,\"sha256\":\"4b685619fbdd7c87c490438828cac24b6301628b5a5412621b57b80e1d207685\"},{\"entry\":\"org/trillionnium/hepta/local/ExplicitReadOnlyRecoveryClient.class\",\"bytes\":17394,\"sha256\":\"b03c4b23e9ef132c3997c53a5772059d6ad2d4d9e952d9bc1c9b21766d669fa9\"},{\"entry\":\"org/trillionnium/hepta/background/ExplicitReadOnlyUnlaunchedDisplayCleanup$1.class\",\"bytes\":3776,\"sha256\":\"d12a52cc690610c80ac324a2b3b6167e4b01cb08f7cce794dfebc978a4050010\"},{\"entry\":\"org/trillionnium/hepta/background/ExplicitReadOnlyUnlaunchedDisplayCleanup$ApiEntry.class\",\"bytes\":430,\"sha256\":\"d01a4c731f3b7252c906281aec02a41b0aeb0706053f06bb13d0dd9f3d237b79\"},{\"entry\":\"org/trillionnium/hepta/background/ExplicitReadOnlyUnlaunchedDisplayCleanup$Probe.class\",\"bytes\":1081,\"sha256\":\"7c0d75b2f701a3267a5f3a04483a500828c4c61dc372254ef2528fea8f18061f\"},{\"entry\":\"org/trillionnium/hepta/background/ExplicitReadOnlyUnlaunchedDisplayCleanup$Proof.class\",\"bytes\":2211,\"sha256\":\"eb1fe2093fd0b9640a9d0606369349fda7bc393917127fdf98feba06866900db\"},{\"entry\":\"org/trillionnium/hepta/background/ExplicitReadOnlyUnlaunchedDisplayCleanup$State.class\",\"bytes\":1371,\"sha256\":\"dee442a494dc00e06f69e4e75dff83af94ab64ed31d87366985b51b51d6f717a\"},{\"entry\":\"org/trillionnium/hepta/background/ExplicitReadOnlyUnlaunchedDisplayCleanup.class\",\"bytes\":19253,\"sha256\":\"6a53d79cc6feaf0abfe7c2aa257f794d39914a2190fd313ecf3a462d63ecec8b\"},{\"entry\":\"org/trillionnium/hepta/background/RetainedProfileCleanupAttempt$ExplicitUnlaunchedWork032.class\",\"bytes\":895,\"sha256\":\"3ed64fe1361009e8553e30bcd778c71d920d6e11931a752f5f7540f5a8f8d88e\"}],\"classes\":[{\"entry\":\"org/trillionnium/hepta/background/BackgroundDisplayBroker.class\",\"before\":{\"bytes\":276947,\"sha256\":\"797a3727135149f0b213dc882e5a9d63b74452cb270229578436f6d6c341957f\"},\"after\":{\"bytes\":282169,\"sha256\":\"647805e6dad8f22c825615326ce82a825e9f00a4f7a9b8abd1718f94290796ae\"},\"changed_old_methods\":[\"<init>(Lorg/trillionnium/hepta/background/BrokerProtocol$Config;)V\",\"launchProfile(Lorg/trillionnium/hepta/background/BrokerProtocol$Request;Z)Z\",\"lambda$startRetainedCleanupServer$61()V\"],\"unchanged_old_methods\":285,\"new_methods\":[\"initializeExplicitUnlaunched032()V\",\"markExplicitLaunch032()V\",\"explicitUnlaunchedCleanupState032()Lorg/trillionnium/hepta/background/ExplicitReadOnlyUnlaunchedDisplayCleanup$State;\",\"runRetainedProfileOrExplicit032(Lorg/trillionnium/hepta/background/RetainedProfileCleanupAttempt;Lorg/trillionnium/hepta/background/RetainedProfileCleanupAttempt$Work;Lorg/trillionnium/hepta/background/BackgroundDisplayBroker;)V\",\"completeExplicitUnlaunched032()V\",\"cleanupExplicitUnlaunchedDisplay032(Lorg/trillionnium/hepta/background/BrokerProtocol$RetainedCleanupRequest;)Lorg/trillionnium/hepta/background/ExplicitReadOnlyUnlaunchedDisplayCleanup$Proof;\",\"access$explicit032$800(Lorg/trillionnium/hepta/background/BackgroundDisplayBroker;)Landroid/hardware/display/VirtualDisplay;\",\"access$explicit032$700(Lorg/trillionnium/hepta/background/BackgroundDisplayBroker;)Landroid/hardware/display/VirtualDisplay;\",\"access$explicit032$1700(Lorg/trillionnium/hepta/background/BackgroundDisplayBroker;)Lorg/trillionnium/hepta/background/PublicOwnGroupFramework;\",\"access$explicit032$3100(Lorg/trillionnium/hepta/background/BackgroundDisplayBroker;)Lorg/trillionnium/hepta/background/PublicProfileRecentHistory$Baseline;\",\"access$explicit032$900(Lorg/trillionnium/hepta/background/BackgroundDisplayBroker;)I\",\"access$explicit032$1600(Lorg/trillionnium/hepta/background/BackgroundDisplayBroker;)Ljava/lang/String;\",\"access$explicit032$5700(Lorg/trillionnium/hepta/background/BackgroundDisplayBroker;)Lorg/trillionnium/hepta/background/ExplicitReadOnlyUnlaunchedDisplayCleanup$State;\",\"access$explicit032$3700(Lorg/trillionnium/hepta/background/BackgroundDisplayBroker;J[Lorg/trillionnium/hepta/background/PublicProfileRecentHistory$Snapshot;IZ)Lorg/json/JSONObject;\",\"access$explicit032$3402(Lorg/trillionnium/hepta/background/BackgroundDisplayBroker;Z)Z\",\"access$explicit032$2500(Lorg/trillionnium/hepta/background/BackgroundDisplayBroker;)Landroid/media/ImageReader;\",\"access$explicit032$2600(Lorg/trillionnium/hepta/background/BackgroundDisplayBroker;)Landroid/os/HandlerThread;\",\"access$explicit032$3400(Lorg/trillionnium/hepta/background/BackgroundDisplayBroker;)Z\",\"access$explicit032$3800(Lorg/trillionnium/hepta/background/BackgroundDisplayBroker;J)Lorg/json/JSONObject;\",\"access$explicit032$2700(Lorg/trillionnium/hepta/background/BackgroundDisplayBroker;)Lorg/trillionnium/hepta/background/PublicOwnGroupSurfaceRetirement;\"]},{\"entry\":\"org/trillionnium/hepta/background/RetainedProfileCleanupAttempt.class\",\"before\":{\"bytes\":17921,\"sha256\":\"d10790af6f831cf2293e8a4809b97909a3820b2fcf5ef911d36f2ef00115ef70\"},\"after\":{\"bytes\":21034,\"sha256\":\"e724d5aa0761179fa48cb43baf4b17f6c2984c61489aa4027b321c890265e33c\"},\"changed_old_methods\":[\"requireFailedRequest(Ljava/lang/String;)V\",\"originalEvidence()Ljava/util/Map;\"],\"unchanged_old_methods\":19,\"new_methods\":[\"runExplicitUnlaunched032(Lorg/trillionnium/hepta/background/ExplicitReadOnlyUnlaunchedDisplayCleanup;Lorg/trillionnium/hepta/background/RetainedProfileCleanupAttempt$ExplicitUnlaunchedWork032;)V\",\"completedExplicitUnlaunchedProof032()Lorg/trillionnium/hepta/background/ExplicitReadOnlyUnlaunchedDisplayCleanup$Proof;\",\"explicitUnlaunchedEvidence032()Ljava/util/Map;\"]},{\"entry\":\"org/trillionnium/hepta/background/ProfileDisplayCustody.class\",\"before\":{\"bytes\":5295,\"sha256\":\"27d879b4455485f3cc38c54b0da75a4a37bd13c764448c74fd96f0307d65ab5f\"},\"after\":{\"bytes\":5976,\"sha256\":\"4b685619fbdd7c87c490438828cac24b6301628b5a5412621b57b80e1d207685\"},\"changed_old_methods\":[\"retain()Z\",\"unknownRetained()Z\"],\"unchanged_old_methods\":15,\"new_methods\":[\"retainedExplicitUnlaunchedObservedAbsent032(Lorg/trillionnium/hepta/background/ExplicitReadOnlyUnlaunchedDisplayCleanup;Lorg/trillionnium/hepta/background/ExplicitReadOnlyUnlaunchedDisplayCleanup$Proof;)V\"]},{\"entry\":\"org/trillionnium/hepta/local/ExplicitReadOnlyRecoveryClient.class\",\"before\":{\"bytes\":17000,\"sha256\":\"3fed9dd0caad1408b632d079f99dfabb18e49f99cd75577676aded4d1fd0634a\"},\"after\":{\"bytes\":17394,\"sha256\":\"b03c4b23e9ef132c3997c53a5772059d6ad2d4d9e952d9bc1c9b21766d669fa9\"},\"changed_old_methods\":[\"cleanupOnce(Landroid/content/Context;Lorg/trillionnium/hepta/local/QualificationScopeConfig$FilesRoot;Ljava/io/File;Ljava/io/File;Lorg/trillionnium/hepta/local/ExplicitReadOnlySession$RecoveryPermit;)V\"],\"unchanged_old_methods\":7,\"new_methods\":[]}],\"unchanged_original_entries\":2826,\"unchanged_old_methods\":326,\"old_methods_modified\":8,\"old_class_methods_added\":24,\"new_probe_class\":\"org/trillionnium/hepta/background/BackgroundDisplayBroker$ExplicitUnlaunchedProbe032\",\"private_accessor_aliases\":[\"access$800\",\"access$700\",\"access$1700\",\"access$3100\",\"access$900\",\"access$1600\",\"access$5700\",\"access$3700\",\"access$3402\",\"access$2500\",\"access$2600\",\"access$3400\",\"access$3800\",\"access$2700\"],\"original_broker_method_bodies_preserved_after_hook_removal\":true,\"general_policy_classes_unchanged\":true,\"previous_product_overlays_unchanged\":true,\"phone_operations\":0,\"old_phone_owner_resolved\":false}\n",
+      "stderr": ""
+    }
+  ],
+  "phone_operations": 0,
+  "git_operations": 0
+}

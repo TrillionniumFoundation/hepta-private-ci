@@ -1,0 +1,61 @@
+{
+  "schema": "hepta.032.explicit-unlaunched-compile.v1",
+  "passed": true,
+  "commands": [
+    {
+      "name": "baseline",
+      "argv": [
+        "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/toolchain/jdk/bin/javac",
+        "-source",
+        "8",
+        "-target",
+        "8",
+        "-encoding",
+        "UTF-8",
+        "-Xlint:-options",
+        "-sourcepath",
+        "",
+        "-classpath",
+        "/home/qq/hepta-razr-daf91a-20261231/release022/product031-current-history-r1/build-r2/hepta-031-classes.jar:/home/qq/hepta-razr-final-e20-20261229/app-candidate013/deps/compiler/android.jar",
+        "-d",
+        "/home/qq/hepta-razr-d1b5e200-readonly032-custody-r1/compile-r1/baseline-classes",
+        "/home/qq/hepta-razr-d1b5e200-readonly032-custody-r1/baseline/org/trillionnium/hepta/background/BackgroundDisplayBroker.java",
+        "/home/qq/hepta-razr-d1b5e200-readonly032-custody-r1/baseline/org/trillionnium/hepta/background/ProfileDisplayCustody.java",
+        "/home/qq/hepta-razr-d1b5e200-readonly032-custody-r1/baseline/org/trillionnium/hepta/background/RetainedProfileCleanupAttempt.java",
+        "/home/qq/hepta-razr-d1b5e200-readonly032-custody-r1/baseline/org/trillionnium/hepta/local/ExplicitReadOnlyRecoveryClient.java"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "Note: /home/qq/hepta-razr-d1b5e200-readonly032-custody-r1/baseline/org/trillionnium/hepta/background/BackgroundDisplayBroker.java uses or overrides a deprecated API.\nNote: Recompile with -Xlint:deprecation for details.\n"
+    },
+    {
+      "name": "candidate",
+      "argv": [
+        "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/toolchain/jdk/bin/javac",
+        "-source",
+        "8",
+        "-target",
+        "8",
+        "-encoding",
+        "UTF-8",
+        "-Xlint:-options",
+        "-sourcepath",
+        "",
+        "-classpath",
+        "/home/qq/hepta-razr-daf91a-20261231/release022/product031-current-history-r1/build-r2/hepta-031-classes.jar:/home/qq/hepta-razr-final-e20-20261229/app-candidate013/deps/compiler/android.jar",
+        "-d",
+        "/home/qq/hepta-razr-d1b5e200-readonly032-custody-r1/compile-r1/candidate-classes",
+        "/home/qq/hepta-razr-d1b5e200-readonly032-custody-r1/candidate/org/trillionnium/hepta/background/BackgroundDisplayBroker.java",
+        "/home/qq/hepta-razr-d1b5e200-readonly032-custody-r1/candidate/org/trillionnium/hepta/background/ExplicitReadOnlyUnlaunchedDisplayCleanup.java",
+        "/home/qq/hepta-razr-d1b5e200-readonly032-custody-r1/candidate/org/trillionnium/hepta/background/ProfileDisplayCustody.java",
+        "/home/qq/hepta-razr-d1b5e200-readonly032-custody-r1/candidate/org/trillionnium/hepta/background/RetainedProfileCleanupAttempt.java",
+        "/home/qq/hepta-razr-d1b5e200-readonly032-custody-r1/candidate/org/trillionnium/hepta/local/ExplicitReadOnlyRecoveryClient.java"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "Note: /home/qq/hepta-razr-d1b5e200-readonly032-custody-r1/candidate/org/trillionnium/hepta/background/BackgroundDisplayBroker.java uses or overrides a deprecated API.\nNote: Recompile with -Xlint:deprecation for details.\n"
+    }
+  ],
+  "phone_operations": 0,
+  "git_operations": 0
+}

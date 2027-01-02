@@ -1,0 +1,117 @@
+{
+  "schema": "hepta.032.actual-retained-finally-host-regression.v1",
+  "passed": true,
+  "commands": [
+    {
+      "name": "compile-tools",
+      "argv": [
+        "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/toolchain/jdk/bin/javac",
+        "--add-exports",
+        "java.base/jdk.internal.org.objectweb.asm=ALL-UNNAMED",
+        "--add-exports",
+        "java.base/jdk.internal.org.objectweb.asm.tree=ALL-UNNAMED",
+        "-d",
+        "/home/qq/hepta-razr-d1b5e200-readonly032-custody-r1/flow-r1/tools",
+        "/home/qq/hepta-razr-d1b5e200-readonly032-custody-r1/flow-source-r1/HostRetainedFlowPatch032.java"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "fixture-adapter",
+      "argv": [
+        "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/toolchain/jdk/bin/java",
+        "--add-exports",
+        "java.base/jdk.internal.org.objectweb.asm=ALL-UNNAMED",
+        "--add-exports",
+        "java.base/jdk.internal.org.objectweb.asm.tree=ALL-UNNAMED",
+        "-cp",
+        "/home/qq/hepta-razr-d1b5e200-readonly032-custody-r1/flow-r1/tools",
+        "HostRetainedFlowPatch032",
+        "/home/qq/hepta-razr-d1b5e200-readonly032-custody-r1/overlay-r3/hepta-actual031-explicit-unlaunched-candidate.jar",
+        "/home/qq/hepta-razr-d1b5e200-readonly032-custody-r1/flow-r1/HOST-ONLY-retained-flow.jar"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"passed\":true,\"scope\":\"HOST_ONLY_FRAMEWORK_ADAPTER_AND_COMPLETION_COUNTER\",\"production_retained_lambda_unchanged\":true,\"shared_readers_no_General_only_domain\":true,\"physical_reader_explicit_and_ordinary_targets\":true,\"packaging_allowed\":false}\n",
+      "stderr": ""
+    },
+    {
+      "name": "compile-fixtures",
+      "argv": [
+        "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/toolchain/jdk/bin/javac",
+        "-source",
+        "8",
+        "-target",
+        "8",
+        "-encoding",
+        "UTF-8",
+        "-Xlint:-options",
+        "-cp",
+        "/home/qq/hepta-razr-d1b5e200-readonly032-custody-r1/overlay-r3/hepta-actual031-explicit-unlaunched-candidate.jar:/home/qq/hepta-razr-d1b5e200-readonly032-custody-r1/test-r4/classes:/home/qq/hepta-razr-final-e20-20261229/app-candidate013/qualification-final-r3/runtime/aosp-android16-json.jar:/home/qq/hepta-razr-final-e20-20261229/app-candidate013/deps/compiler/android.jar",
+        "-d",
+        "/home/qq/hepta-razr-d1b5e200-readonly032-custody-r1/flow-r1/classes",
+        "/home/qq/hepta-razr-d1b5e200-readonly032-custody-r1/flow-source-r1/android/net/Credentials.java",
+        "/home/qq/hepta-razr-d1b5e200-readonly032-custody-r1/flow-source-r1/android/net/LocalSocket.java",
+        "/home/qq/hepta-razr-d1b5e200-readonly032-custody-r1/flow-source-r1/android/net/LocalServerSocket.java",
+        "/home/qq/hepta-razr-d1b5e200-readonly032-custody-r1/flow-source-r1/org/trillionnium/hepta/background/RetainedFinallyFixture032.java"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "actual-retained-finally",
+      "argv": [
+        "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/toolchain/jdk/bin/java",
+        "-Xverify:all",
+        "-cp",
+        "/home/qq/hepta-razr-d1b5e200-readonly032-custody-r1/flow-r1/classes:/home/qq/hepta-razr-d1b5e200-readonly032-custody-r1/test-r4/classes:/home/qq/hepta-razr-d1b5e200-readonly032-custody-r1/flow-r1/HOST-ONLY-retained-flow.jar:/home/qq/hepta-razr-final-e20-20261229/app-candidate013/qualification-final-r3/runtime/aosp-android16-json.jar:/home/qq/hepta-razr-final-e20-20261229/app-candidate013/deps/compiler/android.jar",
+        "org.trillionnium.hepta.background.RetainedFinallyFixture032"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"schema\":\"hepta.032.actual-class-host-test.v1\",\"mode\":\"actual032-retained-finally-normal-and-exception\",\"passed\":true,\"checks\":24,\"expected_refusals\":0,\"names\":[\"actual_retained_server_lambda_found\",\"same_original_broker_adapter\",\"peer_closed_before_custody_completion\",\"normal_reply_one_finally_completion\",\"normal_reply_one_policy_and_original_handle_effect\",\"normal_reply_only_live_custody_ended\",\"normal_reply_actual_owner_proof\",\"normal_reply_one_peer_no_replay\",\"normal_reply_peer_closed\",\"normal_frame_bound\",\"normal_single_frame\",\"normal_real_attempt_receipt\",\"normal_reply_original_reply_timer_drained\",\"actual_retained_server_lambda_found\",\"same_original_broker_adapter\",\"peer_closed_before_custody_completion\",\"write_exception_one_finally_completion\",\"write_exception_one_policy_and_original_handle_effect\",\"write_exception_only_live_custody_ended\",\"write_exception_actual_owner_proof\",\"write_exception_one_peer_no_replay\",\"write_exception_peer_closed\",\"write_exception_actual_frame_write_threw\",\"write_exception_original_reply_timer_drained\"],\"framework_census_fixture\":true,\"phone_operations\":0,\"old_phone_owner_resolved\":false}\n",
+      "stderr": ""
+    }
+  ],
+  "candidate": {
+    "path": "/home/qq/hepta-razr-d1b5e200-readonly032-custody-r1/overlay-r3/hepta-actual031-explicit-unlaunched-candidate.jar",
+    "bytes": 8409949,
+    "sha256": "9b31f3611e103b340cbc534c646f3408502839edc761ef79107e2e988524bbe8"
+  },
+  "policy_tests": {
+    "path": "/home/qq/hepta-razr-d1b5e200-readonly032-custody-r1/test-r4/RESULT.json",
+    "bytes": 14335,
+    "sha256": "fb9034abf9aded9c035b2dd02d19480020230c68ab2c968eb8831822acf9c718"
+  },
+  "json_runtime": {
+    "path": "/home/qq/hepta-razr-final-e20-20261229/app-candidate013/qualification-final-r3/runtime/aosp-android16-json.jar",
+    "bytes": 21360,
+    "sha256": "1a17f2ecbdae2f8107367d687e123f5e02abad2d5e3a6ad59519c71e03160d2b"
+  },
+  "test_sources": [
+    {
+      "path": "/home/qq/hepta-razr-d1b5e200-readonly032-custody-r1/flow-source-r1/android/net/Credentials.java",
+      "bytes": 238,
+      "sha256": "481b6e57f173205213efa5b06320447ba5afe3f0556a05ba3560bc20cc89edf6"
+    },
+    {
+      "path": "/home/qq/hepta-razr-d1b5e200-readonly032-custody-r1/flow-source-r1/android/net/LocalSocket.java",
+      "bytes": 1033,
+      "sha256": "c66ae7321d93d5add46be796627163b14c5861199241e7782d8e6698995b249f"
+    },
+    {
+      "path": "/home/qq/hepta-razr-d1b5e200-readonly032-custody-r1/flow-source-r1/android/net/LocalServerSocket.java",
+      "bytes": 577,
+      "sha256": "8be8b1cbc3b50a22e82e32113aa3631f27c8f91eb8c843ce356c18aa3cd5b93b"
+    },
+    {
+      "path": "/home/qq/hepta-razr-d1b5e200-readonly032-custody-r1/flow-source-r1/org/trillionnium/hepta/background/RetainedFinallyFixture032.java",
+      "bytes": 4590,
+      "sha256": "74eeeb0636a932ecdd4e5a9a2015864d826ea00500b444051b056fd3f9afdb67"
+    }
+  ],
+  "phone_operations": 0,
+  "old_phone_owner_resolved": false,
+  "fixture_jar_packaging_allowed": false
+}
