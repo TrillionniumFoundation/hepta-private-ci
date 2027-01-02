@@ -120,6 +120,7 @@ caller_markers = ["operations.attach", "attach_production_operations", "run_prod
 
 [[boundary]]
 id = "learning_artifact_owner_bootstrap"
+call_pattern = 'LearningArtifactOwnerHost::open(?:_with_withdrawal_registry|_with_complete_provenance_and_withdrawal_registry)?\s*\('
 symbol = "LearningArtifactOwnerHost::open"
 definition_path = "codex-rs/hepta-learning-artifacts/src/owner_host.rs"
 definition_markers = ["pub struct LearningArtifactOwnerHost", "pub fn open", "SignedArtifactWriterLeaseV1"]
@@ -128,11 +129,12 @@ caller_markers = ["LearningArtifactOwnerHost::open", "LearningArtifactOwnerServi
 
 [[boundary]]
 id = "learning_artifact_owner_restart"
+call_pattern = 'LearningArtifactOwnerHost::(?:open_with_required_current_head|open_with_withdrawal_registry|open_with_complete_provenance_and_withdrawal_registry)\s*\('
 symbol = "LearningArtifactOwnerHost::open_with_required_current_head"
 definition_path = "codex-rs/hepta-learning-artifacts/src/owner_host.rs"
 definition_markers = ["pub fn open_with_required_current_head", "CurrentHeadRollback", "required_current_head"]
 product_callers = ["codex-rs/hepta-learning-artifacts/src/owner_service.rs"]
-caller_markers = ["LearningArtifactOwnerHost::open_with_required_current_head", "LearningArtifactOwnerService"]
+caller_markers = ["LearningArtifactOwnerHost::open_with_withdrawal_registry", "LearningArtifactOwnerHost::open_with_complete_provenance_and_withdrawal_registry", "config.required_current_head.clone()", "LearningArtifactOwnerService"]
 
 [[boundary]]
 id = "learning_artifact_verified_current_view"

@@ -93,7 +93,7 @@ jobs:
       deployment: false
     env:
       # Both the build and staging rebuild use the same artifact configuration.
-      BAZEL_CONFIG: ${{ github.repository == 'TrillionniumFoundation/hepta-private-ci' && format('{0}-native', matrix.bazel_config) || matrix.bazel_config }}
+      BAZEL_CONFIG: ${{ matrix.bazel_config }}
     strategy:
       fail-fast: false
       matrix:
