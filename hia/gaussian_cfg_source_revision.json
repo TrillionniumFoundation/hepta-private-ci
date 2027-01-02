@@ -1,6 +1,6 @@
 {
   "schema": "codex.hia.gaussian-cfg-source-revision.v1",
-  "source_base": "0fcb844d1ecc84c1e65a1cbf356f7e2a772c7171",
+  "source_base": "2eadb0889d28bdbdb4121770419dedff8b3efcd4",
   "historical_qualification_transferred": false,
   "native_qualification_transferred": false,
   "performance_qualification_transferred": false,
@@ -78,11 +78,36 @@
         "git_blob": "9e1e9206e78e1c649453090f94995e58b2869a34"
       },
       "current_identity": {
-        "bytes": 22403,
-        "sha256": "76a52daf8ac9d600c9dc422479bb2d610ed811ac00a6f51e58c58a9993d5442d",
-        "git_blob": "01d7637a528aa268484d70d1714c9035c9690a9c"
+        "bytes": 24189,
+        "sha256": "568a35a04b98b9e567ac2c500536339c51e0dfe6e26a53843cac0cb2beb72521",
+        "git_blob": "e12870f5ffdf0ddef2faa416d32689eeb6211f7d"
       },
       "operations": [
+        {
+          "occurrences": 1,
+          "current_text": "pub use cell_inference::infer_cell;\npub use cell_inference::infer_cell_with_clock;\npub use cell_inference::recover_cell_inference;\npub use cell_journal::CellGaussianHostClockV1;\npub use cell_journal::CellGaussianSettlementV1;\npub use cell_journal::CellGaussianWorkerPortV1;\npub use cell_journal::CellGaussianWorkerReadbackV1;\npub use cell_journal::CellHistoricalCheckpointQueryV1;\npub use cell_journal::CellHistoricalCheckpointV1;\npub use cell_journal::CellHistoricalEligibilityV1;\n",
+          "previous_text": "pub use cell_inference::infer_cell;\npub use cell_inference::infer_cell_with_clock;\npub use cell_inference::recover_cell_inference;\npub use cell_journal::CellHistoricalCheckpointQueryV1;\npub use cell_journal::CellHistoricalCheckpointV1;\npub use cell_journal::CellHistoricalEligibilityV1;\n"
+        },
+        {
+          "occurrences": 1,
+          "current_text": "pub use cell_evidence::canonical_cell_evidence_digest_v1;\npub use cell_fence::CellParentFenceReceiptV1;\npub use cell_fence::CellTemporalSplitFenceRequestV1;\npub use cell_gaussian_checkpoint::CellGaussianCheckpointV1;\npub use cell_gaussian_checkpoint::CellGaussianTransitionV1;\npub use cell_gaussian_journal_types::CellGaussianAdmissionV1;\npub use cell_gaussian_journal_types::CellGaussianDispatchV1;\npub use cell_gaussian_journal_types::CellGaussianDispositionV1;\npub use cell_gaussian_journal_types::CellGaussianInputV1;\npub use cell_gaussian_journal_types::CellGaussianReceiptV1;\npub use cell_gaussian_journal_types::CellGaussianWorkerBindingV1;\npub use cell_gaussian_journal_types::CellGaussianWorkerCostV1;\npub use cell_gaussian_kernel::CellGaussianKernelV1;\npub use cell_head::CellHeadError;\npub use cell_head::CellHeadOutputV1;\npub use cell_head::CellHeadV1;\n",
+          "previous_text": "pub use cell_evidence::canonical_cell_evidence_digest_v1;\npub use cell_fence::CellParentFenceReceiptV1;\npub use cell_fence::CellTemporalSplitFenceRequestV1;\npub use cell_head::CellHeadError;\npub use cell_head::CellHeadOutputV1;\npub use cell_head::CellHeadV1;\n"
+        },
+        {
+          "occurrences": 1,
+          "current_text": "mod weight_edit;\nmod witness;\n\npub use gaussian_pairwise_forecast::GAUSSIAN_PAIRWISE_FORECAST_INPUT_BYTES_V1;\npub use gaussian_pairwise_forecast::GAUSSIAN_PAIRWISE_FORECAST_OUTPUT_BYTES_V1;\npub use gaussian_pairwise_forecast::GaussianPairwiseForecastIdentityV1;\npub use gaussian_pairwise_forecast::GaussianPairwiseForecastRequestV1;\npub use gaussian_pairwise_forecast::GaussianPairwiseForecastV1;\n#[cfg(feature = \"gaussian-pairwise-forecast-native\")]\npub use gaussian_pairwise_forecast_native::GaussianPairwiseForecastLocalAttemptV1;\n#[cfg(feature = \"gaussian-pairwise-forecast-native\")]\npub use gaussian_pairwise_forecast_native::GaussianPairwiseForecastNativeErrorV1;\n#[cfg(feature = \"gaussian-pairwise-forecast-native\")]\npub use gaussian_pairwise_forecast_native::GaussianPairwiseForecastPurposeV1;\npub use gaussian_pairwise_frame::GAUSSIAN_PAIRWISE_FRAME_BYTES_V1;\npub use gaussian_pairwise_frame::GAUSSIAN_PAIRWISE_MASS_COUNT_V1;\npub use gaussian_pairwise_frame::GaussianPairwiseFrameErrorV1;\n",
+          "previous_text": "mod weight_edit;\nmod witness;\n\npub use gaussian_pairwise_frame::GAUSSIAN_PAIRWISE_FRAME_BYTES_V1;\npub use gaussian_pairwise_frame::GAUSSIAN_PAIRWISE_MASS_COUNT_V1;\npub use gaussian_pairwise_frame::GaussianPairwiseFrameErrorV1;\n"
+        },
+        {
+          "occurrences": 1,
+          "current_text": "mod continuous_time;\nmod deletion;\nmod f32_q24_input;\nmod gaussian_pairwise_forecast;\n#[cfg(feature = \"gaussian-pairwise-forecast-native\")]\nmod gaussian_pairwise_forecast_native;\nmod gaussian_pairwise_frame;\n#[cfg(feature = \"gaussian-pairwise-native\")]\nmod gaussian_pairwise_native;\n",
+          "previous_text": "mod continuous_time;\nmod deletion;\nmod f32_q24_input;\nmod gaussian_pairwise_frame;\n#[cfg(feature = \"gaussian-pairwise-native\")]\nmod gaussian_pairwise_native;\n"
+        },
+        {
+          "occurrences": 1,
+          "current_text": "mod cell_composite;\nmod cell_evidence;\nmod cell_fence;\nmod cell_gaussian_checkpoint;\nmod cell_gaussian_journal_types;\nmod cell_gaussian_kernel;\nmod cell_head;\nmod cell_head_artifact;\nmod cell_inference;\n",
+          "previous_text": "mod cell_composite;\nmod cell_evidence;\nmod cell_fence;\nmod cell_head;\nmod cell_head_artifact;\nmod cell_inference;\n"
+        },
         {
           "occurrences": 1,
           "current_text": "mod phase_belief_cell;\nmod phase_pair_gate_value;\nmod phase_pair_program;\nmod plasticity;\n",
@@ -123,11 +148,21 @@
         "git_blob": "a041ef0d393a3e96349ee65e218a8b1599eaea73"
       },
       "current_identity": {
-        "bytes": 19944,
-        "sha256": "0355721f475f9ad7778b1ef8362a78c9f1943a0c7ff61d15d1a233de4cbb95af",
-        "git_blob": "63ac0a85988b72f34306eb5b92348e781801d2e3"
+        "bytes": 20204,
+        "sha256": "0a743a75a307767cd39e2a0aa09046befb6dd1d1baa35f0f06901c18f03789f7",
+        "git_blob": "c33f3831831ac1399814d3ac2b02bd085b83170a"
       },
       "operations": [
+        {
+          "occurrences": 1,
+          "current_text": "    if cfg!(feature = \"gaussian-pairwise-frame\") {\n        gaussian_owned::link_owned_native(\"gaussian_pairwise_frame\");\n    }\n    #[cfg(feature = \"gaussian-pairwise-forecast\")]\n    gaussian_forecast_owned::link_owned_native(\"gaussian_pairwise_forecast\");\n    if std::env::var_os(\"CARGO_FEATURE_NATIVE_TURN_CAPTURE_STATE\").is_some() {\n        link_native(\"native_turn_capture_state\");\n    }\n",
+          "previous_text": "    if cfg!(feature = \"gaussian-pairwise-frame\") {\n        gaussian_owned::link_owned_native(\"gaussian_pairwise_frame\");\n    }\n    if std::env::var_os(\"CARGO_FEATURE_NATIVE_TURN_CAPTURE_STATE\").is_some() {\n        link_native(\"native_turn_capture_state\");\n    }\n"
+        },
+        {
+          "occurrences": 1,
+          "current_text": "// Keep every literal HIA helper in rustc dep-info in every feature mode.\n// The compile-time feature still controls only the linking call below.\nmod gaussian_owned {\n    include!(\"../../../hia/cargo_owned_build.rs\");\n}\n\n#[cfg(feature = \"gaussian-pairwise-forecast\")]\nmod gaussian_forecast_owned {\n    include!(\"../../../hia/cargo_owned_build.rs\");\n}\n\n",
+          "previous_text": "// Keep every literal HIA helper in rustc dep-info in every feature mode.\n// The compile-time feature still controls only the linking call below.\nmod gaussian_owned {\n    include!(\"../../../hia/cargo_owned_build.rs\");\n}\n\n"
+        },
         {
           "occurrences": 1,
           "current_text": "\n// Keep every literal HIA helper in rustc dep-info in every feature mode.\n// The compile-time feature still controls only the linking call below.\nmod gaussian_owned {\n",
@@ -148,11 +183,16 @@
         "git_blob": "39ebf4e721d21b9c3b459a6b74664064bc5cc7a9"
       },
       "current_identity": {
-        "bytes": 8295,
-        "sha256": "439e013779cb242ed7071756bfef8173a24a5785ddf651e6ef4c9365f637c728",
-        "git_blob": "ae1a5318bc0e4a6f5b2f24a81c4b61cd3fbe7fc2"
+        "bytes": 8365,
+        "sha256": "b7a1826b10b4e2f24261093171571534eebf3b0dc94421a0da04ee35e9c61638",
+        "git_blob": "f47645f9a0e07fde90c0637322da86ce437a3b8a"
       },
       "operations": [
+        {
+          "occurrences": 1,
+          "current_text": "\n/// Return the admitted text only after checking every section, symbol and relocation.\npub(crate) fn text<'a>(data: &'a [u8], symbol: &str) -> &'a [u8] {\n    assert!(matches!(\n        symbol,\n        \"codex_hia_gaussian_pairwise_frame\" | \"codex_hia_gaussian_pairwise_forecast\"\n    ));\n    assert!(\n        data.len() >= 64\n            && data[..16] == *b\"\\x7fELF\\x02\\x01\\x01\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\"\n",
+          "previous_text": "\n/// Return the admitted text only after checking every section, symbol and relocation.\npub(crate) fn text<'a>(data: &'a [u8], symbol: &str) -> &'a [u8] {\n    assert_eq!(symbol, \"codex_hia_gaussian_pairwise_frame\");\n    assert!(\n        data.len() >= 64\n            && data[..16] == *b\"\\x7fELF\\x02\\x01\\x01\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\"\n"
+        },
         {
           "occurrences": 1,
           "current_text": "    assert_eq!(\n        [\n            text[1], text[2], text[4], text[6], text[7], text[8], text[9]\n        ],\n        [1, 6, 64, 0, 0, 16, 0]\n",
@@ -178,11 +218,46 @@
         "git_blob": "c166710fd3296f3238a6f8bd499b26166d84c2b4"
       },
       "current_identity": {
-        "bytes": 18023,
-        "sha256": "94e154e6e703f914116d06db2bc4b4b34e9300ecb7ded16b133d7a46b9978334",
-        "git_blob": "46849d1500899cc6f76cfdaa6a205d2a61acd1dc"
+        "bytes": 19270,
+        "sha256": "6a7a5d806af09602406aa23d19ee4d646a42432ee1edf80dc6789594675594d9",
+        "git_blob": "4247c069fe17ca3ab34b9716baaa90900703e55b"
       },
       "operations": [
+        {
+          "occurrences": 1,
+          "current_text": "            require(existing[\"path\"] == relative, \"consumer has multiple source paths\")\n            existing[\"modules\"].append(row[\"module\"])\n            if kind == GAUSSIAN_OWNED_ROUTE:\n                extras = existing.setdefault(\"additional_native_features\", [])\n                require(consumer[\"feature\"] not in extras, \"duplicate Gaussian opt-in declaration\")\n                extras.append(consumer[\"feature\"])\n    for consumer in selected.values():\n        consumer[\"modules\"] = sorted(set(consumer[\"modules\"]))\n        if \"additional_native_features\" in consumer:\n            consumer[\"additional_native_features\"].sort()\n    require(selected, \"manifest has no real production consumers\")\n    return [selected[name] for name in sorted(selected)]\n",
+          "previous_text": "            require(existing[\"path\"] == relative, \"consumer has multiple source paths\")\n            existing[\"modules\"].append(row[\"module\"])\n            if kind == GAUSSIAN_OWNED_ROUTE:\n                require(\"additional_native_features\" not in existing,\n                        \"duplicate Gaussian opt-in declaration\")\n                existing[\"additional_native_features\"] = [\"gaussian-pairwise-native\"]\n    for consumer in selected.values():\n        consumer[\"modules\"] = sorted(set(consumer[\"modules\"]))\n    require(selected, \"manifest has no real production consumers\")\n    return [selected[name] for name in sorted(selected)]\n"
+        },
+        {
+          "occurrences": 1,
+          "current_text": "            and command[index] == \"codex-hepta-neuron/hia-native\",\n            \"Gaussian opt-in cannot replace or widen the original native feature set\")\n    result = command[:]\n    result[index] += \"\".join(\",codex-hepta-neuron/\" + feature for feature in extras)\n    return result\n# END EXACT GAUSSIAN OWNED CONSUMER ROUTE\n\n",
+          "previous_text": "            and command[index] == \"codex-hepta-neuron/hia-native\",\n            \"Gaussian opt-in cannot replace or widen the original native feature set\")\n    result = command[:]\n    result[index] += \",codex-hepta-neuron/gaussian-pairwise-native\"\n    return result\n# END EXACT GAUSSIAN OWNED CONSUMER ROUTE\n\n"
+        },
+        {
+          "occurrences": 1,
+          "current_text": "    extras = owner.get(\"additional_native_features\")\n    if extras is None:\n        return command\n    expected = sorted(spec[\"feature\"] for module, spec in GAUSSIAN_CONSUMERS.items()\n                      if module in owner[\"modules\"])\n    require(owner[\"package\"] == \"codex-hepta-neuron\"\n            and owner[\"path\"] == \"codex-rs/hepta-neuron\"\n            and expected and all(owner[\"modules\"].count(module) == 1\n                                 for module in GAUSSIAN_CONSUMERS if module in owner[\"modules\"])\n            and type(extras) is list and extras == expected,\n            \"unexpected additional native consumer feature\")\n    if not native:\n        return command\n",
+          "previous_text": "    extras = owner.get(\"additional_native_features\")\n    if extras is None:\n        return command\n    require(owner[\"package\"] == \"codex-hepta-neuron\"\n            and owner[\"path\"] == \"codex-rs/hepta-neuron\"\n            and owner[\"modules\"].count(\"gaussian_pairwise_frame\") == 1\n            and type(extras) is list and extras == [\"gaussian-pairwise-native\"],\n            \"unexpected additional native consumer feature\")\n    if not native:\n        return command\n"
+        },
+        {
+          "occurrences": 1,
+          "current_text": "    require(hashlib.sha256(build_raw).hexdigest() == GAUSSIAN_OWNED_BUILD_SHA256,\n            \"Gaussian bridge build differs from the reviewed fixed helper closure\")\n    build = build_raw.decode(\"utf-8\")\n    if row[\"module\"] == \"gaussian_pairwise_frame\":\n        declaration = ('mod gaussian_owned {\\n'\n                       '    include!(\"../../../hia/cargo_owned_build.rs\");\\n'\n                       '}\\n')\n        call = ('    if cfg!(feature = \"gaussian-pairwise-frame\") {\\n'\n                '        gaussian_owned::link_owned_native(\"gaussian_pairwise_frame\");\\n'\n                '    }\\n')\n    else:\n        helper_name = \"gaussian_forecast_owned\"\n        declaration = ('#[cfg(feature = \"' + consumer[\"link_feature\"] + '\")]\\n'\n                       + \"mod \" + helper_name + \" {\\n\"\n                       + '    include!(\"../../../hia/cargo_owned_build.rs\");\\n'\n                       + \"}\\n\")\n        call = ('    #[cfg(feature = \"' + consumer[\"link_feature\"] + '\")]\\n'\n                + \"    \" + helper_name + '::link_owned_native(\"' + row[\"module\"] + '\");\\n')\n    require(build.count(declaration) == build.count(call) == 1,\n            \"Gaussian bridge lacks its exact cfg, owned helper include or call\")\n    helper = repo / \"hia/cargo_owned_build.rs\"\n    require(helper.is_file() and not helper.is_symlink()\n            and (bridge_root / \"../../../hia/cargo_owned_build.rs\").resolve(strict=True)\n",
+          "previous_text": "    require(hashlib.sha256(build_raw).hexdigest() == GAUSSIAN_OWNED_BUILD_SHA256,\n            \"Gaussian bridge build differs from the reviewed fixed helper closure\")\n    build = build_raw.decode(\"utf-8\")\n    declaration = ('mod gaussian_owned {\\n'\n                   '    include!(\"../../../hia/cargo_owned_build.rs\");\\n'\n                   '}\\n')\n    call = ('    if cfg!(feature = \"gaussian-pairwise-frame\") {\\n'\n            '        gaussian_owned::link_owned_native(\"gaussian_pairwise_frame\");\\n'\n            '    }\\n')\n    require(build.count(declaration) == build.count(call) == 1,\n            \"Gaussian bridge lacks its exact unconditional helper and cfg-gated call\")\n    helper = repo / \"hia/cargo_owned_build.rs\"\n    require(helper.is_file() and not helper.is_symlink()\n            and (bridge_root / \"../../../hia/cargo_owned_build.rs\").resolve(strict=True)\n"
+        },
+        {
+          "occurrences": 1,
+          "current_text": "            \"Gaussian owned lock and role differ\")\n    _, cargo = package_source(repo, consumer)\n    bridge_root, bridge = package_source(repo, owner)\n    linked_feature = \"codex-utils-hia-native/\" + consumer[\"link_feature\"]\n    expected = {\"dep:codex-utils-hia-native\", linked_feature}\n    require(feature_closure(cargo, consumer[\"feature\"]) == expected,\n            \"Gaussian opt-in must enable exactly its optional native dependency\")\n    native = feature_closure(cargo, \"hia-native\")\n    defaults = feature_closure(cargo, \"default\")\n    require(not expected.intersection(defaults)\n            and linked_feature not in native,\n            \"Gaussian local profile must remain separate from default and ordinary native dispatch\")\n    dependency_edge(repo, workspace, consumer, owner, consumer[\"link_feature\"],\n                    bridge=True, source_feature=consumer[\"feature\"])\n",
+          "previous_text": "            \"Gaussian owned lock and role differ\")\n    _, cargo = package_source(repo, consumer)\n    bridge_root, bridge = package_source(repo, owner)\n    expected = {\"dep:codex-utils-hia-native\",\n                \"codex-utils-hia-native/gaussian-pairwise-frame\"}\n    require(feature_closure(cargo, consumer[\"feature\"]) == expected,\n            \"Gaussian opt-in must enable exactly its optional native dependency\")\n    native = feature_closure(cargo, \"hia-native\")\n    defaults = feature_closure(cargo, \"default\")\n    require(not expected.intersection(defaults)\n            and \"codex-utils-hia-native/gaussian-pairwise-frame\" not in native,\n            \"Gaussian local profile must remain separate from default and ordinary native dispatch\")\n    dependency_edge(repo, workspace, consumer, owner, consumer[\"link_feature\"],\n                    bridge=True, source_feature=consumer[\"feature\"])\n"
+        },
+        {
+          "occurrences": 1,
+          "current_text": "    \"link_feature\": \"gaussian-pairwise-frame\",\n}\n\nGAUSSIAN_CONSUMERS = {\n    \"gaussian_pairwise_frame\": GAUSSIAN_CONSUMER,\n    \"gaussian_pairwise_forecast\": {\n        \"package\": \"codex-hepta-neuron\",\n        \"path\": \"codex-rs/hepta-neuron\",\n        \"route_kind\": GAUSSIAN_OWNED_ROUTE,\n        \"feature\": \"gaussian-pairwise-forecast-native\",\n        \"link_feature\": \"gaussian-pairwise-forecast\",\n    },\n}\n\n\ndef gaussian_owned_route(repo, workspace, consumer, owner, row):\n    require(row[\"module\"] in GAUSSIAN_CONSUMERS\n            and consumer == GAUSSIAN_CONSUMERS[row[\"module\"]],\n            \"Gaussian consumer must use its exact independent opt-in route\")\n    require(owner[\"package\"] == \"codex-utils-hia-native\"\n            and owner[\"path\"] == \"codex-rs/utils/hia-native\",\n            \"Gaussian owned route has an unexpected bridge\")\n    require(row[\"entry_profile\"] == \"borrowed-buffers-u32-v1\"\n            and row[\"role\"] == \"current_opt_in_production\"\n            and row[\"production_link_sites\"] == [\"codex-rs/utils/hia-native/build.rs\"]\n            and row[\"allocator_profile\"] == \"libc-calloc-free-v1\",\n",
+          "previous_text": "    \"link_feature\": \"gaussian-pairwise-frame\",\n}\n\n\ndef gaussian_owned_route(repo, workspace, consumer, owner, row):\n    require(consumer == GAUSSIAN_CONSUMER,\n            \"Gaussian consumer must use its exact independent opt-in route\")\n    require(owner[\"package\"] == \"codex-utils-hia-native\"\n            and owner[\"path\"] == \"codex-rs/utils/hia-native\",\n            \"Gaussian owned route has an unexpected bridge\")\n    require(row[\"module\"] == \"gaussian_pairwise_frame\"\n            and row[\"entry_profile\"] == \"borrowed-buffers-u32-v1\"\n            and row[\"role\"] == \"current_opt_in_production\"\n            and row[\"production_link_sites\"] == [\"codex-rs/utils/hia-native/build.rs\"]\n            and row[\"allocator_profile\"] == \"libc-calloc-free-v1\",\n"
+        },
+        {
+          "occurrences": 1,
+          "current_text": "# BEGIN EXACT GAUSSIAN OWNED CONSUMER ROUTE\nGAUSSIAN_OWNED_ROUTE = \"gaussian-pairwise-owned-opt-in-v1\"\n# Exact reviewed source; artifact admission remains independent.\nGAUSSIAN_OWNED_BUILD_SHA256 = \"0a743a75a307767cd39e2a0aa09046befb6dd1d1baa35f0f06901c18f03789f7\"\nGAUSSIAN_CONSUMER = {\n    \"package\": \"codex-hepta-neuron\",\n    \"path\": \"codex-rs/hepta-neuron\",\n",
+          "previous_text": "# BEGIN EXACT GAUSSIAN OWNED CONSUMER ROUTE\nGAUSSIAN_OWNED_ROUTE = \"gaussian-pairwise-owned-opt-in-v1\"\n# Exact reviewed source; artifact admission remains independent.\nGAUSSIAN_OWNED_BUILD_SHA256 = \"0355721f475f9ad7778b1ef8362a78c9f1943a0c7ff61d15d1a233de4cbb95af\"\nGAUSSIAN_CONSUMER = {\n    \"package\": \"codex-hepta-neuron\",\n    \"path\": \"codex-rs/hepta-neuron\",\n"
+        },
         {
           "occurrences": 1,
           "current_text": "GAUSSIAN_OWNED_ROUTE = \"gaussian-pairwise-owned-opt-in-v1\"\n# Exact reviewed source; artifact admission remains independent.\nGAUSSIAN_OWNED_BUILD_SHA256 = \"0355721f475f9ad7778b1ef8362a78c9f1943a0c7ff61d15d1a233de4cbb95af\"\nGAUSSIAN_CONSUMER = {\n",
@@ -203,11 +278,16 @@
         "git_blob": "c7cb86e7422efe77f95c5bd20d2335345b371658"
       },
       "current_identity": {
-        "bytes": 97708,
-        "sha256": "6b3074daf2e6037ab95c523428a3733384450d8646fb6a7206cc2af44c34a60f",
-        "git_blob": "489acf2746d209a53a4336827482436d789d5516"
+        "bytes": 97779,
+        "sha256": "8548ed6174eaf5f7051eaf6f1f453f13ad5d1f12a256ff140dfb82176bf91ab1",
+        "git_blob": "76634bfab5a235c4419ed060ad0b3a5957ea4a6b"
       },
       "operations": [
+        {
+          "occurrences": 1,
+          "current_text": "def project_gaussian_registration(root, lock, roles):\n    \"\"\"Prove the complete 192 to 191 view before the original Phase/Memory views.\"\"\"\n    assert type(lock) is dict and type(roles) is dict\n    lock, roles = SOURCE_REVISION.registration_view(root, lock, roles)\n    layer = validated_gaussian_source_layer(GAUSSIAN_SOURCE_LAYER)\n    lock, roles = copy.deepcopy(lock), copy.deepcopy(roles)\n    modules, rows = lock[\"modules\"], roles[\"modules\"]\n",
+          "previous_text": "def project_gaussian_registration(root, lock, roles):\n    \"\"\"Prove the complete 192 to 191 view before the original Phase/Memory views.\"\"\"\n    assert type(lock) is dict and type(roles) is dict\n    layer = validated_gaussian_source_layer(GAUSSIAN_SOURCE_LAYER)\n    lock, roles = copy.deepcopy(lock), copy.deepcopy(roles)\n    modules, rows = lock[\"modules\"], roles[\"modules\"]\n"
+        },
         {
           "occurrences": 1,
           "current_text": "import hashlib\nimport importlib.util\nimport json\n",
@@ -337,6 +417,216 @@
           "occurrences": 1,
           "current_text": "                 (14262, \"8ac2ba5416cd5a71964e829747fe572e94f6ffe065f26b2d4a55d686a6649754\"))):\n            self.assertEqual(pin(inverse_phase_owner_input_lines(\n                (ROOT / relative).read_text(), relative).encode()), expected)\n\n",
           "previous_text": "                 (14262, \"8ac2ba5416cd5a71964e829747fe572e94f6ffe065f26b2d4a55d686a6649754\"))):\n            self.assertEqual(pin(inverse_phase_owner_input_lines((ROOT / relative).read_text()).encode()), expected)\n\n"
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-neuron/Cargo.toml",
+      "previous_identity": {
+        "bytes": 2138,
+        "sha256": "f0c8844945042f1da9e258a14f7b229af478025d2ee046e232c1aa44cbee3ef8",
+        "git_blob": "62d6ca4e6c45ba40849093031affea9e603788e2"
+      },
+      "current_identity": {
+        "bytes": 2348,
+        "sha256": "661909fae0e425517dfd608a8729f85eb679a30ab5d6a1a9ca2ae014e3a3a552",
+        "git_blob": "08e169980d1f6126ccf82b5f2a34d670d79700b3"
+      },
+      "operations": [
+        {
+          "occurrences": 1,
+          "current_text": "gaussian-pairwise-native = [\n    \"dep:codex-utils-hia-native\",\n    \"codex-utils-hia-native/gaussian-pairwise-frame\",\n]\n# Independent read-only next-observation calculation; no Cell owner admission.\ngaussian-pairwise-forecast-native = [\n    \"dep:codex-utils-hia-native\",\n    \"codex-utils-hia-native/gaussian-pairwise-forecast\",\n]\nhia-native = [\n    \"codex-hepta-types/hia-native\",\n",
+          "previous_text": "gaussian-pairwise-native = [\n    \"dep:codex-utils-hia-native\",\n    \"codex-utils-hia-native/gaussian-pairwise-frame\",\n]\nhia-native = [\n    \"codex-hepta-types/hia-native\",\n"
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/utils/hia-native/Cargo.toml",
+      "previous_identity": {
+        "bytes": 6076,
+        "sha256": "7b734193c21bb39357c5055ddfc3989f69540b20ffa54bc16c6d59a14f628ea4",
+        "git_blob": "04f1f749d66a436e946e3b505649bf5c53f77c40"
+      },
+      "current_identity": {
+        "bytes": 6120,
+        "sha256": "993ced9fe1e4e61d132f6c53969557f9ee706da64466c57ad0f1b62e439e3201",
+        "git_blob": "134c895adbbe6ad929979826e393bc77097246bc"
+      },
+      "operations": [
+        {
+          "occurrences": 1,
+          "current_text": "neuron-tick-input = [\"hia-native\"]\nbinary64-affine = [\"hia-native\"]\ngaussian-pairwise-frame = [\"hia-native\"]\ngaussian-pairwise-forecast = [\"hia-native\"]\nmemory-cell-q12 = [\"hia-native\"]\nsupervisor-restart = [\"hia-native\"]\nsupervisor-lifecycle = [\"hia-native\"]\n",
+          "previous_text": "neuron-tick-input = [\"hia-native\"]\nbinary64-affine = [\"hia-native\"]\ngaussian-pairwise-frame = [\"hia-native\"]\nmemory-cell-q12 = [\"hia-native\"]\nsupervisor-restart = [\"hia-native\"]\nsupervisor-lifecycle = [\"hia-native\"]\n"
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/lib.rs",
+      "previous_identity": {
+        "bytes": 32970,
+        "sha256": "09497ce62709175b800b99c79a482c21662ea96965be375503209c1b95643ddf",
+        "git_blob": "8124ace1a61a5a86b37e13da9e404b9fc036c312"
+      },
+      "current_identity": {
+        "bytes": 33331,
+        "sha256": "36e0c850e77e0c7156ac2296e195c2cf70d90871b19ca622fbdf07f331344a3c",
+        "git_blob": "d241122d1200174c6dfaefd096da463ffcb4e146"
+      },
+      "operations": [
+        {
+          "occurrences": 1,
+          "current_text": "mod gaussian_pairwise_frame;\n#[cfg(feature = \"gaussian-pairwise-frame\")]\npub use gaussian_pairwise_frame::gaussian_pairwise_frame;\n\n#[cfg(feature = \"gaussian-pairwise-forecast\")]\nmod gaussian_pairwise_forecast;\n#[cfg(feature = \"gaussian-pairwise-forecast\")]\npub use gaussian_pairwise_forecast::GAUSSIAN_PAIRWISE_FORECAST_ARCHIVE_SHA256;\n#[cfg(feature = \"gaussian-pairwise-forecast\")]\npub use gaussian_pairwise_forecast::gaussian_pairwise_forecast;\n\n#[cfg(feature = \"inference-admission\")]\nmod inference_admission;\n",
+          "previous_text": "mod gaussian_pairwise_frame;\n#[cfg(feature = \"gaussian-pairwise-frame\")]\npub use gaussian_pairwise_frame::gaussian_pairwise_frame;\n\n#[cfg(feature = \"inference-admission\")]\nmod inference_admission;\n"
+        },
+        {
+          "occurrences": 1,
+          "current_text": "    feature = \"binary64-affine\",\n    feature = \"neuron-phase-belief\",\n    feature = \"gaussian-pairwise-frame\",\n    feature = \"gaussian-pairwise-forecast\",\n    feature = \"memory-cell-q12\",\n    feature = \"supervisor-restart\",\n    feature = \"supervisor-lifecycle\",\n",
+          "previous_text": "    feature = \"binary64-affine\",\n    feature = \"neuron-phase-belief\",\n    feature = \"gaussian-pairwise-frame\",\n    feature = \"memory-cell-q12\",\n    feature = \"supervisor-restart\",\n    feature = \"supervisor-lifecycle\",\n"
+        }
+      ]
+    },
+    {
+      "path": "hia/build.py",
+      "previous_identity": {
+        "bytes": 47510,
+        "sha256": "ec6e355a7ae419e85950e8782e389fa522b68cf453eb23bedeaf6a3011a4af9a",
+        "git_blob": "d21ceb616a1c69807e9ee187c73e7481fbf954bc"
+      },
+      "current_identity": {
+        "bytes": 47778,
+        "sha256": "35d0b97939b163e83e5faeb58db1b5c38eec5e50143aceec11dcc2224d1ba303",
+        "git_blob": "87b0ab741d2f6ddc895b3bfe0ac7f80c36050026"
+      },
+      "operations": [
+        {
+          "occurrences": 1,
+          "current_text": "                if owned:\n                    row[\"object_inventory\"] = inspect_owned_object(obj.read_bytes())\n                    row[\"allocator_profile\"] = owned_profile\n                    row[\"allocation_domain\"] = ({\"maximum_live_payload_bytes\": 62984,\n                        \"maximum_seed_allocations\": 3, \"maximum_step_allocations\": 4,\n                        \"scope\": \"source bound; allocator bookkeeping and call time measured separately\"}\n                        if name == owned_backend.MODULE else\n                        {\"maximum_live_payload_bytes\": 36720, \"maximum_forecast_allocations\": 3,\n                         \"scope\": \"source bound; allocator bookkeeping and call time measured separately\"})\n                else:\n                    row[\"object_inventory\"] = (inspect_scalar_object(obj.read_bytes())\n                                               if profile == \"u64-pair-to-u64-v1\"\n",
+          "previous_text": "                if owned:\n                    row[\"object_inventory\"] = inspect_owned_object(obj.read_bytes())\n                    row[\"allocator_profile\"] = owned_profile\n                    row[\"allocation_domain\"] = {\"maximum_live_payload_bytes\": 62984,\n                        \"maximum_seed_allocations\": 3, \"maximum_step_allocations\": 4,\n                        \"scope\": \"source bound; allocator bookkeeping and call time measured separately\"}\n                else:\n                    row[\"object_inventory\"] = (inspect_scalar_object(obj.read_bytes())\n                                               if profile == \"u64-pair-to-u64-v1\"\n"
+        },
+        {
+          "occurrences": 1,
+          "current_text": "            source_inputs[source_path] = source\n            checked = assemble_program(source)\n            profile = entry_profile(lock, name, checked.as_dict())\n            owned = owned_profile and name in owned_backend.MODULES\n            library = output / f\"{name}.so\"\n            row = {\"source_sha256\": hashlib.sha256(source).hexdigest(), \"core_sha256\": checked.sha256,\n                   \"entry_profile\": profile}\n",
+          "previous_text": "            source_inputs[source_path] = source\n            checked = assemble_program(source)\n            profile = entry_profile(lock, name, checked.as_dict())\n            owned = owned_profile and name == owned_backend.MODULE\n            library = output / f\"{name}.so\"\n            row = {\"source_sha256\": hashlib.sha256(source).hexdigest(), \"core_sha256\": checked.sha256,\n                   \"entry_profile\": profile}\n"
+        }
+      ]
+    },
+    {
+      "path": "hia/cargo_owned_build.rs",
+      "previous_identity": {
+        "bytes": 6925,
+        "sha256": "e672b826587b2e61eddfd6a903809fb09cb7a36be3d04455e16b1bd7fcb769bb",
+        "git_blob": "e91242f634e9e7d545854517f400ca4451b881be"
+      },
+      "current_identity": {
+        "bytes": 7268,
+        "sha256": "cdc3a0b3295a45c1fe9547b0123c616dc0e419e35e8d18a84c7bb1c7cbe2f0e6",
+        "git_blob": "400ae3afae2f3d2d05e124fa4a0cf9c4bb484e69"
+      },
+      "operations": [
+        {
+          "occurrences": 1,
+          "current_text": "        std::fs::read(&staged).unwrap_or_else(|_| panic!(\"read staged allocator archive\")),\n        archive\n    );\n    if module == \"gaussian_pairwise_forecast\" {\n        println!(\n            \"cargo:rustc-env=CODEX_HIA_GAUSSIAN_PAIRWISE_FORECAST_ARCHIVE_SHA256={}\",\n            get(\"archive_sha256\")\n        );\n    }\n    println!(\"cargo:rustc-link-search=native={}\", out.display());\n    println!(\"cargo:rustc-link-lib=static={symbol}\");\n    println!(\"cargo:rustc-link-lib=dylib=c\");\n",
+          "previous_text": "        std::fs::read(&staged).unwrap_or_else(|_| panic!(\"read staged allocator archive\")),\n        archive\n    );\n    println!(\"cargo:rustc-link-search=native={}\", out.display());\n    println!(\"cargo:rustc-link-lib=static={symbol}\");\n    println!(\"cargo:rustc-link-lib=dylib=c\");\n"
+        },
+        {
+          "occurrences": 1,
+          "current_text": "/// Validate the new lock, fixed-point build and bounded allocator object, then\n/// link its captured archive. This does not authorize a business observation.\npub fn link_owned_native(module: &str) {\n    let feature = match module {\n        \"gaussian_pairwise_frame\" => \"CARGO_FEATURE_GAUSSIAN_PAIRWISE_FRAME\",\n        \"gaussian_pairwise_forecast\" => \"CARGO_FEATURE_GAUSSIAN_PAIRWISE_FORECAST\",\n        _ => panic!(\"allocator module scope\"),\n    };\n    assert!(std::env::var_os(feature).is_some());\n    assert!(std::env::var_os(\"CARGO_FEATURE_HIA_NATIVE\").is_some());\n    for (key, value) in [\n        (\"CARGO_CFG_TARGET_OS\", \"linux\"),\n",
+          "previous_text": "/// Validate the new lock, fixed-point build and bounded allocator object, then\n/// link its captured archive. This does not authorize a business observation.\npub fn link_owned_native(module: &str) {\n    assert_eq!(module, \"gaussian_pairwise_frame\", \"allocator module scope\");\n    assert!(std::env::var_os(\"CARGO_FEATURE_GAUSSIAN_PAIRWISE_FRAME\").is_some());\n    assert!(std::env::var_os(\"CARGO_FEATURE_HIA_NATIVE\").is_some());\n    for (key, value) in [\n        (\"CARGO_CFG_TARGET_OS\", \"linux\"),\n"
+        }
+      ]
+    },
+    {
+      "path": "hia/owned_allocator_backend.py",
+      "previous_identity": {
+        "bytes": 8642,
+        "sha256": "9d429e6da1083e18fdb0d50616bcd922c5395e042ecd5b18900c3bf33a2b3eab",
+        "git_blob": "8e0fb4387f125154170a6af1b4d877d7b755422c"
+      },
+      "current_identity": {
+        "bytes": 8851,
+        "sha256": "5e22922d907721fcfe27fd88ca1ddf8d0e90e941d96ae86220cd481487f8f761",
+        "git_blob": "bbd8f9d47727c2dae56be6cc4b2a347da5fe4d59"
+      },
+      "operations": [
+        {
+          "occurrences": 1,
+          "current_text": "\n\ndef write_receipt(output, name, row, record, report_hash, link_fields):\n    if name not in MODULES or row.get(\"allocator_profile\") != PROFILE:\n        raise ValueError(\"owned receipt requires the explicit module profile\")\n    abi = row[\"codex_link_abi\"]\n    values = {\n",
+          "previous_text": "\n\ndef write_receipt(output, name, row, record, report_hash, link_fields):\n    if name != MODULE or row.get(\"allocator_profile\") != PROFILE:\n        raise ValueError(\"owned receipt requires the explicit module profile\")\n    abi = row[\"codex_link_abi\"]\n    values = {\n"
+        },
+        {
+          "occurrences": 1,
+          "current_text": "        raise ValueError(\"Gaussian pairwise requires its explicit bounded allocator profile\")\n    if seed_only:\n        raise ValueError(\"the allocator profile requires the actual complete B3 build\")\n    if any(lock[\"modules\"].count(name) != 1\n           or lock.get(\"entry_profiles\", {}).get(name) != \"borrowed-buffers-u32-v1\"\n           for name in present):\n        raise ValueError(\"allocator profile requires the explicit borrowed-buffer ABI\")\n    return PROFILE\n\n\ndef inspect_named_object(data, symbol):\n    \"\"\"Inspect GNU symbol-renamed ET_REL bytes; never repair an input object.\"\"\"\n    if symbol not in {\"codex_hia_\" + name for name in MODULES} or len(data) < 64:\n        raise ValueError(\"unexpected allocator module or truncated ELF\")\n    header = struct.unpack_from(\"<16sHHIQQQIHHHHHH\", data)\n    ident, kind, machine, version, entry, phoff, shoff, flags, ehsize, phsize, phnum, shsize, count, names = header\n",
+          "previous_text": "        raise ValueError(\"Gaussian pairwise requires its explicit bounded allocator profile\")\n    if seed_only:\n        raise ValueError(\"the allocator profile requires the actual complete B3 build\")\n    if lock.get(\"entry_profiles\", {}).get(MODULE) != \"borrowed-buffers-u32-v1\":\n        raise ValueError(\"allocator profile requires the explicit borrowed-buffer ABI\")\n    return PROFILE\n\n\ndef inspect_named_object(data, symbol):\n    \"\"\"Inspect GNU symbol-renamed ET_REL bytes; never repair an input object.\"\"\"\n    if symbol != \"codex_hia_\" + MODULE or len(data) < 64:\n        raise ValueError(\"unexpected allocator module or truncated ELF\")\n    header = struct.unpack_from(\"<16sHHIQQQIHHHHHH\", data)\n    ident, kind, machine, version, entry, phoff, shoff, flags, ehsize, phsize, phnum, shsize, count, names = header\n"
+        },
+        {
+          "occurrences": 1,
+          "current_text": "\ndef admitted_profile(lock, *, seed_only):\n    declared = lock.get(LOCK_FIELD)\n    present = [name for name in MODULES if name in lock[\"modules\"]]\n    if not present:\n        if declared is not None:\n            raise ValueError(\"allocator profile names an absent locked module\")\n        return None\n",
+          "previous_text": "\ndef admitted_profile(lock, *, seed_only):\n    declared = lock.get(LOCK_FIELD)\n    if MODULE not in lock[\"modules\"]:\n        if declared is not None:\n            raise ValueError(\"allocator profile names an absent locked module\")\n        return None\n"
+        },
+        {
+          "occurrences": 1,
+          "current_text": "import struct\n\nMODULE = \"gaussian_pairwise_frame\"\nMODULES = (MODULE, \"gaussian_pairwise_forecast\")\nPROFILE = \"libc-calloc-free-v1\"\nLOCK_FIELD = \"gaussian_pairwise_allocator_profile\"\nPROFILE_FIELDS = (\"allocator_profile\", \"owned_build_helper_sha256\", \"owned_cargo_helper_sha256\", \"owned_object_helper_sha256\")\n",
+          "previous_text": "import struct\n\nMODULE = \"gaussian_pairwise_frame\"\nPROFILE = \"libc-calloc-free-v1\"\nLOCK_FIELD = \"gaussian_pairwise_allocator_profile\"\nPROFILE_FIELDS = (\"allocator_profile\", \"owned_build_helper_sha256\", \"owned_cargo_helper_sha256\", \"owned_object_helper_sha256\")\n"
+        }
+      ]
+    },
+    {
+      "path": "hia/platform_manifest.py",
+      "previous_identity": {
+        "bytes": 2593,
+        "sha256": "5448cad6f97c09582e6d33bcdd535668940456cb7859aed28108aab4d5eb9944",
+        "git_blob": "39d02e9b349bb2009d951725f1e8d530800727a8"
+      },
+      "current_identity": {
+        "bytes": 2661,
+        "sha256": "52446bcbaa5f8e55b959eb70e5e8b1c8d01f1de806e58fd83a0a30f253ed236e",
+        "git_blob": "35100ad3bc1ed4baf5473a3ac4498f838a7dc893"
+      },
+      "operations": [
+        {
+          "occurrences": 1,
+          "current_text": "        r'((?<![\\w:#])(?:::)?(?:(?:r#)?[^\\W\\d]\\w*\\s*::\\s*)*link_owned_native'\n        r'|\\blink_native(?:_fd)?)'\n        r'\\s*\\(\\s*\"([a-z0-9_]+)\"\\s*\\)', text)\n    owned = {\"gaussian_pairwise_frame\": \"gaussian_owned::link_owned_native\",\n             \"gaussian_pairwise_forecast\": \"gaussian_forecast_owned::link_owned_native\"}\n    for function, name in pairs:\n        if function.endswith(\"link_owned_native\") or name in owned:\n            require(function == owned.get(name) and name not in platforms,\n                    \"only the explicit Gaussian owned link is admitted\")\n        else:\n            require((function == \"link_native_fd\") == (name in platforms),\n",
+          "previous_text": "        r'((?<![\\w:#])(?:::)?(?:(?:r#)?[^\\W\\d]\\w*\\s*::\\s*)*link_owned_native'\n        r'|\\blink_native(?:_fd)?)'\n        r'\\s*\\(\\s*\"([a-z0-9_]+)\"\\s*\\)', text)\n    for function, name in pairs:\n        if function.endswith(\"link_owned_native\") or name == \"gaussian_pairwise_frame\":\n            require(function == \"gaussian_owned::link_owned_native\"\n                    and name == \"gaussian_pairwise_frame\" and name not in platforms,\n                    \"only the explicit Gaussian owned link is admitted\")\n        else:\n            require((function == \"link_native_fd\") == (name in platforms),\n"
+        }
+      ]
+    },
+    {
+      "path": "hia/toolchain.json",
+      "previous_identity": {
+        "bytes": 6638,
+        "sha256": "3940ed5b4dd333cb3d005e7fa1a31bc1535e469e990448cdfe390c9fd58a39a6",
+        "git_blob": "4f0d8143b0959a814787e739a120dfd2a6dc352b"
+      },
+      "current_identity": {
+        "bytes": 6733,
+        "sha256": "3dc68f59dc03ffe6572e1dbb79791b29f56cca1ea8d8a13285e570f7d61a98a5",
+        "git_blob": "5707a9194159f36639cb22eb02c7483570ff6637"
+      },
+      "operations": [
+        {
+          "occurrences": 1,
+          "current_text": "    \"memory_projection_digest\",\n    \"memory_projection_canonicalize\",\n    \"neuron_phase_belief\",\n    \"gaussian_pairwise_frame\",\n    \"gaussian_pairwise_forecast\"\n  ],\n  \"entry_profiles\": {\n    \"token_budget\": \"u64-pair-to-u64-v1\",\n    \"prefix_admission\": \"u64-pair-to-u64-v1\",\n    \"neuron_phase_belief\": \"borrowed-buffers-u32-v1\",\n    \"gaussian_pairwise_frame\": \"borrowed-buffers-u32-v1\",\n    \"gaussian_pairwise_forecast\": \"borrowed-buffers-u32-v1\"\n  },\n  \"bootstrap_sha256\": \"515c38463d19e40c88f136b70386902d5dfc9b6cc7ca8ddd2f18bee7a702aa3a\",\n  \"platform_components\": [\n",
+          "previous_text": "    \"memory_projection_digest\",\n    \"memory_projection_canonicalize\",\n    \"neuron_phase_belief\",\n    \"gaussian_pairwise_frame\"\n  ],\n  \"entry_profiles\": {\n    \"token_budget\": \"u64-pair-to-u64-v1\",\n    \"prefix_admission\": \"u64-pair-to-u64-v1\",\n    \"neuron_phase_belief\": \"borrowed-buffers-u32-v1\",\n    \"gaussian_pairwise_frame\": \"borrowed-buffers-u32-v1\"\n  },\n  \"bootstrap_sha256\": \"515c38463d19e40c88f136b70386902d5dfc9b6cc7ca8ddd2f18bee7a702aa3a\",\n  \"platform_components\": [\n"
+        }
+      ]
+    },
+    {
+      "path": "hia/joint_module_roles.json",
+      "previous_identity": {
+        "bytes": 315808,
+        "sha256": "b211b1dfa204a69c0798760cd05033caa9cf59875bbcfbe941199badb21b5ff4",
+        "git_blob": "a348789c5993f112e84404a70397980ecdff1fa0"
+      },
+      "current_identity": {
+        "bytes": 317481,
+        "sha256": "acf355dd3fc644dd2224410b36b97a6060ebeea1eeb253d8eb0c0ac8693b5613",
+        "git_blob": "368f285a04a9bda689fd5a7fce8613c4a1462c65"
+      },
+      "operations": [
+        {
+          "occurrences": 1,
+          "current_text": "      \"owner_qualification_required\": true,\n      \"whole_product_qualified\": false,\n      \"allocator_failure_recovery_qualified\": false\n    },\n    {\n      \"module\": \"gaussian_pairwise_forecast\",\n      \"role\": \"current_opt_in_production\",\n      \"production_protocol_superseded\": false,\n      \"replacement\": null,\n      \"entry_profile\": \"borrowed-buffers-u32-v1\",\n      \"allocator_profile\": \"libc-calloc-free-v1\",\n      \"hia_source\": \"hia/gaussian_pairwise_forecast.hepta\",\n      \"production_link_sites\": [\n        \"codex-rs/utils/hia-native/build.rs\"\n      ],\n      \"production_entry\": \"The independent gaussian-pairwise-forecast-native feature selects the exact read-only 19328/8/0 byte profile and its closed B3 calloc/free static linker. This source registration does not transfer research ET_DYN qualification, create an admitted Cell checkpoint, or authorize owner use; formal build and consumer qualification are still required.\",\n      \"consumer_packages\": [\n        {\n          \"package\": \"codex-hepta-neuron\",\n          \"path\": \"codex-rs/hepta-neuron\",\n          \"route_kind\": \"gaussian-pairwise-owned-opt-in-v1\",\n          \"feature\": \"gaussian-pairwise-forecast-native\",\n          \"link_feature\": \"gaussian-pairwise-forecast\"\n        }\n      ],\n      \"source_git_blob\": \"2b1cf9e30a11e991fb7268c5be00b37f8639a49b\",\n      \"source_sha256\": \"38bd7789bd7da5d87bab0ffbfd2486f977bca6d0b74ccfa57a6d5ada6394a0a0\",\n      \"authored_from_revision\": \"680b6f780c9f2d2f9d8b8817a6c809cb2caf8abf\",\n      \"historical_qualification_transferred\": false,\n      \"performance_qualified\": false,\n      \"production_owner_linked\": false,\n      \"static_native_qualification_required\": true,\n      \"owner_qualification_required\": true,\n      \"whole_product_qualified\": false,\n      \"allocator_failure_recovery_qualified\": false\n    }\n  ],\n  \"platform_components\": [\n",
+          "previous_text": "      \"owner_qualification_required\": true,\n      \"whole_product_qualified\": false,\n      \"allocator_failure_recovery_qualified\": false\n    }\n  ],\n  \"platform_components\": [\n"
         }
       ]
     }

@@ -7,7 +7,7 @@ from pathlib import Path
 import sys
 
 MANIFEST = Path(__file__).with_suffix(".json")
-MANIFEST_SHA256 = "d2ec14a370389a97fcb3bee4f3fd3c71da20b8213bc52c4f0873904c3a055fdf"
+MANIFEST_SHA256 = "e91abe58f42928b34bfdcfb5bba8c343c9c783a16765b684244781b96689dd66"
 SOURCE_PATHS = (
     "codex-rs/hepta-neuron/BUILD.bazel",
     "codex-rs/hepta-neuron/src/gaussian_pairwise_frame.rs",
@@ -21,6 +21,15 @@ SOURCE_PATHS = (
     "hia/tests/test_memory_projection_digest_abi.py",
     "hia/tests/test_memory_projection_digest_source.py",
     "hia/tests/test_neuron_phase_belief_registration.py",
+    "codex-rs/hepta-neuron/Cargo.toml",
+    "codex-rs/utils/hia-native/Cargo.toml",
+    "codex-rs/utils/hia-native/src/lib.rs",
+    "hia/build.py",
+    "hia/cargo_owned_build.rs",
+    "hia/owned_allocator_backend.py",
+    "hia/platform_manifest.py",
+    "hia/toolchain.json",
+    "hia/joint_module_roles.json",
 )
 QUALIFICATION_FIELDS = (
     "historical_qualification_transferred",
@@ -48,7 +57,7 @@ def validated_layer(raw):
     value = json.loads(raw)
     assert set(value) == {"schema", "source_base", "sources", *QUALIFICATION_FIELDS}
     assert value["schema"] == "codex.hia.gaussian-cfg-source-revision.v1"
-    assert value["source_base"] == "0fcb844d1ecc84c1e65a1cbf356f7e2a772c7171"
+    assert value["source_base"] == "2eadb0889d28bdbdb4121770419dedff8b3efcd4"
     assert all(value[field] is False for field in QUALIFICATION_FIELDS)
     rows = value["sources"]
     assert type(rows) is list and tuple(row["path"] for row in rows) == SOURCE_PATHS
@@ -86,3 +95,32 @@ def project(path, content):
     previous = text.encode("utf-8")
     assert identity(previous) == row["previous_identity"], path
     return previous
+
+
+def registration_view(root, lock, roles):
+    """Bind the actual 193 documents before returning their historical 192 view."""
+    assert type(lock) is dict and type(roles) is dict
+    modules, rows, profiles = lock["modules"], roles["modules"], lock["entry_profiles"]
+    assert type(modules) is list and type(rows) is list and type(profiles) is dict
+    assert all(type(name) is str for name in modules)
+    assert all(type(row) is dict and type(row.get("module")) is str for row in rows)
+    forecast = "gaussian_pairwise_forecast"
+    if (forecast not in modules and forecast not in profiles
+            and all(row["module"] != forecast for row in rows)):
+        return lock, roles
+    historical = []
+    for relative, value in (("hia/toolchain.json", lock),
+                            ("hia/joint_module_roles.json", roles)):
+        path = Path(root) / relative
+        assert path.is_file() and not path.is_symlink(), relative
+        raw = path.read_bytes()
+        previous = project(relative, raw)
+        canonical = lambda item: json.dumps(
+            item, sort_keys=True, ensure_ascii=False, allow_nan=False)
+        assert canonical(value) == canonical(json.loads(raw)), relative
+        historical.append(json.loads(previous))
+    previous_lock, previous_roles = historical
+    assert len(modules) == len(rows) == 193
+    assert len(previous_lock["modules"]) == len(previous_roles["modules"]) == 192
+    assert modules[-1] == rows[-1]["module"] == forecast
+    return previous_lock, previous_roles
