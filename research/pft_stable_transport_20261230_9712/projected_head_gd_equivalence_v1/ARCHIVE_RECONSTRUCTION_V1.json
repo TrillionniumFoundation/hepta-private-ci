@@ -1,0 +1,24 @@
+{
+  "schema": "PFT_PROJECTED_HEAD_GD_ARCHIVE_RECONSTRUCTION_V1",
+  "archive_filename": "PFT_Protected_Head_Analytic_GD_Equivalence_Source_Only_V1.zip",
+  "archive_bytes": 22145,
+  "archive_sha256": "f43da0ddfe8a27a01ec1af5765fe17ec63239b35bcce1ac12d8f1f17419b62ed",
+  "encoding": "RFC4648 base64; remove exactly one final LF before strict decode",
+  "parts": [
+    {
+      "path": "ARCHIVE_BASE64.txt",
+      "bytes": 29529,
+      "sha256": "ba1016120948a349c0aa71739ccf43a411555201405d577b249cb6b55417259b"
+    }
+  ],
+  "expected_member_count": 9,
+  "expected_member_total_bytes": 40811,
+  "member_manifest": "ARCHIVE_METADATA_V1.json",
+  "required_checks": [
+    "full base64 text bytes and SHA",
+    "decoded ZIP bytes and SHA",
+    "all ZIP CRC",
+    "every member byte length/SHA and original Git blob"
+  ],
+  "scientific_execution_required": false
+}

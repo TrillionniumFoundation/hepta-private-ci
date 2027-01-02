@@ -2,6 +2,12 @@
 
 本文件以实际已保存证据更新状态。旧过程记录仍在各版本目录及Git历史中；此前累计的状态全文保存在[69484581快照](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/69484581c57cac09b493b52e65925f0df83f0212/research/pft_stable_transport_20261230_9712/current_research_v1/RESEARCH_STATE_ZH.md)，不再把旧“准备中”段落排列为最新结论。
 
+## 最新推进：解析更新与梯度基线的同问题对照
+
+已完成并全文复核[解析头与投影 GD 的关系](../projected_head_gd_equivalence_v1/PROJECTED_HEAD_GD_EQUIVALENCE_V1_ZH.md)及[公平比较合同](../projected_head_gd_equivalence_v1/FAIR_COMPARISON_CONTRACT_V1_ZH.md)。同一固定 H、K、完整残差 R 与保护投影 Π 下，最小范数解为 R(ΠK)†；从零开始的投影 GD 在合法步长下收敛到同一代表。单目标 z=Πk≠0 时，η=1/||z||² 的一次 GD 就是 rank-one 解析更新。
+
+多目标的一步条件、不可拟合残差与谱收敛已经明确；预条件一步与伪逆相同，但不能省略预条件求解成本。普通 GD 另有无需 SVD 的合法步长 η=1/||ΠK||F²。解析/GD/预条件三支的特征、保护、目标残差、求解、存储及完整验收费用分别计入，代数等价不等于机器字节或耗时相同。[Root 全文审阅与工件核验](../projected_head_gd_equivalence_v1/ROOT_REVIEW_V1_ZH.md)已保存。本项没有新增模型或优化执行，不报告新的加速比。
+
 ## 最新推进：多节点组合条件、非线性保护与运行恢复
 
 已完成并独立审阅[多节点受保护编辑组合证明](../multi_node_protected_edit_composition_v1/MULTI_NODE_PROTECTED_EDIT_COMPOSITION_V1R1_ZH.md)及[联合候选合同](../multi_node_protected_edit_composition_v1/MERGE_ALGORITHM_CONTRACT_V1R1_ZH.md)。在同一完整保护算子A下，Av_i=0的增量可以组合；给定系数还须核所有跨目标响应、预算Gram和真实rank/容量。非线性映射则有全混合区域上的交叉界LΣ_{i<j}||α_iv_i||||α_jv_j||，缩放局部端点另有L_iα_i(1−α_i)||v_i||²/2；不相交坐标和父点Hessian为零不能替代这些条件。
