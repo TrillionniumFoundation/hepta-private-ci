@@ -16,6 +16,8 @@ import stat
 import subprocess
 import sys
 
+import build_script_cfg as build_cfg
+
 SCHEMA = "codex.hia.cargo-target.v1"
 ORIGIN = ".hia-target-origin.json"
 ACTIVE = ".hia-target-active.json"
@@ -263,27 +265,15 @@ def snapshot(repo, mode, rustc, env, native=None):
 
 
 def helper_closures(repo):
-    """Resolve the actual literal include/path closure of every HIA build script."""
-    def visit(path, found):
-        path = path.resolve(strict=True)
-        if path in found:
-            return
-        require(path.is_relative_to(repo), "build helper escapes the frozen source")
-        found.add(path)
-        text = path.read_text()
-        for relative in re.findall(r'(?:include!\(\s*|#\[path\s*=\s*)"([^"]+)"', text):
-            visit(path.parent / relative, found)
+    """Resolve supported source edges without treating disabled cfg as active."""
     result = {}
     tracked = subprocess.check_output(["git", "-C", str(repo), "ls-tree", "--name-only", "-rz",
                                        "HEAD", "--", "codex-rs"])
     for name in tracked.split(b"\0"):
-        if not name.endswith(b"/build.rs"):
-            continue
-        path = repo / os.fsdecode(name)
-        if "hia/cargo_build.rs" in path.read_text():
-            found = set()
-            visit(path, found)
-            result[str(path.relative_to(repo))] = found
+        if name.endswith(b"/build.rs"):
+            owner = os.fsdecode(name)
+            if "hia/cargo_build.rs" in (repo / owner).read_text():
+                result[owner] = build_cfg.Closure(repo, owner)
     return result
 
 
@@ -295,10 +285,10 @@ def dep_paths(text, repo):
             for word in words}
 
 
-def build_script_inputs(repo, source_root, owner, text, expected, tools):
+def build_script_inputs(repo, source_root, owner, text, expected, tools, features=None):
     """Admit the Rust closure and only the observed, proven Clippy config pair."""
     require(owner in expected, "unknown compiled HIA build script")
-    rust_names = {str(path.relative_to(repo)) for path in expected[owner]}
+    rust_names = {str(path.relative_to(repo)) for path in expected[owner].paths(features)}
     wanted = {source_root / name for name in rust_names}
     dependencies = dep_paths(text, source_root)
     require(wanted <= dependencies, "HIA build-script dependency closure differs from current source")
@@ -349,7 +339,8 @@ def build_script_inputs(repo, source_root, owner, text, expected, tools):
 
 
 def products(repo, target, tools=None):
-    """Freeze all target bytes, and check the actual HIA build-script dep-info."""
+    """Freeze target bytes and verify each unit's actual configured source closure."""
+    repo, target = repo.resolve(strict=True), target.resolve(strict=True)
     files, closures = {}, {}
     expected = helper_closures(repo)
     for path in sorted(target.rglob("*")):
@@ -364,26 +355,51 @@ def products(repo, target, tools=None):
             row["link"] = os.readlink(path)
         row["executable"] = bool(path.stat().st_mode & 0o111)
         files[str(path.relative_to(target))] = row
+    for dep_name in sorted(files):
+        path = target / dep_name
         if not (path.name.startswith("build_script") and path.suffix == ".d"):
             continue
-        dependencies = dep_paths(path.read_text(), repo)
+        dep_text = path.read_text()
+        require(len(dep_text.encode()) == files[dep_name]["bytes"]
+                and digest(dep_text.encode()) == files[dep_name]["sha256"],
+                "build-script dep-info changed during configuration capture")
+        dependencies = dep_paths(dep_text, repo)
         owners = [name for name in expected if repo / name in dependencies]
         if not owners:
             require(not any("hia/cargo_build.rs" in str(path) for path in dependencies),
                     "build-script dep-info names another source checkout")
             continue
         require(len(owners) == 1, "HIA build-script dependency closure differs from current source")
-        inputs, clippy = build_script_inputs(repo, repo, owners[0], path.read_text(), expected, tools)
+        owner = owners[0]
         binary = path.with_suffix("")
         require(binary.is_file() and not binary.is_symlink(), "build-script binary is missing")
+        binary_name = str(binary.relative_to(target))
+        require(file_record(binary) == {key: files[binary_name][key] for key in ("bytes", "sha256")},
+                "build-script executable changed during configuration capture")
         alias = path.parent / "build-script-build"
         require(not alias.exists() or file_record(alias) == file_record(binary),
                 "Cargo executed a different build-script binary")
-        closures[str(path.relative_to(target))] = {
-            "owner": owners[0], "dep_info": path.read_text(), "inputs": inputs,
-            "binary": str(binary.relative_to(target)), "binary_sha256": file_record(binary)["sha256"]}
+        configuration = None
+        if expected[owner].conditional:
+            origin_path = target / ORIGIN
+            require(origin_path.is_file() and not origin_path.is_symlink(),
+                    "conditional build-script configuration requires its target origin")
+            origin = decode(origin_path.read_bytes())
+            require(origin.get("schema") == SCHEMA and origin.get("target") == str(target)
+                    and origin.get("identity", {}).get("source_root") == str(repo),
+                    "build-script configuration target origin differs")
+            configuration = build_cfg.read_configuration(
+                target, dep_name, binary_name, files=files, tools=tools,
+                identity=origin["identity"], owner=owner, dep_text=dep_text, source_root=str(repo))
+        features = configuration["features"] if configuration is not None else None
+        inputs, clippy = build_script_inputs(repo, repo, owner, dep_text, expected, tools, features)
+        closures[dep_name] = {
+            "owner": owner, "dep_info": dep_text, "inputs": inputs,
+            "binary": binary_name, "binary_sha256": files[binary_name]["sha256"]}
         if clippy is not None:
-            closures[str(path.relative_to(target))]["clippy"] = clippy
+            closures[dep_name]["clippy"] = clippy
+        if configuration is not None:
+            closures[dep_name]["configuration"] = configuration
     return {"files": files, "hia_build_scripts": closures}
 
 
@@ -447,6 +463,39 @@ class Lease:
             finally:
                 self.close()
             raise
+
+    def compile_build_script(self, owner, binary, features=()):
+        """Run the bound rustc and retain its actual argv and output binding."""
+        require(self.fd is not None and self.record["status"] == "active", "target lease is not active")
+        require(owner in helper_closures(self.repo), "unknown direct HIA build script")
+        binary = Path(binary).resolve()
+        require(binary.is_relative_to(self.target) and binary.name.startswith("build_script_build-")
+                and not binary.suffix, "direct build-script output escapes its target")
+        depinfo = binary.with_suffix(".d")
+        receipt = Path(str(binary) + build_cfg.RECEIPT_SUFFIX)
+        require(not any(path.exists() or path.is_symlink() for path in (binary, depinfo, receipt)),
+                "direct build-script outputs must be fresh")
+        binary.parent.mkdir(parents=True, exist_ok=True)
+        compiler = build_cfg.compiler_record(self.before["tools"], "rustc")
+        require(file_record(Path(compiler["path"])) == {key: compiler[key] for key in ("bytes", "sha256")},
+                "direct build-script compiler bytes changed")
+        binary_name, dep_name = str(binary.relative_to(self.target)), str(depinfo.relative_to(self.target))
+        features = build_cfg.feature_list(sorted(features))
+        argv = build_cfg.direct_argv(compiler, str(self.repo), str(self.target), owner, binary_name, features)
+        result = subprocess.run(argv, cwd=self.repo / "codex-rs", env=self.env,
+                                stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        require(result.returncode == 0, "direct build-script compilation failed: " + result.stderr.decode(errors="replace"))
+        require(binary.is_file() and not binary.is_symlink() and depinfo.is_file() and not depinfo.is_symlink(),
+                "direct compiler did not produce regular build-script artifacts")
+        require(file_record(Path(compiler["path"])) == {key: compiler[key] for key in ("bytes", "sha256")},
+                "direct build-script compiler bytes changed")
+        bound = {"schema": build_cfg.RECEIPT_SCHEMA, "owner": owner, "source_root": str(self.repo),
+                 "target": str(self.target), "cwd": str(self.repo / "codex-rs"), "argv": argv, "returncode": 0,
+                 "compiler": compiler, "identity_sha256": digest(canonical(self.before["identity"])),
+                 "dep_info": dep_name, "dep_info_sha256": file_record(depinfo)["sha256"],
+                 "binary": binary_name, "binary_sha256": file_record(binary)["sha256"]}
+        atomic(receipt, bound)
+        return result
 
     def finish(self, successful):
         try:
@@ -531,8 +580,17 @@ def replay(repo, report, source, mode, target, source_root, rust, native_build=N
     expected = helper_closures(repo)
     for dep_name, item in frozen["hia_build_scripts"].items():
         require(item["owner"] in expected, "unknown compiled HIA build script")
+        configuration = item.get("configuration")
+        if expected[item["owner"]].conditional:
+            configuration = build_cfg.replay_configuration(
+                configuration, files=frozen["files"], tools=tools, identity=identity,
+                owner=item["owner"], dep_name=dep_name, dep_text=item["dep_info"],
+                binary=item["binary"], source_root=source_root, target=target)
+        else:
+            require(configuration is None, "unexpected configuration evidence for an unconditional helper closure")
+        features = configuration["features"] if configuration is not None else None
         wanted, clippy = build_script_inputs(repo, Path(source_root), item["owner"],
-                                             item["dep_info"], expected, tools)
+                                             item["dep_info"], expected, tools, features)
         require(item["inputs"] == wanted and item.get("clippy") == clippy,
                 "compiled HIA helper source closure differs")
         require(frozen["files"][item["binary"]]["sha256"] == item["binary_sha256"],
