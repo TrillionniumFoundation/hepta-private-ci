@@ -21,6 +21,9 @@ pub(crate) use transition::validate_commit;
 
 pub(crate) const MAX_FRAME_BYTES: usize = 131_072;
 
+#[path = "cell_gaussian_journal_codec.rs"]
+pub(crate) mod gaussian;
+
 pub(crate) fn encode_commit<K: CellKernelV1>(
     index: usize,
     proposal: &CellStateProposalV1<K>,
@@ -161,6 +164,9 @@ pub(crate) fn validate_admission_model<K: CellKernelV1>(
     definition: &CellDefinitionV1<K>,
     model_request: &NeuronModelRequestV1,
 ) -> Result<(), CellExecutionError> {
+    if definition.native.gaussian_worker_binding().is_some() {
+        return Err(CellExecutionError::IncompatibleBundle);
+    }
     let config = &definition.runtime;
     if model_request.config_id != config.config_id
         || model_request.model_id != config.model_id
@@ -189,6 +195,12 @@ pub(crate) fn apply_record<K: CellKernelV1>(
     specs: &[CellJournalPartitionV1<K>],
     owner: &mut CellPartitionOwnerV1<K>,
 ) -> Result<(), CellExecutionError> {
+    if matches!(
+        bytes.first(),
+        Some(&gaussian::ADMISSION_TAG) | Some(&gaussian::RETURN_TAG)
+    ) {
+        return gaussian::apply_record(bytes, specs, owner);
+    }
     let mut read = Reader(bytes);
     let tag = read.byte()?;
     let index = read.usize()?;

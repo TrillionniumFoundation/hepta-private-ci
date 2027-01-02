@@ -1,0 +1,71 @@
+{
+  "schema": "hepta.rank8-readonly-diagnostics.v1",
+  "source_result_sha256": "16cb14c779dc1c69e96eecaa6d952d90a01680631f041ed821ecd774c1b74d92",
+  "no_new_model_calls": true,
+  "no_new_inverse_roots": true,
+  "no_new_fit_or_hyperparameter_selection": true,
+  "train_rank8_minus_zero": -0.0000019486260814573914,
+  "validation_rank8_minus_zero": 3.6019913720545388e-9,
+  "validation_retention_tolerance": 2.0613009099859483e-12,
+  "validation_excess_to_tolerance_ratio": 1747.4359782236224,
+  "train_energy_to_validation_energy_ratio": 16.08362920123254,
+  "train_common_ndu_rank8_minus_zero": 4.768276532507443e-7,
+  "validation_common_ndu_rank8_minus_zero": -8.811423812815633e-10,
+  "oof": [
+    {
+      "ridge": 0.000001,
+      "mean_mse": 0.006313167022258664,
+      "mean_mse_minus_training_zero": 0.0013834614926980194,
+      "common_ndu_minus_training_zero": -0.0003385397734075868,
+      "fold_mean_mse_deltas": [
+        0.0004149153891043438,
+        0.0016098262544248822,
+        0.0009866261019041195,
+        0.0025224782253587346
+      ]
+    },
+    {
+      "ridge": 0.001,
+      "mean_mse": 0.006292052286907823,
+      "mean_mse_minus_training_zero": 0.0013623467573471784,
+      "common_ndu_minus_training_zero": -0.00033337123139975944,
+      "fold_mean_mse_deltas": [
+        0.0004141394255486494,
+        0.001560054977811217,
+        0.0009568221179519393,
+        0.0025183705080769085
+      ]
+    },
+    {
+      "ridge": 1,
+      "mean_mse": 0.00529093487505161,
+      "mean_mse_minus_training_zero": 0.00036122934549096507,
+      "common_ndu_minus_training_zero": -0.00008837564618968674,
+      "fold_mean_mse_deltas": [
+        0.00012210143859658413,
+        0.0002976124911539235,
+        0.0002081360585423971,
+        0.0008170673936709574
+      ]
+    },
+    {
+      "ridge": 1000,
+      "mean_mse": 0.0049297123251464976,
+      "mean_mse_minus_training_zero": 6.795585852717445e-9,
+      "common_ndu_minus_training_zero": -1.6589309925763018e-9,
+      "fold_mean_mse_deltas": [
+        2.1575058182752313e-8,
+        -6.561689960230422e-8,
+        -2.1768153858574128e-8,
+        9.299233868961923e-8
+      ]
+    }
+  ],
+  "pca_max_scaled_reconstruction_residual": 7.242362921415002e-15,
+  "pca_max_orthogonality_error": 3.1086244689504383e-15,
+  "ridge_max_scaled_normal_residual": 1.5125116887786846e-16,
+  "rank8_test_prediction_computed": false,
+  "exposed_development_sets_not_pristine": true,
+  "source_objective_is_atanh_masked_ridge_surrogate": true,
+  "evidence_does_not_prove_conditional_mean_zero": true
+}

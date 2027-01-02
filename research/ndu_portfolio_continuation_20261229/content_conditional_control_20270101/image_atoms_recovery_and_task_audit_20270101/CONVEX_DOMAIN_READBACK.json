@@ -1,0 +1,120 @@
+{
+  "result_identity": {
+    "bytes": 908890,
+    "sha256": "b9b1e632744a05f6db448c93c66fb80a1093424b21c4b0ca4e855bed98f4b4f4"
+  },
+  "protocol_sha256": "3e2710bdc9f770ece6dde4bd0a29b1ec51bd4290bfe8e158f957a82903fe2615",
+  "status": "COMPLETED_CACHE_DIAGNOSTIC",
+  "totals": {
+    "image": {
+      "caches": 8,
+      "coordinates_checked": 401408,
+      "padding_coordinates_excluded": 0,
+      "domain_inside_count": 141548,
+      "domain_below_count": 234617,
+      "domain_above_count": 25243,
+      "exact_bracket_positive_count": 382696,
+      "exact_bracket_zero_count": 0,
+      "exact_bracket_negative_count": 18712,
+      "saturated_output_boundary_count": 0,
+      "samples_all_coordinates_in_sufficient_box": 0,
+      "samples_with_negative_bracket": 506
+    },
+    "speech": {
+      "caches": 8,
+      "coordinates_checked": 1483292,
+      "padding_coordinates_excluded": 613860,
+      "domain_inside_count": 1483292,
+      "domain_below_count": 0,
+      "domain_above_count": 0,
+      "exact_bracket_positive_count": 1483292,
+      "exact_bracket_zero_count": 0,
+      "exact_bracket_negative_count": 0,
+      "saturated_output_boundary_count": 0,
+      "samples_all_coordinates_in_sufficient_box": 512,
+      "samples_with_negative_bracket": 0
+    }
+  },
+  "zero_new_fields": {
+    "new_TRAIN_reconstructions": 0,
+    "new_backwards": 0,
+    "new_candidates": 0,
+    "new_model_constructions": 0,
+    "new_model_forwards": 0,
+    "new_observations": 0,
+    "new_root_or_optimizer_solves": 0
+  },
+  "original_latent_logits_recovered": false,
+  "original_identities_equal": true,
+  "source_identities_equal": true,
+  "source_count": 3,
+  "original_identities_count": 68,
+  "progress_exact": true,
+  "every_sample_count_matches": true,
+  "three_sources": [
+    {
+      "path": "diagnose_cached_domain.py",
+      "bytes": 11749,
+      "sha256": "77eaf8f1c35de08d0ec0932963e337c28b244db3314a6c709899a55d4fb651fe",
+      "actual": {
+        "bytes": 11749,
+        "sha256": "77eaf8f1c35de08d0ec0932963e337c28b244db3314a6c709899a55d4fb651fe"
+      }
+    },
+    {
+      "path": "cache_io.py",
+      "bytes": 9782,
+      "sha256": "7f1d679ab18f382f48f4c1386f29df21134de1235243f029eb73ec60e1ec7939",
+      "actual": {
+        "bytes": 9782,
+        "sha256": "7f1d679ab18f382f48f4c1386f29df21134de1235243f029eb73ec60e1ec7939"
+      }
+    },
+    {
+      "path": "cache_math.py",
+      "bytes": 6182,
+      "sha256": "5f3725e01b6ec0e0480fdca7a18eab598fdeaa736d2128528cfe07ae8a822894",
+      "actual": {
+        "bytes": 6182,
+        "sha256": "5f3725e01b6ec0e0480fdca7a18eab598fdeaa736d2128528cfe07ae8a822894"
+      }
+    }
+  ],
+  "three_source_pins_match": true,
+  "fixed_commit": "7516ab2b0caf42b53957974556ba3da2b27caab9",
+  "path": "research/wsp_checkpoint_bridge_20261229_c072/ndu_reconstruction_convex_domain",
+  "audited_actual_blobs": [
+    {
+      "name": "PROGRESS.public.ndjson",
+      "path": "research/wsp_checkpoint_bridge_20261229_c072/ndu_reconstruction_convex_domain/PROGRESS.public.ndjson",
+      "blob": "3afcabdc9eee9c3fe2a3f8feb77757f896d3f098",
+      "bytes": 15734,
+      "type": "file"
+    },
+    {
+      "name": "RESULT.public.json",
+      "path": "research/wsp_checkpoint_bridge_20261229_c072/ndu_reconstruction_convex_domain/RESULT.public.json",
+      "blob": "90187ebf5fcaf5c64bb435835a1d6a451f12b956",
+      "bytes": 908890,
+      "type": "file"
+    },
+    {
+      "name": "SOURCE_MANIFEST.json",
+      "path": "research/wsp_checkpoint_bridge_20261229_c072/ndu_reconstruction_convex_domain/SOURCE_MANIFEST.json",
+      "blob": "706e46b8b9823fb5b1dfc66e2d40264855dd3b9a",
+      "bytes": 1255,
+      "type": "file"
+    },
+    {
+      "name": "SUMMARY.public.json",
+      "path": "research/wsp_checkpoint_bridge_20261229_c072/ndu_reconstruction_convex_domain/SUMMARY.public.json",
+      "blob": "9c58cd78d0863ba60469b28497754b54d30fa55a",
+      "bytes": 23222,
+      "type": "file"
+    }
+  ],
+  "no_new_model_calls": 0,
+  "no_new_root_or_optimizer_solves": 0,
+  "no_new_scalar_bracket_evaluations": 0,
+  "readback_scope": "Public retained result summaries and per-row count arithmetic, source identities, and before/after receipt equality; no private cache tensor reload or transcendental/curvature reevaluation."
+}

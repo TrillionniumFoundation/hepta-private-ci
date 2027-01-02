@@ -21,6 +21,9 @@ mod cell_binding;
 mod cell_composite;
 mod cell_evidence;
 mod cell_fence;
+mod cell_gaussian_checkpoint;
+mod cell_gaussian_journal_types;
+mod cell_gaussian_kernel;
 mod cell_head;
 mod cell_head_artifact;
 mod cell_inference;
@@ -41,6 +44,9 @@ mod cell_update;
 mod continuous_time;
 mod deletion;
 mod f32_q24_input;
+mod gaussian_pairwise_forecast;
+#[cfg(feature = "gaussian-pairwise-forecast-native")]
+mod gaussian_pairwise_forecast_native;
 mod gaussian_pairwise_frame;
 #[cfg(feature = "gaussian-pairwise-native")]
 mod gaussian_pairwise_native;
@@ -78,6 +84,17 @@ mod temporal_trace_v2;
 mod weight_edit;
 mod witness;
 
+pub use gaussian_pairwise_forecast::GAUSSIAN_PAIRWISE_FORECAST_INPUT_BYTES_V1;
+pub use gaussian_pairwise_forecast::GAUSSIAN_PAIRWISE_FORECAST_OUTPUT_BYTES_V1;
+pub use gaussian_pairwise_forecast::GaussianPairwiseForecastIdentityV1;
+pub use gaussian_pairwise_forecast::GaussianPairwiseForecastRequestV1;
+pub use gaussian_pairwise_forecast::GaussianPairwiseForecastV1;
+#[cfg(feature = "gaussian-pairwise-forecast-native")]
+pub use gaussian_pairwise_forecast_native::GaussianPairwiseForecastLocalAttemptV1;
+#[cfg(feature = "gaussian-pairwise-forecast-native")]
+pub use gaussian_pairwise_forecast_native::GaussianPairwiseForecastNativeErrorV1;
+#[cfg(feature = "gaussian-pairwise-forecast-native")]
+pub use gaussian_pairwise_forecast_native::GaussianPairwiseForecastPurposeV1;
 pub use gaussian_pairwise_frame::GAUSSIAN_PAIRWISE_FRAME_BYTES_V1;
 pub use gaussian_pairwise_frame::GAUSSIAN_PAIRWISE_MASS_COUNT_V1;
 pub use gaussian_pairwise_frame::GaussianPairwiseFrameErrorV1;
@@ -111,6 +128,16 @@ pub use cell_evidence::bind_cell_evidence_v1;
 pub use cell_evidence::canonical_cell_evidence_digest_v1;
 pub use cell_fence::CellParentFenceReceiptV1;
 pub use cell_fence::CellTemporalSplitFenceRequestV1;
+pub use cell_gaussian_checkpoint::CellGaussianCheckpointV1;
+pub use cell_gaussian_checkpoint::CellGaussianTransitionV1;
+pub use cell_gaussian_journal_types::CellGaussianAdmissionV1;
+pub use cell_gaussian_journal_types::CellGaussianDispatchV1;
+pub use cell_gaussian_journal_types::CellGaussianDispositionV1;
+pub use cell_gaussian_journal_types::CellGaussianInputV1;
+pub use cell_gaussian_journal_types::CellGaussianReceiptV1;
+pub use cell_gaussian_journal_types::CellGaussianWorkerBindingV1;
+pub use cell_gaussian_journal_types::CellGaussianWorkerCostV1;
+pub use cell_gaussian_kernel::CellGaussianKernelV1;
 pub use cell_head::CellHeadError;
 pub use cell_head::CellHeadOutputV1;
 pub use cell_head::CellHeadV1;
@@ -127,6 +154,10 @@ pub use cell_inference::CellInferenceReadbackPortV1;
 pub use cell_inference::infer_cell;
 pub use cell_inference::infer_cell_with_clock;
 pub use cell_inference::recover_cell_inference;
+pub use cell_journal::CellGaussianHostClockV1;
+pub use cell_journal::CellGaussianSettlementV1;
+pub use cell_journal::CellGaussianWorkerPortV1;
+pub use cell_journal::CellGaussianWorkerReadbackV1;
 pub use cell_journal::CellHistoricalCheckpointQueryV1;
 pub use cell_journal::CellHistoricalCheckpointV1;
 pub use cell_journal::CellHistoricalEligibilityV1;
