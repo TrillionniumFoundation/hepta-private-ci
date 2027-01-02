@@ -2,6 +2,16 @@
 
 本文件以实际已保存证据更新状态。旧过程记录仍在各版本目录及Git历史中；此前累计的状态全文保存在[69484581快照](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/69484581c57cac09b493b52e65925f0df83f0212/research/pft_stable_transport_20261230_9712/current_research_v1/RESEARCH_STATE_ZH.md)，不再把旧“准备中”段落排列为最新结论。
 
+## 本次接续：实际结果与 Runtime 路径修复
+
+HIA 固定 r3 已在独立新环境完成真实冷启动资格，11 项检查和精确七文件恢复通过；B3 及所有权回收原件已保全。此结果与原 x230 环境恢复、原 HIA33 请求分别记录。[完整实际与 Root 复核](https://github.com/TrillionniumFoundation/hepta-papers/tree/3021affeedb46ab5fbd56cec5b966929425ad586/research/hia_fixed_r3_new_cold_actions_actual_v1)。
+
+私有 NDU 的首次可编辑状态上界 V3 已实际完成，完整原件与独立接收通过并发布。正上界仍不证明可部署策略的净效用为正；新固定尾密度/mean Bellman 的更紧上界处于源码准备阶段，没有把原 UNKNOWN allSAFE 请求改成成功。[私有实际与复核](https://github.com/TrillionniumFoundation/hepta-papers/tree/3021affeedb46ab5fbd56cec5b966929425ad586/research/ndu_first_edit_upper_actual_v3)。
+
+同一 12 个保存真实锚点的四臂比较已实际完成。F64 一步梯度与精确有理更新后舍入在 12/12 个 cell 的保存权重逐字相同；F32 解析与 F32 梯度相差 239 个目标词。独立保存行读回已核 48 组响应残差与 hybrid margin。此项没有新模型/native调用，也没有匹配计时设计，不报告训练加速比。完整原实际包已保存 Library，补充解释与精确读回包正在发布。
+
+Runtime 原 run [53254708511](https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/53254708511) 实测为：locked 全目标/全特性构建通过、新 7 项实际通过；收取 JUnit 使用错误目录导致整体失败，原 23 项未执行。原 artifact 完整保存并通过 313 项接收检查。R1 只修复 JUnit 的 workspace 相对路径；新版本独立准入和运行结果单独验收。[原失败、官方来源与 R1 说明](../direct_ssh_owner_build_once_v1r1/ROOT_R1_REVIEW_AND_PRIOR_ACTUAL_ZH.md)。
+
 ## 最新推进：解析更新与梯度基线的同问题对照
 
 已完成并全文复核[解析头与投影 GD 的关系](../projected_head_gd_equivalence_v1/PROJECTED_HEAD_GD_EQUIVALENCE_V1_ZH.md)及[公平比较合同](../projected_head_gd_equivalence_v1/FAIR_COMPARISON_CONTRACT_V1_ZH.md)。同一固定 H、K、完整残差 R 与保护投影 Π 下，最小范数解为 R(ΠK)†；从零开始的投影 GD 在合法步长下收敛到同一代表。单目标 z=Πk≠0 时，η=1/||z||² 的一次 GD 就是 rank-one 解析更新。
@@ -146,4 +156,4 @@ AlphaEdit、StableEdit、MEMOIR已有[源码审阅和冻结比较设计](../base
 
 ## Runtime 只读观测补丁的实际构建提交
 
-已准备独立 one-shot Actions：固定 Runtime837d、五个已审 overlay、Rust1.95.0 和 nextest0.9.137，locked all-target/all-feature 正常构建后实际运行新7与原23注册测试。TERM/INT 清理及失败输出前缀记录缺口已修，Root与独立peer完成源审。此提交新增唯一 ADMISSION 路径触发一次运行；实际运行结果、完整原件回读与全CI/目录迁移仍待验收。原停止的 direct SSH owner 与原未知 Colab/HIA 操作不重置、不重放。
+原 one-shot Actions 已返回真实失败：固定 Runtime837d、五个 overlay、Rust1.95.0 与 nextest0.9.137 的 locked 全目标/全特性构建通过，新7项实际通过；随后 JUnit 收取路径错误，旧23项未进入执行。原件已全量接收。R1 在新目录和新 workflow 中独立准入，仅修正 JUnit workspace 路径；实际新结果另行接收。原停止的 direct SSH owner 与原未知 Colab/HIA 操作不重置、不重放。

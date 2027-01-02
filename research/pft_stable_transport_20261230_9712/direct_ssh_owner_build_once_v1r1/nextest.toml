@@ -1,0 +1,27 @@
+[profile.default]
+default-filter = 'all()'
+test-threads = 1
+retries = 0
+fail-fast = false
+
+[profile.metadata]
+test-threads = 1
+retries = 0
+fail-fast = false
+slow-timeout = { period = "10s", terminate-after = 2 }
+
+[profile.metadata.junit]
+path = "junit.xml"
+store-success-output = true
+store-failure-output = true
+
+[profile.original]
+test-threads = 1
+retries = 0
+fail-fast = false
+slow-timeout = { period = "120s", terminate-after = 1 }
+
+[profile.original.junit]
+path = "junit.xml"
+store-success-output = true
+store-failure-output = true
