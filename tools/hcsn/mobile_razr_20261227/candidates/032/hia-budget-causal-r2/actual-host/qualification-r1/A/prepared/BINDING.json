@@ -1,0 +1,113 @@
+{
+  "schema": "hepta.android.hia-budget-bridge-build.v1",
+  "formal_repository": "TrillionniumFoundation/Hepta",
+  "formal_commit": "d5d9b688768c22c5e19cb7756da96386085afb51",
+  "formal_closure_sha256": "3094933b76f160ee0f7e9833c6ed4bd056ac1aeb2ecf5b2a194b2da390fc4541",
+  "formal_checked": true,
+  "formal_verifier": "hepta.hia_program.verify_program",
+  "core_schema": "hepta.hia.program.v8",
+  "target": "aarch64-linux-android",
+  "entry": "choose_budget",
+  "parameter_types": [
+    "u32"
+  ],
+  "result_types": [
+    "u32"
+  ],
+  "effects": [],
+  "source_snapshot_sha256": "e0a6d3fbb02fb1216b32321c1e3dd8d7bf87538d1729bfdefcf54fea14ff4c6f",
+  "android_profile": {
+    "profile": "hepta.hia.program.android-arm64-scalar-object-hosted.v1",
+    "target": "aarch64-linux-android",
+    "producer": "hosted-python",
+    "core_schemas": [
+      "hepta.hia.program.v8"
+    ],
+    "scalar_types": [
+      "u32",
+      "u64",
+      "u8"
+    ],
+    "opcodes": [
+      "const",
+      "int.add.wrap",
+      "int.mul.wrap",
+      "int.sub.wrap"
+    ],
+    "functions": 1,
+    "blocks": 1,
+    "max_parameters": 6,
+    "max_operations": 64,
+    "results": 1,
+    "effects": [],
+    "kind": "object",
+    "format": "ELF64",
+    "machine": 183,
+    "relocations": 0,
+    "publication": "new-path-only",
+    "native_helper_selections": "rejected",
+    "machine_plan_supported": false,
+    "foreign_buffer_exports_supported": false,
+    "llvm_ir_used": false,
+    "external_assembler_used": false,
+    "external_linker_used": false,
+    "fallback_used": false,
+    "self_hosted": false,
+    "mcp_producer_available": false,
+    "backend_refinement_proved": false,
+    "native_execution_established": false,
+    "bionic_jni_or_app_delivery_qualified": false,
+    "whole_native_delivery_qualified": false,
+    "source_identity_scope": "hosted-python-file-snapshot.v1",
+    "abi_scope": "unsigned register scalars; x18 untouched; no FP/SIMD or whole-ABI proof"
+  },
+  "references": {
+    "source": {
+      "bytes": 218,
+      "sha256": "a19cc5a7711e53a77f82a90e16dba120995ff1cc8f383ef285dccecfda83bfbb"
+    },
+    "core": {
+      "bytes": 495,
+      "sha256": "a7fc478923d567f8e5eaf5c847567a5760537ac4450ba1a14853c1bc25799bb8"
+    },
+    "object": {
+      "bytes": 808,
+      "sha256": "1eea681c6d5103beb92ebb9f826ab7cfd0f6cd199527acaaf942b3e2573fb48b"
+    },
+    "request": {
+      "bytes": 330,
+      "sha256": "328ac4ea662b76a71df5d75ee44aad57289e2908f4e5ed63d9faca2499b64db0"
+    },
+    "owner": {
+      "bytes": 81,
+      "sha256": "20c68fc501628d25a441fa9f70883510d7487af0690823fe3b21015f4f26b383"
+    }
+  },
+  "intent": {
+    "budget_id": "standard_5m_20r",
+    "consumer": "hepta.general-app-intent.v2",
+    "owner": "在所选应用中查看当前页面，只允许打开、等待、结束任务。",
+    "schema": "hepta.android.hia-bound-owner-request.v1",
+    "selected_target_sha256": "1111111111111111111111111111111111111111111111111111111111111111"
+  },
+  "mapping": "actual_formal_scalar_return_to_explicit_original_budget_candidate",
+  "owner_derived_from_hia_program": false,
+  "phone_typed_admission_executed": false,
+  "task_started": false,
+  "model_or_tool_authority_granted": false,
+  "native_hia_loader_available": false,
+  "result_abi": "hepta.android.hia-authorized-initial-budget-index.v1",
+  "hia_program_executed_on_host": true,
+  "hia_program_executed_in_app": false,
+  "android_object_executed": false,
+  "scalar_result": 0,
+  "authorized_budget_ids": [
+    "standard_5m_20r",
+    "extended_10m_40r"
+  ],
+  "budget_ceiling_id": "extended_10m_40r",
+  "selected_budget_id": "standard_5m_20r",
+  "execution_kind": "original_hepta.hia_program_runtime.execute_program",
+  "current_or_active_lease_modified": false,
+  "original_request_sha256": "df6d2c25d1c9829eca2ba1056a7438f18ac2c8ef513cd5e5826800314ea134cd"
+}
