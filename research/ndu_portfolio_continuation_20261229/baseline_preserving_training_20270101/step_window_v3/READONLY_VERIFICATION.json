@@ -1,0 +1,75 @@
+{
+  "schema": "hepta.structured-retention-v3-readonly-derivation-check.v1",
+  "passed": true,
+  "source_freeze": {
+    "bytes": 8696,
+    "sha256": "1c21825d36cdb94c9f5705b5f00901d298a83433157fe91a962feeefe3807e4b"
+  },
+  "basis_source_freeze_sha256": "fcc783be96f56f9b77e52b22c1038ecabc3aac6c3004d03a9e30ccd514223af1",
+  "checks": [
+    {
+      "name": "exact_actually_run_v2_freeze",
+      "passed": true
+    },
+    {
+      "name": "complete_v2_source_identity",
+      "passed": true
+    },
+    {
+      "name": "complete_v3_source_identity",
+      "passed": true
+    },
+    {
+      "name": "new_schema_same_path_inventory",
+      "passed": true
+    },
+    {
+      "name": "only_predeclared_minimal_derivation",
+      "passed": true
+    },
+    {
+      "name": "five_modified_files",
+      "passed": true
+    },
+    {
+      "name": "all_candidate_ast_parse",
+      "passed": true
+    },
+    {
+      "name": "two_updates",
+      "passed": true
+    },
+    {
+      "name": "independently_derived_work_matches_receipt",
+      "passed": true
+    },
+    {
+      "name": "all_neural_channels_inside_original_caps",
+      "passed": true
+    },
+    {
+      "name": "scalar_roots_inside_original_cap",
+      "passed": true
+    },
+    {
+      "name": "scalar_backwards_inside_original_cap",
+      "passed": true
+    }
+  ],
+  "check_count": 12,
+  "derived_neural_bound": {
+    "prediction_attempts": 2816,
+    "prediction_completed": 2816,
+    "model_backward_attempts": 128,
+    "model_backward_completed": 128,
+    "dense_macs": 14481358848,
+    "block_events": 2072576,
+    "output_bytes": 439746560
+  },
+  "new_model_calls": 0,
+  "new_training_calls": 0,
+  "new_root_calls": 0,
+  "private_tensor_reads": 0,
+  "no_quality_or_execution_claim": true,
+  "production_adoption_authorized": false
+}
