@@ -1,0 +1,327 @@
+--- history/r2/outer_once.py
++++ source/outer_once.py
+@@ -12,7 +12,7 @@
+ import time
+ import zipfile
+ 
+-RUN="wsp-bd719729-primary12-hcsn-fixed-kkt-f32-path-v1"
++RUN="wsp-bd719729-primary12-hcsn-saved-fields-verifier-v1"
+ CHILD=None
+ REAPED=False
+ 
+@@ -65,7 +65,7 @@
+ 
+ def source_check(root,expected):
+     raw=read(root/"SOURCE_FREEZE.json",256<<10);need(desc(raw)["sha256"]==expected,"SOURCE_FREEZE_SHA")
+-    f=json.loads(raw);need(f.get("schema")=="hepta.primary12-hcsn.f32-path.source-freeze.v1" and
++    f=json.loads(raw);need(f.get("schema")=="hepta.primary12-hcsn.saved-fields-verifier.source-freeze.v1" and
+         f.get("execution_id")==RUN,"SOURCE_FREEZE_ID")
+     files=f.get("files");need(type(files) is list and 0<len(files)<=64,"SOURCE_FILES_CAP")
+     total=0;seen=set()
+@@ -220,7 +220,7 @@
+     except BaseException as e:
+         if failure is None:failure={"type":type(e).__name__,"message":str(e)[:1000]}
+     success=failure is None
+-    observation={"schema":"hepta.primary12-hcsn.f32-path.outer-observation.v1","execution_id":RUN,
++    observation={"schema":"hepta.primary12-hcsn.saved-fields-verifier.outer-observation.v1","execution_id":RUN,
+         "mode":a.mode,"returncode":returncode,"child_reaped":reaped,"child_spawned":CHILD is not None,
+         "WNOWAIT_observed_elapsed":observed,"success_exit_observed_before_55s":observed is not None and observed<55,
+         "final_log_caps_pass":final_log_pass,"failure":failure,"success_before_archive":success,
+--- history/r2/worker_once.py
++++ source/worker_once.py
+@@ -1,4 +1,4 @@
+-"""Fresh single-use metadata or fixed-path worker; only Root dispatches."""
++"""Fresh single-use metadata or saved-field verification worker; only Root dispatches."""
+ import argparse
+ import hashlib
+ import json
+@@ -10,8 +10,8 @@
+ import time
+ import types
+ 
+-RUN="wsp-bd719729-primary12-hcsn-fixed-kkt-f32-path-v1"
+-MODULES=("arithmetic","exact_f32","saved_custody","saved_decode","payload_check","path_math")
++RUN="wsp-bd719729-primary12-hcsn-saved-fields-verifier-v1"
++MODULES=("arithmetic","saved_custody","domain_reader","verify_saved_fields")
+ 
+ def hard_exit(signum,frame): os._exit(124 if signum==signal.SIGALRM else (143 if signum==signal.SIGTERM else 152))
+ 
+@@ -91,15 +91,40 @@
+     out=root/("metadata_once" if args.mode=="metadata" else "actual_once")
+     out.mkdir(mode=0o700);S.fsync_dir(root)
+     journal=None;a=None;status=1;failure=None;result=None;artifacts=[]
++    before_runtime=None;source_paths=[];runtime_capture_attempted=False;runtime_capture_completed=False
+     calls={"shared_control_exec_completed":1,"task_module_exec_attempted":0,"task_module_exec_completed":0}
+     def save(name,raw):
+         due();d=S.write_new(out,name,raw);artifacts.append(d);return d
+-    S.write_new(out,"INTENT.json",S.json_bytes({"schema":"hepta.primary12-hcsn.f32-path.intent.v1",
++    def capture_after_runtime():
++        nonlocal runtime_capture_attempted,runtime_capture_completed
++        S.need(not runtime_capture_attempted,"NO_RUNTIME_CAPTURE_RETRY")
++        runtime_capture_attempted=True
++        previous_due=reads.due;reads.due=finish_due
++        try:
++            finish_due()
++            observed=S.runtime_observation(reads,source_paths)
++            S.write_new(out,"RUNTIME_AFTER.private.json",S.json_bytes(observed))
++            delta=S.runtime_difference(before_runtime,observed)
++            S.write_new(out,"RUNTIME_DIFF.private.json",S.json_bytes(delta))
++            runtime_capture_completed=True
++            return observed
++        except BaseException as capture_error:
++            try:
++                finish_due()
++                S.write_new(out,"RUNTIME_AFTER_CAPTURE_FAILURE.json",S.json_bytes({
++                    "schema":"hepta.primary12-hcsn.saved-fields-verifier.runtime-capture-failure.v1",
++                    "execution_id":RUN,"exception_type":type(capture_error).__name__,
++                    "message":str(capture_error)[:1000],"partial_prefix_retained":True,
++                    "automatic_retry":False}))
++            except BaseException:pass
++            raise
++        finally:reads.due=previous_due
++    S.write_new(out,"INTENT.json",S.json_bytes({"schema":"hepta.primary12-hcsn.saved-fields-verifier.intent.v1",
+         "execution_id":RUN,"mode":args.mode,"freeze_sha256":args.freeze_sha256,
+         "config_sha256":args.config_sha256,"PID":os.getpid(),"spawned_monotonic":spawned,
+         "automatic_retry":False,"actual_outside_exit_required":True}))
+     try:
+-        S.preload_runtime()
++        preload=S.preload_runtime(reads)
+         sources,freeze_d=S.source_bundle(root,args.freeze_sha256,reads)
+         config_raw=reads.read(Path(args.config),256<<10)
+         S.need(S.sha(config_raw)==args.config_sha256,"EXACT_CONFIG")
+@@ -108,12 +133,12 @@
+         before_runtime=S.runtime_observation(reads,source_paths)
+         save("BINDINGS_BEFORE.json",S.json_bytes({"source_freeze":freeze_d,
+              "input_config":S.descriptor(config_raw),"inputs":input_observation,
+-             "runtime":before_runtime}))
++             "runtime":before_runtime,"runtime_preload":preload}))
+         if args.mode=="metadata":
+             S.need(args.admission is None and args.admission_sha256 is None,"METADATA_NO_SCIENCE_ADMISSION")
+-            result={"schema":"hepta.primary12-hcsn.f32-path.metadata-result.v1","execution_id":RUN,
++            result={"schema":"hepta.primary12-hcsn.saved-fields-verifier.metadata-result.v1","execution_id":RUN,
+                 "metadata_pass":True,"source_freeze":freeze_d,"input_config":S.descriptor(config_raw),
+-                "inputs":input_observation,"runtime":before_runtime,
++                "inputs":input_observation,"runtime":before_runtime,"runtime_preload":preload,
+                 "scientific_modules_imported":0,"shared_control_exec_completed":1,
+                 "target_arithmetic_calls":0,"scientific_execution_admitted":False}
+         else:
+@@ -121,7 +146,7 @@
+             admission_raw=reads.read(Path(args.admission),256<<10)
+             S.need(S.sha(admission_raw)==args.admission_sha256,"ROOT_ADMISSION_SHA")
+             admission=S.parse_json(admission_raw)
+-            S.need(admission.get("schema")=="hepta.primary12-hcsn.f32-path.root-admission.v1" and
++            S.need(admission.get("schema")=="hepta.primary12-hcsn.saved-fields-verifier.root-admission.v1" and
+                  admission.get("execution_id")==RUN and admission.get("scientific_execution_admitted") is True and
+                  admission.get("source_freeze_sha256")==args.freeze_sha256 and
+                  admission.get("input_config_sha256")==args.config_sha256,"ROOT_ACTUAL_ADMISSION")
+@@ -134,18 +159,19 @@
+             review_raw=reads.read(Path(admission["source_review_path"]),256<<10,
+                                   admission["source_review"])
+             review=S.parse_json(review_raw)
+-            S.need(review.get("schema")=="hepta.primary12-hcsn.f32-path.source-review.v1" and
++            S.need(review.get("schema")=="hepta.primary12-hcsn.saved-fields-verifier.source-review.v1" and
+                  review.get("review_pass") is True and review.get("source_freeze_sha256")==args.freeze_sha256 and
+                  review.get("worker_source_sha256")==S.sha(sources["source/worker_once.py"]),"FINAL_SOURCE_REVIEW")
+             meta_raw=reads.read(root/"metadata_once/METADATA_RESULT.json",2<<20,admission["metadata_result"])
+             meta=S.parse_json(meta_raw)
+             S.need(meta.get("metadata_pass") is True and meta.get("execution_id")==RUN and
+                  meta.get("source_freeze")==freeze_d and meta.get("input_config")==S.descriptor(config_raw) and
+-                 meta.get("inputs")==input_observation and meta.get("runtime")==before_runtime,
++                 meta.get("inputs")==input_observation and meta.get("runtime")==before_runtime and
++                 meta.get("runtime_preload")==preload,
+                  "ACTUAL_METADATA_EXACT_MATCH")
+             external_raw=reads.read(root/"metadata_outer/OBSERVATION.json",256<<10,admission["metadata_external"])
+             external=S.parse_json(external_raw)
+-            S.need(external.get("schema")=="hepta.primary12-hcsn.f32-path.outer-observation.v1" and
++            S.need(external.get("schema")=="hepta.primary12-hcsn.saved-fields-verifier.outer-observation.v1" and
+                  external.get("execution_id")==RUN and external.get("mode")=="metadata" and
+                  external.get("returncode")==0 and external.get("child_reaped") is True and
+                  external.get("success_exit_observed_before_55s") is True and
+@@ -158,9 +184,9 @@
+                 due();modules[name]=load_task_module(name,sources["source/"+name+".py"],
+                                                     root/"source"/(name+".py"),calls)
+             a=modules["arithmetic"].Arithmetic(due)
+-            journal.emit("FIXED_PATH_ENTRY_INTENT",{"two_fixed_targets":True,"domain_rows":379})
+-            result=modules["path_math"].run(inputs,a,journal,save)
+-            journal.emit("FIXED_PATH_ENTRY_RETURN",{"status":result["status"],"counts":a.snapshot()})
++            journal.emit("SAVED_FIELDS_VERIFY_INTENT",{"two_saved_fields":True,"domain_rows":379})
++            result=modules["verify_saved_fields"].run(inputs,a,journal,save)
++            journal.emit("SAVED_FIELDS_VERIFY_RETURN",{"status":result["status"],"counts":a.snapshot()})
+             result["entry_counts"]=dict(calls);result["arithmetic"]=a.snapshot()
+         after_sources,after_freeze=S.source_bundle(root,args.freeze_sha256,reads)
+         S.need(after_sources==sources and after_freeze==freeze_d,"SOURCE_AFTER_UNCHANGED")
+@@ -168,7 +194,7 @@
+         S.need(after_config==config_raw,"CONFIG_AFTER_UNCHANGED")
+         _,after_inputs=S.input_bundle(after_config,sources["INPUT_REQUIREMENTS.json"],reads)
+         S.need(after_inputs==input_observation,"INPUTS_AFTER_UNCHANGED")
+-        after_runtime=S.runtime_observation(reads,source_paths)
++        after_runtime=capture_after_runtime()
+         S.need(after_runtime==before_runtime,"RUNTIME_AFTER_UNCHANGED")
+         save("POSTCHECK.json",S.json_bytes({"source_unchanged":True,"inputs_unchanged":True,
+              "runtime_unchanged":True,"read_files":reads.files,"read_bytes":reads.bytes,
+@@ -179,11 +205,16 @@
+         save("METADATA_RESULT.json" if args.mode=="metadata" else "RESULT.private.json",S.json_bytes(result))
+         status=0
+     except BaseException as e:
+-        failure={"schema":"hepta.primary12-hcsn.f32-path.failure.v1","execution_id":RUN,
++        if before_runtime is not None and not runtime_capture_attempted:
++            try:capture_after_runtime()
++            except BaseException:pass
++        failure={"schema":"hepta.primary12-hcsn.saved-fields-verifier.failure.v1","execution_id":RUN,
+             "exception_type":type(e).__name__,"message":str(e)[:1000],"entry_counts":dict(calls),
+             "arithmetic":a.snapshot() if a is not None else None,
+             "journal":journal.state() if journal is not None else None,
+-            "earlier_internal_returns_do_not_override_failure":True,"automatic_retry":False}
++            "earlier_internal_returns_do_not_override_failure":True,"automatic_retry":False,
++            "runtime_after_capture_attempted":runtime_capture_attempted,
++            "runtime_after_capture_completed":runtime_capture_completed}
+         try:
+             finish_due()
+             if journal is not None:journal.emit("FAILURE",failure)
+@@ -195,8 +226,10 @@
+             except BaseException:status=1
+     try:
+         finish_due()
+-        terminal={"schema":"hepta.primary12-hcsn.f32-path.worker-terminal.v1","execution_id":RUN,
++        terminal={"schema":"hepta.primary12-hcsn.saved-fields-verifier.worker-terminal.v1","execution_id":RUN,
+             "mode":args.mode,"intended_exit_code":status,"elapsed_before_final_files":time.monotonic()-spawned,
++            "runtime_after_capture_attempted":runtime_capture_attempted,
++            "runtime_after_capture_completed":runtime_capture_completed,
+             "CPU_seconds_since_process_birth":time.process_time(),"entry_counts":dict(calls),
+             "arithmetic":a.snapshot() if a is not None else None,
+             "journal":journal.state() if journal is not None else None,"outside_exit_required":True,
+@@ -204,7 +237,7 @@
+             "task_RNG_calls":0,"solver_model_consumer_calls":0}
+         S.write_new(out,"WORKER_TERMINAL.json",S.json_bytes(terminal))
+         inv=S.inventory(out)
+-        S.write_new(out,"EVIDENCE_MANIFEST.private.json",S.json_bytes({"schema":"hepta.primary12-hcsn.f32-path.manifest.v1",
++        S.write_new(out,"EVIDENCE_MANIFEST.private.json",S.json_bytes({"schema":"hepta.primary12-hcsn.saved-fields-verifier.manifest.v1",
+             "execution_id":RUN,"manifest_excludes_only_itself":True,**inv}))
+         final=S.inventory(out);finish_due();S.fsync_dir(out)
+         print(json.dumps({"execution_id":RUN,"mode":args.mode,"intended_exit_code":status,
+--- history/r2/shared.py
++++ source/shared.py
+@@ -7,7 +7,7 @@
+ import stat
+ import sys
+ 
+-RUN = "wsp-bd719729-primary12-hcsn-fixed-kkt-f32-path-v1"
++RUN = "wsp-bd719729-primary12-hcsn-saved-fields-verifier-v1"
+ MIB = 1 << 20
+ FILE_CAP = 2*MIB
+ TREE_CAP = 3*MIB
+@@ -117,13 +117,13 @@
+ 
+ class Journal:
+     def __init__(self,directory):
+-        self.directory=Path(directory);self.path=self.directory/"TRIAL_RECORDS.private.jsonl"
++        self.directory=Path(directory);self.path=self.directory/"VERIFY_RECORDS.private.jsonl"
+         self.fd=os.open(self.path,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o600)
+         self.count=0;self.bytes=0;self.previous="0"*64
+         fsync_dir(self.directory)
+     def emit(self,event,payload):
+         need(self.fd is not None,"OPEN_JOURNAL")
+-        obj={"schema":"hepta.primary12-hcsn.f32-path.event.v1","execution_id":RUN,
++        obj={"schema":"hepta.primary12-hcsn.saved-fields-verifier.event.v1","execution_id":RUN,
+              "ordinal":self.count+1,"previous_record_sha256":self.previous,
+              "event":event,"payload":payload}
+         raw=json_bytes(obj)
+@@ -142,7 +142,7 @@
+     raw=reads.read(root/"SOURCE_FREEZE.json",256<<10)
+     need(sha(raw)==expected_sha,"SOURCE_FREEZE_SHA")
+     f=parse_json(raw)
+-    need(f.get("schema")=="hepta.primary12-hcsn.f32-path.source-freeze.v1" and
++    need(f.get("schema")=="hepta.primary12-hcsn.saved-fields-verifier.source-freeze.v1" and
+          f.get("execution_id")==RUN,"SOURCE_FREEZE_SCHEMA")
+     listed=f.get("files");need(type(listed) is list and 0<len(listed)<=64,"SOURCE_COUNT")
+     out={};total=0
+@@ -155,7 +155,7 @@
+ 
+ def input_bundle(config_raw,requirements_raw,reads):
+     c=parse_json(config_raw);r=parse_json(requirements_raw)
+-    need(c.get("schema")=="hepta.primary12-hcsn.f32-path.input-config.v1" and c.get("execution_id")==RUN,
++    need(c.get("schema")=="hepta.primary12-hcsn.saved-fields-verifier.input-config.v1" and c.get("execution_id")==RUN,
+          "INPUT_CONFIG_SCHEMA")
+     required=r["files"];paths=c.get("paths")
+     need(type(paths) is dict and set(paths)==set(required),"CLOSED_INPUT_PATHS")
+@@ -166,9 +166,16 @@
+         out[key]=raw;observed[key]={"path":p,**descriptor(raw)}
+     return out,observed
+ 
+-def preload_runtime():
++def preload_runtime(reads):
+     import ast, decimal, fractions, io, re, resource, signal, struct, types, zipfile, zlib
+-    return {"target_modules_imported":0,"stdlib_initialization_is_not_claimed_RNG_free":True}
++    import codecs, encodings.cp437, encodings.utf_8
++    path=Path(encodings.cp437.__file__).resolve(strict=True)
++    need(str(path)=="/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/encodings/cp437.py","PINNED_CP437_PATH")
++    body=reads.read(path,RUNTIME_FILE_CAP,{"bytes":34564,"sha256":"5c2a5015cd36cf7f561269f33dec4c323093d3d88b0673969accdabdcb9ce2cb"})
++    need(codecs.lookup("cp437").name=="cp437","CP437_CODEC_IDENTITY")
++    return {"target_modules_imported":0,"cp437":{"path":str(path),**descriptor(body)},
++            "ZIP_CP437_UTF8_loaded_before_snapshot":True,
++            "stdlib_initialization_is_not_claimed_RNG_free":True}
+ 
+ def runtime_observation(reads,source_paths):
+     source_paths=set(str(Path(p).resolve(strict=True)) for p in source_paths)
+@@ -205,3 +212,32 @@
+     return {"python_version":sys.version,"python_executable":str(Path(sys.executable).resolve(strict=True)),
+             "files":records,"loaded_module_origins":origins,"full_OS_image_identity_claimed":False,
+             "numeric_model_SDK_imports":0,"task_sources_bound_separately":True}
++
++def runtime_difference(before,after):
++    need(type(before) is dict and type(after) is dict,"RUNTIME_DIFF_OBJECTS")
++    def index(obj):
++        rows=obj.get("files")
++        need(type(rows) is list,"RUNTIME_DIFF_FILES")
++        result={}
++        for row in rows:
++            need(type(row) is dict and set(row)=={"path","bytes","sha256"} and
++                 row["path"] not in result,"RUNTIME_DIFF_UNIQUE_PATH")
++            result[row["path"]]=row
++        return result
++    left,right=index(before),index(after)
++    common=set(left)&set(right)
++    lm,rm=before["loaded_module_origins"],after["loaded_module_origins"]
++    other_keys=(set(before)|set(after))-{"files","loaded_module_origins"}
++    return {"schema":"hepta.primary12-hcsn.saved-fields-verifier.runtime-diff.v1",
++            "equal":before==after,
++            "added_files":[right[p] for p in sorted(set(right)-set(left))],
++            "removed_files":[left[p] for p in sorted(set(left)-set(right))],
++            "changed_files":[{"before":left[p],"after":right[p]} for p in sorted(common)
++                             if left[p]!=right[p]],
++            "added_modules":{k:rm[k] for k in sorted(set(rm)-set(lm))},
++            "removed_modules":{k:lm[k] for k in sorted(set(lm)-set(rm))},
++            "changed_modules":{k:{"before":lm[k],"after":rm[k]} for k in sorted(set(lm)&set(rm))
++                               if lm[k]!=rm[k]},
++            "changed_other_fields":{k:{"before":before.get(k),"after":after.get(k)}
++                                    for k in sorted(other_keys) if before.get(k)!=after.get(k)},
++            "historical_failed_run_cause_proven":False}
+--- history/r2/arithmetic.py
++++ source/arithmetic.py
+@@ -33,7 +33,7 @@
+         nn,dd=int(n),int(d)
+         S.need(max(abs(nn).bit_length(),dd.bit_length())<=INPUT_BITS,"INPUT_BIT_CAP")
+         x=Q(nn,dd);S.need(x.numerator==nn and x.denominator==dd,"REDUCED_ORIGINAL_INPUT")
+-        self.check(x,True);S.need(self.mark("rational_input_completed")<=5017,"INPUT_PARSE_CAP")
++        self.check(x,True);S.need(self.mark("rational_input_completed")<=4964,"INPUT_PARSE_CAP")
+         return x
+     def vector(self,obj):
+         S.need(type(obj) is list and len(obj)==12,"TWELVE_COORDINATES")
+@@ -56,7 +56,7 @@
+         value=Q(0)
+         for x,y in zip(row[2],point):value=self.add(value,self.mul(x,y,"row"),"row")
+         value=self.add(row[1],value,"row")
+-        S.need(self.mark("rows_completed")<=50407,"ROW_COUNT_CAP")
++        S.need(self.mark("rows_completed")<=1137,"ROW_COUNT_CAP")
+         self.mark(stage+"_rows_completed");return value
+     def independent_row(self,row,point):
+         self.mark("rows_attempted");self.mark("final_rows_attempted");self.due()
+@@ -64,7 +64,7 @@
+         value=Q(0)
+         for j in range(11,-1,-1):value=self.add(value,self.mul(row[2][j],point[j],"row"),"row")
+         value=self.add(value,row[1],"row")
+-        S.need(self.mark("rows_completed")<=50407,"ROW_COUNT_CAP")
++        S.need(self.mark("rows_completed")<=1137,"ROW_COUNT_CAP")
+         self.mark("final_rows_completed");return value
+     def snapshot(self):
+         return {"counts":dict(self.counts),"observed_rational_bit_peak":self.peak,

@@ -1,0 +1,91 @@
+{
+  "schema": "hepta.fixed-field.saved-symmetry.normal-route.actual-prefix.public.v1",
+  "execution_id": "wsp-bd719729-fixed-field-saved-symmetry-v1",
+  "status": "RECONCILIATION_REQUIRED",
+  "source_freeze_sha256": "166bb28332ff933850214cd498b7b44ad8db9f35bc4c18dbf70d720ea1982480",
+  "source_entry_sha256": "5625abbbe1a74e6c76df66510c5eaa77af08ef7f2ec87d75e69abdecc6d04dc7",
+  "source_tree": "b04e388f561ed33005af5275bf3bba769ce990ac",
+  "source_review_sha256": "9f25eb11d7b01692cc520e9f73ceaaab49f8555d7b5478c2114d738d6a198bb4",
+  "root_admission_sha256": "bdb6473677c9b66c168682cca0ccea8e3f6330261b7f99a42ff2a13d2495b017",
+  "metadata": {
+    "job": "1a2d46e8b24-5600-3d51",
+    "exit_code": 0,
+    "source_and_inputs_staged": true,
+    "compile_only_calls": 5,
+    "target_calls": 0,
+    "task_imports": 0,
+    "private_data_semantics_decoded": false,
+    "elapsed_before_result_write_seconds": 0.05975547900015954
+  },
+  "plan": {
+    "job": "1a2d46f7f4c-5600-3d68",
+    "exit_code": 0,
+    "digest": "0047c0ee224e3764ebee5dd047b06b39a1e0672849502b16a76d4561c1ebee0a",
+    "private_input_files": 6,
+    "private_input_total_bytes": 798054,
+    "private_manifest_sha256": "fba54c4efd06614f8440f5b1613c2da5b42e16adf810d99b7ba5242ced48788d",
+    "provider": "colab",
+    "account": "tomas",
+    "wall_seconds": 60,
+    "profile": {
+      "address_space_bytes": 1073741824,
+      "affinity_count": 1,
+      "aggregate_memory_or_CPU_quota_claimed": false,
+      "cgroup_enforced": false,
+      "core_bytes": 0,
+      "cpu_hard_seconds": 46,
+      "cpu_soft_seconds": 45,
+      "file_bytes": 4194304,
+      "name": "private-cpu-process-60-v1",
+      "nice": 15,
+      "nofile": 64,
+      "scope": "scientific-child-process",
+      "wall_seconds": 60
+    },
+    "source_hash_checked": true,
+    "all_six_input_hashes_checked": true,
+    "artifacts": [
+      "SYMMETRY_COMPLETE.private.zip",
+      "SYMMETRY_SUMMARY.json",
+      "actual_once/GUARD_PAIRS.private.jsonl",
+      "actual_once/Q_PAIRS.private.jsonl",
+      "actual_once/REP_PAIRS.private.jsonl",
+      "actual_once/REP_SUMMARIES.private.jsonl",
+      "hepta-input-attestation.json",
+      "hepta-process-resources.json"
+    ]
+  },
+  "execution": {
+    "local_job": "1a2d4711123-5600-3d8f",
+    "local_exit": 0,
+    "adapter_job_id": "ea2dc72a-8908-4a6a-a90e-22f11b04d732",
+    "normal_run_effect": "unknown",
+    "error_code": "OSError",
+    "cloud_execution_stopped": false,
+    "scientific_entry_status": "UNKNOWN",
+    "scientific_exit_code": null,
+    "numerical_records_received": 0,
+    "scientific_success": false,
+    "numerical_symmetry_conclusion": null,
+    "local_router_zero_is_not_scientific_success": true
+  },
+  "original_identity_reconciliation": {
+    "job": "1a2d4735973-5600-3db1",
+    "local_exit": 0,
+    "state": "RECONCILIATION_REQUIRED",
+    "observation_time": "2027-01-02T03:31:03.355978+00:00",
+    "automatic_science_retry": false,
+    "account_rotation": false,
+    "old_EWMA_identity_distinct_and_unchanged": true,
+    "official_diagnose_inputs_requested": true,
+    "official_diagnostic_result": {
+      "job": "1a2d477c754-5600-3e08",
+      "local_exit": 2,
+      "error": "INPUT_DIAGNOSTIC_ORIGINAL_ROW_SCOPE_INVALID",
+      "scientific_stage_determined": false
+    }
+  },
+  "no_data_replacement": true,
+  "training_calls_authorized_by_this_audit": 0,
+  "production_adoptions": 0
+}

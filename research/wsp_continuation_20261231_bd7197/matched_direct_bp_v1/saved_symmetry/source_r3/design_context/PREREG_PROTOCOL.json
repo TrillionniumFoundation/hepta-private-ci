@@ -1,0 +1,288 @@
+{
+  "schema": "hepta.fixed-field.matched-bp-prereg.v1",
+  "status": "SOURCE_ONLY_PENDING_SAVED_SYMMETRY",
+  "execution_authorized": false,
+  "parent_approval_required_for_any_scientific_dispatch": true,
+  "scope": "ARCHIVED_HCSN_EWMA_TERMINAL_Z_FIXED_FEATURES_NOT_LAYA_PRICE_ACT",
+  "hypothesis": "Compare finite direct convex optimization and finite autodiff projected-gradient optimization on the same explicit surrogate and hard feasible domain; separately measure releasing posterior pair-equality.",
+  "representations": [
+    "hcsn",
+    "ewma"
+  ],
+  "primary_representation": "hcsn",
+  "prespecified_replication": "ewma; never replay or rebind any existing UNKNOWN task",
+  "arms_per_representation": [
+    {
+      "name": "DIRECT_QP_12",
+      "method": "DIRECT_DENSE_QP",
+      "space": "PAIRED12"
+    },
+    {
+      "name": "BP_PGD_12",
+      "method": "AUTODIFF_PROJECTED_GRADIENT",
+      "space": "PAIRED12"
+    },
+    {
+      "name": "DIRECT_QP_24",
+      "method": "DIRECT_DENSE_QP",
+      "space": "ORIENTED24"
+    },
+    {
+      "name": "BP_PGD_24",
+      "method": "AUTODIFF_PROJECTED_GRADIENT",
+      "space": "ORIENTED24"
+    }
+  ],
+  "anchor_roles": {
+    "start": "nonnegative_residual current exact 384-byte field",
+    "fixed_physical_words": "current columns 0..23 in both rows: exactly 48 words",
+    "action_protection": "354 ORIGINAL_CONSTRAINTS signs/margins/roles; not automatically parent",
+    "budget": "original zero-q parent RMS-weighted coordinate L1 <=4",
+    "rebase_budget_to_current": false,
+    "start_from_recovered_tau_half": false,
+    "old48_edit_permitted": false,
+    "full48_effective_or_unconstrained96_in_primary": false
+  },
+  "inputs": {
+    "training_archive": {
+      "bytes": 748086,
+      "sha256": "6c747e1ead028d99149c8f07c973f98a334c51864f9c63efcbbf62f9bc74935e"
+    },
+    "training_rows": 384,
+    "independent_train_seed_pairs": 192,
+    "protected_rows": 354,
+    "unprotected_train_rows": 30,
+    "protected_role_counts": {
+      "selected_static_truth": 8,
+      "correct_static_old_sign": 90,
+      "dynamic_old_sign": 256
+    },
+    "original_joint_shape": [
+      384,
+      24
+    ],
+    "old24_shape_per_representation": [
+      384,
+      24
+    ],
+    "new_state_generation": 0,
+    "new_filter_calls": 0,
+    "new_labels": 0,
+    "train_and_protection_overlap_explicit": true,
+    "semantic_train_labels_permitted": true,
+    "exposed_evaluation_archive_forbidden_in_training_process": true,
+    "exposed64": {
+      "new_blind_holdout": false,
+      "independent_seed_pairs": 32,
+      "flows": 64,
+      "flow_length": 64,
+      "used_for_any_selection": false
+    },
+    "fresh_holdout": null,
+    "fresh_holdout_gate": "Separate protocol and namespace; freeze candidate/source/stopping policy before acquisition; no reuse of any already exposed64; no task generation authorized here"
+  },
+  "objective": {
+    "id": "RAW_SCORE_SQUARED_TRAIN_SURROGATE_PLUS_CURRENT_CENTERED_RMS_PENALTY",
+    "rows": 384,
+    "weighting": "uniform all original TRAIN rows",
+    "formula": "sum_i (b_i + x_i^T z - y_i)^2/(2*384) + lambda*sum_j S_j^2*(v_j(z)-v_j(z0))^2/2",
+    "lambda_rational": "1/256",
+    "target_labels": "original terminal latent Z in {-1,+1}",
+    "new_surrogate_explicit": true,
+    "same_ideal_objective_for_both_methods": true,
+    "original_calibrated_probability": false,
+    "Brier_NLL_ACT_financial_NDU": false,
+    "direct_historical_cost_KKT_is_this_objective": false,
+    "reported_final_training_objective": "Exact decoded rational objective plus original C.score raw-score squared error; keep these as different finite-precision quantities",
+    "reported_regularizer_units": "lambda times posterior physical two-row RMS-weighted squared change from current",
+    "selection_by_quality_after_materialization": false
+  },
+  "direct": {
+    "new_calls_per_domain": 1,
+    "solver": "Dense positive-definite quadratic active-set; implementation and independent generic 12/24 checker NOT YET QUALIFIED",
+    "max_active_set_iterations": 64,
+    "stationarity": "Q z + f - A^T nu = 0 for c+A z >=0",
+    "require_exact_KKT_before_continuous_optimality_claim": true,
+    "failure_result": "INCOMPLETE_OR_UNKNOWN; original current fallback, never infeasible solely from cap",
+    "reuse_historical_L1_L2_solution_as_new_QP_result": false
+  },
+  "bp": {
+    "method": "full-batch autodiff projected gradient (plain PGD), not Adam",
+    "steps": 128,
+    "momentum": 0,
+    "weight_decay": 0,
+    "learning_rate": "positive F64 rounded down from 1/trace(Q); no label/holdout tuning",
+    "training_dtype": "F64 shadow, no hidden F32 storage or straight-through quantizer inside updates",
+    "projection": "unique Euclidean projection onto SAME exact domain, separate dense-QP interface; every call/cost charged",
+    "projection_implementation_qualified": false,
+    "snapshot_steps": [
+      1,
+      8,
+      32,
+      128
+    ],
+    "final_target": "step128 only; earlier snapshots diagnostic and not selected",
+    "new_RNG_calls": 0,
+    "random_initialization": false,
+    "mini_batches": false,
+    "derivative_semantics": "ordinary real polynomial VJP evaluated in finite precision; not derivative of discontinuous F32 storage/consumer",
+    "BP_universal_upper_bound_claim": false,
+    "checkpoint_loss_for_early_stop": false
+  },
+  "materialization": {
+    "targets_per_arm": 1,
+    "max_positive_tau_trials": 64,
+    "tau_order": "1,1/2,...,2^-63",
+    "rounding": "same separately reviewed narrow exact RNE on half-words",
+    "acceptance": "first full physical pass, independent of label quality",
+    "identity_fallback": "explicit exact current payload, unchanged; must pass original qualification",
+    "same_RNE_and_checks_for_both_methods": true,
+    "post_RNE_original_guard_required": true,
+    "post_RNE_original_C_score_action_sign_check": true,
+    "zero_positive_margin_does_not_imply_positive_action": true,
+    "all_old48_word_bits_must_equal_current": true,
+    "canonical_signed_zero_policy": "bind original narrow RNE/template; current raw bits used for identity fallback; report sign-bit changes",
+    "parent_budget_exact_full_physical": true,
+    "continuous_optimum_is_F32_optimum": false
+  },
+  "evaluation": {
+    "all_arms_finalized_before_exposed_label_semantics": true,
+    "TRAIN_labels_are_not_unread_or_unseen": true,
+    "fields_per_representation": [
+      "current",
+      "original_parent",
+      "DIRECT_QP_12",
+      "BP_PGD_12",
+      "DIRECT_QP_24",
+      "BP_PGD_24"
+    ],
+    "original_C_score": "literal numpy F64 two-row dot then subtract; positive=>+1, otherwise -1",
+    "original_summarize_forbidden": true,
+    "bootstrap_forbidden": true,
+    "train_groups": [
+      "all384",
+      "protected354",
+      "unprotected30",
+      "each_original_protection_role"
+    ],
+    "exposed_designs": [
+      "ORIGINAL_JOINT",
+      "ORIGINAL_INDEPENDENT",
+      "GAUSSIAN_MARGINAL_ONLY",
+      "GAUSSIAN_INDEPENDENT",
+      "GAUSSIAN_JOINT_PUSHFORWARD"
+    ],
+    "primary_exposed_design": "ORIGINAL_JOINT",
+    "new_design_selection": false,
+    "report": "all raw scores/bit patterns/actions; train raw squared error/margins/correct; exposed family and all16 pair deltas; no inference from deterministic constraints to actual financial gain",
+    "metrics_unsupported": [
+      "field Brier",
+      "field NLL",
+      "ACT/ESCALATE",
+      "financial payoff",
+      "NDU"
+    ],
+    "new_significance_tests": false
+  },
+  "comparisons": {
+    "optimizer": [
+      "DIRECT_QP_12 vs BP_PGD_12",
+      "DIRECT_QP_24 vs BP_PGD_24"
+    ],
+    "structural": [
+      "DIRECT_QP_24 vs DIRECT_QP_12",
+      "BP_PGD_24 vs BP_PGD_12"
+    ],
+    "cannot_separate": [
+      "dimension count from pair-equality removal",
+      "effect of removing354 guards",
+      "full48 freedom",
+      "learned representation benefit",
+      "generic BP superiority"
+    ],
+    "matched": "same information, loss, current, old48, parent budget, original signs, final selection quota",
+    "not_matched": "same total forward/backward/projection/FLOPs or elapsed consumption",
+    "timing": "same 40-second cooperative per-arm candidate acceptance ceiling; a single native call may overrun; one actual outer owner bound required",
+    "arm_order": [
+      "hcsn/DIRECT_QP_12",
+      "hcsn/BP_PGD_12",
+      "hcsn/DIRECT_QP_24",
+      "hcsn/BP_PGD_24",
+      "ewma/BP_PGD_24",
+      "ewma/DIRECT_QP_24",
+      "ewma/BP_PGD_12",
+      "ewma/DIRECT_QP_12"
+    ],
+    "order_effect_removed": false,
+    "wall_curve_seconds": [
+      0,
+      1,
+      5,
+      10,
+      20,
+      40
+    ],
+    "wall_curve_policy": "identity until the sole terminal accepted candidate is durably available; failed arms identity only",
+    "query_matched_final_candidate_count_per_arm": 1
+  },
+  "resources": {
+    "preferred_route": "normal HeptaRuntime private Colab; Kaggle only if an independently verified normal private contract is available",
+    "requested_profile": "private-ml-cpu600-as16g-art96m-v1",
+    "existing_profile_must_not_be_modified": true,
+    "provider_wall_seconds": 600,
+    "self_owner_success_seconds": 540,
+    "self_owner_alarm_seconds": 570,
+    "worker_CPU_soft_seconds": 500,
+    "worker_CPU_hard_seconds": 510,
+    "affinity_cores": 1,
+    "numerical_library_threads": 1,
+    "nice_minimum": 15,
+    "address_space_bytes": 2147483648,
+    "per_arm_cooperative_accept_seconds": 40,
+    "input_files_max": 16,
+    "input_file_bytes_max": 4194304,
+    "input_total_bytes_max": 8388608,
+    "user_source_bytes_max": 262144,
+    "per_output_file_bytes_max": 4194304,
+    "total_artifact_bytes_max": 16777216,
+    "resource_feasibility_measured": false
+  },
+  "runtime": {
+    "historical_consumer_numpy": "2.3.5",
+    "required_primary_numpy": "2.3.5",
+    "actual_python_torch_numpy_BLAS_FENV_closure": "PENDING; no deployment/availability inferred from historical source",
+    "cloud_other_numpy": "Do not silently qualify 2.4.6 as2.3.5 or change profile recipe; separate new replication or normal pinned ROG fallback requires Root freeze",
+    "new_autodiff_environment_and_shadow_identity_check": "PENDING",
+    "normal_cloud_plan_permitted_now": false
+  },
+  "failure": {
+    "bounded_caps_are_not_infeasibility": true,
+    "keep_all_attempt_return_and_partial_counts": true,
+    "record_unknown_inner_completions_as_null": true,
+    "no_automatic_retry": true,
+    "no_source_edits_after_actual_failure": true,
+    "finite_size_or_time_stop_returns_current_only_as_declared_fallback": true,
+    "old_unknown_cloud_task_untouched": true,
+    "new_owner_new_namespace_new_source_freeze_required": true,
+    "restore_all_mutable_words_and_optimizer_state": true,
+    "no_live_model_pointer_or_service_mutation": true
+  },
+  "prerequisites_before_dispatch": [
+    "Independent source and math review of this draft",
+    "Implement and freeze generic dense-QP12/24 solver and independent KKT/projection check",
+    "Implement and freeze complete owner/worker/receipt/custody flow",
+    "Bind exact original TRAIN/current/parent and all354 roles",
+    "Bind original narrow RNE and final F64 consumer validation",
+    "Actual normal provider ownership/resource and complete runtime identity",
+    "Root explicit single-dispatch admission for final package"
+  ],
+  "pre_training_stage": {
+    "id": "SAVED_INPUT_SYMMETRY_ONLY",
+    "status": "NOT_OBSERVED",
+    "actual_function_rank": "UNKNOWN",
+    "all_exact_branch": "Primary12 direct/BP;24 only separately labeled numerical negative control",
+    "nonexact_branch": "Save exact defects and bounds; Root freezes training branch before any optimization"
+  },
+  "arms_per_representation_are_candidate_design_not_actual_run_list": true,
+  "actual_matched_BP_training_execution_plan_ready": false
+}

@@ -1,0 +1,53 @@
+{
+  "schema": "hepta.guard48-finite.source-provenance.v1",
+  "author_tree": "50a2ac7a954eda99fcee22bb63456cac348ccea8",
+  "author_freeze": "d1f912ca67cb09354dae31878c48964d0859ae0339075a3f1bf96a4196bfd83b",
+  "author_review_tree": "b0462430a0d406d3f7878aaf80b98b7892472e29",
+  "normal_SDK_source_tree": "b404fa9881d32b429bf783a1bf5035f8a8ca607a",
+  "SDK_commit": "329f2fa161091262ae6f24bff91256a66047e4f5",
+  "common_basis_blob": "d6559dc8b2dba52b7ab5b9d993cc43cad373aa6f",
+  "worker_basis_blob": "37bae65365896253d8e0359addcfd156dce0baf8",
+  "supervisor_basis_blob": "12c7c50147a104722f5bbd4dd23e1e77f140eb1b",
+  "bound_guard_blob": "fd6499db917384c4115ccc8c580bbe7d78a3b79d",
+  "bound_guard_sha256": "0af2984d3ff0a5bef8f47671a173c706347a6897928b0f84a04e3d4361a5b422",
+  "runner_expected_semantics_blob": "c9baec938d93ff7408229f31eb7288cfac1a036f",
+  "runner_expected_detail": "Reference cases equal the original planned cases. Official service always builds all native expected objects from baseline VM _value_observation. R2 saves full runner return objects first, then requires exact whole prepared lists. Sixteen unsupported cases retain status/input/parity/discard semantics; VM-derived expected is not an independent scratch oracle.",
+  "changes": [
+    "fresh v2 source/run/key namespaces",
+    "one observer-only runner custody module; no SDK modifications",
+    "entry attempts recorded before validation",
+    "full baseline/candidate VM and native return-object JSON saved before further processing",
+    "original _value_observation is imported from the frozen service and invoked only on saved actual VM rows",
+    "candidate value/trap/resources parity and exact native prepared list checks",
+    "same original 48 cases, author, old Core, reference, guards, supervisor lifecycle and budgets",
+    "new source generation required to equal the prior 331253B Core"
+  ],
+  "old_early_zero_tail_drafts": {
+    "fixtures": "8ee4575f01b0e258430c6ef86f0e32aea6d558f5",
+    "reference": "b1458e85a3aadf7750780ea7669952d28b3e2625",
+    "executed": false,
+    "superseded": true
+  },
+  "actual_generation": 0,
+  "actual_target_calls": 0,
+  "refs_mutated": false,
+  "revision": 2,
+  "previous_source_tree": "26f10da97a73a12a311f31cccf4238d9224659b2",
+  "previous_source_freeze_sha256": "8ceac202f5dc34451347c04bc6ab812cbd178b3fbeb746ac13be22f4eec94ddf",
+  "official_service": {
+    "repository": "TrillionniumFoundation/Hepta",
+    "commit": "329f2fa161091262ae6f24bff91256a66047e4f5",
+    "path": "hepta/hia_agent_service.py",
+    "blob": "b08b506ba8ddb2cdadba24597d446c55dcb52e9f",
+    "bytes": 243296,
+    "sha256": "14f626182dc44715b00cb706a48e9ece25ab54d93c146916ebbaf6988928c621"
+  },
+  "official_runner": {
+    "repository": "TrillionniumFoundation/Hepta",
+    "commit": "329f2fa161091262ae6f24bff91256a66047e4f5",
+    "path": "hepta/hia_agent_runner.py",
+    "blob": "c9baec938d93ff7408229f31eb7288cfac1a036f",
+    "bytes": 22432,
+    "sha256": "9fed1cd0b443723cf4dd9de28c966ed04929180b665d0abe343a814fdb2d5091"
+  }
+}

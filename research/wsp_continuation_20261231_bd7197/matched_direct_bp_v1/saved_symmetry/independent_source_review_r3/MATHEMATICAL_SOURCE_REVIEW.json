@@ -1,0 +1,71 @@
+{
+  "schema": "hepta.fixed-field.saved-symmetry.mathematical-source-review.v1",
+  "reviewer": "hia_resume",
+  "source_only": true,
+  "mathematical_source_review_pass": true,
+  "scientific_execution_admitted": false,
+  "source_tree": "99e481aafd21e428c1880274e466a85c2cbda299",
+  "core": {
+    "blob": "7ae9157da49bf5004443e8a299ed1d97d8db90a3",
+    "bytes": 12626,
+    "sha256": "46de2b9647e4e82f509ba5aea8e141d1f585c57266b8a939ff64136ab31488cb"
+  },
+  "original_proof": "6dea7f199619b7187ae169de5bf75b105ca1d117",
+  "implementation_clarification": "c3218df88436c69eb8adb30adad0adbe06270189",
+  "conclusions": [
+    [
+      "joint_mass",
+      "每对 q 的和为依赖历史的假设质量π_h，不是1。仅总质量约束不证明24列函数独立；本任务不计算rank、不证明额外容量。"
+    ],
+    [
+      "information",
+      "固定384 TRAIN/192镜像对及两套原354保护，另30仍TRAIN。384旧标签确用于镜像与残差界；latent只词法解析。没有新标签、暴露64输入、模型/filter/consumer/solver/RNG/候选。"
+    ],
+    [
+      "coordinates",
+      "中心化双行给v=w1-w0，z_even=v_even,z_odd=-v_odd。原parent后验为逐字+0；旧成本固定，B=4-C_old≥0，Σr_j z_j≤B，r_j>0，z0非负且对内相等。当前guard可行性仍属原输入历史，本审计不重新逐行判断current slack。"
+    ],
+    [
+      "score",
+      "P交换每对；eps_i,j=q_Mi,j-q_i,Pj。s_Mi(z)+s_i(Pz)=b_Mi+b_i+Σσ_j eps_i,j z_j，故绝对值≤|b_Mi+b_i|+B max|eps|/r。反向eps=-eps_i,Pj。"
+    ],
+    [
+      "half_MSE",
+      "原证明简化平方界须标签反号；补充文明确此前提。代码一般界使用Eres=|b_M+b_i-y_M-y_i|+B max|eps|/r，及R=|b_M|+1+B max q_M/r。Σ(R Eres+Eres²/2)/384界住数据项(1/(2N))Σresidual²的swap差。"
+    ],
+    [
+      "ridge",
+      "新共同目标λ=1/256，正则λ/2Σr²(z-z0)²，代码1/512正确。Pz0=z0给正则差界(1/512)Σ|r_P²-r²|(B/r+z0)²。这不是旧PRIMARY12的L1/L2目标或完整NDU。"
+    ],
+    [
+      "budget_and_guard",
+      "预算差≤B max|r_P-r|/r。保护g_i的常数为sign*b-ΓA-Tiny-μ，系数为(sign*σ_j-Γ)q_j。逐常数及24系数比较g_M(z)-g_i(Pz)，界|dc|+B max|dv|/r正确；exact还要求集合闭合/role/sign/μ对应。缺partner返null，不授可行迁移。"
+    ],
+    [
+      "continuous_theorem",
+      "对共同连续凸且P不变的域和凸且P不变的J，(z+Pz)/2可行且J不增，12/24域inf相等。非空紧域和λ>0/r>0才进一步保证唯一已达最优点对称。不能外推F32格点平均、有限算法同输出、原F64归约位等或真实质量。"
+    ],
+    [
+      "finite_defects",
+      "小目标差仅在swap已可行时转成平均目标误差界；小预算/guard差可破坏活跃面，不证明同域或最优值接近。建议字段不授权训练。"
+    ],
+    [
+      "bit_scope",
+      "正非零q的相同F64实数有唯一字；old特征有±0，real-negation与sign-bit-negation分别记录正确。未重算原C.score全域机器误差。"
+    ],
+    [
+      "counts",
+      "预定192+384+708+2=1286保存行；384不冒独立样本。计数是命名控制流事件，失败completed为下界，不穷尽Fraction原语或部分行写入。"
+    ]
+  ],
+  "independent_activity": {
+    "source_text_and_byte_metadata_only": true,
+    "private_data_reads": 0,
+    "target_imports": 0,
+    "target_function_calls": 0,
+    "Fraction_evaluations": 0,
+    "H_processes": 0,
+    "Git_ref_updates": 0
+  },
+  "control_boundary": "数学源PASS；control revision2末次入口/after-runtime原件修订由作者独立保留，新控制freeze另审。"
+}

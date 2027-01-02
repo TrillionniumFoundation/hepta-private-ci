@@ -1,0 +1,89 @@
+{
+  "schema": "hepta.pocket-service-purpose-status.projection.v1",
+  "source": "one new successful h_service_status response; serialized original retained privately",
+  "timestamp_in_source": null,
+  "not_atomic_with_prior_snapshots": true,
+  "removed_fields": [
+    "InvocationID",
+    "Description",
+    "unneeded system-scope observations"
+  ],
+  "services": [
+    {
+      "name": "heptatrader-execution.service",
+      "exit_code": 0,
+      "scope": "user",
+      "resolution": "unique",
+      "resolution_complete": true,
+      "properties": {
+        "ActiveState": "activating",
+        "SubState": "auto-restart",
+        "LoadState": "loaded",
+        "MainPID": "0",
+        "ExecMainStatus": "6",
+        "Result": "exit-code",
+        "UnitFileState": "linked"
+      }
+    },
+    {
+      "name": "heptatrader-gateway.service",
+      "exit_code": 0,
+      "scope": "user",
+      "resolution": "unique",
+      "resolution_complete": true,
+      "properties": {
+        "ActiveState": "active",
+        "SubState": "running",
+        "LoadState": "loaded",
+        "MainPID": "3726250",
+        "ExecMainStatus": "0",
+        "Result": "success",
+        "UnitFileState": "linked"
+      }
+    },
+    {
+      "name": "heptatrader-laya-feed.service",
+      "exit_code": 0,
+      "scope": "user",
+      "resolution": "unique",
+      "resolution_complete": true,
+      "properties": {
+        "ActiveState": "active",
+        "SubState": "running",
+        "LoadState": "loaded",
+        "MainPID": "3276",
+        "ExecMainStatus": "0",
+        "Result": "success",
+        "UnitFileState": "enabled"
+      }
+    },
+    {
+      "name": "heptatrader-execution.socket",
+      "exit_code": 0,
+      "scope": "user",
+      "resolution": "unique",
+      "resolution_complete": true,
+      "properties": {
+        "ActiveState": "active",
+        "SubState": "running",
+        "LoadState": "loaded",
+        "Result": "success",
+        "UnitFileState": "linked"
+      }
+    },
+    {
+      "name": "heptatrader-events.socket",
+      "exit_code": 0,
+      "scope": "user",
+      "resolution": "unique",
+      "resolution_complete": true,
+      "properties": {
+        "ActiveState": "active",
+        "SubState": "listening",
+        "LoadState": "loaded",
+        "Result": "success",
+        "UnitFileState": "linked"
+      }
+    }
+  ]
+}

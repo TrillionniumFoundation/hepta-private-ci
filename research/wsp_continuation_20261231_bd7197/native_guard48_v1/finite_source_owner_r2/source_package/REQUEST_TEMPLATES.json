@@ -1,0 +1,123 @@
+{
+  "schema": "hepta.guard48-finite.request-templates.v1",
+  "templates_are_not_dispatch_authorization": true,
+  "source_stage": {
+    "host": "rog",
+    "cwd": "/home/qian-qi/HeptaRuntimeTasks",
+    "env": {
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1"
+    },
+    "nice": 15,
+    "cpu_quota_percent": 100,
+    "stdin": "",
+    "executable": "/home/qian-qi/.local/share/ndu-natural-residual-env-recovery-ca8ebade3ce1-v3/venv/bin/python",
+    "idempotency_key": "wsp-bd719729-guard48-finite-byte-stage-v2",
+    "args": [
+      "-I",
+      "-B",
+      "-c",
+      "<EXACT_COMPACT_BYTE_STAGER_TEXT_FROM_DELIVERY>"
+    ],
+    "timeout_seconds": 25,
+    "memory_max_bytes": 268435456,
+    "precondition": "Exact compressed transport leaf prepositioned create-only and verified; final wrapper hard-binds its bytes/SHA, transport SHA and source freeze. No argv or source admission override."
+  },
+  "generation": {
+    "host": "rog",
+    "cwd": "/home/qian-qi/HeptaRuntimeTasks/wsp-guard48-finite-bd719729-v2",
+    "env": {
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1"
+    },
+    "nice": 15,
+    "cpu_quota_percent": 100,
+    "stdin": "",
+    "executable": "<ACTUALLY_BOUND_NODE_EXECUTABLE>",
+    "idempotency_key": "wsp-bd719729-guard48-finite-generation-v2",
+    "args": [
+      "--max-old-space-size=128",
+      "/home/qian-qi/HeptaRuntimeTasks/wsp-guard48-finite-bd719729-v2/source/generate_core_once.mjs",
+      "/home/qian-qi/HeptaRuntimeTasks/wsp-guard48-finite-bd719729-v2/GENERATION_ADMISSION.json",
+      "<ACTUAL_ADMISSION_BYTES>",
+      "<ACTUAL_ADMISSION_SHA256>"
+    ],
+    "timeout_seconds": 15,
+    "memory_max_bytes": 268435456
+  },
+  "metadata": {
+    "host": "rog",
+    "cwd": "/home/qian-qi/HeptaRuntimeTasks/wsp-guard48-finite-bd719729-v2",
+    "env": {
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1"
+    },
+    "nice": 15,
+    "cpu_quota_percent": 100,
+    "stdin": "",
+    "executable": "/home/qian-qi/.local/share/ndu-natural-residual-env-recovery-ca8ebade3ce1-v3/venv/bin/python",
+    "idempotency_key": "wsp-bd719729-guard48-finite-metadata-v2",
+    "args": [
+      "-I",
+      "-B",
+      "/home/qian-qi/HeptaRuntimeTasks/wsp-guard48-finite-bd719729-v2/source/prepare_metadata.py",
+      "--source-freeze-sha256",
+      "<SOURCE_FREEZE_SHA256>",
+      "--generation-binding-sha256",
+      "<ACTUAL_GENERATION_BINDING_SHA256>"
+    ],
+    "timeout_seconds": 50,
+    "memory_max_bytes": 1073741824
+  },
+  "qualification": {
+    "host": "rog",
+    "cwd": "/home/qian-qi/HeptaRuntimeTasks/wsp-guard48-finite-bd719729-v2",
+    "env": {
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1"
+    },
+    "nice": 15,
+    "cpu_quota_percent": 100,
+    "stdin": "",
+    "executable": "/home/qian-qi/.local/share/ndu-natural-residual-env-recovery-ca8ebade3ce1-v3/venv/bin/python",
+    "idempotency_key": "wsp-bd719729-guard48-finite-qualification-v2",
+    "args": [
+      "-I",
+      "-B",
+      "/home/qian-qi/HeptaRuntimeTasks/wsp-guard48-finite-bd719729-v2/source/run_supervisor.py",
+      "--phase",
+      "qualification",
+      "--config",
+      "/home/qian-qi/HeptaRuntimeTasks/wsp-guard48-finite-bd719729-v2/RUN_CONFIG.json",
+      "--config_sha256",
+      "<ACTUAL_RUN_CONFIG_SHA256>",
+      "--admission",
+      "/home/qian-qi/HeptaRuntimeTasks/wsp-guard48-finite-bd719729-v2/ROOT_ADMISSION.json",
+      "--admission_sha256",
+      "<ACTUAL_ROOT_ADMISSION_SHA256>"
+    ],
+    "timeout_seconds": 245,
+    "memory_max_bytes": 1073741824
+  },
+  "gates": [
+    "Root source and owner review",
+    "actual Node identity",
+    "one successful source generation external exit",
+    "derived Core independent static review",
+    "fresh metadata exit0",
+    "Root explicit qualification admission"
+  ],
+  "inherited_or_running_jobs_touched": false
+}

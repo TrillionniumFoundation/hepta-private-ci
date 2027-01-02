@@ -1,0 +1,397 @@
+--- r1/source/generate_core_once.mjs
++++ r2/source/generate_core_once.mjs
+@@ -6,7 +6,7 @@
+ import vm from "node:vm";
+ import os from "node:os";
+ const started=process.hrtime.bigint(),deadline=started+10000000000n;
+-const ROOT="/home/qian-qi/HeptaRuntimeTasks/wsp-guard48-finite-bd719729-v1";
++const ROOT="/home/qian-qi/HeptaRuntimeTasks/wsp-guard48-finite-bd719729-v2";
+ const AUTHOR_SHA="89c8365897aa6ab575d2a4e119924d217ea42de0c4801959cc4068e00b7512c3";
+ const OLD_SHA="bf363eb7326bf4539264d692232a25ea76f539b378c01e14a0cf4adbf0850b49";
+ const need=(x,m)=>{if(!x)throw Error(m);};
+@@ -92,7 +92,10 @@
+        generated.functions.length===19&&!Object.hasOwn(generated,"exports"),"DERIVED_STRUCTURE_ONLY");
+   need(JSON.stringify(generated.functions.slice(0,9))===JSON.stringify(old.functions.slice(0,9)),"NINE_HELPERS_VALUE_IDENTITY");
+   integerMetadataOnly(generated);
+-  const core=write(out+"/guard48.core.json",wire(generated));read(core,1048576);
++  const coreBytes=wire(generated);
++  need(coreBytes.length===331253&&sha(coreBytes)==="2991c75c0234b3c5d4e07e2784ffd680b61f834beac018225b8e893632aae26d",
++       "R2_SAME_AUTHOR_CORE_BYTES_AS_R1");
++  const core=write(out+"/guard48.core.json",coreBytes);read(core,1048576);
+   for(const d of files)read(d);read(config.source_freeze);read(config.node,134217728);due();
+   write(out+"/GENERATION_RESULT.json",wire({schema:"hepta.guard48-finite.generation-result.v1",
+     status:"generated_once",source_freeze_sha256:config.source_freeze.sha256,
+--- r1/source/guard_common.py
++++ r2/source/guard_common.py
+@@ -4,7 +4,7 @@
+ from pathlib import Path
+ 
+ TASKS = Path("/home/qian-qi/HeptaRuntimeTasks")
+-ROOT = TASKS / "wsp-guard48-finite-bd719729-v1"
++ROOT = TASKS / "wsp-guard48-finite-bd719729-v2"
+ COMPILER = TASKS / "wsp-pocket768-isolated-sdk-bd719729-v3/compiler_329f"
+ PYTHON = "/home/qian-qi/.local/share/ndu-natural-residual-env-recovery-ca8ebade3ce1-v3/venv/bin/python"
+ COMMIT = "329f2fa161091262ae6f24bff91256a66047e4f5"
+@@ -154,7 +154,9 @@
+             self.add(d)
+         core=binding["core"]
+         need(core["path"]==str(ROOT/"generated_once/guard48.core.json") and
+-             0<core["bytes"]<=1048576,"GENERATED_CORE_EXACT_LOCATION_AND_LIMIT")
++             core["bytes"]==331253 and core["sha256"]==
++             "2991c75c0234b3c5d4e07e2784ffd680b61f834beac018225b8e893632aae26d",
++             "R2_GENERATED_CORE_EXACT_R1_BYTES_AND_NEW_LOCATION")
+         result=json.loads(self.bytes(binding["generation_result"]["path"]))
+         external=json.loads(self.bytes(binding["generation_external"]["path"]))
+         review=json.loads(self.bytes(binding["derived_review"]["path"]))
+@@ -202,6 +204,7 @@
+ class Boundary(Inputs):
+     def __init__(self,config_path,config_sha,admission_path,admission_sha,deadline_ns):
+         self.service=None;self.service_closed=False;self.journal=None;self.active_frames={}
++        self.runner_custody=None
+         self.access_audit={"unbound_task_refusals":0,"frozen_write_refusals":0,"absent_bytecode_probes":0}
+         self.target_counts={k:0 for k in ("service_constructor_attempts","service_constructor_completed",
+            "compile_entries","compile_returned_tuples","native_runner_entries","reference_runner_entries",
+@@ -270,7 +273,9 @@
+         selected={name:getattr(importlib.import_module("hepta."+mod),name)() is None for mod,name in specs}
+         from hepta.hia_native_helpers import native_helpers_identity,_selectors
+         need(all(selected.values()) and _selectors()=={} and native_helpers_identity()=={},"NORMAL_UNSELECTED_SDK")
+-        from hepta.hia_agent_service import HIAAgentService
++        from hepta.hia_agent_service import HIAAgentService, _value_observation
++        need(self.runner_custody is not None,"RUNNER_CUSTODY_READY_BEFORE_SERVICE")
++        self.runner_custody.bind_official_projection(_value_observation)
+         from hepta.hia_agent_contract import ROOT as SDK_ROOT,CATALOG_PATH
+         need(SDK_ROOT==COMPILER and CATALOG_PATH==COMPILER/"docs/HIA_AGENT_NATIVE_TOOL_CATALOG.json",
+              "ACTUAL_SOURCE_RESOURCE_RESOLUTION")
+@@ -306,31 +311,15 @@
+             if compile_call:
+                 c["compile_entries"]+=1;need(c["compile_entries"]<=2,"TWO_TARGET_COMPILES_ONLY")
+                 self.active_frames[key]={"kind":"compile"};self.record({"event":"COMPILE_ENTRY","ordinal":c["compile_entries"]});return
+-            mode=frame.f_locals.get("_mode","native");cases=frame.f_locals["cases"]
+-            need(mode in ("reference","native") and len(cases)==CASE_COUNT and
+-                 tuple(v["function"] for v in cases)==
+-                 ("guard48_row_dyadic_u512_v1",)*28+("guard48_parent_budget_u512_v1",)*20 and
+-                 cases==self.planned_cases and
+-                 frame.f_locals.get("warmup")==0 and frame.f_locals.get("repetitions")==1,"FORTY_EIGHT_FIXED_CALLS")
+-            native=mode=="native";ck="native_runner_entries" if native else "reference_runner_entries"
+-            pk="native_planned_cases_at_entry" if native else "VM_planned_cases_at_entry"
+-            c[ck]+=1;c[pk]+=CASE_COUNT;need(c[ck]<=2 and c[pk]<=2*CASE_COUNT,"TWO_FIXED_ROLES")
+-            self.active_frames[key]={"kind":mode};self.record({"event":"RUNNER_ENTRY","kind":mode,"planned_cases":CASE_COUNT});return
+-        active=self.active_frames.pop(key,None)
++            need(self.runner_custody is not None,"FIXED_RUNNER_CUSTODY_BOUND")
++            self.runner_custody.enter(frame);return
++        active=self.active_frames.get(key)
+         if active is None:return
+         if active["kind"]=="compile":
++            self.active_frames.pop(key)
+             if type(arg) is tuple and len(arg)==2:c["compile_returned_tuples"]+=1
+             self.record({"event":"COMPILE_RETURN","tuple_returned":type(arg) is tuple});return
+-        native=active["kind"]=="native";terminal=type(arg) is dict and arg.get("termination_confirmed") is True
+-        if terminal:c["native_runner_terminal_returns" if native else "reference_runner_terminal_returns"]+=1
+-        report=arg.get("report") if type(arg) is dict else None
+-        observed=report.get("measured_calls" if native else "completed_cases") if type(report) is dict else None
+-        if observed is not None:
+-            need(type(observed) is int and 0<=observed<=CASE_COUNT,"ACTUAL_BOUNDED_CALL_REPORT")
+-            c["native_calls_reported" if native else "VM_cases_reported"]+=observed
+-        if not terminal:self.unknown=True
+-        self.record({"event":"RUNNER_RETURN","kind":active["kind"],"termination_confirmed":terminal,
+-          "reported_calls":observed,"unknown_work_not_assigned_zero":observed is None})
++        self.runner_custody.returned(frame,arg)
+     def close(self):
+         sys.setprofile(None)
+         try:
+--- r1/source/materialize_source.py
++++ r2/source/materialize_source.py
+@@ -5,7 +5,7 @@
+ START=time.monotonic()
+ import ast,base64,hashlib,json,os,resource,signal,stat,sys
+ from pathlib import Path
+-ROOT=Path("/home/qian-qi/HeptaRuntimeTasks/wsp-guard48-finite-bd719729-v1")
++ROOT=Path("/home/qian-qi/HeptaRuntimeTasks/wsp-guard48-finite-bd719729-v2")
+ LIMIT=1048576
+ def need(x,c):
+     if not x:raise ValueError(c)
+--- r1/source/qualification_phase.py
++++ r2/source/qualification_phase.py
+@@ -55,6 +55,8 @@
+     workload=materialized["workload"]
+     need(len(workload["cases"])==48,"FIXED_FORTY_EIGHT_CASES")
+     b.planned_cases=json.loads(wire(workload["cases"]))
++    from runner_custody import RunnerCustody
++    b.runner_custody=RunnerCustody(b,b.planned_cases)
+     core=b.bytes(b.core_descriptor["path"])
+     need(len(core)==b.core_descriptor["bytes"] and sha(core)==b.core_descriptor["sha256"],"ACTUAL_REVIEWED_CORE")
+     core_path=b.prepare_artifact("GUARD48.core.json",core)
+@@ -62,7 +64,7 @@
+     workload_path=b.prepare_artifact("GUARD48.WORKLOAD.json",workload_raw)
+     b.make_service()
+     from hia_agent_native_qualification import Session
+-    session=Session(StrictRecordedClient(b),prefix="guard48-finite-bd719729-v1/one-qualification")
++    session=Session(StrictRecordedClient(b),prefix="guard48-finite-bd719729-v2/one-qualification")
+     cost={"schema":"hepta.hia.agent.cost-policy.v1","external_costs":{
+       "model_tokens":None,"model_wall_ns":None,"discovery_wall_ns":None},
+       "external_costs_complete":False,"expected_invocations":"96"}
+@@ -98,7 +100,9 @@
+     cost_raw=session.read(evaluated["full_cost_ledger"])
+     measurement=create(b.out/"MEASUREMENTS.private.json",measurement_raw)
+     costs=create(b.out/"SDK_COST_LEDGER.private.json",cost_raw)
+-    checked=check_measurements(json.loads(measurement_raw),materialized)
++    measurement_value=json.loads(measurement_raw)
++    runner_custody=b.runner_custody.join_measurements(measurement_value)
++    checked=check_measurements(measurement_value,materialized)
+     compared=b.write_json("SAVED_OUTPUT_COMPARISONS.json",checked)
+     elf=session.read(built["native_artifact"])
+     elf_descriptor=create(b.out/"guard48.actual.so",elf)
+@@ -118,6 +122,9 @@
+       "expected_cases":expected_descriptor,"construction_counts":dict(b.construction_counts),
+       "planned_counts":EXPECTED_COUNTS,"actual_target_counts":dict(tc),
+       "actual_output_comparisons":checked,"measurement_artifact":measurement,
++      "runner_return_custody":runner_custody,"full_VM_return_objects_preserved":True,
++      "full_native_runner_return_objects_preserved":True,"raw_VM_child_stdout_bytes_preserved":False,
++      "historical_v1_VM_outputs_reconstructed":False,
+       "cost_ledger_artifact":costs,"comparison_artifact":compared,"ELF":elf_descriptor,
+       "source_freeze":b.source_freeze,"generation_binding":b.generation_binding,
+       "generated_core":b.core_descriptor,"run_config":b.config_descriptor,
+--- r1/source/run_supervisor.py
++++ r2/source/run_supervisor.py
+@@ -74,7 +74,7 @@
+     need(admission["scientific_execution_admitted"] is True and admission["production_adoption_admitted"] is False,
+          "ROOT_EXPLICIT_ONCE_SCIENCE_GATE")
+     source_root=canonical(config["source_root"])
+-    need(str(source_root)=="/home/qian-qi/HeptaRuntimeTasks/wsp-guard48-finite-bd719729-v1"
++    need(str(source_root)=="/home/qian-qi/HeptaRuntimeTasks/wsp-guard48-finite-bd719729-v2"
+          and config["run_root"]==str(source_root)+".qualification_once","FIXED_NDU_NAMESPACES")
+     sf=config["source_freeze"];freeze=json.loads(pinned(sf["path"],sf["sha256"],sf["bytes"]))
+     need(freeze["schema"]=="hepta.guard48-finite.source-freeze.v1"
+--- r1/source/run_worker.py
++++ r2/source/run_worker.py
+@@ -58,6 +58,7 @@
+                   "target_counts_lower_bounds":getattr(b,"target_counts",{}),
+                   "unfinished_profile_frames":list(getattr(b,"active_frames",{}).values()),
+                   "runner_observed_unknown":getattr(b,"unknown",None),
++                  "runner_return_custody":b.runner_custody.summary() if getattr(b,"runner_custody",None) is not None else None,
+                   "access_audit":getattr(b,"access_audit",{}),
+                   "explicit_bound_IO":getattr(b,"counts",{}),
+                   "possible_unconfirmed_work_requires_original_journal":True,
+@@ -76,6 +77,7 @@
+                   "schema":"hepta.guard48-finite.worker-terminal.v1","exit_code_planned":exit_code,
+                   "service_closed":closed,"source_input_postcheck":post,"error":error,
+                   "target_counts_lower_bounds":getattr(b,"target_counts",{}),
++                  "runner_return_custody":b.runner_custody.summary() if getattr(b,"runner_custody",None) is not None else None,
+                   "construction_counts_lower_bounds":getattr(b,"construction_counts",{}),
+                   "wall_prefix_before_terminal_fsync_seconds":(time.monotonic_ns()-START_NS)/1e9,
+                   "actual_exit_requires_external_observation":True,
+--- r1/source/runner_custody.py
++++ r2/source/runner_custody.py
+@@ -0,0 +1,212 @@
++"""Observe the unchanged SDK runner. This module never invokes a runner."""
++import json
++from guard_common import need, wire, sha, COMPILER
++SERVICE_SHA="14f626182dc44715b00cb706a48e9ece25ab54d93c146916ebbaf6988928c621"
++ORDER=(("reference","baseline"),("reference","candidate"),("native","baseline"),("native","candidate"))
++FUNCTIONS=("guard48_row_dyadic_u512_v1",)*28+("guard48_parent_budget_u512_v1",)*20
++
++class RunnerCustody:
++    def __init__(self,b,planned):
++        self.b=b;self.planned=json.loads(wire(planned));self.planned_wire=wire(self.planned)
++        need(type(self.planned) is list and len(self.planned)==48,"ORIGINAL_48_PLANNED_CASES")
++        self.projector=None;self.prepared_wire=None;self.prepared_descriptor=None
++        self.reference_raw={};self.native_raw={};self.return_descriptors={};self.entry_descriptors=[]
++        self.baseline_semantics=None;self.candidate_semantics=None
++        for name in ("runner_entry_attempts","reference_runner_entry_attempts","native_runner_entry_attempts",
++                     "runner_entries_rejected","runner_return_events","reference_runner_return_events",
++                     "native_runner_return_events","reference_snapshot_attempts","reference_snapshots_fsynced",
++                     "native_snapshot_attempts","native_snapshots_fsynced","projection_attempts","projection_returned",
++                     "declared_expected_checks","prepared_baseline_cases_fsynced",
++                     "candidate_reference_semantic_pairs_checked","native_prepared_entry_checks"):
++            need(name not in b.target_counts,"FRESH_CUSTODY_COUNTER");b.target_counts[name]=0
++
++    def bind_official_projection(self,fn):
++        path=str(COMPILER/"hepta/hia_agent_service.py");d=self.b.frozen.get(path)
++        need(d is not None and d["bytes"]==243296 and d["sha256"]==SERVICE_SHA,
++             "EXACT_OFFICIAL_PREPARED_CASE_SERVICE")
++        need(self.projector is None and getattr(fn,"__module__",None)=="hepta.hia_agent_service" and
++             getattr(fn,"__name__",None)=="_value_observation" and
++             getattr(getattr(fn,"__code__",None),"co_filename",None)==path,
++             "ORIGINAL_VALUE_OBSERVATION_FUNCTION")
++        self.projector=fn
++
++    def project(self,row):
++        c=self.b.target_counts;c["projection_attempts"]+=1
++        need(c["projection_attempts"]<=96 and self.projector is not None,"ONLY_96_OBSERVED_VM_PROJECTIONS")
++        value=self.projector(row);c["projection_returned"]+=1
++        return json.loads(wire(value))
++
++    def enter(self,frame):
++        b=self.b;c=b.target_counts;c["runner_entry_attempts"]+=1;n=c["runner_entry_attempts"]
++        mode=frame.f_locals.get("_mode","native");label=mode if type(mode) is str else "<non-string>"
++        if mode=="reference":c["reference_runner_entry_attempts"]+=1
++        elif mode=="native":c["native_runner_entry_attempts"]+=1
++        active={"kind":label,"entry_ordinal":n,"entry_accepted":False,"return_event_observed":False,
++                "role":ORDER[n-1][1] if 1<=n<=4 else "unplanned"}
++        b.active_frames[id(frame)]=active
++        # Durable before cases/projection validation, including rejected entries.
++        b.record({"event":"RUNNER_ENTRY_ATTEMPT","ordinal":n,"mode":label,"role":active["role"],
++                  "validation_completed":False,"physical_calls_not_inferred_from_entry":True})
++        try:
++            need(1<=n<=4 and type(mode) is str and mode==ORDER[n-1][0],"EXACT_FOUR_RUNNER_ORDER")
++            need(len(b.active_frames)==1,"NO_NESTED_TARGET_RUNNER_OR_COMPILE")
++            cases=frame.f_locals.get("cases");warmup=frame.f_locals.get("warmup")
++            repetitions=frame.f_locals.get("repetitions")
++            entry=b.write_json("RUNNER_%02d_ENTRY.private.json"%n,
++                {"mode":mode,"role":active["role"],"cases":cases,"warmup":warmup,"repetitions":repetitions})
++            self.entry_descriptors.append(entry)
++            need(type(cases) is list and len(cases)==48 and all(type(x) is dict for x in cases) and
++                 tuple(x.get("function") for x in cases)==FUNCTIONS and
++                 type(warmup) is int and warmup==0 and type(repetitions) is int and repetitions==1,
++                 "FORTY_EIGHT_FIXED_CALL_SHAPE")
++            if mode=="reference":
++                need(wire(cases)==self.planned_wire,"REFERENCE_EXACT_ORIGINAL_PLANNED_CASES")
++                if active["role"]=="candidate":
++                    need("baseline" in self.reference_raw,"BASELINE_VM_SAVED_FIRST")
++            else:
++                need(set(self.reference_raw)=={"baseline","candidate"} and self.candidate_semantics is not None
++                     and self.prepared_descriptor is not None and self.prepared_wire is not None,
++                     "TWO_SAVED_VM_RETURNS_BEFORE_NATIVE")
++                need(wire(cases)==self.prepared_wire,"NATIVE_EXACT_SAVED_BASELINE_PREPARED_CASES")
++                c["native_prepared_entry_checks"]+=1
++            ck="reference_runner_entries" if mode=="reference" else "native_runner_entries"
++            pk="VM_planned_cases_at_entry" if mode=="reference" else "native_planned_cases_at_entry"
++            c[ck]+=1;c[pk]+=48;need(c[ck]<=2 and c[pk]<=96,"TWO_FIXED_ACCEPTED_ROLES")
++            active["entry_accepted"]=True
++            b.record({"event":"RUNNER_ENTRY_ACCEPTED","ordinal":n,"kind":mode,"role":active["role"],
++                      "planned_cases":48,"entry_arguments":entry,
++                      "prepared_cases":self.prepared_descriptor if mode=="native" else None,
++                      "physical_calls_not_claimed_by_entry":True})
++        except BaseException as exc:
++            c["runner_entries_rejected"]+=1;b.unknown=True;active["entry_rejected"]=True
++            try:
++                b.record({"event":"RUNNER_ENTRY_REJECTED","ordinal":n,"kind":label,"role":active["role"],
++                          "type":type(exc).__name__,"message":str(exc),"attempt_retained":True,
++                          "missing_terminal_observation_not_zero_work":True})
++            except BaseException:pass
++            raise
++
++    def _complete_reference(self,snapshot):
++        need(type(snapshot) is dict and snapshot.get("status")=="returned" and
++             snapshot.get("termination_confirmed") is True and snapshot.get("started") is True and
++             type(snapshot.get("returncode")) is int and snapshot["returncode"]==0,
++             "SAVED_REFERENCE_REAL_RETURN")
++        report=snapshot.get("report")
++        need(type(report) is dict and report.get("schema")=="hepta.hia.agent.reference-observation.v1" and
++             report.get("complete") is True and report.get("planned_cases")==48 and
++             report.get("completed_cases")==48 and report.get("warmup")==0 and report.get("repetitions")==1 and
++             report.get("native_code_executed") is False and type(report.get("observations")) is list and
++             len(report["observations"])==48,"SAVED_REFERENCE_COMPLETE_48")
++        for row in report["observations"]:
++            need(type(row) is dict and row.get("status")=="returned" and
++                 type(row.get("ledger")) is dict and "resources" in row["ledger"],
++                 "NO_TRAP_OR_MISSING_REFERENCE_RESOURCE_OBSERVATION")
++        return report["observations"]
++
++    def _accept_reference(self,role,raw,descriptor):
++        b=self.b;c=b.target_counts;snapshot=json.loads(raw)
++        observations=self._complete_reference(snapshot)
++        need(role not in self.reference_raw,"ONE_RETURN_PER_REFERENCE_ROLE")
++        self.reference_raw[role]=raw
++        projected=[self.project(row) for row in observations]
++        semantics=[{"value":value,"first_trap":row.get("trap_code"),"resources":row["ledger"]["resources"]}
++                   for row,value in zip(observations,projected)]
++        if role=="baseline":
++            prepared=[];declared=0;undeclared=0
++            for case,expected in zip(self.planned,projected):
++                if "expected" in case:
++                    scope=expected if "buffers" in case["expected"] else {
++                        key:value for key,value in expected.items() if key!="buffers"}
++                    need(wire(case["expected"])==wire(scope),"DECLARED_ORIGINAL_EXPECTED_MATCHES_BASELINE_VM")
++                    declared+=1;c["declared_expected_checks"]+=1
++                else:undeclared+=1
++                prepared.append({"function":case["function"],"arguments":case["arguments"],"expected":expected})
++            need(declared==32 and undeclared==16,"ORIGINAL_32_FULL_ORACLES_16_UNSUPPORTED")
++            self.prepared_wire=wire(prepared);self.baseline_semantics=json.loads(wire(semantics))
++            self.prepared_descriptor=b.write_json("PREPARED_FROM_BASELINE_VM.private.json",{
++                "schema":"hepta.guard48-finite.saved-prepared-cases.v1",
++                "baseline_VM_return":descriptor,"official_service_source_sha256":SERVICE_SHA,
++                "official_helper":"_value_observation","cases":prepared,"case_count":48,
++                "original_declared_expected_count":32,"original_without_expected_count":16,
++                "function_arguments_order_unchanged":True,
++                "unsupported_outputs_remain_discard_only":True,
++                "no_independent_unsupported_full_output_oracle_created":True})
++            c["prepared_baseline_cases_fsynced"]+=1
++        else:
++            need(self.baseline_semantics is not None,"BASELINE_SEMANTICS_EXIST")
++            for i,(left,right) in enumerate(zip(self.baseline_semantics,semantics)):
++                need(wire(left)==wire(right),"CANDIDATE_VM_VALUE_TRAP_RESOURCE_MATCH_%d"%i)
++                c["candidate_reference_semantic_pairs_checked"]+=1
++            self.candidate_semantics=b.write_json("CANDIDATE_VM_SEMANTICS.private.json",{
++                "schema":"hepta.guard48-finite.candidate-vm-semantics.v1",
++                "baseline_VM_return":self.return_descriptors["reference:baseline"],
++                "candidate_VM_return":descriptor,"pairs":48,
++                "value_first_trap_resources_exactly_equal":True,
++                "native_expected_still_comes_only_from_baseline_VM":True,
++                "unsupported_outputs_remain_discard_only":True})
++
++    def returned(self,frame,arg):
++        b=self.b;c=b.target_counts;active=b.active_frames.get(id(frame))
++        if active is None:return
++        need(active.get("entry_accepted") is True,"NO_RETURN_FOR_REJECTED_ENTRY")
++        mode=active["kind"];role=active["role"];native=mode=="native"
++        c["runner_return_events"]+=1
++        c["native_runner_return_events" if native else "reference_runner_return_events"]+=1
++        active["return_event_observed"]=True
++        terminal=type(arg) is dict and arg.get("termination_confirmed") is True
++        if terminal:c["native_runner_terminal_returns" if native else "reference_runner_terminal_returns"]+=1
++        report=arg.get("report") if type(arg) is dict else None
++        observed=report.get("measured_calls" if native else "completed_cases") if type(report) is dict else None
++        b.record({"event":"RUNNER_RETURN_OBSERVED","ordinal":active["entry_ordinal"],"kind":mode,"role":role,
++                  "termination_confirmed":terminal,"reported_calls":observed,
++                  "full_return_snapshot_not_yet_fsynced":True,"missing_count_not_assigned_zero":observed is None})
++        try:
++            if not terminal:b.unknown=True
++            key="native" if native else "reference";c[key+"_snapshot_attempts"]+=1
++            raw=wire(arg)
++            descriptor=b.write_json("%s_%s_RETURN.private.json"%(key.upper(),role.upper()),arg)
++            c[key+"_snapshots_fsynced"]+=1
++            need(descriptor["bytes"]==len(raw) and descriptor["sha256"]==sha(raw),"SAVED_FULL_RETURN_IDENTITY")
++            self.return_descriptors[mode+":"+role]=descriptor;active["return_snapshot"]=descriptor
++            b.record({"event":"RUNNER_RETURN_SAVED","ordinal":active["entry_ordinal"],"kind":mode,"role":role,
++                      "full_return_object":descriptor,"raw_network_or_child_stdout_bytes_claimed":False})
++            if observed is not None:
++                need(type(observed) is int and 0<=observed<=48,"ACTUAL_BOUNDED_CALL_REPORT")
++                c["native_calls_reported" if native else "VM_cases_reported"]+=observed
++            if native:
++                need(role not in self.native_raw,"ONE_RETURN_PER_NATIVE_ROLE")
++                self.native_raw[role]=raw
++            else:self._accept_reference(role,raw,descriptor)
++            b.active_frames.pop(id(frame))
++        except BaseException:
++            b.unknown=True
++            raise
++
++    def join_measurements(self,value):
++        need(set(self.reference_raw)==set(self.native_raw)=={"baseline","candidate"},
++             "FOUR_ORIGINAL_RUNNER_RETURNS_SAVED")
++        for role in ("baseline","candidate"):
++            need(wire(value["reference_runs"][role])==self.reference_raw[role],
++                 "MEASUREMENTS_JOIN_EXACT_SAVED_"+role.upper()+"_VM_RETURN")
++            need(wire(value["native_runs"][role]["normal"])==self.native_raw[role],
++                 "MEASUREMENTS_JOIN_EXACT_SAVED_"+role.upper()+"_NATIVE_RETURN")
++        expected={"runner_entry_attempts":4,"reference_runner_entry_attempts":2,"native_runner_entry_attempts":2,
++                  "runner_entries_rejected":0,"runner_return_events":4,"reference_runner_return_events":2,
++                  "native_runner_return_events":2,"reference_snapshot_attempts":2,"reference_snapshots_fsynced":2,
++                  "native_snapshot_attempts":2,"native_snapshots_fsynced":2,"projection_attempts":96,
++                  "projection_returned":96,"declared_expected_checks":32,"prepared_baseline_cases_fsynced":1,
++                  "candidate_reference_semantic_pairs_checked":48,"native_prepared_entry_checks":2}
++        need(all(self.b.target_counts[k]==v for k,v in expected.items()),"EXACT_NEW_CUSTODY_COUNTS")
++        return self.summary()
++
++    def summary(self):
++        return {"schema":"hepta.guard48-finite.runner-custody-summary.v1",
++                "entry_arguments":list(self.entry_descriptors),"full_return_objects":dict(self.return_descriptors),
++                "prepared_from_saved_baseline_VM":self.prepared_descriptor,
++                "candidate_VM_semantics":self.candidate_semantics,
++                "official_service_source_sha256":SERVICE_SHA,
++                "policy_reference_requires_original_planned":True,
++                "policy_native_requires_full_prepared_expected":True,
++                "policy_unsupported_outputs_discard_only":True,
++                "raw_child_stdout_or_native_output_bytes_claimed":False,
++                "scope":"Saved JSON serializations of actual runner Python return objects; no historical VM reconstruction."}

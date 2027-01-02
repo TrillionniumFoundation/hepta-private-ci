@@ -1,0 +1,98 @@
+{
+  "schema": "hepta.guard48.first-native-qualification.failure.public.v1",
+  "status": "FAILED_INSTRUMENTATION_CONTRACT_MISMATCH",
+  "phase": "qualification",
+  "generation": {
+    "actual_core_bytes": 331253,
+    "actual_core_sha256": "2991c75c0234b3c5d4e07e2784ffd680b61f834beac018225b8e893632aae26d",
+    "functions": 19,
+    "original_nine_functions_preserved": true,
+    "author_invocations": 1,
+    "job": "1a2d44cd371-5600-3a89",
+    "exit_code": 0
+  },
+  "metadata": {
+    "job": "1a2d4543d81-5600-3b39",
+    "exit_code": 0,
+    "result_bytes": 248029,
+    "result_sha256": "75a888b001809dc375aa45aa156b6fb7b517cbb74b68fbc74c9ebc98b4c7e493",
+    "bound_files": 625,
+    "bound_file_bytes": 543333652,
+    "AST_files": 11
+  },
+  "qualification": {
+    "job": "1a2d4587b28-5600-3baa",
+    "exit_code": 1,
+    "state": "failed",
+    "output_complete": true,
+    "output_durable": true,
+    "terminal_publication_confirmed": true,
+    "automatic_retry": false,
+    "worker_reaped": true,
+    "service_closed": true,
+    "source_input_postcheck_completed": false,
+    "outer_elapsed_prefix_seconds": 20.715212321,
+    "outer_self_CPU_seconds": 0.093947,
+    "children_reaped_CPU_seconds": 18.984253
+  },
+  "original_recorded_counts": {
+    "SDK_constructions": 1,
+    "fixed_cases": 48,
+    "host_rejections": 8,
+    "target_compile_entries": 2,
+    "target_compile_tuple_returns": 2,
+    "reference_runner_entries": 2,
+    "reference_runner_returns": 2,
+    "VM_calls_reported": 96,
+    "native_runner_accepted_entries": 0,
+    "native_calls_reported": 0,
+    "SDK_journal_objects": 32,
+    "counts_are_not_complete_total_system_work": true
+  },
+  "failure": {
+    "SDK_error": "E_HIA_REJECTED",
+    "message": "FORTY_EIGHT_FIXED_CALLS",
+    "reported_phase": "admission",
+    "local_exception": "SDK_TOOL_REJECTED_hia_evaluate",
+    "diagnosis": "Boundary.profile compared SDK-prepared native cases to the original cases. The official service inserts baseline VM _value_observation into every native case; 16 original unsupported cases omitted expected. The rejection occurs before the v1 accepted-entry counter is incremented.",
+    "diagnosis_basis": "Full original journal and failure/terminal files; frozen official service and runner source; Root source review.",
+    "unmeasured_entry_attempts_not_zero": true,
+    "original_full_VM_return_objects_saved": false,
+    "independent_full_scratch_oracle_for_16_unsupported": false,
+    "independent_native_output_bytes_available": false
+  },
+  "official_projection": {
+    "source_bytes": 243296,
+    "source_sha256": "14f626182dc44715b00cb706a48e9ece25ab54d93c146916ebbaf6988928c621",
+    "returned": "status and values; include buffers if present",
+    "nonreturned": "status; include buffers if present",
+    "SDK_source_modified": false
+  },
+  "custody": {
+    "original_source_files": 35,
+    "closed_failed_run_files": 71,
+    "closed_failed_run_bytes": 2880562,
+    "source_full_rehash_unchanged": true,
+    "closed_run_archive": {
+      "bytes": 537937,
+      "sha256": "a5ff952f6de0ec5551ca1724e42a4adb718904a827c14d4dc1ec21f7522a81e4",
+      "members": 72
+    },
+    "complete_library_archive": {
+      "filename": "Guard48_First_Native_Failure_Complete_v1.private.zip",
+      "bytes": 1548459,
+      "sha256": "3cdd2943f006aba5ae7f80a2ec96fca911b2c27bdc1220ff2a6fd043b729659a",
+      "members": 39,
+      "library_file_id": "libfile_fde3_f-c78d0476d2d881919d9f0c54a82241b5_8da960a3c0b48191a74898256d846263",
+      "version": 0
+    },
+    "whole_runtime_source_copied": false,
+    "runtime_625_files_are_identity_inventory": true,
+    "SDK_store_opened": false,
+    "SQL_queries": 0,
+    "target_calls_during_custody": 0
+  },
+  "next_revision": "New v2 source preserves mathematical author, cases, SDK, expected-value checks and all resource budgets. Full VM return custody and correct prepared-case identity require fresh qualification; no result is yet claimed.",
+  "production_adoptions": 0,
+  "scientific_failures_retained": true
+}

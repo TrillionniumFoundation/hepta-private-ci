@@ -1,0 +1,147 @@
+{
+  "schema": "hepta.guard48-finite.derived-core-review.v1",
+  "review_pass": true,
+  "source_freeze_sha256": "8ceac202f5dc34451347c04bc6ab812cbd178b3fbeb746ac13be22f4eec94ddf",
+  "generated_core_sha256": "2991c75c0234b3c5d4e07e2784ffd680b61f834beac018225b8e893632aae26d",
+  "old_helpers_first_nine_identity": true,
+  "public_exports_absent": true,
+  "scientific_execution_admitted": false,
+  "production_adoption_admitted": false,
+  "review_scope": "Complete saved generated Core byte identity and static source semantics; not Hepta verification, compilation, VM or native qualification.",
+  "bindings": {
+    "source_tree": "26f10da97a73a12a311f31cccf4238d9224659b2",
+    "source_freeze": {
+      "bytes": 5251,
+      "sha256": "8ceac202f5dc34451347c04bc6ab812cbd178b3fbeb746ac13be22f4eec94ddf",
+      "blob": "021213a56e0a99025f31fbf24ee26acdaf23f2d2"
+    },
+    "generator": {
+      "bytes": 8704,
+      "sha256": "998288e5793295766ffda1f1c998c8f5c5976409563320c8686f5009b695bc2f",
+      "blob": "cd7ae9e7dae79e44e64fa195e3c61c410b112b75"
+    },
+    "author": {
+      "bytes": 19660,
+      "sha256": "89c8365897aa6ab575d2a4e119924d217ea42de0c4801959cc4068e00b7512c3",
+      "blob": "be2e67d7cb960f87c490ae52445f44878964bd5c"
+    },
+    "old_core": {
+      "bytes": 292299,
+      "sha256": "bf363eb7326bf4539264d692232a25ea76f539b378c01e14a0cf4adbf0850b49",
+      "blob": "84a2081b01a2148afb46fb0fbed3aa7e59961653"
+    },
+    "actual_core": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/wsp-guard48-finite-bd719729-v1/generated_once/guard48.core.json",
+      "bytes": 331253,
+      "sha256": "2991c75c0234b3c5d4e07e2784ffd680b61f834beac018225b8e893632aae26d",
+      "blob": "207c29a14b60133e4b8ebe4814b87176d4dbdb7a"
+    },
+    "original_full_source_review": {
+      "bytes": 9975,
+      "sha256": "aaf553d4183e280269ba3688d04ae0edc5737e9bd1189ebe66bcfbb351c4d2b4",
+      "blob": "7a73a04d817f94544feb05b86f073d22b42eeae4"
+    },
+    "abi": {
+      "bytes": 3967,
+      "sha256": "bfb8623f462bad53c75bbb29294ce496409df48d069b05ce444892ef98edc3b9",
+      "blob": "269f7ae5764140e102063a02cf08cb31662f061d"
+    }
+  },
+  "source_inventory": {
+    "files": 31,
+    "total_bytes": 555357,
+    "rehashed_against_frozen_originals": true
+  },
+  "actual_custody": {
+    "H_binary_reads": 6,
+    "first_version_bound_all_chunks": true,
+    "chunk_hashes_verified": 6,
+    "complete_bytes_and_SHA_verified": true,
+    "local_raw_create_only_fsync": true,
+    "Git_whole_blob_exact_readback": true,
+    "remote_Core_unchanged_by_reviewer": true,
+    "opaque_version_and_tool_returns_private": true
+  },
+  "structure": {
+    "schema": "hepta.hia.program.v9",
+    "module": "protected_guard48_dyadic_u512_v1",
+    "top_keys": [
+      "schema",
+      "module",
+      "functions"
+    ],
+    "function_count": 19,
+    "blocks": 97,
+    "operations": 853,
+    "numeric_metadata_values": 381,
+    "numeric_metadata_all_safe_integer": true,
+    "names_in_exact_expected_order": true,
+    "original_old_entry_omitted": true,
+    "serialized_layout_matches_generator": true,
+    "first_nine_identity_definition": "Every parsed function field/value including all instructions and control flow equals old.functions[:9]; not a raw whitespace-slice claim."
+  },
+  "static_checks": {
+    "method": "JSON metadata walk and manual review, not the Hepta verifier",
+    "buffer_store_instructions": 27,
+    "buffer_load_instructions": 51,
+    "control_flow_edges": 98,
+    "all_buffer_stores_mutbuf_typed": true,
+    "all_load_buffers_typed": true,
+    "all_branch_jump_targets_and_arities_exist": true,
+    "all_function_call_targets_defined": true,
+    "official_verifier_invoked": false
+  },
+  "Root_reported_execution_not_requeried": {
+    "source_recovery_job": "1a2d4494328-5600-3a1a",
+    "Node_metadata": {
+      "job": "1a2d44a9a69-5600-3a3f",
+      "path": "/usr/bin/node",
+      "bytes": 124827920,
+      "sha256": "fde6a4bf8d0562f7751d1a2d6cb9b417c4cfe107bbcb0aa3e9a24e125e348f48",
+      "version": "v22.23.3"
+    },
+    "generation": {
+      "job": "1a2d44cd371-5600-3a89",
+      "author_once": true,
+      "exit_code": 0,
+      "output_complete": true,
+      "durable": true,
+      "terminal_confirmed": true,
+      "stdout_bytes": 250,
+      "stderr_bytes": 0
+    },
+    "boundary": "Root retains/reviews raw generation INTENT, RESULT and authoritative external control. This reviewer independently read only the exact generated Core through 6 version-bound reads, avoiding duplicate remote evidence reads."
+  },
+  "scope_limits": [
+    "No actual input-domain qualification; no real fields or model arrays consumed.",
+    "Distinct backing/borrowed byte ABI remains an SDK-stage obligation.",
+    "Status0 means completed arithmetic and inspect math_pass; it is not parameter acceptance.",
+    "Status1 preserves output before initialization; status2/3 require discarding partial scratch.",
+    "Generation 10s success/8s vm budget and H15s outer must not be confused with target execution; elapsed result value is a pre-fsync prefix.",
+    "Byte-read identity and pre/post hashes are not an atomic snapshot against adversarial concurrent replacement."
+  ],
+  "next_gate": "Root may bind this exact review with actual Core/GENERATION_RESULT/external exit into GENERATION_BINDING, then run only the separately bounded fresh metadata phase. SDK qualification needs separate Root admission.",
+  "reviewer_target_counts": {
+    "author": 0,
+    "Node": 0,
+    "fixture_reference": 0,
+    "SDK": 0,
+    "HIA_verifier": 0,
+    "HIA_compiler": 0,
+    "VM": 0,
+    "native": 0,
+    "models": 0,
+    "H_process_starts": 0,
+    "Git_ref_mutations": 0
+  },
+  "semantic_findings": {
+    "manual_full_new_function_inspection": 10,
+    "decoders": "Actual instructions retain normal/subnormal decomposition, finite bounded exponent/word tests, trailing-power-of-two normalization, and canonical zero sign without rewriting source words. Decoder unsupported paths return 2.",
+    "shift": "Actual shl512_bounded admits shift<=432 and uses steps<=63 through unchanged mul_u64. It never emits a new wide-shift ISA primitive.",
+    "row": "Actual entry requires 816/1024 lengths and fixed header/sign before zero_words. It processes exactly48 columns; source range raw fraction<=9007 at exponent1023 and posterior-column nonnegativity remain. Scaled signed products form P,Q,V; final comparison retains D=9007199254740893 and exact +1.",
+    "parent_budget": "Actual entry requires1184/1024 lengths; centered original candidate and parent words are separately decoded; original positive RMS retained. Cost is exactly sum_j 2*r_j*abs(w1_j-parent1_j) on grid432, compared to4*2^432. No rebaseline or float fallback.",
+    "output_scratch": "All1024 bytes are initialized only after valid headers. The 12registers start at64; 24byte decoder records occupy832..951. Budget register8 remains the zero comparison source. Scratch nonzero values are intentional; output is not required to be globally zero at success.",
+    "status": "Return0 sets completed=1 then math_pass; return1 branches before writes; unsupported2/overflow3 do not promise full output semantics and must be discarded.",
+    "entry_ownership": "Both entries readbuf,mutbuf ->u32. Only mutbuf-typed stores were found; distinct backing still depends on later official SDK borrowed-buffer enforcement."
+  }
+}

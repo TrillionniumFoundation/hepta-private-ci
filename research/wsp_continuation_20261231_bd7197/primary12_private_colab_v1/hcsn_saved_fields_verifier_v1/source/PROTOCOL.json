@@ -1,0 +1,178 @@
+{
+  "schema": "hepta.primary12-hcsn.saved-fields-verifier.protocol.v1",
+  "execution_id": "wsp-bd719729-primary12-hcsn-saved-fields-verifier-v1",
+  "state": "SOURCE_ONLY_UNEXECUTED",
+  "scientific_execution_admitted": false,
+  "root_only_dispatch": true,
+  "original_r2_status": "FAILED_RUNTIME_AFTER_UNCHANGED",
+  "original_r2_source_freeze_sha256": "e071ee8d77668f7924010867a0906240801bb21928f29e51195a7cd3c58acd75",
+  "source_only_preparation": true,
+  "resource": {
+    "child_AS_MiB": 384,
+    "child_CPU_soft_hard": [
+      39,
+      40
+    ],
+    "child_alarm_seconds": 52,
+    "external_KILL_grace_seconds": 1,
+    "external_TERM_seconds": 55,
+    "parent_AS_MiB": 128,
+    "parent_CPU_soft_hard": [
+      1,
+      2
+    ],
+    "parent_alarm_seconds": 56,
+    "python_alarm_is_OS_watchdog": false,
+    "shared_CPU_affinity_count": 1,
+    "total_AS_MiB": 512,
+    "total_CPU_soft_hard": [
+      40,
+      42
+    ],
+    "work_seconds": 50
+  },
+  "success_storage_caps": {
+    "files_per_stage_including_archive_receipt": 64,
+    "journal_bytes": 1048576,
+    "journal_records": 400,
+    "per_file_bytes": 2097152,
+    "raw_plus_outer_plus_archive_receipt_bytes": 3145728,
+    "record_bytes": 65536,
+    "stderr_each_bytes": 65536,
+    "stdout_each_bytes": 65536
+  },
+  "scope": {
+    "representation": "hcsn",
+    "fixed_saved_payloads": [
+      {
+        "label": "HCSN_L1",
+        "path": "/workspace/scratch/bd719729a748/source_custody_hcsn_f32_path_v1/source_package_r2/actual_once/HCSN_L1.f32le",
+        "bytes": 384,
+        "sha256": "f49753b6379fe87a5ae2655ca6ca5fd80a63131e0cf3e16b6191b5ea8de0f65f"
+      },
+      {
+        "label": "HCSN_L2",
+        "path": "/workspace/scratch/bd719729a748/source_custody_hcsn_f32_path_v1/source_package_r2/actual_once/HCSN_L2.f32le",
+        "bytes": 384,
+        "sha256": "f441055f3a1f3bf830a7a154866ee25f9018bf8cb4a76780c4625040f5fd4571"
+      }
+    ],
+    "parent": "original zero-posterior parent",
+    "anchor": "original current field; no parent rebase",
+    "input_files": 17,
+    "input_bytes": 3742830,
+    "original_domain_ordinal": 53,
+    "original_protected_rows": 354,
+    "all_rows": 379,
+    "row_partition": {
+      "finite_word_hull": 12,
+      "nonnegative": 12,
+      "original_parent_budget": 1,
+      "protected_TRAIN": 354
+    },
+    "old_physical_words_held_fixed": 48,
+    "field_F32_words": 96,
+    "exact_row_checks": 1137,
+    "point_selection": "none; anchor plus two hash-fixed saved payloads"
+  },
+  "fixed_readouts": {
+    "objects": [
+      "ORIGINAL_CURRENT_ANCHOR",
+      "HCSN_L1",
+      "HCSN_L2"
+    ],
+    "per_object_each_objective_once": true,
+    "posterior_linear_L1": "sum(cost[j]*a[j])",
+    "original_parent_total": "old_cost+posterior_linear_L1",
+    "L2_objective": "0.5*sum(H[j]*a[j]^2)",
+    "physical_posterior_squared": "2*L2_objective",
+    "differences": "candidate minus anchor; negative/equal/positive reported without acceptance or selection based on decrease",
+    "actual_RMS_reconstructed_from_raw_TRAIN": false,
+    "units_source": "history/original_primary12_algebra.py; fixed Git blob4e4436e3fc6d43cd90cf13d5e58c44da827592e9"
+  },
+  "planned_exact_counts": {
+    "saved_domain_rational_parses": 4964,
+    "physical_F32_decodes": 384,
+    "full_rows": 1137,
+    "dense_row_products": 13644,
+    "dense_row_additions": 14781,
+    "effective_coefficient_multiplications": 36,
+    "objective_readouts": 3,
+    "objective_multiplications": 108,
+    "objective_additions": 72,
+    "objective_divisions": 3,
+    "physical_squared_scale_multiplications": 3,
+    "objective_differences": 6,
+    "parent_budget_additions": 3,
+    "parent_budget_subtractions": 3,
+    "original_archive_member_CRC_reads": 49,
+    "additional_selected_member_CRC_reads": 5,
+    "original_chain_records": 223,
+    "saved_audit_chain_records": 1186,
+    "original_failed_path_records": 25,
+    "NPY_header_literal_parses": 2
+  },
+  "forbidden_calls": {
+    "RNE": 0,
+    "path_search": 0,
+    "solver": 0,
+    "KKT_solver_or_checker": 0,
+    "domain_builder": 0,
+    "candidate_materializations": 0,
+    "consumer_C_score": 0,
+    "model_forward_gradient": 0,
+    "SDK_VM_native": 0,
+    "new_TRAIN_feature_label_decode": 0,
+    "task_RNG": 0
+  },
+  "bit_limits": {
+    "domain_input_bits": 4096,
+    "working_bits": 131072,
+    "specific_expression_conservative_bound_bits": 110000,
+    "full_domain_guaranteed_to_finish_under_wall": false
+  },
+  "runtime_fix": {
+    "actual_cp437_pin": {
+      "path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/encodings/cp437.py",
+      "bytes": 34564,
+      "sha256": "5c2a5015cd36cf7f561269f33dec4c323093d3d88b0673969accdabdcb9ce2cb"
+    },
+    "preload_before_metadata_and_science_baseline": true,
+    "snapshot": "loaded modules plus mapped files and interpreter; separate task-source closure",
+    "save_after_before_compare": true,
+    "save_diff_before_compare": true,
+    "one_bounded_failure_capture": true,
+    "no_historical_after_snapshot_available": true,
+    "cp437_diagnosis_is_not_full_historical_cause_proof": true
+  },
+  "historical_tau1": {
+    "copy_two_exact_original_RETURN_lines": true,
+    "recompute": false,
+    "full_per_row_slacks_saved": false,
+    "preserved_original_fields": [
+      "failed_row_indices",
+      "original_parent_budget_slack",
+      "slack_sequence_sha256"
+    ]
+  },
+  "admission": {
+    "fresh_source_review": true,
+    "fresh_metadata_result_and_external_zero": true,
+    "root_signed_actual_admission": true,
+    "actual_outer_exit_and_complete_storage_required": true,
+    "reuse_original_failed_runtime_baseline": false
+  },
+  "failure_policy": "one attempt per new namespace; keep all originals/prefix, no retry/no input repair/no budget increase; internal result does not override after-check, archive, owner, or external failure",
+  "claims_excluded": [
+    "old run success",
+    "new candidate",
+    "new optimum",
+    "quality or full NDU improvement",
+    "F64 consumer correctness",
+    "ACT or financial payoff",
+    "fresh TRAIN/RMS reconstruction",
+    "complete OS/loader image",
+    "production adoption"
+  ],
+  "count_scope": "explicit logical operations; Fraction internals/gcd/interpreter and stdlib initialization are not enumerated; interrupted batch counters may be completed-prefix lower bounds"
+}

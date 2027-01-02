@@ -1,0 +1,239 @@
+{
+  "schema": "hepta.guard48-finite.independent-source-review.v1",
+  "revision": 2,
+  "reviewer": "/root/hia_resume",
+  "review_pass": true,
+  "review_scope": "Independent R2 delta, complete frozen-source byte closure, normal 329f prepared-case API, owner lifecycle and exact byte transport. No target execution.",
+  "source_freeze_sha256": "6d38c1d05b23bb529807554edba7c8c9d8cf8e236990e5e5b0fcf85098b8e7a5",
+  "source_freeze_bytes": 6995,
+  "source_tree": "a81c44e35913a7e54afe41834b03f59c35c1b90c",
+  "delivery_tree": "fb070365cb5c5af086f2e5562ef5279c622b93c8",
+  "whole_tree": "a62d61764770b2acade7d8d91c255f50703037c1",
+  "source_eligible": true,
+  "owner_source_eligible": true,
+  "metadata_source_eligible": true,
+  "source_generation_source_eligible": true,
+  "scientific_execution_admitted": false,
+  "production_adoption_admitted": false,
+  "remote_source_materialization_observed": false,
+  "source_closure": {
+    "frozen_files": 38,
+    "frozen_bytes": 634414,
+    "payload_files_including_freeze": 39,
+    "payload_bytes": 641409,
+    "source_manifest_additional_file": true,
+    "source_tree_files": 40,
+    "whole_source_and_delivery_files": 52,
+    "local_bytes_matched_Git_blob_identity": 52,
+    "local_bytes_matched_original_source_freeze": true,
+    "static_report_sha256": "21f9efe256f7b76c949fdc7e25f30f75f8f435615035160d1cc97c9a5b806640"
+  },
+  "official_source": {
+    "repository": "TrillionniumFoundation/Hepta",
+    "commit": "329f2fa161091262ae6f24bff91256a66047e4f5",
+    "service": {
+      "blob": "b08b506ba8ddb2cdadba24597d446c55dcb52e9f",
+      "bytes": 243296,
+      "sha256": "14f626182dc44715b00cb706a48e9ece25ab54d93c146916ebbaf6988928c621"
+    },
+    "runner": {
+      "blob": "c9baec938d93ff7408229f31eb7288cfac1a036f",
+      "bytes": 22432,
+      "sha256": "9fed1cd0b443723cf4dd9de28c966ed04929180b665d0abe343a814fdb2d5091"
+    },
+    "prepared_rule": "Every native case is function/arguments/expected, with expected = original service _value_observation(baseline VM row).",
+    "reference_rule": "Both VM batches receive the original 48 planned cases; omitted expected stays omitted there.",
+    "original_candidate_gate": "value projection, trap_code and ledger.resources must match baseline before native.",
+    "source_modified": false
+  },
+  "read_changed_sources": [
+    {
+      "path": "source/runner_custody.py",
+      "blob": "69424ac758719d13840009934a7ea23a2328bace",
+      "bytes": 14701,
+      "sha256": "50a6a42912cc4c2dff7eec63bd8a189342724770634db86ed180fd36f6056ceb"
+    },
+    {
+      "path": "source/guard_common.py",
+      "blob": "a8299bdb46cfb8a9984a5942df6a418db1fc5c7e",
+      "bytes": 22896,
+      "sha256": "22552e0aa81b37522230f558e0cb6bcbe666636afea3152dddeede99bb27e58f"
+    },
+    {
+      "path": "source/qualification_phase.py",
+      "blob": "dbf439b41350bed030ac7b84cfc5a0fd2788c6d5",
+      "bytes": 9675,
+      "sha256": "8876991ad402ce34e07c395b8800adf314e10a51872ce55b7b3bb5febf851230"
+    },
+    {
+      "path": "source/run_worker.py",
+      "blob": "b4e37add0a9334ff994ccedbf27cbe2fb1d687b8",
+      "bytes": 5699,
+      "sha256": "6601315e27007832e0446cc69e60c9963ad38a1173cffc6e1378465436d9cdb8"
+    }
+  ],
+  "checks": [
+    {
+      "id": "R2-01",
+      "pass": true,
+      "detail": "Reference and native case lists are now separately bound. Native full prepared lists, including all expected fields, are compared exactly; there is no deletion of expected or a partial-case comparison."
+    },
+    {
+      "id": "R2-02",
+      "pass": true,
+      "detail": "Runner entry attempt/frame is registered and fsynced before acceptance checks. Four accepted roles only: baseline VM, candidate VM, baseline native, candidate native. Returned object is fully serialized/fsynced before projection, then joined exactly with saved measurements."
+    },
+    {
+      "id": "R2-03",
+      "pass": true,
+      "detail": "Projection uses the frozen official helper function with module/name/co_filename/full-service hash checks. It makes 96 observation projections, not 96 extra target invocations. Candidate value/trap/resources parity remains explicit."
+    },
+    {
+      "id": "R2-04",
+      "pass": true,
+      "detail": "32 original full expected cases remain independent: 26 arithmetic and 6 format/sentinel. Sixteen unsupported cases remain status-2/discard-only and differential buffer observations. Baseline-derived expected is not an independent scratch oracle."
+    },
+    {
+      "id": "R2-05",
+      "pass": true,
+      "detail": "Original check_measurements function text is unchanged. Final success checks 128 independent complete output hashes, 192 input hashes, 192 two-buffer VM/native comparisons and 64 discarded unsupported observations."
+    },
+    {
+      "id": "R2-06",
+      "pass": true,
+      "detail": "Original author, 48 fixture records, 8 host packet rejection rules, independent reference, shared arithmetic helpers, guard and supported arithmetic domain remain byte-identical to R1. No fixture or reference function was called during this review."
+    },
+    {
+      "id": "R2-07",
+      "pass": true,
+      "detail": "Only fresh v2 source/run/key scope. The future single author generation must exactly equal 331253 bytes / 2991c75c0234b3c5d4e07e2784ffd680b61f834beac018225b8e893632aae26d; this is a future hard gate, not an observation of R2 generation."
+    },
+    {
+      "id": "R2-08",
+      "pass": true,
+      "detail": "Original bound guard audit is inherited directly, without a wrapper frame. Exact loader/capture caller identity, directory fd/leaf/flags checks, frozen-write rejection and two artifact leaf scope remain intact. Actual selectors must already be None/empty; no clearing or selfhost/profile override."
+    },
+    {
+      "id": "R2-09",
+      "pass": true,
+      "detail": "run_supervisor and materialize_source are exact R1 source after the one namespace substitution. Spawn signals ALRM/XCPU/TERM remain masked until PID registration, child restores original mask; WNOWAIT leader is held through one group cleanup then reaped. Final log and complete evidence caps include manifest/terminal."
+    },
+    {
+      "id": "R2-10",
+      "pass": true,
+      "detail": "Partial Boundary construction retains its instance; close runs in finally. Failure reports lower-bound counters, unfinished frames, runner custody and explicit possible-unconfirmed-work. A failed durable write cannot be interpreted as zero physical calls."
+    },
+    {
+      "id": "R2-11",
+      "pass": true,
+      "detail": "Compact byte stager uses one exact 174473-byte zlib frame, at most 862687 output bytes and exact 862686-byte JSON. Its embedded materializer is byte-identical to the frozen 5840-byte source; all members and SHA are checked before mkdir. Exact request embeds this wrapper; source-only stage stays 25 seconds."
+    }
+  ],
+  "planned_counts": {
+    "compile": 2,
+    "VM_batches": 2,
+    "native_batches": 2,
+    "VM_calls": 96,
+    "native_calls": 96,
+    "fixed_target_cases": 48,
+    "host_packet_rejections": 8,
+    "official_observation_projections": 96,
+    "full_VM_return_object_snapshots": 2,
+    "full_native_runner_return_object_snapshots": 2,
+    "adopt": 0,
+    "lease_acquire": 0,
+    "parameter_transactions": 0
+  },
+  "resource_contract": {
+    "source_stage": {
+      "provider_wall_s": 25,
+      "decoder_success_s": 5,
+      "materializer_success_s": 20,
+      "CPU_soft_hard_s": [
+        15,
+        16
+      ],
+      "AS_bytes": 268435456
+    },
+    "source_generation": {
+      "provider_wall_s": 15,
+      "success_wall_s": 10,
+      "author_context_limit_ms": 8000,
+      "Node_heap_MiB": 128,
+      "physical_memory_bytes": 268435456,
+      "CPU_quota_percent": 100
+    },
+    "metadata": {
+      "provider_wall_s": 50,
+      "internal_wall_s": 45,
+      "CPU_soft_hard_s": [
+        30,
+        31
+      ],
+      "AS_bytes": 268435456
+    },
+    "qualification": {
+      "success_wall_s": 240,
+      "hard_cleanup_wall_s": 244,
+      "provider_wall_s": 245,
+      "worker_CPU_soft_hard_s": [
+        200,
+        241
+      ],
+      "owner_CPU_soft_hard_s": [
+        5,
+        241
+      ],
+      "worker_virtual_AS_bytes": 4294967296,
+      "physical_cgroup_bytes": 1073741824,
+      "CPU_quota_percent": 100,
+      "nice_minimum": 15
+    },
+    "evidence": {
+      "single_file_bytes": 8388608,
+      "total_bytes": 67108864,
+      "max_files": 4096,
+      "each_log_bytes": 65536
+    }
+  },
+  "history": {
+    "previous_source_tree": "26f10da97a73a12a311f31cccf4238d9224659b2",
+    "previous_freeze_sha256": "8ceac202f5dc34451347c04bc6ab812cbd178b3fbeb746ac13be22f4eec94ddf",
+    "R1_failure_retained": true,
+    "R1_physical_counts_in_this_review": "Parent-reported historical record, not independently reconstructed from missing VM returns.",
+    "old_request_or_store_replayed": false
+  },
+  "evidence_limits": [
+    "Saved full VM/native runner return-object JSON is not raw child stdout, network bytes or raw actual native buffer bytes.",
+    "The expected full output bytes are independent only for the 32 declared full-oracle cases. The sixteen unsupported cases do not gain an arithmetic oracle from official baseline projection.",
+    "Finite same-artifact unchanged qualification is not a proof of universal Core/native refinement, real 708-row acceptance, checkpoint transaction rollback, model benefit or production adoption.",
+    "Return 3 arithmetic overflow is excluded by the supported-domain proof and is not exercised by an invented supported overflow fixture.",
+    "A terminal file saying completed is insufficient if final fsync/inventory or authoritative external exit fails; success requires their conjunction.",
+    "R2 adds fixed storage/JSON observations within existing limits; no successful completion or runtime sufficiency is predicted.",
+    "Local byte verification is not remote materialization. Fresh generation, generation external observation and derived-Core review, fresh metadata and Root admission remain mandatory."
+  ],
+  "required_actual_gates": [
+    "Root exact stage request and create-only compressed leaf identity",
+    "real Node identity and generation admission",
+    "one fresh v2 generation exact Core equality and authoritative external exit",
+    "derived Core independent review",
+    "fresh metadata complete/durable exit0 with actual source/environment/selector/cgroup bindings",
+    "Root single qualification admission and exact provider resource request",
+    "actual worker/owner/provider terminal, store closure and all fixed counters"
+  ],
+  "reviewer_actual_activity": {
+    "local_byte_JSON_zlib_and_text_checks": true,
+    "source_AST_calls": 0,
+    "target_imports": 0,
+    "author_calls": 0,
+    "reference_or_fixture_calls": 0,
+    "SDK_calls": 0,
+    "VM_calls": 0,
+    "native_calls": 0,
+    "H_processes": 0,
+    "models": 0,
+    "RNG": 0,
+    "refs_mutated": 0
+  },
+  "blockers": []
+}

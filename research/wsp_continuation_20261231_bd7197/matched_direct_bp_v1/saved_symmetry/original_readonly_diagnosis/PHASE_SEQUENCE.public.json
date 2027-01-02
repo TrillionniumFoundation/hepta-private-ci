@@ -1,0 +1,309 @@
+{
+  "all_calls_closed": true,
+  "not_network_wire_bytes": true,
+  "original_bytes": 55568,
+  "original_sha256": "3dfb86cf92310ff3565f5ad4246f032feaf3729342405d35c21d8c4b15135085",
+  "phases": [
+    {
+      "details": {},
+      "observed_wall_ns": "1798860541299817077",
+      "phase": "provider_open",
+      "sequence": 1,
+      "transition": "ENTER"
+    },
+    {
+      "details": {},
+      "observed_wall_ns": "1798860542431540373",
+      "phase": "provider_open",
+      "sequence": 2,
+      "transition": "RETURN"
+    },
+    {
+      "details": {
+        "submit_attempts": 1
+      },
+      "observed_wall_ns": "1798860542445599328",
+      "phase": "local_dispatch_claimed",
+      "sequence": 3,
+      "transition": "OBSERVED"
+    },
+    {
+      "details": {},
+      "observed_wall_ns": "1798860542447856757",
+      "phase": "claim_absence_check",
+      "sequence": 4,
+      "transition": "ENTER"
+    },
+    {
+      "details": {},
+      "observed_wall_ns": "1798860543340880366",
+      "phase": "claim_absence_check",
+      "sequence": 5,
+      "transition": "RETURN"
+    },
+    {
+      "details": {},
+      "observed_wall_ns": "1798860543346656992",
+      "phase": "prepare_execute",
+      "sequence": 6,
+      "transition": "ENTER"
+    },
+    {
+      "details": {},
+      "observed_wall_ns": "1798860548656819957",
+      "phase": "prepare_execute",
+      "sequence": 7,
+      "transition": "RETURN"
+    },
+    {
+      "details": {},
+      "observed_wall_ns": "1798860548659814854",
+      "phase": "prepare_disconnect",
+      "sequence": 8,
+      "transition": "ENTER"
+    },
+    {
+      "details": {},
+      "observed_wall_ns": "1798860548894279808",
+      "phase": "prepare_disconnect",
+      "sequence": 9,
+      "transition": "RETURN"
+    },
+    {
+      "details": {},
+      "observed_wall_ns": "1798860548896532679",
+      "phase": "claim_verify",
+      "sequence": 10,
+      "transition": "ENTER"
+    },
+    {
+      "details": {},
+      "observed_wall_ns": "1798860549692332749",
+      "phase": "claim_verify",
+      "sequence": 11,
+      "transition": "RETURN"
+    },
+    {
+      "details": {},
+      "observed_wall_ns": "1798860549695951712",
+      "phase": "local_archive_verify",
+      "sequence": 12,
+      "transition": "ENTER"
+    },
+    {
+      "details": {},
+      "observed_wall_ns": "1798860549703656522",
+      "phase": "local_archive_verify",
+      "sequence": 13,
+      "transition": "RETURN"
+    },
+    {
+      "details": {},
+      "observed_wall_ns": "1798860549708092382",
+      "phase": "archive_upload",
+      "sequence": 14,
+      "transition": "ENTER"
+    },
+    {
+      "details": {},
+      "observed_wall_ns": "1798860549713739967",
+      "phase": "upload_claim_verify",
+      "sequence": 15,
+      "transition": "ENTER"
+    },
+    {
+      "details": {},
+      "observed_wall_ns": "1798860550641804658",
+      "phase": "upload_claim_verify",
+      "sequence": 16,
+      "transition": "RETURN"
+    },
+    {
+      "details": {},
+      "observed_wall_ns": "1798860550669240864",
+      "phase": "archive_absence_check",
+      "sequence": 17,
+      "transition": "ENTER"
+    },
+    {
+      "details": {},
+      "observed_wall_ns": "1798860551590075483",
+      "phase": "archive_absence_check",
+      "sequence": 18,
+      "transition": "RETURN"
+    },
+    {
+      "details": {},
+      "observed_wall_ns": "1798860551592228337",
+      "phase": "archive_put",
+      "sequence": 19,
+      "transition": "ENTER"
+    },
+    {
+      "details": {},
+      "observed_wall_ns": "1798860563971055476",
+      "phase": "archive_put",
+      "sequence": 20,
+      "transition": "RETURN"
+    },
+    {
+      "details": {},
+      "observed_wall_ns": "1798860563974334634",
+      "phase": "archive_put",
+      "sequence": 21,
+      "transition": "ENTER"
+    },
+    {
+      "details": {},
+      "observed_wall_ns": "1798860575873639583",
+      "phase": "archive_put",
+      "sequence": 22,
+      "transition": "RETURN"
+    },
+    {
+      "details": {},
+      "observed_wall_ns": "1798860575876595106",
+      "phase": "archive_put",
+      "sequence": 23,
+      "transition": "ENTER"
+    },
+    {
+      "details": {},
+      "observed_wall_ns": "1798860590490345433",
+      "phase": "archive_put",
+      "sequence": 24,
+      "transition": "RETURN"
+    },
+    {
+      "details": {},
+      "observed_wall_ns": "1798860590497397382",
+      "phase": "archive_put",
+      "sequence": 25,
+      "transition": "ENTER"
+    },
+    {
+      "details": {},
+      "observed_wall_ns": "1798860591841350651",
+      "phase": "archive_put",
+      "sequence": 26,
+      "transition": "RETURN"
+    },
+    {
+      "details": {},
+      "observed_wall_ns": "1798860591849155869",
+      "phase": "archive_readback_verify",
+      "sequence": 27,
+      "transition": "ENTER"
+    },
+    {
+      "details": {
+        "error": {
+          "class": "OSError",
+          "module": "builtins"
+        }
+      },
+      "observed_wall_ns": "1798860595736845156",
+      "phase": "archive_readback_verify",
+      "sequence": 28,
+      "transition": "RAISE"
+    },
+    {
+      "details": {
+        "error": {
+          "class": "OSError",
+          "module": "builtins"
+        }
+      },
+      "observed_wall_ns": "1798860595740715079",
+      "phase": "archive_upload",
+      "sequence": 29,
+      "transition": "RAISE"
+    },
+    {
+      "details": {
+        "error": {
+          "class": "FileNotFoundError",
+          "module": "builtins"
+        }
+      },
+      "observed_wall_ns": "1798860597521222704",
+      "phase": "refresh_error_observed",
+      "sequence": 30,
+      "transition": "OBSERVED"
+    },
+    {
+      "details": {},
+      "observed_wall_ns": "1798860597523889908",
+      "phase": "provider_disconnect",
+      "sequence": 31,
+      "transition": "ENTER"
+    },
+    {
+      "details": {},
+      "observed_wall_ns": "1798860597534432121",
+      "phase": "provider_disconnect",
+      "sequence": 32,
+      "transition": "RETURN"
+    },
+    {
+      "details": {},
+      "observed_wall_ns": "1798860598950124821",
+      "phase": "provider_open",
+      "sequence": 33,
+      "transition": "ENTER"
+    },
+    {
+      "details": {},
+      "observed_wall_ns": "1798860600363864683",
+      "phase": "provider_open",
+      "sequence": 34,
+      "transition": "RETURN"
+    },
+    {
+      "details": {},
+      "observed_wall_ns": "1798860601079388593",
+      "phase": "provider_disconnect",
+      "sequence": 35,
+      "transition": "ENTER"
+    },
+    {
+      "details": {},
+      "observed_wall_ns": "1798860601080951554",
+      "phase": "provider_disconnect",
+      "sequence": 36,
+      "transition": "RETURN"
+    },
+    {
+      "details": {},
+      "observed_wall_ns": "1798860661003487020",
+      "phase": "provider_open",
+      "sequence": 37,
+      "transition": "ENTER"
+    },
+    {
+      "details": {},
+      "observed_wall_ns": "1798860662556041201",
+      "phase": "provider_open",
+      "sequence": 38,
+      "transition": "RETURN"
+    },
+    {
+      "details": {},
+      "observed_wall_ns": "1798860663249227644",
+      "phase": "provider_disconnect",
+      "sequence": 39,
+      "transition": "ENTER"
+    },
+    {
+      "details": {},
+      "observed_wall_ns": "1798860663250699795",
+      "phase": "provider_disconnect",
+      "sequence": 40,
+      "transition": "RETURN"
+    }
+  ],
+  "projection": true,
+  "records": 40,
+  "schema": "hepta.symmetry.original-phase-public-projection.v1",
+  "session_bindings_omitted": true
+}

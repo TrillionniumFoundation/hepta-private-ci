@@ -1,0 +1,54 @@
+{
+  "schema": "hepta.symmetry.original-stage-inspect.request-review.v1",
+  "request_identity": "wsp-bd719729-fixed-field-saved-symmetry-v1",
+  "observational_request_only": true,
+  "source_review_pass": true,
+  "dispatched": false,
+  "root_only_dispatch": true,
+  "external_budget": {
+    "wall_seconds": 180,
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 536870912,
+    "nice": 15
+  },
+  "code_paths": {
+    "wrapper": "/home/qian-qi/.local/bin/hepta-colab-account",
+    "current_control": "/home/qian-qi/.hepta-colab-releases/current-contract-control-stage-cpu600-9356-v1",
+    "stage_control_sha256": "8b200043d98b94beb6465bec4b1c4ac10bc1384c47746ece100766c775a5d955",
+    "stage_registered_runner_sha256": "0d6b076e46bb4eceea7ecd55d94605d02d99d5f14393cb2f4a7d380c5ffa6190",
+    "exact_original_adapter_sha256": "491247ea4b3c57d1df63227badc12176eb8567ad290e10d3a829e2b06fe44756",
+    "official_contents_sha256": "eaf42ca4ab3acf0b3cf1b9709897278948df55f60b08e5b996178d406fc6b3b6"
+  },
+  "expected_remote_object_reads": [
+    {
+      "role": "stage_claim",
+      "suffix": ".private-inputs-v1/claim.json",
+      "post_read_cap": 65536
+    },
+    {
+      "role": "stage_archive",
+      "suffix": ".private-inputs-v1/inputs.zip",
+      "post_read_cap": 800507,
+      "expected_sha256": "6031f1f3280e2950ec0d22b93744e8de0610358587d85ed1877e8b9b8eeb895c"
+    },
+    {
+      "role": "runner_request",
+      "suffix": "/request.json",
+      "post_read_cap": 65536
+    },
+    {
+      "role": "runner_status",
+      "suffix": "/status.json",
+      "post_read_cap": 65536
+    }
+  ],
+  "qualification_boundaries": [
+    "Four source-defined remote object reads through the already installed normal account and original registered-release resolver.",
+    "No journal or mutable Ledger construction in the stage observer; no allocation, bind, upload, execution, cancellation or release call.",
+    "OfficialSDKProvider can refresh an expiring session token and save the same original session; source does not promise zero authentication/session-cache writes.",
+    "Read-only SQLite mode may use synchronization sidecars; it is not an atomic remote snapshot.",
+    "Returned source fields explicitly deny resume/release/scientific authority; a matching archive does not authorize continuation.",
+    "The H idempotency key identifies this observation only; scientific request id, account, provisioning key and adapter job id are unchanged.",
+    "Existing historical stage-retire/continue guards do not support this exact original source family and this four-PUT-then-readback failure; they must not be bypassed."
+  ]
+}

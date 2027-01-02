@@ -1,0 +1,49 @@
+{
+  "schema": "hepta.symmetry.original-cancel-intent.source-review.v1",
+  "source_review_pass": true,
+  "root_only": true,
+  "dispatched": false,
+  "execution_admission_granted_by_this_document": false,
+  "original_request_id": "wsp-bd719729-fixed-field-saved-symmetry-v1",
+  "original_account": "tomas",
+  "source_bindings": {
+    "account_launcher_sha256": "6fea463d8a842193823f7629be35a60954f5e7aa847619301e29399e8370726b",
+    "original_adapter_sha256": "491247ea4b3c57d1df63227badc12176eb8567ad290e10d3a829e2b06fe44756",
+    "stage_inspect_stdout_sha256": "ead112007cc802d65b568d27d93ad96b90be1f1f6e6a2497cf4a8f9a0b7abde2"
+  },
+  "source_path": {
+    "launcher": "account_launcher.py:34-106,117-122,187-202",
+    "cancel": "hepta_colab.py:753-791",
+    "terminal_receipt": "hepta_colab.py:623-714"
+  },
+  "effects": [
+    "Persist original job cancellation intent through the normal Ledger API.",
+    "Authenticate the same account/profile and observe the same original job.",
+    "If nonterminal, read or write the exact identity-bound cancel.request.json through the installed normal API.",
+    "Refresh the original status and disconnect; no execute, upload of scientific input, allocation, rebind, release or manual state change is requested."
+  ],
+  "qualification": {
+    "normal_cancel_intent_interface": true,
+    "hard_process_stop": false,
+    "successful_cancellation_not_guaranteed": true,
+    "cloud_stop_proof_required_for_terminal": true,
+    "release_eligible": false,
+    "continuation_eligible": false,
+    "scientific_dispatch_eligible": false
+  },
+  "current_observation": {
+    "four_objects": "ABSENT_THIS_READ",
+    "atomic_snapshot": false,
+    "remote_stop_proof": false,
+    "local_state": "unknown"
+  },
+  "limitations": [
+    "The currently absent runner directory/status may make the cancellation marker write or status refresh fail; the normal outcome can remain unknown.",
+    "A locally persisted intent or local CLI exit 0 must not be reported as a stopped cloud process.",
+    "The original adapter submit_attempts remains one. This request does not reset the original job or replay its run.",
+    "Current stage absence supplies no historical nonexecution conclusion; source-bound historical failure is a separate assessment.",
+    "Unknown jobs block ordinary release; close-unstarted requires zero adapter submit attempts. Existing stage-retirement source ABI/prefix rules do not admit this original source and four-PUT/readback failure.",
+    "Do not bypass these gates or alter profiles, account, quotas, ownership or SQL. Root must judge whether recording cancellation intent is useful; this document does not promise reconciliation."
+  ],
+  "proposed_followup": "Only inspect the same original job after an actual cancellation response; retain unknown unless the normal API supplies the required terminal/stop evidence."
+}

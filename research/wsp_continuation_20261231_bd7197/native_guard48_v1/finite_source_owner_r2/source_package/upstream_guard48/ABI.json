@@ -1,0 +1,155 @@
+{
+  "schema": "hepta.guard48-dyadic-u512.abi-source-proposal.v1",
+  "status": "SOURCE_ONLY_NOT_GENERATED_OR_ADMITTED",
+  "Core_schema": "hepta.hia.program.v9",
+  "module": "protected_guard48_dyadic_u512_v1",
+  "entries": [
+    {
+      "name": "guard48_row_dyadic_u512_v1",
+      "parameters": [
+        "readbuf",
+        "mutbuf"
+      ],
+      "returns": [
+        "u32"
+      ],
+      "input_bytes": 816,
+      "output_bytes": 1024,
+      "layout": [
+        {
+          "offset": 0,
+          "bytes": 32,
+          "type": "4u64le header",
+          "value": [
+            "0x31475250",
+            1,
+            48,
+            0
+          ]
+        },
+        {
+          "offset": 32,
+          "bytes": 384,
+          "type": "original 2x48 C-order F32 words, row0 then row1"
+        },
+        {
+          "offset": 416,
+          "bytes": 384,
+          "type": "original 48 F64 feature words"
+        },
+        {
+          "offset": 800,
+          "bytes": 8,
+          "type": "original required-margin F64 word"
+        },
+        {
+          "offset": 808,
+          "bytes": 8,
+          "type": "u64le sign bit:0 for+1,1 for-1"
+        }
+      ]
+    },
+    {
+      "name": "guard48_parent_budget_u512_v1",
+      "parameters": [
+        "readbuf",
+        "mutbuf"
+      ],
+      "returns": [
+        "u32"
+      ],
+      "input_bytes": 1184,
+      "output_bytes": 1024,
+      "layout": [
+        {
+          "offset": 0,
+          "bytes": 32,
+          "type": "4u64le header",
+          "value": [
+            "0x31474250",
+            1,
+            48,
+            0
+          ]
+        },
+        {
+          "offset": 32,
+          "bytes": 384,
+          "type": "selected field original F32 words"
+        },
+        {
+          "offset": 416,
+          "bytes": 384,
+          "type": "original parent F32 words, never rebaseline"
+        },
+        {
+          "offset": 800,
+          "bytes": 384,
+          "type": "original48 positive RMS F64 words"
+        }
+      ]
+    }
+  ],
+  "output": {
+    "bytes": 1024,
+    "header_offsets": {
+      "magic": 0,
+      "version": 8,
+      "mode": 16,
+      "completed": 24,
+      "math_pass": 32,
+      "max_term_grid": 40,
+      "fixed_grid": 48,
+      "reserved": 56
+    },
+    "magic": "0x31524750",
+    "version": 1,
+    "fixed_grid": 432,
+    "bigint_registers": {
+      "count": 12,
+      "first_offset": 64,
+      "register_bytes": 64,
+      "encoding": "8u64 little-endian limbs, least significant first"
+    },
+    "decoder_records": {
+      "first_offset": 832,
+      "record_bytes": 24,
+      "fields": [
+        "canonical sign",
+        "u64 numerator",
+        "denominator exponent"
+      ],
+      "maximum_written_record_byte": 951
+    },
+    "row_meaning": {
+      "register0": "scaled P",
+      "register1": "scaled Q+mu",
+      "register2": "scaled V",
+      "register3": "scaled mu",
+      "register4": "99*scaled V",
+      "register5": "D*scaled P",
+      "register6": "D*(Q+mu)+99V+1",
+      "register7": "one"
+    },
+    "budget_meaning": {
+      "register0": "scaled exact original-parent RMS L1 cost",
+      "register6": "4*2^432"
+    },
+    "other_registers": "Scratch; not every register has a public mathematical meaning in both entry modes."
+  },
+  "return_codes": {
+    "0": "complete; inspect math_pass0/1",
+    "1": "shape/header error; output untouched",
+    "2": "domain/structure unsupported; discard output",
+    "3": "arithmetic overflow; discard output"
+  },
+  "input_alias_policy": "Distinct immutable input and exclusive fresh output backing required through formal byte-ABI/SDK ownership checks; not established by a caller boolean or just length.",
+  "stable_input_writes": 0,
+  "parameter_owner_calls": 0,
+  "automatic_float_fallback": false,
+  "automatic_wider_limb_fallback": false,
+  "scientific_execution_admitted": false,
+  "actual_input_domain_qualified": false,
+  "generated_Core": false,
+  "general_4096_bit_rational_scalar_covered": false
+}

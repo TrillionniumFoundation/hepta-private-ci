@@ -1,0 +1,91 @@
+PRIMARY SOURCE: TrillionniumFoundation/Hepta @ 329f2fa161091262ae6f24bff91256a66047e4f5
+PATH: hepta/hia_agent_runner.py
+FULL: 22432 B; SHA256 9fed1cd0b443723cf4dd9de28c966ed04929180b665d0abe343a814fdb2d5091
+Exact source line ranges below; not an executable replacement.
+
+LINES 244-263
+    result = {"status": status, "termination_confirmed": True, "started": True,
+            "wall_ns": str(time.monotonic_ns() - started), "returncode": proc.returncode,
+            "stdout_sha256": sha256(stdout).hexdigest(), "stderr_sha256": sha256(stderr).hexdigest(),
+            "report": report}
+    if any(snapshot["buffers"] for snapshot in snapshots):
+        result["buffer_snapshots"] = snapshots
+    if capture_buffers:
+        result["captured_buffers"] = captured
+    if _execution_inputs is not None:
+        result["_execution_queries"] = execution_queries
+    if _mode == "scalar-call-loaded-execution":
+        result["_execution_process_output"] = {"stdout": stdout, "stderr": stderr}
+    return result
+
+
+def run_reference_batch(program, cases, *, timeout_ms, memory_bytes, foreign_buffer_exports=()):
+    """Run the existing VM under the same disposable process/deadline owner."""
+    return run_native_batch(program.canonical_bytes, {}, cases, timeout_ms=timeout_ms,
+                            memory_bytes=memory_bytes, _mode="reference", foreign_buffer_exports=foreign_buffer_exports)
+
+
+LINES 366-428
+            returns = signature["returns"]
+            borrowed = signature.get("abi") == BUFFER_PROFILE
+            mappings, arguments = [], []
+            file_map = {row["argument"]: row for row in request["snapshot_files"][case_index]}
+            for index, (typ, argument) in enumerate(zip(signature["params"], case["arguments"])):
+                if typ not in LOANS:
+                    arguments.append(argument)
+                    continue
+                initial = buffer_bytes(argument)
+                record = file_map[index]
+                if record["kind"] != typ or record["byte_length"] != len(initial):
+                    return 3
+                fd = os.open(record["path"], os.O_RDWR | os.O_CLOEXEC | os.O_NOFOLLOW)
+                try:
+                    if os.fstat(fd).st_size != max(1, len(initial)):
+                        return 3
+                    mapping = mmap.mmap(fd, max(1, len(initial)), flags=mmap.MAP_SHARED,
+                                        prot=mmap.PROT_READ | mmap.PROT_WRITE)
+                finally:
+                    os.close(fd)
+                address = ctypes.addressof(ctypes.c_ubyte.from_buffer(mapping))
+                mappings.append((index, typ, initial, mapping))
+                arguments.extend((address, len(initial)))
+            observation = None
+            mismatch = False
+            elapsed = 0
+            for iteration in range(request["warmup"] + request["repetitions"]):
+                for _index, _typ, initial, mapping in mappings:
+                    mapping[:len(initial)] = initial
+                start = time.perf_counter_ns()
+                value = fn(*arguments)
+                end = time.perf_counter_ns()
+                abi_status = value >> 32 if borrowed else 0
+                if borrowed:
+                    value &= 0xffffffff
+                elif returns == ["bool"]:
+                    value = bool(value)
+                values = [value] if returns else []
+                observation = ({"status": "abi_rejected", "abi_status": abi_status} if abi_status else
+                               {"status": "returned", "values": values})
+                if borrowed:
+                    observation["buffers"] = [buffer_observation(index, typ, mapping[:len(initial)])
+                        for index, typ, initial, mapping in mappings]
+                    if any(typ == "readbuf" and mapping[:len(initial)] != initial
+                           for _index, typ, initial, mapping in mappings):
+                        mismatch = True
+                if "expected" in case and observation != case["expected"]:
+                    mismatch = True
+                if iteration >= request["warmup"]:
+                    elapsed += end - start
+                    calls += 1
+            total_ns += elapsed
+            observations.append({**observation, "mismatch": mismatch,
+                                 "elapsed_ns": str(elapsed)})
+            for _index, _typ, _initial, mapping in mappings:
+                mapping.close()
+        result = {"schema": "hepta.hia.agent.native-observation.v1",
+            "artifact_sha256": request["artifact_sha256"], "complete": True,
+            "planned_cases": len(request["cases"]), "completed_cases": len(observations),
+            "warmup": request["warmup"], "repetitions": request["repetitions"],
+            "measured_calls": calls, "total_native_ns": str(total_ns),
+            "observations": observations, "timing_scope": "ctypes call including FFI overhead; snapshot reset and complete-byte hashing outside call timing, inside subprocess wall cost"}
+        sys.stdout.buffer.write(wire(result) + b"\n")

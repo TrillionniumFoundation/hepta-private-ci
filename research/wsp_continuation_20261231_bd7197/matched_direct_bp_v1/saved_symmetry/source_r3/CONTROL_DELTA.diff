@@ -1,0 +1,59 @@
+--- control_r2/run_once.py
++++ control_r3/run_once.py
+@@ -47,6 +47,7 @@
+     from fractions import Fraction
+     root=pathlib.Path(os.environ["HEPTA_PRIVATE_INPUT_ROOT"])
+     work=pathlib.Path.cwd()
++    entry_path=pathlib.Path(__file__).resolve()
+     out=work/"actual_once"
+     names=("TRAINING_STAGE_A.private.zip","SYMMETRY_MODULES.zip","PROTOCOL.json",
+            "SOURCE_FREEZE.json","SOURCE_REVIEW.json","ROOT_ADMISSION.json")
+@@ -191,7 +192,7 @@
+         freeze=load(before["SOURCE_FREEZE.json"]);protocol=load(before["PROTOCOL.json"])
+         review=load(before["SOURCE_REVIEW.json"]);admission=load(before["ROOT_ADMISSION.json"])
+         freeze_sha=digest(before["SOURCE_FREEZE.json"])["sha256"]
+-        entry_raw=read(pathlib.Path(__file__).resolve())
++        entry_raw=read(entry_path)
+         entry=digest(entry_raw)
+         need(freeze["schema"]=="hepta.fixed-field.saved-symmetry-source-freeze.v1"
+              and freeze["execution_id"]==EXECUTION_ID and freeze["entry"]==entry,"FROZEN_ENTRY")
+@@ -279,13 +280,34 @@
+ 
+     postcheck=False
+     try:
+-        if before is not None:
+-            after=snapshot_inputs()
+-            need(before==after,"ALL_SIX_INPUT_BYTES_UNCHANGED")
+         runtime_after=runtime()
+-        if runtime_before is not None:
+-            need(runtime_before==runtime_after,"OBSERVED_RUNTIME_FILES_UNCHANGED")
+         save(out/"RUNTIME_AFTER.private.json",wire(runtime_after))
++        previous=runtime_before["module_files"] if runtime_before is not None else {}
++        current=runtime_after["module_files"]
++        runtime_diff={"before_bound":runtime_before is not None,
++            "equal":runtime_before==runtime_after if runtime_before is not None else None,
++            "added_module_files":{k:current[k] for k in current.keys()-previous.keys()},
++            "removed_module_files":{k:previous[k] for k in previous.keys()-current.keys()},
++            "changed_module_files":{k:{"before":previous[k],"after":current[k]}
++                for k in previous.keys()&current.keys() if previous[k]!=current[k]},
++            "header_before":{k:v for k,v in runtime_before.items() if k!="module_files"}
++                if runtime_before is not None else None,
++            "header_after":{k:v for k,v in runtime_after.items() if k!="module_files"},
++            "__main___excluded_from_module_walk_and_checked_as_entry_separately":True}
++        save(out/"RUNTIME_DIFF.private.json",wire(runtime_diff))
++        entry_after=read(entry_path)
++        save(out/"ENTRY_AFTER.private.py",entry_after)
++        save(out/"ENTRY_DIFF.private.json",wire({
++            "before_bound":entry_raw is not None,
++            "before":digest(entry_raw) if entry_raw is not None else None,
++            "after":digest(entry_after),
++            "raw_bytes_equal":entry_raw==entry_after if entry_raw is not None else None}))
++        after=snapshot_inputs() if before is not None else None
++        need(runtime_before is not None and entry_raw is not None and before is not None,
++             "BEFORE_BINDINGS_REQUIRED_FOR_POSTCHECK")
++        need(before==after,"ALL_SIX_INPUT_BYTES_UNCHANGED")
++        need(runtime_before==runtime_after,"OBSERVED_RUNTIME_FILES_UNCHANGED")
++        need(entry_after==entry_raw,"ENTRY_SOURCE_BYTES_UNCHANGED")
+         need(time.monotonic()-START<SUCCESS_SECONDS,"POSTCHECK_WITHIN_SUCCESS_WINDOW")
+         postcheck=True
+     except Exception as exc:

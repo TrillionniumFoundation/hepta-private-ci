@@ -1,0 +1,949 @@
+{
+  "schema": "hepta.hia.program.v9",
+  "module": "protected_guard48_dyadic_u512_v1",
+  "top_level_keys": [
+    "schema",
+    "module",
+    "functions"
+  ],
+  "functions": [
+    {
+      "index": 0,
+      "name": "zero_words",
+      "params": [
+        {
+          "name": "v1",
+          "type": "mutbuf"
+        },
+        {
+          "name": "v2",
+          "type": "usize"
+        },
+        {
+          "name": "v3",
+          "type": "usize"
+        }
+      ],
+      "returns": [
+        "u32"
+      ],
+      "effects": [
+        "read",
+        "write",
+        "trap"
+      ],
+      "entry": "entry",
+      "blocks": 4,
+      "operations": 10,
+      "function_compact_digest": {
+        "bytes": 1815,
+        "sha256": "dbf86b3cbccd9ab4636a2a8e3d62ce7536b9327e79dacb2802f5c221b8e2a2df"
+      },
+      "calls": [],
+      "opcodes": [
+        "buffer.store.u64.le",
+        "compare.lt",
+        "const",
+        "int.add.checked",
+        "int.mul.checked"
+      ]
+    },
+    {
+      "index": 1,
+      "name": "set_u64",
+      "params": [
+        {
+          "name": "v1",
+          "type": "mutbuf"
+        },
+        {
+          "name": "v2",
+          "type": "usize"
+        },
+        {
+          "name": "v3",
+          "type": "u64"
+        }
+      ],
+      "returns": [
+        "u32"
+      ],
+      "effects": [
+        "read",
+        "write",
+        "trap"
+      ],
+      "entry": "entry",
+      "blocks": 1,
+      "operations": 3,
+      "function_compact_digest": {
+        "bytes": 612,
+        "sha256": "cee9400993f8b9195efdee247e77bca0ceeb8d5b4ea52d63090ed756743184f8"
+      },
+      "calls": [
+        "zero_words"
+      ],
+      "opcodes": [
+        "buffer.store.u64.le",
+        "call",
+        "const"
+      ]
+    },
+    {
+      "index": 2,
+      "name": "copy512",
+      "params": [
+        {
+          "name": "v1",
+          "type": "mutbuf"
+        },
+        {
+          "name": "v2",
+          "type": "usize"
+        },
+        {
+          "name": "v3",
+          "type": "usize"
+        }
+      ],
+      "returns": [
+        "u32"
+      ],
+      "effects": [
+        "read",
+        "write",
+        "trap"
+      ],
+      "entry": "entry",
+      "blocks": 4,
+      "operations": 12,
+      "function_compact_digest": {
+        "bytes": 2004,
+        "sha256": "eb5f0b015cdfdf5354cef5f5331ddf4804c5c02b9df01b3d02e34e460c552bb2"
+      },
+      "calls": [],
+      "opcodes": [
+        "buffer.load.u64.le",
+        "buffer.store.u64.le",
+        "compare.lt",
+        "const",
+        "int.add.checked",
+        "int.mul.checked"
+      ]
+    },
+    {
+      "index": 3,
+      "name": "get32",
+      "params": [
+        {
+          "name": "v1",
+          "type": "mutbuf"
+        },
+        {
+          "name": "v2",
+          "type": "usize"
+        },
+        {
+          "name": "v3",
+          "type": "usize"
+        }
+      ],
+      "returns": [
+        "u64"
+      ],
+      "effects": [
+        "read",
+        "trap"
+      ],
+      "entry": "entry",
+      "blocks": 1,
+      "operations": 14,
+      "function_compact_digest": {
+        "bytes": 1586,
+        "sha256": "a67c72cc39b35fe35574a2f4084d66592b6a5c12c8b3f4faeaadb76639ed2825"
+      },
+      "calls": [],
+      "opcodes": [
+        "bit.and",
+        "buffer.load.u64.le",
+        "const",
+        "int.add.checked",
+        "int.cast",
+        "int.mul.checked",
+        "int.shr.checked"
+      ]
+    },
+    {
+      "index": 4,
+      "name": "put32",
+      "params": [
+        {
+          "name": "v1",
+          "type": "mutbuf"
+        },
+        {
+          "name": "v2",
+          "type": "usize"
+        },
+        {
+          "name": "v3",
+          "type": "usize"
+        },
+        {
+          "name": "v4",
+          "type": "u64"
+        }
+      ],
+      "returns": [
+        "u32"
+      ],
+      "effects": [
+        "read",
+        "write",
+        "trap"
+      ],
+      "entry": "entry",
+      "blocks": 1,
+      "operations": 21,
+      "function_compact_digest": {
+        "bytes": 2234,
+        "sha256": "4b7aa7bb0bb9e5fbf24341a4512157ea2d1221d3a63b158412769775ae0667bd"
+      },
+      "calls": [],
+      "opcodes": [
+        "bit.and",
+        "bit.not",
+        "bit.or",
+        "buffer.load.u64.le",
+        "buffer.store.u64.le",
+        "const",
+        "int.add.checked",
+        "int.cast",
+        "int.mul.checked",
+        "int.shl.checked",
+        "int.shr.checked"
+      ]
+    },
+    {
+      "index": 5,
+      "name": "add512",
+      "params": [
+        {
+          "name": "v1",
+          "type": "mutbuf"
+        },
+        {
+          "name": "v2",
+          "type": "usize"
+        },
+        {
+          "name": "v3",
+          "type": "usize"
+        }
+      ],
+      "returns": [
+        "u32"
+      ],
+      "effects": [
+        "read",
+        "write",
+        "trap"
+      ],
+      "entry": "entry",
+      "blocks": 4,
+      "operations": 26,
+      "function_compact_digest": {
+        "bytes": 3323,
+        "sha256": "9b714afb50836c6cd02f5138e1837fc0e01fcecd8e04dcc1f96cb25ed0aae828"
+      },
+      "calls": [],
+      "opcodes": [
+        "bool.or",
+        "buffer.load.u64.le",
+        "buffer.store.u64.le",
+        "compare.eq",
+        "compare.lt",
+        "const",
+        "int.add.checked",
+        "int.add.wrap",
+        "int.mul.checked",
+        "select"
+      ]
+    },
+    {
+      "index": 6,
+      "name": "sub512",
+      "params": [
+        {
+          "name": "v1",
+          "type": "mutbuf"
+        },
+        {
+          "name": "v2",
+          "type": "usize"
+        },
+        {
+          "name": "v3",
+          "type": "usize"
+        }
+      ],
+      "returns": [
+        "u32"
+      ],
+      "effects": [
+        "read",
+        "write",
+        "trap"
+      ],
+      "entry": "entry",
+      "blocks": 4,
+      "operations": 26,
+      "function_compact_digest": {
+        "bytes": 3323,
+        "sha256": "149f6564f3a8fafee8b852c673c27b6f14fb75886c1976a06edb34069fb73b32"
+      },
+      "calls": [],
+      "opcodes": [
+        "bool.or",
+        "buffer.load.u64.le",
+        "buffer.store.u64.le",
+        "compare.eq",
+        "compare.lt",
+        "const",
+        "int.add.checked",
+        "int.mul.checked",
+        "int.sub.wrap",
+        "select"
+      ]
+    },
+    {
+      "index": 7,
+      "name": "cmp512",
+      "params": [
+        {
+          "name": "v1",
+          "type": "mutbuf"
+        },
+        {
+          "name": "v2",
+          "type": "usize"
+        },
+        {
+          "name": "v3",
+          "type": "usize"
+        }
+      ],
+      "returns": [
+        "u32"
+      ],
+      "effects": [
+        "read",
+        "trap"
+      ],
+      "entry": "entry",
+      "blocks": 5,
+      "operations": 17,
+      "function_compact_digest": {
+        "bytes": 2653,
+        "sha256": "921df2dcd6ad69fb13935ad5a55ad0264c5628c26e5b539af25544afc69caf60"
+      },
+      "calls": [],
+      "opcodes": [
+        "buffer.load.u64.le",
+        "compare.eq",
+        "compare.lt",
+        "const",
+        "int.add.checked",
+        "int.mul.checked",
+        "int.sub.checked",
+        "select"
+      ]
+    },
+    {
+      "index": 8,
+      "name": "mul_u64",
+      "params": [
+        {
+          "name": "v1",
+          "type": "mutbuf"
+        },
+        {
+          "name": "v2",
+          "type": "usize"
+        },
+        {
+          "name": "v3",
+          "type": "u64"
+        }
+      ],
+      "returns": [
+        "u32"
+      ],
+      "effects": [
+        "read",
+        "write",
+        "trap"
+      ],
+      "entry": "entry",
+      "blocks": 6,
+      "operations": 42,
+      "function_compact_digest": {
+        "bytes": 5374,
+        "sha256": "0322a4ebe5724b24c5bd5dadb56edc2d6fae10b125c99644fa47d36dfc1426a7"
+      },
+      "calls": [
+        "get32",
+        "put32"
+      ],
+      "opcodes": [
+        "bit.and",
+        "call",
+        "compare.eq",
+        "compare.lt",
+        "const",
+        "int.add.checked",
+        "int.mul.checked",
+        "int.shr.checked",
+        "select"
+      ]
+    },
+    {
+      "index": 9,
+      "name": "normalise_dyadic",
+      "params": [
+        {
+          "name": "v1",
+          "type": "mutbuf"
+        },
+        {
+          "name": "v2",
+          "type": "usize"
+        },
+        {
+          "name": "v3",
+          "type": "u64"
+        },
+        {
+          "name": "v4",
+          "type": "u64"
+        },
+        {
+          "name": "v5",
+          "type": "u64"
+        }
+      ],
+      "returns": [
+        "u32"
+      ],
+      "effects": [
+        "read",
+        "write",
+        "trap"
+      ],
+      "entry": "entry",
+      "blocks": 5,
+      "operations": 32,
+      "function_compact_digest": {
+        "bytes": 4189,
+        "sha256": "259678fa6612cf86406c23a2058e532af2aaf26e299126a5bbab87d7686d9fd9"
+      },
+      "calls": [],
+      "opcodes": [
+        "bit.and",
+        "bool.and",
+        "buffer.store.u64.le",
+        "compare.eq",
+        "compare.lt",
+        "const",
+        "int.add.checked",
+        "int.shr.checked",
+        "int.sub.checked"
+      ]
+    },
+    {
+      "index": 10,
+      "name": "decode_f64_bounded",
+      "params": [
+        {
+          "name": "v1",
+          "type": "u64"
+        },
+        {
+          "name": "v2",
+          "type": "mutbuf"
+        },
+        {
+          "name": "v3",
+          "type": "usize"
+        },
+        {
+          "name": "v4",
+          "type": "u64"
+        },
+        {
+          "name": "v5",
+          "type": "u64"
+        }
+      ],
+      "returns": [
+        "u32"
+      ],
+      "effects": [
+        "read",
+        "write",
+        "trap"
+      ],
+      "entry": "entry",
+      "blocks": 3,
+      "operations": 59,
+      "function_compact_digest": {
+        "bytes": 6010,
+        "sha256": "0236361cc75a8e06fd5fab7bcc071576484b64072e428ba142dee52fddb42858"
+      },
+      "calls": [
+        "normalise_dyadic"
+      ],
+      "opcodes": [
+        "bit.and",
+        "bit.or",
+        "bool.and",
+        "bool.or",
+        "call",
+        "compare.eq",
+        "compare.le",
+        "compare.lt",
+        "compare.ne",
+        "const",
+        "int.add.checked",
+        "int.shr.checked",
+        "int.sub.checked",
+        "select"
+      ]
+    },
+    {
+      "index": 11,
+      "name": "decode_f32_bounded",
+      "params": [
+        {
+          "name": "v1",
+          "type": "u64"
+        },
+        {
+          "name": "v2",
+          "type": "mutbuf"
+        },
+        {
+          "name": "v3",
+          "type": "usize"
+        }
+      ],
+      "returns": [
+        "u32"
+      ],
+      "effects": [
+        "read",
+        "write",
+        "trap"
+      ],
+      "entry": "entry",
+      "blocks": 3,
+      "operations": 26,
+      "function_compact_digest": {
+        "bytes": 2972,
+        "sha256": "166b56ba4bd7ac5253e15ae5a4cf5f9eb5021328ae6516fbe6c83fcf9538a209"
+      },
+      "calls": [
+        "normalise_dyadic"
+      ],
+      "opcodes": [
+        "bit.and",
+        "bool.and",
+        "call",
+        "compare.eq",
+        "compare.le",
+        "const",
+        "int.add.checked",
+        "int.shr.checked",
+        "int.sub.checked",
+        "select"
+      ]
+    },
+    {
+      "index": 12,
+      "name": "load_f32_word",
+      "params": [
+        {
+          "name": "v1",
+          "type": "readbuf"
+        },
+        {
+          "name": "v2",
+          "type": "usize"
+        },
+        {
+          "name": "v3",
+          "type": "usize"
+        }
+      ],
+      "returns": [
+        "u64"
+      ],
+      "effects": [
+        "read",
+        "trap"
+      ],
+      "entry": "entry",
+      "blocks": 1,
+      "operations": 14,
+      "function_compact_digest": {
+        "bytes": 1596,
+        "sha256": "4b5367bbdd91a403b9e210ed45e8b0310714b468a0bce4661329a0243720578c"
+      },
+      "calls": [],
+      "opcodes": [
+        "bit.and",
+        "buffer.load.u64.le",
+        "const",
+        "int.add.checked",
+        "int.cast",
+        "int.mul.checked",
+        "int.shr.checked"
+      ]
+    },
+    {
+      "index": 13,
+      "name": "shl512_bounded",
+      "params": [
+        {
+          "name": "v1",
+          "type": "mutbuf"
+        },
+        {
+          "name": "v2",
+          "type": "usize"
+        },
+        {
+          "name": "v3",
+          "type": "u64"
+        }
+      ],
+      "returns": [
+        "u32"
+      ],
+      "effects": [
+        "read",
+        "write",
+        "trap"
+      ],
+      "entry": "entry",
+      "blocks": 7,
+      "operations": 17,
+      "function_compact_digest": {
+        "bytes": 2829,
+        "sha256": "e030564493840541c34ed8bbc88117f1159daa7ad9f4f1c2c1e1b26d85457ea2"
+      },
+      "calls": [
+        "mul_u64"
+      ],
+      "opcodes": [
+        "call",
+        "compare.eq",
+        "compare.le",
+        "const",
+        "int.shl.checked",
+        "int.sub.checked",
+        "select"
+      ]
+    },
+    {
+      "index": 14,
+      "name": "centered_pair",
+      "params": [
+        {
+          "name": "v1",
+          "type": "mutbuf"
+        },
+        {
+          "name": "v2",
+          "type": "usize"
+        },
+        {
+          "name": "v3",
+          "type": "usize"
+        }
+      ],
+      "returns": [
+        "u32"
+      ],
+      "effects": [
+        "read",
+        "write",
+        "trap"
+      ],
+      "entry": "entry",
+      "blocks": 1,
+      "operations": 32,
+      "function_compact_digest": {
+        "bytes": 3204,
+        "sha256": "84b5b779d45299de7fa814af14f264ca692812be5b48dd47a365550d679d8ac8"
+      },
+      "calls": [],
+      "opcodes": [
+        "bool.and",
+        "bool.or",
+        "buffer.load.u64.le",
+        "compare.eq",
+        "compare.ne",
+        "const",
+        "int.add.checked",
+        "select"
+      ]
+    },
+    {
+      "index": 15,
+      "name": "accumulate_signed_product",
+      "params": [
+        {
+          "name": "v1",
+          "type": "mutbuf"
+        },
+        {
+          "name": "v2",
+          "type": "usize"
+        },
+        {
+          "name": "v3",
+          "type": "usize"
+        },
+        {
+          "name": "v4",
+          "type": "u64"
+        }
+      ],
+      "returns": [
+        "u32"
+      ],
+      "effects": [
+        "read",
+        "write",
+        "trap"
+      ],
+      "entry": "entry",
+      "blocks": 7,
+      "operations": 71,
+      "function_compact_digest": {
+        "bytes": 7774,
+        "sha256": "4a4a86988fe800646d80760bba5b91584247b481749e6178ec87843ad12691f8"
+      },
+      "calls": [
+        "set_u64",
+        "mul_u64",
+        "shl512_bounded",
+        "add512"
+      ],
+      "opcodes": [
+        "bit.or",
+        "bool.and",
+        "bool.or",
+        "buffer.load.u64.le",
+        "buffer.store.u64.le",
+        "call",
+        "compare.eq",
+        "compare.le",
+        "compare.lt",
+        "const",
+        "int.add.checked",
+        "int.sub.checked",
+        "select"
+      ]
+    },
+    {
+      "index": 16,
+      "name": "guard48_row_dyadic_u512_v1",
+      "params": [
+        {
+          "name": "v1",
+          "type": "readbuf"
+        },
+        {
+          "name": "v2",
+          "type": "mutbuf"
+        }
+      ],
+      "returns": [
+        "u32"
+      ],
+      "effects": [
+        "read",
+        "write",
+        "trap"
+      ],
+      "entry": "entry",
+      "blocks": 15,
+      "operations": 214,
+      "function_compact_digest": {
+        "bytes": 22260,
+        "sha256": "f968db2565e9811b8e43e79a18735050a061bee366865a965535a1c32cdab4a2"
+      },
+      "calls": [
+        "zero_words",
+        "decode_f64_bounded",
+        "set_u64",
+        "shl512_bounded",
+        "load_f32_word",
+        "decode_f32_bounded",
+        "centered_pair",
+        "accumulate_signed_product",
+        "copy512",
+        "add512",
+        "mul_u64",
+        "cmp512"
+      ],
+      "opcodes": [
+        "bit.and",
+        "bit.or",
+        "bool.and",
+        "bool.or",
+        "buffer.len",
+        "buffer.load.u64.le",
+        "buffer.store.u64.le",
+        "call",
+        "compare.eq",
+        "compare.le",
+        "compare.lt",
+        "compare.ne",
+        "const",
+        "int.add.checked",
+        "int.mul.checked",
+        "int.shr.checked",
+        "int.sub.checked",
+        "select"
+      ]
+    },
+    {
+      "index": 17,
+      "name": "accumulate_parent_cost",
+      "params": [
+        {
+          "name": "v1",
+          "type": "mutbuf"
+        },
+        {
+          "name": "v2",
+          "type": "usize"
+        },
+        {
+          "name": "v3",
+          "type": "usize"
+        },
+        {
+          "name": "v4",
+          "type": "usize"
+        }
+      ],
+      "returns": [
+        "u32"
+      ],
+      "effects": [
+        "read",
+        "write",
+        "trap"
+      ],
+      "entry": "entry",
+      "blocks": 12,
+      "operations": 98,
+      "function_compact_digest": {
+        "bytes": 11668,
+        "sha256": "eeaa114dbe78b3bbbae25bddf639b55fbdcada54a99645b7fc43d4fe57707336"
+      },
+      "calls": [
+        "set_u64",
+        "shl512_bounded",
+        "cmp512",
+        "sub512",
+        "copy512",
+        "add512",
+        "mul_u64"
+      ],
+      "opcodes": [
+        "bit.or",
+        "buffer.load.u64.le",
+        "buffer.store.u64.le",
+        "call",
+        "compare.eq",
+        "compare.le",
+        "compare.lt",
+        "const",
+        "int.add.checked",
+        "int.sub.checked",
+        "select"
+      ]
+    },
+    {
+      "index": 18,
+      "name": "guard48_parent_budget_u512_v1",
+      "params": [
+        {
+          "name": "v1",
+          "type": "readbuf"
+        },
+        {
+          "name": "v2",
+          "type": "mutbuf"
+        }
+      ],
+      "returns": [
+        "u32"
+      ],
+      "effects": [
+        "read",
+        "write",
+        "trap"
+      ],
+      "entry": "entry",
+      "blocks": 13,
+      "operations": 119,
+      "function_compact_digest": {
+        "bytes": 13078,
+        "sha256": "2a6f09e367cc4a71f3c6282b09d224de6093294a874d431cd754f37ff6f35c0b"
+      },
+      "calls": [
+        "zero_words",
+        "load_f32_word",
+        "decode_f32_bounded",
+        "decode_f64_bounded",
+        "centered_pair",
+        "accumulate_parent_cost",
+        "set_u64",
+        "shl512_bounded",
+        "cmp512"
+      ],
+      "opcodes": [
+        "bit.or",
+        "bool.and",
+        "buffer.len",
+        "buffer.load.u64.le",
+        "buffer.store.u64.le",
+        "call",
+        "compare.eq",
+        "compare.lt",
+        "compare.ne",
+        "const",
+        "int.add.checked",
+        "int.mul.checked",
+        "select"
+      ]
+    }
+  ],
+  "functions_count": 19,
+  "blocks_total": 97,
+  "operations_total": 853,
+  "numeric_metadata_count": 381,
+  "all_numeric_metadata_safe_integer": true,
+  "original_nine_helpers_exact_parsed_identity": true,
+  "serialization_matches_frozen_generator_style": true,
+  "public_exports_absent": true,
+  "no_unknown_call_targets": true,
+  "formal_Core_verifier_invoked": false,
+  "author_replayed": false
+}

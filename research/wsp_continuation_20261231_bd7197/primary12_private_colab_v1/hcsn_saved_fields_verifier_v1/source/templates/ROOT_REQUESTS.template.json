@@ -1,0 +1,65 @@
+{
+  "schema": "hepta.primary12-hcsn.saved-fields-verifier.root-requests.v1",
+  "execution_id": "wsp-bd719729-primary12-hcsn-saved-fields-verifier-v1",
+  "dispatch_admitted": false,
+  "metadata_argv": [
+    "REVIEWED_TIMEOUT_ABSOLUTE",
+    "--signal=TERM",
+    "--kill-after=1s",
+    "55s",
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+    "-I",
+    "-B",
+    "SOURCE_ROOT/source/outer_once.py",
+    "--mode",
+    "metadata",
+    "--root",
+    "SOURCE_ROOT",
+    "--freeze-sha256",
+    "FINAL_SOURCE_FREEZE_SHA256",
+    "--config",
+    "ACTUAL_INPUT_CONFIG_PATH",
+    "--config-sha256",
+    "ACTUAL_CONFIG_SHA256"
+  ],
+  "science_argv": [
+    "REVIEWED_TIMEOUT_ABSOLUTE",
+    "--signal=TERM",
+    "--kill-after=1s",
+    "55s",
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+    "-I",
+    "-B",
+    "SOURCE_ROOT/source/outer_once.py",
+    "--mode",
+    "science",
+    "--root",
+    "SOURCE_ROOT",
+    "--freeze-sha256",
+    "FINAL_SOURCE_FREEZE_SHA256",
+    "--config",
+    "ACTUAL_INPUT_CONFIG_PATH",
+    "--config-sha256",
+    "ACTUAL_CONFIG_SHA256",
+    "--admission",
+    "ACTUAL_ROOT_ADMISSION_PATH",
+    "--admission-sha256",
+    "ACTUAL_ADMISSION_SHA256"
+  ],
+  "source_root_recommended": "/dev/shm/bd719729_wsp/hcsn_saved_field_verifier_v1/source_package",
+  "root_only_dispatch": true,
+  "actual_external_GNU_timeout_path_identity_required": true,
+  "actual_interpreter_bytes_required_in_fresh_metadata": true,
+  "no_H_or_local_target_executed": true,
+  "stage_outputs": {
+    "metadata": [
+      "metadata_once",
+      "metadata_outer"
+    ],
+    "science": [
+      "actual_once",
+      "science_outer"
+    ]
+  },
+  "complete_failure_directories_must_be_collected_even_without_zip": true
+}
